@@ -1,5 +1,40 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — credencial comercial: fonte revisada e par staging criado sem deploy.**
+RED0/2→Members3/30, Gateway130/778, probe3bancos3/65 exit0; revisão independente
+sem achados. DI e duas rotas usam somente MEMBERS_COMMERCE_DELIVERY_TOKEN;
+geral/Bearer/identidade/ausência recusados. Gateway remove forjados antes de
+injetar exclusivo. Env recusa segredo curto/vazio/reutilizado; sem fallback/DDL.
+Par criado apenas staging com skipDeploys=true, sem reinício: segredo96hex no
+Members e referência no Gateway. Nomes confirmados; valores não expostos.
+Manifesto só staging; produção intocada. Fonte nova precisa tipos/SQL/CI/rollout.
+050c847a7 passou quatro tipos46886191503 e sete SQL46886191544; CI geral na fila
+da execução fe7/46880606700. Não cancelar/burlar a fila. f1e2417e6 passou
+CI46866229637 e deploy; Railway confirma esse SHA SUCCESS em Members fb656595,
+Gateway c0f42fcc, Payments b1a84d20 e Funnel80bb1848. Portanto045/052 e credencial
+ainda não estão nos binários; não declarar homologação por presença de variável.
+P1-02 externa, P1-05 em andamento. P1-09 também permanece em andamento.
+
+**P1-09 — qualificação remota posterior à entrega, sem aceite integrado.**
+f1e2417e6 tem CI completo verde46866229637, incluindo correções051/e906;
+Railway confirma SUCCESS nesse SHA também em Admin70457d0c e Messaging39a48c2b.
+Isso atualiza a limitação de CI cancelado do repasse. Não executou seed dos
+quatro templates, concessão/e-mail real ou corte P1-03. Mantido503 quando a
+dependência está indisponível, conforme contrato Members; não trocar por424
+apenas para contornar circuit breaker. Erros genéricos já sanitizados pela
+coordenação. Cortesia institucional continua separada, inalterada e fora da
+oferta familiar desta fase; revisar na fase2. Aceite P1-02/P1-03/P1-10 pendente.
+
+**02/12 — reserva root: credencial exclusiva de entrega da P1-05.**
+052 unidades1/2 publicadas ec5f1377d e050c847a7; gates novos em andamento.
+Próximo ajuste é a pendência de segurança já registrada: Members entrega ainda
+aceita token genérico compartilhado. Reservados somente commerce.composition,
+commerce-fulfillment.routes/test, nova propriedade opcional do env Members,
+family-order-routes/config Gateway e manifesto Railway. Sem migration nem
+mudanças na composição principal/autoridade da P1-02. Token exclusivo
+MEMBERS_COMMERCE_DELIVERY_TOKEN, sem fallback, só Gateway/Members. Provas e
+implantação no plano2026-12-02-credencial-entrega-comercial-p1-05.md.
+
 **02/12 — root:052 unidade2 revisada no código.**
 Retry explícito da mesma primeira cobrança de4850, renovação9700 e cycles0;
 chargeAmount em todas as cercas, inclusive confirmação transacional. Exige

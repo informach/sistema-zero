@@ -9,7 +9,7 @@ import { DrizzlePurchaseFulfillmentRepository } from './infrastructure/persisten
 export function commerceFulfillmentHttpDeps(input: {
   db: Database
   clock: () => Date
-  env: Readonly<{ INTERNAL_API_TOKEN?: string }>
+  env: Readonly<{ MEMBERS_COMMERCE_DELIVERY_TOKEN?: string }>
 }) {
   return {
     commerceFulfillment: {
@@ -17,7 +17,7 @@ export function commerceFulfillmentHttpDeps(input: {
         purchases: new DrizzlePurchaseFulfillmentRepository(input.db),
         clock: input.clock,
       }),
-      internalToken: input.env.INTERNAL_API_TOKEN,
+      deliveryToken: input.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
     },
   }
 }

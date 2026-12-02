@@ -9,19 +9,20 @@ import { assertInternalCaller } from '../auth'
 
 /**
  * Entrega de componentes comprados (P1-05). Só o funil, pelo Gateway (HMAC do consumer `funnel`
- * e token interno injetado). Nenhum cabeçalho de identidade do navegador é aceito.
+ * e credencial exclusiva injetada). O token genérico de outras rotas não serve para entregar compras.
  */
 export function commerceFulfillmentRoutes(deps: {
   service: FulfillPurchasedComponentsService
-  internalToken: string | undefined
+  deliveryToken: string | undefined
 }) {
   return new Elysia({ prefix: '/members/internal/commerce' })
-    .onTransform(({ headers }) => {
-      if (!deps.internalToken) throw new UnauthorizedError('Entrega interna não configurada.')
-      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+    .onTransform(({ headers, set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+      if (!deps.deliveryToken) throw new UnauthorizedError('Entrega interna não configurada.')
+      assertInternalCaller(headers['x-internal-token'], deps.deliveryToken)
       if (headers['x-consumer-id'] !== 'funnel')
         throw new UnauthorizedError('Só o funil entrega compras.')
-      if (Object.keys(headers).some((name) => name.startsWith('x-auth-')))
+      if (headers.authorization || Object.keys(headers).some((name) => name.startsWith('x-auth-')))
         throw new UnauthorizedError('Use o contexto interno da entrega.')
     })
     .onAfterHandle(({ set }) => {

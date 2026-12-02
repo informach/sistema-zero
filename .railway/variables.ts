@@ -539,7 +539,13 @@ const extra: Record<string, Record<string, string[]>> = {
     // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno
     // ficam fora da lista comum (a produção não tem as variáveis). Lote 11: o segredo do
     // consumidor HMAC `institutions` (o MESMO do serviço).
-    'api-gateway': ['INSTITUTIONS_HMAC_SECRET', 'INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
+    'api-gateway': [
+      'INSTITUTIONS_HMAC_SECRET',
+      'INSTITUTIONS_INTERNAL_TOKEN',
+      'INSTITUTIONS_URL',
+      // P1-05: par exclusivo Gateway/Members criado só no staging, sem deploy.
+      'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    ],
     fiscal: [],
     marketing: [],
     auth: ['ADULT_REMOVAL_V2_ENABLED', 'HUB_BASE_URL', 'HUB_INTERNAL_TOKEN'],
@@ -553,7 +559,12 @@ const extra: Record<string, Record<string, string[]>> = {
     community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
-    members: ['CENARIOS_MODO', 'CENARIOS_REGIOES', 'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL'],
+    members: [
+      'CENARIOS_MODO',
+      'CENARIOS_REGIOES',
+      'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
+      'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    ],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],

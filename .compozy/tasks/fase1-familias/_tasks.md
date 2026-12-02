@@ -1,5 +1,11 @@
 # Implementação da fase 1
 
+02/12: credencial exclusiva comercial revisada na fonte; Members3/30, Gateway
+130/778 e probe3/65 verdes. Par staging criado sem deploy; runtime aindaf1e,
+novo SHA/gates/convergência pendentes.050 quatro tipos/sete SQL verdes, CIgeral
+em fila. CI completof1e verde e serviços confirmados, incluindo Bolsas; P1-09
+continua em andamento por seed/corte/integração. P1-02 permanece externa.
+
 02/12:052 unidade2 revisada no código: retry consentido da primeira descontada,
 mesma cobrança e prova canônica/preço futuro. SQL34/130; regressão232/978 e
 524/1616 verdes, revisão limpa. Novo SHA/gates/rollout e aceite pendentes.

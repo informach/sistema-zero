@@ -1550,6 +1550,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_commercial_delivery_credential",
+          "plan": "docs/superpowers/plans/2026-12-02-credencial-entrega-comercial-p1-05.md",
+          "membersHttpEnvComposition": { "passed": 3, "failed": 0, "assertions": 30 },
+          "gatewayRegression": { "passed": 130, "failed": 0, "assertions": 778 },
+          "threeServiceProbe": { "passed": 3, "failed": 0, "assertions": 65 },
+          "scope": "Dedicated credential only Gateway/Members, no generic fallback, HMAC Funnel plus strip/inject and no user context. Independent review clean; no DDL or real grants/charges. Staging pair provisioned skipDeploys=true, Gateway references Members; names confirmed with redacted values. Manifest only staging, production untouched. New source gates and actual runtime convergence required. Financial services confirmed SUCCESS f1e2417e6, not this source. 050c847a7 passed four types46886191503 and seven SQL46886191544; full CI queued, no bypass."
+        },
+        {
           "kind": "coordinator_recoverable_first_charge_setup_unit1",
           "plan": "docs/superpowers/plans/2026-12-02-primeira-cobranca-recuperavel-p1-05.md",
           "review": ".compozy/tasks/fase1-familias/reviews-052/issue_001.md",
@@ -1714,8 +1722,8 @@
       ],
       "limitations": [
         "Full coordinator review pending; integrated dependencies P1-02/P1-03 and complete P1-05 scenarios remain required.",
-        "reviews052/001: existing FirstChargeSetup cancels recoverable first charge or unknown attempt after24h; root corrects next. Sale remains disabled.",
-        "Dedicated delivery credential and qualification of legacy recurring contracts without recoverable first-charge origin remain required before release; new period-source remote gates and actual runtime SHA still pending."
+        "reviews052/001 corrected in ec5f1377d/050c847a7 with independent review, four types46886191503 and seven SQL46886191544 green. Current full CI and rollout, historical cancellation inventory and integrated acceptance remain pending. Sale remains disabled.",
+        "Dedicated delivery credential corrected in source and provisioned only in staging without deploy; new source gates and Gateway/Members runtime convergence remain required. Legacy recurring contracts without recoverable first-charge origin still require qualification. Runtime confirmed f1e2417e6 in financial services; it excludes later045/052 changes."
       ]
     },
     {
@@ -1756,6 +1764,18 @@
       "acceptance": ["T01", "T02", "T17"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "scholarship_full_ci_and_runtime_source_qualification",
+          "qualifiedCommit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+          "fullCiRun": 46866229637,
+          "fullCiResult": "success_including_deploy_staging",
+          "runtime": {
+            "members": "fb656595-6fa8-4ee1-bd09-54a0981ae6dd",
+            "admin": "70457d0c-d793-43b9-b4b8-c88ccf442124",
+            "messaging": "39a48c2b-5bb2-47f0-ae60-8818566e3647"
+          },
+          "scope": "Readonly Railway confirms SUCCESS at qualified SHA containing review051/e906 corrections. No template seed, real scholarship, message, P1-03 cutover or integrated P1-02/P1-03/P1-10 acceptance. Keep 503 standard dependency semantics; institutional courtesy separate and unchanged for phase2. P1-09 remains in_progress."
+        },
         {
           "kind": "scholarship_global_ci_test_remediation",
           "qualifiedCommit": "5ba73e5d4b515cf9fb4102ede83924ef8f6dd3a6",

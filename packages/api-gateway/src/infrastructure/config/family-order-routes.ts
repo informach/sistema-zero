@@ -1,13 +1,29 @@
+import { z } from 'zod'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 
 /**
  * Pedido familiar (P1-05): só o consumer `funnel` (HMAC) chega à entrega de componentes no Members
- * (token interno injetado) e à aplicação de crédito no Payments (HMAC re-assinado, escopo do
+ * (credencial exclusiva injetada) e à aplicação de crédito no Payments (HMAC re-assinado, escopo do
  * próprio consumidor). Nada disso é exposto ao navegador.
  */
-export function familyOrderGatewayRoutes(membersTransforms: Route['transforms']): Route[] {
+export function familyOrderGatewayRoutes(
+  input: { deliveryToken?: string; membersInternalToken?: string } = {},
+): Route[] {
+  const parsed = z
+    .string()
+    .min(32)
+    .regex(/^[!-~]+$/)
+    .optional()
+    .safeParse(input.deliveryToken)
+  if (!parsed.success || (parsed.data && parsed.data === input.membersInternalToken))
+    throw new Error(
+      'Credencial comercial inválida: exige segredo exclusivo com ao menos 32 caracteres.',
+    )
+  const deliveryTransforms: Route['transforms'] = parsed.data
+    ? [{ type: 'header-inject', options: { headers: { 'x-internal-token': parsed.data } } }]
+    : []
   const funnelOnly: Route['auth'] = {
     required: true,
     mode: 'any',
@@ -21,7 +37,7 @@ export function familyOrderGatewayRoutes(membersTransforms: Route['transforms'])
       pathPattern: `/members/internal/commerce/${path}`,
       service: 'members',
       auth: funnelOnly,
-      transforms: membersTransforms,
+      transforms: deliveryTransforms,
       maxBodyBytes: 65_536,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     })),

@@ -191,9 +191,20 @@ de configuração próprio, mas não estão nesse percurso.
 | C1 | P1-06/P1-07 | Emissão de crédito e razão completo | `issue()` sem rota. Ninguém tem crédito na staging. |
 | A1 | P1-21 | Venda ativada | `FAMILY_COMMERCE_ENABLED=false`. |
 
-**Pendência de segurança/implantação:** um token próprio para a rota de
-entrega do Members. Hoje ela aceita o `INTERNAL_API_TOKEN` geral, que Auth e Hub também têm, e o
-`x-consumer-id` é só um cabeçalho. Um token próprio exige variável nova no Railway.
+**Credencial exclusiva, fonte corrigida; implantação pendente:**
+`MEMBERS_COMMERCE_DELIVERY_TOKEN` substitui o token geral somente nas duas rotas
+de entrega/seleção do Members. Gateway autentica HMAC Funnel, remove qualquer
+token/identidade recebidos e injeta o dedicado. Members não aceita token geral,
+Bearer, identidade de usuário ou ausência de configuração. Segredo curto/vazio
+ou reutilizado em outra finalidade recusa o boot; nenhuma autorização por um
+`x-consumer-id` isolado. Sem fallback para INTERNAL_API_TOKEN.
+
+O par foi criado só na staging, sem deploy/reinício. Gateway referencia o segredo
+do Members; Auth/Hub/Funnel não o recebem. Manifesto preserva apenas staging;
+produção precisa provisionamento próprio no corte. Conferir gates do novo SHA,
+binários dos dois serviços e negativas HTTP antes do aceite. Runtime conferido
+em f1e2417e6 ainda usa o contrato anterior. Plano e provas:
+`2026-12-02-credencial-entrega-comercial-p1-05.md`.
 
 **Fora desta etapa:** telas do checkout e do "pagamento confirmado, liberando acesso" (P1-18);
 carência, troca e cancelamento (P1-06); estorno (`payment.refunded`) e crédito recorrente

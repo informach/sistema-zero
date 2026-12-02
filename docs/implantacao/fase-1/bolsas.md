@@ -116,6 +116,14 @@ Nenhuma mudança nas tabelas de direitos: `access_grant_sources` já aceitava `s
 
 ## Dependências e pendências (sem simulação)
 
+Conferência posterior ao repasse: CI completo46866229637 passou em f1e2417e6,
+que contém as correções051/e906. Railway confirmou esse SHA SUCCESS no Members,
+Admin e Messaging. Isso qualifica fonte/CI desses ajustes; não comprova seed,
+acesso final, cenários familiares ou entrega de mensagens. P1-09 segue em andamento.
+Indisponibilidade de dependência conserva503 no padrão Members, sem424 para
+evitar circuit breaker. A cortesia institucional não compõe a oferta familiar
+nem o orçamento das bolsas SZ; sua revisão pertence à fase2.
+
 | Item | Dono | Situação |
 |---|---|---|
 | Acesso de fato pela fonte `scholarship` | P1-03 | fonte real gravada; P1-03 ainda em sombra |

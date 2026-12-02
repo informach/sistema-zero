@@ -1,5 +1,13 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — entrega comercial com credencial exclusiva revisada na fonte.**
+Members3/30, Gateway130/778 e probe3DB3/65 exit0; revisão limpa, sem DDL.
+Novo token criado só staging/skipDeploys, manifesto apenas staging. Convergência
+pendente: quatro serviços financeiros ainda em f1e2417e6 SUCCESS. Esse SHA teve
+CI46866229637 verde; Admin/Messaging também nesse SHA. P1-09 continua aberta
+por integração/seed/corte, P1-05 por novo SHA/gates/legados/aceite real.050 passou
+quatro tipos46886191503 e sete SQL46886191544, CI geral em fila. P1-02 externa.
+
 **02/12 —052 unidade2 fonte revisada, gates/implantação pendentes.**
 Primeira recusada com desconto/zero ciclos passa no retry explícito pelo valor
 correto, sem alterar renovação, repetir POST incerto ou consentimento. SQL34/130;
