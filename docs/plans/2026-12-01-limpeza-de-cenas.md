@@ -1,82 +1,56 @@
-# Limpeza de cenas sem uso — plano de implementação
+# Limpeza de cenas sem uso — plano e estado atual
 
-> Execução nesta sessão com executing-plans. Pedido da usuária: fazer a limpeza, preservando as cenas novas de Meu Jeito. Sem nova rodada de confirmação para o escopo autorizado.
+A staging avançou para 65b216fb7 com o acompanhamento parental da outra frente. A inconsistência [profileId]/[id] que impedia iniciar o Next foi corrigida por essa própria frente; nenhuma correção duplicada foi publicada. Paridade novamente aprovada. Foi preservado o orçamento de 120s exclusivamente no beforeAll de migração do fixture avatar da staging, necessário ao histórico adicional dela; asserções, proteção de clientes e runtime permanecem iguais. Essa adaptação de staging foi revisada e congelada no verificador, sem alterar a candidata de produção.
 
-**Goal:** retirar cenas comprovadamente sem vínculo nos manifestos atuais, no catálogo cadastrado, rascunhos e histórico consultado, e promover a versão validada.
+## Estado
 
-**Architecture:** catálogo canônico de cenas e motor/player coerentes, removendo os casos e módulos exclusivos; componentes compartilhados permanecem apenas onde referenciados por cenas mantidas. Os84manifestos de staging984273ef são a referência editorial; nenhuma importação/edição/publicação de curso nos ambientes.
+A candidata final do PR312 é b9e8dd2bc5402f82765064cdba61e8d4bbba98cc. CI oficial [46801183949](https://github.com/informach/sistema-zero/actions/runs/46801183949) aprovado nos 17 grupos; plano Railway [46801183956](https://github.com/informach/sistema-zero/actions/runs/46801183956) aprovado, vazio e sem alterações destrutivas. A limpeza e a correção CORS ainda não foram publicadas.
 
-**Tech Stack:** TypeScript, Core, member-shell, Admin, Members, GitHub Actions e controlador Railway.
+Todo o código funcional correspondente já está na staging. A correção dos três fixtures de banco foi integrada pelo PR316, merge 21589713cf5025287d6db9eb66d66b6e3666fd05, preservando os fixtures adicionais da frente de Famílias. A implantação da staging ainda pode estar atrás de sua branch. O checkout limpo de integração é C:/Users/tocha/projects/sistema-zero-staging-parity; os 54 commits e o WIP do checkout compartilhado permanecem preservados.
 
-**Spec:** ../../.audits/architectural-analysis-2026-12-01-cenas-manifestos.md e leituras readonly em .cache/scene-cleanup-20261201.
+## Escopo concluído no código
 
-## Restrições
+- [x] Conferir todos os 84 manifestos atuais da staging, incluindo as oito cenas novas de Meu Jeito e suas 24 previsões.
+- [x] Consultar aulas ativas/arquivadas, rascunhos/revisões, tentativas/progresso e snapshots dos dois ambientes; conexão readonly, SELECT limitado a três segundos e recusa de truncamento, sem dados de identidade de alunos.
+- [x] Preservar copy-vs-original e lives por uso real. Retirar 29 cenas e três quizzes sem vínculo, 50 comandos e seis conexões exclusivos, seletores/DTOs/motor e componentes privados sem consumidores.
+- [x] Manter 52 cenas e 67 previsões. Preservar leitores dos estados já guardados e controles compartilhados ainda usados. Remover geradores, prévia Jardim e autoria antigos substituídos, sem aliases, stubs ou flags que reabram a versão retirada.
+- [x] Atualizar as provas genéricas Kids para cenas mantidas, conservando verificações de HUD, toque, controles acessíveis e relógio; retirar somente provas exclusivas das cenas aposentadas.
+- [x] Sincronizar fontes/roteiros/derivados dos dois cursos e o inventário derivado do repertório. Manter 63 manifestos produtivos; nenhuma importação ou publicação de curso.
+- [x] Integrar o mesmo código à staging, preservando Famílias/Escolas, seus fixtures adicionais e o corpus editorial maior.
+- [ ] Concluir CI oficial final, promoção canônica e aceite publicado da limpeza e CORS.
+- [ ] Registrar recibos finais e sincronizar documentação remota.
 
-- Builds, instalações, testes, geração e tipos somente no GitHub. Edição/Git/consultas leves locais.
-- Não tocar a aba original do Pinta, WIP compartilhado, campanhas, certificados, Jornada4 ou distribuição Python.
-- Base isolada original: main d31741126; integrar a promoção do quarto63db485727 antes do CI final. Não copiar a frente inteira de Famílias para produção. A main fica fixa durante as ondas do quarto.
-- Não publicar/importar cursos nem apagar dados dos ambientes. Migração SQL não prevista.
-- Preservar copy-vs-original (aula/rascunho ativo na staging) e lives (bloco arquivado), identificados por consulta real.
+## IDs retirados
 
-## Etapas
+Cenas: aim, axis-z, camera, camera-3d, circle-collision, contact, cooldown, delta-time, diagonal, enemy-type, entity-state, fill-stroke, frames, group-loop, hold-vs-press, mesh, motion-amount, onion-skin, pick-ray, pixel-vector, pool, published-copy, same-rules-new-skin, shading, sheet-vs-sprite, symmetry, tilemap, two-clocks e unique-names.
 
-- [x] Conferir os84manifestos, incluindo Meu Jeito novo:8cenas e24previsões.
-- [x] Consultar lesson_blocks (incluindo arquivados), lesson_drafts.document/previous_document, respostas/resultados de learning_attempts e lesson_block_progress e snapshots de course_publication_jobs nos dois ambientes. Nenhuma identidade de aluno lida. Timeout3s por SELECT, conexão readonly.
-- [x] Conferir a fonte remota por Git, sem substituir arquivos locais em uso. Checkout compartilhado preservado com54 commits exclusivos e alterações locais. Usar checkout isolado para a integração.
-- [x] Registrar o inventário dos84manifestos em usage-policy.json. Na candidata de produção, manter63 arquivos e atualizar apenas os8 do Meu Jeito e a aula2 do Jardim que citavam cenas retiradas;21 manifestos novos e18 outras revisões editoriais continuam somente na staging. Isso evita antecipar conteúdo fora do pedido.
-- [x] Remover os29IDs abaixo e3quizzes dos catálogos, mapas,50 ações específicas, motor, perguntas, DTOs/seletores e componentes exclusivos. Excluir somente os testes exclusivos das cenas retiradas. Campos serializados de estados antigos permanecem leitores compatíveis; nenhum export/stub/flag reabre cenas retiradas. Relógio preciso do Farol preservado por ter uso atual.
-- [x] Adicionar prova de catálogo:52cenas (50de manifesto+2compatíveis em uso),67previsões, rejeição dos32IDs retirados e aceitação das8cenas novas de Meu Jeito. Quatro consumidores tipados e28 percursos de navegador aprovados em46749554644.
-- [x] Qualificar a retirada isolada:46757646284 aprovou os quatro consumidores em tipos,10.120 testes e28 percursos de navegador; falhou somente na formatação de duas listas JSON, corrigidas. Sete provas HTTP de rejeição e igualdade entre conexões e consumidores reais. Leitores de estados anteriores preservados.
-- [ ] Qualificar a candidata integrada à produção63db485727 e a correção CORS descoberta no aceite Kids. Em46761450174, quatro tipos aprovados,3.545 testes Core,2.524 Members e1.116 Admin aprovados; Shell3.016 aprovados e uma expectativa antiga de URL, corrigida e repetida com19 testes em46762990532. O preparo/estilo passou. O navegador daquela rodada não começou por resolução do binário Playwright no diretório raiz; repetição exclusiva46762226988 usa o workspace correto e a mesma fonte. Não contar as rodadas como integralmente verdes antes desse resultado.
-- [ ] Qualificar testes/tipos dirigidos, CI integral, plano Railway vazio e equivalência na candidata exata. Fazer merge commit com árvore igual à aprovada.
-- [ ] Integrar o mesmo código na staging antes da promoção produtiva, preservando a frente concorrente e sem publicar cursos. Depois da conclusão da onda do quarto, executar as ondas canônicas necessárias pelos serviços efetivamente afetados; aguardar saúde e REMOVED dos anteriores. Repetir leituras de preservação e saúde pública.
-- [ ] Atualizar plano, auditoria e recibo com números efetivos e limitações.
+Quizzes: jardim-height, jardim-memory e jardim-view.
 
-## Cenas a remover
+## Qualificação
 
-- `aim`
-- `axis-z`
-- `camera`
-- `camera-3d`
-- `circle-collision`
-- `contact`
-- `cooldown`
-- `delta-time`
-- `diagonal`
-- `enemy-type`
-- `entity-state`
-- `fill-stroke`
-- `frames`
-- `group-loop`
-- `hold-vs-press`
-- `mesh`
-- `motion-amount`
-- `onion-skin`
-- `pick-ray`
-- `pixel-vector`
-- `pool`
-- `published-copy`
-- `same-rules-new-skin`
-- `shading`
-- `sheet-vs-sprite`
-- `symmetry`
-- `tilemap`
-- `two-clocks`
-- `unique-names`
+- R2: [46705622416](https://github.com/informach/sistema-zero/actions/runs/46705622416), catálogo idêntico e hashes dos arquivos novos verificados.
+- Quarto: [46720918526](https://github.com/informach/sistema-zero/actions/runs/46720918526), 178 testes, seis consumidores tipados e build; [46725290978](https://github.com/informach/sistema-zero/actions/runs/46725290978), cinco percursos e 120 assets privados, sem escrita.
+- Kids: [46768137826](https://github.com/informach/sistema-zero/actions/runs/46768137826), tipos, 1.723 testes e estilo.
+- Autoria: [46788204728](https://github.com/informach/sistema-zero/actions/runs/46788204728), 1.022 testes Docs, 3.545 Core, 1.369 Blockly, tipos Studio, 51 manifestos sem avisos, 305 clipes/63 aulas sem erro e estilo integral.
+- Staging/autoria: [46787666381](https://github.com/informach/sistema-zero/actions/runs/46787666381), 1.232 testes; prévia antiga Jardim retirada pelo PR315.
+- Repertório: [46789418710](https://github.com/informach/sistema-zero/actions/runs/46789418710), 2.870 testes Arquipélago, tipos/build e navegador com IndexedDB, conflito, duas abas, física e construção. Somente a fonte Meu Jeito mudou; 128 atividades preservadas.
+- CORS: [46764390386](https://github.com/informach/sistema-zero/actions/runs/46764390386), Comunidade → Kids → Comunidade → Kids com cache normal e R2 real: quatro GET200, conteúdo idêntico, origem correta, URLs distintas entre aplicativos e estáveis dentro de cada aplicativo; nenhuma escrita.
+- Banco Members: [46799385324](https://github.com/informach/sistema-zero/actions/runs/46799385324), estilo/tipos e 572 testes reais aprovados. Três suítes agora possuem bancos descartáveis separados; restauração usa a posição livre5 com índice único real. Proteção contra clientes conectados e asserções preservadas; nenhum runtime alterado. A prova complementar [46801182652](https://github.com/informach/sistema-zero/actions/runs/46801182652) passou em toda a seção SQL canônica: Fiscal, Payments, Messaging, entregas Python, Members, Pensa, Referrals, preço anual, separação comercial, Helpdesk, Marketing e Auth; zero falhas. Todos os pré-requisitos foram conservados e o Chromium exato do Pensa foi instalado no runner. Não substitui o CI oficial.
 
-Previsões: `jardim-height`, `jardim-memory`, `jardim-view`.
+O CI anterior 46790493784 passou nos 16 grupos especializados e nas suítes gerais anteriores ao banco, mas falhou em dois fixtures SQL; por isso não foi promovido. A candidata final altera quatro fixtures e metadados, sem mudança adicional de runtime. A nova rodada integral é obrigatória; a prova SQL complementar não a substitui.
 
-## Arquivos e verificações
+Última consulta readonly: 297/304 cursos em produção/staging, zero referências aos IDs retirados, nenhuma escrita ou alteração de cargas/metadados. O recibo current-usage-gate.json será renovado antes da promoção.
 
-Core: src/learning/scene/{actions,catalog,cast,engine,evaluate,index,questions,readout,state,nucleo}.ts e módulos auxiliares atingidos, manifest-quiz.ts. Shell: componentes scene-*, scene-livre e quiz-jardim/prediction-quiz. Admin/Members: seletores e contratos de cenas/ações. Alterações a verificar por referências reais, não pela coincidência de nomes como camera em motores do Studio/Molda.
+## Próximos passos
 
-Qualificação remota na branch operacional ops/scene-pruning-20261201, workflow scene-pruning.yml: Core/Shell/Members/Admin e seus tipos, inventário completo e28 ensaios das cenas mantidas. Os gates oficiais permanecem integrais. Nenhuma exclusão de lint ou teste de cena mantida.
+1. Exigir o CI oficial integral na candidata exata; prova SQL complementar já aprovada; conferir paridade com a staging atual e repetir as consultas readonly de uso.
+2. Fazer merge normal do PR312, exigindo a árvore aprovada. Publicar Members/Auth pelo controlador canônico e conferir Jornada4 e preservação das casas, sem escrever dados.
+3. Publicar Arquipélago API, Gateway, Kids, Comunidade e Admin pelo mesmo controlador; aguardar saúde e retirada dos predecessores.
+4. Repetir o aceite publicado Comunidade/Construir e Kids/Meu quarto com cache normal, sem comprar, posicionar ou salvar peças; verificar modelos carregados e erros de console.
+5. Registrar os recibos finais e sincronizar estes documentos com a staging por integração normal, preservando as frentes concorrentes. Não considerar o aceite Kids concluído antes dessa repetição.
 
-Consulta readonly repetida às22:15UTC:297 cursos em produção e304 na staging; zero referências aos32IDs retirados em aulas ativas/arquivadas, rascunhos/revisões, respostas/resultados e snapshots. Nenhuma escrita, truncagem ou mudança nas cargas/metadados comparados. Recibo local .cache/scene-cleanup-20261201/current-usage-gate.json. Repetir se houver intervalo relevante antes da promoção.
+## Restrições e referências
 
+Nenhum processo pesado local; execução somente no GitHub. Checkout compartilhado, aba Pinta com trabalho não salvo, campanhas, certificados, Jornada4 e distribuição Python preservados. Nenhuma migração SQL de produto, edição ou publicação de cursos nesta entrega. Code-only: os leitores históricos necessários à continuidade de dados guardados não são uma segunda interface de autoria.
 
-### Cobertura Kids atualizada
-
-Qualificação46768137826 aprovada: tipos Kids, suíte completa1.723 testes/9.659 asserções e estilo integral. A rodada46766961719 tinha1.722 aprovados e uma contagem antiga de conexões: agora o teste exige exatamente13, contando duplicatas entre cenas, e continua verificando todos os controles abertos/fechados e seus motivos acessíveis. Fixtures genéricos de HUD, escolha de valor, slider, indicador de tempo e tamanho de toque usam cenas mantidas. Testes exclusivos das cenas retiradas e o módulo de testes inteiramente aposentado foram removidos. Sem aliases, reabertura dos IDs antigos ou exclusões de gates.
-
-O CI integral anterior46764119675 terminou com os14 demais grupos aprovados; typecheck-2 e E2E Kids falharam pelos fixtures retirados e o agregado ci foi barrado pelo gate de tipos. A nova candidata corrige esses fixtures e precisa passar uma rodada integral nova antes da promoção. A prova CORS de navegador46764390386 passou; o aceite publicado ainda será repetido após o deploy.
+Auditoria: ../../.audits/architectural-analysis-2026-12-01-cenas-manifestos.md. Recibo público: ../qa/scene-cleanup-20261201/candidate-qualification.json. Política completa de uso: ../qa/scene-cleanup-20261201/usage-policy.json. Dados privados: .cache/scene-cleanup-20261201 e .cache/morada-trofeus-20261201.
