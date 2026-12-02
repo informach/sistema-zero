@@ -6,14 +6,20 @@ import {
 } from '@sistemazero/core/multiplayer'
 import * as Blockly from 'blockly/core'
 import { multiplayerBlocks } from '../../../official-extensions/multiplayer/blocks'
+import { MULTIPLAYER_PALETTE } from '../../../official-extensions/multiplayer/toolbox'
 import { orderPythonAuthoringCodecs } from '../../blocks/authoring'
 import { registerPythonBlocks } from '../../blocks/blockly'
 import { pythonSemanticTree } from '../../blocks/nodes'
-import { PYTHON_PALETTE_GROUPS } from '../../blocks/paletteGroups'
-import { describePythonCatalog } from '../../blocks/selection'
+import { PYTHON_PALETTE_GROUPS, pythonCategoryLabel } from '../../blocks/paletteGroups'
+import { pythonToolboxCategories } from '../../blocks/paletteToolbox'
+import { describePythonCatalog, sortPythonCatalog } from '../../blocks/selection'
 import { PYTHON_PYGAME_CODECS } from '../pygame/catalog'
 import { codecsFor, throughBlocks, visualSummary } from './__tests__/harness'
-import { PYTHON_MULTIPLAYER_CODECS, pythonMultiplayerOperation } from './catalog'
+import {
+  PYTHON_MULTIPLAYER_CODECS,
+  PYTHON_MULTIPLAYER_PALETTE,
+  pythonMultiplayerOperation,
+} from './catalog'
 
 const OPERATIONS = Object.keys(MULTIPLAYER_OPERATIONS) as MultiplayerOperationName[]
 
@@ -58,11 +64,11 @@ describe('catálogo Python do Multiplayer', () => {
 
   test('os valores da regra se explicam em palavras, sem mostrar o dicionário do código', () => {
     const values = PYTHON_MULTIPLAYER_CODECS.filter((codec) => codec.match?.kinds?.includes('Dict'))
-    expect(values.map((codec) => codec.id)).toEqual([
-      'sz_py_multiplayer_rule_literal',
+    expect(values.map((codec) => codec.id).sort()).toEqual([
       'sz_py_multiplayer_rule_binary',
-      'sz_py_multiplayer_rule_not',
       'sz_py_multiplayer_rule_iterator_player',
+      'sz_py_multiplayer_rule_literal',
+      'sz_py_multiplayer_rule_not',
     ])
     registerPythonBlocks(PYTHON_MULTIPLAYER_CODECS)
     const workspace = new Blockly.Workspace()
@@ -114,6 +120,205 @@ describe('catálogo Python do Multiplayer', () => {
     expect(withMultiplayer.slice(0, PYTHON_MULTIPLAYER_CODECS.length)).toEqual(
       PYTHON_MULTIPLAYER_CODECS.map((codec) => codec.id),
     )
+  })
+})
+
+// ------------------------------------------------------------------ a mesma paleta do JavaScript
+
+const codecById = new Map(PYTHON_MULTIPLAYER_CODECS.map((codec) => [codec.id, codec]))
+const visible = PYTHON_MULTIPLAYER_CODECS.filter((codec) => !codec.hidden)
+const screenId = (op: string) => `sz_py_multiplayer_${op}`
+const ruleId = (op: string) => `sz_py_multiplayer_rules_${op}`
+/** As operações que rodam na tela E na regra: no Python, a forma na regra é outra linha. */
+const BOTH_PLACES = OPERATIONS.filter(
+  (op) => codecById.has(screenId(op)) && codecById.has(ruleId(op)),
+)
+/** O bloco principal de cada operação: a forma da tela quando existe (o JavaScript mostra essa). */
+const mainId = (op: string) => (codecById.has(screenId(op)) ? screenId(op) : ruleId(op))
+const VALUE_PIECES = [
+  'sz_py_multiplayer_rule_iterator_player',
+  'sz_py_multiplayer_rule_literal',
+  'sz_py_multiplayer_rule_binary',
+  'sz_py_multiplayer_rule_not',
+]
+const withoutIcon = (name: string) => name.replace(/^\S+\s/u, '')
+
+describe('a paleta Python do Multiplayer é a do JavaScript', () => {
+  test('as mesmas cinco subcategorias, com os mesmos ícones, e as seções do JavaScript', () => {
+    const javascript = MULTIPLAYER_PALETTE.map((family) => family.name)
+    expect(javascript).toHaveLength(5)
+    expect(
+      PYTHON_PALETTE_GROUPS.multiplayer.categories.map(([name]) =>
+        pythonCategoryLabel('multiplayer', name),
+      ),
+    ).toEqual(javascript)
+    expect(PYTHON_MULTIPLAYER_PALETTE.map((family) => family.name)).toEqual(
+      javascript.map(withoutIcon) as (typeof PYTHON_MULTIPLAYER_PALETTE)[number]['name'][],
+    )
+    for (const [index, family] of MULTIPLAYER_PALETTE.entries()) {
+      const python = PYTHON_MULTIPLAYER_PALETTE[index]!.sections.map((section) => section.name)
+      const javascriptSections = family.sections.map((section) => section.name)
+      // As seções do JavaScript, na mesma ordem relativa (o Python pode ter a de regras a mais).
+      expect(
+        python.filter((name) => javascriptSections.includes(name)),
+        family.name,
+      ).toEqual(javascriptSections)
+    }
+  })
+
+  test('cada bloco JavaScript tem o bloco Python da mesma operação, no mesmo lugar e ordem', () => {
+    for (const [index, family] of MULTIPLAYER_PALETTE.entries()) {
+      const python = PYTHON_MULTIPLAYER_PALETTE[index]!
+      for (const section of family.sections) {
+        const ops = section.types.map((type) => type.slice('multiplayer_'.length))
+        const ids = python.sections.find((item) => item.name === section.name)!.ids
+        expect(ids.slice(0, ops.length), `${family.name} › ${section.name}`).toEqual(
+          ops.map(mainId),
+        )
+      }
+    }
+    // Um bloco principal por operação, cada um num lugar só.
+    const mains = OPERATIONS.map(mainId)
+    expect(new Set(mains).size).toBe(31)
+    for (const id of mains) expect(codecById.get(id)?.hidden, id).toBeUndefined()
+  })
+
+  test('além dos 31, só a forma na regra e as peças de valor, ao lado do conceito', () => {
+    expect([...BOTH_PLACES].sort()).toEqual(
+      [
+        'bind_player',
+        'current_player',
+        'for_each_player',
+        'is_connected',
+        'is_my_turn',
+        'my_player',
+        'player_count',
+        'shared_value',
+        'team_score',
+        'use_player_controls',
+      ].sort(),
+    )
+    const mains = new Set(OPERATIONS.map(mainId))
+    const extras = visible.filter((codec) => !mains.has(codec.id)).map((codec) => codec.id)
+    expect(extras.sort()).toEqual([...BOTH_PLACES.map(ruleId), ...VALUE_PIECES].sort())
+    for (const op of BOTH_PLACES) {
+      const screen = codecById.get(screenId(op))!
+      const rule = codecById.get(ruleId(op))!
+      expect(rule.category, op).toBe(screen.category)
+      expect(rule.section, op).toBe(
+        op === 'for_each_player' ? 'Em todos os jogadores' : 'Regras do servidor',
+      )
+    }
+    for (const id of VALUE_PIECES)
+      expect(['Regras do servidor', 'Em todos os jogadores'], id).toContain(
+        codecById.get(id)!.section!,
+      )
+    // Internos: leem documentos e conversões, fora da paleta.
+    expect(
+      PYTHON_MULTIPLAYER_CODECS.filter((codec) => codec.hidden).map((codec) => codec.id),
+    ).toEqual(['sz_py_multiplayer_configure', 'sz_py_multiplayer_define_action_rule_long'])
+    // A conta que resulta (não é a meta): 31 principais, 10 formas na regra e 4 peças.
+    expect(visible).toHaveLength(45)
+    // Todo bloco visível está na árvore, uma vez, e com a categoria e seção dela.
+    const placed = PYTHON_MULTIPLAYER_PALETTE.flatMap((family) =>
+      family.sections.flatMap((section) =>
+        section.ids.map((id) => [id, family.name, section.name] as const),
+      ),
+    )
+    expect(placed.map(([id]) => id)).toEqual(visible.map((codec) => codec.id))
+    for (const [id, category, section] of placed)
+      expect([codecById.get(id)!.category, codecById.get(id)!.section], id).toEqual([
+        category,
+        section,
+      ])
+  })
+
+  test('a forma na regra tem o nome da tela com " (na regra)"; nenhum nome se repete', () => {
+    for (const op of BOTH_PLACES) {
+      const screen = codecById.get(screenId(op))!
+      const rule = codecById.get(ruleId(op))!
+      expect(rule.title, op).toBe(`${screen.title} (na regra)`)
+      expect(rule.help.startsWith('Dentro de uma regra, '), op).toBe(true)
+      expect(screen.help.startsWith('Dentro de uma regra'), op).toBe(false)
+    }
+    const titles = visible.map((codec) => codec.title)
+    expect(new Set(titles).size).toBe(titles.length)
+    // O único par que só difere na maiúscula é o do JavaScript: declarar ("Valor compartilhado
+    // placar visto por…") e ler ("valor compartilhado placar").
+    const lower = new Map<string, string[]>()
+    for (const codec of visible) {
+      const key = codec.title.toLocaleLowerCase('pt-BR')
+      lower.set(key, [...(lower.get(key) ?? []), codec.id])
+    }
+    expect([...lower.values()].filter((ids) => ids.length > 1)).toEqual([
+      ['sz_py_multiplayer_shared_value', 'sz_py_multiplayer_define_shared'],
+    ])
+    const javascriptTitle = (type: string) =>
+      String(multiplayerBlocks.find((block) => block.type === type)?.message0).split(' %')[0]
+    expect(javascriptTitle('multiplayer_shared_value')).toBe(
+      codecById.get('sz_py_multiplayer_shared_value')!.title,
+    )
+    expect(javascriptTitle('multiplayer_define_shared')).toBe(
+      codecById.get('sz_py_multiplayer_define_shared')!.title,
+    )
+    for (const codec of visible) {
+      expect(codec.title, codec.id).not.toMatch(/^na regra|Valores da regra/u)
+      expect(codec.category, codec.id).not.toBe('Valores da regra')
+    }
+  })
+
+  test('cada bloco tem o mesmo tom do bloco JavaScript da sua subcategoria', () => {
+    registerPythonBlocks(PYTHON_MULTIPLAYER_CODECS)
+    const workspace = new Blockly.Workspace()
+    try {
+      const javascriptColour = new Map(
+        multiplayerBlocks.map((block) => [block.type, String(block.colour).toLowerCase()]),
+      )
+      const familyColour = new Map<string, string>()
+      for (const codec of visible) {
+        const colour = workspace.newBlock(codec.id).getColour().toLowerCase()
+        const op = pythonMultiplayerOperation(codec.id)
+        if (op) expect(colour, codec.id).toBe(javascriptColour.get(`multiplayer_${op}`)!)
+        const known = familyColour.get(codec.category)
+        if (known) expect(colour, codec.id).toBe(known)
+        familyColour.set(codec.category, colour)
+      }
+      expect(familyColour.size).toBe(5)
+    } finally {
+      workspace.dispose()
+    }
+  })
+
+  test('cada modelo é lido só pelo próprio bloco entre os do Multiplayer', () => {
+    for (const codec of PYTHON_MULTIPLAYER_CODECS) {
+      const template = codec.defaultNode()
+      const readers = PYTHON_MULTIPLAYER_CODECS.filter((other) => other.decode(template))
+      expect(
+        readers.map((other) => other.id),
+        codec.id,
+      ).toEqual([codec.id])
+    }
+  })
+
+  test('na paleta, Multiplayer › subcategoria › seção, como no JavaScript', () => {
+    const entries = sortPythonCatalog(
+      describePythonCatalog(codecsFor('python-pygame')).filter(
+        (entry) => entry.owner === 'multiplayer' && !entry.hidden,
+      ),
+    )
+    const tree = pythonToolboxCategories(entries, (entry) => ({ kind: 'block', type: entry.id }))
+    type Node = { name?: string; type?: string; contents?: Node[] }
+    const shape = (node: Node): unknown =>
+      node.type ?? { [node.name!]: (node.contents ?? []).map(shape) }
+    expect((tree as Node[]).map(shape)).toEqual([
+      {
+        [PYTHON_PALETTE_GROUPS.multiplayer.label]: PYTHON_MULTIPLAYER_PALETTE.map((family) => ({
+          [pythonCategoryLabel('multiplayer', family.name)]: family.sections.map((section) => ({
+            [section.name]: [...section.ids],
+          })),
+        })),
+      },
+    ])
   })
 })
 

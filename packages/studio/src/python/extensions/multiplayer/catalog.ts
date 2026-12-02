@@ -58,7 +58,6 @@ type Category =
   | 'Cooperação'
   | 'Turnos'
   | 'Ação e competição'
-  | 'Valores da regra'
 
 const CATEGORY_BY_OPERATION: Readonly<Record<MultiplayerOperationName, Category>> = {
   when_started: 'Sala e jogadores',
@@ -174,13 +173,13 @@ const LOCAL_CODECS: PythonBlockCodec[] = [
   local(
     'player_count',
     'quantidade de jogadores',
-    'Quantos jogadores estão na partida, de 1 a 4.',
+    'Quantos jogadores estão na partida agora, de 1 a 4.',
     'value',
   ),
   local(
     'is_connected',
     'jogador está conectado',
-    'Verdadeiro quando esse jogador está na sala com a conexão ativa.',
+    'Verdadeiro quando esse jogador está na sala e com a conexão ativa.',
     'value',
     [pos('player', 'jogador', n(1))],
   ),
@@ -213,20 +212,20 @@ const LOCAL_CODECS: PythonBlockCodec[] = [
   local(
     'round_result',
     'resultado da rodada',
-    'O resultado que o servidor confirmou, para mostrar na sua tela.',
+    'O resultado que o servidor confirmou. Use para mostrar quem venceu na sua tela.',
     'value',
   ),
   local(
     'request_action',
     'Pedir a ação da partida',
-    'Manda um pedido ao servidor. A regra da ação decide se ele vale.',
+    'Manda um pedido ao servidor. A regra da ação decide se ele vale; a sua tela só muda quando o servidor confirma.',
     'statement',
     [pos('action', 'ação', t('coletar')), pos('values', 'valores', () => list())],
   ),
   local(
     'submit_turn',
     'Enviar a jogada',
-    'Manda a sua jogada ao servidor. Ela só vale na sua vez.',
+    'Manda a sua jogada ao servidor. Ela só vale se for a sua vez e se a regra da jogada aceitar.',
     'statement',
     [pos('action', 'jogada', t('jogar')), pos('values', 'valores', () => list())],
   ),
@@ -240,14 +239,14 @@ const LOCAL_CODECS: PythonBlockCodec[] = [
   local(
     'bind_player',
     'Associar ao jogador',
-    'Liga um personagem a um jogador; ele mostra o que o servidor confirmou.',
+    'Liga um personagem a um jogador. Na sua tela, ele mostra o que o servidor confirmou.',
     'statement',
     [pos('target', 'personagem', () => name('heroi')), pos('player', 'jogador', n(1))],
   ),
   local(
     'use_player_controls',
     'Usar os controles do meu jogador',
-    'As teclas mandam só a intenção de andar; o servidor move o personagem.',
+    'Na sua tela, as teclas mandam só a intenção de andar. Quem move o personagem é o servidor.',
     'statement',
     [pos('target', 'personagem', () => name('heroi'))],
   ),
@@ -273,44 +272,44 @@ const rule = (
 
 const myPlayerRule = () => builder('my_player')
 const RULE_CODECS: PythonBlockCodec[] = [
-  rule('my_player', 'na regra: quem pediu', 'Dentro de uma regra, o jogador que pediu a ação.'),
+  rule('my_player', 'meu jogador (na regra)', 'Dentro de uma regra, é o jogador que pediu a ação.'),
   rule(
     'player_count',
-    'na regra: quantidade de jogadores',
+    'quantidade de jogadores (na regra)',
     'Dentro de uma regra, quantos jogadores há na partida.',
   ),
   rule(
     'current_player',
-    'na regra: jogador da vez',
+    'jogador da vez (na regra)',
     'Dentro de uma regra, o jogador que tem a vez.',
   ),
   rule(
     'is_my_turn',
-    'na regra: é a vez de quem pediu',
-    'Dentro de uma regra, verdadeiro quando é a vez de quem pediu.',
+    'é a minha vez (na regra)',
+    'Dentro de uma regra, verdadeiro quando é a vez do jogador que pediu a ação.',
   ),
   rule(
     'is_connected',
-    'na regra: jogador está conectado',
-    'Dentro de uma regra, confere se o jogador está na sala.',
+    'jogador está conectado (na regra)',
+    'Dentro de uma regra, verdadeiro quando o jogador está na sala.',
     [kw('player', 'jogador', myPlayerRule)],
   ),
   rule(
     'shared_value',
-    'na regra: valor compartilhado',
+    'valor compartilhado (na regra)',
     'Dentro de uma regra, o valor compartilhado atual.',
     [kw('fieldId', 'nome do valor', t('placar'))],
   ),
   rule(
     'team_score',
-    'na regra: pontos da equipe',
+    'pontos da equipe (na regra)',
     'Dentro de uma regra, os pontos atuais da equipe.',
     [kw('teamId', 'equipe', t('familia'))],
   ),
   rule(
     'for_each_player',
     'Para cada jogador (na regra)',
-    'Repete os efeitos para cada jogador da sala, no máximo 4.',
+    'Dentro de uma regra, repete os efeitos para cada jogador da sala, no máximo 4.',
     [kw('iteratorId', 'nome do jogador', t('jogador')), kw('body', 'efeitos', () => list())],
   ),
   rule(
@@ -364,7 +363,7 @@ const RULE_CODECS: PythonBlockCodec[] = [
   ),
   rule(
     'use_player_controls',
-    'Usar os controles (na regra)',
+    'Usar os controles do meu jogador (na regra)',
     'Dentro de uma regra, o servidor move o personagem com a direção e o pulo.',
     [
       kw('target', 'personagem', actorTarget),
@@ -727,6 +726,7 @@ const RULE_OPERATORS = [
 
 interface ValueSpec {
   id: string
+  category: Category
   title: string
   help: string
   /** Um exemplo em palavras, sem o dicionário que fica no código. */
@@ -751,7 +751,7 @@ function ruleValueCodec(spec: ValueSpec): PythonBlockCodec {
     id: spec.id,
     owner: OWNER,
     title: spec.title,
-    category: 'Valores da regra',
+    category: spec.category,
     level: 2,
     role: 'value',
     api: spec.example,
@@ -807,6 +807,7 @@ function ruleValueCodec(spec: ValueSpec): PythonBlockCodec {
 const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_literal',
+    category: 'Mundo compartilhado',
     title: 'valor que não muda',
     help: 'Um número, ou verdadeiro ou falso, para usar dentro da regra.',
     example: 'Por exemplo: 3 ou verdadeiro.',
@@ -818,6 +819,7 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_binary',
+    category: 'Mundo compartilhado',
     title: 'comparar ou fazer conta',
     help: 'Compara dois valores, ou faz uma conta com eles, dentro da regra.',
     example: 'Por exemplo: os pontos são iguais a 10, ou os pontos mais 1.',
@@ -842,6 +844,7 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_not',
+    category: 'Mundo compartilhado',
     title: 'o contrário de',
     help: 'Troca verdadeiro por falso, e falso por verdadeiro, dentro da regra.',
     example: 'Por exemplo: o contrário de "a moeda já foi pega".',
@@ -859,6 +862,7 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
   ruleValueCodec({
     id: 'sz_py_multiplayer_rule_iterator_player',
+    category: 'Sala e jogadores',
     title: 'jogador desta repetição',
     help: 'Cada jogador, um por vez, dentro de "Para cada jogador (na regra)".',
     example: 'Por exemplo: dar 1 ponto para cada jogador.',
@@ -876,18 +880,177 @@ const RULE_VALUE_CODECS: PythonBlockCodec[] = [
   }),
 ]
 
+// ------------------------------------------------------------------ paleta (espelho do JavaScript)
+
+export interface PythonMultiplayerPaletteSection {
+  readonly name: 'Na sua tela' | 'Em todos os jogadores' | 'Regras do servidor'
+  readonly ids: readonly string[]
+}
+export interface PythonMultiplayerPaletteFamily {
+  readonly name: Category
+  readonly sections: readonly PythonMultiplayerPaletteSection[]
+}
+
+const screen = (op: MultiplayerOperationName) => `sz_py_multiplayer_${op}`
+const inRule = (op: MultiplayerOperationName) => `sz_py_multiplayer_rules_${op}`
+
 /**
- * Ordem = prioridade de leitura. Os específicos vêm antes de tudo; a proteção do namespace
- * impede que os genéricos leiam o que nenhum deles aceitou.
+ * As mesmas cinco subcategorias e seções da `MULTIPLAYER_PALETTE` do JavaScript. Em cada seção
+ * vêm primeiro os blocos que o JavaScript mostra ali, na mesma ordem; depois a forma "na regra"
+ * das operações que também rodam na tela; por último as peças de valor da regra.
+ *
+ * No JavaScript o mesmo bloco escreve `mp.myPlayer()` na tela e `mp.rules.myPlayer()` na regra.
+ * No Python o bloco É a linha de código, e o compilador só aceita `sz.rules.*` e os dicionários
+ * da IR dentro da regra: por isso a forma na regra é um bloco próprio, ao lado do conceito.
+ */
+export const PYTHON_MULTIPLAYER_PALETTE: readonly PythonMultiplayerPaletteFamily[] = [
+  {
+    name: 'Sala e jogadores',
+    sections: [
+      {
+        name: 'Na sua tela',
+        ids: [
+          screen('when_started'),
+          screen('when_player_joined'),
+          screen('when_player_left'),
+          screen('my_player'),
+          screen('player_count'),
+          screen('is_connected'),
+        ],
+      },
+      {
+        name: 'Em todos os jogadores',
+        ids: [
+          screen('for_each_player'),
+          inRule('for_each_player'),
+          'sz_py_multiplayer_rule_iterator_player',
+        ],
+      },
+      {
+        name: 'Regras do servidor',
+        ids: [inRule('my_player'), inRule('player_count'), inRule('is_connected')],
+      },
+    ],
+  },
+  {
+    name: 'Mundo compartilhado',
+    sections: [
+      {
+        name: 'Na sua tela',
+        ids: [
+          screen('when_shared_changed'),
+          screen('shared_value'),
+          screen('request_action'),
+          screen('bind_player'),
+        ],
+      },
+      {
+        name: 'Regras do servidor',
+        ids: [
+          screen('define_shared'),
+          screen('define_action_rule'),
+          inRule('set_shared'),
+          inRule('spawn_shared'),
+          inRule('shared_value'),
+          inRule('bind_player'),
+          'sz_py_multiplayer_rule_literal',
+          'sz_py_multiplayer_rule_binary',
+          'sz_py_multiplayer_rule_not',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Cooperação',
+    sections: [
+      { name: 'Na sua tela', ids: [screen('when_objective_completed'), screen('team_score')] },
+      {
+        name: 'Regras do servidor',
+        ids: [
+          screen('define_objective'),
+          inRule('set_team'),
+          inRule('set_team_score'),
+          inRule('team_score'),
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Turnos',
+    sections: [
+      {
+        name: 'Na sua tela',
+        ids: [screen('is_my_turn'), screen('current_player'), screen('submit_turn')],
+      },
+      {
+        name: 'Regras do servidor',
+        ids: [
+          inRule('start_round'),
+          inRule('pass_turn'),
+          inRule('end_round'),
+          inRule('is_my_turn'),
+          inRule('current_player'),
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Ação e competição',
+    sections: [
+      {
+        name: 'Na sua tela',
+        ids: [screen('round_result'), screen('follow_player'), screen('use_player_controls')],
+      },
+      {
+        name: 'Regras do servidor',
+        ids: [inRule('confirm_point'), inRule('declare_winner'), inRule('use_player_controls')],
+      },
+    ],
+  },
+]
+
+/** Codecs internos: leem documentos e conversões, fora da paleta. */
+const INTERNAL_CODECS: readonly PythonBlockCodec[] = [
+  configureCodec,
+  ...DECLARATION_CODECS.filter((codec) => codec.hidden),
+]
+
+function placeInPalette(): PythonBlockCodec[] {
+  const byId = new Map(
+    [
+      ...EVENT_CODECS,
+      forEachPlayerCodec(),
+      ...DECLARATION_CODECS,
+      ...LOCAL_CODECS,
+      ...RULE_CODECS,
+      ...RULE_VALUE_CODECS,
+    ].map((codec) => [codec.id, codec]),
+  )
+  const placed: PythonBlockCodec[] = []
+  for (const family of PYTHON_MULTIPLAYER_PALETTE)
+    for (const section of family.sections)
+      for (const id of section.ids) {
+        const codec = byId.get(id)
+        if (!codec || codec.hidden) throw new Error(`Bloco Multiplayer fora do catálogo: ${id}`)
+        byId.delete(id)
+        placed.push({ ...codec, category: family.name, section: section.name })
+      }
+  const missing = [...byId.values()].filter((codec) => !INTERNAL_CODECS.includes(codec))
+  if (missing.length)
+    throw new Error(`Bloco Multiplayer fora da paleta: ${missing.map((c) => c.id).join(', ')}`)
+  return placed
+}
+
+/**
+ * Ordem da paleta, com os internos no fim. Também é a ordem de leitura, e ela não muda o que
+ * cada bloco lê: cada codec aceita só o seu caminho exato (`sz.<op>`, `sz.rules.<op>`, o
+ * decorador ou o `for` exatos) ou o seu dicionário de chaves exatas, e todos ficam antes dos
+ * blocos do motor e dos genéricos (`withPythonMultiplayer`). A proteção do namespace impede que
+ * os genéricos leiam o que nenhum deles aceitou.
  */
 export const PYTHON_MULTIPLAYER_CODECS: readonly PythonBlockCodec[] = [
-  ...EVENT_CODECS,
-  forEachPlayerCodec(),
-  ...DECLARATION_CODECS,
-  configureCodec,
-  ...LOCAL_CODECS,
-  ...RULE_CODECS,
-  ...RULE_VALUE_CODECS,
+  ...placeInPalette(),
+  ...INTERNAL_CODECS,
 ]
 
 /**
