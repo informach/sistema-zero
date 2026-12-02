@@ -70,6 +70,20 @@ describe('Jardim: continuidade da arte publicada em 02/12/2026', () => {
     const ids = Object.keys(studio.projectExamples.examples)
     expect(ids.length).toBeGreaterThan(0)
     expect(ids.every((id) => id.startsWith('fa15ca00-0001-'))).toBe(true)
+    let flowerChecks = 0
+    const visit = (value: unknown) => {
+      if (!value || typeof value !== 'object') return
+      const o = value as Record<string, any>
+      if (o.target?.kind === 'value' && String(o.target.path).startsWith('flor.image')) {
+        expect(o.target.path).toBe('flor.imageName')
+        expect(o.compare).toBe('equals')
+        expect(['flor-aberta', 'flor-fechada']).toContain(o.value)
+        flowerChecks++
+      }
+      for (const child of Object.values(o)) visit(child)
+    }
+    visit(manifest)
+    expect(flowerChecks).toBeGreaterThan(1)
   })
 
   test('arquivos da animação e pôster correspondem ao manifesto e à fonte editável', () => {

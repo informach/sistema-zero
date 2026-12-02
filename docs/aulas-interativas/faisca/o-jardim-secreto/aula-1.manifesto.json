@@ -5530,10 +5530,10 @@
               "expect": {
                 "target": {
                   "kind": "value",
-                  "path": "flor.image.url"
+                  "path": "flor.imageName"
                 },
-                "compare": "notContains",
-                "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                "compare": "equals",
+                "value": "flor-fechada"
               },
               "checkpoints": [
                 {
@@ -5621,10 +5621,10 @@
                   "expect": {
                     "target": {
                       "kind": "value",
-                      "path": "flor.image.url"
+                      "path": "flor.imageName"
                     },
-                    "compare": "notContains",
-                    "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                    "compare": "equals",
+                    "value": "flor-fechada"
                   }
                 },
                 {
@@ -5642,10 +5642,10 @@
                   "expect": {
                     "target": {
                       "kind": "value",
-                      "path": "flor.image.url"
+                      "path": "flor.imageName"
                     },
-                    "compare": "contains",
-                    "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                    "compare": "equals",
+                    "value": "flor-aberta"
                   }
                 },
                 {
@@ -5653,10 +5653,10 @@
                   "expect": {
                     "target": {
                       "kind": "value",
-                      "path": "flor.image.url"
+                      "path": "flor.imageName"
                     },
-                    "compare": "notContains",
-                    "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                    "compare": "equals",
+                    "value": "flor-fechada"
                   }
                 }
               ]
@@ -5994,10 +5994,10 @@
               "expect": {
                 "target": {
                   "kind": "value",
-                  "path": "flor.image.url"
+                  "path": "flor.imageName"
                 },
-                "compare": "notContains",
-                "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                "compare": "equals",
+                "value": "flor-fechada"
               },
               "checkpoints": [
                 {
@@ -6085,10 +6085,10 @@
                   "expect": {
                     "target": {
                       "kind": "value",
-                      "path": "flor.image.url"
+                      "path": "flor.imageName"
                     },
-                    "compare": "notContains",
-                    "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                    "compare": "equals",
+                    "value": "flor-fechada"
                   }
                 },
                 {
@@ -6106,10 +6106,10 @@
                   "expect": {
                     "target": {
                       "kind": "value",
-                      "path": "flor.image.url"
+                      "path": "flor.imageName"
                     },
-                    "compare": "contains",
-                    "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                    "compare": "equals",
+                    "value": "flor-aberta"
                   }
                 },
                 {
@@ -6117,10 +6117,10 @@
                   "expect": {
                     "target": {
                       "kind": "value",
-                      "path": "flor.image.url"
+                      "path": "flor.imageName"
                     },
-                    "compare": "notContains",
-                    "value": "IDApIHJvdGF0ZSgwKSBzY2FsZSgxIDEpIiBvcGFjaXR5PSIxIj48Y2lyY2xlIGZpbGw9IiNhODc0NGEiIGN4PSIzMTQiIGN5PSI1NDgiIHI9IjUiIHN0cm9rZT0ibm9uZSI+PC9jaXJjbGU+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4="
+                    "compare": "equals",
+                    "value": "flor-fechada"
                   }
                 }
               ]
