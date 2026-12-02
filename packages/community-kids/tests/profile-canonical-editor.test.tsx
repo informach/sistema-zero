@@ -99,6 +99,26 @@ describe('editor do perfil com cadastro canônico', () => {
     expect(destinos[0]).toBe(`/pais/crianca/${id}?aba=perfil`)
   })
 
+  it('mudar o nascimento avisa que a idade precisa de nova conferência e envia só a data', async () => {
+    serve((call) =>
+      call.method === 'GET'
+        ? Response.json(details)
+        : Response.json({ requestId: call.body?.requestId, profileId: id, detailsVersion: 5 }),
+    )
+    const { container } = render(<ProfileEditor profile={perfil} embedded />)
+    await screen.findByLabelText('Nome completo da criança')
+    expect(screen.queryByText(/nova conferência da idade/)).toBeNull()
+    fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
+      target: { value: '2016-06-11' },
+    })
+    expect(screen.getByText(/nova conferência da idade/)).toBeTruthy()
+    salvar(container)
+    await waitFor(() => expect(destinos).toHaveLength(1))
+    expect(calls.find((c) => c.method === 'PATCH')?.body?.changes).toEqual({
+      birthDate: '2016-06-11',
+    })
+  })
+
   it('repetir depois de perder a resposta usa o mesmo requestId', async () => {
     let first = true
     serve((call) => {

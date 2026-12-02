@@ -275,6 +275,12 @@ export function ProfileForm({
               max={today}
               onChange={(e) => setBirthDate(e.target.value)}
             />
+            {canonical && birthDateChanged ? (
+              <p role="status" className="mt-1 font-semibold text-xs">
+                Mudar a data pede uma nova conferência da idade pela equipe antes de liberar novos
+                acessos. O perfil e o que a criança já fez continuam.
+              </p>
+            ) : null}
             <p className="mt-1 text-muted-foreground text-xs">
               A data mostra a idade da criança para a equipe e faz a plataforma avisar você quando
               ela completar 18 anos. Ela nunca aparece para outras crianças, e só os responsáveis
