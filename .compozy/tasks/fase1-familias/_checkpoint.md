@@ -1,5 +1,14 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — P1-05/045004, origem/calendário internos preparados (unidade1).**
+Payments0034_wide_wither nullable, sem backfill; modelo/parse estritos e calendário
+original EOM/dia numérico em SP. SQL4/16, regressão90/291; dois achados corrigidos
+e revisão posterior limpa. Sem corte dos produtores: unidade2 precisa ligar
+origem universal, resolver ciclos e retomar PAID sem outro evento financeiro.
+045004 e P1-05 não concluídas; P1-02 permanece externa até entrega formal.
+Fonte anteriorf1e2417e6 passou quatro tipos46866229618 e sete SQL46866229720;
+CI geral ainda em andamento. Nova unidade requer seus próprios gates/rollout.
+
 **02/12 — retomada canônica de avulsos corrigida no código (P1-05, unidade2).**
 Fonte7ba5c3510 publicada, quatro tipos46862475699 e sete SQL46862475626 verdes.
 Funnel confirma tupla/valor/BRL/paidAt original, adota a mesma cobrança se a

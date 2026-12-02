@@ -239,6 +239,10 @@ export const subscriptions = paymentsSchema.table(
   {
     id: uuid('id').primaryKey(),
     firstChargePricing: jsonb('first_charge_pricing').$type<FirstChargePricing>(),
+    billingOrigin:
+      jsonb('billing_origin').$type<
+        import('../../../domain/subscription/billing-origin').BillingOrigin
+      >(),
     firstChargeNextAttemptAt: timestamp('first_charge_next_attempt_at', { withTimezone: true }),
     version: integer('version').notNull().default(0),
     consumerId: text('consumer_id').notNull(),

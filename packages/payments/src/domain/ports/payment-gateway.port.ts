@@ -217,6 +217,8 @@ export interface CreateCardSubscriptionOutput {
 }
 
 export interface ProviderSubscription {
+  /** Strict, independent projection. Tolerant fields below cannot prove an access period. */
+  billingSource?: import('../subscription/billing-origin').SubscriptionBillingSource
   /** Current recurring item total, when supplied by the provider. */
   amountInCents?: bigint
   providerSubscriptionId: string

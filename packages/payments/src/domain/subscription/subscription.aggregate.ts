@@ -4,6 +4,12 @@ import { type Address, Customer } from '../value-objects/customer'
 import type { IdempotencyKey } from '../value-objects/idempotency-key'
 import { type Currency, Money } from '../value-objects/money'
 import {
+  type BillingOrigin,
+  type BillingOriginIdentity,
+  billingOriginIdentity,
+  readBillingOrigin,
+} from './billing-origin'
+import {
   type CancellationContext,
   CancellationRecord,
   type CancellationRecordSnapshot,
@@ -37,6 +43,7 @@ interface CustomerSnapshot {
 
 /** Representação serializável do agregado, usada pela camada de persistência. */
 export interface SubscriptionSnapshot {
+  billingOrigin?: BillingOrigin | null
   firstChargePricing?: FirstChargePricing | null
   id: string
   version: number
@@ -67,6 +74,7 @@ export interface SubscriptionSnapshot {
 }
 
 interface SubscriptionState {
+  billingOrigin: BillingOrigin | null
   firstChargePricing: FirstChargePricing | null
   version: number
   consumerId: string
@@ -154,6 +162,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       id,
       {
         version: 0,
+        billingOrigin: null,
         firstChargePricing:
           input.firstChargeAmountInCents === undefined
             ? null
@@ -210,6 +219,21 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
    * já persistida ilegível/incancelável.
    */
   static restore(snapshot: SubscriptionSnapshot): SubscriptionAggregate {
+    const billingOrigin = readBillingOrigin(snapshot.billingOrigin, {
+      subscriptionId: snapshot.id,
+      consumerId: snapshot.consumerId,
+      provider: 'EFI',
+      providerSubscriptionId: snapshot.providerSubscriptionId ?? '',
+      providerPlanId: snapshot.providerPlanId,
+      intervalMonths: snapshot.intervalMonths,
+    })
+    if (
+      billingOrigin &&
+      (snapshot.provider !== 'EFI' ||
+        (snapshot.firstChargePricing?.providerChargeId &&
+          snapshot.firstChargePricing.providerChargeId !== billingOrigin.identity.chargeId))
+    )
+      throw new ValidationError('Origem do calendário diverge da assinatura')
     const amount = Money.fromCents(snapshot.amountInCents, snapshot.currency)
     const customer = snapshot.customer ? Customer.restore(snapshot.customer) : null
 
@@ -217,6 +241,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       snapshot.id,
       {
         version: snapshot.version,
+        billingOrigin,
         firstChargePricing: snapshot.firstChargePricing ? { ...snapshot.firstChargePricing } : null,
         consumerId: snapshot.consumerId,
         status: snapshot.status,
@@ -252,11 +277,65 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     return this.state.firstChargePricing ? { ...this.state.firstChargePricing } : null
   }
 
+  get billingOrigin(): BillingOrigin | null {
+    return structuredClone(this.state.billingOrigin)
+  }
+
+  registerBillingOrigin(identity: BillingOriginIdentity): void {
+    if (!this.state.providerSubscriptionId || this.state.provider !== 'EFI')
+      throw new ValidationError('A assinatura ainda não tem identidade do provedor')
+    const origin = billingOriginIdentity(
+      {
+        subscriptionId: this.id,
+        consumerId: this.consumerId,
+        provider: 'EFI',
+        providerSubscriptionId: this.state.providerSubscriptionId,
+        providerPlanId: this.state.providerPlanId,
+        intervalMonths: this.intervalMonths,
+      },
+      identity,
+    )
+    if (
+      this.state.firstChargePricing?.providerChargeId &&
+      this.state.firstChargePricing.providerChargeId !== origin.identity.chargeId
+    )
+      throw new ValidationError('Identidades da primeira cobrança divergem')
+    const prior = this.state.billingOrigin
+    if (prior) {
+      if (prior.identity.chargeId !== origin.identity.chargeId)
+        throw new ValidationError('A primeira cobrança já foi identificada')
+      return
+    }
+    this.state.billingOrigin = origin
+    this.touch()
+  }
+
+  confirmBillingCalendar(origin: BillingOrigin): void {
+    const prior = this.state.billingOrigin
+    if (!prior || !origin.calendar)
+      throw new ValidationError('Origem da primeira cobrança ainda não confirmada')
+    const checked = readBillingOrigin(origin, prior)
+    if (!checked || JSON.stringify(checked.identity) !== JSON.stringify(prior.identity))
+      throw new ValidationError('A identidade da origem não pode ser substituída')
+    if (prior.calendar) {
+      if (
+        prior.calendar.firstChargeCreatedAt !== checked.calendar?.firstChargeCreatedAt ||
+        prior.calendar.anchorDay !== checked.calendar?.anchorDay ||
+        prior.calendar.policy !== checked.calendar?.policy
+      )
+        throw new ValidationError('O calendário original não pode ser substituído')
+      return
+    }
+    this.state.billingOrigin = checked
+    this.touch()
+  }
+
   registerFirstCharge(chargeId: string): void {
     const pricing = this.state.firstChargePricing
     if (
       !pricing ||
       !chargeId ||
+      (this.state.billingOrigin && this.state.billingOrigin.identity.chargeId !== chargeId) ||
       (pricing.providerChargeId && pricing.providerChargeId !== chargeId)
     )
       throw new ValidationError('Identidade da primeira cobrança inválida')
@@ -280,6 +359,13 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
 
   /** Enriquecimento após a Efí criar a assinatura (id externo). Não muda o status. */
   registerProviderSubscription(providerSubscriptionId: string): void {
+    if (
+      !providerSubscriptionId ||
+      providerSubscriptionId.length > 200 ||
+      (this.state.providerSubscriptionId &&
+        this.state.providerSubscriptionId !== providerSubscriptionId)
+    )
+      throw new ValidationError('Identidade da assinatura do provedor inválida ou já vinculada')
     if (this.state.status !== SubscriptionStatus.PENDING) {
       throw new InvalidStateTransitionError(
         `Não é possível anexar a assinatura do provedor a uma assinatura ${this.state.status}`,
@@ -559,6 +645,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
 
     return {
       id: this.id,
+      billingOrigin: this.billingOrigin,
       firstChargePricing: this.firstChargePricing,
       version: this.state.version,
       consumerId: this.state.consumerId,

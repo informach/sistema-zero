@@ -1644,7 +1644,17 @@
           "contracts": { "passed": 112, "failed": 0, "assertions": 484 },
           "v1Regression": { "passed": 107, "failed": 0, "assertions": 478 },
           "independentReview": "no_findings_readonly",
+          "remoteQualification": "source_f1e2417e6_four_type_groups_run46866229618_and_all_seven_SQL_services_run46866229720_passed_full_CI_and_rollout_pending",
           "scope": "Canonical PAID/paidAt, consumer/currency and tuple/value correlation; same charge adoption and existing confirmation/delivery ledger. Missing/invalid/404 preserves UNKNOWN without new charge, cancellation or fabricated dates. Fair SQL recency claim max5 and third independent timer lane; covers lost creation response plus webhook, mixed credit, webhook race and disjoint3+3 claims. No P1-02 implementation. Remote consumer gates/rollout, 045004 and actual integrated acceptance pending; P1-05 stays open."
+        },
+        {
+          "kind": "canonical_subscription_origin_unit1",
+          "plan": "docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md",
+          "migration": "Payments0034_wide_wither_generated_nullable_column_only_no_estimated_backfill",
+          "sql": { "passed": 4, "failed": 0, "assertions": 16 },
+          "unitAndRegression": { "passed": 90, "failed": 0, "assertions": 291 },
+          "independentReview": "two_findings_corrected_with_tests_no_remaining_findings_readonly",
+          "scope": "Internal immutable original charge identity/calendar, EOM/numeric civil SP policy and strict projection in same provider GET. Fractional naive timestamp RED fixed, three runtime TZs agree; symmetric aggregate identity guards. No cutover of old period producers yet. Unit2 lifecycle/enrichment and remote gates/rollout still required; 045004 and P1-05 remain open. P1-02 remains external. No real provider call, sale or production."
         },
         {
           "kind": "canonical_payment_lookup_producer",

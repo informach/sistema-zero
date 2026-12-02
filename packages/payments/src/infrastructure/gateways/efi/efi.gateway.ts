@@ -41,6 +41,7 @@ import {
   parseSubscriptionDetail,
 } from './efi-cobrancas.mapper'
 import { readCardRefundObservation } from './refund-observation'
+import { parseSubscriptionBillingSource } from './subscription-billing-source'
 
 /** Defaults aplicados às cobranças de boleto quando não vierem na requisição. */
 export interface BoletoDefaults {
@@ -381,7 +382,10 @@ export class EfiPaymentGateway implements PaymentGateway {
     const client = this.requireCobrancas()
     try {
       const raw = await client.detailSubscription(providerSubscriptionId)
-      return parseSubscriptionDetail(raw, providerSubscriptionId)
+      return {
+        ...parseSubscriptionDetail(raw, providerSubscriptionId),
+        billingSource: parseSubscriptionBillingSource(raw),
+      }
     } catch (error) {
       throw toEfiGatewayError(error)
     }

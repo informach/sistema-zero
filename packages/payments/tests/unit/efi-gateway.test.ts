@@ -61,6 +61,41 @@ const subscriptionInput = {
   },
 }
 
+test('um GET de assinatura entrega leitura tolerante e projeção estrita independentes', async () => {
+  let calls = 0
+  let raw: unknown = {
+    data: {
+      subscription_id: 500,
+      status: 'active',
+      plan: { plan_id: 77, interval: 1 },
+      history: [{ charge_id: 900, status: 'paid', created_at: '2027-02-28 09:00:00' }],
+    },
+  }
+  const gateway = new EfiPaymentGateway(
+    mockClient({}),
+    mockCobrancas({
+      detailSubscription: async () => {
+        calls++
+        return raw
+      },
+    }),
+  )
+  const source = await gateway.getSubscription('500')
+  expect(calls).toBe(1)
+  expect(source.providerSubscriptionId).toBe('500')
+  expect(source.billingSource).toEqual({
+    providerSubscriptionId: '500',
+    providerPlanId: '77',
+    intervalMonths: 1,
+    charges: [{ chargeId: '900', createdAt: '2027-02-28T12:00:00.000Z' }],
+  })
+  raw = { data: { status: 'active' } }
+  const incomplete = await gateway.getSubscription('500')
+  expect(calls).toBe(2)
+  expect(incomplete.providerSubscriptionId).toBe('500')
+  expect(incomplete.billingSource).toBeUndefined()
+})
+
 test.each([
   400, 422, 429, 500,
 ])('ativação distingue recusa definitiva de resposta ambígua: HTTP %s', async (status) => {

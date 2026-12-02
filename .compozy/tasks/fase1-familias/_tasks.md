@@ -1,5 +1,9 @@
 # Implementação da fase 1
 
+02/12: P1-05/045004 unidade1 (origem/calendário internos), SQL4/16 e regressão90/291,
+dois achados corrigidos/revisão posterior limpa; ainda exige integração completa
+dos produtores e retomada PAID na unidade2. P1-05 segue em andamento.
+
 02/12: sete achados complementares P1-05 corrigidos no código. Último bloco
 recupera avulsos pela fonte real sem nova cobrança: SQL59/450, contratos112/484
 e legado107/478, revisão limpa. Consumidor ainda requer gates remotos;045004 e

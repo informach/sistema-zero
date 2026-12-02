@@ -114,6 +114,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           lastChargeAt: values.lastChargeAt,
           metadata: values.metadata,
           firstChargePricing: values.firstChargePricing,
+          billingOrigin: values.billingOrigin,
           canceledAt: values.canceledAt,
           cancelRequestedAt: values.cancelRequestedAt,
           cancellationRecord: values.cancellationRecord,
@@ -338,6 +339,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
 function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferInsert {
   return {
     firstChargePricing: snap.firstChargePricing ?? null,
+    billingOrigin: snap.billingOrigin ?? null,
     id: snap.id,
     version: snap.version,
     consumerId: snap.consumerId,
@@ -369,6 +371,7 @@ function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferI
 export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
   return {
     firstChargePricing: row.firstChargePricing,
+    billingOrigin: row.billingOrigin,
     id: row.id,
     version: row.version,
     consumerId: row.consumerId,

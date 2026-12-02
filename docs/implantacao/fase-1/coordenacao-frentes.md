@@ -1,5 +1,24 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — unidade1 de045004 preparada pela coordenação; sem aceite do período.**
+0034_wide_wither gerada, somente subscriptions.billing_origin nullable;
+snapshot/journal conferidos, sem backfill. Domínio conserva identidade/âncora
+imutáveis e regra original EOM/numérica em SP. GET Efí traz projeção estrita
+independente da leitura tolerante. SQL4/16 e regressão90/291, revisão encontrou
+dois problemas corrigidos/testados (TZ em frações e comandos divergentes),
+revisão posterior limpa. Produtores/retomada da unidade2 ainda NÃO cortados;
+045004/P1-05 continuam abertas. Nenhuma cobrança real, venda ou produção.
+
+**02/12 — reserva root045004: origem e calendário da assinatura.**
+Plano: docs/superpowers/plans/2026-12-02-periodo-original-assinatura-p1-05.md.
+Payments0034 reservada para billing_origin nullable da assinatura; geração pelo
+script oficial após conferir journal0033 e origin/staging=f1e2417e6. Nenhuma
+outra frente deve gerar esse avanço ou editar produtores financeiros. Sem
+backfill estimado, cobrança real ou alteração de produção. O escopo inclui
+produtores e retomada de PAID sem período; não basta trocar um helper de datas.
+P1-02 continua externa e P1-09 continua em andamento. f1e2417e6 passou os quatro
+tipos46866229618 e os sete SQL46866229720; CI geral46866229637 ainda em andamento.
+
 **02/12 — root conclui no código o achado de avulsos pagos sem aviso.**
 Produtor7ba5c3510: quatro tipos46862475699 e sete SQL46862475626 aprovados.
 Consumidor correlaciona fonte canônica e reutiliza a cobrança/ledger existentes;
