@@ -1,5 +1,10 @@
 # Implementação da fase 1
 
+02/12: revisão051 com três de quatro achados corrigidos. Vencimento superado
+por renovação não é enviado na retomada; SQL27/363 e HTTP7/39 verdes. Resta
+termos congelados na aprovação. CI SQL anterior falhou em teste de desconexão
+da P1-02, mantida com a frente externa; nenhum aceite global presumido.
+
 02/12: revisão051 com dois de quatro achados corrigidos no código (privacidade
 HTTP e autorização/instante após locks). Último bloco: SQL/probe/legado46/450 e
 HTTP/contratos26/106; revisão sem novos achados. Tipos/SQL remotos pendentes.

@@ -28,6 +28,8 @@ export type ClaimedScholarshipNotification = Readonly<{
   kind: ScholarshipNotificationKind
   awardId: string
   periodIndex: number
+  /** Snapshot atual na reivindicação; um vencimento de período anterior já foi superado. */
+  currentPeriodIndex: number | null
   profileIds: readonly string[]
   programName: string
   periodEndsAt: Date

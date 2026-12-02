@@ -1,5 +1,15 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — avisos de vencimento superados corrigidos (051/002).**
+RED SQL 0/1 reproduziu expiring antigo após renovação. Snapshot da reivindicação
+agora inclui período atual; vencimento anterior fica skipped, renewed continua
+enviado. SQL/probe27/363 + HTTP7/39,34 testes verdes. Sem DDL/envio real.
+Privacidade96d38f80a e autorizaçãoe0805666e publicadas; tipos/SQL do novo bloco
+pendentes. Review051 resta003 termos congelados na aprovação.
+SQL remoto46856331287 reprovou Members no timeout5s de teste de desconexão
+learning-storage-context; seis outros serviços passaram. Não qualifica SQL
+geral. Nenhuma edição na P1-02: sua revisão aguarda entrega externa.
+
 **02/12 — autorização das bolsas corrigida na persistência.**
 Revisão051/001: prova original até a checagem final da TX, timeout/rollback;
 instante depois dos locks de orçamento/fonte/alocações. Período iniciado durante

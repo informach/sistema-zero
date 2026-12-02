@@ -93,6 +93,8 @@ export class ScholarshipCycleService {
     try {
       if (ACTIVE_ONLY.has(item.kind) && item.awardState !== 'active')
         return this.skip(item, 'award_not_active')
+      if (item.kind === 'expiring' && item.periodIndex !== item.currentPeriodIndex)
+        return this.skip(item, 'period_superseded')
       const records = await families.resolve(item.profileIds)
       // A guarda pode ter mudado: o aviso só vai ao responsável da família da concessão.
       if (records.some((record) => record.familyId !== item.familyId))

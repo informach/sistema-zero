@@ -1687,6 +1687,14 @@
       "status": "in_progress",
       "evidence": [
         {
+          "kind": "coordinator_scholarship_superseded_expiring_notice",
+          "review": ".compozy/tasks/fase1-familias/reviews-051/issue_002.md",
+          "red": "0pass/1fail_old_expiring_sent_after_renewal",
+          "sqlAndProbe": { "passed": 27, "failed": 0, "assertions": 363 },
+          "httpContracts": { "passed": 7, "failed": 0, "assertions": 39 },
+          "scope": "Claim compares current period index with historical notice; old expiring becomes skipped with existing attempt fence, valid renewed remains deliverable. No DDL, external email or P1-02 implementation. Snapshot at claim is not a distributed transaction with email. Remote gates and integrated acceptance pending."
+        },
+        {
           "kind": "coordinator_scholarship_transaction_authority",
           "review": ".compozy/tasks/fase1-familias/reviews-051/issue_001.md",
           "red": "0pass/1fail_approval_committed_after_original_deadline",

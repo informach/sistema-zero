@@ -1,5 +1,14 @@
 # Coordenação das frentes — fase 1
 
+**02/12 — root corrige aviso obsoleto de bolsa renovada (051/002).**
+Reivindicação compara índice histórico e atual; expiring superado persiste
+skipped pela cerca existente, preservando renewed. RED0/1, SQL/probe27/363 e
+HTTP7/39, sem falhas/skips. Sem DDL/e-mail real. Resta051/003 (termos).
+Autorização publicadae0805666e; novo bloco ainda requer tipos/SQL remotos.
+SQL46856331287: seis serviços passaram; Members falhou num timeout5s do teste
+"reabertura do ensaio espera desconexão real" em learning-storage-context.
+Registrar pendência sem reabrir implementação P1-02 antes da entrega externa.
+
 **02/12 — root conclui no código a proteção transacional das bolsas.**
 Revisão051/001 usa a prova original até a checagem final da TX e o mesmo relógio
 na DI. Efeito calculado após locks, orçamento civil revalidado, revogação sem

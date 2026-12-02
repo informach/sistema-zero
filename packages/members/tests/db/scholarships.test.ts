@@ -1043,6 +1043,79 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: bolsas próprias no PostgreSQL
     now = new Date('2027-01-10T15:00:00.000Z')
   }, 60_000)
 
+  test('vencimento falhado e superado pela renovação é descartado na retomada, sem perder o aviso novo', async () => {
+    const saved = now
+    try {
+      const program = await openProgram({}, { kind: 'review', maxRenewals: 2 })
+      const { principal, profileIds } = family()
+      const award = await approve(await nominate(program.id, profileIds))
+      if (!award.period) throw new Error('Período ausente.')
+      const sent: SendEmailInput[] = []
+      let messagingDown = false
+      const cycle = new ScholarshipCycleService({
+        repository,
+        families,
+        auth: {
+          getAccountIdentities: async (ids) =>
+            ids.includes(principal)
+              ? [{ id: principal, email: 'familia@example.com', firstName: 'Ana', activated: true }]
+              : [],
+        },
+        messaging: {
+          sendEmail: async (input) => {
+            if (messagingDown) throw new Error('mensageria fora')
+            sent.push(input)
+          },
+        },
+        clock,
+        logger,
+      })
+      await cycle.deliver()
+      expect(sent.map((item) => item.templateKey)).toEqual(['scholarship-awarded'])
+      sent.length = 0
+      now = new Date(Date.parse(award.period.endsAt) - 6 * DAY)
+      await repository.queueExpiring(now, 100)
+      messagingDown = true
+      await cycle.deliver()
+      const [old] = await db()
+        .select()
+        .from(scholarshipNotifications)
+        .where(
+          and(
+            eq(scholarshipNotifications.awardId, award.id),
+            eq(scholarshipNotifications.kind, 'expiring'),
+          ),
+        )
+      expect(old).toMatchObject({ state: 'pending', attempts: 1, periodIndex: 1 })
+      const renewed = await service.renew(admin, award.id, {
+        operationId: randomUUID(),
+        expectedVersion: award.version,
+        reason: REASON,
+      })
+      expect(renewed.period?.index).toBe(2)
+      now = new Date(now.getTime() + 61_000)
+      messagingDown = false
+      await cycle.deliver()
+      await cycle.deliver()
+      expect(sent.map((item) => item.templateKey)).toEqual(['scholarship-renewed'])
+      const notifications = await db()
+        .select()
+        .from(scholarshipNotifications)
+        .where(eq(scholarshipNotifications.awardId, award.id))
+      expect(notifications.find((item) => item.kind === 'expiring')).toMatchObject({
+        state: 'skipped',
+        attempts: 2,
+        sentAt: null,
+      })
+      expect(notifications.find((item) => item.kind === 'renewed')).toMatchObject({
+        state: 'sent',
+        periodIndex: 2,
+      })
+    } finally {
+      now = saved
+    }
+  }, 60_000)
+
   test('replay devolve o recibo sem consultar a família, mesmo com a guarda mudada ou o Auth fora', async () => {
     const program = await openProgram()
     const { profileIds } = family()

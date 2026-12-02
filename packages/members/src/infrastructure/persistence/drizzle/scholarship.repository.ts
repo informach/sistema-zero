@@ -1468,6 +1468,7 @@ export class DrizzleScholarshipRepository implements ScholarshipRepository {
           kind: row.notification.kind as ScholarshipNotificationKind,
           awardId: row.award.id,
           periodIndex: row.notification.periodIndex,
+          currentPeriodIndex: row.award.periodIndex,
           profileIds: row.award.profileIds,
           programName: row.name,
           periodEndsAt: row.periodEndsAt,
