@@ -58,12 +58,7 @@ describe('buildCoreToolbox — lista de blocos da aula (allowBlocks restritivo)'
     'corre-dino',
     'desafio-primeiro-jogo',
   ])('os blocos exigidos nos manifestos de %s são acessíveis no perfil iniciante', (course) => {
-    const prefix =
-      course === 'corre-dino'
-        ? 'corre-dino-'
-        : course === 'desafio-primeiro-jogo'
-          ? 'desafio-'
-          : 'meu-jeito-'
+    const prefix = course === 'corre-dino' ? 'corre-dino-' : 'desafio-'
     const files = listarArquivosAulas().filter(
       (name) => name.startsWith(prefix) && name.endsWith('.manifesto.json'),
     )
@@ -96,19 +91,52 @@ describe('buildCoreToolbox — lista de blocos da aula (allowBlocks restritivo)'
     expect(blocks.filter((type) => !offered.includes(type))).toEqual([])
     expect(offered.some((type) => type.startsWith('sz_gk_'))).toBe(false)
   })
-  it('Meu Jeito termina com galeria, sem checagens estruturais do Estúdio', () => {
-    const files = listarArquivosAulas().filter(
-      (name) => name.startsWith('meu-jeito-') && name.endsWith('.manifesto.json'),
-    )
+  it('Meu Jeito: os blocos exigidos nos objetivos estão na paleta da aula e são oferecidos', () => {
+    // O curso reescrito (29/11/2026): Estúdio nas Aulas 1, 6, 7 e 8, com objetivos de verdade; as
+    // Aulas 2 a 5 são de Pinta, sem bloco de Estúdio nem objetivo de projeto.
+    const files = listarArquivosAulas()
+      .filter((name) => name.startsWith('meu-jeito-') && name.endsWith('.manifesto.json'))
+      .sort()
     expect(files).toHaveLength(8)
+    const comEstudio: string[] = []
     for (const name of files) {
       const manifest = JSON.parse(readFileSync(caminhoAula(name), 'utf8')) as {
-        sections: Array<{ completion?: { projectChecks?: unknown[] } }>
+        blocks: Array<{ content?: { kind?: string; level?: string; allowBlocks?: string[] } }>
+        sections: Array<{
+          completion?: { projectChecks?: Array<{ rule: { type: string; blockType?: string } }> }
+        }>
       }
-      expect(
-        manifest.sections.flatMap((section) => section.completion?.projectChecks ?? []),
-      ).toEqual([])
+      const studio = manifest.blocks.find((b) => b.content?.kind === 'studio')?.content
+      const checks = manifest.sections.flatMap((s) => s.completion?.projectChecks ?? [])
+      if (!studio) {
+        expect(checks).toEqual([])
+        continue
+      }
+      comEstudio.push(name)
+      expect(studio.level).toBe('iniciante-2d')
+      const allowBlocks = studio.allowBlocks ?? []
+      const required = [
+        ...new Set(
+          checks.flatMap((check) =>
+            check.rule.type === 'usesBlock' && check.rule.blockType ? [check.rule.blockType] : [],
+          ),
+        ),
+      ]
+      expect(required.length, name).toBeGreaterThan(0)
+      expect(required.filter((type) => !allowBlocks.includes(type))).toEqual([])
+      const offered = allBlockTypes(
+        buildCoreToolbox([gameTwoDToolboxCategory], { level: 'iniciante-2d', allowBlocks })
+          .contents,
+      )
+      expect(required.filter((type) => !offered.includes(type))).toEqual([])
+      expect(offered.some((type) => type.startsWith('sz_gk_'))).toBe(false)
     }
+    expect(comEstudio).toEqual([
+      'meu-jeito-aula-01.manifesto.json',
+      'meu-jeito-aula-06.manifesto.json',
+      'meu-jeito-aula-07.manifesto.json',
+      'meu-jeito-aula-08.manifesto.json',
+    ])
   })
   it('mantém os blocos deste jogo editáveis sem oferecer extensões ausentes', () => {
     const profile: LearningProfile = {
