@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { compareExecutionValue } from '../../../packages/core/src/learning/project-execution'
+import { jardimChecks } from './jardim-criterios'
 
 const root = resolve(import.meta.dir, '../../..')
 const course = 'docs/aulas-interativas/faisca/o-jardim-secreto'
@@ -31,6 +33,27 @@ function checkAssets(value: unknown): number {
 }
 
 describe('Jardim: continuidade da arte publicada em 02/12/2026', () => {
+  test('o objetivo distingue flor aberta e fechada mesmo com o mesmo final codificado', () => {
+    const assets = json(`${course}/jardim-2d.szproject.json`).assets
+    const open = assets.find((a: any) => a.name === 'flor-aberta').dataUrl
+    const closed = assets.find((a: any) => a.name === 'flor-fechada').dataUrl
+    let checked = 0
+    for (const check of jardimChecks('2d', 'posicao')) {
+      if (check.rule.type !== 'behavior') continue
+      const expectations = [
+        check.rule.expect,
+        ...(check.rule.checkpoints ?? []).map((p) => p.expect),
+      ]
+      for (const e of expectations) {
+        if (e.target.kind !== 'value' || e.target.path !== 'flor.image.url') continue
+        expect(compareExecutionValue(open, e.compare, e.value)).toBe(e.compare === 'contains')
+        expect(compareExecutionValue(closed, e.compare, e.value)).toBe(e.compare !== 'contains')
+        checked++
+      }
+    }
+    expect(checked).toBeGreaterThan(1)
+  })
+
   test('entrada, solução, experiência e todos os exemplos incorporam as mesmas artes atuais', () => {
     expect(checkAssets(json(`${course}/jardim-2d-inicio.szproject.json`))).toBe(3)
     expect(checkAssets(json(`${course}/jardim-2d.szproject.json`))).toBe(3)
