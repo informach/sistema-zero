@@ -21,7 +21,7 @@ const noLinks: AffiliationFacts = {
   principal: { state: 'not_applicable' },
   version: null,
 }
-const linkedWithout = (principal: AffiliationFacts & { state: 'known' }['principal']) =>
+const linkedWithout = (principal: Extract<AffiliationFacts, { state: 'known' }>['principal']) =>
   ({
     state: 'known',
     activeInstitutionIds: [SCHOOL, CLINIC],

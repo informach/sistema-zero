@@ -3,7 +3,7 @@ import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
 
-const JWT = { required: true, mode: 'any', strategies: ['jwt'] } as const
+const JWT: Route['auth'] = { required: true, mode: 'any', strategies: ['jwt'] }
 const HELP_BODY_BYTES = 48 * 1024
 
 /**

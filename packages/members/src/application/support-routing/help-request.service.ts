@@ -203,7 +203,7 @@ export class HelpRequestService {
   }
 
   async listOwn(input: Pick<HelpLearnerInput, 'subject' | 'actor'>) {
-    const learner = await this.learner({ ...input, claimedInstitutionIds: [] })
+    const learner = await this.learner(input)
     const rows = await this.deps.repository.listForProfile(learner.profileId, MAX_OPEN_REQUESTS)
     return { requests: rows.map(toRequestView) }
   }
