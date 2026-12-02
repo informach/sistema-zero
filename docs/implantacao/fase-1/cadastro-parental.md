@@ -1,5 +1,13 @@
 # P1-02 — cadastro privado e ponte de propriedade antiga
 
+Revisão complementar048: o editor canônico não oferece o arquivamento legado
+que libera vaga e oculta globalmente o perfil. A proposta não concede esse
+poder unilateral ao principal; revogar guardião, encerrar fonte, remover adulto
+e pedir exclusão verificada da criança são operações distintas. Nenhuma política
+global foi inventada. A ação antiga permanece somente para legado comprovado.
+O diretório/navegação parental por guarda ainda precisa do corte048003;
+qualificar o componente isolado não prova esse percurso real.
+
 Preparação do Auth para a área dos responsáveis. Desde a A7 (02/12/2026) a factory está registrada no Auth e no Gateway e o Kids a usa na aba Perfil (seção "Editor canônico no Kids"). Nenhuma família real foi ativada por isso. A P1-02 continua aberta.
 
 ## Quem administra

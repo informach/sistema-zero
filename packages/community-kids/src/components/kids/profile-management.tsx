@@ -363,8 +363,8 @@ export function ProfileForm({
           )}
 
           {/* Os botões em pílula, como no resto do app (o ui desenha cantos de 8px). */}
-          <div className="flex items-center justify-between gap-3 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-5">
-            {profile ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-5">
+            {profile && !canonical ? (
               <Button
                 type="button"
                 variant="ghost"
@@ -377,7 +377,7 @@ export function ProfileForm({
             ) : (
               <span />
             )}
-            <div className="flex gap-3">
+            <div className="ml-auto flex flex-wrap justify-end gap-3">
               <Button type="button" variant="secondary" onClick={onCancel} disabled={busy}>
                 Cancelar
               </Button>

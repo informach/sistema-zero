@@ -8620,7 +8620,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(failed?.status === 'rejected' ? failed.reason : null).toMatchObject({
       code: 'PROFILE_DETAILS_VERSION_CONFLICT',
     })
-    expect((await parent.read(actor(f.home.principalId), f.home.profileId)).detailsVersion).toBe(2)
+    expect(await parent.read(actor(f.home.principalId), f.home.profileId)).toMatchObject({
+      detailsVersion: 2,
+    })
     expect(
       await rejectionOf(() =>
         f.service.edit(f.claims, {

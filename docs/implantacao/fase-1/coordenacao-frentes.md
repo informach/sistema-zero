@@ -1,5 +1,16 @@
 # Coordenação das frentes — fase 1
 
+**Próximo ajuste da coordenação: diretório parental completo (048003).**
+FamilyPage e ChildPage ainda usam a lista Auth legada, que exclui custódia/guardas;
+o perfil canônico não alcança a página real. Corrigir diretório, navegação e
+capacidades como unidade, preservando privacidade do acompanhante e cercas
+legadas. Não é um pedido para devolver correções às implementadoras.
+Navegador6df detectou transbordo390 no formulário: quebra dos botões corrigida.
+Tipos6df apontou uma asserção restante, também ajustada. SQL7 e imagem Auth
+daquele SHA passaram; novo navegador/tipos/CI obrigatórios. Reviews048 registra
+três corrigidas e uma aberta. Arquivamento global não foi inventado: removida
+somente a ação legada incompatível do editor canônico. A7/A8/P1-02 continuam abertas.
+
 **02/12 — correção da cadeia Auth integrada; revisão complementar A7.**
 O commit `9d15a14da` integra a entrega externa A7 (`f092`) e a regeneração
 oficial da cadeia Auth não aplicada. Passaram SQL dos sete serviços

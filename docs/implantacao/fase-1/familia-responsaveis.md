@@ -77,7 +77,8 @@ O rascunho local da biblioteca foi retirado do caminho de integração de P1-02 
 - Cadastro: `GET|PATCH /auth/parents/profiles/:id/details` no Gateway; o member-shell ganhou
   `createParentProfileDetailsRoutes` e o Kids o shim `/api/parents/children/:id/cadastro`. O editor
   da aba Perfil lê o cadastro canônico: com custódia familiar salva só o que mudou, com versões e
-  `requestId` estável; 404 mantém o PATCH antigo; outra falha pede nova tentativa, sem cair no antigo.
+  `requestId` estável. O editor antigo exige200 com prova positiva do Auth para perfil próprio
+  ativo, custódia nula e ausência de histórico de guarda.404 ou falha nunca abrem o PATCH antigo.
 - Corte: [roteiro do backfill em staging](roteiro-backfill-familias-staging.md) para a coordenação e
   preflight somente leitura do journal Members ([gate](reconciliacao-journal-members.md)).
 - Provas locais: Gateway config 3/150, member-shell 8/62, Kids consentimentos+editor 11/43,

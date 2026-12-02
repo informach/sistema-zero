@@ -100,6 +100,10 @@ await runKidsComponentBrowser(
       details.fullName,
     )
     assert.equal(await page.getByRole('checkbox', { name: /Perfil público/ }).count(), 0)
+    assert.equal(
+      await page.getByRole('button', { name: 'Arquivar perfil', exact: true }).count(),
+      0,
+    )
     for (const width of [1280, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
       await assertFonts()
@@ -118,10 +122,15 @@ await runKidsComponentBrowser(
     mode = 'legacy'
     await page.reload()
     await page.getByRole('checkbox', { name: /Perfil público/ }).waitFor()
+    await page.getByRole('button', { name: 'Arquivar perfil', exact: true }).waitFor()
     assert.equal(
       await page.getByLabel('Nome completo da criança', { exact: true }).inputValue(),
       'Lua Teste',
     )
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 1000 })
+      await capture(`cadastro-legado-${width}.png`)
+    }
     await page.goto(`${origin}/?view=limits`)
     await page.getByText('Abrindo os limites…', { exact: true }).waitFor()
     await page.getByText('Câmera na oficina', { exact: true }).click()

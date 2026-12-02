@@ -82,6 +82,7 @@ describe('editor do perfil com cadastro canônico', () => {
     expect(nome.value).toBe('Sofia Souza')
     expect(screen.queryByRole('checkbox', { name: /Perfil público/ })).toBeNull()
     expect(screen.queryByRole('checkbox', { name: /Falar em vez de escrever/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Arquivar perfil' }) === null).toBe(true)
     expect(screen.getByText(/aba Limites, na seção Autorizações/)).toBeTruthy()
 
     fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada Azul' } })
@@ -173,6 +174,7 @@ describe('editor do perfil com cadastro canônico', () => {
     )
     const { container } = render(<ProfileEditor profile={perfil} embedded />)
     expect(await screen.findByRole('checkbox', { name: /Perfil público/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Arquivar perfil' })).toBeTruthy()
     fireEvent.change(screen.getByLabelText('Apelido público'), { target: { value: 'Fada' } })
     salvar(container)
     await waitFor(() => expect(destinos).toHaveLength(1))

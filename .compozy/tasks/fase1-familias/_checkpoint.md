@@ -1,5 +1,22 @@
 # Checkpoint de execução — fase 1 inteira
 
+**02/12 — navegador integrado encontrou transbordo; percurso parental ainda tem lacuna real.**
+6df6fe602 passou SQL dos sete serviços (46789359977) e imagem Auth (46789360086).
+O navegador46789359997 falhou no cadastro390 por botões sem quebra de linha;
+imagem inspecionada e distribuição corrigida, sem esconder overflow. Tipos do
+mesmo SHA apontou uma asserção restante sobre união de leitura: corrigida,
+SQL de disputa parental1/6. Suíte Kids20/80 passou. Nova prova remota necessária.
+Arquivo legado removido da superfície canônica, sem conceder poder global ao
+principal nem alterar backend. A proposta separa revogação de guarda, saída de
+fonte e pedido verificado de exclusão da criança; não autoriza transpor DELETE
+financeiro. Reviews048: três corrigidas, uma aberta de integração.
+048003: FamilyPage/ChildPage ainda usam lista Auth estritamente legada e não
+alcançam perfis canônicos. Próxima unidade é o diretório/navegação por guarda,
+incluindo acompanhante e privacidade, sem retirar cercas legadas. Regularização
+etária também permanece aberta. Não confundir fixture do editor com percurso
+real, A7/A8/P1-02 concluídas ou implantação. Railway dos quatro serviços segue
+d560c24 por leitura atual; nenhum teste remoto de remoção/limpeza executado.
+
 **02/12 — revisão complementar A7 corrigida, qualificação remota em curso.**
 Entrega f092 integrada no9d15a14da. SQL46787310608/sete serviços, imagem realAuth
 46787310514 e interfaces46787310434 passaram; Pinta/Estúdio4passed,2.7min.

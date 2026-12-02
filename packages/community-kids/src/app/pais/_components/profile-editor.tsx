@@ -216,7 +216,7 @@ export function ProfileEditor({
   }
 
   function remove() {
-    if (!profile) return
+    if (!profile || canonical !== null) return
     void run(async () => {
       await archiveProfile(profile.id)
       window.location.assign('/pais/familia')
@@ -269,7 +269,7 @@ export function ProfileEditor({
         />
         <RemoveProfileDialog
           name={profile?.name}
-          open={removing}
+          open={removing && canonical === null}
           busy={busy}
           onCancel={() => setRemoving(false)}
           onConfirm={remove}
