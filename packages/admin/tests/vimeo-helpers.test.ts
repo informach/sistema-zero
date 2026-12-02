@@ -34,6 +34,25 @@ describe('parseWhitelistDomains', () => {
 describe('pickTranscriptTrack', () => {
   const t = (language: string, type: string, active = false) => ({ language, type, active })
 
+  test('usa a legenda PT ativa da versão nova, mesmo com uma caption antiga antes dela', () => {
+    const oldCaption = t('pt-BR', 'captions')
+    const oldSubtitles = t('pt-x-autogen', 'subtitles')
+    const current = t('pt-x-autogen', 'subtitles', true)
+
+    expect(pickTranscriptTrack([oldCaption, oldSubtitles, current])).toBe(current)
+    expect(pickTranscriptTrack([oldSubtitles, current])).toBe(current)
+  })
+
+  test('prefere captions entre faixas PT ativas e mantém fallback sem PT ativo', () => {
+    const oldPt = t('pt', 'captions')
+    const activeEn = t('en', 'captions', true)
+    const activeSub = t('pt', 'subtitles', true)
+    const activeCaption = t('pt-BR', 'captions', true)
+
+    expect(pickTranscriptTrack([oldPt, activeSub, activeCaption])).toBe(activeCaption)
+    expect(pickTranscriptTrack([activeEn, oldPt])).toBe(oldPt)
+  })
+
   test('prioriza captions PT > qualquer PT > ativo > primeiro', () => {
     const ptCaption = t('pt-BR', 'captions')
     const ptSub = t('pt', 'subtitles')
