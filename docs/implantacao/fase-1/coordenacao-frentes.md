@@ -679,6 +679,23 @@ remoção adulta V2 → UX/corte → probe P1-02. P1-10 preservada, sem desenvol
   - Pendências abertas da A7: regularização etária de perfis antigos sem produtor parental (só
     revisão da equipe e orientação da admissão), arquivamento canônico, seleção para responsáveis
     secundários e a troca de `voiceInputEnabled` pelo consentimento (decisão de corte).
+  - **A8, migration Auth `0050_consent_support_withdrawal` assumida (02/12).** Gerada por
+    `db:generate` depois de conferir o journal da `staging` (termina em `0049` regenerada pela
+    coordenação em `56aff7932`). Só acrescenta a coluna nullable `support_actor_user_id` em
+    `profile_consent_decisions` e o CHECK `support_actor_user_id IS NULL OR decision IN ('deny',
+    'withdraw')`; sem índice, sem backfill. A P1-05 não toca no Auth; o próximo número Auth livre é
+    `0051`.
+  - **A8, mudança de regra que pede o aceite da coordenação (cenário 5).** Decisão da usuária:
+    o suporte pode **recusar ou retirar** uma autorização, nunca concedê-la. Antes, o Auth recusava
+    qualquer `x-auth-impersonator-id` nas rotas de consentimento. Agora, com impersonação **sem**
+    contexto Kids, perfil, desktop ou SID parental, o `GET .../consents/review` responde com
+    `canAllow: false` e `reauthenticationRequired: true` (autorizar exige o login recente do próprio
+    responsável), e o `POST` aceita só `deny`/`withdraw` (`allow` → 403
+    `CONSENT_SUPPORT_ALLOW_FORBIDDEN`). O repositório confere a família de impersonação viva, em
+    escrita, do par alvo/operador, com operador ativo `superadmin|admin`; a decisão fica com o
+    `userId` do responsável (a FK da autoridade é dele) e o ator real em `support_actor_user_id`,
+    também no `impersonatorId` da auditoria. O BFF do member-shell e a UI Kids continuam recusando
+    o suporte: expor isso no produto é decisão da coordenação.
 
 ### Registro da frente P1-03 (sessão da P1-04, 01/12/2026)
 

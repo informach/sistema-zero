@@ -11890,6 +11890,204 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
   })
 
+  async function supportSession(
+    targetUserId: string,
+    options: { writable?: boolean; role?: 'admin' | 'superadmin' | 'customer' } = {},
+  ) {
+    const supportUserId = await newUser()
+    await current()
+      .db.update(users)
+      .set({ role: options.role ?? 'admin' })
+      .where(eq(users.id, supportUserId))
+    const familyId = randomUUID()
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: familyId,
+        userId: targetUserId,
+        impersonatorUserId: supportUserId,
+        impersonationWritable: options.writable ?? true,
+        expiresAt: new Date(now.getTime() + 7_200_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    return {
+      familyId,
+      actor: { userId: targetUserId, impersonatorUserId: supportUserId },
+      headers: {
+        'x-internal-token': 'family-http-test-internal-token',
+        'x-auth-user-id': targetUserId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        'x-auth-impersonator-id': supportUserId,
+        'content-type': 'application/json',
+      },
+    }
+  }
+
+  test('suporte em modo escrita nega e retira, nunca autoriza; o recibo guarda o ator real', async () => {
+    const fixture = await consentFixture(),
+      support = await supportSession(fixture.actor.userId)
+    const decisions = () =>
+      current()
+        .db.select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.profileId, fixture.home.profileId))
+    expect(
+      await rejectionOf(() => fixture.repository.recordAsSupport(support.actor, fixture.command)),
+    ).toMatchObject({ code: 'CONSENT_SUPPORT_ALLOW_FORBIDDEN' })
+    expect(await decisions()).toHaveLength(0)
+    const allowed = await fixture.repository.record(fixture.actor, fixture.command)
+    const denyCommand: RecordConsentCommand = {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'deny',
+      expectedSequence: 1,
+      replacesDecisionId: allowed.id,
+    }
+    const denied = await fixture.repository.recordAsSupport(support.actor, denyCommand)
+    expect(denied).toMatchObject({ userId: fixture.actor.userId, decision: 'deny', sequence: 2 })
+    expect(await fixture.repository.recordAsSupport(support.actor, denyCommand)).toEqual(denied)
+    const [row] = (await decisions()).filter((record) => record.id === denied.id)
+    expect(row?.supportActorUserId).toBe(support.actor.impersonatorUserId)
+    expect(
+      (await decisions()).find((record) => record.id === allowed.id)?.supportActorUserId,
+    ).toBeNull()
+    const [audit] = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(eq(auditLogs.requestId, denyCommand.requestId))
+    expect(audit).toMatchObject({
+      actorId: fixture.actor.userId,
+      impersonatorId: support.actor.impersonatorUserId,
+      action: 'auth.profile.consent.recorded',
+    })
+    // O responsável não reaproveita o pedido do suporte como se fosse o mesmo comando.
+    expect(
+      await rejectionOf(() => fixture.repository.record(fixture.actor, denyCommand)),
+    ).toMatchObject({ code: 'CONSENT_IDEMPOTENCY_CONFLICT' })
+    const review = await fixture.repository.reviewAsSupport(support.actor, fixture.selection)
+    expect(review).toMatchObject({
+      ownDecision: { id: denied.id, decision: 'deny' },
+      effective: { state: 'denied' },
+      reauthenticationRequired: true,
+      canAllow: false,
+    })
+    const withdrawn = await fixture.repository.recordAsSupport(support.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 2,
+      replacesDecisionId: denied.id,
+    })
+    expect(withdrawn).toMatchObject({ decision: 'withdraw', sequence: 3 })
+    expect((await fixture.repository.current(fixture.selection)).state === 'allowed').toBe(false)
+    // O banco recusa a combinação mesmo fora do repositório.
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(profileConsentDecisions)
+          .set({ supportActorUserId: support.actor.impersonatorUserId })
+          .where(eq(profileConsentDecisions.id, allowed.id)),
+      ),
+    ).toBe('23514')
+  })
+
+  test('suporte só age com família de impersonação viva, em escrita, de ator da equipe', async () => {
+    const fixture = await consentFixture(),
+      allowed = await fixture.repository.record(fixture.actor, fixture.command)
+    const deny = (): RecordConsentCommand => ({
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'deny',
+      expectedSequence: 1,
+      replacesDecisionId: allowed.id,
+    })
+    const readonly = await supportSession(fixture.actor.userId, { writable: false })
+    expect(
+      await rejectionOf(() => fixture.repository.recordAsSupport(readonly.actor, deny())),
+    ).toBeInstanceOf(UnauthorizedError)
+    const demoted = await supportSession(fixture.actor.userId, { role: 'customer' })
+    expect(
+      await rejectionOf(() => fixture.repository.recordAsSupport(demoted.actor, deny())),
+    ).toBeInstanceOf(UnauthorizedError)
+    const revoked = await supportSession(fixture.actor.userId)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, revoked.familyId))
+    expect(
+      await rejectionOf(() => fixture.repository.recordAsSupport(revoked.actor, deny())),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect(
+      await rejectionOf(() => fixture.repository.reviewAsSupport(revoked.actor, fixture.selection)),
+    ).toBeInstanceOf(UnauthorizedError)
+    // Sessão de suporte de outro alvo não serve para este responsável.
+    const elsewhere = await supportSession(await newUser())
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.recordAsSupport(
+          {
+            userId: fixture.actor.userId,
+            impersonatorUserId: elsewhere.actor.impersonatorUserId,
+          },
+          deny(),
+        ),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    const rows = await current()
+      .db.select()
+      .from(profileConsentDecisions)
+      .where(eq(profileConsentDecisions.profileId, fixture.home.profileId))
+    expect(rows.map((row) => row.id)).toEqual([allowed.id])
+  })
+
+  test('API de consentimentos: suporte sem contexto Kids nega, nunca autoriza', async () => {
+    const fixture = await consentFixture(),
+      support = await supportSession(fixture.actor.userId)
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        parentConsentsRoutes({
+          service: new ConsentService(fixture.repository),
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+    const url = `http://test/auth/profiles/${fixture.home.profileId}/consents`
+    const { profileId: _profileId, ...command } = fixture.command
+    const post = (body: unknown, headers: Record<string, string> = support.headers) =>
+      app.handle(new Request(url, { method: 'POST', headers, body: JSON.stringify(body) }))
+    expect((await post(command)).status).toBe(403)
+    const patches: Record<string, string>[] = [
+      { [KIDS_IDENTITY_HEADERS.context]: 'parent' },
+      { 'x-auth-account-id': randomUUID() },
+      { 'x-auth-desktop-device-id': randomUUID() },
+      { 'x-auth-impersonator-id': 'nao-e-uuid' },
+    ]
+    for (const patch of patches)
+      expect(
+        (await post({ ...command, decision: 'deny' }, { ...support.headers, ...patch })).status,
+      ).toBe(403)
+    const review = await app.handle(
+      new Request(`${url}/review?purpose=conversational_ai&contextKind=platform`, {
+        headers: support.headers,
+      }),
+    )
+    expect(review.status).toBe(200)
+    expect(ParentConsentReviewSchema.parse(await review.json()).canAllow).toBe(false)
+    const denied = await post({ ...command, decision: 'deny' })
+    expect(denied.status).toBe(201)
+    expect(ConsentDecisionSchema.parse(await denied.json())).toMatchObject({
+      userId: fixture.actor.userId,
+      decision: 'deny',
+    })
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('denied')
+  })
+
   test('consentimento persiste texto/autor atuais e repete pedido sem duplicar decisão ou auditoria', async () => {
     const fixture = await consentFixture(),
       receipt = await fixture.repository.record(fixture.actor, fixture.command)

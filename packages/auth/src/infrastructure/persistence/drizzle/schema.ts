@@ -1361,10 +1361,16 @@ export const profileConsentDecisions = auth.table(
     requestId: uuid('request_id').notNull(),
     requestHash: text('request_hash').notNull(),
     replacesDecisionId: uuid('replaces_decision_id'),
+    /** Ator real da equipe quando a decisão veio de uma sessão de suporte (só nega/retira). */
+    supportActorUserId: uuid('support_actor_user_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     expiresAt: timestamp('expires_at', { withTimezone: true }),
   },
   (t) => [
+    check(
+      'profile_consent_decisions_support_never_allows_ck',
+      sql`${t.supportActorUserId} is null or ${t.decision} in ('deny', 'withdraw')`,
+    ),
     foreignKey({
       name: 'profile_consent_decisions_policy_snapshot_fk',
       columns: [t.policyId, t.purpose, t.policyVersion, t.textVersion, t.textSha256],

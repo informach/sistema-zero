@@ -4257,6 +4257,7 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
       throw new Error('Operação fora do recorte desta prova HTTP.')
     },
     seen: { userId: string; sessionId: string }[] = [],
+    supportSeen: { userId: string; impersonatorUserId: string }[] = [],
     { app } = buildApp({
       familyManagement: familyHttpManagement(),
       consents: new ConsentService({
@@ -4274,6 +4275,20 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
           })
         },
         record: unexpected,
+        reviewAsSupport: async (actor, selection) => {
+          supportSeen.push(actor)
+          return ParentConsentReviewSchema.parse({
+            selection,
+            policy: null,
+            ownDecision: null,
+            effective: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+            custody: 'family_account',
+            blockedByGeneralDecision: false,
+            reauthenticationRequired: false,
+            canAllow: false,
+          })
+        },
+        recordAsSupport: unexpected,
         current: unexpected,
       }),
       parentProfileDetails: new ParentProfileDetailsService({ read: unexpected, edit: unexpected }),
@@ -4300,6 +4315,22 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
   expect(seen).toEqual([{ userId, sessionId }])
   expect((await request({ ...parent, 'x-auth-impersonator-id': randomUUID() })).status).toBe(403)
   expect((await request({ ...parent, 'x-auth-account-id': randomUUID() })).status).toBe(403)
+  // Suporte: sessão da conta inteira, sem contexto Kids nem SID parental.
+  const operator = randomUUID(),
+    {
+      'x-auth-kids-context': _context,
+      'x-auth-kids-auth-time': _authTime,
+      'x-auth-kids-session-id': _sid,
+      ...accountOnly
+    } = parent,
+    support = { ...accountOnly, 'x-auth-impersonator-id': operator }
+  expect((await request(support)).status).toBe(200)
+  expect(supportSeen).toEqual([{ userId, impersonatorUserId: operator }])
+  expect((await request({ ...support, 'x-auth-impersonator-id': 'nao-uuid' })).status).toBe(403)
+  expect((await request({ ...support, 'x-auth-impersonator-id': userId })).status).toBe(403)
+  expect((await request({ ...support, 'x-auth-kids-session-id': sessionId })).status).toBe(403)
+  expect((await request({ ...support, 'x-auth-desktop-device-id': randomUUID() })).status).toBe(403)
+  expect(supportSeen).toHaveLength(1)
   expect((await request({ ...parent, 'x-internal-token': 'outro' })).status).toBe(401)
   const extra = await app.handle(
     post(
@@ -4389,6 +4420,8 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
     },
     consents: new ConsentService({
       review: unexpectedFamilyHttpCall,
+      reviewAsSupport: unexpectedFamilyHttpCall,
+      recordAsSupport: unexpectedFamilyHttpCall,
       current: unexpectedFamilyHttpCall,
       record: async (parent, command) => {
         consentCalls.push({ ...parent, profileId: command.profileId })

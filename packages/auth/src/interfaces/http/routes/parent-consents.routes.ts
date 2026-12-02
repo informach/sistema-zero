@@ -14,19 +14,42 @@ import type { ConsentService } from '../../../application/consents/consent.servi
 import { resolveGatewayActor, resolveGatewayKidsContext } from '../auth'
 import { requireInternalToken } from '../internal-auth'
 
-/** Sessão e guarda atuais são verificadas pelo repositório; nenhuma autoria vem do body. */
+type ConsentHttpActor =
+  | { kind: 'parent'; userId: string; sessionId: string }
+  | { kind: 'support'; userId: string; impersonatorUserId: string }
+
+/**
+ * Sessão e guarda atuais são verificadas pelo repositório; nenhuma autoria vem do body.
+ * O suporte (impersonação sem contexto Kids) só lê, recusa ou retira: nunca autoriza.
+ */
 export function parentConsentsRoutes(deps: {
-  service: Pick<ConsentService, 'review' | 'record'>
+  service: Pick<ConsentService, 'review' | 'record' | 'reviewAsSupport' | 'recordAsSupport'>
   internalToken: string | undefined
 }) {
   const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
   const commandFields = RecordConsentCommandSchema.unwrap().shape
   const purpose = t.Union(CONSENT_PURPOSES.map((value) => t.Literal(value)))
-  function actor(headers: Record<string, string | undefined>) {
+  function actor(headers: Record<string, string | undefined>): ConsentHttpActor {
     if (!deps.internalToken) throw new UnauthorizedError('Origem interna inválida.')
     requireInternalToken(headers, deps.internalToken)
     const account = resolveGatewayActor(headers)
     if (account?.status !== 'active') throw new UnauthorizedError('Sessão inválida.')
+    const impersonator = headers['x-auth-impersonator-id']
+    if (impersonator !== undefined) {
+      // A sessão de suporte é da conta inteira: perfil, Kids ou desktop não entram aqui.
+      if (
+        resolveGatewayKidsContext(headers) ||
+        headers['x-auth-account-id'] ||
+        headers['x-auth-desktop-device-id'] ||
+        headers[KIDS_IDENTITY_HEADERS.sessionId]
+      )
+        throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
+      const user = IdentityUuidSchema.safeParse(account.id),
+        operator = IdentityUuidSchema.safeParse(impersonator)
+      if (!user.success || !operator.success || user.data === operator.data)
+        throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
+      return { kind: 'support', userId: user.data, impersonatorUserId: operator.data }
+    }
     if (
       resolveGatewayKidsContext(headers)?.kind !== 'parent' ||
       headers['x-auth-account-id'] ||
@@ -38,14 +61,14 @@ export function parentConsentsRoutes(deps: {
     const user = IdentityUuidSchema.safeParse(account.id),
       session = IdentityUuidSchema.safeParse(sessionId)
     if (!user.success || !session.success) throw new UnauthorizedError('Sessão inválida.')
-    return { userId: user.data, sessionId: session.data }
+    return { kind: 'parent', userId: user.data, sessionId: session.data }
   }
   return new Elysia()
     .get(
       '/auth/profiles/:id/consents/review',
       async ({ params, query, headers, set }) => {
         set.headers['cache-control'] = 'private, no-store'
-        const parent = actor(headers)
+        const author = actor(headers)
         // O discriminante e seu ID nunca têm valores implícitos.
         if ((query.contextKind === 'platform') !== (query.contextId === undefined))
           throw new ValidationError('Selecione a aplicação correta da autorização.')
@@ -59,7 +82,12 @@ export function parentConsentsRoutes(deps: {
                 ? { kind: 'workshop_session', sessionId: query.contextId }
                 : { kind: 'institution', institutionId: query.contextId },
         })
-        return deps.service.review(parent, selection)
+        return author.kind === 'support'
+          ? deps.service.reviewAsSupport(
+              { userId: author.userId, impersonatorUserId: author.impersonatorUserId },
+              selection,
+            )
+          : deps.service.review({ userId: author.userId, sessionId: author.sessionId }, selection)
       },
       {
         params: t.Object({ id }),
@@ -77,10 +105,18 @@ export function parentConsentsRoutes(deps: {
       '/auth/profiles/:id/consents',
       async ({ params, body, headers, set }) => {
         set.headers['cache-control'] = 'private, no-store'
-        const result = await deps.service.record(actor(headers), {
-          ...body,
-          profileId: params.id,
-        })
+        const author = actor(headers)
+        const command = { ...body, profileId: params.id }
+        const result =
+          author.kind === 'support'
+            ? await deps.service.recordAsSupport(
+                { userId: author.userId, impersonatorUserId: author.impersonatorUserId },
+                command,
+              )
+            : await deps.service.record(
+                { userId: author.userId, sessionId: author.sessionId },
+                command,
+              )
         set.status = 201
         return result
       },

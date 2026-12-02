@@ -19,9 +19,11 @@ import { UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { ConsentCommandError } from '../../../domain/consents/consent.errors'
-import type {
-  ConsentRepository,
-  CurrentConsentState,
+import {
+  type ConsentRepository,
+  type CurrentConsentState,
+  type SupportProfileActor,
+  SupportProfileActorSchema,
 } from '../../../domain/ports/consent-repository.port'
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
@@ -30,7 +32,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
-import { readCurrentParentSession } from './parent-session-state'
+import { readCurrentParentSession, readCurrentSupportSession } from './parent-session-state'
 import {
   auditLogs,
   consentPolicies,
@@ -42,6 +44,10 @@ import {
 } from './schema'
 
 type DecisionRow = typeof profileConsentDecisions.$inferSelect
+/** O responsável na própria sessão, ou o suporte em nome dele (só nega/retira). */
+type ConsentAuthor =
+  | { kind: 'parent'; userId: string; sessionId: string }
+  | { kind: 'support'; userId: string; impersonatorUserId: string }
 function decisionView(row: DecisionRow): ConsentDecision {
   let context: ConsentSelection['context']
   if (row.contextKey === 'platform') context = { kind: 'platform' }
@@ -80,10 +86,52 @@ export class DrizzleConsentRepository implements ConsentRepository {
     private readonly newId: () => string,
   ) {}
   async record(actorInput: ParentProfileActor, commandInput: RecordConsentCommand) {
-    const actor = ParentProfileActorSchema.parse(actorInput),
+    const actor = ParentProfileActorSchema.parse(actorInput)
+    return this.recordFor(
+      { kind: 'parent', ...actor },
+      RecordConsentCommandSchema.parse(commandInput),
+    )
+  }
+
+  /** Retirar é livre: o suporte não precisa do login recente, mas nunca concede. */
+  async recordAsSupport(actorInput: SupportProfileActor, commandInput: RecordConsentCommand) {
+    const actor = SupportProfileActorSchema.parse(actorInput),
       command = RecordConsentCommandSchema.parse(commandInput)
+    if (command.decision === 'allow')
+      throw new ConsentCommandError('CONSENT_SUPPORT_ALLOW_FORBIDDEN')
+    return this.recordFor({ kind: 'support', ...actor }, command)
+  }
+
+  /** Lê a sessão do autor no instante; `null` quando ela já não vale. Recência só do responsável. */
+  private async authorSession(
+    tx: Pick<Database, 'select'>,
+    actor: ConsentAuthor,
+    at: Date,
+  ): Promise<{ recent: boolean; authenticatedInFuture: boolean } | null> {
+    if (actor.kind === 'support')
+      return (await readCurrentSupportSession(tx, actor.userId, actor.impersonatorUserId, at))
+        ? { recent: true, authenticatedInFuture: false }
+        : null
+    const session = await readCurrentParentSession(tx, actor.userId, actor.sessionId, at)
+    if (!session) return null
+    const authenticatedInFuture = session.authenticatedAt > Math.floor(at.getTime() / 1_000)
+    return {
+      recent: !authenticatedInFuture && isRecentParentAuth(session.authenticatedAt, at),
+      authenticatedInFuture,
+    }
+  }
+
+  private async recordFor(actor: ConsentAuthor, command: RecordConsentCommand) {
     const contextKey = consentContextKey(command.context)
-    const requestHash = sha256Hex(JSON.stringify({ ...command, userId: actor.userId }))
+    const supportActorUserId = actor.kind === 'support' ? actor.impersonatorUserId : null
+    // O hash do responsável continua o de antes; o do suporte leva o ator real.
+    const requestHash = sha256Hex(
+      JSON.stringify(
+        supportActorUserId
+          ? { ...command, userId: actor.userId, supportActorUserId }
+          : { ...command, userId: actor.userId },
+      ),
+    )
     return this.db.transaction(async (tx) => {
       // Mesma ordem dos convites/retirada de guardião: ator, usuário, perfil; nenhuma chamada externa sob locks.
       await tx.execute(
@@ -109,13 +157,9 @@ export class DrizzleConsentRepository implements ConsentRepository {
         !['family_account', 'recovery_pending'].includes(profile.custodyKind ?? '')
       )
         throw new ProfileNotFoundError()
-      const session = await readCurrentParentSession(tx, actor.userId, actor.sessionId, now)
+      const session = await this.authorSession(tx, actor, now)
       if (!session) throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
-      if (
-        session.authenticatedAt > Math.floor(now.getTime() / 1_000) ||
-        !isRecentParentAuth(session.authenticatedAt, now)
-      )
-        throw new ParentReauthenticationRequiredError()
+      if (!session.recent) throw new ParentReauthenticationRequiredError()
       const guardian = await readGuardian(
         tx,
         actor.userId,
@@ -197,12 +241,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
       )
         throw new ConsentCommandError('CONSENT_POLICY_UNAVAILABLE')
       const recordedAt = this.clock()
-      const currentSession = await readCurrentParentSession(
-        tx,
-        actor.userId,
-        actor.sessionId,
-        recordedAt,
-      )
+      const currentSession = await this.authorSession(tx, actor, recordedAt)
       const currentGuardian = await readGuardian(
         tx,
         actor.userId,
@@ -212,11 +251,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
         false,
       )
       if (!currentSession || !currentGuardian) throw new ProfileNotFoundError()
-      if (
-        currentSession.authenticatedAt > Math.floor(recordedAt.getTime() / 1_000) ||
-        !isRecentParentAuth(currentSession.authenticatedAt, recordedAt)
-      )
-        throw new ParentReauthenticationRequiredError()
+      if (!currentSession.recent) throw new ParentReauthenticationRequiredError()
       const [record] = await tx
         .insert(profileConsentDecisions)
         .values({
@@ -236,6 +271,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
           requestId: command.requestId,
           requestHash,
           replacesDecisionId: command.replacesDecisionId,
+          supportActorUserId,
           createdAt: recordedAt,
           expiresAt: null,
         })
@@ -244,6 +280,7 @@ export class DrizzleConsentRepository implements ConsentRepository {
       await tx.insert(auditLogs).values({
         id: this.newId(),
         actorId: actor.userId,
+        impersonatorId: supportActorUserId,
         action: 'auth.profile.consent.recorded',
         method: 'POST',
         path: `/auth/profiles/${command.profileId}/consents`,
@@ -265,14 +302,23 @@ export class DrizzleConsentRepository implements ConsentRepository {
   }
 
   async review(actorInput: ParentProfileActor, input: ConsentSelection) {
-    const actor = ParentProfileActorSchema.parse(actorInput),
-      selection = ConsentSelectionSchema.parse(input)
+    const actor = ParentProfileActorSchema.parse(actorInput)
+    return this.reviewFor({ kind: 'parent', ...actor }, ConsentSelectionSchema.parse(input))
+  }
+
+  /** O suporte vê o estado para recusar ou retirar; a revisão nunca oferece autorizar. */
+  async reviewAsSupport(actorInput: SupportProfileActor, input: ConsentSelection) {
+    const actor = SupportProfileActorSchema.parse(actorInput)
+    return this.reviewFor({ kind: 'support', ...actor }, ConsentSelectionSchema.parse(input))
+  }
+
+  private async reviewFor(actor: ConsentAuthor, selection: ConsentSelection) {
     return this.db.transaction(
       async (tx) => {
         const now = this.clock()
         if (!Number.isFinite(now.getTime())) throw new Error('Relógio de consentimento inválido.')
-        const session = await readCurrentParentSession(tx, actor.userId, actor.sessionId, now)
-        if (!session || session.authenticatedAt > Math.floor(now.getTime() / 1000))
+        const session = await this.authorSession(tx, actor, now)
+        if (!session || session.authenticatedInFuture)
           throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
         const guardian = await readGuardian(
           tx,
@@ -292,9 +338,12 @@ export class DrizzleConsentRepository implements ConsentRepository {
             consentContextKey(record.context) === consentContextKey(selection.context),
         )
         const completedAt = this.clock()
-        const reauthenticationRequired = !isRecentParentAuth(session.authenticatedAt, completedAt)
+        const completedSession = await this.authorSession(tx, actor, completedAt)
+        // Autorizar sempre pede o login recente do próprio responsável; o suporte nunca o tem.
+        const reauthenticationRequired =
+          actor.kind === 'support' || !(completedSession?.recent ?? false)
         if (
-          !(await readCurrentParentSession(tx, actor.userId, actor.sessionId, completedAt)) ||
+          !completedSession ||
           !(await readGuardian(
             tx,
             actor.userId,
@@ -334,7 +383,8 @@ export class DrizzleConsentRepository implements ConsentRepository {
           custody: facts.custodyKind,
           reauthenticationRequired,
           canAllow: Boolean(
-            facts.policy &&
+            actor.kind === 'parent' &&
+              facts.policy &&
               facts.custodyKind === 'family_account' &&
               ownDecision?.decision !== 'deny' &&
               !reauthenticationRequired,

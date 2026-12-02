@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Consentimento pelo suporte: só recusa ou retira (A8, 02/12/2026, aceite pendente)
+
+Impersonação em escrita, sem Kids/perfil/desktop/SID parental: review (canAllow false,
+reauthenticationRequired true) e POST deny/withdraw; allow é 403 CONSENT_SUPPORT_ALLOW_FORBIDDEN
+na rota, no repositório e no CHECK da0050. readCurrentSupportSession confere a família de
+impersonação viva do par alvo/operador e o operador ativo superadmin|admin; o header sozinho não
+prova nada. Decisão fica com o userId do responsável e support_actor_user_id = operador, também
+no impersonatorId da auditoria; o hash do pedido inclui o operador. Guarda/CAS/idempotência
+iguais aos do responsável. BFF/UI Kids seguem recusando suporte. Guia consentimentos.md.
+
 ## Declaração etária parental de perfil existente (02/12/2026, aceite pendente)
 
 ParentAgeDeclarationService/repository/rotas/DI próprios, GET+POST privado por

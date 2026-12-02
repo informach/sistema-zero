@@ -9,7 +9,11 @@ import {
   type ParentProfileActor,
   ParentProfileActorSchema,
 } from '@sistemazero/core/family-identity'
-import type { ConsentRepository } from '../../domain/ports/consent-repository.port'
+import {
+  type ConsentRepository,
+  type SupportProfileActor,
+  SupportProfileActorSchema,
+} from '../../domain/ports/consent-repository.port'
 
 /** O autor vem da sessão verificada. Texto, finalidade, contexto e sequência ficam no recibo. */
 export class ConsentService {
@@ -25,6 +29,19 @@ export class ConsentService {
     if (!parsed.success)
       throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
     return this.repository.record(ParentProfileActorSchema.parse(actor), parsed.data)
+  }
+  reviewAsSupport(actor: SupportProfileActor, selection: ConsentSelection) {
+    return this.repository.reviewAsSupport(
+      SupportProfileActorSchema.parse(actor),
+      ConsentSelectionSchema.parse(selection),
+    )
+  }
+  /** Suporte só recusa ou retira; o repositório repete a recusa de `allow`. */
+  recordAsSupport(actor: SupportProfileActor, command: RecordConsentCommand) {
+    const parsed = RecordConsentCommandSchema.safeParse(command)
+    if (!parsed.success)
+      throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
+    return this.repository.recordAsSupport(SupportProfileActorSchema.parse(actor), parsed.data)
   }
   current(input: ConsentSelection) {
     return this.repository.current(ConsentSelectionSchema.parse(input))

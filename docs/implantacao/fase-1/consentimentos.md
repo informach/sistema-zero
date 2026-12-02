@@ -81,6 +81,14 @@ A factory `createParentConsentRoutes`, no member-shell, compara a sessão do doc
 
 Atualização A7 (02/12/2026): rotas montadas no Auth/Gateway, factory composta no Kids (`/api/parents/children/:id/consents`) e o cartão aparece por finalidade na seção Autorizações da aba Limites (`tests/child-consents.test.tsx`). Sem texto publicado não há decisão; suporte não vê botões. A chave antiga da fala (`voiceInputEnabled`) segue como está até a decisão de corte da coordenação. No checkpoint anterior, cartão e factory ainda não estavam montados no fluxo público. O navegador usa componentes e CSS reais com transporte controlado e roda somente no GitHub. Sua aprovação não substitui os gates de política nos consumidores, nem a integração da guarda atual nos demais leitores. BFF11/83 e revisão independente sem novos achados. Prova visual aprovada no GitHub `46372214939`, SHA `191d1533228c3f843c93eb8cf5f1d51d1efa6428`; capturas de tablet e celular inspecionadas. O ajuste posterior de aparência do botão bloqueado e do cabeçalho estreito volta à mesma prova.
 
+## Suporte: recusar ou retirar, nunca autorizar (A8, 02/12/2026; aceite da coordenação pendente)
+
+Decisão da usuária para o cenário 5 da P1-02. Uma sessão de suporte em modo escrita (impersonação da conta do responsável, sem contexto Kids, perfil, desktop ou SID parental) pode ler a revisão e registrar `deny` ou `withdraw` em nome do responsável. `allow` é recusado em três camadas: a rota e o repositório (403 `CONSENT_SUPPORT_ALLOW_FORBIDDEN`) e o CHECK `profile_consent_decisions_support_never_allows_ck` (migration Auth `0050`). A revisão do suporte sempre traz `canAllow: false` e `reauthenticationRequired: true`: autorizar continua exigindo o login recente do próprio responsável.
+
+O repositório não aceita o cabeçalho como prova. Ele confere, no mesmo SQL e de novo no instante da gravação, a família de impersonação viva (não revogada, não vencida, em escrita) do par alvo/operador e o operador ativo com papel `superadmin` ou `admin`. A guarda `manage_consents` do responsável continua obrigatória, assim como o CAS por autor e a idempotência. A decisão é gravada com o `userId` do responsável (a FK da autoridade é dele) e o operador em `support_actor_user_id`; a auditoria leva o mesmo operador em `impersonatorId`. O hash do pedido inclui o operador: o responsável não reaproveita o `requestId` do suporte.
+
+O BFF do member-shell e a UI Kids continuam recusando o suporte. Expor a retirada pelo suporte no produto é decisão da coordenação. Provas: `tests/db/family-identity.test.ts` (três testes "suporte …" com SQL e HTTP reais) e `tests/integration/http-server.test.ts` (o caminho do suporte e as recusas de cabeçalho).
+
 ## Transporte de autoridade para os consumidores
 
 Revisão da coordenação A7: os controles Members e as autorizações Auth são componentes irmãos

@@ -1,7 +1,8 @@
 import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, isNull } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, sql } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import type { VerifiedParentSession } from '../../../domain/ports/family-repository.port'
 import { ParentReauthenticationRequiredError } from '../../../domain/study-access/errors'
@@ -57,6 +58,43 @@ export async function readCurrentParentSession(
         expiresAt: row.session.expiresAt.toISOString(),
       }
     : null
+}
+
+/**
+ * Sessão de suporte atual em nome de um responsável: a família canônica de impersonação do alvo,
+ * viva, em modo escrita, sem contexto Kids/desktop, com o ator real ativo e de papel que pode
+ * entrar como alguém (superadmin/admin). O SID da impersonação não chega ao serviço; a prova é a
+ * existência da família viva do par alvo/ator, que a revogação encerra na hora.
+ */
+export async function readCurrentSupportSession(
+  db: Pick<Database, 'select'>,
+  userId: string,
+  impersonatorUserId: string,
+  now: Date,
+): Promise<{ expiresAt: string } | null> {
+  const operator = alias(users, 'support_operator')
+  const [row] = await db
+    .select({ expiresAt: refreshTokenFamilies.expiresAt })
+    .from(refreshTokenFamilies)
+    .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
+    .innerJoin(operator, eq(operator.id, refreshTokenFamilies.impersonatorUserId))
+    .where(
+      and(
+        eq(refreshTokenFamilies.userId, userId),
+        eq(refreshTokenFamilies.impersonatorUserId, impersonatorUserId),
+        eq(refreshTokenFamilies.impersonationWritable, true),
+        isNull(refreshTokenFamilies.revokedAt),
+        isNull(refreshTokenFamilies.kidsContext),
+        isNull(refreshTokenFamilies.desktopContext),
+        gt(refreshTokenFamilies.expiresAt, now),
+        activeAccountPredicate(),
+        eq(operator.status, 'active'),
+        inArray(operator.role, ['superadmin', 'admin']),
+      ),
+    )
+    .orderBy(sql`${refreshTokenFamilies.expiresAt} desc`)
+    .limit(1)
+  return row ? { expiresAt: row.expiresAt.toISOString() } : null
 }
 
 /** Chamado depois das cercas de conta/perfil. A sessão fica travada até o commit. */
