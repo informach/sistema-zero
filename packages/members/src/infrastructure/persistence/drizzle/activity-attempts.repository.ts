@@ -29,7 +29,6 @@ const OPEN_STATES: readonly ActivityAttemptState[] = [
   'ready_for_review',
 ]
 const LIST_LIMIT = 50
-const REVISION_LIMIT = 2_000
 const EVIDENCE_LIMIT = 2_000
 
 export type AttemptRecord = Readonly<{
@@ -269,7 +268,8 @@ export class DrizzleActivityAttemptRepository {
     return rows.map(toAttempt)
   }
 
-  async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord> {
+  /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
+  async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
     const [row] = await tx
       .insert(activityAttempts)
       .values({
@@ -280,9 +280,9 @@ export class DrizzleActivityAttemptRepository {
         version: 1,
         updatedAt: attempt.startedAt,
       })
+      .onConflictDoNothing()
       .returning()
-    if (!row) throw attemptErrors.version()
-    return toAttempt(row)
+    return row ? toAttempt(row) : null
   }
 
   /**
@@ -313,6 +313,16 @@ export class DrizzleActivityAttemptRepository {
     if (!current) throw attemptErrors.notFound()
     if (current.version !== expectedVersion) throw attemptErrors.version()
     throw attemptErrors.closed()
+  }
+
+  /** A tentativa já tem sucessora? (recomeçar só a partir da mais recente da linhagem) */
+  async hasSuccessor(tx: Tx, id: string) {
+    const [row] = await tx
+      .select({ id: activityAttempts.id })
+      .from(activityAttempts)
+      .where(eq(activityAttempts.predecessorAttemptId, id))
+      .limit(1)
+    return Boolean(row)
   }
 
   /** Retirada por segurança: a tentativa aberta para, preservada (ação do sistema). */
@@ -355,18 +365,54 @@ export class DrizzleActivityAttemptRepository {
     return toAttempt(row)
   }
 
+  /**
+   * Fatos de projeto para a decisão: a revisão mais recente de cada etapa e, por etapa e por quem
+   * salvou, as duas revisões de conteúdo distinto mais recentes (bastam para saber se a pessoa
+   * mudou algo em relação ao começo). Sem teto que esconda as revisões novas numa sessão longa.
+   */
   async revisions(owner: ProjectOwner, tx: Tx | Database = this.db) {
     const column =
       owner.kind === 'attempt'
         ? attemptProjectRevisions.attemptId
         : attemptProjectRevisions.sharedSessionId
-    const rows = await tx
-      .select()
+    const ownerId = ownerIdOf(owner)
+    const latest = await tx
+      .selectDistinctOn([attemptProjectRevisions.stepId])
       .from(attemptProjectRevisions)
-      .where(eq(column, ownerIdOf(owner)))
-      .orderBy(asc(attemptProjectRevisions.stepId), asc(attemptProjectRevisions.revision))
-      .limit(REVISION_LIMIT)
-    return rows.map(toRevision)
+      .where(eq(column, ownerId))
+      .orderBy(asc(attemptProjectRevisions.stepId), desc(attemptProjectRevisions.revision))
+    const ownerFilter =
+      owner.kind === 'attempt' ? sql`attempt_id = ${ownerId}` : sql`shared_session_id = ${ownerId}`
+    const authored = await tx.execute<{
+      step_id: string
+      writer_profile_id: string
+      sha256: string
+      revision: number
+    }>(sql`
+      select step_id, writer_profile_id, sha256, revision from (
+        select step_id, writer_profile_id, sha256, max(revision) as revision,
+          row_number() over (
+            partition by step_id, writer_profile_id order by max(revision) desc
+          ) as position
+        from members.attempt_project_revisions
+        where ${ownerFilter}
+        group by step_id, writer_profile_id, sha256
+      ) distinct_content
+      where position <= 2
+    `)
+    const records = latest.map(toRevision)
+    for (const row of authored)
+      records.push({
+        id: '',
+        stepId: row.step_id,
+        revision: Number(row.revision),
+        sha256: row.sha256,
+        bytes: 0,
+        storageKey: '',
+        writerProfileId: row.writer_profile_id,
+        createdAt: new Date(0),
+      })
+    return records
   }
 
   /** Nova revisão só sobre a esperada: duas abas na mesma revisão, a segunda recebe 409. */
@@ -390,11 +436,14 @@ export class DrizzleActivityAttemptRepository {
         ? attemptProjectRevisions.attemptId
         : attemptProjectRevisions.sharedSessionId
     const [latest] = await tx
-      .select({ revision: sql<number>`coalesce(max(${attemptProjectRevisions.revision}), 0)` })
+      .select()
       .from(attemptProjectRevisions)
       .where(and(eq(column, ownerIdOf(owner)), eq(attemptProjectRevisions.stepId, input.stepId)))
-    if (Number(latest?.revision ?? 0) !== input.expectedRevision)
-      throw attemptErrors.projectConflict()
+      .orderBy(desc(attemptProjectRevisions.revision))
+      .limit(1)
+    if ((latest?.revision ?? 0) !== input.expectedRevision) throw attemptErrors.projectConflict()
+    // Mesmo conteúdo da revisão mais recente: nada muda e ninguém ganha uma contribuição.
+    if (latest && latest.sha256 === input.sha256) return toRevision(latest)
     const [row] = await tx
       .insert(attemptProjectRevisions)
       .values({
@@ -422,9 +471,9 @@ export class DrizzleActivityAttemptRepository {
       .select()
       .from(participationEvidence)
       .where(inArray(participationEvidence.attemptId, [...attemptIds]))
-      .orderBy(asc(participationEvidence.sequence))
+      .orderBy(desc(participationEvidence.sequence))
       .limit(EVIDENCE_LIMIT)
-    return rows.map(toEvidence)
+    return rows.reverse().map(toEvidence)
   }
 
   async insertEvidence(tx: Tx, rows: readonly NewEvidence[], now: Date) {

@@ -63,8 +63,12 @@ Entregue para conferência da coordenação, **sem aceite**. Frente Claude Code,
   - o BFF do Kids grava ou lê no bucket privado e confere o SHA-256;
   - os materiais da criança são lidos em `activity-materials/<sha>` só se forem da audiência
     `learner` e citados pela variante. Solução e guias nunca saem.
+- **Salvar o mesmo conteúdo da última revisão não cria revisão** e não conta como contribuição.
+  Na dupla, regravar o projeto da irmã não vale como parte própria.
 - **Conferência:**
-  - o texto do projeto precisa ter o mesmo hash da revisão salva mais recente;
+  - o projeto vai como objeto, e `JSON.stringify(project)` precisa ter o hash da revisão salva
+    mais recente;
+  - a rota tem o teto do Estúdio no Members (2 MiB), e o projeto tem teto de 2.000.000 bytes;
   - o avaliador é o `evaluateObjectives` das seções, que já é usado fora da aula;
   - queda do executor vira `technical_unavailable`, nunca aprovado, e pode ser repetida com
     outra operação.
@@ -130,7 +134,7 @@ Entregue para conferência da coordenação, **sem aceite**. Frente Claude Code,
 ## Provas (locais, um arquivo por vez, Postgres descartável)
 
 - **Core** `tests/activity-attempts-contracts.test.ts`: 14.
-- **Members** `tests/db/activity-attempts.test.ts`: 9. Cobre:
+- **Members** `tests/db/activity-attempts.test.ts`: 12. Cobre:
   - jogar pendente impede concluir; concluída sem XP; recibo de continuidade;
   - conferência só da revisão salva, o navegador não aprova e o executor fora não aprova;
   - recomeçar preserva a anterior;
@@ -141,8 +145,25 @@ Entregue para conferência da coordenação, **sem aceite**. Frente Claude Code,
   - dupla com licença, família e autoria por criança;
   - Jornada idempotente.
 - **Members** `tests/proposta/p1-11.test.ts` (`assertP111`): 1.
-- **Gateway:** 2. **Kids** `tests/activity-player.test.tsx` (player e BFFs): 8.
+- **Gateway:** 2. **Kids** `tests/activity-player.test.tsx` (player e BFFs): 9.
+- **Sabotagem:** 23 casos (contrato, serviço, repositório, dupla, Gateway e BFF), todos acusados.
 - **Navegador:** `tests/activity-player-browser.mjs`, no GitHub, em cinco larguras.
+
+**Revisão independente:** 12 achados (2 altos, 3 médios, 7 baixos). Corrigidos com teste:
+- ficha que não abria (schema do BFF);
+- leituras que escondiam revisões e evidências novas em sessões longas;
+- recomeçar duas vezes ou em corrida sem erro 500 e sem linhagem duplicada;
+- projeto de versão retirada por segurança;
+- autoria fraca na dupla;
+- licença atual ao recomeçar;
+- dupla depois de nova publicação;
+- licença conferida ao reentrar na dupla;
+- quem saiu da dupla não lê mais o projeto;
+- tamanho do corpo da conferência (no Members real o teto padrão era 64 KB);
+- repetição do mesmo salvamento com a mesma operação.
+
+Fica registrado, sem mudança: concluir em pausa é permitido, porque a proposta deixa "Em pausa"
+conviver com qualquer etapa.
 
 **Fontes reais e dublês:**
 - Reais: autoria e publicação da P1-10, decisão e continuidade da P1-03, PostgreSQL com as

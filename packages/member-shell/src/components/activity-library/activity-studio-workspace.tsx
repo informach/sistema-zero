@@ -31,6 +31,8 @@ export function ActivityStudioWorkspace({
   const [saving, setSaving] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
   const revision = useRef(0)
   const lastText = useRef('')
+  // Repetir o MESMO salvamento (queda de rede) usa a mesma operação: nada de conflito falso.
+  const pending = useRef<{ revision: number; text: string; operationId: string } | null>(null)
   const callbacks = useRef({ onRevision, onConflict })
   callbacks.current = { onRevision, onConflict }
 
@@ -70,8 +72,19 @@ export function ActivityStudioWorkspace({
         const text = JSON.stringify(project)
         if (text === lastText.current) return
         setSaving('saving')
+        const same = pending.current?.revision === revision.current && pending.current.text === text
+        const operation =
+          same && pending.current ? pending.current.operationId : crypto.randomUUID()
+        pending.current = { revision: revision.current, text, operationId: operation }
         try {
-          const saved = await api.saveProject(attemptId, stepId, revision.current, project)
+          const saved = await api.saveProject(
+            attemptId,
+            stepId,
+            revision.current,
+            project,
+            operation,
+          )
+          pending.current = null
           revision.current = saved.revision
           lastText.current = saved.text
           setSaving('saved')

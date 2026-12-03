@@ -55,7 +55,7 @@ type Library = Pick<
 >
 type Attempts = Pick<
   ActivityAttemptService,
-  'learner' | 'allowed' | 'startable' | 'policy' | 'recordStart' | 'view'
+  'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'recordStart' | 'view'
 >
 
 const MAX_OPTION_LIBRARIES = 24
@@ -272,8 +272,12 @@ export class SharedLearningService {
     if (!learner.familyId || (session.familyId && session.familyId !== learner.familyId))
       throw attemptErrors.sharedNotFound()
     const familyId = learner.familyId
-    if (me.attemptId) return this.deps.attempts.view(await this.mustAttempt(me.attemptId))
-    const pinned = await this.deps.attempts.startable(session.revisionId, session.variantId)
+    if (me.attemptId) {
+      await this.deps.attempts.allowed(learner, session.libraryId, 'read', me.attemptId)
+      return this.deps.attempts.view(await this.mustAttempt(me.attemptId))
+    }
+    // A dupla fixou a revisão na criação: nova publicação não impede a segunda criança de entrar.
+    const pinned = await this.deps.attempts.continuable(session.revisionId, session.variantId)
     const decision = await this.deps.attempts.allowed(learner, session.libraryId, 'start', null)
     if (!decision.sourceGrantIds.includes(command.libraryLicenseId))
       throw new ActivityAccessDeniedError()
@@ -290,7 +294,7 @@ export class SharedLearningService {
       now,
       async (tx) => {
         await this.deps.repository.fixSessionFamily(tx, sessionId, familyId)
-        await this.deps.repository.insertAttempt(tx, {
+        const inserted = await this.deps.repository.insertAttempt(tx, {
           id: attemptId,
           profileId: learner.profileId,
           creatorAccountId: learner.accountId,
@@ -310,6 +314,7 @@ export class SharedLearningService {
           sharedSessionId: sessionId,
           startedAt: now,
         })
+        if (!inserted) throw attemptErrors.version()
         await this.deps.repository.activateParticipant(
           tx,
           sessionId,

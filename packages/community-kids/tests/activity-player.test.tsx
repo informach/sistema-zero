@@ -127,7 +127,7 @@ describe('player da atividade', () => {
     expect(calls.find((call) => call.url.endsWith('/verifications'))?.body).toMatchObject({
       stepId: PLAYER_IDS.build,
       revision: 1,
-      projectText: PROJECT_TEXT,
+      project: JSON.parse(PROJECT_TEXT),
     })
     await waitFor(() => expect(screen.queryByText(/Ainda não/) !== null).toBe(true))
     expect(/\bXP\b|ranking|moedas?/i.test(container.textContent ?? '')).toBe(false)
@@ -299,6 +299,36 @@ describe('BFFs do player', () => {
       params({ attemptId: ID, materialId: 'doc-1' }),
     )
     expect(material.status).toBe(503)
+  })
+
+  test('ficha da atividade: remontada pelo contrato do conteúdo da criança', async () => {
+    const { storage } = memoryStorage()
+    const content = playerView().content
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage,
+      gateway: async () => ({
+        status: 200,
+        body: {
+          activityId: PLAYER_IDS.activity,
+          libraryId: PLAYER_IDS.library,
+          revisionId: PLAYER_IDS.revision,
+          number: 1,
+          current: true,
+          withdrawn: false,
+          variants: [{ id: PLAYER_IDS.variant, title: 'Construção em casa' }],
+          content,
+        },
+      }),
+    })
+    const sheet = await routes.sheet.GET(
+      new Request(
+        `http://kids.test/api/bibliotecas/fichas/${PLAYER_IDS.activity}/${PLAYER_IDS.revision}`,
+      ),
+      params({ activityId: PLAYER_IDS.activity, revisionId: PLAYER_IDS.revision }),
+    )
+    expect(sheet.status).toBe(200)
+    expect(await sheet.json()).toMatchObject({ content: { title: content.title } })
   })
 
   test('resposta do Members fora do contrato vira indisponível; recusa chega como recusa', async () => {

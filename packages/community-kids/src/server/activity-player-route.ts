@@ -8,6 +8,7 @@ import {
   LearnerLibraryCardSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
+import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { NextResponse } from 'next/server'
@@ -241,7 +242,7 @@ export function createActivityPlayerRoutes(deps: {
                 current: z.boolean(),
                 withdrawn: z.boolean(),
                 variants: z.array(z.object({ id: IdentityUuidSchema, title: z.string() })),
-                content: ActivityPlayerViewSchema.shape.content,
+                content: LearnerActivityContentSchema,
               })
               .safeParse(result.body)
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()

@@ -81,6 +81,7 @@ type Repository = Pick<
   | 'lockAttempt'
   | 'lockSession'
   | 'blockAttempt'
+  | 'hasSuccessor'
 >
 
 export type ActivityRuleCheck = Readonly<{
@@ -386,7 +387,8 @@ export class ActivityAttemptService {
           sharedSessionId: null,
           startedAt: now,
         })
-        return { attemptId: attempt.id }
+        if (attempt) return { attemptId: attempt.id }
+        throw attemptErrors.version()
       },
     )
     const attemptId = String(response.attemptId)
@@ -426,8 +428,11 @@ export class ActivityAttemptService {
     const nextVariant = variantId ?? previous.variantId
     const pinned = await this.startable(currentId, nextVariant)
     const decision = await this.allowed(learner, pinned.revision.libraryId, 'start', null)
-    if (!decision.sourceGrantIds.includes(previous.libraryLicenseId) || !learner.familyId)
-      throw new ActivityAccessDeniedError()
+    const licenseId = decision.sourceGrantIds.includes(previous.libraryLicenseId)
+      ? previous.libraryLicenseId
+      : decision.sourceGrantIds[0]
+    if (!licenseId || !learner.familyId) throw new ActivityAccessDeniedError()
+    const familyId = learner.familyId
     const policy = this.policy(pinned, nextVariant)
     const now = this.deps.clock()
     const { response } = await this.deps.repository.inOperation(
@@ -440,7 +445,11 @@ export class ActivityAttemptService {
       now,
       async (tx) => {
         await this.deps.repository.lockAttempt(tx, previous.id)
-        if (isOpenAttemptState(previous.state))
+        const locked = await this.deps.repository.findAttempt(previous.id, tx)
+        if (!locked) throw attemptErrors.notFound()
+        if (locked.version !== command.expectedVersion) throw attemptErrors.version()
+        if (await this.deps.repository.hasSuccessor(tx, previous.id)) throw attemptErrors.closed()
+        if (isOpenAttemptState(locked.state))
           await this.deps.repository.casAttempt(
             tx,
             previous.id,
@@ -449,18 +458,19 @@ export class ActivityAttemptService {
             { state: 'abandoned', closedReason: reason },
             now,
           )
-        else if (previous.version !== command.expectedVersion) throw attemptErrors.version()
+        else if (locked.state === 'blocked_by_policy' || locked.state === 'abandoned')
+          throw attemptErrors.closed()
         const next = await this.deps.repository.insertAttempt(tx, {
           id: attemptIdFor(learner.profileId, command.operationId),
           profileId: learner.profileId,
           creatorAccountId: learner.accountId,
-          familyId: previous.familyId,
+          familyId,
           libraryId: pinned.revision.libraryId,
           activityId: pinned.revision.activityId,
           revisionId: pinned.revision.id,
           variantId: nextVariant,
-          origin: previous.origin,
-          libraryLicenseId: previous.libraryLicenseId,
+          origin: { kind: 'family_library', familyId, libraryLicenseId: licenseId },
+          libraryLicenseId: licenseId,
           policy,
           state: 'created',
           completedAt: null,
@@ -470,6 +480,7 @@ export class ActivityAttemptService {
           sharedSessionId: null,
           startedAt: now,
         })
+        if (!next) throw attemptErrors.version()
         return { attemptId: next.id }
       },
     )
@@ -490,6 +501,18 @@ export class ActivityAttemptService {
     const pinned = await this.pinned(revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     if (!pinned.revision.current || pinned.revision.withdrawal) throw attemptErrors.notCurrent()
+    const variant = pinned.content.variants.find((item) => item.id === variantId)
+    if (variant?.audience !== 'home') throw new ActivityAccessDeniedError()
+    return pinned
+  }
+
+  /**
+   * Revisão fixada por quem já começou (a dupla): não precisa ser a vigente, mas a retirada por
+   * segurança para tudo e só variante doméstica abre para a família.
+   */
+  async continuable(revisionId: string, variantId: string): Promise<PinnedActivityRevision> {
+    const pinned = await this.pinned(revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const variant = pinned.content.variants.find((item) => item.id === variantId)
     if (variant?.audience !== 'home') throw new ActivityAccessDeniedError()
     return pinned
@@ -588,9 +611,12 @@ export class ActivityAttemptService {
   ): Promise<AttemptProjectSource> {
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
+    // Quem saiu da dupla não acompanha o projeto que segue com o irmão.
+    if (attempt.closedReason === 'withdrawn_from_pair') throw attemptErrors.notFound()
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
-    const revisions = await this.deps.repository.revisions(this.ownerOf(attempt))
     const pinned = await this.pinned(attempt.revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    const revisions = await this.deps.repository.revisions(this.ownerOf(attempt))
     return this.sourceOf(attempt, pinned, revisions, stepId, 0)
   }
 
@@ -745,15 +771,10 @@ export class ActivityAttemptService {
       await this.deps.repository.revisions(this.ownerOf(attempt)),
       command.stepId,
     )
-    const sha256 = sha256Hex(command.projectText)
+    const sha256 = sha256Hex(JSON.stringify(command.project))
     if (!latest || latest.revision !== command.revision || latest.sha256 !== sha256)
       throw attemptErrors.projectMismatch()
-    let project: unknown
-    try {
-      project = JSON.parse(command.projectText)
-    } catch {
-      throw attemptErrors.projectMismatch()
-    }
+    const project: unknown = command.project
     const criteria = new Map<string, string>()
     for (const requirement of attempt.policy.requirements)
       if (requirement.kind === 'system_check' && requirement.projectStepId === command.stepId)

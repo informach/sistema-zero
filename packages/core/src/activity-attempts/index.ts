@@ -124,7 +124,11 @@ export const VariantSuccessorCommandSchema = z
 export type VariantSuccessorCommand = z.infer<typeof VariantSuccessorCommandSchema>
 
 /** Teto de um projeto salvo pelo player (o BFF guarda os bytes; o Members guarda o hash). */
-export const ATTEMPT_PROJECT_MAX_BYTES = 2 * 1024 * 1024
+/**
+ * Teto de um projeto salvo pelo player. Fica abaixo do limite de corpo das rotas do Estúdio no
+ * Members (`MAX_STUDIO_BODY_BYTES`, 2 MiB), porque a conferência leva o projeto inteiro.
+ */
+export const ATTEMPT_PROJECT_MAX_BYTES = 2_000_000
 
 /**
  * Confirmação de uma revisão salva. O BFF grava os bytes no bucket privado, pela chave que o
@@ -145,15 +149,16 @@ export const attemptProjectKey = (ownerId: string, stepId: string, sha256: strin
   `activity-attempts/${ownerId}/${stepId}/${sha256}.json`
 
 /**
- * Conferência: o texto do projeto vai junto e o Members confere que é exatamente a revisão salva
- * mais recente (mesmo hash) antes de rodar o avaliador real.
+ * Conferência: o projeto vai junto (o mesmo objeto salvo) e o Members confere que
+ * `JSON.stringify(project)` tem o hash da revisão salva mais recente antes de rodar o avaliador
+ * real. Objeto, não texto escapado: o corpo fica do tamanho do projeto.
  */
 export const VerifyAttemptCommandSchema = z
   .strictObject({
     operationId,
     stepId: IdentityUuidSchema,
     revision: z.number().int().min(1).max(100_000),
-    projectText: z.string().min(2).max(ATTEMPT_PROJECT_MAX_BYTES),
+    project: z.unknown().refine((value) => value !== undefined, 'Projeto ausente.'),
   })
   .readonly()
 export type VerifyAttemptCommand = z.infer<typeof VerifyAttemptCommandSchema>

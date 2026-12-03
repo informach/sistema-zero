@@ -137,7 +137,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades (prova)',
         operationId: randomUUID(),
         stepId: build.id,
         revision: 1,
-        projectText: text,
+        project: PASSING_PROJECT,
       })
       await h.call(headers, 'POST', `${path}/participation-records`, {
         operationId: randomUUID(),

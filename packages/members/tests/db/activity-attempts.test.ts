@@ -106,7 +106,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       operationId: randomUUID(),
       stepId: projectStep,
       revision,
-      projectText: JSON.stringify(project),
+      project,
     })
 
   const play = (kid: Child, attemptId: string, revision: number, withSupport = false) =>
@@ -160,6 +160,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(attemptOf(done.body).completedAt).not.toBeNull()
     expect((done.body.attempt as { completionMode: string }).completionMode).toBe('with_support')
     expect(await xpOf(kid.profileId)).toBe(0)
+    const completed = attemptOf(done.body)
+    const restart = () =>
+      h.call(h.studentHeaders(kid), 'POST', `/members/activity-attempts/${attempt.id}/restarts`, {
+        operationId: randomUUID(),
+        expectedVersion: (done.body.attempt as { version: number }).version,
+        reason: 'start_over_after_close',
+      })
+    expect(completed.state).toBe('completed')
+    expect((await restart()).status).toBe(200)
+    const twice = await restart()
+    expect(twice.status).toBe(409)
     // Recibo da continuidade 30/90 (P1-03) do trabalho iniciado.
     const receipts = await h.db
       .select()
@@ -214,7 +225,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
         operationId: randomUUID(),
         stepId: projectStep,
         revision: 1,
-        projectText: JSON.stringify(FAILING_PROJECT),
+        project: FAILING_PROJECT,
         result: 'passed',
       },
     )
@@ -479,6 +490,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(row?.state).toBe('blocked_by_policy')
     const again = await start(kid, otherLicense, otherHome.id, other.activity.revision.id)
     expect(again.status).toBe(410)
+    const withdrawnProject = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-attempts/${attempt.id}/projects/${otherHome.steps[0]?.id}`,
+    )
+    expect(withdrawnProject.status).toBe(410)
   })
 
   test('regra com profissional sem quem confirme encerra aguardando validação, sem concluir', async () => {
@@ -580,7 +597,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       operationId: randomUUID(),
       stepId: build.id,
       revision: 1,
-      projectText: text,
+      project: PASSING_PROJECT,
     })
     await h.call(headers, 'POST', `${path}/participation-records`, {
       operationId: randomUUID(),
@@ -703,6 +720,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(a.id).not.toBe(b.id)
     // Ana salva (vez dela); a conferência do artefato vale para as duas.
     expect((await save(ana, a.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const echo = await save(bia, b.id, PASSING_PROJECT, 1)
+    expect(echo.status).toBe(200)
+    expect(echo.body).toMatchObject({ revision: 1 })
     await verify(bia, b.id, 1, PASSING_PROJECT)
     await play(bia, b.id, 1)
     const biaNow = attemptOf((await get(bia, b.id)).body)

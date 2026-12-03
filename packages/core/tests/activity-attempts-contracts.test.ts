@@ -365,7 +365,7 @@ describe('contratos de transporte', () => {
         operationId,
         stepId: randomUUID(),
         revision: 1,
-        projectText: '{}',
+        project: {},
         result: 'passed',
       }).success,
     ).toBe(false)

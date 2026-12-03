@@ -51,7 +51,8 @@ export type LoadedProject = Readonly<{ revision: number; project: unknown; text:
 
 /**
  * Chamadas do player ao BFF do app (`base`, ex.: `/api/bibliotecas`). Cada comando sorteia o
- * próprio `operationId`; repetir o MESMO pedido (queda de rede) usa o mesmo id.
+ * próprio `operationId`, menos salvar: quem chama repete o MESMO salvamento (queda de rede) com o
+ * mesmo id, e o Members devolve a revisão já gravada em vez de conflito.
  */
 export function createActivityPlayerApi(base: string) {
   const attempt = (id: string) => `${base}/tentativas/${id}`
@@ -74,7 +75,7 @@ export function createActivityPlayerApi(base: string) {
         operationId: operationId(),
         stepId,
         revision: saved.revision,
-        projectText: saved.text,
+        project: JSON.parse(saved.text) as unknown,
       }),
     declare: (
       attemptId: string,
@@ -100,12 +101,18 @@ export function createActivityPlayerApi(base: string) {
           text: value.text,
         } as LoadedProject
       }),
-    saveProject: (attemptId: string, stepId: string, expectedRevision: number, project: unknown) =>
+    saveProject: (
+      attemptId: string,
+      stepId: string,
+      expectedRevision: number,
+      project: unknown,
+      saveOperationId: string = operationId(),
+    ) =>
       request(
         `${attempt(attemptId)}/projetos/${stepId}`,
         {
           method: 'POST',
-          body: JSON.stringify({ operationId: operationId(), expectedRevision, project }),
+          body: JSON.stringify({ operationId: saveOperationId, expectedRevision, project }),
         },
         (body) => {
           const value = body as { revision?: unknown; sha256?: unknown; text?: unknown }
