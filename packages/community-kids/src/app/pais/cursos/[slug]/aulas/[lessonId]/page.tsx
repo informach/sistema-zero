@@ -1,3 +1,4 @@
+import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { notFound, redirect } from 'next/navigation'
 import { LessonPlayer } from '@/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
@@ -38,6 +39,18 @@ export default async function ParentLessonPage({
   if (lessonRes.status === 404) notFound()
   if (lessonRes.status !== 200 || !lessonRes.body) throw new Error('Falha ao carregar a aula')
   const lesson = lessonRes.body
+  if (course.viewMode === 'content_preview')
+    return (
+      <ParentLessonFrame viewerId={session.id} parentName={session.firstName}>
+        <LessonContentPreview
+          skin="parents"
+          course={course}
+          lesson={lesson}
+          courseHref={parentCourseHref(course.slug)}
+        />
+      </ParentLessonFrame>
+    )
+  if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
   const flat: LessonOutlineView[] = course.modules.flatMap((m) => m.lessons)
   const index = flat.findIndex((l) => l.id === lesson.id)
   const nextOutline = index >= 0 ? flat[index + 1] : undefined

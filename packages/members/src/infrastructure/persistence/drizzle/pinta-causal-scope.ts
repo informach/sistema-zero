@@ -3,8 +3,15 @@ import type { CourseAudience } from '../../../domain/course/course'
 import type { CreationTool } from '../../../domain/creations/creation'
 import { PALETTE_LIBRARY_ITEM_ID } from '../../../domain/creations/palette-library'
 import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
+import { LearningStorageUnavailableError } from '../../../domain/learning/learning-storage.errors'
+import {
+  assertCreationStoreOwner,
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  floorConflict,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
-import { creationInventoryFloors as floors } from './schema'
 
 export interface PintaCausalActor {
   userId: string
@@ -20,11 +27,20 @@ export async function pintaScope(
   db: Pick<Database, 'select'>,
   userId: string,
   audience: CourseAudience,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const floors = selection.tables.floors
   const [state] = await db
     .select()
     .from(floors)
-    .where(and(eq(floors.userId, userId), eq(floors.audience, audience), eq(floors.tool, 'pinta')))
+    .where(
+      and(
+        creationStoreSubject(selection, 'floors'),
+        eq(floors.userId, userId),
+        eq(floors.audience, audience),
+        eq(floors.tool, 'pinta'),
+      ),
+    )
   return {
     accountId: state?.accountId,
     epoch: state?.graphEpoch ?? 0n,
@@ -39,8 +55,9 @@ export async function assertIndividualPinta(
   audience: CourseAudience,
   tool: CreationTool,
   itemId?: string,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  if (personalPinta(tool, itemId) && (await pintaScope(db, userId, audience)).protected)
+  if (personalPinta(tool, itemId) && (await pintaScope(db, userId, audience, selection)).protected)
     throw new PintaCausalError('protocol-required')
 }
 
@@ -49,25 +66,39 @@ export async function bumpPintaEpoch(
   actor: PintaCausalActor,
   protect = false,
   floor = 1,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  const [row] = await db
-    .insert(floors)
-    .values({
-      ...actor,
-      tool: 'pinta',
-      graphEpoch: 1n,
-      requiredVersion: floor,
-      requiresCausalRead: protect,
-    })
-    .onConflictDoUpdate({
-      target: [floors.userId, floors.audience, floors.tool],
-      set: {
-        graphEpoch: sql`${floors.graphEpoch} + 1`,
-        requiredVersion: sql`greatest(${floors.requiredVersion},${floor})`,
-        requiresCausalRead: sql`${floors.requiresCausalRead} or ${protect}`,
-      },
-    })
-    .returning({ epoch: floors.graphEpoch })
-  if (!row) throw new Error('Pinta graph epoch not persisted')
+  const floors = selection.tables.floors
+  assertCreationStoreOwner(selection, actor)
+  const values = {
+    ...actor,
+    tool: 'pinta' as const,
+    graphEpoch: 1n,
+    requiredVersion: floor,
+    requiresCausalRead: protect,
+  }
+  const conflict = {
+    target: floorConflict(selection),
+    set: {
+      graphEpoch: sql`${floors.graphEpoch} + 1`,
+      requiredVersion: sql`greatest(${floors.requiredVersion},${floor})`,
+      requiresCausalRead: sql`${floors.requiresCausalRead} or ${protect}`,
+    },
+  }
+  // O ramo estreita o builder concreto; ambos preservam a mesma projeção SQL de uma coluna.
+  const rows =
+    selection.kind === 'canonical'
+      ? await db
+          .insert(selection.tables.floors)
+          .values({ ...values, subjectKind: selection.identity.kind })
+          .onConflictDoUpdate(conflict)
+          .returning({ epoch: selection.tables.floors.graphEpoch })
+      : await db
+          .insert(selection.tables.floors)
+          .values(values)
+          .onConflictDoUpdate(conflict)
+          .returning({ epoch: selection.tables.floors.graphEpoch })
+  const row = rows[0]
+  if (!row || typeof row.epoch !== 'bigint') throw new LearningStorageUnavailableError()
   return row.epoch
 }

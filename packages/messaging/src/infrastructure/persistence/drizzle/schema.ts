@@ -1,3 +1,4 @@
+import type { ParentReportAcceptanceContext } from '@sistemazero/core/parent-report-delivery/acceptance'
 import { sql } from 'drizzle-orm'
 import {
   boolean,
@@ -151,6 +152,10 @@ export const messages = messagingSchema.table(
     maxAttempts: integer('max_attempts').notNull().default(5),
     consumerId: text('consumer_id'),
     idempotencyKey: text('idempotency_key'),
+    // Contexto privado do aceite semanal; não integra MessageProps nem MessageView.
+    parentReportAcceptance: jsonb(
+      'parent_report_acceptance',
+    ).$type<ParentReportAcceptanceContext>(),
     version: integer('version').notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     sentAt: timestamp('sent_at', { withTimezone: true }),

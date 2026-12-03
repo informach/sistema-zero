@@ -109,6 +109,7 @@ function toAttachment(row: typeof lessonAttachments.$inferSelect): LessonAttachm
 export class DrizzleCourseRepository implements CourseRepository {
   constructor(
     private readonly db: Database | Parameters<Parameters<Database['transaction']>[0]>[0],
+    private readonly beforeSql: () => Promise<void> = async () => {},
   ) {}
 
   async listMaterialLessonIds(courseId: string): Promise<string[]> {
@@ -168,11 +169,13 @@ export class DrizzleCourseRepository implements CourseRepository {
   }
 
   async findCourseBySlug(slug: string): Promise<Course | null> {
+    await this.beforeSql()
     const [row] = await this.db.select().from(courses).where(eq(courses.slug, slug)).limit(1)
     return row ? toCourse(row) : null
   }
 
   async findCourseById(id: string): Promise<Course | null> {
+    await this.beforeSql()
     const [row] = await this.db.select().from(courses).where(eq(courses.id, id)).limit(1)
     return row ? toCourse(row) : null
   }
@@ -200,6 +203,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
     if (slugs.length === 0) return []
+    await this.beforeSql()
     const rows = await this.db
       .select()
       .from(courses)
@@ -226,6 +230,7 @@ export class DrizzleCourseRepository implements CourseRepository {
 
   async findCoursesByIds(ids: string[]): Promise<Course[]> {
     if (ids.length === 0) return []
+    await this.beforeSql()
     const rows = await this.db.select().from(courses).where(inArray(courses.id, ids))
     return rows.map(toCourse)
   }
@@ -234,6 +239,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     audience: CourseAudience,
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select()
       .from(courses)
@@ -317,14 +323,18 @@ export class DrizzleCourseRepository implements CourseRepository {
           eq(lessons.isPublished, true),
         )
       : and(inArray(lessons.courseId, courseIds), isNull(lessons.archivedAt))
-    const [mods, less] = await Promise.all([
-      this.db
-        .select()
-        .from(modules)
-        .where(and(inArray(modules.courseId, courseIds), isNull(modules.archivedAt)))
-        .orderBy(asc(modules.sortOrder)),
-      this.db.select().from(lessons).where(lessonWhere).orderBy(asc(lessons.sortOrder)),
-    ])
+    await this.beforeSql()
+    const mods = await this.db
+      .select()
+      .from(modules)
+      .where(and(inArray(modules.courseId, courseIds), isNull(modules.archivedAt)))
+      .orderBy(asc(modules.sortOrder))
+    await this.beforeSql()
+    const less = await this.db
+      .select()
+      .from(lessons)
+      .where(lessonWhere)
+      .orderBy(asc(lessons.sortOrder))
     // Aulas por módulo (a ordenação global por sortOrder preserva a relativa por módulo).
     const lessonsByModule = new Map<string, Lesson[]>()
     for (const l of less) {

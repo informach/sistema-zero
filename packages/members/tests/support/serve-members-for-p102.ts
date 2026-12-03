@@ -57,6 +57,9 @@ try {
         MEMBERS_ACCESS_RIGHTS_TOKEN: accessRightsToken,
         AUTH_BASE_URL: authBaseUrl,
         AUTH_INTERNAL_TOKEN: authInternalToken,
+        KIDS_COMMUNITY_URL: 'https://kids.p102.invalid',
+        HUB_BASE_URL: process.env.P102_HUB_BASE_URL,
+        HUB_INTERNAL_TOKEN: process.env.P102_HUB_INTERNAL_TOKEN,
       }),
     )
     try {

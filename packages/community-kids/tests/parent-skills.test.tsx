@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import type { ChildSkillsView } from '@sistemazero/core/skills'
 import { cleanup, render, screen } from '@testing-library/react'
+import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import { SkillOfTheWeekCard, SkillsMonthCard } from '../src/app/pais/_components/child-skills'
 import { weekWithPractice } from '../src/app/pais/_components/use-children-stats'
-import type { ChildDashboardView, ProfileView } from '../src/lib/types'
+import type { ProfileView } from '../src/lib/types'
 
 // Mapa de habilidades na área dos pais (Famílias e Escolas, lote 6; telas B5 e B6).
 
@@ -12,31 +13,18 @@ afterEach(cleanup)
 const THEO = '11111111-1111-4111-8111-111111111111'
 const LIA = '22222222-2222-4222-8222-222222222222'
 
-function child(
-  profileId: string,
-  name: string,
-  skills: ChildSkillsView | null,
-): ChildDashboardView {
+function child(profileId: string, name: string, skills: ChildSkillsView | null) {
   return {
-    profileId,
+    ...parentDashboardFixture(profileId),
     name,
-    avatarUrl: null,
-    xp: 0,
-    streak: { current: 0, best: 0 },
-    badgesCount: 0,
-    coursesInProgress: 0,
-    coursesCompleted: 0,
-    projectsCount: 0,
-    rankingPosition: null,
     week: {
       xpEarned: 0,
       lessonsCompleted: 2,
       quizzesPassed: 0,
       badgesUnlocked: 0,
       submissionsSubmitted: 0,
-      projectsSubmitted: 0,
     },
-    skills,
+    skills: skills ?? { week: [], month: [], highlight: null },
   }
 }
 

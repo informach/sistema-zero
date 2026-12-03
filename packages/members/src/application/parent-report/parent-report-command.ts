@@ -1,0 +1,128 @@
+import type { ParentReportAuthorization } from '@sistemazero/core/parent-report-delivery'
+import {
+  type ParentReportAcceptanceCommand,
+  ParentReportAcceptanceCommandSchema,
+  parentReportWeekBounds,
+} from '@sistemazero/core/parent-report-delivery/acceptance'
+import { SKILLS, skillHighlightSentence, skillPracticeText } from '@sistemazero/core/skills'
+import { localDateSaoPaulo } from '../../domain/gamification/gamification'
+import { ParentReportDeliveryUnavailableError } from '../../domain/parent-controls/parent-report-delivery.errors'
+import type { GuardianDashboardFacts } from '../../domain/ports/guardian-dashboard-reader.port'
+
+type Authorized = Extract<ParentReportAuthorization['result'], { state: 'authorized' }>
+export type ParentReportAuthorizedRecipient = Authorized['recipient']
+export type ParentReportAuthorizedChild = Authorized['children'][number]
+export interface BuildParentReportCommand {
+  weekKey: string
+  observedAt: string
+  recipient: ParentReportAuthorizedRecipient
+  children: readonly ParentReportAuthorizedChild[]
+  facts: readonly GuardianDashboardFacts[]
+  kidsUrl: string
+}
+const MAX_SUMMARY = 40000
+const PARTIAL = 'Resumo parcial: alguns detalhes não couberam neste e-mail.'
+const ddmm = (day: string) => `${day.slice(8, 10)}/${day.slice(5, 7)}`
+function details(facts: GuardianDashboardFacts, name: string): string[] {
+  const result: string[] = [],
+    week = facts.week
+  for (const value of Object.values(week))
+    if (!Number.isSafeInteger(value) || value < 0) throw new ParentReportDeliveryUnavailableError()
+  if (week.xpEarned > 0) result.push(`   • ${week.xpEarned} XP registrados nesta semana`)
+  for (const [count, singular, plural] of [
+    [week.lessonsCompleted, 'aula concluída', 'aulas concluídas'],
+    [week.quizzesPassed, 'quiz aprovado', 'quizzes aprovados'],
+    [week.submissionsSubmitted, 'entrega enviada', 'entregas enviadas'],
+    [week.badgesUnlocked, 'conquista nova', 'conquistas novas'],
+  ] as const)
+    if (count > 0) result.push(`   • ${count} ${count === 1 ? singular : plural}`)
+  for (const topic of facts.learningTopics)
+    result.push(`   • Explorou em "${topic.lessonTitle}": ${topic.topics.join('; ')}`)
+  const practice = skillPracticeText(facts.skills.week)
+  if (practice) result.push(`   • Nos registros disponíveis, praticou ${practice}.`)
+  if (facts.skills.highlight) {
+    const highlight = facts.skills.highlight,
+      skill = SKILLS[highlight.skill]
+    result.push(`   • ${skill.title}: ${skillHighlightSentence(name, highlight)}`)
+    result.push(`   Como apoiar: ${skill.support}`)
+  }
+  if (!result.length && facts.gamification !== null && !facts.limits.skills && !facts.limits.topics)
+    result.push('   • Não há atividade registrada no período consultado.')
+  return result
+}
+
+/** Um único projetor puro para cron e autorização final; sem clock, Auth, URL do comando ou licença. */
+export function buildParentReportCommand(
+  input: BuildParentReportCommand,
+): ParentReportAcceptanceCommand {
+  const children = [...input.children].sort((a, b) =>
+      a.identity.profileId.localeCompare(b.identity.profileId),
+    ),
+    facts = new Map(input.facts.map((row) => [row.profileId, row])),
+    bounds = parentReportWeekBounds(input.weekKey),
+    link = new URL('/pais/familia', input.kidsUrl).href
+  if (
+    !children.length ||
+    children.length > 100 ||
+    new Set(children.map((child) => child.identity.profileId)).size !== children.length ||
+    facts.size !== input.facts.length ||
+    facts.size !== children.length ||
+    children.some((child) => !facts.has(child.identity.profileId))
+  )
+    throw new ParentReportDeliveryUnavailableError()
+  const groups = children.map((child) => {
+    const row = facts.get(child.identity.profileId)
+    if (!row) throw new ParentReportDeliveryUnavailableError()
+    const notes: string[] = []
+    if (row.gamification === null) notes.push('Registro agregado de XP ainda não disponível.')
+    if (row.limits.skills || row.limits.topics)
+      notes.push('Tópicos ou habilidades têm recorte de registros.')
+    return {
+      rows: [`⭐ ${child.name.trim()}`, ...(notes.length ? [`   ${notes.join(' ')}`] : [])],
+      details: details(row, child.name.trim()),
+    }
+  })
+  const footer = `Os jogos desta semana não estão disponíveis neste resumo.\nVeja os registros na Área dos pais: ${link}`
+  let used =
+      groups.reduce((sum, group) => sum + group.rows.join('\n').length, 0) +
+      Math.max(0, groups.length - 1) * 2 +
+      2 +
+      footer.length +
+      2 +
+      PARTIAL.length,
+    omitted = false
+  if (used > MAX_SUMMARY) throw new ParentReportDeliveryUnavailableError()
+  const longest = Math.max(...groups.map((group) => group.details.length))
+  for (let row = 0; row < longest; row++)
+    for (const group of groups) {
+      const line = group.details[row]
+      if (line === undefined) continue
+      if (used + 1 + line.length <= MAX_SUMMARY) {
+        group.rows.push(line)
+        used += 1 + line.length
+      } else omitted = true
+    }
+  const summary = [
+    ...groups.map((group) => group.rows.join('\n')),
+    ...(omitted ? [PARTIAL] : []),
+    footer,
+  ].join('\n\n')
+  return ParentReportAcceptanceCommandSchema.parse({
+    purpose: 'weekly_parent_report_v2',
+    guardian: {
+      accountId: input.recipient.accountId,
+      generationCreatedAt: input.recipient.generationCreatedAt,
+    },
+    weekKey: input.weekKey,
+    report: { from: bounds.from, observedAt: input.observedAt },
+    recipient: { name: input.recipient.name, email: input.recipient.email },
+    children,
+    variables: {
+      nome: input.recipient.name.trim(),
+      criancas: children.map((child) => child.name.trim()).join(', '),
+      semana: `${ddmm(input.weekKey.slice(2))} a ${ddmm(localDateSaoPaulo(new Date(input.observedAt)))}`,
+      resumo: summary,
+      link,
+    },
+  })
+}

@@ -21,6 +21,7 @@ export async function assertLearningFactProvenance(
   tx: Transaction,
   identity: LearningStorageIdentity,
   lessonIds: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   if (!lessonIds.length) return
   const owner = learningSubjectCoordinates(identity)
@@ -39,6 +40,7 @@ export async function assertLearningFactProvenance(
   checks.push(
     sql`select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${inArray(studioLessonBaselines.lessonId, [...lessonIds])} and ${studioLessonBindings.accountId} is distinct from ${owner.accountId}::uuid`,
   )
+  await beforeSql()
   const [row] = await tx.execute<{ invalid: boolean }>(
     sql`select exists (${sql.join(checks, sql` union all `)}) as invalid`,
   )

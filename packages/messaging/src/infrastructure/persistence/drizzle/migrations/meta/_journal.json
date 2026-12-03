@@ -29,6 +29,20 @@
       "when": 1781286810108,
       "tag": "0003_secret_wolf_cub",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796299013324,
+      "tag": "0004_even_sabra",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796299019312,
+      "tag": "0005_weekly_parent_report_acceptance_guard",
+      "breakpoints": true
     }
   ]
 }

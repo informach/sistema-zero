@@ -1,8 +1,11 @@
+import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
+import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
 import { notFound, redirect } from 'next/navigation'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { getMyCourse, listParentCatalog } from '@/server/members'
 import { loadParentSaleOffers } from '@/server/parent-course-offers'
 import { getSession } from '@/server/session'
+import { ParentShell } from '../../_components/parent-shell'
 import { ParentCourseClosed, ParentCourseView } from './parent-course-view'
 
 export const dynamic = 'force-dynamic'
@@ -17,8 +20,26 @@ export default async function ParentCoursePage({ params }: { params: Promise<{ s
   if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const { slug } = await params
   const courseRes = await getMyCourse(slug)
-  if (courseRes.status === 200 && courseRes.body)
-    return <ParentCourseView parentName={session.firstName} course={courseRes.body} />
+  if (courseRes.status === 200 && courseRes.body) {
+    if (courseRes.body.viewMode === 'content_preview')
+      return (
+        <ParentShell active="cursos" parentName={session.firstName}>
+          <CourseContentPreview
+            skin="parents"
+            course={courseRes.body}
+            courseHref={`/pais/cursos/${encodeURIComponent(slug)}`}
+          />
+        </ParentShell>
+      )
+    if (courseRes.body.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+    return (
+      <ParentCourseView
+        parentName={session.firstName}
+        course={courseRes.body}
+        accessPeriod={courseAccessPeriodText(courseRes.body.accessPeriod)}
+      />
+    )
+  }
   if (courseRes.status === 403) {
     const catalog = await listParentCatalog().catch(() => null)
     const course =

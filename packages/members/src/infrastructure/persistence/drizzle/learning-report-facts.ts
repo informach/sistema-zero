@@ -27,6 +27,7 @@ export async function readSkillFactsReport(
   since: Date,
   until: Date,
   qualifiedLessonIds?: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<{ facts: SkillFacts; limited: boolean }> {
   const qualified =
     qualifiedLessonIds === undefined ? undefined : inArray(lessons.id, [...qualifiedLessonIds])
@@ -35,54 +36,54 @@ export async function readSkillFactsReport(
     eq(courses.status, 'published'),
     eq(lessons.isPublished, true),
   )
-  const [completions, verifications] = await Promise.all([
-    db
-      .select({
-        lessonId: lessonSectionProgress.lessonId,
-        sectionId: lessonSectionProgress.sectionId,
-        completedAt: lessonSectionProgress.completedAt,
-      })
-      .from(lessonSectionProgress)
-      .innerJoin(lessons, eq(lessons.id, lessonSectionProgress.lessonId))
-      .innerJoin(courses, eq(courses.id, lessons.courseId))
-      .where(
-        and(
-          eq(lessonSectionProgress.userId, userId),
-          eq(lessonSectionProgress.accountId, accountId),
-          gte(lessonSectionProgress.completedAt, since),
-          lte(lessonSectionProgress.completedAt, until),
-          published,
-          qualified,
-        ),
-      )
-      // As mais novas ficam quando passa do teto (a semana nunca some).
-      .orderBy(desc(lessonSectionProgress.completedAt))
-      .limit(SKILL_FACTS_LIMIT + 1),
-    // Só o resultado de cada objetivo sai do banco (o projeto guardado na evidência fica lá).
-    db
-      .select({
-        lessonId: lessonEvidence.lessonId,
-        sectionId: lessonEvidence.sectionId,
-        createdAt: lessonEvidence.createdAt,
-        results: sql<unknown>`${lessonEvidence.payload} -> 'results'`,
-      })
-      .from(lessonEvidence)
-      .innerJoin(lessons, eq(lessons.id, lessonEvidence.lessonId))
-      .innerJoin(courses, eq(courses.id, lessons.courseId))
-      .where(
-        and(
-          eq(lessonEvidence.userId, userId),
-          eq(lessonEvidence.accountId, accountId),
-          eq(lessonEvidence.kind, 'section_project'),
-          gte(lessonEvidence.createdAt, since),
-          lte(lessonEvidence.createdAt, until),
-          published,
-          qualified,
-        ),
-      )
-      .orderBy(desc(lessonEvidence.createdAt))
-      .limit(SKILL_FACTS_LIMIT + 1),
-  ])
+  await beforeSql()
+  const completions = await db
+    .select({
+      lessonId: lessonSectionProgress.lessonId,
+      sectionId: lessonSectionProgress.sectionId,
+      completedAt: lessonSectionProgress.completedAt,
+    })
+    .from(lessonSectionProgress)
+    .innerJoin(lessons, eq(lessons.id, lessonSectionProgress.lessonId))
+    .innerJoin(courses, eq(courses.id, lessons.courseId))
+    .where(
+      and(
+        eq(lessonSectionProgress.userId, userId),
+        eq(lessonSectionProgress.accountId, accountId),
+        gte(lessonSectionProgress.completedAt, since),
+        lte(lessonSectionProgress.completedAt, until),
+        published,
+        qualified,
+      ),
+    )
+    // As mais novas ficam quando passa do teto (a semana nunca some).
+    .orderBy(desc(lessonSectionProgress.completedAt))
+    .limit(SKILL_FACTS_LIMIT + 1)
+  await beforeSql()
+  // Só o resultado de cada objetivo sai do banco (o projeto guardado na evidência fica lá).
+  const verifications = await db
+    .select({
+      lessonId: lessonEvidence.lessonId,
+      sectionId: lessonEvidence.sectionId,
+      createdAt: lessonEvidence.createdAt,
+      results: sql<unknown>`${lessonEvidence.payload} -> 'results'`,
+    })
+    .from(lessonEvidence)
+    .innerJoin(lessons, eq(lessons.id, lessonEvidence.lessonId))
+    .innerJoin(courses, eq(courses.id, lessons.courseId))
+    .where(
+      and(
+        eq(lessonEvidence.userId, userId),
+        eq(lessonEvidence.accountId, accountId),
+        eq(lessonEvidence.kind, 'section_project'),
+        gte(lessonEvidence.createdAt, since),
+        lte(lessonEvidence.createdAt, until),
+        published,
+        qualified,
+      ),
+    )
+    .orderBy(desc(lessonEvidence.createdAt))
+    .limit(SKILL_FACTS_LIMIT + 1)
   return {
     facts: await readSkillFactsFrom(
       db,
@@ -90,6 +91,7 @@ export async function readSkillFactsReport(
       completions.slice(0, SKILL_FACTS_LIMIT),
       verifications.slice(0, SKILL_FACTS_LIMIT),
       since,
+      beforeSql,
     ),
     limited: completions.length > SKILL_FACTS_LIMIT || verifications.length > SKILL_FACTS_LIMIT,
   }
@@ -190,6 +192,7 @@ async function readSkillFactsFrom(
     results: unknown
   }[],
   since: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<SkillFacts> {
   const { userId, accountId } = owner
   // Objetivo que já tinha passado antes do que foi lido não conta de novo. Só para as partes com
@@ -203,6 +206,7 @@ async function readSkillFactsFrom(
       })
   const oldest = verifications.at(-1)?.createdAt
   const before = verifications.length === SKILL_FACTS_LIMIT && oldest ? oldest : since
+  if (passedPairs.size) await beforeSql()
   const passedBefore = passedPairs.size
     ? [
         ...(await db.execute<{
@@ -237,6 +241,7 @@ async function readSkillFactsFrom(
       })
     : []
   const lessonIds = [...new Set([...completions, ...verifications].map((row) => row.lessonId))]
+  if (lessonIds.length) await beforeSql()
   const structures = lessonIds.length
     ? await db
         .select({
@@ -278,7 +283,9 @@ export async function readWeeklyTopicsReport(
   since: Date,
   until: Date,
   qualifiedLessonIds?: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
 ) {
+  await beforeSql()
   const rows = await db
     .select({
       lessonId: lessons.id,

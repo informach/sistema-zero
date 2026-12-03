@@ -1,3 +1,4 @@
+import { historicalReport } from '../support/historical-report-fixture'
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
@@ -39,14 +40,8 @@ describe('a instituição tira do ar o que está no próprio mural', () => {
         await publishFree(ctx, clinicKid.headers, clinicB.slug),
       )
     ).thread.id
-    // Uma denúncia aberta do post (quem denunciou verá "tiramos do ar").
-    const reported = await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${threadA}/report`, {
-        headers: author.headers,
-        body: { reason: 'teste' },
-      }),
-    )
-    expect(reported.status).toBe(200)
+    // Registro histórico: novas denúncias seguem exclusivamente ao Atendimento protegido.
+    await historicalReport(ctx,threadA,author.headers,'teste')
   })
 
   const staff = (links: string, extra: Record<string, string> = {}) =>

@@ -20,7 +20,8 @@ import {
   type FamilyLearnerMaterializationCommand,
   FamilyLearnerMaterializationCommandSchema,
 } from '@sistemazero/core/profile-admission'
-import { and, asc, desc, eq, exists, gt, inArray, isNull, lt, sql } from 'drizzle-orm'
+import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
+import { and, asc, desc, eq, exists, gt, inArray, lt, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { COURSE_LEVELS, COURSE_TRACKS } from '../../../domain/course/course'
 import {
@@ -38,11 +39,11 @@ import {
   type KidsJourneyRepository,
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
-import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
 import { type KidsJourneyEventFact, kidsMilestonesFromEvents } from './kids-journey-facts'
+import { materializeLearnerV2 } from './learner-materialization-v2'
 import { lockLearningOwner } from './learning-owner-lock'
 import { lessonContentAvailable } from './lesson-availability'
 import { readMasteryJourneyFacts } from './mastery-journey-facts'
@@ -122,7 +123,12 @@ function hash(value: unknown): string {
 }
 
 /** Stable even when the policy row does not exist (version 0). */
-async function lockPolicy(tx: Transaction, exclusive = false) {
+async function lockPolicy(
+  tx: Transaction,
+  exclusive = false,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
   if (exclusive)
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('kids-journey-policy', 0))`)
   else
@@ -134,7 +140,9 @@ async function lockPolicy(tx: Transaction, exclusive = false) {
 async function readPolicy(
   tx: Transaction,
   allowInitializing = false,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<KidsJourneyPolicyRecord> {
+  await beforeSql()
   const [row] = await tx.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
   if (!row) throw new KidsJourneyUnavailableError()
   if (
@@ -154,7 +162,10 @@ async function readPolicy(
   }
 }
 
-async function readCatalog(tx: Transaction): Promise<KidsJourneyCatalogCourse[]> {
+async function readCatalog(
+  tx: Transaction,
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<KidsJourneyCatalogCourse[]> {
   const showcase = tx
     .select({ id: activeLessonBlocks.id })
     .from(lessons)
@@ -168,6 +179,7 @@ async function readCatalog(tx: Transaction): Promise<KidsJourneyCatalogCourse[]>
         lessonContentAvailable(lessons.id),
       ),
     )
+  await beforeSql()
   const rows = await tx
     .select({
       id: courses.id,
@@ -200,15 +212,18 @@ async function readCatalog(tx: Transaction): Promise<KidsJourneyCatalogCourse[]>
 async function readOwnedEarned(
   tx: Transaction,
   owners: readonly KidsJourneyOwner[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<Map<string, KidsJourneyEarned>> {
   if (!owners.length) return new Map()
   const ids = owners.map((owner) => owner.userId)
+  await beforeSql()
   const bindings = await tx
     .select({ userId: gamificationProfiles.userId, accountId: gamificationProfiles.accountId })
     .from(gamificationProfiles)
     .where(
       and(inArray(gamificationProfiles.userId, ids), eq(gamificationProfiles.audience, 'kids')),
     )
+  await beforeSql()
   const earnedRows = await tx
     .select()
     .from(kidsJourneyEarned)
@@ -218,6 +233,7 @@ async function readOwnedEarned(
   const courseGrants = await listCreatorCourseGrants(
     tx,
     owners.map((owner) => ({ ...owner, audience: 'kids' })),
+    beforeSql,
   )
   for (const owner of owners) {
     const binding = bindingById.get(owner.userId)
@@ -251,14 +267,17 @@ async function readProfiles(
   tx: Transaction,
   owners: readonly KidsJourneyOwner[],
   catalog: readonly KidsJourneyCatalogCourse[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<KidsJourneySnapshot['profiles']> {
   if (!owners.length) return new Map()
   const ids = owners.map((owner) => owner.userId)
-  const earnedById = await readOwnedEarned(tx, owners)
+  const earnedById = await readOwnedEarned(tx, owners, beforeSql)
   const masteryFacts = await readMasteryJourneyFacts(
     tx,
     owners.map((owner) => ({ ...owner, audience: 'kids' })),
+    beforeSql,
   )
+  await beforeSql()
   const rows = await tx
     .select({
       userId: xpEvents.userId,
@@ -298,6 +317,7 @@ async function readProfiles(
 export async function readKidsJourneySnapshot(
   tx: Transaction,
   owners: readonly KidsJourneyOwner[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<KidsJourneySnapshot> {
   const unique = new Map<string, KidsJourneyOwner>()
   for (const input of owners) {
@@ -307,9 +327,13 @@ export async function readKidsJourneySnapshot(
       throw new Error('Conflicting Kids journey owners')
     unique.set(owner.userId, owner)
   }
-  const policy = await readPolicy(tx)
-  const catalog = await readCatalog(tx)
-  return { policy, catalog, profiles: await readProfiles(tx, [...unique.values()], catalog) }
+  const policy = await readPolicy(tx, false, beforeSql)
+  const catalog = await readCatalog(tx, beforeSql)
+  return {
+    policy,
+    catalog,
+    profiles: await readProfiles(tx, [...unique.values()], catalog, beforeSql),
+  }
 }
 
 async function saveEarned(
@@ -317,11 +341,13 @@ async function saveEarned(
   owner: KidsJourneyOwner,
   version: number,
   earned: KidsJourneyEarned,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   const levelOrder = sql`array[${sql.join(
     JOURNEY_LEVEL_SLUGS.map((level) => sql`${level}`),
     sql`, `,
   )}]::text[]`
+  await beforeSql()
   await tx
     .insert(kidsJourneyEarned)
     .values({
@@ -531,9 +557,10 @@ async function reconcileProfile(
   tx: Transaction,
   owner: KidsJourneyOwner,
   policy: KidsJourneyPolicyRecord,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<void> {
-  const catalog = await readCatalog(tx)
-  const profile = (await readProfiles(tx, [owner], catalog)).get(owner.userId)!
+  const catalog = await readCatalog(tx, beforeSql)
+  const profile = (await readProfiles(tx, [owner], catalog, beforeSql)).get(owner.userId)!
   const view = projectKidsJourney({
     policy: policy.policy,
     policyVersion: policy.version,
@@ -542,7 +569,7 @@ async function reconcileProfile(
     milestones: profile.milestones,
     ...profile.masteryFacts,
   })
-  await saveEarned(tx, owner, policy.version, view.earned)
+  await saveEarned(tx, owner, policy.version, view.earned, beforeSql)
 }
 
 /**
@@ -563,7 +590,10 @@ export async function beginLockedKidsJourneyMilestone(
 }
 
 export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async initializeSeed() {
     return this.db.transaction(async (tx) => {
@@ -830,81 +860,60 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
 
   async initializeProfile(inputOwner: KidsJourneyOwner) {
     const owner = OwnerSchema.parse(inputOwner)
-    return this.materialize(owner, { kind: 'legacy' })
+    return this.materialize(owner)
   }
 
+  async initializeLearnerV2(input: LearnerMaterializationV2Command) {
+    return materializeLearnerV2(this.db, input, this.clock, {
+      lockPolicy,
+      readPolicy,
+      reconcileProfile,
+    })
+  }
+
+  /** V1 é somente recibo histórico: ausência/pending não autoriza qualquer efeito novo. */
   async initializeLearner(input: FamilyLearnerMaterializationCommand) {
-    const command = FamilyLearnerMaterializationCommandSchema.parse(input)
-    return this.materialize(
-      { userId: command.learner.profileId, accountId: command.creatorAccountSnapshotId },
-      { kind: 'canonical', command },
+    const command = FamilyLearnerMaterializationCommandSchema.parse(input),
+      requestHash = hash({ purpose: 'learner_materialization', command })
+    return this.db.transaction(
+      async (tx) => {
+        const [previous] = await tx
+          .select()
+          .from(learnerMaterializationOperations)
+          .where(eq(learnerMaterializationOperations.id, command.operationId))
+        if (!previous) return null
+        if (
+          previous.requestHash !== requestHash ||
+          previous.profileId !== command.learner.profileId
+        )
+          throw new LearnerProfileConflictError()
+        if (!previous.completedAt || !previous.firstPolicyVersion) return null
+        return { version: previous.firstPolicyVersion }
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
   }
 
-  private async materialize(
-    owner: KidsJourneyOwner,
-    context:
-      | { kind: 'legacy' }
-      | { kind: 'canonical'; command: FamilyLearnerMaterializationCommand },
-  ) {
+  private async materialize(owner: KidsJourneyOwner) {
     return this.db.transaction(async (tx) => {
       try {
-        if (context.kind === 'canonical') {
-          const command = context.command,
-            requestHash = hash({ purpose: 'learner_materialization', command })
-          await tx.execute(
-            sql`select pg_advisory_xact_lock(hashtextextended(${`learner-materialization:${command.operationId}`},0))`,
-          )
-          const [previous] = await tx
-            .select()
-            .from(learnerMaterializationOperations)
-            .where(eq(learnerMaterializationOperations.id, command.operationId))
-          if (
-            previous &&
-            (previous.requestHash !== requestHash || previous.profileId !== owner.userId)
-          )
-            throw new LearnerProfileConflictError()
-          await lockCanonicalLearnerProfile(
-            tx,
-            { profileId: owner.userId, creatorAccountSnapshotId: owner.accountId },
-            new Date(),
-          )
-          if (!previous)
-            await tx.insert(learnerMaterializationOperations).values({
-              id: command.operationId,
-              profileId: owner.userId,
-              requestHash,
-              createdAt: new Date(),
-            })
-        } else {
-          await lockLearningOwner(tx, owner)
-          const [canonical] = await tx
-            .select({ profileId: canonicalLearnerProfiles.profileId })
-            .from(canonicalLearnerProfiles)
-            .where(eq(canonicalLearnerProfiles.profileId, owner.userId))
-          if (canonical) return null
-        }
+        await lockLearningOwner(tx, owner)
+        const [canonical] = await tx
+          .select({ profileId: canonicalLearnerProfiles.profileId })
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, owner.userId))
+        if (canonical) return null
       } catch (error) {
         if (error instanceof ForbiddenError) return null
         throw error
       }
       await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`}, 0))`,
+        sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`},0))`,
       )
       await lockPolicy(tx)
       const policy = await readPolicy(tx, true)
       if (policy.phase !== 'published') return null
       await reconcileProfile(tx, owner, policy)
-      if (context.kind === 'canonical')
-        await tx
-          .update(learnerMaterializationOperations)
-          .set({ firstPolicyVersion: policy.version, completedAt: new Date() })
-          .where(
-            and(
-              eq(learnerMaterializationOperations.id, context.command.operationId),
-              isNull(learnerMaterializationOperations.completedAt),
-            ),
-          )
       return policy
     })
   }

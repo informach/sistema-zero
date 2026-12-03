@@ -1,3 +1,4 @@
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../course/course'
 import type { QualifyingByTier } from '../gamification/levels'
 import type { MissionGoalType } from '../gamification/missions'
@@ -271,6 +272,8 @@ export interface GamificationRepository {
    * atividade que rende XP conta) — mas badges candidatas ainda concedem.
    */
   award(input: AwardInput): Promise<AwardResult>
+  /** Authenticated subject/provenance and original window; a creator's fence is not a child fence. */
+  awardForSubject(context: LearningStorageContext, input: AwardInput): Promise<AwardResult>
   /**
    * Debita moeda da carteira numa transação serializada POR ALUNO (mesmo advisory
    * lock do award). Fail-CLOSED em saldo insuficiente. Idempotente por

@@ -58,17 +58,17 @@ export function threadDay(iso: string, now: Date = new Date()): string {
  */
 export function RecadosList({
   initialThreads,
-  initialNextOffset,
+  initialNextCursor,
   selectedId = null,
   loadFailed = false,
 }: {
   initialThreads: TeacherThreadSummaryView[]
-  initialNextOffset: number | null
+  initialNextCursor: string | null
   selectedId?: string | null
   loadFailed?: boolean
 }) {
   const [threads, setThreads] = useState(initialThreads)
-  const [nextOffset, setNextOffset] = useState(initialNextOffset)
+  const [nextCursor, setNextCursor] = useState(initialNextCursor)
   const [loadingMore, setLoadingMore] = useState(false)
   const [error, setError] = useState<string | null>(
     loadFailed
@@ -77,18 +77,18 @@ export function RecadosList({
   )
 
   const loadMore = async () => {
-    if (nextOffset === null || loadingMore) return
+    if (nextCursor === null || loadingMore) return
     setLoadingMore(true)
     setError(null)
     try {
-      const page = await apiGet<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>(
-        `/api/members/teacher-threads?offset=${nextOffset}`,
+      const page = await apiGet<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>(
+        `/api/members/teacher-threads?before=${encodeURIComponent(nextCursor)}`,
       )
       setThreads((current) => [
         ...current,
         ...page.threads.filter((item) => !current.some((thread) => thread.id === item.id)),
       ])
-      setNextOffset(page.nextOffset)
+      setNextCursor(page.nextCursor)
     } catch {
       setError('Não foi possível carregar mais recados. Tente novamente.')
     } finally {
@@ -167,7 +167,7 @@ export function RecadosList({
           {error}
         </p>
       ) : null}
-      {nextOffset !== null ? (
+      {nextCursor !== null ? (
         <button
           type="button"
           onClick={loadMore}
