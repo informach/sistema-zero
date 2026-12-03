@@ -173,7 +173,14 @@ export class LearnerSubmissionService {
     }
     const qualify = async () => {
       signal.throwIfAborted()
-      const { facts } = await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId),
+      // `submission = true`: a entrega só entra pela parte final do projeto, já aberta (423 fora
+      // dela), como no serviço legado. Estar acessível como espaço de trabalho não basta.
+      const { facts } = await this.deps.sections.assertBlock(
+          scope.context,
+          scope.lesson,
+          blockId,
+          true,
+        ),
         block = scope.lesson.blocks.find((item) => item.id === blockId),
         content = block?.content
       if (

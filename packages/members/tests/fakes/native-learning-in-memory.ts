@@ -500,22 +500,36 @@ export class InMemoryLearningSectionProgressRepository
   }
   async save(context: LearningStorageContext, input: SaveLearningSectionProgress) {
     this.saves.push({ context: structuredClone(context), input: structuredClone(input) })
-    await this.learning.saveSectionProgress(
-      nativeCoordinates(context),
-      input.lessonId,
-      input.structureRevision,
-      input.records,
-      input.blockRevisions,
-      input.evidence,
-    )
-    const lesson = await this.courses.findLesson(input.lessonId),
-      course = lesson && (await this.courses.findCourseById(lesson.courseId))
-    return nativeAward(
-      context,
-      this.gamification,
-      course?.learner === 'parents' ? [] : sectionProjectEvents(input.lessonId, input.evidence),
-      this.clock(),
-    )
+    // Como no repositório SQL, fato e prêmio são UM efeito: se o prêmio falha, a parte e a
+    // evidência não ficam gravadas (a transação real desfaz tudo e a rota responde 503).
+    const before = {
+      progress: structuredClone([...this.learning.sectionProgress]),
+      evidence: structuredClone([...this.learning.evidence]),
+    }
+    try {
+      await this.learning.saveSectionProgress(
+        nativeCoordinates(context),
+        input.lessonId,
+        input.structureRevision,
+        input.records,
+        input.blockRevisions,
+        input.evidence,
+      )
+      const lesson = await this.courses.findLesson(input.lessonId),
+        course = lesson && (await this.courses.findCourseById(lesson.courseId))
+      return await nativeAward(
+        context,
+        this.gamification,
+        course?.learner === 'parents' ? [] : sectionProjectEvents(input.lessonId, input.evidence),
+        this.clock(),
+      )
+    } catch (error) {
+      this.learning.sectionProgress.clear()
+      for (const [key, value] of before.progress) this.learning.sectionProgress.set(key, value)
+      this.learning.evidence.clear()
+      for (const [key, value] of before.evidence) this.learning.evidence.set(key, value)
+      throw error
+    }
   }
 }
 

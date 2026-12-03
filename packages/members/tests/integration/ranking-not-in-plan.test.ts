@@ -135,39 +135,50 @@ describe('ranking e liga gerais fora do acesso da conta (lote 12)', () => {
     }
   })
 
-  test('Meu perfil: a gamificação diz rankingNotInPlan quando a posição nunca virá', async () => {
-    const ctx = buildApp({ now: NOW })
-    grantCodePlan(ctx.entitlements)
-    ctx.kidsJourneySnapshots.owners.set(PROFILE, ACCOUNT)
-    const res = await get(ctx.app, '/members/gamification/me?audience=kids&ranking=true')
-    expect(res.status).toBe(200)
-    const body = (await res.json()) as { ranking?: unknown; rankingNotInPlan?: boolean }
-    expect(body.ranking).toBeUndefined()
-    expect(body.rankingNotInPlan).toBe(true)
+  // ⚠️ Corte G3 (03/12/2026): a gamificação própria nativa ainda não confere a coorte do ranking.
+  // Até lá, pedir a posição em "Meu perfil" responde 503 EXPLÍCITO para quem não é da equipe:
+  // a indisponibilidade nunca vira posição zero/nula nem um `rankingNotInPlan` inventado. O motivo
+  // "fora do plano" segue provado acima, nas rotas da liga e do ranking (403 RANKING_NOT_IN_PLAN).
+  test('Meu perfil: pedir a posição responde 503 explícito enquanto a coorte não é conferida, com ou sem o plano completo', async () => {
+    for (const planoCompleto of [false, true]) {
+      const ctx = buildApp({ now: NOW })
+      grantCodePlan(ctx.entitlements)
+      if (planoCompleto) {
+        const course = seedSampleCourse(ctx.courses, 'curso-kids', 'published', 'kids')
+        grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: course.slug })
+      }
+      ctx.kidsJourneySnapshots.owners.set(PROFILE, ACCOUNT)
+      const res = await get(ctx.app, '/members/gamification/me?audience=kids&ranking=true')
+      expect(res.status).toBe(503)
+      const body = (await res.json()) as {
+        error?: { code: string }
+        ranking?: unknown
+        rankingNotInPlan?: boolean
+      }
+      expect(body.error?.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+      expect(body.ranking).toBeUndefined()
+      expect(body.rankingNotInPlan).toBeUndefined()
 
-    // Sem pedir o ranking, nada muda; no adulto (sem matrícula lá), também não.
-    const plain = await get(ctx.app, '/members/gamification/me?audience=kids')
-    expect(((await plain.json()) as { rankingNotInPlan?: boolean }).rankingNotInPlan).toBe(
-      undefined,
-    )
-    const adult = await get(ctx.app, '/members/gamification/me?audience=adult&ranking=true', {
-      'x-auth-user-id': ACCOUNT,
-    })
-    expect(((await adult.json()) as { rankingNotInPlan?: boolean }).rankingNotInPlan).toBe(
-      undefined,
-    )
-  })
+      // Sem pedir o ranking a gamificação responde, e sem o aviso de plano.
+      const plain = await get(ctx.app, '/members/gamification/me?audience=kids')
+      expect(plain.status).toBe(200)
+      const own = (await plain.json()) as { xp: number; ranking?: unknown; rankingNotInPlan?: boolean }
+      expect(own.xp).toBe(0)
+      expect(own.ranking).toBeUndefined()
+      expect(own.rankingNotInPlan).toBeUndefined()
 
-  test('Meu perfil com o plano completo: sem XP ainda, sem rankingNotInPlan', async () => {
-    const ctx = buildApp({ now: NOW })
-    grantCodePlan(ctx.entitlements)
-    const course = seedSampleCourse(ctx.courses, 'curso-kids', 'published', 'kids')
-    grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: course.slug })
-    ctx.kidsJourneySnapshots.owners.set(PROFILE, ACCOUNT)
-    const res = await get(ctx.app, '/members/gamification/me?audience=kids&ranking=true')
-    const body = (await res.json()) as { ranking?: unknown; rankingNotInPlan?: boolean }
-    expect(body.ranking).toBeUndefined()
-    expect(body.rankingNotInPlan).toBeUndefined()
+      // No adulto a posição também aguarda a coorte: mesma indisponibilidade, sem aviso de plano.
+      const adult = await get(ctx.app, '/members/gamification/me?audience=adult&ranking=true', {
+        'x-auth-user-id': ACCOUNT,
+      })
+      expect(adult.status).toBe(503)
+      const adultBody = (await adult.json()) as {
+        error?: { code: string }
+        rankingNotInPlan?: boolean
+      }
+      expect(adultBody.error?.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+      expect(adultBody.rankingNotInPlan).toBeUndefined()
+    }
   })
 
   test('sem matrícula nenhuma continua ACCESS_DENIED', async () => {

@@ -97,14 +97,25 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     expect(ctx.gamification.leagueMemberships).toHaveLength(0)
 
     // O XP e a gamificação continuam; só a posição some do "Meu perfil".
-    const me = await json(
-      await get(ctx, '/members/gamification/me?audience=kids&ranking=true', {
-        ...childHeaders(hidden, account),
-      }),
-    )
+    const plain = await get(ctx, '/members/gamification/me?audience=kids', {
+      ...childHeaders(hidden, account),
+    })
+    expect(plain.status).toBe(200)
+    const me = await json(plain)
     expect(me.xp).toBe(50)
     expect(me.ranking).toBeUndefined()
     expect(me.parentControls.ranking).toBe(false)
+
+    // ⚠️ Corte G3 (03/12/2026): pedir a posição em "Meu perfil" responde 503 explícito até a
+    // coorte nativa ser conferida. Para a chave dos pais o que importa segue valendo: nenhuma
+    // posição sai nessa resposta, com a chave desligada ou não.
+    const withRanking = await get(ctx, '/members/gamification/me?audience=kids&ranking=true', {
+      ...childHeaders(hidden, account),
+    })
+    expect(withRanking.status).toBe(503)
+    const refused = await json(withRanking)
+    expect(refused.error.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+    expect(refused.ranking).toBeUndefined()
   })
 
   test('para os outros: some da lista, não ocupa posição e sai da liga da semana', async () => {

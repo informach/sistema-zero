@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 const TARGET = '11111111-1111-1111-1111-111111111111'
+// A conta do responsável: a matrícula é dela, o estudo (e o XP Kids) é do PERFIL `TARGET`.
+const ACCOUNT = '11111111-1111-4111-8111-1111111111aa'
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (r: Response): Promise<any> => r.json()
 
@@ -12,14 +14,14 @@ const completeAsTarget = (app: App, lessonId: string) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/complete`, {
       method: 'POST',
-      headers: { 'x-auth-user-id': TARGET },
+      headers: { 'x-auth-user-id': TARGET, 'x-auth-account-id': ACCOUNT },
     }),
   )
 
 /** Admitted Auth profile without activity; arbitrary unknown IDs stay unavailable. */
 function publicFixture() {
   const ctx = buildApp()
-  ctx.kidsJourneySnapshots.owners.set(TARGET, TARGET)
+  ctx.kidsJourneySnapshots.owners.set(TARGET, ACCOUNT)
   return ctx
 }
 
@@ -27,8 +29,9 @@ describe('Perfil público (GET /members/profiles/:id/public)', () => {
   test('xp + conquistas QUE TEM (não o catálogo) + avatar default + ranking; quarto null', async () => {
     const { app, courses, entitlements } = publicFixture()
     const course = seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
-    grantLifetime(entitlements, { userId: TARGET, courseRef: course.slug })
-    await completeAsTarget(app, course.lessonIds[0]) // +10 XP kids + badge first-lesson
+    grantLifetime(entitlements, { userId: ACCOUNT, courseRef: course.slug })
+    // +10 XP kids + badge first-lesson, na sessão de estudo do perfil.
+    expect((await completeAsTarget(app, course.lessonIds[0])).status).toBe(200)
 
     const body = await readJson(await getPublic(app, TARGET))
     expect(body.profileId).toBe(TARGET)
