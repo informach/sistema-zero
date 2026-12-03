@@ -326,13 +326,13 @@ describe.skipIf(!configured)('guarda e geração para controles pending — SQL/
     expect(GuardianSubjectContextSchema.parse(await response.json()).decision.state).toBe(
       'resolved',
     )
-    for (const extra of [
+    const refused: Record<string, string>[] = [
       { 'x-consumer-id': 'hub' },
       { authorization: 'Bearer qa' },
       { 'x-auth-user-id': f.b },
       { cookie: 'session=qa' },
-    ])
-      expect((await call(extra)).status).toBe(401)
+    ]
+    for (const extra of refused) expect((await call(extra)).status).toBe(401)
     expect((await call({}, '?profileId=alias')).status).toBe(401)
     const invalid = await call({}, '', '{')
     expect(invalid.status).toBe(400)

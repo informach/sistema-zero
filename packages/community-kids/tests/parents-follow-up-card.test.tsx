@@ -188,13 +188,15 @@ describe('lote 19: o plano combinado na aba Progresso', () => {
         institutionPlans={[followUp()]}
       />,
     )
-    expect(page()).toContain('Não conseguimos consultar o acompanhamento')
+    expect(page()).toContain('Não foi possível abrir o acompanhamento agora. Tente novamente.')
     expect(screen.getByRole('heading', { name: 'Plano combinado com Camila L.' }) !== null).toBe(
       true,
     )
     cleanup()
+    // Criança ausente da resposta não é "sem atividade": a tela diz que não conseguiu abrir.
     render(<ChildProgress profileId={PROFILE_ID} stats={{ state: 'ready', children: [] }} />)
-    expect(page()).toContain('O acompanhamento aparece quando a criança começa as atividades.')
+    expect(page()).toContain('Não foi possível abrir o acompanhamento agora. Tente novamente.')
+    expect(page().includes('O acompanhamento aparece quando')).toBe(false)
     expect(page().includes('Plano combinado')).toBe(false)
     cleanup()
     render(

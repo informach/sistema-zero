@@ -55,7 +55,7 @@ test('fonte assinada só leva alvo/ator; sem texto do relato, redirecionamento o
     secret,
     clock: () => new Date(at),
     fetchImpl: async (url, init) => {
-      captured = new Request(url, init)
+      captured = new Request(url instanceof Request ? url.url : url.toString(), init)
       return Response.json(answer(r))
     },
   })

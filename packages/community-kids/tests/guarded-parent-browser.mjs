@@ -13,7 +13,7 @@ await runKidsComponentBrowser(
     sessionId,
     async api(request, url, send) {
       requests.push({ path: url.pathname, method: request.method })
-      assert.equal(request.headers['x-sz-session'], sessionId)
+      assert.equal(request.headers['x-sz-session'], sessionId, `${request.method} ${url.pathname}`)
       if (url.pathname === '/api/parents/learners')
         return send({
           profiles: [

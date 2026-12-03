@@ -27,6 +27,13 @@ const unionOf = (source: string, name: string) =>
       new RegExp(`export type ${name} =([^;]*?)\\n\\n`).exec(`${source}\n\n`)?.[1] ?? ''
     ).matchAll(/'([^']+)'/g),
   ].map((match) => match[1])
+/** Os literais de uma lista constante (`export const X = [...] as const`). */
+const constListOf = (source: string, name: string) =>
+  [
+    ...(
+      new RegExp(`export const ${name} = \\[([^\\]]*)\\] as const`).exec(source)?.[1] ?? ''
+    ).matchAll(/'([^']+)'/g),
+  ].map((match) => match[1])
 /** Os literais do `z.enum([...])` da ferramenta, em uma linha ou quebrado pelo Biome. */
 const toolEnumOf = (source: string) =>
   [...(/const Tool = z\.enum\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? '').matchAll(/'([^']+)'/g)].map(
@@ -50,7 +57,8 @@ describe('a tool `molda` no members (fonte)', () => {
   })
 
   test('schema, DTO e migrations oficiais preservam os valores e o journal', () => {
-    const schema = read('members/src/infrastructure/persistence/drizzle/schema.ts')
+    // O enum mora no próprio arquivo (`creation-tool.schema.ts`), fora do `schema.ts`.
+    const schema = read('members/src/infrastructure/persistence/drizzle/creation-tool.schema.ts')
     const enumText = /members\.enum\('creation_tool', \[([^\]]*)\]\)/.exec(schema)?.[1] ?? ''
     // Só os literais: o array pode ter comentário entre os valores.
     expect(
@@ -119,9 +127,15 @@ describe('a tool `molda` no members (fonte)', () => {
 
 describe('os espelhos fora do members', () => {
   test('core (chaves do R2), member-shell (BFF) e kids (fila) conhecem a tool', () => {
-    expect(unionOf(read('core/src/creations/storage-keys.ts'), 'CreationStorageTool')).toEqual([
-      ...CREATION_TOOLS,
-    ])
+    // No core a lista é UMA constante e o tipo sai dela; o members usa essa mesma lista.
+    const storageKeys = read('core/src/creations/storage-keys.ts')
+    expect(constListOf(storageKeys, 'CREATION_STORAGE_TOOLS')).toEqual([...CREATION_TOOLS])
+    expect(storageKeys).toContain(
+      'export type CreationStorageTool = (typeof CREATION_STORAGE_TOOLS)[number]',
+    )
+    expect(read('members/src/domain/creations/creation.ts')).toContain(
+      "import { CREATION_STORAGE_TOOLS as CREATION_TOOLS } from '@sistemazero/core/creations'",
+    )
     expect(toolEnumOf(read('member-shell/src/routes/creations.ts'))).toEqual([...CREATION_TOOLS])
     expect(unionOf(read('member-shell/src/lib/types.ts'), 'CreationToolView')).toEqual([
       ...CREATION_TOOLS,
@@ -160,9 +174,16 @@ describe('o card do Molda no admin e o read-model de uso (06/09)', () => {
     expect(port).toContain('tool: CreationTool')
     // A entrega do Molda também participa; nenhum union fixo pode reduzir a lista canônica.
     expect(port).not.toContain("tool: 'studio' | 'pinta'")
-    expect(read('members/src/application/tool-usage/get-member-tool-usage.service.ts')).toContain(
-      "creationsUsageByUsers(learners, 'molda')",
+    // O uso por SUJEITO (02/12/2026): o contrato do core tem o cartão do Molda e o leitor do
+    // members conta as três ferramentas, nunca uma lista fixa sem ele.
+    const usage = read('core/src/learning-identity/tool-usage.ts')
+    expect(usage).toMatch(/molda: z\.strictObject\(\{ creations: count, deliveries: count/)
+    const reader = read(
+      'members/src/infrastructure/persistence/drizzle/admin-subject-tool-usage.reader.ts',
     )
+    expect(reader).toContain("const tools = ['pinta', 'studio', 'molda'] as const")
+    expect(reader).toContain('creations: counts.molda.creations')
+    expect(reader).toContain('deliveries: counts.molda.deliveries')
     const admin = read('admin/src/lib/tool-usage.ts')
     expect(admin).toContain("molda: 'molda'")
     expect(admin).toMatch(/TOOL_CARD_ORDER[\s\S]*'molda'/)

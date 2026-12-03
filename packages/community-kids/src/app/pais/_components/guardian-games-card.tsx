@@ -2,6 +2,7 @@
 
 import { type ParentGames, ParentGamesSchema } from '@sistemazero/core/family-identity/parent-games'
 import type { HubShowcaseCursorSchema } from '@sistemazero/core/hub-subject-report'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { QrCode } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'

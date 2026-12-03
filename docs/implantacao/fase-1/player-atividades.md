@@ -175,11 +175,10 @@ conviver com qualquer etapa.
 
 ## Dependências abertas
 
-- **F1 (coordenação):** o ordinal da migration do Members.
-  - As tabelas estão em `schema.ts`, mas sem migration gerada.
-  - Localmente, o DDL é gerado fora do repositório e aplicado só no banco descartável
-    (`P111_LOCAL_DDL`).
-  - **O SQL da P1-11 no CI só passa com a migration oficial.**
+- **F1 (resolvida em 03/12/2026):** a migration oficial do Members é a `0234_activity_player`,
+  gerada por `db:generate` (sete tabelas, FKs e índices). A variável `P111_LOCAL_DDL` saiu.
+  - Os defeitos da revisão continuam abertos; as colunas de proveniência entram por migration
+    nova.
 - **F2 (coordenação):** o uso do bucket privado pelo BFF (prefixo `activity-attempts/` e leitura
   de `activity-materials/`), ou a troca pelo adaptador da fachada canônica de criações.
 - **F3 (P1-10):** a convenção executável do `ruleRef`.

@@ -151,10 +151,12 @@ export const ActivityStudioPlayStage: ComponentType<ActivityPlayStageProps> = ({
   const safe = useMemo(() => sanitizeProjectForHost(project as never), [project])
   return (
     <div className="flex flex-col gap-2">
-      <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-card">
-        <StudioProjectPlayer project={safe} title={title} onError={() => setFailed(true)} />
-      </div>
-      {failed ? (
+      {safe ? (
+        <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-card">
+          <StudioProjectPlayer project={safe} title={title} onError={() => setFailed(true)} />
+        </div>
+      ) : null}
+      {failed || !safe ? (
         <p role="alert" className="text-sm">
           Não foi possível carregar o jogo. Recarregue a página para tentar de novo.
         </p>

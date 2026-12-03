@@ -46,6 +46,8 @@
       "!docs/marketing/**/instagram/historico",
       "!docs/marketing/comunidade-dos-criadores/proposta-2026-10-19",
       "!docs/familias-e-escolas/canvas",
+      "!docs/implantacao/fase-1/repasse-2026-12-03",
+      "!docs/propostas/sistema-zero-familia-2026-12-03",
       "!**/.agents",
       "!**/.claude",
       "!.audits",

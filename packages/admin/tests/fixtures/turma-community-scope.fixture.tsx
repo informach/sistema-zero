@@ -44,10 +44,17 @@ const calls: Array<{ path: string; params: URLSearchParams; method: string; body
 const originalFetch = globalThis.fetch
 const close: Array<() => Promise<void>> = []
 
+/** Sujeito de cada recado: a busca do nome vai pelo sujeito, nunca por quem criou a conta. */
+const SUBJECTS: Record<string, { kind: 'learner_profile'; profileId: string }> = {
+  t1: { kind: 'learner_profile', profileId: '11111111-1111-4111-8111-111111111111' },
+  t9: { kind: 'learner_profile', profileId: '99999999-9999-4999-8999-999999999999' },
+}
+
 function threadRow(id: string, audience: 'kids' | 'adult', childName: string | null) {
   return {
     id,
     userId: `u-${id}`,
+    subject: SUBJECTS[id],
     accountId: `a-${id}`,
     audience,
     contextType: 'general',
@@ -85,7 +92,7 @@ beforeEach(() => {
         return Response.json({ updated: 0 })
       if (url.pathname === '/api/members/teacher-threads') {
         // O recado t9 não está na primeira página: só aparece nos recados de quem mandou.
-        if (url.searchParams.get('userId') === 'u-t9')
+        if (url.searchParams.get('subject') === JSON.stringify(SUBJECTS.t9))
           return Response.json({ threads: [threadRow('t9', 'kids', 'Bia')] })
         return Response.json({ threads: [threadRow('t1', 'kids', 'Davi')] })
       }
@@ -213,10 +220,13 @@ test('Recados aberto pela Home: o nome vem dos recados de quem mandou, nunca do 
   await settle()
   const dialog = container.querySelector('[role="dialog"]')
   expect(dialog?.getAttribute('aria-label')).toBe('Recados com Bia')
-  const byUser = calls.find(
-    (call) => call.path === '/api/members/teacher-threads' && call.params.get('userId') === 'u-t9',
+  const bySubject = calls.find(
+    (call) =>
+      call.path === '/api/members/teacher-threads' &&
+      call.params.get('subject') === JSON.stringify(SUBJECTS.t9),
   )
-  expect(byUser?.params.get('audience')).toBe('kids')
+  expect(bySubject?.params.get('audience')).toBe('kids')
+  expect(bySubject?.params.has('userId')).toBe(false)
   expect(replaced.at(-1)).toBe('/admin/professor/recados')
 })
 
