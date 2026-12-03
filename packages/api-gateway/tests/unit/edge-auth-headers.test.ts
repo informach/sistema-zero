@@ -316,10 +316,25 @@ describe('request-transform stage: credenciais de borda', () => {
   })
 })
 
-test('prazo de sessão recebido do navegador é retirado; só o valor resolvido é injetado',()=>{
- const h=new Headers({'x-auth-session-expires-at':'2099-01-01T00:00:00.000Z'})
- injectIdentityHeaders(h,{id:'account-1',email:'a@example.test',firstName:'A',lastName:'B',role:'customer',status:'active'})
- expect(h.has('x-auth-session-expires-at')).toBe(false)
- injectIdentityHeaders(h,{id:'account-1',email:'a@example.test',firstName:'A',lastName:'B',role:'customer',status:'active',sessionExpiresAt:'2026-12-02T23:00:00.000Z'})
- expect(h.get('x-auth-session-expires-at')).toBe('2026-12-02T23:00:00.000Z')
+test('prazo de sessão recebido do navegador é retirado; só o valor resolvido é injetado', () => {
+  const h = new Headers({ 'x-auth-session-expires-at': '2099-01-01T00:00:00.000Z' })
+  injectIdentityHeaders(h, {
+    id: 'account-1',
+    email: 'a@example.test',
+    firstName: 'A',
+    lastName: 'B',
+    role: 'customer',
+    status: 'active',
+  })
+  expect(h.has('x-auth-session-expires-at')).toBe(false)
+  injectIdentityHeaders(h, {
+    id: 'account-1',
+    email: 'a@example.test',
+    firstName: 'A',
+    lastName: 'B',
+    role: 'customer',
+    status: 'active',
+    sessionExpiresAt: '2026-12-02T23:00:00.000Z',
+  })
+  expect(h.get('x-auth-session-expires-at')).toBe('2026-12-02T23:00:00.000Z')
 })

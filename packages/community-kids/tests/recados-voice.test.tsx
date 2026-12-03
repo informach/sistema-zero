@@ -14,12 +14,12 @@ const VIEWER = '11111111-1111-4111-8111-111111111111'
 
 const conversa: TeacherThreadView = {
   id: THREAD,
-  subject:{kind:'learner_profile',profileId:VIEWER},
+  subject: { kind: 'learner_profile', profileId: VIEWER },
   audience: 'kids',
-  workflowStatus:'waiting_student',
-  lastMessageSequence:1,
-  studentLastReadAt:null,
-  unread:true,
+  workflowStatus: 'waiting_student',
+  lastMessageSequence: 1,
+  studentLastReadAt: null,
+  unread: true,
   contextType: 'general',
   contextRef: null,
   courseId: null,
@@ -30,9 +30,9 @@ const conversa: TeacherThreadView = {
   messages: [
     {
       id: '77777777-7777-4777-8777-777777777777',
-      authorId:'88888888-8888-4888-8888-888888888888',
-      spoken:false,
-      helpContext:null,
+      authorId: '88888888-8888-4888-8888-888888888888',
+      spoken: false,
+      helpContext: null,
       threadId: THREAD,
       authorRole: 'teacher',
       authorName: 'Helena',
@@ -77,6 +77,10 @@ describe('Recados: responder falando', () => {
     expect(caixa.value).toBe('meu personagem não pula')
     fireEvent.click(screen.getByRole('button', { name: 'Enviar resposta' }))
     await waitFor(() => expect(enviadas).toHaveLength(1))
-    expect(enviadas[0]).toEqual({id:expect.any(String), body: 'meu personagem não pula', spoken: true })
+    expect(enviadas[0]).toEqual({
+      id: expect.any(String),
+      body: 'meu personagem não pula',
+      spoken: true,
+    })
   })
 })

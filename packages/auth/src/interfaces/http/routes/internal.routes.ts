@@ -1,4 +1,3 @@
-import {internalProfileIdentitiesRoutes} from './internal-profile-identities.routes'
 import { ageOnDay, parseProfileAgesRequest } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { Elysia, t } from 'elysia'
@@ -17,6 +16,7 @@ import {
   WriteAuditBody,
 } from '../dtos'
 import { requireInternalToken } from '../internal-auth'
+import { internalProfileIdentitiesRoutes } from './internal-profile-identities.routes'
 
 export interface InternalRoutesDeps {
   /**
@@ -319,6 +319,11 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           }),
         },
       )
-      .use(internalProfileIdentitiesRoutes({profiles:deps.profiles,internalToken:deps.internalToken}))
+      .use(
+        internalProfileIdentitiesRoutes({
+          profiles: deps.profiles,
+          internalToken: deps.internalToken,
+        }),
+      )
   )
 }

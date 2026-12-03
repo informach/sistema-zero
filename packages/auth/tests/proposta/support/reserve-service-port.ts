@@ -13,4 +13,5 @@ try {
 } finally {
   await server.stop(true)
 }
+
 export {}

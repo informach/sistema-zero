@@ -1,9 +1,9 @@
 'use client'
 
-import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
+import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { refreshTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
 import { voiceRecordingSupported } from '@sistemazero/member-shell/lib/voice/use-voice-recorder'
 import { Mail, Send } from 'lucide-react'
@@ -92,12 +92,15 @@ export function RecadoThreadClient({
     if (!body || sending || voiceBusy) return
     setSending(true)
     scrollOnNextMessages.current = true
-    const operation = pendingReply.current.capture(`conversation:${threadId}`,{body,spoken:replySpoken})
+    const operation = pendingReply.current.capture(`conversation:${threadId}`, {
+      body,
+      spoken: replySpoken,
+    })
     try {
       const updated = await apiSend<TeacherThreadView>(
         `/api/members/teacher-threads/${threadId}/messages`,
         'POST',
-        {id:operation.operationId,body,spoken:replySpoken},
+        { id: operation.operationId, body, spoken: replySpoken },
       )
       pendingReply.current.confirmed(operation.operationId)
       setThread(updated)

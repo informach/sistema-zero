@@ -3,7 +3,11 @@ import {
   INSTITUTION_LINKS_HEADER,
   type InstitutionLinkClaim,
 } from '@sistemazero/core/institutions'
-import { KIDS_IDENTITY_HEADERS, REGULAR_SESSION_HEADER, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 
 /**
  * Headers hop-by-hop (RFC 7230 §6.1) — não devem ser repassados por um proxy.
@@ -188,7 +192,7 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.impersonatorId) {
     headers.set(IDENTITY_HEADERS.impersonatorId, headerSafeValue(user.impersonatorId))
   }
-  if (user.sessionExpiresAt) headers.set(IDENTITY_HEADERS.sessionExpiresAt,user.sessionExpiresAt)
+  if (user.sessionExpiresAt) headers.set(IDENTITY_HEADERS.sessionExpiresAt, user.sessionExpiresAt)
   if (user.kidsContext) headers.set(IDENTITY_HEADERS.kidsContext, user.kidsContext)
   if (
     user.regularSessionId &&

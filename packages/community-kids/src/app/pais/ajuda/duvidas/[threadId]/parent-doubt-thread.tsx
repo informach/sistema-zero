@@ -1,12 +1,11 @@
 'use client'
 
-import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
-
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
+import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { ArrowLeft, Send } from 'lucide-react'
 import Link from 'next/link'
-import { useRef, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { TeacherThreadView } from '@/lib/types'
@@ -67,12 +66,12 @@ export function ParentDoubtThread({
     if (!body || sending) return
     setSending(true)
     setError(null)
-    const operation = pendingReply.current.capture(`conversation:${threadId}`,{body})
+    const operation = pendingReply.current.capture(`conversation:${threadId}`, { body })
     try {
       const updated = await apiSend<TeacherThreadView>(
         `/api/members/teacher-threads/${encodeURIComponent(threadId)}/messages`,
         'POST',
-        {id:operation.operationId,body},
+        { id: operation.operationId, body },
       )
       pendingReply.current.confirmed(operation.operationId)
       setThread(updated)

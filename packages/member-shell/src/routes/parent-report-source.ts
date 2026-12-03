@@ -40,7 +40,10 @@ export function createParentReportRoute<Params>(
       if (parent instanceof Response) return parent
       const target = resolve(await context.params, request)
       request.signal.throwIfAborted()
-      if (!target || [...new URL(request.url).searchParams.keys()].some(key => !queryKeys.includes(key)))
+      if (
+        !target ||
+        [...new URL(request.url).searchParams.keys()].some((key) => !queryKeys.includes(key))
+      )
         return error('VALIDATION_ERROR', 'A consulta de progresso é inválida.', 400)
       let result: GatewayResponse
       try {

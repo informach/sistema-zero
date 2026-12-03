@@ -70,9 +70,14 @@ export function createClaimsUserResolver(): UserResolver {
 
       // Only verified JWT claims supply this transport bound. No clock-derived extension.
       const exp = claims.exp,
-        sessionExpiresAt = principal.kind === 'jwt' && typeof exp === 'number' &&
-          Number.isSafeInteger(exp) && exp > 0 && exp <= 253402300799
-          ? new Date(exp * 1000).toISOString() : undefined
+        sessionExpiresAt =
+          principal.kind === 'jwt' &&
+          typeof exp === 'number' &&
+          Number.isSafeInteger(exp) &&
+          exp > 0 &&
+          exp <= 253402300799
+            ? new Date(exp * 1000).toISOString()
+            : undefined
       const user: AuthenticatedUser = {
         ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
         ...(regularSessionId ? { regularSessionId } : {}),

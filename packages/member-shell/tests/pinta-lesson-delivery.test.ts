@@ -59,7 +59,11 @@ function fixture(current: SessionUser | null = user, gate: () => Promise<void> =
     storage: string[] = []
   let failed = false
   const route = createPintaLessonDeliveryRoutes(
-    { audience: 'kids', getSession: async () => current, verifyAccessToken: async () => ({ ok: false, expired: true }) },
+    {
+      audience: 'kids',
+      getSession: async () => current,
+      verifyAccessToken: async () => ({ ok: false, expired: true }),
+    },
     {
       gatewayFetch: async (path, opts) => {
         calls.push({ path, opts })

@@ -1,17 +1,17 @@
-import { createParentChildrenStatsRoute } from './parent-children-stats'
-import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createHash } from 'node:crypto'
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
+import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
 import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createParentChildrenStatsRoute } from './parent-children-stats'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
 import { createProfilePreferencesRoutes } from './profile-preferences'
@@ -34,6 +34,7 @@ import { type ChildDashboardView, IMPERSONATION_MODES } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
 import type { AuthClient, MembersClient, PaymentsClient, ProfilesClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
+import { readLearningCourseDeliverySession } from '../server/learning-course-delivery-session'
 import {
   IMAGE_MIME_TYPES,
   MAX_IMAGE_BYTES,
@@ -52,7 +53,6 @@ import {
   r2PresignGetPrivate,
 } from '../server/r2'
 import type { SessionModule } from '../server/session'
-import { readLearningCourseDeliverySession } from '../server/learning-course-delivery-session'
 import { watermarkImage } from '../server/watermark'
 import { WatermarkUnavailableError } from '../server/watermark-error'
 import { WATERMARK_WAIT_TIMEOUT_MS, watermarkGate } from '../server/watermark-queue'
@@ -685,29 +685,70 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
       const { label, storageRef } = resolved.body
       let downloadRead: ReturnType<typeof captureCourseDownloadRead>
-      try { downloadRead = captureCourseDownloadRead(resolved.body.readReceipt,user,downloadStarted) }
-      catch { return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Não foi possível conferir o material agora.'}},{status:503}) }
+      try {
+        downloadRead = captureCourseDownloadRead(resolved.body.readReceipt, user, downloadStarted)
+      } catch {
+        return NextResponse.json(
+          {
+            error: {
+              code: 'DOWNLOAD_UNAVAILABLE',
+              message: 'Não foi possível conferir o material agora.',
+            },
+          },
+          { status: 503 },
+        )
+      }
       const finish = async (response: Response): Promise<Response> => {
         try {
           if (Date.now() >= downloadRead.deadline) {
             // A preparação pode ser longa. A nova consulta confere o mesmo alvo e o mesmo SID original.
-            const started = Date.now(), next = await members.resolveAttachment(slug,lessonId,attachmentId)
-            if (next.status!==200 || !next.body || next.body.storageRef!==storageRef || next.body.label!==label ||
-              next.body.fileType!==resolved.body?.fileType || next.body.sizeBytes!==resolved.body?.sizeBytes) throw Error('Material alterado.')
-            downloadRead = captureCourseDownloadRead(next.body.readReceipt,user,started)
+            const started = Date.now(),
+              next = await members.resolveAttachment(slug, lessonId, attachmentId)
+            if (
+              next.status !== 200 ||
+              !next.body ||
+              next.body.storageRef !== storageRef ||
+              next.body.label !== label ||
+              next.body.fileType !== resolved.body?.fileType ||
+              next.body.sizeBytes !== resolved.body?.sizeBytes
+            )
+              throw Error('Material alterado.')
+            downloadRead = captureCourseDownloadRead(next.body.readReceipt, user, started)
           }
           req.signal.throwIfAborted()
           downloadRead.assertCurrent()
         } catch {
-          await response.body?.cancel().catch(()=>undefined)
-          return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Abra o material novamente para conferir sua autorização.'}},{status:503})
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'DOWNLOAD_UNAVAILABLE',
+                message: 'Abra o material novamente para conferir sua autorização.',
+              },
+            },
+            { status: 503 },
+          )
         }
         if (!blockId || !itemId || !blockRevision || user.act) return response
         const current = await readLearningCourseDeliverySession(session, gateway)
-        if (current.state !== 'resolved' || current.user.id !== user.id || current.user.activeProfile?.accountId !== user.activeProfile?.accountId) {
+        if (
+          current.state !== 'resolved' ||
+          current.user.id !== user.id ||
+          current.user.activeProfile?.accountId !== user.activeProfile?.accountId
+        ) {
           await response.body?.cancel().catch(() => undefined)
-          return NextResponse.json({ error: { code: current.state === 'denied' ? current.code : 'VIEWER_CHANGED',
-            message: current.state === 'denied' ? current.message : 'O perfil mudou. Abra o material novamente.' } }, { status: current.state === 'denied' ? current.status : 409 })
+          return NextResponse.json(
+            {
+              error: {
+                code: current.state === 'denied' ? current.code : 'VIEWER_CHANGED',
+                message:
+                  current.state === 'denied'
+                    ? current.message
+                    : 'O perfil mudou. Abra o material novamente.',
+              },
+            },
+            { status: current.state === 'denied' ? current.status : 409 },
+          )
         }
         const recorded = await members.recordMaterialDownload({
           actor: current.actor,
@@ -732,9 +773,20 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
             { status: recorded.status },
           )
         }
-        try { downloadRead.assertCurrent(); req.signal.throwIfAborted() } catch {
-          await response.body?.cancel().catch(()=>undefined)
-          return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'A conferência do material expirou. Tente novamente.'}},{status:503})
+        try {
+          downloadRead.assertCurrent()
+          req.signal.throwIfAborted()
+        } catch {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'DOWNLOAD_UNAVAILABLE',
+                message: 'A conferência do material expirou. Tente novamente.',
+              },
+            },
+            { status: 503 },
+          )
         }
         return response
       }
@@ -887,19 +939,48 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
       const { storageRef } = resolved.body
       let downloadRead: ReturnType<typeof captureCourseDownloadRead>
-      try { downloadRead = captureCourseDownloadRead(resolved.body.readReceipt,user,downloadStarted) }
-      catch { return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Não foi possível conferir o livro agora.'}},{status:503}) }
-      const finish = async (response:Response) => {
+      try {
+        downloadRead = captureCourseDownloadRead(resolved.body.readReceipt, user, downloadStarted)
+      } catch {
+        return NextResponse.json(
+          {
+            error: {
+              code: 'DOWNLOAD_UNAVAILABLE',
+              message: 'Não foi possível conferir o livro agora.',
+            },
+          },
+          { status: 503 },
+        )
+      }
+      const finish = async (response: Response) => {
         try {
-          if (Date.now()>=downloadRead.deadline) {
-            const started=Date.now(),next=await members.resolveEbook(slug,lessonId,blockId)
-            if (next.status!==200 || !next.body || next.body.storageRef!==storageRef || next.body.title!==resolved.body?.title) throw Error('Livro alterado.')
-            downloadRead=captureCourseDownloadRead(next.body.readReceipt,user,started)
+          if (Date.now() >= downloadRead.deadline) {
+            const started = Date.now(),
+              next = await members.resolveEbook(slug, lessonId, blockId)
+            if (
+              next.status !== 200 ||
+              !next.body ||
+              next.body.storageRef !== storageRef ||
+              next.body.title !== resolved.body?.title
+            )
+              throw Error('Livro alterado.')
+            downloadRead = captureCourseDownloadRead(next.body.readReceipt, user, started)
           }
-          downloadRead.assertCurrent(); req.signal.throwIfAborted()
+          downloadRead.assertCurrent()
+          req.signal.throwIfAborted()
           return response
-        } catch { await response.body?.cancel().catch(()=>undefined)
-          return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Abra o livro novamente para conferir sua autorização.'}},{status:503}) }
+        } catch {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json(
+            {
+              error: {
+                code: 'DOWNLOAD_UNAVAILABLE',
+                message: 'Abra o livro novamente para conferir sua autorização.',
+              },
+            },
+            { status: 503 },
+          )
+        }
       }
 
       // Livro 3D exige PDF privado para que a marca chegue ao pdf.js.
@@ -959,9 +1040,11 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           userId: watermarkIdentity(user).cacheUser,
           signal: req.signal,
         })
-        return finish(new Response(pdf.body instanceof Uint8Array ? new Uint8Array(pdf.body) : pdf.body, {
-          headers,
-        }))
+        return finish(
+          new Response(pdf.body instanceof Uint8Array ? new Uint8Array(pdf.body) : pdf.body, {
+            headers,
+          }),
+        )
       } catch (error) {
         return mediaErrorResponse(error)
       }
@@ -1608,8 +1691,15 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       )
       if (status !== 200) return NextResponse.json(body, { status })
       const receipt = ConversationReceiptSchema.safeParse(body)
-      if (!receipt.success || receipt.data.messageId !== parsed.data.id || receipt.data.conversationId !== threadId)
-        return NextResponse.json({error:{code:'UPSTREAM_ERROR',message:'Não foi possível confirmar o recado.'}},{status:502})
+      if (
+        !receipt.success ||
+        receipt.data.messageId !== parsed.data.id ||
+        receipt.data.conversationId !== threadId
+      )
+        return NextResponse.json(
+          { error: { code: 'UPSTREAM_ERROR', message: 'Não foi possível confirmar o recado.' } },
+          { status: 502 },
+        )
       const refreshed = await members.getTeacherThread(threadId)
       return NextResponse.json(refreshed.body, { status: refreshed.status })
     },

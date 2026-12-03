@@ -114,10 +114,7 @@ describe.skipIf(!configured)('P1-02: entrega aceita de moderação com as fontes
       .update(profileGuardians)
       .set({ state: 'revoked', endsAt: new Date() })
       .where(
-        and(
-          eq(profileGuardians.profileId, profileId),
-          eq(profileGuardians.userId, guest.guestId),
-        ),
+        and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, guest.guestId)),
       )
     const decisionId = randomUUID(),
       approved = await callHub(

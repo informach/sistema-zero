@@ -1,6 +1,11 @@
 import 'server-only'
 import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
-import { canonicalHmacMessage, parseKidsSessionClaim, parseRegularSessionId, signHmac } from '@sistemazero/core/security'
+import {
+  canonicalHmacMessage,
+  parseKidsSessionClaim,
+  parseRegularSessionId,
+  signHmac,
+} from '@sistemazero/core/security'
 import {
   createRemoteJWKSet,
   decodeJwt,

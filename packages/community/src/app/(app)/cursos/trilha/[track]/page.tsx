@@ -39,7 +39,12 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   if (collection.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   if (collection.body?.viewMode === 'content_preview')
-    return <CourseCollectionPreview courses={collection.body.courses.filter((course) => course.track === track)} skin="adult" />
+    return (
+      <CourseCollectionPreview
+        courses={collection.body.courses.filter((course) => course.track === track)}
+        skin="adult"
+      />
+    )
   const nativeCourses = requireStudyCourses(collection.body)
 
   const [catalog, mine] = await Promise.all([

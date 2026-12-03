@@ -45,7 +45,11 @@ export function kidsMayAccess(
     if (method === 'GET' && pathname === '/institutions/me/plans') return true
     // P1-14: "Quero contar algo que me incomodou" vai direto ao canal protegido do Atendimento.
     // Só o POST exato; o resto de `/helpdesk/*` (portal adulto e equipe) segue fechado à criança.
-    if (method === 'POST' && ['/helpdesk/learner/protected-reports', '/helpdesk/protected-hub-reports'].includes(pathname)) return true
+    if (
+      method === 'POST' &&
+      ['/helpdesk/learner/protected-reports', '/helpdesk/protected-hub-reports'].includes(pathname)
+    )
+      return true
   }
   if (/(^|\/)(admin|internal)(\/|$)/i.test(pathname)) return false
   if (

@@ -1,4 +1,6 @@
 import 'server-only'
+import type { LearningSubject } from '@sistemazero/core/learning-identity'
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import {
   isLessonSetStatus,
   type LessonSetCourseOption,
@@ -7,8 +9,6 @@ import {
 import type { StudioAuthoringOptions } from '@sistemazero/core/studio/authoring-catalog'
 import { LESSON_SET_NOT_FOUND_MESSAGE } from '@/lib/lesson-sets'
 import type { PensaFunnelView } from '@/lib/pensa-funnel'
-import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
-import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import type {
   AdminEntitlementView,
   AiUsageStatsView,
@@ -187,9 +187,13 @@ export function getProfilesOverview(
  * `GET /members/admin/members/:userId/tool-usage`. Clube/Mural são best-effort no
  * members (hub fora → campos `null`) — a chamada nunca vira 500 por causa do hub.
  */
-export function getMemberToolUsage(subject: LearningSubject): Promise<GatewayResponse<SubjectToolUsage>> {
+export function getMemberToolUsage(
+  subject: LearningSubject,
+): Promise<GatewayResponse<SubjectToolUsage>> {
   const id = subject.kind === 'adult_account' ? subject.accountId : subject.profileId
-  return gatewayFetch(`/members/admin/learners/${subject.kind}/${encodeURIComponent(id)}/tool-usage`)
+  return gatewayFetch(
+    `/members/admin/learners/${subject.kind}/${encodeURIComponent(id)}/tool-usage`,
+  )
 }
 
 /**
@@ -220,8 +224,10 @@ export function getMemberCertificates(
   userId: string,
   scope: import('@/lib/admin-learning-history').AdminHistoryScope,
 ): Promise<GatewayResponse<{ certificates: MemberCertificateView[] }>> {
-  const {subjectKind,...query}=scope
-  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/certificates`, { query })
+  const { subjectKind, ...query } = scope
+  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/certificates`, {
+    query,
+  })
 }
 
 /** Classificações dadas pelo aprendiz: `GET /members/admin/members/:userId/ratings`. */
@@ -229,8 +235,10 @@ export function getMemberRatings(
   userId: string,
   scope: import('@/lib/admin-learning-history').AdminHistoryScope,
 ): Promise<GatewayResponse<{ ratings: MemberRatingView[] }>> {
-  const {subjectKind,...query}=scope
-  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/ratings`, { query })
+  const { subjectKind, ...query } = scope
+  return gatewayFetch(`/members/admin/learners/${enc(subjectKind)}/${enc(userId)}/ratings`, {
+    query,
+  })
 }
 
 /** Revoga um certificado emitido: `POST /members/admin/certificates/:id/revoke`. */

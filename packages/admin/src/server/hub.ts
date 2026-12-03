@@ -90,7 +90,7 @@ export function threadAction(
 ): Promise<GatewayResponse<unknown>> {
   return gatewayFetch(`/hub/admin/threads/${enc(id)}/${enc(action)}`, {
     method: 'POST',
-    body:{...(reason?{reason}:{}),...(operationId?{operationId}:{})},
+    body: { ...(reason ? { reason } : {}), ...(operationId ? { operationId } : {}) },
   })
 }
 /** Ação por comentário: approve|reject|hide|delete. */
@@ -102,7 +102,7 @@ export function commentAction(
 ): Promise<GatewayResponse<unknown>> {
   return gatewayFetch(`/hub/admin/comments/${enc(id)}/${enc(action)}`, {
     method: 'POST',
-    body:{...(reason?{reason}:{}),...(operationId?{operationId}:{})},
+    body: { ...(reason ? { reason } : {}), ...(operationId ? { operationId } : {}) },
   })
 }
 export function listReports(p: {

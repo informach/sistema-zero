@@ -25,6 +25,7 @@ import { ArrowLeftRight, CheckCheck, CheckCircle2, Maximize2, Minimize2, Send } 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
+import { useLearningRequestInstance } from '../../lib/learning-request-instance'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import {
@@ -35,7 +36,6 @@ import {
 } from '../../lib/molda-lesson'
 import { measureMoldaLessonGlb } from '../../lib/molda-lesson-glb'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
-import { useLearningRequestInstance } from '../../lib/learning-request-instance'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import type { MoldaBlock, MoldaStateView, MoldaSubmissionResultView } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'

@@ -1,6 +1,7 @@
 'use client'
 
 import { formatWorkloadHours } from '@sistemazero/core/course/certificate'
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -73,7 +74,6 @@ import {
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { STUDENT_RANK_LABELS } from '@/lib/student-rank'
 import { subjectToolUsageCards } from '@/lib/tool-usage'
-import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import type {
   AdminEntitlementView,
   MemberActivityItemView,
@@ -739,10 +739,14 @@ function OverviewTab({
     owned.length > 0 ? `/api/members/${learner.id}/tool-usage?subjectKind=${subjectKind}` : null,
   )
   const returned = usage.data?.subject
-  const learnerUsage = returned?.kind === subjectKind &&
-    (returned.kind === 'adult_account' ? returned.accountId : returned.profileId) === learner.id ? usage.data : null
+  const learnerUsage =
+    returned?.kind === subjectKind &&
+    (returned.kind === 'adult_account' ? returned.accountId : returned.profileId) === learner.id
+      ? usage.data
+      : null
 
-  const profile = learner.kind === 'child' ? detail.profiles?.find((p) => p.id === learner.id) ?? null : null
+  const profile =
+    learner.kind === 'child' ? (detail.profiles?.find((p) => p.id === learner.id) ?? null) : null
   const progress = coursesForLearner(
     learner.id === userId ? detail.progress : (profile?.progress ?? []),
     learner,
@@ -778,7 +782,9 @@ function OverviewTab({
           <h2 className="font-semibold text-muted-foreground text-sm">
             {profile ? `Ferramentas e comunidades de ${who}` : 'Ferramentas e comunidades'}
           </h2>
-          <p className="text-muted-foreground text-xs">O uso registrado não indica acesso atual. Veja as matrículas abaixo.</p>
+          <p className="text-muted-foreground text-xs">
+            O uso registrado não indica acesso atual. Veja as matrículas abaixo.
+          </p>
           {usage.loading || usage.error ? (
             <SectionState loading={usage.loading} error={usage.error} />
           ) : learnerUsage ? (

@@ -1,1 +1,1 @@
-export {creatorStorageNamespace} from '@sistemazero/core/creations/storage-namespace'
+export { creatorStorageNamespace } from '@sistemazero/core/creations/storage-namespace'

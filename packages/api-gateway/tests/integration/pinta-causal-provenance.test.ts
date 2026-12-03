@@ -50,25 +50,61 @@ test('Pinta recovery help forwards the authenticated session; the retired raw-ac
     auth: { required: true, strategies: ['jwt'] },
     rateLimit: { by: 'principal' },
   })
-  expect(config.routes.filter(route => route.pathPattern === '/members/internal/teacher-threads/pinta-recovery-help')).toHaveLength(0)
+  expect(
+    config.routes.filter(
+      (route) => route.pathPattern === '/members/internal/teacher-threads/pinta-recovery-help',
+    ),
+  ).toHaveLength(0)
   let forwarded = 0
   const app = await createApplication(loadEnv({ JWT_HS256_SECRET: jwtSecret }), {
-    rawConfig: { services: { members: { name: 'members', upstreamGroups: { default: [{ url: 'http://members.local' }] } } }, routes },
-    forwarder: fakeForwarder(async () => { forwarded++; return Response.json({ accepted: true }) }),
+    rawConfig: {
+      services: {
+        members: {
+          name: 'members',
+          upstreamGroups: { default: [{ url: 'http://members.local' }] },
+        },
+      },
+      routes,
+    },
+    forwarder: fakeForwarder(async () => {
+      forwarded++
+      return Response.json({ accepted: true })
+    }),
   })
   try {
-    const token = await new SignJWT({ role: 'customer', status: 'active', email: 'qa@example.test',
-      firstName: 'Pessoa', lastName: 'QA', sid: '22222222-2222-4222-8222-222222222222' }).setProtectedHeader({ alg: 'HS256' })
-      .setSubject('11111111-1111-4111-8111-111111111111').setIssuedAt().setExpirationTime('5m')
-      .sign(new TextEncoder().encode(jwtSecret)),
-      send = (path: string, token?: string) => app.handle(new Request(`http://gw.local${path}`, {
-        method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: '{}',
-      }))
+    const token = await new SignJWT({
+        role: 'customer',
+        status: 'active',
+        email: 'qa@example.test',
+        firstName: 'Pessoa',
+        lastName: 'QA',
+        sid: '22222222-2222-4222-8222-222222222222',
+      })
+        .setProtectedHeader({ alg: 'HS256' })
+        .setSubject('11111111-1111-4111-8111-111111111111')
+        .setIssuedAt()
+        .setExpirationTime('5m')
+        .sign(new TextEncoder().encode(jwtSecret)),
+      send = (path: string, token?: string) =>
+        app.handle(
+          new Request(`http://gw.local${path}`, {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+              ...(token ? { authorization: `Bearer ${token}` } : {}),
+            },
+            body: '{}',
+          }),
+        )
     expect((await send('/members/teacher-threads/pinta-recovery-help')).status).toBe(401)
-    expect((await send('/members/internal/teacher-threads/pinta-recovery-help', token)).status).toBe(404)
+    expect(
+      (await send('/members/internal/teacher-threads/pinta-recovery-help', token)).status,
+    ).toBe(404)
     expect((await send('/members/teacher-threads/pinta-recovery-help', token)).status).toBe(200)
     expect(forwarded).toBe(1)
-  } finally { await app.stop() }
+  } finally {
+    await app.stop()
+  }
 })
 
 async function forwardsOnlyMemberShell(routes: typeof config.routes, paths: string[]) {

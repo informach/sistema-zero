@@ -344,7 +344,8 @@ export async function loadPensaContext(
                 ? `/cursos/${encodeURIComponent(hit.courseSlug)}/aulas/${encodeURIComponent(hit.lessonId)}`
                 : null,
           })
-          if (lesson && (!('locked' in lesson) || !lesson.locked)) sources.push({ id: hit.lessonId, text: hit.content })
+          if (lesson && (!('locked' in lesson) || !lesson.locked))
+            sources.push({ id: hit.lessonId, text: hit.content })
         }
       }
     } else console.info('[pensa] conhecimento indisponível', { status: knowledge.status })

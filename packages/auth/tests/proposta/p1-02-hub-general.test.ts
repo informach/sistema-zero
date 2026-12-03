@@ -1,17 +1,21 @@
-import { openProtectedChannelsApp, protectedHubReportRows } from '../../../helpdesk/tests/support/protected-channels-app'
-import { createHubProtectedTargetClient } from '../../../helpdesk/src/infrastructure/gateways/hub-protected-target.client'
-import { canonicalHmacMessage,verifyHmacSignature } from '@sistemazero/core/security'
 /** Auth+Hub completos, HTTP e PostgreSQL reais; headers são apenas transporte da borda já verificada. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  canonicalHmacMessage,
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_HEADER,
   SESSION_EXPIRATION_HEADER,
+  verifyHmacSignature,
 } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
+import { createHubProtectedTargetClient } from '../../../helpdesk/src/infrastructure/gateways/hub-protected-target.client'
+import {
+  openProtectedChannelsApp,
+  protectedHubReportRows,
+} from '../../../helpdesk/tests/support/protected-channels-app'
 import {
   createDbConnection,
   type DbConnection,
@@ -31,8 +35,8 @@ import * as memberSchema from '../../../members/src/infrastructure/persistence/d
 import {
   familyAccounts,
   profileGuardians,
-  refreshTokenFamilies,
   profiles,
+  refreshTokenFamilies,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
@@ -40,28 +44,66 @@ import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-
 const configured = p102DatabaseUrl()
 describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade atual real', () => {
   let stack: P102Stack | undefined, hub: DbConnection | undefined
-  let protectedApp:Awaited<ReturnType<typeof openProtectedChannelsApp>>|undefined
-  const protectedSecret='synthetic-helpdesk-hmac-p114-report'
-  let protectedSourceCalls=0
+  let protectedApp: Awaited<ReturnType<typeof openProtectedChannelsApp>> | undefined
+  const protectedSecret = 'synthetic-helpdesk-hmac-p114-report'
+  let protectedSourceCalls = 0
   beforeAll(async () => {
     if (!configured) throw Error('Banco local ausente')
     stack = await startP102Stack(configured)
     hub = createDbConnection(stack.hub.databaseUrl, { max: 2 })
-    const base = new URL(configured);base.pathname='/helpdesk_test'
-    const sourceUrl=stack.hub.url
-    protectedApp=await openProtectedChannelsApp({databaseUrl:base.toString(),clock:()=>new Date(),protectedHubTargets:clock=>createHubProtectedTargetClient({gatewayUrl:'https://transport.test',secret:protectedSecret,clock,
-      // Só transporte da borda é dublê: HMAC verificado; fonte Hub e Auth fazem autoridade real.
-      fetchImpl:async(input,init)=>{const req=input instanceof Request?new Request(input,init):new Request(String(input),init),body=await req.text(),path=new URL(req.url).pathname
-        const verified=verifyHmacSignature({secret:protectedSecret,body:canonicalHmacMessage({method:req.method,path,body}),signatureHeader:req.headers.get('x-signature')??undefined,nowSeconds:Math.floor(Date.now()/1000),toleranceSeconds:30})
-        if(!verified.valid || req.headers.get('x-consumer-id')!=='helpdesk')return new Response(null,{status:401})
-        protectedSourceCalls++
-        return fetch(new URL(path,sourceUrl),{method:req.method,headers:{'content-type':'application/json','x-consumer-id':'helpdesk','x-internal-token':'p102-hub-internal-token-0123456789abcdef'},body,redirect:'error',signal:init?.signal})
-      }})})
+    const base = new URL(configured)
+    base.pathname = '/helpdesk_test'
+    const sourceUrl = stack.hub.url
+    protectedApp = await openProtectedChannelsApp({
+      databaseUrl: base.toString(),
+      clock: () => new Date(),
+      protectedHubTargets: (clock) =>
+        createHubProtectedTargetClient({
+          gatewayUrl: 'https://transport.test',
+          secret: protectedSecret,
+          clock,
+          // Só transporte da borda é dublê: HMAC verificado; fonte Hub e Auth fazem autoridade real.
+          fetchImpl: async (input, init) => {
+            const req =
+                input instanceof Request
+                  ? new Request(input, init)
+                  : new Request(String(input), init),
+              body = await req.text(),
+              path = new URL(req.url).pathname
+            const verified = verifyHmacSignature({
+              secret: protectedSecret,
+              body: canonicalHmacMessage({ method: req.method, path, body }),
+              signatureHeader: req.headers.get('x-signature') ?? undefined,
+              nowSeconds: Math.floor(Date.now() / 1000),
+              toleranceSeconds: 30,
+            })
+            if (!verified.valid || req.headers.get('x-consumer-id') !== 'helpdesk')
+              return new Response(null, { status: 401 })
+            protectedSourceCalls++
+            return fetch(new URL(path, sourceUrl), {
+              method: req.method,
+              headers: {
+                'content-type': 'application/json',
+                'x-consumer-id': 'helpdesk',
+                'x-internal-token': 'p102-hub-internal-token-0123456789abcdef',
+              },
+              body,
+              redirect: 'error',
+              signal: init?.signal,
+            })
+          },
+        }),
+    })
   }, 240000)
   afterAll(async () => {
-    const errors:unknown[]=[]
-    for(const close of [()=>protectedApp?.close(),()=>hub?.close(),()=>stack?.stop()])try{await close()}catch(error){errors.push(error)}
-    if(errors.length)throw new AggregateError(errors,'Limpeza do probe protegido falhou.')
+    const errors: unknown[] = []
+    for (const close of [() => protectedApp?.close(), () => hub?.close(), () => stack?.stop()])
+      try {
+        await close()
+      } catch (error) {
+        errors.push(error)
+      }
+    if (errors.length) throw new AggregateError(errors, 'Limpeza do probe protegido falhou.')
   }, 60000)
   const context = () => {
     if (!stack || !hub) throw Error('Stack ausente')
@@ -191,20 +233,44 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
       (await call(`/hub/threads/${post.id}/reactions`, childHeaders, { emoji: '👍' })).status,
     ).toBe(200)
     expect((await call(`/hub/channels/${channelId}/seen`, childHeaders, {})).status).toBe(200)
-    if(!protectedApp)throw new Error('Atendimento real ausente')
-    const reportCommand={operationId:randomUUID(),target:{kind:'thread',id:post.id},reason:'RELATO_PROTEGIDO_INTEGRADO_7dc1'}
-    const receipt=await protectedApp.call('POST','/helpdesk/protected-hub-reports',childHeaders,reportCommand)
-    expect(receipt).toEqual({status:201,body:{received:true}})
-    const [protectedRecord]=await protectedHubReportRows(protectedApp,reportCommand.operationId)
-    expect(protectedRecord?.evidence.reporter).toMatchObject({subjectKind:'learner_profile',subjectId:profileId,creatorAccountSnapshotId:home.principalId})
+    if (!protectedApp) throw new Error('Atendimento real ausente')
+    const reportCommand = {
+      operationId: randomUUID(),
+      target: { kind: 'thread', id: post.id },
+      reason: 'RELATO_PROTEGIDO_INTEGRADO_7dc1',
+    }
+    const receipt = await protectedApp.call(
+      'POST',
+      '/helpdesk/protected-hub-reports',
+      childHeaders,
+      reportCommand,
+    )
+    expect(receipt).toEqual({ status: 201, body: { received: true } })
+    const [protectedRecord] = await protectedHubReportRows(protectedApp, reportCommand.operationId)
+    expect(protectedRecord?.evidence.reporter).toMatchObject({
+      subjectKind: 'learner_profile',
+      subjectId: profileId,
+      creatorAccountSnapshotId: home.principalId,
+    })
     expect(protectedRecord?.evidence.evidence.author).toEqual(protectedRecord?.evidence.reporter)
     expect(protectedRecord?.automaticConflicts).toEqual([])
     expect(Number((await store.execute(sql`select count(*) as n from hub.reports`))[0]?.n)).toBe(0)
-    const sourceCalls=protectedSourceCalls
-    expect((await protectedApp.call('POST','/helpdesk/protected-hub-reports',childHeaders,reportCommand)).status).toBe(201)
+    const sourceCalls = protectedSourceCalls
+    expect(
+      (
+        await protectedApp.call(
+          'POST',
+          '/helpdesk/protected-hub-reports',
+          childHeaders,
+          reportCommand,
+        )
+      ).status,
+    ).toBe(201)
     expect(protectedSourceCalls).toBe(sourceCalls)
     // O backend antigo jamais recebe/guarda o relato, mesmo sem o encaminhamento da borda.
-    expect((await call(`/hub/threads/${post.id}/report`,childHeaders,{reason:'Não gravar'})).status).toBe(503)
+    expect(
+      (await call(`/hub/threads/${post.id}/report`, childHeaders, { reason: 'Não gravar' })).status,
+    ).toBe(503)
     expect(
       (
         await call(`/hub/admin/threads/${post.id}/hide`, staffHeaders, {
@@ -379,32 +445,130 @@ describe.skipIf(!configured)('P1-02 Hub geral: fluxo publicado com autoridade at
       .where(eq(familyAccounts.id, home.familyId))
     expect((await current('clube-dos-criadores')).status).toBe(403)
   }, 15000)
-  test('denúncia contra autor adulto real o afasta no primeiro commit; sessão revogada não abre outro caso',async()=>{
-    const {s,store}=context();if(!protectedApp)throw new Error('Atendimento ausente')
-    const author=await s.superadmin('admin'),reporter=await s.superadmin('admin'),spaceId=randomUUID(),channelId=randomUUID(),at=new Date()
-    await store.insert(spaces).values({id:spaceId,slug:spaceId,name:'Alvo adulto factual',audience:'adult',requiresApproval:false,accessConfig:{visibility:'public',courses:[],roles:[]},createdAt:at,updatedAt:at})
-    await store.insert(channels).values({id:channelId,spaceId,slug:channelId,name:'Relato',createdAt:at,updatedAt:at})
-    const authorHeaders={'x-auth-user-id':author.userId,'x-auth-user-role':'admin','x-auth-user-status':'active',[REGULAR_SESSION_HEADER]:author.sessionId,[SESSION_EXPIRATION_HEADER]:new Date(Date.now()+60000).toISOString()}
-    const created=await fetch(`${s.hub.url}/hub/channels/${channelId}/threads`,{method:'POST',headers:{...authorHeaders,'x-internal-token':'p102-hub-internal-token-0123456789abcdef','content-type':'application/json'},body:JSON.stringify({title:'Autoria adulta real',body:'Contexto factual que será preservado'})})
-    expect(created.status).toBe(201);const target=z.object({id:z.uuid()}).parse(await created.json())
-    const reporterHeaders={'x-auth-user-id':reporter.userId,'x-auth-user-role':'admin','x-auth-user-status':'active','x-auth-user-email':'reporter-protected@example.com',[REGULAR_SESSION_HEADER]:reporter.sessionId,[SESSION_EXPIRATION_HEADER]:new Date(Date.now()+60000).toISOString()},command={operationId:randomUUID(),target:{kind:'thread',id:target.id},reason:'Denúncia protegida de autoria adulta'}
-    expect(await protectedApp.call('POST','/helpdesk/protected-hub-reports',reporterHeaders,command)).toEqual({status:201,body:{received:true}})
-    const [record]=await protectedHubReportRows(protectedApp,command.operationId);if(!record)throw new Error('Registro privado ausente')
-    expect(record.evidence.evidence.author).toEqual({subjectKind:'adult_account',subjectId:author.userId,creatorAccountSnapshotId:author.userId,subjectCreatedAt:null})
-    expect(record.automaticConflicts).toEqual([author.userId]);expect(JSON.stringify(record)).not.toContain(reporter.sessionId)
-    expect((await protectedApp.call('GET',`/helpdesk/tickets/${record.ticketId}`,authorHeaders)).status).toBe(404)
-    expect((await protectedApp.call('GET',`/helpdesk/tickets/${record.ticketId}`,reporterHeaders)).status).toBe(200)
-    const commentResponse=await fetch(`${s.hub.url}/hub/threads/${target.id}/comments`,{method:'POST',headers:{...authorHeaders,'x-internal-token':'p102-hub-internal-token-0123456789abcdef','content-type':'application/json'},body:JSON.stringify({body:'Comentário com autoria adulta comprovada'})})
-    expect(commentResponse.status).toBe(201);const comment=z.object({id:z.uuid()}).parse(await commentResponse.json()),commentCommand={operationId:randomUUID(),target:{kind:'comment',id:comment.id},reason:'Relato sobre comentário'}
-    expect((await protectedApp.call('POST','/helpdesk/protected-hub-reports',reporterHeaders,commentCommand)).status).toBe(201)
-    const [commentRecord]=await protectedHubReportRows(protectedApp,commentCommand.operationId)
-    expect(commentRecord?.evidence.evidence).toMatchObject({target:{kind:'comment',id:comment.id},threadId:target.id,author:{subjectKind:'adult_account',subjectId:author.userId}})
+  test('denúncia contra autor adulto real o afasta no primeiro commit; sessão revogada não abre outro caso', async () => {
+    const { s, store } = context()
+    if (!protectedApp) throw new Error('Atendimento ausente')
+    const author = await s.superadmin('admin'),
+      reporter = await s.superadmin('admin'),
+      spaceId = randomUUID(),
+      channelId = randomUUID(),
+      at = new Date()
+    await store.insert(spaces).values({
+      id: spaceId,
+      slug: spaceId,
+      name: 'Alvo adulto factual',
+      audience: 'adult',
+      requiresApproval: false,
+      accessConfig: { visibility: 'public', courses: [], roles: [] },
+      createdAt: at,
+      updatedAt: at,
+    })
+    await store.insert(channels).values({
+      id: channelId,
+      spaceId,
+      slug: channelId,
+      name: 'Relato',
+      createdAt: at,
+      updatedAt: at,
+    })
+    const authorHeaders = {
+      'x-auth-user-id': author.userId,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      [REGULAR_SESSION_HEADER]: author.sessionId,
+      [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60000).toISOString(),
+    }
+    const created = await fetch(`${s.hub.url}/hub/channels/${channelId}/threads`, {
+      method: 'POST',
+      headers: {
+        ...authorHeaders,
+        'x-internal-token': 'p102-hub-internal-token-0123456789abcdef',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        title: 'Autoria adulta real',
+        body: 'Contexto factual que será preservado',
+      }),
+    })
+    expect(created.status).toBe(201)
+    const target = z.object({ id: z.uuid() }).parse(await created.json())
+    const reporterHeaders = {
+        'x-auth-user-id': reporter.userId,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+        'x-auth-user-email': 'reporter-protected@example.com',
+        [REGULAR_SESSION_HEADER]: reporter.sessionId,
+        [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 60000).toISOString(),
+      },
+      command = {
+        operationId: randomUUID(),
+        target: { kind: 'thread', id: target.id },
+        reason: 'Denúncia protegida de autoria adulta',
+      }
+    expect(
+      await protectedApp.call('POST', '/helpdesk/protected-hub-reports', reporterHeaders, command),
+    ).toEqual({ status: 201, body: { received: true } })
+    const [record] = await protectedHubReportRows(protectedApp, command.operationId)
+    if (!record) throw new Error('Registro privado ausente')
+    expect(record.evidence.evidence.author).toEqual({
+      subjectKind: 'adult_account',
+      subjectId: author.userId,
+      creatorAccountSnapshotId: author.userId,
+      subjectCreatedAt: null,
+    })
+    expect(record.automaticConflicts).toEqual([author.userId])
+    expect(JSON.stringify(record)).not.toContain(reporter.sessionId)
+    expect(
+      (await protectedApp.call('GET', `/helpdesk/tickets/${record.ticketId}`, authorHeaders))
+        .status,
+    ).toBe(404)
+    expect(
+      (await protectedApp.call('GET', `/helpdesk/tickets/${record.ticketId}`, reporterHeaders))
+        .status,
+    ).toBe(200)
+    const commentResponse = await fetch(`${s.hub.url}/hub/threads/${target.id}/comments`, {
+      method: 'POST',
+      headers: {
+        ...authorHeaders,
+        'x-internal-token': 'p102-hub-internal-token-0123456789abcdef',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ body: 'Comentário com autoria adulta comprovada' }),
+    })
+    expect(commentResponse.status).toBe(201)
+    const comment = z.object({ id: z.uuid() }).parse(await commentResponse.json()),
+      commentCommand = {
+        operationId: randomUUID(),
+        target: { kind: 'comment', id: comment.id },
+        reason: 'Relato sobre comentário',
+      }
+    expect(
+      (
+        await protectedApp.call(
+          'POST',
+          '/helpdesk/protected-hub-reports',
+          reporterHeaders,
+          commentCommand,
+        )
+      ).status,
+    ).toBe(201)
+    const [commentRecord] = await protectedHubReportRows(protectedApp, commentCommand.operationId)
+    expect(commentRecord?.evidence.evidence).toMatchObject({
+      target: { kind: 'comment', id: comment.id },
+      threadId: target.id,
+      author: { subjectKind: 'adult_account', subjectId: author.userId },
+    })
     expect(commentRecord?.automaticConflicts).toEqual([author.userId])
-    await s.db.update(refreshTokenFamilies).set({revokedAt:new Date()}).where(eq(refreshTokenFamilies.id,reporter.sessionId))
-    const refused={...command,operationId:randomUUID()}
-    expect((await protectedApp.call('POST','/helpdesk/protected-hub-reports',reporterHeaders,refused)).status).toBe(503)
-    expect(await protectedHubReportRows(protectedApp,refused.operationId)).toHaveLength(0)
+    await s.db
+      .update(refreshTokenFamilies)
+      .set({ revokedAt: new Date() })
+      .where(eq(refreshTokenFamilies.id, reporter.sessionId))
+    const refused = { ...command, operationId: randomUUID() }
+    expect(
+      (await protectedApp.call('POST', '/helpdesk/protected-hub-reports', reporterHeaders, refused))
+        .status,
+    ).toBe(503)
+    expect(await protectedHubReportRows(protectedApp, refused.operationId)).toHaveLength(0)
     expect(Number((await store.execute(sql`select count(*) as n from hub.reports`))[0]?.n)).toBe(0)
   })
-
 })

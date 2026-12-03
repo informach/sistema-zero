@@ -48,10 +48,17 @@ type AuthorizedReview =
   | { ok: false; status: number; body: unknown }
 
 /** Janela privada original, reutilizada também ao assinar as partes de uma galeria da conversa. */
-export function capturePrivateReviewReadWindow(input: unknown, started: number, clock: () => number = Date.now) {
-  const parsed = z.strictObject({ checkedAt: InstantSchema, validUntil: InstantSchema }).safeParse(input)
+export function capturePrivateReviewReadWindow(
+  input: unknown,
+  started: number,
+  clock: () => number = Date.now,
+) {
+  const parsed = z
+    .strictObject({ checkedAt: InstantSchema, validUntil: InstantSchema })
+    .safeParse(input)
   if (!parsed.success) throw Error('Janela da fonte privada ausente ou inválida.')
-  const checked = Date.parse(parsed.data.checkedAt), until = Date.parse(parsed.data.validUntil),
+  const checked = Date.parse(parsed.data.checkedAt),
+    until = Date.parse(parsed.data.validUntil),
     deadline = Math.min(started + 2000, until)
   if (!Number.isFinite(started) || until <= checked || until > checked + 2000)
     throw Error('Janela da fonte privada inválida.')

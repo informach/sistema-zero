@@ -62,7 +62,10 @@ function setup(
   let failCopy = false,
     invalidFile = false
   const route = createGalleryDeliveryRoutes(
-    { getSession: async () => current, verifyAccessToken: async () => ({ ok: false, expired: true }) },
+    {
+      getSession: async () => current,
+      verifyAccessToken: async () => ({ ok: false, expired: true }),
+    },
     {
       gatewayFetch: async (path, opts) => {
         calls.push({ path, opts })
@@ -158,11 +161,14 @@ test.each([
     let committed: CallOpts | undefined
     const signed: string[] = []
     const route = createGalleryDeliveryRoutes(
-      { getSession: async () => user, verifyAccessToken: async () => ({ ok: false, expired: true }) },
+      {
+        getSession: async () => user,
+        verifyAccessToken: async () => ({ ok: false, expired: true }),
+      },
       {
         gatewayFetch: async () => ({ status: 200, body: plan }),
         refreshSession: async () => ({ state: 'invalid' }),
-      gatewayFetchHmac: async (_path, opts) => {
+        gatewayFetchHmac: async (_path, opts) => {
           committed = opts
           return { status: 200, body: { submittedAt: 'now' } }
         },
@@ -364,14 +370,17 @@ describe('galeria × Pinta causal (23/11/2026)', () => {
       copies: [{ source: 'units/selo/1.sealed.gz', destination: 'snapshot' }],
     }
     const route = createGalleryDeliveryRoutes(
-      { getSession: async () => user, verifyAccessToken: async () => ({ ok: false, expired: true }) },
+      {
+        getSession: async () => user,
+        verifyAccessToken: async () => ({ ok: false, expired: true }),
+      },
       {
         gatewayFetch: async (path, opts) => {
           calls.push({ path, opts })
           return { status: 200, body: plan }
         },
         refreshSession: async () => ({ state: 'invalid' }),
-      gatewayFetchHmac: async (path, opts) => {
+        gatewayFetchHmac: async (path, opts) => {
           calls.push({ path, opts })
           return { status: 200, body: { submittedAt: 'now' } }
         },

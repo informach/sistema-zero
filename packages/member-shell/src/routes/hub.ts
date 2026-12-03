@@ -1,7 +1,7 @@
 import 'server-only'
-import { ProtectedHubReportBodySchema } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { randomUUID } from 'node:crypto'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
+import { ProtectedHubReportBodySchema } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -29,9 +29,9 @@ import type { HubClient, MembersAudience, MembersClient } from '../server/client
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage, optimizeUgcImage, UnsupportedImageError } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
+import { capturePrivateReviewReadWindow } from '../server/pinta-lesson-read-view'
 import { r2PresignGetUgc, r2PresignPutUgc, r2PutObject, r2PutObjectUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
-import {capturePrivateReviewReadWindow} from '../server/pinta-lesson-read-view'
 
 export type HubRoutes = ReturnType<typeof createHubRoutes>
 
@@ -132,19 +132,39 @@ export function createHubRoutes(deps: {
     r: GatewayResponse,
     vid: string | null,
   ): Promise<NextResponse> => {
-    const adultIds=[...collectAuthorIds(r.body,new Set(),'adult_account')],identities=new Map<string,AdultPublicIdentity>()
-    try{
-      for(let offset=0;offset<adultIds.length;offset+=100){
-        const batch=adultIds.slice(offset,offset+100),response=await members.getAdultPublicIdentities(batch)
-        if(response.status===200)for(const {userId,...identity} of response.body?.identities??[])if(batch.includes(userId))identities.set(userId,identity)
+    const adultIds = [...collectAuthorIds(r.body, new Set(), 'adult_account')],
+      identities = new Map<string, AdultPublicIdentity>()
+    try {
+      for (let offset = 0; offset < adultIds.length; offset += 100) {
+        const batch = adultIds.slice(offset, offset + 100),
+          response = await members.getAdultPublicIdentities(batch)
+        if (response.status === 200)
+          for (const { userId, ...identity } of response.body?.identities ?? [])
+            if (batch.includes(userId)) identities.set(userId, identity)
       }
-    }catch{/* Opt-in adulto indisponível: a projeção remove nome/foto/etapa anteriores. */}
-    let projected=attachAdultPublicIdentities(r.body,identities)
-    const profileIds=[...collectAuthorIds(r.body,new Set(),'learner_profile')]
-    if(revealAuthors&&profileIds.length){
-      try{const response=await members.listAvatarsByProfileIds(profileIds);if(response.status===200&&response.body?.avatars)projected=attachAuthorAvatars(projected,response.body.avatars)}catch{/* Avatar público auxiliar indisponível. */}
+    } catch {
+      /* Opt-in adulto indisponível: a projeção remove nome/foto/etapa anteriores. */
     }
-    return NextResponse.json(redactAuthors(projected,vid,revealAuthors,revealAuthors?'learner_profile':'adult_account'),{status:r.status})
+    let projected = attachAdultPublicIdentities(r.body, identities)
+    const profileIds = [...collectAuthorIds(r.body, new Set(), 'learner_profile')]
+    if (revealAuthors && profileIds.length) {
+      try {
+        const response = await members.listAvatarsByProfileIds(profileIds)
+        if (response.status === 200 && response.body?.avatars)
+          projected = attachAuthorAvatars(projected, response.body.avatars)
+      } catch {
+        /* Avatar público auxiliar indisponível. */
+      }
+    }
+    return NextResponse.json(
+      redactAuthors(
+        projected,
+        vid,
+        revealAuthors,
+        revealAuthors ? 'learner_profile' : 'adult_account',
+      ),
+      { status: r.status },
+    )
   }
 
   const impersonationReadonly = () =>
@@ -601,7 +621,7 @@ export function createHubRoutes(deps: {
       if (user instanceof NextResponse) return user
 
       const { id } = await ctx.params
-      const started=Date.now()
+      const started = Date.now()
       const resolved = await hub.resolveAttachment(id)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -618,12 +638,35 @@ export function createHubRoutes(deps: {
         )
       }
 
-      const unavailable=()=>NextResponse.json({error:{code:'ACCESS_UNAVAILABLE',message:'Não foi possível conferir o acesso ao anexo.'}},{status:503,headers:{'Cache-Control':'private, no-store'}})
-      let window:ReturnType<typeof capturePrivateReviewReadWindow>
-      try{window=capturePrivateReviewReadWindow({checkedAt:resolved.body.checkedAt,validUntil:resolved.body.validUntil},started)}catch{return unavailable()}
-      const current=()=>{try{window.assertCurrent();return true}catch{return false}}
+      const unavailable = () =>
+        NextResponse.json(
+          {
+            error: {
+              code: 'ACCESS_UNAVAILABLE',
+              message: 'Não foi possível conferir o acesso ao anexo.',
+            },
+          },
+          { status: 503, headers: { 'Cache-Control': 'private, no-store' } },
+        )
+      let window: ReturnType<typeof capturePrivateReviewReadWindow>
       try {
-        if(!current())return unavailable()
+        window = capturePrivateReviewReadWindow(
+          { checkedAt: resolved.body.checkedAt, validUntil: resolved.body.validUntil },
+          started,
+        )
+      } catch {
+        return unavailable()
+      }
+      const current = () => {
+        try {
+          window.assertCurrent()
+          return true
+        } catch {
+          return false
+        }
+      }
+      try {
+        if (!current()) return unavailable()
         const key = storageRef.slice(R2_UGC_PREFIX.length)
         const safeKind = isHubAttachmentKind(kind) ? kind : 'document'
         const base = sanitizeFilename(originalName)
@@ -636,8 +679,11 @@ export function createHubRoutes(deps: {
           responseContentDisposition: disposition,
           responseContentType: mime,
         })
-        if(!current())return unavailable()
-        return NextResponse.redirect(url, {status:302,headers:{'Cache-Control':'private, no-store'}})
+        if (!current()) return unavailable()
+        return NextResponse.redirect(url, {
+          status: 302,
+          headers: { 'Cache-Control': 'private, no-store' },
+        })
       } catch (error) {
         return mediaErrorResponse(error)
       }

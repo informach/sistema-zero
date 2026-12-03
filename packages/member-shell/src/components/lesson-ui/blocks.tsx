@@ -149,7 +149,12 @@ function BlockRenderer({
       return (
         <div className="kids-unit-lime flex flex-col gap-3">
           <BlockChip icon={ListChecks} label="Responda" themeClass="kids-unit-lime" />
-          <LessonQuiz blockId={block.id} blockRevision={block.blockRevision} content={content} quizState={block.quizState ?? null} />
+          <LessonQuiz
+            blockId={block.id}
+            blockRevision={block.blockRevision}
+            content={content}
+            quizState={block.quizState ?? null}
+          />
         </div>
       )
     case 'embed':

@@ -1,7 +1,7 @@
-import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import { createHash } from 'node:crypto'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
 import type { LearningCourseDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
@@ -31,18 +31,15 @@ import type {
   AvatarStateView,
   AvatarsBatchView,
   CatalogCourseView,
-  CertificateIssueView,
   CertificateExportView,
-  OwnCertificateListView,
+  CertificateIssueView,
   CertificateStateView,
   CertificateValidationView,
   ChallengeMeView,
   ChildStatsView,
-  NativeCourseCollectionView,
-  NativeCourseDetailView,
-  CourseRatingStateView,
-  CourseProgressView,
   CourseFeedbackAnswers,
+  CourseProgressView,
+  CourseRatingStateView,
   CourseRatingView,
   CreationCommitResultView,
   CreationDeleteResultView,
@@ -73,6 +70,9 @@ import type {
   MissionsMeView,
   MoldaSubmissionResultView,
   MySubscriptionView,
+  NativeCourseCollectionView,
+  NativeCourseDetailView,
+  OwnCertificateListView,
   OwnMoldaSubmissionView,
   OwnPintaSubmissionView,
   Paginated,
@@ -726,7 +726,13 @@ export function createMembersClient(
     }): Promise<GatewayResponse<{ required: boolean }>> {
       return gw.gatewayFetchHmac('/members/internal/material-downloads', {
         method: 'POST',
-        body: { ...input, requesterAccountId: input.actor.kind === 'learner_profile' ? input.actor.actor.userId : input.actor.accountId },
+        body: {
+          ...input,
+          requesterAccountId:
+            input.actor.kind === 'learner_profile'
+              ? input.actor.actor.userId
+              : input.actor.accountId,
+        },
       })
     },
 
@@ -1412,7 +1418,10 @@ export function createMembersClient(
     ): Promise<GatewayResponse<QuizAttemptResultView>> {
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/quiz-attempts`,
-        { method: 'POST', body: { operationId, revision, answers, ...(questionId ? { questionId } : {}) } },
+        {
+          method: 'POST',
+          body: { operationId, revision, answers, ...(questionId ? { questionId } : {}) },
+        },
       )
     },
 
@@ -1848,8 +1857,13 @@ export function createMembersClient(
     },
 
     // ── Certificado de conclusão ─────────────────────────────────────────────
-    listOwnCertificates(after?: { issuedAt: string; id: string }): Promise<GatewayResponse<OwnCertificateListView>> {
-      return gw.gatewayFetch('/members/certificates', { query: after ? { afterIssuedAt: after.issuedAt, afterId: after.id } : undefined })
+    listOwnCertificates(after?: {
+      issuedAt: string
+      id: string
+    }): Promise<GatewayResponse<OwnCertificateListView>> {
+      return gw.gatewayFetch('/members/certificates', {
+        query: after ? { afterIssuedAt: after.issuedAt, afterId: after.id } : undefined,
+      })
     },
     exportOwnCertificate(id: string): Promise<GatewayResponse<CertificateExportView>> {
       return gw.gatewayFetch(`/members/certificates/${enc(id)}/export`)
@@ -2260,13 +2274,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       reason: string,
       operationId: string,
     ): Promise<GatewayResponse<{ received: true }>> {
-      return gw.gatewayFetch(
-        '/helpdesk/protected-hub-reports',
-        {
-          method: 'POST',
-          body: { operationId, target: { kind: target, id }, reason },
-        },
-      )
+      return gw.gatewayFetch('/helpdesk/protected-hub-reports', {
+        method: 'POST',
+        body: { operationId, target: { kind: target, id }, reason },
+      })
     },
   }
 }

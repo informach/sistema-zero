@@ -505,7 +505,7 @@ function StudioSubmissionContent({
             />
           ) : legacyPinta ? (
             <PintaEmbed
-              key={`${userId}:${blockId}:${detail.revision??detail.submittedAt}`}
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
               initialAsset={legacyPinta}
               handleRef={pintaViewerRef}
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
@@ -516,12 +516,12 @@ function StudioSubmissionContent({
             </p>
           ) : isMoldaSceneLike(detail.project) ? (
             <MoldaSubmissionCard
-              key={`${userId}:${blockId}:${detail.revision??detail.submittedAt}`}
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
               project={detail.project}
             />
           ) : studioProject ? (
             <StudioEmbed
-              key={`${userId}:${blockId}:${detail.revision??detail.submittedAt}`}
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
               initialProject={studioProject}
               handleRef={viewerRef}
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
