@@ -23,12 +23,14 @@ export async function profileDelegationScope(
     hasGuardianHistory: boolean
   },
   now: Date,
+  beforeRead?: (validUntil?: Date) => Promise<void>,
 ): Promise<{ validUntil: Date | null; authorizationVersion: number } | null> {
   if (profile.custodyKind === null)
     return !profile.hasGuardianHistory && profile.accountUserId === accountUserId
       ? { validUntil: null, authorizationVersion: 1 }
       : null
   if (profile.custodyKind !== 'family_account') return null
+  await beforeRead?.()
   const authority = await readGuardianAuthority(
     db,
     accountUserId,

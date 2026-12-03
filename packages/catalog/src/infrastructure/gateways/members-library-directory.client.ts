@@ -77,7 +77,13 @@ export class MembersLibraryDirectoryHttpClient implements FamilyLibraryDirectory
         throw new FamilyLibrarySourceUnavailableError()
       deadline = Math.min(deadline, Date.parse(answer.validUntil))
       assertCurrent()
-      return { answer, assertCurrent }
+      return {
+        answer,
+        get deadline() {
+          return deadline
+        },
+        assertCurrent,
+      }
     } catch {
       closed = true
       throw new FamilyLibrarySourceUnavailableError()

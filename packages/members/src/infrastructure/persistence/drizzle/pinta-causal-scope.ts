@@ -3,8 +3,14 @@ import type { CourseAudience } from '../../../domain/course/course'
 import type { CreationTool } from '../../../domain/creations/creation'
 import { PALETTE_LIBRARY_ITEM_ID } from '../../../domain/creations/palette-library'
 import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
+import {
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  floorConflict,
+  insertCreationFloor,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
-import { creationInventoryFloors as floors } from './schema'
 
 export interface PintaCausalActor {
   userId: string
@@ -20,11 +26,20 @@ export async function pintaScope(
   db: Pick<Database, 'select'>,
   userId: string,
   audience: CourseAudience,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const floors = selection.tables.floors
   const [state] = await db
     .select()
     .from(floors)
-    .where(and(eq(floors.userId, userId), eq(floors.audience, audience), eq(floors.tool, 'pinta')))
+    .where(
+      and(
+        creationStoreSubject(selection, 'floors'),
+        eq(floors.userId, userId),
+        eq(floors.audience, audience),
+        eq(floors.tool, 'pinta'),
+      ),
+    )
   return {
     accountId: state?.accountId,
     epoch: state?.graphEpoch ?? 0n,
@@ -39,8 +54,9 @@ export async function assertIndividualPinta(
   audience: CourseAudience,
   tool: CreationTool,
   itemId?: string,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  if (personalPinta(tool, itemId) && (await pintaScope(db, userId, audience)).protected)
+  if (personalPinta(tool, itemId) && (await pintaScope(db, userId, audience, selection)).protected)
     throw new PintaCausalError('protocol-required')
 }
 
@@ -49,18 +65,18 @@ export async function bumpPintaEpoch(
   actor: PintaCausalActor,
   protect = false,
   floor = 1,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  const [row] = await db
-    .insert(floors)
-    .values({
-      ...actor,
-      tool: 'pinta',
-      graphEpoch: 1n,
-      requiredVersion: floor,
-      requiresCausalRead: protect,
-    })
+  const floors = selection.tables.floors
+  const [row] = await insertCreationFloor(db, selection, {
+    ...actor,
+    tool: 'pinta',
+    graphEpoch: 1n,
+    requiredVersion: floor,
+    requiresCausalRead: protect,
+  })
     .onConflictDoUpdate({
-      target: [floors.userId, floors.audience, floors.tool],
+      target: floorConflict(selection),
       set: {
         graphEpoch: sql`${floors.graphEpoch} + 1`,
         requiredVersion: sql`greatest(${floors.requiredVersion},${floor})`,

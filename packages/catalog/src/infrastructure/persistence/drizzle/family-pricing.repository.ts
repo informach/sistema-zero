@@ -1,4 +1,8 @@
 import {
+  ActivityLibraryCommercialIdentitySchema,
+  activityLibraryCommercialIdentityText,
+} from '@sistemazero/core/activity-library'
+import {
   type FamilyPriceApproval,
   FamilyPriceApprovalSchema,
   FamilyPricingQuoteSchema,
@@ -12,7 +16,11 @@ import {
 } from '@sistemazero/core/family-commerce'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { FamilyLibraryDirectory } from '../../../domain/ports/family-library-directory.port'
 import type { FamilyPricingRepository } from '../../../domain/ports/family-pricing-repository.port'
+import { familyCatalogSourceView } from '../../../domain/pricing/family-catalog'
+import { selectedFamilyLibrary } from '../../../domain/pricing/family-library-selection'
+import { FamilyLibrarySourceUnavailableError } from '../../../domain/pricing/family-library-source.errors'
 import {
   approvalRefusal,
   type RegisterFamilyPriceApproval,
@@ -37,9 +45,15 @@ import {
   WithdrawFamilyPriceSchema,
 } from '../../../domain/pricing/family-price-revision'
 import { familyQuoteIneligibility } from '../../../domain/pricing/family-quote-eligibility'
-import { buildFamilyPriceDrafts, familyPricingSource } from '../../../domain/pricing/pricing-table'
+import {
+  buildFamilyLibraryPriceDrafts,
+  buildFamilyPriceDrafts,
+  FamilyDraftOfferSchema,
+  familyPricingSource,
+} from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
+import { configureFamilyLibraryWindow, familyLibrarySqlTimeout } from './family-library-window'
 import {
   familyPriceApprovals,
   familyPriceHeads,
@@ -108,6 +122,35 @@ function headView(row: typeof familyPriceRevisions.$inferSelect) {
 function validClock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio comercial inválido.')
 }
+
+/** Somente metadata qualificada ou slug de revisão histórica provam a biblioteca deste produto. */
+function libraryReference(
+  product: { metadata: Record<string, unknown> | null },
+  previous?: FamilyPriceRevision | null,
+) {
+  const saved = product.metadata?.familyLibrary
+  if (saved !== undefined) {
+    const parsed = ActivityLibraryCommercialIdentitySchema.safeParse(saved)
+    if (
+      !parsed.success ||
+      parsed.data.fingerprint !== sha256Hex(activityLibraryCommercialIdentityText(parsed.data))
+    )
+      conflict(
+        'Vínculo comercial da biblioteca exige qualificação; não será inferido pelo cadastro.',
+      )
+    if (previous?.draft.benefits.library && previous.draft.benefits.library !== parsed.data.slug)
+      conflict('O produto não pode trocar a biblioteca congelada em sua revisão anterior.')
+    if (previous?.draft.library && previous.draft.library.libraryId !== parsed.data.libraryId)
+      conflict('A identidade da biblioteca diverge da revisão anterior.')
+    return { by: 'id' as const, values: [parsed.data.libraryId], slug: parsed.data.slug }
+  }
+  if (previous?.draft.library) {
+    const prior = previous.draft.library
+    return { by: 'id' as const, values: [prior.libraryId], slug: prior.slug }
+  }
+  const slug = previous?.draft.benefits.library
+  return slug ? { by: 'slug' as const, values: [slug], slug } : null
+}
 function offerPricing(revision: FamilyPriceRevision) {
   const price = revision.draft.schedule.bands[0]?.unitPriceCents
   if (price === undefined || price <= 0 || price > 2_147_483_647)
@@ -167,193 +210,338 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       newId: () => string
       quoteTtlSeconds: number
       checkoutTermsVersion: string | null
+      libraryDirectory: FamilyLibraryDirectory
     },
   ) {}
 
   prepareCatalog(command: PrepareFamilyCatalogCommand, now: Date) {
-    return prepareFamilyCatalog(this.db, this.options.newId, command, now)
+    return prepareFamilyCatalog(
+      this.db,
+      this.options.newId,
+      command,
+      now,
+      this.options.libraryDirectory,
+    )
+  }
+  async librarySource(libraryId: string, now: Date) {
+    const proof = await this.options.libraryDirectory.read({ by: 'id', values: [libraryId] })
+    const library = selectedFamilyLibrary(proof, { libraryId }),
+      source = familyCatalogSourceView(this.options.newId, now, library)
+    proof.assertCurrent()
+    return source
   }
 
   async createDraft(input: FamilyPriceDraftCommand, now: Date) {
     const command = FamilyPriceDraftCommandSchema.parse(input)
     validClock(now)
     const requestHash = sha256Hex(JSON.stringify(command))
-    return this.db.transaction(async (tx) => {
-      await lock(tx, `family-price-draft:${command.revisionId}`)
-      await lock(tx, `family-price-offer:${command.offerId}`)
-      const [previous] = await tx
-        .select()
-        .from(familyPriceRevisions)
-        .where(eq(familyPriceRevisions.id, command.revisionId))
-      if (previous) {
-        if (previous.requestHash !== requestHash)
-          conflict('Identidade de revisão já usada com outros parâmetros.')
-        return FamilyPriceRevisionSchema.parse(previous.document)
-      }
-      const [offer] = await tx
-        .select()
-        .from(offers)
-        .where(eq(offers.id, command.offerId))
-        .for('update')
-      if (
-        offer?.content?.commerceModel !== 'family_v2' ||
-        offer.code !== command.sourceCode ||
-        offer.status === 'archived'
-      )
-        unavailable('Use uma oferta familiar própria com o código da fonte comercial.')
-      const [product] = await tx.select().from(products).where(eq(products.id, offer.productId))
-      if (product?.audience !== 'kids' || product.status === 'archived')
-        unavailable('Produto familiar indisponível.')
-      const [latest] = await tx
-        .select({ revision: familyPriceRevisions.revision })
-        .from(familyPriceRevisions)
-        .where(eq(familyPriceRevisions.offerId, offer.id))
-        .orderBy(desc(familyPriceRevisions.revision))
-        .limit(1)
-      if ((latest?.revision ?? 0) !== command.expectedPreviousRevision)
-        conflict('Existe outra revisão; atualize antes de criar o rascunho.')
-      const revision = command.expectedPreviousRevision + 1
-      const draft = buildFamilyPriceDrafts({
-        version: revision,
-        validFrom: now.toISOString(),
-        scheduleIdForCode: () => this.options.newId(),
-      }).find((item) => item.code === command.sourceCode)
-      if (!draft) unavailable('Código não existe na fonte familiar empacotada.')
-      const document = FamilyPriceRevisionSchema.parse({
-        id: command.revisionId,
-        offerId: offer.id,
-        productId: offer.productId,
-        description: offer.name,
-        revision,
-        draft,
-        terms: command.terms,
-        guaranteeDays: command.guaranteeDays,
-        createdAt: now.toISOString(),
-        createdBy: command.actorUserId,
+    const [replayed] = await this.db
+      .select()
+      .from(familyPriceRevisions)
+      .where(eq(familyPriceRevisions.id, command.revisionId))
+      .limit(1)
+    if (replayed) {
+      if (replayed.requestHash !== requestHash)
+        conflict('Identidade de revisão já usada com outros parâmetros.')
+      return FamilyPriceRevisionSchema.parse(replayed.document)
+    }
+    const [beforeProduct] = await this.db
+      .select({ metadata: products.metadata })
+      .from(offers)
+      .innerJoin(products, eq(products.id, offers.productId))
+      .where(eq(offers.id, command.offerId))
+      .limit(1)
+    const [beforeLatest] = await this.db
+      .select({ document: familyPriceRevisions.document })
+      .from(familyPriceRevisions)
+      .where(eq(familyPriceRevisions.offerId, command.offerId))
+      .orderBy(desc(familyPriceRevisions.revision))
+      .limit(1)
+    const reference = beforeProduct
+      ? libraryReference(
+          beforeProduct,
+          beforeLatest ? FamilyPriceRevisionSchema.parse(beforeLatest.document) : null,
+        )
+      : null
+    const proof = reference
+      ? await this.options.libraryDirectory.read({ by: reference.by, values: reference.values })
+      : null
+    if (reference && proof)
+      selectedFamilyLibrary(proof, {
+        slug: reference.slug,
+        ...(reference.by === 'id' ? { libraryId: reference.values[0] } : {}),
       })
-      await tx.insert(familyPriceRevisions).values({
-        id: document.id,
-        offerId: document.offerId,
-        productId: document.productId,
-        revision,
-        requestHash,
-        document,
-        state: 'draft',
-        createdAt: now,
+    try {
+      return await this.db.transaction(async (tx) => {
+        if (proof) await configureFamilyLibraryWindow(tx, proof)
+        await lock(tx, `family-price-draft:${command.revisionId}`)
+        await lock(tx, `family-price-offer:${command.offerId}`)
+        const [previous] = await tx
+          .select()
+          .from(familyPriceRevisions)
+          .where(eq(familyPriceRevisions.id, command.revisionId))
+        if (previous) {
+          if (previous.requestHash !== requestHash)
+            conflict('Identidade de revisão já usada com outros parâmetros.')
+          return FamilyPriceRevisionSchema.parse(previous.document)
+        }
+        const [offer] = await tx
+          .select()
+          .from(offers)
+          .where(eq(offers.id, command.offerId))
+          .for('update')
+        if (
+          offer?.content?.commerceModel !== 'family_v2' ||
+          offer.code !== command.sourceCode ||
+          offer.status === 'archived'
+        )
+          unavailable('Use uma oferta familiar própria com o código da fonte comercial.')
+        const [product] = await tx.select().from(products).where(eq(products.id, offer.productId))
+        if (product?.audience !== 'kids' || product.status === 'archived')
+          unavailable('Produto familiar indisponível.')
+        const [latest] = await tx
+          .select({
+            revision: familyPriceRevisions.revision,
+            document: familyPriceRevisions.document,
+          })
+          .from(familyPriceRevisions)
+          .where(eq(familyPriceRevisions.offerId, offer.id))
+          .orderBy(desc(familyPriceRevisions.revision))
+          .limit(1)
+        if ((latest?.revision ?? 0) !== command.expectedPreviousRevision)
+          conflict('Existe outra revisão; atualize antes de criar o rascunho.')
+        const revision = command.expectedPreviousRevision + 1
+        const previousDocument = latest ? FamilyPriceRevisionSchema.parse(latest.document) : null,
+          currentReference = libraryReference(product, previousDocument)
+        if ((currentReference !== null) !== (proof !== null))
+          conflict('O vínculo comercial mudou; recarregue a revisão.')
+        const library =
+          currentReference && proof
+            ? selectedFamilyLibrary(proof, {
+                slug: currentReference.slug,
+                ...(currentReference.by === 'id' ? { libraryId: currentReference.values[0] } : {}),
+              })
+            : undefined
+        const at = proof ? new Date(proof.assertCurrent()) : now
+        const options = {
+          version: revision,
+          validFrom: at.toISOString(),
+          scheduleIdForCode: () => this.options.newId(),
+        }
+        const drafts = library
+          ? buildFamilyLibraryPriceDrafts(library, options)
+          : buildFamilyPriceDrafts(options)
+        let draft = drafts.find((item) => item.code === command.sourceCode)
+        // Uma revisão histórica já congela o slug e a condição; seu código permanece, sem parse de nome/SKU.
+        if (
+          !draft &&
+          library &&
+          previousDocument?.draft.benefits.library === library.slug &&
+          previousDocument.draft.code === offer.code &&
+          previousDocument.draft.schedule.unit === 'library_family_license'
+        ) {
+          const compatible = drafts.find(
+            (item) =>
+              item.pricingMode === previousDocument.draft.pricingMode &&
+              JSON.stringify(item.accessPolicy) ===
+                JSON.stringify(previousDocument.draft.accessPolicy),
+          )
+          if (compatible) draft = FamilyDraftOfferSchema.parse({ ...compatible, code: offer.code })
+        }
+        if (!draft) unavailable('Código não existe na fonte familiar empacotada.')
+        const document = FamilyPriceRevisionSchema.parse({
+          id: command.revisionId,
+          offerId: offer.id,
+          productId: offer.productId,
+          description: library
+            ? `${library.title} — ${draft.pricingMode === 'subscription' ? 'mensal' : '12 meses'}`
+            : offer.name,
+          revision,
+          draft,
+          terms: command.terms,
+          guaranteeDays: command.guaranteeDays,
+          createdAt: at.toISOString(),
+          createdBy: command.actorUserId,
+        })
+        await tx.insert(familyPriceRevisions).values({
+          id: document.id,
+          offerId: document.offerId,
+          productId: document.productId,
+          revision,
+          requestHash,
+          document,
+          state: 'draft',
+          createdAt: at,
+        })
+        proof?.assertCurrent()
+        return document
       })
-      return document
-    })
+    } catch (error) {
+      if (proof && familyLibrarySqlTimeout(error)) throw new FamilyLibrarySourceUnavailableError()
+      throw error
+    }
   }
 
   async publish(input: PublishFamilyPrice, now: Date) {
     const command = PublishFamilyPriceSchema.parse(input)
     validClock(now)
     const requestHash = sha256Hex(JSON.stringify({ kind: 'publish', command }))
-    return this.db.transaction(async (tx) => {
-      await lock(tx, `family-price-publication:${command.operationId}`)
-      const [old] = await tx
-        .select()
-        .from(familyPricePublications)
-        .where(eq(familyPricePublications.operationId, command.operationId))
-      if (old && old.requestHash !== requestHash)
-        conflict('Operação de publicação já usada com outro comando.')
-      const [found] = await tx
-        .select()
-        .from(familyPriceRevisions)
-        .where(eq(familyPriceRevisions.id, command.revisionId))
-      if (!found) unavailable('Revisão não encontrada.')
-      if (old) return FamilyPriceRevisionSchema.parse(found.document)
-      await lock(tx, `family-price-offer:${found.offerId}`)
-      const [offer] = await tx
-        .select()
-        .from(offers)
-        .where(eq(offers.id, found.offerId))
-        .for('update')
-      const [row] = await tx
-        .select()
-        .from(familyPriceRevisions)
-        .where(eq(familyPriceRevisions.id, found.id))
-        .for('update')
-      if (
-        row?.state !== 'draft' ||
-        offer?.content?.commerceModel !== 'family_v2' ||
-        offer.status === 'archived'
-      )
-        unavailable('Revisão não está pronta para publicação.')
-      const [head] = await tx
-        .select()
-        .from(familyPriceHeads)
-        .where(eq(familyPriceHeads.offerId, offer.id))
-      if ((head?.revisionId ?? null) !== command.expectedHeadId)
-        conflict('A revisão publicada mudou; confira a nova versão.')
-      if (head) {
-        const [current] = await tx
-          .select({ revision: familyPriceRevisions.revision })
-          .from(familyPriceRevisions)
-          .where(eq(familyPriceRevisions.id, head.revisionId))
-        if (!current || row.revision <= current.revision)
-          conflict('Publicação não retrocede para revisão anterior.')
-      }
-      const document = FamilyPriceRevisionSchema.parse(row.document)
-      if (command.pricingApprovalRecordRef === command.deliveryQualificationRecordRef)
-        approvalInvalid('Preço e entrega exigem aceites distintos.')
-      // Trava os aceites: revogação concorrente espera esta publicação terminar.
-      const approvals = new Map(
-        (
-          await tx
-            .select()
-            .from(familyPriceApprovals)
-            .where(
-              inArray(familyPriceApprovals.id, [
-                command.pricingApprovalRecordRef,
-                command.deliveryQualificationRecordRef,
-              ]),
-            )
-            .orderBy(asc(familyPriceApprovals.id))
-            .for('update')
-        ).map((approval) => [approval.id, approvalView(approval)]),
-      )
-      for (const [ref, kind] of [
-        [command.pricingApprovalRecordRef, 'pricing'],
-        [command.deliveryQualificationRecordRef, 'delivery_qualification'],
-      ] as const) {
-        const refusal = approvalRefusal(approvals.get(ref), { kind, revisionId: row.id })
-        if (refusal) approvalInvalid(refusal)
-      }
-      await tx
-        .update(offers)
-        .set({
-          ...offerPricing(document),
-          compareAtPriceCents: null,
-          content: {
-            ...offer.content,
-            checkoutTerms: { version: document.terms.version, url: document.terms.documentUrl },
-            paymentMethods:
-              document.draft.pricingMode === 'subscription' ? ['card'] : ['pix', 'card'],
-          },
-          version: sql`${offers.version} + 1`,
-          updatedAt: now,
-        })
-        .where(eq(offers.id, offer.id))
-      await tx
-        .update(familyPriceRevisions)
-        .set({ state: 'published' })
-        .where(eq(familyPriceRevisions.id, row.id))
-      await tx
-        .insert(familyPriceHeads)
-        .values({ offerId: offer.id, revisionId: row.id })
-        .onConflictDoUpdate({ target: familyPriceHeads.offerId, set: { revisionId: row.id } })
-      await tx.insert(familyPricePublications).values({
-        operationId: command.operationId,
-        revisionId: row.id,
-        kind: 'publish',
-        actorUserId: command.actorUserId,
-        requestHash,
-        details: { ...command },
-        happenedAt: now,
+    const [previousOperation] = await this.db
+      .select()
+      .from(familyPricePublications)
+      .where(eq(familyPricePublications.operationId, command.operationId))
+      .limit(1)
+    if (previousOperation && previousOperation.requestHash !== requestHash)
+      conflict('Operação de publicação já usada com outro comando.')
+    const [before] = await this.db
+      .select()
+      .from(familyPriceRevisions)
+      .where(eq(familyPriceRevisions.id, command.revisionId))
+      .limit(1)
+    if (!before) unavailable('Revisão não encontrada.')
+    const original = FamilyPriceRevisionSchema.parse(before.document)
+    if (previousOperation) return original
+    const librarySlug = original.draft.benefits.library,
+      proof = librarySlug
+        ? await this.options.libraryDirectory.read(
+            original.draft.library
+              ? { by: 'id', values: [original.draft.library.libraryId] }
+              : { by: 'slug', values: [librarySlug] },
+          )
+        : null
+    if (proof)
+      selectedFamilyLibrary(proof, {
+        slug: librarySlug ?? undefined,
+        ...(original.draft.library
+          ? {
+              libraryId: original.draft.library.libraryId,
+              fingerprint: original.draft.library.fingerprint,
+            }
+          : {}),
       })
-      return document
-    })
+    try {
+      return await this.db.transaction(async (tx) => {
+        if (proof) await configureFamilyLibraryWindow(tx, proof)
+        await lock(tx, `family-price-publication:${command.operationId}`)
+        const [old] = await tx
+          .select()
+          .from(familyPricePublications)
+          .where(eq(familyPricePublications.operationId, command.operationId))
+        if (old && old.requestHash !== requestHash)
+          conflict('Operação de publicação já usada com outro comando.')
+        const [found] = await tx
+          .select()
+          .from(familyPriceRevisions)
+          .where(eq(familyPriceRevisions.id, command.revisionId))
+        if (!found) unavailable('Revisão não encontrada.')
+        if (old) return FamilyPriceRevisionSchema.parse(found.document)
+        await lock(tx, `family-price-offer:${found.offerId}`)
+        const [offer] = await tx
+          .select()
+          .from(offers)
+          .where(eq(offers.id, found.offerId))
+          .for('update')
+        const [row] = await tx
+          .select()
+          .from(familyPriceRevisions)
+          .where(eq(familyPriceRevisions.id, found.id))
+          .for('update')
+        if (
+          row?.state !== 'draft' ||
+          offer?.content?.commerceModel !== 'family_v2' ||
+          offer.status === 'archived'
+        )
+          unavailable('Revisão não está pronta para publicação.')
+        const [head] = await tx
+          .select()
+          .from(familyPriceHeads)
+          .where(eq(familyPriceHeads.offerId, offer.id))
+        if ((head?.revisionId ?? null) !== command.expectedHeadId)
+          conflict('A revisão publicada mudou; confira a nova versão.')
+        if (head) {
+          const [current] = await tx
+            .select({ revision: familyPriceRevisions.revision })
+            .from(familyPriceRevisions)
+            .where(eq(familyPriceRevisions.id, head.revisionId))
+          if (!current || row.revision <= current.revision)
+            conflict('Publicação não retrocede para revisão anterior.')
+        }
+        const document = FamilyPriceRevisionSchema.parse(row.document)
+        if (proof)
+          selectedFamilyLibrary(proof, {
+            slug: document.draft.benefits.library ?? undefined,
+            ...(document.draft.library
+              ? {
+                  libraryId: document.draft.library.libraryId,
+                  fingerprint: document.draft.library.fingerprint,
+                }
+              : {}),
+          })
+        if (command.pricingApprovalRecordRef === command.deliveryQualificationRecordRef)
+          approvalInvalid('Preço e entrega exigem aceites distintos.')
+        // Trava os aceites: revogação concorrente espera esta publicação terminar.
+        const approvals = new Map(
+          (
+            await tx
+              .select()
+              .from(familyPriceApprovals)
+              .where(
+                inArray(familyPriceApprovals.id, [
+                  command.pricingApprovalRecordRef,
+                  command.deliveryQualificationRecordRef,
+                ]),
+              )
+              .orderBy(asc(familyPriceApprovals.id))
+              .for('update')
+          ).map((approval) => [approval.id, approvalView(approval)]),
+        )
+        for (const [ref, kind] of [
+          [command.pricingApprovalRecordRef, 'pricing'],
+          [command.deliveryQualificationRecordRef, 'delivery_qualification'],
+        ] as const) {
+          const refusal = approvalRefusal(approvals.get(ref), { kind, revisionId: row.id })
+          if (refusal) approvalInvalid(refusal)
+        }
+        const at = proof ? new Date(proof.assertCurrent()) : now
+        await tx
+          .update(offers)
+          .set({
+            ...offerPricing(document),
+            compareAtPriceCents: null,
+            content: {
+              ...offer.content,
+              checkoutTerms: { version: document.terms.version, url: document.terms.documentUrl },
+              paymentMethods:
+                document.draft.pricingMode === 'subscription' ? ['card'] : ['pix', 'card'],
+            },
+            version: sql`${offers.version} + 1`,
+            updatedAt: at,
+          })
+          .where(eq(offers.id, offer.id))
+        await tx
+          .update(familyPriceRevisions)
+          .set({ state: 'published' })
+          .where(eq(familyPriceRevisions.id, row.id))
+        await tx
+          .insert(familyPriceHeads)
+          .values({ offerId: offer.id, revisionId: row.id })
+          .onConflictDoUpdate({ target: familyPriceHeads.offerId, set: { revisionId: row.id } })
+        await tx.insert(familyPricePublications).values({
+          operationId: command.operationId,
+          revisionId: row.id,
+          kind: 'publish',
+          actorUserId: command.actorUserId,
+          requestHash,
+          details: { ...command },
+          happenedAt: at,
+        })
+        proof?.assertCurrent()
+        return document
+      })
+    } catch (error) {
+      if (proof && familyLibrarySqlTimeout(error)) throw new FamilyLibrarySourceUnavailableError()
+      throw error
+    }
   }
 
   async registerApproval(input: RegisterFamilyPriceApproval, now: Date) {

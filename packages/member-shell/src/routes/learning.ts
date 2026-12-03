@@ -24,6 +24,39 @@ export function createLearningRoutes({
     hintsUsed: z.number().int().min(0).max(10),
   }
   const learningSchemas = {
+    'studio-submission': z.strictObject({
+      operationId: z.uuid(),
+      revision: z.string().min(1).max(256),
+      project: z.unknown(),
+      message: z.string().max(1000).optional(),
+      messageSpoken: z.boolean().optional(),
+      fingerprint: z
+        .string()
+        .regex(/^v[12]:[a-f0-9]{64}$/)
+        .optional(),
+    }),
+    'pinta-submission': z.strictObject({
+      operationId: z.uuid(),
+      revision: z.string().min(1).max(256),
+      asset: z.unknown(),
+      message: z.string().max(1000).optional(),
+      messageSpoken: z.boolean().optional(),
+      fingerprint: z
+        .string()
+        .regex(/^v1:[a-f0-9]{64}$/)
+        .optional(),
+    }),
+    'molda-submission': z.strictObject({
+      operationId: z.uuid(),
+      revision: z.string().min(1).max(256),
+      scene: z.unknown(),
+      message: z.string().max(1000).optional(),
+      messageSpoken: z.boolean().optional(),
+      fingerprint: z
+        .string()
+        .regex(/^v1:[a-f0-9]{64}$/)
+        .optional(),
+    }),
     'project-check': z
       .object({
         revision: z.uuid(),
@@ -48,6 +81,14 @@ export function createLearningRoutes({
       .object({ ...learningFields, positionSeconds: z.number().int().min(0).max(86400).nullable() })
       .strict(),
     'learning-attempts': z.object({ ...learningFields, id: z.uuid() }).strict(),
+    'quiz-attempts': z.strictObject({
+      operationId: z.uuid(),
+      revision: z.string().min(1).max(256),
+      questionId: z.string().min(1).max(64).optional(),
+      answers: z
+        .record(z.string().min(1).max(64), z.array(z.string().min(1).max(64)).max(20))
+        .refine((answers) => Object.keys(answers).length <= 100),
+    }),
   }
   async function authorizeViewer(req: Request, write: boolean): Promise<NextResponse | null> {
     const user = await session.getSession()
@@ -95,7 +136,11 @@ export function createLearningRoutes({
         endpoint === 'project-check' ||
         endpoint === 'action-check' ||
         endpoint === 'project-check-warm'
-      const needsBlock = endpoint === 'learning-progress' || endpoint === 'learning-attempts'
+      const needsBlock =
+        endpoint === 'learning-progress' ||
+        endpoint === 'learning-attempts' ||
+        endpoint === 'quiz-attempts' ||
+        endpoint.endsWith('-submission')
       if (
         !z.uuid().safeParse(params.lessonId).success ||
         (needsSection && !z.uuid().safeParse(params.sectionId).success) ||
@@ -103,7 +148,10 @@ export function createLearningRoutes({
       )
         return invalidInput()
       const raw = await req.text()
-      if (new TextEncoder().encode(raw).length > (needsSection ? 2 * 1024 * 1024 : 64000))
+      if (
+        new TextEncoder().encode(raw).length >
+        (needsSection || endpoint.endsWith('-submission') ? 2 * 1024 * 1024 : 64000)
+      )
         return NextResponse.json(
           { error: { code: 'PAYLOAD_TOO_LARGE', message: 'Respostas excedem o limite.' } },
           { status: 413 },
@@ -128,13 +176,20 @@ export function createLearningRoutes({
           method,
           body: parsed.data,
           // O "Verificar" com objetivos que RODAM o jogo espera o executor (o gateway dá 160 s).
-          ...(endpoint === 'project-check' ? { timeoutMs: 165_000, signal: req.signal } : {}),
+          ...(endpoint === 'project-check' ? { timeoutMs: 165_000 } : {}),
+          signal: req.signal,
         },
       )
-      return NextResponse.json(body ?? { ok: status === 200 }, {
-        status,
-        headers: { 'Cache-Control': 'private, no-store' },
-      })
+      return NextResponse.json(
+        body ??
+          (status === 200
+            ? { error: { code: 'UPSTREAM_ERROR', message: 'A operação não foi confirmada.' } }
+            : { ok: false }),
+        {
+          status: body == null && status === 200 ? 502 : status,
+          headers: { 'Cache-Control': 'private, no-store' },
+        },
+      )
     }
   }
   const learningNavigation = { POST: learningHandler('navigation', 'PUT') }
@@ -178,5 +233,9 @@ export function createLearningRoutes({
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck: { POST: learningHandler('action-check', 'POST') },
+    quizAttempts: { POST: learningHandler('quiz-attempts', 'POST') },
+    studioSubmit: { POST: learningHandler('studio-submission', 'POST') },
+    pintaSubmit: { POST: learningHandler('pinta-submission', 'POST') },
+    moldaSubmit: { POST: learningHandler('molda-submission', 'POST') },
   }
 }

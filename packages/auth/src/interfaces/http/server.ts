@@ -38,6 +38,7 @@ import type { ReadConversationDeliveryLifecycleService } from '../../application
 import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadLearnerCertificateIdentityService } from '../../application/internal/read-learner-certificate-identity.service'
 import type { ReadLearnerLegacyAccessOriginService } from '../../application/internal/read-learner-legacy-access-origin.service'
+import type { ReadLearnerLegacyAccessOriginV2Service } from '../../application/internal/read-learner-legacy-access-origin-v2.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
 import type { ReadLearningEventDeliveryLifecycleService } from '../../application/internal/read-learning-event-delivery-lifecycle.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
@@ -103,6 +104,7 @@ import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-identity.routes'
 import { learnerLegacyAccessOriginRoutes } from './routes/learner-legacy-access-origin.routes'
+import { learnerLegacyAccessOriginV2Routes } from './routes/learner-legacy-access-origin-v2.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
 import { learningEventDeliveryLifecycleRoutes } from './routes/learning-event-delivery-lifecycle.routes'
@@ -133,6 +135,7 @@ export interface HttpDeps {
   learnerStorage?: ReadLearnerStorageService
   profileAffiliations?: ReadProfileAffiliationsService
   learnerLegacyAccessOrigin?: ReadLearnerLegacyAccessOriginService
+  learnerLegacyAccessOriginV2?: ReadLearnerLegacyAccessOriginV2Service
   learnerCertificateIdentity?: ReadLearnerCertificateIdentityService
   ownParentSession?: ReadOwnParentSessionService
   ownRegularSession?: ReadOwnRegularSessionService
@@ -476,6 +479,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       learnerLegacyAccessOriginRoutes({
         service: deps.learnerLegacyAccessOrigin,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.learnerLegacyAccessOriginV2)
+    app.use(
+      learnerLegacyAccessOriginV2Routes({
+        service: deps.learnerLegacyAccessOriginV2,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

@@ -150,6 +150,11 @@ export const FamilyPricingQuoteSchema = z
             description: z.string().trim().min(1).max(500),
             unit: PriceUnitSchema,
             benefits: FamilyOfferBenefitsSchema,
+            /** Destino factual de biblioteca; ausente somente nos documentos históricos. */
+            libraryBinding: z.strictObject({
+              libraryId: IdentityUuidSchema,
+              slug: ActivityLibrarySlugSchema,
+            }).readonly().optional(),
             quantity: z.number().int().min(1).max(100_000),
             pricingMode: z.enum(['one_time', 'subscription']),
             billingIntervalMonths: z.literal(1).nullable(),
@@ -197,6 +202,8 @@ export const FamilyPricingQuoteSchema = z
         message: 'Cobertura posterior à emissão da cotação.',
       })
     for (const component of quote.components) {
+      if (component.libraryBinding && component.libraryBinding.slug !== component.benefits.library)
+        ctx.addIssue({ code: 'custom', message: 'Vínculo de biblioteca diferente do benefício cotado.' })
       if (
         new Set(component.paymentMethods).size !== component.paymentMethods.length ||
         (component.pricingMode === 'subscription' &&

@@ -14,6 +14,7 @@ import postgres from 'postgres'
 import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
 import { FamilyPriceRevisionSchema } from '../../src/domain/pricing/family-price-revision'
 import { familyPricingSource } from '../../src/domain/pricing/pricing-table'
+import { MembersLibraryDirectoryHttpClient } from '../../src/infrastructure/gateways/members-library-directory.client'
 import {
   createDbConnection,
   type DbConnection,
@@ -96,6 +97,7 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
       newId: () => crypto.randomUUID(),
       quoteTtlSeconds: 900,
       checkoutTermsVersion: 'checkout-probe-v1',
+      libraryDirectory: new MembersLibraryDirectoryHttpClient({}),
     })
     const logger = createLogger({ level: 'error' })
     app = new Elysia()
@@ -141,7 +143,7 @@ describe.skipIf(!configuredUrl)('P1-04 · probe da cotação familiar no Postgre
     async quoteDirectAnnual() {
       const db = connection?.db
       if (!db) throw new Error('Banco não preparado.')
-      // 1. Preparação administrativa real: seis produtos e treze ofertas em rascunho.
+      // 1. Preparação administrativa real: quatro produtos e nove ofertas gerais em rascunho.
       const receipt = FamilyCatalogPreparationSchema.parse(
         await post(
           '/catalog/admin/family-prices/prepare',

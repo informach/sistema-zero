@@ -18,7 +18,7 @@ import { ResolveOfferEntitlementsService } from '../../src/application/resolve-o
 import { UpdateOfferService } from '../../src/application/update-offer/update-offer.service'
 import { familyCatalogSourceView } from '../../src/domain/pricing/family-catalog'
 import type { ClaimFamilyQuote } from '../../src/domain/pricing/family-price-revision'
-import { buildFamilyPriceDrafts, familyPricingSource } from '../../src/domain/pricing/pricing-table'
+import { familyPricingSource } from '../../src/domain/pricing/pricing-table'
 import { DrizzleCouponRepository } from '../../src/infrastructure/persistence/drizzle/coupon.repository'
 import {
   createDbConnection,
@@ -37,6 +37,12 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyPricingRoutes } from '../../src/interfaces/http/routes/family-pricing.routes'
+import {
+  draftsWithExampleLibraries,
+  fixtureLibraryDirectory,
+  libraryCode,
+  schoolLibrary,
+} from '../support/family-library-fixture'
 
 const configuredUrl = process.env.FAMILY_PRICING_TEST_DATABASE_URL
 if (process.env.FAMILY_PRICING_TEST_REQUIRED === '1' && !configuredUrl)
@@ -123,6 +129,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       newId: () => crypto.randomUUID(),
       quoteTtlSeconds: 900,
       checkoutTermsVersion: 'checkout-test-v1',
+      libraryDirectory: fixtureLibraryDirectory(() => now),
     })
   }, 60_000)
   afterAll(async () => {
@@ -142,7 +149,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   async function draftOffer(code = 'familia-completa-12-meses-v1') {
-    const draft = buildFamilyPriceDrafts({
+    const draft = draftsWithExampleLibraries({
       scheduleIdForCode: () => randomUUID(),
       version: 1,
       validFrom: now.toISOString(),
@@ -158,6 +165,13 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
         sku: `product-${productId}`,
         slug: `product-${productId}`,
         name: 'Produto sintético',
+        metadata: draft.library
+          ? {
+              commerceModel: 'family_v2',
+              familyCatalogKey: `biblioteca-${draft.library.libraryId}`,
+              familyLibrary: draft.library,
+            }
+          : null,
         kind: 'service',
         status: 'active',
         createdAt: now,
@@ -459,7 +473,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   test('fontes mensal, extra e biblioteca conservam centavos e unidades distintas', async () => {
     const base = await active('familia-completa-mensal-v1')
     const extra = await active('perfil-extra-1-meses-v1')
-    const library = await active('biblioteca-school-12-meses-v1')
+    const library = await active(libraryCode(schoolLibrary, '12-meses'))
     const command = {
       quoteId: randomUUID(),
       checkoutContextId: randomUUID(),
@@ -1264,15 +1278,15 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     }
   }
 
-  test('preparação concorrente cria seis produtos e treze ofertas em rascunho, sem preço publicado', async () => {
+  test('preparação concorrente cria quatro produtos e nove ofertas gerais em rascunho, sem preço publicado', async () => {
     const command = preparationCommand()
     const [left, right] = await Promise.all([
       repository.prepareCatalog(command, now),
       repository.prepareCatalog(command, now),
     ])
     expect(right).toEqual(left)
-    expect(left.products).toHaveLength(6)
-    expect(left.offers).toHaveLength(13)
+    expect(left.products).toHaveLength(4)
+    expect(left.offers).toHaveLength(9)
     expect(left.products.every((item) => item.created)).toBe(true)
     expect(left.offers.every((item) => item.created)).toBe(true)
     const productRows = await current().db.select().from(products)
@@ -1319,7 +1333,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(
       (await current().db.select().from(offers).where(eq(offers.id, offerId)))[0],
     ).toMatchObject({ priceCents: 12345, status: 'paused' })
-    expect(await current().db.select().from(offers)).toHaveLength(13)
+    expect(await current().db.select().from(offers)).toHaveLength(9)
   })
 
   test('colisão tardia desfaz todos os cadastros novos e conserva a oferta alheia', async () => {
@@ -1378,7 +1392,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     const source = FamilyCatalogSourceViewSchema.parse(await response.json())
-    expect(source.offers).toHaveLength(13)
+    expect(source.offers).toHaveLength(9)
     expect(source.approvalState).toBe('hypothesis')
     const body = { operationId: randomUUID(), expectedSourceSha256: source.sourceSha256 }
     const prepared = await app.handle(
@@ -1413,7 +1427,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     ).toBe(97000)
   })
   test('escopo da cotação lê só as bibliotecas persistidas no contexto, sem claim ou expiração artificial do replay', async () => {
-    const library = await active('biblioteca-school-12-meses-v1'),
+    const library = await active(libraryCode(schoolLibrary, '12-meses')),
       command = selection(library.offerId),
       quote = await repository.quote(command, now),
       request = { quoteId: command.quoteId, checkoutContextId: command.checkoutContextId }

@@ -51,7 +51,6 @@ import {
   sectionNeedsCertificate,
   sectionProgressRevision,
 } from '../../domain/learning/section-progress-calculation'
-import type { CertificateRepository } from '../../domain/ports/certificate-repository.port'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { LearningOwner, LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
@@ -71,12 +70,17 @@ import type { PythonProjectCheckerService } from '../studio/python-project-check
 
 export class SectionProgressionService {
   constructor(
-    private readonly repository: LearningRepository,
-    private readonly progress: ProgressRepository,
-    private readonly quizzes: QuizAttemptRepository,
-    private readonly submissions: StudioSubmissionRepository,
+    private readonly repository: Pick<
+      LearningRepository,
+      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'
+    >,
+    private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
+    private readonly quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>,
+    private readonly submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>,
     private readonly clock: () => Date,
-    private readonly certificates: CertificateRepository,
+    private readonly certificates: {
+      findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null>
+    },
     /** Os rascunhos da fase guardados na conta (o "envio em dia"). Sem eles, o critério deixa passar. */
     private readonly drafts?: Pick<CreationsRepository, 'getDraftStates'>,
     /**
@@ -99,6 +103,36 @@ export class SectionProgressionService {
       live?: Pick<LiveWorkspaceService, 'forSession'>
     },
   ) {}
+
+  /** Same project evaluator and runtime configuration, with an explicit complete storage backend. */
+  forStorage(input: {
+    repository: Pick<
+      LearningRepository,
+      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'
+    >
+    progress: Pick<ProgressRepository, 'listCompletedLessonIds'>
+    quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>
+    submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>
+    certificates: { findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null> }
+    drafts: Pick<CreationsRepository, 'getDraftStates'>
+    rewards: Pick<AwardGamificationService, 'awardSectionObjectives'>
+    bindings: Pick<StudioLessonBindingRepository, 'find'>
+  }) {
+    return new SectionProgressionService(
+      input.repository,
+      input.progress,
+      input.quizzes,
+      input.submissions,
+      this.clock,
+      input.certificates,
+      input.drafts,
+      this.courseModality,
+      input.rewards,
+      this.executor,
+      this.courseAudience,
+      this.python ? { ...this.python, bindings: input.bindings, live: undefined } : undefined,
+    )
+  }
 
   /**
    * Roda os objetivos de execução no executor. O tipo e o modelo Pro vêm do projeto INICIAL do
@@ -515,6 +549,11 @@ export class SectionProgressionService {
       signal?: AbortSignal
       liveContext?: SectionProjectLiveContext
       authorizeLesson?(signal: AbortSignal): Promise<LessonWithContent>
+      authorizeLiveProject?(
+        signal: AbortSignal,
+        live: SectionProjectLiveContext,
+        subject: StudioRuntimeSubject,
+      ): Promise<{ baselineId: string; curation: StudioProjectCuration }>
     },
   ): Promise<{
     results: ProjectObjectiveResult[]
@@ -616,31 +655,41 @@ export class SectionProgressionService {
         let configuration: import('@sistemazero/core/studio/project-capabilities').StudioProjectCuration
         let admittedBaseline: string
         if (liveContext) {
-          if (!dependencies.live || liveContext.context.blockId !== workspaceId)
-            throw new LearningConflictError()
-          const live = await authorizeOwned(() =>
-            dependencies
-              .live!.forSession(liveContext.context.sessionId ?? undefined)
-              .runtimeContext(
-                { id: owner.userId, accountId: owner.accountId, staff: false, name: '' },
-                {
-                  ...liveContext,
-                  subject: studioRuntimeSubject(parsedProject),
-                  operation: 'analyze',
-                },
-              ),
-          )
-          if (
-            !live.author ||
-            !live.binding ||
-            live.binding.lessonId !== fresh.id ||
-            live.binding.courseId !== fresh.courseId ||
-            live.workspace.learnerId !== owner.userId ||
-            live.workspace.accountId !== owner.accountId
-          )
-            throw new LearningConflictError()
-          admittedBaseline = live.binding.baselineId
-          configuration = StudioProjectCurationSchema.parse(live.binding.curation)
+          if (liveContext.context.blockId !== workspaceId) throw new LearningConflictError()
+          if (context.authorizeLiveProject) {
+            const admitted = await context.authorizeLiveProject(
+              authorizationSignal,
+              liveContext,
+              studioRuntimeSubject(parsedProject),
+            )
+            admittedBaseline = admitted.baselineId
+            configuration = admitted.curation
+          } else {
+            if (!dependencies.live) throw new StudioPythonProjectCheckUnavailableError()
+            const live = await authorizeOwned(() =>
+              dependencies
+                .live!.forSession(liveContext.context.sessionId ?? undefined)
+                .runtimeContext(
+                  { id: owner.userId, accountId: owner.accountId, staff: false, name: '' },
+                  {
+                    ...liveContext,
+                    subject: studioRuntimeSubject(parsedProject),
+                    operation: 'analyze',
+                  },
+                ),
+            )
+            if (
+              !live.author ||
+              !live.binding ||
+              live.binding.lessonId !== fresh.id ||
+              live.binding.courseId !== fresh.courseId ||
+              live.workspace.learnerId !== owner.userId ||
+              live.workspace.accountId !== owner.accountId
+            )
+              throw new LearningConflictError()
+            admittedBaseline = live.binding.baselineId
+            configuration = StudioProjectCurationSchema.parse(live.binding.curation)
+          }
         } else {
           const binding = await authorizeOwned(() => dependencies.bindings.find(owner, workspaceId))
           if (

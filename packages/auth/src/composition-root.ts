@@ -42,6 +42,7 @@ import { ReadConversationDeliveryLifecycleService } from './application/internal
 import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
 import { ReadLearnerCertificateIdentityService } from './application/internal/read-learner-certificate-identity.service'
 import { ReadLearnerLegacyAccessOriginService } from './application/internal/read-learner-legacy-access-origin.service'
+import { ReadLearnerLegacyAccessOriginV2Service } from './application/internal/read-learner-legacy-access-origin-v2.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
 import { ReadLearningEventDeliveryLifecycleService } from './application/internal/read-learning-event-delivery-lifecycle.service'
 import { ReadOwnParentSessionService } from './application/internal/read-own-parent-session.service'
@@ -133,6 +134,7 @@ import { DrizzleImpersonationTokenRepository } from './infrastructure/persistenc
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerCertificateIdentityRepository } from './infrastructure/persistence/drizzle/learner-certificate-identity.repository'
 import { DrizzleLearnerLegacyAccessOriginRepository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
+import { DrizzleLearnerLegacyAccessOriginV2Repository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
 import { DrizzleLearningEventDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
@@ -654,6 +656,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     learnerLegacyAccessOrigin: new ReadLearnerLegacyAccessOriginService(
       new DrizzleLearnerLegacyAccessOriginRepository(db, () => new Date()),
+    ),
+    learnerLegacyAccessOriginV2: new ReadLearnerLegacyAccessOriginV2Service(
+      new DrizzleLearnerLegacyAccessOriginV2Repository(db, () => new Date()),
     ),
     learnerCertificateIdentity: new ReadLearnerCertificateIdentityService(
       new DrizzleLearnerCertificateIdentityRepository(db, () => new Date()),

@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ListMemberCertificatesService } from '../../src/application/list-member-certificates/list-member-certificates.service'
+import { ListMemberRatingsService } from '../../src/application/list-member-ratings/list-member-ratings.service'
 import { buildApp, seedSampleCourse } from '../helpers'
 
 const ACCOUNT = 'a0000000-0000-4000-8000-000000000001'
@@ -23,22 +25,19 @@ describe('históricos do responsável no Time', () => {
       revokedAt: null,
       workloadHours: null,
     })
-    const scoped = await env.app.handle(
-      new Request(
-        `http://localhost/members/admin/members/${ACCOUNT}/certificates?audience=kids&learner=parents`,
-      ),
-    )
-    expect((await scoped.json()).certificates).toEqual([])
-    const full = await env.app.handle(
-      new Request(`http://localhost/members/admin/members/${ACCOUNT}/certificates`),
-    )
-    expect((await full.json()).certificates).toEqual([
+    const legacy = new ListMemberCertificatesService(env.certificates, env.courses)
+    expect(
+      (await legacy.execute(ACCOUNT, { audience: 'kids', learner: 'parents' })).certificates,
+    ).toEqual([])
+    expect((await legacy.execute(ACCOUNT)).certificates).toEqual([
       expect.objectContaining({ id, courseRef: 'curso-removido' }),
     ])
-    const child = await env.app.handle(
-      new Request(`http://localhost/members/admin/members/${CHILD}/certificates`),
+    expect((await legacy.execute(CHILD)).certificates).toEqual([])
+    // A rota sem namespace foi retirada; as projeções acima são somente regressão histórica.
+    const old = await env.app.handle(
+      new Request(`http://localhost/members/admin/members/${ACCOUNT}/certificates`),
     )
-    expect((await child.json()).certificates).toEqual([])
+    expect(old.status).toBe(404)
   })
   test('certificados e avaliações separam cursos para pais e cursos adultos na mesma conta', async () => {
     const env = buildApp()
@@ -75,11 +74,18 @@ describe('históricos do responsável no Time', () => {
       )
     }
     const read = async (userId: string, kind: string, scope: string) => {
-      const response = await env.app.handle(
-        new Request(`http://localhost/members/admin/members/${userId}/${kind}${scope}`),
-      )
-      expect(response.status).toBe(200)
-      const body: Record<string, { courseRef: string; courseId?: string }[]> = await response.json()
+      const query = new URLSearchParams(scope)
+      const filter = {
+        ...(query.get('audience') ? { audience: query.get('audience') as 'kids' | 'adult' } : {}),
+        ...(query.get('learner') ? { learner: query.get('learner') as 'child' | 'parents' } : {}),
+      }
+      const body: Record<string, { courseRef: string | null; courseId?: string }[]> =
+        kind === 'ratings'
+          ? await new ListMemberRatingsService(env.ratings, env.courses).execute(userId, filter)
+          : await new ListMemberCertificatesService(env.certificates, env.courses).execute(
+              userId,
+              filter,
+            )
       const rows = body[kind]
       if (!rows) throw new Error('Resposta sem histórico')
       return rows.map((row) => (kind === 'ratings' ? row.courseId : row.courseRef))

@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ListMemberCertificatesService } from '../../src/application/list-member-certificates/list-member-certificates.service'
+import { ListMemberRatingsService } from '../../src/application/list-member-ratings/list-member-ratings.service'
 import type { CertificateRecord } from '../../src/domain/certificate/certificate'
 import { buildApp, seedSampleCourse } from '../helpers'
 
@@ -157,7 +159,7 @@ describe('Members HTTP — admin: certificados e classificações', () => {
   }
 
   test('certificados: inclui revogado, mais recente primeiro', async () => {
-    const { app, certificates } = buildApp()
+    const { app, certificates, courses } = buildApp()
     await certificates.insertIfAbsent(
       cert({ courseTitle: 'Antigo', issuedAt: new Date('2026-06-01T00:00:00.000Z') }),
     )
@@ -169,7 +171,9 @@ describe('Members HTTP — admin: certificados e classificações', () => {
         workloadHours: null,
       }),
     )
-    const body = await readJson(await get(app, `/members/admin/members/${A}/certificates`))
+    expect((await get(app, `/members/admin/members/${A}/certificates`)).status).toBe(404)
+    // Projeção histórica sem endpoint em produção.
+    const body = await new ListMemberCertificatesService(certificates, courses).execute(A)
     expect(body.certificates.map((c: { courseTitle: string }) => c.courseTitle)).toEqual([
       'Novo',
       'Antigo',
@@ -178,14 +182,15 @@ describe('Members HTTP — admin: certificados e classificações', () => {
   })
 
   test('classificações: nota volta como 1–5 (ratingHalf÷2)', async () => {
-    const { app, ratings } = buildApp()
+    const { app, ratings, courses } = buildApp()
     await ratings.upsert(
       A,
       randomUUID(),
       { ratingHalf: 9, comment: 'bom', feedbackAnswers: null },
       new Date('2026-06-01T00:00:00.000Z'),
     )
-    const body = await readJson(await get(app, `/members/admin/members/${A}/ratings`))
+    expect((await get(app, `/members/admin/members/${A}/ratings`)).status).toBe(404)
+    const body = await new ListMemberRatingsService(ratings, courses).execute(A)
     expect(body.ratings).toHaveLength(1)
     expect(body.ratings[0].rating).toBe(4.5)
     expect(body.ratings[0].comment).toBe('bom')

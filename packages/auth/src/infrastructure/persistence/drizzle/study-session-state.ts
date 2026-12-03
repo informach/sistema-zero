@@ -51,8 +51,10 @@ export async function readCurrentStudyAuthorization(
   profileId: string,
   session: StudentSession,
   now: Date,
+  beforeRead?: (validUntil?: Date) => Promise<void>,
 ) {
   const { claim } = session
+  await beforeRead?.()
   const [grant] = await db
     .select({
       profile: profiles,
@@ -83,12 +85,22 @@ export async function readCurrentStudyAuthorization(
     )
     .limit(1)
   if (!grant) return null
+  await beforeRead?.(
+    new Date(
+      Math.min(
+        session.expiresAt.getTime(),
+        grant.grantExpiresAt.getTime(),
+        grant.deviceExpiresAt.getTime(),
+      ),
+    ),
+  )
   const delegation = await profileDelegationScope(
     db,
     userId,
     profileId,
     { ...grant.profile, hasGuardianHistory: grant.hasGuardianHistory },
     now,
+    beforeRead,
   )
   if (!delegation) return null
   return {

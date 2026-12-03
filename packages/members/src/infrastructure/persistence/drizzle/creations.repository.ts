@@ -23,6 +23,11 @@ import {
   type StudioSealedPlannedPart,
   StudioSealedTicketSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import {
+  type LearningStorageContext,
+  LearningStorageContextSchema,
+  type LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { and, desc, eq, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
@@ -49,6 +54,7 @@ import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
 import { authorizePintaLessonSeal } from '../../../domain/creations/pinta-lesson-seal'
 import { PintaPaletteWriteError } from '../../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../../domain/creations/studio-sealed-write'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type {
   CreationCommitResult,
   CreationListPage,
@@ -57,28 +63,50 @@ import type {
   CreationUploadReservation,
   CreationUsage,
 } from '../../../domain/ports/creations-repository.port'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { aliveCommittedCreations, readCreationDraftStateRows } from './creation-draft-state-store'
+import {
+  type CreationSqlStoreSelection,
+  canonicalCreationSqlStore,
+  creationStoreSubject,
+  floorConflict,
+  insertCreation,
+  insertCreationFloor,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
+import {
+  assertCanonicalCreationProvenance,
+  assertLearningCreationProvenance,
+  assertLearningCreationWindow,
+  bindNewLearningCreation,
+} from './learning-creation-context'
+import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
+import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { clearPending, expirePintaUnits } from './pinta-causal-leases'
 import { retirePintaPointer, trackPaletteTicket } from './pinta-causal-retirement'
 import { assertIndividualPinta } from './pinta-causal-scope'
 import {
   authorizePaletteTransaction,
   checkPaletteBase,
-  ensurePaletteAccount,
   newPaletteTicket,
   paletteGeneration,
   paletteHead,
   publishPaletteGeneration,
   requireLegacyPaletteWriter,
 } from './pinta-palette-write-state'
-import { accountDeletionFences, creationInventoryFloors, creations } from './schema'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import {
+  accountDeletionFences,
+  canonicalLearnerProfiles,
+  creationInventoryFloors,
+  type creations,
+} from './schema'
 import { retireStudioRevision, trackStudioSeal } from './studio-sealed-retirement'
 import {
   activeStudioTicket,
   authorizeStudioTransaction,
   checkStudioBase,
-  ensureStudioAccount,
   newStudioTicket,
   proveStudioSealedParts,
   publishStudioGeneration,
@@ -93,13 +121,16 @@ async function inventoryFloor(
   userId: string,
   audience: CourseAudience,
   tool: CreationTool,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const creationInventoryFloors = selection.tables.floors
   if (tool !== 'pinta') return 1
   const [row] = await db
     .select({ version: creationInventoryFloors.requiredVersion })
     .from(creationInventoryFloors)
     .where(
       and(
+        creationStoreSubject(selection, 'floors'),
         eq(creationInventoryFloors.userId, userId),
         eq(creationInventoryFloors.audience, audience),
         eq(creationInventoryFloors.tool, tool),
@@ -113,26 +144,21 @@ export async function raiseInventoryFloor(
   input: { userId: string; accountId: string; tool: CreationTool },
   audience: CourseAudience,
   version: number,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  await db
-    .insert(creationInventoryFloors)
-    .values({
-      userId: input.userId,
-      accountId: input.accountId,
-      tool: input.tool,
-      audience,
-      requiredVersion: version,
-    })
-    .onConflictDoUpdate({
-      target: [
-        creationInventoryFloors.userId,
-        creationInventoryFloors.audience,
-        creationInventoryFloors.tool,
-      ],
-      set: {
-        requiredVersion: sql`greatest(${creationInventoryFloors.requiredVersion}, ${version})`,
-      },
-    })
+  const creationInventoryFloors = selection.tables.floors
+  await insertCreationFloor(db, selection, {
+    userId: input.userId,
+    accountId: input.accountId,
+    tool: input.tool,
+    audience,
+    requiredVersion: version,
+  }).onConflictDoUpdate({
+    target: floorConflict(selection),
+    set: {
+      requiredVersion: sql`greatest(${creationInventoryFloors.requiredVersion}, ${version})`,
+    },
+  })
 }
 
 type Row = typeof creations.$inferSelect
@@ -293,28 +319,172 @@ function sanitizeParts(raw: unknown): CreationPartRef[] {
 }
 
 /** As mesmas três condições em toda query: o dono é sempre parte da chave. */
-const whereItem = (userId: string, tool: CreationTool, itemId: string, audience: CourseAudience) =>
-  and(
+const whereItem = (
+  userId: string,
+  tool: CreationTool,
+  itemId: string,
+  audience: CourseAudience,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+) => {
+  const creations = selection.tables.creations
+  return and(
+    creationStoreSubject(selection, 'creations'),
     eq(creations.userId, userId),
     eq(creations.audience, audience),
     eq(creations.tool, tool),
     eq(creations.itemId, itemId),
   )
+}
 
 /** Só o que já COMMITOU alguma vez e está vivo: reserva sem upload não é uma criação guardada. */
 /** Itens vivos confirmados + lápides que precisam convergir nos outros aparelhos. */
-const whereIndexed = () => or(aliveCommittedCreations(), isNotNull(creations.deletedAt))
+const whereIndexed = (selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE) =>
+  and(
+    creationStoreSubject(selection, 'creations'),
+    or(aliveCommittedCreations(selection), isNotNull(selection.tables.creations.deletedAt)),
+  )
+
+/** Mesma projeção da criação confirmada; a autoridade do leitor permanece com o chamador. */
+export async function readCreationRecord(
+  store: Pick<Database, 'select'>,
+  userId: string,
+  tool: CreationTool,
+  itemId: string,
+  audience: CourseAudience,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+): Promise<CreationRecord | null> {
+  const creations = selection.tables.creations
+  const [row] = await store
+    .select()
+    .from(creations)
+    .where(whereItem(userId, tool, itemId, audience, selection))
+    .limit(1)
+  await assertIndividualPinta(store, userId, audience, tool, itemId, selection)
+  return row ? toRecord(row) : null
+}
 
 /**
  * Índice das criações "guardadas na conta". Toda operação é keyada por
  * (user_id, tool, item_id) — a unique — então o dono é sempre parte da chave e um
  * perfil nunca alcança a linha de outro.
  */
-export class DrizzleCreationsRepository implements CreationsRepository {
+type CreationTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+type CreationStoreScope =
+  | { kind: 'legacy' }
+  | { kind: 'subject'; context: LearningStorageContext; clock: () => Date; canonical?: boolean }
+
+/** As duas portas compartilham o mesmo SQL; apenas a porta nova exige a prova original por sujeito. */
+class CreationSqlStore implements CreationsRepository {
+  private readonly selection: CreationSqlStoreSelection
   constructor(
     private readonly db: Database,
-    readonly audience: CourseAudience = 'kids',
-  ) {}
+    readonly audience: CourseAudience,
+    private readonly scope: CreationStoreScope,
+  ) {
+    this.selection =
+      scope.kind === 'subject' && scope.canonical
+        ? canonicalCreationSqlStore(
+            scope.context.kind === 'adult_account'
+              ? { kind: 'adult_account', accountId: scope.context.accountId }
+              : scope.context.scope.identity,
+          )
+        : LEGACY_CREATION_STORE
+  }
+
+  private coordinates(
+    userId: string,
+    accountId?: string,
+    audience: CourseAudience = this.audience,
+  ) {
+    if (this.scope.kind === 'legacy') return
+    const identity =
+      this.scope.context.kind === 'adult_account'
+        ? { kind: 'adult_account' as const, accountId: this.scope.context.accountId }
+        : this.scope.context.scope.identity
+    const owner = learningSubjectCoordinates(identity)
+    if (
+      owner.userId !== userId ||
+      (accountId !== undefined && owner.accountId !== accountId) ||
+      learningAudience(identity.kind) !== audience
+    )
+      throw new LearningConflictError()
+  }
+
+  private read<T>(work: (store: Pick<Database, 'select'>) => Promise<T>): Promise<T> {
+    const scope = this.scope
+    if (scope.kind === 'legacy') return work(this.db)
+    return withPrivateLearningStorage(() =>
+      withLearningStorageRead(this.db, scope.context, scope.clock, async (tx, identity) => {
+        await this.provenance(tx, identity)
+        return work(tx)
+      }),
+    )
+  }
+  private inspect<T>(work: (tx: CreationTransaction) => Promise<T>): Promise<T> {
+    const scope = this.scope
+    if (scope.kind === 'legacy') return this.db.transaction(work)
+    return withPrivateLearningStorage(() =>
+      withLearningStorageRead(this.db, scope.context, scope.clock, async (tx, identity) => {
+        await this.provenance(tx, identity)
+        return work(tx)
+      }),
+    )
+  }
+  private write<T>(
+    work: (tx: CreationTransaction) => Promise<T>,
+    after?: (
+      tx: CreationTransaction,
+      identity: LearningStorageIdentity,
+      result: T,
+    ) => Promise<void>,
+  ): Promise<T> {
+    const scope = this.scope
+    if (scope.kind === 'legacy') return this.db.transaction(work)
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(this.db, scope.context, scope.clock, async (tx, identity) => {
+        await this.provenance(tx, identity)
+        const result = await work(tx)
+        await after?.(tx, identity, result)
+        await this.provenance(tx, identity)
+        return result
+      }),
+    )
+  }
+  private provenance(tx: CreationTransaction, identity: LearningStorageIdentity) {
+    return this.selection.kind === 'canonical'
+      ? assertCanonicalCreationProvenance(tx, identity)
+      : assertLearningCreationProvenance(tx, identity)
+  }
+  private async accountClosed(tx: CreationTransaction, accountId: string): Promise<boolean> {
+    if (this.scope.kind === 'legacy') {
+      const [row] = await tx
+        .select({ id: accountDeletionFences.accountId })
+        .from(accountDeletionFences)
+        .where(eq(accountDeletionFences.accountId, accountId))
+        .limit(1)
+      return Boolean(row)
+    }
+    const context = this.scope.context
+    if (context.kind === 'adult_account') {
+      this.coordinates(context.accountId, accountId)
+      return isAdultNamespaceClosed(tx, context.accountId)
+    }
+    this.coordinates(context.scope.identity.profileId, accountId)
+    const [profile] = await tx
+      .select()
+      .from(canonicalLearnerProfiles)
+      .where(eq(canonicalLearnerProfiles.profileId, context.scope.identity.profileId))
+      .limit(1)
+    return Boolean(profile && (profile.deletedAt || profile.creatorAccountSnapshotId !== accountId))
+  }
+  private async paletteAccount(tx: CreationTransaction, accountId: string) {
+    if (await this.accountClosed(tx, accountId))
+      throw new PintaPaletteWriteError('account-deleting')
+  }
+  private async studioAccount(tx: CreationTransaction, accountId: string) {
+    if (await this.accountClosed(tx, accountId))
+      throw new StudioSealedWriteError('account-deleting')
+  }
 
   async isAccountDeleting(accountId: string): Promise<boolean> {
     const [fence] = await this.db
@@ -328,35 +498,38 @@ export class DrizzleCreationsRepository implements CreationsRepository {
   async list(userId: string, tool: CreationTool): Promise<CreationSummary[]> {
     // Só as colunas do resumo público: nada de `pending_*`/`storage_ref`/ids internos — e o
     // `thumb` pendente (TOAST) não atravessa o banco à toa a cada carga de galeria.
-    const rows = await this.db
-      .select({
-        tool: creations.tool,
-        itemId: creations.itemId,
-        name: creations.name,
-        kind: creations.kind,
-        itemUpdatedAt: creations.itemUpdatedAt,
-        revision: creations.revision,
-        formatVersion: creations.formatVersion,
-        bytes: creations.bytes,
-        thumb: creations.thumb,
-        syncedAt: creations.syncedAt,
-        deletedAt: creations.deletedAt,
+    this.coordinates(userId)
+    return this.read(async (store) => {
+      const rows = await store
+        .select({
+          tool: this.selection.tables.creations.tool,
+          itemId: this.selection.tables.creations.itemId,
+          name: this.selection.tables.creations.name,
+          kind: this.selection.tables.creations.kind,
+          itemUpdatedAt: this.selection.tables.creations.itemUpdatedAt,
+          revision: this.selection.tables.creations.revision,
+          formatVersion: this.selection.tables.creations.formatVersion,
+          bytes: this.selection.tables.creations.bytes,
+          thumb: this.selection.tables.creations.thumb,
+          syncedAt: this.selection.tables.creations.syncedAt,
+          deletedAt: this.selection.tables.creations.deletedAt,
+        })
+        .from(this.selection.tables.creations)
+        .where(
+          and(
+            eq(this.selection.tables.creations.userId, userId),
+            eq(this.selection.tables.creations.audience, this.audience),
+            eq(this.selection.tables.creations.tool, tool),
+            whereIndexed(this.selection),
+          ),
+        )
+        .orderBy(desc(this.selection.tables.creations.itemUpdatedAt))
+      await assertIndividualPinta(store, userId, this.audience, tool, undefined, this.selection)
+      return rows.map((row) => {
+        const summary: CreationSummary = { ...row }
+        if (row.deletedAt === null) delete summary.deletedAt
+        return summary
       })
-      .from(creations)
-      .where(
-        and(
-          eq(creations.userId, userId),
-          eq(creations.audience, this.audience),
-          eq(creations.tool, tool),
-          whereIndexed(),
-        ),
-      )
-      .orderBy(desc(creations.itemUpdatedAt))
-    await assertIndividualPinta(this.db, userId, this.audience, tool)
-    return rows.map((row) => {
-      const summary: CreationSummary = { ...row }
-      if (row.deletedAt === null) delete summary.deletedAt
-      return summary
     })
   }
 
@@ -365,88 +538,94 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     tool: CreationTool,
     options: { limit: number; cursor?: { itemUpdatedAt: Date; itemId: string } },
   ): Promise<CreationListPage> {
-    const cursorWhere = options.cursor
-      ? or(
-          lt(creations.itemUpdatedAt, options.cursor.itemUpdatedAt),
+    this.coordinates(userId)
+    return this.read(async (store) => {
+      const cursorWhere = options.cursor
+        ? or(
+            lt(this.selection.tables.creations.itemUpdatedAt, options.cursor.itemUpdatedAt),
+            and(
+              eq(this.selection.tables.creations.itemUpdatedAt, options.cursor.itemUpdatedAt),
+              lt(this.selection.tables.creations.itemId, options.cursor.itemId),
+            ),
+          )
+        : undefined
+      const rows = await store
+        .select({
+          tool: this.selection.tables.creations.tool,
+          itemId: this.selection.tables.creations.itemId,
+          name: this.selection.tables.creations.name,
+          kind: this.selection.tables.creations.kind,
+          itemUpdatedAt: this.selection.tables.creations.itemUpdatedAt,
+          revision: this.selection.tables.creations.revision,
+          bytes: this.selection.tables.creations.bytes,
+          // A lápide não precisa buscar a miniatura TOAST; o payload público também a omite.
+          formatVersion: this.selection.tables.creations.formatVersion,
+          thumb: sql<
+            string | null
+          >`case when ${this.selection.tables.creations.deletedAt} is null then ${this.selection.tables.creations.thumb} else null end`,
+          syncedAt: this.selection.tables.creations.syncedAt,
+          deletedAt: this.selection.tables.creations.deletedAt,
+        })
+        .from(this.selection.tables.creations)
+        .where(
           and(
-            eq(creations.itemUpdatedAt, options.cursor.itemUpdatedAt),
-            lt(creations.itemId, options.cursor.itemId),
+            eq(this.selection.tables.creations.userId, userId),
+            eq(this.selection.tables.creations.audience, this.audience),
+            eq(this.selection.tables.creations.tool, tool),
+            whereIndexed(this.selection),
+            cursorWhere,
           ),
         )
-      : undefined
-    const rows = await this.db
-      .select({
-        tool: creations.tool,
-        itemId: creations.itemId,
-        name: creations.name,
-        kind: creations.kind,
-        itemUpdatedAt: creations.itemUpdatedAt,
-        revision: creations.revision,
-        bytes: creations.bytes,
-        // A lápide não precisa buscar a miniatura TOAST; o payload público também a omite.
-        formatVersion: creations.formatVersion,
-        thumb: sql<
-          string | null
-        >`case when ${creations.deletedAt} is null then ${creations.thumb} else null end`,
-        syncedAt: creations.syncedAt,
-        deletedAt: creations.deletedAt,
-      })
-      .from(creations)
-      .where(
-        and(
-          eq(creations.userId, userId),
-          eq(creations.audience, this.audience),
-          eq(creations.tool, tool),
-          whereIndexed(),
-          cursorWhere,
-        ),
-      )
-      .orderBy(desc(creations.itemUpdatedAt), desc(creations.itemId))
-      .limit(options.limit + 1)
-    await assertIndividualPinta(this.db, userId, this.audience, tool)
-    const hasNext = rows.length > options.limit
-    const pageRows = hasNext ? rows.slice(0, options.limit) : rows
-    const last = pageRows.at(-1)
-    return {
-      items: pageRows.map(toSummary),
-      nextCursor:
-        hasNext && last ? { itemUpdatedAt: last.itemUpdatedAt, itemId: last.itemId } : null,
-    }
+        .orderBy(
+          desc(this.selection.tables.creations.itemUpdatedAt),
+          desc(this.selection.tables.creations.itemId),
+        )
+        .limit(options.limit + 1)
+      await assertIndividualPinta(store, userId, this.audience, tool, undefined, this.selection)
+      const hasNext = rows.length > options.limit
+      const pageRows = hasNext ? rows.slice(0, options.limit) : rows
+      const last = pageRows.at(-1)
+      return {
+        items: pageRows.map(toSummary),
+        nextCursor:
+          hasNext && last ? { itemUpdatedAt: last.itemUpdatedAt, itemId: last.itemId } : null,
+      }
+    })
   }
 
   async compactTombstones(cutoff: Date, limit: number): Promise<number> {
-    return this.db.transaction(async (tx) => {
+    return this.write(async (tx) => {
       const doomed = await tx
-        .select({ id: creations.id })
-        .from(creations)
+        .select({ id: this.selection.tables.creations.id })
+        .from(this.selection.tables.creations)
         .where(
           and(
-            isNotNull(creations.deletedAt),
-            isNull(creations.pendingUnit),
+            isNotNull(this.selection.tables.creations.deletedAt),
+            isNull(this.selection.tables.creations.pendingUnit),
             or(
-              isNull(creations.pendingPaletteWrite),
-              sql`(${creations.pendingPaletteWrite}->>'expiresAt')::timestamptz <= clock_timestamp()`,
+              isNull(this.selection.tables.creations.pendingPaletteWrite),
+              sql`(${this.selection.tables.creations.pendingPaletteWrite}->>'expiresAt')::timestamptz <= clock_timestamp()`,
             ),
             or(
-              isNull(creations.pendingStudioSeal),
-              sql`(${creations.pendingStudioSeal}->>'expiresAt')::timestamptz <= clock_timestamp()`,
+              isNull(this.selection.tables.creations.pendingStudioSeal),
+              sql`(${this.selection.tables.creations.pendingStudioSeal}->>'expiresAt')::timestamptz <= clock_timestamp()`,
             ),
-            lt(creations.deletedAt, cutoff),
+            lt(this.selection.tables.creations.deletedAt, cutoff),
           ),
         )
-        .orderBy(creations.deletedAt)
+        .orderBy(this.selection.tables.creations.deletedAt)
         .limit(limit)
         .for('update', { skipLocked: true })
       if (doomed.length === 0) return 0
       const removed = await tx
-        .delete(creations)
+        .delete(this.selection.tables.creations)
         .where(
           inArray(
-            creations.id,
+            this.selection.tables.creations.id,
             doomed.map((row) => row.id),
           ),
         )
-        .returning({ id: creations.id })
+        .returning({ id: this.selection.tables.creations.id })
       return removed.length
     })
   }
@@ -457,29 +636,29 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     itemId: string,
     audience: CourseAudience = this.audience,
   ): Promise<CreationRecord | null> {
-    const [row] = await this.db
-      .select()
-      .from(creations)
-      .where(whereItem(userId, tool, itemId, audience))
-      .limit(1)
-    await assertIndividualPinta(this.db, userId, audience, tool, itemId)
-    return row ? toRecord(row) : null
+    this.coordinates(userId, undefined, audience)
+    return this.read((store) =>
+      readCreationRecord(store, userId, tool, itemId, audience, this.selection),
+    )
   }
 
   async getPaletteHead(actor: PintaCausalViewer) {
-    return this.db.transaction(async (tx) => {
+    this.coordinates(actor.userId, actor.accountId, actor.audience)
+    return this.inspect(async (tx) => {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${actor.userId}`}, 0))`,
       )
-      await ensurePaletteAccount(tx, actor.accountId)
+      await this.paletteAccount(tx, actor.accountId)
       const [row] = await tx
         .select()
-        .from(creations)
-        .where(whereItem(actor.userId, 'pinta', PALETTE_LIBRARY_ITEM_ID, actor.audience))
+        .from(this.selection.tables.creations)
+        .where(
+          whereItem(actor.userId, 'pinta', PALETTE_LIBRARY_ITEM_ID, actor.audience, this.selection),
+        )
         .limit(1)
       if (row && row.accountId !== actor.accountId)
         throw new PintaPaletteWriteError('ticket-invalid')
-      const head = paletteHead(row, await paletteGeneration(tx, actor))
+      const head = paletteHead(row, await paletteGeneration(tx, actor, this.selection))
       const download =
         head.exists && row?.storageRef
           ? {
@@ -498,20 +677,21 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     owner: StudioSealOwner,
     read: (row: Row | undefined, generation: string | null) => T,
   ): Promise<T> {
+    this.coordinates(owner.userId, owner.accountId, owner.audience)
     if (owner.audience !== this.audience) throw new StudioSealedWriteError('ticket-invalid')
-    return this.db.transaction(async (tx) => {
+    return this.inspect(async (tx) => {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${owner.userId}`}, 0))`,
       )
-      await ensureStudioAccount(tx, owner.accountId)
+      await this.studioAccount(tx, owner.accountId)
       const [row] = await tx
         .select()
-        .from(creations)
-        .where(whereItem(owner.userId, 'studio', owner.itemId, owner.audience))
+        .from(this.selection.tables.creations)
+        .where(whereItem(owner.userId, 'studio', owner.itemId, owner.audience, this.selection))
         .limit(1)
       if (row && row.accountId !== owner.accountId)
         throw new StudioSealedWriteError('ticket-invalid')
-      return read(row, await studioGeneration(tx, owner))
+      return read(row, await studioGeneration(tx, owner, this.selection))
     })
   }
 
@@ -556,19 +736,22 @@ export class DrizzleCreationsRepository implements CreationsRepository {
   }
 
   async getPaletteTicket(actor: PintaCausalViewer, nonce: string, revision: number, now: Date) {
-    return this.db.transaction(async (tx) => {
+    this.coordinates(actor.userId, actor.accountId, actor.audience)
+    return this.inspect(async (tx) => {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${actor.userId}`}, 0))`,
       )
-      await ensurePaletteAccount(tx, actor.accountId)
+      await this.paletteAccount(tx, actor.accountId)
       const [row] = await tx
         .select()
-        .from(creations)
-        .where(whereItem(actor.userId, 'pinta', PALETTE_LIBRARY_ITEM_ID, actor.audience))
+        .from(this.selection.tables.creations)
+        .where(
+          whereItem(actor.userId, 'pinta', PALETTE_LIBRARY_ITEM_ID, actor.audience, this.selection),
+        )
         .limit(1)
       if (!row || row.accountId !== actor.accountId)
         throw new PintaPaletteWriteError('ticket-invalid')
-      const authority = await paletteGeneration(tx, actor)
+      const authority = await paletteGeneration(tx, actor, this.selection)
       const receipt = row.paletteWriteReceipt
       if (
         receipt &&
@@ -599,7 +782,8 @@ export class DrizzleCreationsRepository implements CreationsRepository {
   }
 
   async usage(userId: string): Promise<CreationUsage> {
-    return usageWith(this.db, userId, this.audience)
+    this.coordinates(userId)
+    return this.read((store) => usageWith(store, userId, this.audience, this.selection))
   }
 
   async getDraftStates(
@@ -608,292 +792,328 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     itemIds: readonly string[],
     audience: CourseAudience = this.audience,
   ): Promise<CreationDraftState[]> {
-    const rows = await readCreationDraftStateRows(this.db, userId, tool, itemIds, audience)
-    return rows.map((row) => ({
-      itemId: row.itemId,
-      fingerprint: row.fingerprint,
-      syncedAt: row.syncedAt,
-    }))
+    this.coordinates(userId, undefined, audience)
+    return this.read(async (store) => {
+      const rows = await readCreationDraftStateRows(
+        store,
+        userId,
+        tool,
+        itemIds,
+        audience,
+        this.selection,
+      )
+      return rows.map((row) => ({
+        itemId: row.itemId,
+        fingerprint: row.fingerprint,
+        syncedAt: row.syncedAt,
+      }))
+    })
   }
 
   async reserveUpload(input: CreationUploadInput): Promise<CreationUploadReservation> {
-    return this.db.transaction(async (tx) => {
-      // A quota é por PERFIL. Serializa a fotografia preliminar da reserva com os
-      // commits do mesmo perfil; o commit volta a conferir porque o PUT acontece
-      // fora desta transação.
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
-      )
-      await assertIndividualPinta(tx, input.userId, this.audience, input.tool, input.itemId)
-      const [deletionFence] = await tx
-        .select({ accountId: accountDeletionFences.accountId })
-        .from(accountDeletionFences)
-        .where(eq(accountDeletionFences.accountId, input.accountId))
-        .limit(1)
-      if (deletionFence) return { ok: false, reason: 'account-deleting' as const }
-      // Lock por CHAVE (não por linha): a primeira reserva de um item novo não tem linha
-      // para o `FOR UPDATE` segurar, e duas abas reconciliando o mesmo item só-local
-      // batiam na unique com 500. Mesmo idioma do studio-submission.repository.
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`creation:${input.userId}:${input.tool}:${input.itemId}`}, 0))`,
-      )
-      const [existing] = await tx
-        .select({
-          revision: creations.revision,
-          id: creations.id,
-          accountId: creations.accountId,
-          formatVersion: creations.formatVersion,
-          pendingRevision: creations.pendingRevision,
-          pendingFormatVersion: creations.pendingFormatVersion,
-          pendingUnit: creations.pendingUnit,
-          pendingPaletteWrite: creations.pendingPaletteWrite,
-          lastReservedRevision: creations.lastReservedRevision,
-          bytes: creations.bytes,
-          storageRef: creations.storageRef,
-          kind: creations.kind,
-          parts: creations.parts,
-          deletedAt: creations.deletedAt,
-          studioSealReceipt: creations.studioSealReceipt,
-          pendingStudioSeal: creations.pendingStudioSeal,
-        })
-        .from(creations)
-        .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
-        .limit(1)
-        .for('update')
-
-      const actor = { userId: input.userId, accountId: input.accountId, audience: this.audience }
-      const studioOwner = { ...actor, itemId: input.itemId }
-      const studioAuthority =
-        input.tool === 'studio' ? await studioGeneration(tx, studioOwner) : null
-      const observedStudio =
-        input.tool === 'studio' ? studioHead(existing, studioAuthority) : undefined
-      if (input.studioSeal) {
-        if (
-          !observedStudio ||
-          (existing && existing.accountId !== input.accountId) ||
-          input.studioSeal.requirements.projectFormat !== input.formatVersion ||
-          (existing && hasStudioSealedStorage(existing) && !observedStudio.adopted)
+    this.coordinates(input.userId, input.accountId)
+    return this.write<CreationUploadReservation>(
+      async (tx) => {
+        // A quota é por PERFIL. Serializa a fotografia preliminar da reserva com os
+        // commits do mesmo perfil; o commit volta a conferir porque o PUT acontece
+        // fora desta transação.
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
         )
-          throw new StudioSealedWriteError('ticket-invalid')
-        checkStudioBase(observedStudio, input.baseRevision, input.studioSeal.baseGeneration)
-      } else {
-        if (observedStudio)
-          requireLegacyStudioWriter(observedStudio, existing?.pendingStudioSeal, input.now)
-        if (existing && hasStudioSealedStorage(existing)) throw new StudioStorageProtocolError()
-      }
-      const reservedPalette =
-        input.tool === PALETTE_LIBRARY_TOOL && input.itemId === PALETTE_LIBRARY_ITEM_ID
-      const authority = reservedPalette ? await paletteGeneration(tx, actor) : null
-      const observedPalette = reservedPalette ? paletteHead(existing, authority) : undefined
-      if (input.paletteWrite) {
-        if (!observedPalette || (existing && existing.accountId !== input.accountId))
-          throw new PintaPaletteWriteError('ticket-invalid')
-        checkPaletteBase(observedPalette, input.baseRevision, input.paletteWrite.baseGeneration)
-      } else if (observedPalette) {
-        requireLegacyPaletteWriter(observedPalette, existing?.pendingPaletteWrite, input.now)
-      }
-
-      if (existing?.pendingUnit) {
-        const expired = await expirePintaUnits(
+        await assertIndividualPinta(
           tx,
-          { userId: input.userId, accountId: input.accountId, audience: this.audience },
-          input.now,
-          true,
+          input.userId,
+          this.audience,
+          input.tool,
+          input.itemId,
+          this.selection,
         )
-        if (!expired.includes(existing.pendingUnit))
-          throw new PintaCausalError('operation-conflict', input.itemId)
-        existing.pendingFormatVersion = null
-      }
-      const formatVersion = input.formatVersion ?? 1
-      const floor = await inventoryFloor(tx, input.userId, this.audience, input.tool)
-      if (!input.paletteWrite && (input.maxReadFormatVersion ?? formatVersion) < floor)
-        return { ok: false, reason: 'client-outdated', requiredVersion: floor }
-      // Sob o mesmo lock da reserva: uma aba velha não cancela um upload novo em voo.
-      const requiredVersion = Math.max(
-        isStudioFormatTool(input.tool) ? STUDIO_PROJECT_FORMAT_VERSION : 1,
-        existing?.formatVersion ?? 1,
-        existing?.pendingFormatVersion ?? 1,
-      )
-      if (formatVersion < requiredVersion) {
-        return { ok: false, reason: 'client-outdated', requiredVersion }
-      }
-      const nextIdentity = classifyPintaPaletteLibraryCreation(input)
-      if (nextIdentity === 'invalid-partial') {
-        return { ok: false, reason: 'palette-library-identity' }
-      }
-      const currentIdentity = existing
-        ? classifyPintaPaletteLibraryCreation({
+        if (await this.accountClosed(tx, input.accountId))
+          return { ok: false, reason: 'account-deleting' as const }
+        // Lock por CHAVE (não por linha): a primeira reserva de um item novo não tem linha
+        // para o `FOR UPDATE` segurar, e duas abas reconciliando o mesmo item só-local
+        // batiam na unique com 500. Mesmo idioma do studio-submission.repository.
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation:${input.userId}:${input.tool}:${input.itemId}`}, 0))`,
+        )
+        const [existing] = await tx
+          .select({
+            revision: this.selection.tables.creations.revision,
+            id: this.selection.tables.creations.id,
+            accountId: this.selection.tables.creations.accountId,
+            formatVersion: this.selection.tables.creations.formatVersion,
+            pendingRevision: this.selection.tables.creations.pendingRevision,
+            pendingFormatVersion: this.selection.tables.creations.pendingFormatVersion,
+            pendingUnit: this.selection.tables.creations.pendingUnit,
+            pendingPaletteWrite: this.selection.tables.creations.pendingPaletteWrite,
+            lastReservedRevision: this.selection.tables.creations.lastReservedRevision,
+            bytes: this.selection.tables.creations.bytes,
+            storageRef: this.selection.tables.creations.storageRef,
+            kind: this.selection.tables.creations.kind,
+            parts: this.selection.tables.creations.parts,
+            deletedAt: this.selection.tables.creations.deletedAt,
+            studioSealReceipt: this.selection.tables.creations.studioSealReceipt,
+            pendingStudioSeal: this.selection.tables.creations.pendingStudioSeal,
+          })
+          .from(this.selection.tables.creations)
+          .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
+          .limit(1)
+          .for('update')
+
+        const actor = { userId: input.userId, accountId: input.accountId, audience: this.audience }
+        const studioOwner = { ...actor, itemId: input.itemId }
+        const studioAuthority =
+          input.tool === 'studio' ? await studioGeneration(tx, studioOwner, this.selection) : null
+        const observedStudio =
+          input.tool === 'studio' ? studioHead(existing, studioAuthority) : undefined
+        if (input.studioSeal) {
+          if (
+            !observedStudio ||
+            (existing && existing.accountId !== input.accountId) ||
+            input.studioSeal.requirements.projectFormat !== input.formatVersion ||
+            (existing && hasStudioSealedStorage(existing) && !observedStudio.adopted)
+          )
+            throw new StudioSealedWriteError('ticket-invalid')
+          checkStudioBase(observedStudio, input.baseRevision, input.studioSeal.baseGeneration)
+        } else {
+          if (observedStudio)
+            requireLegacyStudioWriter(observedStudio, existing?.pendingStudioSeal, input.now)
+          if (existing && hasStudioSealedStorage(existing)) throw new StudioStorageProtocolError()
+        }
+        const reservedPalette =
+          input.tool === PALETTE_LIBRARY_TOOL && input.itemId === PALETTE_LIBRARY_ITEM_ID
+        const authority = reservedPalette
+          ? await paletteGeneration(tx, actor, this.selection)
+          : null
+        const observedPalette = reservedPalette ? paletteHead(existing, authority) : undefined
+        if (input.paletteWrite) {
+          if (!observedPalette || (existing && existing.accountId !== input.accountId))
+            throw new PintaPaletteWriteError('ticket-invalid')
+          checkPaletteBase(observedPalette, input.baseRevision, input.paletteWrite.baseGeneration)
+        } else if (observedPalette) {
+          requireLegacyPaletteWriter(observedPalette, existing?.pendingPaletteWrite, input.now)
+        }
+
+        if (existing?.pendingUnit) {
+          const expired = await expirePintaUnits(
+            tx,
+            { userId: input.userId, accountId: input.accountId, audience: this.audience },
+            input.now,
+            true,
+            this.selection,
+          )
+          if (!expired.includes(existing.pendingUnit))
+            throw new PintaCausalError('operation-conflict', input.itemId)
+          existing.pendingFormatVersion = null
+        }
+        const formatVersion = input.formatVersion ?? 1
+        const floor = await inventoryFloor(
+          tx,
+          input.userId,
+          this.audience,
+          input.tool,
+          this.selection,
+        )
+        if (!input.paletteWrite && (input.maxReadFormatVersion ?? formatVersion) < floor)
+          return { ok: false, reason: 'client-outdated', requiredVersion: floor }
+        // Sob o mesmo lock da reserva: uma aba velha não cancela um upload novo em voo.
+        const requiredVersion = Math.max(
+          isStudioFormatTool(input.tool) ? STUDIO_PROJECT_FORMAT_VERSION : 1,
+          existing?.formatVersion ?? 1,
+          existing?.pendingFormatVersion ?? 1,
+        )
+        if (formatVersion < requiredVersion) {
+          return { ok: false, reason: 'client-outdated', requiredVersion }
+        }
+        const nextIdentity = classifyPintaPaletteLibraryCreation(input)
+        if (nextIdentity === 'invalid-partial') {
+          return { ok: false, reason: 'palette-library-identity' }
+        }
+        const currentIdentity = existing
+          ? classifyPintaPaletteLibraryCreation({
+              tool: input.tool,
+              itemId: input.itemId,
+              kind: existing.kind,
+            })
+          : null
+        if (
+          existing &&
+          currentIdentity !== nextIdentity &&
+          (currentIdentity === 'palette-library' || nextIdentity === 'palette-library')
+        ) {
+          return { ok: false, reason: 'palette-library-identity' }
+        }
+
+        const alive = existing !== undefined && existing.deletedAt === null
+        // PARTES: quais o item já tem (revisão corrente, viva e confirmada) e quais faltam. As
+        // conhecidas levam os bytes do servidor; as faltantes precisam vir com `bytes` (senão
+        // o cliente volta com eles — nada reservado até lá).
+        const committedParts = new Map<string, CreationPartRef>(
+          alive && existing.storageRef
+            ? confirmedParts({ ...existing, ...studioOwner, tool: input.tool }).parts.map(
+                (part) => [part.hash, part] as const,
+              )
+            : [],
+        )
+        if (input.studioSeal)
+          for (const part of input.parts ?? []) if (part.upload) committedParts.delete(part.hash)
+        // A revisão desta reserva (1 para linha nova; o contador NUNCA volta): é a chave no R2
+        // do manifesto e das partes que subirem agora.
+        const lastRevision = existing?.lastReservedRevision ?? 0
+        // Uma reserva de paletas deve ultrapassar a revisão publicada e a pendente,
+        // inclusive em linhas históricas com contador desalinhado.
+        const revision =
+          (reservedPalette || input.studioSeal
+            ? Math.max(lastRevision, existing?.revision ?? 0, existing?.pendingRevision ?? 0)
+            : lastRevision) + 1
+        const paletteTicket =
+          input.paletteWrite && observedPalette
+            ? newPaletteTicket(
+                observedPalette,
+                revision,
+                input.bytes,
+                input.itemUpdatedAt,
+                input.now,
+              )
+            : undefined
+        const resolved = resolveParts(input.parts ?? [], committedParts, revision)
+        if (resolved.unsized.length > 0) {
+          return { ok: false, reason: 'parts-need-bytes', hashes: resolved.unsized }
+        }
+        const totalBytes = input.bytes + resolved.all.reduce((sum, part) => sum + part.bytes, 0)
+        if (totalBytes > input.limits.maxItemBytes) return { ok: false, reason: 'item-bytes' }
+
+        // Quota DENTRO da transação (atômica com o lock): o total do perfil TROCA os bytes
+        // correntes deste item pelos novos (reenviar 20 MB por 20 MB não gasta 40).
+        const usage = await usageWith(tx, input.userId, this.audience, this.selection)
+        const currentBytes = alive && existing.storageRef ? existing.bytes : 0
+        if (usage.totalBytes - currentBytes + totalBytes > input.limits.maxTotalBytes) {
+          return { ok: false, reason: 'total-bytes' }
+        }
+        const committedAlive = alive && existing.storageRef !== null
+        // Projeta a contribuição desta linha: atualização comum troca 1 por 1;
+        // biblioteca troca 0 por 0; item novo soma conforme a identidade exata.
+        const currentItemCount =
+          committedAlive &&
+          !isPintaPaletteLibraryCreation({
             tool: input.tool,
             itemId: input.itemId,
             kind: existing.kind,
           })
-        : null
-      if (
-        existing &&
-        currentIdentity !== nextIdentity &&
-        (currentIdentity === 'palette-library' || nextIdentity === 'palette-library')
-      ) {
-        return { ok: false, reason: 'palette-library-identity' }
-      }
+            ? 1
+            : 0
+        const nextItemCount = nextIdentity === 'palette-library' ? 0 : 1
+        if (
+          usage.countByTool[input.tool] - currentItemCount + nextItemCount >
+          input.limits.maxItemsPerTool
+        ) {
+          return { ok: false, reason: 'items-per-tool' }
+        }
+        // A base é sempre comparada à revisão autoritativa, inclusive depois da compactação.
+        // Isso impede uma edição velha de ressuscitar uma lápide ou item já removido do índice.
+        const currentRevision = existing?.revision ?? 0
+        if (
+          !paletteTicket &&
+          !input.studioSeal &&
+          input.baseRevision !== undefined &&
+          input.baseRevision !== currentRevision
+        ) {
+          return { ok: false, reason: 'stale-base', currentRevision }
+        }
 
-      const alive = existing !== undefined && existing.deletedAt === null
-      // PARTES: quais o item já tem (revisão corrente, viva e confirmada) e quais faltam. As
-      // conhecidas levam os bytes do servidor; as faltantes precisam vir com `bytes` (senão
-      // o cliente volta com eles — nada reservado até lá).
-      const committedParts = new Map<string, CreationPartRef>(
-        alive && existing.storageRef
-          ? confirmedParts({ ...existing, ...studioOwner, tool: input.tool }).parts.map(
-              (part) => [part.hash, part] as const,
-            )
-          : [],
-      )
-      if (input.studioSeal)
-        for (const part of input.parts ?? []) if (part.upload) committedParts.delete(part.hash)
-      // A revisão desta reserva (1 para linha nova; o contador NUNCA volta): é a chave no R2
-      // do manifesto e das partes que subirem agora.
-      const lastRevision = existing?.lastReservedRevision ?? 0
-      // Uma reserva de paletas deve ultrapassar a revisão publicada e a pendente,
-      // inclusive em linhas históricas com contador desalinhado.
-      const revision =
-        (reservedPalette || input.studioSeal
-          ? Math.max(lastRevision, existing?.revision ?? 0, existing?.pendingRevision ?? 0)
-          : lastRevision) + 1
-      const paletteTicket =
-        input.paletteWrite && observedPalette
-          ? newPaletteTicket(observedPalette, revision, input.bytes, input.itemUpdatedAt, input.now)
-          : undefined
-      const resolved = resolveParts(input.parts ?? [], committedParts, revision)
-      if (resolved.unsized.length > 0) {
-        return { ok: false, reason: 'parts-need-bytes', hashes: resolved.unsized }
-      }
-      const totalBytes = input.bytes + resolved.all.reduce((sum, part) => sum + part.bytes, 0)
-      if (totalBytes > input.limits.maxItemBytes) return { ok: false, reason: 'item-bytes' }
-
-      // Quota DENTRO da transação (atômica com o lock): o total do perfil TROCA os bytes
-      // correntes deste item pelos novos (reenviar 20 MB por 20 MB não gasta 40).
-      const usage = await usageWith(tx, input.userId, this.audience)
-      const currentBytes = alive && existing.storageRef ? existing.bytes : 0
-      if (usage.totalBytes - currentBytes + totalBytes > input.limits.maxTotalBytes) {
-        return { ok: false, reason: 'total-bytes' }
-      }
-      const committedAlive = alive && existing.storageRef !== null
-      // Projeta a contribuição desta linha: atualização comum troca 1 por 1;
-      // biblioteca troca 0 por 0; item novo soma conforme a identidade exata.
-      const currentItemCount =
-        committedAlive &&
-        !isPintaPaletteLibraryCreation({
-          tool: input.tool,
-          itemId: input.itemId,
-          kind: existing.kind,
-        })
-          ? 1
-          : 0
-      const nextItemCount = nextIdentity === 'palette-library' ? 0 : 1
-      if (
-        usage.countByTool[input.tool] - currentItemCount + nextItemCount >
-        input.limits.maxItemsPerTool
-      ) {
-        return { ok: false, reason: 'items-per-tool' }
-      }
-      // A base é sempre comparada à revisão autoritativa, inclusive depois da compactação.
-      // Isso impede uma edição velha de ressuscitar uma lápide ou item já removido do índice.
-      const currentRevision = existing?.revision ?? 0
-      if (
-        !paletteTicket &&
-        !input.studioSeal &&
-        input.baseRevision !== undefined &&
-        input.baseRevision !== currentRevision
-      ) {
-        return { ok: false, reason: 'stale-base', currentRevision }
-      }
-
-      const nextFloor = pintaInventoryFloor(input.tool, input.kind, formatVersion)
-      if (nextFloor > floor) await raiseInventoryFloor(tx, input, this.audience, nextFloor)
-      const studioSealTicket =
-        input.studioSeal && observedStudio
-          ? newStudioTicket(
-              studioOwner,
-              observedStudio,
-              { ...input, revision },
-              input.studioSeal.requirements,
-              planStudioParts(resolved.all, resolved.missing),
-            )
-          : undefined
-      const receipt = {
-        ...(Math.max(floor, nextFloor) > 1 ? { inventoryFloor: Math.max(floor, nextFloor) } : {}),
-        ...(paletteTicket ? { paletteTicket } : {}),
-        ...(studioSealTicket ? { studioSealTicket } : {}),
-      }
-      if (paletteTicket) {
-        await authorizePaletteTransaction(tx)
-        await trackPaletteTicket(tx, actor, paletteTicket)
-      }
-      if (studioSealTicket) {
-        await authorizeStudioTransaction(tx)
-        await trackStudioSeal(tx, studioSealTicket)
-      }
-      const pending = {
-        pendingRevision: 0,
-        pendingInventoryReader:
-          input.maxReadFormatVersion === undefined
-            ? null
-            : { revision, version: input.maxReadFormatVersion },
-        pendingFormatVersion: formatVersion,
-        pendingPaletteWrite: paletteTicket ?? null,
-        pendingStudioSeal: studioSealTicket ?? null,
-        pendingBytes: totalBytes,
-        pendingName: input.name,
-        pendingKind: input.kind,
-        pendingItemUpdatedAt: input.itemUpdatedAt,
-        pendingThumb: input.thumb,
-        pendingParts: studioSealTicket ? null : resolved.all,
-        pendingContentFingerprint: input.contentFingerprint ?? null,
-      }
-      if (!existing) {
-        // Linha nova: as colunas "vivas" recebem os mesmos valores só porque são NOT NULL —
-        // a lista não a mostra (sem `storage_ref`) até o primeiro commit.
-        await tx.insert(creations).values({
-          id: randomUUID(),
-          userId: input.userId,
-          audience: this.audience,
-          accountId: input.accountId,
-          tool: input.tool,
-          itemId: input.itemId,
-          name: input.name,
-          kind: input.kind,
-          itemUpdatedAt: input.itemUpdatedAt,
-          revision: 0,
-          lastReservedRevision: 1,
-          ...pending,
-          pendingRevision: 1,
-          bytes: 0,
-          storageRef: null,
-          thumb: null,
-          parts: [],
-          deletedAt: null,
-          createdAt: input.now,
-          syncedAt: input.now,
-        })
+        const nextFloor = pintaInventoryFloor(input.tool, input.kind, formatVersion)
+        if (nextFloor > floor)
+          await raiseInventoryFloor(tx, input, this.audience, nextFloor, this.selection)
+        const studioSealTicket =
+          input.studioSeal && observedStudio
+            ? newStudioTicket(
+                studioOwner,
+                observedStudio,
+                { ...input, revision },
+                input.studioSeal.requirements,
+                planStudioParts(resolved.all, resolved.missing),
+              )
+            : undefined
+        const receipt = {
+          ...(Math.max(floor, nextFloor) > 1 ? { inventoryFloor: Math.max(floor, nextFloor) } : {}),
+          ...(paletteTicket ? { paletteTicket } : {}),
+          ...(studioSealTicket ? { studioSealTicket } : {}),
+        }
+        if (paletteTicket) {
+          await authorizePaletteTransaction(tx)
+          await trackPaletteTicket(tx, actor, paletteTicket, this.selection)
+        }
+        if (studioSealTicket) {
+          await authorizeStudioTransaction(tx)
+          await trackStudioSeal(tx, studioSealTicket, this.selection)
+        }
+        const pending = {
+          pendingRevision: 0,
+          pendingInventoryReader:
+            input.maxReadFormatVersion === undefined
+              ? null
+              : { revision, version: input.maxReadFormatVersion },
+          pendingFormatVersion: formatVersion,
+          pendingPaletteWrite: paletteTicket ?? null,
+          pendingStudioSeal: studioSealTicket ?? null,
+          pendingBytes: totalBytes,
+          pendingName: input.name,
+          pendingKind: input.kind,
+          pendingItemUpdatedAt: input.itemUpdatedAt,
+          pendingThumb: input.thumb,
+          pendingParts: studioSealTicket ? null : resolved.all,
+          pendingContentFingerprint: input.contentFingerprint ?? null,
+        }
+        if (!existing) {
+          // Linha nova: as colunas "vivas" recebem os mesmos valores só porque são NOT NULL —
+          // a lista não a mostra (sem `storage_ref`) até o primeiro commit.
+          await insertCreation(tx, this.selection, {
+            id: randomUUID(),
+            userId: input.userId,
+            audience: this.audience,
+            accountId: input.accountId,
+            tool: input.tool,
+            itemId: input.itemId,
+            name: input.name,
+            kind: input.kind,
+            itemUpdatedAt: input.itemUpdatedAt,
+            revision: 0,
+            lastReservedRevision: 1,
+            ...pending,
+            pendingRevision: 1,
+            bytes: 0,
+            storageRef: null,
+            thumb: null,
+            parts: [],
+            deletedAt: null,
+            createdAt: input.now,
+            syncedAt: input.now,
+          })
+          return {
+            ok: true,
+            revision: 1,
+            missingParts: studioSealTicket ? [] : resolved.missing,
+            ...receipt,
+          }
+        }
+        // Contador que NUNCA volta: mesmo com uma reserva em voo (ou depois de apagar e
+        // ressuscitar), a próxima ganha número — e chave no R2 — novos.
+        await tx
+          .update(this.selection.tables.creations)
+          .set({ ...pending, pendingRevision: revision, lastReservedRevision: revision })
+          .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
         return {
           ok: true,
-          revision: 1,
+          revision,
           missingParts: studioSealTicket ? [] : resolved.missing,
           ...receipt,
         }
-      }
-      // Contador que NUNCA volta: mesmo com uma reserva em voo (ou depois de apagar e
-      // ressuscitar), a próxima ganha número — e chave no R2 — novos.
-      await tx
-        .update(creations)
-        .set({ ...pending, pendingRevision: revision, lastReservedRevision: revision })
-        .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
-      return {
-        ok: true,
-        revision,
-        missingParts: studioSealTicket ? [] : resolved.missing,
-        ...receipt,
-      }
-    })
+      },
+      async (tx, identity, result) => {
+        if (result.ok && this.selection.kind === 'legacy')
+          await bindNewLearningCreation(tx, identity, input, input.now)
+      },
+    )
   }
 
   async commit(input: {
@@ -911,7 +1131,8 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     now: Date
     limits: CreationUploadInput['limits']
   }): Promise<CreationCommitResult> {
-    return this.db.transaction(async (tx) => {
+    this.coordinates(input.userId)
+    return this.write(async (tx) => {
       // Dois itens diferentes podem ter sido reservados antes de qualquer PUT. O
       // lock por PERFIL faz os commits entrarem um por vez e torna a quota final
       // atômica; confiar só na reserva permitiria confirmar todos os tickets.
@@ -920,11 +1141,18 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       )
       const [row] = await tx
         .select()
-        .from(creations)
-        .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
+        .from(this.selection.tables.creations)
+        .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
         .limit(1)
         .for('update')
-      await assertIndividualPinta(tx, input.userId, this.audience, input.tool, input.itemId)
+      await assertIndividualPinta(
+        tx,
+        input.userId,
+        this.audience,
+        input.tool,
+        input.itemId,
+        this.selection,
+      )
       const reservedPalette =
         input.tool === PALETTE_LIBRARY_TOOL && input.itemId === PALETTE_LIBRARY_ITEM_ID
       const owner = { userId: input.userId, audience: this.audience } as const
@@ -934,7 +1162,9 @@ export class DrizzleCreationsRepository implements CreationsRepository {
         ? { ...studioScope, accountId: studioProof.ticket.scope.accountId }
         : undefined
       const studioAuthority =
-        input.tool === 'studio' ? await studioGeneration(tx, studioOwner ?? studioScope) : null
+        input.tool === 'studio'
+          ? await studioGeneration(tx, studioOwner ?? studioScope, this.selection)
+          : null
       const observedStudio = input.tool === 'studio' ? studioHead(row, studioAuthority) : undefined
       const studioProofSha256 = studioProof
         ? createHash('sha256').update(canonicalJson(studioProof)).digest('hex')
@@ -948,7 +1178,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           studioProof.ticket.revision !== input.revision
         )
           throw new StudioSealedWriteError('ticket-invalid')
-        await ensureStudioAccount(tx, studioOwner.accountId)
+        await this.studioAccount(tx, studioOwner.accountId)
         if (
           observedStudio.exists &&
           observedStudio.adopted &&
@@ -985,7 +1215,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       } else if (observedStudio) {
         requireLegacyStudioWriter(observedStudio, row?.pendingStudioSeal, input.now, input.revision)
       }
-      const authority = reservedPalette ? await paletteGeneration(tx, owner) : null
+      const authority = reservedPalette ? await paletteGeneration(tx, owner, this.selection) : null
       const observedPalette = reservedPalette ? paletteHead(row, authority) : undefined
       const proof = input.paletteProof
       const actor = proof ? { ...owner, accountId: proof.accountId } : undefined
@@ -997,7 +1227,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           input.revision !== proof.ticket.revision
         )
           throw new PintaPaletteWriteError('ticket-invalid')
-        await ensurePaletteAccount(tx, actor.accountId)
+        await this.paletteAccount(tx, actor.accountId)
         const sealed = pintaPaletteBlobKey(actor, proof.ticket, 'sealed')
         if (
           row.revision === input.revision &&
@@ -1034,14 +1264,8 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
       if (row?.pendingUnit) throw new PintaCausalError('operation-conflict', input.itemId)
       if (!row) return { ok: false }
-      if (input.pintaLessonProof) {
-        const [fence] = await tx
-          .select({ accountId: accountDeletionFences.accountId })
-          .from(accountDeletionFences)
-          .where(eq(accountDeletionFences.accountId, row.accountId))
-          .limit(1)
-        if (fence) return { ok: false, reason: 'account-deleting' as const }
-      }
+      if (input.pintaLessonProof && (await this.accountClosed(tx, row.accountId)))
+        return { ok: false, reason: 'account-deleting' as const }
       const lessonSeal = authorizePintaLessonSeal(toRecord(row), {
         ...input,
         audience: this.audience,
@@ -1068,15 +1292,21 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       ) {
         return { ok: false }
       }
-      const floor = await inventoryFloor(tx, input.userId, this.audience, input.tool)
+      const floor = await inventoryFloor(
+        tx,
+        input.userId,
+        this.audience,
+        input.tool,
+        this.selection,
+      )
       if (!proof && (reservedReader(row) ?? row.pendingFormatVersion ?? 1) < floor) {
         await tx
-          .update(creations)
+          .update(this.selection.tables.creations)
           .set({ ...clearPending(), pendingStudioSeal: null })
-          .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
+          .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
         return { ok: false, reason: 'client-outdated', requiredVersion: floor }
       }
-      const usage = await usageWith(tx, input.userId, this.audience)
+      const usage = await usageWith(tx, input.userId, this.audience, this.selection)
       const committedAlive = row.deletedAt === null && row.storageRef !== null
       const currentBytes = committedAlive ? row.bytes : 0
       const overBytes =
@@ -1093,9 +1323,9 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           (currentIdentity === 'palette-library' || pendingIdentity === 'palette-library'))
       if (invalidIdentity) {
         await tx
-          .update(creations)
+          .update(this.selection.tables.creations)
           .set({ ...clearPending(), pendingStudioSeal: null })
-          .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
+          .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
         return { ok: false, reason: 'palette-library-identity' }
       }
       const currentItemCount = committedAlive && currentIdentity !== 'palette-library' ? 1 : 0
@@ -1108,9 +1338,9 @@ export class DrizzleCreationsRepository implements CreationsRepository {
         // um `commit(N)` que chegasse depois de a criança abrir espaço promoveria uma chave
         // inexistente. Limpa o pendente — o cliente reserva de novo (revisão nova).
         await tx
-          .update(creations)
+          .update(this.selection.tables.creations)
           .set({ ...clearPending(), pendingStudioSeal: null })
-          .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
+          .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
         return { ok: false, reason: overBytes ? 'total-bytes' : 'items-per-tool' }
       }
       // PARTES: as que a reserva exigia e o item ainda não tinha precisam ter sido PUTadas
@@ -1130,9 +1360,9 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       )
       if (formatVersion < requiredVersion) {
         await tx
-          .update(creations)
+          .update(this.selection.tables.creations)
           .set({ ...clearPending(), pendingStudioSeal: null })
-          .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
+          .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
         return { ok: false, reason: 'client-outdated', requiredVersion }
       }
       const committed = row.deletedAt === null && row.storageRef ? confirmedParts(row).parts : []
@@ -1159,7 +1389,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
             ? pintaPaletteBlobKey(actor, proof.ticket, 'sealed')
             : lessonSeal.storageRef
       const publish = tx
-        .update(creations)
+        .update(this.selection.tables.creations)
         .set({
           revision: input.revision,
           causalManifest: null,
@@ -1185,11 +1415,11 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           deletedAt: null,
           syncedAt: input.now,
         })
-        .where(whereItem(input.userId, input.tool, input.itemId, this.audience))
+        .where(whereItem(input.userId, input.tool, input.itemId, this.audience, this.selection))
       const previous = row.storageRef && row.storageRef !== storageRef ? row.storageRef : null
       if (studioProof && studioOwner) {
         const generation = studioAuthority ?? randomUUID()
-        await publishStudioGeneration(tx, studioOwner, generation)
+        await publishStudioGeneration(tx, studioOwner, generation, this.selection)
         const [published] = await publish.returning()
         if (!published) throw new StudioSealedWriteError('ticket-invalid')
         await retireStudioRevision(
@@ -1198,6 +1428,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           { storageRef: previous, revision: row.revision, parts: committed },
           pendingParts,
           input.now,
+          this.selection,
         )
         return {
           ok: true,
@@ -1213,10 +1444,18 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
       if (actor) {
         const generation = authority ?? randomUUID()
-        await publishPaletteGeneration(tx, actor, generation)
+        await publishPaletteGeneration(tx, actor, generation, this.selection)
         const [published] = await publish.returning()
         if (!published) throw new PintaPaletteWriteError('ticket-invalid')
-        await retirePintaPointer(tx, actor, input.itemId, row.revision, previous, input.now)
+        await retirePintaPointer(
+          tx,
+          actor,
+          input.itemId,
+          row.revision,
+          previous,
+          input.now,
+          this.selection,
+        )
         return {
           ok: true,
           alreadyCommitted: false,
@@ -1228,7 +1467,8 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
       await publish
       const nextFloor = pintaInventoryFloor(input.tool, row.pendingKind, formatVersion)
-      if (nextFloor > floor) await raiseInventoryFloor(tx, row, this.audience, nextFloor)
+      if (nextFloor > floor)
+        await raiseInventoryFloor(tx, row, this.audience, nextFloor, this.selection)
       const nextSet = new Set(pendingParts.map((part) => part.hash))
       return {
         ok: true,
@@ -1249,32 +1489,33 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     paletteWrite?: PintaPaletteBase & { accountId: string },
     studioSeal?: StudioSealedBase & { accountId: string },
   ): ReturnType<CreationsRepository['softDelete']> {
-    return this.db.transaction(async (tx) => {
+    this.coordinates(userId)
+    return this.write(async (tx) => {
       if (tool === 'pinta' || tool === 'studio')
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${userId}`}, 0))`,
         )
-      await assertIndividualPinta(tx, userId, this.audience, tool, itemId)
-      const floor = await inventoryFloor(tx, userId, this.audience, tool)
+      await assertIndividualPinta(tx, userId, this.audience, tool, itemId, this.selection)
+      const floor = await inventoryFloor(tx, userId, this.audience, tool, this.selection)
       const [row] = await tx
         .select({
-          storageRef: creations.storageRef,
-          id: creations.id,
-          parts: creations.parts,
-          accountId: creations.accountId,
-          pendingUnit: creations.pendingUnit,
-          revision: creations.revision,
-          deletedAt: creations.deletedAt,
-          formatVersion: creations.formatVersion,
-          pendingFormatVersion: creations.pendingFormatVersion,
-          pendingRevision: creations.pendingRevision,
-          pendingPaletteWrite: creations.pendingPaletteWrite,
-          studioSealReceipt: creations.studioSealReceipt,
-          pendingStudioSeal: creations.pendingStudioSeal,
-          bytes: creations.bytes,
+          storageRef: this.selection.tables.creations.storageRef,
+          id: this.selection.tables.creations.id,
+          parts: this.selection.tables.creations.parts,
+          accountId: this.selection.tables.creations.accountId,
+          pendingUnit: this.selection.tables.creations.pendingUnit,
+          revision: this.selection.tables.creations.revision,
+          deletedAt: this.selection.tables.creations.deletedAt,
+          formatVersion: this.selection.tables.creations.formatVersion,
+          pendingFormatVersion: this.selection.tables.creations.pendingFormatVersion,
+          pendingRevision: this.selection.tables.creations.pendingRevision,
+          pendingPaletteWrite: this.selection.tables.creations.pendingPaletteWrite,
+          studioSealReceipt: this.selection.tables.creations.studioSealReceipt,
+          pendingStudioSeal: this.selection.tables.creations.pendingStudioSeal,
+          bytes: this.selection.tables.creations.bytes,
         })
-        .from(creations)
-        .where(whereItem(userId, tool, itemId, this.audience))
+        .from(this.selection.tables.creations)
+        .where(whereItem(userId, tool, itemId, this.audience, this.selection))
         .limit(1)
         .for('update')
       const reservedPalette = tool === PALETTE_LIBRARY_TOOL && itemId === PALETTE_LIBRARY_ITEM_ID
@@ -1284,7 +1525,9 @@ export class DrizzleCreationsRepository implements CreationsRepository {
         ? { ...studioScope, accountId: studioSeal.accountId }
         : undefined
       const studioAuthority =
-        tool === 'studio' ? await studioGeneration(tx, studioOwner ?? studioScope) : null
+        tool === 'studio'
+          ? await studioGeneration(tx, studioOwner ?? studioScope, this.selection)
+          : null
       const observedStudio = tool === 'studio' ? studioHead(row, studioAuthority) : undefined
       if (studioSeal && studioOwner) {
         if (
@@ -1293,7 +1536,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           (row && hasStudioSealedStorage(row) && !observedStudio.adopted)
         )
           throw new StudioSealedWriteError('ticket-invalid')
-        await ensureStudioAccount(tx, studioOwner.accountId)
+        await this.studioAccount(tx, studioOwner.accountId)
         checkStudioBase(observedStudio, baseRevision, studioSeal.baseGeneration)
         if (!row || (!observedStudio.exists && row.pendingRevision === null)) {
           return {
@@ -1310,13 +1553,13 @@ export class DrizzleCreationsRepository implements CreationsRepository {
         if (observedStudio) requireLegacyStudioWriter(observedStudio, row?.pendingStudioSeal, now)
         if (row && hasStudioSealedStorage(row)) throw new StudioStorageProtocolError()
       }
-      const authority = reservedPalette ? await paletteGeneration(tx, owner) : null
+      const authority = reservedPalette ? await paletteGeneration(tx, owner, this.selection) : null
       const observed = reservedPalette ? paletteHead(row, authority) : undefined
       const actor = paletteWrite ? { ...owner, accountId: paletteWrite.accountId } : undefined
       if (paletteWrite && actor) {
         if (!observed || (row && row.accountId !== actor.accountId))
           throw new PintaPaletteWriteError('ticket-invalid')
-        await ensurePaletteAccount(tx, actor.accountId)
+        await this.paletteAccount(tx, actor.accountId)
         checkPaletteBase(observed, baseRevision, paletteWrite.baseGeneration)
         if (!row || (!observed.exists && row.pendingRevision === null))
           return {
@@ -1342,6 +1585,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           { userId, accountId: row.accountId, audience: this.audience },
           now,
           true,
+          this.selection,
         )
         if (!expired.includes(row.pendingUnit))
           throw new PintaCausalError('operation-conflict', itemId)
@@ -1361,7 +1605,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       const confirmedStudio =
         studioOwner && row.storageRef ? confirmedParts({ ...row, ...studioOwner, tool }) : undefined
       await tx
-        .update(creations)
+        .update(this.selection.tables.creations)
         .set({
           deletedAt: row.deletedAt ?? now,
           causalManifest: null,
@@ -1381,16 +1625,17 @@ export class DrizzleCreationsRepository implements CreationsRepository {
           thumb: null,
           syncedAt: now,
         })
-        .where(whereItem(userId, tool, itemId, this.audience))
+        .where(whereItem(userId, tool, itemId, this.audience, this.selection))
       if (studioOwner) {
         const generation = randomUUID()
-        await publishStudioGeneration(tx, studioOwner, generation)
+        await publishStudioGeneration(tx, studioOwner, generation, this.selection)
         await retireStudioRevision(
           tx,
           studioOwner,
           { ...row, parts: confirmedStudio?.parts ?? [] },
           [],
           now,
+          this.selection,
         )
         return {
           ok: true,
@@ -1403,8 +1648,16 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
       if (actor) {
         const generation = randomUUID()
-        await publishPaletteGeneration(tx, actor, generation)
-        await retirePintaPointer(tx, actor, itemId, row.revision, row.storageRef, now)
+        await publishPaletteGeneration(tx, actor, generation, this.selection)
+        await retirePintaPointer(
+          tx,
+          actor,
+          itemId,
+          row.revision,
+          row.storageRef,
+          now,
+          this.selection,
+        )
         return {
           ok: true,
           deleted: row.deletedAt === null && row.storageRef !== null,
@@ -1423,6 +1676,55 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
     })
   }
+}
+
+export class DrizzleCreationsRepository extends CreationSqlStore {
+  constructor(db: Database, audience: CourseAudience = 'kids') {
+    super(db, audience, { kind: 'legacy' })
+  }
+}
+
+/** Primitiva interna. A porta nativa deriva todos os IDs de proprietário da prova atual. */
+export function learningCreationStore(
+  db: Database,
+  input: LearningStorageContext,
+  clock: () => Date,
+): Pick<
+  DrizzleCreationsRepository,
+  | 'listPage'
+  | 'get'
+  | 'usage'
+  | 'reserveUpload'
+  | 'commit'
+  | 'softDelete'
+  | 'getPaletteHead'
+  | 'getPaletteTicket'
+  | 'getStudioSealHead'
+  | 'getStudioSealTicket'
+> {
+  const context = LearningStorageContextSchema.parse(input)
+  assertLearningCreationWindow(context)
+  return new CreationSqlStore(db, learningAudience(context.kind), {
+    kind: 'subject',
+    context,
+    clock,
+  })
+}
+
+/** Store físico novo: sem fallback para a fonte ou reaproveitamento de um endereço antigo. */
+export function canonicalLearningCreationStore(
+  db: Database,
+  input: LearningStorageContext,
+  clock: () => Date,
+): ReturnType<typeof learningCreationStore> {
+  const context = LearningStorageContextSchema.parse(input)
+  assertLearningCreationWindow(context)
+  return new CreationSqlStore(db, learningAudience(context.kind), {
+    kind: 'subject',
+    context,
+    clock,
+    canonical: true,
+  })
 }
 
 /**
@@ -1471,7 +1773,9 @@ export async function usageWith(
   db: Pick<Database, 'select'>,
   userId: string,
   audience: CourseAudience,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ): Promise<CreationUsage> {
+  const creations = selection.tables.creations
   const rows = await db
     .select({
       tool: creations.tool,
@@ -1487,7 +1791,7 @@ export async function usageWith(
       and(
         eq(creations.userId, userId),
         eq(creations.audience, audience),
-        aliveCommittedCreations(),
+        aliveCommittedCreations(selection),
       ),
     )
     .groupBy(creations.tool)

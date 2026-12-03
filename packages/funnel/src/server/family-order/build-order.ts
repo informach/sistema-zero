@@ -80,6 +80,8 @@ export function buildFamilyOrder(
         `Aceite dos termos ausente ou diferente para "${item.description}".`,
       )
     const recurring = item.pricingMode === 'subscription'
+    if (item.libraryBinding && input.libraryIds[item.libraryBinding.slug] !== item.libraryBinding.libraryId)
+      throw new FamilyOrderValidationError('A biblioteca resolvida difere do destino congelado na cotação.')
     let delivery: PurchasedOfferComponent['delivery']
     try {
       delivery = benefitDelivery({

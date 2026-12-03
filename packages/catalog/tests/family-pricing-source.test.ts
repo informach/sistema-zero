@@ -4,11 +4,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { calculateSchedulePrice } from '@sistemazero/core/family-commerce'
 import {
+  buildFamilyLibraryPriceDrafts,
   buildFamilyPriceDrafts,
   FamilyPricingSourceSchema,
   familyPricingSource,
   simulateFamilyPriceDrafts,
 } from '../src/domain/pricing/pricing-table'
+import { libraryIdentityFixture } from './support/family-library-fixture'
 
 const now = '2026-11-29T12:00:00.000Z'
 function drafts() {
@@ -80,9 +82,17 @@ describe('fonte comercial familiar do catálogo', () => {
   })
 
   test('biblioteca cobre seu acervo dinâmico sem ampliar a capacidade do plano familiar', () => {
-    const libraries = drafts().filter((offer) => offer.benefits.library !== null)
-    expect(libraries).toHaveLength(4)
+    const identity = libraryIdentityFixture(randomUUID(), 'matematica', 'Matemática')
+    const libraries = buildFamilyLibraryPriceDrafts(identity, {
+      scheduleIdForCode: () => randomUUID(),
+      version: 1,
+      validFrom: now,
+    })
+    expect(drafts().some((offer) => offer.benefits.library !== null)).toBe(false)
+    expect(libraries).toHaveLength(2)
+    expect(libraries.map((offer) => offer.schedule.bands[0]?.unitPriceCents)).toEqual([1990, 19900])
     for (const library of libraries) {
+      expect(library.library).toEqual(identity)
       expect(library.benefits.libraryProfileCapacity).toBe(2)
       expect(library.benefits.familyProfileCapacity).toBe(0)
       expect(library.benefits.additionalProfileCapacity).toBe(0)
@@ -122,7 +132,7 @@ describe('fonte comercial familiar do catálogo', () => {
 
   test('rascunhos não publicam hipóteses, preservam extra e recusam identidades repetidas', () => {
     const all = drafts()
-    expect(all).toHaveLength(13)
+    expect(all).toHaveLength(9)
     expect(
       all.every(
         (offer) => offer.approvalState === 'hypothesis' && offer.publicationState === 'draft',

@@ -4,7 +4,10 @@ import type { CourseDetailView } from '@/lib/types'
 import { getUserDisplayName } from '@/lib/user-display'
 import type { RatingViewer } from './course-rating-flow'
 export function LessonOutlineContent(props: {
-  course: Pick<CourseDetailView, 'title' | 'slug' | 'progress' | 'myRating' | 'modules'>
+  course: Pick<
+    CourseDetailView,
+    'title' | 'slug' | 'progress' | 'myRating' | 'modules' | 'ratingState'
+  >
   courseHref: string
   currentLessonId: string
   shareUrl: string | null

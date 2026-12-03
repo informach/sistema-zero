@@ -68,10 +68,25 @@ test('consulta privada conserva seleção, token e identidade publicada sem prom
   expect(result.answer).toEqual(f.reply)
   expect(Object.isFrozen(result.answer.entries)).toBe(true)
   expect(result.assertCurrent()).toBe(f.base)
+  expect(result.deadline).toBe(f.base + 2000)
   f.state.now = f.base + 2000
   expect(() => result.assertCurrent()).toThrow(FamilyLibrarySourceUnavailableError)
   f.state.now = f.base
   expect(() => result.assertCurrent()).toThrow(FamilyLibrarySourceUnavailableError)
+})
+test('prazo privado conserva o início do RPC mesmo quando o produtor começa sua janela depois', async () => {
+  const f = fixture()
+  f.state.elapsed = 500
+  f.state.reply = {
+    ...f.reply,
+    checkedAt: new Date(f.base + 500).toISOString(),
+    validUntil: new Date(f.base + 2500).toISOString(),
+  }
+  const proof = await f.client.read(f.query)
+  expect(proof.deadline).toBe(f.base + 2000)
+  expect(Reflect.set(proof, 'deadline', f.base + 2500)).toBe(false)
+  f.state.now = f.base + 2000
+  expect(() => proof.assertCurrent()).toThrow(FamilyLibrarySourceUnavailableError)
 })
 test('ausência explicitamente medida é diferente de queda, echo inválido, digest divergente ou fonte vencida', async () => {
   const known = fixture()

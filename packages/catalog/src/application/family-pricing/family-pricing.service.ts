@@ -1,4 +1,5 @@
 import { PrepareFamilyCatalogCommandSchema } from '@sistemazero/core/family-commerce'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../domain/pricing/family-catalog'
 import {
@@ -26,6 +27,9 @@ export class FamilyPricingService {
   }
   source() {
     return familyCatalogSourceView(() => crypto.randomUUID(), this.clock())
+  }
+  librarySource(libraryId: unknown) {
+    return this.repository.librarySource(parseCommand(IdentityUuidSchema, libraryId), this.clock())
   }
   /** Tabelas preparadas (parceria, instituições, oficinas): leitura, sem publicação na F1. */
   prepared() {

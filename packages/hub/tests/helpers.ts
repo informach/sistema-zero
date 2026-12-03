@@ -1,4 +1,9 @@
 import { randomUUID } from 'node:crypto'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import { z } from 'zod'
 import { AccessResolutionService } from '../src/application/access/access-resolution.service'
 import { AttachmentService } from '../src/application/attachments/attachment.service'
@@ -104,7 +109,8 @@ export function buildApp(
   // O create de tópico/comentário vincula anexos atomicamente (espelha o repo Drizzle).
   threadRepo.attachments = attachmentRepo
   const processedWebhookRepo = new InMemoryProcessedWebhookRepository()
-  const members = new FakeMembersGateway()
+  const clock = opts.clock ?? (() => new Date())
+  const members = new FakeMembersGateway(clock)
   const internalToken = opts.internalToken ?? TEST_INTERNAL_API_TOKEN
   const cache = new MicroCache<{
     granted: Set<string>
@@ -118,7 +124,6 @@ export function buildApp(
     wallRepo,
     new MicroCache<boolean>(opts.accessCacheTtlMs ?? 0),
   )
-  const clock = opts.clock ?? (() => new Date())
   const showcaseService = () =>
     new ShowcaseService(repo, threadRepo, members, clock, () => randomUUID(), access, {
       channelSlug: opts.showcaseWallChannelSlug ?? 'parede',
@@ -256,6 +261,8 @@ export function adminHeaders(extra: Record<string, string> = {}): Record<string,
     'x-auth-user-id': '11111111-1111-1111-1111-111111111111',
     'x-auth-user-role': 'admin',
     'x-auth-user-status': 'active',
+    [REGULAR_SESSION_HEADER]: '90000000-0000-4000-8000-000000000003',
+    [SESSION_EXPIRATION_HEADER]: '2099-01-01T00:00:00.000Z',
     'x-internal-token': TEST_INTERNAL_API_TOKEN,
     ...extra,
   }
@@ -271,6 +278,10 @@ export function studentHeaders(
     'x-auth-user-id': userId,
     'x-auth-user-role': 'customer',
     'x-auth-user-status': 'active',
+    ...(extra[KIDS_IDENTITY_HEADERS.context] === 'student'
+      ? { [KIDS_IDENTITY_HEADERS.sessionId]: '90000000-0000-4000-8000-000000000004' }
+      : { [REGULAR_SESSION_HEADER]: '90000000-0000-4000-8000-000000000003' }),
+    [SESSION_EXPIRATION_HEADER]: '2099-01-01T00:00:00.000Z',
     'x-internal-token': TEST_INTERNAL_API_TOKEN,
     ...extra,
   }
@@ -385,3 +396,5 @@ export async function readStudioReserved(response: Pick<Response, 'json'>) {
 export async function readStudioPublication(response: Pick<Response, 'json'>) {
   return z.object({ thread: studioThreadSchema, deduped: z.boolean() }).parse(await response.json())
 }
+
+export { TEST_SHOWCASE_COURSE_ID } from './fakes/in-memory'

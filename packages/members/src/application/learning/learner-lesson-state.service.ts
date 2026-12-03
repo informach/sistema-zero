@@ -12,7 +12,7 @@ import type { LearningLessonStateRepository } from '../../domain/ports/learning-
 import type { LearningSectionFactsReader } from '../../domain/ports/learning-section-facts-reader.port'
 import type { LearnerSectionProgressionService } from './learner-section-progression.service'
 
-/** Called with content authorized by the server. Aggregate progress and reward delivery are separate effects. */
+/** Recebe conteúdo autorizado no servidor; a conclusão e seu prêmio são um único efeito de persistência. */
 export class LearnerLessonStateService {
   constructor(
     private readonly deps: {
@@ -36,10 +36,10 @@ export class LearnerLessonStateService {
           facts.structure.legacyLayout ? undefined : sectionProgress,
         ),
       )
-    const firstCompletion = await this.deps.states.complete(context, lesson.id, facts.publication)
+    const completion = await this.deps.states.complete(context, lesson.id, facts.publication)
     const state = await this.deps.states.read(context, lesson.id)
     if (!state.completedAt) throw new LearningConflictError()
-    return { firstCompletion, completedAt: state.completedAt, sectionProgress }
+    return { ...completion, completedAt: state.completedAt, sectionProgress }
   }
 
   async savePosition(

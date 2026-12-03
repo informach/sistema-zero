@@ -43,7 +43,13 @@ import { SpokenChip } from '@/components/admin/spoken-chip'
 import { StatusBadge } from '@/components/admin/status-badge'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { CourseProgressCard, ToolUsageGrid } from '@/components/members/usage-cards'
+import { useAdminLearningHistory } from '@/components/members/use-admin-learning-history'
 import { MoreMenu, type MoreMenuItem } from '@/components/professor/more-menu'
+import {
+  AdminCertificateHistorySchema,
+  AdminRatingHistorySchema,
+  completeAdminHistoryQuery,
+} from '@/lib/admin-learning-history'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { dateInputToSaoPauloEndOfDayIso } from '@/lib/dates'
 import { entitlementBadge } from '@/lib/entitlement-status'
@@ -1160,16 +1166,21 @@ function CertificatesTab(props: CertificatesTabProps) {
       <CertificateRecords
         key={fullHistory ? 'all' : 'scoped'}
         {...props}
-        historyQuery={fullHistory ? '' : props.historyQuery}
+        historyQuery={
+          fullHistory ? completeAdminHistoryQuery(props.historyQuery) : props.historyQuery
+        }
       />
     </div>
   )
 }
 
 function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesTabProps) {
-  const { data, loading, error, reload } = useSection<{ certificates: MemberCertificateView[] }>(
+  const history = useAdminLearningHistory<MemberCertificateView>(
     `/api/members/${learnerId}/certificates${historyQuery}`,
+    learnerId,
+    AdminCertificateHistorySchema,
   )
+  const { records: certs, loading, error, reload } = history
   const [busyId, setBusyId] = useState<string | null>(null)
   const { confirm, confirmDialog } = useConfirm()
 
@@ -1199,11 +1210,12 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
     })
   }
 
-  if (loading || error) return <SectionState loading={loading} error={error} />
-  const certs = data?.certificates ?? []
+  if (certs.length === 0 && (loading || error))
+    return <SectionState loading={loading} error={error} />
   if (certs.length === 0)
     return (
       <Card className="py-8 text-center text-muted-foreground text-sm">
+        <HistoryClassificationNotice state={history.legacyState} />
         Nenhum certificado emitido.
       </Card>
     )
@@ -1211,6 +1223,7 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
   return (
     <Card>
       {confirmDialog}
+      <HistoryClassificationNotice state={history.legacyState} />
       <Table>
         <TableHeader>
           <TableRow>
@@ -1255,24 +1268,35 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
           ))}
         </TableBody>
       </Table>
+      <HistoryPagination
+        loading={loading}
+        error={error}
+        hasMore={Boolean(history.nextCursor)}
+        onMore={history.loadMore}
+      />
     </Card>
   )
 }
 
 function RatingsTab({ learnerId, historyQuery }: { learnerId: string; historyQuery: string }) {
-  const { data, loading, error } = useSection<{ ratings: MemberRatingView[] }>(
+  const history = useAdminLearningHistory<MemberRatingView>(
     `/api/members/${learnerId}/ratings${historyQuery}`,
+    learnerId,
+    AdminRatingHistorySchema,
   )
-  if (loading || error) return <SectionState loading={loading} error={error} />
-  const ratings = data?.ratings ?? []
+  const { records: ratings, loading, error } = history
+  if (ratings.length === 0 && (loading || error))
+    return <SectionState loading={loading} error={error} />
   if (ratings.length === 0)
     return (
       <Card className="py-8 text-center text-muted-foreground text-sm">
+        <HistoryClassificationNotice state={history.legacyState} />
         Nenhuma avaliação de curso ainda.
       </Card>
     )
   return (
     <div className="space-y-3">
+      <HistoryClassificationNotice state={history.legacyState} />
       {ratings.map((r) => (
         <Card key={r.courseId} className="space-y-1 p-4">
           <div className="flex items-center justify-between gap-2">
@@ -1283,6 +1307,48 @@ function RatingsTab({ learnerId, historyQuery }: { learnerId: string; historyQue
           <div className="text-muted-foreground text-xs">{formatDate(r.updatedAt)}</div>
         </Card>
       ))}
+      <HistoryPagination
+        loading={loading}
+        error={error}
+        hasMore={Boolean(history.nextCursor)}
+        onMore={history.loadMore}
+      />
+    </div>
+  )
+}
+
+function HistoryClassificationNotice({ state }: { state: 'known' | 'classification_pending' }) {
+  return state === 'classification_pending' ? (
+    <p role="status" className="p-3 text-muted-foreground text-sm">
+      Há registros antigos aguardando conferência de titularidade. Eles ainda não aparecem neste
+      histórico.
+    </p>
+  ) : null
+}
+
+function HistoryPagination({
+  loading,
+  error,
+  hasMore,
+  onMore,
+}: {
+  loading: boolean
+  error: string | null
+  hasMore: boolean
+  onMore: () => void
+}) {
+  return (
+    <div className="space-y-2 p-3 text-center">
+      {error ? (
+        <p role="alert" className="text-destructive text-sm">
+          {error}
+        </p>
+      ) : null}
+      {hasMore ? (
+        <Button variant="outline" size="sm" disabled={loading} onClick={onMore}>
+          {loading ? 'Carregando…' : error ? 'Tentar novamente' : 'Carregar mais'}
+        </Button>
+      ) : null}
     </div>
   )
 }

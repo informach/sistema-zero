@@ -46,7 +46,7 @@ jobs:
           command: |-
             bun run db:migrate
             bun test tests/db
-            bun test tests/proposta/p1-02.test.ts tests/proposta/p1-09-integrada.test.ts
+            bun test tests/proposta/p1-02.test.ts tests/proposta/p1-02-course-native.test.ts tests/proposta/p1-09-integrada.test.ts
           database_env:
             DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
             MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
@@ -138,7 +138,7 @@ jobs:
           package: packages/catalog
           port: '55432'
           databases: ''
-          command: bun test tests/db/family-pricing.test.ts tests/proposta/p1-04.test.ts
+          command: bun test tests/db/family-pricing.test.ts tests/db/family-library-preparation.test.ts tests/proposta/p1-04.test.ts
           database_env:
             FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
             FAMILY_PRICING_TEST_REQUIRED: '1'

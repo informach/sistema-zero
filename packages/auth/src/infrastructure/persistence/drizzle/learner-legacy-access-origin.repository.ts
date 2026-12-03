@@ -4,13 +4,12 @@ import {
   type LearnerLegacyAccessOriginScope,
   LearnerLegacyAccessOriginScopeSchema,
 } from '@sistemazero/core/learning-identity/legacy-access-origin'
-import { eq, sql } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import type { LearnerLegacyAccessOriginRepository } from '../../../domain/ports/learner-legacy-access-origin.port'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import type { Database } from './db'
-import { familyAccounts, profileCreationIntents } from './schema'
+import { readLearnerLegacyOriginContext } from './learner-legacy-access-origin-context'
 import { isSqlWindowFailure } from './sql-window-failure'
-import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
 
 /** Estudo e origem financeira V1 factual no mesmo snapshot; nenhum criador/delegador vira licença. */
 export class DrizzleLearnerLegacyAccessOriginRepository
@@ -38,49 +37,23 @@ export class DrizzleLearnerLegacyAccessOriginRepository
             sql`select set_config('statement_timeout',${`${deadline - assertCurrent()}ms`},true)`,
           )
           const at = new Date(start),
-            actor = request.actor,
-            session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, at),
-            scope = session
-              ? await readCurrentStudyAuthorization(tx, actor.userId, actor.profileId, session, at)
-              : null
+            scope = await readLearnerLegacyOriginContext(
+              tx,
+              request.actor,
+              at,
+              async (validUntil) => {
+                if (validUntil) deadline = Math.min(deadline, validUntil.getTime())
+                assertCurrent()
+              },
+            )
           let output: LearnerLegacyAccessOriginScope
           if (scope) {
-            const [intent] = await tx
-              .select({ creator: profileCreationIntents.userId })
-              .from(profileCreationIntents)
-              .where(eq(profileCreationIntents.profileId, actor.profileId))
-              .limit(1)
-            if (intent && intent.creator !== scope.profile.accountUserId)
-              throw new StudyAuthorityUnavailableError()
-            const [family] = scope.profile.familyId
-              ? await tx
-                  .select({
-                    familyId: familyAccounts.id,
-                    legacyAccountId: familyAccounts.legacyOwnerUserId,
-                    state: familyAccounts.state,
-                  })
-                  .from(familyAccounts)
-                  .where(eq(familyAccounts.id, scope.profile.familyId))
-                  .limit(1)
-              : []
-            if (
-              scope.profile.familyId &&
-              (!family || !['active', 'recovery_pending'].includes(family.state))
-            )
-              throw new StudyAuthorityUnavailableError()
-            deadline = Math.min(deadline, scope.validUntil.getTime())
             output = LearnerLegacyAccessOriginScopeSchema.parse({
               state: 'resolved',
               request,
-              identity: {
-                kind: 'learner_profile',
-                profileId: scope.profile.id,
-                creatorAccountSnapshotId: intent?.creator ?? scope.profile.accountUserId,
-              },
+              identity: scope.identity,
               authorizationVersion: scope.authorizationVersion,
-              family: family
-                ? { familyId: family.familyId, legacyAccountId: family.legacyAccountId }
-                : null,
+              family: scope.family,
               checkedAt: at.toISOString(),
               validUntil: new Date(deadline).toISOString(),
             })

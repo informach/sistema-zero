@@ -681,7 +681,35 @@ export const studioReservationCleanups = hub.table(
   ],
 )
 
+/** Proveniência aceita na mesma TX da publicação; não guarda sessão nem concede acesso. */
+export const learningPublicationSubjects = hub.table(
+  'learning_publication_subjects',
+  {
+    targetKind: text('target_kind').$type<'thread' | 'reservation'>().notNull(),
+    targetId: uuid('target_id').notNull(),
+    subjectKind: text('subject_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    learnerProfileCreatedAt: text('learner_profile_created_at'),
+    courseId: uuid('course_id').notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.targetKind, t.targetId] }),
+    index('learning_publication_subjects_owner_idx').on(t.subjectKind, t.subjectId),
+    check(
+      'learning_publication_subjects_target_ck',
+      sql`${t.targetKind} in ('thread','reservation')`,
+    ),
+    check(
+      'learning_publication_subjects_owner_ck',
+      sql`(${t.subjectKind}='adult_account' and ${t.subjectId}=${t.creatorAccountSnapshotId} and ${t.learnerProfileCreatedAt} is null) or (${t.subjectKind}='learner_profile' and ${t.learnerProfileCreatedAt} is not null and ${t.learnerProfileCreatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$')`,
+    ),
+  ],
+)
+
 export const schema = {
+  learningPublicationSubjects,
   spaces,
   channels,
   threads,

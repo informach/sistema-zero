@@ -13,7 +13,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import type { ResourceRef } from '@sistemazero/core/access-rights'
 import type { AssurancePolicyDocument } from '@sistemazero/core/assurance'
-import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import type { ProfileGuardianPermission, VerifiedActor } from '@sistemazero/core/family-identity'
 import type { GuardianshipPolicyDocument } from '@sistemazero/core/guardianship'
 import { createLogger } from '@sistemazero/core/logging'
 import type { PrepareFamilyProfileCommand } from '@sistemazero/core/profile-admission'
@@ -29,9 +29,19 @@ import { GuardianInvitationService } from '../../../src/application/guardians/gu
 import { AdultRemovalOrchestratorService } from '../../../src/application/internal/adult-removal-orchestrator.service'
 import { ReadAccessIdentityService } from '../../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPurposeService } from '../../../src/application/internal/read-adult-removal-purpose.service'
+import { ReadConversationDeliveryLifecycleService } from '../../../src/application/internal/read-conversation-delivery-lifecycle.service'
 import { ReadGuardianAuthorizationService } from '../../../src/application/internal/read-guardian-authorization.service'
+import { ReadLearnerCertificateIdentityService } from '../../../src/application/internal/read-learner-certificate-identity.service'
+import { ReadLearnerLegacyAccessOriginService } from '../../../src/application/internal/read-learner-legacy-access-origin.service'
+import { ReadLearnerLegacyAccessOriginV2Service } from '../../../src/application/internal/read-learner-legacy-access-origin-v2.service'
 import { ReadLearnerStorageService } from '../../../src/application/internal/read-learner-storage.service'
+import { ReadLearningEventDeliveryLifecycleService } from '../../../src/application/internal/read-learning-event-delivery-lifecycle.service'
+import { ReadOwnParentSessionService } from '../../../src/application/internal/read-own-parent-session.service'
+import { ReadOwnRegularSessionService } from '../../../src/application/internal/read-own-regular-session.service'
+import { ReadProfileAffiliationsService } from '../../../src/application/internal/read-profile-affiliations.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../../src/application/internal/read-staff-access-rights-authority.service'
+import { ReadStaffConversationAuthorityService } from '../../../src/application/internal/read-staff-conversation-authority.service'
+import { ReadStaffLearningPreviewService } from '../../../src/application/internal/read-staff-learning-preview.service'
 import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
 import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersLearnerMaterializationGateway } from '../../../src/infrastructure/gateways/members-learner-materialization.gateway'
@@ -47,6 +57,7 @@ import { DrizzleAdultRemovalSchedule } from '../../../src/infrastructure/persist
 import { DrizzleAssurancePolicyRepository } from '../../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleConsentRepository } from '../../../src/infrastructure/persistence/drizzle/consent.repository'
 import { DrizzleConsentPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/consent-policy.repository'
+import { DrizzleConversationDeliveryLifecycleRepository } from '../../../src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -58,8 +69,15 @@ import { DrizzleFamilyProfileCreationRepository } from '../../../src/infrastruct
 import { DrizzleGuardianAuthorizationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleGuardianshipPolicyRepository } from '../../../src/infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleLearnerCertificateIdentityRepository } from '../../../src/infrastructure/persistence/drizzle/learner-certificate-identity.repository'
+import { DrizzleLearnerLegacyAccessOriginRepository } from '../../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
+import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import { DrizzleLearnerStorageRepository } from '../../../src/infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleLearningEventDeliveryLifecycleRepository } from '../../../src/infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from '../../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
+import { DrizzleOwnParentSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
+import { DrizzleOwnRegularSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-regular-session.repository'
+import { DrizzleProfileAffiliationsRepository } from '../../../src/infrastructure/persistence/drizzle/profile-affiliations.repository'
 import {
   profileAdmissionAttempts,
   profileAdmissions,
@@ -70,18 +88,30 @@ import {
   users,
 } from '../../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffAccessRightsAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
+import { DrizzleStaffConversationAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffLearningPreviewRepository } from '../../../src/infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStudyAccessRepository } from '../../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { buildErrorResponse } from '../../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../../src/interfaces/http/routes/access-identity.routes'
 import { adultRemovalPurposeRoutes } from '../../../src/interfaces/http/routes/adult-removal-purpose.routes'
+import { conversationDeliveryLifecycleRoutes } from '../../../src/interfaces/http/routes/conversation-delivery-lifecycle.routes'
 import {
   familyAuthorityRoutes,
   legacyFamilyBridgeRoutes,
 } from '../../../src/interfaces/http/routes/family-authority.routes'
 import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
+import { learnerCertificateIdentityRoutes } from '../../../src/interfaces/http/routes/learner-certificate-identity.routes'
+import { learnerLegacyAccessOriginRoutes } from '../../../src/interfaces/http/routes/learner-legacy-access-origin.routes'
+import { learnerLegacyAccessOriginV2Routes } from '../../../src/interfaces/http/routes/learner-legacy-access-origin-v2.routes'
 import { learnerStorageRoutes } from '../../../src/interfaces/http/routes/learner-storage.routes'
+import { learningEventDeliveryLifecycleRoutes } from '../../../src/interfaces/http/routes/learning-event-delivery-lifecycle.routes'
+import { ownParentSessionRoutes } from '../../../src/interfaces/http/routes/own-parent-session.routes'
+import { ownRegularSessionRoutes } from '../../../src/interfaces/http/routes/own-regular-session.routes'
 import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent-consents.routes'
+import { profileAffiliationsRoutes } from '../../../src/interfaces/http/routes/profile-affiliations.routes'
 import { staffAccessRightsAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-access-rights-authority.routes'
+import { staffConversationAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-conversation-authority.routes'
+import { staffLearningPreviewRoutes } from '../../../src/interfaces/http/routes/staff-learning-preview.routes'
 
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
 /** Criança de 9 anos hoje: data fixa venceria quando ela fizesse 18. */
@@ -371,6 +401,86 @@ export async function startP102Stack(configuredUrl: string) {
         }),
       )
       .use(
+        learningEventDeliveryLifecycleRoutes({
+          service: new ReadLearningEventDeliveryLifecycleService(
+            new DrizzleLearningEventDeliveryLifecycleRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        learnerLegacyAccessOriginRoutes({
+          service: new ReadLearnerLegacyAccessOriginService(
+            new DrizzleLearnerLegacyAccessOriginRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        learnerLegacyAccessOriginV2Routes({
+          service: new ReadLearnerLegacyAccessOriginV2Service(
+            new DrizzleLearnerLegacyAccessOriginV2Repository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        profileAffiliationsRoutes({
+          service: new ReadProfileAffiliationsService(
+            new DrizzleProfileAffiliationsRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        conversationDeliveryLifecycleRoutes({
+          service: new ReadConversationDeliveryLifecycleService(
+            new DrizzleConversationDeliveryLifecycleRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        staffConversationAuthorityRoutes({
+          service: new ReadStaffConversationAuthorityService(
+            new DrizzleStaffConversationAuthorityRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        learnerCertificateIdentityRoutes({
+          service: new ReadLearnerCertificateIdentityService(
+            new DrizzleLearnerCertificateIdentityRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        ownRegularSessionRoutes({
+          service: new ReadOwnRegularSessionService(
+            new DrizzleOwnRegularSessionRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        ownParentSessionRoutes({
+          service: new ReadOwnParentSessionService(
+            new DrizzleOwnParentSessionRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        staffLearningPreviewRoutes({
+          service: new ReadStaffLearningPreviewService(
+            new DrizzleStaffLearningPreviewRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
         staffAccessRightsAuthorityRoutes({
           service: new ReadStaffAccessRightsAuthorityService(
             new DrizzleStaffAccessRightsAuthorityRepository(db, clock),
@@ -491,7 +601,7 @@ export async function startP102Stack(configuredUrl: string) {
         'Texto sintético de responsabilidade pelo perfil, só para o banco descartável da prova.',
       rules: {
         declarationResult: 'accept_scoped_declaration',
-        permissions: ['read_progress', 'organize_activities', 'manage_consents'],
+        permissions: ['read_progress', 'communicate', 'organize_activities', 'manage_consents'],
         validitySeconds: 3600,
       },
     })
@@ -682,7 +792,7 @@ export async function startP102Stack(configuredUrl: string) {
     async function inviteGuardian(
       home: Awaited<ReturnType<typeof household>>,
       profileId: string,
-      permissions: ('read_progress' | 'organize_activities' | 'manage_consents')[],
+      permissions: ProfileGuardianPermission[],
     ) {
       const guestId = await user(),
         session = await parentSession(guestId)
@@ -724,7 +834,7 @@ export async function startP102Stack(configuredUrl: string) {
     async function membersRequest(
       route: string,
       options: {
-        method?: 'GET' | 'POST'
+        method?: 'GET' | 'POST' | 'PUT'
         body?: unknown
         headers?: Record<string, string>
       } = {},

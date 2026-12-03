@@ -85,7 +85,7 @@ export class DrizzleConversationHistoryBackupRepository
             if (
               previous.actorId !== authority.request.actor.userId ||
               previous.requestHash !== requestHash ||
-              stableJson(previous.command) !== stableJson(command)
+              (!previous.redacted && stableJson(previous.command) !== stableJson(command))
             )
               throw new ConversationHistoryBackupConflictError()
             source.assertCurrent()

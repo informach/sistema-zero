@@ -20,10 +20,12 @@ export function captureLearningStorageWindow(
   const deadline = Math.min(
     started + 2000,
     context.kind === 'learner_profile' ? Date.parse(context.scope.validUntil) : Infinity,
+    context.executionWindow ? Date.parse(context.executionWindow.validUntil) : Infinity,
   )
   if (
     !Number.isFinite(started) ||
     (context.kind === 'learner_profile' && Date.parse(context.scope.checkedAt) > started) ||
+    (context.executionWindow && Date.parse(context.executionWindow.checkedAt) > started) ||
     deadline <= started
   )
     throw new LearningIdentityUnavailableError()

@@ -8,6 +8,11 @@ import type { StudioSealedTicket } from '@sistemazero/core/creations/studio-seal
 import { and, eq, isNull, lt, lte, notExists, or, sql } from 'drizzle-orm'
 import { type CreationPartRef, isCreationPartHash } from '../../../domain/creations/creation'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import {
+  type CreationSqlStoreSelection,
+  insertStudioObjects,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
 import { creations, studioSealedObjects } from './schema'
 import type { StudioSealOwner } from './studio-sealed-write-state'
@@ -16,7 +21,11 @@ const GRACE_MS = 20 * 60_000
 type Insert = Pick<Database, 'insert'>
 
 /** Register both physical names before an uploader can receive a presign. */
-export async function trackStudioSeal(tx: Insert, ticket: StudioSealedTicket) {
+export async function trackStudioSeal(
+  tx: Insert,
+  ticket: StudioSealedTicket,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+) {
   const { scope, nonce } = ticket
   const notBefore = new Date(Date.parse(ticket.expiresAt) + GRACE_MS)
   const record = (stage: 'upload' | 'sealed', hash?: string) => ({
@@ -32,7 +41,7 @@ export async function trackStudioSeal(tx: Insert, ticket: StudioSealedTicket) {
     if (part.source === 'upload') names.push(record('upload', part.hash))
     names.push(record('sealed', part.hash))
   }
-  await tx.insert(studioSealedObjects).values(names)
+  await insertStudioObjects(tx, selection, names)
 }
 
 /** Delay release of superseded keys beyond their last GET and any old numbered PUT. */
@@ -42,7 +51,9 @@ export async function retireStudioRevision(
   previous: { storageRef: string | null; revision: number; parts: CreationPartRef[] },
   retained: readonly CreationPartRef[],
   notBefore: Date,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const studioSealedObjects = selection.tables.studioObjects
   const locator = { ...owner, tool: 'studio' as const }
   const keep = new Set(retained.map((part) => resolveCreationPartKey(locator, part)))
   const records: (typeof studioSealedObjects.$inferInsert)[] = []
@@ -78,13 +89,10 @@ export async function retireStudioRevision(
     )
   }
   if (records.length) {
-    await tx
-      .insert(studioSealedObjects)
-      .values(records)
-      .onConflictDoUpdate({
-        target: studioSealedObjects.objectKey,
-        set: { notBefore: sql`greatest(${studioSealedObjects.notBefore}, excluded.not_before)` },
-      })
+    await insertStudioObjects(tx, selection, records).onConflictDoUpdate({
+      target: studioSealedObjects.objectKey,
+      set: { notBefore: sql`greatest(${studioSealedObjects.notBefore}, excluded.not_before)` },
+    })
   }
 }
 

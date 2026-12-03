@@ -1,5 +1,6 @@
 import type {
   FamilyCatalogPreparation,
+  FamilyCatalogSourceView,
   FamilyPriceApproval,
   FamilyPricingQuote,
   FamilyPricingStateView,
@@ -23,6 +24,7 @@ import type {
 
 /** Escritas administrativas e chamadas do checkout são autorizadas pelo caso de uso/borda. */
 export interface FamilyPricingRepository {
+  librarySource(libraryId: string, now: Date): Promise<FamilyCatalogSourceView>
   prepareCatalog(command: PrepareFamilyCatalogCommand, now: Date): Promise<FamilyCatalogPreparation>
   createDraft(command: FamilyPriceDraftCommand, now: Date): Promise<FamilyPriceRevision>
   state(now: Date): Promise<FamilyPricingStateView>

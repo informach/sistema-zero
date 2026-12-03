@@ -1,3 +1,5 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
@@ -24,9 +26,15 @@ export const dynamic = 'force-dynamic'
  * da Comunidade, `lockedCourseLink`).
  */
 export default async function CatalogPage() {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const [catalog, mine, gamification, session] = await Promise.all([
     listCatalog(),
-    listMyCourses().catch(() => null),
+    Promise.resolve(collection),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     getSession(),
   ])
@@ -35,7 +43,7 @@ export default async function CatalogPage() {
   const curriculum =
     gamification?.status === 200 ? gamification.body?.journey?.curriculum : undefined
   const courses = catalog.status === 200 ? (catalog.body?.courses ?? []) : []
-  const myCourses = mine?.status === 200 ? (mine.body?.courses ?? []) : []
+  const myCourses = mine?.status === 200 ? nativeCourses : []
   const progressBySlug: Record<string, CourseProgress> = Object.fromEntries(
     myCourses.map((course) => [course.courseSlug, course.progress]),
   )

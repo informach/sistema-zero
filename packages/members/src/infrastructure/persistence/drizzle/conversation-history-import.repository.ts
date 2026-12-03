@@ -82,7 +82,7 @@ export class DrizzleConversationHistoryImportRepository
             if (
               previous.row.actorId !== authority.request.actor.userId ||
               previous.row.requestHash !== requestHash ||
-              stableJson(previous.command) !== stableJson(command)
+              (!previous.erased && stableJson(previous.command) !== stableJson(command))
             )
               throw new ConversationHistoryImportConflictError()
             source.assertCurrent()

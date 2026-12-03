@@ -7,6 +7,7 @@ import {
   INSTITUTION_SOURCE_PREFIX,
 } from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
+import { type LearningStorageContext, type LearningStorageIdentity, LearningStorageIdentitySchema } from '@sistemazero/core/learning-identity'
 import {
   and,
   count,
@@ -62,6 +63,8 @@ import {
 } from '../../../domain/gamification/levels'
 import { type MissionGoalType, weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
+import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import {
   type AwardInput,
   type AwardResult,
@@ -88,6 +91,9 @@ import type { Database } from './db'
 import { readGamificationProfile } from './gamification-profile-read'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { hasForeignRewardAudience } from './learning-reward-namespace'
 import { contentMissionOpportunities } from './mission-opportunities'
 import {
   avatarInventory,
@@ -218,7 +224,10 @@ function shownInRanking(
 type AwardTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 export class DrizzleGamificationRepository implements GamificationRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async award(input: AwardInput): Promise<AwardResult> {
     return this.db.transaction(this.awardOperation(input))
@@ -229,8 +238,43 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return this.awardOperation(input)(tx)
   }
 
+  async awardForSubject(context: LearningStorageContext, input: AwardInput): Promise<AwardResult> {
+    const captured = structuredClone(input)
+    const award = this.awardLockedOperation(captured)
+    return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
+      const owner = learningSubjectCoordinates(identity)
+      if (
+        captured.userId !== owner.userId ||
+        captured.accountId !== owner.accountId ||
+        captured.audience !== learningAudience(identity.kind)
+      )
+        throw new ForbiddenError('A premiação não pertence a este sujeito de aprendizagem.')
+      const result = await award(tx)
+      // O perfil tem origem imutável; um resíduo legado conflitante não pode receber o novo fato.
+      const profile = await readGamificationProfile(tx, owner.userId, captured.audience)
+      if (profile && profile.accountId !== owner.accountId) throw new LearnerProfileConflictError()
+      return result
+    })
+  }
+
+  /** O chamador mantém locks/identidade e a janela nativa até o commit da unidade composta. */
+  async awardForSubjectInTransaction(tx: AwardTransaction, identityInput: LearningStorageIdentity, input: AwardInput): Promise<AwardResult> {
+    const identity = LearningStorageIdentitySchema.parse(identityInput), captured = structuredClone(input), owner = learningSubjectCoordinates(identity)
+    if (captured.userId !== owner.userId || captured.accountId !== owner.accountId || captured.audience !== learningAudience(identity.kind))
+      throw new ForbiddenError('A premiação não pertence a este sujeito de aprendizagem.')
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`}, 0))`)
+    if (await hasForeignRewardAudience(tx, owner.userId, captured.audience, captured.events))
+      throw new LearningSubjectClassificationRequiredError('reward_namespace_conflict')
+    const before = await readGamificationProfile(tx, owner.userId, captured.audience)
+    if (before && before.accountId !== owner.accountId) throw new LearnerProfileConflictError()
+    const result = await this.awardLockedOperation(captured)(tx), after = await readGamificationProfile(tx, owner.userId, captured.audience)
+    if (after && after.accountId !== owner.accountId) throw new LearnerProfileConflictError()
+    return result
+  }
+
   private awardOperation(input: AwardInput) {
     input = structuredClone(input)
+    const award = this.awardLockedOperation(input)
     return async (tx: AwardTransaction) => {
       // Same ownership/account fence and lock order as learning, journey and purge.
       // A delivery after deletion is terminally acknowledged without recreating data.
@@ -249,6 +293,13 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           coinsCapped: false,
         }
       }
+      return award(tx)
+    }
+  }
+
+  /** Shared SQL primitive. Both entrances hold their own authenticated ownership locks first. */
+  private awardLockedOperation(input: AwardInput) {
+    return async (tx: AwardTransaction) => {
       // Serializa o award POR ALUNO: dois completes simultâneos não correm no
       // read-then-upsert do perfil. Namespace 'gamification:' distinto do lock
       // de quiz ('userId:blockId') — o espaço de advisory locks é global ao

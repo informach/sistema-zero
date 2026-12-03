@@ -55,6 +55,15 @@ export class UpdateOfferService {
     const offer = await this.offers.findById(command.id)
     if (!offer) throw new OfferNotFoundError()
     if (offer.content?.commerceModel === 'family_v2') {
+      if (
+        command.metadata !== undefined &&
+        (command.metadata?.familyCatalogKey !== offer.metadata?.familyCatalogKey ||
+          command.metadata?.pricingSourceShaAtPreparation !==
+            offer.metadata?.pricingSourceShaAtPreparation)
+      )
+        throw new ValidationError(
+          'A origem comercial desta oferta familiar não pode ser redirecionada.',
+        )
       if (command.content !== undefined && command.content?.commerceModel !== 'family_v2')
         throw new ValidationError(
           'O modelo de comércio familiar não pode ser retirado desta oferta.',
