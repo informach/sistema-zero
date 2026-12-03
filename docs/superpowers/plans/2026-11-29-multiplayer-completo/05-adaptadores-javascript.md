@@ -83,6 +83,8 @@ test('o carregamento visual não altera a autoridade física', async () => {
 
 ## MP-37 · Jogo 3D Avançado
 
+**Estado:** parte local entregue em 03/12/2026 na branch `feat/multiplayer-game3d-advanced-mp37` (base `a53dbf383`), sem push nem merge; [relatório](../../../qa/multiplayer/MP-37.md). O motor ganhou APIs de quem hospeda: cena vigente, ciclo de vida, pausa, camada de apresentação com instâncias de molde, caminho online da física e câmera própria. A ponte e o adaptador fino `createGame3dAdvancedAdapter` estão sobre `createReplicaAdapter`. Foram conferidos com o compilador real e o kernel qualificado nos três modos e no híbrido, além de cem ciclos e do Chromium. Não concluída: registro no runner/harness, `restartMethod`, MP-18/21/22, reconexão, fim do direito, Pro/export, Firefox/WebKit, suíte completa e homologação.
+
 **Arquivos:** criar `multiplayer/adapters/game3dAdvanced.ts`, `game3dAdvanced.test.ts`; modificar `official-extensions/game-3d-advanced/{runtimePhysics,runtimeGameplay,runtimeScene,runtimeProject,runtimeCamera}.ts` e contratos de FSM/moldes usados pelo motor.
 
 **Interface:** `createGame3dAdvancedAdapter(runtime:Game3dAdvancedRuntimeBridge):Adapter`; eventos de FSM autoritativa são dados de regras; callbacks audiovisuais permanecem locais.
