@@ -543,6 +543,14 @@ describe('Mundo 3D — achados da revisão (jogador suspenso)', () => {
     expect(person?.visible).toBe(true)
   })
 
+  it('a capa do jogo individual (Começar o passeio) sai quando a partida compartilhada começa', async () => {
+    const { api } = await world((a) => a.person('#f97316', 'bone'))
+    const splash = document.querySelector('.szw3d-splash')
+    expect(splash?.classList.contains('szw3d-hidden')).toBe(false)
+    api.suspendLocalPlayer(sceneOf(api))
+    expect(splash?.classList.contains('szw3d-hidden')).toBe(true)
+  })
+
   it('a suspensão conta quem segura: só o último a soltar devolve o jogador', async () => {
     const { api } = await world((a) => a.person('#f97316', 'bone'))
     const token = sceneOf(api)

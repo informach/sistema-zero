@@ -143,6 +143,9 @@ export const world3DHostRuntimeSource = `
     _hostPlayerHolds++;
     if (_hostPlayer) return true;
     _hostPlayer = true;
+    // A capa "Começar o passeio" é do jogo individual (dirigir, pular): na partida compartilhada
+    // ela sai, como sairia com a primeira tecla.
+    hideSplash();
     hostReleaseKeys();
     if (carState) carState.speed = 0;
     if (boatState) boatState.speed = 0;
