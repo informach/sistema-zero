@@ -11,8 +11,9 @@
  *   local não as move. A pose entra só pelo caminho online do motor (`layer.setPose`), na hora em
  *   que o estado chega (nunca corrigida no fim do quadro).
  * - MOLDES E INSTÂNCIAS: uma definição pode mostrar um molde do projeto (`appearance.mold`), que é
- *   encaixado no collider pela caixa declarada das peças (`fitMoldToShape`); sem molde (ou se ele
- *   não existe na receita) aparecem as primitivas da forma das regras. Recursos são do motor:
+ *   encaixado no collider pela caixa declarada das peças (`fitMoldToShape`); sem molde (fora da
+ *   receita, orçamento de modelos cheio ou clone que falhou) aparecem as primitivas da forma das
+ *   regras, do mesmo tamanho. Recursos são do motor:
  *   remover uma réplica descarta só o que era dela.
  * - HANDLES por réplica: `localId` nunca reusado e `generation` da ponte (troca a cada recomeço,
  *   troca de cena, limpeza e descarte). Um personagem destruído e recriado com o mesmo molde (e o
@@ -408,8 +409,11 @@ export function createGame3dAdvancedRuntimeBridge(
     const tinted: Object3D[] = []
     let body: Object3D | null = null
     const box = appearance.mold ? target.moldBox(appearance.mold) : null
-    if (appearance.mold && box) {
-      body = attach(target.createMold(appearance.mold))
+    // Sem instância (molde fora da receita, orçamento de modelos cheio ou clone que falhou), a
+    // réplica usa a forma das regras: o jogador aparece do mesmo tamanho, sem o desenho da criança.
+    const mold = appearance.mold && box ? target.createMold(appearance.mold) : null
+    if (mold && box) {
+      body = attach(mold)
       const fit = fitMoldToShape(box, shape)
       target.setPose(body, fit.offset[0], fit.offset[1], fit.offset[2], 0, 0, 0, 1)
       if (!target.setScaleXYZ(body, ...fit.scale))

@@ -622,3 +622,28 @@ describe('ponte do Jogo 3D Avançado · revisão', () => {
     window.api.disposeAll()
   })
 })
+
+describe('ponte do Jogo 3D Avançado · revisão independente', () => {
+  test('sem instância do molde (orçamento de modelos ou clone que falha), a réplica usa a forma das regras', async () => {
+    const { window, bridge } = await setup()
+    const original = THREE.Group.prototype.clone
+    THREE.Group.prototype.clone = () => {
+      throw new Error('clone quebrado')
+    }
+    let handle: LocalEntityHandle
+    try {
+      handle = bridge.createReplica(view(1, KIND.hero, [0, 1, 0], { fields: HERO_HIT }))
+    } finally {
+      THREE.Group.prototype.clone = original
+    }
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    const root = lastRoot(window)
+    // A cápsula das regras no lugar do molde, e o anel do dono continua.
+    expect(meshes(root).map((mesh) => mesh.geometry.type)).toEqual([
+      'CapsuleGeometry',
+      'CylinderGeometry',
+    ])
+    bridge.applyReplica(handle, view(1, KIND.hero, [2, 1, 0], { fields: HERO_HIT }))
+    expect(root.position.toArray()).toEqual([2, 1, 0])
+  })
+})
