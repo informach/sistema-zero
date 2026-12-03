@@ -128,7 +128,7 @@ export async function seedWallComment(
 
 /**
  * Fotografia do que a contenção não pode mexer: o conteúdo dos murais (estado, canal, contagem),
- * as reações, as marcas e as ações de moderação.
+ * as reações, as marcas e as ações de moderação, as leituras marcadas e as reservas de publicação.
  */
 export function wallSnapshot(ctx: Ctx) {
   return JSON.stringify({
@@ -139,6 +139,8 @@ export function wallSnapshot(ctx: Ctx) {
     marks: [...ctx.moderationRepo.marks.keys()],
     actions: ctx.moderationRepo.actions.length,
     mutesBans: ctx.moderationRepo.mutesBans.length,
+    seen: ctx.readStateRepo.rows.size,
+    reservations: ctx.threadRepo.studioReservations.size,
   })
 }
 
