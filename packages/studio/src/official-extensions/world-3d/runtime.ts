@@ -1,3 +1,4 @@
+import { buildProjectRunContextRuntime } from '#extensions'
 import { withGameRules3DRuntime } from '../game3dRules/runtime'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import {
@@ -8609,6 +8610,12 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function disposeAll() {
     if (disposed) return;
     disposed = true;
+    // A execução gerenciada do projeto acaba PRIMEIRO: nenhum timer, quadro ou evento do
+    // código gerado dispara enquanto o mundo é desmontado (nova carga = documento novo).
+    try {
+      var projectLifecycle = window.__SZProjectLifecycle;
+      if (projectLifecycle && typeof projectLifecycle.dispose === 'function') projectLifecycle.dispose();
+    } catch (e) {}
     disposeImportedScene();
     try { renderBudget.dispose(); } catch (e) {}
     try {
@@ -10013,6 +10020,12 @@ function composeWorld3DRuntime(sceneSource: string, investigate = false): string
     ),
     // Sem crase no runtime composto: a indentação sai do payload sem mudar texto nenhum.
     { trimIndent: true },
+  ).replace(
+    // O contexto descartável da execução entra DEPOIS da compactação, como no Jogo 3D
+    // Avançado: ele é o `toString()` de uma função do pacote (o build minificado escreve
+    // template literals ali).
+    "import * as THREE from 'three';\n",
+    (line) => `${line}${compactOfficialRuntimeSource(buildProjectRunContextRuntime())}\n`,
   )
 }
 
