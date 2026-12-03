@@ -15,6 +15,7 @@ import {
   PrepareFamilyProfileCommandSchema,
 } from '@sistemazero/core/profile-admission'
 import { FamilyProfileCreationDirectorySchema } from '@sistemazero/core/profile-admission/families'
+import { learnerMaterializationV2RequestHash } from '@sistemazero/core/profile-admission/materialization-v2'
 import {
   FamilyProfileRequestPageSchema,
   FamilyProfileRequestResolutionSchema,
@@ -345,6 +346,11 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         return {
           state: 'materialized',
           receipt: {
+            purpose: command.purpose,
+            admissionAttemptId: command.admissionAttemptId,
+            authProfileCreatedAtUTC6: command.authProfileCreatedAtUTC6,
+            sourceHash: command.sourceHash,
+            requestHash: learnerMaterializationV2RequestHash(command),
             operationId: command.operationId,
             profileId: command.learner.profileId,
             familyId: command.learner.custody.familyId,
@@ -1006,6 +1012,81 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     await h.next()
     expect((await h.currentAttempt()).state).toBe('needs_action')
     expect(h.cancellations).toHaveLength(1)
+  })
+
+  test('V2 usa UTC6 da criação original e ACK de outra geração não completa', async () => {
+    const h = await admission(),
+      profileId = h.prepared.profileId
+    await db()
+      .sql`update auth.profiles set created_at=date_trunc('second',created_at)+interval '0.654321 seconds' where id=${profileId}::uuid`
+    await db()
+      .sql`update auth.profile_creation_intents i set created_at=p.created_at from auth.profiles p where p.id=i.profile_id and p.id=${profileId}::uuid`
+    const job = await h.repository.claim(
+      h.clock(),
+      new Date(h.clock().getTime() + 30000),
+      profileId,
+    )
+    if (!job) throw new Error('Job V2 ausente.')
+    expect(job.materialization.authProfileCreatedAtUTC6).toEndWith('.654321Z')
+    expect(job.materialization.creation.createdAtUTC6).toBe(
+      job.materialization.authProfileCreatedAtUTC6,
+    )
+    const reserved = await h.capacity.reserve(job.reservation),
+      materialized = await h.learner.materialize(job.materialization)
+    if (reserved.state !== 'reserved' || materialized.state !== 'materialized')
+      throw new Error('ACK ausente.')
+    expect(
+      await h.repository.complete(job, reserved.receipt, {
+        ...materialized.receipt,
+        authProfileCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+      }),
+    ).toBe('unavailable')
+    expect((await h.currentAttempt()).state).toBe('pending')
+    expect(await h.repository.complete(job, reserved.receipt, materialized.receipt)).toBe('ready')
+  })
+
+  test('job V2 antigo não adota birth novo e poison não impede a próxima criança', async () => {
+    const first = await admission(),
+      second = await admission(),
+      profileId = first.prepared.profileId
+    await db()
+      .sql`update auth.profiles set created_at=created_at+interval '1 microsecond' where id=${profileId}::uuid`
+    const at = first.clock()
+    await db()
+      .sql`update auth.profile_admissions set next_attempt_at=${new Date(at.getTime() - 86400000).toISOString()}::timestamptz where profile_id=${profileId}::uuid`
+    await db()
+      .sql`update auth.profile_admissions set next_attempt_at=${new Date(at.getTime() - 86399999).toISOString()}::timestamptz where profile_id=${second.prepared.profileId}::uuid`
+    const next = await first.repository.claim(at, new Date(at.getTime() + 30000))
+    expect(next?.profileId).toBe(second.prepared.profileId)
+    expect(await first.currentAttempt()).toMatchObject({
+      state: 'needs_action',
+      failureCode: 'PROFILE_CUSTODY_CHANGED',
+    })
+    expect(first.reservations).toHaveLength(0)
+    expect(first.cancellations).toHaveLength(0)
+    expect(second.cancellations).toHaveLength(0)
+  })
+
+  test('complete V2 revalida a criação mesmo após materialização aceita', async () => {
+    const h = await admission(),
+      profileId = h.prepared.profileId,
+      job = await h.repository.claim(h.clock(), new Date(h.clock().getTime() + 30000), profileId)
+    if (!job) throw new Error('Job V2 ausente.')
+    const reserved = await h.capacity.reserve(job.reservation),
+      materialized = await h.learner.materialize(job.materialization)
+    if (reserved.state !== 'reserved' || materialized.state !== 'materialized')
+      throw new Error('ACK ausente.')
+    await db()
+      .sql`update auth.profiles set created_at=created_at+interval '1 microsecond' where id=${profileId}::uuid`
+    expect(await h.repository.complete(job, reserved.receipt, materialized.receipt)).toBe('lost')
+    expect(
+      (await db().db.select().from(profiles).where(eq(profiles.id, profileId)))[0]?.admissionState,
+    ).toBe('pending')
+    h.advance(30001)
+    expect(
+      await h.repository.claim(h.clock(), new Date(h.clock().getTime() + 30000), profileId),
+    ).toBeNull()
+    expect((await h.currentAttempt()).state).toBe('needs_action')
   })
 
   test('duas reivindicações concorrentes entregam uma só lease para a mesma tentativa', async () => {
@@ -2169,6 +2250,11 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
             return {
               state: 'materialized',
               receipt: {
+                purpose: command.purpose,
+                admissionAttemptId: command.admissionAttemptId,
+                authProfileCreatedAtUTC6: command.authProfileCreatedAtUTC6,
+                sourceHash: command.sourceHash,
+                requestHash: learnerMaterializationV2RequestHash(command),
                 operationId: command.operationId,
                 profileId: command.learner.profileId,
                 familyId: command.learner.custody.familyId,

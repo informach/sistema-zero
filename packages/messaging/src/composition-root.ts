@@ -9,6 +9,7 @@ import {
   UpdateInstanceService,
 } from './application/instances/instance-admin.service'
 import { ListMessagesService } from './application/list-messages/list-messages.service'
+import { AcceptParentReportService } from './application/parent-report/accept-parent-report.service'
 import { SendMessageService } from './application/send-message/send-message.service'
 import {
   CreateSenderService,
@@ -29,6 +30,7 @@ import type { Env } from './infrastructure/config/env'
 import { InProcessEventPublisher } from './infrastructure/events/in-process-event-publisher'
 import { EvolutionWhatsAppGateway } from './infrastructure/gateways/evolution/evolution.gateway'
 import { HttpAttachmentFetcher } from './infrastructure/gateways/http-attachment-fetcher'
+import { createParentReportAcceptanceAuthorityGateway } from './infrastructure/gateways/parent-report-authority.gateway'
 import {
   type InlineImage,
   SendGridEmailGateway,
@@ -188,6 +190,19 @@ export function createApplication(env: Env): Application {
     env.MAX_SEND_ATTEMPTS,
   )
   const getMessage = new GetMessageService(messages)
+  const parentReports = new AcceptParentReportService({
+    repository: messages,
+    preparation: sendMessage,
+    clock,
+    authority:
+      env.GATEWAY_URL && env.MESSAGING_HMAC_SECRET
+        ? createParentReportAcceptanceAuthorityGateway({
+            gatewayUrl: env.GATEWAY_URL,
+            hmacSecret: env.MESSAGING_HMAC_SECRET,
+            clock,
+          })
+        : undefined,
+  })
   const listMessages = new ListMessagesService(messages)
   const createTemplate = new CreateTemplateService(templates, clock, idGen)
   const updateTemplate = new UpdateTemplateService(templates, clock)
@@ -227,6 +242,7 @@ export function createApplication(env: Env): Application {
     readiness,
     metrics: () => metricsRepo.getMetrics(),
     sendMessage,
+    parentReports,
     getMessage,
     suppressMessage: new SuppressMessageService(messages, clock),
     listMessages,

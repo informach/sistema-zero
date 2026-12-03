@@ -4,8 +4,10 @@ import { z } from 'zod'
 import { LearningConversationInboxCursorSchema } from './learning-conversation'
 
 export const SystemTeamConversationInboxQuerySchema = z.strictObject({
-  audience: z.enum(['kids', 'adult']),
+  audience: z.enum(['kids', 'adult']).optional(),
   subject: LearningSubjectSchema.optional(),
+  subjectId: IdentityUuidSchema.optional(),
+  subjects: z.array(LearningSubjectSchema).min(1).max(100).optional(),
   workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']).optional(),
   contextType: z
     .enum(['studio_submission', 'mural_publication', 'general', 'lesson_section', 'pinta_recovery'])

@@ -13,6 +13,7 @@ import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type KbRoutesDeps, kbRoutes } from './routes/kb.routes'
 import { learnerReportsRoutes } from './routes/learner-reports.routes'
 import { type OAuthRoutesDeps, oauthRoutes } from './routes/oauth.routes'
+import { protectedHubReportsRoutes } from './routes/protected-hub-reports.routes'
 import { type SettingsRoutesDeps, settingsRoutes } from './routes/settings.routes'
 import { type TicketsRoutesDeps, ticketsRoutes } from './routes/tickets.routes'
 
@@ -23,6 +24,7 @@ export interface HttpDeps {
   readiness: ReadinessProbe
   tickets: TicketsRoutesDeps
   customerTickets: CustomerTicketsRoutesDeps
+  protectedHubReports?: Parameters<typeof protectedHubReportsRoutes>[0]
   kb: KbRoutesDeps
   settings: SettingsRoutesDeps
   connection: ConnectionRoutesDeps
@@ -89,6 +91,9 @@ export function createServer(deps: HttpDeps) {
     .use(ticketsRoutes(deps.tickets))
     .use(customerTicketsRoutes(deps.customerTickets))
     .use(learnerReportsRoutes(deps.customerTickets))
+    .use(
+      deps.protectedHubReports ? protectedHubReportsRoutes(deps.protectedHubReports) : new Elysia(),
+    )
     .use(kbRoutes(deps.kb))
     .use(settingsRoutes(deps.settings))
     .use(connectionRoutes(deps.connection))

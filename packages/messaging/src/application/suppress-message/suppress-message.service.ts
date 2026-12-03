@@ -1,5 +1,6 @@
 import { Message } from '../../domain/message/message.aggregate'
 import { IdempotencyConflictError, MessageNotFoundError } from '../../domain/message/message.errors'
+import { ParentReportQualifiedRequiredError } from '../../domain/parent-report/errors'
 import type { Clock } from '../../domain/ports/clock.port'
 import type { MessageRepository } from '../../domain/ports/message-repository.port'
 import { toMessageView } from '../mappers/message-view'
@@ -16,6 +17,7 @@ export class SuppressMessageService {
   async executeIntent(input: SendMessageInput & { consumerId: string; idempotencyKey: string }) {
     let message = await this.messages.findByIdempotency(input.consumerId, input.idempotencyKey)
     if (!message) {
+      if (input.templateKey === 'weekly-report') throw new ParentReportQualifiedRequiredError()
       const tombstone = Message.withdrawnIntent({
         ...input,
         id: crypto.randomUUID(),

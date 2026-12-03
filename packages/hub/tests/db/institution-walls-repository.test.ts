@@ -9,7 +9,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { AccessResolutionService } from '../../src/application/access/access-resolution.service'
 import { InstitutionWallService } from '../../src/application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from '../../src/application/moderation/feedback.service'
-import { AppealNotAllowedError } from '../../src/domain/hub-errors'
+import { HubActorIdentityUnavailableError } from '../../src/domain/identity/hub-actor-identity'
 import type {
   CreateShowcaseThreadInput,
   ListThreadsOpts,
@@ -451,8 +451,9 @@ describe.skipIf(!databaseUrl)('mural de cada instituição (PostgreSQL)', () => 
       moderationSource: 'troca',
     })
     expect((await threadRepo.findCommentById(commentId))?.hiddenByMove).toBe(true)
-    // A troca não é moderação: nada em "Avisos da equipe" (nem o que tinha `moderated_at`) e o
-    // pedido de revisão é recusado (voltaria ao ar no mural novo).
+    // A troca não é moderação: nada em "Avisos da equipe". O caller legado sem
+    // autoridade atual também não pode abrir um recurso; a regra hiddenByMove
+    // com ator qualificado é provada pelo teste HTTP de moderation-feedback.
     const moderation = new DrizzleModerationRepository(connection.db)
     const notices = await moderation.listModeratedByAuthor(commenter, 10)
     expect(notices.map((n) => n.targetId)).not.toContain(returnedId)
@@ -482,7 +483,7 @@ describe.skipIf(!databaseUrl)('mural de cada instituição (PostgreSQL)', () => 
       } catch (error) {
         refused = error
       }
-      expect(refused).toBeInstanceOf(AppealNotAllowedError)
+      expect(refused).toBeInstanceOf(HubActorIdentityUnavailableError)
     }
     const left = await connection.db
       .select()

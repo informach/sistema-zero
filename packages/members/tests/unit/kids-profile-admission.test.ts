@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
+import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
 import { Elysia } from 'elysia'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
 import type {
@@ -11,12 +12,18 @@ import { loadEnv } from '../../src/infrastructure/config/env'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { kidsProfileAdmissionRoutes } from '../../src/interfaces/http/routes/kids-profile-admission.routes'
 import { silentLogger } from '../fakes/in-memory'
+import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 
 const token = 'profile-admission-test-credential'
 const owner = { userId: randomUUID(), accountId: randomUUID() }
 function app(expected: string | undefined = token, published = true) {
   const calls: KidsJourneyOwner[] = []
+  const v2Calls: LearnerMaterializationV2Command[] = []
   const service = new KidsProfileAdmissionService({
+    async initializeLearnerV2(input) {
+      v2Calls.push(input)
+      return { policyVersion: 1 }
+    },
     async initializeLearner() {
       throw new Error('Fixture dedicada ao contrato legado.')
     },
@@ -41,9 +48,10 @@ function app(expected: string | undefined = token, published = true) {
     .use(kidsProfileAdmissionRoutes({ service, admissionToken: expected }))
   return {
     calls,
-    request(body: unknown = owner, headers: Record<string, string> = {}) {
+    v2Calls,
+    request(body: unknown = owner, headers: Record<string, string> = {}, path = '/admission') {
       return server.handle(
-        new Request('http://localhost/members/internal/kids-journey/admission', {
+        new Request(`http://localhost/members/internal/kids-journey${path}`, {
           method: 'POST',
           headers: { 'content-type': 'application/json', ...headers },
           body: JSON.stringify(body),
@@ -52,6 +60,49 @@ function app(expected: string | undefined = token, published = true) {
     },
   }
 }
+
+test('V2 exige produtor Auth e credencial dedicada antes de interpretar o comando', async () => {
+  const f = app(),
+    tokenHeaders = { 'x-internal-token': token, 'x-consumer-id': 'auth-family-admission' }
+  const attempts: Record<string, string>[] = [
+    {},
+    { 'x-internal-token': token },
+    { ...tokenHeaders, 'x-consumer-id': 'other' },
+    { ...tokenHeaders, authorization: 'Bearer fixture' },
+    { ...tokenHeaders, 'x-auth-user-id': owner.userId },
+  ]
+  for (const headers of attempts) {
+    expect((await f.request({}, headers, '/materializations/v2')).status).toBe(401)
+  }
+  expect(f.v2Calls).toHaveLength(0)
+  const command = learnerMaterializationV2Fixture(),
+    response = await f.request(command, tokenHeaders, '/materializations/v2')
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(await response.json()).toMatchObject({
+    sourceHash: command.sourceHash,
+    authProfileCreatedAtUTC6: command.authProfileCreatedAtUTC6,
+  })
+  expect(f.v2Calls).toEqual([command])
+})
+
+test('V1 canônico permanece legível sem produzir efeitos nem fallback de geração', async () => {
+  const f = app(),
+    command = learnerMaterializationV2Fixture(),
+    response = await f.request(
+      {
+        operationId: command.operationId,
+        creatorAccountSnapshotId: command.creatorAccountSnapshotId,
+        learner: command.learner,
+      },
+      { 'x-internal-token': token },
+      '/materializations',
+    )
+  expect(response.status).toBe(202)
+  expect(await response.json()).toEqual({ status: 'not_ready' })
+  expect(f.calls).toHaveLength(0)
+  expect(f.v2Calls).toHaveLength(0)
+})
 
 test('admission denies absent, incorrect and general internal credentials before initialization', async () => {
   const f = app()

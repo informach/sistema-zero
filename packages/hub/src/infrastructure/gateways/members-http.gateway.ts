@@ -1,6 +1,11 @@
 import { randomUUID } from 'node:crypto'
+import { canonicalJson } from '@sistemazero/core/creations'
 import { isFamilyTier } from '@sistemazero/core/family-tier'
 import { ADULT_CREATOR_CAPABILITIES } from '@sistemazero/core/journey'
+import {
+  LearningDeliveryActorSchema,
+  LearningShowcaseSourceSchema,
+} from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { AdultProfilePreferencesSchema } from '@sistemazero/core/profiles'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
@@ -18,6 +23,7 @@ import type {
   ShowcasePublishedArgs,
   StandaloneShowcaseArgs,
 } from '../../domain/ports/members-gateway.port'
+import { captureLearningPublicationAuthority } from '../../domain/showcase/learning-publication-authority'
 
 export interface MembersHttpGatewayOptions {
   /** Base do members (ex.: http://localhost:3004). Sem `/members`. */
@@ -206,18 +212,24 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
     async getShowcaseEligibility(
       args: ShowcaseEligibilityArgs,
     ): Promise<ShowcaseEligibilityResult> {
-      const qs = new URLSearchParams({
-        accountId: args.accountId,
-        userId: args.userId,
-        lessonId: args.lessonId,
-        blockId: args.blockId,
-      })
-      // Equipe (chave-mestra virtual): repassa `privileged=true` p/ o members honrar (publicar
-      // no Mural p/ testar). Aluno comum → omite (o default do members é `false`).
-      if (args.privileged) qs.set('privileged', 'true')
-      const res = await doFetch(`${base}/members/internal/showcase-eligibility?${qs}`, {
-        method: 'GET',
-        headers,
+      const parsed = LearningDeliveryActorSchema.safeParse(args.actor)
+      if (!parsed.success) throw new Error('Sessão atual da publicação ausente.')
+      const actor = parsed.data,
+        userId = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId,
+        accountId = actor.kind === 'learner_profile' ? actor.actor.userId : actor.accountId,
+        started = now().getTime()
+      if (
+        userId !== args.userId ||
+        accountId !== args.accountId ||
+        !Number.isFinite(started) ||
+        Date.parse(actor.sessionExpiresAt) <= started
+      )
+        throw new Error('Sessão atual da publicação divergente ou vencida.')
+      const request = { actor, lessonId: args.lessonId, blockId: args.blockId }
+      const res = await doFetch(`${base}/members/internal/showcase-eligibility`, {
+        method: 'POST',
+        headers: { ...headers, 'content-type': 'application/json' },
+        body: JSON.stringify(request),
         signal: AbortSignal.timeout(timeoutMs),
       })
       // 403 (sem matrícula real — ex.: equipe testando, que o internal checa com
@@ -237,18 +249,31 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         }
       }
       if (!res.ok) throw new Error(`members showcase-eligibility respondeu ${res.status}`)
-      const b = (await res.json()) as Partial<ShowcaseEligibilityResult>
-      if (b.audience !== 'kids' && b.audience !== 'adult')
-        throw new Error('Público da publicação inválido')
-      return {
-        eligible: Boolean(b.eligible),
-        title: typeof b.title === 'string' ? b.title : '',
-        summary: typeof b.summary === 'string' ? b.summary : '',
-        defaultCoverUrl: typeof b.defaultCoverUrl === 'string' ? b.defaultCoverUrl : null,
-        chain: typeof b.chain === 'string' ? b.chain : null,
-        courseId: typeof b.courseId === 'string' ? b.courseId : '',
-        audience: b.audience === 'kids' ? 'kids' : 'adult',
+      const source = LearningShowcaseSourceSchema.parse(await res.json())
+      if (canonicalJson(source.request) !== canonicalJson(request))
+        throw new Error('Fonte da publicação não corresponde ao pedido atual.')
+      const received = now().getTime()
+      if (
+        !Number.isFinite(received) ||
+        received < started ||
+        received >= Math.min(started + 2_000, Date.parse(source.validUntil))
+      )
+        throw new Error('Fonte da publicação vencida ou relógio inconsistente.')
+      const authority = {
+        source,
+        transportStartedAt: new Date(started).toISOString(),
+        receivedAt: new Date(received).toISOString(),
+        observedAt:new Date(received).toISOString(),
+        closed:false,
       }
+      if(!source.payload.eligible)return source.payload
+      const current=captureLearningPublicationAuthority(
+          authority,
+          { authorId: userId, accountId },
+          now,
+        )
+      current.assertCurrent()
+      return { ...source.payload, authority:current.authority }
     },
 
     async notifyShowcasePublished(

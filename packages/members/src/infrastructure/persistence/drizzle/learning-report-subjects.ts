@@ -28,6 +28,7 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 export async function readLearningReportSubjects(
   tx: Transaction,
   identity: LearningStorageIdentity,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   const owner = learningSubjectCoordinates(identity)
   const tables = [
@@ -51,6 +52,7 @@ export async function readLearningReportSubjects(
   candidates.push(
     sql`select ${studioLessonBaselines.lessonId} as lesson_id from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)}`,
   )
+  await beforeSql()
   const rows = await tx.execute<{
     lessonId: string
     kind: LearningStorageIdentity['kind'] | null
@@ -68,6 +70,6 @@ export async function readLearningReportSubjects(
     if (row.creator !== owner.accountId) throw new LearningConflictError()
     lessonIds.push(row.lessonId)
   }
-  await assertLearningFactProvenance(tx, identity, lessonIds)
+  await assertLearningFactProvenance(tx, identity, lessonIds, beforeSql)
   return lessonIds
 }

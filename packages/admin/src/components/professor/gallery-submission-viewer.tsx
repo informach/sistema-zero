@@ -24,14 +24,22 @@ type GallerySubmissionViewerProps = {
   snapshot: GallerySubmission
   previous?: boolean
 } & (
-  | { blockId: string; userId: string; masteryReviewScope?: never }
-  | { masteryReviewScope: StudioMasteryReviewScope; blockId?: never; userId?: never }
+  | { blockId: string; userId: string; masteryReviewScope?: never; conversationId?: never }
+  | { conversationId: string; blockId?: never; userId?: never; masteryReviewScope?: never }
+  | {
+      masteryReviewScope: StudioMasteryReviewScope
+      blockId?: never
+      userId?: never
+      conversationId?: never
+    }
 )
 
 export function GallerySubmissionViewer(props: GallerySubmissionViewerProps) {
   const owner = props.masteryReviewScope
     ? `mastery:${props.masteryReviewScope.submissionId}:${props.masteryReviewScope.userId}`
-    : `lesson:${props.blockId}:${props.userId}:${Boolean(props.previous)}`
+    : props.conversationId
+      ? `conversation:${props.conversationId}:${Boolean(props.previous)}`
+      : `lesson:${props.blockId}:${props.userId}:${Boolean(props.previous)}`
   return (
     <GallerySubmissionContent
       key={`${owner}:${props.snapshot.requestId}:${props.snapshot.copyGeneration ?? 'historical'}`}
@@ -42,6 +50,7 @@ export function GallerySubmissionViewer(props: GallerySubmissionViewerProps) {
 
 function GallerySubmissionContent({
   snapshot,
+  conversationId,
   blockId,
   userId,
   previous = false,
@@ -55,7 +64,9 @@ function GallerySubmissionContent({
     pinta = useRef<PintaHandle | null>(null)
   const ticketPath = masteryReviewScope
     ? `/api/members/journey/masteries/submissions/${encodeURIComponent(masteryReviewScope.submissionId)}/gallery/${encodeURIComponent(selected)}`
-    : `/api/members/blocks/${blockId}/studio-submissions/${userId}/gallery/${encodeURIComponent(selected)}?requestId=${encodeURIComponent(snapshot.requestId)}${previous ? '&version=previous' : ''}`
+    : conversationId
+      ? `/api/members/teacher-threads/${encodeURIComponent(conversationId)}/submission/gallery/${encodeURIComponent(selected)}?requestId=${encodeURIComponent(snapshot.requestId)}&version=${previous ? 'previous' : 'current'}`
+      : `/api/members/blocks/${blockId}/studio-submissions/${userId}/gallery/${encodeURIComponent(selected)}?requestId=${encodeURIComponent(snapshot.requestId)}${previous ? '&version=previous' : ''}`
   const current = loaded?.key === ticketPath ? loaded : null
   const currentError = error?.key === ticketPath ? error.message : null
   useEffect(() => {

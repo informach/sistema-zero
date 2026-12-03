@@ -295,7 +295,8 @@ describe('controles parentais: autoridade atual na porta HTTP', () => {
     const { accountId, profileId } = ids()
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
     const headers = new Headers(parentHeaders(accountId, { 'x-auth-user-role': 'superadmin' }))
-    headers.delete('x-auth-kids-session-id')
+    // The legacy fixture completes omitted gateway headers; an explicit empty SID reaches the real guard.
+    headers.set('x-auth-kids-session-id', '')
     for (const method of ['GET', 'PUT']) {
       const response = await ctx.app.handle(
         new Request(controlsUrl(profileId), {

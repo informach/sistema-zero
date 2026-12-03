@@ -43,6 +43,10 @@ import type { ReadLearnerStorageService } from '../../application/internal/read-
 import type { ReadLearningEventDeliveryLifecycleService } from '../../application/internal/read-learning-event-delivery-lifecycle.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
+import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
+import type { ParentReportDeliveryService } from '../../application/internal/parent-report-delivery.service'
+import type { ParentReportGamesService } from '../../application/internal/parent-report-games.service'
+import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
@@ -114,6 +118,8 @@ import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.rout
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
+import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
+import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
@@ -145,6 +151,9 @@ export interface HttpDeps {
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   learningEventDeliveryLifecycle?: ReadLearningEventDeliveryLifecycleService
+  pensaParticipantFacts?: ReadPensaParticipantFactsService
+  parentReportDelivery?: ParentReportDeliveryService
+  parentReportGames?: ParentReportGamesService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -437,6 +446,17 @@ export function createServer(deps: HttpDeps) {
     app.use(
       adultRemovalPreflightRoutes({
         service: deps.adultRemovalPreflight,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.parentReportDelivery)
+    app.use(parentReportDeliveryRoutes({ service: deps.parentReportDelivery, internalToken: deps.env.AUTH_INTERNAL_TOKEN }))
+  if (deps.parentReportGames)
+    app.use(parentReportGamesRoutes({ service: deps.parentReportGames, internalToken: deps.env.AUTH_INTERNAL_TOKEN }))
+  if (deps.pensaParticipantFacts)
+    app.use(
+      pensaParticipantFactsRoutes({
+        service: deps.pensaParticipantFacts,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

@@ -13,6 +13,7 @@ import { useMemo, useRef, useState } from 'react'
 import { type ApiError, apiSend } from '../../lib/api'
 import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
 import { cn } from '../../lib/cn'
+import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import type { QuizAttemptResultView, QuizBlock, QuizQuestion, QuizStateView } from '../../lib/types'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
@@ -20,6 +21,7 @@ import { QuizReview, useQuizCooldown } from './quiz-review'
 
 interface Props {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   /** Estado das tentativas vindo do GET da aula (hidrata score/cooldown). */
   quizState: QuizStateView | null
@@ -46,7 +48,17 @@ export function LessonQuiz(props: Props) {
     <ClassicLessonQuiz {...props} />
   )
 }
-function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
+function ClassicLessonQuiz(props: Props) {
+  const player = useLessonPlayer()
+  return (
+    <LessonQuizSession
+      key={`${player?.viewerId ?? 'preview'}:${player?.lessonId ?? ''}:${props.blockId}:${JSON.stringify(props.content)}`}
+      {...props}
+    />
+  )
+}
+function LessonQuizSession({ blockId, blockRevision, content, quizState }: Props) {
+  const operation = useRef(new PendingLearningOperation())
   const player = useLessonPlayer()
   // Nos cursos para pais (`helpLinks: false`) o "Como fazer" vira texto: sem caminho de volta.
   const helpLinks = player?.helpLinks !== false
@@ -101,11 +113,17 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
     setError(null)
     try {
       const body = Object.fromEntries(questions.map((q) => [q.id, [answers[q.id] ?? '']]))
+      const command = operation.current.capture(
+        `${player?.viewerId}:${player?.lessonId}:${blockId}`,
+        { revision: blockRevision, answers: body },
+      )
       const res = await apiSend<QuizAttemptResultView>(
         `/api/members/lessons/${encodeURIComponent(player?.lessonId ?? '')}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
         'POST',
-        { answers: body },
+        command,
+        { 'x-sz-viewer': player?.viewerId ?? '' },
       )
+      operation.current.confirmed(command.operationId)
       setResult(res)
       if (res.passed) {
         // Aprovado destrava o "Concluir aula" (gate do backend) → re-render da página.
@@ -116,6 +134,10 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
       if (apiErr?.code === 'QUIZ_COOLDOWN') {
         if (apiErr.retryAvailableAt) setCooldownUntil(apiErr.retryAvailableAt)
         setError('Aguarde o tempo de espera para refazer o quiz.')
+      } else if (apiErr?.code === 'LEARNING_CONFLICT') {
+        setError(
+          'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.',
+        )
       } else {
         setError('Não foi possível enviar as respostas. Tente de novo.')
       }

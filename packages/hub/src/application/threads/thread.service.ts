@@ -13,6 +13,7 @@ import {
   UserBannedError,
   UserMutedError,
 } from '../../domain/hub-errors'
+import { hubSubjectSnapshot } from '../../domain/identity/hub-general-context'
 import type { AttachmentRepository } from '../../domain/ports/attachment-repository.port'
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
@@ -27,6 +28,7 @@ import {
   type Actor,
   CLUBE_KIDS_SLUG,
 } from '../access/access-resolution.service'
+import { ownsGeneralContent, requireHubGeneralActor } from '../access/general-actor'
 import type { CursorPos } from '../cursor'
 import {
   type CommentView,
@@ -94,6 +96,22 @@ export class ThreadService {
     this.identities = new PublicAuthorIdentities(members)
   }
 
+  private async projectActor(actor: Actor, audience: string) {
+    const context = requireHubGeneralActor(actor),
+      subject = hubSubjectSnapshot(context)
+    return this.identities.one(
+      {
+        authorId: actor.userId,
+        authorAccountId: subject.creatorAccountSnapshotId,
+        authorSubject: subject,
+        authorDisplayName: actor.displayName,
+        authorPublic: actor.profilePublic,
+      },
+      audience,
+      context,
+    )
+  }
+
   /**
    * Bloqueia escrita de quem está silenciado/banido NESTE canal (staff passa).
    * Considera mute/ban de servidor inteiro E os do próprio canal — os de outro
@@ -110,6 +128,7 @@ export class ThreadService {
       spaceId,
       channelId,
       this.clock(),
+      requireHubGeneralActor(actor),
     )
     if (!mb) return
     throw mb.kind === 'ban' ? new UserBannedError() : new UserMutedError()
@@ -124,7 +143,11 @@ export class ThreadService {
     const unique = [...new Set(ids)]
     if (unique.length === 0) return []
     if (unique.length > this.attachmentLimits.maxPerPost) throw new TooManyAttachmentsError()
-    const owned = await this.attachments.findOwnedPending(actor.userId, unique)
+    const owned = await this.attachments.findOwnedPending(
+      actor.userId,
+      unique,
+      requireHubGeneralActor(actor),
+    )
     if (owned.length !== unique.length) throw new AttachmentNotFoundError()
     return owned
   }
@@ -133,8 +156,86 @@ export class ThreadService {
   async createThread(
     actor: Actor,
     channelId: string,
+    command: CreateThreadCommand,
+  ): Promise<ThreadView> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.createThreadOperation(actor, channelId, command)
+    context.assertCurrent()
+    return result
+  }
+  async listThreads(
+    actor: Actor,
+    channelId: string,
+    cursor: CursorPos | null,
+    limit: number,
+    challengeKey: string | null = null,
+    sort: ThreadSort = 'activity',
+    filters: ThreadListFilters = {},
+  ): Promise<Page<ThreadView>> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.listThreadsOperation(
+        actor,
+        channelId,
+        cursor,
+        limit,
+        challengeKey,
+        sort,
+        filters,
+      )
+    context.assertCurrent()
+    return result
+  }
+  async listMyThreads(actor: Actor, limit = 50): Promise<{ items: MyThreadView[] }> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.listMyThreadsOperation(actor, limit)
+    context.assertCurrent()
+    return result
+  }
+  async getThread(actor: Actor, id: string): Promise<ThreadView> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.getThreadOperation(actor, id)
+    context.assertCurrent()
+    return result
+  }
+  async editThread(actor: Actor, id: string, body: string, version: number): Promise<ThreadView> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.editThreadOperation(actor, id, body, version)
+    context.assertCurrent()
+    return result
+  }
+  async createComment(
+    actor: Actor,
+    threadId: string,
+    command: CreateCommentCommand,
+  ): Promise<CommentView> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.createCommentOperation(actor, threadId, command)
+    context.assertCurrent()
+    return result
+  }
+  async listComments(
+    actor: Actor,
+    threadId: string,
+    after: CursorPos | null,
+    limit: number,
+  ): Promise<Page<CommentView>> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.listCommentsOperation(actor, threadId, after, limit)
+    context.assertCurrent()
+    return result
+  }
+  async editComment(actor: Actor, id: string, body: string, version: number): Promise<CommentView> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.editCommentOperation(actor, id, body, version)
+    context.assertCurrent()
+    return result
+  }
+  private async createThreadOperation(
+    actor: Actor,
+    channelId: string,
     cmd: CreateThreadCommand,
   ): Promise<ThreadView> {
+    const context = requireHubGeneralActor(actor)
     const { space, channel } = await this.requireChannelAccess(actor, channelId)
     if (!(await this.access.canInteractChannel(actor, space, channel)))
       throw new AccessDeniedError()
@@ -154,13 +255,17 @@ export class ThreadService {
     // um id arbitrário. Fronteira de segurança no hub (a autoria é só filtro de UX no app).
     let playId: string | null = null
     if (cmd.playId) {
-      if (!(await this.threads.hasVisibleShowcasePlayId(cmd.playId)).visible) {
+      if (
+        !(await this.threads.hasVisibleShowcasePlayId(cmd.playId, false, space.audience, context))
+          .visible
+      ) {
         throw new PostingNotAllowedError('Jogo indisponível')
       }
       playId = cmd.playId
     }
     const status =
       !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible'
+    const publicAuthor = await this.projectActor(actor, space.audience)
     const id = this.newId()
     const now = this.clock()
     // O vínculo dos anexos acontece NA MESMA transação da criação (atomicidade).
@@ -169,7 +274,8 @@ export class ThreadService {
       channelId,
       authorId: actor.userId,
       // Conta do responsável (snapshot) — chave de coorte p/ a recompensa dada na aprovação.
-      authorAccountId: actor.accountId,
+      authorAccountId: hubSubjectSnapshot(context).creatorAccountSnapshotId,
+      context,
       // Snapshot do nome + flag pública do AUTOR (confiáveis, do gateway) — o nome vira
       // link p/ o perfil público quando os pais liberaram (`profilePublic`).
       authorDisplayName: actor.displayName,
@@ -182,14 +288,10 @@ export class ThreadService {
       attachmentIds: owned.map((a) => a.id),
       now,
     })
-    return toThreadView(
-      await this.identities.one(thread, space.audience),
-      [],
-      owned.map(toAttachmentView),
-    )
+    return toThreadView({ ...thread, ...publicAuthor }, [], owned.map(toAttachmentView))
   }
 
-  async listThreads(
+  private async listThreadsOperation(
     actor: Actor,
     channelId: string,
     cursor: CursorPos | null,
@@ -201,6 +303,7 @@ export class ThreadService {
     /** Os filtros do mural da instituição (lote 17): o ano e "Os meus". */
     filters: ThreadListFilters = {},
   ): Promise<Page<ThreadView>> {
+    const context = requireHubGeneralActor(actor)
     // Cursor de outra ordem pularia ou repetiria itens: a chave de posição dele não é
     // a desta listagem. Recusa em vez de devolver uma página errada em silêncio.
     if (cursor && (cursor.s ?? 'activity') !== sort) throw new CursorSortMismatchError()
@@ -213,6 +316,7 @@ export class ThreadService {
       throw new ValidationError('O filtro por ano só existe no mural da escola.')
     const { items, hasMore } = await this.threads.listThreads(channelId, {
       viewerId: actor.userId,
+      context,
       includeAllPending: actor.privileged,
       cursor,
       limit,
@@ -225,11 +329,11 @@ export class ThreadService {
     })
     const ids = items.map((t) => t.id)
     const [reactions, attachments] = await Promise.all([
-      this.reactions.summarize('thread', ids, actor.userId),
-      this.attachments.listByThreadIds(ids),
+      this.reactions.summarize('thread', ids, actor.userId, context),
+      this.attachments.listByThreadIds(ids, requireHubGeneralActor(actor)),
     ])
     return toThreadPage(
-      await this.identities.project(items, space.audience),
+      await this.identities.project(items, space.audience, context),
       hasMore,
       reactions,
       attachments,
@@ -242,8 +346,12 @@ export class ThreadService {
    * conversas". Só os próprios (por `authorId`) → nunca vaza autor de terceiro; o app
    * compara `commentCount` com um baseline local p/ acender o pontinho.
    */
-  async listMyThreads(actor: Actor, limit = 30): Promise<{ items: MyThreadView[] }> {
-    let rows = await this.threads.listByAuthor(actor.userId, limit)
+  private async listMyThreadsOperation(
+    actor: Actor,
+    limit = 30,
+  ): Promise<{ items: MyThreadView[] }> {
+    const context = requireHubGeneralActor(actor)
+    let rows = await this.threads.listByAuthor(actor.userId, limit, context)
     // A chave dos pais do Clube desligada (lote 17): o Clube sai do sino de respostas.
     const clube = await this.read.findActiveSpaceBySlug(CLUBE_KIDS_SLUG)
     if (clube && (await this.access.clubeClosed(actor, clube))) {
@@ -263,29 +371,31 @@ export class ThreadService {
     }
   }
 
-  async getThread(actor: Actor, threadId: string): Promise<ThreadView> {
+  private async getThreadOperation(actor: Actor, threadId: string): Promise<ThreadView> {
+    const context = requireHubGeneralActor(actor)
     const { thread, space } = await this.requireThreadView(actor, threadId)
     const [reactions, attachments] = await Promise.all([
-      this.reactions.summarize('thread', [thread.id], actor.userId),
-      this.attachments.listByThreadIds([thread.id]),
+      this.reactions.summarize('thread', [thread.id], actor.userId, context),
+      this.attachments.listByThreadIds([thread.id], requireHubGeneralActor(actor)),
     ])
     return toThreadView(
-      await this.identities.one(thread, space.audience),
+      await this.identities.one(thread, space.audience, context),
       reactions.get(thread.id) ?? [],
       (attachments.get(thread.id) ?? []).map(toAttachmentView),
     )
   }
 
-  async editThread(
+  private async editThreadOperation(
     actor: Actor,
     threadId: string,
     body: string,
     expectedVersion: number,
   ): Promise<ThreadView> {
+    const context = requireHubGeneralActor(actor)
     const { thread, space, channel } = await this.requireThreadView(actor, threadId)
     if (!(await this.access.canInteractChannel(actor, space, channel)))
       throw new AccessDeniedError()
-    if (thread.authorId !== actor.userId && !actor.privileged) {
+    if (!ownsGeneralContent(actor, thread) && !actor.privileged) {
       throw new AccessDeniedError('Só o autor pode editar')
     }
     const trimmed = body.trim()
@@ -296,23 +406,25 @@ export class ThreadService {
       body: trimmed,
       editedAt: this.clock(),
     }
+    const projected = await this.identities.one(updated, space.audience, context)
+    const attachments = await this.attachments.listByThreadIds([thread.id], context)
     // O tópico foi carregado acima; falha aqui = conflito de versão (409), não 404.
-    if (!(await this.threads.updateThread(updated))) throw new ConcurrencyConflictError()
+    if (!(await this.threads.updateThread(updated, context))) throw new ConcurrencyConflictError()
     updated.version = expectedVersion + 1
-    const attachments = await this.attachments.listByThreadIds([thread.id])
     return toThreadView(
-      await this.identities.one(updated, space.audience),
+      { ...projected, version: updated.version },
       [],
       (attachments.get(thread.id) ?? []).map(toAttachmentView),
     )
   }
 
   // ── Comentários ──────────────────────────────────────────────────────────
-  async createComment(
+  private async createCommentOperation(
     actor: Actor,
     threadId: string,
     cmd: CreateCommentCommand,
   ): Promise<CommentView> {
+    const context = requireHubGeneralActor(actor)
     const { thread, space, channel } = await this.requireThreadView(actor, threadId)
     if (!(await this.access.canInteractChannel(actor, space, channel)))
       throw new AccessDeniedError()
@@ -333,13 +445,15 @@ export class ThreadService {
     const status =
       !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible'
     // O vínculo dos anexos acontece NA MESMA transação da criação (atomicidade).
+    const publicAuthor = await this.projectActor(actor, space.audience)
     const comment = await this.threads.createComment({
       id: this.newId(),
       threadId,
       expectedChannelId: channel.id,
       allowLocked: actor.privileged,
       authorId: actor.userId,
-      authorAccountId: actor.accountId,
+      authorAccountId: hubSubjectSnapshot(context).creatorAccountSnapshotId,
+      context,
       authorDisplayName: actor.displayName,
       authorPublic: actor.profilePublic,
       body,
@@ -348,22 +462,20 @@ export class ThreadService {
       attachmentIds: owned.map((a) => a.id),
       now: this.clock(),
     })
-    return toCommentView(
-      await this.identities.one(comment, space.audience),
-      [],
-      owned.map(toAttachmentView),
-    )
+    return toCommentView({ ...comment, ...publicAuthor }, [], owned.map(toAttachmentView))
   }
 
-  async listComments(
+  private async listCommentsOperation(
     actor: Actor,
     threadId: string,
     after: CursorPos | null,
     limit: number,
   ): Promise<Page<CommentView>> {
+    const context = requireHubGeneralActor(actor)
     const { space } = await this.requireThreadView(actor, threadId)
     const { items, hasMore } = await this.threads.listComments(threadId, {
       viewerId: actor.userId,
+      context,
       includeAllPending: actor.privileged,
       after,
       limit,
@@ -372,30 +484,31 @@ export class ThreadService {
     })
     const ids = items.map((c) => c.id)
     const [reactions, attachments] = await Promise.all([
-      this.reactions.summarize('comment', ids, actor.userId),
-      this.attachments.listByCommentIds(ids),
+      this.reactions.summarize('comment', ids, actor.userId, context),
+      this.attachments.listByCommentIds(ids, requireHubGeneralActor(actor)),
     ])
     return toCommentPage(
-      await this.identities.project(items, space.audience),
+      await this.identities.project(items, space.audience, context),
       hasMore,
       reactions,
       attachments,
     )
   }
 
-  async editComment(
+  private async editCommentOperation(
     actor: Actor,
     commentId: string,
     body: string,
     expectedVersion: number,
   ): Promise<CommentView> {
-    const comment = await this.threads.findCommentById(commentId)
+    const context = requireHubGeneralActor(actor)
+    const comment = await this.threads.findCommentById(commentId, requireHubGeneralActor(actor))
     if (!comment) throw new CommentNotFoundError()
     // Garante acesso ao tópico-pai (e que o tópico existe/é visível ao ator).
     const { space, channel } = await this.requireThreadView(actor, comment.threadId)
     if (!(await this.access.canInteractChannel(actor, space, channel)))
       throw new AccessDeniedError()
-    if (comment.authorId !== actor.userId && !actor.privileged) {
+    if (!ownsGeneralContent(actor, comment) && !actor.privileged) {
       throw new AccessDeniedError('Só o autor pode editar')
     }
     const trimmed = body.trim()
@@ -406,13 +519,14 @@ export class ThreadService {
       body: trimmed,
       editedAt: this.clock(),
     }
+    const projected = await this.identities.one(updated, space.audience, context)
+    const attachments = await this.attachments.listByCommentIds([commentId], context)
     // O comentário foi carregado acima; falha aqui = conflito de versão (409), não 404.
-    if (!(await this.threads.updateComment(updated, channel.id)))
+    if (!(await this.threads.updateComment(updated, channel.id, context)))
       throw new ConcurrencyConflictError()
     updated.version = expectedVersion + 1
-    const attachments = await this.attachments.listByCommentIds([commentId])
     return toCommentView(
-      await this.identities.one(updated, space.audience),
+      { ...projected, version: updated.version },
       [],
       (attachments.get(commentId) ?? []).map(toAttachmentView),
     )
@@ -436,12 +550,12 @@ export class ThreadService {
     actor: Actor,
     threadId: string,
   ): Promise<{ thread: Thread; space: Space; channel: Channel }> {
-    const thread = await this.threads.findThreadById(threadId)
+    const thread = await this.threads.findThreadById(threadId, requireHubGeneralActor(actor))
     if (!thread) throw new ThreadNotFoundError()
     const { space, channel } = await this.requireChannelAccess(actor, thread.channelId)
     const visible =
       thread.status === 'visible' ||
-      (thread.status === 'pending' && (thread.authorId === actor.userId || actor.privileged))
+      (thread.status === 'pending' && (ownsGeneralContent(actor, thread) || actor.privileged))
     if (!visible) throw new ThreadNotFoundError()
     // Clínica (lote 17): o jogo de quem deixou de participar some da vista (detalhe e comentários).
     if (!(await this.access.isAuthorVisible(actor, space, thread.authorId)))

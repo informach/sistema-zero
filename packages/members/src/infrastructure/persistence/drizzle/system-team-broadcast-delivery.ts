@@ -5,6 +5,11 @@ import type {
 import { ConversationDeliveryLifecycleRequestSchema } from '@sistemazero/core/learning-identity'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
 import {
+  type BroadcastEligibility,
+  captureBroadcastEligibility,
+} from '../../../domain/conversations/broadcast-eligibility'
+import { captureBroadcastLegacyProfiles } from '../../../domain/conversations/broadcast-legacy-profiles'
+import {
   ConversationDeliveryLifecycleUnavailableError,
   captureConversationDeliveryLifecycle,
 } from '../../../domain/conversations/conversation-delivery-lifecycle'
@@ -15,10 +20,11 @@ import type {
 } from '../../../domain/conversations/system-team-broadcast'
 import { SystemTeamBroadcastConflictError } from '../../../domain/conversations/system-team-broadcast'
 import { canonicalJson } from '../../../domain/shared/stable-json'
-import { assertConversationHistoryImported } from './conversation-history-import-fence'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
-  accountDeletionFences,
   canonicalLearnerProfiles,
   learningConversations as conversations,
   learningConversationMessages as messages,
@@ -46,8 +52,7 @@ function cancellation(
     canonical.creatorAccountSnapshotId !== snapshot.creatorAccountSnapshotId
   )
     return 'identity_changed'
-  if (!actual.custody || canonicalJson(actual.custody) !== canonicalJson(snapshot.custody))
-    return 'custody_changed'
+  if (canonicalJson(actual.custody) !== canonicalJson(snapshot.custody)) return 'custody_changed'
   return null
 }
 
@@ -60,6 +65,7 @@ export class DrizzleSystemTeamBroadcastDelivery {
   async deliver(
     input: ConversationDeliveryLifecycle,
     requestInput: ConversationDeliveryLifecycleRequest,
+    eligibility: BroadcastEligibility,
   ) {
     const request = ConversationDeliveryLifecycleRequestSchema.parse(requestInput),
       current = captureConversationDeliveryLifecycle(input, request, this.clock),
@@ -84,6 +90,22 @@ export class DrizzleSystemTeamBroadcastDelivery {
             initial.map((row) => [row.profileId, readBroadcastRecipient(row)]),
           ),
           broadcast = await readBroadcast(tx, request.operationId, false)
+        const license = captureBroadcastEligibility(
+          eligibility,
+          { broadcastId: broadcast.id, audience: broadcast.command.audience, profileIds: ids },
+          this.clock,
+        )
+        const legacy = captureBroadcastLegacyProfiles(
+          license.facts.legacyProfiles,
+          request.operationId,
+          current.facts.records,
+          this.clock,
+        )
+        const assertCurrent = () => {
+          legacy.assertCurrent()
+          current.assertCurrent()
+          return license.assertCurrent()
+        }
         // No row/ledger lock precedes the shared account/profile order used by erasure.
         for (const id of [
           ...new Set([
@@ -91,14 +113,14 @@ export class DrizzleSystemTeamBroadcastDelivery {
             ...[...snapshots.values()].map((row) => row.creatorAccountSnapshotId),
           ]),
         ].sort()) {
-          current.assertCurrent()
+          assertCurrent()
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${id}`},0))`,
           )
         }
         const canonical = new Map<string, typeof canonicalLearnerProfiles.$inferSelect>()
         for (const id of [...ids].sort()) {
-          current.assertCurrent()
+          assertCurrent()
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${id}`},0))`,
           )
@@ -112,6 +134,7 @@ export class DrizzleSystemTeamBroadcastDelivery {
             .for('update')
           if (row) canonical.set(id, row)
         }
+        await assertCanonicalConversationSource(tx)
         const locked = await readBroadcast(tx, request.operationId),
           manifest = await broadcastManifest(tx, locked)
         if (
@@ -119,7 +142,10 @@ export class DrizzleSystemTeamBroadcastDelivery {
           !locked.confirmedAt ||
           locked.state === 'draft' ||
           locked.confirmation.expectedManifestHash !== manifest.hash ||
-          locked.confirmation.expectedRecipients !== manifest.count
+          locked.confirmation.expectedRecipients !== manifest.count ||
+          (locked.command.selection &&
+            JSON.stringify(locked.command.selection.profileIds) !==
+              JSON.stringify(manifest.profileIds))
         )
           throw new SystemTeamBroadcastConflictError()
         const targets = await tx
@@ -134,13 +160,10 @@ export class DrizzleSystemTeamBroadcastDelivery {
           .orderBy(asc(recipients.profileId))
           .for('update')
         if (targets.length !== ids.length) throw new SystemTeamBroadcastConflictError()
-        const [authorRemoved] = await tx
-            .select()
-            .from(accountDeletionFences)
-            .where(eq(accountDeletionFences.accountId, locked.actorId)),
+        const authorRemoved = await isAdultNamespaceClosed(tx, locked.actorId),
           result: SystemTeamBroadcastDeliveryResult[] = []
         for (const target of targets) {
-          current.assertCurrent()
+          assertCurrent()
           const key = and(
               eq(recipients.broadcastId, request.operationId),
               eq(recipients.profileId, target.profileId),
@@ -172,8 +195,29 @@ export class DrizzleSystemTeamBroadcastDelivery {
             result.push({ profileId: target.profileId, status: 'cancelled', reason })
             continue
           }
-          await assertConversationHistoryImported(tx)
-          const at = new Date(current.assertCurrent())
+          if (
+            actual.get(target.profileId)?.custody === null &&
+            !legacy.allowed.has(target.profileId)
+          )
+            throw new ConversationDeliveryLifecycleUnavailableError()
+          const licensed = license.facts.records.find(
+            (record) => record.profileId === target.profileId,
+          )
+          if (!licensed || licensed.state === 'not_applicable')
+            throw new SystemTeamBroadcastConflictError()
+          if (licensed.state !== 'eligible') {
+            await tx
+              .update(recipients)
+              .set({ status: 'cancelled', cancellationReason: licensed.state })
+              .where(key)
+            result.push({
+              profileId: target.profileId,
+              status: 'cancelled',
+              reason: licensed.state,
+            })
+            continue
+          }
+          const at = new Date(assertCurrent())
           // Stable random IDs belong to the accepted target. A collision is an error, never adoption.
           await tx.insert(conversations).values({
             id: target.conversationId,
@@ -216,12 +260,12 @@ export class DrizzleSystemTeamBroadcastDelivery {
           await tx.update(recipients).set({ status: 'delivered', deliveredAt: at }).where(key)
           result.push({ profileId: target.profileId, status: 'delivered', reason: null })
         }
-        current.assertCurrent()
+        assertCurrent()
         return result
       })
     } catch (cause) {
       if (transientSqlFailure(cause)) throw new ConversationDeliveryLifecycleUnavailableError()
-      throw cause
+      return withPrivateLearningStorage(() => Promise.reject(cause))
     }
   }
 }

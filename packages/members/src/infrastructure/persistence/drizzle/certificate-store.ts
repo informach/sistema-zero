@@ -1,5 +1,5 @@
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, eq, getTableColumns } from 'drizzle-orm'
+import { and, eq, getTableColumns, isNotNull, isNull, or } from 'drizzle-orm'
 import type { CertificateRecord } from '../../../domain/certificate/certificate'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
@@ -66,23 +66,54 @@ export async function readCertificateFact(
   store: Pick<Database, 'select'>,
   userId: string,
   courseId: string,
+  identity?: LearningStorageIdentity,
 ) {
-  const [row] = await store
+  const rows = await store
     .select(certificateReadColumns)
     .from(certificatesIssued)
     .leftJoin(courses, eq(courses.id, certificatesIssued.courseId))
-    .where(and(eq(certificatesIssued.userId, userId), eq(certificatesIssued.courseId, courseId)))
-    .limit(1)
-  return row ?? null
+    .where(
+      and(
+        eq(certificatesIssued.userId, userId),
+        eq(certificatesIssued.courseId, courseId),
+        identity
+          ? or(
+              eq(certificatesIssued.subjectKind, identity.kind),
+              isNull(certificatesIssued.subjectKind),
+            )
+          : undefined,
+      ),
+    )
+    .limit(2)
+  if (identity) {
+    const known = rows.find((row) => row.subjectKind === identity.kind)
+    if (known) return known
+    if (rows.length) throw new LearningSubjectClassificationRequiredError()
+    return null
+  }
+  if (rows.length > 1) throw new LearningSubjectClassificationRequiredError()
+  return rows[0] ?? null
 }
 
-/** Unique serial/ID conflicts propagate for the application's qualified retry policy. */
+/** Conflitos de série/ID permanecem visíveis para a política de repetição qualificada da aplicação. */
 export async function insertCertificateFact(
   store: Pick<Database, 'insert'>,
   record: CertificateRecord & { subjectKind?: LearningStorageIdentity['kind'] | null },
 ): Promise<void> {
-  await store
-    .insert(certificatesIssued)
-    .values(record)
-    .onConflictDoNothing({ target: [certificatesIssued.userId, certificatesIssued.courseId] })
+  const query = store.insert(certificatesIssued).values(record)
+  if (record.subjectKind) {
+    await query.onConflictDoNothing({
+      target: [
+        certificatesIssued.subjectKind,
+        certificatesIssued.userId,
+        certificatesIssued.courseId,
+      ],
+      where: isNotNull(certificatesIssued.subjectKind),
+    })
+  } else {
+    await query.onConflictDoNothing({
+      target: [certificatesIssued.userId, certificatesIssued.courseId],
+      where: isNull(certificatesIssued.subjectKind),
+    })
+  }
 }

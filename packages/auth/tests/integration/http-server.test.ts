@@ -49,6 +49,7 @@ import { ReadLearnerCertificateIdentityService } from '../../src/application/int
 import { ReadLearnerLegacyAccessOriginService } from '../../src/application/internal/read-learner-legacy-access-origin.service'
 import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
+import { ReadPensaParticipantFactsService } from '../../src/application/internal/read-pensa-participant-facts.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
@@ -79,6 +80,7 @@ import { AuthTokenService } from '../../src/application/tokens/auth-token.servic
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
 import type { FamilyRepository } from '../../src/domain/ports/family-repository.port'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
+import { PensaParticipantFactsUnavailableError } from '../../src/domain/profile/pensa-participant-facts.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { AdultRemovalCaseUnavailableError } from '../../src/domain/user/adult-removal-case.errors'
@@ -167,6 +169,7 @@ function buildApp(
     ownParentSession?: HttpDeps['ownParentSession']
     learnerCertificateIdentity?: HttpDeps['learnerCertificateIdentity']
     learnerLegacyAccessOrigin?: HttpDeps['learnerLegacyAccessOrigin']
+    pensaParticipantFacts?: HttpDeps['pensaParticipantFacts']
     adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
   } = {},
 ) {
@@ -361,6 +364,7 @@ function buildApp(
     ownParentSession: opts.ownParentSession,
     learnerCertificateIdentity: opts.learnerCertificateIdentity,
     learnerLegacyAccessOrigin: opts.learnerLegacyAccessOrigin,
+    pensaParticipantFacts: opts.pensaParticipantFacts,
     conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
     adultRemovalPreflight: opts.adultRemovalPreflight,
     adultRemovalPurpose: opts.adultRemovalPurpose,
@@ -4061,6 +4065,42 @@ test('diretório atual da equipe está registrado no servidor com origem privada
   expect((await app.handle(post(path, { ...body, privileged: true }, headers))).status).toBe(400)
   expect(calls).toBe(0)
   expect((await app.handle(post(path, body, headers))).status).toBe(403)
+  expect(calls).toBe(1)
+})
+
+test('fatos de participante Pensa estão registrados com consumidor exclusivo antes do port', async () => {
+  let calls = 0
+  const service = new ReadPensaParticipantFactsService({
+      read: async () => {
+        calls++
+        throw new PensaParticipantFactsUnavailableError()
+      },
+    }),
+    { app } = buildApp({ pensaParticipantFacts: service }),
+    path = '/auth/internal/pensa-participant-facts',
+    now = Date.now(),
+    body = {
+      purpose: 'pensa_participant_facts_v1',
+      operationId: randomUUID(),
+      target: {
+        identity: { kind: 'adult_account', accountId: randomUUID() },
+        generationCreatedAt: '2020-01-01T00:00:00.123456Z',
+      },
+      window: {
+        checkedAt: new Date(now).toISOString(),
+        validUntil: new Date(now + 2000).toISOString(),
+      },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN, 'x-consumer-id': 'members' }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect((await app.handle(post(path, body, { ...headers, 'x-consumer-id': 'hub' }))).status).toBe(
+    401,
+  )
+  expect((await app.handle(post(path, { ...body, role: 'admin' }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const reply = await app.handle(post(path, body, headers))
+  expect(reply.status).toBe(503)
+  expect(reply.headers.get('cache-control')).toContain('no-store')
   expect(calls).toBe(1)
 })
 

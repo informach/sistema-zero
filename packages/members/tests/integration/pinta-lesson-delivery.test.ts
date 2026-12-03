@@ -178,7 +178,7 @@ test('rota HTTP pública prepara; somente o BFF autenticado confirma a cópia pr
     if (plan.completed) throw Error('unexpected completion')
     for (const copy of plan.copies) f.objects.set(copy.destination, f.objects.get(copy.source)!)
     const body = {
-      actor: f.owner,
+      actor: f.deliveryActor,
       input: f.input,
       copyGeneration: plan.copyGeneration,
       source: {

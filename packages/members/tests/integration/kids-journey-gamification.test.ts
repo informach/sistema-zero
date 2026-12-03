@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { buildApp } from '../helpers'
+import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 const profileId = randomUUID(),
   accountId = randomUUID()
@@ -47,45 +48,52 @@ test('missing materialized membership is unavailable instead of a zero-rank chil
   expect(body).not.toHaveProperty('kidsJourney')
 })
 
-test('team metadata has no virtual rank/earned and requires the trusted own-account preview boundary', async () => {
-  const ctx = buildApp()
+test('equipe regular na Kids conserva adulto factual; sessão parental e suporte não viram prévia', async () => {
+  const ctx = buildApp({
+    ownGamificationAuthority: {
+      resolve: async (actor) => {
+        if (actor.kind !== 'adult_account') throw new Error('Fixture espera conta regular.')
+        return currentLearningActorFixture({
+          kind: 'adult_account',
+          accountId: actor.accountId,
+          role: 'staff',
+          deliveryActor: actor,
+          clock: () => new Date('2026-06-02T12:00:00.000Z'),
+          authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+        })
+      },
+    },
+  })
   const own = {
     'x-auth-user-id': accountId,
-    'x-auth-user-role': 'staff',
+    'x-auth-user-role': 'customer',
     'x-auth-user-status': 'active',
   }
-  for (const context of [undefined, 'parent']) {
-    const requestHeaders: Record<string, string> = { ...own }
-    if (context) requestHeaders['x-auth-kids-context'] = context
-    const response = await ctx.app.handle(
-      new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-        headers: requestHeaders,
-      }),
-    )
-    expect(response.status).toBe(200)
-    const body = await response.json()
-    expect(body.level).toBeNull()
-    expect(body.kidsPreview.kind).toBe('staff-preview')
-    expect(body).not.toHaveProperty('kidsJourney')
-    expect(body.kidsPreview).not.toHaveProperty('earned')
-    expect(body).not.toHaveProperty('ranking')
-  }
-  // A profile session of the staff's own account is accepted (see kids-staff-profile-preview);
-  // inconsistent profile headers and support sessions are not.
-  const deniedHeaders: Record<string, string>[] = [
-    { 'x-auth-account-id': accountId, 'x-auth-kids-context': 'parent' },
-    { 'x-auth-kids-context': 'student' },
+  const response = await ctx.app.handle(
+    new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
+      headers: own,
+    }),
+  )
+  expect(response.status).toBe(200)
+  const body = await response.json()
+  expect(body).not.toHaveProperty('kidsPreview')
+  expect(body).not.toHaveProperty('kidsJourney')
+  expect(body).not.toHaveProperty('ranking')
+  expect(body.coins.unlimited).toBe(true)
+  for (const extra of [
+    { 'x-auth-kids-context': 'parent' },
     { 'x-auth-impersonation-mode': 'write' },
     { 'x-auth-impersonator-id': randomUUID() },
-  ]
-  for (const extra of deniedHeaders) {
-    const response = await ctx.app.handle(
-      new Request('http://localhost/members/gamification/me?audience=kids', {
-        headers: { ...own, ...extra },
-      }),
-    )
-    expect(response.status).toBe(403)
-  }
+  ])
+    expect(
+      (
+        await ctx.app.handle(
+          new Request('http://localhost/members/gamification/me?audience=kids', {
+            headers: { ...own, ...extra },
+          }),
+        )
+      ).status,
+    ).toBe(403)
 })
 
 test('Admin inspection resolves a zero-XP profile owner from the registry and never fabricates accountId=profileId', async () => {

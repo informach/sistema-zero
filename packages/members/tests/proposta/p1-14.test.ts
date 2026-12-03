@@ -4,18 +4,34 @@ import {
   GuardianAuthorizationDecisionSchema,
   type GuardianAuthorizationRequest,
 } from '@sistemazero/core/family-identity'
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import {
+  ConversationDeliveryLifecycleRequestSchema,
+  ConversationDeliveryLifecycleSchema,
+  canonicalConversationDeliveryLifecycle,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
+import { REGULAR_SESSION_HEADER, sha256Hex } from '@sistemazero/core/security'
+import {
+  StaffConversationAuthorizationSchema,
+  StaffConversationRequestSchema,
+} from '@sistemazero/core/staff'
+import {
+  ProfileAffiliationsRequestSchema,
+  ProfileAffiliationsSnapshotSchema,
+} from '@sistemazero/core/support-routing'
 import { eq } from 'drizzle-orm'
 import { Elysia } from 'elysia'
-import { TeacherThreadsService } from '../../src/application/teacher-threads/teacher-threads.service'
 import { LessonNotFoundError } from '../../src/domain/course/course.errors'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { helpRequests, teacherThreads } from '../../src/infrastructure/persistence/drizzle/schema'
-import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
+import {
+  helpRequests,
+  learningConversations as teacherThreads,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { supportRoutingRoutes } from '../../src/interfaces/http/routes/support-routing.routes'
 import { createSupportRouting } from '../../src/support-routing.composition'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from '../db/access-rights-database'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 
 /** Contrato de aceite da P1-14 no Members (roteamento, recado e leitura do responsável). */
 export type ProbeP114Routing = {
@@ -58,7 +74,7 @@ const SCHOOL = randomUUID()
  * Conector real: rotas HTTP do Members, composição da P1-14, recados e PostgreSQL reais.
  * Dublês rotulados só nos produtores do Auth: rota de vínculos (servidor local HTTP, consumida
  * pelo adaptador real), sessão de estudo e guarda (validados pelos schemas do Core) e a
- * conferência de aula (o método real é `LearningService.helpOrigin`).
+ * conferência de aula (o método real é `LearningExecutionService.helpOrigin`).
  */
 describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda', () => {
   let database: { connection: DbConnection; close(): Promise<void> }
@@ -66,25 +82,84 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
   let app: { handle(request: Request): Promise<Response> }
   const active = new Set<string>()
   const guardians = new Map<string, Set<string>>()
+  const children = new Map<string, { accountId: string; familyId: string }>()
   const clock = () => new Date()
 
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
-    // Dublê HTTP de `/auth/internal/institution-links/check` (o adaptador real o consome).
+    await activateEmptyConversationSourceFixture(database.connection.db, clock)
+    // Dublê de protocolos Auth atuais; adaptadores, roteamento e ledger permanecem reais.
     auth = Bun.serve({
       port: 0,
-      fetch(request) {
-        const url = new URL(request.url)
+      async fetch(request) {
         if (request.headers.get('x-internal-token') !== TOKEN)
           return new Response('forbidden', { status: 401 })
-        const key = `${url.searchParams.get('subjectId')}:${url.searchParams.get('institutionId')}`
-        return Response.json({ active: active.has(key), links: [] })
+        const path = new URL(request.url).pathname,
+          body: unknown = await request.json(),
+          checkedAt = clock().toISOString(),
+          validUntil = new Date(clock().getTime() + 1000).toISOString()
+        if (path === '/auth/internal/profile-help-affiliations') {
+          const input = ProfileAffiliationsRequestSchema.parse(body)
+          return Response.json(
+            ProfileAffiliationsSnapshotSchema.parse({
+              request: input,
+              activeInstitutionIds: [...active]
+                .filter((key) => key.startsWith(`${input.profileId}:`))
+                .map((key) => key.slice(input.profileId.length + 1))
+                .sort(),
+              checkedAt,
+              validUntil,
+            }),
+          )
+        }
+        if (path === '/auth/internal/conversation-delivery-lifecycle') {
+          const input = ConversationDeliveryLifecycleRequestSchema.parse(body),
+            records = input.profileIds.map((profileId) => {
+              const child = children.get(profileId)
+              return {
+                profileId,
+                profile: child
+                  ? {
+                      profileId,
+                      creatorAccountSnapshotId: child.accountId,
+                      status: 'active',
+                      admissionState: 'ready',
+                      detailsVersion: 1,
+                      createdAt: '2026-11-29T00:00:00.123456Z',
+                      custody: { kind: 'family_account', familyId: child.familyId },
+                    }
+                  : null,
+              }
+            })
+          return Response.json(
+            ConversationDeliveryLifecycleSchema.parse({
+              source: 'auth-conversation-delivery-lifecycle-v1',
+              request: input,
+              records,
+              checkedAt,
+              validUntil,
+              snapshotHash: sha256Hex(
+                canonicalConversationDeliveryLifecycle({ request: input, records }),
+              ),
+            }),
+          )
+        }
+        if (path === '/auth/internal/staff-conversation-authority') {
+          const input = StaffConversationRequestSchema.parse(body)
+          return Response.json(
+            StaffConversationAuthorizationSchema.parse({
+              state: 'resolved',
+              request: input,
+              role: 'staff',
+              userVersion: 1,
+              checkedAt,
+              validUntil,
+            }),
+          )
+        }
+        return new Response('not found', { status: 404 })
       },
     })
-    const threads = new TeacherThreadsService(
-      new DrizzleTeacherThreadRepository(database.connection.db),
-      clock,
-    )
     const composed = createSupportRouting({
       db: database.connection.db,
       env: {
@@ -95,7 +170,6 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
       },
       clock,
       logger: { debug() {}, info() {}, warn() {}, error() {} },
-      threads,
       lessons: {
         helpOrigin: async () => {
           throw new LessonNotFoundError()
@@ -129,7 +203,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
                     verifiedActor: {
                       actorId: headers['x-auth-account-id'],
                       sessionId: headers['x-auth-kids-session-id'],
-                      familyId: randomUUID(),
+                      familyId: children.get(headers['x-auth-user-id'] ?? '')?.familyId,
                       kind: 'learner',
                       effectiveProfileId: headers['x-auth-user-id'],
                       supportCaseId: null,
@@ -172,19 +246,22 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
   })
 
   const child = (claims = '') => {
-    const profileId = randomUUID()
+    const profileId = randomUUID(),
+      accountId = randomUUID()
+    children.set(profileId, { accountId, familyId: randomUUID() })
+    const headers: Record<string, string> = {
+      'content-type': 'application/json',
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': profileId,
+      'x-auth-account-id': accountId,
+      'x-auth-kids-context': 'student',
+      'x-auth-kids-session-id': randomUUID(),
+      'x-auth-user-status': 'active',
+      ...(claims ? { 'x-auth-institutions': claims } : {}),
+    }
     return {
       profileId,
-      headers: {
-        'content-type': 'application/json',
-        'x-internal-token': TOKEN,
-        'x-auth-user-id': profileId,
-        'x-auth-account-id': randomUUID(),
-        'x-auth-kids-context': 'student',
-        'x-auth-kids-session-id': randomUUID(),
-        'x-auth-user-status': 'active',
-        ...(claims ? { 'x-auth-institutions': claims } : {}),
-      } as Record<string, string>,
+      headers,
     }
   }
   const ask = (headers: Record<string, string>, body: unknown) =>
@@ -205,7 +282,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
   const rows = (profileId: string) =>
     database.connection.db.select().from(helpRequests).where(eq(helpRequests.profileId, profileId))
   const threadsOf = (profileId: string) =>
-    database.connection.db.select().from(teacherThreads).where(eq(teacherThreads.userId, profileId))
+    database.connection.db
+      .select()
+      .from(teacherThreads)
+      .where(eq(teacherThreads.subjectId, profileId))
 
   test('assertP114Routing', async () => {
     await assertP114Routing({
@@ -223,6 +303,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-14 · probe: roteamento da ajuda',
                   'x-internal-token': TOKEN,
                   'x-auth-user-id': randomUUID(),
                   'x-auth-user-role': 'staff',
+                  [REGULAR_SESSION_HEADER]: randomUUID(),
                   'x-auth-user-status': 'active',
                 },
               },

@@ -12,6 +12,7 @@ on:
       - 'packages/institutions/**'
       - 'packages/hub/**'
       - 'packages/members/**'
+      - 'packages/messaging/**'
       - 'packages/catalog/**'
       - 'packages/payments/**'
       - 'packages/fiscal/**'
@@ -44,7 +45,7 @@ jobs:
           - grupo: aprendizagem
             pacotes: members
           - grupo: financeiro
-            pacotes: catalog payments fiscal funnel
+            pacotes: catalog payments fiscal funnel messaging
           - grupo: interfaces
             pacotes: member-shell community community-kids admin
     env:

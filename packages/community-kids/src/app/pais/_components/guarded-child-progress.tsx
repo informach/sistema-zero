@@ -3,12 +3,23 @@
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
 import { levelInfo } from '@/lib/level-info'
-import { ConversationCard, CurriculumProgress } from './child-progress'
 import { SkillsMonthCard } from './child-skills'
+import { GuardianGamesCard } from './guardian-games-card'
+import { ConversationCard, CurriculumProgress } from './parent-progress-parts'
 import { LevelChip, SECONDARY_ACTION } from './parent-ui'
 
 /** Current read_progress result. A missing aggregate or refused source is never a zero report. */
-export function GuardedChildProgress({ name, read }: { name: string; read: ParentDashboardRead }) {
+export function GuardedChildProgress({
+  name,
+  read,
+  aside,
+  afterSkills,
+}: {
+  name: string
+  read: ParentDashboardRead
+  aside?: React.ReactNode
+  afterSkills?: React.ReactNode
+}) {
   if (read.kind !== 'ok') {
     const message =
       read.kind === 'forbidden' || read.kind === 'unauthorized'
@@ -17,20 +28,24 @@ export function GuardedChildProgress({ name, read }: { name: string; read: Paren
           ? 'O acompanhamento desta criança está em preparação. O histórico continua preservado.'
           : 'Não foi possível abrir o acompanhamento agora. Tente novamente.'
     return (
-      <section className="kids-carta flex flex-col items-start gap-4 p-6">
-        <p role="status" className="text-muted-foreground text-sm">
-          {message}
-        </p>
-        {read.kind === 'unavailable' || read.kind === 'pending' ? (
-          <button
-            type="button"
-            className={SECONDARY_ACTION}
-            onClick={() => window.location.reload()}
-          >
-            Tentar de novo
-          </button>
-        ) : null}
-      </section>
+      <div className="space-y-4">
+        <section className="kids-carta flex flex-col items-start gap-4 p-6">
+          <p role="status" className="text-muted-foreground text-sm">
+            {message}
+          </p>
+          {read.kind === 'unavailable' || read.kind === 'pending' ? (
+            <button
+              type="button"
+              className={SECONDARY_ACTION}
+              onClick={() => window.location.reload()}
+            >
+              Tentar de novo
+            </button>
+          ) : null}
+        </section>
+        {afterSkills}
+        {aside}
+      </div>
     )
   }
   const view = read.value
@@ -99,20 +114,28 @@ export function GuardedChildProgress({ name, read }: { name: string; read: Paren
             </p>
           ) : null}
         </section>
+        {afterSkills}
         <ConversationCard />
+        <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
       </div>
-      <section className="kids-carta flex min-w-0 flex-col gap-3 p-6" aria-label="No total">
-        <h2 className="sz-display text-xl">No total</h2>
-        <RecordedGamification view={view} />
-        <ReportCounts
-          rows={[
-            ['Medalhas', view.counts.badges],
-            ['Cursos concluídos', view.counts.coursesCompleted],
-            ['Cursos em andamento', view.counts.coursesInProgress],
-            ['Entregas', view.counts.submissions],
-          ]}
-        />
-      </section>
+      <aside className="space-y-4">
+        <section className="kids-carta flex min-w-0 flex-col gap-3 p-6" aria-label="No total">
+          <h2 className="sz-display text-xl">No total</h2>
+          <RecordedGamification view={view} />
+          <ReportCounts
+            rows={[
+              ['Medalhas', view.counts.badges],
+              ['Cursos concluídos', view.counts.coursesCompleted],
+              ['Cursos em andamento', view.counts.coursesInProgress],
+              ['Entregas', view.counts.submissions],
+            ]}
+          />
+        </section>
+        <p className="text-sm text-muted-foreground">
+          Ferramentas, ranking e publicações pendentes não foram consultados neste resumo.
+        </p>
+        {aside}
+      </aside>
     </div>
   )
 }
