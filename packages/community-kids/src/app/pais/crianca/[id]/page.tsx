@@ -2,6 +2,7 @@ import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrou
 import { redirect } from 'next/navigation'
 import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
 import { requestedStudyDestination } from '@/lib/entry-destination'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { familyAccessReady } from '@/lib/study-access-view'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import { listAvatarsByProfileIdsReadonly } from '@/server/members'
@@ -20,7 +21,7 @@ export default async function ChildPage({
   searchParams: Promise<{ aba?: string; aluno?: string }>
 }) {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const { id } = await params
   const profilesRes = await listReadonly()
   if (profilesRes.status !== 200) return <ProfilesUnavailable />
