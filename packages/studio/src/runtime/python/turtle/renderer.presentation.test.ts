@@ -92,6 +92,7 @@ describe('camada da partida no renderizador Turtle', () => {
         sprites: 1,
         strokes: 1,
         points: 2,
+        listeners: 0,
       })
     } finally {
       renderer.dispose()
@@ -191,6 +192,7 @@ describe('camada da partida no renderizador Turtle', () => {
         sprites: 1,
         strokes: 0,
         points: 0,
+        listeners: 0,
       })
     } finally {
       renderer.dispose()

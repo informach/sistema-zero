@@ -28,7 +28,9 @@ export function installRecordingCanvas(): RecordingCanvas {
   const originalPath = globalThis.Path2D
   const originalRaf = globalThis.requestAnimationFrame
   const originalCancel = globalThis.cancelAnimationFrame
-  const logs = new Map<HTMLCanvasElement, DrawCall[][]>()
+  // Só a pintura atual de cada canvas e a contagem: os ciclos medem a memória do processo, e
+  // guardar todas as pinturas faria do próprio teste o vazamento.
+  const logs = new WeakMap<HTMLCanvasElement, { count: number; current: DrawCall[] }>()
   const callbacks = new Map<number, FrameRequestCallback>()
   let serial = 0
   globalThis.requestAnimationFrame = (fn) => {
@@ -51,7 +53,7 @@ export function installRecordingCanvas(): RecordingCanvas {
         fillStyle: '#000000',
         lineWidth: 1,
       }
-      const paints = logs.get(this) ?? [[]]
+      const paints = logs.get(this) ?? { count: 0, current: [] }
       logs.set(this, paints)
       return new Proxy(state, {
         get(target, property) {
@@ -60,8 +62,11 @@ export function installRecordingCanvas(): RecordingCanvas {
             return (text: string) => ({ width: String(text).length * 7 })
           if (property === 'isPointInPath' || property === 'isPointInStroke') return () => false
           return (...args: unknown[]) => {
-            if (property === 'clearRect') paints.push([])
-            paints.at(-1)!.push({
+            if (property === 'clearRect') {
+              paints.count++
+              paints.current = []
+            }
+            paints.current.push({
               name: String(property),
               args,
               strokeStyle: target.strokeStyle,
@@ -80,12 +85,11 @@ export function installRecordingCanvas(): RecordingCanvas {
   return {
     lastPaint(canvas) {
       if (!canvas) return []
-      const paints = logs.get(canvas) ?? []
-      return paints.at(-1) ?? []
+      return logs.get(canvas)?.current ?? []
     },
     paints(canvas) {
       if (!canvas) return 0
-      return Math.max(0, (logs.get(canvas)?.length ?? 1) - 1)
+      return logs.get(canvas)?.count ?? 0
     },
     frames() {
       let delivered = 0

@@ -23,6 +23,8 @@ export interface TurtleHostPresentationCounts {
   readonly sprites: number
   readonly strokes: number
   readonly points: number
+  /** Quem ouve as teclas da partida (a ponte da execução atual). */
+  readonly listeners: number
 }
 
 export type TurtleHostKeyListener = (key: string, down: boolean) => void
@@ -180,7 +182,13 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
       return 'applied'
     },
     live: () => !disposed && layer > 0,
-    counts: () => ({ layer, sprites: sprites.size, strokes: strokes.size, points }),
+    counts: () => ({
+      layer,
+      sprites: sprites.size,
+      strokes: strokes.size,
+      points,
+      listeners: listeners.size,
+    }),
     inspect: () => ({
       layer,
       sprites: [...sprites.values()].map((sprite) => ({ ...sprite })),
