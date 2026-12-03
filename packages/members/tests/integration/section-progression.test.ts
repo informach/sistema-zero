@@ -8,6 +8,7 @@ import {
   type SectionProgressView,
 } from '@sistemazero/core/learning'
 import { sceneSegmentAnswers } from '@sistemazero/core/learning/scene'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 type Payload = {
@@ -20,6 +21,14 @@ const json = async (response: Promise<Response>): Promise<Payload> =>
   (await response).json() as Promise<Payload>
 
 const USER = '11111111-1111-1111-1111-111111111111'
+/** Um projeto de verdade do Estúdio (tipo, modo e os três arquivos), como o navegador o envia. */
+const studioProject = (name: string) => ({
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+  formatVersion: 2,
+  mode: 'blocks',
+  name,
+  files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+})
 const REVISION = '12345678901234567890123456789012'
 function setup() {
   const env = buildApp()
@@ -147,7 +156,7 @@ describe('section gates across HTTP and persistence', () => {
       kind: 'studio',
       sortOrder: 4,
       contentRevision: REVISION,
-      content: { kind: 'studio', initialProject: { formatVersion: 2 } },
+      content: { kind: 'studio', initialProject: studioProject('Projeto da aula') as never },
     })
     const firstGoal: LessonSection = {
       ...defaultLessonSection(randomUUID(), 'Criar repetição', []),
@@ -233,9 +242,7 @@ describe('section gates across HTTP and persistence', () => {
       })
     }
     const project = {
-      formatVersion: 2,
-      name: 'Mesmo Dino',
-      files: {},
+      ...studioProject('Mesmo Dino'),
       ir: {
         version: 2,
         html: [],
@@ -614,7 +621,7 @@ describe('section gates across HTTP and persistence', () => {
       kind: 'studio',
       sortOrder: 4,
       contentRevision: REVISION,
-      content: { kind: 'studio', initialProject: { formatVersion: 2 } },
+      content: { kind: 'studio', initialProject: studioProject('Projeto da aula') as never },
     })
     const first = ctx.sections[0]
     if (!first) throw new Error('Missing fixture')
@@ -633,7 +640,7 @@ describe('section gates across HTTP and persistence', () => {
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`, 'POST', {
         operationId: randomUUID(),
         revision: REVISION,
-        project: { formatVersion: 2, name: 'Meu projeto', files: {} },
+        project: studioProject('Meu projeto'),
       })
     expect((await submit()).status).toBe(423)
     expect(await ctx.studioSubmissions.getOne(USER, projectId)).toBeNull()
@@ -657,7 +664,7 @@ describe('section gates across HTTP and persistence', () => {
       kind: 'studio',
       sortOrder: 4,
       contentRevision: REVISION,
-      content: { kind: 'studio', initialProject: { formatVersion: 2 } },
+      content: { kind: 'studio', initialProject: studioProject('Projeto da aula') as never },
     })
     const first = ctx.sections[0],
       last = ctx.sections[2]
@@ -713,7 +720,7 @@ describe('section gates across HTTP and persistence', () => {
           {
             operationId: randomUUID(),
             revision: REVISION,
-            project: { formatVersion: 2, name: 'Meu projeto', files: {} },
+            project: studioProject('Meu projeto'),
           },
         )
       ).status,
