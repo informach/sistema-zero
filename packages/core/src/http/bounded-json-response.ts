@@ -35,7 +35,9 @@ export async function readBoundedJsonResponse(
       size += chunk.value.byteLength
     }
     try {
-      return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, size)))
+      return JSON.parse(
+        new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(bytes.subarray(0, size)),
+      )
     } catch {
       throw new InvalidAuthorityResponseError()
     }

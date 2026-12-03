@@ -115,3 +115,16 @@ A fixture HTTP também entregava o repositório de cartões SQL apenas ao leitor
 Essa prova conserva o limite original do rig: a produção do vínculo legado e das revisões é real, mas não qualifica o novo sujeito V2, consentimentos de Família, admissão de sala ou Multiplayer online. O Hub deste rig continua isolado das políticas parentais completas; isso é uma dependência explícita do aceite novo, nunca uma permissão para omiti-las na composição final.
 
 No workflow de tipos `47222672704`, no SHA `49cad12a1`, Members, identidade/comunidade e financeiro passaram; a parte de interfaces ainda estava em execução neste checkpoint. O CI completo do primeiro SHA continua sem aceite pelos achados já registrados, ainda que seus grupos aprovados forneçam evidência específica.
+
+
+## Tipos globais, recibo de schema e verificação operacional
+
+No SHA `3b999625a`, todos os quatro grupos globais de tipos do CI `47224163708` passaram, inclusive as duas compilações de Multiplayer com tipos Node 24 diretos. O workflow dedicado `47222672704` também terminou com os quatro grupos aprovados. No primeiro CI, os testes do Estúdio em Chromium, Firefox e WebKit, Community Kids, Molda Cenários, Windows, persistência macOS, imagem Members e kernel passaram; isso não torna verde o resultado geral reprovado pelos achados registrados.
+
+A suíte completa de Multiplayer foi executada pelo guard oficial com PostgreSQL/Redis descartáveis: 356 casos aprovados, um reprovado, 30.093 asserções em 38 arquivos. A única divergência era o recibo histórico de migrations da MP-09. A geração nova usa `bun --no-env-file scripts/multiplayer/schema-receipt.ts`, que cria recursos próprios e delega a leitura a `readMultiplayerSchemaReport`. O recibo histórico `MP-09-banco.json` foi preservado; o recibo da integração é `MP-09-banco-familia-20261203.json`. A comparação semântica confirmou que tabelas, índices, constraints, triggers e journal Multiplayer não mudaram; somente o journal Members passou de 215 para 252 entradas. O teste desse recibo passou em outro banco recém-criado. Os 356 casos e o caso do recibo foram verificados em rodadas complementares; não foi repetida desnecessariamente a prova de capacidade completa de sete minutos.
+
+O CI avançou até a checagem operacional do promotor Python, onde o contrato nativo de `TextDecoder` exige `ignoreBOM`. O leitor comum agora explicita `ignoreBOM: false`, o padrão que já usava, mantendo UTF-8 estrito. O teste de BOM/bytes inválidos e os 16 de transporte passaram. `typecheck:promoter` passou com Node 24 real; os contratos gerados de runtime e cenários 3D continuam conferindo sem regeneração.
+
+A única falha do Biome integral era a formatação de `MP-32-navegador.json`; ela foi normalizada pelo formatador, com igualdade semântica JSON conferida antes/depois. A rodada intermediária de CI foi cancelada após preservar seus resultados e identificar a falha operacional, para não continuar navegadores de um commit que já exigia correção. A próxima rodada canônica deve usar o checkpoint seguinte. Nenhum check foi removido ou afrouxado.
+
+O Biome integral final terminou com saída zero em 22.013 arquivos, sem erros, com 443 avisos e 615 informações. Esses avisos não foram ocultados ou convertidos em critérios de aceite de outras etapas.

@@ -10,10 +10,7 @@
       "tick": 155,
       "finished": false,
       "winner": null,
-      "players": [
-        1,
-        2
-      ],
+      "players": [1, 2],
       "pendingJoins": [],
       "liveKernelInstances": 3,
       "failure": null,
@@ -65,10 +62,7 @@
       "tick": 112,
       "finished": false,
       "winner": null,
-      "players": [
-        1,
-        2
-      ],
+      "players": [1, 2],
       "pendingJoins": [],
       "liveKernelInstances": 3,
       "failure": null,
@@ -120,10 +114,7 @@
       "tick": 113,
       "finished": false,
       "winner": null,
-      "players": [
-        1,
-        2
-      ],
+      "players": [1, 2],
       "pendingJoins": [],
       "liveKernelInstances": 3,
       "failure": null,
@@ -175,10 +166,7 @@
       "tick": 113,
       "finished": false,
       "winner": null,
-      "players": [
-        1,
-        2
-      ],
+      "players": [1, 2],
       "pendingJoins": [],
       "liveKernelInstances": 3,
       "failure": null,
@@ -230,10 +218,7 @@
       "tick": 114,
       "finished": false,
       "winner": null,
-      "players": [
-        1,
-        2
-      ],
+      "players": [1, 2],
       "pendingJoins": [],
       "liveKernelInstances": 3,
       "failure": null,
@@ -285,10 +270,7 @@
       "tick": 129,
       "finished": false,
       "winner": null,
-      "players": [
-        1,
-        2
-      ],
+      "players": [1, 2],
       "pendingJoins": [],
       "liveKernelInstances": 3,
       "failure": null,
