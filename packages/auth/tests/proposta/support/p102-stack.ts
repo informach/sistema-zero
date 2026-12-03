@@ -1,3 +1,6 @@
+import {internalProfileIdentitiesRoutes} from '../../../src/interfaces/http/routes/internal-profile-identities.routes'
+import {DrizzleProfileRepository} from '../../../src/infrastructure/persistence/drizzle/profile.repository'
+import { reserveServicePort } from './service-port-reservation'
 /**
  * Montagem da prova de aceite da P1-02: Auth composto no próprio processo do teste (repositórios
  * Drizzle reais, relógio real, banco descartável com as migrations oficiais) e Members e Hub
@@ -41,6 +44,7 @@ import { ReadOwnRegularSessionService } from '../../../src/application/internal/
 import { ReadProfileAffiliationsService } from '../../../src/application/internal/read-profile-affiliations.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../../src/application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from '../../../src/application/internal/read-staff-conversation-authority.service'
+import { ReadStaffRecipientDirectoryService } from '../../../src/application/internal/read-staff-recipient-directory.service'
 import { ReadStaffLearningPreviewService } from '../../../src/application/internal/read-staff-learning-preview.service'
 import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
 import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
@@ -89,6 +93,7 @@ import {
 } from '../../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffAccessRightsAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffRecipientDirectoryRepository } from '../../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStaffLearningPreviewRepository } from '../../../src/infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStudyAccessRepository } from '../../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { buildErrorResponse } from '../../../src/interfaces/http/error-handler'
@@ -111,6 +116,7 @@ import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent
 import { profileAffiliationsRoutes } from '../../../src/interfaces/http/routes/profile-affiliations.routes'
 import { staffAccessRightsAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-conversation-authority.routes'
+import { staffRecipientDirectoryRoutes } from '../../../src/interfaces/http/routes/staff-recipient-directory.routes'
 import { staffLearningPreviewRoutes } from '../../../src/interfaces/http/routes/staff-learning-preview.routes'
 
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
@@ -272,33 +278,28 @@ export async function startP102Stack(configuredUrl: string) {
       P102_AUTH_INTERNAL_TOKEN: tokens.authInternal,
     }
     const packages = path.resolve(import.meta.dir, '../../../..')
-    // allSettled: se um serviço falhar no boot, o outro que subiu também é encerrado.
-    const started = await Promise.allSettled([
-      spawnService(
-        'Members',
-        path.join(packages, 'members/tests/support/serve-members-for-p102.ts'),
-        {
-          ...shared,
-          P102_MEMBERS_INTERNAL_TOKEN: tokens.membersInternal,
-          P102_MEMBERS_ADMISSION_TOKEN: tokens.membersAdmission,
-          P102_MEMBERS_ACCESS_RIGHTS_TOKEN: tokens.membersAccessRights,
-        },
-        'P102_MEMBERS_READY',
-      ),
-      spawnService(
-        'Hub',
-        path.join(packages, 'hub/tests/support/serve-hub-for-p102.ts'),
-        { ...shared, P102_HUB_INTERNAL_TOKEN: tokens.hubInternal },
-        'P102_HUB_READY',
-      ),
-    ])
-    for (const result of started)
-      if (result.status === 'fulfilled') cleanups.push(result.value.stop)
-    const [membersStarted, hubStarted] = started
-    if (membersStarted.status === 'rejected') throw membersStarted.reason
-    if (hubStarted.status === 'rejected') throw hubStarted.reason
-    const members = membersStarted.value,
-      hub = hubStarted.value
+    const hubPortReservation = await reserveServicePort()
+    const hubReservedPort = hubPortReservation.port
+    const releaseHubPort = hubPortReservation.release
+    cleanups.push(releaseHubPort)
+    // Members fornece acesso privado ao Hub. Cada processo entra na limpeza assim que sobe,
+    // inclusive quando o segundo falha no boot; nenhum proxy/dublê substitui essa fronteira.
+    const members=await spawnService(
+      'Members',path.join(packages,'members/tests/support/serve-members-for-p102.ts'),
+      {...shared,P102_MEMBERS_INTERNAL_TOKEN:tokens.membersInternal,P102_MEMBERS_ADMISSION_TOKEN:tokens.membersAdmission,P102_MEMBERS_ACCESS_RIGHTS_TOKEN:tokens.membersAccessRights,
+        P102_HUB_BASE_URL:`http://127.0.0.1:${hubReservedPort}`,P102_HUB_INTERNAL_TOKEN:tokens.hubInternal},
+      'P102_MEMBERS_READY',
+    )
+    cleanups.push(members.stop)
+    // Soltar a reserva somente imediatamente antes de o processo real tomar a mesma porta.
+    await releaseHubPort()
+    const hub=await spawnService(
+      'Hub',path.join(packages,'hub/tests/support/serve-hub-for-p102.ts'),
+      {...shared,P102_HUB_INTERNAL_TOKEN:tokens.hubInternal,P102_MEMBERS_BASE_URL:members.url,P102_MEMBERS_INTERNAL_TOKEN:tokens.membersInternal,P102_HUB_PORT:String(hubReservedPort)},
+      'P102_HUB_READY',
+    )
+    cleanups.push(hub.stop)
+    if(hub.url!==`http://127.0.0.1:${hubReservedPort}`)throw new Error('O Hub não tomou a porta reservada para os consumidores Members.')
     const membersSql = postgres(members.databaseUrl, { max: 2, onnotice: () => {} })
     cleanups.push(() => membersSql.end({ timeout: 2 }))
 
@@ -375,6 +376,7 @@ export async function startP102Stack(configuredUrl: string) {
           internalToken: tokens.authInternal,
         }),
       )
+      .use(new Elysia({prefix:'/auth/internal'}).use(internalProfileIdentitiesRoutes({profiles:new DrizzleProfileRepository(db),internalToken:tokens.authInternal})))
       .use(
         parentConsentsRoutes({
           service: new ConsentService(new DrizzleConsentRepository(db, clock, randomUUID)),
@@ -445,6 +447,12 @@ export async function startP102Stack(configuredUrl: string) {
           service: new ReadStaffConversationAuthorityService(
             new DrizzleStaffConversationAuthorityRepository(db, clock),
           ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        staffRecipientDirectoryRoutes({
+          service: new ReadStaffRecipientDirectoryService(new DrizzleStaffRecipientDirectoryRepository(db, clock)),
           internalToken: tokens.authInternal,
         }),
       )

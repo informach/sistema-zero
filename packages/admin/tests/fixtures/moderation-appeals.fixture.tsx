@@ -42,12 +42,14 @@ const sent: Array<{ path: string; body: unknown }> = []
 const close: Array<() => Promise<void>> = []
 // Lote 17: campos a mais no pedido (o `removedBy`); vazio = o hub antigo, sem o campo.
 let appealExtra: Record<string, unknown> = {}
+let reportsHeld = false
 
 beforeEach(() => {
   setPlatform('kids')
   search = new URLSearchParams('aba=recursos')
   sent.length = 0
   appealExtra = {}
+  reportsHeld = false
   globalThis.fetch = Object.assign(
     (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
       const url = new URL(String(input), 'http://localhost')
@@ -55,6 +57,11 @@ beforeEach(() => {
         sent.push({ path: url.pathname, body: init.body ? JSON.parse(String(init.body)) : null })
         return Response.json({ ok: true })
       }
+      if (url.pathname === '/api/hub/admin/reports' && reportsHeld)
+        return Response.json(
+          { error: { code: 'HUB_LEGACY_REPORT_HISTORY_HELD', message: 'Canal protegido' } },
+          { status: 503 },
+        )
       if (url.pathname === '/api/hub/admin/spaces') return Response.json({ items: [], total: 0 })
       if (url.pathname === '/api/hub/admin/appeals')
         return Response.json({
@@ -152,7 +159,13 @@ test('a fila mostra o pedido com o motivo da remoção; voltar ao ar manda a dec
   expect(sent).toEqual([
     {
       path: `/api/hub/admin/appeals/${APPEAL_ID}/resolve`,
-      body: { action: 'accept', note: 'Pode voltar, obrigado por explicar.' },
+      body: {
+        action: 'accept',
+        note: 'Pode voltar, obrigado por explicar.',
+        operationId: expect.stringMatching(
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+        ),
+      },
     },
   ])
 })
@@ -181,4 +194,21 @@ test('lote 17: o pedido diz quem tirou do ar; sem o campo (hub antigo), a linha 
   appealExtra = { removedBy: 'diretoria' }
   container = await mount(<ModerationClient currentRole="admin" />)
   expect(container.querySelector('[data-testid="recurso-quem-tirou"]') === null).toBe(true)
+})
+
+test('hold protegido não vira ausência nem derruba aprovação e recursos', async () => {
+  reportsHeld = true
+  search = new URLSearchParams('aba=denuncias')
+  const held = await mount(<ModerationClient currentRole="admin" />)
+  expect(held.textContent).toContain('Histórico reservado ao canal protegido de segurança')
+  expect(held.textContent).toContain('Para aprovar (0)')
+  expect(held.textContent).toContain('Pedidos de revisão (1)')
+  expect(held.textContent).not.toContain('Nenhuma denúncia aberta.')
+  expect(held.textContent).not.toContain('Denúncias (0)')
+  expect(buttonsNamed(held, 'Resolver sem esconder')).toHaveLength(0)
+  for (const cleanup of close.splice(0)) await cleanup()
+  search = new URLSearchParams('aba=recursos')
+  const appeals = await mount(<ModerationClient currentRole="admin" />)
+  expect(appeals.textContent).toContain('Era só uma dúvida sobre o laço.')
+  expect(buttonsNamed(appeals, 'Voltar ao ar')).toHaveLength(1)
 })

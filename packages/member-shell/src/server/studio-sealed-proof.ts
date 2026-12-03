@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { canonicalJson, creationPartStorageKey } from '@sistemazero/core/creations'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import {
   STUDIO_SEALED_STORAGE_PROTOCOL,
   StudioSealedManifestSchema,
@@ -12,6 +13,10 @@ import {
   type StudioSealedTicket,
   StudioSealedTicketSchema,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import {
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
+} from '@sistemazero/core/learning-identity'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
@@ -64,9 +69,36 @@ export async function proveStudioSealedWrite(options: {
   ticket: StudioSealedTicket
   storage: StudioSealedStorage
   signal: AbortSignal
+  /** Private accepted intent only. This projects addresses; it never authorizes the writer. */
+  canonicalSubject?: LearningStorageIdentity
 }): Promise<StudioSealedCommitProof> {
   const ticket = StudioSealedTicketSchema.parse(options.ticket)
-  const { storage, signal } = options
+  const { signal } = options
+  const identity =
+    options.canonicalSubject && LearningStorageIdentitySchema.parse(options.canonicalSubject)
+  if (identity) {
+    const id = identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+      origin =
+        identity.kind === 'adult_account' ? identity.accountId : identity.creatorAccountSnapshotId,
+      audience = identity.kind === 'adult_account' ? 'adult' : 'kids'
+    if (
+      ticket.scope.userId !== id ||
+      ticket.scope.accountId !== origin ||
+      ticket.scope.audience !== audience
+    )
+      invalid('O tíquete não corresponde ao sujeito da intenção aceita.')
+  }
+  const storage: StudioSealedStorage = identity
+    ? {
+        open: (key, signal) =>
+          options.storage.open(canonicalCreationObjectKey(identity, key), signal),
+        create: (input, signal) =>
+          options.storage.create(
+            { ...input, key: canonicalCreationObjectKey(identity, input.key) },
+            signal,
+          ),
+      }
+    : options.storage
   async function storageCall<T>(run: () => Promise<T>): Promise<T> {
     try {
       return await run()

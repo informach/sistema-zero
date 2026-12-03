@@ -1,32 +1,58 @@
 import { describe, expect, mock, test } from 'bun:test'
+import { LearningCourseDeliveryActorSchema } from '@sistemazero/core/learning-identity'
 
 mock.module('server-only', () => ({}))
 const { createShellRoutes } = await import('../src/routes')
 
 const user = {
-  id: 'comprador-1',
+  id: '11111111-1111-4111-8111-111111111111',
   email: 'comprador@example.com',
   firstName: 'Comprador',
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
+  regularSessionId: '33333333-3333-4333-8333-333333333333',
+  sessionExpiresAt: '2099-01-01T00:00:00Z',
+}
+
+function readReceipt() {
+  const now = Date.now()
+  return {
+    authority: {
+      actor: { userId: user.id, sessionId: user.regularSessionId },
+      subject: { kind: 'adult_account', accountId: user.id },
+      sessionKind: 'regular',
+      jwtExpiresAt: user.sessionExpiresAt,
+    },
+    checkedAt: new Date(now).toISOString(),
+    validUntil: new Date(now + 2000).toISOString(),
+  }
 }
 
 function routes(
   storageRef: string,
   fileType: string | null,
-  record?: () => Promise<{ status: number; body: unknown }>,
+  record?: (input: unknown) => Promise<{ status: number; body: unknown }>,
 ) {
   return createShellRoutes({
-    session: { audience: 'kids' },
+    session: { audience: 'kids', getSession: async () => user },
     media: { requireUploadSession: async () => user },
     members: {
       resolveAttachment: async () => ({
         status: 200,
-        body: { label: 'Arquivo', storageRef, fileType },
+        body: {
+          label: 'Arquivo',
+          storageRef,
+          fileType,
+          sizeBytes: null,
+          readReceipt: readReceipt(),
+        },
       }),
       recordMaterialDownload: record ?? (async () => ({ status: 200, body: { required: true } })),
-      resolveEbook: async () => ({ status: 200, body: { storageRef } }),
+      resolveEbook: async () => ({
+        status: 200,
+        body: { storageRef, title: null, readReceipt: readReceipt() },
+      }),
     },
   } as never)
 }
@@ -48,8 +74,10 @@ describe('download protegido de materiais', () => {
       blockRevision: 'b'.repeat(32),
     }
     const tracked = new Request(`${request.url}?${new URLSearchParams(ids)}`)
-    let recorded = 0
-    const record = async () => {
+    let recorded = 0,
+      receipt: unknown
+    const record = async (input: unknown) => {
+      receipt = input
       recorded++
       return { status: 200, body: { required: true } }
     }
@@ -67,6 +95,13 @@ describe('download protegido de materiais', () => {
     ).attachmentDownload.GET(tracked, attachmentParams)
     expect(zip.status).toBe(302)
     expect(recorded).toBe(1)
+    const body = receipt && typeof receipt === 'object' && 'actor' in receipt ? receipt.actor : null
+    expect(LearningCourseDeliveryActorSchema.parse(body)).toEqual({
+      kind: 'adult_account',
+      accountId: user.id,
+      sessionId: user.regularSessionId,
+      sessionExpiresAt: user.sessionExpiresAt,
+    })
     const refused = await routes(
       'https://files.example/projeto.zip',
       'application/zip',

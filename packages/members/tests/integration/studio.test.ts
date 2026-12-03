@@ -1,11 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '22222222-2222-2222-2222-222222222222'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
+// Operador explícito da fixture HTTP; a fonte Auth real é qualificada no SQL/probe.
+const conversationHeaders = { 'x-auth-user-id': '55555555-5555-4555-8555-555555555555', 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active', 'x-auth-regular-session-id': '66666666-6666-4666-8666-666666666666' }
+const conversationSubject = encodeURIComponent(JSON.stringify({ kind: 'adult_account', accountId: USER }))
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -23,7 +27,7 @@ function seedStudioBlock(courses: InMemoryCourseRepository, lessonId: string): s
       level: 'iniciante',
       allowCategories: ['HTML', 'JavaScript'],
       initialProject: {
-        formatVersion: 2,
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
         name: 'Atividade da aula',
         files: { 'index.html': '<h1>Oi</h1>', 'style.css': '', 'script.js': '' },
       },
@@ -32,11 +36,19 @@ function seedStudioBlock(courses: InMemoryCourseRepository, lessonId: string): s
   return blockId
 }
 
-const submit = (app: App, lessonId: string, blockId: string, project: unknown) =>
+const submit = async (app: App, lessonId: string, blockId: string, project: unknown) =>
   app.handle(
     new Request(
       `http://localhost/members/lessons/${lessonId}/blocks/${blockId}/studio-submission`,
-      { method: 'POST', headers: authHeaders, body: JSON.stringify({ project }) },
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({
+          operationId: randomUUID(),
+          revision: await lessonBlockRevisionForTest(app, blockId),
+          project,
+        }),
+      },
     ),
   )
 
@@ -72,13 +84,13 @@ const getOwnSubmission = (app: App, lessonId: string, blockId: string) =>
   )
 
 const STUDENT_PROJECT = {
-  formatVersion: 2,
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
   name: 'Minha entrega',
   files: { 'index.html': '<h1>Feito</h1>', 'style.css': '', 'script.js': 'console.log(1)' },
 }
 
 const STUDIO_LOOP_PROJECT = {
-  formatVersion: 2,
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
   name: 'Projeto com loop',
   files: { 'index.html': '', 'style.css': '', 'script.js': 'for (let i = 0; i < 3; i++) {}' },
   ir: { js: [{ type: 'repeat' }] },
@@ -96,7 +108,8 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
       key: 'payment:temporary-studio',
     })
     const blockId = seedStudioBlock(courses, lessonIds[0])
-    expect((await submit(app, lessonIds[0], blockId, STUDENT_PROJECT)).status).toBe(200)
+    const delivered = await submit(app, lessonIds[0], blockId, STUDENT_PROJECT)
+    expect(delivered.status, await delivered.clone().text()).toBe(200)
 
     clockRef.now = new Date('2026-06-04T00:00:00.000Z')
     expect((await getLesson(app, slug, lessonIds[0])).status).toBe(403)
@@ -129,7 +142,7 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
         level: 'iniciante',
         allowCategories: ['JavaScript'],
         initialProject: {
-          formatVersion: 2,
+          ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
           name: 'x',
           files: { 'index.html': '', 'style.css': '', 'script.js': '' },
         },
@@ -147,7 +160,7 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
       level: 'intermediario',
       allowBlocks: ['sz_js_var_create'],
       initialProject: {
-        formatVersion: 2,
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
         name: 'x (retocado pela professora)',
         files: { 'index.html': '<h1>novo</h1>', 'style.css': '', 'script.js': '' },
       },
@@ -285,7 +298,7 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const blockId = seedStudioBlock(courses, lessonIds[0])
 
     // ~300 KB: passa do teto pequeno (64 KB) mas cabe no teto do Estúdio (2 MB).
-    const big = { formatVersion: 2, name: 'Grande', files: { 'app.js': 'x'.repeat(300_000) } }
+    const big = { ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks', name: 'Grande', files: { 'app.js': 'x'.repeat(300_000) } }
     const res = await submit(app, lessonIds[0], blockId, big)
     expect(res.status).toBe(200)
   })
@@ -362,14 +375,19 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
     const blockId = seedStudioBlock(courses, lessonIds[0])
 
-    const submitWithMessage = (message: string) =>
+    const submitWithMessage = async (message: string) =>
       app.handle(
         new Request(
           `http://localhost/members/lessons/${lessonIds[0]}/blocks/${blockId}/studio-submission`,
           {
             method: 'POST',
             headers: authHeaders,
-            body: JSON.stringify({ project: STUDENT_PROJECT, message }),
+            body: JSON.stringify({
+              operationId: randomUUID(),
+              revision: await lessonBlockRevisionForTest(app, blockId),
+              project: STUDENT_PROJECT,
+              message,
+            }),
           },
         ),
       )
@@ -403,23 +421,28 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const { slug, lessonIds, courseId } = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
     const blockId = seedStudioBlock(courses, lessonIds[0])
-    const send = (extra: Record<string, unknown>) =>
+    const send = async (extra: Record<string, unknown>) =>
       app.handle(
         new Request(
           `http://localhost/members/lessons/${lessonIds[0]}/blocks/${blockId}/studio-submission`,
           {
             method: 'POST',
             headers: authHeaders,
-            body: JSON.stringify({ project: STUDENT_PROJECT, ...extra }),
+            body: JSON.stringify({
+              operationId: randomUUID(),
+              revision: await lessonBlockRevisionForTest(app, blockId),
+              project: STUDENT_PROJECT,
+              ...extra,
+            }),
           },
         ),
       )
     const admin = (path: string) =>
-      app.handle(new Request(`http://localhost/members/admin${path}`)).then(readJson)
+      app.handle(new Request(`http://localhost/members/admin${path}`, { headers: path.startsWith('/teacher-threads') ? conversationHeaders : undefined })).then(readJson)
     const detail = () => admin(`/blocks/${blockId}/studio-submissions/${USER}`)
     const thread = () =>
       admin(
-        `/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+        `/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`,
       ).then((r) => r.thread)
 
     expect((await send({ message: 'Fiz o pulo duplo', messageSpoken: true })).status).toBe(200)
@@ -467,14 +490,19 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
     const blockId = seedStudioBlock(courses, lessonIds[0])
 
-    const submitWithMessage = (message: string) =>
+    const submitWithMessage = async (message: string) =>
       app.handle(
         new Request(
           `http://localhost/members/lessons/${lessonIds[0]}/blocks/${blockId}/studio-submission`,
           {
             method: 'POST',
             headers: authHeaders,
-            body: JSON.stringify({ project: STUDENT_PROJECT, message }),
+            body: JSON.stringify({
+              operationId: randomUUID(),
+              revision: await lessonBlockRevisionForTest(app, blockId),
+              project: STUDENT_PROJECT,
+              message,
+            }),
           },
         ),
       )
@@ -486,7 +514,7 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const { thread } = await app
       .handle(
         new Request(
-          `http://localhost/members/admin/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`, { headers: conversationHeaders },
         ),
       )
       .then(readJson)
@@ -503,28 +531,34 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
   })
 
   test('falha ao espelhar recado não confirma a entrega e o retry não duplica o histórico', async () => {
-    const { app, courses, entitlements, teacherThreadsRepo } = buildApp()
+    const { app, courses, entitlements, nativeConversations } = buildApp()
     const { slug, lessonIds } = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
     const blockId = seedStudioBlock(courses, lessonIds[0])
-    const originalAppend = teacherThreadsRepo.appendMessage.bind(teacherThreadsRepo)
-    teacherThreadsRepo.appendMessage = async () => {
+    const originalAppend = nativeConversations.learner.post.bind(nativeConversations.learner)
+    nativeConversations.learner.post = async () => {
       throw new Error('indisponível')
     }
 
-    const request = () =>
+    const operationId = randomUUID()
+    const request = async () =>
       app.handle(
         new Request(
           `http://localhost/members/lessons/${lessonIds[0]}/blocks/${blockId}/studio-submission`,
           {
             method: 'POST',
             headers: authHeaders,
-            body: JSON.stringify({ project: STUDENT_PROJECT, message: 'Meu recado importante' }),
+            body: JSON.stringify({
+              operationId,
+              revision: await lessonBlockRevisionForTest(app, blockId),
+              project: STUDENT_PROJECT,
+              message: 'Meu recado importante',
+            }),
           },
         ),
       )
 
-    expect((await request()).status).toBe(500)
+    expect((await request()).status).toBe(503)
     expect(
       await app
         .handle(
@@ -535,14 +569,14 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
         )
         .then(readJson),
     ).toEqual({ project: null })
-    teacherThreadsRepo.appendMessage = originalAppend
+    nativeConversations.learner.post = originalAppend
     expect((await request()).status).toBe(200)
     expect((await request()).status).toBe(200)
 
     const { thread } = await app
       .handle(
         new Request(
-          `http://localhost/members/admin/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`, { headers: conversationHeaders },
         ),
       )
       .then(readJson)
@@ -561,7 +595,7 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const { thread } = await app
       .handle(
         new Request(
-          `http://localhost/members/admin/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`, { headers: conversationHeaders },
         ),
       )
       .then(readJson)
@@ -573,6 +607,9 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
 const USER_B = '33333333-3333-3333-3333-333333333333'
 
 const TEMPLATE = {
+  ...createBlankProjectSnapshot(randomUUID(), 'Template'),
+  formatVersion: 2,
+  mode: 'blocks',
   name: 'Template',
   files: { 'index.html': '', 'style.css': '', 'script.js': '' },
 }
@@ -639,7 +676,7 @@ const carryover = (
     }),
   )
 
-const submitAs = (
+const submitAs = async (
   app: App,
   lessonId: string,
   blockId: string,
@@ -649,7 +686,15 @@ const submitAs = (
   app.handle(
     new Request(
       `http://localhost/members/lessons/${lessonId}/blocks/${blockId}/studio-submission`,
-      { method: 'POST', headers, body: JSON.stringify({ project }) },
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          operationId: randomUUID(),
+          revision: await lessonBlockRevisionForTest(app, blockId),
+          project,
+        }),
+      },
     ),
   )
 

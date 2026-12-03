@@ -42,7 +42,7 @@ mock.module('@/server/members', () => ({
     status: 200,
     body: { access: { 'estudio-completo': false } },
   }),
-  listMyCourses: async () => ({ status: 200, body: { courses: [] } }),
+  listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
   getStudioUnlocksReadonly: async () => ({ status: 503, body: null }),
 }))
 const { default: CatalogPage } = await import('../../src/app/(app)/cursos/page')

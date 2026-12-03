@@ -60,6 +60,8 @@ describe('P1-14: publicação no Mural e escolha do responsável', () => {
         headers: studentHeaders(profileId, {
           'x-internal-token': INTERNAL,
           'x-auth-profile-name': 'Sofia',
+          'x-auth-kids-context': 'student',
+          'x-auth-account-id': profileId,
         }),
         body: {
           spaceSlug: 'mural-dos-criadores',

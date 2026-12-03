@@ -4,6 +4,8 @@ import { shell } from './shell'
 
 export const {
   listMyCourses,
+  listOwnCertificates,
+  exportOwnCertificate,
   getAvatarReadonly,
   listCatalog,
   getMyCourse,

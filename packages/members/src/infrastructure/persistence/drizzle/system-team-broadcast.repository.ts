@@ -1,11 +1,15 @@
 import { randomUUID } from 'node:crypto'
-import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type {
   ResolvedStaffConversationAuthorization,
   StaffRecipientDirectory,
 } from '@sistemazero/core/staff'
 import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import {
+  type BroadcastEligibility,
+  captureBroadcastEligibility,
+} from '../../../domain/conversations/broadcast-eligibility'
+import { captureBroadcastLegacyProfiles } from '../../../domain/conversations/broadcast-legacy-profiles'
 import {
   captureStaffConversationWindow,
   StaffConversationAuthorityUnavailableError,
@@ -26,11 +30,14 @@ import type {
 } from '../../../domain/conversations/system-team-broadcast-query'
 import type { SystemTeamBroadcastRepository } from '../../../domain/ports/system-team-broadcast-repository.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
-  accountDeletionFences,
   systemTeamBroadcasts as broadcasts,
+  conversationSourceControls,
   systemTeamBroadcastRecipients as recipients,
 } from './schema'
 import { DrizzleSystemTeamBroadcastReader } from './system-team-broadcast.reader'
@@ -74,11 +81,8 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
             await tx.execute(
               sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${actorId}`},0))`,
             )
-          const [fence] = await tx
-            .select()
-            .from(accountDeletionFences)
-            .where(eq(accountDeletionFences.accountId, actorId))
-          if (fence) throw new ForbiddenError('Esta conta foi excluída.')
+          await assertAdultNamespaceOpen(tx, actorId)
+          await assertCanonicalConversationSource(tx)
           const result = await work(
             tx,
             actorId,
@@ -92,8 +96,24 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
       )
     } catch (cause) {
       if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()
-      throw cause
+      return withPrivateLearningStorage(() => Promise.reject(cause))
     }
+  }
+
+  prepared(proof: ResolvedStaffConversationAuthorization, idInput: string) {
+    const id = IdentityUuidSchema.parse(idInput)
+    return this.staffTransaction(
+      proof,
+      'manage',
+      async (tx, actorId) => {
+        const [row] = await tx.select().from(broadcasts).where(eq(broadcasts.id, id))
+        if (!row) return null
+        const checked = await readBroadcast(tx, id, false)
+        if (checked.actorId !== actorId) throw new SystemTeamBroadcastConflictError()
+        return checked.command
+      },
+      false,
+    )
   }
 
   async prepare(
@@ -127,14 +147,25 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
     })
   }
 
-  async append(input: StaffRecipientDirectory, commandInput: AppendSystemTeamBroadcastRecipients) {
+  async append(
+    input: StaffRecipientDirectory,
+    commandInput: AppendSystemTeamBroadcastRecipients,
+    eligibility?: BroadcastEligibility,
+    management?: ResolvedStaffConversationAuthorization,
+  ) {
     const command = AppendSystemTeamBroadcastRecipientsSchema.parse(commandInput),
       expected = {
         actor: input.request.actor,
         query: { kind: 'select' as const, profileIds: command.profileIds },
       },
       current = captureStaffRecipientDirectory(input, expected, this.clock),
-      staffId = current.directory.operator.request.actor.userId
+      staffId = current.directory.operator.request.actor.userId,
+      legacy = captureBroadcastLegacyProfiles(
+        eligibility?.legacyProfiles,
+        command.broadcastId,
+        current.directory.records,
+        this.clock,
+      )
     try {
       return await this.db.transaction(async (tx) => {
         await tx.execute(
@@ -163,24 +194,52 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
             sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${id}`},0))`,
           )
         }
-        const [fence] = await tx
-          .select()
-          .from(accountDeletionFences)
-          .where(eq(accountDeletionFences.accountId, staffId))
-        if (fence) throw new ForbiddenError('Esta conta foi excluída.')
+        await assertAdultNamespaceOpen(tx, staffId)
         for (const row of [...added].sort((a, b) => a.profileId.localeCompare(b.profileId))) {
           const profile = row.profile
           if (
             profile?.status !== 'active' ||
             profile.admissionState !== 'ready' ||
-            !profile.custody ||
+            (!profile.custody && !legacy.allowed.has(row.profileId)) ||
             profile.familyState === 'closed'
           )
             throw new SystemTeamBroadcastConflictError()
           current.assertCurrent()
+          legacy.assertCurrent()
           await lockExistingCanonicalLearnerProfile(tx, profile)
         }
+        await assertCanonicalConversationSource(tx)
         const broadcast = await readBroadcast(tx, command.broadcastId)
+        let currentLicense: ReturnType<typeof captureBroadcastEligibility> | null = null,
+          manage: ReturnType<typeof captureStaffConversationWindow> | null = null
+        if (broadcast.command.selection) {
+          if (
+            command.profileIds.some(
+              (id) => !broadcast.command.selection?.profileIds.includes(id),
+            ) ||
+            !management
+          )
+            throw new SystemTeamBroadcastConflictError()
+          manage = captureStaffConversationWindow(management, 'manage', this.clock)
+          if (
+            manage.authorization.request.actor.userId !== staffId ||
+            manage.authorization.request.actor.sessionId !== input.request.actor.sessionId
+          )
+            throw new SystemTeamBroadcastConflictError()
+          currentLicense = captureBroadcastEligibility(
+            eligibility,
+            {
+              broadcastId: broadcast.id,
+              audience: broadcast.command.audience,
+              profileIds: command.profileIds,
+            },
+            this.clock,
+          )
+          if (currentLicense.facts.records.some((record) => record.state !== 'eligible'))
+            throw new SystemTeamBroadcastConflictError()
+          manage.assertCurrent()
+          currentLicense.assertCurrent()
+        }
         if (broadcast.actorId !== staffId || (broadcast.state !== 'draft' && added.length > 0))
           throw new SystemTeamBroadcastConflictError()
         if (added.length && current.assertCurrent() >= broadcast.createdAt.getTime() + 30 * 60_000)
@@ -207,11 +266,14 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
             })
             .onConflictDoNothing({ target: [recipients.broadcastId, recipients.profileId] })
         }
+        legacy.assertCurrent()
+        manage?.assertCurrent()
+        currentLicense?.assertCurrent()
         current.assertCurrent()
       })
     } catch (cause) {
       if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()
-      throw cause
+      return withPrivateLearningStorage(() => Promise.reject(cause))
     }
   }
 
@@ -265,7 +327,9 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
         at < row.createdAt.getTime() ||
         at >= row.createdAt.getTime() + 30 * 60_000 ||
         manifest.count !== command.expectedRecipients ||
-        manifest.hash !== command.expectedManifestHash
+        manifest.hash !== command.expectedManifestHash ||
+        (row.command.selection &&
+          canonicalJson(row.command.selection.profileIds) !== canonicalJson(manifest.profileIds))
       )
         throw new SystemTeamBroadcastConflictError()
       await tx
@@ -297,12 +361,48 @@ export class DrizzleSystemTeamBroadcastRepository implements SystemTeamBroadcast
     })
   }
 
-  async pending() {
+  async deliveryAudience(
+    request: Parameters<SystemTeamBroadcastRepository['deliveryAudience']>[0],
+  ) {
+    return this.db.transaction(
+      async (tx) => {
+        await assertCanonicalConversationSource(tx)
+        const row = await readBroadcast(tx, request.operationId, false),
+          manifest = await broadcastManifest(tx, row)
+        if (
+          !row.confirmation ||
+          row.state !== 'confirmed' ||
+          manifest.hash !== row.confirmation.expectedManifestHash ||
+          manifest.count !== row.confirmation.expectedRecipients ||
+          (row.command.selection &&
+            canonicalJson(row.command.selection.profileIds) !== canonicalJson(manifest.profileIds))
+        )
+          throw new SystemTeamBroadcastConflictError()
+        const targets = await tx
+          .select({ id: recipients.profileId })
+          .from(recipients)
+          .where(
+            and(
+              eq(recipients.broadcastId, row.id),
+              inArray(recipients.profileId, request.profileIds),
+            ),
+          )
+        if (targets.length !== request.profileIds.length)
+          throw new SystemTeamBroadcastConflictError()
+        return row.command.audience
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+  async pending(id?: string) {
+    if (id !== undefined) IdentityUuidSchema.parse(id)
     const [first] = await this.db
       .select({ id: broadcasts.id })
       .from(broadcasts)
       .where(
-        sql`${broadcasts.state}='confirmed' and exists(select 1 from ${recipients} r where r.broadcast_id=${broadcasts.id} and r.status='pending')`,
+        sql`${broadcasts.state}='confirmed' ${id ? sql`and ${broadcasts.id}=${id}::uuid` : sql``}
+          and exists(select 1 from ${conversationSourceControls} s where s.source='teacher-conversations-v1' and s.mode='canonical' and s.version>=2 and s.operation_id is not null)
+          and exists(select 1 from ${recipients} r where r.broadcast_id=${broadcasts.id} and r.status='pending')`,
       )
       .orderBy(asc(broadcasts.confirmedAt), asc(broadcasts.id))
       .limit(1)

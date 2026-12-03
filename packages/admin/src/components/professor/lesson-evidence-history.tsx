@@ -6,17 +6,11 @@ import { useEffect, useRef, useState } from 'react'
 import { PintaEvidencePreview } from '@/components/pinta/pinta-submission-document'
 import { apiGet } from '@/lib/api'
 
-export function LessonEvidenceHistory({
-  initial,
-  lessonId,
-  userId,
-  accountId,
-}: {
-  initial: LessonEvidencePage
-  lessonId: string
-  userId: string
-  accountId: string
-}) {
+type HistorySource = { conversationId: string; userId: string }
+export function LessonEvidenceHistory(props: HistorySource & { initial: LessonEvidencePage }) {
+  const { initial } = props
+  const evidencePath = `/api/members/teacher-threads/${encodeURIComponent(props.conversationId)}/learning-evidence`
+  const detailPath = (id: string) => `${evidencePath}/${encodeURIComponent(id)}`
   const [page, setPage] = useState(initial)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -35,7 +29,7 @@ export function LessonEvidenceHistory({
     setError('')
     try {
       const next = await apiGet<LessonEvidencePage>(
-        `/api/members/lessons/${lessonId}/learning-evidence?${new URLSearchParams({ userId, accountId, beforeId: page.nextCursor })}`,
+        `${evidencePath}?beforeId=${encodeURIComponent(page.nextCursor)}`,
       )
       if (active.current)
         setPage((current) => ({
@@ -100,7 +94,12 @@ export function LessonEvidenceHistory({
             {isPintaLessonDelivery(drawing) && (
               <PintaEvidencePreview
                 snapshot={drawing}
-                scope={{ kind: 'evidence', userId, accountId, lessonId, evidenceId: evidence.id }}
+                scope={{
+                  kind: 'conversation_evidence',
+                  conversationId: props.conversationId,
+                  evidenceId: evidence.id,
+                  userId: props.userId,
+                }}
               />
             )}
             <button
@@ -121,7 +120,7 @@ export function LessonEvidenceHistory({
             </button>
             <a
               className="ml-3 underline"
-              href={`/api/members/lessons/${lessonId}/learning-evidence/${evidence.id}?${new URLSearchParams({ userId, accountId })}`}
+              href={detailPath(evidence.id)}
               download={`evidencia-${evidence.id}.json`}
             >
               Baixar projeto e avaliação completos

@@ -1,6 +1,7 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { QuizAnswers, QuizAttemptSummary } from '../course/quiz'
 import type { LearningLessonPublication } from '../learning/lesson-publication'
+import type { AwardResult } from './gamification-repository.port'
 
 /** Grade and retry policy are computed by the application from the server lesson. */
 export interface SaveLearningQuizAttempt {
@@ -17,6 +18,7 @@ export interface SaveLearningQuizAttempt {
 export interface LearningQuizAttemptReceipt {
   state: 'recorded' | 'replayed' | 'cooldown'
   summary: QuizAttemptSummary
+  award: AwardResult | null
 }
 
 export interface LearningQuizAttemptRepository {

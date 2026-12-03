@@ -1,3 +1,5 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { ArrowRight, Check, CheckCircle2, Lock, Trophy } from 'lucide-react'
 import Link from 'next/link'
@@ -42,11 +44,17 @@ const STATE: Record<CourseState, { text: string; chip: string }> = {
  * (que traz o id) e de Meus cursos (o progresso). Etapa que não existe na jornada é 404.
  */
 export default async function StagePage({ params }: { params: Promise<{ id: string }> }) {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const { id } = await params
   const [gamification, catalog, mine, session] = await Promise.all([
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     listCatalog().catch(() => null),
-    listMyCourses().catch(() => null),
+    Promise.resolve(collection),
     getSession(),
   ])
   // Gamificação fora do ar: um recado na página, não um "não encontrada" (a etapa existe).
@@ -81,7 +89,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
         view={curriculum}
         level={id}
         catalog={catalog?.status === 200 ? (catalog.body?.courses ?? []) : []}
-        mine={mine?.status === 200 ? (mine.body?.courses ?? []) : []}
+        mine={mine?.status === 200 ? nativeCourses : []}
         capabilities={capabilities}
         staff={isPrivilegedRole(session?.role)}
       />
@@ -102,7 +110,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
     ),
   )
   const progressBySlug = new Map(
-    (mine?.status === 200 ? (mine.body?.courses ?? []) : []).map((course) => [
+    (mine?.status === 200 ? nativeCourses : []).map((course) => [
       course.courseSlug,
       course.progress,
     ]),

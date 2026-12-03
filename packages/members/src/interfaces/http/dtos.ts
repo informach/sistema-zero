@@ -76,7 +76,9 @@ export const AttachmentResolveParams = t.Object({
   attachmentId: UUID,
 })
 export const MaterialDownloadBody = t.Object({
-  actor: t.Object({ userId: UUID, accountId: UUID }),
+  actor: t.Unknown(),
+  requesterAccountId: UUID,
+  readReceipt: t.Unknown(),
   courseSlug: SLUG,
   lessonId: UUID,
   attachmentId: UUID,
@@ -788,6 +790,8 @@ export const CourseRatingBody = t.Object({
  * questionId → choiceIds marcados. Score é calculado NO SERVIDOR.
  */
 export const QuizAttemptBody = t.Object({
+  operationId: t.String({ format: 'uuid' }),
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   questionId: t.Optional(t.String({ minLength: 1, maxLength: 64 })),
   answers: t.Record(
     t.String({ minLength: 1, maxLength: 64 }),
@@ -1525,6 +1529,8 @@ export const ReviewSubmissionBody = t.Object({ reviewed: t.Boolean() })
 
 /** Corpo de `POST /members/lessons/:lessonId/blocks/:blockId/studio-submission` (aluno). */
 export const StudioSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   project: StudioProjectSchema,
   /** Recado OPCIONAL do aluno ao professor (modal de envio). Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
@@ -1545,6 +1551,8 @@ export const StudioSubmissionBody = t.Object({
  * Sem `results`: não há auto-correção de desenho.
  */
 export const PintaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   asset: PintaAssetSchema,
   /** Recado OPCIONAL da criança ao professor. Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
@@ -1563,6 +1571,8 @@ export const PintaSubmissionBody = t.Object({
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
 export const MoldaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   // `formatVersion` só INTEIRO aqui: a geração é decidida pelo leitor no service, para que um
   // modelo de outra geração (uma futura, aba velha) receba a frase "Atualize a página…" e não um
   // 400 de transporte sem mensagem.

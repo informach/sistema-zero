@@ -11,6 +11,8 @@ import {
 } from '../helpers'
 
 const USER = '44444444-4444-4444-4444-444444444444'
+const PROFILE = '33333333-3333-4333-8333-333333333333'
+const kidsHeaders = () => ({ 'x-auth-user-id': PROFILE, 'x-auth-account-id': USER })
 const NOW = new Date('2026-06-02T12:00:00.000Z')
 
 type App = ReturnType<typeof buildApp>['app']
@@ -125,7 +127,7 @@ describe('Audiência (kids) — vitrines e chave-mestra', () => {
     courses.modules[0]!.animation = animation
     grantLifetime(entitlements, { userId: USER, courseRef: 'curso-kids' })
 
-    const response = await get(app, '/members/courses/curso-kids', authHeaders())
+    const response = await get(app, '/members/courses/curso-kids', kidsHeaders())
     expect(response.status).toBe(200)
     const detail = await readJson(response)
     expect(detail.modules[0].animation).toEqual(animation)
@@ -137,11 +139,11 @@ describe('Audiência (kids) — vitrines e chave-mestra', () => {
     grantAllCourses(entitlements, { userId: USER })
 
     // all_courses cobre só cursos adult — deep-link em curso kids é 403.
-    expect((await get(app, '/members/courses/curso-kids', authHeaders())).status).toBe(403)
+    expect((await get(app, '/members/courses/curso-kids', kidsHeaders())).status).toBe(403)
 
     // Matrícula ESPECÍFICA do curso kids libera normalmente.
     grantLifetime(entitlements, { userId: USER, courseRef: 'curso-kids' })
-    expect((await get(app, '/members/courses/curso-kids', authHeaders())).status).toBe(200)
+    expect((await get(app, '/members/courses/curso-kids', kidsHeaders())).status).toBe(200)
   })
 
   test('listagens filtram por vitrine: default adult; ?audience=kids só kids', async () => {
@@ -155,7 +157,7 @@ describe('Audiência (kids) — vitrines e chave-mestra', () => {
     const adult = await readJson(await get(app, '/members/courses', authHeaders()))
     expect(adult.courses.map((c: any) => c.courseSlug)).toEqual(['curso-adulto'])
 
-    const kids = await readJson(await get(app, '/members/courses?audience=kids', authHeaders()))
+    const kids = await readJson(await get(app, '/members/courses?audience=kids', kidsHeaders()))
     expect(kids.courses.map((c: any) => c.courseSlug)).toEqual(['curso-kids'])
     expect(kids.courses[0].audience).toBe('kids')
   })
@@ -183,7 +185,7 @@ describe('Audiência (kids) — vitrines e chave-mestra', () => {
     seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     grantAllCourses(entitlements, { userId: USER })
 
-    const kids = await readJson(await get(app, '/members/courses?audience=kids', authHeaders()))
+    const kids = await readJson(await get(app, '/members/courses?audience=kids', kidsHeaders()))
     expect(kids.courses).toHaveLength(0)
   })
 
@@ -204,8 +206,8 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
     // Curso kids criado DEPOIS do grant já nasce liberado.
     seedSampleCourse(courses, 'kids-novo', 'published', 'kids')
 
-    expect((await get(app, '/members/courses/kids-a', authHeaders())).status).toBe(200)
-    expect((await get(app, '/members/courses/kids-novo', authHeaders())).status).toBe(200)
+    expect((await get(app, '/members/courses/kids-a', kidsHeaders())).status).toBe(200)
+    expect((await get(app, '/members/courses/kids-novo', kidsHeaders())).status).toBe(200)
     // A chave KIDS não cobre cursos adult.
     expect((await get(app, '/members/courses/adulto-a', authHeaders())).status).toBe(403)
   })
@@ -216,7 +218,7 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
     seedSampleCourse(courses, 'curso-adulto')
     grantAllCourses(entitlements, { userId: USER }) // só adult
 
-    expect((await get(app, '/members/courses/curso-kids', authHeaders())).status).toBe(403)
+    expect((await get(app, '/members/courses/curso-kids', kidsHeaders())).status).toBe(403)
     expect((await get(app, '/members/courses/curso-adulto', authHeaders())).status).toBe(200)
   })
 
@@ -234,7 +236,7 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
     expect(catAdult.courses[0].hasAccess).toBe(false)
 
     // "Meus cursos" kids lista todos os kids publicados.
-    const mine = await readJson(await get(app, '/members/courses?audience=kids', authHeaders()))
+    const mine = await readJson(await get(app, '/members/courses?audience=kids', kidsHeaders()))
     expect(mine.courses.map((c: any) => c.courseSlug)).toEqual(['curso-kids'])
   })
 
@@ -255,7 +257,7 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
     })
 
     const temporary = await readJson(
-      await get(app, '/members/courses?audience=kids', authHeaders()),
+      await get(app, '/members/courses?audience=kids', kidsHeaders()),
     )
     expect(temporary.courses[0].access).toMatchObject({
       accessType: 'all_kids_courses',
@@ -265,7 +267,7 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
     // A chave vitalícia passa a ser o acesso efetivo; o prazo da compra avulsa
     // deixa de chegar à UI e, portanto, não produz uma urgência enganosa.
     grantAllKidsCourses(entitlements, { userId: USER })
-    const lifetime = await readJson(await get(app, '/members/courses?audience=kids', authHeaders()))
+    const lifetime = await readJson(await get(app, '/members/courses?audience=kids', kidsHeaders()))
     expect(lifetime.courses[0].access).toMatchObject({
       accessType: 'all_kids_courses',
       expiresAt: null,
@@ -283,7 +285,7 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
     const b = await readJson(r)
     expect(b.granted[0]).toMatchObject({ accessType: 'all_kids_courses', courseRef: null })
     // E o acesso ao curso kids funciona de ponta a ponta.
-    expect((await get(app, '/members/courses/curso-kids', authHeaders())).status).toBe(200)
+    expect((await get(app, '/members/courses/curso-kids', kidsHeaders())).status).toBe(200)
   })
 })
 
