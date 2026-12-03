@@ -1,8 +1,10 @@
 # Multiplayer: implementação do produto, desktop e conteúdo
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; entregar as jornadas completas e a distribuição verificável, além das APIs.
 
-**Objetivo:** tornar multiplayer utilizável por crianças, responsáveis, instituições, equipe e autores de projetos exportados.
+**Objetivo:** tornar multiplayer utilizável por crianças, responsáveis, equipe, com Escola em etapa própria, e autores de projetos exportados.
 
 **Arquitetura:** UI confiável sobre serviços tipados; Pro usa descritor íntegro; SDK desktop autenticado usa o mesmo transporte oficial e kernel.
 
@@ -85,18 +87,18 @@ test('colega sem curso entra após as duas aprovações', async ({ browser }) =>
 - [ ] Implementar recusa, expiração, troca de dispositivo, solicitação a responsável ausente e revogação posterior. Responsável também pode jogar com sua identidade autorizada, ocupando uma das quatro vagas. Não compartilhar login do adulto com criança nem usar códigos como prova isolada de idade/vínculo.
 - [ ] Rodar E2E com ausência de assinatura, conta já existente, família/escola e adulto sem vínculo; comprovar bloqueio de edição/cursos/recompensas do guest em chamadas diretas. Registrar MP-46 e comitar.
 
-## MP-47 · Área dos responsáveis e instituições
+## MP-47 · Supervisão no Família e aceite escolar próprio
 
 **Depende de:** MP-14, MP-25, MP-26, MP-45. **Produz:** tela por perfil com controles separados, disponibilidade e encerramento de salas.
 
-**Arquivos:** criar `packages/member-shell/src/components/multiplayer/guardian-panel.tsx`, `server/multiplayer-guardian.ts`; integrar a superfície real de família e o painel institucional conforme contratos já publicados nessas frentes; criar `packages/members/tests/integration/hosting-supervision.test.ts` e E2E dos painéis.
+**Arquivos:** criar `packages/member-shell/src/components/multiplayer/guardian-panel.tsx`, `server/multiplayer-guardian.ts`; integrar a experiência Família que evolui a comunidade adulta e as fontes atuais de guarda; painel Escola somente em sua etapa e contrato próprios; criar `packages/members/tests/integration/hosting-supervision.test.ts` e E2E dos painéis.
 
 **Interface:** `getHostingSupervision(actor,profileId):Promise<{permissions,rooms,publications,availability}>`, reutilizando RoomBinding/ExecutionDecision; campos financeiros só no contexto responsável, sem token ou motivo interno.
 
-- [ ] Testar escopo institucional:
+- [ ] Testar também o escopo escolar antes de habilitar Escola, além das negativas familiares obrigatórias:
 
 ```ts
-test('staff não encerra sala de perfil de outra instituição', async () => {
+test('staff não encerra sala de perfil de outra escola', async () => {
   const response = await supervisionFixture().closeAsStaff('school-a', 'school-b-room')
   expect(response.status).toBe(403)
   expect(await roomStatus('school-b-room')).toBe('running')
@@ -105,7 +107,7 @@ test('staff não encerra sala de perfil de outra instituição', async () => {
 
 - [ ] Rodar teste; adicionar toggles participar/publicar com defaults e descrição claros. Mostrar três salas somadas entre jogos do perfil, prazos absolutos e estado guardado, além de aprovação/revogação de convidados e ação encerrar com confirmação objetiva.
 - [ ] Integrar autorização no backend e cache invalidado por versão do controle, retirada de vínculo e fim de licença. Família e escola não editam o controle uma da outra sem competência explícita; combinar permissões com regra restritiva definida em Members. Exibir de onde vem o direito ao responsável sem listar compras de terceiros.
-- [ ] Rodar E2E família/instituição e regressões de perfis; verificar que desligar participação não apaga jogo e que desligar publicação encerra suas salas. Registrar MP-47 e comitar.
+- [ ] Rodar E2E Família/Kids e regressões de sujeitos, sessões e guarda; no aceite escolar próprio, executar E2E de escola/turma; verificar que desligar participação não apaga jogo e que desligar publicação encerra suas salas. Registrar MP-47 e comitar.
 
 ## MP-48 · Admin de Multiplayer e moderação
 

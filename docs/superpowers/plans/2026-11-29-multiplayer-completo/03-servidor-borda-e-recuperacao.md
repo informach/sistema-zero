@@ -1,5 +1,7 @@
 # Multiplayer: implementação de salas, borda e recuperação
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; testes de transporte usam sockets reais e pelo menos dois processos quando indicado.
 
 **Objetivo:** manter partidas autoritativas com cotas atômicas, admissão privada e recuperação comprovada.

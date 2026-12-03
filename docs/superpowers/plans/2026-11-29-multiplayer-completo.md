@@ -10,6 +10,12 @@
 
 **Especificação:** [proposta de produto](../../estudio-evolucao/multiplayer/README.md), [arquitetura](../../estudio-evolucao/multiplayer/arquitetura-e-contratos.md), [pesquisa e custos](../../estudio-evolucao/multiplayer/pesquisa-custos-e-entrega.md) e [contratos executáveis deste plano](2026-11-29-multiplayer-completo/00-contratos-e-decisoes.md).
 
+## Revisão vigente de 03/12/2026
+
+A [adequação Família/Kids/Escola](2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) prevalece sobre os pressupostos anteriores. Família preserva aprendizagem adulta e recebe gestão parental; Kids mantém perfil e aparelho próprios; Escola é etapa futura. Nenhum produto de clínicas/instituições. A proposta consolidada já está no remoto e foi materializada nesta branch; a integração de código remoto ainda exige resolver e qualificar os conflitos.
+
+**Execução confirmada pela dona:** Multiplayer termina em T e individual em T + 12 meses de calendário. Edição de projetos iniciados termina em T + 30 dias, consulta/exportação em T + 90 dias. Retenção não concede uso; arquivos de jogo ainda autorizado não podem ser apagados pelo GC de exportação. T é o fim da última fonte aplicável ao escopo.
+
 ## Restrições globais
 
 - Uma extensão principal por projeto; Multiplayer é o único complemento permitido. Não confundir bibliotecas npm ou recursos internos com extensões principais.
@@ -24,7 +30,7 @@
 - Não remover fontes, blocos ou extensões silenciosamente para normalizar importações. Não criar compra fictícia para admitir convidado.
 - Nenhuma tarefa termina só com teste de um exemplo. Os contratos, negativas, concorrência e recuperação relevantes acompanham a implementação.
 - Não usar `db:push` em produção, editar migration gerada à mão, instalar dependências com `latest` ou publicar pelo sucesso aparente de um deploy sem verificar seu SHA.
-- UI e documentação em português claro, sem travessão. Criança recebe orientação; cobrança e contratação aparecem para o responsável.
+- UI e documentação em português claro, sem travessão. Família/Kids/Escola preservam suas identidades visuais; componentes comuns recebem contexto e tema. Criança recebe orientação; cobrança e contratação aparecem para o responsável.
 - Identidade visual obrigatória: reutilizar `packages/ui/src/styles/theme-kids.css`, `tool-chrome.css` e componentes Kids existentes, respeitando os temas Padrão e Pink, tipografia, espaçamento, arredondamento, foco e alvos de toque da plataforma. As telas novas não criam uma paleta paralela.
 
 ## 1. O que esta entrega inclui
@@ -39,9 +45,10 @@ Matchmaking público, MMO, chat livre, partidas assíncronas de vários dias e e
 
 | Documento | Conteúdo | Tarefas |
 | --- | --- | --- |
+| [11 · Adequação Família/Kids/Escola](2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) | Revisão normativa, remoto, sujeitos, prazos e aceites separados. | Todas |
 | [00 · Contratos e decisões](2026-11-29-multiplayer-completo/00-contratos-e-decisoes.md) | Tipos, limites, ABI, regras, APIs, dados e políticas normativas. | Referência comum |
 | [01 · Core e simulação](2026-11-29-multiplayer-completo/01-core-regras-e-simulacao.md) | Composição, protocolo, compilação e kernel determinístico. | MP-01 a MP-08 |
-| [02 · Direitos e identidade](2026-11-29-multiplayer-completo/02-dados-direitos-e-identidade.md) | Dados, autoria, pagamentos, família, instituições, convidados e dispositivos. | MP-09 a MP-16 |
+| [02 · Direitos e identidade](2026-11-29-multiplayer-completo/02-dados-direitos-e-identidade.md) | Dados, autoria, pagamentos, família, convidados, dispositivos e Escola em etapa própria. | MP-09 a MP-16 |
 | [03 · Salas, borda e recuperação](2026-11-29-multiplayer-completo/03-servidor-borda-e-recuperacao.md) | Cotas, servidor, WSS, pontes, recuperação e revogação. | MP-17 a MP-25 |
 | [04 · Editor e publicações](2026-11-29-multiplayer-completo/04-editor-publicacao-e-mural.md) | Todos os players, legado, blocos, formato e simulador. | MP-26 a MP-33 |
 | [05 · Motores JavaScript](2026-11-29-multiplayer-completo/05-adaptadores-javascript.md) | Uma tarefa verificável por motor. | MP-34 a MP-38 |
@@ -141,12 +148,12 @@ Feature flags controlam a abertura durante a implantação e preservam reversibi
 
 ## 7. Estimativa e alocação
 
-Esta é uma mudança de plataforma. Para planejamento inicial, reservar **60 a 90 semanas-pessoa de engenharia**, incluindo dez integrações, novo kernel, SDKs nativos, testes e operação, além de QA dedicado e revisão pedagógica/privacidade. Com quatro engenheiros experientes, QA e participação contínua de produto, uma janela inicial razoável é **seis a nove meses**, ajustada pelos resultados de MP-01, MP-05/06, MP-20 e MP-49. Não é orçamento fechado nem compromisso de prazo.
+Esta é uma mudança de plataforma. A estimativa anterior de 60 a 90 semanas-pessoa e seis a nove meses supunha quatro engenheiros com QA dedicado; é uma referência histórica, não cronograma da equipe atual. A proposta vigente reserva 70 horas semanais totais (Helena 30, Júlio 30 e Vivianne 10), com 56 planejadas e 14 de reserva, incluindo conteúdo, operação e suporte. Reestimar a execução pelo delta integrado e pelas horas efetivamente disponíveis para engenharia, revisão, homologação e dispositivos. Agentes não substituem capacidade operacional ou prova de funcionamento. Não publicar prazo a partir da contagem de tarefas ou de uma hipótese de equipe que não existe.
 
 | Frente | Referência de alocação |
 | --- | --- |
 | Simulação, protocolo e motores | Um responsável por kernel e um por integrações; revisão cruzada de determinismo. |
-| Direitos, identidade e dados | Um responsável com domínio de Members/Auth/Payments e apoio de instituições. |
+| Direitos, identidade e dados | Um responsável com domínio de Members/Auth/Payments e apoio da frente Família; Escola em etapa própria. |
 | Rede, operação e clientes | Um responsável por gateway, salas, recuperação e distribuição, com apoio de frontend. |
 | Qualidade | QA desde os contratos, dispositivos reais e validação infantil acompanhada, sem dados de crianças em logs. |
 
@@ -160,4 +167,4 @@ O custo mensal de hospedagem será preenchido com medição no MP-54/58, usando 
 - [ ] Manifesto da release, migrações, configuração, artefatos WASM/desktop e código em execução conferidos em staging e produção.
 - [ ] Transição comercial de publicações legadas aprovada e comunicada, capacidade medida e suporte preparado.
 
-**Estado deste documento:** implementação em andamento. MP-01 a MP-13 e MP-29 concluídos e verificados localmente (14 de 64). A MP-09 foi encerrada em 02/12 com o rig composto com serviços reais, revisão, recibo SQL atualizado, 366 testes aprovados e tipos completos; ver [aceite MP-09](../../qa/multiplayer/MP-09.md). As provas de salas, admissão, múltiplos processos e recuperação continuam nas tarefas correspondentes. A MP-30 permanece parcial, com os achados e dependências ligados na matriz. A MP-11 foi encerrada em 03/12 com a política temporal, projeção e consulta interna verificadas em 32 testes, calendário bissexto, renovação preservando o artefato e tipos completos; ver [aceite MP-11](../../qa/multiplayer/MP-11.md). MP-12 foi encerrada localmente em 03/12 com contratos imutáveis, decisão comercial aprovada das dezessete ofertas, plano somente leitura e homologação da API Efí sandbox; ver [aceite MP-12](../../qa/multiplayer/MP-12.md). A aplicação do plano não foi executada e precisa acompanhar os leitores da release, sem reescrever contratos antigos. A MP-13 foi encerrada localmente em 03/12 com financiamento original por crédito, entrada autenticada na fila durável, consumidor completo, transações e revisão integrada; ver [aceite MP-13](../../qa/multiplayer/MP-13.md). A MP-37 teve a [integração local revisada](../../qa/multiplayer/MP-37-integracao-20261203.md) em 03/12 (`1c1877194`), com os quatro motores no runner, correções de ciclo de vida/capacidade, regressões, tipos e nove casos de navegador aprovados, incluindo cem ciclos em Chromium, Firefox e WebKit. Permanece parcial para servidor, prévia/SDK, direitos, publicação e homologação. A MP-38 teve a [revisão e integração local aprovadas](../../qa/multiplayer/MP-38-integracao-20261203.md) em 03/12 (`25e049cca`): Mundo 3D no runner comum, mapa validado antes do hash no compilador, imutabilidade e recursos corrigidos com regressões. Os cinco motores passaram nos três modos, os tipos globais e as oito conferências de geração aprovaram, e a cobertura consolidada do Estúdio tem 13.515 aprovações e sete testes pulados em 1.073 arquivos. Os nove casos de navegador passaram, incluindo cem ciclos por perfil em Chromium, Firefox e WebKit. A MP-38 inteira permanece parcial para servidor, SDK/prévias, captura isolada e publicação, direitos, água/cenário do Molda, Pro/export e homologação; a [próxima delegação é MP-39](../../qa/multiplayer/MP-39-delegacao.md). O estado de cada tarefa e seus relatórios estão na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md). As caixas globais acima só serão marcadas no aceite integrado da versão completa.
+**Estado deste documento:** revisão do produto em 03/12/2026. MP-01 a MP-08 e MP-29 conservam seus aceites técnicos locais (nove de 64). Os cinco aceites anteriores de MP-09 a MP-13 permanecem documentados, mas sua adequação e integração ao modelo Família foram reabertas; não representam qualificação do produto novo. MP-30 a MP-38 mantêm suas entregas locais e continuam abertas para dependências e integração. A [última revisão local da MP-38](../../qa/multiplayer/MP-38-integracao-20261203.md), em `25e049cca`, aprovou os cinco motores JavaScript nos três modos e nove casos de navegador; essas provas antecedem a integração remota nova. A prioridade autorizada continua sendo finalizar MP-30 a MP-38, com seus pré-requisitos reais e os critérios da [adequação normativa](2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md). A outra sessão recebe a [MP-39](../../qa/multiplayer/MP-39-delegacao.md), com a mesma obrigação de sincronização. O estado de cada tarefa está na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md). Não houve mudança comercial, banco compartilhado ou deploy por esta revisão.

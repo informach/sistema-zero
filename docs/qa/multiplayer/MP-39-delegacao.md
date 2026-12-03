@@ -2,6 +2,8 @@
 
 Implemente a parte local da **MP-39, Turtle**, em branch e worktree próprias a partir de `21e93a098`, HEAD da sua entrega revisada da MP-38. Antes de começar, aplique `git cherry-pick 25e049cca12eb5505bf05d5112eeee63d26de0eb`: é a revisão de integração local aprovada da MP-38, com as correções comuns. O patch completo foi conferido sobre essa base. Se o trabalho já começou, aplique o commit antes da revisão final e comunique qualquer conflito; não descarte as alterações próprias. Não edite a worktree principal nem incorpore alterações financeiras.
 
+A proposta vigente mudou para Família/Kids/Escola. Leia `docs/superpowers/plans/2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md` e faça `git fetch origin --prune` antes de cada lote. Preserve sua base de motor e revise o delta; não faça merge automático da staging nem restaure produto de instituições. A frente principal prepara a integração qualificada por sujeito. Esta tarefa continua local e não decide guarda, beneficiário ou cobrança no adaptador.
+
 Leia as regras do repositório, a MP-39 em `docs/superpowers/plans/2026-11-29-multiplayer-completo/06-adaptadores-python.md`, os contratos comuns, `adapter-runtime-contract.ts`, `replicaAdapter.ts` e o runtime real em `packages/studio/src/runtime/python/turtle/`.
 
 Entregue APIs oficiais de apresentação no Turtle, ponte tipada e adaptador fino `createPythonTurtleAdapter` sobre a base comum. Cada tartaruga compartilhada tem entidade, dono e geração; objetos Python e referências do canvas são locais. Preserve os desenhos e programas individuais. A posição confirmada, os turnos e o resultado vêm do kernel; velocidade de animação ou `forward`/`goto` locais não podem alterar a partida compartilhada sem uma ação autorizada ou um diagnóstico.

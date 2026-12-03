@@ -1,5 +1,7 @@
 # Arquitetura e contratos da extensão Multiplayer
 
+> **Revisão normativa de 03/12/2026:** a [adequação Família/Kids/Escola](../../superpowers/plans/2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) atualiza produto, sujeitos, sessões, prazos e aceites. Não há produto de clínicas/instituições. Escola é etapa própria; Família preserva a aprendizagem adulta.
+
 Versão 1 · 29/11/2026 · Complemento da [proposta de produto](README.md).
 
 Os nomes de serviços, entidades e operações abaixo são propostas de implementação. Os arquivos citados na seção 1 são pontos reais do repositório inspecionados para esta análise. Não se pressupõe que as interfaces novas já existam ou estejam publicadas.
@@ -139,14 +141,15 @@ São identidades distintas:
 | Identidade | Papel |
 | --- | --- |
 | Autor do projeto/publicação | Tem a cota debitada e o direito de hospedagem verificado. |
-| Conta responsável ou instituição patrocinadora | Pode sustentar o direito e administrar o perfil conforme vínculo. |
+| Fonte de cobertura familiar ou escolar futura | Pode sustentar o direito no escopo contratado; não concede guarda. |
+| Responsável com guarda atual | Administra somente as permissões e crianças autorizadas; não herda projetos ou aprendizagem paga. |
 | Anfitrião da sala | Solicita a criação, convida e organiza a admissão. Pode ser um visitante. |
 | Participante | Ocupa uma das quatro vagas e controla apenas as ações permitidas. |
 | Equipe de moderação | Pode encerrar e investigar dentro do seu escopo, com registro de motivo. |
 
-Autor e conta são resolvidos por dados confiáveis de Members/Auth e pelo recibo da publicação. Um UUID vindo do navegador não decide a autoria. A migração de publicações legadas precisa mapear explicitamente os casos em que o identificador histórico representa conta ou perfil.
+Autor é um sujeito tipado (`adult_account` ou `learner_profile`), resolvido por dados confiáveis de Members/Auth e pelo recibo da publicação. Pagador e responsável não são fallback de autoria. Um UUID vindo do navegador não decide a autoria. A migração de publicações legadas precisa mapear explicitamente os casos em que o identificador histórico representa conta ou perfil.
 
-Para criar ou entrar, validar cumulativamente: identidade, permissão do espaço, controles familiares, autorização institucional aplicável, revisão retida, motor homologado, direito do autor e disponibilidade. Ser assinante não dá permissão para entrar em qualquer sala infantil.
+Para criar ou entrar, validar cumulativamente: identidade, permissão do espaço, controles familiares, autorização escolar aplicável somente no contexto escolar qualificado, revisão retida, motor homologado, direito do autor e disponibilidade. Ser assinante não dá permissão para entrar em qualquer sala infantil.
 
 Os tickets de partida são curtos, restritos ao destinatário, sala, publicação, revisão, perfil, público, operação, protocolo, geração e vencimento. Não contêm e-mail, nome completo ou credenciais da conta. A emissão é uma operação autorizada; o ticket não substitui a verificação do estado vigente no servidor.
 
@@ -239,7 +242,7 @@ Reverter o feature flag deve impedir novas salas sem desinstalar extensões ou a
 
 Métricas agregadas: salas por estado, jogadores conectados, salas por perfil elegível, recusas por limite, latência de criação, duração, falhas de reconexão, CPU por tick, memória por sala, bytes enviados por hora-sala e encerramentos por causa. Medir também negativas de autorização e convites para detectar erro ou abuso.
 
-Os painéis dos responsáveis e instituições são escopados; a administração tem permissões próprias. Não registrar corpos de fontes, conteúdo livre da criança, tokens, códigos de convite ou e-mails em logs de transporte. Identificadores técnicos usados na operação continuam sujeitos à política de dados; não são tratados como anônimos só por serem UUIDs.
+O painel dos responsáveis no Família e o futuro painel Escola têm escopos separados; a administração tem permissões próprias. Não registrar corpos de fontes, conteúdo livre da criança, tokens, códigos de convite ou e-mails em logs de transporte. Identificadores técnicos usados na operação continuam sujeitos à política de dados; não são tratados como anônimos só por serem UUIDs.
 
 Proposta de retenção para validação de privacidade: estado ativo até o encerramento; checkpoints técnicos por até 24 horas depois; metadados operacionais minimizados por até 30 dias; agregados sem identificação para capacidade. Denúncias e incidentes seguem retenção específica da plataforma, com acesso restrito e preservação justificada, sem guardar toda partida preventivamente. A exclusão de conta/perfil precisa alcançar os registros novos e respeitar as exceções aplicáveis.
 
@@ -255,7 +258,7 @@ Retirada de publicação, perda de visibilidade do espaço e revogação de vín
 | Adaptadores | Mesma sequência de ações e resultado em cada motor homologado; geradores e parser reverso concordam; ausência de adaptador é recusa explícita. |
 | Cota | Muitos pedidos paralelos, de jogos e anfitriões diferentes, produzem no máximo três salas por autor, inclusive com timeout e reinício. |
 | Vagas | Corrida por ingresso e reconexão mantém no máximo quatro jogadores/reservas, sem duplicação por abas. |
-| Identidade | Não é possível trocar autor, público, família, instituição, revisão ou sala por edição de payload. |
+| Identidade | Não é possível trocar autor, público, família, escola, revisão ou sala por edição de payload. |
 | Convites | Código inválido, expirado, removido, encaminhado, tentativas excessivas e perfil bloqueado são tratados corretamente. |
 | Público infantil | Adulto sem vínculo não entra em sala Kids; controles familiares e limite diário têm efeito no servidor. |
 | Financeiro | Cobertura sobreposta, cancelamento de renovação, fim em T, revogação, presente, reativação e múltiplos perfis seguem a autoridade de acesso. |

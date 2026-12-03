@@ -1,5 +1,7 @@
 # Multiplayer: implementação do Core e da simulação
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; executar os ciclos de teste, código e evidência antes de marcar cada tarefa.
 
 **Objetivo:** estabelecer composição, protocolo e semântica compartilhada para todos os motores.

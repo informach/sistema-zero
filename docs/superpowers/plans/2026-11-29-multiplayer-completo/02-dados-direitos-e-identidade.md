@@ -1,8 +1,10 @@
 # Multiplayer: implementação dos dados, direitos e identidade
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; usar bancos descartáveis e migrações seguras. Registrar teste e SHA por tarefa.
 
-**Objetivo:** ligar execução à autoria e ao direito efetivo, incluindo família, instituição, convidados e dispositivos.
+**Objetivo:** ligar execução à autoria e ao direito efetivo, incluindo família, convidados e dispositivos, com contexto Escola em etapa própria.
 
 **Arquitetura:** Members resolve política temporal; Auth prova identidade; eventos versionados conectam serviços. Postgres garante reservas e idempotência.
 
@@ -15,6 +17,8 @@
 Aplicam-se as restrições do plano principal. Não trocar a semântica de cancelamento pela leitura isolada de um endpoint. Não rodar testes com fallback para um banco real. Mudanças em contratos têm leitura compatível antes da escrita nova.
 
 ## MP-09 · Esquema, migrações e rig transacional
+
+**Adequação Família:** aceite integrado reaberto conforme a revisão 11. A implementação e as evidências anteriores são preservadas; conferir sujeito, fonte e contrato no remoto antes de escrever ou publicar.
 
 **Estado:** concluída e revisada localmente em 02/12/2026. Ver [recibo final MP-09](../../../qa/multiplayer/MP-09.md); o [progresso anterior](../../../qa/multiplayer/MP-09-progresso.md) preserva os checkpoints SQL.
 
@@ -46,6 +50,8 @@ test('o banco recusa slot quatro mesmo sem passar pela aplicação', async () =>
 
 ## MP-10 · Vínculo confiável de autoria e inventário das publicações
 
+**Adequação Família:** aceite integrado reaberto conforme a revisão 11. A implementação e as evidências anteriores são preservadas; conferir sujeito, fonte e contrato no remoto antes de escrever ou publicar.
+
 **Estado:** implementado e revisado em `a21d616c6`; ver [recibo MP-10](../../../qa/multiplayer/MP-10-progresso.md). O rig MP-09 agora inclui a composição com os serviços reais de autoria e hospedagem.
 
 **Depende de:** MP-09. **Produz:** `resolvePublicationBinding(publicationId,revision):Promise<PublicationBinding>`; nenhum fallback financeiro por nickname/authorId.
@@ -68,6 +74,8 @@ Fixtures e serviço são configurados no teste por factories do rig e portas rea
 - [x] Rodar integração, testes de publicação/ownership de member-shell e Hub. Testar reenvio idempotente de recibo e tentativa de vincular publicação alheia. Registrar MP-10 e comitar.
 
 ## MP-11 · Resolver temporal de hospedagem
+
+**Adequação Família:** aceite integrado reaberto conforme a revisão 11. A implementação e as evidências anteriores são preservadas; conferir sujeito, fonte e contrato no remoto antes de escrever ou publicar.
 
 **Estado:** concluída e revisada localmente em 03/12/2026; ver [aceite MP-11](../../../qa/multiplayer/MP-11.md). Core, projeção transacional e API financeira foram conferidos com 32 testes SQL/HTTP/contrato e tipos completos. A prova de calendário bissexto, limite exato e renovação conserva publicação, revisão e artefato reais. Contexto familiar/institucional, salas e todos os players continuam obrigatórios nas MP-14/17/25/26; esse aceite não afirma a implementação dessas tarefas.
 
@@ -93,6 +101,8 @@ test('intervalo futuro não cobre um intervalo vazio atual', () => {
 
 ## MP-12 · Benefícios estruturados no catálogo e snapshots
 
+**Adequação Família:** aceite integrado reaberto conforme a revisão 11. A implementação e as evidências anteriores são preservadas; conferir sujeito, fonte e contrato no remoto antes de escrever ou publicar.
+
 **Estado:** concluída e revisada localmente em 03/12/2026; ver [aceite MP-12](../../../qa/multiplayer/MP-12.md). A proprietária aprovou a regra das dezessete ofertas; o plano real de staging permanece somente leitura e não aplicado. Contratos/snapshots, Catálogo/Admin e a API de homologação foram conferidos com seus limites explícitos. A aplicação comercial aguarda os leitores da release e a reconferência do plano; a transição histórica continua na MP-28.
 
 
@@ -112,10 +122,12 @@ test('uma compra usa seu snapshot, não o catálogo editado depois', async () =>
 
 As funções são helpers da integração que chamam catálogo/compra reais; `benefitsFromPurchase(id)` é adaptador de leitura da aplicação sob teste.
 - [x] Rodar teste via runner protegido; implementar leitores do formato novo antes de ativar escritores. Dado legado usa tabela de mapeamento versionada por produto/contrato, nunca inferência por nome visível ou slug parcialmente parecido. [Checkpoint local](../../../qa/multiplayer/MP-12-progresso.md); ativação pública e mapa comercial continuam pendentes.
-- [x] Gerar plano read-only de ofertas e licenças selecionadas. Assinaturas/instituições podem receber multiplayer; cursos avulsos e presentes não recebem automaticamente. Não reescrever snapshots históricos ou fim de compras antigas.
+- [x] Gerar plano read-only de ofertas e licenças selecionadas. Regra histórica: assinaturas/licenças explícitas podem receber multiplayer; cursos avulsos e presentes não recebem automaticamente. Não reescrever snapshots históricos ou fim de compras antigas.
 - [x] Rodar testes catálogo/Members, DTOs Admin e compra real em sandbox financeiro, sem QA em métricas de produção. Registrar MP-12, versão do mapa e decisão comercial necessária para ativação; comitar.
 
 ## MP-13 · Ciclo financeiro V2 e outbox/inbox
+
+**Adequação Família:** aceite integrado reaberto conforme a revisão 11. A implementação e as evidências anteriores são preservadas; conferir sujeito, fonte e contrato no remoto antes de escrever ou publicar.
 
 **Aceite local em 03/12/2026:** [revisão integrada](../../../qa/multiplayer/MP-13.md). Os checkpoints abaixo conservam o histórico de implementação; suas pendências intermediárias foram conferidas no aceite. A fronteira de dois proprietários segue o [detalhamento financeiro](10-eventos-financeiros.md): dinheiro versionado em Payments, contrato V2 e conta confirmada no consumidor. Não há conta inventada no produtor anônimo. O exemplo de ordem abaixo é um oráculo de comportamento; a prova executável usa os produtores e snapshots atuais, o consumidor HTTP autenticado e SQL real.
 
@@ -170,11 +182,11 @@ Helpers da fixture completam eventId, fonte, conta, effectiveAt e datas, passand
 - [x] Na primeira concessão/renormalização de troca com crédito, conferir a captura que o financiou e a reserva original. Distinguir dinheiro efetivamente recebido no destino da capacidade de executar novos efeitos na origem. Testar revisão/liberação da origem e pagamento tardio do destino depois de uma reversão; preservar o dinheiro registrado sem conceder autoridade a crédito já liberado. Essa integração de direitos ainda não é provada pela correção local da reversão.
 - [x] Rodar testes de paid-cycle, cancellation-record, outbox atomicity e integração com estorno/admin/renovação. Injetar queda antes/depois do commit e reentrega. Exigir que cancelamento preserve período pago e revogação efetiva encerre no instante correto. Registrar MP-13 e comitar.
 
-## MP-14 · Supervisão familiar e patrocínio institucional
+## MP-14 · Supervisão familiar e contexto escolar separado
 
 **Depende de:** MP-11, MP-13. **Produz:** `resolvePlayPermissions(actor,binding):Promise<PlayPermissions>`, com `{canParticipate,canPublish,canModerate,reason,version,expiresAt}`.
 
-**Arquivos:** modificar `packages/core/src/parent-controls/index.ts`, `packages/members/src/application/parent-controls/parent-controls.service.ts`, DTO/repositório de controles, `packages/institutions/src/application/institution-courtesy.service.ts`, gateways de vínculo; criar `packages/members/src/application/studio/play-permissions.service.ts`, `tests/integration/multiplayer-parent-controls.test.ts` e `packages/institutions/tests/multiplayer-sponsorship.test.ts`.
+**Arquivos:** modificar `packages/core/src/parent-controls/index.ts`, `packages/members/src/application/parent-controls/parent-controls.service.ts`, DTO/repositório de controles, `packages/auth/src/application/internal/read-guardian-subject-context.service.ts` e gateways de vínculo do modelo por sujeito; criar `packages/members/src/application/studio/play-permissions.service.ts`, `tests/integration/multiplayer-parent-controls.test.ts` e `packages/members/tests/integration/multiplayer-school-scope.test.ts` para o aceite escolar futuro. Não criar produto de instituições/cortesia como pré-requisito familiar.
 
 - [ ] Testar diferença entre proibir participação e proibir publicação:
 
@@ -188,8 +200,8 @@ test('desligar participação não revoga a hospedagem de jogos do perfil', asyn
 
 Fixtures da integração têm pai vinculado e perfil filho reais no ambiente descartável.
 - [ ] Rodar testes novos; adicionar dois campos com default false para Kids, readers compatíveis, versionamento e evento de revogação. Desligar participação remove apenas a criança; desligar publicação fecha salas das suas criações. Limite diário é aplicado no servidor, sem congelar colegas.
-- [ ] Integrar vínculo de família/instituição já validado, licença ou courtesy com prazo e escopo de perfil. Vínculo escolar sozinho não inventa direito de hosting. Staff só age dentro de seu espaço; quotas continuam por autor, não por escola. Retirada de matrícula/vínculo invalida admissão dependente desse vínculo.
-- [ ] Rodar testes de controles, gateway de ownership e instituição; cobrir adulto sem vínculo, convite cruzando espaço, troca de responsável e licença sobreposta à compra familiar. Registrar MP-14 e comitar.
+- [ ] Integrar guarda/permissão atual de cada responsável, sujeito e fonte de cobertura familiar. Ambos os responsáveis confirmados têm a gestão autorizada, sem acessar dados adultos privados ou ganhar aprendizagem por guarda. Escola terá contrato/licença e contexto próprios, sem bloquear Família. Vínculo escolar sozinho não inventa direito de hosting ou guarda. Staff só age no escopo escolar qualificado; cotas continuam por autor tipado. Retirada de vínculo invalida somente a admissão que dele depende.
+- [ ] Rodar testes familiares de controles e autoria: dois adultos, terceiro guardião sem vaga de aprendizagem, adulto sem vínculo, convite cruzando espaço, saída de responsável e cobertura independente. No aceite escolar futuro, conferir licença sobreposta, mesma criança e recusa do histórico doméstico. Registrar MP-14 e comitar.
 
 ## MP-15 · Identidade gratuita para convidados patrocinados
 
@@ -209,7 +221,7 @@ test('convidado participa sem receber direito de editor ou curso', async () => {
 ```
 
 Helpers usam rotas reais e registros de Auth/Members; não mockam perfil permitido.
-- [ ] Rodar testes; implementar purpose `sponsored-play`, até três perfis gratuitos por responsável, alias controlado e aprovações verificadas de responsável e anfitrião. Não basta formulário de idade, e-mail confirmado ou código encaminhado para provar vínculo. Validar processo de supervisão existente com revisão de privacidade; instituição pode usar identidade gerida já aprovada no seu escopo.
+- [ ] Rodar testes; implementar purpose `sponsored-play`, até três perfis gratuitos por responsável, alias controlado e aprovações verificadas de responsável e anfitrião. Não basta formulário de idade, e-mail confirmado ou código encaminhado para provar vínculo. Validar processo de supervisão existente com revisão de privacidade; o futuro contexto Escola só pode usar identidade gerida aprovada em seu escopo, sem compartilhar a sessão parental.
 - [ ] Criar allowlist do guest token: próprio perfil, controles relevantes, convite, sessão e publicação exata, incluindo criar sala dessa publicação quando autorizado como anfitrião. Isso debita o autor, sem conceder hospedagem de criação própria ao convidado. Negar curso, edição, postagem, recompensas, compras pela criança e consulta de outras famílias. Responsável que joga usa perfil pessoal de participação com ID real no Auth, separado dos até três perfis infantis patrocinados; não usar accountId como profileId por fallback. Upgrade para `learning` só com franquia legítima, preservando ID sem entitlement artificial.
 - [ ] Rodar negativas em Gateway/Auth/Members, replay de consentimento, remoção de vínculo e reenvio de convite. Verificar não enumeração de crianças e exclusão de dados. Registrar MP-15 e comitar.
 

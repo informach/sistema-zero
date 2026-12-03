@@ -1,5 +1,7 @@
 # Multiplayer: implementação da operação, qualidade e entrega
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; somente evidência fresca do SHA qualificado permite marcar aceite. Nenhuma execução de teste deve usar dados reais de produção.
 
 **Objetivo:** entregar a versão completa com capacidade conhecida, proteção de dados, CI obrigatório, migração e rollback exercitados.
@@ -79,7 +81,7 @@ test('qualquer ordem/replay converge para a maior versão efetiva', async () => 
 ```
 
 `lifecyclePermutations` contém eventos V2 concretos de compra, renewal-stopped, renovação, revogação e restore, com duplicações; o oráculo é modelo puro independente da implementação de persistência.
-- [ ] Rodar teste protegido; cobrir transação interrompida, outbox reentregue, renovação futura, compra empilhada, gap, institution courtesy, licenças simultâneas e parent-only. Reproduzir seeds no relatório de falha. Não deduplicar todo evento de uma assinatura pelo aggregateId sozinho.
+- [ ] Rodar teste protegido; cobrir transação interrompida, outbox reentregue, renovação futura, compra empilhada, gap, fonte escolar explícita no aceite escolar futuro, licenças simultâneas e parent-only. Reproduzir seeds no relatório de falha. Não deduplicar todo evento de uma assinatura pelo aggregateId sozinho.
 - [ ] Executar ao menos dez mil interleavings gerados para slot/vaga/fence/close/recovery e comparar invariantes após cada fase. Validar calendário, revogação imediata e restauração sem prazo adicional; referências de revisão/fontes não desaparecem.
 - [ ] Rodar suites relevantes antigas dos quatro serviços e nova suite de contrato HTTP/HMAC. Exigir zero falha não explicada, nenhuma conexão a banco real e fixtures limpas. Registrar MP-56 e comitar.
 
@@ -247,5 +249,5 @@ test('uma combinação não homologada impede conclusão integral', () => {
 
 - [ ] Rodar teste; implementar verificador de tarefas, matrizes, SHAs, versões de schema/protocolo/kernel e evidências assinadas. Ausência, skip, screenshot isolado ou teste de mock não conta como prova de uma jornada completa. Exceção de segurança não vira observação para depois.
 - [ ] Executar os casos de demonstração com quatro pessoas autorizadas: coop 2D, turno privado e ação 3D, browser/Python/desktop, todos apoiados na matriz automatizada dos demais motores. Encerrar direito do autor e mostrar que fontes/URL continuam; mostrar doze meses individual com relógio controlado e teste de data real curto equivalente.
-- [ ] Conferir operação, prazo/comunicação legada, Admin/responsável/instituição e capacidade/custo. Não deixar QA no catálogo, Mural, resgates ou contagens reais. Registrar limitações deliberadas do produto sem chamá-las de erro pendente.
+- [ ] Conferir operação, prazo/comunicação legada, Admin/responsável e Escola em seu aceite próprio e capacidade/custo. Não deixar QA no catálogo, Mural, resgates ou contagens reais. Registrar limitações deliberadas do produto sem chamá-las de erro pendente.
 - [ ] Marcar conclusão apenas quando todas as evidências forem positivas e revisadas. Relatório final informa o que mudou, como usar, política efetiva, capacidade certificada, compatibilidade e recuperação. Comitar evidências; encerramento não substitui o rito de implantação do repositório.

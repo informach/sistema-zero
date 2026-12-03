@@ -1,8 +1,12 @@
 # MP-13: fronteira financeira e normalização de direitos
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 Detalhamento técnico do contrato já aprovado. Não reduz a entrega e não habilita o recurso. A publicação continua condicionada ao aceite integrado da matriz.
 
-**Estado em 03/12/2026:** MP-13 concluída e revisada localmente, com [aceite e evidências](../../../qa/multiplayer/MP-13.md). O transporte privado versionado, o contrato comercial V2, a conta real e os direitos normalizados são autoridades distintas; não são dois produtores concorrentes de permissão. A implantação e as etapas online continuam próprias.
+**Estado histórico anterior à nova proposta:** MP-13 concluída e revisada localmente no modelo anterior, com [aceite e evidências](../../../qa/multiplayer/MP-13.md). O transporte privado versionado, o contrato comercial V2, a conta real e os direitos normalizados são autoridades distintas; não são dois produtores concorrentes de permissão. A implantação e as etapas online continuam próprias.
+
+A qualificação para o modelo Família está reaberta: sujeito beneficiário, dois responsáveis, base única, extras e novo contrato financeiro precisam ser compostos com o remoto. As provas abaixo não autorizam restaurar o modelo antigo nem mudar contratos existentes.
 
 ## Dois proprietários, duas provas
 

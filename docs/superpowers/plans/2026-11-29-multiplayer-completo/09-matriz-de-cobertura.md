@@ -1,5 +1,7 @@
 # Multiplayer: cobertura, dependências e aceite completo
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; não marcar implementação pela existência deste plano. Cada caixa exige evidência do SHA qualificado.
 
 **Objetivo:** demonstrar que a versão completa tem tarefa, integração e teste para cada requisito.
@@ -40,7 +42,7 @@ Esta matriz não pode ser reduzida para encerrar trabalho parcial. Campos de sup
 | Salas presas à revisão | MP-18/23/27/31 | r1 continua válida para sala admitida depois de publicar r2. |
 | Recuperação de conexão e de processo | MP-07, MP-20/23/24 | Perda de rede, kill, fencing, ACK persistido e restore privado. |
 | Controles familiares e limite diário | MP-14/25, MP-45/47 | Permissões separadas e expulsão somente do participante afetado. |
-| Uso em instituição | MP-14/47, MP-56 | Vínculo/licença real; três salas por perfil, staff no escopo correto. |
+| Uso escolar em etapa própria | MP-14/47, MP-56 | Contrato e escopo escolares explícitos; mesmo sujeito infantil, sem dados domésticos. Não bloqueia o aceite familiar. |
 | Admin e acompanhamento de custo | MP-48, MP-54 | Listar/filtrar/encerrar/auditar, hora-sala e painel de capacidade. |
 | Conteúdo, Zappy e exemplos | MP-51/52 | 30 projetos de modalidade única e 3 híbridos, catálogo real e avaliações de segurança. |
 | Segurança e privacidade infantis | MP-15/19/21/46/55 | Sem rede livre/chat/PII, antiabuso, consentimento e purge distribuído. |
@@ -81,12 +83,12 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-06 | Kernel 3D e controladores | 05 | [x] [Evidência](../../../qa/multiplayer/MP-06.md), `77753259b` |
 | MP-07 | Previsão, turno privado e rewind | 05,06 | [x] [Evidência](../../../qa/multiplayer/MP-07.md), `17bbbaa82` |
 | MP-08 | Compilador comum | 04-07 | [x] [Evidência](../../../qa/multiplayer/MP-08.md), `3071318e6` |
-| MP-09 | Esquema, migrations e rig | 01,03 | [x] [Recibo e revisão](../../../qa/multiplayer/MP-09.md), `f6b62dace` |
-| MP-10 | Autoria e inventário | 09 | [x] [a21d616c6](../../../qa/multiplayer/MP-10-progresso.md) |
-| MP-11 | Política temporal | 03,09,10 | [x] [Aceite e revisão](../../../qa/multiplayer/MP-11.md) |
-| MP-12 | Benefícios e snapshots | 11 | [x] [Aceite, decisão comercial e sandbox](../../../qa/multiplayer/MP-12.md) |
-| MP-13 | Ciclo financeiro V2 | 11,12 | [x] [Aceite integrado, crédito e entrega durável](../../../qa/multiplayer/MP-13.md) |
-| MP-14 | Família e instituição | 11,13 | [ ] |
+| MP-09 | Esquema, migrations e rig | 01,03 | [ ] [Recibo e revisão](../../../qa/multiplayer/MP-09.md), `f6b62dace`; aceite histórico preservado, adequação Família pendente |
+| MP-10 | Autoria e inventário | 09 | [ ] [a21d616c6](../../../qa/multiplayer/MP-10-progresso.md); aceite histórico preservado, adequação Família pendente |
+| MP-11 | Política temporal | 03,09,10 | [ ] [Aceite e revisão](../../../qa/multiplayer/MP-11.md); aceite histórico preservado, adequação Família pendente |
+| MP-12 | Benefícios e snapshots | 11 | [ ] [Aceite, decisão comercial e sandbox](../../../qa/multiplayer/MP-12.md); aceite histórico preservado, adequação Família pendente |
+| MP-13 | Ciclo financeiro V2 | 11,12 | [ ] [Aceite integrado, crédito e entrega durável](../../../qa/multiplayer/MP-13.md); aceite histórico preservado, adequação Família pendente |
+| MP-14 | Família e Escola separadas | 11,13 | [ ] |
 | MP-15 | Convidados gratuitos | 14 | [ ] |
 | MP-16 | Dispositivo studio-play | 14,15 | [ ] |
 | MP-17 | Cotas, sala e vagas | 09-15 | [ ] |

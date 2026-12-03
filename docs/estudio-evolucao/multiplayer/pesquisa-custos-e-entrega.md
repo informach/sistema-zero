@@ -1,5 +1,7 @@
 # Pesquisa, custos e entrega do Multiplayer
 
+> **Revisão normativa de 03/12/2026:** a [adequação Família/Kids/Escola](../../superpowers/plans/2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) atualiza produto, sujeitos, sessões, prazos e aceites. Não há produto de clínicas/instituições. Escola é etapa própria; Família preserva a aprendizagem adulta.
+
 Versão 1 · 29/11/2026 · Complemento da [proposta](README.md) e da [arquitetura](arquitetura-e-contratos.md).
 
 ## 1. Conclusão da análise
@@ -78,7 +80,7 @@ Esses envelopes não afirmam quantas salas cabem em cada configuração. Não in
 
 Cem perfis autorizados podem teoricamente chegar a trezentas salas e mil e duzentos jogadores. Mil perfis podem chegar a três mil salas. Isso é um teto aritmético, não uma expectativa de uso nem uma capacidade já contratada.
 
-O piloto deve testar rampas de 10, 30 e 100 salas, quatro jogadores por sala, nos três modos, aumentando apenas enquanto houver folga. Para uma instituição maior, derivar um cenário específico de perfis e horários de aula. Antes da abertura geral, definir capacidade global, margem de pelo menos 30%, orçamento mensal e resposta à saturação. Ao atingir capacidade, recusar novas salas com mensagem clara; não expulsar partidas saudáveis para mascarar a falta de recurso.
+O piloto deve testar rampas de 10, 30 e 100 salas, quatro jogadores por sala, nos três modos, aumentando apenas enquanto houver folga. Na futura etapa Escola, derivar cenário próprio de sujeitos elegíveis e horários de turma, sem assumir contratação ou operação escolar atual. Antes da abertura geral, definir capacidade global, margem de pelo menos 30%, orçamento mensal e resposta à saturação. Ao atingir capacidade, recusar novas salas com mensagem clara; não expulsar partidas saudáveis para mascarar a falta de recurso.
 
 Os três slots são o teto por autor, sujeito à disponibilidade do serviço. Não anunciar três salas garantidas para toda a base ao mesmo tempo sem capacidade correspondente. Alertas de orçamento e capacidade precisam ter responsáveis e ações operacionais, não apenas gráficos.
 

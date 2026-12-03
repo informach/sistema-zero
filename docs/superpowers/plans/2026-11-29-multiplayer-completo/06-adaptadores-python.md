@@ -1,5 +1,7 @@
 # Multiplayer: implementação dos cinco adaptadores Python
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; testar interpretador browser e exportação nativa, sem presumir equivalência entre ambos.
 
 **Objetivo:** entregar os mesmos blocos e regras nos cinco motores Python.

@@ -1,5 +1,7 @@
 # Multiplayer: implementação dos cinco adaptadores JavaScript
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; cada motor exige sua evidência, inclusive competição de ação e exportação aplicável.
 
 **Objetivo:** integrar os cinco motores JavaScript à mesma semântica multiplayer.

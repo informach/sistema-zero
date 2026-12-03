@@ -1,5 +1,7 @@
 # Multiplayer: contratos e decisões para implementação
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; usar estes contratos em todas as tarefas, sem criar variantes locais. Marcar evidências no [plano principal](../2026-11-29-multiplayer-completo.md).
 
 **Objetivo:** fixar interfaces e decisões que tornam os subplanos executáveis.
@@ -44,9 +46,13 @@ Core não importa Colyseus, Rapier, React, Studio ou serviços. `multiplayer-sim
 
 ## 3. Tipos canônicos
 
+O binding com `LearningSubject` e `bindingVersion: 2` abaixo é o alvo da adequação Família/Kids/Escola. Ainda não é o schema implementado na branch local anterior. A integração precisa conferir versão, proveniência e todos os leitores antes de habilitar escritores; recibos V1 não ganham autoria V2 por alteração de nomes.
+
 Arquivo dono: `packages/core/src/multiplayer/types.ts`. Datas são ISO UTC serializadas; internamente o adaptador de relógio usa milissegundos inteiros. `Money`, IDs e `Audience` existentes são importados. Aqui, aliases de IDs são abreviados para facilitar leitura.
 
 ```ts
+import type { LearningSubject } from '@sistemazero/core/learning-identity'
+
 export type MultiplayerMode = 'cooperative' | 'turn-based' | 'competitive-action'
 export type MultiplayerDimension = '2d' | '3d'
 export type EngineId = 'game-2d' | 'game-2d-advanced' | 'game-3d'
@@ -64,9 +70,9 @@ export interface MultiplayerManifest {
   rulesHash: string; kernelHash: string; protocolVersion: 1; limitsVersion: 1
 }
 export interface PublicationBinding {
-  publicationId: string; revision: string; accountId: string; profileId: string
+  bindingVersion: 2; publicationId: string; revision: string; author: LearningSubject
   audience: 'kids' | 'adult'; ownershipVersion: number
-  space: { kind: 'public' | 'family' | 'institution'; id: string | null }
+  space: { kind: 'public' | 'family' | 'school'; id: string | null }
 }
 export interface RightsInterval {
   startsAt: string; endsAt: string | null; sourceId: string; sourceVersion: number
@@ -80,7 +86,7 @@ export interface ExecutionDecision {
 }
 export interface RoomBinding {
   roomId: string; publication: PublicationBinding; manifest: MultiplayerManifest
-  generation: number; rightsEpoch: number; hostProfileId: string
+  generation: number; rightsEpoch: number; host: LearningSubject
 }
 export interface PlayerInput {
   seq: number; tick: number; action: string; values: readonly number[]
@@ -301,7 +307,7 @@ interface Adapter {
 }
 ```
 
-`ActorContext` vem de Auth: `{accountId,profileId,audience,purpose:'learning'|'sponsored-play',institutionId:null|string,sessionId}`. Não aceitar esses campos do body sem validação. `JoinDecision={status:'pending',requestId:string}|{status:'admitted',binding:RoomBinding,seat:SeatReservation,upgradeTicket:string}`; `SeatReservation` é o DTO público do SDK pinado, encapsulado pelo cliente. `CloseReason='host'|'owner'|'parent'|'moderation'|'access-ended'|'idle'|'capacity-protection'|'runtime-budget'|'recovery-failed'`. `AdapterContext={binding:RoomBinding,playerSlot:1|2|3|4,bridge:HostBridge,sim:PredictionSession,assetResolver:ApprovedAssetResolver}`. As três portas finais pertencem a client/sim e só resolvem capacidades tipadas; nenhuma recebe URL arbitrária do projeto.
+`ActorContext` é composto pelo host a partir do sujeito `LearningSubject`, da sessão atual e da finalidade/guarda/contexto realmente comprovados por Auth. A conta do ator não é o beneficiário ou o pagador por fallback. O binding V2 acima é o alvo da adequação, não uma API já implementada. Readers, recibos e storage V1 são inventariados e migrados com prova de origem; não renomear payload histórico. Contexto escolar é futuro e recusado até seu aceite. Não aceitar campos de autoridade do body. `JoinDecision={status:'pending',requestId:string}|{status:'admitted',binding:RoomBinding,seat:SeatReservation,upgradeTicket:string}`; `SeatReservation` é o DTO público do SDK pinado, encapsulado pelo cliente. `CloseReason='host'|'owner'|'parent'|'moderation'|'access-ended'|'idle'|'capacity-protection'|'runtime-budget'|'recovery-failed'`. `AdapterContext={binding:RoomBinding,playerSlot:1|2|3|4,bridge:HostBridge,sim:PredictionSession,assetResolver:ApprovedAssetResolver}`. As três portas finais pertencem a client/sim e só resolvem capacidades tipadas; nenhuma recebe URL arbitrária do projeto.
 
 ### 7.1 Contrato da apresentação por motor
 
@@ -342,7 +348,7 @@ HTTPS externo, prefixo `/api/multiplayer/v1`, por gateway e BFF:
 | `POST /rooms/:id/seat` | Validação atual completa; reserva quatro lugares incluindo reconexão. |
 | `POST /rooms/:id/reconnect` | Token separado, perfil e geração; recusa expulsão/revogação. |
 | `POST /rooms/:id/leave`, `/close`, `/kick`, `/report` | Escopos distintos, operações idempotentes e motivo auditado. |
-| `GET /profiles/:id/hosting` | Próprio autor ou responsável/instituição com vínculo; salas e disponibilidade sem cobrança para criança. |
+| `GET /subjects/:kind/:id/hosting` | Próprio autor ou responsável com guarda atual; escola somente no contexto escolar qualificado; salas e disponibilidade sem cobrança para criança. |
 | `POST /bridge/session` | Capacidade host por execução, revisão e nonce; não é endpoint genérico de proxy. |
 | `GET /socket/:nodeBinding/:roomId` | Upgrade WSS com ticket curto de uso único; não é rota HTTP de fallback. |
 
@@ -358,7 +364,7 @@ Ao terminar o último intervalo aplicável em T: multiplayer nega em `now >= T`;
 
 Evento financeiro V2: `{eventId,subscriptionId,accountId,sourceVersion,occurredAt,effectiveAt,coveredUntil,kind:'renewal-stopped'|'period-confirmed'|'access-revoked'|'access-restored',reason}`. `sourceVersion` é monotônico por fonte, não horário enviado pelo cliente. Outbox do produtor e inbox/projeção do consumidor são transacionais; reordenação e replay não revogam um período renovado. `renewal-stopped` não revoga antes de `coveredUntil`; estorno/revogação administrativa têm `effectiveAt` explícito.
 
-Esse envelope é o ciclo de assinatura. Compras avulsas, concessões manuais e licenças institucionais mantêm seus contratos de origem e são normalizadas em Members para `HostingSourceChange={eventId,source:{kind:'purchase'|'subscription'|'manual'|'institution-license',id:string},sourceVersion,effectiveAt,intervals:RightsInterval[]}`. Mesmo inbox/outbox e precedência de versões se aplicam. Não inventar subscriptionId para uma compra avulsa ou usar cancelamento de assinatura para retirar licença escolar independente.
+Esse envelope é o ciclo de assinatura. Compras avulsas, concessões manuais e licenças escolares explícitas mantêm seus contratos de origem e são normalizadas em Members para `HostingSourceChange={eventId,source:{kind:'purchase'|'subscription'|'manual'|'school-license',id:string},sourceVersion,effectiveAt,intervals:RightsInterval[]}`. O `kind` escolar é alvo de contrato versionado, sem transformar registros históricos `institution-license` por renomeação. Mesmo inbox/outbox e precedência de versões se aplicam. Não inventar subscriptionId para uma compra avulsa ou usar cancelamento de assinatura para retirar licença escolar independente.
 
 Hosting projection de Members possui `rightsEpoch` monotônico por perfil; mudança propaga evento idempotente. Sala agenda T e verifica antes de cada ação, sem depender de uma varredura diária. Para revogação imprevista, limite de propagação é o lease de até 15 s, medido e alertado; vencimento T conhecido é aplicado sem essa tolerância. Perda da fonte de autorização não permite renovar lease indefinidamente.
 

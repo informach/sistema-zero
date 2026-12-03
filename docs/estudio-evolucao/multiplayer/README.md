@@ -1,5 +1,7 @@
 # Proposta da extensão Multiplayer do Estúdio
 
+> **Revisão normativa de 03/12/2026:** a [adequação Família/Kids/Escola](../../superpowers/plans/2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) atualiza produto, sujeitos, sessões, prazos e aceites. Não há produto de clínicas/instituições. Escola é etapa própria; Família preserva a aprendizagem adulta.
+
 Versão 1 · 29/11/2026 · Proposta de produto e arquitetura para revisão.
 
 A extensão Multiplayer permitirá que crianças criem jogos para brincar com irmãos, responsáveis e colegas em dispositivos diferentes. Será uma única extensão complementar, com os mesmos conceitos e blocos em JavaScript e Python, integrada às extensões gráficas do Estúdio por implementações próprias. As partidas terão participação por convite, até quatro jogadores e até três salas simultâneas por perfil autor, somando todos os seus jogos.
@@ -30,7 +32,11 @@ Este arquivo apresenta o funcionamento completo do produto. Os detalhes compleme
 | Outros jogos após o fim do acesso | Execução disponível por mais doze meses de calendário; depois ficam adormecidos. |
 | Preservação | Código, publicação, capa e endereço permanecem guardados. A renovação reativa a execução. |
 
-Cancelar a renovação não antecipa o término de um período já pago. A regra considera o acesso vigente que realmente sustenta a publicação, inclusive quando fornecido por uma instituição. O acesso de quem visita o jogo não substitui o do autor para custear suas partidas.
+Cancelar a renovação não antecipa o término de um período já pago. A regra considera o acesso vigente que realmente sustenta a publicação, inclusive quando fornecido por uma escola com contrato explícito em sua etapa própria. O acesso de quem visita o jogo não substitui o do autor para custear suas partidas.
+
+A assinatura cobre dois adultos responsáveis e duas crianças, com até três extras, sem exigir preencher as vagas. Cada pessoa conserva sua identidade, autoria e progresso. A cobertura digital, a guarda e a participação são verificações diferentes. Avulsos mantêm o contrato adquirido e não liberam criação livre por consequência.
+
+Edição de trabalho iniciado (30 dias), consulta/exportação (90 dias) e retenção interna têm prazos próprios. Eles não substituem a regra confirmada de execução no Mural: Multiplayer em T, individual até T + 12 meses de calendário. O fim da última fonte aplicável ao escopo define T.
 
 ## 2. Complementos recomendados nesta proposta
 
@@ -112,7 +118,7 @@ Não haverá espectadores conectados ao jogo fora das quatro vagas. Os painéis 
 
 O recurso será privado por padrão. Um link encaminhado não comprova que a pessoa é conhecida. Por isso, o convite precisa ser combinado com identidade validada, regras do espaço e admissão adequada. Um participante removido não retorna usando o mesmo convite; o anfitrião pode invalidar o convite e gerar outro.
 
-No Kids, o acesso de responsáveis exige vínculo verificado. Contas adultas sem vínculo ou autorização institucional apropriada não entram numa sala infantil apenas por possuir seu código. As regras dos murais de família, escola e clínica continuam sendo verificadas; um convite não atravessa fronteiras de acesso.
+No Família, os responsáveis gerenciam somente as crianças com guarda e permissão atuais. Kids mantém sessão infantil própria por aparelho. Conta adulta sem autorização não entra em sala infantil por possuir o código. A futura Escola terá escopo separado, sem produto de clínica e sem acesso ao histórico doméstico; convite não atravessa essas fronteiras.
 
 Para uma primeira entrega, a proposta usa perfis já identificados. Participação de convidados sem cadastro existente exige um fluxo separado de convite patrocinado e validação pelo responsável. Esse fluxo não deve ser improvisado com campos de nome e idade ou senhas emprestadas.
 
@@ -183,13 +189,13 @@ Exemplos devem ser projetos separados dos cursos atuais. Qualquer adaptação fu
 
 O Zappy deve conhecer o vocabulário, os limites, a diferença entre estado local e compartilhado e as capacidades de cada adaptador. Ele não pode prometer uma extensão incompatível, sugerir senhas, inventar blocos ou orientar a criança a contornar uma autorização familiar. A divulgação dos blocos será progressiva, com exemplos curtos e ajuda contextual.
 
-## 10. Responsáveis, instituições e administração
+## 10. Família, Escola e administração
 
 Na área da família, recomenda-se mostrar, por perfil, as salas das suas criações, os controles de participação, as datas de disponibilidade das publicações e a ação de encerramento. A criança vê apenas o necessário para jogar e compreender a situação do seu projeto.
 
 Propõe-se uma área nova **Conteúdo > Multiplayer** no Admin, com salas, publicações, direitos de execução, eventos de encerramento, uso agregado e denúncias. A equipe pode localizar a origem de uma sala, identificar seu autor e anfitrião e encerrá-la com motivo registrado. Não é preciso navegar na guia Campanhas para gerir partidas.
 
-Instituições só consultam e administram os perfis e espaços sob seu vínculo. A licença institucional pode sustentar a execução, mas não transforma três salas por perfil em três salas para toda a escola. A escala é dimensionada pelo número de perfis elegíveis e sua simultaneidade.
+Na etapa própria da Escola, profissionais só consultam e administram o contexto escolar autorizado, sem adquirir guarda ou dados domésticos. Contrato escolar explícito pode sustentar sua execução. A cota continua em três salas por sujeito autor, não para toda a escola. Uma criança não recebe outra identidade ou outra cota ao somar uma fonte escolar. Escola não bloqueia a abertura familiar.
 
 ## 11. Critérios de conclusão do produto
 

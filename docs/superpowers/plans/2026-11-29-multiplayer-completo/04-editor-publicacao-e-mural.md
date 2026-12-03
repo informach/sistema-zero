@@ -1,5 +1,7 @@
 # Multiplayer: implementação do editor, publicações e Mural
 
+> **Revisão vigente:** aplicar a [adequação Família/Kids/Escola de 03/12/2026](11-adequacao-familia-kids-escola.md). Os critérios novos prevalecem sobre pressupostos anteriores; evidências históricas não qualificam automaticamente a composição remota nova.
+
 > **Para execução por agentes:** aplicar `executing-plans`; testar todos os caminhos de execução hospedada, não somente o cartão principal do Mural.
 
 **Objetivo:** oferecer autoria coerente e proteger a execução em todos os players, preservando projetos e URLs.
@@ -18,7 +20,7 @@ Aplicam-se as restrições do plano principal. Não contornar hibernação com U
 
 **Depende de:** MP-10, MP-11, MP-21, MP-25. **Produz:** `authorizeHostedPlay(input):Promise<HostedPlayDecision>`, com `{allowed,binding,execution,artifactAccess,displayState}`; `artifactAccess` é capacidade curta, interna ao host.
 
-**Arquivos:** criar `packages/member-shell/src/server/studio-hosted-play.ts`, `tests/studio-hosted-play.test.ts`; modificar `packages/member-shell/src/routes/studio.ts`, `studio-public-runtime.ts`, `server/studio-public-python.ts`, `studio-publication.ts`, `server/clients.ts`, `components/creator/{public-player,public-stage}.tsx`, `packages/community-kids/src/app/jogar/[id]/page.tsx`, `components/kids/public-player.tsx`, `packages/community/src/app/jogar/[id]/page.tsx`; ampliar integração da autorização em Members.
+**Arquivos:** criar `packages/member-shell/src/server/studio-hosted-play.ts`, `tests/studio-hosted-play.test.ts`; modificar `packages/member-shell/src/routes/studio.ts`, `studio-public-runtime.ts`, `server/studio-public-python.ts`, `studio-publication.ts`, `server/clients.ts`, `components/creator/{public-player,public-stage}.tsx`, `packages/community-kids/src/app/jogar/[id]/page.tsx`, `components/kids/public-player.tsx`, `packages/familia/src/app/jogar/[id]/page.tsx`; ampliar integração da autorização em Members.
 
 - [ ] Testar indisponibilidade financeira em fallback e link direto:
 
