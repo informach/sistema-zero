@@ -20,6 +20,7 @@ import {
   listCatalog,
   listMyCourses,
 } from '@/server/members'
+import { LibrariesEntry } from '../bibliotecas/libraries-entry'
 
 export const dynamic = 'force-dynamic'
 
@@ -58,11 +59,14 @@ export default async function CatalogPage() {
     )
   if (!isKidsStaffPreview(journey) && journey.curriculum)
     return (
-      <KidsCreatorCatalog
-        view={journey.curriculum}
-        courses={courses}
-        mine={mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []}
-      />
+      <>
+        <KidsCreatorCatalog
+          view={journey.curriculum}
+          courses={courses}
+          mine={mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []}
+        />
+        <LibrariesEntry />
+      </>
     )
   const completionByLevel = tierCompletionByLevel(courses, journey)
   // ⚠️ POSSE não basta: o Estúdio LIVRE só abre no Construtor (`freeStudio`) e com algum
@@ -114,6 +118,7 @@ export default async function CatalogPage() {
             ) : null}
           </div>
         </KidsBand>
+        <LibrariesEntry />
         {/* O mapa é a tela inteira: faixa azul-céu do começo ao fim, como na
             referência, com a fita e os medalhões por cima dela. */}
         <KidsBand tone={aventuras.length > 0 ? 'ceu' : 'lilas'}>

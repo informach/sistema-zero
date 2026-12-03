@@ -38,6 +38,7 @@ import {
 } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
+import { ContinueActivityCard } from './bibliotecas/libraries-entry'
 
 export const dynamic = 'force-dynamic'
 
@@ -179,6 +180,7 @@ export default async function HomePage() {
           >
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
+            <ContinueActivityCard />
             {planCards}
           </ChildGuide>
         ) : (
@@ -186,6 +188,7 @@ export default async function HomePage() {
             <div className="mb-6 md:mb-7">{saudacao}</div>
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
+            <ContinueActivityCard />
             {planCards}
           </>
         )}

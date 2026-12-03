@@ -16,6 +16,8 @@ export const proxy = createMemberProxy({
   // de SELEÇÃO — isenta do gate de perfil abaixo.
   protectedPrefixes: [
     '/cursos',
+    // Bibliotecas de atividades (P1-11), dentro de Cursos.
+    '/bibliotecas',
     '/oficinas',
     '/perfil',
     '/meu-avatar',
