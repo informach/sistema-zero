@@ -6,7 +6,7 @@ import { MORADA_CATALOG } from '@sistemazero/core/morada'
 const root = resolve(import.meta.dirname, '../../..')
 describe('arte Morada nas comunidades', () => {
   test('ambas usam entrega autenticada e não carregam cópias públicas antigas', () => {
-    for (const app of ['community-kids', 'community']) {
+    for (const app of ['community-kids', 'familia']) {
       expect(existsSync(resolve(root, `packages/${app}/public/room3d`))).toBe(false)
       const route = readFileSync(
         resolve(root, `packages/${app}/src/app/api/morada3d/[...arquivo]/route.ts`),

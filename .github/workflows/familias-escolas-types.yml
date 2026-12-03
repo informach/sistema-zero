@@ -18,7 +18,7 @@ on:
       - 'packages/fiscal/**'
       - 'packages/funnel/**'
       - 'packages/member-shell/**'
-      - 'packages/community/**'
+      - 'packages/familia/**'
       - 'packages/community-kids/**'
       - 'packages/admin/**'
       - '.github/workflows/familias-escolas-types.yml'

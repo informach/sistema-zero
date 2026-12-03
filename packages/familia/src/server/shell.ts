@@ -11,5 +11,5 @@ import { createShell } from '@sistemazero/member-shell'
 export const shell = createShell({
   cookieBase: 'sz_member',
   audience: 'adult',
-  serviceName: '@sistemazero/community',
+  serviceName: '@sistemazero/familia',
 })

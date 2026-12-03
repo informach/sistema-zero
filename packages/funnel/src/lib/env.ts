@@ -35,7 +35,7 @@ const EnvSchema = z
     // (true|false; espelha o TRUST_PROXY do gateway/auth).
     TRUST_PROXY: z.enum(['true', 'false']).optional(),
 
-    // Base do app do aluno (@sistemazero/community) — usada p/ montar o link de
+    // Base do app do aluno (@sistemazero/familia) — usada p/ montar o link de
     // definir senha no e-mail de boas-vindas pós-compra.
     COMMUNITY_URL: z.string().min(1).default('http://localhost:3007'),
     // Base do app KIDS (@sistemazero/community-kids) — destino do funil kids (botão

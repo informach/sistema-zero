@@ -1307,7 +1307,7 @@ export function createMembersClient(
 
     /**
      * Embaixador do presente (auto-cadastro). No Kids, atrás do portão dos pais; no adulto, só a
-     * sessão da própria conta (`community/src/server/own-account.ts`).
+     * sessão da própria conta (`familia/src/server/own-account.ts`).
      */
     getAmbassadorEnrollment(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador')

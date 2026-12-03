@@ -13,8 +13,8 @@ import { dirname, isAbsolute, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const app = process.argv[2]
-if (!['community', 'community-kids'].includes(app))
-  throw new Error('Specify community or community-kids for the isolated local parity server.')
+if (!['familia', 'community-kids'].includes(app))
+  throw new Error('Specify familia or community-kids for the isolated local parity server.')
 const packagesRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const packageRoot = resolve(packagesRoot, app)
 const standalone = resolve(packageRoot, '.next/standalone/packages', app)

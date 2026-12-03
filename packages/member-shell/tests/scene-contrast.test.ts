@@ -189,7 +189,7 @@ describe('o papel da cena continua legível em todos os temas', () => {
     const acoesDoPalco = PALETTES.map((palette) => derive(palette)['action-light'])
     const hosts = [
       ['kids', '../../community-kids/src/app/globals.css'],
-      ['adulto', '../../community/src/app/globals.css'],
+      ['adulto', '../../familia/src/app/globals.css'],
     ] as const
     for (const [app, caminho] of hosts) {
       const acoesDoHost = cssHexValuesForCustomProperty(join(import.meta.dir, caminho), '--primary')
@@ -212,7 +212,7 @@ describe('o papel da cena continua legível em todos os temas', () => {
   test('⚠️⚠️ o par de comparação continua legível sobre o cartão dos DOIS apps', () => {
     const cartoes = [
       ['kids', '../../community-kids/src/app/globals.css'],
-      ['adulto', '../../community/src/app/globals.css'],
+      ['adulto', '../../familia/src/app/globals.css'],
     ] as const
     const falhas: string[] = []
     let medidos = 0

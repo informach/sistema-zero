@@ -150,7 +150,7 @@ describe('as travas no código', () => {
   test('os dois players passam pelo agendador, nunca pelo router.refresh() cru', () => {
     for (const caminho of [
       'community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
-      'community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
+      'familia/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
     ]) {
       const fonte = ler(caminho)
       expect(fonte).toContain('useLessonRefresh(')

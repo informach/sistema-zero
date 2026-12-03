@@ -26,7 +26,7 @@ const CANON = join(ROOT, 'packages', 'ui', 'assets', 'marca')
 
 /** O app de cada área que já existe. */
 export const BRAND_APPS: { system: BrandSystem; app: string }[] = [
-  { system: 'familia', app: 'community' },
+  { system: 'familia', app: 'familia' },
   { system: 'kids', app: 'community-kids' },
 ]
 

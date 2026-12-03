@@ -219,7 +219,7 @@ nunca da query; reusa `listShowcaseByAuthor`. Resposta sem cache, só `{jogos: [
 sem capa ou dados de identidade. Abertura continua usando `studio-play` e a moderação vigente.
 Testes de isolamento, limite e retirada em `tests/integration/my-playable-showcase.test.ts`.
 
-**Comunidade em FÓRUM** (só back-end/API; os front-ends são o **[@sistemazero/community](../community)**
+**Comunidade em FÓRUM** (só back-end/API; os front-ends são o **[@sistemazero/familia](../familia)**
 e o **[@sistemazero/community-kids](../community-kids)**, que consomem via api-gateway). Modelo de
 fórum (NÃO chat): **servidores (`spaces`) → canais (`channels`) → tópicos (`threads`) →
 comentários (`comments`)** + **reações** (emoji) + **moderação** (pré-moderação + reativa).

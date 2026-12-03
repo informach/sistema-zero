@@ -46,7 +46,7 @@ export function register(): void {
   }
 
   if (problems.length > 0) {
-    throw new Error(`@sistemazero/community: env de boot inválida — ${problems.join('; ')}`)
+    throw new Error(`@sistemazero/familia: env de boot inválida — ${problems.join('; ')}`)
   }
 }
 

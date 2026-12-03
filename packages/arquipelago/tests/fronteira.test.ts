@@ -176,7 +176,7 @@ describe('fronteira do jogo', () => {
     const PLATAFORMA = [
       '@sistemazero/ui',
       '@sistemazero/member-shell',
-      '@sistemazero/community',
+      '@sistemazero/familia',
       '@sistemazero/community-kids',
       '@sistemazero/members',
       '@sistemazero/arquipelago',

@@ -949,7 +949,7 @@ e evidências de validação: [plano](../../docs/plans/2026-09-11-kids-recados-p
 > jose, Zod, etc.). Para **pesquisa/exploração**, use o **MCP do Octocode**.
 
 Plataforma de cursos **KIDS/infanto-juvenil (8–13 anos)** do Sistema Zero — segundo app de área
-do aluno, irmão do [`@sistemazero/community`](../community/CLAUDE.md). Next.js 16 + React 19 +
+do aluno, irmão do [`@sistemazero/familia`](../familia/CLAUDE.md). Next.js 16 + React 19 +
 Tailwind v4, porta **3008**. Visual "estilo Duolingo" (redesign 06/2026) que desde 11/09/2026
 veste a **PALETA DO PEN** (as telas-modelo dela): um fundo só por página, o menu como âncora
 ESCURA, a cor de ação AZUL `#1B5CF3` e dois temas, **Padrão** e **Pink** (não existe mais

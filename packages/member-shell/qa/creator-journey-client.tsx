@@ -3,18 +3,6 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  AdultCreatorNextStep,
-  AdultCreatorPost,
-  AdultCreatorStepper,
-  AdultMasteriesOpen,
-  AdultMasteryArea,
-  AdultMasteryHowItWorks,
-  AdultMasteryHub,
-  MasteryTile,
-  type StageCapabilities,
-} from '../../community/src/components/community/journey/creator'
-import { PageBand, PageBody } from '../../community/src/components/community/page'
-import {
   KidsCreatorCatalog,
   KidsCreatorPost,
 } from '../../community-kids/src/components/kids/creator-curriculum-page'
@@ -24,6 +12,18 @@ import {
   MasteryHowItWorks,
 } from '../../community-kids/src/components/kids/creator-journey/mastery'
 import { KidsBand } from '../../community-kids/src/components/kids/kids-band'
+import {
+  AdultCreatorNextStep,
+  AdultCreatorPost,
+  AdultCreatorStepper,
+  AdultMasteriesOpen,
+  AdultMasteryArea,
+  AdultMasteryHowItWorks,
+  AdultMasteryHub,
+  MasteryTile,
+  type StageCapabilities,
+} from '../../familia/src/components/community/journey/creator'
+import { PageBand, PageBody } from '../../familia/src/components/community/page'
 import { MasterySubmission } from '../src/components/mastery-submission'
 import type { creatorSceneFixture } from './creator-journey-fixtures'
 

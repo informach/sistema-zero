@@ -2192,7 +2192,7 @@ Com overlay absoluto, a linha de progresso fazia o cartão ultrapassar a altura 
 e deixava "Ver o vídeo" sob o rodapé fixo no celular (reproduzido no CI e localmente).
 
 Núcleo COMPARTILHADO dos apps de área do aluno (**community** = adulto e **community-kids** =
-infanto-juvenil). Extraído do `@sistemazero/community` em 06/2026 (regra do usuário: código
+infanto-juvenil). Extraído do `@sistemazero/familia` em 06/2026 (regra do usuário: código
 reutilizável NUNCA é cópia por app). Consumido como **TS source** via `exports` map (modelo do
 `@sistemazero/core`); os apps precisam de `transpilePackages: ['@sistemazero/member-shell']` e
 `@source "../../../member-shell/src"` no globals.css (Tailwind v4 só gera classes que o scanner vê).
@@ -3193,7 +3193,7 @@ O `next-themes` saiu dos dois apps de aluno. A preferência de cor é do PERFIL 
 3. A única variação entre os apps no BFF é: nomes de cookie (`cookieBase`), vitrine do members
    (`audience: 'adult' | 'kids'` — SÓ listagens) e prefixos protegidos do proxy. Todo o resto lê
    `process.env` (por serviço no Railway) — NÃO adicione parametrização especulativa.
-4. Segurança load-bearing herdada do community (ver `packages/community/CLAUDE.md` p/ o histórico
+4. Segurança load-bearing herdada do community (ver `packages/familia/CLAUDE.md` p/ o histórico
    completo): cookies `__Host-` em prod (remoção via `expireCookieOptions` — `delete()` pelado não
    desloga), single-flight do refresh (reuse-detection do auth revoga a família), anti-CSRF
    same-origin via Sec-Fetch-Site, guard de mídia ESTRITO (exp NÃO autoriza), gate de concorrência

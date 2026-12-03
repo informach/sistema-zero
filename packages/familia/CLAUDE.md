@@ -1,4 +1,14 @@
-# CLAUDE.md — @sistemazero/community
+# CLAUDE.md — @sistemazero/familia
+
+## O pacote mudou de nome (03/12/2026)
+
+Este é o antigo `packages/community` (`@sistemazero/community`), agora o app do **Sistema Zero
+Família** (proposta `docs/propostas/sistema-zero-familia-2026-12-03/index.html`). Scripts da raiz:
+`dev:familia`, `build:familia`, `test:familia`, `typecheck:familia`. Ficaram com o nome antigo, por
+compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/services/community.json`),
+`COMMUNITY_URL`, `KIDS_COMMUNITY_URL`, `ADULT_BFF_BASE_URL`, os cookies `sz_member_*` e as pastas
+internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
+sentido de hoje: este app.
 
 ## Sem telas de instituição (proposta Família, 03/12/2026)
 
@@ -864,7 +874,7 @@ src/
   proxy.ts                (ex-middleware; convenção Next 16, runtime nodejs)
 ```
 
-## Comandos (de dentro de `packages/community`)
+## Comandos (de dentro de `packages/familia`)
 
 | Comando | O quê |
 |---------|-------|
@@ -922,7 +932,7 @@ valida e só então importa o `server.js` standalone).
 
 ## Deploy (Railway)
 
-- Serviço próprio via **`packages/community/railway.json`** (builder DOCKERFILE, build context =
+- Serviço próprio via **`packages/familia/railway.json`** (builder DOCKERFILE, build context =
   RAIZ do monorepo, `healthcheckPath: /api/healthz`, watchPatterns community+**core**+
   member-shell+**studio**+ui+lock). ⚠️ O community empacota o **studio** TRANSITIVAMENTE (pelo
   member-shell, que renderiza o bloco de Estúdio da aula) e o **core** — sem elas nos patterns o
@@ -930,7 +940,7 @@ valida e só então importa o `server.js` standalone).
 - **Dockerfile** (espelha o admin): build em `node:22-bookworm-slim` com o binário do **bun**
   copiado de `oven/bun:1` só p/ `bun install` (workspace); `next build` roda **package-local com
   runtime Node** (`npm run build`). Runner copia `.next/standalone` (árvore espelha o monorepo —
-  `outputFileTracingRoot` = raiz) + static + public e roda `node packages/community/boot-check.mjs`
+  `outputFileTracingRoot` = raiz) + static + public e roda `node packages/familia/boot-check.mjs`
   (fail-fast de env → `server.js`). `PORT` injetado pelo Railway (fallback 3007), `HOSTNAME=::`.
   `output: 'standalone'` + `poweredByHeader: false` no `next.config.ts`.
 - `/api/healthz` é liveness puro (sem auth, sem tocar upstream). **Security headers + CSP vivem

@@ -349,7 +349,7 @@ escalonados (cada lane com seu próprio `next_available_at`).
   chaves de idempotência POR tipo+canal — `welcome-`/`new-access-<leadId>` + `-wa-`; o funil prefixa
   o DDI 55 no telefone BR). O `welcome` leva o link de **definir senha**
   (o `auth` emite o token via `POST /auth/internal/password-tokens`;
-  link aponta p/ o app `@sistemazero/community` `/redefinir-senha?token=...`). O `auth` também envia
+  link aponta p/ o app `@sistemazero/familia` `/redefinir-senha?token=...`). O `auth` também envia
   o `password-reset` (reset por link) e o **`otp`** (login passwordless + recuperação de senha por
   código — variáveis `nome`/`codigo`). Tudo chega aqui via gateway (HMAC consumers
   `funnel`/`auth` + `x-internal-token`). **Falta p/ e-mails saírem de fato:** `SENDGRID_API_KEY`

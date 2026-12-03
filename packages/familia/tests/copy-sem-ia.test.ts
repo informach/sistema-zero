@@ -25,7 +25,7 @@ import {
 const PACOTES = join(import.meta.dir, '..', '..')
 
 const RAIZES = [
-  'community/src',
+  'familia/src',
   'member-shell/src/components',
   'member-shell/src/lib',
   'member-shell/src/routes',
@@ -37,7 +37,7 @@ const TEM_IA = (texto: string) =>
 
 const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[] = [
   {
-    arquivo: 'community/src/components/community/profile/ai-credits-panel.tsx',
+    arquivo: 'familia/src/components/community/profile/ai-credits-panel.tsx',
     trecho:
       'O Zappy e o Pensa são assistentes virtuais, feitos com inteligência artificial. Quem responde não é uma pessoa da equipe.',
     motivo: 'transparência: o que o Zappy e o Pensa são, e que não são uma pessoa',

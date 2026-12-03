@@ -1,9 +1,9 @@
 {
   "build": {
     "builder": "DOCKERFILE",
-    "dockerfilePath": "packages/community/Dockerfile",
+    "dockerfilePath": "packages/familia/Dockerfile",
     "watchPatterns": [
-      "/packages/community/**",
+      "/packages/familia/**",
       "/packages/core/**",
       "/packages/edisvg/**",
       "/packages/member-shell/**",

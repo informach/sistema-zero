@@ -34,7 +34,7 @@ duas colunas irem até a borda. Sem a prop, nada muda.
 > etc.) — não confie só na memória; APIs mudam. Para **pesquisa, exploração e entender padrões**,
 > use o **MCP do Octocode** em repositórios GitHub relevantes.
 
-**Componentes de UI compartilhados** entre `@sistemazero/admin` e `@sistemazero/community`
+**Componentes de UI compartilhados** entre `@sistemazero/admin` e `@sistemazero/familia`
 (Bun workspace, mesmo molde do `@sistemazero/core`). Existe para que os apps NUNCA dupliquem
 primitivos — cópias divergem e quebram o tema (foi assim que o quiz do community ficou fora do
 tema). O design espelha o projeto de referência `C:\Users\tocha\projects\comunidade-sistema-zero`

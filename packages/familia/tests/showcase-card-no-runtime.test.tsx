@@ -139,7 +139,7 @@ test('o módulo do card não carrega runtime; só o clique do remix importa o Es
   expect([...rendered.seen].some((file) => file.includes(`${sep}member-shell${sep}`))).toBe(true)
   expect(rendered.runtime).toEqual([])
   expect(deferredRuntime).toEqual([
-    'community/src/components/community/showcase-card.tsx -> @sistemazero/member-shell/lib/studio-python-remix',
+    'familia/src/components/community/showcase-card.tsx -> @sistemazero/member-shell/lib/studio-python-remix',
     'member-shell/src/lib/import-creator-remix.ts -> @sistemazero/studio',
   ])
 })

@@ -1,4 +1,4 @@
-# Imagem da área do aluno @sistemazero/community (Next.js 16, output standalone).
+# Imagem da área do aluno @sistemazero/familia (Next.js 16, output standalone).
 # IMPORTANTE: o contexto de build é a RAIZ do monorepo (workspace bun: @sistemazero/ui).
 # O runtime é NODE (não Bun): `next build`/`next start` sob o runtime do Bun não é
 # suportado oficialmente — o bun entra SÓ p/ instalar o workspace (bun.lock).
@@ -20,7 +20,7 @@ ARG STUDIO_PYTHON_FRAME_ORIGINS
 ARG STUDIO_PRO_RUNTIME_URL
 # Build PACKAGE-LOCAL com runtime Node (gotcha do monorepo: `--filter` da raiz
 # quebra a resolução do React nos workers de static-export — ver CLAUDE.md).
-RUN cd packages/community && npm run build
+RUN cd packages/familia && npm run build
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
@@ -30,19 +30,19 @@ ENV PORT=3007
 # `::` p/ a rede privada IPv6 do Railway (mesma lição do HOST :: dos serviços Bun).
 ENV HOSTNAME=::
 # O standalone espelha a árvore do monorepo (outputFileTracingRoot = raiz):
-# server.js fica em packages/community/, com o node_modules traçado na raiz.
-COPY --from=build /app/packages/community/.next/standalone ./
-COPY --from=build /app/packages/community/.next/static ./packages/community/.next/static
-COPY --from=build /app/packages/community/public ./packages/community/public
+# server.js fica em packages/familia/, com o node_modules traçado na raiz.
+COPY --from=build /app/packages/familia/.next/standalone ./
+COPY --from=build /app/packages/familia/.next/static ./packages/familia/.next/static
+COPY --from=build /app/packages/familia/public ./packages/familia/public
 # Launcher com fail-fast de env (em prod o Next NÃO roda o register() da
 # instrumentation no boot — ver comentário no próprio script). Fonte ÚNICA no
 # member-shell (compartilhado com o community-kids); o `import('./server.js')`
 # é relativo ao DESTINO da cópia — funciona igual.
-COPY --from=build /app/packages/member-shell/scripts/boot-check.mjs ./packages/community/boot-check.mjs
+COPY --from=build /app/packages/member-shell/scripts/boot-check.mjs ./packages/familia/boot-check.mjs
 # Cache do otimizador de imagens do Next: a árvore é copiada como root e o
 # processo roda como `node` — sem isso todo next/image loga EACCES em prod.
-RUN mkdir -p packages/community/.next/cache && chown -R node:node packages/community/.next
+RUN mkdir -p packages/familia/.next/cache && chown -R node:node packages/familia/.next
 COPY --from=build /app/scripts/release/start.mjs ./scripts/release/start.mjs
 USER node
 EXPOSE 3007
-CMD ["node","scripts/release/start.mjs","packages/community/boot-check.mjs"]
+CMD ["node","scripts/release/start.mjs","packages/familia/boot-check.mjs"]

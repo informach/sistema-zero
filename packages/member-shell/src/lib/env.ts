@@ -171,7 +171,7 @@ export function getEnv(): Env {
   const parsed = EnvSchema.safeParse(process.env)
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')
-    throw new Error(`Env inválida no @sistemazero/community: ${issues}`)
+    throw new Error(`Env inválida no @sistemazero/familia: ${issues}`)
   }
   cached = parsed.data
   return cached

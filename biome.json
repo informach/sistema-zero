@@ -31,7 +31,7 @@
       "!packages/edisvg/src/builtins.generated.ts",
       "!packages/core/src/avatar/catalog.generated.ts",
       "!packages/core/src/morada/catalog.generated.ts",
-      "!packages/community/src/app/globals.generated.css",
+      "!packages/familia/src/app/globals.generated.css",
       "!art/edisvg",
       "!docs/pinta-cenarios/missao-completa-2026-11-18/qa/automapping-2026-11-22/mundo.pinta.json",
       "!docs/pinta-cenarios/missao-completa-2026-11-18/qa/automapping-2026-11-22/mapa.pinta-regras.json",
@@ -241,7 +241,7 @@
       }
     },
     {
-      "includes": ["packages/community/**/*.tsx"],
+      "includes": ["packages/familia/**/*.tsx"],
       "linter": {
         "rules": {
           "a11y": {
@@ -262,7 +262,7 @@
       }
     },
     {
-      "includes": ["packages/community/**/*.css"],
+      "includes": ["packages/familia/**/*.css"],
       "linter": {
         "rules": {
           "complexity": {

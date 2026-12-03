@@ -175,7 +175,7 @@ describe('o tema da aula lê a barra pela medida, nunca por um número cravado',
 
   test('a comunidade adulta usa a saída gerada do mesmo tema', () => {
     const adulto = readFileSync(
-      resolve(import.meta.dir, '../../community/src/app/globals.generated.css'),
+      resolve(import.meta.dir, '../../familia/src/app/globals.generated.css'),
       'utf8',
     ).replace(/\s+/g, ' ')
     expect(adulto).toContain(

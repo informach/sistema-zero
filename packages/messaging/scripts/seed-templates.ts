@@ -9,7 +9,7 @@
  * (`EMAIL_LOGO_URL` — default aponta p/ o bucket de DEV `testes`; em produção
  * suba a mesma PNG no bucket público de prod e exporte a env antes de rodar).
  * A PNG fonte está em `assets/logo-sistema-zero.png` (gerada do
- * `community/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
+ * `familia/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
  */
 import { EmailSender } from '../src/domain/sender/email-sender.aggregate'
 import { Template } from '../src/domain/template/template.aggregate'

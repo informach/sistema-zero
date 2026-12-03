@@ -459,7 +459,7 @@ ligado por `SENTRY_DSN` (ausente = no-op; projeto `sistema-zero-payments` na org
   desconhecido exige consulta; processamento não marca REFUNDED. O worker só consulta a fonte,
   com identidade/valor exatos. Pix usa ID de devolução durável; cartão não é reenviado às cegas.
 
-## Minhas compras (app @sistemazero/community — self-service do comprador)
+## Minhas compras (app @sistemazero/familia — self-service do comprador)
 
 Rotas de leitura sob `/payments/my*` para o COMPRADOR ver as próprias compras
 (`GET /payments/my` paginada + `GET /payments/my/:id`). A auth real é do **gateway**

@@ -1278,7 +1278,7 @@ jobs:
                   packages/messaging/*) add messaging ;;
                   packages/funnel/*) add funnel ;;
                   packages/admin/*) add admin ;;
-                  packages/community/*) add community ;;
+                  packages/familia/*) add community ;;
                   packages/member-shell/*) add community; add community-kids; add_palco; add admin ;; # BFF dos 2 apps de aluno + o admin (studio-embed/entregas dependem dele)
                   # Avatar 3D e quarto 3D compartilhados pela plataforma e pelo Arquipélago Vagalume.
                   packages/avatar-quarto/*) add community; add community-kids; add_palco; add admin; add arquipelago-api ;;

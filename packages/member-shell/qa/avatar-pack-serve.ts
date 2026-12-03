@@ -23,7 +23,7 @@ const { default: tailwind } = await import(tailwindPath)
 const postcss = createRequire(tailwindPath)('postcss')
 const styles = new Map<string, string>()
 for (const [skin, name] of [
-  ['adult', 'community'],
+  ['adult', 'familia'],
   ['kids', 'community-kids'],
 ] as const) {
   const path = resolve(root, `packages/${name}/src/app/globals.css`)
@@ -108,7 +108,7 @@ Bun.serve({
     if (p === '/kids.css' || p === '/adult.css')
       return new Response(styles.get(p.slice(1, -4)), { headers: { 'content-type': 'text/css' } })
     if (p === '/preview-fonts.css') {
-      const f = Bun.file(resolve(root, 'packages/community/.cache/creator-preview-fonts/fonts.css'))
+      const f = Bun.file(resolve(root, 'packages/familia/.cache/creator-preview-fonts/fonts.css'))
       return new Response((await f.exists()) ? await f.text() : '', {
         headers: { 'content-type': 'text/css' },
       })
@@ -116,11 +116,7 @@ Bun.serve({
     if (/^\/preview-fonts\/[a-f0-9]{24}\.woff2$/.test(p))
       return new Response(
         Bun.file(
-          resolve(
-            root,
-            'packages/community/.cache/creator-preview-fonts',
-            p.split('/').at(-1) ?? '',
-          ),
+          resolve(root, 'packages/familia/.cache/creator-preview-fonts', p.split('/').at(-1) ?? ''),
         ),
       )
     if (/^\/zappy\/[a-z0-9-]+\.(webp|png|svg)$/.test(p)) {

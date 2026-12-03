@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 test.each([
   'admin',
-  'community',
+  'familia',
   'community-kids',
 ])('Docker %s forwards the public runtime origins before Next generates its headers', (app) => {
   const dockerfile = readFileSync(

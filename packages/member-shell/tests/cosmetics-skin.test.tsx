@@ -32,7 +32,7 @@ import { ROOM_ITEM_INFO, TROPHY_HINT } from '../src/lib/room-catalog'
  * 1. ⚠️ O Kids não muda: as mensagens que a lógica compartilhada emite seguem letra por letra, e
  *    sem `skin` a tela continua a do Kids.
  * 2. O texto adulto não tem emoji, nem exclamação, nem a voz de criança (aventura, fase). As
- *    dicas adultas dos troféus moram no app (`community/tests/adult-cosmetics.test.ts`).
+ *    dicas adultas dos troféus moram no app (`familia/tests/adult-cosmetics.test.ts`).
  * 3. Nada fica só na cor: toda cor do corpo tem nome, e todo item do espaço tem ícone de linha.
  */
 

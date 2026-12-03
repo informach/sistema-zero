@@ -17,7 +17,7 @@ const platformEntry = await Bun.file(
 // a guarda de cores abaixo procura cópias no consumidor, não na própria fonte da paleta.
 const creatorTheme = await Bun.file(join(ROOT, 'packages/ui/src/styles/creator-theme.css')).text()
 const platform = `${platformEntry}\n${creatorTheme}`
-const adulto = await Bun.file(join(ROOT, 'packages/community/src/app/globals.css')).text()
+const adulto = await Bun.file(join(ROOT, 'packages/familia/src/app/globals.css')).text()
 
 const withoutComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '')
 

@@ -18,7 +18,7 @@ const { default: tailwind } = await import(tailwindPath)
 const postcss = createRequire(tailwindPath)('postcss')
 const styles = new Map<string, string>()
 for (const [skin, name] of [
-  ['adult', 'community'],
+  ['adult', 'familia'],
   ['kids', 'community-kids'],
   ['admin', 'admin'],
 ] as const) {
@@ -78,7 +78,7 @@ Bun.serve({
       return new Response(adminScript, { headers: { 'Content-Type': 'text/javascript' } })
     if (url.pathname === '/preview-fonts.css') {
       const file = Bun.file(
-        resolve(root, 'packages/community/.cache/creator-preview-fonts/fonts.css'),
+        resolve(root, 'packages/familia/.cache/creator-preview-fonts/fonts.css'),
       )
       return new Response((await file.exists()) ? await file.text() : '', {
         headers: { 'Content-Type': 'text/css' },
@@ -89,7 +89,7 @@ Bun.serve({
         Bun.file(
           resolve(
             root,
-            'packages/community/.cache/creator-preview-fonts',
+            'packages/familia/.cache/creator-preview-fonts',
             url.pathname.split('/').at(-1)!,
           ),
         ),

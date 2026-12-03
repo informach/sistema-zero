@@ -52,10 +52,10 @@ const entry = join(output, 'client.mjs')
 await writeFile(
   entry,
   `
-import React from ${JSON.stringify(join(root, 'packages/community/node_modules/react/index.js'))};
-import {createRoot} from ${JSON.stringify(join(root, 'packages/community/node_modules/react-dom/client.js'))};
-import {AppRouterContext} from ${JSON.stringify(join(root, 'packages/community/node_modules/next/dist/shared/lib/app-router-context.shared-runtime.js'))};
-import {CommunitySidebar} from ${JSON.stringify(join(root, 'packages/community/src/components/community/community-nav.tsx'))};
+import React from ${JSON.stringify(join(root, 'packages/familia/node_modules/react/index.js'))};
+import {createRoot} from ${JSON.stringify(join(root, 'packages/familia/node_modules/react-dom/client.js'))};
+import {AppRouterContext} from ${JSON.stringify(join(root, 'packages/familia/node_modules/next/dist/shared/lib/app-router-context.shared-runtime.js'))};
+import {CommunitySidebar} from ${JSON.stringify(join(root, 'packages/familia/src/components/community/community-nav.tsx'))};
 const router = {back(){},forward(){},push(){},replace(){},refresh(){},prefetch:async()=>{}};
 const lesson=location.pathname==='/lesson.html';
 createRoot(document.querySelector('.sz-app')).render(React.createElement(AppRouterContext.Provider, {value:router},
@@ -73,11 +73,11 @@ const client = await Bun.build({
 })
 if (!client.success) throw new AggregateError(client.logs, 'Falha ao montar a navegação interativa')
 await writeFile(join(output, 'client.js'), await client.outputs[0].text(), { flag: 'wx' })
-const input = join(root, 'packages/community/src/app/globals.generated.css')
+const input = join(root, 'packages/familia/src/app/globals.generated.css')
 const sourcePaths = [
   join(output, 'index.html'),
   join(output, 'lesson.html'),
-  join(root, 'packages/community/src/components/community/user-menu.tsx'),
+  join(root, 'packages/familia/src/components/community/user-menu.tsx'),
 ]
 let css = (await readFile(input, 'utf8'))
   .replace(/@source [^;]+;/g, '')
@@ -101,7 +101,7 @@ const build = spawnSync(
   const config=JSON.parse(await new Promise((done,reject)=>{let text='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>text+=x);process.stdin.on('end',()=>done(text));process.stdin.on('error',reject)}));
   const {default:postcss}=await import(config.postcss);
   const {default:tailwind}=await import(config.tailwind);
-  const result=await postcss([tailwind({base:${JSON.stringify(join(root, 'packages/community/src'))}})]).process(config.css,{from:config.input});
+  const result=await postcss([tailwind({base:${JSON.stringify(join(root, 'packages/familia/src'))}})]).process(config.css,{from:config.input});
   await fs.writeFile(config.output,result.css,{flag:'wx'});
 `,
   ],

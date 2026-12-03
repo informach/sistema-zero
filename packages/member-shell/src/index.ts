@@ -55,7 +55,7 @@ export interface ShellConfig {
   cookieBase: string
   /** Vitrine do members deste app (`adult` | `kids`) — só afeta as LISTAGENS. */
   audience: MembersAudience
-  /** Nome do app p/ logs/erros (ex.: `@sistemazero/community`). */
+  /** Nome do app p/ logs/erros (ex.: `@sistemazero/familia`). */
   serviceName: string
 }
 
