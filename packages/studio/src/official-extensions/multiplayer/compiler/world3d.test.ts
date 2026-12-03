@@ -1,0 +1,130 @@
+import { expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
+import { canonicalRulesBytes } from '@sistemazero/core/multiplayer'
+import { world3dMapHashOf } from '../../world-3d/multiplayerMap'
+import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
+import { classicDocument, descriptor } from '../__tests__/harness'
+import { flatWorld3dMap } from '../__tests__/world3dMap'
+import { world3dProjectScript } from '../adapters/__fixtures__/world3d/rules'
+import {
+  type CompilerServices,
+  compilationMatchesProject,
+  compileMultiplayerProject,
+} from './index'
+
+const engine = descriptor('world-3d')
+const kernelHash = 'c'.repeat(64)
+const pythonParser = { parse: () => Promise.reject(new Error('JavaScript only')) }
+function input() {
+  return {
+    project: classicDocument(
+      world3dProjectScript('cooperative', flatWorld3dMap()),
+      'world-3d',
+      'bridge',
+    ),
+    descriptor: engine,
+    kernelHash,
+    minimumPlayers: 2 as const,
+  }
+}
+const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
+
+test('fotos inválidas e água sem suporte não recebem um artefato publicável', async () => {
+  for (const photo of [
+    { ...flatWorld3dMap(), terrain: { ...flatWorld3dMap().terrain, rows: 2.5 } },
+    { ...flatWorld3dMap(), terrain: { ...flatWorld3dMap().terrain, sizeX: 600 } },
+    { ...flatWorld3dMap(), waterLevel: 2 },
+  ]) {
+    const result = await compileMultiplayerProject(input(), {
+      pythonParser,
+      captureWorld3dCollisionMap: async () => photo,
+    })
+    expect(result.ok).toBe(false)
+    if (result.ok) throw new Error('Invalid map accepted')
+    expect(result.diagnostics[0]?.path).toBe('$.world')
+  }
+})
+
+test('a identidade do terreno exige um único hash completo no formato publicado', () => {
+  for (const ids of [
+    ['terreno-'],
+    ['terreno-abc'],
+    [`terreno-${'a'.repeat(40)}`, `terreno-${'b'.repeat(40)}`],
+  ])
+    expect(world3dMapHashOf({ entities: ids.map((id) => ({ id })) })).toBeNull()
+  expect(world3dMapHashOf({ entities: [{ id: `terreno-${'a'.repeat(40)}` }] })).toBe('a'.repeat(40))
+})
+
+test('Mundo 3D sem captura confiável não recebe recibo de publicação', async () => {
+  const result = await compileMultiplayerProject(input(), { pythonParser })
+  expect(result.ok).toBe(false)
+  if (result.ok) throw new Error('Accepted a world without its map')
+  expect(result.diagnostics[0]?.path).toBe('$.world')
+})
+
+test('o mapa entra antes do hash e do recibo, sem confiar numa foto enviada no projeto', async () => {
+  const original = input()
+  const name = original.project.name
+  const services: CompilerServices = {
+    pythonParser,
+    async captureWorld3dCollisionMap(project, signal) {
+      if (project.kind !== 'classic') throw new Error('Expected a classic document')
+      expect(project.files).toEqual(original.project.files)
+      expect(signal.aborted).toBe(false)
+      project.name = 'Mutated port copy'
+      return flatWorld3dMap()
+    },
+  }
+  const result = await compileMultiplayerProject(original, services)
+  if (!result.ok) throw new Error(JSON.stringify(result))
+  expect(original.project.name).toBe(name)
+  expect(result.world3dMap?.terrainHash).toMatch(/^[0-9a-f]{64}$/)
+  expect(result.rules.entities.some((entity) => entity.id.startsWith('terreno-'))).toBe(true)
+  expect(result.manifest.rulesHash).toBe(hash(canonicalRulesBytes(result.rules)))
+  expect(await compilationMatchesProject(result, original.project, engine, kernelHash, 2)).toBe(
+    true,
+  )
+  const forged = { ...result, world3dMap: undefined }
+  expect(await compilationMatchesProject(forged, original.project, engine, kernelHash, 2)).toBe(
+    false,
+  )
+  Object.assign(result, { world3dMap: undefined })
+  expect(await compilationMatchesProject(result, original.project, engine, kernelHash, 2)).toBe(
+    false,
+  )
+})
+
+test('o limite do mapa recusa a publicação com lugar e sugestão', async () => {
+  const photo: World3dCollisionMapExport = {
+    ...flatWorld3dMap(),
+    colliders: Array.from({ length: 600 }, (_, i) => ({ x: i / 100, z: 4, r: 0.3, ground: 0 })),
+  }
+  const result = await compileMultiplayerProject(input(), {
+    pythonParser,
+    captureWorld3dCollisionMap: async () => photo,
+  })
+  expect(result.ok).toBe(false)
+  if (result.ok) throw new Error('Accepted an oversized world')
+  expect(result.diagnostics[0]?.code).toBe('RULES_BUDGET_EXCEEDED')
+  expect(result.diagnostics[0]?.path.startsWith('$.world')).toBe(true)
+  expect(result.diagnostics[0]?.message).toContain('Tire')
+})
+
+test('cancelamento encerra a espera de um fotógrafo que não coopera', async () => {
+  const controller = new AbortController()
+  let notify = () => {}
+  const started = new Promise<void>((resolve) => {
+    notify = resolve
+  })
+  const compilation = compileMultiplayerProject(input(), {
+    pythonParser,
+    signal: controller.signal,
+    captureWorld3dCollisionMap: () => {
+      notify()
+      return new Promise<World3dCollisionMapExport>(() => {})
+    },
+  })
+  await started
+  controller.abort(new Error('Capture cancelled'))
+  await expect(compilation).rejects.toThrow('Capture cancelled')
+})

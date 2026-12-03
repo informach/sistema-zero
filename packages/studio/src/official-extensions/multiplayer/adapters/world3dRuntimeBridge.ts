@@ -29,7 +29,11 @@
  */
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
 import type { Object3D } from 'three'
-import { type World3dPublishedMap, world3dMapHashOf } from '../../world-3d/multiplayerMap'
+import {
+  isWorld3dMapDefinition,
+  type World3dPublishedMap,
+  world3dMapHashOf,
+} from '../../world-3d/multiplayerMap'
 import type {
   World3dHostApi,
   World3dHostCameraMode,
@@ -174,6 +178,9 @@ const CAMERA_MODES: readonly World3dHostCameraMode[] = ['seguir', 'topo', 'cinem
 const clamp = (value: number) => Math.max(-1, Math.min(1, value))
 /** Sem `-0` na entrada: o kernel e as comparações tratam o zero como um só. */
 const plain = (value: number) => (value === 0 ? 0 : value)
+// Initial snapshots keep source scalars; after the first step Rapier exports their f32 values.
+const sameMapScalar = (value: number, initial: number) =>
+  value === initial || value === Math.fround(initial)
 
 export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World3dRuntimeHost {
   const { api, events, descriptor, controls, map } = options
@@ -508,7 +515,23 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   }
 
   function place(target: World3dPresentationLayer, replica: Replica, view: AuthorizedEntityView) {
-    if (!replica.root) return
+    if (!replica.root) {
+      const definition = map.entities[replica.kind - ruleDefinitions]
+      const initial = map.initialState.find((entity) => entity.entityId === view.entityId)
+      if (
+        !initial ||
+        initial.definitionId !== definition?.id ||
+        view.ownerSlot !== null ||
+        view.presentation.owned !== false ||
+        !view.position.every((value, axis) => sameMapScalar(value, initial.position[axis]!)) ||
+        !view.rotation.every((value, axis) => sameMapScalar(value, initial.rotation[axis]!))
+      )
+        throw new PresentationError(
+          'STATE_INVALID',
+          'O estado tentou alterar o mapa publicado desta sala.',
+        )
+      return
+    }
     const [x, y, z] = view.position
     const [qx, qy, qz, qw] = view.rotation
     // O caminho online do motor: pose inteira na hora, quaternion validado (inválido é recusado).
@@ -631,6 +654,33 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
 
   const host: World3dRuntimeHost = {
     engineId: 'world-3d',
+    validateState(state) {
+      alive()
+      const entities = state.publicState.entities.filter((entity) =>
+        isWorld3dMapDefinition(entity.definitionId),
+      )
+      if (
+        entities.length !== map.initialState.length ||
+        entities.some((entity) => {
+          const initial = map.initialState.find((item) => item.entityId === entity.entityId)
+          return (
+            !initial ||
+            entity.definitionId !== initial.definitionId ||
+            entity.generation !== initial.generation ||
+            entity.ownerSlot !== null ||
+            entity.fields.length !== 0 ||
+            !entity.position.every((value, axis) =>
+              sameMapScalar(value, initial.position[axis]!),
+            ) ||
+            !entity.rotation.every((value, axis) => sameMapScalar(value, initial.rotation[axis]!))
+          )
+        })
+      )
+        throw new PresentationError(
+          'STATE_INVALID',
+          'O estado não conserva o mapa publicado desta sala.',
+        )
+    },
     findBoundEntity(entityId) {
       alive()
       if (api.currentScene() !== scene) return null
@@ -649,6 +699,11 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       if (!sameShape(view))
         throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
       const kind = typeof catalog.kind === 'number' ? catalog.kind : -1
+      if (!Number.isInteger(kind) || kind < 0 || kind >= ruleDefinitions + map.entities.length)
+        throw new PresentationError(
+          'PRESENTATION_INVALID',
+          'Definição fora do catálogo desta sala.',
+        )
       const mapped = kind >= ruleDefinitions
       const appearance = options.appearance[kind]
       const shape = shapes[kind]
@@ -706,6 +761,11 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       validatePresentation(view.presentation)
       if (view.entityId !== replica.entityId)
         throw new PresentationError('UNKNOWN_HANDLE', 'Handle ligado a outra entidade.')
+      if (view.presentation.kind !== replica.kind)
+        throw new PresentationError(
+          'STATE_INVALID',
+          'A definição mudou sem uma nova geração da entidade.',
+        )
       if (!sameShape(view))
         throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
       place(currentScene().layer, replica, view)
@@ -795,6 +855,8 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       alive()
       dropAll()
       options.hud('')
+      // Explicit host reset invalidates presentation handles; the child's light restart does not.
+      emitLifecycle('restart')
     },
     dispose() {
       if (disposed) return

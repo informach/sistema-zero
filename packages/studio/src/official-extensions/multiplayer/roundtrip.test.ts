@@ -28,6 +28,7 @@ const FIXTURES: readonly (readonly [string, unknown, JavaScriptEngine])[] = [
   ['turnos (cartas ocultas)', cards, 'game-2d'],
   ['ação competitiva (corrida 3D)', race3d, 'game-3d'],
   ['híbrido (cooperação, turnos e ação)', hybrid3d, 'game-3d-advanced'],
+  ['híbrido no Mundo 3D com mapa publicado', hybrid3d, 'world-3d'],
 ]
 
 describe('ida e volta das regras reais', () => {

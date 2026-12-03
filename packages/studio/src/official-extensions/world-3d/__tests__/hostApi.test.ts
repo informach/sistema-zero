@@ -70,6 +70,48 @@ function layerOf(api: Api, budget?: number) {
 }
 
 describe('Mundo 3D — chaves de quem hospeda', () => {
+  it('o anel de seleção respeita e devolve o orçamento da camada', async () => {
+    const { api } = await world()
+    const layer = layerOf(api, 2)
+    const root = layer.createModel()
+    const other = layer.createBox()
+    if (!root || !other) throw new Error('Missing presentation objects')
+    expect(layer.setSelected(root, true)).toBe(false)
+    layer.remove(other)
+    expect(layer.setSelected(root, true)).toBe(true)
+    expect(layer.count()).toBe(2)
+    expect(layer.setSelected(root, false)).toBe(true)
+    expect(layer.count()).toBe(1)
+    layer.remove(root)
+    expect(layer.count()).toBe(0)
+  })
+
+  it('uma foto nova reflete mudanças individuais feitas depois do carregamento', async () => {
+    const { api } = await world((a) => a.terrain(0, 6))
+    const before = api.exportCollisionMap()
+    if (!before.ok) throw new Error(before.code)
+    api.terrain(18, 4)
+    const after = api.exportCollisionMap()
+    if (!after.ok) throw new Error(after.code)
+    expect(after.map.terrain.heights).not.toEqual(before.map.terrain.heights)
+  })
+
+  it('o mundo publicado fica imutável na partida e volta a aceitar edição no jogo individual', async () => {
+    const { api } = await world((a) => a.terrain(0, 6))
+    const token = sceneOf(api)
+    api.suspendLocalPlayer(token)
+    const before = api.exportCollisionMap()
+    if (!before.ok) throw new Error(before.code)
+    const height = api.groundHeight(10, 10)
+    api.terrain(18, 4)
+    api.placeThing('arvores', 10, 10)
+    expect(api.groundHeight(10, 10)).toBe(height)
+    expect(api.exportCollisionMap()).toEqual(before)
+    api.restoreLocalPlayer(token)
+    api.terrain(18, 4)
+    expect(api.groundHeight(10, 10)).not.toBe(height)
+  })
+
   it('as chaves existem, não são enumeráveis e a API da criança não muda', async () => {
     const { api } = await world()
     for (const key of WORLD_3D_HOST_API_KEYS) {

@@ -15,6 +15,7 @@ import { generateProjectFiles } from '../../../generators/project'
 import { hasBlockingParseDiagnostics, parseProjectFilesFromParts } from '../../../parsers/project'
 import { multiplayerBlocks } from '../blocks'
 import { type CompileResult, compileMultiplayerProject } from '../compiler'
+import { flatWorld3dMap } from './world3dMap'
 
 /**
  * Infraestrutura dos testes da MP-29. Usa as peças REAIS: blocos do Blockly, `buildIR`,
@@ -24,7 +25,7 @@ import { type CompileResult, compileMultiplayerProject } from '../compiler'
 
 export type JavaScriptEngine = Extract<
   EngineId,
-  'game-2d' | 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced'
+  'game-2d' | 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced' | 'world-3d'
 >
 
 let initialized = false
@@ -227,7 +228,12 @@ export async function compileScript(
       kernelHash: 'c'.repeat(64),
       minimumPlayers: 2,
     },
-    { pythonParser: JS_ONLY_PARSER },
+    {
+      pythonParser: JS_ONLY_PARSER,
+      ...(engine === 'world-3d'
+        ? { captureWorld3dCollisionMap: async () => flatWorld3dMap() }
+        : {}),
+    },
   )
 }
 

@@ -20,9 +20,8 @@
  * Variantes: as três modalidades e a híbrida (cooperação → vez → ação competitiva).
  */
 import { validateRules } from '@sistemazero/core/multiplayer'
-import { withWorld3dMap } from '../../../../world-3d/multiplayerMap'
 import type { World3dCollisionMapExport } from '../../../../world-3d/runtimeContract'
-import { type CompileResult, compileMultiplayerProject } from '../../../compiler'
+import { compileMultiplayerProject } from '../../../compiler'
 import { WORLD_3D_SOLO_SOURCE } from './project'
 
 export type World3dRulesVariant = 'cooperative' | 'turn-based' | 'competitive-action' | 'hybrid'
@@ -599,14 +598,13 @@ export async function compileWorld3dRules(
       kernelHash,
       minimumPlayers: 2,
     },
-    { pythonParser: JS_ONLY_PARSER },
+    { pythonParser: JS_ONLY_PARSER, captureWorld3dCollisionMap: async () => map },
   )
   if (!result.ok) throw new Error(`Compilação falhou: ${JSON.stringify(result.diagnostics)}`)
-  const merged = await withWorld3dMap(result.rules, map)
-  if (!merged.ok) throw new Error(`O mapa não entrou: ${JSON.stringify(merged.issues)}`)
+  if (!result.world3dMap) throw new Error('O compilador não devolveu o mapa publicado.')
   return {
-    compiled: result as Extract<CompileResult, { ok: true }>,
-    rules: merged.rules,
-    map: merged.map,
+    compiled: result,
+    rules: result.rules,
+    map: result.world3dMap,
   }
 }

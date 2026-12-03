@@ -60,6 +60,9 @@ export const world3DHostRuntimeSource = `
   var _hostTv = null;
   var _hostTq = null;
   var _hostSv = null;
+  // World-building APIs cannot change the published collision world during a shared match.
+  var _hostWorldWrites = Object.create(null);
+  'setup loadScene terrain flatten path water scatter scatterModel placeThing placeModel clearArea islands bridge lighthouse waterfall lamp city district roadGrid houseRow crops barn windmill fence crater flag rocket door stringLights campfire pushPlace pushScatter letters explosive collectible removeNamed point zone totemText totemImage galleryCreate galleryAdd raceCreate raceCheckpoint bowlingCreate bowlingReset stack npc npcModel animals traffic'.split(' ').forEach(function (name) { _hostWorldWrites[name] = true; });
 
   function currentScene() { return _hostScene; }
   function onLifecycle(fn) {
@@ -164,6 +167,7 @@ export const world3DHostRuntimeSource = `
     if (!token || token !== _hostScene) return false;
     _hostPlayerHolds++;
     if (_hostPlayer) return true;
+    if (_hostMap) _hostMap = snapshotHostMap();
     _hostPlayer = true;
     // A capa "Começar o passeio" é do jogo individual (dirigir, pular): na partida compartilhada
     // ela sai, como sairia com a primeira tecla.
@@ -455,15 +459,14 @@ export const world3DHostRuntimeSource = `
       var ring = obj.userData.szRing;
       if (on === false) {
         if (ring) {
-          obj.remove(ring);
-          try { ring.userData.szOwnMaterial.dispose(); } catch (e) {}
-          dropHostGeometry(ring.userData.szGeoKey);
+          release(ring);
           obj.userData.szRing = null;
         }
         return true;
       }
       if (ring) return true;
-      ring = hostPrimitive('ring', { color: text(on && on.color, '#facc15') });
+      ring = primitive('ring', { color: text(on && on.color, '#facc15') });
+      if (!ring) return false;
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.05;
       obj.userData.szRing = ring;
@@ -680,6 +683,7 @@ export const world3DHostRuntimeSource = `
   function exportCollisionMap() {
     if (disposed || !worldReady) return Object.freeze({ ok: false, code: 'MAP_NOT_READY' });
     if (!_hostMap) return Object.freeze({ ok: false, code: 'MAP_MODELS_PENDING' });
+    if (!_hostPlayer) _hostMap = snapshotHostMap();
     return Object.freeze({ ok: true, map: _hostMap });
   }
 

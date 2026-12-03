@@ -8530,7 +8530,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     stepParty(dt);
     stepTornado(dt);
     stepClouds(dt);
-    stepPushables(dt);
+    if (!_hostPlayer) stepPushables(dt);
     if (!_hostPlayer) stepExplosives(dt);
     stepWaterfalls();
     stepLamps();
@@ -8870,6 +8870,10 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function guard(name, fn) {
     return function () {
       try {
+        if (_hostPlayer && _hostWorldWrites[name]) {
+          warnOnce('host-world-readonly', 'para mudar o mundo durante a partida, use as regras de jogar junto.');
+          return undefined;
+        }
         return fn.apply(null, arguments);
       } catch (e) {
         warn('o bloco "' + name + '" deu erro e foi pulado', e);

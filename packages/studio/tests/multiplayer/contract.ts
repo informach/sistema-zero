@@ -46,6 +46,7 @@ export const CHECK_NAMES = [
   'input',
   'solo-intact',
   'deterministic-replay',
+  'immutable-world-reset',
   'checks-complete',
 ] as const
 export type CheckName = (typeof CHECK_NAMES)[number]
@@ -103,6 +104,8 @@ export interface NativeReplica {
   readonly opacity?: number
 }
 export interface PresentationObservation {
+  /** Collision entities rendered by the immutable world, rather than duplicate replica meshes. */
+  readonly publishedWorld?: { readonly entities: ReadonlySet<number>; intact(): boolean }
   liveReplicas(): readonly NativeReplica[]
   liveSprites(): readonly NativeReplica[]
   lastReplica(): NativeReplica | null
@@ -155,6 +158,7 @@ export function recordingBridge(
   observed: PresentationObservation,
   currentState: () => ParticipantState | null,
 ): EngineRuntimeBridge<EngineId> {
+  const validateState = host.validateState?.bind(host)
   const generationOf = (entityId: number) =>
     currentState()?.publicState.entities.find((entity) => entity.entityId === entityId)
       ?.generation ?? -1
@@ -164,6 +168,7 @@ export function recordingBridge(
   })
   return {
     engineId: host.engineId,
+    ...(validateState ? { validateState } : {}),
     findBoundEntity(entityId) {
       record.calls++
       return host.findBoundEntity(entityId)
@@ -175,7 +180,9 @@ export function recordingBridge(
         handle,
         entityId: view.entityId,
         kernelGeneration: generationOf(view.entityId),
-        sprite: observed.lastReplica(),
+        sprite: observed.publishedWorld?.entities.has(view.entityId)
+          ? null
+          : observed.lastReplica(),
       })
       record.views.set(view.entityId, view)
       return handle
@@ -259,6 +266,15 @@ export function inspectSeat(seat: SeatSnapshot, ledger: CheckLedger, scenario: s
   }
 
   const liveReplicas = seat.observed.liveReplicas().length
+  const world = seat.observed.publishedWorld
+  const visualEntities = entities.filter((entity) => !world?.entities.has(entity.entityId))
+  if (world)
+    ledger.expect(
+      'immutable-world-reset',
+      scenario,
+      world.intact(),
+      () => `${at}: o mundo publicado foi alterado ou perdido`,
+    )
   const unbound = entities.filter((entity) => byEntity.get(entity.entityId)?.length !== 1)
   const orphan = [...byEntity.keys()].filter(
     (entityId) => !entities.some((entity) => entity.entityId === entityId),
@@ -271,7 +287,10 @@ export function inspectSeat(seat: SeatSnapshot, ledger: CheckLedger, scenario: s
   ledger.expect(
     'entity-binding',
     scenario,
-    !unbound.length && !orphan.length && !mismatched.length && liveReplicas === entities.length,
+    !unbound.length &&
+      !orphan.length &&
+      !mismatched.length &&
+      liveReplicas === visualEntities.length,
     () =>
       `${at}: ${entities.length} entidades e ${liveReplicas} réplicas vivas; sem réplica única: ` +
       `${unbound.map((e) => e.entityId).join(',') || '-'}; réplicas sem entidade: ` +

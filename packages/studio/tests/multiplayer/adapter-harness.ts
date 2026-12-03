@@ -24,7 +24,10 @@ import { createGame3dAdapter } from '../../src/official-extensions/multiplayer/a
 import { createGame3dAdvancedAdapter } from '../../src/official-extensions/multiplayer/adapters/game3dAdvanced'
 import { GAME_3D_ADVANCED_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dAdvancedPresentation'
 import { GAME_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dPresentation'
+import { createWorld3dAdapter } from '../../src/official-extensions/multiplayer/adapters/world3d'
+import { WORLD_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/world3dPresentation'
 import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simulator/__tests__/kernel'
+import { world3DRuntime } from '../../src/official-extensions/world-3d/runtime'
 import { compileFamilyRules, type FamilyEngine } from './fixtures'
 import { createAdvancedPresentation } from './game2dAdvancedPresentation'
 import { createGame2dWindow, FAMILY_GAME_SCRIPT } from './game2dWindow'
@@ -39,6 +42,7 @@ import {
   type RulesVariant,
   runAdapterVerification,
 } from './harness-core'
+import { createWorldPresentation } from './world3dPresentation'
 
 export type { AdapterEvidence, AdapterTarget } from './harness-core'
 export { MODES } from './harness-core'
@@ -51,6 +55,7 @@ export const OFFICIAL_ADAPTERS: Partial<Record<EngineId, AdapterUnderTest['creat
   'game-3d': (bridge) => createGame3dAdapter(bridgeForEngine(bridge, 'game-3d')),
   'game-3d-advanced': (bridge) =>
     createGame3dAdvancedAdapter(bridgeForEngine(bridge, 'game-3d-advanced')),
+  'world-3d': (bridge) => createWorld3dAdapter(bridgeForEngine(bridge, 'world-3d')),
 }
 
 const studio = resolve(import.meta.dir, '../..')
@@ -59,8 +64,10 @@ const RUNTIMES: Record<FamilyEngine, string> = {
   'game-2d-advanced': gameKitRuntime,
   'game-3d': gameThreeDRuntime,
   'game-3d-advanced': gameKit3DRuntime,
+  'world-3d': world3DRuntime,
 }
 const ADAPTER_MODULES: Record<FamilyEngine, readonly string[]> = {
+  'world-3d': ['world3d', 'world3dRuntimeBridge', 'world3dPresentation', 'game3dPresentation'],
   'game-2d': ['game2d', 'game2dRuntimeBridge'],
   'game-2d-advanced': ['game2dAdvanced', 'game2dAdvancedRuntimeBridge', 'game2dAdvancedPhysics'],
   'game-3d': ['game3d', 'game3dRuntimeBridge', 'game3dPresentation'],
@@ -72,6 +79,7 @@ const ADAPTER_MODULES: Record<FamilyEngine, readonly string[]> = {
   ],
 }
 const PRESENTATIONS = {
+  'world-3d': { descriptor: WORLD_3D_PRESENTATION, create: createWorldPresentation },
   'game-2d-advanced': {
     descriptor: GAME_2D_ADVANCED_PRESENTATION,
     create: createAdvancedPresentation,
@@ -112,6 +120,10 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
       const compiled = await compileFamilyRules(variant, kernel.hash, engine)
       rules[variant] = compiled.rules
       hashes[`rules:${variant}`] = compiled.manifest.rulesHash
+      if (compiled.world3dMap) {
+        hashes[`terrain:${variant}`] = compiled.world3dMap.terrainHash
+        hashes[`geometry:${variant}`] = compiled.world3dMap.geometryHash
+      }
     }
     const sources = await Promise.all(
       [
@@ -120,6 +132,7 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
         ...ADAPTER_MODULES[engine].map(
           (module) => `src/official-extensions/multiplayer/adapters/${module}.ts`,
         ),
+        ...(engine === 'world-3d' ? ['src/official-extensions/world-3d/multiplayerMap.ts'] : []),
       ].map((path) => readFile(resolve(studio, path), 'utf8')),
     )
     // Fim de linha normalizado: o mesmo hash no Windows (CRLF na cópia de trabalho) e no CI.

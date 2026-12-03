@@ -53,6 +53,8 @@ export interface AuthorizedEntityView {
 
 export interface EngineRuntimeBridge<E extends EngineId> {
   readonly engineId: E
+  /** Engine-owned invariants checked before any confirmed-state reconciliation or effects. */
+  validateState?(state: ParticipantState): void
   findBoundEntity(entityId: number): LocalEntityHandle | null
   createReplica(view: AuthorizedEntityView): LocalEntityHandle
   applyReplica(handle: LocalEntityHandle, view: AuthorizedEntityView): void

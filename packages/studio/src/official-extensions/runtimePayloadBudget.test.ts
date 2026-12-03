@@ -287,9 +287,12 @@ const BUDGETS: readonly {
     // 377_537 caracteres; gzip Windows 110_724, Linux 106_479 (os mesmos bytes, SHA-256
     // af50113a…; recibo docs/qa/multiplayer/MP-38-payload.json).
     extension: worldThreeDExtension,
-    maxChars: 377_650,
-    maxGzipBytes: 106_600,
-    maxGzipBytesWindows: 110_850,
+    // Integração MP-38: mundo publicado somente leitura, foto atual antes da suspensão e anel
+    // contado no orçamento (+763 caracteres). Mesmos bytes: 106_781 gzip Linux / 111_054 Windows;
+    // recibo MP-38-integracao-payload.json, SHA-256 3bfe4cd6…; demais motores preservados.
+    maxChars: 378_400,
+    maxGzipBytes: 106_900,
+    maxGzipBytesWindows: 111_200,
   },
   // Sem cenário. Medido: 349_931 caracteres; gzip Windows 104_710. Antes de 19/11: 346_415 /
   // Windows 103_642 (teto 346_500). A diferença é da mesma natureza da do Jogo 3D: ganchos do
@@ -302,9 +305,10 @@ const BUDGETS: readonly {
     // 22/11 (lote 6): 342_786 caracteres, gzip Windows 101_227 (antes 349_931 / 104_710).
     // 03/12 (MP-38, a mesma justificativa do completo): base 23ed806b5 342_602 / Windows 101_147.
     // Medido: 369_770 caracteres; gzip Windows 108_563, Linux 104_412 (SHA-256 2837a978…).
-    maxChars: 369_850,
-    maxGzipBytes: 104_550,
-    maxGzipBytesWindows: 108_700,
+    // Mesmo ajuste: 370_533 caracteres, gzip Linux 104_715 / Windows 108_897 (987f101c…).
+    maxChars: 370_650,
+    maxGzipBytes: 104_850,
+    maxGzipBytesWindows: 109_050,
   },
   // Medido: 213_707 caracteres, 62_113 bytes gzip.
   // ⬇️ DESCEU no lote 11 (o Avançado consome as regras comuns): entrou o fragmento

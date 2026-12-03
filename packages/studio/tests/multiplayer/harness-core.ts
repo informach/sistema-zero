@@ -789,7 +789,11 @@ const pausaReinicioRecomeco: ScenarioRun = async (match) => {
     }
   const counts = SLOTS.map((slot) => [
     match.seat(slot).observed.liveReplicas().length,
-    match.publicState(slot)?.entities.length ?? -1,
+    match
+      .publicState(slot)
+      ?.entities.filter(
+        (entity) => !match.seat(slot).observed.publishedWorld?.entities.has(entity.entityId),
+      ).length ?? -1,
   ])
   match.ledger.expect(
     'reset',
@@ -944,7 +948,11 @@ export async function runAdapterVerification(
     // Evidência completa: toda checagem do contrato precisa ter sido exercida por algum cenário.
     const seen = new Set(ledger.list().map((check) => check.name))
     const missing = CHECK_NAMES.filter(
-      (name) => name !== 'checks-complete' && name !== 'deterministic-replay' && !seen.has(name),
+      (name) =>
+        name !== 'checks-complete' &&
+        name !== 'deterministic-replay' &&
+        !(name === 'immutable-world-reset' && request.engineId !== 'world-3d') &&
+        !seen.has(name),
     )
     ledger.expect(
       'checks-complete',

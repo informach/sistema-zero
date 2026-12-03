@@ -11,12 +11,14 @@
  */
 import { validateRules } from '@sistemazero/core/multiplayer'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import { photographHeadless } from '../../src/official-extensions/multiplayer/adapters/__fixtures__/world3d/headless'
 import {
   type CompileResult,
   compileMultiplayerProject,
 } from '../../src/official-extensions/multiplayer/compiler'
 import { FAMILY_GAME_SCRIPT } from './game2dWindow'
 import type { RulesVariant } from './harness-core'
+import { WORLD_FAMILY_SOURCE } from './world3dProject'
 
 type Json = Record<string, unknown>
 
@@ -49,7 +51,12 @@ const phase = (id: string, mode: string, next: string | null, untilTick: number 
 })
 
 /** As regras de cada variante, ainda como dados do projeto (antes de compilar). */
-export type FamilyEngine = 'game-2d' | 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced'
+export type FamilyEngine =
+  | 'game-2d'
+  | 'game-2d-advanced'
+  | 'game-3d'
+  | 'game-3d-advanced'
+  | 'world-3d'
 
 export function familyRules(variant: RulesVariant, engine: FamilyEngine = 'game-2d'): Json {
   const base = structuredClone(race2d) as Json
@@ -72,7 +79,7 @@ export function familyRules(variant: RulesVariant, engine: FamilyEngine = 'game-
     if (variant === 'turn-based') actions.push({ ...PASS_ACTION, phaseIds: ['play'] })
   }
   base.actions = actions
-  if (engine === 'game-3d' || engine === 'game-3d-advanced') {
+  if (engine === 'game-3d' || engine === 'game-3d-advanced' || engine === 'world-3d') {
     // The shared contract uses a neutral scene, now in true 3D. The park's ramps, capsules,
     // gravity and delayed GLBs have their separate real-kernel suite (MP-36).
     const checked = validateRules(base)
@@ -130,7 +137,7 @@ export function familyProjectScript(
       ({ condition, ...action }) =>
         `mp.rules.action(${JSON.stringify({ ...action, when: condition })});`,
     ),
-    engine === 'game-2d' ? FAMILY_GAME_SCRIPT : '',
+    engine === 'game-2d' ? FAMILY_GAME_SCRIPT : engine === 'world-3d' ? WORLD_FAMILY_SOURCE : '',
   ].join('\n')
 }
 
@@ -189,7 +196,12 @@ export async function compileFamilyRules(
       kernelHash,
       minimumPlayers: 2,
     },
-    { pythonParser: JS_ONLY_PARSER },
+    {
+      pythonParser: JS_ONLY_PARSER,
+      ...(engine === 'world-3d'
+        ? { captureWorld3dCollisionMap: () => photographHeadless(WORLD_FAMILY_SOURCE) }
+        : {}),
+    },
   )
   if (!result.ok) throw new Error(`Compilação falhou: ${JSON.stringify(result.diagnostics)}`)
   return result

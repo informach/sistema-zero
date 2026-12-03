@@ -16,6 +16,8 @@ import { load2dFixture } from '../../../../../multiplayer-sim/tests/fixtures/rep
 import cards from '../../../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 import voxel from '../../../../../multiplayer-sim/tests/fixtures/voxel-coop.json'
 import { createServerPythonParser } from '../../../python/language/server'
+import { isWorld3dMapDefinition } from '../../world-3d/multiplayerMap'
+import { flatWorld3dMap } from '../__tests__/world3dMap'
 import { compilationMatchesProject, compileMultiplayerProject } from './index'
 import { lowerJavaScript } from './lower-js'
 import { lowerPython } from './lower-python'
@@ -442,11 +444,29 @@ test('a entrada Pro e os dez descritores usam o compilador comum sem confiar no 
           }
     const result = await compileMultiplayerProject(
       { project: raw, descriptor: engine, kernelHash: 'c'.repeat(64), minimumPlayers: 2 },
-      { pythonParser },
+      {
+        pythonParser,
+        ...(id === 'world-3d' ? { captureWorld3dCollisionMap: async () => flatWorld3dMap() } : {}),
+      },
     )
     if (!result.ok) throw new Error(`${id}: ${JSON.stringify(result)}`)
     expect(result.manifest.engine.engineId).toBe(id as EngineDescriptor['engineId'])
-    expect<unknown>(result.rules).toEqual(is3d ? hybrid : fixture)
+    const authored =
+      id === 'world-3d'
+        ? {
+            ...result.rules,
+            entities: result.rules.entities.filter((entity) => !isWorld3dMapDefinition(entity.id)),
+            assets: result.rules.assets.filter((asset) => !isWorld3dMapDefinition(asset.id)),
+            initialState: {
+              ...result.rules.initialState,
+              entities: result.rules.initialState.entities.filter(
+                (entity) => !isWorld3dMapDefinition(entity.definitionId),
+              ),
+            },
+          }
+        : result.rules
+    if (id === 'world-3d') expect(result.world3dMap).toBeDefined()
+    expect<unknown>(authored).toEqual(is3d ? hybrid : fixture)
   }
 })
 

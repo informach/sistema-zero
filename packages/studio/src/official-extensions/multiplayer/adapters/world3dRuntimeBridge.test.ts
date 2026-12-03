@@ -31,6 +31,45 @@ import { createWorld3dRuntimeBridge, type World3dRuntimeHost } from './world3dRu
 let compiled: Promise<{ rules: unknown; map: World3dPublishedMap }> | null = null
 const opened: Array<{ window: KitWindow; bridge: World3dRuntimeHost | null }> = []
 
+test('um tipo fora do catálogo não pode fingir ser uma entidade do mapa', async () => {
+  const { bridge } = await world()
+  expect(codeOf(() => bridge.createReplica(avatarView(900, false, { kind: 999 })))).toBe(
+    'PRESENTATION_INVALID',
+  )
+  expect(bridge.findBoundEntity(900)).toBeNull()
+})
+
+test('as entidades já desenhadas pelo mundo não aceitam transformação diferente do mapa publicado', async () => {
+  const { bridge, map, rules } = await world()
+  const entity = map.initialState[0]!
+  const definitions = (rules as { entities: readonly { id: string }[] }).entities
+  const view: AuthorizedEntityView = {
+    entityId: entity.entityId,
+    ownerSlot: null,
+    position: entity.position,
+    rotation: entity.rotation,
+    presentation: {
+      kind: definitions.findIndex((item) => item.id === entity.definitionId),
+      owned: false,
+    },
+  }
+  const handle = bridge.createReplica(view)
+  expect(codeOf(() => bridge.applyReplica(handle, { ...view, position: [1, 0, 0] }))).toBe(
+    'STATE_INVALID',
+  )
+})
+
+test('mudar a definição de uma réplica exige um handle novo', async () => {
+  const { bridge } = await world()
+  const view = avatarView(1, true)
+  const handle = bridge.createReplica(view)
+  expect(
+    codeOf(() =>
+      bridge.applyReplica(handle, { ...view, presentation: { ...view.presentation, kind: 1 } }),
+    ),
+  ).toBe('STATE_INVALID')
+})
+
 afterEach(() => {
   for (const { window, bridge } of opened.splice(0)) {
     bridge?.dispose()

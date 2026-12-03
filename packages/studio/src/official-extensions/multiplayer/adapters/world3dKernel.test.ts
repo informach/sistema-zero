@@ -8,7 +8,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { PlayerSlot, PublicState } from '@sistemazero/core/multiplayer'
 import type * as THREE from 'three'
-import { isWorld3dMapDefinition, withWorld3dMap } from '../../world-3d/multiplayerMap'
+import { isWorld3dMapDefinition } from '../../world-3d/multiplayerMap'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { encodeParticipantState, PresentationError } from '../adapter-runtime-contract'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
@@ -833,17 +833,14 @@ describe('Mundo 3D · mundo publicado imutável', () => {
       '',
     )
     const crowded = await photographWorld(dense)
-    const plain = await compileWorld3dRules(
-      'cooperative',
-      kernel.hash,
-      (await setup('cooperative')).exported,
+    // The common compiler now includes the map before issuing its receipt. Exercise that
+    // publication boundary rather than trying to append a second map to an approved artifact.
+    const refusal = await compileWorld3dRules('cooperative', kernel.hash, crowded, dense).then(
+      () => null,
+      (error) => String(error),
     )
-    const merged = await withWorld3dMap(plain.compiled.rules, crowded)
-    expect(merged.ok).toBe(false)
-    if (!merged.ok) {
-      expect(merged.issues[0]?.code).toBe('MAP_COLLIDERS_EXCEEDED')
-      expect(merged.issues[0]?.location).not.toBeNull()
-      expect(merged.issues[0]?.suggestion).toMatch(/perto de x -?\d+, z -?\d+/)
-    }
+    expect(refusal).toContain('RULES_BUDGET_EXCEEDED')
+    expect(refusal).toContain('$.world.cells[')
+    expect(refusal).toMatch(/perto de x -?\d+, z -?\d+/)
   }, 60_000)
 })

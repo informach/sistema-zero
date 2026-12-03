@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
+import { awaitWithSignal } from '@sistemazero/core/http/await-with-signal'
 import {
   canonicalRulesBytes,
   type EngineDescriptor,
@@ -20,6 +21,11 @@ import {
   STUDIO_PROJECT_JSON_LIMITS,
 } from '@sistemazero/core/studio/project-json'
 import { type ServerPythonParser, ServerPythonSyntaxError } from '../../../python/language/server'
+import { type World3dPublishedMap, withWorld3dMap } from '../../world-3d/multiplayerMap'
+import type {
+  World3dCollisionMapExport,
+  World3dCollisionMapResult,
+} from '../../world-3d/runtimeContract'
 import { multiplayerEngineDimension } from '../engineDimension'
 import { lowerJavaScript } from './lower-js'
 import { lowerPython } from './lower-python'
@@ -34,8 +40,18 @@ export interface CompileInput {
   kernelHash: string
   minimumPlayers: 2 | 3 | 4
 }
-export type CompileResult = MultiplayerCompileResult
+export interface CompilerServices {
+  pythonParser: ServerPythonParser
+  signal?: AbortSignal
+  /** Approved isolated runtime host; a map uploaded by the author never supplies this port. */
+  captureWorld3dCollisionMap?(
+    project: StudioProjectDocument,
+    signal: AbortSignal,
+  ): Promise<World3dCollisionMapExport | World3dCollisionMapResult>
+}
+export type CompileResult = MultiplayerCompileResult & { readonly world3dMap?: World3dPublishedMap }
 const compiledHere = new WeakSet<object>()
+const compiledWorlds = new WeakMap<object, World3dPublishedMap>()
 const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 function projectHash(project: StudioProjectDocument) {
   return compilerProjectHash(project)
@@ -66,7 +82,7 @@ function sources(project: StudioProjectDocument) {
 /** Server-only parser/compiler. Student JavaScript/Python is data, never a callable server rule. */
 export async function compileMultiplayerProject(
   input: CompileInput,
-  services: { pythonParser: ServerPythonParser; signal?: AbortSignal },
+  services: CompilerServices,
 ): Promise<CompileResult> {
   const budget = AbortSignal.timeout(30_000)
   const signal = services.signal ? AbortSignal.any([services.signal, budget]) : budget
@@ -180,13 +196,49 @@ export async function compileMultiplayerProject(
       }
     if (checked.value.dimension !== multiplayerEngineDimension(captured.descriptor.engineId))
       throw new CompilerProblem('A dimensão das regras precisa corresponder ao motor do jogo.')
+    let compiledRules = checked.value
+    let world3dMap: World3dPublishedMap | undefined
+    if (captured.descriptor.engineId === 'world-3d') {
+      const capture = services.captureWorld3dCollisionMap
+      if (!capture)
+        return {
+          ok: false,
+          diagnostics: [
+            {
+              code: 'RULES_INVALID',
+              path: '$.world',
+              message:
+                'O mapa do Mundo 3D precisa ser conferido pelo ambiente aprovado antes de publicar.',
+            },
+          ],
+        }
+      const photo = await awaitWithSignal(() => capture(structuredClone(project), signal), signal)
+      signal.throwIfAborted()
+      // Capture the response before asynchronous hashing; readers cannot change it mid-compilation.
+      const frozenPhoto = copyStudioProjectJson(photo)
+      const merged = await withWorld3dMap(compiledRules, frozenPhoto)
+      signal.throwIfAborted()
+      if (!merged.ok)
+        return {
+          ok: false,
+          diagnostics: merged.issues.map((issue) => ({
+            code: issue.code.endsWith('_EXCEEDED') ? 'RULES_BUDGET_EXCEEDED' : 'RULES_INVALID',
+            path: issue.location
+              ? `$.world.cells[${issue.location.cell.row}][${issue.location.cell.column}]`
+              : '$.world',
+            message: `${issue.message} ${issue.suggestion}`,
+          })),
+        }
+      compiledRules = merged.rules
+      world3dMap = merged.map
+    }
     const manifest = parseMultiplayerManifest({
       formatVersion: 1,
-      mode: checked.value.mode,
-      enabledModes: checked.value.enabledModes,
+      mode: compiledRules.mode,
+      enabledModes: compiledRules.enabledModes,
       minimumPlayers: captured.minimumPlayers,
       engine: captured.descriptor,
-      rulesHash: hash(canonicalRulesBytes(checked.value)),
+      rulesHash: hash(canonicalRulesBytes(compiledRules)),
       kernelHash: captured.kernelHash,
       protocolVersion: 1,
       limitsVersion: 1,
@@ -194,7 +246,8 @@ export async function compileMultiplayerProject(
     if (!manifest.ok) return manifest
     const result: CompileResult = {
       ok: true,
-      rules: checked.value,
+      rules: compiledRules,
+      ...(world3dMap ? { world3dMap } : {}),
       manifest: manifest.value,
       sourceMap,
       evidence: {
@@ -207,6 +260,7 @@ export async function compileMultiplayerProject(
       diagnostics: [],
     }
     compiledHere.add(result)
+    if (world3dMap) compiledWorlds.set(result, world3dMap)
     return result
   } catch (error) {
     services.signal?.throwIfAborted()
@@ -251,6 +305,11 @@ export async function compilationMatchesProject(
 ): Promise<boolean> {
   try {
     if (!result.ok || !compiledHere.has(result)) return false
+    if (
+      descriptor.engineId === 'world-3d' &&
+      (!compiledWorlds.has(result) || compiledWorlds.get(result) !== result.world3dMap)
+    )
+      return false
     const current = StudioProjectDocumentSchema.parse(project)
     return (
       result.evidence.projectHash === projectHash(current) &&

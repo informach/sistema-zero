@@ -7,7 +7,7 @@ const packageRoot = fileURLToPath(new URL('../', import.meta.url))
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
 const uiTestFile = /\.(?:test|spec)\.[cm]?[jt]sx$/
 const sensitivePath =
-  /^(?:src\/(?:blockly\/|python\/blocks\/|components\/|official-extensions\/multiplayer\/(?:simulator|adapters)\/)|tests\/multiplayer\/)/
+  /^(?:src\/(?:blockly\/|python\/blocks\/|components\/|official-extensions\/multiplayer\/(?:simulator|adapters|compiler)\/)|tests\/multiplayer\/)/
 
 function discover(directory, prefix = 'src') {
   return readdirSync(directory, { withFileTypes: true })
@@ -32,6 +32,8 @@ if (files.length === 0) throw new Error('No Studio tests were discovered')
 // The simulator, the adapters and their harness measure process RSS and own real
 // Workers/WASM instances. Their resource assertions must not include retained heaps
 // from unrelated suites.
+// The compiler owns real CPython subprocesses with per-request deadlines. A large shared
+// realm can delay their completion callbacks and outlive a timed-out test; isolate it too.
 // UI suites in every folder own a browser document, stores, contexts, mocks and timers;
 // give each TSX/JSX file its own realm, including src/studio and src/monaco panels.
 // Keep the explicit components rule too: some component tests use a .ts suffix.
@@ -49,10 +51,22 @@ for (const file of files) {
   groups.set(key, group)
 }
 
+const resumeArguments = process.argv.slice(2).filter((argument) => argument.startsWith('--from='))
+if (resumeArguments.length > 1) throw new Error('Specify --from only once')
+const resume = resumeArguments[0]?.slice('--from='.length)
+const selectedGroups = [...groups]
+const start = resume === undefined ? 0 : selectedGroups.findIndex(([name]) => name === resume)
+if (start < 0) throw new Error(`Unknown Studio process group: ${resume}`)
+if (resume !== undefined && /^(true|1)$/i.test(process.env.CI ?? ''))
+  throw new Error('CI must run the complete Studio suite without --from')
 console.log(`Studio test selection: ${files.length} files in ${groups.size} isolated processes`)
+if (resume !== undefined)
+  console.log(
+    `Studio test resume: process ${start + 1}/${groups.size}; this invocation verifies only the suffix, not the ${start} earlier groups`,
+  )
 if (process.argv.includes('--list')) process.exit(0)
 
-for (const [name, paths] of groups) {
+for (const [name, paths] of selectedGroups.slice(start)) {
   console.log(`Studio tests: ${name} (${paths.length} files)`)
   const result = spawnSync('bun', ['test', ...paths], { cwd: packageRoot, stdio: 'inherit' })
   if (result.error) throw result.error

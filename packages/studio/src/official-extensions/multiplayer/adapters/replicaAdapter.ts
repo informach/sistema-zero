@@ -199,6 +199,7 @@ export function createReplicaAdapter<E extends EngineId>(
       const decoded = decodeParticipantState(state)
       if (decoded.privateState.playerSlot !== slot)
         throw new PresentationError('STATE_INVALID', 'Estado de outra participação.')
+      runtime.validateState?.(decoded)
       last = decoded
       reconcile(decoded)
       for (const effect of effects) {

@@ -28,11 +28,8 @@ import {
   type RulesArtifact,
   validateRules,
 } from '@sistemazero/core/multiplayer'
-import type {
-  World3dCollisionMapExport,
-  World3dCollisionMapResult,
-  World3dMapCollider,
-} from './runtimeContract'
+import { z } from 'zod'
+import type { World3dCollisionMapExport, World3dMapCollider } from './runtimeContract'
 
 export const WORLD_3D_MAP_VERSION = 1
 /** Prefixo da definição do terreno nas regras; o resto do id são 40 caracteres do hash. */
@@ -48,6 +45,7 @@ export type World3dMapIssueCode =
   | 'MAP_NOT_READY'
   | 'MAP_MODELS_PENDING'
   | 'MAP_SCENE_UNSUPPORTED'
+  | 'MAP_WATER_UNSUPPORTED'
   | 'MAP_COLLIDERS_EXCEEDED'
   | 'MAP_ENTITIES_EXCEEDED'
   | 'MAP_GEOMETRY_EXCEEDED'
@@ -110,6 +108,48 @@ export interface World3dMapOptions {
 type Box = { center: [number, number, number]; halfExtents: [number, number, number] }
 
 const limits = MULTIPLAYER_LIMITS_V1
+const number = z.number().finite()
+const snapshotSchema = z
+  .object({
+    version: z.literal(1),
+    worldSize: number.min(40).max(600),
+    bounds: z.object({ minX: number, maxX: number, minZ: number, maxZ: number }).strict(),
+    terrain: z
+      .object({
+        rows: number.int().min(2).max(limits.maxHeightfieldSide),
+        columns: number.int().min(2).max(limits.maxHeightfieldSide),
+        heights: z.array(number).max(limits.maxHeightfieldSide ** 2),
+        sizeX: number.positive(),
+        sizeZ: number.positive(),
+      })
+      .strict(),
+    // Preserve a localized budget refusal for valid large worlds; cap hostile capture responses.
+    colliders: z
+      .array(z.object({ x: number, z: number, r: number.positive(), ground: number }).strict())
+      .max(50_000),
+    waterLevel: number.nullable(),
+    scene: z.literal('molda').nullable(),
+  })
+  .strict()
+  .refine(
+    (map) =>
+      map.terrain.heights.length === map.terrain.rows * map.terrain.columns &&
+      map.terrain.sizeX === map.worldSize &&
+      map.terrain.sizeZ === map.worldSize &&
+      map.bounds.minX < map.bounds.maxX &&
+      map.bounds.minZ < map.bounds.maxZ &&
+      map.bounds.minX >= -map.worldSize / 2 &&
+      map.bounds.maxX <= map.worldSize / 2 &&
+      map.bounds.minZ >= -map.worldSize / 2 &&
+      map.bounds.maxZ <= map.worldSize / 2,
+  )
+const captureSchema = z.union([
+  snapshotSchema,
+  z.object({ ok: z.literal(true), map: snapshotSchema }).strict(),
+  z
+    .object({ ok: z.literal(false), code: z.enum(['MAP_NOT_READY', 'MAP_MODELS_PENDING']) })
+    .strict(),
+])
 const PHYSICS = Object.freeze({
   sensor: false,
   gravityScale: 0,
@@ -226,12 +266,18 @@ function deepFreeze<T>(value: T): T {
   return value
 }
 
-function unwrap(
-  input: World3dCollisionMapResult | World3dCollisionMapExport,
-): World3dCollisionMapExport | World3dMapIssue {
-  if ('ok' in input) {
-    if (input.ok) return input.map
-    return input.code === 'MAP_MODELS_PENDING'
+function unwrap(input: unknown): World3dCollisionMapExport | World3dMapIssue {
+  const parsed = captureSchema.safeParse(input)
+  if (!parsed.success)
+    return issue(
+      'MAP_INVALID',
+      'A foto do mapa tem dados ou dimensões incompatíveis.',
+      'Abra o mundo no ambiente aprovado para medir o mapa de novo.',
+    )
+  const value = parsed.data
+  if ('ok' in value) {
+    if (value.ok) return value.map
+    return value.code === 'MAP_MODELS_PENDING'
       ? issue(
           'MAP_MODELS_PENDING',
           'O mundo ainda está carregando os modelos.',
@@ -243,12 +289,12 @@ function unwrap(
           'Rode o mundo uma vez antes de publicar para jogar junto.',
         )
   }
-  return input
+  return value
 }
 
 /** Compila a foto do mundo em geometria de colisão limitada para o kernel. */
 export async function compileWorld3dMap(
-  input: World3dCollisionMapResult | World3dCollisionMapExport,
+  input: unknown,
   options: World3dMapOptions,
 ): Promise<World3dMapResult> {
   const exported = unwrap(input)
@@ -271,6 +317,15 @@ export async function compileWorld3dMap(
       ),
     )
   }
+  const waterLevel = exported.waterLevel
+  if (waterLevel !== null && exported.terrain.heights.some((height) => height < waterLevel))
+    return refuse(
+      issue(
+        'MAP_WATER_UNSUPPORTED',
+        'A água deste mundo ainda não tem colisão no jogo junto.',
+        'Use um mundo sem áreas alagadas para jogar junto. O original foi preservado.',
+      ),
+    )
   const { terrain } = exported
   if (
     terrain.rows < 2 ||
@@ -423,10 +478,7 @@ export type World3dRulesResult =
  * com ids depois do maior id do estado inicial, e o orçamento do mapa é o que as regras deixam.
  * O resultado passa pelo validador do Core.
  */
-export async function withWorld3dMap(
-  rules: unknown,
-  input: World3dCollisionMapResult | World3dCollisionMapExport,
-): Promise<World3dRulesResult> {
+export async function withWorld3dMap(rules: unknown, input: unknown): Promise<World3dRulesResult> {
   const parsed = validateRules(rules)
   if (!parsed.ok) {
     return refuse(
@@ -488,12 +540,15 @@ export async function withWorld3dMap(
 export function world3dMapHashOf(rules: unknown): string | null {
   const entities = (rules as { entities?: readonly { id?: unknown }[] } | null)?.entities
   if (!Array.isArray(entities)) return null
-  for (const definition of entities) {
-    const id = definition?.id
-    if (typeof id === 'string' && id.startsWith(WORLD_3D_TERRAIN_PREFIX))
-      return id.slice(WORLD_3D_TERRAIN_PREFIX.length)
-  }
-  return null
+  const terrain = entities.filter(
+    (definition) =>
+      typeof definition?.id === 'string' && definition.id.startsWith(WORLD_3D_TERRAIN_PREFIX),
+  )
+  if (terrain.length !== 1) return null
+  const id = terrain[0]?.id
+  return typeof id === 'string' && /^terreno-[0-9a-f]{40}$/.test(id)
+    ? id.slice(WORLD_3D_TERRAIN_PREFIX.length)
+    : null
 }
 
 /** As definições do mapa (terreno e obstáculos) não viram réplica: o visual já está no mundo. */
