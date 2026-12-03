@@ -102,3 +102,16 @@ A suíte de Payments encontrou 17 falhas na composição entre a cerca HTTP dur�
 Verificações desta correção: Payments completo com 801 aprovados, 435 casos de banco pulados e zero falhas; tipos globais de Payments com saída zero. Members: 1.915 testes unitários aprovados, um caso Linux pulado, zero falhas, e 23 testes focados de gateway/Admin aprovados. Os tipos globais dos demais pacotes e a suíte integral continuam dependentes do CI da revisão nova.
 
 As fixtures Efí mantêm separados o horário real da captura e as fronteiras civis do calendário original. A documentação primária de referência é https://dev.efipay.com.br/docs/api-cobrancas/assinatura/ . Nenhuma chamada a um provedor financeiro real foi feita.
+
+
+## Provas financeiras, HTTP e autoria recompostas
+
+A bateria HTTP de Members passou com 1.363 casos e 57 casos SQL pulados (164 arquivos). Separadamente, os 51 casos de primeira concessão financeira rodaram em PostgreSQL descartável: 317 asserções, nenhuma falha. Eles cobrem contratação, filho inicial, calendário congelado, normalização, inbox/outbox atômicas, disputa entre executores, rollback e exclusão durante a entrega.
+
+A primeira execução da inbox financeira mostrou que o rig Auth ainda aplicava somente o schema anterior à Família, enquanto os repositórios atuais consultam operações de retirada de adulto. O rig passou a usar `migrateAuthDatabase`, o mesmo migrador e índices operacionais oficiais, exclusivamente depois da verificação do ambiente descartável. A migração institucional antiga só atinge vínculos ativos existentes; o banco deste rig nasce vazio. Não foi executado esse migrador em staging ou produção.
+
+A fixture HTTP também entregava o repositório de cartões SQL apenas ao leitor de missões; o novo adaptador HTTP lia outra instância em memória. Agora ambas as entradas recebem o repositório explicitamente fornecido pelo ensaio, sem alterar o serviço de produção. Os dois casos que falharam passaram após as correções. A bateria completa foi repetida com a inbox e os dois grupos de publicação: 67 aprovados, zero pulados, zero falhas, 373 asserções em três arquivos.
+
+Essa prova conserva o limite original do rig: a produção do vínculo legado e das revisões é real, mas não qualifica o novo sujeito V2, consentimentos de Família, admissão de sala ou Multiplayer online. O Hub deste rig continua isolado das políticas parentais completas; isso é uma dependência explícita do aceite novo, nunca uma permissão para omiti-las na composição final.
+
+No workflow de tipos `47222672704`, no SHA `49cad12a1`, Members, identidade/comunidade e financeiro passaram; a parte de interfaces ainda estava em execução neste checkpoint. O CI completo do primeiro SHA continua sem aceite pelos achados já registrados, ainda que seus grupos aprovados forneçam evidência específica.

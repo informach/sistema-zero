@@ -917,7 +917,7 @@ export function buildApp(
   )
   const courseHttpServices = {
     listMyCourses: new ListMyCoursesService(
-      entitlements,
+      opts.courseCardEntitlements ?? entitlements,
       courses,
       progress,
       positions,
