@@ -1,3 +1,23 @@
+## Coordenação — origem financeira privada V2 revisada, 02/12/2026
+
+Revisado o produtor Auth/Core aditivo de origem financeira legada V2. A família
+continua usando o pagador histórico C, inclusive ausente/nulo quando esse é o
+fato; perfil privado anterior só usa A após o Auth provar registro privado atual,
+Study original e ausência de histórico de guarda/cercas globais. Não há fallback
+A/B para C no consumidor e nenhum direito é concedido por esse fato.
+
+Core4/17, Auth/SQL/HTTP reais8/55 e regressão V1 SQL3/29 passaram. O contrato V1
+literal permanece igual; a implementação factual comum conserva serializer V1.
+O probe V2 foi incluído explicitamente nos dois workflows SQL existentes.
+A fonte é publicável isoladamente, sem DDL. Consumidores continuam V1 até revisão
+do corte e confirmação do rollout; nenhuma ativação é inferida desta publicação.
+
+Terceiro diagnóstico nativo remoto: snapshot2747603cb8, run47023611804,
+branch codex/fase1-native-types-20261202-ac5b905e. Nunca integrar/deploy esse
+snapshot. Inclui trabalho preparado, inclusive unit3 comercial em edição e
+Members217 preparada; falhas intermediárias não são aprovação ou conclusão.
+P1-02/03/05/09 continuam abertas. Sem produção, venda ou execução de remoção V2.
+
 ## Coordenação — conferência remota da fonte e integrações nativas, 02/12/2026
 
 O SQL remoto do8d8f557c7 passou (run47016998708). Tipos47016998483

@@ -7,6 +7,7 @@
   "module": "src/index.ts",
   "exports": {
     "./learning-identity/legacy-access-origin": "./src/learning-identity/legacy-access-origin.ts",
+    "./learning-identity/legacy-access-origin-v2": "./src/learning-identity/legacy-access-origin-v2.ts",
     "./learning-identity/certificate": "./src/learning-identity/certificate-identity.ts",
     "./account-session": "./src/account-session/index.ts",
     "./commerce": "./src/commerce/index.ts",
