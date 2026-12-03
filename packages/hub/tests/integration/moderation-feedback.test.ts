@@ -408,11 +408,13 @@ describe('retorno da moderação e pedido de revisão', () => {
       requiresApproval: true,
       status: 'active',
     })
-    const author = randomUUID()
+    const author = randomUUID(),accountId=randomUUID()
+    ctx.members.learnerCreatorsByProfile.set(author,accountId)
+    const authorHeaders=studentHeaders(author,{'x-auth-account-id':accountId,'x-auth-kids-context':'student'})
     const thread = await json<{ id: string }>(
       await ctx.app.handle(
         jsonRequest('POST', `/hub/channels/${channel.id}/threads`, {
-          headers: studentHeaders(author, { 'x-auth-account-id': randomUUID() }),
+          headers: authorHeaders,
           body: { title: 'Pergunta', body: 'corpo' },
         }),
       ),
@@ -425,7 +427,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: authorHeaders,
         body: { message: 'É sobre o curso, sim.' },
       }),
     )

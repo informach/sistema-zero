@@ -9,7 +9,7 @@ const current = () =>
 let journey: AdultJourneyView | null = current()
 mock.module('@/server/members', () => ({
   listCatalog: async () => ({ status: 200, body: { courses: fixture.catalog.slice(0, 8) } }),
-  listMyCourses: async () => ({ status: 200, body: { courses: [] } }),
+  listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
 }))
 mock.module('@/server/shell', () => ({
   shell: { members: { getGamificationReadonly: async () => ({ status: 200, body: { journey } }) } },

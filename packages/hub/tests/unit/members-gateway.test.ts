@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { createMembersHttpGateway } from '../../src/infrastructure/gateways/members-http.gateway'
 
 /**
@@ -103,106 +105,125 @@ describe('members-http.gateway', () => {
     await expect(gw.checkAccess('user-1', ['curso-1'])).rejects.toThrow()
   })
 
-  test('getShowcaseEligibility: GET com query (account/perfil/aula/bloco) + parse autoritativo', async () => {
-    const fetchImpl = (async (url: string, init?: RequestInit) => {
-      const u = String(url)
-      expect(u).toContain('/members/internal/showcase-eligibility')
-      expect(u).toContain('accountId=conta-1')
-      expect(u).toContain('userId=perfil-1')
-      expect(u).toContain('lessonId=aula-1')
-      expect(u).toContain('blockId=bloco-1')
-      expect(init?.method).toBe('GET')
-      return new Response(
-        JSON.stringify({
-          eligible: true,
-          title: 'Meu jogo',
-          summary: 'resumo',
-          defaultCoverUrl: 'https://cdn/c.png',
-          chain: 'cadeia-1',
-          courseId: 'curso-1',
-          audience: 'kids',
-        }),
-        { status: 200, headers: { 'content-type': 'application/json' } },
-      )
-    }) as unknown as typeof fetch
-    const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })
-    const res = await gw.getShowcaseEligibility({
-      userId: 'perfil-1',
-      accountId: 'conta-1',
-      lessonId: 'aula-1',
-      blockId: 'bloco-1',
+  function showcaseFixture() {
+    const userId = randomUUID(),
+      accountId = randomUUID(),
+      sessionId = randomUUID(),
+      actor: LearningDeliveryActor = {
+        kind: 'learner_profile',
+        actor: { userId: accountId, profileId: userId, sessionId },
+        sessionExpiresAt: new Date(Date.now() + 3600_000).toISOString(),
+      }
+    return {
+      userId,
+      accountId,
+      actor,
+      lessonId: randomUUID(),
+      blockId: randomUUID(),
       privileged: false,
-    })
-    expect(res).toEqual({
-      eligible: true,
-      title: 'Meu jogo',
-      summary: 'resumo',
-      defaultCoverUrl: 'https://cdn/c.png',
-      chain: 'cadeia-1',
-      courseId: 'curso-1',
-      audience: 'kids',
-    })
-  })
-
-  test('getShowcaseEligibility: privileged=true adiciona ?privileged=true (equipe testa o Mural); false omite', async () => {
-    const urls: string[] = []
-    const fetchImpl = (async (url: string) => {
-      urls.push(String(url))
-      return new Response(
-        JSON.stringify({
-          eligible: true,
-          title: 't',
-          summary: 's',
-          defaultCoverUrl: null,
-          chain: null,
-          courseId: 'c',
-          audience: 'kids',
-        }),
-        { status: 200, headers: { 'content-type': 'application/json' } },
-      )
-    }) as unknown as typeof fetch
-    const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })
-    const base = {
-      userId: 'perfil-1',
-      accountId: 'conta-1',
-      lessonId: 'aula-1',
-      blockId: 'bloco-1',
     }
-    await gw.getShowcaseEligibility({ ...base, privileged: true })
-    await gw.getShowcaseEligibility({ ...base, privileged: false })
-    expect(urls[0]).toContain('privileged=true')
-    expect(urls[1]).not.toContain('privileged')
+  }
+  const eligibility = {
+    eligible: true,
+    title: 'Meu jogo',
+    summary: 'Resumo',
+    defaultCoverUrl: null,
+    chain: null,
+    courseId: randomUUID(),
+    audience: 'kids',
+  }
+  function sourceOf(input: ReturnType<typeof showcaseFixture>) {
+    const checkedAt = new Date().toISOString()
+    return {
+      request: { actor: input.actor, lessonId: input.lessonId, blockId: input.blockId },
+      identity: {
+        kind: 'learner_profile',
+        profileId: input.userId,
+        creatorAccountSnapshotId: randomUUID(),
+      },
+      learnerProfileCreatedAt: '2026-01-01T00:00:00.000000Z',
+      checkedAt,
+      validUntil: new Date(Date.parse(checkedAt) + 2_000).toISOString(),
+      payload: eligibility,
+    }
+  }
+  test('getShowcaseEligibility usa POST com ator original e SID, sem autoridade pelo privileged', async () => {
+    const input = showcaseFixture(),
+      bodies: unknown[] = [],
+      fetchImpl = Object.assign(
+        async (url: Parameters<typeof fetch>[0], init?: RequestInit) => {
+          expect(String(url)).toBe('http://members:3004/members/internal/showcase-eligibility')
+          expect(init?.method).toBe('POST')
+          expect(new Headers(init?.headers).get('content-type')).toBe('application/json')
+          const body = JSON.parse(String(init?.body))
+          bodies.push(body)
+          expect(body).toEqual({
+            actor: input.actor,
+            lessonId: input.lessonId,
+            blockId: input.blockId,
+          })
+          return Response.json(sourceOf(input))
+        },
+        { preconnect() {} },
+      ),
+      gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })
+    expect(await gw.getShowcaseEligibility({ ...input, privileged: true })).toMatchObject({
+      ...eligibility,
+      authority: { source: { request: { actor: input.actor } } },
+    })
+    expect(await gw.getShowcaseEligibility(input)).toMatchObject(eligibility)
+    expect(bodies).toHaveLength(2)
   })
-
-  test('getShowcaseEligibility: 5xx → lança (fail-closed)', async () => {
-    const fetchImpl = (async () => new Response('nope', { status: 500 })) as unknown as typeof fetch
-    const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })
-    await expect(
-      gw.getShowcaseEligibility({
-        userId: 'perfil-1',
-        accountId: 'conta-1',
-        lessonId: 'aula-1',
-        blockId: 'bloco-1',
-        privileged: false,
-      }),
-    ).rejects.toThrow()
+  test('showcase recusa sessão ausente, vencida ou de outro autor antes do RPC', async () => {
+    const input = showcaseFixture()
+    let calls = 0
+    const gw = createMembersHttpGateway({
+      baseUrl: 'http://members:3004',
+      fetchImpl: Object.assign(
+        async () => {
+          calls++
+          return Response.json(eligibility)
+        },
+        { preconnect() {} },
+      ),
+    })
+    for (const invalid of [
+      { ...input, actor: undefined },
+      { ...input, userId: randomUUID() },
+      { ...input, accountId: randomUUID() },
+      {
+        ...input,
+        actor: { ...input.actor, sessionExpiresAt: new Date(Date.now() - 1000).toISOString() },
+      },
+    ]) {
+      const error = await gw.getShowcaseEligibility(invalid).then(
+        () => null,
+        (error: unknown) => error,
+      )
+      expect(error).toBeInstanceOf(Error)
+    }
+    expect(calls).toBe(0)
   })
-
-  // 403 (equipe sem matrícula real — o internal checa privileged:false) e 404 (aula
-  // rascunho) NÃO são falha de infra: viram eligible:false → o service responde 403
-  // limpo (PostingNotAllowedError), nunca 500 "Erro interno".
-  for (const status of [403, 404]) {
-    test(`getShowcaseEligibility: ${status} → eligible:false (gracioso, sem lançar)`, async () => {
-      const fetchImpl = (async () => new Response('no', { status })) as unknown as typeof fetch
-      const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })
-      const res = await gw.getShowcaseEligibility({
-        userId: 'perfil-1',
-        accountId: 'conta-1',
-        lessonId: 'aula-1',
-        blockId: 'bloco-1',
-        privileged: false,
+  for (const status of [403, 404, 500]) {
+    test(`showcase: resposta ${status} não libera publicação`, async () => {
+      let calls = 0
+      const gw = createMembersHttpGateway({
+        baseUrl: 'http://members:3004',
+        fetchImpl: Object.assign(
+          async () => {
+            calls++
+            return new Response('no', { status })
+          },
+          { preconnect() {} },
+        ),
       })
-      expect(res.eligible).toBe(false)
+      const result = await gw.getShowcaseEligibility(showcaseFixture()).then(
+        (value) => value,
+        (error: unknown) => error,
+      )
+      if (status === 500) expect(result).toBeInstanceOf(Error)
+      else expect(result).toMatchObject({ eligible: false })
+      expect(calls).toBe(1)
     })
   }
 

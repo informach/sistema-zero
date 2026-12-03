@@ -1,0 +1,242 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import {
+  ADULT_REMOVAL_RETENTION_POLICIES,
+  AdultRemovalPeerRecordSchema,
+  canonicalAdultRemovalPeerRecord,
+  canonicalAdultRemovalPeerRequest,
+  qualifyAdultRemovalPeerDestination,
+} from '@sistemazero/core/account-removal/peer'
+import { sha256Hex } from '@sistemazero/core/security'
+import { sql } from 'drizzle-orm'
+import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
+import { adultRemovalPeerReceipts } from '../../src/infrastructure/persistence/drizzle/schema'
+import { authorizeStudioTransaction } from '../../src/infrastructure/persistence/drizzle/studio-sealed-write-state'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+// Prova de inventário SQL; o propósito é uma fixture interna, não o aceite Auth real.
+const at = Date.parse('2026-12-03T12:00:00.000Z')
+describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por namespace', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+    await activateEmptyConversationSourceFixture(database.connection.db, () => new Date(at + 10))
+  })
+  afterAll(async () => {
+    await database?.close()
+  })
+
+  async function purge(accountId: string, operationId = randomUUID()) {
+    return new DrizzleAdultRemovalPeerRepository(
+      database.connection.db,
+      () => new Date(at + 10),
+    ).purge(
+      {
+        purpose: 'adult_removal_peer_v2',
+        namespace: 'members',
+        operationId,
+        target: { kind: 'adult_account', accountId },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      {
+        request: {
+          purpose: 'adult_removal_purpose_v2',
+          operationId,
+          target: { kind: 'adult_account', accountId },
+        },
+        purposeHash: 'a'.repeat(64),
+        checkedAt: new Date(at).toISOString(),
+        validUntil: new Date(at + 2000).toISOString(),
+        assertCurrent: () => at + 10,
+      },
+    )
+  }
+
+  test('adulto somente com criação nova não recebe destinação qualificada; criança de UUID igual permanece', async () => {
+    const accountId = randomUUID(),
+      db = database.connection.db
+    for (const kind of ['adult_account', 'learner_profile'] as const) {
+      const audience = kind === 'adult_account' ? 'adult' : 'kids'
+      await db.execute(sql`insert into members.learning_creations
+        (id,subject_kind,subject_id,creator_account_snapshot_id,audience,tool,item_id,name,kind,item_updated_at,created_at,synced_at)
+        values (${randomUUID()}::uuid,${kind},${accountId}::uuid,${accountId}::uuid,${audience},'pinta','obra','Privado','art',${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz)`)
+    }
+    const receipt = await purge(accountId)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
+      state: 'review_required',
+      reason: 'unresolved_data',
+    })
+    expect(receipt.policy).toBe('members-adult-namespace-v4')
+    expect(receipt.retained.learning_creations).toBe(1)
+    expect(receipt.retained.creation_child_operational_records).toBe(1)
+    const rows = await db.execute(
+      sql`select subject_kind from members.learning_creations where subject_id=${accountId}::uuid`,
+    )
+    expect(rows.length).toBe(2)
+    expect(await purge(accountId, receipt.operationId)).toEqual(receipt)
+  })
+
+  test('criação apenas infantil de UUID igual não vira resíduo adulto por creatorA', async () => {
+    const accountId = randomUUID(),
+      db = database.connection.db
+    await db.execute(sql`insert into members.learning_creations
+      (id,subject_kind,subject_id,creator_account_snapshot_id,audience,tool,item_id,name,kind,item_updated_at,created_at,synced_at)
+      values (${randomUUID()}::uuid,'learner_profile',${accountId}::uuid,${accountId}::uuid,'kids','pinta','obra','Criança','art',${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz,${new Date(at).toISOString()}::timestamptz)`)
+    const receipt = await purge(accountId)
+    expect(receipt.retained.creation_child_operational_records).toBe(1)
+    expect(receipt.retained.learning_creations).toBe(0)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+  })
+
+  test('inventaria pisos, cabeças, unidades e filas sem declarar limpeza de objetos', async () => {
+    const a = randomUUID(),
+      db = database.connection.db,
+      now = new Date(at).toISOString()
+    await db.execute(
+      sql`insert into members.learning_creation_inventory_floors (subject_kind,subject_id,creator_account_snapshot_id,audience,tool,required_version) values ('adult_account',${a}::uuid,${a}::uuid,'adult','pinta',1)`,
+    )
+    await db.transaction(async (tx) => {
+      await authorizeStudioTransaction(tx)
+      await tx.execute(
+        sql`insert into members.learning_studio_sealed_heads (subject_kind,subject_id,creator_account_snapshot_id,audience,item_id,generation) values ('adult_account',${a}::uuid,${a}::uuid,'adult','obra',${randomUUID()}::uuid)`,
+      )
+    })
+    await db.execute(
+      sql`insert into members.learning_studio_sealed_objects (id,subject_kind,subject_id,creator_account_snapshot_id,audience,item_id,object_key,not_before) values (${randomUUID()}::uuid,'adult_account',${a}::uuid,${a}::uuid,'adult','obra',${`qa/${a}/studio`},${now}::timestamptz)`,
+    )
+    await db.execute(
+      sql`insert into members.learning_pinta_causal_objects (id,subject_kind,subject_id,creator_account_snapshot_id,audience,item_id,object_key,requires_fence,not_before) values (${randomUUID()}::uuid,'adult_account',${a}::uuid,${a}::uuid,'adult','obra',${`qa/${a}/pinta`},true,${now}::timestamptz)`,
+    )
+    await db.execute(
+      sql`insert into members.learning_pinta_causal_units (subject_kind,subject_id,creator_account_snapshot_id,audience,op_id,intent_hash,state,pages,expires_at) values ('adult_account',${a}::uuid,${a}::uuid,'adult',${randomUUID()}::uuid,${'a'.repeat(64)},'reserved','["privado"]'::jsonb,${now}::timestamptz)`,
+    )
+    for (const kind of ['adult_account', 'learner_profile'] as const) {
+      await db.execute(sql`insert into members.canonical_creation_retirement_receipts
+        (tool,job_id,subject_kind,subject_id,creator_account_snapshot_id,object_key_sha256,intent_sha256,receipt_sha256,completed_at)
+        values ('pinta',${randomUUID()}::uuid,${kind},${a}::uuid,${a}::uuid,${'a'.repeat(64)},${'b'.repeat(64)},${'c'.repeat(64)},${now}::timestamptz)`)
+    }
+    const receipt = await purge(a)
+    for (const key of [
+      'learning_creation_inventory_floors',
+      'learning_studio_sealed_heads',
+      'learning_studio_sealed_objects',
+      'learning_pinta_causal_objects',
+      'learning_pinta_causal_units',
+    ])
+      expect(receipt.retained[key]).toBe(1)
+    expect(receipt.retained.canonical_creation_retirement_receipts).toBe(1)
+    expect(receipt.retained.creation_child_operational_records).toBe(1)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
+      state: 'review_required',
+      reason: 'unresolved_data',
+    })
+    const units = await db.execute(
+      sql`select pages from members.learning_pinta_causal_units where subject_kind='adult_account' and subject_id=${a}::uuid`,
+    )
+    expect(units[0]?.pages).toEqual(['privado'])
+  })
+
+  test('histórico multimembro não pertence ao operador; decisão privada e binding têm destinos diferentes', async () => {
+    const a = randomUUID(),
+      operator = randomUUID(),
+      planId = randomUUID(),
+      db = database.connection.db,
+      now = new Date(at).toISOString(),
+      hash = 'a'.repeat(64)
+    await db.execute(
+      sql`insert into members.creation_history_plans (id,actor_id,actor_session_id,request_hash,record,record_hash,created_at) values (${planId}::uuid,${operator}::uuid,${randomUUID()}::uuid,${hash},'{}'::jsonb,${hash},${now}::timestamptz)`,
+    )
+    for (const kind of ['adult_account', 'learner_profile'] as const) {
+      const decision = randomUUID(),
+        ref = kind
+      await db.execute(
+        sql`insert into members.creation_history_items (plan_id,user_id,physical_audience,scope,tool,scope_ref,key_hash,source_hash,summary,summary_hash) values (${planId}::uuid,${a}::uuid,'kids','item','pinta',${ref},${kind === 'adult_account' ? 'b'.repeat(64) : 'c'.repeat(64)},${hash},'{}'::jsonb,${hash})`,
+      )
+      await db.execute(
+        sql`insert into members.creation_history_decisions (id,plan_id,user_id,physical_audience,scope,tool,scope_ref,source_hash,identity_hash,actor_id,actor_session_id,state,target_kind,target_creator_account_snapshot_id,request_hash,record,record_hash,created_at) values (${decision}::uuid,${planId}::uuid,${a}::uuid,'kids','item','pinta',${ref},${hash},${hash},${operator}::uuid,${randomUUID()}::uuid,'assigned',${kind},${a}::uuid,${hash},'{"reviewReference":"Referência privada"}'::jsonb,${hash},${now}::timestamptz)`,
+      )
+      await db.execute(
+        sql`insert into members.creation_history_heads (user_id,physical_audience,scope,tool,scope_ref,decision_id,updated_at) values (${a}::uuid,'kids','item','pinta',${ref},${decision}::uuid,${now}::timestamptz)`,
+      )
+      await db.execute(
+        sql`insert into members.creation_subject_bindings (user_id,physical_audience,scope,tool,scope_ref,subject_kind,creator_account_snapshot_id,source,decision_id,source_hash,bound_at,binding_hash) values (${a}::uuid,'kids','item','pinta',${ref},${kind},${a}::uuid,'reviewed_history',${decision}::uuid,${hash},${now}::timestamptz,${hash})`,
+      )
+    }
+    const operatorReceipt = await purge(operator)
+    expect(operatorReceipt.retained.creation_history_plans).toBe(0)
+    const receipt = await purge(a)
+    expect(receipt.retained.creation_history_plans).toBe(1)
+    expect(receipt.retained.creation_history_items).toBe(2)
+    expect(receipt.retained.creation_history_heads).toBe(2)
+    expect(receipt.retained.creation_subject_bindings).toBe(1)
+    expect(receipt.retained.creation_history_adult_decisions).toBe(1)
+    expect(receipt.retained.creation_child_operational_records).toBe(2)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
+      state: 'review_required',
+      reason: 'unresolved_data',
+    })
+    const plans = await db.execute(
+      sql`select id from members.creation_history_plans where id=${planId}::uuid`,
+    )
+    expect(plans.length).toBe(1)
+  })
+
+  test('replay V3 preserva inventário e hash históricos sem acrescentar categorias V4', async () => {
+    const accountId = randomUUID(),
+      operationId = randomUUID(),
+      command = {
+        purpose: 'adult_removal_peer_v2' as const,
+        namespace: 'members' as const,
+        operationId,
+        target: { kind: 'adult_account' as const, accountId },
+        expectedPurposeHash: 'a'.repeat(64),
+      },
+      v4 = new Set([
+        'learning_creations',
+        'learning_creation_inventory_floors',
+        'learning_studio_sealed_heads',
+        'learning_studio_sealed_objects',
+        'learning_pinta_causal_units',
+        'learning_pinta_causal_objects',
+        'creation_subject_bindings',
+        'canonical_creation_retirement_receipts',
+        'creation_history_plans',
+        'creation_history_items',
+        'creation_history_heads',
+        'creation_history_adult_decisions',
+        'creation_history_unclassified_decisions',
+        'creation_child_operational_records',
+      ]),
+      retained = Object.fromEntries(
+        Object.keys(ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions)
+          .filter((key) => !v4.has(key))
+          .map((key) => [key, 0]),
+      ),
+      requestHash = sha256Hex(canonicalAdultRemovalPeerRequest(command))
+    const record = AdultRemovalPeerRecordSchema.parse({
+        command,
+        requestHash,
+        policy: 'members-adult-namespace-v3',
+        completedAt: new Date(at).toISOString(),
+        deleted: {},
+        retained,
+      }),
+      receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
+    await database.connection.db.insert(adultRemovalPeerReceipts).values({
+      operationId,
+      targetAccountId: accountId,
+      purposeHash: command.expectedPurposeHash,
+      requestHash,
+      record,
+      receiptHash,
+      completedAt: new Date(at),
+    })
+    const receipt = await purge(accountId, operationId)
+    expect(receipt.policy).toBe('members-adult-namespace-v3')
+    expect(receipt.retained).toEqual(retained)
+    expect(receipt.receiptHash).toBe(receiptHash)
+    expect(Object.hasOwn(receipt.retained, 'learning_creations')).toBe(false)
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+  })
+})

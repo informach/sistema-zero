@@ -22,6 +22,7 @@ import type { GatewayConfigInput } from './src/infrastructure/config/gateway-con
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import { learningHistoryGatewayRoutes } from './src/infrastructure/config/learning-history-routes'
+import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
 import {
   pintaCausalRoutes,
   pintaRecoveryHelpRoute,
@@ -1736,6 +1737,7 @@ const config: GatewayConfigInput = {
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
+    ...conversationHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
     ...guardianshipPolicyGatewayRoutes(authInternalTransforms),
@@ -2097,7 +2099,7 @@ const config: GatewayConfigInput = {
         allowedConsumers: ['member-shell'],
       },
       transforms: membersInternalTransforms,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
+      rateLimit: { max: 120, windowMs: 60_000, by: 'json-field', field: 'requesterAccountId' },
       maxBodyBytes: 4096,
     },
     {
@@ -3728,6 +3730,11 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
+      id:'members-pinta-recovery-help',methods:['POST'],pathPattern:'/members/teacher-threads/pinta-recovery-help',service:'members',
+      auth:{required:true,mode:'any',strategies:['jwt']},authorize:{statuses:['active']},transforms:membersInternalTransforms,
+      rateLimit:{max:30,windowMs:60_000,by:'principal'},maxBodyBytes:SMALL_JSON_BODY_BYTES,
+    },
+    {
       id: 'members-teacher-thread-reply',
       methods: ['POST'],
       pathPattern: '/members/teacher-threads/:id/messages',
@@ -3897,7 +3904,7 @@ const config: GatewayConfigInput = {
     {
       id: 'members-admin-member-certificates',
       methods: ['GET'],
-      pathPattern: '/members/admin/members/:userId/certificates',
+      pathPattern: '/members/admin/learners/:subjectKind/:subjectId/certificates',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
@@ -3907,7 +3914,7 @@ const config: GatewayConfigInput = {
     {
       id: 'members-admin-member-ratings',
       methods: ['GET'],
-      pathPattern: '/members/admin/members/:userId/ratings',
+      pathPattern: '/members/admin/learners/:subjectKind/:subjectId/ratings',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
@@ -4452,6 +4459,36 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
+    },
+    {
+      id: 'members-canonical-retirement-claim',
+      methods: ['POST'],
+      pathPattern: '/members/internal/creation-retirements/claim',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-canonical-retirement-confirm',
+      methods: ['POST'],
+      pathPattern: '/members/internal/creation-retirements/confirm',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-canonical-retirement-fail',
+      methods: ['POST'],
+      pathPattern: '/members/internal/creation-retirements/fail',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['hmac'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'members-creation-cleanup-claim',

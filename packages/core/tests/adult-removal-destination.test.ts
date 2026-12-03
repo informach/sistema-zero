@@ -25,6 +25,83 @@ function receipt(namespace: AdultRemovalPeerNamespace): AdultRemovalPeerReceipt 
   }
 }
 
+const V4_CATEGORIES = [
+  'learning_creations',
+  'learning_creation_inventory_floors',
+  'learning_studio_sealed_heads',
+  'learning_studio_sealed_objects',
+  'learning_pinta_causal_units',
+  'learning_pinta_causal_objects',
+  'creation_subject_bindings',
+  'canonical_creation_retirement_receipts',
+  'creation_history_plans',
+  'creation_history_items',
+  'creation_history_heads',
+  'creation_history_adult_decisions',
+  'creation_history_unclassified_decisions',
+  'creation_child_operational_records',
+]
+
+test('V4/V3 exigem inventário novo e distinguem conteúdo, lápide e criança', () => {
+  const member = receipt('members'),
+    hub = receipt('hub')
+  expect(member.policy).toBe('members-adult-namespace-v4')
+  expect(hub.policy).toBe('hub-adult-namespace-v3')
+  for (const [current, key] of [
+    [member, 'learning_creations'],
+    [member, 'creation_history_adult_decisions'],
+    [hub, 'general_moderation_outbox'],
+  ] as const) {
+    expect(
+      qualifyAdultRemovalPeerDestination({
+        ...current,
+        retained: { ...current.retained, [key]: 1 },
+      }),
+    ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+    const { [key]: omitted, ...retained } = current.retained
+    expect(omitted).toBe(0)
+    expect(qualifyAdultRemovalPeerDestination({ ...current, retained })).toEqual({
+      state: 'review_required',
+      reason: 'incomplete_inventory',
+    })
+  }
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...member,
+      retained: {
+        ...member.retained,
+        creation_subject_bindings: 2,
+        creation_child_operational_records: 5,
+      },
+    }),
+  ).toEqual({ state: 'qualified' })
+  const v3 = {
+    ...member,
+    policy: 'members-adult-namespace-v3',
+    retained: Object.fromEntries(
+      Object.entries(member.retained).filter(([key]) => !V4_CATEGORIES.includes(key)),
+    ),
+  }
+  expect(qualifyAdultRemovalPeerDestination(v3)).toEqual({ state: 'qualified' })
+  expect(qualifyAdultRemovalPeerDestination({ ...v3, retained: member.retained })).toEqual({
+    state: 'review_required',
+    reason: 'incomplete_inventory',
+  })
+  const oldHub = {
+    ...hub,
+    policy: 'hub-adult-namespace-v2',
+    retained: {
+      ambiguous_reactions: 0,
+      ambiguous_read_state: 0,
+      ambiguous_mutes_bans: 0,
+      ambiguous_threads: 0,
+      ambiguous_comments: 0,
+      ambiguous_moderation_seen: 0,
+    },
+  }
+  expect(qualifyAdultRemovalPeerDestination(oldHub)).toEqual({ state: 'qualified' })
+})
+
 test('destinação qualificada preserva prova mínima do namespace sem bloquear por qualquer retained positivo', () => {
   const member = receipt('members')
   expect(
@@ -60,4 +137,62 @@ test('resíduo adulto ou ambíguo impede finalização sem classificar criança 
       qualifyAdultRemovalPeerDestination({ ...peer, retained: { ...peer.retained, [key]: 1 } }),
     ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
   }
+})
+
+test('V2 histórica conserva inventário próprio; V3 distingue tombstone e registro operacional infantil', () => {
+  const current = receipt('members'),
+    additions = new Set([
+      'conversation_erasure_roots',
+      'conversation_erasure_intents',
+      'conversation_history_redactions',
+      'conversation_history_unqualified',
+      'learning_conversation_child_participations',
+      'system_team_broadcast_child_deliveries',
+      'legacy_broadcast_account_links',
+      'legacy_broadcast_contact_artifacts',
+      'legacy_broadcast_unredacted_contacts',
+      'legacy_broadcast_author_unknown',
+      'learning_creations',
+      'learning_creation_inventory_floors',
+      'learning_studio_sealed_heads',
+      'learning_studio_sealed_objects',
+      'learning_pinta_causal_units',
+      'learning_pinta_causal_objects',
+      'creation_subject_bindings',
+      'canonical_creation_retirement_receipts',
+      'creation_history_plans',
+      'creation_history_items',
+      'creation_history_heads',
+      'creation_history_adult_decisions',
+      'creation_history_unclassified_decisions',
+      'creation_child_operational_records',
+    ])
+  const old = {
+    ...current,
+    policy: 'members-adult-namespace-v2',
+    retained: Object.fromEntries(
+      Object.entries(current.retained).filter(([key]) => !additions.has(key)),
+    ),
+  }
+  expect(qualifyAdultRemovalPeerDestination(old)).toEqual({ state: 'qualified' })
+  expect(qualifyAdultRemovalPeerDestination({ ...old, retained: current.retained })).toEqual({
+    state: 'review_required',
+    reason: 'incomplete_inventory',
+  })
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...current,
+      retained: {
+        ...current.retained,
+        conversation_erasure_roots: 2,
+        learning_conversation_child_participations: 3,
+      },
+    }),
+  ).toEqual({ state: 'qualified' })
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...current,
+      retained: { ...current.retained, conversation_history_unqualified: 1 },
+    }),
+  ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
 })

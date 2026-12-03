@@ -38,15 +38,20 @@ import {
   activityLibraryInternalRoutes,
 } from './routes/activity-library.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
+import { adminLearningHistoryRoutes } from './routes/admin-learning-history.routes'
+import { hubAccessCheckRoutes } from './routes/hub-access-check.routes'
+import { canonicalCreationRetirementRoutes } from './routes/canonical-creation-retirement.routes'
 import { adultJourneyRoutes } from './routes/adult-journey.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { arquipelagoCoinsRoutes } from './routes/arquipelago-coins.routes'
 import { arquipelagoInternalRoutes } from './routes/arquipelago-internal.routes'
+import { canonicalConversationRoutes } from './routes/canonical-conversation.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
 import { cenariosPublicacoesRoutes } from './routes/cenarios-publicacoes.routes'
 import { commerceFulfillmentRoutes } from './routes/commerce-fulfillment.routes'
 import { type ContentRoutesDeps, contentRoutes } from './routes/content.routes'
+import { conversationHistoryAdminRoutes } from './routes/conversation-history-admin.routes'
 import {
   coursePromotionPeerRoutes,
   coursePromotionSourceRoutes,
@@ -62,7 +67,6 @@ import { familyProfileSourcesRoutes } from './routes/family-profile-sources.rout
 import { guardianProgressRoutes } from './routes/guardian-progress.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
-import { hubAccessCheckRoutes } from './routes/hub-access-check.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
 import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
@@ -84,10 +88,6 @@ import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
 import { pintaCausalRoutes } from './routes/pinta-causal.routes'
 import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
-import {
-  type PintaRecoveryHelpRoutesDeps,
-  pintaRecoveryHelpRoutes,
-} from './routes/pinta-recovery-help.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
 import { scholarshipRoutes } from './routes/scholarship.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
@@ -114,6 +114,11 @@ export interface HttpDeps {
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
+  adminLearningHistory?: Parameters<typeof adminLearningHistoryRoutes>[0]
+  hubAccessCheck?: Parameters<typeof hubAccessCheckRoutes>[0]
+  canonicalCreationRetirement?: Parameters<typeof canonicalCreationRetirementRoutes>[0]
+  conversationHistory?: Parameters<typeof conversationHistoryAdminRoutes>[0]
+  conversations?: Parameters<typeof canonicalConversationRoutes>[0]
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
@@ -160,10 +165,8 @@ export interface HttpDeps {
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
   coursePromotionSource?: Parameters<typeof coursePromotionSourceRoutes>[0]
-  hubAccessCheck?: Parameters<typeof hubAccessCheckRoutes>[0]
   internal: InternalRoutesDeps
   /** Ajuda do Pinta: o aluno abre a conversa de recuperação de desenhos (S2S do member-shell). */
-  pintaRecoveryHelp?: PintaRecoveryHelpRoutesDeps
   /** "Como fazer": a biblioteca de ajuda do Kids (leitura da criança + autoria do admin). */
   help: HelpRoutesDeps
   adultHelp?: HelpRoutesDeps
@@ -401,6 +404,8 @@ export function createServer(deps: HttpDeps) {
   app.use(
     studioPythonAnalysisRoutes({
       service: deps.pythonAnalysis,
+      lesson: deps.members.execution,
+      learnerSubject: deps.members.learnerSubject,
       internalToken: deps.env.INTERNAL_API_TOKEN,
     }),
   )
@@ -430,6 +435,11 @@ export function createServer(deps: HttpDeps) {
   app.use(webhooksRoutes(deps.webhooks))
   app.use(adminRoutes(deps.admin))
   app.use(
+    deps.adminLearningHistory
+      ? adminLearningHistoryRoutes(deps.adminLearningHistory)
+      : new Elysia(),
+  )
+  app.use(
     lessonSetsRoutes(
       deps.lessonSets ?? {
         requireAdminEnabled: deps.admin.requireAdminEnabled,
@@ -441,7 +451,7 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))
   app.use(deps.hubAccessCheck ? hubAccessCheckRoutes(deps.hubAccessCheck) : new Elysia())
-  app.use(deps.pintaRecoveryHelp ? pintaRecoveryHelpRoutes(deps.pintaRecoveryHelp) : new Elysia())
+  app.use(deps.canonicalCreationRetirement ? canonicalCreationRetirementRoutes(deps.canonicalCreationRetirement) : new Elysia())
   app.use(deps.arquipelagoCoins ? arquipelagoCoinsRoutes(deps.arquipelagoCoins) : new Elysia())
   app.use(
     deps.arquipelagoInternal ? arquipelagoInternalRoutes(deps.arquipelagoInternal) : new Elysia(),
@@ -471,6 +481,12 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
+  app.use(
+    deps.conversationHistory
+      ? conversationHistoryAdminRoutes(deps.conversationHistory)
+      : new Elysia(),
+  )
+  app.use(deps.conversations ? canonicalConversationRoutes(deps.conversations) : new Elysia())
   app.use(
     deps.activityLibraryAdmin
       ? activityLibraryAdminRoutes(deps.activityLibraryAdmin)

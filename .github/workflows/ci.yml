@@ -567,7 +567,7 @@ jobs:
         run: |
           bun run db:migrate
           bun test tests/db
-          bun test tests/proposta/p1-02.test.ts tests/proposta/p1-09-integrada.test.ts tests/proposta/p1-02-legacy-access-origin-v2.test.ts tests/proposta/p1-02-hub-access.test.ts
+          bun test tests/proposta/p1-02.test.ts tests/proposta/p1-02-course-native.test.ts tests/proposta/p1-09-integrada.test.ts tests/proposta/p1-02-legacy-access-origin-v2.test.ts
         env:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests

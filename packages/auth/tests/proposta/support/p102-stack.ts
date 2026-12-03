@@ -1,3 +1,5 @@
+import {internalProfileIdentitiesRoutes} from '../../../src/interfaces/http/routes/internal-profile-identities.routes'
+import {DrizzleProfileRepository} from '../../../src/infrastructure/persistence/drizzle/profile.repository'
 /**
  * Montagem da prova de aceite da P1-02: Auth composto no próprio processo do teste (repositórios
  * Drizzle reais, relógio real, banco descartável com as migrations oficiais) e Members e Hub
@@ -272,33 +274,20 @@ export async function startP102Stack(configuredUrl: string) {
       P102_AUTH_INTERNAL_TOKEN: tokens.authInternal,
     }
     const packages = path.resolve(import.meta.dir, '../../../..')
-    // allSettled: se um serviço falhar no boot, o outro que subiu também é encerrado.
-    const started = await Promise.allSettled([
-      spawnService(
-        'Members',
-        path.join(packages, 'members/tests/support/serve-members-for-p102.ts'),
-        {
-          ...shared,
-          P102_MEMBERS_INTERNAL_TOKEN: tokens.membersInternal,
-          P102_MEMBERS_ADMISSION_TOKEN: tokens.membersAdmission,
-          P102_MEMBERS_ACCESS_RIGHTS_TOKEN: tokens.membersAccessRights,
-        },
-        'P102_MEMBERS_READY',
-      ),
-      spawnService(
-        'Hub',
-        path.join(packages, 'hub/tests/support/serve-hub-for-p102.ts'),
-        { ...shared, P102_HUB_INTERNAL_TOKEN: tokens.hubInternal },
-        'P102_HUB_READY',
-      ),
-    ])
-    for (const result of started)
-      if (result.status === 'fulfilled') cleanups.push(result.value.stop)
-    const [membersStarted, hubStarted] = started
-    if (membersStarted.status === 'rejected') throw membersStarted.reason
-    if (hubStarted.status === 'rejected') throw hubStarted.reason
-    const members = membersStarted.value,
-      hub = hubStarted.value
+    // Members fornece acesso privado ao Hub. Cada processo entra na limpeza assim que sobe,
+    // inclusive quando o segundo falha no boot; nenhum proxy/dublê substitui essa fronteira.
+    const members=await spawnService(
+      'Members',path.join(packages,'members/tests/support/serve-members-for-p102.ts'),
+      {...shared,P102_MEMBERS_INTERNAL_TOKEN:tokens.membersInternal,P102_MEMBERS_ADMISSION_TOKEN:tokens.membersAdmission,P102_MEMBERS_ACCESS_RIGHTS_TOKEN:tokens.membersAccessRights},
+      'P102_MEMBERS_READY',
+    )
+    cleanups.push(members.stop)
+    const hub=await spawnService(
+      'Hub',path.join(packages,'hub/tests/support/serve-hub-for-p102.ts'),
+      {...shared,P102_HUB_INTERNAL_TOKEN:tokens.hubInternal,P102_MEMBERS_BASE_URL:members.url,P102_MEMBERS_INTERNAL_TOKEN:tokens.membersInternal},
+      'P102_HUB_READY',
+    )
+    cleanups.push(hub.stop)
     const membersSql = postgres(members.databaseUrl, { max: 2, onnotice: () => {} })
     cleanups.push(() => membersSql.end({ timeout: 2 }))
 
@@ -375,6 +364,7 @@ export async function startP102Stack(configuredUrl: string) {
           internalToken: tokens.authInternal,
         }),
       )
+      .use(new Elysia({prefix:'/auth/internal'}).use(internalProfileIdentitiesRoutes({profiles:new DrizzleProfileRepository(db),internalToken:tokens.authInternal})))
       .use(
         parentConsentsRoutes({
           service: new ConsentService(new DrizzleConsentRepository(db, clock, randomUUID)),

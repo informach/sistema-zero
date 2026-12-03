@@ -1,3 +1,5 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import {
   isKidsStaffPreview,
   kidsJourneyAccess,
@@ -90,13 +92,25 @@ export default async function TrilhaPage({ params }: { params: Promise<{ level: 
   const { level: raw } = await params
   const levelSlug = LEVEL_ORDER.find((candidate) => candidate === raw)
   if (!levelSlug) notFound()
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return (
+      <CourseCollectionPreview
+        courses={collection.body.courses.filter((course) => course.level === levelSlug)}
+        skin="kids"
+      />
+    )
+  const nativeCourses = requireStudyCourses(collection.body)
+
   const [{ status, body }, gamification, studioRes, unlocksRes, mineRes] = await Promise.all([
     listCatalog(),
     getGamificationReadonly(),
     checkStudioAccessReadonly().catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
     // Aulas concluídas vêm de "Meus cursos"; sem essa resposta, o card mantém o acesso.
-    listMyCourses().catch(() => null),
+    Promise.resolve(collection),
   ])
   if (status !== 200) throw new Error('Falha ao carregar o catálogo')
   const all = body?.courses ?? []
@@ -117,7 +131,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ level: 
         view={journey.curriculum}
         level={levelSlug}
         courses={all}
-        mine={mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []}
+        mine={mineRes?.status === 200 ? nativeCourses : []}
         capabilities={curriculumTrailCapabilities(journey)}
       />
     )
@@ -158,9 +172,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ level: 
   }
 
   const courses = coursesForLevel(levelSlug, all, journey)
-  const mine = new Map(
-    (mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []).map((c) => [c.courseSlug, c]),
-  )
+  const mine = new Map((mineRes?.status === 200 ? nativeCourses : []).map((c) => [c.courseSlug, c]))
   const titleBySlug = new Map(all.map((c) => [c.courseSlug, c.title]))
   const owner = levelInfo(levelSlug)
   const child = isKidsStaffPreview(journey) ? null : journey

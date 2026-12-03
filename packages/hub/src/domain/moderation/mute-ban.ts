@@ -2,6 +2,7 @@ export type MuteBanKind = 'mute' | 'ban'
 
 /** Silenciamento/banimento ativo de um usuário num servidor (ou canal). */
 export interface MuteBan {
+  subject?:import('@sistemazero/core/learning-identity').LearningSubject|null
   id: string
   userId: string
   spaceId: string

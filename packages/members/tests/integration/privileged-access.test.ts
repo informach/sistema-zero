@@ -29,7 +29,7 @@ const send = (
     }),
   )
 
-describe('Equipe interna (superadmin/admin/staff) — acesso irrestrito', () => {
+describe('Equipe interna (superadmin/admin/staff) — prévia de conteúdo', () => {
   test.each([
     'superadmin',
     'admin',
@@ -41,9 +41,13 @@ describe('Equipe interna (superadmin/admin/staff) — acesso irrestrito', () => 
 
     const detail = await get(app, `/members/courses/${slug}`, roleHeaders(role))
     expect(detail.status).toBe(200)
-    // Acesso reportado como chave-mestra virtual vitalícia.
+    // Prévia é conteúdo; não representa matrícula ou conquista do funcionário.
     const body = await readJson(detail)
-    expect(body.access).toMatchObject({ accessType: 'all_courses', expiresAt: null })
+    expect(body).toMatchObject({
+      viewMode: 'content_preview',
+      access: { accessType: 'staff_preview', expiresAt: null },
+    })
+    expect(body.progress).toBeNull()
 
     const lesson = await get(
       app,
@@ -56,7 +60,7 @@ describe('Equipe interna (superadmin/admin/staff) — acesso irrestrito', () => 
     expect((await get(app, '/members/courses/rascunho', roleHeaders(role))).status).toBe(404)
   })
 
-  test('equipe vê curso KIDS sem matrícula (chave-mestra virtual cobre as duas vitrines)', async () => {
+  test('equipe vê metadados e prévia KIDS sem matrícula virtual', async () => {
     const { app, courses } = buildApp()
     seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
 
@@ -67,7 +71,10 @@ describe('Equipe interna (superadmin/admin/staff) — acesso irrestrito', () => 
     const kids = await readJson(
       await get(app, '/members/courses?audience=kids', roleHeaders('staff')),
     )
+    expect(kids.viewMode).toBe('content_preview')
     expect(kids.courses.map((c: any) => c.courseSlug)).toEqual(['curso-kids'])
+    expect(kids.courses[0]).not.toHaveProperty('access')
+    expect(kids.courses[0]).not.toHaveProperty('progress')
     const catalog = await readJson(
       await get(app, '/members/catalog?audience=kids', roleHeaders('staff')),
     )
@@ -107,29 +114,38 @@ describe('Equipe interna (superadmin/admin/staff) — acesso irrestrito', () => 
     for (const c of catalog.courses) expect(c.hasAccess).toBe(true)
 
     const mine = await readJson(await get(app, '/members/courses', roleHeaders('admin')))
+    expect(mine.viewMode).toBe('content_preview')
     expect(mine.courses).toHaveLength(2)
     for (const c of mine.courses) {
-      expect(c.access).toMatchObject({ accessType: 'all_courses', expiresAt: null })
+      expect(c).not.toHaveProperty('access')
+      expect(c).not.toHaveProperty('hasAccess')
+      expect(c).not.toHaveProperty('progress')
+      expect(c).not.toHaveProperty('milestones')
+      expect(c).not.toHaveProperty('continueLessonId')
     }
   })
 
-  test('matrícula específica do staff continua vencendo (mais forte = vitalícia real)', async () => {
+  test('matrícula própria não transforma a coleção de prévias em fatos pessoais', async () => {
     const { app, courses, entitlements } = buildApp()
     seedSampleCourse(courses, 'curso-a')
     grantLifetime(entitlements, { userId: STAFF_USER, courseRef: 'curso-a' })
 
     const mine = await readJson(await get(app, '/members/courses', roleHeaders('staff')))
+    expect(mine.viewMode).toBe('content_preview')
     expect(mine.courses).toHaveLength(1)
-    // Virtual e real empatam em força (ambas vitalícias) — o que importa é listar e acessar.
-    expect(mine.courses[0].access.expiresAt).toBeNull()
+    expect(mine.courses[0]).not.toHaveProperty('access')
+    expect(mine.courses[0]).not.toHaveProperty('progress')
+    expect(
+      await entitlements.listActiveByUser(STAFF_USER, new Date('2026-06-02T12:00:00Z')),
+    ).toHaveLength(1)
   })
 
-  test('progresso, posição de vídeo, quiz e classificação funcionam sem matrícula', async () => {
-    const { app, courses } = buildApp()
+  test('prévia não lê progresso pessoal nem escreve posição, conclusão ou classificação', async () => {
+    const { app, courses, progress } = buildApp()
     const { lessonIds, slug } = seedSampleCourse(courses, 'curso-a')
     const h = roleHeaders('staff')
 
-    expect((await get(app, `/members/courses/${slug}/progress`, h)).status).toBe(200)
+    expect((await get(app, `/members/courses/${slug}/progress`, h)).status).toBe(403)
 
     const pos = await send(
       app,
@@ -138,13 +154,13 @@ describe('Equipe interna (superadmin/admin/staff) — acesso irrestrito', () => 
       { positionSeconds: 42 },
       h,
     )
-    expect(pos.status).toBe(200)
+    expect(pos.status).toBe(403)
 
     const complete = await send(app, `/members/lessons/${lessonIds[1]}/complete`, 'POST', {}, h)
-    expect(complete.status).toBe(200)
+    expect(complete.status).toBe(403)
 
     const rating = await send(app, `/members/courses/${slug}/rating`, 'PUT', { rating: 4.5 }, h)
-    expect(rating.status).toBe(200)
-    expect((await readJson(rating)).rating).toBe(4.5)
+    expect(rating.status).toBe(403)
+    expect(progress.completions).toHaveLength(0)
   })
 })

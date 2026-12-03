@@ -75,6 +75,8 @@ try {
         INTERNAL_API_TOKEN: internalToken,
         AUTH_BASE_URL: authBaseUrl,
         AUTH_INTERNAL_TOKEN: authInternalToken,
+        MEMBERS_BASE_URL:required('P102_MEMBERS_BASE_URL'),
+        MEMBERS_INTERNAL_TOKEN:required('P102_MEMBERS_INTERNAL_TOKEN'),
       }),
     )
     try {

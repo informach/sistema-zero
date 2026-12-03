@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { z } from 'zod'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import {
@@ -62,7 +63,12 @@ describe('vitrine (Mural dos Criadores)', () => {
   // Criança: token interno (gateway) + nome do PERFIL no header confiável (x-auth-profile-name).
   const child = (id: string) => {
     ctx.members.publicIdentities.set(id, { publicNickname: 'Sofia', publicProfileEnabled: false })
-    return studentHeaders(id, { 'x-internal-token': INTERNAL, 'x-auth-profile-name': 'Sofia' })
+    return studentHeaders(id, {
+      'x-internal-token': INTERNAL,
+      'x-auth-kids-context': 'student',
+      'x-auth-account-id': id,
+      'x-auth-profile-name': 'Sofia',
+    })
   }
 
   test('Mural, comentários e jogo público usam apelido atual mesmo com nome privado no snapshot', async () => {
@@ -117,6 +123,36 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(await unavailable.json()).toMatchObject({ authorDisplayName: 'Criador(a)' })
   })
 
+  test('publicação da aula conserva origem A do envelope com Study B e perfil de UUID igual a A', async () => {
+    const profileId = randomUUID(),
+      authorizer = randomUUID()
+    ctx.members.learnerCreatorsByProfile.set(profileId, profileId)
+    const response = await ctx.app.handle(
+      jsonRequest('POST', '/hub/internal/showcase-thread', {
+        headers: { ...child(profileId), 'x-auth-account-id': authorizer },
+        body: showcaseBody(),
+      }),
+    )
+    expect(response.status).toBe(200)
+    const text = await response.clone().text(),
+      result = z.object({ thread: z.object({ id: z.uuid() }) }).parse(await response.json())
+    expect(ctx.members.eligibilityCalls.at(-1)?.actor).toMatchObject({
+      kind: 'learner_profile',
+      actor: { userId: authorizer, profileId },
+    })
+    expect(ctx.threadRepo.showcaseDeliveries.get(result.thread.id)).toMatchObject({
+      userId: profileId,
+      accountId: profileId,
+    })
+    expect(ctx.members.showcaseNotifications).toMatchObject([
+      { userId: profileId, accountId: profileId },
+    ])
+    // O envelope é privado: a projeção pública nunca leva SID, prova ou origem.
+    expect(text).not.toContain('sessionId')
+    expect(text).not.toContain('creatorAccountSnapshotId')
+    expect(text).not.toContain('learningAuthority')
+  })
+
   test('auto-publica o projeto: visível, autor do header de perfil, conteúdo do members', async () => {
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/internal/showcase-thread', {
@@ -151,7 +187,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     // E notificou o members (nível do aluno) com o curso autoritativo da elegibilidade.
     expect(ctx.members.showcaseNotifications.length).toBe(1)
     expect(ctx.members.showcaseNotifications[0]).toMatchObject({
-      courseId: 'curso-1',
+      courseId: '90000000-0000-4000-8000-000000000001',
       audience: 'kids',
     })
   })

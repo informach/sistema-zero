@@ -1,3 +1,5 @@
+import { requireHubGeneralActor } from '../access/general-actor'
+import { hubSubjectSnapshot } from '../../domain/identity/hub-general-context'
 import {
   AccessDeniedError,
   ChannelNotFoundError,
@@ -27,6 +29,7 @@ export class ReportService {
     targetId: string,
     reason: string,
   ): Promise<{ ok: true }> {
+    const context=requireHubGeneralActor(actor)
     const space = await this.resolveSpaceWithAccess(actor, target, targetId)
     await this.mod.createReport({
       targetType: target,
@@ -35,7 +38,8 @@ export class ReportService {
       expectedChannelId: space.channelId,
       spaceAudience: space.audience,
       reporterId: actor.userId,
-      reporterAccountId: actor.accountId,
+      reporterAccountId:hubSubjectSnapshot(context).creatorAccountSnapshotId,
+      context,
       reporterDisplayName: actor.displayName,
       reason,
       now: this.clock(),
@@ -50,7 +54,7 @@ export class ReportService {
     targetId: string,
   ): Promise<{ id: string; audience: 'adult' | 'kids'; channelId: string }> {
     const { channelId, authorIds } =
-      target === 'thread' ? await this.threadTarget(targetId) : await this.commentTarget(targetId)
+      target === 'thread' ? await this.threadTarget(actor,targetId) : await this.commentTarget(actor,targetId)
     const channel = await this.read.findActiveChannelById(channelId)
     if (!channel) throw new ChannelNotFoundError()
     const space = await this.read.findActiveSpaceById(channel.spaceId)
@@ -63,20 +67,20 @@ export class ReportService {
     return { id: space.id, audience: space.audience, channelId }
   }
 
-  private async threadTarget(id: string) {
-    const thread = await this.requireThread(id)
+  private async threadTarget(actor:Actor,id: string) {
+    const thread = await this.requireThread(actor,id)
     return { channelId: thread.channelId, authorIds: [thread.authorId] }
   }
 
-  private async commentTarget(commentId: string) {
-    const comment = await this.threads.findCommentById(commentId)
+  private async commentTarget(actor:Actor,commentId: string) {
+    const comment = await this.threads.findCommentById(commentId,requireHubGeneralActor(actor))
     if (!comment) throw new ThreadNotFoundError()
-    const thread = await this.requireThread(comment.threadId)
+    const thread = await this.requireThread(actor,comment.threadId)
     return { channelId: thread.channelId, authorIds: [thread.authorId, comment.authorId] }
   }
 
-  private async requireThread(id: string) {
-    const thread = await this.threads.findThreadById(id)
+  private async requireThread(actor:Actor,id: string) {
+    const thread = await this.threads.findThreadById(id,requireHubGeneralActor(actor))
     if (!thread) throw new ThreadNotFoundError()
     return thread
   }

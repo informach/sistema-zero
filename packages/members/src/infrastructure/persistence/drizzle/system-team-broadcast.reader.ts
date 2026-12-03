@@ -54,6 +54,11 @@ function summary(
     ...at,
     ...counts,
     isAuthor: row.actorId === staffId,
+    preparation: {
+      expectedRecipients: row.command.selection?.profileIds.length ?? null,
+      complete:
+        !!row.command.selection && row.command.selection.profileIds.length === counts.recipients,
+    },
   }
 }
 

@@ -24,6 +24,8 @@ describe('worker durável de limpeza das criações', () => {
     let claimed = false
     const gateway = {
       gatewayFetchHmac: async (path: string, options?: { body?: unknown }) => {
+        // Fila canônica vazia: este recorte confere as filas anteriores.
+        if (path === '/members/internal/creation-retirements/claim') return { status: 204, body: null }
         paths.push(path)
         if (path.endsWith('/claim')) {
           claimBodies.push(options?.body)
@@ -78,6 +80,8 @@ describe('worker durável de limpeza das criações', () => {
     let claim = 0
     const gateway = {
       gatewayFetchHmac: async (path: string) => {
+        // Fila canônica vazia: este recorte confere as filas anteriores.
+        if (path === '/members/internal/creation-retirements/claim') return { status: 204, body: null }
         calls.push(path)
         if (path.endsWith('/claim')) {
           claim += 1
@@ -113,6 +117,7 @@ describe('worker durável de limpeza das criações', () => {
     expect(await response.json()).toEqual({
       completed: 1,
       failed: 0,
+      canonical: { completed: 0, failed: 0, unavailable: false },
       compacted: 7,
       tombstoneCompactionFailed: false,
       rewardsFailed: false,
@@ -134,6 +139,8 @@ describe('worker durável de limpeza das criações', () => {
     let claim = 0
     const gateway = {
       gatewayFetchHmac: async (path: string, options?: { body?: unknown }) => {
+        // Fila canônica vazia: este recorte confere as filas anteriores.
+        if (path === '/members/internal/creation-retirements/claim') return { status: 204, body: null }
         calls.push({ path, body: options?.body })
         if (path.endsWith('/claim')) {
           claim += 1
@@ -167,6 +174,7 @@ describe('worker durável de limpeza das criações', () => {
     expect(await response.json()).toEqual({
       completed: 0,
       failed: 1,
+      canonical: { completed: 0, failed: 0, unavailable: false },
       compacted: 0,
       tombstoneCompactionFailed: false,
       rewardsFailed: false,
@@ -179,7 +187,9 @@ describe('worker durável de limpeza das criações', () => {
   test('a failed Pensa outbox attempt cannot undo successful account cleanup', async () => {
     const paths: string[] = []
     const gateway = {
-      gatewayFetchHmac: async <T>(path: string): Promise<{ status: number; body: T }> => {
+      gatewayFetchHmac: async <T>(path: string): Promise<{ status: number; body: T | null }> => {
+        // Fila canônica vazia: este recorte confere as filas anteriores.
+        if (path === '/members/internal/creation-retirements/claim') return { status: 204, body: null }
         paths.push(path)
         if (path.endsWith('/rewards/work')) throw new Error('rewards unavailable')
         if (path.endsWith('/claim')) return { status: 204, body: null as T }
@@ -192,6 +202,7 @@ describe('worker durável de limpeza das criações', () => {
     expect(await response.json()).toEqual({
       completed: 0,
       failed: 0,
+      canonical: { completed: 0, failed: 0, unavailable: false },
       compacted: 2,
       tombstoneCompactionFailed: false,
       rewardsFailed: true,
@@ -219,6 +230,7 @@ test.each([
   const deleted: (readonly string[])[] = []
   const gateway = {
     async gatewayFetchHmac(path: string, options?: { body?: unknown }) {
+      if (path === '/members/internal/creation-retirements/claim') return { status: 204, body: null }
       paths.push(path)
       if (!path.endsWith('/claim')) return { status: 200, body: {} }
       claimBodies.push(options?.body)

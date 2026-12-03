@@ -1,9 +1,11 @@
+import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import { Elysia } from 'elysia'
 import type { AttachmentService } from '../../../application/attachments/attachment.service'
 import { assertInternalCaller, requireAdmin, resolveActor } from '../auth'
 import { IdParams, RegisterAttachmentBody } from '../dtos'
 
 export interface AttachmentsRoutesDeps {
+  actors: ResolveHubGeneralActorService
   attachments: AttachmentService
   requireAdminEnabled: boolean
   internalToken?: string
@@ -17,27 +19,27 @@ export interface AttachmentsRoutesDeps {
  */
 export function attachmentsRoutes(deps: AttachmentsRoutesDeps) {
   return new Elysia()
-    .onBeforeHandle(({ headers }) =>
+    .onBeforeHandle(async ({ headers }) =>
       assertInternalCaller(headers['x-internal-token'], deps.internalToken),
     )
     .post(
       '/hub/attachments',
-      ({ headers, body, set }) => {
+      async ({ headers, body, set }) => {
         set.status = 201
-        return deps.attachments.register(resolveActor(headers), body)
+        return deps.attachments.register(await deps.actors.resolve(resolveActor(headers)), body)
       },
       { body: RegisterAttachmentBody },
     )
     .get(
       '/hub/attachments/:id/resolve',
-      ({ headers, params }) => deps.attachments.resolve(resolveActor(headers), params.id),
+      async ({ headers, params }) => deps.attachments.resolve(await deps.actors.resolve(resolveActor(headers)), params.id),
       { params: IdParams },
     )
     .get(
       '/hub/admin/attachments/:id/resolve',
-      ({ headers, params }) => {
+      async ({ headers, params }) => {
         requireAdmin(headers, deps.requireAdminEnabled)
-        return deps.attachments.resolveForModeration(resolveActor(headers), params.id)
+        return deps.attachments.resolveForModeration(await deps.actors.resolve(resolveActor(headers)), params.id)
       },
       { params: IdParams },
     )
