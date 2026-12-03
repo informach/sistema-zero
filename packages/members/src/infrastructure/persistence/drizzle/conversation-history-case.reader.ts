@@ -13,6 +13,8 @@ import type { ConversationHistoryCaseReader } from '../../../domain/ports/conver
 import { conversationHistoryClassificationView } from './conversation-history-classification.repository'
 import { withConversationHistoryAuthority } from './conversation-history-context'
 import { readConversationHistoryPlan } from './conversation-history-plan.repository'
+import { readConversationAdultErasure } from './conversation-adult-erasure-record'
+import { readConversationHistoryImport } from './conversation-history-import-record'
 import { legacyConversationHashSql } from './conversation-history-source'
 import type { Database } from './db'
 import {
@@ -20,6 +22,7 @@ import {
   conversationHistoryClassificationHeads as heads,
   teacherMessages,
   teacherThreads,
+  learningConversations,
 } from './schema'
 
 const instant = (column: SQL) => sql`to_char(${column},'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
@@ -74,6 +77,15 @@ export class DrizzleConversationHistoryCaseReader implements ConversationHistory
             'teacherLastReadAt',${instant(sql`legacy.teacher_last_read_at`)}) as thread
           from ${teacherThreads} legacy where legacy.id=${query.conversationId}::uuid`)
         source.assertCurrent()
+        const erasure=await readConversationAdultErasure(tx,query.conversationId)
+        if(erasure){
+          const [current]=await tx.select({id:learningConversations.id}).from(learningConversations).where(eq(learningConversations.id,query.conversationId))
+          if(actual||current||!erasure.legacy||erasure.targetAccountId!==query.subjectId||erasure.legacy.sourceHash!==candidate.sourceHash)throw new HistoryClassificationConflictError()
+          const receipt=await readConversationHistoryImport(tx,erasure.legacy.importId,this.clock,'snapshot')
+          if(!receipt?.erased)throw new HistoryClassificationConflictError()
+          source.assertCurrent()
+          return {...reference,state:'erased' as const,currentSourceHash:null,erasure:{operationId:erasure.operationId,purgedAt:erasure.purgedAt}}
+        }
         if (!actual) return { ...reference, state: 'missing' as const, currentSourceHash: null }
         if (actual.sourceHash !== candidate.sourceHash)
           return { ...reference, state: 'changed' as const, currentSourceHash: actual.sourceHash }

@@ -12,6 +12,7 @@ import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { ConversationHistoryPlanRepository } from '../../../domain/ports/conversation-history-plan-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
+import { verifiedConversationRedaction } from './conversation-adult-erasure-record'
 import {
   type ConversationHistoryTransaction,
   withConversationHistoryAuthority,
@@ -35,6 +36,7 @@ export async function readConversationHistoryPlan(
 ): Promise<ConversationHistoryPlan> {
   const [plan] = await tx.select().from(plans).where(eq(plans.id, id))
   if (!plan) throw new ContentNotFoundError('Captura histórica não encontrada.')
+  const redaction = await verifiedConversationRedaction(tx, 'plan', id)
   const command = CaptureConversationHistorySchema.parse(plan.command),
     rows = await tx
       .select()
@@ -55,7 +57,7 @@ export async function readConversationHistoryPlan(
     plan.sourceVersion !== SOURCE_VERSION ||
     command.id !== plan.id ||
     command.after !== plan.afterId ||
-    requestHash(plan.actorId, command) !== plan.requestHash ||
+    (requestHash(plan.actorId, command) !== plan.requestHash && !redaction) ||
     plan.itemCount !== candidates.length ||
     candidates.length > command.limit ||
     (last?.id ?? null) !== plan.upperBound ||

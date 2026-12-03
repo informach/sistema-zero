@@ -26,8 +26,36 @@ export function initSentry(opts: SentryOptions): boolean {
     // virar o vazamento (credenciais de borda, identity headers com PII).
     sendDefaultPii: false,
     tracesSampleRate: 0,
+    beforeSend: protectedGatewayEvent,
   })
   return true
+}
+
+/** Última fronteira do SDK: integrações podem anexar request/user/breadcrumbs após a captura. */
+export function protectedGatewayEvent(event: Sentry.ErrorEvent): Sentry.ErrorEvent {
+  if (event.tags?.['gateway.telemetry'] !== 'protected') return event
+  const data = event.contexts?.event
+  const safe = {
+    route: typeof data?.route === 'string' ? data.route : undefined,
+    method: typeof data?.method === 'string' ? data.method : undefined,
+    status: typeof data?.status === 'number' ? data.status : undefined,
+    latencyMs: typeof data?.latencyMs === 'number' ? data.latencyMs : undefined,
+    requestId:
+      typeof data?.requestId === 'string' && /^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(data.requestId)
+        ? data.requestId
+        : undefined,
+  }
+  return {
+    event_id: event.event_id,
+    timestamp: event.timestamp,
+    level: event.level,
+    platform: event.platform,
+    environment: event.environment,
+    release: event.release,
+    message: 'gateway.protected',
+    fingerprint: ['gateway.protected', String(safe.route ?? 'unknown'), String(safe.status ?? 0)],
+    contexts: { event: safe },
+  }
 }
 
 /** Aguarda o envio dos eventos pendentes (chamar no shutdown, best-effort). */
@@ -105,6 +133,7 @@ function captureErrorEvent(
 ): void {
   Sentry.withScope((scope) => {
     scope.setLevel('error')
+    if (message === 'gateway.protected') scope.setTag('gateway.telemetry', 'protected')
     scope.setFingerprint(fingerprint)
     if (context) scope.setContext('event', context)
     Sentry.captureMessage(message)

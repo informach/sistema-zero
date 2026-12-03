@@ -90,7 +90,19 @@ describe('Recados e envios: o handler repassa a marca ao client', () => {
     const routes = createShellRoutes({
       session: { getSession: async () => user },
       members: {
-        postTeacherMessage: anotar('postTeacherMessage'),
+        postTeacherMessage: async (...args: unknown[]) => {
+          chamadas.postTeacherMessage = args
+          return {
+            status: 200,
+            body: {
+              conversationId: threadId,
+              messageId: args[3],
+              state: 'recorded',
+              createdAt: new Date().toISOString(),
+            },
+          }
+        },
+        getTeacherThread: async () => ({ status: 200, body: { id: threadId } }),
         submitStudioProject: anotar('submitStudioProject'),
         submitPintaAsset: anotar('submitPintaAsset'),
       },
@@ -101,10 +113,13 @@ describe('Recados e envios: o handler repassa a marca ao client', () => {
   test('resposta falada nos Recados', async () => {
     const { routes, chamadas } = setup()
     const ctx = { params: Promise.resolve({ threadId }) }
-    await routes.teacherThreadReply.POST(jsonReq({ body: 'tentei de novo', spoken: true }), ctx)
-    expect(chamadas.postTeacherMessage).toEqual([threadId, 'tentei de novo', true])
-    await routes.teacherThreadReply.POST(jsonReq({ body: 'escrevi' }), ctx)
-    expect(chamadas.postTeacherMessage).toEqual([threadId, 'escrevi', false])
+    await routes.teacherThreadReply.POST(
+      jsonReq({ id: blockId, body: 'tentei de novo', spoken: true }),
+      ctx,
+    )
+    expect(chamadas.postTeacherMessage).toEqual([threadId, 'tentei de novo', true, blockId])
+    await routes.teacherThreadReply.POST(jsonReq({ id: sectionId, body: 'escrevi' }), ctx)
+    expect(chamadas.postTeacherMessage).toEqual([threadId, 'escrevi', false, sectionId])
     const invalida = await routes.teacherThreadReply.POST(
       jsonReq({ body: 'oi', spoken: 'true' }),
       ctx,
@@ -112,30 +127,45 @@ describe('Recados e envios: o handler repassa a marca ao client', () => {
     expect(invalida.status).toBe(400)
   })
 
-  test('recado falado no envio do Estúdio e do Pinta; só `true` conta', async () => {
-    const { routes, chamadas } = setup()
+  test('envio nativo preserva fala e nonce; texto no campo booleano é recusado', async () => {
+    const calls: Array<{ path: string; opts: CallOpts }> = []
+    const routes = createLearningRoutes({
+      session: { getSession: async () => user },
+      gateway: {
+        gatewayFetch: async (path, opts) => {
+          calls.push({ path, opts })
+          return { status: 200, body: { ok: true } }
+        },
+      },
+    })
     const ctx = { params: Promise.resolve({ lessonId, blockId }) }
     const project = {
       id: 'p',
       name: 'Jogo',
       files: { 'index.html': '', 'style.css': '', 'script.js': '' },
     }
-    await routes.studioSubmit.POST(
-      jsonReq({ project, message: 'olha o pulo', messageSpoken: true }),
-      ctx,
-    )
-    expect(chamadas.submitStudioProject?.[6]).toBe(true)
-    await routes.studioSubmit.POST(
-      jsonReq({ project, message: 'olha o pulo', messageSpoken: 'true' }),
-      ctx,
-    )
-    expect(chamadas.submitStudioProject?.[6]).toBe(false)
-
-    await routes.pintaSubmit.POST(
-      jsonReq({ asset: { id: 'a' }, message: 'meu dino', messageSpoken: true }),
-      ctx,
-    )
-    expect(chamadas.submitPintaAsset?.[5]).toBe(true)
+    const command = {
+      operationId: sectionId,
+      revision: 'r1',
+      project,
+      message: 'olha o pulo',
+      messageSpoken: true,
+    }
+    expect((await routes.studioSubmit.POST(jsonReq(command), ctx)).status).toBe(200)
+    expect(calls.at(-1)?.opts.body).toEqual(command)
+    expect(
+      (await routes.studioSubmit.POST(jsonReq({ ...command, messageSpoken: 'true' }), ctx)).status,
+    ).toBe(400)
+    expect(calls).toHaveLength(1)
+    const pinta = {
+      operationId: sectionId,
+      revision: 'r1',
+      asset: { id: 'a' },
+      message: 'meu dino',
+      messageSpoken: true,
+    }
+    expect((await routes.pintaSubmit.POST(jsonReq(pinta), ctx)).status).toBe(200)
+    expect(calls.at(-1)?.opts.body).toEqual(pinta)
   })
 })
 
@@ -166,9 +196,9 @@ describe('client do members: o corpo que sai para o gateway', () => {
 
   test('a resposta falada leva `spoken`; a escrita não', async () => {
     const { members, corpos } = setup()
-    await members.postTeacherMessage(threadId, 'oi', true)
-    expect(corpos.at(-1)?.body).toEqual({ body: 'oi', spoken: true })
-    await members.postTeacherMessage(threadId, 'oi')
-    expect(corpos.at(-1)?.body).toEqual({ body: 'oi' })
+    await members.postTeacherMessage(threadId, 'oi', true, blockId)
+    expect(corpos.at(-1)?.body).toEqual({ id: blockId, body: 'oi', spoken: true })
+    await members.postTeacherMessage(threadId, 'oi', false, blockId)
+    expect(corpos.at(-1)?.body).toEqual({ id: blockId, body: 'oi', spoken: false })
   })
 })

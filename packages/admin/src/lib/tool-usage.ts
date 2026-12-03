@@ -91,6 +91,22 @@ export const TOOL_CARD_ORDER: ToolCardKind[] = [
   'clube',
   'mural',
 ]
+const OFFICIAL_TOOL_NAMES: Record<ToolCardKind, string> = {
+  pensa: 'Pensa',
+  pinta: 'Pinta',
+  molda: 'Molda',
+  estudio: 'Estúdio',
+  clube: 'Clube dos Criadores',
+  mural: 'Mural dos Criadores',
+}
+/** Historical counts are about the selected person. A missing purchase is not missing history. */
+export function subjectToolUsageCards(entitlements: Parameters<typeof ownedToolCards>[0]) {
+  const snapshots = new Map(ownedToolCards(entitlements).map((card) => [card.kind, card.name]))
+  return TOOL_CARD_ORDER.map((kind) => ({
+    kind,
+    name: snapshots.get(kind) ?? OFFICIAL_TOOL_NAMES[kind],
+  }))
+}
 
 /**
  * Cartões a mostrar na ficha = as matrículas de ferramenta/comunidade da FAMÍLIA

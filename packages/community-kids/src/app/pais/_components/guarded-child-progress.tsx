@@ -5,6 +5,7 @@ import type { ParentDashboardRead } from '@sistemazero/member-shell/server/paren
 import { levelInfo } from '@/lib/level-info'
 import { ConversationCard, CurriculumProgress } from './child-progress'
 import { SkillsMonthCard } from './child-skills'
+import { GuardianGamesCard } from './guardian-games-card'
 import { LevelChip, SECONDARY_ACTION } from './parent-ui'
 
 /** Current read_progress result. A missing aggregate or refused source is never a zero report. */
@@ -100,6 +101,7 @@ export function GuardedChildProgress({ name, read }: { name: string; read: Paren
           ) : null}
         </section>
         <ConversationCard />
+        <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
       </div>
       <section className="kids-carta flex min-w-0 flex-col gap-3 p-6" aria-label="No total">
         <h2 className="sz-display text-xl">No total</h2>

@@ -1,5 +1,7 @@
+import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
 import type { CursorPos } from '../../application/cursor'
+import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../thread/thread'
 import type { ShowcasePublishedArgs } from './members-gateway.port'
 import type { StudioPublicationEvent } from './studio-event-repository.port'
@@ -22,6 +24,7 @@ export type ContentMutationScope =
     }
 
 export interface CreateThreadInput {
+  context?: HubActorIdentityContext
   id: string
   channelId: string
   authorId: string
@@ -47,6 +50,7 @@ export interface CreateThreadInput {
 
 /** Criação de um post de VITRINE (Mural) — auto-publicado pela criança (idempotente). */
 export interface CreateShowcaseThreadInput {
+  learningAuthority?: LearningPublicationAuthority
   studioEvents?: readonly StudioPublicationEvent[]
   authorAccountId?: string
   /** Persisted atomically with the thread for durable journey notification. Absent on standalone games. */
@@ -97,6 +101,7 @@ export interface MoveShowcaseThreadInput {
 
 /** Atualização do post de vitrine pela própria criança (republicar o mesmo projeto). */
 export interface UpdateShowcaseThreadInput {
+  learningAuthority?: LearningPublicationAuthority
   expectedChannelId: string
   authorId: string
   sourceKey: string
@@ -111,6 +116,7 @@ export interface UpdateShowcaseThreadInput {
 }
 
 export interface CreateCommentInput {
+  context?: HubActorIdentityContext
   id: string
   threadId: string
   expectedChannelId: string
@@ -140,6 +146,7 @@ export interface CreateCommentInput {
 export type ThreadSort = 'activity' | 'recent' | 'plays'
 
 export interface ListThreadsOpts {
+  context?: HubActorIdentityContext
   /** Vê os pendentes DESTE autor além dos visíveis (o autor vê o próprio aguardando). */
   viewerId: string
   /** Vê TODOS os pendentes (staff). */
@@ -162,6 +169,7 @@ export interface ListThreadsOpts {
 }
 
 export interface ListCommentsOpts {
+  context?: HubActorIdentityContext
   viewerId: string
   includeAllPending: boolean
   after: CursorPos | null
@@ -220,6 +228,7 @@ export interface ThreadRepository {
     playId: string,
     countHit?: boolean,
     audience?: 'adult' | 'kids',
+    context?:HubActorIdentityContext,
   ): Promise<{
     visible: boolean
     authorDisplayName: string | null
@@ -234,27 +243,12 @@ export interface ThreadRepository {
   ): Promise<{ status: ContentStatus | 'absent'; coverImageUrl: string | null }>
   /** Agregado da jornada: posts de vitrine visíveis do autor + soma das jogadas. */
   showcaseStatsByAuthor(authorId: string): Promise<{ published: number; plays: number }>
-  /**
-   * Participação Clube × Mural por autor, agregada EM LOTE no banco (GROUP BY —
-   * nunca N+1). Devolve UM item por `authorId` dado, NA ORDEM dada, com zeros/nulls
-   * quando não há atividade (régua das rotas em lote: todo id pedido volta).
-   * ⚠️ O chamador passa ids já DEDUPADOS (duplicata geraria item duplicado).
-   */
-  activityByAuthors(authorIds: string[]): Promise<AuthorActivity[]>
-  /**
-   * Posts de vitrine VISÍVEIS dos autores dados criados em `[from, to)` — report
-   * dos pais (members→hub S2S; a rota NUNCA é exposta no gateway: vazaria playIds
-   * entre famílias). Só campos não-sensíveis.
-   */
-  listShowcaseByAuthors(
-    authorIds: string[],
-    from: Date,
-    to: Date,
-  ): Promise<Array<{ authorId: string; title: string; playId: string | null; createdAt: Date }>>
+
+
   /**
    * TODOS os posts de vitrine VISÍVEIS de UM autor (perfil), mais recentes primeiro,
    * até `limit`. Alimenta a seção "Jogos publicados" do perfil público kids — inclui
-   * a CAPA (`coverImageUrl`, que a `listShowcaseByAuthors` do report dos pais omite) e
+   * a CAPA (`coverImageUrl`) e
    * NÃO tem janela (o perfil mostra a vitrine inteira, não só a semana).
    */
   listShowcaseByAuthor(
@@ -274,7 +268,7 @@ export interface ThreadRepository {
       createdAt: Date
     }>
   >
-  findThreadById(id: string): Promise<Thread | null>
+  findThreadById(id: string, context?:HubActorIdentityContext): Promise<Thread | null>
   /** O post de vitrine do PRÓPRIO autor com aquele link de jogar (qualquer estado), ou `null`. */
   findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null>
   /**
@@ -287,12 +281,20 @@ export interface ThreadRepository {
    */
   moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null>
   /** Post de vitrine (não apagado/recusado) que hoje representa o projeto. */
-  findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null>
+  findShowcaseBySourceKey(
+    sourceKey: string,
+    learningAuthority?: LearningPublicationAuthority,
+  ): Promise<Thread | null>
   /**
    * Vincula um post ANTIGO do próprio autor ao projeto (adoção): o post precisa ser
    * vitrine do autor, com aquele `playId`, sem estar apagado/recusado e sem outro vínculo.
    */
-  adoptShowcaseSource(authorId: string, playId: string, sourceKey: string): Promise<Thread | null>
+  adoptShowcaseSource(
+    authorId: string,
+    playId: string,
+    sourceKey: string,
+    learningAuthority?: LearningPublicationAuthority,
+  ): Promise<Thread | null>
   /** Thread da última reserva finalizada do autor num contexto (adoção de posts de aula antigos). */
   findFinalizedReservationThread(authorId: string, context: string): Promise<Thread | null>
   /**
@@ -310,16 +312,16 @@ export interface ThreadRepository {
    * "novas respostas nas suas conversas" (o app compara `commentCount` com um baseline
    * local). Só os próprios do autor → nunca vaza `authorId` de terceiros.
    */
-  listByAuthor(authorId: string, limit: number): Promise<Thread[]>
+  listByAuthor(authorId: string, limit: number, context?: HubActorIdentityContext): Promise<Thread[]>
   /** Página de tópicos (pinned primeiro, depois lastActivityAt desc). `hasMore` se veio `limit+1`. */
   listThreads(
     channelId: string,
     opts: ListThreadsOpts,
   ): Promise<{ items: Thread[]; hasMore: boolean }>
   /** Maior `lastActivityAt` (tópicos visíveis) por canal — alimenta o badge de novidades. */
-  latestActivityByChannel(channelIds: string[]): Promise<Map<string, Date>>
+  latestActivityByChannel(channelIds: string[], context?:HubActorIdentityContext): Promise<Map<string, Date>>
   /** Edição do tópico (concorrência otimista por `version`). `false` se conflito. */
-  updateThread(thread: Thread): Promise<boolean>
+  updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean>
 
   // ── Moderação (status/flags) ──
   /** Guard atômico; deleted/rejected de vitrine gravam a outbox de artefatos na mesma TX. */
@@ -349,10 +351,10 @@ export interface ThreadRepository {
 
   /** Cria o comentário E (mesma transação) incrementa commentCount + lastActivityAt do tópico. */
   createComment(input: CreateCommentInput): Promise<Comment>
-  findCommentById(id: string): Promise<Comment | null>
+  findCommentById(id: string, context?:HubActorIdentityContext): Promise<Comment | null>
   listComments(
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }>
-  updateComment(comment: Comment, expectedChannelId: string): Promise<boolean>
+  updateComment(comment: Comment, expectedChannelId: string, context?: HubActorIdentityContext): Promise<boolean>
 }

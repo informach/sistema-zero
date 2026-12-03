@@ -60,6 +60,7 @@ export function ConversationCard() {
 function WeekCard({ child }: { child: ChildDashboardView }) {
   const [cardGame, setCardGame] = useState<ChildWeekGameView | null>(null)
   const week = child.week
+  const gamesKnown = Array.isArray(child.games)
   const games = child.games ?? []
   const topics: LearningTopicSummary[] = child.learningTopics ?? []
   const submissions = week ? (week.submissionsSubmitted ?? week.projectsSubmitted) : 0
@@ -104,16 +105,29 @@ function WeekCard({ child }: { child: ChildDashboardView }) {
           />
           <StatTile
             icon={Gamepad2}
-            value={games.length}
-            label={games.length === 1 ? 'jogo publicado' : 'jogos publicados'}
+            value={gamesKnown ? games.length : '—'}
+            label={
+              gamesKnown
+                ? games.length === 1
+                  ? 'jogo publicado'
+                  : 'jogos publicados'
+                : 'Jogos indisponíveis'
+            }
             color="var(--level-architect)"
           />
         </div>
       ) : (
         <p className="text-muted-foreground text-sm">
-          Sem novidades nesta semana. Que tal criar junto?
+          {gamesKnown
+            ? 'Sem novidades nesta semana. Que tal criar junto?'
+            : 'Não há outras novidades nos registros disponíveis desta semana.'}
         </p>
       )}
+      {!gamesKnown ? (
+        <p className="text-muted-foreground text-sm">
+          Os jogos desta semana não estão disponíveis nesta consulta.
+        </p>
+      ) : null}
       {topics.length ? (
         <div className="rounded-2xl bg-background p-4">
           <p className="font-extrabold text-sm">O que explorou nas aulas</p>

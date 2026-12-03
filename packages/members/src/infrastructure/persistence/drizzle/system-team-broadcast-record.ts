@@ -73,11 +73,11 @@ export async function broadcastManifest(
   tx: BroadcastTransaction,
   row: typeof broadcasts.$inferSelect,
 ) {
-  const [manifest] = await tx.execute<{ hash: string; count: number }>(sql`
+  const [manifest] = await tx.execute<{ hash: string; count: number; profileIds: string[] }>(sql`
     select encode(sha256(convert_to(jsonb_build_object(
       'purpose','system_team_broadcast_manifest_v1','requestHash',${row.requestHash}::text,
       'targets',coalesce(jsonb_agg(jsonb_build_array(r.profile_id,r.profile_snapshot,r.display_name,r.conversation_id,r.message_id) order by r.profile_id),'[]'::jsonb)
-    )::text,'UTF8')),'hex') as hash,count(*)::int as count
+    )::text,'UTF8')),'hex') as hash,count(*)::int as count,coalesce(array_agg(r.profile_id order by r.profile_id),'{}'::uuid[]) as "profileIds"
     from ${recipients} r where r.broadcast_id=${row.id}::uuid`)
   if (!manifest) throw new SystemTeamBroadcastConflictError()
   return manifest
@@ -90,8 +90,7 @@ export function readBroadcastRecipient(row: typeof recipients.$inferSelect) {
   if (
     !parsed.success ||
     parsed.data.profile?.status !== 'active' ||
-    parsed.data.profile.admissionState !== 'ready' ||
-    !parsed.data.profile.custody
+    parsed.data.profile.admissionState !== 'ready'
   )
     throw new SystemTeamBroadcastConflictError()
   return parsed.data.profile

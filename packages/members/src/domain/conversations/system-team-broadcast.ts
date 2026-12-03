@@ -4,10 +4,23 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { ConversationDeliveryLifecycleRecord } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 
+export const BroadcastSelectionSchema = z
+  .strictObject({
+    profileIds: z
+      .array(IdentityUuidSchema)
+      .min(1)
+      .superRefine((ids, ctx) => {
+        if (ids.some((id, index) => index > 0 && id <= (ids[index - 1] ?? '')))
+          ctx.addIssue({ code: 'custom', message: 'A seleção precisa ser única e ordenada.' })
+      }),
+  })
+  .readonly()
 export const PrepareSystemTeamBroadcastSchema = z.strictObject({
   id: IdentityUuidSchema,
   title: z.string().trim().min(1).max(160),
   body: z.string().trim().min(1).max(8000),
+  /** Immutable server-selected cohort. Missing only from prepared historical/internal ledgers. */
+  selection: BroadcastSelectionSchema.optional(),
   /** Supplied by the trusted staff boundary, never taken as proof of authorship. */
   authorName: z.string().max(200).nullable(),
   audience: z.discriminatedUnion('kind', [
@@ -47,6 +60,9 @@ export type SystemTeamBroadcastCancellation =
   | 'profile_erased'
   | 'author_removed'
   | 'cancelled_by_author'
+  | 'license_ended'
+  | 'course_unavailable'
+  | 'learning_locked'
 export interface SystemTeamBroadcastPreview {
   id: string
   state: 'draft' | 'confirmed' | 'cancelled'

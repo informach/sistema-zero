@@ -1,3 +1,6 @@
+import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
+import { HubSubjectClassificationRequiredError, sameHubSubject, hubSubjectSnapshot } from '../../../domain/identity/hub-general-context'
+import { withGeneralHubOperation, recordGeneralContentSubject, readGeneralContentSubject, requireGeneralContentSubject } from './general-subject-context'
 import { and, eq, inArray } from 'drizzle-orm'
 import type { Attachment } from '../../../domain/attachment/attachment'
 import type {
@@ -27,53 +30,46 @@ function toDomain(r: AttachmentRow): Attachment {
 }
 
 export class DrizzleAttachmentRepository implements AttachmentRepository {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Database, private readonly readContext?:HubActorIdentityContext) {}
 
   async create(input: CreateAttachmentInput): Promise<Attachment> {
-    const [row] = await this.db
-      .insert(attachments)
-      .values({
-        id: input.id,
-        ownerId: input.ownerId,
-        threadId: null,
-        commentId: null,
-        kind: input.kind,
-        storageRef: input.storageRef,
-        mime: input.mime,
-        sizeBytes: input.sizeBytes,
-        originalName: input.originalName,
-        status: 'pending_upload',
-        createdAt: input.now,
-      })
-      .returning()
-    if (!row) throw new Error('Falha ao registrar anexo')
-    return toDomain(row)
+    return withGeneralHubOperation(this.db,input.context,input.ownerId,async scope=>{
+      await scope.budget()
+      const [row]=await scope.tx.insert(attachments).values({id:input.id,ownerId:input.ownerId,threadId:null,commentId:null,kind:input.kind,storageRef:input.storageRef,mime:input.mime,sizeBytes:input.sizeBytes,originalName:input.originalName,status:'pending_upload',createdAt:input.now}).returning()
+      if(!row)throw new HubSubjectClassificationRequiredError()
+      await recordGeneralContentSubject(scope,{kind:'attachment',id:row.id},input.now)
+      return {...toDomain(row),ownerSubject:scope.subject}
+    })
   }
 
-  async findById(id: string): Promise<Attachment | null> {
-    const [row] = await this.db.select().from(attachments).where(eq(attachments.id, id)).limit(1)
-    return row ? toDomain(row) : null
+  async findById(id: string, context?:HubActorIdentityContext): Promise<Attachment | null> {
+    return withGeneralHubOperation(this.db,context??this.readContext,undefined,async scope=>{
+      await scope.budget()
+      const [row]=await scope.tx.select().from(attachments).where(eq(attachments.id,id)).limit(1)
+      if(!row)return null
+      await scope.budget()
+      const subject=await readGeneralContentSubject(scope.tx,{kind:'attachment',id:row.id})
+      if(subject&&subject.subjectId!==row.ownerId)throw new HubSubjectClassificationRequiredError()
+      return {...toDomain(row),ownerSubject:subject}
+    })
   }
 
-  async findOwnedPending(ownerId: string, ids: string[]): Promise<Attachment[]> {
-    if (ids.length === 0) return []
-    const rows = await this.db
-      .select()
-      .from(attachments)
-      .where(
-        and(
-          eq(attachments.ownerId, ownerId),
-          eq(attachments.status, 'pending_upload'),
-          inArray(attachments.id, ids),
-        ),
-      )
-    return rows.map(toDomain)
+  async findOwnedPending(ownerId:string,ids:string[],context?:HubActorIdentityContext):Promise<Attachment[]>{
+    return withGeneralHubOperation(this.db,context,ownerId,async scope=>{
+      if(!ids.length)return []
+      await scope.budget()
+      const rows=await scope.tx.select().from(attachments).where(and(eq(attachments.ownerId,ownerId),eq(attachments.status,'pending_upload'),inArray(attachments.id,ids)))
+      for(const row of rows)await requireGeneralContentSubject(scope.tx,{kind:'attachment',id:row.id},scope.subject)
+      return rows.map(row=>({...toDomain(row),ownerSubject:scope.subject}))
+    })
   }
 
-  async listByThreadIds(threadIds: string[]): Promise<Map<string, Attachment[]>> {
+  async listByThreadIds(threadIds: string[], context?:HubActorIdentityContext): Promise<Map<string, Attachment[]>> {
+    return withGeneralHubOperation(this.db,context??this.readContext,undefined,async scope=>{
     const result = new Map<string, Attachment[]>()
     if (threadIds.length === 0) return result
-    const rows = await this.db
+    await scope.budget()
+    const rows = await scope.tx
       .select()
       .from(attachments)
       .where(and(inArray(attachments.threadId, threadIds), eq(attachments.status, 'ready')))
@@ -85,12 +81,15 @@ export class DrizzleAttachmentRepository implements AttachmentRepository {
       result.set(r.threadId, list)
     }
     return result
+    })
   }
 
-  async listByCommentIds(commentIds: string[]): Promise<Map<string, Attachment[]>> {
+  async listByCommentIds(commentIds: string[], context?:HubActorIdentityContext): Promise<Map<string, Attachment[]>> {
+    return withGeneralHubOperation(this.db,context??this.readContext,undefined,async scope=>{
     const result = new Map<string, Attachment[]>()
     if (commentIds.length === 0) return result
-    const rows = await this.db
+    await scope.budget()
+    const rows = await scope.tx
       .select()
       .from(attachments)
       .where(and(inArray(attachments.commentId, commentIds), eq(attachments.status, 'ready')))
@@ -102,5 +101,6 @@ export class DrizzleAttachmentRepository implements AttachmentRepository {
       result.set(r.commentId, list)
     }
     return result
+    })
   }
 }

@@ -13,8 +13,15 @@ import {
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { and, eq, sql } from 'drizzle-orm'
 import { StudioSealedWriteError } from '../../../domain/creations/studio-sealed-write'
+import {
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  insertStudioHead,
+  LEGACY_CREATION_STORE,
+  studioHeadConflict,
+} from './creation-sql-store'
 import type { Database } from './db'
-import { accountDeletionFences, studioSealedHeads } from './schema'
+import { accountDeletionFences } from './schema'
 
 export type StudioSealOwner = StudioSealedTicket['scope']
 type VisibleRow = {
@@ -43,12 +50,15 @@ export function studioHead(
 export async function studioGeneration(
   db: Pick<Database, 'select'>,
   owner: Omit<StudioSealOwner, 'accountId'> & { accountId?: string },
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const studioSealedHeads = selection.tables.studioHeads
   const [entry] = await db
     .select({ generation: studioSealedHeads.generation, accountId: studioSealedHeads.accountId })
     .from(studioSealedHeads)
     .where(
       and(
+        creationStoreSubject(selection, 'studioHeads'),
         eq(studioSealedHeads.userId, owner.userId),
         eq(studioSealedHeads.audience, owner.audience),
         eq(studioSealedHeads.itemId, owner.itemId),
@@ -164,12 +174,10 @@ export async function publishStudioGeneration(
   db: Pick<Database, 'insert'>,
   owner: StudioSealOwner,
   generation: string,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  await db
-    .insert(studioSealedHeads)
-    .values({ ...owner, generation })
-    .onConflictDoUpdate({
-      target: [studioSealedHeads.userId, studioSealedHeads.audience, studioSealedHeads.itemId],
-      set: { generation },
-    })
+  await insertStudioHead(db, selection, { ...owner, generation }).onConflictDoUpdate({
+    target: studioHeadConflict(selection),
+    set: { generation },
+  })
 }

@@ -1,3 +1,5 @@
+import { historicalReport } from '../support/historical-report-fixture'
+import {HubSubjectSnapshotSchema} from '../../src/domain/identity/hub-general-context'
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AccessConfig } from '../../src/domain/access/access-config'
@@ -114,13 +116,7 @@ describe('moderação', () => {
       (await (await postThread(ctx, adult.channelId, adminHeaders())).json()) as { id: string }
     ).id
     for (const targetId of [kidsReportTarget, adultReportTarget]) {
-      const report = await ctx.app.handle(
-        jsonRequest('POST', `/hub/threads/${targetId}/report`, {
-          headers: studentHeaders(randomUUID()),
-          body: { reason: 'revisar' },
-        }),
-      )
-      expect(report.status).toBe(200)
+      await historicalReport(ctx,targetId,studentHeaders(randomUUID()),'revisar')
     }
     ctx.threadRepo.threads = ctx.threadRepo.threads.filter(
       (thread) => thread.id !== kidsReportTarget,
@@ -173,7 +169,7 @@ describe('moderação', () => {
           ctx,
           channelId,
           studentHeaders(parentAuthor, {
-            'x-auth-account-id': parentAuthor,
+            'x-auth-kids-context':'student','x-auth-account-id': parentAuthor,
             'x-auth-user-name': 'Lia',
           }),
         )
@@ -205,7 +201,7 @@ describe('moderação', () => {
         await ctx.app.handle(
           jsonRequest('POST', `/hub/threads/${threadId}/comments`, {
             headers: studentHeaders(targetAuthor, {
-              'x-auth-account-id': accountId,
+              'x-auth-kids-context':'student','x-auth-account-id': accountId,
               'x-auth-user-name': 'Nina',
             }),
             body: { body: 'Minha resposta completa', replyToId: replyId },
@@ -248,7 +244,8 @@ describe('moderação', () => {
     expect(pending.items).toHaveLength(1)
     expect(pending.items[0]).toMatchObject({
       id: targetId,
-      authorAccountId: accountId,
+      authorAccountId: null,
+      authorKind:'learner_profile',
       authorDisplayName: 'Nina',
       attachments: [{ id: attachmentId, originalName: 'desenho.png' }],
       context: {
@@ -261,7 +258,7 @@ describe('moderação', () => {
     })
   })
 
-  test('falha de auditoria não transforma aprovação aplicada em 500', async () => {
+  test('serviço legado isolado mantém best-effort; não é o decisor das rotas nativas', async () => {
     const ctx = buildApp()
     const { channelId } = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
@@ -275,10 +272,9 @@ describe('moderação', () => {
       throw new Error('auditoria indisponível')
     }
 
-    const approve = await ctx.app.handle(
-      jsonRequest('POST', `/hub/admin/threads/${threadId}/approve`, { headers: adminHeaders() }),
-    )
-    expect(approve.status).toBe(200)
+    // A autoridade/falha atômica nova é provada por SQL em general-subjects.test.ts.
+    const approve=await ctx.legacyModerationProtocol.approveThread('11111111-1111-1111-1111-111111111111',threadId)
+    expect(approve).toEqual({ok:true})
     expect((await ctx.threadRepo.findThreadById(threadId))?.status).toBe('visible')
   })
 
@@ -308,16 +304,7 @@ describe('moderação', () => {
 
     const reporterId = randomUUID()
     const reporterAccountId = randomUUID()
-    const report = await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${threadId}/report`, {
-        headers: studentHeaders(reporterId, {
-          'x-auth-account-id': reporterAccountId,
-          'x-auth-user-name': 'Luna',
-        }),
-        body: { reason: 'spam' },
-      }),
-    )
-    expect(report.status).toBe(200)
+    await historicalReport(ctx,threadId,studentHeaders(reporterId,{'x-auth-kids-context':'student','x-auth-account-id':reporterAccountId,'x-auth-user-name':'Luna'}),'spam')
 
     const list = (await (
       await ctx.app.handle(
@@ -341,7 +328,8 @@ describe('moderação', () => {
     }
     expect(list.total).toBe(1)
     expect(list.items[0]).toMatchObject({
-      reporterAccountId,
+      reporterAccountId:null,
+      reporterKind:'learner_profile',
       reporterDisplayName: 'Luna',
       content: {
         id: threadId,
@@ -368,12 +356,7 @@ describe('moderação', () => {
         id: string
       }
     ).id
-    await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${threadId}/report`, {
-        headers: studentHeaders(randomUUID()),
-        body: { reason: 'conteúdo removido' },
-      }),
-    )
+    await historicalReport(ctx,threadId,studentHeaders(randomUUID()),'conteúdo removido')
     ctx.threadRepo.threads = ctx.threadRepo.threads.filter((thread) => thread.id !== threadId)
 
     const list = (await (
@@ -489,7 +472,7 @@ describe('moderação', () => {
     await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes', {
         headers: adminHeaders(),
-        body: { userId: user, spaceId },
+        body: { subject:{kind:'adult_account',accountId:user}, spaceId },
       }),
     )
     const mutedPost = await postThread(ctx, channelId, studentHeaders(user))
@@ -506,7 +489,7 @@ describe('moderação', () => {
     await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes/remove', {
         headers: adminHeaders(),
-        body: { userId: user, spaceId },
+        body: { subject:{kind:'adult_account',accountId:user}, spaceId },
       }),
     )
     expect((await postThread(ctx, channelId, studentHeaders(user))).status).toBe(201)
@@ -516,7 +499,7 @@ describe('moderação', () => {
     await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/bans', {
         headers: adminHeaders(),
-        body: { userId: banned, spaceId },
+        body: { subject:{kind:'adult_account',accountId:banned}, spaceId },
       }),
     )
     expect((await postThread(ctx, channelId, studentHeaders(banned))).status).toBe(403)
@@ -645,7 +628,7 @@ describe('moderação', () => {
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes', {
         headers: adminHeaders(),
-        body: { userId: randomUUID(), spaceId, expiresAt: 'not-a-date' },
+        body: { subject:{kind:'adult_account',accountId:randomUUID()}, spaceId, expiresAt: 'not-a-date' },
       }),
     )
     expect(res.status).toBe(400)
@@ -670,6 +653,8 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
       idempotencyKey: randomUUID(),
       now: new Date(),
     })
+    thread.authorAccountId=ctx.members.fixtureCreatorAccountId
+    thread.authorSubject=HubSubjectSnapshotSchema.parse({subjectKind:'learner_profile',subjectId:authorId,creatorAccountSnapshotId:ctx.members.fixtureCreatorAccountId,subjectCreatedAt:'2020-01-01T00:00:00.123456Z'})
     return thread
   }
 

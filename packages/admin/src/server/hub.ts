@@ -86,10 +86,11 @@ export function threadAction(
   id: string,
   action: string,
   reason?: string,
+  operationId?: string,
 ): Promise<GatewayResponse<unknown>> {
   return gatewayFetch(`/hub/admin/threads/${enc(id)}/${enc(action)}`, {
     method: 'POST',
-    ...(reason ? { body: { reason } } : {}),
+    body:{...(reason?{reason}:{}),...(operationId?{operationId}:{})},
   })
 }
 /** Ação por comentário: approve|reject|hide|delete. */
@@ -97,10 +98,11 @@ export function commentAction(
   id: string,
   action: string,
   reason?: string,
+  operationId?: string,
 ): Promise<GatewayResponse<unknown>> {
   return gatewayFetch(`/hub/admin/comments/${enc(id)}/${enc(action)}`, {
     method: 'POST',
-    ...(reason ? { body: { reason } } : {}),
+    body:{...(reason?{reason}:{}),...(operationId?{operationId}:{})},
   })
 }
 export function listReports(p: {

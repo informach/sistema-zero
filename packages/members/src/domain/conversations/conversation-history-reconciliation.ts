@@ -25,6 +25,8 @@ export type ConversationReconciliationIssue =
 
 export interface ConversationHistoryReconciliationItem {
   conversationId: string
+  /** Authorized removal is neither missing-data corruption nor a capability to reactivate. */
+  erasure?: { operationId: string; purgedAt: string }
   issues: ConversationReconciliationIssue[]
   sourceHash: string | null
   expectedTargetHash: string | null

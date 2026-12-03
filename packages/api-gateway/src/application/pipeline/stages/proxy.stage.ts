@@ -9,6 +9,7 @@ import type {
 } from '../../../infrastructure/config/gateway-config.schema'
 import { sanitizeRequestHeaders } from '../../../infrastructure/proxy/header-rules'
 import type { ProxyEngine } from '../../../infrastructure/proxy/proxy-engine'
+import { telemetryRequestId } from '../route-telemetry'
 import type { GatewayContext, Stage } from '../stage.port'
 
 /** Deriva a chave de afinidade (sticky) conforme a config da rota. */
@@ -50,12 +51,13 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
         clientIp: ctx.clientIp,
         proto: ctx.url.protocol.replace(/:$/, ''),
         host: ctx.url.host,
-        requestId: ctx.requestId,
+        requestId: telemetryRequestId(ctx),
         via: deps.via,
         traceparent: ctx.traceparent,
       })
 
       const result = await deps.engine.proxy({
+        logger: ctx.logger,
         serviceId: route.service,
         targets,
         lb: deps.getLoadBalancer(route.id),
@@ -75,7 +77,7 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
           perTryTimeoutMs: service.retry.perTryTimeoutMs,
           budgetMs: service.retry.budgetMs,
         },
-        requestId: ctx.requestId,
+        requestId: telemetryRequestId(ctx),
       })
       ctx.upstreamTarget = result.targetId
       ctx.attempts = result.attempts
