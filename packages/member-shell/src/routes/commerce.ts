@@ -109,9 +109,7 @@ const isPlanosOrigin = (origin: SellableOrigin) =>
  * Quem compra: a própria conta (sem suporte, sem perfil; no Kids, o responsável), revalidada no
  * `/auth/me`. `null` = não pode comprar aqui.
  */
-function createCommerceAccount(
-  deps: Pick<CommerceRouteDeps, 'session' | 'auth' | 'audience'>,
-) {
+function createCommerceAccount(deps: Pick<CommerceRouteDeps, 'session' | 'auth' | 'audience'>) {
   return async function account(): Promise<CommerceActor | NextResponse | null> {
     const session = await deps.session.getSession()
     if (

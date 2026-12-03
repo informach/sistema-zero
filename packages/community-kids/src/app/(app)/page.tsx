@@ -58,22 +58,22 @@ export default async function HomePage() {
   // pós-hidratação (waterfall); agora entram no Promise.all do servidor.
   const [{ status }, gam, missions, avatarRes, showcaseRes, challengeAccess, liveToday, walls] =
     await Promise.all([
-    Promise.resolve(collection),
-    getGamificationReadonly({ withRanking: true }),
-    getMissionsReadonly(),
-    // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
-    // com a busca do layout — segue 1 ida ao gateway por render).
-    getAvatarReadonly(),
-    // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
-    shell.hub.myShowcaseStatsReadonly().catch(() => null),
-    // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
-    checkChallengeAccessReadonly().catch(() => null),
-    // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
-    loadLiveTodayReadonly(shell.gateway),
-    // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
-    // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
-    getMyWallsReadonly(),
-  ])
+      Promise.resolve(collection),
+      getGamificationReadonly({ withRanking: true }),
+      getMissionsReadonly(),
+      // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
+      // com a busca do layout — segue 1 ida ao gateway por render).
+      getAvatarReadonly(),
+      // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
+      shell.hub.myShowcaseStatsReadonly().catch(() => null),
+      // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
+      checkChallengeAccessReadonly().catch(() => null),
+      // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
+      loadLiveTodayReadonly(shell.gateway),
+      // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
+      // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
+      getMyWallsReadonly(),
+    ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = nativeCourses
   // Home = superfície de AÇÃO: só cursos LIBERADOS pela jornada (os travados —

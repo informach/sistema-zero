@@ -67,7 +67,12 @@ describe('BFF da entrega do Molda', () => {
 
   test('POST repassa o pedido com a operação, a revisão, o recado, a impressão e a marca falada', async () => {
     const { routes, envios } = setup()
-    const corpo = { ...entrega, message: 'x'.repeat(1000), messageSpoken: true, fingerprint: FINGERPRINT }
+    const corpo = {
+      ...entrega,
+      message: 'x'.repeat(1000),
+      messageSpoken: true,
+      fingerprint: FINGERPRINT,
+    }
     const res = await routes.moldaSubmit.POST(jsonReq(corpo), ctx)
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ submittedAt: 'x' })

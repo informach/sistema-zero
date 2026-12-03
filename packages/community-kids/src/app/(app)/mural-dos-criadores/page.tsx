@@ -14,9 +14,8 @@ export const dynamic = 'force-dynamic'
  */
 export default async function MuralPage() {
   // Posse do Estúdio Completo + RANK do aluno → "Fazer a minha versão" (remix) nos
-  // cards (`loadRemixTier`, a mesma régua do mural de cada instituição, lote 17). O tema do
-  // DESAFIO do mês alimenta a prateleira do topo — visível a quem vê o Mural (participar é que
-  // exige Clube+Estúdio; ver não).
+  // cards (`loadRemixTier`). O tema do DESAFIO do mês alimenta a prateleira do topo — visível a
+  // quem vê o Mural (participar é que exige Clube+Estúdio; ver não).
   const [session, challengeRes, remixTier] = await Promise.all([
     getSession(),
     getChallengeReadonly().catch(() => null),

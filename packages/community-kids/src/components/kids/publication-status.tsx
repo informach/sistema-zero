@@ -9,8 +9,8 @@ export function PublicationStatus({
 }: {
   state: 'pending' | 'delivered'
   /**
-   * Para onde "Abrir o Mural" leva (lote 17): o mural da instituição para quem não lê o Mural dos
-   * Criadores pelo degrau da conta; `null` tira o link (nenhum mural para abrir).
+   * Para onde "Abrir o Mural" leva (lote 17): `null` tira o link para quem não lê o Mural dos
+   * Criadores pelo degrau da conta (nenhum mural para abrir).
    */
   muralHref?: string | null
 }) {

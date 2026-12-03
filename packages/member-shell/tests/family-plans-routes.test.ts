@@ -16,7 +16,7 @@ import { createFamilyPlanReads } from '../src/server/family-plans'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
 /**
- * O BFF da tela Planos e do "Tenho um código" (Famílias e Escolas, lote 15; contrato
+ * O BFF da tela Planos (Famílias e Escolas, lote 15; contrato
  * `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 4.5, 8.9, 9.3 e 11.3). O funil e o
  * payments são falsos: aqui se confere o que o BFF manda, o que ele aceita do navegador e o que ele
  * devolve.

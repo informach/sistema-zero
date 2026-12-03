@@ -104,11 +104,7 @@ export function CommunityFrame({
         main
       )}
       {app ? (
-        <CommunityTabs
-          lesson={lesson}
-          unread={unread}
-          arquipelagoLiberado={arquipelagoLiberado}
-        />
+        <CommunityTabs lesson={lesson} unread={unread} arquipelagoLiberado={arquipelagoLiberado} />
       ) : null}
       {focus ? (
         // O menu só existe do `lg` para cima, e a alça também (por CSS: medir a janela no

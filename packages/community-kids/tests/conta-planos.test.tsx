@@ -302,9 +302,9 @@ describe('lote 15: de onde vem o acesso de cada filho', () => {
     // O plano pelo código diz a instituição que dá o preço (a da elegibilidade do funil).
     for (const card of cards)
       expect(card.textContent).toContain('Entra pelo seu plano, com o código da Clínica Girassol.')
-    expect(lib.childAccessLine(options({ eligibility: { codePlan: 'no', institutions: [] } }))).toBe(
-      'Entra pelo seu plano pelo código.',
-    )
+    expect(
+      lib.childAccessLine(options({ eligibility: { codePlan: 'no', institutions: [] } })),
+    ).toBe('Entra pelo seu plano pelo código.')
     expect(page().includes('Ver a inscrição')).toBe(false)
     expect(screen.queryAllByRole('link').length).toBe(0)
     expect(page().includes('Nada foi apagado')).toBe(false)
@@ -472,9 +472,7 @@ describe('lote 16: a Conta e a tela Planos com o plano de cortesia da instituiç
   })
 
   test('a linha de cada filho e o recado dos alvos', () => {
-    expect(lib.childAccessLine(courtesyView())).toBe(
-      'Entra pelo plano de cortesia.',
-    )
+    expect(lib.childAccessLine(courtesyView())).toBe('Entra pelo plano de cortesia.')
     const manualQuote = manualTargets[0] ?? quote({ offerSlug: 'x', reason: 'manual-plan' })
     expect(lib.notAllowedMessage(manualQuote, DECEMBER, COURTESY_CURRENT)).toBe(
       'O seu plano é uma cortesia da instituição. Para trocar de plano, fale com o Atendimento.',
@@ -524,14 +522,7 @@ describe('lote 16: a Conta e a tela Planos com o plano de cortesia da instituiç
     OFFERS.communityAnnual.slug,
   ].map((offerSlug) => quote({ offerSlug, mode: 'purchase', reason: null }))
   const showPlanos = (view: ReturnType<typeof options>) =>
-    render(
-      <PlanosClient
-        view={view}
-        maxProfiles={MAX}
-        childNames={['Theo']}
-        profileLimit={2}
-      />,
-    )
+    render(<PlanosClient view={view} maxProfiles={MAX} childNames={['Theo']} profileLimit={2} />)
   const ENDING_TEXT =
     'A cortesia da instituição termina em 31 de dezembro. Para continuar, assine um plano.'
 

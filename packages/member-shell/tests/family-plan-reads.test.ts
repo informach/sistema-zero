@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
-import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 import { createFamilyPlanAccountReads } from '../src/server/family-plan-reads'
+import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
 /** As leituras do servidor que a Conta e a tela Planos fazem direto nos serviços. */
 

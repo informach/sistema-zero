@@ -15,10 +15,9 @@ import {
 } from './members'
 
 /**
- * A régua do "Fazer a minha versão" (remix) nos cartões de um mural: a posse do Estúdio Completo E
- * a jornada com o Estúdio livre e a paleta do currículo. É a MESMA do Mural dos Criadores e do
- * mural de cada instituição (lote 17, seção 8). Best-effort: um soluço em qualquer leitura só
- * esconde o botão (`null`), porque o produto é vendido à parte.
+ * A régua do "Fazer a minha versão" (remix) nos cartões do Mural dos Criadores: a posse do Estúdio
+ * Completo E a jornada com o Estúdio livre e a paleta do currículo. Best-effort: um soluço em
+ * qualquer leitura só esconde o botão (`null`), porque o produto é vendido à parte.
  */
 export async function loadRemixTier(): Promise<RemixTier | null> {
   const [studioRes, gamRes, unlocksRes, python] = await Promise.all([
