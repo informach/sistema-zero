@@ -78,12 +78,12 @@ describe('Sessão de perfil — acesso pela CONTA, dados pelo PERFIL', () => {
     expect(a.status).toBe(200)
     expect(a.body.total).toBe(2)
     expect(a.body.me).toMatchObject({ position: 1, isMe: true })
-    expect(a.body.items.map((i: { position: number; isMe: boolean }) => [i.position, i.isMe])).toEqual(
-      [
-        [1, true],
-        [2, false],
-      ],
-    )
+    expect(
+      a.body.items.map((i: { position: number; isMe: boolean }) => [i.position, i.isMe]),
+    ).toEqual([
+      [1, true],
+      [2, false],
+    ])
     const b = await rank(prof(PROFILE_B))
     expect(b.status).toBe(200)
     expect(b.body.total).toBe(2)

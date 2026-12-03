@@ -74,9 +74,7 @@ test('adulto compra e salva avatar/espaço com seu saldo, sem alterar inventári
   expect((await request('room/items/sofa/buy', 'kids', 'POST', undefined, 'adult')).status).toBe(
     402,
   )
-  expect(
-    AvatarView.parse(await (await request('avatar', 'kids')).json()).balance,
-  ).toBe(100)
+  expect(AvatarView.parse(await (await request('avatar', 'kids')).json()).balance).toBe(100)
   expect((await request('room/items/sofa/buy', 'kids', 'POST')).status).toBe(200)
   const state = { theme: 'aconchego', placedItems: [{ itemId: 'sofa', x: 2, y: 2 }], pet: null }
   const adultRoom = RoomView.parse(await (await request('room', 'adult', 'PUT', state)).json())

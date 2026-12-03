@@ -114,12 +114,7 @@ const enviarCru = (app: App, lessonId: string, blockId: string, body: unknown) =
  * A entrega como o bloco de desenho a faz hoje: o comando leva o nonce da operação e a revisão
  * PUBLICADA do bloco (a mesma que o GET da aula devolve).
  */
-const enviar = async (
-  app: App,
-  lessonId: string,
-  blockId: string,
-  body: Record<string, unknown>,
-) =>
+const enviar = async (app: App, lessonId: string, blockId: string, body: Record<string, unknown>) =>
   enviarCru(app, lessonId, blockId, {
     operationId: randomUUID(),
     revision: await lessonBlockRevisionForTest(app, blockId),
@@ -199,7 +194,10 @@ describe('bloco Pinta — entrega', () => {
       asset: DESENHO_DA_CRIANCA,
     })
     expect(semRevisao.status).toBe(400)
-    const semNonce = await enviarCru(app, lessonId, blockId, { revision, asset: DESENHO_DA_CRIANCA })
+    const semNonce = await enviarCru(app, lessonId, blockId, {
+      revision,
+      asset: DESENHO_DA_CRIANCA,
+    })
     expect(semNonce.status).toBe(400)
 
     expect((await readJson(await carregar(app, lessonId, blockId))).asset).toBeNull()

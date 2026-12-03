@@ -208,16 +208,27 @@ export function canonicalConversationRoutes(deps: {
         })
       },
       {
-        body: z.strictObject({
-          id: IdentityUuidSchema,
-          subject: LearningSubjectSchema,
-          contextType: z.enum(['studio_submission', 'general']),
-          contextRef: z.string().min(1).max(500).nullable(),
-          courseId: IdentityUuidSchema.nullable(),
-          lessonId: IdentityUuidSchema.nullable(),
-          title: z.string().nullable(),
-          body: z.string().trim().min(1).max(8000),
-        }),
+        body: z
+          .strictObject({
+            id: IdentityUuidSchema,
+            subject: LearningSubjectSchema,
+            contextType: z.enum(['studio_submission', 'general']),
+            contextRef: z.string().min(1).max(500).nullable(),
+            courseId: IdentityUuidSchema.nullable(),
+            lessonId: IdentityUuidSchema.nullable(),
+            title: z.string().nullable(),
+            body: z.string().trim().min(1).max(8000),
+          })
+          // A mesma regra do comando do serviço, já na borda: Entrega sem a referência do bloco
+          // (ou recado geral com referência) é entrada inválida (400), não erro interno.
+          .superRefine((value, ctx) => {
+            if ((value.contextType === 'general') !== (value.contextRef === null))
+              ctx.addIssue({
+                code: 'custom',
+                path: ['contextRef'],
+                message: 'Referência incompatível com o contexto.',
+              })
+          }),
       },
     )
     .get(

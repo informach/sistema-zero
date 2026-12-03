@@ -162,7 +162,11 @@ describe('ranking e liga gerais fora do acesso da conta (lote 12)', () => {
       // Sem pedir o ranking a gamificação responde, e sem o aviso de plano.
       const plain = await get(ctx.app, '/members/gamification/me?audience=kids')
       expect(plain.status).toBe(200)
-      const own = (await plain.json()) as { xp: number; ranking?: unknown; rankingNotInPlan?: boolean }
+      const own = (await plain.json()) as {
+        xp: number
+        ranking?: unknown
+        rankingNotInPlan?: boolean
+      }
       expect(own.xp).toBe(0)
       expect(own.ranking).toBeUndefined()
       expect(own.rankingNotInPlan).toBeUndefined()

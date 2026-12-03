@@ -184,6 +184,18 @@ export class LearnerSectionProgressionService {
     return inspection
   }
 
+  /**
+   * Regra da ENTREGA sobre a inspeção já capturada por `assertBlock`: só a parte final do
+   * projeto, aberta, recebe o envio (423 fora dela). Fica separada para o chamador responder
+   * antes o 404 do bloco de outro tipo, sem ler os fatos da aula duas vezes.
+   */
+  assertSubmissionBlock(
+    inspection: Awaited<ReturnType<LearnerSectionProgressionService['inspectCaptured']>>,
+    blockInput: string,
+  ) {
+    this.assertInspectedBlock(inspection, IdentityUuidSchema.parse(blockInput), true)
+  }
+
   private assertInspectedBlock(
     inspection: Awaited<ReturnType<LearnerSectionProgressionService['inspectCaptured']>>,
     blockId: string,

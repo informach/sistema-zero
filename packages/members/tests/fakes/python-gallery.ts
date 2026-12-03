@@ -7,12 +7,7 @@ import { createStudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-cat
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
-import {
-  buildApp,
-  grantLifetime,
-  LEARNING_TEST_INTERNAL_TOKEN,
-  seedSampleCourse,
-} from '../helpers'
+import { buildApp, grantLifetime, LEARNING_TEST_INTERNAL_TOKEN, seedSampleCourse } from '../helpers'
 import { galleryPythonSourceFixture, PNG } from './gallery-python-source'
 import { controlledPythonValidation } from './python-execution-evidence'
 

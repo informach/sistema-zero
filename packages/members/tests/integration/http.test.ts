@@ -169,8 +169,10 @@ describe('Members HTTP — consumo do aluno', () => {
           headers,
         }),
       )
-    // A conta adulta sozinha (sem o perfil) não vira aluna do curso Kids, mesmo com a matrícula.
-    expect((await complete(authHeaders())).status).toBe(403)
+    // Com a matrícula vigente o perfil abre o curso; a conta adulta sozinha (sem o perfil) não
+    // vira aluna do curso Kids, mesmo sendo a dona da matrícula.
+    expect((await get(app, `/members/courses/${course.slug}`, kidHeaders)).status).toBe(200)
+    expect((await get(app, `/members/courses/${course.slug}`, authHeaders())).status).toBe(403)
     const completed = await complete(kidHeaders)
     expect(completed.status).toBe(200)
 

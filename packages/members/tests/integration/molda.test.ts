@@ -92,12 +92,7 @@ const enviarCru = (app: App, lessonId: string, blockId: string, body: unknown) =
  * A entrega como o bloco 3D a faz hoje: o comando leva o nonce da operação e a revisão PUBLICADA
  * do bloco (a mesma que o GET da aula devolve).
  */
-const enviar = async (
-  app: App,
-  lessonId: string,
-  blockId: string,
-  body: Record<string, unknown>,
-) =>
+const enviar = async (app: App, lessonId: string, blockId: string, body: Record<string, unknown>) =>
   enviarCru(app, lessonId, blockId, {
     operationId: randomUUID(),
     revision: await lessonBlockRevisionForTest(app, blockId),
@@ -155,7 +150,8 @@ describe('bloco Molda — entrega', () => {
 
     expect((await enviarCru(app, lessonId, blockId, { scene: MODELO })).status).toBe(400)
     expect(
-      (await enviarCru(app, lessonId, blockId, { operationId: randomUUID(), scene: MODELO })).status,
+      (await enviarCru(app, lessonId, blockId, { operationId: randomUUID(), scene: MODELO }))
+        .status,
     ).toBe(400)
     expect((await enviarCru(app, lessonId, blockId, { revision, scene: MODELO })).status).toBe(400)
 

@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { AccessDeniedError as ExperimentAccessDenied } from '../src/domain/entitlement/entitlement.errors'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import {
   canonicalHmacMessage,
@@ -615,13 +614,6 @@ export function buildApp(
         const context = await storage.resolve(),
           window = captureLearningStorageWindow(context, clock),
           source = entitlement.toSnapshot()
-        // EXPERIMENT namespace rule
-        if (
-          !actor.privileged &&
-          (context.kind === 'learner_profile') !==
-            (course.audience === 'kids' && course.learner !== 'parents')
-        )
-          throw new AccessDeniedError()
         lifecycleFixture.observe(context)
         return {
           context: {

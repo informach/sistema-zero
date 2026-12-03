@@ -173,14 +173,8 @@ export class LearnerSubmissionService {
     }
     const qualify = async () => {
       signal.throwIfAborted()
-      // `submission = true`: a entrega só entra pela parte final do projeto, já aberta (423 fora
-      // dela), como no serviço legado. Estar acessível como espaço de trabalho não basta.
-      const { facts } = await this.deps.sections.assertBlock(
-          scope.context,
-          scope.lesson,
-          blockId,
-          true,
-        ),
+      const inspection = await this.deps.sections.assertBlock(scope.context, scope.lesson, blockId),
+        { facts } = inspection,
         block = scope.lesson.blocks.find((item) => item.id === blockId),
         content = block?.content
       if (
@@ -196,6 +190,10 @@ export class LearnerSubmissionService {
         hasComingSoonBlock(scope.lesson.blocks)
       )
         throw submissionBlockNotFoundError(captured.kind)
+      // A entrega só entra pela parte final do projeto, já aberta (423 fora dela), como no
+      // serviço legado: estar acessível como espaço de trabalho não basta. Vem DEPOIS do 404 do
+      // bloco de outro tipo, na mesma ordem de antes.
+      this.deps.sections.assertSubmissionBlock(inspection, blockId)
       if (block.contentRevision !== captured.revision) throw new LearningConflictError()
       if (Boolean(content.kind !== 'molda' && content.gallery) !== Boolean(options.gallery))
         throw new ValidationError('Use a seleção da galeria para enviar esta atividade.')
