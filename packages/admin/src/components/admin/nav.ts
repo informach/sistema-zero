@@ -24,7 +24,6 @@ import {
   Radio,
   ReceiptText,
   Route,
-  School,
   ScrollText,
   ShieldCheck,
   Sparkles,
@@ -58,7 +57,7 @@ export interface NavItem {
 }
 
 export interface NavGroup {
-  id: 'turma' | 'conteudo' | 'instituicoes' | 'negocio'
+  id: 'turma' | 'conteudo' | 'negocio'
   label: string
   /**
    * Quando definido, limita o GRUPO inteiro a estes papéis. Hoje todos os grupos
@@ -72,8 +71,7 @@ export interface NavGroup {
 /**
  * Fonte única da navegação do painel ("A sala da equipe", proposta de 23/10/2026), em três
  * áreas nomeadas pelo que a pessoa faz: Turma (cuidar de quem aprende, todo dia), Conteúdo
- * (preparar o que se aprende) e Negócio (manter a casa de pé). Instituições (28/11/2026, Famílias e
- * Escolas) fica entre Conteúdo e Negócio, como na prancha A1. Os nomes são os das
+ * (preparar o que se aprende) e Negócio (manter a casa de pé). Os nomes são os das
  * comunidades: Projetos, Recados, Clube dos Criadores. As rotas não mudaram de URL; Ranking e
  * Análises viraram abas de Alunos e as duas Jornadas viraram um item que segue a lente. A
  * ambiguidade /admin/membros (Alunos) × /admin/membros/cursos (Cursos) resolve por
@@ -150,14 +148,6 @@ export const NAV_GROUPS: NavGroup[] = [
         match: '/admin/comunidade',
       },
     ],
-  },
-  {
-    // Famílias e Escolas, lote 11 (prancha A1): as escolas, clínicas e projetos parceiros. É da
-    // equipe inteira, como o resto do Admin: a equipe lê; quem cria, convida e muda é Admin (o
-    // gateway confere cada escrita).
-    id: 'instituicoes',
-    label: 'Instituições',
-    items: [{ label: 'Escolas e parceiras', href: '/admin/instituicoes', icon: School }],
   },
   {
     id: 'negocio',

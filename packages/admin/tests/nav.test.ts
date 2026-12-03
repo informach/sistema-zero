@@ -13,9 +13,9 @@ import {
 } from '../src/components/admin/nav'
 
 describe('nav — grupos e helpers de seção', () => {
-  test('estrutura: as áreas da sala da equipe, na ordem turma → conteudo → instituicoes → negocio', () => {
-    expect(NAV_GROUPS.map((g) => g.id)).toEqual(['turma', 'conteudo', 'instituicoes', 'negocio'])
-    expect(NAV_GROUPS.map((g) => g.label)).toEqual(['Turma', 'Conteúdo', 'Instituições', 'Negócio'])
+  test('estrutura: as áreas da sala da equipe, na ordem turma → conteudo → negocio', () => {
+    expect(NAV_GROUPS.map((g) => g.id)).toEqual(['turma', 'conteudo', 'negocio'])
+    expect(NAV_GROUPS.map((g) => g.label)).toEqual(['Turma', 'Conteúdo', 'Negócio'])
   })
 
   test('os nomes do menu são os das comunidades (23/10/2026)', () => {
@@ -40,7 +40,6 @@ describe('nav — grupos e helpers de seção', () => {
       'Cenários 3D',
       'Como fazer',
       'Clube e Comunidade',
-      'Escolas e parceiras',
       'Visão geral',
       'Contas',
       'Vendas',
@@ -116,7 +115,7 @@ describe('nav — grupos e helpers de seção', () => {
 
   test('visibleGroups filtra por papel (staff não vê Auditoria; grupos seguem abertos)', () => {
     const staff = visibleGroups('staff')
-    expect(staff.map((g) => g.id)).toEqual(['turma', 'conteudo', 'instituicoes', 'negocio'])
+    expect(staff.map((g) => g.id)).toEqual(['turma', 'conteudo', 'negocio'])
     const negocioStaff = staff.find((g) => g.id === 'negocio')
     expect(negocioStaff?.items.map((i) => i.label)).not.toContain('Auditoria')
     const admin = visibleGroups('admin')
@@ -194,8 +193,6 @@ describe('nav — grupos e helpers de seção', () => {
     expect(pathIsPlatformScoped('/admin/pagamentos/assinaturas')).toBe(true)
     expect(pathIsPlatformScoped('/admin/comunidade/servidores')).toBe(false)
     expect(pathIsPlatformScoped('/admin/auditoria')).toBe(false)
-    // As instituições não são de uma comunidade: a tela mostra todas.
-    expect(pathIsPlatformScoped('/admin/instituicoes')).toBe(false)
     // Prefixo por SEGMENTO (não string crua).
     expect(pathIsPlatformScoped('/admin/membrosxyz')).toBe(false)
   })
@@ -251,23 +248,11 @@ describe('nav — Conjuntos (Famílias e Escolas, lote 18)', () => {
   })
 })
 
-describe('nav — Instituições (Famílias e Escolas, lote 11)', () => {
-  test('grupo entre Conteúdo e Negócio, com Escolas e parceiras; a página da instituição acende o item', () => {
-    const group = NAV_GROUPS.find((g) => g.id === 'instituicoes')
-    expect(group?.items.map((i) => [i.label, i.href])).toEqual([
-      ['Escolas e parceiras', '/admin/instituicoes'],
-    ])
-    expect(sectionForPath('/admin/instituicoes')).toBe('instituicoes')
-    const detail = '/admin/instituicoes/3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f'
-    expect(sectionForPath(detail)).toBe('instituicoes')
-    expect(activeHref(detail)).toBe('/admin/instituicoes')
-  })
-
-  test('é da equipe inteira: staff vê e entra (quem cria e convida é Admin, pelo gateway)', () => {
-    const labels = visibleGroups('staff').flatMap((group) => group.items.map((item) => item.label))
-    expect(labels).toContain('Escolas e parceiras')
-    expect(pathIsRoleRestricted('/admin/instituicoes')).toBe(false)
-    expect(canAccessSection('staff', '/admin/instituicoes')).toBe(true)
+describe('nav — sem console de instituições (proposta Família, 03/12/2026)', () => {
+  test('nenhum grupo nem item leva a /admin/instituicoes', () => {
+    const hrefs = NAV_GROUPS.flatMap((group) => group.items.map((item) => item.href))
+    expect(hrefs.some((href) => href.startsWith('/admin/instituicoes'))).toBe(false)
+    expect(sectionForPath('/admin/instituicoes')).toBeNull()
   })
 })
 
