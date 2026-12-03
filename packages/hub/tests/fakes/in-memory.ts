@@ -1,10 +1,5 @@
-import {hubSubjectSnapshot} from '../../src/domain/identity/hub-general-context'
 import { randomUUID } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
-import {
-  LearningDeliveryActorSchema,
-  LearningShowcaseSourceSchema,
-} from '@sistemazero/core/learning-identity'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import {
   INSTITUTION_GRADES,
@@ -14,6 +9,10 @@ import {
   type WallModerationSource,
   type WallRemovedBy,
 } from '@sistemazero/core/institutions'
+import {
+  LearningDeliveryActorSchema,
+  LearningShowcaseSourceSchema,
+} from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import type { Attachment } from '../../src/domain/attachment/attachment'
 import {
@@ -21,6 +20,11 @@ import {
   DuplicateSlugError,
   PostingNotAllowedError,
 } from '../../src/domain/hub-errors'
+import {
+  type HubSubjectSnapshot,
+  HubSubjectSnapshotSchema,
+  hubSubjectSnapshot,
+} from '../../src/domain/identity/hub-general-context'
 import type { MuteBan, MuteBanKind } from '../../src/domain/moderation/mute-ban'
 import { isActiveMuteBan } from '../../src/domain/moderation/mute-ban'
 import type {
@@ -452,7 +456,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       channelId: input.channelId,
       authorId: input.authorId,
       authorAccountId: input.authorAccountId,
-      ...(input.context?{authorSubject:hubSubjectSnapshot(input.context)}:{}),
+      ...(input.context ? { authorSubject: hubSubjectSnapshot(input.context) } : {}),
       title: input.title,
       slug: input.slug,
       body: input.body,
@@ -488,6 +492,31 @@ export class InMemoryThreadRepository implements ThreadRepository {
       .slice(0, limit)
   }
 
+  /**
+   * Espelho do repositório de PUBLICAÇÃO (Drizzle): a linha que ele devolve não leva o vínculo de
+   * sujeito. Quem o projeta são as leituras gerais e o `/jogar` (`projectGeneralSubjects`), a
+   * partir do vínculo gravado com a prova da aula (`learning_publication_subjects`). O Estúdio
+   * livre e a oficina não gravam vínculo: a identidade pública deles fica genérica.
+   */
+  private publicationRow(thread: Thread): Thread {
+    const { authorSubject: _binding, ...row } = thread
+    return row
+  }
+  private publicationSubject(input: CreateShowcaseThreadInput): HubSubjectSnapshot | null {
+    if (!input.learningAuthority) return null
+    const source = LearningShowcaseSourceSchema.parse(input.learningAuthority.source),
+      identity = source.identity
+    return HubSubjectSnapshotSchema.parse({
+      subjectKind: identity.kind,
+      subjectId: identity.kind === 'learner_profile' ? identity.profileId : identity.accountId,
+      creatorAccountSnapshotId:
+        identity.kind === 'learner_profile'
+          ? identity.creatorAccountSnapshotId
+          : identity.accountId,
+      subjectCreatedAt: source.learnerProfileCreatedAt,
+    })
+  }
+
   /** Dedupe da vitrine: chave de idempotência → id do tópico (a chave não é do domínio). */
   private readonly showcaseKeys = new Map<string, string>()
   /** Identidade do projeto: id do tópico → chave (a chave não é do domínio). */
@@ -495,7 +524,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
   private linkable(t: Thread) {
     return t.isShowcase && ['visible', 'hidden', 'pending'].includes(t.status)
   }
-  async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
+  private sourceHolder(sourceKey: string): Thread | null {
     for (const [id, key] of this.sourceKeys)
       if (key === sourceKey) {
         const t = this.threads.find((x) => x.id === id)
@@ -503,9 +532,13 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }
     return null
   }
+  async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
+    const holder = this.sourceHolder(sourceKey)
+    return holder ? this.publicationRow(holder) : null
+  }
   async adoptShowcaseSource(authorId: string, playId: string, sourceKey: string) {
-    const holder = await this.findShowcaseBySourceKey(sourceKey)
-    if (holder) return holder
+    const holder = this.sourceHolder(sourceKey)
+    if (holder) return this.publicationRow(holder)
     const t = this.threads.find(
       (x) =>
         x.authorId === authorId &&
@@ -515,7 +548,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     )
     if (!t) return null
     this.sourceKeys.set(t.id, sourceKey)
-    return t
+    return this.publicationRow(t)
   }
   async findFinalizedReservationThread(authorId: string, context: string) {
     const found = [...this.studioReservations.values()]
@@ -523,7 +556,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       .map((r) => this.threads.find((t) => t.id === r.threadId))
       .filter((t): t is Thread => Boolean(t && this.linkable(t)))
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-    return found[0] ?? null
+    return found[0] ? this.publicationRow(found[0]) : null
   }
   async updateShowcaseThread(input: UpdateShowcaseThreadInput) {
     const t = this.threads.find(
@@ -543,7 +576,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     if (input.coverImageUrl) t.coverImageUrl = input.coverImageUrl
     t.gameUpdatedAt = input.now
     t.version += 1
-    return { thread: t, previousCoverUrl }
+    return { thread: this.publicationRow(t), previousCoverUrl }
   }
   async touchShowcaseGame(authorId: string, playId: string, now: Date) {
     const t = this.threads.find(
@@ -585,8 +618,12 @@ export class InMemoryThreadRepository implements ThreadRepository {
           thread.status === 'deleted' ||
           thread.status === 'rejected'
         )
-          return { state: 'retired', playId: saved.playId, thread: thread ?? null }
-        return { state: 'finalized', thread, deduped: true }
+          return {
+            state: 'retired',
+            playId: saved.playId,
+            thread: thread ? this.publicationRow(thread) : null,
+          }
+        return { state: 'finalized', thread: this.publicationRow(thread), deduped: true }
       }
       if (
         !saved.snapshotHash ||
@@ -621,8 +658,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
         threadId: thread.id,
       })
       return phase === 'retired'
-        ? { state: 'retired', playId: thread.playId, thread }
-        : { state: 'finalized', thread, deduped: true }
+        ? { state: 'retired', playId: thread.playId, thread: this.publicationRow(thread) }
+        : { state: 'finalized', thread: this.publicationRow(thread), deduped: true }
     }
     const playId = value.livePlayId ?? randomUUID()
     if (
@@ -659,7 +696,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     if (saved.phase !== 'reserved') {
       const thread = this.threads.find((t) => t.id === saved.threadId)
       if (!thread) throw new ConcurrencyConflictError()
-      return { thread, deduped: true }
+      return { thread: this.publicationRow(thread), deduped: true }
     }
     const result = await this.createShowcaseThread(structuredClone(candidate))
     if (result.thread.playId !== saved.playId) throw new ConcurrencyConflictError()
@@ -684,9 +721,10 @@ export class InMemoryThreadRepository implements ThreadRepository {
       if (existing) {
         if (input.coursePublication)
           this.showcaseDeliveries.set(existing.id, input.coursePublication)
-        return { thread: existing, deduped: true }
+        return { thread: this.publicationRow(existing), deduped: true }
       }
     }
+    const authorSubject = this.publicationSubject(input)
     const thread: Thread = {
       id: input.id,
       version: 0,
@@ -694,6 +732,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
       authorId: input.authorId,
       // Vitrine não recebe recompensa de Clube (usa course_showcased) → sem conta snapshot.
       authorAccountId: input.authorAccountId ?? null,
+      // O vínculo da prova da aula, lido depois pelas leituras gerais e pelo `/jogar`.
+      ...(authorSubject ? { authorSubject } : {}),
       title: input.title,
       slug: input.slug,
       body: input.body,
@@ -723,7 +763,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     this.threads.push(thread)
     this.showcaseKeys.set(input.idempotencyKey, thread.id)
     if (input.coursePublication) this.showcaseDeliveries.set(thread.id, input.coursePublication)
-    return { thread, deduped: false }
+    return { thread: this.publicationRow(thread), deduped: false }
   }
 
   async hasVisibleShowcasePlayId(
@@ -732,6 +772,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     audience?: 'adult' | 'kids',
   ): Promise<{
     visible: boolean
+    authorSubject: HubSubjectSnapshot | null
     authorDisplayName: string | null
     authorId: string | null
     authorAccountId: string | null
@@ -750,6 +791,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
     if (found && countHit) found.playsCount += 1
     return {
       visible: Boolean(found),
+      // Como no Drizzle: o `/jogar` projeta o vínculo de sujeito; sem ele, o nome fica genérico.
+      authorSubject: found?.authorSubject ?? null,
       authorDisplayName: found?.authorDisplayName ?? null,
       authorId: found?.authorId ?? null,
       authorAccountId: found?.authorAccountId ?? null,
@@ -880,11 +923,10 @@ export class InMemoryThreadRepository implements ThreadRepository {
   }
 
   async findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null> {
-    return (
-      this.threads
-        .filter((t) => t.authorId === authorId && t.playId === playId && t.isShowcase)
-        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0] ?? null
-    )
+    const found = this.threads
+      .filter((t) => t.authorId === authorId && t.playId === playId && t.isShowcase)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0]
+    return found ? this.publicationRow(found) : null
   }
 
   async moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null> {
@@ -915,7 +957,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     t.createdAt = input.now
     t.lastActivityAt = input.now
     t.version += 1
-    return { thread: t }
+    return { thread: this.publicationRow(t) }
   }
 
   async listThreads(
@@ -1075,7 +1117,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       threadId: input.threadId,
       authorId: input.authorId,
       authorAccountId: input.authorAccountId,
-      ...(input.context?{authorSubject:hubSubjectSnapshot(input.context)}:{}),
+      ...(input.context ? { authorSubject: hubSubjectSnapshot(input.context) } : {}),
       authorDisplayName: input.authorDisplayName,
       authorPublic: input.authorPublic,
       hiddenByMove: false,
@@ -1149,7 +1191,7 @@ export class InMemoryAttachmentRepository implements AttachmentRepository {
     const a: Attachment = {
       id: input.id,
       ownerId: input.ownerId,
-      ...(input.context?{ownerSubject:hubSubjectSnapshot(input.context)}:{}),
+      ...(input.context ? { ownerSubject: hubSubjectSnapshot(input.context) } : {}),
       threadId: null,
       commentId: null,
       kind: input.kind,
@@ -1350,7 +1392,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         threadId: null,
         authorId: t.authorId,
         authorAccountId: t.authorAccountId,
-        authorSubject:t.authorSubject,
+        authorSubject: t.authorSubject,
         authorDisplayName: t.authorDisplayName,
         title: t.title,
         body: t.body,
@@ -1379,7 +1421,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         threadId: c.threadId,
         authorId: c.authorId,
         authorAccountId: c.authorAccountId,
-        authorSubject:c.authorSubject,
+        authorSubject: c.authorSubject,
         authorDisplayName: c.authorDisplayName,
         title: null,
         body: c.body,
@@ -1408,7 +1450,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       spaceAudience: input.spaceAudience,
       reporterId: input.reporterId,
       reporterAccountId: input.reporterAccountId,
-      ...(input.context?{reporterSubject:hubSubjectSnapshot(input.context)}:{}),
+      ...(input.context ? { reporterSubject: hubSubjectSnapshot(input.context) } : {}),
       reporterDisplayName: input.reporterDisplayName,
       reason: input.reason,
       status: 'open',
@@ -1458,7 +1500,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
             id: thread.id,
             authorId: thread.authorId,
             authorAccountId: thread.authorAccountId,
-            authorSubject:thread.authorSubject,
+            authorSubject: thread.authorSubject,
             authorDisplayName: thread.authorDisplayName,
             title: thread.title,
             body: thread.body,
@@ -1470,7 +1512,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
             id: replyTo.id,
             authorId: replyTo.authorId,
             authorAccountId: replyTo.authorAccountId,
-            authorSubject:replyTo.authorSubject,
+            authorSubject: replyTo.authorSubject,
             authorDisplayName: replyTo.authorDisplayName,
             title: null,
             body: replyTo.body,
@@ -1494,7 +1536,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         threadId: null,
         authorId: thread.authorId,
         authorAccountId: thread.authorAccountId,
-        authorSubject:thread.authorSubject,
+        authorSubject: thread.authorSubject,
         authorDisplayName: thread.authorDisplayName,
         title: thread.title,
         body: thread.body,
@@ -1517,7 +1559,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       threadId: thread.id,
       authorId: comment.authorId,
       authorAccountId: comment.authorAccountId,
-      authorSubject:comment.authorSubject,
+      authorSubject: comment.authorSubject,
       authorDisplayName: comment.authorDisplayName,
       title: null,
       body: comment.body,
@@ -1761,7 +1803,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       spaceAudience: input.spaceAudience,
       authorId: input.authorId,
       authorAccountId: input.authorAccountId,
-      ...(input.context?{authorSubject:hubSubjectSnapshot(input.context)}:{}),
+      ...(input.context ? { authorSubject: hubSubjectSnapshot(input.context) } : {}),
       authorDisplayName: input.authorDisplayName,
       message: input.message,
       status: 'open',
@@ -1965,7 +2007,8 @@ export class FakeMembersGateway implements MembersGateway {
     if ((actor.kind === 'learner_profile') !== (payload.audience === 'kids'))
       return { ...payload, eligible: false }
     const source = LearningShowcaseSourceSchema.parse({
-      learnerProfileCreatedAt: actor.kind === 'learner_profile' ? '2020-01-01T00:00:00.123456Z' : null,
+      learnerProfileCreatedAt:
+        actor.kind === 'learner_profile' ? '2020-01-01T00:00:00.123456Z' : null,
       request: { actor, lessonId: args.lessonId, blockId: args.blockId },
       identity:
         actor.kind === 'learner_profile'
@@ -1983,7 +2026,16 @@ export class FakeMembersGateway implements MembersGateway {
       ).toISOString(),
       payload,
     })
-    return { ...payload, authority: override ?? { source, transportStartedAt: at, receivedAt: at, observedAt:at, closed:false } }
+    return {
+      ...payload,
+      authority: override ?? {
+        source,
+        transportStartedAt: at,
+        receivedAt: at,
+        observedAt: at,
+        closed: false,
+      },
+    }
   }
 
   /** Registra as notificações de "publicou no Mural" (nível do aluno) — best-effort. */

@@ -1,5 +1,3 @@
-import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
-import { KIDS_IDENTITY_HEADERS, REGULAR_SESSION_HEADER,SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { timingSafeEqual } from 'node:crypto'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
@@ -8,6 +6,12 @@ import {
   isInstitutionWallStaffRole,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
+import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_HEADER,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import type { Actor } from '../../application/access/access-resolution.service'
 import { KidsOnlyError, NotWallStaffError } from '../../domain/hub-errors'
 
@@ -121,7 +125,7 @@ export function resolveProfilePublic(headers: Record<string, string | undefined>
 
 /** Monta o ator confiável a partir dos headers `X-Auth-User-*` (gateway). */
 export function resolveActor(headers: Record<string, string | undefined>): Actor {
-  const learningActor=resolveLearningActor(headers)
+  const learningActor = resolveLearningActor(headers)
   return {
     ...(learningActor ? { learningActor } : {}),
     kidsContext: Boolean(headers['x-auth-kids-context'] || headers['x-auth-profile-name']),
@@ -138,16 +142,31 @@ export function resolveActor(headers: Record<string, string | undefined>): Actor
 }
 
 /** O namespace vem do contexto autenticado, nunca da audiência de um curso ou igualdade de UUID. */
-export function resolveLearningActor(headers: Record<string,string|undefined>) {
+export function resolveLearningActor(headers: Record<string, string | undefined>) {
   if (headers['x-auth-impersonator-id'] || headers['x-auth-desktop-device-id']) return undefined
-  const sessionExpiresAt=headers[SESSION_EXPIRATION_HEADER],
-    userId=headers['x-auth-user-id'],context=headers[KIDS_IDENTITY_HEADERS.context]
-  const parsed=LearningDeliveryActorSchema.safeParse(context==='student' ? {
-    kind:'learner_profile',actor:{userId:headers['x-auth-account-id'],profileId:userId,
-      sessionId:headers[KIDS_IDENTITY_HEADERS.sessionId]},sessionExpiresAt,
-  }: context || headers['x-auth-account-id'] ? null : {
-    kind:'adult_account',accountId:userId,sessionId:headers[REGULAR_SESSION_HEADER],sessionExpiresAt,
-  })
+  const sessionExpiresAt = headers[SESSION_EXPIRATION_HEADER],
+    userId = headers['x-auth-user-id'],
+    context = headers[KIDS_IDENTITY_HEADERS.context]
+  const parsed = LearningDeliveryActorSchema.safeParse(
+    context === 'student'
+      ? {
+          kind: 'learner_profile',
+          actor: {
+            userId: headers['x-auth-account-id'],
+            profileId: userId,
+            sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId],
+          },
+          sessionExpiresAt,
+        }
+      : context || headers['x-auth-account-id']
+        ? null
+        : {
+            kind: 'adult_account',
+            accountId: userId,
+            sessionId: headers[REGULAR_SESSION_HEADER],
+            sessionExpiresAt,
+          },
+  )
   return parsed.success ? parsed.data : undefined
 }
 

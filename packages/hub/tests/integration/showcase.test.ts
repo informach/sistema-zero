@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { z } from 'zod'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import { z } from 'zod'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import {
   buildApp,
@@ -89,7 +89,14 @@ describe('vitrine (Mural dos Criadores)', () => {
     )
     expect(published.status).toBe(200)
     const { thread } = await readStudioPublication(published)
-    expect(thread.authorDisplayName).toBe('Fada Azul')
+    // A resposta da publicação sai do repositório de publicação, que não projeta o vínculo de
+    // sujeito: genérica. O nome privado do cabeçalho fica só no snapshot guardado.
+    expect(thread.authorDisplayName).toBe('Criador(a)')
+    expect(JSON.stringify(thread)).not.toContain('Maria Silva Santos')
+    expect(ctx.threadRepo.threads.find((row) => row.id === thread.id)).toMatchObject({
+      authorDisplayName: 'Maria Silva Santos',
+      authorSubject: { subjectKind: 'learner_profile', subjectId: authorId },
+    })
     const comment = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/comments`, {
         headers,
@@ -154,15 +161,17 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('auto-publica o projeto: visível, autor do header de perfil, conteúdo do members', async () => {
+    const authorId = randomUUID()
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/internal/showcase-thread', {
-        headers: child(randomUUID()),
+        headers: child(authorId),
         body: showcaseBody(),
       }),
     )
     expect(res.status).toBe(200)
     const { thread, deduped } = (await res.json()) as {
       thread: {
+        id: string
         isShowcase: boolean
         authorDisplayName: string
         coverImageUrl: string
@@ -174,8 +183,24 @@ describe('vitrine (Mural dos Criadores)', () => {
     }
     expect(deduped).toBe(false)
     expect(thread.isShowcase).toBe(true)
-    // Nome vem do header de perfil (gateway), NÃO do corpo.
-    expect(thread.authorDisplayName).toBe('Sofia')
+    // O snapshot do nome vem do header de perfil (gateway), NÃO do corpo; a resposta da
+    // publicação não o expõe (sem vínculo projetado, a identidade pública é genérica).
+    expect(thread.authorDisplayName).toBe('Criador(a)')
+    expect(ctx.threadRepo.threads[0]?.authorDisplayName).toBe('Sofia')
+    // Quem lê o Mural recebe o apelido ATUAL da fonte de identidade, pelo vínculo da prova da aula.
+    ctx.members.publicIdentities.set(authorId, {
+      publicNickname: 'Estrela',
+      publicProfileEnabled: false,
+    })
+    const read = await ctx.app.handle(
+      jsonRequest('GET', `/hub/threads/${thread.id}`, { headers: child(randomUUID()) }),
+    )
+    expect(read.status).toBe(200)
+    expect(await read.json()).toMatchObject({
+      authorDisplayName: 'Estrela',
+      authorKind: 'learner_profile',
+      isOwn: false,
+    })
     // Título vem do members (autoritativo), não do corpo.
     expect(thread.title).toBe('Meu joguinho')
     // Capa capturada (corpo) prevalece sobre a padrão do members.
@@ -478,7 +503,16 @@ describe('vitrine (Mural dos Criadores)', () => {
     // Descrição da criança vira o body; título continua autoritativo do members.
     expect(thread.body).toBe('Um jogo de nave que desvia de asteroides.')
     expect(thread.title).toBe('Meu joguinho')
-    expect(thread.authorDisplayName).toBe('Sofia')
+    // A resposta da publicação é genérica; o snapshot guarda o nome do header e o `/jogar`
+    // público mostra o apelido atual pelo vínculo da prova da aula.
+    expect(thread.authorDisplayName).toBe('Criador(a)')
+    expect(ctx.threadRepo.threads[0]?.authorDisplayName).toBe('Sofia')
+    const play = await ctx.app.handle(
+      jsonRequest('GET', `/hub/internal/studio-play/${thread.playId}`, {
+        headers: { 'x-internal-token': INTERNAL },
+      }),
+    )
+    expect(await play.json()).toEqual({ visible: true, authorDisplayName: 'Sofia' })
     expect(thread.playId).toMatch(/^[0-9a-f-]{36}$/)
     expect(thread.playId).not.toBe('55555555-5555-5555-5555-555555555555')
     expect(thread.status).toBe('visible')
@@ -930,16 +964,14 @@ describe('vitrine (Mural dos Criadores)', () => {
           headers: { 'x-internal-token': INTERNAL },
         }),
       )
-    expect(await (await resolve('?count=1')).json()).toEqual({
-      visible: true,
-      authorDisplayName: 'Sofia',
-    })
-    expect(await (await resolve('?count=1')).json()).toEqual({
-      visible: true,
-      authorDisplayName: 'Sofia',
-    })
+    // O Estúdio livre não grava vínculo de sujeito na publicação: sem vínculo, o `/jogar` não
+    // consulta o apelido do perfil ('Sofia' na fonte) nem devolve o nome do snapshot.
+    const generic = { visible: true, authorDisplayName: 'Criador(a)' }
+    expect(ctx.members.publicIdentities.get(accountId)?.publicNickname).toBe('Sofia')
+    expect(await (await resolve('?count=1')).json()).toEqual(generic)
+    expect(await (await resolve('?count=1')).json()).toEqual(generic)
     // Sem `count` (revalidações/refetches) NÃO infla o contador.
-    expect(await (await resolve()).json()).toEqual({ visible: true, authorDisplayName: 'Sofia' })
+    expect(await (await resolve()).json()).toEqual(generic)
     const t = ctx.threadRepo.threads.find((x) => x.playId === playId)
     expect(t?.playsCount).toBe(2)
   })
@@ -1033,9 +1065,25 @@ describe('vitrine (Mural dos Criadores)', () => {
   })
 
   test('agregado privado antigo por authorIds foi retirado mesmo com HMAC válido', async () => {
-    const path = '/hub/internal/showcase-by-authors', body = JSON.stringify({ authorIds: [randomUUID()], from: new Date(Date.now()-1000).toISOString(), to: new Date().toISOString() })
-    const ts = Math.floor(Date.now()/1000), signature = signHmac('test-gateway-hmac-secret-0001', canonicalHmacMessage({ method: 'POST', path, body }), ts)
-    const response = await ctx.app.handle(new Request(`http://local${path}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` }, body }))
+    const path = '/hub/internal/showcase-by-authors',
+      body = JSON.stringify({
+        authorIds: [randomUUID()],
+        from: new Date(Date.now() - 1000).toISOString(),
+        to: new Date().toISOString(),
+      })
+    const ts = Math.floor(Date.now() / 1000),
+      signature = signHmac(
+        'test-gateway-hmac-secret-0001',
+        canonicalHmacMessage({ method: 'POST', path, body }),
+        ts,
+      )
+    const response = await ctx.app.handle(
+      new Request(`http://local${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+        body,
+      }),
+    )
     expect(response.status).toBe(404)
     expect(await response.json()).not.toHaveProperty('items')
   })

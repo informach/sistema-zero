@@ -238,6 +238,8 @@ export async function createApplication(env: Env): Promise<Application> {
       channelSlug: showcaseWallChannelSlug(env),
       adultWalls: new Set(['mural-dos-criadores-adulto']),
       consent: publicationConsent,
+      // A licença da Mostra adulta só se resolve com a identidade atual da sessão.
+      qualifyActor: (actor) => actors.resolve(actor),
     },
   )
   const deliverStudioCleanups = new DeliverStudioCleanupsService(

@@ -190,11 +190,18 @@ describe.skipIf(!databaseUrl)('outbox de moderação por aceite e sujeito', () =
     expect(pending?.attempts).toBe(1)
   })
   test('um registro inválido conserva retry e não bloqueia as próximas entregas válidas', async () => {
-    const bad = await seed(), good = await seed(), db = database.connection.db
+    const bad = await seed(),
+      good = await seed(),
+      db = database.connection.db
     const [row] = await db.select().from(outbox).where(eq(outbox.id, bad.request.deliveryId))
     if (!row) throw new Error('Outbox missing')
-    await db.update(outbox).set({ payload: { ...row.payload, contentId: randomUUID() },
-      nextAttemptAt: new Date(now.getTime() - 1000) }).where(eq(outbox.id, row.id))
+    await db
+      .update(outbox)
+      .set({
+        payload: { ...row.payload, contentId: randomUUID() },
+        nextAttemptAt: new Date(now.getTime() - 1000),
+      })
+      .where(eq(outbox.id, row.id))
     expect(await failure(repo().claim(now))).toBeInstanceOf(HubGeneralStorageUnavailableError)
     const next = await repo().claim(now)
     expect(next?.request.deliveryId).toBe(good.request.deliveryId)

@@ -1,5 +1,5 @@
-import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import { Elysia } from 'elysia'
+import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import type { ReactionService } from '../../../application/reactions/reaction.service'
 import type { ReadStateService } from '../../../application/read-state/read-state.service'
 import { assertInternalCaller, resolveActor } from '../auth'
@@ -30,7 +30,12 @@ export function reactionsRoutes(deps: ReactionsRoutesDeps) {
     .post(
       '/hub/threads/:id/reactions',
       async ({ headers, params, body }) =>
-        deps.reactions.react(await deps.actors.resolve(resolveActor(headers)), 'thread', params.id, body.emoji),
+        deps.reactions.react(
+          await deps.actors.resolve(resolveActor(headers)),
+          'thread',
+          params.id,
+          body.emoji,
+        ),
       { params: IdParams, body: ReactBody },
     )
     .delete(
@@ -47,7 +52,12 @@ export function reactionsRoutes(deps: ReactionsRoutesDeps) {
     .post(
       '/hub/comments/:id/reactions',
       async ({ headers, params, body }) =>
-        deps.reactions.react(await deps.actors.resolve(resolveActor(headers)), 'comment', params.id, body.emoji),
+        deps.reactions.react(
+          await deps.actors.resolve(resolveActor(headers)),
+          'comment',
+          params.id,
+          body.emoji,
+        ),
       { params: IdParams, body: ReactBody },
     )
     .delete(
@@ -63,7 +73,8 @@ export function reactionsRoutes(deps: ReactionsRoutesDeps) {
     )
     .post(
       '/hub/channels/:id/seen',
-      async ({ headers, params }) => deps.readState.markSeen(await deps.actors.resolve(resolveActor(headers)), params.id),
+      async ({ headers, params }) =>
+        deps.readState.markSeen(await deps.actors.resolve(resolveActor(headers)), params.id),
       { params: IdParams },
     )
 }

@@ -1,5 +1,5 @@
-import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 import { type InstitutionGrade, WALL_MODERATION_SOURCES } from '@sistemazero/core/institutions'
+import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 
 /**
  * Quem tirou um COMENTÁRIO do ar (`comments.moderation_source`, texto com CHECK escrito desta

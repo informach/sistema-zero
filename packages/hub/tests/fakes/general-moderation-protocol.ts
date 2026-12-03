@@ -2,7 +2,10 @@
 import { canonicalJson } from '@sistemazero/core/creations'
 import type { ModerationService } from '../../src/application/moderation/moderation.service'
 import { ConcurrencyConflictError, ThreadNotFoundError } from '../../src/domain/hub-errors'
-import { HubSubjectSnapshotSchema } from '../../src/domain/identity/hub-general-context'
+import {
+  HubInstitutionAuthorityUnavailableError,
+  HubSubjectSnapshotSchema,
+} from '../../src/domain/identity/hub-general-context'
 import {
   type GeneralModerationIntent,
   type GeneralModerationResult,
@@ -13,7 +16,63 @@ import {
 } from '../../src/domain/moderation/general-moderation-decision'
 import type { GeneralModerationDecisionRepository } from '../../src/domain/ports/general-moderation-decision-repository.port'
 import type { HubModerationTargetSource } from '../../src/domain/ports/hub-moderation-target-source.port'
+import type { ModerationRepository } from '../../src/domain/ports/moderation-repository.port'
 import type { FakeMembersGateway, InMemoryThreadRepository } from './in-memory'
+
+/**
+ * Espelho da fronteira `general-moderation-boundary.ts` nas LEITURAS da equipe
+ * (`DrizzleGeneralModerationRepository.staffRead`): a equipe do Sistema Zero só lê filas, pedidos e
+ * restrições de espaços SEM instituição, filtrando antes do limite e da contagem. O predicado SQL
+ * real é provado em `tests/db/general-subjects.test.ts`; este dublê só reproduz o contrato HTTP.
+ */
+export function systemModerationReads<T extends ModerationRepository>(
+  repository: T,
+  institutionalSpace: (spaceId: string) => boolean,
+): T {
+  const everything = { limit: Number.MAX_SAFE_INTEGER, offset: 0 }
+  const page = <Row extends { spaceId: string }>(
+    rows: Row[],
+    opts: { limit: number; offset: number },
+  ) => {
+    const kept = rows.filter((row) => !institutionalSpace(row.spaceId))
+    return { items: kept.slice(opts.offset, opts.offset + opts.limit), total: kept.length }
+  }
+  const boundary: Pick<
+    ModerationRepository,
+    | 'listPending'
+    | 'listReports'
+    | 'listAppeals'
+    | 'findReportById'
+    | 'findAppealById'
+    | 'listMutesBans'
+  > = {
+    listPending: async (opts) =>
+      page((await repository.listPending({ ...opts, ...everything })).items, opts),
+    listReports: async (opts) =>
+      page((await repository.listReports({ ...opts, ...everything })).items, opts),
+    listAppeals: async (opts) =>
+      page((await repository.listAppeals({ ...opts, ...everything })).items, opts),
+    findReportById: async (id) => {
+      const report = await repository.findReportById(id)
+      return report && !institutionalSpace(report.spaceId) ? report : null
+    },
+    findAppealById: async (id) => {
+      const appeal = await repository.findAppealById(id)
+      return appeal && !institutionalSpace(appeal.spaceId) ? appeal : null
+    },
+    listMutesBans: async (spaceId) => {
+      if (institutionalSpace(spaceId)) throw new HubInstitutionAuthorityUnavailableError()
+      return repository.listMutesBans(spaceId)
+    },
+  }
+  return new Proxy(repository, {
+    get(target, property) {
+      if (Object.hasOwn(boundary, property)) return Reflect.get(boundary, property)
+      const value: unknown = Reflect.get(target, property, target)
+      return typeof value === 'function' ? value.bind(target) : value
+    },
+  })
+}
 
 export function protocolModerationTargets(
   members: FakeMembersGateway,
@@ -46,7 +105,16 @@ export function protocolModerationTargets(
 export function protocolModerationDecisions(
   legacy: ModerationService,
   threads: InMemoryThreadRepository,
+  /** Espelho de `assertSystemModerationSpace`: decisão em espaço de instituição não é da equipe. */
+  institutionalSpace: (spaceId: string) => boolean = () => false,
 ): GeneralModerationDecisionRepository {
+  const assertSystemContent = (targetType: 'thread' | 'comment', targetId: string) => {
+    const comment =
+      targetType === 'comment' ? threads.comments.find((row) => row.id === targetId) : null
+    const thread = threads.threads.find((row) => row.id === (comment?.threadId ?? targetId))
+    const space = thread ? threads.scopeForChannel?.(thread.channelId) : undefined
+    if (space && institutionalSpace(space.id)) throw new HubInstitutionAuthorityUnavailableError()
+  }
   const receipts = new Map<
     string,
     { actor: string; intent: GeneralModerationIntent; result: GeneralModerationResult }
@@ -73,6 +141,7 @@ export function protocolModerationDecisions(
       const intent = generalModerationIntent(command),
         prior = await this.accepted(operator, intent)
       if (prior) return prior
+      assertSystemContent(command.targetType, command.targetId)
       const id = operator.authorizerAccountId,
         content = command.targetId,
         reason = command.reason
@@ -151,6 +220,7 @@ export function protocolModerationDecisions(
       })
     },
     async restrict(operator, _target, command) {
+      if (institutionalSpace(command.spaceId)) throw new HubInstitutionAuthorityUnavailableError()
       const userId =
         command.subject.kind === 'adult_account'
           ? command.subject.accountId

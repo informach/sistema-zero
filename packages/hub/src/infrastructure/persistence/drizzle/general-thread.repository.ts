@@ -45,10 +45,14 @@ const toComment = (r: CommentRow): Comment => ({
 
 /** Corte geral do mesmo port. Publicação/reservas continuam na implementação Root herdada. */
 export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
-  override activityByAuthors(..._input: Parameters<DrizzleThreadRepository['activityByAuthors']>): ReturnType<DrizzleThreadRepository['activityByAuthors']> {
+  override activityByAuthors(
+    ..._input: Parameters<DrizzleThreadRepository['activityByAuthors']>
+  ): ReturnType<DrizzleThreadRepository['activityByAuthors']> {
     throw new HubLegacyOperationRetiredError()
   }
-  override listShowcaseByAuthors(..._input: Parameters<DrizzleThreadRepository['listShowcaseByAuthors']>): ReturnType<DrizzleThreadRepository['listShowcaseByAuthors']> {
+  override listShowcaseByAuthors(
+    ..._input: Parameters<DrizzleThreadRepository['listShowcaseByAuthors']>
+  ): ReturnType<DrizzleThreadRepository['listShowcaseByAuthors']> {
     throw new HubLegacyOperationRetiredError()
   }
   constructor(

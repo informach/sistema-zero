@@ -1,6 +1,8 @@
+import { expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   formatInstitutionLinksHeader,
+  type InstitutionGrade,
   type InstitutionKind,
   type InstitutionLinkClaim,
   type InstitutionStatus,
@@ -20,8 +22,125 @@ import {
  * Montagem comum dos testes do mural de cada instituição (Famílias e Escolas, lote 17): a
  * sincronização (como o `institutions` faz pela borda), os cabeçalhos com os vínculos (como a borda
  * escreve a partir do token) e a publicação do Estúdio livre num mural.
+ *
+ * ⚠️ O mural da instituição está CONTIDO (03/12/2026): a F1 não tem produtor atual de autoridade
+ * institucional, então nenhum espaço de instituição é lido, publicado ou moderado. O código do
+ * lote 17 segue no lugar, dormente. Estes testes provam a contenção caminho por caminho; o conteúdo
+ * "que já estava no mural" entra pelas fixtures `seedWallGame`/`seedWallComment` (direto no
+ * repositório, como as linhas antigas do banco), porque a API não publica mais lá.
  */
 export type Ctx = ReturnType<typeof buildApp>
+
+/** O erro documentado da contenção (`HubInstitutionAuthorityUnavailableError`, 503). */
+export const INSTITUTION_AUTHORITY_UNAVAILABLE = {
+  error: {
+    code: 'HUB_INSTITUTION_AUTHORITY_UNAVAILABLE',
+    message: 'Esta ação exige a autorização institucional atual, ainda indisponível neste fluxo.',
+  },
+}
+
+/** A resposta é a recusa da contenção: 503 com o erro documentado e nada além dele no corpo. */
+export async function expectAuthorityUnavailable(res: Response): Promise<void> {
+  expect(res.status).toBe(503)
+  expect(await res.json()).toEqual(INSTITUTION_AUTHORITY_UNAVAILABLE)
+}
+
+/** O servidor de instituição responde como inexistente (nem a existência se confirma). */
+export async function expectSpaceNotFound(res: Response): Promise<void> {
+  expect(res.status).toBe(404)
+  expect(await res.json()).toEqual({
+    error: { code: 'SPACE_NOT_FOUND', message: 'Servidor não encontrado' },
+  })
+}
+
+type WallAuthor = { profileId: string; accountId: string }
+
+/**
+ * Um jogo que já estava no mural da instituição antes da contenção, gravado direto no repositório
+ * (a publicação pela API é recusada). Devolve o registro guardado.
+ */
+export async function seedWallGame(
+  ctx: Ctx,
+  wallSlug: string,
+  channelSlug: string,
+  author: WallAuthor,
+  over: { title?: string; body?: string; authorGrade?: InstitutionGrade | null } = {},
+) {
+  const channel = channelOf(ctx, wallSlug, channelSlug)
+  const created = await ctx.threadRepo.createShowcaseThread({
+    id: randomUUID(),
+    channelId: channel.id,
+    authorId: author.profileId,
+    authorAccountId: author.accountId,
+    authorDisplayName: 'Sofia',
+    authorPublic: false,
+    title: over.title ?? 'Jogo guardado no mural',
+    slug: `jogo-${randomUUID().slice(0, 8)}`,
+    body: over.body ?? 'Descrição guardada no mural',
+    coverImageUrl: 'https://cdn.example.com/capa-do-mural.png',
+    playId: randomUUID(),
+    idempotencyKey: randomUUID(),
+    authorGrade: over.authorGrade ?? null,
+    now: new Date(),
+  })
+  const thread = ctx.threadRepo.threads.find((row) => row.id === created.thread.id)
+  if (!thread?.playId) throw new Error('fixture: o jogo do mural não foi gravado')
+  return { ...thread, playId: thread.playId }
+}
+
+/** Um comentário visível (com anexo opcional) que já estava no mural, direto no repositório. */
+export async function seedWallComment(
+  ctx: Ctx,
+  thread: { id: string; channelId: string },
+  author: WallAuthor,
+  over: { body?: string; withAttachment?: boolean } = {},
+) {
+  const now = new Date()
+  const attachment = over.withAttachment
+    ? await ctx.attachmentRepo.create({
+        id: randomUUID(),
+        ownerId: author.profileId,
+        kind: 'image',
+        storageRef: `r2ugc:kids/${randomUUID()}.png`,
+        mime: 'image/png',
+        sizeBytes: 1024,
+        originalName: 'fase-do-mural.png',
+        now,
+      })
+    : null
+  const comment = await ctx.threadRepo.createComment({
+    id: randomUUID(),
+    threadId: thread.id,
+    expectedChannelId: thread.channelId,
+    allowLocked: false,
+    authorId: author.profileId,
+    authorAccountId: author.accountId,
+    authorDisplayName: 'Sofia',
+    authorPublic: false,
+    body: over.body ?? 'Comentário guardado no mural',
+    status: 'visible',
+    replyToId: null,
+    attachmentIds: attachment ? [attachment.id] : [],
+    now,
+  })
+  return { comment, attachmentId: attachment?.id ?? null }
+}
+
+/**
+ * Fotografia do que a contenção não pode mexer: o conteúdo dos murais (estado, canal, contagem),
+ * as reações, as marcas e as ações de moderação.
+ */
+export function wallSnapshot(ctx: Ctx) {
+  return JSON.stringify({
+    threads: ctx.threadRepo.threads.map((t) => [t.id, t.channelId, t.status, t.commentCount]),
+    comments: ctx.threadRepo.comments.map((c) => [c.id, c.threadId, c.status, c.hiddenByMove]),
+    reactions: ctx.reactionRepo.rows.length,
+    reports: ctx.moderationRepo.reports.map((r) => [r.id, r.status]),
+    marks: [...ctx.moderationRepo.marks.keys()],
+    actions: ctx.moderationRepo.actions.length,
+    mutesBans: ctx.moderationRepo.mutesBans.length,
+  })
+}
 
 let lastVersion = Date.now()
 /** A versão só sobe (ms do pedido no `institutions`). */

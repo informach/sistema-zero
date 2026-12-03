@@ -92,7 +92,10 @@ interface ReportedContentRow extends PendingRow {
 }
 
 export class DrizzleModerationRepository implements ModerationRepository {
-  constructor(private readonly db: Database | GeneralHubTransaction, private readonly readSpaceBoundary?:(spaceId:SQL)=>SQL) {}
+  constructor(
+    private readonly db: Database | GeneralHubTransaction,
+    private readonly readSpaceBoundary?: (spaceId: SQL) => SQL,
+  ) {}
 
   async listPending(opts: {
     spaceId?: string
@@ -106,7 +109,9 @@ export class DrizzleModerationRepository implements ModerationRepository {
     const audienceCond = opts.audience
       ? sql`and s.audience = ${opts.audience}::hub.audience`
       : sql``
-    const readBoundary=this.readSpaceBoundary?sql`and ${this.readSpaceBoundary(sql`ch.space_id`)}`:sql``
+    const readBoundary = this.readSpaceBoundary
+      ? sql`and ${this.readSpaceBoundary(sql`ch.space_id`)}`
+      : sql``
     const union = sql`
       select 'thread'::text as type, t.id as id, ch.space_id as space_id,
              t.channel_id as channel_id, null::uuid as thread_id,
@@ -199,7 +204,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
     offset: number
   }): Promise<{ items: ReportRecord[]; total: number }> {
     const where: SQL[] = []
-    if(this.readSpaceBoundary)where.push(this.readSpaceBoundary(sql`${reports.spaceId}`))
+    if (this.readSpaceBoundary) where.push(this.readSpaceBoundary(sql`${reports.spaceId}`))
     if (opts.spaceId) where.push(eq(reports.spaceId, opts.spaceId))
     if (opts.audience) {
       const audience = opts.audience
@@ -319,7 +324,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
       .select({ report: reports, currentSpaceAudience: spaces.audience })
       .from(reports)
       .leftJoin(spaces, eq(spaces.id, reports.spaceId))
-      .where(and(eq(reports.id, id),this.readSpaceBoundary?.(sql`${reports.spaceId}`)))
+      .where(and(eq(reports.id, id), this.readSpaceBoundary?.(sql`${reports.spaceId}`)))
       .limit(1)
     return row
       ? toReport(row.report, row.report.spaceAudience ?? row.currentSpaceAudience ?? 'unknown')
@@ -556,7 +561,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
     offset: number
   }): Promise<{ items: AppealRecord[]; total: number }> {
     const where: SQL[] = []
-    if(this.readSpaceBoundary)where.push(this.readSpaceBoundary(sql`${appeals.spaceId}`))
+    if (this.readSpaceBoundary) where.push(this.readSpaceBoundary(sql`${appeals.spaceId}`))
     if (opts.status) where.push(eq(appeals.status, opts.status))
     if (opts.audience) where.push(eq(appeals.spaceAudience, opts.audience))
     if (opts.spaceId) where.push(eq(appeals.spaceId, opts.spaceId))
@@ -592,7 +597,11 @@ export class DrizzleModerationRepository implements ModerationRepository {
   }
 
   async findAppealById(id: string): Promise<AppealRecord | null> {
-    const [row] = await this.db.select().from(appeals).where(and(eq(appeals.id, id),this.readSpaceBoundary?.(sql`${appeals.spaceId}`))).limit(1)
+    const [row] = await this.db
+      .select()
+      .from(appeals)
+      .where(and(eq(appeals.id, id), this.readSpaceBoundary?.(sql`${appeals.spaceId}`)))
+      .limit(1)
     if (!row) return null
     const marks = await this.loadModerationMarks([row])
     const mark = marks.get(`${row.targetType}:${row.targetId}`)

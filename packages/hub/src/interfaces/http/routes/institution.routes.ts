@@ -1,7 +1,7 @@
-import { HubInstitutionAuthorityUnavailableError } from '../../../domain/identity/hub-general-context'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import type { InstitutionWallService } from '../../../application/institution-walls/institution-wall.service'
+import { HubInstitutionAuthorityUnavailableError } from '../../../domain/identity/hub-general-context'
 import { assertInternalCaller } from '../auth'
 import { InstitutionIdParams, InstitutionTargetParams } from '../dtos'
 
@@ -36,6 +36,18 @@ export function institutionRoutes(deps: InstitutionRoutesDeps) {
       },
       { params: InstitutionIdParams },
     )
-    .post('/hub/institution/:institutionId/threads/:id/hide',()=>{throw new HubInstitutionAuthorityUnavailableError()},{params:InstitutionTargetParams})
-    .post('/hub/institution/:institutionId/comments/:id/hide',()=>{throw new HubInstitutionAuthorityUnavailableError()},{params:InstitutionTargetParams})
+    .post(
+      '/hub/institution/:institutionId/threads/:id/hide',
+      () => {
+        throw new HubInstitutionAuthorityUnavailableError()
+      },
+      { params: InstitutionTargetParams },
+    )
+    .post(
+      '/hub/institution/:institutionId/comments/:id/hide',
+      () => {
+        throw new HubInstitutionAuthorityUnavailableError()
+      },
+      { params: InstitutionTargetParams },
+    )
 }

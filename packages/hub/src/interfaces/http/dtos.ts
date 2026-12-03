@@ -346,16 +346,12 @@ export const PlayResolveQuery = t.Object({
   count: t.Optional(t.Literal('1')),
 })
 
-
-
 // Perfil público kids: vitrine INTEIRA de UM autor (sem janela), com capa.
 export const ShowcaseByAuthorBody = t.Object({
   audience: t.Optional(t.Union([t.Literal('adult'), t.Literal('kids')])),
   authorId: UUID,
   limit: t.Optional(t.Integer({ minimum: 1, maximum: 50 })),
 })
-
-
 
 /**
  * `POST /hub/internal/play-check` (members→hub S2S, HMAC — validação do REMIX):

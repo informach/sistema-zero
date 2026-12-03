@@ -1,5 +1,5 @@
-import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import { Elysia } from 'elysia'
+import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import type { AttachmentService } from '../../../application/attachments/attachment.service'
 import { assertInternalCaller, requireAdmin, resolveActor } from '../auth'
 import { IdParams, RegisterAttachmentBody } from '../dtos'
@@ -32,14 +32,18 @@ export function attachmentsRoutes(deps: AttachmentsRoutesDeps) {
     )
     .get(
       '/hub/attachments/:id/resolve',
-      async ({ headers, params }) => deps.attachments.resolve(await deps.actors.resolve(resolveActor(headers)), params.id),
+      async ({ headers, params }) =>
+        deps.attachments.resolve(await deps.actors.resolve(resolveActor(headers)), params.id),
       { params: IdParams },
     )
     .get(
       '/hub/admin/attachments/:id/resolve',
       async ({ headers, params }) => {
         requireAdmin(headers, deps.requireAdminEnabled)
-        return deps.attachments.resolveForModeration(await deps.actors.resolve(resolveActor(headers)), params.id)
+        return deps.attachments.resolveForModeration(
+          await deps.actors.resolve(resolveActor(headers)),
+          params.id,
+        )
       },
       { params: IdParams },
     )

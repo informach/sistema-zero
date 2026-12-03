@@ -1,8 +1,8 @@
-import { historicalReport } from '../support/historical-report-fixture'
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
 import { approvedComment, type Ctx, createWall, json, kid, publishFree } from '../institution-walls'
+import { historicalReport } from '../support/historical-report-fixture'
 
 /**
  * A instituição tira do ar (lote 17, seção 5.2; regra adotada 68): quem cuida do mural esconde
@@ -41,7 +41,7 @@ describe('a instituição tira do ar o que está no próprio mural', () => {
       )
     ).thread.id
     // Registro histórico: novas denúncias seguem exclusivamente ao Atendimento protegido.
-    await historicalReport(ctx,threadA,author.headers,'teste')
+    await historicalReport(ctx, threadA, author.headers, 'teste')
   })
 
   const staff = (links: string, extra: Record<string, string> = {}) =>

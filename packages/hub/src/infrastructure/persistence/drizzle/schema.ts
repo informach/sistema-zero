@@ -1,5 +1,19 @@
-import { generalSubjectColumns, generalSubjectConstraint, generalContentSubjects, generalModerationSeen, generalModerationDecisions, generalModerationOutbox } from './schema-general'
-export { generalContentSubjects, generalModerationSeen, generalModerationDecisions, generalModerationOutbox } from './schema-general'
+import {
+  generalContentSubjects,
+  generalModerationDecisions,
+  generalModerationOutbox,
+  generalModerationSeen,
+  generalSubjectColumns,
+  generalSubjectConstraint,
+} from './schema-general'
+
+export {
+  generalContentSubjects,
+  generalModerationDecisions,
+  generalModerationOutbox,
+  generalModerationSeen,
+} from './schema-general'
+
 import {
   INSTITUTION_GRADES,
   INSTITUTION_KINDS,
@@ -413,9 +427,13 @@ export const reactions = hub.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('reactions_target_user_emoji_uq').on(t.targetType,t.targetId,t.userId,t.emoji).where(sql`${t.subjectKind} is null`),
-    uniqueIndex('reactions_subject_target_emoji_uq').on(t.targetType,t.targetId,t.subjectKind,t.userId,t.emoji).where(sql`${t.subjectKind} is not null`),
-    generalSubjectConstraint('reactions_subject_ck',t,t.userId),
+    uniqueIndex('reactions_target_user_emoji_uq')
+      .on(t.targetType, t.targetId, t.userId, t.emoji)
+      .where(sql`${t.subjectKind} is null`),
+    uniqueIndex('reactions_subject_target_emoji_uq')
+      .on(t.targetType, t.targetId, t.subjectKind, t.userId, t.emoji)
+      .where(sql`${t.subjectKind} is not null`),
+    generalSubjectConstraint('reactions_subject_ck', t, t.userId),
     index('reactions_target_idx').on(t.targetType, t.targetId),
   ],
 )
@@ -433,9 +451,15 @@ export const readState = hub.table(
     lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
-  (t) => [uniqueIndex('read_state_user_channel_uq').on(t.userId,t.channelId).where(sql`${t.subjectKind} is null`),
-    uniqueIndex('read_state_subject_channel_uq').on(t.subjectKind,t.userId,t.channelId).where(sql`${t.subjectKind} is not null`),
-    generalSubjectConstraint('read_state_subject_ck',t,t.userId)],
+  (t) => [
+    uniqueIndex('read_state_user_channel_uq')
+      .on(t.userId, t.channelId)
+      .where(sql`${t.subjectKind} is null`),
+    uniqueIndex('read_state_subject_channel_uq')
+      .on(t.subjectKind, t.userId, t.channelId)
+      .where(sql`${t.subjectKind} is not null`),
+    generalSubjectConstraint('read_state_subject_ck', t, t.userId),
+  ],
 )
 
 // ── Moderação: denúncias ─────────────────────────────────────────────────────
@@ -542,9 +566,11 @@ export const mutesBans = hub.table(
     createdBy: uuid('created_by').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
-  (t) => [index('mutes_bans_user_space_idx').on(t.userId,t.spaceId),
-    index('mutes_bans_subject_space_idx').on(t.subjectKind,t.userId,t.spaceId),
-    generalSubjectConstraint('mutes_bans_subject_ck',t,t.userId)],
+  (t) => [
+    index('mutes_bans_user_space_idx').on(t.userId, t.spaceId),
+    index('mutes_bans_subject_space_idx').on(t.subjectKind, t.userId, t.spaceId),
+    generalSubjectConstraint('mutes_bans_subject_ck', t, t.userId),
+  ],
 )
 
 // ── Deduplicação de webhooks de entrada ──────────────────────────────────────
@@ -720,7 +746,10 @@ export const learningPublicationSubjects = hub.table(
 )
 
 export const schema = {
-  generalContentSubjects, generalModerationSeen, generalModerationDecisions, generalModerationOutbox,
+  generalContentSubjects,
+  generalModerationSeen,
+  generalModerationDecisions,
+  generalModerationOutbox,
   learningPublicationSubjects,
   spaces,
   channels,

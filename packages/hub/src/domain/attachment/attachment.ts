@@ -9,7 +9,7 @@ export type AttachmentStatus = 'pending_upload' | 'ready'
  * conteúdo (tópico/comentário) é submetido e o anexo é vinculado.
  */
 export interface Attachment {
-  ownerSubject?:HubSubjectSnapshot|null
+  ownerSubject?: HubSubjectSnapshot | null
   id: string
   ownerId: string
   threadId: string | null

@@ -1,11 +1,7 @@
 import { PayloadTooLargeError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import type { ShowcaseService } from '../../../application/showcase/showcase.service'
-import {
-  AdultCommunityAccessBody,
-  PlayCheckBody,
-  ShowcaseByAuthorBody,
-} from '../dtos'
+import { AdultCommunityAccessBody, PlayCheckBody, ShowcaseByAuthorBody } from '../dtos'
 import { getRawBody, isOversizeBody } from '../raw-body'
 import { assertWebhookSignature } from '../webhook-auth'
 
@@ -87,5 +83,4 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       },
       { body: PlayCheckBody },
     )
-
 }

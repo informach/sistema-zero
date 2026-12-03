@@ -363,7 +363,7 @@ describe('tópicos e comentários', () => {
     const user = randomUUID()
     const ids: string[] = []
     for (const title of ['a', 'b', 'c']) {
-      ms+=1000
+      ms += 1000
       const r = await ctx.app.handle(
         jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
           headers: studentHeaders(user),
@@ -474,13 +474,26 @@ describe('tópicos e comentários', () => {
     )
     expect(bad.status).toBe(403)
   })
-  test('diretório público lento expira antes da escrita, sem post confirmado escondido por503',async()=>{
-    let at=Date.now()
-    const ctx=buildApp({clock:()=>new Date(at)}),{channelId}=await seedChannel(ctx),profileId=randomUUID(),authorizer=randomUUID()
-    ctx.members.getPublicProfileIdentities=async()=>{at+=2000;return new Map()}
-    const response=await ctx.app.handle(jsonRequest('POST',`/hub/channels/${channelId}/threads`,{headers:studentHeaders(profileId,{'x-auth-account-id':authorizer,'x-auth-kids-context':'student'}),body:{title:'Sem confirmação indevida',body:'Construção'}}))
+  test('diretório público lento expira antes da escrita, sem post confirmado escondido por503', async () => {
+    let at = Date.now()
+    const ctx = buildApp({ clock: () => new Date(at) }),
+      { channelId } = await seedChannel(ctx),
+      profileId = randomUUID(),
+      authorizer = randomUUID()
+    ctx.members.getPublicProfileIdentities = async () => {
+      at += 2000
+      return new Map()
+    }
+    const response = await ctx.app.handle(
+      jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+        headers: studentHeaders(profileId, {
+          'x-auth-account-id': authorizer,
+          'x-auth-kids-context': 'student',
+        }),
+        body: { title: 'Sem confirmação indevida', body: 'Construção' },
+      }),
+    )
     expect(response.status).toBe(503)
     expect(ctx.threadRepo.threads).toHaveLength(0)
   })
-
 })

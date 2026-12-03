@@ -36,7 +36,7 @@ describe.skipIf(!raw)('inventário adulto Hub por namespace', () => {
       migrationsTable: 'hub_migrations',
       migrationsSchema: 'drizzle',
     })
-  })
+  }, 60_000)
   afterAll(async () => {
     try {
       await connection?.close()

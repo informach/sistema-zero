@@ -263,17 +263,17 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         source,
         transportStartedAt: new Date(started).toISOString(),
         receivedAt: new Date(received).toISOString(),
-        observedAt:new Date(received).toISOString(),
-        closed:false,
+        observedAt: new Date(received).toISOString(),
+        closed: false,
       }
-      if(!source.payload.eligible)return source.payload
-      const current=captureLearningPublicationAuthority(
-          authority,
-          { authorId: userId, accountId },
-          now,
-        )
+      if (!source.payload.eligible) return source.payload
+      const current = captureLearningPublicationAuthority(
+        authority,
+        { authorId: userId, accountId },
+        now,
+      )
       current.assertCurrent()
-      return { ...source.payload, authority:current.authority }
+      return { ...source.payload, authority: current.authority }
     },
 
     async notifyShowcasePublished(

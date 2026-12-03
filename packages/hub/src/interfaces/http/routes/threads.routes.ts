@@ -1,5 +1,5 @@
-import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import { Elysia } from 'elysia'
+import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import { decodeCursor } from '../../../application/cursor'
 import type { ThreadService } from '../../../application/threads/thread.service'
 import { assertInternalCaller, resolveActor } from '../auth'
@@ -55,16 +55,23 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
         '/hub/channels/:id/threads',
         async ({ headers, params, body, set }) => {
           set.status = 201
-          return deps.threads.createThread(await deps.actors.resolve(resolveActor(headers)), params.id, body)
+          return deps.threads.createThread(
+            await deps.actors.resolve(resolveActor(headers)),
+            params.id,
+            body,
+          )
         },
         { params: IdParams, body: CreateThreadBody },
       )
       // Tópicos do PRÓPRIO aluno (sino "novas respostas") — literal, não colide com
       // `/hub/threads/:id`. Só devolve os próprios → sem redação a fazer.
-      .get('/hub/my-threads', async ({ headers }) => deps.threads.listMyThreads(await deps.actors.resolve(resolveActor(headers))))
+      .get('/hub/my-threads', async ({ headers }) =>
+        deps.threads.listMyThreads(await deps.actors.resolve(resolveActor(headers))),
+      )
       .get(
         '/hub/threads/:id',
-        async ({ headers, params }) => deps.threads.getThread(await deps.actors.resolve(resolveActor(headers)), params.id),
+        async ({ headers, params }) =>
+          deps.threads.getThread(await deps.actors.resolve(resolveActor(headers)), params.id),
         {
           params: IdParams,
         },
@@ -72,7 +79,12 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
       .patch(
         '/hub/threads/:id',
         async ({ headers, params, body }) =>
-          deps.threads.editThread(await deps.actors.resolve(resolveActor(headers)), params.id, body.body, body.version),
+          deps.threads.editThread(
+            await deps.actors.resolve(resolveActor(headers)),
+            params.id,
+            body.body,
+            body.version,
+          ),
         { params: IdParams, body: EditBody },
       )
       .get(
@@ -90,14 +102,23 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
         '/hub/threads/:id/comments',
         async ({ headers, params, body, set }) => {
           set.status = 201
-          return deps.threads.createComment(await deps.actors.resolve(resolveActor(headers)), params.id, body)
+          return deps.threads.createComment(
+            await deps.actors.resolve(resolveActor(headers)),
+            params.id,
+            body,
+          )
         },
         { params: IdParams, body: CreateCommentBody },
       )
       .patch(
         '/hub/comments/:id',
         async ({ headers, params, body }) =>
-          deps.threads.editComment(await deps.actors.resolve(resolveActor(headers)), params.id, body.body, body.version),
+          deps.threads.editComment(
+            await deps.actors.resolve(resolveActor(headers)),
+            params.id,
+            body.body,
+            body.version,
+          ),
         { params: IdParams, body: EditBody },
       )
   )

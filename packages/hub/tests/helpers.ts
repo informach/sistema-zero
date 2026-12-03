@@ -1,6 +1,3 @@
-import {GeneralModerationService} from '../src/application/moderation/general-moderation.service'
-import {ProtocolHubActors,protocolHubAccess} from './support/hub-protocol-actor'
-import {protocolModerationDecisions,protocolModerationTargets} from './fakes/general-moderation-protocol'
 import { randomUUID } from 'node:crypto'
 import {
   KIDS_IDENTITY_HEADERS,
@@ -16,6 +13,7 @@ import {
 } from '../src/application/community-admin/community-admin.service'
 import { InstitutionWallService } from '../src/application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from '../src/application/moderation/feedback.service'
+import { GeneralModerationService } from '../src/application/moderation/general-moderation.service'
 import { ModerationService } from '../src/application/moderation/moderation.service'
 import { ReportService } from '../src/application/moderation/report.service'
 import { PurgeUserDataService } from '../src/application/purge-user-data/purge-user-data.service'
@@ -35,6 +33,11 @@ import { MicroCache } from '../src/infrastructure/cache/micro-cache'
 import type { Env } from '../src/infrastructure/config/env'
 import { createServer } from '../src/interfaces/http/server'
 import {
+  protocolModerationDecisions,
+  protocolModerationTargets,
+  systemModerationReads,
+} from './fakes/general-moderation-protocol'
+import {
   FakeMembersGateway,
   InMemoryAttachmentRepository,
   InMemoryCommunityAdminRepository,
@@ -46,6 +49,7 @@ import {
   InMemoryThreadRepository,
   silentLogger,
 } from './fakes/in-memory'
+import { ProtocolHubActors, protocolHubAccess } from './support/hub-protocol-actor'
 
 /** Segredo HMAC dos webhooks nos testes (o gateway re-assina como consumer `gateway`). */
 export const TEST_WEBHOOK_SECRET = 'test-gateway-hmac-secret-0001'
@@ -126,13 +130,16 @@ export function buildApp(
     cache,
     wallRepo,
     new MicroCache<boolean>(opts.accessCacheTtlMs ?? 0),
-    protocolHubAccess(members,clock),
+    protocolHubAccess(members, clock),
   )
+  const actors = new ProtocolHubActors(members, clock)
   const showcaseService = () =>
     new ShowcaseService(repo, threadRepo, members, clock, () => randomUUID(), access, {
       channelSlug: opts.showcaseWallChannelSlug ?? 'parede',
       adultWalls: new Set(['mural-dos-criadores-adulto']),
       consent: opts.publicationConsent,
+      // Como na composição real: a licença da Mostra adulta pede a identidade atual da sessão.
+      qualifyActor: (actor) => actors.resolve(actor),
     })
   const legacyModerationProtocol = new ModerationService(
     threadRepo,
@@ -143,8 +150,32 @@ export function buildApp(
     repo,
     members,
   )
-  const actors=new ProtocolHubActors(members,clock)
-  const moderationService=new GeneralModerationService({threads:threadRepo,moderation:moderationRepo,decisions:protocolModerationDecisions(legacyModerationProtocol,threadRepo),targets:protocolModerationTargets(members,clock),reads:()=>legacyModerationProtocol,clock})
+  // A fronteira da equipe do Sistema Zero (espelho de `general-moderation-boundary.ts`): filas,
+  // pedidos, restrições e decisões só alcançam espaços sem instituição.
+  const institutionalSpace = (spaceId: string) =>
+    Boolean(repo.spaces.find((space) => space.id === spaceId)?.institution)
+  const staffModerationReads = systemModerationReads(moderationRepo, institutionalSpace)
+  const moderationService = new GeneralModerationService({
+    threads: threadRepo,
+    moderation: staffModerationReads,
+    decisions: protocolModerationDecisions(
+      legacyModerationProtocol,
+      threadRepo,
+      institutionalSpace,
+    ),
+    targets: protocolModerationTargets(members, clock),
+    reads: () =>
+      new ModerationService(
+        threadRepo,
+        staffModerationReads,
+        attachmentRepo,
+        clock,
+        opts.studioArtifacts,
+        repo,
+        members,
+      ),
+    clock,
+  })
   const limits = TEST_ATTACHMENT_LIMITS
   const env = { NODE_ENV: 'test', MAX_REQUEST_BODY_BYTES: 64 * 1024 } as unknown as Env
 
@@ -198,7 +229,11 @@ export function buildApp(
     },
     report: {
       actors,
-      report: new ReportService(access, {read:async()=>{throw new Error('Fonte privada não composta nesta fixture.')}}),
+      report: new ReportService(access, {
+        read: async () => {
+          throw new Error('Fonte privada não composta nesta fixture.')
+        },
+      }),
       feedback: new ModerationFeedbackService(repo, threadRepo, moderationRepo, clock),
       internalToken,
     },

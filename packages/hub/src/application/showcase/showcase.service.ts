@@ -243,16 +243,35 @@ export class ShowcaseService {
        * configurada (produção ainda sem o Auth no Hub), a checagem fica desligada e o boot avisa.
        */
       consent?: PublicationConsentSource
+      /**
+       * Qualifica o ator com a identidade ATUAL (o mesmo `ResolveHubGeneralActorService` das rotas
+       * gerais). O `AccessResolutionService` só resolve licença com essa identidade; sem ela, a
+       * Mostra adulta `community_gated` recusaria toda publicação.
+       */
+      qualifyActor?: (actor: Actor) => Promise<Actor>
     } = {},
   ) {
     this.identities = new PublicAuthorIdentities(members)
     this.showcaseChannelSlug = options.channelSlug ?? 'parede'
     this.adultWalls = options.adultWalls ?? new Set()
     this.consent = options.consent
+    this.qualifyActor = options.qualifyActor
   }
   private readonly showcaseChannelSlug: string
   private readonly adultWalls: ReadonlySet<string>
   private readonly consent: PublicationConsentSource | undefined
+  private readonly qualifyActor: ((actor: Actor) => Promise<Actor>) | undefined
+
+  /**
+   * O ator com a identidade atual para a conferência de licença do destino adulto. As rotas de
+   * publicação entregam o ator dos cabeçalhos; a licença da Mostra adulta precisa da sessão
+   * qualificada. Sem sessão no pedido (a consulta S2S de disponibilidade) nada há a qualificar: o
+   * ator segue como veio e uma Mostra `community_gated` continua fechada para ele.
+   */
+  private async accessActor(actor: Actor): Promise<Actor> {
+    if (actor.currentIdentity || !actor.learningActor || !this.qualifyActor) return actor
+    return this.qualifyActor(actor)
+  }
 
   /**
    * P1-14 (decisão da direção, 02/12/2026): no espaço do Sistema Zero a criança publica como hoje,
@@ -713,7 +732,7 @@ export class ShowcaseService {
           'O projeto e o destino precisam pertencer ao mesmo público',
         )
       const channel = await this.curatedChannel(space)
-      if (!(await this.access.canInteractChannel(actor, space, channel)))
+      if (!(await this.access.canInteractChannel(await this.accessActor(actor), space, channel)))
         throw new PostingNotAllowedError('Sem acesso para publicar nesta mostra adulta')
       return { space, channel, wall: space.wallKind, authorGrade: null }
     }

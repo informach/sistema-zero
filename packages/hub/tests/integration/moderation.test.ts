@@ -621,7 +621,7 @@ describe('moderação', () => {
 describe('motivo da moderação do Mural → recado ao aluno', () => {
   const seedShowcase = async (ctx: ReturnType<typeof buildApp>, authorId: string) => {
     const { channelId } = await seed(ctx, { space: { audience: 'kids' } })
-    const { thread } = await ctx.threadRepo.createShowcaseThread({
+    const created = await ctx.threadRepo.createShowcaseThread({
       id: randomUUID(),
       channelId,
       authorId,
@@ -635,6 +635,10 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
       idempotencyKey: randomUUID(),
       now: new Date(),
     })
+    // O repositório de publicação devolve a linha sem o vínculo de sujeito; o vínculo sintético
+    // desta fixture vai no registro guardado, que é o que a moderação relê.
+    const thread = ctx.threadRepo.threads.find((row) => row.id === created.thread.id)
+    if (!thread) throw new Error('Fixture de vitrine ausente.')
     thread.authorAccountId = ctx.members.fixtureCreatorAccountId
     thread.authorSubject = HubSubjectSnapshotSchema.parse({
       subjectKind: 'learner_profile',

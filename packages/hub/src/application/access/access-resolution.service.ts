@@ -1,12 +1,15 @@
-import {HubInstitutionAuthorityUnavailableError} from '../../domain/identity/hub-general-context'
-import type { HubAccessAuthority, HubAccessSource } from '../../domain/ports/hub-access-source.port'
-import { HubActorIdentityDeniedError, HubActorIdentityUnavailableError } from '../../domain/identity/hub-actor-identity'
-import type { HubActorIdentityContext } from '../../domain/identity/hub-actor-identity'
-import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { CREATOR_SHOWCASE_SLUGS, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { AccessConfig } from '../../domain/access/access-config'
+import type { HubActorIdentityContext } from '../../domain/identity/hub-actor-identity'
+import {
+  HubActorIdentityDeniedError,
+  HubActorIdentityUnavailableError,
+} from '../../domain/identity/hub-actor-identity'
+import { HubInstitutionAuthorityUnavailableError } from '../../domain/identity/hub-general-context'
+import type { HubAccessAuthority, HubAccessSource } from '../../domain/ports/hub-access-source.port'
 import type { InstitutionWallRepository } from '../../domain/ports/institution-wall-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import {
@@ -22,7 +25,7 @@ import type { MicroCache } from '../../infrastructure/cache/micro-cache'
 export interface Actor {
   /** Fonte atual privada, nunca recebida do navegador ou persistida como grant. */
   currentIdentity?: HubActorIdentityContext
-  currentAccess?:HubAccessAuthority
+  currentAccess?: HubAccessAuthority
   /** Claims originais verificadas na borda; Members revalida a sessão antes de usar. */
   learningActor?: LearningDeliveryActor
   /** Trusted Kids context; absent on adult account sessions. */
@@ -54,7 +57,7 @@ export interface Actor {
 }
 
 interface CourseAccess {
-  liveMural?:'allowed'|'denied'|'unavailable'
+  liveMural?: 'allowed' | 'denied' | 'unavailable'
   granted: Set<string>
   hasMaster: boolean
   hasMasterKids: boolean
@@ -126,10 +129,14 @@ export class AccessResolutionService {
     private readonly walls?: InstitutionWallRepository,
     /** Micro-cache do participante (`wall:<espaço>:<perfil>`), TTL do `accessCacheTtlMs`. */
     private readonly wallCache?: MicroCache<boolean>,
-    private readonly qualifiedAccess?:HubAccessSource,
+    private readonly qualifiedAccess?: HubAccessSource,
   ) {}
-  private async liveMural(actor:Actor):Promise<boolean>{
-    try{return (await this.resolveCourseAccess(actor,[],[])).liveMural==='allowed'}catch{return false}
+  private async liveMural(actor: Actor): Promise<boolean> {
+    try {
+      return (await this.resolveCourseAccess(actor, [], [])).liveMural === 'allowed'
+    } catch {
+      return false
+    }
   }
 
   private isMural(space: Space) {
@@ -300,7 +307,11 @@ export class AccessResolutionService {
     spaces: Space[],
   ): Promise<{ space: Space; accessible: boolean; canInteract: boolean }[]> {
     if (actor.privileged)
-      return spaces.map((space) => ({ space, accessible: !space.institution, canInteract: !space.institution }))
+      return spaces.map((space) => ({
+        space,
+        accessible: !space.institution,
+        canInteract: !space.institution,
+      }))
     // O mural de instituição decide pelo vínculo (lote 17); os outros, pelo `accessConfig`.
     const plain = spaces.filter((s) => !s.institution)
     const { courseRefs, communityRefs } = this.collectAccessRefs(
@@ -324,7 +335,7 @@ export class AccessResolutionService {
     return Promise.all(
       spaces.map(async (space) => {
         if (space.institution) {
-          return {space,accessible:false,canInteract:false}
+          return { space, accessible: false, canInteract: false }
         }
         const parentOff = this.clubeProfile(actor, space) !== undefined && clubeOff
         return {
@@ -368,7 +379,7 @@ export class AccessResolutionService {
    */
   async decideSpaceAccess(actor: Actor, space: Space): Promise<SpaceAccessDecision> {
     if (space.institution) {
-      return {accessible:false,canInteract:false,unavailable:true}
+      return { accessible: false, canInteract: false, unavailable: true }
     }
     if (actor.privileged) return { accessible: true, unavailable: false, canInteract: true }
     if (this.isMural(space) && (await this.liveMural(actor)))
@@ -426,7 +437,7 @@ export class AccessResolutionService {
 
   /** Filtra os canais de um servidor visível (o space já foi liberado pelo chamador). */
   async filterVisibleChannels(actor: Actor, space: Space, channels: Channel[]): Promise<Channel[]> {
-    let candidates = channels
+    const candidates = channels
     if (space.institution) return []
     if (actor.privileged) return candidates
     const gated = candidates.filter(
@@ -497,18 +508,52 @@ export class AccessResolutionService {
     }
   }
 
-  private async resolveCourseAccess(actor:Actor,courseRefs:string[],communityRefs:string[],_profileId?:string):Promise<CourseAccess>{
-    const context=actor.currentIdentity,operation=actor.currentAccess
-    if(!actor.learningActor||!context||!operation||!this.qualifiedAccess)throw new HubActorIdentityUnavailableError()
+  private async resolveCourseAccess(
+    actor: Actor,
+    courseRefs: string[],
+    communityRefs: string[],
+    _profileId?: string,
+  ): Promise<CourseAccess> {
+    const context = actor.currentIdentity,
+      operation = actor.currentAccess
+    if (!actor.learningActor || !context || !operation || !this.qualifiedAccess)
+      throw new HubActorIdentityUnavailableError()
     context.assertCurrent()
-    let lease
-    try{lease=await this.qualifiedAccess.checkAccessForActor(actor.learningActor,[...new Set(courseRefs)].sort(),[...new Set(communityRefs)].sort(),context)}catch(error){if(error instanceof HubActorIdentityDeniedError)operation.deny();throw error}
-    const facts=operation.accept(lease)
+    const lease = await this.qualifiedAccess
+      .checkAccessForActor(
+        actor.learningActor,
+        [...new Set(courseRefs)].sort(),
+        [...new Set(communityRefs)].sort(),
+        context,
+      )
+      .catch((error: unknown) => {
+        if (error instanceof HubActorIdentityDeniedError) operation.deny()
+        throw error
+      })
+    const facts = operation.accept(lease)
     context.assertCurrent()
-    return {liveMural:facts.liveMural,granted:new Set(facts.granted),hasMaster:facts.hasMaster,hasMasterKids:facts.hasMasterKids,communities:new Set(facts.communities),...(facts.clube===null?{}:{clube:facts.clube}),...(facts.fullPlan===null?{}:{fullPlan:facts.fullPlan}),...(facts.familyTier===null?{}:{familyTier:facts.familyTier})}
+    return {
+      liveMural: facts.liveMural,
+      granted: new Set(facts.granted),
+      hasMaster: facts.hasMaster,
+      hasMasterKids: facts.hasMasterKids,
+      communities: new Set(facts.communities),
+      ...(facts.clube === null ? {} : { clube: facts.clube }),
+      ...(facts.fullPlan === null ? {} : { fullPlan: facts.fullPlan }),
+      ...(facts.familyTier === null ? {} : { familyTier: facts.familyTier }),
+    }
   }
-  private async resolveCourseAccessFailClosed(actor:Actor,courseRefs:string[],communityRefs:string[],profileId?:string):Promise<CourseAccess>{
-    try{return await this.resolveCourseAccess(actor,courseRefs,communityRefs,profileId)}catch{return NO_COURSE_ACCESS}
+  private async resolveCourseAccessFailClosed(
+    actor: Actor,
+    courseRefs: string[],
+    communityRefs: string[],
+    profileId?: string,
+  ): Promise<CourseAccess> {
+    try {
+      return await this.resolveCourseAccess(actor, courseRefs, communityRefs, profileId)
+    } catch {
+      return NO_COURSE_ACCESS
+    }
   }
 
   /** Invalida o cache de um usuário (webhook de grant). */

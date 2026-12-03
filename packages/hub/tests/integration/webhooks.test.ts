@@ -44,32 +44,48 @@ function webhookRequest(
 }
 
 describe('webhook de concessão (cache-bust de acesso)', () => {
-  test('assinatura válida invalida o cache → acesso re-resolve', async () => {
+  // O corte geral do Hub por sujeito tirou o cache de permissão ("não há cache de permissão por
+  // B", `docs/implantacao/fase-1/acesso-qualificado-hub.md`): cada leitura consulta a fonte
+  // qualificada. O webhook segue aceito (o gateway continua entregando), mas a concessão e a
+  // revogação já valem na leitura seguinte, sem esperar TTL nem entrega.
+  test('assinatura válida é aceita; o acesso re-resolve a cada leitura, sem janela de cache', async () => {
     const ctx = buildApp({ accessCacheTtlMs: 60_000 })
     await ctx.repo.createSpace(spaceFields({ slug: 'curso-x' }))
     const user = randomUUID()
     const headers = studentHeaders(user)
+    const visible = async () =>
+      (
+        (await (
+          await ctx.app.handle(new Request('http://local/hub/spaces', { headers }))
+        ).json()) as { items: Array<{ slug: string }> }
+      ).items.map((space) => space.slug)
 
-    // Sem matrícula: space gated não aparece (1ª resolução vai ao members).
-    const first = await ctx.app.handle(new Request('http://local/hub/spaces', { headers }))
-    expect(((await first.json()) as { items: unknown[] }).items).toHaveLength(0)
+    // Sem matrícula: space gated não aparece (a resolução vai ao members).
+    expect(await visible()).toEqual([])
     const callsAfterFirst = ctx.members.calls
+    expect(callsAfterFirst).toBeGreaterThan(0)
 
-    // Concede no members, mas o cache (TTL 60s) ainda devolve "sem acesso".
+    // Concede no members: mesmo com TTL de 60s configurado, a leitura seguinte NÃO serve o
+    // "sem acesso" antigo; ela volta ao members e já mostra o servidor.
     ctx.members.grantsByUser.set(user, new Set(['curso-x']))
-    const cached = await ctx.app.handle(new Request('http://local/hub/spaces', { headers }))
-    expect(((await cached.json()) as { items: unknown[] }).items).toHaveLength(0)
-    expect(ctx.members.calls).toBe(callsAfterFirst) // bateu no cache
+    expect(await visible()).toEqual(['curso-x'])
+    expect(ctx.members.calls).toBe(callsAfterFirst + 1)
 
-    // Webhook de grant → invalida o cache do usuário.
+    // Webhook de grant: assinatura válida → 200, entrega registrada para o dedupe.
     const body = JSON.stringify({ userId: user, event: 'grant' })
     const res = await ctx.app.handle(webhookRequest(body, { deliveryId: 'd-1' }))
     expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ ok: true })
+    expect(await ctx.processedWebhookRepo.isProcessed('d-1')).toBe(true)
 
-    // Próxima leitura re-resolve no members → agora o space aparece.
-    const after = await ctx.app.handle(new Request('http://local/hub/spaces', { headers }))
-    expect(((await after.json()) as { items: Array<{ slug: string }> }).items).toHaveLength(1)
-    expect(ctx.members.calls).toBe(callsAfterFirst + 1)
+    // Depois do webhook o acesso segue re-resolvendo no members.
+    expect(await visible()).toEqual(['curso-x'])
+    expect(ctx.members.calls).toBe(callsAfterFirst + 2)
+
+    // A revogação também vale na hora: nenhuma leitura fica aberta por permissão guardada.
+    ctx.members.grantsByUser.delete(user)
+    expect(await visible()).toEqual([])
+    expect(ctx.members.calls).toBe(callsAfterFirst + 3)
   })
 
   test('assinatura inválida → 401', async () => {

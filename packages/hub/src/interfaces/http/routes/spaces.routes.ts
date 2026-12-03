@@ -1,5 +1,5 @@
-import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import { Elysia } from 'elysia'
+import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
 import type { ReadCommunityService } from '../../../application/read-community/read-community.service'
 import { assertInternalCaller, assertKidsProfileSession, resolveActor } from '../auth'
 import { AudienceQuery, SlugParams } from '../dtos'
@@ -25,19 +25,24 @@ export function spacesRoutes(deps: SpacesRoutesDeps) {
       .get(
         '/hub/spaces',
         async ({ headers, query }) =>
-          deps.read.listSpaces(await deps.actors.resolve(resolveActor(headers)), query.audience ?? 'adult'),
+          deps.read.listSpaces(
+            await deps.actors.resolve(resolveActor(headers)),
+            query.audience ?? 'adult',
+          ),
         { query: AudienceQuery },
       )
       .get(
         '/hub/spaces/:slug',
-        async ({ headers, params }) => deps.read.getSpace(await deps.actors.resolve(resolveActor(headers)), params.slug),
+        async ({ headers, params }) =>
+          deps.read.getSpace(await deps.actors.resolve(resolveActor(headers)), params.slug),
         {
           params: SlugParams,
         },
       )
       .get(
         '/hub/spaces/:slug/channels',
-        async ({ headers, params }) => deps.read.listChannels(await deps.actors.resolve(resolveActor(headers)), params.slug),
+        async ({ headers, params }) =>
+          deps.read.listChannels(await deps.actors.resolve(resolveActor(headers)), params.slug),
         { params: SlugParams },
       )
       // Lote 17: os murais da criança (o que a tela mostra e onde o Compartilhar publica). Só a

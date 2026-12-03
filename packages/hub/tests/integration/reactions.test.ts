@@ -159,7 +159,7 @@ describe('estado de leitura (novidades)', () => {
     ).json()) as { items: Array<{ id: string; hasUnread: boolean }> }
     expect(before.items[0]?.hasUnread).toBe(true)
 
-    ms+=1000
+    ms += 1000
     await ctx.app.handle(
       jsonRequest('POST', `/hub/channels/${channelId}/seen`, { headers: studentHeaders(user) }),
     ) // visto t2 > t1
@@ -171,7 +171,7 @@ describe('estado de leitura (novidades)', () => {
     ).json()) as { items: Array<{ hasUnread: boolean }> }
     expect(afterSeen.items[0]?.hasUnread).toBe(false)
 
-    ms+=1000
+    ms += 1000
     await createThread(ctx, channelId, user) // atividade t3 > t2
     const afterNew = (await (
       await ctx.app.handle(
