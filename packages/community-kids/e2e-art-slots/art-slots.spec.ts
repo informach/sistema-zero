@@ -113,6 +113,9 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
 
   // 6. Redesenhar: um dente a mais, Enviar de novo, e o jogo traz a chave nova ao abrir a aula.
   await page.getByRole('button', { name: 'Anterior' }).click()
+  // Navigation first saves the current editor; wait for the new part before targeting its button.
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Desenhe a sua chave')
+  await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
   await page.getByRole('button', { name: 'Expandir' }).click()
   await page.getByRole('button', { name: 'Retângulo', exact: true }).click()
   await arrastar(page, [0.7, 0.55], [0.8, 0.8])
@@ -122,7 +125,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   // envio guarda o desenho e espera a nuvem do rascunho antes do POST, e recarregar antes disso
   // perdia o reenvio (a imagem do jogo voltava igual à primeira).
   const reenvio = page.waitForResponse(
-    (r) => r.url().includes('/pinta-submission') && r.request().method() === 'POST',
+    (r) => r.url().includes('/pinta-document-delivery') && r.request().method() === 'POST',
     { timeout: 30_000 },
   )
   await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
@@ -411,7 +414,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await page.setViewportSize({ width: 1440, height: 900 })
   const enviarODesenho = async () => {
     const envio = page.waitForResponse(
-      (r) => r.url().includes('/pinta-submission') && r.request().method() === 'POST',
+      (r) => r.url().includes('/pinta-document-delivery') && r.request().method() === 'POST',
       { timeout: 30_000 },
     )
     await page.getByRole('button', { name: 'Enviar meu desenho' }).click()
@@ -514,24 +517,21 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
     'Crie a nave com a imagem minha-nave, do mesmo tamanho: 56 por 64.',
     'Conserve a área de colisão de 75% da nave.',
     'Carregue a folha folhaNave da imagem minha-nave, com quadros de 32 por 32.',
-    'Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.',
+    'Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1 (ou mais).',
     'No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.',
+    'O desenho da nave chega ao jogo com os dois quadros.',
   ]
-  const [usaANave, caixa, folha, anima, naveAnimada] = OBJETIVOS_DA_NAVE.map(objetivo) as [
-    Locator,
-    Locator,
-    Locator,
-    Locator,
-    Locator,
-  ]
+  const [usaANave, caixa, folha, anima, naveAnimada, doisQuadros] = OBJETIVOS_DA_NAVE.map(
+    objetivo,
+  ) as [Locator, Locator, Locator, Locator, Locator, Locator]
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
-  // O "0 de 9" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
+  // O "0 de 10" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
   await expect(naveAnimada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
-  for (const item of [usaANave, folha, anima])
+  for (const item of [usaANave, folha, anima, doisQuadros])
     await expect(item).toHaveAttribute('data-state', 'failed')
   // A caixa de 75% já vem do jogo base, e o resto do jogo (abertura, borda, laser e pedra) roda.
   await expect(caixa).toHaveAttribute('data-state', 'passed')
-  await expect(page.getByText('5 de 9 cumpridos')).toBeVisible()
+  await expect(page.getByText('5 de 10 cumpridos')).toBeVisible()
 
   // 5. Os blocos do gabarito com os materiais da criança, numa página sem o Estúdio montado.
   await page.goto('/?curso=jeito&aula=03')
@@ -540,10 +540,10 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await page.goto('/?curso=jeito&aula=06')
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
-  await expect(page.getByText('9 de 9 cumpridos')).toBeVisible({ timeout: 180_000 })
+  await expect(page.getByText('10 de 10 cumpridos')).toBeVisible({ timeout: 180_000 })
   // Com tudo cumprido, o cartão se recolhe: abre-se para ler a lista.
-  await page.getByRole('button', { name: 'Objetivos do projeto 9 de 9 cumpridos' }).click()
-  for (const item of [usaANave, caixa, folha, anima, naveAnimada])
+  await page.getByRole('button', { name: 'Objetivos do projeto 10 de 10 cumpridos' }).click()
+  for (const item of [usaANave, caixa, folha, anima, naveAnimada, doisQuadros])
     await expect(item).toHaveAttribute('data-state', 'passed')
   await page.screenshot({ path: '.cache/art-slots-15.png' })
 

@@ -1,0 +1,731 @@
+import type {
+  ActivityAttemptState,
+  ActivityCompletionPolicy,
+  CompletionMode,
+} from '@sistemazero/core/activity-attempts'
+import type { ActivityOrigin } from '@sistemazero/core/learning-context'
+import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import { attemptErrors } from '../../../domain/activity-attempts/attempt'
+import type { Database } from './db'
+import {
+  activityAttemptOperations,
+  activityAttempts,
+  attemptProjectRevisions,
+  journeyExecutions,
+  participationEvidence,
+  sharedLearningParticipants,
+  sharedLearningSessions,
+} from './schema'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type AttemptRow = typeof activityAttempts.$inferSelect
+type RevisionRow = typeof attemptProjectRevisions.$inferSelect
+type EvidenceRow = typeof participationEvidence.$inferSelect
+
+const OPEN_STATES: readonly ActivityAttemptState[] = [
+  'created',
+  'in_progress',
+  'paused',
+  'ready_for_review',
+]
+const LIST_LIMIT = 50
+const EVIDENCE_LIMIT = 2_000
+
+export type AttemptRecord = Readonly<{
+  id: string
+  profileId: string
+  creatorAccountId: string
+  familyId: string
+  libraryId: string
+  activityId: string
+  revisionId: string
+  variantId: string
+  origin: ActivityOrigin
+  libraryLicenseId: string
+  policy: ActivityCompletionPolicy
+  state: ActivityAttemptState
+  version: number
+  completedAt: Date | null
+  completionMode: CompletionMode | null
+  closedReason: string | null
+  predecessorAttemptId: string | null
+  sharedSessionId: string | null
+  startedAt: Date
+  updatedAt: Date
+}>
+export type NewAttempt = Omit<AttemptRecord, 'version' | 'updatedAt'>
+
+export type ProjectOwner =
+  | Readonly<{ kind: 'attempt'; attemptId: string }>
+  | Readonly<{ kind: 'shared'; sharedSessionId: string }>
+export const ownerIdOf = (owner: ProjectOwner) =>
+  owner.kind === 'attempt' ? owner.attemptId : owner.sharedSessionId
+
+export type ProjectRevisionRecord = Readonly<{
+  id: string
+  stepId: string
+  revision: number
+  sha256: string
+  bytes: number
+  storageKey: string
+  writerProfileId: string
+  createdAt: Date
+}>
+export type EvidenceRecord = Readonly<{
+  id: string
+  attemptId: string
+  kind: 'project_check' | 'participation' | 'confirmation'
+  stepId: string
+  criterionId: string | null
+  projectRevision: number | null
+  projectSha256: string | null
+  result: string
+  source: string
+  actorId: string
+  withSupport: boolean
+  statement: string | null
+  recordedAt: Date
+}>
+export type NewEvidence = Omit<EvidenceRecord, 'recordedAt'> &
+  Readonly<{ operationId: string; evaluatorRelease: string | null }>
+
+export type SharedParticipantRecord = Readonly<{
+  profileId: string
+  position: number
+  attemptId: string | null
+  status: 'invited' | 'active' | 'withdrawn'
+  authorizationVersion: number
+}>
+export type SharedSessionRecord = Readonly<{
+  id: string
+  familyId: string | null
+  createdByAccountId: string
+  libraryId: string
+  activityId: string
+  revisionId: string
+  variantId: string
+  state: 'open' | 'closed'
+  operatorProfileId: string | null
+  version: number
+  createdAt: Date
+  participants: readonly SharedParticipantRecord[]
+}>
+
+export type JourneyExecutionRecord = Readonly<{
+  id: string
+  profileId: string
+  courseId: string
+  origin: Record<string, unknown>
+  coursePublicationRevisionId: string
+  manifest: readonly Record<string, unknown>[]
+  version: number
+  createdAt: Date
+}>
+
+function toAttempt(row: AttemptRow): AttemptRecord {
+  return {
+    id: row.id,
+    profileId: row.profileId,
+    creatorAccountId: row.creatorAccountId,
+    familyId: row.familyId,
+    libraryId: row.libraryId,
+    activityId: row.activityId,
+    revisionId: row.revisionId,
+    variantId: row.variantId,
+    origin: row.origin as unknown as ActivityOrigin,
+    libraryLicenseId: row.libraryLicenseId,
+    policy: row.policy as unknown as ActivityCompletionPolicy,
+    state: row.state as ActivityAttemptState,
+    version: row.version,
+    completedAt: row.completedAt,
+    completionMode: row.completionMode as CompletionMode | null,
+    closedReason: row.closedReason,
+    predecessorAttemptId: row.predecessorAttemptId,
+    sharedSessionId: row.sharedSessionId,
+    startedAt: row.startedAt,
+    updatedAt: row.updatedAt,
+  }
+}
+const toRevision = (row: RevisionRow): ProjectRevisionRecord => ({
+  id: row.id,
+  stepId: row.stepId,
+  revision: row.revision,
+  sha256: row.sha256,
+  bytes: row.bytes,
+  storageKey: row.storageKey,
+  writerProfileId: row.writerProfileId,
+  createdAt: row.createdAt,
+})
+const toEvidence = (row: EvidenceRow): EvidenceRecord => ({
+  id: row.id,
+  attemptId: row.attemptId,
+  kind: row.kind as EvidenceRecord['kind'],
+  stepId: row.stepId,
+  criterionId: row.criterionId,
+  projectRevision: row.projectRevision,
+  projectSha256: row.projectSha256,
+  result: row.result,
+  source: row.source,
+  actorId: row.actorId,
+  withSupport: row.withSupport,
+  statement: row.statement,
+  recordedAt: row.recordedAt,
+})
+
+/**
+ * Persistência da P1-11. Cada comando roda dentro de `inOperation`: o registro da operação nasce
+ * primeiro na transação (o segundo pedido igual espera e devolve a mesma resposta), e as trocas
+ * de estado conferem a versão esperada. Nenhuma chamada externa acontece com a transação aberta.
+ */
+export class DrizzleActivityAttemptRepository {
+  constructor(private readonly db: Database) {}
+
+  async inOperation<T extends Record<string, unknown>>(
+    operation: Readonly<{
+      actorId: string
+      operationId: string
+      kind: string
+      requestHash: string
+    }>,
+    now: Date,
+    work: (tx: Tx) => Promise<T>,
+  ): Promise<Readonly<{ response: Record<string, unknown>; replayed: boolean }>> {
+    return this.db.transaction(async (tx) => {
+      const [claimed] = await tx
+        .insert(activityAttemptOperations)
+        .values({ ...operation, response: {}, createdAt: now })
+        .onConflictDoNothing()
+        .returning({ operationId: activityAttemptOperations.operationId })
+      if (!claimed) {
+        const [existing] = await tx
+          .select()
+          .from(activityAttemptOperations)
+          .where(
+            and(
+              eq(activityAttemptOperations.actorId, operation.actorId),
+              eq(activityAttemptOperations.operationId, operation.operationId),
+            ),
+          )
+          .limit(1)
+        if (
+          !existing ||
+          existing.kind !== operation.kind ||
+          existing.requestHash !== operation.requestHash
+        )
+          throw attemptErrors.operation()
+        return { response: existing.response, replayed: true }
+      }
+      const response = await work(tx)
+      await tx
+        .update(activityAttemptOperations)
+        .set({ response })
+        .where(
+          and(
+            eq(activityAttemptOperations.actorId, operation.actorId),
+            eq(activityAttemptOperations.operationId, operation.operationId),
+          ),
+        )
+      return { response, replayed: false }
+    })
+  }
+
+  async findAttempt(id: string, tx: Tx | Database = this.db): Promise<AttemptRecord | null> {
+    const [row] = await tx
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, id))
+      .limit(1)
+    return row ? toAttempt(row) : null
+  }
+
+  async findOpenSolo(
+    profileId: string,
+    activityId: string,
+    tx: Tx | Database = this.db,
+  ): Promise<AttemptRecord | null> {
+    const [row] = await tx
+      .select()
+      .from(activityAttempts)
+      .where(
+        and(
+          eq(activityAttempts.profileId, profileId),
+          eq(activityAttempts.activityId, activityId),
+          sql`${activityAttempts.sharedSessionId} is null`,
+          inArray(activityAttempts.state, [...OPEN_STATES]),
+        ),
+      )
+      .limit(1)
+    return row ? toAttempt(row) : null
+  }
+
+  async listAttempts(profileId: string): Promise<readonly AttemptRecord[]> {
+    const rows = await this.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.profileId, profileId))
+      .orderBy(desc(activityAttempts.updatedAt), asc(activityAttempts.id))
+      .limit(LIST_LIMIT)
+    return rows.map(toAttempt)
+  }
+
+  /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
+  async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
+    const [row] = await tx
+      .insert(activityAttempts)
+      .values({
+        ...attempt,
+        originKind: attempt.origin.kind,
+        origin: attempt.origin as unknown as Record<string, unknown>,
+        policy: attempt.policy as unknown as Record<string, unknown>,
+        version: 1,
+        updatedAt: attempt.startedAt,
+      })
+      .onConflictDoNothing()
+      .returning()
+    return row ? toAttempt(row) : null
+  }
+
+  /**
+   * Troca de estado com a versão esperada e um conjunto de estados de partida. Sem linha: 404,
+   * versão diferente: 409 de versão, estado fora do permitido: 409 de encerrada.
+   */
+  async casAttempt(
+    tx: Tx,
+    id: string,
+    expectedVersion: number,
+    from: readonly ActivityAttemptState[],
+    set: Partial<Pick<AttemptRow, 'state' | 'completedAt' | 'completionMode' | 'closedReason'>>,
+    now: Date,
+  ): Promise<AttemptRecord> {
+    const [row] = await tx
+      .update(activityAttempts)
+      .set({ ...set, version: sql`${activityAttempts.version} + 1`, updatedAt: now })
+      .where(
+        and(
+          eq(activityAttempts.id, id),
+          eq(activityAttempts.version, expectedVersion),
+          inArray(activityAttempts.state, [...from]),
+        ),
+      )
+      .returning()
+    if (row) return toAttempt(row)
+    const current = await this.findAttempt(id, tx)
+    if (!current) throw attemptErrors.notFound()
+    if (current.version !== expectedVersion) throw attemptErrors.version()
+    throw attemptErrors.closed()
+  }
+
+  /** A tentativa já tem sucessora? (recomeçar só a partir da mais recente da linhagem) */
+  async hasSuccessor(tx: Tx, id: string) {
+    const [row] = await tx
+      .select({ id: activityAttempts.id })
+      .from(activityAttempts)
+      .where(eq(activityAttempts.predecessorAttemptId, id))
+      .limit(1)
+    return Boolean(row)
+  }
+
+  /** Retirada por segurança: a tentativa aberta para, preservada (ação do sistema). */
+  async blockAttempt(id: string, now: Date) {
+    await this.db
+      .update(activityAttempts)
+      .set({
+        state: 'blocked_by_policy',
+        closedReason: 'revision_withdrawn',
+        version: sql`${activityAttempts.version} + 1`,
+        updatedAt: now,
+      })
+      .where(and(eq(activityAttempts.id, id), inArray(activityAttempts.state, [...OPEN_STATES])))
+  }
+
+  /** Criança retirada da dupla pelo responsável: a tentativa dela para, preservada. */
+  async abandonForWithdrawal(tx: Tx, id: string, now: Date) {
+    await tx
+      .update(activityAttempts)
+      .set({
+        state: 'abandoned',
+        closedReason: 'withdrawn_from_pair',
+        version: sql`${activityAttempts.version} + 1`,
+        updatedAt: now,
+      })
+      .where(and(eq(activityAttempts.id, id), inArray(activityAttempts.state, [...OPEN_STATES])))
+  }
+
+  /** Marca trabalho sem mexer na versão (salvar e declarar não disputam com as abas). */
+  async touchWorking(tx: Tx, id: string, now: Date) {
+    const [row] = await tx
+      .update(activityAttempts)
+      .set({
+        state: sql`case when ${activityAttempts.state} in ('created', 'paused') then 'in_progress' else ${activityAttempts.state} end`,
+        updatedAt: now,
+      })
+      .where(and(eq(activityAttempts.id, id), inArray(activityAttempts.state, [...OPEN_STATES])))
+      .returning()
+    if (!row) throw attemptErrors.closed()
+    return toAttempt(row)
+  }
+
+  /**
+   * Fatos de projeto para a decisão: a revisão mais recente de cada etapa e, por etapa e por quem
+   * salvou, as duas revisões de conteúdo distinto mais recentes (bastam para saber se a pessoa
+   * mudou algo em relação ao começo). Sem teto que esconda as revisões novas numa sessão longa.
+   */
+  async revisions(owner: ProjectOwner, tx: Tx | Database = this.db) {
+    const column =
+      owner.kind === 'attempt'
+        ? attemptProjectRevisions.attemptId
+        : attemptProjectRevisions.sharedSessionId
+    const ownerId = ownerIdOf(owner)
+    const latest = await tx
+      .selectDistinctOn([attemptProjectRevisions.stepId])
+      .from(attemptProjectRevisions)
+      .where(eq(column, ownerId))
+      .orderBy(asc(attemptProjectRevisions.stepId), desc(attemptProjectRevisions.revision))
+    const ownerFilter =
+      owner.kind === 'attempt' ? sql`attempt_id = ${ownerId}` : sql`shared_session_id = ${ownerId}`
+    const authored = await tx.execute<{
+      step_id: string
+      writer_profile_id: string
+      sha256: string
+      revision: number
+    }>(sql`
+      select step_id, writer_profile_id, sha256, revision from (
+        select step_id, writer_profile_id, sha256, max(revision) as revision,
+          row_number() over (
+            partition by step_id, writer_profile_id order by max(revision) desc
+          ) as position
+        from members.attempt_project_revisions
+        where ${ownerFilter}
+        group by step_id, writer_profile_id, sha256
+      ) distinct_content
+      where position <= 2
+    `)
+    const records = latest.map(toRevision)
+    for (const row of authored)
+      records.push({
+        id: '',
+        stepId: row.step_id,
+        revision: Number(row.revision),
+        sha256: row.sha256,
+        bytes: 0,
+        storageKey: '',
+        writerProfileId: row.writer_profile_id,
+        createdAt: new Date(0),
+      })
+    return records
+  }
+
+  /** Nova revisão só sobre a esperada: duas abas na mesma revisão, a segunda recebe 409. */
+  async insertRevision(
+    tx: Tx,
+    owner: ProjectOwner,
+    input: Readonly<{
+      id: string
+      stepId: string
+      expectedRevision: number
+      sha256: string
+      bytes: number
+      storageKey: string
+      writerProfileId: string
+      operationId: string
+    }>,
+    now: Date,
+  ): Promise<ProjectRevisionRecord> {
+    const column =
+      owner.kind === 'attempt'
+        ? attemptProjectRevisions.attemptId
+        : attemptProjectRevisions.sharedSessionId
+    const [latest] = await tx
+      .select()
+      .from(attemptProjectRevisions)
+      .where(and(eq(column, ownerIdOf(owner)), eq(attemptProjectRevisions.stepId, input.stepId)))
+      .orderBy(desc(attemptProjectRevisions.revision))
+      .limit(1)
+    if ((latest?.revision ?? 0) !== input.expectedRevision) throw attemptErrors.projectConflict()
+    // Mesmo conteúdo da revisão mais recente: nada muda e ninguém ganha uma contribuição.
+    if (latest && latest.sha256 === input.sha256) return toRevision(latest)
+    const [row] = await tx
+      .insert(attemptProjectRevisions)
+      .values({
+        id: input.id,
+        attemptId: owner.kind === 'attempt' ? owner.attemptId : null,
+        sharedSessionId: owner.kind === 'shared' ? owner.sharedSessionId : null,
+        stepId: input.stepId,
+        revision: input.expectedRevision + 1,
+        sha256: input.sha256,
+        bytes: input.bytes,
+        storageKey: input.storageKey,
+        writerProfileId: input.writerProfileId,
+        operationId: input.operationId,
+        createdAt: now,
+      })
+      .onConflictDoNothing()
+      .returning()
+    if (!row) throw attemptErrors.projectConflict()
+    return toRevision(row)
+  }
+
+  async evidence(attemptIds: readonly string[], tx: Tx | Database = this.db) {
+    if (!attemptIds.length) return []
+    const rows = await tx
+      .select()
+      .from(participationEvidence)
+      .where(inArray(participationEvidence.attemptId, [...attemptIds]))
+      .orderBy(desc(participationEvidence.sequence))
+      .limit(EVIDENCE_LIMIT)
+    return rows.reverse().map(toEvidence)
+  }
+
+  async insertEvidence(tx: Tx, rows: readonly NewEvidence[], now: Date) {
+    if (!rows.length) return
+    await tx
+      .insert(participationEvidence)
+      .values(rows.map((row) => ({ ...row, recordedAt: now })))
+      .onConflictDoNothing()
+  }
+
+  // ── Dupla ────────────────────────────────────────────────────────────────────────────────
+
+  async insertSharedSession(
+    tx: Tx,
+    session: Omit<SharedSessionRecord, 'participants' | 'version' | 'state' | 'operatorProfileId'> &
+      Readonly<{ operationId: string; requestHash: string }>,
+    participants: readonly Readonly<{ profileId: string; authorizationVersion: number }>[],
+  ) {
+    await tx.insert(sharedLearningSessions).values({
+      ...session,
+      state: 'open',
+      operatorProfileId: null,
+      version: 1,
+      updatedAt: session.createdAt,
+    })
+    await tx.insert(sharedLearningParticipants).values(
+      participants.map((participant, position) => ({
+        sessionId: session.id,
+        profileId: participant.profileId,
+        position,
+        attemptId: null,
+        status: 'invited',
+        authorizationVersion: participant.authorizationVersion,
+      })),
+    )
+  }
+
+  async findSharedSession(
+    id: string,
+    tx: Tx | Database = this.db,
+  ): Promise<SharedSessionRecord | null> {
+    const [session] = await tx
+      .select()
+      .from(sharedLearningSessions)
+      .where(eq(sharedLearningSessions.id, id))
+      .limit(1)
+    if (!session) return null
+    const participants = await tx
+      .select()
+      .from(sharedLearningParticipants)
+      .where(eq(sharedLearningParticipants.sessionId, id))
+      .orderBy(asc(sharedLearningParticipants.position))
+    return {
+      id: session.id,
+      familyId: session.familyId,
+      createdByAccountId: session.createdByAccountId,
+      libraryId: session.libraryId,
+      activityId: session.activityId,
+      revisionId: session.revisionId,
+      variantId: session.variantId,
+      state: session.state as SharedSessionRecord['state'],
+      operatorProfileId: session.operatorProfileId,
+      version: session.version,
+      createdAt: session.createdAt,
+      participants: participants.map((participant) => ({
+        profileId: participant.profileId,
+        position: participant.position,
+        attemptId: participant.attemptId,
+        status: participant.status as SharedParticipantRecord['status'],
+        authorizationVersion: participant.authorizationVersion,
+      })),
+    }
+  }
+
+  /** Duplas abertas em que o perfil aparece (convidado ou ativo). */
+  async sharedSessionsOf(profileId: string): Promise<readonly SharedSessionRecord[]> {
+    const rows = await this.db
+      .select({ sessionId: sharedLearningParticipants.sessionId })
+      .from(sharedLearningParticipants)
+      .innerJoin(
+        sharedLearningSessions,
+        eq(sharedLearningSessions.id, sharedLearningParticipants.sessionId),
+      )
+      .where(
+        and(
+          eq(sharedLearningParticipants.profileId, profileId),
+          inArray(sharedLearningParticipants.status, ['invited', 'active']),
+          eq(sharedLearningSessions.state, 'open'),
+        ),
+      )
+      .orderBy(desc(sharedLearningSessions.createdAt))
+      .limit(LIST_LIMIT)
+    const sessions = await Promise.all(rows.map((row) => this.findSharedSession(row.sessionId)))
+    return sessions.filter((session): session is SharedSessionRecord => session !== null)
+  }
+
+  async activateParticipant(
+    tx: Tx,
+    sessionId: string,
+    profileId: string,
+    attemptId: string,
+    now: Date,
+  ) {
+    const [row] = await tx
+      .update(sharedLearningParticipants)
+      .set({ status: 'active', attemptId, joinedAt: now })
+      .where(
+        and(
+          eq(sharedLearningParticipants.sessionId, sessionId),
+          eq(sharedLearningParticipants.profileId, profileId),
+          eq(sharedLearningParticipants.status, 'invited'),
+        ),
+      )
+      .returning()
+    if (!row) throw attemptErrors.sharedClosed()
+  }
+
+  async setOperator(tx: Tx, sessionId: string, profileId: string, now: Date) {
+    await tx
+      .update(sharedLearningSessions)
+      .set({ operatorProfileId: profileId, updatedAt: now })
+      .where(
+        and(eq(sharedLearningSessions.id, sessionId), eq(sharedLearningSessions.state, 'open')),
+      )
+  }
+
+  async withdrawParticipant(
+    tx: Tx,
+    sessionId: string,
+    profileId: string,
+    expectedVersion: number,
+    now: Date,
+  ) {
+    const [session] = await tx
+      .update(sharedLearningSessions)
+      .set({ version: sql`${sharedLearningSessions.version} + 1`, updatedAt: now })
+      .where(
+        and(
+          eq(sharedLearningSessions.id, sessionId),
+          eq(sharedLearningSessions.version, expectedVersion),
+          eq(sharedLearningSessions.state, 'open'),
+        ),
+      )
+      .returning()
+    if (!session) {
+      const current = await this.findSharedSession(sessionId, tx)
+      if (!current) throw attemptErrors.sharedNotFound()
+      if (current.state !== 'open') throw attemptErrors.sharedClosed()
+      throw attemptErrors.version()
+    }
+    const [participant] = await tx
+      .update(sharedLearningParticipants)
+      .set({ status: 'withdrawn', withdrawnAt: now })
+      .where(
+        and(
+          eq(sharedLearningParticipants.sessionId, sessionId),
+          eq(sharedLearningParticipants.profileId, profileId),
+          inArray(sharedLearningParticipants.status, ['invited', 'active']),
+        ),
+      )
+      .returning()
+    if (!participant) throw attemptErrors.sharedClosed()
+    return participant
+  }
+
+  /** Todas as duplas (abertas ou não) de um perfil que o responsável acompanha. */
+  async sharedSessionsForProfile(profileId: string): Promise<readonly SharedSessionRecord[]> {
+    const rows = await this.db
+      .select({ sessionId: sharedLearningParticipants.sessionId })
+      .from(sharedLearningParticipants)
+      .innerJoin(
+        sharedLearningSessions,
+        eq(sharedLearningSessions.id, sharedLearningParticipants.sessionId),
+      )
+      .where(eq(sharedLearningParticipants.profileId, profileId))
+      .orderBy(desc(sharedLearningSessions.createdAt))
+      .limit(LIST_LIMIT)
+    const sessions = await Promise.all(rows.map((row) => this.findSharedSession(row.sessionId)))
+    return sessions.filter((session): session is SharedSessionRecord => session !== null)
+  }
+
+  /** A primeira criança fixa a família; a segunda precisa ser da mesma. */
+  async fixSessionFamily(tx: Tx, sessionId: string, familyId: string) {
+    await tx
+      .update(sharedLearningSessions)
+      .set({ familyId })
+      .where(
+        and(
+          eq(sharedLearningSessions.id, sessionId),
+          sql`${sharedLearningSessions.familyId} is null`,
+        ),
+      )
+    const [row] = await tx
+      .select({ familyId: sharedLearningSessions.familyId })
+      .from(sharedLearningSessions)
+      .where(eq(sharedLearningSessions.id, sessionId))
+      .limit(1)
+    if (!row || row.familyId !== familyId) throw attemptErrors.sharedNotFound()
+  }
+
+  /** Serializa salvar e concluir da mesma tentativa (ou da mesma dupla) numa transação curta. */
+  async lockAttempt(tx: Tx, id: string) {
+    await tx.execute(sql`select 1 from members.activity_attempts where id = ${id} for update`)
+  }
+  async lockSession(tx: Tx, id: string) {
+    await tx.execute(
+      sql`select 1 from members.shared_learning_sessions where id = ${id} for update`,
+    )
+  }
+
+  // ── Jornada ──────────────────────────────────────────────────────────────────────────────
+
+  /** Idempotente: a execução própria é uma por perfil e curso; a primeira fixa o manifesto. */
+  async resolveJourney(row: JourneyExecutionRecord & Readonly<{ originKind: string }>) {
+    await this.db
+      .insert(journeyExecutions)
+      .values({ ...row, manifest: [...row.manifest] })
+      .onConflictDoNothing()
+    const [stored] = await this.db
+      .select()
+      .from(journeyExecutions)
+      .where(
+        and(
+          eq(journeyExecutions.profileId, row.profileId),
+          eq(journeyExecutions.courseId, row.courseId),
+          eq(journeyExecutions.originKind, row.originKind),
+        ),
+      )
+      .limit(1)
+    if (!stored) throw attemptErrors.journeyNotFound()
+    return this.toJourney(stored)
+  }
+
+  async findJourney(id: string): Promise<JourneyExecutionRecord | null> {
+    const [row] = await this.db
+      .select()
+      .from(journeyExecutions)
+      .where(eq(journeyExecutions.id, id))
+      .limit(1)
+    return row ? this.toJourney(row) : null
+  }
+
+  private toJourney(row: typeof journeyExecutions.$inferSelect): JourneyExecutionRecord {
+    return {
+      id: row.id,
+      profileId: row.profileId,
+      courseId: row.courseId,
+      origin: row.origin,
+      coursePublicationRevisionId: row.coursePublicationRevisionId,
+      manifest: row.manifest,
+      version: row.version,
+      createdAt: row.createdAt,
+    }
+  }
+}

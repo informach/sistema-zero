@@ -277,13 +277,21 @@ export type ActivityVariant = Readonly<{
   suitableForHome: boolean
 }>
 
+/** Bibliotecas cadastradas pelo Sistema Zero; tema e quantidade não são enums do produto. */
+export type ActivityLibrary = Readonly<{
+  id: Id
+  slug: string
+  title: string
+  description: string
+}>
+
 export type ActivityRevision = Readonly<{
   id: Id
   publicationFichaRef: Id // Manifesto aprovado com propósito, guias, mediação, acessibilidade, direitos e contingência.
   activityId: Id
   number: Version
   contentSha256: Sha256
-  library: 'school' | 'autonomy_coexistence'
+  libraryId: Id
   title: string
   mainObjective: string
   audienceDescription: string

@@ -553,7 +553,7 @@ test('revisão do Lote 7: a compra que virou "já tem" fica enquanto a janela de
   expect(refreshes).toBe(before + 2)
 })
 
-// Lote 14 (Famílias e Escolas, 29/11/2026): a inscrição pelo código no mini checkout.
+// O "já tem" e o "Pronto" de uma assinatura que não é a Comunidade, com o próximo passo da página.
 const codePlan: CommerceCatalogOffer = {
   ...monthly,
   id: '40000000-0000-4000-8000-000000000014',
@@ -568,48 +568,28 @@ const codePlan: CommerceCatalogOffer = {
   },
   content: { maxProfiles: 2, altOffer: { slug: 'plano-familia-codigo-6-meses' } },
 }
-const fromEnrollment = {
-  kind: 'institution-enrollment' as const,
-  enrollmentId: '70000000-0000-4000-8000-000000000014',
-}
-async function openEnrollment() {
+const fromCodePlan = { kind: 'offer' as const, offerRef: codePlan.slug }
+async function openCodePlan() {
   await act(async () =>
     root.render(
       <CommercePurchaseButton
-        origin={fromEnrollment}
+        origin={fromCodePlan}
         offer={codePlan}
-        label="Inscrever Theo e pagar"
+        label="Assinar o plano"
         next={{
-          href: '/pais/inscricao/70000000-0000-4000-8000-000000000014',
+          href: '/pais/familia',
           label: 'Ver os próximos passos',
-          text: 'O plano da família está ativo. Veja como ficou a inscrição de Theo.',
+          text: 'O plano da família está ativo. Veja os perfis dos seus filhos.',
         }}
       />,
     ),
   )
   await act(async () =>
-    [...host.querySelectorAll('button')]
-      .find((b) => b.textContent === 'Inscrever Theo e pagar')
-      ?.click(),
+    [...host.querySelectorAll('button')].find((b) => b.textContent === 'Assinar o plano')?.click(),
   )
 }
-test('lote 14: com o plano da família, o botão do "já tem" diz "Inscrever sem pagar"', async () => {
-  await openEnrollment()
-  await act(async () =>
-    requestAt(0).resolve({
-      mode: 'manage',
-      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
-      message: 'Sua família já tem o plano da família. A inscrição não cobra nada a mais.',
-      manageLabel: 'Inscrever sem pagar',
-    }),
-  )
-  expect(text()).toContain('A inscrição não cobra nada a mais.')
-  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Inscrever sem pagar')
-  expect(link?.getAttribute('href')).toBe('/pais/codigo/GIRASSOL-CRIAR')
-  expect(text()).not.toContain('Ver meus acessos e compras')
-})
-test('lote 14: sem o rótulo, o "já tem" continua levando a Conta', async () => {
-  await openEnrollment()
+test('o "já tem" leva a Conta, com o botão de sempre', async () => {
+  await openCodePlan()
   await act(async () =>
     requestAt(0).resolve({
       mode: 'manage',
@@ -617,21 +597,25 @@ test('lote 14: sem o rótulo, o "já tem" continua levando a Conta', async () =>
       message: 'Você já tem acesso ou uma assinatura deste produto.',
     }),
   )
-  expect(text()).toContain('Ver meus acessos e compras')
+  expect(text()).toContain('Você já tem acesso ou uma assinatura deste produto.')
+  const link = [...host.querySelectorAll('a')].find(
+    (a) => a.textContent === 'Ver meus acessos e compras',
+  )
+  expect(link?.getAttribute('href')).toBe('/pais/conta')
 })
-test('lote 14: o Pronto da assinatura do plano pelo código leva aos próximos passos da inscrição', async () => {
-  await openEnrollment()
+test('o Pronto de uma assinatura fora da Comunidade mostra a frase e o próximo passo da página', async () => {
+  await openCodePlan()
   await act(async () =>
     requestAt(0).resolve(
-      purchase(codePlan, { origin: fromEnrollment, status: 'PAID', accessGranted: true }),
+      purchase(codePlan, { origin: fromCodePlan, status: 'PAID', accessGranted: true }),
     ),
   )
-  expect(text()).toContain('O plano da família está ativo. Veja como ficou a inscrição de Theo.')
+  expect(text()).toContain('O plano da família está ativo. Veja os perfis dos seus filhos.')
   expect(text()).not.toMatch(/Comunidade|Mural/)
   const link = [...host.querySelectorAll('a')].find(
     (a) => a.textContent === 'Ver os próximos passos',
   )
-  expect(link?.getAttribute('href')).toBe('/pais/inscricao/70000000-0000-4000-8000-000000000014')
+  expect(link?.getAttribute('href')).toBe('/pais/familia')
 })
 
 // Lote 15 (Famílias e Escolas, 29/11/2026): a tela Planos no mini checkout.

@@ -1,3 +1,9 @@
+import {
+  CERTIFICATE_SIGNATURE_ROLES,
+  MAX_SIGNATURE_CREDENTIALS_CHARS,
+  MAX_WORKLOAD_HOURS,
+  MIN_WORKLOAD_HOURS,
+} from '@sistemazero/core/course/certificate'
 import { COURSE_LEARNERS } from '@sistemazero/core/course/learner'
 import { COURSE_MODALITIES } from '@sistemazero/core/course/modality'
 import { CONTENT_FINGERPRINT_PATTERN } from '@sistemazero/core/creations'
@@ -70,7 +76,9 @@ export const AttachmentResolveParams = t.Object({
   attachmentId: UUID,
 })
 export const MaterialDownloadBody = t.Object({
-  actor: t.Object({ userId: UUID, accountId: UUID }),
+  actor: t.Unknown(),
+  requesterAccountId: UUID,
+  readReceipt: t.Unknown(),
   courseSlug: SLUG,
   lessonId: UUID,
   attachmentId: UUID,
@@ -523,14 +531,9 @@ export function parseAccessRefs(csv: string): string[] {
   return splitRequestedRefs(csv).filter(isValidAccessRef)
 }
 
-/**
- * Query de `GET /members/parents/children-stats` (aluno, via gateway): resumo de
- * progresso dos filhos da CONTA. A conta vem do header confiável (`x-auth-user-id`),
- * NÃO do cliente. `profileIds` = CSV de uuids dos perfis (vindos do auth; o members
- * ainda filtra por `account_id`). `audience` ausente → `kids`.
- */
+/** Resumo parental atual: IDs selecionam alvos, read_progress é conferido por perfil e SID. */
 export const ChildrenStatsQuery = t.Object({
-  profileIds: t.Optional(t.String({ maxLength: 2000 })),
+  profileIds: t.Optional(t.String({ maxLength: 3700 })),
   audience: t.Optional(AUDIENCE),
 })
 
@@ -790,6 +793,8 @@ export const CourseRatingBody = t.Object({
  * questionId → choiceIds marcados. Score é calculado NO SERVIDOR.
  */
 export const QuizAttemptBody = t.Object({
+  operationId: t.String({ format: 'uuid' }),
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   questionId: t.Optional(t.String({ minLength: 1, maxLength: 64 })),
   answers: t.Record(
     t.String({ minLength: 1, maxLength: 64 }),
@@ -942,6 +947,11 @@ const CourseBodyProperties = {
   // Vídeo antes da atividade. AUSENTE: create → `false` (padrão DESLIGADO); update →
   // PRESERVA a atual (mesma régua do sequentialLock).
   videoBeforeActivity: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  // Carga horária do certificado, em horas inteiras (1 a 200). AUSENTE: create → 1;
+  // update → PRESERVA a atual (mesma régua do videoBeforeActivity).
+  workloadHours: t.Optional(
+    t.Union([t.Integer({ minimum: MIN_WORKLOAD_HOURS, maximum: MAX_WORKLOAD_HOURS }), t.Null()]),
+  ),
   // Dificuldade. AUSENTE: create → `iniciante`; update → PRESERVA a atual
   // (mesma régua do audience/sequentialLock).
   level: t.Optional(t.Union([COURSE_LEVEL, t.Null()])),
@@ -1108,9 +1118,6 @@ const QuizBlockSchema = t.Object({
           t.Literal('island-position'),
           t.Literal('island-height'),
           t.Literal('island-retest'),
-          t.Literal('jardim-memory'),
-          t.Literal('jardim-view'),
-          t.Literal('jardim-height'),
           t.Literal('moedas-poucas'),
           t.Literal('moedas-igual'),
           t.Literal('moedas-volta'),
@@ -1368,6 +1375,10 @@ const MoldaBlockSchema = t.Object({
 const CertificateSignatureSchema = t.Object({
   imageUrl: t.Optional(t.String({ maxLength: 2000, pattern: HTTP_URL_PATTERN })),
   name: t.Optional(t.String({ maxLength: 120 })),
+  // Assina como (30/11/2026): pela empresa ou como ministrante. Ausente = só o nome.
+  role: t.Optional(t.Union(CERTIFICATE_SIGNATURE_ROLES.map((role) => t.Literal(role)))),
+  // Formação e registro do ministrante (até 2 linhas, conferidas no `assertBlockCoherent`).
+  credentials: t.Optional(t.String({ maxLength: MAX_SIGNATURE_CREDENTIALS_CHARS })),
 })
 const CertificateBlockSchema = t.Object({
   kind: t.Literal('certificate'),
@@ -1521,6 +1532,8 @@ export const ReviewSubmissionBody = t.Object({ reviewed: t.Boolean() })
 
 /** Corpo de `POST /members/lessons/:lessonId/blocks/:blockId/studio-submission` (aluno). */
 export const StudioSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   project: StudioProjectSchema,
   /** Recado OPCIONAL do aluno ao professor (modal de envio). Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
@@ -1541,6 +1554,8 @@ export const StudioSubmissionBody = t.Object({
  * Sem `results`: não há auto-correção de desenho.
  */
 export const PintaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   asset: PintaAssetSchema,
   /** Recado OPCIONAL da criança ao professor. Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
@@ -1559,6 +1574,8 @@ export const PintaSubmissionBody = t.Object({
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
 export const MoldaSubmissionBody = t.Object({
+  operationId: UUID,
+  revision: t.String({ minLength: 1, maxLength: 256 }),
   // `formatVersion` só INTEIRO aqui: a geração é decidida pelo leitor no service, para que um
   // modelo de outra geração (uma futura, aba velha) receba a frase "Atualize a página…" e não um
   // 400 de transporte sem mensagem.

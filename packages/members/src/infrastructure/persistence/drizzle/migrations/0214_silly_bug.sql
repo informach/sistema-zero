@@ -1,0 +1,1 @@
+ALTER TABLE "members"."conversation_adult_purge_intents" ADD CONSTRAINT "conversation_adult_purge_intents_artifact_uq" UNIQUE("operation_id","target_account_id","transaction_id","purpose_hash","request_hash");

@@ -26,7 +26,10 @@ export async function grantProvedFinancialFixture(
   db: Database,
   input: GrantEntitlementCommand,
   catalog: CatalogGateway,
-  options: { canceledAt?: Date } = {},
+  options: {
+    canceledAt?: Date
+    additionalCaptures?: FinancialSourceObservation['snapshot']['facts']['captures']
+  } = {},
 ) {
   const offer =
     input.purchaseFulfillment === undefined
@@ -97,7 +100,8 @@ export async function grantProvedFinancialFixture(
           billingPeriod: period,
           ledgerConfirmed: true,
         },
-      ],
+        ...(options.additionalCaptures ?? []),
+      ].sort((a, b) => (a.paymentId < b.paymentId ? -1 : a.paymentId > b.paymentId ? 1 : 0)),
     },
   }
   const observation: FinancialSourceObservation = {

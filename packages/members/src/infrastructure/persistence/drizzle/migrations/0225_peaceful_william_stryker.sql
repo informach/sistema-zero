@@ -1,0 +1,1 @@
+ALTER TABLE "members"."creation_subject_generations" ADD CONSTRAINT "creation_subject_generations_provenance_uq" UNIQUE("subject_kind","subject_id","creator_account_snapshot_id","auth_created_at");

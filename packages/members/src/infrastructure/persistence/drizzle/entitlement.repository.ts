@@ -73,6 +73,59 @@ function fromRow(row: Row): EntitlementAggregate {
   })
 }
 
+/** Reads proved access on the caller's transaction, without rebuilding grants from receipts. */
+export async function readActiveEntitlements(
+  db: MembersDatabaseExecutor,
+  userId: string,
+  now: Date,
+): Promise<EntitlementReadModel[]> {
+  return readActiveEntitlementModels(db, userId, now, false)
+}
+
+/** Locks the same candidate receipts before evaluating their current access proof. */
+export async function readActiveEntitlementsForReservation(
+  tx: MembersDatabaseExecutor,
+  userId: string,
+  now: Date,
+): Promise<EntitlementReadModel[]> {
+  return readActiveEntitlementModels(tx, userId, now, true)
+}
+
+async function readActiveEntitlementModels(
+  db: MembersDatabaseExecutor,
+  userId: string,
+  now: Date,
+  lockRows: boolean,
+): Promise<EntitlementReadModel[]> {
+  const at = new Date(now.getTime()),
+    reader = new DrizzleEntitlementAccessReader(db, userId)
+  if (!Number.isFinite(at.getTime()) || at.getUTCFullYear() < 100 || at.getUTCFullYear() > 9999)
+    throw new EntitlementAccessUnavailableError()
+  const query = db
+    .select({ id: entitlements.id })
+    .from(entitlements)
+    .where(
+      and(
+        eq(entitlements.userId, userId),
+        sql`members.projected_entitlement_access_active(${userId}::uuid,${entitlements.id},${at.toISOString()}::timestamptz)`,
+      ),
+    )
+    .orderBy(asc(entitlements.id))
+    .limit(ENTITLEMENT_ACCESS_READ_LIMIT + 1)
+  const candidates = await (lockRows ? query.for('share') : query)
+  if (candidates.length > ENTITLEMENT_ACCESS_READ_LIMIT)
+    throw new EntitlementAccessUnavailableError()
+  // Membership may change before this second statement. Every returned original and its
+  // decision still share the reader's MVCC snapshot; deleted/inactive rows never grant access.
+  const models = await reader.readMany(
+    candidates.map((row) => row.id),
+    at,
+  )
+  return [...models.values()].filter(
+    (model): model is EntitlementReadModel => model?.isActiveAt(at) === true,
+  )
+}
+
 function toInsertRow(entitlement: EntitlementAggregate): InsertRow {
   const s = entitlement.toSnapshot()
   return {
@@ -186,32 +239,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
   }
 
   async listActiveByUser(userId: string, now: Date): Promise<EntitlementReadModel[]> {
-    const at = new Date(now.getTime()),
-      reader = new DrizzleEntitlementAccessReader(this.db, userId)
-    if (!Number.isFinite(at.getTime()) || at.getUTCFullYear() < 100 || at.getUTCFullYear() > 9999)
-      throw new EntitlementAccessUnavailableError()
-    const candidates = await this.db
-      .select({ id: entitlements.id })
-      .from(entitlements)
-      .where(
-        and(
-          eq(entitlements.userId, userId),
-          sql`members.projected_entitlement_access_active(${userId}::uuid,${entitlements.id},${at.toISOString()}::timestamptz)`,
-        ),
-      )
-      .orderBy(asc(entitlements.id))
-      .limit(ENTITLEMENT_ACCESS_READ_LIMIT + 1)
-    if (candidates.length > ENTITLEMENT_ACCESS_READ_LIMIT)
-      throw new EntitlementAccessUnavailableError()
-    // Membership may change before this second statement. Every returned original and its
-    // decision still share the reader's MVCC snapshot; deleted/inactive rows never grant access.
-    const models = await reader.readMany(
-      candidates.map((row) => row.id),
-      at,
-    )
-    return [...models.values()].filter(
-      (model): model is EntitlementReadModel => model?.isActiveAt(at) === true,
-    )
+    return readActiveEntitlements(this.db, userId, now)
   }
 
   async latestActiveFixedExpiry(

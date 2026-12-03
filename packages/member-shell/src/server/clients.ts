@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
+import type { LearningCourseDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import type { CreatorMasteriesResponse, CreatorMasteryEvidenceResponse } from '../lib/mastery'
 import 'server-only'
@@ -29,13 +31,15 @@ import type {
   AvatarStateView,
   AvatarsBatchView,
   CatalogCourseView,
+  CertificateExportView,
   CertificateIssueView,
   CertificateStateView,
   CertificateValidationView,
   ChallengeMeView,
   ChildStatsView,
-  CourseDetailView,
   CourseFeedbackAnswers,
+  CourseProgressView,
+  CourseRatingStateView,
   CourseRatingView,
   CreationCommitResultView,
   CreationDeleteResultView,
@@ -65,8 +69,10 @@ import type {
   MissionClaimResult,
   MissionsMeView,
   MoldaSubmissionResultView,
-  MyCourseView,
   MySubscriptionView,
+  NativeCourseCollectionView,
+  NativeCourseDetailView,
+  OwnCertificateListView,
   OwnMoldaSubmissionView,
   OwnPintaSubmissionView,
   Paginated,
@@ -444,7 +450,10 @@ export function createAuthClient(gw: GatewayModule) {
  * community, `kids` no community-kids). Curso, criações, progressão e serviços
  * avançados validam também a identidade e o público no backend.
  */
-export function createMembersClient(gw: GatewayModule, opts: { audience: MembersAudience }) {
+export function createMembersClient(
+  gw: Pick<GatewayModule, 'gatewayFetch' | 'gatewayFetchReadonly' | 'gatewayFetchHmac'>,
+  opts: { audience: MembersAudience },
+) {
   const aiProject = (id: string) =>
     audience === 'adult' ? `adult-${createHash('sha256').update(id).digest('hex')}` : id
 
@@ -550,7 +559,7 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
   // Recados (conversas com o professor) — caixa de entrada + contador do sino.
   const teacherThreadsReadonlyCached = cache(
     (): Promise<
-      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>
+      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>
     > => gw.gatewayFetchReadonly('/members/teacher-threads', { query: { audience } }),
   )
   const teacherThreadsUnreadReadonlyCached = cache(
@@ -558,8 +567,8 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       gw.gatewayFetchReadonly('/members/teacher-threads/unread-count', { query: { audience } }),
   )
   return {
-    /** Cursos com matrícula ativa do aluno logado (vitrine do app). */
-    listMyCourses(): Promise<GatewayResponse<{ courses: MyCourseView[] }>> {
+    /** Coleção nativa: estudo do sujeito atual ou metadados explícitos de prévia da equipe. */
+    listMyCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
       return gw.gatewayFetch('/members/courses', { query: { audience } })
     },
 
@@ -569,10 +578,10 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
 
     /**
-     * Cursos para pais (14/11/2026), na sessão do responsável do Kids: os que a conta já pode
-     * fazer, com o progresso dela. O members só lista para a conta (perfil recebe lista vazia).
+     * Coleção para pais na sessão própria do responsável; Members qualifica identidade e acesso.
+     * A prévia de equipe é discriminada e não contém progresso ou matrícula.
      */
-    listParentCourses(): Promise<GatewayResponse<{ courses: MyCourseView[] }>> {
+    listParentCourses(): Promise<GatewayResponse<NativeCourseCollectionView>> {
       return gw.gatewayFetch('/members/courses', { query: { audience, learner: 'parents' } })
     },
 
@@ -648,13 +657,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
 
     /** Detalhe do curso (módulos + aulas + progresso). */
-    getMyCourse(slug: string): Promise<GatewayResponse<CourseDetailView>> {
+    getMyCourse(slug: string): Promise<GatewayResponse<NativeCourseDetailView>> {
       return gw.gatewayFetch(
         `/members/courses/${enc(slug)}`,
         audience === 'adult' ? { query: { audience } } : undefined,
       )
     },
-    getMyCourseReadonly(slug: string): Promise<GatewayResponse<CourseDetailView>> {
+    getMyCourseReadonly(slug: string): Promise<GatewayResponse<NativeCourseDetailView>> {
       return gw.gatewayFetchReadonly(
         `/members/courses/${enc(slug)}`,
         audience === 'adult' ? { query: { audience } } : undefined,
@@ -705,7 +714,8 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
 
     /** Evidência S2S: somente após a rota preparar uma entrega válida do arquivo. */
     recordMaterialDownload(input: {
-      actor: { userId: string; accountId: string }
+      actor: LearningCourseDeliveryActor
+      readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
       courseSlug: string
       lessonId: string
       attachmentId: string
@@ -716,7 +726,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     }): Promise<GatewayResponse<{ required: boolean }>> {
       return gw.gatewayFetchHmac('/members/internal/material-downloads', {
         method: 'POST',
-        body: input,
+        body: {
+          ...input,
+          requesterAccountId:
+            input.actor.kind === 'learner_profile'
+              ? input.actor.actor.userId
+              : input.actor.accountId,
+        },
       })
     },
 
@@ -1275,15 +1291,10 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       })
     },
 
-    /**
-     * Resumo de progresso dos FILHOS da conta (área dos pais, kids). `profileIds` = os
-     * perfis da conta (vindos do auth); a CONTA vem do header confiável no members (não
-     * do cliente — uma sessão de perfil volta vazio). Route Handler (atrás do portão de
-     * senha do responsável no app).
-     */
+    /** Relatório por perfil sob read_progress atual; sessão parental própria, sem posse financeira. */
     getChildrenStats(
       profileIds: string[],
-    ): Promise<GatewayResponse<{ children: ChildStatsView[] }>> {
+    ): Promise<GatewayResponse<{ children: ParentDashboard[] }>> {
       return gw.gatewayFetch('/members/parents/children-stats', {
         query: { audience, profileIds: profileIds.join(',') },
       })
@@ -1296,7 +1307,7 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
 
     /**
      * Embaixador do presente (auto-cadastro). No Kids, atrás do portão dos pais; no adulto, só a
-     * sessão da própria conta (`community/src/server/own-account.ts`).
+     * sessão da própria conta (`familia/src/server/own-account.ts`).
      */
     getAmbassadorEnrollment(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador')
@@ -1374,6 +1385,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       })
     },
 
+    getCourseProgress(slug: string): Promise<GatewayResponse<CourseProgressView>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/progress`)
+    },
+    getCourseRating(slug: string): Promise<GatewayResponse<CourseRatingStateView>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`)
+    },
+
     /**
      * Salva a classificação do curso (upsert; 1 por aluno+curso). Cada passo do
      * fluxo de modais manda o estado ACUMULADO (a nota está sempre presente).
@@ -1394,11 +1412,16 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       lessonId: string,
       blockId: string,
       answers: Record<string, string[]>,
+      operationId: string,
+      revision: string,
       questionId?: string,
     ): Promise<GatewayResponse<QuizAttemptResultView>> {
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/quiz-attempts`,
-        { method: 'POST', body: { answers, ...(questionId ? { questionId } : {}) } },
+        {
+          method: 'POST',
+          body: { operationId, revision, answers, ...(questionId ? { questionId } : {}) },
+        },
       )
     },
 
@@ -1581,6 +1604,17 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       )
     },
 
+    getPintaModel(
+      lessonId: string,
+      blockId: string,
+      signal?: AbortSignal,
+    ): Promise<GatewayResponse<{ model: unknown }>> {
+      return gw.gatewayFetch(
+        '/members/lessons/' + enc(lessonId) + '/blocks/' + enc(blockId) + '/pinta-model',
+        { method: 'GET', signal },
+      )
+    },
+
     /** Entrega o MODELO 3D do bloco de Molda (`sceneToJson`, com recado opcional). */
     submitMoldaModel(
       lessonId: string,
@@ -1727,15 +1761,15 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     // ── Recados (conversas com o professor — canal de retorno) ────────────────
     /** Caixa de entrada do aluno (Route Handler). */
     listTeacherThreads(
-      params: { limit?: number; offset?: number } = {},
+      params: { limit?: number; before?: string } = {},
     ): Promise<
-      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>
+      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>
     > {
       return gw.gatewayFetch('/members/teacher-threads', { query: { audience, ...params } })
     },
     /** Caixa de entrada do aluno (Server Component). */
     listTeacherThreadsReadonly(): Promise<
-      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextOffset: number | null }>
+      GatewayResponse<{ threads: TeacherThreadSummaryView[]; nextCursor: string | null }>
     > {
       return teacherThreadsReadonlyCached()
     },
@@ -1761,12 +1795,13 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       threadId: string,
       body: string,
       /** O texto veio da fala transcrita (o Admin mostra o chip "falado"). */
-      spoken?: boolean,
-    ): Promise<GatewayResponse<TeacherThreadView>> {
+      spoken: boolean,
+      id: string,
+    ): Promise<GatewayResponse> {
       return gw.gatewayFetch(`/members/teacher-threads/${enc(threadId)}/messages`, {
         method: 'POST',
         query: { audience },
-        body: spoken ? { body, spoken: true } : { body },
+        body: { id, body, spoken },
       })
     },
     /** Marca a conversa como lida (zera o não-lido do aluno). */
@@ -1822,6 +1857,17 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
 
     // ── Certificado de conclusão ─────────────────────────────────────────────
+    listOwnCertificates(after?: {
+      issuedAt: string
+      id: string
+    }): Promise<GatewayResponse<OwnCertificateListView>> {
+      return gw.gatewayFetch('/members/certificates', {
+        query: after ? { afterIssuedAt: after.issuedAt, afterId: after.id } : undefined,
+      })
+    },
+    exportOwnCertificate(id: string): Promise<GatewayResponse<CertificateExportView>> {
+      return gw.gatewayFetch(`/members/certificates/${enc(id)}/export`)
+    },
     /** Estado do bloco certificado (elegível p/ emitir? já emitido?). */
     getCertificateState(
       lessonId: string,
@@ -2226,14 +2272,12 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       target: 'thread' | 'comment',
       id: string,
       reason: string,
-    ): Promise<GatewayResponse<{ ok: true }>> {
-      return gw.gatewayFetch(
-        `/hub/${target === 'thread' ? 'threads' : 'comments'}/${enc(id)}/report`,
-        {
-          method: 'POST',
-          body: { reason },
-        },
-      )
+      operationId: string,
+    ): Promise<GatewayResponse<{ received: true }>> {
+      return gw.gatewayFetch('/helpdesk/protected-hub-reports', {
+        method: 'POST',
+        body: { operationId, target: { kind: target, id }, reason },
+      })
     },
   }
 }

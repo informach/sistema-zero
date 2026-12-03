@@ -1,0 +1,292 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type {
+  PurchasedOfferComponent,
+  PurchasedOfferSnapshotV2,
+} from '@sistemazero/core/family-commerce'
+import { buildFamilyOrder } from '../../src/server/family-order/build-order'
+import {
+  creditDecision,
+  deriveDelivery,
+  deriveOrderState,
+  planOperations,
+} from '../../src/server/family-order/plan'
+import { FamilyOrderValidationError } from '../../src/server/family-order/ports'
+import { readOrderSnapshot, snapshotSha256 } from '../../src/server/family-order/snapshot'
+import {
+  ANNUAL_LIBRARY,
+  acceptancesFor,
+  familyQuote,
+  MONTHLY_EXTRA,
+  MONTHLY_PLAN,
+} from '../fixtures/family-order'
+
+const PAID = new Date('2026-12-01T12:05:00.000Z')
+
+function build(items: Parameters<typeof familyQuote>[0]) {
+  const quote = familyQuote(items)
+  return buildFamilyOrder({
+    orderId: randomUUID(),
+    accountId: randomUUID(),
+    quote,
+    acceptances: acceptancesFor(quote),
+    libraryIds: { school: randomUUID() },
+    workshops: [],
+    creditCents: 0,
+    acceptedAt: '2026-12-01T12:02:00.000Z',
+  })
+}
+const funded = (componentId: string) => ({
+  componentId,
+  fundingState: 'funded' as const,
+  fundedAt: PAID,
+  reviewReason: null,
+})
+function edited(
+  snapshot: PurchasedOfferSnapshotV2,
+  change: (component: PurchasedOfferComponent) => PurchasedOfferComponent,
+): PurchasedOfferSnapshotV2 {
+  return { ...snapshot, components: snapshot.components.map(change) }
+}
+const empty = { fundings: [], charges: [], cycles: [], operations: [] }
+
+describe('P1-05: regras do pedido familiar', () => {
+  test('a entrega conserva o destino de biblioteca congelado pela quote, sem redirecionar pelo slug', () => {
+    const original = familyQuote([ANNUAL_LIBRARY]),
+      component = original.components[0],
+      libraryId = randomUUID()
+    if (!component) throw new Error('Componente ausente.')
+    const quote = {
+      ...original,
+      components: [{ ...component, libraryBinding: { libraryId, slug: 'school' } }],
+    }
+    const input = {
+      orderId: randomUUID(),
+      accountId: randomUUID(),
+      quote,
+      acceptances: acceptancesFor(quote),
+      libraryIds: { school: libraryId },
+      workshops: [],
+      creditCents: 0,
+      acceptedAt: '2026-12-01T12:02:00.000Z',
+    }
+    expect(buildFamilyOrder(input).snapshot.components[0]?.delivery).toMatchObject({
+      kind: 'resource_access',
+      resources: [{ kind: 'activity_library', libraryId, catalogAudience: 'family' }],
+    })
+    expect(() => buildFamilyOrder({ ...input, libraryIds: { school: randomUUID() } })).toThrow(
+      FamilyOrderValidationError,
+    )
+    expect(() => buildFamilyOrder({ ...input, libraryIds: {} })).toThrow(FamilyOrderValidationError)
+  })
+  test('componente avulso pago ganha uma operação; vigência vencida vai para revisão, nunca sem fim', () => {
+    const { snapshot } = build([ANNUAL_LIBRARY])
+    const id = snapshot.components[0]?.id as string
+    const plan = planOperations({ ...empty, snapshot, components: [funded(id)] })
+    expect(plan.operations).toMatchObject([
+      { generation: 1, cyclePaymentId: null, period: { endsAt: '2027-12-01T12:05:00.000Z' } },
+    ])
+    const expired = edited(snapshot, (component) => ({
+      ...component,
+      duration: {
+        kind: 'co_termed',
+        parentEntitlementId: 'x',
+        endsAt: '2026-11-30T12:00:00.000Z',
+      } as never,
+    }))
+    const review = planOperations({ ...empty, snapshot: expired, components: [funded(id)] })
+    expect(review.operations).toHaveLength(0)
+    expect(review.reviews).toMatchObject([{ componentId: id }])
+  })
+
+  test('componente não pago, retido ou já planejado não ganha operação', () => {
+    const { snapshot } = build([ANNUAL_LIBRARY])
+    const id = snapshot.components[0]?.id as string
+    const period = { startsAt: PAID.toISOString(), endsAt: '2027-12-01T12:05:00.000Z' }
+    const existing = {
+      componentId: id,
+      generation: 1,
+      state: 'pending' as const,
+      period,
+      cyclePaymentId: null,
+    }
+    for (const input of [
+      { components: [{ ...funded(id), fundingState: 'pending' as const, fundedAt: null }] },
+      { components: [{ ...funded(id), reviewReason: 'retido' }] },
+      { components: [funded(id)], operations: [existing] },
+    ])
+      expect(planOperations({ ...empty, snapshot, ...input })).toEqual({
+        operations: [],
+        reviews: [],
+      })
+  })
+
+  test('perfil extra espera o plano do pedido e vai para revisão se o plano não foi financiado', () => {
+    const { snapshot } = build([MONTHLY_PLAN, MONTHLY_EXTRA])
+    const [plan, extra] = snapshot.components
+    if (!plan || !extra) throw new Error('Componentes ausentes.')
+    // Extra avulso (12 meses) ligado ao plano mensal: financiamentos diferentes.
+    const mixed = edited(snapshot, (component) =>
+      component.id === extra.id
+        ? { ...component, duration: { kind: 'calendar_months', months: 12 } }
+        : component,
+    )
+    const waiting = { ...funded(plan.id), fundingState: 'pending' as const, fundedAt: null }
+    const base = { ...empty, snapshot: mixed, components: [waiting, funded(extra.id)] }
+    expect(planOperations(base)).toEqual({ operations: [], reviews: [] })
+    const refused = planOperations({
+      ...base,
+      fundings: [{ componentId: plan.id, state: 'failed' }],
+    })
+    expect(refused.operations).toHaveLength(0)
+    expect(refused.reviews).toMatchObject([{ componentId: extra.id }])
+    expect(
+      planOperations({ ...base, components: [funded(plan.id), funded(extra.id)] }).operations.map(
+        (item) => item.componentId,
+      ),
+    ).toEqual([extra.id])
+  })
+
+  test('crédito acompanha o financiamento gravado, e não o que chegar depois', () => {
+    const charge = (
+      kind: 'one_time' | 'subscription',
+      state: 'pending' | 'dispatched' | 'paid' | 'failed',
+    ) => ({ kind, state })
+    const credit = (state: 'pending' | 'confirmed' | 'failed') => [
+      { sourceKind: 'credit' as const, state },
+    ]
+    const open = { fundings: credit('pending') }
+    for (const [charges, expected] of [
+      [[], 'apply'],
+      [[charge('one_time', 'paid')], 'apply'],
+      [[charge('one_time', 'dispatched')], 'wait'],
+      [[charge('one_time', 'failed'), charge('subscription', 'paid')], 'release'],
+      [[charge('one_time', 'paid'), charge('subscription', 'dispatched')], 'apply'],
+      [[charge('subscription', 'pending')], 'wait'],
+      [[charge('subscription', 'dispatched')], 'wait'],
+      [[charge('subscription', 'paid')], 'apply'],
+      [[charge('subscription', 'failed')], 'release'],
+    ] as const)
+      expect(creditDecision({ ...open, charges })).toBe(expected)
+    // Pedido encerrado devolve, mesmo sem cobranças ou com pagamento atrasado.
+    for (const charges of [[], [charge('one_time', 'paid')]])
+      expect(creditDecision({ charges, fundings: credit('failed') })).toBe('release')
+  })
+
+  test('a entrega mostrada é a da primeira geração ainda aberta', () => {
+    expect(deriveDelivery(null, [])).toBe('pending')
+    expect(
+      deriveDelivery(null, [
+        { generation: 2, state: 'pending' },
+        { generation: 1, state: 'completed' },
+      ]),
+    ).toBe('pending')
+    expect(deriveDelivery(null, [{ generation: 1, state: 'completed' }])).toBe('completed')
+    expect(deriveDelivery('retido', [{ generation: 1, state: 'completed' }])).toBe('needs_review')
+  })
+
+  test('estado do pedido: revisão vence tudo e financiamento em aberto segura o pedido', () => {
+    const component = (
+      componentId: string,
+      fundingState: 'pending' | 'funded',
+      deliveryState: 'pending' | 'completed' | 'needs_review',
+    ) => ({ componentId, fundingState, deliveryState })
+    const base = {
+      current: 'awaiting_payment' as const,
+      reviewReason: null,
+      cycles: [],
+      components: [component('a', 'funded', 'completed'), component('b', 'pending', 'pending')],
+    }
+    const fundings = (a: 'pending' | 'confirmed' | 'failed', b: typeof a) => [
+      { componentId: 'a', state: a },
+      { componentId: 'b', state: b },
+    ]
+    expect(deriveOrderState({ ...base, fundings: fundings('confirmed', 'pending') })).toBe(
+      'awaiting_payment',
+    )
+    expect(deriveOrderState({ ...base, fundings: fundings('confirmed', 'failed') })).toBe(
+      'fulfilled',
+    )
+    expect(
+      deriveOrderState({
+        ...base,
+        fundings: fundings('confirmed', 'failed'),
+        cycles: [{ state: 'awaiting_period' }],
+      }),
+    ).toBe('paid_pending_fulfillment')
+    expect(deriveOrderState({ ...base, fundings: fundings('failed', 'failed') })).toBe('canceled')
+    expect(
+      deriveOrderState({ ...base, current: 'expired', fundings: fundings('failed', 'failed') }),
+    ).toBe('expired')
+    expect(
+      deriveOrderState({
+        ...base,
+        reviewReason: 'Snapshot V2 inválido',
+        fundings: fundings('confirmed', 'confirmed'),
+      }),
+    ).toBe('needs_review')
+    // Parte confirmada e parte recusada no mesmo componente: dinheiro sem entrega possível.
+    expect(
+      deriveOrderState({
+        ...base,
+        fundings: [
+          { componentId: 'a', state: 'confirmed' },
+          { componentId: 'b', state: 'confirmed' },
+          { componentId: 'b', state: 'failed' },
+        ],
+      }),
+    ).toBe('needs_review')
+  })
+
+  test('o hash do snapshot não depende da ordem das chaves, mas acusa qualquer valor alterado', () => {
+    const { snapshot, sha256 } = build([MONTHLY_PLAN, ANNUAL_LIBRARY])
+    const reversed = Object.fromEntries(Object.entries(snapshot).reverse())
+    const order = { id: snapshot.orderId, snapshotSha256: sha256 }
+    expect(snapshotSha256(reversed)).toBe(sha256)
+    expect(readOrderSnapshot({ ...order, snapshot: reversed }).ok).toBe(true)
+    const changed = edited(snapshot, (component) => ({ ...component, description: 'Outra' }))
+    expect(readOrderSnapshot({ ...order, snapshot: changed }).ok).toBe(false)
+    const normalizedAway = edited(snapshot, (component) => ({
+      ...component,
+      description: ` ${component.description} `,
+    }))
+    expect(readOrderSnapshot({ ...order, snapshot: normalizedAway }).ok).toBe(false)
+    expect(readOrderSnapshot({ ...order, id: randomUUID(), snapshot }).ok).toBe(false)
+  })
+
+  test('componente sem valor a financiar é recusado, em vez de ficar aberto para sempre', () => {
+    const quote = familyQuote([ANNUAL_LIBRARY, MONTHLY_PLAN])
+    const line = quote.snapshot.lines[0]
+    if (!line) throw new Error('Linha ausente.')
+    const free = {
+      ...quote,
+      snapshot: {
+        ...quote.snapshot,
+        lines: [
+          { ...line, discountCents: line.grossCents, netCents: 0, newMoneyCents: 0 },
+          ...quote.snapshot.lines.slice(1),
+        ],
+        saleTotalCents: 9700,
+        newMoneyChargedCents: 9700,
+      },
+    }
+    let error: unknown = null
+    try {
+      buildFamilyOrder({
+        orderId: randomUUID(),
+        accountId: randomUUID(),
+        quote: free,
+        acceptances: acceptancesFor(quote),
+        libraryIds: { school: randomUUID() },
+        workshops: [],
+        creditCents: 0,
+        acceptedAt: '2026-12-01T12:02:00.000Z',
+      })
+    } catch (caught) {
+      error = caught
+    }
+    expect(error instanceof FamilyOrderValidationError && error.message).toBe(
+      'Componente sem valor a financiar não entra no pedido.',
+    )
+  })
+})

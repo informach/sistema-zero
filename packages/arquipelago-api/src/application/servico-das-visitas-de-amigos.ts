@@ -23,7 +23,7 @@ import {
   type RepositorioDasVisitasDeAmigos,
   VisitasDeAmigosDesligadasError,
 } from '../domain/visitas-de-amigos.port'
-import type { DegrauDaFamilia } from './degrau-da-familia'
+import type { DireitoAoJogo } from './direito-ao-jogo'
 import { AcessoBloqueadoError, IrmaoNaoEncontradoError, SomenteLeituraError } from './erros'
 import { obraEstendidaNaVisita } from './obra-na-visita'
 
@@ -47,11 +47,10 @@ export class ServicoDasVisitasDeAmigos {
       logger?: Logger
       agora?: () => Date
       /**
-       * O degrau da família (lote 12): a criança da conta só com a instituição e/ou o plano pelo
-       * código não vê o jogo, então não recebe convite nem tem a casa visitável. Ausente, nada
-       * fecha por ele.
+       * O direito positivo ao jogo (P1-03): a criança sem fonte atual não vê o jogo, então não
+       * recebe convite nem tem a casa visitável. Ausente (testes sem Members), nada fecha por ele.
        */
-      degrau?: Pick<DegrauDaFamilia, 'planoCompleto'>
+      direito?: Pick<DireitoAoJogo, 'casasCobertas'>
     },
   ) {}
 
@@ -65,8 +64,8 @@ export class ServicoDasVisitasDeAmigos {
   }
 
   /**
-   * A criança da conta, que vê o jogo pela mesma decisão de quando ela abre: a política e o degrau
-   * da família da conta (lote 12; a equipe nunca é consultada).
+   * A criança da conta, que vê o jogo pela mesma decisão de quando ela abre: a política e a
+   * cobertura atual do jogo do perfil (P1-03; a equipe nunca é consultada).
    */
   private async veOJogo(contaId: string, equipe: boolean, perfilId: string): Promise<boolean> {
     const liberado = decidirAcesso(this.deps.politica, {
@@ -76,8 +75,8 @@ export class ServicoDasVisitasDeAmigos {
       equipe,
       somenteLeitura: false,
     }).liberado
-    if (!liberado || equipe || !this.deps.degrau) return liberado
-    return this.deps.degrau.planoCompleto(contaId)
+    if (!liberado || equipe || !this.deps.direito) return liberado
+    return (await this.deps.direito.casasCobertas([perfilId]))?.has(perfilId) ?? false
   }
 
   // ── A área dos pais ────────────────────────────────────────────────────────────────────────
@@ -156,15 +155,26 @@ export class ServicoDasVisitasDeAmigos {
   /** As casas que valem agora: convite ativo, as duas famílias ligadas, quem mora vê o jogo. */
   private async validas(jogador: Jogador, contaId: string) {
     const casas = await this.deps.repo.casasDaConta(contaId)
-    const validas: typeof casas = []
+    const candidatas: typeof casas = []
     for (const c of casas) {
       if (!c.conviteAtivo || c.contaAnfitria === null) continue
-      if (!(await this.ligado(c.contaAnfitria))) continue
-      if (!(await this.veOJogo(c.contaAnfitria, false, c.perfilAnfitriao))) continue
       if (c.perfilAnfitriao === jogador.id) continue
-      validas.push(c)
+      if (!(await this.ligado(c.contaAnfitria))) continue
+      const pelaPolitica = decidirAcesso(this.deps.politica, {
+        id: c.perfilAnfitriao,
+        publico: 'kids',
+        contaId: c.contaAnfitria,
+        equipe: false,
+        somenteLeitura: false,
+      }).liberado
+      if (pelaPolitica) candidatas.push(c)
     }
-    return validas
+    if (!this.deps.direito || candidatas.length === 0) return candidatas
+    // Uma leitura em lote (até 20 por pedido) para todas as casas, não uma por casa.
+    const cobertos = await this.deps.direito.casasCobertas([
+      ...new Set(candidatas.map((c) => c.perfilAnfitriao)),
+    ])
+    return candidatas.filter((c) => cobertos?.has(c.perfilAnfitriao) ?? false)
   }
 
   async casas(jogador: Jogador): Promise<CasasDeAmigos> {

@@ -72,8 +72,39 @@ jobs:
           overwrite: true
           retention-days: 7
 
+
+  typecheck:
+    name: typecheck-${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      # One compiler per independent 16GB runner; no competing heaps on the same host.
+      NODE_OPTIONS: --max-old-space-size=8192
+      TYPECHECK_SHARD: ${{ matrix.shard }}
+      TYPECHECK_SHARDS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Typecheck (todos os pacotes, um grupo por runner)
+        run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
+
   ci:
     name: ci
+    needs: [typecheck]
+    # A failed/skipped predecessor must produce a failing required `ci` check, not a skip.
+    if: ${{ always() }}
     # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
     # typecheck sequencial. Reserve margem para a carga maior da staging, mantendo
     # todas as suítes e os deadlines individuais/do produto. Execução só no GitHub.
@@ -117,6 +148,11 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
+      - name: Exigir sucesso de todos os grupos de tipos
+        env:
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
+        run: test "$TYPECHECK_RESULT" = success
+
       - uses: actions/checkout@v5
 
       - uses: oven-sh/setup-bun@v2
@@ -164,7 +200,9 @@ jobs:
         run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-build.test.ts
 
       - name: Lint (biome ci)
-        run: bun run ci
+        # Exibir todos os erros: centenas de avisos/infos podem consumir o teto
+        # de diagnósticos e esconder a causa da reprovação. Não altera as regras.
+        run: bun run ci --diagnostic-level=error --max-diagnostics=none
 
       # Studio's isolated unit runner intentionally discovers only src/. These QA
       # helpers live beside Playwright specs and local CLIs, so select them explicitly.
@@ -314,6 +352,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14.2'
+      - name: Conferir fonte versionada de preços familiares
+        run: python packages/catalog/scripts/export-family-pricing.py check
 
       - name: Testes do Studio com CPU disponível para os projetos grandes
         run: bun run --filter '@sistemazero/studio' test
@@ -392,6 +432,13 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
 
+      - name: Preços e cotações familiares Catalog (Postgres real)
+        working-directory: packages/catalog
+        run: bun test tests/db/family-pricing.test.ts tests/db/family-library-preparation.test.ts tests/db/family-library-quotes.test.ts tests/db/family-pricing-state.test.ts tests/proposta/p1-04.test.ts
+        env:
+          FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_PRICING_TEST_REQUIRED: '1'
+
       # O passo geral não fornece TEST_DATABASE_URL: sem estas etapas, as provas
       # financeiras de transação, concorrência e migrações seriam puladas.
       - name: Criar bancos descartáveis de Payments e Messaging
@@ -410,6 +457,7 @@ jobs:
         run: bun test tests/db
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/messaging_recovery_ci_test
+          MESSAGING_PARENT_REPORT_TEST_REQUIRED: '1'
 
       # ⚠️ A pasta INTEIRA, como no fiscal acima. Até 15/08 esta linha apontava para UM
       # arquivo, então os outros 10 — justamente os documentados como "o único teste que
@@ -440,8 +488,14 @@ jobs:
           STUDIO_BUILDER_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_gallery_qa_ci
 
       - name: Testes DB members (Postgres real)
-        run: cd packages/members && bun test tests/db
+        run: |
+          cd packages/members
+          bun test tests/db tests/proposta/p1-03.test.ts tests/proposta/p1-09.test.ts tests/proposta/p1-10.test.ts tests/proposta/p1-14.test.ts tests/proposta/p1-11.test.ts
+          cd ../member-shell
+          bun test tests/canonical-retirement-members.test.ts
         env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
           PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
           LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
@@ -517,6 +571,24 @@ jobs:
           HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
           MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
 
+      # P1-05: cada bateria cria o próprio banco (Funnel) e o probe sobe o Members completo
+      # em outro processo com um banco novo e as migrations oficiais.
+      - name: Hub por sujeito e entregas aceitas no PostgreSQL
+        working-directory: packages/hub
+        run: bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+
+      - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
+        working-directory: packages/funnel
+        run: bun test tests/integration/family-order-postgres.test.ts tests/proposta/p1-05.test.ts
+        env:
+          FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_ORDERS_TEST_REQUIRED: '1'
+
       - name: Migração do preço anual (Postgres isolado)
         working-directory: packages/catalog
         run: bun test tests/application/annual-price-migration.db.test.ts
@@ -541,9 +613,11 @@ jobs:
         run: |
           bun run db:migrate
           bun test tests/integration/drizzle-*.test.ts
+          bun test tests/proposta/p1-14.test.ts
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
           HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+          HELPDESK_TEST_REQUIRED: '1'
 
       - name: Testes DB marketing (Postgres real)
         run: |
@@ -563,23 +637,19 @@ jobs:
         run: |
           bun run db:migrate
           bun test tests/db
+          bun test tests/proposta/p1-02-admin-history.test.ts tests/proposta/p1-02-children-stats-native.test.ts tests/proposta/p1-02-course-native.test.ts tests/proposta/p1-02-help-native.test.ts tests/proposta/p1-02-hub-access.test.ts tests/proposta/p1-02-hub-general.test.ts tests/proposta/p1-02-hub-identity.test.ts tests/proposta/p1-02-hub-moderation-delivery.test.ts tests/proposta/p1-02-hub-subject-report.test.ts tests/proposta/p1-02-learning-showcase-source.test.ts tests/proposta/p1-02-lesson-creation-access.test.ts tests/proposta/p1-02-legacy-access-origin-v2.test.ts tests/proposta/p1-02-native-free-creations.test.ts tests/proposta/p1-02-materialization-v2.test.ts tests/proposta/p1-02-own-persona.test.ts tests/proposta/p1-02-own-gamification.test.ts tests/proposta/p1-02-parent-report-preferences.test.ts tests/proposta/p1-02-parent-report-delivery.test.ts tests/proposta/p1-02-parent-report-acceptance.test.ts tests/proposta/p1-02.test.ts tests/proposta/p1-09-integrada.test.ts tests/proposta/service-port-reservation.test.ts
+          bun test --cwd ../member-shell tests/proposta/p1-02-native-free-files.test.ts
         env:
           DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           # Fresh database is created by the guarded harness to exercise pre-existing profiles before 0023.
           PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
-
-      - name: Typecheck (todos os pacotes)
-        # Cada frontend também analisa centenas de milhares de linhas dos workspaces.
-        # Uma checagem por vez evita a disputa de memória entre compiladores; uma falha
-        # continua falhando o job, mas não impede a conferência dos outros pacotes.
-        run: bun run --sequential --no-exit-on-error --filter '*' typecheck
-        env:
-          # Members: ~6,9 GiB de RSS nas duas fontes medidas em 46279331976; 6 GiB
-          # de heap abortava. Um compilador por vez, como na qualificação de 8 GiB,
-          # deixa margem para o sistema no runner público de 16 GB.
-          NODE_OPTIONS: --max-old-space-size=8192
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
+          # Prova de aceite P1-02: Auth montado, Members e Hub em processos, bancos próprios.
+          P102_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          P102_TEST_REQUIRED: '1'
 
       - name: Evidências do Pensa integrado
         if: failure()
@@ -603,7 +673,10 @@ jobs:
           POSTGRES_DB: arquipelago_test
         ports:
           - 55432:5432
+        # Banco descartável: fsync em disco do runner variou além do hook de 5 s.
+        # tmpfs mantém Postgres/migrations/transações e o timeout original; não é produção.
         options: >-
+          --tmpfs /var/lib/postgresql/data:rw
           --health-cmd "pg_isready -U postgres -d arquipelago_test"
           --health-interval 5s
           --health-timeout 5s
@@ -814,6 +887,23 @@ jobs:
       - name: Calendário, cupom e cartões no Admin Kids e Adultos
         run: node packages/admin/tests/campaign-browser.mjs
 
+      - name: Catálogo de famílias, larguras e retomada de preparação
+        run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Direitos de acesso, concessão manual e retomada da operação
+        run: node packages/admin/tests/access-rights-browser.mjs
+      - name: Bolsas, orçamento, aprovação por outra pessoa e resumo financeiro
+        run: node packages/admin/tests/scholarships-browser.mjs
+      - name: Bibliotecas de atividades, prévia, revisão por outra pessoa e material
+        run: node packages/admin/tests/activity-library-browser.mjs
+      - name: Autorizações, revisão e retomada das operações
+        run: node packages/admin/tests/consent-policies-browser.mjs
+      - name: Autorizações na identidade visual dos responsáveis
+        run: node packages/community-kids/tests/parent-consent-browser.mjs
+      - name: Ajuda da criança, pedido guardado, relato protegido e recados do filho
+        run: node packages/community-kids/tests/help-routing-browser.mjs
+      - name: Player de atividades e dupla de irmãos na área dos pais
+        run: node packages/community-kids/tests/activity-player-browser.mjs
+
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs
 
@@ -848,7 +938,9 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
+    # Keep per-test deadlines and the full three-shard suite unchanged.
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -1127,6 +1219,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/staging-deploy-baseline.mjs
 
+      - name: Exigir autodeploy nativo desligado antes da configuração
+        run: node scripts/ci/staging-native-autodeploy-guard.mjs
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -1267,7 +1362,7 @@ jobs:
                   packages/messaging/*) add messaging ;;
                   packages/funnel/*) add funnel ;;
                   packages/admin/*) add admin ;;
-                  packages/community/*) add community ;;
+                  packages/familia/*) add community ;;
                   packages/member-shell/*) add community; add community-kids; add_palco; add admin ;; # BFF dos 2 apps de aluno + o admin (studio-embed/entregas dependem dele)
                   # Avatar 3D e quarto 3D compartilhados pela plataforma e pelo Arquipélago Vagalume.
                   packages/avatar-quarto/*) add community; add community-kids; add_palco; add admin; add arquipelago-api ;;
@@ -1323,6 +1418,9 @@ jobs:
             echo "nenhum serviço afetado por este push — nada a deployar ✅"
             exit 0
           fi
+          # Reconfere a condição depois do apply e antes de qualquer disparo da onda.
+          node scripts/ci/staging-native-autodeploy-guard.mjs
+
           echo "deployando no staging: ${!WANT[*]} (sha $GITHUB_SHA)"
 
           gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }

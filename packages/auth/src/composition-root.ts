@@ -11,20 +11,57 @@ import { ResendInviteService } from './application/admin/resend-invite/resend-in
 import { SearchProfilesService } from './application/admin/search-profiles/search-profiles.service'
 import { SetUserPasswordService } from './application/admin/set-password/set-user-password.service'
 import { UpdateUserService } from './application/admin/update-user/update-user.service'
+import { AssuranceService } from './application/assurance/assurance.service'
 import { BrowserSessionService } from './application/browser/browser-session.service'
+import { ConsentService } from './application/consents/consent.service'
+import { ConsentPolicyService } from './application/consents/consent-policy.service'
 import { DesktopSessionService } from './application/desktop/desktop-session.service'
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
+import { GuardianService } from './application/guardians/guardian.service'
+import { GuardianInvitationService } from './application/guardians/guardian-invitation.service'
+import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
+import { ParentAgeDeclarationService } from './application/guardians/parent-age-declaration.service'
+import { ParentLearnerDirectoryService } from './application/guardians/parent-learner-directory.service'
+import { ParentProfileDetailsService } from './application/guardians/parent-profile-details.service'
 import { ChangeImpersonationModeService } from './application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
+import { AdultRemovalCaseService } from './application/internal/adult-removal-case.service'
+import { AdultRemovalOperationService } from './application/internal/adult-removal-operation.service'
+import { AdultRemovalOrchestratorService } from './application/internal/adult-removal-orchestrator.service'
+import { InspectHistoryIdentitiesService } from './application/internal/inspect-history-identities.service'
+import { ParentReportDeliveryService } from './application/internal/parent-report-delivery.service'
+import { ParentReportGamesService } from './application/internal/parent-report-games.service'
+import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
+import { ReadAdultRemovalPreflightService } from './application/internal/read-adult-removal-preflight.service'
+import { ReadAdultRemovalPurposeService } from './application/internal/read-adult-removal-purpose.service'
+import { ReadAdultRemovalRecoveryService } from './application/internal/read-adult-removal-recovery.service'
+import { ReadConversationDeliveryLifecycleService } from './application/internal/read-conversation-delivery-lifecycle.service'
+import { ReadGuardianAuthorizationService } from './application/internal/read-guardian-authorization.service'
+import { ReadGuardianSubjectContextService } from './application/internal/read-guardian-subject-context.service'
+import { ReadLearnerCertificateIdentityService } from './application/internal/read-learner-certificate-identity.service'
+import { ReadLearnerLegacyAccessOriginService } from './application/internal/read-learner-legacy-access-origin.service'
+import { ReadLearnerLegacyAccessOriginV2Service } from './application/internal/read-learner-legacy-access-origin-v2.service'
+import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
+import { ReadLearningEventDeliveryLifecycleService } from './application/internal/read-learning-event-delivery-lifecycle.service'
+import { ReadOwnParentSessionService } from './application/internal/read-own-parent-session.service'
+import { ReadOwnRegularSessionService } from './application/internal/read-own-regular-session.service'
+import { ReadPensaParticipantFactsService } from './application/internal/read-pensa-participant-facts.service'
+import { ReadProfileAffiliationsService } from './application/internal/read-profile-affiliations.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
+import { ReadRankingCohortFactsService } from './application/internal/read-ranking-cohort-facts.service'
+import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
+import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
+import { ReadStaffLearningPreviewService } from './application/internal/read-staff-learning-preview.service'
+import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
+import { AdultRemovalWorker } from './application/maintenance/adult-removal-worker'
 import {
   adultNoticeJobState,
   NotifyAdultProfilesService,
@@ -42,7 +79,11 @@ import { ResetPasswordService } from './application/password-reset/reset-passwor
 import { ArchiveProfileService } from './application/profiles/archive-profile.service'
 import { CreateProfileService } from './application/profiles/create-profile.service'
 import { ExitProfileSessionService } from './application/profiles/exit-profile-session.service'
+import { FamilyAdmissionService } from './application/profiles/family-admission.service'
+import { FamilyProfileCreationService } from './application/profiles/family-profile-creation.service'
+import { FamilyProfileRequestService } from './application/profiles/family-profile-request.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
+import { LearnerProfileDetailsService } from './application/profiles/learner-profile-details.service'
 import { ListProfilesService } from './application/profiles/list-profiles.service'
 import { ListSiblingsService } from './application/profiles/list-siblings.service'
 import { ProfileAdmissionService } from './application/profiles/profile-admission.service'
@@ -50,11 +91,15 @@ import { SelectProfileService } from './application/profiles/select-profile.serv
 import { UpdateProfileDetailsService } from './application/profiles/update-profile.service'
 import { RefreshService } from './application/refresh/refresh.service'
 import { RegisterService } from './application/register/register.service'
+import { SessionStepUpService } from './application/session/session-step-up.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
+import { createAdultRemovalPeerHttpGateway } from './infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersAllowanceGateway } from './infrastructure/gateways/members-allowance.gateway'
+import { createMembersLearnerMaterializationGateway } from './infrastructure/gateways/members-learner-materialization.gateway'
+import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
 import { createMembersProfileJourneyGateway } from './infrastructure/gateways/members-profile-journey.gateway'
 import {
   createGatewayMessagingClient,
@@ -62,20 +107,68 @@ import {
 } from './infrastructure/messaging/gateway-messaging-client'
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAdultAuthDetachmentRepository } from './infrastructure/persistence/drizzle/adult-auth-detachment.repository'
+import { DrizzleAdultRemovalCaseRepository } from './infrastructure/persistence/drizzle/adult-removal-case.repository'
+import { DrizzleAdultRemovalFinalizationRepository } from './infrastructure/persistence/drizzle/adult-removal-finalization.repository'
+import { DrizzleAdultRemovalOperationRepository } from './infrastructure/persistence/drizzle/adult-removal-operation.repository'
+import { DrizzleAdultRemovalPreflightRepository } from './infrastructure/persistence/drizzle/adult-removal-preflight.repository'
+import { DrizzleAdultRemovalPurposeRepository } from './infrastructure/persistence/drizzle/adult-removal-purpose.repository'
+import { DrizzleAdultRemovalRecoveryRepository } from './infrastructure/persistence/drizzle/adult-removal-recovery.repository'
+import { DrizzleAdultRemovalSchedule } from './infrastructure/persistence/drizzle/adult-removal-schedule.repository'
+import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
+import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
+import { DrizzleConsentRepository } from './infrastructure/persistence/drizzle/consent.repository'
+import { DrizzleConsentPolicyRepository } from './infrastructure/persistence/drizzle/consent-policy.repository'
+import { DrizzleConversationDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
+import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/family-admission.repository'
+import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
+import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
+import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
+import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/drizzle/family-profile-directory.repository'
+import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
+import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianInvitationRepository } from './infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleGuardianSubjectContextRepository } from './infrastructure/persistence/drizzle/guardian-subject-context.repository'
+import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
+import { DrizzleHistoryIdentityInspectionRepository } from './infrastructure/persistence/drizzle/history-identity-inspection.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
+import { DrizzleLearnerCertificateIdentityRepository } from './infrastructure/persistence/drizzle/learner-certificate-identity.repository'
+import { DrizzleLearnerLegacyAccessOriginRepository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
+import { DrizzleLearnerLegacyAccessOriginV2Repository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
+import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
+import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleLearningEventDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
+import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
+import { DrizzleOwnParentSessionRepository } from './infrastructure/persistence/drizzle/own-parent-session.repository'
+import { DrizzleOwnRegularSessionRepository } from './infrastructure/persistence/drizzle/own-regular-session.repository'
+import { DrizzleParentAgeDeclarationRepository } from './infrastructure/persistence/drizzle/parent-age-declaration.repository'
+import { DrizzleParentLearnerDirectoryRepository } from './infrastructure/persistence/drizzle/parent-learner-directory.repository'
+import { DrizzleParentReportDeliveryRepository } from './infrastructure/persistence/drizzle/parent-report-delivery.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
+import { DrizzlePensaParticipantFactsRepository } from './infrastructure/persistence/drizzle/pensa-participant-facts.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdministrationRepository } from './infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistence/drizzle/profile-adult-notice.repository'
+import { DrizzleProfileAffiliationsRepository } from './infrastructure/persistence/drizzle/profile-affiliations.repository'
 import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
+import { DrizzleProfileCreationTermsRepository } from './infrastructure/persistence/drizzle/profile-creation-terms.repository'
+import { DrizzleRankingCohortFactsRepository } from './infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
+import { DrizzleRegularSessionStepUpRepository } from './infrastructure/persistence/drizzle/regular-session-step-up.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
+import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
+import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
+import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
@@ -194,7 +287,13 @@ export async function createApplication(env: Env): Promise<Application> {
     institutionLinks: institutionLinksRepo,
     logger,
   })
-  const studyAccess = new StudyAccessService(studyAccessRepository, profilesRepo, users, authTokens)
+  const studyAccess = new StudyAccessService(
+    studyAccessRepository,
+    profilesRepo,
+    users,
+    authTokens,
+    new DrizzleGuardianAuthorizationRepository(connection.db),
+  )
   const desktopSessions = new DesktopSessionService(desktopSessionRepository, users, authTokens)
   const browserSessions = new BrowserSessionService(
     new DrizzleBrowserSessionRepository(connection.db),
@@ -232,7 +331,7 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const logout = new LogoutService(refreshTokens)
   const getMe = new GetMeService(users)
-  const getOwnProfile = new GetOwnProfileService(profilesRepo)
+  const getOwnProfile = new GetOwnProfileService(profilesRepo, studyAccessRepository)
   // Reset/definição de senha + self-service de perfil.
   const createPasswordToken = new CreatePasswordTokenService(users, passwordResetTokens, {
     ttlMinutes: env.RESET_TOKEN_TTL_MINUTES,
@@ -269,6 +368,18 @@ export async function createApplication(env: Env): Promise<Application> {
   const verifyOtp = new VerifyOtpService(users, otpCodes, authTokens, {
     maxAttempts: env.OTP_MAX_ATTEMPTS,
   })
+  // Confirmação de identidade da sessão regular própria (senha ou código `step_up`): renova
+  // `authenticated_at` da família e reemite só o access token.
+  const sessionStepUp = new SessionStepUpService(
+    users,
+    hasher,
+    otpCodes,
+    new DrizzleRegularSessionStepUpRepository(db),
+    authTokens,
+    requestOtp,
+    { otpMaxAttempts: env.OTP_MAX_ATTEMPTS },
+    logger,
+  )
   const resetPasswordWithOtp = new ResetPasswordWithOtpService(
     users,
     otpCodes,
@@ -350,6 +461,36 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     logger,
   )
+  // Admissão canônica por fonte (P1-02): reserva de capacidade e materialização no Members,
+  // sempre pelo worker existente (sem HTTP sob locks). A credencial é a dedicada de admissão.
+  const familyAdmissionRepository = new DrizzleFamilyAdmissionRepository(db, () => new Date())
+  const familyAdmission = new FamilyAdmissionService(
+    familyAdmissionRepository,
+    createMembersProfileCapacityGateway({
+      baseUrl: env.MEMBERS_BASE_URL,
+      admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
+    }),
+    createMembersLearnerMaterializationGateway({
+      baseUrl: env.MEMBERS_BASE_URL,
+      admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+      timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
+    }),
+    () => new Date(),
+    logger,
+  )
+  const familyProfileCreation = new FamilyProfileCreationService(
+    new DrizzleFamilyProfileCreationRepository(
+      db,
+      () => new Date(),
+      () => randomUUID(),
+    ),
+    familyAdmissionRepository,
+    () => new Date(),
+    logger,
+    new DrizzleFamilyProfileDirectory(db, () => new Date()),
+    familyAdmission,
+  )
   // Perfis (estilo Netflix) gerenciados pelo responsável.
   const profileAdmission = new ProfileAdmissionService(
     new DrizzleProfileAdmissionRepository(db),
@@ -360,8 +501,43 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     () => new Date(),
     logger,
+    familyAdmission,
   )
   const profileAdmissionWorker = new ProfileAdmissionWorker(profileAdmission, logger)
+  // Credenciais não são aceite de implantação. O corte V2 fica desabilitado
+  // até qualificação explícita; as pendências continuam no ledger durável.
+  const {
+    HUB_BASE_URL: hubBaseUrl,
+    HUB_INTERNAL_TOKEN: hubToken,
+    MEMBERS_INTERNAL_TOKEN: membersToken,
+  } = env
+  const adultRemovalWorker =
+    env.ADULT_REMOVAL_V2_ENABLED && hubBaseUrl && hubToken && membersToken
+      ? (() => {
+          const finalization = new DrizzleAdultRemovalFinalizationRepository(db, () => new Date())
+          return new AdultRemovalWorker(
+            new AdultRemovalOrchestratorService({
+              schedule: new DrizzleAdultRemovalSchedule(db, () => new Date(), randomUUID),
+              detachment: new DrizzleAdultAuthDetachmentRepository(db, () => new Date()),
+              peers: [
+                createAdultRemovalPeerHttpGateway({
+                  namespace: 'members',
+                  baseUrl: env.MEMBERS_BASE_URL,
+                  internalToken: membersToken,
+                }),
+                createAdultRemovalPeerHttpGateway({
+                  namespace: 'hub',
+                  baseUrl: hubBaseUrl,
+                  internalToken: hubToken,
+                }),
+              ],
+              finalization,
+              logger,
+            }),
+            logger,
+          )
+        })()
+      : null
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,
@@ -401,6 +577,77 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    familyManagement: {
+      guardians: new GuardianService(
+        new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
+        () => new Date(),
+      ),
+      invitations: new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(db, () => crypto.randomUUID()),
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    },
+    familyProfiles: {
+      creation: familyProfileCreation,
+      requests: new FamilyProfileRequestService(
+        new DrizzleFamilyProfileRequestRepository(db, () => new Date(), randomUUID),
+      ),
+      terms: new DrizzleProfileCreationTermsRepository(db),
+    },
+    guardianshipPolicies: new GuardianshipPolicyService(
+      new DrizzleGuardianshipPolicyRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
+    assurance: new AssuranceService(
+      new DrizzleAssurancePolicyRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+      new DrizzleAgeAssessmentRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
+    consentPolicies: new ConsentPolicyService(
+      new DrizzleConsentPolicyRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
+    parentProfileDetails: new ParentProfileDetailsService(
+      new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
+    ),
+    parentAgeDeclarations: new ParentAgeDeclarationService(
+      new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
+    ),
+    parentLearnerDirectory: new ParentLearnerDirectoryService(
+      new DrizzleParentLearnerDirectoryRepository(db, () => new Date()),
+    ),
+    consents: new ConsentService(
+      new DrizzleConsentRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
+    familyAuthority: new DrizzleFamilyAuthorityRepository(db),
+    familyCommerceAuthority: new DrizzleFamilyCommerceAuthorityRepository(db, () => new Date()),
+    legacyFamilyBridge: new DrizzleLegacyFamilyBridgeRepository(db),
+    readGuardianAuthorization: new ReadGuardianAuthorizationService(
+      new DrizzleGuardianAuthorizationRepository(db),
+      () => new Date(),
+    ),
+    readAccessIdentity: new ReadAccessIdentityService(
+      new DrizzleAccessIdentityRepository(db, studyAccessRepository),
+      () => new Date(),
+    ),
     staffOperations: new StaffOperationsService(
       users,
       refreshTokens,
@@ -418,6 +665,84 @@ export async function createApplication(env: Env): Promise<Application> {
     browserSessions,
     desktopSessions,
     studyAccess,
+    learnerProfileDetails: new LearnerProfileDetailsService(
+      new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
+    ),
+    learnerStorage: new ReadLearnerStorageService(
+      new DrizzleLearnerStorageRepository(db, () => new Date()),
+    ),
+    profileAffiliations: new ReadProfileAffiliationsService(
+      new DrizzleProfileAffiliationsRepository(db, () => new Date()),
+    ),
+    staffAccessRightsAuthority: new ReadStaffAccessRightsAuthorityService(
+      new DrizzleStaffAccessRightsAuthorityRepository(db, () => new Date()),
+    ),
+    learnerLegacyAccessOrigin: new ReadLearnerLegacyAccessOriginService(
+      new DrizzleLearnerLegacyAccessOriginRepository(db, () => new Date()),
+    ),
+    learnerLegacyAccessOriginV2: new ReadLearnerLegacyAccessOriginV2Service(
+      new DrizzleLearnerLegacyAccessOriginV2Repository(db, () => new Date()),
+    ),
+    learnerCertificateIdentity: new ReadLearnerCertificateIdentityService(
+      new DrizzleLearnerCertificateIdentityRepository(db, () => new Date()),
+    ),
+    ownParentSession: new ReadOwnParentSessionService(
+      new DrizzleOwnParentSessionRepository(db, () => new Date()),
+    ),
+    ownRegularSession: new ReadOwnRegularSessionService(
+      new DrizzleOwnRegularSessionRepository(db, () => new Date()),
+    ),
+    staffLearningPreview: new ReadStaffLearningPreviewService(
+      new DrizzleStaffLearningPreviewRepository(db, () => new Date()),
+    ),
+    staffConversationAuthority: new ReadStaffConversationAuthorityService(
+      new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),
+    ),
+    staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
+      new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
+    ),
+    learningEventDeliveryLifecycle: new ReadLearningEventDeliveryLifecycleService(
+      new DrizzleLearningEventDeliveryLifecycleRepository(db, () => new Date()),
+    ),
+    pensaParticipantFacts: new ReadPensaParticipantFactsService(
+      new DrizzlePensaParticipantFactsRepository(db, () => new Date()),
+    ),
+    guardianSubjectContext: new ReadGuardianSubjectContextService(
+      new DrizzleGuardianSubjectContextRepository(db, () => new Date()),
+    ),
+    rankingCohortFacts: new ReadRankingCohortFactsService(
+      new DrizzleRankingCohortFactsRepository(db, () => new Date()),
+    ),
+    parentReportGames: new ParentReportGamesService(
+      new DrizzleParentReportDeliveryRepository(db, () => new Date()),
+      () => new Date(),
+    ),
+    parentReportDelivery: new ParentReportDeliveryService(
+      new DrizzleParentReportDeliveryRepository(db, () => new Date()),
+    ),
+    conversationDeliveryLifecycle: new ReadConversationDeliveryLifecycleService(
+      new DrizzleConversationDeliveryLifecycleRepository(db, () => new Date()),
+    ),
+    adultRemovalPreflight: new ReadAdultRemovalPreflightService(
+      new DrizzleAdultRemovalPreflightRepository(db, () => new Date()),
+    ),
+    adultRemovalRecovery: new ReadAdultRemovalRecoveryService(
+      new DrizzleAdultRemovalRecoveryRepository(db, () => new Date()),
+    ),
+    adultRemovalCases: new AdultRemovalCaseService(
+      new DrizzleAdultRemovalCaseRepository(db, () => new Date()),
+    ),
+    adultRemovalFinalizations: new DrizzleAdultRemovalFinalizationRepository(db, () => new Date()),
+    adultRemovalExecutionState: adultRemovalWorker ? 'enabled' : 'paused',
+    adultRemovalOperations: new AdultRemovalOperationService(
+      new DrizzleAdultRemovalOperationRepository(db, () => new Date()),
+    ),
+    adultRemovalPurpose: new ReadAdultRemovalPurposeService(
+      new DrizzleAdultRemovalPurposeRepository(db, () => new Date()),
+    ),
+    historyIdentityInspection: new InspectHistoryIdentitiesService(
+      new DrizzleHistoryIdentityInspectionRepository(db, () => new Date()),
+    ),
     // Vínculos com instituições (S2S; o serviço `institutions` passa a chamar no lote 11).
     institutionLinks: new InstitutionLinksService(
       institutionLinksRepo,
@@ -460,6 +785,7 @@ export async function createApplication(env: Env): Promise<Application> {
     createImpersonationToken,
     exchangeImpersonationToken,
     changeImpersonationMode,
+    sessionStepUp,
     // Report dos pais (S2S members): identidade mínima em lote.
     users,
     profilesRepo,
@@ -564,6 +890,7 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
     async start() {
       profileAdmissionWorker.start()
+      adultRemovalWorker?.start()
       if (adultNoticeState === 'enabled') {
         // Boot + intervalo (deploys frequentes não deixam o job sem rodar).
         runAdultNoticeCycle()
@@ -590,6 +917,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await server.stop()
       await adultNoticeCycle
       await profileAdmissionWorker.stop()
+      await adultRemovalWorker?.stop()
       await purgeCycle
       await connection.close()
       logger.info('app.stopped')

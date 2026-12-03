@@ -10,6 +10,90 @@
 - `ensureRawBody` usa o reader de texto limitado do Core, com teto efetivo global/rota e sinal da requisição, nos caminhos HMAC/resign. Conta bytes reais, não caracteres ou só Content-Length. Excesso retorna 413 e conserva finalizers. O proxy sem buffer continua com seu teto global.
 - O consumidor financeiro de Members ainda está em implementação. Funil responde 503 ao evento novo sem confirmar entrega; o produtor conserva retry. Este lote não deve ser promovido sozinho. Evidência e limites: `docs/qa/multiplayer/MP-13-fontes-financeiras.md`.
 
+## Player de atividades (P1-11, 03/12/2026)
+
+- `src/infrastructure/config/activity-player-routes.ts` (1 linha no `gateway.config.ts`): rotas
+  da criança com JWT ativo e corpo limitado (só a conferência leva o projeto), e escritas do
+  responsável auditadas. A `kids-access-policy` já cobre: criança em `/members/*`, responsável
+  em `/members/parents/*`.
+
+## Ajuda, recados e canais próprios (P1-14, 02/12/2026)
+
+`support-routing-routes.ts`: `members-help-requests-*` (criança), `members-parents-child-*`
+(responsável; o cancelamento é auditado), `members-admin-help-routing-summary` (equipe) e, no
+Helpdesk, `helpdesk-learner-protected-report` e `helpdesk-ticket-exclusions` (admin, auditado).
+`kids-access-policy.ts` libera ao estudante os POSTs exatos `/helpdesk/learner/protected-reports`
+e `/helpdesk/protected-hub-reports`; a fila e o portal adulto continuam bloqueados.
+As rotas públicas de denúncia de tópico/comentário encaminham ao Helpdesk. A fonte
+`/hub/internal/protected-report-target` aceita somente HMAC do consumer `helpdesk`, sem JWT;
+o corpo nunca contém o motivo do relato.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Bibliotecas de atividades (P1-10, 02/12/2026)
+
+`activity-library-routes.ts`: `members-admin-activity-libraries-*` (JWT, equipe lê, admin
+escreve com `audit`; rascunho e revisão com corpo de 1 MB, mesmo valor do Members) e
+`members-activity-libraries-internal-*` (HMAC: `material-confirm` só para `admin-bff`,
+`published` só para `funnel`). O consumidor `admin-bff` só entra na config com
+`ADMIN_HMAC_SECRET` (opcional; o mesmo valor no Admin). A leitura infantil não tem rota até a
+P1-11. Teste: `tests/unit/activity-library-routes-config.test.ts`.
+
+## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
+
+learning-history-routes.ts: ids members-admin-learning-history-* (NÃO usar o prefixo
+members-learning-, reservado às rotas de aluno no config.test). JWT, TEAM_ADMIN_ROLES,
+conta ativa, rateLimit por principal; escritas com audit e maxBodyBytes (plans4KB,
+decisions1MiB) e timeout120s em decisions. kidsMayAccess nega responsável e aluno.
+
+## Identidade da sessão regular de equipe
+
+`x-auth-regular-session-id` só vem do sid assinado de contexto regular sem
+Kids/desktop/act/pfl, inclusive quando uma claim não regular estiver malformada.
+Entra em IDENTITY_HEADERS: strip de entrada e redação de diagnóstico automáticos.
+Ausência nunca deriva ID pelo usuário. Upstream confere sessão/papel atuais no
+Auth por finalidade; sid não é permissão nem substitui a sessão Kids.
+
+### Hora da autenticação da sessão regular (03/12/2026)
+
+`x-auth-session-auth-time` (`REGULAR_SESSION_AUTH_TIME_HEADER` do core) leva ao upstream a claim
+`auth_time` do access token: segundos da última autenticação REAL do dono naquela sessão regular
+(login, cadastro ou a confirmação `POST /auth/session/step-up` do Auth). O Auth a usa para exigir
+login recente (15 min) do responsável que age pela sessão regular (app Família).
+
+- `claims-user-resolver.ts` só lê `auth_time` quando já derivou `regularSessionId` (mesmas
+  condições: sem `kids`/`desktop`/`act`/`pfl`) e só aceita inteiro positivo de segundos
+  (`parseRegularSessionAuthTime`); fora disso `regularSessionAuthTime` fica ausente.
+- `header-rules.ts`: entra em `IDENTITY_HEADERS` (strip da entrada e redação no log automáticos) e
+  só é injetado ao lado de `x-auth-regular-session-id`. Sessão Kids, suporte, perfil e desktop
+  nunca o recebem.
+- Ausente = hora desconhecida. O Auth trata como login ANTIGO e pede a confirmação; o Gateway
+  nunca inventa, aproxima ou deriva a hora do relógio.
+- Rotas `auth-session-step-up` (POST `/auth/session/step-up`, 5/min) e
+  `auth-session-step-up-request` (POST `/auth/session/step-up/request`, 3/min): JWT de conta
+  ativa, `passthrough` (o Auth revalida o Bearer), corpo pequeno, limite por principal. As duas
+  estão em `NEVER_WRITABLE_ROUTES` (`impersonation-write.stage.ts`), ao lado da troca de senha:
+  sessão de suporte nunca renova a autenticação do dono. Testes em `config.test.ts` e
+  `impersonation-write-stage.test.ts`.
+- Testes: `tests/unit/claims-user-resolver.test.ts` e `tests/unit/edge-auth-headers.test.ts`.
+
+## Aferição etária — P1-02 (30/11/2026)
+
+`assurance-routes.ts` expõe sete rotas administrativas exatas de políticas e
+avaliações humanas, com JWT/TEAM_ADMIN_ROLES/status ativo, token internoAuth,
+limite por principal, mutação auditada e32KiB. O Auth revalida o operador atual.
+`/auth/internal/age-qualification` NÃO é publicada na borda. Sem curinga de
+edição/exclusão e sem acesso Kids. Gateway29/586 aprovado; backend tem DI real.
+Interface, consumidores e política operacional continuam pendentes; não é liberação familiar.
+
+## Autoedição no estudo — P1-02 (30/11/2026)
+
+GET/PATCH exatos `/auth/kids/profile/details` usam JWT ativo, Bearer passthrough,
+`authInternalTransforms`, corpo pequeno e limites por principal (120/30 por minuto).
+PATCH tem auditoria. A exceção em kids-access-policy vem antes do `/auth/*` parental:
+somente aluno e esses dois métodos. Auth verifica JWT e SID/aparelho/grant atuais;
+o cliente não escolhe alvo. Não ativa família, convite ou backfill. BFF/UX ainda pendentes.
+Ver `docs/implantacao/fase-1/autoedicao-estudo.md` e teste learner-profile-config.
+
 ## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seção 9). Tudo no módulo opcional
@@ -783,3 +867,11 @@ Plano e testes: docs/plans/2026-10-29-arquipelago-minijogos.md.
 ### Mutação institucional S2S versionada (revisão 001, 29/11/2026)
 
 O consumidor `institutions` alcança `POST /auth/internal/institution-link-sources/apply` (`auth-internal-institution-link-sources-apply`) e a leitura `GET /auth/internal/institution-links/check`. As rotas antigas de gravar/encerrar por ID agregado foram removidas. HMAC, allowlist do consumidor e token interno Auth continuam obrigatórios. A troca exige deploy coordenado Auth/Institutions/Gateway; não deixar uma rota antiga como bypass do ledger/tombstones.
+
+### Bolsas próprias (P1-09, 02/12/2026)
+
+`src/infrastructure/config/scholarship-routes.ts` (uma linha no `gateway.config.ts`): a equipe lê,
+indica e retira a indicação; programa, orçamento, aprovar, recusar, revogar, renovar e a
+justificativa (`/restricted`) são `TEAM_ADMIN_ROLES`, com auditoria nas escritas. A leitura da
+família usa `/members/parents/families/:familyId/scholarships`, já coberta pela política do Kids
+para a sessão do responsável. Teste: `tests/unit/scholarship-routes-config.test.ts`.

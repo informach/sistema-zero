@@ -21,10 +21,6 @@ export const FAMILY_PLAN_READ_FAILED =
 export const SUPPORT_SESSION_MESSAGE =
   'A sessão de suporte só olha. Peça à família para fazer a mudança.'
 
-/** O campo "Tenho um código" com algo que não é código (9.3, `INVALID_CODE`). */
-export const INVALID_CODE_MESSAGE =
-  'Confira o código: ele tem letras, números e hífen, como GIRASSOL-CRIAR.'
-
 /** O que o "Cancelar o plano" fez com cada assinatura (`POST /api/parents/planos/cancelar`). */
 export type FamilyPlanCancelOutcome = 'canceled' | 'pending' | 'failed'
 export interface FamilyPlanCancelResult {
@@ -209,4 +205,12 @@ export function readPlanChange(value: unknown): FamilyPlanCheckoutChange | null 
     recurringFrom: v.recurringFrom,
     fromOfferSlug: v.fromOfferSlug,
   }
+}
+
+/** O código e a frase de um envelope `{error: {code, message}}` (o que não for texto fica de fora). */
+export function upstreamError(body: unknown): { code?: string; message?: string } {
+  const error = record(record(body)?.error)
+  const code = error?.code
+  const message = error?.message
+  return { code: text(code) ? code : undefined, message: text(message) ? message : undefined }
 }

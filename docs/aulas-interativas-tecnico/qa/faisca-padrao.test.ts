@@ -22,6 +22,7 @@ import { avatarDaAula } from './avatares-video'
 import { cabanaAulas } from './cabana-conteudo'
 import { chefaoAulas } from './chefao-conteudo'
 import { escudoAulas } from './escudo-conteudo'
+import { chaveDoVideo } from './gerar-meu-jeito'
 import { ilhaAulas } from './ilha-do-farol-conteudo'
 import { inimigoAulas } from './inimigo-conteudo'
 import { meuDesenhoAula } from './meu-desenho-conteudo'
@@ -52,6 +53,8 @@ type Curso = {
   aulas: { slug: string; trechos: Trecho[] }[]
   /** As aulas só de Pinta (sem Estúdio): a entrega é do desenho. */
   aulasDoPinta?: string[]
+  /** A chave do vídeo de uma parte (padrão: `video-<parte>`). */
+  clipe?: (parte: string) => string
 }
 
 const AULAS = resolve(import.meta.dirname, '../../aulas-interativas')
@@ -127,6 +130,7 @@ const CURSOS: Curso[] = [
     posto: 'construtor',
     pasta: 'o-jogo-do-meu-jeito',
     arquivo: (s) => `meu-jeito-${s}`,
+    clipe: chaveDoVideo,
     aulas: [...jeitoAulas1a4(), ...jeitoAulas5a8()],
     aulasDoPinta: ['aula-02', 'aula-03', 'aula-04', 'aula-05'],
   },
@@ -156,7 +160,7 @@ for (const curso of CURSOS) {
         readFileSync(resolve(dir, `${curso.arquivo(slug)}.roteiro.md`), 'utf8'),
       ).flatMap((p) => p.intervencoes)
       const marcadas = aula.trechos.flatMap((t) =>
-        (t.kids ?? []).map((frase) => [`video-${t.key}`, frase]),
+        (t.kids ?? []).map((frase) => [curso.clipe?.(t.key) ?? `video-${t.key}`, frase]),
       )
       expect(marcadas.length).toBeGreaterThan(1)
       expect(trocas.map((t) => [t.clipe, t.falaPersonagem])).toEqual(marcadas)

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ParentProfileDetails } from '@sistemazero/core/family-identity'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
@@ -14,12 +15,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { GuideBalloon } from '@/components/kids/parent-guide'
 import { POLITICA_PRIVACIDADE_URL } from '@/lib/links'
-import {
-  ADULT_COMMUNITY_INSTAGRAM,
-  ADULT_COMMUNITY_INSTAGRAM_URL,
-  isProfileAgeRestricted,
-  profileAgeMessage,
-} from '@/lib/profile-age'
+import { isProfileAgeRestricted, profileAgeMessage } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 
 const JSON_HEADERS = { 'content-type': 'application/json' }
@@ -103,8 +99,12 @@ export function ProfileForm({
   onCancel,
   onSave,
   onArchive,
+  canonical: legacyCanonical = false,
 }: {
-  editing: { mode: 'create' } | { mode: 'edit'; profile: ProfileView }
+  editing:
+    | { mode: 'create' }
+    | { mode: 'edit'; profile: ProfileView }
+    | { mode: 'canonical'; details: ParentProfileDetails; label: string }
   busy: boolean
   /** Passo `form` do tutorial guiado dos pais: dica do Zappy no topo. */
   showGuideHint?: boolean
@@ -113,14 +113,27 @@ export function ProfileForm({
   onCancel: () => void
   onSave: (values: ProfileFormValues, existing?: ProfileView) => void
   onArchive: (p: ProfileView) => void
+  /**
+   * Cadastro canônico (P1-02, perfil com custódia familiar): só nome, apelido e nascimento são
+   * cadastro. O perfil público e a fala viram autorizações próprias, na aba Limites.
+   */
+  canonical?: boolean
 }) {
-  const isEdit = editing.mode === 'edit'
-  const profile = isEdit ? editing.profile : null
+  const isEdit = editing.mode !== 'create'
+  const profile = editing.mode === 'edit' ? editing.profile : null
+  const details = editing.mode === 'canonical' ? editing.details : null
+  const canonical = editing.mode === 'canonical' || legacyCanonical
+  const label = editing.mode === 'canonical' ? editing.label : profile?.name
   const [name, setName] = useState(
-    profile?.fullName ?? (profile?.identityConfirmed === undefined ? (profile?.name ?? '') : ''),
+    details?.fullName ??
+      profile?.fullName ??
+      (profile?.identityConfirmed === undefined ? (profile?.name ?? '') : ''),
   )
-  const [publicNickname, setPublicNickname] = useState(profile?.publicNickname ?? '')
-  const [birthDate, setBirthDate] = useState(profile?.birthDate ?? '')
+  const [publicNickname, setPublicNickname] = useState(
+    details?.publicNickname ?? profile?.publicNickname ?? '',
+  )
+  const initialBirthDate = details?.birthDate ?? profile?.birthDate ?? ''
+  const [birthDate, setBirthDate] = useState(initialBirthDate)
   const [publicProfileEnabled, setPublicProfileEnabled] = useState(
     profile?.publicProfileEnabled ?? false,
   )
@@ -131,7 +144,7 @@ export function ProfileForm({
   // vez do toast genérico ("Bê" e "Jô" caíam num "Não foi possível salvar").
   const trimmedName = name.trim()
   const nameTooShort = trimmedName.length > 0 && trimmedName.length < 3
-  const birthDateChanged = birthDate !== (profile?.birthDate ?? '')
+  const birthDateChanged = birthDate !== initialBirthDate
   const ageRestricted =
     birthDate.length > 0 && birthDateChanged && isProfileAgeRestricted(birthDate, today)
   // A data é obrigatória (23/10/2026). O aviso só aparece depois da primeira tentativa de salvar,
@@ -163,7 +176,7 @@ export function ProfileForm({
       {/* O formulário num cartão branco, dentro da moldura da área dos pais. */}
       <section className="kids-carta flex flex-col gap-6 px-6 py-8 md:px-10 md:py-10">
         <h1 className="sz-display text-[clamp(1.75rem,3vw,2.25rem)]">
-          {isEdit ? `Editar o perfil de ${profile?.name}` : 'Adicionar filho(a)'}
+          {isEdit ? `Editar o perfil de ${label}` : 'Adicionar filho(a)'}
         </h1>
         {/* `noValidate`: sem ele, o aviso do próprio navegador ("Preencha este campo.") barra o
             envio antes do `onSubmit` e a mensagem da plataforma nunca aparece. */}
@@ -269,80 +282,88 @@ export function ProfileForm({
               max={today}
               onChange={(e) => setBirthDate(e.target.value)}
             />
+            {canonical && birthDateChanged ? (
+              <p role="status" className="mt-1 font-semibold text-xs">
+                Mudar a data pede uma nova conferência da idade antes de liberar novos acessos.
+                Depois de salvar, confira a situação em Nascimento e declaração do responsável. O
+                perfil e o que a criança já fez continuam.
+              </p>
+            ) : null}
             <p className="mt-1 text-muted-foreground text-xs">
               A data mostra a idade da criança para a equipe e faz a plataforma avisar você quando
               ela completar 18 anos. Ela nunca aparece para outras crianças, e só os responsáveis
-              editam. Para conhecer a comunidade de adultos, fale com a gente no Instagram{' '}
-              <a
-                href={ADULT_COMMUNITY_INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-primary underline underline-offset-2"
-              >
-                {ADULT_COMMUNITY_INSTAGRAM}
-              </a>
-              .
+              editam.
             </p>
           </Field>
 
-          {/* Também na CRIAÇÃO (04/08/2026): o pai decide o perfil público já no primeiro
+          {canonical ? (
+            <p className="rounded-2xl bg-background p-4 text-muted-foreground text-xs">
+              O perfil público, a fala e as outras escolhas de participação agora são autorizações
+              próprias. Elas ficam na aba Limites, na seção Autorizações.
+            </p>
+          ) : (
+            <>
+              {/* Também na CRIAÇÃO (04/08/2026): o pai decide o perfil público já no primeiro
             preenchimento — antes o opt-in só existia na edição, e ninguém voltava para
             ligá-lo. Nasce DESLIGADO (opt-in de verdade); o auth aceita o campo no create
             desde o mesmo lote. */}
-          <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
-            <input
-              name="publicProfileEnabled"
-              type="checkbox"
-              checked={publicProfileEnabled}
-              onChange={(e) => setPublicProfileEnabled(e.target.checked)}
-              className="mt-1 size-4 accent-primary"
-            />
-            <span className="flex flex-col gap-1">
-              <span className="font-semibold text-sm">Perfil público na comunidade kids</span>
-              <span className="text-muted-foreground text-xs">
-                Mostra nome, avatar, conquistas e quarto para outras crianças da plataforma. Só
-                aparece para quem está dentro da plataforma, nunca na internet aberta. Nunca mostra
-                e-mail, telefone ou nascimento.
-              </span>
-            </span>
-          </label>
+              <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
+                <input
+                  name="publicProfileEnabled"
+                  type="checkbox"
+                  checked={publicProfileEnabled}
+                  onChange={(e) => setPublicProfileEnabled(e.target.checked)}
+                  className="mt-1 size-4 accent-primary"
+                />
+                <span className="flex flex-col gap-1">
+                  <span className="font-semibold text-sm">Perfil público na comunidade kids</span>
+                  <span className="text-muted-foreground text-xs">
+                    Mostra nome, avatar, conquistas e quarto para outras crianças da plataforma. Só
+                    aparece para quem está dentro da plataforma, nunca na internet aberta. Nunca
+                    mostra e-mail, telefone ou nascimento.
+                  </span>
+                </span>
+              </label>
 
-          {voiceAvailable ? (
-            <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
-              <input
-                name="voiceInputEnabled"
-                type="checkbox"
-                checked={voiceInputEnabled}
-                onChange={(e) => setVoiceInputEnabled(e.target.checked)}
-                className="mt-1 size-4 accent-primary"
-              />
-              <span className="flex flex-col gap-1">
-                <span className="font-semibold text-sm">
-                  Falar em vez de escrever (recomendado)
-                </span>
-                <span className="text-muted-foreground text-xs">
-                  Para pedir ajuda, a criança pode falar em vez de digitar. Facilita muito para quem
-                  ainda escreve devagar. A fala vai a um serviço de transcrição fora do Brasil e
-                  vira texto na hora; nós não guardamos a gravação. Quem lê esse texto é a nossa
-                  equipe, ou o Zappy quando a dúvida é para ele: outras crianças não veem.
-                </span>
-              </span>
-            </label>
-          ) : null}
-          {voiceAvailable ? (
-            <a
-              href={POLITICA_PRIVACIDADE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-mt-3 inline-flex min-h-11 items-center self-start px-1 text-primary text-xs underline underline-offset-4"
-            >
-              Como tratamos a fala na Política de Privacidade
-            </a>
-          ) : null}
+              {voiceAvailable ? (
+                <label className="flex items-start gap-3 rounded-2xl bg-background p-4">
+                  <input
+                    name="voiceInputEnabled"
+                    type="checkbox"
+                    checked={voiceInputEnabled}
+                    onChange={(e) => setVoiceInputEnabled(e.target.checked)}
+                    className="mt-1 size-4 accent-primary"
+                  />
+                  <span className="flex flex-col gap-1">
+                    <span className="font-semibold text-sm">
+                      Falar em vez de escrever (recomendado)
+                    </span>
+                    <span className="text-muted-foreground text-xs">
+                      Para pedir ajuda, a criança pode falar em vez de digitar. Facilita muito para
+                      quem ainda escreve devagar. A fala vai a um serviço de transcrição fora do
+                      Brasil e vira texto na hora; nós não guardamos a gravação. Quem lê esse texto
+                      é a nossa equipe, ou o Zappy quando a dúvida é para ele: outras crianças não
+                      veem.
+                    </span>
+                  </span>
+                </label>
+              ) : null}
+              {voiceAvailable ? (
+                <a
+                  href={POLITICA_PRIVACIDADE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="-mt-3 inline-flex min-h-11 items-center self-start px-1 text-primary text-xs underline underline-offset-4"
+                >
+                  Como tratamos a fala na Política de Privacidade
+                </a>
+              ) : null}
+            </>
+          )}
 
           {/* Os botões em pílula, como no resto do app (o ui desenha cantos de 8px). */}
-          <div className="flex items-center justify-between gap-3 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-5">
-            {profile ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 [&_button]:min-h-11 [&_button]:rounded-full [&_button]:px-5">
+            {profile && !canonical ? (
               <Button
                 type="button"
                 variant="ghost"
@@ -355,7 +376,7 @@ export function ProfileForm({
             ) : (
               <span />
             )}
-            <div className="flex gap-3">
+            <div className="ml-auto flex flex-wrap justify-end gap-3">
               <Button type="button" variant="secondary" onClick={onCancel} disabled={busy}>
                 Cancelar
               </Button>

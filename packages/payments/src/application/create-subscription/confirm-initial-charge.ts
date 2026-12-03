@@ -1,5 +1,4 @@
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
-import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { ProviderCreationReader } from '../../domain/ports/provider-creation-observation'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
@@ -71,9 +70,7 @@ export async function confirmInitialCharge(input: {
       providerPaymentId: chargeId,
       amount: subscription.chargeAmount(chargeId),
       paidAt: proof.paidAt,
-      access: readPurchaseContractReference(subscription.metadata)
-        ? { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }
-        : { kind: 'INITIAL_CAPTURE' },
+      access: { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' },
     })
     await settlement.save()
     const paidAt = payment.paidAt

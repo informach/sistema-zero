@@ -1,18 +1,44 @@
 import { randomUUID } from 'node:crypto'
 import type { DesktopSessionClaim } from '@sistemazero/core/security'
-import { and, desc, eq, gt, inArray, isNull, lt } from 'drizzle-orm'
+import { and, desc, eq, gt, inArray, isNull, lt, notExists, sql } from 'drizzle-orm'
 import type {
   DesktopPairing,
   DesktopSessionRepository,
 } from '../../../domain/ports/desktop-session-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
   desktopDevices,
   desktopPairings,
   refreshTokenFamilies,
   refreshTokens,
+  userDeletionReceipts,
   users,
 } from './schema'
+
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+async function lockDesktopAccount(tx: Transaction, userId: string) {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`},0))`)
+  const [account] = await tx
+    .select({ id: users.id })
+    .from(users)
+    .where(
+      and(
+        eq(users.id, userId),
+        activeAccountPredicate(),
+        inArray(users.role, ['staff', 'admin', 'superadmin']),
+        notExists(
+          tx
+            .select({ id: userDeletionReceipts.userId })
+            .from(userDeletionReceipts)
+            .where(eq(userDeletionReceipts.userId, users.id)),
+        ),
+      ),
+    )
+    .for('share')
+  return Boolean(account)
+}
 export class DrizzleDesktopSessionRepository implements DesktopSessionRepository {
   constructor(private readonly db: Database) {}
   async createPairing(input: DesktopPairing) {
@@ -33,36 +59,40 @@ export class DrizzleDesktopSessionRepository implements DesktopSessionRepository
     return row ?? null
   }
   async approve(userCodeHash: string, userId: string, now: Date) {
-    const rows = await this.db
-      .update(desktopPairings)
-      .set({ approvedBy: userId })
-      .where(
-        and(
-          eq(desktopPairings.userCodeHash, userCodeHash),
-          gt(desktopPairings.expiresAt, now),
-          isNull(desktopPairings.consumedAt),
-          isNull(desktopPairings.approvedBy),
-        ),
-      )
-      .returning({ id: desktopPairings.id })
-    return rows.length === 1
+    return this.db.transaction(async (tx) => {
+      if (!(await lockDesktopAccount(tx, userId))) return false
+      const rows = await tx
+        .update(desktopPairings)
+        .set({ approvedBy: userId })
+        .where(
+          and(
+            eq(desktopPairings.userCodeHash, userCodeHash),
+            gt(desktopPairings.expiresAt, now),
+            isNull(desktopPairings.consumedAt),
+            isNull(desktopPairings.approvedBy),
+          ),
+        )
+        .returning({ id: desktopPairings.id })
+      return rows.length === 1
+    })
   }
   async consume(deviceCodeHash: string, challenge: string, credentialHash: string, now: Date) {
     return this.db.transaction(async (tx) => {
-      const [row] = await tx
-        .select()
-        .from(desktopPairings)
-        .where(
-          and(
-            eq(desktopPairings.deviceCodeHash, deviceCodeHash),
-            eq(desktopPairings.challenge, challenge),
-            gt(desktopPairings.expiresAt, now),
-            isNull(desktopPairings.consumedAt),
-          ),
-        )
-        .for('update')
+      const pairing = and(
+        eq(desktopPairings.deviceCodeHash, deviceCodeHash),
+        eq(desktopPairings.challenge, challenge),
+        gt(desktopPairings.expiresAt, now),
+        isNull(desktopPairings.consumedAt),
+      )
+      // Discover the account without locking the pairing. Account removal locks
+      // the account before its pairings; credential issuance must use that order.
+      const [hint] = await tx.select().from(desktopPairings).where(pairing)
+      if (!hint) return null
+      if (!hint.approvedBy) return { status: 'pending' as const }
+      if (!(await lockDesktopAccount(tx, hint.approvedBy))) return null
+      const [row] = await tx.select().from(desktopPairings).where(pairing).for('update')
       if (!row) return null
-      if (!row.approvedBy) return { status: 'pending' as const }
+      if (row.approvedBy !== hint.approvedBy) return null
       const device = {
         id: randomUUID(),
         userId: row.approvedBy,
@@ -117,6 +147,9 @@ export class DrizzleDesktopSessionRepository implements DesktopSessionRepository
   }
   async revoke(userId: string, deviceId: string, now: Date) {
     return this.db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`},0))`,
+      )
       const [device] = await tx
         .select()
         .from(desktopDevices)
@@ -163,7 +196,7 @@ export class DrizzleDesktopSessionRepository implements DesktopSessionRepository
           eq(desktopDevices.userId, userId),
           gt(desktopDevices.expiresAt, now),
           isNull(desktopDevices.revokedAt),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           inArray(users.role, ['staff', 'admin', 'superadmin']),
           isNull(refreshTokenFamilies.revokedAt),
           gt(refreshTokenFamilies.expiresAt, now),

@@ -1,0 +1,11 @@
+# Fonte atual de identidade do ator do Hub
+
+Unidade preparada autorizada pela coordenação: port, captura e adaptador HTTP em novos arquivos Hub, com testes próprios. Não altera composição, rotas, writers, SQL, DDL, ambiente ou contratos Core existentes. Não concede licença ou acesso institucional e não fecha P1-02/046002.
+
+1. `domain/identity/hub-actor-identity.ts`: entrada Core LearningDeliveryActor estrita; validar e selar frames Core existentes, correlação entre sujeito/ator/SID/origem/versão/família/geração, erros de negação separados de indisponibilidade. Uma janela monotônica com latch, criada antes da rede, é limitada a 2s/JWT e a todos os prazos recebidos. Recaptura compartilha a janela/âncora original, sem renovação.
+2. `domain/ports/hub-actor-identity-source.port.ts`: expor resolução e contexto privado com sujeito discriminado, geração, autorizador, papel atual (criança `aluno`), financeiro conhecido C nullable, frames imutáveis/hash e guardas. Nenhum desses frames com SID é payload durável ou DTO público.
+3. `infrastructure/gateways/hub-actor-identity-http.gateway.ts`: adulto lê OwnRegularSession e LearningEventLifecycle; criança lê LearnerStorage, LearnerLegacyAccessOrigin e LearningEventLifecycle. Requisições independentes paralelas, POST privado no-cache só token S2S, timeout limitado à janela original. Eco/hash/tempo conferidos antes/depois de awaits.
+4. Testes unitários HTTP: correlação/tamper, ausência de configuração, negação, Auth indisponível, papel/financeiro atuais, legacy_private vs unproven, JWT curto, relógio voltando/expirando, recaptura e mutação de frames. Sem casts/supressões ou fixtures que inventam Study.
+5. Probe `auth/tests/proposta/p1-02-hub-identity.test.ts`: P102Stack real com Auth/Study/declarações/guarda e atualizações reais; coordenar janela SQL. Não alterar helper compartilhado. Provar A/P/B/C distintos e recusa/revalidação atuais com mocks apenas nos transportes já verificados da borda.
+
+C vem somente do produtor factual: adulto selfAccount; criança `origin.family?.legacyAccountId ?? null`. C nulo conhecido não vira A/B nem indisponibilidade. Custódia nula exige registrationKind legacy_private confirmado. Tipos/DI/writers e bindings restantes são integrados e revisados pela coordenação em unidade posterior.

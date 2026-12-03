@@ -264,7 +264,7 @@ describe('as pedras animadas: o motor', () => {
     )
     const misturada = { ...jogar([passar6Segundos, tirarAnimacao]), caption: '' }
     expect(sceneSituation('jeito-pedras-animadas', misturada)).toBe(
-      'As pedras nascem a cada 1,5 segundo. Há 4 pedras na tela, todas girando. As pedras novas nascem sem a animação.',
+      'As pedras nascem a cada 1,5 segundo. Há 4 pedras na tela, todas animadas. As pedras novas nascem sem a animação.',
     )
   })
 
@@ -331,7 +331,7 @@ describe('as pedras animadas: o Zappy fala só da ideia', () => {
     ['jeito-pedras-animadas-start', /menos|mais pedras|mesmo jeito|igual/i],
     ['jeito-pedras-animadas-ask-nascer', /menos|mais pedras|mesmo jeito|igual|outro número/i],
     ['jeito-pedras-animadas-ask-giro', /mais rápido|mais devagar|não mudou/i],
-    ['jeito-pedras-animadas-ask-cada', /espremid|sem girar|precisa/i],
+    ['jeito-pedras-animadas-ask-cada', /espremid|parada|precisa/i],
     ['jeito-pedras-animadas-ask-caixa', /menor|inteira|48/i],
   ]
   test.each(ANTES)('%s não conta o resultado do próximo teste', (id, resultado) => {

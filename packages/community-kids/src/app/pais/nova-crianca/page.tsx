@@ -1,6 +1,7 @@
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
+import { canViewParentArea } from '@/lib/parent-view-session'
 import { canAddProfile, resolveProfileAllowance } from '@/lib/profile-allowance'
 import { getProfileAllowanceReadonly } from '@/server/members'
 import { listReadonly } from '@/server/profiles'
@@ -11,7 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function NewChildPage() {
   const session = await getSession()
-  if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
+  if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
   const [profilesRes, allowanceRes] = await Promise.all([
     listReadonly(),
     getProfileAllowanceReadonly(),

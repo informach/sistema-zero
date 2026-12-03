@@ -1,4 +1,9 @@
 import {
+  type CertificateSignatureRole,
+  signatureCredentialLines,
+  signatureCredentialsIssue,
+} from '@sistemazero/core/course/certificate'
+import {
   type InteractiveBlock,
   MOLDA_LESSON_MAX_TRIANGLES,
   type MoldaLessonTemplateId,
@@ -148,6 +153,12 @@ export interface BlockForm {
   certSig1Name: string
   certSig2Url: string
   certSig2Name: string
+  /** Assina como (30/11/2026): '' = só o nome, 'company' = pela empresa, 'instructor' = ministrante. */
+  certSig1Role: CertificateSignatureRole | ''
+  certSig2Role: CertificateSignatureRole | ''
+  /** Formação e registro do ministrante (até 2 linhas). */
+  certSig1Credentials: string
+  certSig2Credentials: string
   /** Em breve: recado que substitui o padrão do app. Vazio = usa o padrão. */
   comingSoonMessage: string
   /**
@@ -236,6 +247,10 @@ export const EMPTY_BLOCK: BlockForm = {
   certSig1Name: '',
   certSig2Url: '',
   certSig2Name: '',
+  certSig1Role: '',
+  certSig2Role: '',
+  certSig1Credentials: '',
+  certSig2Credentials: '',
   comingSoonMessage: '',
   pintaAssetKind: 'pixel-sprite',
   pintaSize: 32,
@@ -301,7 +316,7 @@ export function buildContent(
   f: BlockForm,
   studioProject?: EditableStudioProject,
   previousContent?: LessonBlockContent,
-  pintaAsset?: unknown,
+  pintaAsset: unknown = null,
 ): LessonBlockContent {
   if (previousContent && Object.hasOwn(previousContent, 'solutionProject'))
     throw new Error(
@@ -435,12 +450,27 @@ export function buildContent(
         previousContent?.kind === 'certificate' ? previousContent : undefined
       // Cada slot vira uma assinatura; slot totalmente vazio é descartado.
       const signatures = [
-        { url: f.certSig1Url, name: f.certSig1Name },
-        { url: f.certSig2Url, name: f.certSig2Name },
+        {
+          url: f.certSig1Url,
+          name: f.certSig1Name,
+          role: f.certSig1Role,
+          credentials: f.certSig1Credentials,
+        },
+        {
+          url: f.certSig2Url,
+          name: f.certSig2Name,
+          role: f.certSig2Role,
+          credentials: f.certSig2Credentials,
+        },
       ]
         .map((s) => ({
           ...(opt(s.url) ? { imageUrl: s.url.trim() } : {}),
           ...(opt(s.name) ? { name: s.name.trim() } : {}),
+          ...(s.role ? { role: s.role } : {}),
+          // A formação só vale para o ministrante (a da empresa é a razão social e o CNPJ).
+          ...(s.role === 'instructor' && signatureCredentialLines(s.credentials).length
+            ? { credentials: signatureCredentialLines(s.credentials).join('\n') }
+            : {}),
         }))
         .filter((s) => Object.keys(s).length > 0)
       return {
@@ -476,7 +506,7 @@ export function buildContent(
       return {
         kind: 'pinta',
         purpose: f.toolPurpose,
-        // O desenho vem do editor embutido (o `saveBlock` já barrou o caso sem handle).
+        // The drawing reference is prepared by the whole-document writer; null remains an incomplete draft.
         initialAsset: pintaAsset,
         // "tudo" = SEM curadoria; o campo some do payload em vez de virar lista vazia (o
         // members trata ausente e vazia igual, mas gravar `[]` sugeriria uma escolha que
@@ -639,6 +669,14 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
       for (const url of [f.certBaseImageUrl, f.certSig1Url, f.certSig2Url]) {
         if (url.trim() && !/^https?:\/\//i.test(url.trim()))
           return 'A imagem base e as assinaturas precisam ser URLs http(s).'
+      }
+      for (const [role, credentials] of [
+        [f.certSig1Role, f.certSig1Credentials],
+        [f.certSig2Role, f.certSig2Credentials],
+      ] as const) {
+        if (role !== 'instructor') continue
+        const issue = signatureCredentialsIssue(signatureCredentialLines(credentials).join('\n'))
+        if (issue) return issue
       }
       return null
     }

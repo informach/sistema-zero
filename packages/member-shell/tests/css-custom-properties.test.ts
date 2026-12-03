@@ -10,7 +10,7 @@ describe('resolução dos tokens CSS usados pelos testes visuais', () => {
   })
 
   test('continua lendo a declaração literal da comunidade adulta', () => {
-    const globals = join(import.meta.dir, '../../community/src/app/globals.css')
+    const globals = join(import.meta.dir, '../../familia/src/app/globals.css')
 
     expect(cssHexValuesForCustomProperty(globals, '--pen-cartao')).toEqual(['#ffffff'])
   })

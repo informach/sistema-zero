@@ -64,6 +64,9 @@ export interface ProfileClaim {
 }
 
 export interface SessionUser {
+  /** Metadados de JWT verificado estritamente; ausentes na sessão expirada usada só para exibição. */
+  regularSessionId?: string
+  sessionExpiresAt?: string
   kids?: import('@sistemazero/core/security').KidsSessionClaim
   id: string
   email: string
@@ -235,6 +238,10 @@ export interface ProductAccessView {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /** Assina como: pela empresa ou como ministrante (30/11/2026). Ausente = só o nome. */
+  role?: import('@sistemazero/core/course/certificate').CertificateSignatureRole
+  /** Formação e registro do ministrante (até 2 linhas, separadas por `\n`). */
+  credentials?: string
 }
 
 /** Config de autoria do bloco certificado (espelha CertificateBlock do members). */
@@ -274,16 +281,35 @@ export interface CertificateView {
   completedAt: string
   issuedAt: string
   revokedAt: string | null
+  /**
+   * Carga horária em horas inteiras (30/11/2026). Opcional: um members anterior ao campo não manda,
+   * e o PDF sai sem a carga.
+   */
+  workloadHours?: number | null
 }
 
 /** Resposta da emissão: registro + config do bloco. */
 export interface CertificateIssueView {
   certificate: CertificateView
   config: CertificateConfig
+  readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
+}
+export interface CertificateExportView {
+  certificate: CertificateView
+  config: CertificateConfig | null
+  readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
+}
+export interface OwnCertificateListView {
+  certificates: CertificateView[]
+  nextCursor: { issuedAt: string; id: string } | null
+  legacyState: 'known' | 'classification_pending'
+  readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
 }
 
 /** Estado do bloco certificado p/ a UI (emitir vs baixar). */
-export interface CertificateStateView {
+export interface StudyCertificateStateView {
+  viewMode: 'study'
+  certificateId: string | null
   eligible: boolean
   issued: boolean
   revoked: boolean
@@ -291,6 +317,12 @@ export interface CertificateStateView {
   issuedAt: string | null
   revokedAt: string | null
 }
+export type CertificateStateView =
+  | StudyCertificateStateView
+  | {
+      viewMode: 'content_preview'
+      config: CertificateBlock
+    }
 
 /** Validação pública do certificado (`/validar/:id`) — só dados não-sensíveis. */
 export interface CertificateValidationView {
@@ -301,6 +333,10 @@ export interface CertificateValidationView {
   issuedAt: string | null
   revokedAt: string | null
   serial: string | null
+  /** Carga horária em horas inteiras (30/11/2026; opcional: members anterior não manda). */
+  workloadHours?: number | null
+  /** Quem ministrou (assinatura de ministrante do bloco do certificado), se houver. */
+  instructor?: { name: string; credentials: string[] } | null
 }
 
 /** Item de `GET /members/courses` → `{ courses: MyCourseView[] }`. */
@@ -411,6 +447,7 @@ export interface CourseRatingView {
 
 /** `GET /members/courses/:slug` — detalhe com módulos/aulas (outline). */
 export interface CourseDetailView {
+  ratingState?: 'known' | 'classification_pending'
   curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
   accessReason?:
     | 'journey'
@@ -449,6 +486,55 @@ export interface CourseDetailView {
   /** URL da página de vendas (compartilhar); `null` → fallback FUNNEL_URL no server. */
   salesPageUrl: string | null
   modules: ModuleOutlineView[]
+}
+
+/** Resposta nativa: a prévia da equipe nunca é convertida em fatos de um aluno. */
+export type StudyCourseDetailView = CourseDetailView & {
+  viewMode: 'study'
+  ratingState: 'known' | 'classification_pending'
+  accessPeriod: { startsAt: string; endsAt: string | null } | null
+}
+export interface CourseContentPreviewView {
+  viewMode: 'content_preview'
+  id: string
+  slug: string
+  title: string
+  subtitle: string | null
+  description: string | null
+  coverImageUrl: string | null
+  audience: 'kids' | 'adult'
+  access: AccessView
+  progress: null
+  myRating: null
+  continueLessonId: null
+  salesPageUrl: string | null
+  modules: (Omit<ModuleOutlineView, 'chest' | 'lessons'> & {
+    lessons: Omit<LessonOutlineView, 'completed' | 'locked'>[]
+  })[]
+}
+export type NativeCourseDetailView = StudyCourseDetailView | CourseContentPreviewView
+export interface CourseCollectionPreviewEntry {
+  courseId: string
+  courseSlug: string
+  title: string
+  subtitle: string | null
+  description: string | null
+  coverImageUrl: string | null
+  audience: 'kids' | 'adult'
+  level: string
+  track: string
+  careerSlot: number | null
+  journeyRole: string
+  salesPageUrl: string | null
+  createdAt: string
+}
+export type NativeCourseCollectionView =
+  | { viewMode: 'study'; courses: MyCourseView[] }
+  | { viewMode: 'content_preview'; courses: CourseCollectionPreviewEntry[] }
+export interface CourseRatingStateView {
+  rating: CourseRatingView | null
+  legacyState: 'known' | 'classification_pending'
+  classificationReasons: ('legacy_rating_unclassified' | 'reward_namespace_conflict')[]
 }
 
 // ── Blocos de aula (união discriminada por `kind` — espelha o members/admin) ─
@@ -511,9 +597,6 @@ export interface QuizQuestion {
     | 'island-position'
     | 'island-height'
     | 'island-retest'
-    | 'jardim-memory'
-    | 'jardim-view'
-    | 'jardim-height'
     | 'moedas-poucas'
     | 'moedas-igual'
     | 'moedas-volta'
@@ -764,6 +847,11 @@ export interface PintaSubmissionResultView {
 /** `GET` do mesmo path: o desenho que a criança já enviou. `null` = nunca enviou. */
 export interface OwnPintaSubmissionView {
   asset: unknown | null
+  /** Signed only after the containing submission/chain has been authorized. */
+  document?: {
+    snapshot: import('@sistemazero/core/learning').PintaLessonDelivery
+    downloadUrl: string
+  }
 }
 
 /** Entrega do bloco de MOLDA: a mesma forma do Estúdio e do Pinta, em campo próprio. */
@@ -781,6 +869,8 @@ export interface OwnMoldaSubmissionView {
 
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */
 export interface ArtSlotView {
+  /** Signed only after the containing lesson and source submission have been authorized. */
+  document?: import('@sistemazero/core/learning').PintaLessonDeliveryReadView['document']
   name: string
   mode: import('@sistemazero/core/learning').ArtSlotImportMode
   /** A imagem do jogo que o desenho substitui (o `replaces` da vaga no bloco de Pinta). */
@@ -845,6 +935,7 @@ export interface CreationPartTicketView {
 
 /** `POST /members/creations/:tool/:itemId/upload` — a reserva que o BFF assina (+ as partes FALTANTES). */
 export interface CreationUploadTicketView {
+  pintaLessonStorage?: 'pinta-lesson-sealed-v1'
   inventoryFloor?: number
   maxReadFormatVersion?: number
   revision: number
@@ -878,6 +969,7 @@ export interface CreationDeleteResultView {
 
 /** `GET /members/creations/:tool/:itemId/download` — onde está o blob corrente (+ partes). */
 export interface CreationDownloadTicketView {
+  pintaLessonStorage?: unknown
   storageKey: string
   revision: number
   bytes: number
@@ -1032,14 +1124,9 @@ export interface AvatarsBatchView {
  */
 export interface HubMyModerationView {
   unseen: number
-  reports: Array<{
-    id: string
-    targetType: 'thread' | 'comment'
-    reason: string
-    createdAt: string
-    resolvedAt: string | null
-    outcome: 'open' | 'removed' | 'handled' | 'kept'
-  }>
+  /** Situação genérica do serviço: não revela existência de relato por perfil. */
+  reportsState: 'protected_hold'
+  reports: []
   removed: Array<{
     targetType: 'thread' | 'comment'
     targetId: string
@@ -1683,6 +1770,7 @@ export interface LessonAttachmentView {
  * real do anexo. NUNCA repassar `storageRef` ao browser.
  */
 export interface AttachmentDownloadView {
+  readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
   label: string
   fileType: string | null
   sizeBytes: number | null
@@ -1695,6 +1783,7 @@ export interface AttachmentDownloadView {
  * localização real do PDF do e-book. NUNCA repassar `storageRef` ao browser.
  */
 export interface EbookDownloadView {
+  readReceipt: import('@sistemazero/core/learning-identity').LearningOwnReadReceipt
   title: string | null
   /** `r2priv:<key>` (bucket privado) ou URL http(s) externa/legada. */
   storageRef: string
@@ -1870,6 +1959,8 @@ export interface HubResolvedAttachment {
   kind: HubAttachmentKind
   originalName: string
   sizeBytes: number
+  checkedAt: string
+  validUntil: string
 }
 
 export interface HubThreadView {
@@ -1983,44 +2074,11 @@ export interface TeacherMessageView {
   createdAt: string
 }
 
-/** Uma conversa aberta (cabeçalho + turnos). */
-export interface TeacherThreadView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  messages: TeacherMessageView[]
-  /** Cursor opaco para carregar mensagens mais antigas; null no início do histórico. */
-  nextCursor: string | null
-}
-
-/** Resumo p/ a caixa de entrada + badge (mirror do members). */
-export interface TeacherThreadSummaryView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  lastMessagePreview: string | null
-  lastMessageRole: TeacherMessageRole | null
-  messageCount: number
-  unread: boolean
-}
+/** Public native DTOs contain an explicit subject, never a financial-owner identity. */
+export type {
+  ConversationSummary as TeacherThreadSummaryView,
+  ConversationView as TeacherThreadView,
+} from '@sistemazero/core/conversations'
 
 export interface HubCommentView {
   id: string
@@ -2096,6 +2154,7 @@ export interface PensaTeamCapabilitiesView {
 }
 
 export interface CreationDownloadUrlView {
+  pintaLessonStorage?: unknown
   downloadUrl: string
   revision: number
   bytes: number

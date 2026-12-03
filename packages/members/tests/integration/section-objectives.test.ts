@@ -307,12 +307,22 @@ describe('objetivos da parte no servidor', () => {
   test('o prêmio que falhou uma vez é pago na verificação seguinte', async () => {
     const ctx = setup()
     ctx.gamification.failAlways = true
-    const falhou = await ctx.check(COM_LACO_E_FUNCAO)
-    expect(falhou.passed).toBe(true)
-    expect(falhou.gamification).toBeNull()
+    // Resultado e prêmio são UM efeito por sujeito: se o prêmio não pôde ser gravado, a
+    // verificação inteira responde 503 e NADA fica (nem a parte aprovada, nem evidência, nem XP).
+    const falhou = await ctx.checkRaw(COM_LACO_E_FUNCAO)
+    expect(falhou.status).toBe(503)
+    expect(((await falhou.json()) as { error: { code: string } }).error.code).toBe(
+      'LEARNING_STORAGE_UNAVAILABLE',
+    )
     expect(ctx.gamification.events).toHaveLength(0)
+    expect(ctx.learningRepository.sectionProgress.size).toBe(0)
+    expect(ctx.learningRepository.evidence.size).toBe(0)
+    const semNada = (await ctx.read()).sectionProgress.sections[0]
+    expect(semNada?.status).not.toBe('completed')
+    expect(semNada?.objectives).toBeUndefined()
     ctx.gamification.failAlways = false
     const depois = await ctx.check(COM_LACO_E_FUNCAO)
+    expect(depois.passed).toBe(true)
     expect(depois.gamification?.xpAwarded).toBe(35)
     expect(ctx.gamification.events.map((e) => e.sourceType).sort()).toEqual([
       'objective_extra',

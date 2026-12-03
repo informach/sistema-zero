@@ -1,5 +1,9 @@
 import 'server-only'
-import { TICKET_CATEGORIES, TICKET_STATUSES } from '@sistemazero/helpdesk-contracts'
+import {
+  TICKET_CATEGORIES,
+  TICKET_PURPOSES,
+  TICKET_STATUSES,
+} from '@sistemazero/helpdesk-contracts'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -25,6 +29,8 @@ const TicketCreateBody = z
     subject: z.string().trim().min(3).max(300),
     body: z.string().trim().min(1).max(10_000),
     category: TicketCategory.optional(),
+    // P1-14: canal próprio (cobrança, privacidade, denúncia); o Helpdesk classifica no servidor.
+    purpose: z.enum(TICKET_PURPOSES).optional(),
   })
   .strict()
 const TicketMessageBody = z

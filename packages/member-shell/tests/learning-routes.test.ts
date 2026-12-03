@@ -42,6 +42,43 @@ function request(body: unknown, viewer: string | null = user.id) {
   })
 }
 describe('learning BFF boundary', () => {
+  test('quiz forwards the stable nonce with its current viewer and rejects missing/changed scope', async () => {
+    const { routes, calls } = setup(),
+      operationId = '55555555-5555-4555-8555-555555555555',
+      payload = { operationId, revision: 'quiz-revision', answers: { q1: ['a'] } }
+    expect((await routes.quizAttempts.POST(request(payload), context)).status).toBe(200)
+    expect((await routes.quizAttempts.POST(request(payload), context)).status).toBe(200)
+    expect(calls.map((call) => call.opts.body)).toEqual([payload, payload])
+    for (const invalid of [
+      { answers: payload.answers },
+      { ...payload, userId: user.id },
+      { ...payload, operationId: 'invalid' },
+    ])
+      expect((await routes.quizAttempts.POST(request(invalid), context)).status).toBe(400)
+    expect(
+      (await routes.quizAttempts.POST(request(payload, 'different-viewer'), context)).status,
+    ).toBe(409)
+    expect(calls).toHaveLength(2)
+  })
+
+  test('quiz does not manufacture a confirmation from an empty successful upstream response', async () => {
+    const routes = createLearningRoutes({
+      session: { getSession: async () => user },
+      gateway: { gatewayFetch: async () => ({ status: 200, body: undefined }) },
+    })
+    expect(
+      (
+        await routes.quizAttempts.POST(
+          request({
+            operationId: '55555555-5555-4555-8555-555555555555',
+            revision: 'quiz-revision',
+            answers: { q1: ['a'] },
+          }),
+          context,
+        )
+      ).status,
+    ).toBe(502)
+  })
   test('a retomada lê a aula atual com a mesma fronteira de sessão e sem cache', async () => {
     for (const current of [
       user,
@@ -107,7 +144,7 @@ describe('learning BFF boundary', () => {
     expect(calls).toEqual([
       {
         path: `/members/lessons/${lessonId}/blocks/${blockId}/learning-progress`,
-        opts: { method: 'PUT', body: progress },
+        opts: { method: 'PUT', body: progress, signal: expect.any(AbortSignal) },
       },
     ])
     expect(
@@ -194,6 +231,38 @@ describe('learning BFF boundary', () => {
     ).toBe(413)
     expect(calls).toHaveLength(1)
   })
+  test('a conferência da ação leva revisão e operationId, sem aceitar outro sujeito', async () => {
+    const { routes, calls } = setup()
+    const section = { params: Promise.resolve({ lessonId, sectionId: blockId }) }
+    const operationId = '55555555-5555-4555-8555-555555555555'
+    expect(
+      (await routes.learningActionCheck.POST(request({ revision: lessonId, operationId }), section))
+        .status,
+    ).toBe(200)
+    expect(calls[0]).toEqual({
+      path: `/members/lessons/${lessonId}/sections/${blockId}/action-check`,
+      opts: {
+        method: 'POST',
+        body: { revision: lessonId, operationId },
+        signal: expect.any(AbortSignal),
+      },
+    })
+    for (const body of [
+      { revision: lessonId },
+      { revision: lessonId, operationId: 'not-a-uuid' },
+      { revision: lessonId, operationId, userId: user.id },
+    ])
+      expect((await routes.learningActionCheck.POST(request(body), section)).status).toBe(400)
+    expect(
+      (
+        await routes.learningActionCheck.POST(
+          request({ revision: lessonId, operationId }, 'other-profile'),
+          section,
+        )
+      ).status,
+    ).toBe(409)
+    expect(calls).toHaveLength(1)
+  })
   test('o aquecimento leva só a revisão, com a mesma fronteira de perfil', async () => {
     const { routes, calls } = setup()
     const section = { params: Promise.resolve({ lessonId, sectionId: blockId }) }
@@ -202,7 +271,7 @@ describe('learning BFF boundary', () => {
     ).toBe(200)
     expect(calls[0]).toEqual({
       path: `/members/lessons/${lessonId}/sections/${blockId}/project-check/warm`,
-      opts: { method: 'POST', body: { revision: lessonId } },
+      opts: { method: 'POST', body: { revision: lessonId }, signal: expect.any(AbortSignal) },
     })
     expect(
       (

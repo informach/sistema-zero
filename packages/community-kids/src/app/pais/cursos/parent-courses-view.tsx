@@ -152,6 +152,9 @@ export function ParentCoursesView({
         title="Cursos para pais"
         text={`Seus filhos aprendem a criar jogos aqui, e estes cursos são para você. Eles mostram como ajudar sem fazer por eles, o que dizer quando algo dá errado e como transformar o que eles criam em conversa.${allIncluded ? ' Todos estão incluídos na sua assinatura.' : ''}`}
       />
+      <Link href="/pais/certificados" className={SECONDARY_ACTION}>
+        Meus certificados
+      </Link>
       {current ? (
         <section
           aria-labelledby="continue-title"

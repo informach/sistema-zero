@@ -1,0 +1,7 @@
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
+
+/** Fresh session, identity and provenance; not a content license. */
+export interface CurrentLearningActorAuthority {
+  resolve(actor: LearningDeliveryActor): Promise<CurrentLearningActorContext>
+}

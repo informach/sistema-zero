@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
@@ -10,25 +10,13 @@ import {
   hasSectionProgression,
   isExecutionRule,
   isFinalProjectSection,
-  isLegacyMaterialLesson,
-  isVideoOnlySection,
-  type LessonSection,
-  lessonCompletionRequirements,
-  PLATFORM_ACTION_LABELS,
   type ProjectObjectiveResult,
   playbackLessonStructure,
-  requiredProjectChecks,
-  type SectionPendingItem,
-  type SectionProgressRecord,
   type SectionProgressView,
   type SectionProjectLiveContext,
   SectionProjectLiveContextSchema,
   type SectionPythonProjectCheck,
-  sectionCompletionIssues,
-  sectionProgressView,
   sectionProjectChecksEnvironmentIssue,
-  submissionFreshness,
-  submissionUpToDateWorkspace,
   summarizeSectionObjectives,
 } from '@sistemazero/core/learning'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
@@ -55,7 +43,14 @@ import {
   SectionLockedError,
   StudioProjectSyncingError,
 } from '../../domain/learning/learning.errors'
-import type { CertificateRepository } from '../../domain/ports/certificate-repository.port'
+import {
+  accessibleSectionBlockIds,
+  calculateSectionProgress,
+  type SectionSettle,
+  sectionDraftWorkspaces,
+  sectionNeedsCertificate,
+  sectionProgressRevision,
+} from '../../domain/learning/section-progress-calculation'
 import type { CreationsRepository } from '../../domain/ports/creations-repository.port'
 import type { LearningOwner, LearningRepository } from '../../domain/ports/learning-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
@@ -72,29 +67,20 @@ import type { AwardGamificationService } from '../gamification/award-gamificatio
 import type { LiveWorkspaceService } from '../live/live-workspace.service'
 import type { GamificationDeltaView } from '../mappers/views'
 import type { PythonProjectCheckerService } from '../studio/python-project-checker.service'
-import type { PlatformActionService } from './platform-action.service'
-
-/**
- * Quando uma parte com o critério "envio em dia" pode virar CONCLUÍDA de verdade (gravada).
- *
- * ⚠️ A parte concluída fica congelada, e a leitura grava em qualquer chamada (até no progresso do
- * vídeo). Se a parte marcada fosse gravada numa leitura qualquer, a última alteração da criança,
- * ainda na fila do navegador, nunca pediria o reenvio. Por isso ela só é gravada ao AVANÇAR
- * (`before`: as partes antes da que a criança abre) ou ao concluir a fase (`all`), e o player manda
- * o rascunho para a conta logo antes. Numa leitura passiva ela aparece concluída na tela (o botão
- * de seguir acende), e nada depois dela é gravado.
- */
-export type SectionSettle = 'all' | { before: string }
 
 export class SectionProgressionService {
   constructor(
-    private readonly repository: LearningRepository,
-    private readonly progress: ProgressRepository,
-    private readonly quizzes: QuizAttemptRepository,
-    private readonly submissions: StudioSubmissionRepository,
+    private readonly repository: Pick<
+      LearningRepository,
+      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'
+    >,
+    private readonly progress: Pick<ProgressRepository, 'listCompletedLessonIds'>,
+    private readonly quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>,
+    private readonly submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>,
     private readonly clock: () => Date,
-    private readonly actions: PlatformActionService,
-    private readonly certificates: CertificateRepository,
+    private readonly certificates: {
+      findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null>
+    },
     /** Os rascunhos da fase guardados na conta (o "envio em dia"). Sem eles, o critério deixa passar. */
     private readonly drafts?: Pick<CreationsRepository, 'getDraftStates'>,
     /**
@@ -117,6 +103,36 @@ export class SectionProgressionService {
       live?: Pick<LiveWorkspaceService, 'forSession'>
     },
   ) {}
+
+  /** Same project evaluator and runtime configuration, with an explicit complete storage backend. */
+  forStorage(input: {
+    repository: Pick<
+      LearningRepository,
+      'getStructure' | 'getSectionProgress' | 'getProgress' | 'saveSectionProgress'
+    >
+    progress: Pick<ProgressRepository, 'listCompletedLessonIds'>
+    quizzes: Pick<QuizAttemptRepository, 'summarizeByBlockIds'>
+    submissions: Pick<StudioSubmissionRepository, 'summarizeByBlockIds'>
+    certificates: { findByUserAndCourse(userId: string, courseId: string): Promise<unknown | null> }
+    drafts: Pick<CreationsRepository, 'getDraftStates'>
+    rewards: Pick<AwardGamificationService, 'awardSectionObjectives'>
+    bindings: Pick<StudioLessonBindingRepository, 'find'>
+  }) {
+    return new SectionProgressionService(
+      input.repository,
+      input.progress,
+      input.quizzes,
+      input.submissions,
+      this.clock,
+      input.certificates,
+      input.drafts,
+      this.courseModality,
+      input.rewards,
+      this.executor,
+      this.courseAudience,
+      this.python ? { ...this.python, bindings: input.bindings, live: undefined } : undefined,
+    )
+  }
 
   /**
    * Roda os objetivos de execução no executor. O tipo e o modelo Pro vêm do projeto INICIAL do
@@ -159,20 +175,18 @@ export class SectionProgressionService {
   /**
    * Aquecimento do "Verificar projeto" (23/11/2026): a criança abriu uma parte com objetivos que
    * rodam o jogo, e o executor já liga o contêiner dela. A mesma conferência da verificação (parte
-   * aberta para quem não é da equipe, revisão de agora); nada é guardado nem premiado. Python não
-   * usa esse contêiner.
+   * aberta para quem não é da equipe, conferida por quem chama; revisão de agora); nada é guardado
+   * nem premiado. Python não usa esse contêiner.
    */
   async warmProjectCheck(
     owner: LearningOwner,
     lesson: LessonWithContent,
     sectionId: string,
     revision: string,
-    privileged: boolean,
-    signal?: AbortSignal,
   ): Promise<{ warming: boolean }> {
+    // A trava da parte é conferida ANTES, pelo portão nativo (`LessonSectionGate`), por quem chama.
     const executor = this.executor
     if (!executor?.warm) return { warming: false }
-    if (!privileged) await this.assertSection(owner, lesson, sectionId, false, { signal })
     const structure = await this.repository.getStructure(lesson.id)
     if (!structure || structure.revision !== revision) throw new LearningConflictError()
     const section = structure.sections.find((s) => s.id === sectionId)
@@ -368,19 +382,6 @@ export class SectionProgressionService {
     return states
   }
 
-  private revision(section: LessonSection, lesson: LessonWithContent) {
-    return createHash('md5')
-      .update(
-        stableJson({
-          completion: completionWithoutSkills(section.completion),
-          blocks: lesson.blocks
-            .filter((b) => section.blockIds.includes(b.id) || b.id === section.workspaceBlockId)
-            .map((b) => [b.id, b.contentRevision]),
-        }),
-      )
-      .digest('hex')
-  }
-
   private blockRevisions(lesson: LessonWithContent) {
     return lesson.blocks.map((block) => {
       if (!block.contentRevision) throw new LearningConflictError()
@@ -423,11 +424,7 @@ export class SectionProgressionService {
     const freeOrder =
       (await owned(() => this.courseModality?.(lesson.courseId) ?? Promise.resolve(undefined))) ===
       'live'
-    const hasCertificateCriterion = structure.sections.some((section) =>
-      section.completion?.blockIds.some((id) =>
-        lesson.blocks.some((block) => block.id === id && block.kind === 'certificate'),
-      ),
-    )
+    const hasCertificateCriterion = sectionNeedsCertificate(structure, lesson)
     const [completedLessons, records, learning, quizzes, submissions, certificate] = await owned(
       () =>
         Promise.all([
@@ -447,196 +444,34 @@ export class SectionProgressionService {
             : Promise.resolve(null),
         ]),
     )
-    const completed = new Set(
-      structure.legacyLayout ? [] : records.filter((r) => r.completedAt).map((r) => r.sectionId),
-    )
-    // A memória da lista: o último resultado de cada objetivo, só o da revisão atual da parte
-    // (mudou a regra ou um bloco da parte, o resultado guardado era de outra pergunta).
-    const objectiveResults = new Map<string, ProjectObjectiveResult[]>()
-    for (const section of structure.sections) {
-      const saved = records.find(
-        (r) => r.sectionId === section.id && r.revision === this.revision(section, lesson),
-      )
-      if (saved?.objectiveResults?.length) objectiveResults.set(section.id, saved.objectiveResults)
-    }
-    if (completedLessons.includes(lesson.id)) {
-      return sectionProgressView(
-        structure.revision,
-        structure.sections,
-        new Set(structure.sections.map((s) => s.id)),
-        new Map(),
-        { objectiveResults },
-      )
-    }
-    const issues = structure.legacyLayout
-      ? []
-      : sectionCompletionIssues(structure.sections, lesson.blocks)
-    const upToDateWorkspaces = new Map(
-      structure.sections.flatMap((section) => {
-        if (!section.completion?.submissionUpToDate || completed.has(section.id)) return []
-        const workspace = submissionUpToDateWorkspace(structure.sections, lesson.blocks, section.id)
-        return workspace ? [[section.id, workspace] as const] : []
-      }),
-    )
-    const drafts = await owned(async () =>
-      this.draftStates(
-        owner.userId,
-        [...upToDateWorkspaces.values()],
-        (await this.courseAudience?.(lesson.courseId)) ?? 'kids',
-      ),
-    )
-    const settle = options.settle
-    const settleBefore =
-      settle === 'all'
-        ? structure.sections.length
-        : settle
-          ? structure.sections.findIndex((s) => s.id === settle.before)
-          : -1
-    const pending = new Map<string, SectionPendingItem[]>()
-    const newlyComplete: SectionProgressRecord[] = []
-    let reachable = true
-    // Depois de uma parte "envio em dia" que fechou só na tela, nada mais é gravado nesta leitura.
-    let persist = true
-    for (const [index, section] of structure.sections.entries()) {
-      if (completed.has(section.id)) continue
-      const revision = this.revision(section, lesson)
-      const criteria = section.completion
-      const blocks = lesson.blocks
-        .filter((b) => section.blockIds.includes(b.id) && criteria?.blockIds.includes(b.id))
-        .map((b) => ({
-          ...b,
-          blockRevision: b.contentRevision,
-          content:
-            !structure.legacyLayout &&
-            b.content.kind === 'interactive' &&
-            criteria?.blockIds.includes(b.id)
-              ? { ...b.content, required: true }
-              : b.content,
-          quizState: { passed: quizzes.get(b.id)?.everPassed ?? false },
-          studioState: { submitted: submissions.has(b.id) },
-          pintaState: { submitted: submissions.has(b.id) },
-          moldaState: { submitted: submissions.has(b.id) },
-          certificateState: { issued: certificate !== null },
-        }))
-      const missing: SectionPendingItem[] = lessonCompletionRequirements({
-        completed: false,
-        blocks,
-        learningProgress: learning,
-        videoBlockIds: structure.legacyLayout
-          ? isVideoOnlySection(section, lesson.blocks)
-            ? criteria?.blockIds
-            : []
-          : criteria?.blockIds.filter((id) =>
-              lesson.blocks.some((block) => block.id === id && block.kind === 'video'),
-            ),
-        materialItems: criteria?.materialItems,
-        materialBlockIds:
-          (structure.legacyLayout && isLegacyMaterialLesson(lesson.blocks)) ||
-          (!structure.legacyLayout && section.intent === 'material')
-            ? criteria?.blockIds
-            : [],
-      })
-        .filter((r) => !r.complete)
-        .map((r) => ({ kind: r.reason, text: r.action }))
-      // ⚠️ Mensagem de AUTORIA (`authoring`): é para o professor; a faixa do rodapé a troca por
-      // "Esta parte ainda está sendo preparada" fora do ensaio do admin.
-      if (
-        !structure.legacyLayout &&
-        (!criteria ||
-          (!criteria.blockIds.length &&
-            !requiredProjectChecks(criteria.projectChecks ?? []).length &&
-            !criteria.platformAction &&
-            !criteria.submissionUpToDate))
-      )
-        missing.push({
-          kind: 'authoring',
-          text: 'A verificação desta seção precisa ser configurada pelo professor.',
-        })
-      if (criteria?.platformAction)
-        missing.push({
-          kind: 'platform-action',
-          // Os rótulos das ações são infinitivos ("Personalizar o avatar"): a frase os leva sem
-          // conjugar, e o botão citado é o do `SectionPlatformAction` do member-shell.
-          text: `Depois de ${minuscula(PLATFORM_ACTION_LABELS[criteria.platformAction])}, toque em "Verificar minha ação"`,
-        })
-      // Só os OBRIGATÓRIOS trancam: uma parte só com desafios extras (mais outro critério, como
-      // um quiz) fecharia nunca, porque sem obrigatório a verificação nunca "passa".
-      if (
-        requiredProjectChecks(criteria?.projectChecks ?? []).length &&
-        !records.some(
-          (r) => r.sectionId === section.id && r.revision === revision && r.projectPassed,
+    const upToDateWorkspaces = sectionDraftWorkspaces(structure, lesson, records)
+    const drafts = completedLessons.includes(lesson.id)
+      ? new Map<string, CreationDraftState>()
+      : await owned(async () =>
+          this.draftStates(
+            owner.userId,
+            [...upToDateWorkspaces.values()],
+            (await this.courseAudience?.(lesson.courseId)) ?? 'kids',
+          ),
         )
-      )
-        missing.push({
-          kind: 'project-check',
-          // Neutro: o botão é "Verificar esta parte" no Kids e "Verificar esta etapa" no adulto.
-          text: 'Cumpra os objetivos e verifique o seu projeto',
-        })
-      const workspace = upToDateWorkspaces.get(section.id)
-      if (workspace) {
-        const sent = submissions.get(workspace.blockId)
-        const freshness = submissionFreshness({
-          submission: sent
-            ? { fingerprint: sent.contentFingerprint ?? null, submittedAt: sent.submittedAt }
-            : null,
-          draft: drafts.get(workspace.blockId) ?? null,
-        })
-        const trabalho =
-          workspace.kind === 'studio'
-            ? 'projeto'
-            : workspace.kind === 'molda'
-              ? 'modelo 3D'
-              : 'desenho'
-        if (freshness === 'missing')
-          missing.push({
-            kind:
-              workspace.kind === 'studio'
-                ? 'STUDIO_GATE_NOT_SUBMITTED'
-                : workspace.kind === 'molda'
-                  ? 'MOLDA_GATE_NOT_SUBMITTED'
-                  : 'PINTA_GATE_NOT_SUBMITTED',
-            text: `Envie seu ${trabalho} para o professor`,
-          })
-        else if (freshness === 'outdated')
-          missing.push({
-            kind: 'submission-outdated',
-            text: `Você mudou o ${trabalho} depois de enviar. Envie de novo`,
-          })
-      }
-      missing.push(
-        ...issues
-          .filter((i) => i.sectionId === section.id)
-          .map((i) => ({ kind: 'authoring' as const, text: i.message })),
-      )
-      pending.set(section.id, missing)
-      if (reachable && !missing.length) {
-        completed.add(section.id)
-        const settles = !workspace || index < settleBefore
-        if (persist && settles)
-          newlyComplete.push({
-            sectionId: section.id,
-            revision,
-            completedAt: this.clock().toISOString(),
-            projectPassed: requiredProjectChecks(criteria?.projectChecks ?? []).length > 0,
-          })
-        if (!settles) persist = false
-      } else if (!freeOrder) reachable = false
-    }
-    // Persist validated evidence, never the current navigation position. CAS prevents stale publication writes.
-    if (!structure.legacyLayout && newlyComplete.length)
-      await owned(() =>
-        this.repository.saveSectionProgress(
-          owner,
-          lesson.id,
-          structure.revision,
-          newlyComplete,
-          this.blockRevisions(lesson),
-        ),
-      )
-    return sectionProgressView(structure.revision, structure.sections, completed, pending, {
+    const { view } = calculateSectionProgress({
+      lesson,
+      structure,
+      lessonCompleted: completedLessons.includes(lesson.id),
+      records,
+      learning,
+      quizzes,
+      submissions,
+      certificateIssued: certificate !== null,
+      drafts,
       freeOrder,
-      objectiveResults,
+      settle: options.settle,
+      now: this.clock(),
     })
+    // Etapa 2 da A1+A2 (02/12/2026): este cálculo pelo login NÃO grava mais parte concluída. Quem
+    // assenta é o `LearnerSectionProgressionService`, no namespace do sujeito atestado pelo Auth
+    // (`LessonSectionGate`); aqui só os S2S ainda não trocados leem a trava.
+    return view
   }
 
   async assertSection(
@@ -665,14 +500,7 @@ export class SectionProgressionService {
       await (signal ? awaitWithSignal(read, signal) : read()),
     )
     if (structure.revision !== state.revision) throw new LearningConflictError()
-    const ids = new Set<string>()
-    for (const s of structure.sections) {
-      if (state.sections.some((p) => p.id === s.id && p.status !== 'locked')) {
-        for (const id of s.blockIds) ids.add(id)
-        if (s.workspaceBlockId) ids.add(s.workspaceBlockId)
-      }
-    }
-    return ids
+    return accessibleSectionBlockIds(structure, state)
   }
 
   async assertBlock(
@@ -707,55 +535,6 @@ export class SectionProgressionService {
       throw new SectionLockedError()
   }
 
-  async checkAction(
-    owner: LearningOwner,
-    lesson: LessonWithContent,
-    sectionId: string,
-    revision: string,
-    audience: import('../../domain/course/course').CourseAudience,
-  ) {
-    await this.assertSection(owner, lesson, sectionId)
-    const structure = await this.repository.getStructure(lesson.id)
-    if (!structure || structure.revision !== revision) throw new LearningConflictError()
-    const section = structure.sections.find((s) => s.id === sectionId)
-    const action = section?.completion?.platformAction
-    if (!section || !action)
-      throw new ValidationError('Esta seção não possui uma ação da plataforma.')
-    if (sectionCompletionIssues([section], lesson.blocks).length)
-      throw new ValidationError('Os critérios desta seção precisam ser ajustados pelo professor.')
-    const result = await this.actions.check(owner.userId, audience, action)
-    await this.repository.saveSectionProgress(
-      owner,
-      lesson.id,
-      revision,
-      [
-        {
-          sectionId,
-          revision: this.revision(section, lesson),
-          completedAt: result.passed ? this.clock().toISOString() : null,
-          projectPassed: false,
-        },
-      ],
-      this.blockRevisions(lesson),
-      {
-        id: randomUUID(),
-        kind: 'platform_action',
-        blockId: null,
-        sectionId,
-        revision: this.revision(section, lesson),
-        createdAt: this.clock().toISOString(),
-        payload: { ...result, sectionTitle: section.title, structureRevision: revision },
-      },
-    )
-    return { ...result, sectionProgress: await this.read(owner, lesson) }
-  }
-
-  /**
-   * "Verificar esta parte": confere no SERVIDOR cada objetivo da parte no projeto enviado. A parte
-   * passa quando todos os OBRIGATÓRIOS passam numa mesma verificação (`projectPassed`, pegajoso
-   * dentro da revisão); os extras nunca trancam. O último resultado de cada objetivo fica guardado
-   * (a lista se lembra ao reabrir a fase) e a criança recebe só `{id, passed}`, nunca a regra.
-   */
   async checkProject(
     owner: LearningOwner,
     lesson: LessonWithContent,
@@ -770,6 +549,11 @@ export class SectionProgressionService {
       signal?: AbortSignal
       liveContext?: SectionProjectLiveContext
       authorizeLesson?(signal: AbortSignal): Promise<LessonWithContent>
+      authorizeLiveProject?(
+        signal: AbortSignal,
+        live: SectionProjectLiveContext,
+        subject: StudioRuntimeSubject,
+      ): Promise<{ baselineId: string; curation: StudioProjectCuration }>
     },
   ): Promise<{
     results: ProjectObjectiveResult[]
@@ -821,7 +605,7 @@ export class SectionProgressionService {
       (capturedProject as { bridgeCodeAhead?: unknown }).bridgeCodeAhead
     )
       throw new StudioProjectSyncingError()
-    const sectionRevision = this.revision(section, lesson)
+    const sectionRevision = sectionProgressRevision(section, lesson)
     const blockRevisions = this.blockRevisions(lesson)
     const workspaceId = section.workspaceBlockId
     const issue = sectionProjectChecksEnvironmentIssue(checks, initialProject)
@@ -858,7 +642,7 @@ export class SectionProgressionService {
           currentStructure?.revision !== revision ||
           !currentSection ||
           currentSection.workspaceBlockId !== workspaceId ||
-          this.revision(currentSection, fresh) !== sectionRevision ||
+          sectionProgressRevision(currentSection, fresh) !== sectionRevision ||
           stableJson(currentSection.completion?.projectChecks) !== stableJson(checks) ||
           currentWorkspace?.content.kind !== 'studio' ||
           currentWorkspace.content.gallery
@@ -871,31 +655,41 @@ export class SectionProgressionService {
         let configuration: import('@sistemazero/core/studio/project-capabilities').StudioProjectCuration
         let admittedBaseline: string
         if (liveContext) {
-          if (!dependencies.live || liveContext.context.blockId !== workspaceId)
-            throw new LearningConflictError()
-          const live = await authorizeOwned(() =>
-            dependencies
-              .live!.forSession(liveContext.context.sessionId ?? undefined)
-              .runtimeContext(
-                { id: owner.userId, accountId: owner.accountId, staff: false, name: '' },
-                {
-                  ...liveContext,
-                  subject: studioRuntimeSubject(parsedProject),
-                  operation: 'analyze',
-                },
-              ),
-          )
-          if (
-            !live.author ||
-            !live.binding ||
-            live.binding.lessonId !== fresh.id ||
-            live.binding.courseId !== fresh.courseId ||
-            live.workspace.learnerId !== owner.userId ||
-            live.workspace.accountId !== owner.accountId
-          )
-            throw new LearningConflictError()
-          admittedBaseline = live.binding.baselineId
-          configuration = StudioProjectCurationSchema.parse(live.binding.curation)
+          if (liveContext.context.blockId !== workspaceId) throw new LearningConflictError()
+          if (context.authorizeLiveProject) {
+            const admitted = await context.authorizeLiveProject(
+              authorizationSignal,
+              liveContext,
+              studioRuntimeSubject(parsedProject),
+            )
+            admittedBaseline = admitted.baselineId
+            configuration = admitted.curation
+          } else {
+            if (!dependencies.live) throw new StudioPythonProjectCheckUnavailableError()
+            const live = await authorizeOwned(() =>
+              dependencies
+                .live!.forSession(liveContext.context.sessionId ?? undefined)
+                .runtimeContext(
+                  { id: owner.userId, accountId: owner.accountId, staff: false, name: '' },
+                  {
+                    ...liveContext,
+                    subject: studioRuntimeSubject(parsedProject),
+                    operation: 'analyze',
+                  },
+                ),
+            )
+            if (
+              !live.author ||
+              !live.binding ||
+              live.binding.lessonId !== fresh.id ||
+              live.binding.courseId !== fresh.courseId ||
+              live.workspace.learnerId !== owner.userId ||
+              live.workspace.accountId !== owner.accountId
+            )
+              throw new LearningConflictError()
+            admittedBaseline = live.binding.baselineId
+            configuration = StudioProjectCurationSchema.parse(live.binding.curation)
+          }
         } else {
           const binding = await authorizeOwned(() => dependencies.bindings.find(owner, workspaceId))
           if (
@@ -977,7 +771,7 @@ export class SectionProgressionService {
       if (
         current?.revision !== revision ||
         !freshSection ||
-        this.revision(freshSection, fresh) !== sectionRevision
+        sectionProgressRevision(freshSection, fresh) !== sectionRevision
       )
         throw new LearningConflictError()
       if (!context.privileged)
@@ -1056,26 +850,4 @@ function projectKind(value: unknown): 'classic' | 'pro' {
   return typeof value === 'object' && value !== null && (value as { kind?: unknown }).kind === 'pro'
     ? 'pro'
     : 'classic'
-}
-
-/** "Personalizar o avatar" → "personalizar o avatar", para entrar no meio da frase. */
-function minuscula(texto: string) {
-  return texto.charAt(0).toLowerCase() + texto.slice(1)
-}
-
-/**
- * A revisão da parte não depende das habilidades dos objetivos (Mapa de habilidades, lote 5 de
- * Famílias e Escolas): marcar o que um objetivo pratica não pode zerar o resultado guardado de quem já
- * verificou. Sem a marcação, o objeto é o mesmo de antes (a revisão não muda).
- */
-function completionWithoutSkills(completion: LessonSection['completion']) {
-  if (!completion?.projectChecks?.some((check) => 'skills' in check)) return completion
-  return {
-    ...completion,
-    projectChecks: completion.projectChecks.map((check) => {
-      if (!('skills' in check)) return check
-      const { skills: _skills, ...rest } = check
-      return rest
-    }),
-  }
 }

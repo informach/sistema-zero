@@ -12,13 +12,19 @@
  * galeria de entrega nem no portão de produto. `lesson-molda` (29/11/2026) é o mesmo para o bloco
  * de Molda.
  */
-export type CreationStorageTool =
-  | 'studio'
-  | 'pinta'
-  | 'molda'
-  | 'lesson-studio'
-  | 'lesson-pinta'
-  | 'lesson-molda'
+export const CREATION_STORAGE_TOOLS = [
+  'studio',
+  'pinta',
+  'molda',
+  'lesson-studio',
+  'lesson-pinta',
+  'lesson-molda',
+] as const
+export type CreationStorageTool = (typeof CREATION_STORAGE_TOOLS)[number]
+
+/** Prazo do PUT numerado; registro de limpeza também cobre essa janela e a graça. */
+export const CREATION_UPLOAD_URL_TTL_SECONDS = 600
+export const CREATION_OBJECT_RELEASE_GRACE_MS = 20 * 60_000
 
 /**
  * O blob principal (o item inteiro, ou o MANIFESTO quando há partes): imutável por revisão —

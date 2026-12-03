@@ -29,6 +29,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
@@ -112,6 +113,7 @@ function fullName(u: { firstName: string; lastName: string }): string {
 }
 
 export function UsersClient({ currentUser }: { currentUser: { id: string; role: string } }) {
+  const router = useRouter()
   const [items, setItems] = useState<UserView[]>([])
   const [total, setTotal] = useState(0)
   const [offset, setOffset] = useState(0)
@@ -184,6 +186,12 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
       setDeletingUser(null)
       await load()
     } catch (err) {
+      // Conta com família, guarda ou vínculo: a exclusão comum é recusada e segue pela V2.
+      if ((err as ApiError).code === 'ACCOUNT_REMOVAL_REQUIRED') {
+        router.push(`/admin/usuarios/remocao/${deletingUser.id}`)
+        setDeletingUser(null)
+        return
+      }
       // Mantém o modal aberto p/ nova tentativa idempotente. A preparação pode já
       // ter bloqueado a conta e alguma purga pode ter concluído, mas nenhum passo
       // volta a liberar escrita nem impede o retry seguro.

@@ -1,5 +1,7 @@
 # Proposta técnica · Famílias, Escolas e Instituições
 
+Adendo de 02/12/2026: o catálogo de bibliotecas é criado e ampliado pelo Sistema Zero no Admin, como o catálogo de cursos. Escolar e Autonomia e Convivência são exemplos, assim como Matemática, Português, Socioemocional e Questões bíblicas. ID estável, slug e metadados substituem qualquer lista fixa de temas; cada contratação identifica as bibliotecas cobertas.
+
 Especificação proposta, versão 1.5, revisão comercial 7 e adendo de implantação por público, de 29/11/2026. Idioma: português. Uso interno.
 
 Referência de código exclusiva: `origin/main`, commit `7fe1073a8f918782aa55369b885a5bfe5d4441fe`, consultado após atualização remota. Referência de produto: revisão 7 das apresentações e do guia de bibliotecas em `output/proposta-familias-escolas-2026-11-29/`, consolidando as orientações posteriores da direção.

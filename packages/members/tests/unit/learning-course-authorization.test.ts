@@ -1,0 +1,357 @@
+import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import {
+  LearningCourseAuthorization,
+  type LearningCourseRequest,
+} from '../../src/application/learning/learning-course-authorization'
+import { decideCurrentAccess } from '../../src/domain/access-rights/access-decision'
+import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
+import type { Course } from '../../src/domain/course/course'
+import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { EntitlementReadModel } from '../../src/domain/entitlement/entitlement-read-model'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+
+function setup() {
+  const base = Date.parse('2026-12-02T12:00:00Z'),
+    profileId = randomUUID(),
+    accountId = randomUUID(),
+    sessionId = randomUUID(),
+    creator = randomUUID()
+  let now = base,
+    legacyCalls = 0,
+    grants: GrantEvidence[] = []
+  const clock = () => new Date(now),
+    course: Course = {
+      id: randomUUID(),
+      version: 1,
+      slug: 'curso',
+      title: 'Curso',
+      subtitle: null,
+      description: null,
+      coverImageUrl: null,
+      status: 'published',
+      audience: 'kids',
+      level: 'iniciante',
+      track: '2d',
+      careerSlot: null,
+      journeyRole: 'reward',
+      sequentialLock: true,
+      videoBeforeActivity: false,
+      workloadHours: 1,
+      modality: 'recorded',
+      learner: 'child',
+      metadata: null,
+      createdAt: clock(),
+      updatedAt: clock(),
+    }
+  const context: Extract<LearningStorageContext, { kind: 'learner_profile' }> = {
+    kind: 'learner_profile',
+    scope: {
+      state: 'resolved',
+      actor: { userId: accountId, profileId, sessionId },
+      identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creator },
+      verifiedActor: {
+        kind: 'learner',
+        actorId: accountId,
+        sessionId,
+        effectiveProfileId: profileId,
+        familyId: randomUUID(),
+        authorizationVersion: 3,
+        supportCaseId: null,
+      },
+      authorizationVersion: 3,
+      checkedAt: clock().toISOString(),
+      validUntil: new Date(base + 2000).toISOString(),
+    },
+  }
+  const request: LearningCourseRequest = {
+    actor: { userId: profileId, accountId, privileged: false },
+    storage: { resolve: async () => context },
+  }
+  const deps: ConstructorParameters<typeof LearningCourseAuthorization>[0] = {
+    clock,
+    recorded: {
+      read: async () => {
+        throw new AccessDeniedError()
+      },
+    },
+    courses: { findCourseById: async () => course, findCourseBySlug: async () => course },
+    legacy: {
+      requireById: async (owner, _course, privileged) => {
+        legacyCalls++
+        if (privileged) throw new Error('Matrícula virtual proibida nesta prova.')
+        const snapshot = {
+          offerId: randomUUID(),
+          offerSlug: 'curso',
+          productId: randomUUID(),
+          sku: 'course',
+          name: 'Curso',
+          kind: 'course',
+          accessType: 'course' as const,
+          courseRef: course.slug,
+          fulfillment: null,
+          resolvedAt: clock().toISOString(),
+          accessPolicy: {
+            mode: 'fixed' as const,
+            durationValue: 12,
+            durationUnit: 'months' as const,
+          },
+        }
+        const original = EntitlementAggregate.grant({
+          id: randomUUID(),
+          userId: owner,
+          productId: snapshot.productId,
+          productKind: 'course',
+          accessType: 'course',
+          courseRef: course.slug,
+          snapshot,
+          offerId: snapshot.offerId,
+          sourceKind: 'payment',
+          sourceId: randomUUID(),
+          grantedAt: new Date(base - 1000),
+          expiresAt: new Date('2027-12-02T00:00:00Z'),
+          idempotencyKey: randomUUID(),
+        })
+        const accessWindow = {
+          startsAt: original.toSnapshot().grantedAt.toISOString(),
+          endsAt: original.expiresAt?.toISOString() ?? null,
+        }
+        return {
+          course,
+          accessWindow,
+          entitlement: EntitlementReadModel.capture(original.toSnapshot(), {
+            status: 'active',
+            authority: 'manual',
+            evaluatedAt: clock().toISOString(),
+            window: accessWindow,
+          }),
+        }
+      },
+    },
+    rights: { evidence: async () => grants },
+    decisions: {
+      decide: async (_actor, selection) =>
+        decideCurrentAccess(
+          selection,
+          {
+            identity: {
+              profileId,
+              actorAllowed: true,
+              admission: 'ready',
+              authorizationVersion: 3,
+              validUntil: new Date(base + 2000).toISOString(),
+            },
+            policy: {
+              state: 'available',
+              actions: ['read'],
+              validUntil: new Date(base + 2000).toISOString(),
+            },
+            grants,
+          },
+          clock(),
+        ),
+    },
+    journey: {
+      courseState: async () => ({
+        curriculum: undefined,
+        locks: new Map(),
+        courseContexts: new Map(),
+        milestones: new Map(),
+      }),
+    },
+    live: { open: async () => [] },
+    regular: {
+      read: async (request) => ({
+        state: 'resolved',
+        request,
+        accountId: request.actor.userId,
+        role: 'customer',
+        userVersion: 1,
+        checkedAt: clock().toISOString(),
+        validUntil: new Date(base + 2000).toISOString(),
+      }),
+    },
+    parent: { read: async (request) => ({ state: 'denied', request }) },
+    preview: {
+      read: async (request) => ({
+        state: 'resolved',
+        request,
+        role: 'staff',
+        userVersion: 1,
+        checkedAt: clock().toISOString(),
+        validUntil: new Date(base + 2000).toISOString(),
+      }),
+    },
+  }
+  function license(kind: 'course' | 'journey' = 'course') {
+    const source = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
+    grants = [
+      {
+        grant: {
+          id: randomUUID(),
+          beneficiary: { kind: 'profile', profileId },
+          source,
+          resource: kind === 'course' ? { kind, courseId: course.id } : { kind, audience: 'kids' },
+          actions: ['read'],
+          startsAt: '2026-11-29T00:00:00Z',
+          endsAt: '2027-11-29T00:00:00Z',
+          status: 'active',
+          policyVersion: 'v1',
+        },
+        allocation: null,
+        source: { ...source, state: 'confirmed' },
+      },
+    ]
+  }
+  return {
+    base,
+    profileId,
+    accountId,
+    course,
+    request,
+    deps,
+    context,
+    license,
+    service: () => new LearningCourseAuthorization(deps),
+    advance: (ms: number) => {
+      now = base + ms
+    },
+    legacyCalls: () => legacyCalls,
+  }
+}
+
+test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre curso e matrícula factual conserva prazo', async () => {
+  const h = setup()
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  expect(h.legacyCalls()).toBe(0)
+  h.license()
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  h.deps.recorded.read = async (context, course) => {
+    const source = await h.deps.legacy.requireById(
+      h.accountId,
+      course.id,
+      false,
+      h.profileId,
+      'course',
+    )
+    return {
+      ...source,
+      accessReason: 'journey',
+      curriculum: undefined,
+      context,
+      checkedAt: new Date(h.base).toISOString(),
+      validUntil: new Date(h.base + 2000).toISOString(),
+      assertCurrent: () => h.base,
+    }
+  }
+  const result = await h.service().course(h.request, { kind: 'slug', slug: 'curso' })
+  expect(result.mode).toBe('study')
+  expect(result.access.expiresAt).toBe('2027-12-02T00:00:00.000Z')
+  expect(result.context?.executionWindow?.validUntil).toBe('2026-12-02T12:00:02.000Z')
+})
+test('Journey não abre oficina ao vivo e assento não substitui grant positivo', async () => {
+  const h = setup()
+  h.course.modality = 'live'
+  h.license('journey')
+  h.deps.live.open = async () => [{ lessonId: randomUUID(), endsAt: new Date(h.base + 1000) }]
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  h.license()
+  expect(
+    (await h.service().course(h.request, { kind: 'slug', slug: 'curso' })).liveLessonIds?.size,
+  ).toBe(1)
+})
+test('fonte ou relógio que muda durante a projeção mantém falha fechada', async () => {
+  const h = setup()
+  h.course.modality = 'live'
+  h.license()
+  h.deps.rights.evidence = async () => {
+    h.advance(2000)
+    return []
+  }
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+})
+test('prévia atual da equipe não tem contexto de estudo nem matrícula virtual', async () => {
+  const h = setup(),
+    request: LearningCourseRequest = {
+      actor: {
+        userId: h.accountId,
+        accountId: h.accountId,
+        privileged: true,
+        regularSessionId: randomUUID(),
+      },
+      storage: {
+        resolve: async () => {
+          throw new Error('Prévia não deve consultar progresso próprio.')
+        },
+      },
+    }
+  const result = await h.service().course(request, { kind: 'id', courseId: h.course.id })
+  expect(result.mode).toBe('content_preview')
+  expect(result.context).toBeNull()
+  expect(result.commerceAccessSource).toBeNull()
+  expect(h.legacyCalls()).toBe(0)
+})
+test('adulto usa sessão própria atual e matrícula real, sem assumir namespace infantil pelo UUID', async () => {
+  const h = setup()
+  h.course.audience = 'adult'
+  const request: LearningCourseRequest = {
+    actor: {
+      userId: h.profileId,
+      accountId: h.profileId,
+      privileged: false,
+      regularSessionId: randomUUID(),
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId: h.profileId }) },
+  }
+  const result = await h.service().course(request, { kind: 'slug', slug: 'curso' })
+  expect(result.mode).toBe('study')
+  expect(result.context?.kind).toBe('adult_account')
+  expect(result.commerceAccessSource?.entitlementId.length).toBe(36)
+  h.deps.regular.read = async (request) => ({ state: 'denied', request })
+  await expect(h.service().course(request, { kind: 'slug', slug: 'curso' })).rejects.toBeInstanceOf(
+    AccessDeniedError,
+  )
+})
+
+test('curso parental antes de cadastrar criança usa OwnParent próprio e não tenta OwnRegular ou perfil fictício', async () => {
+  const h = setup()
+  h.course.learner = 'parents'
+  const request: LearningCourseRequest = {
+    actor: {
+      userId: h.accountId,
+      accountId: h.accountId,
+      privileged: false,
+      parentSessionId: randomUUID(),
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId: h.accountId }) },
+  }
+  h.deps.regular.read = async () => {
+    throw new Error('Sessão parental não pode virar regular.')
+  }
+  h.deps.parent.read = async (request) => ({
+    state: 'resolved',
+    request,
+    accountId: request.actor.userId,
+    authorizationVersion: 4,
+    checkedAt: new Date(h.base).toISOString(),
+    validUntil: new Date(h.base + 1000).toISOString(),
+  })
+  const course = await h.service().course(request, { kind: 'slug', slug: 'curso' })
+  expect(course.mode).toBe('study')
+  expect(course.context?.kind).toBe('adult_account')
+  expect(course.context?.executionWindow?.validUntil).toBe(new Date(h.base + 1000).toISOString())
+  h.course.learner = 'child'
+  await expect(h.service().course(request, { kind: 'slug', slug: 'curso' })).rejects.toBeInstanceOf(
+    AccessDeniedError,
+  )
+})

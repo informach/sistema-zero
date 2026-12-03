@@ -20,6 +20,9 @@ import { exampleHarness } from '../../../packages/studio/src/official-extensions
 import { parseProjectFilesFromParts } from '../../../packages/studio/src/parsers/project'
 import { fonteNavePoder } from './construtor-poderes-base'
 import {
+  ANIMACAO_NAVE,
+  ANIMACAO_PEDRA,
+  arteDeUmQuadro,
   CAIXA_MEDIDA_NAVE,
   CAIXA_MEDIDA_PEDRA,
   NAVE_EXEMPLO,
@@ -69,12 +72,17 @@ const paletaDaNave = types(
 )
 
 /** O gabarito mudado pelo código e com os blocos refeitos (o que a criança teria montado). */
-function comMudanca(etapa: JeitoEtapa, aplicar: (js: string) => string) {
+function comMudanca(
+  etapa: JeitoEtapa,
+  aplicar: (js: string) => string,
+  arte?: (assets: ProjectAsset[]) => ProjectAsset[],
+) {
   const p = projetoJeito(etapa)
   const js = aplicar(p.files['script.js'])
   const ir = parseProjectFilesFromParts({ html: [], cssSource: '', jsSource: js }).ir
   return {
     ...p,
+    assets: arte ? arte(p.assets) : p.assets,
     files: { ...p.files, 'script.js': js },
     ir,
     blocksState: buildWorkspaceStateFromIR(ir),
@@ -192,24 +200,39 @@ describe('O Jogo do Meu Jeito: projetos', () => {
     expect(NAVE_EXEMPLO.sprite).toEqual({
       frameW: 32,
       frameH: 32,
-      animations: [{ name: 'voando', from: 0, to: 1, fps: 8, loop: true }],
+      animations: [{ name: ANIMACAO_NAVE, from: 0, to: 1, fps: 8, loop: true }],
       hitbox: CAIXA_MEDIDA_NAVE,
     })
     expect(PEDRA_EXEMPLO).toMatchObject({ width: 128, height: 64 })
     expect(PEDRA_EXEMPLO.sprite).toEqual({
       frameW: 64,
       frameH: 64,
-      animations: [{ name: 'girando', from: 0, to: 1, fps: 8, loop: true }],
+      animations: [{ name: ANIMACAO_PEDRA, from: 0, to: 1, fps: 8, loop: true }],
       hitbox: CAIXA_MEDIDA_PEDRA,
     })
+    // a pedra não gira: o que mexe são as crateras e as chamas
+    expect([ANIMACAO_NAVE, ANIMACAO_PEDRA]).toEqual(['voando', 'chamas'])
+    // o desenho de um quadro só (a mutação do navegador): folha da largura de um quadro
+    for (const [desenho, base] of [
+      ['nave', NAVE_EXEMPLO],
+      ['pedra', PEDRA_EXEMPLO],
+    ] as const) {
+      const um = arteDeUmQuadro(desenho)
+      expect(um).toMatchObject({ id: base.id, name: base.name, source: 'lesson-art' })
+      expect([um.width, um.height]).toEqual([base.height, base.height])
+      expect(um.sprite?.animations[0]).toMatchObject({ from: 0, to: 0 })
+      expect(Buffer.from(um.dataUrl!.split(',')[1]!, 'base64').toString()).toContain(
+        `width="${base.height}"`,
+      )
+    }
     for (const caixa of [CAIXA_MEDIDA_NAVE, CAIXA_MEDIDA_PEDRA])
       expect(caixa.w * caixa.h).toBeLessThan(1)
   })
 
   test('os desenhos iniciais do Pinta: nave pixel 32 e pedra vetor 64, dois quadros, animação nomeada, sempre iguais', () => {
     for (const [desenho, tipo, quadro, nome, animacao] of [
-      [desenhoInicialDaNave, 'pixel-sprite', 32, VAGA_NAVE, 'voando'],
-      [desenhoInicialDaPedra, 'vector-sprite', 64, VAGA_PEDRA, 'girando'],
+      [desenhoInicialDaNave, 'pixel-sprite', 32, VAGA_NAVE, ANIMACAO_NAVE],
+      [desenhoInicialDaPedra, 'vector-sprite', 64, VAGA_PEDRA, ANIMACAO_PEDRA],
     ] as const) {
       expect(JSON.stringify(desenho())).toBe(JSON.stringify(desenho()))
       const asset = sanitizePintaAsset(pintaAssetFromWire(desenho()))
@@ -255,6 +278,7 @@ describe('O Jogo do Meu Jeito: objetivos', () => {
       [
         'abertura-protegida',
         'abertura-sem-pedras',
+        'folha-da-pedra-no-jogo',
         'nave-animada',
         'pedra-criada',
         'um-tiro-por-toque',
@@ -287,7 +311,7 @@ describe('O Jogo do Meu Jeito: objetivos', () => {
       if (!casos) throw new Error(`Sem mutações: ${aula}/${secao}`)
       for (const [nome, mutacao] of Object.entries(casos))
         expect(
-          falhasDeBlocos(aula, secao, comMudanca(etapa, mutacao.aplicar)),
+          falhasDeBlocos(aula, secao, comMudanca(etapa, mutacao.aplicar, mutacao.arte)),
           `${aula}/${secao}/${nome}`,
         ).toEqual([...mutacao.blocos].sort())
     }

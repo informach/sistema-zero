@@ -1,46 +1,51 @@
+import { PROFILE_GUARDIAN_PERMISSIONS } from '@sistemazero/core/family-identity'
 import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
   type ParentControlsPatch,
 } from '@sistemazero/core/parent-controls'
-import type {
-  ParentControlsOwner,
-  ParentControlsRepository,
-} from '../../src/domain/ports/parent-controls-repository.port'
+import type { GuardianAuthorizationAuthority } from '../../src/domain/ports/guardian-authorization.port'
+import type { ParentControlsRepository } from '../../src/domain/ports/parent-controls-repository.port'
 
-/** Espelha o SQL: linha por perfil, só a conta dona grava, posse pela admissão do perfil Kids. */
+/** Estado por perfil, sem propriedade financeira. A autoridade de teste é injetada separadamente. */
 export class InMemoryParentControlsRepository implements ParentControlsRepository {
-  readonly rows = new Map<
-    string,
-    ParentControls & { accountId: string; updatedBy: string; updatedAt: Date }
-  >()
-  /** perfil → conta, como `kids_journey_earned`. */
+  readonly rows = new Map<string, ParentControls & { updatedBy: string; updatedAt: Date }>()
   readonly kidsProfiles = new Map<string, string>()
   failReads = false
-
-  admitKidsProfile(userId: string, accountId: string) {
-    this.kidsProfiles.set(userId, accountId)
+  admitKidsProfile(profileId: string, userId: string) {
+    this.kidsProfiles.set(profileId, userId)
   }
-
+  authority(clock: () => Date): GuardianAuthorizationAuthority {
+    return {
+      authorize: async (request) => {
+        const allowed =
+          this.kidsProfiles.get(request.profileId) === request.actor.userId &&
+          PROFILE_GUARDIAN_PERMISSIONS.includes(request.permission)
+        return {
+          ...request,
+          allowed,
+          authorizationVersion: allowed ? 1 : null,
+          validUntil: new Date(clock().getTime() + 2_000).toISOString(),
+        }
+      },
+    }
+  }
   async get(userId: string) {
     if (this.failReads) throw new Error('banco fora do ar')
     const row = this.rows.get(userId)
     if (!row) return null
-    const { accountId: _a, updatedBy: _b, updatedAt: _c, ...controls } = row
+    const { updatedBy: _b, updatedAt: _c, ...controls } = row
     return controls
   }
-
-  async isKidsProfileOf(userId: string, accountId: string) {
-    return this.kidsProfiles.get(userId) === accountId
-  }
-
-  async save(owner: ParentControlsOwner, patch: ParentControlsPatch, updatedBy: string, now: Date) {
-    const current = this.rows.get(owner.userId)
-    if (current && current.accountId !== owner.accountId) return null
-    const base = current ?? { ...DEFAULT_PARENT_CONTROLS, accountId: owner.accountId }
-    const next = { ...base, ...patch, updatedBy, updatedAt: now }
-    this.rows.set(owner.userId, next)
-    const { accountId: _a, updatedBy: _b, updatedAt: _c, ...controls } = next
+  async save(profileId: string, patch: ParentControlsPatch, updatedBy: string, now: Date) {
+    const next = {
+      ...(this.rows.get(profileId) ?? DEFAULT_PARENT_CONTROLS),
+      ...patch,
+      updatedBy,
+      updatedAt: now,
+    }
+    this.rows.set(profileId, next)
+    const { updatedBy: _b, updatedAt: _c, ...controls } = next
     return controls
   }
 }

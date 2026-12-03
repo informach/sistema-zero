@@ -17,8 +17,16 @@ import {
   type MoradaHouse,
   type MoradaInstance,
   type MoradaPiece,
+  type MoradaTarget,
+  type MoradaVector,
 } from '@sistemazero/avatar-quarto/morada/catalog'
+import {
+  type MoradaClientPoint,
+  MoradaDropTargets,
+  MoradaSelectionBox,
+} from '@sistemazero/avatar-quarto/morada/editor'
 import { MoradaHouseView } from '@sistemazero/avatar-quarto/morada/house'
+import type { MoradaPointerInfo } from '@sistemazero/avatar-quarto/morada/piece'
 import { MoradaPieceView } from '@sistemazero/avatar-quarto/morada/piece'
 import { useReducedMotion } from '@sistemazero/avatar-quarto/use-reduced-motion'
 import {
@@ -98,6 +106,31 @@ export interface FantasmaDaMorada {
   valid: boolean
   /** A origem do cômodo da peça (as posições são do cômodo). */
   origin: readonly [number, number, number]
+  /**
+   * Onde a peça fica no cômodo, subindo pelos pais (a peça em cima de um móvel tem a posição do
+   * encaixe). Sem ele, a posição da própria instância.
+   */
+  world?: { position: MoradaVector; rotation: number } | null
+}
+
+/**
+ * O editor com as peças do Meu quarto (01/12/2026, proposta "Montar o quarto"): as placas onde a
+ * peça na mão cabe (tampos, faces das paredes e o chão do cômodo), o arrastar e o contorno da
+ * escolhida. Tudo no cômodo escolhido; no quintal fica a grade de antes.
+ */
+export interface EditorDaMorada {
+  room: { id: string; origin: MoradaVector }
+  /** A peça na mão (nova ou movida): com ela, as placas aparecem. */
+  placingPieceId?: string
+  /** A peça movida: ela e o que está em cima não servem de apoio. */
+  placingExclude?: string
+  hovered?: { parentId: string; slotId: string } | null
+  onTarget(target: MoradaTarget | null, client: MoradaClientPoint): void
+  onTap?(target: MoradaTarget, client: MoradaClientPoint): void
+  onGrab?(instance: MoradaInstance, pointer: MoradaPointerInfo): void
+  selectedId?: string | null
+  /** O ponto do mundo que a câmera do editor olha (o cômodo ou a peça escolhida). */
+  focus?: MoradaVector | null
 }
 
 export function CenaMorada({
@@ -107,6 +140,7 @@ export function CenaMorada({
   onPlace,
   onHover,
   ghost,
+  editor,
 }: {
   house: MoradaHouse
   editing: boolean
@@ -115,6 +149,7 @@ export function CenaMorada({
   /** O ponteiro sobre o lote, no modo construção (o fantasma segue). */
   onHover?(x: number, z: number): void
   ghost?: FantasmaDaMorada | null
+  editor?: EditorDaMorada | null
 }) {
   const jogo = useJogo()
   const { loja } = jogo
@@ -158,6 +193,7 @@ export function CenaMorada({
               interactive={!editing}
               onSelect={onSelect}
               onPieceLoad={onLoad}
+              {...(editing && editor?.onGrab ? { onGrab: editor.onGrab } : {})}
             />
             <FunctionalAppearances house={house} roots={loaded} />
             <GardenVisuals house={house} />
@@ -172,7 +208,7 @@ export function CenaMorada({
               />
             ) : null}
             {editing ? (
-              <EditorCamera />
+              <EditorCamera focus={editor?.focus ?? null} reducedMotion={reducedMotion} />
             ) : (
               <NativeActor
                 house={house}
@@ -182,8 +218,29 @@ export function CenaMorada({
                 )}
               />
             )}
-            {editing ? (
-              <PlacementPlane size={house.lot.size} onPlace={onPlace} onHover={onHover} />
+            {editing && editor?.placingPieceId ? (
+              <group position={editor.room.origin}>
+                <MoradaDropTargets
+                  house={house}
+                  roomId={editor.room.id}
+                  origin={editor.room.origin}
+                  pieceId={editor.placingPieceId}
+                  {...(editor.placingExclude ? { excludeId: editor.placingExclude } : {})}
+                  hovered={editor.hovered ?? null}
+                  onTarget={editor.onTarget}
+                  {...(editor.onTap ? { onTap: editor.onTap } : {})}
+                />
+              </group>
+            ) : editing ? (
+              <PlacementPlane
+                size={house.lot.size}
+                y={editor?.room.origin[1] ?? 0}
+                onPlace={onPlace}
+                onHover={onHover}
+              />
+            ) : null}
+            {editing && editor?.selectedId ? (
+              <SelectedOutline house={house} id={editor.selectedId} />
             ) : null}
             {editing && ghost ? <PlacementGhost ghost={ghost} /> : null}
           </Physics>
@@ -199,9 +256,10 @@ function PlacementGhost({ ghost }: { ghost: FantasmaDaMorada }) {
   const piece = MORADA_CATALOG.pieces[ghost.instance.pieceId]
   if (!piece) return null
   const [ox, oy, oz] = ghost.origin
-  const [px, py, pz] = ghost.instance.position
+  const [px, py, pz] = ghost.world?.position ?? ghost.instance.position
+  const turn = ghost.world?.rotation ?? ghost.instance.rotation
   return (
-    <group position={[ox + px, oy + py, oz + pz]} rotation={[0, ghost.instance.rotation, 0]}>
+    <group position={[ox + px, oy + py, oz + pz]} rotation={[0, turn, 0]}>
       <mesh
         position={[
           (piece.min[0] + piece.max[0]) / 2,
@@ -222,12 +280,27 @@ function PlacementGhost({ ghost }: { ghost: FantasmaDaMorada }) {
   )
 }
 
+/** O contorno da peça escolhida, no cômodo dela (também a que está em cima de um móvel). */
+function SelectedOutline({ house, id }: { house: MoradaHouse; id: string }) {
+  const instance = house.instances.find((i) => i.id === id)
+  const room = house.rooms.find((r) => r.id === (instance?.roomId ?? house.roomId))
+  if (!instance || !room) return null
+  return (
+    <group position={room.origin}>
+      <MoradaSelectionBox house={house} id={id} />
+    </group>
+  )
+}
+
 function PlacementPlane({
   size,
+  y,
   onPlace,
   onHover,
 }: {
   size: MoradaHouse['lot']['size']
+  /** O chão do cômodo escolhido (o andar de cima fica em 3,2 m). */
+  y: number
   onPlace(x: number, z: number): void
   onHover?(x: number, z: number): void
 }) {
@@ -250,7 +323,7 @@ function PlacementPlane({
     // biome-ignore lint/a11y/noStaticElementInteractions: alvo 3D; há colocação e coordenadas por controles DOM.
     <mesh
       rotation-x={-Math.PI / 2}
-      position={[0, 0.05, 0]}
+      position={[0, y + 0.05, 0]}
       onPointerDown={(event) => {
         pressed.current = event.button === 0
       }}
@@ -352,11 +425,44 @@ function FunctionalAppearances({
   )
 }
 
-function EditorCamera() {
+/**
+ * A câmera do editor: vai até o cômodo escolhido e até a peça escolhida (01/12/2026), levando a
+ * câmera junto com o alvo (a vista não gira). Com menos movimento, chega de uma vez.
+ */
+function EditorCamera({
+  focus,
+  reducedMotion,
+}: {
+  focus: MoradaVector | null
+  reducedMotion: boolean
+}) {
+  const controls = useRef<ComponentRef<typeof OrbitControls>>(null)
+  const goal = useRef<Vector3 | null>(null)
+  const fx = focus?.[0],
+    fy = focus?.[1],
+    fz = focus?.[2]
+  useEffect(() => {
+    goal.current = fx === undefined ? null : new Vector3(fx, fy, fz)
+  }, [fx, fy, fz])
+  useFrame((_, dt) => {
+    const c = controls.current
+    const target = goal.current
+    if (!c || !target) return
+    const k = reducedMotion ? 1 : Math.min(1, dt * 6)
+    const step = target.clone().sub(c.target).multiplyScalar(k)
+    if (step.lengthSq() < 1e-8) {
+      goal.current = null
+      return
+    }
+    c.target.add(step)
+    c.object.position.add(step)
+    c.update()
+  })
   return (
     <OrbitControls
+      ref={controls}
       makeDefault
-      minDistance={4}
+      minDistance={1.5}
       maxDistance={55}
       maxPolarAngle={Math.PI / 2.1}
       target={[0, 0, 0]}

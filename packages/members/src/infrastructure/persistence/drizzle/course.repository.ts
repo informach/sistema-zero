@@ -14,11 +14,13 @@ import type {
   ModuleWithLessons,
 } from '../../../domain/course/course'
 import { ACCESSIBLE_COURSE_STATUSES } from '../../../domain/course/course'
+import type { CertificateBlock } from '../../../domain/course/lesson-block'
 import type { CourseRepository } from '../../../domain/ports/course-repository.port'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
 import { lessonContentAvailable } from './lesson-availability'
 import { memberStudioContentProjection } from './member-studio-content-projection'
+import { publishedLessonPredicate } from './published-lesson-predicate'
 import {
   courses,
   lessonAttachments,
@@ -43,6 +45,7 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     audience: row.audience,
     sequentialLock: row.sequentialLock,
     videoBeforeActivity: row.videoBeforeActivity,
+    workloadHours: row.workloadHours,
     modality: row.modality,
     learner: row.learner,
     level: row.level,
@@ -106,6 +109,7 @@ function toAttachment(row: typeof lessonAttachments.$inferSelect): LessonAttachm
 export class DrizzleCourseRepository implements CourseRepository {
   constructor(
     private readonly db: Database | Parameters<Parameters<Database['transaction']>[0]>[0],
+    private readonly beforeSql: () => Promise<void> = async () => {},
   ) {}
 
   async listMaterialLessonIds(courseId: string): Promise<string[]> {
@@ -145,12 +149,33 @@ export class DrizzleCourseRepository implements CourseRepository {
     return [...new Set(rows.map((row) => row.lessonId))]
   }
 
+  async findPublishedCertificateBlock(courseId: string): Promise<CertificateBlock | null> {
+    const [row] = await this.db
+      .select({ content: lessonBlocks.content })
+      .from(lessonBlocks)
+      .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
+      .innerJoin(modules, eq(lessons.moduleId, modules.id))
+      .where(
+        and(
+          eq(lessons.courseId, courseId),
+          eq(lessons.isPublished, true),
+          eq(lessonBlocks.kind, 'certificate'),
+          lessonContentAvailable(lessons.id),
+        ),
+      )
+      .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessonBlocks.sortOrder))
+      .limit(1)
+    return row?.content.kind === 'certificate' ? row.content : null
+  }
+
   async findCourseBySlug(slug: string): Promise<Course | null> {
+    await this.beforeSql()
     const [row] = await this.db.select().from(courses).where(eq(courses.slug, slug)).limit(1)
     return row ? toCourse(row) : null
   }
 
   async findCourseById(id: string): Promise<Course | null> {
+    await this.beforeSql()
     const [row] = await this.db.select().from(courses).where(eq(courses.id, id)).limit(1)
     return row ? toCourse(row) : null
   }
@@ -178,6 +203,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
     if (slugs.length === 0) return []
+    await this.beforeSql()
     const rows = await this.db
       .select()
       .from(courses)
@@ -204,6 +230,7 @@ export class DrizzleCourseRepository implements CourseRepository {
 
   async findCoursesByIds(ids: string[]): Promise<Course[]> {
     if (ids.length === 0) return []
+    await this.beforeSql()
     const rows = await this.db.select().from(courses).where(inArray(courses.id, ids))
     return rows.map(toCourse)
   }
@@ -212,6 +239,7 @@ export class DrizzleCourseRepository implements CourseRepository {
     audience: CourseAudience,
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select()
       .from(courses)
@@ -295,14 +323,18 @@ export class DrizzleCourseRepository implements CourseRepository {
           eq(lessons.isPublished, true),
         )
       : and(inArray(lessons.courseId, courseIds), isNull(lessons.archivedAt))
-    const [mods, less] = await Promise.all([
-      this.db
-        .select()
-        .from(modules)
-        .where(and(inArray(modules.courseId, courseIds), isNull(modules.archivedAt)))
-        .orderBy(asc(modules.sortOrder)),
-      this.db.select().from(lessons).where(lessonWhere).orderBy(asc(lessons.sortOrder)),
-    ])
+    await this.beforeSql()
+    const mods = await this.db
+      .select()
+      .from(modules)
+      .where(and(inArray(modules.courseId, courseIds), isNull(modules.archivedAt)))
+      .orderBy(asc(modules.sortOrder))
+    await this.beforeSql()
+    const less = await this.db
+      .select()
+      .from(lessons)
+      .where(lessonWhere)
+      .orderBy(asc(lessons.sortOrder))
     // Aulas por módulo (a ordenação global por sortOrder preserva a relativa por módulo).
     const lessonsByModule = new Map<string, Lesson[]>()
     for (const l of less) {
@@ -478,14 +510,7 @@ export class DrizzleCourseRepository implements CourseRepository {
       .select({ courseId: lessons.courseId, c: count() })
       .from(lessons)
       .innerJoin(modules, eq(modules.id, lessons.moduleId))
-      .where(
-        and(
-          inArray(lessons.courseId, courseIds),
-          isNull(lessons.archivedAt),
-          isNull(modules.archivedAt),
-          eq(lessons.isPublished, true),
-        ),
-      )
+      .where(and(inArray(lessons.courseId, courseIds), publishedLessonPredicate()))
       .groupBy(lessons.courseId)
     return new Map(rows.map((r) => [r.courseId, r.c]))
   }

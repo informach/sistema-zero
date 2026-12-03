@@ -140,6 +140,18 @@ await withPensaCutoverMigrations(migrationRoot, async (folder, tags) => {
 })
 assert.equal(existsSync(temporaryPensaFolder), false)
 // Verify packaged catalogs using the actual loader in the final read-only image.
+const { readHistoricalArchiveProofs } = await import(
+  '/app/packages/members/scripts/journal-historical-lineage.ts'
+)
+const { readJournal } = await import('/app/packages/members/scripts/journal-preflight.ts')
+assert.deepEqual(
+  readHistoricalArchiveProofs().map((row) => row.sha256),
+  [
+    'f53c45b632b72b800916840432781e6a1ddd6d1af76d5aec5f87fef2ae556519',
+    '5cc54dbe3b41a559b3d7674b6ef1064c92c3737717e4f342516fc83f63d387f9',
+  ],
+)
+assert.ok(readJournal().some((row) => row.tag === '0202_talented_loners'))
 const { loadStudioAuthoringPolicy, STUDIO_POLICY_DIRECTORY } = await import(
   '/app/packages/members/src/infrastructure/config/studio-authoring-policy.ts'
 )

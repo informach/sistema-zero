@@ -2,7 +2,6 @@ import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
-import type { EnrollmentAlert } from '@/lib/codigo-inscricao'
 import { childAccessSummary, formatAccessEnd } from '@/lib/study-access-view'
 import type { ProfileView } from '@/lib/types'
 import { childHref } from '../parent-routes'
@@ -61,14 +60,12 @@ export function AttentionList({
   items,
   photoByProfile,
   studentDestination,
-  enrollments = [],
 }: {
   items: AttentionItem[]
   photoByProfile: Record<string, string | null>
   studentDestination?: string
-  enrollments?: readonly EnrollmentAlert[]
 }) {
-  if (!items.length && !enrollments.length) return null
+  if (!items.length) return null
   return (
     <section
       aria-labelledby="parents-attention"
@@ -100,19 +97,6 @@ export function AttentionList({
               className={index === 0 ? PRIMARY_ACTION : SECONDARY_ACTION}
             >
               {item.action}
-            </Link>
-          </li>
-        ))}
-        {enrollments.map((alert, index) => (
-          <li key={alert.id} className="flex flex-wrap items-center gap-3 rounded-2xl px-3 py-3">
-            <p className="min-w-48 flex-1 text-sm">
-              <strong>{alert.title}</strong>
-            </p>
-            <Link
-              href={alert.href}
-              className={!items.length && index === 0 ? PRIMARY_ACTION : SECONDARY_ACTION}
-            >
-              Ver a inscrição
             </Link>
           </li>
         ))}

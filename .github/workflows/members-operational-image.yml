@@ -1,0 +1,36 @@
+name: Members — imagem e operadores
+
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'packages/members/Dockerfile'
+      - 'packages/members/scripts/journal*.ts'
+      - 'packages/members/scripts/journal-history/**'
+      - 'packages/members/qa/image-smoke.mjs'
+      - '.github/workflows/members-operational-image.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: members-operational-image-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: imagem-members-operacional
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir a imagem final do Members
+        run: docker build --progress=plain -f packages/members/Dockerfile -t sz-members-qa:operators .
+      - name: Conferir grafo, migrador, CLI e arquivos históricos sem banco ou rede
+        run: |
+          docker run --rm --network none --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=128m --memory 1536m --cpus 1 --pids-limit 128 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --mount "type=bind,source=$PWD/packages/members/qa,target=/qa,readonly" \
+            sz-members-qa:operators timeout 90s bun --no-env-file /qa/image-smoke.mjs

@@ -17,6 +17,7 @@ import type {
   TeacherWorkflowStatus,
 } from '../../../domain/ports/teacher-thread-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
+import { withLegacyConversationMutation } from './conversation-source-control'
 import type { Database } from './db'
 import { courses, teacherMessages, teacherThreadStaffReads, teacherThreads } from './schema'
 
@@ -28,10 +29,9 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
   constructor(private readonly db: Database) {}
 
   async setWorkflowStatus(id: string, status: TeacherWorkflowStatus) {
-    await this.db
-      .update(teacherThreads)
-      .set({ workflowStatus: status })
-      .where(eq(teacherThreads.id, id))
+    await withLegacyConversationMutation(this.db, async (tx) =>
+      tx.update(teacherThreads).set({ workflowStatus: status }).where(eq(teacherThreads.id, id)),
+    )
   }
 
   async ensureThread(input: EnsureThreadInput): Promise<string> {
@@ -51,7 +51,9 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
     // Recado GERAL: cada um é sua própria conversa (fora do UNIQUE) → sempre INSERT.
     if (input.contextType === 'general' || values.contextRef === null) {
       const id = randomUUID()
-      await this.db.insert(teacherThreads).values({ id, ...values })
+      await withLegacyConversationMutation(this.db, async (tx) =>
+        tx.insert(teacherThreads).values({ id, ...values }),
+      )
       return id
     }
     const contextRef = values.contextRef
@@ -59,7 +61,7 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
     // Entrega/Mural: 1 conversa por (aluno, contexto, ref). Serializa a criação
     // concorrente por advisory lock (padrão do submit do Estúdio) — o índice único
     // parcial é o backstop. Reusa a existente sem sobrescrever os denormalizados.
-    return this.db.transaction(async (tx) => {
+    return withLegacyConversationMutation(this.db, async (tx) => {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`tt:${values.userId}:${values.contextType}:${contextRef}`}, 0))`,
       )
@@ -82,7 +84,7 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
   }
 
   async appendMessage(input: AppendMessageInput): Promise<TeacherMessageRecord> {
-    return this.db.transaction(async (tx) => {
+    return withLegacyConversationMutation(this.db, async (tx) => {
       const record: TeacherMessageRecord = {
         id: input.messageId ?? randomUUID(),
         threadId: input.threadId,
@@ -254,29 +256,33 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
     userId: string,
     audience: CourseAudience,
   ): Promise<void> {
-    await this.db
-      .update(teacherThreads)
-      // O UPDATE bloqueia a linha: mensagens que entrarem DEPOIS ficam não-lidas;
-      // as que já entraram ficam lidas. Nunca usar o relógio da aplicação aqui.
-      .set({ studentLastReadAt: teacherThreads.lastMessageAt })
-      .where(
-        and(
-          eq(teacherThreads.id, threadId),
-          eq(teacherThreads.userId, userId),
-          eq(teacherThreads.audience, audience),
+    await withLegacyConversationMutation(this.db, async (tx) =>
+      tx
+        .update(teacherThreads)
+        // O UPDATE bloqueia a linha: mensagens que entrarem DEPOIS ficam não-lidas;
+        // as que já entraram ficam lidas. Nunca usar o relógio da aplicação aqui.
+        .set({ studentLastReadAt: teacherThreads.lastMessageAt })
+        .where(
+          and(
+            eq(teacherThreads.id, threadId),
+            eq(teacherThreads.userId, userId),
+            eq(teacherThreads.audience, audience),
+          ),
         ),
-      )
+    )
   }
 
   async markReadByTeacher(threadId: string, staffUserId: string): Promise<void> {
-    await this.db.execute(sql`
+    await withLegacyConversationMutation(this.db, async (tx) =>
+      tx.execute(sql`
       insert into ${teacherThreadStaffReads} (thread_id, staff_user_id, read_at)
       select ${teacherThreads.id}, ${staffUserId}::uuid, ${teacherThreads.lastMessageAt}
       from ${teacherThreads}
       where ${teacherThreads.id} = ${threadId}::uuid
       on conflict (thread_id, staff_user_id)
       do update set read_at = greatest(${teacherThreadStaffReads.readAt}, excluded.read_at)
-    `)
+    `),
+    )
   }
 
   async countUnreadForTeacher(staffUserId: string, audience?: CourseAudience): Promise<number> {
@@ -293,29 +299,32 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
   }
 
   async markAllReadByTeacher(staffUserId: string, filter?: MarkAllReadFilter): Promise<number> {
-    const where = and(
-      filter?.workflowStatus ? eq(teacherThreads.workflowStatus, filter.workflowStatus) : undefined,
-      this.unreadForStaffSql(staffUserId),
-      filter?.audience ? eq(teacherThreads.audience, filter.audience) : undefined,
-      filter?.contextType ? eq(teacherThreads.contextType, filter.contextType) : undefined,
-      filter?.courseId ? eq(teacherThreads.courseId, filter.courseId) : undefined,
-      filter?.userIds
-        ? or(
-            inArray(teacherThreads.userId, filter.userIds),
-            inArray(teacherThreads.accountId, filter.userIds),
-          )
-        : undefined,
-    )
-    // Contagem antes do upsert (o resultado do INSERT…SELECT não separa insert de update).
-    const [row] = await this.db
-      .select({ value: sql<number>`count(*)::int` })
-      .from(teacherThreads)
-      .where(where)
-    const updated = row?.value ?? 0
-    if (updated === 0) return 0
-    // Watermark = last_message_at da PRÓPRIA thread (nunca o relógio da aplicação —
-    // mensagens que entrarem depois seguem não-lidas; régua do markReadByTeacher).
-    await this.db.execute(sql`
+    return withLegacyConversationMutation(this.db, async (tx) => {
+      const where = and(
+        filter?.workflowStatus
+          ? eq(teacherThreads.workflowStatus, filter.workflowStatus)
+          : undefined,
+        this.unreadForStaffSql(staffUserId),
+        filter?.audience ? eq(teacherThreads.audience, filter.audience) : undefined,
+        filter?.contextType ? eq(teacherThreads.contextType, filter.contextType) : undefined,
+        filter?.courseId ? eq(teacherThreads.courseId, filter.courseId) : undefined,
+        filter?.userIds
+          ? or(
+              inArray(teacherThreads.userId, filter.userIds),
+              inArray(teacherThreads.accountId, filter.userIds),
+            )
+          : undefined,
+      )
+      // Contagem antes do upsert (o resultado do INSERT…SELECT não separa insert de update).
+      const [row] = await tx
+        .select({ value: sql<number>`count(*)::int` })
+        .from(teacherThreads)
+        .where(where)
+      const updated = row?.value ?? 0
+      if (updated === 0) return 0
+      // Watermark = last_message_at da PRÓPRIA thread (nunca o relógio da aplicação —
+      // mensagens que entrarem depois seguem não-lidas; régua do markReadByTeacher).
+      await tx.execute(sql`
       insert into ${teacherThreadStaffReads} (thread_id, staff_user_id, read_at)
       select ${teacherThreads.id}, ${staffUserId}::uuid, ${teacherThreads.lastMessageAt}
       from ${teacherThreads}
@@ -323,7 +332,8 @@ export class DrizzleTeacherThreadRepository implements TeacherThreadRepository {
       on conflict (thread_id, staff_user_id)
       do update set read_at = greatest(${teacherThreadStaffReads.readAt}, excluded.read_at)
     `)
-    return updated
+      return updated
+    })
   }
 
   /** "Há mensagem do ALUNO depois do watermark DESTE professor" (não-lido da Sala). */

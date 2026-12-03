@@ -45,6 +45,10 @@ import type {
   RefreshTokenRecord,
   RefreshTokenRepository,
 } from '../../src/domain/ports/refresh-token-repository.port'
+import type {
+  RegularSessionActor,
+  RegularSessionStepUpRepository,
+} from '../../src/domain/ports/regular-session-step-up-repository.port'
 import type { ListUsersFilter, UserRepository } from '../../src/domain/ports/user-repository.port'
 import {
   ProfileAggregate,
@@ -58,7 +62,10 @@ import {
   profileDetailsState,
 } from '../../src/domain/profile/profile-details'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
-import { EmailAlreadyInUseError } from '../../src/domain/user/user.errors'
+import {
+  AccountDeletionInProgressError,
+  EmailAlreadyInUseError,
+} from '../../src/domain/user/user.errors'
 
 /** Logger silencioso para os testes. */
 export const silentLogger: Logger = {
@@ -85,6 +92,7 @@ export const fakeHasher: PasswordHasher = {
 export class InMemoryUserRepository implements UserRepository {
   readonly byId = new Map<string, UserAggregate>()
   readonly profileIdsByAccount = new Map<string, string[]>()
+  readonly deletionPreparations = new Map<string, string[]>()
   readonly deletionReceipts = new Map<string, string[]>()
 
   async findById(id: string): Promise<UserAggregate | null> {
@@ -101,6 +109,7 @@ export class InMemoryUserRepository implements UserRepository {
   }
 
   async create(user: UserAggregate): Promise<void> {
+    if (this.deletionPreparations.has(user.id)) throw new AccountDeletionInProgressError()
     for (const existing of this.byId.values()) {
       if (existing.email === user.email) throw new EmailAlreadyInUseError()
     }
@@ -137,6 +146,7 @@ export class InMemoryUserRepository implements UserRepository {
   }
 
   async update(user: UserAggregate, expectedVersion: number): Promise<boolean> {
+    if (this.deletionPreparations.has(user.id)) throw new AccountDeletionInProgressError()
     const existing = this.byId.get(user.id)
     if (!existing || existing.version !== expectedVersion) return false
     // Como o SQL: o `update` nunca escreve a primeira entrada (só `markFirstSignIn`).
@@ -158,7 +168,11 @@ export class InMemoryUserRepository implements UserRepository {
     if (!user) return null
     user.changeStatus('blocked')
     this.byId.set(id, UserAggregate.restore(user.toSnapshot()))
-    return { profileIds: [...(this.profileIdsByAccount.get(id) ?? [])] }
+    const profileIds = this.deletionPreparations.get(id) ?? [
+      ...(this.profileIdsByAccount.get(id) ?? []),
+    ]
+    this.deletionPreparations.set(id, profileIds)
+    return { profileIds: [...profileIds] }
   }
 
   async findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null> {
@@ -194,6 +208,7 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
       impersonatorUserId: string | null
       impersonationWritable: boolean
       kidsContext: KidsSessionClaim | null
+      authenticatedAt: Date | null
     }
   >()
 
@@ -207,6 +222,11 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
         impersonatorUserId: input.impersonatorUserId ?? null,
         impersonationWritable: input.impersonationWritable ?? false,
         kidsContext: input.kidsContext ?? null,
+        // Espelha o adapter: só a família regular guarda a hora, e só ao nascer.
+        authenticatedAt:
+          input.kidsContext || input.impersonatorUserId || input.activeProfileId
+            ? null
+            : (input.authenticatedAt ?? null),
       }
       this.families.set(input.familyId, family)
     } else if (!family.impersonatorUserId && !family.kidsContext) {
@@ -221,6 +241,7 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
       familyId: input.familyId,
       familyExpiresAt: family.expiresAt,
       familyRevokedAt: family.revokedAt,
+      familyAuthenticatedAt: family.authenticatedAt,
       kidsContext: family.kidsContext,
       tokenHash: input.tokenHash,
       expiresAt: input.expiresAt,
@@ -242,6 +263,7 @@ export class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
           ...record,
           familyExpiresAt: family.expiresAt,
           familyRevokedAt: family.revokedAt,
+          familyAuthenticatedAt: family.authenticatedAt,
           impersonatorUserId: family.impersonatorUserId,
           impersonationWritable: family.impersonationWritable,
         }
@@ -602,6 +624,15 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
   /** `accounts` alimenta o LEFT JOIN do `searchWithAccount` (ausente → `account: null`). */
   constructor(private readonly accounts?: InMemoryUserRepository) {}
 
+  async canUseLegacySession(owner: ProfileOwner): Promise<boolean> {
+    // These fixtures only model legacy profiles. Canonical custody and history use real SQL tests.
+    const profile = await this.findById(owner.profileId)
+    return (
+      this.accountActive(owner.accountUserId) &&
+      Boolean(profile?.isSelectable && profile.belongsTo(owner.accountUserId))
+    )
+  }
+
   async searchWithAccount(
     filter: SearchProfilesFilter,
   ): Promise<{ items: ProfileWithAccountRow[]; total: number }> {
@@ -657,6 +688,14 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
 
   async listActiveByAccount(accountUserId: string): Promise<ProfileAggregate[]> {
     return (await this.listForParent(accountUserId)).filter((profile) => profile.isSelectable)
+  }
+
+  async listLegacyForSession(accountUserId: string, includePending: boolean) {
+    // Esta fixture representa somente perfis legados; custódia canônica é provada no PostgreSQL.
+    if (!this.accountActive(accountUserId)) return []
+    return includePending
+      ? this.listForParent(accountUserId)
+      : this.listActiveByAccount(accountUserId)
   }
 
   async findById(id: string): Promise<ProfileAggregate | null> {
@@ -955,5 +994,57 @@ export class FakeMessagingClient implements MessagingClient {
       throw new Error('messaging indisponível (fake)')
     }
     this.sent.push(input)
+  }
+}
+
+/**
+ * Confirmação de identidade da sessão regular em memória. Espelha o adapter: só a família
+ * regular própria e viva (sem Kids, suporte nem perfil ativo, com refresh vivo da conta, conta
+ * ativa e sem exclusão) aceita a nova hora, que nunca anda para trás.
+ */
+export class InMemoryRegularSessionStepUpRepository implements RegularSessionStepUpRepository {
+  constructor(
+    private readonly refresh: InMemoryRefreshTokenRepository,
+    private readonly users: InMemoryUserRepository,
+  ) {}
+
+  private current(actor: RegularSessionActor, at: Date) {
+    const family = this.refresh.families.get(actor.sessionId)
+    const user = this.users.byId.get(actor.userId)
+    if (
+      !family ||
+      family.userId !== actor.userId ||
+      !user?.isActive() ||
+      this.users.deletionPreparations.has(actor.userId) ||
+      this.users.deletionReceipts.has(actor.userId) ||
+      family.revokedAt ||
+      family.expiresAt.getTime() <= at.getTime() ||
+      family.kidsContext ||
+      family.impersonatorUserId
+    )
+      return null
+    const live = [...this.refresh.byId.values()].filter(
+      (token) =>
+        token.familyId === actor.sessionId &&
+        !token.rotatedAt &&
+        !token.revokedAt &&
+        token.expiresAt.getTime() > at.getTime(),
+    )
+    if (live.length === 0 || live.some((token) => token.activeProfileId !== null)) return null
+    const latest = Math.max(...live.map((token) => token.expiresAt.getTime()))
+    return { family, expiresAt: new Date(Math.min(family.expiresAt.getTime(), latest)) }
+  }
+
+  async isCurrent(actor: RegularSessionActor, at: Date): Promise<boolean> {
+    return this.current(actor, at) !== null
+  }
+
+  async confirm(actor: RegularSessionActor, at: Date) {
+    const current = Number.isFinite(at.getTime()) ? this.current(actor, at) : null
+    if (!current) return null
+    const previous = current.family.authenticatedAt
+    current.family.authenticatedAt =
+      previous && previous.getTime() > at.getTime() ? previous : new Date(at.getTime())
+    return { authenticatedAt: current.family.authenticatedAt, expiresAt: current.expiresAt }
   }
 }

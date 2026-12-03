@@ -3,7 +3,6 @@ import { isFamilyPlanOptionsView } from '../lib/family-plans'
 import { commerceActorOf } from '../routes/commerce'
 import type { AuthClient } from './clients'
 import type { GatewayModule } from './gateway'
-import type { ServiceRead } from './institution-enrollments'
 import type { SessionModule } from './session'
 
 /**
@@ -20,6 +19,11 @@ export interface FamilyPlanReadsDeps {
   auth: Pick<AuthClient, 'getMeReadonly'>
   audience: 'kids' | 'adult'
 }
+
+export type ServiceRead<T> =
+  | { kind: 'ok'; value: T }
+  | { kind: 'not-found' }
+  | { kind: 'unavailable' }
 
 export type FamilyPlanReads = ReturnType<typeof createFamilyPlanReads>
 

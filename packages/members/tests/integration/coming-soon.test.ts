@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
+import {
+  buildApp,
+  grantLifetime,
+  lessonBlockRevisionForTest,
+  quizRevisionForTest,
+  seedSampleCourse,
+} from '../helpers'
 
 /**
  * Bloco "em breve" (aula EM PRODUÇÃO): enquanto ele existe, a aula devolve SÓ o
@@ -107,11 +114,20 @@ describe('Bloco "em breve" (aula em produção)', () => {
   })
 
   test('a equipe também não conclui (o conteúdo ainda não foi visto por ninguém)', async () => {
-    const { app, lessonId } = seedComingSoon()
+    const { app, slug, lessonId } = seedComingSoon()
 
+    // A equipe abre a aula em PRÉVIA: lê tudo e não registra conclusão em aula nenhuma (403),
+    // antes mesmo de o portão do "em breve" (409 do aluno) ser consultado.
     const res = await complete(app, lessonId, staffHeaders)
-    expect(res.status).toBe(409)
-    expect((await readJson(res)).error.code).toBe('LESSON_COMING_SOON')
+    expect(res.status).toBe(403)
+    expect((await readJson(res)).error).toEqual({
+      code: 'FORBIDDEN',
+      message: 'A prévia da equipe não registra conclusão do aluno.',
+    })
+    expect((await getLesson(app, slug, lessonId, staffHeaders).then(readJson)).completed).toBe(
+      false,
+    )
+    expect((await getLesson(app, slug, lessonId).then(readJson)).completed).toBe(false)
   })
 
   test('aula JÁ concluída antes do bloco entrar não regride', async () => {
@@ -149,6 +165,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
     const res = await app.handle(new Request(path, { headers: authHeaders }))
     expect(res.status).toBe(404)
 
+    // Prévia da equipe: LER o material segue permitido (é como a autora confere a aula).
     const staff = await app.handle(new Request(path, { headers: staffHeaders }))
     expect(staff.status).toBe(200)
     expect((await readJson(staff)).storageRef).toBe(anexo.url)
@@ -161,6 +178,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
     const res = await app.handle(new Request(path, { headers: authHeaders }))
     expect(res.status).toBe(404)
 
+    // Prévia da equipe: LER o PDF segue permitido (é como a autora confere a aula).
     const staff = await app.handle(new Request(path, { headers: staffHeaders }))
     expect(staff.status).toBe(200)
     expect((await readJson(staff)).storageRef).toContain('r2priv:')
@@ -195,66 +213,73 @@ describe('Bloco "em breve" (aula em produção)', () => {
       new Request(`http://localhost/members/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, {
         method: 'POST',
         headers: authHeaders,
-        body: JSON.stringify({ answers: { q1: ['a'] } }),
+        body: JSON.stringify({
+          operationId: randomUUID(),
+          revision: await quizRevisionForTest(app, quizId),
+          answers: { q1: ['a'] },
+        }),
       }),
     )
     expect(res.status).toBe(404)
     expect(JSON.stringify(await readJson(res))).not.toContain('GABARITO SECRETO')
 
-    // A equipe segue conseguindo responder (é como a autora confere a aula). Sem este
-    // lado, tirar o `!privileged` do gate passaria batido.
+    // A prévia da equipe não registra tentativas nem aprovação do aluno.
     const staff = await app.handle(
       new Request(`http://localhost/members/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, {
         method: 'POST',
         headers: staffHeaders,
-        body: JSON.stringify({ answers: { q1: ['a'] } }),
+        body: JSON.stringify({
+          operationId: randomUUID(),
+          revision: await quizRevisionForTest(app, quizId),
+          answers: { q1: ['a'] },
+        }),
       }),
     )
-    expect(staff.status).toBe(200)
+    expect(staff.status).toBe(403)
   })
 
   test('ENTREGA do Estúdio numa aula em breve → 404 (não sobrescreve a entrega boa)', async () => {
-    const { app, courses, lessonId } = seedComingSoon()
+    const { app, courses, studioSubmissions, lessonId } = seedComingSoon()
     const studioId = randomUUID()
+    const project = (name: string, script: string) => ({
+      ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+      formatVersion: 2,
+      mode: 'blocks',
+      name,
+      files: { 'index.html': '', 'style.css': '', 'script.js': script },
+    })
     courses.blocks.push({
       id: studioId,
       lessonId,
       kind: 'studio',
       sortOrder: 6,
-      content: {
-        kind: 'studio',
-        initialProject: { formatVersion: 2, name: 'Jogo', files: { 'script.js': '// ...' } },
-      },
+      content: { kind: 'studio', initialProject: project('Jogo', '// ...') as never },
+    })
+    const submit = (headers: Record<string, string>, body: Record<string, unknown>) =>
+      app.handle(
+        new Request(
+          `http://localhost/members/lessons/${lessonId}/blocks/${studioId}/studio-submission`,
+          { method: 'POST', headers, body: JSON.stringify(body) },
+        ),
+      )
+    const command = async (name: string, script: string) => ({
+      operationId: randomUUID(),
+      revision: await lessonBlockRevisionForTest(app, studioId),
+      project: project(name, script),
     })
 
-    const res = await app.handle(
-      new Request(
-        `http://localhost/members/lessons/${lessonId}/blocks/${studioId}/studio-submission`,
-        {
-          method: 'POST',
-          headers: authHeaders,
-          body: JSON.stringify({
-            project: { name: 'Versão pior', files: { 'script.js': '// regressão' } },
-          }),
-        },
-      ),
-    )
+    const res = await submit(authHeaders, await command('Versão pior', '// regressão'))
     expect(res.status).toBe(404)
+    expect((await readJson(res)).error.code).toBe('STUDIO_BLOCK_NOT_FOUND')
 
-    // Lado da equipe (senão tirar o `!privileged` do gate passaria batido).
-    const staff = await app.handle(
-      new Request(
-        `http://localhost/members/lessons/${lessonId}/blocks/${studioId}/studio-submission`,
-        {
-          method: 'POST',
-          headers: staffHeaders,
-          body: JSON.stringify({
-            project: { formatVersion: 2, name: 'Conferindo', files: { 'script.js': '// ok' } },
-          }),
-        },
-      ),
-    )
-    expect(staff.status).toBe(200)
+    // O corpo antigo (sem o nonce da operação e a revisão do bloco) nem chega ao portão: 400.
+    const antigo = await submit(authHeaders, { project: project('Versão pior', '// regressão') })
+    expect(antigo.status).toBe(400)
+
+    // Lado da equipe: a prévia não registra entrega (nem numa aula em breve, nem fora dela).
+    const staff = await submit(staffHeaders, await command('Conferindo', '// ok'))
+    expect(staff.status).toBe(403)
+    expect(studioSubmissions.submissions).toEqual([])
   })
 
   test('payload da VITRINE de uma aula em breve → não elegível (não publica no Mural)', async () => {

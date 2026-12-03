@@ -1,5 +1,6 @@
 import { createAdultProfileRoutes } from './routes/adult-profile'
 import { createCommerceRoutes } from './routes/commerce'
+import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
 import 'server-only'
 import { sessionCookieNames } from './lib/cookies'
 import { paletteCookieName } from './lib/palette-cookie'
@@ -13,8 +14,7 @@ import { createCreationsRoutes } from './routes/creations'
 import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
-import { createInstitutionEnrollmentRoutes } from './routes/institution-enrollment'
-import { createInstitutionSpaceRoutes } from './routes/institution-space'
+import { createLearnerProfileRoutes } from './routes/learner-profile'
 import { createLiveRoutes } from './routes/live'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
@@ -39,10 +39,9 @@ import {
   createProfilesClient,
   type MembersAudience,
 } from './server/clients'
+import { createFamilyPlanAccountReads } from './server/family-plan-reads'
 import { createFamilyPlanReads } from './server/family-plans'
-import { createGatewayModule, publicAuthPost } from './server/gateway'
-import { createInstitutionEnrollmentReads } from './server/institution-enrollments'
-import { createInstitutionSpaceReads } from './server/institution-space'
+import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
@@ -56,7 +55,7 @@ export interface ShellConfig {
   cookieBase: string
   /** Vitrine do members deste app (`adult` | `kids`) — só afeta as LISTAGENS. */
   audience: MembersAudience
-  /** Nome do app p/ logs/erros (ex.: `@sistemazero/community`). */
+  /** Nome do app p/ logs/erros (ex.: `@sistemazero/familia`). */
   serviceName: string
 }
 
@@ -88,28 +87,16 @@ export function createShell(cfg: ShellConfig) {
   const profiles = createProfilesClient(gateway)
   const hub = createHubClient(gateway, { audience: cfg.audience })
   const media = createMediaModule({ session, gateway })
-  // A inscrição pelo código de uma instituição (lote 14): as leituras das páginas do Kids.
-  const institutionEnrollments = createInstitutionEnrollmentReads({
-    gateway,
-    publicPost: publicAuthPost,
-  })
-  // A área das instituições (lote 19): as leituras das páginas de `/instituicao` da comunidade
-  // adulta. No Kids nenhuma leitura vai à borda.
-  const institutionSpace = createInstitutionSpaceReads({ gateway, audience: cfg.audience })
-  // A Conta e a tela Planos (lote 15): a leitura do funil para as páginas do Kids.
-  const familyPlans = createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience })
+  // A Conta e a tela Planos (lote 15): os planos da conta pelo funil e as leituras diretas (o plano
+  // da família, as ofertas do plano pelo código e a da Comunidade Kids) para as páginas do Kids.
+  const familyPlans = {
+    ...createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience }),
+    ...createFamilyPlanAccountReads({ gateway }),
+  }
   const routes = {
+    learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
     ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
     ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
-    ...createInstitutionEnrollmentRoutes({
-      session,
-      gateway,
-      auth,
-      publicPost: publicAuthPost,
-      audience: cfg.audience,
-    }),
-    // A área das instituições (lote 19): as escritas e a exportação; no Kids, 404.
-    ...createInstitutionSpaceRoutes({ session, gateway, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),
@@ -141,6 +128,7 @@ export function createShell(cfg: ShellConfig) {
       members,
       session,
       palette: createPintaPaletteWrites({ gateway, session }),
+      pintaLessonDraftCommit: createPintaLessonDraftCommit({ gateway, session }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
     ...createStudioSealedWrites({ gateway, session }),
@@ -167,8 +155,6 @@ export function createShell(cfg: ShellConfig) {
     profiles,
     hub,
     media,
-    institutionEnrollments,
-    institutionSpace,
     familyPlans,
     routes,
   }

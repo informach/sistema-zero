@@ -1,12 +1,12 @@
-[upbeat, welcoming voice] Oi! Agora são as suas pedras que vão cair no jogo, girando.
+[upbeat, welcoming voice] Oi! Agora são as suas pedras que vão cair no jogo, animadas, com as crateras e as chamas mexendo.
 
 [engaging, energetic, conversational voice] No jogo pronto, cada pedra que nasce é um desenho do Pinta, com as crateras mudando.
 
 [engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[interested, animated voice] Repare: toda pedra nova já nasce girando.
+[interested, animated voice] Repare: toda pedra nova já nasce animada, com as crateras e as chamas mexendo.
 
-[curious] Cada pedra precisa aprender a girar sozinha?
+[curious] Cada pedra precisa aprender a se mexer sozinha?
 
 [engaging, energetic, conversational voice] Ela precisa ganhar a animação ao nascer. Você vai ver como nesta aula.
 
@@ -18,11 +18,11 @@
 
 [engaging, energetic, conversational voice] Agora há dois relógios: um decide quando nasce uma pedra, e o outro, quantos desenhos por segundo a pedra mostra.
 
-[engaging, energetic, conversational voice] Sabe uma fábrica de brinquedos? A esteira decide quando sai um brinquedo novo, e cada brinquedo que sai já ganha a sua corda para girar.
+[engaging, energetic, conversational voice] Sabe uma fábrica de brinquedos? A esteira decide quando sai um brinquedo novo, e cada brinquedo que sai já ganha a sua corda para se mexer.
 
-[engaging, energetic, conversational voice] No seu jogo, cada pedra nasce com o nome pedra, ganha a animação girando e a caixa de 100 por cento, do tamanho da pedra inteira.
+[engaging, energetic, conversational voice] No seu jogo, cada pedra nasce com o nome pedra e ganha a animação chamas, com as crateras e as chamas mexendo, e a caixa de 100 por cento, do tamanho da pedra inteira.
 
-[curious] E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?
+[curious] E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?
 
 [engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
 
@@ -31,6 +31,8 @@
 [long pause]
 
 [engaging, energetic, conversational voice] Agora é a vez das pedras. A sua pedra chegou aos materiais com o nome minha-pedra, em quadros de 64 por 64.
+
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Estúdio ocupar a tela toda.
 
 [confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
@@ -60,6 +62,8 @@
 
 [confident, clear, unhurried voice] Depois de chamado, escreva pedra. Com um nome, cada pedra que nasce pode ganhar a animação e a caixa logo em seguida.
 
+[confident, clear, unhurried voice] Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois, faça o mesmo para ele voltar.
+
 [confident, clear, unhurried voice] No fim do bloco, troque asteroide-rocha-lunar por minha-pedra. A largura e a altura continuam 48.
 
 [upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. As pedras são as suas, mas espremidas: a folha ainda não foi usada.
@@ -82,11 +86,11 @@
 
 [confident, clear, unhurried voice] Logo abaixo de No grupo asteroides criar um sprite chamado pedra, ainda dentro do Se jogando, encaixe Animar sprite, de Jogo 2D, Sprites e Animação.
 
-[confident, clear, unhurried voice] Troque heroi por pedra e andar por folhaPedra. Na animação, escolha girando.
+[confident, clear, unhurried voice] Troque heroi por pedra e andar por folhaPedra. Na animação, clique em Escolher e escolha chamas, o nome que veio do Pinta.
 
 [interested, animated voice] Agora há dois relógios: o A cada 1.5 segundos decide quando nasce uma pedra, e a animação decide quantos desenhos por segundo cada pedra mostra.
 
-[upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. Cada pedra nasce animada, com as crateras mudando.
+[upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. Cada pedra nasce animada, com as crateras e as chamas mexendo.
 
 [reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: logo abaixo do bloco que cria a pedra, no mesmo Se jogando, o Animar sprite pedra usa a folha folhaPedra, do quadro 0 ao 1.
 

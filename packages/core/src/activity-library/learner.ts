@@ -1,0 +1,96 @@
+import { z } from 'zod'
+import { IdentityUuidSchema } from '../identity'
+import {
+  ActivityPublicationContentSchema,
+  ActivityStepSchema,
+  ActivityVariantSchema,
+} from './content'
+import { ActivityProjectRefSchema } from './materials'
+
+const variant = ActivityVariantSchema.unwrap().shape
+const step = ActivityStepSchema.unwrap().shape
+
+/** The student response is a separate allowlist, not an editorial document with fields hidden in CSS. */
+export const LearnerActivityContentSchema = z
+  .strictObject({
+    title: z.string().trim().min(1).max(160),
+    variantId: IdentityUuidSchema,
+    variantTitle: variant.title,
+    devices: variant.devices,
+    format: variant.format,
+    estimatedMinutes: variant.estimatedMinutes,
+    startingInstructions: z.string().trim().min(1).max(4_000),
+    objectives: z
+      .array(
+        z
+          .strictObject({
+            id: IdentityUuidSchema,
+            observableResult: z.string().trim().min(1).max(4_000),
+          })
+          .readonly(),
+      )
+      .min(1)
+      .max(20)
+      .readonly(),
+    criteria: z
+      .array(
+        z
+          .strictObject({ id: IdentityUuidSchema, statement: z.string().trim().min(1).max(4_000) })
+          .readonly(),
+      )
+      .min(1)
+      .max(40)
+      .readonly(),
+    baseline: ActivityProjectRefSchema,
+    steps: z
+      .array(
+        z
+          .strictObject({
+            id: step.id,
+            title: step.title,
+            learnerDocument: step.learnerDocument,
+            workspace: step.workspace,
+            criterionIds: step.criterionIds,
+            assets: step.assets,
+          })
+          .readonly(),
+      )
+      .min(2)
+      .max(64)
+      .readonly(),
+  })
+  .readonly()
+export type LearnerActivityContent = z.infer<typeof LearnerActivityContentSchema>
+
+/** Caller must first resolve publication, license, audience, variant and current learner policy. */
+export function toLearnerActivityContent(
+  input: unknown,
+  variantId: string,
+): LearnerActivityContent | null {
+  const content = ActivityPublicationContentSchema.parse(input),
+    selectedId = IdentityUuidSchema.parse(variantId)
+  const selected = content.variants.find((item) => item.id === selectedId)
+  if (!selected) return null
+  return LearnerActivityContentSchema.parse({
+    title: content.title,
+    variantId: selected.id,
+    variantTitle: selected.title,
+    devices: selected.devices,
+    format: selected.format,
+    estimatedMinutes: selected.estimatedMinutes,
+    startingInstructions: content.startingInstructions,
+    objectives: content.objectives.map(({ id, observableResult }) => ({ id, observableResult })),
+    criteria: content.criteria.map(({ id, statement }) => ({ id, statement })),
+    baseline: selected.baseline,
+    steps: selected.steps.map(
+      ({ id, title, learnerDocument, workspace, criterionIds, assets }) => ({
+        id,
+        title,
+        learnerDocument,
+        workspace,
+        criterionIds,
+        assets,
+      }),
+    ),
+  })
+}

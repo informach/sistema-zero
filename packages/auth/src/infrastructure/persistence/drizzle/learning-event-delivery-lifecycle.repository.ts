@@ -1,0 +1,108 @@
+import {
+  canonicalLearningEventDeliveryLifecycle,
+  type LearningEventDeliveryLifecycle,
+  type LearningEventDeliveryLifecycleRecord,
+  type LearningEventDeliveryLifecycleRequest,
+  LearningEventDeliveryLifecycleRequestSchema,
+  LearningEventDeliveryLifecycleSchema,
+} from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
+import { sql } from 'drizzle-orm'
+import type { LearningEventDeliveryLifecycleRepository } from '../../../domain/ports/learning-event-delivery-lifecycle.port'
+import { LearningEventDeliveryLifecycleUnavailableError } from '../../../domain/profile/learning-event-delivery-lifecycle.errors'
+import type { Database } from './db'
+import { readLearnerProfileLifecycleFacts } from './learner-profile-lifecycle'
+import {
+  readLearnerProfileRegistrationFacts,
+  readLearningAccountLifecycleFacts,
+} from './learning-event-lifecycle-facts'
+
+/** Fonte factual privada: nenhum SID histórico, job fictício ou licença é produzido aqui. */
+export class DrizzleLearningEventDeliveryLifecycleRepository
+  implements LearningEventDeliveryLifecycleRepository
+{
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date,
+  ) {}
+  async read(
+    input: LearningEventDeliveryLifecycleRequest,
+  ): Promise<LearningEventDeliveryLifecycle> {
+    const request = LearningEventDeliveryLifecycleRequestSchema.parse(input),
+      started = this.clock().getTime(),
+      deadline = started + 2000
+    let last = started
+    const assertCurrent = () => {
+      const at = this.clock().getTime()
+      if (![started, at].every(Number.isFinite) || at < last || at >= deadline)
+        throw new LearningEventDeliveryLifecycleUnavailableError()
+      last = at
+      return at
+    }
+    assertCurrent()
+    try {
+      const result = await this.db.transaction(
+        async (tx) => {
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${Math.max(1, deadline - assertCurrent())}ms`},true)`,
+          )
+          const profileIds = request.subjects.flatMap((subject) =>
+              subject.kind === 'learner_profile' ? [subject.profileId] : [],
+            ),
+            accountIds = request.subjects.flatMap((subject) =>
+              subject.kind === 'adult_account' ? [subject.accountId] : [],
+            ),
+            profileRows = await readLearnerProfileLifecycleFacts(tx, profileIds)
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${Math.max(1, deadline - assertCurrent())}ms`},true)`,
+          )
+          const registrationRows = await readLearnerProfileRegistrationFacts(tx, profileIds)
+          await tx.execute(
+            sql`select set_config('statement_timeout',${`${Math.max(1, deadline - assertCurrent())}ms`},true)`,
+          )
+          const accountRows = await readLearningAccountLifecycleFacts(tx, accountIds),
+            registrations = new Map(registrationRows.map((row) => [row.profileId, row.kind])),
+            profiles = new Map(
+              profileRows.map((row) => [
+                row.profileId,
+                row.profile
+                  ? {
+                      ...row.profile,
+                      registrationKind: registrations.get(row.profileId) ?? 'unproven',
+                    }
+                  : null,
+              ]),
+            ),
+            accounts = new Map(
+              accountRows.map((row) => [
+                row.accountId,
+                { active: row.active, createdAt: row.createdAt },
+              ]),
+            ),
+            records: LearningEventDeliveryLifecycleRecord[] = request.subjects.map((subject) =>
+              subject.kind === 'adult_account'
+                ? { ...subject, account: accounts.get(subject.accountId) ?? null }
+                : { ...subject, profile: profiles.get(subject.profileId) ?? null },
+            ),
+            frame = LearningEventDeliveryLifecycleSchema.parse({
+              source: 'auth-learning-event-delivery-lifecycle-v1',
+              request,
+              records,
+              checkedAt: new Date(started).toISOString(),
+              validUntil: new Date(deadline).toISOString(),
+              snapshotHash: sha256Hex(
+                canonicalLearningEventDeliveryLifecycle({ request, records }),
+              ),
+            })
+          assertCurrent()
+          return frame
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      )
+      assertCurrent()
+      return result
+    } catch {
+      throw new LearningEventDeliveryLifecycleUnavailableError()
+    }
+  }
+}

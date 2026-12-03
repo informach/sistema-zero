@@ -29,12 +29,6 @@ export interface MemberProxyConfig {
    */
   publicPaths?: string[]
   /**
-   * Prefixos cuja ida ao login (sem sessão, só no adulto) leva o destino em `?voltar=` (lote 19:
-   * `/instituicao`). O login confere o caminho de novo pela régua dele (`safeReturnPath`).
-   * Ausente = `/login` pelado, como sempre.
-   */
-  loginReturnPrefixes?: string[]
-  /**
    * Gate de PERFIL (estilo Netflix — só o kids usa). Quando setado (ex.: `/perfis`),
    * uma sessão da CONTA (sem a claim `pfl`) acessando a área de aprender é
    * redirecionada para ESTA rota (escolher um perfil); a própria rota e suas
@@ -254,7 +248,7 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
    * estudo para a do aluno, as duas com o `next` interno preservado.
    */
   async function redirectWithoutSession(req: NextRequest): Promise<NextResponse> {
-    if (!cfg.kidsAccess) return redirectToLogin(req, cfg.loginReturnPrefixes)
+    if (!cfg.kidsAccess) return redirectToLogin(req)
     const { pathname } = req.nextUrl
     if (pathname === '/') {
       const device = req.cookies.get(studyDeviceCookieOf(accessCookie))?.value
@@ -335,15 +329,9 @@ function isAccessExpired(token: string | undefined): boolean {
   }
 }
 
-function redirectToLogin(req: NextRequest, returnPrefixes: readonly string[] = []): NextResponse {
+function redirectToLogin(req: NextRequest): NextResponse {
   const url = req.nextUrl.clone()
-  const back = `${url.pathname}${url.search}`
-  const keep = returnPrefixes.some((p) => url.pathname === p || url.pathname.startsWith(`${p}/`))
   url.pathname = '/login'
-  if (keep) {
-    url.search = ''
-    url.searchParams.set('voltar', back)
-  }
   return NextResponse.redirect(url)
 }
 

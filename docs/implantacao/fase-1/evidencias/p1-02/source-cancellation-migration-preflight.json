@@ -1,0 +1,80 @@
+{
+  "migration": "0185_heavy_prima",
+  "classification": "schema-only; one terminal cancellation table; existing operation ledger and capacity counter preserved; no active-table change/backfill",
+  "observations": [
+    {
+      "environment": "staging",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "service": "members",
+      "commit": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "observedAt": "2026-12-01T00:19:12.647Z",
+      "mode": "read-only; schema and migration metadata only",
+      "result": {
+        "server": [
+          {
+            "version": "180006",
+            "hash_probe": "d149d77e22f1c9957927f318878087cc853726ffdb515e5f55264c4587b58ad4"
+          }
+        ],
+        "tables": [],
+        "dependencies": [
+          {
+            "tablename": "access_grant_sources"
+          },
+          {
+            "tablename": "access_rights_operations"
+          },
+          {
+            "tablename": "profile_allocations"
+          }
+        ],
+        "migrations": [
+          {
+            "hash": "aef67314892be5c332fcb9c8f2a2717374b4fca9352fbc02175655f55748ba61",
+            "created_at": "1796007636916"
+          },
+          {
+            "hash": "501c903ab575c91550b2523941f2a61d94183929d60000646e69dec4f244320b",
+            "created_at": "1796006922326"
+          },
+          {
+            "hash": "15a4acb909790b4c8eb84f378547e11a66f45e46e960b01c15ac8728597bb563",
+            "created_at": "1795966503690"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "production",
+      "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "service": "members",
+      "commit": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "observedAt": "2026-12-01T00:19:16.045Z",
+      "mode": "read-only; schema and migration metadata only",
+      "result": {
+        "server": [
+          {
+            "version": "180006",
+            "hash_probe": "d149d77e22f1c9957927f318878087cc853726ffdb515e5f55264c4587b58ad4"
+          }
+        ],
+        "tables": [],
+        "dependencies": [],
+        "migrations": [
+          {
+            "hash": "d3a454a6de42f718ad80e805ac3aa805523742ba04ec441c9b4a8890f679b3e6",
+            "created_at": "1796067137600"
+          },
+          {
+            "hash": "1af88396b166b2625de93b8d32d67c4d198633dda825cf1a81d575603ddb1877",
+            "created_at": "1795400000000"
+          },
+          {
+            "hash": "9c03a417c47fec73da6388c9c5f8d1ba4f29e65cc235377826fca03750006316",
+            "created_at": "1795388165761"
+          }
+        ]
+      }
+    }
+  ]
+}

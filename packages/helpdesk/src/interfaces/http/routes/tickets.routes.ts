@@ -5,13 +5,14 @@ import type { TicketAiService } from '../../../application/ai/ticket-ai.service'
 import type { ReplyService } from '../../../application/tickets/reply.service'
 import type { TicketService } from '../../../application/tickets/ticket.service'
 import { TicketNotFoundError } from '../../../domain/helpdesk-errors'
-import { assertInternalCaller, requireStaff, resolveActor } from '../auth'
+import { assertInternalCaller, requireStaff, resolveActor, resolveTicketViewer } from '../auth'
 import {
   DeliveryDiscardBody,
   DeliveryParams,
   IdParams,
   NoteBody,
   ReplyBody,
+  TicketExclusionBody,
   TicketPatchBody,
   TicketsQuery,
 } from '../dtos'
@@ -30,14 +31,19 @@ export interface TicketsRoutesDeps {
 export function ticketsRoutes(deps: TicketsRoutesDeps) {
   return (
     new Elysia()
-      .onBeforeHandle(({ headers }) => {
+      .onBeforeHandle(async ({ headers, params }) => {
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
         requireStaff(headers, deps.requireStaffEnabled)
+        // P1-14: caso protegido só para admin não afastado, em TODA rota por id.
+        const id = (params as { id?: string } | undefined)?.id
+        if (id) await deps.tickets.assertReadable(id, resolveTicketViewer(headers))
       })
       .get(
         '/helpdesk/tickets',
-        ({ query }) =>
+        ({ headers, query }) =>
           deps.tickets.list({
+            viewer: resolveTicketViewer(headers),
+            protection: query.protection,
             handlingMode: query.handlingMode,
             status: query.status,
             category: query.category,
@@ -52,7 +58,9 @@ export function ticketsRoutes(deps: TicketsRoutesDeps) {
         { query: TicketsQuery },
       )
       // ANTES de `/:id` (rota estática vence a paramétrica; o `stats` nunca casa o UUID).
-      .get('/helpdesk/tickets/stats', () => deps.tickets.stats())
+      .get('/helpdesk/tickets/stats', ({ headers }) =>
+        deps.tickets.stats(resolveTicketViewer(headers)),
+      )
       .get('/helpdesk/tickets/:id/runs', ({ params }) => deps.answers.runs.byTicket(params.id), {
         params: IdParams,
       })
@@ -163,6 +171,12 @@ export function ticketsRoutes(deps: TicketsRoutesDeps) {
         { params: IdParams, body: NoteBody },
       )
       // IA on-demand: re-classifica/resume (síncrono, sem depender do worker).
+      .post(
+        '/helpdesk/tickets/:id/exclusions',
+        ({ headers, params, body }) =>
+          deps.tickets.exclude(resolveTicketViewer(headers), params.id, body),
+        { params: IdParams, body: TicketExclusionBody },
+      )
       .post('/helpdesk/tickets/:id/summarize', ({ params }) => deps.ai.summarize(params.id), {
         params: IdParams,
       })

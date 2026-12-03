@@ -1,36 +1,20 @@
-import { MESH_SKIN_LABELS, type SceneId, STAGE_TARGET, TIMED_BRIDGE, TIMED_SHIELD } from './actions'
-import {
-  FOLHA_DA_NAVE,
-  LUPA,
-  type MirrorAxis,
-  type OnionFireZone,
-  onionFireZone,
-  sheetCropCell,
-} from './atelie'
+import { type SceneId, STAGE_TARGET, TIMED_BRIDGE, TIMED_SHIELD } from './actions'
+
 import { castText, decimal, numero, quantos, type SceneCast, sceneCenario } from './cast'
 import type { SceneCenarioId } from './cenario'
-import {
-  PARADA_DO_SALTO,
-  sceneBrainLabel,
-  sceneDescriptionSays,
-  scenePickLetter,
-  scenePickPath,
-  TOPO_DO_SALTO,
-} from './engine'
+import { PARADA_DO_SALTO, sceneDescriptionSays, TOPO_DO_SALTO } from './engine'
 import { JEITO_CENAS } from './jeito'
 import { isJeitoSceneId } from './jeito/ids'
-import { CONTACT_HEARTS, cameraWindow, contactTouching, rechargeWords } from './nucleo'
+
 import { emCamadas, type ScenePilha } from './pilha'
 import {
   bossHealthCanAdvance,
   bossHealthDown,
-  DELTA_RACE,
   enemyFireOver,
   enemyFirePlace,
   enemyFireX,
   HITBOX_DINO_SIZE,
   lighthouseWalkGone,
-  MESH_POINTS,
   numberLineAnswer,
   SCREEN_READER_EMPTY,
   type SceneState,
@@ -40,8 +24,6 @@ import {
   sceneDrawingsGap,
   spreadShotHits,
   timedShieldOver,
-  UNIQUE_NAME_WARNINGS,
-  uniqueNamesWarning,
 } from './state'
 
 /** "2, 5, 8 e 11": os segundos das pedras do escudo temporário, como a criança lê. */
@@ -95,15 +77,6 @@ const liga = (on: boolean, genero: 'm' | 'f') =>
   genero === 'm' ? (on ? 'ligado' : 'desligado') : on ? 'ligada' : 'desligada'
 
 /**
- * ⚠️ "falta 0,5 s" / "faltam 2 s", abaixo de 2 no singular (review do lote 2). Morava no motor como
- * legenda de cada quadro da `cooldown`; desde o lote 5 do Raio-X é a SITUAÇÃO que diz quanto falta.
- */
-function faltaDaRecarga(segundos: number): string {
-  const n = Number(segundos.toFixed(1))
-  return `${n < 2 ? 'falta' : 'faltam'} ${decimal(n)} s`
-}
-
-/**
  * Quantos Dinos a tela do `draw-loop` mostra AGORA. Zero quando a limpeza apagou e ninguém
  * desenhou (`render.empty`).
  *
@@ -129,31 +102,12 @@ export function screenReaderSays(state: SceneState): { goal: boolean; control: b
   if (!said || said === SCREEN_READER_EMPTY) return null
   return sceneDescriptionSays(said.replace(/^Tela do jogo\.\s*/, ''))
 }
-/** As três alturas de onde a câmera do 3D pode olhar. */
-const ALTURA: Record<number, string> = { 0: 'por baixo', 1: 'no meio', 2: 'por cima' }
 /**
  * ⚠️ A segunda cópia da régua das faces do cubo (`faces`) SAIU daqui no lote 2 do Raio-X
  * (16/09/2026): a faixa e a frase deixaram de dizer quantas cores a câmera vê, porque contar é a
  * tarefa da criança. A régua única é a do motor (`facesAVista`), que o palco também usa.
  */
 const TELA: Record<string, string> = { start: 'Início', playing: 'Jogando', end: 'Fim' }
-/* ── O ateliê (lote 5 do Raio-X) ─────────────────────────────────────────────────────────────── */
-/** O que o fantasma deixa ver nas duas pontas do fogo. */
-const FOGO_CRESCEU: Record<OnionFireZone, string> = {
-  quase: 'quase nada',
-  pouco: 'um pouco',
-  passou: 'passou do quadro',
-}
-/** Os dois espelhos do Pinta, com o nome curto do botão (e os dois juntos: são duas chaves). */
-const ESPELHO: Record<'off' | MirrorAxis, string> = {
-  off: 'desligado',
-  x: 'lado a lado',
-  y: 'cima e baixo',
-  xy: 'os dois',
-}
-const modoDoEspelho = (state: SceneState): 'off' | MirrorAxis =>
-  state.mirror.on ? state.mirror.axis : 'off'
-const LADO: Record<'left' | 'right', string> = { left: 'esquerda', right: 'direita' }
 /** Onde a partida está, como começo de frase. */
 const ONDE: Record<string, string> = {
   start: 'Na tela de início',
@@ -256,42 +210,7 @@ function leituras(
           tone: numberLineAnswer(state.numberLine) ? 'a' : 'alert',
         },
       ]
-    case 'unique-names': {
-      const warning = uniqueNamesWarning(state.uniqueNames)
-      return [
-        {
-          label: 'criador nave',
-          value: state.uniqueNames.topPresent ? 'presente' : 'retirado',
-          tone: 'a',
-        },
-        { label: 'nome da folha', value: state.uniqueNames.bottomName || 'vazio', tone: 'b' },
-        {
-          label: 'prévia',
-          value: warning ? 'parada na última versão' : 'voando',
-          tone: warning ? 'alert' : 'plain',
-        },
-      ]
-    }
-    case 'motion-amount':
-      return [
-        { label: 'cratera anda', value: String(state.motionAmount.crater), tone: 'a' },
-        { label: 'pedra inteira anda', value: String(state.motionAmount.body), tone: 'b' },
-        {
-          label: 'Prévia',
-          value: state.motionAmount.playing ? 'tocando · 8 por segundo' : 'parada',
-          tone: 'plain',
-        },
-      ]
-    case 'two-clocks':
-      return [
-        { label: 'pedras que nasceram', value: String(state.twoClocks.born), tone: 'a' },
-        { label: 'nascimento', value: `a cada ${state.twoClocks.birthEvery} quadros`, tone: 'b' },
-        {
-          label: 'giro',
-          value: `${state.twoClocks.animationRate} desenhos por segundo`,
-          tone: 'plain',
-        },
-      ]
+
     case 'copy-vs-original':
       return [
         { label: 'jogo da aula', value: state.copies.lessonColor, tone: 'a' },
@@ -358,30 +277,7 @@ function leituras(
         },
       ]
     }
-    case 'published-copy':
-      return [
-        { label: 'seu projeto', value: state.copies.projectColor, tone: 'a' },
-        { label: 'publicações no Mural', value: String(state.copies.posts.length), tone: 'b' },
-        {
-          label: 'última publicação',
-          value: state.copies.posts.at(-1)?.color ?? 'nenhuma',
-          tone: 'plain',
-        },
-      ]
-    case 'same-rules-new-skin':
-      return [
-        {
-          label: 'tema',
-          value: { space: 'nave', road: 'carrinho', sea: 'submarino' }[state.skinGame.theme],
-          tone: 'a',
-        },
-        {
-          label: 'regra de atirar',
-          value: state.skinGame.shootEnabled ? 'ligada' : 'desligada',
-          tone: state.skinGame.shootEnabled ? 'b' : 'alert',
-        },
-        { label: 'vidas', value: String(state.skinGame.lives), tone: 'plain' },
-      ]
+
     case 'once-vs-always':
       return [
         {
@@ -444,74 +340,7 @@ function leituras(
     // ⚠️⚠️ O ateliê com as palavras do Pinta (lote 5 do Raio-X): Prévia, Velocidade em quadros por
     // segundo, Espelho lado a lado, Preenchimento, Contorno e Sem cor. A faixa diz o ESTADO dos
     // controles e nunca o que o desenho virou.
-    case 'frames':
-      return [
-        { label: 'quadro', value: `${state.animation.frame} de 2`, tone: 'a' },
-        {
-          label: 'velocidade',
-          value: `${quantos(state.animation.rate, 'quadro', 'quadros')} por segundo`,
-          tone: 'b',
-        },
-        // ⚠️ A prévia parada NÃO é alerta: é onde a cena começa e onde a criança DEVE ficar para
-        // ver os dois desenhos parados.
-        { label: 'prévia', value: state.animation.playing ? 'tocando' : 'parada', tone: 'plain' },
-      ]
-    case 'onion-skin':
-      return [
-        { label: 'quadro', value: `${state.animation.frame} de 2`, tone: 'a' },
-        // ⚠️ Sem o tom de alerta (lote 5): o fantasma desligado é a primeira metade da comparação, e
-        // o vermelho respondia a previsão ("dá para saber sem ver o quadro 1?").
-        { label: 'fantasma', value: state.animation.onion ? 'ligado' : 'desligado', tone: 'b' },
-        // ⚠️⚠️ Sem número NENHUM com o fantasma desligado (lote 5): "passo do quadro 2 52" dava a
-        // medida que a cena diz que não dá para saber. Com o fogo 1 à vista, o que se vê nas pontas.
-        ...(state.animation.onion && state.animation.frame === 2
-          ? [
-              {
-                label: 'o fogo 2 cresceu',
-                value: FOGO_CRESCEU[onionFireZone(state.animation.shift)],
-                tone: 'plain' as const,
-              },
-            ]
-          : []),
-      ]
-    case 'symmetry':
-      // ⚠️⚠️ Os GESTOS, e não as marcas (consertos do review da onda B do lote 5, B4): "você pintou 3 · no
-      // papel 4" não subia quando a criança pintava de novo a mesma peça, e "no papel" contava traços
-      // enquanto o desenho contava quadradinhos.
-      return [
-        { label: 'espelho', value: ESPELHO[modoDoEspelho(state)], tone: 'a' },
-        { label: 'seus traços', value: String(state.mirror.strokes), tone: 'b' },
-        { label: 'cópias do espelho', value: String(state.mirror.copies), tone: 'plain' },
-      ]
-    case 'pixel-vector':
-      return [
-        // ⚠️ "Aproximar", o nome do controle, e UMA lupa para as duas pedras (lote 5).
-        { label: 'aproximar', value: quantos(state.pixels.zoom, 'vez', 'vezes'), tone: 'a' },
-        // ⚠️ De perto ou de longe, e não o que a borda virou: a borda está no desenho.
-        {
-          label: 'as duas pedras',
-          value: state.pixels.zoom >= LUPA.perto ? 'de perto' : 'de longe',
-          tone: 'b',
-        },
-      ]
-    case 'sheet-vs-sprite': {
-      const { width, size, cell, loaded } = state.sheet
-      return [
-        // ⚠️ O jogo abre VAZIO (consertos do review da onda B do lote 5, A4): nenhum recorte ainda.
-        { label: 'recorte', value: loaded ? `${width} por 32` : 'nenhum', tone: 'a' },
-        { label: 'no jogo', value: `${size} por ${size}`, tone: 'b' },
-        // O quadro só existe com o recorte do tamanho de um quadro.
-        ...(loaded && width === FOLHA_DA_NAVE.quadro
-          ? [
-              {
-                label: 'quadro',
-                value: `${sheetCropCell(cell, width)} de 2`,
-                tone: 'plain' as const,
-              },
-            ]
-          : []),
-      ]
-    }
+
     case 'lives':
       return [
         { label: 'vidas', value: String(state.lifeline.lives), tone: 'a' },
@@ -871,18 +700,7 @@ function leituras(
         },
         { label: 'quadros', value: String(state.drive.ticks), tone: 'plain' },
       ]
-    case 'hold-vs-press':
-      // ⚠️ Os PASSOS desde que a tecla afundou (lote 5 do Raio-X), e não a posição: "está apertada? 40"
-      // respondia uma pergunta com um lugar da pista.
-      return [
-        { label: 'de cima', value: quantos(state.input.pressSteps, 'passo', 'passos'), tone: 'a' },
-        { label: 'de baixo', value: quantos(state.input.holdSteps, 'passo', 'passos'), tone: 'b' },
-        {
-          label: 'a tecla',
-          value: state.input.holding ? 'segurada' : 'solta',
-          tone: state.input.holding ? 'alert' : 'plain',
-        },
-      ]
+
     case 'variable':
       return [
         {
@@ -897,242 +715,10 @@ function leituras(
         },
         { label: 'mudanças', value: String(state.box.changes), tone: 'plain' },
       ]
-    case 'group-loop':
-      return [
-        // ⚠️⚠️ Os TRÊS números medidos, com "?" até medir (consertos do review da onda B do lote 5): eles
-        // são a comparação, e a 390 px só existiam no desenho, a ~8 px. "medidos 3 de 3" não comparava nada.
-        {
-          label: 'medidas',
-          value: state.hunt.measured.map((d, i) => `${i + 1}º ${d > 0 ? d : '?'}`).join(', '),
-          tone: 'a',
-        },
-        {
-          label: 'escolhido',
-          value: state.hunt.chosen ? `o ${state.hunt.chosen}º` : 'nenhum',
-          tone: 'b',
-        },
-        { label: 'laço', value: liga(state.hunt.auto, 'm'), tone: 'plain' },
-      ]
-    case 'enemy-type':
-      // ⚠️ O modo da cópia no lugar de "nasceram" (lote 5 do Raio-X): quantos nasceram, a frase e o
-      // palco contam, e a regra que decide se os antigos mudam precisa estar à vista.
-      return [
-        { label: 'velocidade na ficha', value: String(state.blueprint.speed), tone: 'a' },
-        { label: 'vida na ficha', value: String(state.blueprint.life), tone: 'b' },
-        {
-          label: 'o cacto',
-          value: state.blueprint.copy ? 'copia a ficha ao nascer' : 'lê a ficha',
-          tone: 'plain',
-        },
-      ]
-    case 'camera': {
-      // ⚠️ O pedaço que a tela MOSTRA agora, com a MESMA conta do palco (`cameraWindow`).
-      // ⚠️ Sem o vermelho na câmera parada (lote 5 do Raio-X): em alerta desde a abertura, ele dizia
-      // "câmera parada é o problema" embaixo da previsão que pergunta o que acontece com ela parada.
-      const janela = cameraWindow(state.view.heroX, state.view.follow)
-      return [
-        { label: 'o Dino no mundo', value: String(state.view.heroX), tone: 'a' },
-        { label: 'a tela mostra', value: `${janela} a ${janela + STAGE_TARGET.width}`, tone: 'b' },
-        {
-          label: 'câmera',
-          value: state.view.follow ? 'segue o Dino' : 'parada',
-          tone: 'plain',
-        },
-      ]
-    }
-    case 'contact':
-      // ⚠️⚠️ As DUAS pistas lado a lado (lote 5 do Raio-X): a Escolha da pergunta saiu, e a faixa conta
-      // quantos corações cada regra tirou. A distância é a dos DESENHOS (0 é encostado).
-      return [
-        { label: 'distância', value: String(state.hit.distance), tone: 'plain' },
-        {
-          label: 'em cima',
-          value: `${quantos(CONTACT_HEARTS - state.hit.top, 'coração', 'corações')} a menos`,
-          tone: 'a',
-        },
-        {
-          label: 'embaixo',
-          value: `${quantos(CONTACT_HEARTS - state.hit.bottom, 'coração', 'corações')} a menos`,
-          tone: 'b',
-        },
-      ]
-    case 'cooldown':
-      return [
-        // ⚠️ A recarga em PALAVRA (lote 5 do Raio-X): "0.5s" e "1.0s" não eram número de escola.
-        { label: 'recarga', value: rechargeWords(state.weapon.seconds), tone: 'a' },
-        { label: 'tiros', value: String(state.weapon.shots), tone: 'b' },
-        // ⚠️⚠️ Os apertos que NÃO viraram tiro (lote 5 do Raio-X): a proposta os nomeia, e o palco os
-        // mostra piscando e sumindo. Embaixo da previsão eles abrem em zero.
-        { label: 'apertos sem tiro', value: String(state.weapon.refused), tone: 'plain' },
-      ]
-    case 'aim': {
-      const { result, flying } = state.sight
-      return [
-        // ⚠️ "x" e "y" escritos (lote 5 do Raio-X): "alvo 360, 80" não dizia qual número era qual.
-        {
-          label: 'alvo',
-          value: `x ${state.sight.targetX}, y ${state.sight.targetY}`,
-          tone: 'a',
-        },
-        { label: 'mira', value: liga(state.sight.chasing, 'f'), tone: 'b' },
-        {
-          label: 'o tiro',
-          value: flying
-            ? 'voando'
-            : result === 'acertou'
-              ? 'acertou'
-              : result === 'errou'
-                ? 'passou longe'
-                : 'ainda não saiu',
-          tone: 'plain',
-        },
-      ]
-    }
-    case 'diagonal': {
-      const { dx, dy } = state.walkPad
-      // ⚠️ As SETAS apertadas (lote 5 do Raio-X), e o caminho em número inteiro: "84.85" com
-      // centésimos era ruído, e "o passo deste quadro" tinha três sentidos na mesma tela.
-      const setas =
-        [dx === -1 ? '←' : '', dx === 1 ? '→' : '', dy === -1 ? '↑' : '', dy === 1 ? '↓' : '']
-          .filter(Boolean)
-          .join(' e ') || 'nenhuma'
-      return [
-        { label: 'setas', value: setas, tone: 'a' },
-        {
-          label: 'andou',
-          value: state.walkPad.strides ? String(Math.round(state.walkPad.distance)) : 'nada ainda',
-          tone: 'b',
-        },
-        { label: 'correção', value: liga(state.walkPad.even, 'f'), tone: 'plain' },
-      ]
-    }
-    case 'tilemap':
-      // ⚠️⚠️ Lote 5 do Raio-X: "a linha do meio, escrita" mostrava a linha 4, que a criança podia nem
-      // estar mexendo, e o texto do palco (que agora é onde se escreve) já é a linha escrita.
-      return [
-        { label: 'casas trocadas', value: String(state.grid.edits), tone: 'a' },
-        {
-          label: 'moedas no mapa',
-          value: String(state.grid.rows.join('').split('o').length - 1),
-          tone: 'b',
-        },
-        // ⚠️ "6 linhas de 10" se lia como "6 de 10 linhas".
-        { label: 'o mapa', value: '6 linhas, 10 casas cada', tone: 'plain' },
-      ]
+
     /* ── O motor, o 3D e o ateliê ──────────────────────────────────────────────────────── */
-    case 'pool':
-      // ⚠️ Os DOIS contadores lado a lado são a cena: é a diferença entre eles que denuncia o
-      // vazamento, e nenhum dos dois sozinho diz nada. ⚠️ "fabricados", e não "criados" (lote 5 do
-      // Raio-X): é o jogo que fabrica, e "vivos" não servia para um cacto.
-      return [
-        { label: 'na tela agora', value: String(state.nursery.alive), tone: 'a' },
-        { label: 'fabricados desde o começo', value: String(state.nursery.created), tone: 'b' },
-        { label: 'reciclar quem saiu', value: liga(state.nursery.recycling, 'm'), tone: 'plain' },
-      ]
-    case 'entity-state':
-      // ⚠️ No gerúndio, como o palco e a bancada: "1º mirar" era o id, não o estado.
-      // ⚠️⚠️ As TRÊS no mesmo tom (lote 5 do Raio-X): com a 1ª azul, a 2ª laranja e a 3ª neutra, a
-      // faixa sugeria que só as duas primeiras se comparam. Não há par aqui: são três iguais.
-      return state.brains.states.map((estado, i) => ({
-        label: `${i + 1}ª`,
-        value: sceneBrainLabel(estado),
-        tone: 'a' as const,
-      }))
-    case 'delta-time':
-      // ⚠️⚠️ Os QUADROS de cada computador (lote 5 do Raio-X), e não as posições: as posições já se
-      // veem na pista, e o que o desenho não conta sozinho é quantos quadros cada um desenhou.
-      return [
-        { label: 'quadros do rápido', value: String(state.machines.fastFrames), tone: 'a' },
-        { label: 'quadros do devagar', value: String(state.machines.slowFrames), tone: 'b' },
-        {
-          label: 'o Dino anda',
-          value: state.machines.mode === 'frames' ? 'a cada quadro' : 'a cada segundo',
-          tone: 'plain',
-        },
-      ]
-    case 'circle-collision': {
-      const soma = state.circles.a + state.circles.b
-      return [
-        {
-          label: 'distância entre os centros',
-          value: String(Math.round(state.circles.distance)),
-          tone: 'a',
-        },
-        { label: 'soma dos raios', value: String(soma), tone: 'b' },
-        // ⚠️⚠️ O veredito da conta só DEPOIS da primeira meta (full review de experiência, M6): "a conta
-        // diz: ainda não" ficava legível embaixo do véu de "Os dois círculos já bateram?".
-        ...(state.evidence.discoveries.includes('touch')
-          ? [
-              {
-                label: 'a conta diz',
-                value: state.circles.distance <= soma ? 'bateu' : 'ainda não',
-                tone: state.circles.distance <= soma ? ('alert' as const) : ('plain' as const),
-              },
-            ]
-          : []),
-      ]
-    }
-    case 'axis-z': {
-      // ⚠️⚠️ "y (altura)" era a resposta da previsão ("aumentar o y leva para onde?") escrita no
-      // rótulo. O nome do eixo só ganha o sentido DEPOIS de a criança ver: é a mesma régua da
-      // bancada (`scene-motor-controls`). ⚠️ "negativo é o fundo" (consertos do review da onda B do lote
-      // 5): o sentido do z saiu de DENTRO do desenho, onde o rótulo "fundo (z negativo)" cobria o cubo e
-      // a sombra, e mora aqui e na bancada. ⚠️ Cada número na cor do SEU eixo, as do Estúdio.
-      const viu = (meta: string) => state.evidence.discoveries.includes(meta)
-      return [
-        { label: 'x', value: numero(state.space.x), tone: 'alert' },
-        { label: viu('up') ? 'y (altura)' : 'y', value: numero(state.space.y), tone: 'leaf' },
-        {
-          label: viu('depth') ? 'z (negativo é o fundo)' : 'z',
-          value: numero(state.space.z),
-          tone: 'a',
-        },
-      ]
-    }
-    case 'camera-3d':
-      // ⚠️⚠️ "cores à vista" SAIU (lote 2 do Raio-X): contar as cores é a TAREFA da cena, e a faixa
-      // entregava a conta pronta embaixo da previsão.
-      return [
-        // ⚠️ De 1 a 8 (lote 5): "volta 0 de 8" confundia, e o número cru não dizia quantas voltas há.
-        { label: 'volta da câmera', value: `${state.orbit.yaw + 1} de 8`, tone: 'a' },
-        { label: 'altura da câmera', value: ALTURA[state.orbit.pitch] ?? 'no meio', tone: 'b' },
-      ]
-    case 'mesh':
-      // ⚠️ "raio-X desligada" e "a roupa" saíram (lote 5): a pele é a palavra do Molda.
-      // ⚠️⚠️ "a pele" no lugar de "ver os pontos", e o número de PONTOS só depois de `points` (consertos
-      // do review da onda B do lote 5): "ver os pontos: nada · pontos do modelo: 8" embaixo de "do que um
-      // modelo 3D é feito?" era a resposta. A volta do modelo fica no lugar dela, neutra.
-      return [
-        { label: 'a pele', value: MESH_SKIN_LABELS[state.model.see], tone: 'a' },
-        { label: 'volta do modelo', value: `${state.model.yaw + 1} de 8`, tone: 'b' },
-        ...(state.evidence.discoveries.includes('points')
-          ? [{ label: 'pontos do modelo', value: String(MESH_POINTS), tone: 'plain' as const }]
-          : []),
-      ]
-    case 'pick-ray': {
-      // ⚠️ Sem as coordenadas cruas e sem "caixas já acertadas", que nenhuma meta usa (lote 5 do
-      // Raio-X). O que se compara é QUANTAS caixas a reta atravessaria e qual acendeu.
-      const caminho = scenePickPath(state.ray.x, state.ray.y)
-      return [
-        { label: 'caixas no caminho', value: String(caminho.length), tone: 'a' },
-        {
-          label: 'acendeu',
-          value: state.ray.hit ? `caixa ${scenePickLetter(state.ray.hit)}` : 'nenhuma',
-          tone: 'b',
-        },
-      ]
-    }
-    case 'fill-stroke':
-      return [
-        { label: 'preenchimento', value: state.ink.fill ? 'azul' : 'Sem cor', tone: 'a' },
-        { label: 'contorno', value: state.ink.stroke ? 'laranja' : 'Sem cor', tone: 'b' },
-      ]
+
     // ⚠️ Lote 5: o SOL e os tons da família do azul (a "segunda cor" era verde-oliva).
-    case 'shading':
-      return [
-        { label: 'o sol está na', value: LADO[state.light.side], tone: 'a' },
-        { label: 'tons de azul', value: state.light.shade ? '3' : '1', tone: 'b' },
-      ]
   }
 }
 
@@ -1178,16 +764,7 @@ function situacao(scene: SceneId, state: SceneState): string {
       return `Quadro ${state.invincibility.frames}. A nave tem ${state.invincibility.hearts} vidas e ${state.invincibility.remaining} quadros de proteção restando. ${state.invincibility.struck.length} pedras já bateram.`
     case 'number-line':
       return `O marcador está em ${state.numberLine.value}. A frase velocidade ${state.numberLine.operator} -9 responde ${numberLineAnswer(state.numberLine) ? 'sim' : 'não'}. Somar -1 foi apertado ${state.numberLine.presses} vezes.`
-    case 'unique-names': {
-      const warning = uniqueNamesWarning(state.uniqueNames)
-      return warning
-        ? `${UNIQUE_NAME_WARNINGS[warning]}. A prévia segura a última versão que funcionava.`
-        : `O bloco de cima cria nave. A folha se chama ${state.uniqueNames.bottomName || 'nenhum nome ainda'}. A prévia está voando.`
-    }
-    case 'motion-amount':
-      return `Os dois quadros alternam ${state.motionAmount.playing ? '8 vezes por segundo' : 'com a Prévia parada'}. A cratera anda ${state.motionAmount.crater} e o corpo anda ${state.motionAmount.body} no segundo quadro.`
-    case 'two-clocks':
-      return `Quadro ${state.twoClocks.frames}. Nasceram ${state.twoClocks.born} pedras; cada uma troca desenhos a ${state.twoClocks.animationRate} por segundo. A última nasceu no quadro ${state.twoClocks.lastBornAt}.`
+
     case 'copy-vs-original':
       return `O jogo da aula está ${state.copies.lessonColor}. ${state.copies.fileColor ? 'O arquivo foi exportado.' : 'Ainda não há arquivo.'} ${state.copies.studioColor ? `O projeto do Estúdio está ${state.copies.studioColor}.` : 'O Estúdio ainda não tem projeto.'}`
     case 'score-goal': {
@@ -1244,10 +821,7 @@ function situacao(scene: SceneId, state: SceneState): string {
         : ' A pedra espera no alto da tela.'
       return `Arma: ${w.weapon}. ${plasma}${tiro}`
     }
-    case 'published-copy':
-      return `Seu projeto está ${state.copies.projectColor}. O Mural tem ${state.copies.posts.length} ${state.copies.posts.length === 1 ? 'publicação' : 'publicações'}; ${state.copies.posts.length ? `a mais recente está ${state.copies.posts.at(-1)?.color}.` : 'a tela está vazia.'}`
-    case 'same-rules-new-skin':
-      return `Tema ${{ space: 'nave no espaço', road: 'carrinho na estrada', sea: 'submarino no mar' }[state.skinGame.theme]}. As setas movem; a tecla de tiro está ${state.skinGame.shootEnabled ? 'ligada' : 'desligada'}. O obstáculo vem de cima; encostou, perde uma vida. Vidas: ${state.skinGame.lives}.`
+
     case 'once-vs-always':
       return state.once.frames === 0 ? 'Jogo pronto para começar.' : 'Jogo começou.'
     case 'coordinates':
@@ -1283,50 +857,7 @@ function situacao(scene: SceneId, state: SceneState): string {
     }
     // ⚠️ O ateliê (lote 5 do Raio-X): o que ESTÁ no desenho, sem a regra ("os dois são desenhos
     // inteiros", "o passo de 40 é chute", "cada traço fica só do lado em que você pintar").
-    case 'frames':
-      return state.animation.playing
-        ? state.animation.sameFrames
-          ? `A prévia troca ${quantos(state.animation.rate, 'quadro', 'quadros')} por segundo, mas os dois quadros são iguais.`
-          : `A prévia troca ${quantos(state.animation.rate, 'quadro', 'quadros')} por segundo.`
-        : `Na tela, com a prévia parada: o quadro ${state.animation.frame}.`
-    case 'onion-skin':
-      return state.animation.onion
-        ? state.animation.frame === 2
-          ? // ⚠️ "Tracejado" (consertos do review da onda B do lote 5, A2): o palco desenha o contorno
-            // do fogo 1 por CIMA do fogo 2, e a frase dizia "clarinho por baixo".
-            'Fantasma ligado: o quadro 2 na tela, e o fogo do quadro 1 tracejado.'
-          : 'Fantasma ligado no quadro 1, que não tem quadro anterior.'
-        : `Fantasma desligado: só o quadro ${state.animation.frame} está na tela.`
-    case 'symmetry': {
-      const modo = modoDoEspelho(state)
-      // ⚠️ Sem "o reflexo caiu fora do papel: o eixo está muito na beirada": o espelho do Pinta fica
-      // no meio, e a cópia sempre cabe na grade.
-      return modo === 'off'
-        ? 'Espelhos desligados, na grade da nave.'
-        : modo === 'x'
-          ? 'Espelho lado a lado ligado, na grade da nave.'
-          : modo === 'y'
-            ? 'Espelho de cima e de baixo ligado, na grade da nave.'
-            : 'Os dois espelhos ligados, na grade da nave.'
-    }
-    case 'pixel-vector':
-      // ⚠️ Sem dizer o que ela VAI ver (lote 5): de perto, só o convite a olhar as bordas.
-      return state.pixels.zoom >= LUPA.perto
-        ? `Lupa em ${state.pixels.zoom}. Olhe as bordas das duas pedras.`
-        : `Lupa em ${state.pixels.zoom}: as duas pedras quase do tamanho do jogo.`
-    case 'sheet-vs-sprite': {
-      const { width, size, loaded } = state.sheet
-      // ⚠️ A frase descreve o JOGO (lote 5), e na abertura não diz "espremidas": é a resposta da
-      // previsão da demonstração da Aula 6. ⚠️⚠️ E a abertura é o jogo VAZIO (consertos do review da
-      // onda B do lote 5, A4): com a folha inteira desenhada, a resposta estava na tela antes do palpite.
-      if (!loaded)
-        return `Nenhum recorte da folha de 64 por 32 ainda: o jogo está vazio, num quadrado de ${size} por ${size}.`
-      if (width === FOLHA_DA_NAVE.largura)
-        return `O jogo usa a folha inteira, de 64 por 32, num quadrado de ${size} por ${size}.`
-      return width === FOLHA_DA_NAVE.quadro
-        ? `Recorte de 32: no jogo aparece uma nave inteira, com ${size} por ${size}.`
-        : `Recorte de 16: no jogo aparece metade da nave, com ${size} por ${size}.`
-    }
+
     case 'lives':
       // ⚠️ Sem o fio (review do lote 2): na demonstração do Dia 4 não há bancada, e a frase falava de
       // um fio que a criança não vê. Na experimentação o fio está logo abaixo, com o estado dele.
@@ -1517,229 +1048,14 @@ function situacao(scene: SceneId, state: SceneState): string {
       // ⚠️ Sem "parado… a velocidade é zero" na abertura (review do lote 2): era a meta `stopped`
       // escrita antes do primeiro gesto, nas quatro aulas que usam a cena.
       return `O Dino está em x ${numero(Math.round(state.drive.x))}, y ${numero(Math.round(state.drive.y))}, com velocidade ${numero(state.drive.vx)} para o lado e ${numero(state.drive.vy)} para baixo.`
-    case 'hold-vs-press': {
-      // ⚠️ Lote 5 do Raio-X: a tecla e os passos desta vez, e não duas posições da pista. Na abertura
-      // não diz nada das raquetes além de que ninguém anda.
-      const { holding, pressSteps, holdSteps, presses } = state.input
-      const passos = `A de cima deu ${quantos(pressSteps, 'passo', 'passos')} e a de baixo ${quantos(holdSteps, 'passo', 'passos')}.`
-      if (holding) return `A tecla está segurada. ${passos}`
-      return presses === 0
-        ? 'A tecla está solta. Nenhuma raquete anda agora.'
-        : `A tecla está solta. ${passos}`
-    }
+
     case 'variable':
       return state.box.created
         ? `A caixa guarda ${state.box.value}, e a tela ${state.box.shown ? `mostra ${state.box.value}` : 'não mostra nenhum número'}.`
         : 'A caixa pontos ainda não existe.'
-    case 'group-loop': {
-      const { auto, chosen, looked, measured, distances } = state.hunt
-      if (auto) return `O laço mede os três em todo quadro. O escolhido é o ${chosen}º.`
-      // ⚠️ Sem o laço a régua é uma foto (consertos do review da onda B do lote 5): com o tempo passando,
-      // a frase diz que os números são de antes, em vez de deixar a criança comparar o que já mudou.
-      const velhas = measured.some((d, i) => d > 0 && d !== distances[i])
-      return `Você mediu ${looked.length} de 3 cactos${chosen ? ` e escolheu o ${chosen}º` : ''}.${velhas ? ' Os cactos andaram depois de você medir.' : ''}`
-    }
-    case 'enemy-type': {
-      const { cacti, speed, life, copy } = state.blueprint
-      if (cacti.length === 0)
-        return `A ficha diz velocidade ${speed} e vida ${life}. Nenhum cacto nasceu ainda.`
-      // ⚠️ "3 cactos na pista", com o nome colado ao número: o elenco flexiona o que está grudado.
-      // ⚠️⚠️ Com a cópia, a velocidade de CADA cacto, da esquerda para a direita (consertos do review da
-      // onda B do lote 5): "Cada um copiou a ficha" não dizia a quem não enxerga que o novo anda diferente.
-      if (copy) {
-        const velocidades = [...cacti].sort((a, b) => a.x - b.x).map((c) => String(c.speed))
-        const lista =
-          velocidades.length > 1
-            ? `${velocidades.slice(0, -1).join(', ')} e ${velocidades.at(-1)}`
-            : (velocidades[0] ?? '')
-        return `${quantos(cacti.length, 'cacto', 'cactos')} na pista, com velocidade ${lista}.`
-      }
-      return `${quantos(cacti.length, 'cacto', 'cactos')} na pista. A ficha diz velocidade ${speed} e vida ${life}.`
-    }
-    case 'camera': {
-      const janela = cameraWindow(state.view.heroX, state.view.follow)
-      const mostra = `A tela mostra do ${janela} ao ${janela + STAGE_TARGET.width}`
-      // ⚠️ "com o Dino no meio" só quando é verdade: nas pontas do mundo a janela para e o Dino anda.
-      if (!state.view.follow) return `${mostra}, e o Dino está em ${state.view.heroX}.`
-      return state.view.heroX - janela === STAGE_TARGET.width / 2
-        ? `${mostra}, com o Dino no meio.`
-        : `${mostra}, com o Dino em ${state.view.heroX}.`
-    }
-    case 'contact':
-      // ⚠️ Com o nome do cacto colado ao verbo: "Encostados há 3 quadros" não sobrevive ao elenco.
-      return contactTouching(state.hit.distance)
-        ? `O cacto está encostando no Dino há ${quantos(state.hit.frames, 'quadro', 'quadros')}.`
-        : 'O cacto está longe do Dino.'
-    case 'cooldown': {
-      const { seconds, ready, shots, refused } = state.weapon
-      const tiros = quantos(shots, 'tiro saiu', 'tiros saíram')
-      const recusados = refused
-        ? ` ${quantos(refused, 'aperto não virou tiro', 'apertos não viraram tiro')}.`
-        : ''
-      if (seconds === 0) return `Sem recarga. ${tiros}.${recusados}`
-      // ⚠️ "Pronto para atirar" é o SINAL que o pedido da meta `spaced` manda esperar.
-      return ready > 0
-        ? `Recarregando: ${faltaDaRecarga(ready)}. ${tiros}.${recusados}`
-        : `Pronto para atirar. ${tiros}.${recusados}`
-    }
-    case 'aim': {
-      const { result, flying, targetX, targetY, chasing } = state.sight
-      if (flying) return 'O tiro está voando.'
-      if (result === 'acertou') return 'O tiro acertou o alvo.'
-      if (result === 'errou') return 'O tiro passou longe do alvo.'
-      // ⚠️ Sem "o tiro sai sempre para o mesmo lado": a resposta da previsão.
-      return `A mira está ${liga(chasing, 'f')}, e o alvo está em x ${targetX}, y ${targetY}.`
-    }
-    case 'diagonal': {
-      const { last, distance, even } = state.walkPad
-      const andou = Math.round(distance)
-      if (last === 'reto') return `O Dino andou ${andou} e parou no círculo.`
-      if (last === 'diagonal') return `O Dino andou ${andou} e passou do círculo.`
-      if (last === 'corrigida') return `Com a correção, o Dino andou ${andou} na diagonal.`
-      return `O Dino está no começo, com a correção ${liga(even, 'f')}.`
-    }
-    case 'tilemap':
-      // ⚠️ Lote 5 do Raio-X: na abertura, o que a criança olha para comparar (a última linha do texto
-      // é o chão do desenho); depois, só quantas casas mudaram.
-      return state.grid.edits === 0
-        ? 'O chão do desenho está escrito na última linha do texto.'
-        : `Você trocou ${quantos(state.grid.edits, 'casa', 'casas')} do mapa.`
+
     /* ── O motor, o 3D e o ateliê ──────────────────────────────────────────────────────── */
-    case 'pool':
-      return situacaoDaPool(state)
-    case 'entity-state': {
-      const [a = 'parado', b = 'parado', c = 'parado'] = state.brains.states
-      // ⚠️ Onde o estado mora só entra quando é "no jogo": a chave já diz, e "em cada uma" na frase da
-      // abertura era a resposta da previsão ("o que as outras duas fazem?").
-      const lida = `A 1ª torre está ${sceneBrainLabel(a)}, a 2ª ${sceneBrainLabel(b)} e a 3ª ${sceneBrainLabel(c)}.`
-      return state.brains.shared ? `${lida} O estado mora no jogo.` : lida
-    }
-    case 'delta-time':
-      return situacaoDaCorrida(state)
-    case 'circle-collision': {
-      // ⚠️ Sem o veredito ("é uma batida"): a faixa já diz o que a conta deu. ⚠️ A conta escrita
-      // (lote 5 do Raio-X) e o que a fila dos raios desenha, com os mesmos números do palco.
-      const { a, b } = state.circles
-      const distancia = Math.round(state.circles.distance)
-      const conta = `Distância ${distancia}. Raios ${a} + ${b} = ${a + b}.`
-      return state.circles.distance <= a + b
-        ? `${conta} A fila dos raios alcançou o outro centro.`
-        : conta
-    }
-    case 'axis-z':
-      return situacaoDoEixoZ(state)
-    case 'camera-3d': {
-      // ⚠️⚠️ Onde a CÂMERA está, e não quantas cores ela vê: contar é a tarefa da criança.
-      // ⚠️ As MESMAS palavras da faixa ("por cima"), e não "na altura de cima" (review do lote 2).
-      // ⚠️ "no canto" ou "bem de frente para um lado" (lote 5): o mapa de cima mostra o mesmo lugar.
-      const altura: Record<number, string> = {
-        0: 'olhando por baixo',
-        1: 'na altura do meio',
-        2: 'olhando por cima',
-      }
-      const lugar = state.orbit.yaw % 2 === 1 ? 'no canto do cubo' : 'bem de frente para um lado'
-      return `A câmera está ${lugar}, ${altura[state.orbit.pitch] ?? 'na altura do meio'}. Volta ${state.orbit.yaw + 1} de 8.`
-    }
-    case 'mesh':
-      // ⚠️ Sem "os pontos continuam por baixo" enquanto só a pele aparece: é a resposta da previsão.
-      return state.model.see === 'nada'
-        ? 'O modelo está com a pele inteira.'
-        : state.model.see === 'metade'
-          ? 'A pele está transparente. Os pontos estão logo embaixo.'
-          : 'Sem a pele: só pontos e linhas.'
-    case 'pick-ray': {
-      const [primeira, ...atras] = scenePickPath(state.ray.x, state.ray.y)
-      if (!primeira) return 'Nada no caminho: a reta foi até o fim.'
-      const bateu = `A reta saiu do seu olho e bateu na caixa ${scenePickLetter(primeira)}.`
-      return atras.length === 0
-        ? bateu
-        : `${bateu} A caixa ${scenePickLetter(atras[0] ?? 0)} ficou atrás.`
-    }
-    case 'fill-stroke':
-      // ⚠️ "a forma continua lá" e "a linha sozinha guarda a forma" eram a resposta da previsão e
-      // o rótulo da meta. A tela sem nada continua dita: é o que se vê, não uma regra.
-      // ⚠️ Lote 5 do Raio-X: com as palavras do Pinta (Preenchimento, Contorno, Sem cor).
-      return state.ink.fill || state.ink.stroke
-        ? `Preenchimento ${state.ink.fill ? 'azul' : 'em Sem cor'}, contorno ${state.ink.stroke ? 'laranja' : 'em Sem cor'}.`
-        : 'As duas partes em Sem cor: a pedra sumiu.'
-    case 'shading':
-      // ⚠️ Lote 5: com os tons ligados a frase diz onde está a sombra, que é o que se VÊ.
-      return state.light.shade
-        ? `Sol na ${LADO[state.light.side]}, sombra na ${LADO[state.light.side === 'left' ? 'right' : 'left']}.`
-        : `A bola tem um tom só, com o sol na ${LADO[state.light.side]}.`
   }
-}
-
-/**
- * A frase da `pool` (lote 5 do Raio-X): o NÚMERO do cacto da tela e o que aconteceu na última saída.
- *
- * ⚠️ "Os cactos nº 1 e 2", com o nome: "Os nº 1 e 2" deixava o artigo longe do nome, e o elenco
- * não o flexiona ("Os nº" numa turma de pedras). E "nenhum cacto novo", colado, pela mesma régua.
- */
-function situacaoDaPool(state: SceneState): string {
-  const { onScreen, last, created } = state.nursery
-  if (onScreen === 0) return 'Nenhum cacto ainda. Aperte ▶.'
-  if (last === 'voltou')
-    return `O cacto nº ${onScreen} saiu e entrou de novo. O jogo não fabricou nenhum cacto novo.`
-  const saiu = created - 1
-  if (saiu <= 0) return `O cacto nº ${onScreen} está atravessando a tela.`
-  const numeros =
-    saiu === 1
-      ? 'O cacto nº 1 já saiu.'
-      : saiu === 2
-        ? 'Os cactos nº 1 e 2 já saíram.'
-        : saiu === 3
-          ? 'Os cactos nº 1, 2 e 3 já saíram.'
-          : `Os cactos nº 1 a ${saiu} já saíram.`
-  return `O cacto nº ${onScreen} entrou. ${numeros}`
-}
-
-/**
- * A frase da corrida da `delta-time` (lote 5 do Raio-X): quem chegou, e onde o outro ficou.
- *
- * ⚠️ "o rápido" e "o devagar" são os COMPUTADORES, como no desenho; o elenco não os toca.
- */
-function situacaoDaCorrida(state: SceneState): string {
-  const { fastX, slowX, fastFrames, slowFrames, mode } = state.machines
-  const { chegada } = DELTA_RACE
-  if (fastFrames === 0) return 'Os dois estão na largada.'
-  if (fastX < chegada) return `O rápido está em ${fastX} e o devagar em ${slowX}.`
-  if (mode === 'seconds' && slowX >= chegada)
-    return fastFrames === slowFrames * 2
-      ? 'Chegaram juntos! O rápido desenhou o dobro de quadros.'
-      : `Chegaram juntos! O rápido desenhou ${fastFrames} quadros, e o devagar ${slowFrames}.`
-  return slowX * 2 === chegada
-    ? 'O rápido chegou! O devagar está na metade do caminho.'
-    : `O rápido chegou! O devagar está em ${slowX}.`
-}
-
-/**
- * Até onde o z vale "no meio", para a frase da `axis-z`. Com o passo de 20 da bancada, um toque só não
- * troca a frase; dois já levam o cubo para a frente ou para o fundo.
- */
-const MEIO_DO_Z = 40
-
-/**
- * A frase da `axis-z`: onde o cubo está e como ele PARECE (consertos do review da onda B do lote 5).
- *
- * ⚠️⚠️ Quem usa leitor de tela não recebia a descoberta do z: a frase era a mesma com o cubo na frente e
- * no fundo, e o que a cena ensina (longe parece menor) só existia no desenho. ⚠️ O que se VÊ, sem a
- * regra do sinal ("z negativo é o fundo" é da faixa e da bancada, e só depois de mexer no z). ⚠️ Sem os
- * números (lote 5): a faixa e a bancada já dizem os três. ⚠️ Sem pronome: "o cubo" repetido.
- */
-function situacaoDoEixoZ(state: SceneState): string {
-  const { y, z } = state.space
-  const frente = z >= MEIO_DO_Z
-  const fundo = z <= -MEIO_DO_Z
-  const lugar = frente ? 'lá na frente' : fundo ? 'lá no fundo' : 'no meio'
-  const tamanho = frente
-    ? ' Na frente, o cubo parece maior.'
-    : fundo
-      ? ' No fundo, o cubo parece menor.'
-      : ''
-  return y > 0
-    ? `O cubo está no ar, ${lugar}. A sombra ficou no chão, bem embaixo.${tamanho}`
-    : `O cubo está no chão, ${lugar}, com a sombra embaixo.${tamanho}`
 }
 
 /** "a cada quadro", "a cada segundo" ou "solto", e ", dentro do Se" quando a peça está no Se. */

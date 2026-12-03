@@ -1,3 +1,5 @@
+import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
+import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
 import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -28,10 +30,7 @@ export default async function CoursePage({
   searchParams: Promise<{ de?: string }>
 }) {
   const [{ slug }, { de }] = await Promise.all([params, searchParams])
-  const [{ status, body }, gamification] = await Promise.all([
-    getMyCourse(slug),
-    getGamificationReadonly().catch(() => null),
-  ])
+  const { status, body } = await getMyCourse(slug)
   if (status === 404 || status === 403) notFound()
   if (status === 423)
     return (
@@ -43,15 +42,24 @@ export default async function CoursePage({
     )
   if (status !== 200 || !body) throw new Error('Falha ao carregar o curso')
   const course = body
+  if (course.viewMode === 'content_preview')
+    return (
+      <KidsBand tone="creme">
+        <CourseContentPreview skin="kids" course={course} />
+      </KidsBand>
+    )
+  if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  const gamification = await getGamificationReadonly().catch(() => null)
 
+  const accessPeriod = courseAccessPeriodText(course.accessPeriod)
   const pendingPublication = courseBadge(course) === 'publicar'
   const delivery =
     pendingPublication && course.id
       ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
       : null
   const deliveryState = delivery?.status === 200 ? delivery.body?.state : null
-  // O "Abrir o Mural" do aviso de publicação (lote 17): o mural da instituição para quem não lê
-  // o Mural dos Criadores pelo degrau da conta. Só lido com o aviso na tela.
+  // O "Abrir o Mural" do aviso de publicação (lote 17): some para quem não lê o Mural dos
+  // Criadores pelo degrau da conta. Só lido com o aviso na tela.
   const muralHref =
     deliveryState === 'pending' || deliveryState === 'delivered'
       ? courseMuralHref(await getMyWallsReadonly())
@@ -68,6 +76,12 @@ export default async function CoursePage({
           </h1>
         </div>
       </KidsBand>
+
+      {accessPeriod ? (
+        <KidsBand tone="creme">
+          <p className="mb-5 text-sm text-muted-foreground">{accessPeriod}</p>
+        </KidsBand>
+      ) : null}
 
       {/* A régua saiu: quem separa as partes agora é a troca de FAIXA. */}
       {pendingPublication && (deliveryState === 'pending' || deliveryState === 'delivered') ? (

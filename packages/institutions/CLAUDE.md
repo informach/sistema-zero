@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## Setup da prova SQL (01/12/2026)
+
+isolation.test.ts declara30s somente no beforeAll de migrações oficiais do banco
+novo. O limite implícito5s falhou no runner antes de executar testes (a07 SQL);
+não é prazo de operação ou relaxamento de assertivas. Prova em banco novo owned:
+49testes/454asserts, review independente limpo. Não amplia funcionalidades de
+instituições nem antecipa fase2; testcases e deadlines de produto preservados.
+
+
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7** para Elysia,
 > Drizzle, Zod e Bun. Para pesquisa/exploração, use o MCP do Octocode.
 

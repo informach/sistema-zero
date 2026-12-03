@@ -177,6 +177,8 @@ export const payments = paymentsSchema.table(
     failureReason: text('failure_reason'),
     cycleAccess: jsonb('cycle_access').$type<SubscriptionCycleAccess>(),
     periodConfirmation: jsonb('period_confirmation').$type<PeriodConfirmationAudit>(),
+    // Operational claim, deliberately excluded from aggregate snapshots and financial dates.
+    periodNextAttemptAt: timestamp('period_next_attempt_at', { withTimezone: true }),
     priorFailureReason: text('prior_failure_reason'),
     priorFailedAt: timestamp('prior_failed_at', { withTimezone: true }),
     // Assinatura-pai quando o pagamento é um ciclo recorrente (senão null).
@@ -196,6 +198,11 @@ export const payments = paymentsSchema.table(
     check('payments_reporting_audience_check', sql`${t.reportingAudience} in ('kids', 'adult')`),
     uniqueIndex('payments_consumer_idem_uq').on(t.consumerId, t.idempotencyKey),
     index('payments_status_idx').on(t.status),
+    index('payments_pending_period_idx')
+      .on(t.periodNextAttemptAt.asc().nullsFirst(), t.createdAt, t.id)
+      .where(
+        sql`${t.status} = 'PAID' and ${t.method} = 'CREDIT_CARD' and ${t.subscriptionId} is not null and ${t.providerPaymentId} is not null and (${t.cycleAccess} is null or ${t.cycleAccess}->>'kind' = 'REVIEW_REQUIRED')`,
+      ),
     index('payments_pending_refunds_idx')
       .on(t.updatedAt)
       .where(
@@ -348,6 +355,11 @@ export const subscriptions = paymentsSchema.table(
     firstChargePricing: jsonb('first_charge_pricing').$type<FirstChargePricing>(),
     initialPaymentId: uuid('initial_payment_id').references(() => payments.id),
     initialProviderPaymentId: text('initial_provider_payment_id'),
+    billingOrigin:
+      jsonb('billing_origin').$type<
+        import('../../../domain/subscription/billing-origin').BillingOrigin
+      >(),
+
     firstChargeNextAttemptAt: timestamp('first_charge_next_attempt_at', { withTimezone: true }),
     version: integer('version').notNull().default(0),
     providerCreation: jsonb('provider_creation').$type<ProviderCreation>(),
@@ -475,6 +487,8 @@ export const idempotencyKeys = paymentsSchema.table(
     // por outra) não sobrescreve/apaga a reserva viva do novo dono. Nulo apenas em
     // linhas anteriores à migração que adicionou a coluna.
     reservationId: text('reservation_id'),
+    /** NULL is legacy/unclassified, never evidence that execution did not start. */
+    executionPhase: text('execution_phase').$type<'unstarted' | 'started'>(),
     state: idempotencyStateEnum('state').notNull(),
     responseStatus: integer('response_status'),
     responseBody: jsonb('response_body'),
@@ -484,6 +498,10 @@ export const idempotencyKeys = paymentsSchema.table(
   (t) => [
     primaryKey({ columns: [t.consumerId, t.key] }),
     index('idempotency_expires_idx').on(t.expiresAt),
+    check(
+      'idempotency_execution_phase_check',
+      sql`${t.executionPhase} is null or ${t.executionPhase} in ('unstarted', 'started')`,
+    ),
   ],
 )
 
@@ -1081,9 +1099,72 @@ export const providerNotificationRecheckAudit = paymentsSchema.table(
   ],
 )
 
+/**
+ * P1-05: aplicação mínima de crédito. O razão é append-only por conta do pagador; o saldo
+ * disponível = emitido − aplicado − reservado. Emitir crédito (troca de plano, estorno em
+ * crédito) é da P1-06/P1-07; aqui só reservar, aplicar e liberar, sem cobrança externa.
+ */
+export const creditLedgerEntries = paymentsSchema.table(
+  'credit_ledger_entries',
+  {
+    id: uuid('id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    kind: text('kind').$type<'issued' | 'applied' | 'reversed'>().notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    applicationId: uuid('application_id'),
+    reference: text('reference').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('credit_ledger_kind_check', sql`${t.kind} in ('issued', 'applied', 'reversed')`),
+    check('credit_ledger_amount_check', sql`${t.amountCents} > 0`),
+    check(
+      'credit_ledger_application_check',
+      sql`(${t.kind} = 'issued') = (${t.applicationId} is null)`,
+    ),
+    uniqueIndex('credit_ledger_issue_reference_uq')
+      .on(t.consumerId, t.accountId, t.reference)
+      .where(sql`${t.kind} = 'issued'`),
+    uniqueIndex('credit_ledger_application_kind_uq')
+      .on(t.applicationId, t.kind)
+      .where(sql`${t.applicationId} is not null`),
+    index('credit_ledger_account_idx').on(t.consumerId, t.accountId),
+  ],
+)
+
+export const creditApplications = paymentsSchema.table(
+  'credit_applications',
+  {
+    id: uuid('id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    state: text('state')
+      .$type<'reserved' | 'applied' | 'released' | 'reversed' | 'refused'>()
+      .notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'credit_applications_state_check',
+      sql`${t.state} in ('reserved', 'applied', 'released', 'reversed', 'refused')`,
+    ),
+    check('credit_applications_amount_check', sql`${t.amountCents} > 0`),
+    uniqueIndex('credit_applications_operation_uq').on(t.consumerId, t.operationId),
+    index('credit_applications_account_idx').on(t.consumerId, t.accountId, t.state),
+  ],
+)
+
 export const schema = {
   providerNotificationRecheckAudit,
   providerNotificationRequests,
+  creditLedgerEntries,
+  creditApplications,
+
   consumers,
   payments,
   paidPeriodRecovery,

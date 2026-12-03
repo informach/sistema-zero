@@ -97,6 +97,7 @@ const EnvSchema = z
     STUDIO_PYTHON_RUNTIME_URL: z.string().url().optional(),
     STUDIO_PYTHON_RUNTIME_TOKEN: z.string().min(16).optional(),
     STUDIO_GALLERY_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
+    STUDIO_LESSON_MODEL_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
 
     DATABASE_URL: z.string().min(1, 'DATABASE_URL é obrigatória'),
     DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),
@@ -133,6 +134,7 @@ const EnvSchema = z
     // assinada com o `GATEWAY_HMAC_SECRET` acima (o hub verifica com ele). OPCIONAL
     // (ausente = não notifica; o TTL do hub, ~30s, cobre como rede de segurança).
     HUB_BASE_URL: z.string().url().optional(),
+    HUB_INTERNAL_TOKEN: z.string().min(16).optional(),
     HUB_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(4_000),
 
     // Defesa em profundidade da API do ALUNO: o gateway injeta `x-internal-token` com
@@ -145,6 +147,16 @@ const EnvSchema = z
       .optional(),
     // Dedicated Auth→Members admission credential; missing always denies this private route.
     MEMBERS_PROFILE_ADMISSION_TOKEN: z.string().min(16).optional(),
+    // P1-03: produtores de fonte e donos de conteúdo (S2S, sem Gateway). Ausente = rotas recusam.
+    MEMBERS_ACCESS_RIGHTS_TOKEN: z.string().min(32).optional(),
+    // Exclusiva Gateway→Members, só entrega/seleção de compras; ausência sempre recusa essas rotas.
+    MEMBERS_COMMERCE_DELIVERY_TOKEN: z
+      .string()
+      .min(32)
+      .regex(/^[!-~]+$/)
+      .optional(),
+    // P1-03: fração das observações de sombra gravadas (a métrica de log conta todas).
+    ACCESS_SHADOW_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0.1),
 
     // Carência (dias) somada ao fim do ciclo da assinatura ao calcular `expiresAt`.
     SUBSCRIPTION_GRACE_DAYS: z.coerce.number().int().nonnegative().default(3),
@@ -370,6 +382,24 @@ const EnvSchema = z
     },
   )
   .refine(
+    (env) => {
+      if (!env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL) return true
+      try {
+        galleryStudioStorageBaseURL(
+          env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL,
+          env.NODE_ENV !== 'production',
+        )
+        return true
+      } catch {
+        return false
+      }
+    },
+    {
+      message: 'A base dos modelos didáticos deve usar HTTPS, sem credenciais, query ou fragmento.',
+      path: ['STUDIO_LESSON_MODEL_STORAGE_BASE_URL'],
+    },
+  )
+  .refine(
     (env) => Boolean(env.STUDIO_PYTHON_RUNTIME_URL) === Boolean(env.STUDIO_PYTHON_RUNTIME_TOKEN),
     {
       message: 'Configure URL e token do serviço Python juntos.',
@@ -434,6 +464,19 @@ const EnvSchema = z
       'INTERNAL_API_TOKEN é obrigatório em produção (defesa em profundidade da API do aluno)',
     path: ['INTERNAL_API_TOKEN'],
   })
+  .refine(
+    (env) =>
+      !env.MEMBERS_COMMERCE_DELIVERY_TOKEN ||
+      ![
+        env.INTERNAL_API_TOKEN,
+        env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+        env.MEMBERS_ACCESS_RIGHTS_TOKEN,
+      ].includes(env.MEMBERS_COMMERCE_DELIVERY_TOKEN),
+    {
+      message: 'A credencial de entrega comercial deve ser exclusiva.',
+      path: ['MEMBERS_COMMERCE_DELIVERY_TOKEN'],
+    },
+  )
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.MEMBERS_PROFILE_ADMISSION_TOKEN), {
     message: 'MEMBERS_PROFILE_ADMISSION_TOKEN é obrigatório em produção para a admissão Kids',
     path: ['MEMBERS_PROFILE_ADMISSION_TOKEN'],

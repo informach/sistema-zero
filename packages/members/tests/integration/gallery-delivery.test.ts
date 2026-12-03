@@ -25,7 +25,7 @@ describe('gallery submission as a section criterion', () => {
     ).toBe(true)
     expect(await ctx.studioSubmissions.getOne(ctx.owner.userId, ctx.blockId)).toBeNull()
     const unsigned = await ctx.request(`/internal${ctx.path}/gallery-commit`, {
-      actor: ctx.owner,
+      actor: ctx.deliveryActor,
       input,
       projectForChecks: null,
       copyGeneration: plan.copyGeneration,
@@ -33,7 +33,12 @@ describe('gallery submission as a section criterion', () => {
     expect(unsigned.status).toBe(401)
     const received = await ctx.request(
       `/internal${ctx.path}/gallery-commit`,
-      { actor: ctx.owner, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+      {
+        actor: ctx.deliveryActor,
+        input,
+        projectForChecks: null,
+        copyGeneration: plan.copyGeneration,
+      },
       { 'x-consumer-id': 'member-shell' },
     )
     expect(received.status).toBe(200)
@@ -62,7 +67,12 @@ describe('gallery submission as a section criterion', () => {
       if (plan.completed) throw new Error('Unexpected completion')
       const committed = await ctx.request(
         `/internal${ctx.path}/gallery-commit`,
-        { actor: ctx.owner, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+        {
+          actor: ctx.deliveryActor,
+          input,
+          projectForChecks: null,
+          copyGeneration: plan.copyGeneration,
+        },
         { 'x-consumer-id': 'member-shell' },
       )
       expect(committed.status).toBe(200)
@@ -96,7 +106,7 @@ describe('gallery submission as a section criterion', () => {
     const commit = (input: Record<string, unknown>, copyGeneration: string = randomUUID()) =>
       ctx.request(
         `/internal${ctx.path}/gallery-commit`,
-        { actor: ctx.owner, input, projectForChecks: null, copyGeneration },
+        { actor: ctx.deliveryActor, input, projectForChecks: null, copyGeneration },
         { 'x-consumer-id': 'member-shell' },
       )
     // A coluna é varchar(1000): antes a galeria aceitava 2000 e o upsert estourava 500 DEPOIS
@@ -174,7 +184,12 @@ describe('gallery submission as a section criterion', () => {
       (
         await ctx.request(
           `/internal${ctx.path}/gallery-commit`,
-          { actor: ctx.owner, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+          {
+            actor: ctx.deliveryActor,
+            input,
+            projectForChecks: null,
+            copyGeneration: plan.copyGeneration,
+          },
           { 'x-consumer-id': 'member-shell' },
         )
       ).status,

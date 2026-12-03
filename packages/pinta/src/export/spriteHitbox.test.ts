@@ -138,6 +138,20 @@ describe('vectorSpriteHitbox', () => {
     expect(vectorSpriteHitbox([[]], 64, 64)).toBeNull()
   })
 
+  it('formas minúsculas conservam caixa positiva no meio e na borda do quadro', () => {
+    for (const [position, expected] of [
+      [16, 0.5],
+      [31.99, 0.999],
+    ] as const) {
+      const frame = [rect({ x: position, y: position, w: 0.01, h: 0.01 })]
+      const caixa = vectorSpriteHitbox([frame], 32, 32)
+      if (!caixa) throw new Error('uma forma pintada precisa de caixa')
+      expect(caixa).toEqual({ x: expected, y: expected, w: 0.001, h: 0.001 })
+      expect(caixa.x + caixa.w).toBeLessThanOrEqual(1)
+      expect(caixa.y + caixa.h).toBeLessThanOrEqual(1)
+    }
+  })
+
   it('⭐⭐ a forma GIRADA cresce a caixa (o svg.ts renderiza o rotate)', () => {
     // Achado do full review: `shapeBounds` ignora a rotação e o `svg.ts` a
     // desenha. Uma espada girada 45 graus ficava com caixa ~30% menor que o

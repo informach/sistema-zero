@@ -1,6 +1,7 @@
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import { and, eq, inArray } from 'drizzle-orm'
 import type { AdultProfileRepository } from '../../../domain/ports/adult-profile-repository.port'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import { lockLearningOwner } from './learning-owner-lock'
 import { adultProfiles } from './schema'
@@ -22,6 +23,7 @@ export class DrizzleAdultProfileRepository implements AdultProfileRepository {
   async save(userId: string, preferences: AdultProfilePreferences, now: Date) {
     await this.db.transaction(async (tx) => {
       await lockLearningOwner(tx, { userId, accountId: userId })
+      await assertAdultNamespaceOpen(tx, userId)
       await tx
         .insert(adultProfiles)
         .values({ userId, ...preferences, updatedAt: now })

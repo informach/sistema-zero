@@ -1,10 +1,33 @@
-import { ChevronDown, ChevronRight, LifeBuoy, MessagesSquare } from 'lucide-react'
+import { ChevronDown, ChevronRight, LifeBuoy, MessagesSquare, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 import type { TeacherThreadSummaryView } from '@/lib/types'
 import { PRIMARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { PARENT_DOUBTS_TITLE } from '../parent-routes'
+import { ChildrenHelp, type HelpChild } from './children-help'
+
+/**
+ * Canais próprios do atendimento (P1-14): valem antes de criar perfil e para famílias com
+ * vínculo; nunca passam pelo professor. Prazos de primeira resposta ou triagem da proposta.
+ */
+const CHANNELS = [
+  {
+    purpose: 'financial',
+    title: 'Cobrança e cancelamento',
+    text: 'Pagamento, nota ou cancelamento. A escola não recebe o financeiro da família.',
+  },
+  {
+    purpose: 'privacy',
+    title: 'Privacidade e dados',
+    text: 'Acesso, correção, cópia ou exclusão de dados. Só a equipe autorizada lê.',
+  },
+  {
+    purpose: 'safety',
+    title: 'Denúncia ou segurança',
+    text: 'Conteúdo, contato ou abuso. Canal protegido, nunca enviado à pessoa citada.',
+  },
+] as const
 
 const STEPS = [
   {
@@ -168,8 +191,11 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
 export function HelpContent({
   parentName,
   doubts = [],
+  kids = [],
 }: {
   parentName?: string
+  /** P1-14: as crianças da família; `null` = a lista não carregou agora. */
+  kids?: HelpChild[] | null
   /** As dúvidas dos cursos para pais; a parte só aparece depois da primeira. */
   doubts?: TeacherThreadSummaryView[]
 }) {
@@ -182,6 +208,26 @@ export function HelpContent({
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-8">
           {doubts.length ? <CourseDoubts doubts={doubts} /> : null}
+          <section
+            id="recados"
+            aria-labelledby="help-children"
+            className="kids-carta flex scroll-mt-24 flex-col gap-3 p-6"
+          >
+            <h2 id="help-children" className="sz-display text-xl">
+              Conversas dos seus filhos com a equipe
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              As dúvidas e os recados da criança com quem atende ficam visíveis para você. Não
+              existe conversa privada entre a equipe e a criança.
+            </p>
+            {kids === null ? (
+              <p role="alert" className="text-destructive text-sm">
+                Não conseguimos carregar as crianças da família agora. Recarregue a página.
+              </p>
+            ) : (
+              <ChildrenHelp items={kids} />
+            )}
+          </section>
           <section aria-labelledby="help-steps" className="kids-carta flex flex-col gap-5 p-6">
             <h2 id="help-steps" className="sz-display text-xl">
               Como preparar o acesso
@@ -252,6 +298,28 @@ export function HelpContent({
             >
               <MessagesSquare className="size-4" aria-hidden="true" /> Abrir o atendimento
             </Link>
+          </section>
+          <section aria-labelledby="help-channels" className="kids-carta flex flex-col gap-3 p-5">
+            <h2 id="help-channels" className="flex items-center gap-2 font-extrabold">
+              <ShieldAlert className="size-5" aria-hidden="true" /> Canais próprios
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              Funcionam mesmo antes de criar o perfil da criança. Primeira resposta ou triagem em
+              até um dia útil, de segunda a sexta, das 9h às 18h.
+            </p>
+            <ul className="flex flex-col gap-2">
+              {CHANNELS.map((channel) => (
+                <li key={channel.purpose}>
+                  <Link
+                    href={`/pais/ajuda/atendimento?canal=${channel.purpose}`}
+                    className="flex min-h-11 flex-col rounded-xl border border-border p-3 text-sm hover:ring-2 hover:ring-primary"
+                  >
+                    <strong>{channel.title}</strong>
+                    <span className="text-muted-foreground">{channel.text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
           <section className="kids-carta flex flex-col gap-2 p-5 text-sm">
             <h2 className="font-extrabold">O acesso em três passos</h2>

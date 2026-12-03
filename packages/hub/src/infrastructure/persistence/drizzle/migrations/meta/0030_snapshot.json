@@ -1,5 +1,5 @@
 {
-  "id": "997496f3-af0c-4d4a-babe-3bcc4c64bf3d",
+  "id": "240aac57-541e-43ab-913a-99efda81026b",
   "prevId": "a63925f5-962d-4f30-b7af-f8d2f9da236e",
   "version": "7",
   "dialect": "postgresql",
@@ -20,6 +20,61 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "hub.adult_removal_peer_receipts": {
+      "name": "adult_removal_peer_receipts",
+      "schema": "hub",
+      "columns": {
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "target_account_id": {
+          "name": "target_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose_hash": {
+          "name": "purpose_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "record": {
+          "name": "record",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "receipt_hash": {
+          "name": "receipt_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
         }
       },
       "indexes": {},
@@ -1890,12 +1945,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "author_identity": {
-          "name": "author_identity",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "audience": {
           "name": "audience",
           "type": "audience",
@@ -2028,12 +2077,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "studio_reservation_author_identity_ck": {
-          "name": "studio_reservation_author_identity_ck",
-          "value": "\"hub\".\"studio_publication_reservations\".\"author_identity\" is null or \"hub\".\"studio_publication_reservations\".\"author_identity\" in ('profile','account')"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "hub.studio_reservation_cleanups": {

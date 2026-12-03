@@ -37,6 +37,9 @@ const INTERNOS = new Set([
   'retireBlockKeys',
   'initialProject',
   'project',
+  // Snapshots privados de entrada/solução: código, Blockly e ativos não são texto da tela.
+  // A mesma fronteira de `members/domain/course/block-revision.ts` e do QA do Meu Jeito.
+  'projectExamples',
   'allowBlocks',
   'chain',
   'scene',
@@ -141,6 +144,17 @@ describe('linguagem comum nos cursos', () => {
     const textos = textosVisiveis({
       key: 'curso',
       initialProject: { name: 'Concluir fase' },
+      projectExamples: {
+        version: 1,
+        examples: {
+          exemplo: {
+            name: 'Próxima seção',
+            files: { 'script.js': 'const mensagem = "Enviar para o professor"' },
+            assets: [{ dataUrl: 'data:image/svg+xml;base64,Mapa da Aventura' }],
+          },
+        },
+        sections: { construir: { solutionExampleId: 'exemplo' } },
+      },
       title: 'Curso',
       completion: {
         blockIds: ['id'],

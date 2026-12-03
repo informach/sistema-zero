@@ -1,0 +1,82 @@
+name: Famílias e Escolas — interfaces
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'packages/admin/**'
+      - 'packages/catalog/**'
+      - 'packages/core/**'
+      - 'packages/ui/**'
+      - 'packages/community-kids/**'
+      - 'packages/member-shell/**'
+      - '.github/workflows/familias-escolas-ui.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: familias-escolas-interfaces-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  catalogo-familias:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Instalar Chromium do consumidor
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
+        run: node packages/admin/tests/adult-removal-browser.mjs
+      - name: Instalar Chromium da prova Pinta e Estúdio
+        working-directory: packages/community-kids
+        run: node node_modules/@playwright/test/cli.js install chromium
+      - name: Cadastro parental e autorizações com leitura de limites pendente
+        run: node packages/community-kids/tests/parent-profile-details-browser.mjs
+      - name: Navegação parental por guarda na identidade visual dos responsáveis
+        run: node packages/community-kids/tests/guarded-parent-browser.mjs
+      - name: Envio do desenho da aula, continuidade e uso real no jogo
+        working-directory: packages/community-kids
+        run: bun run e2e:art-slots
+      - name: Catálogo familiar responsivo e retomada de preparação
+        run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Direitos de acesso, concessão manual e retomada da operação
+        run: node packages/admin/tests/access-rights-browser.mjs
+      - name: Bolsas, orçamento, aprovação por outra pessoa e resumo financeiro
+        run: node packages/admin/tests/scholarships-browser.mjs
+      - name: Bibliotecas de atividades, prévia, revisão por outra pessoa e material
+        run: node packages/admin/tests/activity-library-browser.mjs
+      - name: Autorizações, revisão e retomada das operações
+        run: node packages/admin/tests/consent-policies-browser.mjs
+      - name: Verificação de idade, revisão das regras e retomada das operações
+        run: node packages/admin/tests/assurance-policies-browser.mjs
+      - name: Responsabilidade inicial, texto, permissões e versões
+        run: node packages/admin/tests/guardianship-policies-browser.mjs
+      - name: Autorizações na identidade visual dos responsáveis
+        run: node packages/community-kids/tests/parent-consent-browser.mjs
+      - name: Ajuda da criança, pedido guardado, relato protegido e recados do filho
+        run: node packages/community-kids/tests/help-routing-browser.mjs
+      - name: Player de atividades e dupla de irmãos na área dos pais
+        run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Convites e gestão de responsáveis na identidade visual Kids
+        run: node packages/community-kids/tests/guardian-management-browser.mjs
+      - name: Criação familiar, recuperação de pedidos e escolha da família administrável
+        run: node packages/community-kids/tests/family-profile-creation-browser.mjs
+      - name: Autoedição na identidade visual Kids e retomada de conflitos
+        run: node packages/community-kids/tests/learner-profile-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogo-familias-${{ github.sha }}
+          path: |
+            .cache/fase1-familias
+            packages/community-kids/.cache/art-slots-results
+            packages/community-kids/.cache/art-slots-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+          include-hidden-files: true

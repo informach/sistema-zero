@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '44444444-4444-4444-4444-444444444444'
 const authHeaders = {
@@ -169,7 +169,11 @@ describe('Trava sequencial das aulas (estilo Duolingo)', () => {
       new Request(`http://localhost/members/lessons/${l2}/blocks/${blockId}/quiz-attempts`, {
         method: 'POST',
         headers: authHeaders,
-        body: JSON.stringify({ answers: { q1: ['b'] } }),
+        body: JSON.stringify({
+          operationId: randomUUID(),
+          revision: await quizRevisionForTest(app, blockId),
+          answers: { q1: ['b'] },
+        }),
       }),
     )
     expect(quiz.status).toBe(423)
@@ -188,8 +192,13 @@ describe('Trava sequencial das aulas (estilo Duolingo)', () => {
     const { slug } = seedSampleCourse(courses, 'curso-trava', 'published', 'adult', true)
     // Sem grant: a chave-mestra virtual da equipe cobre acesso E ignora a trava.
 
-    const lessons = flatLessons(await getCourse(app, slug, staffHeaders).then(readJson))
-    expect(lessons.every((l) => l.locked === false)).toBe(true)
+    // A equipe recebe a PRÉVIA do conteúdo: sem sujeito de estudo, o outline não simula
+    // progresso nem trava (as aulas saem sem `locked`/`completed`), e toda aula abre.
+    const course = await getCourse(app, slug, staffHeaders).then(readJson)
+    expect(course).toMatchObject({ viewMode: 'content_preview', progress: null })
+    const lessons = flatLessons(course)
+    expect(lessons).toHaveLength(2)
+    expect(lessons.some((l) => 'locked' in l || 'completed' in l)).toBe(false)
     expect((await getLesson(app, slug, lessons[1].id, staffHeaders)).status).toBe(200)
   })
 

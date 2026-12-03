@@ -1,0 +1,56 @@
+name: Suporte — área dos pais sem perfil de criança
+on:
+  push:
+    branches: [fix/suporte-pais-20261202]
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Provar a recusa anterior do frame real
+        shell: bash
+        run: |
+          git fetch --no-tags --depth=1 origin 3dc8e0600ba50476d313d100847d4c8cc6a36f5e
+          cp packages/community-kids/src/components/kids/parent-session-frame.tsx /tmp/parent-frame-fixed.tsx
+          git show 3dc8e0600ba50476d313d100847d4c8cc6a36f5e:packages/community-kids/src/components/kids/parent-session-frame.tsx > packages/community-kids/src/components/kids/parent-session-frame.tsx
+          set +e
+          (cd packages/community-kids && bun --no-env-file test tests/parent-session-frame-support.test.ts) > /tmp/parent-frame-before.txt 2>&1
+          result=$?
+          set -e
+          cat /tmp/parent-frame-before.txt
+          cp /tmp/parent-frame-fixed.tsx packages/community-kids/src/components/kids/parent-session-frame.tsx
+          test "$result" -ne 0
+          grep -q 'REDIRECT:/login/responsavel' /tmp/parent-frame-before.txt
+      - name: Conferir o suporte e as fronteiras das sessões
+        run: |
+          cd packages/community-kids
+          bun --no-env-file test tests/parent-view-session.test.ts tests/parent-session-frame-support.test.ts tests/support-parent-entry.test.tsx tests/impersonation-banner.test.tsx tests/impersonation-layout.test.ts tests/session-boundary.test.tsx
+      - name: Conferir a proteção de escrita e as regras do painel
+        run: |
+          cd packages/member-shell
+          bun --no-env-file test tests/impersonation-readonly-routes.test.ts
+          cd ../admin
+          bun --no-env-file test tests/impersonation.test.ts
+      - name: Formatar somente os arquivos desta correção
+        id: formatting
+        shell: bash
+        run: |
+          mapfile -t files < <(git diff --name-only 3dc8e0600ba50476d313d100847d4c8cc6a36f5e HEAD -- '*.ts' '*.tsx')
+          bunx --no-install biome check --write "${files[@]}"
+          git diff > "$RUNNER_TEMP/formatting.patch"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: suporte-pais-review
+          path: |
+            ${{ runner.temp }}/formatting.patch
+            /tmp/parent-frame-before.txt
+          if-no-files-found: ignore

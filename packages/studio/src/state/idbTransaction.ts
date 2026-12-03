@@ -273,6 +273,67 @@ export function conditionalWrite<T>(
   })
 }
 
+/** A prepared native mutation; all asynchronous admission finishes before the shared CAS. */
+export interface PreparedConditionalWrite<T> {
+  readonly keys: readonly string[]
+  readonly decide: (values: unknown[], observed: unknown[]) => { write: IdbWrite; result: T }
+  readonly keyChecks?: {
+    ranges: readonly IDBKeyRange[]
+    conflict: () => Error
+    retire?: ReadonlyArray<{ range: IDBKeyRange; owns: (key: IDBValidKey) => boolean }>
+  }
+}
+/** Compose native decisions in one transaction, including shared budget updates. */
+export function commitConditionalWritePlans<T>(
+  store: UseStore,
+  identity: string,
+  generation: number,
+  plans: readonly PreparedConditionalWrite<T>[],
+): Promise<T[]> {
+  const selected = [...new Set(plans.flatMap((plan) => [...plan.keys]))]
+  const checks = plans.flatMap((plan) => (plan.keyChecks ? [plan.keyChecks] : []))
+  return conditionalWrite(
+    store,
+    identity,
+    generation,
+    selected,
+    (values) => {
+      const observed = new Map(selected.map((key, i) => [key, values[i]]))
+      const overlay = new Map(observed)
+      const puts = new Map<string, unknown>(),
+        deletes = new Set<string>(),
+        results: T[] = []
+      for (const plan of plans) {
+        const next = plan.decide(
+          plan.keys.map((key) => overlay.get(key)),
+          plan.keys.map((key) => observed.get(key)),
+        )
+        for (const [key, value] of next.write.puts ?? []) {
+          if (typeof key !== 'string') throw new Error('Chave de projeto inválida.')
+          puts.set(key, value)
+          deletes.delete(key)
+          overlay.set(key, value)
+        }
+        for (const key of next.write.deletes ?? []) {
+          if (typeof key !== 'string') throw new Error('Chave de projeto inválida.')
+          puts.delete(key)
+          deletes.add(key)
+          overlay.set(key, undefined)
+        }
+        results.push(next.result)
+      }
+      return { write: { puts: [...puts], deletes: [...deletes] }, result: results }
+    },
+    checks.length
+      ? {
+          ranges: checks.flatMap((check) => [...check.ranges]),
+          conflict: checks[0]!.conflict,
+          retire: checks.flatMap((check) => [...(check.retire ?? [])]),
+        }
+      : undefined,
+  )
+}
+
 /** Prepare deep project values before a live CAS; exit capture must stay synchronous. */
 export async function prepareProjectStorageWrite(write: IdbWrite): Promise<IdbWrite> {
   const ready = prepareProjectTransport((write.puts ?? []).map(([key]) => key))

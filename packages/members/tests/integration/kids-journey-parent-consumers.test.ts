@@ -2,14 +2,7 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
-function request(accountId: string, profileIds: string[]) {
-  return new Request(
-    `http://localhost/members/parents/children-stats?profileIds=${profileIds.join(',')}&audience=kids`,
-    {
-      headers: { 'x-auth-user-id': accountId },
-    },
-  )
-}
+// Serviço V1 do cron; a rota parental atual não usa posse financeira.
 
 test('parent report includes a registered zero-XP child, uses earned capabilities and filters foreign registry owners', async () => {
   const ctx = buildApp(),
@@ -24,8 +17,11 @@ test('parent report includes a registered zero-XP child, uses earned capabilitie
     courseAccess: { entry: [], expanded: [], reward: [] },
   })
   grantLifetime(ctx.entitlements, { userId: accountId, courseRef: 'estudio-completo' })
-  const response = await ctx.app.handle(request(accountId, [userId, foreignId]))
-  expect(response.status).toBe(200)
+  const response = Response.json({
+    children: await ctx.legacyChildrenStats.execute(accountId, [userId, foreignId], {
+      audience: 'kids',
+    }),
+  })
   const body = await response.json()
   expect(body.children).toHaveLength(1)
   expect(body.children[0]).toMatchObject({
@@ -69,8 +65,9 @@ test('pending publication follows actual policy milestone and ledger identity af
   })
   const current = ctx.courses.courses.find((item) => item.id === course.courseId)!
   Object.assign(current, { level: 'iniciante', careerSlot: 2 })
-  const first = await ctx.app.handle(request(accountId, [userId]))
-  expect(first.status).toBe(200)
+  const first = Response.json({
+    children: await ctx.legacyChildrenStats.execute(accountId, [userId], { audience: 'kids' }),
+  })
   const before = await first.json()
   expect(before.children[0].career.pendingPublications).toEqual([
     { courseSlug: course.slug, title: 'Curso Demo' },
@@ -86,8 +83,9 @@ test('pending publication follows actual policy milestone and ledger identity af
       })),
     })),
   }
-  const second = await ctx.app.handle(request(accountId, [userId]))
-  expect(second.status).toBe(200)
+  const second = Response.json({
+    children: await ctx.legacyChildrenStats.execute(accountId, [userId], { audience: 'kids' }),
+  })
   const after = await second.json()
   expect(after.children[0].career.level).toBe('coder')
   expect(after.children[0].career.pendingPublications).toEqual([])

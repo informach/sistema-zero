@@ -10,6 +10,8 @@ interface ImpersonationBannerProps {
   studentName: string
   actorName: string
   mode: ImpersonationMode
+  /** A área dos pais em suporte só oferece conferência de leitura. */
+  allowWrite?: boolean
 }
 
 function errorMessage(body: unknown): string {
@@ -23,7 +25,12 @@ function errorMessage(body: unknown): string {
 }
 
 /** Faixa persistente que torna visível a capacidade real da sessão de suporte. */
-export function ImpersonationBanner({ studentName, actorName, mode }: ImpersonationBannerProps) {
+export function ImpersonationBanner({
+  studentName,
+  actorName,
+  mode,
+  allowWrite = true,
+}: ImpersonationBannerProps) {
   const [busy, setBusy] = useState(false)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -112,7 +119,7 @@ export function ImpersonationBanner({ studentName, actorName, mode }: Impersonat
               <ShieldAlert className="size-3.5" aria-hidden />
               Desativar edição
             </button>
-          ) : (
+          ) : allowWrite ? (
             <button
               type="button"
               onClick={() => {
@@ -125,7 +132,7 @@ export function ImpersonationBanner({ studentName, actorName, mode }: Impersonat
               <Pencil className="size-3.5" aria-hidden />
               Ativar edição
             </button>
-          )}
+          ) : null}
           <button
             type="button"
             onClick={endSession}

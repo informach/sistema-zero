@@ -1,19 +1,25 @@
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { AccessResolutionService } from './application/access/access-resolution.service'
+import { ResolveHubGeneralActorService } from './application/access/resolve-general-actor.service'
+import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
 import { AttachmentService } from './application/attachments/attachment.service'
 import {
   ChannelAdminService,
   SpaceAdminService,
 } from './application/community-admin/community-admin.service'
 import { InstitutionWallService } from './application/institution-walls/institution-wall.service'
+import { DeliverGeneralModerationService } from './application/moderation/deliver-general-moderation.service'
 import { ModerationFeedbackService } from './application/moderation/feedback.service'
+import { GeneralModerationService } from './application/moderation/general-moderation.service'
 import { ModerationService } from './application/moderation/moderation.service'
 import { ReportService } from './application/moderation/report.service'
 import { PurgeUserDataService } from './application/purge-user-data/purge-user-data.service'
 import { ReactionService } from './application/reactions/reaction.service'
 import { ReadCommunityService } from './application/read-community/read-community.service'
 import { ReadStateService } from './application/read-state/read-state.service'
+import { HubSubjectReportService } from './application/reports/subject-report.service'
+import { createWeeklyParentReportGames } from './application/reports/weekly-parent-report-games.factory'
 import { DeliverShowcaseService } from './application/showcase/deliver-showcase.service'
 import { DeliverStudioCleanupsService } from './application/showcase/deliver-studio-cleanups.service'
 import { DeliverStudioEventsService } from './application/showcase/deliver-studio-events.service'
@@ -29,17 +35,29 @@ import {
   type Env,
   showcaseWallChannelSlug,
 } from './infrastructure/config/env'
+import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
+import { createHubAccessHttpGateway } from './infrastructure/gateways/hub-access-http.gateway'
+import { createHubActorIdentityHttpGateway } from './infrastructure/gateways/hub-actor-identity-http.gateway'
+import { createHubModerationTargetHttpGateway } from './infrastructure/gateways/hub-moderation-target-http.gateway'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
+import { createModerationDeliveryHttpGateway } from './infrastructure/gateways/moderation-delivery-http.gateway'
+import { createPublicationConsentHttpGateway } from './infrastructure/gateways/publication-consent-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
 import { createStudioReservationCleanupHttpGateway } from './infrastructure/gateways/studio-reservation-cleanup-http.gateway'
+import { createHubSubjectReportAuthority } from './infrastructure/gateways/subject-report-authority-http.gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAttachmentRepository } from './infrastructure/persistence/drizzle/attachment.repository'
 import { DrizzleCommunityAdminRepository } from './infrastructure/persistence/drizzle/community-admin.repository'
 import { DrizzleCommunityReadRepository } from './infrastructure/persistence/drizzle/community-read.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
+import { DrizzleGeneralModerationRepository } from './infrastructure/persistence/drizzle/general-moderation.repository'
+import { DrizzleGeneralModerationDecisionRepository } from './infrastructure/persistence/drizzle/general-moderation-decision.repository'
+import { DrizzleGeneralModerationDeliveryRepository } from './infrastructure/persistence/drizzle/general-moderation-delivery.repository'
+import { DrizzleGeneralThreadRepository } from './infrastructure/persistence/drizzle/general-thread.repository'
 import { DrizzleInstitutionWallRepository } from './infrastructure/persistence/drizzle/institution-wall.repository'
-import { DrizzleModerationRepository } from './infrastructure/persistence/drizzle/moderation.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
+import { DrizzleProtectedReportTargetReader } from './infrastructure/persistence/drizzle/protected-report-target.reader'
 import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/reaction.repository'
 import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle/read-state.repository'
 import { DrizzleShowcaseDeliveryRepository } from './infrastructure/persistence/drizzle/showcase-delivery.repository'
@@ -47,6 +65,7 @@ import { DrizzleStudioCleanupRepository } from './infrastructure/persistence/dri
 import { DrizzleStudioEventRepository } from './infrastructure/persistence/drizzle/studio-event.repository'
 import { DrizzleStudioPublicationProofRepository } from './infrastructure/persistence/drizzle/studio-publication-proof.repository'
 import { DrizzleStudioReservationCleanupRepository } from './infrastructure/persistence/drizzle/studio-reservation-cleanup.repository'
+import { DrizzleHubSubjectReportRepository } from './infrastructure/persistence/drizzle/subject-report.reader'
 import { DrizzleThreadRepository } from './infrastructure/persistence/drizzle/thread.repository'
 import { DrizzleUserDataPurgeRepository } from './infrastructure/persistence/drizzle/user-data-purge.repository'
 import { createServer } from './interfaces/http/server'
@@ -84,11 +103,27 @@ export async function createApplication(env: Env): Promise<Application> {
   // Adapters
   const communityAdmin = new DrizzleCommunityAdminRepository(db)
   const communityRead = new DrizzleCommunityReadRepository(db)
-  const threadRepo = new DrizzleThreadRepository(db)
+  const publicationThreadRepo = new DrizzleThreadRepository(db)
+  const threadRepo = new DrizzleGeneralThreadRepository(db)
   const reactionRepo = new DrizzleReactionRepository(db)
   const readStateRepo = new DrizzleReadStateRepository(db)
-  const moderationRepo = new DrizzleModerationRepository(db)
+  const moderationRepo = new DrizzleGeneralModerationRepository(db)
   const attachmentRepo = new DrizzleAttachmentRepository(db)
+  const actors = new ResolveHubGeneralActorService(
+    createHubActorIdentityHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock: () => new Date(),
+    }),
+  )
+  const generalAccess = createHubAccessHttpGateway({
+    baseUrl: env.MEMBERS_BASE_URL,
+    internalToken: env.MEMBERS_INTERNAL_TOKEN,
+  })
+  const moderationTargets = createHubModerationTargetHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
+  })
   const processedWebhookRepo = new DrizzleProcessedWebhookRepository(db)
   const members = createMembersHttpGateway({
     baseUrl: env.MEMBERS_BASE_URL,
@@ -134,6 +169,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCache,
     institutionWallRepo,
     new MicroCache<boolean>(accessCacheTtlMs(env)),
+    generalAccess,
   )
   const readCommunity = new ReadCommunityService(
     communityRead,
@@ -177,15 +213,24 @@ export async function createApplication(env: Env): Promise<Application> {
     () => new Date(),
   )
   const reportService = new ReportService(
-    communityRead,
     accessResolution,
-    threadRepo,
-    moderationRepo,
-    () => new Date(),
+    new DrizzleProtectedReportTargetReader(db),
   )
+  // P1-14: escolha do responsável sobre publicar criações nos espaços do Sistema Zero.
+  const publicationConsent =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createPublicationConsentHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+        })
+      : undefined
+  if (!publicationConsent)
+    logger.warn('hub.publication_consent_disabled', {
+      hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: a recusa de publicação do responsável não é conferida',
+    })
   const showcaseService = new ShowcaseService(
     communityRead,
-    threadRepo,
+    publicationThreadRepo,
     members,
     () => new Date(),
     () => randomUUID(),
@@ -193,6 +238,9 @@ export async function createApplication(env: Env): Promise<Application> {
     {
       channelSlug: showcaseWallChannelSlug(env),
       adultWalls: new Set(['mural-dos-criadores-adulto']),
+      consent: publicationConsent,
+      // A licença da Mostra adulta só se resolve com a identidade atual da sessão.
+      qualifyActor: (actor) => actors.resolve(actor),
     },
   )
   const deliverStudioCleanups = new DeliverStudioCleanupsService(
@@ -211,16 +259,20 @@ export async function createApplication(env: Env): Promise<Application> {
     }),
     () => new Date(),
   )
-  const moderationService = new ModerationService(
-    threadRepo,
-    moderationRepo,
-    attachmentRepo,
-    () => new Date(),
-    studioArtifacts,
-    // Recompensa a criança quando o staff APROVA conteúdo do Clube kids (XP + badge).
-    communityRead,
-    members,
-  )
+  const moderationService = new GeneralModerationService({
+    threads: threadRepo,
+    moderation: moderationRepo,
+    decisions: new DrizzleGeneralModerationDecisionRepository(db),
+    targets: moderationTargets,
+    reads: (context) =>
+      new ModerationService(
+        threadRepo,
+        new DrizzleGeneralModerationRepository(db, context),
+        new DrizzleAttachmentRepository(db, context),
+        () => new Date(),
+      ),
+    clock: () => new Date(),
+  })
 
   // Readiness (`/readyz`, healthcheck do Railway): só promove a réplica quando o
   // banco responde — sem isto o redeploy promove uma réplica que ainda não fala
@@ -235,30 +287,55 @@ export async function createApplication(env: Env): Promise<Application> {
     return { ready: checks.db === 'ok', checks }
   }
 
+  const adultRemovalPeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new AdultRemovalPeerService(
+          createAdultRemovalPurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            clock: () => new Date(),
+          }),
+          new DrizzleAdultRemovalPeerRepository(db, () => new Date()),
+          () => new Date(),
+        )
+      : undefined
+  const generalModerationDeliveries = new DrizzleGeneralModerationDeliveryRepository(db)
   const server = createServer({
+    moderationDelivery: {
+      repository: generalModerationDeliveries,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     env,
     logger,
     accountDeletionFence: userDataPurgeRepository,
+    ...(adultRemovalPeer
+      ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
+      : {}),
     readiness,
     spaces: {
+      actors,
       read: readCommunity,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     threads: {
+      actors,
       threads: threadService,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     attachments: {
+      actors,
       attachments: attachmentService,
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     reactions: {
+      actors,
       reactions: reactionService,
       readState: readStateService,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     report: {
+      actors,
       report: reportService,
       // Retorno da moderação e pedido de revisão (Famílias e Escolas, lote 7).
       feedback: new ModerationFeedbackService(
@@ -284,6 +361,7 @@ export async function createApplication(env: Env): Promise<Application> {
       purgeUserData,
     },
     moderation: {
+      actors,
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
       moderation: moderationService,
@@ -301,6 +379,31 @@ export async function createApplication(env: Env): Promise<Application> {
       webhookSecret: env.GATEWAY_HMAC_SECRET,
       toleranceSeconds: env.HMAC_TOLERANCE_SECONDS,
     },
+    weeklyParentReportGames: createWeeklyParentReportGames({
+      db,
+      authBaseUrl: env.AUTH_BASE_URL,
+      authInternalToken: env.AUTH_INTERNAL_TOKEN,
+      parentReportHmacSecret: env.MEMBERS_PARENT_REPORT_HMAC_SECRET,
+      toleranceSeconds: env.HMAC_TOLERANCE_SECONDS,
+      clock: () => new Date(),
+    }),
+    subjectReport: {
+      service: new HubSubjectReportService(
+        createHubSubjectReportAuthority({
+          actors: createHubActorIdentityHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            clock: () => new Date(),
+          }),
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock: () => new Date(),
+        }),
+        new DrizzleHubSubjectReportRepository(db),
+      ),
+      webhookSecret: env.GATEWAY_HMAC_SECRET,
+      toleranceSeconds: env.HMAC_TOLERANCE_SECONDS,
+    },
     // O mural de cada instituição (lote 17): a sincronização (consumidor HMAC `institutions` pela
     // borda) e o "tirar do ar" de quem cuida do mural.
     institution: {
@@ -310,7 +413,6 @@ export async function createApplication(env: Env): Promise<Application> {
         () => new Date(),
         () => randomUUID(),
       ),
-      moderation: moderationService,
       internalToken: env.INTERNAL_API_TOKEN,
     },
   })
@@ -345,6 +447,14 @@ export async function createApplication(env: Env): Promise<Application> {
     members,
     () => new Date(),
   )
+  const deliverGeneralModeration = new DeliverGeneralModerationService(
+    generalModerationDeliveries,
+    createModerationDeliveryHttpGateway({
+      baseUrl: env.MEMBERS_BASE_URL,
+      internalToken: env.MEMBERS_INTERNAL_TOKEN,
+    }),
+    () => new Date(),
+  )
   const runDeliveries = () => {
     if (deliveryCycle) return
     deliveryCycle = (async () => {
@@ -352,7 +462,8 @@ export async function createApplication(env: Env): Promise<Application> {
       for (let i = 0; i < 5; i++) {
         const course = await deliverShowcase.execute()
         const studio = await deliverStudioEvents.execute()
-        if (!course && !studio) break
+        const moderation = await deliverGeneralModeration.execute()
+        if (!course && !studio && !moderation) break
       }
     })()
       .catch((error) => {

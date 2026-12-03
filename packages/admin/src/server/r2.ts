@@ -4,6 +4,7 @@ import {
   DeleteObjectCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
+  type GetObjectCommandOutput,
   HeadObjectCommand,
   ListObjectsV2Command,
   PutObjectCommand,
@@ -12,7 +13,10 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { deleteObjectPrefixes } from '@sistemazero/core/creations'
+import type { VerifiedGzipBlob } from '@sistemazero/core/http/gzip-file'
+import { pintaLessonModelUploadKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { getEnv } from '@/lib/env'
+import { digestStream, type ObjectDigest, ObjectTooLargeError } from './activity-material-digest'
 import { createCourseObjectCopier } from './course-object-copy'
 
 const DEFAULT_CACHE_CONTROL = 'public, max-age=31536000, immutable'
@@ -287,9 +291,50 @@ export async function r2ReadPrivateObject(reference: string): Promise<Uint8Array
   return bytes
 }
 
+/**
+ * SHA-256, tamanho e tipo de um objeto do bucket PRIVADO, lidos em pedaços (P1-10: o BFF confere
+ * o material enviado antes de confirmá-lo). Objeto ausente devolve `null`; acima do teto, recusa.
+ */
+export async function r2DigestPrivateObject(
+  key: string,
+  maxBytes: number,
+): Promise<(ObjectDigest & { contentType: string | null }) | null> {
+  const cfg = requirePrivateR2Config()
+  let result: GetObjectCommandOutput
+  try {
+    result = await getClient(cfg).send(
+      new GetObjectCommand({ Bucket: cfg.bucket, Key: normalizeKey(key) }),
+    )
+  } catch (error) {
+    const name = (error as { name?: string }).name
+    if (name === 'NoSuchKey' || name === 'NotFound') return null
+    throw error
+  }
+  if ((result.ContentLength ?? 0) > maxBytes) {
+    // Não deixa a conexão presa num corpo que não vamos ler.
+    await result.Body?.transformToWebStream()
+      .cancel()
+      .catch(() => undefined)
+    throw new ObjectTooLargeError()
+  }
+  if (!result.Body) return null
+  const digest = await digestStream(result.Body.transformToWebStream(), maxBytes)
+  return { ...digest, contentType: result.ContentType ?? null }
+}
+
+/** Cabeçalho que o navegador manda no PUT quando a URL prende o SHA-256 do corpo. */
+export const SHA256_CHECKSUM_HEADER = 'x-amz-checksum-sha256'
+/** O S3/R2 recebe o SHA-256 em base64; os nossos registros guardam em hexadecimal. */
+export const sha256HexToBase64 = (hex: string) => Buffer.from(hex, 'hex').toString('base64')
+
 export interface R2PresignPrivatePutInput {
   key: string
   contentType: string
+  /**
+   * SHA-256 (hex) do corpo esperado. Presente, entra na assinatura e o R2 recusa outro conteúdo
+   * (o cabeçalho precisa estar liberado no CORS do bucket privado: `admin-direct-upload`).
+   */
+  checksumSha256?: string
   /**
    * Tamanho exato (bytes). Quando presente, entra na ASSINATURA (`content-length`
    * em `signableHeaders`): o R2 recusa um PUT cujo corpo tenha tamanho diferente.
@@ -319,17 +364,25 @@ export async function r2PresignPrivatePut(
   const cfg = requirePrivateR2Config()
   const key = normalizeKey(input.key)
   const pinLength = typeof input.contentLength === 'number' && input.contentLength > 0
+  const checksum = input.checksumSha256 ? sha256HexToBase64(input.checksumSha256) : null
   const command = new PutObjectCommand({
     Bucket: cfg.bucket,
     Key: key,
     ContentType: input.contentType,
     ...(pinLength ? { ContentLength: input.contentLength } : {}),
+    ...(checksum ? { ChecksumSHA256: checksum } : {}),
   })
+  const signed = ['content-type']
+  if (pinLength) signed.push('content-length')
+  if (checksum) signed.push(SHA256_CHECKSUM_HEADER)
   const uploadUrl = await getSignedUrl(getClient(cfg), command, {
     expiresIn: input.expiresInSeconds ?? 3600,
     // `content-length` assinado só quando temos o tamanho → o browser SEMPRE manda
     // o Content-Length casando com o arquivo, então o R2 prende o teto de verdade.
-    signableHeaders: new Set(pinLength ? ['content-type', 'content-length'] : ['content-type']),
+    // O checksum fica no CABEÇALHO assinado (não na query): o R2 recusa o corpo cujo SHA-256
+    // não bate, então a URL não serve para trocar os bytes depois da confirmação.
+    signableHeaders: new Set(signed),
+    ...(checksum ? { unhoistableHeaders: new Set([SHA256_CHECKSUM_HEADER]) } : {}),
   })
   return { key, uploadUrl }
 }
@@ -514,4 +567,96 @@ export async function r2ObjectExists(key: string): Promise<boolean> {
 
 export function r2PublicUrl(key: string): string {
   return `${requireR2Config().publicBaseUrl}/${normalizeKey(key)}`
+}
+
+function isTeachingModelKey(key: string, finalOnly = false): boolean {
+  if (/^admin\/pinta-lesson-models\/[a-f0-9]{64}\.pinta-lesson\.gz$/.test(key)) return true
+  if (finalOnly) return false
+  const parts = key.split('/')
+  if (
+    parts.length !== 6 ||
+    parts[0] !== 'admin' ||
+    parts[1] !== 'pinta-lesson-model-uploads' ||
+    parts[5] !== 'document.gz'
+  )
+    return false
+  const [, , userId, lessonId, requestId] = parts
+  if (!userId || !lessonId || !requestId) return false
+  try {
+    return pintaLessonModelUploadKey(userId, lessonId, requestId) === key
+  } catch {
+    return false
+  }
+}
+
+/** Didactic model files share one private-bucket adapter, separate from account creations. */
+export const r2TeachingModelStorage = {
+  async open(key: string, signal?: AbortSignal): Promise<VerifiedGzipBlob | null> {
+    if (!isTeachingModelKey(key)) throw Error('Chave do modelo didático inválida.')
+    const cfg = requirePrivateR2Config()
+    try {
+      const object = await getClient(cfg).send(
+        new GetObjectCommand({ Bucket: cfg.bucket, Key: key }),
+        { abortSignal: signal },
+      )
+      if (!object.Body) throw Error('Modelo sem conteúdo.')
+      return {
+        body: object.Body.transformToWebStream(),
+        contentLength: object.ContentLength ?? null,
+        contentType: object.ContentType ?? null,
+      }
+    } catch (error) {
+      const name = error && typeof error === 'object' && 'name' in error ? error.name : null
+      if (name === 'NoSuchKey' || name === 'NotFound' || name === '404') return null
+      throw error
+    }
+  },
+  async create(
+    input: { key: string; body: Uint8Array; contentType: string },
+    signal?: AbortSignal,
+  ): Promise<boolean> {
+    if (
+      !isTeachingModelKey(input.key, true) ||
+      input.contentType !== 'application/gzip' ||
+      input.body.byteLength < 1 ||
+      input.body.byteLength > 40 * 1024 * 1024
+    )
+      throw Error('Arquivo do modelo didático inválido.')
+    const cfg = requirePrivateR2Config()
+    try {
+      await getClient(cfg).send(
+        new PutObjectCommand({
+          Bucket: cfg.bucket,
+          Key: input.key,
+          Body: input.body,
+          ContentType: input.contentType,
+          CacheControl: 'private, max-age=31536000, immutable',
+          IfNoneMatch: '*',
+        }),
+        { abortSignal: signal },
+      )
+      return true
+    } catch (error) {
+      const name = error && typeof error === 'object' && 'name' in error ? error.name : null
+      if (name === 'PreconditionFailed') return false
+      throw error
+    }
+  },
+}
+export async function r2PresignTeachingModelGet(key: string): Promise<string> {
+  if (!isTeachingModelKey(key, true)) throw Error('Chave do modelo didático inválida.')
+  return r2PresignGetIn(requirePrivateR2Config().bucket, key, 300)
+}
+
+/** Production course transfers can create only a canonical didactic model in the configured private target. */
+export async function r2CreateCoursePintaModel(
+  input: { bucket: string; key: string; body: Uint8Array; contentType: string },
+  signal: AbortSignal,
+) {
+  if (input.bucket !== requirePrivateR2Config().bucket)
+    throw Error('Bucket de destino do modelo inválido.')
+  return r2TeachingModelStorage.create(
+    { key: input.key, body: input.body, contentType: input.contentType },
+    signal,
+  )
 }

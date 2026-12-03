@@ -1320,10 +1320,7 @@ describe('o cabeçalho da aula e da parte, numa linha só', () => {
 describe('os players entregam o título da aula ao cabeçalho, e não renderizam o seu', () => {
   const players = [
     ['kids', 'src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx'],
-    [
-      'adulto',
-      '../community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
-    ],
+    ['adulto', '../familia/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx'],
   ] as const
 
   test.each(players)('o player do %s passa lessonTitle e não abre um <h1> próprio', (_, rel) => {
@@ -1442,5 +1439,43 @@ describe('a fala da criança no pedido de ajuda (14/10/2026)', () => {
     const escrita = pedidos.filter((p) => p.url.endsWith('/section-help')).at(-1)?.body
     expect(escrita?.body).toBe('escrevi sozinha')
     expect(escrita?.spoken).not.toBe(true)
+  })
+})
+
+describe('P1-14: ajuda da criança passa pelo roteamento', () => {
+  test('manda só a origem conferível e mostra o pedido guardado com a família', async () => {
+    const requests: Array<{ url: string; body: unknown }> = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push({ url: String(input), body: JSON.parse(String(init?.body)) })
+      if (String(input).endsWith('/api/members/help-requests'))
+        return Response.json({
+          state: 'route_pending',
+          requestId: 'r-1',
+          reason: 'principal_required',
+          version: 1,
+        })
+      return Response.json({ ok: true })
+    }) as unknown as typeof fetch
+    render(
+      <LessonPlayerProvider value={{ ...player, helpRouting: true }}>
+        <LessonSections
+          lesson={{ ...lesson, learningProgress: { sectionId: 'second', blocks: [] } }}
+          renderBlocks={() => null}
+        />
+      </LessonPlayerProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Por que ele cai?' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar para a equipe' }))
+    await screen.findByText(/Sua pergunta ficou guardada/)
+    const help = requests.find((item) => item.url === '/api/members/help-requests')
+    expect(help?.body).toEqual({
+      operationId: expect.any(String),
+      purpose: 'activity_help',
+      origin: { kind: 'lesson_section', lessonId: 'lesson', sectionId: 'second' },
+      body: 'Por que ele cai?',
+    })
+    // O caminho antigo da aula não é usado pela criança.
+    expect(requests.some((item) => item.url.endsWith('/section-help'))).toBe(false)
   })
 })

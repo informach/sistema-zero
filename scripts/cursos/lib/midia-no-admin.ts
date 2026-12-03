@@ -10,6 +10,8 @@
  * R2 público e o caderno no R2 privado. O estado fica no arquivo `estado` e o passo é retomável.
  * Pedido `vozes`: a voz do Zappy de cada bloco que fala (o mesmo código do botão "Gerar a voz do
  * Zappy": reaproveita o que já existe no R2 e só gera o que falta).
+ * Pedido `caderno`: só o caderno no R2 privado, para trocar o PDF de um curso já cadastrado sem
+ * passar pelos vídeos (o nome do arquivo é o sha, então enviar de novo o mesmo PDF não duplica).
  *
  * A resposta sai numa linha `SZ_MIDIA=<json>`.
  */
@@ -52,6 +54,11 @@ interface PedidoMidia {
   /** Partes cujo vídeo travou no processamento do Vimeo: apaga o vídeo e envia de novo. */
   refazer: string[]
 }
+interface PedidoCaderno {
+  acao: 'caderno'
+  prefixoR2: string
+  caderno: string
+}
 interface PedidoVozes {
   acao: 'vozes'
   blocos: { id: string; content: unknown }[]
@@ -81,7 +88,10 @@ interface Estado {
   capaDoCurso?: Arquivo
 }
 
-const pedido = JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as PedidoMidia | PedidoVozes
+const pedido = JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as
+  | PedidoMidia
+  | PedidoCaderno
+  | PedidoVozes
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex')
 const esperar = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
 
@@ -315,5 +325,18 @@ async function vozes(p: PedidoVozes) {
   return { vozes: porBloco, falas: unicas.length, geradas, reaproveitadas, longasDemais, semVoz }
 }
 
-const resposta = pedido.acao === 'midia' ? await midia(pedido) : await vozes(pedido)
+async function caderno(p: PedidoCaderno) {
+  const bytes = readFileSync(p.caderno)
+  const s = sha(bytes)
+  const key = `${p.prefixoR2}/${s}.pdf`
+  await r2PutObjectPrivate({ key, body: bytes, contentType: 'application/pdf' })
+  return { url: `r2priv:${key}`, sha256: s, bytes: bytes.length }
+}
+
+const resposta =
+  pedido.acao === 'midia'
+    ? await midia(pedido)
+    : pedido.acao === 'caderno'
+      ? await caderno(pedido)
+      : await vozes(pedido)
 console.log(`SZ_MIDIA=${JSON.stringify(resposta)}`)

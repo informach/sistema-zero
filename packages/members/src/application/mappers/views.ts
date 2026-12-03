@@ -1,3 +1,4 @@
+import { signatureCredentialLines } from '@sistemazero/core/course/certificate'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type {
   LessonRequirement,
@@ -12,6 +13,7 @@ import {
 import type { CertificateRecord } from '../../domain/certificate/certificate'
 import type { Course, LessonWithContent, ModuleWithLessons } from '../../domain/course/course'
 import {
+  type CertificateBlock,
   hasComingSoonBlock,
   type MaterialItem,
   toMemberFacingStudioContent,
@@ -113,9 +115,13 @@ export interface CertificateView {
   completedAt: string
   issuedAt: string
   revokedAt: string | null
+  /** Carga horária em horas inteiras (a da emissão ou, nos antigos, a do curso). */
+  workloadHours: number | null
 }
 
-export function toCertificateView(record: CertificateRecord): CertificateView {
+export function toCertificateView(
+  record: Omit<CertificateRecord, 'userId' | 'accountId'>,
+): CertificateView {
   return {
     id: record.id,
     serial: record.serial,
@@ -125,6 +131,7 @@ export function toCertificateView(record: CertificateRecord): CertificateView {
     completedAt: record.completedAt.toISOString(),
     issuedAt: record.issuedAt.toISOString(),
     revokedAt: record.revokedAt ? record.revokedAt.toISOString() : null,
+    workloadHours: record.workloadHours,
   }
 }
 
@@ -150,10 +157,33 @@ export interface CertificateValidationView {
   issuedAt: string | null
   revokedAt: string | null
   serial: string | null
+  /** Carga horária em horas inteiras (30/11/2026). */
+  workloadHours: number | null
+  /** Quem ministrou: a assinatura de ministrante do bloco de certificado do curso. */
+  instructor: CertificateInstructorView | null
+}
+
+/** Nome e formação/registro de quem ministrou (as linhas da formação, já aparadas). */
+export interface CertificateInstructorView {
+  name: string
+  credentials: string[]
+}
+
+/** A assinatura de ministrante com nome, ou `null` (bloco sem papel = certificado de sempre). */
+export function certificateInstructor(
+  config: CertificateBlock | null,
+): CertificateInstructorView | null {
+  const signature = config?.signatures?.find((s) => s.role === 'instructor' && s.name?.trim())
+  if (!signature?.name) return null
+  return {
+    name: signature.name.trim(),
+    credentials: signatureCredentialLines(signature.credentials),
+  }
 }
 
 export function toCertificateValidationView(
   record: CertificateRecord | null,
+  instructor: CertificateInstructorView | null = null,
 ): CertificateValidationView {
   if (!record) {
     return {
@@ -164,6 +194,8 @@ export function toCertificateValidationView(
       issuedAt: null,
       revokedAt: null,
       serial: null,
+      workloadHours: null,
+      instructor: null,
     }
   }
   return {
@@ -175,6 +207,8 @@ export function toCertificateValidationView(
     issuedAt: record.issuedAt.toISOString(),
     revokedAt: record.revokedAt ? record.revokedAt.toISOString() : null,
     serial: record.serial,
+    workloadHours: record.workloadHours,
+    instructor,
   }
 }
 
@@ -772,6 +806,33 @@ export function toCourseDetailView(
   claimedUnitIds: Set<string> | null = null,
   accessWindow?: Readonly<{ startsAt: string; endsAt: string | null }>,
 ): CourseDetailView {
+  return toCourseDetailViewWithAccess(
+    course,
+    modules,
+    completedLessonIds,
+    toAccessView(entitlement, accessWindow),
+    progress,
+    continueLessonId,
+    myRating,
+    lockedLessonIds,
+    claimedUnitIds,
+  )
+}
+
+export function toCourseDetailViewWithAccess(
+  course: Course,
+  modules: ModuleWithLessons[],
+  completedLessonIds: Set<string>,
+  access: AccessView,
+  progress: CourseProgressView,
+  continueLessonId: string | null,
+  myRating: CourseRating | null,
+  // Aulas TRAVADAS pela trava sequencial (já resolvido pelo service: vazio quando a
+  // trava está desligada ou para equipe interna). Default vazio = nada travado.
+  lockedLessonIds: Set<string> = new Set(),
+  /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
+  claimedUnitIds: Set<string> | null = null,
+): CourseDetailView {
   return {
     id: course.id,
     slug: course.slug,
@@ -783,7 +844,7 @@ export function toCourseDetailView(
     level: course.level,
     track: course.track,
     careerSlot: course.careerSlot,
-    access: toAccessView(entitlement, accessWindow),
+    access,
     progress,
     continueLessonId,
     myRating: myRating ? toCourseRatingView(myRating) : null,

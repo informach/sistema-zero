@@ -1,0 +1,110 @@
+import type { GatewayConfigInput } from './gateway-config.schema'
+
+type Route = NonNullable<GatewayConfigInput['routes']>[number]
+
+const JWT: Route['auth'] = { required: true, mode: 'any', strategies: ['jwt'] }
+/** Comandos pequenos (versão, declaração); a conferência leva o texto do projeto salvo. */
+const COMMAND_BYTES = 8 * 1024
+const PROJECT_BYTES = 2 * 1024 * 1024 + 64 * 1024
+
+/**
+ * Player de atividades, dupla e execução da Jornada (P1-11).
+ * - Criança: bibliotecas, fichas, tentativas, projeto, conferência, declaração e conclusão. O
+ *   Members exige a sessão de estudo atestada pelo Auth e a licença atual (P1-03); o corpo nunca
+ *   escolhe perfil, família, resultado ou autoria.
+ * - Responsável: monta e acompanha a dupla dos filhos, com a autorização atual do Auth.
+ */
+export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Route[] {
+  const read = (id: string, pathPattern: string, max = 120): Route => ({
+    id,
+    methods: ['GET'],
+    pathPattern,
+    service: 'members',
+    auth: JWT,
+    authorize: { statuses: ['active'] },
+    transforms,
+    rateLimit: { max, windowMs: 60_000, by: 'principal' },
+  })
+  const write = (id: string, pathPattern: string, max: number, maxBodyBytes: number): Route => ({
+    id,
+    methods: ['POST'],
+    pathPattern,
+    service: 'members',
+    auth: JWT,
+    authorize: { statuses: ['active'] },
+    transforms,
+    rateLimit: { max, windowMs: 60_000, by: 'principal' },
+    maxBodyBytes,
+  })
+  return [
+    read('members-activity-libraries', '/members/activity-libraries'),
+    read(
+      'members-activity-library-activities',
+      '/members/activity-libraries/:libraryId/activities',
+    ),
+    read('members-activity-revision', '/members/activities/:activityId/revisions/:revisionId'),
+    read('members-activity-attempts-list', '/members/activity-attempts'),
+    write('members-activity-attempts-start', '/members/activity-attempts', 20, COMMAND_BYTES),
+    read('members-activity-attempt', '/members/activity-attempts/:attemptId', 240),
+    write(
+      'members-activity-attempt-action',
+      '/members/activity-attempts/:attemptId/:action',
+      60,
+      PROJECT_BYTES,
+    ),
+    read(
+      'members-activity-attempt-project',
+      '/members/activity-attempts/:attemptId/projects/:stepId',
+      240,
+    ),
+    read(
+      'members-activity-attempt-project-key',
+      '/members/activity-attempts/:attemptId/projects/:stepId/key/:sha256',
+      240,
+    ),
+    write(
+      'members-activity-attempt-project-commit',
+      '/members/activity-attempts/:attemptId/projects/:stepId',
+      120,
+      COMMAND_BYTES,
+    ),
+    read(
+      'members-activity-attempt-material',
+      '/members/activity-attempts/:attemptId/materials/:materialId',
+      240,
+    ),
+    write('members-journey-executions-resolve', '/members/journey-executions', 60, COMMAND_BYTES),
+    read('members-journey-execution', '/members/journey-executions/:executionId'),
+    read('members-shared-learning-mine', '/members/shared-learning-sessions/mine'),
+    write(
+      'members-shared-learning-join',
+      '/members/shared-learning-sessions/:sessionId/join',
+      20,
+      COMMAND_BYTES,
+    ),
+    read('members-parents-shared-learning-options', '/members/parents/shared-learning-options', 60),
+    // Escritas do responsável ficam auditadas na borda.
+    {
+      ...write(
+        'members-parents-shared-learning-create',
+        '/members/parents/shared-learning-sessions',
+        20,
+        COMMAND_BYTES,
+      ),
+      audit: {},
+    },
+    {
+      ...write(
+        'members-parents-shared-learning-withdraw',
+        '/members/parents/shared-learning-sessions/:sessionId/participants/:profileId/withdraw',
+        20,
+        COMMAND_BYTES,
+      ),
+      audit: {},
+    },
+    read(
+      'members-parents-child-shared-learning',
+      '/members/parents/children/:profileId/shared-learning-sessions',
+    ),
+  ]
+}

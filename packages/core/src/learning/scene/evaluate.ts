@@ -326,66 +326,13 @@ function degrau(
    * - `entity-state`: a escada não falava de `shared` nem de `own`, e com o estado no jogo as metas de
    *   "cada torre" não caem (mudar uma muda as três).
    */
-  if (
-    scene === 'circle-collision' &&
-    !d.includes('formula') &&
-    state.circles.distance <= state.circles.a + state.circles.b - 10
-  )
-    return t(
-      'Afaste os centros até os dois só encostarem. Depois diminua um raio sem mexer na distância.',
-      ['formula'],
-    )
-  if (
-    scene === 'entity-state' &&
-    state.brains.shared &&
-    !(d.includes('own') && d.includes('independent'))
-  )
-    return t(
-      'Aperte O estado mora até ficar em cada torre. Depois mude o estado de uma torre só.',
-      ['own', 'independent'],
-    )
-  if (scene === 'entity-state' && d.includes('acts') && !d.includes('own'))
-    return t('Deixe cada torre num estado diferente das outras duas.', ['own'])
-  if (scene === 'entity-state' && d.includes('independent') && !d.includes('shared'))
-    return t(
-      level < 3
-        ? 'Agora mude onde o estado mora para no jogo.'
-        : 'Aperte O estado mora até ficar no jogo. Depois troque o estado de uma torre.',
-      ['shared'],
-    )
+
   /**
    * ⚠️ O núcleo do Iniciante 2D (consertos do review da onda B do lote 5, BAIXO-10): a escada fixa nunca
    * chegava à ÚLTIMA meta de quatro cenas, e quem travou ali lia de novo "meça um cacto" ou "faça nascer
    * três". Cada degrau diz o gesto da meta que falta, nunca o resultado.
    */
-  if (scene === 'group-loop' && d.includes('nearest') && !d.includes('auto'))
-    return t(
-      level < 3
-        ? 'Agora ligue o laço e deixe o tempo passar. Olhe o anel enquanto os cactos andam.'
-        : 'Ligue o laço e deixe o tempo passar por 3 segundos, sem tocar em Escolher.',
-      ['auto'],
-    )
-  if (scene === 'enemy-type' && d.includes('all-change') && !d.includes('copied'))
-    return t(
-      level < 3
-        ? 'Agora ligue Copiar a ficha ao nascer, mude a velocidade e faça nascer mais um cacto.'
-        : 'Com a cópia ligada, mude a velocidade, faça nascer mais um cacto e deixe o tempo passar. Olhe o número em cima de cada cacto.',
-      ['copied'],
-    )
-  if (scene === 'cooldown' && d.includes('waiting') && !d.includes('spaced'))
-    return t(
-      level < 3
-        ? 'Com a recarga, aperte Atirar e espere aparecer Pronto para atirar. Depois aperte Atirar de novo.'
-        : 'Ponha a recarga em 1 segundo, aperte Atirar, espere Pronto para atirar e aperte Atirar de novo.',
-      ['spaced'],
-    )
-  if (scene === 'tilemap' && d.includes('coin-row') && !d.includes('same-letter'))
-    return t(
-      level < 3
-        ? 'Escreva uma peça numa linha. Depois escreva a mesma peça numa outra linha.'
-        : 'Escolha a letra # e escreva na linha 2. Depois escreva # na linha 4.',
-      ['same-letter'],
-    )
+
   /**
    * ⭐⭐ A escada PULA o degrau cuja meta já caiu (full review de experiência, M1). O nível N é o degrau N
    * quando ele ainda serve; cumprido, o PRÓXIMO que serve (e, sem nenhum depois, o último que serve antes).

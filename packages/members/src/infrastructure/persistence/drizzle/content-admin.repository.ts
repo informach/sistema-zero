@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { DEFAULT_WORKLOAD_HOURS } from '@sistemazero/core/course/certificate'
 import { ValidationError } from '@sistemazero/core/errors'
 import { KidsJourneyPolicySchema } from '@sistemazero/core/journey'
 import {
@@ -33,6 +34,7 @@ import { curriculumParkingPositions } from '../../../domain/course/curriculum-or
 import {
   type LessonBlockContent,
   type LessonBlockKind,
+  pintaAssetKindOf,
   remapBlockAttachmentIds,
 } from '../../../domain/course/lesson-block'
 import { quizGateFingerprint } from '../../../domain/course/quiz'
@@ -96,6 +98,7 @@ const toCourse = (r: CourseRow): Course => ({
   audience: r.audience,
   sequentialLock: r.sequentialLock,
   videoBeforeActivity: r.videoBeforeActivity,
+  workloadHours: r.workloadHours,
   modality: r.modality,
   learner: r.learner,
   level: r.level,
@@ -410,6 +413,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       sequentialLock: fields.sequentialLock ?? true,
       // Idem: `?? false` cobre chamada direta (padrão DESLIGADO).
       videoBeforeActivity: fields.videoBeforeActivity ?? false,
+      workloadHours: fields.workloadHours ?? DEFAULT_WORKLOAD_HOURS,
       // Idem: o service normaliza; `?? 'iniciante'` cobre chamada direta.
       level: fields.level ?? ('iniciante' as const),
       // Idem: `?? '2d'` cobre chamada direta.
@@ -480,6 +484,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
         videoBeforeActivity: src.videoBeforeActivity,
+        workloadHours: src.workloadHours,
         level: src.level,
         track: src.track,
         // Fora da jornada até a operadora etiquetar (evita conflito de posição
@@ -759,6 +764,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             audience: course.audience,
             sequentialLock: course.sequentialLock,
             videoBeforeActivity: course.videoBeforeActivity,
+            workloadHours: course.workloadHours,
             level: course.level,
             track: course.track,
             careerSlot: course.careerSlot,
@@ -1296,20 +1302,28 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       sql`btrim(${lessonBlocks.content}->>'chain', ${JAVASCRIPT_TRIM_CHARACTERS}) = ${chain}`,
     ]
     if (opts.excludeBlockId) clauses.push(ne(lessonBlocks.id, opts.excludeBlockId))
-    // ⚠️ Espelha `pintaAssetKindOf` (domínio) em SQL: o tipo é LIDO do snapshot, não de um campo
-    // próprio. Mexeu num, mexa no outro. Aulas RASCUNHO entram de propósito — a cadeia é da
-    // autoria, e deixar nascer o conflito para ele aparecer só na publicação seria pior.
-    return await this.db
+    // Use the domain classifier for complete model references and historical snapshots.
+    // Project only the legacy kind, so this check never transfers old image payloads.
+    // Draft lessons remain part of the authoring chain.
+    const rows = await this.db
       .select({
         blockId: lessonBlocks.id,
         lessonTitle: lessons.title,
-        assetKind: sql<string | null>`${lessonBlocks.content}->'initialAsset'->>'kind'`,
+        initialAsset: sql<unknown>`case
+          when ${lessonBlocks.content}->'initialAsset'->>'kind' = 'pinta-lesson-model'
+            then ${lessonBlocks.content}->'initialAsset'
+          else jsonb_build_object('kind', ${lessonBlocks.content}->'initialAsset'->>'kind')
+        end`,
       })
       .from(lessonBlocks)
       .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
       .innerJoin(modules, eq(lessons.moduleId, modules.id))
       .where(and(...clauses))
       .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessonBlocks.sortOrder))
+    return rows.map(({ initialAsset, ...row }) => ({
+      ...row,
+      assetKind: pintaAssetKindOf({ kind: 'pinta', initialAsset }),
+    }))
   }
 
   async withPintaChainLock<T>(

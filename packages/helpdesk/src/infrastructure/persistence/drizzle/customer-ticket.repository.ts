@@ -136,6 +136,39 @@ export class DrizzleCustomerTicketRepository implements CustomerTicketRepository
     })
   }
 
+  async createLearnerReport(input: Parameters<CustomerTicketRepository['createLearnerReport']>[0]) {
+    return this.db.transaction(async (tx) => {
+      // Mesma trava das criações do portal: relatos simultâneos da mesma chave serializam.
+      await lockAutomationPolicy(tx)
+      const [prior] = await tx
+        .select()
+        .from(customerCommands)
+        .where(
+          and(
+            eq(customerCommands.accountId, input.ownerKey),
+            eq(customerCommands.key, input.commandKey),
+          ),
+        )
+      if (prior) {
+        if (prior.hash !== input.commandHash)
+          throw new ConcurrencyConflictError('Chave de idempotência já usada para outro pedido')
+        return { ticketId: prior.ticketId }
+      }
+      await tx.insert(tickets).values(input.ticket)
+      await tx.insert(ticketMessages).values(input.message)
+      await tx.insert(customerCommands).values({
+        id: randomUUID(),
+        accountId: input.ownerKey,
+        key: input.commandKey,
+        hash: input.commandHash,
+        ticketId: input.ticket.id,
+        messageId: input.message.id,
+        createdAt: input.message.createdAt,
+      })
+      return { ticketId: input.ticket.id }
+    })
+  }
+
   async listOwned(filter: CustomerTicketsFilter): Promise<{
     items: (typeof tickets.$inferSelect)[]
     total: number
@@ -232,8 +265,13 @@ export class DrizzleCustomerTicketRepository implements CustomerTicketRepository
           aiDraftAt: null,
           aiDraftEdited: false,
           aiClassification: null,
-          aiStatus: input.aiEnabled ? 'pending' : 'skipped',
-          aiNextAttemptAt: input.aiEnabled ? input.at : null,
+          // Caso protegido nunca volta para a fila da IA (P1-14; CHECK no banco também).
+          aiStatus: input.aiEnabled
+            ? sql`case when ${tickets.protection} = 'protected' then 'skipped'::helpdesk.ai_status else 'pending'::helpdesk.ai_status end`
+            : 'skipped',
+          aiNextAttemptAt: input.aiEnabled
+            ? sql`case when ${tickets.protection} = 'protected' then null else ${atIso}::timestamptz end`
+            : null,
           aiAttempts: 0,
           aiLastError: null,
           updatedAt: input.at,

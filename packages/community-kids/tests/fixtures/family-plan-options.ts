@@ -5,7 +5,6 @@ import type {
   PlanChangeView,
   PlanTargetQuote,
 } from '@sistemazero/core/family-plan'
-import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 
 /**
  * As leituras de mentira da Conta e da tela Planos (lote 15): a forma do `plan-options` do funil
@@ -156,32 +155,6 @@ export function options(over: Partial<FamilyPlanOptionsView> = {}): FamilyPlanOp
       subscriptions: [],
     },
     checkedAt: '2026-09-03T12:00:00.000Z',
-    ...over,
-  }
-}
-
-export function enrollment(
-  over: Partial<InstitutionEnrollmentView> = {},
-): InstitutionEnrollmentView {
-  return {
-    id: '70000000-0000-4000-8000-000000000015',
-    code: 'GIRASSOL-CRIAR',
-    institutionName: 'Clínica Girassol',
-    institutionKind: 'clinica',
-    status: 'confirmada',
-    payable: false,
-    institutionSellsCodePlan: true,
-    child: { profileId: '80000000-0000-4000-8000-000000000001', name: 'Theo' },
-    grade: null,
-    professionalName: 'Camila L.',
-    authorization: {
-      version: 'inscricao-2026-12-v1',
-      text: 'Autorizo Camila L., da Clínica Girassol, a ver o posto de Theo.',
-      at: '2026-09-01T12:00:00.000Z',
-    },
-    confirmedAt: '2026-09-01T12:05:00.000Z',
-    endedAt: null,
-    createdAt: '2026-09-01T12:00:00.000Z',
     ...over,
   }
 }

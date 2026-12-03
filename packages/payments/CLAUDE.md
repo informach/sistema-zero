@@ -30,6 +30,30 @@ Na publicação da outbox, a dead letter de `entitlement_source.changed` exige r
 
 Lote privado em andamento, sem deploy ou habilitação. Não promover isoladamente. Ver `docs/qa/multiplayer/MP-13-fontes-financeiras.md` e o plano técnico `10-eventos-financeiros.md`.
 
+## Execução financeira durável, revisão045/001 (01/12/2026)
+
+IdempotencyStore.claimExecution CAS por consumidor/chave/hash/dono/lease válida
+é obrigatório antes de processar Pay/Sub. execution_phase0032: nova reserva
+unstarted; claim started; NULL legado é desconhecido. Só unstartedIN_FLIGHT
+recicla/expira; COMPLETED e started duráveis. Release apenas nos ramos sem
+efeito comprovado. Histórico positivo sem recibo não autoriza nova criação nem
+inventar hash. Lookup histórico anterior ao claim evita marcar SELECT falho.
+App56/162 +regressão30/87; SQL9/38; review independente limpo. Guia
+cerca-execucao-financeira.md tem operação/corte obrigatório: não conviver com
+cleanup do binário antigo em produção. Sem cobrança/produção neste recorte;
+outras045 e reconciliação completa permanecem abertas.
+
+## Crédito mínimo P1-05: emissão e saldo coerentes (01/12/2026)
+
+Emissão da mesma referência compara valor sob a trava da conta: valor diferente
+conflita; repetição legítima conserva o lançamento. `available` usa um único
+SELECT para razão/reservas no mesmo snapshot, inclusive na leitura pública do
+saldo, e valida centavos seguros. Dois SELECTs em READ COMMITTED misturavam o
+razão anterior com reservas posteriores à aplicação, exibindo saldo inexistente.
+SQL real RED3/2→GREEN5/19, com bloqueio de tabela/pg_blocking_pids e aplicação
+atômica concorrente. Revisão independente limpa; reviews042. Sem DDL, emissão
+por rota ou integração Efí. Razão completo/reembolsos futuros não estão aceitos.
+
 ## Estorno integral durável (revisão 001, 29/11/2026)
 
 - A correção é de um risco herdado: o antigo bump de versão não reservava o pagamento durante o
@@ -477,7 +501,7 @@ ligado por `SENTRY_DSN` (ausente = no-op; projeto `sistema-zero-payments` na org
   desconhecido exige consulta; processamento não marca REFUNDED. O worker só consulta a fonte,
   com identidade/valor exatos. Pix usa ID de devolução durável; cartão não é reenviado às cegas.
 
-## Minhas compras (app @sistemazero/community — self-service do comprador)
+## Minhas compras (app @sistemazero/familia — self-service do comprador)
 
 Rotas de leitura sob `/payments/my*` para o COMPRADOR ver as próprias compras
 (`GET /payments/my` paginada + `GET /payments/my/:id`). A auth real é do **gateway**
@@ -769,3 +793,21 @@ from (select count(*) as n from payments.subscriptions
       where provider_subscription_id is not null
       group by provider, provider_subscription_id having count(*) > 1) duplicates;
 ```
+
+## Aplicação mínima de crédito (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Migration 0031: `credit_ledger_entries`
+(razão só de acréscimo: `issued`, `applied`, `reversed`) e `credit_applications` (única por
+consumer e `operationId`).
+
+- `DrizzleCreditApplicationRepository`: reservar com trava advisory por conta (saldo = emitido −
+  aplicado − reservado), aplicar e liberar, tudo idempotente por `operationId`.
+- `issue()` não tem rota: é a porta que a P1-06/P1-07 vão usar para emitir crédito. Hoje ninguém
+  tem crédito na staging.
+- Liberar uma aplicação já aplicada é recusado (o estorno em crédito é da P1-06/P1-07).
+- Rotas `GET /payments/credit-applications/balance`, `POST /payments/credit-applications`,
+  `POST .../:id/apply`, `POST .../:id/release`, só pelo Gateway para o consumer `funnel`. Erros:
+  saldo insuficiente 422, outro comando com a mesma operação 409, aplicação inexistente 404.
+- Nada aqui cria `payment.paid` nem cobrança de valor zero.
+- Prova: `tests/db/credit-applications.test.ts` (corrida pelo último saldo, retry, liberar depois de
+  aplicar).

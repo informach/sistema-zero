@@ -30,64 +30,64 @@ afterAll(async () => {
   }
 }, OWNED_RIG_CLEANUP_TIMEOUT_MS)
 
-test('generated snapshots add only the two queue tables and retain the custom migration chain', async () => {
+test('generated family integration adds reviewed tables and custom guards preserve the schema snapshot', async () => {
   const snapshot = z.looseObject({
     id: z.string(),
     prevId: z.string(),
     tables: z.record(z.string(), z.unknown()),
   })
-  const prior = snapshot.parse(
+  const read = async (index: number) =>
+    snapshot.parse(
       await Bun.file(
         new URL(
-          '../../../members/src/infrastructure/persistence/drizzle/migrations/meta/0211_snapshot.json',
-          import.meta.url,
-        ),
-      ).json(),
-    ),
-    generated = snapshot.parse(
-      await Bun.file(
-        new URL(
-          '../../../members/src/infrastructure/persistence/drizzle/migrations/meta/0212_snapshot.json',
-          import.meta.url,
-        ),
-      ).json(),
-    ),
-    custom = snapshot.parse(
-      await Bun.file(
-        new URL(
-          '../../../members/src/infrastructure/persistence/drizzle/migrations/meta/0213_snapshot.json',
+          `../../../members/src/infrastructure/persistence/drizzle/migrations/meta/${String(index).padStart(4, '0')}_snapshot.json`,
           import.meta.url,
         ),
       ).json(),
     )
+  const prior = await read(234),
+    generated = await read(235)
   expect(generated.prevId).toBe(prior.id)
-  expect(custom.prevId).toBe(generated.id)
   expect(
     Object.keys(generated.tables)
       .filter((key) => !Object.hasOwn(prior.tables, key))
       .sort(),
-  ).toEqual(['members.financial_notification_sources', 'members.financial_source_notifications'])
+  ).toEqual([
+    'members.entitlement_access_definitions',
+    'members.entitlement_access_heads',
+    'members.entitlement_access_intervals',
+    'members.entitlement_access_reconciliations',
+    'members.entitlement_access_snapshots',
+    'members.entitlement_admin_actions',
+    'members.financial_entitlement_source_heads',
+    'members.financial_notification_sources',
+    'members.financial_source_notifications',
+    'members.financial_source_refresh_claims',
+    'members.hosting_inbox',
+    'members.hosting_outbox',
+    'members.independent_entitlement_access_heads',
+    'members.independent_entitlement_grants',
+    'members.purchase_fulfillment_contracts',
+    'members.studio_hosting_intervals',
+    'members.studio_hosting_projection',
+    'members.studio_hosting_source_heads',
+    'members.studio_hosting_source_snapshots',
+    'members.studio_publication_bindings',
+  ])
   for (const [name, table] of Object.entries(prior.tables))
     expect(generated.tables[name]).toEqual(table)
-  const { id: _generatedId, prevId: _generatedPrior, ...generatedBody } = generated,
-    { id: _customId, prevId: _customPrior, ...customBody } = custom
-  expect(customBody).toEqual(generatedBody)
-  const budget = snapshot.parse(
-    await Bun.file(
-      new URL(
-        '../../../members/src/infrastructure/persistence/drizzle/migrations/meta/0214_snapshot.json',
-        import.meta.url,
-      ),
-    ).json(),
-  )
-  expect(budget.prevId).toBe(custom.id)
-  expect(Object.keys(budget.tables).sort()).toEqual(Object.keys(custom.tables).sort())
-  for (const [name, table] of Object.entries(custom.tables))
-    if (name !== 'members.financial_notification_sources')
-      expect(budget.tables[name]).toEqual(table)
+  let previous = generated
+  for (let index = 236; index <= 251; index++) {
+    const custom = await read(index)
+    expect(custom.prevId).toBe(previous.id)
+    const { id: _id, prevId: _prev, ...body } = custom
+    const { id: _priorId, prevId: _priorPrev, ...priorBody } = previous
+    expect(body).toEqual(priorBody)
+    previous = custom
+  }
 })
 
-test('0214 preserves an old 45-second reservation and completion while admitting the complete recovered-delivery budget', async () => {
+test('integration preserves an existing 45-second reservation and completion while installing the final queue guards', async () => {
   const owned = await createMultiplayerRig({ isolatedDatabase: true })
   let db: ReturnType<typeof createDbConnection> | undefined
   try {
@@ -167,7 +167,7 @@ test('0214 preserves an old 45-second reservation and completion while admitting
   }
 }, 60_000)
 
-test('0212/0213 upgrade a populated previous database without reinterpreting original or historical access, and replay idempotently', async () => {
+test('final queue guards preserve a populated database without reinterpreting original or historical access, and replay idempotently', async () => {
   const userId = randomUUID(),
     unknownId = randomUUID(),
     unknownProductId = randomUUID(),
@@ -200,16 +200,20 @@ test('0212/0213 upgrade a populated previous database without reinterpreting ori
   )
   expect(priorAccess.get(native.id)?.resolution.status).toBe('active')
   expect(priorAccess.get(unknownId)?.resolution.status).toBe('review')
-  const [missing] = await connection.sql<
-    { table_name: string | null }[]
-  >`select to_regclass('members.financial_source_notifications')::text as table_name`
-  expect(missing?.table_name).toBeNull()
+  // The generated integration schema already includes the queue. This boundary
+  // precedes installing its custom guard, rather than a separately published table rollout.
+  const [priorGuard] = await connection.sql<{ name: string | null }[]>`
+    select to_regprocedure('members.guard_financial_notification_source()')::text as name`
+  expect(priorGuard?.name).toBeNull()
   const before = await connection.sql<{ body: unknown }[]>`select jsonb_build_object(
     'receipts',(select jsonb_agg(to_jsonb(e) order by e.id) from members.entitlements e where user_id=${userId}),
     'originals',(select jsonb_agg(to_jsonb(g) order by g.entitlement_id) from members.independent_entitlement_grants g where account_id=${userId}),
     'heads',(select jsonb_agg(to_jsonb(h) order by h.entitlement_id) from members.independent_entitlement_access_heads h where account_id=${userId})
   ) as body`
   await applyMembersHistory(rig.db.sql)
+  const [installedGuard] = await connection.sql<{ name: string | null }[]>`
+    select to_regprocedure('members.guard_financial_notification_source()')::text as name`
+  expect(installedGuard?.name).not.toBeNull()
   const after = await connection.sql<{ body: unknown }[]>`select jsonb_build_object(
     'receipts',(select jsonb_agg(to_jsonb(e) order by e.id) from members.entitlements e where user_id=${userId}),
     'originals',(select jsonb_agg(to_jsonb(g) order by g.entitlement_id) from members.independent_entitlement_grants g where account_id=${userId}),

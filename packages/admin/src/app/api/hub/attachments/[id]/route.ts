@@ -4,6 +4,7 @@ import {
   isInlineKind,
   sanitizeFilename,
 } from '@sistemazero/member-shell/lib/hub-attachments'
+import { capturePrivateReviewReadWindow } from '@sistemazero/member-shell/server/pinta-lesson-read-view'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { forwardUpstream } from '@/server/forward'
@@ -22,6 +23,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       { status: 400 },
     )
   }
+  const started = Date.now()
   const resolved = await resolveAttachment(id)
   if (resolved.status !== 200 || !resolved.body) {
     return forwardUpstream({
@@ -39,7 +41,35 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       { status: 502 },
     )
   }
+  const unavailable = () =>
+    NextResponse.json(
+      {
+        error: {
+          code: 'ACCESS_UNAVAILABLE',
+          message: 'Não foi possível conferir o acesso ao anexo.',
+        },
+      },
+      { status: 503, headers: { 'Cache-Control': 'private, no-store' } },
+    )
+  let window: ReturnType<typeof capturePrivateReviewReadWindow>
   try {
+    window = capturePrivateReviewReadWindow(
+      { checkedAt: resolved.body.checkedAt, validUntil: resolved.body.validUntil },
+      started,
+    )
+  } catch {
+    return unavailable()
+  }
+  const current = () => {
+    try {
+      window.assertCurrent()
+      return true
+    } catch {
+      return false
+    }
+  }
+  try {
+    if (!current()) return unavailable()
     const safeKind = isHubAttachmentKind(kind) ? kind : 'document'
     const base = sanitizeFilename(originalName)
     const ext = extForMime(mime)
@@ -51,7 +81,11 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       responseContentDisposition: disposition,
       responseContentType: mime,
     })
-    return NextResponse.redirect(url, 302)
+    if (!current()) return unavailable()
+    return NextResponse.redirect(url, {
+      status: 302,
+      headers: { 'Cache-Control': 'private, no-store' },
+    })
   } catch (error) {
     return mediaErrorResponse(error)
   }

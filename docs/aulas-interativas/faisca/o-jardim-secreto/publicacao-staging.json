@@ -89,5 +89,24 @@
     "trabalho": "2173d338-6cf0-42f4-baf2-f245e763e3a3, concluído com 41 de 41 tarefas",
     "conferido": "2 aulas publicadas com os 10 vídeos finais e as durações, 41 blocos liberados, PDF marcado como caderno do aluno para o Zappy",
     "anterior": "o trabalho d1a62abf-a6f2-47b1-b273-3f7fdf1df151 (vídeos provisórios) tinha falhado na preparação das mídias"
+  },
+  "artes2d": {
+    "data": "2026-12-02",
+    "estado": "publicado-e-conferido-kids-e-adulto",
+    "oQue": "Regador e flores 2D novos: jogo incorporado, projetos inicial/final, exemplos, PDF e animação do módulo.",
+    "correcao": "Os oito objetivos de flor do manifesto leem flor.imageName. Projeto novo, projeto anterior, controle negativo e 3D aprovados no GitHub.",
+    "qualificacao": "https://github.com/informach/sistema-zero/actions/runs/46957455433",
+    "pdf": {
+      "bytes": 1905441,
+      "sha256": "22bd0dd7c22a1cdd1595c02e0fca63e99b7300d2a88a38e3575eef7dcb3dfd19",
+      "paginas": 26,
+      "bytesConferidosNoR2Privado": true
+    },
+    "trabalhos": {
+      "copiaAdulto": "88c99f71-6377-43b4-b6ed-2e81c23b4b1d"
+    },
+    "conferido": "Duas aulas, dez vídeos finais, 41 blocos, três artes idênticas nas seis cópias de cada aula 2D, oito critérios atuais, IDs de curso/aulas mantidos, programas e modelos 3D preservados; base do Zappy sem pendências.",
+    "videos": "A promoção reutiliza o operador oficial e guarda as cópias Vimeo próprias de produção; as durações e o conteúdo final existente são preservados.",
+    "pendente": "Regravar e reeditar os vídeos da Aula 1 com as artes novas (entrega editorial posterior)."
   }
 }

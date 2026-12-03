@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { formatarJson } from '../../qa/formatar-json'
 import { jeitoAulas, PASTA_MEU_JEITO } from '../../qa/gerar-meu-jeito'
+import { ANIMACAO_NAVE, ANIMACAO_PEDRA } from '../../qa/meu-jeito-arte'
 import type { JeitoTrecho } from '../../qa/meu-jeito-editorial'
 import { goalCopyDaExperiencia, JEITO_EXPERIENCIAS } from '../../qa/meu-jeito-experiencias'
 import { JEITO_ETAPAS, MEU_JEITO_NOME } from '../../qa/meu-jeito-projeto'
@@ -71,8 +72,8 @@ export const FERRAMENTAS: Record<string, { image?: string; text: string }> = {
     image: 'botao-editar-pontos.png',
     text: 'Mostra os pontos da forma, para escolher e arrastar.',
   },
-  'Transformar em curva': {
-    image: 'botao-transformar-curva.png',
+  'Ponto suave': {
+    image: 'botao-ponto-suave.png',
     text: 'Arredonda o canto do ponto escolhido.',
   },
   Ajustar: { image: 'botao-ajustar.png', text: 'Mostra o quadro inteiro de novo.' },
@@ -101,7 +102,7 @@ const PRINTS: Record<string, Item> = {
     screens: [
       {
         image: 'pinta-quadros.jpg',
-        caption: 'A faixa Spritesheet, embaixo do Pinta, com a animação voando.',
+        caption: `A faixa Spritesheet, embaixo do Pinta, com a animação ${ANIMACAO_NAVE}.`,
         marks: [{ n: '1', alvo: 'quadro1', text: 'O quadro 1, escolhido' }],
       },
     ],
@@ -147,7 +148,7 @@ const PRINTS: Record<string, Item> = {
         caption: 'Com Editar os pontos, a pedra mostra os pontos, e a barra de cima muda.',
         marks: [
           { n: '1', alvo: 'ponto', text: 'O ponto escolhido' },
-          { n: '2', alvo: 'curva', text: '<b>Transformar em curva</b>' },
+          { n: '2', alvo: 'suave', text: '<b>Ponto suave</b>' },
         ],
       },
     ],
@@ -171,7 +172,7 @@ const PRINTS: Record<string, Item> = {
     screens: [
       {
         image: 'pinta-quadros-pedra.jpg',
-        caption: 'A faixa Spritesheet, com a animação girando.',
+        caption: `A faixa Spritesheet, com a animação ${ANIMACAO_PEDRA}.`,
         marks: [
           { n: '1', alvo: 'quadro2', text: 'O quadro 2' },
           { n: '2', alvo: 'apagar', text: '<b>Apagar quadro</b>' },
@@ -225,8 +226,8 @@ function apresentacaoDoPinta(tipo: 'pixel' | 'vetor'): Item {
     kicker: pixel ? 'Aulas 2 e 3 · O Pinta em pixel' : 'Aulas 4 e 5 · O Pinta em vetor',
     title: pixel ? 'A sua nave no Pinta' : 'A sua pedra no Pinta',
     subtitle: pixel
-      ? 'A nave é desenhada numa grade de 32 por 32 quadradinhos, em dois quadros da animação voando.'
-      : 'A pedra é feita de formas, num quadro de 64 por 64, em dois quadros da animação girando.',
+      ? `A nave é desenhada numa grade de 32 por 32 quadradinhos, em dois quadros da animação ${ANIMACAO_NAVE}.`
+      : `A pedra é feita de formas, num quadro de 64 por 64, em dois quadros da animação ${ANIMACAO_PEDRA}.`,
     items: [
       {
         kind: 'screens',

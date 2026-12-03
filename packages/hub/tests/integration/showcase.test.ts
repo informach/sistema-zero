@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import { z } from 'zod'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import {
   buildApp,
@@ -62,7 +63,12 @@ describe('vitrine (Mural dos Criadores)', () => {
   // Criança: token interno (gateway) + nome do PERFIL no header confiável (x-auth-profile-name).
   const child = (id: string) => {
     ctx.members.publicIdentities.set(id, { publicNickname: 'Sofia', publicProfileEnabled: false })
-    return studentHeaders(id, { 'x-internal-token': INTERNAL, 'x-auth-profile-name': 'Sofia' })
+    return studentHeaders(id, {
+      'x-internal-token': INTERNAL,
+      'x-auth-kids-context': 'student',
+      'x-auth-account-id': id,
+      'x-auth-profile-name': 'Sofia',
+    })
   }
 
   test('Mural, comentários e jogo público usam apelido atual mesmo com nome privado no snapshot', async () => {
@@ -83,7 +89,14 @@ describe('vitrine (Mural dos Criadores)', () => {
     )
     expect(published.status).toBe(200)
     const { thread } = await readStudioPublication(published)
-    expect(thread.authorDisplayName).toBe('Fada Azul')
+    // A resposta da publicação sai do repositório de publicação, que não projeta o vínculo de
+    // sujeito: genérica. O nome privado do cabeçalho fica só no snapshot guardado.
+    expect(thread.authorDisplayName).toBe('Criador(a)')
+    expect(JSON.stringify(thread)).not.toContain('Maria Silva Santos')
+    expect(ctx.threadRepo.threads.find((row) => row.id === thread.id)).toMatchObject({
+      authorDisplayName: 'Maria Silva Santos',
+      authorSubject: { subjectKind: 'learner_profile', subjectId: authorId },
+    })
     const comment = await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/comments`, {
         headers,
@@ -117,16 +130,48 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(await unavailable.json()).toMatchObject({ authorDisplayName: 'Criador(a)' })
   })
 
+  test('publicação da aula conserva origem A do envelope com Study B e perfil de UUID igual a A', async () => {
+    const profileId = randomUUID(),
+      authorizer = randomUUID()
+    ctx.members.learnerCreatorsByProfile.set(profileId, profileId)
+    const response = await ctx.app.handle(
+      jsonRequest('POST', '/hub/internal/showcase-thread', {
+        headers: { ...child(profileId), 'x-auth-account-id': authorizer },
+        body: showcaseBody(),
+      }),
+    )
+    expect(response.status).toBe(200)
+    const text = await response.clone().text(),
+      result = z.object({ thread: z.object({ id: z.uuid() }) }).parse(await response.json())
+    expect(ctx.members.eligibilityCalls.at(-1)?.actor).toMatchObject({
+      kind: 'learner_profile',
+      actor: { userId: authorizer, profileId },
+    })
+    expect(ctx.threadRepo.showcaseDeliveries.get(result.thread.id)).toMatchObject({
+      userId: profileId,
+      accountId: profileId,
+    })
+    expect(ctx.members.showcaseNotifications).toMatchObject([
+      { userId: profileId, accountId: profileId },
+    ])
+    // O envelope é privado: a projeção pública nunca leva SID, prova ou origem.
+    expect(text).not.toContain('sessionId')
+    expect(text).not.toContain('creatorAccountSnapshotId')
+    expect(text).not.toContain('learningAuthority')
+  })
+
   test('auto-publica o projeto: visível, autor do header de perfil, conteúdo do members', async () => {
+    const authorId = randomUUID()
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/internal/showcase-thread', {
-        headers: child(randomUUID()),
+        headers: child(authorId),
         body: showcaseBody(),
       }),
     )
     expect(res.status).toBe(200)
     const { thread, deduped } = (await res.json()) as {
       thread: {
+        id: string
         isShowcase: boolean
         authorDisplayName: string
         coverImageUrl: string
@@ -138,8 +183,24 @@ describe('vitrine (Mural dos Criadores)', () => {
     }
     expect(deduped).toBe(false)
     expect(thread.isShowcase).toBe(true)
-    // Nome vem do header de perfil (gateway), NÃO do corpo.
-    expect(thread.authorDisplayName).toBe('Sofia')
+    // O snapshot do nome vem do header de perfil (gateway), NÃO do corpo; a resposta da
+    // publicação não o expõe (sem vínculo projetado, a identidade pública é genérica).
+    expect(thread.authorDisplayName).toBe('Criador(a)')
+    expect(ctx.threadRepo.threads[0]?.authorDisplayName).toBe('Sofia')
+    // Quem lê o Mural recebe o apelido ATUAL da fonte de identidade, pelo vínculo da prova da aula.
+    ctx.members.publicIdentities.set(authorId, {
+      publicNickname: 'Estrela',
+      publicProfileEnabled: false,
+    })
+    const read = await ctx.app.handle(
+      jsonRequest('GET', `/hub/threads/${thread.id}`, { headers: child(randomUUID()) }),
+    )
+    expect(read.status).toBe(200)
+    expect(await read.json()).toMatchObject({
+      authorDisplayName: 'Estrela',
+      authorKind: 'learner_profile',
+      isOwn: false,
+    })
     // Título vem do members (autoritativo), não do corpo.
     expect(thread.title).toBe('Meu joguinho')
     // Capa capturada (corpo) prevalece sobre a padrão do members.
@@ -151,7 +212,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     // E notificou o members (nível do aluno) com o curso autoritativo da elegibilidade.
     expect(ctx.members.showcaseNotifications.length).toBe(1)
     expect(ctx.members.showcaseNotifications[0]).toMatchObject({
-      courseId: 'curso-1',
+      courseId: '90000000-0000-4000-8000-000000000001',
       audience: 'kids',
     })
   })
@@ -442,7 +503,16 @@ describe('vitrine (Mural dos Criadores)', () => {
     // Descrição da criança vira o body; título continua autoritativo do members.
     expect(thread.body).toBe('Um jogo de nave que desvia de asteroides.')
     expect(thread.title).toBe('Meu joguinho')
-    expect(thread.authorDisplayName).toBe('Sofia')
+    // A resposta da publicação é genérica; o snapshot guarda o nome do header e o `/jogar`
+    // público mostra o apelido atual pelo vínculo da prova da aula.
+    expect(thread.authorDisplayName).toBe('Criador(a)')
+    expect(ctx.threadRepo.threads[0]?.authorDisplayName).toBe('Sofia')
+    const play = await ctx.app.handle(
+      jsonRequest('GET', `/hub/internal/studio-play/${thread.playId}`, {
+        headers: { 'x-internal-token': INTERNAL },
+      }),
+    )
+    expect(await play.json()).toEqual({ visible: true, authorDisplayName: 'Sofia' })
     expect(thread.playId).toMatch(/^[0-9a-f-]{36}$/)
     expect(thread.playId).not.toBe('55555555-5555-5555-5555-555555555555')
     expect(thread.status).toBe('visible')
@@ -894,16 +964,14 @@ describe('vitrine (Mural dos Criadores)', () => {
           headers: { 'x-internal-token': INTERNAL },
         }),
       )
-    expect(await (await resolve('?count=1')).json()).toEqual({
-      visible: true,
-      authorDisplayName: 'Sofia',
-    })
-    expect(await (await resolve('?count=1')).json()).toEqual({
-      visible: true,
-      authorDisplayName: 'Sofia',
-    })
+    // O Estúdio livre não grava vínculo de sujeito na publicação: sem vínculo, o `/jogar` não
+    // consulta o apelido do perfil ('Sofia' na fonte) nem devolve o nome do snapshot.
+    const generic = { visible: true, authorDisplayName: 'Criador(a)' }
+    expect(ctx.members.publicIdentities.get(accountId)?.publicNickname).toBe('Sofia')
+    expect(await (await resolve('?count=1')).json()).toEqual(generic)
+    expect(await (await resolve('?count=1')).json()).toEqual(generic)
     // Sem `count` (revalidações/refetches) NÃO infla o contador.
-    expect(await (await resolve()).json()).toEqual({ visible: true, authorDisplayName: 'Sofia' })
+    expect(await (await resolve()).json()).toEqual(generic)
     const t = ctx.threadRepo.threads.find((x) => x.playId === playId)
     expect(t?.playsCount).toBe(2)
   })
@@ -996,73 +1064,29 @@ describe('vitrine (Mural dos Criadores)', () => {
     })
   })
 
-  // ── showcase-by-authors (S2S members→hub, HMAC — report dos pais) ──
-
-  describe('showcase-by-authors (rota interna HMAC)', () => {
-    const PATH = '/hub/internal/showcase-by-authors'
-    const signedRequest = (bodyStr: string, secret = 'test-gateway-hmac-secret-0001') => {
-      const ts = Math.floor(Date.now() / 1000)
-      const sig = signHmac(
-        secret,
-        canonicalHmacMessage({ method: 'POST', path: PATH, body: bodyStr }),
+  test('agregado privado antigo por authorIds foi retirado mesmo com HMAC válido', async () => {
+    const path = '/hub/internal/showcase-by-authors',
+      body = JSON.stringify({
+        authorIds: [randomUUID()],
+        from: new Date(Date.now() - 1000).toISOString(),
+        to: new Date().toISOString(),
+      })
+    const ts = Math.floor(Date.now() / 1000),
+      signature = signHmac(
+        'test-gateway-hmac-secret-0001',
+        canonicalHmacMessage({ method: 'POST', path, body }),
         ts,
       )
-      return new Request(`http://local${PATH}`, {
+    const response = await ctx.app.handle(
+      new Request(`http://local${path}`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${sig}` },
-        body: bodyStr,
-      })
-    }
-
-    test('devolve SÓ os posts dos autores pedidos na janela; sem HMAC → 401', async () => {
-      const kidA = randomUUID()
-      const kidB = randomUUID()
-      for (const kid of [kidA, kidB]) {
-        ctx.members.communitiesByUser.set(kid, new Set(['estudio-completo']))
-        const res = await publishStudioRequest(
-          ctx.app,
-          jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
-            headers: child(kid),
-            body: standaloneBody(),
-          }),
-        )
-        expect(res.status).toBe(200)
-      }
-
-      const from = new Date(Date.now() - 3_600_000).toISOString()
-      const to = new Date(Date.now() + 3_600_000).toISOString()
-      const ok = await ctx.app.handle(
-        signedRequest(JSON.stringify({ authorIds: [kidA], from, to })),
-      )
-      expect(ok.status).toBe(200)
-      const { items } = (await ok.json()) as {
-        items: { authorId: string; title: string; playId: string | null }[]
-      }
-      expect(items.length).toBe(1)
-      expect(items[0]?.authorId).toBe(kidA)
-      expect(items[0]?.playId).toBeTruthy()
-
-      // Fora da janela → vazio.
-      const past = await ctx.app.handle(
-        signedRequest(
-          JSON.stringify({
-            authorIds: [kidA],
-            from: new Date(Date.now() - 7_200_000).toISOString(),
-            to: new Date(Date.now() - 3_600_000).toISOString(),
-          }),
-        ),
-      )
-      expect(((await past.json()) as { items: unknown[] }).items.length).toBe(0)
-
-      // Assinatura errada → 401 (a rota NUNCA aceita chamada sem HMAC válido).
-      const bad = await ctx.app.handle(
-        signedRequest(JSON.stringify({ authorIds: [kidA], from, to }), 'segredo-errado-123456'),
-      )
-      expect(bad.status).toBe(401)
-    })
+        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
+        body,
+      }),
+    )
+    expect(response.status).toBe(404)
+    expect(await response.json()).not.toHaveProperty('items')
   })
-
-  // ── Retenção pós-cursos (07/2026): notify standalone + marcos de plays + play-check ──
 
   describe('gamificação do standalone (retenção pós-cursos)', () => {
     const flush = () => new Promise((r) => setTimeout(r, 0))

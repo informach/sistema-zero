@@ -33,6 +33,944 @@ consulta monetária. Negativa explícita com ambos os benefícios falsos não ex
 janelas contraditórias são recusadas. A composição automática continua pendente. Ver
 `docs/qa/multiplayer/MP-13-beneficios-originais-e-selecao.md`.
 
+## Player de atividades, dupla e Jornada (P1-11, 03/12/2026)
+
+- Módulo próprio: `activity-player.composition.ts` (1 linha no `composition-root`), serviços em
+  `application/activity-attempts`, `shared-learning` e `journey-executions`, repositório
+  `activity-attempts.repository.ts`, rotas `activity-player.routes.ts`. Guia:
+  `docs/implantacao/fase-1/player-atividades.md`.
+- Tabelas novas em `schema.ts` (`activity_attempts`, `attempt_project_revisions`,
+  `participation_evidence`, `activity_attempt_operations`, `shared_learning_*`,
+  `journey_executions`) criadas pela migration gerada `0234_activity_player` (só as sete tabelas,
+  FKs e índices delas). As correções de proveniência pedidas na revisão
+  (`docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md`) entram por migration nova,
+  nunca editando a 0234.
+- Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
+  licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
+- O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
+- `ruleRef` executável ainda sem convenção (F3): `UNRESOLVED_ACTIVITY_RULES` responde
+  indisponível. A conferência usa `SectionProgressionService.evaluateObjectives`, sem editar o
+  arquivo.
+
+## Ajuda, recados e roteamento (P1-14, 02/12/2026)
+
+Migration `0208_kind_angel`: `help_requests` (pedido da criança, `UNIQUE (profile_id,
+operation_id)`, texto só enquanto `route_pending`/`delivering`), `help_routes` (uma rota por
+conversa, ligada pelo id do recado, sem FK ao núcleo de recados) e `help_route_events` (só
+acréscimos, `sequence` identity para ordem dentro do mesmo instante).
+- `HelpRequestService` (`/members/help-requests`): sessão de estudo atestada, origem conferida
+  (`LearningService.helpOrigin`; atividade pela P1-03), vínculos pelo claim `x-auth-institutions`
+  conferido um a um em `/auth/internal/institution-links/check`, decisão `decideHelpRoute` do Core.
+  Sem vínculo → recado do Sistema Zero; vínculo sem principal → `route_pending` só com a família.
+- A criança é recusada no `section-help` antigo; adulto e cursos para pais seguem nele.
+- Escrita pelo `TeacherThreadsService.studentPostByContext` (consumido): id de mensagem
+  determinístico e lease curto do pedido, sem transação aberta durante a escrita (segurar a
+  conexão enquanto o núcleo pede outra travava o pool); recado geral não duplica após queda. Ciclo de
+  recuperação a cada 5 min (lock `30792292938117762`).
+- Responsável: `/members/parents/children/:profileId/{conversations,help-requests}` com
+  `communicate` atual no Auth (recusa = 404, queda = 503); só leitura, sem marcar lido.
+- Equipe: `/members/admin/teacher-threads/:id/route` (o parâmetro TEM de ser `:id`: o roteador
+  recusa outro nome na mesma posição e derruba a composição) e `/members/admin/help-routing/summary`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Biblioteca de atividades: autoria, publicação e venda (P1-10, 02/12/2026)
+
+Diretório comercial selecionado: `POST /members/internal/activity-libraries/commercial-directory`
+é privado, exige `INTERNAL_API_TOKEN` e `x-consumer-id: catalog`, sem ator humano nos headers.
+Consulta `{by:'id'|'slug',values:[...]}` até100 referências explícitas, nunca inventário global.
+Uma instrução SQL lê cabeçalho e existência de atividade vigente; `metadataVersion` é a versão
+do cabeçalho, e o fingerprint cobre somente id/slug/título/versão. Publicação de atividade nova
+não altera o fingerprint; retirar a última vigente suspende vendabilidade. Janela2s desde antes
+da consulta, não renovada por espera. Não concede licença, não publica preço nem altera `/published`.
+
+Migration `0206_milky_microbe`: `activity_libraries` (slug único e imutável, state, version,
+curriculum_framework), `activity_library_operations` (ledger do `requestId`: ator, tipo,
+impressão, resultado), `activities`, `activity_drafts`, `activity_draft_authors` (quem salvou:
+base do `SELF_REVIEW`), `activity_previews`, `activity_materials` (sha256, público, licença),
+`activity_editorial_reviews`, `activity_revisions` (imutáveis, `UNIQUE (activity_id, number)`) e
+`activity_revision_withdrawals` (CHECK: `blocks_execution` só em `safety`).
+- `DrizzleActivityLibraryRepository`: replay só do mesmo comando e ator; travas operação →
+  biblioteca → atividade → rascunho. Publicar confere versão do rascunho, ponteiro vigente,
+  prévia atual pelo hash e aprovação de outra pessoa da mesma prévia. Biblioteca só publica com
+  atividade vigente (`LIBRARY_NOT_PUBLISHABLE`), e só ela responde id para a venda.
+- `activity-library.composition.ts` (só variáveis existentes) → rotas da equipe
+  `/members/admin/activity-*` e `/library-activities/:id/revisions` (equipe lê; escrita de
+  `TEAM_ADMIN_ROLES` com sessão própria regular; `private, no-store`) e internas HMAC:
+  `/members/internal/activity-libraries/materials/confirm` (consumidor `admin-bff`) e
+  `/published` (consumidor `funnel`). A rota confere `x-consumer-id`.
+- `ActivityLearnerService` está composto SEM rota (player é P1-11): decisão de acesso por pedido,
+  revisão fixada, só variantes `home` e materiais `learner`; `safety` bloqueia.
+- Entrega comercial (`purchase-fulfillment.repository.ts`) recusa concessão `activity_library` de
+  biblioteca não publicada (FOR SHARE depois das travas do ledger); replay mantém o recibo.
+- Testes: `tests/proposta/p1-10.test.ts` (SQL real, `ACCESS_RIGHTS_TEST_DATABASE_URL`),
+  `tests/db/activity-library-delivery-lock.test.ts`, `tests/activity-library-routes.test.ts`.
+  `tests/support/activity-library-fixture.ts` publica uma biblioteca pelo fluxo real (usada também
+  pelo probe da P1-05). Guia: `docs/implantacao/fase-1/bibliotecas.md`.
+
+## A1+A2 etapa 2, área E0: seções e action-check nativos (02/12/2026)
+
+Sujeito por requisição: createLearnerSubjectFactory (learner-subject.ts) sobre
+createLearningStorageRequest, uma vez e fora de lock; deps.learnerSubject nas rotas
+de aula e de membros. Sem fallback adulto/pagador/curso; suporte 403 com
+LEARNING_SUPPORT_REFUSAL; equipe privilegiada = prévia (lê, não grava nem tranca).
+LessonSectionGate(native, legacy) é o único gate de seção dos serviços; o ramo
+legado ({legacy, privileged}) só serve S2S transitório (showcase-eligibility) e sai
+em E8. SectionProgressionService.read NÃO grava mais; PlatformActionService saiu.
+action-check exige {revision, operationId}; replay devolve o recibo, outro id na
+mesma operação é 409. Contrato público preservado: bloco fora das partes abertas
+(inclusive inexistente) 423; parte inexistente 404. Testes HTTP: fakes nativos em
+tests/fakes/native-learning-in-memory.ts e withLearnerTestHeaders (helpers) que
+completa x-internal-token (só sem internalToken próprio), status active, contexto
+student para sessão de perfil e kids-session-id. Evidência nativa fica em
+{perfil, criador histórico}, não no autorizador. Guia persistencia-sujeito.md.
+
+## A1+A2 etapa 1: classificação dos fatos de aula antigos (02/12/2026)
+
+0204_naive_sphinx (db:generate) cria só learning_history_plans/items/decisions/heads.
+Sujeito físico = user_id das 11 fontes; decisão imutável por sujeito, head com CAS
+replaces, nonce = id com replay só idêntico. Preview Auth learning-history-identities
+(≤200, janela2s) propõe learner_only/adult_only; same_uuid/inativo/removal/cerca/
+divergente = needs_review. Bloqueios por aula: already_bound, facts_changed,
+course_mismatch, divergent_provenance. Aplicação: cerca contas → nonce → plano →
+lockCanonicalLearnerProfile (gate confirmLearnerHistory, senão409
+HISTORY_LEARNER_GATE_REQUIRED) ou creation-quota+cerca adulta → advisory sujeito →
+item FOR UPDATE → head CAS → courses SHARE; binding + preenche só account_id NULL
+de lesson_evidence/studio_submissions, hash antes/depois e segunda leitura após a
+decisão. Writers antigos não tomam essas travas: a etapa 2 precisa retirá-los.
+Lote: uma inspeção Auth POR ITEM (janela própria); ForbiddenError vira FORBIDDEN e
+erro inesperado vira HISTORY_ITEM_FAILED + restantes not_attempted, sem perder os
+gravados. Proposta ≤1000 aulas (lessonHistoryProposal); canônica excluída =
+learner_conflict; cerca adulta da coorte num statement (unnest).
+Rotas /members/admin/learning-history (requireAdmin, sessão regular, sem perfil/
+suporte/desktop, no-store, decisions1MiB); DI learning-history.composition.ts só
+com Auth configurado. Coverage é varredura completa na janela2s: pode dar503 em
+escala. SQL10/91, HTTP5+serviço7+proposta2+journal3; revisão de 3075ad251 com RED/GREEN. Nenhuma rota de aluno mudou; staging
+e etapa 2 com a coordenação. Guia docs/implantacao/fase-1/classificacao-aprendizagem.md.
+
+## Members completo para o probe da P1-02 (02/12/2026, só teste)
+
+tests/support/serve-members-for-p102.ts sobe createApplication real (banco openAccessRightsDatabase
++ publishKidsSeedForTest) ligado ao Auth do probe e imprime P102_MEMBERS_READY {port,databaseUrl};
+SIGTERM/fim do stdin encerra e apaga o banco. Quem o roda é packages/auth/tests/proposta/p1-02.test.ts.
+Env nova de loadEnv obrigatória em teste precisa entrar aqui, senão o probe da P1-02 reprova no CI.
+
+## Cerca local adulta e captura coletiva (02/12/2026, aceite integrado pendente)
+
+adult-namespace-lifecycle reúne cerca global e recibo terminal apenasadult_account.
+Storage nativo, adult-profile.save e adult-journey.freezeGranted usam o predicado;
+não aplicá-lo ao criador de learner_profile. Captura filtra encerrados antes da
+paginação e toma SHARE dos recibos PRIMEIRO, sem conta por participante. Purga
+toma ROW EXCLUSIVE dos recibos ANTES de conta/quota/dados. Inverter cria ciclo.
+RED4/GREENpeer12/80, storage274/1220 e Jornada14/76; revisão independente limpa.
+Outros046002/046003/A1+A2/P1-02 abertos; sem V2 ou purga remota homologada.
+
+## Preflight do journal com linhagem comprovada (02/12/2026)
+
+classifyJournal foi extraído literalmente para scripts/journal-state e continua
+reexportado pelo CLI. journal-historical-lineage só reconhece tuplas exatas0059
+original/carimbo corrigido e0091 retirada, com .raw/âncoras/hash/tamanho conferidos.
+0091 antiga não substitui registro atual. Leitor journal-historical-facts mantém
+journal e pg_catalog no mesmo RRreadonly/8s; information_schema não prova ausência
+por filtrar privilégios. Comparar default inteiro, sem apagar parênteses. strict
+preserva diagnóstico bruto, appliedKnown não ganha aplicações sintéticas.
+Unit16/53 e SQL5/26: CLI real, role restrita, sentinelaZappy e195–202+migrate2x,
+sem reexecutar0059 ou mudar journal real. DoisP2 corrigidos com RED2SQL/GREEN5/26;
+re-review limpo. Docker/smoke incluem CLI/helpers/.raw. Tipos/imagem/operação real
+ainda necessários. Gate0177 produção e gates de remoção/backfill permanecem.
+
+## Dashboard local público composto (02/12/2026)
+
+GetGuardianDashboardService e GET parents/children/:profileId/dashboard usam
+Auth read_progress atual, mesmo snapshot do reader e prazo até projeção final.
+ParentDashboardSchema omite origem/conta/SID/ator/prova; gamif ausente permanece
+not_recorded, com currículo e recortes explícitos. Lookahead2001/501 entrega
+2000/500 e informa limited; passedBefore recebe a fatia anterior. Wrappers
+legados preservam saída, tópicos desempateIDs estável. SQL conjunto17/57,
+HTTP7/61, BFFSSR12/89, revisão final limpa. Fonte pública local não concede
+licença nem substitui cobertura/ranking/jogos. UI/corte/048003/P1-02 pendentes.
+
+## Fatos locais do dashboard por guarda preparados (02/12/2026, sem DI/HTTP)
+
+DrizzleGuardianDashboardReader usa withGuardianLearningRead e só executores do
+mesmo tx. readKidsJourneySnapshot extraído, projeção KidsJourneyQueryService
+reusada; getters de gamificação/skills/tópicos compartilhados com wrappers antigos.
+learning-report-subjects particiona por binding histórico, recusa desconhecido e
+proveniência divergente antes das somas; não classifica por courses.audience atual.
+IDs qualificados filtram skills/tópicos antes do limite. Agregado ausente=null,
+sem adulto fallback/registro XP fictício; entrega persiste no relatório após retag.
+Numerador/denominador usam publishedLessonPredicate (joinmodules/semarquivados),
+também corrigidos os dois contadores publicados legados. RED2/2 +GREEN15/40,
+legadoSQL2/22, projeção10/45, revisão final limpa. Guia progresso-parental.md.
+DTO público não pode serializar origem do agregado. Limites2000/500 herdados
+precisam recorte explícito na apresentação. Ferramentas/cobertura/jogos/ranking,
+dashboardUI/corte/048003 e P1-02 ainda pendentes.
+
+## Progresso parental por guarda composto (02/12/2026)
+
+GET /members/parents/children/:profileId/courses/:courseId/progress usa Auth
+read_progress atual e DrizzleGuardianCourseProgressReader/withGuardianLearningRead.
+Namespace infantil persistido, RRreadonly/proveniência/prazo até projeção, sem
+licença presumida ou Study fictício. DI compartilha gateway de guarda com controles;
+identidade parental extraída literalmente em parent-actor. DTO Core estrito com
+perfil/curso, sem blocos/prova/origem/SID; query extra recusada na URL original,
+pois normalização podia removê-la. SQL6/20, HTTP+controles17/85, review limpo.
+Guia progresso-parental.md; dashboard/páginas/048003/A1+A2 ainda pendentes.
+
+## Histórico Pinta: referência congelada na listagem
+
+learning-evidence-store seleciona candidato project somente kindPinta e o
+valida pelo Core/ForOwner antes de acrescentar pintaDocument ao resumo. Não
+selecionar payload inteiro nem gerar download na lista. Se bloco foi apagado
+(SET NULL), usar itemId do snapshot já validado e ainda conferir owner atual.
+Campo intermediário nunca sai; inline, extra, versão inválida e owner/bloco
+divergentes ficam sem referência. Detalhe autorizado preservado. SQL6/33,
+RED do CI reproduzido e review independente limpo; sem migration/autorização
+nova ou qualificação do restante da frente CT.
+
+## P1-02: seleção paginada de fonte e janela D2 (01/12/2026)
+
+Fonte familiar informativa inclui grant presente ou futuro, nunca vencido ou
+de versão/beneficiário diferente. Elegibilidade no SQL ANTES de limit+1; cursor
+kind:UUID preserva namespace. GET profile-sources recebe limit1..100 (default50)
+e cursor; resposta page.limit/nextCursor, percorrer até null. Não antecipar uso
+por mostrar fonte futura. D2 usa eco exato, clock antesRPC/futuro/recuo/prazo,
+guard depois do reader+DTO; gateway recebe clock real na DI. Token da rota
+configurado em todos os ambientes; private no-store nas recusas. SQL6/24 e
+transporte4/37; revisão independente limpa. SemDDL/aceite de P1-02 inteira.
+Guia ajustes-fontes-perfis.md; qualificação/deploy remotos ainda necessários.
+
+## P1-05: entrega comercial atômica e cobertura financiada (01/12/2026)
+
+`commerce.composition.ts` compõe PurchaseFulfillment, com o comando integral,
+recibo histórico validado no ledger existente e uma TX por entrega/seleção.
+Migration oficial0201 adiciona somente access_rights_operations.result JSONnullable.
+Não reconstituir recibo a partir de versão/capacidade atuais. Replay precede
+pendências; nonces diferentes não convertem o mesmo comando em outra compra.
+Renovação conserva os intervalos pagos; só coalescer recurso/ações/política
+iguais e períodos adjacentes/sobrepostos. Lacunas não pagas e revogação terminal
+continuam preservadas. Alocações têm identidade da operação; reentrada conserva
+o histórico ended. Perfis já ativos em uma lista não consomem outra vaga.
+SQL dirigido78/351, revisão independente do delta limpa. Não fecha D1–D4,
+financiamento/checkout inteiro/P1-05. Guia ajustes-entrega-comercial.md; promoção
+do journal Members continua condicionada ao runbook de reconciliação.
+
+## P1-02: fonte do propósito adulto preparada (01/12/2026)
+
+AdultRemovalPurposeSource/domain/account-removal/purpose-source/gateway HTTP
+preparadosSEM DI. SóAuthactualconfirmedledger+targetadult viaS2S: sourceframe
+minimal/noSID-reason-childlist/correlation/hash/window<=2s/finalclock/frozenfacts.
+HTTP/network/JSON/hash/future-expired-backwardclock falham503, nuncaabsenceougrant.
+Confirmationnulléfactualausência, nãopermissão. Consumerfuturoexigeownjobdurável
+operationId+purposeHash/políticaadultnamespace; nuncaORaccountcreator paraapagar
+criança/UUIDigual. Sócomporapósconfirmarprodutorimplantado; Railwayaindad560,
+semesteendpoint. Core+gateway20/104, AuthSQL252/1306/HTTP140/563/reviewlimpo;
+semDDL/migration/MembersDI/worker/purga. HeldP102WIP/Gatewayintactos, P103outrafrente.
+Guiafonte-proposito-remocao-adulta.md; P102/021001/consumidores/corteabertos.
+
+
+## P1-02: consultas nativas dos broadcasts preparadas (01/12/2026)
+
+SystemTeamBroadcastService/Repository list/detail usam ownstaffread Auth atual e
+withSystemTeamConversationRead: RRreadonly/fence/timeout/prazo final. Confirmados
+globais; drafts/cancelados sem confirmação só autor. Manage continua independente
+porautor; isAuthor é fatoUI. Cursor SQLUTC6/UUID desc, destinatáriosUUID/status/
+1..100, resumo e matchingRecipients antescursor/filtro. Count emlote semN+1,
+regra compartilhada prévia/list/detail exige mensagem estável real/namespace/seq.
+DTO sem prova/SID/custódia/origem/pagador. validateBroadcastRecord puro extraído
+sem mudar worker. SQL288/1286 em2 arquivos (envios26/106; novos6/39), unit28/119
+em10 arquivos (envios8/38; novos2/15), reviewindependente limpo. SemDDL/DI/rotas/
+cron/cutover; P102/021001/journalgate e licença/roteamento/consumidores/V2/UX ainda
+abertos. Guia `docs/implantacao/fase-1/consultas-envios-equipe.md`. Novos checks
+remotos não são presumidos.
+
+
+## P1-02: ledger e worker de broadcasts nativos preparados (01/12/2026)
+
+SystemTeamBroadcastService/repositório obtêm autoridade própria/diretório e
+fatos lifecycle antes de SQL. Migration oficial0197_cuddly_mysterio cria só
+envio/destinatários, FK curto/índices próprios, sem alteração de tabela anterior.
+Comando imutável/nonce completo, append <=50 sem teto total, prévia RRreadonly
+com manifesto SQL, confirmação própria manage/CAS/30min. Worker confere propósito
+confirmado real/manifesto sob contas→perfis/quota→ledger; grava conversa nativa
+learner_profile/kids/profile +mensagem purpose própria+recibo atomicamente.
+Fonte indisponível mantém pendência; terminal/custódia/origem cancela, sem
+materialização. SID histórico não autoriza fonte atual; cercaA ou adultoUUIDigual
+nãoapagamcriança. Replay não adota PK nem recria destino apagado. Read exige
+mensagem estável e sequência infantil. SQL282/1247 (novos20/67), serviços/journal
+26/104 (novos6/23), revisão independente inicial/delta limpa. SEM DI/rotas/cron:
+política comercial de público, licença, roteamento, producersAuthimplantados,
+consumidores/V2/UX/corte ainda necessários; P102/021001 abertos. Guia
+`docs/implantacao/fase-1/envios-duraveis-equipe.md`. Promoção do journal Members
+continua bloqueada pelo runbook próprio. Tipos/globais deste SHA no GitHub.
+
+
+## P1-02: fonte de ciclo dos destinatários para worker preparada (01/12/2026)
+
+ConversationDeliveryLifecycleSource/gateway/capture exige purpose/op/IDs atuais,
+confereCore/eco/hashrequest+records/clock/lease/deepfreeze e503próprio, semfallback.
+SemSID/pessoa/role/nome nosfatos; nãoéaprovação dejob ougrant. Futuro worker deve
+validarpropósito confirmado real/lease/nonce/namespace/lifecycle soblocks antes
+efeito; só lêAuthantesTX. GatewaySEM DI atéproducerAuthconfirmadoimplantado.
+Core3/19/gateway5/16, regressão8files34/168, AuthSQL208/1009 HTTP137/536, review
+independente limpo; semDDL/job/envio/materialização/cutover. Review031fixtures
+dircorrigido:75e045 lanesGHTypesaprendizagem/identidade verdes46658085737,
+interfacespendentes. P102/021001/broadcasts/V2/UX/corteabertos. Guia
+ciclo-destinatarios-jobs.md.
+
+## P1-02: consumidor do diretório atual preparado (01/12/2026, sem DI)
+
+staff-recipient-directory gateway envia sórequest/tokenprivado, confereCoreSchema/
+ator/SID/consulta/operadorread/hash/prazo, deepfreeze/cópia antesretorno. Captura
+não renova janela por mutação e não aceita outra respostacoerente válida. Fonte
+Authreal compõeproducer; confirmá-loSUCCESS antesDI. Perfil não dependecreator
+loginativo, origemnãoéguardião/pagador; nomeprivado não éfallbackpúblico. Fatos
+status/admission/custodyNULL/familyState nãoelegibilidade/grant/ausênciadevínculo.
+Gateway6/19+Core4/23, regressãoCore/3gateways26/133; AuthSQL202/973 HTTP136/530,
+reviewindependente limpo. SemDDL/DI/rota/envio/materialização; broadcasts/jobs/
+efeitos/licença/V2/UX/corte eP102/021001 abertos. Guia destinatarios-atuais.md.
+
+## P1-02: leitura da equipe em lote preparada (01/12/2026, sem DI)
+
+MarkSystemTeamConversationsReadService usa Authread próprio/TEAM_ROLEglobal.
+Comando1..50 únicos porconversationId, subjectkind/UUID e throughSequence observado;
+profile/vitrine fixos, semcreator/prova nocorpo. TXúnica: contas sorted→perfis/
+quota sorted/deduporigemconsistente→conversas sorted, relêproveniência e lifecycle
+apóslocks, não materializa. Adulto cercado nega; cercaA/contaUUIDigual nãoexclui
+criança. Seq precisaexistir/ou0 e<=última; upsertGREATEST staffreal conservaµsSQL,
+mensagensnovas continuam não lidas. Nada altera aluno/workflow/mensagens/outros
+staff. Repetição éestado monotônico, não noncefalso; resultado id/seq/changed por
+UUID. Guardglobal extraído literalmente para conversation-history-import-fence,
+inboxusaigual. SQL262/1180 foco11/34, serviço2/11/regressão10arquivos23/90; review
+independente limpo. SemDDL/DI/rota/cutover. Broadcasts/jobs/efeitos/licença/V2/UX/
+corte eP102/021001 abertos. Guia leitura-equipe-em-lote.md.
+
+## P1-02: caixa global da equipe e workflow preparados (01/12/2026, sem DI)
+
+GetSystemTeamConversationInboxService consulta Authstaffread próprio/TEAM_ROLE
+global real; NÃO é grant institucional. ReaderRRreadonly escopofixo profile,
+kind/UUID explícitos, lifecycle pornamespace, semORcriador/pagador. Filtroscurso/
+contexto/workflow/unread; preview140/contagens e cursordataUTC6/UUID; totaisantes
+cursor, leituraindividual staff/seq. Broadcastsemresposta fora, cursovivo não
+reclassifica sujeito. Histórico semimportação bloqueiacaixa na preparação.
+setWorkflow usa manage/targetexistente/lock e CASseq+status observados, semtocar
+watermarks; timeoutpósUPDATE reverte. SQL251/1146, caixa10/34, serviço2/8 e unit
+9arquivos21/79. Reviewfuncional limpo;030corrige corrida doensaioclose/reopen:
+waitForKidsJourneyTestDatabaseDisconnect local/2s consulta pg_stat_activity até0,
+semkill/force/retryDDL; guardopen mantido, prova real comclienteexterno. Três
+upgrades usam barreira. Falhainicial249/1 preservada, final251/0. SemDDL/DI/rota/
+cutover. Marcaçãoemlote/broadcasts/jobs/efeitos/licença/V2/UX/corte aindaabertos.
+Guia caixa-equipe-conversas.md; P102/021001 continuamabertos.
+
+## P1-02: reconciliação atual das coortes preparada (01/12/2026, sem DI)
+
+ReconcileConversationHistoryService exige Authstaffmanage próprio/admin atual.
+Reader RRreadonly verifica captura/head/recibo/backup/identidade local/conteúdo;
+helpers backup/import aceitam access=snapshot semlocks, default locked mantido.
+EsperadoSQL recompõe transformação da fonte independentemente doINSERT/destino:
+campos/µs/NULL/seq/watermarks/leitores. Baseline regravado não esconde cópiaerrada.
+Intervalo(after,upperBound], extras<=201/truncamento/cauda; vazio verifica cauda.
+cohortMatches sófrozenversão/semextras/pendências; wholeSourceMatches ainda exige
+inícioNULL/semcauda. activationAllowed semprefalse: diagnóstico não é capacidade
+de corte. Semtexto/SID/GETefeitos/materialização/DDL. SQL240/1106, novos17/46,
+serviço2/9 e regressão7arquivos16/62; revisãoindependente semnovoachado. SemDI/
+rotas/aplicação real. Manifesto/corte, consumidores/jobs/efeitos/licença/V2/UX e
+P102/021001 continuam abertos. Guia reconciliacao-conversas.md.
+
+## P1-02: importador transacional preparado (01/12/2026, sem DI)
+
+0196_wet_machine_man oficial cria sóledger/FKs/uniqueconversa, semFKcanônica.
+Authsource atual antesSQL; coorte/headclassified/frozenversão/backupretido,
+identidade real revisada. Qualificador compartilhado combackup; lockExisting
+extraiestado comum a lockCanonical sem alterar materialização e recusa criar.
+INSERTSELECTpreserva IDs/µs/autoriaNULL/requestNULL. Sequencepor data/id;
+watermarkmaxseq<=timestamp (empatesincluídos), leitoresstaffindividuais; shared
+teacherdate sósnapshot. Vazio preservado, nãofinito/preepoch exige revisão.
+Destino/PK/contexto ocupado nãoadota. Rollbackincluileituras/recibo, guardBackup
+atédepoisINSERTrecibo. Targethashprojeçãov1 +resultHashcanonicalJson doefeito;
+ACKhistórico não lêdestino mutável, não reimporta apósappend/delete/purgeBackup.
+SQL223/1060 foco16/77 serviço2/10/regressão14/53. Review0291corrigidoRED0/1→GREEN,
+deltaindependente confirmado; snapshot1tabelanova. SemDI/rota/apply/XP/licença.
+Reconciliação/coorte/consumidores/V2/ativação eP102abertos. Guiaimportador-conversas.
+
+## P1-02: backup privado da migração preparado (01/12/2026, sem DI)
+
+0195_silky_toro oficial cria sóbackups+FKnova/índice próprio. Authsource real antes
+SQL, fatos/operador atuais e janela; nova cópia exige origem/data/intent infantis
+revisados, perfilcanônico ativoexistente, sem materializar. Adulto não depende
+da criançaUUIDigual. Contas/lifecycle antesglobalsharedFrozen/convid/item/head.
+INSERTSELECT copia JSONBintegral comµs/hash; DTOsempayload/SID. Replaycomandointeiro
+não renovaTTL1..30dias explícito; relógio apósSQL/locks calculaavailability.
+Retenção internaSKIPLOCKED1..200 apagasópayload expirado; replaynãoressuscita.
+ErasuretemopV2referência, métodoainda nãoexposto. Backupépara rollbackmigração,
+NÃOdesastreexterno. SQL207/983, foco12/45, serviço2/11/regressão12/43. Review028:
+3corrigidos (RED0/2+0/1→GREEN), deltaindependente confirmado; snapshot1tabelanova.
+SemDI/rota/cron/applyreal. Importador/V2/retençãooperacional/corte eP102abertos.
+Guiabackup-conversas.md. d560tipos46633020179/SQL46633020123 aprovados.
+
+## P1-02: pausa/drenagem da fonte preparada (01/12/2026, sem DI)
+
+193_past_santa_claus oficial cria source_operations/controls;194_custom CLI
+inicializa legacy0 e triggers BEFORESTATEMENT CRUD/TRUNCATE das3tabelas antigas.
+VOLATILE +advisoryshared atéfimTX +controleFORSHARE: RR antigo falha40001;
+controle ausente falhafechada. Freezeadmin atual/conta antesglobalexclusive,
+CAS/nonce/recibo e prazo atéfim; drena writers e bloqueia posteriores. Legacy
+wrappers sótraduzem PZ001/PZ002/40001; broadcast pausa antes failed, purge rollback
+inteiro. Nãoadquirir novascontas apósglobal. Semfreeze real/DI/rota/importação.
+SQL195/938, foco9/51, snapshotRR RED0/1 semFORSHARE→GREEN, unidade2/9, regressão
+10/32 e fixturespurga1/23+Jornada1/1.193só2tabelas;194custom estruturalmenteigual.
+Restauração docontrole apósTRUNCATE sófixture, nunca reparo runtime. Sem thaw/
+ativação canônica antes backup/importador/V2/reconciliação. P102aberta. Guia
+pausa-fonte-conversas.md. f056 tipos46630238455/SQL46630238499/SSH46630238775 verdes.
+
+## P1-02: leitura administrativa do caso preparada (01/12/2026, sem DI)
+
+GetConversationHistoryCaseService captura ator/consulta antes da rede Auth. Reader
+RRreadonly confere coorte/item/sujeito/hash antes do conteúdo. Missing/changed sem
+payload/fatosAuth; current pagina1..100 em ASC com cursorSQLUTC6dígitos existente
+na própria conversa. Metadados explícitos, mensagens originais, fatos mínimos e
+headglobal com recibo verificado/motivo; sem SID/prova/diretório. GET não marca
+lido/criaidentidade/decisão/licença. Prazo até projeção; timeoutSQL. SQL186/887,
+novo5/27 e unidade2/6; regressão serviços/gateway11/52. Review independente limpo.
+SemDDL/DI/rota. UI deve tratar body/contexto/links como evidência não confiável.
+Backup/importador/freeze/drain/consumidores/V2/cutover pendentes; P102aberta.
+Guia leitura-caso-historico.md. Authcf6 confirmadoSUCCESS1317f247 noRailway;
+contém contratoverifiedActor98, ainda não produtor histórico5b16.
+
+## P1-02: classificação histórica preparada (01/12/2026, sem DI)
+
+0192_cooing_master_chief oficial cria só decisões/cabeça global por conversa.
+Serviço captura comando/ator antes da rede; Auth real fornece fatos/operador.
+Escolha explícita de namespace; needs_review sem identidade. Origem infantil
+real concorda com intenção quando presente, nunca guardião/pagador. CAS global
+entre coortes, nonce completo com replay histórico sem restaurar cabeça. INSERT
+SELECT confere fonte e outra instrução reconfere após espera; prazo/CAS/fonte
+desfazem decisão/cabeça/perfil. Sem licença/importação. CHECK nullable e contexto
+vazio corrigidos com RED/GREEN; SQL181/860, foco12/49, review independente sem
+outros achados. Snapshot191→192 só2tabelas novas. Sem DI/rota/apply real. Leitura
+do caso/importador/backup/jobs/V2/UX/cutover continuam obrigatórios; P102/021001
+abertos, journalprodgateP120 separado. Guia classificacao-conversas.md.
+
+## P1-02: consumidor de fontes históricas preparado (01/12/2026, sem DI)
+
+HistoryIdentitySourceHttpGateway consulta Auth privado por operação e correlaciona
+ator/SID/seleção/operador/IDs, recalcula hash e confere janela. captureHistoryIdentitySource
+captura uma cópia e congela os fatos estritos; coexistência/divergência não
+viram classificação. Mutação externa não muda origem/prazo. Falha não simula
+ausência; guard usa LEARNING_HISTORY_SOURCE_UNAVAILABLE503 inclusive após captura.
+Gateway6/32, regressão três gateways37/99, review independente limpo. SemDDL/DI/
+rota/importação; confirmar Auth5b16 implantado antes de compor. Classificação,
+importador/V2/UX e P102/021001 seguem abertos. Guia fontes-identidade-historica.
+
+## P1-02: coorte histórica durável preparada (01/12/2026, sem DI)
+
+0191_clever_sentinels oficial cria só conversation_history_plans/items e FKnova.
+Captura<=200 referências/hashes em um SELECT, plano/itens/prova do operador
+atômicos. Guarda conta/SID/users.version reais, origemNULL intacta. Nonce exige
+mesmo comando/operador; nova sessão repete captura original, inclusive vazia,
+sem atualizar pela fonte. Read reconfere integridade/limites/contagens. Fonte/
+contexto administrativo compartilhados com preview; readonly RR, escrita com
+cerca de conta e prazo até final. Não é classificação, cópia ou backup de payload.
+SQL169/807, foco9/54, journal3/3 e review independente limpo. Snapshot190→191:
+2tabelas novas, existentes intactas. Sem DI/rotas/apply real; classificação/
+importador/corte e P102/021001 abertos. Journalprod continua gateP120 separado.
+
+## P1-02: conferência histórica de conversas preparada (01/12/2026, sem DI)
+
+ConversationHistoryReader.preview exige prova staff manage atual e admin/superadmin,
+cerca do ator, readonly RR e janela/timeout. SHA256 integral no PostgreSQL/UTC de
+thread+mensagens ordenadas+staffReads conserva µs e todos campos; retorno só tem
+referências/origem nullable/count/hash, sem conteúdo privado. Paginação UUID e
+upperBound delimitam trabalho, NÃO congelam coorte nem classificam identidade.
+Não materializa/copia/preenche origem. SQL164/779, foco histórico/equipe12/67,
+review independente limpo. Sem DDL/DI; ledger/classificação/importação/corte
+continuam obrigatórios. Guia importacao-conversas.md; P102/021001 abertos.
+
+## P1-02: armazenamento de conversas da equipe preparado (01/12/2026, sem DI)
+
+StaffConversationRepository tem read/reply/markRead por prova atual Auth própria,
+sem StudySID. Target seleciona sujeito/vitrine/escopo; NÃO é grant de atendimento.
+Identidade infantil vem de canonicalLearnerProfiles, sem materialização; escrita
+trava contas ordenadas/perfil/quota/conversa e reconfere terminalidade/origem.
+Autor teacher é conta staff real, não criança/guardião. Mensagem/seq/workflow/
+watermark staff atômicos, nonce integral; replay não lê mensagem nova do aluno.
+Watermark infantil não muda com leitura/resposta staff. Helper puro de paginação
+compartilhado com learner; JSON request tem union TS de comandos, sem DDL.
+Gateway privado correlaciona SID/conta/finalidade/prazo; SQL160/753, gateway/HTTP
+29/118, review independente limpo. Sem DI/rotas; roteamento real/importador/jobs/
+V2/UX/cutover continuam pendentes. P102/021001 abertos.
+
+## P1-02: progresso do responsável preparado (01/12/2026, sem DI)
+
+GetGuardianCourseProgressService usa autorização Auth read_progress real existente
+e sessão própria do responsável. authorizeGuardianAction compartilha correlação
+exata request/decision com ParentControlsService; não aceita pagador como guarda.
+withGuardianLearningRead lê identidade canônica persistida em snapshot readonly,
+timeout SQL até prazo restante e guard pósconsulta; GET não cria perfil/namespace.
+Criador histórico cercado não impede criança; ator atual cercado/perfil terminal
+recusam. Compartilha apenas query de progresso, sem StudySID sintético ou licença.
+Projeção mínima sem conteúdo/URLs, com guard final. SQL152/712, público exato24/77,
+review independente limpo. Sem DDL/DI/rotas/UI; P102 e021001 continuam abertos.
+
+## P1-02: inbox canônica preparada (01/12/2026, sem DI)
+
+LearningConversationRepository.list readonly usa sujeito/vitrine/scope, preview,
+papel/contagem e unread por sequência. Inboxcursor conserva SQLtimestamp6dígitos
+e UUID, não Date truncada. Última mensagem por JOIN; contadores/subqueries usam
+builder/$count: SQL cru no SELECT de uma única tabela pode perder qualificação
+dos Column chunks e correlacionar id da tabela errada. Dois testes de µs/totais/
+unread passaram; SQL147/695, review independente limpo. Sem DDL/DI/rotas. Inbox
+pública/badges/staff/importador e demais consumidores continuam pendentes.
+
+## P1-02: conversas canônicas preparadas (01/12/2026, sem DI)
+
+0190_thankful_baron_strucker CLI cria learning_conversations/messages/staff_reads,
+índices somente dessas tabelas. Não altera recados antigos. Chavecompleta
+kind/id/audience/scope/type/ref no UNIQUE/advisory/lookup; adulto responsável no
+Kids não vira criança. Post/read/markRead com janela Auth e origem, sem fallback.
+Sequência por conversa dá paginação/unread sem confundir horários iguais. Replay
+não toca watermark; apresentação fica no primeiro snapshot. Cerca de migração
+exige ID+sujeito+vitrine correspondentes, sem inferir kind;027 corrigidoRED0/1,
+SQL145/684 e journal3/3, confirmação independente. Upgrade populado189→190 conserva
+legado/origemNULL/microssegundos/índices. Não classifica dados reais.
+ADR008/plano2026-12-01-p1-02-conversas-por-sujeito/guia conversas-por-sujeito.md.
+Importador, staff/jobs, inbox, todos consumidores/V2/UX/cutover ainda abertos.
+Nenhuma ativação antes do corte conjunto;021001/P102 e journalprodgateP120 abertos.
+
+## P1-02: publicação e prazo da cópia de galeria (01/12/2026, sem DI)
+
+LearningGalleryCopyRepository reserve/assertActive exigem publicação completa.
+Reserve confere sob locks; assertActive usa readonlysnapshot. Não basta revisão
+do bloco isolado. Geração existente compara expiresAt com clock depois da espera,
+não com o início da operação; sessão Auth válida não reabre geração expirada.
+RED0/5 real→SQL135/631; review independente limpo. Sem DDL/DI/rotas. Ownership
+de fonte/chavesR2/cópias/jobs ainda requerem composição nativa.021001/P102 abertos.
+
+## P1-02: documento da entrega compartilhado (01/12/2026)
+
+submission-document extrai validação/canonicalização/recado do SubmitStudioProject
+existente, que já usa os helpers. Pinta/Molda e EstúdioV3 mantêm regras; formato2
+preserva semântica anterior. Não confundir estrutura com permissão de runtime ou
+admissão de galeria. maxTriangles opcional prepara documento para ACK histórico;
+aplicar assertSubmissionTriangleLimit na entrega NOVA após consulta de recibo.
+Documento undefined agora ValidationError explícito. Unit5/18 e HTTP público
+EXATO110/442 em7arquivos passaram; review independente limpo. Sem DDL/DI nova.
+Nativecoordenação e efeitos continuam pendentes; não encerra021001/P102.
+
+## P1-02: recibo e publicação das entregas (01/12/2026, sem DI)
+
+LearningSubmissionRepository.findReceipt é readonly, não classifica nem grava.
+Correlaciona mesmo corpo/metadados/sujeito/origem/revisão que save; UUID canônico,
+fingerprint opaco intacto. Save exige LearningLessonPublication completa, mas
+reconhece nonce aceito antes de conferir publicação atual. Não usar save para
+sondar replay: validar documento novo na aplicação antes do efeito. Seis corridas
+de catálogo reproduzidas RED0/6 e corrigidas; SQL129/615 e review independente
+limpo. Sem DDL/DI; validação de documentos/cópias/recados/XP seguem pendentes.
+Não encerra021001/P102. Ver conferencia-de-atividades-por-sujeito.md.
+
+## P1-02: vínculo nativo do Estúdio (01/12/2026, sem DI)
+
+LearnerStudioBindingService prepara/confirmar via LearningStudioBindingRepository.
+Prepare é readonly: não cria perfil/namespace/baseline. Confirm exige hash e
+ambiente compatível, lê seed do servidor sob publicação, classifica/insere junto.
+Baseline vinculado é imutável após republicação; origem não muda com guardião.
+Não chamar lockStudioAccount no fluxo nativo: cerca de login não apaga criança.
+Confere hash/coordenadas/origem, recusa liveworkspace e curso/aula divergentes.
+Proveniência compartilhada agora inclui a sétima fonte, studioLessonBindings.
+SQL119/564, baseline/runtime local8/105; review independente limpo. Sem DDL/DI.
+Integração de runtime/entregas/efeitos e021001/P102 seguem pendentes. Guia
+conferencia-de-atividades-por-sujeito.md.
+
+## P1-02: projeção nativa da aula (01/12/2026, sem DI)
+
+LearnerLessonViewService usa curso/sequência/fatos qualificados e projeção
+compartilhada com GetLessonService em lesson-detail-projection. Não fabrica fonte
+comercial nem aceita privileged; o legado preserva sua fonte real. Regras e
+gabaritos continuam privados, blocos futuros ocultos, retomada preservada.
+learning-storage-window extrai capture do SQL sem alterar prazos e permite
+conferência final após projetar a resposta. Controle RED0/1 ao remover esse guard;
+restaurado SQL111/533, HTTP público exato123/589; review independente limpo.
+Sem DDL/DI/UI nova. Composição com licença real, entregas/objetivos e demais
+consumidores continuam pendentes; não encerrar021001 ouP102 por este recorte.
+
+
+## P1-02: progresso de curso por sujeito (01/12/2026, sem DI)
+
+LearningCourseProgressReader usa um snapshot de curso/grade publicada em módulos
+ativos/conclusões e última atividade combinada. Numerador/denominador/atividade
+usam os mesmos IDs; courseId histórico não muda ao mover aula. Não infere licença
+ou namespace pelo catálogo. readLearningLessonSubjects qualifica lote pelas11
+fontes, assertLearningFactProvenance compartilha6cercas com o helper individual.
+Um binding em outra aula não regulariza fato desconhecido. GET não cria estado.
+SQL107/516 e review independente limpo; sem DDL/DI/reporting parental ou equipe.
+Guia conferencia-de-atividades-por-sujeito e ADR007.021001 permanece pendente.
+
+
+## P1-02: coordenação de conclusão e retomada (01/12/2026, sem DI)
+
+LearnerLessonStateService usa requisitos/erros compartilhados com o legado em
+lesson-completion.ts. Conclusão settleall, primeiro instante preservado, inclusive
+concorrência/edição posterior. FactsReader devolve lessonState no snapshot e lê
+certificado também em layout antigo; não limitar a critério de seção. Resume
+não conclui partes; savePosition devolve o clock real da escrita. Portas exigem
+publicação completa. SQL101/485, HTTP167/696; revisão independente limpa. Sem
+DDL/DI/agregados/recompensas fictícios. Guia conferencia-de-atividades-por-sujeito.
+021001 e consumidores/curso/entregas/efeitos/V2/UX continuam abertos.
+
+
+## P1-02: publicação inclui todos os blocos (01/12/2026)
+
+LearningLessonPublication exige conjunto completo de blocos ativos: ID, revisão,
+tipo e ordem. FactsReader confere a ordem do serverLesson; helper SQL compara
+o conjunto sob locks existentes. Não basta lesson_structures.revision: outro
+bloco pode ter mudado. Review026 resolvido com RED0/1→GREEN1/3, confirmação
+independente; SQL96/465. Quiz ausente/retirado mantém erro específico antes da
+checagem geral. Sem DDL/DI; não confundir snapshot com licença ou origem.
+
+
+## P1-02: coordenação nativa de quizzes (01/12/2026, sem DI)
+
+LearnerQuizService mantém contexto/aula/pedido capturados e corrige no servidor.
+LearningQuizAttemptRepository exige publicação obrigatória, conferida sob locks
+antes de gravar/devolver gabarito. Recibo aceito antes de cooldown preserva
+reenvio da reprovação; novo pedido pode ser bloqueado. Critério formativo é só
+seção autoral, como a regra anterior. gradeQuizPrediction compartilha observação
+sem tentativa/evidência/conclusão, sempre passed=false. SQL 95/462 e legado
+quiz 93/376; revisão independente limpa. Sem DDL/DI/nonce público/recompensa.
+Guia conferencia-de-atividades-por-sujeito.md. Não fechar021001 ouP1-02.
+
+
+## P1-02: atividades e snapshot de publicação (01/12/2026, sem DI)
+
+LearnerActivityService mantém contexto Auth nas guardas/efeitos de leitura,
+navegação, save e tentativa. activity-preparation compartilha validação e cenas
+com o legado. Não duplicar CAS/replay/correção da pergunta anexa. Snapshot de
+publicação é OBRIGATÓRIO nas escritas nativas de atividades/seções/ações: curso,
+modalidade, revisão bruta da estrutura, curso acessível e aula publicada
+revalidados sob locks; não confundir com licença ou autoria. FactsReader também
+recusa curso draft. Archived preserva semântica existente. Shared gates usam o
+mesmo snapshot. SQL 91/436, HTTP público exato 120/645; review025 resolvido com
+RED/GREEN e confirmação. Sem DDL/DI. Não ativar antes de conversão completa,
+produtor Auth READY e autorização de recurso até o efeito. Guia
+docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md.021001 aberto.
+
+
+## P1-02: coordenação nativa de seções (01/12/2026, sem DI)
+
+LearnerSectionProgressionService captura contexto e conteúdo antes de awaits;
+facts, aparência/cor, evidência/progresso e reidratação usam a mesma janela.
+LearningSectionFactsReader usa snapshot único e confere aula/blocos/origem.
+LearningPlatformActionRepository grava nonce, evidência e progresso juntos;
+replay devolve resultado original após republicação, nova tentativa exige revisão
+atual. Schema comum normaliza UUIDs de pedido, nunca fingerprints opacos.
+Cálculo de seções e checks puros compartilhados com legado, sem nova DI pública.
+SQL 81/396; regressão pública exata 61/307; WIP local 65/330. Review024 resolvido
+com RED/GREEN e confirmação independente. Sem DDL.021001 reproduzido no legado
+local real; permanece pendente até corte completo dos consumidores. Não ativar
+sem produtor Auth READY com verifiedActor e decisão de licença até o efeito.
+Guia docs/implantacao/fase-1/conferencia-de-atividades-por-sujeito.md.
+
+
+
+## P1-02: aparência e rascunhos por sujeito (01/12/2026, leitores preparados)
+
+LearningAppearanceReader exige contexto Auth, deriva espaço do kind e valida
+accountId como origem histórica. Quarto/inventário no mesmo snapshot. O
+LearningLessonDraftReader exige aula, blocos ativos do tipo e origem; lê só
+índice confirmado/vivo, não pending*. Canonicaliza UUIDs antes do Set e usa os
+IDs retornados do conteúdo na coluna textual item_id.023001 corrigidoRED0/1→
+GREEN3/21 e confirmado. Shared appearance-store/creation-draft-state-store
+preservam leitores legados e sua projeção. Leitura não materializa/corrige dados.
+SQL73/355; criações SQL1/39; HTTP73/648. SemDDL/DI/escritores/jobs novos.
+Inventário readonly05:04Z staging21/prod25 rascunhos canônicos, sem duplicatas;
+consultar evidencias/p1-02/appearance-draft-preflight.json. Não é prova de posse
+por catálogo nem autorização de cutover. Writers/R2/jobs e021001 permanecem
+abertos; não religar autorizador atual como origem em outros caminhos.
+
+
+## P1-02: certificados por sujeito (01/12/2026, preparados)
+
+LearningCertificateRepository exige contexto Auth; DTO sem userId/accountId.
+0189_harsh_peter_quill CLI adiciona subject_kind nullable+CHECK, sem índices ou
+backfill. NULL é histórico não classificado; não inferir por UUID/catálogo. Nova
+emissão grava kind/origem e snapshots do curso travado, prazo até pósSQL. Mantém
+único físico(user,course): slot de outro namespace é recusado, nunca adotado.
+Consulta de certificado próprio é histórica e conserva snapshot após alterar ou
+excluir curso; não autoriza executar conteúdo. certificate-store compartilha
+leitura/escrita com legado; QR/serial/carga e23505 de serial preservados. Sem DI.
+SQL66/313, upgrade188→189 populado1/6, legado3/12, unit/HTTP44/176; duas revisões
+independentes limpas. Preflight04:34Z produção18/staging15; campo ausente, índices
+originais. Não classificar registros reais automaticamente. Retirar todos writers
+antigos e qualificar histórico antes de NOTNULL/cutover. Após ativação, não voltar
+a emissor que grava proveniência pelo autorizador. Journal produção ainda exige
+reconciliação P1-20; não confundir prova de DDL com ensaio dessa reconciliação.
+Guia certificados-por-sujeito.md. Elegibilidade/nome confirmado/licença,021001 e
+restanteP102 continuam abertos.
+
+
+## P1-02: entregas e cópias de galeria por sujeito (01/12/2026, preparadas)
+
+LearningSubmissionRepository exige contexto+aula/bloco/revisão/nonce, sem DI.
+Metadados do recibo incluem recado, fala e fingerprint; aplicação valida projeto
+no servidor. Replay compara evidência antes da revisão atual: confirma ACK de
+uma entrega aceita sem regravar último projeto/backup após nova publicação. Nova
+entrega exige revisão atual. Retenção da geração, evidência e upsert/backup na
+mesma TX; relógio injetado na retenção (legado usa relógio real). Sixth provenance
+check do helper inclui studioSubmissions, null/divergência não é adotada.
+LearningGalleryCopyRepository prepara reserva ANTES de cópias, com binding188,
+origem/TTL do servidor e quota por namespace; desconhecido exige classificação.
+Retorna reserved/existing/retained; assertActive recusa retained. Geração e nonce
+correlacionados, gallery nativa requer geração. SharedSQL preserva legados; erros
+de colisão tipados. SemDDL/DI/jobs/R2/BFF novos. SQL58/269; legacy8/41+1/4;
+HTTP/lifetime14/97.022001 corrigidoRED0/1→GREEN1/4 e confirmado pelo revisor.
+021001, demais consumidores eP102 abertos; job não pode fabricar StudySID.
+
+
+## P1-02: quizzes por sujeito (01/12/2026, preparados)
+
+LearningQuizAttemptRepository exige contexto+aula/bloco/revisão, grade e retry
+calculados pela aplicação. Deriva curso/origem/horário no TX qualificado; SEM DI.
+Nonce estável é correlacionado a tentativa+evidência/respostas/nota/revisão; replay
+não duplica reprovação nem consome cooldown. Resumo por aula sob o mesmo snapshot,
+sem gabarito na porta. quiz-attempt-store compartilha SQL com legado: conflito de
+ID da evidência agora recusa e desfaz tentativa, em vez de ignorar inconsistência.
+RED0/1 reproduzido; SQL45/200 e quizunit/HTTP93/376 verdes, revisão independente
+limpa. SemDDL. Não aceitar grade/política da criança em futura rota. Nonce ainda
+não ligado ao player; reportings/cutover/021001 e restanteP102 abertos.
+
+
+## P1-02: conclusão e retomada por sujeito (01/12/2026, preparadas)
+
+LearningLessonStateRepository exige contexto+aula, sem DI. O helper entrega o
+curso bloqueado, sem courseId/pagador/horário escolhidos pelo consumidor. Read
+usa o mesmo snapshot para conclusão e posição. Retry mantém primeira conclusão;
+posição pode retroceder e exige inteiro não negativo no limite PostgreSQL.
+lesson-state-store compartilha SQL com os dois repositórios legados, sem alterar
+os seus contratos. Binding188/lifecycle/prazo final protegem também esses fatos
+sem coluna accountId; não adota fatos sem classificação. SQL36/156, vídeo legado
+1/9 e regressão17/28 aprovados. Revisão independente limpa; nenhuma DDL nova.
+Não confundir com licença ou critérios de conclusão. Leitores de curso, quiz,
+consumidores,021001 e restanteP102 continuam abertos.
+
+## P1-02: ator atestado no scope de estudo (01/12/2026)
+
+Core exige verifiedActor readonly e correlacionado no scope Auth. O consumidor
+nunca o fabrica de headers ou troca a custódia pela família financeira. O
+resolvedor por requisição conserva também custodyFamilyId ao renovar a prova;
+mudança encerra a requisição. LearningStorageProvider é contrato de application,
+implementado pela borda HTTP, sem depender de DTO HTTP nas aplicações. Ator só
+acompanha a janela e não concede licença/guarda/consentimento reutilizáveis.
+Core13/17, AuthSQL46/173, Membersrequest/transporte58/112 e SQL28/111 passaram;
+revisão independente limpa. Mesmo endpoint privado ainda sem consumidor composto,
+sem resposta antiga como fallback. Confirmar SHA produtor com verifiedActor
+implantado antes da DI; existir o contrato anterior não basta. CutoverLOCAL/001
+e restanteP1-02 permanecem abertos.
+
+## P1-02: atividades por sujeito (01/12/2026, preparadas)
+
+LearningActivityRepository exige contexto+aula para navegação, respostas,
+materiais, tentativas e evidências. SEM DI. learning-lesson-context compartilha
+binding/lifecycle/namespace/proveniência/prazo com SectionProgress. Locks na ordem
+curso SHARE→advisory COMPARTILHADO→aula SHARE; editor mantém exclusivo no mesmo
+hash. Escritas individuais de alunos não serializam a turma, sujeito mantém CAS.
+Primitivas learning-activity/evidence-store compartilhadas com legado, sem
+fallback de contexto. Busca/replay novos correlacionam tentativa com aula;
+evidência filtra origem e omite userId/accountId na visão. Emptysection save não
+classifica. SQL28/111; extração8/47; histórico1/5; HTTPlocal28/167. REDconcorrência
+0/1→GREEN2/6(alunos/editor), não é homologação40. Revisão independente limpa.
+0188 publicada imutável; nenhuma DDL nova. Guia progresso-por-sujeito.md. Antes
+da ativação, converter consumidores e qualificar fatos antigos sem binding.
+CutoverLOCALpreferências/001 e restanteP1-02 continuam abertos.
+
+## P1-02: progresso por sujeito e binding histórico (01/12/2026, preparado)
+
+DrizzleLearningSectionProgressRepository exige contexto em toda read/save, sem
+fallback. Coordenadas físicas usam sujeito+criador histórico, nunca autorizador.
+0188_dry_solo CLI cria learning_lesson_subjects, PK(subjectId,lessonId), kind e
+proveniência imutáveis. Sem FKlesson: evidence/attempts/completions preservam
+histórico quando o catálogo some. Catálogo atual editável não reclassifica fatos.
+Onze fontes legadas sem binding exigem classificação qualificada409, sem inferir
+por UUID ou copiar dados. GET não classifica. Novo repo SEM DI; todos os writers
+dessas coordenadas precisam ser convertidos antes da ativação, com migração
+qualificada dos fatos antigos. Não ligar só o escritor e manter leitores por
+autorizador B. SQLprimitivas section-progress-store compartilhadas com legado.
+Ordem de escrita: sujeito→curso SHARE→advisory estrutura→aula SHARE, courseId
+revalidado e prazo até pósSQL. Os dois callers adquirem advisory explicitamente.
+Purga legada só apaga bindings adultosexatos depois de recusar canônico.
+SQL22/83, conjunto78/329; regressão milestones/mapa/paleta3/26. Review021:002/003
+corrigidos com RED/GREEN;001 continua aberto no cutover LOCAL de preferências.
+Guia docs/implantacao/fase-1/progresso-por-sujeito.md. Não publicar esse cutover
+enquanto não conservar janela e proveniência até progresso/evidência e alinhar
+leitores; produtor Auth precisa estar implantado antes do consumidor.
+
+## P1-02: contexto por requisição (01/12/2026, preparado)
+
+createLearningStorageRequest captura os headers confiáveis e exige token interno
+configurado inclusive em dev. Student é classificado antes de comparar UUIDs;
+autor atual, SID e perfil são conferidos pelo Auth. Preferência própria de
+responsável usa namespace adulto, sem convertê-lo em aluno. Não há cache global:
+prova vencida é renovada fora dos locks, com ator e proveniência fixos; falha é
+terminal na requisição. Relógio inválido/recuado e resposta vencida/futura falham.
+LearningPreferencesService e learningPreferencesRoutes estão preparados SEM DI
+ou registro. Ao integrar, retirar GET/PUT antigos e trocar também o leitor de cor
+do PlatformActionService no mesmo corte. Não montar rotas duplicadas nem ativar
+consumidor antes de confirmar o produtor Auth implantado. Foco unidade/HTTP e
+transporte56/109, revisão independente sem achado. Guia persistencia-sujeito.md.
+
+## P1-02: persistência por sujeito (01/12/2026, preparada)
+
+Core LearningStorageContext distingue adulto de perfil com scope Auth resolvido.
+withLearningStorageRead/Write conferem lifecycle e prazo até pósSQL, sem HTTP sob
+locks. LockCanonicalLearnerProfile compartilhado com materialização preserva
+origem histórica; não confundir cerca do login com encerramento infantil. Erros
+de lifecycle ficam em domain/learning, sem reexport antigo.0187_perpetual_energizer
+CLI cria apenas learning_preferences, PK(kind,id), sem copiar tabela antiga ou
+ativar caller. UUID igual entre adulto/criança fica separado. Purga legada só
+remove novas preferências adultas exatas, após recusar escopo canônico. SQLnovo
+12/40, foco68/286, legado49/256, Core7/10 e revisão limpa. Sem DI/rotas novas.
+Guia docs/implantacao/fase-1/persistencia-sujeito.md; tabela antiga só se retira
+após writers saírem em TODOS ambientes, com preflight de dados no cutover.
+
+## P1-02: materialização canônica infantil (01/12/2026, produtor preparado)
+
+RPC privado `/members/internal/kids-journey/materializations`, mesma credencial
+dedicada de admissão e DI real. Não existe no Gateway. Learner pendente/família,
+nonce e snapshot histórico do criador; nenhum produto/conquista recebida.0186
+third_fabian_cortez gerada oficialmente cria classificação/cerca infantil própria
+e vínculo imutável operationId/perfil/hash inclusive enquanto seed indisponível.
+Login removido não exclui criança. Inicializador/purga legados recusam canônico;
+purga reconfere após esperar quota, antes de qualquer DELETE, conservando cerca de
+captura antes das quotas. SQL14/60, legado SQL49/256 e HTTP5/18 aprovados localmente.
+Consumidor Auth, demais LearningOwner writers, arquivo e remoçãoV2 ainda abertos.
+Guia: docs/implantacao/fase-1/materializacao-infantil.md. Não ativar famílias por
+esse produtor isolado; journalprodução exige reconciliação antes da promoção.
+
+## P1-02: reserva familiar por fonte (30/11/2026, em integração)
+
+Cancelamento privado `/members/internal/profile-admission/reservations/cancel`
+integrado à mesma DI/guarda. Operação própria+reserva original; ledger existente e
+cerca terminal nova0185_heavy_prima gerada, semcontadorparalelo. Helperscompartilhados
+impedem reusar operationId/allocationId inclusiveentre fontes; ordem opsordenadas→
+fonte→alocaçãoglobal. CASencerramento compartilhado comreleasecomum. Nãofabricarrecibo
+de reserva; limpezafunciona comfonteexpirada/revogada, semmexer noutrasvagas/grants.
+SQLfinal40/178, revisãoP2corrigidaRED0/2 (reviews-017) confirmada.
+Authconsumidor/worker/UX não ligados. Gateprodução porwatermarkdivergente:
+docs/implantacao/fase-1/reconciliacao-journal-members.md. Nãoalterarmigrationspublicadas.
+Reserva retorna conferência checkedAt/validUntil até2s e limitada ao fimdagrant;
+não solta vaga com o prazo. Replay revalida e renova só a conferência mantendo IDs
+e ledger; cancelamento terminal não temTTL. SQL42/186 passou apósessecontrato,
+semnovaDDL;185publicadaéimutável. ConsumerAuthaindasemDI/worker.
+
+`ProfileCapacityService`/`DrizzleProfileCapacityRepository` têm DI real em produção.
+POST exato privado `/members/internal/profile-admission/reservations` exige
+MEMBERS_PROFILE_ADMISSION_TOKEN configurado e recusa Bearer/x-auth-*; sem Gateway.
+Core/profile-admission valida corpo estrito. Reserva não é acesso ao conteúdo.
+Ledger e alocação usam helpers extraídos compartilhados com access-rights.repository:
+operação→fonte, mesmo contador, replay com fonte/família/alocação atuais, rollback ao
+vencer janela/vigência. TimeoutSQL vira503; conflito409. Nenhuma migração nova.
+SQL29/118 e revisão independente sem novos achados. Authworker/UX ainda não consomem:
+confirmar produtor implantado antes da integração. Ver docs/implantacao/fase-1/admissao-por-fonte.md.
+
+
+## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0184`)
+
+Pedido da dona: o certificado precisa ser aceito para abater horas (faculdade, trabalho). Régua e
+textos no core (`@sistemazero/core/course/certificate`).
+- **Curso:** `courses.workload_hours smallint NOT NULL DEFAULT 1` + CHECK 1..200 (`Course.workloadHours`,
+  `CourseFields.workloadHours`, DTO `workloadHours` inteiro 1..200 ou `null`). Mesma régua do
+  `videoBeforeActivity`: create sem o campo = 1; PATCH sem o campo (ou `null`) PRESERVA; o serviço
+  recusa fora da faixa (`assertWorkloadHours`, 400). `updateCourse().set`, `createCourse`, `cloneCourseTree`
+  e o `PublicationSourceSchema` (`default(1)`) levam a coluna.
+- **Certificado:** `certificates_issued.workload_hours smallint NULL` + CHECK. Emissão nova grava a do
+  curso (`insertCertificate`). NULL = certificado de antes do campo: as leituras do
+  `DrizzleCertificateRepository` fazem `left join courses` e devolvem a carga ATUAL do curso (decisão
+  da dona: os antigos também passam a mostrar). `CertificateRecord.workloadHours` é o valor resolvido;
+  o falso em memória imita o join pela função do construtor (ligada em `tests/helpers.ts`).
+- **Assinaturas:** `CertificateSignature.role?: 'company' | 'instructor'` e `credentials?` (até 2 linhas,
+  200 caracteres e 60 por linha; `assertBlockCoherent` recusa o resto). Declarados no `CertificateSignatureSchema` (sem
+  isso o Elysia descartaria). Sem `role` = só o nome, como sempre.
+- **Validação pública:** `CertificateValidationView.workloadHours` e `instructor: {name, credentials[]} | null`,
+  lido da config VIVA do bloco de certificado do curso (`CourseRepository.findPublishedCertificateBlock`,
+  a primeira aula publicada com o bloco), pela assinatura com `role: 'instructor'`. Views do aluno e do
+  Admin (`CertificateView`, `MemberCertificateView`) ganharam `workloadHours`.
+- **O PDF e a validação seguem a config VIVA do bloco** (decisão da dona no full review, 30/11/2026): editar o
+  ministrante ou as assinaturas muda também os certificados já emitidos. A carga gravada na emissão não muda.
+- ⚠️ **Promover curso para a produção só DEPOIS do deploy deste members na produção.** O
+  `PublicationSourceSchema` é `z.strictObject`: a produção antiga recusa a fonte inteira por causa do
+  `course.workloadHours` que a staging nova manda.
+- Formação: até 2 linhas, 200 caracteres e 60 por linha (`signatureCredentialsIssue` do core).
+- Testes: `tests/integration/course-workload.test.ts`, o fim de `tests/integration/certificate.test.ts`,
+  `tests/integration/certificate-manifest-import.test.ts` (papel e formação até a publicação) e, no
+  Postgres, `tests/db/journey-readiness.test.ts` ("a carga horária passa pelo SQL") e
+  `tests/db/certificate-workload.test.ts` (o `left join` nas três leituras: segue o curso sem valor
+  gravado, não segue com valor gravado, curso apagado = sem carga; rodado num Postgres 16 descartável em
+  30/11/2026). DDLs à mão de `tests/db/*` ganharam `workload_hours`.
+
+## Fase 1: janela da autoridade parental na persistência (em integração)
+
+O serviço conserva `validUntil` e a versão retornada pelo Auth até a escrita dos controles.
+`DrizzleParentControlsRepository` usa o mesmo relógio da aplicação, uma transação local,
+lock_timeout limitado pela janela, advisory lock por perfil e lock da linha. Verifica o prazo
+depois dos locks e depois do UPSERT, antes da confirmação. Expiração ou timeout não conserva
+escrita parcial nem muda updatedBy. Nenhuma HTTP roda sob lock. Leituras parentais de controles
+e uso revalidam o prazo antes de devolver dados. O erro de domínio fica em
+`domain/parent-controls/errors.ts`; o HTTP responde indisponibilidade.
+
+O corte depende da implantação prévia de `/auth/internal/guardian-authorization` na staging.
+Não publicar o consumidor antes dessa prova. Migração183 e os arquivos desse corte ainda estão
+em integração no checkout de fase1; a presença deste texto não declara rollout concluído.
+
+## P1-03: decisão de acesso ligada, continuidade 30/90 e sombra (01/12/2026)
+
+Guia: `docs/implantacao/fase-1/direitos-acesso.md`. DI própria em `src/access-rights.composition.ts`
+(o `composition-root` só chama `createAccessRights`, espalha `accessRightsHttpDeps` no
+`createServer`, passa `direito` ao jogo e a sombra às rotas de membros, e liga `start/stop`).
+- Camadas: identidade atual do Auth (`access-identity`; ator da criança pelo `learner-storage` com
+  `verifiedActor`), política (`MembersAccessPolicyAuthority`: chaves dos pais, limite diário, posse
+  do trabalho; só retira ações), licença (`licenseCoverage`, união positiva) e auditoria. Sem Auth
+  configurado a identidade responde `null` (indisponível), nunca liberado.
+- `licenseCoverage` é só a camada de licença: serve à decisão, ao responsável, ao Admin e à sombra.
+  Não use para autorizar uso.
+- Migration 0198: `access_source_endings` (primeiro encerramento, gravado na mesma transação da
+  revogação; `endCause` do comando, padrão `commercial_end`), `access_work_starts`,
+  `access_work_continuity`, `access_manual_sources`, `access_shadow_observations` e índice de
+  retenção da auditoria. `applyAccessSourceInTransaction` aplica a fonte dentro da transação do
+  chamador (concessão manual e continuidade).
+- Worker (60 s, no `start`, sob `withSessionAdvisoryLock` com a chave
+  `ACCESS_RIGHTS_ADVISORY_LOCK_KEY`): `WorkContinuityService.runCycle` repete lotes cheios e emite
+  `work_continuity` por TRECHO (concessão × alocação, recibo único por início+concessão+alocação),
+  com o fim real = menor entre fim da concessão, `access_grants.revoked_at` (migration 0199, gravado
+  em toda revisão/revogação) e fim da alocação; trecho com sucessor contínuo da mesma fonte não gera.
+  Retenção (30 dias da sombra, 180 da auditoria) drena em lotes até esvaziar, com teto por ciclo.
+- Rotas: privadas `/members/internal/access/*` (token `MEMBERS_ACCESS_RIGHTS_TOKEN`, ausente =
+  401); jogo `/members/internal/arquipelago/{direito,cobertura,cobertura-das-casas}` (a `/degrau`
+  saiu); equipe `/members/admin/access-rights/*` (escrita só `superadmin|admin`, sem suporte);
+  responsável `/members/parents/family-access`.
+- ⚠️ Testes de banco: no Bun 1.3.11, `expect(promessa).rejects` sobre transação Drizzle/postgres-js
+  deixa a transação parada depois do BEGIN. Use `promessa.then(() => null, (e) => e.message)`.
+
+## Fase 1: concessões positivas em sombra (30/11/2026, em integração)
+
+P1-03 acrescenta `access_grant_sources`, `access_grants`, `profile_allocations`,
+`access_rights_operations` e `access_decision_audit` (migrations geradas 181/182).
+`DrizzleAccessRightsRepository` recebe somente comandos internos já autorizados pelo
+caso de uso. Ordem das travas: operação, depois fonte. Revisão substitui o conjunto
+explícito completo, inclusive direitos restantes do período; não presume renovação.
+Grant antigo e alocação encerrada têm IDs terminais. Mesma operação/payload repete o
+recibo; payload diferente conflita. Família financeira não concede acesso sem alocação.
+Capacidade é serializada por fonte; redução não expulsa perfis silenciosamente.
+
+Revogação encerra todos os grants e alocações na mesma transação. Se o evento antecede
+uma alocação concorrente, esta termina com intervalo vazio no seu início; o instante
+original permanece na fonte. Esse intervalo vazio não comprova cobertura para 30/90 dias.
+O CHECK de capacidade familiar/institucional exige valor não nulo explicitamente.
+
+`AccessDecisionService` consulta identidade por ação no Auth, política parental/pedagógica
+e evidência atual; registra a decisão. Indisponibilidade não vira falta de plano nem
+autorização pelo SKU. Auditoria indisponível impede resposta autorizadora. Sem registro
+público/DI nem cutover ainda: `familyTier` continua em uso até resolver conteúdo,
+política, migração/comparação em sombra e a integração dos guards. A continuidade pura
+30/90 ainda depende de recibos persistidos, dono do conteúdo e worker.
+
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e
@@ -670,6 +1608,15 @@ Espaço (a conta, ou o da equipe) → Bibliotecas → Modelos
 - Avisos de fim do presente (`gift-expiry-2d[-adult]`, `gift-expired[-adult]`) levam também
   `curso` (título do curso do grupo, via `members.courses` no SQL) e `mural` (frase pronta quando o
   grupo inclui o Mural completo, vazia se não). Deploy do members ANTES do seed do messaging.
+
+## Casa Morada: vários por encaixe e troféu único (01/12/2026)
+
+O serviço não mudou de forma: grava e lê pela régua do core (ver o CLAUDE.md de lá). Agora
+aceita vários objetos no mesmo encaixe (sem encostar), recusa troféu ou vitrine repetidos na casa
+toda ("troféu repetido", também quando o outro está num cômodo que o PUT `scope: 'room'` não
+mandou) e, na leitura, `reconcileMoradaHouse` deixa um de cada sem mudar a revisão. ⚠️ A regra de
+vários por encaixe é mais permissiva: este serviço precisa estar no ar antes do quarto e do jogo
+que gravam isso. Testes: os três casos de 01/12/2026 em `tests/unit/morada-house.service.test.ts`.
 
 ## Casa Morada (14/11/2026, implementação local)
 
@@ -1760,7 +2707,7 @@ Guia operacional para trabalhar neste package. Leia antes de editar.
 ## O que é
 
 **Área de membros** (só back-end/API; o front-end do aluno é o
-**[@sistemazero/community](../community)**, que consome via api-gateway).
+**[@sistemazero/familia](../familia)**, que consome via api-gateway).
 Dois bounded contexts no mesmo serviço: **acesso** (matrícula/entitlement — visão
 materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
 (cursos → módulos → aulas polimórficas/compostas + conclusão por aluno). Runtime:
@@ -4308,3 +5255,54 @@ Uma divergência é pendência, sem instante de corte inventado. Ausência expl�
 continua negativa conhecida. Não ampliar essa conferência para afirmar que as autoridades de
 concessões manuais iniciais ou licenças institucionais já foram homologadas. Ver
 `docs/qa/multiplayer/MP-13-conferencia-admin-na-leitura.md`.
+
+## Fase1: controles parentais com autorização atual (em integração)
+
+`ParentControlsService` consulta `/auth/internal/guardian-authorization` em toda leitura/gravação parental. `manage_consents` permite administrar preferências; uso diário exige `read_progress`. O SID parental é obrigatório; papel da equipe, suporte, matrícula antiga e pagador não substituem guarda. Falha/recibo expirado ou fora do usuário/SID/perfil/permissão responde indisponibilidade, sem fallback. IDs são canônicos antes de consultar, conferir ou persistir.
+
+`parent_controls` pertence ao perfil, sem proprietário financeiro. A migration183 apenas torna a coluna histórica account_id opcional durante a transição; novas gravações não a preenchem nem a mudam. A purga não seleciona controles por esse campo. updated_by identifica o autor de cada alteração. As chaves são preferências operacionais, **não são aceite nem revogação de consentimento**: profile_consent_decisions no Auth continua a fonte canônica, com negativas vigentes e retirada pelo próprio autor. Uma chave ligada não pode substituir a consulta da finalidade na política de execução P1-03, ainda em construção. Não liberar convites/novas ofertas antes dessa integração.
+
+Qualificação local do recorte: unidade7/23, transporte4/13, HTTP12/40, uso8/29, migraçãoSQL4/10, regressão de concessões com migração18312/47 e access-check13/36+5/8. Tipos globais/build/E2E continuam no GitHub. Publicar o consumidor apenas depois de comprovar a API Auth aditiva implantada; o rollout coordenado existente inicia Members antes de Auth. Não altera essa ordem nem equivale a concluir P1-02/03/18.
+
+## Entrega de componentes comprados (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. DI em `src/commerce.composition.ts`; serviço
+`src/application/commerce/fulfill-purchased-components.service.ts`; leitura
+`purchase-source.reader.ts`; rotas `POST /members/internal/commerce/{fulfillments,profile-selections}`
+só com token interno e `x-consumer-id: funnel`, recusando `x-auth-*`.
+
+- Transação, recibo durável, seleção em lote e cobertura financiada: ver a nota da coordenação no
+  topo deste arquivo e `ajustes-entrega-comercial.md`, que prevalecem sobre este resumo.
+- Uma fonte `purchase` estável por (pedido, componente), com versão = geração. O Funnel só envia uma
+  geração depois que as anteriores do componente foram concluídas; um 409/422 aqui vira
+  `needs_review` lá, sem nova tentativa.
+- Perfil extra vira fonte própria, com os recursos do plano principal e capacidade
+  `additionalProfiles`. Perfil extra sobre licença já existente responde `needs_review` (P1-06).
+- Oficina responde `awaiting_dependency` (P1-16) sem gravar nada.
+- Escolha tardia de perfis aloca na versão atual da fonte, até a capacidade, sem cobrança. A
+  autoridade do responsável (`manage_family`) é da P1-02 e fica na porta do Funnel.
+- Provas: `tests/db/commerce-fulfillment.test.ts` e `tests/commerce-fulfillment-routes.test.ts`. O
+  script `tests/support/serve-members-for-p105.ts` sobe o Members completo para o probe do Funnel.
+
+## Bolsas próprias do Sistema Zero (P1-09, 02/12/2026)
+
+Guia: `docs/implantacao/fase-1/bolsas.md`. Módulo próprio: `domain/scholarships`,
+`application/scholarships` (serviço e ciclo), `scholarship.repository.ts`,
+`routes/scholarship.routes.ts` e `scholarships.composition.ts` (ganchos de 1 a 2 linhas no
+`composition-root`, no `server.ts` e no mapa de erros). Migration 0203.
+
+- A aprovação é uma transação só: orçamento com `FOR UPDATE`, reserva única por concessão e
+  período, `applyAccessSourceInTransaction` (fonte `scholarship`, id = id da concessão) e
+  `allocateProfileInSource`. Nunca use `entitlements`, o grant-manual nem o prefixo
+  `scholarship:`: esse prefixo é o presente de indicação do Referrals e vira `gift`.
+- Quem indicou não aprova nem recusa (serviço e `CHECK` no banco). Revogação é `commercial_end`
+  e devolve ao orçamento só períodos não iniciados. O término natural não revoga a fonte.
+- A família vem do Auth (`/auth/internal/legacy-family-bridge`, cliente
+  `scholarship-family-directory-http.gateway.ts`); a equipe é atestada pela finalidade
+  `access_rights_admin`. Sem Auth configurado, indicar, aprovar e a leitura da família dão 503.
+- Justificativa e motivos só em `scholarship_award_notes` e na rota `/restricted`; logs só com ids.
+- Provas: `tests/db/scholarships.test.ts` (Postgres real, `ACCESS_RIGHTS_TEST_DATABASE_URL`),
+  `tests/proposta/p1-09.test.ts`, `tests/scholarship-routes.test.ts` e
+  `tests/scholarship-family-directory-contract.test.ts` (rota real do Auth).
+- `tests/db/journal-historical-lineage.test.ts` deriva a cadeia pendente do journal: migration nova
+  não quebra mais essa prova.

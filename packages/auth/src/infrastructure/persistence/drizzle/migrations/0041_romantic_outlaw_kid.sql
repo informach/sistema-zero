@@ -1,0 +1,5 @@
+ALTER TABLE "auth"."assurance_evidence" RENAME COLUMN "profile_details_version" TO "profile_age_version";--> statement-breakpoint
+ALTER TABLE "auth"."assurance_evidence" DROP CONSTRAINT "assurance_evidence_subject_ck";--> statement-breakpoint
+ALTER TABLE "auth"."profiles" ADD COLUMN "age_version" integer DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE "auth"."assurance_evidence" ADD CONSTRAINT "assurance_evidence_subject_ck" CHECK (("auth"."assurance_evidence"."profile_id" is not null and "auth"."assurance_evidence"."account_id" is null and "auth"."assurance_evidence"."profile_age_version" is not null and "auth"."assurance_evidence"."profile_age_version" >= 1) or ("auth"."assurance_evidence"."account_id" is not null and "auth"."assurance_evidence"."profile_id" is null and "auth"."assurance_evidence"."profile_age_version" is null));--> statement-breakpoint
+ALTER TABLE "auth"."profiles" ADD CONSTRAINT "profiles_age_version_ck" CHECK ("auth"."profiles"."age_version" >= 1);

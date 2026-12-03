@@ -4,8 +4,11 @@
     "video-dois-relogios",
     "fala-dois-relogios",
     "experimento-dois-relogios",
+    "video-folha-pedra",
     "fala-folha-pedra",
+    "video-trocar-pedra",
     "fala-trocar-pedra",
+    "video-animar-pedra",
     "fala-animar-pedra",
     "fala-revisao",
     "video-entrega",
@@ -17,6 +20,7 @@
     "demonstracao-nascimento",
     "conferir-novo-criador",
     "conferir-animar-cada",
+    "video-abertura",
     "video-folha-asteroide",
     "fala-folha-pronta",
     "fala-relogio-das-pedras",
@@ -32,22 +36,24 @@
     "fala-enviar-o-projeto",
     "fala-editar-desenho",
     "video-fecho-v6",
-    "quiz-v6"
+    "quiz-v6",
+    "video-experiencia",
+    "video-caixa-pedra"
   ],
   "courseSlug": "o-jogo-do-meu-jeito",
   "lessonSlug": "aula-07",
   "title": "As suas pedras nascem animadas",
   "blocks": [
     {
-      "key": "video-abertura",
-      "plannedVideo": "Título: As suas pedras nascem animadas\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Cada pedra precisa aprender a girar sozinha?\",\"falaPersonagem\":\"Cada pedra precisa aprender a girar sozinha?\",\"ancoraAntes\":\"as crateras mudando. Clique no jogo e aperte Enter para começar a partida. Repare: toda pedra nova já nasce girando.\",\"ancoraDepois\":\"Ela precisa ganhar a animação ao nascer. Você vai ver como nesta aula. Agora é a sua vez: jogue a versão pronta e olhe\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-abertura",
+      "plannedVideo": "Título: As suas pedras nascem animadas\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-v2-abertura. Substituições kids: [{\"id\":\"video-v2-abertura-K1\",\"clipe\":\"video-v2-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Cada pedra precisa aprender a se mexer sozinha?\",\"falaPersonagem\":\"Cada pedra precisa aprender a se mexer sozinha?\",\"ancoraAntes\":\"e aperte Enter para começar a partida. Repare: toda pedra nova já nasce animada, com as crateras e as chamas mexendo.\",\"ancoraDepois\":\"Ela precisa ganhar a animação ao nascer. Você vai ver como nesta aula. Agora é a sua vez: jogue a versão pronta e olhe\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-abertura",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Jogue a versão pronta e olhe as pedras nascendo girando. Quando terminar, clique em Próxima parte."
+        "text": "Sua vez! Jogue a versão pronta e olhe as pedras nascendo animadas, com as crateras e as chamas mexendo. Quando terminar, clique em Próxima parte."
       }
     },
     {
@@ -122,7 +128,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O Jogo do Meu Jeito</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
+              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
             },
             "extraFiles": [],
             "assets": [
@@ -311,7 +317,7 @@
                   "frameH": 64,
                   "animations": [
                     {
-                      "name": "girando",
+                      "name": "chamas",
                       "from": 0,
                       "to": 1,
                       "fps": 8,
@@ -354,7 +360,7 @@
                   },
                   {
                     "type": "g2d:setStageDescription",
-                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                   },
                   {
                     "type": "g2d:setBackdrop",
@@ -1284,7 +1290,7 @@
                                 "block": {
                                   "type": "sz_g2d_set_stage_description",
                                   "fields": {
-                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                                   },
                                   "next": {
                                     "block": {
@@ -3035,8 +3041,8 @@
       }
     },
     {
-      "key": "video-experiencia",
-      "plannedVideo": "Título: Pedras que nascem animadas\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-experiencia. Substituições kids: [{\"id\":\"video-experiencia-K1\",\"clipe\":\"video-experiencia\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?\",\"falaPersonagem\":\"E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?\",\"ancoraAntes\":\"cada pedra nasce com o nome pedra, ganha a animação girando e a caixa de 100 por cento, do tamanho da pedra inteira.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-experiencia",
+      "plannedVideo": "Título: Pedras que nascem animadas\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-v2-experiencia. Substituições kids: [{\"id\":\"video-v2-experiencia-K1\",\"clipe\":\"video-v2-experiencia\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?\",\"falaPersonagem\":\"E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?\",\"ancoraAntes\":\"ganha a animação chamas, com as crateras e as chamas mexendo, e a caixa de 100 por cento, do tamanho da pedra inteira.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-experiencia",
@@ -3055,8 +3061,8 @@
         "semPerguntaFinal": true,
         "instructions": "Compare os dois relógios, as pedras com e sem animação e a caixa de cada pedra. O Zappy te mostra o que testar, e você pode repetir quando quiser.",
         "hints": [
-          "Mude só o relógio de nascer e deixe passar 6 segundos: as pedras giram mais rápido ou nascem mais vezes?",
-          "Mude só a velocidade da animação, deixe passar 6 segundos e compare o giro.",
+          "Mude só o relógio de nascer e deixe passar 6 segundos: as chamas mexem mais rápido ou nascem mais pedras?",
+          "Mude só a velocidade da animação, deixe passar 6 segundos e compare as crateras e as chamas mexendo.",
           "Mostre a caixa de colisão: a caixa de 100% cobre a pedra inteira?"
         ],
         "activity": {
@@ -3072,8 +3078,8 @@
                 "pedido": "Clique em Deixar passar 6 segundos e conte as pedras. Depois clique em Nascer a cada 3 segundos e em Deixar passar 6 segundos. Conte de novo."
               },
               "anim-clock-speed": {
-                "label": "A velocidade da animação muda o giro",
-                "pedido": "Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe o giro das pedras."
+                "label": "A velocidade da animação muda o ritmo das crateras e das chamas",
+                "pedido": "Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe as crateras e as chamas mexendo."
               },
               "each-rock-animated": {
                 "label": "Cada pedra precisa ganhar a animação",
@@ -3089,8 +3095,8 @@
       }
     },
     {
-      "key": "video-folha-pedra",
-      "plannedVideo": "Título: A folha de quadros da pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-folha-pedra. Substituições kids: [{\"id\":\"video-folha-pedra-K1\",\"clipe\":\"video-folha-pedra\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu deixar 32?\",\"falaPersonagem\":\"E se eu deixar 32?\",\"ancoraAntes\":\"e heroi-andando por minha-pedra. Nos quadros, troque os dois 32 por 64: a pedra foi desenhada num quadro maior.\",\"ancoraDepois\":\"Aí o jogo recortaria só um pedaço da pedra. O tamanho do quadro precisa ser o mesmo do desenho. Confira se ficou assim:\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-folha-pedra",
+      "plannedVideo": "Título: A folha de quadros da pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-v2-folha-pedra. Substituições kids: [{\"id\":\"video-v2-folha-pedra-K1\",\"clipe\":\"video-v2-folha-pedra\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu deixar 32?\",\"falaPersonagem\":\"E se eu deixar 32?\",\"ancoraAntes\":\"e heroi-andando por minha-pedra. Nos quadros, troque os dois 32 por 64: a pedra foi desenhada num quadro maior.\",\"ancoraDepois\":\"Aí o jogo recortaria só um pedaço da pedra. O tamanho do quadro precisa ser o mesmo do desenho. Confira se ficou assim:\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-folha-pedra",
@@ -3101,8 +3107,8 @@
       }
     },
     {
-      "key": "video-trocar-pedra",
-      "plannedVideo": "Título: A sua pedra no relógio\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-trocar-pedra. Substituições kids: [{\"id\":\"video-trocar-pedra-K1\",\"clipe\":\"video-trocar-pedra\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Um nome só serve para todas as pedras?\",\"falaPersonagem\":\"Um nome só serve para todas as pedras?\",\"ancoraAntes\":\"48. Clique em Rodar de novo e aperte Enter. As pedras são as suas, mas espremidas: a folha ainda não foi usada.\",\"ancoraDepois\":\"Serve. O bloco roda de novo a cada pedra que nasce, e o nome vale para a pedra que acabou de nascer. Se algo não\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-trocar-pedra",
+      "plannedVideo": "Título: A sua pedra no relógio\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-v2-trocar-pedra. Substituições kids: [{\"id\":\"video-v2-trocar-pedra-K1\",\"clipe\":\"video-v2-trocar-pedra\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Um nome só serve para todas as pedras?\",\"falaPersonagem\":\"Um nome só serve para todas as pedras?\",\"ancoraAntes\":\"48. Clique em Rodar de novo e aperte Enter. As pedras são as suas, mas espremidas: a folha ainda não foi usada.\",\"ancoraDepois\":\"Serve. O bloco roda de novo a cada pedra que nasce, e o nome vale para a pedra que acabou de nascer. Se algo não\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-trocar-pedra",
@@ -3113,20 +3119,20 @@
       }
     },
     {
-      "key": "video-animar-pedra",
-      "plannedVideo": "Título: A pedra nasce animada\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-animar-pedra. Gravação pendente."
+      "key": "video-v2-animar-pedra",
+      "plannedVideo": "Título: A pedra nasce animada\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-v2-animar-pedra. Gravação pendente."
     },
     {
       "key": "ponte-animar-pedra",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Anime cada pedra: logo abaixo do bloco que cria a pedra, Animar sprite pedra com a folha folhaPedra, na animação girando. Teste no seu jogo e clique em Verificar projeto. Quando aparecer Objetivo cumprido!, clique em Próxima parte."
+        "text": "Sua vez! Anime cada pedra: logo abaixo do bloco que cria a pedra, Animar sprite pedra com a folha folhaPedra, na animação chamas. Teste no seu jogo e clique em Verificar projeto. Quando aparecer Objetivo cumprido!, clique em Próxima parte."
       }
     },
     {
-      "key": "video-caixa-pedra",
-      "plannedVideo": "Título: A caixa da pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-caixa-pedra. Substituições kids: [{\"id\":\"video-caixa-pedra-K1\",\"clipe\":\"video-caixa-pedra\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se a minha pedra tiver muito espaço vazio em volta?\",\"falaPersonagem\":\"E se a minha pedra tiver muito espaço vazio em volta?\",\"ancoraAntes\":\"e a regra continua a mesma. Clique em Rodar de novo e aperte Enter. Dispare nas suas pedras e deixe uma bater na nave.\",\"ancoraDepois\":\"A caixa continua a mesma: 48 por 48. O desenho muda o que você vê, e a caixa decide o que bate. Se algo não funcionou\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-caixa-pedra",
+      "plannedVideo": "Título: A caixa da pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-07.roteiro.md, clipe video-v2-caixa-pedra. Substituições kids: [{\"id\":\"video-v2-caixa-pedra-K1\",\"clipe\":\"video-v2-caixa-pedra\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se a minha pedra tiver muito espaço vazio em volta?\",\"falaPersonagem\":\"E se a minha pedra tiver muito espaço vazio em volta?\",\"ancoraAntes\":\"e a regra continua a mesma. Clique em Rodar de novo e aperte Enter. Dispare nas suas pedras e deixe uma bater na nave.\",\"ancoraDepois\":\"A caixa continua a mesma: 48 por 48. O desenho muda o que você vê, e a caixa decide o que bate. Se algo não funcionou\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-caixa-pedra",
@@ -3157,11 +3163,11 @@
             "choices": [
               {
                 "id": "a",
-                "label": "As pedras giram mais devagar."
+                "label": "As crateras e as chamas mexem mais devagar."
               },
               {
                 "id": "b",
-                "label": "Nascem menos pedras, e cada uma gira do mesmo jeito."
+                "label": "Nascem menos pedras, e cada uma continua animada do mesmo jeito."
               },
               {
                 "id": "c",
@@ -3169,7 +3175,7 @@
               }
             ],
             "correctChoiceIds": ["b"],
-            "explanation": "São dois relógios diferentes. O relógio de nascer decide quantas pedras aparecem; a velocidade da animação decide o giro. Mudar um não mexe no outro."
+            "explanation": "São dois relógios diferentes. O relógio de nascer decide quantas pedras aparecem; a velocidade da animação decide o ritmo das crateras e das chamas. Mudar um não mexe no outro."
           },
           {
             "id": "sem-animar",
@@ -3178,7 +3184,7 @@
             "choices": [
               {
                 "id": "a",
-                "label": "Girando, como antes."
+                "label": "Animadas, como antes."
               },
               {
                 "id": "b",
@@ -3186,7 +3192,7 @@
               },
               {
                 "id": "c",
-                "label": "Espremidas, com os dois quadros juntos, sem girar."
+                "label": "Espremidas, com os dois quadros juntos, sem animar."
               }
             ],
             "correctChoiceIds": ["c"],
@@ -9142,7 +9148,7 @@
                     "frameH": 64,
                     "animations": [
                       {
-                        "name": "girando",
+                        "name": "chamas",
                         "from": 0,
                         "to": 1,
                         "fps": 8,
@@ -12028,7 +12034,7 @@
                     "frameH": 64,
                     "animations": [
                       {
-                        "name": "girando",
+                        "name": "chamas",
                         "from": 0,
                         "to": 1,
                         "fps": 8,
@@ -14915,7 +14921,7 @@
                     "frameH": 64,
                     "animations": [
                       {
-                        "name": "girando",
+                        "name": "chamas",
                         "from": 0,
                         "to": 1,
                         "fps": 8,
@@ -17854,7 +17860,7 @@
                     "frameH": 64,
                     "animations": [
                       {
-                        "name": "girando",
+                        "name": "chamas",
                         "from": 0,
                         "to": 1,
                         "fps": 8,
@@ -20597,13 +20603,13 @@
       "title": "As suas pedras nascem animadas",
       "intent": "explanation",
       "objective": "As suas pedras nascem animadas.",
-      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "blockKeys": ["video-v2-abertura", "ponte-abertura", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": ["video-v2-abertura", "jogo-pronto"]
       }
     },
     {
@@ -20611,13 +20617,13 @@
       "title": "Pedras que nascem animadas",
       "intent": "exploration",
       "objective": "Pedras que nascem animadas.",
-      "blockKeys": ["video-experiencia", "ponte-experiencia", "experiencia"],
+      "blockKeys": ["video-v2-experiencia", "ponte-experiencia", "experiencia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-experiencia", "experiencia"]
+        "blockIds": ["video-v2-experiencia", "experiencia"]
       }
     },
     {
@@ -20625,13 +20631,13 @@
       "title": "A folha de quadros da pedra",
       "intent": "application",
       "objective": "A folha de quadros da pedra.",
-      "blockKeys": ["video-folha-pedra", "ponte-folha-pedra"],
+      "blockKeys": ["video-v2-folha-pedra", "ponte-folha-pedra"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-folha-pedra"],
+        "blockIds": ["video-v2-folha-pedra"],
         "projectChecks": [
           {
             "id": "folha-pedra",
@@ -20684,6 +20690,28 @@
                   }
                 }
               ]
+            }
+          },
+          {
+            "id": "pedra-dois-quadros",
+            "label": "O desenho da pedra chega ao jogo com os dois quadros.",
+            "hint": "O desenho precisa dos dois quadros. Volte à Aula 5 e confira se o seu desenho tem os dois.",
+            "rule": {
+              "type": "behavior",
+              "steps": [
+                {
+                  "action": "wait",
+                  "ms": 50
+                }
+              ],
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "folhaPedra.image.img.naturalWidth"
+                },
+                "compare": "atLeast",
+                "value": 128
+              }
             }
           },
           {
@@ -20740,13 +20768,13 @@
       "title": "A sua pedra no relógio",
       "intent": "application",
       "objective": "A sua pedra no relógio.",
-      "blockKeys": ["video-trocar-pedra", "ponte-trocar-pedra"],
+      "blockKeys": ["video-v2-trocar-pedra", "ponte-trocar-pedra"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-trocar-pedra"],
+        "blockIds": ["video-v2-trocar-pedra"],
         "projectChecks": [
           {
             "id": "folha-pedra",
@@ -20843,6 +20871,28 @@
                   }
                 }
               ]
+            }
+          },
+          {
+            "id": "pedra-dois-quadros",
+            "label": "O desenho da pedra chega ao jogo com os dois quadros.",
+            "hint": "O desenho precisa dos dois quadros. Volte à Aula 5 e confira se o seu desenho tem os dois.",
+            "rule": {
+              "type": "behavior",
+              "steps": [
+                {
+                  "action": "wait",
+                  "ms": 50
+                }
+              ],
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "folhaPedra.image.img.naturalWidth"
+                },
+                "compare": "atLeast",
+                "value": 128
+              }
             }
           },
           {
@@ -20906,13 +20956,13 @@
       "title": "A pedra nasce animada",
       "intent": "application",
       "objective": "A pedra nasce animada.",
-      "blockKeys": ["video-animar-pedra", "ponte-animar-pedra"],
+      "blockKeys": ["video-v2-animar-pedra", "ponte-animar-pedra"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-animar-pedra"],
+        "blockIds": ["video-v2-animar-pedra"],
         "projectChecks": [
           {
             "id": "folha-pedra",
@@ -20978,7 +21028,7 @@
           },
           {
             "id": "animar-pedra",
-            "label": "Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.",
+            "label": "Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1 (ou mais).",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_g2d_every_seconds",
@@ -21017,8 +21067,17 @@
                               "SHEET": "folhaPedra"
                             },
                             "inputs": {
-                              "FROM": 0,
-                              "TO": 1
+                              "FROM": 0
+                            },
+                            "inputBlocks": {
+                              "TO": {
+                                "blockType": "sz_val_number",
+                                "fieldRanges": {
+                                  "NUM": {
+                                    "min": 1
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -21029,7 +21088,7 @@
               },
               "area": "loops"
             },
-            "hint": "Embaixo do bloco que cria a pedra, no mesmo Se jogando, use Animar sprite pedra com a folha folhaPedra."
+            "hint": "Embaixo do bloco que cria a pedra, no mesmo Se jogando, use Animar sprite pedra com a folha folhaPedra. Escolha a animação do seu desenho, ou escreva do quadro 0 ao 1."
           },
           {
             "id": "folha-da-pedra-no-jogo",
@@ -21064,6 +21123,28 @@
                   }
                 }
               ]
+            }
+          },
+          {
+            "id": "pedra-dois-quadros",
+            "label": "O desenho da pedra chega ao jogo com os dois quadros.",
+            "hint": "O desenho precisa dos dois quadros. Volte à Aula 5 e confira se o seu desenho tem os dois.",
+            "rule": {
+              "type": "behavior",
+              "steps": [
+                {
+                  "action": "wait",
+                  "ms": 50
+                }
+              ],
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "folhaPedra.image.img.naturalWidth"
+                },
+                "compare": "atLeast",
+                "value": 128
+              }
             }
           },
           {
@@ -21127,13 +21208,13 @@
       "title": "A caixa da pedra",
       "intent": "delivery",
       "objective": "A caixa da pedra.",
-      "blockKeys": ["video-caixa-pedra", "ponte-caixa-pedra", "projeto"],
+      "blockKeys": ["video-v2-caixa-pedra", "ponte-caixa-pedra", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-caixa-pedra", "projeto"],
+        "blockIds": ["video-v2-caixa-pedra", "projeto"],
         "projectChecks": [
           {
             "id": "folha-pedra",
@@ -21199,7 +21280,7 @@
           },
           {
             "id": "animar-pedra",
-            "label": "Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.",
+            "label": "Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1 (ou mais).",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_g2d_every_seconds",
@@ -21238,8 +21319,17 @@
                               "SHEET": "folhaPedra"
                             },
                             "inputs": {
-                              "FROM": 0,
-                              "TO": 1
+                              "FROM": 0
+                            },
+                            "inputBlocks": {
+                              "TO": {
+                                "blockType": "sz_val_number",
+                                "fieldRanges": {
+                                  "NUM": {
+                                    "min": 1
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -21250,7 +21340,7 @@
               },
               "area": "loops"
             },
-            "hint": "Embaixo do bloco que cria a pedra, no mesmo Se jogando, use Animar sprite pedra com a folha folhaPedra."
+            "hint": "Embaixo do bloco que cria a pedra, no mesmo Se jogando, use Animar sprite pedra com a folha folhaPedra. Escolha a animação do seu desenho, ou escreva do quadro 0 ao 1."
           },
           {
             "id": "caixa-pedra",
@@ -21307,7 +21397,7 @@
           },
           {
             "id": "animar-nave",
-            "label": "Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.",
+            "label": "Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1 (ou mais).",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_g2d_load_spritesheet",
@@ -21326,13 +21416,22 @@
                   "SHEET": "folhaNave"
                 },
                 "inputs": {
-                  "FROM": 0,
-                  "TO": 1
+                  "FROM": 0
+                },
+                "inputBlocks": {
+                  "TO": {
+                    "blockType": "sz_val_number",
+                    "fieldRanges": {
+                      "NUM": {
+                        "min": 1
+                      }
+                    }
+                  }
                 }
               },
               "area": "start"
             },
-            "hint": "Embaixo da folha, use Animar sprite nave com a folha folhaNave. Escolha a animação voando, ou escreva do quadro 0 ao 1."
+            "hint": "Embaixo da folha, use Animar sprite nave com a folha folhaNave. Escolha a animação do seu desenho, ou escreva do quadro 0 ao 1."
           },
           {
             "id": "caixa-da-nave",
@@ -21383,6 +21482,28 @@
                   }
                 }
               ]
+            }
+          },
+          {
+            "id": "pedra-dois-quadros",
+            "label": "O desenho da pedra chega ao jogo com os dois quadros.",
+            "hint": "O desenho precisa dos dois quadros. Volte à Aula 5 e confira se o seu desenho tem os dois.",
+            "rule": {
+              "type": "behavior",
+              "steps": [
+                {
+                  "action": "wait",
+                  "ms": 50
+                }
+              ],
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "folhaPedra.image.img.naturalWidth"
+                },
+                "compare": "atLeast",
+                "value": 128
+              }
             }
           },
           {

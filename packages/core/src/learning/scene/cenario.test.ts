@@ -133,7 +133,7 @@ describe('o registro de cenários', () => {
     // declarar e não ver diferença. A resolução responde para qualquer par cena × cenário.
     for (const id of SCENE_CENARIO_IDS) {
       expect(sceneCenario(undefined, 'coordinates', id)).toBe(id)
-      expect(sceneCenario(undefined, 'shading', id)).toBe(id)
+      expect(sceneCenario(undefined, 'layers', id)).toBe(id)
     }
   })
 

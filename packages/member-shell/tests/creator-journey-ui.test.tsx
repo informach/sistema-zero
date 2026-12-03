@@ -19,7 +19,7 @@ import {
  * As telas da jornada moram em cada app (Kids e Estúdio à noite). Aqui fica a régua que as duas
  * leem: o estado de cada curso, o próximo passo, o que falta e as frases. Os testes de tela estão
  * em `community-kids/tests/creator-journey-screens.test.tsx` e
- * `community/tests/creator-journey-screens.test.tsx`.
+ * `familia/tests/creator-journey-screens.test.tsx`.
  */
 
 test('a single trail course does not open the mission, powers or extras', () => {

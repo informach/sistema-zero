@@ -1,0 +1,2 @@
+ALTER TABLE "members"."access_grant_sources" ADD COLUMN "legacy_entitlement_version" integer;--> statement-breakpoint
+ALTER TABLE "members"."access_grant_sources" ADD CONSTRAINT "access_sources_legacy_version_check" CHECK ("members"."access_grant_sources"."legacy_entitlement_version" is null or ("members"."access_grant_sources"."kind" = 'legacy' and "members"."access_grant_sources"."legacy_entitlement_version" >= 0));

@@ -1,4 +1,11 @@
 import type {
+  NumberedCreationAcceptance,
+  NumberedCreationAck,
+  NumberedCreationProof,
+  NumberedCreationTicket,
+} from '@sistemazero/core/creations/numbered-intent'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
+import type {
   PintaPaletteBase,
   PintaPaletteCommitProof,
   PintaPaletteHead,
@@ -25,6 +32,7 @@ import type {
 
 /** Metadados que o cliente manda ao reservar um upload (o `updatedAt` é o do item). */
 export interface CreationUploadInput {
+  numberedIntent?: NumberedCreationAcceptance
   userId: string
   accountId: string
   tool: CreationTool
@@ -71,6 +79,8 @@ export type CreationUploadReservation =
   | {
       ok: true
       revision: number
+      numberedTicket?: NumberedCreationTicket
+      numberedTicketHash?: string
       missingParts: CreationPartRef[]
       inventoryFloor?: number
       paletteTicket?: PintaPaletteTicket
@@ -107,6 +117,7 @@ export interface CreationListPage {
 
 /** O que o commit devolve. */
 export type CreationCommitResult =
+  | { ok: false; reason: 'account-deleting' }
   | { ok: false; reason: 'client-outdated'; requiredVersion: number }
   /**
    * Promoveu a revisão reservada. `previousStorageRef` = blob principal que ela substituiu;
@@ -118,6 +129,8 @@ export type CreationCommitResult =
       alreadyCommitted: false
       previousStorageRef: string | null
       releasedPartRefs: CreationPartRef[]
+      numberedItem?: CreationSummary
+      numberedAck?: NumberedCreationAck
       paletteHead?: PintaPaletteHead
       paletteItem?: CreationSummary
       studioSeal?: StudioSealedCommitResult
@@ -128,6 +141,8 @@ export type CreationCommitResult =
       alreadyCommitted: true
       previousStorageRef: null
       releasedPartRefs: []
+      numberedItem?: CreationSummary
+      numberedAck?: NumberedCreationAck
       paletteHead?: PintaPaletteHead
       paletteItem?: CreationSummary
       studioSeal?: StudioSealedCommitResult
@@ -148,6 +163,8 @@ export type CreationDeleteResult =
       storageRef: string | null
       partRefs: CreationPartRef[]
       revision: number
+      numberedItem?: CreationSummary
+      numberedAck?: NumberedCreationAck
       paletteHead?: PintaPaletteHead
       studioHead?: StudioSealedHead
     }
@@ -161,6 +178,7 @@ export interface StudioSealedCommitResult {
 
 export interface CreationsRepository {
   readonly audience?: CourseAudience
+  isAccountDeleting(accountId: string): Promise<boolean>
 
   /** Índice do perfil numa ferramenta — só itens VIVOS e já confirmados, mais novos primeiro. */
   list(userId: string, tool: CreationTool): Promise<CreationSummary[]>
@@ -215,8 +233,10 @@ export interface CreationsRepository {
     uploadedParts?: readonly string[]
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
+    numberedProof?: NumberedCreationProof
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
     now: Date
     /** Revalidados no commit, depois do PUT, sob lock por perfil. */
     limits: CreationUploadInput['limits']

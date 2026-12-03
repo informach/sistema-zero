@@ -1,0 +1,485 @@
+'use client'
+
+import type {
+  ActivityAttemptState,
+  ActivityPlayerView,
+  ActivityStage,
+} from '@sistemazero/core/activity-attempts'
+import { Button } from '@sistemazero/ui/button'
+import {
+  type ComponentType,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
+import {
+  type ActivityPlayerApi,
+  ActivityRequestError,
+  type SavedProject,
+} from './activity-player-api'
+
+export type ActivityWorkspaceProps = Readonly<{
+  attemptId: string
+  stepId: string
+  tool: 'studio' | 'pinta' | 'molda' | 'pensa'
+  api: ActivityPlayerApi
+  readOnly: boolean
+  /** Revisão carregada ou salva por último (o que a conferência e o jogar usam). */
+  onRevision: (saved: SavedProject) => void
+  onConflict: () => void
+}>
+export type ActivityPlayStageProps = Readonly<{ project: unknown; title: string }>
+
+const STAGE_LABEL: Record<ActivityStage, string> = {
+  explore: 'Explorar',
+  create: 'Construir',
+  test: 'Conferir',
+  play: 'Jogar',
+  close: 'Fechar',
+}
+const STATE_LABEL: Record<ActivityAttemptState, string> = {
+  created: 'Em construção',
+  in_progress: 'Em construção',
+  paused: 'Em pausa',
+  ready_for_review: 'Em fechamento',
+  completed: 'Concluída',
+  closed_pending_validation: 'Aguardando validação',
+  abandoned: 'Encerrada',
+  blocked_by_policy: 'Retirada',
+}
+const CHECK_LABEL = {
+  passed: 'Está funcionando',
+  not_yet: 'Ainda não',
+  technical_unavailable: 'Não deu para conferir agora',
+} as const
+const OPEN: readonly ActivityAttemptState[] = [
+  'created',
+  'in_progress',
+  'paused',
+  'ready_for_review',
+]
+
+function missingText(
+  view: ActivityPlayerView,
+  item: ActivityPlayerView['missing'][number],
+): string {
+  const criterion = item.criterionId
+    ? view.content.criteria.find((entry) => entry.id === item.criterionId)?.statement
+    : null
+  switch (item.kind) {
+    case 'authored_revision':
+      return 'Mude o projeto do seu jeito e salve.'
+    case 'system_check':
+      return 'Confira a versão mais recente do projeto.'
+    case 'playtest':
+      return 'Jogue a versão mais recente do projeto.'
+    case 'learner_declaration':
+      return criterion ? `Conte se conseguiu: ${criterion}` : 'Conte como foi a atividade.'
+    case 'authorized_confirmation':
+      return 'Um profissional precisa confirmar esta parte.'
+  }
+}
+
+/**
+ * Player de uma atividade de biblioteca (P1-11). Construir, conferir, jogar e fechar são etapas
+ * separadas; a conferência e a conclusão são decididas no servidor. Biblioteca não mostra XP,
+ * posto nem ranking: o reconhecimento é o projeto e o relato da criança.
+ */
+export function ActivityPlayer({
+  initial,
+  api,
+  workspace: Workspace,
+  playStage: PlayStage,
+  helpAction,
+  onRestarted,
+}: Readonly<{
+  initial: ActivityPlayerView
+  api: ActivityPlayerApi
+  workspace: ComponentType<ActivityWorkspaceProps>
+  playStage: ComponentType<ActivityPlayStageProps>
+  helpAction?: ReactNode
+  onRestarted?: (attemptId: string) => void
+}>) {
+  const [view, setView] = useState(initial)
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState<{ tone: 'info' | 'error'; text: string } | null>(null)
+  const [saved, setSaved] = useState<Record<string, SavedProject>>({})
+  const [conflict, setConflict] = useState(false)
+  const [withSupport, setWithSupport] = useState(false)
+  const [reflection, setReflection] = useState('')
+  const attempt = view.attempt
+  const open = OPEN.includes(attempt.state)
+  const firstPending = view.steps.find((step) => !step.done)?.stepId ?? view.steps[0]?.stepId ?? ''
+  const [current, setCurrent] = useState(firstPending)
+  const step = view.content.steps.find((item) => item.id === current)
+  const progress = view.steps.find((item) => item.stepId === current)
+
+  const run = useCallback(async (work: () => Promise<ActivityPlayerView>, success?: string) => {
+    setBusy(true)
+    setMessage(null)
+    try {
+      const next = await work()
+      setView(next)
+      if (success) setMessage({ tone: 'info', text: success })
+      return next
+    } catch (error) {
+      setMessage({
+        tone: 'error',
+        text:
+          error instanceof ActivityRequestError
+            ? error.message
+            : 'Não deu para falar com a atividade agora. Tente de novo.',
+      })
+      return null
+    } finally {
+      setBusy(false)
+    }
+  }, [])
+
+  const readyToPlay = useMemo(
+    () =>
+      view.missing.length > 0 &&
+      view.missing.every((item) => item.kind === 'playtest' || item.kind === 'learner_declaration'),
+    [view.missing],
+  )
+  const chip =
+    open && attempt.state !== 'paused' && readyToPlay
+      ? 'Pronta para jogar'
+      : STATE_LABEL[attempt.state]
+
+  const onRevision = useCallback((stepId: string, revision: SavedProject) => {
+    setSaved((all) => ({ ...all, [stepId]: revision }))
+  }, [])
+
+  const workspace = step?.workspace
+  const projectStepId =
+    workspace?.kind === 'project'
+      ? step?.id
+      : workspace?.kind === 'playtest'
+        ? workspace.projectStepId
+        : null
+  const latest = projectStepId ? saved[projectStepId] : undefined
+  // Retomar direto em "Jogar": busca a revisão salva do projeto jogado.
+  const playtestStepId = workspace?.kind === 'playtest' ? workspace.projectStepId : null
+  const needsPlayProject = playtestStepId !== null && !saved[playtestStepId]
+  useEffect(() => {
+    if (!playtestStepId || !needsPlayProject) return
+    let alive = true
+    api
+      .loadProject(attempt.id, playtestStepId)
+      .then((loaded) => {
+        if (alive)
+          onRevision(playtestStepId, { revision: loaded.revision, sha256: '', text: loaded.text })
+      })
+      .catch(() => {
+        if (alive)
+          setMessage({ tone: 'error', text: 'Não deu para abrir o projeto agora. Tente de novo.' })
+      })
+    return () => {
+      alive = false
+    }
+  }, [api, attempt.id, playtestStepId, needsPlayProject, onRevision])
+  const stepChecks = view.checks.filter((check) => check.stepId === projectStepId)
+  const declarations = view.missing.filter(
+    (item) => item.stepId === current && item.kind === 'learner_declaration' && item.criterionId,
+  )
+
+  return (
+    <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
+      <header className="flex flex-wrap items-center gap-3">
+        <h1 id="atividade-titulo" className="text-2xl font-semibold">
+          {view.activityTitle}
+        </h1>
+        <span
+          className="rounded-full border border-border px-3 py-1 text-sm"
+          data-state={attempt.state}
+        >
+          {chip}
+        </span>
+        <div className="ml-auto flex flex-wrap gap-2">
+          {helpAction}
+          {open ? (
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={() =>
+                run(() =>
+                  attempt.state === 'paused'
+                    ? api.resume(attempt.id, attempt.version)
+                    : api.pause(attempt.id, attempt.version),
+                )
+              }
+            >
+              {attempt.state === 'paused' ? 'Continuar' : 'Pausar'}
+            </Button>
+          ) : null}
+        </div>
+      </header>
+
+      {view.revisionWithdrawn ? (
+        <p role="status" className="rounded-2xl border border-border p-3 text-sm">
+          Esta atividade ganhou uma versão nova. Você continua nesta, com tudo o que já fez.
+        </p>
+      ) : null}
+      {conflict ? (
+        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
+          O projeto foi salvo em outra tela. Recarregue a página para continuar de onde parou.
+        </p>
+      ) : null}
+      {message ? (
+        <p
+          role={message.tone === 'error' ? 'alert' : 'status'}
+          className="rounded-2xl border border-border p-3 text-sm"
+        >
+          {message.text}
+        </p>
+      ) : null}
+
+      <nav aria-label="Etapas da atividade">
+        <ol className="flex flex-wrap gap-2">
+          {view.content.steps.map((item, index) => {
+            const done = view.steps.find((entry) => entry.stepId === item.id)?.done ?? false
+            const stage = view.steps.find((entry) => entry.stepId === item.id)?.stage ?? 'create'
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  aria-current={item.id === current ? 'step' : undefined}
+                  className="min-h-11 rounded-full border border-border px-4 py-2 text-left text-sm aria-[current=step]:font-semibold"
+                  onClick={() => setCurrent(item.id)}
+                >
+                  {index + 1}. {STAGE_LABEL[stage]}: {item.title}
+                  {done ? ' (feito)' : ''}
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      </nav>
+
+      {step && progress ? (
+        <div className="flex flex-col gap-3 rounded-3xl border border-border p-4">
+          <h2 className="text-lg font-semibold">{step.title}</h2>
+          <a
+            className="text-sm underline"
+            href={api.materialUrl(attempt.id, step.learnerDocument.materialId)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ver as instruções desta etapa
+          </a>
+
+          {workspace?.kind === 'project' ? (
+            <>
+              {workspace.tool === 'studio' ? (
+                <Workspace
+                  attemptId={attempt.id}
+                  stepId={step.id}
+                  tool={workspace.tool}
+                  api={api}
+                  readOnly={!open}
+                  onRevision={(revision) => onRevision(step.id, revision)}
+                  onConflict={() => setConflict(true)}
+                />
+              ) : (
+                <p role="status" className="text-sm">
+                  Esta etapa usa uma ferramenta que ainda não abre aqui. Seu progresso fica
+                  guardado.
+                </p>
+              )}
+              {stepChecks.length ? (
+                <ul className="flex flex-col gap-1 text-sm" aria-label="Resultado da conferência">
+                  {stepChecks.map((check) => (
+                    <li key={`${check.criterionId}:${check.revision}`}>
+                      {
+                        view.content.criteria.find((item) => item.id === check.criterionId)
+                          ?.statement
+                      }
+                      {': '}
+                      {CHECK_LABEL[check.result]}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {open && workspace.tool === 'studio' ? (
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    disabled={busy || !latest || latest.revision === 0}
+                    onClick={() =>
+                      latest &&
+                      run(
+                        () => api.verify(attempt.id, step.id, latest),
+                        'Conferência pronta. Veja o resultado abaixo do projeto.',
+                      )
+                    }
+                  >
+                    Conferir
+                  </Button>
+                  {!latest || latest.revision === 0 ? (
+                    <span className="text-sm">Salve uma mudança para poder conferir.</span>
+                  ) : null}
+                </div>
+              ) : null}
+            </>
+          ) : null}
+
+          {workspace?.kind === 'playtest' ? (
+            <>
+              {latest && latest.revision > 0 ? (
+                <PlayStage project={JSON.parse(latest.text)} title={view.activityTitle} />
+              ) : (
+                <p role="status" className="text-sm">
+                  Abra a etapa de construir e salve o projeto para poder jogar.
+                </p>
+              )}
+              {open ? (
+                <div className="flex flex-col gap-2">
+                  <label className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={withSupport}
+                      onChange={(event) => setWithSupport(event.target.checked)}
+                    />
+                    Tive ajuda de alguém
+                  </label>
+                  <Button
+                    disabled={busy || !latest || latest.revision === 0}
+                    onClick={() =>
+                      latest &&
+                      run(
+                        () =>
+                          api.declare(attempt.id, {
+                            stepId: step.id,
+                            criterionId: null,
+                            projectRevision: latest.revision,
+                            statement: 'Joguei',
+                            withSupport,
+                          }),
+                        'Partida registrada.',
+                      )
+                    }
+                  >
+                    Joguei esta versão
+                  </Button>
+                </div>
+              ) : null}
+            </>
+          ) : null}
+
+          {workspace?.kind === 'reflection' && open ? (
+            <div className="flex flex-col gap-2">
+              <label className="flex flex-col gap-1 text-sm">
+                Conte o que você criou e o que mudou (pode ser curto)
+                <textarea
+                  className="min-h-24 rounded-2xl border border-border p-3"
+                  maxLength={2000}
+                  value={reflection}
+                  onChange={(event) => setReflection(event.target.value)}
+                />
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={withSupport}
+                  onChange={(event) => setWithSupport(event.target.checked)}
+                />
+                Tive ajuda de alguém
+              </label>
+              <Button
+                disabled={busy}
+                onClick={() =>
+                  run(
+                    () =>
+                      api.declare(attempt.id, {
+                        stepId: step.id,
+                        criterionId: null,
+                        projectRevision: null,
+                        statement: reflection.trim(),
+                        withSupport,
+                      }),
+                    'Guardado.',
+                  )
+                }
+              >
+                Terminei de contar
+              </Button>
+            </div>
+          ) : null}
+
+          {open && declarations.length ? (
+            <ul className="flex flex-col gap-2" aria-label="O que você conseguiu">
+              {declarations.map((item) => (
+                <li key={item.criterionId}>
+                  <Button
+                    variant="outline"
+                    disabled={busy || (projectStepId !== null && !latest)}
+                    onClick={() =>
+                      run(() =>
+                        api.declare(attempt.id, {
+                          stepId: step.id,
+                          criterionId: item.criterionId,
+                          projectRevision: projectStepId ? (latest?.revision ?? null) : null,
+                          statement: 'Consegui',
+                          withSupport,
+                        }),
+                      )
+                    }
+                  >
+                    {missingText(view, item)}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+
+      {open ? (
+        <footer className="flex flex-col gap-2 rounded-3xl border border-border p-4">
+          {view.missing.length ? (
+            <>
+              <h2 className="text-base font-semibold">Ainda falta</h2>
+              <ul className="list-disc pl-5 text-sm">
+                {[...new Set(view.missing.map((item) => missingText(view, item)))].map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-sm">Tudo pronto. Você pode concluir a atividade.</p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button
+              disabled={busy || view.missing.length > 0}
+              onClick={() =>
+                run(() => api.complete(attempt.id, attempt.version), 'Atividade concluída.')
+              }
+            >
+              Concluir atividade
+            </Button>
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={async () => {
+                const next = await run(() => api.restart(attempt.id, attempt.version))
+                if (next) onRestarted?.(next.attempt.id)
+              }}
+            >
+              Recomeçar do zero
+            </Button>
+          </div>
+        </footer>
+      ) : (
+        <p role="status" className="rounded-3xl border border-border p-4 text-sm">
+          {attempt.state === 'completed'
+            ? 'Você concluiu esta atividade. O projeto continua guardado.'
+            : attempt.state === 'closed_pending_validation'
+              ? 'Esta atividade ficou guardada esperando a confirmação de um profissional.'
+              : 'Esta tentativa foi encerrada. O que você fez continua guardado.'}
+        </p>
+      )}
+    </section>
+  )
+}

@@ -1,4 +1,3 @@
-import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import {
   LessonNotFoundError,
   PintaBlockNotFoundError,
@@ -8,9 +7,9 @@ import type { CourseRepository } from '../../domain/ports/course-repository.port
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
-import { ValidationError } from '../../domain/shared/errors'
+import { lessonCarryoverProject } from '../../domain/studio/lesson-project-assets'
 import type { CheckAccessService } from '../access/check-access.service'
-import type { SectionProgressionService } from '../learning/section-progression.service'
+import type { LessonGateCaller, LessonSectionGate } from '../learning/lesson-section-gate'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 
 /** Projeto carregado da aula contínua anterior (mesma cadeia). `null` se não há. */
@@ -40,11 +39,12 @@ export class GetStudioCarryoverService {
     private readonly courses: CourseRepository,
     private readonly progress: ProgressRepository,
     private readonly submissions: StudioSubmissionRepository,
-    private readonly sections: SectionProgressionService,
+    private readonly gate: LessonSectionGate,
     private readonly bindings?: StudioLessonBindingRepository,
   ) {}
 
   async execute(
+    caller: LessonGateCaller,
     userId: string,
     lessonId: string,
     blockId: string,
@@ -66,12 +66,7 @@ export class GetStudioCarryoverService {
       { lessonId },
     )
     await assertLessonUnlocked(this.courses, this.progress, course, lessonId, userId, privileged)
-    await this.sections.assertBlock(
-      { userId, accountId: accountId ?? userId },
-      lesson,
-      blockId,
-      privileged,
-    )
+    await this.gate.assertBlock(caller, lesson, blockId)
 
     const block = lesson.blocks.find((b) => b.id === blockId)
     if (block?.content.kind !== kind) {
@@ -98,18 +93,17 @@ export class GetStudioCarryoverService {
 
     // Última entrega do PRÓPRIO aluno/perfil no bloco anterior. Nunca enviou → null.
     const sub = await this.submissions.getOne(userId, prev.blockId)
-    if (
-      kind === 'studio' &&
-      sub &&
-      block.content.kind === 'studio' &&
-      studioProjectContinuityIssue(
-        sub.project,
-        binding?.baseline.configuration.initialProject ?? block.content.initialProject,
-      )
-    )
-      throw new ValidationError(
-        'O projeto anterior e esta aula usam ambientes diferentes. O trabalho anterior foi preservado; peça à equipe para conferir a configuração.',
-      )
-    return { project: sub?.project ?? null }
+    return {
+      project: lessonCarryoverProject({
+        kind,
+        project: sub?.project ?? null,
+        hasSubmission: sub !== null,
+        owner: { userId, blockId: prev.blockId },
+        initialProject:
+          kind === 'studio' && block.content.kind === 'studio'
+            ? (binding?.baseline.configuration.initialProject ?? block.content.initialProject)
+            : null,
+      }),
+    }
   }
 }

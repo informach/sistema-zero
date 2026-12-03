@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { ENTRAR_TEXTOS, entrarLinks } from '../../src/content/entrar'
 import { isRateLimitedGetPath } from '../../src/lib/rate-limit-paths'
 
-// Lote 19 (Famílias e Escolas): a D6 no site, `/entrar` (contrato
-// `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 2.1, 12.1 e 15.8).
+// `/entrar` pela proposta Família de 03/12/2026: o Família (adultos) e o Kids (criança). O cartão
+// da instituição saiu com o produto de instituições.
 
 const SRC = join(import.meta.dir, '..', '..', 'src')
 const ler = (caminho: string) => readFileSync(join(SRC, caminho), 'utf8')
@@ -17,48 +17,29 @@ function frases(valor: unknown): string[] {
   return []
 }
 
-describe('lote 19: os textos da D6 (12.1)', () => {
+describe('os textos de /entrar', () => {
   test('o alto, o título e o texto', () => {
     expect(ENTRAR_TEXTOS.ajudaLink).toBe('Preciso de ajuda para entrar')
     expect(ENTRAR_TEXTOS.titulo).toBe('Onde você quer entrar?')
-    expect(ENTRAR_TEXTOS.texto).toBe(
-      'Quem trabalha numa instituição parceira e também tem filhos no Sistema Zero usa a mesma conta nas duas áreas. Uma não mostra o que é da outra.',
-    )
     expect(ENTRAR_TEXTOS.tituloDaPagina).toBe('Entrar | Sistema Zero')
+    expect(ENTRAR_TEXTOS.texto).toContain('a criança nunca usa o login de um adulto')
   })
 
-  test('os dois cartões', () => {
-    expect(ENTRAR_TEXTOS.familia).toEqual({
-      selo: 'Sua família',
-      titulo: 'Área dos pais',
-      texto: 'O que os seus filhos praticam, o tempo de uso, os cursos para pais e a sua conta.',
-      botao: 'Entrar na área dos pais',
-    })
-    expect(ENTRAR_TEXTOS.trabalho).toEqual({
-      selo: 'Seu trabalho',
-      titulo: 'Área da instituição',
-      texto:
-        'Para a coordenação e os profissionais das instituições parceiras: as crianças acompanhadas, os planos combinados e a equipe.',
-      botao: 'Entrar na área da instituição',
-    })
-  })
-
-  test('o rodapé da página, a ajuda e o link do rodapé do site', () => {
-    expect(ENTRAR_TEXTOS.rodape).toBe(
-      'É a mesma conta, com o mesmo e-mail e a mesma senha. Cada área pede a senha quando você entra nela. Quem trabalha em duas instituições escolhe a instituição depois de entrar.',
+  test('dois cartões, como na proposta: Família para os adultos e Kids para a criança', () => {
+    expect(ENTRAR_TEXTOS.familia.titulo).toBe('Sistema Zero Família')
+    expect(ENTRAR_TEXTOS.familia.texto).toContain(
+      'e-mail e a sua senha ou com o código enviado ao seu e-mail',
     )
-    expect(ENTRAR_TEXTOS.ajuda).toEqual({
-      titulo: 'Ajuda para entrar',
-      texto: 'Esqueceu a senha ou o código não chegou? Cada área tem a sua ajuda.',
-      familia: 'Ajuda da área dos pais',
-      trabalho: 'Ajuda da área da instituição',
-    })
-    expect(ENTRAR_TEXTOS.rodapeDoSite).toBe('Entrar')
+    expect(ENTRAR_TEXTOS.familia.botao).toBe('Entrar no Família')
+    expect(ENTRAR_TEXTOS.kids.titulo).toBe('Sistema Zero Kids')
+    expect(ENTRAR_TEXTOS.kids.texto).toContain('aparelho que o responsável autorizou')
+    expect(ENTRAR_TEXTOS.kids.botao).toBe('Entrar no Kids')
+    expect(Object.keys(ENTRAR_TEXTOS)).not.toContain('trabalho')
   })
 
-  test('regra 110: o cartão do trabalho fala só das instituições parceiras', () => {
+  test('nada de instituição, de escola nem de promessa do que ainda não existe', () => {
     const texto = frases(ENTRAR_TEXTOS).join(' ').toLowerCase()
-    for (const palavra of ['escola', 'professor', 'turma', 'tarefa', 'recado', 'formação'])
+    for (const palavra of ['institui', 'escola', 'professor', 'turma', 'clínica', 'trabalho'])
       expect(texto.includes(palavra)).toBe(false)
   })
 
@@ -72,35 +53,28 @@ describe('lote 19: os textos da D6 (12.1)', () => {
   })
 })
 
-describe('lote 19: os links da D6', () => {
+describe('os links de /entrar', () => {
   test('pelas URLs do ambiente, sem barra dupla', () => {
-    const links = entrarLinks({
-      kidsUrl: 'https://kids.example/',
-      communityUrl: 'https://comunidade.example//',
-    })
+    const links = entrarLinks({ kidsUrl: 'https://kids.example//' })
     expect(links).toEqual({
       familia: 'https://kids.example/login/responsavel',
-      trabalho: 'https://comunidade.example/login?voltar=%2Finstituicao',
-      ajudaFamilia: 'https://kids.example/ajuda/entrar',
-      ajudaTrabalho: 'https://comunidade.example/ajuda/entrar',
+      kids: 'https://kids.example/login/aluno',
+      ajuda: 'https://kids.example/ajuda/entrar',
     })
     for (const link of Object.values(links))
       expect(link.replace('https://', '')).not.toContain('//')
   })
 
   test('sem a barra final, o mesmo resultado', () => {
-    expect(
-      entrarLinks({ kidsUrl: 'http://localhost:3008', communityUrl: 'http://localhost:3007' }),
-    ).toEqual({
+    expect(entrarLinks({ kidsUrl: 'http://localhost:3008' })).toEqual({
       familia: 'http://localhost:3008/login/responsavel',
-      trabalho: 'http://localhost:3007/login?voltar=%2Finstituicao',
-      ajudaFamilia: 'http://localhost:3008/ajuda/entrar',
-      ajudaTrabalho: 'http://localhost:3007/ajuda/entrar',
+      kids: 'http://localhost:3008/login/aluno',
+      ajuda: 'http://localhost:3008/ajuda/entrar',
     })
   })
 })
 
-describe('lote 19: a página e o rodapé', () => {
+describe('a página e o rodapé', () => {
   const pagina = ler('pages/entrar.astro')
 
   test('fora do cache e dos buscadores, no tema Kids, com o rodapé de sempre', () => {
@@ -114,16 +88,13 @@ describe('lote 19: a página e o rodapé', () => {
   })
 
   test('os links saem de entrarLinks com as URLs que o funil já tem', () => {
-    expect(pagina).toContain(
-      'entrarLinks({ kidsUrl: env.KIDS_COMMUNITY_URL, communityUrl: env.COMMUNITY_URL })',
-    )
+    expect(pagina).toContain('entrarLinks({ kidsUrl: env.KIDS_COMMUNITY_URL })')
   })
 
-  test('"Preciso de ajuda para entrar" leva à seção #ajuda, com as duas ajudas', () => {
+  test('"Preciso de ajuda para entrar" leva à seção #ajuda, com o link da ajuda', () => {
     expect(pagina).toContain('href="#ajuda"')
     expect(pagina).toContain('id="ajuda"')
-    expect(pagina).toContain('href={links.ajudaFamilia}')
-    expect(pagina).toContain('href={links.ajudaTrabalho}')
+    expect(pagina).toContain('href={links.ajuda}')
   })
 
   test('a página não chama a borda: fora do teto de GET por IP', () => {

@@ -1,3 +1,4 @@
+import { CERTIFICATE_ISSUER, formatWorkloadHours } from '@sistemazero/core/course/certificate'
 import type { CertificateValidationView } from '@sistemazero/member-shell/lib/types'
 import { BadgeCheck, RefreshCw, ShieldAlert } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -99,7 +100,8 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                 </p>
                 <p className="font-bold text-lg text-primary">{v.courseTitle}</p>
               </div>
-              <p className="text-sm">Emitido pelo Sistema Zero em {formatDate(v.issuedAt)}</p>
+              <p className="text-sm">Emitido em {formatDate(v.issuedAt)}</p>
+              <CertificateFacts v={v} />
               {v.serial ? <Serial serial={v.serial} /> : null}
             </>
           ),
@@ -168,5 +170,38 @@ function Serial({ serial }: { serial: string }) {
     <p className="rounded-full bg-background px-3 py-1 text-muted-foreground text-xs">
       Nº {serial}
     </p>
+  )
+}
+
+/**
+ * Carga horária, quem ministrou e quem emitiu (30/11/2026): o que faculdades e empresas conferem
+ * para abater as horas. Sem os campos (members anterior), a linha some.
+ */
+function CertificateFacts({ v }: { v: CertificateValidationView }) {
+  const workload = formatWorkloadHours(v.workloadHours)
+  const instructor = v.instructor
+  return (
+    <dl className="m-0 grid gap-1 text-sm">
+      {workload ? (
+        <div>
+          <dt className="inline">Carga horária: </dt>
+          <dd className="inline font-bold text-foreground">{workload}</dd>
+        </div>
+      ) : null}
+      {instructor ? (
+        <div>
+          <dt className="inline">Ministrado por: </dt>
+          <dd className="inline font-bold text-foreground">
+            {[instructor.name, ...instructor.credentials].join(' · ')}
+          </dd>
+        </div>
+      ) : null}
+      <div>
+        <dt className="inline">Emitido por: </dt>
+        <dd className="inline font-bold text-foreground">
+          {CERTIFICATE_ISSUER.legalName} · CNPJ {CERTIFICATE_ISSUER.cnpj}
+        </dd>
+      </div>
+    </dl>
   )
 }

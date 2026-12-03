@@ -16,6 +16,9 @@ const common: Record<string, string[]> = {
     'PORT',
   ],
   catalog: [
+    'FAMILY_CHECKOUT_TERMS_VERSION',
+    'FAMILY_COMMERCE_ENABLED',
+    'FAMILY_QUOTE_TTL_SECONDS',
     'DATABASE_POOL_MAX',
     'DATABASE_URL',
     'INTERNAL_API_TOKEN',
@@ -362,6 +365,9 @@ const common: Record<string, string[]> = {
     'STUDIO_RUNTIME_HOSTS_JSON',
     'STUDIO_PYTHON_RUNTIME_URL',
     'STUDIO_PYTHON_RUNTIME_TOKEN',
+    // CT03: provisionadas sem deploy nos dois ambientes antes de declarar preserve.
+    'STUDIO_GALLERY_STORAGE_BASE_URL',
+    'STUDIO_LESSON_MODEL_STORAGE_BASE_URL',
     'ADULT_STUDIO_BUILDER_EXECUTOR_URL',
     'STUDIO_BUILDER_EXECUTOR_URL',
     'STUDIO_BUILDER_EXECUTOR_SECRET',
@@ -525,30 +531,45 @@ const extra: Record<string, Record<string, string[]>> = {
   staging: {
     'arquipelago-api': [],
     'live-recorder': [],
-    hub: [],
-    catalog: [],
+    // A6: criadas apenas no staging, sem deploy. Não declarar preserve em produção.
+    hub: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
+    // Catálogo aberto: criadas em staging sem deploy; não preservar em produção.
+    catalog: ['MEMBERS_BASE_URL', 'MEMBERS_INTERNAL_TOKEN'],
     referrals: [],
     payments: [],
     // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno
     // ficam fora da lista comum (a produção não tem as variáveis). Lote 11: o segredo do
     // consumidor HMAC `institutions` (o MESMO do serviço).
-    'api-gateway': ['INSTITUTIONS_HMAC_SECRET', 'INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
+    'api-gateway': [
+      'INSTITUTIONS_HMAC_SECRET',
+      'INSTITUTIONS_INTERNAL_TOKEN',
+      'INSTITUTIONS_URL',
+      // P1-05: par exclusivo Gateway/Members criado só no staging, sem deploy.
+      'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+      // P1-10: mesmo par Admin/Gateway criado na staging; recebe no próximo deploy com gates.
+      'ADMIN_HMAC_SECRET',
+    ],
     fiscal: [],
     marketing: [],
-    auth: [],
+    auth: ['ADULT_REMOVAL_V2_ENABLED', 'HUB_BASE_URL', 'HUB_INTERNAL_TOKEN'],
     messaging: [],
     'marketing-app': [],
     helpdesk: [],
     'evolution-api': [],
     // Casca isolada da prévia do Clássico (etapa 4 da missão do Estúdio, 20/11/2026): só staging.
     // O endereço dos exemplos grandes da galeria do Estúdio (o R2 público do ambiente, lote 9 de
-    // 22/11/2026): só staging, até ela decidir a produção.
+    // 22/11/2026): staging; a origem própria de produção é declarada na CT04.
     community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
-    members: ['CENARIOS_MODO', 'CENARIOS_REGIOES', 'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL'],
+    members: [
+      'CENARIOS_MODO',
+      'CENARIOS_REGIOES',
+      'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL',
+      'MEMBERS_COMMERCE_DELIVERY_TOKEN',
+    ],
     'helpdesk-app': [],
-    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
+    admin: ['COURSE_PUBLICATION_SOURCE_TOKEN', 'ADMIN_HMAC_SECRET'],
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
     institutions: [],
@@ -568,7 +589,13 @@ const extra: Record<string, Record<string, string[]>> = {
     'marketing-app': [],
     helpdesk: [],
     'evolution-api': [],
-    community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN'],
+    // LG07: a casca existente é ativada por configuração, preservada nos dois apps.
+    community: [
+      'RELEASE_MAINTENANCE_MODE',
+      'SENTRY_DSN',
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+    ],
     funnel: ['CATALOG_OFFER_SLUG', 'SENTRY_DSN'],
     members: [
       'CENARIOS_MODO',
@@ -592,6 +619,8 @@ const extra: Record<string, Record<string, string[]>> = {
       'COURSE_PROMOTION_TARGET_FUNNEL_URL',
     ],
     'community-kids': [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
       'KIDS_REFORM_NOTICE_ENABLED',
       'OPENROUTER_MODEL',
       'RELEASE_MAINTENANCE_MODE',

@@ -28,8 +28,10 @@ def aplicar_revisao4(INTERNAL, FAMILY, INSTITUTION, SCHOOL, GUIDE, *,
         '<p><strong>Biblioteca completa é um adicional.</strong> Cada biblioteca contratada '
         'inclui todo o catálogo aplicável atual e as novas atividades publicadas durante a '
         'vigência. Não há limite de seis itens nem promessa de frequência de lançamentos. '
-        'A Biblioteca Escolar e a de Autonomia e Convivência são módulos distintos. '
-        'Uma não libera a outra; início de tentativa fixa revisão e variante.</p>'
+        'O catálogo de bibliotecas é ampliável pelo Sistema Zero. Escolar e '
+        'Autonomia e Convivência são exemplos de temas, ao lado de Matemática, '
+        'Português, Socioemocional e Questões bíblicas. A oferta identifica as '
+        'bibliotecas cobertas; início de tentativa fixa revisão e variante.</p>'
         '<p>A licença familiar cobre o catálogo doméstico completo da biblioteca escolhida '
         'e os perfis indicados na oferta. Atividade exclusivamente profissional é identificada '
         'antes da compra; guia profissional não integra o material doméstico. A licença '
@@ -260,7 +262,7 @@ def aplicar_revisao4(INTERNAL, FAMILY, INSTITUTION, SCHOOL, GUIDE, *,
             'Vocabulário editorial da biblioteca e fronteiras da oferta atual.',
             table(['Elemento', 'Definição'], [
                 ['Jornada do Criador', 'Formação de base, com cursos, postos e requisitos próprios; atividade complementar não substitui a Jornada.'],
-                ['Biblioteca', 'Acervo completo publicável e pesquisável, com catálogo doméstico ou institucional conforme a licença e o papel. Escolar e Autonomia e Convivência são módulos distintos.'],
+                ['Biblioteca', 'Acervo completo publicável e pesquisável, com catálogo doméstico ou institucional conforme a licença e o papel. O Sistema Zero cadastra novas bibliotecas por tema; Escolar e Autonomia e Convivência são exemplos.'],
                 ['Atividade', 'Experiência de autoria e uso: propósito, projeto inicial, contribuição da criança, teste, partida e fechamento; pode atravessar encontros.'],
                 ['Coleção', 'Curadoria temática e organização editorial. Também pode identificar edição legada já adquirida. Não é a oferta atual de seis atividades.'],
                 ['Licença de biblioteca', 'Direito ao catálogo completo aplicável e às novas publicações durante a vigência, para os beneficiários e contextos definidos. Não garante frequência de lançamentos.'],

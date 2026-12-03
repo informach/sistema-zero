@@ -1,6 +1,5 @@
 'use client'
 
-import type { EnrollmentFollowUpView } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
@@ -64,7 +63,6 @@ export function ChildClient({
   familyReady,
   studentDestination,
   voiceAvailable = false,
-  institutionPlans = [],
 }: {
   accountId: string
   parentName?: string
@@ -77,8 +75,6 @@ export function ChildClient({
   studentDestination?: string
   /** A fala está ligada no servidor: o formulário do perfil oferece "Falar em vez de escrever". */
   voiceAvailable?: boolean
-  /** Lote 19: os acompanhamentos de clínica ou projeto desta criança (o plano na aba Progresso). */
-  institutionPlans?: readonly EnrollmentFollowUpView[]
 }) {
   const [tab, setTab] = useState<ChildTab>(initialTab)
   const tabRefs = useRef<Record<ChildTab, HTMLButtonElement | null>>({
@@ -91,7 +87,7 @@ export function ChildClient({
   const studentEntry = studentEntryFor(studentDestination)
   const stats = useChildrenStats()
   const child = statsFor(stats, profile.id)
-  const level = child?.career ? levelInfo(child.career.level) : null
+  const level = child ? levelInfo(child.journey.level) : null
   // O dia de São Paulo, igual no servidor e no navegador: a idade não muda na hidratação.
   const age = profileAgeOn(profile.birthDate, saoPauloDayKey())
   const [removing, setRemoving] = useState(false)
@@ -287,10 +283,10 @@ export function ChildClient({
       >
         {/* O resumo da semana por e-mail fica aqui: é onde o próprio e-mail manda desligá-lo. */}
         <ChildProgress
+          name={profile.name}
           profileId={profile.id}
           stats={stats}
           aside={<WeeklyReportToggle />}
-          institutionPlans={institutionPlans}
         />
       </div>
       <div

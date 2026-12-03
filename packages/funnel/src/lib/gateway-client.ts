@@ -595,6 +595,35 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
+    /** P1-05: POST genérico assinado (HMAC do consumer `funnel`) para as rotas do pedido V2. */
+    async postSigned(
+      path: string,
+      input: unknown,
+      idempotencyKey?: string,
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody, idempotencyKey),
+          body: rawBody,
+        },
+        timeoutMs,
+      )
+    },
+
+    /** P1-05: reserva da cotação familiar no Catalog (HMAC do funil). */
+    async claimFamilyQuote(quoteId: string, input: unknown): Promise<GatewayResult> {
+      const path = `/catalog/internal/family-prices/quotes/${encodeURIComponent(quoteId)}/claim`
+      const rawBody = JSON.stringify(input)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
     /**
      * POST /members/webhooks/grant (gateway → @sistemazero/members). Concede o
      * acesso (matrícula) ao comprador. Assina HMAC de borda (consumer `funnel`); o
@@ -783,23 +812,7 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
-    // ── Instituições: o código e a inscrição da família (lote 14, via gateway) ──
-
-    /**
-     * POST /institutions/internal/codes/lookup — a consulta do código para o SSR de
-     * `/codigo/<código>` (HMAC `funnel`). 200 `{ code: InstitutionCodePublicView }`; 404
-     * `INSTITUTION_CODE_NOT_FOUND`. Sem o módulo das instituições na borda (produção), a rota
-     * não existe (404 `NOT_FOUND`): a página trata como fora do ar.
-     */
-    async lookupInstitutionCode(code: string): Promise<GatewayResult> {
-      const rawBody = JSON.stringify({ code })
-      const path = '/institutions/internal/codes/lookup'
-      return requestJson(
-        `${opts.baseUrl}${path}`,
-        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
-        timeoutMs,
-      )
-    },
+    // ── Instituições: a inscrição da família pelo código (lote 14, via gateway) ──
 
     /**
      * POST /institutions/internal/enrollments/check — a conferência da inscrição ANTES de cobrar

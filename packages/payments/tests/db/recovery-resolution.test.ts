@@ -1,5 +1,4 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
-import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { RecoveryAdmissionService } from '../../src/application/subscription-recovery/recovery-admission.service'
@@ -25,6 +24,7 @@ import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persiste
 import { DrizzleSubscriptionOperationRepository } from '../../src/infrastructure/persistence/drizzle/subscription-operation.repository'
 import { DrizzleSubscriptionRecoveryRepository } from '../../src/infrastructure/persistence/drizzle/subscription-recovery.repository'
 import { FakePixGateway } from '../fakes/in-memory'
+import { observedOrigin, setBillingSource } from '../fakes/subscription-billing-source'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_recovery_resolution_test')
@@ -120,10 +120,10 @@ describe.skipIf(!url)('Fechamento por recibo posterior — PostgreSQL real', () 
     await connection.sql`delete from payments.subscriptions where consumer_id=${consumerId}`
   })
   beforeEach(async () => {
-    now = new Date(Date.now() + 80 * 86_400_000)
+    now = new Date('2027-02-22T12:00:00Z')
     observedAt = new Date(now)
-    originalDate = new Date(now.getTime() - 40 * 86_400_000)
-    paidDate = new Date(now.getTime() - 10 * 86_400_000)
+    originalDate = new Date('2027-01-16T12:00:00Z')
+    paidDate = new Date('2027-02-16T12:00:00Z')
     const subscription = SubscriptionAggregate.create({
       consumerId,
       amount: Money.fromCents(9700),
@@ -143,6 +143,7 @@ describe.skipIf(!url)('Fechamento por recibo posterior — PostgreSQL real', () 
       idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
     })
     subscription.registerProviderSubscription(providerId)
+    observedOrigin(subscription, 'qa-first-paid', new Date('2026-12-16T12:00:00Z'))
     subscription.activate()
     subscription.recordCharge('qa-first-paid', originalDate)
     await subscriptions.save(subscription)
@@ -157,8 +158,8 @@ describe.skipIf(!url)('Fechamento por recibo posterior — PostgreSQL real', () 
         version: 1,
         kind: 'VERIFIED_PERIOD',
         period: {
-          startsAt: paidDate.toISOString(),
-          endsAt: addUtcCalendarMonths(paidDate, 1).toISOString(),
+          startsAt: '2027-02-16T03:00:00.000Z',
+          endsAt: '2027-03-16T03:00:00.000Z',
         },
       },
     })
@@ -183,7 +184,7 @@ describe.skipIf(!url)('Fechamento por recibo posterior — PostgreSQL real', () 
     caseId = item.id
     gateway = new FakePixGateway()
     gateway.subscriptionStatus = 'ACTIVE'
-    gateway.setSubscriptionCharges(providerId, [
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
       { chargeId: oldChargeId, status: 'FAILED', createdAt: originalDate },
       { chargeId: paidChargeId, status: 'PAID', createdAt: paidDate },
     ])
@@ -224,6 +225,20 @@ describe.skipIf(!url)('Fechamento por recibo posterior — PostgreSQL real', () 
       (lease) => lease.item.id === caseId,
     )
     expect(closeout?.item.state).toBe('RECOVERED')
+  })
+
+  test('primeira observação da âncora no próprio fechamento não conflita com sua versão anterior', async () => {
+    await connection.sql`update payments.subscriptions set billing_origin=jsonb_set(billing_origin,'{calendar}','null'::jsonb) where id=${subscriptionId}`
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
+      { chargeId: 'qa-first-paid', status: 'PAID', createdAt: new Date('2026-12-16T12:00:00Z') },
+      { chargeId: oldChargeId, status: 'FAILED', createdAt: originalDate },
+      { chargeId: paidChargeId, status: 'PAID', createdAt: paidDate },
+    ])
+    expect(await service().execute(command())).toEqual({ caseId, resolved: true })
+    expect((await subscriptions.findById(subscriptionId))?.billingOrigin?.calendar?.anchorDay).toBe(
+      '2026-12-16',
+    )
+    expect((await cases.findById(caseId))?.toSnapshot().state).toBe('RECOVERED')
   })
   test('dois administradores não gravam duas resoluções', async () => {
     const result = await Promise.allSettled([
@@ -389,7 +404,7 @@ describe.skipIf(!url)('Fechamento por recibo posterior — PostgreSQL real', () 
     expect(claimed.find((item) => item.paymentId === next.id)?.attempts).toBe(2)
     const lease = claimed.find((item) => item.paymentId === next.id)
     if (!lease) throw new Error('Missing rearmed QA admission')
-    gateway.setSubscriptionCharges(providerId, [
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
       { chargeId: oldChargeId, status: 'FAILED', createdAt: originalDate },
       { chargeId: paidChargeId, status: 'PAID', createdAt: paidDate },
       { chargeId: 'qa-next-decline', status: 'FAILED', createdAt: now },

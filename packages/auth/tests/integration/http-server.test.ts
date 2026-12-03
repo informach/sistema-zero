@@ -1,8 +1,18 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { sha256Hex } from '@sistemazero/core/security'
+import { ConsentDecisionSchema, ParentConsentReviewSchema } from '@sistemazero/core/consents'
+import {
+  ParentProfileDetailsReceiptSchema,
+  ParentProfileDetailsSchema,
+  type VerifiedActor,
+  VerifiedActorSchema,
+} from '@sistemazero/core/family-identity'
+import { ParentLearnerDirectoryPageSchema } from '@sistemazero/core/family-identity/parent-directory'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { parseKidsSessionClaim, sha256Hex } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { decodeJwt } from 'jose'
+import { z } from 'zod'
 import { BatchGetProfilesService } from '../../src/application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from '../../src/application/admin/batch-get-users/batch-get-users.service'
 import { CreateUserService } from '../../src/application/admin/create-user/create-user.service'
@@ -14,14 +24,34 @@ import { ResendInviteService } from '../../src/application/admin/resend-invite/r
 import { SearchProfilesService } from '../../src/application/admin/search-profiles/search-profiles.service'
 import { SetUserPasswordService } from '../../src/application/admin/set-password/set-user-password.service'
 import { UpdateUserService } from '../../src/application/admin/update-user/update-user.service'
+import { AssuranceService } from '../../src/application/assurance/assurance.service'
+import { ConsentService } from '../../src/application/consents/consent.service'
 import { EnsureBuyerService } from '../../src/application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from '../../src/application/get-me/get-me.service'
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
+import { GuardianService } from '../../src/application/guardians/guardian.service'
+import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { GuardianshipPolicyService } from '../../src/application/guardians/guardianship-policy.service'
+import { ParentLearnerDirectoryService } from '../../src/application/guardians/parent-learner-directory.service'
+import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ChangeImpersonationModeService } from '../../src/application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { AdultRemovalCaseService } from '../../src/application/internal/adult-removal-case.service'
+import { AdultRemovalOperationService } from '../../src/application/internal/adult-removal-operation.service'
+import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadAdultRemovalPreflightService } from '../../src/application/internal/read-adult-removal-preflight.service'
+import { ReadAdultRemovalPurposeService } from '../../src/application/internal/read-adult-removal-purpose.service'
+import { ReadAdultRemovalRecoveryService } from '../../src/application/internal/read-adult-removal-recovery.service'
+import { ReadConversationDeliveryLifecycleService } from '../../src/application/internal/read-conversation-delivery-lifecycle.service'
+import { ReadLearnerCertificateIdentityService } from '../../src/application/internal/read-learner-certificate-identity.service'
+import { ReadLearnerLegacyAccessOriginService } from '../../src/application/internal/read-learner-legacy-access-origin.service'
+import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
+import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
+import { ReadPensaParticipantFactsService } from '../../src/application/internal/read-pensa-participant-facts.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
+import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from '../../src/application/login/login.service'
 import { LogoutService } from '../../src/application/logout/logout.service'
@@ -36,7 +66,9 @@ import { ResetPasswordService } from '../../src/application/password-reset/reset
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { ExitProfileSessionService } from '../../src/application/profiles/exit-profile-session.service'
+import { FamilyProfileCreationService } from '../../src/application/profiles/family-profile-creation.service'
 import { GetPublicProfileService } from '../../src/application/profiles/get-public-profile.service'
+import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
 import { ListSiblingsService } from '../../src/application/profiles/list-siblings.service'
 import { ProfileAdmissionService } from '../../src/application/profiles/profile-admission.service'
@@ -44,14 +76,23 @@ import { SelectProfileService } from '../../src/application/profiles/select-prof
 import { UpdateProfileDetailsService } from '../../src/application/profiles/update-profile.service'
 import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
+import { SessionStepUpService } from '../../src/application/session/session-step-up.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
+import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
+import type { FamilyRepository } from '../../src/domain/ports/family-repository.port'
+import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/profile/conversation-delivery-lifecycle.errors'
+import { PensaParticipantFactsUnavailableError } from '../../src/domain/profile/pensa-participant-facts.errors'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
+import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
+import { AdultRemovalCaseUnavailableError } from '../../src/domain/user/adult-removal-case.errors'
+import { AdultRemovalPreflightUnavailableError } from '../../src/domain/user/adult-removal-preflight.errors'
+import { AdultRemovalPurposeUnavailableError } from '../../src/domain/user/adult-removal-purpose.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { UserRole } from '../../src/domain/user/user.role'
 import type { UserStatus } from '../../src/domain/user/user.status'
 import { Email } from '../../src/domain/value-objects/email'
 import type { Env } from '../../src/infrastructure/config/env'
-import { createServer } from '../../src/interfaces/http/server'
+import { createServer, type HttpDeps } from '../../src/interfaces/http/server'
 import {
   FakeMessagingClient,
   FakeProfileAllowanceGateway,
@@ -63,6 +104,7 @@ import {
   InMemoryPasswordResetTokenRepository,
   InMemoryProfileRepository,
   InMemoryRefreshTokenRepository,
+  InMemoryRegularSessionStepUpRepository,
   InMemoryUserRepository,
   silentLogger,
 } from '../fakes/in-memory'
@@ -73,12 +115,64 @@ const COMMUNITY_URL = 'http://localhost:3007'
 const KIDS_COMMUNITY_URL = 'http://localhost:3008'
 const INTERNAL_TOKEN = 'internal-token-de-teste'
 
+const unexpectedFamilyHttpCall = async () => {
+  throw new Error('Operação familiar fora do recorte HTTP.')
+}
+function familyHttpManagement(
+  resolveParentSessionActor: FamilyRepository['resolveParentSessionActor'] = unexpectedFamilyHttpCall,
+) {
+  return {
+    guardians: new GuardianService(
+      {
+        readManagement: unexpectedFamilyHttpCall,
+        resolveParentSessionActor,
+        listGuardedProfiles: unexpectedFamilyHttpCall,
+        createForPrincipal: unexpectedFamilyHttpCall,
+        listForUser: unexpectedFamilyHttpCall,
+        authorizeMember: unexpectedFamilyHttpCall,
+        authorizeGuardian: unexpectedFamilyHttpCall,
+        preserveLegacyOwner: unexpectedFamilyHttpCall,
+        revokeCompanion: unexpectedFamilyHttpCall,
+      },
+      () => new Date(),
+    ),
+    invitations: new GuardianInvitationService(
+      {
+        preview: unexpectedFamilyHttpCall,
+        issue: unexpectedFamilyHttpCall,
+        withdraw: unexpectedFamilyHttpCall,
+        accept: unexpectedFamilyHttpCall,
+      },
+      () => new Date(),
+      randomUUID,
+    ),
+  }
+}
+
 function buildApp(
   opts: {
     otpCooldownSeconds?: number
     resetCooldownSeconds?: number
     ready?: boolean
     journeyReady?: boolean
+    staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+    conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
+    adultRemovalPreflight?: ReadAdultRemovalPreflightService
+    adultRemovalPurpose?: ReadAdultRemovalPurposeService
+    adultRemovalCases?: AdultRemovalCaseService
+    adultRemovalOperations?: AdultRemovalOperationService
+    familyManagement?: HttpDeps['familyManagement']
+    familyProfiles?: HttpDeps['familyProfiles']
+    consents?: HttpDeps['consents']
+    parentProfileDetails?: HttpDeps['parentProfileDetails']
+    parentLearnerDirectory?: HttpDeps['parentLearnerDirectory']
+    adultRemovalFinalizations?: { read(id: string): Promise<null> }
+    ownRegularSession?: HttpDeps['ownRegularSession']
+    ownParentSession?: HttpDeps['ownParentSession']
+    learnerCertificateIdentity?: HttpDeps['learnerCertificateIdentity']
+    learnerLegacyAccessOrigin?: HttpDeps['learnerLegacyAccessOrigin']
+    pensaParticipantFacts?: HttpDeps['pensaParticipantFacts']
+    adultRemovalRecovery?: HttpDeps['adultRemovalRecovery']
   } = {},
 ) {
   // Cooldowns DESLIGADOS por default: os fluxos da suíte fazem pedidos em rajada
@@ -86,6 +180,12 @@ function buildApp(
   const otpCooldownSeconds = opts.otpCooldownSeconds ?? 0
   const resetCooldownSeconds = opts.resetCooldownSeconds ?? 0
   const users = new InMemoryUserRepository()
+  // A autorização por ação é provada com o repository SQL na suíte familiar.
+  const accessIdentityRepository: AccessIdentityRepository = {
+    async scope() {
+      throw new Error('Use tests/db/family-identity.test.ts para a identidade atual.')
+    },
+  }
   const impersonationSessions = new ImpersonationSessionValidator(users)
   const refreshTokens = new InMemoryRefreshTokenRepository()
   const resetTokens = new InMemoryPasswordResetTokenRepository()
@@ -117,7 +217,10 @@ function buildApp(
   )
   const logout = new LogoutService(refreshTokens)
   const getMe = new GetMeService(users)
-  const getOwnProfile = new GetOwnProfileService(profilesRepo)
+  const getOwnProfile = new GetOwnProfileService(profilesRepo, {
+    // This in-memory fixture covers legacy profile sessions; delegated Kids sessions use real SQL.
+    validateSession: async () => false,
+  })
   const createPasswordToken = new CreatePasswordTokenService(users, resetTokens, {
     ttlMinutes: 60,
   })
@@ -252,7 +355,64 @@ function buildApp(
     KIDS_COMMUNITY_URL,
   } as unknown as Env
 
+  const unexpectedAssuranceCall = async () => {
+    throw new Error(
+      'A prova positiva de aferição usa serviços e PostgreSQL reais em tests/db/assurance-policy.test.ts.',
+    )
+  }
   const app = createServer({
+    staffRecipientDirectory: opts.staffRecipientDirectory,
+    ownRegularSession: opts.ownRegularSession,
+    ownParentSession: opts.ownParentSession,
+    learnerCertificateIdentity: opts.learnerCertificateIdentity,
+    learnerLegacyAccessOrigin: opts.learnerLegacyAccessOrigin,
+    pensaParticipantFacts: opts.pensaParticipantFacts,
+    conversationDeliveryLifecycle: opts.conversationDeliveryLifecycle,
+    adultRemovalPreflight: opts.adultRemovalPreflight,
+    adultRemovalPurpose: opts.adultRemovalPurpose,
+    adultRemovalCases: opts.adultRemovalCases,
+    adultRemovalOperations: opts.adultRemovalOperations,
+    familyManagement: opts.familyManagement,
+    familyProfiles: opts.familyProfiles,
+    consents: opts.consents,
+    parentProfileDetails: opts.parentProfileDetails,
+    parentLearnerDirectory: opts.parentLearnerDirectory,
+    adultRemovalFinalizations: opts.adultRemovalFinalizations as never,
+    adultRemovalRecovery: opts.adultRemovalRecovery,
+    guardianshipPolicies: new GuardianshipPolicyService({
+      createDraft: unexpectedAssuranceCall,
+      publish: unexpectedAssuranceCall,
+      withdraw: unexpectedAssuranceCall,
+      review: unexpectedAssuranceCall,
+      list: unexpectedAssuranceCall,
+      current: unexpectedAssuranceCall,
+    }),
+    assurance: new AssuranceService(
+      {
+        createDraft: unexpectedAssuranceCall,
+        publish: unexpectedAssuranceCall,
+        withdraw: unexpectedAssuranceCall,
+        inspect: unexpectedAssuranceCall,
+        review: unexpectedAssuranceCall,
+        list: unexpectedAssuranceCall,
+      },
+      {
+        recordReviewed: unexpectedAssuranceCall,
+        reviewSubject: unexpectedAssuranceCall,
+        revoke: unexpectedAssuranceCall,
+        qualify: unexpectedAssuranceCall,
+      },
+    ),
+    // Esta fixture geral não admite sessões de estudo. O caminho positivo usa JWT e PostgreSQL reais.
+    learnerProfileDetails: new LearnerProfileDetailsService({
+      async read() {
+        throw new StudyAccessRequiredError()
+      },
+      async edit() {
+        throw new StudyAccessRequiredError()
+      },
+    }),
+    readAccessIdentity: new ReadAccessIdentityService(accessIdentityRepository, () => new Date()),
     env,
     logger: silentLogger,
     readiness: async () => {
@@ -290,6 +450,16 @@ function buildApp(
     createImpersonationToken,
     exchangeImpersonationToken,
     changeImpersonationMode,
+    sessionStepUp: new SessionStepUpService(
+      users,
+      fakeHasher,
+      otpCodes,
+      new InMemoryRegularSessionStepUpRepository(refreshTokens, users),
+      authTokens,
+      requestOtp,
+      { otpMaxAttempts: 5 },
+      silentLogger,
+    ),
     users,
     profilesRepo,
     readProfileCohort: new ReadProfileCohortService(
@@ -369,6 +539,11 @@ interface UserView {
 }
 
 describe('Auth HTTP server', () => {
+  test('autoedição de estudo está registrada e exige autenticação própria', async () => {
+    const { app } = buildApp()
+    const response = await app.handle(new Request('http://localhost/auth/kids/profile/details'))
+    expect(response.status).toBe(401)
+  })
   test('login Kids por senha emite contexto adulto; login dos outros produtos continua sem contexto Kids', async () => {
     const { app } = buildApp()
     await app.handle(post('/auth/register', REGISTER_BODY))
@@ -395,6 +570,27 @@ describe('Auth HTTP server', () => {
     expect(await res.json()).toMatchObject({ status: 'ok', service: 'auth' })
   })
 
+  test('escopo interno por ação está registrado e não abre sem token S2S', async () => {
+    const { app } = buildApp()
+    const id = '00000000-0000-4000-8000-000000000001'
+    const response = await app.handle(
+      post('/auth/internal/access-identity', {
+        profileId: id,
+        action: 'read',
+        actor: {
+          actorId: id,
+          sessionId: id,
+          familyId: null,
+          kind: 'adult',
+          effectiveProfileId: null,
+          supportCaseId: null,
+          authorizationVersion: 1,
+        },
+      }),
+    )
+    expect(response.status).toBe(401)
+  })
+
   test('POST /auth/register cria usuário e retorna tokens (sem passwordHash) → 201', async () => {
     const { app } = buildApp()
     const res = await app.handle(post('/auth/register', REGISTER_BODY))
@@ -410,6 +606,27 @@ describe('Auth HTTP server', () => {
     expect(json.tokens.accessToken).toBeTruthy()
     expect(json.tokens.refreshToken).toBeTruthy()
     expect(json.tokens.tokenType).toBe('Bearer')
+  })
+
+  test('POST /auth/register Kids abre uma única sessão parental sem criar perfil ou direito comercial', async () => {
+    const { app, refreshTokens, profilesRepo } = buildApp(),
+      response = await app.handle(post('/auth/register', { ...REGISTER_BODY, platform: 'kids' }))
+    expect(response.status).toBe(201)
+    const data = z
+        .object({
+          user: z.object({ id: z.string() }),
+          tokens: z.object({ accessToken: z.string(), refreshToken: z.string() }),
+        })
+        .parse(await response.json()),
+      claims = decodeJwt(data.tokens.accessToken),
+      kids = parseKidsSessionClaim(claims.kids),
+      refresh = await refreshTokens.findByHash(sha256Hex(data.tokens.refreshToken))
+    expect(kids?.kind).toBe('parent')
+    expect(claims?.pfl).toBeUndefined()
+    expect(claims?.act).toBeUndefined()
+    expect(refresh?.kidsContext).toMatchObject({ kind: 'parent', sessionId: kids?.sessionId })
+    expect(refresh?.activeProfileId).toBeNull()
+    expect(await profilesRepo.listLegacyForSession(data.user.id, true)).toEqual([])
   })
 
   test('POST /auth/register com senha curta → 400', async () => {
@@ -3859,5 +4076,1045 @@ describe('Auth — idades dos perfis (rota interna)', () => {
       post(path, { profileIds: Array.from({ length: 60 }, () => randomUUID()) }, internal),
     )
     expect(atLimit.status).toBe(200)
+  })
+})
+
+test('diretório atual da equipe está registrado no servidor com origem privada e serviço selecionado', async () => {
+  let calls = 0
+  const service = new ReadStaffRecipientDirectoryService({
+      read: async () => {
+        calls++
+        throw new ForbiddenError('Ator de ensaio sem sessão real.')
+      },
+    }),
+    { app } = buildApp({ staffRecipientDirectory: service }),
+    path = '/auth/internal/staff-recipient-directory',
+    body = {
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+      query: { kind: 'select', profileIds: [randomUUID()] },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, authorization: 'Bearer browser' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, privileged: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  expect((await app.handle(post(path, body, headers))).status).toBe(403)
+  expect(calls).toBe(1)
+})
+
+test('fatos de participante Pensa estão registrados com consumidor exclusivo antes do port', async () => {
+  let calls = 0
+  const service = new ReadPensaParticipantFactsService({
+      read: async () => {
+        calls++
+        throw new PensaParticipantFactsUnavailableError()
+      },
+    }),
+    { app } = buildApp({ pensaParticipantFacts: service }),
+    path = '/auth/internal/pensa-participant-facts',
+    now = Date.now(),
+    body = {
+      purpose: 'pensa_participant_facts_v1',
+      operationId: randomUUID(),
+      target: {
+        identity: { kind: 'adult_account', accountId: randomUUID() },
+        generationCreatedAt: '2020-01-01T00:00:00.123456Z',
+      },
+      window: {
+        checkedAt: new Date(now).toISOString(),
+        validUntil: new Date(now + 2000).toISOString(),
+      },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN, 'x-consumer-id': 'members' }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect((await app.handle(post(path, body, { ...headers, 'x-consumer-id': 'hub' }))).status).toBe(
+    401,
+  )
+  expect((await app.handle(post(path, { ...body, role: 'admin' }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const reply = await app.handle(post(path, body, headers))
+  expect(reply.status).toBe(503)
+  expect(reply.headers.get('cache-control')).toContain('no-store')
+  expect(calls).toBe(1)
+})
+
+test('estado de destinatários para entregas está registrado no servidor e traduz falha sem conferir aprovação de job', async () => {
+  let calls = 0
+  const service = new ReadConversationDeliveryLifecycleService({
+      read: async () => {
+        calls++
+        throw new ConversationDeliveryLifecycleUnavailableError()
+      },
+    }),
+    { app } = buildApp({ conversationDeliveryLifecycle: service }),
+    path = '/auth/internal/conversation-delivery-lifecycle',
+    body = {
+      purpose: 'conversation_delivery',
+      operationId: randomUUID(),
+      profileIds: [randomUUID()],
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, authorization: 'Bearer browser' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, allowDeleted: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  expect((await app.handle(post(path, body, headers))).status).toBe(503)
+  expect(calls).toBe(1)
+})
+
+test('casos da remoção adulta estão registrados no servidor com token/schema antes da aplicação', async () => {
+  let calls = 0
+  const unavailable = async () => {
+      calls++
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    service = new AdultRemovalCaseService({
+      capture: unavailable,
+      cancel: unavailable,
+      read: unavailable,
+    }),
+    { app } = buildApp({ adultRemovalCases: service }),
+    actor = { userId: randomUUID(), sessionId: randomUUID() },
+    capture = {
+      actor,
+      command: {
+        id: randomUUID(),
+        target: { kind: 'adult_account', accountId: randomUUID() },
+        expectedAccountVersion: 0,
+        expectedAccountCreatedAt: '2026-11-29T12:00:00.000000Z',
+        reason: 'Análise administrativa sem executar a remoção.',
+      },
+    },
+    cancel = {
+      actor,
+      command: {
+        caseId: capture.command.id,
+        expectedScopeHash: '0'.repeat(64),
+        reason: 'Cancelamento administrativo sem remover identidades.',
+      },
+    },
+    read = { actor, caseId: capture.command.id },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  for (const [action, body] of [
+    ['capture', capture],
+    ['cancel', cancel],
+    ['read', read],
+  ] as const) {
+    const path = `/auth/internal/adult-removal-cases/${action}`
+    expect((await app.handle(post(path, body))).status).toBe(401)
+    expect((await app.handle(post(path, { ...body, approvedPurpose: true }, headers))).status).toBe(
+      400,
+    )
+    const result = await app.handle(post(path, body, headers))
+    expect(result.status).toBe(503)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+  }
+  expect(calls).toBe(3)
+})
+
+test('confirmação da remoção adulta V2 é privada, estrita e não aceita aprovação do navegador', async () => {
+  let calls = 0
+  const unavailable = async () => {
+      calls++
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    service = new AdultRemovalOperationService({ confirm: unavailable, read: unavailable }),
+    { app } = buildApp({ adultRemovalOperations: service }),
+    actor = { userId: randomUUID(), sessionId: randomUUID() },
+    confirm = {
+      actor,
+      command: {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        target: { kind: 'adult_account', accountId: randomUUID() },
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Pedido de remoção conferido pela equipe com a família.',
+      },
+    },
+    read = { actor, operationId: confirm.command.operationId },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  for (const [action, body] of [
+    ['confirm', confirm],
+    ['read', read],
+  ] as const) {
+    const path = `/auth/internal/adult-removal-operations/${action}`
+    expect((await app.handle(post(path, body))).status).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...headers, authorization: 'Bearer x' }))).status,
+    ).toBe(401)
+    expect(
+      (await app.handle(post(path, body, { ...headers, 'x-auth-user-id': actor.userId }))).status,
+    ).toBe(401)
+    expect((await app.handle(post(path, { ...body, approved: true }, headers))).status).toBe(400)
+    const result = await app.handle(post(path, body, headers))
+    expect(result.status).toBe(503)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+  }
+  // Motivo curto não chega ao repositório.
+  expect(
+    (
+      await app.handle(
+        post(
+          '/auth/internal/adult-removal-operations/confirm',
+          { actor, command: { ...confirm.command, reason: 'curto' } },
+          headers,
+        ),
+      )
+    ).status,
+  ).toBe(400)
+  expect(calls).toBe(2)
+})
+
+test('painel da remoção V2 usa só a sessão regular própria da equipe e repassa o ator do Gateway', async () => {
+  const seen: { userId: string; sessionId: string }[] = [],
+    record = async (request: { actor: { userId: string; sessionId: string } }) => {
+      seen.push(request.actor)
+      throw new AdultRemovalCaseUnavailableError()
+    },
+    { app } = buildApp({
+      adultRemovalPreflight: new ReadAdultRemovalPreflightService({ read: record as never }),
+      adultRemovalCases: new AdultRemovalCaseService({
+        capture: record as never,
+        cancel: record as never,
+        read: record as never,
+      }),
+      adultRemovalOperations: new AdultRemovalOperationService({
+        confirm: record as never,
+        read: record as never,
+      }),
+      adultRemovalFinalizations: { read: async () => null },
+      adultRemovalRecovery: new ReadAdultRemovalRecoveryService({
+        read: async () => {
+          throw new Error('Esta prova não deve consultar a recuperação.')
+        },
+      }),
+    }),
+    userId = randomUUID(),
+    sessionId = randomUUID(),
+    headers = {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': userId,
+      'x-auth-regular-session-id': sessionId,
+    },
+    path = '/auth/admin/adult-removal/preflight',
+    body = { accountId: randomUUID() }
+  expect((await app.handle(post(path, body, { 'x-auth-user-id': userId }))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-impersonator-id': randomUUID() })))
+      .status,
+  ).toBe(403)
+  expect(
+    (
+      await app.handle(
+        post(path, body, { 'x-internal-token': INTERNAL_TOKEN, 'x-auth-user-id': userId }),
+      )
+    ).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, approved: true }, headers))).status).toBe(400)
+  const response = await app.handle(post(path, body, headers))
+  expect(response.status).toBe(503)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  const confirm = await app.handle(
+    post(
+      '/auth/admin/adult-removal/operations',
+      {
+        operationId: randomUUID(),
+        caseId: randomUUID(),
+        accountId: randomUUID(),
+        expectedCaptureHash: 'a'.repeat(64),
+        expectedScopeHash: 'b'.repeat(64),
+        reason: 'Pedido de remoção conferido pela equipe com a família.',
+      },
+      headers,
+    ),
+  )
+  expect(confirm.status).toBe(503)
+  expect(seen).toEqual([
+    { userId, sessionId },
+    { userId, sessionId },
+  ])
+})
+
+test('consentimentos e cadastro canônico estão montados só para a sessão do responsável', async () => {
+  const unexpected = async () => {
+      throw new Error('Operação fora do recorte desta prova HTTP.')
+    },
+    seen: { userId: string; sessionId: string }[] = [],
+    supportSeen: { userId: string; impersonatorUserId: string }[] = [],
+    { app } = buildApp({
+      familyManagement: familyHttpManagement(),
+      consents: new ConsentService({
+        review: async (actor, selection) => {
+          seen.push(actor)
+          return ParentConsentReviewSchema.parse({
+            selection,
+            policy: null,
+            ownDecision: null,
+            effective: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+            custody: 'family_account',
+            blockedByGeneralDecision: false,
+            reauthenticationRequired: false,
+            canAllow: false,
+          })
+        },
+        record: unexpected,
+        reviewAsSupport: async (actor, selection) => {
+          supportSeen.push(actor)
+          return ParentConsentReviewSchema.parse({
+            selection,
+            policy: null,
+            ownDecision: null,
+            effective: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+            custody: 'family_account',
+            blockedByGeneralDecision: false,
+            reauthenticationRequired: false,
+            canAllow: false,
+          })
+        },
+        recordAsSupport: unexpected,
+        current: unexpected,
+      }),
+      parentProfileDetails: new ParentProfileDetailsService({ read: unexpected, edit: unexpected }),
+    }),
+    userId = randomUUID(),
+    sessionId = randomUUID(),
+    profileId = randomUUID(),
+    parent = {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': userId,
+      'x-auth-user-email': 'responsavel@example.test',
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'parent',
+      'x-auth-kids-auth-time': String(Math.floor(Date.now() / 1000)),
+      'x-auth-kids-session-id': sessionId,
+    },
+    review = `/auth/profiles/${profileId}/consents/review?purpose=voice_messages&contextKind=platform`,
+    request = (headers: Record<string, string>) =>
+      app.handle(new Request(`http://localhost${review}`, { headers }))
+  const response = await request(parent)
+  expect(response.status).toBe(200)
+  expect(ParentConsentReviewSchema.parse(await response.json()).selection.profileId).toBe(profileId)
+  expect(seen).toEqual([{ userId, sessionId }])
+  expect((await request({ ...parent, 'x-auth-impersonator-id': randomUUID() })).status).toBe(403)
+  expect((await request({ ...parent, 'x-auth-account-id': randomUUID() })).status).toBe(403)
+  // Suporte: sessão da conta inteira, sem contexto Kids nem SID parental.
+  const operator = randomUUID(),
+    {
+      'x-auth-kids-context': _context,
+      'x-auth-kids-auth-time': _authTime,
+      'x-auth-kids-session-id': _sid,
+      ...accountOnly
+    } = parent,
+    support = { ...accountOnly, 'x-auth-impersonator-id': operator }
+  expect((await request(support)).status).toBe(200)
+  expect(supportSeen).toEqual([{ userId, impersonatorUserId: operator }])
+  expect((await request({ ...support, 'x-auth-impersonator-id': 'nao-uuid' })).status).toBe(403)
+  expect((await request({ ...support, 'x-auth-impersonator-id': userId })).status).toBe(403)
+  expect((await request({ ...support, 'x-auth-kids-session-id': sessionId })).status).toBe(403)
+  expect((await request({ ...support, 'x-auth-desktop-device-id': randomUUID() })).status).toBe(403)
+  expect(supportSeen).toHaveLength(1)
+  expect((await request({ ...parent, 'x-internal-token': 'outro' })).status).toBe(401)
+  const extra = await app.handle(
+    post(
+      `/auth/profiles/${profileId}/consents`,
+      {
+        requestId: randomUUID(),
+        purpose: 'voice_messages',
+        context: { kind: 'platform' },
+        decision: 'allow',
+        expectedSequence: 0,
+        replacesDecisionId: null,
+        policyId: randomUUID(),
+        profileId,
+      },
+      parent,
+    ),
+  )
+  expect(extra.status).toBe(400)
+  expect(seen).toHaveLength(1)
+  // O cadastro canônico existe na borda privada (o resto é provado no SQL).
+  const details = await app.handle(
+    new Request(`http://localhost/auth/parents/profiles/${profileId}/details`, {
+      headers: { 'x-auth-user-id': userId },
+    }),
+  )
+  expect(details.status).toBe(401)
+})
+
+test('composição parental monta admissão, consentimentos e cadastro juntos; GET e PATCH preservam ator e alvo', async () => {
+  const userId = randomUUID(),
+    sessionId = randomUUID(),
+    profileId = randomUUID(),
+    policyId = randomUUID(),
+    workshopId = randomUUID(),
+    now = new Date(),
+    actor = VerifiedActorSchema.parse({
+      actorId: userId,
+      sessionId,
+      familyId: null,
+      kind: 'adult',
+      effectiveProfileId: null,
+      supportCaseId: null,
+      authorizationVersion: 1,
+    }),
+    detailsCalls: { actor: VerifiedActor; profileId: string; commandHash?: string }[] = [],
+    consentCalls: { userId: string; sessionId: string; profileId: string }[] = [],
+    directoryCalls: { actor: VerifiedActor; target: string }[] = [],
+    directoryPage = ParentLearnerDirectoryPageSchema.parse({
+      profiles: [
+        {
+          kind: 'guarded_profile',
+          profile: {
+            profileId,
+            label: 'Perfil acompanhado',
+            avatarUrl: null,
+            admission: 'pending',
+            custodyKind: 'family_account',
+            guardian: {
+              role: 'companion',
+              permissions: ['read_progress'],
+              authorizationVersion: 1,
+            },
+          },
+        },
+      ],
+      nextCursor: null,
+    })
+  let live = true
+  const { app } = buildApp({
+    familyManagement: familyHttpManagement(async (id, sid) => {
+      if (!live || id !== userId || sid !== sessionId) return null
+      return {
+        actor,
+        authenticatedAt: Math.floor(now.getTime() / 1000),
+        expiresAt: new Date(now.getTime() + 60000).toISOString(),
+      }
+    }),
+    familyProfiles: {
+      creation: new FamilyProfileCreationService(
+        { prepare: unexpectedFamilyHttpCall },
+        { change: unexpectedFamilyHttpCall, view: unexpectedFamilyHttpCall },
+        () => now,
+        silentLogger,
+        { list: unexpectedFamilyHttpCall },
+      ),
+      terms: { current: unexpectedFamilyHttpCall },
+    },
+    consents: new ConsentService({
+      review: unexpectedFamilyHttpCall,
+      reviewAsSupport: unexpectedFamilyHttpCall,
+      recordAsSupport: unexpectedFamilyHttpCall,
+      current: unexpectedFamilyHttpCall,
+      record: async (parent, command) => {
+        consentCalls.push({ ...parent, profileId: command.profileId })
+        return ConsentDecisionSchema.parse({
+          id: command.requestId,
+          profileId: command.profileId,
+          userId: parent.userId,
+          purpose: command.purpose,
+          context: command.context,
+          decision: command.decision,
+          sequence: 1,
+          guardianAuthorizationVersion: 1,
+          authorityDecisionRef: policyId,
+          policyId: command.policyId,
+          policyVersion: 'fixture-v1',
+          textVersion: 'fixture-v1',
+          textSha256: 'a'.repeat(64),
+          replacesDecisionId: null,
+          createdAt: now.toISOString(),
+          expiresAt: null,
+        })
+      },
+    }),
+    parentLearnerDirectory: new ParentLearnerDirectoryService({
+      list: async (parent, page) => {
+        expect(page).toEqual({ limit: 10, after: null })
+        directoryCalls.push({ actor: parent, target: 'page' })
+        return directoryPage
+      },
+      read: async (parent, id) => {
+        directoryCalls.push({ actor: parent, target: id })
+        return directoryPage.profiles[0] ?? null
+      },
+    }),
+    parentProfileDetails: new ParentProfileDetailsService({
+      read: async (parent, id) => {
+        detailsCalls.push({ actor: parent, profileId: id })
+        return ParentProfileDetailsSchema.parse({
+          profileId: id,
+          detailsVersion: 1,
+          guardianAuthorizationVersion: 1,
+          fullName: 'Perfil da prova',
+          publicNickname: null,
+          birthDate: null,
+          avatarUrl: null,
+          whatsapp: null,
+          identityConfirmed: true,
+        })
+      },
+      edit: async (parent, id, command, commandHash) => {
+        detailsCalls.push({ actor: parent, profileId: id, commandHash })
+        return ParentProfileDetailsReceiptSchema.parse({
+          requestId: command.requestId,
+          profileId: id,
+          detailsVersion: 2,
+        })
+      },
+    }),
+  })
+  const headers = {
+    'x-internal-token': INTERNAL_TOKEN,
+    'x-auth-user-id': userId,
+    'x-auth-user-role': 'customer',
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'parent',
+    'x-auth-kids-auth-time': String(Math.floor(now.getTime() / 1000)),
+    'x-auth-kids-session-id': sessionId,
+  }
+  const recorded = await app.handle(
+    post(
+      `/auth/profiles/${profileId}/consents`,
+      {
+        requestId: randomUUID(),
+        purpose: 'voice_messages',
+        context: { kind: 'workshop_session', sessionId: workshopId },
+        decision: 'deny',
+        expectedSequence: 0,
+        replacesDecisionId: null,
+        policyId,
+      },
+      headers,
+    ),
+  )
+  expect(recorded.status).toBe(201)
+  expect(ConsentDecisionSchema.parse(await recorded.json())).toMatchObject({
+    profileId,
+    userId,
+    purpose: 'voice_messages',
+    context: { kind: 'workshop_session', sessionId: workshopId },
+    decision: 'deny',
+  })
+  expect(consentCalls).toEqual([{ userId, sessionId, profileId }])
+  const path = `/auth/parents/profiles/${profileId}/details`,
+    response = await app.handle(new Request(`http://localhost${path}`, { headers }))
+  expect(response.status).toBe(200)
+  expect(ParentProfileDetailsSchema.parse(await response.json()).profileId).toBe(profileId)
+  const command = {
+      requestId: randomUUID(),
+      expectedDetailsVersion: 1,
+      expectedGuardianVersion: 1,
+      changes: { name: 'Nome conferido' },
+    },
+    patch = post(path, command, headers)
+  const changed = await app.handle(new Request(patch, { method: 'PATCH' }))
+  expect(changed.status).toBe(200)
+  expect(ParentProfileDetailsReceiptSchema.parse(await changed.json())).toEqual({
+    requestId: command.requestId,
+    profileId,
+    detailsVersion: 2,
+  })
+  expect(detailsCalls).toEqual([
+    { actor, profileId },
+    { actor, profileId, commandHash: sha256Hex(JSON.stringify({ profileId, command })) },
+  ])
+  const directory = await app.handle(
+    new Request('http://localhost/auth/parents/learners?limit=10', { headers }),
+  )
+  expect(directory.status).toBe(200)
+  expect(directory.headers.get('cache-control')).toBe('private, no-store')
+  expect(await directory.json()).toEqual(directoryPage)
+  const selected = await app.handle(
+    new Request(`http://localhost/auth/parents/learners/${profileId}`, { headers }),
+  )
+  expect(selected.status).toBe(200)
+  expect(await selected.json()).toEqual(directoryPage.profiles[0])
+  expect(directoryCalls).toEqual([
+    { actor, target: 'page' },
+    { actor, target: profileId },
+  ])
+  live = false
+  expect((await app.handle(new Request(`http://localhost${path}`, { headers }))).status).toBe(401)
+  expect(detailsCalls).toHaveLength(2)
+  expect(
+    (await app.handle(new Request('http://localhost/auth/parents/learners', { headers }))).status,
+  ).toBe(401)
+  expect(directoryCalls).toHaveLength(2)
+})
+
+test('fonte de propósito adulto está registrada e não aceita aprovação/identidade do navegador', async () => {
+  let calls = 0
+  const service = new ReadAdultRemovalPurposeService({
+      read: async () => {
+        calls++
+        throw new AdultRemovalPurposeUnavailableError()
+      },
+    }),
+    { app } = buildApp({ adultRemovalPurpose: service }),
+    path = '/auth/internal/adult-removal-purpose',
+    body = {
+      purpose: 'adult_removal_purpose_v2',
+      operationId: randomUUID(),
+      target: { kind: 'adult_account', accountId: randomUUID() },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-user-id': randomUUID() }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, accepted: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const response = await app.handle(post(path, body, headers))
+  expect(response.status).toBe(503)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  expect(calls).toBe(1)
+})
+
+test('inventário da remoção adulta está registrado no servidor, privado e sem autorização de apagar', async () => {
+  let calls = 0
+  const service = new ReadAdultRemovalPreflightService({
+      read: async () => {
+        calls++
+        throw new AdultRemovalPreflightUnavailableError()
+      },
+    }),
+    { app } = buildApp({ adultRemovalPreflight: service }),
+    path = '/auth/internal/adult-removal-preflight',
+    body = {
+      purpose: 'adult_removal_preflight',
+      actor: { userId: randomUUID(), sessionId: randomUUID() },
+      target: { kind: 'adult_account', accountId: randomUUID() },
+    },
+    headers = { 'x-internal-token': INTERNAL_TOKEN }
+  expect((await app.handle(post(path, body))).status).toBe(401)
+  expect(
+    (await app.handle(post(path, body, { ...headers, 'x-auth-user-role': 'superadmin' }))).status,
+  ).toBe(401)
+  expect((await app.handle(post(path, { ...body, canDelete: true }, headers))).status).toBe(400)
+  expect(calls).toBe(0)
+  const unavailable = await app.handle(post(path, body, headers))
+  expect(unavailable.status).toBe(503)
+  expect(unavailable.headers.get('cache-control')).toBe('private, no-store')
+  expect(calls).toBe(1)
+})
+
+test('aferição está registrada no servidor e recusa origem inválida antes do caso de uso', async () => {
+  const { app } = buildApp()
+  expect(
+    (await app.handle(new Request('http://localhost/auth/admin/assurance-policies'))).status,
+  ).toBe(401)
+  expect(
+    (
+      await app.handle(
+        post('/auth/internal/age-qualification', {
+          subject: { kind: 'account', accountId: randomUUID() },
+          purpose: 'educational_access',
+        }),
+      )
+    ).status,
+  ).toBe(401)
+  expect(
+    (
+      await app.handle(
+        new Request('http://localhost/auth/admin/assurance-policies', {
+          headers: {
+            'x-internal-token': INTERNAL_TOKEN,
+            'x-auth-user-id': randomUUID(),
+            'x-auth-user-role': 'customer',
+            'x-auth-user-status': 'active',
+          },
+        }),
+      )
+    ).status,
+  ).toBe(403)
+})
+
+test('política de responsabilidade está registrada e recusa origem não administrativa antes do domínio', async () => {
+  const { app } = buildApp()
+  const path = '/auth/admin/guardianship-policies'
+  expect((await app.handle(new Request(`http://localhost${path}`))).status).toBe(401)
+  const header = {
+    'x-internal-token': INTERNAL_TOKEN,
+    'x-auth-user-id': randomUUID(),
+    'x-auth-user-role': 'admin',
+    'x-auth-user-status': 'active',
+  }
+  const rejectedContexts: Record<string, string>[] = [
+    { 'x-auth-user-role': 'customer' },
+    { 'x-auth-kids-context': 'parent' },
+    { 'x-auth-kids-context': 'student' },
+    { 'x-auth-impersonator-id': randomUUID() },
+    { 'x-auth-desktop-device-id': randomUUID() },
+  ]
+  for (const invalid of rejectedContexts)
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, { headers: { ...header, ...invalid } }),
+        )
+      ).status,
+    ).toBe(403)
+})
+
+test('as fontes próprias e a origem legada são compostas sem espalhar o guard privado para health ou login', async () => {
+  let calls = 0
+  const { app } = buildApp({
+    learnerLegacyAccessOrigin: new ReadLearnerLegacyAccessOriginService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+    ownRegularSession: new ReadOwnRegularSessionService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+    ownParentSession: new ReadOwnParentSessionService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+    learnerCertificateIdentity: new ReadLearnerCertificateIdentityService({
+      async read(request) {
+        calls++
+        return { state: 'denied', request }
+      },
+    }),
+  })
+  const actor = { userId: randomUUID(), sessionId: randomUUID() },
+    cases = [
+      { path: 'own-regular-session', body: { purpose: 'own_regular_session', actor } },
+      { path: 'own-parent-session', body: { purpose: 'own_parent_session', actor } },
+      {
+        path: 'learner-legacy-access-origin',
+        body: {
+          purpose: 'learner_legacy_access_origin',
+          actor: { ...actor, profileId: randomUUID() },
+        },
+      },
+      {
+        path: 'learner-certificate-identity',
+        body: {
+          purpose: 'learner_certificate_identity',
+          actor: { ...actor, profileId: randomUUID() },
+        },
+      },
+    ]
+  for (const item of cases) {
+    const path = `/auth/internal/${item.path}`
+    expect((await app.handle(post(path, item.body))).status).toBe(401)
+    expect(
+      (
+        await app.handle(
+          post(path, item.body, {
+            'x-internal-token': INTERNAL_TOKEN,
+            'x-auth-user-id': actor.userId,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    const response = await app.handle(post(path, item.body, { 'x-internal-token': INTERNAL_TOKEN }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual({ state: 'denied', request: item.body })
+  }
+  expect(calls).toBe(4)
+  expect((await app.handle(new Request('http://localhost/health'))).status).toBe(200)
+  expect((await app.handle(post('/auth/login', {}))).status).toBe(400)
+})
+
+describe('Sessão regular como portadora do responsável: login recente nos perfis e confirmação de identidade', () => {
+  const PROFILE_ID = '77777777-7777-4777-8777-777777777777'
+  const nowSeconds = () => Math.floor(Date.now() / 1000)
+  const req = (method: string, path: string, headers: Record<string, string>, body?: unknown) =>
+    new Request(`http://localhost${path}`, {
+      method,
+      headers: { 'content-type': 'application/json', ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  const code = async (res: Response) =>
+    ((await res.json()) as { error?: { code?: string } }).error?.code
+  // O que o Gateway injeta a partir de um access token de sessão regular (claims `sid` e
+  // `auth_time`); `authTime` permite simular o token de uma sessão autenticada há mais tempo.
+  const gwRegular = (accessToken: string, authTime?: number | null) => {
+    const claims = decodeJwt(accessToken)
+    const time = authTime === undefined ? claims.auth_time : authTime
+    return {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': String(claims.sub),
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-regular-session-id': String(claims.sid),
+      ...(time ? { 'x-auth-session-auth-time': String(time) } : {}),
+    }
+  }
+  async function setup() {
+    const built = buildApp()
+    const registered = (await (
+      await built.app.handle(post('/auth/register', REGISTER_BODY))
+    ).json()) as { user: { id: string }; tokens: Tokens }
+    built.profilesRepo.seedReady(
+      ProfileAggregate.create({
+        id: PROFILE_ID,
+        accountUserId: registered.user.id,
+        name: 'Sofia',
+        birthDate: '2016-05-01',
+      }),
+    )
+    return { ...built, accountId: registered.user.id, tokens: registered.tokens }
+  }
+  const stepUp = (app: ReturnType<typeof buildApp>['app'], accessToken: string, body: unknown) =>
+    app.handle(post('/auth/session/step-up', body, { authorization: `Bearer ${accessToken}` }))
+
+  test('cadastro e login no produto adulto emitem sid e auth_time; a renovação os preserva', async () => {
+    const { app, tokens } = await setup()
+    const first = decodeJwt(tokens.accessToken)
+    expect(first.sid).toBeString()
+    expect(Number(first.auth_time)).toBeGreaterThan(nowSeconds() - 5)
+    const refreshed = (await (
+      await app.handle(post('/auth/refresh', { refreshToken: tokens.refreshToken }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(refreshed.tokens.accessToken)).toMatchObject({
+      sid: first.sid,
+      auth_time: first.auth_time,
+    })
+    const kids = (await (
+      await app.handle(
+        post('/auth/login', {
+          email: REGISTER_BODY.email,
+          password: REGISTER_BODY.password,
+          platform: 'kids',
+        }),
+      )
+    ).json()) as { tokens: Tokens }
+    const kidsClaims = decodeJwt(kids.tokens.accessToken)
+    expect(kidsClaims.auth_time).toBeUndefined()
+    expect(kidsClaims.sid).toBeUndefined()
+    expect(kidsClaims.kids).toMatchObject({ kind: 'parent' })
+  })
+
+  test('arquivar, mudar nascimento ou perfil público pela sessão regular pede a autenticação de até 15 minutos', async () => {
+    const { app, tokens } = await setup()
+    const old = nowSeconds() - 16 * 60
+    const change = (headers: Record<string, string>, body: unknown) =>
+      app.handle(req('PATCH', `/auth/profiles/${PROFILE_ID}`, headers, body))
+    // Hora antiga, ausente (NULL no banco) ou ilegível: mesma recusa do Kids.
+    for (const headers of [
+      gwRegular(tokens.accessToken, old),
+      gwRegular(tokens.accessToken, null),
+      { ...gwRegular(tokens.accessToken, null), 'x-auth-session-auth-time': 'agora' },
+    ]) {
+      const archive = await app.handle(req('DELETE', `/auth/profiles/${PROFILE_ID}`, headers))
+      expect(archive.status).toBe(403)
+      expect(await code(archive)).toBe('PARENT_REAUTH_REQUIRED')
+      const birth = await change(headers, { birthDate: '2016-06-01' })
+      expect(birth.status).toBe(403)
+      expect(await code(birth)).toBe('PARENT_REAUTH_REQUIRED')
+      const visibility = await change(headers, { publicProfileEnabled: true })
+      expect(visibility.status).toBe(403)
+      expect(await code(visibility)).toBe('PARENT_REAUTH_REQUIRED')
+      // O que não é sensível continua livre (o formulário reenvia os mesmos valores).
+      expect((await change(headers, { name: 'Sofia Maria', birthDate: '2016-05-01' })).status).toBe(
+        200,
+      )
+    }
+    // Declaração inválida do responsável (os dois portadores, ou SID com suporte) falha fechada.
+    const invalidDeclarations: Record<string, string>[] = [
+      { 'x-auth-kids-context': 'parent', 'x-auth-kids-auth-time': String(nowSeconds()) },
+      { 'x-auth-impersonator-id': crypto.randomUUID() },
+    ]
+    for (const extra of invalidDeclarations) {
+      const mixed = await change(
+        { ...gwRegular(tokens.accessToken), ...extra },
+        {
+          birthDate: '2016-06-01',
+        },
+      )
+      expect(mixed.status).toBe(403)
+      expect(await code(mixed)).toBe('PARENT_REAUTH_REQUIRED')
+    }
+    // Autenticação recente (o token do login de agora): passa.
+    expect((await change(gwRegular(tokens.accessToken), { birthDate: '2016-06-01' })).status).toBe(
+      200,
+    )
+    expect(
+      (
+        await app.handle(
+          req('DELETE', `/auth/profiles/${PROFILE_ID}`, gwRegular(tokens.accessToken)),
+        )
+      ).status,
+    ).toBe(200)
+  })
+
+  test('a criança no próprio perfil e o suporte seguem sem a exigência; só o responsável declarado a recebe', async () => {
+    const { app, accountId } = await setup()
+    const account = {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+    }
+    // Sessão de perfil (a criança): edita o próprio apelido, sem login recente.
+    const child = await app.handle(
+      req(
+        'PATCH',
+        `/auth/profiles/${PROFILE_ID}`,
+        { ...account, 'x-auth-user-id': PROFILE_ID, 'x-auth-account-id': accountId },
+        { publicNickname: 'Fada Azul' },
+      ),
+    )
+    expect(child.status).toBe(200)
+    // Suporte em modo escrita: mesma semântica de antes (sem a exigência do responsável).
+    const support = await app.handle(
+      req(
+        'PATCH',
+        `/auth/profiles/${PROFILE_ID}`,
+        { ...account, 'x-auth-user-id': accountId, 'x-auth-impersonator-id': crypto.randomUUID() },
+        { birthDate: '2016-07-01' },
+      ),
+    )
+    expect(support.status).toBe(200)
+  })
+
+  test('confirmação de identidade por HTTP: renova auth_time sem trocar o refresh e libera a ação sensível', async () => {
+    const { app, tokens, refreshTokens, accountId } = await setup()
+    const sid = String(decodeJwt(tokens.accessToken).sid)
+    const family = refreshTokens.families.get(sid)
+    if (!family) throw new Error('Família ausente.')
+    // Sessão antiga: a hora gravada passou dos 15 minutos.
+    const old = new Date(Date.now() - 20 * 60_000)
+    family.authenticatedAt = old
+    const renewed = (await (
+      await app.handle(post('/auth/refresh', { refreshToken: tokens.refreshToken }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(renewed.tokens.accessToken).auth_time).toBe(Math.floor(old.getTime() / 1000))
+    const archiveWith = (accessToken: string) =>
+      app.handle(req('DELETE', `/auth/profiles/${PROFILE_ID}`, gwRegular(accessToken)))
+    const stale = await archiveWith(renewed.tokens.accessToken)
+    expect(stale.status).toBe(403)
+    expect(await code(stale)).toBe('PARENT_REAUTH_REQUIRED')
+
+    // Sem Bearer, com as duas provas, sem prova ou com senha errada: nada muda.
+    expect((await app.handle(post('/auth/session/step-up', { password: 'x' }))).status).toBe(401)
+    for (const invalid of [{}, { password: REGISTER_BODY.password, code: '123456' }])
+      expect((await stepUp(app, renewed.tokens.accessToken, invalid)).status).toBe(400)
+    const wrong = await stepUp(app, renewed.tokens.accessToken, { password: 'senha-errada' })
+    expect(wrong.status).toBe(401)
+    expect(await code(wrong)).toBe('INVALID_CREDENTIALS')
+    expect(refreshTokens.families.get(sid)?.authenticatedAt).toEqual(old)
+
+    const liveBefore = [...refreshTokens.byId.values()].map((token) => ({ ...token }))
+    const confirmed = await stepUp(app, renewed.tokens.accessToken, {
+      password: REGISTER_BODY.password,
+    })
+    expect(confirmed.status).toBe(200)
+    expect(confirmed.headers.get('cache-control')).toBe('private, no-store')
+    const body = (await confirmed.json()) as { tokens: Record<string, unknown> }
+    expect(Object.keys(body.tokens).sort()).toEqual([
+      'accessToken',
+      'expiresIn',
+      'refreshExpiresIn',
+      'tokenType',
+    ])
+    const fresh = decodeJwt(String(body.tokens.accessToken))
+    expect(fresh).toMatchObject({ sid, sub: accountId })
+    expect(Number(fresh.auth_time)).toBeGreaterThan(nowSeconds() - 5)
+    expect([...refreshTokens.byId.values()]).toEqual(liveBefore)
+    // O refresh de antes continua valendo e leva a nova hora adiante.
+    const after = (await (
+      await app.handle(post('/auth/refresh', { refreshToken: renewed.tokens.refreshToken }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(after.tokens.accessToken).auth_time).toBe(fresh.auth_time)
+    expect((await archiveWith(String(body.tokens.accessToken))).status).toBe(200)
+  })
+
+  test('confirmação por código vai ao e-mail do dono; a rota pública não emite step_up; perfil, suporte e Kids são recusados', async () => {
+    const { app, tokens, messaging, users, accountId, impersonationTokens } = await setup()
+    // A rota pública recusa a finalidade na borda (400) e não envia nada.
+    const publicRequest = await app.handle(
+      post('/auth/otp/request', { email: REGISTER_BODY.email, purpose: 'step_up' }),
+    )
+    expect(publicRequest.status).toBe(400)
+    expect(messaging.sent).toEqual([])
+
+    const requested = await app.handle(
+      post('/auth/session/step-up/request', {}, { authorization: `Bearer ${tokens.accessToken}` }),
+    )
+    expect(requested.status).toBe(200)
+    expect(requested.headers.get('cache-control')).toBe('private, no-store')
+    expect(await requested.json()).toEqual({ ok: true, sent: true })
+    expect(messaging.sent).toHaveLength(1)
+    expect(messaging.sent[0]?.recipient.email).toBe(REGISTER_BODY.email.toLowerCase())
+    const otp = String(messaging.sent[0]?.variables.codigo)
+    // O código de confirmação não abre sessão no login por código.
+    expect(
+      (await app.handle(post('/auth/otp/verify', { email: REGISTER_BODY.email, code: otp })))
+        .status,
+    ).toBe(401)
+    const viaCode = await stepUp(app, tokens.accessToken, { code: otp })
+    expect(viaCode.status).toBe(200)
+    expect((await stepUp(app, tokens.accessToken, { code: otp })).status).toBe(401)
+
+    // Sessão de perfil (a criança no navegador do responsável) não confirma a identidade.
+    const profileSession = (await (
+      await app.handle(
+        req('POST', `/auth/profiles/${PROFILE_ID}/select`, gwRegular(tokens.accessToken)),
+      )
+    ).json()) as { tokens: Tokens }
+    const fromProfile = await stepUp(app, profileSession.tokens.accessToken, {
+      password: REGISTER_BODY.password,
+    })
+    expect(fromProfile.status).toBe(403)
+    expect(await code(fromProfile)).toBe('STEP_UP_SESSION_REQUIRED')
+    // Sessão de suporte ("entrar como"), mesmo conhecendo a senha do alvo.
+    const admin = UserAggregate.register({
+      id: crypto.randomUUID(),
+      email: Email.create('suporte-step-up@example.com'),
+      passwordHash: await fakeHasher.hash('senha-do-suporte'),
+      firstName: 'Suporte',
+      lastName: 'Teste',
+      role: 'superadmin',
+      passwordSet: true,
+    })
+    await users.create(admin)
+    const handoff = 'handoff-step-up-token-de-teste-0001'
+    await impersonationTokens.create({
+      id: crypto.randomUUID(),
+      actorId: admin.id,
+      targetUserId: accountId,
+      tokenHash: sha256Hex(handoff),
+      expiresAt: new Date(Date.now() + 60_000),
+    })
+    const support = (await (
+      await app.handle(post('/auth/impersonate/exchange', { token: handoff }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(support.tokens.accessToken).act).toBeDefined()
+    for (const proof of [{ password: REGISTER_BODY.password }, { code: otp }]) {
+      const fromSupport = await stepUp(app, support.tokens.accessToken, proof)
+      expect(fromSupport.status).toBe(403)
+      expect(await code(fromSupport)).toBe('STEP_UP_SESSION_REQUIRED')
+    }
+    expect(
+      (
+        await app.handle(
+          post(
+            '/auth/session/step-up/request',
+            {},
+            {
+              authorization: `Bearer ${support.tokens.accessToken}`,
+            },
+          ),
+        )
+      ).status,
+    ).toBe(403)
+    expect(messaging.sent).toHaveLength(1)
   })
 })

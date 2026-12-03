@@ -18,6 +18,7 @@ import type {
   AcceptedPaymentNotice,
   AcceptedPurchaseDeliveryAuthority,
 } from './accepted-purchase-delivery'
+import type { FamilyOrderService } from './checkout-components'
 import { FulfillmentRetryError } from './fulfillment'
 import { GrantRetryError } from './members-grant'
 import { paymentApprovedAt } from './payment-approved-at'
@@ -56,6 +57,34 @@ export interface WebhookDeps {
     billingPeriod?: BillingPeriod,
   ) => Promise<void>
   log?: (msg: string, meta?: Record<string, unknown>) => void
+  /**
+   * P1-05: pedido familiar V2. Pagamento de um pedido confirma o financiamento dos componentes e
+   * abre a entrega; cobrança encerrada libera o crédito e a família. `not_order` segue o fluxo
+   * antigo de lead, que só consulta `adoptPayment` quando também não reconhece o pagamento.
+   * Falha → 502 (o gateway reentrega).
+   */
+  familyOrders?: Pick<FamilyOrderService, 'handlePayment' | 'handleClosed' | 'adoptPayment'>
+}
+
+/** Executa um passo do pedido familiar; `null` = falhou e o evento precisa ser reentregue. */
+async function familyOrderStep(
+  deps: WebhookDeps,
+  paymentId: string | null,
+  step: () => Promise<'handled' | 'not_order'>,
+): Promise<'handled' | 'not_order' | null> {
+  try {
+    return await step()
+  } catch (error) {
+    deps.log?.('family_order.webhook_failed', {
+      paymentId,
+      message: error instanceof Error ? error.message : String(error),
+    })
+    return null
+  }
+}
+
+function familyOrderRetry() {
+  return jsonError('Pedido familiar indisponível; reentregar.', 502, 'FAMILY_ORDER_RETRY')
 }
 
 /** Production ingress: the verified Gateway attests its Payments-side identity. */
@@ -166,6 +195,31 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
     return json({ ok: true, deduped: true })
   }
 
+  // Cobrança encerrada de um pedido familiar. Na assinatura, uma recusa (`payment.failed`) ainda
+  // pode ser recuperada pela operadora: só o evento da própria assinatura encerra.
+  const familyOrders = deps.familyOrders
+  if (familyOrders) {
+    const closed =
+      paymentId &&
+      !subscriptionId &&
+      (eventName === 'payment.failed' || eventName === 'payment.expired')
+        ? ({ kind: 'payment', paymentId } as const)
+        : subscriptionId &&
+            (eventName === 'subscription.canceled' || eventName === 'subscription.expired')
+          ? ({ kind: 'subscription', subscriptionId } as const)
+          : null
+    if (closed) {
+      const outcome = await familyOrderStep(deps, paymentId, () =>
+        familyOrders.handleClosed(closed),
+      )
+      if (outcome === null) return familyOrderRetry()
+      if (outcome === 'handled') {
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
+      }
+    }
+  }
+
   // Payments owns renewal recovery and its notice clock. Acknowledge failure
   // deliveries without another sender or changes to the already paid access.
   if (eventName === 'payment.failed' && subscriptionId) {
@@ -223,6 +277,22 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
         return jsonError(error.message, error.status, 'PURCHASE_CONTRACT_RETRY')
       throw error
     }
+    const familyPayment = {
+      paymentId,
+      subscriptionId,
+      paidAt: paymentApprovedAt(payload.data?.paidAt),
+      access,
+    }
+    if (familyOrders) {
+      const outcome = await familyOrderStep(deps, paymentId, () =>
+        familyOrders.handlePayment(familyPayment),
+      )
+      if (outcome === null) return familyOrderRetry()
+      if (outcome === 'handled') {
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
+      }
+    }
     let lead = await deps.repo.findLeadByPayment(paymentId)
 
     // Cobrança DESCONHECIDA de uma assinatura conhecida = ciclo criado no payments
@@ -236,6 +306,18 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       if (bySub) {
         await deps.repo.linkCyclePayment(bySub.id, paymentId)
         lead = bySub
+      }
+    }
+
+    // Nem pedido nem lead: pode ser a cobrança de um pedido cuja resposta de criação se perdeu.
+    if (!lead && familyOrders) {
+      const outcome = await familyOrderStep(deps, paymentId, () =>
+        familyOrders.adoptPayment(familyPayment),
+      )
+      if (outcome === null) return familyOrderRetry()
+      if (outcome === 'handled') {
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, paymentId)
+        return json({ ok: true })
       }
     }
 

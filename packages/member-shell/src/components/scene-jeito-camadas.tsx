@@ -117,7 +117,11 @@ function useQuadroDaPrevia(tocando: boolean): 0 | 1 {
 }
 
 /** O que o palco mostra, para quem não vê o desenho. */
-function descricaoDoPalco(f: Camadas, quadro: 0 | 1): string {
+/**
+ * ⚠️ Sem o número do quadro que está na Prévia: a descrição mora dentro do `aria-live` do quiz, e o
+ * leitor de tela anunciaria cada troca de quadro.
+ */
+function descricaoDoPalco(f: Camadas): string {
   const lista = `Na lista Camadas, de cima para baixo: ${f.ordem.map((x) => JEITO_CAMADAS_NOME[x]).join(', ')}.`
   const chamaNaFrente =
     f.ordem.indexOf('chama') < f.ordem.indexOf('pedra')
@@ -128,8 +132,8 @@ function descricaoDoPalco(f: Camadas, quadro: 0 | 1): string {
     : f.quadro2 === 'nada'
       ? ' A Prévia está tocando, mas os dois quadros são iguais.'
       : f.quadro2 === 'detalhes'
-        ? ` A Prévia está tocando, no quadro ${quadro + 1}: a pedra fica no lugar, e as crateras e as pontas das chamas mexem.`
-        : ` A Prévia está tocando, no quadro ${quadro + 1}: a pedra inteira pula para cima e para baixo.`
+        ? ' A Prévia está tocando: a pedra fica no lugar, e as crateras e as pontas das chamas mexem.'
+        : ' A Prévia está tocando: a pedra inteira pula para cima e para baixo.'
   return `${lista}${chamaNaFrente}${previa}`
 }
 
@@ -143,149 +147,166 @@ export function JeitoCamadasStage({ state, cast }: { state: SceneState; cast?: S
       cast={actors}
       mundo={mundo}
       titulo="A pedra com chamas e crateras"
-      descricao={descricaoDoPalco(f, quadro)}
+      descricao={descricaoDoPalco(f)}
     >
-      <FundoDoCenario cenario={mundo} w={560} h={300} detalhe="calmo" />
-      {/* A Prévia. */}
-      <g
-        data-previa={f.previa ? 'tocando' : 'parada'}
-        data-quadro-na-previa={quadro + 1}
-        data-camadas-ordem={f.ordem.join(',')}
-        data-quadro2={f.quadro2}
-      >
-        <rect
-          x={PREVIA.x}
-          y={PREVIA.y}
-          width={PREVIA.w}
-          height={PREVIA.h}
-          rx={10}
-          className="fill-scene-card stroke-scene-card-line"
-          strokeWidth={2}
-        />
-        <Texto
-          x={PREVIA.x + 12}
-          y={PREVIA.y + 26}
-          tamanho={18}
-          fontWeight="700"
-          className="fill-scene-ink"
-        >
-          Prévia
-        </Texto>
-        <Texto
-          x={PREVIA.x + PREVIA.w - 12}
-          y={PREVIA.y + 26}
-          textAnchor="end"
-          tamanho={16}
-          className="fill-scene-ink-soft"
-        >
-          {f.previa ? `tocando · quadro ${quadro + 1}` : 'parada'}
-        </Texto>
-        <g transform={`translate(${DESENHO.x} ${DESENHO.y}) scale(${ESCALA})`}>
-          <rect
-            width={64}
-            height={64}
-            fill="none"
-            className="stroke-scene-ink-soft"
-            strokeWidth={0.4}
-            strokeDasharray="1.5 1.5"
-          />
-          <DesenhoDaPedra f={f} quadro={quadro} />
-        </g>
-      </g>
-      {/* O painel Camadas: a lista, de cima para baixo. */}
-      <g data-painel-camadas>
-        <rect
-          x={CAMADAS.x}
-          y={CAMADAS.y}
-          width={CAMADAS.w}
-          height={36 + CAMADAS.linha * f.ordem.length + 8}
-          rx={10}
-          className="fill-scene-card stroke-scene-card-line"
-          strokeWidth={2}
-        />
-        <Texto
-          x={CAMADAS.x + 12}
-          y={CAMADAS.y + 26}
-          tamanho={18}
-          fontWeight="700"
-          className="fill-scene-ink"
-        >
-          Camadas
-        </Texto>
-        {f.ordem.map((forma, i) => {
-          const y = CAMADAS.y + 36 + i * CAMADAS.linha
-          const escolhida = f.escolhida === forma
-          return (
-            <g
-              key={forma}
-              data-camada={forma}
-              data-lugar={i + 1}
-              data-escolhida={escolhida || undefined}
+      {(palco) => (
+        <>
+          <FundoDoCenario cenario={mundo} w={560} h={300} detalhe="calmo" />
+          {/* A Prévia. */}
+          <g
+            data-previa={f.previa ? 'tocando' : 'parada'}
+            data-quadro-na-previa={quadro + 1}
+            data-camadas-ordem={f.ordem.join(',')}
+            data-quadro2={f.quadro2}
+          >
+            <rect
+              x={PREVIA.x}
+              y={PREVIA.y}
+              width={PREVIA.w}
+              height={PREVIA.h}
+              rx={10}
+              className="fill-scene-card stroke-scene-card-line"
+              strokeWidth={2}
+            />
+            <Texto
+              x={PREVIA.x + 12}
+              y={PREVIA.y + 26}
+              tamanho={18}
+              fontWeight="700"
+              className="fill-scene-ink"
             >
+              Prévia
+            </Texto>
+            <Texto
+              x={PREVIA.x + PREVIA.w - 12}
+              y={PREVIA.y + 26}
+              textAnchor="end"
+              tamanho={16}
+              className="fill-scene-ink-soft"
+            >
+              {f.previa
+                ? palco.estreito
+                  ? 'tocando'
+                  : `tocando · quadro ${quadro + 1}`
+                : 'parada'}
+            </Texto>
+            <g transform={`translate(${DESENHO.x} ${DESENHO.y}) scale(${ESCALA})`}>
               <rect
-                x={CAMADAS.x + 8}
-                y={y}
-                width={CAMADAS.w - 16}
-                height={CAMADAS.linha - 4}
-                rx={6}
-                className={
-                  escolhida ? 'fill-scene-b-wash stroke-scene-b' : 'fill-none stroke-scene-line'
-                }
-                strokeWidth={escolhida ? 2.5 : 1}
+                width={64}
+                height={64}
+                fill="none"
+                className="stroke-scene-ink-soft"
+                strokeWidth={0.4}
+                strokeDasharray="1.5 1.5"
               />
-              <g transform={`translate(${CAMADAS.x + 14} ${y + 1}) scale(0.44)`}>
-                <Forma forma={forma} quadro2={false} />
-              </g>
-              <Texto
-                x={CAMADAS.x + 50}
-                y={y + 21}
-                tamanho={16}
-                fontWeight={escolhida ? '700' : '400'}
-                className="fill-scene-ink"
-              >
-                {JEITO_CAMADAS_NOME[forma]}
-              </Texto>
+              <DesenhoDaPedra f={f} quadro={quadro} />
             </g>
-          )
-        })}
-      </g>
-      {/* A faixa Spritesheet: os dois quadros. */}
-      <g data-fita>
-        <Texto x={FITA.x} y={FITA.y - 4} tamanho={16} fontWeight="700" className="fill-scene-ink">
-          Spritesheet
-        </Texto>
-        {([0, 1] as const).map((q) => {
-          const x = FITA.x + q * (FITA.lado + 22)
-          const naTela = quadro === q
-          return (
-            <g key={q} data-quadro-da-fita={q + 1} data-na-tela={naTela || undefined}>
-              <rect
-                x={x}
-                y={FITA.y + 6}
-                width={FITA.lado}
-                height={FITA.lado}
-                rx={6}
-                className={
-                  naTela ? 'fill-scene-card stroke-scene-b' : 'fill-scene-card stroke-scene-line'
-                }
-                strokeWidth={naTela ? 3 : 1.5}
-              />
-              <g transform={`translate(${x} ${FITA.y + 6}) scale(${FITA.lado / 64})`}>
-                <DesenhoDaPedra f={f} quadro={q} />
-              </g>
-              <Texto
-                x={x + FITA.lado / 2}
-                y={FITA.y + FITA.lado + 26}
-                textAnchor="middle"
-                tamanho={16}
-                className="fill-scene-ink"
-              >
-                {`quadro ${q + 1}`}
-              </Texto>
-            </g>
-          )
-        })}
-      </g>
+          </g>
+          {/* O painel Camadas: a lista, de cima para baixo. */}
+          <g data-painel-camadas>
+            <rect
+              x={CAMADAS.x}
+              y={CAMADAS.y}
+              width={CAMADAS.w}
+              height={36 + CAMADAS.linha * f.ordem.length + 8}
+              rx={10}
+              className="fill-scene-card stroke-scene-card-line"
+              strokeWidth={2}
+            />
+            <Texto
+              x={CAMADAS.x + 12}
+              y={CAMADAS.y + 26}
+              tamanho={18}
+              fontWeight="700"
+              className="fill-scene-ink"
+            >
+              Camadas
+            </Texto>
+            {f.ordem.map((forma, i) => {
+              const y = CAMADAS.y + 36 + i * CAMADAS.linha
+              const escolhida = f.escolhida === forma
+              return (
+                <g
+                  key={forma}
+                  data-camada={forma}
+                  data-lugar={i + 1}
+                  data-escolhida={escolhida || undefined}
+                >
+                  <rect
+                    x={CAMADAS.x + 8}
+                    y={y}
+                    width={CAMADAS.w - 16}
+                    height={CAMADAS.linha - 4}
+                    rx={6}
+                    className={
+                      escolhida ? 'fill-scene-b-wash stroke-scene-b' : 'fill-none stroke-scene-line'
+                    }
+                    strokeWidth={escolhida ? 2.5 : 1}
+                  />
+                  <g transform={`translate(${CAMADAS.x + 14} ${y + 1}) scale(0.44)`}>
+                    <Forma forma={forma} quadro2={false} />
+                  </g>
+                  <Texto
+                    x={CAMADAS.x + 50}
+                    y={y + 21}
+                    tamanho={16}
+                    fontWeight={escolhida ? '700' : '400'}
+                    className="fill-scene-ink"
+                  >
+                    {JEITO_CAMADAS_NOME[forma]}
+                  </Texto>
+                </g>
+              )
+            })}
+          </g>
+          {/* A faixa Spritesheet: os dois quadros. */}
+          <g data-fita>
+            <Texto
+              x={FITA.x}
+              y={FITA.y - 4}
+              tamanho={16}
+              fontWeight="700"
+              className="fill-scene-ink"
+            >
+              Spritesheet
+            </Texto>
+            {([0, 1] as const).map((q) => {
+              // No estreito, "quadro 1" e "quadro 2" na letra do piso encostavam: os dois quadros se afastam.
+              const x = palco.estreito ? 322 + q * (FITA.lado + 46) : FITA.x + q * (FITA.lado + 22)
+              const naTela = quadro === q
+              return (
+                <g key={q} data-quadro-da-fita={q + 1} data-na-tela={naTela || undefined}>
+                  <rect
+                    x={x}
+                    y={FITA.y + 6}
+                    width={FITA.lado}
+                    height={FITA.lado}
+                    rx={6}
+                    className={
+                      naTela
+                        ? 'fill-scene-card stroke-scene-b'
+                        : 'fill-scene-card stroke-scene-line'
+                    }
+                    strokeWidth={naTela ? 3 : 1.5}
+                  />
+                  <g transform={`translate(${x} ${FITA.y + 6}) scale(${FITA.lado / 64})`}>
+                    <DesenhoDaPedra f={f} quadro={q} />
+                  </g>
+                  <Texto
+                    x={x + FITA.lado / 2}
+                    y={FITA.y + FITA.lado + 26}
+                    textAnchor="middle"
+                    tamanho={16}
+                    className="fill-scene-ink"
+                  >
+                    {`quadro ${q + 1}`}
+                  </Texto>
+                </g>
+              )
+            })}
+          </g>
+        </>
+      )}
     </SceneCanvas>
   )
 }

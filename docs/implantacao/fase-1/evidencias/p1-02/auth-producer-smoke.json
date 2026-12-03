@@ -1,0 +1,13 @@
+{
+  "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "service": "auth",
+  "commit": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+  "observedAt": "2026-11-30T08:52:36.558Z",
+  "endpoint": "/auth/internal/guardian-authorization",
+  "unauthenticatedStatus": 401,
+  "authenticatedSyntheticStatus": 200,
+  "allowed": false,
+  "authorizationVersion": null,
+  "cacheControl": "private, no-store",
+  "mode": "read-only endpoint; synthetic random actor/session/profile; no writes or real user selected"
+}

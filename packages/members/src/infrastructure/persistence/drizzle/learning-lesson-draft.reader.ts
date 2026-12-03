@@ -1,0 +1,65 @@
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { and, eq, inArray } from 'drizzle-orm'
+import type { SubmissionBlockKind } from '../../../domain/course/lesson-block'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import type {
+  LearningLessonDraftReader,
+  LessonDraftTool,
+} from '../../../domain/ports/learning-lesson-draft-reader.port'
+import { readCreationDraftStateRows } from './creation-draft-state-store'
+import type { Database } from './db'
+import { withLearningLessonRead } from './learning-lesson-context'
+import { learningAudience } from './learning-subject-coordinates'
+import { activeLessonBlocks as lessonBlocks } from './schema'
+
+const blockKind: Record<LessonDraftTool, SubmissionBlockKind> = {
+  'lesson-studio': 'studio',
+  'lesson-pinta': 'pinta',
+  'lesson-molda': 'molda',
+}
+
+export class DrizzleLearningLessonDraftReader implements LearningLessonDraftReader {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date,
+  ) {}
+
+  async read(
+    context: LearningStorageContext,
+    lessonId: string,
+    tool: LessonDraftTool,
+    blockIds: readonly string[],
+  ) {
+    const requested = [...new Set(blockIds.map((id) => IdentityUuidSchema.parse(id)))],
+      audience = learningAudience(context.kind)
+    return withLearningLessonRead(this.db, context, lessonId, this.clock, async (tx, owner) => {
+      if (!requested.length) return []
+      const blocks = await tx
+        .select({ id: lessonBlocks.id })
+        .from(lessonBlocks)
+        .where(
+          and(
+            eq(lessonBlocks.lessonId, lessonId),
+            eq(lessonBlocks.kind, blockKind[tool]),
+            inArray(lessonBlocks.id, requested),
+          ),
+        )
+      if (blocks.length !== requested.length) throw new LearningConflictError()
+      const rows = await readCreationDraftStateRows(
+        tx,
+        owner.userId,
+        tool,
+        blocks.map((block) => block.id),
+        audience,
+      )
+      if (rows.some((row) => row.accountId !== owner.accountId)) throw new LearningConflictError()
+      return rows.map((row) => ({
+        itemId: row.itemId,
+        fingerprint: row.fingerprint,
+        formatVersion: row.formatVersion,
+        syncedAt: row.syncedAt,
+      }))
+    })
+  }
+}

@@ -6,7 +6,7 @@ A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para g
 
 ## Parte 1. Chamas atrás, crateras que mudam
 
-**Clipe:** `video-abertura`
+**Clipe:** `video-v2-abertura`
 
 **Na tela:** No "Oi", a tela mostra o título Chamas atrás, crateras que mudam sobre a cena inicial do jogo pronto [na edição: título Chamas atrás, crateras que mudam]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Olha esta pedra: as chamas ficam atrás dela, e não na frente.", apontar [apontar jogo 400 160]. No "Como a chama fica atrás da pedra?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar o Pinta: o desenho vem nas próximas partes.
 
@@ -32,7 +32,7 @@ A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para g
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-abertura-K1 | Debinha | 1 | Clique no jogo e aperte Enter para começar a partida. Olha esta pedra: as chamas ficam atrás dela, e não na frente. | Como a chama fica atrás da pedra? | É a ordem das formas que decide. Você vai ver nesta aula. Agora é a sua vez: jogue a versão pronta e olhe as pedras de | [curious] |
+| video-v2-abertura-K1 | Debinha | 1 | Clique no jogo e aperte Enter para começar a partida. Olha esta pedra: as chamas ficam atrás dela, e não na frente. | Como a chama fica atrás da pedra? | É a ordem das formas que decide. Você vai ver nesta aula. Agora é a sua vez: jogue a versão pronta e olhe as pedras de | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -40,7 +40,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 2. Camadas e crateras
 
-**Clipe:** `video-experiencia`
+**Clipe:** `video-v2-experiencia`
 
 **Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe montar um sanduíche" até o "o que aparece por cima muda", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy montando um sanduíche e trocando a ordem das fatias [na edição: o Zappy e o sanduíche]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com a chama no alto da lista Camadas, na frente da pedra, e a Prévia parada. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
@@ -66,7 +66,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-experiencia-K1 | Debinha | 1 | da lista Camadas. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar. | E se eu levar a chama para o fim da lista, onde ela vai aparecer? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
+| video-v2-experiencia-K1 | Debinha | 1 | da lista Camadas. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar. | E se eu levar a chama para o fim da lista, onde ela vai aparecer? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -76,9 +76,9 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 3. A chama atrás da pedra
 
-**Clipe:** `video-chama`
+**Clipe:** `video-v2-chama`
 
-**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o bloco do Pinta da aula, que abre com a pedra enviada na aula passada. No "O Pinta abre com a pedra que você enviou na aula passada. Hoje ela ganha chamas, na parte de cima do quadro.", apontar a pedra e a parte de cima livre. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique na Caneta e escolha um laranja no Preenchimento. No Contorno, escolha Sem cor.", clicar em **Caneta**, escolher laranja no **Preenchimento** e **Sem cor** no **Contorno**. No "Marque os pontos de uma chama com três pontas, saindo de cima da pedra e entrando um pouco nela. Feche no ponto do começo.", marcar os pontos da chama, com três pontas, entrando um pouco na pedra, e fechar. No "Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista.", apontar a chama cobrindo a pedra e o painel **Camadas**, com a chama no alto da lista. No "Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra passa a cobrir a chama.", clicar em **Levar bem para o fundo** e mostrar a chama no fim da lista **Camadas**. No "Se quiser, faça uma chama menor, amarela, dentro da laranja. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.", desenhar uma chama amarela menor e ajustar a ordem. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o bloco do Pinta da aula, que abre com a pedra enviada na aula passada. No "O Pinta abre com a pedra que você enviou na aula passada. Hoje ela ganha chamas, na parte de cima do quadro.", apontar a pedra e a parte de cima livre. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique na Caneta e escolha um laranja no Preenchimento. No Contorno, escolha Sem cor.", clicar em **Caneta**, escolher laranja no **Preenchimento** e **Sem cor** no **Contorno**. No "Marque os pontos de uma chama com três pontas, saindo de cima da pedra e entrando um pouco nela. Feche no ponto do começo.", marcar os pontos da chama, com três pontas, entrando um pouco na pedra, e fechar. No "Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista.", apontar a chama cobrindo a pedra e o painel **Camadas**, com a chama no alto da lista. No "Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra passa a cobrir a chama.", clicar em **Levar bem para o fundo** e mostrar a chama no fim da lista **Camadas**. No "Se quiser, faça uma chama menor, amarela, dentro da laranja. Antes de escolher o amarelo, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Assim, a chama laranja continua laranja.", clicar em **Selecionar** e num lugar vazio do quadro, e mostrar a chama laranja sem a seleção. No "Com a Caneta e o amarelo, desenhe a chama menor. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.", desenhar uma chama amarela menor e ajustar a ordem. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
 **Fala para ElevenLabs:**
 
@@ -97,7 +97,11 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 [engaging, energetic, conversational voice] Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra passa a cobrir a chama.
 
-[confident, clear, unhurried voice] Se quiser, faça uma chama menor, amarela, dentro da laranja. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.
+[engaging, energetic, conversational voice] No celular, a barra de cima não tem esse botão. Abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas.
+
+[confident, clear, unhurried voice] Se quiser, faça uma chama menor, amarela, dentro da laranja. Antes de escolher o amarelo, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Assim, a chama laranja continua laranja.
+
+[confident, clear, unhurried voice] Com a Caneta e o amarelo, desenhe a chama menor. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.
 
 [reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
 
@@ -108,7 +112,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-chama-K1 | Debinha | 1 | Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista. | E como eu levo a chama para trás? | Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra | [curious] |
+| video-v2-chama-K1 | Debinha | 1 | Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista. | E como eu levo a chama para trás? | Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -116,7 +120,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 4. O quadro 2 da pedra
 
-**Clipe:** `video-segundo-quadro`
+**Clipe:** `video-v2-segundo-quadro`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a pedra e as chamas no quadro 1 e o quadro 2 vazio. No "Agora a pedra vai ganhar vida, com um quadro 2 quase igual ao quadro 1.", apontar os dois quadros na faixa **Spritesheet**. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Na faixa Spritesheet, clique no quadro 2, que está vazio, e em Apagar quadro. Depois clique no quadro 1 e em Duplicar quadro.", clicar no quadro 2, em **Apagar quadro**, no quadro 1 e em **Duplicar quadro**. No "No quadro 2 novo, clique em Fantasma do quadro anterior. O quadro 1 aparece clarinho por baixo.", clicar em **Fantasma do quadro anterior**. No "Clique em Selecionar e arraste cada cratera um pouquinho para o lado. Só as crateras.", clicar em **Selecionar** e arrastar duas crateras um pouquinho. No "Com Editar os pontos, clique na chama e puxe as pontas dela um pouco para cima.", clicar em **Editar os pontos**, na chama, e puxar as pontas para cima. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
@@ -148,7 +152,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-segundo-quadro-K1 | Debinha | 1 | pouquinho para o lado. Só as crateras. Com Editar os pontos, clique na chama e puxe as pontas dela um pouco para cima. | E se eu arrastar a pedra inteira? | Aí a pedra pula a cada quadro. A pedra fica no lugar, e só os detalhes mudam. Se alguma coisa saiu diferente do que | [curious] |
+| video-v2-segundo-quadro-K1 | Debinha | 1 | pouquinho para o lado. Só as crateras. Com Editar os pontos, clique na chama e puxe as pontas dela um pouco para cima. | E se eu arrastar a pedra inteira? | Aí a pedra pula a cada quadro. A pedra fica no lugar, e só os detalhes mudam. Se alguma coisa saiu diferente do que | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -156,7 +160,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 5. O ritmo da pedra
 
-**Clipe:** `video-ritmo`
+**Clipe:** `video-v2-ritmo`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com os dois quadros da pedra prontos. No "Hora de ver a pedra viva.", apontar a **Prévia**. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Na Prévia, clique em Reproduzir. As crateras e as chamas mexem, e a pedra fica no lugar.", clicar em **Reproduzir** na **Prévia** e deixar a pedra animar. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu desenho", clicar em **Enviar meu desenho** e, no "confirme em Enviar", em **Enviar**. No "Pronto, a sua pedra tem chamas atrás e crateras que mudam!", mostrar a mensagem **Desenho enviado!**. No "Quando aparecer Desenho enviado!, clique em Próxima parte", clicar em **Próxima parte**. Não preencher o recado.
 
@@ -188,7 +192,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-ritmo-K1 | Debinha | 1 | o Pinta ocupar a tela toda. Na Prévia, clique em Reproduzir. As crateras e as chamas mexem, e a pedra fica no lugar. | E se a pedra estiver pulando? | Então ela mudou de lugar no quadro 2. Volte ao quadro 2 e arraste a pedra de volta, com o Fantasma ligado. Quando você | [curious] |
+| video-v2-ritmo-K1 | Debinha | 1 | o Pinta ocupar a tela toda. Na Prévia, clique em Reproduzir. As crateras e as chamas mexem, e a pedra fica no lugar. | E se a pedra estiver pulando? | Então ela mudou de lugar no quadro 2. Volte ao quadro 2 e arraste a pedra de volta, com o Fantasma ligado. Quando você | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 

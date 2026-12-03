@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import { ForbiddenError } from '@sistemazero/core/http'
 import type { GallerySubmission } from '@sistemazero/core/learning'
 import {
   defaultLessonSection,
@@ -13,13 +14,14 @@ import { eq } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { LearningImportService } from '../../src/application/learning/learning-import.service'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { stableJson } from '../../src/domain/shared/stable-json'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
+import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
-import { DrizzleProfilePreferencesRepository } from '../../src/infrastructure/persistence/drizzle/profile-preferences.repository'
 import {
   courses,
   learningAttempts,
@@ -55,6 +57,14 @@ const connection = url ? createDbConnection(url) : null
 const get = () => {
   if (!connection) throw new Error('Missing disposable database')
   return connection
+}
+async function rejected(action: () => Promise<unknown>) {
+  try {
+    await action()
+  } catch (cause) {
+    return cause
+  }
+  throw new Error('A operação deveria ser recusada.')
 }
 const courseId = randomUUID(),
   moduleId = randomUUID(),
@@ -542,18 +552,19 @@ describe.skipIf(!url)(
       ).toBe(true)
       expect(await repo.reconcilePublishedSources()).toBeGreaterThan(0)
     })
-    test('a cor do perfil sobrevive ao reload, fica isolada e não recria conta apagada', async () => {
+    test('a cor adulta no namespace atual sobrevive ao reload e não recria conta apagada', async () => {
       const { db } = get(),
-        repo = new DrizzleProfilePreferencesRepository(db)
-      const profile = { userId: randomUUID(), accountId: randomUUID() },
-        sibling = randomUUID()
-      expect(await repo.getPalette(profile.userId)).toBeNull()
-      await repo.setPalette(profile, 'pink', now)
-      expect(await new DrizzleProfilePreferencesRepository(db).getPalette(profile.userId)).toBe(
-        'pink',
-      )
-      // ⚠️ A migração RENOMEIA a coluna e normaliza 'padrao' para null: uma cor gravada tem de
-      // atravessar a pasta inteira de migrações rodada do zero, que é o que este arquivo faz.
+        repo = new DrizzleLearningPreferencesRepository(db, () => now)
+      const accountId = randomUUID(),
+        profile = { userId: accountId, accountId },
+        context = { kind: 'adult_account' as const, accountId },
+        sibling = { kind: 'adult_account' as const, accountId: randomUUID() }
+      expect(await repo.getPalette(context)).toBeNull()
+      await repo.setPalette(context, 'pink')
+      expect(
+        await new DrizzleLearningPreferencesRepository(db, () => now).getPalette(context),
+      ).toBe('pink')
+      // A cadeia real de migrations deve disponibilizar o novo namespace, sem fallback na tabela antiga.
       expect(await repo.getPalette(sibling)).toBeNull()
       await new DrizzleUserDataPurgeRepository(db).purgeForUser({
         userIds: [profile.userId],
@@ -565,8 +576,8 @@ describe.skipIf(!url)(
           notBefore: now,
         },
       })
-      expect(await repo.getPalette(profile.userId)).toBeNull()
-      await expect(repo.setPalette(profile, 'pink', now)).rejects.toThrow('excluída')
+      expect(await rejected(() => repo.getPalette(context))).toBeInstanceOf(ForbiddenError)
+      expect(await rejected(() => repo.setPalette(context, 'pink'))).toBeInstanceOf(ForbiddenError)
     })
     test('concurrent watched intervals merge without replacing the earlier half', async () => {
       const { db } = get(),
@@ -691,7 +702,9 @@ describe.skipIf(!url)(
         { ...submission, project: next },
         { ...options, galleryRequestId: nextId },
       )
-      await expect(submissions.upsert(submission, options)).rejects.toThrow('atualizada')
+      expect(await rejected(() => submissions.upsert(submission, options))).toBeInstanceOf(
+        LearningConflictError,
+      )
       expect((await submissions.getOne(learner.userId, block.id))?.project).toEqual(next)
     })
     afterAll(async () => {
@@ -1016,18 +1029,22 @@ describe.skipIf(!url)(
         completedAt: now.toISOString(),
         projectPassed: true,
       }
-      await expect(
-        repo.saveSectionProgress(owner, lessonId, randomUUID(), [record], evidence),
-      ).rejects.toThrow()
-      await expect(
-        repo.saveSectionProgress(
-          owner,
-          lessonId,
-          structure.revision,
-          [record],
-          [{ id: block.id, revision: 'stale' }],
+      expect(
+        await rejected(() =>
+          repo.saveSectionProgress(owner, lessonId, randomUUID(), [record], evidence),
         ),
-      ).rejects.toThrow()
+      ).toBeInstanceOf(LearningConflictError)
+      expect(
+        await rejected(() =>
+          repo.saveSectionProgress(
+            owner,
+            lessonId,
+            structure.revision,
+            [record],
+            [{ id: block.id, revision: 'stale' }],
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
       expect(await repo.getSectionProgress(owner, lessonId)).toHaveLength(0)
       await Promise.all([
         repo.saveSectionProgress(owner, lessonId, structure.revision, [record], evidence),

@@ -10,15 +10,10 @@ import {
   captureAdultJourneyBeforeChange,
   lockAdultJourneyCaptureSources,
 } from './adult-journey-capture'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
-import {
-  accountDeletionFences,
-  adultJourneyGrants,
-  adultJourneyPolicy,
-  adultJourneyReached,
-  xpEvents,
-} from './schema'
+import { adultJourneyGrants, adultJourneyPolicy, adultJourneyReached, xpEvents } from './schema'
 
 /** Junta as linhas do ledger em marcos por pessoa e curso (os dois marcos sem cruzar). */
 export function groupMilestones(
@@ -41,8 +36,12 @@ export function groupMilestones(
 }
 
 export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly beforeSql: () => Promise<void> = async () => {},
+  ) {}
   async getPolicy() {
+    await this.beforeSql()
     const [row] = await this.db
       .select()
       .from(adultJourneyPolicy)
@@ -125,6 +124,7 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
   ): Promise<Map<string, AdultCourseMilestone[]>> {
     const out = new Map<string, AdultCourseMilestone[]>()
     if (userIds.length === 0) return out
+    await this.beforeSql()
     const rows = await this.db
       .select({ userId: xpEvents.userId, courseId: xpEvents.sourceId, type: xpEvents.sourceType })
       .from(xpEvents)
@@ -138,6 +138,7 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
     return groupMilestones(rows)
   }
   async listGranted(userId: string): Promise<AdultCreatorCapability[]> {
+    await this.beforeSql()
     return (
       await this.db
         .select({ capability: adultJourneyGrants.capability })
@@ -148,7 +149,11 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
   async listCourseGrants(userId: string): Promise<string[]> {
     return (
       (
-        await listCreatorCourseGrants(this.db, [{ userId, accountId: userId, audience: 'adult' }])
+        await listCreatorCourseGrants(
+          this.db,
+          [{ userId, accountId: userId, audience: 'adult' }],
+          this.beforeSql,
+        )
       ).get(userId) ?? []
     )
   }
@@ -157,6 +162,7 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
   }
   async listReachedForUsers(userIds: readonly string[]): Promise<Map<string, number>> {
     if (userIds.length === 0) return new Map()
+    await this.beforeSql()
     const rows = await this.db
       .select({ userId: adultJourneyReached.userId, position: adultJourneyReached.position })
       .from(adultJourneyReached)
@@ -172,27 +178,28 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
     courseIds: readonly string[] = [],
   ) {
     return this.db.transaction(async (tx) => {
+      await this.beforeSql()
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${userId}`}, 0))`,
       )
+      await this.beforeSql()
       const [policy] = await tx
         .select({ version: adultJourneyPolicy.version })
         .from(adultJourneyPolicy)
         .where(eq(adultJourneyPolicy.id, 'adult'))
         .for('share')
       if (policy?.version !== version) return false
-      const [fence] = await tx
-        .select()
-        .from(accountDeletionFences)
-        .where(eq(accountDeletionFences.accountId, userId))
-      if (fence) return false
+      await this.beforeSql()
+      if (await isAdultNamespaceClosed(tx, userId)) return false
       await saveCreatorCourseGrants(
         tx,
         { userId, accountId: userId, audience: 'adult' },
         version,
         courseIds,
+        this.beforeSql,
       )
-      if (capabilities.length)
+      if (capabilities.length) {
+        await this.beforeSql()
         await tx
           .insert(adultJourneyGrants)
           .values(
@@ -204,7 +211,9 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
             })),
           )
           .onConflictDoNothing()
-      if (reachedPosition !== null && Number.isInteger(reachedPosition) && reachedPosition >= 1)
+      }
+      if (reachedPosition !== null && Number.isInteger(reachedPosition) && reachedPosition >= 1) {
+        await this.beforeSql()
         await tx
           .insert(adultJourneyReached)
           .values({
@@ -224,6 +233,7 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
               updatedAt: now,
             },
           })
+      }
       return true
     })
   }

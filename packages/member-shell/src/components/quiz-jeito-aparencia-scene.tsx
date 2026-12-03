@@ -52,7 +52,7 @@ const DESCRICOES: Record<JeitoAparenciaQuizScene, readonly [string, string]> = {
   ],
   'jeito-troca-titulo': [
     'A tela de início mostra o título ROTA DO MEU JEITO. Agora o Enter vai começar a partida.',
-    'A partida começou, e o título não aparece mais: ele fica só na tela de início.',
+    'A partida começou, e o título não aparece mais: o título fica só na tela de início.',
   ],
   'jeito-meta-menor': [
     'A meta do jogo agora é 5, e a partida está com 4 acertos. Agora o tiro vai acertar mais uma pedra.',

@@ -6,6 +6,7 @@ import { exportPintaRegionScene } from '../../packages/pinta/src/export/regionSc
 import { regionVila } from '../../packages/pinta/src/testing/regionVila'
 import { regionVilaPlatform } from '../../packages/pinta/src/testing/regionVilaPlatform'
 import { pgzeroMediaPath } from '../../packages/studio/src/core/pgzeroMediaPaths'
+import type { ProjectAsset } from '../../packages/studio/src/core/projectAssets'
 import { raylibMediaPath } from '../../packages/studio/src/core/raylibMediaPaths'
 import { PGZERO_EXTENSION } from '../../packages/studio/src/runtime/python/pgzero/contract'
 import {
@@ -18,6 +19,7 @@ import {
 } from '../../packages/studio/src/runtime/python/raylib/contract'
 import { documentFixture } from '../../packages/studio/src/state/fixtures/projectDocuments'
 import { pythonFilesToTree } from '../../packages/studio/src/state/pythonProjectValidation'
+import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 
 export function isPintaBrowser2dFixture(name: string) {
   return /^pinta-regional-(?:pgzero|raylib2d)(?:-fornecido)?$/.test(name)
@@ -102,7 +104,14 @@ async function worlds() {
   )
   if (legacy.scene.physics !== 'legacy')
     throw Error('A Vila com plataforma devia sair na física antiga')
-  return Promise.all([world(child.json), world(broken), embedPintaRegionImage(cover, legacy.json)])
+  const [valid, corrupt, platformImage] = await Promise.all([
+    world(child.json),
+    world(broken),
+    embedPintaRegionImage(cover, legacy.json),
+  ])
+  // Stored materials must pass full project admission. The program corrupts its
+  // own second file after boot to exercise the compositor's independent rollback.
+  return { pngs: [valid, valid, platformImage], corrupt: corrupt.png }
 }
 const ASSET_IDS = ['mundo', 'recusa', 'plataforma'] as const
 
@@ -239,6 +248,14 @@ ray.close_window()
 `
 
 let captured: ReturnType<typeof worlds> | undefined
+/** Hostile bytes are authored by the qualification program after project admission,
+ * shared by native Python and Wasm. Stored materials remain completely valid. */
+export async function pintaBrowser2dAdversarialInput(extensionId: string) {
+  captured ??= worlds()
+  const { corrupt } = await captured
+  const path = pintaSceneAssetPath(extensionId, 'recusa')
+  return `import base64\nfrom pathlib import Path\nPath('${path}').write_bytes(base64.b64decode('${Buffer.from(corrupt).toString('base64')}'))\n`
+}
 export async function pintaBrowser2dProject(name: string) {
   if (!isPintaBrowser2dFixture(name)) throw Error('Fixture regional desconhecida')
   const isPgzero = name.startsWith('pinta-regional-pgzero')
@@ -247,12 +264,12 @@ export async function pintaBrowser2dProject(name: string) {
   const project = documentFixture('python', 'pro')
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro') throw Error('fixture')
   captured ??= worlds()
-  const pngs = await captured
+  const { pngs } = await captured
   project.id = name
   project.name = 'A Vila e a Floresta — navegador'
   project.installedExtensions = [{ ...extension, installedAt: project.createdAt }]
   project.python.entrypoint = 'main.py'
-  project.assets = pngs.map(({ png, width, height }, index) => {
+  const materialAssets = pngs.map(({ png, width, height }, index): ProjectAsset => {
     const id = ASSET_IDS[index]!
     return {
       id,
@@ -271,6 +288,10 @@ export async function pintaBrowser2dProject(name: string) {
   const folder = pintaSceneAssetPath(extension.id, 'mundo').slice(0, -'/mundo.png'.length)
   const source = isPgzero ? pgzero(supplied, folder) : raylib(supplied, folder)
   const composed = isPgzero ? pythonPintaPgzeroBrowser : pythonPintaRaylib2dBrowser
-  project.tree = pythonFilesToTree({ 'main.py': supplied ? source : `${composed}\n${source}` })
+  const hostileFile = await pintaBrowser2dAdversarialInput(extension.id)
+  project.tree = pythonFilesToTree({
+    'main.py': hostileFile + (supplied ? source : `${composed}\n${source}`),
+  })
+  project.assets = await bindRegionalFixtureAssets(materialAssets)
   return project
 }

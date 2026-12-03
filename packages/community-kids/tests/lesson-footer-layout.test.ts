@@ -22,7 +22,7 @@ describe('rodapé da aula entre os menus abertos', () => {
     // O tema compartilhado reconhece os dois menus e conserva a medida Kids como reserva.
     const rule =
       '.kids-shell-row:has(:is(aside.kids-menu, aside.sz-community-menu):not([aria-hidden="true"])) .sz-lesson-nav-immersive { left: var(--sz-community-sidebar-width, var(--kids-menu-width)); }'
-    for (const stylesheet of [css, source('../community/src/app/globals.generated.css')]) {
+    for (const stylesheet of [css, source('../familia/src/app/globals.generated.css')]) {
       // Evita despejar o CSS inteiro nos logs quando a regra não corresponde.
       expect(stylesheet.replace(/\s+/g, ' ').includes(rule)).toBe(true)
     }
@@ -55,11 +55,11 @@ describe('rodapé da aula entre os menus abertos', () => {
   })
 
   test('a lista Adulto acompanha o rodapé e conserva a leitura da aula', () => {
-    const adultCss = source('../community/src/app/globals.generated.css')
+    const adultCss = source('../familia/src/app/globals.generated.css')
     const adultPlayer = source(
-      '../community/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
+      '../familia/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
     )
-    const adultOutline = source('../community/src/components/community/lesson-outline-content.tsx')
+    const adultOutline = source('../familia/src/components/community/lesson-outline-content.tsx')
 
     expect(adultPlayer).toContain('id="kids-lesson-outline"')
     expect(adultPlayer).toContain('inert={!outlineOpen}')
@@ -93,7 +93,7 @@ describe('o rodapé fixo diz à página quanto ele mede (30/09/2026)', () => {
   test('o member-shell publica `--sz-lesson-nav-height` e os dois apps reservam a partir dela', () => {
     const shell = source('../member-shell/src/components/lesson-sections.tsx')
     const kidsCss = source('src/app/globals.css')
-    const adultCss = source('../community/src/app/globals.generated.css')
+    const adultCss = source('../familia/src/app/globals.generated.css')
     expect(shell).toMatch(/raiz\.style\.setProperty\(\s*'--sz-lesson-nav-height'/)
     expect(shell).toContain('new ResizeObserver(publicar)')
     expect(shell).toContain("raiz.style.removeProperty('--sz-lesson-nav-height')")

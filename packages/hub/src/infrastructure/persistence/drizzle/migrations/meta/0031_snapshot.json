@@ -1,6 +1,6 @@
 {
-  "id": "e8aaa980-7dc2-4c98-8f3c-8a97575d61a4",
-  "prevId": "997496f3-af0c-4d4a-babe-3bcc4c64bf3d",
+  "id": "9ba2a134-0be2-48d7-b6f2-7d4ede06dbd3",
+  "prevId": "240aac57-541e-43ab-913a-99efda81026b",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -20,6 +20,61 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "hub.adult_removal_peer_receipts": {
+      "name": "adult_removal_peer_receipts",
+      "schema": "hub",
+      "columns": {
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "target_account_id": {
+          "name": "target_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose_hash": {
+          "name": "purpose_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "record": {
+          "name": "record",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "receipt_hash": {
+          "name": "receipt_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
         }
       },
       "indexes": {},
@@ -751,6 +806,106 @@
         "comments_moderation_source_check": {
           "name": "comments_moderation_source_check",
           "value": "\"hub\".\"comments\".\"moderation_source\" is null or \"hub\".\"comments\".\"moderation_source\" in ('equipe', 'instituicao', 'troca')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "hub.learning_publication_subjects": {
+      "name": "learning_publication_subjects",
+      "schema": "hub",
+      "columns": {
+        "target_kind": {
+          "name": "target_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_id": {
+          "name": "target_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "learner_profile_created_at": {
+          "name": "learner_profile_created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "learning_publication_subjects_owner_idx": {
+          "name": "learning_publication_subjects_owner_idx",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "learning_publication_subjects_target_kind_target_id_pk": {
+          "name": "learning_publication_subjects_target_kind_target_id_pk",
+          "columns": [
+            "target_kind",
+            "target_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_publication_subjects_target_ck": {
+          "name": "learning_publication_subjects_target_ck",
+          "value": "\"hub\".\"learning_publication_subjects\".\"target_kind\" in ('thread','reservation')"
+        },
+        "learning_publication_subjects_owner_ck": {
+          "name": "learning_publication_subjects_owner_ck",
+          "value": "(\"hub\".\"learning_publication_subjects\".\"subject_kind\"='adult_account' and \"hub\".\"learning_publication_subjects\".\"subject_id\"=\"hub\".\"learning_publication_subjects\".\"creator_account_snapshot_id\" and \"hub\".\"learning_publication_subjects\".\"learner_profile_created_at\" is null) or (\"hub\".\"learning_publication_subjects\".\"subject_kind\"='learner_profile' and \"hub\".\"learning_publication_subjects\".\"learner_profile_created_at\" is not null and \"hub\".\"learning_publication_subjects\".\"learner_profile_created_at\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z$')"
         }
       },
       "isRLSEnabled": false
@@ -1890,12 +2045,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "author_identity": {
-          "name": "author_identity",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "audience": {
           "name": "audience",
           "type": "audience",
@@ -1947,33 +2096,6 @@
         }
       },
       "indexes": {
-        "studio_reservations_inventory_idx": {
-          "name": "studio_reservations_inventory_idx",
-          "columns": [
-            {
-              "expression": "play_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "audience",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "studio_reservations_scope_uq": {
           "name": "studio_reservations_scope_uq",
           "columns": [
@@ -2055,12 +2177,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {
-        "studio_reservation_author_identity_ck": {
-          "name": "studio_reservation_author_identity_ck",
-          "value": "\"hub\".\"studio_publication_reservations\".\"author_identity\" is null or \"hub\".\"studio_publication_reservations\".\"author_identity\" in ('profile','account')"
-        }
-      },
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "hub.studio_reservation_cleanups": {

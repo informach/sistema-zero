@@ -5,10 +5,32 @@ Esta pasta substitui os 17 arquivos `packages/*/railway.json`. O formato antigo 
 - `railway.ts`: projeto, serviços, Postgres, Evolution e volumes existentes.
 - `services/*.json`: Dockerfile, padrões de arquivos, preDeploy, comando inicial e healthcheck de cada aplicação.
 - `production-sources.ts`: origens literais dos 18 serviços após desligamento nativo, sem defaults de branch.
+- `staging-sources.ts`: fonte literal de Institutions após desligamento nativo; preserva repo e ausência de branch/checkSuites.
 - `variables.ts`: nomes das variáveis que devem permanecer no Railway. Não contém valores nem credenciais.
 - `package-lock.json`: SDK Railway 3.11.0. A automação fixa a CLI em 5.62.1 e usa Node 24.
 
 O Railway usa `ON_FAILURE` como política padrão de reinício. O importador omite esse padrão; os serviços mantêm três tentativas em `restartPolicyMaxRetries`. Os nomes e tamanhos dos volumes refletem recursos existentes, sem recriação. Staging tem origem na branch staging, com autodeploy nativo desligado. Em produção, o controlador valida main e envia o commit SHA explícito; o mapa de origens preserva exatamente a presença ou ausência de branch observada após o desligamento nativo.
+
+## Guarda readonly do autodeploy de staging
+
+Antes de alterar configuração e novamente antes de disparar a onda, o CI executa
+`scripts/ci/staging-native-autodeploy-guard.mjs`. A guarda usa o inventário canônico do
+workflow, incluindo Institutions e os serviços opcionais configurados, e consulta
+`serviceInstanceAutoDeployStatus(projectId,environmentId,serviceId).enabled` para cada serviço.
+Somente o booleano `false` permite continuar. Estado ativo, ausente, inválido, falha de leitura
+ou prazo global de 60 segundos esgotado bloqueiam as operações seguintes. A guarda não altera
+triggers, configuração ou deployments e recusa contexto de produção.
+
+O desligamento nativo pode remover branch e checkSuites da fonte. O mapa qualificado de
+Institutions preserva `{type:'github',repo:'informach/sistema-zero'}`. No SDK3.11.0, um source
+literal com type é preservado; o helper `github()` e um objeto repo sem type reinjetam branch.
+As demais fontes de staging e todas as fontes de produção continuam na sua definição anterior.
+
+`source.checkSuites`, a presença de branch ou um deployment saudável não substituem essa leitura.
+Desligar ou corrigir o trigger continua sendo operação explícita do responsável, seguida de nova
+conferência; a guarda não tenta consertar estado remoto. As duas leituras detectam deriva observada,
+mas não são um lock contra alterações externas durante a onda. O congelamento operacional continua
+necessário. Nenhum toggle remoto é alegado como corrigido apenas por adicionar este código.
 
 ## Próximo deploy
 

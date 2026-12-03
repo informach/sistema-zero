@@ -228,11 +228,6 @@ function conferir(
 
 const estadosPorCena = new Map<SceneId, SceneState[]>(
   SCENE_IDS.map((scene) => {
-    if (scene === 'two-clocks') {
-      const start: SceneStart = { scene }
-      const initial = openScene(start)
-      return [scene, [initial, stepScene(start, initial, { type: 'advance', seconds: 2 })]]
-    }
     if (scene === 'fixed-vs-read') {
       const start: SceneStart = { scene }
       const initial = openScene(start)
@@ -273,7 +268,7 @@ describe('o desenho veste o elenco', () => {
     // de arma (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito
     // (29/11/2026) desenha a nave de antes (o herói); a nave nova é o desenho da criança.
     // A aparência e a regra (Aula 1) e a versão publicada (Aula 8) desenham a nave e a pedra.
-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(47)
+    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(33)
   })
 
   test('⚠️⚠️ a tabela SCENE_ROLES é EXATAMENTE o que cada palco desenha', () => {
@@ -318,9 +313,7 @@ describe('o desenho veste o elenco', () => {
         falhas.push(`${arquivo} ${f}`)
     }
     expect(falhas).toEqual([])
-    // Os elencos customizados atuais cobrem os cenários dos cursos. O Jogo do Meu Jeito reescrito
-    // (29/11/2026) usa as cenas `jeito-*`, no cenário da Nave: o cenário `meu-jeito` ficou só para
-    // as cenas antigas, que nenhum manifesto usa mais (as bordas de `ELENCOS` seguem medindo-o).
+    // Os manifestos de Meu Jeito usam as oito cenas novas no cenário da nave.
     const mundos = new Set(
       USOS.map((u) => sceneCenario(u.activity.cast, u.activity.scene, u.activity.cenario)),
     )

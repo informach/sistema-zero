@@ -35,11 +35,8 @@ describe('MÉDIO-3: a meta que a cena não tem não esconde o bloco nem trava a 
   test('o id que a cena não tem fica fora, e o que ela tem fica na ordem do professor', () => {
     expect(sceneSetupGoals('coordinates', ['same-x', 'down'])).toEqual(['down'])
     expect(sceneSetupGoals('hitbox', ['separate'])).toEqual([])
-    expect(sceneSetupGoals('sheet-vs-sprite', ['cut', 'two-cells', 'size-apart'])).toEqual([
-      'size-apart',
-    ])
     // O mesmo id repetido não entra duas vezes.
-    expect(sceneSetupGoals('sheet-vs-sprite', ['crop-whole', 'crop-whole'])).toEqual(['crop-whole'])
+    expect(sceneSetupGoals('coordinates', ['down', 'down'])).toEqual(['down'])
     // ⚠️ Nome do protótipo, id de outra cena e lixo: fora, sem lançar.
     expect(sceneSetupGoals('coordinates', ['constructor', 'crop-whole', 7, null])).toEqual([])
     expect(sceneSetupGoals('coordinates', 'down')).toEqual([])
@@ -116,7 +113,7 @@ describe('MÉDIO-3: a meta que a cena não tem não esconde o bloco nem trava a 
   })
 
   test('o aviso do admin NOMEIA cada objetivo que a cena não tem', () => {
-    expect(sceneUnknownSetupGoals('sheet-vs-sprite', ['cut', 'two-cells', 'size-apart'])).toEqual([
+    expect(sceneUnknownSetupGoals('coordinates', ['cut', 'two-cells', 'down'])).toEqual([
       'cut',
       'two-cells',
     ])

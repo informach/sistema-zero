@@ -138,22 +138,31 @@ for (const raw of rows((await json(join(farmBase, 'catalogo.json'))).itens))
     kind: 'furniture',
     base: farmBase,
   })
-const trophies = [
-  'primeiro-jogo',
-  'diploma',
-  'chama',
-  'medalha-mil',
-  'foguete',
-  'console',
-  'estrela-do-mural',
-  'oficina-completa',
-]
-for (const name of trophies) {
+/**
+ * Os nomes que a criança lê (01/12/2026, os mesmos do quarto antigo, `avatar-quarto/quarto/catalog`):
+ * antes o rótulo era "Troféu primeiro-jogo".
+ */
+const trophies: Record<string, string> = {
+  'primeiro-jogo': 'Troféu do 1º Jogo',
+  diploma: 'Certificado na Parede',
+  chama: 'Chama dos 30 Dias',
+  'medalha-mil': 'Medalha na Mosca',
+  foguete: 'Foguete do Lançamento',
+  console: 'Console de Criador',
+  'estrela-do-mural': 'Estrela do Mural',
+  'oficina-completa': 'Troféu da Oficina',
+}
+/**
+ * A escala dos troféus: a conversão do herói antigo (ponte 1,85) para a escala nativa e, desde
+ * 01/12/2026, metade do tamanho (decisão da dona: cabem nas prateleiras da vitrine).
+ */
+const TROFEU_ESCALA = 0.5 / 1.85
+for (const [name, label] of Object.entries(trophies)) {
   const id = `trofeu-${name}`
   inputs.push({
     raw: {
       id,
-      rotulo: `Troféu ${name}`,
+      rotulo: label,
       tags: ['trophy'],
       fixacao: ['diploma', 'medalha-mil'].includes(name) ? 'parede' : 'apoio',
     },
@@ -180,12 +189,13 @@ for (const input of inputs) {
     scene = gltfRoot.listScenes()[0]
   if (!scene) throw new Error(`${id}: sem cena`)
   if (id.startsWith('trophy/')) {
-    // Única arte anterior: acompanha a conversão do herói antigo (ponte1,85) para a escala nativa.
+    // Única arte anterior: a escala nativa e a metade do tamanho (`TROFEU_ESCALA`).
     for (const node of scene.listChildren()) {
       const s = node.getScale()
       const t = node.getTranslation()
-      node.setScale([s[0] / 1.85, s[1] / 1.85, s[2] / 1.85])
-      node.setTranslation([t[0] / 1.85, t[1] / 1.85, t[2] / 1.85])
+      const k = TROFEU_ESCALA
+      node.setScale([s[0] * k, s[1] * k, s[2] * k])
+      node.setTranslation([t[0] * k, t[1] * k, t[2] * k])
     }
   }
   const bounds = getBounds(scene)

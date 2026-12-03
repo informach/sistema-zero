@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   TicketCategoryBadge,
   TicketPriorityBadge,
+  TicketPurposeBadge,
   TicketSlaBadge,
   TicketSourceBadge,
   TicketStatusBadge,
@@ -21,6 +22,7 @@ import type { TicketDetailResponse, TicketView } from '@/lib/types'
 import { AiHistory } from './ai-history'
 import { AiSummaryPanel } from './ai-summary-panel'
 import { NoteBox } from './note-box'
+import { ProtectedCaseCard } from './protected-case-card'
 import { ReplyBox } from './reply-box'
 import { TicketControls } from './ticket-controls'
 import { TicketMessageCard } from './ticket-message-card'
@@ -217,11 +219,14 @@ export function TicketDetailClient({ ticketId }: { ticketId: string }) {
           <TicketSlaBadge sla={ticket.sla} />
           <TicketSourceBadge source={ticket.source} />
           <TicketTriageBadge triage={ticket.triage} />
+          <TicketPurposeBadge ticket={ticket} />
         </div>
         <p className="text-sm text-muted-foreground">
-          {ticket.requesterName
-            ? `${ticket.requesterName} <${ticket.requesterEmail}>`
-            : ticket.requesterEmail}
+          {ticket.requesterKind === 'learner_profile'
+            ? 'Relato da criança (sem e-mail)'
+            : ticket.requesterName
+              ? `${ticket.requesterName} <${ticket.requesterEmail ?? 'sem e-mail'}>`
+              : (ticket.requesterEmail ?? 'sem e-mail')}
           {' · '}
           {ticket.messageCount} {ticket.messageCount === 1 ? 'mensagem' : 'mensagens'}
           {ticket.assignedToName ? ` · Responsável: ${ticket.assignedToName}` : ''}
@@ -250,7 +255,9 @@ export function TicketDetailClient({ ticketId }: { ticketId: string }) {
               : ''}
           </p>
         ) : null}
-        {ticket.triage === 'human' && (ticket.aiStatus !== 'skipped' || ticket.aiSummary) ? (
+        {ticket.triage === 'human' &&
+        ticket.protection === 'standard' &&
+        (ticket.aiStatus !== 'skipped' || ticket.aiSummary) ? (
           <AiSummaryPanel ticket={ticket} onSummarized={handleTicketUpdated} />
         ) : null}
       </div>
@@ -274,7 +281,11 @@ export function TicketDetailClient({ ticketId }: { ticketId: string }) {
               ))}
           </ul>
 
-          {ticket.triage === 'human' ? (
+          {ticket.requesterKind === 'learner_profile' ? (
+            <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+              Relato da criança: não há canal de resposta. Registre a triagem em notas internas.
+            </p>
+          ) : ticket.triage === 'human' ? (
             <ReplyBox
               ticketId={ticketId}
               version={ticket.version}
@@ -288,11 +299,13 @@ export function TicketDetailClient({ ticketId }: { ticketId: string }) {
               onSent={softReload}
               onStale={softReload}
               onTicketUpdated={handleTicketUpdated}
+              aiAllowed={ticket.protection === 'standard'}
             />
           ) : null}
         </div>
 
         <aside className="space-y-6">
+          {ticket.protection === 'protected' ? <ProtectedCaseCard ticket={ticket} /> : null}
           <TicketControls ticket={ticket} onUpdated={handleTicketUpdated} onStale={softReload} />
           <NoteBox ticketId={ticketId} onAdded={softReload} />
           <AiHistory ticketId={ticketId} />

@@ -6,7 +6,7 @@ import { SERIAL_RE } from '../../src/domain/certificate/certificate'
 import type { CertificateBlock } from '../../src/domain/course/lesson-block'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '33333333-3333-3333-3333-333333333333'
 const authHeaders = {
@@ -247,6 +247,16 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     const headers = staff
       ? { ...authHeaders, 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active' }
       : authHeaders
+    if (staff) {
+      const preview = await getState(app, lessonId, blockId, headers).then(readJson)
+      expect(preview).toMatchObject({
+        viewMode: 'content_preview',
+        config: { kind: 'certificate' },
+      })
+      expect(preview.eligible).toBeUndefined()
+      expect((await issue(app, lessonId, blockId, headers)).status).toBe(403)
+      return
+    }
     expect(await getState(app, lessonId, blockId, headers).then(readJson)).toMatchObject({
       eligible: false,
       issued: false,
@@ -325,12 +335,16 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
         q.correctChoiceIds,
       ]),
     )
-    const attempt = (value: typeof answers) =>
+    const attempt = async (value: typeof answers) =>
       app.handle(
         new Request(`http://localhost/members/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, {
           method: 'POST',
           headers: authHeaders,
-          body: JSON.stringify({ answers: value }),
+          body: JSON.stringify({
+            operationId: randomUUID(),
+            revision: await quizRevisionForTest(app, quizId),
+            answers: value,
+          }),
         }),
       )
     const first = content.questions[0]
@@ -531,7 +545,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect(state).toMatchObject({ eligible: true, issued: false, revoked: false })
   })
 
-  test('reemissão de registro existente auto-cura progresso ausente', async () => {
+  test('replay de registro existente preserva progresso ausente sem executar emissão ou prêmio', async () => {
     const { app, courses, entitlements, progress, certificates } = buildApp()
     const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
@@ -551,13 +565,14 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       completedAt: new Date('2026-06-02T12:00:00.000Z'),
       issuedAt: new Date('2026-06-02T12:00:00.000Z'),
       revokedAt: null,
+      workloadHours: null,
     })
     expect(await progress.listCompletedLessonIds(USER, courseId)).not.toContain(lessonId)
 
     const res = await issue(app, lessonId, blockId)
     expect(res.status).toBe(200)
     expect((await readJson(res)).certificate.serial).toBe('SZ-2026-0123456789ABCDEF')
-    expect(await progress.listCompletedLessonIds(USER, courseId)).toContain(lessonId)
+    expect(await progress.listCompletedLessonIds(USER, courseId)).not.toContain(lessonId)
   })
 
   test('certificado JÁ emitido com a aula aberta: o "Concluir aula" conclui (aula sem critério de seção)', async () => {
@@ -580,6 +595,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       completedAt: new Date('2026-06-02T12:00:00.000Z'),
       issuedAt: new Date('2026-06-02T12:00:00.000Z'),
       revokedAt: null,
+      workloadHours: null,
     })
 
     const res = await complete(app, lessonId)
@@ -587,7 +603,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect(await progress.listCompletedLessonIds(USER, courseId)).toContain(lessonId)
   })
 
-  test('na conta da EQUIPE, a aula reconhece o certificado emitido (antes ficava pendente para sempre)', async () => {
+  test('a prévia da equipe não emite certificado nem simula conquista de aluno', async () => {
     const { app, courses, entitlements, learningRepository } = buildApp()
     const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
@@ -642,17 +658,16 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     await complete(app, lessonIds[0])
     await complete(app, lessonIds[1])
     expect(await certificateRequirements()).toEqual({ servidor: false, tela: false })
-    expect((await issue(app, lessonId, blockId, staff)).status).toBe(200)
-    expect(await certificateRequirements()).toEqual({ servidor: true, tela: true })
-    // E o botão aceso conclui: a equipe é conferida pela MESMA régua bloco a bloco que vê (o
-    // vídeo, que é critério da seção, não aparece para ela e não pode recusar).
+    expect((await issue(app, lessonId, blockId, staff)).status).toBe(403)
+    expect(await certificateRequirements()).toEqual({ servidor: false, tela: false })
+    // A prévia continua sem certificado próprio e não pode concluir por esse caminho.
     const done = await app.handle(
       new Request(`http://localhost/members/lessons/${lessonId}/complete`, {
         method: 'POST',
         headers: staff,
       }),
     )
-    expect(done.status).toBe(200)
+    expect(done.status).toBe(403)
   })
 
   test('certificado REVOGADO conta como pego na aula sem critério de seção (reemitir devolve 410)', async () => {
@@ -674,6 +689,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       completedAt: new Date('2026-06-02T12:00:00.000Z'),
       issuedAt: new Date('2026-06-02T12:00:00.000Z'),
       revokedAt: new Date('2026-06-03T12:00:00.000Z'),
+      workloadHours: null,
     })
 
     const res = await complete(app, lessonId)
@@ -731,6 +747,117 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect(revoked).toMatchObject({ valid: false, revoked: true, studentName: 'Maria Silva' })
   })
 
+  test('carga horária: a emissão grava a do curso; mudar o curso depois não muda o certificado', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: USER, courseRef: slug })
+    const course = courses.courses.find((c) => c.id === courseId)
+    if (!course) throw new Error('curso não semeado')
+    course.workloadHours = 8
+    const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId)
+    await complete(app, lessonIds[0])
+    await complete(app, lessonIds[1])
+
+    const { certificate } = await issue(app, lessonId, blockId).then(readJson)
+    expect(certificate.workloadHours).toBe(8)
+
+    course.workloadHours = 20
+    expect((await validate(app, certificate.id).then(readJson)).workloadHours).toBe(8)
+    expect((await issue(app, lessonId, blockId).then(readJson)).certificate.workloadHours).toBe(8)
+  })
+
+  test('carga horária: certificado de antes do campo mostra a carga ATUAL do curso', async () => {
+    const { app, courses, certificates } = buildApp()
+    const { slug, courseId } = seedSampleCourse(courses)
+    const course = courses.courses.find((c) => c.id === courseId)
+    if (!course) throw new Error('curso não semeado')
+    const id = randomUUID()
+    certificates.rows.push({
+      id,
+      userId: USER,
+      accountId: USER,
+      courseId,
+      courseRef: slug,
+      serial: 'SZ-2026-AAAABBBBCCCCDDDD',
+      studentName: 'Maria Silva',
+      courseTitle: 'Curso Demo',
+      completedAt: new Date('2026-06-02T12:00:00.000Z'),
+      issuedAt: new Date('2026-06-02T12:00:00.000Z'),
+      revokedAt: null,
+      workloadHours: null,
+    })
+    expect((await validate(app, id).then(readJson)).workloadHours).toBe(1)
+    course.workloadHours = 15
+    expect((await validate(app, id).then(readJson)).workloadHours).toBe(15)
+  })
+
+  test('validação mostra quem ministrou (a assinatura de ministrante do bloco do curso)', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: USER, courseRef: slug })
+    const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId, {
+      signatures: [
+        { name: 'Helena Oliveira', role: 'company' },
+        {
+          name: 'Vivianne Lima C. Moura',
+          role: 'instructor',
+          credentials: 'Psicóloga Infantil / Neuropsicóloga\n CRP-04/19096 ',
+        },
+      ],
+    })
+    await complete(app, lessonIds[0])
+    await complete(app, lessonIds[1])
+    const { certificate } = await issue(app, lessonId, blockId).then(readJson)
+
+    expect((await validate(app, certificate.id).then(readJson)).instructor).toEqual({
+      name: 'Vivianne Lima C. Moura',
+      credentials: ['Psicóloga Infantil / Neuropsicóloga', 'CRP-04/19096'],
+    })
+  })
+
+  test('validação sem ministrante: assinaturas sem papel não inventam quem ministrou', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: USER, courseRef: slug })
+    const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId, {
+      signatures: [{ name: 'Helena Oliveira' }, { name: 'Júlio Felipe' }],
+    })
+    await complete(app, lessonIds[0])
+    await complete(app, lessonIds[1])
+    const { certificate } = await issue(app, lessonId, blockId).then(readJson)
+    expect((await validate(app, certificate.id).then(readJson)).instructor).toBeNull()
+  })
+
+  test('autoria: a formação do ministrante cabe em 2 linhas', async () => {
+    const { app, courses } = buildApp()
+    const { courseId, moduleId } = seedSampleCourse(courses)
+    const lessonId = randomUUID()
+    courses.lessons.push({
+      id: lessonId,
+      moduleId,
+      courseId,
+      slug: 'certificado-formacao',
+      title: 'Certificado',
+      sortOrder: 9,
+      estimatedMinutes: null,
+      isPublished: true,
+    })
+    const tooLong = await createBlock(app, lessonId, {
+      kind: 'certificate',
+      coursePhrase: 'concluiu o curso',
+      signatures: [{ name: 'Vivianne', role: 'instructor', credentials: 'Um\nDois\nTrês' }],
+    } as { kind: string })
+    expect(tooLong.status).toBe(400)
+    const ok = await createBlock(app, lessonId, {
+      kind: 'certificate',
+      coursePhrase: 'concluiu o curso',
+      signatures: [
+        { name: 'Vivianne', role: 'instructor', credentials: 'Psicóloga\nCRP-04/19096' },
+      ],
+    } as { kind: string })
+    expect(ok.status).toBeLessThan(300)
+  })
+
   test('id inexistente → valid:false (sem vazar)', async () => {
     const { app } = buildApp()
     const res = await validate(app, randomUUID())
@@ -756,7 +883,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect(body.certificate.studentName).toBe('André José')
   })
 
-  test('perfil kids sem autoridade de identidade não emite usando apelido ou nome da conta', async () => {
+  test('apelido no cabeçalho sem sessão Study não fornece autoridade para emitir certificado infantil', async () => {
     const { app, courses, entitlements } = buildApp()
     const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses, 'curso-kids')
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
@@ -766,8 +893,8 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
 
     const headers = { ...authHeaders, 'x-auth-profile-name': 'Lulu' }
     const response = await issue(app, lessonId, blockId, headers)
-    expect(response.status).toBe(503)
-    expect(await response.json()).toMatchObject({ error: { code: 'PROFILE_IDENTITY_UNAVAILABLE' } })
+    expect(response.status).toBe(401)
+    expect(await response.json()).toMatchObject({ error: { code: 'UNAUTHORIZED' } })
   })
 
   test('autoria bloqueia mais de um bloco certificado por curso', async () => {

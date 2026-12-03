@@ -12,6 +12,48 @@ afterAll(() => {
 })
 
 describe('gatewayFetchHmac', () => {
+  test('does not forward signed private actors through a 307 redirect', async () => {
+    let targetRequests = 0
+    const target = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch() {
+        targetRequests++
+        return Response.json({ leaked: true })
+      },
+    })
+    const origin = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch() {
+        return new Response(null, {
+          status: 307,
+          headers: { location: `${target.url}unexpected-destination` },
+        })
+      },
+    })
+    try {
+      // Only replace the configured test host. Redirect handling remains native fetch.
+      globalThis.fetch = Object.assign(
+        (input: RequestInfo | URL, init?: RequestInit) =>
+          realFetch(new URL(new URL(String(input)).pathname, origin.url), init),
+        { preconnect: realFetch.preconnect },
+      )
+      const gateway = createGatewayModule({} as never)
+      const result = await gateway.gatewayFetchHmac(
+        '/members/internal/free-creations/learner/list',
+        {
+          method: 'POST',
+          body: { actor: { sessionId: 'private-study-session' }, input: { tool: 'molda' } },
+        },
+      )
+      expect(result.status).toBe(503)
+      expect(targetRequests).toBe(0)
+    } finally {
+      globalThis.fetch = realFetch
+      await Promise.all([origin.stop(true), target.stop(true)])
+    }
+  })
   test('propagates caller withdrawal to the signed transport', async () => {
     const entered = Promise.withResolvers<AbortSignal>()
     globalThis.fetch = Object.assign(

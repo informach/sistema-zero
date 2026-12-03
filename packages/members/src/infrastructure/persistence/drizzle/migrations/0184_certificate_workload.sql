@@ -1,0 +1,4 @@
+ALTER TABLE "members"."certificates_issued" ADD COLUMN "workload_hours" smallint;--> statement-breakpoint
+ALTER TABLE "members"."courses" ADD COLUMN "workload_hours" smallint DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."certificates_issued" ADD CONSTRAINT "certificates_issued_workload_hours_check" CHECK ("members"."certificates_issued"."workload_hours" is null or "members"."certificates_issued"."workload_hours" between 1 and 200);--> statement-breakpoint
+ALTER TABLE "members"."courses" ADD CONSTRAINT "courses_workload_hours_check" CHECK ("members"."courses"."workload_hours" between 1 and 200);

@@ -1,0 +1,75 @@
+{
+  "at": "2026-11-30T20:08:20.044Z",
+  "state": "PREPARED_ONLY_WAIT_CODE_DEPLOYMENT",
+  "slug": "como-ajudar-seu-filho-autista-nas-frustracoes",
+  "title": "Como ajudar seu filho autista a lidar com frustrações e evitar crises",
+  "environmentCourseIds": {
+    "production": "a7a54037-60a3-5f81-aea4-d1ed6c95856b",
+    "staging": "45da87d0-c2d2-400c-889d-5d4bbe1c868f"
+  },
+  "workloadHours": 1,
+  "userCorrection": "1hora; a imagem de referência mostra2horas, substituídas pela correção explícita posterior.",
+  "signatures": [
+    {
+      "name": "Helena Oliveira",
+      "role": "company",
+      "image": "Preservar assinatura institucional atual conferida por ambiente."
+    },
+    {
+      "name": "Vivianne Lima C. Moura",
+      "role": "instructor",
+      "credentials": "Psicóloga Infantil / Neuropsicóloga\nCRP-04/19096",
+      "image": "Usar PNG original enviado pela usuária."
+    }
+  ],
+  "bodyText": "Conheceu como entender a crise como comunicação e o que fazer antes, durante e depois dela.",
+  "assets": [
+    {
+      "kind": "instructorSignature",
+      "source": "C:/Users/tocha/Downloads/assinatura-vivianne.png",
+      "preparedFile": "C:/Users/tocha/projects/sistema-zero/docs/aulas-interativas/pais/como-ajudar-seu-filho-autista-nas-frustracoes/assinaturas/vivianne-lima.png",
+      "bytes": 63609,
+      "sha256": "f64d993b3ec484ea1a919f3b96312385891393697630beea7d311d8562dc4242",
+      "width": 600,
+      "height": 144,
+      "modified": false
+    },
+    {
+      "kind": "background",
+      "source": "C:/Users/tocha/Downloads/fundo-certificado-frustracoes-sem-publico.png",
+      "preparedFile": "C:/Users/tocha/projects/sistema-zero/docs/aulas-interativas/pais/como-ajudar-seu-filho-autista-nas-frustracoes/certificado-fundo-2026-11-30.png",
+      "bytes": 1468521,
+      "sha256": "37996e52df6f753b31ee2b0dc9a0b11cb1269abfa5bd1f9f49456822aa6000cc",
+      "width": 1491,
+      "height": 1055,
+      "modified": false
+    }
+  ],
+  "referenceImage": "C:/Users/tocha/Downloads/image-1796069197407.jpg",
+  "dynamicFields": "Student name, dates, serial and QR remain per issued certificate; never copy demonstration person or serial.",
+  "constraints": {
+    "codeFirst": true,
+    "productionAndStaging": true,
+    "oneCourseAtATime": true,
+    "heavyRendering": "GitHub only",
+    "noProgressChanges": true
+  },
+  "remoteCourseChanges": false,
+  "preparation": {
+    "productionLessonId": "7c644260-9b91-5284-a463-1409203c3fb1",
+    "stagingLessonId": "35228715-28f4-40f3-92d4-da784dc9aa8a",
+    "productionBlockId": "b3607aaa-2e50-527e-acfa-b7233a38e4c3",
+    "stagingBlockId": "1f04106a-8280-5caf-a770-3b80ceed9f2b",
+    "readOnlyAdminSessions": "Ready in tabs6production and7staging",
+    "baselineComparison": "Draft andpublished match except plannedVideos metadata; plannedIDs match current video blocks. No other content edits needed.",
+    "preview": {
+      "run": 46503892385,
+      "source": "8be7d0fd36d916435dea8dc5baa157e35f54480d",
+      "result": "success",
+      "visualInspection": "Passed; background andsignatures correspond to supplied originals; text/QR clear and1hour correct.",
+      "pdf": "output/pdf/certificado-frustracoes-preview/certificado-frustracoes-previa.pdf",
+      "png": "output/pdf/certificado-frustracoes-preview/certificado-frustracoes-previa.png",
+      "validity": "Preview only, no certificate issuance or remote course edits."
+    }
+  }
+}

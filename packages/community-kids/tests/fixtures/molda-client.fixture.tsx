@@ -22,11 +22,13 @@ let query = new URLSearchParams()
 let localAssets: MoldaAsset[] = []
 let failMoldaPersistence = false
 let paletteBridgeDetaches = 0
+let observePaletteWork: ((work: Promise<void>) => void) | undefined
 afterEach(() => {
   globalThis.fetch = originalFetch
   query = new URLSearchParams()
   localAssets = []
   failMoldaPersistence = false
+  observePaletteWork = undefined
 })
 /** O adapter que o host entregou ao último `<MoldaApp>` montado. */
 let lastAdapter: MoldaHostAdapter | undefined
@@ -122,9 +124,34 @@ mock.module('@sistemazero/pinta', () => ({
   createPaletteLibraryStore: (
     ...args: Parameters<typeof actualPinta.createPaletteLibraryStore>
   ) => {
+    const observe = observePaletteWork,
+      persistence = args[0]
+    if (
+      observe &&
+      persistence &&
+      'syncPaletteLibrary' in persistence &&
+      typeof persistence.syncPaletteLibrary === 'function'
+    ) {
+      const sync = persistence.syncPaletteLibrary
+      Object.assign(persistence, {
+        syncPaletteLibrary: () => {
+          const work = (async () => {
+            await sync.call(persistence)
+          })()
+          observe(work)
+          return work
+        },
+      })
+    }
     const store = originalCreatePaletteLibraryStore(...args)
     const attach = store.getState().attachPersistence
+    const load = store.getState().load
     store.setState({
+      load: () => {
+        const work = load()
+        observe?.(work)
+        return work
+      },
       attachPersistence: () => {
         const detach = attach()
         return () => {
@@ -413,6 +440,12 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
   // Quem leu sem o protocolo novo: no CI esta conferência falhou uma vez (23/11/2026) e não
   // reproduziu aqui. Se voltar a falhar, o recado mostra o caminho e o perfil de cada leitura.
   const legadas: string[] = []
+  const started = Promise.withResolvers<void>(),
+    response = Promise.withResolvers<void>(),
+    work: Promise<void>[] = []
+  observePaletteWork = (task) => {
+    work.push(task)
+  }
   const localSlots = () => namespaces.length
   globalThis.fetch = Object.assign(
     async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -421,6 +454,10 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
         reads.push(path)
         if (!path.endsWith('?paletteWrite=palette-cas-v1'))
           legadas.push(`${path} (perfil ${new Headers(init?.headers).get('x-sz-viewer') ?? '?'})`)
+        if (path.endsWith('?paletteWrite=palette-cas-v1')) {
+          started.resolve()
+          await response.promise
+        }
         return Response.json(
           path.includes('paletteWrite=')
             ? {
@@ -448,9 +485,7 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
   const view = render(renderHost(viewer))
   try {
     await screen.findByTestId('molda-opened')
-    await waitFor(() =>
-      expect(reads.some((path) => path.endsWith('?paletteWrite=palette-cas-v1'))).toBe(true),
-    )
+    await started.promise
     const mountedSlots = localSlots(),
       priorStore = lastAdapter?.paletteLibrary
     view.rerender(renderHost(null))
@@ -461,11 +496,17 @@ test('a biblioteca Pinta no editor negocia no perfil eleito e trocar a política
       colors: ['', '#abcdef', ...Array<string>(14).fill('')],
     })
     expect(color?.name).toBe('Offline após a troca')
+    response.resolve()
+    await Promise.allSettled(work)
+    await after?.getState().load()
+    expect(after?.getState().palettes.some((palette) => palette.id === color?.id)).toBe(true)
     expect(localSlots()).toBe(mountedSlots)
     expect(reads.length).toBeGreaterThan(0)
     expect(legadas).toEqual([])
   } finally {
+    response.resolve()
     view.unmount()
+    await Promise.allSettled(work)
     globalThis.indexedDB = originalIdb
   }
 })

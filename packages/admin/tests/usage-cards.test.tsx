@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { SubjectToolUsageSchema } from '@sistemazero/core/learning-identity/tool-usage'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
   CourseProgressCard,
@@ -6,20 +7,28 @@ import {
   ToolUsageGrid,
 } from '../src/components/members/usage-cards'
 import { relativeDayLabel } from '../src/lib/format'
-import type { LearnerToolUsageView } from '../src/lib/tool-usage'
 
 /**
  * O cartão do Molda em "Ferramentas e comunidades" (06/09): criações na nuvem + última
- * atividade, e a grade não cai quando o members ainda não manda o campo.
+ * atividade; a grade distingue indisponibilidade de contagem conhecida.
  */
-const learner: LearnerToolUsageView = {
-  userId: 'u1',
+const learner = SubjectToolUsageSchema.parse({
+  subject: { kind: 'learner_profile', profileId: '10000000-0000-4000-8000-000000000001' },
   pensa: { projects: 0, projectsCompleted: 0, lastActivityAt: null },
   pinta: { drawings: 0, deliveries: 0, lastActivityAt: null },
   estudio: { creations: 0, deliveries: 0, lastActivityAt: null },
+  molda: null,
   clube: null,
   mural: null,
-}
+  states: {
+    pensa: 'known',
+    pinta: 'known',
+    estudio: 'known',
+    molda: 'unavailable',
+    clube: 'unavailable',
+    mural: 'unavailable',
+  },
+})
 
 test('curso feito pelo responsável recebe o selo Pais', () => {
   const html = renderToStaticMarkup(
@@ -61,7 +70,7 @@ describe('cartão do Molda na ficha do aluno', () => {
     expect(many).toContain(`última atividade em ${label}`)
   })
 
-  test('members sem o campo `molda` (versão antiga): "Indisponível agora", e a grade não cai', () => {
+  test('Molda indisponível explicitamente não vira zero; Pinta conhecido continua visível', () => {
     const html = renderToStaticMarkup(
       <ToolUsageGrid
         usage={learner}
@@ -78,20 +87,33 @@ describe('cartão do Molda na ficha do aluno', () => {
   test('com o campo, a grade mostra o número', () => {
     const html = renderToStaticMarkup(
       <ToolUsageGrid
-        usage={{ ...learner, molda: { creations: 2, lastActivityAt: null } }}
+        usage={SubjectToolUsageSchema.parse({
+          ...learner,
+          molda: { creations: 2, deliveries: 0, lastActivityAt: null },
+          states: { ...learner.states, molda: 'known' },
+        })}
         owned={[{ kind: 'molda', name: 'Molda' }]}
       />,
     )
     expect(html).toContain('2 criações na nuvem')
-    // Members anterior às entregas do bloco de Molda: sem a contagem, e sem "undefined".
-    expect(html).not.toContain('entrega')
+    expect(html).toContain('0 entregas')
     expect(html).not.toContain('undefined')
+    // Compatibilidade do cartão isolado: a grade qualificada não recebe esse DTO antigo.
+    const legacy = renderToStaticMarkup(
+      <MoldaUsageCard name="Molda" usage={{ creations: 2, lastActivityAt: null }} />,
+    )
+    expect(legacy).toContain('2 criações na nuvem')
+    expect(legacy).not.toContain('entrega')
   })
 
   test('com as entregas do bloco de aula, o cartão as mostra como o do Pinta', () => {
     const html = renderToStaticMarkup(
       <ToolUsageGrid
-        usage={{ ...learner, molda: { creations: 2, deliveries: 1, lastActivityAt: null } }}
+        usage={SubjectToolUsageSchema.parse({
+          ...learner,
+          molda: { creations: 2, deliveries: 1, lastActivityAt: null },
+          states: { ...learner.states, molda: 'known' },
+        })}
         owned={[{ kind: 'molda', name: 'Molda' }]}
       />,
     )

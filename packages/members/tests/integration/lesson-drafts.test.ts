@@ -14,13 +14,22 @@ import {
 } from '@sistemazero/core/learning'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const OUTRO = '22222222-2222-2222-2222-222222222222'
 const REVISION = '12345678901234567890123456789012'
 const impressao = (letra: string) => `v1:${letra.repeat(64)}`
+/** Um projeto de verdade do Estúdio (tipo, modo e os três arquivos), como o navegador o envia. */
+const projetoDoEstudio = (name: string) => ({
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+  formatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+  mode: 'blocks',
+  name,
+  files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+})
 const MODELO = sceneToJson(
   createLessonSceneDocument({
     start: { kind: 'template', templateId: 'nave' },
@@ -73,7 +82,7 @@ function setup(
           content: {
             kind: 'studio',
             purpose: 'submission',
-            initialProject: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION },
+            initialProject: projetoDoEstudio('Jogo da aula') as never,
           },
         },
     {
@@ -137,16 +146,23 @@ function setup(
     agora = new Date(agora.getTime() + minutos * 60_000)
     env.clockRef.now = agora
   }
-  const enviar = (fingerprint?: string) =>
-    molda
+  /** A entrega como o bloco a faz hoje: nonce da operação + a revisão publicada do bloco. */
+  const enviar = async (fingerprint?: string) => {
+    const comando = {
+      operationId: randomUUID(),
+      revision: await lessonBlockRevisionForTest(env.app, projeto),
+      ...(fingerprint ? { fingerprint } : {}),
+    }
+    return molda
       ? request(`/lessons/${lessonId}/blocks/${projeto}/molda-submission`, 'POST', {
+          ...comando,
           scene: MODELO,
-          ...(fingerprint ? { fingerprint } : {}),
         })
       : request(`/lessons/${lessonId}/blocks/${projeto}/studio-submission`, 'POST', {
-          project: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION, name: 'Meu jogo', files: {} },
-          ...(fingerprint ? { fingerprint } : {}),
+          ...comando,
+          project: projetoDoEstudio('Meu jogo'),
         })
+  }
   const tool = molda ? 'lesson-molda' : 'lesson-studio'
   const formatVersion = molda ? 2 : STUDIO_PROJECT_FORMAT_VERSION
   /** Reserva + confirma o rascunho do bloco (o PUT no R2 é do BFF; aqui não importa). */

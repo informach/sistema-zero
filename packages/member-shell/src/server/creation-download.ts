@@ -1,4 +1,5 @@
 import 'server-only'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import {
   canReadStudioSealedStorage,
   isStudioSealedObjectKey,
@@ -8,6 +9,10 @@ import {
   StudioSealedReceiptSchema,
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import {
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
+} from '@sistemazero/core/learning-identity'
 import type { CreationDownloadTicketView, CreationDownloadUrlView } from '../lib/types'
 import type { r2PresignGetUgc } from './r2'
 
@@ -34,14 +39,28 @@ export async function signCreationDownload(
   presignGet: typeof r2PresignGetUgc,
   ticket: CreationDownloadTicketView,
   studioReader?: { reader: string; locator: StudioSealedLocator },
+  canonicalSubject?: LearningStorageIdentity,
 ): Promise<CreationDownloadUrlView> {
+  const identity = canonicalSubject && LearningStorageIdentitySchema.parse(canonicalSubject),
+    prefix = identity ? `subject-creations/v1/${identity.kind}/` : '',
+    physical = (key: string) => {
+      if (!identity) return key
+      if (
+        !key.startsWith(prefix) ||
+        canonicalCreationObjectKey(identity, key.slice(prefix.length)) !== key
+      )
+        throw new StudioStorageDownloadError()
+      return key.slice(prefix.length)
+    },
+    project = (key: string) => (identity ? canonicalCreationObjectKey(identity, key) : key)
   const sourceParts = ticket.parts ?? []
-  const sealed = isStudioSealedObjectKey(ticket.storageKey)
+  const sealed = isStudioSealedObjectKey(physical(ticket.storageKey))
+  for (const part of sourceParts) physical(part.storageKey)
   let studioSealReceipt: StudioSealedReceipt | undefined
   if (
     sealed ||
     ticket.studioSealReceipt !== undefined ||
-    sourceParts.some((part) => isStudioSealedObjectKey(part.storageKey))
+    sourceParts.some((part) => isStudioSealedObjectKey(physical(part.storageKey)))
   ) {
     const receipt = StudioSealedReceiptSchema.safeParse(ticket.studioSealReceipt)
     if (
@@ -57,12 +76,13 @@ export async function signCreationDownload(
     }
     const { locator } = studioReader
     if (
-      ticket.storageKey !== studioSealedBlobKey(locator, receipt.data.nonce, 'sealed') ||
+      ticket.storageKey !== project(studioSealedBlobKey(locator, receipt.data.nonce, 'sealed')) ||
       sourceParts.some(({ storageKey, ...reference }) => {
         const part = StudioSealedPartRefSchema.safeParse(reference)
         return (
           !part.success ||
-          storageKey !== studioSealedBlobKey(locator, part.data.nonce, 'sealed', part.data.hash)
+          storageKey !==
+            project(studioSealedBlobKey(locator, part.data.nonce, 'sealed', part.data.hash))
         )
       })
     ) {
@@ -92,6 +112,9 @@ export async function signCreationDownload(
     bytes: ticket.bytes,
     item: ticket.summary,
     parts,
+    ...(ticket.pintaLessonStorage === undefined
+      ? {}
+      : { pintaLessonStorage: ticket.pintaLessonStorage }),
     ...(studioSealReceipt ? { studioSealReceipt } : {}),
     // O relógio do servidor agora: corrige o do aparelho quando o rascunho da aula decide
     // qual versão é a mais nova (a da conta tem `syncedAt` do servidor).

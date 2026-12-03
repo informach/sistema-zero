@@ -64,6 +64,8 @@ export class QuoteOfferService {
     // Disponibilidade é AUTORITATIVA aqui: a cotação é o gate de cobrança do funil,
     // então oferta pausada/draft/arquivada (ou fora da janela) não gera preço a cobrar.
     if (!offer.isAvailable()) throw new OfferNotAvailableError()
+    if (offer.content?.commerceModel === 'family_v2')
+      throw new OfferNotAvailableError('Esta oferta exige a cotação familiar por componentes.')
     const { audience, resolved } = await this.assertDeliverable(offer)
 
     const priceCents = offer.priceCents

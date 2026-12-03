@@ -2,11 +2,9 @@ import { randomUUID } from 'node:crypto'
 import type { Logger } from '@sistemazero/core/logging'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type {
-  HubAuthorActivity,
   HubGateway,
   PlayCheckResult,
   PublicGameItem,
-  ShowcaseByAuthorItem,
 } from '../../domain/ports/hub-gateway.port'
 
 export interface HubHttpGatewayOptions {
@@ -30,9 +28,7 @@ export interface HubHttpGatewayOptions {
  * reescrita do gateway).
  */
 const GRANT_PATH = '/hub/webhooks/grant'
-const SHOWCASE_BY_AUTHORS_PATH = '/hub/internal/showcase-by-authors'
 const SHOWCASE_BY_AUTHOR_PATH = '/hub/internal/showcase-by-author'
-const ACTIVITY_BY_AUTHORS_PATH = '/hub/internal/activity-by-authors'
 const PLAY_CHECK_PATH = '/hub/internal/play-check'
 const DEFAULT_TIMEOUT_MS = 4_000
 
@@ -52,7 +48,7 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const now = opts.now ?? (() => new Date())
 
   return {
-    async canUseAdultShowcase(userId: string, accountId: string) {
+    async canUseAdultShowcase(userId: string, accountId: string, window?: { signal: AbortSignal }) {
       try {
         const path = '/hub/internal/adult-community-access'
         const rawBody = JSON.stringify({ userId, accountId })
@@ -66,7 +62,9 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
           body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
+          signal: window
+            ? AbortSignal.any([window.signal, AbortSignal.timeout(timeoutMs)])
+            : AbortSignal.timeout(timeoutMs),
         })
         if (!response.ok) return null
         const body: unknown = await response.json()
@@ -124,56 +122,6 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
       }
     },
 
-    async listShowcaseByAuthors(
-      authorIds: string[],
-      from: Date,
-      to: Date,
-    ): Promise<ShowcaseByAuthorItem[] | null> {
-      try {
-        const rawBody = JSON.stringify({
-          authorIds,
-          from: from.toISOString(),
-          to: to.toISOString(),
-        })
-        const ts = Math.floor(now().getTime() / 1000)
-        const signature = signHmac(
-          opts.hmacSecret,
-          canonicalHmacMessage({ method: 'POST', path: SHOWCASE_BY_AUTHORS_PATH, body: rawBody }),
-          ts,
-        )
-        const res = await doFetch(`${base}${SHOWCASE_BY_AUTHORS_PATH}`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-signature': `t=${ts},v1=${signature}`,
-          },
-          body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-        if (!res.ok) {
-          opts.logger?.warn('hub.showcase_by_authors_failed', { status: res.status })
-          return null
-        }
-        const body = (await res.json()) as { items?: unknown }
-        if (!Array.isArray(body.items)) return null
-        return body.items
-          .filter((i): i is Record<string, unknown> => Boolean(i) && typeof i === 'object')
-          .map((i) => ({
-            authorId: typeof i.authorId === 'string' ? i.authorId : '',
-            title: typeof i.title === 'string' ? i.title : '',
-            playId: typeof i.playId === 'string' ? i.playId : null,
-            createdAt: typeof i.createdAt === 'string' ? i.createdAt : '',
-          }))
-          .filter((i) => i.authorId !== '')
-      } catch (error) {
-        // Best-effort: o report degrada SEM a lista de jogos (games: null).
-        opts.logger?.warn('hub.showcase_by_authors_error', {
-          error: error instanceof Error ? error.message : String(error),
-        })
-        return null
-      }
-    },
-
     async listShowcaseByAuthor(
       profileId: string,
       limit: number,
@@ -218,52 +166,6 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
       } catch (error) {
         // Best-effort: o perfil público degrada SEM a seção de jogos (games: []).
         opts.logger?.warn('hub.showcase_by_author_error', {
-          error: error instanceof Error ? error.message : String(error),
-        })
-        return null
-      }
-    },
-
-    async listActivityByAuthors(authorIds: string[]): Promise<HubAuthorActivity[] | null> {
-      try {
-        const rawBody = JSON.stringify({ authorIds })
-        const ts = Math.floor(now().getTime() / 1000)
-        const signature = signHmac(
-          opts.hmacSecret,
-          canonicalHmacMessage({ method: 'POST', path: ACTIVITY_BY_AUTHORS_PATH, body: rawBody }),
-          ts,
-        )
-        const res = await doFetch(`${base}${ACTIVITY_BY_AUTHORS_PATH}`, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            'x-signature': `t=${ts},v1=${signature}`,
-          },
-          body: rawBody,
-          signal: AbortSignal.timeout(timeoutMs),
-        })
-        if (!res.ok) {
-          opts.logger?.warn('hub.activity_by_authors_failed', { status: res.status })
-          return null
-        }
-        const body = (await res.json()) as { items?: unknown }
-        if (!Array.isArray(body.items)) return null
-        return body.items
-          .filter((i): i is Record<string, unknown> => Boolean(i) && typeof i === 'object')
-          .map((i) => ({
-            authorId: typeof i.authorId === 'string' ? i.authorId : '',
-            clubThreads: typeof i.clubThreads === 'number' ? i.clubThreads : 0,
-            clubComments: typeof i.clubComments === 'number' ? i.clubComments : 0,
-            lastClubActivityAt:
-              typeof i.lastClubActivityAt === 'string' ? i.lastClubActivityAt : null,
-            showcasePublished: typeof i.showcasePublished === 'number' ? i.showcasePublished : 0,
-            showcasePlays: typeof i.showcasePlays === 'number' ? i.showcasePlays : 0,
-            lastShowcaseAt: typeof i.lastShowcaseAt === 'string' ? i.lastShowcaseAt : null,
-          }))
-          .filter((i) => i.authorId !== '')
-      } catch (error) {
-        // Best-effort: os cartões de Clube/Mural degradam p/ "indisponível".
-        opts.logger?.warn('hub.activity_by_authors_error', {
           error: error instanceof Error ? error.message : String(error),
         })
         return null
@@ -319,13 +221,7 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
 /** No-op (sem `HUB_BASE_URL` — dev/local ou hub não configurado): não notifica nada. */
 export const noopHubGateway: HubGateway = {
   async notifyAccessChanged() {},
-  async listShowcaseByAuthors() {
-    return null
-  },
   async listShowcaseByAuthor() {
-    return null
-  },
-  async listActivityByAuthors() {
     return null
   },
   async checkPlay() {

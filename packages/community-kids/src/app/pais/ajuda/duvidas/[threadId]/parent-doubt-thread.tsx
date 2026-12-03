@@ -2,9 +2,10 @@
 
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
+import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { ArrowLeft, Send } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { TeacherThreadView } from '@/lib/types'
@@ -37,6 +38,7 @@ export function ParentDoubtThread({
   const [thread, setThread] = useState<TeacherThreadView | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'notfound' | 'error'>('loading')
   const [reply, setReply] = useState('')
+  const pendingReply = useRef(new PendingLearningOperation())
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -64,16 +66,18 @@ export function ParentDoubtThread({
     if (!body || sending) return
     setSending(true)
     setError(null)
+    const operation = pendingReply.current.capture(`conversation:${threadId}`, { body })
     try {
       const updated = await apiSend<TeacherThreadView>(
         `/api/members/teacher-threads/${encodeURIComponent(threadId)}/messages`,
         'POST',
-        { body },
+        { id: operation.operationId, body },
       )
+      pendingReply.current.confirmed(operation.operationId)
       setThread(updated)
       setReply('')
     } catch {
-      setError('Não consegui enviar agora. Seu texto ficou aqui para você tentar de novo.')
+      setError('Não consegui confirmar o envio agora. Seu texto ficou aqui para tentar de novo.')
     } finally {
       setSending(false)
     }

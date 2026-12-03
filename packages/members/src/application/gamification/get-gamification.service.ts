@@ -28,10 +28,18 @@ import { type FamilyTierReader, outsideRankingByFamilyTier } from './general-ran
  */
 export class GetGamificationService {
   constructor(
-    private readonly repo: GamificationRepository,
+    private readonly repo: Pick<
+      GamificationRepository,
+      | 'getProfile'
+      | 'listBadges'
+      | 'getRanking'
+      | 'listQualifyingJourneySlots'
+      | 'getStudioUnlockRevision'
+      | 'hasActiveAudienceAccess'
+    >,
     private readonly clock: () => Date,
     private readonly kidsJourney: Pick<KidsJourneyQueryService, 'get' | 'staffPreview'>,
-    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'>,
+    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'> | undefined,
     private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
     /** Chaves dos pais: sem elas (testes antigos), nada é filtrado. */
     private readonly parentControls?: Pick<ParentControlsService, 'forChild'>,
@@ -59,10 +67,8 @@ export class GetGamificationService {
     }
     // Uma falha ao ler as chaves dos pais derruba a leitura inteira: liberar a IA sem saber se
     // os pais a desligaram seria pior do que a tela pedir para tentar de novo.
-    const [kids, controls] = await Promise.all([
-      this.kidsJourney.get({ userId, accountId }),
-      this.parentControls?.forChild(userId) ?? null,
-    ])
+    const kids = await this.kidsJourney.get({ userId, accountId }),
+      controls = await (this.parentControls?.forChild(userId) ?? null)
     const view = await this.read(userId, accountId, captured, kids)
     // As conquistas da Jornada ficam como são (o Zappy conquistado continua conquistado); quem
     // usa IA confere `parentControls.aiChat` (BFF e telas) e o servidor confere de novo.
@@ -73,6 +79,7 @@ export class GetGamificationService {
   async inspect(inputUserId: string, audience: CourseAudience): Promise<GamificationMeView> {
     const userId = audience === 'kids' ? IdentityUuidSchema.parse(inputUserId) : inputUserId
     if (audience !== 'kids') return this.read(userId, userId, { audience }, null)
+    if (!this.kidsProfiles) throw new KidsJourneyUnavailableError()
     const kids = (await this.kidsProfiles.getMany([userId])).get(userId)
     if (!kids) throw new KidsJourneyUnavailableError()
     // Ranking is deliberately absent: no account identity is fabricated for this inspection.
@@ -92,18 +99,22 @@ export class GetGamificationService {
     // um membro da equipe que TAMBÉM comprou um curso se via ranqueado entre os clientes.
     const now = this.clock()
     const wantsRanking = opts.withRanking && !opts.privileged && accountId !== null
-    const [profile, badges, ranking, qualifying, studioUnlockRevision, journey] = await Promise.all(
-      [
-        this.repo.getProfile(userId, opts.audience),
-        this.repo.listBadges(userId, opts.audience),
-        wantsRanking ? this.repo.getRanking(userId, accountId!, opts.audience, now) : null,
-        opts.audience === 'adult' ? this.repo.listQualifyingJourneySlots(userId, 'adult') : null,
+    // Um consumidor transacional rearma seu orçamento imediatamente antes de cada SQL.
+    const profile = await this.repo.getProfile(userId, opts.audience),
+      badges = await this.repo.listBadges(userId, opts.audience),
+      ranking = wantsRanking
+        ? await this.repo.getRanking(userId, accountId!, opts.audience, now)
+        : null,
+      qualifying =
+        opts.audience === 'adult'
+          ? await this.repo.listQualifyingJourneySlots(userId, 'adult')
+          : null,
+      studioUnlockRevision =
         opts.audience === 'kids'
-          ? this.repo.getStudioUnlockRevision(userId, opts.audience).catch(() => null)
-          : Promise.resolve(null),
-        opts.audience === 'adult' ? this.adultJourney?.get(userId, opts.privileged) : null,
-      ],
-    )
+          ? await this.repo.getStudioUnlockRevision(userId, opts.audience).catch(() => null)
+          : null,
+      journey =
+        opts.audience === 'adult' ? await this.adultJourney?.get(userId, opts.privileged) : null
     // Sem posição: se é o degrau da família (a conta só com a instituição e/ou o plano pelo código),
     // a tela do perfil diz que o ranking geral não faz parte deste espaço, sem convite a praticar.
     const rankingAccount = wantsRanking && !ranking ? accountId : null

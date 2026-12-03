@@ -1,0 +1,159 @@
+import { ForbiddenError } from '@sistemazero/core/http'
+import type { CourseAudience, ModuleWithLessons } from '../../domain/course/course'
+import { LearningConflictError } from '../../domain/learning/learning.errors'
+import type { CourseRatingUpsert } from '../../domain/ports/course-rating-repository.port'
+import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type { LearningCourseRatingRepository } from '../../domain/ports/learning-course-rating-repository.port'
+import type { LearningCourseStateReader } from '../../domain/ports/learning-course-state-reader.port'
+import { computeProgress, resolveContinueLesson } from '../../domain/progress/progress'
+import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
+import {
+  type AccessView,
+  type CourseDetailView,
+  resolveSalesPageUrl,
+  toCourseDetailViewWithAccess,
+  toCourseProgressView,
+  toCourseRatingView,
+} from '../mappers/views'
+import type {
+  AuthorizedLearningCourse,
+  LearningCourseAuthorization,
+  LearningCourseRequest,
+} from './learning-course-authorization'
+
+export interface CourseContentPreviewView {
+  viewMode: 'content_preview'
+  id: string
+  slug: string
+  title: string
+  subtitle: string | null
+  description: string | null
+  coverImageUrl: string | null
+  audience: CourseAudience
+  access: AccessView
+  /** Sem sujeito de estudo: nenhum progresso, opinião ou marco é simulado. */
+  progress: null
+  myRating: null
+  continueLessonId: null
+  modules: ModuleWithLessons[]
+  salesPageUrl: string | null
+}
+export type NativeLearningCourseView =
+  | (CourseDetailView & {
+      viewMode: 'study'
+      ratingState: 'known' | 'classification_pending'
+      accessPeriod: AuthorizedLearningCourse['period']
+    })
+  | CourseContentPreviewView
+
+/** Projeção de curso sobre fatos nativos; prévia de conteúdo fica separada dos dados privados. */
+export class LearnerCourseService {
+  constructor(
+    private readonly deps: {
+      authorization: Pick<LearningCourseAuthorization, 'course'>
+      state: LearningCourseStateReader
+      catalogue: Pick<CourseRepository, 'findOutline' | 'findCourseById'>
+      ratings: LearningCourseRatingRepository
+    },
+  ) {}
+  async detail(
+    request: LearningCourseRequest,
+    slug: string,
+    audience?: CourseAudience,
+  ): Promise<NativeLearningCourseView> {
+    const scope = await this.deps.authorization.course(request, { kind: 'slug', slug }, audience),
+      { course } = scope
+    if (scope.mode === 'content_preview') {
+      const modules = await this.deps.catalogue.findOutline(course.id, { publishedOnly: true }),
+        latest = await this.deps.catalogue.findCourseById(course.id)
+      if (!latest || latest.version !== course.version) throw new LearningConflictError()
+      scope.assertCurrent()
+      return {
+        viewMode: 'content_preview',
+        id: course.id,
+        slug: course.slug,
+        title: course.title,
+        subtitle: course.subtitle,
+        description: course.description,
+        coverImageUrl: course.coverImageUrl,
+        audience: course.audience,
+        access: scope.access,
+        progress: null,
+        myRating: null,
+        continueLessonId: null,
+        modules,
+        salesPageUrl: resolveSalesPageUrl(course),
+      }
+    }
+    const state = await this.deps.state.read(scope.context, course.id)
+    if (state.course.id !== course.id || state.course.version !== course.version)
+      throw new LearningConflictError()
+    const completed = new Set(state.completedLessonIds),
+      lessonIds = state.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
+      locked = scope.liveLessonIds
+        ? new Set(lessonIds.filter((id) => !scope.liveLessonIds?.has(id)))
+        : lockedLessonSetForCourse(course, lessonIds, completed, false),
+      view = toCourseDetailViewWithAccess(
+        course,
+        state.modules,
+        completed,
+        scope.access,
+        toCourseProgressView(
+          computeProgress(state.completedLessons, state.totalLessons),
+          state.lastCompletedAt,
+        ),
+        resolveContinueLesson(state.modules, completed, state.lastAccess?.lessonId ?? null, locked),
+        state.rating.rating,
+        locked,
+        state.claimedUnitIds,
+      )
+    scope.assertCurrent()
+    return {
+      ...view,
+      viewMode: 'study',
+      accessPeriod: scope.period,
+      ratingState: state.rating.classificationReasons.length ? 'classification_pending' : 'known',
+      ...(scope.curriculum ? { curriculum: scope.curriculum } : {}),
+      ...(scope.accessReason ? { accessReason: scope.accessReason } : {}),
+      careerLock: { locked: false },
+      ...(state.milestones ? { milestones: state.milestones } : {}),
+      materialLessonIds: state.materialLessonIds.filter((id) => !locked.has(id)),
+      showcaseLessonId: state.showcaseLessonIds.find((id) => !locked.has(id)) ?? null,
+    }
+  }
+  async progress(request: LearningCourseRequest, slug: string) {
+    const scope = await this.deps.authorization.course(request, { kind: 'slug', slug })
+    if (scope.mode !== 'study')
+      throw new ForbiddenError('A prévia de conteúdo não possui progresso de aluno.')
+    const state = await this.deps.state.read(scope.context, scope.course.id)
+    if (state.course.version !== scope.course.version) throw new LearningConflictError()
+    const view = toCourseProgressView(
+      computeProgress(state.completedLessons, state.totalLessons),
+      state.lastCompletedAt,
+    )
+    scope.assertCurrent()
+    return view
+  }
+  async rating(request: LearningCourseRequest, slug: string) {
+    const scope = await this.deps.authorization.course(request, { kind: 'slug', slug })
+    if (scope.mode !== 'study')
+      throw new ForbiddenError('A prévia de conteúdo não possui opinião de aluno.')
+    const state = await this.deps.ratings.find(scope.context, scope.course.id)
+    scope.assertCurrent()
+    return {
+      rating: state.rating ? toCourseRatingView(state.rating) : null,
+      legacyState: state.classificationReasons.length
+        ? ('classification_pending' as const)
+        : ('known' as const),
+      classificationReasons: state.classificationReasons,
+    }
+  }
+  async saveRating(request: LearningCourseRequest, slug: string, fields: CourseRatingUpsert) {
+    const scope = await this.deps.authorization.course(request, { kind: 'slug', slug })
+    if (scope.mode !== 'study')
+      throw new ForbiddenError('A prévia da equipe não registra opinião de aluno.')
+    const rating = await this.deps.ratings.upsert(scope.context, scope.course.id, fields)
+    scope.assertCurrent()
+    return toCourseRatingView(rating)
+  }
+}

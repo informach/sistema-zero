@@ -12,12 +12,13 @@ on:
       - 'packages/institutions/**'
       - 'packages/hub/**'
       - 'packages/members/**'
+      - 'packages/messaging/**'
       - 'packages/catalog/**'
       - 'packages/payments/**'
       - 'packages/fiscal/**'
       - 'packages/funnel/**'
       - 'packages/member-shell/**'
-      - 'packages/community/**'
+      - 'packages/familia/**'
       - 'packages/community-kids/**'
       - 'packages/admin/**'
       - '.github/workflows/familias-escolas-types.yml'
@@ -44,7 +45,7 @@ jobs:
           - grupo: aprendizagem
             pacotes: members
           - grupo: financeiro
-            pacotes: catalog payments fiscal funnel
+            pacotes: catalog payments fiscal funnel messaging
           - grupo: interfaces
             pacotes: member-shell community community-kids admin
     env:

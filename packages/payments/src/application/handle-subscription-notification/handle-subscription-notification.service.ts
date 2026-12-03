@@ -1,7 +1,5 @@
-import { randomUUID } from 'node:crypto'
 import type { BillingPeriod, SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
-import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type {
   PaymentGateway,
   ProviderCharge,
@@ -12,6 +10,7 @@ import type { NotificationResult } from '../../domain/ports/provider-notificatio
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import { ValidationError } from '../../domain/shared/errors'
+import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ensureInitialPayment } from '../create-subscription/ensure-initial-payment'
@@ -23,7 +22,7 @@ import {
   settlementChargeFromObservation,
 } from '../settlement/read-settlement-charge'
 import { buildCyclePayment } from '../subscription/cycle-payment'
-import { subscriptionCycleAccess } from '../subscription-recovery/subscription-period'
+import { ResolveSubscriptionPeriodService } from '../subscription-recovery/resolve-subscription-period.service'
 
 /**
  * Processa as notificações da Efí (Cobranças) que pertencem a um **ciclo de
@@ -48,6 +47,12 @@ export class HandleSubscriptionNotificationService {
       RecoverProviderCreationService,
       'recoverNotifiedSubscription'
     >,
+    private readonly periods: ResolveSubscriptionPeriodService = new ResolveSubscriptionPeriodService(
+      subscriptions,
+      gateway,
+      undefined,
+      clock,
+    ),
   ) {}
 
   async handleParentNotification(input: {
@@ -143,6 +148,27 @@ export class HandleSubscriptionNotificationService {
     await this.reconcileCycle(input)
   }
 
+  /** Recurring payments must use the same settlement path as notifications. */
+  async handlePayment(paymentId: string): Promise<void> {
+    const payment = await this.payments.findById(paymentId)
+    const subscription = payment?.subscriptionId
+      ? await this.subscriptions.findById(payment.subscriptionId)
+      : null
+    if (
+      !payment ||
+      !subscription?.providerSubscriptionId ||
+      payment.provider !== this.gateway.provider ||
+      subscription.provider !== payment.provider ||
+      subscription.consumerId !== payment.consumerId ||
+      !payment.providerPaymentId
+    )
+      throw new ValidationError('A cobrança não corresponde à assinatura')
+    await this.handleCycle({
+      subscriptionId: subscription.providerSubscriptionId,
+      chargeId: payment.providerPaymentId,
+    })
+  }
+
   /** Same canonical settlement path; also exposes the fresh, sanitized observation to reconciliation. */
   async reconcileCycle(
     input: { subscriptionId: string; chargeId: string },
@@ -180,7 +206,7 @@ export class HandleSubscriptionNotificationService {
       expected &&
       (subscription.id !== expected.subscriptionId ||
         subscription.consumerId !== expected.consumerId ||
-        subscription.amount.amountInCents !== expected.amountInCents)
+        subscription.chargeAmount(chargeId).amountInCents !== expected.amountInCents)
     )
       throw new ValidationError('A conferência pertence a outra assinatura')
 
@@ -191,7 +217,6 @@ export class HandleSubscriptionNotificationService {
     })
     const observedAt = new Date(this.clock())
     const chargeAmount = subscription.chargeAmount(chargeId)
-    const purchaseReference = readPurchaseContractReference(subscription.metadata)
     let existing = await this.payments.findByProviderPaymentId(this.gateway.provider, chargeId)
     if (
       existing &&
@@ -236,90 +261,37 @@ export class HandleSubscriptionNotificationService {
       amountInCents: charge.amountInCents,
       observedAt,
     }
-    // Period evidence has its own event. A consumed money notification must not
-    // prevent a later provider observation from completing a new purchase contract.
-    if (
-      charge.status === 'PAID' &&
-      existing?.status === 'PAID' &&
-      purchaseReference &&
-      existing.cycleAccess?.kind !== 'VERIFIED_PERIOD'
-    ) {
-      const childReference = readPurchaseContractReference(existing.metadata)
-      if (
-        charge.amountInCents !== chargeAmount.amountInCents ||
-        existing.subscriptionId !== subscription.id ||
-        existing.consumerId !== subscription.consumerId ||
-        childReference?.id !== purchaseReference.id ||
-        childReference.hash !== purchaseReference.hash
-      )
-        throw new ValidationError('A observação do período pertence a outra captura')
-      const proof = await this.observePeriod(
-        subscriptionId,
-        chargeId,
-        subscription.intervalMonths,
-        observedAt,
-      )
-      if (
-        expected &&
-        proof.access.kind === 'VERIFIED_PERIOD' &&
-        (proof.access.period.startsAt !== expected.period.startsAt ||
-          proof.access.period.endsAt !== expected.period.endsAt)
-      )
-        proof.access = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'SOURCE_DIVERGENCE' }
-      if (proof.access.kind === 'VERIFIED_PERIOD') {
-        existing.confirmObservedSubscriptionPeriod({
-          subscriptionId: subscription.id,
-          provider: this.gateway.provider,
-          providerPaymentId: chargeId,
-          providerSubscriptionId: subscriptionId,
-          amount: Money.fromCents(charge.amountInCents, subscription.amount.currency),
-          period: proof.access.period,
-          observedAt: proof.observedAt,
-          confirmedAt: this.clock(),
-          observationId: randomUUID(),
-        })
-        await save(existing)
-      }
-      assertFresh()
-      await this.subscriptions.recordPaidCycle({
-        subscriptionId: subscription.id,
-        consumerId: subscription.consumerId,
-        provider: this.gateway.provider,
-        providerSubscriptionId: subscriptionId,
-        chargeId,
-        paidAt: charge.paidAt,
-      })
-      const moneyEventId = `sub:${subscriptionId}:charge:${chargeId}:PAID`
-      await this.inbox.registerIfNew({
-        provider: this.gateway.provider,
-        eventId: moneyEventId,
-        eventType: 'subscription.notification',
-        payload: { subscriptionId, chargeId, status: 'PAID' },
-      })
-      await this.inbox.markProcessed(this.gateway.provider, moneyEventId)
-      return observation
+    let access: SubscriptionCycleAccess = {
+      version: 1,
+      kind: 'REVIEW_REQUIRED',
+      reason: 'PERIOD_UNAVAILABLE',
     }
-    let authorizedAccess: SubscriptionCycleAccess | null = null
+    if (charge.status === 'PAID' && charge.amountInCents === chargeAmount.amountInCents) {
+      try {
+        access = await this.periods.resolve(subscription, chargeId)
+        const checkedAt = this.clock()
+        if (checkedAt < observedAt || checkedAt.getTime() - observedAt.getTime() > 60_000)
+          access = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }
+      } catch {
+        this.logger.warn('subscription.notification.period_pending', {
+          subscriptionId: subscription.id,
+          chargeId,
+        })
+      }
+    }
     if (expected && charge.status === 'PAID') {
       if (charge.amountInCents !== expected.amountInCents)
         throw new ValidationError('Valor recebido diverge da autorização original')
-      authorizedAccess = subscriptionCycleAccess({
-        providerSubscription: await this.gateway.getSubscription(subscriptionId),
-        providerSubscriptionId: subscriptionId,
-        providerPaymentId: chargeId,
-        intervalMonths: subscription.intervalMonths,
-        observedAt: this.clock(),
-      })
       const checkedAt = this.clock()
       if (checkedAt < observedAt || checkedAt.getTime() - observedAt.getTime() > 60_000)
         throw new ValidationError('A observação da operadora venceu')
       // Money and access are distinct. Keep a paid receipt truthful without granting a different period.
       if (
-        authorizedAccess.kind === 'VERIFIED_PERIOD' &&
-        (authorizedAccess.period.startsAt !== expected.period.startsAt ||
-          authorizedAccess.period.endsAt !== expected.period.endsAt)
+        access.kind === 'VERIFIED_PERIOD' &&
+        (access.period.startsAt !== expected.period.startsAt ||
+          access.period.endsAt !== expected.period.endsAt)
       )
-        authorizedAccess = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'SOURCE_DIVERGENCE' }
+        access = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'SOURCE_DIVERGENCE' }
     }
 
     // Dedupe por (assinatura + cobrança + status): o token só é consumido em
@@ -332,39 +304,14 @@ export class HandleSubscriptionNotificationService {
       payload: { subscriptionId, chargeId, status: charge.status },
     })
     if (!isNew) {
+      if (
+        existing &&
+        charge.status === 'PAID' &&
+        charge.amountInCents === chargeAmount.amountInCents
+      )
+        await this.enrichPaidPeriod(subscription, existing, access, observedAt, save)
       this.logger.info('subscription.notification.duplicate_ignored', { eventId })
       return observation
-    }
-
-    let access: SubscriptionCycleAccess | { kind: 'INITIAL_CAPTURE' } = authorizedAccess ?? {
-      kind: 'INITIAL_CAPTURE',
-    }
-    if (
-      charge.status === 'PAID' &&
-      !authorizedAccess &&
-      (subscription.cyclesCompleted > 0 || purchaseReference !== undefined) &&
-      existing?.status !== 'PAID'
-    ) {
-      try {
-        access = purchaseReference
-          ? (
-              await this.observePeriod(
-                subscriptionId,
-                chargeId,
-                subscription.intervalMonths,
-                observedAt,
-              )
-            ).access
-          : subscriptionCycleAccess({
-              providerSubscription: await this.gateway.getSubscription(subscriptionId),
-              providerSubscriptionId: subscriptionId,
-              providerPaymentId: chargeId,
-              intervalMonths: subscription.intervalMonths,
-              observedAt: this.clock(),
-            })
-      } catch {
-        access = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }
-      }
     }
 
     assertFresh()
@@ -381,14 +328,17 @@ export class HandleSubscriptionNotificationService {
           this.logAmountMismatch(subscription.id, chargeId, subscription, charge)
           return observation
         }
-        existing.confirmSubscriptionChargePaid({
-          access,
-          subscriptionId: subscription.id,
-          provider: this.gateway.provider,
-          providerPaymentId: chargeId,
-          amount: Money.fromCents(charge.amountInCents, subscription.amount.currency),
-          paidAt: charge.paidAt,
-        })
+        if (existing.status === 'PAID') {
+          await this.enrichPaidPeriod(subscription, existing, access, observedAt, save)
+        } else
+          existing.confirmSubscriptionChargePaid({
+            access,
+            subscriptionId: subscription.id,
+            provider: this.gateway.provider,
+            providerPaymentId: chargeId,
+            amount: Money.fromCents(charge.amountInCents, subscription.amount.currency),
+            paidAt: charge.paidAt,
+          })
       } else if (charge.status === 'EXPIRED' && existing.status === 'PENDING') {
         existing.markExpired()
       } else if (charge.status === 'FAILED' && existing.status === 'PENDING') {
@@ -404,7 +354,7 @@ export class HandleSubscriptionNotificationService {
         await this.inbox.markProcessed(this.gateway.provider, eventId)
         return observation
       }
-      await save(existing)
+      if (existing.events.length > 0) await save(existing)
     } else {
       // 1ª vez que vemos esta cobrança: cria o pagamento-ciclo.
       if (charge.status === 'PAID' && charge.amountInCents !== chargeAmount.amountInCents) {
@@ -418,7 +368,7 @@ export class HandleSubscriptionNotificationService {
         status: charge.status,
         paidAt: charge.paidAt,
         failureReason: charge.failureReason,
-        cycleAccess: access.kind === 'INITIAL_CAPTURE' ? undefined : access,
+        cycleAccess: access,
       })
       // A concurrent insert requires a fresh provider GET on retry, never positive-proof rebasing.
       await save(cyclePayment)
@@ -448,39 +398,32 @@ export class HandleSubscriptionNotificationService {
     return observation
   }
 
-  private async observePeriod(
-    subscriptionId: string,
-    chargeId: string,
-    intervalMonths: number,
-    startedAt: Date,
-  ): Promise<{ access: SubscriptionCycleAccess; observedAt: Date }> {
-    try {
-      const source = await this.gateway.getSubscription(subscriptionId),
-        checkedAt = new Date(this.clock())
-      if (
-        !Number.isFinite(checkedAt.getTime()) ||
-        checkedAt < startedAt ||
-        checkedAt.getTime() - startedAt.getTime() > 60_000
-      )
-        throw new ValidationError('A observação da origem venceu')
-      const charge = source.charges.filter((item) => item.chargeId === chargeId)
-      const access: SubscriptionCycleAccess =
-        charge.length === 1 && charge[0]?.status === 'PAID'
-          ? subscriptionCycleAccess({
-              providerSubscription: source,
-              providerSubscriptionId: subscriptionId,
-              providerPaymentId: chargeId,
-              intervalMonths,
-              observedAt: checkedAt,
-            })
-          : { version: 1, kind: 'REVIEW_REQUIRED', reason: 'SOURCE_DIVERGENCE' }
-      return { access, observedAt: checkedAt }
-    } catch {
-      return {
-        access: { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' },
-        observedAt: new Date(this.clock()),
-      }
-    }
+  private async enrichPaidPeriod(
+    subscription: SubscriptionAggregate,
+    payment: PaymentAggregate,
+    access: SubscriptionCycleAccess,
+    observedAt: Date,
+    save: (payment: PaymentAggregate) => Promise<void>,
+  ): Promise<void> {
+    if (access.kind !== 'VERIFIED_PERIOD' || !subscription.providerSubscriptionId) return
+    if (payment.status !== 'PAID' || payment.cycleAccess?.kind === 'VERIFIED_PERIOD') return
+    if (
+      payment.subscriptionId !== subscription.id ||
+      payment.consumerId !== subscription.consumerId ||
+      payment.provider !== subscription.provider ||
+      !payment.providerPaymentId ||
+      payment.amount.currency !== subscription.amount.currency ||
+      payment.amount.amountInCents !==
+        subscription.chargeAmount(payment.providerPaymentId).amountInCents
+    )
+      throw new ValidationError('O período não corresponde ao pagamento recebido')
+    payment.confirmSubscriptionPeriod(access.period, this.clock(), {
+      actorId: 'system:provider-calendar:EFI_CIVIL_SP_V1',
+      requestId: crypto.randomUUID(),
+      providerSubscriptionId: subscription.providerSubscriptionId,
+      sourceObservedAt: observedAt,
+    })
+    await save(payment)
   }
 
   private logAmountMismatch(

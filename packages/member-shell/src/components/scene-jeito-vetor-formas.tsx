@@ -24,7 +24,7 @@ import { useId } from 'react'
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
 import { Escolha } from './scene-bench'
-import { SceneCanvas, Texto } from './scene-canvas'
+import { SceneCanvas, Texto, usePalco } from './scene-canvas'
 import { useSceneCenario } from './scene-cenario-context'
 
 /**
@@ -37,8 +37,10 @@ import { useSceneCenario } from './scene-cenario-context'
  * amostras do Pinta (Preenchimento e Contorno) e a lupa "de perto" com um pedaço da borda.
  *
  * ⚠️ A pedra é o desenho da criança, e não uma figura do elenco (`papeis: []` no core).
- * ⚠️ Com o caminho aberto, o preenchimento NÃO é pintado (o SVG fecharia o caminho sozinho e pintaria
- * por dentro: é justamente o que o Pinta não faz).
+ * ⚠️ Com o caminho aberto, o preenchimento CONTINUA pintado, e só a linha do contorno deixa de fechar
+ * (a abertura entre o ponto 6 e o ponto 1): é o que o Pinta faz, porque desenha o caminho aberto como
+ * o SVG, que fecha o preenchimento sozinho e deixa o traço aberto. Substituído (30/11/2026): "aberto,
+ * sem a cor de dentro", que ensinava o contrário do Pinta da aula.
  */
 
 /** O centro da pedra no quadro de 64 (o meio da caixa dos 6 pontos). */
@@ -48,8 +50,13 @@ const CENTRO = { x: QUADRO.x + QUADRO.w / 2, y: QUADRO.y + QUADRO.h / 2 + 10 } a
 /** Unidades do palco por pixel da pedra: 192 ainda cabe no quadro. */
 const POR_PIXEL = 1.6
 const LUPA = { x: 433, y: 238, r: 46 } as const
-/** O pedaço da borda que a lupa mostra: o meio do lado entre o ponto 3 e o ponto 4. */
+/**
+ * O pedaço da borda que a lupa mostra: o meio do lado entre o ponto 3 e o ponto 4; com o caminho
+ * aberto, o lado entre o ponto 6 e o ponto 1, onde a linha do contorno não passa mais (de longe, na
+ * pedra de 64, a abertura mal aparece).
+ */
 const BORDA = [47, 20] as const
+const BORDA_ABERTA = [18, 44] as const
 
 const PREENCHE: Record<JeitoVetorPreenchimento, string> = {
   cinza: 'fill-scene-rock',
@@ -78,17 +85,18 @@ type Vetor = SceneState['jeitoVetorFormas']
 function descricaoDoPalco(f: Vetor): string {
   const curvas = jeitoVetorCurvasNaTela(f)
   const pontos = curvas.length
-    ? ` ${curvas.length === 1 ? `O ponto ${curvas[0]} é uma curva` : `Os pontos ${curvas.join(', ')} são curvas`}, e os outros são cantos.`
+    ? ` ${curvas.length === 1 ? `O ponto ${curvas[0]} é arredondado` : `Os pontos ${curvas.join(', ')} são arredondados`}, e os outros são cantos.`
     : ' Os 6 pontos são cantos.'
-  const dentro = f.aberto
-    ? ' O caminho está aberto entre o ponto 6 e o ponto 1, sem cor de dentro.'
-    : f.preenchimento === 'sem-cor'
+  const dentro =
+    f.preenchimento === 'sem-cor'
       ? ' Por dentro aparece o xadrez do Sem cor.'
       : ` Por dentro, a pedra é ${JEITO_VETOR_NOME_DA_COR[f.preenchimento]}.`
   const borda =
     f.contorno === 'sem-cor'
       ? ' A borda não tem linha.'
-      : ` A linha da borda é ${JEITO_VETOR_NOME_DA_COR[f.contorno]}.`
+      : f.aberto
+        ? ` O Contorno é ${JEITO_VETOR_NOME_DA_COR[f.contorno]}, e a linha da borda não passa entre o ponto 6 e o ponto 1.`
+        : ` O Contorno é ${JEITO_VETOR_NOME_DA_COR[f.contorno]}, e a linha da borda dá a volta inteira.`
   const escolhido = f.ponto ? ` O ponto ${f.ponto} está escolhido.` : ''
   return `A pedra de vetor com ${f.tamanho} por ${f.tamanho}.${pontos}${dentro}${borda}${escolhido}`
 }
@@ -104,17 +112,38 @@ function Xadrez({ id, lado = 14 }: { id: string; lado?: number }) {
   )
 }
 
-/** A pedra no quadro de 64, com as cores escolhidas (o preenchimento só com o caminho fechado). */
+/**
+ * A pedra no quadro de 64, com as cores escolhidas. Aberto, o `<path>` sem `Z` pinta por dentro como
+ * fechado e deixa o traço aberto, igual ao Pinta.
+ */
 function Pedra({ f, d }: { f: Vetor; d: string }) {
-  const dentro = f.aberto ? 'fill-none' : PREENCHE[f.preenchimento]
   return (
     <path
-      className={`${dentro} ${RISCA[f.contorno]}`}
+      className={`${PREENCHE[f.preenchimento]} ${RISCA[f.contorno]}`}
       d={d}
-      strokeWidth={2}
+      strokeWidth={3}
       strokeLinejoin="round"
       strokeLinecap="round"
     />
+  )
+}
+
+/**
+ * O tamanho da pedra no canto do quadro. ⚠️ No estreito, só os números: com a letra do piso, "pedra:"
+ * empurrava o rótulo até o número do ponto 3 da pedra de 192.
+ */
+function TamanhoNoQuadro({ tamanho }: { tamanho: number }) {
+  const palco = usePalco()
+  return (
+    <Texto
+      x={QUADRO.x + 12}
+      y={QUADRO.y + 24}
+      tamanho={16}
+      fontWeight="700"
+      className="fill-scene-ink"
+    >
+      {palco.estreito ? `${tamanho} por ${tamanho}` : `pedra: ${tamanho} por ${tamanho}`}
+    </Texto>
   )
 }
 
@@ -184,6 +213,7 @@ export function JeitoVetorFormasStage({ state, cast }: { state: SceneState; cast
   const curvas = jeitoVetorCurvasNaTela(f)
   const xadrez = `${id}-xadrez`
   const lupa = k * 3
+  const borda = f.aberto ? BORDA_ABERTA : BORDA
   return (
     <SceneCanvas
       cast={actors}
@@ -213,20 +243,12 @@ export function JeitoVetorFormasStage({ state, cast }: { state: SceneState; cast
         className="stroke-scene-card-line"
         strokeWidth={2}
       />
-      <Texto
-        x={QUADRO.x + 12}
-        y={QUADRO.y + 24}
-        tamanho={16}
-        fontWeight="700"
-        className="fill-scene-ink"
-      >
-        {`pedra: ${f.tamanho} por ${f.tamanho}`}
-      </Texto>
+      <TamanhoNoQuadro tamanho={f.tamanho} />
       <g clipPath={`url(#${id}-quadro)`}>
         <g
           data-pedra-vetor
           data-caminho={f.aberto ? 'aberto' : 'fechado'}
-          data-preenchimento={f.aberto ? 'nenhum' : f.preenchimento}
+          data-preenchimento={f.preenchimento}
           data-contorno={f.contorno}
           data-tamanho={f.tamanho}
           data-curvas={curvas.join(',') || undefined}
@@ -306,7 +328,7 @@ export function JeitoVetorFormasStage({ state, cast }: { state: SceneState; cast
         xadrez={xadrez}
       />
       {/* A lupa: um pedaço da borda, aproximado. */}
-      <g data-de-perto={f.tamanho}>
+      <g data-de-perto={f.tamanho} data-lado-de-perto={f.aberto ? '6-1' : '3-4'}>
         <Texto
           x={LUPA.x}
           y={LUPA.y - LUPA.r - 10}
@@ -320,7 +342,7 @@ export function JeitoVetorFormasStage({ state, cast }: { state: SceneState; cast
         <circle cx={LUPA.x} cy={LUPA.y} r={LUPA.r} fill={`url(#${xadrez})`} />
         <g clipPath={`url(#${id}-lupa)`}>
           <g
-            transform={`translate(${LUPA.x} ${LUPA.y}) scale(${lupa}) translate(${-BORDA[0]} ${-BORDA[1]})`}
+            transform={`translate(${LUPA.x} ${LUPA.y}) scale(${lupa}) translate(${-borda[0]} ${-borda[1]})`}
           >
             <Pedra f={f} d={d} />
           </g>
@@ -341,8 +363,8 @@ export function JeitoVetorFormasStage({ state, cast }: { state: SceneState; cast
 /** Os rótulos dos controles, os mesmos da tela livre, das falas do Zappy e do editor do admin. */
 export const BOTOES_DO_VETOR = {
   ponto: 'Ponto escolhido',
-  curva: 'Transformar em curva',
-  reta: 'Transformar em reta',
+  curva: 'Ponto suave',
+  reta: 'Ponto de canto',
   abrir: 'Abrir o caminho',
   fechar: 'Fechar o caminho',
   preenchimento: 'Preenchimento',
@@ -350,7 +372,7 @@ export const BOTOES_DO_VETOR = {
   tamanho: 'Tamanho da pedra',
 } as const
 
-/** "Transformar em curva" ou "em reta": o que o ponto escolhido pede agora. */
+/** "Ponto suave" ou "Ponto de canto": o que o ponto escolhido pede agora (os botões do Pinta). */
 export function curvaDoPonto(f: Vetor): { on: boolean; rotulo: string } {
   const curva = f.ponto !== null && f.curvas.includes(f.ponto)
   return curva

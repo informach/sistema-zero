@@ -20,6 +20,29 @@ export const TICKET_CATEGORIES = [
 ] as const
 export type TicketCategory = (typeof TICKET_CATEGORIES)[number]
 
+/**
+ * Finalidade do chamado (P1-14): canais próprios do atendimento formal. Privacidade e denúncia
+ * são casos protegidos: só admin e superadmin leem, sem IA e sem assunto no aviso por e-mail.
+ */
+export const TICKET_PURPOSES = ['support', 'financial', 'privacy', 'safety'] as const
+export type TicketPurpose = (typeof TICKET_PURPOSES)[number]
+export const PROTECTED_TICKET_PURPOSES = ['privacy', 'safety'] as const
+export function isProtectedTicketPurpose(purpose: TicketPurpose): boolean {
+  return (PROTECTED_TICKET_PURPOSES as readonly string[]).includes(purpose)
+}
+export const TICKET_PROTECTIONS = ['standard', 'protected'] as const
+export type TicketProtection = (typeof TICKET_PROTECTIONS)[number]
+/** Quem abriu: conta adulta (portal ou e-mail) ou a criança, só no relato protegido. */
+export const TICKET_REQUESTER_KINDS = ['adult_account', 'learner_profile'] as const
+export type TicketRequesterKind = (typeof TICKET_REQUESTER_KINDS)[number]
+
+export const TICKET_PURPOSE_LABELS: Record<TicketPurpose, string> = {
+  support: 'Atendimento',
+  financial: 'Cobrança e cancelamento',
+  privacy: 'Privacidade e dados',
+  safety: 'Denúncia ou segurança',
+}
+
 export const TICKET_PRIORITIES = ['baixa', 'normal', 'alta'] as const
 export type TicketPriority = (typeof TICKET_PRIORITIES)[number]
 
@@ -211,8 +234,12 @@ export interface TicketView {
   category: TicketCategory | null
   categoryManual: boolean
   priority: TicketPriority | null
+  purpose: TicketPurpose
+  protection: TicketProtection
+  requesterKind: TicketRequesterKind
   requesterName: string | null
-  requesterEmail: string
+  /** Nulo só no relato protegido da criança (sem e-mail e sem resposta por e-mail). */
+  requesterEmail: string | null
   assignedTo: string | null
   assignedToName: string | null
   firstMessageAt: string
@@ -345,6 +372,7 @@ export interface CustomerTicketView {
   subject: string
   status: CustomerTicketStatus
   category: CustomerTicketCategory | null
+  purpose: TicketPurpose
   lastMessageAt: string
   messageCount: number
   createdAt: string

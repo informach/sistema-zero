@@ -498,7 +498,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
    * O chamador deve obter a confirmação na fonte, nunca no corpo do webhook.
    */
   confirmSubscriptionChargePaid(input: {
-    access?: SubscriptionCycleAccess | { kind: 'INITIAL_CAPTURE' }
+    access?: SubscriptionCycleAccess
     subscriptionId: string
     provider: string
     providerPaymentId: string
@@ -519,9 +519,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
     }
     this.assertProviderFinancialSettlementAllowed(input.paidAt)
     if (this.state.status === PaymentStatus.PAID) return
-    if (input.access?.kind === 'INITIAL_CAPTURE') this.state.cycleAccess = null
-    else if (input.access) this.state.cycleAccess = decodeCycleAccess(input.access)
-    else if (this.state.status === PaymentStatus.FAILED)
+    if (input.access) this.state.cycleAccess = decodeCycleAccess(input.access)
+    else
       this.state.cycleAccess = { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' }
     if (this.state.status !== PaymentStatus.FAILED) {
       this.markPaid(input.paidAt)
@@ -771,11 +770,9 @@ export class PaymentAggregate extends AggregateRoot<string> {
         return
       throw new ValidationError('Período já confirmado não pode ser substituído')
     }
-    if (
-      this.state.cycleAccess?.kind !== 'REVIEW_REQUIRED' &&
-      !(this.state.cycleAccess === null && readPurchaseContractReference(this.state.metadata))
-    )
+    if (this.state.cycleAccess?.kind !== 'REVIEW_REQUIRED' && this.state.cycleAccess !== null)
       throw new ValidationError('Pagamento sem revisão de período pendente')
+
     this.state.periodConfirmation = confirmPeriodAuthority(
       authority,
       now,

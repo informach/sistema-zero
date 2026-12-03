@@ -99,6 +99,48 @@
       "when": 1795646096993,
       "tag": "0013_product_primary_offer",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796008851343,
+      "tag": "0014_third_rumiko_fujikawa",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796009465147,
+      "tag": "0015_useful_morbius",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796012382180,
+      "tag": "0016_large_korvac",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796113582310,
+      "tag": "0017_shocking_silvermane",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796114062634,
+      "tag": "0018_worried_namora",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796115196920,
+      "tag": "0019_demonic_bucky",
+      "breakpoints": true
     }
   ]
 }

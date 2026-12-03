@@ -1,0 +1,333 @@
+'use client'
+
+import { HeartHandshake, MessageCircleQuestion, RotateCcw, X } from 'lucide-react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { type ApiError, apiGet, apiSend } from '@/lib/api'
+
+type HelpRequest = {
+  id: string
+  title: string
+  state: 'route_pending' | 'delivering' | 'delivered' | 'canceled'
+  body: string | null
+  version: number
+}
+type HelpResult =
+  | { state: 'delivered'; requestId: string; conversationId: string }
+  | { state: 'route_pending'; requestId: string; version: number }
+  | { state: 'canceled'; requestId: string }
+
+const ABOUT = [
+  { value: 'adult', label: 'Uma pessoa adulta' },
+  { value: 'child', label: 'Outra criança' },
+  { value: 'content', label: 'Algo que vi aqui' },
+  { value: 'other', label: 'Outra coisa' },
+] as const
+
+// F1: ninguém escolhe destino ainda (a escolha da família chega com a P1-02/F2). Só o que acontece.
+const PENDING_TEXT =
+  'Ela ficou guardada aqui e ainda não foi enviada para ninguém. Um adulto da sua família consegue ver.'
+
+function messageOf(error: unknown, fallback: string) {
+  const known = error as Partial<ApiError> | null
+  return known && typeof known.status === 'number' && known.status < 500 && known.message
+    ? known.message
+    : fallback
+}
+
+/**
+ * "Preciso de ajuda" da criança fora da aula (P1-14). A dúvida geral vai para quem o servidor
+ * decidir; com vínculo e sem escolha da família ela fica guardada aqui. "Quero contar algo"
+ * vai direto ao canal protegido e só mostra a confirmação: nada fica listado neste aparelho.
+ */
+export function HelpCenter() {
+  const router = useRouter()
+  const [requests, setRequests] = useState<HelpRequest[] | null>(null)
+  const [loadError, setLoadError] = useState(false)
+  const [mode, setMode] = useState<'closed' | 'help' | 'report'>('closed')
+  const [text, setText] = useState('')
+  const [about, setAbout] = useState<(typeof ABOUT)[number]['value']>('adult')
+  const [busy, setBusy] = useState(false)
+  const [status, setStatus] = useState<{
+    tone: 'ok' | 'error'
+    text: string
+    href?: string
+  } | null>(null)
+  // A mesma operação em cada nova tentativa do mesmo texto: o servidor não duplica o pedido.
+  const operation = useRef<{ key: string; text: string; mode: 'help' | 'report' } | null>(null)
+
+  const load = async () => {
+    setLoadError(false)
+    try {
+      const page = await apiGet<{ requests: HelpRequest[] }>('/api/members/help-requests')
+      setRequests(page.requests)
+    } catch {
+      setLoadError(true)
+    }
+  }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carrega uma vez ao abrir a página.
+  useEffect(() => {
+    void load()
+  }, [])
+
+  const keyFor = (current: 'help' | 'report') => {
+    const value = text.trim()
+    if (operation.current?.text !== value || operation.current.mode !== current)
+      operation.current = { key: crypto.randomUUID(), text: value, mode: current }
+    return operation.current.key
+  }
+
+  async function sendHelp() {
+    if (!text.trim() || busy) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      const result = await apiSend<HelpResult>('/api/members/help-requests', 'POST', {
+        operationId: keyFor('help'),
+        purpose: 'general_help',
+        origin: { kind: 'general' },
+        body: text.trim(),
+      })
+      operation.current = null
+      setText('')
+      setMode('closed')
+      if (result.state === 'delivered') {
+        setStatus({
+          tone: 'ok',
+          text: 'Pedido enviado. A resposta chega neste recado.',
+          href: `/recados/${result.conversationId}`,
+        })
+        router.refresh()
+      } else setStatus({ tone: 'ok', text: `Sua pergunta ficou guardada. ${PENDING_TEXT}` })
+      await load()
+    } catch (error) {
+      setStatus({
+        tone: 'error',
+        text: messageOf(error, 'Não deu para enviar agora. Seu texto continua aqui.'),
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function sendReport() {
+    if (!text.trim() || busy) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      await apiSend('/api/ajuda/relato', 'POST', {
+        idempotencyKey: keyFor('report'),
+        body: text.trim(),
+        about,
+      })
+      operation.current = null
+      setText('')
+      setMode('closed')
+      setStatus({
+        tone: 'ok',
+        text: 'Recebemos. A equipe vai cuidar disso com cuidado. Se você estiver em perigo agora, procure um adulto de confiança.',
+      })
+    } catch (error) {
+      setStatus({
+        tone: 'error',
+        text: messageOf(error, 'Não deu para enviar agora. Seu texto continua aqui.'),
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function change(request: HelpRequest, action: 'retry' | 'cancel') {
+    if (busy) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      const result = await apiSend<HelpResult | HelpRequest>(
+        `/api/members/help-requests/${request.id}/${action}`,
+        'POST',
+        { expectedVersion: request.version },
+      )
+      if ('conversationId' in result && result.state === 'delivered') {
+        setStatus({
+          tone: 'ok',
+          text: 'Pedido enviado. A resposta chega neste recado.',
+          href: `/recados/${result.conversationId}`,
+        })
+        router.refresh()
+      } else if (action === 'retry')
+        setStatus({ tone: 'ok', text: `Ainda guardado. ${PENDING_TEXT}` })
+      else setStatus({ tone: 'ok', text: 'Pedido cancelado.' })
+    } catch (error) {
+      setStatus({ tone: 'error', text: messageOf(error, 'Não deu agora. Tente de novo.') })
+    } finally {
+      setBusy(false)
+      await load()
+    }
+  }
+
+  const open = (next: 'help' | 'report') => {
+    setMode(next)
+    setStatus(null)
+    setText('')
+    operation.current = null
+  }
+
+  return (
+    <section aria-labelledby="ajuda-heading" className="mb-8 space-y-4">
+      <h2 id="ajuda-heading" className="sr-only">
+        Pedir ajuda
+      </h2>
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          className="sz-btn-gradient h-[3.125rem] gap-2.5 px-6 text-base"
+          onClick={() => open('help')}
+          aria-expanded={mode === 'help'}
+        >
+          <MessageCircleQuestion className="size-[1.125rem]" aria-hidden />
+          Preciso de ajuda
+        </button>
+        <button
+          type="button"
+          className="kids-carta inline-flex h-[3.125rem] items-center gap-2.5 rounded-full px-6 text-base font-semibold"
+          onClick={() => open('report')}
+          aria-expanded={mode === 'report'}
+        >
+          <HeartHandshake className="size-[1.125rem]" aria-hidden />
+          Quero contar algo que me incomodou
+        </button>
+      </div>
+
+      {mode !== 'closed' ? (
+        <form
+          className="kids-carta space-y-3 rounded-[1.25rem] p-5"
+          onSubmit={(event) => {
+            event.preventDefault()
+            void (mode === 'help' ? sendHelp() : sendReport())
+          }}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <label htmlFor="ajuda-texto" className="block text-lg font-semibold">
+              {mode === 'help' ? 'Qual é a sua dúvida?' : 'O que aconteceu?'}
+            </label>
+            <button
+              type="button"
+              className="rounded-full p-2 hover:bg-muted"
+              onClick={() => setMode('closed')}
+              aria-label="Fechar"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+          </div>
+          {mode === 'report' ? (
+            <fieldset className="space-y-2">
+              <legend className="text-sm text-muted-foreground">
+                Só a equipe de proteção lê. Seus responsáveis não veem esta mensagem aqui.
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {ABOUT.map((option) => (
+                  <label
+                    key={option.value}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:font-semibold"
+                  >
+                    <input
+                      type="radio"
+                      name="ajuda-sobre"
+                      value={option.value}
+                      checked={about === option.value}
+                      onChange={() => setAbout(option.value)}
+                      className="accent-[var(--primary)]"
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+          <textarea
+            id="ajuda-texto"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            maxLength={mode === 'help' ? 8000 : 4000}
+            rows={4}
+            className="w-full rounded-lg border border-border bg-background p-3"
+          />
+          <button
+            type="submit"
+            className="sz-btn-gradient h-11 px-6 text-base"
+            disabled={busy || !text.trim()}
+          >
+            {busy ? 'Enviando…' : 'Enviar'}
+          </button>
+        </form>
+      ) : null}
+
+      {status ? (
+        <p
+          role={status.tone === 'error' ? 'alert' : 'status'}
+          className={status.tone === 'error' ? 'text-sm text-destructive' : 'text-sm'}
+        >
+          {status.text}
+          {status.href ? (
+            <Link href={status.href} className="ml-2 underline">
+              Abrir o recado
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
+
+      {loadError ? (
+        <p role="alert" className="text-sm text-destructive">
+          Não consegui ver seus pedidos guardados agora.
+          <button type="button" className="ml-2 underline" onClick={() => void load()}>
+            Tentar de novo
+          </button>
+        </p>
+      ) : null}
+      {requests && requests.length > 0 ? (
+        <div className="space-y-3">
+          <h3 className="text-lg font-semibold">Pedidos guardados</h3>
+          <ul className="flex flex-col gap-3">
+            {requests.map((request) => (
+              <li key={request.id} className="kids-carta space-y-2 rounded-[1.25rem] p-5">
+                <p className="font-semibold">{request.title}</p>
+                {request.body ? (
+                  <p className="line-clamp-3 break-words text-sm text-muted-foreground">
+                    {request.body}
+                  </p>
+                ) : null}
+                <p className="text-sm">
+                  {request.state === 'delivering'
+                    ? 'Enviando para a equipe. Se demorar, tente de novo.'
+                    : PENDING_TEXT}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold"
+                    onClick={() => void change(request, 'retry')}
+                    disabled={busy}
+                  >
+                    <RotateCcw className="size-4" aria-hidden />
+                    Tentar enviar de novo
+                  </button>
+                  {request.state === 'route_pending' || request.state === 'delivering' ? (
+                    <button
+                      type="button"
+                      className="rounded-full px-4 py-2 text-sm underline"
+                      onClick={() => void change(request, 'cancel')}
+                      disabled={busy}
+                    >
+                      Cancelar pedido
+                    </button>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
+  )
+}

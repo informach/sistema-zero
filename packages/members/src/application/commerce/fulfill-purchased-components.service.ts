@@ -1,0 +1,70 @@
+import {
+  type AuthorizedProfileSelection,
+  AuthorizedProfileSelectionSchema,
+  type ComponentFulfillmentCommand,
+  ComponentFulfillmentCommandSchema,
+  type ProfileSelectionCommand,
+  ProfileSelectionCommandSchema,
+} from '@sistemazero/core/commerce/family-order'
+import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
+import type { FamilyCommerceAuthorityReader } from '../../domain/ports/family-commerce-authority.port'
+import type { PurchaseFulfillment } from '../../domain/ports/purchase-fulfillment.port'
+
+/** The repository owns one commercial operation, never N independently committed subcommands. */
+export class FulfillPurchasedComponentsService {
+  constructor(
+    private readonly deps: {
+      purchases: PurchaseFulfillment
+      clock: () => Date
+      authority?: FamilyCommerceAuthorityReader
+    },
+  ) {}
+
+  async fulfill(input: ComponentFulfillmentCommand) {
+    return this.deps.purchases.fulfill(
+      ComponentFulfillmentCommandSchema.parse(input),
+      this.deps.clock(),
+    )
+  }
+
+  async selectProfiles(input: ProfileSelectionCommand) {
+    return this.deps.purchases.selectProfiles(
+      ProfileSelectionCommandSchema.parse(input),
+      this.deps.clock(),
+    )
+  }
+
+  /** O ator é transporte S2S: o comando/recibo e seu hash histórico não recebem o atestado. */
+  async selectProfilesAuthorized(input: AuthorizedProfileSelection) {
+    const { accountId, command } = AuthorizedProfileSelectionSchema.parse(input),
+      startedAt = this.deps.clock()
+    if (!this.deps.authority) throw new ParentAuthorityUnavailableError()
+    if (command.beneficiary.kind !== 'family')
+      throw new ForbiddenError('A seleção exige a família da compra.')
+    const familyId = command.beneficiary.familyId
+    const scope = await this.deps.authority.selectionScope(accountId, familyId, command.profileIds)
+    const assertCurrent = () => {
+      if (
+        scope.accountId !== accountId ||
+        scope.familyId !== familyId ||
+        JSON.stringify(scope.profileIds) !== JSON.stringify(command.profileIds) ||
+        !isCurrentFamilyCommerceProof(scope, startedAt, this.deps.clock())
+      )
+        throw new ParentAuthorityUnavailableError()
+      if (!scope.allowed)
+        throw new ForbiddenError('A conta não administra estes perfis da família.')
+    }
+    assertCurrent()
+    const receipt = await this.deps.purchases.selectProfiles(command, this.deps.clock(), {
+      assertCurrent,
+      currentTime: () => {
+        assertCurrent()
+        return this.deps.clock()
+      },
+    })
+    assertCurrent()
+    return receipt
+  }
+}

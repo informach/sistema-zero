@@ -37,7 +37,7 @@ describe('AccessCheckService.execute com profileId (lote 17)', () => {
     const accountId = randomUUID()
     const off = randomUUID()
     const sibling = randomUUID()
-    await repo.save({ userId: off, accountId }, { clube: false }, accountId, clock())
+    await repo.save(off, { clube: false }, accountId, clock())
     expect((await service.execute(accountId, [], off)).clube).toBe(false)
     expect((await service.execute(accountId, [], sibling)).clube).toBe(true)
   })

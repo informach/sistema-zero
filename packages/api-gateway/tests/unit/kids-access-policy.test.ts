@@ -117,20 +117,6 @@ describe('áreas separadas no servidor', () => {
     ] as const)
       expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
   })
-  test('lote 17: o responsável autoriza o mural da clínica na inscrição; a criança não', () => {
-    const inscricao = crypto.randomUUID()
-    const caminho = `/institutions/enrollments/${inscricao}/mural`
-    expect(kidsMayAccess(parent, caminho, 'POST', 'pai')).toBe(true)
-    expect(kidsMayAccess(parent, caminho, 'GET', 'pai')).toBe(false)
-    expect(kidsMayAccess(student, caminho, 'POST', 'crianca')).toBe(false)
-    expect(kidsMayAccess(parent, '/institutions/enrollments/nao-e-uuid/mural', 'POST', 'pai')).toBe(
-      false,
-    )
-    expect(kidsMayAccess(parent, `${caminho}/x`, 'POST', 'pai')).toBe(false)
-    expect(kidsMayAccess(parent, `/institutions/space/${inscricao}/mural`, 'POST', 'pai')).toBe(
-      false,
-    )
-  })
   test('preserva perfil público e publicação no Mural, sem abrir outras rotas internas', () => {
     const publicProfile = `/auth/internal/profiles/${crypto.randomUUID()}/public`
     expect(kidsMayAccess(student, publicProfile, 'GET', 'andre')).toBe(true)
@@ -184,6 +170,12 @@ describe('áreas separadas no servidor', () => {
     expect(kidsMayAccess(parent, '/auth/profiles/andre/select', 'POST', 'pai')).toBe(false)
     expect(kidsMayAccess(parent, '/auth/profiles', 'POST', 'pai')).toBe(true)
     expect(kidsMayAccess(parent, '/members/parents/children-stats', 'GET', 'pai')).toBe(true)
+    const progress = '/members/parents/children/andre/courses/curso/progress'
+    expect(kidsMayAccess(parent, progress, 'GET', 'pai')).toBe(true)
+    expect(kidsMayAccess(student, progress, 'GET', 'andre')).toBe(false)
+    const dashboard = '/members/parents/children/andre/dashboard'
+    expect(kidsMayAccess(parent, dashboard, 'GET', 'pai')).toBe(true)
+    expect(kidsMayAccess(student, dashboard, 'GET', 'andre')).toBe(false)
     expect(kidsMayAccess(parent, '/payments/my', 'GET', 'pai')).toBe(true)
     // Chaves dos pais por criança (Famílias e Escolas, lote 2): só o responsável.
     const controls = '/members/parents/children/andre/controls'
@@ -313,8 +305,11 @@ describe('Arquipélago Vagalume', () => {
   })
 })
 
-test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo código; o aluno não alcança', () => {
+test('sem telas de instituição (03/12/2026): nada de /institutions fica ao alcance da sessão Kids', () => {
   const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const inscricao = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  // O que a inscrição pelo código (lote 14), a cortesia (16), o mural da clínica (17), o
+  // acompanhamento e o cartão do plano da criança (19) abriam: agora recusado para os dois.
   for (const [method, path] of [
     ['GET', '/institutions/enrollments/options'],
     ['GET', '/institutions/enrollments'],
@@ -322,12 +317,24 @@ test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo códig
     ['GET', `/institutions/enrollments/${id}`],
     ['POST', `/institutions/enrollments/${id}/child`],
     ['POST', `/institutions/enrollments/${id}/end`],
+    ['POST', `/institutions/enrollments/${id}/courtesy`],
+    ['POST', `/institutions/enrollments/${inscricao}/mural`],
+    ['GET', `/institutions/enrollments/${inscricao}/follow-up`],
+    ['GET', '/institutions/me/plans'],
   ] as const) {
-    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(true)
-    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+    expect({ path, method, pai: kidsMayAccess(parent, path, method, 'pai') }).toEqual({
+      path,
+      method,
+      pai: false,
+    })
+    expect({ path, method, crianca: kidsMayAccess(student, path, method, 'crianca') }).toEqual({
+      path,
+      method,
+      crianca: false,
+    })
   }
-  // O resto de /institutions continua fechado ao responsável: equipe, convite, internas, outro
-  // método e caminho torto.
+  // O resto de /institutions já era fechado e continua: equipe, convite, consulta do código,
+  // internas, o espaço da instituição, outro método e caminho torto.
   for (const [method, path] of [
     ['GET', '/institutions/admin/institutions'],
     ['POST', '/institutions/invitations/accept'],
@@ -339,31 +346,42 @@ test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo códig
     ['POST', '/institutions/enrollments/options'],
     ['POST', `/institutions/enrollments/${id}/end/x`],
     ['GET', `/institutions/enrollments/${id}/../options`],
-  ] as const) {
-    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
-    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
-  }
-})
-
-test('Famílias e Escolas, lote 16: o responsável aceita a cortesia; o espaço da instituição fica fechado', () => {
-  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
-  const aceite = `/institutions/enrollments/${id}/courtesy`
-  expect(kidsMayAccess(parent, aceite, 'POST', 'pai')).toBe(true)
-  expect(kidsMayAccess(student, aceite, 'POST', 'crianca')).toBe(false)
-  // O espaço da instituição (a E6), o bloco da equipe, outro método, caminho torto e a interna dos
-  // pagantes: fechados para os dois.
-  for (const [method, path] of [
-    ['GET', aceite],
+    ['GET', `/institutions/enrollments/${id}/courtesy`],
     ['POST', `/institutions/enrollments/${id}/courtesy/x`],
     ['POST', '/institutions/enrollments/nao-e-uuid/courtesy'],
+    ['POST', '/institutions/enrollments/nao-e-uuid/mural'],
+    ['GET', '/institutions/enrollments/nao-e-uuid/follow-up'],
     ['GET', `/institutions/space/${id}/courtesy`],
     ['POST', `/institutions/space/${id}/courtesies`],
     ['POST', `/institutions/space/${id}/courtesies/${id}/cancel`],
+    ['POST', `/institutions/space/${id}/mural`],
+    ['GET', '/institutions/space'],
+    ['GET', `/institutions/space/${id}`],
+    ['GET', `/institutions/space/${id}/children`],
+    ['GET', `/institutions/space/${id}/overview`],
+    ['GET', `/institutions//space/${id}`],
+    ['POST', `/institutions/space/${id}/enrollments/${inscricao}/end`],
     ['GET', `/institutions/admin/institutions/${id}/courtesy`],
+    ['POST', '/institutions/me/plans'],
+    ['GET', '/institutions/me/plans/x'],
+    ['GET', '/institutions/me'],
+    ['GET', '/INSTITUTIONS/enrollments'],
+    ['GET', '/institutions//enrollments'],
     ['POST', '/members/internal/families/code-plan-payers'],
+    ['POST', '/auth/internal/profiles/ages'],
+    ['POST', '/members/internal/journey-levels'],
+    ['POST', '/members//internal/journey-levels'],
   ] as const) {
-    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
-    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+    expect({ path, method, pai: kidsMayAccess(parent, path, method, 'pai') }).toEqual({
+      path,
+      method,
+      pai: false,
+    })
+    expect({ path, method, crianca: kidsMayAccess(student, path, method, 'crianca') }).toEqual({
+      path,
+      method,
+      crianca: false,
+    })
   }
 })
 
@@ -377,9 +395,8 @@ test('Famílias e Escolas, lote 15: as rotas S2S da troca de plano ficam fora do
     expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
     expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
   }
-  // A política não mudou: o responsável continua lendo o que a conta comprou e as inscrições.
+  // O responsável continua lendo o que a conta comprou.
   expect(kidsMayAccess(parent, '/members/commerce/access', 'GET', 'pai')).toBe(true)
-  expect(kidsMayAccess(parent, '/institutions/enrollments', 'GET', 'pai')).toBe(true)
 })
 
 test('responsável só pode pedir a execução Python de um minijogo pelo caminho familiar exato', () => {
@@ -446,52 +463,6 @@ test('Famílias e Escolas, lote 18: a tarefa, o plano e os conjuntos ficam fora 
       })
     }
   }
-  // A política não mudou: a criança segue nas aulas e o responsável nas inscrições.
+  // A criança segue nas aulas.
   expect(kidsMayAccess(student, '/members/courses', 'GET', 'crianca')).toBe(true)
-  expect(kidsMayAccess(parent, '/institutions/enrollments', 'GET', 'pai')).toBe(true)
-})
-
-test('Famílias e Escolas, lote 19: o cartão do plano é do aluno; o acompanhamento, do responsável', () => {
-  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
-  const inscricao = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
-  const followUp = `/institutions/enrollments/${inscricao}/follow-up`
-  // O responsável lê o acompanhamento (só GET) e continua sem o espaço e sem o cartão da criança.
-  expect(kidsMayAccess(parent, followUp, 'GET', 'pai')).toBe(true)
-  expect(kidsMayAccess(parent, `/institutions/enrollments/${inscricao}`, 'GET', 'pai')).toBe(true)
-  for (const [method, path] of [
-    ['POST', followUp],
-    ['GET', `${followUp}/x`],
-    ['GET', '/institutions/enrollments/nao-e-uuid/follow-up'],
-    ['GET', '/institutions/me/plans'],
-    ['GET', '/institutions/space'],
-    ['GET', `/institutions/space/${id}`],
-    ['GET', `/institutions/space/${id}/children`],
-    ['POST', `/institutions/space/${id}/enrollments/${inscricao}/end`],
-  ] as const)
-    expect({ path, method, pai: kidsMayAccess(parent, path, method, 'pai') }).toEqual({
-      path,
-      method,
-      pai: false,
-    })
-  // O aluno lê só o GET exato do cartão do plano: nada do espaço, do acompanhamento nem das
-  // internas novas (também em caminho torto).
-  expect(kidsMayAccess(student, '/institutions/me/plans', 'GET', 'crianca')).toBe(true)
-  for (const [method, path] of [
-    ['POST', '/institutions/me/plans'],
-    ['GET', '/institutions/me/plans/x'],
-    ['GET', '/institutions/me'],
-    ['GET', followUp],
-    ['GET', '/institutions/space'],
-    ['GET', `/institutions/space/${id}`],
-    ['GET', `/institutions/space/${id}/overview`],
-    ['GET', `/institutions//space/${id}`],
-    ['POST', '/auth/internal/profiles/ages'],
-    ['POST', '/members/internal/journey-levels'],
-    ['POST', '/members//internal/journey-levels'],
-  ] as const)
-    expect({ path, method, crianca: kidsMayAccess(student, path, method, 'crianca') }).toEqual({
-      path,
-      method,
-      crianca: false,
-    })
 })

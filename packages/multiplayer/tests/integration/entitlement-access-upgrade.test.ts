@@ -36,7 +36,7 @@ afterAll(async () => {
   }
 }, OWNED_RIG_CLEANUP_TIMEOUT_MS)
 
-test('0211 upgrades populated, proved originals without rewriting data or qualifying historical receipts', async () => {
+test('current access-point migration preserves populated originals without qualifying historical receipts', async () => {
   const userId = randomUUID(),
     productId = randomUUID(),
     paymentId = randomUUID()
@@ -118,7 +118,7 @@ test('0211 upgrades populated, proved originals without rewriting data or qualif
     return result
   }
   const original = await data()
-  // Qualify 0211 itself; later additive migrations have their own populated-upgrade proof.
+  // Qualify the access-point SQL itself; final queue guards have a separate populated-data proof.
   await applyMembersHistory(rig.db.sql, 'before-financial-notifications')
   expect(await data()).toEqual(original)
   const after = await repository.resolveCourseAccessBatch(
@@ -143,7 +143,7 @@ test('0211 upgrades populated, proved originals without rewriting data or qualif
   const [journal] = await rig.db.sql<
     { count: number }[]
   >`select count(*)::int as count from drizzle.members_migrations`
-  expect(journal?.count).toBe(212)
+  expect(journal?.count).toBe(251)
   // Replaying the verified history is idempotent on this populated database.
   await applyMembersHistory(rig.db.sql, 'before-financial-notifications')
   expect(await data()).toEqual(original)

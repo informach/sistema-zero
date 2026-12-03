@@ -7,6 +7,7 @@ import {
   projectAdultJourney,
 } from '@sistemazero/core/journey'
 import { and, eq, inArray, type SQL, sql } from 'drizzle-orm'
+import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import { listCreatorCourseGrants } from './creator-journey-course-grants'
 import type { Database } from './db'
 import { readMasteryJourneyFacts } from './mastery-journey-facts'
@@ -15,6 +16,7 @@ import {
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
+  adultRemovalPeerReceipts,
   courses,
   creatorJourneyCourseGrants,
   entitlements,
@@ -33,11 +35,12 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
  *
  * Do not acquire per-account advisory locks here: ordinary awards hold account → XP, whereas this
  * publication fences XP before the policy. Taking account locks afterwards would deadlock. The
- * deletion-fence table is locked first instead; no deletion can cross capture or resurrect a user.
+ * Adult receipt and deletion-fence tables are locked first instead. Purge takes its receipt-table
+ * barrier before account/data locks; neither direction can cross capture or resurrect an adult.
  */
 export async function lockAdultJourneyCaptureSources(tx: Transaction): Promise<void> {
   await tx.execute(
-    sql`lock table ${accountDeletionFences}, ${xpEvents}, ${courses}, ${entitlements}, ${adultProfiles}, ${masteryAwards}, ${masterySubmissions}, ${masteryReviews} in share mode`,
+    sql`lock table ${adultRemovalPeerReceipts}, ${accountDeletionFences}, ${xpEvents}, ${courses}, ${entitlements}, ${adultProfiles}, ${masteryAwards}, ${masterySubmissions}, ${masteryReviews} in share mode`,
   )
 }
 
@@ -79,7 +82,7 @@ export async function captureAdultJourneyBeforeChange(
             )
           )
       ) cohort
-      where not exists (select 1 from ${accountDeletionFences} where ${accountDeletionFences.accountId} = cohort.user_id)
+      where not ${adultNamespaceClosed(sql`cohort.user_id`)}
       ${after}
       order by cohort.user_id limit 250
     `)

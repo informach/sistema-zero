@@ -1,15 +1,23 @@
 'use client'
 
+import type { GuardedProfileSummary, ParentProfileDetails } from '@sistemazero/core/family-identity'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { ProfileForm, type ProfileFormValues } from '@/components/kids/profile-management'
 import { trackOnboardingEvent } from '@/lib/onboarding-telemetry'
 import { profileAgeMessage } from '@/lib/profile-age'
-import { StudyRequestError, studyRequest } from '@/lib/study-access-client'
+import { StudyRequestError, studyErrorMessage, studyRequest } from '@/lib/study-access-client'
 import type { ProfileView } from '@/lib/types'
 import { childHref } from '../parent-routes'
+import {
+  CANONICAL_CONFLICTS,
+  canonicalChanges,
+  readCanonicalDetails,
+  saveCanonicalDetails,
+} from './canonical-profile-details'
+import { ParentAgeRegularization } from './parent-age-regularization'
 import { ParentShell } from './parent-shell'
 import { archiveProfile, RemoveProfileDialog, showProfileActionError } from './remove-profile'
 
@@ -23,16 +31,11 @@ function comAviso(href: string, aviso: 'fala-entrar' | 'fala-nao-gravou'): strin
  * tomava o lugar da área inteira, sem endereço). Salvar uma criança nova leva direto ao acesso
  * nos aparelhos dela, que é o passo seguinte.
  */
-export function ProfileEditor({
-  parentName,
-  profile,
-  showGuideHint = false,
-  voiceAvailable = false,
-  embedded = false,
-}: {
+type ProfileEditorProps = (
+  | { profile?: ProfileView; guardedProfile?: never }
+  | { guardedProfile: GuardedProfileSummary; profile?: never }
+) & {
   parentName?: string
-  /** Ausente = criança nova. */
-  profile?: ProfileView
   /** Primeiro perfil da família: o Zappy explica os campos. */
   showGuideHint?: boolean
   /** A fala está ligada no servidor: o formulário oferece "Falar em vez de escrever". */
@@ -42,24 +45,145 @@ export function ProfileEditor({
    * volta, porque a página já tem os dois.
    */
   embedded?: boolean
-}) {
+}
+
+export function ProfileEditor(props: ProfileEditorProps) {
+  const target = props.guardedProfile
+    ? `guarded:${props.guardedProfile.profileId}`
+    : props.profile
+      ? `legacy:${props.profile.id}`
+      : 'create'
+  return <ProfileEditorForTarget key={target} {...props} />
+}
+
+function ProfileEditorForTarget({
+  parentName,
+  profile,
+  guardedProfile,
+  showGuideHint = false,
+  voiceAvailable = false,
+  embedded = false,
+}: ProfileEditorProps) {
+  const current = useRef(false)
+  useLayoutEffect(() => {
+    current.current = true
+    const invalidate = () => {
+      current.current = false
+    }
+    const storage = (event: StorageEvent) => {
+      if (event.key === 'sz:kids:session-change') invalidate()
+    }
+    window.addEventListener('sz:session-changed', invalidate)
+    window.addEventListener('storage', storage)
+    return () => {
+      invalidate()
+      window.removeEventListener('sz:session-changed', invalidate)
+      window.removeEventListener('storage', storage)
+    }
+  }, [])
+  function navigate(href: string) {
+    if (current.current) window.location.assign(href)
+  }
   const creationRequestId = useRef<string | null>(null)
+  // Mesmo pedido canônico (versões + mudanças) repete o mesmo requestId: retry após rede perdida.
+  const canonicalRequest = useRef<{ key: string; id: string } | null>(null)
   const [busy, setBusy] = useState(false)
+  // Edição: a leitura canônica decide o editor. `undefined` = conferindo; `null` = perfil antigo.
+  const [canonical, setCanonical] = useState<ParentProfileDetails | null | undefined>(
+    profile || guardedProfile ? undefined : null,
+  )
+  const [canonicalError, setCanonicalError] = useState<string | null>(null)
+  const [reading, setReading] = useState(0)
+  const profileId = guardedProfile?.profileId ?? profile?.id
+  const profileLabel = guardedProfile?.label ?? profile?.name
+  const canEditDetails =
+    !guardedProfile ||
+    (guardedProfile.guardian.role === 'principal' &&
+      guardedProfile.guardian.permissions.includes('organize_activities'))
+
+  useEffect(() => {
+    // `reading` sobe para reler (tentar de novo, versão vencida).
+    if (!profileId || !canEditDetails || reading < 0) return
+    const controller = new AbortController()
+    setCanonical(undefined)
+    setCanonicalError(null)
+    readCanonicalDetails(profileId, controller.signal).then(
+      (details) => {
+        if (controller.signal.aborted || !current.current) return
+        if (guardedProfile && details === null) {
+          setCanonicalError(
+            'O vínculo deste perfil mudou. Volte à Família e abra o cadastro novamente.',
+          )
+          return
+        }
+        setCanonical(details)
+      },
+      (error) => {
+        // Erro de leitura não autoriza o editor antigo; somente prova positiva do Auth.
+        if (!controller.signal.aborted && current.current)
+          setCanonicalError(studyErrorMessage(error))
+      },
+    )
+    return () => controller.abort()
+  }, [profileId, reading, canEditDetails, guardedProfile])
   const [removing, setRemoving] = useState(false)
-  const back = profile ? childHref(profile.id) : '/pais/familia'
+  const back = profileId ? childHref(profileId) : '/pais/familia'
 
   async function run(action: () => Promise<void>) {
+    if (!current.current) return
     setBusy(true)
     try {
       await action()
     } catch (error) {
+      if (!current.current) return
       // O login recente que arquivar, o nascimento, o perfil público e a fala pedem tem atalho.
       showProfileActionError(error)
       setBusy(false)
     }
   }
 
+  function saveCanonical(details: ParentProfileDetails, values: ProfileFormValues) {
+    void run(async () => {
+      const changes = canonicalChanges(details, values)
+      if (!changes) {
+        navigate(childHref(details.profileId, 'perfil'))
+        return
+      }
+      const key = JSON.stringify([
+        details.profileId,
+        details.detailsVersion,
+        details.guardianAuthorizationVersion,
+        changes,
+      ])
+      if (canonicalRequest.current?.key !== key)
+        canonicalRequest.current = { key, id: crypto.randomUUID() }
+      try {
+        await saveCanonicalDetails(details.profileId, {
+          requestId: canonicalRequest.current.id,
+          expectedDetailsVersion: details.detailsVersion,
+          expectedGuardianVersion: details.guardianAuthorizationVersion,
+          changes,
+        })
+      } catch (error) {
+        if (!current.current) return
+        if (error instanceof StudyRequestError && CANONICAL_CONFLICTS.has(error.code)) {
+          // Versão vencida: mostra o motivo e relê; o formulário volta com o cadastro atual.
+          toast.error(error.message)
+          setBusy(false)
+          setReading((value) => value + 1)
+          return
+        }
+        if (error instanceof StudyRequestError && error.code === 'PROFILE_AGE_RESTRICTED')
+          throw new StudyRequestError(error.code, profileAgeMessage(true))
+        throw error
+      }
+      navigate(childHref(details.profileId, 'perfil'))
+    })
+  }
+
   function save(values: ProfileFormValues, existing?: ProfileView) {
+    if (canonical) return saveCanonical(canonical, values)
+    if (guardedProfile || !canEditDetails) return
     void run(async () => {
       try {
         const salvar = (corpo: ProfileFormValues) => {
@@ -81,6 +205,7 @@ export function ProfileEditor({
         try {
           result = await salvar(values)
         } catch (error) {
+          if (!current.current) return
           // ⚠️ Ligar a fala pede login recente, e na CRIAÇÃO a recusa levava o formulário inteiro
           // junto (o responsável entrava de novo e voltava a uma página vazia). Cria sem a fala e
           // a página da criança explica como ligar depois de entrar de novo.
@@ -92,6 +217,7 @@ export function ProfileEditor({
           )
             throw error
           const criado = await salvar({ ...values, voiceInputEnabled: false })
+          if (!current.current) return
           if (
             criado.profile.publicNickname !== values.publicNickname ||
             criado.profile.identityConfirmed !== true
@@ -103,9 +229,10 @@ export function ProfileEditor({
             return
           }
           trackOnboardingEvent({ audience: 'parent', action: 'profile_created', step: 'profile' })
-          window.location.assign(comAviso(childHref(criado.profile.id, 'aparelhos'), 'fala-entrar'))
+          navigate(comAviso(childHref(criado.profile.id, 'aparelhos'), 'fala-entrar'))
           return
         }
+        if (!current.current) return
         if (!existing)
           trackOnboardingEvent({ audience: 'parent', action: 'profile_created', step: 'profile' })
         // Um servidor antigo responde 200 sem gravar a fala: confere o que voltou antes de seguir.
@@ -134,7 +261,7 @@ export function ProfileEditor({
         }
         // Criança nova: o passo seguinte é o acesso nos aparelhos. Edição: fica no perfil.
         const destino = childHref(result.profile.id, existing ? 'perfil' : 'aparelhos')
-        window.location.assign(falaNaoGravou ? comAviso(destino, 'fala-nao-gravou') : destino)
+        navigate(falaNaoGravou ? comAviso(destino, 'fala-nao-gravou') : destino)
       } catch (error) {
         if (error instanceof StudyRequestError && error.code === 'PROFILE_AGE_RESTRICTED')
           throw new StudyRequestError(error.code, profileAgeMessage(Boolean(existing)))
@@ -144,27 +271,59 @@ export function ProfileEditor({
   }
 
   function remove() {
-    if (!profile) return
+    if (!profile || canonical !== null) return
     void run(async () => {
       await archiveProfile(profile.id)
-      window.location.assign('/pais/familia')
+      navigate('/pais/familia')
     })
   }
 
-  const form = (
+  const editing = canonical
+    ? { mode: 'canonical' as const, details: canonical, label: profileLabel ?? canonical.fullName }
+    : profile
+      ? {
+          mode: 'edit' as const,
+          profile,
+        }
+      : { mode: 'create' as const }
+  const form = !canEditDetails ? (
+    <p className="kids-carta p-6 text-muted-foreground text-sm">
+      A edição do cadastro é feita pelo responsável principal autorizado.
+    </p>
+  ) : canonicalError !== null ? (
+    <section className="kids-carta mx-auto flex w-full max-w-xl flex-col items-start gap-4 px-6 py-8">
+      <p role="alert" className="text-sm">
+        {canonicalError}
+      </p>
+      <button
+        type="button"
+        className="sz-btn-gradient min-h-11 rounded-full px-5"
+        onClick={() => setReading((value) => value + 1)}
+      >
+        Tentar de novo
+      </button>
+    </section>
+  ) : canonical === undefined ? (
+    <p role="status" className="mx-auto text-muted-foreground text-sm">
+      Abrindo o cadastro…
+    </p>
+  ) : (
     <>
+      {canonical && <ParentAgeRegularization profileId={canonical.profileId} />}
       <ProfileForm
-        editing={profile ? { mode: 'edit', profile } : { mode: 'create' }}
+        key={canonical ? `canonical-${canonical.detailsVersion}` : 'legacy'}
+        editing={editing}
+        canonical={Boolean(canonical)}
         busy={busy}
         showGuideHint={showGuideHint}
         voiceAvailable={voiceAvailable}
-        onCancel={() => window.location.assign(back)}
+        onCancel={() => navigate(back)}
         onSave={save}
         onArchive={() => setRemoving(true)}
       />
       <RemoveProfileDialog
         name={profile?.name}
-        open={removing}
+        open={removing && canonical === null}
         busy={busy}
         onCancel={() => setRemoving(false)}
         onConfirm={remove}
@@ -173,12 +332,12 @@ export function ProfileEditor({
   )
   if (embedded) return form
   return (
-    <ParentShell active="familia" activeChildId={profile?.id} parentName={parentName}>
+    <ParentShell active="familia" activeChildId={profileId} parentName={parentName}>
       <Link
         href={back}
         className="-mb-4 inline-flex min-h-11 items-center gap-2 self-start font-bold text-muted-foreground text-sm hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" /> {profile ? profile.name : 'Família'}
+        <ArrowLeft className="size-4" aria-hidden="true" /> {profileLabel ?? 'Família'}
       </Link>
       {form}
     </ParentShell>

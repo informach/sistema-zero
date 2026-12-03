@@ -9,9 +9,13 @@ import type { JeitoCena, JeitoObserva } from './tipos'
  * A criança desenha a pedra no Pinta em VETOR, num quadro de 64 × 64: uma forma com pontos ligados
  * por linhas (a Caneta) e duas cores, o Preenchimento (a cor de dentro) e o Contorno (a cor da
  * borda). A cena mostra os quatro fatos da aula:
- * - "Transformar em curva" num ponto de canto ARREDONDA aquele canto (e "Transformar em reta" volta);
+ * - "Ponto suave" num ponto de canto ARREDONDA aquele canto num clique (e "Ponto de canto" volta), como
+ *   o botão do Pinta (`makeSmooth` em `pinta/src/vector/pathNodes.ts`; "Transformar em curva" só
+ *   mostra as alças e não muda o desenho);
  * - "Abrir o caminho" tira o trecho que fechava a forma (do último ponto ao primeiro, como o Pinta):
- *   o caminho aberto fica só com a linha do contorno, SEM a cor de dentro;
+ *   a linha do contorno deixa de FECHAR (fica uma abertura entre o ponto 6 e o ponto 1), e a cor de
+ *   dentro CONTINUA, porque o Pinta pinta o caminho aberto como o SVG (o preenchimento fecha a forma
+ *   sozinho; só o contorno fica aberto). Fechar o caminho é o que fecha o contorno;
  * - o Preenchimento pinta o lado de dentro e o Contorno pinta a borda (em Sem cor, a linha some);
  * - ampliada, a pedra de vetor continua com a borda lisa (os pontos e as curvas são desenhados de
  *   novo no tamanho novo).
@@ -65,7 +69,7 @@ export type JeitoVetorTamanho = (typeof JEITO_VETOR_TAMANHOS)[number]
 export interface SceneJeitoVetorFormas {
   /** O ponto escolhido com "Editar os pontos" (`null`: nenhum, como a cena abre). */
   ponto: JeitoVetorPonto | null
-  /** Os pontos que viraram curva, em ordem crescente. */
+  /** Os pontos que viraram ponto suave (curva), em ordem crescente. */
   curvas: JeitoVetorPonto[]
   /** O caminho sem o trecho do ponto 6 ao ponto 1. */
   aberto: boolean
@@ -73,8 +77,8 @@ export interface SceneJeitoVetorFormas {
   contorno: JeitoVetorContorno
   tamanho: JeitoVetorTamanho
   /**
-   * As cores que a criança já VIU mudar, na ordem: o Preenchimento só conta com o caminho fechado
-   * (aberto, a cor de dentro não aparece). É a memória da meta `fill-vs-stroke`.
+   * As cores que a criança já VIU mudar, na ordem (aberto ou fechado, as duas cores aparecem). É a
+   * memória da meta `fill-vs-stroke`.
    */
   trocas: ('preenchimento' | 'contorno')[]
   /** O último gesto, para a tela e o Zappy (`null` na cena que abriu). */
@@ -87,13 +91,15 @@ export interface SceneJeitoVetorFormas {
     | 'preenchimento'
     | 'contorno'
     | 'tamanho'
+    /** Um tamanho MENOR que o de antes (a pedra encolheu: nada para ver na borda). */
+    | 'diminuir'
     | null
 }
 
 export type JeitoVetorFormasAction =
   /** Escolher um ponto da pedra ("Ponto 1" a "Ponto 6"). */
   | { type: 'jeito-vetor-ponto'; ponto: JeitoVetorPonto }
-  /** "Transformar em curva" (`on: true`) e "Transformar em reta", no ponto escolhido. */
+  /** "Ponto suave" (`on: true`) e "Ponto de canto", no ponto escolhido. */
   | { type: 'jeito-vetor-curva'; on: boolean }
   /** "Abrir o caminho" (`aberto: true`) e "Fechar o caminho". */
   | { type: 'jeito-vetor-caminho'; aberto: boolean }
@@ -143,11 +149,21 @@ export function jeitoVetorCaminho(f: Formas): string {
   return `M${xy(ponto(0))}L${xy(meio(ponto(0), ponto(1)))}${meios.join('')}L${xy(ponto(n - 1))}`
 }
 
-/** A pedra aparece? (com o Contorno em Sem cor e sem cor de dentro, não sobra nada à vista) */
+/** A pedra aparece? (com o Contorno e o Preenchimento em Sem cor, não sobra nada à vista) */
 export function jeitoVetorAparece(
-  f: Pick<SceneJeitoVetorFormas, 'aberto' | 'preenchimento' | 'contorno'>,
+  f: Pick<SceneJeitoVetorFormas, 'preenchimento' | 'contorno'>,
 ): boolean {
-  return f.contorno !== 'sem-cor' || (!f.aberto && f.preenchimento !== 'sem-cor')
+  return f.contorno !== 'sem-cor' || f.preenchimento !== 'sem-cor'
+}
+
+/**
+ * Os pontos suaves que FECHAR o caminho agora mostra como curva: os das pontas (1 e 6), que com o
+ * caminho aberto não tinham canto. É a curva feita com o caminho aberto que conta ao fechar.
+ */
+export function jeitoVetorCurvasDasPontas(
+  f: Pick<SceneJeitoVetorFormas, 'curvas'>,
+): JeitoVetorPonto[] {
+  return f.curvas.filter((p) => p === 1 || p === JEITO_VETOR_PONTOS.length)
 }
 
 const PADRAO: SceneJeitoVetorFormas = {
@@ -201,6 +217,7 @@ function valida(valor: unknown): valor is SceneJeitoVetorFormas {
     case 'preenchimento':
     case 'contorno':
     case 'tamanho':
+    case 'diminuir':
       return true
     default:
       return false
@@ -244,11 +261,13 @@ function olharAsCores(
 
 /**
  * ⭐ O motor. Cada meta cai no gesto que a mostra (a régua "a meta só cai quando a criança VIU"):
- * - `curve-rounds`: "Transformar em curva" num ponto de canto que aparece como canto (a ponta do
- *   caminho aberto não tem canto), com a pedra à vista;
- * - `open-no-fill`: "Abrir o caminho" com uma cor no Preenchimento (em Sem cor, nada some);
- * - `fill-vs-stroke`: as DUAS cores trocadas à vista, em qualquer ordem: o Preenchimento com o
- *   caminho fechado e o Contorno (a memória `trocas` começa vazia);
+ * - `curve-rounds`: "Ponto suave" num ponto de canto que aparece como canto (a ponta do caminho
+ *   aberto não tem canto), com a pedra à vista; ou "Fechar o caminho" com um ponto suave numa das
+ *   pontas (a curva feita com o caminho aberto aparece agora);
+ * - `open-no-fill` (o id é de antes: hoje a meta é "fechar o caminho é o que fecha o contorno"):
+ *   "Abrir o caminho" com uma cor no Contorno (em Sem cor, a abertura da borda não aparece);
+ * - `fill-vs-stroke`: as DUAS cores trocadas à vista, em qualquer ordem (a memória `trocas` começa
+ *   vazia);
  * - `vector-scales-smooth`: um tamanho MAIOR que o de antes e maior que o quadro de 64, com a pedra à
  *   vista.
  */
@@ -273,11 +292,11 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
         return true
       }
       if (jeitoVetorPonta(f, p)) {
-        s.caption = `O ponto ${p} virou curva, mas é uma ponta do caminho aberto: a curva só aparece com o caminho fechado.`
+        s.caption = `O ponto ${p} ficou suave, mas é uma ponta do caminho aberto: a curva só aparece com o caminho fechado.`
         return true
       }
-      s.caption = `O ponto ${p} virou curva.`
-      if (jeitoVetorAparece(f)) observe(s, 'curve-rounds', 'Uma curva arredonda o canto')
+      s.caption = `O ponto ${p} ficou suave.`
+      if (jeitoVetorAparece(f)) observe(s, 'curve-rounds', 'Um ponto suave arredonda o canto')
       return true
     }
     case 'jeito-vetor-caminho': {
@@ -287,8 +306,10 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
       s.caption = a.aberto
         ? 'O caminho abriu: o trecho do ponto 6 ao ponto 1 saiu.'
         : 'O caminho fechou: o ponto 6 voltou a se ligar ao ponto 1.'
-      if (a.aberto && f.preenchimento !== 'sem-cor')
-        observe(s, 'open-no-fill', 'Caminho aberto não tem cor de dentro')
+      if (a.aberto && f.contorno !== 'sem-cor')
+        observe(s, 'open-no-fill', 'Fechar o caminho é o que fecha o contorno')
+      if (!a.aberto && jeitoVetorCurvasDasPontas(f).length > 0 && jeitoVetorAparece(f))
+        observe(s, 'curve-rounds', 'Um ponto suave arredonda o canto')
       return true
     }
     case 'jeito-vetor-preenchimento': {
@@ -296,7 +317,7 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
       f.preenchimento = a.cor
       f.last = 'preenchimento'
       s.caption = `O Preenchimento agora está ${nomeDaCor(a.cor)}.`
-      if (!f.aberto) olharAsCores(s, 'preenchimento', observe)
+      olharAsCores(s, 'preenchimento', observe)
       return true
     }
     case 'jeito-vetor-contorno': {
@@ -311,7 +332,7 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
       if (f.tamanho === a.tamanho) return false
       const antes = f.tamanho
       f.tamanho = a.tamanho
-      f.last = 'tamanho'
+      f.last = a.tamanho > antes ? 'tamanho' : 'diminuir'
       s.caption = `A pedra agora tem ${a.tamanho} por ${a.tamanho}.`
       if (a.tamanho > antes && a.tamanho > JEITO_VETOR.quadro && jeitoVetorAparece(f))
         observe(s, 'vector-scales-smooth', 'Ampliado, o vetor continua liso')
@@ -322,13 +343,13 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
   }
 }
 
-/** ⚠️ Só as escolhas e os números: o que a curva, o caminho aberto e a pedra ampliada fazem é a descoberta. */
+/** ⚠️ Só as escolhas e os números: o que o ponto suave, o caminho aberto e a pedra ampliada fazem é a descoberta. */
 function leituras(state: SceneState): SceneReading[] {
   const f = state.jeitoVetorFormas
   return [
     {
       label: 'caminho',
-      value: `${f.aberto ? 'aberto' : 'fechado'} · ${quantos(f.curvas.length, 'curva', 'curvas')}`,
+      value: `${f.aberto ? 'aberto' : 'fechado'} · ${quantos(f.curvas.length, 'ponto suave', 'pontos suaves')}`,
       tone: 'a',
     },
     {
@@ -343,7 +364,7 @@ function leituras(state: SceneState): SceneReading[] {
 function situacao(state: SceneState): string {
   const f = state.jeitoVetorFormas
   const curvas = f.curvas.length
-    ? ` ${quantos(f.curvas.length, 'ponto está', 'pontos estão')} em curva.`
+    ? ` ${quantos(f.curvas.length, 'ponto é suave', 'pontos são suaves')}.`
     : ' Todos os pontos são cantos.'
   const caminho = f.aberto
     ? ' O caminho está aberto entre o ponto 6 e o ponto 1.'
@@ -366,28 +387,28 @@ export const CENA_JEITO_VETOR_FORMAS = {
     group: 'art',
     title: 'A pedra de vetor',
     instruction:
-      'Transforme um ponto da pedra em curva, abra e feche o caminho, troque o Preenchimento e o Contorno e aumente o tamanho da pedra.',
+      'Deixe um ponto da pedra suave, abra e feche o caminho, troque o Preenchimento e o Contorno e aumente o tamanho da pedra.',
     manipulates:
-      'Os pontos da pedra, as curvas, o caminho aberto ou fechado, as cores do Preenchimento e do Contorno e o tamanho da pedra',
+      'Os pontos da pedra, os pontos suaves, o caminho aberto ou fechado, as cores do Preenchimento e do Contorno e o tamanho da pedra',
     success:
-      'Transformar um ponto em curva arredonda o canto da pedra. Com o caminho aberto, a pedra fica só com a linha do contorno, sem a cor de dentro. O preenchimento pinta o lado de dentro e o contorno pinta a borda. E, ampliada, a pedra de vetor continua com a borda lisa.',
+      'O Ponto suave arredonda o canto da pedra num clique. Com o caminho aberto, a cor de dentro continua, mas a linha do contorno não fecha: fechar o caminho é o que fecha o contorno. O preenchimento pinta o lado de dentro e o contorno pinta a borda. E, ampliada, a pedra de vetor continua com a borda lisa.',
     extra: 'E se todos os pontos virassem curva? A pedra ainda pareceria uma pedra?',
     goals: [
       {
         id: 'curve-rounds',
-        label: 'Uma curva arredonda o canto',
-        pedido: 'Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes.',
+        label: 'Um ponto suave arredonda o canto',
+        pedido: 'Escolha um ponto e clique em Ponto suave. Compare com o canto de antes.',
       },
       {
         id: 'open-no-fill',
-        label: 'Caminho aberto não tem cor de dentro',
-        pedido: 'Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro.',
+        label: 'Fechar o caminho é o que fecha o contorno',
+        pedido:
+          'Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro.',
       },
       {
         id: 'fill-vs-stroke',
         label: 'Preenchimento é dentro, contorno é a borda',
-        pedido:
-          'Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
+        pedido: 'Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
       },
       {
         id: 'vector-scales-smooth',
@@ -396,37 +417,38 @@ export const CENA_JEITO_VETOR_FORMAS = {
       },
     ],
     hints: [
-      'Escolha um ponto e clique em Transformar em curva. O canto ficou pontudo ou arredondado?',
-      'Clique em Abrir o caminho e compare a cor de dentro com o caminho fechado. Depois troque o Preenchimento e o Contorno.',
+      'Escolha um ponto e clique em Ponto suave. O canto ficou pontudo ou arredondado?',
+      'Clique em Abrir o caminho e olhe a linha da borda entre o ponto 6 e o ponto 1. Depois troque o Preenchimento e o Contorno.',
       'Escolha o tamanho 128 ou 192 e olhe a borda de perto: ela ficou em degraus ou continuou lisa?',
     ],
   },
-  // O erro típico é achar que a cor de dentro fica sozinha, com o caminho aberto (e, na pergunta
-  // final, que abrir o caminho apagou a cor escolhida).
+  // O erro típico é achar que abrir o caminho apaga a cor de dentro (e, na pergunta final, que a
+  // abertura da borda é o Contorno que mudou de cor).
   perguntas: {
     prediction: {
       prompt:
-        'O caminho da pedra vai ser aberto, com uma cor no Preenchimento. O que acontece com a cor de dentro?',
+        'O caminho da pedra vai ser aberto, com uma cor no Preenchimento e outra no Contorno. O que acontece?',
       choices: [
         {
-          id: 'continua',
-          label: 'A pedra continua pintada por dentro',
-          shows: 'A cor de dentro sumiu: ficou só a linha do contorno.',
+          id: 'some',
+          label: 'A cor de dentro some, e fica só a linha do contorno',
+          shows:
+            'A cor de dentro continuou. O que mudou foi a linha da borda, que ficou aberta entre o ponto 6 e o ponto 1.',
         },
-        { id: 'linha', label: 'Fica só a linha do contorno, sem a cor de dentro' },
+        { id: 'abre', label: 'A cor de dentro continua, e a linha da borda fica aberta' },
       ],
-      correctChoiceId: 'linha',
+      correctChoiceId: 'abre',
       revealOn: 'open-no-fill',
     },
     explain: {
-      prompt: 'Com o caminho aberto, por que a pedra ficou sem a cor de dentro?',
+      prompt: 'Com o caminho aberto, por que a linha da borda ficou aberta?',
       choices: [
-        { id: 'apagou', label: 'Abrir o caminho trocou o Preenchimento para Sem cor.' },
-        { id: 'fechada', label: 'A cor de dentro só existe numa forma fechada.' },
+        { id: 'apagou', label: 'Abrir o caminho trocou o Contorno para Sem cor.' },
+        { id: 'trecho', label: 'O trecho do ponto 6 ao ponto 1 saiu do caminho.' },
       ],
-      correctChoiceId: 'fechada',
+      correctChoiceId: 'trecho',
       explanation:
-        'No vetor, a pedra é uma forma com pontos ligados por linhas ou curvas. Transformar um ponto em curva arredonda o canto. A cor de dentro, o preenchimento, só existe com o caminho fechado; o contorno pinta a borda, e em Sem cor a linha some. E o vetor guarda os pontos e as curvas: em qualquer tamanho, a borda é desenhada de novo e continua lisa.',
+        'No vetor, a pedra é uma forma com pontos ligados por linhas ou curvas. O Ponto suave arredonda o canto. Abrir o caminho tira o trecho do último ponto ao primeiro: a cor de dentro continua, mas a linha do contorno não fecha mais. Fechar o caminho é o que fecha o contorno. E o vetor guarda os pontos e as curvas: em qualquer tamanho, a borda é desenhada de novo e continua lisa.',
     },
   },
   contexto: {
@@ -444,8 +466,8 @@ export const CENA_JEITO_VETOR_FORMAS = {
       label: `Ponto ${ponto}`,
       value: { type: 'jeito-vetor-ponto' as const, ponto },
     })),
-    { label: 'Transformar em curva', value: { type: 'jeito-vetor-curva', on: true } },
-    { label: 'Transformar em reta', value: { type: 'jeito-vetor-curva', on: false } },
+    { label: 'Ponto suave', value: { type: 'jeito-vetor-curva', on: true } },
+    { label: 'Ponto de canto', value: { type: 'jeito-vetor-curva', on: false } },
     { label: 'Abrir o caminho', value: { type: 'jeito-vetor-caminho', aberto: true } },
     { label: 'Fechar o caminho', value: { type: 'jeito-vetor-caminho', aberto: false } },
     ...JEITO_VETOR_PREENCHIMENTOS.map((cor) => ({

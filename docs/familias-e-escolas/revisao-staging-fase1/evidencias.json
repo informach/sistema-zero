@@ -185,6 +185,41 @@
       "pass": 9,
       "fail": 0,
       "assertions": 21
+    },
+    {
+      "log": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes\\green-native-autodeploy-guard.log",
+      "sha256": "664e90b2aee5f80a73e79626f8b6f1e463bd117940333c52c75ddc3ae9a0dbe7",
+      "pass": 15,
+      "fail": 0,
+      "assertions": 80
+    },
+    {
+      "log": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes\\green-native-autodeploy-workflow.log",
+      "sha256": "d2322eedb208a6c664387910816dde8732bef5451b02d3c4a39f287bcc07ae7c",
+      "pass": 22,
+      "fail": 0,
+      "assertions": 144
+    },
+    {
+      "log": "C:\\Users\\tocha\\projects\\sistema-zero\\.tmp\\review-19-lotes\\testes\\green-native-autodeploy-source.log",
+      "sha256": "bbffc2ba4f6bb266e2b9fba00185c26d2e337f7d804488c55a0bc4a4e4d23213",
+      "pass": 36,
+      "fail": 0,
+      "assertions": 232
+    },
+    {
+      "log": "D:\\sistema-zero-review-fase1-20261129-evidencias\\vocabulario-013\\green-root-coordenado.log",
+      "sha256": "472d10badec9ba63b701e9aa0891757cef07b16652e3fa17ebb9e95c528e7c00",
+      "pass": 5,
+      "fail": 0,
+      "assertions": 242839
+    },
+    {
+      "log": "D:\\sistema-zero-review-fase1-20261129-evidencias\\review001-clock-full49.log",
+      "sha256": "24dda0794a7f75bfc6423bf716b58bfcfd641e36dae2b54ec48b890f4cf646b0",
+      "pass": 49,
+      "fail": 0,
+      "assertions": 454
     }
   ],
   "ci": {
@@ -198,6 +233,28 @@
       "packages": 14
     },
     "statusAtPublication": "Tipos aprovados. Consultar o CI canônico da staging para aprovação global e implantação; resultados locais não substituem esse gate.",
-    "canonicalStaging": "https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging"
+    "canonicalStaging": "https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging",
+    "precedingFinalRun": {
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46310549900",
+      "conclusion": "failure",
+      "reason": "Timeout do scanner de texto público; corrigido no achado013. Novo CI também deve conter a guarda do achado012."
+    }
+  },
+  "nativeAutodeploy": {
+    "scope": "staging-only",
+    "before": true,
+    "after": false,
+    "confirmedServices": 21,
+    "iacPlanChanges": 0,
+    "iacSourceTree": "cbc97f4ea41936975f58a5e08ecc33e4d78b9846",
+    "productionChanged": false
+  },
+  "clockFixtureCorrection": {
+    "scope": "Somente fixture SQL; produção inalterada",
+    "futureBoundaryMicroseconds": 500,
+    "provedFutureExcluded": true,
+    "provedExactInstantEligible": true,
+    "cycles": 1,
+    "sameSourceAndVersionEndConfirmed": true
   }
 }

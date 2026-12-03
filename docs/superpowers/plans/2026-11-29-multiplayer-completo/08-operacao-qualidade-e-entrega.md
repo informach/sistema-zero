@@ -89,7 +89,7 @@ test('qualquer ordem/replay converge para a maior versão efetiva', async () => 
 
 **Depende de:** MP-34 a MP-53. **Produz:** relatório completo por alvo, dispositivos e redes.
 
-**Arquivos:** criar `packages/community-kids/e2e/multiplayer/`, `packages/community/e2e/multiplayer/`, `scripts/multiplayer/test-browser-matrix.ts`, `docs/qa/multiplayer/dispositivos.md`; configurar projetos Playwright e E2E de native SDK.
+**Arquivos:** criar `packages/community-kids/e2e/multiplayer/`, `packages/familia/e2e/multiplayer/`, `scripts/multiplayer/test-browser-matrix.ts`, `docs/qa/multiplayer/dispositivos.md`; configurar projetos Playwright e E2E de native SDK.
 
 - [ ] Criar teste que conecta contextos diferentes, não quatro abas com identidade compartilhada:
 

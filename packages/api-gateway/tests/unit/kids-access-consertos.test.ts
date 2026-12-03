@@ -173,13 +173,22 @@ describe('identidade do aluno sem a ficha do responsável', () => {
         kids: parent,
       }),
     )
-    expect(user).toMatchObject({ kidsContext: 'parent', kidsAuthTime: parent.authenticatedAt })
+    expect(user).toMatchObject({
+      kidsContext: 'parent',
+      kidsAuthTime: parent.authenticatedAt,
+      kidsSessionId: parent.sessionId,
+    })
+    if (!user) throw new Error('A sessão do responsável deveria ser resolvida.')
+    const forwarded = new Headers({ [KIDS_IDENTITY_HEADERS.sessionId]: 'forjada' })
+    injectIdentityHeaders(forwarded, user)
+    expect(forwarded.get(KIDS_IDENTITY_HEADERS.sessionId)).toBe(parent.sessionId)
   })
 
   test('headers Kids: injetados a partir das claims, nunca aceitos da entrada', async () => {
     const out = new Headers({
       [KIDS_IDENTITY_HEADERS.context]: 'parent',
       [KIDS_IDENTITY_HEADERS.authTime]: '9999999999',
+      [KIDS_IDENTITY_HEADERS.sessionId]: 'forjada',
     })
     injectIdentityHeaders(out, {
       id: 'perfil-1',
@@ -194,6 +203,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
     })
     expect(out.get(KIDS_IDENTITY_HEADERS.context)).toBe('student')
     expect(out.get(KIDS_IDENTITY_HEADERS.authTime)).toBeNull()
+    expect(out.get(KIDS_IDENTITY_HEADERS.sessionId)).toBeNull()
     expect(out.get('x-auth-user-email')).toBeNull()
     expect(out.get('x-auth-user-name')).toBeNull()
     expect(out.get('x-auth-profile-name')).toBe('Ana')
@@ -206,6 +216,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
       headers: {
         [KIDS_IDENTITY_HEADERS.context]: 'parent',
         [KIDS_IDENTITY_HEADERS.authTime]: String(Math.floor(Date.now() / 1000)),
+        [KIDS_IDENTITY_HEADERS.sessionId]: parent.sessionId,
       },
     })
     ctx.route = {
@@ -225,6 +236,7 @@ describe('identidade do aluno sem a ficha do responsável', () => {
     await stage.run(ctx)
     expect(ctx.upstreamHeaders.get(KIDS_IDENTITY_HEADERS.context)).toBeNull()
     expect(ctx.upstreamHeaders.get(KIDS_IDENTITY_HEADERS.authTime)).toBeNull()
+    expect(ctx.upstreamHeaders.get(KIDS_IDENTITY_HEADERS.sessionId)).toBeNull()
   })
 })
 

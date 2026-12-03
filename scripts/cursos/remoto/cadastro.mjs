@@ -9,7 +9,9 @@
 //   falas       os blocos que falam (balão do Zappy, quiz e experiência), para gerar a voz
 //   vozes       grava o dicionário de voz de cada bloco (substitui, como o botão do Admin)
 //   publicar    valida e publica cada aula, grava os módulos e o curso (título, descrições, capa,
-//               blocos liberados) e publica o curso
+//               blocos liberados) e publica o curso; com `soAulas`, só valida e publica as aulas
+//   caderno     troca o PDF do anexo do caderno (o mesmo anexo, marcado para o Zappy) de um curso
+//               já ligado, sem mexer em vídeo nenhum; valida a aula
 export async function run(p) {
   if (process.env.RAILWAY_ENVIRONMENT_ID !== p.ambienteId)
     throw new Error('Contêiner de outro ambiente')
@@ -79,6 +81,44 @@ export async function run(p) {
     })
     const problemas = Array.isArray(v) ? v : (v.issues ?? [])
     return { prontos, problemas }
+  }
+
+  if (p.acao === 'caderno') {
+    const a = await arvore()
+    const achados = []
+    for (const l of aulasDe(a)) {
+      const d = await rascunho(l.id)
+      const material = d.document.blocks.find(
+        (b) =>
+          b.content.kind === 'materials' &&
+          String(b.content.title ?? '').startsWith('Passo a passo do projeto'),
+      )
+      if (material) achados.push({ l, d, material })
+    }
+    if (achados.length !== 1)
+      throw new Error(`Esperada uma aula com o caderno; há ${achados.length}`)
+    const { l, material } = achados[0]
+    let { d } = achados[0]
+    const item = material.content.items.find((x) => x.id === 'passo-a-passo-projeto')
+    const anexo = d.document.attachments.find((x) => x.id === item?.attachmentId)
+    if (anexo?.zappyStudentNotebook !== true)
+      throw new Error(`Aula ${l.slug}: o caderno não está ligado; rode o passo ligar`)
+    const antes = anexo.url
+    if (anexo.url !== p.caderno.url || anexo.sizeBytes !== p.caderno.bytes) {
+      const novo = { ...anexo, url: p.caderno.url, sizeBytes: p.caderno.bytes }
+      d = await mudar(l.id, d, {
+        type: 'attachments',
+        attachments: d.document.attachments.map((x) => (x.id === anexo.id ? novo : x)),
+      })
+    }
+    const { problemas } = await validar(l.id, d)
+    if (problemas.length) throw new Error(`Validação ${l.slug}: ${JSON.stringify(problemas)}`)
+    return {
+      aula: l.slug,
+      anexo: anexo.label,
+      trocado: antes !== p.caderno.url,
+      url: p.caderno.url,
+    }
   }
 
   if (p.acao === 'estado') {
@@ -353,6 +393,7 @@ export async function run(p) {
       if (!depois.isPublished) throw new Error(`Aula ${l.slug} não ficou publicada`)
       aulas.push({ slug: l.slug, publicada: true, videos: prontos.length })
     }
+    if (p.soAulas) return { curso: a.slug, aulas }
     if (a.modules.length !== p.modulos.length)
       throw new Error(`O curso tem ${a.modules.length} módulos e o modulos.md ${p.modulos.length}`)
     for (const [i, m] of a.modules.entries()) {

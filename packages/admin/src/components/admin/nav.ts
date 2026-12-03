@@ -2,16 +2,20 @@ import {
   Award,
   BookOpen,
   CalendarDays,
+  ClipboardCheck,
   Compass,
   Contact,
   CreditCard,
   Crown,
   Gamepad2,
   Gift,
+  GraduationCap,
   Headset,
+  History,
   Inbox,
   Layers,
   LayoutDashboard,
+  Library,
   LifeBuoy,
   type LucideIcon,
   MessageSquareText,
@@ -20,7 +24,6 @@ import {
   Radio,
   ReceiptText,
   Route,
-  School,
   ScrollText,
   ShieldCheck,
   Sparkles,
@@ -54,7 +57,7 @@ export interface NavItem {
 }
 
 export interface NavGroup {
-  id: 'turma' | 'conteudo' | 'instituicoes' | 'negocio'
+  id: 'turma' | 'conteudo' | 'negocio'
   label: string
   /**
    * Quando definido, limita o GRUPO inteiro a estes papéis. Hoje todos os grupos
@@ -68,8 +71,7 @@ export interface NavGroup {
 /**
  * Fonte única da navegação do painel ("A sala da equipe", proposta de 23/10/2026), em três
  * áreas nomeadas pelo que a pessoa faz: Turma (cuidar de quem aprende, todo dia), Conteúdo
- * (preparar o que se aprende) e Negócio (manter a casa de pé). Instituições (28/11/2026, Famílias e
- * Escolas) fica entre Conteúdo e Negócio, como na prancha A1. Os nomes são os das
+ * (preparar o que se aprende) e Negócio (manter a casa de pé). Os nomes são os das
  * comunidades: Projetos, Recados, Clube dos Criadores. As rotas não mudaram de URL; Ranking e
  * Análises viraram abas de Alunos e as duas Jornadas viraram um item que segue a lente. A
  * ambiguidade /admin/membros (Alunos) × /admin/membros/cursos (Cursos) resolve por
@@ -129,6 +131,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'Conjuntos', href: '/admin/conjuntos', icon: Layers },
       // Famílias e Escolas, lote 6: as seis habilidades e a marcação de cada curso.
       { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades', icon: Compass },
+      // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
+      { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
       { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },
       {
         label: 'Cenários 3D',
@@ -144,14 +148,6 @@ export const NAV_GROUPS: NavGroup[] = [
         match: '/admin/comunidade',
       },
     ],
-  },
-  {
-    // Famílias e Escolas, lote 11 (prancha A1): as escolas, clínicas e projetos parceiros. É da
-    // equipe inteira, como o resto do Admin: a equipe lê; quem cria, convida e muda é Admin (o
-    // gateway confere cada escrita).
-    id: 'instituicoes',
-    label: 'Instituições',
-    items: [{ label: 'Escolas e parceiras', href: '/admin/instituicoes', icon: School }],
   },
   {
     id: 'negocio',
@@ -173,6 +169,8 @@ export const NAV_GROUPS: NavGroup[] = [
         match: '/admin/catalogo',
       },
       { label: 'Campanhas', href: '/admin/embaixadores', icon: Gift },
+      // P1-09: bolsas próprias; a equipe lê e indica, a administração decide (Members confere).
+      { label: 'Bolsas', href: '/admin/bolsas', icon: GraduationCap },
       {
         label: 'Origem das vendas',
         href: '/admin/origem-das-vendas',
@@ -182,6 +180,31 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'Zappy e Pensa', href: '/admin/ia', icon: Sparkles },
       // Somente leitura: o trabalho acontece no app de atendimento (outra aba).
       { label: 'Atendimento', href: '/admin/atendimento', icon: Headset },
+      {
+        label: 'Autorizações',
+        href: '/admin/autorizacoes',
+        icon: ShieldCheck,
+        roles: ['superadmin', 'admin'],
+      },
+      {
+        label: 'Verificação de idade',
+        href: '/admin/verificacao-de-idade',
+        icon: ClipboardCheck,
+        roles: ['superadmin', 'admin'],
+      },
+      {
+        label: 'Responsabilidade inicial',
+        href: '/admin/responsabilidade-inicial',
+        icon: Contact,
+        roles: ['superadmin', 'admin'],
+      },
+      {
+        // P1-02: classificação dos fatos de aula antigos antes da troca para o registro novo.
+        label: 'Histórico de aprendizagem',
+        href: '/admin/historico-aprendizagem',
+        icon: History,
+        roles: ['superadmin', 'admin'],
+      },
       {
         label: 'Auditoria',
         href: '/admin/auditoria',
@@ -308,6 +331,9 @@ export function homeForRole(role: string): string {
  * conservam a indicação explícita de visão compartilhada. Mesma régua de prefixo por segmento do `prefixMatches`.
  */
 const PLATFORM_SCOPED_PREFIXES = [
+  '/admin/verificacao-de-idade',
+  '/admin/responsabilidade-inicial',
+  '/admin/autorizacoes',
   '/admin/catalogo',
   '/admin/embaixadores',
   // Origem das vendas: as aquisições da comunidade da lente (25/11/2026).

@@ -127,12 +127,13 @@ describe('SubscriptionReconciliationWorker', () => {
     )
 
   test('projeta o calendário da mesma consulta de origem sem nova ida ao provedor', async () => {
+    const before = gateway.listedSubscriptionIds.length
     gateway.subscriptionNextExecution = '2026-11-16'
     const billing = new InMemorySubscriptionBillingRepository()
     await newWorker(silentLogger, billing).tick()
     expect(billing.observations.size).toBe(1)
     expect([...billing.observations.values()][0]?.nextExecution).toBe('2026-11-16')
-    expect(gateway.listedSubscriptionIds).toHaveLength(1)
+    expect(gateway.listedSubscriptionIds.length - before).toBe(1)
   })
 
   test('falha de projeção do calendário não bloqueia dinheiro já recebido', async () => {

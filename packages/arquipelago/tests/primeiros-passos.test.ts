@@ -31,8 +31,6 @@ const LEITURA: Leitura = {
   pedido: 'porta',
   temGeladeira: false,
   geladeiraPosta: false,
-  comodoNovo: false,
-  portaNoComodo: false,
   construindo: false,
   menuAberto: false,
   alvo: null,
@@ -55,7 +53,7 @@ function confereTexto(t: string) {
 describe('o roteiro dos primeiros passos', () => {
   test('23 falas em 6 capítulos, na ordem da proposta', () => {
     expect(PASSOS.map((p) => p.id)).toEqual([...IDS_DOS_PASSOS])
-    expect(PASSOS).toHaveLength(23)
+    expect(PASSOS).toHaveLength(21)
     const capitulos = PASSOS.map((p) => p.capitulo)
     expect(capitulos[0]).toBe(1)
     expect(capitulos.at(-1)).toBe(6)
@@ -96,14 +94,16 @@ describe('o roteiro dos primeiros passos', () => {
     expect(frasesDaPlanta('tomate').pronta).toBe('O tomate ficou pronto.')
   })
 
-  test('a geladeira pede um cômodo novo, e a fala diz isso (no quarto ela não vai)', () => {
+  test('a geladeira vai para a casa Morada, sem pedir um cômodo novo (01/12/2026)', () => {
     const fala = PASSOS[i('escolha')]!.fala({
       entrada: 'teclado',
       nome: '',
       semente: null,
       falaDoMapa: '',
     })
-    expect(fala).toContain('cômodo novo, fora do quarto')
+    expect(fala).toContain('na sua casa')
+    expect(fala).not.toContain('cômodo novo')
+    expect(PASSOS.some((p) => p.id === ('parede' as string))).toBe(false)
   })
 })
 
@@ -161,15 +161,13 @@ describe('o caminho entre as falas', () => {
     const agora = ler({ temGeladeira: true, pedido: null, obra: 'agora' })
     expect(passoQueVale(i('construir'), agora)).toBe(i('construir'))
     expect(cumpriu(i('construir'), { ...agora, construindo: true })).toBe(true)
-    expect(cumpriu(i('parede'), { ...agora, construindo: true, comodoNovo: true })).toBe(true)
     expect(cumpriu(i('objetos'), { ...agora, construindo: true, geladeiraPosta: true })).toBe(true)
   })
 
   test('saindo do Construir no meio da obra, a fala volta a pedir o Construir', () => {
     const fora = ler({ temGeladeira: true, pedido: null, obra: 'agora', construindo: false })
-    expect(voltarAoConstruir(i('parede'), fora)).toBe(i('construir'))
     expect(voltarAoConstruir(i('objetos'), fora)).toBe(i('construir'))
-    expect(voltarAoConstruir(i('parede'), { ...fora, construindo: true })).toBe(i('parede'))
+    expect(voltarAoConstruir(i('objetos'), { ...fora, construindo: true })).toBe(i('objetos'))
   })
 
   test('a geladeira já posta pula a escolha e a obra', () => {
@@ -213,6 +211,13 @@ describe('quem vê sozinho', () => {
     expect(lerMarca('{"situacao":"feito","passo":"nadar"}')).toBeUndefined()
     expect(lerMarca('nada')).toBeUndefined()
     expect(lerMarca(null)).toBeUndefined()
+  })
+  test('quem parou em fechar o cômodo ou pôr a porta (passos que saíram) segue na geladeira', () => {
+    expect(lerMarca('{"situacao":"andando","passo":"parede"}')).toEqual({
+      situacao: 'andando',
+      passo: 'objetos',
+    })
+    expect(lerMarca('{"situacao":"andando","passo":"porta-do-comodo"}')?.passo).toBe('objetos')
   })
 })
 

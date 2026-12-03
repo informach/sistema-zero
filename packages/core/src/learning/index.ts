@@ -28,6 +28,11 @@ export * from './studio-project-examples'
 export * from './video-watch'
 
 import { CommerceBlockSchema } from '../commerce'
+import {
+  type CertificateSignatureRole,
+  isCertificateSignatureRole,
+  signatureCredentialsIssue,
+} from '../course/certificate'
 import { isSkillList, SKILL_LIST_ISSUE, type SkillId } from '../skills'
 import { isStudioAuthoringProject } from '../studio/authoring-project'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
@@ -35,6 +40,7 @@ import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
 import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
 import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
+import { PintaLessonModelSchema } from './pinta-lesson-model'
 import { isLearningPredictionContext, type LearningPredictionContext } from './prediction-context'
 import {
   castText,
@@ -1015,7 +1021,14 @@ export interface LearningManifest {
               introLine?: string
               coursePhrase?: string
               bodyText?: string
-              signatures?: Array<{ imageUrl?: string; name?: string }>
+              signatures?: Array<{
+                imageUrl?: string
+                name?: string
+                /** Assina como: pela empresa ou como ministrante (30/11/2026). */
+                role?: CertificateSignatureRole
+                /** Formação e registro do ministrante (até 2 linhas). */
+                credentials?: string
+              }>
               accentColor?: string
             }
       }
@@ -1068,6 +1081,8 @@ function isManifestContent(content: unknown): boolean {
   }
   if (content.kind === 'pinta')
     return (
+      (PintaLessonModelSchema.safeParse(content.initialAsset).success &&
+        content.gallery === undefined) ||
       (content.initialAsset === null && isGalleryDeliveryConfig(content.gallery, 'pinta')) ||
       (record(content.initialAsset) &&
         text(content.initialAsset.id, 100) &&
@@ -1111,9 +1126,28 @@ function isManifestContent(content: unknown): boolean {
       (content.title === undefined || text(content.title, 200)) &&
       (content.introLine === undefined || text(content.introLine, 200)) &&
       (content.coursePhrase === undefined || text(content.coursePhrase, 300)) &&
-      (content.bodyText === undefined || text(content.bodyText, 2000))
+      (content.bodyText === undefined || text(content.bodyText, 2000)) &&
+      (content.signatures === undefined || isManifestCertificateSignatures(content.signatures))
     )
   return false
+}
+
+/** Até 2 assinaturas: imagem e nome em texto, papel conhecido e formação de até 2 linhas. */
+function isManifestCertificateSignatures(value: unknown): boolean {
+  return (
+    Array.isArray(value) &&
+    value.length <= 2 &&
+    value.every(
+      (signature) =>
+        record(signature) &&
+        (signature.imageUrl === undefined || text(signature.imageUrl, 2000)) &&
+        (signature.name === undefined || text(signature.name, 120)) &&
+        (signature.role === undefined || isCertificateSignatureRole(signature.role)) &&
+        (signature.credentials === undefined ||
+          (typeof signature.credentials === 'string' &&
+            signatureCredentialsIssue(signature.credentials) === null)),
+    )
+  )
 }
 
 export function isLearningManifest(value: unknown): value is LearningManifest {
@@ -1214,3 +1248,5 @@ export * from './manifest-destination'
 export * from './platform-action'
 
 import { isManifestQuiz, type ManifestQuiz } from './manifest-quiz'
+
+export * from './pinta-lesson-delivery'

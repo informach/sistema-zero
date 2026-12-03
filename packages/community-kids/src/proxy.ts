@@ -16,6 +16,8 @@ export const proxy = createMemberProxy({
   // de SELEÇÃO — isenta do gate de perfil abaixo.
   protectedPrefixes: [
     '/cursos',
+    // Bibliotecas de atividades (P1-11), dentro de Cursos.
+    '/bibliotecas',
     '/oficinas',
     '/perfil',
     '/meu-avatar',
@@ -26,8 +28,6 @@ export const proxy = createMemberProxy({
     '/crianca',
     '/clube-dos-criadores',
     '/mural-dos-criadores',
-    // O mural de cada instituição (lote 17): `/murais/<instituição>`, só com a sessão de perfil.
-    '/murais',
     '/estudio',
     '/pensa',
     // Pinta não tem `/api/pinta` (dados locais ao navegador) — só a página é gateada.

@@ -8,16 +8,16 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-abertura",
-    "video-experiencia",
-    "video-primeiro-fogo",
-    "video-segundo-quadro",
-    "video-ritmo"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-primeiro-fogo",
+    "video-v2-segundo-quadro",
+    "video-v2-ritmo"
   ],
   "intervencoes": [
     {
-      "id": "video-abertura-K1",
-      "clipe": "video-abertura",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "parar. Clique no jogo e aperte Enter para começar a partida. Olha o fogo do motor aqui embaixo: ele cresce e diminui.",
@@ -27,8 +27,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-experiencia-K1",
-      "clipe": "video-experiencia",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "a nave vai ter dois quadros: num, o fogo do motor é curto; no outro, mais comprido. Passando os dois, o motor pulsa.",
@@ -38,8 +38,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-primeiro-fogo-K1",
-      "clipe": "video-primeiro-fogo",
+      "id": "video-v2-primeiro-fogo-K1",
+      "clipe": "video-v2-primeiro-fogo",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "embaixo do motor, com duas linhas de altura. Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro.",
@@ -49,8 +49,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-segundo-quadro-K1",
-      "clipe": "video-segundo-quadro",
+      "id": "video-v2-segundo-quadro-K1",
+      "clipe": "video-v2-segundo-quadro",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "por baixo. Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave.",
@@ -60,8 +60,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-ritmo-K1",
-      "clipe": "video-ritmo",
+      "id": "video-v2-ritmo-K1",
+      "clipe": "video-v2-ritmo",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo.",

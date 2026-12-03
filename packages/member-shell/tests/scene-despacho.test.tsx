@@ -19,9 +19,7 @@ import { LessonSceneControls } from '../src/components/scene-lesson-controls'
  */
 
 /** Cenas cujo gesto mora NO PALCO, sem controle na bancada. Exceção nova precisa de motivo. */
-const GESTO_NO_PALCO: Partial<Record<SceneId, string>> = {
-  tilemap: 'as letras do mapa são tocadas no próprio desenho (`TilemapStage` recebe o `dispatch`)',
-}
+const GESTO_NO_PALCO: Partial<Record<SceneId, string>> = {}
 
 const nada = () => {}
 const ilha = () => {

@@ -1,5 +1,9 @@
 import { swagger } from '@elysiajs/swagger'
 import { PayloadTooLargeError } from '@sistemazero/core/http'
+import {
+  PARENT_REPORT_ACCEPT_PATH,
+  PARENT_REPORT_COMMAND_MAX_BODY_BYTES,
+} from '@sistemazero/core/parent-report-delivery/acceptance'
 import { Elysia } from 'elysia'
 import type { ApplyDeliveryStatusService } from '../../application/apply-delivery-status/apply-delivery-status.service'
 import type { GetMessageService } from '../../application/get-message/get-message.service'
@@ -10,6 +14,7 @@ import type {
   UpdateInstanceService,
 } from '../../application/instances/instance-admin.service'
 import type { ListMessagesService } from '../../application/list-messages/list-messages.service'
+import type { AcceptParentReportService } from '../../application/parent-report/accept-parent-report.service'
 import type { SendMessageService } from '../../application/send-message/send-message.service'
 import type {
   CreateSenderService,
@@ -32,6 +37,7 @@ import { isOversizeBody, markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { metricsRoutes } from './routes/metrics.routes'
+import { parentReportRoutes } from './routes/parent-report.routes'
 import { sendRoutes } from './routes/send.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
@@ -42,6 +48,7 @@ export interface HttpDeps {
   clock: Clock
   readiness: ReadinessProbe
   metrics: () => Promise<MetricsSnapshot>
+  parentReports?: AcceptParentReportService
   sendMessage: SendMessageService
   getMessage: GetMessageService
   suppressMessage: SuppressMessageService
@@ -73,13 +80,20 @@ const requestStart = new WeakMap<Request, number>()
 export function createServer(deps: HttpDeps) {
   /** Teto de corpo POR ROTA: webhooks de status recebem lotes grandes do provedor. */
   const maxBytesFor = (request: Request): number =>
-    new URL(request.url).pathname.startsWith('/messaging/webhooks/')
-      ? deps.env.WEBHOOK_MAX_BODY_BYTES
-      : deps.env.MAX_REQUEST_BODY_BYTES
+    new URL(request.url).pathname === PARENT_REPORT_ACCEPT_PATH
+      ? PARENT_REPORT_COMMAND_MAX_BODY_BYTES
+      : new URL(request.url).pathname.startsWith('/messaging/webhooks/')
+        ? deps.env.WEBHOOK_MAX_BODY_BYTES
+        : deps.env.MAX_REQUEST_BODY_BYTES
 
   const app = new Elysia({
     // Teto no nível do Bun = o MAIOR dos dois (o fino é por rota, no onParse).
-    serve: { maxRequestBodySize: deps.env.WEBHOOK_MAX_BODY_BYTES },
+    serve: {
+      maxRequestBodySize: Math.max(
+        deps.env.WEBHOOK_MAX_BODY_BYTES,
+        PARENT_REPORT_COMMAND_MAX_BODY_BYTES,
+      ),
+    },
   })
     .onRequest(({ request }) => {
       requestStart.set(request, performance.now())
@@ -155,6 +169,12 @@ export function createServer(deps: HttpDeps) {
         getMessage: deps.getMessage,
         internalToken: deps.env.MESSAGING_INTERNAL_TOKEN,
         authConsumerId: deps.env.AUTH_CONSUMER_ID,
+      }),
+    )
+    .use(
+      parentReportRoutes({
+        service: deps.parentReports,
+        internalToken: deps.env.MESSAGING_INTERNAL_TOKEN,
       }),
     )
     .use(metricsRoutes(deps.metrics, deps.env.METRICS_TOKEN))

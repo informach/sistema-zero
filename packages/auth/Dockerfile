@@ -24,6 +24,7 @@ COPY package.json tsconfig.base.json ./
 COPY packages/auth/package.json packages/auth/tsconfig.json packages/auth/drizzle.config.ts ./packages/auth/
 COPY packages/auth/src ./packages/auth/src
 COPY packages/auth/scripts/seed-admin.ts packages/auth/scripts/backfill-default-profiles.ts ./packages/auth/scripts/
+COPY packages/auth/scripts/migrate.ts packages/auth/scripts/migration-operations.ts ./packages/auth/scripts/
 COPY packages/core/package.json packages/core/tsconfig.json ./packages/core/
 COPY packages/core/src ./packages/core/src
 # O controlador de releases pode iniciar a mesma imagem em manutenção, sem

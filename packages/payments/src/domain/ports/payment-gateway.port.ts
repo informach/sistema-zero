@@ -230,6 +230,10 @@ export interface CreateCardSubscriptionOutput {
 }
 
 export interface ProviderSubscription {
+  /** Explicit configuration facts from the same GET; a missing price remains unknown. */
+  configurationSource?: ProviderSubscriptionConfiguration
+  /** Strict, independent projection. Tolerant fields below cannot prove an access period. */
+  billingSource?: import('../subscription/billing-origin').SubscriptionBillingSource
   /** Current recurring item total, when supplied by the provider. */
   amountInCents?: bigint
   providerSubscriptionId: string
@@ -237,6 +241,14 @@ export interface ProviderSubscription {
   charges: ProviderSubscriptionCharge[]
   /** Data civil da próxima execução, quando informada e válida no provedor. */
   nextExecution?: string
+}
+
+export interface ProviderSubscriptionConfiguration {
+  providerSubscriptionId: string
+  providerPlanId: string
+  intervalMonths: number
+  status: ProviderSubscriptionStatus
+  amountInCents?: bigint
 }
 
 /** Uma cobrança do histórico da assinatura no provedor (ciclo). */

@@ -16,6 +16,18 @@
     "./components/billing/use-my-subscriptions": "./src/components/billing/use-my-subscriptions.ts",
     "./components/commerce/commerce-copy": "./src/components/commerce/commerce-copy.ts",
     "./routes": "./src/routes/index.ts",
+    "./routes/family-profile-creation": "./src/routes/family-profile-creation.ts",
+    "./routes/guardian-management": "./src/routes/guardian-management.ts",
+    "./routes/guardian-signup": "./src/routes/guardian-signup.ts",
+    "./routes/parent-consents": "./src/routes/parent-consents.ts",
+    "./routes/parent-profile-details": "./src/routes/parent-profile-details.ts",
+    "./routes/parent-age-declaration": "./src/routes/parent-age-declaration.ts",
+    "./routes/parent-learner-directory": "./src/routes/parent-learner-directory.ts",
+    "./routes/parent-course-progress": "./src/routes/parent-course-progress.ts",
+    "./routes/parent-dashboard": "./src/routes/parent-dashboard.ts",
+    "./routes/parent-games": "./src/routes/parent-games.ts",
+    "./lib/parent-learner-directory": "./src/lib/parent-learner-directory.ts",
+    "./server/parent-learner-directory": "./src/server/parent-learner-directory.ts",
     "./routes/live": "./src/routes/live.ts",
     "./routes/live-pro-runtime": "./src/routes/live-pro-runtime.ts",
     "./routes/live-materials": "./src/routes/live-materials.ts",
@@ -47,7 +59,8 @@
     "./components/cosmetics/room/use-responsive-zoom": "./src/components/cosmetics/room/use-responsive-zoom.ts",
     "./components/creator/use-fullscreen": "./src/components/creator/use-fullscreen.ts",
     "./components/creator/gamepad-fullscreen": "./src/components/creator/gamepad-fullscreen.ts",
-    "./lib/zappy-video-gate-voice.json": "./src/lib/zappy-video-gate-voice.json"
+    "./lib/zappy-video-gate-voice.json": "./src/lib/zappy-video-gate-voice.json",
+    "./routes/pinta-lesson-model-upload": "./src/routes/pinta-lesson-model-upload.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -107,6 +120,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.184.1",
+    "drizzle-orm": "^0.44.5",
     "fake-indexeddb": "6.2.5",
     "typescript": "^5.7.0"
   }

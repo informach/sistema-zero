@@ -115,7 +115,9 @@ export function TicketControls({
   const assigned = ticket.assignedTo !== null
   const triaged = ticket.triage !== 'human'
   const ruleDescription = triageRuleDescription(ticket.triageRule)
-  const ignoreHref = `/configuracoes?ignorar=${encodeURIComponent(ticket.requesterEmail)}`
+  const ignoreHref = ticket.requesterEmail
+    ? `/configuracoes?ignorar=${encodeURIComponent(ticket.requesterEmail)}`
+    : null
 
   return (
     <Card>
@@ -203,7 +205,7 @@ export function TicketControls({
               >
                 É atendimento
               </Button>
-              {ticket.source === 'email' ? (
+              {ticket.source === 'email' && ignoreHref ? (
                 <Link href={ignoreHref} className="block text-xs text-link hover:text-link-hover">
                   Ignorar sempre este remetente
                 </Link>
@@ -229,7 +231,7 @@ export function TicketControls({
         </div>
 
         <div className="space-y-1 border-t border-border pt-4 text-xs text-muted-foreground">
-          <p className="break-all">{ticket.requesterEmail}</p>
+          <p className="break-all">{ticket.requesterEmail ?? 'Sem e-mail (relato da criança)'}</p>
           <p>
             {ticket.messageCount} {ticket.messageCount === 1 ? 'mensagem' : 'mensagens'}
           </p>

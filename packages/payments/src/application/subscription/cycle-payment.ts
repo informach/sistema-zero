@@ -1,6 +1,5 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import { PaymentAggregate } from '../../domain/payment/payment.aggregate'
-import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type { ProviderChargeStatus } from '../../domain/ports/payment-gateway.port'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../domain/value-objects/idempotency-key'
@@ -50,25 +49,19 @@ export function buildCyclePayment(input: {
 
   payment.registerProviderCharge({ providerPaymentId: chargeId })
 
-  const access =
-    input.cycleAccess ??
-    (status === 'PAID' && readPurchaseContractReference(metadata)
-      ? {
-          version: 1 as const,
-          kind: 'REVIEW_REQUIRED' as const,
-          reason: 'PERIOD_UNAVAILABLE' as const,
-        }
-      : undefined)
-  if (status === 'PAID' && access)
+  if (status === 'PAID')
     payment.confirmSubscriptionChargePaid({
       subscriptionId: subscription.id,
       provider: subscription.provider,
       providerPaymentId: chargeId,
       amount,
       paidAt,
-      access,
+      access: input.cycleAccess ?? {
+        version: 1,
+        kind: 'REVIEW_REQUIRED',
+        reason: 'PERIOD_UNAVAILABLE',
+      },
     })
-  else if (status === 'PAID') payment.markPaid(paidAt)
   else if (status === 'FAILED')
     payment.markFailed(input.failureReason ?? 'Cobrança recorrente recusada pelo provedor')
   // PENDING (em análise): fica PENDING; a reconciliação/notificação fecha depois.

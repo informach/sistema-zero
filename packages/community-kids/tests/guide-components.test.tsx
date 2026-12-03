@@ -213,10 +213,7 @@ describe('formulário do primeiro perfil', () => {
     expect(screen.getByRole('alert').textContent).toContain(
       'Esta comunidade é para crianças menores de 18 anos.',
     )
-    const instagram = screen.getByRole('link', { name: '@criecomhelenaejulio' })
-    expect((instagram as HTMLAnchorElement).href).toBe(
-      'https://www.instagram.com/criecomhelenaejulio/',
-    )
+    expect(screen.getByRole('button', { name: 'Salvar' }).hasAttribute('disabled')).toBe(true)
   })
 
   it('perfil sem data que já é adulto: a recusa da data diz que o perfil continua', () => {

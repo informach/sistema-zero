@@ -30,7 +30,7 @@ files.set(
 const hosts = [
   'packages/studio/playground/public',
   'packages/admin/public',
-  'packages/community/public',
+  'packages/familia/public',
   'packages/community-kids/public',
 ]
 const check = process.argv.includes('--check')

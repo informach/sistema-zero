@@ -12,6 +12,7 @@ import {
   type QuizAnswers,
   type QuizQuestionResult,
 } from '../../domain/course/quiz'
+import { gradeQuizPrediction } from '../../domain/course/quiz-prediction'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repository.port'
@@ -90,20 +91,9 @@ export class SubmitQuizAttemptService {
     if (block?.content.kind !== 'quiz') throw new QuizBlockNotFoundError()
 
     if (questionId !== undefined) {
-      const question = block.content.questions.find((q) => q.id === questionId)
-      if (
-        !question ||
-        !block.content.questions.some((q) => q.predictionScene) ||
-        Object.keys(answers).length !== 1 ||
-        !answers[questionId]?.length ||
-        !answers[questionId]?.every((id) => question.choices.some((c) => c.id === id))
-      )
-        throw new QuizBlockNotFoundError()
-      const grade = gradeQuizAttempt({ ...block.content, questions: [question] }, answers)
       // Observation only: no attempt, cooldown, completion, or XP is created here.
       return {
-        ...grade,
-        passed: false,
+        ...gradeQuizPrediction(block.content, answers, questionId),
         attemptsCount: 0,
         retryAvailableAt: null,
         gamification: null,

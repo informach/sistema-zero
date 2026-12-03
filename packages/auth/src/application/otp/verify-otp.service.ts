@@ -59,8 +59,9 @@ export class VerifyOtpService {
     const consumed = await this.otpCodes.consume(record.id, now)
     if (!consumed) throw new InvalidOtpError()
     const tokens = await this.tokens.issueForUser(user, {
-      // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh).
-      ...(command.platform === 'kids' ? newParentKidsSession() : {}),
+      // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh). Nos outros
+      // produtos o código conferido agora é a autenticação da sessão regular (`auth_time`).
+      ...(command.platform === 'kids' ? newParentKidsSession() : { authenticatedAt: now }),
       userAgent: command.userAgent,
       ip: command.ip,
     })

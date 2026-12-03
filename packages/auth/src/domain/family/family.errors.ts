@@ -1,0 +1,32 @@
+import { DomainError } from '@sistemazero/core/errors'
+
+export class FamilyAuthorityUnavailableError extends DomainError {
+  readonly code = 'FAMILY_AUTHORITY_UNAVAILABLE'
+  constructor() {
+    super('Não foi possível conferir o acesso à família agora. Tente novamente.')
+  }
+}
+
+export class FamilyStateConflictError extends DomainError {
+  readonly code = 'FAMILY_STATE_CONFLICT'
+  constructor() {
+    super('A família precisa ser regularizada antes desta alteração.')
+  }
+}
+
+export class GuardianVersionConflictError extends DomainError {
+  readonly code = 'GUARDIAN_VERSION_CONFLICT'
+  constructor() {
+    super('A autorização foi alterada. Atualize para continuar.')
+  }
+}
+
+/** O protocolo de cascata antigo não representa remoção de login de uma família durável. */
+export class AccountRemovalRequiredError extends DomainError {
+  readonly code = 'ACCOUNT_REMOVAL_REQUIRED'
+  constructor() {
+    super(
+      'Esta conta exige remoção com preservação dos perfis e regularização da responsabilidade familiar.',
+    )
+  }
+}

@@ -1,11 +1,12 @@
-import { randomUUID } from 'node:crypto'
 import { and, count, desc, eq, inArray, isNull, max } from 'drizzle-orm'
 import type {
   ProgressRepository,
   RecentLessonActivity,
 } from '../../../domain/ports/progress-repository.port'
 import type { Database } from './db'
-import { courses, lessonCompletions, lessons } from './schema'
+import { recordLessonCompletion } from './lesson-state-store'
+import { publishedLessonPredicate } from './published-lesson-predicate'
+import { courses, lessonCompletions, lessons, modules } from './schema'
 
 export class DrizzleProgressRepository implements ProgressRepository {
   constructor(private readonly db: Database) {}
@@ -16,12 +17,7 @@ export class DrizzleProgressRepository implements ProgressRepository {
     courseId: string,
     now: Date,
   ): Promise<boolean> {
-    const inserted = await this.db
-      .insert(lessonCompletions)
-      .values({ id: randomUUID(), userId, lessonId, courseId, completedAt: now })
-      .onConflictDoNothing({ target: [lessonCompletions.userId, lessonCompletions.lessonId] })
-      .returning({ id: lessonCompletions.id })
-    return inserted.length > 0
+    return recordLessonCompletion(this.db, userId, lessonId, courseId, now)
   }
 
   async countCompleted(userId: string, courseId: string): Promise<number> {
@@ -96,11 +92,12 @@ export class DrizzleProgressRepository implements ProgressRepository {
       .select({ c: count() })
       .from(lessonCompletions)
       .innerJoin(lessons, eq(lessonCompletions.lessonId, lessons.id))
+      .innerJoin(modules, eq(modules.id, lessons.moduleId))
       .where(
         and(
           eq(lessonCompletions.userId, userId),
           eq(lessonCompletions.courseId, courseId),
-          eq(lessons.isPublished, true),
+          publishedLessonPredicate(),
         ),
       )
     return row?.c ?? 0
@@ -115,11 +112,12 @@ export class DrizzleProgressRepository implements ProgressRepository {
       .select({ courseId: lessonCompletions.courseId, c: count() })
       .from(lessonCompletions)
       .innerJoin(lessons, eq(lessonCompletions.lessonId, lessons.id))
+      .innerJoin(modules, eq(modules.id, lessons.moduleId))
       .where(
         and(
           eq(lessonCompletions.userId, userId),
           inArray(lessonCompletions.courseId, courseIds),
-          eq(lessons.isPublished, true),
+          publishedLessonPredicate(),
         ),
       )
       .groupBy(lessonCompletions.courseId)

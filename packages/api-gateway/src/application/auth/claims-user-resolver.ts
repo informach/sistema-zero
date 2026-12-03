@@ -1,5 +1,10 @@
 import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
-import { parseDesktopSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
+import {
+  parseDesktopSessionClaim,
+  parseKidsSessionClaim,
+  parseRegularSessionAuthTime,
+  parseRegularSessionId,
+} from '@sistemazero/core/security'
 import type { AuthenticatedUser, UserResolver } from './authenticated-user'
 
 function str(value: unknown): string | undefined {
@@ -30,6 +35,18 @@ export function createClaimsUserResolver(): UserResolver {
       // aluno, faltar qualquer campo continua não resolvendo o usuário.
       const kids = parseKidsSessionClaim(claims.kids)
       const desktop = parseDesktopSessionClaim(claims.desktop)
+      const regularSessionId =
+        claims.kids === undefined &&
+        claims.desktop === undefined &&
+        claims.act === undefined &&
+        claims.pfl === undefined
+          ? parseRegularSessionId(claims.sid)
+          : null
+      // Hora da autenticação da sessão REGULAR (claim `auth_time`): só existe junto do SID
+      // regular. Perfil, suporte, Kids e desktop nunca a recebem, mesmo que o token a traga.
+      const regularSessionAuthTime = regularSessionId
+        ? parseRegularSessionAuthTime(claims.auth_time)
+        : null
       const student = kids?.kind === 'student'
       if (!id || !role || !status) return null
       if (!student && (!email || !firstName || !lastName)) return null
@@ -57,7 +74,20 @@ export function createClaimsUserResolver(): UserResolver {
       // aluno também leva (o mural da escola, no lote 17, usa o vínculo da criança).
       const institutions = parseInstitutionLinkClaims(claims.inst)
 
+      // Only verified JWT claims supply this transport bound. No clock-derived extension.
+      const exp = claims.exp,
+        sessionExpiresAt =
+          principal.kind === 'jwt' &&
+          typeof exp === 'number' &&
+          Number.isSafeInteger(exp) &&
+          exp > 0 &&
+          exp <= 253402300799
+            ? new Date(exp * 1000).toISOString()
+            : undefined
       const user: AuthenticatedUser = {
+        ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
+        ...(regularSessionId ? { regularSessionId } : {}),
+        ...(regularSessionAuthTime ? { regularSessionAuthTime } : {}),
         ...(desktop ? { desktopDeviceId: desktop.deviceId } : {}),
         id,
         email: email ?? '',
@@ -66,6 +96,7 @@ export function createClaimsUserResolver(): UserResolver {
         role,
         status,
         ...(kids ? { kidsContext: kids.kind } : {}),
+        ...(kids ? { kidsSessionId: kids.sessionId } : {}),
         ...(kids?.kind === 'parent' ? { kidsAuthTime: kids.authenticatedAt } : {}),
         ...(str(claims.phone) ? { phone: str(claims.phone) } : {}),
         ...(str(claims.signupSource) ? { signupSource: str(claims.signupSource) } : {}),

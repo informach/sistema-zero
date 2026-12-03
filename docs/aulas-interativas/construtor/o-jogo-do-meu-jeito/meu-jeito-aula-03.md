@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 3 de 8 · Pinta (bloco `desen
 O motor que pulsa.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ O motor que pulsa.
 Os quadros da animação.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -29,9 +29,9 @@ Os quadros da animação.
 O fogo do quadro 1.
 
 - Intenção: application.
-- Blocos: video-primeiro-fogo, ponte-primeiro-fogo.
+- Blocos: video-v2-primeiro-fogo, ponte-primeiro-fogo.
 - Espaço de trabalho: desenho.
-- Conclusão: video-primeiro-fogo.
+- Conclusão: video-v2-primeiro-fogo.
 
 
 
@@ -40,9 +40,9 @@ O fogo do quadro 1.
 O quadro 2 com o Fantasma.
 
 - Intenção: application.
-- Blocos: video-segundo-quadro, ponte-segundo-quadro.
+- Blocos: video-v2-segundo-quadro, ponte-segundo-quadro.
 - Espaço de trabalho: desenho.
-- Conclusão: video-segundo-quadro.
+- Conclusão: video-v2-segundo-quadro.
 
 
 
@@ -51,9 +51,9 @@ O quadro 2 com o Fantasma.
 O ritmo do motor.
 
 - Intenção: delivery.
-- Blocos: video-ritmo, ponte-ritmo, desenho.
+- Blocos: video-v2-ritmo, ponte-ritmo, desenho.
 - Espaço de trabalho: desenho.
-- Conclusão: video-ritmo, desenho; envio atualizado.
+- Conclusão: video-v2-ritmo, desenho; envio atualizado.
 
 
 

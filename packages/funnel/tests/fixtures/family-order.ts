@@ -1,0 +1,641 @@
+import { randomUUID } from 'node:crypto'
+import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import {
+  type ComponentFulfillmentCommand,
+  ComponentFulfillmentCommandSchema,
+  type ComponentFulfillmentReceipt,
+  type CreditApplicationReceipt,
+  type ProfileSelectionCommand,
+  type ReserveCreditCommand,
+} from '@sistemazero/core/commerce/family-order'
+import {
+  FAMILY_PRICE_INCREASE_NOTICE_DAYS,
+  FAMILY_QUOTE_ELIGIBILITY_POLICY,
+  type FamilyPricingQuote,
+  FamilyPricingQuoteSchema,
+  type PricingQuoteSnapshot,
+  type PurchasedOfferComponent,
+  PurchasedOfferComponentSchema,
+} from '@sistemazero/core/family-commerce'
+import {
+  type ChargeResult,
+  CreditRefusedError,
+  type CreditsPort,
+  DeliveryRefusedError,
+  type FamilyAuthority,
+  FamilyOrderValidationError,
+  type LibraryDirectory,
+  type MembersDelivery,
+  OrderDependencyUnavailableError,
+  type PaymentOrigin,
+  type PaymentsPort,
+  type WorkshopQuotes,
+} from '../../src/server/family-order/ports'
+
+export const QUOTED_AT = '2026-12-01T12:00:00.000Z'
+
+/** Pagador e cartão fictícios, completos como o Payments exige. */
+export const PAYER = {
+  name: 'Responsável Teste',
+  email: 'responsavel@example.invalid',
+  document: '52998224725',
+  phone: '11999999999',
+  birth: '1990-01-01',
+  address: {
+    street: 'Rua de Teste',
+    number: '1',
+    neighborhood: 'Centro',
+    zipcode: '01000000',
+    city: 'São Paulo',
+    state: 'SP',
+  },
+}
+export const CARD = { token: 'tok', brand: 'visa', last4: '4242' }
+
+/**
+ * Corpos do webhook com os mesmos campos que o Payments envia. O teste de contrato
+ * (`family-order-payments-contract.test.ts`) compara estes corpos com os eventos reais do Payments:
+ * o produtor atual marca a captura inicial sem prova com `REVIEW_REQUIRED`.
+ */
+export const paymentEvents = {
+  oneTimePaid: (paymentId: string, paidAt: string) => ({
+    event: 'payment.paid',
+    data: {
+      paymentId,
+      consumerId: 'funnel',
+      providerPaymentId: null,
+      txid: 'txid-teste',
+      paidAt,
+      subscriptionId: null,
+    },
+  }),
+  firstCyclePaid: (paymentId: string, subscriptionId: string, paidAt: string) => ({
+    event: 'payment.paid',
+    data: {
+      paymentId,
+      consumerId: 'funnel',
+      providerPaymentId: 'cobranca-1',
+      txid: null,
+      paidAt,
+      subscriptionId,
+      cycleAccess: { version: 1, kind: 'REVIEW_REQUIRED', reason: 'PERIOD_UNAVAILABLE' } as const,
+    },
+  }),
+  renewalPaid: (
+    paymentId: string,
+    subscriptionId: string,
+    paidAt: string,
+    cycleAccess: SubscriptionCycleAccess,
+  ) => ({
+    event: 'payment.paid',
+    data: {
+      paymentId,
+      consumerId: 'funnel',
+      providerPaymentId: 'cobranca-2',
+      txid: null,
+      paidAt,
+      subscriptionId,
+      cycleAccess,
+    },
+  }),
+  periodConfirmed: (
+    paymentId: string,
+    subscriptionId: string,
+    paidAt: string,
+    cycleAccess: SubscriptionCycleAccess,
+  ) => ({
+    event: 'payment.subscription_period_confirmed',
+    data: { paymentId, consumerId: 'funnel', subscriptionId, paidAt, cycleAccess },
+  }),
+  expired: (paymentId: string) => ({
+    event: 'payment.expired',
+    data: { paymentId, consumerId: 'funnel' },
+  }),
+  failed: (paymentId: string, subscriptionId: string | null) => ({
+    event: 'payment.failed',
+    data: { paymentId, consumerId: 'funnel', reason: 'recusada', subscriptionId },
+  }),
+  subscriptionCanceled: (subscriptionId: string) => ({
+    event: 'subscription.canceled',
+    data: { subscriptionId, consumerId: 'funnel' },
+  }),
+}
+export const verifiedPeriod = (
+  startsAt: string,
+  endsAt: string,
+): Extract<SubscriptionCycleAccess, { kind: 'VERIFIED_PERIOD' }> => ({
+  version: 1,
+  kind: 'VERIFIED_PERIOD',
+  period: { startsAt, endsAt },
+})
+const terms = (name: string) => ({
+  version: `${name}-v1`,
+  sha256: Buffer.from(name.padEnd(32, '.')).toString('hex').slice(0, 64).padEnd(64, '0'),
+  documentUrl: `https://termos.example.invalid/${name}`,
+})
+const benefitsBase = {
+  familyProfileCapacity: 0,
+  libraryProfileCapacity: 0,
+  additionalProfileCapacity: 0,
+  journey: false,
+  globalCommunity: false,
+  freeTools: false,
+  game: false,
+  library: null,
+  includesNewLibraryPublications: false,
+} as const
+
+type Item = Readonly<{
+  description: string
+  cents: number
+  unit: FamilyPricingQuote['components'][number]['unit']
+  benefits: FamilyPricingQuote['components'][number]['benefits']
+  monthly: boolean
+  months?: 12
+  terms: ReturnType<typeof terms>
+}>
+
+export const MONTHLY_PLAN: Item = {
+  description: 'Família completa mensal',
+  cents: 9700,
+  unit: 'family_contract',
+  benefits: {
+    ...benefitsBase,
+    familyProfileCapacity: 2,
+    journey: true,
+    freeTools: true,
+    game: true,
+    globalCommunity: true,
+  },
+  monthly: true,
+  terms: terms('familia-completa'),
+}
+export const ANNUAL_LIBRARY: Item = {
+  description: 'Biblioteca Escolar por 12 meses',
+  cents: 19900,
+  unit: 'library_family_license',
+  benefits: {
+    ...benefitsBase,
+    libraryProfileCapacity: 2,
+    library: 'school',
+    includesNewLibraryPublications: true,
+  },
+  monthly: false,
+  months: 12,
+  terms: terms('biblioteca-escolar'),
+}
+export const MONTHLY_EXTRA: Item = {
+  description: 'Perfil extra mensal',
+  cents: 3990,
+  unit: 'additional_profile',
+  benefits: { ...benefitsBase, additionalProfileCapacity: 1 },
+  monthly: true,
+  terms: terms('perfil-extra'),
+}
+
+/** Cotação reservada como o Catalog (P1-04) a devolve, validada pelo schema do Core. */
+export function familyQuote(items: readonly Item[]): FamilyPricingQuote {
+  const components = items.map((item) => ({ ...item, componentId: randomUUID() }))
+  const lines: PricingQuoteSnapshot['lines'] = components.map((item) => ({
+    componentId: item.componentId,
+    priceScheduleId: randomUUID(),
+    priceScheduleVersion: 1,
+    qualifyingQuantity: 1,
+    billableQuantity: 1,
+    quantityBasis: { kind: 'purchase_selection', operationId: randomUUID() },
+    blocks: [
+      { from: 1, through: 1, quantity: 1, unitPriceCents: item.cents, subtotalCents: item.cents },
+    ],
+    grossCents: item.cents,
+    discountCents: 0,
+    netCents: item.cents,
+    creditAppliedCents: 0,
+    newMoneyCents: item.cents,
+  }))
+  const total = items.reduce((sum, item) => sum + item.cents, 0)
+  return FamilyPricingQuoteSchema.parse({
+    checkoutContextId: randomUUID(),
+    snapshot: {
+      id: randomUUID(),
+      quotedAt: QUOTED_AT,
+      expiresAt: '2026-12-01T13:00:00.000Z',
+      currency: 'BRL',
+      lines,
+      saleTotalCents: total,
+      appliedCreditCents: 0,
+      newMoneyChargedCents: total,
+      acceptedTermsVersion: 'termos-gerais-v1',
+    },
+    eligibility: {
+      policyVersion: FAMILY_QUOTE_ELIGIBILITY_POLICY,
+      coverage: {
+        asOf: QUOTED_AT,
+        activeFamilyPlan: null,
+        admittedProfiles: 0,
+        gameCoveredProfiles: 0,
+        freeToolsCoveredProfiles: 0,
+        libraries: [],
+      },
+    },
+    components: components.map((item) => ({
+      componentId: item.componentId,
+      priceRevisionId: randomUUID(),
+      productId: randomUUID(),
+      offerId: randomUUID(),
+      offerRevision: 2,
+      priceSourceSha256: 'e'.repeat(64),
+      description: item.description,
+      unit: item.unit,
+      benefits: item.benefits,
+      quantity: 1,
+      pricingMode: item.monthly ? 'subscription' : 'one_time',
+      billingIntervalMonths: item.monthly ? 1 : null,
+      accessPolicy: item.monthly
+        ? { mode: 'billing_cycle' }
+        : { mode: 'fixed', months: item.months },
+      autoRenew: item.monthly,
+      terms: item.terms,
+      renewal: item.monthly
+        ? {
+            kind: 'automatic_cycle',
+            intervalMonths: 1,
+            terms: item.terms,
+            priceIncreaseNoticeDays: FAMILY_PRICE_INCREASE_NOTICE_DAYS,
+          }
+        : { kind: 'none' },
+      guaranteeDays: 7,
+      paymentMethods: item.monthly ? ['card'] : ['pix', 'card'],
+      installmentsMax: 1,
+    })),
+  })
+}
+
+export function acceptancesFor(quote: FamilyPricingQuote, at = '2026-12-01T12:02:00.000Z') {
+  return quote.components.map((component) => ({
+    componentId: component.componentId,
+    termsVersion: component.terms.version,
+    termsSha256: component.terms.sha256,
+    acceptedAt: at,
+  }))
+}
+
+/** Ingresso de oficina como a P1-16 precisará oferecer (dublê rotulado: a P1-16 não existe). */
+export function workshopTicket(): Awaited<ReturnType<WorkshopQuotes['priced']>> {
+  const occurrence = randomUUID()
+  const component: PurchasedOfferComponent = PurchasedOfferComponentSchema.parse({
+    id: randomUUID(),
+    description: 'Oficina oficial online (ingresso)',
+    grossCents: 8990,
+    discountCents: 0,
+    netCents: 8990,
+    sourceOffer: {
+      productId: randomUUID(),
+      offerId: randomUUID(),
+      offerRevision: 1,
+      termsVersion: 'oficina-oficial-v1',
+      termsSha256: 'f'.repeat(64),
+      acceptanceRecordRef: randomUUID(),
+      acceptedAt: '2026-12-01T12:02:00.000Z',
+    },
+    delivery: {
+      kind: 'resource_access',
+      resources: [{ kind: 'workshop_occurrence', occurrenceId: occurrence }],
+      actions: ['start', 'read'],
+      profileCapacity: 1,
+    },
+    acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
+    duration: {
+      kind: 'workshop_occurrences',
+      offeringId: randomUUID(),
+      occurrenceIds: [occurrence],
+      preparationStartsAt: '2026-12-10T12:00:00.000Z',
+      continuationEndsAt: '2027-01-09T12:00:00.000Z',
+      exportEndsAt: '2027-03-10T12:00:00.000Z',
+    },
+    occurrencePriceAllocations: [{ occurrenceId: occurrence, netCents: 8990 }],
+    billingAgreementRef: null,
+    autoRenew: false,
+    guaranteeDays: 7,
+    refundPolicyVersion: 'refund-v1',
+    profileAllocationPolicyVersion: 'allocation-v1',
+    fulfillmentPolicyVersion: 'fulfillment-v1',
+  })
+  return {
+    component,
+    line: {
+      componentId: component.id,
+      priceScheduleId: randomUUID(),
+      priceScheduleVersion: 1,
+      qualifyingQuantity: 1,
+      billableQuantity: 1,
+      quantityBasis: { kind: 'purchase_selection', operationId: randomUUID() },
+      blocks: [{ from: 1, through: 1, quantity: 1, unitPriceCents: 8990, subtotalCents: 8990 }],
+      grossCents: 8990,
+      discountCents: 0,
+      netCents: 8990,
+      creditAppliedCents: 0,
+      newMoneyCents: 8990,
+    },
+  }
+}
+
+/**
+ * Dublês rotulados das etapas ainda abertas: família de quem compra e escolha de perfis (P1-02),
+ * biblioteca publicada (P1-10) e ingresso (P1-16). A prova integrada fica pendente delas.
+ */
+export function pendingStageDoubles(
+  familyId: string = randomUUID(),
+  libraryId: string = randomUUID(),
+) {
+  const familyProfiles = new Set<string>()
+  const family: FamilyAuthority = {
+    buyerFamily: async () => ({ familyId, assertCurrent() {} }),
+    canSelectProfiles: async (_accountId, id, profileIds) =>
+      id === familyId && profileIds.every((profileId) => familyProfiles.has(profileId)),
+    coverage: async ({ libraries }) => ({
+      asOf: QUOTED_AT,
+      activeFamilyPlan: null,
+      admittedProfiles: 0,
+      gameCoveredProfiles: 0,
+      freeToolsCoveredProfiles: 0,
+      libraries: libraries.map((library) => ({ library, coveredProfiles: 0 })),
+    }),
+  }
+  const libraries: LibraryDirectory = { publishedLibraryId: async () => libraryId }
+  const tickets = new Map<string, ReturnType<typeof workshopTicket>>()
+  const workshops: WorkshopQuotes = {
+    priced: async ({ workshopRef }) => {
+      const ticket = tickets.get(workshopRef) ?? workshopTicket()
+      tickets.set(workshopRef, ticket)
+      return ticket
+    },
+  }
+  return { family, libraries, workshops, familyId, libraryId, familyProfiles }
+}
+
+type ChargeKind = 'one_time' | 'subscription'
+type PaymentBehavior =
+  /** Padrão: cobrança criada e em andamento. */
+  | 'open'
+  /** Assinatura criada sem o pagamento do 1º ciclo na resposta (contrato real do Payments). */
+  | 'no_first_payment'
+  /** 1ª cobrança da assinatura recusada: a operadora ainda pode recuperar. */
+  | 'refused'
+  /** Cobrança criada e já encerrada (cartão avulso recusado). */
+  | 'closed'
+  /** O Payments prova que nada foi criado. */
+  | 'rejected'
+  /** A cobrança existe no Payments, mas a resposta se perdeu. */
+  | 'lost'
+
+/** Payments simulado só na borda HTTP, idempotente pela chave (nenhuma cobrança é real). */
+export function recordingPayments() {
+  const paidByKey = new Map<string, PaymentOrigin & { paymentId: string; paidAt: Date }>()
+  const paidLookups: string[] = []
+  const calls: { kind: ChargeKind; idempotencyKey: string; amountCents: number }[] = []
+  /** Cobranças que existem no Payments, inclusive as que tiveram a resposta perdida. */
+  const created: (PaymentOrigin & { kind: ChargeKind; paymentId: string })[] = []
+  const byKey = new Map<string, (typeof created)[number]>()
+  const behavior: Record<ChargeKind, PaymentBehavior> = { one_time: 'open', subscription: 'open' }
+  let lookups = 0
+  function charge(
+    kind: ChargeKind,
+    input: Readonly<{
+      idempotencyKey: string
+      amountCents: number
+      metadata: Readonly<Record<string, string>>
+    }>,
+  ): ChargeResult {
+    calls.push({ kind, idempotencyKey: input.idempotencyKey, amountCents: input.amountCents })
+    const mode = behavior[kind]
+    if (mode === 'rejected') return { state: 'rejected', reason: 'Dados recusados.' }
+    let payment = byKey.get(input.idempotencyKey)
+    if (!payment) {
+      payment = {
+        kind,
+        paymentId: randomUUID(),
+        subscriptionId: kind === 'subscription' ? randomUUID() : null,
+        orderId: input.metadata.familyOrderId ?? '',
+        chargeId: input.metadata.chargeId ?? '',
+        amountCents: input.amountCents,
+      }
+      created.push(payment)
+      byKey.set(input.idempotencyKey, payment)
+    }
+    if (mode === 'lost') return { state: 'unknown' }
+    return {
+      state: 'recorded',
+      paymentId: mode === 'no_first_payment' ? null : payment.paymentId,
+      subscriptionId: payment.subscriptionId,
+      outcome: mode === 'refused' || mode === 'closed' ? mode : 'open',
+    }
+  }
+  const port: PaymentsPort = {
+    async lookupPaidOneTime(key: string) {
+      paidLookups.push(key)
+      return paidByKey.get(key) ?? null
+    },
+    createOneTime: async (input) => charge('one_time', input),
+    createSubscription: async (input) => charge('subscription', input),
+    async origin(paymentId) {
+      lookups += 1
+      const payment = created.find((item) => item.paymentId === paymentId)
+      if (!payment) return null
+      const { orderId, chargeId, amountCents, subscriptionId } = payment
+      return { orderId, chargeId, amountCents, subscriptionId }
+    },
+  }
+  const paymentOf = (kind: ChargeKind) => {
+    const payment = created.find((item) => item.kind === kind)
+    if (!payment) throw new Error(`Nenhuma cobrança ${kind} foi criada.`)
+    return payment
+  }
+  return {
+    port,
+    paidByKey,
+    paidLookups,
+    calls,
+    created,
+    behavior,
+    lookups: () => lookups,
+    oneTime: () => paymentOf('one_time').paymentId,
+    subscription: () => {
+      const payment = paymentOf('subscription')
+      return { paymentId: payment.paymentId, subscriptionId: payment.subscriptionId as string }
+    },
+  }
+}
+
+/** `down` = a chamada não chegou; `lost` = executou, mas a resposta se perdeu. */
+type CreditFailure = Readonly<{
+  call: 'reserve' | 'apply' | 'release'
+  mode: 'down' | 'lost'
+}>
+
+/**
+ * Dublê do contrato do Payments para crédito (a prova SQL real está em
+ * packages/payments/tests/db/credit-applications.test.ts): mesmo comportamento observável,
+ * inclusive devolver o recibo da mesma operação e recusar a transição depois do fim.
+ */
+export function inMemoryCredits(balance: number) {
+  const calls: CreditFailure['call'][] = []
+  const applications = new Map<string, CreditApplicationReceipt['application']>()
+  const byOperation = new Map<string, string>()
+  const refused = new Map<string, ReserveCreditCommand>()
+  let available = balance
+  let failure: CreditFailure | null = null
+  const receipt = (id: string): CreditApplicationReceipt => {
+    const application = applications.get(id)
+    if (!application) throw new FamilyOrderValidationError('Aplicação de crédito não encontrada.')
+    return { application, availableCents: available }
+  }
+  async function guarded(call: CreditFailure['call'], run: () => CreditApplicationReceipt) {
+    calls.push(call)
+    const unavailable = new OrderDependencyUnavailableError('payments', 'Payments fora do ar.')
+    if (failure?.call === call && failure.mode === 'down') throw unavailable
+    const result = run()
+    if (failure?.call === call) throw unavailable
+    return result
+  }
+  function finish(id: string, state: 'applied' | 'released') {
+    const current = receipt(id).application
+    if (current.state !== 'reserved' && current.state !== state)
+      throw new CreditRefusedError('conflict', 'A aplicação de crédito já terminou de outro jeito.')
+    if (current.state === 'reserved') {
+      if (state === 'released') available += current.amountCents
+      applications.set(id, { ...current, state, updatedAt: new Date().toISOString() })
+    }
+    return receipt(id)
+  }
+  const port: CreditsPort = {
+    reserve: (command: ReserveCreditCommand) =>
+      guarded('reserve', () => {
+        const negative = refused.get(command.operationId)
+        if (
+          negative &&
+          (negative.accountId !== command.accountId ||
+            negative.orderId !== command.orderId ||
+            negative.amountCents !== command.amountCents)
+        )
+          throw new CreditRefusedError('conflict', 'Esta operação já foi usada com outro pedido.')
+        if (negative)
+          throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
+        const known = byOperation.get(command.operationId)
+        if (known) return receipt(known)
+        if (available < command.amountCents) {
+          refused.set(command.operationId, command)
+          throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
+        }
+        available -= command.amountCents
+        const id = randomUUID()
+        const at = new Date().toISOString()
+        applications.set(id, {
+          id,
+          accountId: command.accountId,
+          orderId: command.orderId,
+          amountCents: command.amountCents,
+          state: 'reserved',
+          operationId: command.operationId,
+          createdAt: at,
+          updatedAt: at,
+        })
+        byOperation.set(command.operationId, id)
+        return receipt(id)
+      }),
+    apply: (id) => guarded('apply', () => finish(id, 'applied')),
+    release: (id) => guarded('release', () => finish(id, 'released')),
+  }
+  return {
+    port,
+    applications,
+    calls,
+    available: () => available,
+    states: () => [...applications.values()].map((item) => item.state),
+    /** Encerra por fora (simula uma divergência que só uma pessoa resolve). */
+    forceRelease: (id: string) => finish(id, 'released'),
+    fail: (value: CreditFailure | null) => {
+      failure = value
+    },
+  }
+}
+
+type MembersMode = 'up' | 'down' | 'lost'
+
+/**
+ * Dublê do contrato do módulo de entrega do Members (a prova SQL real, com uma licença por
+ * operação, está em packages/members/tests/db/commerce-fulfillment.test.ts). Valida o comando com
+ * o schema real, repete o recibo da mesma operação e exige a versão seguinte da fonte, como o
+ * Members. Pode ficar fora do ar, perder a resposta depois de entregar ou recusar.
+ */
+export function membersDouble() {
+  const receipts = new Map<string, ComponentFulfillmentReceipt>()
+  const versions = new Map<string, number>()
+  const commands: ComponentFulfillmentCommand[] = []
+  const selections: ProfileSelectionCommand[] = []
+  let mode: MembersMode = 'up'
+  let refusal: string | null = null
+  const unavailable = () => new OrderDependencyUnavailableError('members', 'Members indisponível.')
+  const port: MembersDelivery = {
+    async fulfill(raw) {
+      if (mode === 'down') throw unavailable()
+      const parsed = ComponentFulfillmentCommandSchema.safeParse(raw)
+      if (!parsed.success)
+        throw new OrderDependencyUnavailableError(
+          'members',
+          parsed.error.issues[0]?.message ?? 'Comando inválido.',
+        )
+      const command = parsed.data
+      commands.push(command)
+      const known = receipts.get(command.operationId)
+      if (known) return known
+      if (refusal) throw new DeliveryRefusedError(refusal)
+      let receipt: ComponentFulfillmentReceipt
+      if (command.component.duration.kind === 'workshop_occurrences')
+        receipt = {
+          status: 'awaiting_dependency',
+          operationId: command.operationId,
+          dependency: 'P1-16',
+          reason: 'Ingresso da oficina: ocorrência e participação são da P1-16.',
+        }
+      else {
+        const source = `${command.orderId}:${command.componentId}`
+        if ((versions.get(source) ?? 0) !== command.generation - 1)
+          throw new DeliveryRefusedError('A fonte foi alterada; recarregue antes de continuar.')
+        versions.set(source, command.generation)
+        receipt = {
+          status: 'completed',
+          operationId: command.operationId,
+          source: { kind: 'purchase', id: randomUUID(), version: command.generation },
+          grantIds: [randomUUID()],
+          allocationIds: [],
+        }
+      }
+      receipts.set(command.operationId, receipt)
+      if (mode === 'lost') throw unavailable()
+      return receipt
+    },
+    async selectProfiles(command) {
+      selections.push(command)
+      return {
+        operationId: command.operationId,
+        allocationIds: command.profileIds.map(() => randomUUID()),
+        capacity: 2,
+        allocated: command.profileIds.length,
+      }
+    },
+  }
+  return {
+    port,
+    receipts,
+    commands,
+    selections,
+    versionOf: (orderId: string, componentId: string) =>
+      versions.get(`${orderId}:${componentId}`) ?? 0,
+    setMode: (value: MembersMode) => {
+      mode = value
+    },
+    refuse: (reason: string | null) => {
+      refusal = reason
+    },
+  }
+}

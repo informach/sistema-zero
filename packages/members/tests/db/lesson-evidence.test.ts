@@ -23,7 +23,6 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
 import {
-  courses,
   kidsJourneyEarned,
   lessonCompletions,
   lessonEvidence,
@@ -108,31 +107,18 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     // Os cursos que já existem antes da 0180.
     const { db } = conn
     const stamp = { createdAt: day(1), updatedAt: day(1) }
-    await db.insert(courses).values([
-      {
-        id: existingCourse,
-        slug: `antigo-${existingCourse}`,
-        title: 'Curso antigo',
-        audience: 'kids',
-        ...stamp,
-      },
-      {
-        id: naveId,
-        slug: `nave-${naveId}`,
-        title: 'Nave Contra Asteroides',
-        audience: 'kids',
-        status: 'published',
-        ...stamp,
-      },
-      {
-        id: adultCourse,
-        slug: `adulto-${adultCourse}`,
-        title: 'Curso adulto',
-        audience: 'adult',
-        status: 'published',
-        ...stamp,
-      },
-    ])
+    // A fixture é de 0179: não usar o objeto Drizzle atual, que inclui colunas
+    // posteriores (por exemplo workload_hours, introduzida somente na0184).
+    // O migrador abaixo continua sendo o único responsável por atualizar o schema.
+    await conn.sql`insert into members.courses
+      (id, slug, title, audience, status, created_at, updated_at)
+      values
+        (${existingCourse}, ${`antigo-${existingCourse}`}, 'Curso antigo', 'kids', 'draft',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()}),
+        (${naveId}, ${`nave-${naveId}`}, 'Nave Contra Asteroides', 'kids', 'published',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()}),
+        (${adultCourse}, ${`adulto-${adultCourse}`}, 'Curso adulto', 'adult', 'published',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()})`
     const adultModule = randomUUID()
     await db.insert(modules).values([
       { id: naveModule, courseId: naveId, title: 'Unidade', sortOrder: 0, ...stamp },
@@ -306,8 +292,15 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     new LessonEvidenceService(new DrizzleLessonEvidenceRepository(conn.db), () => NOW, silentLogger)
 
   test('a 0180 cria só as duas tabelas, com os CHECKs, e não mexe nos cursos que existiam', async () => {
-    const applied = await conn.sql`select count(*)::int as n from drizzle.members_migrations`
-    expect(applied[0]?.n).toBe(2)
+    // Novas migrations após 0180 também são aplicadas pelo migrador. Conferir o
+    // journal exato desde a marca d'água, sem congelar o tamanho futuro da pasta.
+    await migrate(conn.db, { migrationsFolder: MIGRATIONS, migrationsTable: 'members_migrations' })
+    const expected = readMigrationFiles({ migrationsFolder: MIGRATIONS }).slice(179)
+    const applied =
+      await conn.sql`select hash, created_at from drizzle.members_migrations order by created_at`
+    expect(applied.map((row) => ({ hash: row.hash, when: Number(row.created_at) }))).toEqual(
+      expected.map((migration) => ({ hash: migration.hash, when: migration.folderMillis })),
+    )
     const tables = await conn.sql`select table_name from information_schema.tables
       where table_schema = 'members' and table_name like 'lesson_set%' order by table_name`
     expect(tables.map((row) => row.table_name)).toEqual(['lesson_set_items', 'lesson_sets'])

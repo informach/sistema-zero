@@ -1,5 +1,228 @@
 # CLAUDE.md — @sistemazero/core
 
+## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
+
+`commercial-directory.ts`: seleção privada por UUID ou slug (até100 referências, não o inventário),
+echo completo, identidade comercial imutável e vendabilidade separada, janela de até2s. O texto
+canônico inclui id/slug/título/header.version; SHA256 é calculado/conferido nos serviços. O DTO
+e o barrel continuam portáteis no navegador, sem importar `node:crypto`. Nenhum fato de acervo,
+preço, licença, aprovação humana ou dado de aluno entra nesse contrato.
+
+`activity-library` (puro): `ActivityLibrarySlugSchema` é slug LIVRE (2..60; `school` e
+`autonomy_coexistence` são só exemplos). Não recrie um enum de tipos: benefícios, cotação
+(`FAMILY_QUOTE_MAX_LIBRARIES = 20`, sem repetição), concessões e diretório usam o slug.
+- `library.ts`: visão e comandos com `requestId`/`expectedVersion`; `curriculumFramework`
+  (ex. `BNCC`) é a política que exige referência curricular. O conteúdo não tem `libraryKind`.
+- `publication-readiness.ts`: `diagnoseActivityDraft(content, library)` → faltas por caminho;
+  `qualifyEditorialReview` (ponto de partida que já cumpre tudo, lacuna autoral ausente, solução
+  que não cumpre, inconclusivo); `ACTIVITY_SERVER_REFUSAL_CODES` só o servidor emite.
+- `drafts.ts`: o publicar leva `reviewId` (nunca `reviewed: true`), `previewId` e `contentSha256`.
+- `materials.ts`: licença mora no registro do material (`licenseRef` + `licenseNote`), não na
+  referência; `ACTIVITY_MATERIAL_CONFIRM_CONSUMER = 'admin-bff'`.
+Guia: `docs/implantacao/fase-1/bibliotecas.md`. Testes: `activity-library{,-authoring}.test.ts`.
+
+## Histórico de aulas: comandos e visões (02/12/2026)
+
+learning-identity/lesson-history: LESSON_HISTORY_SOURCES (as 11 fontes),
+CaptureLessonHistorySchema (limit1..200, reason5..1000), ClassifyLessonHistory(Batch)
+Schema (≤50 itens, id/subjectId únicos, reason20..2000, confirmLearnerHistory) e as
+visões Plan/Preview/BatchResult/Coverage. Puro: proposta e efeitos ficam no Members.
+
+## Projeção do acompanhamento parental (02/12/2026)
+
+family-identity/parent-dashboard é DTO mínimo de read_progress: jornada,
+gamificação recorded/not_recorded, contadores/semana/skills/tópicos e limits.
+Sem origem/ator/SID/prova ou direitos comerciais. CreatorJourneyViewSchema
+valida o currículo projetado, reutiliza Rubric e preserva títulos do catálogo
+sem trim/max adicional. Core23/104; SQL real do serviço valida o DTO público.
+As flags de recorte precisam aparecer na UI; não converter not_recorded em XP0.
+
+## Diretório parental explícito (02/12/2026)
+
+Subpath family-identity/parent-directory discrimina legacy_profile (DTO privado
+legado) e guarded_profile (GuardedProfileSummary). Não converte guarda em domínio
+financeiro, admissão ou licença. Página estrita até100, IDs únicos crescentes e
+cursor da última entrada; dados privados no resumo canônico são recusados. Testes
+3/13; com contratos familiares13/69. Consumidor UI/progresso ainda pendente048003.
+
+## Vigência comercial por componente
+
+`commerce/family-order` correlaciona componentId e aquisição/período congelados;
+ciclo recorrente exige fim. Meses contratuais usam America/Sao_Paulo preservando
+hora/milissegundos, via addSaoPauloCalendarMonths. O helper UTC legado mantém
+sua semântica. Zero meses devolve cópia do instante, inclusive na hora repetida;
+horário local inexistente é recusado, não transformado em licença ilimitada.
+
+## P1-02: fonte de propósito adulto v2 (01/12/2026)
+
+account-removal/purpose: requeststrictpurpose/op/targetadult, semator/SID/proof/
+profileIDs; respostaAuthminimalconfirmationouabsence/lease<=2s/hashrequest+facts.
+Confirmação devecorresponderop/target/temporeal, semcopiaraceitação/SID/reason/
+payload. Propósitoatestadohistoricamenteverificávelnãoégrantcomercial nem
+autorizaçãoinfantil. Missingfactual≠dependência/corrupção. AuthDIreal/Members
+gatewaypreparedSEM DIatédeploy. SQL252/1306/HTTP140/563/Core+gateway20/104,
+reviewlimpo; semDDL/execução/purga. Guiafonte-proposito-remocao-adulta.md.
+P102/021001/V2operacional/corteabertos.
+
+
+## P1-02: confirmação adulta v2 preparada (01/12/2026)
+
+account-removal/confirmation comcommandoperation/case/targetadult/hashes/reason,
+actualownSupadminconfirmacceptance<=2s+TTL/autor/versãocercada/capturemetadata
+correlacionados; nonceUID+comandocompleto e propósito hashversionado. Case ganha
+confirmed/aceitaçãoadult_removal_confirm_v2; payloadcapture/cancelmantêmrefines.
+ReceiptmínimonãoexpõeSID/prova/snapshot/reason. NãoaceitaallowDeleted/nativeReady.
+Core12/62(new4/18), Auth246/1267/HTTP139/556, reviewTTLcorrigido e deltafactory
+credenciaisemSQLreal. OpconfirmAuthSEM DI/rotas/worker/finalizaçãofísica.
+Guia confirmacao-remocao-adulta.md. P102/021001/V2operacional/corteabertos.
+
+
+## P1-02: caso adulto durável (01/12/2026)
+
+account-removal/case usa projeções factuais existentes em arrays integrais,
+sem operador/paginação/cap200; valida origem/targetadult/ordemUUID/duplicatas.
+Comandos capture/cancel/read estritos; nonceUID+comando, receipt mínimo e
+recordaceitação própria superadmin atual/purposecapturaoucancel<=2s.
+Scopehash/capturehash/cancelhash versionados; TTL720h e contagens persistidas
+separadas do payload. Draft/cancelled nunca autorizam execução/purgaV2.
+Core4/22(novo)/regressão8/44; Auth232/1188/HTTP139/556/reviewindependentelimpo.
+Guia casos-remocao-adulta.md; P102/021001/V2operacional/corte abertos.
+
+
+## P1-02: inventário de remoção adulta (01/12/2026)
+
+Novo subpath account-removal: pedido estrito purpose/actor/targetadult, cinco
+cursores independentes e limite1..200. Fatos privados de conta e relações,
+origem/custódia/µs/estado/versão mínimos, ausência explícita e páginas com total
+antescursor/ordem/nextCursor. Operador real superadmin próprio, correlação de
+sujeitos e janela<=2s; hash versionado request+facts. Não é aprovação de remover,
+classificação de histórico, capacidade de execução ou licença. Perfis a preservar
+não dependem da presença do criador; linksaccount excluemprofileUUIDigual.
+Core4/22/regressão5files16/92; AuthSQL218/1099 HTTP138/543, revisão independente
+limpa. SemDDL/execuçãoV2; guia `preflight-remocao-adulta.md` em docs/implantacao/
+fase-1. P102/021001/consumidores/corte permanecem abertos.
+
+
+## P1-02: fatos de ciclo dos destinatários para jobs (01/12/2026)
+
+Core/learning-identity exporta conversation-delivery-lifecycle: purpose literal,
+operationId/1..50IDs únicos, ordem/ausência e origem/status/admission/versão/UTC6/
+custodyNULL mínimos, sem pessoa/SID/nome ouboolautorização. Framelease<=2s e
+documento canônico request+records; fatos NÃO aprovamjob/existêncialedger/licença.
+WorkerMembers deverá validar propósito confirmado real antesefeito. Contrato3/19
+gateway5/16, regressãoCore/4gateways34/168; AuthSQL208/1009 eHTTP137/536, review
+independente limpo. SemDDL/DI operacional doconsumidor; produtor temDI noAuth.
+Guia ciclo-destinatarios-jobs.md, P102/021001 abertos.
+
+## P1-02: fonte atual de destinatários (01/12/2026)
+
+Core/staff exporta recipient-directory: search literal/cursorUUID/limit1..100 e
+select1..100 IDs normalizados únicos, ordem/ausência explícitas. Registros perfil
+comorigemcadastro/displaypúblico/status/admission/detailsVersion/UTC6/custodyNULL
+oureal/familyState, semdadosprivados. Operadorread próprioTEAM_ROLE correlacionado;
+paginação/namespace/fatos estritos. Snapshotcanônico v1 cobre records/page, sem
+sergrant/classificação/bearer. Sourceprofile não dependeusuáriocriador ativo.
+Core4/23 e novogateway6/19 (juntos10/42), regressãoCore+3gateways26/133; AuthSQL
+202/973 HTTP136/530. Reviewindependente limpo; MemberssemDI. Nãoinferirelegibilidade
+ouausênciadevínculo institucional porcustódiafamiliar. Guia destinatarios-atuais.md.
+
+## P1-02: fontes de identidade histórica (01/12/2026)
+
+Core/learning-identity exporta HistoryIdentityInspectionRequest/Inspection e
+canonicalHistoryIdentityRecords: ator próprio/1..200IDs únicos, operador manage
+admin atual, respostas na mesma ordem porID, account/profile/creation separados.
+Preserva ambos namespaces/ausências/divergências sem classificar. Campos mínimos,
+strictprivacy, datasSQL UTC6dígitos e serialização de chaves fixas; hash só dos
+fatos, não token/permissão. Contrato3/16, regressão18/45 com aprendizagem/staff;
+AuthSQL195/928 eHTTP135/524, review limpo. Consumidor não composto.
+
+## P1-02: contrato de autoridade da equipe para conversas (01/12/2026)
+
+Core/staff exporta conversation-authority: pedido estrito com conta/SID reais e
+finalidade read/reply/manage, UUID canônico e ator readonly. Decisão resolved
+tem papel TEAM_ROLES, users.version real >=0 e janela <=2s; denied não tem
+autoridade. Prova global de sessão, não licença ou autorização de instituição/
+conversa. Não converter em StudySID/VerifiedActor infantil. Core2/12; produtor
+Auth SQL190/894 e HTTP135/524, review independente limpo; consumidor pendente.
+
+## Morada: encaixe pela base, vários por encaixe, troféu único (01/12/2026)
+
+Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu). Vale para o
+quarto da plataforma, o jogo e o members (todos validam pelo core).
+- ⚠️ **O `center` do encaixe é o centro da BASE** (arte: `slot(nome, centro_base, tamanho)` no
+  `artes-3d/codigo/arte/moveis_base.py`). A `position` do filho é o deslocamento a partir dela: X/Z
+  em volta do centro, Y para cima (peça em pé = `-min[1]`). `moradaSlotBox` dá a caixa do filho.
+- `validateMoradaHouse`: saiu "encaixe já ocupado"; vários objetos por encaixe, sem encostar
+  (`moradaSlotOverlap`, > 1 cm nos três eixos). `moradaFitsSlot` aceita a régua de antes
+  (`|pos|×2 + pegada`) OU a caixa sobre a base: ⚠️ nunca pode ficar mais estrita que antes, porque
+  a leitura do members valida e casa recusada não abre mais. Troféu e vitrine
+  (`isMoradaTrophyTier`) valem UMA vez na casa toda ("troféu repetido").
+- `reconcileMoradaHouse` deixa um troféu/vitrine de cada (o do quarto primeiro, depois o que tem
+  mais peças em cima) e tira os dependentes dos outros, sem mudar o documento recebido.
+- `build.ts`: `moradaInstanceWorld` (posição no cômodo subindo pelos pais), `moradaSurfaces`
+  (encaixes sem `part`; `exclude` tira a peça e o que está em cima dela), `moradaPlaceOnSurface`
+  (passos de `MORADA_SURFACE_STEP`, 5 cm), `moradaFreeSpot` (de baixo para cima, da esquerda para
+  a direita: "Em cima…" e o troféu que vai direto para a vitrine), `moradaFloorSpotNear` (o
+  "Descer" ao lado do móvel), `moradaUniqueProblem`, `moradaSize` (P < 30 cm, M < 1 m, G),
+  `isMoradaMiudeza` (< 5 cm) e `moradaTrayTab` (as abas da loja, saiu do `matchesTab` do
+  member-shell para o jogo usar).
+- `moradaPlace`: móvel e peça de apoio no chão voltam SEMPRE ao chão (a base não passa mais a
+  altura; só a peça de teto guarda a dela); opção `height` (centro da peça de parede, passo
+  `MORADA_HEIGHT_STEP` de 10 cm, preso entre o chão e o alto da parede); troféu repetido recusa;
+  base vinda de um encaixe sai dele. `moradaOverlap` compara também a faixa de altura e conta a
+  peça de apoio solta no chão.
+- ⚠️ Deploy: a regra nova é mais permissiva (vários por encaixe): o members precisa estar no ar
+  antes de uma tela gravar isso; o jogo compila o core no bundle (publicar junto).
+- Testes: `house.test.ts` (base, régua antiga aceita, troféu repetido e leitura) e o bloco
+  "quarto mais fácil" de `build.test.ts`.
+
+## P1-02: ator real no contexto de aprendizagem (01/12/2026)
+
+ResolvedLearnerStorageScopeSchema exige verifiedActor readonly, produzido pelo
+Auth. kind=learner, actorId/SID/perfil efetivo e authorizationVersion devem casar
+com o pedido e a versão do scope. Não construir VerifiedActor nos consumidores a
+partir de três UUIDs ou preencher uma família financeira como custódia. FamilyId
+vem do perfil atual (legado pode ser null); supportCaseId=null é sustentado pela
+recusa de impersonação/desktop no leitor de sessão. Ator acompanha a janela
+checkedAt/validUntil; não é autorização reutilizável de guarda, consentimento ou
+licença. Negativa não contém ator verificado nem proveniência. Core13/17 passou.
+Contrato privado ainda sem consumidor composto atualizado dentro da P1-02,
+sem adaptador de resposta antiga ou novo endpoint de compatibilidade.
+
+
+## Certificado: carga horária, emissor e papéis das assinaturas (30/11/2026)
+
+Subpath novo `@sistemazero/core/course/certificate` (sem dependências; roda no navegador):
+`MIN/MAX/DEFAULT_WORKLOAD_HOURS` (1, 200, 1), `isWorkloadHours`, `formatWorkloadHours` ("1 hora" /
+"N horas"), `CERTIFICATE_ISSUER` (razão social e CNPJ da Informach, os mesmos do rodapé do funil),
+`CERTIFICATE_SIGNATURE_ROLES` (`company`, `instructor`), `signatureCredentialLines`,
+`signatureCredentialsIssue` (até 2 linhas, 200 caracteres e 60 por linha: mais que isso a linha passava
+por cima da outra assinatura no PDF) e `certificateSignatureCaption` (as linhas
+embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de certificado
+(`isManifestCertificateSignatures`).
+
+## Fundação da nova fase 1 familiar (29/11/2026)
+
+`/profile-admission` inclui comando estrito de preparação da criação, com fonte
+selecionada e declarações separadas de responsabilidade e idade. `/assurance`
+define InitialProfileAgeDeclarationSchema: referências/versões/hash e confirmação
+sem campo de resultado aprovado. Auth deriva ator/custódia e avalia as políticas
+reais; o DTO não concede guarda, idade suficiente, admissão ou produto. A nova base
+accepted_creation_declaration em `/family-identity` exige aceite real se ativa.
+O recibo de reserva em `/profile-admission` tem conferência checkedAt/validUntil
+de até2s; alocação continua durável. Cancelamento usa operação própria e referência
+original exatas, com recibo terminal próprio, sem TTL autorizador.
+
+- Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/family-identity` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).
+- A identidade UUID vem de `/identity`; chaves editoriais de blocos continuam textuais. Não transformar `familyId` em `userId`, nem usar família de rotação de refresh como entidade familiar.
+- Família financeira e autoridade por perfil são permissões diferentes. Avatar/quarto são nativos; os schemas rejeitam concessão comercial desses recursos. Permissão por licença ou delegação exige fonte; indisponibilidade permanece distinta de recusa.
+- Contextos e execuções recusam revisão da Jornada contraditória com a atribuição. O schema não prova pertença, vigência ou autoridade: o serviço deve consultar a fonte atual e conferir as referências no comando real.
+- Os subpaths novos não são reexportados no barrel raiz. Não importar os documentos de proposta em produção. O registro de implementação fica em `docs/implantacao/fase-1/execucao.json`; schemas sozinhos não concluem fluxos de Auth/Members.
+- Prova focada: `tests/family-platform-contracts.test.ts`. Tipos, builds e suítes completas ficam no GitHub, conforme regra da frente.
+- `/family-identity` também define o cadastro privado parental: mudanças de metadados, versões de cadastro/guarda, pedido idempotente e recibo mínimo. Voz, visibilidade e direitos não entram nesses comandos. O schema de entrada valida edição não vazia; a leitura conserva nomes legados sem truncar. Autoridade atual é conferida no Auth, não concedida pelo DTO. A factory preparada ainda não implica integração da área dos pais.
+- Autoedição no estudo usa contratos próprios: somente apelido/telefone, versões de cadastro/autorização e recibo mínimo. O alvo é derivado do JWT pelo Auth; DTO não concede poder nem expõe nome completo/nascimento. O backend está registrado aditivamente; interface e ativação familiar continuam pendentes.
+- `/profile-admission` define reserva familiar por fonte para identidade pendente e recibo de provisionamento. Depende de access-rights/family-identity sem import inverso/ciclo. Não é licença, sessão ou prova aceita do navegador. Members revalida fonte/capacidade; Auth deve produzir a custódia real da intenção durável. Não presumir que DTO/recibo conclui a admissão ou concede Jornada.
+
 ## A área das instituições, o cartão da criança e o acompanhamento da família (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6.2, 12 e 14.4 (nomes e

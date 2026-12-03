@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = Path(__file__).resolve().parent
 OUT = ROOT / 'output/proposta-tecnica-familias-escolas-2026-11-29'
-MAIN = ROOT.parent / 'sistema-zero-main-proposta-tecnica'
+MAIN = ROOT  # git show usa BASE explicitamente; não depende de checkout irmão.
 BASE = '7fe1073a8f918782aa55369b885a5bfe5d4441fe'
 sys.path.insert(0, str(ROOT / '.tmp/proposta-tecnica-python'))
 from markdown_it import MarkdownIt

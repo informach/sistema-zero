@@ -9,7 +9,20 @@ import type {
 import type { TicketSlaFilter } from '../ticket/ticket-sla'
 import type { TicketStats } from '../ticket/ticket-stats'
 
+/**
+ * P1-14: quem olha a fila. Caso protegido (privacidade e denúncia) só para admin e superadmin
+ * e nunca para quem foi afastado do caso.
+ */
+export interface TicketViewer {
+  userId: string
+  canReadProtected: boolean
+}
+
 export interface ListTicketsFilter {
+  /** Ausente = só chamados comuns (o padrão mais restrito). */
+  viewer?: TicketViewer
+  /** Só os casos protegidos (filtro da fila para quem pode lê-los). */
+  protection?: 'protected'
   handlingMode?: 'human' | 'assistant'
   status?: TicketStatus
   category?: TicketCategory
@@ -100,8 +113,19 @@ export interface TicketRepository {
     at: Date,
   ): Promise<Ticket | null>
   list(filter: ListTicketsFilter, now: Date): Promise<{ items: Ticket[]; total: number }>
+  /** P1-14: `allowed` também para chamado comum; `denied` = protegido fora do alcance. */
+  readAccess(id: string, viewer: TicketViewer): Promise<'missing' | 'allowed' | 'denied'>
+  /** P1-14: afasta uma pessoa da equipe de um caso protegido (idempotente). */
+  addExclusion(input: {
+    ticketId: string
+    accountId: string
+    reason: 'accused' | 'conflict'
+    createdBy: string
+    at: Date
+  }): Promise<'added' | 'existing' | 'not_protected' | 'missing'>
   /** Agregados do painel (contagens por status + resolvidos + série). */
-  stats(now: Date): Promise<TicketStats>
+  /** P1-14: contagens só do que quem olha pode ler (sem `viewer`, só chamados comuns). */
+  stats(now: Date, viewer?: TicketViewer): Promise<TicketStats>
 
   // ── Fila de IA (ai_status/ai_next_attempt_at; sem tocar em `version`) ──
   /**

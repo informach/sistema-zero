@@ -5,6 +5,7 @@ import { AccessCheckService } from '../../src/application/access-check/access-ch
 import { assertAdultCreativeAccess } from '../../src/application/adult-journey/adult-creative-access'
 import { resolveAdultLearnerId, resolveStudioFreeActor } from '../../src/interfaces/http/auth'
 import { buildApp } from '../helpers'
+import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 /**
  * The adult community (member-shell `audience: 'adult'`) has no profile gate: a staff member uses
@@ -23,9 +24,28 @@ const adultAdmin = (role = 'admin') => ({
 const get = (ctx: ReturnType<typeof buildApp>, path: string, headers: Record<string, string>) =>
   ctx.app.handle(new Request(`http://localhost/members${path}`, { headers }))
 
+const NOW = new Date('2026-06-02T12:00:00.000Z')
+const currentTeamRole = (
+  role: 'staff' | 'admin' | 'superadmin',
+): NonNullable<Parameters<typeof buildApp>[0]>['ownGamificationAuthority'] => ({
+  resolve: async (actor) => {
+    if (actor.kind !== 'adult_account') throw new Error('Fixture expects the regular own account.')
+    return currentLearningActorFixture({
+      kind: 'adult_account',
+      accountId: actor.accountId,
+      role,
+      deliveryActor: actor,
+      clock: () => NOW,
+      authCreatedAtUTC6: '2026-01-01T00:00:00.000001Z',
+    })
+  },
+})
+
 test('privileged adult account opens the creative tools gate with an empty policy and no license', async () => {
-  for (const role of ['staff', 'admin', 'superadmin']) {
-    const ctx = buildApp()
+  for (const role of ['staff', 'admin', 'superadmin'] as const) {
+    // The own gamification trusts the CURRENT Auth role, not the role claim in the header: the
+    // fixture declares the team member as the Auth source would attest it.
+    const ctx = buildApp({ ownGamificationAuthority: currentTeamRole(role) })
     expect(ctx.adultJourneyRepository.record).toBeNull()
     const access = await get(
       ctx,
@@ -49,6 +69,15 @@ test('privileged adult account opens the creative tools gate with an empty polic
     expect(body.journey.capabilities).toEqual([...ADULT_CREATOR_CAPABILITIES])
     expect(body).not.toHaveProperty('kidsPreview')
     expect(body).not.toHaveProperty('ranking')
+    // The role claim alone (Auth still says customer) is not a team member: with the position
+    // requested, the ordinary answer is the explicit 503 of the pending cohort, never a preview.
+    const claimOnly = await get(
+      buildApp(),
+      '/gamification/me?audience=adult&ranking=true',
+      adultAdmin(role),
+    )
+    expect(claimOnly.status).toBe(503)
+    expect((await claimOnly.json()).error.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
     const unlocks = await get(ctx, '/studio/unlocks?audience=adult', adultAdmin(role))
     expect(unlocks.status).toBe(200)
     expect(Array.isArray((await unlocks.json()).blocks)).toBe(true)

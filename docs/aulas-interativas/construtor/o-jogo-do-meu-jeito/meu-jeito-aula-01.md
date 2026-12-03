@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 1 de 8 · Estúdio (bloco `pr
 Um jogo do seu jeito.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ Um jogo do seu jeito.
 O seu Passo a passo do projeto.
 
 - Intenção: material.
-- Blocos: video-material, ponte-material, materiais.
+- Blocos: video-v2-material, ponte-material, materiais.
 - Espaço de trabalho: não.
-- Conclusão: video-material.
+- Conclusão: video-v2-material.
 
 
 
@@ -29,9 +29,9 @@ O seu Passo a passo do projeto.
 A aparência e a regra.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -40,9 +40,9 @@ A aparência e a regra.
 O cenário do seu jogo.
 
 - Intenção: application.
-- Blocos: video-cenario, ponte-cenario.
+- Blocos: video-v2-cenario, ponte-cenario.
 - Espaço de trabalho: projeto.
-- Conclusão: video-cenario.
+- Conclusão: video-v2-cenario.
 
 - Troque o cenário do jogo por um dos outros três.
 - O jogo abre com zero pontos, três vidas e meta 20.
@@ -53,9 +53,9 @@ O cenário do seu jogo.
 O nome do seu jogo.
 
 - Intenção: delivery.
-- Blocos: video-titulo, ponte-titulo, projeto.
+- Blocos: video-v2-titulo, ponte-titulo, projeto.
 - Espaço de trabalho: projeto.
-- Conclusão: video-titulo, projeto; envio atualizado.
+- Conclusão: video-v2-titulo, projeto; envio atualizado.
 
 - Troque o cenário do jogo por um dos outros três.
 - Escreva o título do seu jogo na tela de início.

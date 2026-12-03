@@ -23,6 +23,7 @@ import { DrizzleSubscriptionMyReadRepository } from '../../src/infrastructure/pe
 import { DrizzleSubscriptionOperationRepository } from '../../src/infrastructure/persistence/drizzle/subscription-operation.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
 import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
+import { observedOrigin, setBillingSource } from '../fakes/subscription-billing-source'
 import { prepareTestDatabase } from './test-database'
 
 const url = await prepareTestDatabase('sistemazero_retry_test')
@@ -80,7 +81,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
     await connection.sql`delete from payments.payments where consumer_id=${consumerId}`
     await connection.sql`delete from payments.subscriptions where consumer_id=${consumerId}`
   })
-  beforeEach(async () => {
+  async function seed(promotional = false) {
     now = new Date('2026-10-24T12:00:00Z')
     providerId = `qa-retry-sub-${crypto.randomUUID()}`
     chargeId = `qa-retry-charge-${crypto.randomUUID()}`
@@ -88,6 +89,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
       consumerId,
       amount: Money.fromCents(9700),
       intervalMonths: 1,
+      ...(promotional ? { firstChargeAmountInCents: 4850 } : {}),
       providerPlanId: 'qa-plan',
       card: { brand: 'visa', last4: '4242' },
       customer: Customer.create({
@@ -99,8 +101,15 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
       idempotencyKey: IdempotencyKey.create(`qa-retry-${crypto.randomUUID()}`),
     })
     subscription.registerProviderSubscription(providerId)
+    if (promotional) subscription.registerFirstCharge(chargeId)
+    observedOrigin(
+      subscription,
+      promotional ? chargeId : `prior-${chargeId}`,
+      promotional ? started : new Date('2026-09-16T12:00:00Z'),
+    )
     subscription.activate()
-    subscription.recordCharge(`prior-${chargeId}`, new Date('2026-09-16T12:00:00Z'))
+    if (!promotional)
+      subscription.recordCharge(`prior-${chargeId}`, new Date('2026-09-16T12:00:00Z'))
     await subscriptions.save(subscription)
     id = subscription.id
     const payment = buildCyclePayment({
@@ -115,14 +124,26 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
     observeCurrentCardCharges(gateway)
     gateway.subscriptionStatus = 'ACTIVE'
     gateway.cardStatus = 'FAILED'
-    gateway.overrideAmountInCents = 9700n
+    gateway.overrideAmountInCents = promotional ? 4850n : 9700n
+    if (promotional)
+      gateway.subscriptionConfigurations.set(providerId, {
+        providerSubscriptionId: providerId,
+        providerPlanId: 'qa-plan',
+        intervalMonths: 1,
+        status: 'ACTIVE',
+        amountInCents: 9700n,
+      })
     gateway.subscriptionNextExecution = '2026-11-16'
-    gateway.setSubscriptionCharges(providerId, [{ chargeId, status: 'FAILED', createdAt: started }])
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
+      { chargeId, status: 'FAILED', createdAt: started },
+    ])
     const retry = gateway.retrySubscriptionCharge.bind(gateway)
     gateway.retrySubscriptionCharge = async (request) => {
       await retry(request)
       gateway.cardStatus = 'PAID'
-      gateway.setSubscriptionCharges(providerId, [{ chargeId, status: 'PAID', createdAt: started }])
+      setBillingSource(gateway, providerId, 'qa-plan', 1, [
+        { chargeId, status: 'PAID', createdAt: started },
+      ])
     }
     cycles = new HandleSubscriptionNotificationService(
       subscriptions,
@@ -149,6 +170,98 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
       cycles,
       () => now,
     )
+  }
+  beforeEach(() => seed())
+
+  test('primeira recusada com desconto e zero ciclos usa4850 na mesma cobrança, mantendo9700 nas renovações', async () => {
+    await seed(true)
+    expect((await subscriptions.findById(id))?.cyclesCompleted).toBe(0)
+    expect((await service.getActiveIntent(email, id)).canRegularize).toBe(true)
+    const intent = await service.createIntent(email, id, paymentId)
+    expect(intent.amountInCents).toBe('4850')
+    expect((await service.execute(email, id, intent.id, input)).state).toBe('SUCCEEDED')
+    expect(gateway.retriedSubscriptionChargeIds).toEqual([chargeId])
+    expect((await payments.findById(paymentId))?.amount.amountInCents).toBe(4850n)
+    expect((await subscriptions.findById(id))?.amount.amountInCents).toBe(9700n)
+  })
+
+  test('primeira com desconto e ACK perdido confirma por GET/SQL sem repetir POST', async () => {
+    await seed(true)
+    const command = await lostReply()
+    await service.execute(email, id, command.operationId, input)
+    expect(gateway.retriedSubscriptionChargeIds).toEqual([chargeId])
+    await confirm.execute(command)
+    const operation = await operations.findById(command.operationId)
+    expect(operation?.state).toBe('SUCCEEDED')
+    expect(operation?.confirmation?.actorId).toBe(command.actorId)
+    expect(operation?.amountInCents).toBe(4850n)
+    expect(gateway.retriedSubscriptionChargeIds).toEqual([chargeId])
+    const events =
+      await connection.sql`select 1 from payments.outbox where aggregate_id=${paymentId} and event_name='payment.paid'`
+    expect(events).toHaveLength(1)
+  })
+
+  test.each([
+    'missing',
+    'foreign',
+    'wrong-plan',
+    'wrong-interval',
+    'wrong-price',
+    'unknown-price',
+    'wrong-status',
+  ] as const)('primeira com configuração %s não autoriza débito', async (scenario) => {
+    await seed(true)
+    const configuration = gateway.subscriptionConfigurations.get(providerId)
+    if (!configuration) throw new Error('Fixture sem configuração')
+    if (scenario === 'missing') gateway.subscriptionConfigurations.delete(providerId)
+    else
+      gateway.subscriptionConfigurations.set(providerId, {
+        ...configuration,
+        ...(scenario === 'foreign' ? { providerSubscriptionId: 'another' } : {}),
+        ...(scenario === 'wrong-plan' ? { providerPlanId: 'another' } : {}),
+        ...(scenario === 'wrong-interval' ? { intervalMonths: 12 } : {}),
+        ...(scenario === 'wrong-price' ? { amountInCents: 4850n } : {}),
+        ...(scenario === 'unknown-price' ? { amountInCents: undefined } : {}),
+        ...(scenario === 'wrong-status' ? { status: 'PENDING' as const } : {}),
+      })
+    expect(await failureOf(service.createIntent(email, id, paymentId))).toBeInstanceOf(Error)
+    expect(gateway.retriedSubscriptionChargeIds).toEqual([])
+  })
+
+  test('duas abas na primeira com desconto permitem um POST e um recebimento', async () => {
+    await seed(true)
+    const intent = await service.createIntent(email, id, paymentId)
+    await Promise.allSettled([
+      service.execute(email, id, intent.id, input),
+      service.execute(email, id, intent.id, input),
+    ])
+    expect(gateway.retriedSubscriptionChargeIds).toEqual([chargeId])
+    expect((await operations.findById(intent.id))?.state).toBe('SUCCEEDED')
+    expect((await subscriptions.findById(id))?.cyclesCompleted).toBe(1)
+  })
+
+  test.each([
+    'price',
+    'cancel',
+    'period',
+  ] as const)('primeira com alteração %s após consentimento não envia POST', async (scenario) => {
+    await seed(true)
+    const intent = await service.createIntent(email, id, paymentId)
+    if (scenario === 'price') {
+      const configuration = gateway.subscriptionConfigurations.get(providerId)
+      if (!configuration) throw new Error('Fixture sem configuração')
+      gateway.subscriptionConfigurations.set(providerId, { ...configuration, amountInCents: 4850n })
+    }
+    if (scenario === 'cancel') {
+      const parent = await subscriptions.findById(id)
+      if (!parent) throw new Error('Fixture ausente')
+      parent.requestCancellation({ origin: 'CONSUMER', actorId: email })
+      await subscriptions.save(parent)
+    }
+    if (scenario === 'period') now = new Date('2026-11-16T03:00:00Z')
+    await failureOf(service.execute(email, id, intent.id, input))
+    expect(gateway.retriedSubscriptionChargeIds).toEqual([])
+    expect((await payments.findById(paymentId))?.status).toBe('FAILED')
   })
 
   async function lostReply(paid = true) {
@@ -221,7 +334,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
         paymentId,
         sourceObservedAt: now.toISOString(),
         confirmedAt: now.toISOString(),
-        period: { startsAt: started.toISOString(), endsAt: '2026-11-16T12:00:00.000Z' },
+        period: { startsAt: '2026-10-16T03:00:00.000Z', endsAt: '2026-11-16T03:00:00.000Z' },
       },
     })
     gateway.getCardCharge = async () => {
@@ -265,7 +378,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
     const command = await lostReply(scenario !== 'unpaid')
     if (scenario === 'wrong-amount') gateway.overrideAmountInCents = 9701n
     if (scenario === 'wrong-period')
-      gateway.setSubscriptionCharges(providerId, [
+      setBillingSource(gateway, providerId, 'qa-plan', 1, [
         { chargeId, status: 'PAID', createdAt: new Date('2026-10-17T12:00:00Z') },
       ])
     expect(await failureOf(confirm.execute(command))).toBeInstanceOf(Error)
@@ -295,7 +408,9 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
     }
     expect(await failureOf(confirm.execute(command))).toBeInstanceOf(Error)
     gateway.cardStatus = 'PAID'
-    gateway.setSubscriptionCharges(providerId, [{ chargeId, status: 'PAID', createdAt: started }])
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
+      { chargeId, status: 'PAID', createdAt: started },
+    ])
     now = new Date(now.getTime() + 11 * 60_000)
     expect(await confirm.execute(command)).toMatchObject({ confirmed: true })
     expect(gateway.retriedSubscriptionChargeIds).toHaveLength(0)
@@ -343,14 +458,16 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
 
   test('pagamento sem período coerente fica recebido/em revisão e pode ser conferido sem novo débito', async () => {
     const command = await lostReply()
-    gateway.setSubscriptionCharges(providerId, [
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
       { chargeId, status: 'PAID', createdAt: new Date('2026-10-17T12:00:00Z') },
     ])
     expect(await failureOf(confirm.execute(command))).toBeInstanceOf(Error)
     const payment = await payments.findById(paymentId)
     expect(payment?.status).toBe('PAID')
     expect(payment?.cycleAccess?.kind).toBe('REVIEW_REQUIRED')
-    gateway.setSubscriptionCharges(providerId, [{ chargeId, status: 'PAID', createdAt: started }])
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
+      { chargeId, status: 'PAID', createdAt: started },
+    ])
     await new ConfirmSubscriptionPeriodService(payments, subscriptions, gateway, () => now).execute(
       {
         paymentId,
@@ -430,7 +547,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
       amountInCents: '9700',
       currency: 'BRL',
       terms: {
-        period: { startsAt: started.toISOString(), endsAt: '2026-11-16T12:00:00.000Z' },
+        period: { startsAt: '2026-10-16T03:00:00.000Z', endsAt: '2026-11-16T03:00:00.000Z' },
         nextExecution: '2026-11-16',
       },
     })
@@ -508,7 +625,7 @@ describe.skipIf(!url)('Pagamento explícito do ciclo — PostgreSQL real', () =>
   })
 
   test('cobrança posterior ou sem data impede cobrar histórico', async () => {
-    gateway.setSubscriptionCharges(providerId, [
+    setBillingSource(gateway, providerId, 'qa-plan', 1, [
       { chargeId, status: 'FAILED', createdAt: started },
       { chargeId: 'qa-later', status: 'PENDING' },
     ])

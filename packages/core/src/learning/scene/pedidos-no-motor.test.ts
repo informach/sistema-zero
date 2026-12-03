@@ -5,25 +5,17 @@ import {
   listarArquivosAulas,
 } from '../../../../../docs/aulas-interativas-tecnico/qa/caminhos'
 import { blockPrediction, type InteractiveBlock } from '../index'
-import {
-  SCENE_IDS,
-  SCENE_LIMITS,
-  type SceneAction,
-  type SceneId,
-  sceneFrameRate,
-  TIMED_SHIELD,
-} from './actions'
+import { SCENE_IDS, type SceneAction, type SceneId, sceneFrameRate, TIMED_SHIELD } from './actions'
 import { sceneDefaultGoalIds, sceneModel } from './catalog'
-import { facesAVista, maisPerto, openScene, stepScene } from './engine'
+import { openScene, stepScene } from './engine'
 import { type SceneActivity, sceneStart, sceneTargets } from './index'
-import { AIM_ORIGIN, enemyOnScreen, tilemapCoinRow } from './nucleo'
+
 import { ONCE_VS_ALWAYS_PRESETS } from './presets'
 import { SCENE_QUESTIONS } from './questions'
-import { drawLoopOnScreen, sceneSituation } from './readout'
+import { drawLoopOnScreen } from './readout'
 import {
   bossHealthCanAdvance,
   bossHealthDown,
-  DELTA_RACE,
   enemyFireOver,
   LIGHTHOUSE_NOT_GOALS,
   type SceneStart,
@@ -38,7 +30,6 @@ import {
   timedShieldNextRock,
   timedShieldOver,
   timedShieldRock,
-  uniqueNamesWarning,
 } from './state'
 
 /**
@@ -238,56 +229,7 @@ const CENAS: Record<SceneId, Cena> = {
     },
     mostra: (s) => s.copies.fileColor !== null && s.copies.lessonColor !== null,
   },
-  'published-copy': {
-    pedidos: {
-      'first-publish': {
-        texto: 'Aperte Publicar e olhe as duas telas.',
-        faz: (m) => m.faz({ type: 'publish' }),
-      },
-      'only-project': {
-        texto: 'Depois de publicar, troque a cor da nave e olhe as duas telas.',
-        faz: (m) => {
-          if (!m.estado.copies.posts.length) m.faz({ type: 'publish' })
-          m.faz({ type: 'recolor', side: 'project', color: 'rosa' })
-        },
-      },
-      republish: {
-        texto: 'Com a cor trocada, aperte Publicar de novo.',
-        faz: (m) => {
-          if (!m.estado.copies.posts.length) m.faz({ type: 'publish' })
-          if (m.estado.copies.projectColor === m.estado.copies.posts.at(-1)?.color)
-            m.faz({ type: 'recolor', side: 'project', color: 'rosa' })
-          m.faz({ type: 'publish' })
-        },
-      },
-    },
-    mostra: (s) =>
-      s.copies.posts.length > 0 && s.copies.posts.at(-1)?.color !== s.copies.projectColor,
-  },
-  'same-rules-new-skin': {
-    pedidos: {
-      'skin-only': {
-        texto: 'Troque o tema para carrinho e olhe a lista de regras.',
-        faz: (m) => m.faz({ type: 'skin', theme: 'road' }),
-      },
-      'three-skins': {
-        texto: 'Passe pelos três temas.',
-        faz: (m) => {
-          m.faz({ type: 'skin', theme: 'road' })
-          m.faz({ type: 'skin', theme: 'sea' })
-        },
-      },
-      'rule-off': {
-        texto: 'Desligue a regra de atirar e jogue um pouco.',
-        faz: (m) => {
-          m.faz({ type: 'rule-toggle', enabled: false })
-          m.faz({ type: 'play-shoot' })
-          m.tempo(1)
-        },
-      },
-    },
-    mostra: (s) => s.skinGame.theme === 'road' && s.skinGame.shootEnabled,
-  },
+
   'fixed-vs-read': {
     pedidos: {
       'same-spot': {
@@ -418,90 +360,7 @@ const CENAS: Record<SceneId, Cena> = {
     },
     mostra: (s) => s.numberLine.value === -5 && s.numberLine.operator === '>',
   },
-  'unique-names': {
-    pedidos: {
-      missing: {
-        texto: 'Tire o bloco de cima e olhe os três blocos e a tela.',
-        faz: (m) => m.faz({ type: 'toggle-block', present: false }),
-      },
-      clash: {
-        texto: 'Ponha o bloco de cima de volta e escolha nave também no bloco de baixo.',
-        faz: (m) => {
-          m.faz({ type: 'toggle-block', present: true })
-          m.faz({ type: 'name-field', name: 'nave' })
-        },
-      },
-      'own-name': {
-        texto: 'No bloco de baixo, troque nave por folha-nave.',
-        faz: (m) => {
-          if (!m.viu('clash')) m.faz({ type: 'name-field', name: 'nave' })
-          m.faz({ type: 'name-field', name: 'folha-nave' })
-        },
-      },
-    },
-    mostra: (s) => uniqueNamesWarning(s.uniqueNames) === 'clash',
-  },
-  'motion-amount': {
-    pedidos: {
-      'no-change': {
-        texto: 'Deixe os dois controles em 0 e olhe a Prévia.',
-        faz: (m) => {
-          m.faz({ type: 'nudge', piece: 'crater', amount: 0 })
-          m.faz({ type: 'nudge', piece: 'body', amount: 0 })
-          m.faz({ type: 'play', on: true })
-          m.tempo(0.25)
-        },
-      },
-      'local-move': {
-        texto: 'Deixe o tanto da pedra inteira em 0 e ponha o da cratera entre 3 e 6.',
-        faz: (m) => {
-          m.faz({ type: 'nudge', piece: 'body', amount: 0 })
-          m.faz({ type: 'nudge', piece: 'crater', amount: 4 })
-          m.faz({ type: 'play', on: true })
-          m.tempo(0.25)
-        },
-      },
-      'too-much': {
-        texto: 'Ponha o tanto que a pedra inteira anda em 10 ou mais.',
-        faz: (m) => {
-          m.faz({ type: 'nudge', piece: 'body', amount: 10 })
-          m.faz({ type: 'play', on: true })
-          m.tempo(0.25)
-        },
-      },
-    },
-    mostra: (s) =>
-      s.motionAmount.previewFrame === 0 && s.motionAmount.crater === 0 && s.motionAmount.body === 0,
-  },
-  'two-clocks': {
-    pedidos: {
-      'more-rocks': {
-        texto: 'Deixe a animação em 8, ponha o relógio em 20 e deixe o tempo passar.',
-        faz: (m) => {
-          m.faz({ type: 'rate', perSecond: 8 })
-          m.faz({ type: 'birth-every', frames: 20 })
-          m.faz({ type: 'reset' })
-          m.tempo(2)
-        },
-      },
-      'faster-spin': {
-        texto: 'Deixe o relógio em 40, ponha a animação em 16 e deixe o tempo passar.',
-        faz: (m) => {
-          m.faz({ type: 'birth-every', frames: 40 })
-          m.faz({ type: 'rate', perSecond: 16 })
-          m.faz({ type: 'reset' })
-          m.tempo(3)
-        },
-      },
-      'each-one': {
-        texto:
-          'Deixe o tempo passar até nascerem três pedras e olhe o número em cima de cada uma na hora em que ela entra.',
-        faz: (m) => m.ate((state) => state.twoClocks.born >= 3, 5),
-      },
-    },
-    mostra: (s) =>
-      s.twoClocks.born >= 3 && s.twoClocks.birthEvery === 20 && s.twoClocks.animationRate === 8,
-  },
+
   'once-vs-always': {
     pedidos: {
       once: {
@@ -688,173 +547,7 @@ const CENAS: Record<SceneId, Cena> = {
   },
   // ⚠️ O ateliê foi redesenhado no lote 5 do Raio-X (G4): a prévia e a velocidade do Pinta, o fogo que
   // cresce, os dois espelhos no meio da grade, uma lupa para as duas pedras e a largura do recorte.
-  frames: {
-    pedidos: {
-      'two-drawings': {
-        texto: 'Com a prévia parada, passe do quadro 1 para o quadro 2.',
-        faz: (m) => {
-          m.faz({ type: 'play', on: false })
-          m.faz({ type: 'frame', index: 1 })
-          m.faz({ type: 'frame', index: 2 })
-        },
-      },
-      'slow-shows-two': {
-        texto: 'Ponha a velocidade em 2, ligue a prévia e espere.',
-        faz: (m) => {
-          m.faz({ type: 'rate', perSecond: 2 })
-          m.faz({ type: 'play', on: true })
-          m.tempo(3)
-        },
-      },
-      movement: {
-        texto: 'Ponha a velocidade em 8 e deixe a prévia tocar.',
-        faz: (m) => {
-          m.faz({ type: 'rate', perSecond: 8 })
-          m.faz({ type: 'play', on: true })
-          m.tempo()
-        },
-      },
-      'paused-one': {
-        texto: 'Com a prévia rápida tocando, pare a prévia.',
-        faz: (m) => {
-          // "Com a prévia rápida tocando" é o ponto de partida: quem não está nele, chega nele.
-          const { playing, rate } = m.estado.animation
-          if (!playing || rate < 8) {
-            m.faz({ type: 'rate', perSecond: 8 })
-            m.faz({ type: 'play', on: true })
-            m.tempo()
-          }
-          m.faz({ type: 'play', on: false })
-        },
-      },
-      'same-frames': {
-        texto: 'Deixe o quadro 2 igual ao quadro 1 e ligue a prévia rápida.',
-        faz: (m) => {
-          m.faz({ type: 'same-frames', on: true })
-          m.faz({ type: 'rate', perSecond: 8 })
-          m.faz({ type: 'play', on: true })
-          m.tempo()
-        },
-      },
-    },
-    // A resposta ("um quadro de cada vez") é a prévia PARADA com um quadro só na tela.
-    mostra: (s) => !s.animation.playing,
-  },
-  'onion-skin': {
-    pedidos: {
-      'blind-move': {
-        texto: 'No quadro 2, com o fantasma desligado, mude o tamanho do fogo 2.',
-        faz: (m) => {
-          m.faz({ type: 'frame', index: 2 })
-          m.faz({ type: 'onion', on: false })
-          m.faz({ type: 'shift', offset: m.estado.animation.shift === 48 ? 40 : 48 })
-        },
-      },
-      'ghost-on': {
-        texto: 'Vá para o quadro 2 e ligue o fantasma.',
-        faz: (m) => {
-          m.faz({ type: 'frame', index: 2 })
-          m.faz({ type: 'onion', on: true })
-        },
-      },
-      'even-step': {
-        texto:
-          'No quadro 2, com o fantasma ligado, deixe o fogo 2 um pouco maior que o fogo 1, sem passar da borda.',
-        faz: (m) => {
-          m.faz({ type: 'frame', index: 2 })
-          m.faz({ type: 'onion', on: true })
-          m.faz({ type: 'shift', offset: 20 })
-        },
-      },
-    },
-    mostra: (s) => s.animation.onion && s.animation.frame === 2,
-  },
-  symmetry: {
-    pedidos: {
-      // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5): os dois espelhos são duas chaves,
-      // e cada pedido diz QUAIS ficam ligados ("os dois desligados", "só o lado a lado").
-      'one-side': {
-        texto: 'Com os dois espelhos desligados, pinte a asa.',
-        faz: (m) => {
-          m.faz({ type: 'mirror-mode', mode: 'off' })
-          m.faz({ type: 'trace', piece: 'asa' })
-        },
-      },
-      'two-sides': {
-        texto: 'Deixe ligado só o Espelho lado a lado e pinte a asa.',
-        faz: (m) => {
-          m.faz({ type: 'mirror-mode', mode: 'x' })
-          m.faz({ type: 'trace', piece: 'asa' })
-        },
-      },
-      'axis-decides': {
-        texto: 'Deixe ligado só o espelho de cima e de baixo e pinte a asa.',
-        faz: (m) => {
-          m.faz({ type: 'mirror-mode', mode: 'y' })
-          m.faz({ type: 'trace', piece: 'asa' })
-        },
-        // A opção "cima e baixo" da bancada abre depois do lado a lado.
-        abreDepois: 'two-sides',
-      },
-      'fill-ignores-mirror': {
-        texto: 'Deixe ligado o Espelho lado a lado e encha a asa com o Balde de tinta.',
-        faz: (m) => {
-          m.faz({ type: 'mirror-mode', mode: 'x' })
-          m.faz({ type: 'fill' })
-        },
-      },
-    },
-    mostra: (s) => s.mirror.on && s.mirror.axis === 'x' && s.mirror.marks.includes('asa|x'),
-  },
-  'pixel-vector': {
-    pedidos: {
-      // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5, M5): "perto" é 4.
-      stairs: {
-        texto: 'Deixe Aproximar em 4 vezes ou mais.',
-        faz: (m) => m.faz({ type: 'inspect', kind: m.estado.pixels.kind, zoom: 4 }),
-      },
-      smooth: {
-        texto: 'Deixe Aproximar em 6 vezes ou mais.',
-        faz: (m) => m.faz({ type: 'inspect', kind: m.estado.pixels.kind, zoom: 6 }),
-      },
-      alike: {
-        texto: 'Depois de aproximar, volte Aproximar para 1 ou 2 vezes.',
-        faz: (m) => {
-          m.faz({ type: 'inspect', kind: m.estado.pixels.kind, zoom: 4 })
-          m.faz({ type: 'inspect', kind: m.estado.pixels.kind, zoom: 1 })
-        },
-      },
-    },
-    // "Só a de pixel vira degraus": com a lupa em 4 as duas pedras estão de perto, lado a lado.
-    mostra: (s) => s.pixels.zoom >= 4,
-  },
-  'sheet-vs-sprite': {
-    pedidos: {
-      squeezed: {
-        texto: 'Escolha a largura 64 e olhe o jogo.',
-        faz: (m) => m.faz({ type: 'crop', width: 64 }),
-      },
-      'crop-half': {
-        texto: 'Escolha a largura 16 e olhe o jogo.',
-        faz: (m) => m.faz({ type: 'crop', width: 16 }),
-      },
-      'crop-whole': {
-        texto: 'Escolha a largura 32 e olhe o jogo.',
-        faz: (m) => m.faz({ type: 'crop', width: 32 }),
-      },
-      // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5, B8): a nave do jogo BEM maior ou
-      // bem menor (fora de 40 a 70); 64 e 72 eram um toque no + da bancada.
-      'size-apart': {
-        texto: 'Com o recorte de 32, deixe a nave do jogo bem maior ou bem menor e olhe a folha.',
-        faz: (m) => {
-          m.faz({ type: 'crop', width: 32 })
-          m.faz({ type: 'sprite', size: m.estado.sheet.size === 80 ? 30 : 80 })
-        },
-      },
-    },
-    // A resposta da previsão do modelo ("metade da nave") é o recorte de 16 no jogo.
-    mostra: (s) => s.sheet.width === 16,
-  },
+
   world: {
     pedidos: {
       hidden: {
@@ -1952,39 +1645,7 @@ const CENAS: Record<SceneId, Cena> = {
   },
   // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): UMA tecla. Afundar é o aperto da de cima; segurar
   // é a pergunta da de baixo em cada quadro; soltar fecha as duas metas do gesto inteiro.
-  'hold-vs-press': {
-    pedidos: {
-      'one-step': {
-        texto: 'Toque a tecla bem rápido e solte.',
-        faz: (m) => {
-          m.faz({ type: 'hold', on: false })
-          m.faz({ type: 'hold', on: true })
-          m.faz({ type: 'hold', on: false })
-        },
-      },
-      'while-held': {
-        texto: 'Segure a tecla e conte até três.',
-        faz: (m) => {
-          m.faz({ type: 'hold', on: false })
-          m.faz({ type: 'hold', on: true })
-          // Contar até três devagar leva uns dois segundos (e a bancada solta o ▶ ao afundar a tecla).
-          m.tempo(2)
-          m.faz({ type: 'hold', on: false })
-        },
-      },
-      apart: {
-        texto: 'Segure a tecla, conte até três e solte.',
-        faz: (m) => {
-          m.faz({ type: 'hold', on: false })
-          m.faz({ type: 'hold', on: true })
-          m.tempo(2)
-          m.faz({ type: 'hold', on: false })
-        },
-      },
-    },
-    // A resposta da previsão ("dá um passo só") à vista: segurando, a de baixo já andou e a de cima não.
-    mostra: (s) => s.input.holding && s.input.holdSteps >= 3 && s.input.pressSteps === 1,
-  },
+
   variable: {
     pedidos: {
       stored: {
@@ -2012,542 +1673,7 @@ const CENAS: Record<SceneId, Cena> = {
     // A resposta: a caixa mudou e a tela não mostra.
     mostra: (s) => !s.box.shown && s.box.changes > 0,
   },
-  'group-loop': {
-    pedidos: {
-      'looked-all': {
-        texto: 'Aperte Medir em cada cacto do grupo.',
-        faz: (m) => {
-          for (const id of [1, 2, 3]) m.faz({ type: 'look', id })
-        },
-      },
-      nearest: {
-        texto: 'Depois de medir cada cacto do grupo, escolha o cacto de menor distância.',
-        faz: (m) => {
-          for (const id of [1, 2, 3]) m.faz({ type: 'look', id })
-          m.faz({ type: 'choose', id: maisPerto(m.estado.hunt.distances) })
-        },
-      },
-      auto: {
-        texto: 'Ligue o laço e deixe o tempo passar por 3 segundos.',
-        faz: (m) => {
-          ligado(m, 'loop', true)
-          m.tempo(3)
-        },
-        abreDepois: 'nearest',
-      },
-    },
-    mostra: (s) =>
-      s.hunt.looked.length === 3 && s.hunt.chosen === maisPerto(s.hunt.distances) && !s.hunt.auto,
-  },
-  'enemy-type': {
-    pedidos: {
-      many: {
-        texto: 'Aperte Fazer nascer mais um três vezes.',
-        faz: (m) => {
-          for (let t = 0; t < 3; t++) m.faz({ type: 'spawnOne' })
-        },
-      },
-      'all-change': {
-        texto: 'Faça nascer mais de um cacto, mude a velocidade na ficha e deixe o tempo passar.',
-        faz: (m) => {
-          while (m.estado.blueprint.cacti.length < 2) m.faz({ type: 'spawnOne' })
-          m.faz({ type: 'define', field: 'speed', value: m.estado.blueprint.speed === 7 ? 5 : 7 })
-          m.tempo()
-        },
-      },
-      copied: {
-        texto:
-          'Ligue Copiar a ficha ao nascer, mude a velocidade na ficha, faça nascer mais um cacto e deixe o tempo passar.',
-        faz: (m) => {
-          ligado(m, 'copy', true)
-          m.faz({ type: 'define', field: 'speed', value: m.estado.blueprint.speed === 2 ? 4 : 2 })
-          m.faz({ type: 'spawnOne' })
-          m.tempo()
-        },
-        // ⚠️ Lote 5 (G5): a chave da cópia abre depois da primeira descoberta da ficha lida.
-        abreDepois: 'all-change',
-      },
-    },
-    // ⚠️ Lote 5 (G5): a revelação deixou de coincidir com a conclusão (a cópia vem depois).
-    mostra: (s) =>
-      s.blueprint.cacti.filter((c) => enemyOnScreen(c.x)).length >= 2 && s.blueprint.speed !== 3,
-  },
-  camera: {
-    pedidos: {
-      lost: {
-        texto: 'Com a câmera parada, leve o Dino para depois de 480.',
-        faz: (m) => {
-          ligado(m, 'camera', false)
-          m.faz({ type: 'walk', x: 600 })
-        },
-      },
-      follows: {
-        texto:
-          'Leve o Dino para depois de 480 com a câmera parada e então faça a câmera seguir o Dino.',
-        faz: (m) => {
-          ligado(m, 'camera', false)
-          m.faz({ type: 'walk', x: 600 })
-          ligado(m, 'camera', true)
-        },
-      },
-      window: {
-        texto:
-          'Com a câmera parada, leve o Dino para depois de 480. Depois faça a câmera seguir o Dino e ande mais um pouco.',
-        faz: (m) => {
-          ligado(m, 'camera', false)
-          m.faz({ type: 'walk', x: 600 })
-          ligado(m, 'camera', true)
-          m.faz({ type: 'walk', x: 640 })
-        },
-      },
-    },
-    mostra: (s) => !s.view.follow && s.view.heroX > SCENE_LIMITS.placeX.max,
-  },
-  contact: {
-    pedidos: {
-      drain: {
-        texto: 'Encoste o cacto no Dino e deixe o tempo passar.',
-        faz: (m) => {
-          m.faz({ type: 'approach', distance: 0 })
-          m.tempo()
-        },
-      },
-      once: {
-        texto: 'Encoste o cacto no Dino, deixe o tempo passar e olhe a pista de baixo.',
-        faz: (m) => {
-          m.faz({ type: 'approach', distance: 0 })
-          m.tempo()
-        },
-      },
-      apart: {
-        texto:
-          'Depois de encostar, afaste o cacto e deixe o tempo passar. Depois encoste de novo e deixe o tempo passar.',
-        faz: (m) => {
-          // "Depois de encostar": com o ▶ ligado até a pista de baixo perder o primeiro coração.
-          if (!m.viu('once')) {
-            m.faz({ type: 'approach', distance: 0 })
-            m.ate((s) => s.evidence.discoveries.includes('once'))
-          }
-          // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5): "deixe o tempo passar" é um
-          // segundo, e `apart` cai no terceiro quadro da encostada nova (0,5 s eram dois quadros).
-          m.faz({ type: 'approach', distance: 100 })
-          m.tempo()
-          m.faz({ type: 'approach', distance: 0 })
-          m.tempo()
-        },
-      },
-    },
-    // ⚠️ Mudou de propósito (lote 5, G5): a pista de cima perdeu um coração em cada um de três quadros.
-    mostra: (s) => s.hit.topTouch >= 3,
-  },
-  cooldown: {
-    pedidos: {
-      burst: {
-        texto: 'Tire a recarga e aperte Atirar três vezes bem rápido.',
-        faz: (m) => {
-          m.faz({ type: 'recharge', seconds: 0 })
-          for (let t = 0; t < 3; t++) m.faz({ type: 'shoot' })
-        },
-      },
-      waiting: {
-        texto: 'Ponha uma recarga e aperte Atirar duas vezes bem rápido.',
-        faz: (m) => {
-          m.faz({ type: 'recharge', seconds: 1 })
-          m.faz({ type: 'shoot' })
-          m.faz({ type: 'shoot' })
-        },
-      },
-      spaced: {
-        texto:
-          'Ponha uma recarga e aperte Atirar. Deixe o tempo passar até aparecer Pronto para atirar e aperte Atirar de novo.',
-        faz: (m) => {
-          m.faz({ type: 'recharge', seconds: 1 })
-          m.faz({ type: 'shoot' })
-          // ⚠️ Mudou de propósito (lote 5, G5): "Pronto para atirar" é a frase da SITUAÇÃO.
-          m.ate((s) => sceneSituation('cooldown', s).startsWith('Pronto para atirar.'))
-          m.faz({ type: 'shoot' })
-        },
-      },
-    },
-    mostra: (s) => s.weapon.shots === 1 && s.weapon.refused >= 1,
-  },
-  aim: {
-    pedidos: {
-      arrow: {
-        texto: 'Mude o alvo de lugar e olhe a seta.',
-        faz: (m) =>
-          m.faz({
-            type: 'target',
-            x: m.estado.sight.targetX === 120 ? 200 : 120,
-            y: m.estado.sight.targetY,
-          }),
-      },
-      'straight-miss': {
-        texto:
-          'Com a mira desligada e o alvo acima ou abaixo do Dino, aperte Atirar e olhe o tiro voar.',
-        faz: (m) => {
-          ligado(m, 'aim', false)
-          if (Math.abs(m.estado.sight.targetY - AIM_ORIGIN.y) < 40)
-            m.faz({ type: 'target', x: m.estado.sight.targetX, y: 230 })
-          m.faz({ type: 'shoot' })
-          m.tempo()
-        },
-      },
-      follows: {
-        texto: 'Ligue a mira, aperte Atirar e olhe o tiro voar.',
-        faz: (m) => {
-          ligado(m, 'aim', true)
-          m.faz({ type: 'shoot' })
-          m.tempo()
-        },
-      },
-    },
-    // ⚠️ Mudou de propósito (lote 5, G5): a previsão pergunta o caminho do tiro sem a mira. A revelação
-    // deixou de coincidir com a conclusão (o tiro com a mira vem depois).
-    mostra: (s) => !s.sight.aimed && s.sight.result === 'errou',
-  },
-  diagonal: {
-    pedidos: {
-      straight: {
-        texto: 'Aperte uma seta só e aperte Andar 1 segundo.',
-        faz: (m) => {
-          m.faz({ type: 'direction', x: 1, y: 0 })
-          m.faz({ type: 'stride' })
-        },
-      },
-      faster: {
-        texto:
-          'Ande 1 segundo com uma seta só. Depois aperte duas setas juntas e ande 1 segundo de novo.',
-        faz: (m) => {
-          m.faz({ type: 'direction', x: 1, y: 0 })
-          m.faz({ type: 'stride' })
-          m.faz({ type: 'direction', x: 1, y: 1 })
-          m.faz({ type: 'stride' })
-        },
-      },
-      same: {
-        texto: 'Ligue a correção da diagonal, aperte duas setas juntas e ande 1 segundo.',
-        faz: (m) => {
-          ligado(m, 'even', true)
-          m.faz({ type: 'direction', x: 1, y: 1 })
-          m.faz({ type: 'stride' })
-        },
-        abreDepois: 'faster',
-      },
-    },
-    // ⚠️ Mudou de propósito (lote 5, G5): o Dino passou do círculo de 60 do reto.
-    mostra: (s) => s.walkPad.last === 'diagonal' && s.walkPad.distance > 60,
-  },
-  tilemap: {
-    pedidos: {
-      'text-is-map': {
-        texto: 'Escolha uma letra e toque numa casa do texto que tem outra letra.',
-        faz: (m) => m.faz({ type: 'paint-tile', row: 0, col: 0, tile: '#' }),
-      },
-      'coin-row': {
-        texto: 'Escolha a letra o e escreva três o seguidos numa linha do meio.',
-        faz: (m) => {
-          for (const col of [3, 4, 5]) m.faz({ type: 'paint-tile', row: 2, col, tile: 'o' })
-        },
-      },
-      'same-letter': {
-        texto: 'Escreva numa outra linha uma peça que você já escreveu.',
-        faz: (m) => {
-          if (m.estado.grid.marks.length === 0)
-            m.faz({ type: 'paint-tile', row: 0, col: 0, tile: '#' })
-          const marca = m.estado.grid.marks[0] ?? '#0'
-          const linha = Number(marca[1]) === 1 ? 2 : 1
-          m.faz({ type: 'paint-tile', row: linha, col: 7, tile: marca[0] ?? '#' })
-        },
-      },
-    },
-    // ⚠️ Mudou de propósito (lote 5, G5): a previsão pergunta por "...ooo....", e a meta que a revela
-    // é a das moedas, que ficaram na linha do meio.
-    mostra: (s) => tilemapCoinRow(s.grid.rows) !== null,
-  },
-  pool: {
-    pedidos: {
-      grows: {
-        texto: 'Com Reciclar quem saiu desligado, deixe o tempo passar até fabricados chegar a 3.',
-        faz: (m) => {
-          ligado(m, 'recycle', false)
-          m.ate((s) => s.nursery.created >= 3)
-        },
-      },
-      recycled: {
-        // Mudou de propósito (lote 5 do Raio-X): o cacto ATRAVESSA a tela, e é na saída que ele volta.
-        texto:
-          'Ligue Reciclar quem saiu e deixe o tempo passar até o cacto da tela chegar na saída.',
-        faz: (m) => {
-          ligado(m, 'recycle', true)
-          const numero = m.estado.nursery.onScreen
-          m.ate(
-            (s) =>
-              s.nursery.onScreen > 0 &&
-              s.nursery.progress === 0 &&
-              s.nursery.last === 'voltou' &&
-              (numero === 0 || s.nursery.onScreen === numero),
-          )
-        },
-      },
-      steady: {
-        texto:
-          'Com Reciclar quem saiu desligado, deixe o tempo passar até fabricados chegar a 3. Depois ligue Reciclar quem saiu e deixe o tempo passar por 4 segundos.',
-        faz: (m) => {
-          ligado(m, 'recycle', false)
-          m.ate((s) => s.nursery.created >= 3)
-          ligado(m, 'recycle', true)
-          // Mudou de propósito (review do lote 4): o pedido diz o número. ⚠️ A 10 quadros por
-          // segundo (lote 5) o gesto não recomeça o quadro: 4 s são 40 quadros, uma fatia a mais no
-          // máximo.
-          m.tempo(4.05)
-        },
-      },
-    },
-    mostra: (s) => s.nursery.created >= 3 && s.nursery.alive === 1,
-  },
-  'entity-state': {
-    pedidos: {
-      own: {
-        texto: 'Com o estado morando em cada uma, ponha as três torres em estados diferentes.',
-        faz: (m) => {
-          if (m.estado.brains.shared) m.faz({ type: 'brain-scope', shared: false })
-          m.faz({ type: 'brain', id: 1, state: 'mirar' })
-          m.faz({ type: 'brain', id: 2, state: 'atirar' })
-          m.faz({ type: 'brain', id: 3, state: 'recarregar' })
-        },
-      },
-      acts: {
-        texto: 'Com pelo menos duas torres em estados diferentes, deixe o tempo passar.',
-        faz: (m) => {
-          if (m.estado.brains.shared) m.faz({ type: 'brain-scope', shared: false })
-          if (new Set(m.estado.brains.states).size < 2)
-            m.faz({
-              type: 'brain',
-              id: 1,
-              state: m.estado.brains.states[1] === 'mirar' ? 'atirar' : 'mirar',
-            })
-          m.quadro()
-        },
-      },
-      independent: {
-        texto:
-          'Com o estado morando em cada uma e duas torres em estados diferentes, deixe o tempo passar. Depois mude o estado de uma só.',
-        faz: (m) => {
-          if (m.estado.brains.shared) m.faz({ type: 'brain-scope', shared: false })
-          if (new Set(m.estado.brains.states).size < 2)
-            m.faz({
-              type: 'brain',
-              id: 1,
-              state: m.estado.brains.states[1] === 'mirar' ? 'atirar' : 'mirar',
-            })
-          m.quadro()
-          const atual = m.estado.brains.states[1]
-          m.faz({ type: 'brain', id: 2, state: atual === 'atirar' ? 'recarregar' : 'atirar' })
-        },
-      },
-      shared: {
-        texto: 'Mude onde o estado mora para no jogo e troque o estado de uma torre.',
-        faz: (m) => {
-          m.faz({ type: 'brain-scope', shared: true })
-          const atual = m.estado.brains.states[0]
-          m.faz({ type: 'brain', id: 1, state: atual === 'atirar' ? 'recarregar' : 'atirar' })
-        },
-      },
-    },
-    mostra: (s) => new Set(s.brains.states).size > 1 && s.brains.ticks >= 1,
-  },
-  'delta-time': {
-    pedidos: {
-      apart: {
-        texto: 'Com o Dino andando a cada quadro, deixe o tempo passar por dois segundos.',
-        faz: (m) => {
-          if (m.estado.machines.mode !== 'frames') m.faz({ type: 'count', kind: 'frames' })
-          m.tempo(2)
-        },
-      },
-      together: {
-        texto:
-          'Depois de ver os dois se separarem, troque para "a cada segundo" e deixe o tempo passar até a chegada.',
-        faz: (m) => {
-          if (!m.viu('apart')) {
-            if (m.estado.machines.mode !== 'frames') m.faz({ type: 'count', kind: 'frames' })
-            m.tempo(2)
-          }
-          m.faz({ type: 'count', kind: 'seconds' })
-          m.ate((s) => s.machines.fastX >= DELTA_RACE.chegada)
-        },
-      },
-    },
-    mostra: (s) => s.machines.mode === 'frames' && s.machines.fastX - s.machines.slowX > 30,
-  },
-  'circle-collision': {
-    pedidos: {
-      touch: {
-        texto:
-          'Aproxime os dois círculos: deixe o tempo passar ou diminua a distância entre os centros.',
-        faz: (m) => m.ate((s) => s.evidence.discoveries.includes('touch')),
-      },
-      formula: {
-        texto: 'Com os dois só encostando, diminua um dos raios sem mexer na distância.',
-        faz: (m) => {
-          const { a, b } = m.estado.circles
-          // "só encostando": a distância na soma dos raios.
-          m.faz({ type: 'approach', distance: a + b })
-          m.faz({ type: 'radius', which: 'a', value: a - 5 })
-        },
-      },
-    },
-    mostra: (s) => Number(s.circles.distance.toFixed(6)) <= s.circles.a + s.circles.b,
-  },
-  'axis-z': {
-    pedidos: {
-      up: {
-        texto: 'Aumente só o y.',
-        faz: (m) => {
-          const { x, y, z } = m.estado.space
-          m.faz({ type: 'place3d', x, y: y + 20, z })
-        },
-      },
-      depth: {
-        texto: 'Mexa só no z.',
-        faz: (m) => {
-          const { x, y, z } = m.estado.space
-          m.faz({ type: 'place3d', x, y, z: z - 20 })
-        },
-      },
-      shadow: {
-        // Mudou de propósito (lote 5 do Raio-X): a sombra ANDA no chão com o cubo no ar.
-        texto: 'Levante o cubo com o y. Depois, com o cubo no ar, mexa só no x ou só no z.',
-        faz: (m) => {
-          const { x, y, z } = m.estado.space
-          m.faz({ type: 'place3d', x, y: y + 20, z })
-          m.faz({ type: 'place3d', x: x + 20, y: y + 20, z })
-        },
-      },
-    },
-    mostra: (s) => s.space.y > 0,
-  },
-  'camera-3d': {
-    pedidos: {
-      'one-face': {
-        texto: 'Mova a câmera até ver uma cor só.',
-        faz: (m) => m.faz({ type: 'orbit', yaw: 0, pitch: 1 }),
-      },
-      'two-faces': {
-        texto: 'Leve a câmera para outro lugar com exatamente duas cores.',
-        faz: (m) => {
-          const { yaw, pitch } = m.estado.orbit
-          const destino = [3, 5, 7].find((y) => y !== yaw || pitch !== 1) ?? 3
-          expect(facesAVista(destino, 1)).toBe(2)
-          m.faz({ type: 'orbit', yaw: destino, pitch: 1 })
-        },
-      },
-      'three-faces': {
-        // Lote 5 do Raio-X: no lugar de "voltou à vista de sempre", que era apertar um atalho.
-        texto: 'Leve a câmera para um canto e mude a altura.',
-        faz: (m) => {
-          const { yaw, pitch } = m.estado.orbit
-          const canto = yaw % 2 === 1 ? yaw : (yaw + 1) % 8
-          if (canto !== yaw) m.faz({ type: 'orbit', yaw: canto, pitch })
-          m.faz({ type: 'orbit', yaw: canto, pitch: m.estado.orbit.pitch === 2 ? 0 : 2 })
-        },
-      },
-      back: {
-        // Mudou de propósito (consertos do review da onda B do lote 5): o botão diz onde a câmera começou.
-        texto: 'Com a câmera longe de onde começou, aperte Voltar para onde a câmera começou.',
-        faz: (m) => {
-          if (m.estado.orbit.yaw === 1 && m.estado.orbit.pitch === 1)
-            m.faz({ type: 'orbit', yaw: 2, pitch: 2 })
-          m.faz({ type: 'recenter' })
-        },
-      },
-    },
-    mostra: (s) => facesAVista(s.orbit.yaw, s.orbit.pitch) === 1,
-  },
-  mesh: {
-    pedidos: {
-      points: {
-        // Mudou de propósito (consertos do review da onda B do lote 5): o controle se chama "A pele".
-        texto: 'Deixe a pele transparente.',
-        faz: (m) => m.faz({ type: 'see-points', level: 'metade' }),
-      },
-      skin: {
-        // Mudou de propósito (lote 5 do Raio-X): a pele POR CIMA dos pontos pede a metade.
-        texto: 'Depois de deixar a pele transparente, volte a pele inteira e olhe o modelo.',
-        faz: (m) => {
-          m.faz({ type: 'see-points', level: 'metade' })
-          m.faz({ type: 'see-points', level: 'nada' })
-        },
-      },
-    },
-    mostra: (s) => s.model.see !== 'nada',
-  },
-  'pick-ray': {
-    pedidos: {
-      face: {
-        texto: 'Aponte a mira para a caixa sozinha.',
-        faz: (m) => m.faz({ type: 'point', x: 100, y: 125 }),
-      },
-      first: {
-        texto: 'Aponte a mira onde uma caixa cobre a outra.',
-        faz: (m) => m.faz({ type: 'point', x: 330, y: 155 }),
-      },
-    },
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X): a exceção `revelaNaConclusao` saiu. A caixa acesa onde
-    // uma cobre a outra não fecha mais `face`, e o palpite volta antes da conclusão.
-    mostra: (s) => s.ray.hit === 2,
-  },
-  'fill-stroke': {
-    pedidos: {
-      'only-fill': {
-        texto: 'Deixe só o contorno em Sem cor.',
-        faz: (m) => {
-          if (!m.estado.ink.fill) m.faz({ type: 'ink', part: 'fill', on: true })
-          m.faz({ type: 'ink', part: 'stroke', on: false })
-        },
-      },
-      'only-stroke': {
-        texto: 'Deixe só o preenchimento em Sem cor.',
-        faz: (m) => {
-          if (!m.estado.ink.stroke) m.faz({ type: 'ink', part: 'stroke', on: true })
-          m.faz({ type: 'ink', part: 'fill', on: false })
-        },
-      },
-      both: {
-        texto: 'Depois de deixar uma parte em Sem cor, volte as duas com cor.',
-        faz: (m) => {
-          if (m.estado.ink.seen.length <= 1) m.faz({ type: 'ink', part: 'stroke', on: false })
-          m.faz({ type: 'ink', part: 'stroke', on: true })
-          m.faz({ type: 'ink', part: 'fill', on: true })
-        },
-      },
-    },
-    mostra: (s) => s.ink.fill && !s.ink.stroke,
-  },
-  shading: {
-    pedidos: {
-      flat: {
-        texto: 'Ligue a sombra e a luz e depois desligue.',
-        faz: (m) => {
-          m.faz({ type: 'shade', on: true })
-          m.faz({ type: 'shade', on: false })
-        },
-      },
-      volume: {
-        texto: 'Ligue a sombra e a luz.',
-        faz: (m) => m.faz({ type: 'shade', on: true }),
-      },
-      side: {
-        texto: 'Com a sombra e a luz ligadas, mude o sol de lado.',
-        faz: (m) => {
-          m.faz({ type: 'shade', on: true })
-          m.faz({ type: 'light', side: m.estado.light.side === 'left' ? 'right' : 'left' })
-        },
-      },
-    },
-    mostra: (s) => s.light.shade,
-  },
+
   // A meta do jogo (Nave, Dia 5, 02/11/2026): acertar até o jogo dar a vitória.
   'score-goal': {
     pedidos: {
@@ -2933,11 +2059,11 @@ const CENAS: Record<SceneId, Cena> = {
   'jeito-versao-publicada': {
     pedidos: {
       snapshot: {
-        texto: 'Clique em Publicar e compare o projeto com o Mural.',
+        texto: 'Clique em Enviar e compartilhar e compare o projeto com o Mural.',
         faz: (m) => m.faz({ type: 'jeito-publicada-publicar' }),
       },
       'change-not-published': {
-        texto: 'Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural.',
+        texto: 'Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural.',
         faz: (m) => {
           if (m.estado.jeitoVersaoPublicada.mural === null)
             m.faz({ type: 'jeito-publicada-publicar' })
@@ -2946,7 +2072,7 @@ const CENAS: Record<SceneId, Cena> = {
       },
       'republish-updates': {
         texto:
-          'Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo.',
+          'Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez.',
         faz: (m) => {
           const v = () => m.estado.jeitoVersaoPublicada
           if (v().mural === null) m.faz({ type: 'jeito-publicada-publicar' })
@@ -3054,7 +2180,7 @@ const CENAS: Record<SceneId, Cena> = {
       },
       'anim-clock-speed': {
         texto:
-          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe o giro das pedras.',
+          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe as crateras e as chamas mexendo.',
         faz: (m) => {
           m.faz({ type: 'jeito-pedras-tempo' })
           m.faz({ type: 'jeito-pedras-qps', qps: 16 })
@@ -3078,7 +2204,7 @@ const CENAS: Record<SceneId, Cena> = {
         },
       },
     },
-    // A resposta da previsão: com o relógio de 3 s, os 6 segundos deram 2 pedras, todas girando.
+    // A resposta da previsão: com o relógio de 3 s, os 6 segundos deram 2 pedras, todas animadas.
     mostra: (s) =>
       s.jeitoPedrasAnimadas.last === 'tempo' &&
       s.jeitoPedrasAnimadas.nascer === 3 &&
@@ -3089,7 +2215,7 @@ const CENAS: Record<SceneId, Cena> = {
   'jeito-vetor-formas': {
     pedidos: {
       'curve-rounds': {
-        texto: 'Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes.',
+        texto: 'Escolha um ponto e clique em Ponto suave. Compare com o canto de antes.',
         faz: (m) => {
           const f = m.estado.jeitoVetorFormas
           const ponto = ([2, 3, 4, 5] as const).find((p) => !f.curvas.includes(p)) ?? 2
@@ -3102,21 +2228,19 @@ const CENAS: Record<SceneId, Cena> = {
         },
       },
       'open-no-fill': {
-        texto: 'Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro.',
+        texto:
+          'Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro.',
         faz: (m) => {
           if (m.estado.jeitoVetorFormas.aberto)
             m.faz({ type: 'jeito-vetor-caminho', aberto: false })
-          if (m.estado.jeitoVetorFormas.preenchimento === 'sem-cor')
-            m.faz({ type: 'jeito-vetor-preenchimento', cor: 'cinza' })
+          if (m.estado.jeitoVetorFormas.contorno === 'sem-cor')
+            m.faz({ type: 'jeito-vetor-contorno', cor: 'escuro' })
           m.faz({ type: 'jeito-vetor-caminho', aberto: true })
         },
       },
       'fill-vs-stroke': {
-        texto:
-          'Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
+        texto: 'Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
         faz: (m) => {
-          if (m.estado.jeitoVetorFormas.aberto)
-            m.faz({ type: 'jeito-vetor-caminho', aberto: false })
           const f = m.estado.jeitoVetorFormas
           m.faz({
             type: 'jeito-vetor-preenchimento',
@@ -3297,68 +2421,6 @@ describe('o pedido de cada meta, seguido ao pé da letra no motor', () => {
     dez.faz({ type: 'jump', input: 'tap' })
     dez.ate((s) => s.flight.time === null)
     expect(dez.viu('other-height')).toBe(false)
-
-    // enemy-type: mudar a ficha SEM deixar o tempo passar não é "todos mudaram".
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): a vida passou a valer (os corações estão em cima de
-    // cada cacto), e a meta espera o quadro seguinte, em que a criança vê os cactos mudarem.
-    const vida = new Maos(start('enemy-type'), openScene(start('enemy-type')))
-    vida.faz({ type: 'spawnOne' })
-    vida.faz({ type: 'spawnOne' })
-    vida.faz({ type: 'define', field: 'life', value: 5 })
-    expect(vida.viu('all-change')).toBe(false)
-    vida.quadro()
-    expect(vida.viu('all-change')).toBe(true)
-
-    // cooldown: esperar a recarga inteira de "Um passo" em "Um passo" (0,2 s) deixava um resto
-    // de 1,1e−16 s, "falta 0 s", e o segundo tiro era recusado.
-    const passos = new Maos(start('cooldown'), openScene(start('cooldown')))
-    passos.faz({ type: 'recharge', seconds: 1 })
-    passos.faz({ type: 'shoot' })
-    for (let t = 0; t < 5; t++) passos.faz({ type: 'advance', seconds: 0.2 })
-    passos.faz({ type: 'shoot' })
-    expect(passos.viu('spaced')).toBe(true)
-    expect(passos.estado.weapon.refused).toBe(0)
-
-    // symmetry: ⚠️ Mudou de propósito (lote 5 do Raio-X, G4). O eixo móvel saiu (o Pinta não tem), e
-    // a terceira meta é o espelho de cima e de baixo, só depois do lado a lado. ⚠️⚠️ E só com a cópia
-    // SEPARADA do traço (consertos do review da onda B do lote 5, A3): a cabine mora nas linhas 5 a 7, e
-    // a cópia de cima e de baixo cai na 8, encostada; a ponta (linhas 1 a 4) e o quadradinho da linha 4
-    // ficam longe do meio.
-    for (const [traco, separada] of [
-      [{ type: 'trace', piece: 'asa' }, true],
-      [{ type: 'trace', piece: 'ponta' }, true],
-      [{ type: 'trace', piece: 'cabine' }, false],
-      [{ type: 'dot', x: 12, y: 4 }, true],
-    ] as const) {
-      const antes = new Maos(start('symmetry'), openScene(start('symmetry')))
-      antes.faz({ type: 'mirror-mode', mode: 'y' })
-      antes.faz(traco)
-      expect(antes.viu('axis-decides'), `${traco.type} antes do lado a lado`).toBe(false)
-      const s = new Maos(start('symmetry'), openScene(start('symmetry')))
-      CENAS.symmetry.pedidos['two-sides']?.faz(s)
-      s.faz({ type: 'mirror-mode', mode: 'y' })
-      s.faz(traco)
-      expect(s.viu('axis-decides'), `${JSON.stringify(traco)} depois do lado a lado`).toBe(separada)
-    }
-
-    // onion-skin: chegar ao quadro 2 com o fantasma JÁ ligado também é ver o fantasma.
-    const antes = new Maos(start('onion-skin'), openScene(start('onion-skin')))
-    antes.faz({ type: 'onion', on: true })
-    antes.faz({ type: 'frame', index: 2 })
-    expect(antes.viu('ghost-on')).toBe(true)
-
-    // pool: sem nenhum cacto na tela, não há o que reaproveitar. ⚠️ Mudou de propósito (lote 5 do
-    // Raio-X): o primeiro cacto entra e ATRAVESSA; só na saída dele (1 s depois) o mesmo número volta.
-    const pool = new Maos(start('pool'), openScene(start('pool')))
-    pool.faz({ type: 'connect', port: 'recycle', enabled: true })
-    pool.quadro()
-    expect(pool.estado.nursery.onScreen).toBe(1)
-    expect(pool.viu('recycled')).toBe(false)
-    pool.tempo(0.9)
-    expect(pool.viu('recycled')).toBe(false)
-    pool.quadro()
-    expect(pool.viu('recycled')).toBe(true)
-    expect(pool.estado.nursery.created).toBe(1)
   })
 })
 
@@ -3490,16 +2552,9 @@ describe('⚠️⚠️ meio gesto NÃO derruba a meta (varredura gerada dos pedi
    * passa por construção. Exceção nova precisa de motivo aqui.
    */
   const EXCECOES: Record<string, string> = {
-    // Todas as cinco são o mesmo caso: o pedido pede FOLGA (um gesto a mais, ou um fim de gesto que a
-    // meta não afirma), e a meta cai quando o que ela diz já está na tela.
+    // O pedido pede um gesto a mais; a meta cai quando o que ela diz já está na tela.
     'acceleration · old-speed':
       'dois cactos na pista já mostram o velho com o número dele; o terceiro aperto é folga para quem olha devagar',
-    'hold-vs-press · while-held':
-      'a meta é do tempo COM a tecla segurada ("conte até três"); soltar a tecla é o fim do gesto, não o que a meta afirma',
-    'entity-state · own':
-      '`parado` também é estado: com duas torres mudadas as três já ficam diferentes na tela, e a terceira ordem é folga',
-    'fill-stroke · both':
-      'o miolo nunca perdeu a cor: ligar o contorno de volta já deixa as duas partes com cor, e o último gesto não muda nada',
   }
 
   class Gravador extends Maos {

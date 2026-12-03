@@ -206,3 +206,38 @@ describe('SubscriptionAggregate', () => {
     expect(restored.cyclesCompleted).toBe(1)
   })
 })
+
+test.each([
+  'native-first',
+  'calendar-first',
+  'restored',
+] as const)('native initial identity and billing calendar must share the same charge (%s)', (order) => {
+  const subscription = build()
+  subscription.prepareProviderCreation('SYNC', 'same-original-request')
+  subscription.startProviderCreation(crypto.randomUUID(), new Date())
+  subscription.registerProviderSubscription('provider-parent')
+  const origin = {
+    chargeId: 'calendar-charge',
+    source: 'CREATE_RESPONSE' as const,
+    reference: subscription.id,
+    recordedAt: new Date().toISOString(),
+  }
+  if (order === 'native-first') {
+    subscription.registerInitialProviderPayment('native-charge')
+    expect(() => subscription.registerBillingOrigin(origin)).toThrow(ValidationError)
+  } else {
+    subscription.registerBillingOrigin(origin)
+    if (order === 'calendar-first') {
+      expect(() => subscription.registerInitialProviderPayment('native-charge')).toThrow(
+        ValidationError,
+      )
+    } else {
+      expect(() =>
+        SubscriptionAggregate.restore({
+          ...subscription.toSnapshot(),
+          initialProviderPaymentId: 'native-charge',
+        }),
+      ).toThrow(ValidationError)
+    }
+  }
+})

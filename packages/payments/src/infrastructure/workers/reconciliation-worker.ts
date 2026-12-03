@@ -33,6 +33,7 @@ export class ReconciliationWorker {
     private readonly gateway: PaymentGateway,
     private readonly logger: Logger,
     private readonly options: ReconciliationWorkerOptions,
+    private readonly cycles?: { handlePayment(paymentId: string): Promise<void> },
   ) {}
 
   start(): void {
@@ -76,7 +77,8 @@ export class ReconciliationWorker {
             payment = current
           }
           if (payment.subscriptionId) {
-            if (this.options.reconcileSubscriptionPayment)
+            if (this.cycles) await this.cycles.handlePayment(payment.id)
+            else if (this.options.reconcileSubscriptionPayment)
               await this.options.reconcileSubscriptionPayment(payment)
             else
               this.logger.warn('reconcile.subscription_handler_unavailable', {

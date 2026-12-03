@@ -34,8 +34,8 @@ export interface ProcessPaymentConfig {
   /** TTL longo (segundos) da resposta idempotente já concluída. */
   idempotencyTtlSeconds: number
   /**
-   * TTL curto (segundos) da reserva `IN_FLIGHT`. Passado esse tempo sem
-   * concluir, a reserva é reciclável (cobre crash entre reserve e complete).
+   * Lease da reserva explicitamente não iniciada. Execução já reivindicada ou
+   * resultado financeiro desconhecido exige conciliação; TTL não autoriza cobrar de novo.
    */
   idempotencyInFlightTtlSeconds: number
   /**
@@ -88,8 +88,29 @@ export class ProcessPaymentService {
     }
 
     const { reservationId } = reservation
-    // The HTTP lease can expire; the financial source's permission never does.
+    const historical = await this.payments.findByIdempotencyKey(
+      command.consumerId,
+      command.idempotencyKey,
+    )
+    if (
+      !(await this.idempotency.claimExecution({
+        consumerId: command.consumerId,
+        key: command.idempotencyKey,
+        requestHash: command.requestHash,
+        reservationId,
+      }))
+    )
+      throw new IdempotencyInFlightError()
+    // Only the immutable financial source receipt permits recovery of the SAME request.
+    // An old aggregate without that receipt is not permission to create again.
+    if (historical && historical.providerCreation?.requestHash !== command.requestHash)
+      throw new IdempotencyInFlightError()
+    // Rastreia se já houve efeito colateral irreversível (cobrança no provedor ou
+    // persistência do agregado). Em caso afirmativo, tentamos recuperar o objeto
+    // gravado e concluir a idempotência; sem recuperação, mantemos a reserva
+    // IN_FLIGHT durável: TTL não autoriza cobrar de novo depois de execução incerta.
     const sideEffects: CreationEffects = { committed: false }
+
     try {
       const view = await this.process(command, sideEffects)
       await this.idempotency.complete({

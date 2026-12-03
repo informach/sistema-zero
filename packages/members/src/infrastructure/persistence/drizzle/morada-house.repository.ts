@@ -10,8 +10,12 @@ import type { Database } from './db'
 import { moradaHouses } from './schema'
 
 export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Pick<Database, 'select' | 'insert' | 'update'>,
+    private readonly beforeSql: () => Promise<void> = async () => {},
+  ) {}
   async get(userId: string, audience: CourseAudience): Promise<MoradaHouseRecord | null> {
+    await this.beforeSql()
     const [row] = await this.db
       .select({ house: moradaHouses.house, revision: moradaHouses.revision })
       .from(moradaHouses)
@@ -28,6 +32,7 @@ export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
     now: Date,
   ): Promise<MoradaHouseRecord | null> {
     if (expectedRevision === 0) {
+      await this.beforeSql()
       const [row] = await this.db
         .insert(moradaHouses)
         .values({
@@ -44,6 +49,7 @@ export class DrizzleMoradaHouseRepository implements MoradaHouseRepository {
         .returning({ house: moradaHouses.house, revision: moradaHouses.revision })
       return row ?? null
     }
+    await this.beforeSql()
     const [row] = await this.db
       .update(moradaHouses)
       // O perfil e o público identificam os dados, como na leitura. A conta vem do

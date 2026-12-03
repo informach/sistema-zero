@@ -222,106 +222,85 @@
     {
       "idx": 31,
       "version": "7",
-      "when": 1796036182542,
-      "tag": "0031_paid_period_recovery",
+      "when": 1796153426414,
+      "tag": "0031_blushing_synch",
       "breakpoints": true
     },
     {
       "idx": 32,
       "version": "7",
-      "when": 1796038282346,
-      "tag": "0032_entitlement_source_snapshots",
+      "when": 1796158568847,
+      "tag": "0032_wild_vulcan",
       "breakpoints": true
     },
     {
       "idx": 33,
       "version": "7",
-      "when": 1796038670831,
-      "tag": "0033_entitlement_source_guards",
+      "when": 1796199663743,
+      "tag": "0033_purple_sway",
       "breakpoints": true
     },
     {
       "idx": 34,
       "version": "7",
-      "when": 1796075477520,
-      "tag": "0034_provider_creation",
+      "when": 1796210278493,
+      "tag": "0034_wide_wither",
       "breakpoints": true
     },
     {
       "idx": 35,
       "version": "7",
-      "when": 1796075692123,
-      "tag": "0035_provider_creation_guards",
+      "when": 1796211468352,
+      "tag": "0035_cultured_epoch",
       "breakpoints": true
     },
     {
       "idx": 36,
       "version": "7",
-      "when": 1796080831642,
-      "tag": "0036_reconciliation_read_schedule",
+      "when": 1796333165682,
+      "tag": "0036_multiplayer_familia_integration",
       "breakpoints": true
     },
     {
       "idx": 37,
       "version": "7",
-      "when": 1796082380790,
-      "tag": "0037_provider_source_identity",
+      "when": 1796333264053,
+      "tag": "0037_mp_familia_entitlement_source_guards",
       "breakpoints": true
     },
     {
       "idx": 38,
       "version": "7",
-      "when": 1796086874286,
-      "tag": "0038_provider_notification_receipts",
+      "when": 1796333265907,
+      "tag": "0038_mp_familia_provider_creation_guards",
       "breakpoints": true
     },
     {
       "idx": 39,
       "version": "7",
-      "when": 1796087751965,
-      "tag": "0039_provider_notification_review",
+      "when": 1796333267694,
+      "tag": "0039_mp_familia_provider_financial_review_guards",
       "breakpoints": true
     },
     {
       "idx": 40,
       "version": "7",
-      "when": 1796091514305,
-      "tag": "0040_provider_notification_pix_targets",
+      "when": 1796333269525,
+      "tag": "0040_mp_familia_initial_subscription_payment_guards",
       "breakpoints": true
     },
     {
       "idx": 41,
       "version": "7",
-      "when": 1796093689819,
-      "tag": "0041_provider_financial_review_guards",
+      "when": 1796333271427,
+      "tag": "0041_mp_familia_financial_initial_payment_head",
       "breakpoints": true
     },
     {
       "idx": 42,
       "version": "7",
-      "when": 1796115795825,
-      "tag": "0042_initial_subscription_payment",
-      "breakpoints": true
-    },
-    {
-      "idx": 43,
-      "version": "7",
-      "when": 1796115797656,
-      "tag": "0043_initial_subscription_payment_guards",
-      "breakpoints": true
-    },
-    {
-      "idx": 44,
-      "version": "7",
-      "when": 1796117307740,
-      "tag": "0044_financial_initial_payment_head",
-      "breakpoints": true
-    },
-    {
-      "idx": 45,
-      "version": "7",
-      "when": 1796291169654,
-      "tag": "0045_financial_credit_destination_binding",
+      "when": 1796333273336,
+      "tag": "0042_mp_familia_financial_credit_destination_binding",
       "breakpoints": true
     }
   ]

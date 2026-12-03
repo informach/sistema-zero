@@ -21,8 +21,8 @@ import {
   type Janela,
   janelaDaSemana,
 } from '../domain/semana-da-familia'
-import type { DegrauDaFamilia } from './degrau-da-familia'
-import { AcessoBloqueadoError, SomenteLeituraError } from './erros'
+import type { DireitoAoJogo } from './direito-ao-jogo'
+import { AcessoBloqueadoError, DireitoIndisponivelError, SomenteLeituraError } from './erros'
 import type { LeiturasDosMembros } from './leituras-dos-membros'
 import type { ModoDosDesafios } from './servico-dos-desafios'
 
@@ -45,10 +45,11 @@ export class ServicoDaFamilia {
       logger: Logger
       agora?: () => Date
       /**
-       * O degrau da família (lote 12): a criança da conta só com a instituição e/ou o plano pelo
-       * código não "vê o jogo" na semana. Ausente, nada fecha por ele.
+       * O direito positivo ao jogo (P1-03): só a criança coberta "vê o jogo" na semana; cobertura
+       * indisponível recusa a leitura com424, sem afirmar falta de licença. Ausente (testes sem
+       * Members), conserva o comportamento das fixtures isoladas.
        */
-      degrau?: Pick<DegrauDaFamilia, 'daConta'>
+      direito?: Pick<DireitoAoJogo, 'daFamilia'>
     },
   ) {
     this.agora = deps.agora ?? (() => new Date())
@@ -59,14 +60,18 @@ export class ServicoDaFamilia {
     const janela = janelaDaSemana(agora)
     const limite =
       (await this.deps.jogo.lerLimite(responsavel.contaId)) ?? LIMITE_DIARIO_PADRAO_MINUTOS
-    // As crianças que veem o jogo: a mesma decisão de quando cada uma abre o jogo, com o degrau
-    // da conta (as crianças herdam). Só pergunta o degrau quando a política já deixaria alguém.
+    // As crianças que veem o jogo: a mesma decisão de quando cada uma abre o jogo, com o direito
+    // positivo de cada perfil (P1-03). Só pergunta quando a política já deixaria alguém.
     const pelaPolitica = perfis.filter(
       (id) => decidirAcesso(this.deps.politica, criancaDa(responsavel, id)).liberado,
     )
-    const planoCompleto =
-      pelaPolitica.length > 0 ? await this.deps.degrau?.daConta(responsavel) : undefined
-    const veem = planoCompleto === false ? [] : pelaPolitica
+    const cobertos =
+      pelaPolitica.length > 0 && this.deps.direito
+        ? await this.deps.direito.daFamilia(responsavel, pelaPolitica)
+        : undefined
+    if (cobertos === null) throw new DireitoIndisponivelError()
+    const veem =
+      cobertos === undefined ? pelaPolitica : pelaPolitica.filter((id) => cobertos.has(id))
     const base = { inicio: janela.inicio, fim: janela.fim, limiteDiarioMinutos: limite }
     if (veem.length === 0)
       return { ...base, algumaCriancaVe: false, criancas: [], aindaSemJogo: [] }

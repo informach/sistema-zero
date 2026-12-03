@@ -38,6 +38,7 @@ export function ReplyBox({
   onSent,
   onStale,
   onTicketUpdated,
+  aiAllowed = true,
 }: {
   ticketId: string
   version: number
@@ -52,6 +53,8 @@ export function ReplyBox({
   onStale: () => void
   /** Regenerar: troca o ticket local pela view devolvida (novo rascunho/status). */
   onTicketUpdated: (ticket: TicketView) => void
+  /** P1-14: caso protegido não passa pela IA; o botão de rascunho some. */
+  aiAllowed?: boolean
 }) {
   const [body, setBody] = useState('')
   const [sending, setSending] = useState(false)
@@ -158,10 +161,12 @@ export function ReplyBox({
         <label htmlFor="reply-body" className="text-sm font-medium">
           Responder ao cliente
         </label>
-        <Button variant="ghost" size="sm" onClick={regenerate} disabled={busy}>
-          <Sparkles className="size-4" aria-hidden />
-          {regenerating ? 'Gerando…' : 'Regenerar rascunho'}
-        </Button>
+        {aiAllowed ? (
+          <Button variant="ghost" size="sm" onClick={regenerate} disabled={busy}>
+            <Sparkles className="size-4" aria-hidden />
+            {regenerating ? 'Gerando…' : 'Regenerar rascunho'}
+          </Button>
+        ) : null}
       </div>
       <p className="text-xs text-muted-foreground">
         {viaPortal

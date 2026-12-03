@@ -16,6 +16,7 @@ export async function grantProvedIndependentResource(
     grantedAt: Date
     asOf: Date
     sourceId?: string
+    sku?: string
     expiresAt?: Date | null
     commercial?: Pick<
       EntitlementSnapshot,
@@ -44,7 +45,7 @@ export async function grantProvedIndependentResource(
       productId,
       offerId: '',
       offerSlug: '',
-      sku: 'independent-course-fixture',
+      sku: input.sku ?? 'independent-course-fixture',
       name: 'Curso de teste local',
       kind: productKind,
       accessType,

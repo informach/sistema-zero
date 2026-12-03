@@ -173,7 +173,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       migrationsTable: 'institutions_migrations',
     })
     staff = new DrizzleStaffInstitutionRepository(connection.db)
-  })
+  }, 30_000) // Fresh official migrations need their own setup budget, separate from test cases.
 
   afterAll(async () => {
     await connection?.close()
@@ -2849,12 +2849,13 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     const stored = await withStaff(connection.db, (tx) =>
       tx.execute<{
+        source_ref: string
         state: string
         version: number
         acknowledged_version: number
         attempts: number
       }>(sql`
-      select state,version,acknowledged_version,attempts from institutions.identity_intents where entity_id=${person.invitationId}`),
+      select source_ref,state,version,acknowledged_version,attempts from institutions.identity_intents where entity_id=${person.invitationId}`),
     )
     expect(stored[0]?.state).toBe('ended')
     expect(stored[0]!.acknowledged_version).toBeLessThan(stored[0]!.version)
@@ -2862,16 +2863,28 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     gateway.down = false
     gateway.applyIdentitySource = original
     // Nova instância: nenhum ID remoto ou retry fica guardado somente no processo antigo.
+    const resumedAt = new Date()
+    const resumedRepo = new DrizzleIdentityIntentRepository(connection.db)
+    // PG preserva microssegundos; Date tem milissegundos. Prazo futuro, mesmo submilissegundo,
+    // não é elegível. A retomada usa o mesmo instante explícito no banco e no relógio da aplicação.
     await withStaff(connection.db, (tx) =>
       tx.execute(
-        sql`update institutions.identity_intents set next_attempt_at=now() where entity_id=${person.invitationId}`,
+        sql`update institutions.identity_intents set next_attempt_at=${resumedAt.toISOString()}::timestamptz + interval '500 microseconds' where entity_id=${person.invitationId}`,
       ),
     )
     const resumed = new InstitutionIdentityService({
-      repo: new DrizzleIdentityIntentRepository(connection.db),
+      repo: resumedRepo,
       gateway,
       logger: silentLogger,
+      clock: () => resumedAt,
     })
+    expect(await resumedRepo.pending(resumedAt, 100)).not.toContain(stored[0]!.source_ref)
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.identity_intents set next_attempt_at=${resumedAt.toISOString()}::timestamptz where entity_id=${person.invitationId}`,
+      ),
+    )
+    expect(await resumedRepo.pending(resumedAt, 100)).toContain(stored[0]!.source_ref)
     await resumed.runCycle()
     const [settled] = await withStaff(connection.db, (tx) =>
       tx.execute<{ version: number; acknowledged_version: number }>(sql`
@@ -2879,7 +2892,14 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     expect(settled!.version).toBe(settled!.acknowledged_version)
     expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
-    expect(gateway.identityCommands.some((row) => row.state === 'ended')).toBe(true)
+    expect(
+      gateway.identityCommands.some(
+        (row) =>
+          row.sourceRef === stored[0]!.source_ref &&
+          row.version === settled!.version &&
+          row.state === 'ended',
+      ),
+    ).toBe(true)
   })
 
   test('review-008: decisão nominal nova preserva a anterior e rejeita alteração no histórico', async () => {

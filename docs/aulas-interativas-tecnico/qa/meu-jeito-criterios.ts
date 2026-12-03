@@ -13,7 +13,10 @@
  * - a pedra (`const pedra` mora dentro do relógio) e os itens do grupo (`asteroides.items.0` não é
  *   um caminho válido) NÃO são legíveis: a imagem, a animação e a caixa de 100% da pedra são
  *   conferidas pelos blocos; o jogo confere a folha (`folhaPedra.*`), a pedra criada pelo relógio
- *   e a abertura sem pedras.
+ *   e a abertura sem pedras;
+ * - a imagem da folha é legível (`folhaNave.image.img.naturalWidth`, quatro nomes): a largura
+ *   prova que o desenho chegou com pelo menos dois quadros lado a lado (o Pinta põe os quadros de
+ *   uma animação numa linha), o que nenhum bloco consegue conferir.
  */
 import type {
   ExecutionStep,
@@ -97,10 +100,17 @@ const folhaDaNave = (extra: Partial<Pattern> = {}) =>
     { NAME: 'folhaNave', IMAGE: VAGA_NAVE },
     { inputs: { FW: nave.folha, FH: nave.folha }, ...extra },
   )
+/**
+ * Do quadro 0 até o 1 OU MAIS: quem desenhou mais quadros e escolheu a animação do desenho (o
+ * campo preenche os quadros sozinho) também passa. O número é um `sz_val_number` no TO.
+ */
+const ateOQuadro = {
+  TO: p('sz_val_number', undefined, { fieldRanges: { NUM: { min: quadros.ate } } }),
+}
 const animaNave = p(
   'sz_g2d_animate_sprite',
   { SPRITE: 'nave', SHEET: 'folhaNave' },
-  { inputs: { FROM: quadros.de, TO: quadros.ate } },
+  { inputs: { FROM: quadros.de }, inputBlocks: ateOQuadro },
 )
 const folhaDaPedra = p(
   'sz_g2d_load_spritesheet',
@@ -116,7 +126,7 @@ const pedraNasce = (extra: Partial<Pattern> = {}) =>
 const animaPedra = p(
   'sz_g2d_animate_sprite',
   { SPRITE: 'pedra', SHEET: 'folhaPedra' },
-  { inputs: { FROM: quadros.de, TO: quadros.ate } },
+  { inputs: { FROM: quadros.de }, inputBlocks: ateOQuadro },
 )
 const caixaDaPedra = p(
   'sz_g2d_set_hitbox_scale',
@@ -196,13 +206,13 @@ const folhaNave = check(
 )
 const animarNave = check(
   'animar-nave',
-  'Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.',
+  'Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1 (ou mais).',
   {
     type: 'usesBlock',
     ...folhaDaNave({ beforePattern: animaNave }),
     area: 'start',
   },
-  'Embaixo da folha, use Animar sprite nave com a folha folhaNave. Escolha a animação voando, ou escreva do quadro 0 ao 1.',
+  'Embaixo da folha, use Animar sprite nave com a folha folhaNave. Escolha a animação do seu desenho, ou escreva do quadro 0 ao 1.',
 )
 const folhaPedra = check(
   'folha-pedra',
@@ -218,9 +228,9 @@ const trocarPedra = check(
 )
 const animarPedra = check(
   'animar-pedra',
-  'Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.',
+  'Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1 (ou mais).',
   noRelogio([pedraNasce({ beforePattern: animaPedra })]),
-  'Embaixo do bloco que cria a pedra, no mesmo Se jogando, use Animar sprite pedra com a folha folhaPedra.',
+  'Embaixo do bloco que cria a pedra, no mesmo Se jogando, use Animar sprite pedra com a folha folhaPedra. Escolha a animação do seu desenho, ou escreva do quadro 0 ao 1.',
 )
 const caixaPedra = check(
   'caixa-pedra',
@@ -257,17 +267,39 @@ const descricaoDoJogo = check(
   },
   'Em Descrever o jogo, conte como é o seu jogo: a nave que você desenhou e as pedras que caem.',
 )
+/**
+ * A descrição antiga em pedaços de frases inteiras de até 120 letras (o teto de uma frase do
+ * `containsAll`). Todos os grupos precisam aparecer para o padrão casar: só a descrição antiga
+ * INTEIRA casa (com pontuação, acento e maiúsculas livres).
+ */
+function emPedacos(texto: string, limite = 120): string[][] {
+  const pedacos: string[] = []
+  for (const frase of texto.match(/[^.!?]+[.!?]*/g) ?? []) {
+    const ultimo = pedacos.at(-1)
+    if (ultimo !== undefined && `${ultimo} ${frase.trim()}`.length <= limite)
+      pedacos[pedacos.length - 1] = `${ultimo} ${frase.trim()}`
+    else pedacos.push(frase.trim())
+  }
+  if (pedacos.some((p) => p.length > limite)) throw new Error('Frase longa demais na descrição')
+  return pedacos.map((p) => [p])
+}
+/**
+ * Reprova só a descrição antiga inteira: quem reescreveu e ainda cita "nave contra asteroides"
+ * passa; quem deixou o texto antigo (mesmo com uma frase a mais), não.
+ */
 const descricaoTrocada = check(
   'descricao-nova',
   'Troque a descrição antiga, da Nave Contra Asteroides, pela do seu jogo.',
   {
     type: 'usesBlock',
     ...p('sz_g2d_set_stage_description', undefined, {
-      fieldText: { DESCRIPTION: { nonBlank: true, containsAll: [['nave contra asteroides']] } },
+      fieldText: {
+        DESCRIPTION: { nonBlank: true, containsAll: emPedacos(JEITO_GABARITO.descricaoOriginal) },
+      },
     }),
     count: 0,
   },
-  'A descrição antiga começa com Nave Contra Asteroides. Escreva no lugar dela como é o seu jogo, com o nome que você deu.',
+  'A descrição ainda é a antiga, igualzinha. Escreva no lugar dela como é o seu jogo, com o nome que você deu.',
 )
 const fraseNova = check(
   'frase-da-vitoria',
@@ -348,6 +380,8 @@ const aberturaSemPedras = comportamento(
   [esperar(2200)],
   valor('asteroides.items.length', 'equals', 0),
 )
+const DICA_DOIS_QUADROS =
+  'O desenho precisa dos dois quadros. Volte à Aula %s e confira se o seu desenho tem os dois.'
 /** A nave mostra a imagem minha-nave (só antes de animar: a animação apaga o nome da imagem). */
 const naveMostraMeuDesenho = comportamento(
   'nave-mostra-meu-desenho',
@@ -367,6 +401,25 @@ const naveAnimada = comportamento(
     { afterStep: 0, expect: valor('nave.anim.sheet.frameW', 'equals', nave.folha) },
     { afterStep: 0, expect: valor('nave._hitboxScale', 'equals', nave.caixa / 100) },
   ],
+)
+/**
+ * A folha da nave tem pelo menos dois quadros: a imagem da vaga tem 64 de largura ou mais (um
+ * quadro só daria 32). Lê a imagem que o jogo carregou, depois de ela chegar.
+ */
+const naveDoisQuadros = comportamento(
+  'nave-dois-quadros',
+  'O desenho da nave chega ao jogo com os dois quadros.',
+  DICA_DOIS_QUADROS.replace('%s', '3'),
+  [esperar(50)],
+  valor('folhaNave.image.img.naturalWidth', 'atLeast', nave.folha * 2),
+)
+/** A folha da pedra tem pelo menos dois quadros: 128 de largura ou mais (um quadro só daria 64). */
+const pedraDoisQuadros = comportamento(
+  'pedra-dois-quadros',
+  'O desenho da pedra chega ao jogo com os dois quadros.',
+  DICA_DOIS_QUADROS.replace('%s', '5'),
+  [esperar(50)],
+  valor('folhaPedra.image.img.naturalWidth', 'atLeast', pedra.folha * 2),
 )
 /** A folha da pedra existe no jogo, com a imagem minha-pedra e quadros de 64. */
 const folhaDaPedraNoJogo = comportamento(
@@ -396,13 +449,15 @@ const LISTAS: { [A in JeitoAula]: Record<JeitoSecao<A>, SectionProjectCheck[]> }
   },
   6: {
     'trocar-nave': [naveComMinhaNave, caixaDaNaveFica, naveMostraMeuDesenho, voarDireita],
-    'folha-nave': [naveComMinhaNave, caixaDaNaveFica, folhaNave, naveMostraMeuDesenho, voarDireita],
+    // sem `nave-mostra-meu-desenho`: quem já animou a nave perde o nome da imagem e reprovaria
+    'folha-nave': [naveComMinhaNave, caixaDaNaveFica, folhaNave, naveDoisQuadros, voarDireita],
     'animar-nave': [
       naveComMinhaNave,
       caixaDaNaveFica,
       folhaNave,
       animarNave,
       naveAnimada,
+      naveDoisQuadros,
       aberturaProtegida,
       voarDireita,
       umTiroPorToque,
@@ -410,13 +465,21 @@ const LISTAS: { [A in JeitoAula]: Record<JeitoSecao<A>, SectionProjectCheck[]> }
     ],
   },
   7: {
-    'folha-pedra': [folhaPedra, folhaDaPedraNoJogo, naveAnimada],
-    'trocar-pedra': [folhaPedra, trocarPedra, folhaDaPedraNoJogo, pedraCriada, aberturaSemPedras],
+    'folha-pedra': [folhaPedra, folhaDaPedraNoJogo, pedraDoisQuadros, naveAnimada],
+    'trocar-pedra': [
+      folhaPedra,
+      trocarPedra,
+      folhaDaPedraNoJogo,
+      pedraDoisQuadros,
+      pedraCriada,
+      aberturaSemPedras,
+    ],
     'animar-pedra': [
       folhaPedra,
       trocarPedra,
       animarPedra,
       folhaDaPedraNoJogo,
+      pedraDoisQuadros,
       pedraCriada,
       aberturaSemPedras,
     ],
@@ -428,6 +491,7 @@ const LISTAS: { [A in JeitoAula]: Record<JeitoSecao<A>, SectionProjectCheck[]> }
       animarNave,
       caixaDaNaveFica,
       folhaDaPedraNoJogo,
+      pedraDoisQuadros,
       pedraCriada,
       aberturaSemPedras,
       naveAnimada,
@@ -445,14 +509,17 @@ const LISTAS: { [A in JeitoAula]: Record<JeitoSecao<A>, SectionProjectCheck[]> }
       naveComMinhaNave,
       animarNave,
       caixaDaNaveFica,
+      folhaPedra,
       caixaPedra,
       animarPedra,
+      // oito objetivos de jogo (o teto do executor): os dois quadros ficam com as Aulas 6 e 7
       aberturaProtegida,
       valoresIniciais,
       voarDireita,
       umTiroPorToque,
       pedraCriada,
       naveAnimada,
+      folhaDaPedraNoJogo,
       aberturaSemPedras,
     ],
   },

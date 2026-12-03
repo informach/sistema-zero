@@ -265,6 +265,8 @@ export interface MemberCertificateView {
   issuedAt: string
   completedAt: string
   revokedAt: string | null
+  /** Carga horária em horas inteiras (30/11/2026; opcional: members anterior não manda). */
+  workloadHours?: number | null
 }
 
 /** Classificação dada pelo aluno (ficha admin). `rating` = nota 1–5. */
@@ -466,6 +468,8 @@ export interface CourseView {
    * Opcional: members mais antigo que o painel não manda o campo.
    */
   videoBeforeActivity?: boolean
+  /** Carga horária do certificado, em horas inteiras (opcional: members anterior não manda). */
+  workloadHours?: number
   /**
    * Blocos que ESTE curso libera no Estúdio livre quando o aluno satisfaz o critério
    * atual (bônus Kids: conclusão; demais: conclusão + Mural). A paleta é a UNIÃO dos
@@ -628,9 +632,6 @@ export interface QuizQuestion {
     | 'island-position'
     | 'island-height'
     | 'island-retest'
-    | 'jardim-memory'
-    | 'jardim-view'
-    | 'jardim-height'
     | 'moedas-poucas'
     | 'moedas-igual'
     | 'moedas-volta'
@@ -739,6 +740,10 @@ export interface StudioBlock {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /** Assina como: pela empresa ou como ministrante (30/11/2026). Ausente = só o nome. */
+  role?: 'company' | 'instructor'
+  /** Formação e registro do ministrante (até 2 linhas, separadas por `\n`). */
+  credentials?: string
 }
 /**
  * Bloco Certificado: o "diploma" do curso. Pode ficar em qualquer aula — libera quando
@@ -881,7 +886,8 @@ export interface StudioSubmissionCourseRow extends StudioSubmissionRow {
 
 /** Projeto enviado por um aluno (abrir no Estúdio embutido do admin). */
 export interface StudioSubmissionDetailView {
-  project: EditableStudioProject
+  /** Opaque until the legacy drawing, native delivery or Studio reader admits it. */
+  project: unknown
   submittedAt: string
   /** Recado OPCIONAL do aluno ao professor. `null` = sem recado. */
   message: string | null
@@ -900,7 +906,8 @@ export interface StudioSubmissionDetailView {
 
 /** A versão anterior de uma entrega (backup do reenvio) — baixar/inspecionar. */
 export interface StudioSubmissionPreviousView {
-  project: EditableStudioProject
+  /** Opaque until the legacy drawing, native delivery or Studio reader admits it. */
+  project: unknown
   submittedAt: string
 }
 
@@ -974,47 +981,8 @@ export interface TeacherMessageView {
   createdAt: string
 }
 
-export interface TeacherThreadView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  /** Título ATUAL do curso (ausente num members antigo; null sem curso). */
-  courseTitle?: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  messages: TeacherMessageView[]
-  nextCursor: string | null
-}
-
-/** Resumo de conversa na caixa de entrada do PROFESSOR (espelha o members). */
-export interface TeacherThreadSummaryView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  /** Título ATUAL do curso (ausente num members antigo; null sem curso). */
-  courseTitle?: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  lastMessagePreview: string | null
-  lastMessageRole: TeacherMessageRole | null
-  messageCount: number
-  /** Há mensagem do ALUNO depois do watermark do professor. */
-  unread: boolean
-}
+export type TeacherThreadView = import('@sistemazero/core/conversations').ConversationView
+export type TeacherThreadSummaryView = import('@sistemazero/core/conversations').ConversationSummary
 
 /** Linha da caixa de entrada com a identidade hidratada do auth (BFF). */
 export interface TeacherThreadRow extends TeacherThreadSummaryView {

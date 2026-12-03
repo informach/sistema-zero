@@ -1,0 +1,184 @@
+'use client'
+
+import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
+import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
+import { ArrowLeft, Monitor, Pencil, ShieldCheck, Sparkles, UserRound } from 'lucide-react'
+import Link from 'next/link'
+import { type KeyboardEvent, useRef, useState } from 'react'
+import { StudyDeviceManager } from '@/components/kids/study-device-manager'
+import { cn } from '@/lib/cn'
+import { ChildLimits } from '../../_components/child-limits'
+import { GuardedChildProgress } from '../../_components/guarded-child-progress'
+import { ParentShell } from '../../_components/parent-shell'
+import { ProfileEditor } from '../../_components/profile-editor'
+import { type ChildTab, familyHref, studentEntryFor } from '../../parent-routes'
+
+const PERMISSION_LABELS = {
+  read_progress: 'Acompanhar a aprendizagem',
+  communicate: 'Conversar sobre as atividades',
+  organize_activities: 'Organizar atividades e aparelhos',
+  manage_consents: 'Gerenciar limites e autorizações',
+} as const
+
+/** Guardian summary stays separate from private registration and the purchasing account. */
+export function GuardedChildClient({
+  accountId,
+  parentName,
+  profile,
+  dashboard,
+  initialTab,
+  studentDestination,
+}: {
+  accountId: string
+  parentName?: string
+  profile: GuardedProfileSummary
+  dashboard: ParentDashboardRead | null
+  initialTab: ChildTab
+  studentDestination?: string
+}) {
+  const permissions = profile.guardian.permissions
+  const readsProgress = permissions.includes('read_progress')
+  const organizes = permissions.includes('organize_activities')
+  const managesConsents = permissions.includes('manage_consents')
+  const editsDetails = organizes && profile.guardian.role === 'principal'
+  const tabs: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
+    ...(readsProgress ? [{ id: 'progresso' as const, label: 'Progresso', icon: Sparkles }] : []),
+    ...(organizes ? [{ id: 'aparelhos' as const, label: 'Aparelhos', icon: Monitor }] : []),
+    ...(managesConsents ? [{ id: 'limites' as const, label: 'Limites', icon: ShieldCheck }] : []),
+    { id: 'perfil', label: 'Perfil', icon: editsDetails ? Pencil : UserRound },
+  ]
+  const [selected, setSelected] = useState<ChildTab>(initialTab)
+  const tab = tabs.some((item) => item.id === selected) ? selected : (tabs[0]?.id ?? 'perfil')
+  const refs = useRef(new Map<ChildTab, HTMLButtonElement>())
+  function choose(value: ChildTab) {
+    setSelected(value)
+    const url = new URL(window.location.href)
+    if (value === 'progresso') url.searchParams.delete('aba')
+    else url.searchParams.set('aba', value)
+    window.history.replaceState(window.history.state, '', url)
+  }
+  function keyboard(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const target =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? tabs.length - 1
+          : event.key === 'ArrowRight'
+            ? (index + 1) % tabs.length
+            : event.key === 'ArrowLeft'
+              ? (index - 1 + tabs.length) % tabs.length
+              : null
+    const next = target === null ? undefined : tabs[target]
+    if (!next) return
+    event.preventDefault()
+    choose(next.id)
+    refs.current.get(next.id)?.focus()
+  }
+  return (
+    <ParentShell
+      active="familia"
+      activeChildId={profile.profileId}
+      parentName={parentName}
+      studentDestination={studentEntryFor(studentDestination)}
+    >
+      <Link
+        href={familyHref(studentDestination)}
+        className="-mb-4 inline-flex min-h-11 items-center gap-2 self-start font-bold text-muted-foreground text-sm hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Família
+      </Link>
+      <section className="kids-carta flex flex-wrap items-center gap-5 p-6">
+        <UserAvatar avatarUrl={profile.avatarUrl} firstName={profile.label} size="xl" />
+        <div className="min-w-0 flex-1">
+          <h1 className="sz-display break-words text-[2.25rem] leading-tight">{profile.label}</h1>
+          <p className="mt-2 text-muted-foreground text-sm">
+            {profile.guardian.role === 'principal'
+              ? 'Responsável principal'
+              : 'Responsável acompanhante'}
+            {profile.admission === 'pending' ? ' · entrada em preparação' : ''}
+          </p>
+        </div>
+      </section>
+      <div
+        role="tablist"
+        aria-label={`Acompanhamento de ${profile.label}`}
+        className="flex flex-wrap gap-2"
+      >
+        {tabs.map((item, index) => (
+          <button
+            key={item.id}
+            ref={(node) => {
+              if (node) refs.current.set(item.id, node)
+              else refs.current.delete(item.id)
+            }}
+            type="button"
+            role="tab"
+            id={`guarded-tab-${item.id}`}
+            aria-controls={`guarded-panel-${item.id}`}
+            aria-selected={tab === item.id}
+            tabIndex={tab === item.id ? 0 : -1}
+            onClick={() => choose(item.id)}
+            onKeyDown={(event) => keyboard(event, index)}
+            className={cn(
+              'inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-bold text-sm',
+              tab === item.id
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-card text-foreground hover:bg-(--band-lilas)',
+            )}
+          >
+            <item.icon className="size-4" aria-hidden="true" />
+            {item.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((item) => (
+        <section
+          key={item.id}
+          role="tabpanel"
+          id={`guarded-panel-${item.id}`}
+          aria-labelledby={`guarded-tab-${item.id}`}
+          hidden={tab !== item.id}
+        >
+          {item.id === 'progresso' && dashboard ? (
+            <GuardedChildProgress name={profile.label} read={dashboard} />
+          ) : null}
+          {item.id === 'aparelhos' ? (
+            <StudyDeviceManager
+              profileId={profile.profileId}
+              name={profile.label}
+              accountId={accountId}
+              studentDestination={studentDestination}
+            />
+          ) : null}
+          {item.id === 'limites' ? (
+            <ChildLimits
+              profileId={profile.profileId}
+              name={profile.label}
+              readUsage={readsProgress}
+            />
+          ) : null}
+          {item.id === 'perfil' ? (
+            editsDetails ? (
+              <ProfileEditor key={profile.profileId} guardedProfile={profile} embedded />
+            ) : (
+              <section className="kids-carta flex flex-col gap-3 p-6">
+                <h2 className="sz-display text-xl">Seu acompanhamento</h2>
+                <p className="text-muted-foreground text-sm">
+                  Você pode usar as ações que foram autorizadas para este perfil. A edição dos dados
+                  de cadastro é feita pelo responsável principal autorizado.
+                </p>
+                <ul className="list-disc pl-5 text-sm">
+                  {permissions.map((permission) => (
+                    <li key={permission}>{PERMISSION_LABELS[permission]}</li>
+                  ))}
+                </ul>
+              </section>
+            )
+          ) : null}
+        </section>
+      ))}
+    </ParentShell>
+  )
+}

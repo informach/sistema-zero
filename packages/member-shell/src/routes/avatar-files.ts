@@ -2,6 +2,7 @@ import 'server-only'
 import { AVATAR_CATALOG, avatarBucketKey, isAvatarFile } from '@sistemazero/core/avatar'
 import { NextResponse } from 'next/server'
 import { avatarLinkWindow } from '../lib/avatar-link-window'
+import { getEnv } from '../lib/env'
 import { r2PresignGetPrivate } from '../server/r2'
 import type { SessionModule } from '../server/session'
 
@@ -19,7 +20,7 @@ import type { SessionModule } from '../server/session'
  */
 export function createAvatarFileRoutes(session: SessionModule) {
   return {
-    GET: async (_req: Request, ctx: { params: Promise<{ arquivo: string[] }> }) => {
+    GET: async (request: Request, ctx: { params: Promise<{ arquivo: string[] }> }) => {
       const user = await session.getSession()
       if (!user) return NextResponse.json({ error: { code: 'UNAUTHENTICATED' } }, { status: 401 })
       const { arquivo } = await ctx.params
@@ -31,6 +32,7 @@ export function createAvatarFileRoutes(session: SessionModule) {
         expiresInSeconds: janela.expiresInSeconds,
         signingDate: janela.signingDate,
         responseCacheControl: janela.fileCacheControl,
+        browserOrigin: new URL(getEnv().APP_PUBLIC_URL ?? request.url).origin,
       })
       const res = NextResponse.redirect(url, 302)
       res.headers.set('cache-control', `private, max-age=${janela.redirectMaxAgeSeconds}`)

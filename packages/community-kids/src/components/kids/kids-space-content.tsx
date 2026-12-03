@@ -19,15 +19,6 @@ import type {
 } from '@/lib/types'
 import { channelPresentation, emptyStateParts } from './channel-presentation'
 import { KidsBand } from './kids-band'
-import {
-  InstitutionWallClosing,
-  InstitutionWallEmpty,
-  InstitutionWallHeader,
-  InstitutionWallNoGrade,
-  type InstitutionWallSetup,
-  institutionWallCanPublish,
-  institutionWallMissingGrade,
-} from './kids-institution-wall'
 import { GamePicker, ShowcaseCard, Tag, ThreadDetail } from './kids-space-detail'
 import {
   ChannelsPanel,
@@ -37,7 +28,7 @@ import {
   MuralHeader,
 } from './kids-space-sections'
 import { KidsMascotAnimated } from './mascot-animated'
-import { type MuralSort, WALL_FILTER_ALL, type WallFilter } from './mural-sort'
+import type { MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, authorText } from './space-author'
 
 const SUGGESTION_STARTERS: { chip: string; title: string }[] = [
@@ -65,8 +56,6 @@ type KidsSpaceContext = {
   viewerId: string
   spaceChannelIds: string[]
   onOpenThreadById: (id: string) => void
-  /** O mural de uma instituição (lote 17); `null`/ausente fora dele. */
-  institutionWall?: InstitutionWallSetup | null
 }
 
 type KidsSpaceNavigation = {
@@ -123,9 +112,6 @@ type KidsSpaceFeed = {
   /** Filtro do Mural (ordem da lista); o Clube não usa. */
   sort: MuralSort
   onSortChange: (sort: MuralSort) => void
-  /** Os filtros do mural da instituição (lote 17): ano e "Os meus". Fora dele, ausentes. */
-  wallFilter?: WallFilter
-  onWallFilterChange?: (filter: WallFilter) => void
   onOpenThread: (thread: HubThreadView) => void
   threadsHasMore: boolean
   loadingMoreThreads: boolean
@@ -134,6 +120,7 @@ type KidsSpaceFeed = {
 
 type KidsSpaceReport = {
   reportOpen: boolean
+  reportReasonLocked?: boolean
   reportReason: string
   reportBusy: boolean
   onReportReasonChange: (value: string) => void
@@ -159,11 +146,6 @@ export type KidsSpaceContentProps = {
 export function KidsSpaceContent(props: KidsSpaceContentProps) {
   const { context, navigation, discussion, composer, feed, report, busy } = props
   const { isWall, space, viewerId, spaceChannelIds } = context
-  // O mural de uma instituição (lote 17): o cabeçalho, os filtros e o fim da C4.
-  const institutionWall = isWall ? (context.institutionWall ?? null) : null
-  const institutionKind = institutionWall
-    ? (space.wall?.institution?.kind ?? institutionWall.wall.institution?.kind ?? null)
-    : null
   const { channels, channel } = navigation
   const { thread } = discussion
 
@@ -195,14 +177,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
   return (
     <>
       <KidsBand tone="creme">
-        {institutionWall ? (
-          <InstitutionWallHeader
-            setup={institutionWall}
-            info={space.wall}
-            filter={feed.wallFilter ?? WALL_FILTER_ALL}
-            onFilterChange={feed.onWallFilterChange ?? (() => {})}
-          />
-        ) : isWall ? (
+        {isWall ? (
           <MuralHeader space={space} sort={feed.sort} onSortChange={feed.onSortChange} />
         ) : (
           <ClubeHeader
@@ -216,15 +191,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
 
       <KidsBand tone={isWall ? 'menta' : 'ceu'}>
         {isWall ? (
-          (detail ?? (
-            <WallFeed
-              feed={feed}
-              viewerId={viewerId}
-              discussion={discussion}
-              institutionWall={institutionWall}
-              space={space}
-            />
-          ))
+          (detail ?? <WallFeed feed={feed} viewerId={viewerId} discussion={discussion} />)
         ) : (
           // `grid-cols-1` (= `minmax(0,1fr)`) no celular: a coluna `auto` de sempre crescia até
           // a fileira INTEIRA de canais (a lista rola de lado dentro do painel, mas o painel
@@ -254,9 +221,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
       <KidsBand tone="lilas">
         {/* O remix e o "Publicar" pedem a MESMA coisa (Estúdio livre na jornada), então
             a presença do `onRemix` é a régua do botão de publicar. */}
-        {institutionKind ? (
-          <InstitutionWallClosing kind={institutionKind} />
-        ) : isWall ? (
+        {isWall ? (
           <MuralClosing canPublish={discussion.onRemix !== null} canInteract={space.canInteract} />
         ) : (
           <ClubeClosing />
@@ -273,15 +238,15 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
     <Dialog
       open={report.reportOpen}
       onClose={report.onCloseReport}
-      title="Avisar a equipe"
-      description="Conta o que aconteceu. Alguém da equipe vai dar uma olhada, e depois você vê o que ela decidiu em Avisos da equipe. 💙"
+      title="Relato protegido"
+      description="Conta o que aconteceu. Seu relato vai para a equipe de segurança e não aparece nos avisos da turma. 💙"
       footer={
         <>
           <Button variant="outline" onClick={report.onCloseReport} disabled={report.reportBusy}>
             Cancelar
           </Button>
           <Button onClick={report.onSubmitReport} disabled={report.reportBusy}>
-            Enviar aviso
+            {report.reportReasonLocked ? 'Tentar novamente' : 'Enviar relato'}
           </Button>
         </>
       }
@@ -291,6 +256,7 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
       </label>
       <Textarea
         id="report-reason"
+        readOnly={report.reportReasonLocked}
         name="reportReason"
         value={report.reportReason}
         onChange={(event) => report.onReportReasonChange(event.target.value)}
@@ -522,26 +488,11 @@ function WallFeed({
   feed,
   viewerId,
   discussion,
-  institutionWall = null,
-  space,
 }: {
   feed: KidsSpaceFeed
   viewerId: string
   discussion: KidsSpaceDiscussion
-  institutionWall?: InstitutionWallSetup | null
-  space: HubSpaceView
 }) {
-  // O mural da instituição (lote 17): a criança da escola sem ano não tem canal (o recado), e o
-  // vazio fala do mural ("Ainda não há jogos neste mural.").
-  if (institutionWall && institutionWallMissingGrade(institutionWall, space.wall))
-    return <InstitutionWallNoGrade />
-  if (institutionWall && feed.threads.length === 0)
-    return (
-      <InstitutionWallEmpty
-        canPublish={institutionWallCanPublish(institutionWall, space.wall)}
-        filter={feed.wallFilter ?? WALL_FILTER_ALL}
-      />
-    )
   if (feed.threads.length === 0) {
     return (
       // Estado vazio de verdade, e não a caixa tracejada cinza: aqui o Zappy faz o
@@ -562,8 +513,6 @@ function WallFeed({
   const others = challenge
     ? threads.filter((thread) => thread.challengeKey !== challenge.key)
     : threads
-  // O selo "Novo" do mural da instituição conta 7 dias a partir de agora (a lista é do cliente).
-  const wallCard = institutionWall ? { now: new Date() } : null
   const card = (thread: HubThreadView) => (
     <ShowcaseCard
       key={thread.id}
@@ -572,7 +521,6 @@ function WallFeed({
       onOpen={() => feed.onOpenThread(thread)}
       onRemix={discussion.onRemix}
       remixLock={discussion.remixLockFor(thread)}
-      wallCard={wallCard}
     />
   )
   return (

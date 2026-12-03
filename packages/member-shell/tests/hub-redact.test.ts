@@ -11,7 +11,7 @@ const OTHER = 'user-other'
 
 describe('redactAuthors', () => {
   test('item único: mantém o authorId do PRÓPRIO viewer', () => {
-    const out = redactAuthors({ id: 't1', authorId: ME, title: 'oi' }, ME)
+    const out = redactAuthors({ id: 't1', authorId: ME, isOwn: true, title: 'oi' }, ME)
     expect(out.authorId).toBe(ME)
   })
 
@@ -30,7 +30,7 @@ describe('redactAuthors', () => {
     const out = redactAuthors(
       {
         items: [
-          { id: 'a', authorId: ME },
+          { id: 'a', authorId: ME, isOwn: true },
           { id: 'b', authorId: OTHER },
         ],
         nextCursor: 'cur',
@@ -63,7 +63,7 @@ describe('redactAuthors', () => {
   })
 
   test('item já do viewer volta por referência (sem cópia desnecessária)', () => {
-    const input = { authorId: ME }
+    const input = { authorId: ME, isOwn: true }
     expect(redactAuthors(input, ME)).toBe(input)
   })
 
@@ -133,7 +133,13 @@ describe('redactAuthors', () => {
 
   test('autor PÚBLICO (opt-in dos pais): expõe authorProfileId (alvo do link) + nome', () => {
     const out = redactAuthors(
-      { id: 't1', authorId: OTHER as string | null, authorPublic: true, authorDisplayName: 'Lia' },
+      {
+        id: 't1',
+        authorId: OTHER as string | null,
+        authorKind: 'learner_profile',
+        authorPublic: true,
+        authorDisplayName: 'Lia',
+      },
       ME,
     ) as { authorId: string | null; authorProfileId?: string | null; authorDisplayName?: string }
     // authorId cru some, mas o id do perfil sai como alvo do link p/ /crianca/[id].
@@ -144,7 +150,13 @@ describe('redactAuthors', () => {
 
   test('autor NÃO público: sem authorProfileId e sem authorDisplayName', () => {
     const out = redactAuthors(
-      { id: 't1', authorId: OTHER as string | null, authorPublic: false, authorDisplayName: 'Lia' },
+      {
+        id: 't1',
+        authorId: OTHER as string | null,
+        authorKind: 'learner_profile',
+        authorPublic: false,
+        authorDisplayName: 'Lia',
+      },
       ME,
     ) as {
       authorId: string | null
@@ -157,14 +169,26 @@ describe('redactAuthors', () => {
   })
 
   test('autor público SENDO o próprio viewer → volta intacto (a UI mostra "Você", sem link)', () => {
-    const input = { authorId: ME, authorPublic: true, authorDisplayName: 'Eu' }
+    const input = {
+      authorId: ME,
+      isOwn: true,
+      authorKind: 'learner_profile',
+      authorPublic: true,
+      authorDisplayName: 'Eu',
+    }
     expect(redactAuthors(input, ME)).toBe(input)
   })
 
   // ── revealNames (Clube kids): 1º nome de TODOS, link ainda gated no opt-in ──
   test('revealNames: autor NÃO público mantém o 1º nome, mas SEM authorProfileId (link)', () => {
     const out = redactAuthors(
-      { id: 't1', authorId: OTHER as string | null, authorPublic: false, authorDisplayName: 'Lia' },
+      {
+        id: 't1',
+        authorId: OTHER as string | null,
+        authorKind: 'learner_profile',
+        authorPublic: false,
+        authorDisplayName: 'Lia',
+      },
       ME,
       true,
     ) as {
@@ -179,7 +203,13 @@ describe('redactAuthors', () => {
 
   test('revealNames: autor público mantém nome E o alvo do link (authorProfileId)', () => {
     const out = redactAuthors(
-      { id: 't1', authorId: OTHER as string | null, authorPublic: true, authorDisplayName: 'Lia' },
+      {
+        id: 't1',
+        authorId: OTHER as string | null,
+        authorKind: 'learner_profile',
+        authorPublic: true,
+        authorDisplayName: 'Lia',
+      },
       ME,
       true,
     ) as { authorId: string | null; authorProfileId?: string | null; authorDisplayName?: string }
@@ -210,7 +240,10 @@ describe('attachAuthorAvatars', () => {
   }
 
   test('anexa avatar+nível pelo authorId CRU; sobrevive à redação posterior', () => {
-    const enriched = attachAuthorAvatars({ id: 't', authorId: OTHER }, AVATARS) as {
+    const enriched = attachAuthorAvatars(
+      { id: 't', authorId: OTHER, authorKind: 'learner_profile' },
+      AVATARS,
+    ) as {
       authorAvatarUrl?: string | null
       authorLevel?: string | null
     }
@@ -226,7 +259,12 @@ describe('attachAuthorAvatars', () => {
 
   test('página: enriquece cada item; autor fora do mapa fica intacto', () => {
     const out = attachAuthorAvatars(
-      { items: [{ authorId: ME }, { authorId: 'desconhecido' }] },
+      {
+        items: [
+          { authorId: ME, authorKind: 'learner_profile' },
+          { authorId: 'desconhecido', authorKind: 'unknown' },
+        ],
+      },
       AVATARS,
     ) as { items: { authorAvatarUrl?: string | null; authorLevel?: string | null }[] }
     expect(out.items[0]?.authorLevel).toBe('god')
@@ -235,7 +273,12 @@ describe('attachAuthorAvatars', () => {
 })
 
 test('perfil adulto privado não volta a ser público por snapshot antigo do Hub', () => {
-  const snapshot = { authorId: OTHER, authorPublic: true, authorDisplayName: 'Nome antigo' }
+  const snapshot = {
+    authorId: OTHER,
+    authorKind: 'adult_account',
+    authorPublic: true,
+    authorDisplayName: 'Nome antigo',
+  }
   expect(redactAuthors(attachAdultPublicIdentities(snapshot, new Map()), ME)).toMatchObject({
     authorId: null,
     authorPublic: false,
@@ -246,6 +289,8 @@ test('perfil adulto privado não volta a ser público por snapshot antigo do Hub
     redactAuthors(
       attachAdultPublicIdentities(snapshot, new Map([[OTHER, { displayName: 'Nome escolhido' }]])),
       ME,
+      false,
+      'adult_account',
     ),
   ).toMatchObject({
     authorId: null,
@@ -261,8 +306,13 @@ test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato anti
   const journey = { position: 3, total: 8, title: 'Inventor(a)' }
   const page = {
     items: [
-      { authorId: OTHER, authorPublic: true, authorAvatarUrl: 'https://cdn/velha.png' },
-      { authorId: 'user-public' },
+      {
+        authorId: OTHER,
+        authorKind: 'adult_account',
+        authorPublic: true,
+        authorAvatarUrl: 'https://cdn/velha.png',
+      },
+      { authorId: 'user-public', authorKind: 'adult_account' },
     ],
   }
   const out = attachAdultPublicIdentities(
@@ -280,4 +330,32 @@ test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato anti
     authorAvatarUrl: 'https://cdn/ana.png',
     authorJourney: journey,
   })
+})
+
+test('UUID igual sozinho não marca posse e os diretórios não atravessam namespaces', () => {
+  expect(
+    redactAuthors({ authorId: ME, authorKind: 'adult_account', isOwn: false }, ME).authorId,
+  ).toBeNull()
+  const both = {
+    items: [
+      { authorId: ME, authorKind: 'adult_account' },
+      { authorId: ME, authorKind: 'learner_profile' },
+      { authorId: ME, authorKind: 'unknown' },
+    ],
+  }
+  const enriched = attachAuthorAvatars(
+    attachAdultPublicIdentities(
+      both,
+      new Map([[ME, { displayName: 'Adulto público', photoUrl: 'https://adult.test/photo' }]]),
+    ),
+    { [ME]: { photoUrl: 'https://child.test/avatar', level: 'noob' } },
+  )
+  expect(enriched).toMatchObject({
+    items: [
+      { authorAvatarUrl: 'https://adult.test/photo' },
+      { authorAvatarUrl: 'https://child.test/avatar' },
+      { authorPublic: false, authorAvatarUrl: null },
+    ],
+  })
+  expect([...collectAuthorIds(both, new Set(), 'learner_profile')]).toEqual([ME])
 })

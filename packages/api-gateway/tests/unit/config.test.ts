@@ -11,6 +11,50 @@ const env = loadEnv({})
 const service = { name: 'p', upstreamGroups: { default: [{ url: 'http://p' }] } }
 
 describe('loadGatewayConfig', () => {
+  test('documento Pinta da aula prepara por JWT e confirma só pelo BFF HMAC, com corpos pequenos', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const block = '22222222-2222-4222-8222-222222222222'
+    expect(
+      registry.resolve(
+        'POST',
+        '/members/creations/lesson-pinta/' + block + '/lesson-seal-prepare',
+        'v1',
+      )?.route,
+    ).toMatchObject({
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      maxBodyBytes: 1024,
+    })
+    expect(
+      registry.resolve(
+        'POST',
+        '/members/internal/creations/lesson-pinta/' + block + '/lesson-seal-commit',
+        'v1',
+      )?.route,
+    ).toMatchObject({
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 8192,
+      timeoutMs: 55_000,
+    })
+    const base =
+      '/lessons/11111111-1111-4111-8111-111111111111/blocks/22222222-2222-4222-8222-222222222222'
+    expect(
+      registry.resolve('POST', '/members' + base + '/pinta-document-prepare', 'v1')?.route,
+    ).toMatchObject({
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      maxBodyBytes: 8192,
+    })
+    expect(
+      registry.resolve('POST', '/members/internal' + base + '/pinta-document-commit', 'v1')?.route,
+    ).toMatchObject({
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 16384,
+      timeoutMs: 55_000,
+    })
+  })
   test('operações comerciais de membro exigem o BFF assinado; consulta de assinatura é restrita ao funil', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
@@ -365,6 +409,29 @@ describe('loadGatewayConfig', () => {
         authorize: { statuses: ['active'] },
         upstreamAuth: 'passthrough',
       })
+    }
+  })
+
+  test('confirmação de login recente (step-up): JWT de conta ativa, Bearer preservado e limite curto', () => {
+    const byId = new Map(realConfig.routes.map((route) => [route.id, route]))
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const expected = [
+      ['auth-session-step-up', '/auth/session/step-up', 5],
+      ['auth-session-step-up-request', '/auth/session/step-up/request', 3],
+    ] as const
+    for (const [id, path, max] of expected) {
+      expect(byId.get(id)).toMatchObject({
+        methods: ['POST'],
+        pathPattern: path,
+        service: 'auth',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        upstreamAuth: 'passthrough',
+        rateLimit: { max, windowMs: 60_000, by: 'principal' },
+      })
+      expect(registry.resolve('POST', path, 'v1')?.route.id).toBe(id)
     }
   })
 
@@ -1209,7 +1276,7 @@ describe('gateway.config.ts (configuração real)', () => {
       methods: ['POST'],
       pathPattern: '/members/internal/material-downloads',
       auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
-      rateLimit: { by: 'json-field', field: 'actor.userId' },
+      rateLimit: { by: 'json-field', field: 'requesterAccountId' },
     })
   })
 

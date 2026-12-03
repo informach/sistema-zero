@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-30T21:55:51.927Z",
+  "slug": "transformando-o-vilao-em-aliado",
+  "workloadHours": 2,
+  "companySigner": "Júlio Felipe",
+  "instructor": "Helena Oliveira",
+  "credentials": "Engenheira de software",
+  "productionCourseId": "3edc936c-5b72-4dd9-9c33-0b66e44d5a8b",
+  "stagingCourseId": "780b2167-c74a-4f87-8dc7-305455b0230c",
+  "background": {
+    "path": "C:/Users/tocha/projects/sistema-zero/docs/aulas-interativas-tecnico/recursos/transformando-o-vilao-em-aliado/certificado.png",
+    "bytes": 1568388,
+    "sha256": "09c50823fa6e810ad5e4e2f253e99892e27b5076d970d7659316af5dccf52dbf",
+    "width": 1491,
+    "height": 1055,
+    "previousSha256": "415d11f9815c7e419df77faa55806ad02424b52b828396ac8fcb2c955bb6b131",
+    "generator": "built-in image_gen; remote generation, no local image processing",
+    "finalUrl": "https://cdn.sistemazero.com.br/admin/blocks/adacc917-97ca-488b-9798-52ffc538dd3f.webp",
+    "layoutCorrection": "Both corner artworks reduced to leave signature captions clear; official model references and actual Studio/Farol screenshot reference replace generic illustrations"
+  },
+  "design": "Same approved Frustracoes navy/gold/lavender layout; owncourse title and family creating with technology illustrations; blank dynamic fields. Use normalAdminupload, onlycertblockCAS thenvalidate/publish, minimalcourseworkloadPATCH. PDF remoteGitHub beforepublishing; staging follows compatiblecode otherowner.",
+  "prompt": {
+    "tool": "image_gen built-in",
+    "spec": "Identity-preserving compositing: existing certificate unchanged except official Helena and Dede from platform hero/dede-fala references at bottom left; monitor at bottom right based on actual Sistema Zero Studio/A Chave do Farol screenshot. Preserve official faces, hair, glasses and navy outfits. Keep frame, headings, mascot, logo and blank dynamic fields. No generic identities or fictional game/editor UI.",
+    "finalAdjustment": "Scale both corner artworks to70% of preceding composition, keeping institutional and instructor captions fully clear; leave all typography and other artwork unchanged."
+  },
+  "userVisualCorrection": "Use official Helena and Dede character identity and show actual platform content on right; generic mother/child and fictional laptop UI rejected.",
+  "officialReferences": [
+    {
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/hero.webp",
+      "sha256": "1090251bcacd0556ac3506c6e1f91926bd7627ecd49271f2662fffe71f644acd"
+    },
+    {
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/dede-fala.webp",
+      "sha256": "fa70d2632cca4dbaeaf8fff293937749b22ba705cc628397db37d0b14897b456"
+    },
+    {
+      "path": "packages/funnel/public/img/desafio-primeiro-jogo/farol-estudio-real.webp",
+      "sha256": "968e90a5e8d482a731ff411c29fb6a51e358b87f14e289f8b52be1563b3aaa48"
+    }
+  ]
+}

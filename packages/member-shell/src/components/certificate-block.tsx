@@ -2,17 +2,13 @@
 
 import { Award, Download, Loader2, Lock } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
-import { sessionFetch as fetch } from '../lib/session-fetch'
+import { apiGet } from '../lib/api'
+import { CertificateDownloadError, downloadCertificateFile } from '../lib/certificate-download'
+import { CertificateStateSchema } from '../lib/certificate-state'
+import { useLearningRequestInstance } from '../lib/learning-request-instance'
 import type { CertificateBlock, CertificateStateView } from '../lib/types'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
-
-/** Nome do arquivo do `content-disposition` do servidor (por curso: `certificado-<slug>.pdf`). */
-function filenameFromDisposition(header: string | null): string | null {
-  if (!header) return null
-  const m = /filename="?([^";]+)"?/i.exec(header)
-  return m?.[1]?.trim() || null
-}
 
 /**
  * Bloco CERTIFICADO (pode ficar em qualquer aula do curso). Lê o estado no members
@@ -21,7 +17,7 @@ function filenameFromDisposition(header: string | null): string | null {
  * que devolve o PDF em STREAM (mesma origem) — o navegador baixa o blob; a 1ª vez emite,
  * as próximas rebaixam o MESMO certificado (idempotente no members).
  */
-export function CertificateBlockView({
+function CertificateBlockForTarget({
   blockId,
   content,
 }: {
@@ -37,84 +33,93 @@ export function CertificateBlockView({
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [sessionChanged, setSessionChanged] = useState(false)
 
   const path = lessonId
     ? `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/certificate`
     : null
 
+  const capture = useLearningRequestInstance(
+    `${player?.viewerId ?? 'preview'}:${lessonId}:${blockId}`,
+    () => {
+      setState(null)
+      setLoading(false)
+      setBusy(false)
+      setSessionChanged(true)
+      setError('A sessão mudou. Atualize a página para consultar seus certificados.')
+    },
+  )
+  const load = useCallback(
+    async (isCurrent: () => boolean) => {
+      if (!path || sessionChanged) return
+      const value = CertificateStateSchema.parse(await apiGet<unknown>(path))
+      if (isCurrent()) setState(value)
+    },
+    [path, sessionChanged],
+  )
   useEffect(() => {
     if (!path) return
+    const isCurrent = capture()
     let alive = true
+    const current = () => alive && isCurrent()
     setLoading(true)
-    fetch(path)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: CertificateStateView | null) => {
-        if (alive) setState(data)
+    load(current)
+      .catch(() => {
+        if (current()) setError('Não foi possível consultar o certificado agora. Tente novamente.')
       })
-      .catch(() => {})
       .finally(() => {
-        if (alive) setLoading(false)
+        if (current()) setLoading(false)
       })
     return () => {
       alive = false
     }
-  }, [path])
+  }, [path, capture, load])
 
   const download = useCallback(async () => {
-    if (!path) return
+    if (!path || state?.viewMode !== 'study' || busy) return
+    const isCurrent = capture()
     setBusy(true)
     setError(null)
     try {
-      const res = await fetch(path, { method: 'POST' })
-      if (!res.ok) {
-        const data = (await res.json().catch(() => null)) as { error?: { code?: string } } | null
-        const code = data?.error?.code
-        if (code === 'CERTIFICATE_REVOKED') {
-          // Revogado pelo admin entre a leitura do estado e o clique — reflete na UI
-          // (o ramo "revogado" esconde o botão); revogação é terminal, sem "tente de novo".
-          setState((s) => (s ? { ...s, revoked: true } : s))
-          setError('Este certificado foi revogado e não está mais disponível.')
-          return
-        }
-        setError(
-          code === 'PROFILE_IDENTITY_REQUIRED'
-            ? 'Antes de emitir, peça ao responsável para abrir Família, editar seu perfil e confirmar seu nome completo e apelido público. O certificado usa seu nome completo.'
+      const issued = state.issued && state.certificateId,
+        downloadPath = issued
+          ? `/api/certificates/${encodeURIComponent(state.certificateId ?? '')}/download`
+          : path,
+        saved = await downloadCertificateFile(downloadPath, issued ? 'GET' : 'POST', isCurrent)
+      if (!saved || !isCurrent()) return
+      // O estado vem do servidor, inclusive referência/série: um PDF recebido não inventa estes fatos.
+      await load(isCurrent)
+      if (isCurrent() && !issued) player?.refreshAfterLearning?.()
+    } catch (error) {
+      if (!isCurrent()) return
+      const code = error instanceof CertificateDownloadError ? error.code : null
+      setError(
+        code === 'CERTIFICATE_REVOKED'
+          ? 'Este certificado foi revogado e não está mais disponível.'
+          : code === 'PROFILE_IDENTITY_REQUIRED'
+            ? 'Antes de emitir, peça ao responsável para abrir Família e confirmar seu nome completo e apelido público.'
             : code === 'CERTIFICATE_NOT_ELIGIBLE'
               ? copy.notEligible
-              : 'Não foi possível gerar o certificado agora. Tente novamente.',
-        )
-        return
-      }
-      const blob = await res.blob()
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      // O servidor nomeia por curso (`certificado-<slug>.pdf`); blob ignora o header, então o
-      // `download` lê o `content-disposition` explicitamente (fallback genérico se faltar).
-      a.download =
-        filenameFromDisposition(res.headers.get('content-disposition')) ?? 'certificado.pdf'
-      document.body.appendChild(a)
-      a.click()
-      a.remove()
-      URL.revokeObjectURL(url)
-      // Pós-emissão: estado vira "emitido" (o botão passa a "Baixar").
-      setState((s) => ({
-        eligible: true,
-        issued: true,
-        revoked: false,
-        serial: s?.serial ?? null,
-        issuedAt: s?.issuedAt ?? null,
-        revokedAt: null,
-      }))
-      player?.refreshAfterLearning?.()
-    } catch {
-      setError('Não foi possível gerar o certificado agora. Tente novamente.')
+              : code === 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED'
+                ? 'Seu histórico precisa ser conferido pela equipe antes da emissão.'
+                : 'Não foi possível baixar o certificado agora. Tente novamente.',
+      )
     } finally {
-      setBusy(false)
+      if (isCurrent()) setBusy(false)
     }
-  }, [path, copy.notEligible, player])
+  }, [path, state, busy, capture, load, copy.notEligible, player])
 
   const title = content.title?.trim() || 'Certificado de Conclusão'
+  if (!player || state?.viewMode === 'content_preview')
+    return (
+      <section className="rounded-xl border border-border bg-card p-6 text-center">
+        <Award className="mx-auto size-8 text-primary" aria-hidden />
+        <h3 className="sz-display mt-3 text-lg">{title}</h3>
+        <p role="status" className="mt-2 text-sm text-muted-foreground">
+          Prévia do certificado. A equipe não emite certificados como aluno nesta consulta.
+        </p>
+      </section>
+    )
 
   if (loading) {
     return (
@@ -127,7 +132,28 @@ export function CertificateBlockView({
     )
   }
 
-  const eligible = state?.eligible ?? false
+  if (!state)
+    return (
+      <p role="alert" className="rounded-xl border border-border bg-card p-6 text-center">
+        {error ?? 'Não foi possível consultar o certificado agora.'}
+        <button
+          type="button"
+          className="ml-2 font-bold underline"
+          disabled={sessionChanged}
+          onClick={() => {
+            const isCurrent = capture()
+            load(isCurrent)
+              .then(() => {
+                if (isCurrent()) setError(null)
+              })
+              .catch(() => {})
+          }}
+        >
+          Tentar novamente
+        </button>
+      </p>
+    )
+  const eligible = state.eligible
   const issued = state?.issued ?? false
   const revoked = state?.revoked ?? false
 
@@ -201,5 +227,16 @@ export function CertificateBlockView({
         </p>
       ) : null}
     </div>
+  )
+}
+
+/** Uma troca de criança/aula descarta também os pedidos de download e a leitura anterior. */
+export function CertificateBlockView(props: { blockId: string; content: CertificateBlock }) {
+  const player = useLessonPlayer()
+  return (
+    <CertificateBlockForTarget
+      key={`${player?.viewerId ?? 'preview'}:${player?.lessonId ?? ''}:${props.blockId}`}
+      {...props}
+    />
   )
 }

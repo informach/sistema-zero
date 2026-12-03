@@ -217,7 +217,8 @@ export async function admitRegionalProjectAssets(
       typeof width !== 'number' ||
       typeof height !== 'number' ||
       kind !== 'image' ||
-      (source !== 'upload' && source !== 'library') ||
+      (source !== 'upload' && source !== 'library' && source !== 'lesson-art') ||
+      (source === 'lesson-art' && (libId !== undefined || libOrigin !== undefined)) ||
       libOrigin === 'molda' ||
       (proPath !== undefined &&
         (!validRegionalMaterialPath(proPath) || paths.get(proPath.toLowerCase()) !== 1)) ||

@@ -61,7 +61,7 @@ if (prod) {
 }
 
 if (problems.length > 0) {
-  console.error(`@sistemazero/community: env de boot inválida — ${problems.join('; ')}`)
+  console.error(`@sistemazero/familia: env de boot inválida — ${problems.join('; ')}`)
   process.exit(1)
 }
 

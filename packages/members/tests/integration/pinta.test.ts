@@ -6,7 +6,7 @@
  * campo `pintaState` da projeção. Um bloco que aceitasse entrega pelo caminho do Estúdio (ou
  * vice-versa) passaria batido em toda a suíte existente.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   createAsset,
@@ -14,12 +14,25 @@ import {
   pintaAssetFromWire,
   pintaAssetToWire,
 } from '@sistemazero/pinta/assets'
+import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
+import { canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '33333333-3333-3333-3333-333333333333'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
+// Operador explícito da fixture HTTP das conversas; a fonte Auth real é qualificada no SQL/probe.
+const conversationHeaders = {
+  'x-auth-user-id': '55555555-5555-4555-8555-555555555555',
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-auth-regular-session-id': '66666666-6666-4666-8666-666666666666',
+}
+const conversationSubject = encodeURIComponent(
+  JSON.stringify({ kind: 'adult_account', accountId: USER }),
+)
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -72,14 +85,23 @@ function seedStudioBlock(
     sortOrder: 20,
     content: {
       kind: 'studio',
-      initialProject: { formatVersion: 2, name: 'p', files: { 'index.html': '' } },
+      // A base do bloco é um projeto de verdade do Estúdio (tipo, modo e os três arquivos): a
+      // entrega nativa confere a base publicada antes de aceitar o projeto da criança.
+      initialProject: {
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+        formatVersion: 2,
+        mode: 'blocks',
+        name: 'p',
+        files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      },
       ...content,
     },
   })
   return blockId
 }
 
-const enviar = (app: App, lessonId: string, blockId: string, body: unknown) =>
+/** O corpo cru, como o navegador o manda (sem completar o comando). */
+const enviarCru = (app: App, lessonId: string, blockId: string, body: unknown) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/pinta-submission`, {
       method: 'POST',
@@ -87,6 +109,17 @@ const enviar = (app: App, lessonId: string, blockId: string, body: unknown) =>
       body: JSON.stringify(body),
     }),
   )
+
+/**
+ * A entrega como o bloco de desenho a faz hoje: o comando leva o nonce da operação e a revisão
+ * PUBLICADA do bloco (a mesma que o GET da aula devolve).
+ */
+const enviar = async (app: App, lessonId: string, blockId: string, body: Record<string, unknown>) =>
+  enviarCru(app, lessonId, blockId, {
+    operationId: randomUUID(),
+    revision: await lessonBlockRevisionForTest(app, blockId),
+    ...body,
+  })
 
 const carregar = (app: App, lessonId: string, blockId: string) =>
   app.handle(
@@ -149,11 +182,42 @@ describe('bloco Pinta — entrega', () => {
     expect(restored.animations[0]?.frames[0]?.[0]?.data[0]).toBe(7)
   })
 
+  test('o corpo antigo, sem o nonce da operação ou sem a revisão do bloco, é recusado (400) e nada é guardado', async () => {
+    const { app, courses, lessonId } = cenario()
+    const blockId = seedPintaBlock(courses, lessonId)
+    const revision = await lessonBlockRevisionForTest(app, blockId)
+
+    const antigo = await enviarCru(app, lessonId, blockId, { asset: DESENHO_DA_CRIANCA })
+    expect(antigo.status).toBe(400)
+    const semRevisao = await enviarCru(app, lessonId, blockId, {
+      operationId: randomUUID(),
+      asset: DESENHO_DA_CRIANCA,
+    })
+    expect(semRevisao.status).toBe(400)
+    const semNonce = await enviarCru(app, lessonId, blockId, {
+      revision,
+      asset: DESENHO_DA_CRIANCA,
+    })
+    expect(semNonce.status).toBe(400)
+
+    expect((await readJson(await carregar(app, lessonId, blockId))).asset).toBeNull()
+    const completion = await concluir(app, lessonId)
+    expect(completion.status).toBe(409)
+    expect((await readJson(completion)).error.code).toBe('PINTA_GATE_NOT_SUBMITTED')
+  })
+
   test('voz para texto: o recado FALADO do desenho chega marcado à equipe; sem o campo, digitado', async () => {
     const { app, courses, lessonId } = cenario()
     const blockId = seedPintaBlock(courses, lessonId)
-    const admin = (path: string) =>
-      app.handle(new Request(`http://localhost/members/admin${path}`)).then(readJson)
+    // As conversas da equipe exigem a sessão própria regular do operador (a fonte Auth real é
+    // qualificada no SQL e no probe) e o sujeito EXPLÍCITO: aqui, o adulto dono da entrega.
+    const adminRaw = (path: string) =>
+      app.handle(
+        new Request(`http://localhost/members/admin${path}`, {
+          headers: path.startsWith('/teacher-threads') ? conversationHeaders : undefined,
+        }),
+      )
+    const admin = (path: string) => adminRaw(path).then(readJson)
 
     const falado = await enviar(app, lessonId, blockId, {
       asset: DESENHO_DA_CRIANCA,
@@ -166,9 +230,17 @@ describe('bloco Pinta — entrega', () => {
       messageSpoken: true,
     })
     const { thread } = await admin(
-      `/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+      `/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`,
     )
     expect(thread.messages[0]).toMatchObject({ body: 'desenhei um dragão', spoken: true })
+    // A consulta antiga por UUID solto (sem dizer se é adulto ou perfil) é recusada.
+    expect(
+      (
+        await adminRaw(
+          `/teacher-threads/by-context?userId=${USER}&contextType=studio_submission&contextRef=${blockId}`,
+        )
+      ).status,
+    ).toBe(400)
     const activity = await admin(`/members/${USER}/activity`)
     expect(
       activity.items.find((i: { kind: string }) => i.kind === 'pinta_submission'),
@@ -369,13 +441,22 @@ describe('bloco Pinta — cadeia entre aulas (carryover)', () => {
           method: 'POST',
           headers: authHeaders,
           body: JSON.stringify({
-            project: { formatVersion: 2, name: 'p', files: { 'index.html': '<p>oi</p>' } },
+            operationId: randomUUID(),
+            revision: await lessonBlockRevisionForTest(app, studioId),
+            // Um projeto de verdade do Estúdio: o envelope mínimo antigo (sem tipo e modo) é recusado.
+            project: {
+              ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+              formatVersion: 2,
+              mode: 'blocks',
+              name: 'p',
+              files: { 'index.html': '<p>oi</p>', 'style.css': '', 'script.js': '' },
+            },
           }),
         },
       ),
     )
     // ⚠️ Anti-vácuo: sem entrega gravada, o `null` abaixo não provaria nada.
-    expect(entregou.status).toBe(200)
+    expect(entregou.status, await entregou.clone().text()).toBe(200)
 
     expect((await readJson(await carryover(app, lessonId2, bloco2))).asset).toBeNull()
   })
@@ -391,6 +472,14 @@ describe('bloco Pinta — cadeia entre aulas (carryover)', () => {
 })
 
 describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
+  let models: ReturnType<typeof createPintaModelAuthoringFixture>
+  beforeAll(() => {
+    models = createPintaModelAuthoringFixture()
+  })
+  afterAll(() => {
+    models.close()
+  })
+  const authoringApp = () => buildApp({ pintaLessonModelSource: models.source })
   const enviarAdmin = (app: App, path: string, method: string, body: unknown) =>
     app.handle(
       new Request(`http://localhost${path}`, {
@@ -434,12 +523,12 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   }
 
   const blocoPinta = (app: App, lessonId: string, content: Record<string, unknown>) =>
-    publishBlock(app, lessonId, {
+    models.publish(app, lessonId, {
       content: { kind: 'pinta', initialAsset: INITIAL_ASSET, ...content },
     })
 
   test('autoria recusa snapshot com kind conhecido mas estrutura incompleta', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
     const res = await blocoPinta(app, aulas[0].id, {
       initialAsset: { id: 'x', name: 'y', kind: 'pixel-sprite' },
@@ -448,9 +537,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
     expect(res.status).toBe(400)
   })
 
-  test('autoria aplica os mesmos limites de peças da entrega do aluno', async () => {
-    const { app } = buildApp()
-    const { aulas } = await arvore(app)
+  test('leitura histórica conserva os limites de peças do formato legado', () => {
     const base = createAsset({ kind: 'tileset', name: 'pecas', tileSize: 16 })
     if (base.kind !== 'tileset' || !base.tiles[0]) throw new Error('fixture sem peça')
     const tile = base.tiles[0]
@@ -460,17 +547,15 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
         tiles: Array.from({ length: count }, () => ({ ...tile, data: tile.data.slice() })),
         solid: Array.from({ length: count }, () => false),
       })
-    expect((await blocoPinta(app, aulas[0].id, { initialAsset: initialAsset(64) })).status).toBe(
-      200,
-    )
-    const rejected = await blocoPinta(app, aulas[1].id, { initialAsset: initialAsset(65) })
-    expect(rejected.status).toBe(400)
-    expect((await readJson(rejected)).error.message).toContain('limites')
+    expect(() =>
+      canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(64) }),
+    ).not.toThrow()
+    expect(() =>
+      canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(65) }),
+    ).toThrow('limites')
   })
 
-  test('autoria recusa mapas acima dos limites de colunas, linhas e camadas da aula', async () => {
-    const { app } = buildApp()
-    const { aulas } = await arvore(app)
+  test('leitura histórica conserva os limites de colunas, linhas e camadas do formato legado', () => {
     const base = createAsset({
       kind: 'tilemap',
       name: 'mapa',
@@ -492,9 +577,9 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
         rows: rows!,
         layers: [{ ...tileLayer, cells: new Int16Array(cols! * rows!).fill(-1) }],
       }
-      expect(
-        (await blocoPinta(app, aulas[0].id, { initialAsset: pintaAssetToWire(map) })).status,
-      ).toBe(200)
+      expect(() =>
+        canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) }),
+      ).not.toThrow()
     }
     const invalid = [
       {
@@ -515,14 +600,14 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
       },
     ]
     for (const map of invalid) {
-      const response = await blocoPinta(app, aulas[1].id, { initialAsset: pintaAssetToWire(map) })
-      expect(response.status).toBe(400)
-      expect((await readJson(response)).error.message).toContain('limites')
+      expect(() =>
+        canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) }),
+      ).toThrow('limites')
     }
   })
 
   test('🚨 dois tipos diferentes na MESMA cadeia → 409 nomeando a aula que já a usa', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     expect((await blocoPinta(app, aulas[0].id, { chain: 'heroi' })).status).toBe(200)
@@ -540,7 +625,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('mesmo tipo na cadeia passa; cadeia com nome diferente também', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     await blocoPinta(app, aulas[0].id, { chain: 'heroi' })
@@ -556,7 +641,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('vaga de arte: a autoria guarda o nome e a imagem que o desenho substitui', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     const res = await blocoPinta(app, aulas[0].id, {
@@ -572,7 +657,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('vaga de arte: nome fora da régua de imagem do Estúdio → 400', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     for (const artSlot of [{ name: 'Minha Chave' }, { name: 'minha-chave', replaces: 'Chave' }]) {
@@ -582,7 +667,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('vaga de arte: precisa do desenho enviado no bloco (sem galeria e sem exploração)', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     const experimento = await blocoPinta(app, aulas[0].id, {
@@ -594,7 +679,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('canonicaliza o nome da cadeia antes de validar e persistir', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
 
     const res = await blocoPinta(app, aulas[0].id, { chain: '\t heroi\u00a0' })
@@ -607,11 +692,11 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   test('reeditar o PRÓPRIO bloco não conflita consigo mesmo', async () => {
     // Sem a exclusão do próprio id, trocar o tipo de um bloco que já está na cadeia (sozinho)
     // seria impossível — ele brigaria com a versão anterior de si.
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
     const bloco = await readJson(await blocoPinta(app, aulas[0].id, { chain: 'heroi' }))
 
-    const res = await publishBlock(
+    const res = await models.publish(
       app,
       aulas[0].id,
       {
@@ -628,7 +713,7 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   })
 
   test('bloco de Estúdio com o mesmo nome de cadeia não conflita', async () => {
-    const { app } = buildApp()
+    const { app } = authoringApp()
     const { aulas } = await arvore(app)
     await publishBlock(app, aulas[0].id, {
       content: {

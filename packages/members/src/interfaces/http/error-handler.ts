@@ -1,4 +1,6 @@
 import * as Sentry from '@sentry/bun'
+import { ACTIVITY_ATTEMPT_ERROR_STATUS } from '@sistemazero/core/activity-attempts'
+import type { ActivityPublicationIssue } from '@sistemazero/core/activity-library'
 import type { PintaPaletteHead } from '@sistemazero/core/creations/pinta-palette-writer'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
@@ -11,6 +13,12 @@ import {
   UnauthorizedError,
 } from '@sistemazero/core/http'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
+import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
+import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
+import {
+  ACTIVITY_LIBRARY_ERROR_STATUS,
+  ActivityPublicationRefusedError,
+} from '../../domain/activity-library/errors'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -30,11 +38,22 @@ import { PintaCausalError } from '../../domain/creations/pinta-causal-graph'
 import { PintaPaletteWriteError } from '../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../domain/creations/studio-sealed-write'
 import { HelpTutorialConflictError, HelpTutorialInvalidError } from '../../domain/help/help.errors'
+import { databaseErrorForTelemetry } from '../../infrastructure/observability/database-error'
 
 export type { ErrorEnvelope }
 
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
+  PARENT_REPORT_DELIVERY_UNAVAILABLE: 503,
+  OWN_GAMIFICATION_UNAVAILABLE: 503,
+  HUB_MODERATION_DELIVERY_CONFLICT: 409,
+  HUB_MODERATION_DELIVERY_UNAVAILABLE: 503,
+  CANONICAL_RETIREMENT_CONFLICT: 409,
+  CANONICAL_RETIREMENT_UNAVAILABLE: 503,
+  ...SCHOLARSHIP_ERROR_STATUS,
+  ...HELP_ERROR_STATUS,
+  ...ACTIVITY_ATTEMPT_ERROR_STATUS,
+  ...ACTIVITY_LIBRARY_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
   CENARIOS_INDISPONIVEIS: 424,
@@ -52,6 +71,13 @@ const DOMAIN_STATUS: Record<string, number> = {
   KIDS_JOURNEY_CATALOG_BUSY: 409,
   KIDS_JOURNEY_INITIALIZING: 503,
   KIDS_JOURNEY_UNAVAILABLE: 503,
+  LEARNING_IDENTITY_UNAVAILABLE: 503,
+  LEARNING_STORAGE_UNAVAILABLE: 503,
+  LEARNING_EVENT_DELIVERY_LIFECYCLE_UNAVAILABLE: 503,
+  LEARNING_SUBJECT_CLASSIFICATION_REQUIRED: 409,
+  CREATION_SUBJECT_GENERATION_CONFLICT: 409,
+  CREATION_OBJECT_NOT_PROMOTABLE: 409,
+  FREE_TOOL_ACCESS_UNAVAILABLE: 503,
   ZAPPY_CONTEXT_CONFLICT: 409,
   STUDIO_AI_UNAVAILABLE: 503,
   STUDIO_PYTHON_PROJECT_CHECK_UNAVAILABLE: 503,
@@ -65,6 +91,28 @@ const DOMAIN_STATUS: Record<string, number> = {
   LIVE_ACCESS_DENIED: 403,
   LIVE_CONFLICT: 409,
   LIVE_UNAVAILABLE: 503,
+  PARENT_AUTHORITY_UNAVAILABLE: 503,
+  STAFF_AUTHORITY_UNAVAILABLE: 503,
+  LEARNING_HISTORY_SOURCE_UNAVAILABLE: 503,
+  CONVERSATION_DELIVERY_LIFECYCLE_UNAVAILABLE: 503,
+  ADULT_REMOVAL_PURPOSE_UNAVAILABLE: 503,
+  ADULT_REMOVAL_PEER_CONFLICT: 409,
+  ADULT_REMOVAL_PEER_NOT_CONFIRMED: 409,
+  HISTORY_CLASSIFICATION_REVIEW_REQUIRED: 409,
+  HISTORY_CLASSIFICATION_CONFLICT: 409,
+  HISTORY_LEARNER_GATE_REQUIRED: 409,
+  CONVERSATION_SOURCE_CONFLICT: 409,
+  CONVERSATION_SOURCE_UNAVAILABLE: 503,
+  CONVERSATION_HISTORY_BACKUP_CONFLICT: 409,
+  CONVERSATION_HISTORY_BACKUP_UNAVAILABLE: 503,
+  CONVERSATION_HISTORY_IMPORT_CONFLICT: 409,
+  SYSTEM_TEAM_BROADCAST_CONFLICT: 409,
+  PROFILE_CAPACITY_UNAVAILABLE: 503,
+  PROFILE_CAPACITY_FULL: 409,
+  PROFILE_SOURCE_UNAVAILABLE: 409,
+  PROFILE_RESERVATION_CONFLICT: 409,
+  LEARNER_PROFILE_CONFLICT: 409,
+  ACCOUNT_REMOVAL_REQUIRED: 409,
   VALIDATION_ERROR: 400,
   PURCHASE_ACCESS_POLICY_INVALID: 422,
   PURCHASE_CONTRACT_CONFLICT: 409,
@@ -210,6 +258,7 @@ export function buildErrorResponse(input: {
       | { problemas: string[] }
       | { digests: string[] }
       | { familias: string[] }
+      | { issues: readonly ActivityPublicationIssue[] }
     careerLock?: {
       reason: 'future-tier' | 'foundation-first' | 'tier-reward'
       requiredLevel?: string
@@ -256,6 +305,16 @@ export function buildErrorResponse(input: {
       body: {
         ...envelope(error.code, error.message),
         details: { currentRevision: error.currentRevision },
+      },
+    }
+  }
+  // Recusa da autoria de atividades: o Admin aponta cada falta pelo caminho no conteúdo.
+  if (error instanceof ActivityPublicationRefusedError) {
+    return {
+      status: DOMAIN_STATUS[error.code] ?? 422,
+      body: {
+        ...envelope(error.code, error.message),
+        ...(error.issues.length > 0 ? { details: { issues: error.issues.slice(0, 200) } } : {}),
       },
     }
   }
@@ -408,7 +467,8 @@ export function buildErrorResponse(input: {
   // Erro inesperado: loga com stack (serializeError, aninhado em `error:` — nunca
   // espalhado, colidiria com `message` do evento), espelhando o gateway/auth.
   // Exceção inesperada (500) → Sentry com stack (o espelho pula 'unhandled.error').
-  Sentry.captureException(error)
-  input.logger.error('unhandled.error', { error: serializeError(error) })
+  const safeError = databaseErrorForTelemetry(error)
+  Sentry.captureException(safeError)
+  input.logger.error('unhandled.error', { error: serializeError(safeError) })
   return { status: 500, body: envelope('INTERNAL_ERROR', 'Erro interno') }
 }

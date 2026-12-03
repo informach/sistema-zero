@@ -1,3 +1,5 @@
+import { addUtcCalendarMonths } from './calendar-months'
+
 const SAO_PAULO_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Sao_Paulo',
   year: 'numeric',
@@ -59,4 +61,22 @@ export function saoPauloMidnight(dayKey: string): Date {
     instant += day - local
   }
   throw new RangeError(`Não foi possível achar a meia-noite de São Paulo de ${dayKey}.`)
+}
+
+/** Calendar months in the contractual zone, preserving wall time and milliseconds. */
+export function addSaoPauloCalendarMonths(instant: Date, months: number): Date {
+  if (!Number.isFinite(instant.getTime()) || !Number.isSafeInteger(months) || months < 0)
+    throw new RangeError('Instante ou quantidade de meses inválidos.')
+  if (months === 0) return new Date(instant.getTime())
+  const milliseconds = instant.getUTCMilliseconds(),
+    local = new Date(saoPauloWallClock(instant.getTime()) + milliseconds),
+    target = addUtcCalendarMonths(local, months).getTime()
+  if (!Number.isFinite(target)) throw new RangeError('Período fora do calendário suportado.')
+  let candidate = target
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const wall = saoPauloWallClock(candidate) + (((candidate % 1000) + 1000) % 1000)
+    if (wall === target) return new Date(candidate)
+    candidate += target - wall
+  }
+  throw new RangeError('Horário contratual inexistente no calendário de São Paulo.')
 }

@@ -21,6 +21,7 @@ function conversation(): CustomerTicketDetail {
       subject: 'Bloco de movimento',
       status: 'open',
       category: 'studio',
+      purpose: 'support',
       handlingMode: 'assistant',
       assistantState: 'thinking',
       handoffMessage: null,

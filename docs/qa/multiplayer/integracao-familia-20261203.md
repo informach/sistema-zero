@@ -1,0 +1,75 @@
+# Integração Multiplayer com Família e Kids
+
+Estado: checkpoint de integração local, ainda em validação. Não é aceite das MP-30 a MP-38, nem autorização operacional de implantação. Sem push, deploy ou alteração de banco compartilhado nesta rodada.
+
+Base local: `e4fe80c58`. Remoto incorporado neste checkpoint: `6600156b856143d4dd6c2f8ddf76721650d2f473`. Nova leitura do remoto encontrou `52fbf1701`; os três commits posteriores ainda não foram incorporados.
+
+## Contratos preservados
+
+- A identidade de aprendizagem da criança é distinta da conta pagadora e do responsável atual. A publicação conserva a origem factual e o discriminante de identidade, sem usar o UUID ou a audiência para adivinhar autoria.
+- As ofertas `family_v2` não entram na cotação legada, mesmo com conteúdo entregável ou capacidade de hospedagem.
+- A cobrança inicial conserva a identidade retornada pela criação, o recibo local exato e o calendário da operadora. Os dois campos nativos precisam apontar para a mesma cobrança.
+- Recibo pago e período autorizado são decisões distintas. Sem calendário comprovado, o pagamento permanece pago e o acesso fica em revisão. A confirmação posterior não duplica o recebimento.
+- Idempotência iniciada ou incerta não expira por TTL. Recibo financeiro exato pode recuperar a mesma execução; histórico sem hash não autoriza criação nova.
+- Leitores de acesso novos recebem a projeção comprovada no mesmo executor transacional, sem reconstruir concessão a partir de status e data física da matrícula. O prazo de autorização usa a janela resolvida, sem alterar o histórico de compra.
+
+## Migrações
+
+O histórico remoto foi preservado byte a byte. As 59 fontes SQL locais ainda não publicadas foram arquivadas com SHA-256 em `migration-sources-familia-20261203/manifest.json`. Os quatro deltas de schema foram gerados pelos scripts oficiais de cada pacote. As 27 migrações SQL customizadas foram geradas oficialmente e receberam os corpos originais, sem alteração, em ordem de dependência.
+
+Nenhum SQL de schema gerado foi editado manualmente. Não foram alterados hashes ou carimbos de migrações aplicadas em staging ou produção. O banco dessas duas instalações não foi consultado ou alterado nesta rodada. O manifesto permite conferir a preservação do prefixo remoto e dos corpos customizados.
+
+Ensaio inicial com PostgreSQL descartável próprio: Payments 43, Funil 37, Members 252 e Hub 34 migrações executadas integralmente. Serviços descartáveis encerrados. Isso demonstra que a sequência é executável, sem comprovar ainda todos os efeitos de negócio, concorrência ou prontidão dos bancos implantados.
+
+A consolidação do schema local não publicado traz as tabelas de fila e o orçamento final no mesmo delta. O ensaio de fila foi ajustado para provar conservação de uma reserva existente de 45 segundos durante a instalação das proteções finais; não deve ser descrito como upgrade entre duas versões publicadas daquela antiga linhagem local.
+
+## Evidências parciais
+
+- Tipos globais de Core, Catálogo, Auth, Gateway, Funil, Payments e Hub: passaram nas rodadas indicadas pelos logs locais. Auth voltou a passar após corrigir o consumidor de aulas gravadas. Payments exigiu corrigir duas ligações de parâmetros na infraestrutura de teste.
+- Members global: não concluído. O Node atingiu o heap padrão de aproximadamente 4 GiB após 315 segundos, com saída 134. Isso não é aprovação nem diagnóstico de ausência de erros. A qualificação de CI usa runners separados com heap de 8 GiB; não foi aumentado o consumo nesta máquina compartilhada.
+- Domínio Payment/Subscription: 43 testes antes das três novas negativas de integração.
+- Idempotência: 8 testes.
+- Serviço de assinatura: 41 testes.
+- Primeira cobrança promocional: 23 testes. As fixtures agora fornecem a observação financeira fresca e o calendário nativo, em vez de supor que o histórico tolerante de cobranças comprova o período.
+- Calendário canônico: 4 testes, incluindo PAID/NULL antigo e leitura posterior sem nova captura.
+- Fronteiras de autoridade: 29 testes; quatro negativas novas falharam antes da correção e passaram depois.
+- Integridade das migrações: 8 testes e 522 asserções. Prefixos remotos, hashes SQL, ausência de arquivos órfãos e cópia exata de cada corpo customizado.
+- Ensaio SQL de hospedagem, histórico, ponto temporal e fila: 10 casos verificados em rodadas complementares. Duas expectativas da antiga linhagem local foram atualizadas para as novas fronteiras; os testes preservam comparação de dados completos, idempotência e recusa de hashes/carimbos alterados.
+- Testemunhas temporais de coorte: 6 casos SQL. O novo caso de renovação provou licença até janeiro enquanto o recibo inicial termina em novembro. A consulta anterior retornava novembro e `fullPlanUntil: null`; passou após ler os prazos da projeção comprovada. Não foi alterado o recibo comprado.
+- Contratos do CI: 10 testes. Permanecem tanto o produtor de kernel qualificado quanto o typecheck em grupos do remoto.
+- Core hidratação: 57 testes; catálogo: aplicação 30 e integração HTTP 68, com 14 testes explicitamente pulados na aplicação; autoridade de publicação Hub: 15; mappers de acesso: 2.
+
+Essas rodadas são parciais e ocorreram em momentos diferentes da integração. Não equivalem a uma suíte global final sobre fontes congeladas.
+
+## Pendências
+
+1. Conferência global de tipos de Members com capacidade suficiente e Studio. A tentativa de Studio foi encerrada pelo monitor de memória com saída 130 antes de restar menos de 1 GiB físico livre; não foi aprovada. Os dois processos globais pesados precisam concluir em CI com capacidade própria. Não repetir o mesmo processo de 4 GiB que já encerrou por memória.
+2. Testes de integridade do histórico consolidado e ensaios SQL de preservação de dados, autorização e concorrência.
+3. Revisão dos demais leitores de prazos e das fixtures legadas da frente remota.
+4. Conferência final dos contratos gerados após incorporar o próximo remoto. A regeneração oficial atual já foi feita; nenhuma implantação de studio-runtime foi realizada.
+5. Incorporar os novos commits remotos revisados e repetir somente as verificações afetadas.
+6. Revisão completa da integração e continuação das dependências reais para fechar MP-30 a MP-38.
+
+
+## Complemento de revisão dos consumidores de aprendizagem
+
+O serviço novo de acesso a aulas gravadas ainda dependia de `findActiveForCourse`, removido pelo contrato de acesso comprovado. Ele passou a consumir `resolveCourseAccess`, recusar revisão como indisponibilidade e reconsultar a autorização depois da Jornada. A versão do catálogo, a origem comercial e o prazo da janela original continuam conferidos. Não foi reintroduzido o método antigo nem reconstruída autorização com datas físicas.
+
+A coleção, os mappers, a seleção entre matrícula e chave-mestra e as autorizações de aula/curso agora usam a janela comprovada. Os campos históricos continuam disponíveis para auditoria. Foram verificados 8 casos do consumidor gravado, 11 da coleção/autorização de curso e 12 do read model/seleção. As regressões novas de seleção e da janela falharam com o comportamento antigo. Duas provas integradas executaram os repositórios reais em PostgreSQL descartável: composição E1 (21 asserções) e galeria nativa com ACK composto (15 asserções), preservando autores A, sessão B e titular C. Cada execução selecionou um caso e filtrou os outros 294; isso não é a bateria inteira.
+
+## Complemento de cenários 3D
+
+O hash divergente do carregador veio do barril `core/creations`, que passou a exportar limites sem relação com o carregador. `fonte.ts` e `publicacao.ts` de Molda Cenários Core agora importam diretamente `creations/content-fingerprint`, que já era exportado. Os dois geradores foram executados oficialmente com Bun 1.3.11; a seguir o contrato Pro e o perfil de validação foram regenerados pelo comando oficial de studio-runtime.
+
+Os 8 controles de geração passaram. A imagem de studio-runtime precisa ser reconstruída no próximo deploy que inclua esse contrato. Isso não homologa uma release Python ou habilita Multiplayer.
+
+A bateria completa do grupo Three passou: 93 testes, 342 asserções, 11 arquivos. Compilação/publicação de cenários: 10 testes adicionais em dois arquivos. O teste dos imports foi reaplicado com os imports amplos antigos: duas falhas; após restaurar a correção, passou. O compilador nativo é executado em processo próprio para não compartilhar o estado interno de carregamento de módulos com os testes de runtime. A primeira execução conjunta demonstrou `Unexpected reading file` no mesmo processo; o grupo inteiro passou após isolar o compilador, sem pular casos ou repetir em loop.
+
+Uma chamada inicial do Bun acionou o script global de testes ao interpretar argumentos antes do subcomando. A execução foi interrompida, o processo e os descendentes foram identificados pela linha de comando exata e encerrados. Seu prefixo não é evidência de suíte completa. Os comandos corretos de arquivos focados foram executados no diretório do pacote com o preload de DOM oficial.
+
+O kernel da worktree anterior foi copiado como cache e qualificado contra as fontes desta integração: WASM `c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6`, fontes `8e4d1b8af36d6bad2686e83370b231b53e7eb9be9a6bd0921e41ed4b5c431893`. Isso verifica o artefato qualificado; não é uma nova medição de servidor online.
+
+
+## CI preparado
+
+O diagnóstico de tipos específico de Members ainda não existe na branch padrão `main`. A execução canônica de CI pode ser despachada na branch de revisão após o checkpoint: `deploy-staging` exige literalmente `github.ref == 'refs/heads/staging'`, portanto não publica a branch de revisão. Esse despacho é validação, não promoção de staging ou produção. O resultado ainda não foi obtido neste relatório.

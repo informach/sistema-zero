@@ -51,6 +51,7 @@ describe.skipIf(!testDatabaseUrl)('ferramentas de bônus Kids (SQL real)', () =>
       'career_slot smallint',
       'sequential_lock boolean not null default true',
       'video_before_activity boolean not null default false',
+      'workload_hours smallint not null default 1',
       // Cursos ao vivo (0113): as consultas da Jornada/Estúdio filtram a modalidade.
       "modality text not null default 'recorded'",
       'metadata jsonb',

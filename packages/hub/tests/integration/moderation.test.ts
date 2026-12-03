@@ -1,12 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AccessConfig } from '../../src/domain/access/access-config'
+import { HubSubjectSnapshotSchema } from '../../src/domain/identity/hub-general-context'
 import type {
   ChannelFields,
   SpaceFields,
 } from '../../src/domain/ports/community-admin-repository.port'
 import type { StudioArtifactGateway } from '../../src/domain/ports/studio-artifact-gateway.port'
 import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { historicalReport } from '../support/historical-report-fixture'
 
 const PUBLIC: AccessConfig = { visibility: 'public', courses: [], roles: [] }
 
@@ -86,7 +88,7 @@ describe('moderação', () => {
     expect(others.items).toHaveLength(1)
   })
 
-  test('audiência filtra e pagina no servidor; denúncia órfã preserva a plataforma', async () => {
+  test('audiência pagina pendências; denúncia órfã permanece retida', async () => {
     const ctx = buildApp()
     const kids = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
@@ -114,50 +116,31 @@ describe('moderação', () => {
       (await (await postThread(ctx, adult.channelId, adminHeaders())).json()) as { id: string }
     ).id
     for (const targetId of [kidsReportTarget, adultReportTarget]) {
-      const report = await ctx.app.handle(
-        jsonRequest('POST', `/hub/threads/${targetId}/report`, {
-          headers: studentHeaders(randomUUID()),
-          body: { reason: 'revisar' },
-        }),
-      )
-      expect(report.status).toBe(200)
+      await historicalReport(ctx, targetId, studentHeaders(randomUUID()), 'revisar')
     }
     ctx.threadRepo.threads = ctx.threadRepo.threads.filter(
       (thread) => thread.id !== kidsReportTarget,
     )
 
-    const reports = (await (
-      await ctx.app.handle(
-        jsonRequest('GET', '/hub/admin/reports?audience=kids&status=open&limit=1&offset=0', {
-          headers: adminHeaders(),
-        }),
-      )
-    ).json()) as {
-      items: Array<{ spaceId: string; spaceAudience: string; content: unknown }>
-      total: number
+    const before = structuredClone(ctx.moderationRepo.reports)
+    for (const path of [
+      '/hub/admin/reports?audience=kids&status=open&limit=1&offset=0',
+      '/hub/admin/reports?audience=adult&status=open',
+    ]) {
+      const response = await ctx.app.handle(jsonRequest('GET', path, { headers: adminHeaders() }))
+      expect(response.status).toBe(503)
     }
-    expect(reports.total).toBe(1)
-    expect(reports.items).toEqual([
-      expect.objectContaining({
-        spaceId: kids.spaceId,
-        spaceAudience: 'kids',
-        content: null,
-      }),
-    ])
-
     await ctx.repo.deleteSpace(kids.spaceId)
-    const afterSpaceDeletion = (await (
-      await ctx.app.handle(
-        jsonRequest('GET', '/hub/admin/reports?audience=kids&status=open', {
-          headers: adminHeaders(),
-        }),
-      )
-    ).json()) as { items: Array<{ spaceAudience: string; content: unknown }>; total: number }
-    expect(afterSpaceDeletion.total).toBe(1)
-    expect(afterSpaceDeletion.items[0]).toMatchObject({
-      spaceAudience: 'kids',
-      content: null,
-    })
+    expect(
+      (
+        await ctx.app.handle(
+          jsonRequest('GET', '/hub/admin/reports?audience=kids&status=open', {
+            headers: adminHeaders(),
+          }),
+        )
+      ).status,
+    ).toBe(503)
+    expect(ctx.moderationRepo.reports).toEqual(before)
   })
 
   test('fila traz servidor, canal, autores, tópico pai, resposta e anexos', async () => {
@@ -173,6 +156,7 @@ describe('moderação', () => {
           ctx,
           channelId,
           studentHeaders(parentAuthor, {
+            'x-auth-kids-context': 'student',
             'x-auth-account-id': parentAuthor,
             'x-auth-user-name': 'Lia',
           }),
@@ -205,6 +189,7 @@ describe('moderação', () => {
         await ctx.app.handle(
           jsonRequest('POST', `/hub/threads/${threadId}/comments`, {
             headers: studentHeaders(targetAuthor, {
+              'x-auth-kids-context': 'student',
               'x-auth-account-id': accountId,
               'x-auth-user-name': 'Nina',
             }),
@@ -248,7 +233,8 @@ describe('moderação', () => {
     expect(pending.items).toHaveLength(1)
     expect(pending.items[0]).toMatchObject({
       id: targetId,
-      authorAccountId: accountId,
+      authorAccountId: null,
+      authorKind: 'learner_profile',
       authorDisplayName: 'Nina',
       attachments: [{ id: attachmentId, originalName: 'desenho.png' }],
       context: {
@@ -261,7 +247,7 @@ describe('moderação', () => {
     })
   })
 
-  test('falha de auditoria não transforma aprovação aplicada em 500', async () => {
+  test('serviço legado isolado mantém best-effort; não é o decisor das rotas nativas', async () => {
     const ctx = buildApp()
     const { channelId } = await seed(ctx, {
       space: { audience: 'kids', requiresApproval: true },
@@ -275,14 +261,16 @@ describe('moderação', () => {
       throw new Error('auditoria indisponível')
     }
 
-    const approve = await ctx.app.handle(
-      jsonRequest('POST', `/hub/admin/threads/${threadId}/approve`, { headers: adminHeaders() }),
+    // A autoridade/falha atômica nova é provada por SQL em general-subjects.test.ts.
+    const approve = await ctx.legacyModerationProtocol.approveThread(
+      '11111111-1111-1111-1111-111111111111',
+      threadId,
     )
-    expect(approve.status).toBe(200)
+    expect(approve).toEqual({ ok: true })
     expect((await ctx.threadRepo.findThreadById(threadId))?.status).toBe('visible')
   })
 
-  test('denúncia + resolver', async () => {
+  test('denúncia histórica não é lida nem resolvida pela moderação comum', async () => {
     const ctx = buildApp()
     const { spaceId, channelId } = await seed(ctx)
     const authorId = randomUUID()
@@ -308,59 +296,38 @@ describe('moderação', () => {
 
     const reporterId = randomUUID()
     const reporterAccountId = randomUUID()
-    const report = await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${threadId}/report`, {
-        headers: studentHeaders(reporterId, {
-          'x-auth-account-id': reporterAccountId,
-          'x-auth-user-name': 'Luna',
-        }),
-        body: { reason: 'spam' },
+    await historicalReport(
+      ctx,
+      threadId,
+      studentHeaders(reporterId, {
+        'x-auth-kids-context': 'student',
+        'x-auth-account-id': reporterAccountId,
+        'x-auth-user-name': 'Luna',
+      }),
+      'spam',
+    )
+
+    const before = structuredClone(ctx.moderationRepo.reports)
+    const response = await ctx.app.handle(
+      jsonRequest('GET', `/hub/admin/reports?spaceId=${spaceId}&status=open`, {
+        headers: adminHeaders(),
       }),
     )
-    expect(report.status).toBe(200)
-
-    const list = (await (
-      await ctx.app.handle(
-        jsonRequest('GET', `/hub/admin/reports?spaceId=${spaceId}&status=open`, {
-          headers: adminHeaders(),
-        }),
-      )
-    ).json()) as {
-      items: Array<{
-        id: string
-        reporterAccountId: string | null
-        reporterDisplayName: string | null
-        content: {
-          id: string
-          authorDisplayName: string | null
-          body: string
-          attachments: Array<{ id: string }>
-        } | null
-      }>
-      total: number
-    }
-    expect(list.total).toBe(1)
-    expect(list.items[0]).toMatchObject({
-      reporterAccountId,
-      reporterDisplayName: 'Luna',
-      content: {
-        id: threadId,
-        authorDisplayName: 'Caio',
-        body: 'corpo',
-        attachments: [{ id: reportAttachmentId }],
-      },
-    })
-
+    expect(response.status).toBe(503)
+    expect(await response.text()).not.toContain('Luna')
+    const report = ctx.moderationRepo.reports[0]
+    if (!report) throw new Error('Fixture sem denúncia histórica')
     const resolved = await ctx.app.handle(
-      jsonRequest('POST', `/hub/admin/reports/${list.items[0]?.id}/resolve`, {
+      jsonRequest('POST', `/hub/admin/reports/${report.id}/resolve`, {
         headers: adminHeaders(),
         body: { action: 'resolve' },
       }),
     )
-    expect(resolved.status).toBe(200)
+    expect(resolved.status).toBe(503)
+    expect(ctx.moderationRepo.reports).toEqual(before)
   })
 
-  test('denúncia continua listável quando o alvo não existe mais', async () => {
+  test('denúncia permanece em hold quando o alvo não existe mais', async () => {
     const ctx = buildApp()
     const { spaceId, channelId } = await seed(ctx)
     const threadId = (
@@ -368,23 +335,17 @@ describe('moderação', () => {
         id: string
       }
     ).id
-    await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${threadId}/report`, {
-        headers: studentHeaders(randomUUID()),
-        body: { reason: 'conteúdo removido' },
-      }),
-    )
+    await historicalReport(ctx, threadId, studentHeaders(randomUUID()), 'conteúdo removido')
     ctx.threadRepo.threads = ctx.threadRepo.threads.filter((thread) => thread.id !== threadId)
 
-    const list = (await (
-      await ctx.app.handle(
-        jsonRequest('GET', `/hub/admin/reports?spaceId=${spaceId}&status=open`, {
-          headers: adminHeaders(),
-        }),
-      )
-    ).json()) as { items: Array<{ content: unknown }>; total: number }
-    expect(list.total).toBe(1)
-    expect(list.items[0]?.content).toBeNull()
+    const response = await ctx.app.handle(
+      jsonRequest('GET', `/hub/admin/reports?spaceId=${spaceId}&status=open`, {
+        headers: adminHeaders(),
+      }),
+    )
+    expect(response.status).toBe(503)
+    expect(await response.text()).not.toContain('conteúdo removido')
+    expect(ctx.moderationRepo.reports).toHaveLength(1)
   })
 
   test('ocultar tópico some da listagem do aluno', async () => {
@@ -489,7 +450,7 @@ describe('moderação', () => {
     await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes', {
         headers: adminHeaders(),
-        body: { userId: user, spaceId },
+        body: { subject: { kind: 'adult_account', accountId: user }, spaceId },
       }),
     )
     const mutedPost = await postThread(ctx, channelId, studentHeaders(user))
@@ -506,7 +467,7 @@ describe('moderação', () => {
     await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes/remove', {
         headers: adminHeaders(),
-        body: { userId: user, spaceId },
+        body: { subject: { kind: 'adult_account', accountId: user }, spaceId },
       }),
     )
     expect((await postThread(ctx, channelId, studentHeaders(user))).status).toBe(201)
@@ -516,7 +477,7 @@ describe('moderação', () => {
     await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/bans', {
         headers: adminHeaders(),
-        body: { userId: banned, spaceId },
+        body: { subject: { kind: 'adult_account', accountId: banned }, spaceId },
       }),
     )
     expect((await postThread(ctx, channelId, studentHeaders(banned))).status).toBe(403)
@@ -645,7 +606,11 @@ describe('moderação', () => {
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/admin/mutes', {
         headers: adminHeaders(),
-        body: { userId: randomUUID(), spaceId, expiresAt: 'not-a-date' },
+        body: {
+          subject: { kind: 'adult_account', accountId: randomUUID() },
+          spaceId,
+          expiresAt: 'not-a-date',
+        },
       }),
     )
     expect(res.status).toBe(400)
@@ -656,7 +621,7 @@ describe('moderação', () => {
 describe('motivo da moderação do Mural → recado ao aluno', () => {
   const seedShowcase = async (ctx: ReturnType<typeof buildApp>, authorId: string) => {
     const { channelId } = await seed(ctx, { space: { audience: 'kids' } })
-    const { thread } = await ctx.threadRepo.createShowcaseThread({
+    const created = await ctx.threadRepo.createShowcaseThread({
       id: randomUUID(),
       channelId,
       authorId,
@@ -669,6 +634,17 @@ describe('motivo da moderação do Mural → recado ao aluno', () => {
       playId: randomUUID(),
       idempotencyKey: randomUUID(),
       now: new Date(),
+    })
+    // O repositório de publicação devolve a linha sem o vínculo de sujeito; o vínculo sintético
+    // desta fixture vai no registro guardado, que é o que a moderação relê.
+    const thread = ctx.threadRepo.threads.find((row) => row.id === created.thread.id)
+    if (!thread) throw new Error('Fixture de vitrine ausente.')
+    thread.authorAccountId = ctx.members.fixtureCreatorAccountId
+    thread.authorSubject = HubSubjectSnapshotSchema.parse({
+      subjectKind: 'learner_profile',
+      subjectId: authorId,
+      creatorAccountSnapshotId: ctx.members.fixtureCreatorAccountId,
+      subjectCreatedAt: '2020-01-01T00:00:00.123456Z',
     })
     return thread
   }

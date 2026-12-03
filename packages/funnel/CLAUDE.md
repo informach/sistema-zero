@@ -7,6 +7,46 @@
 - `makeAcceptedPurchaseFinancialRefresh` exige conta já vinculada e fonte exata no contrato aceito antes do RPC; depois verifica consumidor de contexto confiável, cabeça/hash, contrato, intervalo e lease original de quinze segundos. Lead editável não autoriza. Retorna estorno/pendência atuais como fatos, sem conceder ou registrar comprador.
 - `/api/internal/financial-source-refresh` já exige token interno existente e identidade de Payments atestada pelo Gateway, lê no máximo 4 KiB com prazo e responde `no-store`, sem expor dados em erros. A rota de borda aceita somente HMAC de Members. Coordenação entre réplicas e aplicação automática em Members ainda pendentes. `entitlement_source.changed` continua 503 até o fluxo transacional completo. Ver `docs/qa/multiplayer/MP-13-transporte-refresh-financeiro.md` e `MP-13-refresh-s2s.md`.
 
+## Pedido familiar: biblioteca publicada pelo Members (P1-10, 02/12/2026)
+
+`gatewayLibraryDirectory` (`family-order/gateway-adapters.ts`, ligado em `wiring.ts`) pergunta
+`POST /members/internal/activity-libraries/published {slug}` (HMAC `funnel`). `null` é resposta
+de verdade (biblioteca não publicada, o pedido recusa com a dependência); status ou corpo fora de
+`PublishedActivityLibraryAnswerSchema`, ou slug trocado, é indisponibilidade
+(`OrderDependencyUnavailableError`), nunca "não publicada". A porta pendente da P1-10 saiu; família
+(P1-02) e ingresso (P1-16) continuam pendentes. Teste: `tests/unit/family-order-library-directory.test.ts`.
+
+## Período recorrente exige prova explícita, inclusive no primeiro ciclo
+
+Não existe initialCyclePeriod/paidAt+interval no consumidor. Ciclo sem
+VERIFIED_PERIOD fica awaiting_period, dinheiro confirmado preservado e sem
+licença. period_confirmed atualiza o mesmo paymentId e planeja sem débito novo.
+Hash do snapshot compara JSON bruto persistido; não usar parsed.data após
+trim. SQL34/240, regras/contrato14/75 e probe2/30; review independente limpo.
+045004 permanece aberta no produtor Payments e na qualificação dos períodos
+anteriores. Não ativar oferta por esse avanço isolado.
+
+## Recusa e integridade antes do efeito financeiro (01/12/2026)
+
+Funnel0028 persiste initial_outcome; assinatura dispatched recusada ou de
+resultado legado desconhecido impede avulsos no retry até pagamento canônico.
+Não cancelar a assinatura recuperável. Snapshot inválido sempre vira revisão,
+inclusive antes de financiar: snapshot_invalid_at conserva a interrupção e
+retira o pedido da fila de crédito. settleCredit valida antes dos efeitos e
+beginDispatch reconfere sob o lock do pedido (sem HTTP). SQL34/231, RED dos dois
+sintomas e review independente limpo. Reviews045003/005 resolvidas;004 ainda
+aberta. A unidade não fecha o aceite comercial nem ativa ofertas.
+
+## P1-05: tentativa incerta não expira (01/12/2026)
+
+pending+attemptedAt pode ter criado cobrança mesmo sem recordDispatch. Tanto
+staleOrders quanto closeUncharged preservam essa intenção, crédito e bloqueio
+familiar. Só nunca tentada ou definitivamente encerrada pode fechar; não
+tratar24h como ausência de efeito. Compõe Payments0032: execução financeira
+iniciada/recibo não reciclam por TTL. SQL33/226 inclui pagamento tardio e
+expiração sem tentativa; review independente limpo. Reviews045002 resolvida;
+recusa retomada/período/hash e aceite P1-05 continuam pendentes.
+
 ## Correções financeiras da revisão 001 (29/11/2026)
 
 - Troca guardada com `oldCancel: failed` não é autorização de nova recorrência. A guarda consulta
@@ -23,22 +63,19 @@
 - Regressões: `tests/integration/family-plan-change.test.ts` (`review002`/`review003`),
   `tests/unit/extra-profile-slots.test.ts` e o teste SQL de slots na mesma revisão.
 
-## `/entrar`: escolher a área (29/11/2026, Famílias e Escolas, lote 19)
+## `/entrar`: Família e Kids (proposta Família, 03/12/2026)
 
-Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 2.1, 12.1 e 15.8; tela D6).
-- **Página** `src/pages/entrar.astro` (`prerender = false`, `no-store`, `noindex`, tema Kids, a logo
-  no alto e o `Footer audience="kids"`): "Onde você quer entrar?", o cartão da área dos pais
-  (`KIDS_COMMUNITY_URL/login/responsavel`) e o da área da instituição
-  (`COMMUNITY_URL/login?voltar=%2Finstituicao`), o rodapé da página e a seção `#ajuda` (o link
-  "Preciso de ajuda para entrar" do alto leva até ela) com as duas ajudas (`/ajuda/entrar` de cada
-  app). Nenhuma variável nova.
-- **Textos e links** em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks`: as bases sem a
-  barra final, nunca `//login`). ⚠️ Regra adotada 110: o cartão do trabalho fala SÓ das
-  instituições parceiras; o texto da proposta com escola, turmas, tarefas, recados e formação volta
-  nos lotes 24, 25 e 27.
-- **Rodapé:** `Footer.astro` ganhou "Entrar" (`/entrar`) em "Recursos", antes da Política de
-  Privacidade (o único caminho do site para a D6). A página não chama a borda: fica fora do
-  `rate-limit-paths.ts` e do sitemap (`noindex`).
+Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html` ("Três sistemas. Uma identidade
+por pessoa."). A página (`src/pages/entrar.astro`, `prerender = false`, `no-store`, `noindex`, tema
+Kids) tem dois cartões: **Sistema Zero Família** (adultos responsáveis: e-mail e senha ou código
+enviado ao e-mail) e **Sistema Zero Kids** (a criança, no aparelho autorizado pelo código de acesso).
+O Escola é etapa posterior e não aparece (nada de "em breve"). O cartão da instituição saiu.
+- Textos e links em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks({ kidsUrl })`).
+- ⚠️ **Transição:** enquanto as funções dos pais moram no Kids (até a etapa 1.7 do plano), o cartão
+  do Família leva a `KIDS_COMMUNITY_URL/login/responsavel`, e a ajuda é uma só
+  (`/ajuda/entrar` do Kids). Na 1.7 o cartão passa ao login do app Família (`COMMUNITY_URL`).
+- O rodapé do site (`Footer.astro`) leva a `/entrar`; a página não chama a borda (fora do teto de
+  GET por IP).
 - Teste: `tests/unit/entrar-page.test.ts` (textos, links, guardas de cópia, a página e o rodapé).
 
 ## O plano de cortesia na leitura do plano (29/11/2026, Famílias e Escolas, lote 16)
@@ -176,7 +213,7 @@ grava no banco. O ciclo reivindica em transação curta e chama fora.
   cobrança, preço e o ciclo pago).
 - Testes: `tests/integration/family-plan-change.test.ts`, `tests/unit/plan-change-cycle.test.ts`,
   `tests/unit/family-plan-funnel.test.ts`, blocos do lote 15 em `member-commerce-origin.test.ts`,
-  `codigo-page.test.ts`, `gateway-client.test.ts`, `message-templates-contract.test.ts` e
+  `gateway-client.test.ts`, `message-templates-contract.test.ts` e
   `member-commerce-postgres.test.ts` (opt-in: índice único parcial, CHECKs, transições, conclusão
   atômica, SKIP LOCKED e lease, a troca na hora com pool de uma conexão). O gateway falso ganhou
   `setCodePlanEligibilityResult`/`setPlanChangeCancelResult` (padrões: 404 genérico e 200
@@ -245,29 +282,18 @@ inscrição pagável de instituição.
   ⚠️ Acerto 2: o termo diz só o que existe (nada de "preço do código enquanto durar o vínculo",
   fim do vínculo ou troca de plano). Texto para a Helena conferir antes da produção. Fora de
   `/codigo/termos` porque `TERMOS` seria um código válido.
-- **Páginas:** `/codigo` (UM campo, `components/codigo/CodigoCampo.astro`) envia ao `POST
-  /api/codigo` (`handleCodigoSubmit`: normaliza com `normalizeInstitutionCode`; JSON → `{location}`,
-  formulário → 303; formato impossível → a frase da 7.1). ⚠️ O script manda JSON de propósito: o
-  `checkOrigin` do Astro recusa POST de formulário atrás do proxy (sem `security.allowedDomains` a
-  URL vista pelo servidor é `http://localhost`, nunca a do navegador). ⚠️ Lote 28: o ramo do bilhete
-  entra no `handleCodigoSubmit` ANTES do da instituição, e o código do bilhete nunca vai à URL.
-  `/codigo/<CÓDIGO>` (`pages/codigo/[codigo].astro`, `no-store` + `noindex`, forma não canônica →
-  301) consulta `POST /institutions/internal/codes/lookup` (`gateway.lookupInstitutionCode`) e, só
-  no estado `disponivel`, a oferta mensal (`CODE_PLAN_DEFAULT_OFFER_SLUG`) com a irmã do alternador
-  e a principal da Comunidade Kids (o "R$ 97"; sem ela, "o plano completo"). A página é a função
-  pura `codigoPage` (`server/codigo-page.ts`): estados da 7.3 (`institutionCodeStateMessage`), E1
-  (clínica e parceira) e B3 (escola) da 7.2 com `institutionPhrase`; sem as duas ofertas, "não
-  conseguimos conferir" (nunca abre sem preço); `kind` desconhecido = "não encontramos"; nada de
-  pessoas. Os botões levam ao app Kids (`KIDS_COMMUNITY_URL/codigo/<CÓDIGO>` e
-  `/login/responsavel?next=/pais/codigo/<CÓDIGO>`). As frases "Se preferir, pode trocar para o plano
-  pelo código, em Conta…" ficaram fora no lote 14 e voltaram no lote 15 (seção acima).
-  `/codigo` entrou no teto de GET por IP (`rate-limit-paths.ts`).
-- **Cliente da borda:** `lookupInstitutionCode`, `checkInstitutionEnrollment` e
-  `confirmInstitutionEnrollment` (15 s, `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel`. No fake: `setInstitutionCodeResult`,
-  `setInstitutionCheckResult` (padrão: pagável, ecoando o id), `setInstitutionConfirmResult`
+- **Páginas `/codigo`: SAÍRAM em 03/12/2026** (proposta Família, sem produto de instituições):
+  `pages/codigo/*`, `pages/api/codigo.ts`, `components/codigo/*`, `server/codigo-page.ts` e o
+  teste. O preço mensal da Comunidade Kids usado pelo ciclo da troca de plano mudou para
+  `server/community-price.ts` (`readCommunityMonthlyCents`, `formatarPreco`). O termo do plano pelo
+  código e o comércio dele continuam (revistos na Etapa 2); o "Voltar" dos termos vai à página
+  inicial.
+- **Cliente da borda:** `checkInstitutionEnrollment` e `confirmInstitutionEnrollment` (15 s,
+  `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel` (a consulta pública do código saiu com a
+  página). No fake: `setInstitutionCheckResult` (padrão: pagável, ecoando o id), `setInstitutionConfirmResult`
   (padrão: `confirmada`) e `calls.institution*`. A loja falsa compartilhada é
   `tests/fakes/fake-member-commerce-store.ts` (chaves pelo `commerceOriginKey`, como a real).
-- Testes: `tests/integration/member-commerce-institution.test.ts`, `tests/unit/codigo-page.test.ts`,
+- Testes: `tests/integration/member-commerce-institution.test.ts`,
   `tests/unit/member-commerce-origin.test.ts`, blocos do lote 14 em `offer.test.ts`,
   `rate-limit-paths.test.ts`, `gateway-client.test.ts` e `member-commerce-postgres.test.ts` (opt-in).
   O bloco do lote 13 de `member-commerce.test.ts` passou a comprar o plano pelo código pela origem da
@@ -2178,3 +2204,45 @@ editável do pagador não prova titularidade da captura. Payments arbitra estorn
 crédito no CAS da origem; `billing.fundingBusy` suspende novas cotações sem apagar prazo/
 recibo histórico. Somente `409 CREDIT_SOURCE_BUSY` com `paymentCreation=not_started`
 libera a intenção como rejeição comprovada; 409 incerto/timeout conserva o despacho.
+
+## Pedido familiar V2 com vários componentes (P1-05, 01/12/2026)
+
+Guia: `docs/implantacao/fase-1/checkout-entrega.md`. Nada disso libera venda: as portas da família
+(P1-02) e do ingresso (P1-16) recusam com 503 e o nome da
+dependência, e o Catalog não cota com `FAMILY_COMMERCE_ENABLED=false`.
+
+- **Código:** serviço em `src/server/checkout-components.ts`; em `src/server/family-order/`, as
+  regras puras (`plan.ts`), o snapshot e o hash (`snapshot.ts`), o store, as portas, os adaptadores
+  do Gateway, a DI e a rota. `payment-creation.ts` é a regra, comum ao checkout antigo, de quando o
+  Payments prova que nada foi criado. Rota interna
+  `POST /api/internal/family-orders/{create,status,select-profiles,attention}` com
+  `FUNNEL_INTERNAL_TOKEN` (a tela é da P1-18).
+- **Migration 0026:** `family_orders` (snapshot gravado uma vez, com sha), `purchased_components`,
+  `component_acceptances` (aceite por componente), `order_charges`, `order_fundings` e
+  `fulfillment_operations` (única por pedido, componente e geração; lease e recibo).
+  **0027:** `order_cycles` (um por cobrança paga da assinatura), `attempted_at`, `review_reason`,
+  `cycle_payment_id` e crédito `pending`.
+- **Webhook:** `handlePaymentWebhook` pergunta primeiro ao pedido (`handlePayment`; `handleClosed`
+  em recusa, vencimento ou fim da assinatura). `adoptPayment` só roda quando nem o pedido nem um
+  lead reconhecem o pagamento. Erro devolve 502 `FAMILY_ORDER_RETRY`. O resto segue o fluxo V1.
+- **Armadilhas:**
+  - **o Payments não manda `cycleAccess` no primeiro `payment.paid` da assinatura.** Não invente
+    campo em teste: use `paymentEvents` das fixtures, conferidos com as classes reais do Payments em
+    `family-order-payments-contract.test.ts`;
+  - toda escrita do pedido passa por `change()` no store (trava do pedido, efeito e `settle` na
+    mesma transação). Estado e operação são **derivados** do que está gravado; não grave à parte;
+  - a geração é a versão da fonte no Members: só nasce com vigência conhecida e só sai depois das
+    anteriores. `REVIEW_REQUIRED` fica em `order_cycles` e não gasta geração;
+  - `pending` com `attempted_at` é resposta perdida, nunca "não cobrada". `beginDispatch` abre a
+    tentativa sob a trava, antes de chamar o Payments;
+  - crédito: grava o pedido, reserva, cobra e só então aplica ou devolve. A decisão segue o
+    financiamento gravado, e pagamento atrasado nunca aplica crédito já encerrado;
+  - `awaiting_payment` vale enquanto houver financiamento em aberto, mesmo com entrega parcial. É
+    isso que impede compra paralela da família;
+  - nunca regravar o snapshot: V2 inválido ou com outro hash vai para `needs_review`;
+  - só 409/422 do Members viram revisão. Outros erros seguem em tentativa e aparecem em `attention`;
+  - o ciclo (30 s) sobe em `server/deps.ts`: crédito, compras vencidas e entregas em lotes de 5.
+- **Testes com banco:** `FAMILY_ORDERS_TEST_DATABASE_URL` (cria um banco novo por bateria) e, no
+  probe `tests/proposta/p1-05.test.ts`, também `ACCESS_RIGHTS_TEST_DATABASE_URL` (o probe sobe o
+  Members completo em outro processo). `FAMILY_ORDERS_TEST_REQUIRED=1` faz faltar a variável
+  reprovar em vez de pular.

@@ -429,22 +429,50 @@ export async function r2PresignGetPrivate(
      * e o cache do navegador, que é pelo endereço, reaproveita o arquivo.
      */
     signingDate?: Date
+    /** Separa o cache CORS de apps com origens diferentes, mantendo o link estável dentro do app. */
+    browserOrigin?: string
   } = {},
 ): Promise<string> {
   const cfg = requirePrivateR2Config()
   return getSignedUrl(
     getClient(cfg),
-    new GetObjectCommand({
-      Bucket: cfg.bucket,
-      Key: normalizeKey(key),
-      ResponseContentDisposition: opts.responseContentDisposition,
-      ResponseCacheControl: opts.responseCacheControl,
-    }),
+    browserOriginGetCommand(
+      new GetObjectCommand({
+        Bucket: cfg.bucket,
+        Key: normalizeKey(key),
+        ResponseContentDisposition: opts.responseContentDisposition,
+        ResponseCacheControl: opts.responseCacheControl,
+      }),
+      opts.browserOrigin,
+    ),
     {
       expiresIn: opts.expiresInSeconds ?? 300,
       ...(opts.signingDate ? { signingDate: opts.signingDate } : {}),
     },
   )
+}
+
+/** A origem integra a URL ANTES da assinatura; o navegador não reutiliza o CORS de outro app. */
+function browserOriginGetCommand(command: GetObjectCommand, origin: string | undefined) {
+  if (!origin) return command
+  const browserOrigin = new URL(origin).origin
+  command.middlewareStack.add(
+    (next) => async (args) => {
+      const request = args.request
+      if (
+        !request ||
+        typeof request !== 'object' ||
+        !('query' in request) ||
+        !request.query ||
+        typeof request.query !== 'object'
+      )
+        throw new Error('Requisição de armazenamento sem consulta serializada.')
+      request.query = { ...request.query, 'x-sz-origin': browserOrigin }
+      return next(args)
+    },
+    { name: 'browserOriginCacheKey', step: 'build' },
+  )
+  return command
 }
 
 // ── UGC (anexos da comunidade/fórum) ─────────────────────────────────────────
@@ -485,7 +513,7 @@ function requireUgcR2Config(): R2UgcConfig {
  * tipo do que foi autorizado (o tamanho deixa de ser "confiança no cliente"). TTL
  * curto. O arquivo grande nunca toca o Next/gateway (teto de 2MB da borda intacto).
  */
-export async function r2PresignPutUgc(input: {
+export interface R2PresignUgcPutInput {
   key: string
   contentType: string
   contentLength: number
@@ -493,27 +521,45 @@ export async function r2PresignPutUgc(input: {
   signingDate?: Date
   /** Arquivos por hash: uma URL de envio não pode substituir conteúdo já confirmado. */
   criarUmaVez?: boolean
-}): Promise<string> {
-  const cfg = requireUgcR2Config()
-  return getSignedUrl(
-    getClient(cfg),
-    new PutObjectCommand({
-      Bucket: cfg.bucket,
-      Key: normalizeKey(input.key),
-      ContentType: input.contentType,
-      ContentLength: input.contentLength,
-      ...(input.criarUmaVez ? { IfNoneMatch: '*' } : {}),
-    }),
-    {
+  /** SHA256 hexadecimal dos bytes enviados, nunca do JSON descomprimido. CORS do bucket UGC deve admitir o cabeçalho. */
+  checksumSha256?: string
+}
+export const UGC_SHA256_CHECKSUM_HEADER = 'x-amz-checksum-sha256'
+export function ugcSha256ChecksumBase64(hex: string): string {
+  if (!/^[a-f0-9]{64}$/.test(hex)) throw new Error('Checksum SHA256 inválido.')
+  return Buffer.from(hex, 'hex').toString('base64')
+}
+/** Mesmo comando/opções da produção, isolados para prova SigV4 real sem rede ou configuração. */
+export function buildUgcPutPresign(bucket: string, input: R2PresignUgcPutInput) {
+  const checksum =
+    input.checksumSha256 === undefined ? undefined : ugcSha256ChecksumBase64(input.checksumSha256)
+  const command = new PutObjectCommand({
+    Bucket: bucket,
+    Key: normalizeKey(input.key),
+    ContentType: input.contentType,
+    ContentLength: input.contentLength,
+    ...(input.criarUmaVez ? { IfNoneMatch: '*' } : {}),
+    ...(checksum ? { ChecksumSHA256: checksum } : {}),
+  })
+  return {
+    command,
+    options: {
       expiresIn: input.expiresInSeconds ?? 300,
       ...(input.signingDate ? { signingDate: input.signingDate } : {}),
       signableHeaders: new Set([
         'content-type',
         'content-length',
         ...(input.criarUmaVez ? ['if-none-match'] : []),
+        ...(checksum ? [UGC_SHA256_CHECKSUM_HEADER] : []),
       ]),
+      ...(checksum ? { unhoistableHeaders: new Set([UGC_SHA256_CHECKSUM_HEADER]) } : {}),
     },
-  )
+  }
+}
+export async function r2PresignPutUgc(input: R2PresignUgcPutInput): Promise<string> {
+  const cfg = requireUgcR2Config(),
+    { command, options } = buildUgcPutPresign(cfg.bucket, input)
+  return getSignedUrl(getClient(cfg), command, options)
 }
 
 /** Leitura autenticada pelo servidor para conferir um upload UGC sem materializar seu corpo. */

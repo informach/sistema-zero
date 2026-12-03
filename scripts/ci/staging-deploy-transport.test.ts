@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
   baselineFailureCode,
+  baselineFailureDiagnostic,
   configuredServiceIds,
   createGitHubApi,
   deriveActivationSha,
@@ -17,6 +18,117 @@ const repositoryUrl = `https://api.github.com/repos/${repository}`
 const prefix = `https://api.github.com/repos/${repository}/actions/`
 const canonicalPrefix = 'https://api.github.com/repositories/123/actions/'
 const metadata = () => response({ id: 123, full_name: repository })
+
+test('GitHub metadata read resumes the exact attempt after a transient 502', async () => {
+  const requested: string[] = [],
+    waits: number[] = []
+  let failures = 0
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      requested.push(url)
+      if (url === repositoryUrl) return metadata()
+      if (failures++ === 0) return response({ private: 'not-evidence' }, '', 502)
+      return response({ jobs: [{ id: 10 }], total_count: 1 })
+    },
+    {
+      sleep: async (delay: number) => {
+        waits.push(delay)
+      },
+    },
+  )
+  expect(await api.listJobs(456, 2, 1)).toEqual({
+    jobs: [{ id: 10 }],
+    totalCount: 1,
+    nextPage: null,
+  })
+  expect(requested).toEqual([
+    repositoryUrl,
+    `${prefix}runs/456/attempts/2/jobs?per_page=100&page=1`,
+    `${prefix}runs/456/attempts/2/jobs?per_page=100&page=1`,
+  ])
+  expect(waits).toEqual([250])
+})
+
+test('GitHub transient retry exhaustion refuses the baseline with final diagnostics and no response body', async () => {
+  const statuses = [502, 503, 504],
+    waits: number[] = [],
+    requested: string[] = []
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      if (url === repositoryUrl) return metadata()
+      requested.push(url)
+      return response({ private: 'private-body-marker' }, '', statuses[requested.length - 1])
+    },
+    {
+      sleep: async (delay: number) => {
+        waits.push(delay)
+      },
+    },
+  )
+  const error = await api.listJobs(456, 2, 1).catch((cause: unknown) => cause)
+  expect(baselineFailureCode(error)).toBe('github-http')
+  expect(baselineFailureDiagnostic(error)).toMatchObject({
+    endpoint: 'attempt-jobs',
+    runId: 456,
+    attempt: 2,
+    page: 1,
+    requestCount: 4,
+    status: 504,
+  })
+  expect(requested).toHaveLength(3)
+  expect(new Set(requested).size).toBe(1)
+  expect(waits).toEqual([250, 1000])
+  expect(JSON.stringify(error)).not.toContain('private-body-marker')
+  expect(JSON.stringify(error)).not.toContain('synthetic-test-token')
+})
+
+test('GitHub permanent, rate-limited and malformed evidence never becomes a successful retry', async () => {
+  for (const status of [401, 403, 404, 429, 501]) {
+    let requests = 0
+    const waits: number[] = [],
+      api = createGitHubApi(
+        repository,
+        'synthetic-test-token',
+        async (url: string) => {
+          if (url === repositoryUrl) return metadata()
+          requests++
+          return response({ private: true }, '', status)
+        },
+        {
+          sleep: async (delay: number) => {
+            waits.push(delay)
+          },
+        },
+      )
+    const error = await api.getRun(456).catch((cause: unknown) => cause)
+    expect(baselineFailureCode(error)).toBe('github-http')
+    expect(requests).toBe(1)
+    expect(waits).toEqual([])
+  }
+  let requests = 0
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async (url: string) => {
+      if (url === repositoryUrl) return metadata()
+      requests++
+      return new Response('not JSON', { status: 200 })
+    },
+    {
+      sleep: async () => {
+        throw new Error('Malformed evidence must not retry')
+      },
+    },
+  )
+  expect(baselineFailureCode(await api.getRun(456).catch((cause: unknown) => cause))).toBe(
+    'github-json',
+  )
+  expect(requests).toBe(1)
+})
 
 test('histórico com mais de mil tentativas preserva as implantações aprovadas antigas', async () => {
   // GitHub devolveu total_count=1117 nas páginas 1..10 e zero na página 11.
@@ -265,14 +377,19 @@ for (const record of [
 }
 
 for (const defect of ['http', 'network', 'json']) {
-  test(`unavailable repository metadata (${defect}) fails closed without retry or raw diagnostics`, async () => {
+  test(`unavailable repository metadata (${defect}) fails closed after bounded reads without raw diagnostics`, async () => {
     const marker = 'synthetic-private-metadata-marker'
     const calls: string[] = []
-    const api = createGitHubApi(repository, 'synthetic-test-token', async (url: string) => {
-      calls.push(url)
-      if (defect === 'network') throw new Error(marker)
-      return defect === 'http' ? response({ marker }, '', 503) : new Response(marker)
-    })
+    const api = createGitHubApi(
+      repository,
+      'synthetic-test-token',
+      async (url: string) => {
+        calls.push(url)
+        if (defect === 'network') throw new Error(marker)
+        return defect === 'http' ? response({ marker }, '', 503) : new Response(marker)
+      },
+      { sleep: async () => {} },
+    )
     const error = await api.getRun(1).catch((error) => error)
     expect(baselineFailureCode(error)).toBe(
       defect === 'http' ? 'github-http' : defect === 'json' ? 'github-json' : 'github-unavailable',
@@ -280,7 +397,7 @@ for (const defect of ['http', 'network', 'json']) {
     expect(error.message).not.toContain(marker)
     expect(error.message).not.toContain('synthetic-test-token')
     await api.listRuns(1).catch(() => undefined)
-    expect(calls).toEqual([repositoryUrl])
+    expect(calls).toEqual(Array(defect === 'http' ? 3 : 1).fill(repositoryUrl))
   })
 }
 
@@ -289,6 +406,77 @@ test('diagnostic codes never trust arbitrary error messages or code fields', () 
     baselineFailureCode(Object.assign(new Error('private marker'), { code: 'github-http' })),
   ).toBe('unexpected')
   expect(baselineFailureCode(null)).toBe('unexpected')
+})
+
+test('falha GitHub conserva diagnóstico HTTP permitido sem corpo, URL ou credencial', async () => {
+  const api = createGitHubApi(repository, 'synthetic-test-token', async (url: string) =>
+    url === repositoryUrl
+      ? metadata()
+      : new Response('synthetic-private-body', {
+          status: 403,
+          headers: {
+            'x-ratelimit-limit': '1000',
+            'x-ratelimit-remaining': '0',
+            'x-ratelimit-reset': '1796076000',
+            'x-ratelimit-resource': 'core',
+            'retry-after': '60',
+            'x-github-request-id': 'AB12:1CD3:4EF5:6789',
+            'x-private': 'synthetic-private-header',
+          },
+        }),
+  )
+  const error = await api.getRun(123).catch((cause) => cause)
+  expect(baselineFailureCode(error)).toBe('github-http')
+  expect(error).toMatchObject({
+    diagnostic: {
+      endpoint: 'workflow-run',
+      status: 403,
+      requestCount: 2,
+      runId: 123,
+      rateLimit: 1000,
+      rateRemaining: 0,
+      rateReset: 1796076000,
+      rateResource: 'core',
+      retryAfterSeconds: 60,
+      requestId: 'AB12:1CD3:4EF5:6789',
+    },
+  })
+  expect(JSON.stringify(error)).not.toContain('synthetic-private')
+  expect(JSON.stringify(error)).not.toContain('synthetic-test-token')
+})
+
+test('diagnóstico rejeita campos externos, formatos inesperados e erros não produzidos pelo adapter', async () => {
+  expect(
+    baselineFailureDiagnostic(
+      Object.assign(new Error('private'), {
+        code: 'github-http',
+        diagnostic: { endpoint: 'repository', status: 403, token: 'private-token' },
+      }),
+    ),
+  ).toBeNull()
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async () =>
+      new Response('', {
+        status: 503,
+        headers: {
+          'x-ratelimit-remaining': '-1',
+          'x-ratelimit-resource': 'private-resource',
+          'retry-after': 'https://private.invalid',
+          'x-github-request-id': 'private-token',
+        },
+      }),
+    { sleep: async () => {} },
+  )
+  const error = await api.getRun(1).catch((cause) => cause)
+  error.diagnostic = { ...error.diagnostic, url: 'https://private.invalid', token: 'private-token' }
+  expect(baselineFailureDiagnostic(error)).toEqual({
+    endpoint: 'repository',
+    status: 503,
+    requestCount: 3,
+  })
+  expect(JSON.stringify(baselineFailureDiagnostic(error))).not.toContain('private')
 })
 
 test('actual checked-in workflow service map is accepted without provider access', () => {

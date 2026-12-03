@@ -36,9 +36,13 @@
 
 [interested, animated voice] Tá vendo? A sua nave está aqui, com o selo Seu desenho da aula. Os dois quadros vêm lado a lado, na mesma imagem. Clique em Fechar.
 
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Estúdio ocupar a tela toda.
+
 [confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
 [confident, clear, unhurried voice] Procure o bloco Criar sprite nave. No fim dele está a imagem nave-falcao-azul.
+
+[confident, clear, unhurried voice] Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois, faça o mesmo para ele voltar.
 
 [confident, clear, unhurried voice] Clique em nave-falcao-azul e escolha minha-nave. A largura 56 e a altura 64 continuam.
 
@@ -92,7 +96,7 @@
 
 [interested, animated voice] A caixa de colisão de 75 por cento continua a mesma: o desenho mudou, e a área que bate nas pedras não.
 
-[upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. A nave agora é a sua, no tamanho certo, e o motor pulsa. Mova a nave e dispare.
+[upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. A nave agora é a sua, do tamanho da nave de antes, e o motor pulsa. Mova a nave e dispare.
 
 [curious] E a minha nave ficou mais fácil de acertar?
 

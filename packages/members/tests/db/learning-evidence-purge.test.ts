@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import { defaultLessonSection } from '@sistemazero/core/learning'
+import { defaultLessonSection, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import { eq, sql as query } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -306,6 +306,95 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
     await Promise.all([holder, save, purge])
     expect(await new DrizzleLearningRepository(db).listEvidence(f.owner, f.lessonId)).toEqual([])
   })
+  test('histórico leva só a referência Pinta completa; arquivo e avaliação continuam na evidência autorizada', async () => {
+    const f = await fixture(),
+      { db } = get(),
+      repo = new DrizzleLearningRepository(db)
+    const requestId = randomUUID(),
+      copyGeneration = randomUUID(),
+      id = randomUUID()
+    const snapshot = {
+      kind: 'pinta-lesson-delivery',
+      version: 1,
+      requestId,
+      copyGeneration,
+      blockRevision: 'r1',
+      source: {
+        itemId: f.blockId,
+        revision: 1,
+        formatVersion: 8,
+        storageKey: pintaLessonDeliveryKey(f.owner.userId, f.blockId, requestId, copyGeneration),
+      },
+    }
+    await db.insert(lessonEvidence).values({
+      id,
+      ...f.owner,
+      lessonId: f.lessonId,
+      blockId: f.blockId,
+      kind: 'studio',
+      revision: 'r1',
+      createdAt: new Date(),
+      payload: { project: snapshot, privateEvaluation: 'somente-no-detalhe-autorizado' },
+    })
+    const first = await repo.listEvidence(f.owner, f.lessonId)
+    expect(first[0]?.payload).toMatchObject({ pintaDocument: snapshot })
+    expect(JSON.stringify(first)).not.toContain('somente-no-detalhe-autorizado')
+    expect((await repo.getEvidence(f.owner, f.lessonId, id))?.payload).toEqual({
+      project: snapshot,
+      privateEvaluation: 'somente-no-detalhe-autorizado',
+    })
+    const otherUser = randomUUID(),
+      otherBlock = randomUUID(),
+      foreign = {
+        ...snapshot,
+        source: {
+          ...snapshot.source,
+          storageKey: pintaLessonDeliveryKey(otherUser, f.blockId, requestId, copyGeneration),
+        },
+      }
+    for (const project of [
+      foreign,
+      {
+        ...snapshot,
+        source: {
+          ...snapshot.source,
+          itemId: otherBlock,
+          storageKey: pintaLessonDeliveryKey(f.owner.userId, otherBlock, requestId, copyGeneration),
+        },
+      },
+      { ...snapshot, version: 2 },
+      { ...snapshot, inlineDocument: 'conteudo-privado-que-nao-pode-aparecer' },
+      { kind: 'studio-project', inlineDocument: 'conteudo-privado-que-nao-pode-aparecer' },
+    ]) {
+      await db
+        .update(lessonEvidence)
+        .set({ payload: { project, privateEvaluation: 'somente-no-detalhe-autorizado' } })
+        .where(eq(lessonEvidence.id, id))
+      const history = await repo.listEvidence(f.owner, f.lessonId)
+      expect(history[0]?.payload).not.toHaveProperty('pintaDocument')
+      expect(JSON.stringify(history)).not.toContain('somente-no-detalhe-autorizado')
+      expect(JSON.stringify(history)).not.toContain('conteudo-privado-que-nao-pode-aparecer')
+    }
+    await db
+      .update(lessonEvidence)
+      .set({ payload: { project: snapshot } })
+      .where(eq(lessonEvidence.id, id))
+    await db.delete(lessonBlocks).where(eq(lessonBlocks.id, f.blockId))
+    expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).toMatchObject({
+      pintaDocument: snapshot,
+    })
+    await db
+      .update(lessonEvidence)
+      .set({ payload: { project: foreign } })
+      .where(eq(lessonEvidence.id, id))
+    expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).not.toHaveProperty(
+      'pintaDocument',
+    )
+    expect(
+      await repo.getEvidence({ userId: randomUUID(), accountId: randomUUID() }, f.lessonId, id),
+    ).toBeNull()
+  })
+
   test('history pages survive removed blocks, handle timestamp ties and fetch payloads only on demand', async () => {
     const f = await fixture(),
       { db } = get(),

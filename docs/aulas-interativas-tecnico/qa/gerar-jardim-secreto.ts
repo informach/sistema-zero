@@ -37,6 +37,8 @@ await gerarPoder({
   quiz: {},
   aulas: jardimAulas,
   idBase: 'fa15ca00',
+  // 02/12/2026: o regador e as flores novos mudaram os exemplos do 2D.
+  revisaoDosExemplos: { '2d': 1 },
   jogoPronto: {
     title: 'Jogue O Jardim Secreto',
     instrucoes: {

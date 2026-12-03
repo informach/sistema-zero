@@ -1,6 +1,13 @@
 'use client'
 
-import { type GallerySubmission, isGallerySubmission } from '@sistemazero/core/learning'
+import type { ConversationSubmissionView } from '@sistemazero/core/conversations'
+
+import {
+  type GallerySubmission,
+  isGallerySubmission,
+  isPintaLessonDelivery,
+  type PintaLessonDelivery,
+} from '@sistemazero/core/learning'
 /**
  * A entrega do Pinta, a do Molda e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a
  * linha não carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do
@@ -8,9 +15,10 @@ import { type GallerySubmission, isGallerySubmission } from '@sistemazero/core/l
  * Estúdio tem `files`. A régua vem do PACOTE (`isPintaAssetLike`) — copiar a lista
  * aqui seria a terceira cópia dos mesmos 7 nomes.
  */
-import { isPintaAssetLike } from '@sistemazero/pinta/assets'
+import { isPintaAssetLike, pintaAssetFromWire } from '@sistemazero/pinta/assets'
 import type { PintaHandle } from '@sistemazero/pinta/lesson'
 import type { EditableStudioProject, StudioHandle } from '@sistemazero/studio'
+import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -24,12 +32,13 @@ import {
   MessageSquare,
   Minimize2,
 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { refreshProfessorCounts } from '@/components/admin/professor-counts-store'
 import { SpokenChip } from '@/components/admin/spoken-chip'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { PintaEmbed } from '@/components/pinta/pinta-embed'
+import { PintaSubmissionDocument } from '@/components/pinta/pinta-submission-document'
 import { GallerySubmissionViewer } from '@/components/professor/gallery-submission-viewer'
 import { MoldaSubmissionCard } from '@/components/professor/molda-submission-card'
 import { StudioEmbed } from '@/components/studio/studio-embed'
@@ -75,8 +84,14 @@ function downloadMoldaJson(scene: unknown): void {
   URL.revokeObjectURL(url)
 }
 
-function downloadProjectJson(project: EditableStudioProject): void {
-  const name = (project as { name?: string }).name ?? 'projeto'
+async function downloadProjectJson(raw: unknown): Promise<void> {
+  const project = await prepareEditableStudioProject(raw).catch(() => null)
+  if (!project) {
+    toast.error('Não consegui conferir o projeto completo deste envio.')
+    return
+  }
+  const name = project.name || 'projeto'
+
   const safe = name.replace(/[^\w.-]+/g, '-').slice(0, 60) || 'projeto'
   const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
@@ -90,6 +105,8 @@ function downloadProjectJson(project: EditableStudioProject): void {
 }
 
 interface Props {
+  /** Private review selected from a factual conversation header. */
+  conversationId?: string
   open: boolean
   onClose: () => void
   /** Bloco + aluno da entrega — o detalhe vem do endpoint por-bloco existente. */
@@ -122,24 +139,48 @@ function gallerySnapshot(value: unknown): GallerySubmission | null {
  * (overlay CSS — o modal ocupa quase a tela p/ o professor ter espaço; mais confiável
  * que a Fullscreen API do browser com o iframe do preview).
  */
-export function StudioSubmissionViewer({
+export function StudioSubmissionViewer(props: Props) {
+  return (
+    <StudioSubmissionContent
+      key={props.conversationId ?? `${props.blockId}:${props.userId}`}
+      {...props}
+    />
+  )
+}
+
+function StudioSubmissionContent({
+  conversationId,
   open,
   onClose,
   blockId,
   userId,
   studentName,
   responsible,
-  audience,
-  courseId,
-  lessonId,
-  lessonTitle,
   onNext,
   nextLabel,
 }: Props) {
   const [loading, setLoading] = useState(false)
-  const [detail, setDetail] = useState<StudioSubmissionDetailView | null>(null)
+  const [detail, setDetail] = useState<(StudioSubmissionDetailView & { revision?: string }) | null>(
+    null,
+  )
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const activeLoad = useRef<AbortController | null>(null)
+  const nativeBase = conversationId
+    ? `/api/members/teacher-threads/${encodeURIComponent(conversationId)}/submission`
+    : null
+  const [studioProject, setStudioProject] = useState<EditableStudioProject | null>(null)
   const [previousGallery, setPreviousGallery] = useState<GallerySubmission | null>(null)
   const gallery = gallerySnapshot(detail?.project)
+  const raw = detail?.project
+  const nativePinta = isPintaLessonDelivery(raw) ? raw : null
+  const newerPinta =
+    raw &&
+    typeof raw === 'object' &&
+    'kind' in raw &&
+    raw.kind === 'pinta-lesson-delivery' &&
+    !nativePinta
+  const legacyPinta = useMemo(() => pintaAssetFromWire(detail?.project), [detail?.project])
+  const [previousPinta, setPreviousPinta] = useState<PintaLessonDelivery | null>(null)
   const [maximized, setMaximized] = useState(false)
   // "Já conferi": o estado vive aqui (e não só no detalhe recarregado) p/ o botão
   // responder na hora — a lista atrás só recarrega quando o professor fecha.
@@ -155,27 +196,43 @@ export function StudioSubmissionViewer({
   // Extraído do effect: o "Restaurar versão anterior" recarrega o detalhe sem
   // fechar o dialog. Devolve o cancelador do padrão `active`.
   const load = useCallback(() => {
-    let active = true
+    activeLoad.current?.abort()
+    const controller = new AbortController()
+    activeLoad.current = controller
     setLoading(true)
-    apiGet<StudioSubmissionDetailView>(
-      `/api/members/blocks/${blockId}/studio-submissions/${userId}`,
+    setLoadError(null)
+    apiGet<StudioSubmissionDetailView & { revision?: string }>(
+      nativeBase ?? `/api/members/blocks/${blockId}/studio-submissions/${userId}`,
+      { signal: controller.signal },
     )
-      .then((res) => {
-        if (!active) return
+      .then(async (res) => {
+        if (nativeBase && !res.revision)
+          throw new Error('Não conseguimos conferir a versão desta entrega.')
+        const raw = res.project
+        const recognized =
+          isGallerySubmission(raw) ||
+          isMoldaSceneLike(raw) ||
+          isPintaLessonDelivery(raw) ||
+          isPintaAssetLike(raw) ||
+          (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
+        const prepared = recognized ? null : await prepareEditableStudioProject(raw)
+        if (controller.signal.aborted) return
+        setStudioProject(prepared)
         setDetail(res)
         setPreviousGallery(null)
+        setPreviousPinta(null)
         setReviewed(res.reviewed)
       })
       .catch((err) => {
-        if (active) toast.error((err as ApiError).message ?? 'Não conseguimos abrir o projeto.')
+        if (!controller.signal.aborted)
+          setLoadError((err as ApiError).message ?? 'Não conseguimos abrir o projeto.')
       })
       .finally(() => {
-        if (active) setLoading(false)
+        if (!controller.signal.aborted) setLoading(false)
       })
-    return () => {
-      active = false
-    }
-  }, [blockId, userId])
+    return () => controller.abort()
+  }, [blockId, userId, nativeBase])
+  useEffect(() => () => activeLoad.current?.abort(), [])
 
   useEffect(() => {
     if (!open) return
@@ -193,15 +250,28 @@ export function StudioSubmissionViewer({
     const next = !reviewed
     setReviewing(true)
     try {
-      await apiSend(`/api/members/studio-submissions/${blockId}/${userId}/review`, 'POST', {
-        reviewed: next,
-      })
-      setReviewed(next)
+      if (nativeBase) {
+        if (!detail?.revision) throw new Error('Abra novamente a entrega para conferir a versão.')
+        const updated = await apiSend<ConversationSubmissionView>(`${nativeBase}/review`, 'POST', {
+          expectedRevision: detail.revision,
+          reviewed: next,
+        })
+        setDetail(updated)
+        setReviewed(updated.reviewed)
+      } else {
+        await apiSend(`/api/members/studio-submissions/${blockId}/${userId}/review`, 'POST', {
+          reviewed: next,
+        })
+        setReviewed(next)
+      }
       toast.success(next ? 'Marcado como visto.' : 'O visto foi tirado.')
       // Sem isto o número de pendentes da barra lateral mente por até 60s.
       refreshProfessorCounts()
     } catch (err) {
-      toast.error((err as ApiError).message ?? 'Não conseguimos salvar o visto. Tente de novo.')
+      toast.error(
+        (err as ApiError).message ?? 'Não conseguimos confirmar o visto. Atualizamos a entrega.',
+      )
+      if (nativeBase) load()
     } finally {
       setReviewing(false)
     }
@@ -211,9 +281,12 @@ export function StudioSubmissionViewer({
   async function downloadPrevious(): Promise<void> {
     try {
       const prev = await apiGet<StudioSubmissionPreviousView>(
-        `/api/members/blocks/${blockId}/studio-submissions/${userId}/previous`,
+        nativeBase
+          ? `${nativeBase}/previous`
+          : `/api/members/blocks/${blockId}/studio-submissions/${userId}/previous`,
       )
-      if (isGallerySubmission(prev.project)) setPreviousGallery(prev.project)
+      if (isPintaLessonDelivery(prev.project)) setPreviousPinta(prev.project)
+      else if (isGallerySubmission(prev.project)) setPreviousGallery(prev.project)
       else if (isPintaAssetLike(prev.project)) downloadPintaJson(prev.project)
       else if (isMoldaSceneLike(prev.project)) downloadMoldaJson(prev.project)
       else downloadProjectJson(prev.project)
@@ -242,16 +315,27 @@ export function StudioSubmissionViewer({
       onConfirm: async () => {
         setRestoring(true)
         try {
-          await apiSend(
-            `/api/members/studio-submissions/${blockId}/${userId}/restore-previous`,
-            'POST',
-          )
+          if (nativeBase) {
+            if (!detail?.revision)
+              throw new Error('Abra novamente a entrega para conferir a versão.')
+            await apiSend<ConversationSubmissionView>(`${nativeBase}/restore`, 'POST', {
+              expectedRevision: detail.revision,
+            })
+          } else
+            await apiSend(
+              `/api/members/studio-submissions/${blockId}/${userId}/restore-previous`,
+              'POST',
+            )
           toast.success('Versão anterior restaurada.')
           // O swap pode fechar a pendência na fila (submitted_at volta no tempo).
           refreshProfessorCounts()
           load()
         } catch (err) {
-          toast.error((err as ApiError).message ?? 'Não conseguimos restaurar a versão anterior.')
+          toast.error(
+            (err as ApiError).message ??
+              'Não conseguimos confirmar a restauração. Atualizamos a entrega.',
+          )
+          if (nativeBase) load()
         } finally {
           setRestoring(false)
         }
@@ -267,7 +351,12 @@ export function StudioSubmissionViewer({
       // Maximizado: quase tela cheia (mais espaço p/ o Estúdio); normal: modal largo.
       className={maximized ? 'h-[96dvh] max-h-[96dvh] w-[98vw] max-w-none' : 'max-w-7xl'}
     >
-      {loading || !detail ? (
+      {loadError ? (
+        <Card className="space-y-3 p-4">
+          <p role="alert">{loadError}</p>
+          <Button onClick={() => load()}>Tentar novamente</Button>
+        </Card>
+      ) : loading || !detail ? (
         <Card className="py-8 text-center text-muted-foreground">
           <Spinner className="mx-auto" />
         </Card>
@@ -298,7 +387,9 @@ export function StudioSubmissionViewer({
                 {maximized ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
                 {maximized ? 'Restaurar' : 'Tela cheia'}
               </Button>
-              {isGallerySubmission(detail.project) ? null : isPintaAssetLike(detail.project) ? (
+              {isGallerySubmission(detail.project) || nativePinta ? null : isPintaAssetLike(
+                  detail.project,
+                ) ? (
                 <Button
                   variant="outline"
                   size="sm"
@@ -358,9 +449,18 @@ export function StudioSubmissionViewer({
             <GallerySubmissionViewer
               key={`previous:${previousGallery.requestId}`}
               snapshot={previousGallery}
-              blockId={blockId}
-              userId={userId}
+              {...(conversationId ? { conversationId } : { blockId, userId })}
               previous
+            />
+          )}
+          {previousPinta && (
+            <PintaSubmissionDocument
+              snapshot={previousPinta}
+              scope={
+                conversationId
+                  ? { kind: 'conversation_submission', conversationId, userId, version: 'previous' }
+                  : { kind: 'submission', blockId, userId, version: 'previous' }
+              }
             />
           )}
           {/* Recado opcional que quem enviou escreveu junto com o projeto. */}
@@ -376,12 +476,9 @@ export function StudioSubmissionViewer({
 
           {/* Canal de RETORNO: os recados com quem enviou (erro, correção, "resolvido"). */}
           <TeacherThreadPanel
+            key={`${userId}:${blockId}`}
             userId={userId}
             blockId={blockId}
-            audience={audience}
-            courseId={courseId}
-            lessonId={lessonId}
-            title={lessonTitle}
             studentName={studentName}
           />
 
@@ -395,25 +492,37 @@ export function StudioSubmissionViewer({
             <GallerySubmissionViewer
               key={`${userId}:${blockId}:${gallery.requestId}`}
               snapshot={gallery}
-              blockId={blockId}
-              userId={userId}
+              {...(conversationId ? { conversationId } : { blockId, userId })}
             />
-          ) : isPintaAssetLike(detail.project) ? (
+          ) : nativePinta ? (
+            <PintaSubmissionDocument
+              snapshot={nativePinta}
+              scope={
+                conversationId
+                  ? { kind: 'conversation_submission', conversationId, userId }
+                  : { kind: 'submission', blockId, userId }
+              }
+            />
+          ) : legacyPinta ? (
             <PintaEmbed
-              key={`${userId}:${blockId}:${detail.submittedAt}`}
-              initialAsset={detail.project as never}
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
+              initialAsset={legacyPinta}
               handleRef={pintaViewerRef}
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
             />
+          ) : newerPinta ? (
+            <p role="alert">
+              Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.
+            </p>
           ) : isMoldaSceneLike(detail.project) ? (
             <MoldaSubmissionCard
-              key={`${userId}:${blockId}:${detail.submittedAt}`}
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
               project={detail.project}
             />
-          ) : (
+          ) : studioProject ? (
             <StudioEmbed
-              key={`${userId}:${blockId}:${detail.submittedAt}`}
-              initialProject={detail.project}
+              key={`${userId}:${blockId}:${detail.revision ?? detail.submittedAt}`}
+              initialProject={studioProject}
               handleRef={viewerRef}
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
               features={{
@@ -424,6 +533,10 @@ export function StudioSubmissionViewer({
                 extensions: false,
               }}
             />
+          ) : (
+            <p role="alert">
+              Não consegui conferir o projeto completo deste envio. A cópia foi mantida.
+            </p>
           )}
         </div>
       )}

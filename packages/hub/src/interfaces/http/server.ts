@@ -11,7 +11,9 @@ import { buildErrorResponse } from './error-handler'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accountDeletionRoutes } from './routes/account-deletion.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
+import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { type AttachmentsRoutesDeps, attachmentsRoutes } from './routes/attachments.routes'
+import { generalModerationDeliveryRoutes } from './routes/general-moderation-delivery.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institution.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
@@ -20,13 +22,17 @@ import { type ReactionsRoutesDeps, reactionsRoutes } from './routes/reactions.ro
 import { type ReportRoutesDeps, reportRoutes } from './routes/report.routes'
 import { type ShowcaseRoutesDeps, showcaseRoutes } from './routes/showcase.routes'
 import { type SpacesRoutesDeps, spacesRoutes } from './routes/spaces.routes'
+import { subjectReportRoutes } from './routes/subject-report.routes'
 import { type ThreadsRoutesDeps, threadsRoutes } from './routes/threads.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
+import { weeklyParentReportGamesRoutes } from './routes/weekly-parent-report-games.routes'
 
 export interface HttpDeps {
   env: Env
   logger: Logger
   accountDeletionFence: AccountDeletionFence
+  /** P1-02/A6: par Hub da remoção adulta V2 (só com o Auth configurado). */
+  adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
   readiness: ReadinessProbe
   spaces: SpacesRoutesDeps
@@ -40,6 +46,9 @@ export interface HttpDeps {
   webhooks: WebhooksRoutesDeps
   /** S2S direto members→hub (HMAC) — report dos pais. */
   internal: InternalRoutesDeps
+  subjectReport?: Parameters<typeof subjectReportRoutes>[0]
+  weeklyParentReportGames?: Parameters<typeof weeklyParentReportGamesRoutes>[0]
+  moderationDelivery?: Parameters<typeof generalModerationDeliveryRoutes>[0]
   /** O mural de cada instituição (lote 17): a sincronização e a moderação da instituição. */
   institution: InstitutionRoutesDeps
 }
@@ -121,9 +130,21 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.admin.internalToken,
       }),
     )
+    .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
     .use(webhooksRoutes(deps.webhooks))
     .use(internalRoutes(deps.internal))
+    .use(deps.subjectReport ? subjectReportRoutes(deps.subjectReport) : new Elysia())
+    .use(
+      deps.weeklyParentReportGames
+        ? weeklyParentReportGamesRoutes(deps.weeklyParentReportGames)
+        : new Elysia(),
+    )
+    .use(
+      deps.moderationDelivery
+        ? generalModerationDeliveryRoutes(deps.moderationDelivery)
+        : new Elysia(),
+    )
     .use(institutionRoutes(deps.institution))
 }

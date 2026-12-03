@@ -1,19 +1,9 @@
-import {
-  isLegacyMaterialLesson,
-  isVideoOnlySection,
-  lessonCompletionRequirements,
-} from '@sistemazero/core/learning'
-import {
-  CertificateGateNotIssuedError,
-  LessonComingSoonError,
-  LessonNotFoundError,
-  MoldaGateNotSubmittedError,
-  PintaGateNotSubmittedError,
-  QuizGateNotPassedError,
-  StudioGateNotSubmittedError,
-} from '../../domain/course/course.errors'
+import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { isSubmissionBlockKind } from '../../domain/course/lesson-block'
-import { LearningGateError, SectionGateError } from '../../domain/learning/learning.errors'
+import {
+  assertLessonRequirements,
+  learningLessonRequirements,
+} from '../../domain/learning/lesson-completion'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repository.port'
@@ -22,6 +12,7 @@ import { computeProgress } from '../../domain/progress/progress'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AwardGamificationService } from '../gamification/award-gamification.service'
 import type { LearningService } from '../learning/learning.service'
+import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { assertLessonUnlockedFromState } from '../lesson-locking/lesson-locking'
 import { type LessonCompleteView, toCourseProgressView } from '../mappers/views'
 
@@ -46,6 +37,7 @@ export class MarkLessonCompleteService {
   ) {}
 
   async execute(
+    subject: LearnerGateSubject,
     userId: string,
     lessonId: string,
     privileged = false,
@@ -95,56 +87,20 @@ export class MarkLessonCompleteService {
       const sectionProgress =
         privileged || learning.legacyLayout
           ? undefined
-          : await this.learning.sections.read({ userId, accountId: accountId ?? userId }, lesson, {
-              settle: 'all',
-            })
-      const requirements = lessonCompletionRequirements({
+          : await this.learning.gate.read(subject, lesson, { settle: 'all' })
+      const requirements = learningLessonRequirements(
+        lesson,
+        {
+          structure: learning,
+          learning: learning.progress,
+          quizzes: quizStates,
+          submissions: studioStates,
+          certificateIssued,
+          lessonCompleted: false,
+        },
         sectionProgress,
-        videoBlockIds: learning.legacyLayout
-          ? learning.sections
-              .filter((s) => isVideoOnlySection(s, lesson.blocks))
-              .flatMap((s) => s.completion?.blockIds ?? [])
-          : [],
-        materialBlockIds:
-          learning.legacyLayout && isLegacyMaterialLesson(lesson.blocks)
-            ? lesson.blocks.filter((b) => b.kind === 'ebook').map((b) => b.id)
-            : [],
-        completed: false,
-        sections: learning.sections,
-        learningProgress: learning.progress,
-        blocks: lesson.blocks.map((b) => ({
-          ...b,
-          blockRevision: b.contentRevision,
-          quizState: { passed: quizStates.get(b.id)?.everPassed ?? false },
-          studioState: { submitted: studioStates.has(b.id) },
-          pintaState: { submitted: studioStates.has(b.id) },
-          moldaState: { submitted: studioStates.has(b.id) },
-          certificateState: { issued: certificateIssued },
-        })),
-      })
-      const missing = requirements.find((r) => !r.complete)
-      if (missing) {
-        switch (missing.reason) {
-          case 'SECTION_GATE_INCOMPLETE':
-          case 'VIDEO_GATE_NOT_WATCHED':
-          case 'MATERIAL_GATE_NOT_ACCESSED':
-            throw new SectionGateError()
-          case 'LESSON_COMING_SOON':
-            throw new LessonComingSoonError()
-          case 'LEARNING_GATE_INCOMPLETE':
-            throw new LearningGateError()
-          case 'QUIZ_GATE_NOT_PASSED':
-            throw new QuizGateNotPassedError()
-          case 'STUDIO_GATE_NOT_SUBMITTED':
-            throw new StudioGateNotSubmittedError()
-          case 'PINTA_GATE_NOT_SUBMITTED':
-            throw new PintaGateNotSubmittedError()
-          case 'MOLDA_GATE_NOT_SUBMITTED':
-            throw new MoldaGateNotSubmittedError()
-          case 'CERTIFICATE_GATE_NOT_ISSUED':
-            throw new CertificateGateNotIssuedError()
-        }
-      }
+      )
+      assertLessonRequirements(requirements)
     }
 
     await this.progress.markComplete(userId, lessonId, lesson.courseId, this.clock())

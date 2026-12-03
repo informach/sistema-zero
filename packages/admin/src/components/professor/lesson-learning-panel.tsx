@@ -8,8 +8,6 @@ import type {
 import {
   castText,
   evaluateExperimentation,
-  NAVE_FOGO,
-  onionFireLength,
   quantos,
   readExperimentSession,
   type SceneId,
@@ -74,31 +72,12 @@ function complementoDaMontagem(scene: SceneId, state: SceneState): string[] {
         `Desenhar o Dino ${state.render.loop ? 'a cada quadro' : 'só no começo'}`,
         `Limpar a tela antes ${state.render.erase ? 'ligado' : 'desligado'}`,
       ]
-    case 'frames':
-      return [`${quantos(state.animation.swaps, 'troca', 'trocas')} de quadro até agora`]
-    case 'onion-skin':
-      return [
-        `fogo 2 com ${quantos(onionFireLength(state.animation.shift), 'quadradinho', 'quadradinhos')} (o fogo 1 tem ${NAVE_FOGO.pequeno})`,
-      ]
+
     case 'cleanup':
       return [quantos(state.crowd.removed, 'removido', 'removidos')]
     case 'lives':
       return [`fio da vida ${state.lifeline.onHit ? 'ligado' : 'desligado'}`]
-    case 'group-loop':
-      return [`${state.hunt.looked.length} de 3 olhados`]
-    case 'enemy-type':
-      return [quantos(state.blueprint.born, 'nascido', 'nascidos')]
-    case 'entity-state':
-      return [`o estado mora ${state.brains.shared ? 'no jogo' : 'em cada torre'}`]
-    case 'camera-3d':
-      return [`menos cores já vistas de uma vez: ${state.orbit.fewest}`]
-    case 'pick-ray':
-      return [
-        `mira em ${state.ray.x}, ${state.ray.y}`,
-        quantos(state.ray.hits.length, 'caixa já acertada', 'caixas já acertadas'),
-      ]
-    case 'shading':
-      return [`sombra e luz ${state.light.shade ? 'ligadas' : 'desligadas'}`]
+
     default:
       return []
   }
@@ -192,17 +171,10 @@ function answerLines(
   return lines
 }
 
-export function LessonLearningPanel({
-  lessonId,
-  userId,
-  accountId,
-  sectionId,
-}: {
-  lessonId: string
-  userId: string
-  accountId: string
-  sectionId?: string
-}) {
+type PanelSource = { conversationId: string; sectionId?: string }
+export function LessonLearningPanel(source: PanelSource) {
+  const { sectionId } = source
+  const reportPath = `/api/members/teacher-threads/${encodeURIComponent(source.conversationId)}/learning-report`
   const [open, setOpen] = useState(false)
   const [report, setReport] = useState<LessonLearningReport | null>(null)
   const [error, setError] = useState('')
@@ -213,8 +185,7 @@ export function LessonLearningPanel({
     let active = true
     setReport(null)
     setError('')
-    const search = new URLSearchParams({ userId, accountId })
-    apiGet<LessonLearningReport>(`/api/members/lessons/${lessonId}/learning-report?${search}`)
+    apiGet<LessonLearningReport>(reportPath)
       .then((value) => {
         if (active) setReport(value)
       })
@@ -227,7 +198,7 @@ export function LessonLearningPanel({
     return () => {
       active = false
     }
-  }, [open, lessonId, userId, accountId, retry])
+  }, [open, reportPath, retry])
 
   return (
     <section className="rounded-xl border border-border p-3">
@@ -405,10 +376,9 @@ export function LessonLearningPanel({
                 )
               })}
               <LessonEvidenceHistory
-                key={`${lessonId}:${accountId}:${userId}`}
-                lessonId={lessonId}
-                userId={userId}
-                accountId={accountId}
+                key={reportPath}
+                conversationId={source.conversationId}
+                userId={report.userId}
                 initial={{
                   items: report.evidence ?? [],
                   nextCursor: report.evidenceNextCursor ?? null,

@@ -74,34 +74,8 @@ describe('blocos comerciais na área dos pais', () => {
   })
 })
 
-// Lote 14 (Famílias e Escolas, 29/11/2026): a inscrição pelo código é só do responsável.
-describe('lote 14: a inscrição pelo código na área dos pais', () => {
-  const parent = { kind: 'parent', sessionId: 'session', authenticatedAt: 1 } as const
-  const child = {
-    kind: 'student',
-    sessionId: 'session',
-    deviceId: 'device',
-    grantId: 'grant',
-  } as const
-  test.each([
-    '/api/codigo/conta',
-    '/api/codigo/inscricoes',
-    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001',
-    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/crianca',
-    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/encerrar',
-    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/plano-existente',
-    // Lote 16: o aceite do plano de cortesia.
-    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/cortesia',
-  ])('%s: o responsável alcança, a criança não', (path) => {
-    for (const method of ['GET', 'POST']) {
-      expect(kidsMayUseBff(parent, path, method, 'parent')).toBe(true)
-      expect(kidsMayUseBff(child, path, method, 'child')).toBe(false)
-    }
-  })
-})
-
-// Lote 17 (Famílias e Escolas, 29/11/2026): as duas rotas novas do BFF, sem mudar a política.
-describe('lote 17: os murais da criança e a autorização do mural na área dos pais', () => {
+// Lote 17 (Famílias e Escolas, 29/11/2026): a rota dos murais da criança, sem mudar a política.
+describe('lote 17: os murais da criança', () => {
   const parent = { kind: 'parent', sessionId: 'session', authenticatedAt: 1 } as const
   const child = {
     kind: 'student',
@@ -112,10 +86,5 @@ describe('lote 17: os murais da criança e a autorização do mural na área dos
   test('GET /api/hub/my-walls: a criança alcança, o responsável não', () => {
     expect(kidsMayUseBff(child, '/api/hub/my-walls', 'GET', 'child')).toBe(true)
     expect(kidsMayUseBff(parent, '/api/hub/my-walls', 'GET', 'parent')).toBe(false)
-  })
-  test('POST /api/codigo/inscricoes/:id/mural: o responsável alcança, a criança não', () => {
-    const path = '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/mural'
-    expect(kidsMayUseBff(parent, path, 'POST', 'parent')).toBe(true)
-    expect(kidsMayUseBff(child, path, 'POST', 'child')).toBe(false)
   })
 })

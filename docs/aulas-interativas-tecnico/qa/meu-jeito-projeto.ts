@@ -73,8 +73,11 @@ export const JEITO_GABARITO = {
   fraseOriginal: 'Boa viagem, comandante!',
   frase: 'Voei com a minha nave do meu jeito!',
   descricaoOriginalComeco: 'Nave Contra Asteroides. Enter começa.',
+  /** A descrição do palco da Nave, inteira (a etapa `descricao` reprova se a base mudar). */
+  descricaoOriginal:
+    'Nave Contra Asteroides. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 asteroides antes de perder as três vidas. Asteroides que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.',
   descricao:
-    'Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.',
+    'Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.',
 } as const
 
 /** As regras de tamanho que o curso conserva (a nave e a pedra do jogo base, com as caixas). */
@@ -131,8 +134,8 @@ const MUDANCAS: Record<Exclude<JeitoEtapa, 'nave'>, (f: string) => string> = {
     trocar(f, `${ANIMA_PEDRA}\n`, `${ANIMA_PEDRA}\n${RECUO_RELOGIO}${CAIXA_PEDRA}\n`),
   descricao: (f) => {
     const original = /SZGame2D\.setStageDescription\(("(?:[^"\\]|\\.)*")\);/.exec(f)?.[1]
-    if (!original?.startsWith(`"${JEITO_GABARITO.descricaoOriginalComeco}`))
-      throw new Error('A descrição do palco da Nave mudou: ajuste a etapa descricao')
+    if (original !== JSON.stringify(JEITO_GABARITO.descricaoOriginal))
+      throw new Error('A descrição do palco da Nave mudou: ajuste JEITO_GABARITO.descricaoOriginal')
     return trocar(
       f,
       `SZGame2D.setStageDescription(${original});`,
@@ -264,7 +267,7 @@ export function desenhoInicialDaNave(): unknown {
   return desenhoInicial('pixel-sprite', QUADRO_NAVE, VAGA_NAVE, ANIMACAO_NAVE, ID_DESENHO.nave)
 }
 
-/** O desenho inicial da pedra (Aulas 4 e 5): vetor, quadro 64 × 64, dois quadros em `girando`. */
+/** O desenho inicial da pedra (Aulas 4 e 5): vetor, quadro 64 × 64, dois quadros em `chamas`. */
 export function desenhoInicialDaPedra(): unknown {
   return desenhoInicial('vector-sprite', QUADRO_PEDRA, VAGA_PEDRA, ANIMACAO_PEDRA, ID_DESENHO.pedra)
 }

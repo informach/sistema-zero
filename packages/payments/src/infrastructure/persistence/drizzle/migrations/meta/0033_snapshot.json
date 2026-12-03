@@ -1,6 +1,6 @@
 {
-  "id": "8a116c07-7b78-48d9-9eaa-8b8415b9aab6",
-  "prevId": "a63e1bc8-03dc-490c-987e-8938f401b60a",
+  "id": "c0011740-d8c5-4a60-be06-1d97150e2c5d",
+  "prevId": "f3f6c81d-89bb-46a8-9c1f-12a37e068938",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -69,26 +69,14 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "payments.entitlement_source_heads": {
-      "name": "entitlement_source_heads",
+    "payments.credit_applications": {
+      "name": "credit_applications",
       "schema": "payments",
       "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
+        "id": {
+          "name": "id",
           "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
+          "primaryKey": true,
           "notNull": true
         },
         "consumer_id": {
@@ -97,15 +85,39 @@
           "primaryKey": false,
           "notNull": true
         },
-        "content_hash": {
-          "name": "content_hash",
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "order_id": {
+          "name": "order_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true
         },
@@ -116,70 +128,80 @@
           "notNull": true
         }
       },
-      "indexes": {},
-      "foreignKeys": {
-        "entitlement_source_heads_source_kind_source_id_source_version_entitlement_source_snapshots_source_kind_source_id_source_version_fk": {
-          "name": "entitlement_source_heads_source_kind_source_id_source_version_entitlement_source_snapshots_source_kind_source_id_source_version_fk",
-          "tableFrom": "entitlement_source_heads",
-          "columnsFrom": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "tableTo": "entitlement_source_snapshots",
-          "schemaTo": "payments",
-          "columnsTo": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "entitlement_source_heads_source_kind_source_id_pk": {
-          "name": "entitlement_source_heads_source_kind_source_id_pk",
+      "indexes": {
+        "credit_applications_operation_uq": {
+          "name": "credit_applications_operation_uq",
           "columns": [
-            "source_kind",
-            "source_id"
-          ]
+            {
+              "expression": "consumer_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "credit_applications_account_idx": {
+          "name": "credit_applications_account_idx",
+          "columns": [
+            {
+              "expression": "consumer_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "state",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "entitlement_source_head_version": {
-          "name": "entitlement_source_head_version",
-          "value": "\"payments\".\"entitlement_source_heads\".\"source_version\" between 1 and 9007199254740991"
+        "credit_applications_state_check": {
+          "name": "credit_applications_state_check",
+          "value": "\"payments\".\"credit_applications\".\"state\" in ('reserved', 'applied', 'released', 'reversed', 'refused')"
         },
-        "entitlement_source_head_hashes": {
-          "name": "entitlement_source_head_hashes",
-          "value": "\"payments\".\"entitlement_source_heads\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"payments\".\"entitlement_source_heads\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$'"
+        "credit_applications_amount_check": {
+          "name": "credit_applications_amount_check",
+          "value": "\"payments\".\"credit_applications\".\"amount_cents\" > 0"
         }
       },
       "isRLSEnabled": false
     },
-    "payments.entitlement_source_snapshots": {
-      "name": "entitlement_source_snapshots",
+    "payments.credit_ledger_entries": {
+      "name": "credit_ledger_entries",
       "schema": "payments",
       "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
+        "id": {
+          "name": "id",
           "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
+          "primaryKey": true,
           "notNull": true
         },
         "consumer_id": {
@@ -188,79 +210,132 @@
           "primaryKey": false,
           "notNull": true
         },
-        "event_id": {
-          "name": "event_id",
+        "account_id": {
+          "name": "account_id",
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
         },
-        "content_hash": {
-          "name": "content_hash",
+        "kind": {
+          "name": "kind",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "application_id": {
+          "name": "application_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reference": {
+          "name": "reference",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "body": {
-          "name": "body",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "captured_at": {
-          "name": "captured_at",
+        "created_at": {
+          "name": "created_at",
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "entitlement_source_snapshots_source_kind_source_id_source_version_pk": {
-          "name": "entitlement_source_snapshots_source_kind_source_id_source_version_pk",
+      "indexes": {
+        "credit_ledger_issue_reference_uq": {
+          "name": "credit_ledger_issue_reference_uq",
           "columns": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "entitlement_source_snapshots_event_id_unique": {
-          "name": "entitlement_source_snapshots_event_id_unique",
-          "columns": [
-            "event_id"
+            {
+              "expression": "consumer_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "reference",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
           ],
-          "nullsNotDistinct": false
+          "isUnique": true,
+          "where": "\"payments\".\"credit_ledger_entries\".\"kind\" = 'issued'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "credit_ledger_application_kind_uq": {
+          "name": "credit_ledger_application_kind_uq",
+          "columns": [
+            {
+              "expression": "application_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"payments\".\"credit_ledger_entries\".\"application_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "credit_ledger_account_idx": {
+          "name": "credit_ledger_account_idx",
+          "columns": [
+            {
+              "expression": "consumer_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "entitlement_source_snapshot_kind": {
-          "name": "entitlement_source_snapshot_kind",
-          "value": "\"payments\".\"entitlement_source_snapshots\".\"source_kind\" in ('payment','subscription')"
+        "credit_ledger_kind_check": {
+          "name": "credit_ledger_kind_check",
+          "value": "\"payments\".\"credit_ledger_entries\".\"kind\" in ('issued', 'applied', 'reversed')"
         },
-        "entitlement_source_snapshot_version": {
-          "name": "entitlement_source_snapshot_version",
-          "value": "\"payments\".\"entitlement_source_snapshots\".\"source_version\" between 1 and 9007199254740991"
+        "credit_ledger_amount_check": {
+          "name": "credit_ledger_amount_check",
+          "value": "\"payments\".\"credit_ledger_entries\".\"amount_cents\" > 0"
         },
-        "entitlement_source_snapshot_hashes": {
-          "name": "entitlement_source_snapshot_hashes",
-          "value": "\"payments\".\"entitlement_source_snapshots\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"payments\".\"entitlement_source_snapshots\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "entitlement_source_snapshot_body": {
-          "name": "entitlement_source_snapshot_body",
-          "value": "(jsonb_typeof(\"payments\".\"entitlement_source_snapshots\".\"body\")='object' and \"payments\".\"entitlement_source_snapshots\".\"body\"->'version'='1'::jsonb and octet_length(\"payments\".\"entitlement_source_snapshots\".\"body\"::text)<=3145728) is true"
-        },
-        "entitlement_source_snapshot_time": {
-          "name": "entitlement_source_snapshot_time",
-          "value": "isfinite(\"payments\".\"entitlement_source_snapshots\".\"captured_at\")"
+        "credit_ledger_application_check": {
+          "name": "credit_ledger_application_check",
+          "value": "(\"payments\".\"credit_ledger_entries\".\"kind\" = 'issued') = (\"payments\".\"credit_ledger_entries\".\"application_id\" is null)"
         }
       },
       "isRLSEnabled": false
@@ -289,6 +364,12 @@
         },
         "reservation_id": {
           "name": "reservation_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "execution_phase": {
+          "name": "execution_phase",
           "type": "text",
           "primaryKey": false,
           "notNull": false
@@ -338,9 +419,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -355,7 +436,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "idempotency_execution_phase_check": {
+          "name": "idempotency_execution_phase_check",
+          "value": "\"payments\".\"idempotency_keys\".\"execution_phase\" is null or \"payments\".\"idempotency_keys\".\"execution_phase\" in ('unstarted', 'started')"
+        }
+      },
       "isRLSEnabled": false
     },
     "payments.outbox": {
@@ -434,9 +520,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -444,92 +530,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "payments.paid_period_recovery": {
-      "name": "paid_period_recovery",
-      "schema": "payments",
-      "columns": {
-        "payment_id": {
-          "name": "payment_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "next_attempt_at": {
-          "name": "next_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "paid_period_recovery_due_idx": {
-          "name": "paid_period_recovery_due_idx",
-          "columns": [
-            {
-              "expression": "next_attempt_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "payment_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "paid_period_recovery_payment_id_payments_id_fk": {
-          "name": "paid_period_recovery_payment_id_payments_id_fk",
-          "tableFrom": "paid_period_recovery",
-          "columnsFrom": [
-            "payment_id"
-          ],
-          "tableTo": "payments",
-          "schemaTo": "payments",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "paid_period_recovery_attempts": {
-          "name": "paid_period_recovery_attempts",
-          "value": "\"payments\".\"paid_period_recovery\".\"attempts\" between 0 and 2147483647"
-        },
-        "paid_period_recovery_dates": {
-          "name": "paid_period_recovery_dates",
-          "value": "isfinite(\"payments\".\"paid_period_recovery\".\"created_at\") and isfinite(\"payments\".\"paid_period_recovery\".\"next_attempt_at\")"
-        }
-      },
       "isRLSEnabled": false
     },
     "payments.payments": {
@@ -746,9 +746,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_consumer_idem_uq": {
           "name": "payments_consumer_idem_uq",
@@ -767,9 +767,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_status_idx": {
           "name": "payments_status_idx",
@@ -782,9 +782,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_pending_refunds_idx": {
           "name": "payments_pending_refunds_idx",
@@ -797,10 +797,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"payments\".\"status\" = 'PAID' and \"payments\".\"payments\".\"metadata\"->'refundOperation'->>'state' in ('EXECUTING', 'UNKNOWN', 'PENDING')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "payments_txid_uq": {
           "name": "payments_txid_uq",
@@ -813,10 +813,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "txid IS NOT NULL",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "payments_provider_payment_idx": {
           "name": "payments_provider_payment_idx",
@@ -835,9 +835,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_pending_charge_idx": {
           "name": "payments_pending_charge_idx",
@@ -850,10 +850,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "provider_payment_id IS NULL AND status = 'PENDING'",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "payments_reconcile_idx": {
           "name": "payments_reconcile_idx",
@@ -866,10 +866,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "status = 'PENDING' AND provider_payment_id IS NOT NULL",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "payments_subscription_idx": {
           "name": "payments_subscription_idx",
@@ -882,24 +882,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_customer_email_idx": {
           "name": "payments_customer_email_idx",
           "columns": [
             {
               "expression": "lower((\"customer\" ->> 'email'))",
-              "isExpression": true,
               "asc": true,
+              "isExpression": true,
               "nulls": "last"
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_created_at_idx": {
           "name": "payments_created_at_idx",
@@ -912,9 +912,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "payments_paid_at_idx": {
           "name": "payments_paid_at_idx",
@@ -927,10 +927,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "paid_at IS NOT NULL",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "payments_txid_trgm_idx": {
           "name": "payments_txid_trgm_idx",
@@ -944,9 +944,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         },
         "payments_provider_payment_trgm_idx": {
           "name": "payments_provider_payment_trgm_idx",
@@ -960,39 +960,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         },
         "payments_id_text_trgm_idx": {
           "name": "payments_id_text_trgm_idx",
           "columns": [
             {
               "expression": "(\"id\"::text) gin_trgm_ops",
-              "isExpression": true,
               "asc": true,
+              "isExpression": true,
               "nulls": "last"
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         },
         "payments_customer_email_trgm_idx": {
           "name": "payments_customer_email_trgm_idx",
           "columns": [
             {
               "expression": "(\"customer\" ->> 'email') gin_trgm_ops",
-              "isExpression": true,
               "asc": true,
+              "isExpression": true,
               "nulls": "last"
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1120,9 +1120,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscription_cancellation_audit_case_idx": {
           "name": "subscription_cancellation_audit_case_idx",
@@ -1135,39 +1135,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_cancellation_audit_subscription_id_subscriptions_id_fk": {
           "name": "subscription_cancellation_audit_subscription_id_subscriptions_id_fk",
           "tableFrom": "subscription_cancellation_audit",
+          "tableTo": "subscriptions",
+          "schemaTo": "payments",
           "columnsFrom": [
             "subscription_id"
           ],
-          "tableTo": "subscriptions",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "subscription_cancellation_audit_recovery_case_id_subscription_recovery_cases_id_fk": {
           "name": "subscription_cancellation_audit_recovery_case_id_subscription_recovery_cases_id_fk",
           "tableFrom": "subscription_cancellation_audit",
+          "tableTo": "subscription_recovery_cases",
+          "schemaTo": "payments",
           "columnsFrom": [
             "recovery_case_id"
           ],
-          "tableTo": "subscription_recovery_cases",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1342,10 +1342,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"subscription_operations\".\"state\" in ('READY', 'EXECUTING', 'UNKNOWN')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "subscription_operations_subscription_idx": {
           "name": "subscription_operations_subscription_idx",
@@ -1364,9 +1364,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscription_operations_pending_idx": {
           "name": "subscription_operations_pending_idx",
@@ -1385,25 +1385,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_operations_subscription_id_subscriptions_id_fk": {
           "name": "subscription_operations_subscription_id_subscriptions_id_fk",
           "tableFrom": "subscription_operations",
+          "tableTo": "subscriptions",
+          "schemaTo": "payments",
           "columnsFrom": [
             "subscription_id"
           ],
-          "tableTo": "subscriptions",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1466,16 +1466,16 @@
         "subscription_paid_cycles_subscription_id_subscriptions_id_fk": {
           "name": "subscription_paid_cycles_subscription_id_subscriptions_id_fk",
           "tableFrom": "subscription_paid_cycles",
+          "tableTo": "subscriptions",
+          "schemaTo": "payments",
           "columnsFrom": [
             "subscription_id"
           ],
-          "tableTo": "subscriptions",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1576,9 +1576,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1665,9 +1665,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscription_recovery_admission_reviews_payment_uq": {
           "name": "subscription_recovery_admission_reviews_payment_uq",
@@ -1680,39 +1680,39 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_recovery_admission_reviews_case_id_subscription_recovery_cases_id_fk": {
           "name": "subscription_recovery_admission_reviews_case_id_subscription_recovery_cases_id_fk",
           "tableFrom": "subscription_recovery_admission_reviews",
+          "tableTo": "subscription_recovery_cases",
+          "schemaTo": "payments",
           "columnsFrom": [
             "case_id"
           ],
-          "tableTo": "subscription_recovery_cases",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "subscription_recovery_admission_reviews_payment_id_payments_id_fk": {
           "name": "subscription_recovery_admission_reviews_payment_id_payments_id_fk",
           "tableFrom": "subscription_recovery_admission_reviews",
+          "tableTo": "payments",
+          "schemaTo": "payments",
           "columnsFrom": [
             "payment_id"
           ],
-          "tableTo": "payments",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1822,40 +1822,40 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"subscription_recovery_admissions\".\"state\" = 'PENDING'",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_recovery_admissions_payment_id_payments_id_fk": {
           "name": "subscription_recovery_admissions_payment_id_payments_id_fk",
           "tableFrom": "subscription_recovery_admissions",
+          "tableTo": "payments",
+          "schemaTo": "payments",
           "columnsFrom": [
             "payment_id"
           ],
-          "tableTo": "payments",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "subscription_recovery_admissions_case_id_subscription_recovery_cases_id_fk": {
           "name": "subscription_recovery_admissions_case_id_subscription_recovery_cases_id_fk",
           "tableFrom": "subscription_recovery_admissions",
+          "tableTo": "subscription_recovery_cases",
+          "schemaTo": "payments",
           "columnsFrom": [
             "case_id"
           ],
-          "tableTo": "subscription_recovery_cases",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2047,9 +2047,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscription_recovery_active_uq": {
           "name": "subscription_recovery_active_uq",
@@ -2062,10 +2062,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"subscription_recovery_cases\".\"state\" in ('OPEN', 'PAYMENT_PENDING', 'CANCEL_PENDING', 'MANUAL_REVIEW')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "subscription_recovery_due_idx": {
           "name": "subscription_recovery_due_idx",
@@ -2078,10 +2078,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"subscription_recovery_cases\".\"next_action_at\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "subscription_recovery_audience_idx": {
           "name": "subscription_recovery_audience_idx",
@@ -2106,39 +2106,39 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_recovery_cases_subscription_id_subscriptions_id_fk": {
           "name": "subscription_recovery_cases_subscription_id_subscriptions_id_fk",
           "tableFrom": "subscription_recovery_cases",
+          "tableTo": "subscriptions",
+          "schemaTo": "payments",
           "columnsFrom": [
             "subscription_id"
           ],
-          "tableTo": "subscriptions",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "subscription_recovery_cases_payment_id_payments_id_fk": {
           "name": "subscription_recovery_cases_payment_id_payments_id_fk",
           "tableFrom": "subscription_recovery_cases",
+          "tableTo": "payments",
+          "schemaTo": "payments",
           "columnsFrom": [
             "payment_id"
           ],
-          "tableTo": "payments",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2304,9 +2304,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscription_recovery_notices_message_uq": {
           "name": "subscription_recovery_notices_message_uq",
@@ -2319,25 +2319,25 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_recovery_notices_case_id_subscription_recovery_cases_id_fk": {
           "name": "subscription_recovery_notices_case_id_subscription_recovery_cases_id_fk",
           "tableFrom": "subscription_recovery_notices",
+          "tableTo": "subscription_recovery_cases",
+          "schemaTo": "payments",
           "columnsFrom": [
             "case_id"
           ],
-          "tableTo": "subscription_recovery_cases",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2502,9 +2502,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -2615,39 +2615,39 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "subscription_recovery_resolutions_case_id_subscription_recovery_cases_id_fk": {
           "name": "subscription_recovery_resolutions_case_id_subscription_recovery_cases_id_fk",
           "tableFrom": "subscription_recovery_resolutions",
+          "tableTo": "subscription_recovery_cases",
+          "schemaTo": "payments",
           "columnsFrom": [
             "case_id"
           ],
-          "tableTo": "subscription_recovery_cases",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "subscription_recovery_resolutions_payment_id_payments_id_fk": {
           "name": "subscription_recovery_resolutions_payment_id_payments_id_fk",
           "tableFrom": "subscription_recovery_resolutions",
+          "tableTo": "payments",
+          "schemaTo": "payments",
           "columnsFrom": [
             "payment_id"
           ],
-          "tableTo": "payments",
-          "schemaTo": "payments",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2882,9 +2882,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_consumer_idem_uq": {
           "name": "subscriptions_consumer_idem_uq",
@@ -2903,9 +2903,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_provider_sub_idx": {
           "name": "subscriptions_provider_sub_idx",
@@ -2924,9 +2924,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_status_idx": {
           "name": "subscriptions_status_idx",
@@ -2939,9 +2939,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_first_charge_setup_idx": {
           "name": "subscriptions_first_charge_setup_idx",
@@ -2960,10 +2960,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"subscriptions\".\"first_charge_pricing\"->>'renewalPriceConfirmed' = 'false' and \"payments\".\"subscriptions\".\"status\" in ('ACTIVE', 'PENDING')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "subscriptions_cancellation_requests_idx": {
           "name": "subscriptions_cancellation_requests_idx",
@@ -2982,10 +2982,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"payments\".\"subscriptions\".\"cancel_requested_at\" is not null and \"payments\".\"subscriptions\".\"status\" in ('ACTIVE', 'PENDING')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "subscriptions_reconcile_idx": {
           "name": "subscriptions_reconcile_idx",
@@ -3010,10 +3010,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "status = 'ACTIVE' AND provider_subscription_id IS NOT NULL",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "subscriptions_created_at_idx": {
           "name": "subscriptions_created_at_idx",
@@ -3026,9 +3026,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_provider_sub_trgm_idx": {
           "name": "subscriptions_provider_sub_trgm_idx",
@@ -3042,54 +3042,54 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_id_text_trgm_idx": {
           "name": "subscriptions_id_text_trgm_idx",
           "columns": [
             {
               "expression": "(\"id\"::text) gin_trgm_ops",
-              "isExpression": true,
               "asc": true,
+              "isExpression": true,
               "nulls": "last"
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_customer_email_trgm_idx": {
           "name": "subscriptions_customer_email_trgm_idx",
           "columns": [
             {
               "expression": "(\"customer\" ->> 'email') gin_trgm_ops",
-              "isExpression": true,
               "asc": true,
+              "isExpression": true,
               "nulls": "last"
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "gin",
-          "concurrently": false
+          "with": {}
         },
         "subscriptions_customer_email_idx": {
           "name": "subscriptions_customer_email_idx",
           "columns": [
             {
               "expression": "lower((\"customer\" ->> 'email'))",
-              "isExpression": true,
               "asc": true,
+              "isExpression": true,
               "nulls": "last"
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3206,9 +3206,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "webhook_deliveries_dedup_uq": {
           "name": "webhook_deliveries_dedup_uq",
@@ -3233,9 +3233,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3312,9 +3312,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3420,10 +3420,10 @@
   "schemas": {
     "payments": "payments"
   },
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

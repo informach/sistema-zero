@@ -1,14 +1,12 @@
 import { ForbiddenError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import type { InstitutionWallService } from '../../../application/institution-walls/institution-wall.service'
-import type { ModerationService } from '../../../application/moderation/moderation.service'
-import { assertInternalCaller, institutionWallStaff } from '../auth'
+import { HubInstitutionAuthorityUnavailableError } from '../../../domain/identity/hub-general-context'
+import { assertInternalCaller } from '../auth'
 import { InstitutionIdParams, InstitutionTargetParams } from '../dtos'
-import { reasonFromBody } from './moderation.routes'
 
 export interface InstitutionRoutesDeps {
   walls: InstitutionWallService
-  moderation: ModerationService
   /** Token interno do gateway (defesa em profundidade). */
   internalToken?: string
 }
@@ -40,25 +38,15 @@ export function institutionRoutes(deps: InstitutionRoutesDeps) {
     )
     .post(
       '/hub/institution/:institutionId/threads/:id/hide',
-      ({ headers, params, body }) => {
-        const staff = institutionWallStaff(headers, params.institutionId)
-        return deps.moderation.hideThreadAsInstitution(
-          { userId: staff.userId, institutionId: params.institutionId, kind: staff.kind },
-          params.id,
-          reasonFromBody(body),
-        )
+      () => {
+        throw new HubInstitutionAuthorityUnavailableError()
       },
       { params: InstitutionTargetParams },
     )
     .post(
       '/hub/institution/:institutionId/comments/:id/hide',
-      ({ headers, params, body }) => {
-        const staff = institutionWallStaff(headers, params.institutionId)
-        return deps.moderation.hideCommentAsInstitution(
-          { userId: staff.userId, institutionId: params.institutionId, kind: staff.kind },
-          params.id,
-          reasonFromBody(body),
-        )
+      () => {
+        throw new HubInstitutionAuthorityUnavailableError()
       },
       { params: InstitutionTargetParams },
     )

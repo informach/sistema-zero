@@ -1,0 +1,86 @@
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LessonWithContent } from '../../domain/course/course'
+import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
+import { accessibleSectionBlockIds } from '../../domain/learning/section-progress-calculation'
+import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
+import {
+  buildLessonBaseView,
+  decorateLessonDetailView,
+} from '../get-lesson/lesson-detail-projection'
+import { assertLessonUnlockedFromState } from '../lesson-locking/lesson-locking'
+import type { LearnerSectionProgressionService } from './learner-section-progression.service'
+
+/** Internal learner projection. Caller supplies server-authorized content; this creates no commercial authority. */
+export class LearnerLessonViewService {
+  constructor(
+    private readonly deps: {
+      courses: LearningCourseProgressReader
+      sections: LearnerSectionProgressionService
+      clock: () => Date
+    },
+  ) {}
+
+  async read(input: LearningStorageContext, lessonInput: LessonWithContent) {
+    const current = captureLearningStorageWindow(input, this.deps.clock),
+      context = current.context,
+      lesson = structuredClone(lessonInput)
+    const courseState = await this.deps.courses.read(context, lesson.courseId)
+    const orderedPublishedLessonIds = courseState.modules.flatMap((module) =>
+      module.lessons.map((item) => item.id),
+    )
+    if (!lesson.isPublished || !orderedPublishedLessonIds.includes(lesson.id))
+      throw new LessonNotFoundError()
+    const { course } = courseState
+    assertLessonUnlockedFromState(
+      course,
+      lesson.id,
+      { completedLessonIds: courseState.completedLessonIds, orderedPublishedLessonIds },
+      false,
+    )
+    const { facts, sectionProgress } = await this.deps.sections.inspect(context, lesson)
+    if (facts.publication.courseId !== course.id || facts.publication.modality !== course.modality)
+      throw new LearningConflictError()
+    const structure = {
+      ...facts.structure,
+      progress: {
+        sectionId: facts.structure.sections.some(
+          (section) => section.id === facts.learning.sectionId,
+        )
+          ? facts.learning.sectionId
+          : null,
+        blocks: facts.learning.blocks.filter((progress) =>
+          lesson.blocks.some(
+            (block) => block.id === progress.blockId && block.contentRevision === progress.revision,
+          ),
+        ),
+      },
+    }
+    const view = buildLessonBaseView({
+      lesson,
+      course,
+      completed: facts.lessonCompleted,
+      positionSeconds: facts.lessonState.positionSeconds,
+      summaries: facts.quizzes,
+      studioSummaries: facts.submissions,
+      now: this.deps.clock(),
+      privileged: false,
+    })
+    const result = decorateLessonDetailView({
+      view,
+      lesson,
+      course,
+      completed: facts.lessonCompleted,
+      structure,
+      sectionProgress,
+      accessible: sectionProgress
+        ? accessibleSectionBlockIds(facts.structure, sectionProgress)
+        : null,
+      certificateIssued: facts.certificateIssued,
+      privileged: false,
+    })
+    current.assertCurrent()
+    return result
+  }
+}

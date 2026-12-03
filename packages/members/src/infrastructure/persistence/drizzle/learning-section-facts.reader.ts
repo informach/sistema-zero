@@ -1,0 +1,173 @@
+import { ForbiddenError } from '@sistemazero/core/http'
+import { playbackLessonStructure } from '@sistemazero/core/learning'
+import type {
+  LearningStorageContext,
+  LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
+import { eq } from 'drizzle-orm'
+import { isCourseAccessible, type LessonWithContent } from '../../../domain/course/course'
+import { CourseNotFoundError, LessonNotFoundError } from '../../../domain/course/course.errors'
+import type { CreationDraftState } from '../../../domain/creations/creation'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { sectionDraftWorkspaces } from '../../../domain/learning/section-progress-calculation'
+import type {
+  LearningSectionFacts,
+  LearningSectionFactsReader,
+} from '../../../domain/ports/learning-section-facts-reader.port'
+import { learningCertificateRecord, readCertificateFact } from './certificate-store'
+import { readCreationDraftStateRows } from './creation-draft-state-store'
+import type { Database } from './db'
+import { readLearningProgress } from './learning-activity-store'
+import { assertLearningFactProvenance } from './learning-fact-provenance'
+import { readLearningLessonSubject } from './learning-lesson-subject'
+import { withLearningStorageRead } from './learning-storage-context'
+import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
+import { readLessonCompletion, readLessonVideoPosition } from './lesson-state-store'
+import { readLessonStructure } from './lesson-structure'
+import { readQuizSummaries } from './quiz-attempt-store'
+import { courses, activeLessonBlocks as lessonBlocks, lessons } from './schema'
+import { readSectionProgress } from './section-progress-store'
+import { readSubmissionStates } from './studio-submission-store'
+
+type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** O chamador já qualificou a autoridade e mantém a mesma transação de leitura. */
+export async function readQualifiedLearningSectionFacts(
+  tx: Transaction,
+  identity: LearningStorageIdentity,
+  lesson: LessonWithContent,
+  options: { historicalReport?: boolean } = {},
+): Promise<LearningSectionFacts> {
+  const binding = await readLearningLessonSubject(tx, identity, lesson.id)
+  const [course] = await tx
+    .select({
+      id: courses.id,
+      audience: courses.audience,
+      learner: courses.learner,
+      modality: courses.modality,
+      status: courses.status,
+    })
+    .from(lessons)
+    .innerJoin(courses, eq(courses.id, lessons.courseId))
+    .where(eq(lessons.id, lesson.id))
+    .limit(1)
+  if (!course) throw new LessonNotFoundError()
+  if (
+    !(options.historicalReport && binding) &&
+    (identity.kind === 'learner_profile') !==
+      (course.audience === 'kids' && course.learner === 'child')
+  )
+    throw new ForbiddenError('Esta aula não pertence a este espaço de aprendizagem.')
+  await assertLearningFactProvenance(tx, identity, [lesson.id])
+  const owner = learningSubjectCoordinates(identity),
+    metadata = { identity, course }
+  if (!options.historicalReport && !isCourseAccessible(metadata.course.status))
+    throw new CourseNotFoundError()
+  const [current] = await tx
+    .select({ published: lessons.isPublished, archived: lessons.archivedAt })
+    .from(lessons)
+    .where(eq(lessons.id, lesson.id))
+  if (!current || (!options.historicalReport && (!current.published || current.archived)))
+    throw new LessonNotFoundError()
+  if (metadata.course.id !== lesson.courseId) throw new LearningConflictError()
+  const blocks = await tx
+    .select({
+      id: lessonBlocks.id,
+      revision: lessonBlocks.contentRevision,
+      kind: lessonBlocks.kind,
+      sortOrder: lessonBlocks.sortOrder,
+    })
+    .from(lessonBlocks)
+    .where(eq(lessonBlocks.lessonId, lesson.id))
+  const expected = new Map(lesson.blocks.map((block) => [block.id, block]))
+  if (
+    expected.size !== lesson.blocks.length ||
+    blocks.length !== expected.size ||
+    blocks.some((block) => {
+      const previous = expected.get(block.id)
+      return (
+        !previous ||
+        previous.contentRevision !== block.revision ||
+        previous.kind !== block.kind ||
+        previous.sortOrder !== block.sortOrder
+      )
+    })
+  )
+    throw new LearningConflictError()
+  const storedStructure = await readLessonStructure(tx, lesson.id)
+  const structure = playbackLessonStructure(lesson, storedStructure)
+  const [completedAt, records, learning, quizzes, submissions, positionSeconds] = await Promise.all(
+    [
+      readLessonCompletion(tx, owner.userId, lesson.id),
+      readSectionProgress(tx, owner, lesson.id),
+      readLearningProgress(tx, owner, lesson.id),
+      readQuizSummaries(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
+      readSubmissionStates(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
+      readLessonVideoPosition(tx, owner.userId, lesson.id),
+    ],
+  )
+  const certificate = lesson.blocks.some((block) => block.kind === 'certificate')
+    ? await readCertificateFact(tx, owner.userId, metadata.course.id, metadata.identity)
+    : null
+  if (certificate) learningCertificateRecord(certificate, metadata.identity)
+  const drafts = new Map<string, CreationDraftState>()
+  if (!completedAt) {
+    const workspaces = [...sectionDraftWorkspaces(structure, lesson, records).values()]
+    for (const [kind, tool] of [
+      ['studio', 'lesson-studio'],
+      ['pinta', 'lesson-pinta'],
+      ['molda', 'lesson-molda'],
+    ] as const) {
+      const ids = workspaces
+        .filter((workspace) => workspace.kind === kind)
+        .map((workspace) => workspace.blockId)
+      const rows = await readCreationDraftStateRows(
+        tx,
+        owner.userId,
+        tool,
+        ids,
+        learningAudience(metadata.identity.kind),
+      )
+      if (rows.some((row) => row.accountId !== owner.accountId)) throw new LearningConflictError()
+      for (const row of rows)
+        drafts.set(row.itemId, {
+          itemId: row.itemId,
+          fingerprint: row.fingerprint,
+          syncedAt: row.syncedAt,
+        })
+    }
+  }
+  return {
+    publication: {
+      courseId: metadata.course.id,
+      modality: metadata.course.modality,
+      structureRevision: storedStructure?.revision ?? null,
+      blocks,
+    },
+    structure,
+    lessonCompleted: completedAt !== null,
+    lessonState: { completedAt, positionSeconds },
+    records,
+    learning,
+    quizzes,
+    submissions,
+    certificateIssued: certificate !== null,
+    drafts,
+    freeOrder: metadata.course.modality === 'live',
+  }
+}
+
+/** Snapshot consistente dos fatos necessários ao cálculo da progressão. */
+export class DrizzleLearningSectionFactsReader implements LearningSectionFactsReader {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date,
+  ) {}
+
+  async read(context: LearningStorageContext, lessonInput: LessonWithContent) {
+    const lesson = structuredClone(lessonInput)
+    return withLearningStorageRead(this.db, context, this.clock, (tx, identity) =>
+      readQualifiedLearningSectionFacts(tx, identity, lesson),
+    )
+  }
+}

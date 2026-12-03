@@ -1,5 +1,13 @@
 import { DomainError } from '@sistemazero/core/errors'
 
+/** A intenção de remoção exige um protocolo próprio, sem reativação por edição comum. */
+export class AccountDeletionInProgressError extends DomainError {
+  readonly code = 'ACCOUNT_DELETION_IN_PROGRESS'
+  constructor() {
+    super('A remoção desta conta está em andamento')
+  }
+}
+
 /** E-mail já cadastrado (conflito de unicidade no registro). → 409 */
 export class EmailAlreadyInUseError extends DomainError {
   readonly code = 'EMAIL_ALREADY_IN_USE'

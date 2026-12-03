@@ -63,6 +63,7 @@ beforeEach(() => {
           items: [
             {
               id: 'mb1',
+              subject: { kind: 'adult_account', accountId: ACCOUNT_ID },
               userId: ACCOUNT_ID,
               spaceId: SPACE_ID,
               channelId: null,
@@ -170,7 +171,7 @@ test('Moderação: o campo é Espaço, e o ID da conta só aparece nos detalhes 
     .join(' ')
   expect(mainLine).toContain('Silenciado')
   expect(mainLine).not.toContain(ACCOUNT_ID)
-  expect(container.textContent).toContain('Na ficha da conta, abra Detalhes técnicos')
+  expect(container.textContent).toContain('Escolha o tipo exato')
 
   // As confirmações dizem "Esta conta", não o ID cru.
   await act(async () => buttonNamed(section, 'Tirar o silêncio')?.click())
@@ -179,6 +180,12 @@ test('Moderação: o campo é Espaço, e o ID da conta só aparece nos detalhes 
   expect(liftDialog.textContent).not.toContain(ACCOUNT_ID)
   await act(async () => buttonNamed(liftDialog, 'Cancelar')?.click())
 
+  const subjectKind = container.querySelector<HTMLSelectElement>('#mb-subject-kind')
+  if (!subjectKind) throw Error('Seletor de identidade ausente')
+  await act(async () => {
+    subjectKind.value = 'adult_account'
+    subjectKind.dispatchEvent(new Event('change', { bubbles: true }))
+  })
   await typeInto(container.querySelector('#mb-user') as HTMLInputElement, ACCOUNT_ID)
   await act(async () => buttonNamed(section, 'Aplicar')?.click())
   const muteDialog = document.querySelector('[role="dialog"]') as HTMLElement
@@ -218,4 +225,48 @@ test('Ficha da conta: ID nos detalhes técnicos, sem selo de comunidade e com re
   const grant = buttonNamed(container, 'Conceder acesso') as HTMLButtonElement
   expect(grant.disabled).toBe(true)
   expect(grant.title).toBe('Só Admin concede acesso.')
+})
+
+test('Moderação: repetir após ACK perdido conserva nonce e namespace escolhido, sem userId implícito', async () => {
+  search = new URLSearchParams({ aba: 'silenciados' })
+  const read = globalThis.fetch,
+    writes: unknown[] = []
+  globalThis.fetch = Object.assign(
+    async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      const url = new URL(String(input), 'http://admin.test')
+      if (url.pathname === '/api/hub/admin/mutes' && init?.method === 'POST') {
+        writes.push(JSON.parse(String(init.body)))
+        if (writes.length === 1) throw Error('ACK perdido depois do efeito')
+        return Response.json({ ok: true })
+      }
+      return read(input, init)
+    },
+    { preconnect: originalFetch.preconnect },
+  ) satisfies typeof fetch
+  const container = await mount(<ModerationClient currentRole="admin" />),
+    space = container.querySelector<HTMLSelectElement>('#mod-space')
+  if (!space) throw Error('Seletor ausente')
+  await act(async () => {
+    space.value = SPACE_ID
+    space.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await settle()
+  const input = container.querySelector<HTMLInputElement>('#mb-user')
+  if (!input) throw Error('Identidade ausente')
+  await typeInto(input, PROFILE_ID)
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await act(async () => buttonNamed(container, 'Aplicar')?.click())
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')
+    if (!dialog) throw Error('Confirmação ausente')
+    expect(dialog.textContent).toContain('Este perfil não pode postar')
+    await act(async () => buttonNamed(dialog, 'Silenciar')?.click())
+    await settle()
+  }
+  expect(writes).toHaveLength(2)
+  expect(writes[0]).toEqual(writes[1])
+  expect(writes[0]).toMatchObject({
+    subject: { kind: 'learner_profile', profileId: PROFILE_ID },
+    operationId: expect.any(String),
+  })
+  expect(writes[0]).not.toHaveProperty('userId')
 })

@@ -2,7 +2,13 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import { buildApp, jsonRequest, publishStudioRequest, studentHeaders } from '../helpers'
-import { createWall, kid, publishFree, seedCreatorsMural } from '../institution-walls'
+import {
+  createWall,
+  expectAuthorityUnavailable,
+  kid,
+  publishFree,
+  seedCreatorsMural,
+} from '../institution-walls'
 
 /**
  * Degrau da família (29/11/2026, Famílias e Escolas, lote 12): a conta com APENAS matrículas da
@@ -49,6 +55,8 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
     ctx.members.publicIdentities.set(id, { publicNickname: 'Sofia', publicProfileEnabled: false })
     return studentHeaders(id, {
       'x-internal-token': INTERNAL,
+      'x-auth-kids-context': 'student',
+      'x-auth-account-id': id,
       'x-auth-profile-name': 'Sofia',
       ...extra,
     })
@@ -133,11 +141,12 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
     expect((await publishStandalone(child(accountId))).status).toBe(200)
   })
 
-  test('a equipe (privileged) continua publicando', async () => {
+  test('a equipe não publica aula como aluno; a publicação livre de ensaio permanece própria', async () => {
     const staffId = randomUUID()
     ctx.members.withoutFullPlan.add(staffId)
     const headers = child(staffId, { 'x-auth-user-role': 'staff' })
-    expect((await publishLesson(headers)).status).toBe(200)
+    expect((await publishLesson(headers)).status).toBe(403)
+    expect((await publishStudio(headers)).status).toBe(403)
     expect((await publishStandalone(headers)).status).toBe(200)
   })
 
@@ -153,8 +162,8 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
   })
 })
 
-describe('o degrau da família e o mural da escola (lote 17)', () => {
-  test('só com o plano pelo código: publica no mural da escola e segue recusada nos Criadores', async () => {
+describe('o degrau da família e o mural da escola (lote 17, mural contido)', () => {
+  test('só com o plano pelo código: não publica em mural nenhum (a escola contida, os Criadores fora do plano)', async () => {
     const ctx = buildApp()
     await seedCreatorsMural(ctx)
     const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
@@ -162,23 +171,28 @@ describe('o degrau da família e o mural da escola (lote 17)', () => {
     ctx.members.withoutFullPlan.add(child.accountId)
     ctx.members.familyTiers.set(child.accountId, 'plano-pelo-codigo')
 
-    const inSchool = await publishFree(ctx, child.headers, school.slug)
-    expect(inSchool.status).toBe(200)
+    // O mural da escola era o único destino desta criança; contido, recusa com o erro documentado.
+    await expectAuthorityUnavailable(await publishFree(ctx, child.headers, school.slug))
     const blocked = await publishFree(ctx, child.headers, 'mural-dos-criadores')
     expect(blocked.status).toBe(403)
+    expect(((await blocked.json()) as { error: { code: string; message: string } }).error).toEqual({
+      code: 'POSTING_NOT_ALLOWED',
+      message: 'Publicar no Mural dos Criadores não está disponível no acesso desta conta',
+    })
+    expect(ctx.threadRepo.threads).toHaveLength(0)
 
-    // O menu da criança: o Mural dos Criadores fica "not-in-plan" e o da escola é o padrão.
+    // O menu da criança: o Mural dos Criadores fica "not-in-plan" e não há mural onde publicar.
     const walls = await ctx.app.handle(
       jsonRequest('GET', '/hub/my-walls', { headers: child.headers }),
     )
-    expect(await walls.json()).toMatchObject({
+    expect(await walls.json()).toEqual({
       creators: 'not-in-plan',
-      walls: [{ slug: school.slug, canPublish: true }],
-      defaultWall: school.slug,
+      walls: [],
+      defaultWall: null,
     })
   })
 
-  test('quem tem o degrau publica nos Criadores como antes (e o padrão do Compartilhar é ele)', async () => {
+  test('quem tem o degrau publica nos Criadores como antes (e ele é o único mural e o padrão do Compartilhar)', async () => {
     const ctx = buildApp()
     await seedCreatorsMural(ctx)
     const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
@@ -188,12 +202,23 @@ describe('o degrau da família e o mural da escola (lote 17)', () => {
       new Set(['estudio-completo', 'mural-dos-criadores']),
     )
     expect((await publishFree(ctx, child.headers, 'mural-dos-criadores')).status).toBe(200)
+    await expectAuthorityUnavailable(await publishFree(ctx, child.headers, school.slug))
+    expect(ctx.threadRepo.threads).toHaveLength(1)
     const walls = await ctx.app.handle(
       jsonRequest('GET', '/hub/my-walls', { headers: child.headers }),
     )
-    expect(await walls.json()).toMatchObject({
+    expect(await walls.json()).toEqual({
       creators: 'open',
-      walls: [{ slug: 'mural-dos-criadores', canPublish: true }, { slug: school.slug }],
+      walls: [
+        {
+          slug: 'mural-dos-criadores',
+          kind: 'criadores',
+          institution: null,
+          segment: null,
+          canPublish: true,
+          paused: false,
+        },
+      ],
       defaultWall: 'mural-dos-criadores',
     })
   })

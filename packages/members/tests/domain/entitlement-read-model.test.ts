@@ -1,8 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { EntitlementAccessUnavailableError } from '../../src/domain/entitlement/entitlement-access-definition'
 import { EntitlementReadModel } from '../../src/domain/entitlement/entitlement-read-model'
+import { courseEnrollments } from '../../src/domain/learning/course-enrollment'
 
 const at = '2026-12-01T12:00:00.000Z',
   later = '2026-12-04T12:00:00.000Z'
@@ -216,4 +218,30 @@ test('staff and live seat views remain explicit virtual authorities and cannot r
   expect(() =>
     EntitlementReadModel.capture(staff.toSnapshot(), { ...f.resolution, authority: 'licensed' }),
   ).toThrow(EntitlementAccessUnavailableError)
+})
+
+test('qualified access lease follows the proved window, preserving the historical purchase deadline', async () => {
+  const f = fixture()
+  const service = new AccessCheckService(
+    { listActiveByUser: async () => [f.view] },
+    () => new Date(at),
+  )
+  const result = await service.executeQualified(f.original.userId, ['original-course'])
+  expect(result.access.grants).toEqual(['original-course'])
+  expect(result.nextChangeAt?.toISOString()).toBe(later)
+  expect(f.view.toSnapshot().expiresAt?.toISOString()).toBe('2026-11-30T12:00:00.000Z')
+})
+
+test('course selection compares the proved window rather than a historical unlimited receipt', () => {
+  const f = fixture(),
+    shorter = EntitlementReadModel.capture(
+      { ...f.original, id: randomUUID(), expiresAt: null },
+      {
+        status: 'active',
+        authority: 'manual',
+        evaluatedAt: at,
+        window: { startsAt: at, endsAt: '2026-12-02T12:00:00.000Z' },
+      },
+    )
+  expect(courseEnrollments([f.view, shorter], 'kids').forCourse('original-course')).toBe(f.view)
 })

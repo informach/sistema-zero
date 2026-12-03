@@ -9,6 +9,7 @@ import type {
   LessonWithContent,
   ModuleWithLessons,
 } from '../course/course'
+import type { CertificateBlock } from '../course/lesson-block'
 
 /** Leitura da árvore de conteúdo (Fatia 1 = só leitura; autoria é fatia seguinte). */
 export interface CourseRepository {
@@ -16,6 +17,11 @@ export interface CourseRepository {
   /** Published material lessons; references only, never private PDF locations. */
   listMaterialLessonIds(courseId: string): Promise<string[]>
   listShowcaseLessonIds(courseId: string): Promise<string[]>
+  /**
+   * A config do bloco de certificado do curso (o da primeira aula publicada que tem um), ou
+   * `null`. É a mesma config que o PDF usa: a validação pública lê dela quem ministrou.
+   */
+  findPublishedCertificateBlock(courseId: string): Promise<CertificateBlock | null>
   findCourseBySlug(slug: string): Promise<Course | null>
   findCourseById(id: string): Promise<Course | null>
   /** Aula sem o conteúdo dos blocos (para checagem de acesso / mark-complete). */

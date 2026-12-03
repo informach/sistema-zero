@@ -85,7 +85,7 @@ Bun.serve({
     if (p === '/avatar.png' && process.env.ROOM_QA_AVATAR)
       return new Response(Bun.file(process.env.ROOM_QA_AVATAR))
     if (p === '/preview-fonts.css') {
-      const f = Bun.file(resolve(root, 'packages/community/.cache/creator-preview-fonts/fonts.css'))
+      const f = Bun.file(resolve(root, 'packages/familia/.cache/creator-preview-fonts/fonts.css'))
       return new Response((await f.exists()) ? await f.text() : '', {
         headers: { 'content-type': 'text/css' },
       })
@@ -93,11 +93,7 @@ Bun.serve({
     if (/^\/preview-fonts\/[a-f0-9]{24}\.woff2$/.test(p))
       return new Response(
         Bun.file(
-          resolve(
-            root,
-            'packages/community/.cache/creator-preview-fonts',
-            p.split('/').at(-1) ?? '',
-          ),
+          resolve(root, 'packages/familia/.cache/creator-preview-fonts', p.split('/').at(-1) ?? ''),
         ),
       )
     if (/^\/(zappy|edisvg)\/[a-z0-9.-]+\.(webp|png|svg|json)$/.test(p)) {
@@ -113,6 +109,16 @@ Bun.serve({
       return (await f.exists()) ? new Response(f) : new Response('não baixado', { status: 404 })
     }
     if (p === '/api/members/house' && req.method === 'GET') return Response.json(state)
+    // Só a conferência local: troca a casa e a posse de uma vez (troféus conquistados, cenários).
+    if (p === '/__qa/state' && req.method === 'POST') {
+      const body = (await req.json()) as { house?: MoradaHouse; owned?: string[] }
+      state = {
+        house: body.house ?? state.house,
+        revision: state.revision + 1,
+        owned: body.owned ?? state.owned,
+      }
+      return Response.json(state)
+    }
     if (p === '/api/members/house' && req.method === 'PUT') {
       const body = (await req.json()) as { house: MoradaHouse; revision: number }
       if (body.revision !== state.revision)

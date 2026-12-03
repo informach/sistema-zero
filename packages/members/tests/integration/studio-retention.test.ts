@@ -4,9 +4,24 @@ import { XP_VALUES } from '../../src/domain/gamification/gamification'
 import { ESTUDIO_ACCESS_REF } from '../../src/domain/gamification/missions'
 import { buildApp, grantCommunity, seedSampleCourse, signedWebhookHeaders } from '../helpers'
 
+// A gamificação Kids pertence ao PERFIL da criança (sessão de estudo): `USER` é o perfil e
+// `ACCOUNT` a conta do responsável, dona da posse do Estúdio. A conta adulta sozinha lê a
+// gamificação ADULTA, nunca a da criança.
 const USER = '22222222-2222-2222-2222-222222222222'
+const ACCOUNT = '22222222-2222-4222-8222-2222222222aa'
 const OTHER_AUTHOR = '33333333-3333-3333-3333-333333333333'
-const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
+const authHeaders = {
+  'x-auth-user-id': USER,
+  'x-auth-account-id': ACCOUNT,
+  'content-type': 'application/json',
+}
+// Equipe: sessão própria regular (sem perfil).
+const staffHeaders = {
+  'x-auth-user-id': '44444444-4444-4444-8444-444444444444',
+  'x-auth-user-role': 'admin',
+  'x-auth-user-status': 'active',
+  'content-type': 'application/json',
+}
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -43,7 +58,10 @@ const postRemix = (app: App, playId: string, headers: Record<string, string> = a
   )
 
 // Sem corpo nem content-type: o beacon de "criou hoje" só carrega a sessão.
-const postActivity = (app: App, headers: Record<string, string> = { 'x-auth-user-id': USER }) =>
+const postActivity = (
+  app: App,
+  headers: Record<string, string> = { 'x-auth-user-id': USER, 'x-auth-account-id': ACCOUNT },
+) =>
   app.handle(
     new Request('http://localhost/members/gamification/activity?audience=kids', {
       method: 'POST',
@@ -71,7 +89,7 @@ describe('publicar standalone no Mural — webhook /showcase-standalone', () => 
 
     const res = await postStandalone(app, {
       userId: USER,
-      accountId: USER,
+      accountId: ACCOUNT,
       audience: 'kids',
       playId: randomUUID(),
     })
@@ -81,11 +99,24 @@ describe('publicar standalone no Mural — webhook /showcase-standalone', () => 
     expect(me.xp).toBe(XP_VALUES.STUDIO_PUBLISH_DAY)
     expect(me.streak.current).toBe(1)
 
+    // O XP é do PERFIL: a sessão adulta (mesmo UUID do perfil, ou a conta do responsável) lê o
+    // próprio espaço adulto e não enxerga o da criança; o perfil não pede a vitrine adulta.
+    const meAs = (headers: Record<string, string>, audience: string) =>
+      app.handle(
+        new Request(`http://localhost/members/gamification/me?audience=${audience}`, { headers }),
+      )
+    for (const adult of [USER, ACCOUNT]) {
+      const lido = await meAs({ 'x-auth-user-id': adult }, 'kids')
+      expect(lido.status).toBe(200)
+      expect((await readJson(lido)).xp).toBe(0)
+    }
+    expect((await meAs(authHeaders, 'adult')).status).toBe(403)
+
     // Republicar no MESMO dia (playId novo → marco novo, mas o XP diário dedupa
     // pelo sourceId determinístico do dia — spam de republicação não infla XP).
     const res2 = await postStandalone(app, {
       userId: USER,
-      accountId: USER,
+      accountId: ACCOUNT,
       audience: 'kids',
       playId: randomUUID(),
     })
@@ -110,7 +141,7 @@ describe('marcos de plays recebidos — webhook /plays-milestone', () => {
       (
         await postPlaysMilestone(app, {
           userId: USER,
-          accountId: USER,
+          accountId: ACCOUNT,
           audience: 'kids',
           playId,
           milestone: 10,
@@ -130,7 +161,7 @@ describe('marcos de plays recebidos — webhook /plays-milestone', () => {
       (
         await postPlaysMilestone(app, {
           userId: USER,
-          accountId: USER,
+          accountId: ACCOUNT,
           audience: 'kids',
           playId,
           milestone: 100,
@@ -148,7 +179,7 @@ describe('marcos de plays recebidos — webhook /plays-milestone', () => {
 describe('missões gated por estudio-completo', () => {
   test('com posse e jornada liberada: semanal E mensal têm missões do estúdio; publicar/remixar andam o progresso', async () => {
     const { app, courses, entitlements, hubPlays, gamification } = buildApp()
-    grantCommunity(entitlements, { userId: USER, communityKey: ESTUDIO_ACCESS_REF })
+    grantCommunity(entitlements, { userId: ACCOUNT, communityKey: ESTUDIO_ACCESS_REF })
     const foundation = seedSampleCourse(
       courses,
       'retention-foundation',
@@ -161,7 +192,7 @@ describe('missões gated por estudio-completo', () => {
     )
     await gamification.award({
       userId: USER,
-      accountId: USER,
+      accountId: ACCOUNT,
       audience: 'kids',
       today: '2026-06-02',
       now: new Date('2026-06-02T12:00:00Z'),
@@ -175,7 +206,7 @@ describe('missões gated por estudio-completo', () => {
     // Anda as duas fontes: publica standalone (webhook) + remixa um jogo de colega.
     await postStandalone(app, {
       userId: USER,
-      accountId: USER,
+      accountId: ACCOUNT,
       audience: 'kids',
       playId: randomUUID(),
     })
@@ -231,7 +262,7 @@ describe('POST /members/gamification/remix — guards anti-farm', () => {
 
   test('playId desconhecido no hub (indisponível) → 503 sem gravar marco', async () => {
     const { app, entitlements, gamification } = buildApp()
-    grantCommunity(entitlements, { userId: USER, communityKey: ESTUDIO_ACCESS_REF })
+    grantCommunity(entitlements, { userId: ACCOUNT, communityKey: ESTUDIO_ACCESS_REF })
     const res = await postRemix(app, randomUUID())
     expect(res.status).toBe(503)
     expect(await readJson(res)).toEqual({ recorded: false, reason: 'HUB_UNAVAILABLE' })
@@ -242,7 +273,7 @@ describe('POST /members/gamification/remix — guards anti-farm', () => {
 
   test('post oculto/inexistente (visible=false) → 404 PLAY_NOT_FOUND', async () => {
     const { app, entitlements, hubPlays } = buildApp()
-    grantCommunity(entitlements, { userId: USER, communityKey: ESTUDIO_ACCESS_REF })
+    grantCommunity(entitlements, { userId: ACCOUNT, communityKey: ESTUDIO_ACCESS_REF })
     const playId = randomUUID()
     hubPlays.set(playId, { visible: false, authorId: null })
     const res = await postRemix(app, playId)
@@ -251,7 +282,7 @@ describe('POST /members/gamification/remix — guards anti-farm', () => {
 
   test('remixar o PRÓPRIO jogo → 200 inerte (SELF_REMIX, sem marco)', async () => {
     const { app, entitlements, hubPlays, gamification } = buildApp()
-    grantCommunity(entitlements, { userId: USER, communityKey: ESTUDIO_ACCESS_REF })
+    grantCommunity(entitlements, { userId: ACCOUNT, communityKey: ESTUDIO_ACCESS_REF })
     const playId = randomUUID()
     hubPlays.set(playId, { visible: true, authorId: USER })
     const res = await postRemix(app, playId)
@@ -266,11 +297,7 @@ describe('POST /members/gamification/remix — guards anti-farm', () => {
     const { app, hubPlays } = buildApp()
     const playId = randomUUID()
     hubPlays.set(playId, { visible: true, authorId: OTHER_AUTHOR })
-    const res = await postRemix(app, playId, {
-      ...authHeaders,
-      'x-auth-user-role': 'admin',
-      'x-auth-user-status': 'active',
-    })
+    const res = await postRemix(app, playId, staffHeaders)
     expect(res.status).toBe(200)
     expect(await readJson(res)).toEqual({ recorded: true })
   })
@@ -279,7 +306,7 @@ describe('POST /members/gamification/remix — guards anti-farm', () => {
 describe('POST /members/gamification/activity — XP diário de CRIAR no Estúdio', () => {
   test('com posse: 1º do dia rende 10 XP e MOVE o streak; repetir no MESMO dia não dobra', async () => {
     const { app, entitlements, gamification } = buildApp()
-    grantCommunity(entitlements, { userId: USER, communityKey: ESTUDIO_ACCESS_REF })
+    grantCommunity(entitlements, { userId: ACCOUNT, communityKey: ESTUDIO_ACCESS_REF })
 
     const res = await postActivity(app)
     expect(res.status).toBe(200)
@@ -313,11 +340,7 @@ describe('POST /members/gamification/activity — XP diário de CRIAR no Estúdi
 
   test('equipe (privileged) pula o gate de posse', async () => {
     const { app } = buildApp()
-    const res = await postActivity(app, {
-      'x-auth-user-id': USER,
-      'x-auth-user-role': 'admin',
-      'x-auth-user-status': 'active',
-    })
+    const res = await postActivity(app, staffHeaders)
     expect(res.status).toBe(200)
     expect(await readJson(res)).toEqual({ recorded: true })
   })
@@ -327,7 +350,7 @@ describe('durable publication source beyond delivery-id retention', () => {
   test('standalone retry on a later day, including a legacy marker, never creates new daily XP', async () => {
     const ctx = buildApp()
     const playId = randomUUID()
-    const body = { userId: USER, accountId: USER, audience: 'kids', playId }
+    const body = { userId: USER, accountId: ACCOUNT, audience: 'kids', playId }
     expect((await postStandalone(ctx.app, body)).status).toBe(200)
     const before = structuredClone(ctx.gamification.events)
     ctx.processed.seen.clear()
@@ -343,7 +366,7 @@ describe('durable publication source beyond delivery-id retention', () => {
     const send = (playId: string, publishedAt: string) =>
       postStandalone(ctx.app, {
         userId: USER,
-        accountId: USER,
+        accountId: ACCOUNT,
         audience: 'kids',
         playId,
         publishedAt,
@@ -371,7 +394,7 @@ describe('durable publication source beyond delivery-id retention', () => {
     const ctx = buildApp({ now: new Date('2026-08-03T12:00:00Z') })
     const body = {
       userId: USER,
-      accountId: USER,
+      accountId: ACCOUNT,
       audience: 'kids',
       challengeKey: 'm:2026-06',
       publishedAt: '2026-06-02T12:00:00Z',

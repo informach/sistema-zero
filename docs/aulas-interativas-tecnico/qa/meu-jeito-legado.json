@@ -1,5 +1,5 @@
 {
-  "_nota": "Chaves congeladas em 29/11/2026 dos manifestos antigos (abas externas e galeria) de O Jogo do Meu Jeito, antes da reescrita. O gerador novo retira (retireBlockKeys) tudo o que não reaparecer, para a reimportação preservar os IDs das aulas.",
+  "_nota": "Chaves congeladas em 29/11/2026 dos manifestos antigos (abas externas e galeria) de O Jogo do Meu Jeito, antes da reescrita, mais (em 30/11/2026) as chaves de vídeo video-<parte> da primeira versão da reescrita, que passou a usar video-v2-<parte>: a importação herda o videoId de um vídeo com a mesma chave. O gerador novo retira (retireBlockKeys) tudo o que não reaparecer, para a reimportação preservar os IDs das aulas.",
   "aulas": {
     "aula-01": {
       "blocos": [
@@ -51,7 +51,11 @@
         "fala-fecho",
         "fala-qual-cartao",
         "video-fecho",
-        "quiz-v6"
+        "quiz-v6",
+        "video-material",
+        "video-experiencia",
+        "video-cenario",
+        "video-titulo"
       ]
     },
     "aula-02": {
@@ -102,7 +106,9 @@
         "fala-guardado-e-galeria",
         "fala-so-a-nave",
         "video-fecho",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia",
+        "video-envio"
       ]
     },
     "aula-03": {
@@ -149,7 +155,9 @@
         "fala-previa-e-galeria",
         "fala-mesma-nave",
         "video-fecho",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia",
+        "video-ritmo"
       ]
     },
     "aula-04": {
@@ -199,7 +207,9 @@
         "fala-fecho",
         "fala-qual-desenho",
         "video-fecho",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia",
+        "video-forma"
       ]
     },
     "aula-05": {
@@ -248,7 +258,10 @@
         "fala-conferir-galeria",
         "fala-enviar-as-duas-artes",
         "video-fecho-v6",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia",
+        "video-segundo-quadro",
+        "video-ritmo"
       ]
     },
     "aula-06": {
@@ -295,7 +308,8 @@
         "fala-teste-nave",
         "fala-enviar-o-projeto",
         "video-fecho-v6",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia"
       ]
     },
     "aula-07": {
@@ -338,7 +352,9 @@
         "fala-enviar-o-projeto",
         "fala-editar-desenho",
         "video-fecho-v6",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia",
+        "video-caixa-pedra"
       ]
     },
     "aula-08": {
@@ -376,7 +392,9 @@
         "fala-nada-disso-e-tarefa",
         "fala-cole-o-endereco",
         "video-fecho-v6",
-        "quiz-v6"
+        "quiz-v6",
+        "video-experiencia",
+        "video-descricao"
       ]
     }
   }

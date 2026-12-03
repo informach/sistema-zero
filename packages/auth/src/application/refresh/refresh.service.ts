@@ -114,7 +114,23 @@ export class RefreshService {
     let profileSession: { profileId: string; claim: ProfileClaim } | null = null
     if (record.activeProfileId) {
       const profile = await this.profiles.findById(record.activeProfileId)
-      if (profile?.belongsTo(user.id) && profile.isSelectable) {
+      const delegatedStudy =
+        record.kidsContext?.kind === 'student' &&
+        (await this.studyAccess?.validateSession(
+          record.kidsContext,
+          user.id,
+          record.activeProfileId,
+          new Date(),
+        ))
+      if (
+        profile?.isSelectable &&
+        (delegatedStudy ||
+          (!record.kidsContext &&
+            (await this.profiles.canUseLegacySession({
+              profileId: profile.id,
+              accountUserId: user.id,
+            }))))
+      ) {
         // Re-deriva a flag a cada rotação → o pai liga/desliga e a próxima carga reflete.
         profileSession = {
           profileId: profile.id,
@@ -175,6 +191,8 @@ export class RefreshService {
       }
     }
     return this.tokens.rotate(user, record.familyId, {
+      // A rotação PRESERVA a hora da autenticação da família regular (relida após o claim).
+      authenticatedAt: claimedRecord.familyAuthenticatedAt,
       kids: record.kidsContext ?? undefined,
       familyExpiresAt: record.kidsContext ? record.familyExpiresAt : undefined,
       userAgent: command.userAgent,

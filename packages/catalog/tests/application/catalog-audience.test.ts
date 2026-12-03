@@ -7,6 +7,7 @@ import { toProductView } from '../../src/application/mappers/product-view'
 import { QuoteOfferService } from '../../src/application/quote-offer/quote-offer.service'
 import { ResolveOfferEntitlementsService } from '../../src/application/resolve-offer-entitlements/resolve-offer-entitlements.service'
 import { UpdateCouponService } from '../../src/application/update-coupon/update-coupon.service'
+import { OfferAggregate } from '../../src/domain/offer/offer.aggregate'
 import {
   InMemoryCouponRepository,
   InMemoryOfferRepository,
@@ -22,6 +23,7 @@ function fixture() {
   const create = new CreateProductService(products, logger)
   return {
     products,
+    offers,
     create,
     createOffer: new CreateOfferService(offers, products, resolver, logger),
     createCoupon: new CreateCouponService(coupons, offers, products, logger),
@@ -51,6 +53,31 @@ async function sale(f: ReturnType<typeof fixture>, audience: 'kids' | 'adult') {
   })
   return { product, offer }
 }
+
+for (const entry of ['public', 'purchase'] as const)
+  test(`family_v2 com hospedagem não passa pela cotação legada ${entry}`, async () => {
+    const f = fixture()
+    const { offer } = await sale(f, 'kids')
+    const stored = await f.offers.findById(offer.id)
+    if (!stored) throw new Error('A oferta da fixture não foi persistida.')
+    // Simulate a persisted active offer. Its hosting fields cannot turn a component
+    // contract into the old single-product checkout, even if that product is deliverable.
+    await f.offers.update(
+      OfferAggregate.restore({
+        ...stored.toSnapshot(),
+        content: {
+          ...stored.content,
+          commerceModel: 'family_v2',
+          studioHosting: { version: 1, singlePlayer: true, multiplayer: true },
+        },
+      }),
+    )
+    const quote =
+      entry === 'purchase'
+        ? f.quote.executePurchase({ offerSlug: offer.slug })
+        : f.quote.execute({ offerSlug: offer.slug })
+    await expect(quote).rejects.toThrow('cotação familiar por componentes')
+  })
 
 test('comunidade é persistida na identidade do produto e exposta na view', async () => {
   const { products, create } = fixture()

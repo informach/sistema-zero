@@ -3,16 +3,16 @@ import {
   type ParentControls,
   type ParentControlsPatch,
 } from '@sistemazero/core/parent-controls'
-import { and, eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type {
-  ParentControlsOwner,
+  ParentControlsAuthorization,
   ParentControlsRepository,
 } from '../../../domain/ports/parent-controls-repository.port'
 import type { Database } from './db'
-import { kidsJourneyEarned, parentControls } from './schema'
+import { parentControls } from './schema'
 
 type Row = typeof parentControls.$inferSelect
-
 function toControls(row: Row): ParentControls {
   return {
     aiChat: row.aiChat,
@@ -24,45 +24,94 @@ function toControls(row: Row): ParentControls {
   }
 }
 
+/** Profile-keyed facts, also usable inside the qualified access read transaction. */
+export async function readParentControls(db: Pick<Database, 'select'>, userId: string) {
+  const [row] = await db
+    .select()
+    .from(parentControls)
+    .where(eq(parentControls.userId, userId))
+    .limit(1)
+  return row ? toControls(row) : null
+}
+
+/** Persistência por perfil. A autorização atual acontece no serviço antes desta fronteira. */
 export class DrizzleParentControlsRepository implements ParentControlsRepository {
-  constructor(private readonly db: Database) {}
-
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
   async get(userId: string) {
-    const [row] = await this.db
-      .select()
-      .from(parentControls)
-      .where(eq(parentControls.userId, userId))
-      .limit(1)
-    return row ? toControls(row) : null
+    return readParentControls(this.db, userId)
   }
 
-  async isKidsProfileOf(userId: string, accountId: string) {
-    const [row] = await this.db
-      .select({ userId: kidsJourneyEarned.userId })
-      .from(kidsJourneyEarned)
-      .where(and(eq(kidsJourneyEarned.userId, userId), eq(kidsJourneyEarned.accountId, accountId)))
-      .limit(1)
-    return Boolean(row)
+  private current(authorization: ParentControlsAuthorization, startedAt: Date) {
+    const now = this.clock(),
+      until = Date.parse(authorization.validUntil)
+    if (
+      !Number.isFinite(now.getTime()) ||
+      !Number.isFinite(startedAt.getTime()) ||
+      !Number.isFinite(until) ||
+      now.getTime() < startedAt.getTime() ||
+      until <= now.getTime() ||
+      until > now.getTime() + 2_000 ||
+      !Number.isInteger(authorization.authorizationVersion) ||
+      authorization.authorizationVersion < 1
+    )
+      throw new ParentAuthorityUnavailableError()
+    return now
   }
-
-  async save(owner: ParentControlsOwner, patch: ParentControlsPatch, updatedBy: string, now: Date) {
-    // Uma instrução só: na primeira vez grava o padrão com o pedido por cima; depois muda só as
-    // colunas pedidas. `setWhere` impede tocar a linha se ela fosse de outra conta.
-    const [row] = await this.db
-      .insert(parentControls)
-      .values({
-        ...owner,
-        ...DEFAULT_PARENT_CONTROLS,
-        ...patch,
-        updatedBy,
-        updatedAt: now,
+  async save(
+    profileId: string,
+    patch: ParentControlsPatch,
+    updatedBy: string,
+    startedAt: Date,
+    authorization: ParentControlsAuthorization,
+  ) {
+    this.current(authorization, startedAt)
+    try {
+      return await this.db.transaction(async (tx) => {
+        const remaining =
+          Date.parse(authorization.validUntil) - this.current(authorization, startedAt).getTime()
+        await tx.execute(sql`select set_config('lock_timeout', ${`${remaining}ms`}, true)`)
+        // Serializa também a primeira gravação; não chama serviços externos sob locks.
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`parent-controls:${profileId}`}, 0))`,
+        )
+        await tx
+          .select({ id: parentControls.userId })
+          .from(parentControls)
+          .where(eq(parentControls.userId, profileId))
+          .for('update')
+        const now = this.current(authorization, startedAt)
+        const [row] = await tx
+          .insert(parentControls)
+          .values({
+            userId: profileId,
+            ...DEFAULT_PARENT_CONTROLS,
+            ...patch,
+            updatedBy,
+            updatedAt: now,
+          })
+          .onConflictDoUpdate({
+            target: parentControls.userId,
+            set: { ...patch, updatedBy, updatedAt: now },
+          })
+          .returning()
+        // Também cobre espera dentro do UPSERT/trigger: expiração aborta a transação inteira.
+        this.current(authorization, startedAt)
+        if (!row) throw new Error('A gravação dos controles não retornou o perfil.')
+        return toControls(row)
       })
-      .onConflictDoUpdate({
-        target: parentControls.userId,
-        set: { ...patch, updatedBy, updatedAt: now },
-        setWhere: eq(parentControls.accountId, owner.accountId),
-      })
-      .returning()
-    return row ? toControls(row) : null
+    } catch (cause) {
+      const nested = cause && typeof cause === 'object' && 'cause' in cause ? cause.cause : cause
+      if (
+        nested &&
+        typeof nested === 'object' &&
+        'code' in nested &&
+        ['55P03', '57014'].includes(String(nested.code))
+      )
+        throw new ParentAuthorityUnavailableError(cause)
+      throw cause
+    }
   }
 }

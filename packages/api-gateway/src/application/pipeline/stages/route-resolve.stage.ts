@@ -17,6 +17,26 @@ export interface RouteResolveDeps {
   maxBodyBytes: number
 }
 
+/** Metadados apenas: reutilizados também no erro HTTP anterior à execução do pipeline. */
+export function resolveRequestRoute(
+  input: { method: string; url: URL; headers: Headers },
+  deps: Pick<RouteResolveDeps, 'resolver' | 'defaultVersion' | 'versionHeaders'>,
+) {
+  const { version, fromPath } = parseRequestedVersion(
+    input.url.pathname,
+    input.headers,
+    deps.versionHeaders,
+    deps.defaultVersion,
+  )
+  const basePath = fromPath ? stripVersionPrefix(input.url.pathname) : input.url.pathname
+  return {
+    version,
+    fromPath,
+    basePath,
+    match: deps.resolver.resolve(input.method, basePath, version),
+  }
+}
+
 /** Prefixo estático inicial do pattern (até o 1º `:param` ou `*`). */
 function staticPrefixOf(pattern: string): string {
   const out: string[] = []
@@ -57,6 +77,15 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
     name: 'route-resolve',
     run(ctx) {
       const declared = Number(ctx.request.headers.get('content-length') ?? '0')
+
+      const { version, fromPath, basePath, match } = resolveRequestRoute(
+        { method: ctx.method, url: ctx.url, headers: ctx.request.headers },
+        deps,
+      )
+      ctx.requestedVersion = version
+      ctx.versionFromPath = fromPath
+      // A política de telemetria precisa existir também nas recusas anteriores à autenticação.
+      if (match) ctx.route = match
       if (Number.isFinite(declared) && declared > deps.maxBodyBytes) {
         return errorResponse(
           413,
@@ -64,18 +93,6 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
           'Corpo da requisição excede o limite permitido',
         )
       }
-
-      const { version, fromPath } = parseRequestedVersion(
-        ctx.url.pathname,
-        ctx.request.headers,
-        deps.versionHeaders,
-        deps.defaultVersion,
-      )
-      ctx.requestedVersion = version
-      ctx.versionFromPath = fromPath
-
-      const basePath = fromPath ? stripVersionPrefix(ctx.url.pathname) : ctx.url.pathname
-      const match = deps.resolver.resolve(ctx.method, basePath, version)
       if (!match) return errorResponse(404, 'NOT_FOUND', 'Rota não encontrada')
 
       // Se a rota declara versões, a pedida precisa existir (falha alto).

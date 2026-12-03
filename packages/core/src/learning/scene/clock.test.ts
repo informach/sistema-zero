@@ -47,7 +47,6 @@ const ligar = (port: string, enabled = true) => ({ type: 'connect', port, enable
  * erraria.
  */
 const PLANOS: Record<CenaComRelogio, Plano> = {
-  'same-rules-new-skin': [0.37, { type: 'skin', theme: 'road' }, { type: 'play-shoot' }, 1.3],
   random: [0.37, { type: 'sample', kind: 'position', unit: 0.3, guided: false }, 1.3],
   'fixed-vs-read': [
     { type: 'shoot' },
@@ -58,21 +57,7 @@ const PLANOS: Record<CenaComRelogio, Plano> = {
   ],
   'collision-pair': [0.37, { type: 'command-target', subject: 'shot', target: 'alias' }, 1.3],
   invincibility: [0.37, { type: 'shield', frames: 45 }, 1.3],
-  'unique-names': [
-    0.37,
-    { type: 'toggle-block', present: false },
-    1.3,
-    { type: 'toggle-block', present: true },
-    0.7,
-  ],
-  'motion-amount': [0.37, { type: 'nudge', piece: 'crater', amount: 4 }, 1.3],
-  'two-clocks': [
-    0.37,
-    { type: 'birth-every', frames: 20 },
-    1.3,
-    { type: 'rate', perSecond: 16 },
-    0.7,
-  ],
+
   'once-vs-always': [
     { type: 'place-in-area', card: 'create', area: 'start' },
     { type: 'place-in-area', card: 'move', area: 'loop' },
@@ -81,15 +66,7 @@ const PLANOS: Record<CenaComRelogio, Plano> = {
     0.7,
   ],
   'draw-loop': [1.3, { type: 'loop', on: true }, 2.1, { type: 'erase', on: true }, 1.7],
-  frames: [
-    { type: 'rate', perSecond: 1 },
-    { type: 'play', on: true },
-    2.6,
-    { type: 'rate', perSecond: 8 },
-    1.35,
-    { type: 'rate', perSecond: 5 },
-    0.7,
-  ],
+
   lives: [ligar('condition'), 2.5, ligar('life'), { type: 'collide' }, 1.6, { type: 'collide' }, 2],
   gravity: [
     { type: 'jump', input: 'tap' },
@@ -148,66 +125,9 @@ const PLANOS: Record<CenaComRelogio, Plano> = {
     { type: 'restart-walk' },
     0.7,
   ],
-  'hold-vs-press': [
-    { type: 'press' },
-    { type: 'press' },
-    0.5,
-    { type: 'hold', on: true },
-    2.3,
-    { type: 'hold', on: false },
-    0.7,
-  ],
+
   // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): a `group-loop` ganhou relógio, a `enemy-type` move os
   // cactos (e a cópia ao nascer), a `contact` encosta em 0 com as duas pistas e a `diagonal` saiu.
-  'group-loop': [{ type: 'look', id: 1 }, 1.3, ligar('loop'), 2.35, ligar('loop', false), 0.7],
-  'enemy-type': [
-    { type: 'spawnOne' },
-    { type: 'spawnOne' },
-    1.2,
-    { type: 'define', field: 'speed', value: 7 },
-    0.55,
-    ligar('copy'),
-    { type: 'define', field: 'speed', value: 2 },
-    { type: 'spawnOne' },
-    1.35,
-  ],
-  contact: [
-    { type: 'approach', distance: 0 },
-    1.3,
-    { type: 'approach', distance: 100 },
-    0.6,
-    { type: 'approach', distance: 0 },
-    0.9,
-  ],
-  cooldown: [
-    { type: 'recharge', seconds: 1 },
-    { type: 'shoot' },
-    { type: 'shoot' },
-    0.7,
-    { type: 'shoot' },
-    0.45,
-    { type: 'shoot' },
-    1.2,
-    { type: 'shoot' },
-  ],
-  aim: [
-    { type: 'target', x: 120, y: 220 },
-    { type: 'shoot' },
-    0.65,
-    ligar('aim'),
-    { type: 'shoot' },
-    1.35,
-  ],
-  pool: [3.2, ligar('recycle'), 4.6],
-  'entity-state': [
-    { type: 'brain', id: 1, state: 'mirar' },
-    { type: 'brain', id: 2, state: 'atirar' },
-    2.4,
-    { type: 'brain', id: 3, state: 'recarregar' },
-    1.3,
-  ],
-  'delta-time': [2.3, { type: 'count', kind: 'seconds' }, 1.7],
-  'circle-collision': [4.1, { type: 'radius', which: 'a', value: 10 }, 1.9],
 }
 
 /** Um gerador determinístico (a mesma semente dá as mesmas fatias: o teste não pisca). */
@@ -333,46 +253,14 @@ describe('⭐⭐ o mesmo tempo dá o mesmo mundo, em qualquer fatiamento', () =>
     const r = (scene: CenaComRelogio) => tocar(scene, PLANOS[scene], doPlayer(1))
     // draw-loop: 5,1 s a 4 por segundo são 20 quadros; o rastro dos 2,1 s (8 quadros) ficou para trás.
     expect(r('draw-loop').render.frames).toBe(20)
-    // contact: 1,3 s a 4 por segundo encostado = 5 corações em cima e UM embaixo; e UM na volta.
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): as duas pistas ao mesmo tempo.
-    const contato = tocar('contact', PLANOS.contact.slice(0, 2), doPlayer(1))
-    expect(contato.hit.top).toBe(10 - 5)
-    expect(contato.hit.bottom).toBe(10 - 1)
-    expect(r('contact').evidence.discoveries).toContain('apart')
     // velocity: 1,7 s a 5 por segundo = 8 quadros de x + 5.
     const andou = tocar('velocity', PLANOS.velocity.slice(0, 2), doPlayer(1))
     expect(andou.drive.x).toBe(60 + 8 * 5)
     expect(andou.drive.ticks).toBe(8)
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): a `diagonal` saiu do relógio (o gesto é "Andar 1
-    // segundo"). No lugar dela, a `group-loop`: 1,3 s a 10 por segundo = 13 quadros de vaivém.
-    expect(tocar('group-loop', PLANOS['group-loop'].slice(0, 2), doPlayer(1)).hunt.ticks).toBe(13)
-    expect(r('group-loop').evidence.discoveries).toContain('auto')
-    // enemy-type: 1,2 s a velocidade 3 = 12 quadros de 6 (430 − 72); e a cópia ao nascer.
-    const ficha = tocar('enemy-type', PLANOS['enemy-type'].slice(0, 3), doPlayer(1))
-    expect(ficha.blueprint.cacti[0]?.x).toBe(430 - 12 * 6)
-    expect(r('enemy-type').evidence.discoveries).toContain('copied')
-    // pool: um cacto por segundo, que ATRAVESSA a tela em 10 quadros. ⚠️ Mudou de propósito (lote 5
-    // do Raio-X): o nº 1 entra no primeiro quadro, então 3,2 s já são 4 fabricados (o nº 4 entrou em
-    // 3,1 s) e 2,9 s são 3.
-    expect(tocar('pool', [3.2], doPlayer(1)).nursery.created).toBe(4)
-    expect(tocar('pool', [2.9], doPlayer(1)).nursery.created).toBe(3)
     // lives: 2,5 s de ponto = 2 pontos (e não 1,999 por soma binária).
     expect(tocar('lives', PLANOS.lives.slice(0, 2), doPlayer(1)).lifeline.points).toBe(2)
     // spawn: sem relógio, UM cacto por quadro a 30 por segundo.
     expect(tocar('spawn', [1.4], doPlayer(1)).crowd.born).toBe(42)
-    // circle-collision: 2 inteiros por quadro, e a batida exata em 60.
-    const perto = tocar('circle-collision', [4.1], doPlayer(1))
-    // ⚠️ Mudou de propósito (consertos do review da onda B do lote 5): o relógio só aproxima ATÉ a
-    // batida. Em 4 s (40 quadros) ela chega a 60, e o décimo de segundo a mais não mexe em nada.
-    expect(perto.circles.distance).toBe(140 - 40 * 2)
-    expect(perto.evidence.discoveries).toContain('touch')
-    // hold-vs-press: 2,3 s segurando a 4 por segundo = 9 passos de 30 da raquete de baixo.
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): o passo é de 30, e é contado desde que a tecla afundou.
-    const tecla = tocar('hold-vs-press', PLANOS['hold-vs-press'].slice(0, 5), doPlayer(1))
-    expect(tecla.input.holdSteps).toBe(9)
-    expect(tecla.input.holdX).toBe(40 + 30 * 9)
-    // aim: o tiro com a mira ligada acerta o alvo em x 120, y 220.
-    expect(r('aim').sight.result).toBe('acertou')
   })
 })
 
@@ -384,7 +272,6 @@ const CONTADOR: Record<
   CenaComRelogio,
   { preparo: SceneAction[]; conta: (s: SceneState) => number }
 > = {
-  'same-rules-new-skin': { preparo: [], conta: (s) => s.skinGame.frames },
   random: { preparo: [], conta: (s) => Math.round(s.crowd.elapsed * 30) },
   'fixed-vs-read': {
     preparo: [{ type: 'shoot' }],
@@ -392,22 +279,13 @@ const CONTADOR: Record<
   },
   'collision-pair': { preparo: [], conta: (s) => s.collisionPair.frames },
   invincibility: { preparo: [], conta: (s) => s.invincibility.frames },
-  'unique-names': { preparo: [], conta: (s) => s.uniqueNames.frames },
-  'motion-amount': { preparo: [], conta: (s) => s.motionAmount.frames },
-  'two-clocks': { preparo: [], conta: (s) => s.twoClocks.frames },
+
   'once-vs-always': {
     preparo: [{ type: 'place-in-area', card: 'move', area: 'loop' }],
     conta: (s) => s.once.frames,
   },
   'draw-loop': { preparo: [], conta: (s) => s.render.frames },
-  frames: {
-    // 24 trocas por segundo não cabe (máx. 12): a 12 por segundo, uma troca a cada dois quadros.
-    preparo: [
-      { type: 'rate', perSecond: 12 },
-      { type: 'play', on: true },
-    ],
-    conta: (s) => s.animation.swaps * 2 + Math.round(s.animation.elapsed * 24),
-  },
+
   lives: { preparo: [ligar('condition')], conta: (s) => s.lifeline.points },
   gravity: { preparo: [], conta: (s) => Math.round(s.crowd.elapsed * 30) },
   impulse: { preparo: [], conta: (s) => Math.round(s.crowd.elapsed * 30) },
@@ -422,24 +300,10 @@ const CONTADOR: Record<
   },
   velocity: { preparo: [], conta: (s) => s.drive.ticks },
   'lighthouse-walk': { preparo: [], conta: (s) => s.walk.frame },
-  'hold-vs-press': { preparo: [], conta: (s) => s.input.ticks },
+
   // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): os cactos da ficha andam, e o laço mede a cada quadro.
-  'group-loop': { preparo: [], conta: (s) => s.hunt.ticks },
-  'enemy-type': { preparo: [], conta: (s) => s.blueprint.ticks },
-  contact: { preparo: [{ type: 'approach', distance: 0 }], conta: (s) => s.hit.damage },
-  cooldown: {
-    preparo: [{ type: 'recharge', seconds: 2 }, { type: 'shoot' }],
-    conta: (s) => Math.round((2 - s.weapon.ready) * 10),
-  },
+
   // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): o tiro VOA, 30 por quadro, a partir do Dino em x 240.
-  aim: {
-    preparo: [{ type: 'target', x: 240, y: 20 }, { type: 'shoot' }],
-    conta: (s) => (s.sight.bulletX - 240) / 30,
-  },
-  pool: { preparo: [], conta: (s) => s.nursery.ticks },
-  'entity-state': { preparo: [], conta: (s) => s.brains.ticks },
-  'delta-time': { preparo: [], conta: (s) => Math.round(s.machines.elapsed * 10) },
-  'circle-collision': { preparo: [], conta: (s) => (140 - s.circles.distance) / 2 },
 }
 
 describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
@@ -482,17 +346,14 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
     const quadro = SCENE_IDS.filter((s) => sceneStepLabel(s) === 'Avançar 1 quadro')
     // ⚠️ Mudou de propósito (05/10/2026): a `lighthouse-walk` é sobre o quadro do jogo do Farol.
     expect(quadro.sort()).toEqual([
-      'contact',
       'draw-loop',
-      'hold-vs-press',
+
       'lighthouse-walk',
       'spawn',
       'velocity',
     ])
     expect(sceneStepLabel('once-vs-always')).toBeNull()
     expect(sceneStepSeconds('once-vs-always')).toBe(1 / SCENE_FRAME_RATE['once-vs-always'])
-    // As que chamam de quadro o DESENHO, ou os quadros de outro computador, não podem dizer isso.
-    for (const s of ['frames', 'delta-time'] as const) expect(sceneStepLabel(s)).toBe('Um passo')
     // Sem relógio, sem botão.
     for (const s of SCENE_IDS) {
       expect(sceneStepLabel(s) === null, s).toBe(
@@ -507,9 +368,7 @@ describe('⭐⭐ o passo avança QUADROS INTEIROS da cena', () => {
     expect(quadrosPorPasso('gravity')).toBe(6)
     // ⚠️ Mudou de propósito (lote 5): a `random` saiu da tabela; a `restart` anda 4 por passo.
     expect(quadrosPorPasso('restart')).toBe(4)
-    expect(quadrosPorPasso('frames')).toBe(5)
     expect(quadrosPorPasso('cleanup')).toBe(4)
-    expect(quadrosPorPasso('circle-collision')).toBe(2)
     expect(sceneStepSeconds('score')).toBe(1)
     expect(sceneStepSeconds('draw-loop')).toBe(0.25)
     expect(sceneStepSeconds('spawn')).toBe(1 / 30)
@@ -548,7 +407,6 @@ describe('⚠️⚠️ nas cenas de quadro LONGO o gesto recomeça o quadro (rev
   test('a régua: só as de 1 ou 2 quadros por segundo', () => {
     // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): a `diagonal` saiu do relógio.
     expect(SCENE_IDS.filter(sceneLongFrame).sort()).toEqual([
-      'entity-state',
       'lives',
       // ⚠️ Mudou de propósito (lote 5 do Raio-X): a `pool` subiu para 10 por segundo (o cacto anda).
       'score',
@@ -641,38 +499,9 @@ describe('⚠️⚠️ nas cenas de quadro LONGO o gesto recomeça o quadro (rev
       s = stepExperiment(cena, s, { type: 'advance', seconds: 0.04 }).session
     expect(s.state.evidence.discoveries).toContain('score-playing')
   })
-
-  test('⚠️ nas de 4 por segundo em diante o gesto NÃO mexe na sobra, e a pista em nenhuma', () => {
-    const c = start('contact')
-    const meio = stepScene(c, openScene(c), { type: 'advance', seconds: 0.5 / 4 })
-    expect(stepScene(c, meio, { type: 'approach', distance: 20 }).clock.carry).toBeCloseTo(0.5, 6)
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X): a pista na `entity-state`, que continua de quadro longo
-    // (a `pool` subiu para 10 por segundo).
-    const p = start('entity-state')
-    const torres = stepScene(p, openScene(p), { type: 'advance', seconds: 0.6 })
-    expect(stepScene(p, torres, { type: 'hint', level: 1 }).clock.carry).toBeCloseTo(0.6, 6)
-  })
 })
 
 describe('⚠️⚠️ a sobra guardada e o custo do servidor (review do lote 4)', () => {
-  test('⚠️⚠️ a sobra é FRAÇÃO de quadro: subir o ritmo de uma cena não solta vários quadros de uma vez', () => {
-    // A mesma fração em qualquer ritmo.
-    for (const scene of Object.keys(SCENE_FRAME_RATE) as CenaComRelogio[]) {
-      const start = { scene }
-      const fps = SCENE_FRAME_RATE[scene]
-      const s = stepScene(start, openScene(start), { type: 'advance', seconds: 0.4 / fps })
-      expect(s.clock.carry, scene).toBeCloseTo(0.4, 9)
-    }
-    // O cenário do review: uma sessão gravada com 0,9 de sobra (a de um quadro de 1 s) lida numa cena
-    // de 10 por segundo. Em segundos seriam floor((0,9 + 0,04) × 10) = 9 quadros na primeira fatia;
-    // em fração é UM.
-    const c = { scene: 'circle-collision' } as const
-    const guardada = { ...openScene(c), clock: { carry: 0.9 } }
-    expect(isSceneState(guardada)).toBe(true)
-    const depois = stepScene(c, guardada, { type: 'advance', seconds: 0.04 })
-    expect(140 - depois.circles.distance).toBe(2)
-  })
-
   test('⚠️⚠️ o comando da criança pede no máximo 1 s e 30 quadros: um segmento roda no máximo 3.000 quadros', () => {
     let pior = 0
     for (const scene of Object.keys(SCENE_FRAME_RATE) as CenaComRelogio[]) {
@@ -739,16 +568,6 @@ describe('⚠️⚠️ a meta que fala de TEMPO continua pedindo o tempo visto',
     expect(segurar('score', guardado, 1).evidence.discoveries).toContain('score-start')
   })
 
-  test('pool: "parou de crescer" pede quatro segundos com a reciclagem ligada', () => {
-    let s = segurar('pool', openScene(start('pool')), 3)
-    expect(s.evidence.discoveries).toContain('grows')
-    s = stepScene(start('pool'), s, ligar('recycle'))
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X): 40 quadros de 0,1 s, e o gesto não recomeça o quadro
-    // (a sobra de antes do fio adianta no máximo UM quadro).
-    expect(segurar('pool', s, 3.88).evidence.discoveries).not.toContain('steady')
-    expect(segurar('pool', s, 4).evidence.discoveries).toContain('steady')
-  })
-
   test('spawn: a parede só com um segundo inteiro de relógio (30 cactos), e nunca com 0,2 s', () => {
     expect(segurar('spawn', openScene(start('spawn')), 0.2).evidence.discoveries).not.toContain(
       'every-frame',
@@ -756,34 +575,6 @@ describe('⚠️⚠️ a meta que fala de TEMPO continua pedindo o tempo visto',
     const parede = segurar('spawn', openScene(start('spawn')), 1)
     expect(parede.crowd.born).toBe(30)
     expect(parede.evidence.discoveries).toContain('every-frame')
-  })
-
-  test('contact: "tirou vida em todo quadro" pede três quadros encostado, e não três fatias', () => {
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X, G5): o encosto é com os DESENHOS se tocando, em 0.
-    const encostado = stepScene(start('contact'), openScene(start('contact')), {
-      type: 'approach',
-      distance: 0,
-    })
-    // Três fatias do ▶ (0,12 s) derrubavam a meta antes; hoje nem um coração saiu.
-    const tres = segurar('contact', encostado, 0.12)
-    expect(tres.hit.damage).toBe(0)
-    expect(tres.evidence.discoveries).not.toContain('drain')
-    expect(segurar('contact', encostado, 0.75).evidence.discoveries).toContain('drain')
-  })
-
-  test('delta-time: "chegaram juntos" na CHEGADA, andando a cada segundo, sem escorregar um quadro', () => {
-    let s = segurar('delta-time', openScene(start('delta-time')), 2)
-    expect(s.evidence.discoveries).toContain('apart')
-    s = stepScene(start('delta-time'), s, { type: 'count', kind: 'seconds' })
-    // ⚠️ Mudou de propósito (lote 5 do Raio-X): a meta é a chegada (120 a 40 por segundo = 30 quadros),
-    // e não um segundo andando juntos. Trinta quadros de 0,1 s somam 2,9999999999999996: a meta cai no
-    // trigésimo, e não no seguinte.
-    let quadros = 0
-    while (!s.evidence.discoveries.includes('together') && quadros < 40) {
-      s = stepScene(start('delta-time'), s, { type: 'advance', seconds: 0.1 })
-      quadros++
-    }
-    expect(quadros).toBe(30)
   })
 })
 

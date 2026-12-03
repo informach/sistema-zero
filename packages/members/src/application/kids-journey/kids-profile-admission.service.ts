@@ -1,4 +1,13 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  FamilyLearnerMaterializationCommandSchema,
+  FamilyLearnerMaterializationReceiptSchema,
+} from '@sistemazero/core/profile-admission'
+import {
+  LearnerMaterializationV2CommandSchema,
+  LearnerMaterializationV2ReceiptSchema,
+  learnerMaterializationV2RequestHash,
+} from '@sistemazero/core/profile-admission/materialization-v2'
 import type {
   KidsJourneyOwner,
   KidsJourneyRepository,
@@ -6,7 +15,12 @@ import type {
 
 /** Auth-only materialization. Input contains ownership, never milestones, ranks or capabilities. */
 export class KidsProfileAdmissionService {
-  constructor(private readonly journey: Pick<KidsJourneyRepository, 'initializeProfile'>) {}
+  constructor(
+    private readonly journey: Pick<
+      KidsJourneyRepository,
+      'initializeProfile' | 'initializeLearner' | 'initializeLearnerV2'
+    >,
+  ) {}
 
   async initialize(input: KidsJourneyOwner) {
     const owner = {
@@ -16,5 +30,42 @@ export class KidsProfileAdmissionService {
     const policy = await this.journey.initializeProfile(owner)
     if (!policy) return null
     return { ...owner, policyVersion: policy.version }
+  }
+
+  async initializeLearner(input: unknown) {
+    const command = FamilyLearnerMaterializationCommandSchema.parse(input),
+      custody = command.learner.custody
+    if (custody.kind !== 'family_account') throw new Error('Custódia de materialização inválida.')
+    const policy = await this.journey.initializeLearner(command)
+    if (!policy) return null
+    return FamilyLearnerMaterializationReceiptSchema.parse({
+      operationId: command.operationId,
+      profileId: command.learner.profileId,
+      familyId: custody.familyId,
+      creatorAccountSnapshotId: command.creatorAccountSnapshotId,
+      policyVersion: policy.version,
+      status: 'materialized',
+    })
+  }
+
+  async initializeLearnerV2(input: unknown) {
+    const command = LearnerMaterializationV2CommandSchema.parse(input),
+      custody = command.learner.custody
+    if (custody.kind !== 'family_account') throw new Error('Custódia de materialização inválida.')
+    const result = await this.journey.initializeLearnerV2(command)
+    if (!result) return null
+    return LearnerMaterializationV2ReceiptSchema.parse({
+      purpose: command.purpose,
+      operationId: command.operationId,
+      admissionAttemptId: command.admissionAttemptId,
+      profileId: command.learner.profileId,
+      familyId: custody.familyId,
+      creatorAccountSnapshotId: command.creatorAccountSnapshotId,
+      authProfileCreatedAtUTC6: command.authProfileCreatedAtUTC6,
+      sourceHash: command.sourceHash,
+      requestHash: learnerMaterializationV2RequestHash(command),
+      policyVersion: result.policyVersion,
+      status: 'materialized',
+    })
   }
 }

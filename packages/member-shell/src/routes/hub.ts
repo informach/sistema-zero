@@ -1,6 +1,7 @@
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
+import { ProtectedHubReportBodySchema } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -28,6 +29,7 @@ import type { HubClient, MembersAudience, MembersClient } from '../server/client
 import type { GatewayResponse } from '../server/gateway'
 import { optimizeImage, optimizeUgcImage, UnsupportedImageError } from '../server/image-optimizer'
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
+import { capturePrivateReviewReadWindow } from '../server/pinta-lesson-read-view'
 import { r2PresignGetUgc, r2PresignPutUgc, r2PutObject, r2PutObjectUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
 
@@ -56,7 +58,7 @@ const CreateComment = z.object({
 })
 const EditBody = z.object({ body: BODY, version: z.number().int().nonnegative() })
 const ReactBody = z.object({ emoji: z.string().min(1).max(16) })
-const ReportBody = z.object({ reason: z.string().min(1).max(1000) })
+const ReportBody = ProtectedHubReportBodySchema
 /** Pedido de revisão (lote 7): o que a pessoa conta à equipe. */
 const AppealBody = z.object({ message: z.string().trim().min(1).max(1000) })
 
@@ -130,37 +132,39 @@ export function createHubRoutes(deps: {
     r: GatewayResponse,
     vid: string | null,
   ): Promise<NextResponse> => {
-    if (!revealAuthors) {
-      const ids = [...collectAuthorIds(r.body)]
-      const identities = new Map<string, AdultPublicIdentity>()
-      try {
-        for (let offset = 0; offset < ids.length; offset += 100) {
-          const response = await members.getAdultPublicIdentities(ids.slice(offset, offset + 100))
-          if (response.status === 200)
-            for (const { userId, ...identity } of response.body?.identities ?? [])
-              identities.set(userId, identity)
-        }
-      } catch {
-        /* Public identities fail closed; the forum remains readable. */
+    const adultIds = [...collectAuthorIds(r.body, new Set(), 'adult_account')],
+      identities = new Map<string, AdultPublicIdentity>()
+    try {
+      for (let offset = 0; offset < adultIds.length; offset += 100) {
+        const batch = adultIds.slice(offset, offset + 100),
+          response = await members.getAdultPublicIdentities(batch)
+        if (response.status === 200)
+          for (const { userId, ...identity } of response.body?.identities ?? [])
+            if (batch.includes(userId)) identities.set(userId, identity)
       }
-      return NextResponse.json(
-        redactAuthors(attachAdultPublicIdentities(r.body, identities), vid),
-        { status: r.status },
-      )
+    } catch {
+      /* Opt-in adulto indisponível: a projeção remove nome/foto/etapa anteriores. */
     }
-    const ids = [...collectAuthorIds(r.body)]
-    if (ids.length > 0) {
+    let projected = attachAdultPublicIdentities(r.body, identities)
+    const profileIds = [...collectAuthorIds(r.body, new Set(), 'learner_profile')]
+    if (revealAuthors && profileIds.length) {
       try {
-        const res = await members.listAvatarsByProfileIds(ids)
-        if (res.status === 200 && res.body?.avatars) {
-          const enriched = attachAuthorAvatars(r.body, res.body.avatars)
-          return NextResponse.json(redactAuthors(enriched, vid, true), { status: r.status })
-        }
+        const response = await members.listAvatarsByProfileIds(profileIds)
+        if (response.status === 200 && response.body?.avatars)
+          projected = attachAuthorAvatars(projected, response.body.avatars)
       } catch {
-        // best-effort — segue sem avatar (nunca derruba a carga do fórum).
+        /* Avatar público auxiliar indisponível. */
       }
     }
-    return NextResponse.json(redactAuthors(r.body, vid, true), { status: r.status })
+    return NextResponse.json(
+      redactAuthors(
+        projected,
+        vid,
+        revealAuthors,
+        revealAuthors ? 'learner_profile' : 'adult_account',
+      ),
+      { status: r.status },
+    )
   }
 
   const impersonationReadonly = () =>
@@ -385,7 +389,7 @@ export function createHubRoutes(deps: {
       if (!parsed.success) return invalid()
       const id = await idFrom(ctx)
       if (!id) return invalid()
-      return ok(await hub.report('thread', id, parsed.data.reason))
+      return ok(await hub.report('thread', id, parsed.data.reason, parsed.data.operationId))
     },
   }
 
@@ -397,7 +401,7 @@ export function createHubRoutes(deps: {
       if (!parsed.success) return invalid()
       const id = await idFrom(ctx)
       if (!id) return invalid()
-      return ok(await hub.report('comment', id, parsed.data.reason))
+      return ok(await hub.report('comment', id, parsed.data.reason, parsed.data.operationId))
     },
   }
 
@@ -617,6 +621,7 @@ export function createHubRoutes(deps: {
       if (user instanceof NextResponse) return user
 
       const { id } = await ctx.params
+      const started = Date.now()
       const resolved = await hub.resolveAttachment(id)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -633,7 +638,35 @@ export function createHubRoutes(deps: {
         )
       }
 
+      const unavailable = () =>
+        NextResponse.json(
+          {
+            error: {
+              code: 'ACCESS_UNAVAILABLE',
+              message: 'Não foi possível conferir o acesso ao anexo.',
+            },
+          },
+          { status: 503, headers: { 'Cache-Control': 'private, no-store' } },
+        )
+      let window: ReturnType<typeof capturePrivateReviewReadWindow>
       try {
+        window = capturePrivateReviewReadWindow(
+          { checkedAt: resolved.body.checkedAt, validUntil: resolved.body.validUntil },
+          started,
+        )
+      } catch {
+        return unavailable()
+      }
+      const current = () => {
+        try {
+          window.assertCurrent()
+          return true
+        } catch {
+          return false
+        }
+      }
+      try {
+        if (!current()) return unavailable()
         const key = storageRef.slice(R2_UGC_PREFIX.length)
         const safeKind = isHubAttachmentKind(kind) ? kind : 'document'
         const base = sanitizeFilename(originalName)
@@ -646,7 +679,11 @@ export function createHubRoutes(deps: {
           responseContentDisposition: disposition,
           responseContentType: mime,
         })
-        return NextResponse.redirect(url, 302)
+        if (!current()) return unavailable()
+        return NextResponse.redirect(url, {
+          status: 302,
+          headers: { 'Cache-Control': 'private, no-store' },
+        })
       } catch (error) {
         return mediaErrorResponse(error)
       }

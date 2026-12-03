@@ -34,6 +34,7 @@ import { platformTransition } from '@/lib/platform-transition'
 import { threadSubject } from '@/lib/teacher-thread-subject'
 import type { CourseView, Paginated, TeacherThreadRow, TeacherThreadView } from '@/lib/types'
 import { BroadcastPanel } from './broadcast-panel'
+import { HelpQueueSummary } from './help-queue-summary'
 import { CONTEXT_LABELS, CONTEXTS, WORKFLOW_STATUSES, workflowLabel } from './recados-copy'
 import { ThreadDialog } from './thread-dialog'
 
@@ -63,8 +64,8 @@ export function RecadosClient() {
   const [loading, setLoading] = useState(true)
   /** A última leitura falhou: a lista diz que não carregou, em vez de parecer vazia. */
   const [loadFailed, setLoadFailed] = useState(false)
-  const [hasMore, setHasMore] = useState(false)
-  const [offset, setOffset] = useState(0)
+  const [nextCursor, setNextCursor] = useState<string | null>(null)
+  const hasMore = nextCursor !== null
   const [context, setContext] = useState('')
   const [workflowStatus, setWorkflowStatus] = useState('')
   // A lista nasce na LENTE (Kids/Adultos) do cabeçalho; o filtro "Comunidade" junta as duas
@@ -78,7 +79,7 @@ export function RecadosClient() {
     loadAuthority.invalidate()
     setAudience(transition.audience)
     setCourseId(transition.courseId)
-    setOffset(0)
+    setNextCursor(null)
     setOpen(null)
   }, [platform, loadAuthority])
   const [unreadOnly, setUnreadOnly] = useState(false)
@@ -91,7 +92,7 @@ export function RecadosClient() {
   const [studentFilter, setStudentFilter] = useState<string | null>(
     () => searchParams.get('userId') || null,
   )
-  // Busca livre por RESPONSÁVEL (nome/e-mail, resolvida no auth) com debounce.
+  // As fontes atuais distinguem perfil infantil e conta adulta; o criador não amplia o filtro.
   const [q, setQ] = useState('')
   const [qDebounced, setQDebounced] = useState('')
   const [hint, setHint] = useState<string | null>(null)
@@ -101,12 +102,13 @@ export function RecadosClient() {
   }, [q])
 
   const load = useCallback(
-    async (nextOffset: number, append: boolean) => {
+    async (before: string | null, append: boolean) => {
       setLoading(true)
       await runLatestForeground(
         loadAuthority,
         () => {
-          const params = new URLSearchParams({ limit: String(PAGE), offset: String(nextOffset) })
+          const params = new URLSearchParams({ limit: String(PAGE) })
+          if (before) params.set('before', before)
           if (context) params.set('context', context)
           if (workflowStatus) params.set('workflowStatus', workflowStatus)
           if (audience) params.set('audience', audience)
@@ -114,19 +116,25 @@ export function RecadosClient() {
           if (unreadOnly) params.set('unread', 'true')
           if (studentFilter) params.set('userId', studentFilter)
           else if (qDebounced) params.set('q', qDebounced)
-          return apiGet<{ threads: TeacherThreadRow[]; hint?: string }>(
+          return apiGet<{ threads: TeacherThreadRow[]; nextCursor: string | null; hint?: string }>(
             `/api/members/teacher-threads?${params}`,
           )
         },
         {
           onSuccess: (result) => {
-            setThreads((previous) => (append ? [...previous, ...result.threads] : result.threads))
-            setHasMore(result.threads.length === PAGE)
-            setOffset(nextOffset)
+            setThreads((previous) =>
+              append
+                ? [
+                    ...previous,
+                    ...result.threads.filter((row) => !previous.some((old) => old.id === row.id)),
+                  ]
+                : result.threads,
+            )
+            setNextCursor(result.nextCursor)
             setLoadFailed(false)
             setHint(
               result.hint === 'refine'
-                ? 'Encontramos muita gente. Digite mais do nome ou o e-mail.'
+                ? 'Encontramos muita gente. Especifique melhor o nome.'
                 : null,
             )
           },
@@ -151,7 +159,7 @@ export function RecadosClient() {
   )
 
   useEffect(() => {
-    void load(0, false)
+    void load(null, false)
     return () => loadAuthority.invalidate()
   }, [load, loadAuthority])
 
@@ -193,10 +201,9 @@ export function RecadosClient() {
         return
       }
       const params = new URLSearchParams({
-        userId: thread.userId,
+        subject: JSON.stringify(thread.subject),
         audience: thread.audience,
         limit: String(PAGE),
-        offset: '0',
       })
       apiGet<{ threads: TeacherThreadRow[] }>(`/api/members/teacher-threads?${params}`)
         .then((res) => {
@@ -242,7 +249,7 @@ export function RecadosClient() {
               ? 'Nada para marcar: tudo já estava lido.'
               : `${res.updated} ${res.updated === 1 ? 'recado marcado como lido' : 'recados marcados como lidos'}.`,
           )
-          load(0, false)
+          load(null, false)
           refreshProfessorCounts()
         } catch (err) {
           toast.error((err as ApiError).message ?? 'Não conseguimos marcar os recados como lidos.')
@@ -295,6 +302,8 @@ export function RecadosClient() {
           </div>
         }
       />
+
+      <HelpQueueSummary />
 
       {studentFilter ? (
         <div className="flex items-center gap-2">
@@ -359,12 +368,12 @@ export function RecadosClient() {
         </Field>
         {!studentFilter ? (
           <Field
-            label={kids ? 'Responsável' : 'Aluno'}
+            label="Pessoa"
             htmlFor="rec-q"
             hint={
-              kids
-                ? 'Busque pelo nome ou e-mail de quem responde pela conta.'
-                : 'Busque pelo nome ou e-mail.'
+              audience === 'kids'
+                ? 'Busque pelo nome do perfil infantil.'
+                : 'Busque pelo nome do perfil ou pelo nome ou e-mail do aluno adulto.'
             }
           >
             <Input
@@ -391,7 +400,7 @@ export function RecadosClient() {
         </div>
       ) : loadFailed && threads.length === 0 ? (
         <div className="rounded-[18px] border border-border bg-card">
-          <LoadError what="os recados" onRetry={() => void load(0, false)} />
+          <LoadError what="os recados" onRetry={() => void load(null, false)} />
         </div>
       ) : threads.length === 0 ? (
         <div className="rounded-[18px] border border-border bg-card">
@@ -498,7 +507,7 @@ export function RecadosClient() {
 
       {hasMore ? (
         <div className="flex justify-center">
-          <Button variant="outline" disabled={loading} onClick={() => load(offset + PAGE, true)}>
+          <Button variant="outline" disabled={loading} onClick={() => load(nextCursor, true)}>
             Carregar mais
           </Button>
         </div>
@@ -512,7 +521,7 @@ export function RecadosClient() {
           onClose={() => {
             setOpen(null)
             // Recarrega a página corrente: a leitura/resposta mudou o não lido e a prévia.
-            load(0, false)
+            load(null, false)
           }}
         />
       ) : null}

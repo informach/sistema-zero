@@ -1,6 +1,8 @@
 'use client'
 
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
+import { collectParentLearnerDirectory } from '@sistemazero/member-shell/lib/parent-learner-directory'
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
   BookOpen,
   CalendarDays,
@@ -16,14 +18,14 @@ import {
 import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { z } from 'zod'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
 import { KidsLogo } from '@/components/kids/kids-logo'
 import { ParentPasswordChange } from '@/components/kids/profile-management'
 import { logoutAccount } from '@/components/kids/profiles-unavailable'
 import { StudentAreaButton } from '@/components/kids/student-area-button'
-import { apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
-import type { ProfileView } from '@/lib/types'
+import { parentDirectoryMenuEntry } from '../parent-directory-presentation'
 import { childHref, PARENT_SECTIONS, type ParentSectionId } from '../parent-routes'
 
 const ICONS: Record<ParentSectionId, typeof Users> = {
@@ -39,35 +41,65 @@ const ICONS: Record<ParentSectionId, typeof Users> = {
 const ITEM =
   'flex h-[2.875rem] shrink-0 items-center gap-3.5 rounded-[0.75rem] px-3.5 font-semibold text-base transition-colors'
 
-/**
- * Os filhos no menu, debaixo de Família. Cada página monta a sua moldura: ela mostra na hora a
- * última lista lida nesta aba e relê em seguida, para um filho criado ou arquivado aparecer (ou
- * sair) já na página seguinte. Falha na leitura mantém a lista que havia.
- *
- * A foto do avatar de cada um vem à parte (`/api/parents/avatares`, desde 21/11/2026), com a
- * mesma regra: a lista não espera por ela, e sem foto fica a inicial.
- */
-let lastFamily: ProfileView[] | null = null
-let lastPhotos: Record<string, string | null> = {}
-function useFamily(): { profiles: ProfileView[]; photos: Record<string, string | null> } {
-  const [profiles, setProfiles] = useState<ProfileView[]>(() => lastFamily ?? [])
-  const [photos, setPhotos] = useState<Record<string, string | null>>(() => lastPhotos)
+type MenuChild = ReturnType<typeof parentDirectoryMenuEntry>
+const LegacyPhotosSchema = z.object({ avatars: z.record(z.string(), z.string().nullable()) })
+
+/** Per-document read, all pages or failure. No names survive unmount/session change/source failure. */
+function useFamily(): { profiles: MenuChild[]; photos: Record<string, string | null> } {
+  const [profiles, setProfiles] = useState<MenuChild[]>([])
+  const [photos, setPhotos] = useState<Record<string, string | null>>({})
   useEffect(() => {
-    let alive = true
-    apiGet<{ profiles?: ProfileView[] }>('/api/profiles')
-      .then((body) => {
-        lastFamily = body?.profiles ?? []
-        if (alive) setProfiles(lastFamily)
+    const controller = new AbortController()
+    function clear() {
+      controller.abort()
+      setProfiles([])
+      setPhotos({})
+    }
+    function storage(event: StorageEvent) {
+      if (event.key === 'sz:kids:session-change') clear()
+    }
+    window.addEventListener('sz:session-changed', clear)
+    window.addEventListener('storage', storage)
+    void collectParentLearnerDirectory(
+      async (page) => {
+        const query = new URLSearchParams({ limit: String(page.limit) })
+        if (page.after !== null) query.set('after', page.after)
+        const response = await sessionFetch(`/api/parents/learners?${query}`, {
+          cache: 'no-store',
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error('Directory unavailable')
+        return response.json()
+      },
+      { signal: controller.signal },
+    )
+      .then(async (entries) => {
+        if (controller.signal.aborted) return
+        setProfiles(entries.map(parentDirectoryMenuEntry))
+        const legacyIds = entries.flatMap((entry) =>
+          entry.kind === 'legacy_profile' ? [entry.profile.id] : [],
+        )
+        if (!legacyIds.length) return
+        // The old photograph source is used only for entries positively classified as legacy.
+        const response = await sessionFetch('/api/parents/avatares', {
+          cache: 'no-store',
+          signal: controller.signal,
+        })
+        if (!response.ok) return
+        const parsed = LegacyPhotosSchema.safeParse(await response.json())
+        if (!controller.signal.aborted && parsed.success)
+          setPhotos(
+            Object.fromEntries(legacyIds.map((id) => [id, parsed.data.avatars[id] ?? null])),
+          )
       })
-      .catch(() => {})
-    apiGet<{ avatars?: Record<string, string | null> }>('/api/parents/avatares')
-      .then((body) => {
-        lastPhotos = body?.avatars ?? {}
-        if (alive) setPhotos(lastPhotos)
+      .catch(() => {
+        // A photograph failure preserves this fresh directory; a directory failure never restores an old one.
+        if (!controller.signal.aborted) setPhotos({})
       })
-      .catch(() => {})
     return () => {
-      alive = false
+      controller.abort()
+      window.removeEventListener('sz:session-changed', clear)
+      window.removeEventListener('storage', storage)
     }
   }, [])
   return { profiles, photos }
@@ -114,7 +146,7 @@ function MenuSections({
 }: {
   active: ParentSectionId | null
   activeChildId?: string
-  family: ProfileView[]
+  family: MenuChild[]
   photos: Record<string, string | null>
   onNavigate?: () => void
 }) {
@@ -148,7 +180,7 @@ function MenuSections({
                   <UserAvatar
                     tone="menu"
                     firstName={child.name}
-                    avatarUrl={photos[child.id] ?? null}
+                    avatarUrl={child.photoUrl ?? photos[child.id] ?? null}
                     size="sm"
                   />
                 </span>

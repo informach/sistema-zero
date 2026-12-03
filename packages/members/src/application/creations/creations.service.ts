@@ -1,31 +1,16 @@
-import {
-  creativeToolAccessRef,
-  isContentFingerprint,
-  PINTA_INVENTORY_READER_VERSION,
-} from '@sistemazero/core/creations'
-import {
-  type PintaPaletteBase,
-  type PintaPaletteCommitProof,
-  type PintaPaletteHead,
-  type PintaPaletteTicket,
-  pintaPaletteBlobKey,
+import { creativeToolAccessRef } from '@sistemazero/core/creations'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import type {
+  PintaPaletteBase,
+  PintaPaletteCommitProof,
+  PintaPaletteHead,
 } from '@sistemazero/core/creations/pinta-palette-writer'
-import {
-  canReadStudioSealedStorage,
-  resolveCreationPartKey,
-  type StudioSealedReceipt,
-  studioSealedBlobKey,
-} from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
   StudioSealedBase,
   StudioSealedCommitProof,
   StudioSealedHead,
-  StudioSealedTicket,
 } from '@sistemazero/core/creations/studio-sealed-writer'
-import {
-  STUDIO_PROJECT_FORMAT_VERSION,
-  STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION,
-} from '@sistemazero/core/studio'
 /**
  * "Guardado na sua conta" — os casos de uso do ÍNDICE das criações (Estúdio
  * Completo e Pinta). O blob nunca passa por aqui: o BFF assina PUT/GET no R2 UGC
@@ -40,38 +25,40 @@ import {
  */
 import {
   CREATION_ACCESS_REF,
-  CREATION_LIMITS,
   CREATION_TOOL_NAMES,
-  type CreationPartRef,
   type CreationSummary,
   type CreationTool,
   creationStorageKey,
-  isCreationPartHash,
   isLessonCreationTool,
-  isStudioFormatTool,
   type ProductCreationTool,
   toCreationSummary,
 } from '../../domain/creations/creation'
-import {
-  CreationClientOutdatedError,
-  CreationNotFoundError,
-  CreationPartMissingError,
-  CreationPartsNeedBytesError,
-  CreationQuotaExceededError,
-  CreationRevisionMismatchError,
-  CreationStaleBaseError,
-  StudioStorageProtocolError,
-} from '../../domain/creations/creation.errors'
-import { classifyPintaPaletteLibraryCreation } from '../../domain/creations/palette-library'
+import { CreationNotFoundError } from '../../domain/creations/creation.errors'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type {
   CreationsRepository,
   CreationUploadInput,
-  StudioSealedCommitResult,
 } from '../../domain/ports/creations-repository.port'
-import { ValidationError } from '../../domain/shared/errors'
 import type { AccessCheckService } from '../access-check/access-check.service'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
+import {
+  assertCreationCommitResult,
+  CREATION_TOMBSTONE_COMPACT_BATCH,
+  CREATION_TOMBSTONE_RETENTION_MS,
+  type CreationCommitOutcome,
+  type CreationDownloadTicket,
+  type CreationUploadTicket,
+  creationLimits,
+  prepareCreationCommit,
+  prepareCreationList,
+  prepareCreationUpload,
+  projectCreationCommit,
+  projectCreationDelete,
+  projectCreationDownload,
+  projectCreationList,
+  projectCreationReservation,
+  validateCreationDelete,
+} from './creation-application-rules'
 import type { LessonDraftAccessService } from './lesson-draft-access.service'
 import {
   rememberToolOwned,
@@ -79,51 +66,19 @@ import {
   toolOwnershipGeneration,
 } from './tool-ownership-cache'
 
+export type {
+  CreationCommitOutcome,
+  CreationDownloadTicket,
+  CreationPartTicket,
+  CreationUploadTicket,
+} from './creation-application-rules'
+export {
+  CREATION_LIST_MAX_PAGE_SIZE,
+  CREATION_LIST_PAGE_SIZE,
+  CREATION_TOMBSTONE_COMPACT_BATCH,
+  CREATION_TOMBSTONE_RETENTION_MS,
+} from './creation-application-rules'
 export { invalidateToolOwnership, resetToolOwnershipCacheForTests } from './tool-ownership-cache'
-
-/** Uma parte a assinar/baixar: hash, bytes e a chave dela no R2. */
-export type CreationPartTicket = CreationPartRef & { storageKey: string }
-
-/** O que o `reserve` devolve ao BFF: a revisão, a chave que ele vai assinar e as partes FALTANTES. */
-export interface CreationUploadTicket {
-  revision: number
-  /** Native format validated and reserved, independent of the upload revision. */
-  formatVersion: number
-  maxReadFormatVersion?: number
-  inventoryFloor?: number
-  storageKey: string
-  /** Eco dos tetos, para o BFF assinar `Content-Length` = bytes e negar o resto. */
-  bytes: number
-  /** Só as partes que o item ainda não tem (cada uma ganha um PUT assinado). */
-  parts: CreationPartTicket[]
-  paletteTicket?: PintaPaletteTicket
-  studioSealTicket?: StudioSealedTicket
-}
-
-/**
- * O que o `commit` devolve: o resumo público + o que a revisão nova SOLTOU no R2 (o blob
- * principal anterior e as partes que ela não referencia mais) — o BFF apaga, best-effort.
- * `previousStorageKey` continua (BFF antigo no meio do deploy); `releasedStorageKeys` é o
- * conjunto completo.
- */
-export interface CreationCommitOutcome {
-  item: CreationSummary
-  /** Chave da revisão ANTERIOR no R2 (`null` = primeira revisão, ou retry idempotente). */
-  previousStorageKey: string | null
-  releasedStorageKeys: string[]
-  paletteHead?: PintaPaletteHead
-  studioSeal?: StudioSealedCommitResult
-}
-
-export interface CreationDownloadTicket {
-  storageKey: string
-  revision: number
-  bytes: number
-  summary: CreationSummary
-  /** As partes da revisão corrente, na ordem da linha (o BFF assina um GET para cada). */
-  parts: CreationPartTicket[]
-  studioSealReceipt?: StudioSealedReceipt
-}
 
 /**
  * Posse da FERRAMENTA pela CONTA (mesma leitura da rota `/members/access` e do gate
@@ -164,55 +119,8 @@ export class ListCreationsService {
     items: Array<CreationSummary | { itemId: string; revision: number; deletedAt: Date }>
     nextCursor: string | null
   }> {
-    const limit = options.limit ?? CREATION_LIST_PAGE_SIZE
-    if (!Number.isInteger(limit) || limit < 1 || limit > CREATION_LIST_MAX_PAGE_SIZE) {
-      throw new ValidationError('Limite de página inválido')
-    }
-    const cursor = options.cursor ? decodeCreationCursor(options.cursor) : undefined
-    const page = await this.creations.listPage(userId, tool, {
-      limit,
-      ...(cursor ? { cursor } : {}),
-    })
-    return {
-      ...(this.creations.audience === 'adult' ? { audience: 'adult' as const } : {}),
-      items: page.items.map((item) =>
-        item.deletedAt
-          ? { itemId: item.itemId, revision: item.revision, deletedAt: item.deletedAt }
-          : item,
-      ),
-      nextCursor: page.nextCursor ? encodeCreationCursor(page.nextCursor) : null,
-    }
-  }
-}
-
-export const CREATION_LIST_PAGE_SIZE = 250
-export const CREATION_LIST_MAX_PAGE_SIZE = 500
-export const CREATION_TOMBSTONE_RETENTION_MS = 90 * 24 * 60 * 60_000
-export const CREATION_TOMBSTONE_COMPACT_BATCH = 500
-
-function encodeCreationCursor(cursor: { itemUpdatedAt: Date; itemId: string }): string {
-  return Buffer.from(
-    JSON.stringify({ at: cursor.itemUpdatedAt.toISOString(), id: cursor.itemId }),
-  ).toString('base64url')
-}
-
-function decodeCreationCursor(value: string): { itemUpdatedAt: Date; itemId: string } {
-  try {
-    const decoded = JSON.parse(Buffer.from(value, 'base64url').toString('utf8')) as {
-      at?: unknown
-      id?: unknown
-    }
-    const itemUpdatedAt = typeof decoded.at === 'string' ? new Date(decoded.at) : new Date(NaN)
-    if (
-      !Number.isFinite(itemUpdatedAt.getTime()) ||
-      typeof decoded.id !== 'string' ||
-      !/^[A-Za-z0-9_-]{1,64}$/.test(decoded.id)
-    ) {
-      throw new Error('cursor inválido')
-    }
-    return { itemUpdatedAt, itemId: decoded.id }
-  } catch {
-    throw new ValidationError('Cursor de página inválido')
+    const page = await this.creations.listPage(userId, tool, prepareCreationList(options))
+    return projectCreationList(page, this.creations.audience ?? 'kids')
   }
 }
 
@@ -295,185 +203,18 @@ export class ReserveCreationUploadService {
     } else {
       await this.assertPersonalWrite(input.tool, input.userId, input.accountId, input.privileged)
     }
-    if (
-      input.fingerprint !== undefined &&
-      input.fingerprint !== null &&
-      !isContentFingerprint(input.fingerprint)
-    ) {
-      throw new ValidationError('Impressão digital do conteúdo inválida')
-    }
-    if (
-      input.baseRevision !== undefined &&
-      (!Number.isInteger(input.baseRevision) || input.baseRevision < 0)
-    ) {
-      throw new ValidationError('Revisão-base inválida')
-    }
-    const formatVersion = input.formatVersion ?? 1
-    if (!Number.isInteger(formatVersion) || formatVersion < 1 || formatVersion > 65_535) {
-      throw new ValidationError('Versão de formato inválida')
-    }
-    const reader = input.maxReadFormatVersion
-    if (
-      reader !== undefined &&
-      (input.tool !== 'pinta' ||
-        !Number.isInteger(reader) ||
-        reader < 1 ||
-        reader > PINTA_INVENTORY_READER_VERSION ||
-        reader < formatVersion)
-    ) {
-      throw new ValidationError(
-        'A capacidade de leitura declarada não é compatível com este formato',
-      )
-    }
-    if (isStudioFormatTool(input.tool) && formatVersion < STUDIO_PROJECT_FORMAT_VERSION)
-      throw new CreationClientOutdatedError(STUDIO_PROJECT_FORMAT_VERSION)
-    if (isStudioFormatTool(input.tool) && formatVersion > STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION)
-      throw new ValidationError('Esta versão do servidor ainda não aceita esse formato de projeto')
-    if (!Number.isInteger(input.bytes) || input.bytes <= 0) {
-      throw new ValidationError('Tamanho do arquivo inválido')
-    }
-    if (input.bytes > CREATION_LIMITS.maxItemBytes) {
-      throw new CreationQuotaExceededError(
-        'Esse jogo ou desenho é grande demais para ser guardado na conta',
-      )
-    }
-    if (!Number.isFinite(input.itemUpdatedAt.getTime())) {
-      throw new ValidationError('Data de atualização inválida')
-    }
-    const parts = input.parts ?? []
-    if (parts.length > CREATION_LIMITS.maxPartsPerItem) {
-      throw new ValidationError('Partes demais para um item')
-    }
-    const seenHashes = new Set<string>()
-    for (const part of parts) {
-      if (!isCreationPartHash(part.hash)) throw new ValidationError('Hash de parte inválido')
-      if (seenHashes.has(part.hash)) throw new ValidationError('Hash de parte repetido')
-      seenHashes.add(part.hash)
-      if (
-        part.bytes !== undefined &&
-        (!Number.isInteger(part.bytes) ||
-          part.bytes <= 0 ||
-          part.bytes > CREATION_LIMITS.maxItemBytes)
-      ) {
-        throw new ValidationError('Tamanho de parte inválido')
-      }
-    }
-    // Corte por caractere (emoji na borda não vira meio par substituto).
-    const name = Array.from(input.name.trim()).slice(0, CREATION_LIMITS.maxNameChars).join('')
-    const kind = Array.from(input.kind.trim()).slice(0, CREATION_LIMITS.maxKindChars).join('')
-    if (!name || !kind) throw new ValidationError('Nome ou tipo da criação ausente')
-    if (
-      classifyPintaPaletteLibraryCreation({
-        tool: input.tool,
-        itemId: input.itemId,
-        kind,
-      }) === 'invalid-partial'
-    ) {
-      throw new ValidationError('Identidade reservada da biblioteca de paletas inválida')
-    }
-    // Miniatura grande demais é DESCARTADA (é enfeite da lista), nunca recusa o salvamento.
-    const thumb =
-      typeof input.thumb === 'string' &&
-      input.thumb.length > 0 &&
-      input.thumb.length <= CREATION_LIMITS.maxThumbChars &&
-      input.thumb.startsWith('data:image/')
-        ? input.thumb
-        : null
-
-    // Quota e reserva na MESMA transação (o repositório tranca a chave do item).
+    const prepared = prepareCreationUpload(input)
     const reservation = await this.creations.reserveUpload({
+      ...prepared,
       userId: input.userId,
       accountId: input.accountId,
-      tool: input.tool,
-      itemId: input.itemId,
-      name,
-      kind,
-      itemUpdatedAt: input.itemUpdatedAt,
-      bytes: input.bytes,
-      formatVersion,
-      maxReadFormatVersion: reader,
-      ...(input.paletteWrite ? { paletteWrite: input.paletteWrite } : {}),
-      ...(input.studioSeal ? { studioSeal: input.studioSeal } : {}),
-      thumb,
-      ...(input.baseRevision !== undefined ? { baseRevision: input.baseRevision } : {}),
-      ...(parts.length > 0 ? { parts } : {}),
-      contentFingerprint: input.fingerprint ?? null,
       now: this.clock(),
-      limits: {
-        maxItemBytes: CREATION_LIMITS.maxItemBytes,
-        maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
-        maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
-      },
     })
-    if (!reservation.ok && reservation.reason === 'client-outdated') {
-      throw new CreationClientOutdatedError(reservation.requiredVersion)
-    }
-    if (!reservation.ok && reservation.reason === 'stale-base') {
-      throw new CreationStaleBaseError(reservation.currentRevision)
-    }
-    if (!reservation.ok && reservation.reason === 'parts-need-bytes') {
-      throw new CreationPartsNeedBytesError(reservation.hashes)
-    }
-    if (!reservation.ok && reservation.reason === 'item-bytes') {
-      throw new CreationQuotaExceededError(
-        'Esse jogo ou desenho é grande demais para ser guardado na conta',
-      )
-    }
-    if (!reservation.ok && reservation.reason === 'account-deleting') {
-      throw new AccessDeniedError('A conta está sendo excluída e não aceita novos envios')
-    }
-    if (!reservation.ok && reservation.reason === 'palette-library-identity') {
-      throw new ValidationError('Identidade reservada da biblioteca de paletas inválida')
-    }
-    if (!reservation.ok) {
-      throw new CreationQuotaExceededError(
-        reservation.reason === 'items-per-tool'
-          ? 'Sua conta chegou ao limite de criações guardadas nesta ferramenta'
-          : undefined,
-      )
-    }
-    const studioTicket = reservation.studioSealTicket
-    return {
-      revision: reservation.revision,
-      ...(studioTicket ? { studioSealTicket: studioTicket } : {}),
-      ...(reservation.paletteTicket ? { paletteTicket: reservation.paletteTicket } : {}),
-      ...(reservation.inventoryFloor === undefined
-        ? {}
-        : { inventoryFloor: reservation.inventoryFloor }),
-      formatVersion,
-      ...(reader === undefined ? {} : { maxReadFormatVersion: reader }),
-      storageKey: studioTicket
-        ? studioSealedBlobKey(studioTicket.scope, studioTicket.nonce, 'upload')
-        : reservation.paletteTicket
-          ? pintaPaletteBlobKey(
-              {
-                userId: input.userId,
-                audience: this.creations.audience ?? 'kids',
-              },
-              reservation.paletteTicket,
-              'upload',
-            )
-          : creationStorageKey(
-              input.userId,
-              input.tool,
-              input.itemId,
-              reservation.revision,
-              this.creations.audience ?? 'kids',
-            ),
-      bytes: input.bytes,
-      parts: reservation.missingParts.map((part) => ({
-        ...part,
-        storageKey: resolveCreationPartKey(
-          {
-            userId: input.userId,
-            tool: input.tool,
-            itemId: input.itemId,
-            audience: this.creations.audience ?? 'kids',
-          },
-          part,
-        ),
-      })),
-    }
+    return projectCreationReservation(
+      reservation,
+      prepared,
+      legacyCreationLocation(input.userId, this.creations.audience),
+    )
   }
 }
 
@@ -498,44 +239,28 @@ export class CommitCreationUploadService {
     verifiedFormatVersion?: number
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
+    pintaLessonProof?: PintaLessonDraftSealProof
   }): Promise<CreationCommitOutcome> {
-    if (!Number.isInteger(input.revision) || input.revision <= 0) {
-      throw new ValidationError('Revisão inválida')
-    }
-    const uploadedParts = input.uploadedParts ?? []
-    if (
-      isStudioFormatTool(input.tool) &&
-      !input.studioProof &&
-      (!input.verifiedPartHashes || input.verifiedFormatVersion === undefined)
-    )
-      throw new ValidationError(
-        'O serviço precisa conferir o manifesto antes de confirmar o projeto',
-      )
-    if (
-      input.verifiedPartHashes &&
-      (input.verifiedPartHashes.length > CREATION_LIMITS.maxPartsPerItem ||
-        new Set(input.verifiedPartHashes).size !== input.verifiedPartHashes.length ||
-        input.verifiedPartHashes.some((hash) => !isCreationPartHash(hash)))
-    )
-      throw new ValidationError('Lista de recursos do manifesto inválida')
-    if (uploadedParts.length > CREATION_LIMITS.maxPartsPerItem) {
-      throw new ValidationError('Partes demais para um item')
-    }
-    for (const hash of uploadedParts) {
-      if (!isCreationPartHash(hash)) throw new ValidationError('Hash de parte inválido')
-    }
+    const { uploadedParts } = prepareCreationCommit(input)
     const result = await this.creations.commit({
       userId: input.userId,
       tool: input.tool,
       itemId: input.itemId,
       revision: input.revision,
-      storageRef: creationStorageKey(
-        input.userId,
-        input.tool,
-        input.itemId,
-        input.revision,
-        this.creations.audience ?? 'kids',
-      ),
+      storageRef: input.pintaLessonProof
+        ? pintaLessonDraftSealedKey(
+            input.userId,
+            input.itemId,
+            input.revision,
+            this.creations.audience ?? 'kids',
+          )
+        : creationStorageKey(
+            input.userId,
+            input.tool,
+            input.itemId,
+            input.revision,
+            this.creations.audience ?? 'kids',
+          ),
       ...(uploadedParts.length > 0 ? { uploadedParts } : {}),
       ...(input.verifiedPartHashes ? { verifiedPartHashes: input.verifiedPartHashes } : {}),
       ...(input.verifiedFormatVersion !== undefined
@@ -543,59 +268,23 @@ export class CommitCreationUploadService {
         : {}),
       ...(input.paletteProof ? { paletteProof: input.paletteProof } : {}),
       ...(input.studioProof ? { studioProof: input.studioProof } : {}),
+      ...(input.pintaLessonProof ? { pintaLessonProof: input.pintaLessonProof } : {}),
       now: this.clock(),
-      limits: {
-        maxItemBytes: CREATION_LIMITS.maxItemBytes,
-        maxTotalBytes: CREATION_LIMITS.maxTotalBytes,
-        maxItemsPerTool: CREATION_LIMITS.maxItemsPerTool,
-      },
+      limits: creationLimits(),
     })
-    if (!result.ok) {
-      if (result.reason === 'client-outdated') {
-        throw new CreationClientOutdatedError(result.requiredVersion)
-      }
-      if (result.reason === 'parts-missing') throw new CreationPartMissingError(result.hashes)
-      if (result.reason === 'manifest-mismatch')
-        throw new ValidationError('Os recursos do manifesto não correspondem à revisão reservada')
-      if (result.reason === 'palette-library-identity') {
-        throw new ValidationError('Identidade reservada da biblioteca de paletas inválida')
-      }
-      if (result.reason) {
-        throw new CreationQuotaExceededError(
-          result.reason === 'items-per-tool'
-            ? 'Sua conta chegou ao limite de criações guardadas nesta ferramenta'
-            : undefined,
-        )
-      }
-      throw new CreationRevisionMismatchError()
-    }
+    assertCreationCommitResult(result)
     const confirmed = result.studioSeal?.item ?? result.paletteItem
     const record = confirmed
       ? null
       : await this.creations.get(input.userId, input.tool, input.itemId)
     const item = confirmed ?? (record && toCreationSummary(record))
     if (!item) throw new CreationNotFoundError()
-    const releasedStorageKeys = [
-      ...(result.previousStorageRef ? [result.previousStorageRef] : []),
-      ...result.releasedPartRefs.map((part) =>
-        resolveCreationPartKey(
-          {
-            userId: input.userId,
-            tool: input.tool,
-            itemId: input.itemId,
-            audience: this.creations.audience ?? 'kids',
-          },
-          part,
-        ),
-      ),
-    ]
-    return {
+    return projectCreationCommit(
+      result,
       item,
-      previousStorageKey: result.previousStorageRef,
-      releasedStorageKeys,
-      ...(result.paletteHead ? { paletteHead: result.paletteHead } : {}),
-      ...(result.studioSeal ? { studioSeal: result.studioSeal } : {}),
-    }
+      input,
+      legacyCreationLocation(input.userId, this.creations.audience),
+    )
   }
 }
 
@@ -609,30 +298,13 @@ export class GetCreationDownloadService {
     studioRead?: { reader: string; accountId: string },
   ): Promise<CreationDownloadTicket> {
     const record = await this.creations.get(userId, tool, itemId)
-    if (!record || record.deletedAt !== null || !record.storageRef) {
-      throw new CreationNotFoundError()
-    }
-    const receipt = record.studioSealReceipt
-    if (receipt) {
-      if (studioRead && record.accountId !== studioRead.accountId) throw new CreationNotFoundError()
-      if (!canReadStudioSealedStorage(studioRead?.reader, receipt.requirements)) {
-        throw new StudioStorageProtocolError()
-      }
-    }
-    return {
-      storageKey: record.storageRef,
-      revision: record.revision,
-      bytes: record.bytes,
-      summary: toCreationSummary(record),
-      parts: record.parts.map((part) => ({
-        ...part,
-        storageKey: resolveCreationPartKey(
-          { userId, tool, itemId, audience: this.creations.audience ?? 'kids' },
-          part,
-        ),
-      })),
-      ...(receipt ? { studioSealReceipt: receipt } : {}),
-    }
+    return projectCreationDownload(
+      record,
+      tool,
+      itemId,
+      legacyCreationLocation(userId, this.creations.audience),
+      studioRead,
+    )
   }
 }
 
@@ -663,12 +335,7 @@ export class DeleteCreationService {
     paletteHead?: PintaPaletteHead
     studioHead?: StudioSealedHead
   }> {
-    if (!Number.isInteger(baseRevision) || baseRevision < 0) {
-      throw new ValidationError('Revisão-base inválida')
-    }
-    if (!Number.isInteger(maxFormatVersion) || maxFormatVersion < 1 || maxFormatVersion > 65_535) {
-      throw new ValidationError('Capacidade de formato inválida')
-    }
+    validateCreationDelete(baseRevision, maxFormatVersion)
     const result = await this.creations.softDelete(
       userId,
       tool,
@@ -679,25 +346,15 @@ export class DeleteCreationService {
       paletteWrite,
       studioSeal,
     )
-    if (!result.ok && result.reason === 'client-outdated') {
-      throw new CreationClientOutdatedError(result.requiredVersion)
-    }
-    if (!result.ok) throw new CreationStaleBaseError(result.currentRevision)
-    return {
-      deleted: result.deleted,
-      storageKey: result.storageRef,
-      storageKeys: [
-        ...(result.storageRef ? [result.storageRef] : []),
-        ...result.partRefs.map((part) =>
-          resolveCreationPartKey(
-            { userId, tool, itemId, audience: this.creations.audience ?? 'kids' },
-            part,
-          ),
-        ),
-      ],
-      revision: result.revision,
-      ...(result.paletteHead ? { paletteHead: result.paletteHead } : {}),
-      ...(result.studioHead ? { studioHead: result.studioHead } : {}),
-    }
+    return projectCreationDelete(
+      result,
+      tool,
+      itemId,
+      legacyCreationLocation(userId, this.creations.audience),
+    )
   }
+}
+
+function legacyCreationLocation(userId: string, audience: 'kids' | 'adult' = 'kids') {
+  return { userId, audience, physicalKey: (key: string) => key }
 }

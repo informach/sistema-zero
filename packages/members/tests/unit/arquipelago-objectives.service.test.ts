@@ -10,7 +10,6 @@ import {
   type ObjetivoRecebido,
   REQUISITANTE_DA_ANALISE,
 } from '../../src/application/arquipelago/arquipelago-objectives.service'
-import { PlatformActionService } from '../../src/application/learning/platform-action.service'
 import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
 import {
   ProjectCheckBusyError,
@@ -22,15 +21,12 @@ import type {
   ProjectExecutionCheckInput,
 } from '../../src/domain/ports/project-execution-checker.port'
 import {
-  InMemoryAvatarRepository,
   InMemoryCertificateRepository,
   InMemoryProgressRepository,
   InMemoryQuizAttemptRepository,
-  InMemoryRoomRepository,
   InMemoryStudioSubmissionRepository,
 } from '../fakes/in-memory'
 import { InMemoryLearningRepository } from '../fakes/learning-in-memory'
-import { InMemoryProfilePreferencesRepository } from '../fakes/profile-preferences-in-memory'
 
 /**
  * Os objetivos dos desafios do Arquipélago passam pelo MESMO verificador das aulas
@@ -124,11 +120,6 @@ function criar(executor?: ProjectExecutionChecker) {
     new InMemoryQuizAttemptRepository(),
     new InMemoryStudioSubmissionRepository(),
     () => new Date('2026-10-27T00:00:00Z'),
-    new PlatformActionService(
-      new InMemoryAvatarRepository(),
-      new InMemoryRoomRepository(),
-      new InMemoryProfilePreferencesRepository(),
-    ),
     new InMemoryCertificateRepository(),
     undefined,
     undefined,

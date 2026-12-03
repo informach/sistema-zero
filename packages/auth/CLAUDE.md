@@ -1,5 +1,470 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Sessão do responsável: dois portadores e confirmação de identidade (03/12/2026)
+
+A área dos responsáveis está saindo do Kids para o app adulto "Família". O adulto passa a agir
+com a **sessão regular** dele; a sessão adulta do Kids continua valendo até ser aposentada. A
+**guarda não mudou**: o que cada adulto pode fazer por cada criança segue em `profile_guardians`,
+`guardian_authorities` e custódia. O tipo de sessão e quem pagou nunca concedem nada; o portador
+só prova QUEM age e QUANDO se autenticou.
+
+- **Dois portadores, uma definição.** `resolveGuardianSessionCarrier`
+  (`domain/guardian-session/guardian-session-carrier.ts`) é a única regra: perfil, suporte e
+  desktop nunca portam; o contexto Kids só porta quando é do responsável e nunca convive com o
+  SID regular. Três leitores usam essa regra e nenhum caminho guarda cópia dela:
+  - claims do JWT: `guardianSessionFromClaims` (estudo/aparelhos e a confirmação de identidade);
+  - headers do Gateway: `resolveGatewayGuardianSession` em `interfaces/http/auth.ts`
+    (`parent-session.ts`, `parent-consents.routes.ts`) e `resolveGatewayGuardianAuthRecent`
+    (`profiles.routes.ts`);
+  - família no banco: `guardianSessionState` + `verifyGuardianSessionRow` em
+    `parent-session-state.ts`, compostos em `readGuardianSession`/`readCurrentParentSession`
+    (comandos parentais, consentimentos, contexto do sujeito, identidade parental própria) e no
+    SQL único de `guardian-authorization`, `family-authority` e `access-identity`.
+- **Portador regular** = `ownLiveFamilyPredicate` + `regularRefreshState`
+  (`regular-session-state.ts`, os mesmos de `readCurrentRegularSession`): conta ativa sem recibo
+  nem intenção de exclusão, família viva, sem `kids_context`, `desktop_context` ou
+  `impersonator_user_id`, com refresh vivo SEM perfil ativo e nenhum refresh vivo COM perfil.
+  O prazo é o menor entre a família e o último refresh vivo. Durante a rotação do refresh a
+  família fica um instante sem refresh vivo e o portador falha fechado (repetir a chamada).
+  Essas expressões só podem entrar em consulta que une `refresh_token_families` a `users`.
+- **Portador Kids** = a regra de sempre (claim `kids.parent` estrita, presa ao id da família,
+  12 h). A claim Kids de um JWT só é sustentada pela família Kids (`validateSession` exige
+  `carrier === 'kids_parent'`). As três leituras de autoridade passaram a recusar também a conta
+  com recibo de exclusão, como `readCurrentParentSession` já fazia.
+- **`refresh_token_families.authenticated_at`** (migration `0051`, nullable, sem backfill): última
+  autenticação REAL do dono na sessão regular. Nasce em "agora" no login por senha, no login por
+  código e no cadastro público (produtos que não são o Kids); só a criação da família a grava
+  (`CreateRefreshTokenInput.authenticatedAt`, ignorada em Kids/suporte/perfil), e a rotação a
+  preserva (`RefreshTokenRecord.familyAuthenticatedAt`). Seleção e saída de perfil, troca de
+  suporte, desktop e sessão de navegador abrem ou reusam famílias com NULL.
+- **NULL falha fechado.** NULL = hora desconhecida = `authenticatedAt: 0` no portador: a sessão
+  lê normalmente, mas NUNCA conta como login recente (`isRecentParentAuth`, 15 min,
+  `PARENT_REAUTH_REQUIRED`). Toda sessão anterior à `0051` está nesse estado até confirmar a
+  identidade ou entrar de novo. Nunca trate NULL, header ausente ou header ilegível como recente.
+- **Claim `auth_time`** (segundos) no access token: só na sessão regular com hora conhecida, ao
+  lado do `sid`. Perfil (`pfl`), suporte (`act`), Kids e desktop nunca a levam; o verificador
+  recusa o token que a traga fora do contrato. Em `AccessTokenClaims` o campo é `authTime`. O
+  Gateway a repassa como `x-auth-session-auth-time` (`REGULAR_SESSION_AUTH_TIME_HEADER` do core).
+  A hora do token ou do header é só o primeiro filtro: os comandos releem a família no banco.
+- **Login recente vale para os dois portadores.** Convites, retirada de acompanhante, aparelhos,
+  consentimentos e cadastro parental já passavam por `withCurrentParentCommand`/
+  `requireRecentParent`. Nas rotas de perfis (`/auth/profiles*`), a sessão regular agindo sobre
+  perfil de criança agora segue a regra dos 15 minutos para arquivar, mudar nascimento ou perfil
+  público e ligar a fala. Sem exigência só onde não há responsável declarado: sessão de perfil (a
+  criança no próprio perfil), suporte, desktop e chamada sem SID regular (sessão de navegador da
+  equipe, que não tem `sid`). Headers que declaram o responsável mas não formam portador (os dois
+  juntos, SID com suporte ou perfil) valem como login antigo.
+- **Confirmação de identidade (step-up)**, `SessionStepUpService` +
+  `DrizzleRegularSessionStepUpRepository` + `session-step-up.routes.ts`:
+  - `POST /auth/session/step-up` com EXATAMENTE uma prova, `{ password }` ou `{ code }` (as duas
+    ou nenhuma: 400). Exige o Bearer da sessão regular própria; perfil, suporte, Kids e desktop
+    recebem `STEP_UP_SESSION_REQUIRED` (403) antes de qualquer prova. A família é travada
+    (`FOR UPDATE`) na mesma transação que revalida a sessão com `readCurrentRegularSession` e
+    grava `authenticated_at = agora` (nunca anda para trás). Devolve `{ tokens }` só com o access
+    novo da MESMA família (`auth_time` novo), sem rotacionar nem invalidar o refresh (modelo:
+    `/auth/impersonate/mode`). Senha errada: `INVALID_CREDENTIALS` genérico e
+    `auth.session.step_up.failed` com `userId` + `ip`, como o login. Cliente sem senha definida
+    só confirma por código.
+  - `POST /auth/session/step-up/request` envia o código ao e-mail do DONO da sessão (a rota não
+    aceita endereço). Finalidade nova de OTP `step_up` (enum `otp_purpose` estendido na `0051`),
+    com as regras de sempre: só hash, uso único, limite de tentativas e cooldown por conta. A
+    rota pública `/auth/otp/request` só aceita `PUBLIC_OTP_PURPOSES` e nunca emite `step_up`;
+    o código de login não confirma identidade e vice-versa. Resposta `{ ok, sent }`.
+  - As duas rotas respondem `private, no-store` e verificam o Bearer no próprio Auth (como
+    `/auth/me/password`), sem depender de headers `x-auth-*`. ⚠️ Ainda **sem entrada no
+    Gateway**: `gateway.config.ts` precisa das duas rotas (JWT + `passthrough`, limite por
+    principal) antes de qualquer app chamá-las; o limite de tentativas de senha é o do Gateway.
+- **Não mudou:** emissão e prazo da sessão Kids, `/auth/kids/session/validate` (só Kids), o
+  suporte nos consentimentos (`readCurrentSupportSession`), a seleção/saída de perfil e a
+  equipe (`readCurrentStaffSession`). `VerifiedParentSession` conserva a forma.
+- **Provas:** `tests/db/guardian-session-carriers.test.ts` (PostgreSQL real, banco próprio,
+  mesma variável `FAMILY_IDENTITY_TEST_DATABASE_URL`), `tests/unit/guardian-session-carrier.test.ts`,
+  `tests/unit/session-step-up.test.ts` e o bloco "Sessão regular como portadora" de
+  `tests/integration/http-server.test.ts`. Mudar a regra do portador, a recência ou a emissão de
+  `authenticated_at` exige rodar as quatro e `tests/proposta/p1-02.test.ts`.
+
+## Prévia atual da equipe — P1-02, 02/12/2026
+
+Fonte privada `/auth/internal/staff-learning-preview`, finalidade learning_preview,
+ator/SID regulares próprios e alvo discriminado course/lesson. Sem licença ou fato
+de aprendizagem. Reusa readCurrentStaffSession RR; o prazo é min2s/família/último
+refresh normal vivo, com o mesmo predicado da existência. Fonte exige token interno
+configurado e rejeita identidade de browser/suporte/Kids. Fonte composta em DI e
+servidor; sem Gateway público ou DDL. SQL14/80 dirigido; novo SHA exige CI e aceite
+Members. Guia docs/implantacao/fase-1/previa-equipe.md.
+
+## Prova de aceite da P1-02 (A8, 02/12/2026, aceite pendente)
+
+tests/proposta/p1-02.test.ts: Auth montado NO teste (support/p102-stack.ts espelha só o necessário
+do composition-root, sem alterá-lo) com Drizzle real e rotas de produção; Members e Hub reais em
+processos (tests/support/serve-*-for-p102.ts de cada pacote), três bancos descartáveis com as
+migrations oficiais. O Auth escuta antes de compor (handler trocável, 503 até ficar pronto) porque
+Members/Hub precisam da URL dele no boot. Relógio real em todos. P102_TEST_DATABASE_URL local
+(/fase1_auth ou /marketing_review_tests) e P102_TEST_REQUIRED=1 no CI. Local1/18, controles
+negativos reprovam. Mudar contrato de guardian-authorization, access-identity, admissão, remoção V2
+ou consentimentos exige rodar este probe. Guia familia-responsaveis.md.
+
+## Consentimento pelo suporte: só recusa ou retira (A8, 02/12/2026, aceite pendente)
+
+Impersonação em escrita, sem Kids/perfil/desktop/SID parental: review (canAllow false,
+reauthenticationRequired true) e POST deny/withdraw; allow é 403 CONSENT_SUPPORT_ALLOW_FORBIDDEN
+na rota, no repositório e no CHECK da0050. readCurrentSupportSession confere a família de
+impersonação viva do par alvo/operador e o operador ativo superadmin|admin; o header sozinho não
+prova nada. Decisão fica com o userId do responsável e support_actor_user_id = operador, também
+no impersonatorId da auditoria; o hash do pedido inclui o operador. Guarda/CAS/idempotência
+iguais aos do responsável. BFF/UI Kids seguem recusando suporte. Guia consentimentos.md.
+
+## Declaração etária parental de perfil existente (02/12/2026, aceite pendente)
+
+ParentAgeDeclarationService/repository/rotas/DI próprios, GET+POST privado por
+principal+organize_activities/SID atual/login recente para gravar, incluindo
+perfil pendente. Não depende de comprador/criador; sem admissão/licença/social
+automáticos. Ledger existente, sem DDL. Hash de comando normalizado sem SID/hora,
+replay histórico sob autoridade atual antes de CAS/política; humano/revogado não
+é rebaixado. Só declaração fraca elegível é substituída atomicamente. Lock conta→
+perfil→SID→nonce→sujeito→política, janela parental original até commit; reader
+RRreadonly inclui validade positiva. SQL12/61; regressões anteriores345/1949 e
+criação62/298. Guia regularizacao-etaria-parental.md. CI/browser/implantação e
+A7/A8/A1+A2/P1-02 continuam abertos; não publicar política nem ativar V2 por isso.
+
+## Diretório parental por guarda (02/12/2026)
+
+GET /auth/parents/learners e /:id usam ParentLearnerDirectoryService e um snapshot
+readForCurrentParent RRreadonly. Duas consultas limit+1: guarda/prova vigentes e
+legado próprio sem custódia nem histórico de guarda. União UUID ordenada, até100,
+prazo inclui lookahead. Resumo canônico nunca recebe campos privados de ProfileView;
+não depende do login do criador nem concede licença/cobrança/ação. Predicado legado
+e consulta de guardas extraídos e compartilhados sem ampliar filtros antigos.
+SQL dirigido11/137; HTTP145/620. Guia diretorio-parental.md. Páginas/progresso e
+048003 continuam pendentes, sem backfill ou aceite de P1-02.
+
+## Remoção adulta V2: corte operacional e ordem de locks
+
+ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorização
+de ativação. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
+Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
+detachment; ACK anterior continua válido após login ausente. RED SQL de lock
+e GREEN3/21, review independente limpo; issue046004 resolvida somente.
+
+## Sessão regular e finalidade de direitos
+
+JWT regular emitido com refresh leva `sid` igual ao ID real da família; rotação
+preserva esse ID. Emissão avulsa/perfil/Kids/desktop/suporte não recebe sid regular.
+O identificador sozinho não autoriza: a fonte privada `staff-access-rights-authority`
+usa finalidade `access_rights_admin`, papel e sessão atuais, cerca e janela original
+de até2s. Helper de equipe exige refresh regular atual positivo e exclui perfil
+atual; ausência momentânea durante rotação não prova contexto regular. Sem DDL.
+Plano: `docs/superpowers/plans/2026-12-01-p1-02-sessao-equipe-direitos.md`.
+
+## Cerca para emissão e encerramento adulto
+
+OTP/reset/handoff devem travar as contas antes dos desafios e conferir o estado
+atual com `lockActiveAccounts`. A ordem das contas é determinística; agregado
+lido anteriormente não autoriza emissão depois da cerca. Desktop segue conta
+antes de pareamento/dispositivo. Revogação continua permitida com conta cercada.
+O encerramento Auth preserva perfis/evidências e não equivale à finalização
+física entre serviços. Guia: `docs/implantacao/fase-1/desvinculacao-auth-remocao-adulta.md`.
+
+## P1-02: fonte real do propósito adulto (01/12/2026)
+
+POSTprivateadult-removal-purpose temDIreal/tokenconfig/nobearer-xauth/no-store;
+não confirma/executa. Ledgeractualop+target/RRreadonly/2sdesdeantesTX/guardfim/
+timeout503; checkedAtapósprojeção, validUntiloriginalnão renovado. Validaoprecord
+hashes/aceitaçãohistórica/correlações e projetaDTOmínimo semSID/reason/childIDs/
+guardas/fullsnapshot. Tuplemissing/outrotargetnull; corrupçãonãoviramissing.
+Actor/targetpodemsumir e payloadcasoexpurgar: propósitoimóvelmantido, sememprestar
+SID antiga ouexigirnovoSupadminparaworker. MembersgatewaySEM DIatéprodutordeploy.
+SQL252/1306(novos6/39), HTTP140/563, Core/gateway20/104, reviewlimpo/Biome18.
+SemDDL/migration. Typefixguardnullabletestconfirmação semcast/focoSQL1/13,
+review035esperaCI; CacSQL46689346978/interfaces46689346959verdes. AuthRailway
+continua d560SUCCESS97526526, semnovasfontes. Guiapontefonte-proposito-remocao-adulta.md.
+P102/021001/peers/finalização/consumidores/UX/corte/journalgateabertos; nãoprodução.
+
+
+## P1-02: confirmação/cerca adulta preparada (01/12/2026)
+
+adult-removal-operation.repository não temDI/rotas/worker atécorteconsumidores.
+Actualownregularsupadmin+autor/RCcontas-users→SID→opnonce→case; draftpayload
+vigente/scopeinteg1SQLhashigual/self-adminprotegidos/MAXversionnegado. TXatomic
+opimmutable+caseconfirmed+usersblocked/version++. NovaAuth0046geradaoficialmente:
+1tabelanova/uniqueop-case-target/noUserFK/FKcasecurta +somentecheckstatecase.
+ACKantesalvo/TTL/apósnovaSIDoualvoausente, não reabre/renova/restaura. Caso
+confirmed não cancela; readcasematchingopqueryseparadaevitaoutercolumnstripping
+doDrizzle emSQLexpressionselected; snapshotRRourowlockmantémconsistência.
+Context.restrictUntil reduzmesmodeadline/timeout/finalguard aoTTL: RED0/1→GREEN1/4.
+Fencesactiveaccount/assertnotDeleting/legacyguard consultamopledgerterminal.
+Refresh.create agoraaccountadvisory→usersSHARE→currentactive/fences/receipt antes
+INSERT: staleaggregate nãoemitefamilies/tokens RED0/1→GREEN1/4; SQLerrorspropagam.
+Não é prova de todoaccess-only. SQL246/1267/HTTP139/556/Core12/62/review034dois
+corrigidos+deltaslimpos. JWT Anegado/BcontinuaemtabletA comUUIDadult=profile,
+semalterarorigem/guardas/família/licença. Guia confirmacao-remocao-adulta.md.
+acc4todos4types46684401683/SQL46684401044/interfaces46684400778/SSH46684400838verdes;
+novocódigoexigepróprioschecks. P102/021001/peers/finalização/consumidores/UX/
+corte/journalgateabertos; semconfirmaçãoreal/purga/produção.
+
+
+## P1-02: casos de remoção adulta preparados (01/12/2026)
+
+adult-removal-case captura/cancela/lê drafts, não confirma/executa remoçãoV2.
+DI real/3rotas privadas/tokenconfig obrigatório/noBearer/xauth/no-store.
+Sessão própria regular superadmin atual/<=2s/finalguard. WritesRC com contas/
+usuários ordenados→SID→nonce/case; scope1SQLsnapshotintegral, readsRRreadonly.
+Não usar RRwrite: snapshot anterior à espera duplica INSERT em replayconcorrente
+(RED23505→GREEN1/3). Nonce autorUID+comando completo/ACKhistórico apósTTL,
+cancel/alvoausente/novaSIDprópria; sóautor cancela/hash/reason, não reabre.
+Payload720h separado metadados, maintenanceboundedSKIPLOCKED semrota/cron.
+Auth0045 somente tabela nova; JSONnull/motivoSQLnull rejeitados. Projeções
+compartilhadas preservam preflightv1. SQL232/1188(novos14/89), HTTP139/556,
+Core8/44/reviewindependente+deltalimpos. Guia casos-remocao-adulta.md.
+Corrigidos doisTSdo testeHTTPpreflight (JSONCoreparse/headersRecord); nova
+qualificação remota necessária. P102/021001/consumidores/UX/V2operacional/
+corte/gatejournal abertos; nenhuma mutação fora do ledger nemprodução.
+
+
+## P1-02: inventário Auth da remoção adulta preparado (01/12/2026)
+
+adult-removal-preflight é fonte privada com DI real, token configurado obrigatório,
+sem Bearer/x-auth/no-store. Próprio superadmin regular atual, RRreadonly/janela
+<=2s/finalguard/timeout/erro503. Conta e recibos legados + cinco páginas UUID
+independentes <=200/totalantescursor: perfis a PRESERVAR por origem ou histórico
+de guardaA, guardasA, famíliasprincipalA inclusiveclosed, membershipsA e links
+explicitamenteaccountA. PerfilUUIDigualA não vira adulto; conta ausente não
+elimina perfis/origens. Sem nomes/email/DOB/corpos de consentimento ou qualquer
+aprovação de apagar. Hash request+facts; cursor parcial não é inventário completo.
+Guard privado literal dos4sources anteriores compartilhado; helperstaff declara
+sóactor pois SQL não usa finalidade. Nenhum SQL/projeção/hash anterior alterado.
+SQL218/1099(novos6/53), HTTP138/543, Core16/92(novos4/22), reviewindependente limpo,
+semDDL/mutação/Gateway/consumer/purga/remoçãoV2. Guia
+`docs/implantacao/fase-1/preflight-remocao-adulta.md`. P102/021001/V2/UX/corte abertos;
+novoSHA precisa checks/deploy próprios. e334tipos46669436952/SQL46669436817 verdes.
+
+
+## P1-02: estudo durante recuperação financeira (01/12/2026)
+
+FamilyAccountAggregate.losePrincipal produz recovery_pending comprincipalNULL.
+familyStudyStatePredicate aceita active ou esseestadofinanceiro, sem alterar
+qualquer guarda/custódia/licença. deviceStudyCustodyPredicate e
+profileStudyCustodyPredicate substituem nomes antigos nos dois consumidores de
+Study; readDeviceScope usa mesma regra. Persistemperfilactive/ready, custódia
+family_account, aparelho/grant/SID reais e guarda atual organize_activities.
+Closed, recovery comprincipalnonnull, custódiapendente, arquivo e revogação
+continuamnegados. authorizeMember financeiro não muda; B não recebe autoridade financeira.
+RED0/1 após DELETE físico A emfixture; GREEN4/37, fullAuth212/1046, políticas10/44.
+IncluiperfilUUIDigualA e aparelho criadoA/autorizadoB, refresh/storage/proveniência,
+list/rename/renew/novoaparelho/código semfinanceiro. Reviewindependente inicial/
+delta limpos. SemDDL/rotas/DI/flags. DELETE/regularização apenasnobancodescartável:
+V2operacional/purgas/UX/corte e P102/021001 permanecemabertos. Guia
+`docs/implantacao/fase-1/continuidade-recuperacao-financeira.md`. Novocheckremoto
+nãoépresumido. FixMembers032 confirmado nalaneaprendizagem46668177516/SQL46668177226;
+interfacespendentesnaúltimaconsulta.
+
+
+## P1-02: ciclo atual dos destinatários para jobs (01/12/2026)
+
+POST interno conversation-delivery-lifecycle temDIreal/tokenconfig obrigatório,
+semBearer/x-auth/no-store. Requestpurposeconversation_delivery/opUUID/1..50IDs,
+semator/SID/flags. Fontefactualmínima parajob, NÃO aprovaoperaçãoMember nematendimento.
+RRreadonly/janela<=2s/finalguard; erropróprio503. Perfis conservamorigem/status/
+admission/UTC6/custodyNULL, ordem/ausência, semnomes/DOB/telefone/email/financeiro.
+Worker deveconferir ledgerconfirmado real antesefeito. CustodySQLpuroextraído
+compartilhaStaffDirectoryv1semalterarhash/projeção. sql-window-failure mantém
+55P03/57014/causewalk, cadafonteerropróprio. SQL208/1009 foco6/36, HTTP137/536,
+Core/gateways34/168; reviewindependente limpo. SemDDL, consumidorMemberssemDI.
+Authstagingd560SUCCESS97526526 confirmado, sóprodutoresanteriores; novoSource
+necessitaconfirmação deploy. P102/021001 abertos; guia ciclo-destinatarios-jobs.md.
+
+## P1-02: diretório atual de destinatários (01/12/2026)
+
+Novo POST privado staff-recipient-directory, DIreal/tokenconfig obrigatório,
+semBearer/x-auth/no-store. Reusa sessão regular própriaTEAM_ROLE/read; snapshot
+RRreadonly e janela<=2s/reduzida àsessão/guardpósprojeção. Searchliteral1..100/
+cursorUUID/totaisantespágina, selectIDs únicos ordenados/ausência explícita.
+Fatosperfilsomente, semjoinusuáriocriador: origemcadastro preservada apósbloqueio/
+ausência, semassumirguardiãoB/principal. Display seguepublicNickname??Criador(a),
+nomeprivado sófiltro, sememail/DOB/telefone/financeiro. status/admission/custody
+NULLoureal/familyState eµsSQL sãofatos, nãoelegibilidade/licença/roteamento.
+Coredigestv1 records/page; consumidorMemberssemDI atéconfirmarprodutorimplantado.
+SQL202/973 foco7/45, HTTP136/530, Core/gateway26/133. Reviewindependente limpo;
+semDDL/migração/dadosreais. RemoçãoV2/fluxointeiroP102/021001 continuamabertos.
+Guia docs/implantacao/fase-1/destinatarios-atuais.md.
+
+## P1-02: inspeção mínima de identidade histórica (01/12/2026)
+
+Produtor privado learning-history-identities com DI real, token obrigatório,
+sem Bearer/x-auth/no-store. staff-session-state compartilha consulta real de
+SID/papel/status/pwd/remoção com staff-conversation-authority; novo leitor exige
+admin/superadmin. Sessão/fontes no mesmo readonlysnapshot, janela<=2s até depois
+da projeção; timeout da fonte reduzido à expiração real da sessão. Retorna porID
+account/profile/creation separados, ausências e criadores divergentes intactos;
+NÃO classifica namespace/posse/guarda. SQL UTC6µs e hash canônico dos fatos mínimos,
+sem nome/email/DOB/telefone/senha/financeiro. SQL195/928, foco10/63, HTTP135/524,
+Core18/45, review independente limpo. Sem DDL; consumidor/ledger/classificação
+pendentes. Guia fontes-identidade-historica.md; P102/021001 abertos.
+
+## P1-02: sessão atual de equipe para recados (01/12/2026)
+
+Produtor privado staff-conversation-authority com DI real, token obrigatório,
+sem Bearer/x-auth-* e no-store. SQL readonly confere SID próprio regular, papel
+TEAM_ROLES atual, status, senha definida, ausência de remoção/recibo terminal,
+revogação/Kids/desktop/impersonação. Resposta inclui pedido, papel e users.version
+real (pode ser0); janela <=2s começa antes daTX e respeita expiração da sessão.
+Clock/timeout recusam503. Core/staff define read/reply/manage, sem StudySID ou
+privileged; Members ainda deve autorizar destino e roteamento, não conceder
+acesso às instituições por papel global. Core2/12, SQL190/894, HTTP135/524,
+review independente limpo. Sem DDL/consumidor público; confirmar SHA implantado
+antes de integrar. Guia autoridade-equipe-recados.md; P102/021001 abertos.
+
+## Prova SQL de expiração no estudo (01/12/2026)
+
+family-identity.test.ts observa a espera advisory real do trigger no banco
+descartável com prazo monotônico de1s e polling condicional. Não voltar ao loop
+de100SELECTs imediatos: CI7c60 falhou por esgotar observações em40ms antes de o
+writer chegar ao INSERT. Só avança relógio após witness; finally único sempre
+libera/aguarda holder+pending e remove trigger. Não ampliou prazo de autoridade
+nem mudou produção. Foco1/4, regressão185/865; revisão independente limpa.
+
+
+## P1-02: verifiedActor de estudo (01/12/2026)
+
+O produtor learner-storage agora emite verifiedActor obrigatório junto ao scope,
+na mesma janela/consulta readonly. Deriva conta/SID dos predicados Study atuais,
+perfil/familyId da custódia real e authorizationVersion da delegação real.
+supportCaseId=null porque a sessão já exclui impersonação/desktop. Não usa a
+família financeira própria do guardião B como contexto da criança de A e não
+promove B a gestor financeiro. Core correlaciona campos e congela o ator. Somente
+a identidade atual é atestada: outras ações revalidam suas próprias permissões.
+SQL família46/173 e Core13/17 passaram; revisão independente limpa. Sem migration
+ou consumidor Members composto; API privada em implementação, sem protocolo
+de fallback. Consumidor só após confirmar SHA com esse contrato implantado.
+
+## P1-02: identidade de armazenamento infantil (produtor, 01/12/2026)
+
+POST privado `/auth/internal/learner-storage` tem DI real e exige token interno
+configurado, sem Bearer/x-auth-* ou Gateway. Core/learning-identity distingue
+sujeito de armazenamento do autorizador atual. O leitor reutiliza predicados
+Study atuais e conserva proveniência do pedido/perfil; não usa StudyGrant como
+criador. Divergência falha fechada, negativa não leva proveniência, janela até2s
+revalidada antes do retorno. Sem migration. SQL família46/171, Core6/7 e HTTP135/524;
+revisão independente limpa. Produtor não concede licença ou consentimento;
+consumidor, writers/readers e remoçãoV2 continuam abertos. ADR007 e
+docs/implantacao/fase-1/identidade-armazenamento.md registram limites e mapa.
+
+## P1-02: tentativas de admissão por fonte (01/12/2026, preparado)
+
+0044_chubby_tusk CLI acrescenta tentativas/mudanças e FK composta nullable do
+job existente. Criação insere primeira tentativa sem reescrever intenção;
+FamilyAdmissionService processa pelo worker existente, sem outra fila/timer.
+Troca exige sessão/recência/gestão familiar e guarda atuais; sucessora aguarda
+cancelamento terminal. Reserva→materialização canônica→reconferência→ready,
+revalidando lease/tentativa/guarda/custódia/idade e prazo até depois do SQL.
+Snapshots do criador não autorizam; não trocar accountUserId por familyId.
+SQL35/151+legado20/86, unidade/transporte/migration26/50, reviews020 com2P2
+corrigidos. Preparado SEM DI/rotas públicas enquanto Members8ad: não chamar
+isso ativação. Runbook docs/implantacao/fase-1/tentativas-admissao.md.
+
+## Fase 1: identidade atual por ação (30/11/2026, em integração)
+
+`ReadAccessIdentityService` e `DrizzleAccessIdentityRepository` revalidam conta emissora,
+SID, contexto Kids, custódia e permissão da ação. `actorId` é a conta emissora; o perfil
+é `effectiveProfileId`. Leitura/exportação do adulto exige `read_progress`; comunicação,
+`communicate`; edição/organização, `organize_activities`. O aprendiz usa aparelho/grant
+atuais e não pode assumir `manage`/`mediate`. Custódia explícita nunca volta ao fallback
+por `account_user_id`; suporte declarado não comprova autorização.
+
+A factory `/auth/internal/access-identity` exige token configurado inclusive em dev e
+recusa headers de usuário. A resposta tem lease máximo de dois segundos e não é token
+bearer. A factory está registrada no servidor com DI real e testada por HTTP + PostgreSQL.
+Integração completa de P1-02/03, exclusão e troca dos guards continuam abertas.
+Não ligar as rotas públicas de família antes dessas dependências.
+
+## Fundação familiar da fase 1 (em implementação)
+
+Preparação canônica local em `family-profile-creation.repository.ts`: perfilpending,
+custódia, aceite com SID/documento/recibo reais, autoridade inicial própria/escopo,
+intenção durável por fonte e job/auditoria atômicos. Core `/profile-admission` define
+comando/recibo estritos. Sem DI/rota/worker remoto ainda. Nova0043 gerada acrescenta
+duas tabelas e referência nullable/expandeCHECKs; sem backfill/indexativo. Guardas
+compartilhadas conferem a política original e sua retirada inclusive para convites;
+worker legado só trabalha custódiaNULL sem histórico. Novos13/53+família185/865+
+admissãolegada20/86+unit12/46 passaram, revisão independente sem novosachados.
+Declaração etária separada já integrada na mesmaTX, com políticaeducational_access/
+profile e método declared_age reais; ledger existente, versão1, inconclusivo/
+insuficiente. profileAgeBandAt compartilha cálculo com leitores. SQL18/73 e
+regressão48/220 passaram, revisãoindependente limpa. SemDDLnovo após0043publicada.
+Reserva/materialização/cancelamento e UX continuam abertos; criação ainda semDI.
+
+Política de responsabilidade inicial separada em Core `/guardianship`, domínio
+family/guardianship-policy e repositório/serviço próprios. Nova0042 gerada cria
+apenas políticas/revisões/retiradas. Corpo canônico/hash SQL, aprovaçãoFK real,
+CAS e replay sem ressurreição; substituída é superseded, retirada explícita terminal.
+Cinco rotasadmin têm DI real e Gateway exato; guard compartilhado com aferição
+preserva token obrigatório/papelatual/recusasKids/suporte/desktop. Novos17/99 e
+regressão48/220 (65/319), servidor135/524, Gateway3/122 passaram. Preflight readonly
+23:15UTC confirmou tabelas ausentes e sha256 nativo em ambos ambientes. SEM política
+operacional aprovada ou declaração/guarda inicial persistida; UI administrativa
+implementada no Console, ainda em qualificação remota; criação/worker
+por fonte continuam abertos. Ver ADR004 e responsabilidade-inicial.md.
+
+`Core/assurance`, domínio `assurance` e `DrizzleAssurancePolicyRepository` preparam
+políticas etárias imutáveis por finalidade/sujeito, CAS, revisão real com FK,
+retirada terminal, hash recalculado e qualificação com lease de dois segundos.
+Declaração permanece insuficiente; idade não cria guarda. Migration0040 gerada
+cria sete tabelas novas, sem modificar tabelas ativas. A0041 acrescenta age_version
+ao perfil e renomeia o campo do ledger vazio (preflight readonly em ambos ambientes).
+SQL25/145, unidade16/35 e regressãofamília185/865 passaram, assim como a
+revisão independente. AssuranceService tem DI real e rotasadmin explícitas;
+age-qualification é privada, sem Gateway/Bearer/x-auth-*. HTTP134/518 passou.
+Gestão de políticas no Console integrada e qualificada em navegador2f2669b;
+sem avaliação operacional/consumidores; não ativar
+cadastro ou permissões por esse bloco. Ver docs/implantacao/fase-1/afericao-etaria.md.
+`DrizzleAgeAssessmentRepository` prepara registro manual por admin atual,
+substituição atômica dos fatos anteriores, revogação e leitor atual com janela.
+Declaração na criação/UI/consumidores ainda pendentes. Somente mudança de nascimento
+incrementa ageVersion e exige nova avaliação; apelido/mesmaDOB preservam. O escritor
+compartilhado persiste o contador atomicamente e protege overflow (reviews-012).
+`GET /auth/admin/age-assessments/review` resolve caso administrativo mínimo, com
+operador atual, tipo/sujeito/finalidade explícitos, snapshot readonly e janela2s
+contada ANTES da primeira consulta. Core AgeAssessmentReview não contém DOB,
+nota privada ou segredo. Reusa fatos/qualificador;32SQL/185 +16unit/35 passaram,
+HTTP134/518 e Gateway2/79. Não confundir faixa declarada com avaliação confirmada.
+UI manual/BFF na ficha Kids integrados em código e em qualificação remota;
+consumidor da criação ainda pendente. readAt vem do snapshot servidor e não
+concede autorização nova. Ver reviews-014/015 e runbook.
+
+`members-profile-capacity.gateway.ts` e a porta ProfileCapacityGateway estão preparados
+SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correlacionado
+por operação/alocação/perfil/fonte/versões. Motivos409 tipados ficam distintos de
+indisponibilidade de transporte/contrato. Não ligar antes do produtor Members implantado
+e da intenção de criação por fonte integrada. Ver runbook admissao-por-fonte.md.
+O mesmo cliente prepara cancelamento com operação própria/reserva original e
+correlação exata, semDI/worker. Só409PROFILE_RESERVATION_CONFLICT é conhecido para
+cancelar; outras falhas preservam pendência. Reserva exige checkedAt/validUntil
+atuais (até2s); não é TTL da alocação durável. Cancelamento é fato terminal semTTL.
+Transporte44/87 passou, ACKexpiradoRED0/1→GREEN1/2. Relógiofinitoantesrede e
+retornomonotônico: review018RED0/2→GREEN44/87, correção confirmada. SemDDLnovo.
+
+Autoedição do aluno registrada em GET/PATCH `/auth/kids/profile/details`, com DI real,
+Bearer verificado e origem interna obrigatória. Campo permitido: apelido/telefone;
+sem alvo no body, consentimento ou dados privados parentais. Revalida sessão/aparelho/grant
+e guarda atual, CAS/recibo0039 e janela até fim do SQL. Travas aparelho antes de SID
+respeitam suspensão anônima. `study-custody-state` e `study-session-state` são compartilhados
+com o estudo. Ver [autoedição](../../docs/implantacao/fase-1/autoedicao-estudo.md).
+A interface Kids está conectada e qualificada em0228; famílias/convites/backfill
+não foram ativados.
+
+O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem porta/serviço e factoryHTTP preparados, ainda sem registro. Principal atual com organize_activities, SID/recência/prova/versões no TX; ledger de recibos sem cópia de PII, CAS detailsVersion e patch seletivo compartilhado. A0039 gerada acrescenta a versão e o ledger; nenhum índice em tabela ativa. Voz/visibilidade não pertencem ao comando de cadastro. ListProfiles usa listLegacyForSession; edição/arquivo antigos recusam custódia ou qualquer histórico de guarda sob lock. Leitores internos por conta/IDs são modelos de dados, não provas de autoridade. Não ativar famílias antes de integrar BFF/UX/autoedição Study/arquivamento canônico e retirar escritores anteriores. Consentimentos e estudo reutilizam readCurrentParentSession; diretórios/cadastro usam readForCurrentParent no mesmo módulo. Factory parental exige token interno configurado inclusive em dev.
+
+- Migração `0031_illegal_matthew_murdock` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.
+- `DrizzleFamilyRepository` consulta autoridade e sessão atuais; `GuardianService` exige sessão parental real e login recente nas retiradas. A ponte de proprietário legado preserva IDs sem inventar aceite ou consentimento.
+- Convites guardam somente hash; o segredo é entregue uma vez. Reemissão retira a geração anterior atomicamente. Destinatário conhecido e versão da relação são fixados na emissão; uma retirada invalida convites anteriores, inclusive outro que ainda não foi aceito. Aceite e auditoria são atômicos.
+- Comandos públicos de família/guardiões/convites levam o SID real até a transação. `parent-session-state.ts` centraliza a leitura e `withCurrentParentCommand` trava/revalida sessão depois das cercas de conta/perfil; autenticação recente da borda não basta. Hora atual, recência exclusiva de15min e menor prazo de SID/guarda/prova/convite/janela2s são conferidos até o fim do SQL, com rollback integral. Criar família exige sessão vigente; convites e retirada também recência. Não aplicar esse caminho ao bootstrap/backfill S2S. O diretório administrativo também recebe VerifiedActor e conserva o prazo da associação até o retorno. Ver `docs/implantacao/fase-1/comandos-parentais.md`.
+- `0032_mighty_plazm` integra a retirada aos aparelhos, códigos e sessões. A ativação fixa `activeGrantId` antes do refresh; código tem `revokedAt` separado. Na regra original, trocar autorizador aposentava o aparelho; a0038 substitui isso pela custódia familiar e arquivo do grant. Trocar de família ou vencer a credencial continua aposentando o aparelho (`tokenHash=null`, `retiredAt`), sem reabrir sessões antigas. Escritores e retirada compartilham a cerca da conta antes dos locks de aparelho.
+- A migration31 anterior era inédita e não aplicada, comprovado por consulta readonly em staging/produção. Foi regenerada pelo script oficial sem índice em tabela ativa; não houve edição manual de SQL nem waiver do guard `check:migrations`. Evidência em `docs/implantacao/fase-1/migration-preflight.json`.
+- Os módulos HTTP novos ainda não são registrados na aplicação pública neste recorte. Integração dos leitores/dispositivos, exclusão sem cascata dos filhos, admissão e interface permanecem na tarefa P1-02. Este componente não conclui a fase.
+- `tests/db/family-identity.test.ts` usa DB aleatório próprio e migrações reais; `FAMILY_IDENTITY_TEST_REQUIRED=1` torna a prova obrigatória na CI SQL. Nunca usar URL de produção.
+
+
 ## A idade dos perfis para a área da instituição (29/11/2026, Famílias e Escolas, lote 19)
 
 - **`POST /auth/internal/profiles/ages`** (`internal.routes.ts`, ao lado do `/ownership`,
@@ -223,8 +688,10 @@ verifica a conta para uma vaga ainda sem perfil.
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/
   desligar `publicProfileEnabled` (só quando o valor MUDA). Mesmo erro `PARENT_REAUTH_REQUIRED` (403).
   As rotas de perfis leem o contexto pelos headers do Gateway `x-auth-kids-context` /
-  `x-auth-kids-auth-time` (`KIDS_IDENTITY_HEADERS` do core, `resolveGatewayKidsContext`); sem eles
-  (outros produtos) não há exigência; hora ilegível vale como login antigo.
+  `x-auth-kids-auth-time` (`KIDS_IDENTITY_HEADERS` do core); hora ilegível vale como login antigo.
+  Desde 03/12/2026 a sessão REGULAR própria também recebe a exigência (ver "Sessão do
+  responsável: dois portadores" no topo); sem responsável declarado (perfil, suporte, desktop,
+  chamada sem SID) segue sem ela.
 - **Token do ALUNO mínimo:** sem `email`/`firstName`/`lastName`/`phone`/`signupSource` (o nome da
   criança é `pfl.name`). O papel da EQUIPE (superadmin/admin/staff, `isPrivilegedUserRole`) é
   conservado; qualquer outro vira `customer`. `toClaims` aceita o aluno sem esses campos (chegam `''`).
@@ -237,10 +704,10 @@ verifica a conta para uma vaga ainda sem perfil.
   autorização viva → `DEVICE_OTHER_FAMILY` (409), sem consumir o código e sem revelar a outra família.
 - **Limite do resgate:** só FALHAS contam (10 por IP em 10 min, `attemptsExhausted` lê, `takeAttempt`
   conta); sucesso e repetição idempotente não. Depende de `TRUST_PROXY`/`TRUSTED_PROXY_HOPS` corretos.
-- `saveGrant` conserva `id`/`createdAt` ao reautorizar; `revoke`/`revokeOnDevice` derrubam na hora a
+- Desde a0038, `saveGrant` conserva `id`/`createdAt` apenas no slot não encerrado do mesmo autorizador. Encerramento/troca gera ID novo e arquivo terminal; o índice produtivo original permanece. `revoke`/`revokeOnDevice` derrubam na hora a
   família da sessão aberta com aquela autorização (lock do aparelho antes da autorização).
 - **Logout `allSessions`** com refresh de ALUNO revoga só a família dele.
-- **`/auth/kids/forget`** exige Bearer de responsável recente da família dona do navegador.
+- **`/auth/kids/forget`** exige Bearer parental recente e autoridade atual sobre todos os perfis associados ao aparelho, inclusive arquivo retido. Cadastrador financeiro não basta.
 - **Seleção/saída antigas de perfil** recusam contexto Kids (`KIDS_CONTEXT_FORBIDDEN`, 403) pelo header
   do Gateway ou pela família do refresh enviado.
 - **Purga:** `purgeExpiredRecords` (application/maintenance) isola a purga do acesso por aparelho
@@ -477,7 +944,8 @@ src/
     (`consumed_at`), TTL `OTP_TTL_MINUTES` (10); brute-force travado por `attempts`
     (`OTP_MAX_ATTEMPTS`, 5 — estourou → consome o código). Um código ativo por
     (usuário, finalidade): pedir outro consome os pendentes daquela finalidade.
-    `POST /auth/otp/request` `{email, purpose: 'sign_in'|'password_reset'}` responde
+    `POST /auth/otp/request` `{email, purpose: 'sign_in'|'password_reset'}` (a finalidade
+    `step_up`, de 03/12/2026, só sai pela rota autenticada `/auth/session/step-up/request`) responde
     **SEMPRE 200** (anti-enumeração) e envia o template `otp` via gateway→messaging
     (o código CRU só trafega ao messaging — nunca é persistido; a `idempotencyKey`
     do envio vem do **uuid do registro** (`otp-<uuid>`), NUNCA do código — sha256 de
@@ -789,6 +1257,14 @@ Espelha o padrão do payments (3 camadas, `infrastructure/observability/sentry.t
   então faça o rollout do código que depende do índice. Em falha, remova o índice inválido com
   `DROP INDEX CONCURRENTLY IF EXISTS ...` antes de tentar novamente. Rollback do código não exige
   remover o índice; se a remoção for necessária, também deve ser concorrente e fora de transação.
+- **Migração operacional Auth (02/12/2026):** `db:migrate` chama `scripts/migrate.ts`:
+  migrador oficial do Drizzle, journal `drizzle.auth_migrations`, uma conexão e lock de
+  implantação; depois verifica/cria índices parciais de pedidos com CONCURRENTLY fora da TX.
+  A espera usa `pg_try_advisory_lock` entre statements encerradas, pois espera bloqueante
+  mantém snapshot e pode produzir deadlock com índice concorrente. A0049/0050 anterior
+  foi regenerada oficialmente somente após prova READ ONLY de nunca aplicada nos dois
+  ambientes; originais arquivados e hashes recusados pelo runner. Histórico aplicado
+  permanece imutável. Guia completo: `docs/implantacao/fase-1/migracao-auth-indices-operacionais.md`.
 - E2E manual: suba `auth` (3002) + `gateway` (3000) e:
   `POST /auth/register` → recebe tokens; rota protegida com `Authorization: Bearer
   <access>` → 200; token inválido → 401; role/status insuficientes → 403.
@@ -812,3 +1288,25 @@ A única mutação institucional S2S é `POST /auth/internal/institution-link-so
 `applySource` trava conta→perfil antes de gravar a projeção para serializar com exclusão/arquivamento. `check` e emissão de JWT continuam relendo o vínculo ativo; o contrato existente de renovação do JWT (até 15 minutos) permanece. Migrações 0029/0030 fazem a troca coordenada: links legados ativos viram pendentes, e o reconciliador Institutions entrega as fontes comprovadas. Executar junto das migrações 0012/0013 de Institutions e do Gateway novo; não usar binário antigo após a troca. IDs de perfil e produtos familiares são preservados.
 
 Prova SQL do protocolo: `TEST_DATABASE_URL=<banco isolado> bun test tests/db/institution-links.test.ts`. Métodos de semente de projeção existem somente em `tests/fakes/institution-link-projection.ts`, não no serviço/porta/repositório produtivo.
+
+## Autoridade parental atual (fase1, 30/11/2026)
+
+Leitores: me/select/refresh SEMKids só usam a ponte canUseLegacySession (conta atual utilizável, perfilactive/ready, custodyNULL e zeroqualquerhistóricodeguarda). Kids continua por Study, inclusive acompanhante; não mudar o proprietário para satisfazer a seleção. FamilyRepository.listGuardedProfiles recebeVerifiedActor, revalidaSID/user em TXreadonly e não entrega nomes/cursor após min2s/SID/guarda/prova, incluindo lookahead. FAMILY_AUTHORITY_UNAVAILABLE é503. Não muda GETprofiles/listReadonly nem a UIatual. Comandos de guardiões/convites e integração pública continuam abertos; docs/implantacao/fase-1/leitores-parentais.md registra escopo e provas.
+
+P1-02, aparelhos: a0038 adiciona family_id durável e study_grant_history, mantendo UNIQUE(device_id,profile_id) na tabela atual. Criador do aparelho é snapshot nullable sem FK, não autorização. Guardiões atuais gerenciam por perfil sem trocar pagador/autoria; gravações revalidam SID, recência, guarda e versão sob transação. Arquivar→encerrar sessão→substituir slot é atômico; arquivo nunca autoriza token/código. Retenção conta término original. VerifiedParentSession inclui expiresAt para aplicar também o prazo do SID em operações sem perfil. Recuperação é recusada para estudo e permanece disponível para regularização parental.
+
+Não criar índice em tabela ativa para esse protocolo. O runbook docs/implantacao/fase-1/dispositivos-estudo.md separa publicação aditiva de ativação: novas rotas familiares continuam ausentes até o produtor preparado estar implantado e os writers anteriores deixarem de atender. Sem backfill/ensaio remoto antes dessa prova; rollback após ativação somente para versão que compreenda o arquivo. A oferta não é liberada por esse bloco.
+
+`POST /auth/internal/guardian-authorization` é S2S com token obrigatório, sem headers X-Auth-* públicos. Uma consulta valida SID parental atual, conta ativa sem intenção de exclusão, perfil ativo, permissão específica, guarda e prova vigente. Retorno mínimo ligado ao usuário/SID/perfil/permissão; validade máxima2s, limitada pela sessão, guarda e prova. `manage_consents` não decorre de `read_progress` nem de associação financeira. Recuperação mantém ações de responsáveis já autorizados; não libera sessão de estudo.
+
+A prova legada preserva método/finalidade/activationBasis originais: não equivale a novo aceite. A ponte pelo proprietário antigo exige custódia NULL **e ausência de qualquer histórico de guardião no perfil**. Revogação, permissão restrita, prova vencida ou outro principal não podem voltar ao antigo account_user_id. Essa cerca também vale em `/auth/internal/access-identity`. SQL67/301, incluindo RED/GREEN dos quatro conflitos.
+
+A mesma cerca de histórico é obrigatória em `profileDelegationValid`: `createGrant`, `activate`, validação de sessão e reconhecimento do navegador não podem ressuscitar autoridade negada pelo antigo proprietário. SQL67/309 e regressão de estudo28/150. A aplicação pública de acompanhantes e a integração dos leitores de conteúdo continuam na fase1; a prova do repositório não conclui esses fluxos.
+
+## Consentimentos familiares (fase1, em integração)
+
+`@sistemazero/core/consents` resolve finalidade/contexto e precedência de negativas. `DrizzleConsentRepository` só insere decisões com autor/SID parental atuais e autenticação recente, CAS por autor e idempotência; revalida a prova antes de gravar. Auditoria e decisão são atômicas. Retirada própria exige referência atual e continua possível com o texto histórico retirado. Negativa não expira ou desaparece por revogação do guardião. A migration0035 adiciona políticas e FK do snapshot; preflight READ ONLY confirmou tabela de decisões vazia na staging. Nenhum texto real publicado.
+
+Somente a consulta interna consent-state está registrada. Escrita pública/UX, publicação qualificada, aferição, RLS e gates de execução ainda precisam integração. A fonte canônica é o Auth; parent_controls do Members é preferência, sem produzir consentimento. Guia e limites: docs/implantacao/fase-1/consentimentos.md. SQL83/367 e Core13/35; qualificação completa permanece aberta.
+
+`DrizzleConsentPolicyRepository` cria rascunhos imutáveis e publica com revisão explícita do hash pelo admin atual, CAS da versão publicada e recibo real (0036). Retirada terminal por versão com motivo/auditoria (0037) não apaga negativas familiares. Nenhum texto real publicado automaticamente. Cinco rotas administrativas específicas; consulta interna segue sem rota pública. Atenção: `t.UnionEnum` do Elysia instalado injeta default do primeiro valor, inclusive em filtros opcionais. Nos seletores de autorização/consentimento, usar união de literais sem default; omissão obrigatória é400. RED/GREEN do filtro e dos campos omitidos; SQL99/454, Core13/35, Gateway2/29. UI/RLS/aferição/consumidores ainda abertos.

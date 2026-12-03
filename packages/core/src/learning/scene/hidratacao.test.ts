@@ -133,7 +133,7 @@ describe('M-1: retrato com campo faltando é RECUSADO, nos 36 grupos', () => {
   // sem acumular dezenas de cenários no timeout de uma única função de teste.
   test.each(
     SCENE_IDS,
-  )('⚠️⚠️ em %s, qualquer campo derrubado dentro de um grupo invalida o retrato', (scene) => {
+  )('%s: qualquer campo derrubado dentro de um grupo invalida o retrato', (scene) => {
     const base = experimentacaoDoModelo(scene).state as unknown as Record<string, unknown>
     for (const grupo of Object.keys(base)) {
       const valor = base[grupo]

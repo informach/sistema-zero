@@ -7,6 +7,32 @@
 
 Guia operacional deste package. Leia antes de editar.
 
+## Canais próprios e casos protegidos (P1-14, 02/12/2026)
+
+Migration `0021_abnormal_veda`: `tickets.purpose` (`support|financial|privacy|safety`),
+`protection` (privacidade e denúncia ⇒ `protected`, CHECK), `subject_kind/subject_id`,
+`requester_kind` (`adult_account|learner_profile`), `requester_profile_id`; `requester_email`
+nulo só no relato da criança (CHECK); `ticket_access_exclusions` (afastados do caso).
+- Protegido: lista, detalhe e toda rota da equipe por id (hook do `tickets.routes`) só para
+  admin/superadmin não afastado; staff recebe 404. IA fora (claim, append, assistente, rotas
+  manuais) e CHECK `tickets_protected_ai_check`. Aviso com o template `helpdesk-reply-protegido`.
+- `POST /helpdesk/learner/protected-reports`: sessão de estudante, sem conta dona, recibo só,
+  `customer_commands` com o perfil como dono da chave. Resposta recusada (409), só notas.
+- `ListTicketsFilter.viewer` ausente = só chamados comuns (padrão mais restrito).
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Denúncia de conteúdo Hub (P1-14, 03/12/2026)
+
+Migration `0022_cute_lady_vermin`: `protected_hub_reports` guarda intenção por namespace,
+evidência inicial e afastamento automático do autor adulto comprovado, na mesma transação do
+caso protegido. Afastamentos humanos continuam em `ticket_access_exclusions`; a ACL consulta
+ambos. UUID de perfil não afasta conta adulta de UUID igual. O relato nunca é enviado ao Hub:
+a fonte S2S recebe somente ator/alvo, revalida Auth/acesso e retorna evidência com prazo original.
+O intake público `/helpdesk/protected-hub-reports` exige `operationId` e devolve somente recibo;
+a criança permanece sem dono/e-mail/listagem/resposta. Fontes/provas/SID não entram no hash ou
+na evidência durável. Sem `GATEWAY_URL`/`HELPDESK_HMAC_SECRET`, falha 503 sem fila comum.
+O histórico anterior em `hub.reports` exige apuração própria antes do corte geral.
+
 ## O que é
 
 **Help desk com IA para a caixa `contato@sistemazero.com.br` e o portal do responsável** (só

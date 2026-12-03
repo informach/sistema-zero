@@ -1,5 +1,6 @@
 import {
   type ArtSlotImportMode,
+  pintaLessonDeliveryForOwner,
   type StudioArtSlotImport,
   studioArtSlotsIssue,
 } from '@sistemazero/core/learning'
@@ -7,8 +8,9 @@ import { LessonNotFoundError, StudioBlockNotFoundError } from '../../domain/cour
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
+import { ValidationError } from '../../domain/shared/errors'
 import type { CheckAccessService } from '../access/check-access.service'
-import type { SectionProgressionService } from '../learning/section-progression.service'
+import type { LessonGateCaller, LessonSectionGate } from '../learning/lesson-section-gate'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 
 /** Uma vaga que o jogo importa, com o desenho que a criança entregou para ela. */
@@ -48,10 +50,11 @@ export class GetArtSlotsService {
     private readonly courses: CourseRepository,
     private readonly progress: ProgressRepository,
     private readonly submissions: StudioSubmissionRepository,
-    private readonly sections: SectionProgressionService,
+    private readonly gate: LessonSectionGate,
   ) {}
 
   async execute(
+    caller: LessonGateCaller,
     userId: string,
     lessonId: string,
     blockId: string,
@@ -69,12 +72,7 @@ export class GetArtSlotsService {
       { lessonId },
     )
     await assertLessonUnlocked(this.courses, this.progress, course, lessonId, userId, privileged)
-    await this.sections.assertBlock(
-      { userId, accountId: accountId ?? userId },
-      lesson,
-      blockId,
-      privileged,
-    )
+    await this.gate.assertBlock(caller, lesson, blockId)
     const block = lesson.blocks.find((b) => b.id === blockId)
     if (block?.content.kind !== 'studio') throw new StudioBlockNotFoundError()
 
@@ -95,6 +93,18 @@ export class GetArtSlotsService {
           const filler = fillers.get(slot.name)
           // Só a entrega do PRÓPRIO perfil: nunca o desenho de outra criança.
           const submission = filler ? await this.submissions.getOne(userId, filler.blockId) : null
+          const raw = submission?.project
+          if (
+            filler &&
+            raw &&
+            typeof raw === 'object' &&
+            'kind' in raw &&
+            raw.kind === 'pinta-lesson-delivery' &&
+            !pintaLessonDeliveryForOwner(raw, { userId, blockId: filler.blockId })
+          )
+            throw new ValidationError(
+              'A cópia completa do desenho não corresponde ao perfil e à aula de origem. A entrega foi mantida.',
+            )
           return {
             name: slot.name,
             mode: slot.mode,

@@ -21,7 +21,7 @@ export interface PlanosCheckoutTarget {
  * O mini checkout da tela Planos (lote 15), numa janela: a origem `family-plan` (comprar, trocar,
  * voltar a assinar, renovar ou a compra do pedido guardado, com o `changeId`) ou `extra-profile`
  * (a vaga numerada), sempre no lugar `pais-planos` (o BFF decide de novo). Quem cota e recusa é o
- * funil. Fechar depois de pagar atualiza a página. Molde: `_components/enrollment-checkout.tsx`.
+ * funil. Fechar depois de pagar atualiza a página.
  */
 export function PlanosCheckout({
   target,

@@ -1,0 +1,99 @@
+{
+  "scope": "0049 index safety preflight; no DB/config/deploy writes",
+  "expectedMigrationHashes": {
+    "0049_cold_forgotten_one": "e598748fe70a7ad784d05be063624634f5c8c4a1687c46f072dfa4bd43bd5a5a",
+    "0050_stale_bulldozer": "ed4deb558e7fcbe44a4c628cd295b36dd07cbd8e3d1986593d82cbe70ead51f3"
+  },
+  "observations": [
+    {
+      "environment": "staging",
+      "environmentId": "f634cff6-aafb-4804-8b69-172fad4e946e",
+      "service": "auth",
+      "commit": "d560c24ac392defef16cc81b2cf37235bad954d2",
+      "observedAt": "2026-12-02T01:08:43.506Z",
+      "mode": "repeatable read read only; aggregate and schema metadata only",
+      "result": {
+        "migrations": [
+          {
+            "tag": "0049_cold_forgotten_one",
+            "applied": false
+          },
+          {
+            "tag": "0050_stale_bulldozer",
+            "applied": false
+          }
+        ],
+        "latest": [
+          {
+            "hash": "678229273c62a3a97f915f798731bbbfeb79dd63c25a3c2829360e6773d0f01d",
+            "created_at": "1796087390649"
+          },
+          {
+            "hash": "effd4661010323973d710bac1f3190943da5e399a8295342c77cb93e2ab0d680",
+            "created_at": "1796082644919"
+          },
+          {
+            "hash": "0bb63bc2a3aeab411a20c53d1cef5fc4025f066aede83d56b8a70ab7d2635033",
+            "created_at": "1796080009976"
+          }
+        ],
+        "tables": [
+          {
+            "table": "profile_creation_intents",
+            "exists": true,
+            "rows": 0
+          },
+          {
+            "table": "profile_admission_changes",
+            "exists": true,
+            "rows": 0
+          }
+        ]
+      }
+    },
+    {
+      "environment": "production",
+      "environmentId": "19c212a5-85c0-493c-9630-a7a0569e8412",
+      "service": "auth",
+      "commit": "63db485727d292951e28558aabe705788960b3ce",
+      "observedAt": "2026-12-02T01:08:47.251Z",
+      "mode": "repeatable read read only; aggregate and schema metadata only",
+      "result": {
+        "migrations": [
+          {
+            "tag": "0049_cold_forgotten_one",
+            "applied": false
+          },
+          {
+            "tag": "0050_stale_bulldozer",
+            "applied": false
+          }
+        ],
+        "latest": [
+          {
+            "hash": "c102982fcbe74e3ef3408be542d874e4d9b6bf21ae872dfb7855d956e98efef2",
+            "created_at": "1795110530436"
+          },
+          {
+            "hash": "cb64b9ac38e0c9d31ce305ec66353e99ca2e4661ba41c5ea27e09e467a60473a",
+            "created_at": "1794744947311"
+          },
+          {
+            "hash": "44e758705eb38f98a54ebc9e3d67bc04b2adf020d470435f312eb33648c824d3",
+            "created_at": "1792493442644"
+          }
+        ],
+        "tables": [
+          {
+            "table": "profile_creation_intents",
+            "exists": false
+          },
+          {
+            "table": "profile_admission_changes",
+            "exists": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -23,9 +23,6 @@ const SCENES = [
   'island-position',
   'island-height',
   'island-retest',
-  'jardim-memory',
-  'jardim-view',
-  'jardim-height',
   'moedas-poucas',
   'moedas-igual',
   'moedas-volta',
@@ -87,6 +84,17 @@ test.each(SCENES)('o manifesto aceita a cena de previsão %s', (scene) => {
 test('cena de previsão desconhecida é recusada', () => {
   expect(isManifestQuiz(quiz('escudo-quebrado'))).toBe(false)
   expect(validatePredictionQuiz([{ predictionScene: 'escudo-quebrado' }])).toBe(
+    'Cena da previsão inválida',
+  )
+})
+
+test.each([
+  'jardim-memory',
+  'jardim-view',
+  'jardim-height',
+])('o manifesto recusa a cena de previsão retirada %s', (scene) => {
+  expect(isManifestQuiz(quiz(scene))).toBe(false)
+  expect(validatePredictionQuiz([{ predictionScene: scene, correctChoiceIds: ['a'] }])).toBe(
     'Cena da previsão inválida',
   )
 })

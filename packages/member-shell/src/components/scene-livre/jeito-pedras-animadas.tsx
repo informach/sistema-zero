@@ -97,19 +97,19 @@ function IdeiaDasPedras({
           icone={<Clock size={20} />}
           caso="Outro relógio de nascer"
           revelado={visto.nascer}
-          resultado="Mudou quantas pedras nasceram, e o giro continuou igual"
+          resultado="Mudou quantas pedras nasceram, e as crateras e as chamas continuaram mexendo igual"
         />
         <LinhaDaIdeia
           icone={<Film size={20} />}
           caso="Outra velocidade da animação"
           revelado={visto.giro}
-          resultado="Mudou o giro de cada pedra, e o número de pedras continuou igual"
+          resultado="Mudou o ritmo das crateras e das chamas, e o número de pedras continuou igual"
         />
         <LinhaDaIdeia
           icone={<Square size={20} />}
           caso="As pedras novas sem a animação"
           revelado={visto.cada}
-          resultado="Apareceram espremidas, sem girar: cada pedra nova precisa ganhar a animação"
+          resultado="Apareceram espremidas e paradas: cada pedra nova precisa ganhar a animação"
         />
         <LinhaDaIdeia
           icone={<Box size={20} />}

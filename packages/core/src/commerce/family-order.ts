@@ -1,0 +1,433 @@
+import { z } from 'zod'
+import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
+import {
+  type FamilyOfferBenefits,
+  type PricingQuoteSnapshot,
+  PricingQuoteSnapshotSchema,
+  type PurchasedOfferComponent,
+  PurchasedOfferComponentSchema,
+} from '../family-commerce'
+import { IdentityUuidSchema } from '../identity'
+import { addSaoPauloCalendarMonths } from '../time'
+
+/**
+ * Pedido familiar com componentes independentes (P1-05). Cada componente leva a própria oferta,
+ * revisão, termos, aceite, aquisição, vigência e financiamento; o pedido nunca empresta a validade
+ * de um componente a outro. O snapshot V2 (`family-commerce/purchased-offer.ts`) é o registro
+ * congelado; estes contratos cobrem financiamento, operações de entrega e eventos.
+ */
+
+const id = IdentityUuidSchema
+const positiveCents = CentsSchema.refine((value) => value > 0, 'Valor deve ser positivo.')
+
+export const FAMILY_ORDER_STATES = [
+  'awaiting_payment',
+  'paid_pending_fulfillment',
+  'fulfilled',
+  'needs_review',
+  'expired',
+  'canceled',
+] as const
+export type FamilyOrderState = (typeof FAMILY_ORDER_STATES)[number]
+
+/**
+ * Estados da operação de entrega. `completed` corresponde a `succeeded` da proposta;
+ * `awaiting_dependency` = o componente está pago, mas a entrega depende de outra etapa (ex.: P1-16).
+ */
+export const FULFILLMENT_OPERATION_STATES = [
+  'pending',
+  'running',
+  'completed',
+  'awaiting_dependency',
+  'needs_review',
+] as const
+export type FulfillmentOperationState = (typeof FULFILLMENT_OPERATION_STATES)[number]
+
+/** Etapas das quais uma entrega pode depender sem simular autorização nem catálogo. */
+export const FULFILLMENT_DEPENDENCIES = ['P1-02', 'P1-10', 'P1-16'] as const
+export type FulfillmentDependency = (typeof FULFILLMENT_DEPENDENCIES)[number]
+
+export const FundingSourceSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('payment'), paymentId: id }),
+  z.strictObject({ kind: z.literal('credit'), creditApplicationId: id }),
+])
+export type FundingSource = z.infer<typeof FundingSourceSchema>
+
+/** Quanto de cada componente cada fonte financia; confirmação vem do Payments, nunca do quote. */
+export const FundingAllocationSchema = z
+  .strictObject({
+    id,
+    orderId: id,
+    componentId: id,
+    source: FundingSourceSchema,
+    amountCents: positiveCents,
+    state: z.enum(['pending', 'confirmed', 'failed']),
+    confirmedAt: InstantSchema.nullable(),
+  })
+  .superRefine((value, ctx) => {
+    if ((value.state === 'confirmed') !== (value.confirmedAt !== null))
+      ctx.addIssue({ code: 'custom', path: ['confirmedAt'], message: 'Confirmação inconsistente.' })
+  })
+  .readonly()
+export type FundingAllocation = z.infer<typeof FundingAllocationSchema>
+
+export const CREDIT_APPLICATION_STATES = ['reserved', 'applied', 'released', 'reversed'] as const
+export const CreditApplicationSchema = z
+  .strictObject({
+    id,
+    accountId: id,
+    orderId: id,
+    amountCents: positiveCents,
+    state: z.enum(CREDIT_APPLICATION_STATES),
+    operationId: id,
+    createdAt: InstantSchema,
+    updatedAt: InstantSchema,
+  })
+  .readonly()
+export type CreditApplication = z.infer<typeof CreditApplicationSchema>
+
+export const ReserveCreditCommandSchema = z.strictObject({
+  operationId: id,
+  accountId: id,
+  orderId: id,
+  amountCents: positiveCents,
+})
+export type ReserveCreditCommand = z.infer<typeof ReserveCreditCommandSchema>
+export const CreditApplicationReceiptSchema = z
+  .strictObject({ application: CreditApplicationSchema, availableCents: CentsSchema })
+  .readonly()
+export type CreditApplicationReceipt = z.infer<typeof CreditApplicationReceiptSchema>
+
+/** Funnel → Members/Fiscal: o componente está 100% financiado (sem `payment.paid` fictício). */
+export const OrderComponentFundingConfirmedV1Schema = z
+  .strictObject({
+    type: z.literal('order.component_funding.confirmed.v1'),
+    orderId: id,
+    componentId: id,
+    fundingAllocationIds: z.array(id).min(1).max(100).readonly(),
+    saleTotalCents: CentsSchema,
+    appliedCreditCents: CentsSchema,
+    newMoneyCents: CentsSchema,
+    confirmedAt: InstantSchema,
+  })
+  .refine(
+    (event) =>
+      BigInt(event.appliedCreditCents) + BigInt(event.newMoneyCents) ===
+      BigInt(event.saleTotalCents),
+    'Financiamento divergente do componente.',
+  )
+  .readonly()
+export type OrderComponentFundingConfirmedV1 = z.infer<
+  typeof OrderComponentFundingConfirmedV1Schema
+>
+
+/** Quem recebe a licença: a família durável (P1-02) ou um perfil. Nunca vem do navegador. */
+export const FulfillmentBeneficiarySchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('family'), familyId: id }),
+  z.strictObject({ kind: z.literal('profile'), profileId: id }),
+])
+export type FulfillmentBeneficiary = z.infer<typeof FulfillmentBeneficiarySchema>
+
+export const LicensePeriodSchema = z
+  .strictObject({ startsAt: InstantSchema, endsAt: InstantSchema.nullable() })
+  .refine(
+    (period) => period.endsAt === null || Date.parse(period.endsAt) > Date.parse(period.startsAt),
+    'Período inválido.',
+  )
+  .readonly()
+export type LicensePeriod = z.infer<typeof LicensePeriodSchema>
+
+/**
+ * Funnel → Members: entregar um componente financiado. A chave (`operationId`) é estável por
+ * pedido, componente e geração; repetir devolve o mesmo recibo e nunca cria segunda licença.
+ */
+export const ComponentFulfillmentCommandSchema = z
+  .strictObject({
+    operationId: id,
+    orderId: id,
+    componentId: id,
+    generation: z.number().int().min(1).max(10_000),
+    snapshotSha256: Sha256Schema,
+    component: PurchasedOfferComponentSchema,
+    /** Componente principal do mesmo pedido, quando este é perfil extra. */
+    parentComponent: PurchasedOfferComponentSchema.nullable(),
+    beneficiary: FulfillmentBeneficiarySchema,
+    fundedAt: InstantSchema,
+    period: LicensePeriodSchema,
+  })
+  .superRefine((command, ctx) => {
+    if (command.componentId !== command.component.id)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['componentId'],
+        message: 'Componente divergente da compra.',
+      })
+    if (command.component.duration.kind !== 'workshop_occurrences') {
+      try {
+        const period = command.period,
+          expected = componentPeriod(
+            command.component,
+            command.fundedAt,
+            period.endsAt === null ? null : { startsAt: period.startsAt, endsAt: period.endsAt },
+          )
+        if (
+          !expected ||
+          period.endsAt === null ||
+          expected.endsAt === null ||
+          Date.parse(period.startsAt) !== Date.parse(expected.startsAt) ||
+          Date.parse(period.endsAt) !== Date.parse(expected.endsAt)
+        )
+          ctx.addIssue({
+            code: 'custom',
+            path: ['period'],
+            message: 'Vigência divergente da aquisição contratada.',
+          })
+      } catch {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['period'],
+          message: 'Calendário da aquisição inválido.',
+        })
+      }
+    }
+    const delivery = command.component.delivery
+    const needsParent =
+      delivery.kind === 'family_profile_extension' && delivery.parent.kind === 'purchase_component'
+    if (needsParent !== (command.parentComponent !== null))
+      ctx.addIssue({ code: 'custom', path: ['parentComponent'], message: 'Plano principal.' })
+    if (
+      needsParent &&
+      delivery.kind === 'family_profile_extension' &&
+      delivery.parent.kind === 'purchase_component' &&
+      command.parentComponent?.id !== delivery.parent.componentId
+    )
+      ctx.addIssue({ code: 'custom', path: ['parentComponent'], message: 'Plano principal.' })
+  })
+  .readonly()
+export type ComponentFulfillmentCommand = z.infer<typeof ComponentFulfillmentCommandSchema>
+
+export const ComponentFulfillmentReceiptSchema = z.discriminatedUnion('status', [
+  z.strictObject({
+    status: z.literal('completed'),
+    operationId: id,
+    source: z.strictObject({ kind: z.literal('purchase'), id, version: VersionSchema }),
+    grantIds: z.array(id).max(1_000),
+    allocationIds: z.array(id).max(1_000),
+  }),
+  z.strictObject({
+    status: z.literal('awaiting_dependency'),
+    operationId: id,
+    dependency: z.enum(FULFILLMENT_DEPENDENCIES),
+    reason: z.string().min(1).max(300),
+  }),
+  z.strictObject({
+    status: z.literal('needs_review'),
+    operationId: id,
+    reason: z.string().min(1).max(300),
+  }),
+])
+export type ComponentFulfillmentReceipt = z.infer<typeof ComponentFulfillmentReceiptSchema>
+
+/** Escolha posterior dos perfis cobertos por um componente já pago: sem nova cobrança. */
+export const ProfileSelectionCommandSchema = z
+  .strictObject({
+    operationId: id,
+    orderId: id,
+    componentId: id,
+    beneficiary: FulfillmentBeneficiarySchema,
+    profileIds: z
+      .array(id)
+      .min(1)
+      .max(100)
+      .refine((ids) => new Set(ids).size === ids.length, 'Perfil repetido.'),
+  })
+  .readonly()
+export type ProfileSelectionCommand = z.infer<typeof ProfileSelectionCommandSchema>
+/** Autorização de transporte não participa do hash/recibo imutável da seleção. */
+export const AuthorizedProfileSelectionSchema = z
+  .strictObject({
+    accountId: id,
+    command: ProfileSelectionCommandSchema,
+  })
+  .readonly()
+export type AuthorizedProfileSelection = z.infer<typeof AuthorizedProfileSelectionSchema>
+export const ProfileSelectionReceiptSchema = z
+  .strictObject({
+    operationId: id,
+    allocationIds: z.array(id).max(100),
+    capacity: z.number().int().positive(),
+    allocated: z.number().int().nonnegative(),
+  })
+  .readonly()
+export type ProfileSelectionReceipt = z.infer<typeof ProfileSelectionReceiptSchema>
+
+/**
+ * Período da licença de um componente. Avulso conta da confirmação do financiamento;
+ * recorrente usa o período verificado pelo Payments (nunca estimado aqui); o coterminal termina
+ * com o principal; a oficina não abre licença por período (ingresso é da P1-16).
+ */
+export function componentPeriod(
+  component: PurchasedOfferComponent,
+  fundedAt: string,
+  verifiedCycle: Readonly<{ startsAt: string; endsAt: string }> | null,
+): LicensePeriod | null {
+  const acquisition = component.acquisition
+  if (acquisition.kind === 'scheduled_license')
+    return { startsAt: acquisition.startsAt, endsAt: acquisition.endsAt }
+  if (acquisition.kind === 'renew_license')
+    return { startsAt: acquisition.acquiredStartsAt, endsAt: acquisition.acquiredEndsAt }
+  const duration = component.duration
+  switch (duration.kind) {
+    case 'calendar_months':
+      return { startsAt: fundedAt, endsAt: addCalendarMonths(fundedAt, duration.months) }
+    case 'billing_cycle':
+      return verifiedCycle
+        ? { startsAt: verifiedCycle.startsAt, endsAt: verifiedCycle.endsAt }
+        : null
+    case 'co_termed':
+      return Date.parse(duration.endsAt) > Date.parse(fundedAt)
+        ? { startsAt: fundedAt, endsAt: duration.endsAt }
+        : null
+    case 'workshop_occurrences':
+      return null
+  }
+}
+
+/** Same local day/time N contractual months later; serialize the resulting instant in UTC. */
+export function addCalendarMonths(instant: string, months: number): string {
+  return addSaoPauloCalendarMonths(new Date(instant), months).toISOString()
+}
+
+export type FundingGroups = Readonly<{
+  /** Uma assinatura por acordo recorrente compatível (mesmo acordo e frequência). */
+  recurring: readonly Readonly<{
+    agreementRef: string
+    intervalMonths: number
+    componentIds: readonly string[]
+    amountCents: number
+  }>[]
+  /** Componentes avulsos (anual, oficina) numa cobrança única, depois do crédito. */
+  oneTime: readonly Readonly<{ componentId: string; amountCents: number }>[]
+}>
+
+/**
+ * Agrupa o financiamento: recorrência só junta componentes do mesmo acordo e frequência; anual e
+ * oficina nunca entram no recorrente. Valores do snapshot (líquidos), sem reler catálogo.
+ */
+export function fundingGroups(components: readonly PurchasedOfferComponent[]): FundingGroups {
+  const recurring = new Map<
+    string,
+    { agreementRef: string; intervalMonths: number; componentIds: string[]; amountCents: number }
+  >()
+  const oneTime: { componentId: string; amountCents: number }[] = []
+  for (const component of components) {
+    if (component.duration.kind === 'billing_cycle' && component.billingAgreementRef) {
+      const key = `${component.billingAgreementRef}:${component.duration.intervalMonths}`
+      const group = recurring.get(key) ?? {
+        agreementRef: component.billingAgreementRef,
+        intervalMonths: component.duration.intervalMonths,
+        componentIds: [],
+        amountCents: 0,
+      }
+      group.componentIds.push(component.id)
+      group.amountCents += component.netCents
+      recurring.set(key, group)
+    } else oneTime.push({ componentId: component.id, amountCents: component.netCents })
+  }
+  return { recurring: [...recurring.values()], oneTime }
+}
+
+export class CreditAllocationError extends Error {
+  readonly code = 'CREDIT_NOT_APPLICABLE'
+}
+
+/**
+ * Aplica crédito ao preço cotado, só nos componentes avulsos e na ordem das linhas. O preço é o do
+ * catálogo; o crédito é financiamento. Recorrente com crédito é da troca de plano (P1-06).
+ */
+export function applyCreditToQuote(
+  quote: PricingQuoteSnapshot,
+  oneTimeComponentIds: ReadonlySet<string>,
+  creditCents: number,
+): PricingQuoteSnapshot {
+  if (!Number.isSafeInteger(creditCents) || creditCents < 0)
+    throw new CreditAllocationError('Crédito inválido.')
+  let remaining = creditCents
+  const lines = quote.lines.map((line) => {
+    if (!oneTimeComponentIds.has(line.componentId) || remaining === 0)
+      return { ...line, creditAppliedCents: 0, newMoneyCents: line.netCents }
+    const applied = Math.min(remaining, line.netCents)
+    remaining -= applied
+    return { ...line, creditAppliedCents: applied, newMoneyCents: line.netCents - applied }
+  })
+  if (remaining > 0)
+    throw new CreditAllocationError('O crédito passa do valor dos componentes avulsos.')
+  return PricingQuoteSnapshotSchema.parse({
+    ...quote,
+    lines,
+    appliedCreditCents: creditCents,
+    newMoneyChargedCents: quote.saleTotalCents - creditCents,
+  })
+}
+
+const LEARNING_ACTIONS = ['start', 'continue', 'edit', 'execute', 'read', 'export'] as const
+const FREE_TOOLS = ['studio', 'pinta', 'molda', 'pensa'] as const
+type ResourceAccessDelivery = Extract<
+  PurchasedOfferComponent['delivery'],
+  { kind: 'resource_access' }
+>
+
+export class BenefitDeliveryError extends Error {
+  readonly code = 'BENEFIT_NOT_DELIVERABLE'
+}
+
+/**
+ * Entrega congelada de um componente cotado, a partir dos benefícios da oferta (nunca do catálogo
+ * atual): plano familiar = Jornada + ferramentas livres (+ jogo no direto) para N perfis;
+ * biblioteca = só a biblioteca publicada (id da P1-10); jogo ou ferramentas avulsos = só eles por
+ * perfil. Perfil extra amplia o plano principal (`family_profile_extension`).
+ */
+export function benefitDelivery(
+  input: Readonly<{
+    benefits: FamilyOfferBenefits
+    quantity: number
+    libraryId: string | null
+    parentComponentId: string | null
+  }>,
+): PurchasedOfferComponent['delivery'] {
+  const { benefits, quantity } = input
+  if (benefits.additionalProfileCapacity > 0) {
+    if (!input.parentComponentId)
+      throw new BenefitDeliveryError('Perfil extra sem plano principal no mesmo pedido (P1-06).')
+    return {
+      kind: 'family_profile_extension',
+      parent: { kind: 'purchase_component', componentId: input.parentComponentId },
+      additionalProfiles: benefits.additionalProfileCapacity * quantity,
+      allocation: { kind: 'pending_selection' },
+    }
+  }
+  if (benefits.library !== null) {
+    if (!input.libraryId) throw new BenefitDeliveryError('Biblioteca ainda não publicada (P1-10).')
+    return {
+      kind: 'resource_access',
+      resources: [
+        { kind: 'activity_library', libraryId: input.libraryId, catalogAudience: 'family' },
+      ],
+      actions: [...LEARNING_ACTIONS],
+      profileCapacity: benefits.libraryProfileCapacity * quantity,
+    }
+  }
+  const resources: ResourceAccessDelivery['resources'][number][] = []
+  if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
+  if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
+  if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })
+  if (resources.length === 0)
+    throw new BenefitDeliveryError('Componente sem recurso de acesso para entregar.')
+  return {
+    kind: 'resource_access',
+    resources,
+    actions: [...LEARNING_ACTIONS],
+    profileCapacity:
+      benefits.familyProfileCapacity > 0 ? benefits.familyProfileCapacity * quantity : quantity,
+  }
+}

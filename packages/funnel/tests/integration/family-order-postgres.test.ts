@@ -1,0 +1,1598 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { resolve } from 'node:path'
+import {
+  type CreditApplicationReceipt,
+  ReserveCreditCommandSchema,
+} from '@sistemazero/core/commerce/family-order'
+import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
+import { eq, inArray, sql } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import postgres from 'postgres'
+import { z } from 'zod'
+import { createFunnelRepo } from '../../src/db/repo'
+import {
+  componentAcceptances,
+  familyOrders,
+  fulfillmentOperations,
+  orderCharges,
+  orderCycles,
+  orderFundings,
+  purchasedComponents,
+  schema,
+} from '../../src/db/schema'
+import { createGatewayClient } from '../../src/lib/gateway-client'
+import {
+  type CreateFamilyOrderInput,
+  createFamilyOrderService,
+} from '../../src/server/checkout-components'
+import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
+import { handleFamilyOrderAction } from '../../src/server/family-order/http'
+import {
+  type CreditsPort,
+  FamilyOrderConflictError,
+  OrderDependencyUnavailableError,
+} from '../../src/server/family-order/ports'
+import { createFamilyOrderStore } from '../../src/server/family-order/store'
+import { handlePaymentWebhook } from '../../src/server/webhook'
+import {
+  ANNUAL_LIBRARY,
+  acceptancesFor,
+  CARD,
+  familyQuote,
+  inMemoryCredits,
+  MONTHLY_EXTRA,
+  MONTHLY_PLAN,
+  membersDouble,
+  PAYER,
+  paymentEvents,
+  pendingStageDoubles,
+  recordingPayments,
+  verifiedPeriod,
+} from '../fixtures/family-order'
+
+/** Banco isolado fornecido explicitamente (cria um banco novo por bateria). */
+const url = process.env.FAMILY_ORDERS_TEST_DATABASE_URL
+if (process.env.FAMILY_ORDERS_TEST_REQUIRED === '1' && !url)
+  throw new Error('FAMILY_ORDERS_TEST_DATABASE_URL obrigatória nesta bateria.')
+const TOKEN = 'funnel-internal-token-p105'
+const PAID_AT = '2026-12-01T12:05:00.000Z'
+/** Período explicitamente conferido pelo produtor de teste; o consumidor não o calcula. */
+const FIRST_PERIOD = { startsAt: PAID_AT, endsAt: '2027-01-01T12:05:00.000Z' }
+const JANUARY = verifiedPeriod('2027-01-01T12:00:00.000Z', '2027-02-01T12:00:00.000Z')
+const FEBRUARY = verifiedPeriod('2027-02-01T12:00:00.000Z', '2027-03-01T12:00:00.000Z')
+/** Bun 1.3.11 trava em `expect(promise).rejects` sobre transação do Drizzle. */
+const failure = (promise: Promise<unknown>) =>
+  promise.then(
+    () => null,
+    (error: unknown) => error,
+  )
+const failureMessage = async (promise: Promise<unknown>) => {
+  const error = await failure(promise)
+  return error instanceof Error ? error.message : null
+}
+
+describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
+  const dbName = `funnel_p105_${randomUUID().replaceAll('-', '')}`
+  let admin: ReturnType<typeof postgres>
+  let client: ReturnType<typeof postgres>
+  let db: ReturnType<typeof drizzle<typeof schema>>
+  let now = new Date('2026-12-01T12:03:00.000Z')
+  let deliveries = 0
+
+  beforeAll(async () => {
+    const base = new URL(url as string)
+    base.pathname = '/postgres'
+    admin = postgres(base.toString(), { max: 1, onnotice: () => {} })
+    await admin.unsafe(`create database "${dbName}"`)
+    base.pathname = `/${dbName}`
+    client = postgres(base.toString(), { max: 5, onnotice: () => {} })
+    db = drizzle(client, { schema, casing: 'snake_case' })
+    await migrate(db, {
+      migrationsFolder: resolve(import.meta.dir, '../../src/db/migrations'),
+      migrationsTable: 'funil_migrations',
+    })
+  }, 120_000)
+  afterAll(async () => {
+    await client?.end({ timeout: 2 })
+    if (admin) {
+      await admin.unsafe(`drop database if exists "${dbName}"`)
+      await admin.end({ timeout: 2 })
+    }
+  }, 30_000)
+
+  /** Uma família nova por cenário, com a compra já descrita pelos itens cotados. */
+  function setup(items: Parameters<typeof familyQuote>[0], balance = 0, creditPort?: CreditsPort) {
+    now = new Date('2026-12-01T12:03:00.000Z')
+    const stages = pendingStageDoubles()
+    const payments = recordingPayments()
+    const credits = inMemoryCredits(balance)
+    const members = membersDouble()
+    const store = createFamilyOrderStore(db)
+    const logs: string[] = []
+    let quote = familyQuote(items)
+    const service = createFamilyOrderService({
+      store,
+      catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
+      family: stages.family,
+      libraries: stages.libraries,
+      workshops: stages.workshops,
+      payments: payments.port,
+      credits: creditPort ?? credits.port,
+      members: members.port,
+      clock: () => now,
+      log: (message) => {
+        logs.push(message)
+      },
+    })
+    const accountId = randomUUID()
+    const input = (extra: Partial<CreateFamilyOrderInput> = {}): CreateFamilyOrderInput => ({
+      accountId,
+      idempotencyKey: randomUUID(),
+      quoteId: quote.snapshot.id,
+      checkoutContextId: quote.checkoutContextId,
+      acceptances: acceptancesFor(quote),
+      payer: PAYER,
+      oneTimeMethod: { kind: 'pix' },
+      recurringCard: CARD,
+      ...extra,
+    })
+    return {
+      service,
+      store,
+      stages,
+      payments,
+      credits,
+      members,
+      accountId,
+      input,
+      logs,
+      cycle: async () => {
+        await service.runPaymentRecoveryCycle()
+        await service.runFinancialCycle()
+        return service.runCycle()
+      },
+      create: (extra: Partial<CreateFamilyOrderInput> = {}) => service.create(input(extra)),
+      status: (orderId: string) => service.status(accountId, orderId),
+      /** Cotação nova, para uma segunda compra da mesma família. */
+      requote: (next: Parameters<typeof familyQuote>[0]) => {
+        quote = familyQuote(next)
+      },
+      attention: async () => (await service.attention()).orders.map((item) => item.orderId),
+      /** Entrega pelo webhook real; sem `deliveryId`, cada chamada é uma reentrega diferente. */
+      async webhook(body: unknown, deliveryId = `entrega-${++deliveries}`) {
+        const response = await handlePaymentWebhook(
+          new Request('http://funnel.test/api/webhooks/payments', {
+            method: 'POST',
+            headers: { 'x-internal-token': TOKEN, 'x-delivery-id': deliveryId },
+            body: JSON.stringify(body),
+          }),
+          {
+            repo: createFunnelRepo(db),
+            internalToken: TOKEN,
+            fulfill: async () => {},
+            familyOrders: service,
+          },
+        )
+        return response.status
+      },
+      /** Cenário com período explicitamente conferido; ausência é provada separadamente. */
+      firstCycle: (paidAt = PAID_AT) => {
+        const { paymentId, subscriptionId } = payments.subscription()
+        const event = paymentEvents.firstCyclePaid(paymentId, subscriptionId, paidAt)
+        return {
+          ...event,
+          data: {
+            ...event.data,
+            cycleAccess: verifiedPeriod(FIRST_PERIOD.startsAt, FIRST_PERIOD.endsAt),
+          },
+        }
+      },
+    }
+  }
+  const operationsOf = (orderId: string) =>
+    db
+      .select()
+      .from(fulfillmentOperations)
+      .where(eq(fulfillmentOperations.orderId, orderId))
+      .orderBy(fulfillmentOperations.componentId, fulfillmentOperations.generation)
+  const generations = async (orderId: string) =>
+    (await operationsOf(orderId)).map((item) => `${item.generation}:${item.state}`).sort()
+
+  async function removeOrders(ids: string[]) {
+    if (!ids.length) return
+    await db.transaction(async (tx) => {
+      await tx.delete(fulfillmentOperations).where(inArray(fulfillmentOperations.orderId, ids))
+      await tx.delete(orderCycles).where(inArray(orderCycles.orderId, ids))
+      await tx.delete(componentAcceptances).where(inArray(componentAcceptances.orderId, ids))
+      await tx.delete(orderFundings).where(inArray(orderFundings.orderId, ids))
+      await tx.delete(orderCharges).where(inArray(orderCharges.orderId, ids))
+      await tx.delete(purchasedComponents).where(inArray(purchasedComponents.orderId, ids))
+      await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
+    })
+  }
+
+  test('autoridade revogada não retoma cobrança de pedido conhecido antes sem efeito financeiro', async () => {
+    const source = inMemoryCredits(10000)
+    let unavailable = true
+    const ctx = setup([ANNUAL_LIBRARY], 10000, {
+      ...source.port,
+      async reserve(command) {
+        if (unavailable)
+          throw new OrderDependencyUnavailableError(
+            'payments',
+            'Indisponível na primeira tentativa.',
+          )
+        return source.port.reserve(command)
+      },
+    })
+    const input = ctx.input({ creditCents: 5000 })
+    try {
+      expect(await failure(ctx.service.create(input))).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
+      unavailable = false
+      ctx.stages.family.buyerFamily = async () => {
+        throw new FamilyOrderConflictError('Permissão de cobrança revogada.')
+      }
+      expect(await failure(ctx.service.create(input))).toBeInstanceOf(FamilyOrderConflictError)
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(source.applications.size).toBe(0)
+    } finally {
+      const stored = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (stored) await removeOrders([stored.id])
+    }
+  })
+
+  test('gestor familiar atual seleciona licença paga por outro adulto sem assumir a compra', async () => {
+    const ctx = setup([ANNUAL_LIBRARY]),
+      profileId = randomUUID(),
+      guardianId = randomUUID()
+    ctx.stages.familyProfiles.add(profileId)
+    const order = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const component = order.components[0]
+    if (!component) throw new Error('Componente ausente.')
+    expect(
+      await ctx.service.selectProfiles({
+        accountId: guardianId,
+        orderId: order.orderId,
+        componentId: component.componentId,
+        operationId: randomUUID(),
+        profileIds: [profileId],
+      }),
+    ).toMatchObject({ allocated: 1 })
+    expect(await failure(ctx.service.status(guardianId, order.orderId))).toBeInstanceOf(Error)
+    expect((await ctx.store.detail(order.orderId))?.order.accountId).toBe(ctx.accountId)
+    expect(ctx.payments.calls).toHaveLength(1)
+  })
+
+  test('janela original vencida aguardando a trava familiar desfaz a criação antes de crédito/cobrança', async () => {
+    const ctx = setup([ANNUAL_LIBRARY], 5000),
+      held = Promise.withResolvers<number>(),
+      release = Promise.withResolvers<void>()
+    ctx.stages.family.buyerFamily = async () => {
+      const startedAt = now.getTime()
+      return {
+        familyId: ctx.stages.familyId,
+        assertCurrent() {
+          if (now.getTime() - startedAt >= 2000)
+            throw new OrderDependencyUnavailableError('P1-02', 'Janela original vencida.')
+        },
+      }
+    }
+    const blocker = db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`family-order:${ctx.stages.familyId}`}, 0))`,
+      )
+      const [row] = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`)
+      if (!row) throw new Error('PID da barreira ausente.')
+      held.resolve(row.pid)
+      await release.promise
+    })
+    const pid = await held.promise
+    const attempt = failure(ctx.create({ creditCents: 5000 }))
+    try {
+      const deadline = performance.now() + 3000
+      let blocked = false
+      while (!blocked && performance.now() < deadline) {
+        const [row] = await db.execute<{ blocked: boolean }>(
+          sql`select exists(select 1 from pg_stat_activity where datname=current_database() and ${pid}=any(pg_blocking_pids(pid))) as blocked`,
+        )
+        blocked = row?.blocked === true
+        if (!blocked) await new Promise<void>((resolve) => setImmediate(resolve))
+      }
+      expect(blocked).toBe(true)
+      now = new Date(now.getTime() + 2001)
+    } finally {
+      release.resolve()
+      await blocker
+    }
+    expect(await attempt).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(
+      await db.select().from(familyOrders).where(eq(familyOrders.accountId, ctx.accountId)),
+    ).toHaveLength(0)
+    expect(ctx.credits.applications.size).toBe(0)
+    expect(ctx.payments.calls).toHaveLength(0)
+  })
+
+  test('consultas canônicas avançam em lote5 e reivindicações concorrentes não repetem o lote', async () => {
+    const contexts: ReturnType<typeof setup>[] = [],
+      ids: string[] = []
+    try {
+      for (let index = 0; index < 6; index++) {
+        const ctx = setup([ANNUAL_LIBRARY])
+        ids.push((await ctx.create()).orderId)
+        contexts.push(ctx)
+      }
+      const first = contexts[0]
+      if (!first) throw new Error('Cenários ausentes.')
+      now = new Date('2026-12-01T12:10:00.000Z')
+      expect(await first.service.runPaymentRecoveryCycle()).toBe(5)
+      expect(await first.service.runPaymentRecoveryCycle()).toBe(1)
+      expect(new Set(first.payments.paidLookups).size).toBe(6)
+      for (const ctx of contexts) expect(ctx.payments.calls).toHaveLength(1)
+      now = new Date('2026-12-01T12:30:00.000Z')
+      const claim = { now, cutoff: new Date('2026-12-01T12:28:00.000Z'), limit: 3 }
+      const claims = await Promise.all([
+        first.store.claimPaymentLookups(claim),
+        first.store.claimPaymentLookups(claim),
+      ])
+      expect(claims.map((items) => items.length)).toEqual([3, 3])
+      expect(new Set(claims.flat().map((item) => item.id)).size).toBe(6)
+      expect(claims.flat().every((item) => ids.includes(item.orderId))).toBe(true)
+    } finally {
+      await removeOrders(ids)
+    }
+  }, 60_000)
+
+  test('retomada financeira limita o lote e avança além dos pedidos que continuam falhando', async () => {
+    const source = inMemoryCredits(10000)
+    const attempts: string[] = []
+    const contexts: ReturnType<typeof setup>[] = []
+    const ids: string[] = []
+    try {
+      for (let count = 0; count < 6; count++) {
+        const ctx = setup([ANNUAL_LIBRARY], 10000, {
+          ...source.port,
+          reserve: async (command) => {
+            attempts.push(command.orderId)
+            throw new OrderDependencyUnavailableError('payments', 'Payments indisponível.')
+          },
+        })
+        const input = ctx.input({ creditCents: 5000 })
+        expect(await failure(ctx.service.create(input))).toBeInstanceOf(
+          OrderDependencyUnavailableError,
+        )
+        const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+        if (!order) throw new Error('Intenção de crédito não gravada.')
+        contexts.push(ctx)
+        ids.push(order.id)
+      }
+      const first = contexts[0]
+      if (!first) throw new Error('Família ausente.')
+      now = new Date('2026-12-01T12:20:00.000Z')
+      attempts.length = 0
+      await first.cycle()
+      const firstBatch = attempts.length
+      await first.cycle()
+      expect(firstBatch).toBe(5)
+      expect(attempts).toHaveLength(6)
+      expect(new Set(attempts).size).toBe(6)
+      expect(ids.every((id) => attempts.includes(id))).toBe(true)
+      for (const ctx of contexts) expect(ctx.payments.created).toHaveLength(0)
+      for (const id of ids) {
+        const detail = await first.store.detail(id)
+        expect(detail?.order.creditState).toBe('pending')
+        expect(detail?.charges).toMatchObject([{ state: 'pending', attemptedAt: null }])
+      }
+      now = new Date('2026-12-01T12:30:00.000Z')
+      const claim = { cutoff: new Date('2026-12-01T12:28:00.000Z'), now, limit: 3 }
+      const parallel = await Promise.all([
+        first.store.claimCreditDue(claim),
+        first.store.claimCreditDue(claim),
+      ])
+      expect(parallel.map((batch) => batch.length)).toEqual([3, 3])
+      expect(new Set(parallel.flat()).size).toBe(6)
+      expect(ids.every((id) => parallel.flat().includes(id))).toBe(true)
+    } finally {
+      await removeOrders(ids)
+    }
+  }, 60000)
+
+  test.each([
+    ['open', 0],
+    ['lost', 0],
+    ['lost', 5_000],
+  ] as const)(
+    'avulso pago sem webhook, criação %s e crédito %d, é recuperado uma vez',
+    async (creation, creditCents) => {
+      const ctx = setup([ANNUAL_LIBRARY], creditCents)
+      ctx.payments.behavior.one_time = creation
+      const order = await ctx.create({ creditCents })
+      const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
+      const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
+      if (!payment || !call) throw new Error('Cobrança original ausente.')
+      ctx.payments.paidByKey.set(call.idempotencyKey, { ...payment, paidAt: new Date(PAID_AT) })
+      now = new Date('2026-12-01T12:10:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(ctx.members.commands).toHaveLength(1)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(
+        detail?.fundings.find((item) => item.sourceKind === 'payment')?.confirmedAt?.toISOString(),
+      ).toBe(PAID_AT)
+      expect(ctx.credits.states()).toEqual(creditCents > 0 ? ['applied'] : [])
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, PAID_AT))).toBe(200)
+      await ctx.cycle()
+      expect(ctx.members.commands).toHaveLength(1)
+      expect(await operationsOf(order.orderId)).toHaveLength(1)
+    },
+    60_000,
+  )
+
+  test('webhook e reconciliação concorrentes deixam uma entrega e não repetem cobrança', async () => {
+    const ctx = setup([ANNUAL_LIBRARY])
+    const order = await ctx.create()
+    const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
+    const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
+    if (!payment || !call) throw new Error('Cobrança original ausente.')
+    ctx.payments.paidByKey.set(call.idempotencyKey, { ...payment, paidAt: new Date(PAID_AT) })
+    now = new Date('2026-12-01T12:10:00.000Z')
+    expect(
+      (
+        await Promise.all([
+          ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, PAID_AT)),
+          ctx.service.runPaymentRecoveryCycle(),
+        ])
+      )[0],
+    ).toBe(200)
+    await ctx.cycle()
+    expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    expect(ctx.members.receipts.size).toBe(1)
+    expect(await operationsOf(order.orderId)).toHaveLength(1)
+    expect(ctx.payments.calls).toHaveLength(1)
+  }, 60_000)
+
+  test.each([
+    'missing',
+    'amount',
+    'origin',
+    'identity',
+    'future',
+  ] as const)('consulta %s mantém UNKNOWN e não cria financiamento sem fonte compatível', async (kind) => {
+    const ctx = setup([ANNUAL_LIBRARY])
+    ctx.payments.behavior.one_time = 'lost'
+    const order = await ctx.create()
+    try {
+      const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
+      const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
+      if (!payment || !call) throw new Error('Cobrança original ausente.')
+      if (kind !== 'missing')
+        ctx.payments.paidByKey.set(call.idempotencyKey, {
+          ...payment,
+          amountCents: kind === 'amount' ? payment.amountCents + 1 : payment.amountCents,
+          orderId: kind === 'origin' ? randomUUID() : payment.orderId,
+          chargeId: kind === 'identity' ? randomUUID() : payment.chargeId,
+          paidAt: new Date(kind === 'future' ? '2026-12-02T12:05:00.000Z' : PAID_AT),
+        })
+      now = new Date('2026-12-01T12:10:00.000Z')
+      await ctx.cycle()
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.charges).toMatchObject([{ state: 'pending', paymentId: null }])
+      expect(detail?.fundings).toMatchObject([{ state: 'pending', confirmedAt: null }])
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(ctx.members.commands).toHaveLength(0)
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+    } finally {
+      await removeOrders([order.orderId])
+    }
+  }, 60_000)
+
+  describe('cenários do aceite', () => {
+    test('1 e 2: mensal, anual e oficina com vigências próprias; aviso repetido e fora de ordem, uma licença', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
+      const order = await ctx.create({ workshopRefs: ['oficina-online-dezembro'] })
+      expect(order.state).toBe('awaiting_payment')
+      expect(ctx.payments.calls.map((call) => [call.kind, call.amountCents])).toEqual([
+        ['subscription', 9700],
+        ['one_time', 19900 + 8990],
+      ])
+      const paidPlan = ctx.firstCycle()
+      const paidOneTime = paymentEvents.oneTimePaid(
+        ctx.payments.oneTime(),
+        '2026-12-01T12:06:00.000Z',
+      )
+      // Avulso antes do plano; cada um repetido com a mesma entrega e com entregas diferentes.
+      for (const [body, delivery] of [
+        [paidOneTime, 'a-1'],
+        [paidPlan, 'a-2'],
+        [paidOneTime, 'a-3'],
+        [paidPlan, 'a-2'],
+        [paidPlan, 'a-4'],
+      ] as const)
+        expect(await ctx.webhook(body, delivery)).toBe(200)
+      const view = await ctx.status(order.orderId)
+      const [plan, library, workshop] = view.components
+      expect(plan).toMatchObject({ deliveryState: 'completed', period: FIRST_PERIOD })
+      expect(library).toMatchObject({
+        deliveryState: 'completed',
+        period: { startsAt: '2026-12-01T12:06:00.000Z', endsAt: '2027-12-01T12:06:00.000Z' },
+      })
+      expect(workshop).toMatchObject({ deliveryState: 'awaiting_dependency', dependency: 'P1-16' })
+      expect(view.state).toBe('paid_pending_fulfillment')
+      expect(ctx.members.receipts.size).toBe(3)
+      expect(new Set(ctx.members.commands.map((item) => item.operationId)).size).toBe(3)
+      expect(await operationsOf(order.orderId)).toHaveLength(3)
+      const terms = await db
+        .select()
+        .from(componentAcceptances)
+        .where(eq(componentAcceptances.orderId, order.orderId))
+      expect(new Set(terms.map((row) => row.termsVersion))).toEqual(
+        new Set(['familia-completa-v1', 'biblioteca-escolar-v1', 'oficina-oficial-v1']),
+      )
+    }, 60_000)
+
+    test('3: escolha posterior sem cobrança nova; perfil de outra família é recusado', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      const select = (profileIds: string[]) =>
+        ctx.service.selectProfiles({
+          accountId: ctx.accountId,
+          orderId: order.orderId,
+          componentId: order.components[0]?.componentId as string,
+          operationId: randomUUID(),
+          profileIds,
+        })
+      const children = [randomUUID(), randomUUID()]
+      for (const child of children) ctx.stages.familyProfiles.add(child)
+      expect(await failureMessage(select(children))).toBe('Este componente ainda não foi entregue.')
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      const charged = ctx.payments.calls.length
+      expect(await failureMessage(select([children[0] as string, randomUUID()]))).toContain(
+        'todos precisam ser dela',
+      )
+      expect(ctx.members.selections).toHaveLength(0)
+      expect((await select(children)).allocated).toBe(2)
+      expect(ctx.members.selections[0]?.beneficiary).toEqual({
+        kind: 'family',
+        familyId: ctx.stages.familyId,
+      })
+      expect(ctx.payments.calls).toHaveLength(charged)
+    }, 60_000)
+
+    test('diagnóstico persistido da entrega não copia dados privados da exceção SQL', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const restricted = 'SQL params: responsavel@example.invalid CPF52998224725 card-token-ensaio'
+      ctx.members.port.fulfill = async () => {
+        throw new Error(restricted)
+      }
+      const order = await ctx.create()
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.operations[0]?.state).toBe('pending')
+      expect(detail?.operations[0]?.lastError).toBe(
+        'Falha inesperada na operação; conferir o pedido.',
+      )
+      expect(JSON.stringify(await ctx.service.attention())).not.toContain(restricted)
+    }, 60_000)
+
+    test('4: pago com o Members fora do ar fica visível e o ciclo recupera sem cobrar de novo', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      ctx.members.setMode('down')
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      expect((await ctx.status(order.orderId)).state).toBe('paid_pending_fulfillment')
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      now = new Date('2026-12-01T12:20:00.000Z')
+      const alert = (await ctx.service.attention()).orders.find(
+        (item) => item.orderId === order.orderId,
+      )
+      expect(alert?.operations).toMatchObject([
+        { generation: 1, state: 'pending', attempts: 1, lastError: 'Members indisponível.' },
+      ])
+      ctx.members.setMode('up')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      expect(ctx.payments.calls).toHaveLength(1)
+    }, 60_000)
+
+    test('4: entrega feita com a resposta perdida é reconhecida pelo mesmo recibo, sem segunda licença', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      ctx.members.setMode('lost')
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      expect(await generations(order.orderId)).toEqual(['1:pending'])
+      ctx.members.setMode('up')
+      now = new Date('2026-12-01T12:20:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(ctx.members.receipts.size).toBe(1)
+    }, 60_000)
+
+    test('5: 100% crédito entrega sem cobrança externa nem payment.paid', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 30_000)
+      const order = await ctx.create({
+        creditCents: 19_900,
+        payer: null,
+        oneTimeMethod: null,
+        recurringCard: null,
+      })
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(order).toMatchObject({
+        state: 'fulfilled',
+        appliedCreditCents: 19_900,
+        newMoneyCents: 0,
+        charges: [],
+      })
+      expect(ctx.credits.states()).toEqual(['applied'])
+      expect(ctx.credits.available()).toBe(10_100)
+    }, 60_000)
+  })
+
+  describe('assinatura', () => {
+    test.each([
+      true,
+      false,
+    ])('primeiro ciclo sem período aguarda confirmação sem inventar vigência a partir da captura (legado=%s)', async (legacy) => {
+      const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA])
+      const order = await ctx.create()
+      expect(ctx.payments.calls).toHaveLength(1)
+      const { paymentId, subscriptionId } = ctx.payments.subscription()
+      const current = paymentEvents.firstCyclePaid(paymentId, subscriptionId, PAID_AT)
+      const event = legacy
+        ? {
+            ...current,
+            data: Object.fromEntries(
+              Object.entries(current.data).filter(([key]) => key !== 'cycleAccess'),
+            ),
+          }
+        : current
+      expect('cycleAccess' in event.data).toBe(!legacy)
+      expect(await ctx.webhook(event)).toBe(200)
+      const view = await ctx.status(order.orderId)
+      expect(view.state).toBe('paid_pending_fulfillment')
+      expect(view.components.map((item) => item.period)).toEqual([null, null])
+      expect(view.components.every((item) => item.dependency === 'payments_period')).toBe(true)
+      expect(ctx.members.commands).toHaveLength(0)
+      now = new Date('2026-12-01T12:20:00.000Z')
+      const waiting = (await ctx.service.attention()).orders.find(
+        (item) => item.orderId === order.orderId,
+      )
+      expect(waiting?.unplannedCycles).toEqual([])
+      const original = verifiedPeriod('2026-12-01T12:00:00.000Z', '2027-01-01T12:00:00.000Z')
+      await ctx.webhook(paymentEvents.periodConfirmed(paymentId, subscriptionId, PAID_AT, original))
+      const confirmed = await ctx.status(order.orderId)
+      expect(confirmed.state).toBe('fulfilled')
+      expect(confirmed.components.map((item) => item.period)).toEqual([
+        original.period,
+        original.period,
+      ])
+    }, 60_000)
+
+    test('renovação verificada cria a geração seguinte; reentregas do mesmo ciclo não duplicam', async () => {
+      const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA])
+      const order = await ctx.create()
+      const { subscriptionId } = ctx.payments.subscription()
+      await ctx.webhook(ctx.firstCycle())
+      const renewal = paymentEvents.renewalPaid(
+        randomUUID(),
+        subscriptionId,
+        '2027-01-01T12:05:00.000Z',
+        JANUARY,
+      )
+      now = new Date('2027-01-01T12:06:00.000Z')
+      for (let time = 0; time < 3; time++) expect(await ctx.webhook(renewal)).toBe(200)
+      // A captura inicial reentregue depois da renovação também não muda nada.
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect(await generations(order.orderId)).toEqual([
+        '1:completed',
+        '1:completed',
+        '2:completed',
+        '2:completed',
+      ])
+      const view = await ctx.status(order.orderId)
+      expect(view.state).toBe('fulfilled')
+      expect(view.components[0]?.period).toEqual({
+        startsAt: '2027-01-01T12:00:00.000Z',
+        endsAt: '2027-02-01T12:00:00.000Z',
+      })
+      for (const component of view.components)
+        expect(ctx.members.versionOf(order.orderId, component.componentId)).toBe(2)
+    }, 60_000)
+
+    test('renovação sem período conferido fica visível, não gasta geração e entrega quando for confirmada', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      const { subscriptionId } = ctx.payments.subscription()
+      await ctx.webhook(ctx.firstCycle())
+      const paymentId = randomUUID()
+      const paidAt = '2027-01-01T12:05:00.000Z'
+      const review = paymentEvents.renewalPaid(paymentId, subscriptionId, paidAt, {
+        version: 1,
+        kind: 'REVIEW_REQUIRED',
+        reason: 'PERIOD_UNAVAILABLE',
+      })
+      now = new Date('2027-01-01T12:06:00.000Z')
+      for (let time = 0; time < 3; time++) expect(await ctx.webhook(review)).toBe(200)
+      expect(await generations(order.orderId)).toEqual(['1:completed'])
+      expect(
+        await db.select().from(orderCycles).where(eq(orderCycles.orderId, order.orderId)),
+      ).toHaveLength(2)
+      expect(await ctx.status(order.orderId)).toMatchObject({
+        state: 'paid_pending_fulfillment',
+        components: [{ dependency: 'payments_period', period: FIRST_PERIOD }],
+      })
+      now = new Date('2027-01-01T12:20:00.000Z')
+      expect(await ctx.attention()).toContain(order.orderId)
+      const confirmed = paymentEvents.periodConfirmed(paymentId, subscriptionId, paidAt, JANUARY)
+      for (let time = 0; time < 2; time++) expect(await ctx.webhook(confirmed)).toBe(200)
+      expect(await generations(order.orderId)).toEqual(['1:completed', '2:completed'])
+      expect(await ctx.status(order.orderId)).toMatchObject({
+        state: 'fulfilled',
+        components: [{ dependency: null }],
+      })
+      expect(await ctx.attention()).not.toContain(order.orderId)
+    }, 60_000)
+
+    test('renovação com o Members fora aparece na atenção e as gerações saem em ordem', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      const { subscriptionId } = ctx.payments.subscription()
+      ctx.members.setMode('down')
+      await ctx.webhook(ctx.firstCycle())
+      now = new Date('2027-01-01T12:06:00.000Z')
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-01-01T12:05:00.000Z',
+          JANUARY,
+        ),
+      )
+      expect(await generations(order.orderId)).toEqual(['1:pending', '2:pending'])
+      expect(await ctx.attention()).toContain(order.orderId)
+      ctx.members.setMode('up')
+      now = new Date('2027-01-01T13:06:00.000Z')
+      await ctx.cycle()
+      expect(ctx.members.commands.map((item) => item.generation)).toEqual([1, 2])
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      // Pedido já concluído volta a alertar quando a renovação paga não chega ao Members.
+      ctx.members.setMode('down')
+      now = new Date('2027-02-01T12:06:00.000Z')
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-02-01T12:05:00.000Z',
+          FEBRUARY,
+        ),
+      )
+      expect((await ctx.status(order.orderId)).state).toBe('paid_pending_fulfillment')
+      now = new Date('2027-02-01T12:20:00.000Z')
+      expect(await ctx.attention()).toContain(order.orderId)
+    }, 60_000)
+
+    test('ciclo antigo confirmado depois de um mais novo não volta a vigência', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      const { subscriptionId } = ctx.payments.subscription()
+      await ctx.webhook(ctx.firstCycle())
+      now = new Date('2027-02-01T12:06:00.000Z')
+      const february = paymentEvents.renewalPaid(
+        randomUUID(),
+        subscriptionId,
+        '2027-02-01T12:05:00.000Z',
+        FEBRUARY,
+      )
+      const january = paymentEvents.renewalPaid(
+        randomUUID(),
+        subscriptionId,
+        '2027-01-01T12:05:00.000Z',
+        JANUARY,
+      )
+      for (const event of [february, january, february]) expect(await ctx.webhook(event)).toBe(200)
+      expect(await generations(order.orderId)).toEqual(['1:completed', '2:completed'])
+      expect((await ctx.status(order.orderId)).components[0]?.period?.endsAt).toBe(
+        '2027-03-01T12:00:00.000Z',
+      )
+    }, 60_000)
+
+    test('assinatura criada sem o pagamento do 1º ciclo é reconhecida pelo id da assinatura', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      ctx.payments.behavior.subscription = 'no_first_payment'
+      const order = await ctx.create()
+      expect(order.charges).toMatchObject([{ state: 'dispatched', paymentId: null }])
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(ctx.payments.lookups()).toBe(0)
+    }, 60_000)
+
+    test('1ª cobrança recusada não encerra a assinatura nem cobra os avulsos; a recuperada entrega', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
+      ctx.payments.behavior.subscription = 'refused'
+      const input = ctx.input()
+      const order = await ctx.service.create(input)
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription'])
+      const { paymentId, subscriptionId } = ctx.payments.subscription()
+      expect(await ctx.webhook(paymentEvents.failed(paymentId, subscriptionId))).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+      await ctx.service.create(input)
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription'])
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      const recovered = await ctx.status(order.orderId)
+      expect(recovered.components[0]?.deliveryState).toBe('completed')
+      // A biblioteca ainda não foi cobrada: a mesma chave retoma só o que falta.
+      expect(recovered.state).toBe('awaiting_payment')
+      await ctx.service.create(input)
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription', 'one_time'])
+    }, 60_000)
+  })
+
+  describe('retomada', () => {
+    test('100% crédito interrompido: a mesma chave retoma, e o ciclo também, sem aplicar duas vezes', async () => {
+      for (const resume of ['mesma chave', 'ciclo'] as const) {
+        for (const failed of [
+          { call: 'reserve', mode: 'lost' },
+          { call: 'apply', mode: 'down' },
+          { call: 'apply', mode: 'lost' },
+        ] as const) {
+          const ctx = setup([ANNUAL_LIBRARY], 30_000)
+          const input = ctx.input({
+            creditCents: 19_900,
+            payer: null,
+            oneTimeMethod: null,
+            recurringCard: null,
+          })
+          ctx.credits.fail(failed)
+          const error = await failure(ctx.service.create(input))
+          expect(error instanceof OrderDependencyUnavailableError).toBe(true)
+          ctx.credits.fail(null)
+          if (resume === 'ciclo') {
+            now = new Date('2026-12-01T12:10:00.000Z')
+            await ctx.cycle()
+          }
+          expect((await ctx.service.create(input)).state).toBe('fulfilled')
+          expect(ctx.credits.states()).toEqual(['applied'])
+          expect(ctx.credits.available()).toBe(10_100)
+          expect(ctx.members.receipts.size).toBe(1)
+        }
+      }
+    }, 120_000)
+
+    test('resposta da cobrança perdida: o webhook encontra o pedido pela origem no Payments', async () => {
+      for (const item of [ANNUAL_LIBRARY, MONTHLY_PLAN]) {
+        const ctx = setup([item])
+        ctx.payments.behavior.one_time = 'lost'
+        ctx.payments.behavior.subscription = 'lost'
+        const order = await ctx.create()
+        expect(order).toMatchObject({
+          state: 'awaiting_payment',
+          charges: [{ state: 'pending', paymentId: null }],
+        })
+        const event =
+          item === MONTHLY_PLAN
+            ? ctx.firstCycle()
+            : paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT)
+        expect(await ctx.webhook(event)).toBe(200)
+        expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+        expect(ctx.payments.lookups()).toBe(1)
+        // Depois de ligada ao pedido, a reentrega não consulta mais o Payments.
+        expect(await ctx.webhook(event)).toBe(200)
+        expect(ctx.payments.lookups()).toBe(1)
+        expect(ctx.members.receipts.size).toBe(1)
+      }
+    }, 60_000)
+
+    test('resposta perdida: a mesma chave repete a mesma cobrança, e valor ou pedido diferente não é adotado', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      ctx.payments.behavior.one_time = 'lost'
+      const input = ctx.input()
+      const order = await ctx.service.create(input)
+      const payment = ctx.payments.created[0]
+      if (!payment) throw new Error('Cobrança ausente.')
+      const real = { ...payment }
+      for (const wrong of [
+        { amountCents: real.amountCents + 1 },
+        { orderId: randomUUID() },
+        { chargeId: randomUUID() },
+        { subscriptionId: randomUUID() },
+      ]) {
+        Object.assign(payment, wrong)
+        expect(await ctx.webhook(paymentEvents.oneTimePaid(real.paymentId, PAID_AT))).toBe(502)
+        Object.assign(payment, real)
+      }
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+      ctx.payments.behavior.one_time = 'open'
+      const resumed = await ctx.service.create(input)
+      expect(resumed.charges).toMatchObject([{ state: 'dispatched', paymentId: payment.paymentId }])
+      expect(ctx.payments.created).toHaveLength(1)
+      expect(new Set(ctx.payments.calls.map((call) => call.idempotencyKey)).size).toBe(1)
+    }, 60_000)
+
+    test('pagamento que não é de pedido continua no fluxo antigo, sem ser marcado como processado', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const unknown = paymentEvents.oneTimePaid(randomUUID(), PAID_AT)
+      expect(await ctx.webhook(unknown, 'desconhecido-1')).toBe(502)
+      expect(await createFunnelRepo(db).isWebhookProcessed('desconhecido-1')).toBe(false)
+    }, 60_000)
+
+    test('processo interrompido entre financiar e abrir a entrega: a reentrega completa', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      ctx.members.setMode('down')
+      const paid = paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT)
+      await ctx.webhook(paid)
+      // Estado que a versão anterior deixava depois de uma queda: pago, sem operação de entrega.
+      await db.delete(fulfillmentOperations).where(eq(fulfillmentOperations.orderId, order.orderId))
+      now = new Date('2026-12-01T12:20:00.000Z')
+      expect(await ctx.attention()).toContain(order.orderId)
+      ctx.members.setMode('up')
+      expect(await ctx.webhook(paid)).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
+  })
+
+  test('ciclo confirmado sem entrega incremental permanece visível sem invalidar plano ou avulso', async () => {
+    const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
+    const order = await ctx.create()
+    const other = setup([ANNUAL_LIBRARY])
+    const otherOrder = await other.create()
+    const { subscriptionId } = ctx.payments.subscription()
+    const renewal = paymentEvents.renewalPaid(
+      randomUUID(),
+      subscriptionId,
+      '2027-01-01T12:03:00.000Z',
+      JANUARY,
+    )
+    now = new Date('2027-01-01T12:03:00.000Z')
+    expect(await ctx.webhook(renewal)).toBe(200)
+    expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(200)
+    const first = ctx.firstCycle()
+    now = new Date('2027-01-01T12:04:00.000Z')
+    expect(await ctx.webhook(first)).toBe(200)
+    expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    const before = await operationsOf(order.orderId)
+    const delivered = ctx.members.commands.length
+    expect(before).toHaveLength(2)
+    expect(await ctx.attention()).not.toContain(order.orderId)
+    now = new Date('2027-01-01T12:10:00.000Z')
+    expect(await ctx.attention()).toContain(order.orderId)
+    expect(await ctx.attention()).not.toContain(otherOrder.orderId)
+    const page = await ctx.service.attention()
+    const alert = page.orders.find((item) => item.orderId === order.orderId)
+    const plan = order.components.find(
+      (component) => component.description === MONTHLY_PLAN.description,
+    )
+    if (!plan) throw new Error('Plano ausente.')
+    expect(alert).toMatchObject({
+      state: 'fulfilled',
+      unplannedCycles: [
+        {
+          paymentId: ctx.payments.subscription().paymentId,
+          paidAt: PAID_AT,
+          period: FIRST_PERIOD,
+          componentIds: [plan.componentId],
+          status: 'requires_review',
+          reason: 'no_incremental_operation',
+        },
+      ],
+    })
+    expect(alert?.components.every((component) => component.reviewReason === null)).toBe(true)
+    expect(await ctx.webhook(first)).toBe(200)
+    expect(await operationsOf(order.orderId)).toEqual(before)
+    expect(ctx.members.commands).toHaveLength(delivered)
+    expect((await ctx.store.detail(order.orderId))?.cycles).toHaveLength(2)
+  }, 60000)
+
+  test('atenção recusa paginação inválida na rota autenticada', async () => {
+    const ctx = setup([ANNUAL_LIBRARY])
+    const cursor = { createdAt: '2026-11-01T01:02:03.123456Z', orderId: randomUUID() }
+    for (const body of [
+      { limit: 0 },
+      { limit: 101 },
+      { limit: 1.5 },
+      { limit: '100' },
+      { after: { ...cursor, orderId: 'outro-pedido' } },
+      { after: { ...cursor, createdAt: '2026-11-01T01:02:03.123Z' } },
+      { after: { ...cursor, createdAt: '2026-11-31T01:02:03.123456Z' } },
+      { after: { ...cursor, createdAt: '0000-01-01T00:00:00.000000Z' } },
+      { after: { ...cursor, extra: true } },
+      { accountId: randomUUID() },
+    ]) {
+      const response = await handleFamilyOrderAction(
+        new Request('http://funnel.test/api/internal/family-orders/attention', {
+          method: 'POST',
+          headers: { 'x-internal-token': TOKEN },
+          body: JSON.stringify(body),
+        }),
+        'attention',
+        { internalToken: TOKEN, orders: ctx.service },
+      )
+      expect(response.status).toBe(422)
+    }
+  }, 60000)
+
+  test('alerta pagina100+1 na rota real, preserva microssegundos e não exige cursor ainda na fila', async () => {
+    const ids: string[] = []
+    const pageSchema = z.object({
+      orders: z.array(z.object({ orderId: z.uuid() })),
+      nextCursor: z.object({ createdAt: z.string(), orderId: z.uuid() }).nullable(),
+    })
+    const ctx = setup([ANNUAL_LIBRARY])
+    try {
+      for (let count = 0; count < 101; count++)
+        ids.push((await setup([ANNUAL_LIBRARY]).create()).orderId)
+      await db
+        .update(familyOrders)
+        .set({
+          state: 'needs_review',
+          reviewReason: 'Conferência financeira QA',
+          createdAt: sql`'2026-11-01T01:02:03.123456Z'::timestamptz`,
+        })
+        .where(inArray(familyOrders.id, ids))
+      let after: z.infer<typeof pageSchema>['nextCursor'] = null
+      const seen: string[] = []
+      for (let count = 0; count < 5; count++) {
+        const response = await handleFamilyOrderAction(
+          new Request('http://funnel.test/api/internal/family-orders/attention', {
+            method: 'POST',
+            headers: { 'x-internal-token': TOKEN },
+            body: JSON.stringify({ limit: 100, ...(after ? { after } : {}) }),
+          }),
+          'attention',
+          { internalToken: TOKEN, orders: ctx.service },
+        )
+        expect(response.status).toBe(200)
+        expect(response.headers.get('cache-control')).toBe('private, no-store')
+        const body: unknown = await response.json()
+        expect(body).toHaveProperty('nextCursor')
+        const page = pageSchema.parse(body)
+        expect(page.orders.length).toBeLessThanOrEqual(100)
+        seen.push(...page.orders.map((item) => item.orderId))
+        if (count === 0) {
+          expect(page.orders).toHaveLength(100)
+          expect(page.nextCursor?.createdAt).toBe('2026-11-01T01:02:03.123456Z')
+          expect(page.nextCursor?.orderId).toBe(page.orders.at(-1)?.orderId)
+          if (!page.nextCursor) throw new Error('A página seguinte desapareceu.')
+          await db
+            .update(familyOrders)
+            .set({ state: 'awaiting_payment', reviewReason: null })
+            .where(eq(familyOrders.id, page.nextCursor.orderId))
+        }
+        after = page.nextCursor
+        if (!after) break
+      }
+      expect(after).toBeNull()
+      expect(new Set(seen).size).toBe(seen.length)
+      expect(ids.every((id) => seen.includes(id))).toBe(true)
+    } finally {
+      if (ids.length)
+        await db.transaction(async (tx) => {
+          await tx.delete(componentAcceptances).where(inArray(componentAcceptances.orderId, ids))
+          await tx.delete(orderFundings).where(inArray(orderFundings.orderId, ids))
+          await tx.delete(orderCharges).where(inArray(orderCharges.orderId, ids))
+          await tx.delete(purchasedComponents).where(inArray(purchasedComponents.orderId, ids))
+          await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
+        })
+    }
+  }, 120000)
+
+  describe('recusa, vencimento e compras paralelas', () => {
+    test('recusa durável sem cobrança encerra crédito e pedido sem bloquear nova compra', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const input = ctx.input({ creditCents: 5000 })
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'Crédito insuficiente para este pedido.',
+      )
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Pedido não encontrado.')
+      expect(order).toMatchObject({
+        state: 'canceled',
+        creditState: 'released',
+        creditApplicationId: null,
+      })
+      expect(ctx.payments.created).toHaveLength(0)
+      expect(ctx.credits.calls).toEqual(['reserve'])
+      expect((await ctx.service.create(input)).state).toBe('canceled')
+      expect(ctx.credits.calls).toEqual(['reserve'])
+      ctx.requote([ANNUAL_LIBRARY])
+      expect((await ctx.create()).state).toBe('awaiting_payment')
+    }, 60000)
+
+    test('recusa durável após expiração conclui a liberação local sem revisão falsa', async () => {
+      const source = inMemoryCredits(0)
+      let expire = async (_orderId: string) => {}
+      const ctx = setup([ANNUAL_LIBRARY], 0, {
+        ...source.port,
+        reserve: async (command) => {
+          await expire(command.orderId)
+          return source.port.reserve(command)
+        },
+      })
+      expire = async (orderId) => {
+        await ctx.store.closeUncharged(orderId, 'expired', now)
+      }
+      const input = ctx.input({ creditCents: 5000 })
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'Crédito insuficiente para este pedido.',
+      )
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      expect(order).toMatchObject({ state: 'expired', creditState: 'released' })
+      expect(ctx.payments.created).toHaveLength(0)
+      expect(await ctx.attention()).not.toContain(order?.id)
+    }, 60000)
+
+    test('assinatura que nem chega a ser criada encerra tudo: avulso não é cobrado e o crédito volta', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10_000)
+      ctx.payments.behavior.subscription = 'rejected'
+      const order = await ctx.create({ creditCents: 5_000 })
+      expect(order.state).toBe('canceled')
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription'])
+      expect(ctx.credits.states()).toEqual(['released'])
+      expect(ctx.credits.available()).toBe(10_000)
+      ctx.payments.behavior.subscription = 'open'
+      ctx.requote([MONTHLY_PLAN])
+      expect((await ctx.create()).state).toBe('awaiting_payment')
+    }, 60_000)
+
+    test('cartão avulso recusado ou PIX vencido devolve o crédito e libera a família', async () => {
+      for (const how of ['cartão recusado', 'PIX vencido'] as const) {
+        const ctx = setup([ANNUAL_LIBRARY], 10_000)
+        if (how === 'cartão recusado') ctx.payments.behavior.one_time = 'closed'
+        const order = await ctx.create({ creditCents: 5_000 })
+        if (how === 'PIX vencido') {
+          expect(ctx.credits.states()).toEqual(['reserved'])
+          const expired = paymentEvents.expired(ctx.payments.oneTime())
+          for (let time = 0; time < 2; time++) expect(await ctx.webhook(expired)).toBe(200)
+        }
+        expect((await ctx.status(order.orderId)).state).toBe('canceled')
+        expect(ctx.credits.states()).toEqual(['released'])
+        expect(ctx.credits.available()).toBe(10_000)
+        expect(ctx.members.commands).toHaveLength(0)
+        ctx.requote([ANNUAL_LIBRARY])
+        ctx.payments.behavior.one_time = 'open'
+        expect((await ctx.create()).state).toBe('awaiting_payment')
+      }
+    }, 60_000)
+
+    test('crédito recusado por falta de saldo encerra o pedido sem cobrar nada', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 1_000)
+      const input = ctx.input({ creditCents: 5_000 })
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'Crédito insuficiente para este pedido.',
+      )
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect((await ctx.service.create(input)).state).toBe('canceled')
+      expect(ctx.credits.available()).toBe(1_000)
+      ctx.requote([ANNUAL_LIBRARY])
+      expect((await ctx.create()).state).toBe('awaiting_payment')
+    }, 60_000)
+
+    test('devolução do crédito interrompida é concluída pelo ciclo', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      await ctx.create({ creditCents: 5_000 })
+      ctx.credits.fail({ call: 'release', mode: 'down' })
+      expect(await ctx.webhook(paymentEvents.expired(ctx.payments.oneTime()))).toBe(502)
+      ctx.credits.fail(null)
+      now = new Date('2026-12-01T12:20:00.000Z')
+      await ctx.cycle()
+      expect(ctx.credits.states()).toEqual(['released'])
+      expect(ctx.credits.available()).toBe(10_000)
+    }, 60_000)
+
+    test('assinatura encerrada antes de pagar cancela só o plano; biblioteca paga continua entregue', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const canceled = paymentEvents.subscriptionCanceled(
+        ctx.payments.subscription().subscriptionId,
+      )
+      expect(await ctx.webhook(canceled)).toBe(200)
+      const view = await ctx.status(order.orderId)
+      expect(view.state).toBe('fulfilled')
+      expect(view.components.map((item) => [item.fundingState, item.deliveryState])).toEqual([
+        ['pending', 'pending'],
+        ['funded', 'completed'],
+      ])
+    }, 60_000)
+
+    test('assinatura já paga e depois cancelada não encerra o pedido (cancelamento é da P1-06)', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      await ctx.webhook(ctx.firstCycle())
+      const { subscriptionId } = ctx.payments.subscription()
+      expect(await ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId))).toBe(200)
+      expect(await ctx.status(order.orderId)).toMatchObject({
+        state: 'fulfilled',
+        charges: [{ state: 'paid' }],
+      })
+    }, 60_000)
+
+    test('pagamento parcial segura outra compra da família e não vira alerta de entrega', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      await ctx.webhook(ctx.firstCycle())
+      expect(await ctx.status(order.orderId)).toMatchObject({
+        state: 'awaiting_payment',
+        components: [{ deliveryState: 'completed' }, { deliveryState: 'pending' }],
+      })
+      now = new Date('2026-12-01T13:00:00.000Z')
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      ctx.requote([MONTHLY_PLAN])
+      expect(await failureMessage(ctx.create())).toContain('já tem um pedido aguardando pagamento')
+      await ctx.webhook(
+        paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-01T13:01:00.000Z'),
+      )
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
+
+    test('duas compras simultâneas da mesma família: só uma cobra', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const results = await Promise.allSettled([ctx.create(), ctx.create()])
+      expect(results.filter((item) => item.status === 'fulfilled')).toHaveLength(1)
+      expect(ctx.payments.calls).toHaveLength(1)
+    }, 60_000)
+
+    test('tentativa com resposta perdida mantém pedido e crédito além de24h e concilia pagamento tardio', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      ctx.payments.behavior.one_time = 'lost'
+      const order = await ctx.create({ creditCents: 5_000 })
+      now = new Date('2026-12-02T12:00:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+      now = new Date('2026-12-02T12:10:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+      now = new Date('2026-12-02T12:15:00.000Z')
+      await ctx.cycle()
+      expect(ctx.credits.states()).toEqual(['reserved'])
+      ctx.requote([ANNUAL_LIBRARY])
+      expect(await failure(ctx.create())).not.toBeNull()
+      ctx.payments.behavior.one_time = 'open'
+      const late = paymentEvents.oneTimePaid(ctx.payments.oneTime(), '2026-12-02T12:16:00.000Z')
+      for (let time = 0; time < 2; time++) expect(await ctx.webhook(late)).toBe(200)
+      await ctx.cycle()
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      expect(ctx.members.commands).toHaveLength(1)
+      expect(ctx.credits.states()).toEqual(['applied'])
+      expect(ctx.credits.available()).toBe(5_000)
+    }, 60_000)
+
+    test('intenção nunca tentada pode expirar e devolver crédito sem liberar uma cobrança incerta', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const input = ctx.input({ creditCents: 5_000 })
+      ctx.credits.fail({ call: 'reserve', mode: 'lost' })
+      expect(await failure(ctx.service.create(input))).not.toBeNull()
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Pedido não persistido na fixture.')
+      ctx.credits.fail(null)
+      expect(ctx.payments.calls).toHaveLength(0)
+      now = new Date('2026-12-02T12:10:00.000Z')
+      await ctx.cycle()
+      now = new Date('2026-12-02T12:13:00.000Z')
+      await ctx.cycle()
+      expect((await ctx.status(order.id)).state).toBe('expired')
+      expect(ctx.credits.states()).toEqual(['released'])
+      expect(ctx.credits.available()).toBe(10_000)
+    }, 60_000)
+
+    test('crédito que o Payments recusa depois do pagamento para em revisão, sem repetir para sempre', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const input = ctx.input({ creditCents: 5_000 })
+      const order = await ctx.service.create(input)
+      const [application] = [...ctx.credits.applications.keys()]
+      if (!application) throw new Error('Reserva de ensaio ausente.')
+      ctx.credits.forceRelease(application)
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      const view = await ctx.status(order.orderId)
+      expect(view.state).toBe('needs_review')
+      expect(view.components[0]?.reviewReason).toContain('recusou aplicar o crédito')
+      expect(ctx.members.commands).toHaveLength(0)
+      const attempts = ctx.credits.calls.length
+      now = new Date('2026-12-01T12:20:00.000Z')
+      await ctx.cycle()
+      await ctx.service.create(input)
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      expect(ctx.credits.calls.length).toBe(attempts)
+      expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
+      expect(await ctx.attention()).toContain(order.orderId)
+    }, 60_000)
+
+    test('erro HTTP genérico de crédito não libera intenção e a mesma operação pode retomar', async () => {
+      const credits = inMemoryCredits(10000)
+      let outage = true
+      const fetchImpl: typeof fetch = Object.assign(
+        async (_target: string | URL | Request, init?: RequestInit) => {
+          if (outage)
+            return Response.json(
+              { error: { code: 'NOT_FOUND', message: 'Rota temporariamente ausente.' } },
+              { status: 404 },
+            )
+          const command = ReserveCreditCommandSchema.parse(JSON.parse(String(init?.body)))
+          return Response.json(await credits.port.reserve(command), { status: 201 })
+        },
+        { preconnect() {} },
+      )
+      const port = gatewayCredits(
+        createGatewayClient({
+          baseUrl: 'http://payments.test',
+          consumerId: 'funnel',
+          hmacSecret: 'segredo-de-teste',
+          fetchImpl,
+        }),
+      )
+      const ctx = setup([ANNUAL_LIBRARY], 10000, port)
+      const input = ctx.input({ creditCents: 5000 })
+      expect(await failure(ctx.service.create(input))).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Intenção de ensaio não persistida.')
+      expect(order.state).toBe('awaiting_payment')
+      expect(order.creditState).toBe('pending')
+      expect(ctx.payments.calls).toHaveLength(0)
+      outage = false
+      await ctx.service.create(input)
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(credits.states()).toEqual(['reserved'])
+    })
+
+    test('dinheiro confirmado com crédito temporariamente indisponível aparece após cinco minutos', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10000)
+      const order = await ctx.create({ creditCents: 5000 })
+      ctx.credits.fail({ call: 'apply', mode: 'down' })
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        502,
+      )
+      now = new Date(Date.parse(PAID_AT) + 5 * 60000 - 1)
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      now = new Date(Date.parse(PAID_AT) + 5 * 60000 + 1)
+      expect(await ctx.attention()).toContain(order.orderId)
+      expect(ctx.members.commands).toHaveLength(0)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.components[0]?.fundingState).toBe('pending')
+      expect(detail?.order.creditState).toBe('reserved')
+      const attention = (await ctx.service.attention()).orders.find(
+        (entry) => entry.orderId === order.orderId,
+      )
+      expect(attention?.credit).toEqual({ state: 'reserved', requiresReview: false })
+    })
+
+    test('outro componente que aguarda pagamento não vira alerta de crédito por um plano já entregue', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10000)
+      const order = await ctx.create({ creditCents: 5000 })
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      now = new Date(Date.parse(PAID_AT) + 6 * 60000)
+      expect(await ctx.attention()).not.toContain(order.orderId)
+      expect(ctx.members.commands).toHaveLength(1)
+    })
+
+    test('erro tardio não põe em revisão o crédito cuja aplicação já foi confirmada', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10000)
+      const order = await ctx.create({ creditCents: 5000 })
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      await ctx.store.holdCredit(order.orderId, 'Erro de uma tentativa anterior.', now)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.order.creditState).toBe('applied')
+      expect(detail?.order.state).toBe('fulfilled')
+      expect(detail?.components[0]?.reviewReason).toBeNull()
+    })
+
+    const changedReceipts: Record<
+      string,
+      (receipt: CreditApplicationReceipt) => CreditApplicationReceipt
+    > = {
+      operation: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, operationId: randomUUID() },
+      }),
+      account: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, accountId: randomUUID() },
+      }),
+      order: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, orderId: randomUUID() },
+      }),
+      amount: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, amountCents: 1 },
+      }),
+      application: (receipt) => ({
+        ...receipt,
+        application: { ...receipt.application, id: randomUUID() },
+      }),
+    }
+    for (const [field, change] of Object.entries(changedReceipts))
+      test(`serviço recusa recibo de apply com ${field} divergente e recupera sem cobrar de novo`, async () => {
+        const source = inMemoryCredits(10000)
+        let divergent = true
+        const port: CreditsPort = {
+          ...source.port,
+          async apply(id) {
+            const receipt = await source.port.apply(id)
+            return divergent ? change(receipt) : receipt
+          },
+        }
+        const ctx = setup([ANNUAL_LIBRARY], 10000, port)
+        const order = await ctx.create({ creditCents: 5000 })
+        const event = paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT)
+        expect(await ctx.webhook(event)).toBe(502)
+        expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
+        expect(ctx.members.commands).toHaveLength(0)
+        divergent = false
+        expect(await ctx.webhook(event)).toBe(200)
+        expect(ctx.payments.calls).toHaveLength(1)
+        expect(source.states()).toEqual(['applied'])
+        expect(source.available()).toBe(5000)
+        expect(ctx.members.commands).toHaveLength(1)
+      })
+  })
+
+  describe('integridade da entrega', () => {
+    test('snapshot adulterado antes do dispatch não reserva mais crédito nem cria cobrança', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const input = ctx.input({ creditCents: 5_000 })
+      ctx.credits.fail({ call: 'reserve', mode: 'down' })
+      expect(await failure(ctx.service.create(input))).not.toBeNull()
+      const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (!order) throw new Error('Fixture sem pedido.')
+      await db
+        .update(familyOrders)
+        .set({
+          snapshot: {
+            ...order.snapshot,
+            components: order.snapshot.components.map((item, index) =>
+              index === 0 ? { ...item, description: 'Descrição alterada no banco.' } : item,
+            ),
+          },
+        })
+        .where(eq(familyOrders.id, order.id))
+      ctx.credits.fail(null)
+      const resumed = await ctx.service.create(input)
+      expect(resumed.state).toBe('needs_review')
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(ctx.credits.states()).toHaveLength(0)
+    }, 60_000)
+    test('mesma chave repete o pedido e recusa outro conteúdo', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const input = ctx.input()
+      const first = await ctx.service.create(input)
+      expect((await ctx.service.create(input)).orderId).toBe(first.orderId)
+      expect(ctx.payments.calls).toHaveLength(1)
+      expect(
+        await failureMessage(
+          ctx.service.create({ ...input, oneTimeMethod: { ...CARD, kind: 'card' } }),
+        ),
+      ).toBe('Esta chave já foi usada com outro pedido.')
+    }, 60_000)
+
+    test('snapshot alterado no banco, mesmo ainda válido no contrato, para em revisão sem entregar', async () => {
+      for (const change of [
+        sql`jsonb_set(${familyOrders.snapshot}, '{saleTotalCents}', '1')`,
+        sql`jsonb_set(${familyOrders.snapshot}, '{components,0,description}', '"Outra compra"')`,
+        sql`jsonb_set(${familyOrders.snapshot}, '{components,0,description}', to_jsonb(' ' || (${familyOrders.snapshot} #>> '{components,0,description}') || ' '))`,
+      ]) {
+        const ctx = setup([ANNUAL_LIBRARY])
+        const order = await ctx.create()
+        await db
+          .update(familyOrders)
+          .set({ snapshot: change })
+          .where(eq(familyOrders.id, order.orderId))
+        expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+          200,
+        )
+        const view = await ctx.status(order.orderId)
+        expect(view.state).toBe('needs_review')
+        expect(view.reviewReason).toContain('Snapshot V2')
+        expect(ctx.members.commands).toHaveLength(0)
+        // Novo evento não tira o pedido da revisão.
+        await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+        expect((await ctx.status(order.orderId)).state).toBe('needs_review')
+      }
+    }, 60_000)
+
+    test('recusa definitiva do Members vira revisão; a renovação espera e nada é repetido sem fim', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      const { subscriptionId } = ctx.payments.subscription()
+      ctx.members.refuse('A fonte foi alterada; recarregue antes de continuar.')
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect(await ctx.status(order.orderId)).toMatchObject({
+        state: 'needs_review',
+        components: [
+          { reviewReason: 'A entrega foi recusada pelo Members; conferir o componente.' },
+        ],
+      })
+      ctx.members.refuse(null)
+      now = new Date('2027-01-01T12:06:00.000Z')
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          randomUUID(),
+          subscriptionId,
+          '2027-01-01T12:05:00.000Z',
+          JANUARY,
+        ),
+      )
+      now = new Date('2027-01-01T18:00:00.000Z')
+      await ctx.cycle()
+      expect(await generations(order.orderId)).toEqual(['1:needs_review', '2:pending'])
+      expect(ctx.members.commands).toHaveLength(1)
+      expect(await ctx.attention()).toContain(order.orderId)
+    }, 60_000)
+
+    test('cerca: tentativa antiga não desfaz a entrega concluída por outra réplica', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      ctx.members.setMode('down')
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const claim = (at: string) =>
+        ctx.store.claimOperations({
+          now: new Date(at),
+          limit: 5,
+          leaseMs: 60_000,
+          orderId: order.orderId,
+        })
+      const [slow] = await claim('2026-12-01T13:00:00.000Z')
+      expect(await claim('2026-12-01T13:00:30.000Z')).toHaveLength(0)
+      const [fast] = await claim('2026-12-01T13:01:01.000Z')
+      if (!slow || !fast) throw new Error('Operação não reivindicada.')
+      expect(fast.attempts).toBe(slow.attempts + 1)
+      const at = new Date('2026-12-01T13:01:05.000Z')
+      const retry = { retryAt: new Date('2026-12-01T13:30:00.000Z'), error: 'timeout' }
+      expect(await ctx.store.finishOperation(slow, retry, at)).toBe(false)
+      const receipt = {
+        status: 'completed' as const,
+        operationId: fast.id,
+        source: { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+        grantIds: [randomUUID()],
+        allocationIds: [],
+      }
+      expect(await ctx.store.finishOperation(fast, { receipt }, at)).toBe(true)
+      expect(await ctx.store.finishOperation(slow, retry, at)).toBe(false)
+      expect(await ctx.store.finishOperation(slow, { receipt }, at)).toBe(false)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
+
+    test('biblioteca sem id publicado recusa com a dependência P1-10, sem cobrar nem gravar pedido', async () => {
+      const ctx = setup([ANNUAL_LIBRARY]),
+        quote = familyQuote([ANNUAL_LIBRARY])
+      const service = createFamilyOrderService({
+        store: ctx.store,
+        catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
+        family: ctx.stages.family,
+        libraries: { publishedLibraryId: async () => null },
+        workshops: ctx.stages.workshops,
+        payments: ctx.payments.port,
+        credits: ctx.credits.port,
+        members: ctx.members.port,
+        clock: () => now,
+        log: () => {},
+      })
+      const error = await failure(
+        service.create(
+          ctx.input({ quoteId: quote.snapshot.id, checkoutContextId: quote.checkoutContextId }),
+        ),
+      )
+      expect(error instanceof OrderDependencyUnavailableError && error.dependency).toBe('P1-10')
+      expect(ctx.payments.calls).toHaveLength(0)
+      const stored = await db
+        .select()
+        .from(familyOrders)
+        .where(eq(familyOrders.accountId, ctx.accountId))
+      expect(stored).toHaveLength(0)
+    }, 60_000)
+  })
+})

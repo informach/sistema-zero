@@ -128,12 +128,27 @@ describe('a chave dos pais do Clube dos Criadores', () => {
     expect((await get(`/hub/channels/${geral}/threads`)).status).toBe(200)
   })
 
-  test('a equipe passa (o perfil da própria conta) e a conta adulta não leva o perfil', async () => {
+  test('o papel de equipe no token não fura a chave na sessão de estudo; a equipe passa na própria conta e a conta adulta não leva o perfil', async () => {
     ctx.members.clubeByProfile.set(profileId, false)
-    const staff = kidHeaders(ctx, profileId, accountId, [], { 'x-auth-user-role': 'staff' })
-    expect(await json(await get('/hub/spaces/clube-dos-criadores', staff))).toMatchObject({
-      locked: false,
+    // O privilégio vem do papel ATUAL da conta adulta atestada, nunca do cabeçalho de papel
+    // dentro de uma sessão de perfil: ali vale a chave dos pais daquela criança.
+    const staffInProfile = kidHeaders(ctx, profileId, accountId, [], {
+      'x-auth-user-role': 'staff',
     })
+    expect(await json(await get('/hub/spaces/clube-dos-criadores', staffInProfile))).toMatchObject({
+      locked: true,
+      lockReason: 'parent',
+    })
+    expect((await get('/hub/spaces/clube-dos-criadores/channels', staffInProfile)).status).toBe(403)
+    expect((await get(`/hub/channels/${geral}/threads`, staffInProfile)).status).toBe(403)
+    // A equipe, na sessão da própria conta, passa (sem perfil não há chave dos pais a conferir).
+    const staff = adminHeaders({ 'x-auth-user-role': 'staff' })
+    const detail = await json<{ locked: boolean; lockReason?: string }>(
+      await get('/hub/spaces/clube-dos-criadores', staff),
+    )
+    expect(detail.locked).toBe(false)
+    expect(detail.lockReason).toBeUndefined()
+    expect((await get(`/hub/channels/${geral}/threads`, staff)).status).toBe(200)
     ctx.members.profileCalls = []
     const adult = { ...headers }
     delete adult['x-auth-kids-context']
@@ -151,23 +166,44 @@ describe('a chave dos pais do Clube dos Criadores', () => {
     expect((await get(`/hub/channels/${geral}/threads`)).status).toBe(403)
   })
 
-  test('a falha ao ler as chaves dos pais fecha só o Clube: o Mural dos Criadores segue aberto na lista', async () => {
+  test('a chave dos pais fecha só o Clube; com a consulta da criança fora, nada abre até ela voltar', async () => {
     await seedCreatorsMural(ctx)
     ctx.members.communitiesByUser.set(
       accountId,
       new Set(['clube-dos-criadores', 'mural-dos-criadores']),
     )
-    ctx.members.failingProfiles.add(profileId)
-    const listed = await json<{ items: { slug: string; locked: boolean }[] }>(
-      await get('/hub/spaces?audience=kids'),
-    )
-    expect(Object.fromEntries(listed.items.map((s) => [s.slug, s.locked]))).toEqual({
-      'clube-dos-criadores': true,
-      'mural-dos-criadores': false,
-    })
-    // O detalhe do Mural também abre (a chave do Clube não vai na ida dele).
+    const listed = async () =>
+      Object.fromEntries(
+        (
+          await json<{ items: { slug: string; locked: boolean }[] }>(
+            await get('/hub/spaces?audience=kids'),
+          )
+        ).items.map((s) => [s.slug, s.locked]),
+      )
+    // A chave desligada fecha só o Clube: o Mural dos Criadores segue aberto na lista e no detalhe.
+    ctx.members.clubeByProfile.set(profileId, false)
+    expect(await listed()).toEqual({ 'clube-dos-criadores': true, 'mural-dos-criadores': false })
     expect(await json(await get('/hub/spaces/mural-dos-criadores'))).toMatchObject({
       locked: false,
+    })
+    // A licença e a chave dos pais vêm da MESMA consulta qualificada da criança. Com ela fora, a
+    // lista fecha os dois (nunca abre por falta de resposta) e o detalhe diz que não conseguiu
+    // verificar, sem confundir a falha com a decisão dos pais.
+    ctx.members.failingProfiles.add(profileId)
+    expect(await listed()).toEqual({ 'clube-dos-criadores': true, 'mural-dos-criadores': true })
+    for (const slug of ['clube-dos-criadores', 'mural-dos-criadores']) {
+      const detail = await get(`/hub/spaces/${slug}`)
+      expect(detail.status).toBe(503)
+      expect((await json<{ error: { code: string } }>(detail)).error.code).toBe(
+        'ACCESS_UNAVAILABLE',
+      )
+    }
+    // A consulta voltou: a chave desligada continua fechando só o Clube.
+    ctx.members.failingProfiles.delete(profileId)
+    expect(await listed()).toEqual({ 'clube-dos-criadores': true, 'mural-dos-criadores': false })
+    expect(await json(await get('/hub/spaces/clube-dos-criadores'))).toMatchObject({
+      locked: true,
+      lockReason: 'parent',
     })
   })
 })

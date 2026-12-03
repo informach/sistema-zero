@@ -22,6 +22,7 @@ import { Money } from '../../domain/value-objects/money'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { type SubscriptionView, toSubscriptionView } from '../mappers/subscription-view'
 import { markPaymentNotCreated } from '../payment-creation-outcome'
+import { ConfirmSubscriptionPeriodService } from '../subscription-recovery/confirm-subscription-period.service'
 import { confirmInitialCharge } from './confirm-initial-charge'
 import type { CreateSubscriptionCommand } from './create-subscription.command'
 import type { FirstChargeSetupService } from './first-charge-setup.service'
@@ -57,6 +58,11 @@ export class CreateSubscriptionService {
     private readonly config: CreateSubscriptionConfig,
     private readonly logger: Logger,
     private readonly firstChargeSetup?: FirstChargeSetupService,
+    private readonly periodConfirmation: ConfirmSubscriptionPeriodService = new ConfirmSubscriptionPeriodService(
+      payments,
+      subscriptions,
+      gateway,
+    ),
   ) {
     this.credits = new PlanChangeCreditService(payments, subscriptions, gateway)
   }
@@ -84,8 +90,25 @@ export class CreateSubscriptionService {
     }
 
     const { reservationId } = reservation
-    // The temporary HTTP reservation is separate from the permanent dispatch fence.
-    // Plan creation does not charge money; normal subscription creation first persists its identity.
+    const historical = await this.subscriptions.findByIdempotencyKey(
+      command.consumerId,
+      command.idempotencyKey,
+    )
+    if (
+      !(await this.idempotency.claimExecution({
+        consumerId: command.consumerId,
+        key: command.idempotencyKey,
+        requestHash: command.requestHash,
+        reservationId,
+      }))
+    )
+      throw new IdempotencyInFlightError()
+    if (historical && historical.providerCreation?.requestHash !== command.requestHash)
+      throw new IdempotencyInFlightError()
+    // Efeito colateral irreversível: criar plano/assinatura na Efí é NÃO idempotente.
+    // Em falha após o efeito, tentamos recuperar o objeto gravado e concluir a
+    // idempotência; sem recuperação, a execução iniciada fica cercada mesmo após
+    // TTL. Outra criação exige reconciliação, não o tempo decorrido.
     const sideEffects: CreationEffects = { committed: false, moneyStarted: false, credit: null }
     try {
       const view = await this.process(command, sideEffects)
@@ -374,6 +397,13 @@ export class CreateSubscriptionService {
     }
     subscription.registerProviderSubscription(created.providerSubscriptionId)
     if (created.firstChargeId) subscription.registerInitialProviderPayment(created.firstChargeId)
+    if (created.firstChargeId)
+      subscription.registerBillingOrigin({
+        chargeId: created.firstChargeId,
+        source: 'CREATE_RESPONSE',
+        reference: subscription.id,
+        recordedAt: new Date().toISOString(),
+      })
     if (created.status === 'ACTIVE') subscription.activate()
 
     // Retain the parent and first charge identity before consulting the actual settlement.
@@ -389,6 +419,17 @@ export class CreateSubscriptionService {
         })
       : null
     subscription = await this.requiredSubscription(subscription.id)
+    if (cyclePayment?.status === 'PAID') {
+      try {
+        await this.periodConfirmation.executeObserved(cyclePayment.id)
+      } catch {
+        // Money and the original identity are already durable. Retry only GETs.
+        this.logger.warn('subscription.created.period_pending', {
+          subscriptionId: subscription.id,
+          paymentId: cyclePayment.id,
+        })
+      }
+    }
 
     this.logger.info('subscription.created', {
       subscriptionId: subscription.id,

@@ -248,6 +248,8 @@ function ResumedLessonPlayer({
       shareWalls: SHARE_WALLS,
       helpThread,
       helpLinks,
+      // P1-14: a ajuda da criança passa pelo roteamento; a dos cursos para pais segue igual.
+      helpRouting: !parents,
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -283,6 +285,7 @@ function ResumedLessonPlayer({
       voiceInput,
       helpThread,
       helpLinks,
+      parents,
       refreshLesson,
       lessonDrafts,
       streakHidden,

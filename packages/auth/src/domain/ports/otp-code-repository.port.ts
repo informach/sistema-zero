@@ -1,5 +1,16 @@
-/** Finalidade do código OTP: login sem senha (`sign_in`) ou recuperação de senha. */
-export const OTP_PURPOSES = ['sign_in', 'password_reset'] as const
+/**
+ * Finalidades que a rota PÚBLICA `/auth/otp/request` emite para um e-mail informado: login sem
+ * senha (`sign_in`) e recuperação de senha.
+ */
+export const PUBLIC_OTP_PURPOSES = ['sign_in', 'password_reset'] as const
+export type PublicOtpPurpose = (typeof PUBLIC_OTP_PURPOSES)[number]
+
+/**
+ * Todas as finalidades. `step_up` confirma a identidade numa sessão regular JÁ aberta
+ * (`POST /auth/session/step-up`): só é emitido para o e-mail do próprio dono da sessão, pela
+ * rota autenticada, nunca pela rota pública.
+ */
+export const OTP_PURPOSES = [...PUBLIC_OTP_PURPOSES, 'step_up'] as const
 export type OtpPurpose = (typeof OTP_PURPOSES)[number]
 
 /** Linha persistida de um código OTP (somente o HASH do código é guardado). */

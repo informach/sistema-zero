@@ -30,6 +30,13 @@ bun run --filter @sistemazero/<servico> db:generate | db:migrate         # Drizz
 
 ## CI (`.github/workflows/ci.yml`)
 
+Tipos globais são divididos em quatro runners independentes pelo
+`scripts/ci/typecheck-workspaces.mjs`, com um compilador por runner e heap8GB.
+A descoberta inclui todo workspace com script typecheck, mesmo sem duração
+medida. Os custos só balanceiam. O check obrigatório `ci` espera todos os grupos
+e falha explicitamente se algum falhar/cancelar/pular; não transformar isso em
+skip bem-sucedido. Demais suítes/deploy/concurrency permanecem obrigatórios.
+
 Roda em push na `staging` e em PR para a `main`: `biome ci`, `bun test` e `typecheck` de todos os
 pacotes, mais e2e Playwright (Kids, Estúdio em Chromium/Firefox/WebKit, Molda Cenários e outros).
 `scripts/ci/test-service-packages.mjs` roda as suítes de dois em dois pacotes; Estúdio, Molda,
@@ -46,7 +53,7 @@ bun run --cwd packages/pinta check:region-phaser
 
 ## Arquitetura
 
-- **Borda única:** frontends (funnel em Astro; admin, community, community-kids, marketing-app e
+- **Borda única:** frontends (funnel em Astro; admin, familia, community-kids, marketing-app e
   helpdesk-app em Next.js 16) nunca chamam serviços direto. Os Next.js são **BFFs**: as rotas
   `/api/*` chamam o `@sistemazero/api-gateway`, que autentica (HMAC entre serviços, JWT de usuário),
   aplica RBAC por rota, remove `X-Auth-*` de entrada e repassa a identidade confiável ao upstream.
@@ -65,7 +72,7 @@ bun run --cwd packages/pinta check:region-phaser
   - `core`: base framework-free, importada por todos e que **não importa nenhum pacote de
     serviço/app**; use os subpaths (`@sistemazero/core/security`, `/learning`, ...);
   - `member-shell`: route handlers, proxy anti-CSRF e componentes de aula compartilhados por
-    community e community-kids. Os `route.ts` dos apps são atalhos de 1 a 3 linhas
+    familia e community-kids. Os `route.ts` dos apps são atalhos de 1 a 3 linhas
     (`export const { POST } = shell.routes.x`);
   - `ui`: componentes e temas;
   - os editores infantis `studio` (IDE de blocos/código), `pinta` (arte 2D), `molda` (modelos 3D),
@@ -83,6 +90,12 @@ bun run --cwd packages/pinta check:region-phaser
   `arquipelago-contracts`.
 
 ## Ambientes e entrega
+
+- **`packages/familia` é o antigo `packages/community`** (renomeado em 03/12/2026, proposta Família).
+  Por compatibilidade de infraestrutura ficaram com o nome antigo: a chave de serviço `community` no
+  Railway e no CI (`.railway/services/community.json`, `service.community`), as variáveis
+  `COMMUNITY_URL`/`KIDS_COMMUNITY_URL`/`ADULT_BFF_BASE_URL` e os cookies `sz_member_*`. Documentos
+  datados em `docs/` citam o caminho antigo.
 
 - `staging` é a branch de integração e publica no ambiente `staging` do Railway. A `main` é
   protegida: só entra por PR com os checks verdes, sempre com **merge commit**. Produção sai pelo

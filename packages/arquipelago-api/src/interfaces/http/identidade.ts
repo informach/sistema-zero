@@ -46,7 +46,14 @@ export function lerJogador(h: Cabecalhos): Jogador {
     if (!contaId || (contexto !== undefined && contexto !== 'student')) {
       throw new ForbiddenError('Sessão inconsistente')
     }
-    return { id, publico: 'kids', contaId, equipe: PAPEIS_DA_EQUIPE.has(papel), somenteLeitura }
+    return {
+      id,
+      publico: 'kids',
+      contaId,
+      equipe: PAPEIS_DA_EQUIPE.has(papel),
+      somenteLeitura,
+      sessaoId: uuid(h['x-auth-kids-session-id']),
+    }
   }
   if (contexto === 'parent') throw new ForbiddenError('O jogo é aberto pelo perfil da criança')
   if (contexto !== undefined) throw new ForbiddenError('Sessão inconsistente')
@@ -65,7 +72,12 @@ export function lerResponsavel(h: Cabecalhos): Responsavel {
   if (h['x-auth-account-id'] !== undefined || h['x-auth-kids-context'] !== 'parent') {
     throw new ForbiddenError('Só o responsável muda o tempo do jogo')
   }
-  return { contaId: id, equipe: PAPEIS_DA_EQUIPE.has(papel), somenteLeitura }
+  return {
+    contaId: id,
+    equipe: PAPEIS_DA_EQUIPE.has(papel),
+    somenteLeitura,
+    sessaoId: uuid(h['x-auth-kids-session-id']),
+  }
 }
 
 /** Quem pode o quê na seção Jogo do Admin: ler (equipe) e escrever (só administração). */

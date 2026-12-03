@@ -1,0 +1,148 @@
+import { type AdultRemovalPeerReceipt, AdultRemovalPeerReceiptSchema } from './peer-contract'
+
+/**
+ * Contrato das políticas executadas pelos pares. As chaves são obrigatórias: não
+ * informar uma categoria não prova que ela esteja vazia. Destinos novos exigem
+ * revisão explícita deste contrato, nunca aceitação por prefixo ou retained>0.
+ */
+const HISTORICAL_ADULT_REMOVAL_RETENTION_POLICIES = {
+  members: {
+    policy: 'members-adult-namespace-v2',
+    dispositions: {
+      ambiguous_lesson_navigation: 'requires_resolution',
+      ambiguous_lesson_section_progress: 'requires_resolution',
+      ambiguous_lesson_block_progress: 'requires_resolution',
+      ambiguous_learning_attempts: 'requires_resolution',
+      ambiguous_lesson_evidence: 'requires_resolution',
+      ambiguous_lesson_completions: 'requires_resolution',
+      ambiguous_lesson_progress: 'requires_resolution',
+      ambiguous_quiz_attempts: 'requires_resolution',
+      ambiguous_studio_submissions: 'requires_resolution',
+      ambiguous_certificates_issued: 'requires_resolution',
+      ambiguous_course_ratings: 'requires_resolution',
+      // Identidade mínima da classificação preserva a prova do namespace encerrado;
+      // não contém conteúdo, credencial ou autorização para restaurar o adulto.
+      adult_namespace_bindings: 'namespace_tombstone',
+      creations: 'requires_resolution',
+      creation_inventory_floors: 'requires_resolution',
+      studio_sealed_heads: 'requires_resolution',
+      studio_sealed_objects: 'requires_resolution',
+      pinta_causal_units: 'requires_resolution',
+      pinta_causal_objects: 'requires_resolution',
+      pensa_projects: 'requires_resolution',
+      studio_builder_jobs: 'requires_resolution',
+      studio_ai_runs: 'requires_resolution',
+      teacher_threads: 'requires_resolution',
+      learning_conversations: 'requires_resolution',
+    },
+  },
+  hub: {
+    policy: 'hub-adult-namespace-v2',
+    dispositions: {
+      ambiguous_reactions: 'requires_resolution',
+      ambiguous_read_state: 'requires_resolution',
+      ambiguous_mutes_bans: 'requires_resolution',
+      ambiguous_threads: 'requires_resolution',
+      ambiguous_comments: 'requires_resolution',
+      ambiguous_moderation_seen: 'requires_resolution',
+    },
+  },
+} as const
+
+/** Defaults for new effects; historical receipts retain their own exact inventory. */
+const VERSION3_ADULT_REMOVAL_RETENTION_POLICIES = {
+  members: {
+    policy: 'members-adult-namespace-v3',
+    dispositions: {
+      ...HISTORICAL_ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
+      conversation_erasure_roots: 'namespace_tombstone',
+      conversation_erasure_intents: 'namespace_tombstone',
+      conversation_history_redactions: 'namespace_tombstone',
+      conversation_history_unqualified: 'requires_resolution',
+      learning_conversation_child_participations: 'child_operational_record',
+      system_team_broadcast_child_deliveries: 'child_operational_record',
+      // Only the adult's historical account link remains; child fields are outside that scope.
+      legacy_broadcast_account_links: 'namespace_tombstone',
+      legacy_broadcast_contact_artifacts: 'namespace_tombstone',
+      legacy_broadcast_unredacted_contacts: 'requires_resolution',
+      // UUID-only author snapshots never classify themselves as an adult account.
+      legacy_broadcast_author_unknown: 'requires_resolution',
+    },
+  },
+  hub: HISTORICAL_ADULT_REMOVAL_RETENTION_POLICIES.hub,
+} as const
+
+/** Cada versão conserva seu inventário: categorias novas nunca reescrevem recibos antigos. */
+export const ADULT_REMOVAL_RETENTION_POLICIES = {
+  members: {
+    policy: 'members-adult-namespace-v4',
+    dispositions: {
+      ...VERSION3_ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
+      learning_creations: 'requires_resolution',
+      learning_creation_inventory_floors: 'namespace_tombstone',
+      learning_studio_sealed_heads: 'namespace_tombstone',
+      learning_studio_sealed_objects: 'requires_resolution',
+      learning_pinta_causal_units: 'requires_resolution',
+      learning_pinta_causal_objects: 'requires_resolution',
+      learning_molda_objects: 'requires_resolution',
+      numbered_creation_intents: 'requires_resolution',
+      creation_subject_bindings: 'namespace_tombstone',
+      creation_subject_generations: 'namespace_tombstone',
+      canonical_creation_retirement_receipts: 'namespace_tombstone',
+      creation_history_plans: 'namespace_tombstone',
+      creation_history_items: 'namespace_tombstone',
+      creation_history_heads: 'namespace_tombstone',
+      creation_history_adult_decisions: 'requires_resolution',
+      creation_history_unclassified_decisions: 'requires_resolution',
+      creation_child_operational_records: 'child_operational_record',
+      hub_moderation_delivery_receipts: 'child_operational_record',
+    },
+  },
+  hub: {
+    policy: 'hub-adult-namespace-v3',
+    dispositions: {
+      ...HISTORICAL_ADULT_REMOVAL_RETENTION_POLICIES.hub.dispositions,
+      learning_publication_bindings: 'namespace_tombstone',
+      general_content_bindings: 'namespace_tombstone',
+      native_threads: 'requires_resolution',
+      native_comments: 'requires_resolution',
+      native_attachments: 'requires_resolution',
+      native_reports: 'requires_resolution',
+      native_appeals: 'requires_resolution',
+      native_publication_reservations: 'requires_resolution',
+      general_moderation_decisions: 'requires_resolution',
+      general_moderation_outbox: 'requires_resolution',
+      general_moderation_legacy_decisions: 'requires_resolution',
+      hub_subject_binding_conflicts: 'requires_resolution',
+      hub_child_operational_records: 'child_operational_record',
+    },
+  },
+} as const
+
+export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceipt):
+  | Readonly<{ state: 'qualified' }>
+  | Readonly<{
+      state: 'review_required'
+      reason: 'unknown_policy' | 'incomplete_inventory' | 'unresolved_data'
+    }> {
+  const receipt = AdultRemovalPeerReceiptSchema.parse(input)
+  const policy = [
+    HISTORICAL_ADULT_REMOVAL_RETENTION_POLICIES[receipt.namespace],
+    VERSION3_ADULT_REMOVAL_RETENTION_POLICIES[receipt.namespace],
+    ADULT_REMOVAL_RETENTION_POLICIES[receipt.namespace],
+  ].find((policy) => policy.policy === receipt.policy)
+  if (!policy) return { state: 'review_required', reason: 'unknown_policy' }
+  const entries = Object.entries(policy.dispositions)
+  if (
+    Object.keys(receipt.retained).length !== entries.length ||
+    entries.some(([key]) => !Object.hasOwn(receipt.retained, key))
+  )
+    return { state: 'review_required', reason: 'incomplete_inventory' }
+  if (
+    entries.some(
+      ([key, disposition]) => disposition === 'requires_resolution' && receipt.retained[key] !== 0,
+    )
+  )
+    return { state: 'review_required', reason: 'unresolved_data' }
+  return { state: 'qualified' }
+}

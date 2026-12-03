@@ -15,6 +15,13 @@
  * hub gateia `community_gated` por ela).
  */
 import type { StudioHostingBenefits } from '@sistemazero/core/multiplayer'
+/*
+ * Ofertas familiares (`content.commerceModel = 'family_v2'`, fase 1) NÃO usam este manifesto:
+ * a entrega vem dos benefícios por componente congelados na cotação (`FamilyPricingQuote`) e
+ * é executada pelo checkout/entrega V2 (P1-05). Por isso seus produtos ficam com
+ * `fulfillment = null`, `GetOfferService.getEntitlements` e a cotação legada recusam o modelo,
+ * e nenhum `accessType` novo é criado aqui para o Members consumir por engano.
+ */
 export type ReleaseMode = 'immediate' | 'days_after_purchase' | 'fixed_date'
 
 export interface ReleaseRule {

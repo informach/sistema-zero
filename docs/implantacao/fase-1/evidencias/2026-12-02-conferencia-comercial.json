@@ -1,0 +1,146 @@
+{
+  "recordedAt": "2026-12-02T13:20:21.541Z",
+  "qualification": "Readonly metadata/counts only. No account, financial, grant or messaging mutation. No provider API call.",
+  "schema": {
+    "environment": "staging",
+    "noMutation": true,
+    "observedAt": "2026-12-02T13:14:29.900Z",
+    "observations": [
+      {
+        "service": "members",
+        "commit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+        "readOnly": true,
+        "checks": {
+          "programs": true,
+          "awards": true,
+          "notices": true
+        },
+        "migrations": [
+          {
+            "tag": "0203_medical_goliath",
+            "matchedHashAndClock": true
+          }
+        ]
+      },
+      {
+        "service": "payments",
+        "commit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+        "readOnly": true,
+        "checks": {
+          "billing_origin": false,
+          "period_next_attempt_at": false
+        },
+        "migrations": [
+          {
+            "tag": "0033_purple_sway",
+            "matchedHashAndClock": true
+          },
+          {
+            "tag": "0034_wide_wither",
+            "matchedHashAndClock": false
+          },
+          {
+            "tag": "0035_cultured_epoch",
+            "matchedHashAndClock": false
+          }
+        ]
+      }
+    ]
+  },
+  "stagingInventory": {
+    "environment": "f634cff6-aafb-4804-8b69-172fad4e946e",
+    "commit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+    "readOnly": true,
+    "counts": {
+      "total": 0,
+      "ongoing_efi": 0,
+      "ongoing_with_first_price_identity": 0,
+      "ongoing_with_joinable_creation_receipt": 0,
+      "historical_first_setup_cancellations": 0,
+      "pending_first_setup_cancellations": 0
+    },
+    "observedAt": "2026-12-02T13:15:43.302Z",
+    "scope": "staging-only; candidate counts, no inferred identity/calendar and no backfill"
+  },
+  "productionInventory": {
+    "environment": "19c212a5-85c0-493c-9630-a7a0569e8412",
+    "commit": "8e24c452c8ff41e4f70548d0d0f06b2a0e7601a5",
+    "readOnly": true,
+    "counts": {
+      "total": 2,
+      "ongoing_efi": 2,
+      "ongoing_with_persisted_origin_identity": 0,
+      "ongoing_with_first_price_identity": 0,
+      "ongoing_with_joinable_creation_receipt": 0,
+      "historical_first_setup_cancellations": 0,
+      "pending_first_setup_cancellations": 0
+    },
+    "observedAt": "2026-12-02T13:20:21.466Z",
+    "scope": "production-read-only; candidate counts, no inferred identity/calendar and no backfill"
+  },
+  "scholarships": {
+    "environment": "staging",
+    "noMutation": true,
+    "observedAt": "2026-12-02T13:18:53.023Z",
+    "observations": [
+      {
+        "service": "members",
+        "environment": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "commit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+        "readOnly": true,
+        "facts": {
+          "counts": {
+            "programs": 0,
+            "awards": 0,
+            "notices": 0
+          }
+        }
+      },
+      {
+        "service": "messaging",
+        "environment": "f634cff6-aafb-4804-8b69-172fad4e946e",
+        "commit": "f1e2417e6bb47dc25678ce381d87f8da2c1b25a3",
+        "readOnly": true,
+        "facts": {
+          "templates": [
+            {
+              "key": "scholarship-awarded",
+              "channel": "email",
+              "active": true,
+              "version": 0,
+              "variables": ["nome", "programa", "fim", "renovacao", "link"]
+            },
+            {
+              "key": "scholarship-ended",
+              "channel": "email",
+              "active": true,
+              "version": 0,
+              "variables": ["nome", "programa", "fim", "renovacao", "link"]
+            },
+            {
+              "key": "scholarship-expiring",
+              "channel": "email",
+              "active": true,
+              "version": 0,
+              "variables": ["nome", "programa", "fim", "renovacao", "link"]
+            },
+            {
+              "key": "scholarship-renewed",
+              "channel": "email",
+              "active": true,
+              "version": 0,
+              "variables": ["nome", "programa", "fim", "renovacao", "link"]
+            }
+          ],
+          "messages": 0
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Production inventory is candidate counts, not proof of any first-charge identity or period. No inferred backfill or grant.",
+    "Staging runtime f1e2417e6 does not contain later canonical-period, first-charge recovery or dedicated-credential source changes.",
+    "P1-09 source/schema/templates confirmed, but integrated family/access/library acceptance and P1-03 cutover remain open.",
+    "No production deployment or configuration changes. Dedicated credential provisioned only staging with skipDeploys=true."
+  ]
+}

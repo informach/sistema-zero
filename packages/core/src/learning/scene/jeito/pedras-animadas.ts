@@ -175,7 +175,7 @@ function soMudou(a: JeitoPedrasTrecho, b: JeitoPedrasTrecho, campo: keyof JeitoP
 
 /**
  * O trecho que ACABOU de passar (as escolhas de agora) se compara com um trecho já visto que difere
- * só nesta escolha? Na velocidade, os dois trechos com as pedras animadas (sem animação, nada gira).
+ * só nesta escolha? Na velocidade, os dois trechos com as pedras animadas (sem animação, nada mexe).
  */
 export function jeitoPedrasComparou(
   p: Pick<SceneJeitoPedrasAnimadas, 'nascer' | 'qps' | 'animar' | 'trechos'>,
@@ -187,7 +187,7 @@ export function jeitoPedrasComparou(
 }
 
 /** Há pedra animada na tela? (é o que mostra a velocidade da animação mudando) */
-export function jeitoPedrasGirando(p: Pick<SceneJeitoPedrasAnimadas, 'pedras'>): boolean {
+export function jeitoPedrasMexendo(p: Pick<SceneJeitoPedrasAnimadas, 'pedras'>): boolean {
   return p.pedras.some((r) => r.animada)
 }
 
@@ -327,10 +327,11 @@ function olharACaixa(s: SceneState, observe: JeitoObserva) {
  * ⭐ O motor. Cada meta cai no gesto que a mostra (a régua "a meta só cai quando a criança VIU"):
  * - `spawn-clock-count`: deixar passar 6 segundos com um relógio de nascer, quando outro trecho já
  *   visto teve SÓ o outro relógio (as mesmas velocidade e animação): a criança conta as duas vezes;
- * - `anim-clock-speed`: mudar a velocidade com pedras animadas na tela (o giro muda e o número de
+ * - `anim-clock-speed`: mudar a velocidade com pedras animadas na tela (o ritmo das crateras e das
+ *   chamas muda e o número de
  *   pedras não), ou deixar passar um trecho animado que difere de outro animado SÓ na velocidade;
  * - `each-rock-animated`: deixar passar um trecho que difere de outro já visto SÓ na animação (as
- *   pedras novas, espremidas sem animar, contra as que nasceram girando);
+ *   pedras novas, espremidas sem animar, contra as que nasceram animadas);
  * - `box-full`: a caixa vista à mostra nas DUAS escolhas, a medida no desenho e a de 100% (a abertura
  *   não conta: a memória começa vazia, e só "Mostrar caixa" guarda).
  */
@@ -367,7 +368,11 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
       if (jeitoPedrasComparou(p, 'nascer'))
         observe(s, 'spawn-clock-count', 'O relógio de nascer muda quantas pedras aparecem')
       if (jeitoPedrasComparou(p, 'qps'))
-        observe(s, 'anim-clock-speed', 'A velocidade da animação muda o giro')
+        observe(
+          s,
+          'anim-clock-speed',
+          'A velocidade da animação muda o ritmo das crateras e das chamas',
+        )
       if (jeitoPedrasComparou(p, 'animar'))
         observe(s, 'each-rock-animated', 'Cada pedra precisa ganhar a animação')
       return true
@@ -376,9 +381,13 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
       if (p.qps === a.qps) return false
       p.qps = a.qps
       p.last = 'qps'
-      if (jeitoPedrasGirando(p)) {
+      if (jeitoPedrasMexendo(p)) {
         s.caption = `As pedras animadas agora trocam de desenho ${a.qps} vezes por segundo. Continuam ${quantas(p.pedras.length)} na tela.`
-        observe(s, 'anim-clock-speed', 'A velocidade da animação muda o giro')
+        observe(
+          s,
+          'anim-clock-speed',
+          'A velocidade da animação muda o ritmo das crateras e das chamas',
+        )
       } else s.caption = `A velocidade da animação ficou em ${a.qps} quadros por segundo.`
       return true
     }
@@ -416,7 +425,7 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
   }
 }
 
-/** ⚠️ Só as escolhas e os números: quantas pedras e o giro são a descoberta, no palco. */
+/** ⚠️ Só as escolhas e os números: quantas pedras e o ritmo das chamas são a descoberta, no palco. */
 function leituras(state: SceneState): SceneReading[] {
   const p = state.jeitoPedrasAnimadas
   return [
@@ -443,10 +452,10 @@ function situacao(state: SceneState): string {
       ? ' Ainda não nasceu nenhuma pedra.'
       : ` Há ${quantas(p.pedras.length)} na tela${
           animadas === p.pedras.length
-            ? ', todas girando.'
+            ? ', todas animadas.'
             : animadas === 0
-              ? ', nenhuma girando.'
-              : `, ${animadas} girando.`
+              ? ', nenhuma animada.'
+              : `, ${animadas === 1 ? '1 animada' : `${animadas} animadas`}.`
         }`
   const animacao = p.animar
     ? ` Cada pedra nova ganha a animação, com ${p.qps} quadros por segundo.`
@@ -490,9 +499,9 @@ export const CENA_JEITO_PEDRAS_ANIMADAS = {
       },
       {
         id: 'anim-clock-speed',
-        label: 'A velocidade da animação muda o giro',
+        label: 'A velocidade da animação muda o ritmo das crateras e das chamas',
         pedido:
-          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe o giro das pedras.',
+          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe as crateras e as chamas mexendo.',
       },
       {
         id: 'each-rock-animated',
@@ -508,23 +517,24 @@ export const CENA_JEITO_PEDRAS_ANIMADAS = {
       },
     ],
     hints: [
-      'Olhe as pedras a cada 6 segundos: quantas nascem e como cada uma gira. O que muda com cada relógio?',
+      'Olhe as pedras a cada 6 segundos: quantas nascem e como as crateras e as chamas de cada uma mexem. O que muda com cada relógio?',
       'Mude um relógio de cada vez e deixe passar 6 segundos depois de cada mudança. Depois tire a animação e mostre a caixa.',
       'Clique em Deixar passar 6 segundos, em Nascer a cada 3 segundos e em Deixar passar 6 segundos. Escolha 16 na velocidade. Clique em Tirar a animação e em Deixar passar 6 segundos. Por fim, clique em Mostrar caixa e em Caixa de 100%.',
     ],
   },
-  // O erro típico é misturar os dois relógios: achar que o relógio de nascer mais lento faz a pedra
-  // girar mais devagar (e, na pergunta final, que a pedra espremida é culpa do relógio).
+  // O erro típico é misturar os dois relógios: achar que o relógio de nascer mais lento faz as
+  // crateras e as chamas mexerem mais devagar (e, na pergunta final, que a pedra espremida é culpa do relógio).
   perguntas: {
     prediction: {
       prompt:
-        'As pedras nascem a cada 1,5 segundo e giram com 8 quadros por segundo. Se o relógio de nascer passar para 3 segundos, o que muda?',
+        'As pedras nascem a cada 1,5 segundo e são animadas com 8 quadros por segundo: as crateras e as chamas mexem. Se o relógio de nascer passar para 3 segundos, o que muda?',
       choices: [
-        { id: 'menos', label: 'Nascem menos pedras, e cada uma gira do mesmo jeito' },
+        { id: 'menos', label: 'Nascem menos pedras, e cada uma mexe do mesmo jeito' },
         {
           id: 'devagar',
-          label: 'As pedras giram mais devagar',
-          shows: 'Nasceram menos pedras, e cada uma continuou girando do mesmo jeito.',
+          label: 'As crateras e as chamas mexem mais devagar',
+          shows:
+            'Nasceram menos pedras, e as crateras e as chamas de cada uma continuaram mexendo do mesmo jeito.',
         },
       ],
       correctChoiceId: 'menos',
@@ -543,7 +553,7 @@ export const CENA_JEITO_PEDRAS_ANIMADAS = {
       ],
       correctChoiceId: 'nova',
       explanation:
-        'Cada pedra que nasce é uma cópia nova, e precisa ganhar a animação logo depois de nascer. Sem ela, a pedra mostra a folha inteira, com os dois quadros espremidos. São dois relógios: o de nascer decide quantas pedras aparecem, e a velocidade da animação decide o giro. E a caixa de 100% é a pedra inteira, 48 por 48, seja qual for o desenho.',
+        'Cada pedra que nasce é uma cópia nova, e precisa ganhar a animação logo depois de nascer. Sem ela, a pedra mostra a folha inteira, com os dois quadros espremidos. São dois relógios: o de nascer decide quantas pedras aparecem, e a velocidade da animação decide o ritmo das crateras e das chamas. E a caixa de 100% é a pedra inteira, 48 por 48, seja qual for o desenho.',
     },
   },
   contexto: {

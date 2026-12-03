@@ -124,7 +124,7 @@ export const CONSOLE_STATIC: Record<string, string> = {
     '\n    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,\n    "Helvetica Neue", Arial, sans-serif',
   'font-mono':
     '\n    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",\n    monospace',
-  // A régua do Pen, a MESMA da comunidade (`community/src/app/globals.css`): cartão de 24px.
+  // A régua do Pen, a MESMA da comunidade (`familia/src/app/globals.css`): cartão de 24px.
   // ⚠️ Ela reverbera em todo `rounded-sm/md/lg/xl` dos painéis (o `@theme inline` deriva os
   // quatro deste token) — é o que faz o console ter a forma da comunidade, não só a cor.
   radius: '1.25rem',

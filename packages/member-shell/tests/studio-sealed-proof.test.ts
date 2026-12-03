@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { studioSealedBlobKey } from '@sistemazero/core/creations/studio-sealed-storage'
 import { StudioSealedTicketSchema } from '@sistemazero/core/creations/studio-sealed-writer'
 import { regionalSceneMaterial } from '../../studio/src/testing/pintaRegionalMaterialFixture'
@@ -11,6 +12,83 @@ const { proveStudioSealedWrite, StudioSealedContentError, StudioSealedStorageErr
   '../src/server/studio-sealed-proof'
 )
 const hash = (text: string) => createHash('sha256').update(text).digest('hex')
+
+test('namespace canônico sela os mesmos bytes e materiais sem mudar ticket, protocolo ou hashes', async () => {
+  const f = await studioSealedFixture({ regional: true }),
+    identity = {
+      kind: 'learner_profile' as const,
+      profileId: f.ticket.scope.userId,
+      creatorAccountSnapshotId: f.ticket.scope.accountId,
+    }
+  for (const [key, bytes] of [...f.objects]) {
+    f.objects.delete(key)
+    f.objects.set(canonicalCreationObjectKey(identity, key), bytes)
+  }
+  const first = await proveStudioSealedWrite({ ...f.optionsForProof(), canonicalSubject: identity })
+  const again = await proveStudioSealedWrite({ ...f.optionsForProof(), canonicalSubject: identity })
+  expect(again).toEqual(first)
+  expect(first.ticket).toEqual(f.ticket)
+  expect(first.receipt.jsonSha256).toBe(hash(f.json))
+  expect(f.created.length).toBe(2)
+  expect(f.created.every((key) => key.startsWith('subject-creations/v1/learner_profile/'))).toBe(
+    true,
+  )
+  const manifest = f.objects.get(
+    canonicalCreationObjectKey(
+      identity,
+      studioSealedBlobKey(f.ticket.scope, f.ticket.nonce, 'sealed'),
+    ),
+  )
+  if (!manifest) throw new Error('Selo canônico ausente.')
+  expect(gunzipSync(manifest).toString()).toBe(f.json)
+})
+test('mesmo UUID adulto/perfil ou origem diferente não pode projetar o tíquete; falta de bytes não usa legado', async () => {
+  const f = await studioSealedFixture(),
+    opened: string[] = [],
+    options = f.optionsForProof(),
+    storage = {
+      ...options.storage,
+      open: async (...args: Parameters<typeof options.storage.open>) => {
+        opened.push(args[0])
+        return options.storage.open(...args)
+      },
+    }
+  for (const identity of [
+    { kind: 'adult_account' as const, accountId: f.ticket.scope.userId },
+    {
+      kind: 'learner_profile' as const,
+      profileId: f.ticket.scope.userId,
+      creatorAccountSnapshotId: randomUUID(),
+    },
+  ]) {
+    const error = await proveStudioSealedWrite({
+      ...options,
+      storage,
+      canonicalSubject: identity,
+    }).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(error).toBeInstanceOf(StudioSealedContentError)
+  }
+  expect(opened).toHaveLength(0)
+  const error = await proveStudioSealedWrite({
+    ...options,
+    storage,
+    canonicalSubject: {
+      kind: 'learner_profile',
+      profileId: f.ticket.scope.userId,
+      creatorAccountSnapshotId: f.ticket.scope.accountId,
+    },
+  }).then(
+    () => null,
+    (error: unknown) => error,
+  )
+  expect(error).toBeInstanceOf(StudioSealedContentError)
+  expect(opened).toHaveLength(1)
+  expect(opened[0]?.startsWith('subject-creations/v1/learner_profile/')).toBe(true)
+  expect(f.created).toHaveLength(0)
+})
 
 test('um título longo com emoji mantém a autoria e cabe no índice sem cortar um caractere', async () => {
   const name = `Minha vila ${'🌎'.repeat(100)}`

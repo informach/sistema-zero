@@ -1,0 +1,3183 @@
+{
+  "base": "e4fe80c58",
+  "remote": "6600156b856143d4dd6c2f8ddf76721650d2f473",
+  "policy": "Preserve remote journal byte for byte; regenerate unpublished local schema delta with official scripts; reissue custom SQL unchanged in order. No database touched.",
+  "packages": {
+    "members": {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/migrations",
+      "sources": [
+        {
+          "tag": "0181_studio_hosting_foundation",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0181_studio_hosting_foundation.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0181_studio_hosting_foundation.sql",
+          "sha256": "e3a91c6ff9d92c7320dc42a2fc67ce85029869bacead85a182061e3c73d3bc8e"
+        },
+        {
+          "tag": "0182_studio_publication_binding_versions",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0182_studio_publication_binding_versions.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0182_studio_publication_binding_versions.sql",
+          "sha256": "5975d9d788d29f345d81f9c7d57c4443b7b9db6c53c1a16cf97621657a269b8a"
+        },
+        {
+          "tag": "0183_studio_hosting_source_snapshot",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0183_studio_hosting_source_snapshot.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0183_studio_hosting_source_snapshot.sql",
+          "sha256": "1230e7ab7e357b290216d3b7ed586f6e6da8aa8072b0e593fce3789ca5f6ea6c"
+        },
+        {
+          "tag": "0184_purchase_fulfillment_contracts",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0184_purchase_fulfillment_contracts.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0184_purchase_fulfillment_contracts.sql",
+          "sha256": "db50432fc611c65153c00a1029654c441b995886fecaca9aba0886683f9c1397"
+        },
+        {
+          "tag": "0185_purchase_contract_immutable",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0185_purchase_contract_immutable.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0185_purchase_contract_immutable.sql",
+          "sha256": "e837644730066b3800000ffd430d8dc9e5525698a7cc6d0c9f4bd81cad1caf91",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0236_mp_familia_purchase_contract_immutable.sql"
+        },
+        {
+          "tag": "0186_financial_entitlement_source_heads",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0186_financial_entitlement_source_heads.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0186_financial_entitlement_source_heads.sql",
+          "sha256": "c558f919e4eee84e2ed9d0a31567ac1f2d4af3a8e8420d774e5f1443e707aad0"
+        },
+        {
+          "tag": "0187_financial_source_receipt_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0187_financial_source_receipt_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0187_financial_source_receipt_guards.sql",
+          "sha256": "de88319d5d2c5892cf20c740571a88ea9b7566424ab45b3136d312e2c6d411bd",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0237_mp_familia_financial_source_receipt_guards.sql"
+        },
+        {
+          "tag": "0188_entitlement_admin_actions",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0188_entitlement_admin_actions.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0188_entitlement_admin_actions.sql",
+          "sha256": "ed233df4ebb64385a2f0828112f68a6f2759f81030d7a79eb91ee14bfab6729b"
+        },
+        {
+          "tag": "0189_entitlement_admin_action_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0189_entitlement_admin_action_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0189_entitlement_admin_action_guards.sql",
+          "sha256": "79001fbf14f32bad93b9136092981b69b1a597378a61d79831850c138c106978",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0238_mp_familia_entitlement_admin_action_guards.sql"
+        },
+        {
+          "tag": "0190_financial_entitlement_writer_fences",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0190_financial_entitlement_writer_fences.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0190_financial_entitlement_writer_fences.sql",
+          "sha256": "4d2fc5136551e2e7c6ff1068108190695b463c00f704ebf36d752a8ac29125d1",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0239_mp_familia_financial_entitlement_writer_fences.sql"
+        },
+        {
+          "tag": "0191_entitlement_admin_requested_expiry",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0191_entitlement_admin_requested_expiry.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0191_entitlement_admin_requested_expiry.sql",
+          "sha256": "630b754264bd1ba430ca3b900210268b1234275ad7b7c72ffe95ca91bee133c1"
+        },
+        {
+          "tag": "0192_entitlement_admin_intent_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0192_entitlement_admin_intent_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0192_entitlement_admin_intent_guards.sql",
+          "sha256": "0d25f07b2b99f3d199b05c48717968064ca4313153aff2fd5f6dc92a49517f73",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0240_mp_familia_entitlement_admin_intent_guards.sql"
+        },
+        {
+          "tag": "0193_grey_vulcan",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0193_grey_vulcan.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0193_grey_vulcan.sql",
+          "sha256": "29307ddf34f4c86645d89dae4f9b71e5cdf9f55c61acb01ea5711b39f5cb0023"
+        },
+        {
+          "tag": "0194_hosting_source_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0194_hosting_source_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0194_hosting_source_guards.sql",
+          "sha256": "d2e3b77d8572b9b0db29e299eea788316bd3769bce3e464ba6c1d91f742d1975",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0241_mp_familia_hosting_source_guards.sql"
+        },
+        {
+          "tag": "0195_first_unicorn",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0195_first_unicorn.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0195_first_unicorn.sql",
+          "sha256": "9931baf6bc4a412806dfa423bbfccca9e3882e31f9087d125906943ca185f087"
+        },
+        {
+          "tag": "0196_financial_source_refresh_claims",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0196_financial_source_refresh_claims.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0196_financial_source_refresh_claims.sql",
+          "sha256": "1da4c5967d303fbe76f2fad14d6f6c7284ee8bcf3a093e29c3f6986333b0f7fd"
+        },
+        {
+          "tag": "0197_watery_malice",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0197_watery_malice.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0197_watery_malice.sql",
+          "sha256": "ed2ab870a5a5efe252d8abd3fa3c405ee30849cacbb02c760d914aa92f9fbaa0"
+        },
+        {
+          "tag": "0198_entitlement_access_definition_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0198_entitlement_access_definition_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0198_entitlement_access_definition_guards.sql",
+          "sha256": "b4c6bf1dc4aac4a9c36265151d2a1b091416dbf5d0741c04b99a4cee93d6eddf",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0242_mp_familia_entitlement_access_definition_guards.sql"
+        },
+        {
+          "tag": "0199_melodic_wind_dancer",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0199_melodic_wind_dancer.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0199_melodic_wind_dancer.sql",
+          "sha256": "2e30e3d76fb277aa07ae3a62976954294c33bf5ba665b589fe0ba72dce68846f"
+        },
+        {
+          "tag": "0200_handy_sugar_man",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0200_handy_sugar_man.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0200_handy_sugar_man.sql",
+          "sha256": "e4044bb22ad565838da3992c38590e6aed11cc9bf34bb098c28dd357a3404539"
+        },
+        {
+          "tag": "0201_entitlement_access_head_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0201_entitlement_access_head_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0201_entitlement_access_head_guards.sql",
+          "sha256": "bf29b265b9b6cd396fcf346948443f23d052258b2a0882e887bbee913a0b556e",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0243_mp_familia_entitlement_access_head_guards.sql"
+        },
+        {
+          "tag": "0202_entitlement_access_visitor_derivation",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0202_entitlement_access_visitor_derivation.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0202_entitlement_access_visitor_derivation.sql",
+          "sha256": "a3c14d83ee84db34de42766aada1cf2a935e6550a8f222a8a1710db560a8b841",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0244_mp_familia_entitlement_access_visitor_derivation.sql"
+        },
+        {
+          "tag": "0203_dazzling_cerebro",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0203_dazzling_cerebro.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0203_dazzling_cerebro.sql",
+          "sha256": "fa15326c4fed298edb986fbbcf78933ab14ff3c112b32c04a4de1b4f060f0e9c"
+        },
+        {
+          "tag": "0204_cold_vector",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0204_cold_vector.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0204_cold_vector.sql",
+          "sha256": "c5a723ace08b15f2f9db339331bd458bbc7b39304b306fbc17948977eb733c51"
+        },
+        {
+          "tag": "0205_entitlement_access_reconciliation_guards",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0205_entitlement_access_reconciliation_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0205_entitlement_access_reconciliation_guards.sql",
+          "sha256": "eb9e73d9197cb0ccf0c28fce30df744e60c89aed65545469bcb8da1e7fc0efde",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0245_mp_familia_entitlement_access_reconciliation_guards.sql"
+        },
+        {
+          "tag": "0206_entitlement_access_projection_read",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0206_entitlement_access_projection_read.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0206_entitlement_access_projection_read.sql",
+          "sha256": "d503bd43eb7949101b6eb707a3b2364cb6cbbbde94bb9070b821b0e01ee76766",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0246_mp_familia_entitlement_access_projection_read.sql"
+        },
+        {
+          "tag": "0207_entitlement_access_current_window",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0207_entitlement_access_current_window.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0207_entitlement_access_current_window.sql",
+          "sha256": "d784ee76b385bf97b8cc49b7a693f23c89db8d7102f5f70c022709985b0d9fbf",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0247_mp_familia_entitlement_access_current_window.sql"
+        },
+        {
+          "tag": "0208_entitlement_resource_access_window",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0208_entitlement_resource_access_window.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0208_entitlement_resource_access_window.sql",
+          "sha256": "45da4c7c6dabcd176f5df4a54460a95574adf58b938d3f13a4c1ec284b202b87",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0248_mp_familia_entitlement_resource_access_window.sql"
+        },
+        {
+          "tag": "0209_round_shatterstar",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0209_round_shatterstar.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0209_round_shatterstar.sql",
+          "sha256": "5b0ad257fca3a2c7342ea472c8fadc01311c053bd26a57a08f3ef29fa8871d56"
+        },
+        {
+          "tag": "0210_independent_entitlement_authority",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0210_independent_entitlement_authority.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0210_independent_entitlement_authority.sql",
+          "sha256": "e62ba5d8a407b1dfe3c556d7b91d687e60f19f21f68b7279019c4a9a28f1b264",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0249_mp_familia_independent_entitlement_authority.sql"
+        },
+        {
+          "tag": "0211_entitlement_access_point",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0211_entitlement_access_point.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0211_entitlement_access_point.sql",
+          "sha256": "9be82b8796c842431a98e7859559f45b3ad7f6ac200b440f2d53944a3d423038",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0250_mp_familia_entitlement_access_point.sql"
+        },
+        {
+          "tag": "0212_financial_source_notifications",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0212_financial_source_notifications.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0212_financial_source_notifications.sql",
+          "sha256": "9f39d5e92f3607bde2af8fbe4c571cb816bfbbc91713ce6c90c7f25fcef7b49f"
+        },
+        {
+          "tag": "0213_financial_notification_identity",
+          "kind": "custom",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0213_financial_notification_identity.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0213_financial_notification_identity.sql",
+          "sha256": "c7edc0be2ca6a714479f687fa5a81cc91d2bf3c32558f7490dde9612baf4a3e8",
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0251_mp_familia_financial_notification_identity.sql"
+        },
+        {
+          "tag": "0214_financial_notification_processing_budget",
+          "kind": "generated",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0214_financial_notification_processing_budget.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0214_financial_notification_processing_budget.sql",
+          "sha256": "9a287c0dd29d6d78c0e6f77ba00288721bb39fc62cf72636a288f864e815edbb"
+        }
+      ],
+      "generatedDelta": "packages/members/src/infrastructure/persistence/drizzle/migrations/0235_multiplayer_familia_integration.sql",
+      "preservedRemoteJournal": {
+        "version": "7",
+        "dialect": "postgresql",
+        "entries": [
+          {
+            "idx": 0,
+            "version": "7",
+            "when": 1780427966238,
+            "tag": "0000_vengeful_the_stranger",
+            "breakpoints": true
+          },
+          {
+            "idx": 1,
+            "version": "7",
+            "when": 1780591269741,
+            "tag": "0001_numerous_red_hulk",
+            "breakpoints": true
+          },
+          {
+            "idx": 2,
+            "version": "7",
+            "when": 1780592109246,
+            "tag": "0002_wide_matthew_murdock",
+            "breakpoints": true
+          },
+          {
+            "idx": 3,
+            "version": "7",
+            "when": 1780594443630,
+            "tag": "0003_curved_mandrill",
+            "breakpoints": true
+          },
+          {
+            "idx": 4,
+            "version": "7",
+            "when": 1780600526479,
+            "tag": "0004_third_dreadnoughts",
+            "breakpoints": true
+          },
+          {
+            "idx": 5,
+            "version": "7",
+            "when": 1780603630472,
+            "tag": "0005_blue_sleepwalker",
+            "breakpoints": true
+          },
+          {
+            "idx": 6,
+            "version": "7",
+            "when": 1780655281476,
+            "tag": "0006_first_sebastian_shaw",
+            "breakpoints": true
+          },
+          {
+            "idx": 7,
+            "version": "7",
+            "when": 1780689317475,
+            "tag": "0007_green_dreaming_celestial",
+            "breakpoints": true
+          },
+          {
+            "idx": 8,
+            "version": "7",
+            "when": 1781123985633,
+            "tag": "0008_closed_mephistopheles",
+            "breakpoints": true
+          },
+          {
+            "idx": 9,
+            "version": "7",
+            "when": 1781219705508,
+            "tag": "0009_aromatic_captain_stacy",
+            "breakpoints": true
+          },
+          {
+            "idx": 10,
+            "version": "7",
+            "when": 1781223723993,
+            "tag": "0010_narrow_tinkerer",
+            "breakpoints": true
+          },
+          {
+            "idx": 11,
+            "version": "7",
+            "when": 1781224538010,
+            "tag": "0011_nifty_malcolm_colcord",
+            "breakpoints": true
+          },
+          {
+            "idx": 12,
+            "version": "7",
+            "when": 1781225385035,
+            "tag": "0012_mature_sandman",
+            "breakpoints": true
+          },
+          {
+            "idx": 13,
+            "version": "7",
+            "when": 1781463483944,
+            "tag": "0013_modern_lucky_pierre",
+            "breakpoints": true
+          },
+          {
+            "idx": 14,
+            "version": "7",
+            "when": 1781660216667,
+            "tag": "0014_thin_slayback",
+            "breakpoints": true
+          },
+          {
+            "idx": 15,
+            "version": "7",
+            "when": 1781716745977,
+            "tag": "0015_nostalgic_wolfpack",
+            "breakpoints": true
+          },
+          {
+            "idx": 16,
+            "version": "7",
+            "when": 1781733079781,
+            "tag": "0016_equal_abomination",
+            "breakpoints": true
+          },
+          {
+            "idx": 17,
+            "version": "7",
+            "when": 1781787098089,
+            "tag": "0017_perpetual_paladin",
+            "breakpoints": true
+          },
+          {
+            "idx": 18,
+            "version": "7",
+            "when": 1781966817102,
+            "tag": "0018_add_zappy_coins",
+            "breakpoints": true
+          },
+          {
+            "idx": 19,
+            "version": "7",
+            "when": 1781968014939,
+            "tag": "0019_add_avatar_wardrobe",
+            "breakpoints": true
+          },
+          {
+            "idx": 20,
+            "version": "7",
+            "when": 1781974372291,
+            "tag": "0020_add_room",
+            "breakpoints": true
+          },
+          {
+            "idx": 21,
+            "version": "7",
+            "when": 1781976862521,
+            "tag": "0021_add_missions_and_freeze",
+            "breakpoints": true
+          },
+          {
+            "idx": 22,
+            "version": "7",
+            "when": 1781978338544,
+            "tag": "0022_add_league",
+            "breakpoints": true
+          },
+          {
+            "idx": 23,
+            "version": "7",
+            "when": 1782047617208,
+            "tag": "0023_adorable_warhawk",
+            "breakpoints": true
+          },
+          {
+            "idx": 24,
+            "version": "7",
+            "when": 1782062392671,
+            "tag": "0024_yellow_next_avengers",
+            "breakpoints": true
+          },
+          {
+            "idx": 25,
+            "version": "7",
+            "when": 1782245292078,
+            "tag": "0025_add_certificates",
+            "breakpoints": true
+          },
+          {
+            "idx": 26,
+            "version": "7",
+            "when": 1782429906065,
+            "tag": "0026_true_otto_octavius",
+            "breakpoints": true
+          },
+          {
+            "idx": 27,
+            "version": "7",
+            "when": 1782588740897,
+            "tag": "0027_black_black_knight",
+            "breakpoints": true
+          },
+          {
+            "idx": 28,
+            "version": "7",
+            "when": 1782646097944,
+            "tag": "0028_futuristic_ezekiel",
+            "breakpoints": true
+          },
+          {
+            "idx": 29,
+            "version": "7",
+            "when": 1782675585090,
+            "tag": "0029_daffy_plazm",
+            "breakpoints": true
+          },
+          {
+            "idx": 30,
+            "version": "7",
+            "when": 1782683981298,
+            "tag": "0030_watery_martin_li",
+            "breakpoints": true
+          },
+          {
+            "idx": 31,
+            "version": "7",
+            "when": 1782944116169,
+            "tag": "0031_aberrant_hannibal_king",
+            "breakpoints": true
+          },
+          {
+            "idx": 32,
+            "version": "7",
+            "when": 1782945499262,
+            "tag": "0032_zippy_runaways",
+            "breakpoints": true
+          },
+          {
+            "idx": 33,
+            "version": "7",
+            "when": 1782950784437,
+            "tag": "0033_third_captain_stacy",
+            "breakpoints": true
+          },
+          {
+            "idx": 34,
+            "version": "7",
+            "when": 1783035848177,
+            "tag": "0034_thick_misty_knight",
+            "breakpoints": true
+          },
+          {
+            "idx": 35,
+            "version": "7",
+            "when": 1783068754427,
+            "tag": "0035_glorious_black_cat",
+            "breakpoints": true
+          },
+          {
+            "idx": 36,
+            "version": "7",
+            "when": 1783100000000,
+            "tag": "0036_clube_activity",
+            "breakpoints": true
+          },
+          {
+            "idx": 37,
+            "version": "7",
+            "when": 1783200000000,
+            "tag": "0037_mission_markers",
+            "breakpoints": true
+          },
+          {
+            "idx": 38,
+            "version": "7",
+            "when": 1783300000000,
+            "tag": "0038_studio_retention",
+            "breakpoints": true
+          },
+          {
+            "idx": 39,
+            "version": "7",
+            "when": 1783529828184,
+            "tag": "0039_needy_rhino",
+            "breakpoints": true
+          },
+          {
+            "idx": 40,
+            "version": "7",
+            "when": 1783541006052,
+            "tag": "0040_solid_drax",
+            "breakpoints": true
+          },
+          {
+            "idx": 41,
+            "version": "7",
+            "when": 1783683368556,
+            "tag": "0041_free_wendell_vaughn",
+            "breakpoints": true
+          },
+          {
+            "idx": 42,
+            "version": "7",
+            "when": 1783689304483,
+            "tag": "0042_known_yellowjacket",
+            "breakpoints": true
+          },
+          {
+            "idx": 43,
+            "version": "7",
+            "when": 1783866124122,
+            "tag": "0043_bouncy_the_renegades",
+            "breakpoints": true
+          },
+          {
+            "idx": 44,
+            "version": "7",
+            "when": 1784285436848,
+            "tag": "0044_huge_ezekiel",
+            "breakpoints": true
+          },
+          {
+            "idx": 45,
+            "version": "7",
+            "when": 1784397693099,
+            "tag": "0045_strange_marvel_apes",
+            "breakpoints": true
+          },
+          {
+            "idx": 46,
+            "version": "7",
+            "when": 1784414477318,
+            "tag": "0046_light_runaways",
+            "breakpoints": true
+          },
+          {
+            "idx": 47,
+            "version": "7",
+            "when": 1784740692948,
+            "tag": "0047_panoramic_jack_power",
+            "breakpoints": true
+          },
+          {
+            "idx": 48,
+            "version": "7",
+            "when": 1784746845685,
+            "tag": "0048_normalize_creator_career_slots",
+            "breakpoints": true
+          },
+          {
+            "idx": 49,
+            "version": "7",
+            "when": 1784746869660,
+            "tag": "0049_needy_iron_man",
+            "breakpoints": true
+          },
+          {
+            "idx": 50,
+            "version": "7",
+            "when": 1785000000000,
+            "tag": "0050_teacher_thread_history_paging",
+            "breakpoints": true
+          },
+          {
+            "idx": 51,
+            "version": "7",
+            "when": 1785000100000,
+            "tag": "0051_teacher_thread_staff_reads",
+            "breakpoints": true
+          },
+          {
+            "idx": 52,
+            "version": "7",
+            "when": 1785000200000,
+            "tag": "0052_course_level_lenda",
+            "breakpoints": true
+          },
+          {
+            "idx": 53,
+            "version": "7",
+            "when": 1785000300000,
+            "tag": "0053_career_slot_max_8",
+            "breakpoints": true
+          },
+          {
+            "idx": 54,
+            "version": "7",
+            "when": 1785700000000,
+            "tag": "0054_studio_zappy",
+            "breakpoints": true
+          },
+          {
+            "idx": 55,
+            "version": "7",
+            "when": 1785800000000,
+            "tag": "0055_studio_submission_reviewed",
+            "breakpoints": true
+          },
+          {
+            "idx": 56,
+            "version": "7",
+            "when": 1785800100000,
+            "tag": "0056_schema_history_baseline",
+            "breakpoints": true
+          },
+          {
+            "idx": 57,
+            "version": "7",
+            "when": 1785800200000,
+            "tag": "0057_zappy_reliability_schema",
+            "breakpoints": true
+          },
+          {
+            "idx": 58,
+            "version": "7",
+            "when": 1785800300000,
+            "tag": "0058_zappy_reliability_backfill",
+            "breakpoints": true
+          },
+          {
+            "idx": 59,
+            "version": "7",
+            "when": 1785800400000,
+            "tag": "0059_amused_retro_girl",
+            "breakpoints": true
+          },
+          {
+            "idx": 60,
+            "version": "7",
+            "when": 1785876820284,
+            "tag": "0060_pensa_planner_v2",
+            "breakpoints": true
+          },
+          {
+            "idx": 61,
+            "version": "7",
+            "when": 1786184793918,
+            "tag": "0061_clammy_salo",
+            "breakpoints": true
+          },
+          {
+            "idx": 62,
+            "version": "7",
+            "when": 1786665239422,
+            "tag": "0062_tiresome_gladiator",
+            "breakpoints": true
+          },
+          {
+            "idx": 63,
+            "version": "7",
+            "when": 1786711379073,
+            "tag": "0063_deep_psylocke",
+            "breakpoints": true
+          },
+          {
+            "idx": 64,
+            "version": "7",
+            "when": 1786754843645,
+            "tag": "0064_peaceful_malcolm_colcord",
+            "breakpoints": true
+          },
+          {
+            "idx": 65,
+            "version": "7",
+            "when": 1786790416110,
+            "tag": "0065_pinta_block",
+            "breakpoints": true
+          },
+          {
+            "idx": 66,
+            "version": "7",
+            "when": 1787063063942,
+            "tag": "0066_wide_randall",
+            "breakpoints": true
+          },
+          {
+            "idx": 67,
+            "version": "7",
+            "when": 1787084859640,
+            "tag": "0067_creations",
+            "breakpoints": true
+          },
+          {
+            "idx": 68,
+            "version": "7",
+            "when": 1787131836028,
+            "tag": "0068_account_deletion_cleanup",
+            "breakpoints": true
+          },
+          {
+            "idx": 69,
+            "version": "7",
+            "when": 1787136457009,
+            "tag": "0069_creations_usage_idx",
+            "breakpoints": true
+          },
+          {
+            "idx": 70,
+            "version": "7",
+            "when": 1787138787470,
+            "tag": "0070_creation_parts",
+            "breakpoints": true
+          },
+          {
+            "idx": 71,
+            "version": "7",
+            "when": 1787165630510,
+            "tag": "0071_wooden_the_executioner",
+            "breakpoints": true
+          },
+          {
+            "idx": 72,
+            "version": "7",
+            "when": 1788546621926,
+            "tag": "0072_molda_creation_tool",
+            "breakpoints": true
+          },
+          {
+            "idx": 73,
+            "version": "7",
+            "when": 1788603621402,
+            "tag": "0073_closed_ravenous",
+            "breakpoints": true
+          },
+          {
+            "idx": 74,
+            "version": "7",
+            "when": 1788737566615,
+            "tag": "0074_mission-reward-xp-snapshot",
+            "breakpoints": true
+          },
+          {
+            "idx": 75,
+            "version": "7",
+            "when": 1788738340499,
+            "tag": "0075_creation-format-version",
+            "breakpoints": true
+          },
+          {
+            "idx": 76,
+            "version": "7",
+            "when": 1788814681805,
+            "tag": "0076_creator_practice",
+            "breakpoints": true
+          },
+          {
+            "idx": 77,
+            "version": "7",
+            "when": 1788815876554,
+            "tag": "0077_pensa_molda_destination",
+            "breakpoints": true
+          },
+          {
+            "idx": 78,
+            "version": "7",
+            "when": 1788894736523,
+            "tag": "0078_aulas_interativas",
+            "breakpoints": true
+          },
+          {
+            "idx": 79,
+            "version": "7",
+            "when": 1788894738267,
+            "tag": "0079_remove_practice",
+            "breakpoints": true
+          },
+          {
+            "idx": 80,
+            "version": "7",
+            "when": 1788894739540,
+            "tag": "0080_backfill_lesson_sections",
+            "breakpoints": true
+          },
+          {
+            "idx": 81,
+            "version": "7",
+            "when": 1788911752205,
+            "tag": "0081_special_inertia",
+            "breakpoints": true
+          },
+          {
+            "idx": 82,
+            "version": "7",
+            "when": 1789063697703,
+            "tag": "0082_section_progress",
+            "breakpoints": true
+          },
+          {
+            "idx": 83,
+            "version": "7",
+            "when": 1789070492192,
+            "tag": "0083_bloco_dialogo",
+            "breakpoints": true
+          },
+          {
+            "idx": 84,
+            "version": "7",
+            "when": 1789177695801,
+            "tag": "0084_kids_recados_evidence",
+            "breakpoints": true
+          },
+          {
+            "idx": 85,
+            "version": "7",
+            "when": 1789177707494,
+            "tag": "0085_explicit_section_criteria",
+            "breakpoints": true
+          },
+          {
+            "idx": 86,
+            "version": "7",
+            "when": 1789225708714,
+            "tag": "0086_round_captain_stacy",
+            "breakpoints": true
+          },
+          {
+            "idx": 87,
+            "version": "7",
+            "when": 1789593444391,
+            "tag": "0087_married_sunfire",
+            "breakpoints": true
+          },
+          {
+            "idx": 88,
+            "version": "7",
+            "when": 1789659402727,
+            "tag": "0088_profile_palette",
+            "breakpoints": true
+          },
+          {
+            "idx": 89,
+            "version": "7",
+            "when": 1789729437431,
+            "tag": "0089_lucky_daimon_hellstrom",
+            "breakpoints": true
+          },
+          {
+            "idx": 90,
+            "version": "7",
+            "when": 1789814248293,
+            "tag": "0090_bloco_materiais",
+            "breakpoints": true
+          },
+          {
+            "idx": 91,
+            "version": "7",
+            "when": 1789854211951,
+            "tag": "0091_mysterious_kate_bishop",
+            "breakpoints": true
+          },
+          {
+            "idx": 92,
+            "version": "7",
+            "when": 1789854238550,
+            "tag": "0092_notebook_attachment_backfill",
+            "breakpoints": true
+          },
+          {
+            "idx": 93,
+            "version": "7",
+            "when": 1789855090276,
+            "tag": "0093_ebook_attachment_links",
+            "breakpoints": true
+          },
+          {
+            "idx": 94,
+            "version": "7",
+            "when": 1789922973430,
+            "tag": "0094_medical_wrecking_crew",
+            "breakpoints": true
+          },
+          {
+            "idx": 95,
+            "version": "7",
+            "when": 1789995598540,
+            "tag": "0095_brown_the_liberteens",
+            "breakpoints": true
+          },
+          {
+            "idx": 96,
+            "version": "7",
+            "when": 1790328115823,
+            "tag": "0096_hot_talos",
+            "breakpoints": true
+          },
+          {
+            "idx": 97,
+            "version": "7",
+            "when": 1790418515276,
+            "tag": "0097_help_tutorials",
+            "breakpoints": true
+          },
+          {
+            "idx": 98,
+            "version": "7",
+            "when": 1790433246068,
+            "tag": "0098_pensa_project_members",
+            "breakpoints": true
+          },
+          {
+            "idx": 99,
+            "version": "7",
+            "when": 1791034382592,
+            "tag": "0099_video_before_activity",
+            "breakpoints": true
+          },
+          {
+            "idx": 100,
+            "version": "7",
+            "when": 1791666488890,
+            "tag": "0100_lesson_draft_creation_tools",
+            "breakpoints": true
+          },
+          {
+            "idx": 101,
+            "version": "7",
+            "when": 1791666505573,
+            "tag": "0101_content_fingerprints",
+            "breakpoints": true
+          },
+          {
+            "idx": 102,
+            "version": "7",
+            "when": 1791981583946,
+            "tag": "0102_live_workshops",
+            "breakpoints": true
+          },
+          {
+            "idx": 103,
+            "version": "7",
+            "when": 1791981757445,
+            "tag": "0103_live_recording_jobs",
+            "breakpoints": true
+          },
+          {
+            "idx": 104,
+            "version": "7",
+            "when": 1791982295214,
+            "tag": "0104_live_replay_positions",
+            "breakpoints": true
+          },
+          {
+            "idx": 105,
+            "version": "7",
+            "when": 1791983052607,
+            "tag": "0105_live_materials_recording_commands",
+            "breakpoints": true
+          },
+          {
+            "idx": 106,
+            "version": "7",
+            "when": 1791984332314,
+            "tag": "0106_live_learning",
+            "breakpoints": true
+          },
+          {
+            "idx": 107,
+            "version": "7",
+            "when": 1792000899277,
+            "tag": "0107_teacher_message_spoken",
+            "breakpoints": true
+          },
+          {
+            "idx": 108,
+            "version": "7",
+            "when": 1792006537827,
+            "tag": "0108_pensa_journey_v2",
+            "breakpoints": true
+          },
+          {
+            "idx": 109,
+            "version": "7",
+            "when": 1792007717770,
+            "tag": "0109_private_zappy_narrations",
+            "breakpoints": true
+          },
+          {
+            "idx": 110,
+            "version": "7",
+            "when": 1792009115431,
+            "tag": "0110_pensa_lifecycle_cleanup",
+            "breakpoints": true
+          },
+          {
+            "idx": 111,
+            "version": "7",
+            "when": 1792009220471,
+            "tag": "0111_pensa_provider_budget",
+            "breakpoints": true
+          },
+          {
+            "idx": 112,
+            "version": "7",
+            "when": 1792023397140,
+            "tag": "0112_live_recording_terminal_states",
+            "breakpoints": true
+          },
+          {
+            "idx": 113,
+            "version": "7",
+            "when": 1792023398140,
+            "tag": "0113_course_modality",
+            "breakpoints": true
+          },
+          {
+            "idx": 114,
+            "version": "7",
+            "when": 1792023399140,
+            "tag": "0114_live_course_cohorts",
+            "breakpoints": true
+          },
+          {
+            "idx": 115,
+            "version": "7",
+            "when": 1792025250906,
+            "tag": "0115_pensa_v2_team",
+            "breakpoints": true
+          },
+          {
+            "idx": 116,
+            "version": "7",
+            "when": 1792077355178,
+            "tag": "0116_groovy_shriek",
+            "breakpoints": true
+          },
+          {
+            "idx": 117,
+            "version": "7",
+            "when": 1792078476737,
+            "tag": "0117_absurd_jimmy_woo",
+            "breakpoints": true
+          },
+          {
+            "idx": 118,
+            "version": "7",
+            "when": 1792079049342,
+            "tag": "0118_high_stark_industries",
+            "breakpoints": true
+          },
+          {
+            "idx": 119,
+            "version": "7",
+            "when": 1792079567019,
+            "tag": "0119_numerous_mattie_franklin",
+            "breakpoints": true
+          },
+          {
+            "idx": 120,
+            "version": "7",
+            "when": 1792085709200,
+            "tag": "0120_cool_the_fallen",
+            "breakpoints": true
+          },
+          {
+            "idx": 121,
+            "version": "7",
+            "when": 1792086226896,
+            "tag": "0121_purple_taskmaster",
+            "breakpoints": true
+          },
+          {
+            "idx": 122,
+            "version": "7",
+            "when": 1792086667044,
+            "tag": "0122_optimal_argent",
+            "breakpoints": true
+          },
+          {
+            "idx": 123,
+            "version": "7",
+            "when": 1792094714878,
+            "tag": "0123_steep_warlock",
+            "breakpoints": true
+          },
+          {
+            "idx": 124,
+            "version": "7",
+            "when": 1792096464841,
+            "tag": "0124_superb_karen_page",
+            "breakpoints": true
+          },
+          {
+            "idx": 125,
+            "version": "7",
+            "when": 1792119905904,
+            "tag": "0125_opposite_guardian",
+            "breakpoints": true
+          },
+          {
+            "idx": 126,
+            "version": "7",
+            "when": 1792189515268,
+            "tag": "0126_pensa_functional_reset",
+            "breakpoints": true
+          },
+          {
+            "idx": 127,
+            "version": "7",
+            "when": 1792189774166,
+            "tag": "0127_pensa_functional_schema",
+            "breakpoints": true
+          },
+          {
+            "idx": 128,
+            "version": "7",
+            "when": 1792189783775,
+            "tag": "0128_pensa_remove_documentary_workflow",
+            "breakpoints": true
+          },
+          {
+            "idx": 129,
+            "version": "7",
+            "when": 1792318977591,
+            "tag": "0129_section_objectives",
+            "breakpoints": true
+          },
+          {
+            "idx": 130,
+            "version": "7",
+            "when": 1792327557118,
+            "tag": "0130_oval_trish_tilby",
+            "breakpoints": true
+          },
+          {
+            "idx": 131,
+            "version": "7",
+            "when": 1792328327548,
+            "tag": "0131_adult_journey_policy",
+            "breakpoints": true
+          },
+          {
+            "idx": 132,
+            "version": "7",
+            "when": 1792330294215,
+            "tag": "0132_useful_jigsaw",
+            "breakpoints": true
+          },
+          {
+            "idx": 133,
+            "version": "7",
+            "when": 1792332248864,
+            "tag": "0133_adult_tutorial_library",
+            "breakpoints": true
+          },
+          {
+            "idx": 134,
+            "version": "7",
+            "when": 1792332720652,
+            "tag": "0134_adult_ai_execution_isolation",
+            "breakpoints": true
+          },
+          {
+            "idx": 135,
+            "version": "7",
+            "when": 1792343823376,
+            "tag": "0135_freezing_madripoor",
+            "breakpoints": true
+          },
+          {
+            "idx": 136,
+            "version": "7",
+            "when": 1792358354428,
+            "tag": "0136_kids_journey_policy",
+            "breakpoints": true
+          },
+          {
+            "idx": 137,
+            "version": "7",
+            "when": 1792364213276,
+            "tag": "0137_auth_capture",
+            "breakpoints": true
+          },
+          {
+            "idx": 138,
+            "version": "7",
+            "when": 1792493298588,
+            "tag": "0138_adult_journey_reached",
+            "breakpoints": true
+          },
+          {
+            "idx": 139,
+            "version": "7",
+            "when": 1792975821971,
+            "tag": "0139_creator_journey_masteries",
+            "breakpoints": true
+          },
+          {
+            "idx": 140,
+            "version": "7",
+            "when": 1793004351794,
+            "tag": "0140_adult_molda_curriculum_bands",
+            "breakpoints": true
+          },
+          {
+            "idx": 141,
+            "version": "7",
+            "when": 1793125814900,
+            "tag": "0141_arquipelago_coin_sources",
+            "breakpoints": true
+          },
+          {
+            "idx": 142,
+            "version": "7",
+            "when": 1793334428456,
+            "tag": "0142_arquipelago_gallery_adoption",
+            "breakpoints": true
+          },
+          {
+            "idx": 143,
+            "version": "7",
+            "when": 1793476555798,
+            "tag": "0143_module_animation",
+            "breakpoints": true
+          },
+          {
+            "idx": 144,
+            "version": "7",
+            "when": 1793490314724,
+            "tag": "0144_retire_module_rive",
+            "breakpoints": true
+          },
+          {
+            "idx": 145,
+            "version": "7",
+            "when": 1793535367270,
+            "tag": "0145_archive-course-curriculum",
+            "breakpoints": true
+          },
+          {
+            "idx": 146,
+            "version": "7",
+            "when": 1793539440873,
+            "tag": "0146_course-publication-jobs",
+            "breakpoints": true
+          },
+          {
+            "idx": 147,
+            "version": "7",
+            "when": 1793543431732,
+            "tag": "0147_course-publication-knowledge",
+            "breakpoints": true
+          },
+          {
+            "idx": 148,
+            "version": "7",
+            "when": 1793547014966,
+            "tag": "0148_course-publication-promotion",
+            "breakpoints": true
+          },
+          {
+            "idx": 149,
+            "version": "7",
+            "when": 1794667965303,
+            "tag": "0149_morada_house",
+            "breakpoints": true
+          },
+          {
+            "idx": 150,
+            "version": "7",
+            "when": 1794704912937,
+            "tag": "0150_course_learner",
+            "breakpoints": true
+          },
+          {
+            "idx": 151,
+            "version": "7",
+            "when": 1794853129629,
+            "tag": "0151_cenarios",
+            "breakpoints": true
+          },
+          {
+            "idx": 152,
+            "version": "7",
+            "when": 1794862222687,
+            "tag": "0152_young_nomad",
+            "breakpoints": true
+          },
+          {
+            "idx": 153,
+            "version": "7",
+            "when": 1794863998044,
+            "tag": "0153_silky_the_hand",
+            "breakpoints": true
+          },
+          {
+            "idx": 154,
+            "version": "7",
+            "when": 1794866267313,
+            "tag": "0154_cloudy_the_twelve",
+            "breakpoints": true
+          },
+          {
+            "idx": 155,
+            "version": "7",
+            "when": 1794870522560,
+            "tag": "0155_sour_vector",
+            "breakpoints": true
+          },
+          {
+            "idx": 156,
+            "version": "7",
+            "when": 1794902036900,
+            "tag": "0156_hesitant_lorna_dane",
+            "breakpoints": true
+          },
+          {
+            "idx": 157,
+            "version": "7",
+            "when": 1794907965152,
+            "tag": "0157_tiresome_shen",
+            "breakpoints": true
+          },
+          {
+            "idx": 158,
+            "version": "7",
+            "when": 1794939988305,
+            "tag": "0158_fluffy_maggott",
+            "breakpoints": true
+          },
+          {
+            "idx": 159,
+            "version": "7",
+            "when": 1794940326706,
+            "tag": "0159_wise_lady_bullseye",
+            "breakpoints": true
+          },
+          {
+            "idx": 160,
+            "version": "7",
+            "when": 1794943444737,
+            "tag": "0160_flaky_marvel_zombies",
+            "breakpoints": true
+          },
+          {
+            "idx": 161,
+            "version": "7",
+            "when": 1794953761090,
+            "tag": "0161_lonely_zemo",
+            "breakpoints": true
+          },
+          {
+            "idx": 162,
+            "version": "7",
+            "when": 1794963508933,
+            "tag": "0162_young_roulette",
+            "breakpoints": true
+          },
+          {
+            "idx": 163,
+            "version": "7",
+            "when": 1795096981133,
+            "tag": "0163_commerce_blocks",
+            "breakpoints": true
+          },
+          {
+            "idx": 164,
+            "version": "7",
+            "when": 1795124771882,
+            "tag": "0164_cenarios_publicacoes",
+            "breakpoints": true
+          },
+          {
+            "idx": 165,
+            "version": "7",
+            "when": 1795167512450,
+            "tag": "0165_cenarios_blobs_saindo",
+            "breakpoints": true
+          },
+          {
+            "idx": 166,
+            "version": "7",
+            "when": 1795363314831,
+            "tag": "0166_pinta_inventory_floor",
+            "breakpoints": true
+          },
+          {
+            "idx": 167,
+            "version": "7",
+            "when": 1795363318799,
+            "tag": "0167_backfill_pinta_inventory_floor",
+            "breakpoints": true
+          },
+          {
+            "idx": 168,
+            "version": "7",
+            "when": 1795366983980,
+            "tag": "0168_pinta_causal_units",
+            "breakpoints": true
+          },
+          {
+            "idx": 169,
+            "version": "7",
+            "when": 1795367464373,
+            "tag": "0169_pinta_causal_object_retirement",
+            "breakpoints": true
+          },
+          {
+            "idx": 170,
+            "version": "7",
+            "when": 1795367916453,
+            "tag": "0170_pinta_causal_writer_fence",
+            "breakpoints": true
+          },
+          {
+            "idx": 171,
+            "version": "7",
+            "when": 1795382483459,
+            "tag": "0171_pinta_palette_write_authority",
+            "breakpoints": true
+          },
+          {
+            "idx": 172,
+            "version": "7",
+            "when": 1795382487118,
+            "tag": "0172_pinta_palette_write_fence",
+            "breakpoints": true
+          },
+          {
+            "idx": 173,
+            "version": "7",
+            "when": 1795386993274,
+            "tag": "0173_studio_sealed_readers",
+            "breakpoints": true
+          },
+          {
+            "idx": 174,
+            "version": "7",
+            "when": 1795388161697,
+            "tag": "0174_studio_sealed_writer",
+            "breakpoints": true
+          },
+          {
+            "idx": 175,
+            "version": "7",
+            "when": 1795388165761,
+            "tag": "0175_studio_sealed_writer_fence",
+            "breakpoints": true
+          },
+          {
+            "idx": 176,
+            "version": "7",
+            "when": 1795400000000,
+            "tag": "0176_pinta_recovery_help",
+            "breakpoints": true
+          },
+          {
+            "idx": 177,
+            "version": "7",
+            "when": 1795889413242,
+            "tag": "0177_parent_controls",
+            "breakpoints": true
+          },
+          {
+            "idx": 178,
+            "version": "7",
+            "when": 1795897077825,
+            "tag": "0178_usage_time",
+            "breakpoints": true
+          },
+          {
+            "idx": 179,
+            "version": "7",
+            "when": 1795953432128,
+            "tag": "0179_molda_block",
+            "breakpoints": true
+          },
+          {
+            "idx": 180,
+            "version": "7",
+            "when": 1795966503690,
+            "tag": "0180_lesson_sets",
+            "breakpoints": true
+          },
+          {
+            "idx": 181,
+            "version": "7",
+            "when": 1796006922326,
+            "tag": "0181_ambitious_nuke",
+            "breakpoints": true
+          },
+          {
+            "idx": 182,
+            "version": "7",
+            "when": 1796007636916,
+            "tag": "0182_charming_rocket_racer",
+            "breakpoints": true
+          },
+          {
+            "idx": 183,
+            "version": "7",
+            "when": 1796016008294,
+            "tag": "0183_wise_lady_mastermind",
+            "breakpoints": true
+          },
+          {
+            "idx": 184,
+            "version": "7",
+            "when": 1796049609998,
+            "tag": "0184_certificate_workload",
+            "breakpoints": true
+          },
+          {
+            "idx": 185,
+            "version": "7",
+            "when": 1796083955391,
+            "tag": "0185_heavy_prima",
+            "breakpoints": true
+          },
+          {
+            "idx": 186,
+            "version": "7",
+            "when": 1796086980001,
+            "tag": "0186_third_fabian_cortez",
+            "breakpoints": true
+          },
+          {
+            "idx": 187,
+            "version": "7",
+            "when": 1796090304062,
+            "tag": "0187_perpetual_energizer",
+            "breakpoints": true
+          },
+          {
+            "idx": 188,
+            "version": "7",
+            "when": 1796093786227,
+            "tag": "0188_dry_solo",
+            "breakpoints": true
+          },
+          {
+            "idx": 189,
+            "version": "7",
+            "when": 1796099503486,
+            "tag": "0189_harsh_peter_quill",
+            "breakpoints": true
+          },
+          {
+            "idx": 190,
+            "version": "7",
+            "when": 1796113312008,
+            "tag": "0190_thankful_baron_strucker",
+            "breakpoints": true
+          },
+          {
+            "idx": 191,
+            "version": "7",
+            "when": 1796117822789,
+            "tag": "0191_clever_sentinels",
+            "breakpoints": true
+          },
+          {
+            "idx": 192,
+            "version": "7",
+            "when": 1796120523230,
+            "tag": "0192_cooing_master_chief",
+            "breakpoints": true
+          },
+          {
+            "idx": 193,
+            "version": "7",
+            "when": 1796122443465,
+            "tag": "0193_past_santa_claus",
+            "breakpoints": true
+          },
+          {
+            "idx": 194,
+            "version": "7",
+            "when": 1796122449484,
+            "tag": "0194_conversation_source_drain",
+            "breakpoints": true
+          },
+          {
+            "idx": 195,
+            "version": "7",
+            "when": 1796123874614,
+            "tag": "0195_silky_toro",
+            "breakpoints": true
+          },
+          {
+            "idx": 196,
+            "version": "7",
+            "when": 1796125786716,
+            "tag": "0196_wet_machine_man",
+            "breakpoints": true
+          },
+          {
+            "idx": 197,
+            "version": "7",
+            "when": 1796133484985,
+            "tag": "0197_cuddly_mysterio",
+            "breakpoints": true
+          },
+          {
+            "idx": 198,
+            "version": "7",
+            "when": 1796145010674,
+            "tag": "0198_orange_joshua_kane",
+            "breakpoints": true
+          },
+          {
+            "idx": 199,
+            "version": "7",
+            "when": 1796148305294,
+            "tag": "0199_aromatic_whizzer",
+            "breakpoints": true
+          },
+          {
+            "idx": 200,
+            "version": "7",
+            "when": 1796151574304,
+            "tag": "0200_clean_tomorrow_man",
+            "breakpoints": true
+          },
+          {
+            "idx": 201,
+            "version": "7",
+            "when": 1796155906519,
+            "tag": "0201_watery_raider",
+            "breakpoints": true
+          },
+          {
+            "idx": 202,
+            "version": "7",
+            "when": 1796158057964,
+            "tag": "0202_talented_loners",
+            "breakpoints": true
+          },
+          {
+            "idx": 203,
+            "version": "7",
+            "when": 1796199013846,
+            "tag": "0203_medical_goliath",
+            "breakpoints": true
+          },
+          {
+            "idx": 204,
+            "version": "7",
+            "when": 1796215423955,
+            "tag": "0204_naive_sphinx",
+            "breakpoints": true
+          },
+          {
+            "idx": 205,
+            "version": "7",
+            "when": 1796227679510,
+            "tag": "0205_soft_jocasta",
+            "breakpoints": true
+          },
+          {
+            "idx": 206,
+            "version": "7",
+            "when": 1796235437135,
+            "tag": "0206_milky_microbe",
+            "breakpoints": true
+          },
+          {
+            "idx": 207,
+            "version": "7",
+            "when": 1796242669156,
+            "tag": "0207_mute_kronos",
+            "breakpoints": true
+          },
+          {
+            "idx": 208,
+            "version": "7",
+            "when": 1796247804302,
+            "tag": "0208_kind_angel",
+            "breakpoints": true
+          },
+          {
+            "idx": 209,
+            "version": "7",
+            "when": 1796248381978,
+            "tag": "0209_wealthy_gideon",
+            "breakpoints": true
+          },
+          {
+            "idx": 210,
+            "version": "7",
+            "when": 1796250370275,
+            "tag": "0210_loud_rhodey",
+            "breakpoints": true
+          },
+          {
+            "idx": 211,
+            "version": "7",
+            "when": 1796252645457,
+            "tag": "0211_silky_captain_stacy",
+            "breakpoints": true
+          },
+          {
+            "idx": 212,
+            "version": "7",
+            "when": 1796256655808,
+            "tag": "0212_purple_stick",
+            "breakpoints": true
+          },
+          {
+            "idx": 213,
+            "version": "7",
+            "when": 1796257398821,
+            "tag": "0213_conversation_adult_erasure_guards",
+            "breakpoints": true
+          },
+          {
+            "idx": 214,
+            "version": "7",
+            "when": 1796260652689,
+            "tag": "0214_silly_bug",
+            "breakpoints": true
+          },
+          {
+            "idx": 215,
+            "version": "7",
+            "when": 1796260656583,
+            "tag": "0215_chief_glorian",
+            "breakpoints": true
+          },
+          {
+            "idx": 216,
+            "version": "7",
+            "when": 1796265098635,
+            "tag": "0216_salty_stingray",
+            "breakpoints": true
+          },
+          {
+            "idx": 217,
+            "version": "7",
+            "when": 1796266263340,
+            "tag": "0217_powerful_valkyrie",
+            "breakpoints": true
+          },
+          {
+            "idx": 218,
+            "version": "7",
+            "when": 1796269756541,
+            "tag": "0218_special_madame_hydra",
+            "breakpoints": true
+          },
+          {
+            "idx": 219,
+            "version": "7",
+            "when": 1796269759325,
+            "tag": "0219_creation_source_guards",
+            "breakpoints": true
+          },
+          {
+            "idx": 220,
+            "version": "7",
+            "when": 1796272893006,
+            "tag": "0220_creation_protocol_subject_guards",
+            "breakpoints": true
+          },
+          {
+            "idx": 221,
+            "version": "7",
+            "when": 1796273245126,
+            "tag": "0221_ordinary_luminals",
+            "breakpoints": true
+          },
+          {
+            "idx": 222,
+            "version": "7",
+            "when": 1796276575121,
+            "tag": "0222_flashy_slipstream",
+            "breakpoints": true
+          },
+          {
+            "idx": 223,
+            "version": "7",
+            "when": 1796276783877,
+            "tag": "0223_creation_generation_immutability",
+            "breakpoints": true
+          },
+          {
+            "idx": 224,
+            "version": "7",
+            "when": 1796278340961,
+            "tag": "0224_wide_madripoor",
+            "breakpoints": true
+          },
+          {
+            "idx": 225,
+            "version": "7",
+            "when": 1796285338049,
+            "tag": "0225_peaceful_william_stryker",
+            "breakpoints": true
+          },
+          {
+            "idx": 226,
+            "version": "7",
+            "when": 1796285581653,
+            "tag": "0226_broad_green_goblin",
+            "breakpoints": true
+          },
+          {
+            "idx": 227,
+            "version": "7",
+            "when": 1796287547680,
+            "tag": "0227_kind_black_panther",
+            "breakpoints": true
+          },
+          {
+            "idx": 228,
+            "version": "7",
+            "when": 1796291273461,
+            "tag": "0228_rich_juggernaut",
+            "breakpoints": true
+          },
+          {
+            "idx": 229,
+            "version": "7",
+            "when": 1796305728667,
+            "tag": "0229_slimy_mikhail_rasputin",
+            "breakpoints": true
+          },
+          {
+            "idx": 230,
+            "version": "7",
+            "when": 1796311431264,
+            "tag": "0230_open_rattler",
+            "breakpoints": true
+          },
+          {
+            "idx": 231,
+            "version": "7",
+            "when": 1796311449872,
+            "tag": "0231_subject_domain_origins_immutability",
+            "breakpoints": true
+          },
+          {
+            "idx": 232,
+            "version": "7",
+            "when": 1796311628933,
+            "tag": "0232_many_logan",
+            "breakpoints": true
+          },
+          {
+            "idx": 233,
+            "version": "7",
+            "when": 1796311638588,
+            "tag": "0233_creation_source_cut_guards",
+            "breakpoints": true
+          },
+          {
+            "idx": 234,
+            "version": "7",
+            "when": 1796322763949,
+            "tag": "0234_activity_player",
+            "breakpoints": true
+          }
+        ]
+      },
+      "preservedRemoteSqlSha256": {
+        "0000_vengeful_the_stranger": "7f76bcc9a878dda9fca616d270c30c5603d6759a5ae95cd7d2c54d63f27e3701",
+        "0001_numerous_red_hulk": "44b64abf02984750c5904a2f4902da177822725f54987f6f19cb5c1e40b7c78f",
+        "0002_wide_matthew_murdock": "46f37edb85ca4374988c7445ab2df3f53a7022a436e37833436db7c5c52d34a9",
+        "0003_curved_mandrill": "4a8371f8072292214e625e34a5058b366f0ed29395e57491e2a6b522e594d80e",
+        "0004_third_dreadnoughts": "927bb46d46c85c67f13f189f99955addbb7a7f99d61f10fe1740017370409265",
+        "0005_blue_sleepwalker": "42c36d1bdfd801703c9fb1f8e9599283b856f3cc3da821bde3c2fc4db7b8aeb5",
+        "0006_first_sebastian_shaw": "9422b9f1f18132004e70c5eedb33eba71287fa46e601b32a97177b2466dbb147",
+        "0007_green_dreaming_celestial": "118701c8a88f1c17295de3dd449fa07efeafa3ade2ab6a48eaf37ec17414fd73",
+        "0008_closed_mephistopheles": "a5e28bbae200900b36a1f287b359cc4090c18b285c74e05ce35b188e6ecf66c0",
+        "0009_aromatic_captain_stacy": "536a0c2281f85a815fa8368ddf1f47b0e8fff1e8e11b17ead671422714027b5b",
+        "0010_narrow_tinkerer": "6013e6d61f1d948faf750696bdc040331d1f118c25d0fffc90702161a89dcbaf",
+        "0011_nifty_malcolm_colcord": "5738b3179208e075badc12b4d6e14b6bd994ce09a55beb477b34d69723d90392",
+        "0012_mature_sandman": "082602cb70f3937025472b8cbcfe737c212b946a1f139a5fe3b76c5998108765",
+        "0013_modern_lucky_pierre": "17de19e1002055cab5f5e5d40b46a3452a6adf2be5bfcc6b4bd7a8eff567e139",
+        "0014_thin_slayback": "3ee780034807d50ededa94ce11be19e922052b1559426d0a413c56a78af1c8bf",
+        "0015_nostalgic_wolfpack": "6aad12b3763084c30b3292d4cdadecf3b19ca55e80a2328ad9294fc4d19d6023",
+        "0016_equal_abomination": "abc7f98eed9dbb71bb95702aaac8845bce0ff8a27e84aeced3d0bf22f8ada4b9",
+        "0017_perpetual_paladin": "ef9771a210f457e83b0593afba134069b413fb6bbc4aec7b17be1f7a35e4d139",
+        "0018_add_zappy_coins": "82ccbd285af0ed563d3e15862603da3975202a383321403a3be1c45f0fbf06ab",
+        "0019_add_avatar_wardrobe": "33582e74948b4d76cbb16b2b409dd896d2150f8514fce504dd5cd0c3b3d55b82",
+        "0020_add_room": "aabca7c2f7170ed5566a25f2155d5f11cc48ae0778d636dba8cc94873335c43d",
+        "0021_add_missions_and_freeze": "0e0e537e4d7b5b61728b723fb83aed480dd56e7afc976eea60c7f64c160fc6f9",
+        "0022_add_league": "67c0850af907ff0fc50fe63b30142b0ebab3c5c1d6b75f75229ac4e3b6848c28",
+        "0023_adorable_warhawk": "8fdd0b00858f7a3465df50c1c990b5550e03feeba1777445d15711f90507ebee",
+        "0024_yellow_next_avengers": "251af14eb3378b467d28d9be00d5f1997564f7649d3ddd6b367105fce9ae8bc8",
+        "0025_add_certificates": "ba57658ebbc1930879c5326ec4e2735a7d5eee8516f97832c37fea6472b85ea1",
+        "0026_true_otto_octavius": "89ce20caa09057d0da8a91c742ce9fdcb1380c27c7ffb0ccf5294c773fc3a3c0",
+        "0027_black_black_knight": "028660a9b6fb9ed2c007fcd33d97258e4caabc378072d8ecb28edbef7cc18902",
+        "0028_futuristic_ezekiel": "7a28cf52e9925b645308f81185d7fe1160ca8e46aac3a13add5daedc6f84ee93",
+        "0029_daffy_plazm": "dcf226abc31916a710184ff95b1a30b7d2c5a7a657df08382825264b0dafca77",
+        "0030_watery_martin_li": "591fa63c521fcc6f730568eae72a50f83133703d2e19e13bae4c5ce9e08ac8db",
+        "0031_aberrant_hannibal_king": "cf02bdcc825311417e66efc4355f91c672c86e6af7d672fe8a20439f5daf79af",
+        "0032_zippy_runaways": "cc70b8219a8844f3c93ddff82d17edb6220d78e68c9516ac0743991dfe4e4c26",
+        "0033_third_captain_stacy": "8a94d81d0beb0f2dddfa0a2c5f0746706831775cd0fb122599dd560389d1190f",
+        "0034_thick_misty_knight": "cbdb532f9aa5fb81d4b4f982ab96d0844a9af8816ecaa2d01a1cc1a543831f82",
+        "0035_glorious_black_cat": "8bcf9476a321d3c66f5ccc8e37cf40728ace1f2366ed1824d9ee9c907b60acd2",
+        "0036_clube_activity": "e1032c51874364edc4282a6819041a9f79ae4c582f79e4ecdb8fbd09425d6e67",
+        "0037_mission_markers": "58694056258e507d26d05bcb10527a740514eb64e30073f63d565e68a1e7c906",
+        "0038_studio_retention": "207b1d6c61ada3472a207f39eaebf39ecf009c11d00fb4ea54272206ddd151c2",
+        "0039_needy_rhino": "74181e42398b6c75b3ea8c4984339cc0274b42e2b0b4ddbc9d2e3dab41c99e99",
+        "0040_solid_drax": "688dd73b91869a9435768f2efdb06afacb4261fde4b1ddd425ea10258bcaabf9",
+        "0041_free_wendell_vaughn": "0d85f5298b9e87e2ad1efef8b49592e5fcdee20aaa702a31c43abe5f5a4edbfe",
+        "0042_known_yellowjacket": "b1e6212e1c37fd05c4b83d2ef49749a9f0293209e25a60b00743b48b84361f03",
+        "0043_bouncy_the_renegades": "a9e7e45fe149c55d3a971e96abf61db8bf1086f9c16e30eb63afbb725ca4c9f2",
+        "0044_huge_ezekiel": "87f3184825b9fef707847d46fb79204eefc0978ccaf67114cadba21afc522724",
+        "0045_strange_marvel_apes": "9abe96e6527193b1ef8b24524d40fd8ac23f33453169aef581b6604cd585bba7",
+        "0046_light_runaways": "9c201c2ca3575ed03d3d8bd71b72dca268b3c852e8001629c5945a1ceed30316",
+        "0047_panoramic_jack_power": "deb460d6a0c0d0316be4fecf8d30914a9f390a0922a7750b9cb3873b4a5b453e",
+        "0048_normalize_creator_career_slots": "3c356c91f6346841a53d4791ee8c86ed59be2fdc847877c7d8509977fb4de3ca",
+        "0049_needy_iron_man": "fbd9d326b7a4d1e83a61eb274e455eb8abad10a2d685921a7f150bff4322177f",
+        "0050_teacher_thread_history_paging": "5e844ebbfbbb006548274438c69aed3d7f0fcc1faa5c7d89caf9369809ad21d9",
+        "0051_teacher_thread_staff_reads": "6ea00b73d4846737fb9d2dfdc790c7acf3154f0c86cc5a8f9a0e9e4b3b7b231c",
+        "0052_course_level_lenda": "4ad139f07d5110ab6e8269203ccac3439d86cd5cf0ea591337e536852c0a19b0",
+        "0053_career_slot_max_8": "c146a878b4c7ea52f99b6a80e41f44c9c0707ac9d323ef8c402d066d9cb083fd",
+        "0054_studio_zappy": "5efe21395a833ececd9161820ae2249babe9b6fa9f81a8952f159db696af2d8f",
+        "0055_studio_submission_reviewed": "652b12285e4fa57562f25617ed71caa39f2531b029a06eb7f200df60f9bfff33",
+        "0056_schema_history_baseline": "726a23625a88760a29ff069467bedaf64e26eb367c653418c572fd45a5ab2760",
+        "0057_zappy_reliability_schema": "d394f5e05aa704b6961046f0ec4ffa6c4344e7be195c522b0b3012cd33ee2f47",
+        "0058_zappy_reliability_backfill": "19c34048896dbd45ea2cb5bc6387e662ac886a7c076d61673ae4c378ba94a2ec",
+        "0059_amused_retro_girl": "b7f4a685089cd66e744c4a4b447aeef367d083ed815a5e035cb846adc9ad9d4f",
+        "0060_pensa_planner_v2": "5b2dd49bd800084f819a54f6e96357cdd6373ffa234dcd37a4306ddaa4745e9f",
+        "0061_clammy_salo": "a84d5ef2634ffa4433f324ca665a6b81573424b7a9f7e8555711024910c52db9",
+        "0062_tiresome_gladiator": "597e6f38a825074400b9e63ab84b1ec492afd2a4d4d0bb82c202c82f79f99a20",
+        "0063_deep_psylocke": "89e43d09a38ee050944861b810016a79fcde6b30f123c05a52677a70c89ed5fd",
+        "0064_peaceful_malcolm_colcord": "2d667baf75caf482a50ab9ddbde669411fef7daeb573e8856350d527cd129b54",
+        "0065_pinta_block": "b34c063a780dc7999030ad7492bd494a96775704f8d242e40c1b0fc14ffcc553",
+        "0066_wide_randall": "2719324090527133dd8fe0fd786e9f58b8aeeebe4ed2a4a215b3fa804db946b7",
+        "0067_creations": "fc19c50d55c7940ca385cadae745f3808a92b2f8ab817d872a7b0e85a50dde87",
+        "0068_account_deletion_cleanup": "a1caf2cec77ec2ce661827eef42fbc7afcf72f5234b9d7a822dd2f0e03146d9c",
+        "0069_creations_usage_idx": "52542373f556b77f44637e2f8c28acb85c51f4b0caf67d8b1edebb7f8748d5b9",
+        "0070_creation_parts": "05edc4e9d7fdec139df8c6f645d7306b12153a52793741115c2324d7cab56de3",
+        "0071_wooden_the_executioner": "ed5889b901a150b2092e916848c5d7fc2587c75b332218a6b42eb571b391200c",
+        "0072_molda_creation_tool": "9b8c4ba7131bedf98336e03dea1f274e79bd914e7d32f7c921047c3754004376",
+        "0073_closed_ravenous": "a07df8e56135b084b2bee640504dd950b530e0e8509508523d3e422def75ea45",
+        "0074_mission-reward-xp-snapshot": "2c6858d3f33fbc2aa424c8e2561eb8375041e7809faa5673b194b57d1812cdbb",
+        "0075_creation-format-version": "1cb01b4e773b0fe54b7df77a785da063b96b91d34fc4fa6d4d0dc925c2de1d08",
+        "0076_creator_practice": "d46e02e1a5918bddbc8062f8cb927af1b9d792c06b59a1cfb271af36f210d60b",
+        "0077_pensa_molda_destination": "dc6373bf1601cf6b6ecefabb0baa0424db2abce0fef095e31407d2e33c7de587",
+        "0078_aulas_interativas": "6f0d8b27a642a43da8881891efdce57c4d6f7bb678ae81887a7790800377ade2",
+        "0079_remove_practice": "725ea8329d12c8f6c7d4a4ea9ad9d46f08b62fd47ca7b074a9d6598db935c5a8",
+        "0080_backfill_lesson_sections": "f4d5b233afa0bb1d3357ec7f4cbe4662367ac26a619d3dfcc3e0303e60eda6ea",
+        "0081_special_inertia": "535caaa8ba50903f531b1ebc33d86274e588858a6a94663b9f36298c1612e7d0",
+        "0082_section_progress": "5764b7628bc264fa1c717987b5a17062872956cab7a1d33300df464c3fe4db0f",
+        "0083_bloco_dialogo": "6bfc978555c3999d0b54b2b3cdbfaeeaf70ce9196233543e9affa8ed95675f19",
+        "0084_kids_recados_evidence": "a1c2bf447425770e26a9ddf13d44374930c30fb42a9a5b1f953c60d1496bce1f",
+        "0085_explicit_section_criteria": "47984e43a2056778a8785bcc3c164a04ac313783a77643ddf87281238db2bc63",
+        "0086_round_captain_stacy": "598684ced554b5f31969f652f6963d7386b7d46bf8dc2eb508c58f44bbdb5f16",
+        "0087_married_sunfire": "706d0dde6bf1fe47b5bdfc7fab0218690b15eafe47546bf28287e7ffe73796ef",
+        "0088_profile_palette": "65dcbc91f3ce022b4f3d857702c7a3601597738d09e17b550a2229b14ac94bf4",
+        "0089_lucky_daimon_hellstrom": "1c3074fa2bbd3a8682a2098ae8c3d8b0eef00e12072d67f69c9199778257243b",
+        "0090_bloco_materiais": "f73fda97d8a1fba18f1302a51bcfb9c5894afa46e407f6ca696055ed74605d22",
+        "0091_mysterious_kate_bishop": "7125771b2b3caf6b667f882a2e2ea3edc6f809aa07fb96d1de6920586578577e",
+        "0092_notebook_attachment_backfill": "ebd56c80d65d4cd8daa4fc84839f8987b69ca4f2e96ceea9e1152b10d7e634a5",
+        "0093_ebook_attachment_links": "db50d0fa7bbc06f7e395cc384e15aae8c0c3eb9bfd331156baf71e8af0a86215",
+        "0094_medical_wrecking_crew": "1c470bd1463a539d8c3a6d3c27c2437e4d6c4bbc7e5f2bc8e1789efc6183834c",
+        "0095_brown_the_liberteens": "4d702c61b0cb77e51a629eef36f469c49ec9173540577ff1323b5926f008814b",
+        "0096_hot_talos": "6b0012d5309bd2bef62fb8ba22782c31942906f79c34797dce3031d54f8b7b79",
+        "0097_help_tutorials": "c7736be63809608844a30f4999a4c8531a23bce8dcbbb5877a767b19951bd5f8",
+        "0098_pensa_project_members": "a90f3c2200219c4ff292eedc0875054fffef5fde2df852e32b47ccfc7a10de9f",
+        "0099_video_before_activity": "cd4f5216ef638f622181fddfeae4679ab8b3fd8025c429794affdf7d9bb98514",
+        "0100_lesson_draft_creation_tools": "78e796fa24dc9cc48630df720175adb0ccc9c5d5ea16d8f0e1d92f86fae25211",
+        "0101_content_fingerprints": "aeec373386062616efe036d4bc0da327cb05f9f7b6f8259bec32e8ac6a00fe91",
+        "0102_live_workshops": "b48418528fa0383a8257039bf84849cd1bf0e49824394b5474ea58f73e61cc96",
+        "0103_live_recording_jobs": "af0e1b9c3c052d0e5ca4a160f3233c57d94f4a0882db600884a8d15f0fb93751",
+        "0104_live_replay_positions": "83b8efd840fb835301341cf2552d2dc91170ec5c11b90067db92e001bc8e608e",
+        "0105_live_materials_recording_commands": "3df785a2c1fee4af3af606930a1ac7808cd2cf38f59232ac7369da6c360ed5bd",
+        "0106_live_learning": "6e37a5ea7d0080599277dcd84466532181b0e767dc901439b526b39be3dd61d9",
+        "0107_teacher_message_spoken": "5c32366bf02bdec3758e226174cc32f7d73e4096ed674b986ccd1c5c81fa50c1",
+        "0108_pensa_journey_v2": "3750f1afd6f7a1b2bf9bcf9dc3d4d535d72b22d12fa9f73a4e6afcaa8cf9741a",
+        "0109_private_zappy_narrations": "4330535a92d55e4d58d0e2d3ecce4df2aebef6ec055fd7ca73f4619d3f71db2d",
+        "0110_pensa_lifecycle_cleanup": "38bf07530b8bbfaca832beb6ff92f1bd5720876649c8324c0aeda353a3cf6abe",
+        "0111_pensa_provider_budget": "82f39c46f0227aeddeb9f530541b008466d60f0a6b69584650a6360ee1fc2184",
+        "0112_live_recording_terminal_states": "89c03120a1f88aa1d46aaa55223e9bc911dcd17221fa4397da33219175d4babf",
+        "0113_course_modality": "e3fa6447eabddeadf7a3d5b40e45f2a2349c470e8ef5e2d016d2cae9fdfe149a",
+        "0114_live_course_cohorts": "14667775f04b247d4d9b13bed81c0ed177042c2ee3e320a920eef8387f2bf6cd",
+        "0115_pensa_v2_team": "1807e81c324caeb6e5b1a7d2f60cec22298d9940c168fa8639b6f04c341479b6",
+        "0116_groovy_shriek": "2edaeac626b620df4577a7d35fc72a5bbabc66f56de8021d0cdef7f8c32980a0",
+        "0117_absurd_jimmy_woo": "d1117496ac1b69f17691fbd53499a7f75bb40149b2c43b7d051bc785fa3bde76",
+        "0118_high_stark_industries": "3ddadea2260a3274f026385366ebcc4fe7c2976636efcb07eb26240a78ab3d43",
+        "0119_numerous_mattie_franklin": "39894e66e41818dc9ac954949f9a9bf8ddfc543307fe63fc9dc39adc37e98df4",
+        "0120_cool_the_fallen": "3172df0bc52125fc6694935ebc0a7c0c880e7a3c7b45550bb954dadfb0bd3649",
+        "0121_purple_taskmaster": "9c69fb1f88156945db4b5ac8114d8ff58a399acf26509cedc0478111a7ccc72c",
+        "0122_optimal_argent": "34b37819b7e30aeb2f87efaaedd50e8051ecc9592847f361baf7b13080a6866b",
+        "0123_steep_warlock": "6ef22681ab2b957aa7a8efdd693b460daa3b5eda59222bab8fbf65641fb68a3d",
+        "0124_superb_karen_page": "188b272afa10da51ee454159771df30c120216681cb5b7f5d834d6c8aa236b6c",
+        "0125_opposite_guardian": "43781597eb0fd10da5eda6c01d11fff422405c95c0cf4db5db48d60743e78270",
+        "0126_pensa_functional_reset": "5baaab9f3ef55fb7528db828e199408848dc3cb0855039e4d0f7bba0f2ba28f7",
+        "0127_pensa_functional_schema": "741ee404984058523c9432d9784833081c26733da03ffd6550f4c146dea3da43",
+        "0128_pensa_remove_documentary_workflow": "a16dd38967349c810c532be4abccb1c302dd747f1179e1b725dba17c92531570",
+        "0129_section_objectives": "782140a35a78a42766b3c4271e307c2008bb6f4dce540ac071001c6e24ab9560",
+        "0130_oval_trish_tilby": "3fa0a4a49acc48ebce873765af5616d92fbc6e6c16ead6286d92c6f961d87903",
+        "0131_adult_journey_policy": "bd67ac60ccd91d9fb192bffbc564b62859de01723ffaf05c0a34eb4c9f5b08ca",
+        "0132_useful_jigsaw": "8123cf81a73e52a6ea98376b00c86a2a35ccee7d38d3656316447d6d53690591",
+        "0133_adult_tutorial_library": "077304605b82a8cd9dbee8e91dd1d195926266e8d5c71777ff0fd6312b1f820f",
+        "0134_adult_ai_execution_isolation": "dd4c2b77520315f2873a17821f3750db1b9274f1bbda5ef9b1f9cd5c1b54db39",
+        "0135_freezing_madripoor": "6f9e5c3422d04cf5c6d01d2f606c5850f5a43892de982d7b2dd744e79fafe8bd",
+        "0136_kids_journey_policy": "c16be823969b8d7bcc68cba91b2a2f9e9269d43f6888183eb6ab43aa1a632a7d",
+        "0137_auth_capture": "e62c0570652fe20df22a2f682e2ca0e80bd31aa69a8e80bbc64395b4a502c60c",
+        "0138_adult_journey_reached": "6cee60275fb3714bc2de540a840558485ff39c7396120e526a34f7e4b71728e1",
+        "0139_creator_journey_masteries": "0fc0e317a4f0b53cfc5f97e9b747184280ed5bf2b6dd36898b80281b0f92557c",
+        "0140_adult_molda_curriculum_bands": "9dbb66e373b43611be57587532eeabb08923938c49a3be8649281f027adec94f",
+        "0141_arquipelago_coin_sources": "79b3f5f20a052ecc5da13486beda5bfe92e030095fb4f62dbd13a8f0f50280c8",
+        "0142_arquipelago_gallery_adoption": "2cebdcb9cffd1ad8d7bb89acfe16488e9f79d192b997a4bbb5cb0d800ef5ef72",
+        "0143_module_animation": "d8df77b8ccbc20963e4aeb67ddfcd839d2624c18b06dc04be4002c4594e75419",
+        "0144_retire_module_rive": "0fd650eea3acf8fe4088b83e888412c60c776f70c61faf7f3d283ae99a0158f9",
+        "0145_archive-course-curriculum": "bc9380283fda2d799d4d9ffefe3152b58d3b1c7e1b7ea1268efed672fb4454e0",
+        "0146_course-publication-jobs": "3839f5ec3aa9f537ceec8e50f6eadb697dc41091abdea1ff00a9a512fe81f835",
+        "0147_course-publication-knowledge": "5a8233722337dfe3cf95415178f7a4c160fe49b8a2cbe76eae684908038a7e48",
+        "0148_course-publication-promotion": "342604e77fe71d7237f3469562a729cf19533eab9b965b81b107c0f11ce268f0",
+        "0149_morada_house": "a2ea07bf07b81d9c4993c6f997c8cb2ab6f2660fd22af32e0a210fe9ae85652d",
+        "0150_course_learner": "dacd3893932bfc1b3c814a501c207bda19183ee3834235780909cb31e68e6579",
+        "0151_cenarios": "3a5c71100074a7e0e42bf08d88fe372ab39fcb003f668c635b88d62714f930b4",
+        "0152_young_nomad": "adf1fcd58c087ec7bddcd866759495c2f1d3e144b68df2c739ee8696074aecd5",
+        "0153_silky_the_hand": "232b67586430c4e43a82930206c6fd115a8fb12ecfa8d0e98d54aa6c53bb4528",
+        "0154_cloudy_the_twelve": "79a883b3d456c6433878e041cf4e9ebbadd0f8d94986b47452a059116a9814db",
+        "0155_sour_vector": "bf1b8d06daaf58e7fae5b8808620afe882692a8987a3705ac9d2a35e92a2a152",
+        "0156_hesitant_lorna_dane": "4f31c50fb78a3dc15d1f92a05c3029f706847e04a05eedb626b1aed92d843d39",
+        "0157_tiresome_shen": "1f281b7007fd36522e76a835c68fd3615062e79ebba484d104c790b105c915b3",
+        "0158_fluffy_maggott": "2467f425f74f9e69c3eb211fe312dfc33bee4900ea2b3f5b7784a47facae044c",
+        "0159_wise_lady_bullseye": "26dc7f0f972035be3c82a7d2536afea30170d3af53a9dffa72b1ccb4f9192d3f",
+        "0160_flaky_marvel_zombies": "0dcaa7cdb1db30df0e2f512892baae57c7edf3cac212cce0feb7f3ba47926ee6",
+        "0161_lonely_zemo": "adfa7a9fa6d5f0da1f6358fb3bcac16a121b82b62670e32af0f6abdfcb60160c",
+        "0162_young_roulette": "ffae26b44da204ddd050dd2c1f0a454cab4986ecfad057a675009a016fe21748",
+        "0163_commerce_blocks": "748bd022cdde74469c72188515552ffd9c8595eab28f4d9901943fe17733f591",
+        "0164_cenarios_publicacoes": "83706a61d1478847376fb42adfcfff7d808e351d139b1a087114e0cd05c77286",
+        "0165_cenarios_blobs_saindo": "c20542c6dd59b3ddd126c654e80178bdfe0fa3f85e966afd69ea1a13af11334d",
+        "0166_pinta_inventory_floor": "d383877c7707737cdc4548abf510720ddfcde87d06b663e964d543577e8f34c1",
+        "0167_backfill_pinta_inventory_floor": "058a9542efa306d47c96603da7ef320d76c47107355eb8b767cd13c6139da089",
+        "0168_pinta_causal_units": "807fed01b4971f8d9c74b1802351b1266268d1c0d6e46065bb0c956168d1b05f",
+        "0169_pinta_causal_object_retirement": "790edce8e1f272b6b28e88b5a4a7d1a60e8c92932d6c9d132582ed76afdd7f38",
+        "0170_pinta_causal_writer_fence": "5ffd334905cb8fe4cb2bd5b340d4d1cb7340133e487927d51841724bb16a0a3c",
+        "0171_pinta_palette_write_authority": "b4ed94ecf8e5e4f2be4b61c485d2b5d0fe0045fd1b96a50b014e389a38014cab",
+        "0172_pinta_palette_write_fence": "11925676080604587b6ab2702af9aa6791e9508fac9962c6bf6583d8f96898c8",
+        "0173_studio_sealed_readers": "7af3b80748d44e8bda7284bcde768bf993e38256fd86e5f1559ef36305e8c7f5",
+        "0174_studio_sealed_writer": "781957f19c88cc0a7ab77a2ae65bc0aed3fb4ec356edd4e3cfe06cb74b8aef8c",
+        "0175_studio_sealed_writer_fence": "9c03a417c47fec73da6388c9c5f8d1ba4f29e65cc235377826fca03750006316",
+        "0176_pinta_recovery_help": "1af88396b166b2625de93b8d32d67c4d198633dda825cf1a81d575603ddb1877",
+        "0177_parent_controls": "c0408ecd7c6b8bdb9b5c337bf204d0a0985c7c0b4d2c6c4c53f2ec5bb4b5867c",
+        "0178_usage_time": "b6036d1c604d504f0dc8ff6144479ee48ec6ba4273bfbd9074913fb23a7c7e30",
+        "0179_molda_block": "2797d91acce2e1b2f8ad02b0408c2addd4657b59f253080f1002cadabe7aaef1",
+        "0180_lesson_sets": "15a4acb909790b4c8eb84f378547e11a66f45e46e960b01c15ac8728597bb563",
+        "0181_ambitious_nuke": "501c903ab575c91550b2523941f2a61d94183929d60000646e69dec4f244320b",
+        "0182_charming_rocket_racer": "aef67314892be5c332fcb9c8f2a2717374b4fca9352fbc02175655f55748ba61",
+        "0183_wise_lady_mastermind": "c9592cc4588be07d84f81c4206c89db2231074958ad18a888a819bd69a4591d6",
+        "0184_certificate_workload": "d3a454a6de42f718ad80e805ac3aa805523742ba04ec441c9b4a8890f679b3e6",
+        "0185_heavy_prima": "0821025025f242db2d1f5c44c82255c5baab5f2cce4c9ed46a3817a42601e5a6",
+        "0186_third_fabian_cortez": "e440350d43044cac89299c08768afce578303415b395970a45e4fb50cceca3f1",
+        "0187_perpetual_energizer": "252ea5a3ec31d6c967d95f219c0c02ca7e52ce671b14d82665e681180a43e3e0",
+        "0188_dry_solo": "f3b1416ce078c706bc5bbde89378d335653844c8b8026c0906be3423667166eb",
+        "0189_harsh_peter_quill": "318d9ea4f4d8978330700cfa8b8741f157ad45ff402acf29f987efb44428cec7",
+        "0190_thankful_baron_strucker": "52724ba9e1342b498ed519fb47f7335af6daea51e9f63df9e1644a9561d18c1e",
+        "0191_clever_sentinels": "dfb5358e8bca242e67b10127e009f5e1458b2c5df1d0716244ce2e6c76a2eceb",
+        "0192_cooing_master_chief": "621e8c77546e6772a76b1ae1d3c4d59f3d48b98aa11a95dfe2965b44594b3857",
+        "0193_past_santa_claus": "bf13b8ff9c6347bc5f890e141439d68bc30b25ee5627857c41e60ef9e638be7d",
+        "0194_conversation_source_drain": "728c475ec636e8b360b7c2dc1e219f123e73e641cdde1a1e4e08f77826a27525",
+        "0195_silky_toro": "d7fd02dd484aee2b17bf63660b263a66e7b8b848966bbcd76971028987c9f7d2",
+        "0196_wet_machine_man": "7686ae9f75f99ab8e4e2db7fe1e2dfdca7be55422874ddfa1c2db2210a98dd40",
+        "0197_cuddly_mysterio": "94e1406871966bc92da66a2eee2f2289dee92e0c4d53b246eec4c093c1dbb4e8",
+        "0198_orange_joshua_kane": "ef5c1c323feda5023bfbd2fc60b89fb590e0310c43e4e4375ddea86ae10609fc",
+        "0199_aromatic_whizzer": "b827e91ed972a4669c4f0b6d1270743afb8749af696046f5ca795b1f7796fc24",
+        "0200_clean_tomorrow_man": "058f9e57177669d7eb927560768130d85f82c28e705e78f33e11d7b7301ffa5a",
+        "0201_watery_raider": "99a17bf8ad079fdfe589cfee7cf0a590f342fca33bc580c87c9b479a67d36ff1",
+        "0202_talented_loners": "07a2220e2f08fc36a54102453fdd38fb81a1cbaa9aba1d8f700d140eef510384",
+        "0203_medical_goliath": "65804e17695b85fbabf85967a9e3bac64c4f1f0f3d08de4f8362ae4819b83fda",
+        "0204_naive_sphinx": "ed19b16c28e32d60adc432b7ec26e80a9b550bcd7b4e48418e46e2a8e4aafa83",
+        "0205_soft_jocasta": "bf450959a5399be7c1507e1234c649463f213eb6023452d35eeb02631a8e27f5",
+        "0206_milky_microbe": "b52640f57f5232ce68b7e0d00cca1fcbcc716c1f6d5fec6225dfbd4dba68cac4",
+        "0207_mute_kronos": "90a2560d339081d87689145ef1474d8d65eb3d981238123d7b9ac4c896b35c09",
+        "0208_kind_angel": "b2d5f408075edcf954ac5d206cc50029f3d2f8730e2ac94b004894ded4809a88",
+        "0209_wealthy_gideon": "5b1b7704afc6eb36a2e931ddc2dc68e2918a356f7ee0187acfcdbdcf9d0503fc",
+        "0210_loud_rhodey": "7a1602f0d924233646587163fc2e8fe53ecb5d4e0e48d5bf518b510c5fb440ee",
+        "0211_silky_captain_stacy": "1ef5a90acd252306d289c1fe9d412f105899c58925d1f3deee8c9b9b77f6e327",
+        "0212_purple_stick": "9edf4699af8652e728e8086eeaecea638a9164c0148c3c3ef08cf5717449e029",
+        "0213_conversation_adult_erasure_guards": "87b56535988bfdff3fbf1a2d0606082227124b758f00943d1d207bc75f75e6b5",
+        "0214_silly_bug": "22d12e9183e6c0243b4d26264efa38c35f8f320c2ce4743ba7148932c986c062",
+        "0215_chief_glorian": "facaf06b1317a1545f8a5eab45ef20f878fbd1551a992d9e329532b527d31e04",
+        "0216_salty_stingray": "9a2294e511f71b87ef30a9496d5524f2176fd6e07bd8d2bb3286d7cb47b35f74",
+        "0217_powerful_valkyrie": "d32df00bc26861e77e3e51a0749271d7bb39241899e975826c2b0fc33b47e11f",
+        "0218_special_madame_hydra": "e0ea7302b27f9a9e00fe8a6715f298b04fdffa96e8bcf9c8684f94bb2b082562",
+        "0219_creation_source_guards": "464e5210a60d0107db64d03cef9cb789044522ebb366f141e5d139a257eb2202",
+        "0220_creation_protocol_subject_guards": "dbc9a3be1a2fd421169550e80d7626d4cd34d9c221f71c2b756cf1f6e33c56c6",
+        "0221_ordinary_luminals": "ae9c2494116d7b315e5739c23942e40aa96de502a943d4acf7aa549e05e2abde",
+        "0222_flashy_slipstream": "83621f4f9c989d749be9e9bd28d1de64fa568d15f91f43e1d08b7f8005cbbb1c",
+        "0223_creation_generation_immutability": "8e78da94a6402f6b366e69998245d6530463d622327071e58bf6d2d554490e00",
+        "0224_wide_madripoor": "40911ad4b1d7b52305fa5314db98d1a2a5b6001334147f7135d77ff89d94f360",
+        "0225_peaceful_william_stryker": "b52414567eed30c9f0222ed2468f952815cdb3ad12c76a70f06948dc71001d86",
+        "0226_broad_green_goblin": "1a92ab444f1d2187d5b6b26c8960cace98763eb4bf1a5d1fd79da01583ac14b1",
+        "0227_kind_black_panther": "d0819ddc81976437e4216a2b4f35fa296ffbda50cf442ac557939a29605a9ffe",
+        "0228_rich_juggernaut": "73754dc168d9b3330f42a95003e915800cb0b2231b43766c416a81d22c7214cd",
+        "0229_slimy_mikhail_rasputin": "0706251675eaeb04b8db0e664d4322268f21fb00e78c4e3cd524ac5593f9e4d6",
+        "0230_open_rattler": "ef287625c38dec661df4fa0667ee188ac69f48c306a2d5689b5eb173e2afcfa0",
+        "0231_subject_domain_origins_immutability": "914640bcf4b6758abbbf6053f875dcbcee62bc9ec8d9ea6c665ce064e35607f9",
+        "0232_many_logan": "92b60a0ed0b3d907c9191bf974e72329299e117a48f3fbffa6fff5afcdea5a52",
+        "0233_creation_source_cut_guards": "d6c0b963932c084ab420a6d6a0a7b0fa798d93d380fdf730ca176b95ca12c630",
+        "0234_activity_player": "60d96b14e640407e14c29d9db89fe5182ef394ba9946a49d1f65629c2ec9dc28"
+      }
+    },
+    "payments": {
+      "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations",
+      "sources": [
+        {
+          "tag": "0031_paid_period_recovery",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0031_paid_period_recovery.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0031_paid_period_recovery.sql",
+          "sha256": "0a9f110cdd666b40fb81534608aad0ab50981a9a3ccb9c63c072ab25ee3d38cb"
+        },
+        {
+          "tag": "0032_entitlement_source_snapshots",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0032_entitlement_source_snapshots.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0032_entitlement_source_snapshots.sql",
+          "sha256": "20585b9ac0776ec967ea337db8a2789de731ee2433ac9d146b87387136825863"
+        },
+        {
+          "tag": "0033_entitlement_source_guards",
+          "kind": "custom",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0033_entitlement_source_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0033_entitlement_source_guards.sql",
+          "sha256": "82471bdc35ee9c9ae499f044556ca7b85e8fd7af3f1ecb2bef391cbd6551d6af",
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0037_mp_familia_entitlement_source_guards.sql"
+        },
+        {
+          "tag": "0034_provider_creation",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0034_provider_creation.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0034_provider_creation.sql",
+          "sha256": "0f43fff8656af1b68541abbd0ebc18b6565b667f2565c352d58c8fedc259e3f8"
+        },
+        {
+          "tag": "0035_provider_creation_guards",
+          "kind": "custom",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0035_provider_creation_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0035_provider_creation_guards.sql",
+          "sha256": "c85cac15fdfee5d03f617ee445474e3c6964a7a2cdacb25be1f1be24423baa78",
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0038_mp_familia_provider_creation_guards.sql"
+        },
+        {
+          "tag": "0036_reconciliation_read_schedule",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0036_reconciliation_read_schedule.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0036_reconciliation_read_schedule.sql",
+          "sha256": "25e24b5549ad16674b543cb4c53422ec0de2debc256db129651aef71bec70bcf"
+        },
+        {
+          "tag": "0037_provider_source_identity",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0037_provider_source_identity.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0037_provider_source_identity.sql",
+          "sha256": "a8a715175aea575280f73d881d324f8891f88e748c3a805eea2edab266a43071"
+        },
+        {
+          "tag": "0038_provider_notification_receipts",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0038_provider_notification_receipts.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0038_provider_notification_receipts.sql",
+          "sha256": "432aefc7b632c8b2b24bc7035422794cf761764b074e60340c03013286125e73"
+        },
+        {
+          "tag": "0039_provider_notification_review",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0039_provider_notification_review.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0039_provider_notification_review.sql",
+          "sha256": "8af0cc5ddbd96993ba109d1874f32ed1b5d0693898406855bebfc392b3e52fd9"
+        },
+        {
+          "tag": "0040_provider_notification_pix_targets",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0040_provider_notification_pix_targets.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0040_provider_notification_pix_targets.sql",
+          "sha256": "9dd9cddb34f48296ec9bbfcebef24a0ae0197cb891d4cda6e7d347b1bad00047"
+        },
+        {
+          "tag": "0041_provider_financial_review_guards",
+          "kind": "custom",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_provider_financial_review_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0041_provider_financial_review_guards.sql",
+          "sha256": "79fc118ee2d5257fd2752c497fa0669c97e45f2692c161b25da0793a50a1fdaf",
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0039_mp_familia_provider_financial_review_guards.sql"
+        },
+        {
+          "tag": "0042_initial_subscription_payment",
+          "kind": "generated",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0042_initial_subscription_payment.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0042_initial_subscription_payment.sql",
+          "sha256": "e93344bb4e70654219e9e77a80d3f0306967f405d607ea1400bb422fdc140a8f"
+        },
+        {
+          "tag": "0043_initial_subscription_payment_guards",
+          "kind": "custom",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0043_initial_subscription_payment_guards.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0043_initial_subscription_payment_guards.sql",
+          "sha256": "42c1ce40987debb857ce63cb8e076d9ed276c91a1e1b6383d0f7b2fb8ecde746",
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0040_mp_familia_initial_subscription_payment_guards.sql"
+        },
+        {
+          "tag": "0044_financial_initial_payment_head",
+          "kind": "custom",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0044_financial_initial_payment_head.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0044_financial_initial_payment_head.sql",
+          "sha256": "ac68d6c4710deebd932d38a021411db734f3b4032dd716fbe615af1c12032de6",
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_mp_familia_financial_initial_payment_head.sql"
+        },
+        {
+          "tag": "0045_financial_credit_destination_binding",
+          "kind": "custom",
+          "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0045_financial_credit_destination_binding.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0045_financial_credit_destination_binding.sql",
+          "sha256": "703435d36d41ae4f37ab34311f25c0b3350f93f4719e7c26d78e84447e8f40aa",
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0042_mp_familia_financial_credit_destination_binding.sql"
+        }
+      ],
+      "generatedDelta": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0036_multiplayer_familia_integration.sql",
+      "preservedRemoteJournal": {
+        "version": "7",
+        "dialect": "postgresql",
+        "entries": [
+          {
+            "idx": 0,
+            "version": "7",
+            "when": 1780360354282,
+            "tag": "0000_far_ego",
+            "breakpoints": true
+          },
+          {
+            "idx": 1,
+            "version": "7",
+            "when": 1780568444417,
+            "tag": "0001_brown_marvel_apes",
+            "breakpoints": true
+          },
+          {
+            "idx": 2,
+            "version": "7",
+            "when": 1780657520492,
+            "tag": "0002_dry_nekra",
+            "breakpoints": true
+          },
+          {
+            "idx": 3,
+            "version": "7",
+            "when": 1780661780965,
+            "tag": "0003_lush_vanisher",
+            "breakpoints": true
+          },
+          {
+            "idx": 4,
+            "version": "7",
+            "when": 1781281907859,
+            "tag": "0004_jazzy_changeling",
+            "breakpoints": true
+          },
+          {
+            "idx": 5,
+            "version": "7",
+            "when": 1783690408953,
+            "tag": "0005_wandering_random",
+            "breakpoints": true
+          },
+          {
+            "idx": 6,
+            "version": "7",
+            "when": 1787006040528,
+            "tag": "0006_salty_plazm",
+            "breakpoints": true
+          },
+          {
+            "idx": 7,
+            "version": "7",
+            "when": 1792801622729,
+            "tag": "0007_subscription_operations",
+            "breakpoints": true
+          },
+          {
+            "idx": 8,
+            "version": "7",
+            "when": 1792802396118,
+            "tag": "0008_subscription_cancellation_request",
+            "breakpoints": true
+          },
+          {
+            "idx": 9,
+            "version": "7",
+            "when": 1792803384066,
+            "tag": "0009_subscription_cancellation_queue",
+            "breakpoints": true
+          },
+          {
+            "idx": 10,
+            "version": "7",
+            "when": 1792806475845,
+            "tag": "0010_subscription_recovery_cases",
+            "breakpoints": true
+          },
+          {
+            "idx": 11,
+            "version": "7",
+            "when": 1792807155011,
+            "tag": "0011_subscription_recovery_policy",
+            "breakpoints": true
+          },
+          {
+            "idx": 12,
+            "version": "7",
+            "when": 1792809676477,
+            "tag": "0012_subscription_recovery_notices",
+            "breakpoints": true
+          },
+          {
+            "idx": 13,
+            "version": "7",
+            "when": 1792810582043,
+            "tag": "0013_subscription_operation_fencing",
+            "breakpoints": true
+          },
+          {
+            "idx": 14,
+            "version": "7",
+            "when": 1792833885620,
+            "tag": "0014_subscription_cancellation_audit",
+            "breakpoints": true
+          },
+          {
+            "idx": 15,
+            "version": "7",
+            "when": 1792836450471,
+            "tag": "0015_subscription_recovery_admissions",
+            "breakpoints": true
+          },
+          {
+            "idx": 16,
+            "version": "7",
+            "when": 1792841171537,
+            "tag": "0016_subscription_cycle_access",
+            "breakpoints": true
+          },
+          {
+            "idx": 17,
+            "version": "7",
+            "when": 1792841681579,
+            "tag": "0017_preserve_subscription_failure",
+            "breakpoints": true
+          },
+          {
+            "idx": 18,
+            "version": "7",
+            "when": 1792842404851,
+            "tag": "0018_subscription_retry_terms",
+            "breakpoints": true
+          },
+          {
+            "idx": 19,
+            "version": "7",
+            "when": 1792844903192,
+            "tag": "0019_subscription_period_confirmation_audit",
+            "breakpoints": true
+          },
+          {
+            "idx": 20,
+            "version": "7",
+            "when": 1792854574917,
+            "tag": "0020_pink_loki",
+            "breakpoints": true
+          },
+          {
+            "idx": 21,
+            "version": "7",
+            "when": 1792858595003,
+            "tag": "0021_amused_naoko",
+            "breakpoints": true
+          },
+          {
+            "idx": 22,
+            "version": "7",
+            "when": 1792862218524,
+            "tag": "0022_tan_hitman",
+            "breakpoints": true
+          },
+          {
+            "idx": 23,
+            "version": "7",
+            "when": 1792864670384,
+            "tag": "0023_normal_scorpion",
+            "breakpoints": true
+          },
+          {
+            "idx": 24,
+            "version": "7",
+            "when": 1792867300579,
+            "tag": "0024_dusty_paper_doll",
+            "breakpoints": true
+          },
+          {
+            "idx": 25,
+            "version": "7",
+            "when": 1792867325777,
+            "tag": "0025_subscription_paid_cycle_history",
+            "breakpoints": true
+          },
+          {
+            "idx": 26,
+            "version": "7",
+            "when": 1792869908104,
+            "tag": "0026_curvy_namor",
+            "breakpoints": true
+          },
+          {
+            "idx": 27,
+            "version": "7",
+            "when": 1793005686390,
+            "tag": "0027_business_audience_expand",
+            "breakpoints": true
+          },
+          {
+            "idx": 28,
+            "version": "7",
+            "when": 1793877999977,
+            "tag": "0028_first-charge-pricing",
+            "breakpoints": true
+          },
+          {
+            "idx": 29,
+            "version": "7",
+            "when": 1795943637529,
+            "tag": "0029_plan_change_cancellation_origin",
+            "breakpoints": true
+          },
+          {
+            "idx": 30,
+            "version": "7",
+            "when": 1795979152882,
+            "tag": "0030_bright_gideon",
+            "breakpoints": true
+          },
+          {
+            "idx": 31,
+            "version": "7",
+            "when": 1796153426414,
+            "tag": "0031_blushing_synch",
+            "breakpoints": true
+          },
+          {
+            "idx": 32,
+            "version": "7",
+            "when": 1796158568847,
+            "tag": "0032_wild_vulcan",
+            "breakpoints": true
+          },
+          {
+            "idx": 33,
+            "version": "7",
+            "when": 1796199663743,
+            "tag": "0033_purple_sway",
+            "breakpoints": true
+          },
+          {
+            "idx": 34,
+            "version": "7",
+            "when": 1796210278493,
+            "tag": "0034_wide_wither",
+            "breakpoints": true
+          },
+          {
+            "idx": 35,
+            "version": "7",
+            "when": 1796211468352,
+            "tag": "0035_cultured_epoch",
+            "breakpoints": true
+          }
+        ]
+      },
+      "preservedRemoteSqlSha256": {
+        "0000_far_ego": "263ef3e331104ba5fbb16d54132d4490ff0412369200455a15aaaa185ecb589d",
+        "0001_brown_marvel_apes": "dd37bd139141922921667ea7465e29f2281ecd20edc26cf3cc1771658a14fdb1",
+        "0002_dry_nekra": "b5cc99986a96aa63509fe2f718c54072c4d25225d4e9c5ae52eb7a899e68ce8c",
+        "0003_lush_vanisher": "9c79e747f2ed21134f5fdd77cd95cb8e539220edfddeff4f96a67c9130c460ec",
+        "0004_jazzy_changeling": "3739e6fe6d2ba134a74577ae110212ecee2427caf57c7e85fbe7ed156d3ccfd3",
+        "0005_wandering_random": "936ea09194bc92534fc5f2ad9e2cae45085e013330986f680c282ee8407c24c0",
+        "0006_salty_plazm": "57eccc903c1bf259eb38b3ee7626fef1e122c1996ff984995fbec341917f61ae",
+        "0007_subscription_operations": "4d91dcaed53bafc4361c8c92041a66e7c6fd2082b8dc281f5f9e5b3972c4e056",
+        "0008_subscription_cancellation_request": "781c06ddfc17ca9e3718ac9f43ddf3be3cc1dc104d450abfec545a6f66f9d59e",
+        "0009_subscription_cancellation_queue": "c051a24b70a9526d69014dd6827b36c537ebf4607839eed38182b5a1c60b6b9c",
+        "0010_subscription_recovery_cases": "87cd6ffa5717811a3189efdf420d5765c5a707076cd6f907dd793e570d01ba20",
+        "0011_subscription_recovery_policy": "ea486717c89a4443ca5f729856cd2df850a103047b9ae91b698890a4f21ab7c7",
+        "0012_subscription_recovery_notices": "dcef1d8f02e139e5d5bfa29de654c1975d974260c5d63d3c3c318f222e4ad594",
+        "0013_subscription_operation_fencing": "dca137b3459b6afc462fe0cb31824f522223183767972baca08c1a3a0ae30cfe",
+        "0014_subscription_cancellation_audit": "2315932d86d370e22ac13017c5d71fa34f0f619112934277f3331179bb467af4",
+        "0015_subscription_recovery_admissions": "999a18a7d993f0076f41c4f0cea35682e88b0cc4575f264e93ced52504d6efc6",
+        "0016_subscription_cycle_access": "31df2ddbc6cf98e5253abf368ccc804a3e64457c86baac545029ccb1fab8532f",
+        "0017_preserve_subscription_failure": "35afae5876dfbd6595dca81a952db18f005e640149dbf822461ac84e653516d2",
+        "0018_subscription_retry_terms": "165efe715853ab8fa9be6705fe3aed55773f753ece6a86006dc28f8b6e96b938",
+        "0019_subscription_period_confirmation_audit": "0f712755a2669b245c456be62af5c46aef206878e45fc7f50db97b0b9c6220cc",
+        "0020_pink_loki": "7ee72305d1b74b54e1531801b801e93fe62b89412cd373c2ba6892d59b95a9c5",
+        "0021_amused_naoko": "468cb045c3020df9b58b815b03756440a8c3be1cdf995767f1d8093af4d58a61",
+        "0022_tan_hitman": "fda0da43117d9d4d2b6d2b847d55dbddae19237704fe8237e913e0ef7cb36e60",
+        "0023_normal_scorpion": "b6068faa2139809f8c7f4cce227f60af0562bdbbc1de5cc840de2f031ecfbebf",
+        "0024_dusty_paper_doll": "bedc815c2467323cd0bf02fb427987c179f9c2397b83953767bc73585d43a75d",
+        "0025_subscription_paid_cycle_history": "aaf7b265cdf51446dd61f45ad8b6707e696029f07e942f03e163a1422825b93a",
+        "0026_curvy_namor": "486e6d4eba1c05629b2b8b688d7c6654ef4adeb836fd2ba3dbe6da8efc5bdfa8",
+        "0027_business_audience_expand": "93f6bbb26ba818eae4e22269e8b2f6db489ba2340de4cf299881cb9e522ca3d3",
+        "0028_first-charge-pricing": "e882f8c53a9a33f905d8cf37da3b524641024ff68a4fa9405bc14faa9b1f56a0",
+        "0029_plan_change_cancellation_origin": "022681f5ea435edb4f8449cb0759c80ebdc3dd4ce74d8d2c70469ae71e28a29c",
+        "0030_bright_gideon": "21f5f84e0145a999072a41b5670f614eade3de92fec0539161286f146922cbf9",
+        "0031_blushing_synch": "abe64e13e64a039f618a731b0119121b91cb18939c6f9230c7af388ec8f9ba71",
+        "0032_wild_vulcan": "bcdb2490c15c0233b82f95e68a621e953f29cbc12d5a422bcc198af9442cd7de",
+        "0033_purple_sway": "8ebe9963a12f08bf35bd5f6b0a1dd5657d87cbb851d508cf11e47b534d868deb",
+        "0034_wide_wither": "a4eff6d8e0952765f51c1300f45c11d7c2ccc9fcf05d4d9a6e25849831bafe05",
+        "0035_cultured_epoch": "368ce2ad571f3d1d1bcc01db4dc2fd5e8fb942a590e26880d6b09d30ffe54512"
+      }
+    },
+    "funnel": {
+      "path": "packages/funnel/src/db/migrations",
+      "sources": [
+        {
+          "tag": "0026_accepted_purchase_contracts",
+          "kind": "generated",
+          "path": "packages/funnel/src/db/migrations/0026_accepted_purchase_contracts.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0026_accepted_purchase_contracts.sql",
+          "sha256": "f4210d3d05b8d69432c69de428cc58c6aa6406ebec328f25bcb9354994f0459d"
+        },
+        {
+          "tag": "0027_accepted_purchase_payment_links",
+          "kind": "generated",
+          "path": "packages/funnel/src/db/migrations/0027_accepted_purchase_payment_links.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0027_accepted_purchase_payment_links.sql",
+          "sha256": "5804c09182d021305c0dedd07269405f9b23a8b5260ad037ef2a0ad8d07e8243"
+        },
+        {
+          "tag": "0028_accepted_purchase_immutable",
+          "kind": "custom",
+          "path": "packages/funnel/src/db/migrations/0028_accepted_purchase_immutable.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0028_accepted_purchase_immutable.sql",
+          "sha256": "666743ebd00db7cefaf8f7832f9cf9079ebe4c310c4a7578707b5e27664332f1",
+          "reissuedAs": "packages/funnel/src/db/migrations/0032_mp_familia_accepted_purchase_immutable.sql"
+        },
+        {
+          "tag": "0029_accepted_purchase_invoice_guard",
+          "kind": "custom",
+          "path": "packages/funnel/src/db/migrations/0029_accepted_purchase_invoice_guard.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0029_accepted_purchase_invoice_guard.sql",
+          "sha256": "1797dd7aebda4a2a6c137ff448e1ba7504f0c780cb545cd5c70bfb5dabbcb73a",
+          "reissuedAs": "packages/funnel/src/db/migrations/0033_mp_familia_accepted_purchase_invoice_guard.sql"
+        },
+        {
+          "tag": "0030_accepted_purchase_buyer",
+          "kind": "generated",
+          "path": "packages/funnel/src/db/migrations/0030_accepted_purchase_buyer.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0030_accepted_purchase_buyer.sql",
+          "sha256": "5f5f1565ec635c9b2ead64dcab3edc3ab2286c2ca337defc9155b358fda5ea07"
+        },
+        {
+          "tag": "0031_accepted_purchase_buyer_immutable",
+          "kind": "custom",
+          "path": "packages/funnel/src/db/migrations/0031_accepted_purchase_buyer_immutable.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0031_accepted_purchase_buyer_immutable.sql",
+          "sha256": "18e64eb8e792dc086e64e6f42fc8905e1a0a3a80ddf473c62a213d2ac4768be6",
+          "reissuedAs": "packages/funnel/src/db/migrations/0034_mp_familia_accepted_purchase_buyer_immutable.sql"
+        },
+        {
+          "tag": "0032_accepted_purchase_cycle_coupon",
+          "kind": "custom",
+          "path": "packages/funnel/src/db/migrations/0032_accepted_purchase_cycle_coupon.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0032_accepted_purchase_cycle_coupon.sql",
+          "sha256": "2f2f05187c9a8c6136db90a0930a6c9ac80a0f382ad037c9313a75c92792237d",
+          "reissuedAs": "packages/funnel/src/db/migrations/0035_mp_familia_accepted_purchase_cycle_coupon.sql"
+        },
+        {
+          "tag": "0033_authenticated_purchase_buyer",
+          "kind": "custom",
+          "path": "packages/funnel/src/db/migrations/0033_authenticated_purchase_buyer.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/funnel/0033_authenticated_purchase_buyer.sql",
+          "sha256": "190df2a454eb21c235de27f531de3996efbaeaa7b26465aabc1ad5f9ca9fdd81",
+          "reissuedAs": "packages/funnel/src/db/migrations/0036_mp_familia_authenticated_purchase_buyer.sql"
+        }
+      ],
+      "generatedDelta": "packages/funnel/src/db/migrations/0031_multiplayer_familia_integration.sql",
+      "preservedRemoteJournal": {
+        "version": "7",
+        "dialect": "postgresql",
+        "entries": [
+          {
+            "idx": 0,
+            "version": "7",
+            "when": 1780262307908,
+            "tag": "0000_glamorous_black_queen",
+            "breakpoints": true
+          },
+          {
+            "idx": 1,
+            "version": "7",
+            "when": 1780359995174,
+            "tag": "0001_brown_vapor",
+            "breakpoints": true
+          },
+          {
+            "idx": 2,
+            "version": "7",
+            "when": 1780426527366,
+            "tag": "0002_previous_toad",
+            "breakpoints": true
+          },
+          {
+            "idx": 3,
+            "version": "7",
+            "when": 1780572160000,
+            "tag": "0003_yellow_silver_fox",
+            "breakpoints": true
+          },
+          {
+            "idx": 4,
+            "version": "7",
+            "when": 1780572400071,
+            "tag": "0004_workable_rictor",
+            "breakpoints": true
+          },
+          {
+            "idx": 5,
+            "version": "7",
+            "when": 1780612144714,
+            "tag": "0005_smart_multiple_man",
+            "breakpoints": true
+          },
+          {
+            "idx": 6,
+            "version": "7",
+            "when": 1780711907919,
+            "tag": "0006_rapid_ironclad",
+            "breakpoints": true
+          },
+          {
+            "idx": 7,
+            "version": "7",
+            "when": 1780740184050,
+            "tag": "0007_panoramic_lethal_legion",
+            "breakpoints": true
+          },
+          {
+            "idx": 8,
+            "version": "7",
+            "when": 1780996697232,
+            "tag": "0008_needy_ultron",
+            "breakpoints": true
+          },
+          {
+            "idx": 9,
+            "version": "7",
+            "when": 1780996739688,
+            "tag": "0009_careful_omega_sentinel",
+            "breakpoints": true
+          },
+          {
+            "idx": 10,
+            "version": "7",
+            "when": 1782242735819,
+            "tag": "0010_mixed_shadow_king",
+            "breakpoints": true
+          },
+          {
+            "idx": 11,
+            "version": "7",
+            "when": 1782246528013,
+            "tag": "0011_slimy_madame_masque",
+            "breakpoints": true
+          },
+          {
+            "idx": 12,
+            "version": "7",
+            "when": 1782246542361,
+            "tag": "0012_conscious_nightshade",
+            "breakpoints": true
+          },
+          {
+            "idx": 13,
+            "version": "7",
+            "when": 1782839812170,
+            "tag": "0013_little_hellcat",
+            "breakpoints": true
+          },
+          {
+            "idx": 14,
+            "version": "7",
+            "when": 1783687715038,
+            "tag": "0014_wealthy_wallop",
+            "breakpoints": true
+          },
+          {
+            "idx": 15,
+            "version": "7",
+            "when": 1789588409596,
+            "tag": "0015_add_offer_snapshot",
+            "breakpoints": true
+          },
+          {
+            "idx": 16,
+            "version": "7",
+            "when": 1789592400000,
+            "tag": "0016_lead_attribution",
+            "breakpoints": true
+          },
+          {
+            "idx": 17,
+            "version": "7",
+            "when": 1791036610768,
+            "tag": "0017_funnel_analytics",
+            "breakpoints": true
+          },
+          {
+            "idx": 18,
+            "version": "7",
+            "when": 1791037535084,
+            "tag": "0018_analytics_visuals",
+            "breakpoints": true
+          },
+          {
+            "idx": 19,
+            "version": "7",
+            "when": 1791038082601,
+            "tag": "0019_quiz_analytics_attempt",
+            "breakpoints": true
+          },
+          {
+            "idx": 20,
+            "version": "7",
+            "when": 1791042202958,
+            "tag": "0020_analytics_review",
+            "breakpoints": true
+          },
+          {
+            "idx": 21,
+            "version": "7",
+            "when": 1795095788157,
+            "tag": "0021_member_commerce",
+            "breakpoints": true
+          },
+          {
+            "idx": 22,
+            "version": "7",
+            "when": 1795097275496,
+            "tag": "0022_member_checkout_recovery",
+            "breakpoints": true
+          },
+          {
+            "idx": 23,
+            "version": "7",
+            "when": 1795106530521,
+            "tag": "0023_member_checkout_plans",
+            "breakpoints": true
+          },
+          {
+            "idx": 24,
+            "version": "7",
+            "when": 1795639626430,
+            "tag": "0024_lead_origin",
+            "breakpoints": true
+          },
+          {
+            "idx": 25,
+            "version": "7",
+            "when": 1795943863537,
+            "tag": "0025_plan_changes",
+            "breakpoints": true
+          },
+          {
+            "idx": 26,
+            "version": "7",
+            "when": 1796154205324,
+            "tag": "0026_silky_doctor_strange",
+            "breakpoints": true
+          },
+          {
+            "idx": 27,
+            "version": "7",
+            "when": 1796156039032,
+            "tag": "0027_foamy_shen",
+            "breakpoints": true
+          },
+          {
+            "idx": 28,
+            "version": "7",
+            "when": 1796159855814,
+            "tag": "0028_wakeful_newton_destine",
+            "breakpoints": true
+          },
+          {
+            "idx": 29,
+            "version": "7",
+            "when": 1796200801975,
+            "tag": "0029_sweet_squadron_supreme",
+            "breakpoints": true
+          },
+          {
+            "idx": 30,
+            "version": "7",
+            "when": 1796208133230,
+            "tag": "0030_brief_eddie_brock",
+            "breakpoints": true
+          }
+        ]
+      },
+      "preservedRemoteSqlSha256": {
+        "0000_glamorous_black_queen": "bc25463867c0dcedaaea2c3b4fd511d6681986b15d84da8a08d036e66b543b9e",
+        "0001_brown_vapor": "bf81693d6eb604f4500de0f8293fbfb276b5a6a33273e87adad25f4de9694476",
+        "0002_previous_toad": "57f98d2d9969c41e4d375ae32949f0b4da576caf3b031674c6512d8f34fb6556",
+        "0003_yellow_silver_fox": "e1653f3e3861188ca71ee9a18186f78d2cd11c3c7c5fc8589dc965edc8346777",
+        "0004_workable_rictor": "329ae79263b245c48e9f4eb037b2232d2103ede0cd179a5c52171ea7466eeaa5",
+        "0005_smart_multiple_man": "b28a6f1c93261e3cc3529134b6f985eb7d0f7facbf15566c8bff646abdad9b35",
+        "0006_rapid_ironclad": "229d1e359f9b6592ec645437da8a83e26181e63c9141a72da56752c95a6a6909",
+        "0007_panoramic_lethal_legion": "35ba942a871f2eeea050d0ccc0b79ad39729ae9d26c5e2d40daa607dfa13e5f7",
+        "0008_needy_ultron": "197b696ab60ea1fdc2c819fe3d4b6e26587a1158ff89c9ee54be7340f7d469e5",
+        "0009_careful_omega_sentinel": "dfffdaacd143b288b409b0a64eb5edae49c9216ae61ed9916653bb44a561948b",
+        "0010_mixed_shadow_king": "31bac7d11b5ae553bf46ddf5cb793081e7e15db7a67d14a6c8bbb326027158f3",
+        "0011_slimy_madame_masque": "73ca7c2a8d2a67ec7d7df85526261395815429f7cf44510dea51854aa852a3fc",
+        "0012_conscious_nightshade": "b4984b8a279018026110e0ce5c924fb90baaaf70e85b2b499d162efe1dddfcdf",
+        "0013_little_hellcat": "f95b6901263e7b0e17853a0b52b1c96a71842858a3dcc104c92455ea44f0e255",
+        "0014_wealthy_wallop": "9ad39f9360649124a45b42c04ca385585b12ba7c23dc796071a58fb1bf7eb687",
+        "0015_add_offer_snapshot": "44846912344ade880ad11854ad414f3403e4c8bdedafc46d4513c1dba0e7f3a8",
+        "0016_lead_attribution": "b544d17805d478b38b90ef66fa266cc98236bfdea718cd3aaaf28a50cc65012b",
+        "0017_funnel_analytics": "88dc76a34b0a8a782048f73f8de650a1745b278f38d050fca5f459781c0dceb4",
+        "0018_analytics_visuals": "83d05712447cd60174b35339b349d32adb126a3f261a6af1fb41a1da2f41886b",
+        "0019_quiz_analytics_attempt": "b10918fe72ad653a5b0df25ee08aff84265ba9c6078c4aa88b9f4e9137ac0b18",
+        "0020_analytics_review": "68277ff621439b90257bfb2b1b6505180f6aa715d609cf474d1b84a6c1a4555c",
+        "0021_member_commerce": "dac02be5128fdd8d9ea471eef3624ff55fe766ba43d0fcb9948fb0a431f8960a",
+        "0022_member_checkout_recovery": "72136ba96694c0596dc070996a5ff121067ed93aede2c3949bd6c5f60b86d147",
+        "0023_member_checkout_plans": "d019213c16b2ca1d14766aad191039140eb3fca21204cee7b1dfc4a3de21e8fe",
+        "0024_lead_origin": "ba5906a9fd10520eeb6072a6fb7b3c76fd70c1d6893554b641d722c449c4c810",
+        "0025_plan_changes": "dc3b46f9d6c5cc1e81b6f3701b9789e7e4d7812dab4bcc9848e71b28074934bd",
+        "0026_silky_doctor_strange": "f8d5872056c3e95432986d9484c12a5e22a901f6eb03df360b3ba86dbe1f7dac",
+        "0027_foamy_shen": "34b56666e87beed7caa840ac7694c720a8ad88259639b6ff61cf5f58d9210eb0",
+        "0028_wakeful_newton_destine": "294f1829abbca08823abac63e141516ff774d4a496454b336c751dfa7148e09b",
+        "0029_sweet_squadron_supreme": "38248bade5427a83cf21385852596824be0c7c9a4ba9ec12bf30ef19d57ab3b1",
+        "0030_brief_eddie_brock": "a712985c353fce8f7591e6b20f3acbee60031e2e5c3b87f538ba87b2757b2fb2"
+      }
+    },
+    "hub": {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/migrations",
+      "sources": [
+        {
+          "tag": "0030_studio_author_identity",
+          "kind": "generated",
+          "path": "packages/hub/src/infrastructure/persistence/drizzle/migrations/0030_studio_author_identity.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/hub/0030_studio_author_identity.sql",
+          "sha256": "8939c5068b29c0989203c8e1ffbd15006b6af1e2edf2472747d42cdb1bbd15ba"
+        },
+        {
+          "tag": "0031_studio_publication_inventory",
+          "kind": "generated",
+          "path": "packages/hub/src/infrastructure/persistence/drizzle/migrations/0031_studio_publication_inventory.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/hub/0031_studio_publication_inventory.sql",
+          "sha256": "a82b132d39607888a6e5e8c4ef17022fefb79aa2a08b96d91411974b5c440642"
+        }
+      ],
+      "generatedDelta": "packages/hub/src/infrastructure/persistence/drizzle/migrations/0033_multiplayer_familia_integration.sql",
+      "preservedRemoteJournal": {
+        "version": "7",
+        "dialect": "postgresql",
+        "entries": [
+          {
+            "idx": 0,
+            "version": "7",
+            "when": 1781460976406,
+            "tag": "0000_luxuriant_krista_starr",
+            "breakpoints": true
+          },
+          {
+            "idx": 1,
+            "version": "7",
+            "when": 1781779636709,
+            "tag": "0001_flippant_spiral",
+            "breakpoints": true
+          },
+          {
+            "idx": 2,
+            "version": "7",
+            "when": 1781779636710,
+            "tag": "0002_nimble_cascade",
+            "breakpoints": true
+          },
+          {
+            "idx": 3,
+            "version": "7",
+            "when": 1786000000000,
+            "tag": "0003_add_play_id",
+            "breakpoints": true
+          },
+          {
+            "idx": 4,
+            "version": "7",
+            "when": 1786000010000,
+            "tag": "0004_add_author_display_public",
+            "breakpoints": true
+          },
+          {
+            "idx": 5,
+            "version": "7",
+            "when": 1786000020000,
+            "tag": "0005_plays_challenge",
+            "breakpoints": true
+          },
+          {
+            "idx": 6,
+            "version": "7",
+            "when": 1786000030000,
+            "tag": "0006_clube_author_account",
+            "breakpoints": true
+          },
+          {
+            "idx": 7,
+            "version": "7",
+            "when": 1786000040000,
+            "tag": "0007_studio_meta",
+            "breakpoints": true
+          },
+          {
+            "idx": 8,
+            "version": "7",
+            "when": 1786000050000,
+            "tag": "0008_moderation_reporter_snapshot",
+            "breakpoints": true
+          },
+          {
+            "idx": 9,
+            "version": "7",
+            "when": 1787165440571,
+            "tag": "0009_clean_deathstrike",
+            "breakpoints": true
+          },
+          {
+            "idx": 10,
+            "version": "7",
+            "when": 1787700250169,
+            "tag": "0010_report_space_audience_snapshot",
+            "breakpoints": true
+          },
+          {
+            "idx": 11,
+            "version": "7",
+            "when": 1788811188141,
+            "tag": "0011_creator_showcase_delivery",
+            "breakpoints": true
+          },
+          {
+            "idx": 12,
+            "version": "7",
+            "when": 1788815500676,
+            "tag": "0012_showcase_delivery_owner",
+            "breakpoints": true
+          },
+          {
+            "idx": 13,
+            "version": "7",
+            "when": 1789121671089,
+            "tag": "0013_mural_sort_indexes",
+            "breakpoints": true
+          },
+          {
+            "idx": 14,
+            "version": "7",
+            "when": 1792387824332,
+            "tag": "0014_modern_praxagora",
+            "breakpoints": true
+          },
+          {
+            "idx": 15,
+            "version": "7",
+            "when": 1792387841852,
+            "tag": "0015_backfill_studio_artifact_cleanups",
+            "breakpoints": true
+          },
+          {
+            "idx": 16,
+            "version": "7",
+            "when": 1792388891762,
+            "tag": "0016_backfill_rejected_studio_artifact_cleanups",
+            "breakpoints": true
+          },
+          {
+            "idx": 17,
+            "version": "7",
+            "when": 1792389524452,
+            "tag": "0017_narrow_micromax",
+            "breakpoints": true
+          },
+          {
+            "idx": 18,
+            "version": "7",
+            "when": 1792389525304,
+            "tag": "0018_backfill_studio_cleanup_authors",
+            "breakpoints": true
+          },
+          {
+            "idx": 19,
+            "version": "7",
+            "when": 1792396613171,
+            "tag": "0019_amused_runaways",
+            "breakpoints": true
+          },
+          {
+            "idx": 20,
+            "version": "7",
+            "when": 1792396618137,
+            "tag": "0020_backfill_studio_publication_reservations",
+            "breakpoints": true
+          },
+          {
+            "idx": 21,
+            "version": "7",
+            "when": 1792397045483,
+            "tag": "0021_calm_the_fury",
+            "breakpoints": true
+          },
+          {
+            "idx": 22,
+            "version": "7",
+            "when": 1792399190383,
+            "tag": "0022_old_boomerang",
+            "breakpoints": true
+          },
+          {
+            "idx": 23,
+            "version": "7",
+            "when": 1792399196007,
+            "tag": "0023_backfill_studio_reservation_cleanups",
+            "breakpoints": true
+          },
+          {
+            "idx": 24,
+            "version": "7",
+            "when": 1795212575277,
+            "tag": "0024_project_source_key",
+            "breakpoints": true
+          },
+          {
+            "idx": 25,
+            "version": "7",
+            "when": 1795908903407,
+            "tag": "0025_moderation_feedback",
+            "breakpoints": true
+          },
+          {
+            "idx": 26,
+            "version": "7",
+            "when": 1795958855964,
+            "tag": "0026_institution_walls",
+            "breakpoints": true
+          },
+          {
+            "idx": 27,
+            "version": "7",
+            "when": 1795958892545,
+            "tag": "0027_walls_mark",
+            "breakpoints": true
+          },
+          {
+            "idx": 28,
+            "version": "7",
+            "when": 1795962183775,
+            "tag": "0028_comment_move_source",
+            "breakpoints": true
+          },
+          {
+            "idx": 29,
+            "version": "7",
+            "when": 1795978317439,
+            "tag": "0029_condemned_thunderball",
+            "breakpoints": true
+          },
+          {
+            "idx": 30,
+            "version": "7",
+            "when": 1796159082960,
+            "tag": "0030_outstanding_ender_wiggin",
+            "breakpoints": true
+          },
+          {
+            "idx": 31,
+            "version": "7",
+            "when": 1796262330839,
+            "tag": "0031_greedy_cannonball",
+            "breakpoints": true
+          },
+          {
+            "idx": 32,
+            "version": "7",
+            "when": 1796269464230,
+            "tag": "0032_minor_sasquatch",
+            "breakpoints": true
+          }
+        ]
+      },
+      "preservedRemoteSqlSha256": {
+        "0000_luxuriant_krista_starr": "062ce6fee738ae447ab938697fe965690d6e694651d972af3f4356dfca5e20b5",
+        "0001_flippant_spiral": "ec8ef21f3d22c735f216aaa0f5f805d3d10f311cbc1a6c0e207a98dba2d0f1b0",
+        "0002_nimble_cascade": "238d315e46768fa1640882a747699f2b52400c9e4cd5a132e7e0827609f12d86",
+        "0003_add_play_id": "72ee46780af0793de997ba878402de26c77ec0b590795a135abcf2497afa0a54",
+        "0004_add_author_display_public": "e9d0211d0b3bc9da4f0cccd276cdaed9e1d8ea2957bb7b90a9685dd198f761fa",
+        "0005_plays_challenge": "f982b5a1dfb5cd87f0302aefc2d5645c9ab338a2a01a2b609be6228946f6258c",
+        "0006_clube_author_account": "523544a71e8a77057ae16516f9fa0fc0480c22762b463b3f223b78c00cea9995",
+        "0007_studio_meta": "04f6ae8117a06ec7c37a914499c43e9f740e2de701fabad9b30001bdc995788f",
+        "0008_moderation_reporter_snapshot": "95971245ab18a51b23877040b8ce48d17fd2f04eb868b340523d2e0c2feb44a7",
+        "0009_clean_deathstrike": "2d73ee599cac46dc4c89d53ea0835c429d0a8301d7858843348f356798fbe652",
+        "0010_report_space_audience_snapshot": "1ed3925e3133ce75dbffe974a3bfd3f526ab2d02c1673330fbfb90db8fa5d364",
+        "0011_creator_showcase_delivery": "a0f9e64a244d136a096fbed128d2c26d03a2158a4829df1df84508bb71b29759",
+        "0012_showcase_delivery_owner": "0d1eb3b9676c9bf12f9df079df607bd134fde1b442438001f9c9d681fadc3cab",
+        "0013_mural_sort_indexes": "e2e7500e33be126202adb61a18f4ad7e583ece8dbffe7b6552060501cf4ef9bd",
+        "0014_modern_praxagora": "cc1f3f055932370dfad0593f7fbd06ab2fa1ced2d7252cc4316c545bd919db7c",
+        "0015_backfill_studio_artifact_cleanups": "e987d768a04ee1f90159f855ce836d318705750701e4100d847025dd515bd76d",
+        "0016_backfill_rejected_studio_artifact_cleanups": "596a8cc070eac2c92551583380b31fb7200fdafee6e53d49236e77a164b11793",
+        "0017_narrow_micromax": "7f767e2c34380995ce288446256ca7a804b12a94c4c99fa7f426bf2b673bc648",
+        "0018_backfill_studio_cleanup_authors": "e2ddc3d9958c1702cf683980b6e597222eac9f2e44325448a4b98cb57feb0e82",
+        "0019_amused_runaways": "682876560aba4b61c62982c46eadf8237a8d83be1a9760d76db212f8f58255db",
+        "0020_backfill_studio_publication_reservations": "b0e261cdcaba3f0ca5a36b901e2e7ed3d48afb1c4348173cc9b512a93eaa4d12",
+        "0021_calm_the_fury": "5db9a29e6425d0702cb20ceb8c76eed7e82394a723061ebc5ed11b3203cdaa22",
+        "0022_old_boomerang": "c773eb489cfe5de2862c4a2e5698e26b1c919af9c4030ee63b6d4f2cea409e00",
+        "0023_backfill_studio_reservation_cleanups": "ad3df7edacc97a360d4502d8dfad8df7e29c9c20dd0197ff9d6cefc42ad520ee",
+        "0024_project_source_key": "42c2cedc7ed2bee2de91be92646f1eb5cc4bfe28c2e9f010f97eeab237921f33",
+        "0025_moderation_feedback": "3401e5a41373a0e825a403a3a71ba18fd5acc6f495b293d1f067c7848e2664c8",
+        "0026_institution_walls": "53911f23a1ddba0533e42f7804a2fdea0ab625ff0fefa10cd828065024631831",
+        "0027_walls_mark": "2e0670aeedefb1d9d6d4fcfc08d325e16ba512af0fc30f0fb3c159bebaef193a",
+        "0028_comment_move_source": "d5a5abd809991ae47d0d6ce5dca0b733902157d4cb49ffc6b9a3284886f8d4c0",
+        "0029_condemned_thunderball": "12975f740d0cd9f53c66f1d859ba50d2e72f14541e09fe60de515583e573f875",
+        "0030_outstanding_ender_wiggin": "ed15c88c9dfb30c263a0d79612d49d2c510839e7f4abf0e2717ab0af3734c025",
+        "0031_greedy_cannonball": "0f5456fe8627d5dd33db64c6f2e0fc4ca2eefd45e4dcfbd31b38e198bc7c18b4",
+        "0032_minor_sasquatch": "a41903a57da247e2ff316a226dfc3636df87fbf679b6cfbb55e3661014898e7f"
+      }
+    }
+  }
+}

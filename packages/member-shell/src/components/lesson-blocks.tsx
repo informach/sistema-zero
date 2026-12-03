@@ -111,6 +111,7 @@ function BlockRenderer({
       return (
         <QuizBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as QuizBlock}
           quizState={(block.quizState as QuizStateView | null | undefined) ?? null}
         />
@@ -127,6 +128,7 @@ function BlockRenderer({
       return (
         <StudioBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as StudioBlock}
           studioState={(block.studioState as StudioStateView | null | undefined) ?? null}
           enableShare={
@@ -138,6 +140,7 @@ function BlockRenderer({
       return (
         <PintaBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as PintaBlock}
           pintaState={(block.pintaState as PintaStateView | null | undefined) ?? null}
         />
@@ -146,6 +149,7 @@ function BlockRenderer({
       return (
         <MoldaBlockView
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as unknown as MoldaBlock}
           moldaState={(block.moldaState as MoldaStateView | null | undefined) ?? null}
         />

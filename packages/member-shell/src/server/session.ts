@@ -1,6 +1,11 @@
 import 'server-only'
 import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
-import { canonicalHmacMessage, parseKidsSessionClaim, signHmac } from '@sistemazero/core/security'
+import {
+  canonicalHmacMessage,
+  parseKidsSessionClaim,
+  parseRegularSessionId,
+  signHmac,
+} from '@sistemazero/core/security'
 import {
   createRemoteJWKSet,
   decodeJwt,
@@ -15,6 +20,7 @@ import { parseActClaim, parseProfileClaim } from '../lib/act'
 import { expireCookieOptions, type SessionCookieNames } from '../lib/cookies'
 import { getEnv, isProd } from '../lib/env'
 import { learnerIdentity } from '../lib/learner-identity'
+import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
 
 /** Par de tokens devolvido pelo @sistemazero/auth (via gateway). */
@@ -39,11 +45,7 @@ export type AccessVerdict =
   | { ok: true; user: SessionUser }
   | { ok: false; expired: boolean; unavailable?: boolean }
 
-export class SessionUnavailableError extends Error {
-  constructor() {
-    super('Não foi possível conferir a sessão agora. Tente novamente.')
-  }
-}
+export { SessionUnavailableError }
 
 /** Módulo de sessão de um app (ver `createSessionModule`). */
 export type SessionModule = ReturnType<typeof createSessionModule>
@@ -120,6 +122,17 @@ function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
     if (!kids || act || (kids.kind === 'student') !== Boolean(pfl)) return null
     user.kids = kids
   }
+  return user
+}
+
+/** Chamar somente depois de jwtVerify com exp válido, nunca depois de decodeJwt para exibição. */
+function verifiedSessionMetadata(user: SessionUser | null, payload: Record<string, unknown>) {
+  if (!user) return null
+  const end = typeof payload.exp === 'number' ? payload.exp * 1000 : NaN
+  if (Number.isFinite(end)) user.sessionExpiresAt = new Date(end).toISOString()
+  const sid = parseRegularSessionId(payload.sid)
+  if (sid && !user.kids && !user.activeProfile && !user.act && payload.desktop === undefined)
+    user.regularSessionId = sid
   return user
 }
 
@@ -207,7 +220,7 @@ export async function verifyAccessToken(token: string): Promise<AccessVerdict> {
 export async function verifyAccessTokenLocally(token: string): Promise<AccessVerdict> {
   try {
     const { payload } = await jwtVerify(token, verificationKey(), verifyOptions())
-    const user = claimsToUser(payload)
+    const user = verifiedSessionMetadata(claimsToUser(payload), payload)
     return user ? { ok: true, user } : { ok: false, expired: false }
   } catch (err) {
     return { ok: false, expired: err instanceof errors.JWTExpired }
@@ -248,7 +261,7 @@ export function createSessionModule(
     }
     try {
       const { payload } = await jwtVerify(access, verificationKey(), verifyOptions())
-      const user = claimsToUser(payload)
+      const user = verifiedSessionMetadata(claimsToUser(payload), payload)
       return learnerIdentity(user, 'adult') ? user : null
     } catch (err) {
       if (err instanceof errors.JWTExpired) {

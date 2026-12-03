@@ -39,6 +39,7 @@ import { DrizzleSubscriptionRecoveryRepository } from '../../src/infrastructure/
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
 import { RecoveryCaseWorker } from '../../src/infrastructure/workers/recovery-case-worker'
 import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
+import { observedOrigin, setBillingSource } from '../fakes/subscription-billing-source'
 import { prepareTestDatabase } from './test-database'
 
 const databaseUrl = await prepareTestDatabase('sistemazero_recovery_cases_test')
@@ -183,7 +184,7 @@ describe.skipIf(!databaseUrl)('Casos de regularização — PostgreSQL real', ()
     const gateway = new FakePixGateway()
     observeCurrentCardCharges(gateway)
     gateway.cardStatus = 'FAILED'
-    gateway.setSubscriptionCharges(source.providerSubscriptionId, [
+    setBillingSource(gateway, source.providerSubscriptionId, 'qa-plan', 1, [
       { chargeId: source.providerPaymentId, status: 'FAILED', createdAt: now },
     ])
     gateway.getCardCharge = async () => ({
@@ -265,6 +266,26 @@ describe.skipIf(!databaseUrl)('Casos de regularização — PostgreSQL real', ()
       },
     }
   }
+
+  test('legado PAID/NULL sem origem confirmável conserva revisão e não anuncia recuperação', async () => {
+    const fixture = await d7Fixture()
+    const lease = fixture.lease
+    const item = lease.item.toSnapshot()
+    await connection.sql`update payments.subscriptions set billing_origin=null where id=${item.subscriptionId}`
+    await connection.sql`update payments.payments set status='PAID',cycle_access=null,paid_at=${now.toISOString()} where id=${item.paymentId}`
+    fixture.gateway.cardStatus = 'PAID'
+    await fixture.coordinator.process(lease)
+    expect((await repository.findById(item.id))?.toSnapshot().state).not.toBe('RECOVERED')
+    const [payment] =
+      await connection.sql`select status,cycle_access from payments.payments where id=${item.paymentId}`
+    expect(payment?.status).toBe('PAID')
+    expect(payment?.cycle_access).toBeNull()
+    expect(
+      fixture.communication.requests.some(
+        (request) => request.templateKey === 'recovery-kids-recovered',
+      ),
+    ).toBe(false)
+  })
 
   test.each([
     'kids',
@@ -1016,6 +1037,7 @@ describe.skipIf(!databaseUrl)('Casos de regularização — PostgreSQL real', ()
       idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
     })
     subscription.registerProviderSubscription(`qa-provider-${crypto.randomUUID()}`)
+    observedOrigin(subscription, 'qa-initial-paid', new Date('2026-09-24T12:00:00Z'))
     subscription.activate()
     subscription.recordCharge('qa-initial-paid', new Date(now.getTime() - 30 * DAY_MS))
     await new DrizzleSubscriptionRepository(connection.db).save(subscription)

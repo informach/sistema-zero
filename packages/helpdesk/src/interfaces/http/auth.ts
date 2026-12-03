@@ -10,6 +10,8 @@ import type { Actor } from '../../application/actor'
  * que não passou pela borda.
  */
 const STAFF_ROLES = new Set(['superadmin', 'admin', 'staff'])
+/** P1-14: casos protegidos (privacidade e denúncia) só para admin e superadmin. */
+const PROTECTED_READER_ROLES = new Set(['superadmin', 'admin'])
 
 /** Garante que a requisição vem de equipe ATIVA (staff+). */
 export function requireStaff(
@@ -108,4 +110,35 @@ export function assertInternalCaller(
   if (!provided || !safeEqual(provided, expected)) {
     throw new UnauthorizedError('Chamada não autorizada (token interno ausente/inválido)')
   }
+}
+
+/**
+ * P1-14: quem olha a fila da equipe. Caso protegido só para admin/superadmin ativos (e o serviço
+ * ainda exclui quem foi afastado do caso). Sem papel confiável, nunca lê protegido.
+ */
+export function resolveTicketViewer(headers: Record<string, string | undefined>): {
+  userId: string
+  canReadProtected: boolean
+} {
+  const role = headers['x-auth-user-role']
+  return {
+    userId: resolveUserId(headers),
+    canReadProtected:
+      headers['x-auth-user-status'] === 'active' &&
+      role !== undefined &&
+      PROTECTED_READER_ROLES.has(role),
+  }
+}
+
+/**
+ * P1-14: a criança, na própria sessão de estudo, abre só o relato protegido. O dono do caso é o
+ * perfil (nunca a conta responsável, que pode ser a pessoa relatada). Sessão de suporte não relata.
+ */
+export function resolveLearner(headers: Record<string, string | undefined>): { profileId: string } {
+  if (headers['x-auth-kids-context'] !== 'student' || !headers['x-auth-account-id'])
+    throw new ForbiddenError('Este relato é feito pela criança, na sessão de estudo.')
+  if (headers['x-auth-impersonator-id'])
+    throw new ForbiddenError('A sessão de suporte não abre relatos pela criança.')
+  if (headers['x-auth-user-status'] !== 'active') throw new ForbiddenError('Conta inativa')
+  return { profileId: resolveUserId(headers) }
 }

@@ -12,7 +12,7 @@ describe('pickInitialChannel', () => {
     expect(pickInitialChannel(channels, 'wall')).toEqual({ slug: WALL_CHANNEL_SLUG })
   })
 
-  // Lote 17: no mural da escola o hub só devolve o canal do segmento da criança (sem `parede`).
+  // Sem o `parede` na resposta do hub, o mural abre o primeiro canal que veio.
   test('mural sem parede abre o primeiro canal; sem canal nenhum, nada', () => {
     expect(pickInitialChannel([{ slug: 'anos-finais' }], 'wall')).toEqual({ slug: 'anos-finais' })
     expect(pickInitialChannel([], 'wall')).toBeNull()

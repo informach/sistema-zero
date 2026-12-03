@@ -4,7 +4,7 @@
 
 [engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[interested, animated voice] Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando.
+[interested, animated voice] Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem animadas, com as crateras e as chamas mexendo.
 
 [curious] E as regras do jogo mudam quando a nave muda?
 

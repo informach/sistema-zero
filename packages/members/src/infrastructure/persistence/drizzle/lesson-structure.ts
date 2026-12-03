@@ -5,9 +5,22 @@ import type { Database } from './db'
 import { activeLessonBlocks as lessonBlocks, lessonStructures, lessons } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+export async function readLessonStructure(store: Pick<Database, 'select'>, lessonId: string) {
+  const [row] = await store
+    .select()
+    .from(lessonStructures)
+    .where(eq(lessonStructures.lessonId, lessonId))
+  return row ? { revision: row.revision, sections: row.sections } : null
+}
 export async function lockLessonStructure(tx: Transaction, lessonId: string) {
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`lesson-block-order:${lessonId}`}, 0))`,
+  )
+}
+/** Learners read the same structure concurrently; catalogue writers keep the exclusive lock above. */
+export async function lockLessonStructureForLearning(tx: Transaction, lessonId: string) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock_shared(hashtextextended(${`lesson-block-order:${lessonId}`}, 0))`,
   )
 }
 /** Runs in the block mutation transaction, under the lesson lock. Keeps every block reachable. */

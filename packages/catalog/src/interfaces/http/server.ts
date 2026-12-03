@@ -6,6 +6,7 @@ import type { CampaignCouponService } from '../../application/campaign-coupon/ca
 import type { CreateCouponService } from '../../application/create-coupon/create-coupon.service'
 import type { CreateOfferService } from '../../application/create-offer/create-offer.service'
 import type { CreateProductService } from '../../application/create-product/create-product.service'
+import type { FamilyPricingService } from '../../application/family-pricing/family-pricing.service'
 import type { GetOfferService } from '../../application/get-offer/get-offer.service'
 import type { GetProductService } from '../../application/get-product/get-product.service'
 import type { ListCouponsService } from '../../application/list-coupons/list-coupons.service'
@@ -26,9 +27,11 @@ import { adminRoutes } from './routes/admin.routes'
 import { adminReadRoutes } from './routes/admin-read.routes'
 import { campaignCouponRoutes } from './routes/campaign-coupon.routes'
 import { catalogRoutes } from './routes/catalog.routes'
+import { familyPricingRoutes } from './routes/family-pricing.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 
 export interface HttpDeps {
+  familyPricing: FamilyPricingService
   env: Env
   logger: Logger
   /** Probe de readiness (`/readyz`): banco alcançável. */
@@ -113,6 +116,13 @@ export function createServer(deps: HttpDeps) {
   const productCache = new MicroCache<PublicProductView | null>(publicCacheTtlMs)
 
   return app
+    .use(
+      familyPricingRoutes({
+        service: deps.familyPricing,
+        internalToken: deps.env.INTERNAL_API_TOKEN,
+        invalidateOffer: () => offerCache.clear(),
+      }),
+    )
     .use(
       deps.campaignCoupon
         ? campaignCouponRoutes(deps.campaignCoupon, deps.env.INTERNAL_API_TOKEN)

@@ -1,4 +1,15 @@
+import { saoPauloDayKey, saoPauloMidnight } from '@sistemazero/core/time'
 import { ValidationError } from '../shared/errors'
+
+function matchesOriginalBillingDay(chargeCreatedAt: Date, startsAt: Date): boolean {
+  // Preserve existing historical audits that used the exact creation instant.
+  if (chargeCreatedAt.getTime() === startsAt.getTime()) return true
+  try {
+    return saoPauloMidnight(saoPauloDayKey(chargeCreatedAt)).getTime() === startsAt.getTime()
+  } catch {
+    return false
+  }
+}
 
 /** Permanent evidence of a later paid cycle; the original failed receipt is untouched. */
 export interface RecoveryResolutionAudit {
@@ -40,7 +51,7 @@ export function readRecoveryResolution(value: RecoveryResolutionAudit): Recovery
       value.resolvedAt,
     ].every((date) => Number.isFinite(date.getTime())) ||
     value.originalChargeCreatedAt >= value.chargeCreatedAt ||
-    value.chargeCreatedAt.getTime() !== value.periodStartsAt.getTime() ||
+    !matchesOriginalBillingDay(value.chargeCreatedAt, value.periodStartsAt) ||
     value.chargeCreatedAt > value.observedAt ||
     value.periodStartsAt > value.observedAt ||
     value.periodEndsAt <= value.periodStartsAt ||

@@ -1,5 +1,19 @@
 import { DomainError } from '@sistemazero/core/errors'
 
+export class StudyGrantClosedError extends DomainError {
+  readonly code = 'STUDY_GRANT_CLOSED'
+  constructor() {
+    super('Esta autorização já foi encerrada. Crie uma nova liberação para este aparelho.')
+  }
+}
+
+export class StudyAuthorityUnavailableError extends DomainError {
+  readonly code = 'STUDY_AUTHORITY_UNAVAILABLE'
+  constructor() {
+    super('Não foi possível conferir a autorização agora. Tente novamente.')
+  }
+}
+
 export class StudyAccessRequiredError extends DomainError {
   readonly code = 'STUDY_ACCESS_REQUIRED'
   constructor() {

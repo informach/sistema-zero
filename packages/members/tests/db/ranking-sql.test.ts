@@ -19,10 +19,8 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
-import {
-  countsAsOtherEntitlement,
-  DrizzleGamificationRepository,
-} from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { countsAsOtherEntitlement } from '../../src/infrastructure/persistence/drizzle/general-gamification-access.sql'
 import { DrizzleIndependentEntitlementGrantWriter } from '../../src/infrastructure/persistence/drizzle/independent-entitlement-grant.transaction'
 import { entitlements as entitlementTable } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'

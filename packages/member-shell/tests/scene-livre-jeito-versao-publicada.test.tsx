@@ -79,7 +79,7 @@ describe('a versão publicada', () => {
     const lido = texto(html)
     expect(lido).toContain('O projeto e o Mural')
     for (const rotulo of [
-      'Publicar',
+      'Enviar e compartilhar',
       'Enter',
       'Acertar uma pedra',
       'Pedra bate na nave',
@@ -87,7 +87,7 @@ describe('a versão publicada', () => {
     ])
       expect(lido).toContain(rotulo)
     expect(lido).toContain('0 de 4 descobertas')
-    expect(destaques(html)).toEqual(['Publicar'])
+    expect(destaques(html)).toEqual(['Enviar e compartilhar'])
     expect(html).toContain('data-mural="vazio"')
     expect(html).toContain('data-figure="nave"')
   })
@@ -142,7 +142,7 @@ describe('a versão publicada', () => {
 
   test('o destaque segue a fala', () => {
     expect(destaques(tela(play([PUBLICAR])))).toEqual(['Voei com a minha nave do meu jeito!'])
-    expect(destaques(tela(play([PUBLICAR, NOVA])))).toEqual(['Publicar'])
+    expect(destaques(tela(play([PUBLICAR, NOVA])))).toEqual(['Enviar e compartilhar'])
     expect(destaques(tela(play([PUBLICAR, NOVA, PUBLICAR])))).toEqual(['Enter'])
     expect(destaques(tela(play([PUBLICAR, NOVA, PUBLICAR, ENTER])))).toEqual(['Pedra bate na nave'])
     expect(destaques(tela(play(TUDO)))).toEqual([])
@@ -182,7 +182,7 @@ describe('a cena entra pelos registros', () => {
         activity={activity}
       />,
     )
-    expect(html).toContain('Publicar')
+    expect(html).toContain('Enviar e compartilhar')
   })
 
   test('palco, bancada, tela livre e exemplos estão registrados', () => {
@@ -198,7 +198,12 @@ describe('a cena entra pelos registros', () => {
         onRunning={() => {}}
       />,
     )
-    for (const rotulo of ['Publicar', 'Enter', 'Pedra bate na nave', 'Rota livre, até a próxima!'])
+    for (const rotulo of [
+      'Enviar e compartilhar',
+      'Enter',
+      'Pedra bate na nave',
+      'Rota livre, até a próxima!',
+    ])
       expect(texto(bancada)).toContain(rotulo)
   })
 })

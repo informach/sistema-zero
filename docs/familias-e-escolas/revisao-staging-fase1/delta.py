@@ -191,3 +191,8 @@ DELTA = {
         'prova': 'Todos os aceites P1 e T aplicáveis com prova; oferta = preço = grant = conteúdo = atendimento; CPF/reembolso conciliados; família independente; gate visual V01–V12 e responsável final de cada área.',
     },
 }
+
+
+# A validação final encontrou dois guardas adicionais da base, sem alterar os contratos futuros.
+DELTA['P1-01']['existe'] += ' O CD de staging exige autodeploy nativo desligado em 21 serviços, com consulta real antes de configurar e publicar; a fonte literal de Institutions foi preservada sem deriva no plano. O verificador de texto dos cursos respeita também a fronteira privada de projectExamples.'
+DELTA['P1-21']['prova'] += ' Preservar e comprovar as duas guardas readonly de autodeploy: toggle ativo ou desconhecido impede configuração/disparo, sem mutação automática. Manter a verificação de texto público dos 70 manifestos sem percorrer snapshots privados nem ampliar timeout.'

@@ -76,9 +76,7 @@ async function abrir(report: LessonLearningReport) {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  await act(async () =>
-    root.render(<LessonLearningPanel lessonId="lesson" userId="child" accountId="account" />),
-  )
+  await act(async () => root.render(<LessonLearningPanel conversationId="conversation" />))
   await act(async () => container.querySelector('button')!.click())
   return {
     texto: container.textContent ?? '',
@@ -112,7 +110,7 @@ test('o professor vê o que a criança descobriu e como a cena ficou montada', a
 test('⚠️⚠️ a montagem é a FAIXA da criança, sem "(s)", sem hífen de menos e sem regra que saiu', async () => {
   // Full review de 16/09/2026: a terceira descrição do estado dizia "pergunta contínua" (a `contact` não
   // tem mais a pergunta), "área do Dino 51.2" (a bancada diz 80%), "-9" e "quadro(s)".
-  for (const cena of ['contact', 'hitbox', 'acceleration', 'velocity', 'cooldown'] as const) {
+  for (const cena of ['hitbox', 'acceleration', 'velocity', 'lives'] as const) {
     const start = sceneStart({ type: 'experimentation', scene: cena })
     const s = initialExperiment(start)
     const { texto, fechar } = await abrir(relatorio(packExperiment(cena, s), cena))

@@ -107,7 +107,7 @@ export default async function ProfilePage() {
         />
         <div className="mt-7">
           <ProfileClient
-            profile={profile}
+            profile={{ id: profile.id, name: profile.name, whatsapp: profile.whatsapp }}
             ranking={gamification?.ranking ?? null}
             rankingOff={
               gamification?.rankingNotInPlan

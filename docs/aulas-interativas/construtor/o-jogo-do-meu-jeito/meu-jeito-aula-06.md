@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 6 de 8 · Estúdio (bloco `pr
 A sua nave no jogo.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ A sua nave no jogo.
 A folha de quadros.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -29,9 +29,9 @@ A folha de quadros.
 A sua nave no lugar da nave.
 
 - Intenção: application.
-- Blocos: video-trocar-nave, ponte-trocar-nave.
+- Blocos: video-v2-trocar-nave, ponte-trocar-nave.
 - Espaço de trabalho: projeto.
-- Conclusão: video-trocar-nave.
+- Conclusão: video-v2-trocar-nave.
 
 - Crie a nave com a imagem minha-nave, do mesmo tamanho: 56 por 64.
 - Conserve a área de colisão de 75% da nave.
@@ -43,14 +43,14 @@ A sua nave no lugar da nave.
 A folha de quadros da nave.
 
 - Intenção: application.
-- Blocos: video-folha-nave, ponte-folha-nave.
+- Blocos: video-v2-folha-nave, ponte-folha-nave.
 - Espaço de trabalho: projeto.
-- Conclusão: video-folha-nave.
+- Conclusão: video-v2-folha-nave.
 
 - Crie a nave com a imagem minha-nave, do mesmo tamanho: 56 por 64.
 - Conserve a área de colisão de 75% da nave.
 - Carregue a folha folhaNave da imagem minha-nave, com quadros de 32 por 32.
-- No jogo, a nave aparece com a imagem minha-nave.
+- O desenho da nave chega ao jogo com os dois quadros.
 - A nave chega à borda direita e fica dentro da tela.
 
 ## Parte 5. A nave animada
@@ -58,15 +58,16 @@ A folha de quadros da nave.
 A nave animada.
 
 - Intenção: delivery.
-- Blocos: video-animar-nave, ponte-animar-nave, projeto.
+- Blocos: video-v2-animar-nave, ponte-animar-nave, projeto.
 - Espaço de trabalho: projeto.
-- Conclusão: video-animar-nave, projeto; envio atualizado.
+- Conclusão: video-v2-animar-nave, projeto; envio atualizado.
 
 - Crie a nave com a imagem minha-nave, do mesmo tamanho: 56 por 64.
 - Conserve a área de colisão de 75% da nave.
 - Carregue a folha folhaNave da imagem minha-nave, com quadros de 32 por 32.
-- Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.
+- Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1 (ou mais).
 - No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.
+- O desenho da nave chega ao jogo com os dois quadros.
 - Antes de Enter, a nave fica parada e o Espaço não dispara.
 - A nave chega à borda direita e fica dentro da tela.
 - Cada toque em Espaço, na partida, cria um laser.

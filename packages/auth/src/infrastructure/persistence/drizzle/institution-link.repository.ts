@@ -5,7 +5,7 @@ import {
   type InstitutionIdentityReceipt,
   sameInstitutionIdentityScope,
 } from '@sistemazero/core/institutions'
-import { and, asc, eq, gt, isNull, lte, ne, or, sql } from 'drizzle-orm'
+import { and, asc, eq, gt, isNull, lte, ne, notExists, or, sql } from 'drizzle-orm'
 import type {
   InstitutionLinkRecord,
   InstitutionLinkSubject,
@@ -16,8 +16,15 @@ import type {
 } from '../../../domain/ports/institution-link-repository.port'
 import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import { UserNotFoundError } from '../../../domain/user/user.errors'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { institutionLinkSources, institutionLinks, profiles, users } from './schema'
+import {
+  institutionLinkSources,
+  institutionLinks,
+  profiles,
+  userDeletionReceipts,
+  users,
+} from './schema'
 
 type Row = typeof institutionLinks.$inferSelect
 
@@ -69,12 +76,31 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
                 .limit(1)
             )[0]
           : null
+      const [currentAccount] =
+        scope.subjectKind === 'account'
+          ? await tx
+              .select({ id: users.id })
+              .from(users)
+              .where(
+                and(
+                  eq(users.id, scope.subjectId),
+                  activeAccountPredicate(),
+                  notExists(
+                    tx
+                      .select({ id: userDeletionReceipts.userId })
+                      .from(userDeletionReceipts)
+                      .where(eq(userDeletionReceipts.userId, users.id)),
+                  ),
+                ),
+              )
+          : []
+      // Historical registration is not authority over a learner's current link.
       const subjectUsable =
-        account?.status === 'active' &&
-        (scope.subjectKind === 'account' ||
-          (profile?.status === 'active' && profile.ownerId === ownerId))
+        scope.subjectKind === 'account'
+          ? Boolean(currentAccount)
+          : profile?.status === 'active' && profile.ownerId === ownerId
       if (!subjectUsable && command.state !== 'ended') {
-        if (account && account.status !== 'active')
+        if (scope.subjectKind === 'account' && account)
           throw new ValidationError('A conta responsável está inativa')
         if (scope.subjectKind === 'account') throw new UserNotFoundError()
         throw new ProfileNotFoundError()
@@ -189,7 +215,7 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
           eq(institutionLinks.subjectId, subject.id),
           // O perfil-padrão legado tem o id da conta: o tipo separa os dois.
           eq(institutionLinks.subjectKind, subject.kind),
-          inForce(at),
+          institutionLinkInForce(at),
         ),
       )
       .orderBy(
@@ -211,7 +237,7 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
           input.subjectKind ? eq(institutionLinks.subjectKind, input.subjectKind) : undefined,
           eq(institutionLinks.institutionId, input.institutionId),
           input.role ? eq(institutionLinks.role, input.role) : undefined,
-          inForce(input.at),
+          institutionLinkInForce(input.at),
         ),
       )
       .orderBy(asc(institutionLinks.startsAt), asc(institutionLinks.id))
@@ -220,7 +246,7 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
 }
 
 /** Ativo e no prazo (a mesma régua de `isLinkInForce`). */
-function inForce(at: Date) {
+export function institutionLinkInForce(at: Date) {
   return and(
     eq(institutionLinks.status, 'active'),
     lte(institutionLinks.startsAt, at),

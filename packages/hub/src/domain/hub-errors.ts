@@ -51,6 +51,12 @@ export class AccessUnavailableError extends DomainError {
     super(message)
   }
 }
+export class LearningPublicationClassificationRequiredError extends DomainError {
+  readonly code = 'LEARNING_PUBLICATION_CLASSIFICATION_REQUIRED'
+  constructor() {
+    super('A origem desta publicação precisa ser conferida pela equipe antes de continuar.')
+  }
+}
 /** Canal só permite staff postar, ou tópico travado. → 403. */
 export class PostingNotAllowedError extends DomainError {
   readonly code = 'POSTING_NOT_ALLOWED'
@@ -163,6 +169,27 @@ export class InvalidModerationStateError extends DomainError {
 export class WallClosedError extends DomainError {
   readonly code = 'WALL_CLOSED'
   constructor(message = 'Este mural não está aberto para publicar agora.') {
+    super(message)
+  }
+}
+
+/**
+ * P1-14: o responsável recusou a publicação de criações da criança nos espaços do Sistema Zero.
+ * A entrega privada à equipe continua disponível. → 403.
+ */
+export class SocialPublicationRefusedError extends DomainError {
+  readonly code = 'SOCIAL_PUBLICATION_REFUSED'
+  constructor(
+    message = 'Seu responsável escolheu não publicar criações no Mural. Você pode enviar o projeto só para a equipe ver.',
+  ) {
+    super(message)
+  }
+}
+
+/** P1-14: não deu para conferir a escolha do responsável agora; nada é publicado. → 503. */
+export class PublicationConsentUnavailableError extends DomainError {
+  readonly code = 'PUBLICATION_CONSENT_UNAVAILABLE'
+  constructor(message = 'Não deu para publicar agora. Tente de novo em instantes.') {
     super(message)
   }
 }

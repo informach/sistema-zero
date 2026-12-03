@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 
-const cache = resolve(import.meta.dir, '../../community/.cache/creator-preview-fonts')
+const cache = resolve(import.meta.dir, '../../familia/.cache/creator-preview-fonts')
 const url =
   'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Baloo+2:wght@400;600;700;800&family=Bricolage+Grotesque:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Silkscreen&display=swap'
 const response = await fetch(url, {

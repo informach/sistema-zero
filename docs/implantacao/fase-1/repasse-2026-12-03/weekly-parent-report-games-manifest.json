@@ -1,0 +1,164 @@
+{
+  "unit": "P102 weekly parent report games — own purpose",
+  "status": "frozen_for_root_review",
+  "frozenAt": "2026-12-03T13:49:23.918855+00:00",
+  "fullFiles": [
+    {
+      "path": "packages/core/src/parent-report-delivery/games.ts",
+      "sha256": "f95ce390cf865f6f51181b1bf6e44bea5a70d2615d5905690a82511f149072c6"
+    },
+    {
+      "path": "packages/core/src/hub-subject-report/weekly-parent.ts",
+      "sha256": "fae4dcc06a3ee90ce788a14c765288472650541b360953f9eff631fad30fc991"
+    },
+    {
+      "path": "packages/core/tests/fixtures/weekly-parent-report-games.ts",
+      "sha256": "c51ee918a362c36616f838296541f839b2066ae1dcca5d0967beb5ecb862a683"
+    },
+    {
+      "path": "packages/core/tests/weekly-parent-report-games.test.ts",
+      "sha256": "d7e3c30005b361b078942ad061963fe55dc9e7971cb4d7900c1a29ceb63e9414"
+    },
+    {
+      "path": "packages/auth/src/application/internal/parent-report-games.service.ts",
+      "sha256": "65107512e15eec37a2d7ff7d08bb8981b2aee9ba10b543fa16b7b56bf016582e"
+    },
+    {
+      "path": "packages/auth/src/interfaces/http/routes/parent-report-games.routes.ts",
+      "sha256": "1eda213c89ad1a552178425143702e9bcb1d36589b194fc4c31b0b8e9f287ada"
+    },
+    {
+      "path": "packages/auth/tests/parent-report-games.test.ts",
+      "sha256": "ea5ba4ae5e95477bab266f66954e2556828a8689b55bb62f1aaa5618eadfb1be"
+    },
+    {
+      "path": "packages/auth/tests/db/parent-report-delivery.test.ts",
+      "sha256": "7f75a29a9bb51e9968ffd2fa4fe392012f306220ce8961cc329634686797e776"
+    },
+    {
+      "path": "packages/hub/src/domain/ports/weekly-parent-report-games.port.ts",
+      "sha256": "4c348e2be472374dbd7f03f9f0da79ffd85fe19dc7b15057279ab66462066fa4"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/gateways/weekly-parent-report-games-authority.gateway.ts",
+      "sha256": "b962a39321560d41c723a0e5269ca4b07af1e75549c896244be3dba63a372cdf"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/weekly-parent-report-games.reader.ts",
+      "sha256": "383a7c3c551401fe1fdff54f15aa474da13f20bb244ccd318f38d3331a41ff24"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/subject-showcase-projection.ts",
+      "sha256": "6ceb66cb3c51cfe8a04fcea6fed35260907a3e6450c82fd9e0516b44536dd533"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/subject-report.reader.ts",
+      "sha256": "d872b5487e407415a849498782f96dff6e36e671f475005ef5983f5943f4c9f1"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/general-subject-context.ts",
+      "sha256": "4db0d95076fb297a779a9645691029f25f361f5e9f96851b4e1885347717e18e"
+    },
+    {
+      "path": "packages/hub/src/infrastructure/persistence/drizzle/learning-subject-lock.ts",
+      "sha256": "dd9437bcb5ff6e9eb9d5205528be38b2bd862121fbe90080580b0a31ea9282fb"
+    },
+    {
+      "path": "packages/hub/src/application/reports/weekly-parent-report-games.service.ts",
+      "sha256": "33a456205f4ecf7fe6c24cce410388ed00ea25b9bf000d6cf75b5ccd462acb5e"
+    },
+    {
+      "path": "packages/hub/src/application/reports/weekly-parent-report-games.factory.ts",
+      "sha256": "d1a456b425a444b112f7cc313400087890ff5d7c21cc1341a3b6c7fcb7569cdf"
+    },
+    {
+      "path": "packages/hub/src/interfaces/http/routes/weekly-parent-report-games.routes.ts",
+      "sha256": "636c4048e0c7b215c1295d5e72d275a8ea0de3e528f5b339251ce0725b63ad1b"
+    },
+    {
+      "path": "packages/hub/tests/unit/weekly-parent-report-games.test.ts",
+      "sha256": "5ec6b6e25eaf28ecc676fe7627ea5fc9f75f04b9739b69ed77b6c6af7eb7ebfe"
+    },
+    {
+      "path": "packages/hub/tests/unit/weekly-parent-report-games-http.test.ts",
+      "sha256": "bf66cb6292eae3f0014ef3ca3b464c475d10c1302bd3628bb0b880ae881570d5"
+    },
+    {
+      "path": "packages/hub/tests/db/weekly-parent-report-games.test.ts",
+      "sha256": "ac570b8b1939d4719a94ea024782096cfcd04feb3cb333a23bcb7115e2c5c019"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-jogos-relatorio-semanal-finalidade-propria.md",
+      "sha256": "31d430bbb50f78f8c38165c60833d213192e191bc356d91cdb1c29fc9f4da8e5"
+    }
+  ],
+  "partialOnly": [
+    {
+      "path": "packages/core/package.json",
+      "exports": {
+        "./parent-report-delivery/games": "./src/parent-report-delivery/games.ts",
+        "./hub-subject-report/weekly-parent": "./src/hub-subject-report/weekly-parent.ts"
+      },
+      "preserve": "All other Root/peer exports and changes"
+    }
+  ],
+  "sharedChanges": [
+    "subject-report.reader.ts literal extraction; only period parameters use ISO ::timestamptz after witnessed RED",
+    "general-subject-context.ts optional budget callback before binding queries",
+    "learning-subject-lock.ts optional budget before its two existing queries, defaults unchanged",
+    "Auth DB file imports and final two cases only; preserve Root helpers and cases"
+  ],
+  "proofs": [
+    {
+      "command": "packages/core: bun test tests/weekly-parent-report-games.test.ts",
+      "result": "5pass/0fail/17asserts",
+      "log": "packages/core/.tmp-weekly-games-contract-final.log"
+    },
+    {
+      "command": "packages/auth: bun test tests/parent-report-games.test.ts tests/parent-report-delivery-routes.test.ts",
+      "result": "7pass/0fail/34asserts",
+      "log": "packages/auth/.tmp-weekly-games-final.log"
+    },
+    {
+      "command": "packages/hub: bun test tests/unit/weekly-parent-report-games.test.ts tests/unit/weekly-parent-report-games-http.test.ts tests/unit/subject-report-authority.test.ts",
+      "result": "11pass/0fail/55asserts",
+      "log": "packages/hub/.tmp-weekly-games-final.log"
+    },
+    {
+      "command": "packages/auth: FAMILY_IDENTITY_TEST_DATABASE_URL=local15480 FAMILY_IDENTITY_TEST_REQUIRED=1 bun test tests/db/parent-report-delivery.test.ts",
+      "result": "11pass/0fail/50asserts",
+      "log": ".tmp/weekly-parent-report-games-auth-sql-green.log"
+    },
+    {
+      "command": "packages/hub: HUB_GENERAL_TEST_DATABASE_URL=local15480 HUB_GENERAL_TEST_REQUIRED=1 bun test tests/db/weekly-parent-report-games.test.ts tests/db/subject-report.test.ts",
+      "result": "12pass/0fail/33asserts",
+      "log": ".tmp/weekly-parent-report-games-hub-sql-closed.log"
+    },
+    {
+      "command": "biome check scoped21TypeScriptfiles",
+      "result": "21files/no fixes",
+      "log": ".tmp/weekly-parent-report-games-biome-closed.log"
+    }
+  ],
+  "redEvidence": [
+    "packages/core/.tmp-weekly-games-contract-red.log",
+    "packages/core/.tmp-weekly-games-microsecond-red.log",
+    "packages/hub/.tmp-weekly-games-http-second.log",
+    ".tmp/weekly-parent-report-games-microsecond-sql-red.log"
+  ],
+  "fixtureFailuresNotProduct": [
+    "packages/hub/.tmp-weekly-games-http-first.log short-host routing fixture corrected to hub.test",
+    ".tmp/weekly-parent-report-games-auth-sql-first.log revoked fixture lacked mandatory endsAt"
+  ],
+  "externalProofReportedByRoot": "TCP real Auth/Members/Hub/Gateway/Messaging/PG1/9; no SMTP; not run by this subagent",
+  "excluded": [
+    "Members consumer/builder/final acceptance/cron",
+    "Root DI/env/Gateway integration",
+    "DDL",
+    "remote CI types/build",
+    "phase acceptance/deploy"
+  ],
+  "remainingFailures": [],
+  "noSqlProcesses": true,
+  "handoff": ".tmp/weekly-parent-report-games-handoff.md"
+}

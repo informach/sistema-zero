@@ -33,7 +33,7 @@ console.log(JSON.stringify({ stage: 'bundle-ready', files: files.size }))
 const styles = new Map<string, string>()
 for (const [audience, path] of [
   ['kids', 'packages/community-kids/src/app/globals.css'],
-  ['adult', 'packages/community/src/app/globals.generated.css'],
+  ['adult', 'packages/familia/src/app/globals.generated.css'],
 ]) {
   const from = resolve(root, path!)
   styles.set(

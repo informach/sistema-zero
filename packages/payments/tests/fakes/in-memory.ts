@@ -24,6 +24,7 @@ import type {
   ProviderNotificationEntry,
   ProviderSubscription,
   ProviderSubscriptionCharge,
+  ProviderSubscriptionConfiguration,
   ProviderSubscriptionStatus,
   RefundObservation,
   RefundPixInput,
@@ -45,6 +46,7 @@ import type {
 } from '../../src/domain/ports/webhook-delivery.port'
 import type { WebhookInbox } from '../../src/domain/ports/webhook-inbox.port'
 import { ValidationError } from '../../src/domain/shared/errors'
+import type { SubscriptionBillingSource } from '../../src/domain/subscription/billing-origin'
 import { assertInitialPaymentBinding } from '../../src/domain/subscription/initial-payment-binding'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import type { Money } from '../../src/domain/value-objects/money'
@@ -288,7 +290,11 @@ export class InMemoryWebhookDeliveryRepository implements WebhookDeliveryReposit
 export class InMemoryIdempotencyStore implements IdempotencyStore {
   private readonly map = new Map<
     string,
-    IdempotencyRecord & { expiresAt: number; reservationId: string }
+    IdempotencyRecord & {
+      expiresAt: number
+      reservationId: string
+      executionPhase: 'unstarted' | 'started'
+    }
   >()
 
   /** Permite ao teste avançar o relógio lógico (ms) sem usar timers reais. */
@@ -302,6 +308,25 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
     return `${consumerId}\u0000${key}`
   }
 
+  async claimExecution(input: {
+    consumerId: string
+    key: string
+    requestHash: string
+    reservationId: string
+  }): Promise<boolean> {
+    const row = this.map.get(this.compositeKey(input.consumerId, input.key))
+    if (
+      row?.state !== 'IN_FLIGHT' ||
+      row.executionPhase !== 'unstarted' ||
+      row.expiresAt <= this.now() ||
+      row.reservationId !== input.reservationId ||
+      row.requestHash !== input.requestHash
+    )
+      return false
+    row.executionPhase = 'started'
+    return true
+  }
+
   async reserve(input: {
     consumerId: string
     key: string
@@ -312,10 +337,15 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
     const existing = this.map.get(ck)
 
     // Reserva presa e expirada → recicla (toma o lugar).
-    if (existing && existing.state === 'IN_FLIGHT' && existing.expiresAt <= this.now()) {
+    if (
+      existing &&
+      existing.state === 'IN_FLIGHT' &&
+      existing.executionPhase === 'unstarted' &&
+      existing.expiresAt <= this.now()
+    ) {
       this.map.delete(ck)
     } else if (existing) {
-      const { expiresAt: _e, reservationId: _r, ...record } = existing
+      const { expiresAt: _e, reservationId: _r, executionPhase: _p, ...record } = existing
       return { kind: 'existing', record: { ...record } }
     }
 
@@ -326,6 +356,7 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
       requestHash: input.requestHash,
       reservationId,
       state: 'IN_FLIGHT',
+      executionPhase: 'unstarted',
       responseStatus: null,
       responseBody: null,
       expiresAt: this.now() + input.inFlightTtlSeconds * 1000,
@@ -362,7 +393,12 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
 
   async cleanupExpired(): Promise<void> {
     for (const [ck, record] of this.map) {
-      if (record.expiresAt <= this.now()) this.map.delete(ck)
+      if (
+        record.state === 'IN_FLIGHT' &&
+        record.executionPhase === 'unstarted' &&
+        record.expiresAt <= this.now()
+      )
+        this.map.delete(ck)
     }
   }
 }
@@ -581,7 +617,9 @@ export class FakePixGateway implements PaymentGateway {
   async createPlan(input: CreatePlanInput): Promise<CreatePlanOutput> {
     this.planCreatedCount++
     // plan_id determinístico por (intervalo, repetições) → o registro reusa entre assinaturas.
-    return { planId: `plan-${input.intervalMonths}-${input.repeats ?? 'inf'}` }
+    const planId = `plan-${input.intervalMonths}-${input.repeats ?? 'inf'}`
+    this.planIntervals.set(planId, input.intervalMonths)
+    return { planId }
   }
 
   async createCardSubscription(
@@ -589,6 +627,8 @@ export class FakePixGateway implements PaymentGateway {
   ): Promise<CreateCardSubscriptionOutput> {
     if (this.failSubscriptionCreate) throw new Error('falha simulada na criação da assinatura')
     this.subscriptionCreatedCount++
+    this.subscriptionPlanIds.set(`sub-${input.subscriptionId.slice(0, 8)}`, input.planId)
+    this.recurringAmounts.set(`sub-${input.subscriptionId.slice(0, 8)}`, input.amount.amountInCents)
     const firstChargeId = this.firstChargeStatus
       ? (this.firstChargeId ?? `subcharge-${input.subscriptionId.slice(0, 8)}`)
       : undefined
@@ -615,7 +655,21 @@ export class FakePixGateway implements PaymentGateway {
   }
 
   async getSubscription(providerSubscriptionId: string): Promise<ProviderSubscription> {
+    const planId = this.subscriptionPlanIds.get(providerSubscriptionId)
+    const interval = planId ? this.planIntervals.get(planId) : undefined
     return {
+      configurationSource:
+        this.subscriptionConfigurations.get(providerSubscriptionId) ??
+        (planId && interval
+          ? {
+              providerSubscriptionId,
+              providerPlanId: planId,
+              intervalMonths: interval,
+              status: this.subscriptionStatus,
+              amountInCents: this.recurringAmounts.get(providerSubscriptionId),
+            }
+          : undefined),
+      billingSource: this.subscriptionBillingSources.get(providerSubscriptionId),
       amountInCents: this.recurringAmounts.get(providerSubscriptionId),
       providerSubscriptionId,
       status: this.subscriptionStatus,
@@ -625,7 +679,12 @@ export class FakePixGateway implements PaymentGateway {
   }
 
   subscriptionNextExecution?: string
+  /** Explicit factual fixture only. Tolerant history never guesses first identity/calendar. */
+  readonly subscriptionBillingSources = new Map<string, SubscriptionBillingSource>()
   readonly recurringAmounts = new Map<string, bigint>()
+  readonly planIntervals = new Map<string, number>()
+  readonly subscriptionPlanIds = new Map<string, string>()
+  readonly subscriptionConfigurations = new Map<string, ProviderSubscriptionConfiguration>()
   preparationCount = 0
   activationCount = 0
   failUpdateSubscriptionAmount = false
@@ -634,6 +693,7 @@ export class FakePixGateway implements PaymentGateway {
   ) {
     this.preparationCount++
     const providerSubscriptionId = `sub-${input.subscriptionId.slice(0, 8)}`
+    this.subscriptionPlanIds.set(providerSubscriptionId, input.planId)
     const firstChargeId = `subcharge-${input.subscriptionId.slice(0, 8)}`
     this.amountByCardChargeId.set(firstChargeId, input.amount.amountInCents)
     this.recurringAmounts.set(providerSubscriptionId, input.amount.amountInCents)

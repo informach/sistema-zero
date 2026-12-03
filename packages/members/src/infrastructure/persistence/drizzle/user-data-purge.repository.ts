@@ -1,6 +1,8 @@
 import * as P from '@sistemazero/core/pensa'
 import { and, eq, inArray, or, sql } from 'drizzle-orm'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
+import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
+import { withLegacyConversationMutation } from './conversation-source-control'
 import type { Database } from './db'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
@@ -31,6 +33,8 @@ import {
   kidsJourneyPreparationOwners,
   leagueMembership,
   learningAttempts,
+  learningLessonSubjects,
+  learningPreferences,
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
@@ -107,7 +111,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
   }): Promise<void> {
     userIds = [...userIds]
     if (userIds.length === 0) return
-    await this.db.transaction(async (tx) => {
+    await withLegacyConversationMutation(this.db, async (tx) => {
       const readScope = () =>
         tx
           .select({ id: pensaProjects.id })
@@ -160,6 +164,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         )
         await lockPensaAccount(tx, payerId)
       }
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
       if (
         (await readScope()).some((p) => !projectIds.includes(p.id)) ||
         (await readPayers()).some((p) => !lockedAccounts.includes(p.accountId))
@@ -171,6 +176,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         .insert(accountDeletionFences)
         .values({ accountId, createdAt: cleanup.createdAt })
         .onConflictDoNothing()
+      // Keep the capture-table fence first, then drain all target owners before checking
+      // canonical scope again. A materialization may have committed while this purge waited.
+      for (const ownerId of [...new Set(userIds)].sort()) {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
+        )
+      }
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
       if (projectIds.length)
         await tx
           .select({ id: pensaProjects.id })
@@ -227,14 +240,6 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             inArray(teacherBroadcastRecipients.profileId, userIds),
           ),
         )
-      // Usa o mesmo lock das reservas/commits, em ordem estável para evitar
-      // deadlock entre duas purgas. Assim uma operação que já começou termina
-      // antes do DELETE; as seguintes só prosseguem depois de enxergar a cerca.
-      for (const ownerId of [...userIds].sort()) {
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
-        )
-      }
       // Same account -> owner -> gamification order as award; drain an in-flight
       // reward before erasing its ledger. Future deliveries observe the fence.
       for (const ownerId of [...userIds].sort()) {
@@ -405,6 +410,24 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           or(
             inArray(profilePreferences.userId, userIds),
             eq(profilePreferences.accountId, accountId),
+          ),
+        )
+      // This legacy path has already refused every canonical child. Never infer child settings
+      // from the historical creator account; only the explicit adult namespace belongs here.
+      await tx
+        .delete(learningPreferences)
+        .where(
+          and(
+            eq(learningPreferences.subjectKind, 'adult_account'),
+            eq(learningPreferences.subjectId, accountId),
+          ),
+        )
+      await tx
+        .delete(learningLessonSubjects)
+        .where(
+          and(
+            eq(learningLessonSubjects.subjectKind, 'adult_account'),
+            eq(learningLessonSubjects.subjectId, accountId),
           ),
         )
       const pensaStore = new DrizzlePensaProjectRepository(this.db, () => cleanup.createdAt)
@@ -611,9 +634,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(parentReportPrefs).where(eq(parentReportPrefs.accountId, accountId))
       // Famílias e Escolas: as chaves dos pais (lote 2) e o tempo de uso (lote 4), por conta e
       // por perfil (o perfil-padrão das contas antigas tem o id da própria conta).
-      await tx
-        .delete(parentControls)
-        .where(or(eq(parentControls.accountId, accountId), inArray(parentControls.userId, userIds)))
+      await tx.delete(parentControls).where(inArray(parentControls.userId, userIds))
       await tx
         .delete(usageTimeDays)
         .where(or(eq(usageTimeDays.accountId, accountId), inArray(usageTimeDays.userId, userIds)))

@@ -55,13 +55,19 @@ export function AlunosTabs() {
           ...ALUNOS_TABS.slice(0, 1),
           { label: 'Pais', href: '/admin/membros/pais' },
           ...ALUNOS_TABS.slice(1),
+          { label: 'Direitos', href: '/admin/membros/direitos' },
         ]
       : ALUNOS_TABS
   return <SectionTabs tabs={tabs} label="Alunos" />
 }
 
 export function CatalogTabs() {
-  return <SectionTabs tabs={CATALOG_TABS} label="Catálogo" />
+  const platform = usePlatform()
+  const tabs =
+    platform === 'kids'
+      ? [...CATALOG_TABS, { label: 'Famílias', href: '/admin/catalogo/familias' }]
+      : CATALOG_TABS
+  return <SectionTabs tabs={tabs} label="Catálogo" />
 }
 
 export function PaymentsTabs() {

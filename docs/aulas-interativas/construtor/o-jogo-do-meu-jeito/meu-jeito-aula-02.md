@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 2 de 8 · Pinta (bloco `desen
 A sua nave em pixel art.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ A sua nave em pixel art.
 A grade de pixels.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -29,9 +29,9 @@ A grade de pixels.
 A borda da nave com o espelho.
 
 - Intenção: application.
-- Blocos: video-contorno, ponte-contorno.
+- Blocos: video-v2-contorno, ponte-contorno.
 - Espaço de trabalho: desenho.
-- Conclusão: video-contorno.
+- Conclusão: video-v2-contorno.
 
 
 
@@ -40,9 +40,9 @@ A borda da nave com o espelho.
 As cores da nave com o balde.
 
 - Intenção: application.
-- Blocos: video-cores, ponte-cores.
+- Blocos: video-v2-cores, ponte-cores.
 - Espaço de trabalho: desenho.
-- Conclusão: video-cores.
+- Conclusão: video-v2-cores.
 
 
 
@@ -51,9 +51,9 @@ As cores da nave com o balde.
 Um toque de luz.
 
 - Intenção: application.
-- Blocos: video-luz, ponte-luz.
+- Blocos: video-v2-luz, ponte-luz.
 - Espaço de trabalho: desenho.
-- Conclusão: video-luz.
+- Conclusão: video-v2-luz.
 
 
 
@@ -62,9 +62,9 @@ Um toque de luz.
 Confira e envie a nave.
 
 - Intenção: delivery.
-- Blocos: video-envio, ponte-envio, desenho.
+- Blocos: video-v2-envio, ponte-envio, desenho.
 - Espaço de trabalho: desenho.
-- Conclusão: video-envio, desenho; envio atualizado.
+- Conclusão: video-v2-envio, desenho; envio atualizado.
 
 
 

@@ -1,0 +1,9 @@
+{
+  "environment": "f634cff6-aafb-4804-8b69-172fad4e946e",
+  "commit": "9376b8f14bfd0d6e30a2cf2e5db7ee16335bbe3b",
+  "readOnly": true,
+  "tables": { "decisions": false, "plans": false },
+  "decisionCount": 0,
+  "observedAt": "2026-12-02T16:03:01.434Z",
+  "qualification": "Members learning_history tables absent before0204/0205. No decision history was sealed or changed; NOT NULL result_hash is a schema-only change on this empty lineage. Recheck before deploying into any other environment."
+}

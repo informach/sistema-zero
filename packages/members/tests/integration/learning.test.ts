@@ -1,5 +1,7 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ConversationPageSchema, ConversationViewSchema } from '@sistemazero/core/conversations'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   blockCheckpoint,
   defaultLessonSection,
@@ -7,6 +9,7 @@ import {
   isLearningAnswers,
 } from '@sistemazero/core/learning'
 import { readExperimentSession, sceneSegmentAnswers } from '@sistemazero/core/learning/scene'
+import { z } from 'zod'
 
 /**
  * ⚠️⚠️ A resposta da pergunta que a experimentação HERDA do modelo da cena.
@@ -28,7 +31,16 @@ import {
   publishDraft,
   readDraft,
 } from '../draft-authoring-helpers'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+
+let models: ReturnType<typeof createPintaModelAuthoringFixture>
+beforeAll(() => {
+  models = createPintaModelAuthoringFixture()
+})
+afterAll(() => {
+  models.close()
+})
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const OTHER = '22222222-2222-2222-2222-222222222222'
@@ -51,8 +63,8 @@ const content: InteractiveBlock = {
     explanation: 'A preparação cria o que será desenhado.',
   },
 }
-function setup() {
-  const env = buildApp()
+function setup(options: Parameters<typeof buildApp>[0] = {}) {
+  const env = buildApp(options)
   const course = seedSampleCourse(env.courses)
   grantLifetime(env.entitlements, { userId: USER, courseRef: course.slug })
   const lessonId = course.lessonIds[0]
@@ -335,8 +347,11 @@ describe('learning activities and sections', () => {
     expect((await ctx.request(`/lessons/${ctx.lessonId}/section-help`, 'POST', body)).status).toBe(
       200,
     )
-    expect(ctx.teacherThreadsRepo.messages).toHaveLength(1)
-    expect(ctx.teacherThreadsRepo.messages[0]?.helpContext).toMatchObject({
+    const receipt = z.strictObject({ threadId: IdentityUuidSchema }).parse(await first.json()),
+      read = () => ctx.request(`/teacher-threads/${receipt.threadId}?audience=adult`)
+    const conversation = ConversationViewSchema.parse(await (await read()).json())
+    expect(conversation.messages).toHaveLength(1)
+    expect(conversation.messages[0]?.helpContext).toMatchObject({
       courseSlug: ctx.slug,
       sectionId: section.id,
       sectionTitle: section.title,
@@ -348,12 +363,55 @@ describe('learning activities and sections', () => {
           body: 'Outro texto',
         })
       ).status,
-    ).toBe(400)
-    expect(ctx.teacherThreadsRepo.messages).toHaveLength(1)
+    ).toBe(409)
+    expect(ConversationViewSchema.parse(await (await read()).json()).messages).toHaveLength(1)
+    expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
+  })
+  test('P1-14: a criança não usa o caminho antigo da ajuda da aula (o servidor decide o destino)', async () => {
+    const token = 'native-help-integration',
+      ctx = setup({ internalToken: token })
+    const course = ctx.courses.courses.find((course) => course.id === ctx.courseId)
+    if (!course) throw new Error('Curso da fixture ausente')
+    course.audience = 'kids'
+    const section = defaultLessonSection(
+      randomUUID(),
+      'Minha dúvida',
+      ctx.courses.blocks.filter((b) => b.lessonId === ctx.lessonId).map((b) => b.id),
+    )
+    ctx.learningRepository.structures.set(ctx.lessonId, {
+      revision: randomUUID(),
+      sections: [section],
+    })
+    // Acesso financeiro e Study atual existem; a recusa deve ser a fronteira de roteamento, não ACCESS_DENIED.
+    const profileId = randomUUID()
+    const headers: Record<string, string> = {
+      'content-type': 'application/json',
+      'x-internal-token': token,
+      'x-auth-user-status': 'active',
+      'x-auth-kids-context': 'student',
+      'x-auth-kids-session-id': randomUUID(),
+      'x-auth-user-id': profileId,
+      'x-auth-account-id': USER,
+    }
+    const response = await ctx.app.handle(
+      new Request(`http://localhost/members/lessons/${ctx.lessonId}/section-help`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ requestId: randomUUID(), sectionId: section.id, body: 'Socorro' }),
+      }),
+    )
+    expect(response.status).toBe(403)
+    expect(JSON.stringify(await response.json())).toContain('Preciso de ajuda')
+    const own = await ctx.app.handle(
+      new Request('http://localhost/members/teacher-threads?audience=kids', { headers }),
+    )
+    expect(own.status).toBe(200)
+    expect(ConversationPageSchema.parse(await own.json()).threads).toHaveLength(0)
+    expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
   })
   for (const kind of ['studio', 'pinta'] as const) {
     test(`${kind} experiment authoring survives the HTTP schema and never requires submission`, async () => {
-      const ctx = setup()
+      const ctx = setup({ pintaLessonModelSource: models.source })
       const experiment =
         kind === 'studio'
           ? {
@@ -366,27 +424,22 @@ describe('learning activities and sections', () => {
               purpose: 'experiment',
               initialAsset: pintaAssetToWire(createLessonAsset('pixel-sprite', 32, 'Experimento')),
             }
+      const publishExperiment = (
+        candidate: typeof experiment & { chain?: string },
+        blockId?: string,
+      ) =>
+        kind === 'pinta'
+          ? models.publish(ctx.app, ctx.lessonId, { content: candidate }, {}, blockId)
+          : publishBlock(ctx.app, ctx.lessonId, { content: candidate }, {}, blockId)
       const id = randomUUID()
-      const created = await publishBlock(ctx.app, ctx.lessonId, { content: experiment }, {}, id)
+      const created = await publishExperiment(experiment, id)
       expect(created.status).toBe(200)
       expect(
         (await readDraft(ctx.app, ctx.lessonId)).document.blocks.find((b) => b.id === id)?.content
           .purpose,
       ).toBe('experiment')
-      expect(
-        (
-          await publishBlock(ctx.app, ctx.lessonId, {
-            content: { ...experiment, chain: 'principal' },
-          })
-        ).status,
-      ).toBe(400)
-      expect(
-        (
-          await publishBlock(ctx.app, ctx.lessonId, {
-            content: { ...experiment, purpose: 'unknown' },
-          })
-        ).status,
-      ).toBe(400)
+      expect((await publishExperiment({ ...experiment, chain: 'principal' })).status).toBe(400)
+      expect((await publishExperiment({ ...experiment, purpose: 'unknown' })).status).toBe(400)
       // The unchanged discovery keeps its revision when another block is published.
       const learningBlock = ctx.courses.blocks.find((b) => b.id === ctx.blockId)
       if (!learningBlock) throw new Error('Missing activity')
@@ -462,7 +515,7 @@ describe('learning activities and sections', () => {
           `/admin/lessons/${ctx.lessonId}/learning-report?userId=${USER}&accountId=${USER}`,
         )
       ).status,
-    ).toBe(401)
+    ).toBe(404)
   })
 
   test('section authoring preserves IDs, checks coverage, and detects a stale edit', async () => {
@@ -530,10 +583,18 @@ describe('learning activities and sections', () => {
     })
     expect(digitado.status).toBe(200)
 
-    expect(ctx.teacherThreadsRepo.messages.map((m) => [m.body, m.spoken])).toEqual([
+    const own = await ctx.request(`/teacher-threads/${threadId}?audience=adult`)
+    expect(own.status).toBe(200)
+    expect(
+      ConversationViewSchema.parse(await own.json()).messages.map((message) => [
+        message.body,
+        message.spoken,
+      ]),
+    ).toEqual([
       ['Não sei onde fica o bloco de pular.', true],
       ['E o de girar?', false],
     ])
+    expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
     const open = await ctx.request(
       `/admin/teacher-threads/${threadId}`,
       'GET',

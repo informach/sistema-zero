@@ -7,7 +7,14 @@ const { createShellRoutes } = await import('../src/routes')
 
 // Tempo de uso (Famílias e Escolas, lote 4): o batimento da criança e a leitura dos pais.
 
-const SESSION = { getSession: async () => ({ id: 'conta-1' }) }
+const SID = '22222222-2222-4222-8222-222222222222'
+const SESSION = {
+  getSession: async () => ({
+    id: 'conta-1',
+    status: 'active',
+    kids: { kind: 'parent', sessionId: SID },
+  }),
+}
 const ANA = '11111111-1111-4111-8111-111111111111'
 const OUTRA = '33333333-3333-4333-8333-333333333333'
 const STATUS = {
@@ -19,7 +26,7 @@ const STATUS = {
   counted: true,
 }
 
-function routesWith(calls: unknown[]) {
+function routesWith(calls: unknown[], authorizeOther = false) {
   return createShellRoutes({
     session: SESSION,
     profiles: {
@@ -32,6 +39,8 @@ function routesWith(calls: unknown[]) {
       },
       getChildUsage: async (id: string) => {
         calls.push(['usage', id])
+        if (id === OUTRA && !authorizeOther)
+          return { status: 404, body: { error: { code: 'PROFILE_NOT_FOUND' } } }
         return { status: 200, body: { usage: { todaySeconds: 60 } } }
       },
     },
@@ -76,14 +85,31 @@ describe('tempo de uso no BFF', () => {
     expect(calls).toEqual([])
   })
 
-  test('os pais leem o tempo só de um filho da conta', async () => {
+  test('leitura do tempo segue guarda atual e permite acompanhante fora da lista financeira', async () => {
     const calls: unknown[] = []
     const routes = routesWith(calls)
     const ctx = (id: string) => ({ params: Promise.resolve({ id }) })
-    const mine = await routes.parentChildUsage.GET(new Request('http://localhost'), ctx(ANA))
+    const mine = await routes.parentChildUsage.GET(
+      new Request('http://localhost', { headers: { 'x-sz-session': SID } }),
+      ctx(ANA),
+    )
     expect(mine.status).toBe(200)
-    const other = await routes.parentChildUsage.GET(new Request('http://localhost'), ctx(OUTRA))
+    const other = await routes.parentChildUsage.GET(
+      new Request('http://localhost', { headers: { 'x-sz-session': SID } }),
+      ctx(OUTRA),
+    )
     expect(other.status).toBe(404)
-    expect(calls).toEqual([['usage', ANA]])
+    expect(calls).toEqual([
+      ['usage', ANA],
+      ['usage', OUTRA],
+    ])
+    expect(
+      (
+        await routesWith(calls, true).parentChildUsage.GET(
+          new Request('http://localhost', { headers: { 'x-sz-session': SID } }),
+          ctx(OUTRA),
+        )
+      ).status,
+    ).toBe(200)
   })
 })

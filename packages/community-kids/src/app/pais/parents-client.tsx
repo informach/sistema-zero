@@ -1,5 +1,6 @@
 'use client'
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
+import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
 import {
   CommerceCard,
   CommercePromotionList,
@@ -11,7 +12,6 @@ import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { BookOpen, ChevronRight, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import type { EnrollmentAlert, FollowUpCard } from '@/lib/codigo-inscricao'
 import {
   guideCourseDoneKey,
   guideCourseSeenKey,
@@ -31,7 +31,7 @@ import { FamilyAiCredits } from './_components/ai-credits-card'
 import { AttentionList, attentionItems } from './_components/attention-list'
 import { ChildSummaryRow } from './_components/child-card'
 import { SkillOfTheWeekCard } from './_components/child-skills'
-import { InstitutionFollowUpSection } from './_components/institution-follow-up-card'
+import { GuardedChildCard } from './_components/guarded-child-card'
 import { ParentShell } from './_components/parent-shell'
 import {
   ParentPageTitle,
@@ -175,6 +175,7 @@ export function ParentsClient({
   accountId,
   parentName,
   initialProfiles,
+  guardedProfiles = [],
   avatarPhotoByProfile,
   profileAllowance,
   initialAccess = {},
@@ -185,12 +186,11 @@ export function ParentsClient({
   parentLessonIds = {},
   saleCourse = null,
   purpose = 'filhos',
-  enrollmentAlerts = [],
-  followUps = [],
 }: {
   accountId: string
   parentName?: string
   initialProfiles: ProfileView[]
+  guardedProfiles?: readonly GuardedProfileSummary[]
   avatarPhotoByProfile: Record<string, string | null>
   profileAllowance: ProfileAllowance
   /** Autorizações de cada criança lidas no servidor; `null` = a consulta falhou. */
@@ -209,10 +209,6 @@ export function ParentsClient({
   saleCourse?: ParentSaleCourse | null
   /** Para quem é esta área (`parentPurpose`): o guia e o miolo do Início seguem a compra. */
   purpose?: ParentPurpose
-  /** As inscrições pelo código que esperam o responsável escolher a criança (lote 14). */
-  enrollmentAlerts?: readonly EnrollmentAlert[]
-  /** "Quem acompanha" (lote 19): as inscrições confirmadas de clínica e projeto (`followUpCards`). */
-  followUps?: readonly FollowUpCard[]
 }) {
   const soCurso = purpose === 'curso'
   // Uma leitura das promoções para os dois recortes (o destaque e a lateral).
@@ -229,8 +225,9 @@ export function ParentsClient({
   const profiles = initialProfiles
   const access = initialAccess
   const [guideOpen, setGuideOpen] = useState(false)
-  const stats = useChildrenStats()
-  const canCreateProfile = canAddProfile(profileAllowance, profiles.length)
+  const stats = useChildrenStats(profiles.length > 0)
+  const usesLegacyAllowance = guardedProfiles.length === 0
+  const canCreateProfile = usesLegacyAllowance && canAddProfile(profileAllowance, profiles.length)
   // O estado REAL da família (todas as crianças): criança sem leitura conta como "não sei".
   const accessReady = familyAccessReady(
     Object.fromEntries(profiles.map((profile) => [profile.id, access[profile.id] ?? null])),
@@ -240,7 +237,7 @@ export function ParentsClient({
     profilesCount: profiles.length,
     canCreateProfile,
     accessReady: accessReady === true,
-    dismissed: !guideOpen,
+    dismissed: !guideOpen || !usesLegacyAllowance,
   })
   const steps = parentWelcomeSteps({
     profilesCount: profiles.length,
@@ -255,6 +252,7 @@ export function ParentsClient({
   })
   const welcomeKey = guideWelcomeSeenKey(accountId)
   useEffect(() => {
+    if (!usesLegacyAllowance) return
     // Abre sozinho só quando há um passo a fazer: quem já preparou o acesso (ou quando não dá
     // para saber) não lê "Vamos preparar o acesso?".
     if (readGuideFlag(guideKey)) return
@@ -272,7 +270,7 @@ export function ParentsClient({
     // O acesso é preparado na página da criança. Quem começou o guia e voltou com o acesso
     // pronto lê "O acesso está preparado" uma vez, e o "Entendi" fecha o guia (tour_completed).
     if (start.ready === true && readGuideFlag(welcomeKey)) setGuideOpen(true)
-  }, [guideKey, welcomeKey])
+  }, [guideKey, welcomeKey, usesLegacyAllowance])
 
   // Quem comprou só um curso para pais: "Seu curso está pronto", até começar ou fechar.
   const [courseGuideOpen, setCourseGuideOpen] = useState(false)
@@ -446,7 +444,6 @@ export function ParentsClient({
       ) : null}
       <AttentionList
         items={attention}
-        enrollments={enrollmentAlerts}
         photoByProfile={avatarPhotoByProfile}
         studentDestination={studentDestination}
       />
@@ -481,7 +478,7 @@ export function ParentsClient({
                 </Link>
               }
             >
-              {profiles.length ? (
+              {profiles.length || guardedProfiles.length ? (
                 <ul className="kids-carta flex flex-col px-5 py-1 sm:px-6">
                   {profiles.map((profile) => (
                     <ChildSummaryRow
@@ -490,6 +487,14 @@ export function ParentsClient({
                       photoUrl={avatarPhotoByProfile[profile.id] ?? null}
                       stats={stats}
                       studentDestination={studentDestination}
+                    />
+                  ))}
+                  {guardedProfiles.map((profile) => (
+                    <GuardedChildCard
+                      key={profile.profileId}
+                      profile={profile}
+                      studentDestination={studentDestination}
+                      compact
                     />
                   ))}
                 </ul>
@@ -510,8 +515,6 @@ export function ParentsClient({
               ownedParentCourseSlugs={ownedParentCourseSlugs}
               parentLessonIds={parentLessonIds}
             />
-            {/* Lote 19: depois da habilidade da semana, como na tela (`Tela-Pais.txt`). */}
-            <InstitutionFollowUpSection cards={followUps} />
           </div>
         )}
         <aside className="flex flex-col gap-6">
@@ -521,7 +524,7 @@ export function ParentsClient({
           ) : (
             <ParentCourseCard course={parentCourse} />
           )}
-          <FamilyAiCredits />
+          {usesLegacyAllowance ? <FamilyAiCredits /> : null}
         </aside>
       </div>
     </ParentShell>

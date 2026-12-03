@@ -1,12 +1,10 @@
 import { sha256Hex } from '@sistemazero/core/creations'
-import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { pythonExternalDependenciesIssue } from '@sistemazero/core/studio/python-dependency-policy'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { STUDIO_PYTHON_MATERIAL_LIMITS } from '@sistemazero/core/studio/python-material-policy'
 import { digestAssetBytes } from '../../core/assetBinary'
 import type { PintaRegionalProjectAdmissions } from '../../core/pintaRegionalProjectAdmission'
 import {
-  hasRegionalPintaReference,
   PRIVATE_REGIONAL_PROJECT,
   type PrivateRegionalProjectReadOptions,
   UNSUPPORTED_PINTA_REGION,
@@ -17,10 +15,9 @@ import { assertPythonVisualDraftSettled } from '../../python/blocks/workspaceDra
 import { isRegionalProjectScope } from '../../state/projectStorageRuntime'
 import {
   type PythonProjectDocument,
+  preparePythonProjectMaterials,
   pythonFilesToTree,
-  refinePythonProjectDocument,
 } from '../../state/pythonProjectValidation'
-import { refinePythonProProjectDocument } from '../../state/pythonProProjectValidation'
 import type { PythonExecutionSnapshot } from './protocol'
 
 const snapshotsWithPintaScenes = new WeakSet<PythonExecutionSnapshot>()
@@ -31,8 +28,9 @@ export const requiresAdmittedPythonPintaScenes = (snapshot: PythonExecutionSnaps
 export async function preparePythonProExecutionSnapshot(
   raw: unknown,
 ): Promise<PythonExecutionSnapshot> {
-  const project = await refinePythonProProjectDocument(raw)
-  return snapshotFromDocument(project)
+  if (!isDocumentRecord(raw) || raw.programmingLanguage !== 'python' || raw.kind !== 'pro')
+    throw new Error('Este adaptador precisa de um projeto Python Pro.')
+  return preparePythonExecutionSnapshot(raw)
 }
 
 /** Same execution recipe for Classic, Pro, editor and anonymous player. */
@@ -40,34 +38,17 @@ export async function preparePythonExecutionSnapshot(
   raw: unknown,
   options: PrivateRegionalProjectReadOptions & { signal?: AbortSignal } = {},
 ): Promise<PythonExecutionSnapshot> {
-  if (
-    !isDocumentRecord(raw) ||
-    !Array.isArray(raw.assets) ||
-    !raw.assets.some(hasRegionalPintaReference)
-  )
-    return snapshotFromDocument(await refinePythonProjectDocument(raw))
-
   const scope = options[PRIVATE_REGIONAL_PROJECT]
-  if (!scope || !isRegionalProjectScope(scope)) throw new Error(UNSUPPORTED_PINTA_REGION)
+  if (scope && !isRegionalProjectScope(scope)) throw new Error(UNSUPPORTED_PINTA_REGION)
   const { signal } = options
   const lifetime =
-    signal && scope.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope.signal)
-  lifetime?.throwIfAborted()
-  const captured = copyStudioProjectJson(raw)
-  if (!isDocumentRecord(captured)) throw new Error('O projeto Python é inválido.')
-  const [{ admitRegionalProjectAssets }, { checkRegionalProjectPixels }] = await Promise.all([
-    import('../../core/pintaRegionalProjectAdmission'),
-    import('../../core/pintaRegionalProjectPixels'),
-  ])
-  const regionalMaterials = await admitRegionalProjectAssets(
-    captured.assets,
-    lifetime,
-    (_id, world) => checkRegionalProjectPixels(world, lifetime),
-  )
-  const project = await refinePythonProjectDocument(captured, { regionalMaterials })
+    signal && scope?.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope?.signal)
+  const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, {
+    signal: lifetime,
+  })
   const snapshot = await snapshotFromDocument(project, regionalMaterials)
   lifetime?.throwIfAborted()
-  snapshotsWithPintaScenes.add(snapshot)
+  if (regionalMaterials) snapshotsWithPintaScenes.add(snapshot)
   return snapshot
 }
 

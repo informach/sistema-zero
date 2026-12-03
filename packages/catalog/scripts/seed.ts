@@ -6,7 +6,11 @@ import { ResolveOfferEntitlementsService } from '../src/application/resolve-offe
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleOfferRepository } from '../src/infrastructure/persistence/drizzle/offer.repository'
 import { DrizzleProductRepository } from '../src/infrastructure/persistence/drizzle/product.repository'
-import { offers as offerRows } from '../src/infrastructure/persistence/drizzle/schema'
+import {
+  familyPriceHeads,
+  familyPriceRevisions,
+  offers as offerRows,
+} from '../src/infrastructure/persistence/drizzle/schema'
 import { parseCatalogSeedArgs, runCatalogSeed } from './catalog-seed-plan'
 
 export async function main(args = process.argv.slice(2)): Promise<void> {
@@ -28,6 +32,18 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
           .where(eq(offerRows.code, code))
           .limit(1)
         return row ? offers.findById(row.id) : null
+      },
+      familyPriceHead: async (offerId) => {
+        const [row] = await connection.db
+          .select({ revision: familyPriceRevisions.revision, state: familyPriceRevisions.state })
+          .from(familyPriceHeads)
+          .innerJoin(familyPriceRevisions, eq(familyPriceRevisions.id, familyPriceHeads.revisionId))
+          .where(eq(familyPriceHeads.offerId, offerId))
+          .limit(1)
+        if (!row) return null
+        if (row.state !== 'draft' && row.state !== 'published' && row.state !== 'withdrawn')
+          throw new Error('Estado de revisão desconhecido.')
+        return { revision: row.revision, state: row.state }
       },
       createProduct: new CreateProductService(products, logger),
       createOffer: new CreateOfferService(

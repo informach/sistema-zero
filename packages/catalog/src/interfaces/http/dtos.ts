@@ -75,6 +75,7 @@ const MemberPromotionFields = {
 }
 const OfferContentSchema = t.Object({
   studioHosting: t.Optional(StudioHostingSchema),
+  commerceModel: t.Optional(t.Literal('family_v2')),
   checkoutTerms: t.Optional(
     t.Object({
       url: t.String({ maxLength: 2000, pattern: '^https?://' }),

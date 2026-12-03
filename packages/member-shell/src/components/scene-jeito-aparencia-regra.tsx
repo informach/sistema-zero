@@ -15,6 +15,7 @@ import {
   type JeitoAparenciaNave,
   type JeitoAparenciaTitulo,
   jeitoPartidaNaveCaixa,
+  quantos,
   type SceneAction,
   type SceneCast,
   type SceneState,
@@ -56,9 +57,9 @@ function descricaoDoPalco(a: SceneState['jeitoAparenciaRegra']): string {
     a.tela === 'inicio'
       ? `O jogo está na tela de início, com o título ${a.titulo}.`
       : a.tela === 'jogando'
-        ? `A partida está em andamento, sem título: ${a.acertos} de ${a.meta} acertos e ${a.vidas} vidas.`
+        ? `A partida está em andamento, sem título: ${a.acertos} de ${quantos(a.meta, 'acerto', 'acertos')} e ${quantos(a.vidas, 'vida', 'vidas')}.`
         : a.tela === 'vitoria'
-          ? `A tela da vitória apareceu, com ${a.acertos} acertos.`
+          ? `A tela da vitória apareceu, com ${quantos(a.acertos, 'acerto', 'acertos')}.`
           : 'A tela de fim de jogo apareceu.'
   const caixa = a.caixa ? ` A caixa de colisão aparece: ${largura} por ${altura}.` : ''
   return `${tela} A nave é a ${JEITO_APARENCIA_NOME_DA_NAVE[a.nave]}, de 56 por 64, no cenário ${JEITO_APARENCIA_NOME_DO_CENARIO[a.cenario]}.${caixa}`

@@ -1,3 +1,4 @@
+import type { ParentProfileActor } from '@sistemazero/core/family-identity'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
@@ -56,12 +57,17 @@ export class UsageTimeService {
     return usageStatus(seconds, controls, true)
   }
 
-  /** A leitura dos pais: só a conta dona do perfil (a mesma régua das chaves; outra família, 404). */
-  async childUsage(accountId: string, profileId: string): Promise<ChildUsageView> {
-    await this.parentControls.read(accountId, profileId)
+  /** Leitura parental com guarda e read_progress atuais, independente do vínculo financeiro. */
+  async childUsage(actor: ParentProfileActor, profileId: string): Promise<ChildUsageView> {
+    const selection = await this.parentControls.authorize(actor, profileId, 'read_progress')
     const now = this.clock()
     const days = lastUsageDays(now, 7)
-    const rows = await this.repository.days(profileId, days[0] as string, days[6] as string)
+    const rows = await this.repository.days(
+      selection.profileId,
+      days[0] as string,
+      days[6] as string,
+    )
+    this.parentControls.assertCurrent(selection)
     return childUsageView(now, rows)
   }
 }

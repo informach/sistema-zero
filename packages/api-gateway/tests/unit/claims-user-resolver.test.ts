@@ -87,3 +87,78 @@ describe('createClaimsUserResolver — sessão de impersonação (claim act)', (
     expect(user?.impersonatorId).toBeUndefined()
   })
 })
+
+test('validade original vem do JWT verificado e não é renovada a partir da sessão ou do relógio', async () => {
+  const exp = 1796256000,
+    valid = new Date(exp * 1000).toISOString()
+  expect((await resolver.resolve(jwt('account-1', { ...baseClaims, exp })))?.sessionExpiresAt).toBe(
+    valid,
+  )
+  for (const invalid of [undefined, '1796256000', -1, 1.5, Infinity, NaN, 8640000000001])
+    expect(
+      (await resolver.resolve(jwt('account-1', { ...baseClaims, exp: invalid })))?.sessionExpiresAt,
+    ).toBeUndefined()
+  expect(
+    (
+      await resolver.resolve({
+        kind: 'session',
+        subject: 'account-1',
+        claims: { ...baseClaims, exp },
+      })
+    )?.sessionExpiresAt,
+  ).toBeUndefined()
+})
+
+describe('createClaimsUserResolver — hora da autenticação da sessão regular (claim auth_time)', () => {
+  const sid = '71d3df1b-b2b1-4eaf-ab91-cc4b4b76d900'
+  const authTime = 1_796_300_000
+
+  test('sessão regular com sid: auth_time vira regularSessionAuthTime', async () => {
+    const user = await resolver.resolve(jwt('conta-1', { ...baseClaims, sid, auth_time: authTime }))
+    expect(user?.regularSessionId).toBe(sid)
+    expect(user?.regularSessionAuthTime).toBe(authTime)
+  })
+
+  test('sem auth_time a sessão regular segue válida, com a hora ausente (desconhecida)', async () => {
+    const user = await resolver.resolve(jwt('conta-1', { ...baseClaims, sid }))
+    expect(user?.regularSessionId).toBe(sid)
+    expect(user?.regularSessionAuthTime).toBeUndefined()
+  })
+
+  test('auth_time fora do formato é descartado, nunca aproximado', async () => {
+    for (const invalid of [0, -1, 1.5, '1796300000', null, Infinity, NaN, {}, 253_402_300_800]) {
+      const user = await resolver.resolve(
+        jwt('conta-1', { ...baseClaims, sid, auth_time: invalid }),
+      )
+      expect(user?.regularSessionId).toBe(sid)
+      expect(user?.regularSessionAuthTime).toBeUndefined()
+    }
+  })
+
+  test('sem sid regular a hora nunca é lida: sid ausente/ilegível, Kids, suporte, perfil e desktop', async () => {
+    const deviceId = '2c6a1a52-6d51-4f63-9a3e-0f1e8d0a7b11'
+    for (const patch of [
+      { sid: undefined },
+      { sid: 'invalido' },
+      { kids: { kind: 'parent', sessionId: sid, authenticatedAt: authTime } },
+      {
+        kids: { kind: 'student', sessionId: sid, deviceId, grantId: deviceId },
+        pfl: { accountId: 'conta-1', nickname: 'Fada' },
+      },
+      { act: { sub: 'admin-9', mode: 'write' } },
+      { act: { sub: 'admin-9' } },
+      { pfl: { accountId: 'conta-1' } },
+      { desktop: { app: 'marketing', deviceId, sessionId: sid } },
+    ]) {
+      const user = await resolver.resolve(
+        jwt('conta-1', { ...baseClaims, sid, auth_time: authTime, ...patch }),
+      )
+      expect(user).not.toBeNull()
+      expect(user?.regularSessionAuthTime).toBeUndefined()
+    }
+  })
+
+  test('principal que não é JWT de usuário não ganha a hora', async () => {
+    expect(await resolver.resolve({ kind: 'hmac', subject: 'funnel' })).toBeNull()
+  })
+})

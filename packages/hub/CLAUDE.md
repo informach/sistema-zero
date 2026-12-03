@@ -1,5 +1,56 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Suíte reconciliada com o corte por sujeito e o mural contido (03/12/2026)
+
+- **Mural de instituição CONTIDO** (código do lote 17 dormente; a seção dele abaixo descreve o que
+  NÃO vale hoje): `AccessResolutionService.wallAccess` lança `HubInstitutionAuthorityUnavailableError`
+  (503 `HUB_INSTITUTION_AUTHORITY_UNAVAILABLE`). Servidor/canais = 404 `SPACE_NOT_FOUND`; lista,
+  detalhe, comentar, editar, reagir, visto e anexo = 503; publicar/trocar para lá = 503 com o
+  vínculo de aluno e 403 `WALL_CLOSED` sem ele; `my-walls` só lista o Mural dos Criadores; a rota
+  `/hub/institution/...` responde 503 para qualquer sessão. A sincronização segue aceita.
+  Os testes `institution-*`, `showcase-one-wall` e o bloco do lote 17 de `showcase-family-tier`
+  provam a contenção; conteúdo "que já estava no mural" entra por `seedWallGame`/`seedWallComment`
+  (`tests/institution-walls.ts`), nunca pela API. Ainda sai de lá: o próprio autor troca o jogo
+  para os Criadores (`showcase-move` não exige acesso à origem) e vê o próprio jogo em
+  `my-playable-showcase`/estatísticas; o `/jogar` público do jogo segue pelo `playId`.
+- **Equipe × instituição:** a fronteira real é SQL (`general-moderation-boundary.ts`); os dublês
+  `systemModerationReads`/`protocolModerationDecisions` (`tests/fakes/general-moderation-protocol.ts`)
+  só a espelham para o contrato HTTP. A prova de verdade é `tests/db/general-subjects.test.ts`.
+- **Nome público = vínculo de sujeito.** A linha que o repositório de PUBLICAÇÃO devolve não leva
+  `authorSubject`: a resposta de publicar mostra `Criador(a)`; as leituras gerais e o `/jogar`
+  projetam o vínculo da prova da aula. ⚠️ O Estúdio livre e a oficina não gravam vínculo nenhum:
+  esses jogos aparecem como `Criador(a)` e o autor não consegue pedir revisão deles
+  (`ownsGeneralContent`). O fake (`publicationRow`) espelha isso; não "consertar" no teste.
+- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura; o
+  `MicroCache` e o `invalidate` do webhook de grant ficaram sem efeito (o webhook segue aceito). A
+  licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista fecha tudo.
+- **Papel da equipe** vem da conta adulta atestada, não do cabeçalho numa sessão de perfil (a
+  chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
+- **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do
+  `canInteractChannel`; sem isso toda publicação adulta em Mostra `community_gated` dava 403.
+  `POST /hub/internal/adult-community-access` não tem sessão: numa Mostra fechada responde `false`.
+
+## Histórico de denúncias protegido (03/12/2026)
+
+`GeneralModerationService` conserva os gates atuais e responde503 `HUB_LEGACY_REPORT_HISTORY_HELD` antes de ler/repetir/resolver `hub.reports`, inclusive Admin. O intake protegido novo do Helpdesk continua separado. `my-moderation` não consulta relatos: devolve `reportsState:protected_hold`, reports vazio e unseen somente de remoções/decisões de recursos. O estado é genérico, nunca confirma relato por perfil. Plano/inventário readonly: `docs/superpowers/plans/2026-12-03-historico-denuncias-protegido-p1-14.md`; contenção não é migração/aceite do legado.
+
+
+## Recusa do responsável na publicação do Mural (P1-14, 02/12/2026)
+
+`ShowcaseService` confere `social_publication` (contexto `platform`) no Auth antes de publicar a
+criança no Mural dos Criadores: recusa → 403 `SOCIAL_PUBLICATION_REFUSED` (entrega privada como
+alternativa), indisponível → 503; pendente ou permitido seguem. Mural da instituição não muda.
+Sem `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN` (produção) a checagem fica desligada e o boot avisa
+`hub.publication_consent_disabled`. Prova de moderação pelo dono: `moderation-owner.test.ts`.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## Hub completo para o probe da P1-02 (02/12/2026, só teste)
+
+tests/support/serve-hub-for-p102.ts cria banco p102_hub_* com as migrations oficiais, sobe
+createApplication real ligado ao Auth do probe (par da remoção adulta V2) e imprime
+P102_HUB_READY {port,databaseUrl}; SIGTERM/fim do stdin encerra e apaga o banco. Quem o roda é
+packages/auth/tests/proposta/p1-02.test.ts. Env nova obrigatória do loadEnv precisa entrar aqui.
+
 ## Correções da revisão dos lotes1–19 (29/11/2026)
 
 - A autorização lida fora da transação acompanha a escrita como escopo esperado. Mudar o canal
@@ -168,7 +219,7 @@ nunca da query; reusa `listShowcaseByAuthor`. Resposta sem cache, só `{jogos: [
 sem capa ou dados de identidade. Abertura continua usando `studio-play` e a moderação vigente.
 Testes de isolamento, limite e retirada em `tests/integration/my-playable-showcase.test.ts`.
 
-**Comunidade em FÓRUM** (só back-end/API; os front-ends são o **[@sistemazero/community](../community)**
+**Comunidade em FÓRUM** (só back-end/API; os front-ends são o **[@sistemazero/familia](../familia)**
 e o **[@sistemazero/community-kids](../community-kids)**, que consomem via api-gateway). Modelo de
 fórum (NÃO chat): **servidores (`spaces`) → canais (`channels`) → tópicos (`threads`) →
 comentários (`comments`)** + **reações** (emoji) + **moderação** (pré-moderação + reativa).

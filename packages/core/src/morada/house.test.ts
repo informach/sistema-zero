@@ -141,10 +141,82 @@ describe('documento da casa Morada', () => {
       },
     ]
     expect(validateMoradaHouse(house, catalog)).toEqual([])
+    // Desde 01/12/2026 cabe mais de um objeto por nicho, mas sem encostar um no outro.
     house.instances[3]!.parentId = 'estante1'
-    expect(validateMoradaHouse(house, catalog).some((error) => error.includes('ocupado'))).toBe(
+    expect(validateMoradaHouse(house, catalog).some((error) => error.includes('encosta'))).toBe(
       true,
     )
+    house.instances[2]!.position = [-0.12, 0, 0]
+    house.instances[3]!.position = [0.12, 0, 0]
+    expect(validateMoradaHouse(house, catalog)).toEqual([])
+  })
+  test('o encaixe é medido pela base: a peça fica em pé no chão dele e não passa do alto', () => {
+    const house = emptyHouse()
+    const child = {
+      id: 'objeto1',
+      pieceId: 'objeto',
+      position: [0, 0.2, 0] as [number, number, number],
+      rotation: 0,
+      roomId: 'quarto',
+      parentId: 'estante1',
+      slotId: 'nicho',
+    }
+    house.instances = [
+      { id: 'estante1', pieceId: 'shelf', position: [0, 0, 0], rotation: 0, roomId: 'quarto' },
+      child,
+    ]
+    // 0,2 m acima da base, com 0,2 m de altura: cabe nos 0,5 m (a régua antiga recusava).
+    expect(validateMoradaHouse(house, catalog)).toEqual([])
+    child.position = [0, 0.35, 0]
+    expect(validateMoradaHouse(house, catalog).some((error) => error.includes('não cabe'))).toBe(
+      true,
+    )
+  })
+  test('a régua de antes continua aceita: casa guardada nunca deixa de abrir', () => {
+    const offCenter = {
+      ...small,
+      id: 'torto',
+      size: [0.4, 0.2, 0.2] as [number, number, number],
+      min: [-0.05, 0, -0.1] as [number, number, number],
+      max: [0.35, 0.2, 0.1] as [number, number, number],
+    }
+    const house = emptyHouse()
+    house.instances = [
+      { id: 'estante1', pieceId: 'shelf', position: [0, 0, 0], rotation: 0, roomId: 'quarto' },
+      {
+        id: 'torto1',
+        pieceId: 'torto',
+        position: [0, 0, 0],
+        rotation: 0,
+        roomId: 'quarto',
+        parentId: 'estante1',
+        slotId: 'nicho',
+      },
+    ]
+    const withOff: MoradaCatalog = { ...catalog, pieces: { ...catalog.pieces, torto: offCenter } }
+    expect(validateMoradaHouse(house, withOff)).toEqual([])
+  })
+  test('leitura conserva os troféus já guardados em todos os cômodos', () => {
+    const trophy = 'trophy/trofeu-console'
+    const house: MoradaHouse = {
+      ...createMoradaHouse(),
+      rooms: [
+        ...createMoradaHouse().rooms,
+        { id: 'sala', label: 'Sala', origin: [8, 0, 0], size: [4, 4] },
+      ],
+      lot: { size: [30, 30] },
+    }
+    house.instances = [
+      { id: 't-sala', pieceId: trophy, position: [0, 0, 0], rotation: 0, roomId: 'sala' },
+      { id: 't-quarto', pieceId: trophy, position: [1, 0, 1], rotation: 0, roomId: 'quarto' },
+      { id: 't-quarto-2', pieceId: trophy, position: [2, 0, 1], rotation: 0, roomId: 'quarto' },
+    ]
+    expect(validateMoradaHouse(house)).toEqual([])
+    const before = JSON.stringify(house)
+    const read = reconcileMoradaHouse(house)
+    expect(JSON.stringify(house)).toBe(before)
+    expect(read.instances.map((i) => i.id)).toEqual(['t-sala', 't-quarto', 't-quarto-2'])
+    expect(validateMoradaHouse(read)).toEqual([])
   })
   test('recusa ciclos, referências inexistentes, peça fora do lote e formato futuro', () => {
     const house = emptyHouse()

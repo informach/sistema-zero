@@ -1,46 +1,173 @@
 # CLAUDE.md — @sistemazero/member-shell
 
-## A área das instituições na comunidade adulta (29/11/2026, Famílias e Escolas, lote 19)
+## Sem telas de instituição (proposta Família, 03/12/2026)
 
-Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 3.3, 3.6, 14.4 e 15.6). As
-rotas do serviço e da borda são do agente A; aqui só se lê, repassa e confere. Só o app adulto.
-- **Leituras (`server/institution-space.ts`, `shell.institutionSpace`):** `listSpaces` (o item do
-  menu; prazo de 1,5 s, `null` na falha, na resposta torta, no Kids e no prazo), `readSpace`,
-  `readOverview`, `readChildren` (as duas formas), `readChildFile`, `readProfessionals`,
-  `readPlanOptions`, `readPlans(id, 'abertas'|'encerradas')`, `readPlan`, `readCourtesy` e
-  `readMural`, todas `SpaceRead<T>` (`ok`, `forbidden` com a frase do serviço, `not-found`,
-  `unavailable`). Só leitura (Server Component). ⚠️ O 404 só é `not-found` com um código "não
-  encontrado" do serviço (`CHILD_NOT_FOUND`, `ASSIGNMENT_NOT_FOUND`...); o 404 sem código é a rota
-  ausente do serviço antigo e vira `unavailable` ("Não foi possível abrir agora."). Id que não é
-  uuid nem vai à borda. No Kids nenhuma leitura vai à borda.
-- **BFF (`routes/institution-space.ts`, 14 rotas da 3.6, espalhadas no `routes`):** convites
-  (criar, reenviar, cancelar; "Tirar da equipe" é o mesmo `revoke` do convite aceito), quem atende,
-  tirar do espaço, planos (criar, `PATCH`, combinar, encerrar), cortesias (indicar, cancelar,
-  parar), mural e `institutionSpaceChildSummary` (GET, o resumo da semana em `.txt` montado por
-  `planWeekSummaryText` do core com o posto de `CREATOR_POST_LABELS`; sem plano `ativa`, 409
-  `NO_ACTIVE_PLAN`; nada gravado). Régua: conta adulta (perfil e Kids 403 `OWN_ACCOUNT_REQUIRED`),
-  suporte em qualquer modo 403 `IMPERSONATION_FORBIDDEN`, mesma origem (no GET de download também
-  passa o `sec-fetch-site: none`), id torto 404 sem borda, corpo remontado (o convite leva só o
-  e-mail, o plano só os campos do plano: nada de datas, atraso ou nota), erros conhecidos com a
-  frase e o resto `SERVICE_UNAVAILABLE` ("Não foi possível concluir agora…"). A resposta 2xx passa
-  por uma guarda (fora da forma, 502). No Kids, 404.
-- **Guardas (`lib/institution-space.ts`, sem zod):** as vistas do core (`isInstitutionSpaceSummaryView`,
-  `…OverviewView`, `…ChildrenView`, `…ChildFileView`, `…ProfessionalsView`, `isAssignmentView`,
-  `…SummaryView`, `…DetailView`, `…OptionsView`, a cortesia e o mural do lote 16 e 17), `spacesOf` e
-  `assignmentItemsOf`. Conferem a forma que as telas leem, não a regra.
-- **Proxy:** `createMemberProxy({ loginReturnPrefixes })` (opcional, só o adulto): sem sessão, o
-  caminho desses prefixos vai a `/login?voltar=<caminho>` (a comunidade passa `['/instituicao']`).
-- **Lado Kids (agente C, nas leituras de `server/institution-enrollments.ts`):**
-  `readEnrollmentFollowUp(id)` (a B10 da inscrição) e `readChildPlans()` (o cartão do plano no Início
-  da criança), com as guardas em `lib/institution-enrollment.ts`; as notas moram no CLAUDE.md do Kids.
-- Testes: `tests/institution-space-reads.test.ts`, `tests/institution-space-routes.test.ts` (as 14
-  rotas com cada recusa, o corpo remontado, os erros e a exportação) e o caso do `voltar` em
-  `tests/proxy-palette.test.ts`. Fixture: `tests/fixtures/institution-area-views.ts`.
+Decisão da dona (fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html`): não existe mais
+o produto de instituições. A futura "Escola" será um sistema próprio, feito depois.
+- **Saiu daqui:** o BFF e as leituras da área das instituições (`routes/institution-space.ts`,
+  `server/institution-space.ts`, `lib/institution-space.ts`, `shell.institutionSpace`), o BFF da
+  inscrição pelo código (`routes/institution-enrollment.ts`, `lib/institution-enrollment.ts`, com o
+  cadastro, o aceite da cortesia e a autorização do mural) e as leituras institucionais
+  (`readInstitutionCode`, `readEnrollmentOptions`, `readEnrollment`, `listEnrollments`,
+  `readEnrollmentFollowUp`, `readChildPlans`), o `parentCodeSubmit` ("Tenho um código"), a origem
+  `institution-enrollment` e o lugar `pais-codigo` do mini checkout (com o `manageLabel` do "já
+  tem"), o `/api/codigo/*` da política do BFF e o `loginReturnPrefixes` do `createMemberProxy`.
+- **Mudou de nome:** `server/institution-enrollments.ts` virou `server/family-plan-reads.ts`
+  (`createFamilyPlanAccountReads`: `readFamilyPlan`, `readCodePlanOffers`, `readCommunityOffer`),
+  exposto junto do `readFamilyPlanOptions` em `shell.familyPlans`. `ServiceRead<T>` mora em
+  `server/family-plans.ts` e `upstreamError` em `lib/family-plans.ts`. Teste:
+  `tests/family-plan-reads.test.ts`.
+- **A origem `institution-enrollment` continua no `CommerceOriginSchema` do core:** o `commerce`
+  responde 404 "Esta oferta não está disponível neste local." antes de recuperar compra, ler
+  serviço ou ir ao funil, nos dois públicos (teste em `tests/commerce-routes.test.ts`).
+- **Fica parado, sem tela:** o serviço `packages/institutions`, os contratos de
+  `@sistemazero/core/institutions`, as rotas de instituição da borda, os vínculos do Auth (a claim
+  `inst` em `SessionUser.institutions`) e os murais de instituição do Hub (todo espaço de
+  instituição responde "indisponível").
+- **Fica como está** o encanamento genérico dos murais, que hoje resolve só no Mural dos Criadores:
+  `lib/kids-walls.ts`, `hubMyWalls` e o `grade`/`mine` do `hubChannelThreads` em `routes/hub.ts`, o
+  `wall` e o `moveShowcase` de `routes/studio.ts` e o `useStudioShare(..., wallsEnabled)`. A Conta,
+  os Planos e o plano pelo código seguem (o comércio é revisto numa etapa posterior).
+
+## Avisos sem relatos protegidos (03/12/2026)
+
+`HubMyModerationView` exige reportsState=protected_hold e reports vazio. `ModerationNotices` recusa resposta antiga que contenha relatos e mostra somente remoções próprias, motivos públicos e recursos. Não exibe desfecho/texto/contagem de denúncias nem botão por mera existência de relato. O estado é genérico do serviço legado; não revela situação individual.
+## Player de atividades (P1-11, 03/12/2026)
+
+- `components/activity-library/`: `activity-player.tsx` (etapas, estados, faltas, concluir),
+  `activity-player-api.tsx` (cliente do BFF; `.tsx` por causa do export `./components/*`) e
+  `activity-studio-workspace.tsx` (Estúdio real com persistência pelo BFF e revisão esperada;
+  player isolado no jogar). Sem XP, posto ou ranking na tela. Pinta, Molda e Pensa ainda não
+  abrem (aviso na etapa).
+
+## Ajuda roteada e canal do atendimento (P1-14, 02/12/2026)
+
+`LessonPlayerContextValue.helpRouting`: o "Preciso de ajuda" da aula vai a
+`/api/members/help-requests` com a origem `lesson_section` (estado "guardado" quando o servidor
+segura o pedido). Sem a flag, o caminho antigo `section-help` segue idêntico. O
+`CustomerHelpdeskPortal` tem a escolha do canal (`purpose`) e o BFF do atendimento a repassa.
+Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
+
+## action-check com operationId (02/12/2026, P1-02 etapa 2 E0)
+
+O BFF 'action-check' aceita só {revision, operationId} (estrito). SectionPlatformAction
+sorteia o id por conferência (chave aula:parte:revisão), REPETE o mesmo id só quando
+nenhuma resposta chegou (falha de rede) e zera depois de qualquer resposta (sucesso ou
+erro com status). Testes: learning-routes.test.ts e section-platform-action.test.ts
+(fixture happy-dom em processo próprio).
+
+## Regularização etária e escopo de paletas (02/12/2026)
+
+routes/parent-age-declaration é BFF privado principal-only; sessão própria do
+documento/CSRF/8KiB, resposta/alvo/nonce/versão correlacionados. Não encaminha
+autoridade etária, cadastro alternativo ou notas administrativas. Recibo histórico
+não é qualificação. 404 desconhecido é503; PROFILE_NOT_FOUND conhecido recusa.
+NovoBFF6/48 e regressão parental34/254; guia regularizacao-etaria-parental.md.
+
+Molda só cria espelho Pinta com viewerId e PintaAccountScope qualificado; ausência
+de escopo é local-only, nunca downgrade à API de paletas legada. A nuvem Molda
+permanece independente. Fixture com GETCAS retido, troca de escopo e promises
+reais reproduziu RED do GETlegado; correção preserva paleta local e modelo.
+
+## Transporte parental de relatório e dashboard (02/12/2026)
+
+parent-report-source compartilha sessão do documento, cancelamento, prazo e
+falhas entre parent-course-progress e parent-dashboard. lib/parent-report-source
+também classifica no SSR readonly: ausência conhecida/pending/unavailable não
+viram relatório vazio. DashboardReader só envia cookies pelo Gateway readonly;
+Members/Auth atestam a sessão/permissão real. Sem ator do chamador/cacheglobal.
+CoreSchemas conferem alvo/privacidade/estados/recortes. Shims Kids usam [id]
+existente, factories params.id (HTTP Members continua :profileId), evitando o
+conflito Next detectado no CI. BFFSSR+curso12/89. UI/048003 continuam pendentes.
+
+## Diretório parental preparado (02/12/2026)
+
+Factory routes/parent-learner-directory e leitor SSR server/parent-learner-directory
+mantêm a união Core, sessão parental própria e respostas privadas/no-store. BFF
+exige SID do documento; SSR usa cookies atuais e Gateway readonly. Coletor puro
+percorre páginas até null ou falha integralmente, sem cache global nem truncamento.
+404 desconhecido não é família vazia/legado. SessionUnavailableError extraída para
+lib/session-errors e reexportada pelo módulo original: mesma classe; borda parental
+traduz somente essa falha em503 e preserva abortos/erros inesperados. SSR+BFF15/87,
+regressão parental75/481. Shim Kids preparado; páginas/progresso/048003 ainda abertos.
+
+## Quarto: montar o quarto (01/12/2026)
+
+Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu), depois do
+teste de uma criança (mover ruim, altura sem jeito, enfeites pequenos demais, troféu fora da vitrine
+e repetido). Só a pele Kids ganhou os gestos; a adulta segue com o dela e recebe só o que é do core
+(encaixe pela base, vários por tampo, troféu único). Regras de onde a peça cai: CLAUDE.md do core.
+- **Arrastar** (`grab`, pelo `onGrab` da peça compartilhada): apertar numa peça e passar de 6 px
+  abre a sessão `placing` com `moving` e `drag`; a câmera fica parada, o fantasma segue o alvo
+  (`moradaPlaceTarget`: chão, tampo ou parede) e soltar confirma no lugar válido ou desiste com o
+  motivo perto do ponteiro (`dropNotice`). O arraste inteiro é UM passo do desfazer. Toque simples
+  continua escolhendo; arrastar o vazio continua girando a vista.
+- **Em cima**: com peça na mão, as placas dos tampos (`MoradaDropTargets` de `avatar-quarto/morada/
+  editor`) acendem; "Em cima…" tem miniaturas e põe no primeiro lugar livre (`moradaFreeSpot`);
+  "Descer" procura chão em anéis de 0,5 m (`moradaFloorSpotNear`). Filho de tampo anda de 5 cm.
+- **Altura** (só parede e teto, `moradaHeightAdjustable`): "Mais alto"/"Mais baixo" na barra da
+  peça, PageUp/PageDown, a alça e a linha com a sombra. `withMoradaHeight` arredonda o CENTRO a
+  10 cm (sem `toFixed`: arredondar a posição tirava 0,2 mm do passo). Peça de chão não tem altura.
+- **Pequeno**: `ROOM_ZOOM_MAX` 8, lupa (`ROOM_FOCUS_ZOOM` 4, pedido `focus` com `target`) na peça
+  pequena (< 30 cm) escolhida ou posta, o zoom dos botões mira a escolhida, anel com o nome e o
+  toque perto (`nearestSmallMoradaPiece`, até 16 px) no `onPointerMissed`.
+- **Loja**: selo P/M/G com cm (`moradaSize`), miniatura em escala por classe sobre a linha de base,
+  filtros (`MORADA_SHOP_FILTERS`), miudezas fora (`hiddenFromKidsShop`, menos as que já são dela),
+  abas pelo `moradaTrayTab` do core.
+- **Troféus** (`trophyTileState`): "No quarto ✓" escolhe e foca; "Está em outro cômodo" desligado;
+  sem Duplicar; tocar põe na próxima vaga da vitrine (`nextTrophyPlacement`), e sem vitrine ela vem
+  primeiro (`pendingTrophy`, com recado).
+- **Guia**: três cartões do Zappy (`ROOM_GUIDE_TEXT`), cada um sai com o gesto, "Pular", lembrado
+  em `sz:quarto:guia` (try/catch). `SONS.encaixe` ao pousar (respeita o som) e o pulinho (`bounce`).
+- QA: `qa/room-client.tsx` liga `__moradaQAEnabled` (a cena expõe `__moradaQA = {project, zoom}`) e
+  `qa/room-serve.ts` ganhou `POST /__qa/state {house?, owned?}`. Teste no navegador:
+  `community-kids/scripts/room-edit-smoke.ts`. Lógica pura: `tests/morada-editor.test.ts`.
+
+## P1-02 — consumidor de autoedição integrado (30/11/2026)
+
+`routes/learner-profile.ts` prepara o BFF próprio do aluno com docsession, origem,
+corpo estrito e recibo correlacionado. SessionUnavailableError vira503; outros erros
+inesperados são relançados. Não consulta propriedade financeira. Só apelido renova
+claim com afterMutation:true. `shell.routes.learnerProfile` está composto com sessão,
+gatewayFetch e refresh reais; shim GET/PATCH /api/study/profile só no Kids. Shell
+adulto404. BFF34/187 passou incluindo composiçãoJWT/docSID. A onda automática atual
+verifica Gateway/Auth antes do aplicativo; não liberar por seletor manual que omita
+produtor compatível. Não confundir push com rollout. Ver runbook autoedicao-estudo.md.
+
+
+## Certificado v3: carga horária, empresa e ministrante (30/11/2026)
+
+Proposta aprovada no Canvas (https://claude.ai/artifact/KgEuLQmA4iunrKCwzbkAY5). Nada muda de lugar no PDF.
+- `server/certificate-pdf.ts`: a linha da data vira "Concluído em DD/MM/AAAA · Carga horária de N horas"
+  (`completionLine`; sem carga, a de sempre); o nome do curso dentro da `coursePhrase` sai em negrito
+  (`coursePhraseParts`); embaixo do nome de cada assinatura, as linhas do papel
+  (`certificateSignatureCaption` do core: empresa = "Pela <razão social>" e "CNPJ …"; ministrante =
+  "Ministrante · <formação>" e o registro), 7,5 pt. No layout sem imagem, a carga vai na linha do "Emitido em".
+- `routes/certificate.ts`: `CERTIFICATE_LAYOUT_VERSION = 3` e `certificatePdfKey(id, {workloadHours, config})`
+  = `certificates/<id>.v3.<sha256 16>.pdf`: mudar a carga do curso ou as assinaturas no Admin refaz o PDF
+  guardado (os antigos seguem a carga do curso).
+- Tipos: `CertificateView.workloadHours?`, `CertificateValidationView.workloadHours?`/`instructor?`
+  (opcionais: members antigo), `CertificateSignature.role?`/`credentials?`; `isCertificateBlock` confere os dois.
+- As páginas `/validar/[id]` do community e do community-kids mostram carga horária, quem ministrou e
+  quem emitiu (`CERTIFICATE_ISSUER`).
+- Linhas embaixo do nome que não cabem encolhem (`fitCaptionSize(font, texto, ideal, larguraMáx)`, passos de
+  0,25 pt, piso 5 pt): com a imagem, a largura vai até o meio entre as duas colunas (com uma assinatura só,
+  `contentW`); sem imagem, 300 pt. O core já recusa linha de formação com mais de 60 caracteres.
+- ⚠️ **Decisão da dona (full review, 30/11/2026): os certificados já emitidos ACOMPANHAM as edições do bloco.**
+  O PDF e a validação leem a config VIVA do bloco de certificado (ministrante, frase, fundo, assinaturas); só
+  nome do aluno, curso, datas e carga gravada são da emissão. É a impressão da config na chave do cache que
+  refaz o PDF. Não "congelar" o bloco no certificado sem falar com ela.
+- Limitação conhecida: com UMA assinatura só, o nome fica no centro, por cima do mascote da arte (já era assim
+  antes da v3). PDFs de chaves antigas ficam órfãos no R2 a cada edição: custo aceito (são poucos KB).
+- Teste: `tests/certificate-pdf.test.ts` (bloco "carga horária, empresa e ministrante (v3)", a formação longa
+  que encolhe e a chave).
 
 ## O mural de cada instituição no BFF e no Compartilhar (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 4.5, 5.3, 12.1 e 15.3). As
-rotas do hub e da borda são do agente A (hub, borda); aqui só se repassa e escolhe.
+rotas do hub e da borda são do agente A (hub, borda); aqui só se repassa e escolhe. Desde
+03/12/2026 não há tela de mural de instituição (seção do alto): o que segue é o encanamento
+genérico, que resolve no Mural dos Criadores.
 - **`lib/kids-walls.ts`** (puro, sem zod): `readWallFromForm(form, fallback)` (ausente/vazio = o
   mural de sempre; fora de `isKidsWallSlug` = `null` → 400), `wallUrl(slug, threadId?)`
   (`/mural-dos-criadores`, `/murais/<instituição>` ou `/<slug>` no adulto), `institutionWallPath`,
@@ -71,12 +198,7 @@ rotas do hub e da borda são do agente A (hub, borda); aqui só se repassa e esc
 - **`server/clients.ts`:** `hub.myWalls()`, `hub.myWallsReadonly()` (`React.cache`, prazo de 1,5 s
   como a entrada do Arquipélago), `hub.moveShowcase({playId, spaceSlug})`, `listThreads` com
   `grade`/`mine`, `wall?` no `existing` do `prepare` e no `showcaseSource`. ⚠️ Não há client
-  `institutions`: a rota da inscrição usa o gateway direto, como as do lote 14 e 16.
-- **Inscrição:** `institutionEnrollmentMural` (POST `/api/codigo/inscricoes/:id/mural`, `{consent}`
-  estrito, a régua das outras escritas) e `KNOWN_ERRORS` com `MURAL_CONSENT_NOT_ALLOWED`. A guarda
-  `isInstitutionEnrollmentView` aceita `mural` ausente, `null` ou `{on, consent, consentAt}`
-  (`isEnrollmentMuralView`, `enrollmentMuralOf`, tipo `InstitutionEnrollmentWithMural`: o
-  `InstitutionEnrollmentView` do core ainda não tem o campo).
+  `institutions`.
 - **Compartilhar:** `createStudioShareWalls()` (`lib/studio-publication-adapter.ts`, lê
   `/api/hub/my-walls` e LANÇA na falha: o diálogo cai no de sempre) e `createStudioShareStatus` lê
   `wall`. `useStudioShare(challenge, ai, wallsEnabled)`: o terceiro argumento liga os murais (o
@@ -89,47 +211,27 @@ rotas do hub e da borda são do agente A (hub, borda); aqui só se repassa e esc
   motivo não mostra o "A equipe não escreveu um motivo.". A leitura confere a forma
   (`isModerationView`): resposta torta = o botão some (antes quebrava o Clube).
 - `lib/types.ts`: `HubSpaceView.wall?`/`lockReason?: 'parent'`, `authorGrade?` nos tópicos e nos
-  comentários. `lib/kids-bff-policy.ts` não mudou (`/api/hub/*` da criança, `/api/codigo/*` do
-  responsável).
+  comentários. `lib/kids-bff-policy.ts` não mudou (`/api/hub/*` da criança).
 - Testes: `tests/studio-wall-publish.test.ts` (sem `wall` o pedido de hoje, aula e Estúdio livre;
   escola sem a tag do desafio; `wall` torto 400; adulto ignora; a troca com o jogo e o texto iguais
   move sem `SHOWCASE_UNCHANGED` nem update; com a descrição e a capa novas (aula) ou o título novo
   (Estúdio livre), o update vai ao mural novo depois do move; o jogo mudado sem o serviço de versões
   não move nada (503); o update que falha depois de mover responde `moved` com o `notice`; recusa
-  do move; o `status` com `wall`), `tests/hub-my-walls-routes.test.ts`, `tests/kids-walls.test.ts`, os blocos "a autorização
-  do mural da clínica" e "o guarda da inscrição com o mural" em
-  `tests/institution-enrollment-routes.test.ts` (repasse só do `consent`, sessões recusadas, outra
-  origem, id torto, adulto 404, `MURAL_CONSENT_NOT_ALLOWED` com a frase, resposta torta 502, a
-  guarda) e as duas rotas novas em `tests/kids-bff-policy.test.ts`. A tela dos avisos é testada no
-  Kids (`tests/moderation-notices.test.tsx`).
+  do move; o `status` com `wall`), `tests/hub-my-walls-routes.test.ts`, `tests/kids-walls.test.ts` e a
+  rota dos murais em `tests/kids-bff-policy.test.ts`. A tela dos avisos é testada no Kids
+  (`tests/moderation-notices.test.tsx`).
 
-## O aceite do plano de cortesia e a cortesia nos Planos (29/11/2026, Famílias e Escolas, lote 16)
+## A cortesia nos Planos (29/11/2026, Famílias e Escolas, lote 16)
 
-Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 3.4, 3.9, 6.8, 12.2 e
-13.8). Só a área dos pais do Kids (no adulto a rota responde 404).
-- **BFF (`routes/institution-enrollment.ts`):** `institutionEnrollmentCourtesy` (`POST
-  /api/codigo/inscricoes/:id/cortesia` → `POST /institutions/enrollments/:id/courtesy` com `{}` e o
-  JWT do responsável; o serviço acha a indicação pelo e-mail da sessão, que a borda injeta, e nada
-  do navegador vai no corpo). Mesma régua das outras escritas: só o responsável, sem perfil e sem
-  suporte (qualquer modo), mesma origem, id em uuid; a resposta `{enrollment}` passa pela guarda.
-  `KNOWN_ERRORS` ganhou `COURTESY_NOT_FOUND`, `COURTESY_TAKEN`, `COURTESY_UNAVAILABLE` (também a
-  recusa definitiva da liberação no members), `COURTESY_STATE` (a indicação cancelada ou vencida no
-  meio do aceite) e `COURTESY_INVALID` (passam com o código e a frase: viravam 503 "tente de novo"
-  e a família repetia sem fim); o 502 (`UPSTREAM_ERROR`: a liberação no members falhou, a cortesia fica presa
-  e o ciclo do serviço termina) vira `SERVICE_UNAVAILABLE` com "Não foi possível liberar a cortesia
-  agora. Tente de novo em instantes." (`relayError`/`enrollmentResponse` aceitam a frase).
-- **Guardas:** `isInstitutionEnrollmentOptionsView` aceita `courtesy` ausente (serviço antigo),
-  `null` ou `{id: uuid, childName}` (`isCourtesyOfferView`); fora disso a leitura toda é recusada.
-  `isFamilyPlanOptionsView` (`lib/family-plans.ts`): o `manual` precisa do `sku` e, quando traz
+O aceite do plano de cortesia (o BFF da inscrição) saiu em 03/12/2026 (seção do alto). Ficou o que a
+Conta e a tela Planos leem:
+- `isFamilyPlanOptionsView` (`lib/family-plans.ts`): o `manual` precisa do `sku` e, quando traz
   `courtesy`, do `accessUntil` em data ISO (a cortesia na tela Planos, regra adotada 54).
-- **Leitura (`server/institution-enrollments.ts`):** o `readFamilyPlan` passa a `origin` de cada
-  matrícula do `/members/commerce/access` ao `activeFamilyPlan` do core (members antigo = `null`):
-  a cortesia conta como plano pelo código pela oferta; a matrícula da instituição sem oferta nunca
-  é a Comunidade (lote 29).
-- `lib/kids-bff-policy.ts` não mudou: `/api/codigo/*` já é só do responsável (o teste cobre a rota).
-- Testes: blocos do lote 16 em `tests/institution-enrollment-routes.test.ts` (repasse, erros,
-  sessões recusadas e a guarda das opções), `tests/institution-enrollment-reads.test.ts`,
-  `tests/family-plans-routes.test.ts` e `tests/kids-bff-policy.test.ts`.
+- `readFamilyPlan` (`server/family-plan-reads.ts`) passa a `origin` de cada matrícula do
+  `/members/commerce/access` ao `activeFamilyPlan` do core (members antigo = `null`): a cortesia
+  conta como plano pelo código pela oferta; a matrícula da instituição sem oferta nunca é a
+  Comunidade (lote 29).
+- Testes: `tests/family-plan-reads.test.ts` e `tests/family-plans-routes.test.ts`.
 
 ## Bloco de aula do MOLDA (`molda`, 29/11/2026)
 
@@ -206,7 +308,7 @@ recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui
   do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
   (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
   grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
-  origens (pedido em outra origem é ignorado, como o `pais-codigo`). Com a origem no adulto, 404
+  origens (pedido em outra origem é ignorado). Com a origem no adulto, 404
   antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
   `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
 - **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
@@ -230,8 +332,8 @@ recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui
   sem cancelar nada;
   cancela a assinatura do plano que ainda renova e, marcado, cada perfil extra que renova, pela rota
   de sempre `DELETE /payments/my/subscriptions/:id`; responde `{plan, extras, change}` com
-  `canceled|pending|failed|none` por assinatura) e `parentCodeSubmit` (POST `{code}` →
-  `normalizeInstitutionCode` → `{next: '/pais/codigo/<CÓDIGO>'}` ou 400 `INVALID_CODE`). Escrita com
+  `canceled|pending|failed|none` por assinatura). O `parentCodeSubmit` ("Tenho um código") saiu em
+  03/12/2026. Escrita com
   suporte (qualquer modo) = 403 `SUPPORT_SESSION`. Erros conhecidos do funil (9.3, mais
   `OFFER_UNAVAILABLE` 404, `PAYMENT_METHOD_NOT_ALLOWED`, `EXTRA_PROFILE_SLOT_TAKEN`/`_LIMIT`, o 424
   `PLAN_CHANGE_CANCEL_FAILED` do `schedule`, com `details.changeId`, e os 503
@@ -242,12 +344,13 @@ recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui
 - **Leitura do servidor (`server/family-plans.ts`, `shell.familyPlans.readFamilyPlanOptions`):**
   `ServiceRead<FamilyPlanOptionsView>` pelo `/auth/me` somente leitura e a chamada assinada (sem
   cookie): serve a Server Component. `lib/family-plans.ts` (sem zod): `isFamilyPlanOptionsView`,
-  `isPlanChangeView`, `readPlanChange` e as frases `FAMILY_PLAN_READ_FAILED`,
-  `SUPPORT_SESSION_MESSAGE`, `INVALID_CODE_MESSAGE`.
+  `isPlanChangeView`, `readPlanChange`, `upstreamError` e as frases `FAMILY_PLAN_READ_FAILED` e
+  `SUPPORT_SESSION_MESSAGE`. As leituras diretas (`readFamilyPlan`, `readCodePlanOffers`,
+  `readCommunityOffer`) moram em `server/family-plan-reads.ts`, também em `shell.familyPlans`.
 - `lib/subscription-card.ts`: `MySubscriptionView.billing.paidCycle?` (opcional: payments antigo).
   `SubscriptionCardUpdate` ganhou `label` ("Trocar o cartão" na Conta do Kids).
 - Testes: `tests/family-plans-routes.test.ts`, bloco do lote 15 em `tests/commerce-routes.test.ts` e
-  três casos na fixture `tests/fixtures/commerce-card.fixture.tsx` (24 casos; a Efí de mentira é
+  três casos na fixture `tests/fixtures/commerce-card.fixture.tsx` (23 casos; a Efí de mentira é
   dela, num processo próprio).
 
 ## LG07 — entrega da casca canônica no host (29/11/2026)
@@ -263,52 +366,19 @@ opaco; URLs autorais continuam em outro site. Testes: studio-classic-shell-host.
 classic-shell-csp.test.ts dos apps; aceite real publicado obrigatório.
 
 
-## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
+## O plano da família e as ofertas do catálogo (leituras do servidor)
 
-Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.1 e 9.3). Só a área
-dos pais do Kids: no app adulto as rotas novas respondem 404 e a origem nova não existe.
-- **Mini checkout (`routes/commerce.ts`):** origem `{kind: 'institution-enrollment', enrollmentId}`.
-  O `originConfig` lê `GET /institutions/enrollments/:id` com o JWT do responsável (404 ou
-  `payable: false` → `null`, 404 "Esta oferta não está disponível neste local."; 5xx →
-  `'unavailable'`, 503) e vende a oferta `CODE_PLAN_DEFAULT_OFFER_SLUG` (o `offerRef` do corpo troca
-  só para a irmã de 6 meses do alternador). ⚠️ O último ramo do `originConfig` usa `origin.offerRef`
-  (promoção): origem nova entra ANTES dele. Com a origem no adulto, 404 antes até do `recover`.
-  Lugar `pais-codigo` (`COMMERCE_PLACES.kids.codigo`), só para essa origem (pedido em outra origem
-  é ignorado). A decisão `manage` da elegibilidade e o 409 `FAMILY_PLAN_ACTIVE` do funil viram
-  `{mode: 'manage', message: FAMILY_PLAN_ACTIVE_MESSAGE, manageUrl: '/pais/codigo/<código>',
-  manageLabel: 'Inscrever sem pagar'}`; o `CommercePanel` usa `view.manageLabel ?? 'Ver meus
-  acessos e compras'`. Os outros erros do funil passam com o código e a frase dele. Quem recusa de
-  verdade é o funil. `createCommerceAccount(deps)` (quem compra) virou exportado.
-- **"Pronto" da assinatura:** com `next.text` e fora da Comunidade, a frase do próximo passo
-  substitui a padrão (a inscrição passa a dela).
-- **BFF da inscrição (`routes/institution-enrollment.ts`):** `institutionCodeSignup` (`POST
-  /api/codigo/conta`, PÚBLICA: confere o código `disponivel` no `/institutions/codes/lookup`, chama
-  `/auth/register` com `source: 'codigo-instituicao'` e o celular só com números, revoga a sessão
-  do registro (é da plataforma principal), entra com `/auth/login` `platform: 'kids'` e grava os
-  cookies por `replaceSessionLogin` (`routes/session-login.ts`, o mesmo do `authLogin` e do OTP);
-  201 `{next}`; sessão já aberta → 409 `ALREADY_SIGNED_IN` com o `next`; login que falha depois do
-  registro → `ACCOUNT_CREATED` com a frase para entrar). `institutionEnrollments` (GET lista, POST
-  criar com o código normalizado; `responsible` falso nem vai ao serviço), `institutionEnrollment`
-  (GET), `institutionEnrollmentChild`, `institutionEnrollmentEnd` e
-  `institutionEnrollmentExistingPlan` (repassa ao funil `enroll-existing-plan` por HMAC, com a conta
-  e a origem). Sessão de responsável sem perfil e sem suporte (a régua do
-  `requireParentGateAccountOnly`, repetida aqui); respostas conferidas pelas guardas de
-  `lib/institution-enrollment.ts` (fora do formato → 502). Erros conhecidos passam com o código e a
-  frase (`KNOWN_ERRORS`); `UPSTREAM_ERROR` e o resto viram `SERVICE_UNAVAILABLE` com "Não foi
-  possível concluir agora. Tente de novo em instantes."
-- **Leituras das páginas (`server/institution-enrollments.ts`, `shell.institutionEnrollments`):**
-  `readInstitutionCode` (público, pelo `publicAuthPost`; formato impossível nem vai à borda; 404 sem
-  `INSTITUTION_CODE_NOT_FOUND`, a rota ausente da produção, é "indisponível"), `readEnrollmentOptions`,
-  `readEnrollment`, `listEnrollments`, `readFamilyPlan` (`/members/commerce/access` + o SKU da
-  oferta de cada matrícula + `activeFamilyPlan` do core; sem leitura, `unknown`; ⚠️ todas as
-  matrículas vão ao core com o `accessType`: a Comunidade concedida à mão vem sem oferta, com a
-  chave-mestra `all_kids_courses`, e conta como o plano completo),
-  `readCodePlanOffers` (a mensal e a irmã pelo `altOffer`) e `readCommunityOffer` (a principal da
-  Comunidade Kids, o "R$ 97"). Só leitura (Server Component).
-- **`lib/kids-bff-policy.ts`:** `/api/codigo/*` é só do responsável (a criança recebe 403 na borda).
-- Testes: bloco do lote 14 em `tests/commerce-routes.test.ts`, `tests/institution-enrollment-routes.test.ts`,
-  `tests/institution-enrollment-reads.test.ts`, o fim de `tests/kids-bff-policy.test.ts` e três casos
-  na fixture `tests/fixtures/commerce-card.fixture.tsx` (21 casos).
+Vieram da inscrição pelo código (lote 14, 29/11/2026), cujo BFF, origem de checkout e telas saíram
+em 03/12/2026 (seção do alto). Ficaram, em `server/family-plan-reads.ts` (`shell.familyPlans`):
+- `readFamilyPlan` (`/members/commerce/access` + o SKU da oferta de cada matrícula +
+  `activeFamilyPlan` do core; sem leitura, `unknown`; ⚠️ todas as matrículas vão ao core com o
+  `accessType`: a Comunidade concedida à mão vem sem oferta, com a chave-mestra `all_kids_courses`,
+  e conta como o plano completo). Nenhuma tela dos apps a chama hoje.
+- `readCodePlanOffers` (a mensal e a irmã pelo `altOffer`) e `readCommunityOffer` (a principal da
+  Comunidade Kids, o "R$ 97"): a Conta e a tela Planos do Kids leem o "até N filhos" daqui.
+- Só leitura (Server Component). Teste: `tests/family-plan-reads.test.ts`.
+- **"Pronto" da assinatura** (`commerce-panel.tsx`): com `next.text` e fora da Comunidade, a frase
+  do próximo passo substitui a padrão (fixture `tests/fixtures/commerce-card.fixture.tsx`, 23 casos).
 
 ## Mini checkout: grupo de planos, prazo fixo e meio da oferta (29/11/2026, Famílias e Escolas, lote 13)
 
@@ -360,8 +430,8 @@ instituição. É informativo para a tela: quem autoriza é o serviço, pelo cab
 
 `routes/hub.ts`: `hubMyModeration` (GET), `hubMyModerationSeen` e `hubThreadAppeal`/`hubCommentAppeal`
 (POST, `requireWritableSession`, texto de 1 a 1000 aparado). `components/hub/moderation-notices.tsx`
-(`ModerationNotices`): o botão com a bolinha de novidade e a janela com as denúncias (o desfecho,
-`REPORT_OUTCOME_TEXT`) e as publicações tiradas do ar (motivo, pedido de revisão). Some sem nada a
+(`ModerationNotices`): o botão com a bolinha de novidade e a janela com as publicações tiradas
+do ar (motivo, pedido de revisão). Denúncias não entram nesta projeção. Some sem nada a
 mostrar ou com a leitura falha. `buttonClassName` troca o desenho do botão. Teste do repasse:
 `tests/hub-moderation-feedback-routes.test.ts` (a tela é testada no Kids).
 
@@ -2122,7 +2192,7 @@ Com overlay absoluto, a linha de progresso fazia o cartão ultrapassar a altura 
 e deixava "Ver o vídeo" sob o rodapé fixo no celular (reproduzido no CI e localmente).
 
 Núcleo COMPARTILHADO dos apps de área do aluno (**community** = adulto e **community-kids** =
-infanto-juvenil). Extraído do `@sistemazero/community` em 06/2026 (regra do usuário: código
+infanto-juvenil). Extraído do `@sistemazero/familia` em 06/2026 (regra do usuário: código
 reutilizável NUNCA é cópia por app). Consumido como **TS source** via `exports` map (modelo do
 `@sistemazero/core`); os apps precisam de `transpilePackages: ['@sistemazero/member-shell']` e
 `@source "../../../member-shell/src"` no globals.css (Tailwind v4 só gera classes que o scanner vê).
@@ -3123,7 +3193,7 @@ O `next-themes` saiu dos dois apps de aluno. A preferência de cor é do PERFIL 
 3. A única variação entre os apps no BFF é: nomes de cookie (`cookieBase`), vitrine do members
    (`audience: 'adult' | 'kids'` — SÓ listagens) e prefixos protegidos do proxy. Todo o resto lê
    `process.env` (por serviço no Railway) — NÃO adicione parametrização especulativa.
-4. Segurança load-bearing herdada do community (ver `packages/community/CLAUDE.md` p/ o histórico
+4. Segurança load-bearing herdada do community (ver `packages/familia/CLAUDE.md` p/ o histórico
    completo): cookies `__Host-` em prod (remoção via `expireCookieOptions` — `delete()` pelado não
    desloga), single-flight do refresh (reuse-detection do auth revoga a família), anti-CSRF
    same-origin via Sec-Fetch-Site, guard de mídia ESTRITO (exp NÃO autoriza), gate de concorrência
@@ -4975,3 +5045,22 @@ O host só acrescenta `apresentacao=1` à lista quando o jogo pede
 `apresentacaoDosDesafios: true`. A abertura feita pelo host novo também pede essa vista.
 O BFF valida e repassa somente `ilha` e `apresentacao`; chamadas antigas continuam sem a opção.
 Assim a API não manda campos novos para um jogo ou uma página antiga com schema estrito.
+
+
+## P1-02 E6/E7 — curso nativo, prévia e certificados próprios (02/12/2026)
+
+- `getMyCourse[Readonly]` retorna `NativeCourseDetailView`: `study` conserva os fatos reais;
+  `content_preview` tem metadados e progresso nulo. Páginas de curso/aula distinguem os modos
+  antes de consultar avatar/perfil/gamificação. Retomada usa `studyCourseOf`, sem progresso fictício.
+- `LessonContentPreview` remove explicitamente o contexto de estudo. `LessonContentLocation`
+  fornece só curso/aula para materiais e e-books: o BFF autoriza cada leitura com fonte atual;
+  nenhuma evidência de aluno é enviada. Autoria isolada continua sem URL protegida.
+- `CertificateStateView` também distingue estudo/prévia. Já emitido baixa por ID com GET;
+  uma emissão nova usa POST idempotente e relê o estado real depois do PDF. A lista própria
+  `/certificados` (e `/pais/certificados` no Kids) independe da licença atual do curso.
+- Cursor da lista preserva UTC6; pendência de classificação não vira ausência. Corpo público
+  não recebe `readReceipt`. Downloads/ACKs tardios são ignorados após troca de alvo/sessão.
+- Conferência dirigida: `native-course-pages`, `native-course-presentation`,
+  `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
+  São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
+  Não representam aceite/deploy de P1-02 nem substituem os checks remotos.

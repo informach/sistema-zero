@@ -18,6 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { COPY } from '../../../../packages/pinta/src/core/copy'
+import { ANIMACAO_PEDRA } from '../../qa/meu-jeito-arte'
 import { naveDeExemplo, pedraDeExemplo } from './desenhos'
 
 const root = resolve(import.meta.dir, '../../../..')
@@ -387,18 +388,18 @@ async function capturar() {
     await page.waitForTimeout(400)
     await page.mouse.click(...(await noQuadro(64, 54, 34)))
     await page.waitForTimeout(500)
-    const curva = botao(COPY.vector.nodeToCurve)
+    const suave = botao(COPY.vector.nodeSmooth)
     const ponto = await noQuadro(64, 54, 34)
     await recorte(
       page,
       'pinta-pontos.jpg',
       { x: 13, y: 110, width: 977, height: 450 },
       {
-        curva,
+        suave,
         ponto: { x: ponto[0] - 8, y: ponto[1] - 8, width: 16, height: 16 },
       },
     )
-    await recorte(page, 'botao-transformar-curva.png', await emVolta(curva, 2))
+    await recorte(page, 'botao-ponto-suave.png', await emVolta(suave, 2))
 
     // ── Aula 5: a chama atrás da pedra, no painel Camadas ──
     await abrir('05')
@@ -422,9 +423,9 @@ async function capturar() {
       ['botao-uma-camada-frente.png', botao('Uma camada para a frente')],
       ['botao-camadas.png', await rotulo(page.getByText('Camadas', { exact: true }).first())],
     ])
-    await recorte(page, 'pinta-quadros-pedra.jpg', await areaDaFaixa('girando'), {
-      quadro1: await faixaDa('girando'),
-      quadro2: botao('girando: quadro 2'),
+    await recorte(page, 'pinta-quadros-pedra.jpg', await areaDaFaixa(ANIMACAO_PEDRA), {
+      quadro1: await faixaDa(ANIMACAO_PEDRA),
+      quadro2: botao(`${ANIMACAO_PEDRA}: quadro 2`),
       duplicar: botao('Duplicar quadro'),
       apagar: botao('Apagar quadro'),
       fantasma: botao('Fantasma do quadro anterior'),

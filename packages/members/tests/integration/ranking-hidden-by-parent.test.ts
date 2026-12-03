@@ -68,6 +68,7 @@ async function setRanking(ctx: Ctx, profileId: string, accountId: string, rankin
         'x-internal-token': TOKEN,
         'x-auth-user-id': accountId,
         'x-auth-kids-context': 'parent',
+        'x-auth-kids-session-id': '11111111-1111-4111-8111-111111111111',
       },
       body: JSON.stringify({ ranking }),
     }),
@@ -96,14 +97,25 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     expect(ctx.gamification.leagueMemberships).toHaveLength(0)
 
     // O XP e a gamificação continuam; só a posição some do "Meu perfil".
-    const me = await json(
-      await get(ctx, '/members/gamification/me?audience=kids&ranking=true', {
-        ...childHeaders(hidden, account),
-      }),
-    )
+    const plain = await get(ctx, '/members/gamification/me?audience=kids', {
+      ...childHeaders(hidden, account),
+    })
+    expect(plain.status).toBe(200)
+    const me = await json(plain)
     expect(me.xp).toBe(50)
     expect(me.ranking).toBeUndefined()
     expect(me.parentControls.ranking).toBe(false)
+
+    // ⚠️ Corte G3 (03/12/2026): pedir a posição em "Meu perfil" responde 503 explícito até a
+    // coorte nativa ser conferida. Para a chave dos pais o que importa segue valendo: nenhuma
+    // posição sai nessa resposta, com a chave desligada ou não.
+    const withRanking = await get(ctx, '/members/gamification/me?audience=kids&ranking=true', {
+      ...childHeaders(hidden, account),
+    })
+    expect(withRanking.status).toBe(503)
+    const refused = await json(withRanking)
+    expect(refused.error.code).toBe('OWN_GAMIFICATION_UNAVAILABLE')
+    expect(refused.ranking).toBeUndefined()
   })
 
   test('para os outros: some da lista, não ocupa posição e sai da liga da semana', async () => {
@@ -146,19 +158,12 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     )
     expect(siblingPublic.ranking).toEqual({ position: 1, totalStudents: 2 })
 
-    // Área dos pais: a posição de quem está fora não aparece; a do irmão, sim.
-    const stats = await json(
-      await get(
-        ctx,
-        `/members/parents/children-stats?${new URLSearchParams({
-          profileIds: `${hidden},${sibling}`,
-          audience: 'kids',
-        })}`,
-        { 'x-internal-token': TOKEN, 'x-auth-user-id': account },
-      ),
-    )
+    // Serviço V1 do cron; a rota parental atual não recebe este relatório financeiro.
+    const stats = await ctx.legacyChildrenStats.execute(account, [hidden, sibling], {
+      audience: 'kids',
+    })
     const position = (id: string) =>
-      stats.children.find((c: { profileId: string }) => c.profileId === id)?.rankingPosition
+      stats.find((c: { profileId: string }) => c.profileId === id)?.rankingPosition
     expect(position(hidden)).toBeNull()
     expect(position(sibling)).toBe(1)
   })

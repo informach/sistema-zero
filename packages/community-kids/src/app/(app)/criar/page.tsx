@@ -1,4 +1,5 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
 import { ArrowRight, LockKeyhole, Palette, Wrench } from 'lucide-react'
 import Link from 'next/link'
@@ -54,7 +55,9 @@ export default async function CriarPage() {
           }
         />
         <div className="mt-6">
-          {journey.courses ? (
+          {journey.coursePreview ? (
+            <CourseCollectionPreview courses={journey.coursePreview} skin="kids" />
+          ) : journey.courses ? (
             <ContinueHero courses={journey.courses} />
           ) : (
             <p role="status" className="kids-carta p-5 font-semibold">

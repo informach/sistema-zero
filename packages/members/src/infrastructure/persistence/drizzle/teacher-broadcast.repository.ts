@@ -7,6 +7,10 @@ import type {
 } from '../../../domain/ports/teacher-broadcast-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
 import { stableJson } from '../../../domain/shared/stable-json'
+import {
+  rethrowConversationSourceFailure,
+  withLegacyConversationMutation,
+} from './conversation-source-control'
 import type { Database } from './db'
 import {
   accountDeletionFences,
@@ -145,17 +149,19 @@ export class DrizzleTeacherBroadcastRepository implements TeacherBroadcastReposi
 
   async deliverBatch(now: Date, limit: number) {
     // Prévias abandonadas têm retenção curta; nenhum envio ocorreu antes de confirmar.
-    await this.db
-      .delete(broadcasts)
-      .where(
-        and(
-          isNull(broadcasts.sentAt),
-          gt(sql`${now.toISOString()}::timestamptz - interval '1 day'`, broadcasts.createdAt),
+    await withLegacyConversationMutation(this.db, async (tx) =>
+      tx
+        .delete(broadcasts)
+        .where(
+          and(
+            isNull(broadcasts.sentAt),
+            gt(sql`${now.toISOString()}::timestamptz - interval '1 day'`, broadcasts.createdAt),
+          ),
         ),
-      )
+    )
     let delivered = 0
     for (let i = 0; i < limit; i++) {
-      const result = await this.db.transaction(async (tx) => {
+      const result = await withLegacyConversationMutation(this.db, async (tx) => {
         const [row] = await tx
           .select({ recipient: recipients, broadcast: broadcasts })
           .from(recipients)
@@ -209,7 +215,8 @@ export class DrizzleTeacherBroadcastRepository implements TeacherBroadcastReposi
               .where(key)
           })
           return 'delivered'
-        } catch {
+        } catch (cause) {
+          rethrowConversationSourceFailure(cause)
           await tx.update(recipients).set({ status: 'failed' }).where(key)
           return 'failed'
         }

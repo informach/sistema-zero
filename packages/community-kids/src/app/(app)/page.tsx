@@ -1,15 +1,12 @@
 import { courseJourneyState, kidsCreativeToolAvailability } from '@sistemazero/core/journey'
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { ArrowRight, BookOpen, Map as MapIcon, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { ChildGuide } from '@/components/kids/child-guide'
-import {
-  ChildPlanCards,
-  childPlanGreeting,
-  readsChildPlans,
-} from '@/components/kids/child-plan-card'
 import {
   ContinueHero,
   hasAnyCourseActivity,
@@ -27,7 +24,6 @@ import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { MissionsPanel } from '@/components/kids/missions-panel'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
-import { readChildPlans } from '@/server/institution-enrollments'
 import {
   checkChallengeAccessReadonly,
   getAvatarReadonly,
@@ -38,10 +34,17 @@ import {
 } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
+import { ContinueActivityCard } from './bibliotecas/libraries-entry'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const user = await getSession()
   // Numa sessão de PERFIL a saudação é para a CRIANÇA (nome do perfil ativo); o
   // token carrega o nome da CONTA, então o perfil tem prioridade.
@@ -53,38 +56,26 @@ export default async function HomePage() {
   // layout (clients.ts memoiza por esse booleano) — uma ÚNICA ida ao gateway por
   // render nesta rota, a mais acessada. Missões antes vinham de um fetch client
   // pós-hidratação (waterfall); agora entram no Promise.all do servidor.
-  const [
-    { status, body },
-    gam,
-    missions,
-    avatarRes,
-    showcaseRes,
-    challengeAccess,
-    liveToday,
-    walls,
-    childPlans,
-  ] = await Promise.all([
-    listMyCourses(),
-    getGamificationReadonly({ withRanking: true }),
-    getMissionsReadonly(),
-    // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
-    // com a busca do layout — segue 1 ida ao gateway por render).
-    getAvatarReadonly(),
-    // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
-    shell.hub.myShowcaseStatsReadonly().catch(() => null),
-    // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
-    checkChallengeAccessReadonly().catch(() => null),
-    // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
-    loadLiveTodayReadonly(shell.gateway),
-    // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
-    // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
-    getMyWallsReadonly(),
-    // O plano combinado com a clínica ou o projeto (lote 19, regra adotada 106): só na sessão de
-    // perfil, melhor esforço (falha ou prazo = nenhum cartão).
-    readsChildPlans(user) ? readChildPlans().catch(() => null) : Promise.resolve(null),
-  ])
+  const [{ status }, gam, missions, avatarRes, showcaseRes, challengeAccess, liveToday, walls] =
+    await Promise.all([
+      Promise.resolve(collection),
+      getGamificationReadonly({ withRanking: true }),
+      getMissionsReadonly(),
+      // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
+      // com a busca do layout — segue 1 ida ao gateway por render).
+      getAvatarReadonly(),
+      // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
+      shell.hub.myShowcaseStatsReadonly().catch(() => null),
+      // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
+      checkChallengeAccessReadonly().catch(() => null),
+      // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
+      loadLiveTodayReadonly(shell.gateway),
+      // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
+      // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
+      getMyWallsReadonly(),
+    ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
-  const courses = body?.courses ?? []
+  const courses = nativeCourses
   // Home = superfície de AÇÃO: só cursos LIBERADOS pela jornada (os travados —
   // futuro/recompensa — vivem no Mapa da Jornada em /cursos). Ordenação
   // ação-primeiro: em andamento → não começados → concluídos (revisão) por último.
@@ -127,8 +118,6 @@ export default async function HomePage() {
   // Tema do mês só é buscado quando o card vai aparecer (best-effort).
   const challengeRes = challengeEligible ? await getChallengeReadonly().catch(() => null) : null
   const challengeData = challengeRes?.status === 200 ? (challengeRes.body ?? null) : null
-  const planGreeting = childPlanGreeting(childPlans)
-  const planCards = <ChildPlanCards plans={childPlans} courses={courses} className="mt-6" />
 
   // A saudação das telas-modelo (11/09/2026): o Zappy num ladrilho amarelo, o "Olá" em
   // Baloo e a frase. Com o guia ligado, o "Como funciona?" fica à direita dela.
@@ -152,8 +141,7 @@ export default async function HomePage() {
           Olá{greetName ? `, ${greetName}` : ''}!
         </h1>
         <p className="mt-1.5 font-medium text-[1.0625rem] text-muted-foreground">
-          {/* Lote 19 (C5): com plano combinado, a saudação diz com quem. */}
-          {planGreeting ?? 'Vamos dar o próximo passo na sua criação?'}
+          Vamos dar o próximo passo na sua criação?
         </p>
       </div>
     </div>
@@ -179,14 +167,14 @@ export default async function HomePage() {
           >
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
-            {planCards}
+            <ContinueActivityCard />
           </ChildGuide>
         ) : (
           <>
             <div className="mb-6 md:mb-7">{saudacao}</div>
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
-            {planCards}
+            <ContinueActivityCard />
           </>
         )}
 

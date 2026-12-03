@@ -1,5 +1,7 @@
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
+import type { CertificateSignatureRole } from '@sistemazero/core/course/certificate'
 import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 
@@ -148,9 +150,6 @@ export interface QuizQuestion {
     | 'island-position'
     | 'island-height'
     | 'island-retest'
-    | 'jardim-memory'
-    | 'jardim-view'
-    | 'jardim-height'
     | 'moedas-poucas'
     | 'moedas-igual'
     | 'moedas-volta'
@@ -479,6 +478,8 @@ export interface PintaBlock {
  * desconhecido — quem chama decide (a autoria recusa; a leitura degrada).
  */
 export function pintaAssetKindOf(block: PintaBlock): PintaAssetKindName | null {
+  const model = PintaLessonModelSchema.safeParse(block.initialAsset)
+  if (model.success) return model.data.root.kind
   const kind = (block.initialAsset as { kind?: unknown } | null | undefined)?.kind
   return typeof kind === 'string' && (PINTA_ASSET_KINDS as readonly string[]).includes(kind)
     ? (kind as PintaAssetKindName)
@@ -516,6 +517,14 @@ export const PINTA_ASSET_KIND_LABELS: Record<PintaAssetKindName, string> = {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /**
+   * Assina como (30/11/2026): `company` = pela empresa (o PDF põe razão social e CNPJ embaixo);
+   * `instructor` = quem ministrou (o PDF põe "Ministrante · <formação>" e a validação mostra).
+   * Ausente = só o nome, como sempre.
+   */
+  role?: CertificateSignatureRole
+  /** Formação e registro do ministrante: até 2 linhas (`\n`), 200 caracteres. */
+  credentials?: string
 }
 
 /**

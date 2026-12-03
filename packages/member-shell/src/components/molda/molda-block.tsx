@@ -25,6 +25,7 @@ import { ArrowLeftRight, CheckCheck, CheckCircle2, Maximize2, Minimize2, Send } 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
+import { useLearningRequestInstance } from '../../lib/learning-request-instance'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import {
@@ -34,6 +35,7 @@ import {
   resolveMoldaLessonSeed,
 } from '../../lib/molda-lesson'
 import { measureMoldaLessonGlb } from '../../lib/molda-lesson-glb'
+import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import type { MoldaBlock, MoldaStateView, MoldaSubmissionResultView } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'
@@ -136,19 +138,32 @@ async function impressaoDaSemente(
   }
 }
 
-export function MoldaBlockView({
+interface MoldaBlockProps {
+  blockId: string
+  blockRevision?: string
+  content: MoldaBlock
+  moldaState: MoldaStateView | null
+  /** A aula guiada Kids estica a oficina; a página normal mantém sua altura. */
+  fillHeight?: boolean
+}
+export function MoldaBlockView(props: MoldaBlockProps) {
+  const player = useLessonPlayer()
+  return (
+    <MoldaBlockSession
+      key={`${player?.viewerId}:${player?.lessonId}:${props.blockId}`}
+      {...props}
+    />
+  )
+}
+function MoldaBlockSession({
   blockId,
+  blockRevision,
   content,
   moldaState,
   fillHeight = false,
-}: {
-  blockId: string
-  content: MoldaBlock
-  moldaState: MoldaStateView | null
-  /** A aula guiada do kids estica o editor; a página normal usa altura fixa. */
-  fillHeight?: boolean
-}) {
+}: MoldaBlockProps) {
   const player = useLessonPlayer()
+  const pendingDelivery = useRef(new PendingLearningOperation())
   const { molda, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
   // O rascunho na CONTA: só com o app que fala com a nuvem (o Kids), com perfil e numa aula de
@@ -179,6 +194,13 @@ export function MoldaBlockView({
   const pausasRef = useRef(0)
   // Durante o envio a versão da conta não troca o modelo da tela (ver `conflitoRef`).
   const enviandoRef = useRef(false)
+  const captureInstance = useLearningRequestInstance(
+    `${player?.viewerId}:${lessonId}:${blockId}:${blockRevision}`,
+    () => {
+      enviandoRef.current = false
+      setSubmitting(false)
+    },
+  )
   const [draftDeps, setDraftDeps] = useState<MoldaDraftDeps | null>(null)
   const [hasOther, setHasOther] = useState(false)
   const [otherOpen, setOtherOpen] = useState(false)
@@ -438,6 +460,8 @@ export function MoldaBlockView({
   useReportActivityExpanded(expanded)
 
   const submit = useCallback(async () => {
+    const isCurrent = captureInstance()
+    if (!isCurrent()) return
     const handle = handleRef.current
     if (!handle) return
     enviandoRef.current = true
@@ -466,16 +490,25 @@ export function MoldaBlockView({
         await channel.flush(4000).catch(() => {})
       }
       const note = message.trim()
-      const res = await apiSend<MoldaSubmissionResultView>(
-        `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/molda-submission`,
-        'POST',
+      if (!isCurrent()) return
+      const command = pendingDelivery.current.capture(
+        `${player?.viewerId}:${lessonId}:${blockId}`,
         {
+          revision: blockRevision,
           scene: prepared.scene,
           ...(note ? { message: note } : {}),
           ...(note && messageSpoken ? { messageSpoken: true } : {}),
           ...(fingerprint ? { fingerprint } : {}),
         },
       )
+      const res = await apiSend<MoldaSubmissionResultView>(
+        `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/molda-submission`,
+        'POST',
+        command,
+        { 'x-sz-viewer': player?.viewerId ?? '' },
+      )
+      if (!isCurrent()) return
+      pendingDelivery.current.confirmed(command.operationId)
       setSentFingerprint(fingerprint)
       setCurrentFingerprint(fingerprint)
       setSubmitted(true)
@@ -485,6 +518,7 @@ export function MoldaBlockView({
       setMessageSpoken(false)
       player?.refreshAfterStudio?.()
     } catch (err) {
+      if (!isCurrent()) return
       const apiErr = err as ApiError
       setError(
         apiErr?.code === 'PAYLOAD_TOO_LARGE'
@@ -496,10 +530,23 @@ export function MoldaBlockView({
             : molda.naoEnviou,
       )
     } finally {
-      enviandoRef.current = false
-      setSubmitting(false)
+      if (isCurrent()) {
+        enviandoRef.current = false
+        setSubmitting(false)
+      }
     }
-  }, [lessonId, blockId, player, message, messageSpoken, channel, content.artSlot, molda])
+  }, [
+    captureInstance,
+    lessonId,
+    blockId,
+    blockRevision,
+    player,
+    message,
+    messageSpoken,
+    channel,
+    content.artSlot,
+    molda,
+  ])
 
   const doSwap = useCallback(async () => {
     if (!draftDeps) return

@@ -88,6 +88,14 @@ describe('Idempotência (escopo por consumidor + estados)', () => {
     expect(gateway.createCalls).toBe(1)
   })
 
+  test('recibo financeiro concluído não é apagado por TTL nem processado de novo', async () => {
+    const first = await service.execute(cmd)
+    store.clockSkewMs = 3_601_000
+    await store.cleanupExpired()
+    expect(await service.execute(cmd)).toEqual(first)
+    expect(gateway.createCalls).toBe(1)
+  })
+
   test('reserva IN_FLIGHT expirada (crash) é reciclada → processa normalmente', async () => {
     await store.reserve({
       consumerId: 'sys-a',

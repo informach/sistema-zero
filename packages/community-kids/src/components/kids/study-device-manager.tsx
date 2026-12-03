@@ -113,7 +113,7 @@ export function StudyDeviceManager({
   name: string
   accountId: string
   /** A lista real a cada leitura: o cartão da criança e o guia dos pais seguem ela. */
-  onGrants: (profileId: string, grants: StudyGrantView[]) => void
+  onGrants?: (profileId: string, grants: StudyGrantView[]) => void
   /** Entrada do aluno depois da troca segura (com o `next` de uma aula, quando houver). */
   studentDestination?: string
 }) {
@@ -156,7 +156,7 @@ export function StudyDeviceManager({
     const view = z.object({ grants: z.array(studyGrantSchema) }).safeParse(result)
     if (!view.success) throw new StudyRequestError('INVALID_RESPONSE', CONNECTION_MESSAGE)
     setGrants(view.data.grants)
-    onGrants(profileId, view.data.grants)
+    onGrants?.(profileId, view.data.grants)
     const baseline = codeBaseline.current
     if (!baseline) return false
     const entered = view.data.grants.find(

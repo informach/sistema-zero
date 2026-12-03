@@ -1,0 +1,184 @@
+{
+  "classification": "pre-design certificate subject and namespace inventory; no migration or data change",
+  "observations": [
+    {
+      "environment": "staging",
+      "service": "members",
+      "commit": "8ad59eadad665cc0a194ee0728ce0b36d4ace8b2",
+      "observedAt": "2026-12-01T04:33:58.063Z",
+      "mode": "read-only; aggregate and schema metadata only; UUID equality is a storage shape, not subject classification",
+      "result": {
+        "certificates": [
+          {
+            "total": 15,
+            "revoked": 3,
+            "equal_identifier_shape": 7
+          }
+        ],
+        "columns": [
+          {
+            "column_name": "id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "user_id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "account_id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "course_id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "course_ref",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "serial",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "student_name",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "course_title",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "completed_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "issued_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "revoked_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "YES"
+          }
+        ],
+        "indexes": [
+          {
+            "indexname": "certificates_issued_pkey",
+            "indexdef": "CREATE UNIQUE INDEX certificates_issued_pkey ON members.certificates_issued USING btree (id)"
+          },
+          {
+            "indexname": "certificates_issued_serial_uq",
+            "indexdef": "CREATE UNIQUE INDEX certificates_issued_serial_uq ON members.certificates_issued USING btree (serial)"
+          },
+          {
+            "indexname": "certificates_issued_user_course_uq",
+            "indexdef": "CREATE UNIQUE INDEX certificates_issued_user_course_uq ON members.certificates_issued USING btree (user_id, course_id)"
+          }
+        ]
+      }
+    },
+    {
+      "environment": "production",
+      "service": "members",
+      "commit": "d726d4cd4b6d3e379eab9fb0557f6d479922dfb7",
+      "observedAt": "2026-12-01T04:34:01.434Z",
+      "mode": "read-only; aggregate and schema metadata only; UUID equality is a storage shape, not subject classification",
+      "result": {
+        "certificates": [
+          {
+            "total": 18,
+            "revoked": 0,
+            "equal_identifier_shape": 6
+          }
+        ],
+        "columns": [
+          {
+            "column_name": "id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "user_id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "account_id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "course_id",
+            "data_type": "uuid",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "course_ref",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "serial",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "student_name",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "course_title",
+            "data_type": "text",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "completed_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "issued_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO"
+          },
+          {
+            "column_name": "revoked_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "YES"
+          },
+          {
+            "column_name": "workload_hours",
+            "data_type": "smallint",
+            "is_nullable": "YES"
+          }
+        ],
+        "indexes": [
+          {
+            "indexname": "certificates_issued_pkey",
+            "indexdef": "CREATE UNIQUE INDEX certificates_issued_pkey ON members.certificates_issued USING btree (id)"
+          },
+          {
+            "indexname": "certificates_issued_serial_uq",
+            "indexdef": "CREATE UNIQUE INDEX certificates_issued_serial_uq ON members.certificates_issued USING btree (serial)"
+          },
+          {
+            "indexname": "certificates_issued_user_course_uq",
+            "indexdef": "CREATE UNIQUE INDEX certificates_issued_user_course_uq ON members.certificates_issued USING btree (user_id, course_id)"
+          }
+        ]
+      }
+    }
+  ]
+}

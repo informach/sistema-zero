@@ -21,7 +21,8 @@ import { clearIdbMock, idbMockDb, idbMockStats, setIdbReadGuard } from '../testi
 import { makeRect } from '../vector/shapes'
 import { assetToJson } from './assetJson'
 
-const { exportAssetForStudio, exportImageAndSourceForStudio } = await import('./studioLibrary')
+const { exportAssetForStudio, exportImageAndSourceForStudio, exportLessonDocumentForStudio } =
+  await import('./studioLibrary')
 const { browserPintaImageRaster } = await import('./portableImageRender')
 
 const limits: PintaImageTargetLimits = {
@@ -260,3 +261,227 @@ describe('one captured drawing produces canonical personal bytes and a selected 
     expect(idbMockStats()).toMatchObject({ set: 0, setMany: 0 })
   })
 })
+
+describe('documento completo da aula no PNG portátil', () => {
+  test('spritesheet nativa conserva os mesmos pixels e metadados de animação sem ler a galeria', async () => {
+    const { writePintaLessonDocument } = await import('../assets/lesson')
+    const { assertPintaPngReaderContract } = await import('../../../studio/src/core/pintaPngData')
+    const source = createVectorSpriteAsset({ name: 'heroi-da-aula', frameSize: 16 })
+    source.animations[0]!.name = 'andar'
+    source.animations[0]!.frames = [[rect('#ff0000')], [rect('#0000ff')]]
+    seed(source)
+    const recipe: PintaImageRecipe = {
+      version: 1,
+      algorithm: 'pinta-image-1',
+      drawingId: source.id,
+      selection: { kind: 'spritesheet' },
+      scale: 1,
+    }
+    const personal = await exportImageAndSourceForStudio(recipe, limits, { namespace: 'a' })
+    if (!personal.ok) throw Error(personal.reason)
+    const file = await writePintaLessonDocument(source, [source])
+    if (!file.ok) throw Error(file.reason)
+    const { resetIdbMockStats } = await import('../testing/idbMock')
+    resetIdbMockStats()
+    const result = await exportLessonDocumentForStudio(file.json, { raster: 'png', limits })
+    if (!result.ok) throw Error(result.reason)
+    expect(result.asset.dataUrl).toBe(personal.image.dataUrl)
+    expect(result.asset.sprite?.animations[0]?.name).toBe('andar')
+    await assertPintaPngReaderContract(
+      Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64')),
+      personal.image.derivation,
+    )
+    expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+  })
+  test('destinos de portas ficam dentro do PNG pelo mesmo contrato lido pelo Python', async () => {
+    const { writePintaLessonDocument } = await import('../assets/lesson')
+    const { assertPintaPngReaderContract } = await import('../../../studio/src/core/pintaPngData')
+    const { map, assets } = vilaEFloresta()
+    seed(...assets)
+    const recipe: PintaImageRecipe = {
+      version: 2,
+      algorithm: 'pinta-image-1',
+      drawingId: map.id,
+      selection: { kind: 'map-world' },
+      scale: 1,
+    }
+    const personal = await exportImageAndSourceForStudio(recipe, limits, { namespace: 'a' })
+    if (!personal.ok) throw Error(personal.reason)
+    const file = await writePintaLessonDocument(map, assets)
+    if (!file.ok) throw Error(file.reason)
+    const { resetIdbMockStats } = await import('../testing/idbMock')
+    resetIdbMockStats()
+    const result = await exportLessonDocumentForStudio(file.json, { raster: 'png', limits })
+    if (!result.ok) throw Error(result.reason)
+    expect(result.asset.dataUrl).toBe(personal.image.dataUrl)
+    expect(result.asset.maps).toBeUndefined()
+    await assertPintaPngReaderContract(
+      Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64')),
+      personal.image.derivation,
+    )
+    expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+  })
+})
+
+test('mundo completo da aula: JavaScript leva portas e destinos no mesmo PNG sem vínculo pessoal', async () => {
+  const { writePintaLessonDocument } = await import('../assets/lesson')
+  const { admitPintaRegionalMaterial } = await import(
+    '../../../studio/src/core/pintaRegionalMaterial'
+  )
+  const { resetIdbMockStats } = await import('../testing/idbMock')
+  const { map, cabana, assets } = vilaEFloresta()
+  const file = await writePintaLessonDocument(map, assets)
+  if (!file.ok) throw Error(file.reason)
+  resetIdbMockStats()
+  const result = await exportLessonDocumentForStudio(file.json)
+  expect(result.ok).toBe(true)
+  if (!result.ok) throw Error(result.reason)
+  expect(result.asset.regional).toBeDefined()
+  expect(result.asset.maps).toBeUndefined()
+  const world = await admitPintaRegionalMaterial({ ...result.asset, sourceId: map.id })
+  expect(world.world.rootId).toBe(map.id)
+  expect([...world.world.maps.keys()].sort()).toEqual([map.id, cabana.id].sort())
+  expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+})
+
+for (const regional of [false, true])
+  for (const raster of [undefined, 'png'] as const) {
+    test(
+      'mundo completo da aula: conjunto ' +
+        (regional ? 'regional' : 'clássico') +
+        ' destino ' +
+        (raster ?? 'JavaScript'),
+      async () => {
+        const { writePintaLessonDocument } = await import('../assets/lesson')
+        const { prepareMapRegions } = await import('../tiles/regionMap')
+        const { readPintaPngText } = await import('@sistemazero/core/studio/pinta-region-png-text')
+        const { admitPintaRegionalMaterial } = await import(
+          '../../../studio/src/core/pintaRegionalMaterial'
+        )
+        const { resetIdbMockStats } = await import('../testing/idbMock')
+        const sheet = createTilesetAsset({ name: 'pecas-do-conjunto', tileSize: 16 })
+        const map = createTilemapAsset({ name: 'interior', tilesetId: sheet.id, cols: 3, rows: 2 })
+        const converted = prepareMapRegions(map)
+        if (!converted.ok) throw Error(converted.reason)
+        const base = {
+          id: 'conjunto-da-aula',
+          name: 'casa-da-aula',
+          createdAt: 1,
+          updatedAt: 2,
+          kind: 'map-set' as const,
+        }
+        const group = regional
+          ? { ...base, schema: 8 as const, map: converted.map }
+          : { ...base, schema: 4, map }
+        const before = structuredClone(group)
+        const file = await writePintaLessonDocument(group, [sheet])
+        if (!file.ok) throw Error(file.reason)
+        resetIdbMockStats()
+        const result = await exportLessonDocumentForStudio(file.json, { raster, limits })
+        expect(result.ok).toBe(true)
+        if (!result.ok) throw Error(result.reason)
+        expect(result.asset.id).toBe(group.id)
+        if (regional) {
+          expect(result.asset.regional).toBeDefined()
+          const world = await admitPintaRegionalMaterial({ ...result.asset, sourceId: group.id })
+          expect(world.world.rootId).toBe(group.id)
+          expect(world.world.maps.get(group.id)?.data).toMatchObject({
+            scene: { cols: map.cols, rows: map.rows },
+          })
+        } else {
+          expect(result.asset.scene?.id).toBe(group.id)
+          if (raster) {
+            const bytes = Uint8Array.from(
+              Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64'),
+            )
+            const metadata = JSON.parse(readPintaPngText(bytes, 8 * 1024 * 1024).text)
+            expect(metadata.world.rootId).toBe(group.id)
+          }
+        }
+        expect(group).toEqual(before)
+        expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+      },
+    )
+  }
+
+test('galeria pessoal identifica o conjunto regional e exporta sua raiz externa completa', async () => {
+  const { createWorkshopPintaPersistence } = await import('../state/workshopPersistence')
+  const { listGalleryForStudio } = await import('./studioLibrary')
+  const { prepareMapRegions } = await import('../tiles/regionMap')
+  const { admitPintaRegionalMaterial } = await import(
+    '../../../studio/src/core/pintaRegionalMaterial'
+  )
+  const namespace = 'regional-summary-' + crypto.randomUUID()
+  const sheet = createTilesetAsset({ name: 'pecas', tileSize: 16 })
+  const map = createTilemapAsset({ name: 'interior', tilesetId: sheet.id, cols: 3, rows: 2 })
+  const region = prepareMapRegions(map)
+  if (!region.ok) throw Error(region.reason)
+  const group = {
+    id: 'conjunto-pessoal',
+    kind: 'map-set' as const,
+    name: 'casa-pessoal',
+    createdAt: 1,
+    updatedAt: 2,
+    schema: 8 as const,
+    map: region.map,
+  }
+  await createWorkshopPintaPersistence({ namespace }).persistAssets([sheet, group])
+  const summaries = await listGalleryForStudio({ namespace, includeImageSelection: true })
+  expect(summaries.find((summary) => summary.id === group.id)).toMatchObject({
+    regionalWorld: true,
+    imageSelection: { kind: 'unavailable', reason: 'regional-runtime-required' },
+  })
+  const result = await exportAssetForStudio(group.id, { namespace })
+  expect(result.ok).toBe(true)
+  if (!result.ok) throw Error(result.reason)
+  const admitted = await admitPintaRegionalMaterial({ ...result.asset, sourceId: group.id })
+  expect(admitted.world.rootId).toBe(group.id)
+  expect(admitted.world.maps.get(group.id)?.data).toMatchObject({
+    scene: { id: group.id, cols: 3, rows: 2 },
+  })
+})
+
+for (const set of [false, true])
+  test(
+    'mundo misto pessoal identifica raiz antiga e destino nativo ' + (set ? 'conjunto' : 'mapa'),
+    async () => {
+      const { createWorkshopPintaPersistence } = await import('../state/workshopPersistence')
+      const { listGalleryForStudio } = await import('./studioLibrary')
+      const { prepareMapRegions } = await import('../tiles/regionMap')
+      const { admitPintaRegionalMaterial } = await import(
+        '../../../studio/src/core/pintaRegionalMaterial'
+      )
+      const { map, cabana, assets } = vilaEFloresta()
+      const converted = prepareMapRegions(cabana)
+      if (!converted.ok) throw Error(converted.reason)
+      const child = set
+        ? {
+            id: cabana.id,
+            name: cabana.name,
+            kind: 'map-set' as const,
+            schema: 8 as const,
+            createdAt: 1,
+            updatedAt: 2,
+            map: { ...converted.map, id: 'interior-do-conjunto' },
+          }
+        : converted.map
+      const complete = assets.map((asset) => (asset.id === cabana.id ? child : asset))
+      const namespace = 'mixed-world-' + crypto.randomUUID()
+      await createWorkshopPintaPersistence({ namespace }).persistAssets(complete)
+      expect(
+        (await listGalleryForStudio({ namespace, includeImageSelection: true })).find(
+          (item) => item.id === map.id,
+        )?.regionalWorld,
+      ).toBe(true)
+      const result = await exportAssetForStudio(map.id, { namespace })
+      if (!result.ok) throw Error(result.reason)
+      const admitted = await admitPintaRegionalMaterial({ ...result.asset, sourceId: map.id })
+      expect([...admitted.world.maps.keys()].sort()).toEqual([map.id, cabana.id].sort())
+      expect(admitted.world.maps.get(cabana.id)?.data.scene).toMatchObject({
+        id: cabana.id,
+        name: cabana.name,
+        cols: cabana.cols,
+        rows: cabana.rows,
+      })
+    },
+  )

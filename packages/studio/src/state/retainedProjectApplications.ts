@@ -1,4 +1,9 @@
-import { applicationBudget, journal, journalWrite } from './projectStorageCoordinator'
+import {
+  applicationBudget,
+  journal,
+  journalWrite,
+  PRO_APPLICATION_LIMITS,
+} from './projectStorageCoordinator'
 import { applicationBudgetKey, projectApplicationsKey } from './projectStorageKeys'
 import type { ProApplicationRecord } from './projectStorageRevision'
 
@@ -37,4 +42,25 @@ export function retainedApplications(
     records: journal(records ?? before),
     budget: { previous, next: applicationBudget(totals ?? previous) },
   }
+}
+
+/** Apply only this native decision's captured budget delta; sibling decisions share the cap. */
+export function mergeRetainedApplicationBudget(
+  change: RetainedApplicationBudget,
+  current: unknown,
+): Record<string, number> {
+  const before = applicationBudget(change.previous),
+    after = applicationBudget(change.next)
+  const merged = { ...applicationBudget(current) }
+  for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
+    if (before[key] === after[key]) continue
+    if (after[key] === undefined) delete merged[key]
+    else merged[key] = after[key]!
+  }
+  if (
+    Object.values(merged).reduce((sum, bytes) => sum + bytes, 0) >
+    PRO_APPLICATION_LIMITS.profileBytes
+  )
+    throw new DOMException('O histórico local deste perfil está cheio.', 'QuotaExceededError')
+  return merged
 }

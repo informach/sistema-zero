@@ -191,6 +191,11 @@ const EnvSchema = z
     // os lê DIRETO de process.env; aqui só validamos (≥16 chars; obrigatórios em
     // produção — vazio = injeção silenciosamente desligada, só aceitável em dev).
     MEMBERS_INTERNAL_TOKEN: optionalSecret,
+    MEMBERS_COMMERCE_DELIVERY_TOKEN: z
+      .string()
+      .min(32)
+      .regex(/^[!-~]+$/)
+      .optional(),
     CATALOG_INTERNAL_TOKEN: optionalSecret,
     MESSAGING_INTERNAL_TOKEN: optionalSecret,
     AUTH_INTERNAL_TOKEN: optionalSecret,
@@ -258,6 +263,10 @@ const EnvSchema = z
     MEMBER_SHELL_HMAC_SECRET: optionalSecret,
     MEMBER_SHELL_ALLOWED_CIDRS: z.string().optional(),
 
+    // Consumer HMAC do BFF do Admin (P1-10: confirmação de material da biblioteca).
+    ADMIN_HMAC_SECRET: optionalSecret,
+    ADMIN_ALLOWED_CIDRS: z.string().optional(),
+
     // Consumer HMAC do marketing (lembrete de publicação manual via /messaging/send).
     MARKETING_HMAC_SECRET: optionalSecret,
     MARKETING_ALLOWED_CIDRS: z.string().optional(),
@@ -286,6 +295,15 @@ const EnvSchema = z
     message: 'REDIS_URL é obrigatória quando STATE_BACKEND=redis',
     path: ['REDIS_URL'],
   })
+  .refine(
+    (e) =>
+      !e.MEMBERS_COMMERCE_DELIVERY_TOKEN ||
+      e.MEMBERS_COMMERCE_DELIVERY_TOKEN !== e.MEMBERS_INTERNAL_TOKEN,
+    {
+      message: 'A credencial de entrega comercial deve ser exclusiva.',
+      path: ['MEMBERS_COMMERCE_DELIVERY_TOKEN'],
+    },
+  )
   .superRefine((e, ctx) => {
     if (e.NODE_ENV !== 'production') return
     for (const { key, why } of PROD_REQUIRED_SECRETS) {

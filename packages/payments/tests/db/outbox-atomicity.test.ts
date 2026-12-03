@@ -5,6 +5,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { normalizeFinancialCaptures } from '../../../members/src/domain/entitlement/financial-coverage'
 import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from '../../src/application/create-subscription/plan-change-credit.service'
+import { GetPaymentService } from '../../src/application/get-payment/get-payment.service'
 import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
@@ -574,6 +575,39 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
       ),
     ).toMatchObject({ code: '23514', constraint_name: 'credit_reversal_source' })
     expect((await f.required()).planChangeCredit?.state).toBe('UNKNOWN')
+  })
+
+  test('lookup canônico usa consumidor e chave no banco real, lendo o estado atual sem nova venda', async () => {
+    const payment = newPixPayment()
+    await repo.save(payment)
+    const other = PaymentAggregate.create({
+      consumerId: 'another-consumer',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(payment.idempotencyKey),
+    })
+    await repo.save(other)
+    const paidAt = new Date('2026-12-01T12:05:00.000Z')
+    const persisted = await repo.findById(payment.id)
+    if (!persisted) throw new Error('Pagamento persistido ausente.')
+    persisted.markPaid(paidAt)
+    await repo.save(persisted)
+    const read = new GetPaymentService(repo)
+    expect(await read.byIdempotencyKey(payment.consumerId, payment.idempotencyKey)).toMatchObject({
+      id: payment.id,
+      status: 'PAID',
+      paidAt: paidAt.toISOString(),
+    })
+    expect(await read.byIdempotencyKey(other.consumerId, payment.idempotencyKey)).toMatchObject({
+      id: other.id,
+      status: 'PENDING',
+      paidAt: null,
+    })
+    expect(
+      await rejectionOf(read.byIdempotencyKey('not-the-owner', payment.idempotencyKey)),
+    ).toMatchObject({ code: 'PAYMENT_NOT_FOUND' })
+    const rows = await conn.sql`select id from payments.payments`
+    expect(rows).toHaveLength(2)
   })
 
   test('review011 SQL: crédito venceu CAS; refund concorrente não chama banco e projeção conserva valor/período busy', async () => {

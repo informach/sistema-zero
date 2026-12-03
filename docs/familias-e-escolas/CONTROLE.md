@@ -1,5 +1,7 @@
 # Famílias e Escolas: controle
 
+> **Nova autorização da direção, 29/11/2026:** implementar a fase 1 completa da nova proposta, conforme o planejamento e o levantamento da staging corrigida. A pausa histórica abaixo não impede essa execução. O controle vigente é [Execução da fase 1](../implantacao/fase-1/README.md), com [21 tarefas e provas](../implantacao/fase-1/execucao.json). Não retomar o lote 20 automaticamente. O quadro antigo permanece como histórico dos lotes 1–19.
+
 > Atualize este arquivo a cada tarefa concluída, e não só no fim do lote. Ele vai no mesmo commit do código.
 > Detalhe de cada lote (arquivos, peças a reaproveitar, cuidados): [PLANO.md](PLANO.md), seção 6.
 
@@ -7,7 +9,9 @@
 
 ### Revisão posterior autorizada pela direção · 29/11/2026
 
-**Fechamento da análise:** 11 achados de código corrigidos e integrados na staging; os quatro grupos de tipos dos 14 pacotes passaram no GitHub (`46306415376`). O [relatório](revisao-staging-fase1/relatorio.md), o [leitor](revisao-staging-fase1/index.html) e a matriz das 21 tarefas P1 registram provas, reaproveitamento, substituições, migrações e aceite. As notas abaixo preservam a cronologia; não representam o estado final de cada commit. Aprovação global e implantação devem ser conferidas no [CI canônico da staging](https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging).
+**Fechamento da análise:** 13 achados de código, infraestrutura e QA corrigidos e integrados na staging; os quatro grupos de tipos dos 14 pacotes passaram no GitHub (`46306415376`). O [relatório](revisao-staging-fase1/relatorio.md), o [leitor](revisao-staging-fase1/index.html) e a matriz das 21 tarefas P1 registram provas, reaproveitamento, substituições, migrações e aceite. As notas abaixo preservam a cronologia; não representam o estado final de cada commit. Aprovação global e implantação devem ser conferidas no [CI canônico da staging](https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging).
+
+**Complementos da validação global:** o toggle nativo de Institutions estava ativo; foi desligado com leitura posterior e a nova guarda real conferiu os 21 serviços. O workflow exige essa condição antes de configurar e publicar; a fonte literal foi preservada e o plano real teve zero alterações. O scanner dos cursos passou a respeitar snapshots privados, mantendo texto público, 70 manifestos e timeout. Os testes focados passaram; nova aprovação global continua necessária.
 
 **Integrações finais:** expectativa SQL do calendário financeiro alinhada a `fundingBusy:false`, mantendo comparação exata (9 testes, 0 falhas, 21 verificações); gerador do leitor corrigido para preservar CSS/JavaScript, com validação de HTML/JSON incluída no verificador documental. Código de aplicações permanece congelado desde `dac9c0929`; os ajustes seguintes são de testes/documentação. Nenhuma tarefa nova da fase 1 é declarada implementada por esta revisão. Manter a pausa da sequência antiga e usar o levantamento P1 para o trabalho seguinte.
 

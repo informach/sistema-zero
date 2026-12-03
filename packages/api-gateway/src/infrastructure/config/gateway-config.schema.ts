@@ -64,6 +64,8 @@ export const authorizePolicySchema = z.object({
 export const rateLimitRuleSchema = z
   .object({
     max: z.number().int().positive(),
+    /** Bucket compartilhado explícito; separa política de telemetria sem reiniciar a cota existente. */
+    bucketId: z.string().min(1).max(120).optional(),
     windowMs: z.number().int().positive().default(60_000),
     by: z.enum(['principal', 'ip', 'json-field']).default('principal'),
     field: z
@@ -131,6 +133,8 @@ export const routeConfigSchema = z.object({
   methods: z.array(httpMethod).min(1),
   pathPattern: z.string(), // ex.: '/payments', '/payments/:id', '/payments/*'
   service: z.string(),
+  /** Rotas que podem receber casos protegidos nunca registram identidade ou conteúdo em logs/auditoria comuns. */
+  telemetry: z.enum(['standard', 'protected']).optional(),
   upstreamGroup: z.string().default('default'),
   auth: authPolicySchema.default('public'),
   authorize: authorizePolicySchema.optional(),

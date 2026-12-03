@@ -11,6 +11,7 @@ import {
   volume,
 } from 'railway/iac'
 import { productionSource } from './production-sources.ts'
+import { qualifiedStagingSource } from './staging-sources.ts'
 import { preservedVariables } from './variables.ts'
 
 const projectId = '415d5a1c-5f75-432c-8445-b395d0977ce3'
@@ -80,10 +81,11 @@ export default defineRailway((ctx) => {
         // Native off can remove branch; preserve the qualified literal source.
         source: production
           ? productionSource(name)
-          : github('informach/sistema-zero', {
+          : (qualifiedStagingSource(name) ??
+            github('informach/sistema-zero', {
               ...(rootServices.has(name) ? { rootDirectory: '/' } : {}),
               branch: 'staging',
-            }),
+            })),
         build: config.build,
         deploy: config.deploy,
         replicas: { 'us-west2': 1 },

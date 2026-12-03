@@ -1,15 +1,18 @@
 import { CREATOR_SHOWCASE_SLUGS, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { AccessConfig } from '../../domain/access/access-config'
+import type { HubActorIdentityContext } from '../../domain/identity/hub-actor-identity'
+import {
+  HubActorIdentityDeniedError,
+  HubActorIdentityUnavailableError,
+} from '../../domain/identity/hub-actor-identity'
+import { HubInstitutionAuthorityUnavailableError } from '../../domain/identity/hub-general-context'
+import type { HubAccessAuthority, HubAccessSource } from '../../domain/ports/hub-access-source.port'
 import type { InstitutionWallRepository } from '../../domain/ports/institution-wall-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
-import {
-  institutionWallAccess,
-  NO_WALL_ACCESS,
-  studentWallLink,
-  type WallAccess,
-} from '../../domain/space/institution-wall'
+import { NO_WALL_ACCESS, type WallAccess } from '../../domain/space/institution-wall'
 import type { Audience, Channel, Space } from '../../domain/space/space'
 import type { MicroCache } from '../../infrastructure/cache/micro-cache'
 
@@ -17,6 +20,11 @@ import type { MicroCache } from '../../infrastructure/cache/micro-cache'
 export interface Actor {
   /** Explicit profile claim from the trusted gateway, never inferred by comparing UUIDs. */
   identityKind?: 'profile' | 'account'
+  /** Fonte atual privada, nunca recebida do navegador ou persistida como grant. */
+  currentIdentity?: HubActorIdentityContext
+  currentAccess?: HubAccessAuthority
+  /** Claims originais verificadas na borda; Members revalida a sessão antes de usar. */
+  learningActor?: LearningDeliveryActor
   /** Trusted Kids context; absent on adult account sessions. */
   kidsContext?: boolean
   /** Identidade de DADOS: autor de tópicos/comentários, reações, "novidades". Em
@@ -46,6 +54,7 @@ export interface Actor {
 }
 
 interface CourseAccess {
+  liveMural?: 'allowed' | 'denied' | 'unavailable'
   granted: Set<string>
   hasMaster: boolean
   hasMasterKids: boolean
@@ -111,20 +120,22 @@ const NO_COURSE_ACCESS: CourseAccess = {
  */
 export class AccessResolutionService {
   constructor(
-    private readonly members: MembersGateway,
+    _members: MembersGateway,
     private readonly cache: MicroCache<CourseAccess>,
     /** Participantes do mural da clínica (lote 17). Ausente = ninguém participa (fechado). */
     private readonly walls?: InstitutionWallRepository,
     /** Micro-cache do participante (`wall:<espaço>:<perfil>`), TTL do `accessCacheTtlMs`. */
     private readonly wallCache?: MicroCache<boolean>,
+    private readonly qualifiedAccess?: HubAccessSource,
   ) {}
   private async liveMural(actor: Actor): Promise<boolean> {
     try {
-      return await this.members.getLiveMuralAccess(actor.userId, actor.accountId)
+      return (await this.resolveCourseAccess(actor, [], [])).liveMural === 'allowed'
     } catch {
       return false
     }
   }
+
   private isMural(space: Space) {
     return (
       space.slug === MURAL_SLUG &&
@@ -134,41 +145,14 @@ export class AccessResolutionService {
     )
   }
 
-  // ── O mural de cada instituição (lote 17) ─────────────────────────────────
-
-  /**
-   * Na clínica, o perfil está em `wall_participants` daquele servidor? Só pergunta ao banco quem
-   * tem o vínculo de aluno daquela instituição. Falha na leitura = fechado (não participa).
-   */
-  private async wallParticipant(actor: Actor, space: Space): Promise<boolean> {
-    if (space.institution?.kind !== 'clinica' || !this.walls) return false
-    if (!studentWallLink(space, actor.institutions) || !UUID_PATTERN.test(actor.userId))
-      return false
-    const key = `wall:${space.id}:${actor.userId}`
-    const cached = this.wallCache?.get(key)
-    if (cached !== undefined) return cached
-    try {
-      const value = await this.walls.isParticipant(space.id, actor.userId)
-      this.wallCache?.set(key, value)
-      return value
-    } catch {
-      return false
-    }
-  }
-
   /**
    * O que o ator pode no mural da instituição (a regra pura de `institution-wall.ts`), com o
    * participante lido do banco. Fora de mural de instituição: nada.
    */
-  async wallAccess(actor: Actor, space: Space, channel?: Channel | null): Promise<WallAccess> {
+  async wallAccess(_actor: Actor, space: Space, _channel?: Channel | null): Promise<WallAccess> {
     if (!space.institution) return NO_WALL_ACCESS
-    return institutionWallAccess({
-      space,
-      channel: channel ?? null,
-      links: actor.institutions,
-      participant: await this.wallParticipant(actor, space),
-      privileged: actor.privileged,
-    })
+    // F1 não possui produtor atual de autoridade institucional; claims históricas não bastam.
+    throw new HubInstitutionAuthorityUnavailableError()
   }
 
   /**
@@ -180,7 +164,7 @@ export class AccessResolutionService {
     actor: Actor,
     communityRefs: string[],
   ): Promise<AccountCommunityAccess> {
-    const access = await this.resolveCourseAccess(actor.accountId, [], communityRefs)
+    const access = await this.resolveCourseAccess(actor, [], communityRefs)
     return {
       communities: access.communities,
       hasMasterKids: access.hasMasterKids,
@@ -243,7 +227,7 @@ export class AccessResolutionService {
     if (!profileId) return false
     try {
       const access = await this.resolveCourseAccess(
-        actor.accountId,
+        actor,
         [],
         space.accessConfig.communities ?? [],
         profileId,
@@ -298,7 +282,11 @@ export class AccessResolutionService {
     spaces: Space[],
   ): Promise<{ space: Space; accessible: boolean; canInteract: boolean }[]> {
     if (actor.privileged)
-      return spaces.map((space) => ({ space, accessible: true, canInteract: true }))
+      return spaces.map((space) => ({
+        space,
+        accessible: !space.institution,
+        canInteract: !space.institution,
+      }))
     // O mural de instituição decide pelo vínculo (lote 17); os outros, pelo `accessConfig`.
     const plain = spaces.filter((s) => !s.institution)
     const { courseRefs, communityRefs } = this.collectAccessRefs(
@@ -314,7 +302,7 @@ export class AccessResolutionService {
     // O lote de sempre, SEM o perfil: a chave dos pais do Clube vai numa ida à parte (abaixo), e
     // a falha ao ler as chaves só fecha o Clube, nunca os outros espaços da lista.
     const access = needsAccess
-      ? await this.resolveCourseAccessFailClosed(actor.accountId, courseRefs, communityRefs)
+      ? await this.resolveCourseAccessFailClosed(actor, courseRefs, communityRefs)
       : NO_COURSE_ACCESS
     const clube = plain.find((s) => this.clubeProfile(actor, s) !== undefined)
     const clubeOff = clube ? await this.clubeClosed(actor, clube) : false
@@ -322,8 +310,7 @@ export class AccessResolutionService {
     return Promise.all(
       spaces.map(async (space) => {
         if (space.institution) {
-          const wall = await this.wallAccess(actor, space)
-          return { space, accessible: wall.read, canInteract: wall.interact }
+          return { space, accessible: false, canInteract: false }
         }
         const parentOff = this.clubeProfile(actor, space) !== undefined && clubeOff
         return {
@@ -367,8 +354,7 @@ export class AccessResolutionService {
    */
   async decideSpaceAccess(actor: Actor, space: Space): Promise<SpaceAccessDecision> {
     if (space.institution) {
-      const wall = await this.wallAccess(actor, space)
-      return { accessible: wall.read, canInteract: wall.interact, unavailable: false }
+      return { accessible: false, canInteract: false, unavailable: true }
     }
     if (actor.privileged) return { accessible: true, unavailable: false, canInteract: true }
     if (this.isMural(space) && (await this.liveMural(actor)))
@@ -377,7 +363,7 @@ export class AccessResolutionService {
     if (readConfig.visibility === 'course_gated' || readConfig.visibility === 'community_gated') {
       try {
         const access = await this.resolveCourseAccess(
-          actor.accountId,
+          actor,
           readConfig.visibility === 'course_gated' ? readConfig.courses : [],
           readConfig.visibility === 'community_gated' ? (readConfig.communities ?? []) : [],
           this.clubeProfile(actor, space),
@@ -426,22 +412,8 @@ export class AccessResolutionService {
 
   /** Filtra os canais de um servidor visível (o space já foi liberado pelo chamador). */
   async filterVisibleChannels(actor: Actor, space: Space, channels: Channel[]): Promise<Channel[]> {
-    let candidates = channels
-    if (space.institution) {
-      // Escola: só o canal do segmento do ano do vínculo (sem ano, nenhum). Uma leitura só do
-      // participante (a clínica) vale para todos os canais.
-      const participant = await this.wallParticipant(actor, space)
-      candidates = channels.filter(
-        (channel) =>
-          institutionWallAccess({
-            space,
-            channel,
-            links: actor.institutions,
-            participant,
-            privileged: actor.privileged,
-          }).read,
-      )
-    }
+    const candidates = channels
+    if (space.institution) return []
     if (actor.privileged) return candidates
     const gated = candidates.filter(
       (c) =>
@@ -455,7 +427,7 @@ export class AccessResolutionService {
         .filter((c): c is AccessConfig => c !== null && c !== undefined),
     )
     const access = needsAccess
-      ? await this.resolveCourseAccessFailClosed(actor.accountId, courseRefs, communityRefs)
+      ? await this.resolveCourseAccessFailClosed(actor, courseRefs, communityRefs)
       : NO_COURSE_ACCESS
     return candidates.filter(
       (c) => !c.accessConfig || this.evaluate(c.accessConfig, actor, space.audience, access),
@@ -473,7 +445,7 @@ export class AccessResolutionService {
       // community_gated usa `access.communities` para entitlement `community`.
       const profileId = this.clubeProfile(actor, space)
       const ca = await this.resolveCourseAccessFailClosed(
-        actor.accountId,
+        actor,
         access.visibility === 'course_gated' ? access.courses : [],
         access.visibility === 'community_gated' ? (access.communities ?? []) : [],
         profileId,
@@ -512,47 +484,49 @@ export class AccessResolutionService {
   }
 
   private async resolveCourseAccess(
-    userId: string,
+    actor: Actor,
     courseRefs: string[],
     communityRefs: string[],
-    /** Lote 17: o perfil da criança (a chave dos pais do Clube), na chave do micro-cache. */
-    profileId?: string,
+    _profileId?: string,
   ): Promise<CourseAccess> {
-    const orderedCourses = [...new Set(courseRefs)].sort()
-    const orderedCommunities = [...new Set(communityRefs)].sort()
-    const key = `${userId}|p=${profileId ?? ''}|c=${orderedCourses.join(',')}|m=${orderedCommunities.join(',')}`
-    const cached = this.cache.get(key)
-    if (cached) return cached
-    const res = await this.members.checkAccess(
-      userId,
-      orderedCourses,
-      orderedCommunities,
-      profileId,
-    )
-    const value: CourseAccess = {
-      granted: new Set(res.granted),
-      hasMaster: res.hasMaster,
-      hasMasterKids: res.hasMasterKids,
-      communities: new Set(res.communities),
-      ...(typeof res.clube === 'boolean' ? { clube: res.clube } : {}),
-      ...(typeof res.fullPlan === 'boolean' ? { fullPlan: res.fullPlan } : {}),
-      ...(res.familyTier ? { familyTier: res.familyTier } : {}),
+    const context = actor.currentIdentity,
+      operation = actor.currentAccess
+    if (!actor.learningActor || !context || !operation || !this.qualifiedAccess)
+      throw new HubActorIdentityUnavailableError()
+    context.assertCurrent()
+    const lease = await this.qualifiedAccess
+      .checkAccessForActor(
+        actor.learningActor,
+        [...new Set(courseRefs)].sort(),
+        [...new Set(communityRefs)].sort(),
+        context,
+      )
+      .catch((error: unknown) => {
+        if (error instanceof HubActorIdentityDeniedError) operation.deny()
+        throw error
+      })
+    const facts = operation.accept(lease)
+    context.assertCurrent()
+    return {
+      liveMural: facts.liveMural,
+      granted: new Set(facts.granted),
+      hasMaster: facts.hasMaster,
+      hasMasterKids: facts.hasMasterKids,
+      communities: new Set(facts.communities),
+      ...(facts.clube === null ? {} : { clube: facts.clube }),
+      ...(facts.fullPlan === null ? {} : { fullPlan: facts.fullPlan }),
+      ...(facts.familyTier === null ? {} : { familyTier: facts.familyTier }),
     }
-    this.cache.set(key, value)
-    return value
   }
-
   private async resolveCourseAccessFailClosed(
-    userId: string,
+    actor: Actor,
     courseRefs: string[],
     communityRefs: string[],
     profileId?: string,
   ): Promise<CourseAccess> {
     try {
-      return await this.resolveCourseAccess(userId, courseRefs, communityRefs, profileId)
+      return await this.resolveCourseAccess(actor, courseRefs, communityRefs, profileId)
     } catch {
-      // Fail-closed: uma falha transitória no members não libera conteúdo gated,
-      // mas também não derruba espaços públicos/role_gated na mesma resposta.
       return NO_COURSE_ACCESS
     }
   }

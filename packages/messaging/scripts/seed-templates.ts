@@ -9,7 +9,7 @@
  * (`EMAIL_LOGO_URL` — default aponta p/ o bucket de DEV `testes`; em produção
  * suba a mesma PNG no bucket público de prod e exporte a env antes de rodar).
  * A PNG fonte está em `assets/logo-sistema-zero.png` (gerada do
- * `community/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
+ * `familia/public/logo_white.svg` — tinta #0D1117, p/ fundo claro).
  */
 import { EmailSender } from '../src/domain/sender/email-sender.aggregate'
 import { Template } from '../src/domain/template/template.aggregate'
@@ -986,6 +986,94 @@ export const seeds = [
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque recebeu um presente na sua conta.',
+    }),
+  },
+  // Bolsas próprias do Sistema Zero (P1-09), enviadas pelo MEMBERS (ciclo das bolsas). O members
+  // manda o programa, o fim do período em São Paulo, a frase de renovação pronta e o link da Conta.
+  // Nunca levam o motivo ou a justificativa da equipe. Bolsa não é cobrança nem presente.
+  {
+    key: 'scholarship-awarded',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: concedida (e-mail)',
+    subject: '{{nome}}, a bolsa do Sistema Zero foi liberada',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'A bolsa não gera cobrança e os detalhes ficam na sua Conta.',
+      title: 'A bolsa foi liberada',
+      content: [
+        p(
+          'Olá, {{nome}}. A equipe do Sistema Zero concedeu a bolsa <strong>{{programa}}</strong> para a sua família. Ela vale até <strong>{{fim}}</strong> e não gera nenhuma cobrança.',
+        ),
+        p('{{renovacao}}'),
+        ctaButton('Ver a bolsa', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'scholarship-expiring',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: termina em 7 dias (e-mail)',
+    subject: '{{nome}}, a bolsa termina em {{fim}}',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'Os projetos continuam com a criança depois do fim.',
+      title: 'A bolsa termina em {{fim}}',
+      content: [
+        p('A bolsa <strong>{{programa}}</strong> termina em <strong>{{fim}}</strong>.'),
+        p('{{renovacao}}'),
+        p(
+          'Depois do fim, os projetos continuam com a criança e as outras compras da família seguem valendo.',
+        ),
+        ctaButton('Ver a bolsa', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'scholarship-renewed',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: renovada (e-mail)',
+    subject: '{{nome}}, a bolsa foi renovada',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'O novo período também não gera cobrança.',
+      title: 'A bolsa foi renovada',
+      content: [
+        p(
+          'Olá, {{nome}}. A equipe renovou a bolsa <strong>{{programa}}</strong>. O novo período vai até <strong>{{fim}}</strong>, sem cobrança.',
+        ),
+        p('{{renovacao}}'),
+        ctaButton('Ver a bolsa', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'scholarship-ended',
+    channel: 'email' as const,
+    name: 'Bolsa do Sistema Zero: terminou (e-mail)',
+    subject: 'A bolsa {{programa}} terminou',
+    variables: ['nome', 'programa', 'fim', 'renovacao', 'link'],
+    body: emailLayout({
+      preheader: 'Os projetos continuam com a criança.',
+      title: 'A bolsa terminou',
+      content: [
+        p(
+          'Olá, {{nome}}. A bolsa <strong>{{programa}}</strong> terminou. Os projetos continuam com a criança: ela pode concluir o que começou por 30 dias e exportar por 90.',
+        ),
+        p('As outras compras da família seguem valendo.'),
+        ctaButton('Ver a Conta', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família recebeu uma bolsa do Sistema Zero.',
     }),
   },
   // Fim do presente ADULTO (20/10/2026), enviados pelo MEMBERS no mesmo ciclo do Kids, com as
@@ -2201,12 +2289,41 @@ export const seeds = [
       footerNote: 'Você recebeu este e-mail porque abriu um chamado na Ajuda do Sistema Zero.',
     }),
   },
+  // P1-14 (02/12/2026): aviso do caso protegido (privacidade e denúncia). Sem assunto e sem trecho:
+  // quem lê a caixa de e-mail pode não ser quem abriu o relato. Só o link autenticado da Ajuda.
+  // Enviado pelo helpdesk (consumer HMAC `helpdesk`) pela mesma outbox do `helpdesk-reply`.
+  {
+    key: 'helpdesk-reply-protegido',
+    channel: 'email' as const,
+    name: 'Resposta no atendimento protegido (e-mail, só o link)',
+    subject: 'Há uma resposta no seu atendimento',
+    variables: ['saudacao', 'link'],
+    body: emailLayout({
+      preheader: 'A equipe do Sistema Zero respondeu ao seu atendimento.',
+      title: '{{saudacao}} Há uma resposta para você',
+      content: [
+        p('A equipe do <strong>Sistema Zero</strong> respondeu ao seu atendimento.'),
+        p(
+          'Para proteger a sua conversa, a resposta fica só na área de Ajuda, com o seu login. Ela não aparece neste e-mail.',
+        ),
+        ctaButton('Ver a resposta', '{{link}}'),
+        divider,
+        small(
+          'Não responda a este e-mail: a resposta não fica protegida. Para continuar a conversa, use a Ajuda pelo botão acima.',
+        ),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque abriu um atendimento na Ajuda do Sistema Zero.',
+    }),
+  },
   // Convite para a equipe de uma instituição (Famílias e Escolas, lote 11, 28/11/2026). Enviado
   // pelo serviço `institutions` (consumer HMAC `institutions`) ao convidar e ao reenviar.
   // CONTRATO de variáveis (docs/familias-e-escolas/contratos/lote-11-api.md): `instituicao`
   // (nome), `papel` (rótulo do papel: Gestão, Coordenação, Professor, Profissional) e `link`
   // (`<COMMUNITY_URL>/convite/instituicao?token=`). Sem artigo antes do nome da instituição
   // ("Colégio" e "Escola" pedem artigos diferentes). O prazo de 14 dias é o do core.
+  // ⚠️ PARADO desde 03/12/2026 (proposta Família): a página do link saiu e nada no produto envia
+  // este e-mail. Fica com o serviço `institutions` (parado), base do futuro Sistema Zero Escola.
   {
     key: 'institutions-staff-invite',
     channel: 'email' as const,

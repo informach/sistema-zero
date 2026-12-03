@@ -1,0 +1,324 @@
+import type { AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
+import type { CommerceAccessSource } from '@sistemazero/core/commerce'
+import { InstantSchema } from '@sistemazero/core/contracts'
+import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
+import {
+  type LearningOwnReadReceipt,
+  LearningOwnReadReceiptSchema,
+  type LearningStorageContext,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
+import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
+import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import {
+  type LearningCoursePeriod,
+  learningCoursePeriod,
+} from '../../domain/learning/learning-course-period'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
+import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
+import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type { LearningLiveLessonReader } from '../../domain/ports/learning-live-lesson-reader.port'
+import type { OwnParentSessionAuthority } from '../../domain/ports/own-parent-session-authority.port'
+import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
+import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
+import type { CheckAccessService } from '../access/check-access.service'
+import type { AccessDecisionService } from '../access-rights/access-decision.service'
+import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import type { AccessView, CourseAccessReason, CourseCurriculumView } from '../mappers/views'
+import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
+import type { LearningExecutionActor } from './learning-lesson-authorization'
+import { LearningOwnIdentityService } from './learning-own-identity.service'
+import type { LearningStorageProvider } from './learning-storage-provider'
+
+export interface LearningCourseRequest {
+  actor: LearningExecutionActor & { parentSessionId?: string; sessionExpiresAt?: string }
+  storage: LearningStorageProvider
+}
+interface AuthorizedCourseBase {
+  course: Course
+  access: AccessView
+  period: LearningCoursePeriod | null
+  accessReason?: CourseAccessReason
+  curriculum?: CourseCurriculumView
+  window: { checkedAt: string; validUntil: string }
+  readReceipt: LearningOwnReadReceipt | null
+  assertCurrent(): number
+}
+export type AuthorizedLearningCourse = AuthorizedCourseBase &
+  (
+    | { mode: 'content_preview'; context: null; commerceAccessSource: null; liveLessonIds: null }
+    | {
+        mode: 'study'
+        context: LearningStorageContext
+        commerceAccessSource: CommerceAccessSource | null
+        liveLessonIds: ReadonlySet<string> | null
+      }
+  )
+
+/** Autoridade própria do curso: nenhuma aula aleatória, matrícula virtual ou conta pagadora substitui o sujeito. */
+export class LearningCourseAuthorization {
+  constructor(
+    private readonly deps: {
+      courses: Pick<CourseRepository, 'findCourseById' | 'findCourseBySlug'>
+      legacy: Pick<CheckAccessService, 'requireById'>
+      recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
+      decisions: Pick<AccessDecisionService, 'decide'>
+      rights: Pick<AccessRightsRepository, 'evidence'>
+      journey: Pick<KidsJourneyQueryService, 'courseState'>
+      live: LearningLiveLessonReader
+      preview: StaffLearningPreviewAuthority
+      regular: OwnRegularSessionAuthority
+      parent: OwnParentSessionAuthority
+      clock: () => Date
+    },
+  ) {}
+
+  async course(
+    request: LearningCourseRequest,
+    reference: { kind: 'slug'; slug: string } | { kind: 'id'; courseId: string },
+    audience?: CourseAudience,
+  ): Promise<AuthorizedLearningCourse> {
+    const started = this.deps.clock().getTime(),
+      actor = {
+        ...request.actor,
+        userId: IdentityUuidSchema.parse(request.actor.userId),
+        accountId: IdentityUuidSchema.parse(request.actor.accountId),
+      }
+    if (!Number.isFinite(started)) throw new LearningIdentityUnavailableError()
+    let deadline = Math.min(
+        started + 2000,
+        actor.sessionExpiresAt ? Date.parse(InstantSchema.parse(actor.sessionExpiresAt)) : Infinity,
+      ),
+      last = started
+    const assertCurrent = () => {
+      const at = this.deps.clock().getTime()
+      if (!Number.isFinite(at) || at < last || at >= deadline)
+        throw new LearningIdentityUnavailableError()
+      last = at
+      return at
+    }
+    assertCurrent()
+    const course =
+      reference.kind === 'slug'
+        ? await this.deps.courses.findCourseBySlug(reference.slug)
+        : await this.deps.courses.findCourseById(IdentityUuidSchema.parse(reference.courseId))
+    if (!course || !isCourseAccessible(course.status) || (audience && audience !== course.audience))
+      throw new CourseNotFoundError()
+    assertCurrent()
+    if (actor.privileged) {
+      if (actor.userId !== actor.accountId || actor.parentSessionId) throw new AccessDeniedError()
+      const sessionId = IdentityUuidSchema.parse(actor.regularSessionId),
+        proof = await this.deps.preview.read({
+          purpose: 'learning_preview',
+          actor: { userId: actor.userId, sessionId },
+          target: { kind: 'course', courseId: course.id },
+        })
+      if (proof.state !== 'resolved')
+        throw new ForbiddenError('A prévia exige uma sessão atual da equipe.')
+      if (
+        proof.request.actor.userId !== actor.userId ||
+        proof.request.actor.sessionId !== sessionId ||
+        proof.request.target.kind !== 'course' ||
+        proof.request.target.courseId !== course.id ||
+        Date.parse(proof.checkedAt) > assertCurrent()
+      )
+        throw new LearningIdentityUnavailableError()
+      deadline = Math.min(deadline, Date.parse(proof.validUntil))
+      assertCurrent()
+      return {
+        mode: 'content_preview',
+        readReceipt: actor.sessionExpiresAt
+          ? LearningOwnReadReceiptSchema.parse({
+              authority: {
+                actor: { userId: actor.userId, sessionId },
+                subject: { kind: 'adult_account', accountId: actor.userId },
+                sessionKind: 'regular',
+                jwtExpiresAt: actor.sessionExpiresAt,
+              },
+              checkedAt: new Date(started).toISOString(),
+              validUntil: new Date(deadline).toISOString(),
+            })
+          : null,
+        context: null,
+        commerceAccessSource: null,
+        liveLessonIds: null,
+        course,
+        access: { accessType: 'staff_preview', expiresAt: null },
+        period: null,
+        window: {
+          checkedAt: new Date(started).toISOString(),
+          validUntil: new Date(deadline).toISOString(),
+        },
+        accessReason: 'staff',
+        assertCurrent,
+      }
+    }
+    const own = await new LearningOwnIdentityService({
+        parent: this.deps.parent,
+        regular: this.deps.regular,
+        clock: this.deps.clock,
+      }).resolve(request),
+      context = own.context,
+      window = captureLearningStorageWindow(context, this.deps.clock)
+    deadline = Math.min(deadline, window.deadline)
+    assertCurrent()
+    let access: AccessView,
+      period: LearningCoursePeriod | null,
+      commerceAccessSource: CommerceAccessSource | null = null,
+      accessReason: CourseAccessReason | undefined,
+      curriculum: CourseCurriculumView | undefined,
+      liveLessonIds: ReadonlySet<string> | null = null
+    if (context.kind === 'adult_account') {
+      if (
+        context.accountId !== actor.accountId ||
+        actor.userId !== context.accountId ||
+        course.modality === 'live'
+      )
+        throw new AccessDeniedError()
+      if (own.role && isTeamRole(own.role))
+        throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
+      if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
+      if (course.audience === 'kids' && !isParentsCourse(course)) throw new AccessDeniedError()
+      const legacy = await this.deps.legacy.requireById(
+          actor.accountId,
+          course.id,
+          false,
+          actor.userId,
+          'course',
+        ),
+        state = legacy.entitlement.toSnapshot()
+      if (legacy.course.id !== course.id || legacy.course.version !== course.version)
+        throw new LearningIdentityUnavailableError()
+      if (
+        state.userId !== actor.userId ||
+        !legacy.entitlement.isActiveAt(new Date(assertCurrent()))
+      )
+        throw new AccessDeniedError()
+      period = legacy.accessWindow
+      if (period.endsAt !== null) deadline = Math.min(deadline, Date.parse(period.endsAt))
+      access = { accessType: state.accessType, expiresAt: period.endsAt }
+      commerceAccessSource = {
+        entitlementId: state.id,
+        sourceKind: state.sourceKind,
+        sourceId: state.sourceId,
+        subscriptionId: state.subscriptionId,
+      }
+      accessReason = legacy.accessReason
+      curriculum = legacy.curriculum
+    } else {
+      if (
+        actor.parentSessionId ||
+        actor.userId !== context.scope.identity.profileId ||
+        actor.accountId !== context.scope.actor.userId ||
+        course.audience !== 'kids' ||
+        isParentsCourse(course)
+      )
+        throw new AccessDeniedError()
+      if (course.modality === 'recorded') {
+        const legacy = await this.deps.recorded.read(context, course),
+          source = legacy.entitlement.toSnapshot()
+        deadline = Math.min(deadline, Date.parse(legacy.validUntil))
+        assertCurrent()
+        access = {
+          accessType: source.accessType,
+          expiresAt: legacy.accessWindow.endsAt,
+        }
+        period = legacy.accessWindow
+        commerceAccessSource = {
+          entitlementId: source.id,
+          sourceKind: source.sourceKind,
+          sourceId: source.sourceId,
+          subscriptionId: source.subscriptionId,
+        }
+        accessReason = legacy.accessReason
+        curriculum = legacy.curriculum
+      } else {
+        const resources: ResourceRef[] = [{ kind: 'course', courseId: course.id }]
+        let positive: {
+          resource: ResourceRef
+          decision: Extract<AccessDecision, { status: 'allowed' }>
+        } | null = null
+        for (const resource of resources) {
+          const decision = await this.deps.decisions.decide(context.scope.verifiedActor, {
+            profileId: actor.userId,
+            resource,
+            action: 'read',
+          })
+          assertCurrent()
+          if (decision.status === 'temporarily_unavailable')
+            throw new LearningIdentityUnavailableError()
+          if (decision.status === 'allowed') {
+            if (decision.authorizationVersion !== context.scope.authorizationVersion)
+              throw new LearningIdentityUnavailableError()
+            positive = { resource, decision }
+            break
+          }
+          if (decision.reason === 'policy_blocked' || decision.reason === 'admission_pending')
+            throw new AccessDeniedError()
+        }
+        if (!positive) throw new AccessDeniedError()
+        deadline = Math.min(deadline, Date.parse(positive.decision.validUntil))
+        const selection = {
+            profileId: actor.userId,
+            resource: positive.resource,
+            action: 'read' as const,
+          },
+          evidence = await this.deps.rights.evidence(selection)
+        period = learningCoursePeriod(
+          selection,
+          positive.decision,
+          evidence,
+          new Date(assertCurrent()),
+        )
+        access = {
+          accessType: positive.resource.kind === 'journey' ? 'journey' : 'course',
+          expiresAt: period.endsAt,
+        }
+        if (course.modality === 'live') {
+          const seats = await this.deps.live.open({
+            profileId: actor.userId,
+            courseId: course.id,
+            now: new Date(assertCurrent()),
+          })
+          if (!seats.length) throw new AccessDeniedError()
+          liveLessonIds = new Set(seats.map((seat) => seat.lessonId))
+          deadline = Math.min(deadline, ...seats.map((seat) => seat.endsAt.getTime()))
+        }
+      }
+    }
+    assertCurrent()
+    return {
+      mode: 'study',
+      readReceipt: own.authority
+        ? LearningOwnReadReceiptSchema.parse({
+            authority: own.authority,
+            checkedAt: new Date(started).toISOString(),
+            validUntil: new Date(deadline).toISOString(),
+          })
+        : null,
+      course,
+      access,
+      period,
+      commerceAccessSource,
+      liveLessonIds,
+      accessReason,
+      curriculum,
+      window: {
+        checkedAt: new Date(started).toISOString(),
+        validUntil: new Date(deadline).toISOString(),
+      },
+      context: LearningStorageContextSchema.parse({
+        ...window.context,
+        executionWindow: {
+          checkedAt: new Date(started).toISOString(),
+          validUntil: new Date(deadline).toISOString(),
+        },
+      }),
+      assertCurrent,
+    }
+  }
+}
