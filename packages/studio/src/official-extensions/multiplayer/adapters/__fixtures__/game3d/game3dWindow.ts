@@ -1,44 +1,50 @@
 /**
  * Uma janela por jogador com o runtime REAL do Jogo 3D (`gameThreeDRuntime`), sem navegador.
  *
- * Segue o molde dos testes do motor (`game-3d/__tests__/runtimeLifecycle.test.ts`): o texto do
- * runtime roda via `new Function` com o `three` de verdade e um `WebGLRenderer` falso que só guarda
- * o laço de animação e conta os desenhos. Cada janela tem o próprio documento (canvas e HUD), o
- * próprio console e o próprio portão do leitor de GLB, para soltar os modelos em tempos diferentes
- * em cada tela.
+ * Segue o molde dos testes do motor (`game-3d/__tests__/runtimeLifecycle.test.ts`): o runtime
+ * composto roda via `new Function` com o `three` de verdade e um `WebGLRenderer` falso que só
+ * guarda o laço de animação e conta os desenhos. Cada janela tem o próprio documento (canvas, HUD
+ * do jogo e a camada de texto do anfitrião), o próprio console e o próprio portão do leitor de GLB
+ * (`gltfGate.ts`), para soltar os modelos em tempos diferentes em cada tela.
+ *
+ * A cena vigente, a pausa, o recomeço e o descarte são os do próprio runtime (`currentScene`,
+ * `pause`, `restart`, `disposeAll`): a janela não guarda cena nem mexe no texto do runtime.
  *
  * O que esta janela prova: cena, objetos, transformações, recursos e entrada. Ela NÃO renderiza;
- * pixel é conferido no Chromium (`e2e/multiplayer-adapter-game3d.spec.ts`).
+ * pixel é conferido no Chromium (`e2e/multiplayer-adapter-game3d.spec.ts`). Só para o Bun.
  *
  * O projeto roda só a parte individual: o `mp.*` do runtime fecha de propósito até a ponte e o SDK
  * das MP-21/22.
  */
 import * as RealThree from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { gameThreeDRuntime } from '../../../../game-3d/runtime'
-import type { Game3dBridgeApi, Game3dEventTarget, Game3dWorld } from '../../game3dRuntimeBridge'
+import type { Game3dHostApi, Game3dScene } from '../../../../game-3d/runtimeContract'
+import type { Game3dEventTarget } from '../../game3dRuntimeBridge'
+import { createModelGate } from './gltfGate'
 import { GAME_3D_SOLO_FACTORY } from './project'
 
 type Listener = (event: Record<string, unknown>) => void
 
-/** A cena do motor, com os campos que os testes leem (registro interno do runtime). */
-export interface RuntimeScene extends Game3dWorld {
+/** A cena do motor, com os campos internos que os testes leem. */
+export interface RuntimeScene extends Game3dScene {
   readonly scene: RealThree.Scene
   readonly camera: RealThree.Camera
   readonly renderer: FakeRenderer
   readonly _objects: RealThree.Object3D[]
+  readonly _pickSet?: RealThree.Object3D[]
   readonly _models?: RealThree.Object3D[]
   readonly _disposed: boolean
 }
 
-/** A API do runtime vista pelos testes: o recorte da ponte e o que o projeto usa. */
-export interface Game3dTestApi extends Game3dBridgeApi {
+/** A API do runtime vista pelos testes: a de quem hospeda e o que o projeto usa. */
+export interface Game3dTestApi extends Game3dHostApi {
+  currentScene(): RuntimeScene | null
   runProject(factory: () => void): void
-  disposeAll(): void
   keyDown(code: string): boolean
-  setTexture(object: RealThree.Object3D, name: string, repeat?: number): void
   hudText(corner: string, value: string): void
   createScene(canvasId: string): RuntimeScene
+  createBox(scene: Game3dScene, options?: { size?: number; color?: string }): RealThree.Mesh | null
+  pickAtMouse(scene: Game3dScene): RealThree.Object3D | null
 }
 
 export class FakeRenderer {
@@ -68,15 +74,15 @@ export interface Game3dWindow {
   readonly warnings: readonly string[]
   readonly soloFactory: () => void
   /** Roda o projeto como o anfitrião do Estúdio: `runProject(fábrica)`. */
-  run(wrap?: (factory: () => void) => () => void): void
-  /** A cena atual do projeto (o que a fixture entrega ao anfitrião). */
+  run(): void
+  /** A cena vigente do runtime (`currentScene`). */
   scene(): RuntimeScene | null
   /** Um quadro do navegador em todas as cenas vivas desta janela. */
   frame(): void
   key(code: string, type: 'keydown' | 'keyup', repeat?: boolean): void
   fire(type: string, event?: Record<string, unknown>): void
   listenerCount(): number
-  /** Segura os modelos GLB que começarem a carregar (padrão: soltos). */
+  /** Segura os modelos GLB desta janela que começarem a carregar (padrão: soltos). */
   holdModels(): void
   /** Espera os modelos começarem a ler, solta os segurados e os próximos e espera o encaixe. */
   releaseModels(): Promise<void>
@@ -92,20 +98,24 @@ export interface Game3dWindow {
   shakes(): number
 }
 
-/** Espera microtarefas e temporizadores curtos (o encaixe do GLB sai em promessas). */
+/** Espera microtarefas e temporizadores curtos (o encaixe do GLB e os avisos saem em promessas). */
 export async function settle(rounds = 6) {
   for (let index = 0; index < rounds; index++) await new Promise((done) => setTimeout(done, 0))
 }
 
-export function createGame3dWindow(
-  assets3d: Readonly<Record<string, { kind: 'model3d'; dataUrl: string }>> = {},
-  images: Readonly<Record<string, string>> = {},
-): Game3dWindow {
+export interface Game3dWindowOptions {
+  /** Modelos .glb do projeto (válidos), com o nó marcado com esta janela para o portão. */
+  readonly glb?: readonly string[]
+  /** Outros modelos, como chegam (por exemplo um arquivo que não abre). */
+  readonly assets3d?: Readonly<Record<string, { kind: 'model3d'; dataUrl: string }>>
+  readonly images?: Readonly<Record<string, string>>
+}
+
+export function createGame3dWindow(options: Game3dWindowOptions = {}): Game3dWindow {
   const listeners = new Map<string, Listener[]>()
   const renderers: FakeRenderer[] = []
   const warnings: string[] = []
-  const gate: (() => void)[] = []
-  let holding = false
+  const models = createModelGate(options.glb ?? [])
   let time = 1000
   let shakes = 0
   const document = globalThis.document.implementation.createHTMLDocument('Jogo 3D')
@@ -124,18 +134,9 @@ export function createGame3dWindow(
     if (index >= 0) group.splice(index, 1)
   }
 
-  /** O leitor real de GLB, atrás de um portão desta janela. */
-  class GatedLoader extends GLTFLoader {
-    override parse(...args: Parameters<GLTFLoader['parse']>) {
-      const run = () => super.parse(...args)
-      if (holding) gate.push(run)
-      else run()
-    }
-  }
-
   class Renderer extends FakeRenderer {
-    constructor(options: { canvas?: unknown } = {}) {
-      super(options)
+    constructor(rendererOptions: { canvas?: unknown } = {}) {
+      super(rendererOptions)
       renderers.push(this)
     }
   }
@@ -149,10 +150,8 @@ export function createGame3dWindow(
     addEventListener: add,
     removeEventListener: remove,
     SZGame3D: undefined,
-    __SZGAME_ASSETS: images,
-    __SZGAME_ASSETS_3D: assets3d,
-    __gltfModule: Promise.resolve({ GLTFLoader: GatedLoader }),
-    __mpScene: null,
+    __SZGAME_ASSETS: options.images ?? {},
+    __SZGAME_ASSETS_3D: { ...models.assets, ...(options.assets3d ?? {}) },
   }
   const consoleObject = {
     log() {},
@@ -165,13 +164,11 @@ export function createGame3dWindow(
       warnings.push(`erro: ${parts.map(String).join(' ')}`)
     },
   }
-  const source = gameThreeDRuntime
-    .replace(/^import \* as THREE from 'three';\s*/, '')
-    .replace("import('three/addons/loaders/GLTFLoader.js')", 'window.__gltfModule')
-  if (source === gameThreeDRuntime) throw new Error('O runtime do Jogo 3D mudou de formato.')
-  const THREE = { ...RealThree, WebGLRenderer: Renderer }
+  // O mesmo harness dos testes do motor: o `three` (com o renderer falso) entra como parâmetro no
+  // lugar da linha de import do módulo; o resto do runtime roda como é.
+  const source = gameThreeDRuntime.replace(/^import \* as THREE from 'three';\s*/, '')
   new Function('THREE', 'window', 'document', 'console', source)(
-    THREE,
+    { ...RealThree, WebGLRenderer: Renderer },
     windowObject,
     document,
     consoleObject,
@@ -193,10 +190,10 @@ export function createGame3dWindow(
     events: { addEventListener: add, removeEventListener: remove },
     warnings,
     soloFactory,
-    run(wrap) {
-      api.runProject(wrap ? wrap(soloFactory) : soloFactory)
+    run() {
+      api.runProject(soloFactory)
     },
-    scene: () => windowObject.__mpScene as RuntimeScene | null,
+    scene: () => api.currentScene(),
     frame() {
       time += 1000 / 60
       for (const renderer of renderers) renderer.loop?.(time)
@@ -214,15 +211,14 @@ export function createGame3dWindow(
       return total
     },
     holdModels() {
-      holding = true
+      models.gate.hold()
     },
     async releaseModels() {
       await settle(12)
-      holding = false
-      for (const run of gate.splice(0)) run()
+      models.gate.release()
       await settle(12)
     },
-    heldModels: () => gate.length,
+    heldModels: () => models.gate.held(),
     hudTexts: () =>
       [...document.querySelectorAll('[data-szr-panel="texto"]')].map(
         (element) => element.textContent ?? '',

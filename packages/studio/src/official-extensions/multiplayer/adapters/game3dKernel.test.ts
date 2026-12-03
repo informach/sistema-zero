@@ -14,7 +14,7 @@ import { type LocalEntityHandle, PresentationError } from '../adapter-runtime-co
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 import { createGame3dWindow, settle } from './__fixtures__/game3d/game3dWindow'
 import {
-  GAME_3D_MODELS,
+  GAME_3D_MODEL_NAMES,
   type Game3dRoom,
   openGame3dRoom,
   publicHash,
@@ -46,7 +46,19 @@ async function open(
       variant,
       compileGame3dRules(variant, kernel.hash).then((result) => result.rules),
     )
-  return openGame3dRoom({ rules: await compiled.get(variant)!, kernel, ...options })
+  return openGame3dRoom({
+    rules: await compiled.get(variant)!,
+    kernel,
+    windows: () => createGame3dWindow({ glb: GAME_3D_MODEL_NAMES }),
+    ...options,
+  })
+}
+
+/** A camada de apresentação da cena vigente desta tela (onde a ponte põe as réplicas). */
+function presentationGroup(match: Game3dRoom, slot: PlayerSlot): THREE.Object3D {
+  const group = match.seat(slot).window.scene()?.scene.getObjectByName('sz-apresentacao')
+  if (!group) throw new Error(`A tela ${slot} não tem camada de apresentação.`)
+  return group
 }
 
 /** Cria, nesta tela, as réplicas das entidades pedidas. */
@@ -61,7 +73,7 @@ function show(
     const view = match.view(slot, id)
     if (!view) throw new Error(`A entidade ${id} não está no estado da vaga ${slot}.`)
     const handle = seat.bridge.createReplica(view)
-    const root = seat.window.scene()!._models!.at(-1)!
+    const root = presentationGroup(match, slot).children.at(-1)!
     screen.set(id, { handle, root })
   }
   return screen
@@ -83,10 +95,14 @@ function expectSame(match: Game3dRoom, slot: PlayerSlot, screen: Screen, label =
     expect(shown.root.position.toArray(), `${label} vaga ${slot} entidade ${id}`).toEqual([
       ...entity.position,
     ])
-    expect(shown.root.quaternion.toArray(), `${label} vaga ${slot} entidade ${id}`).toEqual([
-      ...entity.rotation,
-    ])
-    expect(shown.root.parent === match.seat(slot).window.scene()!.scene).toBe(true)
+    // O giro passa pelo setQuaternion oficial, que normaliza: igual até a 12ª casa.
+    const turn = shown.root.quaternion.toArray()
+    for (let axis = 0; axis < 4; axis++)
+      expect(turn[axis]!, `${label} vaga ${slot} entidade ${id}`).toBeCloseTo(
+        entity.rotation[axis]!,
+        12,
+      )
+    expect(shown.root.parent === presentationGroup(match, slot)).toBe(true)
   }
 }
 
@@ -353,7 +369,7 @@ describe('ponte do Jogo 3D com o kernel qualificado e a sala local', () => {
     }
     const delayed = await open('competitive-action', {
       windows: () => {
-        const window = createGame3dWindow(GAME_3D_MODELS)
+        const window = createGame3dWindow({ glb: GAME_3D_MODEL_NAMES })
         window.holdModels()
         return window
       },
@@ -403,19 +419,20 @@ describe('ponte do Jogo 3D com o kernel qualificado e a sala local', () => {
         keys.send()
         await tick(match, screens)
       }
-      match.seat(2).bridge.stop()
+      // A pausa é do jogo (pauseMethod do GAME_3D_LIFECYCLE); a ponte acompanha.
+      match.seat(2).window.api.pause()
       for (let index = 0; index < 6; index++) {
         keys.send()
         await tick(match, screens)
       }
       expect(match.entity(2, 2)!.velocity[2]).toBeCloseTo(0, 4)
       expect(events.get(2)).toEqual(['stop'])
-      match.seat(2).bridge.resume()
+      match.seat(2).window.api.resume()
       match.seat(2).window.key('ArrowDown', 'keyup')
 
       // Restart da prévia na janela 3: cena nova, a tela recria as réplicas.
       const old = screens.get(3)!.get(1)!.handle
-      match.seat(3).bridge.restart()
+      match.seat(3).window.api.restart()
       await settle()
       expect(events.get(3)).toEqual(['restart'])
       expect(code(() => match.seat(3).bridge.applyReplica(old, match.view(3, 1)!))).toBe(
@@ -423,7 +440,7 @@ describe('ponte do Jogo 3D com o kernel qualificado e a sala local', () => {
       )
       screens.set(3, show(match, 3, INITIAL))
       await tick(match, screens, 'depois do restart')
-      expect(match.seat(3).window.scene()!._models).toHaveLength(INITIAL.length)
+      expect(presentationGroup(match, 3).children).toHaveLength(INITIAL.length)
 
       // Recomeço da sala: as quatro pontes limpam e a rodada nova volta ao começo.
       const before = screens.get(1)!.get(1)!.handle
@@ -435,7 +452,7 @@ describe('ponte do Jogo 3D com o kernel qualificado e a sala local', () => {
       const again = showAll(match)
       await tick(match, again, 'depois do recomeço')
       for (const slot of SLOTS)
-        expect(match.seat(slot).window.scene()!._models).toHaveLength(INITIAL.length)
+        expect(presentationGroup(match, slot).children).toHaveLength(INITIAL.length)
       expect([...match.entity(1, 1)!.position].map((value) => Math.round(value))).toEqual(
         [...GAME_3D_LAYOUT.heroes[1]].map((value) => Math.round(value)),
       )

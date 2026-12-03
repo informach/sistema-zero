@@ -13,7 +13,6 @@ import type {
   PlayerSlot,
   PublicState,
 } from '@sistemazero/core/multiplayer'
-import { makeAnimatedGlb } from '../../../../__tests__/three3d/assetFixtures'
 import {
   type AuthorizedEntityView,
   authorizedView,
@@ -30,14 +29,12 @@ import {
 import { GAME_3D_PRESENTATION } from '../../game3dPresentation'
 import { createGame3dRuntimeBridge, type Game3dRuntimeHost } from '../../game3dRuntimeBridge'
 import { GAME_3D_APPEARANCE } from './appearance'
-import { createGame3dWindow, type Game3dWindow } from './game3dWindow'
+import type { Game3dWindow } from './game3dWindow'
 
 export const SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 
-/** Os modelos aprovados do projeto de teste (a moeda tem um GLB próprio). */
-export const GAME_3D_MODELS = Object.freeze({
-  moeda: { kind: 'model3d' as const, dataUrl: makeAnimatedGlb('moeda') },
-})
+/** Os modelos .glb aprovados do projeto de teste (a moeda tem um GLB próprio). */
+export const GAME_3D_MODEL_NAMES: readonly string[] = ['moeda']
 
 export interface Game3dSeat {
   readonly slot: PlayerSlot
@@ -76,8 +73,11 @@ export async function openGame3dRoom(options: {
   rules: unknown
   kernel: { bytes: Uint8Array; hash: string }
   network?: NetworkProfile
-  /** Uma janela por vaga; no navegador ela abre de forma assíncrona (o runtime é um módulo). */
-  windows?: (slot: PlayerSlot) => Game3dWindow | Promise<Game3dWindow>
+  /**
+   * Uma janela por vaga, com o runtime real: no Bun, `createGame3dWindow`; no navegador, um iframe
+   * (abre de forma assíncrona, o runtime é um módulo).
+   */
+  windows: (slot: PlayerSlot) => Game3dWindow | Promise<Game3dWindow>
   camera?: 'follow-own' | 'project'
 }): Promise<Game3dRoom> {
   const room = await createLocalRoom({
@@ -98,22 +98,24 @@ export async function openGame3dRoom(options: {
   )
   const seats = new Map<PlayerSlot, Game3dSeat>()
   for (const slot of SLOTS) {
-    const window = (await options.windows?.(slot)) ?? createGame3dWindow(GAME_3D_MODELS)
+    const window = await options.windows(slot)
+    // A ponte nasce antes do jogo e acha a cena pelo aviso do próprio runtime.
     const bridge = createGame3dRuntimeBridge({
       api: window.api,
       events: window.events,
-      world: () => window.scene(),
       rules: options.rules,
       appearance: GAME_3D_APPEARANCE,
       descriptor: GAME_3D_PRESENTATION,
       controls,
-      approvedAsset: (kind, name) => kind === 'model3d' && name in GAME_3D_MODELS,
+      approvedAsset: (kind, name) => kind === 'model3d' && GAME_3D_MODEL_NAMES.includes(name),
       hud: window.hud,
       ...(options.camera ? { camera: options.camera } : {}),
     })
-    window.run(bridge.projectFactory)
+    window.run()
     seats.set(slot, { slot, window, bridge, view: room.view(slot) })
   }
+  // O aviso da cena nova sai numa microtarefa do runtime.
+  await new Promise((done) => setTimeout(done, 0))
 
   const state = (slot: PlayerSlot): ParticipantState => {
     const confirmed = room.view(slot).current().confirmed

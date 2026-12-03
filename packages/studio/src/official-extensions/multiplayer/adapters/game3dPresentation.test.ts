@@ -42,20 +42,20 @@ describe('apresentação do Jogo 3D: unidades, eixos e forma pelas regras', () =
       'ramp',
     ])
     const [hero, platform, coin, , ground, , , ramp] = shapes
-    // Cápsula em pé: cilindro com a altura total (0,4 + 0,35 de cada lado).
+    // Cápsula em pé, com a altura total (0,4 + 0,35 de cada lado) e o diâmetro.
     expect(hero!.parts).toEqual([
-      { primitive: 'cylinder', offset: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [0.7, 1.5, 0.7] },
+      { primitive: 'capsule', offset: [0, 0, 0], rotation: [0, 0, 0, 1], size: [0.7, 1.5, 0.7] },
     ])
     expect(hero!.size).toEqual([0.7, 1.5, 0.7])
-    expect(platform!.parts[0]!.scale).toEqual([3, 0.3, 3])
-    expect(coin!.parts[0]).toMatchObject({ primitive: 'sphere', scale: [0.8, 0.8, 0.8] })
+    expect(platform!.parts[0]!.size).toEqual([3, 0.3, 3])
+    expect(coin!.parts[0]).toMatchObject({ primitive: 'sphere', size: [0.8, 0.8, 0.8] })
     expect(game3dModelSize(coin!)).toBeCloseTo(0.8, 12)
     expect(ground!.size).toEqual([24, 0.4, 24])
     // Convexo: a caixa que envolve os vértices, no centro deles (a rampa sobe de 0 a 1,6).
     expect(ramp!.parts[0]).toMatchObject({
       primitive: 'box',
       offset: [0, 0.8, 0],
-      scale: [4, 1.6, 4],
+      size: [4, 1.6, 4],
     })
     expect(ramp!.center).toEqual([0, 0.8, 0])
   })
@@ -97,7 +97,7 @@ describe('apresentação do Jogo 3D: unidades, eixos e forma pelas regras', () =
     expect(terrain!.parts[0]).toMatchObject({
       primitive: 'box',
       offset: [0, 0.5, 0],
-      scale: [6, 1, 6],
+      size: [6, 1, 6],
     })
   })
 

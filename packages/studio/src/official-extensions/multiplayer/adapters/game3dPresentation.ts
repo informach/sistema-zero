@@ -20,13 +20,17 @@ export const GAME_3D_PRESENTATION: AdapterPresentationDescriptor = Object.freeze
 export type Vector3 = readonly [number, number, number]
 export type Quaternion = readonly [number, number, number, number]
 
-/** Uma peça visual: a primitiva unitária do motor, deslocada, girada e esticada. */
+/**
+ * Uma peça visual, deslocada e girada no espaço da entidade, com a medida total em cada eixo:
+ * - `box` e `sphere`: a primitiva unitária do motor esticada por eixo (`setScaleXYZ`);
+ * - `capsule`: a cápsula do motor (`createCapsule`), em pé, com raio `size[0] / 2` e altura
+ *   total `size[1]`, sem esticar (as pontas continuam redondas).
+ */
 export interface Game3dReplicaPart {
-  /** `box` de lado 1, `sphere` de raio 0,5 e `cylinder` de raio 0,5 e altura 1 (eixo y). */
-  readonly primitive: 'box' | 'sphere' | 'cylinder'
+  readonly primitive: 'box' | 'sphere' | 'capsule'
   readonly offset: Vector3
   readonly rotation: Quaternion
-  readonly scale: Vector3
+  readonly size: Vector3
 }
 
 export interface Game3dReplicaShape {
@@ -89,27 +93,27 @@ function partsOf(asset: CollisionAsset): Omit<Game3dReplicaPart, 'rotation'>[] |
       const half = vector(asset.halfExtents, [0, 0, 0])
       if (!half.every((value) => value > 0)) return null
       return [
-        { primitive: 'box', offset: [0, 0, 0], scale: [half[0] * 2, half[1] * 2, half[2] * 2] },
+        { primitive: 'box', offset: [0, 0, 0], size: [half[0] * 2, half[1] * 2, half[2] * 2] },
       ]
     }
     case 'sphere': {
       const radius = positive(asset.radius)
       if (radius === null) return null
       return [
-        { primitive: 'sphere', offset: [0, 0, 0], scale: [radius * 2, radius * 2, radius * 2] },
+        { primitive: 'sphere', offset: [0, 0, 0], size: [radius * 2, radius * 2, radius * 2] },
       ]
     }
     case 'capsule': {
-      // Cápsula em pé (`capsule_y` no kernel): o motor não tem cápsula, então um cilindro com a
-      // altura total (meio corpo + as duas pontas) e o mesmo raio.
+      // Cápsula em pé (`capsule_y` no kernel): a cápsula do motor, com a altura total (meio
+      // corpo + as duas pontas) e o mesmo raio.
       const radius = positive(asset.radius)
       const halfHeight = positive(asset.halfHeight)
       if (radius === null || halfHeight === null) return null
       return [
         {
-          primitive: 'cylinder',
+          primitive: 'capsule',
           offset: [0, 0, 0],
-          scale: [radius * 2, (halfHeight + radius) * 2, radius * 2],
+          size: [radius * 2, (halfHeight + radius) * 2, radius * 2],
         },
       ]
     }
@@ -124,7 +128,7 @@ function partsOf(asset: CollisionAsset): Omit<Game3dReplicaPart, 'rotation'>[] |
         {
           primitive: 'box',
           offset: [(min[0]! + max[0]!) / 2, (min[1]! + max[1]!) / 2, (min[2]! + max[2]!) / 2],
-          scale: [
+          size: [
             Math.max(max[0]! - min[0]!, 0.01),
             Math.max(max[1]! - min[1]!, 0.01),
             Math.max(max[2]! - min[2]!, 0.01),
@@ -141,7 +145,7 @@ function partsOf(asset: CollisionAsset): Omit<Game3dReplicaPart, 'rotation'>[] |
         {
           primitive: 'box',
           offset: [0, height / 2, 0],
-          scale: [Math.abs(scale[0]), height, Math.abs(scale[2])],
+          size: [Math.abs(scale[0]), height, Math.abs(scale[2])],
         },
       ]
     }
@@ -197,9 +201,9 @@ export function game3dReplicaShapes(rules: unknown): readonly Game3dReplicaShape
         for (const sy of [-0.5, 0.5])
           for (const sz of [-0.5, 0.5]) {
             const corner = rotateVector(part.rotation, [
-              sx * part.scale[0],
-              sy * part.scale[1],
-              sz * part.scale[2],
+              sx * part.size[0],
+              sy * part.size[1],
+              sz * part.size[2],
             ])
             for (let axis = 0; axis < 3; axis++) {
               const value = part.offset[axis]! + corner[axis]!

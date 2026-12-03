@@ -3,9 +3,7 @@
  * fonte serve aos testes no Bun e à página do e2e no navegador.
  *
  * O jogo da criança tem cena, câmera, cenário e um laço próprios, como qualquer projeto do
- * Jogo 3D. A última linha é da FIXTURE, não do projeto: o runtime não tem acessor público da cena
- * atual, então a fábrica a entrega ao anfitrião por `window.__mpScene` (necessidade de
- * integração registrada no relatório da MP-36).
+ * Jogo 3D. Quem hospeda o jogo acha a cena pelo próprio runtime (`SZGame3D.currentScene()`).
  */
 export const GAME_3D_SOLO_FACTORY = `function () {
   var SZ = window.SZGame3D;
@@ -18,7 +16,6 @@ export const GAME_3D_SOLO_FACTORY = `function () {
   var cata = SZ.createBox(cena, { size: 1, color: '#f472b6' });
   SZ.setPosition(cata, -9, 0.5, 9);
   SZ.animate(cena, function (dt) { SZ.rotateBy(cata, 'y', 90 * dt); });
-  window.__mpScene = cena;
 }`
 
 /** O projeto individual como a criança o escreve: roda igual com e sem a ponte. */

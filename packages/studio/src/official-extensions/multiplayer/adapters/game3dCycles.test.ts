@@ -2,8 +2,13 @@ import { expect, test } from 'bun:test'
 import type { PlayerSlot } from '@sistemazero/core/multiplayer'
 import type * as THREE from 'three'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
-import { settle } from './__fixtures__/game3d/game3dWindow'
-import { type Game3dRoom, openGame3dRoom, SLOTS } from './__fixtures__/game3d/room'
+import { createGame3dWindow, settle } from './__fixtures__/game3d/game3dWindow'
+import {
+  GAME_3D_MODEL_NAMES,
+  type Game3dRoom,
+  openGame3dRoom,
+  SLOTS,
+} from './__fixtures__/game3d/room'
 import { compileGame3dRules } from './__fixtures__/game3d/rules'
 
 /** As entidades do começo da partida, nomeadas pelo teste. */
@@ -41,7 +46,7 @@ function sample(match: Game3dRoom, cycle: number): Sample {
     const window = match.seat(slot).window
     const scene = window.scene()!
     objects.push(scene._objects.length)
-    models.push(scene._models?.length ?? 0)
+    models.push(scene.scene.getObjectByName('sz-apresentacao')?.children.length ?? 0)
     geometries.push(geometriesOf(scene.scene))
     listeners.push(window.listenerCount())
   }
@@ -71,7 +76,12 @@ function showAndApply(match: Game3dRoom) {
 test('cem recomeços e dez encerramentos: objetos, geometrias, listeners, kernel e memória estáveis', async () => {
   const kernel = await qualifiedKernel()
   const { rules } = await compileGame3dRules('competitive-action', kernel.hash)
-  const open = () => openGame3dRoom({ rules, kernel })
+  const open = () =>
+    openGame3dRoom({
+      rules,
+      kernel,
+      windows: () => createGame3dWindow({ glb: GAME_3D_MODEL_NAMES }),
+    })
   let match = await open()
   const samples: Sample[] = []
   try {
@@ -83,7 +93,7 @@ test('cem recomeços e dez encerramentos: objetos, geometrias, listeners, kernel
         match = await open()
       } else await match.reset()
       // Um restart pela prévia a cada ciclo: a cena nova não pode herdar réplica nem recurso.
-      match.seat(((cycle % 4) + 1) as PlayerSlot).bridge.restart()
+      match.seat(((cycle % 4) + 1) as PlayerSlot).window.api.restart()
       await settle()
       await match.step(2)
       showAndApply(match)
