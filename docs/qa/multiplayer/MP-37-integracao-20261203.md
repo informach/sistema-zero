@@ -17,6 +17,8 @@ Estado: revisão e integração local concluídas, com correções e evidências
 
 Entrega externa: branch `feat/multiplayer-game3d-advanced-mp37`, base `a53dbf383`, HEAD `23ed806b5`. Os dez commits foram incorporados em ordem até `652da9ae4`, na branch privada `feat/multiplayer-completo-20261129`, preservando MP-11 a MP-13. O [relatório externo](MP-37.md) conserva a verificação original; este documento registra o aceite da integração.
 
+Correções e evidências comitadas em `1c187719402b84d4747938f911f6a1311ee0fca0`. A aplicação desse commit sobre o HEAD externo `23ed806b5` foi conferida com um índice Git isolado, sem tocar na worktree externa. A [delegação da MP-38](MP-38-delegacao.md) usa essa base e esse commit.
+
 Não há alteração no Core, em pagamentos, direitos, servidor, SDK, catálogo ou infraestrutura. Não houve push, merge, deploy ou acesso a banco compartilhado.
 
 ## Achados confirmados e correções
