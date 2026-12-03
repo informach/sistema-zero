@@ -158,8 +158,9 @@ test('busca privada ecoa página e nomes sem converter metadados em preço ou ca
     title: library.title,
     metadataVersion: library.metadataVersion,
   }
-  f.state.reply = { request, libraries: [metadata], nextLibraryId: null }
-  expect(await f.client.search(request)).toEqual(f.state.reply)
+  const expected = { request, libraries: [metadata], nextLibraryId: null }
+  f.state.reply = expected
+  expect(await f.client.search(request)).toEqual(expected)
   expect(f.calls[0]?.url).toBe(
     'http://members.internal:3010/members/internal/activity-libraries/commercial-search',
   )

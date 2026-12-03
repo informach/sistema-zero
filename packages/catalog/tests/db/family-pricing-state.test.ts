@@ -103,7 +103,7 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
       code: `selected-${String(index).padStart(3, '0')}`,
       slug: `selected-${index}`,
       name: `Condição ${index}`,
-      content: { commerceModel: 'family_v2' },
+      content: { commerceModel: 'family_v2' as const },
       priceCents: 1990,
       version: 1,
       pricingMode: 'subscription' as const,
@@ -122,7 +122,9 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
     if (!afterOfferId) throw new Error('Continuação ausente.')
     await current().db.delete(offers).where(eq(offers.id, afterOfferId))
     const second = await repository.state(now, { limit: 100, afterOfferId })
-    expect(second.offers.map((row) => row.offerId)).toEqual([rows[100]?.id])
+    const lastOffer = rows[100]
+    if (!lastOffer) throw new Error('Oferta101 ausente da fixture.')
+    expect(second.offers.map((row) => row.offerId)).toEqual([lastOffer.id])
     expect(second.pagination?.nextOfferId).toBeNull()
     expect(new Set([...page.offers, ...second.offers].map((row) => row.offerId)).size).toBe(101)
     const selected = await repository.state(now, { limit: 100, productId })
