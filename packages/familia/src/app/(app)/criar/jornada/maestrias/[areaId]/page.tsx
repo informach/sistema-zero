@@ -35,7 +35,10 @@ export default async function MasteryPage({ params }: { params: Promise<{ areaId
   if (result?.status !== 200)
     return (
       <>
-        <PageBand title="Sua maestria" back={{ href: '/maestrias', label: 'Voltar às áreas' }} />
+        <PageBand
+          title="Sua maestria"
+          back={{ href: '/criar/jornada/maestrias', label: 'Voltar às áreas' }}
+        />
         <PageBody>
           <p role="status" className="sz-card m-0 p-6">
             Não foi possível consultar esta área agora. Tente novamente em alguns instantes.
@@ -59,7 +62,7 @@ export default async function MasteryPage({ params }: { params: Promise<{ areaId
           </span>
         }
         lead="Aprenda um conceito, aplique em um jogo e apresente suas escolhas. Seu projeto recebe o retorno da equipe."
-        back={{ href: '/maestrias', label: 'Todas as áreas' }}
+        back={{ href: '/criar/jornada/maestrias', label: 'Todas as áreas' }}
       />
       <PageBody className="gap-10">
         <AdultMasteryHowItWorks area={area} />

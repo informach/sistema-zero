@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 const SPACES = [
   {
     kind: 'mural',
-    href: '/mural-dos-criadores-adulto',
+    href: '/criar/mural',
     title: 'Mural dos Criadores',
     text: 'Jogos feitos por gente como você. Jogue, comente e faça a sua versão.',
     cta: 'Ver o Mural',
@@ -116,7 +116,7 @@ export default async function ComunidadePage() {
                     : 'Com o perfil público desligado, as outras pessoas veem você como “Colega”. Ligando, aparecem o seu nome, os seus jogos e as suas conquistas.'}
               </p>
               <Link
-                href="/perfil"
+                href="/conta"
                 prefetch={false}
                 className="sz-link inline-flex min-h-[2.4rem] items-center self-start"
               >

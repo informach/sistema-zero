@@ -28,8 +28,9 @@ mock.module('next/navigation', () => ({
     throw new Error(`REDIRECT:${href}`)
   },
 }))
-const { default: StagePage } = await import('../../src/app/(app)/cursos/etapa/[id]/page')
-const { default: CatalogPage } = await import('../../src/app/(app)/cursos/page')
+const { default: StagePage } = await import('../../src/app/(app)/criar/jornada/etapa/[id]/page')
+const { default: JourneyPage } = await import('../../src/app/(app)/criar/jornada/page')
+const { default: CatalogPage } = await import('../../src/app/(app)/aprender/page')
 beforeEach(() => {
   journey = current()
   session = { role: 'customer' }
@@ -46,9 +47,9 @@ test('a stage not reached yet is locked by its address; the team still opens it'
   const open = renderToStaticMarkup(await StagePage({ params: Promise.resolve({ id: 'hacker' }) }))
   expect(open).toContain('Cursos da trilha')
   expect(open).not.toContain('Esta etapa ainda está bloqueada')
-  const catalog = renderToStaticMarkup(await CatalogPage())
-  expect(catalog).toContain('/cursos/etapa/hacker')
-  expect(catalog).toContain('href="/maestrias"')
+  const map = renderToStaticMarkup(await JourneyPage())
+  expect(map).toContain('/criar/jornada/etapa/hacker')
+  expect(map).toContain('href="/criar/jornada/maestrias"')
 })
 
 test('the post uses both base courses and mission/power requirements, without the old Mural gate', async () => {
@@ -85,23 +86,26 @@ test('historical stages retain the new remote unlock tiles, including both prese
   expect(html).toContain('Onde você está na jornada')
 })
 
-test('catalog uses the curriculum map while retaining remote copy for historical journeys', async () => {
-  const html = renderToStaticMarkup(await CatalogPage())
-  expect(html).toContain('Sete etapas até a Lenda')
+test('Criar jogos → Jornada shows the curriculum map; Aprender keeps the tracks for everyone', async () => {
+  const html = renderToStaticMarkup(await JourneyPage())
   expect(html).toContain('aria-label="Etapas da jornada"')
+  expect(html).toContain('aria-current="page"')
   // A Lenda só leva às Maestrias quando alcançada (a trava das etapas, 26/10/2026).
-  expect(html).not.toContain('href="/maestrias"')
-  expect(html).toContain('/cursos/etapa/noob')
+  expect(html).not.toContain('href="/criar/jornada/maestrias"')
+  expect(html).toContain('/criar/jornada/etapa/noob')
+  // A Jornada não se repete no Aprender: lá ficam as trilhas e o catálogo.
+  const catalog = renderToStaticMarkup(await CatalogPage())
+  expect(catalog.includes('aria-label="Etapas da jornada"')).toBe(false)
+  expect(catalog.includes('href="/aprender/trilhas/2d"')).toBe(true)
   journey = null
-  const legacy = renderToStaticMarkup(await CatalogPage())
-  expect(legacy).toContain('Cada curso termina com um jogo seu')
+  const legacy = renderToStaticMarkup(await JourneyPage())
+  expect(legacy).toContain('Sua Jornada ainda não abriu')
   expect(legacy.includes('aria-label="Seu próximo passo na jornada"')).toBe(false)
-  expect(legacy.includes('href="/cursos/trilha/2d"')).toBe(true)
 })
 
 test('Lenda goes to masteries and a nonexistent curriculum post stays 404', async () => {
   await expect(StagePage({ params: Promise.resolve({ id: 'lenda' }) })).rejects.toThrow(
-    'REDIRECT:/maestrias',
+    'REDIRECT:/criar/jornada/maestrias',
   )
   await expect(StagePage({ params: Promise.resolve({ id: 'missing' }) })).rejects.toThrow(
     'NOT_FOUND',

@@ -12,7 +12,7 @@ export default function NotFound() {
       <Link href="/" className="sz-btn">
         Ir para o Início
       </Link>
-      <Link href="/cursos" className="sz-btn-outline">
+      <Link href="/aprender" className="sz-btn-outline">
         Ver os cursos
       </Link>
       <Link href="/ajuda" className="sz-link inline-flex min-h-14 items-center px-3">

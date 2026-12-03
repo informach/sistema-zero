@@ -3,12 +3,13 @@ import { pythonRemixCapabilities } from '@sistemazero/member-shell/lib/studio-py
 import { Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
+import { CriarTabs } from '@/components/familia/criar-tabs'
 import { cn } from '@/lib/cn'
 import { muralVisitor } from '@/lib/mural-visitor'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
-import { SpaceViewClient } from '../comunidade/[slug]/space-view-client'
+import { SpaceViewClient } from '../../comunidade/[slug]/space-view-client'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,8 +52,8 @@ export default async function AdultShowcasePage({
   return (
     <>
       <PageBand
-        back={{ href: '/comunidade', label: 'Comunidade' }}
-        title="Mural dos Criadores"
+        kicker="Mural dos Criadores"
+        title="Criar jogos"
         lead={
           visitor
             ? 'Jogos prontos da comunidade. Jogue no navegador.'
@@ -62,16 +63,21 @@ export default async function AdultShowcasePage({
           // Publicar é pelo Compartilhar do Estúdio; sem ele liberado, o Criar explica o porquê.
           // O visitante não publica: o recado da lista (`ReadOnlyNote`) já leva à continuidade.
           visitor ? undefined : (
-            <Link href={studioReady ? '/estudio' : '/criar'} prefetch={false} className="sz-btn">
+            <Link
+              href={studioReady ? '/estudio' : '/criar/ferramentas'}
+              prefetch={false}
+              className="sz-btn"
+            >
               <Plus aria-hidden />
               Publicar um jogo meu
             </Link>
           )
         }
       >
+        <CriarTabs current="mural" />
         <nav aria-label="Filtros do Mural" className="mt-2 flex flex-wrap items-center gap-2">
           <Link
-            href="/mural-dos-criadores-adulto"
+            href="/criar/mural"
             prefetch={false}
             aria-current={!challengeKey && sort === 'recent' ? 'page' : undefined}
             className={filterClass(!challengeKey && sort === 'recent')}
@@ -79,7 +85,7 @@ export default async function AdultShowcasePage({
             Novidades
           </Link>
           <Link
-            href="/mural-dos-criadores-adulto?ordem=plays"
+            href="/criar/mural?ordem=plays"
             prefetch={false}
             aria-current={!challengeKey && sort === 'plays' ? 'page' : undefined}
             className={filterClass(!challengeKey && sort === 'plays')}
@@ -88,7 +94,7 @@ export default async function AdultShowcasePage({
           </Link>
           {challenge ? (
             <Link
-              href="/mural-dos-criadores-adulto?desafio=1"
+              href="/criar/mural?desafio=1"
               prefetch={false}
               aria-current={challengeKey ? 'page' : undefined}
               className={filterClass(Boolean(challengeKey))}

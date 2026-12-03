@@ -44,10 +44,21 @@ export const CURRICULUM_ROLE_LABELS: Record<string, string> = {
   'mastery-project': 'Projeto da Maestria',
 }
 
+/**
+ * A página de uma etapa da Jornada em cada app. No Família (adulto) a Jornada mora em Criar jogos
+ * (proposta Família, 03/12/2026: `familia/src/lib/familia-routes.ts`); no Kids, em Cursos.
+ */
 export function creatorPostHref(level: string, skin: CreatorJourneySkin): string {
   return skin === 'kids'
     ? `/cursos/trilha/${encodeURIComponent(level)}`
-    : `/cursos/etapa/${encodeURIComponent(level)}`
+    : `/criar/jornada/etapa/${encodeURIComponent(level)}`
+}
+
+/** Uma área de Maestria em cada app (no Família, dentro da Jornada de Criar jogos). */
+export function creatorMasteryHref(areaId: string, skin: CreatorJourneySkin): string {
+  return skin === 'kids'
+    ? `/maestrias/${encodeURIComponent(areaId)}`
+    : `/criar/jornada/maestrias/${encodeURIComponent(areaId)}`
 }
 
 /** Explains the placement accompanying a server lock; it does not calculate access. */
@@ -57,7 +68,7 @@ export function creatorCourseLockPresentation(
 ) {
   if (placement?.masteryId)
     return {
-      href: `/maestrias/${encodeURIComponent(placement.masteryId)}`,
+      href: creatorMasteryHref(placement.masteryId, skin),
       title: 'Continue sua Maestria',
       message: placement.masteryLevel
         ? `Este curso faz parte do nível ${placement.masteryLevel} desta Maestria. Veja na área o que falta para abrir este nível.`

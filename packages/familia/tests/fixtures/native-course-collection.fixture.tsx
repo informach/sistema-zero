@@ -87,26 +87,30 @@ const pages = [
   { name: 'in\u00edcio', run: async () => (await import('../../src/app/(app)/page')).default() },
   {
     name: 'cat\u00e1logo',
-    run: async () => (await import('../../src/app/(app)/cursos/page')).default(),
+    run: async () => (await import('../../src/app/(app)/aprender/page')).default(),
+  },
+  {
+    name: 'jornada',
+    run: async () => (await import('../../src/app/(app)/criar/jornada/page')).default(),
   },
   {
     name: 'trilha',
     run: async () =>
-      (await import('../../src/app/(app)/cursos/trilha/[track]/page')).default({
+      (await import('../../src/app/(app)/aprender/trilhas/[track]/page')).default({
         params: Promise.resolve({ track: '2d' }),
       }),
   },
   {
     name: 'etapa',
     run: async () =>
-      (await import('../../src/app/(app)/cursos/etapa/[id]/page')).default({
+      (await import('../../src/app/(app)/criar/jornada/etapa/[id]/page')).default({
         params: Promise.resolve({ id: 'etapa' }),
       }),
   },
   {
     name: 'maestria',
     run: async () =>
-      (await import('../../src/app/(app)/maestrias/[areaId]/page')).default({
+      (await import('../../src/app/(app)/criar/jornada/maestrias/[areaId]/page')).default({
         params: Promise.resolve({ areaId: 'area' }),
       }),
   },

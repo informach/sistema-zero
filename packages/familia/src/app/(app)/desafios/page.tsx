@@ -37,7 +37,7 @@ export default async function AdultChallengesPage() {
     return (
       <>
         <PageBand
-          back={{ href: '/mural-dos-criadores-adulto', label: 'Mural dos Criadores' }}
+          back={{ href: '/criar/mural', label: 'Mural dos Criadores' }}
           title="Desafio do mês"
         />
         <PageBody>
@@ -58,7 +58,7 @@ export default async function AdultChallengesPage() {
     <>
       <section className="sz-band border-(--cta) border-t-[6px]">
         <div className="sz-page flex flex-col gap-4 pt-7 pb-10">
-          <BackLink href="/mural-dos-criadores-adulto" label="Mural dos Criadores" />
+          <BackLink href="/criar/mural" label="Mural dos Criadores" />
           <div className="flex flex-wrap items-center gap-3">
             <span className="sz-kicker text-(--cta)">
               {month ? `Desafio de ${month}` : 'Desafio do mês'}
@@ -85,11 +85,7 @@ export default async function AdultChallengesPage() {
                 Consultar requisitos e acesso
               </Link>
             )}
-            <Link
-              href="/mural-dos-criadores-adulto?desafio=1"
-              prefetch={false}
-              className="sz-btn-outline"
-            >
+            <Link href="/criar/mural?desafio=1" prefetch={false} className="sz-btn-outline">
               Ver jogos do desafio
             </Link>
           </div>

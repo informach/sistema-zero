@@ -10,6 +10,38 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Cinco destinos e endereços novos (proposta Família, 03/12/2026)
+
+"Cinco destinos no sistema Família, no computador e no celular. Conta e Ajuda ficam sempre à mão."
+- **Endereços:** fonte única em `src/lib/familia-routes.ts` (`FAMILIA_ROUTES`, `trilhaHref`,
+  `etapaHref`, `maestriaHref`). Mudaram de lugar (`git mv`): `/cursos` → `/aprender`, a trilha →
+  `/aprender/trilhas/<trilha>`, `/certificados` → `/aprender/certificados`, a etapa da Jornada →
+  `/criar/jornada/etapa/<posto>`, as Maestrias → `/criar/jornada/maestrias[/<área>]`, o quadro das
+  ferramentas (o antigo `/criar`) → `/criar/ferramentas`, o Mural adulto → `/criar/mural`,
+  `/perfil` → `/conta`, `/compras` → `/conta/compras`. O curso e as aulas (`/cursos/<curso>`) NÃO
+  mudaram. Os antigos respondem 308 (`FAMILIA_REDIRECTS` → `redirects()` do `next.config.ts`, que
+  mantém método e consulta, como o `?thread=` do Mural). `/criar` é uma página que redireciona para
+  a Jornada (não entra na tabela de 308, para não ficar guardado no navegador).
+- **Menu** (`components/community/nav.ts`): `NAV_ITEMS` = Início, Aprender (acende também em
+  `/cursos` e `/oficinas`), Comunidade, Criar jogos (acende em `/criar/*`, nas ferramentas e no
+  `/progresso`) e Minha família; `FOOTER_ITEMS` = Conta e Ajuda, no pé do menu lateral;
+  `PROFILE_LINKS` = Recados (com os não lidos), Oficinas ao vivo, Arquipélago (só liberado),
+  certificados, avatar, espaço 3D e compras, no menu do perfil. No celular: cinco abas
+  (`shortLabel` "Criar" e "Minha", com o nome inteiro no `aria-label`), sem "Mais"; Conta e Ajuda
+  entram no menu do perfil da barra do topo. O ponto amarelo na foto avisa recado novo
+  (`recados-badge.tsx`).
+- **Criar jogos:** três abas de página (`components/familia/criar-tabs.tsx`): Jornada
+  (`criar/jornada/page.tsx`, o mapa, o próximo passo, "Antes de começar" e as Maestrias abertas, que
+  saíram do Aprender), Ferramentas e Mural. A alternância "Acompanhar o filho" entra com a área da
+  família (etapa 1.6).
+- **Minha família** (`/minha-familia`): página de transição honesta, sem ler dado de criança; a
+  gestão dos filhos chega com a sessão única do responsável (etapas 1.4 a 1.6).
+- **member-shell:** `creatorPostHref`/`creatorMasteryHref` dão os endereços novos na pele adulta; o
+  "gerenciar" do mini checkout adulto vai a `/conta/compras`. O que o member-shell ainda manda para
+  `/perfil` (retorno do avatar) e o Mural adulto pelo slug passam pelo 308.
+- Testes: `tests/familia-routes.test.ts` (tabela, toda página de destino existe e a antiga não) e o
+  bloco "o menu do Família" de `tests/menu-recolhivel.test.tsx`.
+
 ## Sem telas de instituição (proposta Família, 03/12/2026)
 
 Decisão da dona (fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html`): não existe mais
@@ -25,8 +57,8 @@ o produto de instituições. A futura "Escola" será um sistema próprio, feito 
   `@sistemazero/core/institutions`, as rotas de instituição da borda, os vínculos de instituição do
   Auth (a claim `inst`, que o member-shell ainda lê em `SessionUser.institutions`) e o código dos
   murais de instituição no Hub (que responde "indisponível" a todo espaço de instituição).
-- Teste: o bloco "o menu do aluno sem telas de instituição" em `tests/menu-recolhivel.test.tsx` (os
-  itens de sempre, na ordem, o proxy sem o prefixo e o login sem o `voltar`).
+- Teste: `tests/menu-recolhivel.test.tsx` (o menu sem a área, o proxy sem o prefixo e o login sem o
+  `voltar`).
 
 ## Sem compra de protetor de sequência (28/11/2026)
 

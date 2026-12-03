@@ -22,7 +22,7 @@ mock.module('next/navigation', () => ({
 }))
 
 const { CommunityFrame } = await import('../src/components/community/community-frame')
-const { NAV_ITEMS } = await import('../src/components/community/nav')
+const { FOOTER_ITEMS, isNavItemActive, NAV_ITEMS } = await import('../src/components/community/nav')
 
 const user = {
   id: 'conta-1',
@@ -63,7 +63,7 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
   })
 
   test('nas outras páginas o menu fica aberto e não há alça', () => {
-    const html = render('/cursos')
+    const html = render('/aprender')
     const aside = sidebarTag(html)
     expect(aside).not.toContain('inert')
     expect(aside).toContain('w-(--sz-menu-width)')
@@ -117,21 +117,55 @@ describe('o Meu espaço 3D ocupa a tela, como o avatar', () => {
   })
 })
 
-describe('o menu do aluno sem telas de instituição (proposta Família, 03/12/2026)', () => {
-  test('os itens de sempre, na ordem, e nenhuma porta para a área das instituições', () => {
-    const html = render('/cursos')
+describe('o menu do Família: cinco destinos, Conta e Ajuda (proposta Família, 03/12/2026)', () => {
+  test('os cinco destinos na ordem, Conta e Ajuda no pé e nenhuma porta para instituições', () => {
+    const html = render('/aprender')
     expect(html).not.toContain('/instituicao')
     expect(html).not.toContain('Área da instituição')
-    const hrefs = NAV_ITEMS.filter((item) => item.href !== '/arquipelago').map((item) => item.href)
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual([
+      'Início',
+      'Aprender',
+      'Comunidade',
+      'Criar jogos',
+      'Minha família',
+    ])
+    const aside = html.slice(
+      html.indexOf('<aside id="community-sidebar"'),
+      html.indexOf('</aside>'),
+    )
     let last = -1
-    for (const href of hrefs) {
-      const at = html.indexOf(`href="${href}"`)
+    for (const href of [...NAV_ITEMS, ...FOOTER_ITEMS].map((item) => item.href)) {
+      const at = aside.indexOf(`href="${href}"`)
       expect(at > last).toBe(true)
       last = at
     }
-    // Recados continua logo depois do separador do menu lateral.
-    const aside = html.slice(html.indexOf('<aside id="community-sidebar"'))
-    expect(aside.indexOf('href="/recados"') > aside.indexOf('href="/ajuda"')).toBe(true)
+    // O destino da página atual (e só ele) leva `aria-current`.
+    expect(aside.match(/aria-current="page"/g)?.length).toBe(1)
+    expect(aside).toMatch(
+      /href="\/aprender"[^>]*aria-current="page"|aria-current="page"[^>]*href="\/aprender"/,
+    )
+  })
+
+  test('o celular tem as cinco abas, sem "Mais", com o nome inteiro para o leitor de tela', () => {
+    const html = render('/criar/ferramentas')
+    expect(html).not.toContain('>Mais<')
+    expect(html).toContain('aria-label="Criar jogos"')
+    expect(html).toContain('aria-label="Minha família"')
+    expect(html).toContain('>Minha<')
+  })
+
+  test('cada destino acende nas próprias páginas', () => {
+    const active = (pathname: string) =>
+      NAV_ITEMS.filter((item) => isNavItemActive(item, pathname)).map((item) => item.label)
+    expect(active('/')).toEqual(['Início'])
+    expect(active('/cursos/curso/aulas/aula')).toEqual(['Aprender'])
+    expect(active('/aprender/trilhas/2d')).toEqual(['Aprender'])
+    expect(active('/criar/jornada/maestrias/area')).toEqual(['Criar jogos'])
+    expect(active('/estudio')).toEqual(['Criar jogos'])
+    expect(active('/criar/mural')).toEqual(['Criar jogos'])
+    expect(active('/criador/abc')).toEqual(['Comunidade'])
+    expect(active('/minha-familia')).toEqual(['Minha família'])
+    expect(active('/conta/compras')).toEqual([])
   })
 
   test('o proxy não protege nem devolve o login para a área, e o login não lê o `voltar`', () => {

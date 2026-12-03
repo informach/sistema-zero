@@ -146,7 +146,7 @@ export default async function HomePage() {
             title="Seus cursos"
             action={
               <Link
-                href="/cursos"
+                href="/aprender"
                 prefetch={false}
                 className="sz-link inline-flex min-h-[2.4rem] items-center"
               >

@@ -7,7 +7,7 @@ import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-
 
 /** A etapa atual tem página (há cursos por fazer); sem ela, o botão leva a Seu progresso. */
 function hasCurrentStage(lock: ToolLock): boolean {
-  return lock.stageHref?.startsWith('/cursos/etapa/') === true
+  return lock.stageHref?.startsWith('/criar/jornada/etapa/') === true
 }
 
 /** O recado de quem chegou a uma ferramenta fechada, pelo motivo. */
@@ -109,11 +109,11 @@ export function ToolNotice({
                 {hasCurrentStage(lock) ? 'Ver os cursos da etapa' : 'Ver a sua jornada'}
               </Link>
             ) : null}
-            <Link href="/criar" prefetch={false} className="sz-btn-outline">
+            <Link href="/criar/ferramentas" prefetch={false} className="sz-btn-outline">
               Voltar para Criar
             </Link>
           </div>
-          <Link href="/cursos" prefetch={false} className="sz-link">
+          <Link href="/aprender" prefetch={false} className="sz-link">
             Ver os cursos
           </Link>
         </div>

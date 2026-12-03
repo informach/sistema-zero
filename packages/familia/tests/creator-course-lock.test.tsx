@@ -24,7 +24,7 @@ for (const role of ['mastery-nucleus', 'mastery-workshop', 'mastery-project'] as
     })
     expect(response.status).toBe(423)
     const lock = creatorCourseLockFromBody(response.body, 'adult')
-    expect(lock.href).toBe('/maestrias/python2d')
+    expect(lock.href).toBe('/criar/jornada/maestrias/python2d')
     expect(lock.message).toContain('nível 2')
     expect(lock.message).not.toContain('bases')
     const course = {
@@ -36,7 +36,7 @@ for (const role of ['mastery-nucleus', 'mastery-workshop', 'mastery-project'] as
     const html = renderToStaticMarkup(
       <CatalogCourseCard course={course} progress={null} locked={lockedCourseLink(null)} />,
     )
-    expect(html).toContain('href="/maestrias/python2d"')
+    expect(html).toContain('href="/criar/jornada/maestrias/python2d"')
     expect(html).toContain('Ver requisitos da Maestria')
     expect(html).not.toContain('bases do posto')
   })

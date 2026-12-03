@@ -30,7 +30,7 @@ export function TrackCard({
   const label = trackLabel(summary.track)
   return (
     <Link
-      href={`/cursos/trilha/${summary.track}`}
+      href={`/aprender/trilhas/${summary.track}`}
       prefetch={false}
       className="sz-card group flex flex-col overflow-hidden text-foreground no-underline transition-colors hover:border-foreground/40"
     >

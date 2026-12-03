@@ -78,10 +78,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <BackLink
             href={
               course.curriculum?.level
-                ? `/cursos/etapa/${course.curriculum.level}`
+                ? `/criar/jornada/etapa/${course.curriculum.level}`
                 : course.curriculum?.masteryId
-                  ? `/maestrias/${course.curriculum.masteryId}`
-                  : `/cursos/trilha/${track}`
+                  ? `/criar/jornada/maestrias/${course.curriculum.masteryId}`
+                  : `/aprender/trilhas/${track}`
             }
             label={course.curriculum ? 'Voltar ao meu caminho' : `Trilha ${trackLabel(track)}`}
           />
