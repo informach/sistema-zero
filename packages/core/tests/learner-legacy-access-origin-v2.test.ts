@@ -11,15 +11,19 @@ function family() {
     financial = randomUUID(),
     familyId = randomUUID()
   return {
-    state: 'resolved',
+    state: 'resolved' as const,
     request: {
-      purpose: 'learner_legacy_access_origin_v2',
+      purpose: 'learner_legacy_access_origin_v2' as const,
       actor: { userId: randomUUID(), profileId: randomUUID(), sessionId: randomUUID() },
     },
-    identity: { kind: 'learner_profile', profileId: '', creatorAccountSnapshotId: creator },
+    identity: {
+      kind: 'learner_profile' as const,
+      profileId: '',
+      creatorAccountSnapshotId: creator,
+    },
     authorizationVersion: 1,
     family: { familyId, legacyAccountId: financial },
-    financialOrigin: { kind: 'family_legacy', accountId: financial, familyId },
+    financialOrigin: { kind: 'family_legacy' as const, accountId: financial, familyId },
     checkedAt: '2026-12-02T12:00:00.000Z',
     validUntil: '2026-12-02T12:00:02.000Z',
   }
@@ -39,7 +43,7 @@ test('família mantém A/P/B/C distintos e financeiro Cnull conhecido sem fallba
       family: { ...input.family, legacyAccountId: null },
       financialOrigin: { ...input.financialOrigin, accountId: null },
     }),
-  ).toMatchObject({ financialOrigin: { kind: 'family_legacy', accountId: null } })
+  ).toMatchObject({ financialOrigin: { kind: 'family_legacy' as const, accountId: null } })
 })
 test('privado exige conta financeira = ator original = criador, sem família', () => {
   const input = sample(),
@@ -48,11 +52,14 @@ test('privado exige conta financeira = ator original = criador, sem família', (
       ...input,
       request: { ...input.request, actor: { ...input.request.actor, userId: accountId } },
       family: null,
-      financialOrigin: { kind: 'legacy_private', accountId },
+      financialOrigin: { kind: 'legacy_private' as const, accountId },
     }
   expect(LearnerLegacyAccessOriginV2ScopeSchema.parse(privateScope)).toEqual(privateScope)
   for (const candidate of [
-    { ...privateScope, financialOrigin: { kind: 'legacy_private', accountId: randomUUID() } },
+    {
+      ...privateScope,
+      financialOrigin: { kind: 'legacy_private' as const, accountId: randomUUID() },
+    },
     { ...privateScope, request: input.request },
     { ...privateScope, family: input.family },
   ])
@@ -79,7 +86,7 @@ test('família/origem/identidade/prazo divergentes e autoridade extra são recus
 test('V1 literal permanece outro purpose/shape; V2 não aceita V1 silenciosamente', () => {
   const current = sample(),
     { financialOrigin: _financial, ...old } = current,
-    v1 = { ...old, request: { ...old.request, purpose: 'learner_legacy_access_origin' } }
+    v1 = { ...old, request: { ...old.request, purpose: 'learner_legacy_access_origin' as const } }
   expect(LearnerLegacyAccessOriginScopeSchema.parse(v1)).toEqual(v1)
   expect(
     LearnerLegacyAccessOriginScopeSchema.safeParse({
