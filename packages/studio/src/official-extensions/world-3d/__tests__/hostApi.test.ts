@@ -278,6 +278,11 @@ describe('Mundo 3D — camada de apresentação', () => {
     expect(layer.setColor(avatar, '#0000ff')).toBe(true)
     expect(layer.setState(avatar, 'pulando')).toBe(true)
     expect(layer.stateOf(avatar)).toBe('pulando')
+    // Na altura pedida (a do colisor das regras): o boneco natural tem 1,7 m.
+    const tall = layer.createAvatar({ height: 3.4 }) as Object3D
+    const size = new RealTHREE.Box3().setFromObject(tall).getSize(new RealTHREE.Vector3())
+    const plain = new RealTHREE.Box3().setFromObject(avatar).getSize(new RealTHREE.Vector3())
+    expect(size.y / plain.y).toBeCloseTo(2, 5)
     expect(layer.burst(0, 1, 0)).toBe(true)
     step(5)
   })
@@ -297,6 +302,35 @@ describe('Mundo 3D — camada de apresentação', () => {
     step(60)
     releaseKey('w', 'KeyW')
     expect(Math.abs(api.playerPos('z'))).toBeGreaterThan(6)
+  })
+
+  it('um grupo junta peças da mesma camada; tirar o grupo devolve todas as vagas', async () => {
+    const { api, step } = await world()
+    const layer = layerOf(api)
+    const other = layerOf(api)
+    const root = layer.createModel() as Object3D
+    const avatar = layer.createAvatar() as Object3D
+    const hat = layer.createBox() as Object3D
+    const foreign = other.createBox() as Object3D
+    expect(layer.add(root, avatar)).toBe(true)
+    expect(layer.add(avatar, hat)).toBe(true)
+    expect(layer.add(hat, root)).toBe(false)
+    expect(layer.add(root, foreign)).toBe(false)
+    expect(avatar.parent).toBe(root)
+    // O avatar anda pelo grupo: a animação lê a posição no mundo.
+    for (let i = 0; i < 20; i++) {
+      layer.setPose(root, 0, 0, i * 0.4, 0, 0, 0, 1)
+      step(1)
+    }
+    const swinging: Object3D[] = []
+    avatar.traverse((node) => {
+      if (node !== avatar && node.rotation.x !== 0) swinging.push(node)
+    })
+    expect(swinging.length).toBeGreaterThan(0)
+    expect(layer.count()).toBe(3)
+    expect(layer.remove(root)).toBe(true)
+    expect(layer.count()).toBe(0)
+    expect(other.count()).toBe(1)
   })
 
   it('o teto de 300 vale somando as camadas e a remoção devolve a vaga', async () => {

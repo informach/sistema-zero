@@ -46,6 +46,7 @@ export const world3DHostRuntimeSource = `
   var _hostMap = null;
   var _hostTv = null;
   var _hostTq = null;
+  var _hostSv = null;
 
   function currentScene() { return _hostScene; }
   function onLifecycle(fn) {
@@ -236,6 +237,10 @@ export const world3DHostRuntimeSource = `
       hit = null;
     }
     av.hit = hit;
+    // Na altura pedida por quem hospeda (a do colisor das regras), pés na origem.
+    var natural = body ? num(pm.size, 1.7) : 1.7;
+    var scale = av.height > 0 && natural > 0 ? av.height / natural : 1;
+    (body ? body.holder : av.rig).scale.setScalar(scale);
   }
   function dropAvatarBody(holder) {
     var av = holder.userData.szAvatar;
@@ -333,6 +338,19 @@ export const world3DHostRuntimeSource = `
       if (!take()) return null;
       return own(hostPrimitive(kind, o));
     }
+    // Um grupo vazio para juntar peças com add (uma forma de vários colisores).
+    layer.createModel = function () {
+      if (!take()) return null;
+      return own(new THREE.Group());
+    };
+    layer.add = function (parent, part) {
+      if (!live() || !owns(parent) || !owns(part) || parent === part || hostTree(part, []).indexOf(parent) >= 0) {
+        warnOnce('host-add', 'só dá para juntar peças da mesma camada de apresentação.');
+        return false;
+      }
+      parent.add(part);
+      return true;
+    };
     layer.createBox = function (o) { return primitive('box', o); };
     layer.createSphere = function (o) { return primitive('sphere', o); };
     layer.createCylinder = function (o) { return primitive('cylinder', o); };
@@ -344,6 +362,7 @@ export const world3DHostRuntimeSource = `
       var holder = new THREE.Group();
       holder.userData.szAvatar = {
         color: text(o.color, personCfg ? personCfg.color : '#3b82f6'),
+        height: positive(o.height) ? o.height : 0,
         state: '', phase: 0, vis: 0, lastX: null, lastZ: null,
         model: null, parts: null, rig: null, rigMaterial: null, hit: null
       };
@@ -453,8 +472,12 @@ export const world3DHostRuntimeSource = `
           hostAvatarBody(holder);
         }
         if (dt <= 0) continue;
-        var x = holder.position.x;
-        var z = holder.position.z;
+        // A posição no MUNDO: o avatar pode estar dentro de um grupo que é quem anda.
+        if (!_hostSv) _hostSv = new THREE.Vector3();
+        holder.updateWorldMatrix(true, false);
+        holder.getWorldPosition(_hostSv);
+        var x = _hostSv.x;
+        var z = _hostSv.z;
         var moved = av.lastX === null ? 0 : Math.sqrt((x - av.lastX) * (x - av.lastX) + (z - av.lastZ) * (z - av.lastZ));
         av.lastX = x;
         av.lastZ = z;

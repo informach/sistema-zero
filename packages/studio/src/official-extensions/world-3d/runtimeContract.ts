@@ -53,6 +53,10 @@ export type World3dHostCameraMode = 'seguir' | 'topo' | 'cinema'
  * camadas. Morrem com a cena.
  */
 export interface World3dPresentationLayer {
+  /** Um grupo vazio para juntar peças com `add` (uma forma de vários colisores). */
+  createModel(): Object3D | null
+  /** Põe `part` dentro de `parent` (os dois da mesma camada; sem ciclo). */
+  add(parent: Object3D, part: Object3D): boolean
   createBox(options?: World3dPrimitiveOptions): Object3D | null
   createSphere(options?: World3dPrimitiveOptions): Object3D | null
   createCylinder(options?: World3dPrimitiveOptions): Object3D | null
@@ -61,9 +65,10 @@ export interface World3dPresentationLayer {
   ): Object3D | null
   /**
    * Avatar com o visual da pessoa da criança: o modelo do Molda quando ele já chegou, o boneco
-   * enquanto não (a troca acontece no quadro seguinte à chegada, na mesma pose). Origem nos pés.
+   * enquanto não (a troca acontece no quadro seguinte à chegada, na mesma pose). Origem nos pés;
+   * `height` (metros) põe o boneco ou o modelo nessa altura (padrão: a altura da criança).
    */
-  createAvatar(options?: World3dPrimitiveOptions): Object3D | null
+  createAvatar(options?: World3dPrimitiveOptions & { readonly height?: number }): Object3D | null
   /** Tira o objeto (e o que está nele) e devolve as vagas; descarta só o que era dele. */
   remove(object: Object3D): boolean
   setPose(
