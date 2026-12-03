@@ -28,6 +28,7 @@ import { isPintaTextureRequest } from './pintaRegionProtocol'
 import { installPythonPlayerBridge } from './playerBridge'
 import { createProtectedPythonWorker } from './protectedWorker'
 import type { RaylibRenderer } from './raylib/renderer'
+import { readTurtlePresentationBatch } from './turtle/presentationProtocol'
 import type { TurtleRenderer } from './turtle/renderer'
 import { readPythonWireSnapshot } from './wireSnapshot'
 import { isPythonRequestId } from './workerEvents'
@@ -112,6 +113,7 @@ async function initialize(event: MessageEvent<unknown>) {
           slice: { fps: number; frameMsAvg: number; frameMsMax: number; canvas: boolean }
         }
       | { type: 'pause'; held: boolean; frame: number }
+      | { type: 'turtle-presentation-key'; key: string; down: boolean }
       | {
           type: 'ack'
           commandId: number
@@ -305,6 +307,14 @@ async function initialize(event: MessageEvent<unknown>) {
       } else if (command.type === 'step') {
         if (!pause.step()) throw new Error('O programa não está pausado.')
         wakeTurtle()
+      } else if (command.type === 'turtle-presentation') {
+        // A partida compartilhada (MP-39): o lote é validado de novo aqui e vai direto à camada
+        // do renderizador, no ciclo principal do quadro. O Python não recebe nada dele.
+        if (!renderer || !('presentation' in renderer))
+          throw new Error('A partida compartilhada exige o Turtle.')
+        renderer.presentation.apply(
+          readTurtlePresentationBatch('batch' in command ? command.batch : undefined),
+        )
       } else if (command.type === 'key' && 'down' in command && typeof command.down === 'boolean') {
         // A tecla do teste chega como a do teclado: no desenho (o Turtle escuta nele) e, subindo,
         // na janela (Pygame Zero, pygame-ce e Raylib). Sem desenho, na janela.
@@ -451,10 +461,15 @@ async function initialize(event: MessageEvent<unknown>) {
       )
         .then((module: typeof import('./turtle/renderer')) => {
           if (closed) return
-          renderer = module.createTurtleRenderer(document.body, {
+          const turtle = module.createTurtleRenderer(document.body, {
             activityPresentation: !!activity,
             focus,
           })
+          renderer = turtle
+          // As teclas da partida voltam ao anfitrião; o renderizador só as solta com a camada viva.
+          turtle.presentation.subscribeKeys((key, down) =>
+            send({ type: 'turtle-presentation-key', key, down }),
+          )
           ready()
         })
         .catch(rendererFailed)

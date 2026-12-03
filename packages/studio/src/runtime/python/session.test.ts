@@ -6,8 +6,9 @@ import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment
 import type { StudioRuntimeSession } from '../types'
 import type { PythonFrameCommand, PythonFrameInitialization } from './frameProtocol'
 import { PYGAME_EXTENSION } from './pygame/contract'
-import { preparePythonFrameSession } from './session'
+import { preparePythonFrameSession, pythonTurtlePresentation } from './session'
 import { preparePythonExecutionSnapshot } from './snapshot'
+import { TURTLE_EXTENSION } from './turtle/contract'
 import { pythonWebBytesSha256 } from './webFiles'
 
 const originalCaches = Object.getOwnPropertyDescriptor(globalThis, 'caches')
@@ -33,6 +34,7 @@ async function fixture(
   background = false,
   supportsBackground = false,
   requirePintaScenes = false,
+  turtle = false,
 ) {
   const { project, environment } = await pythonEnvironmentFixture('classic')
   const original = environment.catalog.releases[0]
@@ -67,6 +69,7 @@ async function fixture(
   })
   const snapshot = await preparePythonExecutionSnapshot(project)
   if (requirePintaScenes) snapshot.configuration.extensions = [PYGAME_EXTENSION]
+  if (turtle) snapshot.configuration.extensions = [TURTLE_EXTENSION]
   snapshot.configuration.runtime = {
     profileId: release.profileId,
     releaseId: release.releaseId,
@@ -366,6 +369,76 @@ test('a tecla de Meus testes vai pelo canal da execução, e o quadro antigo só
   await session.pressKey('a', true)
   expect(keys.at(-1)).toEqual({ key: 'a', down: true })
   await session.dispose()
+})
+
+async function turtleChannel(turtle: boolean) {
+  const value = await fixture(false, false, false, false, turtle)
+  value.complete()
+  value.hello()
+  await value.admitted()
+  const initialization = value.transfers[0]!.data as PythonFrameInitialization
+  const remote = value.transfers[0]!.ports[0] as MessagePort
+  let sequence = 2
+  const emit = (body: Record<string, unknown>) =>
+    remote.postMessage({
+      ...body,
+      protocol: 1,
+      challenge: initialization.challenge,
+      identity: initialization.identity,
+      sequence: ++sequence,
+    })
+  const batches: unknown[] = []
+  remote.onmessage = (event: MessageEvent<PythonFrameCommand>) => {
+    const command = event.data
+    if (command.type === 'run') emit({ type: 'event', event: { type: 'state', state: 'running' } })
+    if (command.type === 'turtle-presentation') batches.push(command.batch)
+    emit({ type: 'ack', commandId: command.commandId, ok: true })
+  }
+  remote.start()
+  const session = await value.prepared()
+  return { session, emit, batches }
+}
+
+const presentationBatch = {
+  version: 1 as const,
+  layer: 1,
+  operations: [{ op: 'hud' as const, lines: ['Vez do Jogador 1'] }],
+}
+
+test('a partida Turtle vai pela porta desta execução e nada passa depois de parar', async () => {
+  const { session, emit, batches } = await turtleChannel(true)
+  const port = pythonTurtlePresentation(session)
+  if (!port) throw new Error('Missing Turtle presentation port')
+  expect(port.open).toBe(true)
+  await session.run()
+  await port.apply(presentationBatch)
+  expect(batches).toEqual([presentationBatch])
+  // Um lote inválido é recusado antes de sair da página.
+  await expect(
+    port.apply({ ...presentationBatch, operations: [{ op: 'pixels' }] } as never),
+  ).rejects.toThrow('desconhecida')
+  expect(batches).toHaveLength(1)
+  const keys: [string, boolean][] = []
+  port.subscribeKeys((key, down) => keys.push([key, down]))
+  emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
+  await tick()
+  expect(keys).toEqual([['ArrowUp', true]])
+  await session.stop()
+  expect(port.open).toBe(false)
+  await expect(port.apply(presentationBatch)).rejects.toThrow('não recebe mais')
+  expect(batches).toHaveLength(1)
+  expect(keys).toHaveLength(1)
+  expect(port.subscribeKeys(() => keys.push(['x', true]))).toBeFunction()
+})
+
+test('uma execução sem Turtle não tem porta da partida e recusa uma tecla de partida', async () => {
+  const { session, emit } = await turtleChannel(false)
+  expect(pythonTurtlePresentation(session)).toBeNull()
+  const events: string[] = []
+  session.subscribe((event) => events.push(event.type))
+  emit({ type: 'turtle-presentation-key', key: 'ArrowUp', down: true })
+  await tick()
+  expect(events).toContain('failed')
 })
 
 test('pausar e avançar 1 quadro: a sessão espera o quadro em que o programa parou', async () => {

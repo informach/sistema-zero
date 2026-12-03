@@ -160,3 +160,22 @@ test('a fatia da aba Desempenho: só os quatro números, dentro dos limites', ()
     expect(readPythonFrameMessage({ ...message, slice: { ...slice, ...change } })).toBeUndefined()
   expect(readPythonFrameMessage({ ...message, slice: undefined })).toBeUndefined()
 })
+
+test('a tecla da partida Turtle chega só com a tecla e o lado, sem campo a mais', () => {
+  const message = {
+    ...packet,
+    type: 'turtle-presentation-key' as const,
+    key: 'ArrowUp',
+    down: true,
+  }
+  expect(readPythonFrameMessage(message)).toEqual(message)
+  expect(readPythonFrameMessage({ ...message, key: ' ' })).toMatchObject({ key: ' ' })
+  for (const change of [
+    { key: '' },
+    { key: 'a'.repeat(25) },
+    { key: 'a\u0000' },
+    { down: 'sim' },
+    { extra: 1 },
+  ])
+    expect(readPythonFrameMessage({ ...message, ...change })).toBeUndefined()
+})
