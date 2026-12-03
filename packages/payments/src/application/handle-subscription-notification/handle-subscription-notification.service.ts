@@ -1,5 +1,6 @@
 import type { BillingPeriod, SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
+import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import type {
   PaymentGateway,
   ProviderCharge,
@@ -407,6 +408,13 @@ export class HandleSubscriptionNotificationService {
   ): Promise<void> {
     if (access.kind !== 'VERIFIED_PERIOD' || !subscription.providerSubscriptionId) return
     if (payment.status !== 'PAID' || payment.cycleAccess?.kind === 'VERIFIED_PERIOD') return
+    const parentReference = readPurchaseContractReference(subscription.metadata),
+      childReference = readPurchaseContractReference(payment.metadata)
+    if (
+      parentReference?.id !== childReference?.id ||
+      parentReference?.hash !== childReference?.hash
+    )
+      throw new ValidationError('A observação do período pertence a outro contrato de compra')
     if (
       payment.subscriptionId !== subscription.id ||
       payment.consumerId !== subscription.consumerId ||

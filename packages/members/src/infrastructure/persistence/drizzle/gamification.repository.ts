@@ -21,6 +21,7 @@ import {
   sql,
   sum,
 } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
 import type { CourseAudience, CourseLevel, CourseTrack } from '../../../domain/course/course'
 import type { BadgeSlug } from '../../../domain/gamification/badges'
 import {

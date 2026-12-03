@@ -4,7 +4,6 @@ import type {
   AuthGateway,
   ProfileIdentity,
 } from '../../domain/ports/auth-gateway.port'
-import { requestProfileOwnership } from './auth-profile-ownership.gateway'
 
 export interface AuthHttpGatewayOptions {
   /** Base do auth (ex.: http://auth.railway.internal:3002). Sem `/auth`. */
@@ -84,13 +83,6 @@ export function createAuthHttpGateway(opts: AuthHttpGatewayOptions): AuthGateway
       if (typeof body.fullName !== 'string' || typeof body.confirmed !== 'boolean')
         throw new Error('Identidade de certificado inválida')
       return { fullName: body.fullName, confirmed: body.confirmed }
-    },
-    async verifyProfileOwnership(accountId, profileId) {
-      return requestProfileOwnership(
-        { baseUrl: base, internalToken: opts.internalToken, fetchImpl: doFetch, timeoutMs },
-        accountId,
-        profileId,
-      )
     },
     async getAccountIdentities(ids: string[]): Promise<AccountIdentity[]> {
       if (ids.length === 0) return []

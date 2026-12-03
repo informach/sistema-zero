@@ -2,7 +2,11 @@ import { describe, expect, test } from 'bun:test'
 import { paymentWasNotCreated } from '../../src/application/payment-creation-outcome'
 import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
-import { IdempotencyConflictError } from '../../src/domain/payment/payment.errors'
+import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import {
+  IdempotencyConflictError,
+  IdempotencyInFlightError,
+} from '../../src/domain/payment/payment.errors'
 import {
   FakePixGateway,
   InMemoryIdempotencyStore,
@@ -121,7 +125,7 @@ describe.each(methods)('durable synchronous source: %s', (method) => {
     expect(f.repo.byId.size).toBe(1)
   })
 
-  test('failure before the draft commits sends nothing and can retry the same request', async () => {
+  test('failed draft write without an authoritative outcome stays fenced after TTL', async () => {
     const f = fixture(method)
     const save = f.repo.save.bind(f.repo)
     let failed = false
@@ -136,8 +140,9 @@ describe.each(methods)('durable synchronous source: %s', (method) => {
     expect(f.effectCount()).toBe(0)
     expect(f.repo.byId.size).toBe(0)
     await f.expire()
-    await f.service.execute(f.command)
-    expect(f.effectCount()).toBe(1)
+    await expect(f.service.execute(f.command)).rejects.toBeInstanceOf(IdempotencyInFlightError)
+    expect(f.effectCount()).toBe(0)
+    expect(f.repo.byId.size).toBe(0)
   })
 
   test('loss after the draft commit resumes the same identity, without completing an unstarted operation', async () => {
@@ -221,6 +226,31 @@ describe.each(methods)('durable synchronous source: %s', (method) => {
     await f.expire()
     const view = await f.service.execute(f.command)
     expect((await f.repo.findById(view.id))?.providerCreation?.state).toBe('CONFIRMED')
+    expect(f.effectCount()).toBe(1)
+  })
+
+  test.each([
+    'absent',
+    'different',
+  ] as const)('in-flight source without the same durable request hash stays fenced: %s', async (proof) => {
+    const f = fixture(method)
+    f.idempotency.complete = async () => {
+      throw new Error('Controlled idempotency write failure')
+    }
+    await expect(f.service.execute(f.command)).rejects.toThrow(
+      'Controlled idempotency write failure',
+    )
+    const stored = [...f.repo.byId.values()][0]
+    if (!stored) throw new Error('Missing source')
+    const original = await f.repo.findById(stored.id)
+    if (!original) throw new Error('Missing aggregate')
+    const snapshot = original.toSnapshot()
+    if (proof === 'absent') snapshot.providerCreation = undefined
+    else if (snapshot.providerCreation) snapshot.providerCreation.requestHash = 'another-request'
+    const unrelated = PaymentAggregate.restore(snapshot)
+    f.repo.findByIdempotencyKey = async () => unrelated
+    await f.expire()
+    await expect(f.service.execute(f.command)).rejects.toBeInstanceOf(IdempotencyInFlightError)
     expect(f.effectCount()).toBe(1)
   })
 

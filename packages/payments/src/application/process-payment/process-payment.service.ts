@@ -78,7 +78,21 @@ export class ProcessPaymentService {
     if (reservation.kind === 'existing') {
       const existing = reservation.record
       if (existing.requestHash !== command.requestHash) throw new IdempotencyConflictError()
-      if (existing.state === 'IN_FLIGHT') throw new IdempotencyInFlightError()
+      if (existing.state === 'IN_FLIGHT') {
+        // A durable execution fence never expires into permission to charge again.
+        // Its matching financial receipt may still be observed without acquiring,
+        // completing or releasing another request's reservation.
+        const source = await this.payments.findByIdempotencyKey(
+          command.consumerId,
+          command.idempotencyKey,
+        )
+        if (
+          source?.providerCreation?.requestHash === command.requestHash &&
+          source.providerCreation.state !== 'PREPARED'
+        )
+          return toPaymentView(source)
+        throw new IdempotencyInFlightError()
+      }
       // Concluída antes: devolve a resposta original (sem reprocessar).
       this.logger.info('payment.idempotent_replay', {
         consumerId: command.consumerId,

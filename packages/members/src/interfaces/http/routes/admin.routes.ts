@@ -26,7 +26,7 @@ import { InvalidEntitlementCommandError } from '../../../domain/entitlement/enti
 import type { SkillsCoverageReader } from '../../../domain/learning/skills-coverage'
 import type { CourseStartsReader } from '../../../domain/ports/course-starts.port'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
-import { assertInternalCaller, requireAdmin, resolveOptionalUserId } from '../auth'
+import { assertInternalCaller, requireAdmin, resolveOptionalUserId, resolveUserId } from '../auth'
 import {
   AdminActivityQuery,
   AdminGamificationQuery,

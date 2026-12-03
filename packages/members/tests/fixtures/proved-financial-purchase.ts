@@ -92,9 +92,9 @@ export async function grantProvedFinancialFixture(
         {
           paymentId: input.paymentId,
           providerPaymentId: `controlled:${input.paymentId}`,
-          state: 'PAID',
+          state: 'PAID' as const,
           amountInCents: '9700',
-          currency: 'BRL',
+          currency: 'BRL' as const,
           paidAt: input.grantedAt.toISOString(),
           refundedAt: null,
           billingPeriod: period,

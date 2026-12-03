@@ -76,8 +76,8 @@ const subscriptionInput = {
 }
 
 test('two-step com parsers reais confirma preço por GET após ACK perdido sem cancelar ou repetir ativação', async () => {
-  const subscriptions = new InMemorySubscriptionRepository(),
-    payments = new InMemoryPaymentRepository()
+  const payments = new InMemoryPaymentRepository(),
+    subscriptions = new InMemorySubscriptionRepository(payments)
   let price = 4850,
     updates = 0,
     activations = 0
@@ -107,6 +107,8 @@ test('two-step com parsers reais confirma preço por GET após ACK perdido sem c
         data: {
           charge_id: 511842,
           total: 4850,
+          items: [{ name: 'Assinatura', value: 4850, amount: 1 }],
+          payment: { method: 'credit_card' },
           status: 'paid',
           paid_at: '2026-12-02T12:00:00.000Z',
         },
@@ -170,8 +172,8 @@ test('two-step com parsers reais confirma preço por GET após ACK perdido sem c
 })
 
 test('RAW oficial one-step charge.id/first_execution atravessa gateway e criação sem perder identidade', async () => {
-  const subscriptions = new InMemorySubscriptionRepository(),
-    payments = new InMemoryPaymentRepository()
+  const payments = new InMemoryPaymentRepository(),
+    subscriptions = new InMemorySubscriptionRepository(payments)
   let creations = 0
   const gateway = new EfiPaymentGateway(
     mockClient({}),
@@ -197,6 +199,8 @@ test('RAW oficial one-step charge.id/first_execution atravessa gateway e criaç�
           charge_id: 511842,
           status: 'paid',
           total: 9700,
+          items: [{ name: 'Assinatura', value: 9700, amount: 1 }],
+          payment: { method: 'credit_card' },
           paid_at: '2026-12-02T12:00:00.000Z',
         },
       }),
@@ -235,7 +239,7 @@ test('RAW oficial one-step charge.id/first_execution atravessa gateway e criaç�
       address: subscriptionInput.billingAddress,
     },
   })
-  expect(view.firstPayment?.status).toBe('PENDING')
+  expect(view.firstPayment?.status).toBe('PAID')
   expect((await subscriptions.findById(view.id))?.billingOrigin?.identity).toMatchObject({
     chargeId: '511842',
     source: 'CREATE_RESPONSE',

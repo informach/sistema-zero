@@ -36,6 +36,12 @@ async function fixture() {
     metadata: { purchaseContractId: randomUUID(), purchaseContractHash: 'a'.repeat(64) },
   })
   subscription.registerProviderSubscription(providerSubscriptionId)
+  subscription.registerBillingOrigin({
+    chargeId,
+    source: 'CREATION_RECEIPT',
+    reference: subscription.id,
+    recordedAt: now.toISOString(),
+  })
   subscription.activate()
   subscription.recordCharge(chargeId, paidAt)
   await subscriptions.save(subscription)
@@ -70,6 +76,12 @@ async function fixture() {
       paidAt: actual.status === 'PAID' ? paidAt : null,
     }
   }
+  gateway.subscriptionBillingSources.set(providerSubscriptionId, {
+    providerSubscriptionId,
+    providerPlanId: 'local-plan',
+    intervalMonths: 1,
+    charges: [{ chargeId, createdAt: original.toISOString() }],
+  })
   gateway.chargesBySubscriptionId.set(providerSubscriptionId, [
     { chargeId, status: 'PAID', createdAt: original },
   ])
@@ -122,8 +134,8 @@ test('observação nova completa primeiro período depois do dedupe financeiro s
     version: 1,
     kind: 'VERIFIED_PERIOD',
     period: {
-      startsAt: f.original.toISOString(),
-      endsAt: '2026-10-16T12:00:00.000Z',
+      startsAt: '2026-09-16T03:00:00.000Z',
+      endsAt: '2026-10-16T03:00:00.000Z',
     },
   })
   expect(stored?.paidAt).toEqual(f.paidAt)
@@ -135,7 +147,9 @@ test('observação nova completa primeiro período depois do dedupe financeiro s
   ).toHaveLength(1)
   expect((await f.subscriptions.findById(f.subscription.id))?.cyclesCompleted).toBe(1)
   expect(stored?.toSnapshot().periodConfirmation).toMatchObject({
-    authority: 'provider-observation',
+    actorId: 'system:provider-calendar:EFI_CIVIL_SP_V1',
+    providerSubscriptionId: f.providerSubscriptionId,
+    sourceObservedAt: f.now.toISOString(),
   })
 })
 

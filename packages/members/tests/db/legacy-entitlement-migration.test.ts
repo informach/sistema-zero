@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { eq } from 'drizzle-orm'
-import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
 import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
 import { licenseCoverage } from '../../src/domain/access-rights/access-decision'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
@@ -418,12 +417,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const revokedAt = new Date(f.now.getTime() + 1000),
         reviewedAt = new Date(f.now.getTime() + 3 * 86_400_000)
       const repository = new DrizzleEntitlementRepository(database.connection.db)
-      if (origin === 'admin')
-        await new ManageEntitlementService(repository, () => revokedAt).execute({
-          id: f.id,
-          action: 'revoke',
-        })
-      else
+      if (origin === 'admin') {
+        const historical = await repository.findById(f.id)
+        if (!historical) throw new Error('Matrícula V1 ausente no ensaio')
+        historical.revoke(revokedAt)
+        expect(await repository.update(historical)).toBe(true)
+      } else
         await new RevokeEntitlementService({
           entitlements: repository,
           clock: () => revokedAt,
