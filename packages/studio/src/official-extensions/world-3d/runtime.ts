@@ -3215,15 +3215,20 @@ const world3DRuntimeSource = `import * as THREE from 'three';
 
   function bindInput() {
     listen(window, 'keydown', function (e) {
-      if (_hostPaused) return;
       var k = String(e.key).toLowerCase();
+      if (_hostPaused) {
+        if (k === ' ' || k.indexOf('arrow') === 0) {
+          try { e.preventDefault(); } catch (err) {}
+        }
+        return;
+      }
       var firstDown = !keys[k] && !e.repeat;
       keys[k] = true;
       if (firstDown) justPressed[k] = true;
       hideSplash();
       resumeAudio();
       // Konami (↑↑↓↓←→←→BA): o carrinho vira FOGUETE. Segredo de quem sabe.
-      if (!e.repeat) {
+      if (!e.repeat && !_hostPlayer) {
         konamiBuf.push(String(e.code));
         if (konamiBuf.length > 10) konamiBuf.shift();
         if (!rocketMode && konamiBuf.join(',') === KONAMI) {
@@ -5134,7 +5139,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function stepNpcs(dt) {
     if (!npcs.length) return;
     // Pergunta aberta: teclas 1/2 respondem (além do clique nos botões).
-    if (npcChoice) {
+    if (npcChoice && !_hostPlayer) {
       if (isJust('1')) npcChoosePick(0);
       else if (isJust('2')) npcChoosePick(1);
     }
@@ -5297,6 +5302,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       boatState = { x: bx, z: bz, yaw: 0, speed: 0, roll: 0 };
     }
     scene.add(boatGroup);
+    hostKeepPlayerHidden();
   }
 
   function stepBoat(dt) {
@@ -5558,6 +5564,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     personGroup.position.set(personState.x, personState.y, personState.z);
     personGroup.visible = !driving;
     scene.add(personGroup);
+    hostKeepPlayerHidden();
   }
 
   function disposePerson() {
@@ -8197,6 +8204,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     }
     camSnap = true;
     scene.add(carGroup);
+    hostKeepPlayerHidden();
   }
 
   function stepCar(dt) {
@@ -10025,7 +10033,7 @@ const WORLD_3D_INVESTIGATION: ThreeInvestigationEngine = {
   inspector: 'world-3d:investigar',
   ...PAUSED_FLAG_ENGINE,
   frameGuard: 'true',
-  plays: '!_paused',
+  plays: '!_paused && !_hostPaused',
   frameRenderer: 'renderer',
   renderer: 'renderer',
   scene: 'scene',

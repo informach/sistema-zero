@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test'
 import type { Object3D } from 'three'
 import * as RealTHREE from 'three'
+import { world3DRuntimeForVariant } from '../runtime'
 import {
   WORLD_3D_HOST_API_KEYS,
   WORLD_3D_MAP_SAMPLES,
@@ -472,5 +473,91 @@ describe('Mundo 3D — mapa de colisão do mundo publicado', () => {
     expect(api.exportCollisionMap()).toEqual({ ok: false, code: 'MAP_NOT_READY' })
     api.disposeAll()
     expect(api.exportCollisionMap()).toEqual({ ok: false, code: 'MAP_NOT_READY' })
+  })
+})
+
+describe('Mundo 3D — achados da revisão (jogador suspenso)', () => {
+  type Car = { car(o: { style: string; color: string }): void }
+  function personGroupOf(api: Api) {
+    const scene = sceneOf(api).scene
+    return scene.children.filter(
+      (child) =>
+        child.type === 'Group' &&
+        child.name !== 'sz-apresentacao' &&
+        Math.abs(child.position.x - api.playerPos('x')) < 1e-6 &&
+        Math.abs(child.position.z - api.playerPos('z')) < 1e-6,
+    )
+  }
+
+  it('um corpo refeito no meio da partida (modelo que chegou, chapéu novo) continua escondido', async () => {
+    const { api } = await world((a) => {
+      a.person('#f97316', 'bone')
+      a.personPlace(5, 5, 0)
+    })
+    const token = sceneOf(api)
+    api.suspendLocalPlayer(token)
+    // O mesmo caminho do modelo do Molda que chega depois: o personagem é refeito.
+    api.person('#22c55e', 'palha')
+    const rebuilt = personGroupOf(api)
+    expect(rebuilt).toHaveLength(1)
+    expect(rebuilt[0]?.visible).toBe(false)
+    api.restoreLocalPlayer(token)
+    // A volta é pelo estado ATUAL: o corpo novo aparece.
+    expect(personGroupOf(api)[0]?.visible).toBe(true)
+  })
+
+  it('o segredo do foguete não refaz o carro escondido', async () => {
+    const { api } = await world((a) =>
+      (a as unknown as Car).car({ style: 'jipe', color: '#2b6cb0' }),
+    )
+    const scene = sceneOf(api).scene
+    api.suspendLocalPlayer(sceneOf(api))
+    const groupsBefore = scene.children.filter((child) => child.type === 'Group')
+    const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
+    for (const code of [...konami, 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA']) {
+      const key = code.startsWith('Key') ? code.slice(3).toLowerCase() : code
+      pressKey(key, code)
+      releaseKey(key, code)
+    }
+    // Nenhum carro novo (o foguete refaria o grupo do carro) e nada voltou à tela.
+    const groupsAfter = scene.children.filter((child) => child.type === 'Group')
+    expect(groupsAfter).toEqual(groupsBefore)
+  })
+
+  it('soltar depois de um piscar devolve a pessoa visível', async () => {
+    const { api, step } = await world((a) => {
+      a.person('#f97316', 'bone')
+      a.personPlace(5, 5, 0)
+    })
+    const rules = api as unknown as { setLife(n: number): void; hurt(n: number): void }
+    rules.setLife(3)
+    const person = personGroupOf(api)[0]
+    rules.hurt(1)
+    // Suspende no meio do piscar, na fase apagada.
+    for (let i = 0; i < 30 && person?.visible; i++) step(1)
+    expect(person?.visible).toBe(false)
+    const token = sceneOf(api)
+    api.suspendLocalPlayer(token)
+    step(90)
+    api.restoreLocalPlayer(token)
+    expect(person?.visible).toBe(true)
+  })
+
+  it('a suspensão conta quem segura: só o último a soltar devolve o jogador', async () => {
+    const { api } = await world((a) => a.person('#f97316', 'bone'))
+    const token = sceneOf(api)
+    expect(api.suspendLocalPlayer(token)).toBe(true)
+    expect(api.suspendLocalPlayer(token)).toBe(true)
+    expect(api.restoreLocalPlayer(token)).toBe(true)
+    expect(api.isLocalPlayerSuspended()).toBe(true)
+    expect(api.restoreLocalPlayer(token)).toBe(true)
+    expect(api.isLocalPlayerSuspended()).toBe(false)
+    expect(api.restoreLocalPlayer(token)).toBe(false)
+  })
+
+  it('a aba Investigar conta como jogado só o quadro que andou (pausa de quem hospeda)', () => {
+    expect(world3DRuntimeForVariant('investigar')).toContain(
+      'if (!_paused && !_hostPaused) _szJogados++',
+    )
   })
 })

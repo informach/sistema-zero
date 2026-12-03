@@ -42,7 +42,8 @@ export const world3DHostRuntimeSource = `
   var _hostUsed = 0;
   var _hostGeos = Object.create(null);
   var _hostCam = null;
-  var _hostPlayer = null;
+  var _hostPlayer = false;
+  var _hostPlayerHolds = 0;
   var _hostMap = null;
   var _hostTv = null;
   var _hostTq = null;
@@ -84,7 +85,11 @@ export const world3DHostRuntimeSource = `
   function retireHostScene() {
     releaseHostCamera(_hostScene);
     closeHostLayers();
-    restoreLocalPlayer(_hostScene);
+    if (_hostPlayer) {
+      _hostPlayerHolds = 0;
+      _hostPlayer = false;
+      showLocalPlayer();
+    }
     _hostScene = null;
   }
   function renewHostScene(type) {
@@ -132,39 +137,41 @@ export const world3DHostRuntimeSource = `
   function isHostPaused() { return _hostPaused; }
 
   // ---- Jogador da criança suspenso (a partida compartilhada manda nas réplicas) ----
-  function hostPlayerGroups() {
-    return [personGroup, carGroup, boatGroup];
-  }
+  // Quem segura a suspensão conta: só o último a soltar devolve o jogador à tela.
   function suspendLocalPlayer(token) {
     if (!token || token !== _hostScene) return false;
+    _hostPlayerHolds++;
     if (_hostPlayer) return true;
-    var groups = hostPlayerGroups();
-    var shown = [];
-    for (var i = 0; i < groups.length; i++) {
-      shown.push(groups[i] ? groups[i].visible : false);
-      if (groups[i]) groups[i].visible = false;
-    }
-    _hostPlayer = { groups: groups, shown: shown };
+    _hostPlayer = true;
     hostReleaseKeys();
     if (carState) carState.speed = 0;
     if (boatState) boatState.speed = 0;
+    hostKeepPlayerHidden();
     return true;
   }
   function restoreLocalPlayer(token) {
-    var hold = _hostPlayer;
-    if (!hold || !token || token !== _hostScene) return false;
-    _hostPlayer = null;
-    for (var i = 0; i < hold.groups.length; i++) {
-      if (hold.groups[i]) hold.groups[i].visible = hold.shown[i];
-    }
+    if (!_hostPlayer || !token || token !== _hostScene) return false;
+    if (--_hostPlayerHolds > 0) return true;
+    _hostPlayerHolds = 0;
+    _hostPlayer = false;
+    showLocalPlayer();
     return true;
   }
-  function isLocalPlayerSuspended() { return !!_hostPlayer; }
-  // Um piscar (machucado) ou o reinício leve não devolvem o jogador suspenso à tela.
+  function isLocalPlayerSuspended() { return _hostPlayer; }
+  // Pelo estado ATUAL (não por uma foto da suspensão): a pessoa aparece a pé, o carro e o barco
+  // sempre. Um corpo refeito ou um piscar no meio da partida não deixam o jogador sumido depois.
+  function showLocalPlayer() {
+    if (personGroup) personGroup.visible = !driving;
+    if (carGroup) carGroup.visible = true;
+    if (boatGroup) boatGroup.visible = true;
+  }
+  // Um corpo refeito (o modelo que chegou), um piscar ou o reinício leve não devolvem o jogador
+  // suspenso à tela.
   function hostKeepPlayerHidden() {
     if (!_hostPlayer) return;
-    var groups = hostPlayerGroups();
-    for (var i = 0; i < groups.length; i++) if (groups[i]) groups[i].visible = false;
+    if (personGroup) personGroup.visible = false;
+    if (carGroup) carGroup.visible = false;
+    if (boatGroup) boatGroup.visible = false;
   }
 
   // ---- Camada de apresentação ----
@@ -221,6 +228,7 @@ export const world3DHostRuntimeSource = `
     var pm = modelCfg.person;
     var hit = pm && pm.hit ? pm.hit : null;
     var body = null;
+    av.tried = hit;
     if (hit) body = modelBody(hit, 'height', pm.size);
     if (body) {
       av.model = body;
@@ -364,7 +372,7 @@ export const world3DHostRuntimeSource = `
         color: text(o.color, personCfg ? personCfg.color : '#3b82f6'),
         height: positive(o.height) ? o.height : 0,
         state: '', phase: 0, vis: 0, lastX: null, lastZ: null,
-        model: null, parts: null, rig: null, rigMaterial: null, hit: null
+        model: null, parts: null, rig: null, rigMaterial: null, hit: null, tried: null
       };
       hostAvatarBody(holder);
       avatars.push(holder);
@@ -467,7 +475,7 @@ export const world3DHostRuntimeSource = `
         var holder = list[j];
         var av = holder.userData.szAvatar;
         if (!av) continue;
-        if (hit && av.hit !== hit) {
+        if (hit && av.tried !== hit) {
           dropAvatarBody(holder);
           hostAvatarBody(holder);
         }
@@ -598,14 +606,14 @@ export const world3DHostRuntimeSource = `
         heights.push(q(heightAt(x, z), 100));
       }
     }
-    var seen = [];
+    var seen = new Set();
     var colliders = [];
     for (var key in collCells) {
       var cell = collCells[key];
       for (var i = 0; i < cell.length; i++) {
         var c = cell[i];
-        if (seen.indexOf(c) >= 0) continue;
-        seen.push(c);
+        if (seen.has(c)) continue;
+        seen.add(c);
         colliders.push(Object.freeze({
           x: q(c.x, 1000), z: q(c.z, 1000), r: q(c.r, 1000), ground: q(heightAt(c.x, c.z), 100)
         }));
