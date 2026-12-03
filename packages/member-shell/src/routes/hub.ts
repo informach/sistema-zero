@@ -30,6 +30,7 @@ import { optimizeImage, optimizeUgcImage, UnsupportedImageError } from '../serve
 import { type MediaModule, mediaErrorResponse, rejectOversizedRequest } from '../server/media'
 import { r2PresignGetUgc, r2PresignPutUgc, r2PutObject, r2PutObjectUgc } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import {capturePrivateReviewReadWindow} from '../server/pinta-lesson-read-view'
 
 export type HubRoutes = ReturnType<typeof createHubRoutes>
 
@@ -131,7 +132,7 @@ export function createHubRoutes(deps: {
     vid: string | null,
   ): Promise<NextResponse> => {
     if (!revealAuthors) {
-      const ids = [...collectAuthorIds(r.body)]
+      const ids = [...collectAuthorIds(r.body,new Set(),'adult_account')]
       const identities = new Map<string, AdultPublicIdentity>()
       try {
         for (let offset = 0; offset < ids.length; offset += 100) {
@@ -148,7 +149,7 @@ export function createHubRoutes(deps: {
         { status: r.status },
       )
     }
-    const ids = [...collectAuthorIds(r.body)]
+    const ids = [...collectAuthorIds(r.body,new Set(),'learner_profile')]
     if (ids.length > 0) {
       try {
         const res = await members.listAvatarsByProfileIds(ids)
@@ -617,6 +618,7 @@ export function createHubRoutes(deps: {
       if (user instanceof NextResponse) return user
 
       const { id } = await ctx.params
+      const started=Date.now()
       const resolved = await hub.resolveAttachment(id)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -634,6 +636,8 @@ export function createHubRoutes(deps: {
       }
 
       try {
+        const window=capturePrivateReviewReadWindow({checkedAt:resolved.body.checkedAt,validUntil:resolved.body.validUntil},started)
+        window.assertCurrent()
         const key = storageRef.slice(R2_UGC_PREFIX.length)
         const safeKind = isHubAttachmentKind(kind) ? kind : 'document'
         const base = sanitizeFilename(originalName)
@@ -646,7 +650,8 @@ export function createHubRoutes(deps: {
           responseContentDisposition: disposition,
           responseContentType: mime,
         })
-        return NextResponse.redirect(url, 302)
+        window.assertCurrent()
+        return NextResponse.redirect(url, {status:302,headers:{'Cache-Control':'private, no-store'}})
       } catch (error) {
         return mediaErrorResponse(error)
       }

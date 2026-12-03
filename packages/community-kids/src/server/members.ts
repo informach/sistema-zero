@@ -3,6 +3,8 @@ import { shell } from './shell'
 
 export const {
   listMyCourses,
+  listOwnCertificates,
+  exportOwnCertificate,
   listCatalog,
   listParentCourses,
   listParentCatalog,

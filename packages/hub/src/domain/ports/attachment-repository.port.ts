@@ -1,6 +1,8 @@
+import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
 import type { Attachment, AttachmentKind } from '../attachment/attachment'
 
 export interface CreateAttachmentInput {
+  context?:HubActorIdentityContext
   id: string
   ownerId: string
   kind: AttachmentKind
@@ -14,11 +16,11 @@ export interface CreateAttachmentInput {
 export interface AttachmentRepository {
   /** Cria o metadado em `pending_upload` (o BFF já mintou o presigned PUT). */
   create(input: CreateAttachmentInput): Promise<Attachment>
-  findById(id: string): Promise<Attachment | null>
+  findById(id: string, context?:HubActorIdentityContext): Promise<Attachment | null>
   /** Anexos `pending_upload` do dono entre os ids dados (validação do vínculo). */
-  findOwnedPending(ownerId: string, ids: string[]): Promise<Attachment[]>
+  findOwnedPending(ownerId: string, ids: string[], context?:HubActorIdentityContext): Promise<Attachment[]>
   /** Anexos `ready` por tópico (para montar a view). */
-  listByThreadIds(threadIds: string[]): Promise<Map<string, Attachment[]>>
+  listByThreadIds(threadIds: string[], context?:HubActorIdentityContext): Promise<Map<string, Attachment[]>>
   /** Anexos `ready` por comentário (para montar a view). */
-  listByCommentIds(commentIds: string[]): Promise<Map<string, Attachment[]>>
+  listByCommentIds(commentIds: string[], context?:HubActorIdentityContext): Promise<Map<string, Attachment[]>>
 }

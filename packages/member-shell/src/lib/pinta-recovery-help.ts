@@ -1,3 +1,9 @@
+import { canonicalJson } from '@sistemazero/core/creations'
+import {
+  type PintaRecoveryHelpReport,
+  PintaRecoveryHelpReportSchema,
+} from '@sistemazero/core/creations/pinta-recovery-help'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { PintaHostChromeHelp } from '@sistemazero/pinta'
 import { sessionFetch } from './session-fetch'
 
@@ -16,20 +22,38 @@ export function pintaRecoveryHelpFor(
   send: (input: string, init: RequestInit) => Promise<Response> = sessionFetch,
 ): PintaHostChromeHelp | null {
   if (!accountId) return null
+  let pending: { key: string; id: string; report: PintaRecoveryHelpReport } | null = null
   return {
     async send(report) {
+      const key = canonicalJson({
+        kind: report.kind,
+        profile: report.profile,
+        operations: report.operations,
+      })
+      if (pending?.key !== key)
+        pending = {
+          key,
+          id: crypto.randomUUID(),
+          report: PintaRecoveryHelpReportSchema.parse(report),
+        }
+      const command = pending
+      if (!command) throw new Error('O pedido de ajuda não foi preparado.')
       const response = await send(PINTA_RECOVERY_HELP_ENDPOINT, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(report),
+        body: JSON.stringify({ id: command.id, report: command.report }),
       })
       if (!response.ok) throw new Error(`O pedido de ajuda falhou (${response.status}).`)
-      const body = (await response.json().catch(() => null)) as { threadId?: unknown } | null
-      if (typeof body?.threadId !== 'string' || !body.threadId)
-        throw new Error('O pedido de ajuda voltou sem a conversa.')
+      const body: unknown = await response.json().catch(() => null)
+      const threadId =
+        body && typeof body === 'object' && 'threadId' in body
+          ? IdentityUuidSchema.safeParse(body.threadId)
+          : null
+      if (!threadId?.success) throw new Error('O pedido de ajuda voltou sem a conversa.')
+      if (pending?.id === command.id) pending = null
       return {
         label: PINTA_RECOVERY_HELP_WHERE,
-        href: `/recados/${encodeURIComponent(body.threadId)}`,
+        href: `/recados/${encodeURIComponent(threadId.data)}`,
       }
     },
   }

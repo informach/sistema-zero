@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { falasDoQuiz } from '@sistemazero/core/learning/scene'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
@@ -52,12 +52,23 @@ function seedQuizBlock(
   return blockId
 }
 
-const submit = (app: App, lessonId: string, blockId: string, answers: unknown) =>
+const submit = async (
+  app: App,
+  lessonId: string,
+  blockId: string,
+  answers: unknown,
+  operationId = randomUUID(),
+  revision?: string,
+) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/quiz-attempts`, {
       method: 'POST',
       headers: authHeaders,
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify({
+        operationId,
+        revision: revision ?? (await quizRevisionForTest(app, blockId)),
+        answers,
+      }),
     }),
   )
 
@@ -84,6 +95,62 @@ const updateBlock = (
 ) => publishBlock(app, lessonId, { content }, {}, blockId)
 
 describe('Quiz server-side', () => {
+  test('publicação diferente exige atualizar a tentativa e não interpreta o nonce antigo com outra revisão', async () => {
+    const { app, courses, entitlements, quizAttempts } = buildApp(),
+      course = seedSampleCourse(courses),
+      lessonId = course.lessonIds[0],
+      blockId = seedQuizBlock(courses, lessonId, { passingScore: 100 }),
+      operationId = randomUUID(),
+      answers = { q1: ['b'], q2: ['a'] }
+    grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
+    const original = await quizRevisionForTest(app, blockId)
+    expect((await submit(app, lessonId, blockId, answers, operationId, original)).status).toBe(200)
+    const block = courses.blocks.find((item) => item.id === blockId)
+    if (!block) throw new Error('Quiz da prova ausente.')
+    block.contentRevision = randomUUID()
+    for (const revision of [original, block.contentRevision]) {
+      const response = await submit(app, lessonId, blockId, answers, operationId, revision)
+      expect(response.status).toBe(409)
+      expect(await response.text()).not.toContain('correctChoiceIds')
+    }
+    expect(quizAttempts.attempts).toHaveLength(1)
+    expect((await submit(app, lessonId, blockId, answers)).status).toBe(200)
+    expect(quizAttempts.attempts).toHaveLength(2)
+  })
+  test('falha de prêmio recusa tentativa parcial; nonce repete aceite e recusa outro corpo', async () => {
+    const { app, courses, entitlements, quizAttempts, gamification } = buildApp(),
+      course = seedSampleCourse(courses),
+      blockId = seedQuizBlock(courses, course.lessonIds[0], { passingScore: 100 }),
+      operationId = randomUUID(),
+      answers = { q1: ['b'], q2: ['a'] }
+    grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
+    gamification.failAlways = true
+    const first = await submit(app, course.lessonIds[0], blockId, answers, operationId)
+    expect(first.status).toBe(503)
+    expect(await first.json()).toMatchObject({ error: { code: 'LEARNING_STORAGE_UNAVAILABLE' } })
+    expect(quizAttempts.attempts).toHaveLength(0)
+    gamification.failAlways = false
+    const replay = await submit(app, course.lessonIds[0], blockId, answers, operationId)
+    expect(replay.status).toBe(200)
+    expect(await replay.json()).toMatchObject({
+      attemptsCount: 1,
+      passed: true,
+      gamification: { xpAwarded: 30 },
+    })
+    expect(quizAttempts.attempts).toHaveLength(1)
+    expect(
+      (await submit(app, course.lessonIds[0], blockId, { q1: ['a'], q2: ['a'] }, operationId))
+        .status,
+    ).toBe(409)
+    expect(quizAttempts.attempts).toHaveLength(1)
+    const missing = await app.handle(
+      new Request(
+        `http://localhost/members/lessons/${course.lessonIds[0]}/blocks/${blockId}/quiz-attempts`,
+        { method: 'POST', headers: authHeaders, body: JSON.stringify({ answers }) },
+      ),
+    )
+    expect(missing.status).toBe(400)
+  })
   test('previsão corrige só a pergunta pedida, permite corrigir e não registra aprovação parcial', async () => {
     const { app, courses, entitlements } = buildApp()
     const course = seedSampleCourse(courses)
@@ -93,11 +160,20 @@ describe('Quiz server-side', () => {
     const block = courses.blocks.find((b) => b.id === blockId)!
     if (block.content.kind !== 'quiz') throw Error('Quiz ausente')
     block.content.questions[0]!.predictionScene = 'garden-touch'
-    const check = (questionId: string, answers: Record<string, string[]>) =>
+    const check = async (questionId: string, answers: Record<string, string[]>) =>
       app.handle(
         new Request(
           `http://localhost/members/lessons/${lessonId}/blocks/${blockId}/quiz-attempts`,
-          { method: 'POST', headers: authHeaders, body: JSON.stringify({ questionId, answers }) },
+          {
+            method: 'POST',
+            headers: authHeaders,
+            body: JSON.stringify({
+              operationId: randomUUID(),
+              revision: await quizRevisionForTest(app, blockId),
+              questionId,
+              answers,
+            }),
+          },
         ),
       )
     const wrong = await check('q1', { q1: ['a'] })
@@ -228,13 +304,20 @@ describe('Quiz server-side', () => {
     // Simula a corrida check-then-act: a pré-checagem passou (sem cooldown), mas
     // o save com guard perde para um submit concorrente que reprovou primeiro.
     const originalSave = quizAttempts.save.bind(quizAttempts)
-    quizAttempts.save = async () => false
+    let rejectedId = ''
+    quizAttempts.save = async (attempt, guard) => {
+      rejectedId = attempt.id
+      // The competing winner exists in storage when the atomic guard rejects this submit.
+      await originalSave({ ...attempt, id: randomUUID() }, guard)
+      return false
+    }
     const lost = await submit(app, course.lessonIds[0], blockId, { q1: ['a'], q2: ['a'] })
     expect(lost.status).toBe(429)
     expect((await readJson(lost)).error.code).toBe('QUIZ_COOLDOWN')
     quizAttempts.save = originalSave
-    // Nada foi gravado pelo perdedor.
-    expect(quizAttempts.attempts).toHaveLength(0)
+    // Only the concurrent winner remains; the rejected command has no attempt.
+    expect(quizAttempts.attempts).toHaveLength(1)
+    expect(quizAttempts.attempts[0]?.id).not.toBe(rejectedId)
   })
 
   test('gate: complete 409 sem quiz aprovado; após aprovar → 200', async () => {
@@ -368,7 +451,10 @@ describe('Quiz server-side', () => {
     // acessível é barrado ANTES de o servidor dizer se ele existe (a regra que
     // `legacy-lesson-progression.test.ts` fixa). Um id que não é de bloco nenhum cai aí.
     // O bloco de texto abaixo ESTÁ na seção aberta, então chega ao 404 de "não é quiz".
-    expect((await submit(app, lessonId, randomUUID(), { q1: ['b'] })).status).toBe(423)
+    expect(
+      (await submit(app, lessonId, randomUUID(), { q1: ['b'] }, randomUUID(), 'revision-ausente'))
+        .status,
+    ).toBe(423)
     const richTextBlock = courses.blocks.find((b) => b.kind === 'rich_text')
     expect((await submit(app, lessonId, richTextBlock?.id ?? '', { q1: ['b'] })).status).toBe(404)
 

@@ -27,6 +27,7 @@ import type {
 } from '../../../domain/ports/moderation-repository.port'
 import { lockContentTarget } from './content-lock'
 import type { Database } from './db'
+import type { GeneralHubTransaction } from './general-subject-context'
 import { isUniqueViolation } from './pg-errors'
 import {
   appeals,
@@ -91,7 +92,7 @@ interface ReportedContentRow extends PendingRow {
 }
 
 export class DrizzleModerationRepository implements ModerationRepository {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Database | GeneralHubTransaction) {}
 
   async listPending(opts: {
     spaceId?: string

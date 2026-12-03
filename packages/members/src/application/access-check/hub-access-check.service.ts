@@ -1,0 +1,122 @@
+import {
+  HubAccessCheckRequestSchema,
+  HubAccessCheckScopeSchema,
+  type HubAccessFacts,
+} from '@sistemazero/core/hub-access'
+import { isTeamRole } from '@sistemazero/core/identity'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
+import type { HubAccessReadPort } from './hub-access-read.port'
+
+/** Identity and billing are resolved here; the Hub cannot nominate a payer or a profile. */
+export class HubAccessCheckService {
+  constructor(
+    private readonly deps: {
+      actors: CurrentLearningActorAuthority
+      reader: HubAccessReadPort
+    },
+  ) {}
+
+  async execute(input: unknown) {
+    const request = HubAccessCheckRequestSchema.parse(input)
+    const context = await this.deps.actors.resolve(request.actor)
+    let deadline = Date.parse(context.validUntil),
+      closed = false
+    const assertCurrent = () => {
+      const at = context.assertCurrent()
+      if (closed || at >= deadline) {
+        closed = true
+        throw new LearningIdentityUnavailableError()
+      }
+      return at
+    }
+    assertCurrent()
+    const profileId = context.kind === 'learner_profile' ? context.identity.profileId : undefined
+    let access: HubAccessFacts
+    if (context.kind === 'adult_account' && isTeamRole(context.currentRole)) {
+      // Effective team access is not a paid family, enrollment, award or Study.
+      access = {
+        granted: [...request.courseRefs],
+        communities: [...request.communityRefs],
+        hasMaster: true,
+        hasMasterKids: true,
+        clube: null,
+        fullPlan: true,
+        familyTier: null,
+        liveMural: 'unavailable',
+      }
+    } else {
+      access = await this.deps.reader.read(
+        { validUntil: context.validUntil, assertCurrent },
+        async ({ access: accessReader, controls: controlReader }) => {
+          const payer = context.financialOrigin.accountId
+          if (payer === null) {
+            const controls = profileId ? await controlReader.forChild(profileId) : null
+            assertCurrent()
+            return {
+              granted: [],
+              communities: [],
+              hasMaster: false,
+              hasMasterKids: false,
+              clube: controls?.clube ?? null,
+              fullPlan: false,
+              familyTier: null,
+              liveMural: 'unavailable',
+            }
+          } else {
+            const result = await accessReader.executeQualified(
+              payer,
+              [...request.courseRefs],
+              profileId,
+            )
+            assertCurrent()
+            if (result.nextChangeAt !== null) {
+              if (!Number.isFinite(result.nextChangeAt.getTime()))
+                throw new LearningIdentityUnavailableError()
+              deadline = Math.min(deadline, result.nextChangeAt.getTime())
+            }
+            assertCurrent()
+            const facts = result.access
+            if (
+              typeof facts.fullPlan !== 'boolean' ||
+              facts.familyTier === undefined ||
+              (profileId !== undefined && typeof facts.clube !== 'boolean')
+            )
+              throw new LearningIdentityUnavailableError()
+            const communities = new Set(request.communityRefs)
+            return {
+              granted: [...facts.grants].sort(),
+              communities: [
+                ...new Set(facts.communities.filter((ref) => communities.has(ref))),
+              ].sort(),
+              hasMaster: facts.hasMaster,
+              hasMasterKids: facts.hasMasterKids,
+              clube: profileId ? (facts.clube ?? null) : null,
+              fullPlan: facts.fullPlan,
+              familyTier: facts.familyTier,
+              // Official workshop occurrences are qualified by P1-15/16, never by raw IDs here.
+              liveMural: 'unavailable',
+            }
+          }
+        },
+      )
+    }
+    assertCurrent()
+    const answer = HubAccessCheckScopeSchema.parse({
+      state: 'resolved',
+      request,
+      identity: context.identity,
+      generationCreatedAt: context.generationCreatedAt,
+      authorizerAccountId: context.authorizerAccountId,
+      currentRole: context.currentRole,
+      authorizationVersion: context.authorizationVersion,
+      currentUserVersion: context.currentUserVersion,
+      financialOrigin: context.financialOrigin,
+      access,
+      checkedAt: context.checkedAt,
+      validUntil: new Date(deadline).toISOString(),
+    })
+    assertCurrent()
+    return answer
+  }
+}

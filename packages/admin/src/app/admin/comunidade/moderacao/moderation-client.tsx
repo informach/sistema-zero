@@ -88,24 +88,24 @@ function preview(text: string, max = 240): string {
 
 /** O nome que a equipe lê: a criança no Kids, o titular no Adultos. */
 function personName(
-  audience: 'adult' | 'kids' | 'unknown',
+  kind:'adult_account'|'learner_profile'|null,
   identity: HubModerationIdentity | undefined,
   displayName: string | null,
 ): string | null {
   const childName = identity?.childName ?? displayName
-  return (audience === 'kids' ? childName : (identity?.accountName ?? displayName)) || null
+  return (kind==='learner_profile'?childName:kind==='adult_account'?identity?.accountName??displayName:displayName)||null
 }
 
 function authorOf(content: HubPendingItemView): string {
   return (
-    personName(content.context.spaceAudience, content.authorIdentity, content.authorDisplayName) ??
+    personName(content.authorKind, content.authorIdentity, content.authorDisplayName) ??
     'quem escreveu'
   )
 }
 
 function reporterOf(report: HubReportView): string {
   return (
-    personName(report.spaceAudience, report.reporterIdentity, report.reporterDisplayName) ??
+    personName(report.reporterKind, report.reporterIdentity, report.reporterDisplayName) ??
     'quem denunciou'
   )
 }
@@ -116,52 +116,9 @@ function contentPhrase(content: { type: 'thread' | 'comment'; title: string | nu
   return content.title ? `${kind} “${content.title}”` : kind
 }
 
-function PersonDetails({
-  audience,
-  identity,
-  displayName,
-  userId,
-  who = 'author',
-}: {
-  audience: 'adult' | 'kids' | 'unknown'
-  identity?: HubModerationIdentity
-  displayName: string | null
-  userId: string
-  who?: 'author' | 'reporter'
-}) {
-  const primaryName = personName(audience, identity, displayName)
-  const label =
-    who === 'reporter'
-      ? audience === 'kids'
-        ? 'Criança que denunciou'
-        : 'Quem denunciou'
-      : audience === 'kids'
-        ? 'Criança'
-        : 'Quem escreveu'
-
-  return (
-    <div className="space-y-0.5 text-sm text-muted-foreground">
-      <p>
-        <span className="font-medium text-foreground">{label}:</span>{' '}
-        {primaryName || 'Nome não disponível'}
-      </p>
-      {audience === 'kids' ? (
-        <p>
-          <span className="font-medium text-foreground">Responsável:</span>{' '}
-          {identity?.accountName || 'Não identificado'}
-          {identity?.accountEmail ? ` · ${identity.accountEmail}` : ''}
-        </p>
-      ) : identity?.accountEmail ? (
-        <p>{identity.accountEmail}</p>
-      ) : null}
-      {!primaryName ? (
-        <details className="text-xs">
-          <summary className="cursor-pointer">Detalhes técnicos</summary>
-          <p className="mt-1 font-mono">Conta (ID): {userId}</p>
-        </details>
-      ) : null}
-    </div>
-  )
+function PersonDetails({kind,identity,displayName,userId,who='author'}:{kind:'adult_account'|'learner_profile'|null;identity?:HubModerationIdentity;displayName:string|null;userId:string;who?:'author'|'reporter'}){
+ const primaryName=personName(kind,identity,displayName),label=who==='reporter'?'Quem denunciou':kind==='learner_profile'?'Criança':'Quem escreveu'
+ return <div className="space-y-0.5 text-sm text-muted-foreground"><p><span className="font-medium text-foreground">{label}:</span> {primaryName||'Nome não disponível'}</p>{kind==='adult_account'&&identity?.accountEmail?<p>{identity.accountEmail}</p>:null}{kind===null?<p>Identidade aguardando conferência.</p>:null}{!primaryName?<details className="text-xs"><summary className="cursor-pointer">Detalhes técnicos</summary><p className="mt-1 font-mono">{kind==='learner_profile'?'Perfil':kind==='adult_account'?'Conta':'Registro'} (ID): {userId}</p></details>:null}</div>
 }
 
 function Location({ content }: { content: HubPendingItemView }) {
@@ -177,11 +134,9 @@ function Location({ content }: { content: HubPendingItemView }) {
 function ContextExcerpt({
   label,
   excerpt,
-  audience,
 }: {
   label: string
   excerpt: HubModerationExcerptView
-  audience: 'adult' | 'kids'
 }) {
   return (
     <div className="space-y-2 rounded-xl border bg-muted/30 p-3">
@@ -196,7 +151,7 @@ function ContextExcerpt({
       {excerpt.title ? <p className="text-sm font-medium">{excerpt.title}</p> : null}
       <p className="whitespace-pre-wrap text-sm text-muted-foreground">{preview(excerpt.body)}</p>
       <PersonDetails
-        audience={audience}
+        kind={excerpt.authorKind}
         identity={excerpt.authorIdentity}
         displayName={excerpt.authorDisplayName}
         userId={excerpt.authorId}
@@ -213,14 +168,12 @@ function ContentContext({ content }: { content: HubPendingItemView }) {
         <ContextExcerpt
           label="Tópico relacionado"
           excerpt={content.context.thread}
-          audience={content.context.spaceAudience}
         />
       ) : null}
       {content.context.replyTo ? (
         <ContextExcerpt
           label="Em resposta a"
           excerpt={content.context.replyTo}
-          audience={content.context.spaceAudience}
         />
       ) : null}
     </div>
@@ -243,7 +196,7 @@ function ModeratedContent({ content }: { content: HubPendingItemView | HubReport
             {content.title ? <h3 className="font-semibold">{content.title}</h3> : null}
           </div>
           <PersonDetails
-            audience={content.context.spaceAudience}
+            kind={content.authorKind}
             identity={content.authorIdentity}
             displayName={content.authorDisplayName}
             userId={content.authorId}
@@ -316,6 +269,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
 
   // ban/mute form
   const [mbUserId, setMbUserId] = useState('')
+  const [mbSubjectKind,setMbSubjectKind]=useState<'adult_account'|'learner_profile'>('learner_profile')
   const [mbKind, setMbKind] = useState<'mute' | 'ban'>('mute')
   const [mbReason, setMbReason] = useState('')
 
@@ -429,14 +383,20 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   const target = (t: HubPendingItemView | HubReportView): 'threads' | 'comments' =>
     ('type' in t ? t.type : t.targetType) === 'thread' ? 'threads' : 'comments'
 
+  function removeUnknown(item:HubPendingItemView){
+    const operationId=crypto.randomUUID()
+    confirm({title:'Remover este conteúdo?',message:'O conteúdo sai da comunidade; a identidade legada continua pendente de conferência.',confirmText:'Remover conteúdo',confirmVariant:'destructive',onConfirm:()=>run(()=>apiSend(`/api/hub/admin/${target(item)}/${item.id}/delete`,'POST',{operationId}),'Conteúdo removido.')})
+  }
+
   function approve(item: HubPendingItemView) {
+    const operationId=crypto.randomUUID()
     confirm({
       title: 'Aprovar e publicar?',
       message: `${capitalize(contentPhrase(item))} de ${authorOf(item)} aparece para a comunidade agora.`,
       confirmText: 'Aprovar e publicar',
       onConfirm: () =>
         run(
-          () => apiSend(`/api/hub/admin/${target(item)}/${item.id}/approve`, 'POST'),
+          () => apiSend(`/api/hub/admin/${target(item)}/${item.id}/approve`, 'POST',{operationId}),
           'Publicado.',
         ),
     })
@@ -458,6 +418,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   )
 
   function reject(item: HubPendingItemView) {
+    const operationId=crypto.randomUUID()
     noteRef.current = ''
     confirm({
       title: 'Não publicar?',
@@ -471,13 +432,14 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       confirmVariant: 'destructive',
       onConfirm: () =>
         run(
-          () => apiSend(`/api/hub/admin/${target(item)}/${item.id}/reject`, 'POST', reasonBody()),
+          () => apiSend(`/api/hub/admin/${target(item)}/${item.id}/reject`, 'POST', {...reasonBody(),operationId}),
           'Não vai ser publicado.',
         ),
     })
   }
 
   function hide(report: HubReportView & { content: HubReportedContentView }) {
+    const operationId=crypto.randomUUID()
     noteRef.current = ''
     confirm({
       title: 'Esconder o conteúdo?',
@@ -496,7 +458,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
             apiSend(
               `/api/hub/admin/${target(report)}/${report.targetId}/hide`,
               'POST',
-              reasonBody(),
+              {...reasonBody(),operationId},
             ),
           'Conteúdo escondido.',
         ),
@@ -504,6 +466,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   }
 
   function decideAppeal(appeal: HubAppealView, action: 'accept' | 'deny') {
+    const operationId=crypto.randomUUID()
     noteRef.current = ''
     const who = appeal.authorDisplayName ?? 'a pessoa'
     confirm({
@@ -528,7 +491,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         run(
           () =>
             apiSend(`/api/hub/admin/appeals/${appeal.id}/resolve`, 'POST', {
-              action,
+              action,operationId,
               ...(noteRef.current.trim() ? { note: noteRef.current.trim() } : {}),
             }),
           action === 'accept' ? 'A publicação voltou ao ar.' : 'O pedido foi decidido.',
@@ -537,6 +500,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   }
 
   function resolve(report: HubReportView) {
+    const operationId=crypto.randomUUID()
     confirm({
       title: 'Resolver sem esconder?',
       message: report.content
@@ -546,13 +510,14 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       onConfirm: () =>
         run(
           () =>
-            apiSend(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', { action: 'resolve' }),
+            apiSend(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', { action: 'resolve',operationId }),
           'Denúncia resolvida.',
         ),
     })
   }
 
   function dismiss(report: HubReportView) {
+    const operationId=crypto.randomUUID()
     confirm({
       title: 'Descartar a denúncia?',
       message: `A denúncia de ${reporterOf(report)} é descartada, sem mudar nada no conteúdo.`,
@@ -560,7 +525,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       onConfirm: () =>
         run(
           () =>
-            apiSend(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', { action: 'dismiss' }),
+            apiSend(`/api/hub/admin/reports/${report.id}/resolve`, 'POST', { action: 'dismiss',operationId }),
           'Denúncia descartada.',
         ),
     })
@@ -570,13 +535,14 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   const spaceName = visibleSpaces.find((space) => space.id === spaceId)?.name ?? 'este espaço'
 
   function muteBan() {
+    const operationId=crypto.randomUUID()
     if (!spaceId) {
       toast.error('Escolha um espaço primeiro.')
       return
     }
     const userId = mbUserId.trim()
     if (!userId) {
-      toast.error('Cole o ID da conta.')
+      toast.error('Informe o ID do perfil ou da conta selecionada.')
       return
     }
     const kind = mbKind
@@ -592,8 +558,8 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         run(
           async () => {
             await apiSend(`/api/hub/admin/${kind === 'mute' ? 'mutes' : 'bans'}`, 'POST', {
-              userId,
-              spaceId,
+              subject:mbSubjectKind==='learner_profile'?{kind:'learner_profile',profileId:userId}:{kind:'adult_account',accountId:userId},
+              operationId,spaceId,
               reason: mbReason.trim() || null,
             })
             setMbUserId('')
@@ -605,6 +571,8 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
   }
 
   function lift(mb: HubMuteBanView) {
+    const operationId=crypto.randomUUID()
+    if(!mb.subject){toast.error('Este registro aguarda conferência de identidade.');return}
     const mute = mb.kind === 'mute'
     confirm({
       title: mute ? 'Tirar o silêncio?' : 'Tirar o afastamento?',
@@ -616,8 +584,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         run(
           () =>
             apiSend(`/api/hub/admin/${mute ? 'mutes' : 'bans'}/remove`, 'POST', {
-              userId: mb.userId,
-              spaceId,
+              subject:mb.subject,operationId,spaceId,
             }),
           mute ? 'Silêncio tirado.' : 'Afastamento tirado.',
         ),
@@ -687,11 +654,12 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
             pending.map((item) => (
               <Card key={item.id} className="space-y-4 rounded-[18px] p-5">
                 <ModeratedContent content={item} />
+                {!item.authorKind?<><p className="text-sm text-muted-foreground">Identidade legada ainda não conferida. A equipe pode remover este conteúdo concreto por segurança.</p><Button variant="outline" disabled={off} onClick={()=>removeUnknown(item)}>Remover conteúdo</Button></>:null}
                 <div className="flex flex-wrap gap-2">
                   <Button
                     className="min-h-11 px-4"
-                    disabled={off}
-                    title={readOnlyHint}
+                    disabled={off||!item.authorKind}
+                    title={!item.authorKind?'Aguarda conferência de identidade.':readOnlyHint}
                     onClick={() => approve(item)}
                   >
                     Aprovar e publicar
@@ -699,8 +667,8 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
                   <Button
                     className="min-h-11 px-4"
                     variant="outline"
-                    disabled={off}
-                    title={readOnlyHint}
+                    disabled={off||!item.authorKind}
+                    title={!item.authorKind?'Aguarda conferência de identidade.':readOnlyHint}
                     onClick={() => reject(item)}
                   >
                     Não publicar
@@ -897,11 +865,12 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
       {activeTab === 'silenciados' && showSilenced && spaceId ? (
         <section aria-label="Silenciados" className="space-y-3">
           <Card className="space-y-3 rounded-[18px] p-5">
+            <Field label="Tipo de identidade" htmlFor="mb-subject-kind"><Select id="mb-subject-kind" value={mbSubjectKind} onChange={event=>setMbSubjectKind(event.target.value==='adult_account'?'adult_account':'learner_profile')}><option value="learner_profile">Perfil da criança</option><option value="adult_account">Conta adulta</option></Select></Field>
             <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
               <Field
-                label="Conta (ID)"
+                label="Sujeito (ID)"
                 htmlFor="mb-user"
-                hint="Na ficha da conta, abra Detalhes técnicos e copie o ID da conta."
+                hint="Escolha o tipo exato e copie o ID da ficha correspondente. O servidor confere a identidade atual."
               >
                 <Input
                   id="mb-user"
@@ -956,13 +925,14 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
                   ) : null}
                   <details className="text-xs text-muted-foreground">
                     <summary className="cursor-pointer">Detalhes técnicos</summary>
-                    <p className="mt-1 break-all font-mono">Conta (ID): {mb.userId}</p>
+                    <p className="mt-1 break-all font-mono">{mb.subject?.kind==='learner_profile'?'Perfil (ID)':mb.subject?.kind==='adult_account'?'Conta (ID)':'Identidade pendente'}: {mb.userId}</p>
                   </details>
                 </div>
                 <Button
                   className="min-h-11 px-4"
                   variant="outline"
-                  disabled={busy}
+                  disabled={busy||!mb.subject}
+                  title={!mb.subject?'Aguarda conferência de identidade.':undefined}
                   onClick={() => lift(mb)}
                 >
                   {mb.kind === 'mute' ? 'Tirar o silêncio' : 'Tirar o afastamento'}

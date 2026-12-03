@@ -10,6 +10,7 @@ import { forwardUpstream } from '@/server/forward'
 import { resolveAttachment } from '@/server/hub'
 import { mediaErrorResponse } from '@/server/media'
 import { r2PresignGetUgc } from '@/server/r2'
+import {capturePrivateReviewReadWindow} from '@sistemazero/member-shell/server/pinta-lesson-read-view'
 
 const R2_UGC_PREFIX = 'r2ugc:'
 
@@ -22,6 +23,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       { status: 400 },
     )
   }
+  const started=Date.now()
   const resolved = await resolveAttachment(id)
   if (resolved.status !== 200 || !resolved.body) {
     return forwardUpstream({
@@ -40,6 +42,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
     )
   }
   try {
+    const window=capturePrivateReviewReadWindow({checkedAt:resolved.body.checkedAt,validUntil:resolved.body.validUntil},started)
+    window.assertCurrent()
     const safeKind = isHubAttachmentKind(kind) ? kind : 'document'
     const base = sanitizeFilename(originalName)
     const ext = extForMime(mime)
@@ -51,7 +55,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       responseContentDisposition: disposition,
       responseContentType: mime,
     })
-    return NextResponse.redirect(url, 302)
+    window.assertCurrent()
+    return NextResponse.redirect(url,{status:302,headers:{'Cache-Control':'private, no-store'}})
   } catch (error) {
     return mediaErrorResponse(error)
   }

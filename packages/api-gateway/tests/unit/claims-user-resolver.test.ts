@@ -87,3 +87,11 @@ describe('createClaimsUserResolver — sessão de impersonação (claim act)', (
     expect(user?.impersonatorId).toBeUndefined()
   })
 })
+
+test('validade original vem do JWT verificado e não é renovada a partir da sessão ou do relógio', async()=>{
+ const exp=1796256000, valid=new Date(exp*1000).toISOString()
+ expect((await resolver.resolve(jwt('account-1',{...baseClaims,exp})))?.sessionExpiresAt).toBe(valid)
+ for(const invalid of [undefined,'1796256000',-1,1.5,Infinity,NaN,8640000000001])
+  expect((await resolver.resolve(jwt('account-1',{...baseClaims,exp:invalid})))?.sessionExpiresAt).toBeUndefined()
+ expect((await resolver.resolve({kind:'session',subject:'account-1',claims:{...baseClaims,exp}}))?.sessionExpiresAt).toBeUndefined()
+})

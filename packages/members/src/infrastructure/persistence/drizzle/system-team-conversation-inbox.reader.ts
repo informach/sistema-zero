@@ -6,10 +6,9 @@ import {
   type SystemTeamConversationSummary,
 } from '../../../domain/conversations/system-team-conversation-inbox'
 import type { SystemTeamConversationInboxReader } from '../../../domain/ports/system-team-conversation-inbox-reader.port'
-import { assertConversationHistoryImported } from './conversation-history-import-fence'
+import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import type { Database } from './db'
 import {
-  accountDeletionFences,
   canonicalLearnerProfiles,
   courses,
   learningConversationMessages,
@@ -32,18 +31,18 @@ export class DrizzleSystemTeamConversationInboxReader implements SystemTeamConve
   read(authority: ResolvedStaffConversationAuthorization, input: SystemTeamConversationInboxQuery) {
     const query = SystemTeamConversationInboxQuerySchema.parse(input)
     return withSystemTeamConversationRead(this.db, authority, this.clock, async (tx, staffId) => {
-      await assertConversationHistoryImported(tx)
       const unread = sql`exists(select 1 from ${learningConversationMessages} incoming where incoming.conversation_id=c.id
         and incoming.author_role='student' and incoming.sequence>coalesce(r.read_sequence,0))`,
         base = sql`from ${learningConversations} c
           left join ${learningConversationStaffReads} r on r.conversation_id=c.id and r.staff_user_id=${staffId}::uuid
-          where c.scope_key='profile' and c.audience=${query.audience}
+          where c.scope_key='profile' ${query.audience ? sql`and c.audience=${query.audience}` : sql``}
           and ((c.subject_kind='learner_profile' and exists(select 1 from ${canonicalLearnerProfiles} p
             where p.profile_id=c.subject_id and p.creator_account_snapshot_id=c.creator_account_snapshot_id and p.deleted_at is null))
-            or(c.subject_kind='adult_account' and c.creator_account_snapshot_id=c.subject_id and not exists(
-              select 1 from ${accountDeletionFences} f where f.account_id=c.subject_id)))
+            or(c.subject_kind='adult_account' and c.creator_account_snapshot_id=c.subject_id and not ${adultNamespaceClosed(sql`c.subject_id`)}))
           and(c.broadcast_id is null or exists(select 1 from ${learningConversationMessages} incoming where incoming.conversation_id=c.id and incoming.author_role='student'))
           ${query.subject ? sql`and c.subject_kind=${query.subject.kind} and c.subject_id=${query.subject.kind === 'learner_profile' ? query.subject.profileId : query.subject.accountId}::uuid` : sql``}
+          ${query.subjectId ? sql`and c.subject_id=${query.subjectId}::uuid` : sql``}
+          ${query.subjects ? sql`and (${sql.join(query.subjects.map(subject=>sql`(c.subject_kind=${subject.kind} and c.subject_id=${subject.kind==='learner_profile'?subject.profileId:subject.accountId}::uuid)`),sql` or `)})` : sql``}
           ${query.workflowStatus ? sql`and c.workflow_status=${query.workflowStatus}` : sql``}
           ${query.contextType ? sql`and c.context_type=${query.contextType}` : sql``}
           ${query.courseId ? sql`and c.course_id=${query.courseId}::uuid` : sql``}

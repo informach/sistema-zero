@@ -357,15 +357,13 @@ describe('tópicos e comentários', () => {
 
   test('paginação por cursor (mais novos primeiro)', async () => {
     let ms = Date.parse('2026-06-01T00:00:00.000Z')
-    const clock = () => {
-      ms += 1000
-      return new Date(ms)
-    }
+    const clock = () => new Date(ms)
     const ctx = buildApp({ clock })
     const { channelId } = await seedChannel(ctx)
     const user = randomUUID()
     const ids: string[] = []
     for (const title of ['a', 'b', 'c']) {
+      ms+=1000
       const r = await ctx.app.handle(
         jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
           headers: studentHeaders(user),

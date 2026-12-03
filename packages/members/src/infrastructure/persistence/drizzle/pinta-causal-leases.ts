@@ -1,19 +1,26 @@
 import { and, eq, inArray, lte, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
+import {
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Tx } from './pinta-causal-store'
-import { creations as c, pintaCausalUnits as u } from './schema'
 
 export async function expirePintaUnits(
   tx: Tx,
   scope: { userId: string; accountId: string; audience: CourseAudience },
   now: Date,
   individual = false,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const { creations: c, units: u } = selection.tables
   const ids = await tx
     .update(u)
     .set({ state: 'expired', intent: null, pages: null })
     .where(
       and(
+        creationStoreSubject(selection, 'units'),
         eq(u.userId, scope.userId),
         eq(u.accountId, scope.accountId),
         eq(u.audience, scope.audience),
@@ -31,6 +38,7 @@ export async function expirePintaUnits(
     .set(clearPending())
     .where(
       and(
+        creationStoreSubject(selection, 'creations'),
         eq(c.userId, scope.userId),
         eq(c.accountId, scope.accountId),
         eq(c.audience, scope.audience),

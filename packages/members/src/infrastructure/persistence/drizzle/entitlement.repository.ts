@@ -62,6 +62,12 @@ function fromRow(row: Row): EntitlementAggregate {
   })
 }
 
+/** Same legacy active predicate/mapper, usable by a qualified read-only transaction. */
+export async function readActiveEntitlements(db: Pick<Database, 'select'>, userId: string, now: Date) {
+  const rows = await db.select().from(entitlements).where(activePredicate(userId, now))
+  return rows.map(fromRow)
+}
+
 /** Matrícula ativa = `status='active'` E (vitalícia OU dentro da validade). */
 function activePredicate(userId: string, now: Date) {
   return and(
@@ -193,8 +199,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
   }
 
   async listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]> {
-    const rows = await this.db.select().from(entitlements).where(activePredicate(userId, now))
-    return rows.map(fromRow)
+    return readActiveEntitlements(this.db, userId, now)
   }
 
   async latestActiveFixedExpiry(

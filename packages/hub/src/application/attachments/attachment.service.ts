@@ -1,3 +1,5 @@
+import { requireHubGeneralActor, ownsGeneralContent } from '../access/general-actor'
+import { hubSubjectSnapshot, sameHubSubject } from '../../domain/identity/hub-general-context'
 import type {
   Attachment,
   AttachmentKind,
@@ -38,6 +40,8 @@ export interface ResolvedAttachment {
   kind: AttachmentKind
   originalName: string
   sizeBytes: number
+  checkedAt:string
+  validUntil:string
 }
 
 /**
@@ -58,6 +62,7 @@ export class AttachmentService {
   ) {}
 
   async register(actor: Actor, cmd: RegisterAttachmentCommand): Promise<{ id: string }> {
+    const context=requireHubGeneralActor(actor)
     if (!isAttachmentKind(cmd.kind)) throw new AttachmentTypeNotAllowedError()
     const max = this.limits.maxBytesByKind[cmd.kind]
     if (!Number.isInteger(cmd.sizeBytes) || cmd.sizeBytes <= 0 || cmd.sizeBytes > max) {
@@ -78,6 +83,7 @@ export class AttachmentService {
     const created = await this.attachments.create({
       id: this.newId(),
       ownerId: actor.userId,
+      context,
       kind: cmd.kind,
       storageRef,
       mime,
@@ -94,14 +100,16 @@ export class AttachmentService {
    * (canal + visibilidade do tópico/comentário).
    */
   async resolve(actor: Actor, attachmentId: string): Promise<ResolvedAttachment> {
-    const a = await this.attachments.findById(attachmentId)
+    const context=requireHubGeneralActor(actor)
+    const a = await this.attachments.findById(attachmentId,context)
     if (!a) throw new AttachmentNotFoundError()
     if (a.status === 'pending_upload') {
-      if (a.ownerId !== actor.userId && !actor.privileged) throw new AttachmentNotFoundError()
+      if ((!a.ownerSubject||!sameHubSubject(a.ownerSubject,hubSubjectSnapshot(context))) && !actor.privileged) throw new AttachmentNotFoundError()
     } else {
       await this.assertCanSeeParent(actor, a)
     }
-    return this.toResolved(a)
+    context.assertCurrent()
+    return {...this.toResolved(a),checkedAt:new Date(context.observedAt).toISOString(),validUntil:context.validUntil}
   }
 
   /**
@@ -109,13 +117,15 @@ export class AttachmentService {
    * aluno: conteúdo oculto/rejeitado precisa continuar inspecionável pela equipe.
    */
   async resolveForModeration(actor: Actor, attachmentId: string): Promise<ResolvedAttachment> {
+    const context=requireHubGeneralActor(actor)
     if (!actor.privileged) throw new AccessDeniedError('Apenas a equipe pode moderar anexos')
-    const attachment = await this.attachments.findById(attachmentId)
+    const attachment = await this.attachments.findById(attachmentId,context)
     if (!attachment) throw new AttachmentNotFoundError()
-    return this.toResolved(attachment)
+    context.assertCurrent()
+    return {...this.toResolved(attachment),checkedAt:new Date(context.observedAt).toISOString(),validUntil:context.validUntil}
   }
 
-  private toResolved(a: Attachment): ResolvedAttachment {
+  private toResolved(a: Attachment): Omit<ResolvedAttachment,'checkedAt'|'validUntil'> {
     return {
       id: a.id,
       storageRef: a.storageRef,
@@ -132,24 +142,24 @@ export class AttachmentService {
     let threadId = a.threadId
     let commentAuthorId: string | null = null
     if (!threadId && a.commentId) {
-      const comment = await this.threads.findCommentById(a.commentId)
+      const comment = await this.threads.findCommentById(a.commentId,requireHubGeneralActor(actor))
       if (!comment) throw new AttachmentNotFoundError()
       // Mesma régua da leitura de conteúdo: oculto/apagado/recusado some até para
       // o autor (só `pending` o autor/staff ainda enxerga).
       const commentVisible =
         comment.status === 'visible' ||
-        (comment.status === 'pending' && (comment.authorId === actor.userId || actor.privileged))
+        (comment.status === 'pending' && (ownsGeneralContent(actor,comment) || actor.privileged))
       if (!commentVisible) throw new AttachmentNotFoundError()
       threadId = comment.threadId
       commentAuthorId = comment.authorId
     }
     if (!threadId) throw new AttachmentNotFoundError()
 
-    const thread = await this.threads.findThreadById(threadId)
+    const thread = await this.threads.findThreadById(threadId,requireHubGeneralActor(actor))
     if (!thread) throw new AttachmentNotFoundError()
     const threadVisible =
       thread.status === 'visible' ||
-      (thread.status === 'pending' && (thread.authorId === actor.userId || actor.privileged))
+      (thread.status === 'pending' && (ownsGeneralContent(actor,thread) || actor.privileged))
     if (!threadVisible) throw new AttachmentNotFoundError()
 
     const channel = await this.read.findActiveChannelById(thread.channelId)

@@ -1,3 +1,5 @@
+import {HubInstitutionAuthorityUnavailableError} from '../../domain/identity/hub-general-context'
+import { requireHubGeneralActor } from '../access/general-actor'
 import {
   CREATORS_WALL_SLUG,
   defaultWallSlug,
@@ -41,7 +43,11 @@ export class ReadCommunityService {
     private readonly threads: ThreadRepository,
   ) {}
 
-  async listSpaces(actor: Actor, audience: Audience): Promise<{ items: SpacePublicView[] }> {
+  async listSpaces(actor:Actor,audience:Audience):Promise<{items:SpacePublicView[]}>{const context=requireHubGeneralActor(actor),result=await this.listSpacesOperation(actor,audience);context.assertCurrent();return result}
+  async getSpace(actor:Actor,slug:string):Promise<SpacePublicView>{const context=requireHubGeneralActor(actor),result=await this.getSpaceOperation(actor,slug);context.assertCurrent();return result}
+  async listChannels(actor:Actor,slug:string):Promise<{items:ChannelPublicView[]}>{const context=requireHubGeneralActor(actor),result=await this.listChannelsOperation(actor,slug);context.assertCurrent();return result}
+  async myWalls(actor:Actor):Promise<MyWallsView>{const context=requireHubGeneralActor(actor),result=await this.myWallsOperation(actor);context.assertCurrent();return result}
+  private async listSpacesOperation(actor: Actor, audience: Audience): Promise<{ items: SpacePublicView[] }> {
     const spaces = await this.read.listActiveSpaces(audience)
     const annotated = await this.access.resolveSpaceVisibility(actor, spaces)
     // Inacessível só aparece (como "bloqueado") quando o space opta por teaser; os
@@ -52,7 +58,7 @@ export class ReadCommunityService {
     return { items }
   }
 
-  async getSpace(actor: Actor, slug: string): Promise<SpacePublicView> {
+  private async getSpaceOperation(actor: Actor, slug: string): Promise<SpacePublicView> {
     const space = await this.read.findActiveSpaceBySlug(slug)
     if (!space) throw new SpaceNotFoundError()
     const decision = await this.access.decideSpaceAccess(actor, space)
@@ -72,7 +78,7 @@ export class ReadCommunityService {
     return wall ? { ...view, wall } : view
   }
 
-  async listChannels(actor: Actor, slug: string): Promise<{ items: ChannelPublicView[] }> {
+  private async listChannelsOperation(actor: Actor, slug: string): Promise<{ items: ChannelPublicView[] }> {
     const space = await this.read.findActiveSpaceBySlug(slug)
     if (!space) throw new SpaceNotFoundError()
     const decision = await this.access.decideSpaceAccess(actor, space)
@@ -86,7 +92,7 @@ export class ReadCommunityService {
     const ids = visible.map((c) => c.id)
     // Badge de novidade: atividade do canal (maior lastActivityAt visível) vs última visita.
     const [seen, activity] = await Promise.all([
-      this.readState.lastSeen(actor.userId, ids),
+      this.readState.lastSeen(actor.userId,ids,requireHubGeneralActor(actor)),
       this.threads.latestActivityByChannel(ids),
     ])
     return {
@@ -134,7 +140,7 @@ export class ReadCommunityService {
    *   por vínculo `aluno` com o mural aberto ou pausado (e participante, na clínica);
    * - `defaultWall`: o padrão do Compartilhar (regra adotada 63).
    */
-  async myWalls(actor: Actor): Promise<MyWallsView> {
+  private async myWallsOperation(actor: Actor): Promise<MyWallsView> {
     const walls: MyWallView[] = []
     let creators: MyWallsView['creators'] = 'locked'
     const creatorsSpace = await this.read.findActiveSpaceBySlug(CREATORS_WALL_SLUG)
@@ -162,7 +168,8 @@ export class ReadCommunityService {
       const institution = space.institution
       const link = studentWallLink(space, actor.institutions)
       if (!institution || !link) continue
-      const access = await this.access.wallAccess(actor, space)
+      let access
+      try{access=await this.access.wallAccess(actor,space)}catch(error){if(error instanceof HubInstitutionAuthorityUnavailableError)continue;throw error}
       if (!access.read) continue
       const segment = institution.kind === 'escola' ? studentWallSegment(link) : null
       walls.push({
