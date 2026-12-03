@@ -73,15 +73,21 @@ O builder base gera as nove ofertas gerais. Um builder de biblioteca recebe o sn
 
 RPC ocorre antes da TX, nunca sob locks. Tempo de fonte não entra no hash durável. Após os locks, conferir relógio e fatos privados capturados, mantendo checkpoint monotônico; mudança da fonte antes da criação recusa toda a preparação. Replays existentes são consultados e comparados antes de exigir nova dependência, e são rechecados sob lock para corrida. Nunca substituir SKU/código/preço existente em colisão.
 
-- [ ] RED: preparar biblioteca livre cria1produto/2ofertas rascunho com binding e valores oficiais; ID diferente/título igual não colide; editar nome não muda SKU.
-- [ ] RED: UUID/slug/versão/fingerprint divergentes, fonte indisponível ou expiração durante lock não deixam produto/oferta/recibo parcial.
-- [ ] GREEN: replay conserva IDs e documento após mudar metadados/fonte; comando diferente conflita; nenhum aceite/publicação/ativação é fabricado.
+- [x] RED integrado0/1 (`open-library-preparation-red.log`): autoria/publicação Members, fonte TCP e dois bancosGUID reais, mas contrato fechado recusava seleção de UUID/fingerprint. GREEN final8/51 em `open-library-preparation-final.log` (migrations Members0–216 + Catalog reais).
+- [x] Biblioteca livre cria1produto/2ofertas rascunho com binding e valores oficiais; UUID diferente/título igual não colide; editar nome conserva SKU/IDs e recibo anterior. Hash do documento distingue seleção, não relógio/lease.
+- [x] Fonte/metadados atuais divergentes e prazo original vencido sob trava real não deixam preparação parcial. O client expõe deadline privada min(originalRPC,produtor); SQL usa orçamento remanescente, nunca RPC sob TX.
+- [x] Replay de preparo/revisão/publicação retorna o documento original com Members TCP realmente desligado (`stop(true)` encerra keep-alive). Novo comando indisponível permanece recusado, sem sucesso inventado.
+- [x] Vínculo `familyLibrary` e origem comercial não podem ser redirecionados pela edição genérica. CorpoHTTP não define preço/ator: o Elysia normaliza extras conforme contrato já existente; teste verifica centavos e ator persistidos, sem proof privada no JSON.
+- [x] Regressão dirigida CatalogSQL+P10434/161; domínio35/3293; contratosHTTP89/311; Gateway2/40. Logs no `.tmp` original. As fixtures de domínio são rotuladas como dublês; qualificação de publicação/fonte e integração vem do probe2DB real.
+- [ ] Revisão independente e gates remotos da unidade2; sem aceite de fase. Sem alteração de valores, venda ativada, DDL, assinatura, cobrança ou novo protocolo financeiro.
 
 ## Unidade3 — revisão, publicação, cotação e claim
 
 **Arquivos:** Core `family-commerce/family-quote.ts` e snapshot comercial mínimo; Catalog `family-price-revision.ts`, repositório/porta/serviço, `quote.service.ts`, elegibilidade; testes SQL/proposta.
 
 `createDraft` resolve o vínculo do produto/oferta e produz aquele código diretamente; não procura a biblioteca em uma lista global. O documento congela identidade/nome/versão da fonte. Publicar novo documento confere essa associação e os dois aceites existentes, sem ativar venda. Metadado alterado antes desse aceite exige novo documento revisado; não corrigir o preço antigo silenciosamente.
+
+Esse recorte de revisão/publicação já integra a unidade2: teste real prova acervo novo sem invalidar preço e cabeçalho alterado exigindo nova revisão. A identidade comercial integra o rascunho e permanece independente da proveniência dos centavos. Histórico sem `library` conserva seu documento: somente slug congelado de revisão anterior permite resolução factual; uma oferta sem essa prova não é classificada por nome/código. Não se alega coorte legada real nem executa backfill. Quote/claim e gestão completa continuam abaixo, pendentes.
 
 Novo acervo não invalida revisão publicada. Na cotação nova e no claim novo, conferir ID+slug e vendabilidade atual; nome/termos/preço da revisão continuam congelados. Uma alteração de cabeçalho não reprecifica nem invalida o período de quem comprou. Biblioteca arquivada/sem atividade vigente recusa venda nova; não apagar compra nem impedir reconciliação de mandato aceito.
 

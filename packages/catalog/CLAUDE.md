@@ -7,9 +7,23 @@
 `MEMBERS_INTERNAL_TOKEN` (credencial do serviço Members), `x-consumer-id: catalog`, sem cookies
 ou headers do usuário. Sem configuração, echo completo, digest dos metadados ou prazo válido,
 falha fechada com `FAMILY_LIBRARY_SOURCE_UNAVAILABLE`503; ausência real vem explícita em200.
-Os2s começam antes do RPC e não renascem na resposta. Esta unidade prepara o adapter; a integração
-com preparação/revisão/quote é o passo seguinte do plano de catálogo aberto, ainda sem ativação.
+Os 2s começam antes do RPC e não renascem na resposta; o getter privado `deadline` expõe o menor
+prazo para orçamento de SQL. O repositório recebe o diretório obrigatoriamente na composição.
 Não criar variáveis remotas nem dar fallback para token do Catalog ou assunto fixo.
+
+O catálogo base gera 9 ofertas gerais. `POST /catalog/admin/family-prices/source/library`
+seleciona um UUID publicado e projeta 2 condições familiares (mensal/12 meses), com identidade
+própria do Members; não é inventário global nem concessão. `prepare` recebe opcionalmente
+`librarySelection:{libraryId,expectedFingerprint}` e cria 1 produto/2 ofertas draft, SKU/códigos
+estáveis por UUID. Preserva cadastros/recibos antigos; não reprecifica nem ativa. Metadados
+`familyLibrary` e origem comercial não são redirecionáveis pela edição genérica.
+
+Preparação, criação de revisão e publicação consultam Members antes da TX e reconhecem replay
+antes da dependência; a janela original de 2s limita pool/SQL/locks até o efeito. A revisão congela o vínculo
+factual; mudar cabeçalho exige novo documento/aceites, novo acervo não invalida preço. Histórico
+sem UUID só resolve o slug que a revisão anterior já congelou; nome/código nunca classifica.
+Validação de vendabilidade na nova quote/claim, paginação de gestão e UI selecionada pertencem
+às unidades seguintes do plano; não alegar catálogo aberto completo ou liberação comercial.
 
 ## Fase 1, P1-04: preço versionado, catálogo e cotações (01/12/2026)
 
@@ -23,7 +37,7 @@ Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas 
   origem; o runtime lê `family-pricing.source.json` validado por `FamilyPricingSourceSchema`, que
   agora valida TODA a configuração comercial (família, parceria, instituições, oficinas). Custos
   (`cost_assumptions`) ficam fora do read-model. Sem Python nem import de `docs` em produção.
-- **Ofertas familiares (13 rascunhos):** `pricing-table.ts`. Anual direto = compra única por 12
+- **Ofertas familiares (9 gerais + 2 por biblioteca selecionada):** `pricing-table.ts`. Anual direto = compra única por 12
   meses (pix/cartão, sem renovação automática); mensal = assinatura no cartão. Avatar e quarto
   não têm SKU. Simulação (`simulateFamilyPriceDrafts`) nunca vira revisão publicável.
 - **Tabelas preparadas** (`prepared-schedules.ts`, rota `GET .../family-prices/prepared`):

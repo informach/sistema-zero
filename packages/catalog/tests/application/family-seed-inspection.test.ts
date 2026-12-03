@@ -32,7 +32,7 @@ function fixture() {
 }
 
 describe('seed: ofertas familiares só são inspecionadas', () => {
-  test('plan/status/apply listam as treze ofertas da fonte e nunca as criam', async () => {
+  test('plan/status/apply listam as nove ofertas gerais da fonte e nunca as criam', async () => {
     const source = familyCatalogSourceView(() => crypto.randomUUID(), new Date())
     for (const mode of ['plan', 'status', 'apply'] as const) {
       const ports = fixture()
@@ -42,7 +42,7 @@ describe('seed: ofertas familiares só são inspecionadas', () => {
         apply: 'not_supported',
         preparation: '/admin/catalogo/familias',
       })
-      expect(report.family.entries).toHaveLength(13)
+      expect(report.family.entries).toHaveLength(9)
       expect(report.family.entries.every((entry) => entry.state === 'missing')).toBe(true)
       expect(report.created.some((item) => item.key.startsWith('family-v2'))).toBe(false)
       expect(await ports.findOfferByCode('familia-completa-12-meses-v1')).toBeNull()

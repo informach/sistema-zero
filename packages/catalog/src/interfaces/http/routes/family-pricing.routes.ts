@@ -79,6 +79,15 @@ export function familyPricingRoutes(deps: {
       set.headers['cache-control'] = 'private, no-store'
       return deps.service.source()
     })
+    .post(
+      '/catalog/admin/family-prices/source/library',
+      ({ headers, body, set }) => {
+        operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.librarySource(body.libraryId)
+      },
+      { body: t.Object({ libraryId: id }, { additionalProperties: false }) },
+    )
     .get('/catalog/admin/family-prices/state', ({ headers, set }) => {
       operator(headers)
       set.headers['cache-control'] = 'private, no-store'
@@ -98,7 +107,16 @@ export function familyPricingRoutes(deps: {
       },
       {
         body: t.Object(
-          { operationId: id, expectedSourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }) },
+          {
+            operationId: id,
+            expectedSourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
+            librarySelection: t.Optional(
+              t.Object(
+                { libraryId: id, expectedFingerprint: t.String({ pattern: '^[a-f0-9]{64}$' }) },
+                { additionalProperties: false },
+              ),
+            ),
+          },
           { additionalProperties: false },
         ),
       },

@@ -1,4 +1,9 @@
 import {
+  type ActivityLibraryCommercialIdentity,
+  ActivityLibraryCommercialIdentitySchema,
+  activityLibraryCommercialIdentityText,
+} from '@sistemazero/core/activity-library'
+import {
   CentsSchema,
   InstantSchema,
   Sha256Schema,
@@ -197,9 +202,27 @@ export const FamilyDraftOfferSchema = z
       ])
       .readonly(),
     benefits: FamilyDraftBenefitsSchema,
+    library: ActivityLibraryCommercialIdentitySchema.optional(),
     schedule: PriceScheduleSchema.readonly(),
   })
   .superRefine((draft, ctx) => {
+    if (
+      draft.library &&
+      draft.library.fingerprint !== sha256Hex(activityLibraryCommercialIdentityText(draft.library))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Impressão da biblioteca divergente da identidade congelada.',
+      })
+    if (
+      draft.library &&
+      (draft.benefits.library !== draft.library.slug ||
+        draft.schedule.unit !== 'library_family_license')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Biblioteca diferente do benefício ou unidade da oferta.',
+      })
     if (
       (draft.pricingMode === 'subscription') !==
         (draft.billingIntervalMonths === 1 && draft.accessPolicy.mode === 'billing_cycle') ||
@@ -243,6 +266,23 @@ export function buildFamilyPriceDrafts(options: DraftOptions): readonly FamilyDr
   })
 }
 
+/** Duas condições da biblioteca escolhida; nome/slug não determinam preço nem capacidade. */
+export function buildFamilyLibraryPriceDrafts(
+  libraryInput: ActivityLibraryCommercialIdentity,
+  options: DraftOptions,
+): readonly FamilyDraftOffer[] {
+  const library = ActivityLibraryCommercialIdentitySchema.parse(libraryInput),
+    verified = familyPricingSource()
+  if (library.fingerprint !== sha256Hex(activityLibraryCommercialIdentityText(library)))
+    throw new Error('Impressão dos metadados da biblioteca divergente.')
+  return draftsFromParameters(
+    verified,
+    options,
+    { kind: 'source', sourceSha256: verified.sourceSha256 },
+    library,
+  )
+}
+
 /** Simulação não vira revisão publicável com o hash de uma fonte que não contém seus parâmetros. */
 export function simulateFamilyPriceDrafts(
   input: FamilyPricingSource,
@@ -260,6 +300,7 @@ function draftsFromParameters(
   input: FamilyPricingSource,
   options: DraftOptions,
   provenance: FamilyDraftOffer['provenance'],
+  library?: ActivityLibraryCommercialIdentity,
 ): readonly FamilyDraftOffer[] {
   const parsed = FamilyPricingSourceSchema.parse(input)
   const prices = parsed.prices
@@ -312,9 +353,35 @@ function draftsFromParameters(
             ? Object.freeze({ mode: 'billing_cycle' })
             : Object.freeze({ mode: 'fixed', months }),
         benefits: Object.freeze(benefits),
+        ...(library ? { library } : {}),
         schedule: Object.freeze(schedule),
       }),
     )
+  }
+  if (library) {
+    const benefits = {
+      ...empty,
+      libraryProfileCapacity: prices.library.family_profiles,
+      library: library.slug,
+      includesNewLibraryPublications: true,
+    }
+    add(
+      `biblioteca-${library.libraryId}-mensal-v1`,
+      prices.library.family_monthly_cents,
+      1,
+      'library_family_license',
+      benefits,
+    )
+    add(
+      `biblioteca-${library.libraryId}-12-meses-v1`,
+      prices.library.family_annual_cents,
+      12,
+      'library_family_license',
+      benefits,
+    )
+    if (new Set(drafts.map((draft) => draft.schedule.id)).size !== drafts.length)
+      throw new Error('Cada tabela comercial exige uma identidade distinta.')
+    return Object.freeze(drafts)
   }
   const complete = {
     ...empty,
@@ -347,28 +414,6 @@ function draftsFromParameters(
       ...empty,
       additionalProfileCapacity: 1,
     })
-  for (const library of ['school', 'autonomy_coexistence'] as const) {
-    const benefits = {
-      ...empty,
-      libraryProfileCapacity: prices.library.family_profiles,
-      library,
-      includesNewLibraryPublications: true,
-    }
-    add(
-      `biblioteca-${library}-mensal-v1`,
-      prices.library.family_monthly_cents,
-      1,
-      'library_family_license',
-      benefits,
-    )
-    add(
-      `biblioteca-${library}-12-meses-v1`,
-      prices.library.family_annual_cents,
-      12,
-      'library_family_license',
-      benefits,
-    )
-  }
   for (const [kind, monthly, annual, unit, benefits] of [
     [
       'arquipelago',

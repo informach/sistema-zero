@@ -17,6 +17,7 @@ import { UpdateOfferService } from './application/update-offer/update-offer.serv
 import { UpdateProductService } from './application/update-product/update-product.service'
 import type { Env } from './infrastructure/config/env'
 import { CampaignPolicyHttpClient } from './infrastructure/gateways/campaign-policy.client'
+import { MembersLibraryDirectoryHttpClient } from './infrastructure/gateways/members-library-directory.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleCouponRepository } from './infrastructure/persistence/drizzle/coupon.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
@@ -99,6 +100,10 @@ export function createApplication(env: Env): Application {
         newId: () => crypto.randomUUID(),
         quoteTtlSeconds: env.FAMILY_QUOTE_TTL_SECONDS,
         checkoutTermsVersion: env.FAMILY_CHECKOUT_TERMS_VERSION ?? null,
+        libraryDirectory: new MembersLibraryDirectoryHttpClient({
+          baseUrl: env.MEMBERS_BASE_URL,
+          internalToken: env.MEMBERS_INTERNAL_TOKEN,
+        }),
       }),
       () => new Date(),
       env.FAMILY_COMMERCE_ENABLED,

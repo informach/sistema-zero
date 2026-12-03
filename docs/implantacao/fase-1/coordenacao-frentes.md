@@ -1,3 +1,23 @@
+## Coordenação — catálogo aberto, preparo e revisões, 03/12/2026
+
+Revisada a unidade2 comercial: seleção factual de biblioteca produz SKU e duas
+condições oficiais, sem catálogo fixo de assuntos. Preparo/revisão/publicação
+usam a fonte antes da TX, repetem aceites já gravados sem nova dependência e
+conferem a janela original antes dos efeitos. Identidade/fingerprint editorial
+ficam separados dos centavos aprovados; códigos históricos só são resolvidos
+pelo slug congelado no documento, nunca pelo nome/código do produto.
+
+Provas: Members+Catalog reais8/51; regressão SQL34/161; domínio/HTTP103/3482;
+Gateway2/40. Revisão não achou novo defeito funcional. Tipos remotos antecipados
+encontraram somente dois níveis de logger inválidos nas fixtures desta unidade,
+corrigidos para error antes da integração. Todos os gates do SHA publicado
+continuam obrigatórios. Estado/paginação e interface administrativa aberta são
+unidade4; quote/claim atuais são unidade3 ainda em revisão, não incluída aqui.
+
+Integrado somente snapshot congelado da unidade2, com hashes conferidos; sem
+DDL217, corte nativo, venda ou mudanças em produção. Configuração Members do
+Catalog em staging ainda será conferida antes do aceite operacional.
+
 ## Coordenação — origem financeira privada V2 revisada, 02/12/2026
 
 Revisado o produtor Auth/Core aditivo de origem financeira legada V2. A família

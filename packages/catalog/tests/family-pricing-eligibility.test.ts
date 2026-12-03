@@ -7,7 +7,14 @@ import {
   FamilyPriceRevisionSchema,
   FamilyPricingError,
 } from '../src/domain/pricing/family-price-revision'
-import { buildFamilyPriceDrafts, familyPricingSource } from '../src/domain/pricing/pricing-table'
+import { familyPricingSource } from '../src/domain/pricing/pricing-table'
+
+import {
+  autonomyLibrary,
+  draftsWithExampleLibraries,
+  libraryCode,
+  schoolLibrary,
+} from './support/family-library-fixture'
 
 const now = new Date('2026-12-01T12:00:00.000Z')
 const terms = CommercialTermsSchema.parse({
@@ -15,7 +22,7 @@ const terms = CommercialTermsSchema.parse({
   sha256: 'b'.repeat(64),
   documentUrl: 'https://terms.example.invalid/familias-v1',
 })
-const drafts = buildFamilyPriceDrafts({
+const drafts = draftsWithExampleLibraries({
   scheduleIdForCode: () => randomUUID(),
   version: 1,
   validFrom: '2026-11-01T00:00:00.000Z',
@@ -173,13 +180,13 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     for (const code of [
       'arquipelago-mensal-v1',
       'ferramentas-livres-mensal-v1',
-      'biblioteca-school-12-meses-v1',
+      libraryCode(schoolLibrary, '12-meses'),
     ])
       expect(refusal(() => quote([[code, 1]], covered)).code).toBe('FAMILY_QUOTE_NOT_ELIGIBLE')
     // Outra biblioteca e cobertura parcial continuam compráveis.
-    expect(
-      quote([['biblioteca-autonomy_coexistence-12-meses-v1', 1]], covered).components,
-    ).toHaveLength(1)
+    expect(quote([[libraryCode(autonomyLibrary, '12-meses'), 1]], covered).components).toHaveLength(
+      1,
+    )
     const partial = { ...covered, admittedProfiles: 3, gameCoveredProfiles: 2 }
     expect(quote([['arquipelago-mensal-v1', 1]], partial).snapshot.saleTotalCents).toBe(1990)
   })
@@ -237,7 +244,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     const result = quote([
       ['familia-completa-mensal-v1', 1],
       ['perfil-extra-1-meses-v1', 2],
-      ['biblioteca-school-12-meses-v1', 2],
+      [libraryCode(schoolLibrary, '12-meses'), 2],
     ])
     const plan = result.components.find((component) => component.unit === 'family_contract')
     const library = result.components.find(
@@ -249,7 +256,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
       refusal(() =>
         quote([
           ['familia-completa-mensal-v1', 1],
-          ['biblioteca-school-12-meses-v1', 2],
+          [libraryCode(schoolLibrary, '12-meses'), 2],
         ]),
       ).message,
     ).toContain('passa dos perfis')
@@ -284,7 +291,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
         quote(
           [
             ['familia-completa-mensal-v1', 1],
-            ['biblioteca-school-mensal-v1', 1],
+            [libraryCode(schoolLibrary, 'mensal'), 1],
           ],
           library,
         ),
@@ -295,7 +302,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
         [
           ['familia-completa-mensal-v1', 1],
           ['perfil-extra-1-meses-v1', 1],
-          ['biblioteca-school-mensal-v1', 1],
+          [libraryCode(schoolLibrary, 'mensal'), 1],
         ],
         library,
       ).snapshot.saleTotalCents,
@@ -319,8 +326,8 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
       refusal(() =>
         quote(
           [
-            ['biblioteca-school-mensal-v1', 1],
-            ['biblioteca-school-12-meses-v1', 1],
+            [libraryCode(schoolLibrary, 'mensal'), 1],
+            [libraryCode(schoolLibrary, '12-meses'), 1],
           ],
           twoProfiles,
         ),
@@ -351,8 +358,8 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     expect(
       quote(
         [
-          ['biblioteca-school-12-meses-v1', 1],
-          ['biblioteca-autonomy_coexistence-12-meses-v1', 1],
+          [libraryCode(schoolLibrary, '12-meses'), 1],
+          [libraryCode(autonomyLibrary, '12-meses'), 1],
         ],
         twoProfiles,
       ).components,
@@ -373,7 +380,7 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
 
 test('biblioteca sem cobertura medida explicitamente não é tratada como zero para cobrar', () => {
   const result = refusal(() =>
-    quote([['biblioteca-school-mensal-v1', 1]], { ...newFamily, libraries: [] }),
+    quote([[libraryCode(schoolLibrary, 'mensal'), 1]], { ...newFamily, libraries: [] }),
   )
   expect(result.code).toBe('FAMILY_QUOTE_NOT_ELIGIBLE')
   expect(result.message).toContain('cobertura')
