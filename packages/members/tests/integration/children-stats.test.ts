@@ -33,7 +33,8 @@ function statsRequest(accountId: string, profileIds: string[], token = TOKEN): R
 const today = '2026-06-18'
 const now = new Date('2026-06-18T12:00:00.000Z')
 
-describe('GET /members/internal/children-stats', () => {
+// Serviço V1 do cron. A autorização HTTP atual tem provas em guardian-children-stats.test.
+describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
   test('shared ownership keeps journey, tools and pending publications separate between siblings', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const account = randomUUID()
@@ -73,7 +74,11 @@ describe('GET /members/internal/children-stats', () => {
       now,
       privileged: false,
     })
-    const response = await ctx.app.handle(statsRequest(account, [first, second]))
+    const response = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [first, second], {
+        audience: 'kids',
+      }),
+    })
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({
       children: expect.arrayContaining([
@@ -159,7 +164,11 @@ describe('GET /members/internal/children-stats', () => {
       })
     }
 
-    const res = await ctx.app.handle(statsRequest(account, [profileA, profileB, profileC]))
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profileA, profileB, profileC], {
+        audience: 'kids',
+      }),
+    })
     expect(res.status).toBe(200)
     const body = ((await res.json()) as { children: ChildStats[] }).children
 
@@ -197,7 +206,9 @@ describe('GET /members/internal/children-stats', () => {
       now,
       privileged: false,
     })
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body.map((c) => c.profileId)).toEqual([profile])
     expect(body[0]?.xp).toBe(10)
@@ -226,7 +237,9 @@ describe('GET /members/internal/children-stats', () => {
       now,
       privileged: false,
     })
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body[0]?.rankingPosition).toBe(1) // único na coorte → não-nulo
   })
@@ -254,7 +267,9 @@ describe('GET /members/internal/children-stats', () => {
     })
     ctx.gamification.accountIds.set(key, account)
 
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body[0]?.streak.current).toBe(0) // quebrado → 0 (o +1 grátis do mês não cobre 7 dias)
     expect(body[0]?.streak.best).toBe(9) // best NUNCA regride
@@ -297,7 +312,9 @@ describe('GET /members/internal/children-stats', () => {
       project: {},
       submittedAt: now,
     })
-    const res = await ctx.app.handle(statsRequest(account, [profile]))
+    const res = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
+    })
     const body = ((await res.json()) as { children: ChildStats[] }).children
     expect(body[0]?.projectsCount).toBe(1) // só a entrega kids
     expect(body[0]?.submissionsCount).toBe(1)
@@ -357,7 +374,9 @@ describe('Mapa de habilidades na área dos pais (lote 6)', () => {
         payload: { results: [{ checkId: 'nave', passed }], project: { grande: true } },
       })),
     )
-    const response = await ctx.app.handle(statsRequest(account, [child]))
+    const response = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [child], { audience: 'kids' }),
+    })
     expect(response.status).toBe(200)
     const body = (await response.json()) as { children: Array<{ skills: unknown }> }
     expect(body.children[0]?.skills).toEqual({
@@ -391,7 +410,9 @@ describe('Mapa de habilidades na área dos pais (lote 6)', () => {
       now: new Date('2026-11-25T12:00:00.000Z'),
       privileged: false,
     })
-    const response = await ctx.app.handle(statsRequest(account, [child]))
+    const response = Response.json({
+      children: await ctx.legacyChildrenStats.execute(account, [child], { audience: 'kids' }),
+    })
     const body = (await response.json()) as { children: Array<{ skills: unknown }> }
     expect(body.children[0]?.skills).toEqual({ week: [], month: [], highlight: null })
   })

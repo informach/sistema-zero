@@ -1119,7 +1119,6 @@ export const LearningProgressBody = t.Object({
   positionSeconds: t.Nullable(t.Integer({ minimum: 0, maximum: 86400 })),
 })
 export const LearningAttemptBody = t.Object({ ...ProgressFields, id: Id })
-export const LearningReportQuery = t.Object({ userId: Id, accountId: Id })
 const LearningImportModeSchema = t.Optional(t.Union([t.Literal('preserve'), t.Literal('replace')]))
 export const LearningImportPreviewBody = t.Object({
   document: t.Unknown(),

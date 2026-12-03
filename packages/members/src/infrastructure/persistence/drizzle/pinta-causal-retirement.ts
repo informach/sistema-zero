@@ -11,7 +11,15 @@ import {
 } from '@sistemazero/core/creations/pinta-palette-writer'
 import { and, eq, exists, inArray, isNull, lt, lte, notExists, or, sql } from 'drizzle-orm'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import {
+  type CreationSqlStoreSelection,
+  creationProtocolObjectKey,
+  creationStoreSubject,
+  insertPintaObjects,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
+import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { expirePintaUnits } from './pinta-causal-leases'
 import type { Actor, Tx } from './pinta-causal-store'
 import {
@@ -23,21 +31,27 @@ import {
 
 const TTL_GRACE_MS = 20 * 60_000
 
-export async function trackPaletteTicket(tx: Tx, actor: Actor, ticket: PintaPaletteTicket) {
+export async function trackPaletteTicket(
+  tx: Tx,
+  actor: Actor,
+  ticket: PintaPaletteTicket,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
+) {
   const stages = ['upload', 'sealed'] as const
-  await tx
-    .insert(objects)
-    .values(
-      stages.map((stage) => ({
-        ...actor,
-        id: randomUUID(),
-        itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
-        objectKey: pintaPaletteBlobKey(actor, ticket, stage),
-        requiresFence: false,
-        notBefore: new Date(Date.parse(ticket.expiresAt) + TTL_GRACE_MS),
-      })),
-    )
-    .onConflictDoNothing()
+  await budget()
+  await insertPintaObjects(
+    tx,
+    selection,
+    stages.map((stage) => ({
+      ...actor,
+      id: randomUUID(),
+      itemId: PINTA_PALETTE_LIBRARY_ITEM_ID,
+      objectKey: creationProtocolObjectKey(selection, pintaPaletteBlobKey(actor, ticket, stage)),
+      requiresFence: false,
+      notBefore: new Date(Date.parse(ticket.expiresAt) + TTL_GRACE_MS),
+    })),
+  ).onConflictDoNothing()
 }
 
 /** Persist before issuing any PUT. A crashed sealer cannot strand its private candidate. */
@@ -45,21 +59,21 @@ export async function trackPintaObjects(
   tx: Tx,
   a: Actor,
   b: PintaCausalBinding | PintaCausalBackfillBinding,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
   const stages: ('sealed' | 'upload')[] = 'opId' in b ? ['sealed', 'upload'] : ['sealed']
-  await tx
-    .insert(objects)
-    .values(
-      stages.map((stage) => ({
-        ...a,
-        id: randomUUID(),
-        itemId: b.itemId,
-        objectKey: pintaCausalBlobKey(b, stage),
-        requiresFence: false,
-        notBefore: new Date(Date.parse(b.expiresAt) + TTL_GRACE_MS),
-      })),
-    )
-    .onConflictDoNothing()
+  await insertPintaObjects(
+    tx,
+    selection,
+    stages.map((stage) => ({
+      ...a,
+      id: randomUUID(),
+      itemId: b.itemId,
+      objectKey: creationProtocolObjectKey(selection, pintaCausalBlobKey(b, stage)),
+      requiresFence: false,
+      notBefore: new Date(Date.parse(b.expiresAt) + TTL_GRACE_MS),
+    })),
+  ).onConflictDoNothing()
 }
 
 export async function retirePintaPointer(
@@ -69,14 +83,23 @@ export async function retirePintaPointer(
   revision: number,
   objectKey: string | null,
   now: Date,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
 ) {
+  const objects = selection.tables.objects
   if (!objectKey) return
   const notBefore = new Date(now.getTime() + TTL_GRACE_MS)
-  if (objectKey === creationStorageKey(a.userId, 'pinta', itemId, revision, a.audience)) {
-    await tx
-      .insert(objects)
-      .values({ ...a, id: randomUUID(), itemId, objectKey, requiresFence: true, notBefore })
-      .onConflictDoUpdate({ target: objects.objectKey, set: { notBefore } })
+  await budget()
+  if (
+    objectKey ===
+    creationProtocolObjectKey(
+      selection,
+      creationStorageKey(a.userId, 'pinta', itemId, revision, a.audience),
+    )
+  ) {
+    await insertPintaObjects(tx, selection, [
+      { ...a, id: randomUUID(), itemId, objectKey, requiresFence: true, notBefore },
+    ]).onConflictDoUpdate({ target: objects.objectKey, set: { notBefore } })
   } else {
     // Only a previously registered immutable address can enter the exact-key cleanup path here.
     await tx
@@ -84,6 +107,7 @@ export async function retirePintaPointer(
       .set({ notBefore })
       .where(
         and(
+          creationStoreSubject(selection, 'objects'),
           eq(objects.userId, a.userId),
           eq(objects.audience, a.audience),
           eq(objects.itemId, itemId),

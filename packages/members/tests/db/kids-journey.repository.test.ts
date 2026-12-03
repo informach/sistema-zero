@@ -16,7 +16,6 @@ import type {
   KidsJourneyOwner,
   KidsJourneyPreparation,
 } from '../../src/domain/ports/kids-journey-repository.port'
-import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
@@ -26,12 +25,12 @@ import {
   kidsJourneyRevisions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import { seedLegacyConversationControlFixture } from './conversation-control-fixture'
 import {
   kidsJourneyTestTarget,
   OwnedKidsJourneyTestWork,
   openKidsJourneyTestDatabase,
 } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 // Each suite owns its migrated database; the opt-in URL is only the guarded base.
 const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
@@ -45,7 +44,7 @@ if (databaseTarget) {
 const target = databaseTarget?.toString()
 
 describe.skipIf(!target)('Kids journey repository / real migrations', () => {
-  let conn: DbConnection
+  let conn: Awaited<ReturnType<typeof openOwnedKidsJourneyTestDatabase>>
   let repo: DrizzleKidsJourneyRepository
   let seedFixture: {
     policy: typeof kidsJourneyPolicy.$inferSelect
@@ -62,9 +61,8 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   beforeAll(
     () =>
       ownedWork.track(async () => {
-        conn = await openKidsJourneyTestDatabase(target!)
+        conn = await openOwnedKidsJourneyTestDatabase(target!)
         repo = new DrizzleKidsJourneyRepository(conn.db)
-        await truncate()
         // Capture a genuine empty-cohort bootstrap once; dedicated tests exercise populated bootstrap.
         await repo.initializeSeed()
         const preparation = await repo.createSeedPreparation()
@@ -133,14 +131,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       }
     }),
   )
-  async function truncate() {
-    const tables = await conn.sql<
-      { name: string }[]
-    >`select format('%I.%I', schemaname, tablename) as name from pg_tables where schemaname = 'members'`
-    await conn.sql.unsafe(`truncate table ${tables.map((table) => table.name).join(', ')} cascade`)
-    await seedLegacyConversationControlFixture(conn)
-  }
-
   /** No relation-file recreation/fsync per case. Reset every reused singleton/cohort/catalog/award state. */
   async function resetFixtureRows() {
     await conn.sql.begin(async (tx) => {
@@ -1094,7 +1084,7 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   })
 
   test('the QA harness refuses reuse while a client is connected', async () => {
-    await refusal(() => openKidsJourneyTestDatabase(target!))
+    await refusal(() => openKidsJourneyTestDatabase(conn.url))
     expect((await conn.sql`select 1 as alive`)[0]!.alive).toBe(1)
   })
 

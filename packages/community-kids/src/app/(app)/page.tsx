@@ -1,4 +1,6 @@
 import { courseJourneyState, kidsCreativeToolAvailability } from '@sistemazero/core/journey'
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { ArrowRight, BookOpen, Map as MapIcon, Sparkles } from 'lucide-react'
@@ -42,6 +44,12 @@ import { shell } from '@/server/shell'
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const user = await getSession()
   // Numa sessão de PERFIL a saudação é para a CRIANÇA (nome do perfil ativo); o
   // token carrega o nome da CONTA, então o perfil tem prioridade.
@@ -54,7 +62,7 @@ export default async function HomePage() {
   // render nesta rota, a mais acessada. Missões antes vinham de um fetch client
   // pós-hidratação (waterfall); agora entram no Promise.all do servidor.
   const [
-    { status, body },
+    { status },
     gam,
     missions,
     avatarRes,
@@ -64,7 +72,7 @@ export default async function HomePage() {
     walls,
     childPlans,
   ] = await Promise.all([
-    listMyCourses(),
+    Promise.resolve(collection),
     getGamificationReadonly({ withRanking: true }),
     getMissionsReadonly(),
     // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
@@ -84,7 +92,7 @@ export default async function HomePage() {
     readsChildPlans(user) ? readChildPlans().catch(() => null) : Promise.resolve(null),
   ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
-  const courses = body?.courses ?? []
+  const courses = nativeCourses
   // Home = superfície de AÇÃO: só cursos LIBERADOS pela jornada (os travados —
   // futuro/recompensa — vivem no Mapa da Jornada em /cursos). Ordenação
   // ação-primeiro: em andamento → não começados → concluídos (revisão) por último.

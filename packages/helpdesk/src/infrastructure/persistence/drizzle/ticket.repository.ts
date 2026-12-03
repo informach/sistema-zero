@@ -14,7 +14,7 @@ import { densifyVolume, statsWindows, type TicketStats } from '../../../domain/t
 import { humanTakeoverSet, supersedeJobs } from './automation-transactions'
 import type { Database, DbConnection } from './db'
 import { escapeLike } from './pg-errors'
-import { ticketAccessExclusions, ticketMessages, tickets } from './schema'
+import { protectedHubReports, ticketAccessExclusions, ticketMessages, tickets } from './schema'
 
 /** P1-14: chamado comum para toda a equipe; protegido só para admin não afastado. */
 function visibleTo(viewer: TicketViewer | undefined) {
@@ -23,7 +23,8 @@ function visibleTo(viewer: TicketViewer | undefined) {
     select 1 from ${ticketAccessExclusions}
     where ${ticketAccessExclusions.ticketId} = ${tickets.id}
       and ${ticketAccessExclusions.accountId} = ${viewer.userId}
-  ))`
+  ) and not exists(select 1 from ${protectedHubReports} p where p.ticket_id=${tickets.id}
+    and p.automatic_conflicts @> array[${viewer.userId}::uuid]))`
 }
 
 import { recordAutomationHandoff, recordResolutionReopened } from './ticket-events'
@@ -277,7 +278,8 @@ export class DrizzleTicketRepository implements TicketRepository {
       ? this.connection.sql`and (protection = 'standard' or not exists (
           select 1 from helpdesk.ticket_access_exclusions e
           where e.ticket_id = helpdesk.tickets.id and e.account_id = ${viewer.userId}
-        ))`
+        ) and not exists(select 1 from helpdesk.protected_hub_reports p
+          where p.ticket_id=helpdesk.tickets.id and p.automatic_conflicts @> array[${viewer.userId}::uuid]))`
       : this.connection.sql`and protection = 'standard'`
     // `count(*)` do postgres.js chega como STRING (bigint) → sempre coagir.
     const num = (v: unknown) => Number(v ?? 0)

@@ -11,6 +11,7 @@ import {
   ImportConversationHistorySchema,
 } from '../../../domain/conversations/conversation-history-import'
 import { canonicalJson, stableJson } from '../../../domain/shared/stable-json'
+import { verifiedConversationRedaction } from './conversation-adult-erasure-record'
 import { readConversationHistoryBackup } from './conversation-history-backup-record'
 import {
   conversationHistoryClassificationView,
@@ -73,6 +74,18 @@ export async function readConversationHistoryImport(
 ) {
   const [row] = await tx.select().from(imports).where(eq(imports.id, id))
   if (!row) return null
+  const redaction = await verifiedConversationRedaction(tx, 'import', id)
+  if (
+    redaction &&
+    (redaction.root.kind !== 'imported' ||
+      redaction.root.legacy?.importId !== row.id ||
+      redaction.root.legacy.importResultHash !== row.resultHash ||
+      redaction.root.legacy.redactedImportRecordHash !== redaction.proof.redactedRecordHash ||
+      redaction.root.targetAccountId !== row.sourceUserId ||
+      row.subjectKind !== 'adult_account' ||
+      row.creatorAccountSnapshotId !== row.sourceUserId)
+  )
+    throw new ConversationHistoryImportConflictError()
   const command = ImportConversationHistorySchema.parse(row.command),
     records = HistoryIdentityRecordsSchema.parse(row.identityRecords),
     record = records[0]
@@ -87,8 +100,8 @@ export async function readConversationHistoryImport(
     command.backupId !== row.backupId ||
     command.expectedFreezeVersion !== row.freezeVersion ||
     command.expectedSourceHash !== row.sourceHash ||
-    row.requestHash !== conversationImportCommandHash(row.actorId, command) ||
-    row.resultHash !== conversationImportResultHash(row) ||
+    (row.requestHash !== conversationImportCommandHash(row.actorId, command) && !redaction) ||
+    (row.resultHash !== conversationImportResultHash(row) && !redaction) ||
     records.length !== 1 ||
     !record ||
     record.id !== row.sourceUserId ||
@@ -129,7 +142,7 @@ export async function readConversationHistoryImport(
     backup.staffReadCount !== row.staffReadCount
   )
     throw new ConversationHistoryImportConflictError()
-  return { row, command, identity }
+  return { row, command, identity, erased: !!redaction }
 }
 export function conversationHistoryImportReceipt(
   qualified: NonNullable<Awaited<ReturnType<typeof readConversationHistoryImport>>>,

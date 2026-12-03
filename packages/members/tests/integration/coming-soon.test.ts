@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 /**
  * Bloco "em breve" (aula EM PRODUÇÃO): enquanto ele existe, a aula devolve SÓ o
@@ -150,7 +150,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
     expect(res.status).toBe(404)
 
     const staff = await app.handle(new Request(path, { headers: staffHeaders }))
-    expect(staff.status).toBe(200)
+    expect(staff.status).toBe(403)
     expect((await readJson(staff)).storageRef).toBe(anexo.url)
   })
 
@@ -162,7 +162,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
     expect(res.status).toBe(404)
 
     const staff = await app.handle(new Request(path, { headers: staffHeaders }))
-    expect(staff.status).toBe(200)
+    expect(staff.status).toBe(403)
     expect((await readJson(staff)).storageRef).toContain('r2priv:')
   })
 
@@ -195,22 +195,21 @@ describe('Bloco "em breve" (aula em produção)', () => {
       new Request(`http://localhost/members/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, {
         method: 'POST',
         headers: authHeaders,
-        body: JSON.stringify({ answers: { q1: ['a'] } }),
+        body: JSON.stringify({ operationId: randomUUID(), revision: await quizRevisionForTest(app, quizId), answers: { q1: ['a'] } }),
       }),
     )
     expect(res.status).toBe(404)
     expect(JSON.stringify(await readJson(res))).not.toContain('GABARITO SECRETO')
 
-    // A equipe segue conseguindo responder (é como a autora confere a aula). Sem este
-    // lado, tirar o `!privileged` do gate passaria batido.
+    // A prévia da equipe não registra tentativas nem aprovação do aluno.
     const staff = await app.handle(
       new Request(`http://localhost/members/lessons/${lessonId}/blocks/${quizId}/quiz-attempts`, {
         method: 'POST',
         headers: staffHeaders,
-        body: JSON.stringify({ answers: { q1: ['a'] } }),
+        body: JSON.stringify({ operationId: randomUUID(), revision: await quizRevisionForTest(app, quizId), answers: { q1: ['a'] } }),
       }),
     )
-    expect(staff.status).toBe(200)
+    expect(staff.status).toBe(403)
   })
 
   test('ENTREGA do Estúdio numa aula em breve → 404 (não sobrescreve a entrega boa)', async () => {
@@ -254,7 +253,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
         },
       ),
     )
-    expect(staff.status).toBe(200)
+    expect(staff.status).toBe(403)
   })
 
   test('payload da VITRINE de uma aula em breve → não elegível (não publica no Mural)', async () => {

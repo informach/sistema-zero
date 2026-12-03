@@ -41,8 +41,8 @@ function roomThing(id: string): { tier: 'free' | 'coins' | 'trophy'; price: numb
 export class BuyRoomItemService {
   constructor(
     private readonly room: RoomRepository,
-    private readonly coins: GamificationRepository,
-    private readonly gamification: AwardGamificationService,
+    private readonly coins: Pick<GamificationRepository, 'getBalance' | 'spendCoins'>,
+    private readonly gamification: Pick<AwardGamificationService, 'awardRoomItemBuy'>,
     private readonly clock: () => Date,
     private readonly morada?: Pick<MoradaHouseService, 'assertLegacyWritable'>,
   ) {}

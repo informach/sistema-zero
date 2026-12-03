@@ -1,3 +1,4 @@
+import type { LearnerStorageIdentity } from '@sistemazero/core/learning-identity'
 import { and, count, eq, inArray, sql } from 'drizzle-orm'
 import { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
@@ -51,111 +52,119 @@ export class DrizzleGuardianDashboardReader implements GuardianDashboardReader {
   ) {}
 
   read(authorization: GuardianActionAuthorization): Promise<GuardianDashboardFacts> {
-    return withGuardianLearningRead(this.db, authorization, this.clock, async (tx, identity) => {
-      const owner = learningSubjectCoordinates(identity),
-        now = this.clock(),
-        today = localDateSaoPaulo(now)
-      const { from: weekFrom } = weekBoundsUtc(weeklyPeriodKey(today)),
-        { from: monthFrom } = monthBoundsUtc(monthlyPeriodKey(today))
-      const since = weekFrom < monthFrom ? weekFrom : monthFrom
-      const qualified = await readLearningReportSubjects(tx, identity)
-      const states = await new KidsJourneyQueryService({
-        readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners),
-      }).getManyStates([owner])
-      const journey = states.get(owner.userId)
-      if (!journey) throw new LearningConflictError()
-      const catalogue = new DrizzleCourseRepository(tx)
-      const courses = await catalogue.listPublishedCourses('kids')
-      const courseIds = courses.map((course) => course.id)
-      const [gamification, totals, completions, topics, skills, aggregates] = await Promise.all([
-        readGamificationProfile(tx, owner.userId, 'kids'),
-        courseIds.length
-          ? catalogue.countPublishedLessonsByCourseIds(courseIds)
-          : new Map<string, number>(),
-        qualified.length && courseIds.length
-          ? tx
-              .select({ courseId: lessons.courseId, total: count() })
-              .from(lessonCompletions)
-              .innerJoin(lessons, eq(lessons.id, lessonCompletions.lessonId))
-              .innerJoin(modules, eq(modules.id, lessons.moduleId))
-              .where(
-                and(
-                  eq(lessonCompletions.userId, owner.userId),
-                  inArray(lessons.id, qualified),
-                  inArray(lessons.courseId, courseIds),
-                  publishedLessonPredicate(),
-                ),
-              )
-              .groupBy(lessons.courseId)
-          : [],
-        readWeeklyTopicsReport(tx, owner.accountId, owner.userId, 'kids', weekFrom, now, qualified),
-        readSkillFactsReport(tx, owner.accountId, owner.userId, 'kids', since, now, qualified),
-        tx.execute<{
-          xpEarned: string
-          lessonsCompleted: string
-          quizzesPassed: string
-          badgesCount: string
-          badgesUnlocked: string
-          submissionsCount: string
-          submissionsSubmitted: string
-        }>(sql`
-          select event_totals.*, badge_totals.*, submission_totals.* from
-          (select coalesce(sum(${xpEvents.amount}),0)::text as "xpEarned",
-             (count(*) filter (where ${xpEvents.sourceType}='lesson_complete'))::text as "lessonsCompleted",
-             (count(*) filter (where ${xpEvents.sourceType}='quiz_passed'))::text as "quizzesPassed"
-           from ${xpEvents} where ${xpEvents.userId}=${owner.userId}::uuid
-             and ${xpEvents.audience}='kids'
-             and ${xpEvents.createdAt}>=${weekFrom.toISOString()}::timestamptz
-             and ${xpEvents.createdAt}<${now.toISOString()}::timestamptz) event_totals
-          cross join
-          (select count(*)::text as "badgesCount",
-             (count(*) filter (where ${userBadges.unlockedAt}>=${weekFrom.toISOString()}::timestamptz
-               and ${userBadges.unlockedAt}<${now.toISOString()}::timestamptz))::text as "badgesUnlocked"
-           from ${userBadges} where ${userBadges.userId}=${owner.userId}::uuid
-             and ${userBadges.audience}='kids') badge_totals
-          cross join
-          (select count(*)::text as "submissionsCount",
-             (count(*) filter (where ${studioSubmissions.submittedAt}>=${weekFrom.toISOString()}::timestamptz
-               and ${studioSubmissions.submittedAt}<${now.toISOString()}::timestamptz))::text as "submissionsSubmitted"
-           from ${studioSubmissions} where ${studioSubmissions.userId}=${owner.userId}::uuid
-             and ${inArray(studioSubmissions.lessonId, qualified)}) submission_totals
-        `),
-      ])
-      if (gamification && gamification.accountId !== owner.accountId)
-        throw new LearningConflictError()
-      const row = aggregates[0]
-      if (!row) throw new LearningConflictError()
-      const completedByCourse = new Map(
-        completions.map((row) => [row.courseId, nonnegativeCount(row.total)]),
-      )
-      let coursesInProgress = 0,
-        coursesCompleted = 0
-      for (const course of courses) {
-        const total = totals.get(course.id) ?? 0,
-          done = completedByCourse.get(course.id) ?? 0
-        if (total === 0) continue
-        if (done >= total) coursesCompleted++
-        else if (done > 0) coursesInProgress++
-      }
-      return {
-        profileId: owner.userId,
-        journey,
-        gamification,
-        badgesCount: nonnegativeCount(row.badgesCount),
-        coursesInProgress,
-        coursesCompleted,
-        submissionsCount: nonnegativeCount(row.submissionsCount),
-        learningTopics: topics.topics,
-        skills: childSkillsView(skills.facts, { weekFrom, monthFrom }),
-        limits: { skills: skills.limited, topics: topics.limited },
-        week: {
-          xpEarned: nonnegativeCount(row.xpEarned),
-          lessonsCompleted: nonnegativeCount(row.lessonsCompleted),
-          quizzesPassed: nonnegativeCount(row.quizzesPassed),
-          badgesUnlocked: nonnegativeCount(row.badgesUnlocked),
-          submissionsSubmitted: nonnegativeCount(row.submissionsSubmitted),
-        },
-      }
-    })
+    return withGuardianLearningRead(this.db, authorization, this.clock, (tx, identity) =>
+      readLearnerDashboardFacts(tx, identity, this.clock),
+    )
+  }
+}
+
+/** Projection only. The caller must retain its own purpose, current window and RR transaction. */
+export async function readLearnerDashboardFacts(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  identity: LearnerStorageIdentity,
+  clock: () => Date,
+): Promise<GuardianDashboardFacts> {
+  const owner = learningSubjectCoordinates(identity),
+    now = clock(),
+    today = localDateSaoPaulo(now)
+  const { from: weekFrom } = weekBoundsUtc(weeklyPeriodKey(today)),
+    { from: monthFrom } = monthBoundsUtc(monthlyPeriodKey(today))
+  const since = weekFrom < monthFrom ? weekFrom : monthFrom
+  const qualified = await readLearningReportSubjects(tx, identity)
+  const states = await new KidsJourneyQueryService({
+    readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners),
+  }).getManyStates([owner])
+  const journey = states.get(owner.userId)
+  if (!journey) throw new LearningConflictError()
+  const catalogue = new DrizzleCourseRepository(tx)
+  const courses = await catalogue.listPublishedCourses('kids')
+  const courseIds = courses.map((course) => course.id)
+  const [gamification, totals, completions, topics, skills, aggregates] = await Promise.all([
+    readGamificationProfile(tx, owner.userId, 'kids'),
+    courseIds.length
+      ? catalogue.countPublishedLessonsByCourseIds(courseIds)
+      : new Map<string, number>(),
+    qualified.length && courseIds.length
+      ? tx
+          .select({ courseId: lessons.courseId, total: count() })
+          .from(lessonCompletions)
+          .innerJoin(lessons, eq(lessons.id, lessonCompletions.lessonId))
+          .innerJoin(modules, eq(modules.id, lessons.moduleId))
+          .where(
+            and(
+              eq(lessonCompletions.userId, owner.userId),
+              inArray(lessons.id, qualified),
+              inArray(lessons.courseId, courseIds),
+              publishedLessonPredicate(),
+            ),
+          )
+          .groupBy(lessons.courseId)
+      : [],
+    readWeeklyTopicsReport(tx, owner.accountId, owner.userId, 'kids', weekFrom, now, qualified),
+    readSkillFactsReport(tx, owner.accountId, owner.userId, 'kids', since, now, qualified),
+    tx.execute<{
+      xpEarned: string
+      lessonsCompleted: string
+      quizzesPassed: string
+      badgesCount: string
+      badgesUnlocked: string
+      submissionsCount: string
+      submissionsSubmitted: string
+    }>(sql`
+      select event_totals.*, badge_totals.*, submission_totals.* from
+      (select coalesce(sum(${xpEvents.amount}),0)::text as "xpEarned",
+         (count(*) filter (where ${xpEvents.sourceType}='lesson_complete'))::text as "lessonsCompleted",
+         (count(*) filter (where ${xpEvents.sourceType}='quiz_passed'))::text as "quizzesPassed"
+       from ${xpEvents} where ${xpEvents.userId}=${owner.userId}::uuid
+         and ${xpEvents.audience}='kids'
+         and ${xpEvents.createdAt}>=${weekFrom.toISOString()}::timestamptz
+         and ${xpEvents.createdAt}<${now.toISOString()}::timestamptz) event_totals
+      cross join
+      (select count(*)::text as "badgesCount",
+         (count(*) filter (where ${userBadges.unlockedAt}>=${weekFrom.toISOString()}::timestamptz
+           and ${userBadges.unlockedAt}<${now.toISOString()}::timestamptz))::text as "badgesUnlocked"
+       from ${userBadges} where ${userBadges.userId}=${owner.userId}::uuid
+         and ${userBadges.audience}='kids') badge_totals
+      cross join
+      (select count(*)::text as "submissionsCount",
+         (count(*) filter (where ${studioSubmissions.submittedAt}>=${weekFrom.toISOString()}::timestamptz
+           and ${studioSubmissions.submittedAt}<${now.toISOString()}::timestamptz))::text as "submissionsSubmitted"
+       from ${studioSubmissions} where ${studioSubmissions.userId}=${owner.userId}::uuid
+         and ${inArray(studioSubmissions.lessonId, qualified)}) submission_totals
+    `),
+  ])
+  if (gamification && gamification.accountId !== owner.accountId) throw new LearningConflictError()
+  const row = aggregates[0]
+  if (!row) throw new LearningConflictError()
+  const completedByCourse = new Map(
+    completions.map((row) => [row.courseId, nonnegativeCount(row.total)]),
+  )
+  let coursesInProgress = 0,
+    coursesCompleted = 0
+  for (const course of courses) {
+    const total = totals.get(course.id) ?? 0,
+      done = completedByCourse.get(course.id) ?? 0
+    if (total === 0) continue
+    if (done >= total) coursesCompleted++
+    else if (done > 0) coursesInProgress++
+  }
+  return {
+    profileId: owner.userId,
+    journey,
+    gamification,
+    badgesCount: nonnegativeCount(row.badgesCount),
+    coursesInProgress,
+    coursesCompleted,
+    submissionsCount: nonnegativeCount(row.submissionsCount),
+    learningTopics: topics.topics,
+    skills: childSkillsView(skills.facts, { weekFrom, monthFrom }),
+    limits: { skills: skills.limited, topics: topics.limited },
+    week: {
+      xpEarned: nonnegativeCount(row.xpEarned),
+      lessonsCompleted: nonnegativeCount(row.lessonsCompleted),
+      quizzesPassed: nonnegativeCount(row.quizzesPassed),
+      badgesUnlocked: nonnegativeCount(row.badgesUnlocked),
+      submissionsSubmitted: nonnegativeCount(row.submissionsSubmitted),
+    },
   }
 }

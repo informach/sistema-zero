@@ -17,7 +17,7 @@ export const LEARNING_HISTORY_DECISIONS_PATH = '/members/admin/learning-history/
 export const LEARNING_HISTORY_DECISIONS_BODY_BYTES = 1_048_576
 
 /** Own regular team session only: support, Kids, device and delegated account never classify history. */
-export function learningHistoryActor(headers: Headers) {
+export function learningHistoryActor(headers: Headers, subject = 'aulas') {
   if (
     [
       'x-auth-impersonator-id',
@@ -31,7 +31,7 @@ export function learningHistoryActor(headers: Headers) {
     throw new ForbiddenError('Use uma sessão própria regular da equipe.')
   const role = headers['x-auth-user-role']
   if (!role || !(TEAM_ADMIN_ROLES as readonly string[]).includes(role))
-    throw new ForbiddenError('Só a administração classifica o histórico de aulas.')
+    throw new ForbiddenError(`Só a administração classifica o histórico de ${subject}.`)
   const user = IdentityUuidSchema.safeParse(headers['x-auth-user-id']),
     sid = IdentityUuidSchema.safeParse(headers[REGULAR_SESSION_HEADER])
   if (!user.success || !sid.success)

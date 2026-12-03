@@ -43,6 +43,7 @@ import type { ReadLearnerStorageService } from '../../application/internal/read-
 import type { ReadLearningEventDeliveryLifecycleService } from '../../application/internal/read-learning-event-delivery-lifecycle.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
+import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
@@ -114,6 +115,7 @@ import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.rout
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
+import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
@@ -145,6 +147,7 @@ export interface HttpDeps {
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   learningEventDeliveryLifecycle?: ReadLearningEventDeliveryLifecycleService
+  pensaParticipantFacts?: ReadPensaParticipantFactsService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -437,6 +440,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       adultRemovalPreflightRoutes({
         service: deps.adultRemovalPreflight,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.pensaParticipantFacts)
+    app.use(
+      pensaParticipantFactsRoutes({
+        service: deps.pensaParticipantFacts,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

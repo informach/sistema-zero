@@ -10,16 +10,6 @@ import { sessionFetch as fetch } from '../../lib/session-fetch'
 import type { HubMyModerationView } from '../../lib/types'
 
 type Removed = HubMyModerationView['removed'][number]
-type Report = HubMyModerationView['reports'][number]
-
-/** O desfecho da denúncia para quem a fez (Famílias e Escolas, lote 7; ECA Digital). */
-export const REPORT_OUTCOME_TEXT: Record<Report['outcome'], string> = {
-  open: 'A equipe ainda está olhando.',
-  removed: 'A equipe tirou do ar. Obrigado por avisar.',
-  handled: 'A equipe olhou e cuidou do assunto.',
-  kept: 'A equipe olhou e a publicação não vai contra as regras.',
-}
-
 const STATUS_TEXT: Partial<Record<Removed['status'], string>> = {
   hidden: 'Tirada do ar',
   rejected: 'Recusada',
@@ -41,13 +31,20 @@ export function removedByText(item: Pick<Removed, 'removedBy'>): string | null {
 /** A forma mínima que a janela lê (as duas listas); o resto vem do hub como sempre. */
 function isModerationView(value: unknown): value is HubMyModerationView {
   if (typeof value !== 'object' || value === null) return false
-  const view = value as { reports?: unknown; removed?: unknown }
-  return Array.isArray(view.reports) && Array.isArray(view.removed)
+  return (
+    'reportsState' in value &&
+    value.reportsState === 'protected_hold' &&
+    'reports' in value &&
+    Array.isArray(value.reports) &&
+    value.reports.length === 0 &&
+    'removed' in value &&
+    Array.isArray(value.removed)
+  )
 }
 
 /**
- * "Avisos da equipe" (lote 7): o botão abre as denúncias da pessoa com o desfecho e as publicações
- * dela que a equipe tirou do ar, com o motivo e o pedido de revisão. Some quando não há nada a
+ * "Avisos da equipe": o botão abre as publicações da pessoa que a equipe tirou do ar,
+ * com o motivo e o pedido de revisão. Não apresenta relatos de segurança. Some quando não há nada a
  * mostrar ou quando a leitura falha (o Clube e o Mural nunca quebram por causa dele). A bolinha diz
  * que há aviso novo desde a última vez que a janela foi aberta.
  */
@@ -83,7 +80,7 @@ export function ModerationNotices({ buttonClassName }: { buttonClassName?: strin
       .catch(() => {})
   }
 
-  if (!view || (view.reports.length === 0 && view.removed.length === 0)) return null
+  if (!view || view.removed.length === 0) return null
   return (
     <>
       <button
@@ -112,7 +109,7 @@ export function ModerationNotices({ buttonClassName }: { buttonClassName?: strin
         open={open}
         onClose={() => setOpen(false)}
         title="Avisos da equipe"
-        description="O que a equipe decidiu sobre os seus avisos e as suas publicações."
+        description="O que a equipe decidiu sobre as suas publicações."
       >
         <div className="flex flex-col gap-6">
           {view.removed.length > 0 ? (
@@ -131,23 +128,10 @@ export function ModerationNotices({ buttonClassName }: { buttonClassName?: strin
               </ul>
             </section>
           ) : null}
-          {view.reports.length > 0 ? (
-            <section aria-labelledby="avisos-denuncias" className="flex flex-col gap-3">
-              <h3 id="avisos-denuncias" className="font-bold">
-                Seus avisos para a equipe
-              </h3>
-              <ul className="flex flex-col gap-3">
-                {view.reports.map((report) => (
-                  <li key={report.id} className="rounded-xl border border-border p-3 text-sm">
-                    <p>
-                      Você avisou em {day(report.createdAt)}: “{report.reason}”
-                    </p>
-                    <p className="mt-1 font-bold">{REPORT_OUTCOME_TEXT[report.outcome]}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          <p className="text-sm text-muted-foreground">
+            Relatos de segurança ficam no canal protegido. Aqui aparecem os avisos sobre as suas
+            publicações.
+          </p>
         </div>
       </Dialog>
     </>

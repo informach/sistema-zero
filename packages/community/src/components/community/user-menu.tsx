@@ -223,6 +223,9 @@ export function UserMenu({
             </span>
             <ChevronRight className="size-5" aria-hidden />
           </Link>
+          <Link href="/certificados" onClick={close} className={item}>
+            <Trophy className="size-5" aria-hidden /> Meus certificados
+          </Link>
           <Link href="/meu-avatar" prefetch={false} onClick={close} className={item}>
             <PersonStanding className="size-5" aria-hidden />
             <strong>Meu avatar 3D</strong>

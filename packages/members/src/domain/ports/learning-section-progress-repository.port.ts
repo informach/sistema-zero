@@ -1,6 +1,7 @@
 import type { LessonEvidence, SectionProgressRecord } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { LearningLessonPublication } from '../learning/lesson-publication'
+import type { AwardResult } from './gamification-repository.port'
 
 export interface SaveLearningSectionProgress {
   lessonId: string
@@ -17,5 +18,5 @@ export interface LearningSectionProgressRepository {
     context: LearningStorageContext,
     input: SaveLearningSectionProgress,
     publication: LearningLessonPublication,
-  ): Promise<void>
+  ): Promise<AwardResult | null>
 }

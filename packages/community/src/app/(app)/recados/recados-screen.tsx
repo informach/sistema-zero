@@ -32,7 +32,7 @@ export async function RecadosScreen({
             <RecadosList
               key={selectedId ?? 'lista'}
               initialThreads={ok ? (result.body?.threads ?? []) : []}
-              initialNextOffset={ok ? (result.body?.nextOffset ?? null) : null}
+              initialNextCursor={ok ? (result.body?.nextCursor ?? null) : null}
               selectedId={selectedId}
               loadFailed={!ok}
             />

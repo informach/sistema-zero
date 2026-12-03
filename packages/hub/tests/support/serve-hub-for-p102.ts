@@ -60,11 +60,16 @@ try {
   // A porta livre é escolhida antes do app subir; se outro processo a pegar nesse intervalo
   // (Members e Hub sobem juntos), tenta outra.
   let port = 0
+  const reservedPort = process.env.P102_HUB_PORT
+  if (reservedPort && (!/^\d+$/.test(reservedPort) || Number(reservedPort) < 1 || Number(reservedPort) > 65535)) throw new Error('Porta Hub reservada inválida.')
   for (let attempt = 1; ; attempt++) {
-    const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
-    if (socket.port === undefined) throw new Error('Porta livre indisponível.')
-    port = socket.port
-    await socket.stop(true)
+    if (reservedPort) port = Number(reservedPort)
+    else {
+      const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
+      if (socket.port === undefined) throw new Error('Porta livre indisponível.')
+      port = socket.port
+      await socket.stop(true)
+    }
     app = await createApplication(
       loadEnv({
         NODE_ENV: 'test',
@@ -75,6 +80,8 @@ try {
         INTERNAL_API_TOKEN: internalToken,
         AUTH_BASE_URL: authBaseUrl,
         AUTH_INTERNAL_TOKEN: authInternalToken,
+        MEMBERS_BASE_URL:required('P102_MEMBERS_BASE_URL'),
+        MEMBERS_INTERNAL_TOKEN:required('P102_MEMBERS_INTERNAL_TOKEN'),
       }),
     )
     try {
@@ -83,7 +90,7 @@ try {
     } catch (error) {
       await app.stop().catch(() => {})
       app = undefined
-      if (attempt >= 3 || !String(error).includes('EADDRINUSE')) throw error
+      if (reservedPort || attempt >= 3 || !String(error).includes('EADDRINUSE')) throw error
     }
   }
   // Prefixo fixo: os logs estruturados do serviço também saem no stdout em JSON.

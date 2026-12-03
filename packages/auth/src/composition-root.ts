@@ -47,6 +47,7 @@ import { ReadLearnerStorageService } from './application/internal/read-learner-s
 import { ReadLearningEventDeliveryLifecycleService } from './application/internal/read-learning-event-delivery-lifecycle.service'
 import { ReadOwnParentSessionService } from './application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from './application/internal/read-own-regular-session.service'
+import { ReadPensaParticipantFactsService } from './application/internal/read-pensa-participant-facts.service'
 import { ReadProfileAffiliationsService } from './application/internal/read-profile-affiliations.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
@@ -145,6 +146,7 @@ import { DrizzleOwnRegularSessionRepository } from './infrastructure/persistence
 import { DrizzleParentAgeDeclarationRepository } from './infrastructure/persistence/drizzle/parent-age-declaration.repository'
 import { DrizzleParentLearnerDirectoryRepository } from './infrastructure/persistence/drizzle/parent-learner-directory.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
+import { DrizzlePensaParticipantFactsRepository } from './infrastructure/persistence/drizzle/pensa-participant-facts.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from './infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/drizzle/profile-admission.repository'
@@ -680,6 +682,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     learningEventDeliveryLifecycle: new ReadLearningEventDeliveryLifecycleService(
       new DrizzleLearningEventDeliveryLifecycleRepository(db, () => new Date()),
+    ),
+    pensaParticipantFacts: new ReadPensaParticipantFactsService(
+      new DrizzlePensaParticipantFactsRepository(db, () => new Date()),
     ),
     conversationDeliveryLifecycle: new ReadConversationDeliveryLifecycleService(
       new DrizzleConversationDeliveryLifecycleRepository(db, () => new Date()),

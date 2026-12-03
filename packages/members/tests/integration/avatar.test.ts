@@ -4,7 +4,8 @@ import { AVATAR_CATALOG as C, equipPart, withEars } from '@sistemazero/core/avat
 import { buildApp } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
-const headers = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
+// Sessão Study explícita; conta regular não é perfil por estar na vitrine Kids.
+const headers = { 'x-auth-user-id': USER, 'x-auth-account-id': USER, 'x-auth-kids-context': 'student', 'content-type': 'application/json' }
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (r: Response): Promise<any> => r.json()
 
