@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Marca do Sistema Zero Kids (03/12/2026)
+
+A logo e os favicons são os arquivos oficiais da marca por área. `KidsLogo`
+(`components/kids/kids-logo.tsx`, mesma API `fundo`/`size`) agora só embrulha o
+`SystemLogo system="kids"` do `@sistemazero/ui`, que serve `public/marca/*.svg` por `<img>`. As cores
+são fixas: a logo não fica mais rosa no tema Pink. Os SVGs antigos `public/logo_kids_*.svg` foram
+apagados. `public/marca/`, os favicons PNG e `src/app/favicon.ico` são gerados por
+`bun scripts/marca/gerar-icones.ts` a partir de `packages/ui/assets/marca/`; não edite as cópias.
+O proxy deixa `/marca/*` e os favicons passarem sem sessão (não estão em nenhum prefixo protegido).
+
 ## Sem telas de instituição (proposta Família, 03/12/2026)
 
 Decisão da dona (fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html`): não existe mais
@@ -1183,7 +1193,8 @@ escuro e logo) e `52de024f` (3D).
   rótulo ativo na ação clara (`--pen-acao-clara`; a ação crua dava 3,2:1 no navy). As iniciais do
   responsável (sessão da conta) ganham o par da ação por `[&>span]` (as classes do `UserAvatar`
   vêm depois do `className`). Viewport: `colorScheme: 'light'`, `themeColor` na cor do menu.
-- **Logo e favicons (PackLogo):** `kids-logo.tsx` é SVG EMBUTIDO gerado de
+- **Logo e favicons (HISTÓRICO desde 03/12/2026, ver "Marca do Sistema Zero Kids" no alto):**
+  `kids-logo.tsx` era SVG EMBUTIDO gerado de
   `public/logo_kids_dark.svg` (fundo escuro) e `logo_kids_white.svg` (fundo claro), com
   `fundo="escuro" | "claro"` (padrão claro) e `size="nav" | "auth"`. O azul da logo lê
   `--logo-zero` e fica rosa no Pink (no fundo claro o selo "kids" também, porque é o mesmo azul);

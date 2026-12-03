@@ -4,7 +4,7 @@ import { ArquipelagoNavLink } from '@sistemazero/member-shell/components/arquipe
 import { LessonMobileTopbar } from '@sistemazero/member-shell/components/lesson-ui/mobile-topbar'
 import { StreakWidget } from '@sistemazero/member-shell/components/lesson-ui/streak-widget'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
-import { BrandLogo } from '@sistemazero/ui/brand-logo'
+import { SystemLogo } from '@sistemazero/ui/system-logo'
 import {
   CircleHelp,
   Ellipsis,
@@ -105,11 +105,11 @@ export function CommunitySidebar({
           aria-label="Início"
           className="mb-4 flex items-center rounded-[calc(0.6*var(--sz-community-rem,1rem))] px-3 py-1"
         >
-          <BrandLogo
-            fundo="escuro"
-            instancia="menu"
-            label="Comunidade Sistema Zero"
-            className="block h-auto w-[calc(8*var(--sz-community-rem,1rem))]"
+          <SystemLogo
+            system="familia"
+            surface="escuro"
+            priority
+            className="w-[calc(8*var(--sz-community-rem,1rem))]"
           />
         </Link>
         {/* Só a lista rola numa janela baixa: o cartão da pessoa fica sempre à vista no pé. */}
@@ -191,11 +191,7 @@ export function CommunityTopBar({
             aria-label="Início"
             className="flex shrink-0 items-center"
           >
-            <BrandLogo
-              fundo="escuro"
-              label="Comunidade Sistema Zero"
-              className="block h-auto w-[150px]"
-            />
+            <SystemLogo system="familia" surface="escuro" priority className="w-[150px]" />
           </Link>
         }
       >
@@ -235,10 +231,11 @@ export function CommunityTopBar({
     >
       <div className="flex min-h-[calc(3.4*var(--sz-community-rem,1rem))] items-center justify-between gap-3 px-4">
         <Link href="/" prefetch={false} aria-label="Início" className="flex shrink-0 items-center">
-          <BrandLogo
-            fundo="escuro"
-            label="Comunidade Sistema Zero"
-            className="block h-auto w-[calc(6.4*var(--sz-community-rem,1rem))]"
+          <SystemLogo
+            system="familia"
+            surface="escuro"
+            priority
+            className="w-[calc(6.4*var(--sz-community-rem,1rem))]"
           />
         </Link>
         <div className="flex shrink-0 items-center gap-2.5">

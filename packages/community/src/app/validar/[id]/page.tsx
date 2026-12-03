@@ -1,6 +1,6 @@
 import { CERTIFICATE_ISSUER, formatWorkloadHours } from '@sistemazero/core/course/certificate'
 import type { CertificateValidationView } from '@sistemazero/member-shell/lib/types'
-import { BrandLogo } from '@sistemazero/ui/brand-logo'
+import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { BadgeCheck, RefreshCw, SearchX, ShieldAlert } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -67,7 +67,7 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <PublicTopBar label="Sistema Zero" />
+      <PublicTopBar />
       <main className="sz-page flex flex-1 flex-col items-center gap-6 pt-10 pb-16 md:justify-center">
         <div className="flex w-full max-w-[44rem] flex-col gap-4">
           <span className="sz-kicker">Validar certificado</span>
@@ -84,7 +84,7 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                 className="sz-palco sz-certificado flex flex-col gap-7 rounded-[1.2rem] px-6 py-8 sm:px-10 sm:py-10"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <BrandLogo fundo="escuro" label="Sistema Zero" className="block h-auto w-36" />
+                  <SystemLogo system="familia" surface="escuro" className="w-36" />
                   <span className="sz-chip sz-chip-ok">
                     <BadgeCheck aria-hidden="true" />
                     <span id="certificado-valido">Certificado válido</span>

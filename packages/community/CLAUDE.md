@@ -180,7 +180,14 @@ adulto e virou um dos swatches. O antigo par Padrão⇄Pink não existe mais.
   compartilhado, que o menu suspenso (fundo branco) continua usando como estão.
 - **Estúdio e Pinta dentro da aula:** o `:root` declara os `--sz-tool-*` (fundo e ação dos dois
   temas); no escuro próprio do Estúdio (`[data-sz-theme="dark"]`) eles voltam a `initial`.
-- **Logo:** `@sistemazero/ui/brand-logo` (`<BrandLogo fundo="escuro" | "claro">`) é a logo oficial
+- **Logo (desde 03/12/2026):** `SystemLogo system="familia"` do `@sistemazero/ui/system-logo`, a
+  assinatura oficial do Sistema Zero Família servida de `public/marca/` (cores fixas da marca, não
+  seguem o tema). Os arquivos de `public/marca/`, os favicons PNG e o `src/app/favicon.ico` são
+  gerados por `bun scripts/marca/gerar-icones.ts` a partir de `packages/ui/assets/marca/`; não edite
+  as cópias (o teste `ui/tests/system-brand.test.ts` compara byte a byte). Usam: `auth-split-shell`,
+  `community-nav` (menu e barra do celular), `public-top-bar`, `status-screen` e `/validar/[id]`.
+  O texto abaixo é HISTÓRICO (a logo antiga deste app).
+- **Logo (histórico):** `@sistemazero/ui/brand-logo` (`<BrandLogo fundo="escuro" | "claro">`) é a logo oficial
   em SVG EMBUTIDO, gerada a partir de `public/logo_dark.svg`/`logo_white.svg` (que continuam lá,
   e são a fonte dos caminhos). ⚠️ Ela MUDOU DE ENDEREÇO em 18/09/2026 (era
   `components/community/brand-logo.tsx`): virou componente compartilhado quando os painéis

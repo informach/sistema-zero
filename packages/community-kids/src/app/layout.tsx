@@ -19,10 +19,11 @@ const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito' })
 export const metadata: Metadata = {
   title: 'Sistema Zero Kids',
   description: 'Os cursos de criação do Sistema Zero para crianças',
-  // Favicons do PackLogo do kids (11/09/2026: o O com a estrela), gerados do favicon.svg
-  // do pacote; o favicon.ico em src/app/ é o do próprio pacote. A logo é a `KidsLogo`.
+  // Ícone oficial da área (marca de 03/12/2026). PNGs e o favicon.ico em src/app/ são gerados
+  // do mesmo SVG por `bun scripts/marca/gerar-icones.ts`; não edite à mão.
   icons: {
     icon: [
+      { url: '/marca/icon-kids.svg', type: 'image/svg+xml' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },

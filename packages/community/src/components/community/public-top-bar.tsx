@@ -1,4 +1,4 @@
-import { BrandLogo } from '@sistemazero/ui/brand-logo'
+import { SystemLogo } from '@sistemazero/ui/system-logo'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
  */
 export function PublicTopBar({
   href,
-  label = 'Comunidade Sistema Zero',
+  label = 'Sistema Zero Família',
   children,
 }: {
   /** Para onde a logo leva; sem ele, a logo não é link (a validação do certificado). */
@@ -27,10 +27,10 @@ export function PublicTopBar({
             aria-label={label}
             className="rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
           >
-            <BrandLogo fundo="escuro" label={label} className="block h-auto w-32 sm:w-40" />
+            <SystemLogo system="familia" surface="escuro" label={label} className="w-32 sm:w-40" />
           </Link>
         ) : (
-          <BrandLogo fundo="escuro" label={label} className="block h-auto w-32 sm:w-40" />
+          <SystemLogo system="familia" surface="escuro" label={label} className="w-32 sm:w-40" />
         )}
         {children}
       </div>

@@ -1,4 +1,4 @@
-import { BrandLogo } from '@sistemazero/ui/brand-logo'
+import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { CircleHelp, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -17,13 +17,14 @@ export function AuthSplitShell({ children, aside }: { children: ReactNode; aside
         <aside className="sz-palco hidden min-w-0 flex-[0_1_52%] flex-col gap-12 px-14 py-12 lg:flex xl:px-16">
           <Link
             href="/login"
-            aria-label="Comunidade Sistema Zero: ir para Entrar"
+            aria-label="Sistema Zero Família: ir para Entrar"
             className="self-start rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
           >
-            <BrandLogo
-              fundo="escuro"
-              label="Comunidade Sistema Zero"
-              className="block h-auto w-[13rem] max-w-full"
+            <SystemLogo
+              system="familia"
+              surface="escuro"
+              priority
+              className="w-[13rem] max-w-full"
             />
           </Link>
           <div className="flex flex-1 items-center">{aside}</div>
@@ -33,16 +34,17 @@ export function AuthSplitShell({ children, aside }: { children: ReactNode; aside
         <div className="flex w-full max-w-[32rem] flex-col gap-6">
           <Link
             href="/login"
-            aria-label="Comunidade Sistema Zero: ir para Entrar"
+            aria-label="Sistema Zero Família: ir para Entrar"
             className={cn(
               'self-start rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2',
               aside && 'lg:hidden',
             )}
           >
-            <BrandLogo
-              fundo="claro"
-              label="Comunidade Sistema Zero"
-              className="block h-auto w-[10rem] max-w-full sm:w-[12rem]"
+            <SystemLogo
+              system="familia"
+              surface="claro"
+              priority
+              className="w-[10rem] max-w-full sm:w-[12rem]"
             />
           </Link>
           <div className="sz-card px-5 py-7 sm:px-9 sm:py-9">{children}</div>

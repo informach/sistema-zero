@@ -29,7 +29,7 @@ export function StatusScreen({
   return (
     // O recado inteiro no palco (Estúdio à noite): a barra com a logo e o número grande em pixel.
     <div className="sz-palco flex min-h-dvh flex-col">
-      <PublicTopBar href="/" label="Comunidade Sistema Zero: ir para o início" />
+      <PublicTopBar href="/" label="Sistema Zero Família: ir para o início" />
       <main className="sz-page flex flex-1 items-center justify-center py-14">
         <section
           aria-labelledby="recado-titulo"

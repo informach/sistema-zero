@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/ui
 
+## Marca por área: Família, Kids e Escola (03/12/2026)
+
+- **`assets/marca/`** guarda a cópia canônica dos 21 SVGs oficiais: para cada área, horizontal e
+  vertical em fundo claro, fundo escuro e monocromática, mais o `icon-<area>.svg`. Eles chegam como
+  foram entregues. Não edite os arquivos: troque-os pela entrega nova.
+- **`src/lib/system-brand.ts`** é puro, sem React. Tem as áreas, os nomes, as caixas (viewBox), a
+  cor de fundo do ícone e os nomes de arquivo. O gerador e os testes leem daqui.
+- **`SystemLogo`** (`@sistemazero/ui/system-logo`) recebe `system`, `layout`, `surface`
+  (`claro|escuro|mono`), `className`, `label` e `priority`. É um `<img src="/marca/…">` com largura
+  e altura reservadas. As cores são as da marca e não seguem tema nem paleta. O tamanho na tela vem
+  da `className` (`w-…`).
+- **`bun scripts/marca/gerar-icones.ts`** faz duas coisas para cada app de área em `BRAND_APPS`:
+  - copia os arquivos da área para `public/marca/` do app;
+  - gera os favicons 16 e 32, o apple-touch-icon (180, fundo cheio), os android-chrome 192 e 512 e
+    o `src/app/favicon.ico` (16, 32 e 48 em PNG).
+- A Escola ainda não tem app: os arquivos dela ficam só aqui.
+- **`tests/system-brand.test.ts`** confere:
+  - o conjunto de arquivos;
+  - as caixas e a cor do ícone;
+  - que nenhum SVG tem script, link, imagem ou texto;
+  - que as cópias dos apps são idênticas à canônica e que os favicons existem.
+- O `BrandLogo` (abaixo) continua sendo a logo das ferramentas internas, do funil, do Estúdio e do
+  player público.
+
 ## `Dialog.bodyClassName` (25/11/2026)
 
 Prop opcional que troca o espaçamento do corpo (padrão `p-5`). O mini checkout usa `p-0` para as
