@@ -1,7 +1,7 @@
 'use client'
 
 import { ChevronDown, Inbox } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 
 export type HelpChild = { id: string; name: string }
@@ -57,7 +57,7 @@ const STATUS: Record<Conversation['workflowStatus'], string> = {
 }
 
 function ownerLabel(owner: Conversation['owner']) {
-  if (!owner) return 'Equipe Sistema Zero (antes do novo atendimento)'
+  if (!owner) return 'Equipe desta conversa'
   return owner.kind === 'platform' ? 'Equipe Sistema Zero' : 'Instituição do vínculo'
 }
 function dayLabel(iso: string) {
@@ -88,14 +88,17 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
     nextCursor: string | null
   } | null>(null)
   const [busy, setBusy] = useState(false)
+  const openRead = useRef<AbortController | null>(null)
+  useEffect(() => () => openRead.current?.abort(), [])
   const [notice, setNotice] = useState<string | null>(null)
 
-  async function load(child: HelpChild) {
-    setStates((current) => ({ ...current, [child.id]: { status: 'loading' } }))
+  async function load(child: HelpChild, page = 0) {
+    if (page === 0) setStates((current) => ({ ...current, [child.id]: { status: 'loading' } }))
+    else setBusy(true)
     try {
       const [conversations, requests] = await Promise.all([
         apiGet<{ conversations: Conversation[]; hasMore: boolean }>(
-          `/api/parents/children/${child.id}/recados`,
+          `/api/parents/children/${child.id}/recados${page ? `?page=${page}` : ''}`,
         ),
         apiGet<{ requests: PendingRequest[] }>(
           `/api/parents/children/${child.id}/pedidos-de-ajuda`,
@@ -105,102 +108,65 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
         ...current,
         [child.id]: {
           status: 'ready',
-          conversations: conversations.conversations,
+          conversations:
+            page && current[child.id]?.status === 'ready'
+              ? [
+                  ...new Map(
+                    [...current[child.id].conversations, ...conversations.conversations].map(
+                      (row) => [row.id, row],
+                    ),
+                  ).values(),
+                ]
+              : conversations.conversations,
           hasMore: conversations.hasMore,
-          page: 0,
+          page,
           requests: requests.requests,
         },
       }))
     } catch (error) {
+      if (page) {
+        setNotice(errorText(error))
+        return
+      }
       setStates((current) => ({
         ...current,
         [child.id]: { status: 'error', message: errorText(error) },
       }))
+    } finally {
+      if (page) setBusy(false)
     }
   }
 
-  async function openConversation(child: HelpChild, conversation: Conversation) {
+  async function openConversation(child: HelpChild, conversation: Conversation, before?: string) {
+    openRead.current?.abort()
+    const controller = new AbortController()
+    openRead.current = controller
+    if (!before) setOpen(null)
     setBusy(true)
     setNotice(null)
     try {
       const view = await apiGet<{ messages: Message[]; nextCursor: string | null }>(
-        `/api/parents/children/${child.id}/recados/${conversation.id}`,
+        `/api/parents/children/${child.id}/recados/${conversation.id}${before ? `?before=${encodeURIComponent(before)}` : ''}`,
+        { signal: controller.signal },
       )
-      setOpen({
+      if (controller.signal.aborted) return
+      setOpen((current) => ({
         childId: child.id,
         conversation,
-        messages: view.messages,
+        messages:
+          before && current?.childId === child.id && current.conversation.id === conversation.id
+            ? [
+                ...new Map(
+                  [...view.messages, ...current.messages].map((row) => [row.id, row]),
+                ).values(),
+              ]
+            : view.messages,
         nextCursor: view.nextCursor,
-      })
+      }))
     } catch (error) {
-      setNotice(errorText(error))
+      if (!controller.signal.aborted) setNotice(errorText(error))
     } finally {
-      setBusy(false)
-    }
-  }
-
-  /** Conversas além das 50 primeiras, na mesma ordem (mais recente primeiro). */
-  async function moreConversations(child: HelpChild) {
-    const current = states[child.id]
-    if (current?.status !== 'ready' || !current.hasMore) return
-    setBusy(true)
-    setNotice(null)
-    try {
-      const page = current.page + 1
-      const next = await apiGet<{ conversations: Conversation[]; hasMore: boolean }>(
-        `/api/parents/children/${child.id}/recados?page=${page}`,
-      )
-      setStates((all) => {
-        const state = all[child.id]
-        if (state?.status !== 'ready') return all
-        const seen = new Set(state.conversations.map((item) => item.id))
-        return {
-          ...all,
-          [child.id]: {
-            ...state,
-            page,
-            hasMore: next.hasMore,
-            conversations: [
-              ...state.conversations,
-              ...next.conversations.filter((item) => !seen.has(item.id)),
-            ],
-          },
-        }
-      })
-    } catch (error) {
-      setNotice(errorText(error))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  /** Mensagens anteriores da conversa aberta (a pergunta original pode estar lá). */
-  async function olderMessages(child: HelpChild) {
-    if (!open?.nextCursor || open.childId !== child.id) return
-    setBusy(true)
-    setNotice(null)
-    try {
-      const view = await apiGet<{ messages: Message[]; nextCursor: string | null }>(
-        `/api/parents/children/${child.id}/recados/${open.conversation.id}?before=${encodeURIComponent(open.nextCursor)}`,
-      )
-      setOpen((current) =>
-        current && current.conversation.id === open.conversation.id
-          ? {
-              ...current,
-              nextCursor: view.nextCursor,
-              messages: [
-                ...view.messages.filter(
-                  (message) => !current.messages.some((item) => item.id === message.id),
-                ),
-                ...current.messages,
-              ],
-            }
-          : current,
-      )
-    } catch (error) {
-      setNotice(errorText(error))
-    } finally {
-      setBusy(false)
+      if (!controller.signal.aborted) setBusy(false)
     }
   }
 
@@ -277,14 +243,29 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
               ) : null}
               {state.status === 'ready' ? (
                 <>
+                  <button
+                    type="button"
+                    className="min-h-11 text-left underline"
+                    disabled={busy}
+                    onClick={() => void load(child)}
+                  >
+                    Atualizar conversas e pedidos
+                  </button>
                   {state.requests.length > 0 ? (
                     <section aria-label="Pedidos guardados" className="flex flex-col gap-2">
-                      <h3 className="font-extrabold">Pedidos guardados</h3>
-                      <p className="text-muted-foreground">
-                        Esta criança tem vínculo com uma instituição e a escolha de quem atende a
-                        ajuda geral ainda não está disponível. O pedido fica guardado só com a
-                        família, sem ir para a equipe ou para a instituição.
-                      </p>
+                      <h3 className="font-extrabold">Pedidos de ajuda</h3>
+                      {state.requests.some((request) => request.state === 'route_pending') ? (
+                        <p className="text-muted-foreground">
+                          Esta criança tem vínculo com uma instituição e a escolha de quem atende a
+                          ajuda geral ainda não está disponível. O pedido guardado fica só com a
+                          família, sem ir para a equipe ou para a instituição.
+                        </p>
+                      ) : (
+                        <p className="text-muted-foreground">
+                          Os pedidos abaixo estão sendo enviados para a equipe. A conversa aparecerá
+                          após a confirmação.
+                        </p>
+                      )}
                       <ul className="flex flex-col gap-2">
                         {state.requests.map((request) => (
                           <li key={request.id} className="rounded-xl border border-border p-3">
@@ -295,18 +276,23 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                               </p>
                             ) : null}
                             {request.state === 'delivering' ? (
-                              <p className="mt-1">
-                                Enviando para a equipe. Se não for enviado, você pode cancelar.
+                              <p className="mt-1 text-muted-foreground">
+                                Aguardando confirmação. Se o envio ainda estiver em curso,
+                                atualizaremos a lista ao tentar cancelar.
                               </p>
                             ) : null}
-                            <button
-                              type="button"
-                              className="mt-2 min-h-11 underline"
-                              disabled={busy}
-                              onClick={() => void cancel(child, request)}
-                            >
-                              Cancelar pedido
-                            </button>
+                            {request.state === 'route_pending' || request.state === 'delivering' ? (
+                              <button
+                                type="button"
+                                className="mt-2 min-h-11 underline"
+                                disabled={busy}
+                                onClick={() => void cancel(child, request)}
+                              >
+                                Cancelar pedido
+                              </button>
+                            ) : (
+                              <p className="mt-1">Enviando para a equipe.</p>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -342,9 +328,9 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                   {state.hasMore ? (
                     <button
                       type="button"
-                      className="min-h-11 self-start underline"
+                      className="min-h-11 underline"
                       disabled={busy}
-                      onClick={() => void moreConversations(child)}
+                      onClick={() => void load(child, state.page + 1)}
                     >
                       Ver mais conversas
                     </button>
@@ -361,7 +347,11 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                         <button
                           type="button"
                           className="min-h-11 underline"
-                          onClick={() => setOpen(null)}
+                          onClick={() => {
+                            openRead.current?.abort()
+                            setBusy(false)
+                            setOpen(null)
+                          }}
                         >
                           Fechar
                         </button>
@@ -373,11 +363,17 @@ export function ChildrenHelp({ items }: { items: HelpChild[] }) {
                       {open.nextCursor ? (
                         <button
                           type="button"
-                          className="min-h-11 self-start underline"
+                          className="min-h-11 underline"
                           disabled={busy}
-                          onClick={() => void olderMessages(child)}
+                          onClick={() =>
+                            void openConversation(
+                              child,
+                              open.conversation,
+                              open.nextCursor ?? undefined,
+                            )
+                          }
                         >
-                          Mensagens anteriores
+                          Ver mensagens anteriores
                         </button>
                       ) : null}
                       <ol className="flex flex-col gap-2">

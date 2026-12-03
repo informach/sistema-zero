@@ -15,8 +15,11 @@ import {
 } from '../../../domain/conversations/staff-conversation-authorization'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
-import { accountDeletionFences, canonicalLearnerProfiles } from './schema'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -92,12 +95,9 @@ export async function withStaffConversationContext<T>(
           staffId,
           ...(identity.kind === 'adult_account' ? [identity.accountId] : []),
         ])) {
-          const [fence] = await tx
-            .select({ id: accountDeletionFences.accountId })
-            .from(accountDeletionFences)
-            .where(eq(accountDeletionFences.accountId, id))
-          if (fence) throw new ForbiddenError('Esta conta foi excluída.')
+          await assertAdultNamespaceOpen(tx, id)
         }
+        await assertCanonicalConversationSource(tx)
         window.assertCurrent()
         const result = await work(tx, identity, started)
         window.assertCurrent()
@@ -107,6 +107,6 @@ export async function withStaffConversationContext<T>(
     )
   } catch (cause) {
     if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()
-    throw cause
+    return withPrivateLearningStorage(() => Promise.reject(cause))
   }
 }

@@ -305,6 +305,13 @@ const whereItem = (userId: string, tool: CreationTool, itemId: string, audience:
 /** Itens vivos confirmados + lápides que precisam convergir nos outros aparelhos. */
 const whereIndexed = () => or(aliveCommittedCreations(), isNotNull(creations.deletedAt))
 
+/** Mesma projeção da criação confirmada; a autoridade do leitor permanece com o chamador. */
+export async function readCreationRecord(store: Pick<Database, 'select'>, userId: string, tool: CreationTool, itemId: string, audience: CourseAudience): Promise<CreationRecord | null> {
+  const [row] = await store.select().from(creations).where(whereItem(userId, tool, itemId, audience)).limit(1)
+  await assertIndividualPinta(store, userId, audience, tool, itemId)
+  return row ? toRecord(row) : null
+}
+
 /**
  * Índice das criações "guardadas na conta". Toda operação é keyada por
  * (user_id, tool, item_id) — a unique — então o dono é sempre parte da chave e um
@@ -457,13 +464,7 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     itemId: string,
     audience: CourseAudience = this.audience,
   ): Promise<CreationRecord | null> {
-    const [row] = await this.db
-      .select()
-      .from(creations)
-      .where(whereItem(userId, tool, itemId, audience))
-      .limit(1)
-    await assertIndividualPinta(this.db, userId, audience, tool, itemId)
-    return row ? toRecord(row) : null
+    return readCreationRecord(this.db, userId, tool, itemId, audience)
   }
 
   async getPaletteHead(actor: PintaCausalViewer) {

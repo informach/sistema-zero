@@ -1,0 +1,309 @@
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import { eq, sql } from 'drizzle-orm'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import {captureLearningPublicationAuthority,type LearningPublicationAuthority} from '../../src/domain/showcase/learning-publication-authority'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import {
+  channels,
+  showcaseDeliveries,
+  spaces,
+  studioPublicationReservations,
+  threads,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleThreadRepository } from '../../src/infrastructure/persistence/drizzle/thread.repository'
+
+// Prova de persistência: fonte Members é fixture declarada. A autoridade Auth real é do probe P1-02.
+const databaseUrl = process.env.TEST_DATABASE_URL
+describe.skipIf(!databaseUrl)('publicação de aula conserva o prazo até o efeito SQL', () => {
+  let connection: DbConnection
+  const ownedSpaces: string[] = []
+  const at = Date.parse('2026-12-02T12:00:00.000Z')
+  beforeAll(async () => {
+    const url = new URL(databaseUrl!)
+    if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))
+      throw new Error('Dedicated loopback database required')
+    connection = createDbConnection(databaseUrl!, { max: 5 })
+    await migrate(connection.db, {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'hub_migrations',
+      migrationsSchema: 'drizzle',
+    })
+  })
+  afterEach(async () => {
+    await connection.db.execute(sql`drop trigger if exists qa_publication_wait on hub.threads`)
+    await connection.db.execute(sql`drop function if exists hub.qa_publication_wait()`)
+    for (const id of ownedSpaces.splice(0))
+      await connection.db.delete(spaces).where(eq(spaces.id, id))
+  })
+  afterAll(async () => {
+    await connection?.close()
+  })
+  async function fixture() {
+    const channelId = randomUUID(),
+      spaceId = randomUUID(),
+      authorId = randomUUID(),
+      accountId = randomUUID()
+    ownedSpaces.push(spaceId)
+    await connection.db.insert(spaces).values({
+      id: spaceId,
+      slug: spaceId,
+      name: 'QA',
+      audience: 'kids',
+      accessConfig: { visibility: 'public', courses: [], roles: [] },
+      createdAt: new Date(at),
+      updatedAt: new Date(at),
+    })
+    await connection.db.insert(channels).values({
+      id: channelId,
+      spaceId,
+      slug: channelId,
+      name: 'Parede',
+      createdAt: new Date(at),
+      updatedAt: new Date(at),
+    })
+    let now = at + 100
+    const authority: LearningPublicationAuthority = {
+      transportStartedAt: new Date(at).toISOString(),
+      receivedAt: new Date(at + 50).toISOString(),
+      observedAt:new Date(at+50).toISOString(),closed:false,
+      source: {
+        learnerProfileCreatedAt: '2026-01-01T00:00:00.000000Z',
+        request: {
+          actor: {
+            kind: 'learner_profile',
+            actor: { userId: accountId, profileId: authorId, sessionId: randomUUID() },
+            sessionExpiresAt: new Date(at + 60_000).toISOString(),
+          },
+          lessonId: randomUUID(),
+          blockId: randomUUID(),
+        },
+        identity: {
+          kind: 'learner_profile',
+          profileId: authorId,
+          creatorAccountSnapshotId: randomUUID(),
+        },
+        checkedAt: new Date(at + 25).toISOString(),
+        validUntil: new Date(at + 1_900).toISOString(),
+        payload: {
+          eligible: true,
+          title: 'Jogo',
+          summary: 'Meu projeto',
+          defaultCoverUrl: null,
+          chain: null,
+          courseId: randomUUID(),
+          audience: 'kids',
+        },
+      },
+    }
+    const id = randomUUID()
+    const post = {
+      id,
+      channelId,
+      authorId,
+      authorAccountId:authority.source.identity.kind==='learner_profile'?authority.source.identity.creatorAccountSnapshotId:authority.source.identity.accountId,
+      authorDisplayName: 'QA',
+      authorPublic: false,
+      title: 'Jogo',
+      slug: id,
+      body: 'Versão1',
+      playId: randomUUID(),
+      coverImageUrl: null,
+      idempotencyKey: randomUUID(),
+      showcaseSourceKey: randomUUID(),
+      now: new Date(at),
+      learningAuthority: authority,
+      coursePublication: {
+        userId: authorId,
+        accountId:authority.source.identity.kind==='learner_profile'?authority.source.identity.creatorAccountSnapshotId:authority.source.identity.accountId,
+        courseId: authority.source.payload.courseId,
+        audience: 'kids' as const,
+      },
+    }
+    const reservation = {
+      id: randomUUID(),
+      scopeKey: randomUUID(),
+      idempotencyKey: post.idempotencyKey,
+      authorId,
+      accountId,
+      audience: 'kids' as const,
+      context: 'fixture-lesson',
+      semanticHash: 'a'.repeat(64),
+      snapshotHash: 'b'.repeat(64),
+      now: new Date(at),
+      learningAuthority: authority,
+    }
+    return {
+      authority,
+      post,
+      reservation,
+      repo: new DrizzleThreadRepository(connection.db, () => new Date(now)),
+      clock:()=>new Date(now),
+      setClock:(value:number)=>{now=value},
+      expire: () => {
+        now = at + 1_900
+      },
+    }
+  }
+  async function expireWhileWaiting<T>(key: string, work: () => Promise<T>, expire: () => void) {
+    let release!: () => void, entered!: () => void
+    const held = new Promise<void>((resolve) => {
+        entered = resolve
+      }),
+      gate = new Promise<void>((resolve) => {
+        release = resolve
+      })
+    const blocker = connection.db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
+      entered()
+      await gate
+    })
+    await held
+    const result = work().then(
+      (value) => ({ value, error: null }),
+      (error: unknown) => ({ value: null, error }),
+    )
+    try {
+      const deadline = Date.now() + 2_000
+      let waiting = false
+      while (Date.now() < deadline) {
+        const rows = await connection.db.execute(
+          sql`select 1 from pg_stat_activity where datname=current_database() and wait_event='advisory' limit 1`,
+        )
+        if (rows.length) {
+          waiting = true
+          break
+        }
+        await Bun.sleep(5)
+      }
+      expect(waiting).toBe(true)
+      expire()
+    } finally {
+      release()
+      await blocker
+    }
+    const settled = await result
+    expect(settled.error).toBeInstanceOf(Error)
+    return settled
+  }
+  async function waitOnThreadWrite(key: string) {
+    // Chave gerada exclusivamente pela prova; nada vem de rede ou de um usuário.
+    if (!/^qa-publication:[a-f0-9-]{36}$/.test(key)) throw new Error('Invalid test key')
+    await connection.db.execute(
+      sql.raw(
+        `create function hub.qa_publication_wait() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('${key}',0)); return NEW; end $$`,
+      ),
+    )
+    await connection.db.execute(
+      sql`create trigger qa_publication_wait before insert or update on hub.threads for each row execute function hub.qa_publication_wait()`,
+    )
+  }
+  test('reserva que esperou o lock da conta não nasce com prova vencida', async () => {
+    const f = await fixture()
+    await expireWhileWaiting(
+      `hub-studio-account:${f.reservation.accountId}`,
+      () => f.repo.prepareStudioPublication(f.reservation),
+      f.expire,
+    )
+    expect(
+      await connection.db
+        .select()
+        .from(studioPublicationReservations)
+        .where(eq(studioPublicationReservations.id, f.reservation.id)),
+    ).toHaveLength(0)
+  })
+  test('expirar durante INSERT desfaz post e notificação durável juntos', async () => {
+    const f = await fixture(),
+      key = `qa-publication:${randomUUID()}`
+    await waitOnThreadWrite(key)
+    await expireWhileWaiting(key, () => f.repo.createShowcaseThread(f.post), f.expire)
+    expect(
+      await connection.db.select().from(threads).where(eq(threads.id, f.post.id)),
+    ).toHaveLength(0)
+    expect(
+      await connection.db
+        .select()
+        .from(showcaseDeliveries)
+        .where(eq(showcaseDeliveries.threadId, f.post.id)),
+    ).toHaveLength(0)
+  })
+  test('finalização vencida conserva a reserva e não deixa post nem entrega', async () => {
+    const f = await fixture(),
+      reserved = await f.repo.prepareStudioPublication(f.reservation)
+    if (reserved.state !== 'reserved') throw new Error('Fixture was not reserved')
+    const key = `qa-publication:${randomUUID()}`
+    await waitOnThreadWrite(key)
+    await expireWhileWaiting(
+      key,
+      () =>
+        f.repo.finalizeStudioPublication(reserved.reservationId, f.reservation, {
+          ...f.post,
+          playId: reserved.playId,
+        }),
+      f.expire,
+    )
+    const [saved] = await connection.db
+      .select()
+      .from(studioPublicationReservations)
+      .where(eq(studioPublicationReservations.id, reserved.reservationId))
+    expect(saved?.phase).toBe('reserved')
+    expect(
+      await connection.db.select().from(threads).where(eq(threads.id, f.post.id)),
+    ).toHaveLength(0)
+    expect(
+      await connection.db
+        .select()
+        .from(showcaseDeliveries)
+        .where(eq(showcaseDeliveries.threadId, f.post.id)),
+    ).toHaveLength(0)
+  })
+  test('checkpoint observado no serviço não pode regredir na transação',async()=>{
+    const f=await fixture()
+    f.setClock(at+800)
+    const current=captureLearningPublicationAuthority(f.authority,{authorId:f.post.authorId,accountId:f.reservation.accountId,courseId:f.post.coursePublication.courseId},f.clock)
+    f.setClock(at+300)
+    const error=await f.repo.createShowcaseThread({...f.post,learningAuthority:structuredClone(current.authority)}).then(()=>null,(error:unknown)=>error)
+    expect(error).toBeInstanceOf(Error)
+    expect(await connection.db.select().from(threads).where(eq(threads.id,f.post.id))).toHaveLength(0)
+  })
+  test('o autorizador B não pode virar a origem A do post nem da notificação',async()=>{
+    const f=await fixture()
+    for(const altered of [{...f.post,authorAccountId:f.reservation.accountId},{...f.post,coursePublication:{...f.post.coursePublication,accountId:f.reservation.accountId}}]){
+      const error=await f.repo.createShowcaseThread(altered).then(()=>null,(error:unknown)=>error)
+      expect(error).toBeInstanceOf(Error)
+    }
+    expect(await connection.db.select().from(threads).where(eq(threads.id,f.post.id))).toHaveLength(0)
+    expect(await connection.db.select().from(showcaseDeliveries).where(eq(showcaseDeliveries.threadId,f.post.id))).toHaveLength(0)
+  })
+  test('atualização vencida conserva o corpo original', async () => {
+    const f = await fixture()
+    await f.repo.createShowcaseThread(f.post)
+    const key = `qa-publication:${randomUUID()}`
+    await waitOnThreadWrite(key)
+    await expireWhileWaiting(
+      key,
+      () =>
+        f.repo.updateShowcaseThread({
+          learningAuthority: f.authority,
+          authorId: f.post.authorId,
+          sourceKey: f.post.showcaseSourceKey,
+          playId: f.post.playId,
+          expectedChannelId: f.post.channelId,
+          body: 'Versão2',
+          studioMeta: null,
+          now: new Date(at),
+        }),
+      f.expire,
+    )
+    expect(
+      (await connection.db.select().from(threads).where(eq(threads.id, f.post.id)))[0]?.body,
+    ).toBe('Versão1')
+  })
+})

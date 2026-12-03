@@ -5,6 +5,13 @@ import { apiGet } from './api'
 
 export type PintaReviewScope =
   | { kind: 'submission'; userId: string; blockId: string; version?: 'current' | 'previous' }
+  | { kind: 'conversation_evidence'; userId: string; conversationId: string; evidenceId: string }
+  | {
+      kind: 'conversation_submission'
+      userId: string
+      conversationId: string
+      version?: 'current' | 'previous'
+    }
   | { kind: 'mastery'; userId: string; submissionId: string }
   | { kind: 'evidence'; userId: string; accountId: string; lessonId: string; evidenceId: string }
 
@@ -15,7 +22,20 @@ export function pintaReviewURL(scope: PintaReviewScope, snapshot: PintaLessonDel
     copyGeneration: snapshot.copyGeneration,
   })
   let path: string
-  if (scope.kind === 'submission') {
+  if (scope.kind === 'conversation_evidence') {
+    path =
+      '/api/members/teacher-threads/' +
+      encodeURIComponent(scope.conversationId) +
+      '/learning-evidence/' +
+      encodeURIComponent(scope.evidenceId) +
+      '/pinta-document'
+  } else if (scope.kind === 'conversation_submission') {
+    path =
+      '/api/members/teacher-threads/' +
+      encodeURIComponent(scope.conversationId) +
+      '/submission/pinta-document'
+    query.set('version', scope.version ?? 'current')
+  } else if (scope.kind === 'submission') {
     path =
       '/api/members/blocks/' +
       encodeURIComponent(scope.blockId) +
@@ -38,7 +58,7 @@ export function pintaReviewURL(scope: PintaReviewScope, snapshot: PintaLessonDel
     query.set('userId', scope.userId)
     query.set('accountId', scope.accountId)
   }
-  return path + '?' + query
+  return `${path}?${query}`
 }
 
 export async function loadPintaReviewDocument(
@@ -72,7 +92,7 @@ export async function downloadPintaReviewDocument(
   const url = URL.createObjectURL(new Blob([file.json], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = (source.root.name || 'desenho') + '.pinta.json'
+  link.download = `${source.root.name || 'desenho'}.pinta.json`
   link.click()
   URL.revokeObjectURL(url)
 }

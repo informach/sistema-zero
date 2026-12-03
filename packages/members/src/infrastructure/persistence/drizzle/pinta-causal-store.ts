@@ -87,7 +87,7 @@ export async function lock(tx: Tx, a: Actor) {
 }
 
 export async function checkEpoch(
-  tx: Tx,
+  tx: Pick<Database, 'select'>,
   a: Actor,
   expected?: string,
   reader: number | 'archive' = PINTA_INVENTORY_READER_VERSION,
@@ -102,6 +102,16 @@ export async function checkEpoch(
   if (expected !== undefined && state.epoch.toString() !== expected)
     throw new PintaCausalError('epoch-changed')
   return state
+}
+
+/** A trava/cerca do namespace pertence ao chamador; esta primitiva não presume que o criador ainda tenha login. */
+export async function readCommittedPintaItem(tx: Pick<Database, 'select'>, actor: Actor, query: { epoch?: string; itemId: string; revision: number }, mode: number | 'archive') {
+  await checkEpoch(tx, actor, query.epoch, mode)
+  const [row] = await tx.select({ ...entryColumns, storageRef: c.storageRef }).from(c)
+    .where(and(wherePersonal(actor), eq(c.itemId, query.itemId), alive(), eq(c.revision, query.revision)))
+  if (!row?.storageRef) throw new PintaCausalError('stale-base', query.itemId)
+  if (mode !== 'archive' && !row.sha256) throw new PintaCausalError('unverified-content', query.itemId)
+  return { entry: entry(row), storageRef: row.storageRef }
 }
 
 export class DrizzlePintaGraphRepository {
@@ -221,15 +231,7 @@ export class DrizzlePintaGraphRepository {
   ) {
     return this.db.transaction(async (tx) => {
       await lock(tx, a)
-      await checkEpoch(tx, a, p.epoch, mode)
-      const [row] = await tx
-        .select({ ...entryColumns, storageRef: c.storageRef })
-        .from(c)
-        .where(and(wherePersonal(a), eq(c.itemId, p.itemId), alive(), eq(c.revision, p.revision)))
-      if (!row?.storageRef) throw new PintaCausalError('stale-base', p.itemId)
-      if (mode !== 'archive' && !row.sha256)
-        throw new PintaCausalError('unverified-content', p.itemId)
-      return { entry: entry(row), storageRef: row.storageRef }
+      return readCommittedPintaItem(tx, a, p, mode)
     })
   }
 

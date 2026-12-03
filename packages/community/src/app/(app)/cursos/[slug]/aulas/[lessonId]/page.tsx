@@ -1,3 +1,4 @@
+import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { ArrowRight, Lock } from 'lucide-react'
 import Link from 'next/link'
@@ -56,14 +57,7 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const { slug, lessonId } = await params
-  const [courseRes, lessonRes, session, avatarRes] = await Promise.all([
-    getMyCourse(slug),
-    getLesson(slug, lessonId),
-    getSession(),
-    // A foto do avatar 3D p/ o passo de agradecimento do rating (claims não carregam foto; a foto
-    // enviada saiu na direção de arte de 18/10/2026). Best-effort: sem ela, as iniciais.
-    getAvatarReadonly().catch(() => null),
-  ])
+  const [courseRes, lessonRes, session] = await Promise.all([getMyCourse(slug), getLesson(slug, lessonId), getSession()])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
   if (courseRes.status === 423) {
     const lock = creatorCourseLockFromBody(courseRes.body, 'adult')
@@ -95,6 +89,9 @@ export default async function LessonPage({
   if (lessonRes.status !== 200 || !lessonRes.body) throw new Error('Falha ao carregar a aula')
 
   const lesson = lessonRes.body
+  if (course.viewMode === 'content_preview') return <LessonContentPreview course={course} lesson={lesson} />
+  if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  const avatarRes = await getAvatarReadonly().catch(() => null)
   const avatarPhotoUrl = avatarRes?.status === 200 ? (avatarRes.body?.photoUrl ?? null) : null
 
   // Próxima aula após concluir; a navegação durante a aula é por seções.

@@ -5,7 +5,7 @@ import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-i
 import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { documentFixture } from '../../../studio/src/state/fixtures/projectDocuments'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const SIBLING = '22222222-2222-2222-2222-222222222222'
@@ -34,7 +34,7 @@ function setup() {
     },
   })
   const headers = { 'content-type': 'application/json', 'x-auth-user-id': USER }
-  const request = (
+  const request = async (
     suffix = 'studio-context',
     body?: unknown,
     extra?: Record<string, string>,
@@ -44,7 +44,19 @@ function setup() {
       new Request(`http://localhost/members/lessons/${targetLesson}/blocks/${blockId}/${suffix}`, {
         method: 'POST',
         headers: { ...headers, ...extra },
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        ...(body === undefined
+          ? {}
+          : {
+              body: JSON.stringify(
+                suffix === 'studio-submission' && body && typeof body === 'object'
+                  ? {
+                      operationId: randomUUID(),
+                      revision: await lessonBlockRevisionForTest(env.app, blockId),
+                      ...body,
+                    }
+                  : body,
+              ),
+            }),
       }),
     )
   return { ...env, ...course, lessonId, blockId, initial, request }
@@ -156,12 +168,12 @@ test('HTTP refuses missing access, unpublished/wrong lessons and locked sections
   expect(env.studioBindings.rows.size).toBe(0)
 })
 
-test('read-only support resolves authoring without binding a learner to a new project', async () => {
+test('suporte não resolve contexto do aluno nem cria vínculo no caminho nativo', async () => {
   const env = setup()
   grantLifetime(env.entitlements, { userId: USER, courseRef: env.slug })
   expect(
     (await env.request('studio-context', undefined, { 'x-auth-impersonator-id': SIBLING })).status,
-  ).toBe(200)
+  ).toBe(403)
   expect(env.studioBindings.rows.size).toBe(0)
 })
 

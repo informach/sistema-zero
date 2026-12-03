@@ -340,7 +340,7 @@ export async function loadPensaContext(
             id: hit.lessonId,
             title: hit.lessonTitle,
             href:
-              lesson && !lesson.locked
+              lesson && (!('locked' in lesson) || !lesson.locked)
                 ? `/cursos/${encodeURIComponent(hit.courseSlug)}/aulas/${encodeURIComponent(hit.lessonId)}`
                 : null,
           })

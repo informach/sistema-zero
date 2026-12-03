@@ -5,12 +5,11 @@ import {
 } from '@sistemazero/core/learning'
 import { StudioAuthoringRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia, t } from 'elysia'
-import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
+import type { LearningGalleryExecution, LearningPintaDeliveryExecution } from '../../../application/learning/learning-gallery-execution'
 import type { LearningService } from '../../../application/learning/learning.service'
+import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
-import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
 import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
-import type { PintaLessonModelReadService } from '../../../application/learning/pinta-lesson-model-read.service'
 import type { ResolveLearnerExecutionService } from '../../../application/learning/resolve-learner-execution.service'
 import type { LearningPreferencesService } from '../../../application/profile-preferences/learning-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
@@ -51,8 +50,12 @@ import { pintaLessonDeliveryRoutes } from './pinta-lesson-delivery.routes'
 
 export interface LearningRoutesDeps {
   learning: LearningService
-  gallery: GalleryDeliveryService
-  pintaDelivery: PintaLessonDeliveryService
+  execution: Pick<
+    LearningExecutionService,
+    'navigate' | 'save' | 'attempt' | 'checkAction' | 'help' | 'projectCheck' | 'warmProject' | 'pintaModel'
+  >
+  gallery: LearningGalleryExecution
+  pintaDelivery: LearningPintaDeliveryExecution
   preferences: LearningPreferencesService
   learner: Pick<ResolveLearnerExecutionService, 'resolve'>
   clock: () => Date
@@ -61,7 +64,6 @@ export interface LearningRoutesDeps {
   imports: LearningImportService
   drafts: LessonDraftRepository
   pintaModels: PintaLessonModelAuthoringService
-  pintaModelReader: PintaLessonModelReadService
   authorizeStudioRuntime: AuthorizeAuthoringRuntimeService
   internalToken?: string
   requireAdminEnabled: boolean
@@ -70,10 +72,15 @@ const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
   accountId: resolveAccountId(headers),
   privileged: isPrivilegedActor(headers),
+  regularSessionId: headers['x-auth-regular-session-id'],
 })
 
 export function learningRoutes(deps: LearningRoutesDeps) {
   const subject = deps.learnerSubject
+  const executionRequest = (headers: Record<string, string | undefined>) => ({
+    actor: actor(headers),
+    storage: subject(headers).storage,
+  })
   return new Elysia({ name: 'learning', prefix: '/members' })
     .use(galleryDeliveryRoutes(deps))
     .use(pintaLessonDeliveryRoutes(deps))
@@ -84,9 +91,8 @@ export function learningRoutes(deps: LearningRoutesDeps) {
     .post(
       '/lessons/:lessonId/sections/:sectionId/action-check',
       ({ headers, params, body }) =>
-        deps.learning.checkAction(
-          actor(headers),
-          subject(headers),
+        deps.execution.checkAction(
+          executionRequest(headers),
           params.lessonId,
           params.sectionId,
           body,
@@ -105,9 +111,8 @@ export function learningRoutes(deps: LearningRoutesDeps) {
     .put(
       '/lessons/:lessonId/navigation',
       ({ headers, params, body }) =>
-        deps.learning.navigation(
-          actor(headers),
-          subject(headers),
+        deps.execution.navigate(
+          executionRequest(headers),
           params.lessonId,
           body.sectionId,
           body.opening,
@@ -117,42 +122,29 @@ export function learningRoutes(deps: LearningRoutesDeps) {
     .post(
       '/lessons/:lessonId/section-help',
       ({ headers, params, body }) =>
-        deps.learning.help(
-          actor(headers),
-          subject(headers),
-          params.lessonId,
-          body.sectionId,
-          body.body,
-          {
-            requestId: body.requestId,
-            spoken: body.spoken,
-          },
-        ),
+        deps.execution.help(executionRequest(headers), params.lessonId, body.sectionId, body.body, {
+          requestId: body.requestId,
+          spoken: body.spoken,
+        }),
       { params: LearningLessonParams, body: LearningHelpBody },
     )
     .put(
       '/lessons/:lessonId/blocks/:blockId/learning-progress',
       ({ headers, params, body }) =>
-        deps.learning.save(actor(headers), subject(headers), params.lessonId, params.blockId, body),
+        deps.execution.save(executionRequest(headers), params.lessonId, params.blockId, body),
       { params: LearningBlockParams, body: LearningProgressBody },
     )
     .post(
       '/lessons/:lessonId/blocks/:blockId/learning-attempts',
       ({ headers, params, body }) =>
-        deps.learning.attempt(
-          actor(headers),
-          subject(headers),
-          params.lessonId,
-          params.blockId,
-          body,
-        ),
+        deps.execution.attempt(executionRequest(headers), params.lessonId, params.blockId, body),
       { params: LearningBlockParams, body: LearningAttemptBody },
     )
     .post(
       '/lessons/:lessonId/sections/:sectionId/project-check',
       ({ headers, params, body, request }) =>
-        deps.learning.checkProject(
-          actor(headers),
+        deps.execution.projectCheck(
+          executionRequest(headers),
           params.lessonId,
           params.sectionId,
           body.revision,
@@ -164,9 +156,8 @@ export function learningRoutes(deps: LearningRoutesDeps) {
     .post(
       '/lessons/:lessonId/sections/:sectionId/project-check/warm',
       async ({ headers, params, body, request, set }) => {
-        const result = await deps.learning.warmProjectCheck(
-          actor(headers),
-          subject(headers),
+        const result = await deps.execution.warmProject(
+          executionRequest(headers),
           params.lessonId,
           params.sectionId,
           body.revision,
@@ -185,8 +176,8 @@ export function learningRoutes(deps: LearningRoutesDeps) {
       '/lessons/:lessonId/blocks/:blockId/pinta-model',
       ({ headers, params, request, set }) => {
         set.headers['cache-control'] = 'private, no-store'
-        return deps.pintaModelReader.read(
-          actor(headers),
+        return deps.execution.pintaModel(
+          executionRequest(headers),
           params.lessonId,
           params.blockId,
           request.signal,

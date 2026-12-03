@@ -36,14 +36,23 @@ const confirmationSchema = z.strictObject({
   environment: z.unknown(),
 })
 
-function assertStoredBinding(
+export function assertStoredLearningStudioBinding(
   binding: StudioLessonBinding,
   block: LearningStudioBlock,
   courseId: string,
 ) {
-  const baseline = binding.baseline
+  if (binding.workspaceId)
+    throw new LiveConflictError('O vínculo deste projeto mudou. Reabra a aula para continuar.')
+  return assertLearningStudioBaseline(binding.baseline, block, courseId)
+}
+
+/** Integridade da configuração, compartilhada por vínculos gravados e de encontro explicitamente qualificados. */
+export function assertLearningStudioBaseline(
+  baseline: StudioLessonBinding['baseline'],
+  block: LearningStudioBlock,
+  courseId: string,
+) {
   if (
-    binding.workspaceId ||
     baseline.blockId !== block.blockId ||
     baseline.lessonId !== block.lessonId ||
     baseline.courseId !== courseId
@@ -112,7 +121,7 @@ export class DrizzleLearningStudioBindingRepository implements LearningStudioBin
       throw new LiveConflictError('A origem do projeto preservado precisa ser conferida.')
     const stored = await readStudioLessonBinding(tx, owner, block.blockId)
     if (stored) {
-      const baseline = assertStoredBinding(stored, block, publication.courseId)
+      const baseline = assertStoredLearningStudioBinding(stored, block, publication.courseId)
       if (confirmation) assertConfirmation(confirmation, baseline)
       return { ...baseline, bound: true }
     }

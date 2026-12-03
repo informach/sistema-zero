@@ -1,12 +1,17 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
+import { InstantSchema } from '@sistemazero/core/contracts'
+import { canonicalJson } from '@sistemazero/core/creations'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LearningOwnReadReceiptSchema } from '@sistemazero/core/learning-identity'
 import { NextResponse } from 'next/server'
+import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
 import { getEnv } from '../lib/env'
-import type { CertificateConfig } from '../lib/types'
+import type { CertificateConfig, CertificateExportView } from '../lib/types'
 import { renderCertificatePdf } from '../server/certificate-pdf'
 import type { MembersClient } from '../server/clients'
-import { mediaErrorResponse } from '../server/media'
+import { capturePrivateReviewReadWindow } from '../server/pinta-lesson-read-view'
 import {
   type R2PrivateHead,
   type R2PrivateObject,
@@ -20,6 +25,28 @@ import type { SessionModule } from '../server/session'
 export type CertificateRoutes = ReturnType<typeof createCertificateRoutes>
 
 const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
+const OwnCertificateSchema = z.object({
+  id: IdentityUuidSchema,
+  serial: z.string().min(1).max(200),
+  studentName: z.string().min(1).max(300),
+  courseTitle: z.string().min(1).max(500),
+  courseRef: z.string().min(1).max(200),
+  completedAt: InstantSchema,
+  issuedAt: InstantSchema,
+  revokedAt: InstantSchema.nullable(),
+  workloadHours: z.number().int().min(1).max(200).nullable().optional(),
+})
+const OwnCertificateListSchema = z.object({
+  certificates: z.array(OwnCertificateSchema).max(100),
+  nextCursor: z
+    .object({
+      issuedAt: InstantSchema.regex(/^(?!0000-)\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/),
+      id: IdentityUuidSchema,
+    })
+    .nullable(),
+  legacyState: z.enum(['known', 'classification_pending']),
+  readReceipt: LearningOwnReadReceiptSchema,
+})
 /**
  * A versão do DESENHO do PDF (`server/certificate-pdf.ts`). Ela entra na chave do cache: o PDF
  * fica guardado no R2 e todo download serve o guardado, então sem a versão um conserto no
@@ -102,11 +129,142 @@ function pdfFilename(courseRef: string): string {
  * - `GET  /api/certificates/:id/validate` — PÚBLICA (sem login): validação por QR.
  */
 export function createCertificateRoutes(deps: {
-  members: MembersClient
-  session: SessionModule
+  members: Pick<
+    MembersClient,
+    | 'getCertificateState'
+    | 'issueCertificate'
+    | 'validateCertificate'
+    | 'exportOwnCertificate'
+    | 'listOwnCertificates'
+  >
+  session: Pick<SessionModule, 'getSession'>
   storage?: CertificatePdfStorage
+  clock?: () => number
 }) {
-  const { members, session, storage = R2_PRIVADO } = deps
+  const { members, session, storage = R2_PRIVADO, clock = Date.now } = deps
+
+  const unavailable = () =>
+    NextResponse.json(
+      {
+        error: {
+          code: 'CERTIFICATE_UNAVAILABLE',
+          message: 'Não foi possível conferir seu certificado agora. Tente novamente.',
+        },
+      },
+      { status: 503, headers: { 'cache-control': 'private, no-store' } },
+    )
+  const changed = () =>
+    NextResponse.json(
+      {
+        error: {
+          code: 'CERTIFICATE_CHANGED',
+          message: 'O certificado ou a sessão mudou. Abra esta página novamente.',
+        },
+      },
+      { status: 409, headers: { 'cache-control': 'private, no-store' } },
+    )
+  function capture(value: CertificateExportView, started: number) {
+    try {
+      const parsed = LearningOwnReadReceiptSchema.safeParse(value.readReceipt),
+        certificate = OwnCertificateSchema.safeParse(value.certificate)
+      if (
+        !parsed.success ||
+        !certificate.success ||
+        (value.config !== null && (typeof value.config !== 'object' || Array.isArray(value.config)))
+      )
+        return null
+      const receipt = parsed.data,
+        current = capturePrivateReviewReadWindow(
+          { checkedAt: receipt.checkedAt, validUntil: receipt.validUntil },
+          started,
+          clock,
+        ),
+        authority = receipt.authority
+      return {
+        certificate: certificate.data,
+        assertCurrent: current.assertCurrent,
+        deadline: Math.min(started + 2000, Date.parse(receipt.validUntil)),
+        actorKey: canonicalJson({
+          actor: authority.actor,
+          subject: authority.subject,
+          sessionKind: authority.sessionKind,
+        }),
+      }
+    } catch {
+      return null
+    }
+  }
+  async function ownedPdf(
+    request: Request,
+    initial: CertificateExportView,
+    started: number,
+    expectedId?: string,
+  ) {
+    const first = capture(initial, started)
+    if (!first) return unavailable()
+    const certificate = first.certificate,
+      config = initial.config
+    if (expectedId && certificate.id !== expectedId) return changed()
+    if (certificate.revokedAt)
+      return NextResponse.json(
+        { error: { code: 'CERTIFICATE_REVOKED', message: 'Certificado revogado.' } },
+        { status: 410 },
+      )
+    const key = certificatePdfKey(certificate.id, {
+        workloadHours: certificate.workloadHours,
+        config,
+      }),
+      contents = canonicalJson([certificate, config]),
+      headers = {
+        'content-type': 'application/pdf',
+        'content-disposition': `attachment; filename="${pdfFilename(certificate.courseRef)}"`,
+        'cache-control': 'private, no-store',
+      }
+    try {
+      request.signal.throwIfAborted()
+      first.assertCurrent()
+      if (!(await storage.head(key))) {
+        // Preparação do artefato privado do sistema. A entrega abaixo exige sua própria autorização atual.
+        const base = getEnv().APP_PUBLIC_URL?.replace(/\/+$/, '') ?? '',
+          verifyUrl = base ? `${base}/validar/${certificate.id}` : '',
+          bytes = await renderCertificatePdf({ certificate, config, verifyUrl })
+        await storage.put({ key, body: Buffer.from(bytes), contentType: 'application/pdf' })
+      }
+      let current = first
+      if (clock() < started) return unavailable()
+      if (clock() >= first.deadline) {
+        // Nova leitura factual perto da entrega: nunca estende o recibo anterior nem repete emissão/prêmio.
+        const nextStarted = clock(),
+          next = await members.exportOwnCertificate(certificate.id)
+        if (next.status !== 200 || !next.body)
+          return NextResponse.json(next.body ?? { error: { code: 'CERTIFICATE_UNAVAILABLE' } }, {
+            status: next.status === 200 ? 502 : next.status,
+          })
+        const proof = capture(next.body, nextStarted)
+        if (!proof) return unavailable()
+        if (
+          proof.actorKey !== first.actorKey ||
+          proof.certificate.id !== certificate.id ||
+          canonicalJson([proof.certificate, next.body.config]) !== contents
+        )
+          return changed()
+        current = proof
+      }
+      request.signal.throwIfAborted()
+      current.assertCurrent()
+      const object = await storage.get(key)
+      try {
+        request.signal.throwIfAborted()
+        current.assertCurrent()
+      } catch (error) {
+        await object.body.cancel().catch(() => undefined)
+        throw error
+      }
+      return new NextResponse(object.body, { status: 200, headers })
+    } catch {
+      return unavailable()
+    }
+  }
 
   const certificateState = {
     GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
@@ -117,10 +275,7 @@ export function createCertificateRoutes(deps: {
   }
 
   const certificateIssue = {
-    POST: async (
-      _req: Request,
-      ctx: { params: Promise<{ lessonId: string; blockId: string }> },
-    ) => {
+    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
       // Impersonação (claim `act`) é SOMENTE-LEITURA: suporte não emite certificado alheio.
       const user = await session.getSession()
       if (isReadonlyImpersonation(user)) {
@@ -131,7 +286,8 @@ export function createCertificateRoutes(deps: {
       }
 
       const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.issueCertificate(lessonId, blockId)
+      const started = clock(),
+        { status, body } = await members.issueCertificate(lessonId, blockId)
       if (status !== 200 || !body) {
         // 409 (não elegível) e demais erros chegam ao cliente como vieram.
         return NextResponse.json(body ?? { error: { code: 'CERTIFICATE_FAILED' } }, {
@@ -139,38 +295,59 @@ export function createCertificateRoutes(deps: {
         })
       }
 
-      const { certificate, config } = body
-      if (certificate.revokedAt) {
-        return NextResponse.json(
-          { error: { code: 'CERTIFICATE_REVOKED', message: 'Certificado revogado.' } },
-          { status: 410 },
-        )
-      }
-      const key = certificatePdfKey(certificate.id, {
-        workloadHours: certificate.workloadHours,
-        config,
-      })
-      const headers = {
-        'content-type': 'application/pdf',
-        'content-disposition': `attachment; filename="${pdfFilename(certificate.courseRef)}"`,
-        'cache-control': 'private, no-store',
-      }
+      return ownedPdf(req, body, started)
+    },
+  }
+
+  const certificateOwnExport = {
+    GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id))
+        return NextResponse.json({ error: { code: 'INVALID_CERTIFICATE' } }, { status: 400 })
+      const started = clock(),
+        result = await members.exportOwnCertificate(id)
+      if (result.status !== 200 || !result.body)
+        return NextResponse.json(result.body ?? { error: { code: 'CERTIFICATE_UNAVAILABLE' } }, {
+          status: result.status === 200 ? 502 : result.status,
+        })
+      return ownedPdf(req, result.body, started, id.toLowerCase())
+    },
+  }
+  const certificateOwnList = {
+    GET: async (req: Request) => {
+      const query = new URL(req.url).searchParams,
+        issuedAt = query.get('afterIssuedAt'),
+        id = query.get('afterId')
+      if (Boolean(issuedAt) !== Boolean(id))
+        return NextResponse.json({ error: { code: 'INVALID_CURSOR' } }, { status: 400 })
+      const started = clock(),
+        result = await members.listOwnCertificates(issuedAt && id ? { issuedAt, id } : undefined)
+      if (result.status !== 200 || !result.body)
+        return NextResponse.json(result.body ?? { error: { code: 'CERTIFICATES_UNAVAILABLE' } }, {
+          status: result.status === 200 ? 502 : result.status,
+        })
+      const parsed = OwnCertificateListSchema.safeParse(result.body)
+      if (!parsed.success) return unavailable()
       try {
-        // Já gerado NESTA versão do desenho? Serve o MESMO PDF do cache (re-download não regenera).
-        const head = await storage.head(key)
-        if (head) {
-          const obj = await storage.get(key)
-          return new NextResponse(obj.body, { status: 200, headers })
-        }
-        // 1ª vez: monta o PDF (registro imutável + config) e cacheia no R2 privado.
-        const base = getEnv().APP_PUBLIC_URL?.replace(/\/+$/, '') ?? ''
-        const verifyUrl = base ? `${base}/validar/${certificate.id}` : ''
-        const bytes = await renderCertificatePdf({ certificate, config, verifyUrl })
-        await storage.put({ key, body: Buffer.from(bytes), contentType: 'application/pdf' })
-        return new NextResponse(new Uint8Array(bytes), { status: 200, headers })
-      } catch (error) {
-        return mediaErrorResponse(error)
+        capturePrivateReviewReadWindow(
+          {
+            checkedAt: parsed.data.readReceipt.checkedAt,
+            validUntil: parsed.data.readReceipt.validUntil,
+          },
+          started,
+          clock,
+        ).assertCurrent()
+      } catch {
+        return unavailable()
       }
+      return NextResponse.json(
+        {
+          certificates: parsed.data.certificates,
+          nextCursor: parsed.data.nextCursor,
+          legacyState: parsed.data.legacyState,
+        },
+        { headers: { 'cache-control': 'private, no-store' } },
+      )
     },
   }
 
@@ -184,5 +361,11 @@ export function createCertificateRoutes(deps: {
     },
   }
 
-  return { certificateState, certificateIssue, certificateValidate }
+  return {
+    certificateState,
+    certificateIssue,
+    certificateValidate,
+    certificateOwnExport,
+    certificateOwnList,
+  }
 }

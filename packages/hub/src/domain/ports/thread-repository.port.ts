@@ -1,5 +1,6 @@
 import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
 import type { CursorPos } from '../../application/cursor'
+import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../thread/thread'
 import type { ShowcasePublishedArgs } from './members-gateway.port'
 import type { StudioPublicationEvent } from './studio-event-repository.port'
@@ -47,6 +48,7 @@ export interface CreateThreadInput {
 
 /** Criação de um post de VITRINE (Mural) — auto-publicado pela criança (idempotente). */
 export interface CreateShowcaseThreadInput {
+  learningAuthority?: LearningPublicationAuthority
   studioEvents?: readonly StudioPublicationEvent[]
   authorAccountId?: string
   /** Persisted atomically with the thread for durable journey notification. Absent on standalone games. */
@@ -97,6 +99,7 @@ export interface MoveShowcaseThreadInput {
 
 /** Atualização do post de vitrine pela própria criança (republicar o mesmo projeto). */
 export interface UpdateShowcaseThreadInput {
+  learningAuthority?: LearningPublicationAuthority
   expectedChannelId: string
   authorId: string
   sourceKey: string
@@ -292,7 +295,12 @@ export interface ThreadRepository {
    * Vincula um post ANTIGO do próprio autor ao projeto (adoção): o post precisa ser
    * vitrine do autor, com aquele `playId`, sem estar apagado/recusado e sem outro vínculo.
    */
-  adoptShowcaseSource(authorId: string, playId: string, sourceKey: string): Promise<Thread | null>
+  adoptShowcaseSource(
+    authorId: string,
+    playId: string,
+    sourceKey: string,
+    learningAuthority?: LearningPublicationAuthority,
+  ): Promise<Thread | null>
   /** Thread da última reserva finalizada do autor num contexto (adoção de posts de aula antigos). */
   findFinalizedReservationThread(authorId: string, context: string): Promise<Thread | null>
   /**

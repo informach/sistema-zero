@@ -12,6 +12,7 @@ import {
   ConversationHistoryBackupUnavailableError,
 } from '../../../domain/conversations/conversation-history-backup'
 import { stableJson } from '../../../domain/shared/stable-json'
+import { verifiedConversationRedaction } from './conversation-adult-erasure-record'
 import { conversationHistoryClassificationView } from './conversation-history-classification.repository'
 import type { ConversationHistoryTransaction } from './conversation-history-context'
 import {
@@ -66,6 +67,7 @@ export async function readConversationHistoryBackup(
     .where(eq(backups.id, id))
   const [row] = await (access === 'locked' ? query.for('update') : query)
   if (!row) return null
+  const redaction = await verifiedConversationRedaction(tx, 'backup', id)
   const command = BackupConversationHistorySchema.parse(row.command),
     records = HistoryIdentityRecordsSchema.parse(row.identityRecords),
     record = records[0]
@@ -78,7 +80,7 @@ export async function readConversationHistoryBackup(
     command.classificationId !== row.classificationId ||
     command.expectedSourceHash !== row.sourceHash ||
     command.expectedFreezeVersion !== row.freezeVersion ||
-    row.requestHash !== conversationBackupCommandHash(row.actorId, command) ||
+    (row.requestHash !== conversationBackupCommandHash(row.actorId, command) && !redaction) ||
     row.expiresAt.getTime() !== row.createdAt.getTime() + command.retentionDays * BACKUP_DAY_MS ||
     records.length !== 1 ||
     !record ||
@@ -111,6 +113,7 @@ export async function readConversationHistoryBackup(
   if (!Number.isFinite(at.getTime())) throw new ConversationHistoryBackupUnavailableError()
   return {
     ...row,
+    redacted: !!redaction,
     command,
     availability: !row.payloadPresent
       ? ('purged' as const)

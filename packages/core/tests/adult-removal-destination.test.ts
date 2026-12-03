@@ -61,3 +61,43 @@ test('resíduo adulto ou ambíguo impede finalização sem classificar criança 
     ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
   }
 })
+
+test('V2 histórica conserva inventário próprio; V3 distingue tombstone e registro operacional infantil', () => {
+  const current = receipt('members'),
+    additions = new Set([
+      'conversation_erasure_roots',
+      'conversation_erasure_intents',
+      'conversation_history_redactions',
+      'conversation_history_unqualified',
+      'learning_conversation_child_participations',
+      'system_team_broadcast_child_deliveries',
+    ])
+  const old = {
+    ...current,
+    policy: 'members-adult-namespace-v2',
+    retained: Object.fromEntries(
+      Object.entries(current.retained).filter(([key]) => !additions.has(key)),
+    ),
+  }
+  expect(qualifyAdultRemovalPeerDestination(old)).toEqual({ state: 'qualified' })
+  expect(qualifyAdultRemovalPeerDestination({ ...old, retained: current.retained })).toEqual({
+    state: 'review_required',
+    reason: 'incomplete_inventory',
+  })
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...current,
+      retained: {
+        ...current.retained,
+        conversation_erasure_roots: 2,
+        learning_conversation_child_participations: 3,
+      },
+    }),
+  ).toEqual({ state: 'qualified' })
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...current,
+      retained: { ...current.retained, conversation_history_unqualified: 1 },
+    }),
+  ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})

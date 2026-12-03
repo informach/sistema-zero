@@ -1,6 +1,12 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { AdultRemovalPeerReceipt } from '@sistemazero/core/account-removal/peer'
+import {
+  ADULT_REMOVAL_RETENTION_POLICIES,
+  type AdultRemovalPeerReceipt,
+  AdultRemovalPeerRecordSchema,
+  canonicalAdultRemovalPeerRecord,
+  canonicalAdultRemovalPeerRequest,
+} from '@sistemazero/core/account-removal/peer'
 import {
   AdultRemovalPurposeRequestSchema,
   canonicalAdultRemovalPurpose,
@@ -37,6 +43,7 @@ import {
   modules,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -311,7 +318,8 @@ async function count(table: PgTable, where: SQL | undefined) {
 describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', () => {
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
-  })
+    await activateEmptyConversationSourceFixture(database.connection.db, () => new Date(at + 10))
+  }, 60_000)
   afterAll(async () => {
     await database?.close()
   })
@@ -329,7 +337,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       },
       receipt = await peer.purge(command)
     expect(receipt.state).toBe('peer_purged')
-    expect(receipt.policy).toBe('members-adult-namespace-v2')
+    expect(receipt.policy).toBe('members-adult-namespace-v3')
     expect(receipt.deleted.adult_profiles).toBe(1)
     expect(receipt.deleted.xp_events).toBe(1)
     expect(receipt.deleted.lesson_completions).toBe(1)
@@ -373,6 +381,60 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       (error: { code?: string }) => error.code,
     )
     expect(failure).toBe('ADULT_REMOVAL_PEER_CONFLICT')
+  })
+
+  test('replay de recibo histórico V2 preserva política/inventário e não cria intento V3', async () => {
+    const accountId = randomUUID(),
+      operationId = randomUUID(),
+      command = {
+        purpose: 'adult_removal_peer_v2' as const,
+        namespace: 'members' as const,
+        operationId,
+        target: { kind: 'adult_account' as const, accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      },
+      additions = new Set([
+        'conversation_erasure_roots',
+        'conversation_erasure_intents',
+        'conversation_history_redactions',
+        'conversation_history_unqualified',
+        'learning_conversation_child_participations',
+        'system_team_broadcast_child_deliveries',
+      ]),
+      retained = Object.fromEntries(
+        Object.keys(ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions)
+          .filter((key) => !additions.has(key))
+          .map((key) => [key, 0]),
+      ),
+      requestHash = sha256Hex(canonicalAdultRemovalPeerRequest(command)),
+      record = AdultRemovalPeerRecordSchema.parse({
+        command,
+        requestHash,
+        policy: 'members-adult-namespace-v2',
+        completedAt: new Date(at).toISOString(),
+        deleted: {},
+        retained,
+      }),
+      receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
+    await db()
+      .insert(adultRemovalPeerReceipts)
+      .values({
+        operationId,
+        targetAccountId: accountId,
+        purposeHash: command.expectedPurposeHash,
+        requestHash,
+        record,
+        receiptHash,
+        completedAt: new Date(at),
+      })
+    const receipt = await service(({ operationId: op }) =>
+      Response.json(purposeFor(op, accountId)),
+    ).purge(command)
+    expect(receipt).toMatchObject({ policy: 'members-adult-namespace-v2', receiptHash, retained })
+    const rows = await db().execute<{ n: number }>(
+      sql`select count(*)::int as n from members.conversation_adult_purge_intents where operation_id=${operationId}::uuid`,
+    )
+    expect(rows[0]?.n).toBe(0)
   })
 
   test('recibo cerca adulto tardio sem cercar criança de UUID igual, criador A e autorizador B', async () => {
@@ -568,6 +630,65 @@ describe.skipIf(!accessRightsDatabaseUrl)('par Members da remoção adulta V2', 
       adult: LearningStorageContext = { kind: 'adult_account', accountId: s.accountId }
     await preferences.setPalette(adult, 'pink')
     expect(await preferences.getPalette(adult)).toBe('pink')
+  })
+
+  test('propósito vence depois dos efeitos e antes do recibo: purga inteira reverte', async () => {
+    const s = await seed(),
+      operationId = randomUUID(),
+      key = `qa-members-purge-final:${operationId}`,
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let now = at + 10
+    await db().execute(
+      sql.raw(
+        `create function members.qa_peer_receipt_barrier() returns trigger language plpgsql as $$ begin if NEW.operation_id='${operationId}'::uuid then perform pg_advisory_xact_lock(hashtextextended('${key}',0)); end if; return NEW; end $$`,
+      ),
+    )
+    await db().execute(
+      sql`create trigger qa_peer_receipt_barrier before insert on members.adult_removal_peer_receipts for each row execute function members.qa_peer_receipt_barrier()`,
+    )
+    const holding = outcome(
+      db().transaction(async (tx) => {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
+        ready.resolve()
+        await release.promise
+      }),
+    )
+    await ready.promise
+    const purging = outcome(
+      service(
+        ({ operationId: op }) => Response.json(purposeFor(op, s.accountId)),
+        () => new Date(now),
+      ).purge({
+        purpose: 'adult_removal_peer_v2',
+        namespace: 'members',
+        operationId,
+        target: { kind: 'adult_account', accountId: s.accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      }),
+    )
+    try {
+      await waitForDatabaseLock('adult_removal_peer_receipts')
+      now = at + 2000
+      release.resolve()
+      await holding
+      expect((await purging).ok).toBe(false)
+      expect(await count(adultProfiles, eq(adultProfiles.userId, s.accountId))).toBe(1)
+      expect(
+        await count(
+          adultRemovalPeerReceipts,
+          eq(adultRemovalPeerReceipts.operationId, operationId),
+        ),
+      ).toBe(0)
+    } finally {
+      release.resolve()
+      await holding
+      await purging
+      await db().execute(
+        sql`drop trigger qa_peer_receipt_barrier on members.adult_removal_peer_receipts`,
+      )
+      await db().execute(sql`drop function members.qa_peer_receipt_barrier()`)
+    }
   })
 
   test('perfil e concessões individuais adultos não reaparecem depois do recibo', async () => {

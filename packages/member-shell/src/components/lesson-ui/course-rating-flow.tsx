@@ -10,8 +10,10 @@ import { Textarea } from '@sistemazero/ui/textarea'
 import { Share2, Star } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { useLearningRequestInstance } from '../../lib/learning-request-instance'
 import { toast } from 'sonner'
 import { apiSend } from '../../lib/api'
+import { courseRatingErrorText } from '../../lib/course-view'
 import type {
   CourseFeedbackAnswer,
   CourseFeedbackAnswers,
@@ -35,6 +37,7 @@ export interface RatingViewer {
 
 interface Props {
   courseSlug: string
+  classificationPending?: boolean
   /** Classificação já feita (servidor) — não-nula esconde o link. */
   initialRating: CourseRatingView | null
   /** URL da página de vendas (compartilhar) — `null` esconde o botão Compartilhar. */
@@ -107,7 +110,13 @@ async function copyToClipboard(text: string): Promise<boolean> {
  * passo persiste o estado ACUMULADO (fechar no meio não perde nada); assim
  * que a nota é salva, o aluno "já classificou" e o link some.
  */
-export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }: Props) {
+function CourseRatingForTarget({
+  courseSlug,
+  initialRating,
+  shareUrl,
+  viewer,
+  classificationPending = false,
+}: Props) {
   const router = useRouter()
   const [hasRated, setHasRated] = useState(initialRating != null)
   const [open, setOpen] = useState(false)
@@ -116,12 +125,18 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
   const [comment, setComment] = useState('')
   const [answers, setAnswers] = useState<CourseFeedbackAnswers>({})
   const [saving, setSaving] = useState(false)
+  const [sessionChanged, setSessionChanged] = useState(false)
+  const capture = useLearningRequestInstance(courseSlug, () => {
+    setOpen(false); setSaving(false); setSessionChanged(true)
+  })
 
   /** Sempre envia o estado ACUMULADO (overrides cobrem o setState assíncrono). */
   async function persist(overrides?: {
     rating?: number
     answers?: CourseFeedbackAnswers
   }): Promise<boolean> {
+    if (sessionChanged) return false
+    const isCurrent = capture()
     const r = overrides?.rating ?? rating
     const a = overrides?.answers ?? answers
     setSaving(true)
@@ -131,12 +146,12 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
         comment: comment.trim() || null,
         feedbackAnswers: Object.keys(a).length > 0 ? a : null,
       })
-      return true
-    } catch {
-      toast.error('Não foi possível salvar sua avaliação. Tente de novo.')
+      return isCurrent()
+    } catch (error) {
+      if (isCurrent()) toast.error(courseRatingErrorText(error))
       return false
     } finally {
-      setSaving(false)
+      if (isCurrent()) setSaving(false)
     }
   }
 
@@ -205,6 +220,15 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
     ) : step === 4 ? (
       <Button onClick={close}>Salvar e sair</Button>
     ) : undefined
+
+  if (sessionChanged) return <p role="status" className="mt-3 text-sm text-muted-foreground">A sessão mudou. Atualize a página para avaliar o curso.</p>
+  if (classificationPending)
+    return (
+      <p role="status" className="mt-3 text-sm text-muted-foreground">
+        Seu histórico de avaliações está em conferência. Uma nova opinião ficará disponível depois
+        da regularização.
+      </p>
+    )
 
   return (
     <>
@@ -331,4 +355,9 @@ export function CourseRatingFlow({ courseSlug, initialRating, shareUrl, viewer }
       </Dialog>
     </>
   )
+}
+
+/** Cada curso tem seu próprio formulário; uma resposta antiga não avança o próximo alvo. */
+export function CourseRatingFlow(props: Props) {
+  return <CourseRatingForTarget key={props.courseSlug} {...props} />
 }

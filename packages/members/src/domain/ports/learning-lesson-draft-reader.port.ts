@@ -12,5 +12,5 @@ export interface LearningLessonDraftReader {
     lessonId: string,
     tool: LessonDraftTool,
     blockIds: readonly string[],
-  ): Promise<CreationDraftState[]>
+  ): Promise<(CreationDraftState & { formatVersion: number })[]>
 }

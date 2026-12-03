@@ -460,13 +460,13 @@ export function reviewStudioSubmission(
 // ── Conversas com o aluno (canal de retorno) ────────────────────────────────
 /** Conversa da Entrega/Mural por CONTEXTO: `GET /members/admin/teacher-threads/by-context`. */
 export function getTeacherThreadByContext(q: {
-  userId: string
+  subject: import('@sistemazero/core/learning-identity').LearningSubject
   contextType: string
   contextRef: string
   before?: string
 }): Promise<GatewayResponse<{ thread: TeacherThreadView | null }>> {
   const qs = new URLSearchParams({
-    userId: q.userId,
+    subject: JSON.stringify(q.subject),
     contextType: q.contextType,
     contextRef: q.contextRef,
     ...(q.before ? { before: q.before } : {}),
@@ -474,7 +474,7 @@ export function getTeacherThreadByContext(q: {
   return gatewayFetch(`/members/admin/teacher-threads/by-context?${qs.toString()}`)
 }
 /** Professor abre/continua uma conversa por CONTEXTO: `POST /members/admin/teacher-threads`. */
-export function postTeacherThread(body: unknown): Promise<GatewayResponse<TeacherThreadView>> {
+export function postTeacherThread(body: unknown): Promise<GatewayResponse> {
   return gatewayFetch('/members/admin/teacher-threads', { method: 'POST', body })
 }
 

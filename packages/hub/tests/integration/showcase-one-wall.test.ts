@@ -48,6 +48,8 @@ describe('um jogo fica em um mural só', () => {
     school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
     profileId = randomUUID()
     accountId = randomUUID()
+    // Neste caso a origem histórica A coincide explicitamente com o responsável da fixture.
+    ctx.members.learnerCreatorsByProfile.set(profileId, accountId)
     // A conta tem o plano de R$ 97 (lê e publica no Mural dos Criadores) e a criança, a escola.
     ctx.members.communitiesByUser.set(
       accountId,
@@ -288,7 +290,12 @@ describe('um jogo fica em um mural só', () => {
     expect(thread.authorGrade).toBe('ef6')
     // Jornada (seção 6): a mesma notificação `course_showcased`, com o curso.
     expect(ctx.members.showcaseNotifications).toEqual([
-      { userId: profileId, accountId, courseId: 'curso-1', audience: 'kids' },
+      {
+        userId: profileId,
+        accountId,
+        courseId: '90000000-0000-4000-8000-000000000001',
+        audience: 'kids',
+      },
     ])
     const prepared = await post('/hub/internal/showcase-thread-studio/prepare', headers, {
       spaceSlug: 'mural-dos-criadores',

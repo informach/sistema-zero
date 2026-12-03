@@ -2,12 +2,17 @@ import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { Logger } from '@sistemazero/core/logging'
 import type { CourseAudience } from '../../domain/course/course'
+import {
+  lessonCompletionEvents,
+  quizPassedEvents,
+  sectionObjectivesEvents,
+  studioSubmittedEvents,
+} from '../../domain/gamification/learning-awards'
 import { CHALLENGE_ENTRY_XP, challengeSourceId } from '../../domain/gamification/challenges'
-import { COIN_VALUES, quizPassedCoins } from '../../domain/gamification/coins'
-import { localDateSaoPaulo, quizPassedXp, XP_VALUES } from '../../domain/gamification/gamification'
+import { COIN_VALUES } from '../../domain/gamification/coins'
+import { localDateSaoPaulo, XP_VALUES } from '../../domain/gamification/gamification'
 import {
   avatarPartSourceId,
-  objectiveExtraSourceId,
   roomItemSourceId,
   studioActivityDaySourceId,
   studioPublishDaySourceId,
@@ -53,38 +58,21 @@ export class AwardGamificationService {
     learner?: CourseLearner
   }): Promise<GamificationDeltaView | null> {
     if (input.learner === 'parents') return null
-    const events: AwardXpEventInput[] = [
-      {
-        sourceType: 'lesson_complete',
-        sourceId: input.lessonId,
-        amount: XP_VALUES.LESSON_COMPLETE,
-        coins: COIN_VALUES.LESSON_COMPLETE,
-      },
-    ]
     // ⚠️ O XP de fim de UNIDADE saiu daqui para a vitrine KIDS em 09/2026: lá ele é
     // o prêmio do BAÚ da trilha, que a criança abre com um clique. A vitrine ADULTA
     // não tem trilha, não tem baú e não tem tela que resgate — então para ela o
     // comportamento antigo FICA, senão o XP simplesmente sumiria do produto.
-    if (input.unitCompleted && input.audience === 'adult') {
-      events.push({
-        sourceType: 'unit_complete',
-        sourceId: input.moduleId,
-        amount: XP_VALUES.UNIT_COMPLETE,
-        coins: COIN_VALUES.UNIT_COMPLETE,
-      })
-    }
     // Curso 100% → MARCO no ledger (amount 0): conta cursos concluídos p/ as
     // badges course-complete/-2/-3 (derivadas no repositório, dedupe por curso).
     // Curso AO VIVO (14/10/2026): o marco é `live_course_complete` ("Oficina completa" + troféu)
     // e nunca o da Jornada; o XP das aulas segue a mesma régua do gravado.
-    if (input.courseCompleted) {
-      events.push({
-        sourceType: input.modality === 'live' ? 'live_course_complete' : 'course_complete',
-        sourceId: input.courseId,
-        amount: 0,
-      })
-    }
-    return this.award(input.userId, input.accountId, input.audience, events, input.privileged)
+    return this.award(
+      input.userId,
+      input.accountId,
+      input.audience,
+      lessonCompletionEvents(input),
+      input.privileged,
+    )
   }
 
   /**
@@ -141,20 +129,15 @@ export class AwardGamificationService {
     audience: CourseAudience
     privileged: boolean
   }): Promise<GamificationDeltaView | null> {
-    const events: AwardXpEventInput[] = [
-      {
-        sourceType: 'quiz_passed',
-        sourceId: input.blockId,
-        amount: quizPassedXp(input.score),
-        coins: quizPassedCoins(input.score),
-      },
-    ]
     // Nota 100 → MARCO no ledger (amount 0, dedupe por bloco): conta as notas
     // mil p/ quiz-perfect/-10/-30 — destrava também num re-pass com 100.
-    if (input.score === 100) {
-      events.push({ sourceType: 'quiz_perfect', sourceId: input.blockId, amount: 0 })
-    }
-    return this.award(input.userId, input.accountId, input.audience, events, input.privileged)
+    return this.award(
+      input.userId,
+      input.accountId,
+      input.audience,
+      quizPassedEvents(input),
+      input.privileged,
+    )
   }
 
   /**
@@ -176,20 +159,7 @@ export class AwardGamificationService {
     audience: CourseAudience
     privileged: boolean
   }): Promise<GamificationDeltaView | null> {
-    const events: AwardXpEventInput[] = []
-    if (input.requiredPassed && input.workspaceBlockId)
-      events.push({
-        sourceType: 'studio_passed',
-        sourceId: input.workspaceBlockId,
-        amount: quizPassedXp(100),
-        coins: quizPassedCoins(100),
-      })
-    for (const checkId of input.extraPassed)
-      events.push({
-        sourceType: 'objective_extra',
-        sourceId: objectiveExtraSourceId(input.lessonId, input.sectionId, checkId),
-        amount: XP_VALUES.OBJECTIVE_EXTRA,
-      })
+    const events = sectionObjectivesEvents(input)
     if (!events.length) return null
     return this.award(input.userId, input.accountId, input.audience, events, input.privileged)
   }
@@ -215,7 +185,7 @@ export class AwardGamificationService {
       input.userId,
       input.accountId,
       input.audience,
-      [{ sourceType: 'studio_submitted', sourceId: input.blockId, amount: 0 }],
+      studioSubmittedEvents(input.blockId),
       input.privileged,
     )
   }

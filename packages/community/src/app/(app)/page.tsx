@@ -1,3 +1,4 @@
+import { studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { nextJourneyCourse } from '@sistemazero/core/journey'
 import { BookOpen, Play } from 'lucide-react'
 import Link from 'next/link'
@@ -45,7 +46,7 @@ export default async function HomePage() {
     gamification?.status === 200 ? gamification.body?.journey?.curriculum : undefined
   const nextCourse = nextJourneyCourse(myCourses)
   const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
-  const course = detail?.status === 200 ? detail.body : null
+  const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
   const candidate = course ? nextLessonOf(course) : null
   // Curso já concluído (o "publicar" da jornada) não tem aula para continuar: o cartão sai.
   const next = candidate && !candidate.lesson.completed ? candidate : null

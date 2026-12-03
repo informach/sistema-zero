@@ -1,3 +1,4 @@
+import { studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { ArrowRight, Check, Lock, MapIcon, Play, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -76,10 +77,8 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
     highlighted && (highlighted.progress?.completedLessons ?? 0) > 0
       ? await getMyCourse(highlighted.courseSlug).catch(() => null)
       : null
-  const highlightedNext =
-    highlightedDetail?.status === 200 && highlightedDetail.body
-      ? nextLessonOf(highlightedDetail.body)
-      : null
+  const highlightedStudy = studyCourseOf(highlightedDetail?.status === 200 ? highlightedDetail.body : null)
+  const highlightedNext = highlightedStudy ? nextLessonOf(highlightedStudy) : null
   const ladder = summary.levels.filter((level) => level.level !== 'lenda')
   const total = summary.courses.length
   const where =

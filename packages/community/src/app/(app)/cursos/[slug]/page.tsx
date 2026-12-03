@@ -1,3 +1,5 @@
+import { courseAccessPeriodText } from '@sistemazero/member-shell/lib/course-view'
+import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
 import { CourseCurriculumContext } from '@sistemazero/member-shell/components/course-curriculum-context'
 import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { Check, ChevronRight, Clock, FileText, Lock, Play } from 'lucide-react'
@@ -30,12 +32,7 @@ export const dynamic = 'force-dynamic'
  */
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const [result, session, avatar] = await Promise.all([
-    getMyCourse(slug),
-    getSession(),
-    // A foto do avatar 3D para o agradecimento da classificação. Best-effort: sem ela, as iniciais.
-    getAvatarReadonly().catch(() => null),
-  ])
+  const [result, session] = await Promise.all([getMyCourse(slug), getSession()])
   if (result.status === 404 || result.status === 403) notFound()
   if (result.status === 423) {
     const lock = creatorCourseLockFromBody(result.body, 'adult')
@@ -56,7 +53,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   }
   if (result.status !== 200 || !result.body) throw new Error('Falha ao carregar o curso')
   const course = result.body
+  if (course.viewMode === 'content_preview') return <CourseContentPreview course={course} />
+  if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  const avatar = await getAvatarReadonly().catch(() => null)
 
+  const accessPeriod = courseAccessPeriodText(course.accessPeriod)
   const next = nextLessonOf(course)
   const numbers = lessonNumbers(course.modules)
   const materials = new Set(course.materialLessonIds ?? [])
@@ -102,6 +103,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               {course.description ? (
                 <p className="text-muted-foreground">{course.description}</p>
               ) : null}
+              {accessPeriod ? <p className="text-sm text-muted-foreground">{accessPeriod}</p> : null}
               <div className="mt-1 flex max-w-[28rem] flex-col gap-2">
                 <div className="flex justify-between gap-3 text-[0.85rem]">
                   <strong>
@@ -119,8 +121,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                     {progress.completedLessons > 0 ? 'Continuar de onde parei' : 'Começar agora'}
                   </Link>
                 ) : null}
-                {course.myRating === null ? (
+                {course.myRating === null || course.ratingState === 'classification_pending' ? (
                   <CourseRatingFlow
+                    classificationPending={course.ratingState === 'classification_pending'}
                     trigger="button"
                     courseSlug={course.slug}
                     initialRating={course.myRating}

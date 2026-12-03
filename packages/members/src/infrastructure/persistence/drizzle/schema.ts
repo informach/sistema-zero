@@ -87,7 +87,7 @@ import type {
   FragmentoBasico,
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
-import { isNull, sql } from 'drizzle-orm'
+import { isNotNull, isNull, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
@@ -1083,6 +1083,31 @@ export const courseRatings = members.table(
   (t) => [uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId)],
 )
 
+/** Opinião nativa por sujeito. As candidatas V1 permanecem intocadas até classificação factual. */
+export const learningCourseRatings = members.table(
+  'learning_course_ratings',
+  {
+    id: uuid('id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    courseId: uuid('course_id').notNull().references(() => courses.id, { onDelete: 'cascade' }),
+    ratingHalf: smallint('rating_half').notNull(),
+    comment: text('comment'),
+    feedbackAnswers: jsonb('feedback_answers').$type<CourseFeedbackAnswers>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
+    uniqueIndex('learning_course_ratings_id_uq').on(t.id),
+    check('learning_course_ratings_subject_ck', sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.subjectId}=${t.creatorAccountSnapshotId})`),
+    check('learning_course_ratings_value_ck', sql`${t.ratingHalf} between 2 and 10`),
+    check('learning_course_ratings_time_ck', sql`${t.updatedAt}>=${t.createdAt}`),
+    check('learning_course_ratings_comment_ck', sql`${t.comment} is null or length(${t.comment})<=5000`),
+  ],
+)
+
 // ── Gamificação (XP/streak/badges — fatia 06/2026, vitrine v1 = kids) ───────
 export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'lesson_complete',
@@ -1513,7 +1538,7 @@ export const certificatesIssued = members.table(
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
-    // Null is unclassified historical issuance, never an inferred adult/child namespace.
+    // Null conserva emissão histórica sem classificação; nunca infere o namespace de adulto ou criança.
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
     courseRef: text('course_ref').notNull(),
@@ -1529,7 +1554,8 @@ export const certificatesIssued = members.table(
     workloadHours: smallint('workload_hours'),
   },
   (t) => [
-    uniqueIndex('certificates_issued_user_course_uq').on(t.userId, t.courseId),
+    uniqueIndex('certificates_issued_native_subject_course_uq').on(t.subjectKind, t.userId, t.courseId).where(isNotNull(t.subjectKind)),
+    uniqueIndex('certificates_issued_legacy_user_course_uq').on(t.userId, t.courseId).where(isNull(t.subjectKind)),
     uniqueIndex('certificates_issued_serial_uq').on(t.serial),
     check(
       'certificates_issued_subject_kind_check',
@@ -2169,6 +2195,8 @@ export const learningConversationMessages = members.table(
     request: jsonb('request').$type<
       | import('../../../domain/conversations/learning-conversation').LearningConversationPost
       | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+      | import('../../../domain/conversations/learning-conversation').StaffConversationStart
+      | import('../../../domain/conversations/learning-conversation').StaffConversationSubmissionStart
       | import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastMessageRequest
     >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
@@ -2271,7 +2299,7 @@ export const systemTeamBroadcastRecipients = members.table(
     ),
     check(
       'system_team_broadcast_recipients_reason_check',
-      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author')`,
+      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author','license_ended','course_unavailable','learning_locked')`,
     ),
     index('system_team_broadcast_recipients_pending_idx').on(t.broadcastId, t.status, t.profileId),
   ],
@@ -2430,7 +2458,7 @@ export const conversationSourceOperations = members.table(
     mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
     command: jsonb('command')
       .$type<
-        import('../../../domain/conversations/conversation-source-control').FreezeConversationSource
+        import('../../../domain/conversations/conversation-source-control').ConversationSourceCommand
       >()
       .notNull(),
     requestHash: varchar('request_hash', { length: 64 }).notNull(),
@@ -6067,3 +6095,39 @@ export const schema = {
 // Linha-tipo (importado por testes/seed se útil).
 export type EntitlementRow = typeof entitlements.$inferSelect
 export type CourseRow = typeof courses.$inferSelect
+
+
+/** A private, transaction-bound purpose; its persisted row never authorizes a later transaction. */
+export const conversationAdultPurgeIntents = members.table('conversation_adult_purge_intents', {
+  operationId: uuid('operation_id').primaryKey(),
+  targetAccountId: uuid('target_account_id').notNull(),
+  purposeHash: varchar('purpose_hash', {length:64}).notNull(),
+  requestHash: varchar('request_hash', {length:64}).notNull(),
+  transactionId: text('transaction_id').notNull().default(sql`pg_current_xact_id()::text`),
+  purposeCheckedAt: timestamp('purpose_checked_at',{withTimezone:true}).notNull(),
+  purposeValidUntil: timestamp('purpose_valid_until',{withTimezone:true}).notNull(),
+  createdAt: timestamp('created_at',{withTimezone:true}).notNull(),
+},t=>[
+  unique('conversation_adult_purge_intents_target_uq').on(t.operationId,t.targetAccountId),
+  check('conversation_adult_purge_intents_hash_check',sql`${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$'`),
+  check('conversation_adult_purge_intents_window_check',sql`${t.createdAt}>=${t.purposeCheckedAt} and ${t.createdAt}<${t.purposeValidUntil} and ${t.purposeValidUntil}<=${t.purposeCheckedAt}+interval '2 seconds'`),
+  index('conversation_adult_purge_intents_target_idx').on(t.targetAccountId),
+])
+
+/** Only IDs, hashes, enums, counts and dates. No message, free text, credential or session. */
+export const conversationAdultPurgeRoots = members.table('conversation_adult_purge_roots',{
+  conversationId:uuid('conversation_id').primaryKey(),
+  operationId:uuid('operation_id').notNull(),
+  targetAccountId:uuid('target_account_id').notNull(),
+  kind:text('kind').$type<'native'|'imported'>().notNull(),
+  importId:uuid('import_id'),
+  record:jsonb('record').$type<import('../../../domain/account-removal/conversation-erasure').ConversationAdultErasureRecord>().notNull(),
+  recordHash:varchar('record_hash',{length:64}).notNull(),
+},t=>[
+  foreignKey({name:'conversation_adult_purge_roots_intent_fk',columns:[t.operationId,t.targetAccountId],foreignColumns:[conversationAdultPurgeIntents.operationId,conversationAdultPurgeIntents.targetAccountId]}).onDelete('restrict'),
+  unique('conversation_adult_purge_roots_import_uq').on(t.importId),
+  index('conversation_adult_purge_roots_target_idx').on(t.targetAccountId,t.conversationId),
+  check('conversation_adult_purge_roots_state_check',sql`${t.kind} in ('native','imported') and ((${t.kind}='imported')=(${t.importId} is not null))`),
+  check('conversation_adult_purge_roots_hash_check',sql`${t.recordHash} ~ '^[a-f0-9]{64}$'`),
+  check('conversation_adult_purge_roots_record_check',sql`${t.record}->>'version'='members-conversation-erasure-v1' and ${t.record}->>'namespace'='adult_account' and ${t.record}->>'operationId'=${t.operationId}::text and ${t.record}->>'conversationId'=${t.conversationId}::text and ${t.record}->>'targetAccountId'=${t.targetAccountId}::text and ${t.record}->>'kind'=${t.kind}`),
+])

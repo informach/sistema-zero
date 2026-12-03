@@ -6,17 +6,19 @@ import { useEffect, useRef, useState } from 'react'
 import { PintaEvidencePreview } from '@/components/pinta/pinta-submission-document'
 import { apiGet } from '@/lib/api'
 
-export function LessonEvidenceHistory({
-  initial,
-  lessonId,
-  userId,
-  accountId,
-}: {
-  initial: LessonEvidencePage
-  lessonId: string
-  userId: string
-  accountId: string
-}) {
+type HistorySource =
+  | { conversationId: string; userId: string }
+  | { lessonId: string; userId: string; accountId: string }
+export function LessonEvidenceHistory(props: HistorySource & { initial: LessonEvidencePage }) {
+  const { initial } = props
+  const evidencePath =
+    'conversationId' in props
+      ? `/api/members/teacher-threads/${encodeURIComponent(props.conversationId)}/learning-evidence`
+      : `/api/members/lessons/${props.lessonId}/learning-evidence`
+  const detailPath = (id: string) =>
+    'conversationId' in props
+      ? `${evidencePath}/${encodeURIComponent(id)}`
+      : `${evidencePath}/${encodeURIComponent(id)}?${new URLSearchParams({ userId: props.userId, accountId: props.accountId })}`
   const [page, setPage] = useState(initial)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -35,7 +37,9 @@ export function LessonEvidenceHistory({
     setError('')
     try {
       const next = await apiGet<LessonEvidencePage>(
-        `/api/members/lessons/${lessonId}/learning-evidence?${new URLSearchParams({ userId, accountId, beforeId: page.nextCursor })}`,
+        'conversationId' in props
+          ? `${evidencePath}?beforeId=${encodeURIComponent(page.nextCursor)}`
+          : `${evidencePath}?${new URLSearchParams({ userId: props.userId, accountId: props.accountId, beforeId: page.nextCursor })}`,
       )
       if (active.current)
         setPage((current) => ({
@@ -100,7 +104,22 @@ export function LessonEvidenceHistory({
             {isPintaLessonDelivery(drawing) && (
               <PintaEvidencePreview
                 snapshot={drawing}
-                scope={{ kind: 'evidence', userId, accountId, lessonId, evidenceId: evidence.id }}
+                scope={
+                  'conversationId' in props
+                    ? {
+                        kind: 'conversation_evidence',
+                        conversationId: props.conversationId,
+                        evidenceId: evidence.id,
+                        userId: props.userId,
+                      }
+                    : {
+                        kind: 'evidence',
+                        userId: props.userId,
+                        accountId: props.accountId,
+                        lessonId: props.lessonId,
+                        evidenceId: evidence.id,
+                      }
+                }
               />
             )}
             <button
@@ -121,7 +140,7 @@ export function LessonEvidenceHistory({
             </button>
             <a
               className="ml-3 underline"
-              href={`/api/members/lessons/${lessonId}/learning-evidence/${evidence.id}?${new URLSearchParams({ userId, accountId })}`}
+              href={detailPath(evidence.id)}
               download={`evidencia-${evidence.id}.json`}
             >
               Baixar projeto e avaliação completos

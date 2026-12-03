@@ -1,18 +1,25 @@
 import type { Logger } from '@sistemazero/core/logging'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
-import type { LearningService } from './application/learning/learning.service'
 import { GuardianHelpService } from './application/support-routing/guardian-help.service'
-import { HelpRequestService } from './application/support-routing/help-request.service'
+import {
+  type HelpLessonOriginReader,
+  HelpRequestService,
+} from './application/support-routing/help-request.service'
 import {
   HelpRoutingCycleService,
   HelpRoutingStaffService,
 } from './application/support-routing/help-routing-staff.service'
-import type { TeacherThreadsService } from './application/teacher-threads/teacher-threads.service'
+import { ConversationDeliveryLifecycleUnavailableError } from './domain/conversations/conversation-delivery-lifecycle'
+import { StaffConversationAuthorityUnavailableError } from './domain/conversations/staff-conversation-authorization'
 import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-authorization.port'
+import { createConversationDeliveryLifecycleHttpGateway } from './infrastructure/gateways/conversation-delivery-lifecycle-http.gateway'
 import { createProfileAffiliationHttpDirectory } from './infrastructure/gateways/profile-affiliation-http.gateway'
+import { createStaffConversationAuthorityHttpGateway } from './infrastructure/gateways/staff-conversation-authority-http.gateway'
 import type { Database, PgClient } from './infrastructure/persistence/drizzle/db'
+import { DrizzleGuardianConversationReader } from './infrastructure/persistence/drizzle/guardian-conversation.reader'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleSupportRoutingRepository } from './infrastructure/persistence/drizzle/support-routing.repository'
+import { DrizzleSystemTeamConversationTargetReader } from './infrastructure/persistence/drizzle/system-team-conversation-target.reader'
 import { createHelpConversationWriter } from './infrastructure/support-routing/help-conversation-writer'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
 
@@ -36,21 +43,34 @@ export function createSupportRouting(input: {
   }>
   clock: () => Date
   logger: Logger
-  threads: Pick<TeacherThreadsService, 'studentPostByContext' | 'listForStudent' | 'getForStudent'>
-  lessons: Pick<LearningService, 'helpOrigin'>
+  lessons: HelpLessonOriginReader
   activities?: Pick<ActivityLearnerService, 'read'>
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
 }) {
   const { env, clock, logger } = input
-  const repository = new DrizzleSupportRoutingRepository(input.db)
+  const repository = new DrizzleSupportRoutingRepository(input.db, clock)
+  const lifecycle =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createConversationDeliveryLifecycleHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        })
+      : {
+          async read() {
+            throw new ConversationDeliveryLifecycleUnavailableError()
+          },
+        }
   const helpRequests = new HelpRequestService({
     repository,
+    lifecycle,
     affiliations: createProfileAffiliationHttpDirectory({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
     }),
-    writer: createHelpConversationWriter({ db: input.db, threads: input.threads }),
+    writer: createHelpConversationWriter({ db: input.db, lifecycle, clock }),
     lessons: input.lessons,
     activities: input.activities,
     clock,
@@ -58,11 +78,27 @@ export function createSupportRouting(input: {
   })
   const guardianHelp = new GuardianHelpService({
     authority: input.guardianAuthority,
-    threads: input.threads,
+    reader: new DrizzleGuardianConversationReader(input.db, clock),
     repository,
     clock,
   })
-  const helpRoutingStaff = new HelpRoutingStaffService({ repository, clock })
+  const helpRoutingStaff = new HelpRoutingStaffService({
+    repository,
+    clock,
+    targets: new DrizzleSystemTeamConversationTargetReader(input.db, clock),
+    authority:
+      env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+        ? createStaffConversationAuthorityHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            clock,
+          })
+        : {
+            async read() {
+              throw new StaffConversationAuthorityUnavailableError()
+            },
+          },
+  })
   const cycleService = new HelpRoutingCycleService({
     repository,
     requests: helpRequests,

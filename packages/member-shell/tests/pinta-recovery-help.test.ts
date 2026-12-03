@@ -1,5 +1,7 @@
 import { describe, expect, mock, test } from 'bun:test'
 import type { PintaRecoveryHelpReport } from '@sistemazero/pinta'
+import type { SessionUser } from '../src/lib/types'
+import type { CallOpts } from '../src/server/gateway'
 
 mock.module('server-only', () => ({}))
 const { createPintaRecoveryHelpRoutes } = await import('../src/routes/pinta-recovery-help')
@@ -24,9 +26,12 @@ const base: PintaRecoveryHelpReport = {
 }
 const report = (overrides: Record<string, unknown> = {}) => ({ ...base, ...overrides })
 
-type User = Record<string, unknown>
+type User = SessionUser
 const student: User = {
   id: userId,
+  email: 'fixture@example.test',
+  firstName: 'Criadora',
+  lastName: 'Teste',
   status: 'active',
   role: 'customer',
   activeProfile: { accountId },
@@ -44,21 +49,21 @@ function fixture(
       getAccessToken: async () => 'local-verified',
       getRefreshToken: async () => 'local-renewal',
       verifyAccessToken: async () => ({ ok: true, user }),
-    } as never,
+    },
     gateway: {
       refreshSession: async () => ({ state: 'unavailable' }),
-      gatewayFetchHmac: async (path: string, opts: { body?: unknown } = {}) => {
+      gatewayFetch: async (path: string, opts: CallOpts = {}) => {
         calls.push({ path, body: opts.body })
         return upstream
       },
-    } as never,
+    },
   })
   const post = (body: unknown, headers: Record<string, string> = { 'x-sz-session': sessionId }) =>
     routes.pintaRecoveryHelp.POST(
       new Request('http://kids.local/api/pinta/recovery-help', {
         method: 'POST',
         headers: { 'content-type': 'application/json', ...headers },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ id: threadId, report: body }),
       }),
     )
   return { calls, post }
@@ -77,8 +82,8 @@ describe('BFF do Preciso de ajuda do Pinta', () => {
     expect(await ok.json()).toEqual({ threadId })
     expect(calls).toEqual([
       {
-        path: '/members/internal/teacher-threads/pinta-recovery-help',
-        body: { userId, accountId, audience: 'kids', payload: report() },
+        path: '/members/teacher-threads/pinta-recovery-help',
+        body: { id: threadId, report: report() },
       },
     ])
   })
@@ -89,7 +94,7 @@ describe('BFF do Preciso de ajuda do Pinta', () => {
       [{ ...student, status: 'inactive' }, 403],
       [{ ...student, activeProfile: undefined }, 403],
       // Perfil sem a conta responsável: o ator não fecha e nada é chamado.
-      [{ ...student, activeProfile: {} }, 401],
+      [{ ...student, activeProfile: { accountId: '' } }, 401],
       [{ ...student, act: { sub: 'suporte', mode: 'readonly' } }, 403],
     ]
     for (const [user, status] of refused) {
@@ -141,7 +146,10 @@ describe('o host liga o canal de recados no Pinta', () => {
     expect(where).toEqual({ label: 'nos seus recados', href: `/recados/${threadId}` })
     expect(sent[0]?.input).toBe(PINTA_RECOVERY_HELP_ENDPOINT)
     expect(sent[0]?.init.method).toBe('POST')
-    expect(JSON.parse(String(sent[0]?.init.body))).toEqual(report())
+    expect(JSON.parse(String(sent[0]?.init.body))).toEqual({
+      id: expect.any(String),
+      report: report(),
+    })
 
     const failing = pintaRecoveryHelpFor(accountId, async () => new Response(null, { status: 503 }))
     let failed = false
@@ -152,4 +160,20 @@ describe('o host liga o canal de recados no Pinta', () => {
     }
     expect(failed).toBe(true)
   })
+})
+
+test('ACK perdido conserva nonce e relatório original; aceite seguinte é nova intenção', async () => {
+  const commands: unknown[] = []
+  let attempt = 0
+  const help = pintaRecoveryHelpFor(accountId, async (_path, init) => {
+    commands.push(JSON.parse(String(init.body)))
+    if (attempt++ === 0) throw new Error('ACK perdido')
+    return Response.json({ threadId })
+  })
+  if (!help) throw new Error('Canal ausente')
+  await expect(help.send(base)).rejects.toThrow('ACK perdido')
+  await help.send({ ...base, requestedAt: '2026-11-23T17:04:00.000Z' })
+  expect(commands[1]).toEqual(commands[0])
+  await help.send(base)
+  expect(commands[2]).not.toEqual(commands[0])
 })

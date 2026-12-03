@@ -171,17 +171,15 @@ function answerLines(
   return lines
 }
 
-export function LessonLearningPanel({
-  lessonId,
-  userId,
-  accountId,
-  sectionId,
-}: {
-  lessonId: string
-  userId: string
-  accountId: string
-  sectionId?: string
-}) {
+type PanelSource =
+  | { conversationId: string; sectionId?: string }
+  | { lessonId: string; userId: string; accountId: string; sectionId?: string }
+export function LessonLearningPanel(source: PanelSource) {
+  const { sectionId } = source
+  const reportPath =
+    'conversationId' in source
+      ? `/api/members/teacher-threads/${encodeURIComponent(source.conversationId)}/learning-report`
+      : `/api/members/lessons/${source.lessonId}/learning-report?${new URLSearchParams({ userId: source.userId, accountId: source.accountId })}`
   const [open, setOpen] = useState(false)
   const [report, setReport] = useState<LessonLearningReport | null>(null)
   const [error, setError] = useState('')
@@ -192,8 +190,7 @@ export function LessonLearningPanel({
     let active = true
     setReport(null)
     setError('')
-    const search = new URLSearchParams({ userId, accountId })
-    apiGet<LessonLearningReport>(`/api/members/lessons/${lessonId}/learning-report?${search}`)
+    apiGet<LessonLearningReport>(reportPath)
       .then((value) => {
         if (active) setReport(value)
       })
@@ -206,7 +203,7 @@ export function LessonLearningPanel({
     return () => {
       active = false
     }
-  }, [open, lessonId, userId, accountId, retry])
+  }, [open, reportPath, retry])
 
   return (
     <section className="rounded-xl border border-border p-3">
@@ -384,10 +381,14 @@ export function LessonLearningPanel({
                 )
               })}
               <LessonEvidenceHistory
-                key={`${lessonId}:${accountId}:${userId}`}
-                lessonId={lessonId}
-                userId={userId}
-                accountId={accountId}
+                key={reportPath}
+                {...('conversationId' in source
+                  ? { conversationId: source.conversationId, userId: report.userId }
+                  : {
+                      lessonId: source.lessonId,
+                      userId: source.userId,
+                      accountId: source.accountId,
+                    })}
                 initial={{
                   items: report.evidence ?? [],
                   nextCursor: report.evidenceNextCursor ?? null,

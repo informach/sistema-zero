@@ -8,12 +8,19 @@ import {
   canonicalAdultRemovalPeerRecord,
   canonicalAdultRemovalPeerRequest,
 } from '@sistemazero/core/account-removal/peer'
+import { AdultRemovalPurposeRequestSchema } from '@sistemazero/core/account-removal/purpose'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, isNull, ne, notExists, or, type SQL, sql } from 'drizzle-orm'
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerConflictError } from '../../../domain/account-removal/peer-errors'
-import type { AdultRemovalPeerRepository } from '../../../domain/ports/adult-removal-peer.port'
+import { AdultRemovalPurposeUnavailableError } from '../../../domain/account-removal/purpose-source'
+import type {
+  AdultRemovalPeerPurposeWindow,
+  AdultRemovalPeerRepository,
+} from '../../../domain/ports/adult-removal-peer.port'
+import { eraseAdultConversationsInTransaction } from './conversation-adult-erasure.repository'
 import type { Database } from './db'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   adultJourneyGrants,
   adultJourneyReached,
@@ -32,6 +39,7 @@ import {
   leagueMembership,
   learningAttempts,
   learningConversations,
+  learningCourseRatings,
   learningLessonSubjects,
   learningPreferences,
   lessonBlockProgress,
@@ -61,7 +69,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v2'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v3'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
@@ -183,6 +191,16 @@ const DELETE_STEPS: Step[] = [
       and(
         eq(learningPreferences.subjectKind, 'adult_account'),
         eq(learningPreferences.subjectId, a),
+      ),
+  },
+  {
+    key: 'learning_course_ratings',
+    table: learningCourseRatings,
+    where: (a) =>
+      and(
+        eq(learningCourseRatings.subjectKind, 'adult_account'),
+        eq(learningCourseRatings.subjectId, a),
+        eq(learningCourseRatings.creatorAccountSnapshotId, a),
       ),
   },
   {
@@ -381,7 +399,15 @@ const RETAINED_STEPS: Step[] = [
 function receiptOf(row: typeof adultRemovalPeerReceipts.$inferSelect): AdultRemovalPeerReceipt {
   const record = AdultRemovalPeerRecordSchema.parse(row.record),
     receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
-  if (receiptHash !== row.receiptHash || record.requestHash !== row.requestHash)
+  if (
+    receiptHash !== row.receiptHash ||
+    record.requestHash !== row.requestHash ||
+    record.requestHash !== sha256Hex(canonicalAdultRemovalPeerRequest(record.command)) ||
+    record.command.operationId !== row.operationId ||
+    record.command.target.accountId !== row.targetAccountId ||
+    record.command.expectedPurposeHash !== row.purposeHash ||
+    record.completedAt !== row.completedAt.toISOString()
+  )
     throw new Error('Recibo da remoção adulta corrompido.')
   return AdultRemovalPeerReceiptSchema.parse({
     namespace: record.command.namespace,
@@ -402,79 +428,135 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
-  async purge(input: AdultRemovalPeerRequest, assertPurposeCurrent: () => number) {
+  async purge(input: AdultRemovalPeerRequest, purpose: AdultRemovalPeerPurposeWindow) {
+    const purposeRequest = AdultRemovalPurposeRequestSchema.parse(purpose.request),
+      purposeHash = purpose.purposeHash,
+      originalAssert = purpose.assertCurrent,
+      purposeCheckedAt = purpose.checkedAt,
+      purposeValidUntil = purpose.validUntil,
+      checkedAt = Date.parse(purposeCheckedAt),
+      validUntil = Date.parse(purposeValidUntil)
+    const assertPurposeCurrent = () => {
+      const current = originalAssert()
+      if (
+        !Number.isFinite(checkedAt) ||
+        !Number.isFinite(validUntil) ||
+        validUntil <= checkedAt ||
+        validUntil > checkedAt + 2000 ||
+        current < checkedAt ||
+        current >= validUntil
+      )
+        throw new AdultRemovalPurposeUnavailableError()
+      return current
+    }
+    assertPurposeCurrent()
     const command = AdultRemovalPeerRequestSchema.parse(input)
-    if (command.namespace !== 'members') throw new AdultRemovalPeerConflictError()
+    if (
+      command.namespace !== 'members' ||
+      purposeRequest.operationId !== command.operationId ||
+      purposeRequest.target.accountId !== command.target.accountId ||
+      purposeHash !== command.expectedPurposeHash
+    )
+      throw new AdultRemovalPeerConflictError()
     const requestHash = sha256Hex(canonicalAdultRemovalPeerRequest(command)),
       accountId = command.target.accountId
-    return this.db.transaction(async (tx) => {
-      await tx.execute(sql`select set_config('lock_timeout','5000ms',true)`)
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-peer:${command.operationId}`},0))`,
-      )
-      // Collective journey capture takes SHARE here before source-table locks.
-      // Acquire its conflicting barrier before account/data locks to avoid a lock cycle.
-      await tx.execute(sql`lock table ${adultRemovalPeerReceipts} in row exclusive mode`)
-      // Same order as native storage writers. The receipt fences only adult_account;
-      // historical creator A and a learner whose UUID equals A remain separate subjects.
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
-      )
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${accountId}`},0))`,
-      )
-      const [previous] = await tx
-        .select()
-        .from(adultRemovalPeerReceipts)
-        .where(eq(adultRemovalPeerReceipts.operationId, command.operationId))
-      if (previous) {
-        if (previous.requestHash !== requestHash) throw new AdultRemovalPeerConflictError()
-        return receiptOf(previous)
-      }
-      // O propósito é imutável depois de confirmado; basta ele estar atual ao começar o efeito.
-      assertPurposeCurrent()
-      await tx.execute(sql`select set_config('statement_timeout','60000ms',true)`)
-      const deleted: Record<string, number> = {},
-        retained: Record<string, number> = {}
-      for (const step of DELETE_STEPS) {
-        const rows = await tx
-          .delete(step.table)
-          .where(step.where(accountId))
-          .returning({ one: sql<number>`1` })
-        deleted[step.key] = rows.length
-      }
-      for (const step of RETAINED_STEPS) {
-        const [row] = await tx
-          .select({ n: sql<number>`count(*)::int` })
-          .from(step.table)
-          .where(step.where(accountId))
-        retained[step.key] = Number(row?.n ?? 0)
-      }
-      const completedAt = this.clock()
-      if (!Number.isFinite(completedAt.getTime())) throw new Error('Relógio inválido.')
-      const record: AdultRemovalPeerRecord = AdultRemovalPeerRecordSchema.parse({
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await tx.execute(sql`select set_config('lock_timeout','5000ms',true)`)
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-peer:${command.operationId}`},0))`,
+        )
+        // Collective journey capture takes SHARE here before source-table locks.
+        // Acquire its conflicting barrier before account/data locks to avoid a lock cycle.
+        await tx.execute(sql`lock table ${adultRemovalPeerReceipts} in row exclusive mode`)
+        // Same order as native storage writers. The receipt fences only adult_account;
+        // historical creator A and a learner whose UUID equals A remain separate subjects.
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
+        )
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${accountId}`},0))`,
+        )
+        const [previous] = await tx
+          .select()
+          .from(adultRemovalPeerReceipts)
+          .where(eq(adultRemovalPeerReceipts.operationId, command.operationId))
+        if (previous) {
+          if (previous.requestHash !== requestHash) throw new AdultRemovalPeerConflictError()
+          assertPurposeCurrent()
+          const receipt = receiptOf(previous)
+          assertPurposeCurrent()
+          return receipt
+        }
+        // The original Auth purpose must survive every effect and the durable receipt.
+        assertPurposeCurrent()
+        await tx.execute(
+          sql`select set_config('statement_timeout',${`${Math.max(1, validUntil - assertPurposeCurrent())}ms`},true)`,
+        )
+        const conversationEffects = await eraseAdultConversationsInTransaction(
+          tx,
           command,
-          requestHash,
-          policy: MEMBERS_ADULT_NAMESPACE_POLICY,
-          completedAt: completedAt.toISOString(),
-          deleted,
-          retained,
-        }),
-        receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
-      const [stored] = await tx
-        .insert(adultRemovalPeerReceipts)
-        .values({
-          operationId: command.operationId,
-          targetAccountId: accountId,
-          purposeHash: command.expectedPurposeHash,
-          requestHash,
-          record,
-          receiptHash,
-          completedAt,
-        })
-        .returning()
-      if (!stored) throw new Error('Recibo da remoção adulta não gravado.')
-      return receiptOf(stored)
-    })
+          {
+            request: purposeRequest,
+            purposeHash,
+            checkedAt: purposeCheckedAt,
+            validUntil: purposeValidUntil,
+            assertCurrent: assertPurposeCurrent,
+          },
+          this.clock,
+        )
+        const deleted: Record<string, number> = { ...conversationEffects.deleted },
+          retained: Record<string, number> = { ...conversationEffects.retained }
+        for (const step of DELETE_STEPS) {
+          assertPurposeCurrent()
+          const rows = await tx
+            .delete(step.table)
+            .where(step.where(accountId))
+            .returning({ one: sql<number>`1` })
+          deleted[step.key] = rows.length
+          assertPurposeCurrent()
+        }
+        for (const step of RETAINED_STEPS) {
+          assertPurposeCurrent()
+          if (step.key === 'teacher_threads') {
+            retained[step.key] = conversationEffects.retained.conversation_history_unqualified
+            continue
+          }
+          const [row] = await tx
+            .select({ n: sql<number>`count(*)::int` })
+            .from(step.table)
+            .where(step.where(accountId))
+          retained[step.key] = Number(row?.n ?? 0)
+          assertPurposeCurrent()
+        }
+        const completedAt = this.clock()
+        if (!Number.isFinite(completedAt.getTime())) throw new Error('Relógio inválido.')
+        const record: AdultRemovalPeerRecord = AdultRemovalPeerRecordSchema.parse({
+            command,
+            requestHash,
+            policy: MEMBERS_ADULT_NAMESPACE_POLICY,
+            completedAt: completedAt.toISOString(),
+            deleted,
+            retained,
+          }),
+          receiptHash = sha256Hex(canonicalAdultRemovalPeerRecord(record))
+        assertPurposeCurrent()
+        const [stored] = await tx
+          .insert(adultRemovalPeerReceipts)
+          .values({
+            operationId: command.operationId,
+            targetAccountId: accountId,
+            purposeHash: command.expectedPurposeHash,
+            requestHash,
+            record,
+            receiptHash,
+            completedAt,
+          })
+          .returning()
+        if (!stored) throw new Error('Recibo da remoção adulta não gravado.')
+        assertPurposeCurrent()
+        return receiptOf(stored)
+      }),
+    )
   }
 }

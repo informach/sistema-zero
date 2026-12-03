@@ -1,4 +1,6 @@
 'use client'
+
+import { PendingLearningOperation } from '@sistemazero/member-shell/lib/pending-learning-operation'
 import { TeacherLessonLink } from '@sistemazero/member-shell/components/teacher-lesson-link'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { refreshTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
@@ -30,6 +32,7 @@ export function RecadoThreadClient({ threadId }: { threadId: string }) {
   const [thread, setThread] = useState<TeacherThreadView | null>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'notfound'>('loading')
   const [reply, setReply] = useState('')
+  const pendingReply = useRef(new PendingLearningOperation())
   const [sending, setSending] = useState(false)
   const [loadingOlder, setLoadingOlder] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -94,17 +97,19 @@ export function RecadoThreadClient({ threadId }: { threadId: string }) {
     setSending(true)
     setError(null)
     scrollOnNextMessages.current = true
+    const operation = pendingReply.current.capture(`conversation:${threadId}`,{body})
     try {
       const updated = await apiSend<TeacherThreadView>(
         `/api/members/teacher-threads/${threadId}/messages`,
         'POST',
-        { body },
+        {id:operation.operationId,body},
       )
+      pendingReply.current.confirmed(operation.operationId)
       setThread(updated)
       refreshTeacherUnread()
       setReply('')
     } catch {
-      setError('Não foi possível enviar sua resposta. Seu texto foi mantido para tentar novamente.')
+      setError('Não foi possível confirmar o envio. Seu texto foi mantido para tentar novamente.')
     } finally {
       setSending(false)
     }

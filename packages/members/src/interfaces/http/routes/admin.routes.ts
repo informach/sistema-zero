@@ -18,7 +18,6 @@ import type { ListMembersService } from '../../../application/list-members/list-
 import type { ManageEntitlementService } from '../../../application/manage-entitlement/manage-entitlement.service'
 import type { GetPensaFunnelService } from '../../../application/pensa/pensa-funnel.service'
 import type { GetProfilesOverviewService } from '../../../application/profiles-overview/get-profiles-overview.service'
-import type { TeacherBroadcastsService } from '../../../application/teacher-threads/teacher-broadcasts.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
 import type { GetMemberToolUsageService } from '../../../application/tool-usage/get-member-tool-usage.service'
 import type { RevokeCertificateService } from '../../../application/validate-certificate/validate-certificate.service'
@@ -65,13 +64,11 @@ import {
   TeacherThreadReplyBody,
   UserIdParams,
 } from '../dtos'
-import { teacherBroadcastRoutes } from './teacher-broadcast.routes'
 
 const DEFAULT_LIMIT = 20
 const MAX_LIMIT = 100
 
 export interface AdminRoutesDeps {
-  teacherBroadcasts?: TeacherBroadcastsService
   requireAdminEnabled: boolean
   /** Token interno do gateway (defesa em profundidade). Vazio em dev → checagem desligada. */
   internalToken?: string
@@ -129,11 +126,6 @@ export function adminRoutes(deps: AdminRoutesDeps) {
     new Elysia({ prefix: '/members/admin' })
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
-      )
-      .use(
-        deps.teacherBroadcasts
-          ? teacherBroadcastRoutes(deps.teacherBroadcasts, deps.requireAdminEnabled)
-          : new Elysia(),
       )
       .get(
         '/members',
@@ -320,137 +312,6 @@ export function adminRoutes(deps: AdminRoutesDeps) {
           return deps.pensaFunnel.execute(query.days, query.audience)
         },
         { query: PensaFunnelQuery },
-      )
-      // ── Conversas com o aluno (canal de retorno) ─────────────────────────────
-      // Caixa de entrada do professor (todas as conversas, filtros) + abrir/responder
-      // por id + ABRIR por contexto (Entrega/recado — o Mural entra por webhook) +
-      // marcar lido. O nome de EXIBIÇÃO da mensagem é o do professor (header do gateway;
-      // vazio → a UI kids mostra "Professor(a)"). O `authorId` = o staff que respondeu.
-      .get(
-        '/teacher-threads',
-        async ({ query, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return {
-            threads: await deps.teacherThreads.listForAdmin({
-              staffUserId: resolveUserId(headers),
-              audience: query.audience,
-              contextType: query.context,
-              workflowStatus: query.workflowStatus,
-              courseId: query.courseId,
-              unreadOnly: query.unread === 'true',
-              userIds: parseUserIds(query.userIds),
-              limit: clampLimit(query.limit),
-              offset: query.offset ?? 0,
-            }),
-          }
-        },
-        { query: AdminTeacherThreadsQuery },
-      )
-      // Badge da Sala do Professor — rota ESTÁTICA antes de `:id` (mesma régua do by-context).
-      .get(
-        '/teacher-threads/unread-count',
-        async ({ query, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          // `?audience=` escopa o badge à plataforma ativa do painel (seletor global).
-          return deps.teacherThreads.unreadCountForAdmin(resolveUserId(headers), query.audience)
-        },
-        { query: AudienceQuery },
-      )
-      // "Marcar todas como lidas" (escopo opcional = filtros da caixa) — estática antes de `:id`.
-      .post(
-        '/teacher-threads/read-all',
-        async ({ body, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.markAllReadByTeacher(resolveUserId(headers), {
-            audience: body?.audience,
-            contextType: body?.context,
-            workflowStatus: body?.workflowStatus,
-            courseId: body?.courseId,
-            userIds: body?.userIds,
-          })
-        },
-        { body: AdminTeacherThreadsReadAllBody },
-      )
-      .post(
-        '/teacher-threads',
-        async ({ body, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.adminPostByContext({
-            userId: body.userId,
-            accountId: body.accountId ?? null,
-            audience: body.audience,
-            contextType: body.contextType,
-            contextRef: body.contextType === 'studio_submission' ? (body.blockId ?? null) : null,
-            courseId: body.courseId ?? null,
-            lessonId: body.lessonId ?? null,
-            title: body.title ?? null,
-            authorId: resolveUserId(headers),
-            authorName: resolveStudentName(headers) || null,
-            body: body.body,
-          })
-        },
-        { body: AdminTeacherThreadPostBody },
-      )
-      // Abrir a conversa da ENTREGA direto do viewer (por contexto) — ANTES de `:id`
-      // (rota estática não pode cair no param). `{ thread: null }` = ainda não há conversa.
-      .get(
-        '/teacher-threads/by-context',
-        async ({ query, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.getForAdminByContext(
-            query.userId,
-            query.contextType,
-            query.contextRef,
-            query.before,
-          )
-        },
-        { query: AdminTeacherThreadByContextQuery },
-      )
-      .post(
-        '/teacher-threads/:id/status',
-        ({ headers, params, body }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.setWorkflowStatus(params.id, body.status)
-        },
-        {
-          params: IdParams,
-          body: t.Object({
-            status: t.Union([
-              t.Literal('waiting_teacher'),
-              t.Literal('waiting_student'),
-              t.Literal('resolved'),
-            ]),
-          }),
-        },
-      )
-      .get(
-        '/teacher-threads/:id',
-        async ({ params, query, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.getForAdmin(params.id, query.before)
-        },
-        { params: IdParams, query: AdminTeacherThreadPageQuery },
-      )
-      .post(
-        '/teacher-threads/:id/messages',
-        async ({ params, body, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.adminReplyToThread(
-            params.id,
-            resolveUserId(headers),
-            resolveStudentName(headers) || null,
-            body.body,
-          )
-        },
-        { params: IdParams, body: TeacherThreadReplyBody },
-      )
-      .post(
-        '/teacher-threads/:id/read',
-        async ({ params, headers }) => {
-          requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.teacherThreads.markReadByTeacher(params.id, resolveUserId(headers))
-        },
-        { params: IdParams },
       )
       // ── Desafio do mês (Sala do Professor) ────────────────────────────────
       // Janela de meses com o tema RESOLVIDO (definido pelo professor ou

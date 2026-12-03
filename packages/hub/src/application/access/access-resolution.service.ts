@@ -1,3 +1,4 @@
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { CREATOR_SHOWCASE_SLUGS, creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
@@ -15,6 +16,8 @@ import type { MicroCache } from '../../infrastructure/cache/micro-cache'
 
 /** Ator resolvido dos headers `X-Auth-User-*` injetados pelo gateway. */
 export interface Actor {
+  /** Claims originais verificadas na borda; Members revalida a sessão antes de usar. */
+  learningActor?: LearningDeliveryActor
   /** Trusted Kids context; absent on adult account sessions. */
   kidsContext?: boolean
   /** Identidade de DADOS: autor de tópicos/comentários, reações, "novidades". Em
