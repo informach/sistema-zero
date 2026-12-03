@@ -13,7 +13,13 @@ import {
   type TurtlePatch,
   type TurtlePoint,
 } from './graphicsProtocol'
+import {
+  createTurtleHostPresentation,
+  type TurtleHostKeyListener,
+  type TurtleHostPresentationCounts,
+} from './hostPresentation'
 import { decodeTurtleImage, readTurtleImage, TurtleImageError } from './images'
+import type { TurtlePresentationBatch } from './presentationProtocol'
 import { canvasTurtleFont, layoutTurtleText } from './text'
 
 // Below one 60 Hz frame, so a steady 60 Hz program never waits a whole frame for its paint.
@@ -91,7 +97,16 @@ interface SceneItem extends TurtlePatch {
   /** Paints completed before this item last changed its look or its place in the order. */
   changedAt: number
 }
+/** A camada da partida compartilhada (MP-39): só o anfitrião a alimenta; o Python não a vê. */
+export interface TurtleRendererPresentation {
+  /** Aplica um lote validado (`readTurtlePresentationBatch`); `stale` para uma camada antiga. */
+  apply(batch: TurtlePresentationBatch): 'applied' | 'stale'
+  /** Teclas do canvas para a partida, sem repetição automática, só com uma camada viva. */
+  subscribeKeys(listener: TurtleHostKeyListener): () => void
+  counts(): TurtleHostPresentationCounts
+}
 export interface TurtleRenderer {
+  readonly presentation: TurtleRendererPresentation
   readonly readyForActivityControls: boolean
   prepareActivityControls(): Promise<void>
   dispatchActivityControls(recipe: Pick<StudioPythonPlaytestRecipe, 'keys' | 'clicks'>): void
@@ -150,6 +165,19 @@ export function createTurtleRenderer(
   let checkpointPending = false
   let activityEventLoopReady = false
   const activityReadiness = new Set<{ resolve(): void; reject(error: Error): void }>()
+  // A camada da partida pinta sozinha quando muda, mesmo com o Python parado (programa
+  // terminado, mainloop ou pausa do Investigar); a pintura do Python não espera por ela.
+  let hostRaf: number | undefined
+  function scheduleHostPaint() {
+    if (disposed) return
+    dirty = true
+    if (hostRaf !== undefined) return
+    hostRaf = requestAnimationFrame(() => {
+      hostRaf = undefined
+      if (!disposed) paint()
+    })
+  }
+  const host = createTurtleHostPresentation(scheduleHostPaint)
 
   function settleActivityReadiness(error?: Error) {
     for (const waiting of activityReadiness) {
@@ -318,6 +346,8 @@ export function createTurtleRenderer(
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('Canvas 2D não está disponível neste navegador.')
     context = ctx
+    // A tela fechada pelo Python (bye) ainda mostra a partida: o canvas volta com ouvintes novos.
+    if (closed && listeners.signal.aborted && !inputError) listeners = new AbortController()
     const settings = { signal: listeners.signal }
     for (const [dom, type] of [
       ['keydown', 'keypress'],
@@ -326,9 +356,15 @@ export function createTurtleRenderer(
       canvas.addEventListener(
         dom,
         (event) => {
-          if (event.key.length > 80 || closed || disposed) return
+          if (event.key.length > 80 || disposed) return
           // Browser navigation shortcuts remain available; game keys stay in the canvas.
           if (event.ctrlKey || event.metaKey || event.altKey) return
+          // A partida compartilhada recebe a tecla também; o programa da criança continua igual.
+          host.key(event.key, dom === 'keydown', event.repeat)
+          if (closed) {
+            if (host.live() && event.key !== 'Tab') event.preventDefault()
+            return
+          }
           const key = CODE_NAMES[event.code] ?? KEY_NAMES[event.key] ?? event.key
           // Auto-repeat of a key whose press is still waiting adds nothing for Python.
           if (
@@ -355,6 +391,7 @@ export function createTurtleRenderer(
       settings,
     )
     canvas.addEventListener('contextmenu', (event) => event.preventDefault(), settings)
+    canvas.addEventListener('blur', () => host.release(), settings)
     container.append(canvas)
     return ctx
   }
@@ -448,7 +485,7 @@ export function createTurtleRenderer(
     if (id === undefined || layer?.items.has(id)) layer = undefined
   }
   function paint() {
-    if (!dirty || closed) return
+    if (!dirty || (closed && !host.live())) return
     const ctx = ensureCanvas()
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, width, height)
@@ -461,6 +498,10 @@ export function createTurtleRenderer(
     sceneSpace(ctx)
     let index = 0
     for (const item of scene.values()) if (index++ >= retained) draw(ctx, item)
+    // A partida por cima do desenho da criança; o placar e o aviso no espaço da tela.
+    host.draw(ctx)
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    host.drawOverlay(ctx, width, height)
     dirty = false
     frameSequence++
     mission.present()
@@ -642,6 +683,8 @@ export function createTurtleRenderer(
         mission.clearStage()
         settleActivityReadiness(new Error('A tela Turtle foi fechada.'))
         releaseScreen()
+        // A partida continua visível sem a tela da criança.
+        if (host.live()) scheduleHostPaint()
         break
     }
   }
@@ -661,6 +704,14 @@ export function createTurtleRenderer(
     context = undefined
   }
   return {
+    presentation: {
+      apply(batch) {
+        active()
+        return host.apply(batch)
+      },
+      subscribeKeys: (listener) => host.subscribeKeys(listener),
+      counts: () => host.counts(),
+    },
     missionPose(objectId) {
       if (disposed || closed || !actorItems.get(objectId)?.every((id) => scene.has(id))) return null
       return mission.read(objectId)
@@ -865,11 +916,14 @@ export function createTurtleRenderer(
       actorItems.clear()
       if (disposed) return
       disposed = true
+      host.dispose()
       settleActivityReadiness(new Error('A execução Turtle foi encerrada.'))
       wake(new Error('A execução Turtle foi encerrada.'))
       listeners.abort()
       if (raf !== undefined) cancelAnimationFrame(raf)
       raf = undefined
+      if (hostRaf !== undefined) cancelAnimationFrame(hostRaf)
+      hostRaf = undefined
       if (presentationTimer !== undefined) clearTimeout(presentationTimer)
       presentationTimer = undefined
       pendingPresent?.reject(new Error('A execução Turtle foi encerrada.'))
