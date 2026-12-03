@@ -1,3 +1,24 @@
+## Coordenação — fonte de bibliotecas aberta e revisão do corte, 02/12/2026
+
+Fechada para integração independente a primeira unidade do catálogo aberto:
+consulta privada de metadados por UUID/slug real do Members e adapter Catalog.
+Sem enum de assuntos, limite de inventário, venda ou concessão. O fingerprint
+usa identidade/cabeçalho; acervo novo não o invalida, e retirar a última atividade
+altera somente a vendabilidade. A integração de preços/revisões é a unidade seguinte.
+
+A revisão da coordenação acrescentou orçamento SQL real à janela original:
+TX de leitura, statement/lock timeout restante e503 próprio sem causa SQL.
+Banco GUID/migrations oficiais7/33 verdes, incluindo bloqueio real mantido até
+o timeout; Core/cliente e HTTP dirigidos também passaram. O CI do novo SHA
+continua obrigatório antes de declarar implantação/aceite desta unidade.
+
+O segundo diagnóstico nativo foi o snapshot713d82158/run47013118239. Ele não
+é commit de implantação nem merge: financeiro passou; os demais grupos falharam
+somente em fixtures, já corrigidas pelas frentes e pela coordenação. Novo gate
+completo será necessário para o corte final. Os trabalhos nativos seguintes
+continuam locais, incluindo Hub0031, criações/arquivos/jobs e ajuda canônica.
+P1-02/03/05/09 continuam abertas. Sem produção, cobrança, bolsa ou mensagem real.
+
 ## Coordenação — diagnóstico antecipado e integração em revisão, 02/12/2026
 
 O snapshot de tipos `de7c09ebb`, branch isolada

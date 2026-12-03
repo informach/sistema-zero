@@ -1,5 +1,6 @@
 import {
   ACTIVITY_MATERIAL_CONFIRM_CONSUMER,
+  ActivityLibraryCommercialQuerySchema,
   ChangeActivityLibraryStateCommandSchema,
   CreateActivityDraftCommandSchema,
   CreateActivityLibraryCommandSchema,
@@ -235,7 +236,7 @@ export function activityLibraryAdminRoutes(deps: {
 
 function assertServiceContext(
   headers: Headers,
-  consumer: typeof ACTIVITY_MATERIAL_CONFIRM_CONSUMER | 'funnel',
+  consumer: typeof ACTIVITY_MATERIAL_CONFIRM_CONSUMER | 'funnel' | 'catalog',
   internalToken: string | undefined,
 ) {
   if (!internalToken) throw new UnauthorizedError('Rota interna não configurada.')
@@ -245,11 +246,12 @@ function assertServiceContext(
 }
 
 /**
- * Rotas S2S pelo Gateway (HMAC):
+ * Rotas S2S por credencial de serviço:
  * - `admin-bff`: o BFF do Admin confirma o material depois de reler o objeto e conferir o SHA-256
  *   (o navegador nunca confirma arquivo). O ator vem do corpo só para auditoria do BFF; a
  *   confirmação em si não concede autoria.
  * - `funnel`: a venda pergunta o id da biblioteca publicada pelo slug.
+ * - `catalog`: diretório comercial selecionado na rede privada, sem rota JWT ou exposição no Gateway.
  */
 export function activityLibraryInternalRoutes(deps: {
   authoring: ActivityAuthoringService
@@ -275,5 +277,19 @@ export function activityLibraryInternalRoutes(deps: {
         return deps.directory.published(body)
       },
       { body: PublishedActivityLibraryQuerySchema },
+    )
+    .post(
+      '/commercial-directory',
+      ({ headers, body }) => {
+        assertServiceContext(headers, 'catalog', deps.internalToken)
+        if (
+          headers['x-auth-user-id'] ||
+          headers['x-auth-account-id'] ||
+          headers['x-auth-impersonator-id']
+        )
+          throw new UnauthorizedError('Use a consulta interna do catálogo.')
+        return deps.directory.commercial(body)
+      },
+      { body: ActivityLibraryCommercialQuerySchema },
     )
 }

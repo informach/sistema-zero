@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Fonte comercial selecionada de bibliotecas (02/12/2026)
+
+`MembersLibraryDirectoryHttpClient` consulta somente o endpoint privado
+`/members/internal/activity-libraries/commercial-directory`, com `MEMBERS_BASE_URL` e
+`MEMBERS_INTERNAL_TOKEN` (credencial do serviço Members), `x-consumer-id: catalog`, sem cookies
+ou headers do usuário. Sem configuração, echo completo, digest dos metadados ou prazo válido,
+falha fechada com `FAMILY_LIBRARY_SOURCE_UNAVAILABLE`503; ausência real vem explícita em200.
+Os2s começam antes do RPC e não renascem na resposta. Esta unidade prepara o adapter; a integração
+com preparação/revisão/quote é o passo seguinte do plano de catálogo aberto, ainda sem ativação.
+Não criar variáveis remotas nem dar fallback para token do Catalog ou assunto fixo.
+
 ## Fase 1, P1-04: preço versionado, catálogo e cotações (01/12/2026)
 
 Arquivos: `domain/pricing/*` (fonte, rascunhos, revisão, elegibilidade, aceites, tabelas

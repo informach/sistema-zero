@@ -1,4 +1,5 @@
 import {
+  ActivityLibraryCommercialQuerySchema,
   ChangeActivityLibraryStateCommandSchema,
   CreateActivityLibraryCommandSchema,
   type PublishedActivityLibraryAnswer,
@@ -46,10 +47,18 @@ export class ActivityLibraryAdminService {
 
 /** Consulta da venda (S2S): só biblioteca publicada com atividade vigente devolve id. */
 export class ActivityLibraryDirectoryService {
-  constructor(private readonly repository: Pick<Libraries, 'publishedLibraryId'>) {}
+  constructor(
+    private readonly repository: Pick<
+      DrizzleActivityLibraryRepository,
+      'publishedLibraryId' | 'commercialDirectory'
+    >,
+  ) {}
 
   async published(body: unknown): Promise<PublishedActivityLibraryAnswer> {
     const { slug } = PublishedActivityLibraryQuerySchema.parse(body)
     return { slug, libraryId: await this.repository.publishedLibraryId(slug) }
+  }
+  commercial(body: unknown) {
+    return this.repository.commercialDirectory(ActivityLibraryCommercialQuerySchema.parse(body))
   }
 }

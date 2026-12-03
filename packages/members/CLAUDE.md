@@ -23,6 +23,14 @@ Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 
 ## Biblioteca de atividades: autoria, publicação e venda (P1-10, 02/12/2026)
 
+Diretório comercial selecionado: `POST /members/internal/activity-libraries/commercial-directory`
+é privado, exige `INTERNAL_API_TOKEN` e `x-consumer-id: catalog`, sem ator humano nos headers.
+Consulta `{by:'id'|'slug',values:[...]}` até100 referências explícitas, nunca inventário global.
+Uma instrução SQL lê cabeçalho e existência de atividade vigente; `metadataVersion` é a versão
+do cabeçalho, e o fingerprint cobre somente id/slug/título/versão. Publicação de atividade nova
+não altera o fingerprint; retirar a última vigente suspende vendabilidade. Janela2s desde antes
+da consulta, não renovada por espera. Não concede licença, não publica preço nem altera `/published`.
+
 Migration `0206_milky_microbe`: `activity_libraries` (slug único e imutável, state, version,
 curriculum_framework), `activity_library_operations` (ledger do `requestId`: ator, tipo,
 impressão, resultado), `activities`, `activity_drafts`, `activity_draft_authors` (quem salvou:

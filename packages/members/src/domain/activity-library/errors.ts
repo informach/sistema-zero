@@ -30,6 +30,14 @@ export class ActivityLibraryConflictError extends DomainError {
   readonly code = 'ACTIVITY_LIBRARY_CONFLICT'
 }
 
+/** Não transforma fonte lenta ou indisponível em biblioteca inexistente. */
+export class ActivityLibraryCommercialUnavailableError extends DomainError {
+  readonly code = 'ACTIVITY_LIBRARY_COMMERCIAL_UNAVAILABLE'
+  constructor() {
+    super('Não conseguimos conferir as bibliotecas agora. Tente novamente.')
+  }
+}
+
 /** A criança não tem esta atividade (biblioteca sem acesso, atividade fora do ar). */
 export class ActivityAccessDeniedError extends DomainError {
   readonly code = 'ACTIVITY_ACCESS_DENIED'
@@ -56,6 +64,7 @@ export class ActivityRevisionWithdrawnError extends DomainError {
 export const ACTIVITY_LIBRARY_ERROR_STATUS: Record<string, number> = {
   ACTIVITY_LIBRARY_NOT_FOUND: 404,
   ACTIVITY_LIBRARY_CONFLICT: 409,
+  ACTIVITY_LIBRARY_COMMERCIAL_UNAVAILABLE: 503,
   ACTIVITY_ACCESS_DENIED: 403,
   ACTIVITY_ACCESS_UNAVAILABLE: 503,
   ACTIVITY_REVISION_WITHDRAWN: 410,

@@ -1,3 +1,4 @@
+export * from './commercial-directory'
 export * from './content'
 export * from './criteria'
 export * from './drafts'

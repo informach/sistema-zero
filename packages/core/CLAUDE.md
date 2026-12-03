@@ -2,6 +2,12 @@
 
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 
+`commercial-directory.ts`: seleção privada por UUID ou slug (até100 referências, não o inventário),
+echo completo, identidade comercial imutável e vendabilidade separada, janela de até2s. O texto
+canônico inclui id/slug/título/header.version; SHA256 é calculado/conferido nos serviços. O DTO
+e o barrel continuam portáteis no navegador, sem importar `node:crypto`. Nenhum fato de acervo,
+preço, licença, aprovação humana ou dado de aluno entra nesse contrato.
+
 `activity-library` (puro): `ActivityLibrarySlugSchema` é slug LIVRE (2..60; `school` e
 `autonomy_coexistence` são só exemplos). Não recrie um enum de tipos: benefícios, cotação
 (`FAMILY_QUOTE_MAX_LIBRARIES = 20`, sem repetição), concessões e diretório usam o slug.
