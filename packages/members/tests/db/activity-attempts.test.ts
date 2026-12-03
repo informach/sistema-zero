@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { deriveCompletionPolicy } from '@sistemazero/core/activity-attempts'
+import { ActivityDraftContentSchema } from '@sistemazero/core/activity-library'
 import { eq } from 'drizzle-orm'
 import { attemptIdFor } from '../../src/domain/activity-attempts/attempt'
 import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
@@ -167,6 +168,26 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(receipts.length).toBeGreaterThan(0)
   })
 
+  test('editar depois de jogar: a partida antiga não vale, mesmo com a conferência nova aprovada', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    await save(kid, attempt.id, PASSING_PROJECT, 0)
+    await verify(kid, attempt.id, 1, PASSING_PROJECT)
+    await play(kid, attempt.id, 1)
+    const changed = {
+      blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }, { type: 'sz_frame_start' }] } },
+    }
+    expect((await save(kid, attempt.id, changed, 1)).status).toBe(200)
+    await verify(kid, attempt.id, 2, changed)
+    const current = attemptOf((await get(kid, attempt.id)).body)
+    const stale = await complete(kid, attempt.id, current.version)
+    expect(stale.status).toBe(422)
+    const view = await get(kid, attempt.id)
+    expect((view.body.missing as { kind: string }[]).map((item) => item.kind)).toEqual(['playtest'])
+    await play(kid, attempt.id, 2)
+    expect((await complete(kid, attempt.id, current.version)).status).toBe(200)
+  })
+
   test('conferência só da revisão salva; o navegador não aprova; executor fora não aprova', async () => {
     const kid = h.child()
     const attempt = attemptOf((await start(kid, await licensed(kid))).body)
@@ -240,6 +261,35 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(source.body).toMatchObject({ kind: 'material', revision: 0 })
   })
 
+  test('materiais: só os da criança citados pela variante; solução e guias nunca saem', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    const home = published.activity.publication.variants.find((v) => v.audience === 'home')
+    const doc = home?.steps[0]?.learnerDocument.materialId
+    if (!home || !doc) throw new Error('fixture sem documento')
+    const material = (materialId: string) =>
+      h.call(
+        h.studentHeaders(kid),
+        'GET',
+        `/members/activity-attempts/${attempt.id}/materials/${encodeURIComponent(materialId)}`,
+      )
+    const shown = await material(doc)
+    expect(shown.status).toBe(200)
+    expect(shown.body).toMatchObject({ materialId: doc })
+    for (const hidden of [
+      home.solution.materialId,
+      published.activity.publication.homeGuide?.materialId ?? 'sem-guia',
+      published.activity.publication.professionalGuide?.materialId ?? 'sem-guia',
+    ])
+      expect((await material(hidden)).status).toBe(404)
+    const source = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-attempts/${attempt.id}/projects/${projectStep}`,
+    )
+    expect(source.body).toMatchObject({ kind: 'material', materialId: home.baseline.materialId })
+  })
+
   test('duas abas na mesma revisão: uma salva, a outra recebe conflito; outra criança não vê', async () => {
     const kid = h.child()
     const other = h.child()
@@ -292,6 +342,94 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     )
     expect(conflict.status).toBe(409)
     expect(conflict.body.error?.code).toBe('ATTEMPT_OPERATION_CONFLICT')
+    // Mesmo comando e mesma chave com outro corpo também é conflito.
+    const attemptId = attemptOf(first.body).id
+    const pauseOp = randomUUID()
+    const paused = await h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attemptId}/pause`,
+      { operationId: pauseOp, expectedVersion: 1 },
+    )
+    expect(paused.status).toBe(200)
+    const changed = await h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attemptId}/pause`,
+      { operationId: pauseOp, expectedVersion: 7 },
+    )
+    expect(changed.body.error?.code).toBe('ATTEMPT_OPERATION_CONFLICT')
+    // Versão desatualizada (outra tela já pausou): conflito de versão, nada muda.
+    const stale = await h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attemptId}/resume`,
+      { operationId: randomUUID(), expectedVersion: 1 },
+    )
+    expect(stale.status).toBe(409)
+    expect(stale.body.error?.code).toBe('ATTEMPT_VERSION_CONFLICT')
+    expect(attemptOf((await get(kid, attemptId)).body).state).toBe('paused')
+  })
+
+  test('licença de outra biblioteca, versão substituída e sessão de adulto não começam', async () => {
+    const kid = h.child()
+    const license = await licensed(kid)
+    const other = await h.authoring.publishedLibrary()
+    const otherLicense = await licensed(kid, other.library.id)
+    // A licença indicada precisa cobrir a biblioteca da atividade.
+    const crossed = await start(kid, otherLicense)
+    expect(crossed.status).toBe(403)
+    // Nova publicação da mesma atividade: a versão antiga não começa mais.
+    const lib = await h.authoring.library()
+    const first = await h.authoring.publishApproved(lib)
+    await h.grantLibrary(lib.id, kid.profileId)
+    const lib2Home = first.publication.variants.find((v) => v.audience === 'home')
+    if (!lib2Home) throw new Error('sem variante')
+    const saved = await h.libraryRepo.saveDraft(h.author, {
+      requestId: randomUUID(),
+      draftId: first.draft.id,
+      expectedVersion: first.draft.version,
+      content: ActivityDraftContentSchema.parse({ ...first.publication, title: 'Versão 2' }),
+    })
+    const preview = await h.libraryRepo.preview(h.author, {
+      requestId: randomUUID(),
+      draftId: saved.id,
+      expectedVersion: saved.version,
+    })
+    const review = await h.libraryRepo.recordReview(h.reviewer, {
+      requestId: randomUUID(),
+      previewId: preview.id,
+      contentSha256: preview.contentSha256,
+      decision: 'approved',
+      summary: 'Título revisado.',
+      criteria: h.authoring.observations(first.publication),
+    })
+    await h.libraryRepo.publish(h.author, {
+      requestId: randomUUID(),
+      draftId: saved.id,
+      expectedVersion: saved.version,
+      expectedCurrentRevisionId: first.revision.id,
+      previewId: preview.id,
+      contentSha256: preview.contentSha256,
+      reviewId: review.id,
+    })
+    const refused = await h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', {
+      operationId: randomUUID(),
+      revisionId: first.revision.id,
+      variantId: lib2Home.id,
+      origin: { kind: 'family_library', libraryLicenseId: license },
+    })
+    expect(refused.status).toBe(409)
+    expect(refused.body.error?.code).toBe('ACTIVITY_REVISION_NOT_CURRENT')
+    // Sessão de adulto (responsável) não trabalha numa atividade da criança.
+    const parent = h.parentOf(kid)
+    const adult = await h.call(h.parentHeaders(parent), 'POST', '/members/activity-attempts', {
+      operationId: randomUUID(),
+      revisionId: revisionId(),
+      variantId: homeVariant,
+      origin: { kind: 'family_library', libraryLicenseId: license },
+    })
+    expect(adult.status).toBe(403)
   })
 
   test('sem licença, Auth fora, variante profissional e retirada por segurança têm respostas próprias', async () => {
@@ -503,6 +641,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     )
     expect(options.status).toBe(200)
     expect(JSON.stringify(options.body)).toContain(revisionId())
+    // Irmã sem a biblioteca: a atividade não aparece para a dupla com ela.
+    const caio = h.child(family)
+    const parentOfThree = h.parentOf(ana, caio)
+    const uncovered = await h.call(
+      h.parentHeaders(parentOfThree),
+      'GET',
+      `/members/parents/shared-learning-options?profileIds=${ana.profileId},${caio.profileId}`,
+    )
+    expect(uncovered.status).toBe(200)
+    expect(JSON.stringify(uncovered.body)).not.toContain(revisionId())
     const created = await h.call(
       h.parentHeaders(parent),
       'POST',

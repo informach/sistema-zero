@@ -334,6 +334,7 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     app,
     authoring,
     author,
+    reviewer,
     libraryRepo,
     journeyCourses,
     setNow: (value: Date) => {

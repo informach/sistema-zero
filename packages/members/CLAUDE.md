@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/members
 
+## Player de atividades, dupla e Jornada (P1-11, 03/12/2026)
+
+- Módulo próprio: `activity-player.composition.ts` (1 linha no `composition-root`), serviços em
+  `application/activity-attempts`, `shared-learning` e `journey-executions`, repositório
+  `activity-attempts.repository.ts`, rotas `activity-player.routes.ts`. Guia:
+  `docs/implantacao/fase-1/player-atividades.md`.
+- Tabelas novas em `schema.ts` (`activity_attempts`, `attempt_project_revisions`,
+  `participation_evidence`, `activity_attempt_operations`, `shared_learning_*`,
+  `journey_executions`) **sem migration até a coordenação passar o ordinal**. Localmente o DDL é
+  gerado fora do repo e aplicado só no banco descartável (`P111_LOCAL_DDL`, ver
+  `tests/support/activity-player-harness.ts`); remover essa variável quando a migration entrar.
+- Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
+  licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
+- O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.
+- `ruleRef` executável ainda sem convenção (F3): `UNRESOLVED_ACTIVITY_RULES` responde
+  indisponível. A conferência usa `SectionProgressionService.evaluateObjectives`, sem editar o
+  arquivo.
+
 ## Ajuda, recados e roteamento (P1-14, 02/12/2026)
 
 Migration `0208_kind_angel`: `help_requests` (pedido da criança, `UNIQUE (profile_id,
