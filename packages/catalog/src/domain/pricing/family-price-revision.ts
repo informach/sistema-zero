@@ -198,6 +198,9 @@ export function buildFamilyQuote(
       accessPolicy: draft.accessPolicy,
       autoRenew: draft.pricingMode === 'subscription',
       benefits: draft.benefits,
+      ...(draft.library
+        ? { libraryBinding: { libraryId: draft.library.libraryId, slug: draft.library.slug } }
+        : {}),
       terms: revision.terms,
       renewal:
         draft.pricingMode === 'subscription'

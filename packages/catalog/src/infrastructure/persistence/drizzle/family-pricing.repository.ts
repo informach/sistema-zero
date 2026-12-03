@@ -19,6 +19,7 @@ import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { FamilyLibraryDirectory } from '../../../domain/ports/family-library-directory.port'
 import type { FamilyPricingRepository } from '../../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../../domain/pricing/family-catalog'
+import { familyLibraryAvailability } from '../../../domain/pricing/family-library-availability'
 import { selectedFamilyLibrary } from '../../../domain/pricing/family-library-selection'
 import { FamilyLibrarySourceUnavailableError } from '../../../domain/pricing/family-library-source.errors'
 import {
@@ -65,6 +66,18 @@ import {
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+function libraryReferences(revisions: readonly FamilyPriceRevision[]) {
+  return revisions.flatMap(({ draft }) =>
+    draft.benefits.library
+      ? [
+          {
+            slug: draft.benefits.library,
+            ...(draft.library ? { libraryId: draft.library.libraryId } : {}),
+          },
+        ]
+      : [],
+  )
+}
 async function lock(tx: Transaction, key: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
 }
@@ -833,68 +846,137 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
         items: command.items,
       }),
     )
-    return this.db.transaction(async (tx) => {
-      await lock(tx, `family-price-quote:${command.quoteId}`)
-      const [previous] = await tx
-        .select()
-        .from(familyPricingQuotes)
-        .where(eq(familyPricingQuotes.id, command.quoteId))
-      if (previous) {
-        if (previous.requestHash !== requestHash)
-          conflict('Cotação já usada com outra seleção ou contexto.')
-        if (previous.expiresAt <= now)
-          throw new FamilyPricingError(
-            'FAMILY_QUOTE_EXPIRED',
-            'Cotação expirada; solicite uma nova seleção.',
-          )
-        return storedQuote(previous.document)
-      }
-      const selected = await tx
-        .select()
-        .from(offers)
-        .where(
-          inArray(
-            offers.id,
-            command.items.map((item) => item.offerId),
-          ),
+    const replay = (previous: typeof familyPricingQuotes.$inferSelect) => {
+      if (previous.requestHash !== requestHash)
+        conflict('Cotação já usada com outra seleção ou contexto.')
+      if (previous.expiresAt <= now)
+        throw new FamilyPricingError(
+          'FAMILY_QUOTE_EXPIRED',
+          'Cotação expirada; solicite uma nova seleção.',
         )
-        .orderBy(asc(offers.id))
-        .for('update')
-      if (selected.length !== command.items.length) unavailable('Uma oferta não está disponível.')
-      const revisions: FamilyPriceRevision[] = []
-      for (const offer of selected) {
-        const [product] = await tx.select().from(products).where(eq(products.id, offer.productId))
-        if (!product) unavailable('Produto não disponível.')
-        assertSellable(offer, product, now)
-        const [row] = await tx
-          .select({ document: familyPriceRevisions.document, state: familyPriceRevisions.state })
-          .from(familyPriceHeads)
-          .innerJoin(familyPriceRevisions, eq(familyPriceHeads.revisionId, familyPriceRevisions.id))
-          .where(eq(familyPriceHeads.offerId, offer.id))
-        if (row?.state !== 'published') unavailable('Oferta sem preço publicado e qualificado.')
-        const revision = FamilyPriceRevisionSchema.parse(row.document)
-        assertAligned(offer, revision)
-        revisions.push(revision)
-      }
-      const ends = selected.flatMap((offer) =>
-        offer.availableUntil === null ? [] : [offer.availableUntil.getTime()],
+      return storedQuote(previous.document)
+    }
+    const [previous] = await this.db
+      .select()
+      .from(familyPricingQuotes)
+      .where(eq(familyPricingQuotes.id, command.quoteId))
+    if (previous) return replay(previous)
+    const candidates = await this.db
+      .select({ offer: offers, product: products })
+      .from(offers)
+      .innerJoin(products, eq(offers.productId, products.id))
+      .where(
+        inArray(
+          offers.id,
+          command.items.map((item) => item.offerId),
+        ),
       )
-      const document = buildFamilyQuote(command, revisions, {
-        now,
-        ttlSeconds: this.options.quoteTtlSeconds,
-        availabilityEndsAt: ends.length ? new Date(Math.min(...ends)).toISOString() : null,
-        checkoutTermsVersion,
-        newId: this.options.newId,
+    if (candidates.length !== command.items.length) unavailable('Uma oferta não está disponível.')
+    for (const { offer, product } of candidates) assertSellable(offer, product, now)
+    const before = await this.db
+      .select({ document: familyPriceRevisions.document })
+      .from(familyPriceHeads)
+      .innerJoin(familyPriceRevisions, eq(familyPriceHeads.revisionId, familyPriceRevisions.id))
+      .where(
+        inArray(
+          familyPriceHeads.offerId,
+          command.items.map((item) => item.offerId),
+        ),
+      )
+    if (before.length !== command.items.length)
+      unavailable('Oferta sem preço publicado e qualificado.')
+    const expected = before.map((row) => FamilyPriceRevisionSchema.parse(row.document))
+    const availability = await familyLibraryAvailability(
+      this.options.libraryDirectory,
+      libraryReferences(expected),
+    )
+    try {
+      return await this.db.transaction(async (tx) => {
+        const earliest = availability.earliestProof()
+        if (earliest) await configureFamilyLibraryWindow(tx, earliest)
+        await lock(tx, `family-price-quote:${command.quoteId}`)
+        const [previous] = await tx
+          .select()
+          .from(familyPricingQuotes)
+          .where(eq(familyPricingQuotes.id, command.quoteId))
+        if (previous) return replay(previous)
+        availability.assertCurrent()
+        const selected = await tx
+          .select()
+          .from(offers)
+          .where(
+            inArray(
+              offers.id,
+              command.items.map((item) => item.offerId),
+            ),
+          )
+          .orderBy(asc(offers.id))
+          .for('update')
+        if (selected.length !== command.items.length) unavailable('Uma oferta não está disponível.')
+        const revisions: FamilyPriceRevision[] = []
+        for (const offer of selected) {
+          const [product] = await tx.select().from(products).where(eq(products.id, offer.productId))
+          if (!product) unavailable('Produto não disponível.')
+          assertSellable(offer, product, now)
+          const [row] = await tx
+            .select({ document: familyPriceRevisions.document, state: familyPriceRevisions.state })
+            .from(familyPriceHeads)
+            .innerJoin(
+              familyPriceRevisions,
+              eq(familyPriceHeads.revisionId, familyPriceRevisions.id),
+            )
+            .where(eq(familyPriceHeads.offerId, offer.id))
+          if (row?.state !== 'published') unavailable('Oferta sem preço publicado e qualificado.')
+          const revision = FamilyPriceRevisionSchema.parse(row.document)
+          assertAligned(offer, revision)
+          if (!expected.some((old) => old.id === revision.id && old.offerId === offer.id))
+            conflict(
+              'O preço publicado mudou durante a consulta das bibliotecas. Solicite nova cotação.',
+            )
+          revisions.push(revision)
+        }
+        const ends = selected.flatMap((offer) =>
+          offer.availableUntil === null ? [] : [offer.availableUntil.getTime()],
+        )
+        const observedAt = availability.assertCurrent(),
+          quotedAt = observedAt === null ? now : new Date(observedAt)
+        for (const offer of selected) {
+          const [product] = await tx.select().from(products).where(eq(products.id, offer.productId))
+          if (!product) unavailable('Produto não disponível.')
+          assertSellable(offer, product, quotedAt)
+        }
+        const built = buildFamilyQuote(command, revisions, {
+          now: quotedAt,
+          ttlSeconds: this.options.quoteTtlSeconds,
+          availabilityEndsAt: ends.length ? new Date(Math.min(...ends)).toISOString() : null,
+          checkoutTermsVersion,
+          newId: this.options.newId,
+        })
+        const document = FamilyPricingQuoteSchema.parse({
+          ...built,
+          components: built.components.map((component) => {
+            const library = component.benefits.library
+              ? availability.bindings.get(component.benefits.library)
+              : undefined
+            return { ...component, ...(library ? { libraryBinding: library } : {}) }
+          }),
+        })
+        availability.assertCurrent()
+        await tx.insert(familyPricingQuotes).values({
+          id: command.quoteId,
+          checkoutContextId: command.checkoutContextId,
+          requestHash,
+          document,
+          expiresAt: new Date(document.snapshot.expiresAt),
+        })
+        availability.assertCurrent()
+        return document
       })
-      await tx.insert(familyPricingQuotes).values({
-        id: command.quoteId,
-        checkoutContextId: command.checkoutContextId,
-        requestHash,
-        document,
-        expiresAt: new Date(document.snapshot.expiresAt),
-      })
-      return document
-    })
+    } catch (error) {
+      if (availability.proofs.length && familyLibrarySqlTimeout(error))
+        throw new FamilyLibrarySourceUnavailableError()
+      throw error
+    }
   }
 
   async scope(input: FamilyQuoteScopeRequest) {
@@ -919,137 +1001,240 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
 
   async claim(input: ClaimFamilyQuote, clock: () => Date, allowNew: boolean) {
     const command = ClaimFamilyQuoteSchema.parse(input)
-    return this.db.transaction(async (tx) => {
-      await lock(tx, `family-price-order:${command.orderId}`)
-      await lock(tx, `family-price-quote:${command.quoteId}`)
-      const [row] = await tx
-        .select()
-        .from(familyPricingQuotes)
-        .where(
-          and(
-            eq(familyPricingQuotes.id, command.quoteId),
-            eq(familyPricingQuotes.checkoutContextId, command.checkoutContextId),
-          ),
-        )
-        .for('update')
-      if (!row)
-        throw new FamilyPricingError(
-          'FAMILY_QUOTE_NOT_FOUND',
-          'Cotação não encontrada neste contexto.',
-        )
-      const quote = storedQuote(row.document)
-      const [claimedOrder] = await tx
-        .select({ id: familyPricingQuotes.id })
-        .from(familyPricingQuotes)
-        .where(eq(familyPricingQuotes.claimedOrderId, command.orderId))
-        .limit(1)
-      if (claimedOrder && claimedOrder.id !== row.id)
-        throw new FamilyPricingError('FAMILY_QUOTE_CLAIMED', 'Este pedido já usa outra cotação.')
-      if (row.claimedOrderId !== null && row.claimedOrderId !== command.orderId)
-        throw new FamilyPricingError(
-          'FAMILY_QUOTE_CLAIMED',
-          'Esta cotação já pertence a outro pedido.',
-        )
-      if (row.claimedOrderId !== null && row.claimedAt !== null)
-        return {
-          quote,
-          claim: FamilyQuoteClaimSchema.parse({
-            quoteId: command.quoteId,
-            checkoutContextId: command.checkoutContextId,
-            orderId: command.orderId,
-            claimedAt: row.claimedAt.toISOString(),
-          }),
-        }
-      if (!allowNew)
-        throw new FamilyPricingError(
-          'FAMILY_COMMERCE_DISABLED',
-          'Novas contratações familiares ainda não foram liberadas.',
-        )
-      const selected = await tx
-        .select()
-        .from(offers)
-        .where(
-          inArray(
-            offers.id,
-            quote.components.map((component) => component.offerId),
-          ),
-        )
-        .orderBy(asc(offers.id))
-        .for('update')
-      if (selected.length !== quote.components.length)
-        unavailable('Uma oferta não está mais disponível.')
-      const revisions = await tx
-        .select()
-        .from(familyPriceRevisions)
-        .where(
-          inArray(
-            familyPriceRevisions.id,
-            quote.components.map((component) => component.priceRevisionId),
-          ),
-        )
-        .orderBy(asc(familyPriceRevisions.id))
-        .for('update')
-      if (
-        revisions.length !== quote.components.length ||
-        revisions.some((revision) => revision.state !== 'published')
+    const [before] = await this.db
+      .select()
+      .from(familyPricingQuotes)
+      .where(
+        and(
+          eq(familyPricingQuotes.id, command.quoteId),
+          eq(familyPricingQuotes.checkoutContextId, command.checkoutContextId),
+        ),
       )
-        unavailable('Revisão comercial retirada; solicite nova cotação.')
-      const productRows = await tx
-        .select()
-        .from(products)
-        .where(
-          inArray(
-            products.id,
-            selected.map((offer) => offer.productId),
-          ),
-        )
-      const byProduct = new Map(productRows.map((product) => [product.id, product]))
-      // Avaliar a validade depois de adquirir as travas, não com a hora anterior à espera.
-      const now = clock()
-      validClock(now)
-      if (now < new Date(quote.snapshot.quotedAt))
-        conflict('Relógio anterior à emissão da cotação.')
-      if (row.expiresAt <= now)
-        throw new FamilyPricingError(
-          'FAMILY_QUOTE_EXPIRED',
-          'Cotação expirada; solicite uma nova seleção.',
-        )
-      for (const offer of selected) {
-        const product = byProduct.get(offer.productId)
-        if (!product) unavailable('Produto indisponível.')
-        assertSellable(offer, product, now)
-      }
-      // A cobertura pode ter mudado desde a cotação (outra compra já entregue, bolsa, troca).
-      // Não serializa compras paralelas da mesma família ainda não pagas: a cotação não tem
-      // chave de família; o pedido da P1-05 trava por família antes de cobrar.
-      const drafts = new Map(
-        revisions.map((revision) => {
-          const document = FamilyPriceRevisionSchema.parse(revision.document)
-          return [document.id, document.draft] as const
-        }),
+    if (!before)
+      throw new FamilyPricingError(
+        'FAMILY_QUOTE_NOT_FOUND',
+        'Cotação não encontrada neste contexto.',
       )
-      const items = quote.components.flatMap((component) => {
-        const draft = drafts.get(component.priceRevisionId)
-        return draft ? [{ draft, quantity: component.quantity }] : []
-      })
-      if (items.length !== quote.components.length)
-        unavailable('Revisão comercial retirada; solicite nova cotação.')
-      const ineligible = familyQuoteIneligibility(items, command.coverage, {
-        now,
-        maxCoverageAgeSeconds: this.options.quoteTtlSeconds,
-      })
-      if (ineligible !== null) throw new FamilyPricingError('FAMILY_QUOTE_NOT_ELIGIBLE', ineligible)
-      const claim = FamilyQuoteClaimSchema.parse({
+    const original = storedQuote(before.document)
+    const accepted = (row: typeof familyPricingQuotes.$inferSelect) => ({
+      quote: storedQuote(row.document),
+      claim: FamilyQuoteClaimSchema.parse({
         quoteId: command.quoteId,
         checkoutContextId: command.checkoutContextId,
         orderId: command.orderId,
-        claimedAt: now.toISOString(),
-      })
-      await tx
-        .update(familyPricingQuotes)
-        .set({ claimedOrderId: command.orderId, claimedAt: now, claimCoverage: command.coverage })
-        .where(eq(familyPricingQuotes.id, row.id))
-      return { quote, claim }
+        claimedAt: row.claimedAt?.toISOString(),
+      }),
     })
+    if (before.claimedOrderId !== null && before.claimedOrderId !== command.orderId)
+      throw new FamilyPricingError(
+        'FAMILY_QUOTE_CLAIMED',
+        'Esta cotação já pertence a outro pedido.',
+      )
+    if (before.claimedOrderId === command.orderId && before.claimedAt !== null)
+      return accepted(before)
+    const beforeRevisions = allowNew
+      ? await this.db
+          .select()
+          .from(familyPriceRevisions)
+          .where(
+            inArray(
+              familyPriceRevisions.id,
+              original.components.map((component) => component.priceRevisionId),
+            ),
+          )
+      : []
+    const expected = beforeRevisions.map((row) => FamilyPriceRevisionSchema.parse(row.document))
+    if (allowNew && expected.length !== original.components.length)
+      unavailable('Revisão comercial retirada; solicite nova cotação.')
+    const availability = await familyLibraryAvailability(
+      this.options.libraryDirectory,
+      libraryReferences(expected),
+    )
+    for (const component of original.components) {
+      if (!allowNew || !component.libraryBinding) continue
+      if (
+        availability.bindings.get(component.libraryBinding.slug)?.libraryId !==
+        component.libraryBinding.libraryId
+      )
+        throw new FamilyLibrarySourceUnavailableError()
+    }
+    try {
+      return await this.db.transaction(async (tx) => {
+        const earliest = availability.earliestProof()
+        if (earliest) await configureFamilyLibraryWindow(tx, earliest)
+        await lock(tx, `family-price-order:${command.orderId}`)
+        await lock(tx, `family-price-quote:${command.quoteId}`)
+        const [row] = await tx
+          .select()
+          .from(familyPricingQuotes)
+          .where(
+            and(
+              eq(familyPricingQuotes.id, command.quoteId),
+              eq(familyPricingQuotes.checkoutContextId, command.checkoutContextId),
+            ),
+          )
+          .for('update')
+        if (!row)
+          throw new FamilyPricingError(
+            'FAMILY_QUOTE_NOT_FOUND',
+            'Cotação não encontrada neste contexto.',
+          )
+        const quote = storedQuote(row.document)
+        const [claimedOrder] = await tx
+          .select({ id: familyPricingQuotes.id })
+          .from(familyPricingQuotes)
+          .where(eq(familyPricingQuotes.claimedOrderId, command.orderId))
+          .limit(1)
+        if (claimedOrder && claimedOrder.id !== row.id)
+          throw new FamilyPricingError('FAMILY_QUOTE_CLAIMED', 'Este pedido já usa outra cotação.')
+        if (row.claimedOrderId !== null && row.claimedOrderId !== command.orderId)
+          throw new FamilyPricingError(
+            'FAMILY_QUOTE_CLAIMED',
+            'Esta cotação já pertence a outro pedido.',
+          )
+        if (row.claimedOrderId !== null && row.claimedAt !== null)
+          return {
+            quote,
+            claim: FamilyQuoteClaimSchema.parse({
+              quoteId: command.quoteId,
+              checkoutContextId: command.checkoutContextId,
+              orderId: command.orderId,
+              claimedAt: row.claimedAt.toISOString(),
+            }),
+          }
+        if (JSON.stringify(quote) !== JSON.stringify(original))
+          conflict('A cotação mudou durante a reserva.')
+        availability.assertCurrent()
+        if (!allowNew)
+          throw new FamilyPricingError(
+            'FAMILY_COMMERCE_DISABLED',
+            'Novas contratações familiares ainda não foram liberadas.',
+          )
+        const selected = await tx
+          .select()
+          .from(offers)
+          .where(
+            inArray(
+              offers.id,
+              quote.components.map((component) => component.offerId),
+            ),
+          )
+          .orderBy(asc(offers.id))
+          .for('update')
+        if (selected.length !== quote.components.length)
+          unavailable('Uma oferta não está mais disponível.')
+        const revisions = await tx
+          .select()
+          .from(familyPriceRevisions)
+          .where(
+            inArray(
+              familyPriceRevisions.id,
+              quote.components.map((component) => component.priceRevisionId),
+            ),
+          )
+          .orderBy(asc(familyPriceRevisions.id))
+          .for('update')
+        if (
+          revisions.length !== quote.components.length ||
+          revisions.some((revision) => revision.state !== 'published')
+        )
+          unavailable('Revisão comercial retirada; solicite nova cotação.')
+        const productRows = await tx
+          .select()
+          .from(products)
+          .where(
+            inArray(
+              products.id,
+              selected.map((offer) => offer.productId),
+            ),
+          )
+        const byProduct = new Map(productRows.map((product) => [product.id, product]))
+        // Avaliar a validade depois de adquirir as travas, não com a hora anterior à espera.
+        availability.assertCurrent()
+        const now = clock()
+        validClock(now)
+        if (now < new Date(quote.snapshot.quotedAt))
+          conflict('Relógio anterior à emissão da cotação.')
+        if (row.expiresAt <= now)
+          throw new FamilyPricingError(
+            'FAMILY_QUOTE_EXPIRED',
+            'Cotação expirada; solicite uma nova seleção.',
+          )
+        for (const offer of selected) {
+          const product = byProduct.get(offer.productId)
+          if (!product) unavailable('Produto indisponível.')
+          assertSellable(offer, product, now)
+        }
+        // A cobertura pode ter mudado desde a cotação (outra compra já entregue, bolsa, troca).
+        // Não serializa compras paralelas da mesma família ainda não pagas: a cotação não tem
+        // chave de família; o pedido da P1-05 trava por família antes de cobrar.
+        const drafts = new Map(
+          revisions.map((revision) => {
+            const document = FamilyPriceRevisionSchema.parse(revision.document)
+            if (!expected.some((old) => old.id === document.id && old.offerId === document.offerId))
+              conflict('A revisão comercial mudou durante a reserva.')
+            return [document.id, document.draft] as const
+          }),
+        )
+        const items = quote.components.flatMap((component) => {
+          const draft = drafts.get(component.priceRevisionId)
+          return draft ? [{ draft, quantity: component.quantity }] : []
+        })
+        if (items.length !== quote.components.length)
+          unavailable('Revisão comercial retirada; solicite nova cotação.')
+        const ineligible = familyQuoteIneligibility(items, command.coverage, {
+          now,
+          maxCoverageAgeSeconds: this.options.quoteTtlSeconds,
+        })
+        if (ineligible !== null)
+          throw new FamilyPricingError('FAMILY_QUOTE_NOT_ELIGIBLE', ineligible)
+        let lastEffectAt = now.getTime()
+        const assertEffectCurrent = () => {
+          availability.assertCurrent()
+          const at = clock()
+          validClock(at)
+          if (at.getTime() < lastEffectAt) conflict('Relógio regrediu durante a reserva.')
+          lastEffectAt = at.getTime()
+          if (row.expiresAt <= at)
+            throw new FamilyPricingError(
+              'FAMILY_QUOTE_EXPIRED',
+              'Cotação expirada; solicite uma nova seleção.',
+            )
+          for (const offer of selected) {
+            const product = byProduct.get(offer.productId)
+            if (!product) unavailable('Produto indisponível.')
+            assertSellable(offer, product, at)
+          }
+          const refusal = familyQuoteIneligibility(items, command.coverage, {
+            now: at,
+            maxCoverageAgeSeconds: this.options.quoteTtlSeconds,
+          })
+          if (refusal !== null) throw new FamilyPricingError('FAMILY_QUOTE_NOT_ELIGIBLE', refusal)
+          return at
+        }
+        const effectAt = assertEffectCurrent()
+        const claim = FamilyQuoteClaimSchema.parse({
+          quoteId: command.quoteId,
+          checkoutContextId: command.checkoutContextId,
+          orderId: command.orderId,
+          claimedAt: effectAt.toISOString(),
+        })
+        availability.assertCurrent()
+        await tx
+          .update(familyPricingQuotes)
+          .set({
+            claimedOrderId: command.orderId,
+            claimedAt: effectAt,
+            claimCoverage: command.coverage,
+          })
+          .where(eq(familyPricingQuotes.id, row.id))
+        assertEffectCurrent()
+        return { quote, claim }
+      })
+    } catch (error) {
+      if (availability.proofs.length && familyLibrarySqlTimeout(error))
+        throw new FamilyLibrarySourceUnavailableError()
+      throw error
+    }
   }
 }

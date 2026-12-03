@@ -51,6 +51,34 @@ function edited(
 const empty = { fundings: [], charges: [], cycles: [], operations: [] }
 
 describe('P1-05: regras do pedido familiar', () => {
+  test('a entrega conserva o destino de biblioteca congelado pela quote, sem redirecionar pelo slug', () => {
+    const original = familyQuote([ANNUAL_LIBRARY]),
+      component = original.components[0],
+      libraryId = randomUUID()
+    if (!component) throw new Error('Componente ausente.')
+    const quote = {
+      ...original,
+      components: [{ ...component, libraryBinding: { libraryId, slug: 'school' } }],
+    }
+    const input = {
+      orderId: randomUUID(),
+      accountId: randomUUID(),
+      quote,
+      acceptances: acceptancesFor(quote),
+      libraryIds: { school: libraryId },
+      workshops: [],
+      creditCents: 0,
+      acceptedAt: '2026-12-01T12:02:00.000Z',
+    }
+    expect(buildFamilyOrder(input).snapshot.components[0]?.delivery).toMatchObject({
+      kind: 'resource_access',
+      resources: [{ kind: 'activity_library', libraryId, catalogAudience: 'family' }],
+    })
+    expect(() => buildFamilyOrder({ ...input, libraryIds: { school: randomUUID() } })).toThrow(
+      FamilyOrderValidationError,
+    )
+    expect(() => buildFamilyOrder({ ...input, libraryIds: {} })).toThrow(FamilyOrderValidationError)
+  })
   test('componente avulso pago ganha uma operação; vigência vencida vai para revisão, nunca sem fim', () => {
     const { snapshot } = build([ANNUAL_LIBRARY])
     const id = snapshot.components[0]?.id as string

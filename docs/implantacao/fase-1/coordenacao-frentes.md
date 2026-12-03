@@ -1,3 +1,35 @@
+## Coordenação — vendabilidade e reserva até o efeito final, 03/12/2026
+
+Revisada a unidade3 comercial: nova cotação/reserva reconfere a biblioteca real,
+com referências UUID/slug congeladas, fora das travas; depois correlaciona preço
+relido e conserva o prazo original. Reserva aceita continua repetível sem fonte
+nova, mesmo fora do TTL ou com vendas desligadas. Nada reabre um mandato financeiro.
+
+A revisão encontrou falha após UPDATE: cotação vencida durante a gravação podia
+ser reservada. RED SQL real reproduziu; guarda final agora reconfere relógio,
+TTL, disponibilidade e elegibilidade, revertendo a TX. Controle RPC já estava
+correto e foi mantido. SQL final11/37 e regressão34/161 verdes, mais contratos
+Core6/17, Funnel9/41 e Catalog103/3482. Snapshot congelado da unidade3 conferido
+por hashes; somente ele foi integrado, sem o produtor/estado da unidade4.
+
+Criados apenas em staging, sem deploy, MEMBERS_BASE_URL e MEMBERS_INTERNAL_TOKEN
+do Catalog por referências ao serviço Members; endereço/porta e segredo foram
+conferidos sem exibir valores. FAMILY_COMMERCE_ENABLED=false explícito. Nomes
+registrados em .railway/variables.ts somente para staging. Produção intocada.
+
+CI c008/47023526042 já tinha typecheck-0 e ci reprovados, mas dois e2e ainda
+ocupavam fila; encerrado junto com o CI a85/47024518481 pendente, que continha o
+mesmo erro de fixture. Corrigido o campo logger `service` inválido, mantendo nível
+error. Novo SHA precisa de CI completo próprio, sem reduzir testes/gates.
+
+Diagnóstico nativo47023611804: interfaces passaram; financeiro só dois loggers
+já corrigidos, identidade só fixtures corrigidas, Members três tipos de criações
+(corrigidos pela frente) e fixtures Admin corrigidas. Não é aceite do corte.
+Histórico administrativo P2 do seletor foi reproduzido e corrigido com namespace
++ID; revisão independente fechou o achado e UI13/44/HTTP14/92 passaram. Esse corte
+continua local. Consumidor financeiro Members V2 teve Auth real4/38 verde;
+P1-02/03/05/09/14 permanecem abertas até integração/implantação/aceite completos.
+
 ## Coordenação — catálogo aberto, preparo e revisões, 03/12/2026
 
 Revisada a unidade2 comercial: seleção factual de biblioteca produz SKU e duas

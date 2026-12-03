@@ -97,6 +97,33 @@ function annualQuote(overrides: Record<string, unknown> = {}, quoteOverrides = {
 }
 
 describe('cotação familiar: renovação, unidade e cobertura congeladas', () => {
+  test('binding opcional conserva a leitura histórica e precisa corresponder ao benefício real', () => {
+    const libraryBinding = { libraryId: '00000000-0000-4000-8000-000000000011', slug: 'matematica' }
+    const library = {
+      unit: 'library_family_license',
+      benefits: {
+        ...plan,
+        familyProfileCapacity: 0,
+        libraryProfileCapacity: 2,
+        journey: false,
+        globalCommunity: false,
+        freeTools: false,
+        game: false,
+        library: 'matematica',
+        includesNewLibraryPublications: true,
+      },
+    }
+    const historical = FamilyPricingQuoteSchema.parse(annualQuote(library))
+    expect(historical.components[0]?.libraryBinding).toBeUndefined()
+    const bound = FamilyPricingQuoteSchema.parse(annualQuote({ ...library, libraryBinding }))
+    expect(bound.components[0]?.libraryBinding).toEqual(libraryBinding)
+    expect(
+      FamilyPricingQuoteSchema.safeParse(
+        annualQuote({ ...library, libraryBinding: { ...libraryBinding, slug: 'outra' } }),
+      ).success,
+    ).toBe(false)
+    expect(FamilyPricingQuoteSchema.safeParse(annualQuote({ libraryBinding })).success).toBe(false)
+  })
   test('anual avulso válido não renova sozinho', () => {
     const parsed = FamilyPricingQuoteSchema.parse(annualQuote())
     expect(parsed.components[0]?.autoRenew).toBe(false)

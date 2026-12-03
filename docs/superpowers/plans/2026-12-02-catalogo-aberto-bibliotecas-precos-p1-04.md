@@ -79,7 +79,7 @@ RPC ocorre antes da TX, nunca sob locks. Tempo de fonte não entra no hash durá
 - [x] Replay de preparo/revisão/publicação retorna o documento original com Members TCP realmente desligado (`stop(true)` encerra keep-alive). Novo comando indisponível permanece recusado, sem sucesso inventado.
 - [x] Vínculo `familyLibrary` e origem comercial não podem ser redirecionados pela edição genérica. CorpoHTTP não define preço/ator: o Elysia normaliza extras conforme contrato já existente; teste verifica centavos e ator persistidos, sem proof privada no JSON.
 - [x] Regressão dirigida CatalogSQL+P10434/161; domínio35/3293; contratosHTTP89/311; Gateway2/40. Logs no `.tmp` original. As fixtures de domínio são rotuladas como dublês; qualificação de publicação/fonte e integração vem do probe2DB real.
-- [ ] Revisão independente e gates remotos da unidade2; sem aceite de fase. Sem alteração de valores, venda ativada, DDL, assinatura, cobrança ou novo protocolo financeiro.
+- [x] Revisão independente da coordenação não encontrou novo defeito; checkpoint2 aceito para continuar. Unidade2 publicada pela coordenação em8fa6 (batcha85a30d60). Gates remotos continuam obrigatórios, sem aceite de fase. Sem alteração de valores, venda ativada, DDL, assinatura, cobrança ou novo protocolo financeiro.
 
 ## Unidade3 — revisão, publicação, cotação e claim
 
@@ -93,10 +93,17 @@ Novo acervo não invalida revisão publicada. Na cotação nova e no claim novo,
 
 Para evitar HTTP sob TX: pré-leitura mínima de IDs/revisões selecionadas, consulta S2S, transação que relê e correlaciona as mesmas referências e o prazo capturado. Mudança concorrente do head gera conflito e nova tentativa. Replay de cotação e claim aceito são reconhecidos pelo comando completo antes da dependência atual e novamente sob locks. Mantêm-se trava pedido→cotação, unicidade, cobertura medida, prazo e toda a conservação monetária atuais.
 
-- [ ] SQL: revisão/publicação reais de biblioteca não exemplar, novo head conserva antigo documento; simulação não publica.
-- [ ] SQL: cotação soma corretamente mensal/12meses e cobertura por slug; 21bibliotecas numa cotação recusadas, inventário maior não recusado.
-- [ ] SQL/HTTP: arquivamento antes de nova cotação/claim bloqueia; acervo novo não bloqueia; claim já aceito e replay histórico conservam documento, sem nova cobrança ou direito.
-- [ ] Teste de corrida de head/metadados, fonte lenta e ausência de cobertura explícita sem inferir zero.
+Na unidade3, componentes novos de biblioteca congelam adicionalmente `libraryBinding:{libraryId,slug}`; o campo é opcional para ler cotações históricas sem regravá-las. O Funnel apenas confere essa associação contra a resolução factual que já alimenta a entrega, antes de gerar o snapshot comprado existente. Não adiciona outra capacidade, preço ou operação financeira. O documento de preço mantém título/versão originais; o vínculo mínimo da quote identifica o destino real. A pré-consulta é em lote por UUID ou, somente no histórico já qualificado por revisão, por slug. Nenhum N+1 de RPC nem fingerprint de atividades.
+
+RED real da unidade3 em `open-library-quotes-red.log`: 0/2; biblioteca publicada pelo workflow editorial e depois arquivada continuava admitindo nova cotação e nova reserva. Prova usa dois bancosGUID, migrations e HTTP Members reais, sem cobrança.
+
+- [x] Unidade3 RED SQL real0/2→GREEN11/37 em `open-library-quotes-final.log`; preparação/revisão/publicação e fonte TCP Members reais, dois bancosGUID com migrations atéMembers0217.
+- [x] Mensal/anual de assuntos livres somam R$218,90, destinos UUID congelados, consulta em lote única por operação. Acervo e título novos preservam preço/termos originais. Limite de cotação20 e cobertura explícita permanecem nas regras anteriores, verificadas na regressão Catalog34/161; não representa inventário total.
+- [x] Arquivo antes de quote/newclaim recusa. Fonte real desligada impede nova contratação, mas replay de quote válida e reserva aceita conservam documento; reserva aceita continua com venda desligada e após prazo. Shape anterior sem binding continua lido/reservado sem regravar JSON (fixture contratual explicitamente sintética, não migração/coorte real).
+- [x] Barreiras SQL reais, sem sleeps, provam rollback da quote/claim quando a janela original vence durante lock. Novo head entre fonte HTTP e trava recusa com conflito; retry usa o novo head explicitamente. Nenhum RPC sob TX.
+- [x] Core6/17 e Funnel9/41 verificam binding aditivo e destino da entrega; Catalog103/3482 de domínio/HTTP/cliente e regressão SQL34/161 verdes. Logs no `.tmp` original. Prova SQL nova incluída nos dois workflows com REQUIRED e banco descartável já canônicos.
+- [x] A revisão da coordenação encontrou expiração de negócio durante UPDATE com lease ainda vigente. RED real1/1 (controleRPC verde) em `open-library-quotes-final-effect-red.log`; guardas antes/depois do efeito reconferem TTL, disponibilidade e cobertura com relógio monotônico. SQL completo11/37 e regressão34/161 verdes; replay aceito continua fora dessas guardas.
+- [ ] Revisão independente/gates remotos da unidade3 e gestão completa da unidade4 ainda pendentes. Nada aqui ativa oferta, altera UNKNOWN, tenta nova cobrança, modifica estorno ou conclui P1-04/P1-05.
 
 ## Unidade4 — gestão utilizável e inventário completo
 

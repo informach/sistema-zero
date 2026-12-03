@@ -533,7 +533,8 @@ const extra: Record<string, Record<string, string[]>> = {
     'live-recorder': [],
     // A6: criadas apenas no staging, sem deploy. Não declarar preserve em produção.
     hub: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
-    catalog: [],
+    // Catálogo aberto: criadas em staging sem deploy; não preservar em produção.
+    catalog: ['MEMBERS_BASE_URL', 'MEMBERS_INTERNAL_TOKEN'],
     referrals: [],
     payments: [],
     // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno

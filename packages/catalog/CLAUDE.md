@@ -22,8 +22,14 @@ Preparação, criação de revisão e publicação consultam Members antes da TX
 antes da dependência; a janela original de 2s limita pool/SQL/locks até o efeito. A revisão congela o vínculo
 factual; mudar cabeçalho exige novo documento/aceites, novo acervo não invalida preço. Histórico
 sem UUID só resolve o slug que a revisão anterior já congelou; nome/código nunca classifica.
-Validação de vendabilidade na nova quote/claim, paginação de gestão e UI selecionada pertencem
-às unidades seguintes do plano; não alegar catálogo aberto completo ou liberação comercial.
+Nova quote/claim reconfirma identidade e vendabilidade em lote antes da TX; a TX relê as revisões,
+recusa mudança concorrente de head e limita SQL/locks ao menor prazo original das fontes. O título
+do preço continua congelado: acervo novo ou cabeçalho renomeado não reprecifica o documento.
+O componente novo congela `libraryBinding:{libraryId,slug}`; histórico sem o campo permanece
+legível e não é regravado. Funnel confere o destino ao montar a entrega. Replay de quote válida e
+claim já aceito não exige Members atual; o claim aceito permanece retomável após prazo/arquivo
+ou venda desabilitada. Nunca converte indisponibilidade em ausência/zero. Gestão paginada e UI
+selecionada pertencem à unidade4; ainda não alegar catálogo aberto completo ou liberação comercial.
 
 ## Fase 1, P1-04: preço versionado, catálogo e cotações (01/12/2026)
 

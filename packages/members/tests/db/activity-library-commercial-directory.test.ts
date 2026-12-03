@@ -24,7 +24,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       token = 'fixture-members-commercial-token'
     let now = base
     const clock = () => new Date(now),
-      logger = createLogger({ service: 'commercial-directory-proof', level: 'error' })
+      logger = createLogger({ level: 'error' })
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
     }, 60_000)
