@@ -21,6 +21,7 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     if (n === 'menu') resetLevels();
     if (newRun) {
       retireHostScene();
+      _hostRenewPending = true;
       resetLevels();
       playTime = 0;
       entityLimitWarned = false;
@@ -77,6 +78,8 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     } finally {
       changingState = false;
       stateQueue.length = 0;
+      // Uma partida nova que falhou no meio ainda devolve a cena a quem hospeda.
+      if (_hostRenewPending) renewHostScene('restart');
     }
   }
 
@@ -135,9 +138,12 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
       return;
     }
     projectFactory = fn;
-    if (worldReady) retireHostScene();
-    executeProjectFactory();
+    if (!worldReady) {
+      executeProjectFactory();
+      return;
+    }
     // Uma receita nova com o mundo já pronto: os moldes mudaram, a cena de quem hospeda também.
-    if (worldReady) renewHostScene('scene');
+    retireHostScene();
+    try { executeProjectFactory(); } finally { renewHostScene('scene'); }
   }
 `

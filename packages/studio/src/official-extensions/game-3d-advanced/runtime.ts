@@ -468,6 +468,7 @@ const gameKit3DRuntimeBeforeModelSource = `import * as THREE from 'three';
     var btn = document.createElement('button');
     btn.textContent = label;
     btn.onclick = function () {
+      if (_hostPaused) return;
       resumeAudio();
       try { playEffect('click'); } catch (e) {}
       try { fn(); } catch (e) { warn('erro no clique do botão "' + label + '": ' + e); }
@@ -3083,7 +3084,9 @@ const gameKit3DRuntimeAfterModelSource = `
       occludeImportedCamera();
       updateImportedScene(running ? dt : 0);
     }
-    stepHost(_hostPaused ? 0 : dt);
+    try { stepHost(_hostPaused ? 0 : dt); } catch (e) {
+      warnOnce('host-step', 'erro ao mostrar os objetos de quem hospeda o jogo: ' + e);
+    }
     // Depois da câmera (a projeção precisa dela já posicionada). Só a PAUSA
     // congela o balão (fica na tela sem gastar o tempo); no 'fim'/'menu' ele
     // segue contando e some — senão uma fala em andamento na hora da morte

@@ -35,6 +35,7 @@ export const gameKit3DHostRuntimeSource = `
   var _lifecycleQueue = [];
   var _lifecycleBusy = false;
   var _forceNewRun = false;
+  var _hostRenewPending = false;
   var _hostLayers = [];
   var _hostUsed = 0;
   var _hostGeos = Object.create(null);
@@ -83,6 +84,7 @@ export const gameKit3DHostRuntimeSource = `
   }
   // Troca o marcador da cena: o que era da anterior (camadas, câmera) sai junto.
   function renewHostScene(type) {
+    _hostRenewPending = false;
     retireHostScene();
     _hostScene = !disposed && worldReady && scene
       ? Object.freeze({ serial: ++_hostSerial, scene: scene, camera: camera, renderer: renderer })
@@ -174,7 +176,12 @@ export const gameKit3DHostRuntimeSource = `
       warnOnce('host-model-budget:' + problem, 'os modelos 3D no jogo chegaram ao limite de ' + problem);
       return null;
     }
-    var rec = { mold: m.name, owner: m, revision: m.resourceRevision, mesh: cloneModel(m.template), anim: null, state: '', _modelCost: null, _hosted: true };
+    var mesh;
+    try { mesh = cloneModel(m.template); } catch (e) {
+      warnOnce('host-clone:' + m.name, 'não consegui mostrar o molde "' + m.name + '": ' + e);
+      return null;
+    }
+    var rec = { mold: m.name, owner: m, revision: m.resourceRevision, mesh: mesh, anim: null, state: '', _modelCost: null, _hosted: true };
     m.resourceCount++;
     claimActiveModelCost(rec, m);
     hostAnimator(rec);
@@ -197,8 +204,17 @@ export const gameKit3DHostRuntimeSource = `
     var m = rec.owner;
     if (molds[rec.mold] !== m || m.retired || rec.revision === m.resourceRevision) return;
     var old = rec.mesh;
+    var cost = rec._modelCost;
+    releaseActiveModelCost(rec);
     var next = hostMoldRecord(rec.mold);
-    if (!next) return;
+    if (!next) {
+      // Fica com o clone de antes (e o custo dele) e tenta de novo no próximo quadro.
+      if (cost) {
+        claimActiveModelCost(rec, { modelTriangles: cost.triangles, modelMeshes: cost.meshes,
+          modelBones: cost.bones, modelMaterials: cost.materials, modelDrawCalls: cost.drawCalls });
+      }
+      return;
+    }
     holder.remove(old);
     releaseHostRecord(rec);
     holder.add(next.mesh);
@@ -417,7 +433,7 @@ export const gameKit3DHostRuntimeSource = `
   function hostFollowCamera(token, obj, opts) {
     if (!token || token !== _hostScene || !camera || !hostOwned(obj)) return false;
     opts = opts || {};
-    if (!_hostCam) _hostCam = { position: camera.position.clone(), quaternion: camera.quaternion.clone() };
+    if (!_hostCam) _hostCam = { position: null, quaternion: null };
     _hostCam.target = obj;
     _hostCam.distance = Math.max(0.5, Math.min(500, num(opts.distance, 7)));
     _hostCam.height = Math.max(-500, Math.min(500, num(opts.height, 4)));
@@ -427,7 +443,8 @@ export const gameKit3DHostRuntimeSource = `
     var hold = _hostCam;
     if (!hold || !token || token !== _hostScene) return false;
     _hostCam = null;
-    if (camera) {
+    if (camera && hold.position) {
+      rules.beforeFrame(camera);
       camera.position.copy(hold.position);
       camera.quaternion.copy(hold.quaternion);
     }
@@ -440,6 +457,11 @@ export const gameKit3DHostRuntimeSource = `
     if (!hostOwned(hold.target)) {
       releaseHostCamera(_hostScene);
       return false;
+    }
+    // O primeiro quadro guarda a pose da criança (o tremor do quadro anterior já saiu).
+    if (!hold.position) {
+      hold.position = camera.position.clone();
+      hold.quaternion = camera.quaternion.clone();
     }
     hold.target.updateWorldMatrix(true, false);
     hold.target.getWorldPosition(_tv2);

@@ -2,12 +2,14 @@ import { afterEach, describe, expect, it } from 'bun:test'
 import {
   type AnimationMixer,
   type BufferGeometry,
+  Group,
   Mesh,
   type MeshStandardMaterial,
   type Object3D,
   Quaternion,
   Vector3,
 } from 'three'
+import { makeAnimatedGlb } from '../../__tests__/three3d/assetFixtures'
 import fixture from '../../__tests__/three3d/molda-skinned.json'
 import {
   GAME_3D_ADVANCED_HOST_API_KEYS,
@@ -536,5 +538,86 @@ describe('SZGameKit3D — APIs de quem hospeda · revisão', () => {
     expect(api.state()).toBe('menu')
     expect(api.restart()).toBe(true)
     expect(api.state()).toBe('jogando')
+  })
+})
+
+describe('SZGameKit3D — APIs de quem hospeda · revisão independente', () => {
+  it('um clone que falha não para o laço nem gasta vaga da camada', async () => {
+    ;(window as unknown as Record<string, unknown>).__SZGAME_ASSETS_3D = {
+      simples: { kind: 'model3d', dataUrl: makeAnimatedGlb('simples') },
+    }
+    const { api, step } = await startKit(() => {})
+    api.setState('jogando')
+    api.defineMold('tarde', { health: 1, speed: 0 }, () => {
+      api.part({ shape: 'modelo', model: 'simples', w: 1, h: 1, d: 1, x: 0, y: 0.5, z: 0 })
+    })
+    const layer = layerOf(api)
+    const late = layer.createMold('tarde') as Object3D
+    // O modelo chega ao molde (sem quadro nenhum: a instância ainda tem o clone de antes). Um vivo
+    // de prova da criança mostra a chegada.
+    let arrived = false
+    for (let i = 0; i < 80 && !arrived; i++) {
+      await settle(2)
+      const probe = api.spawn('tarde', 0, 0, 0) as { mesh: Object3D }
+      arrived = meshesOf(probe.mesh).some((mesh) => mesh.geometry.type !== 'BoxGeometry')
+      api.recycle(probe)
+    }
+    expect(arrived).toBe(true)
+    expect(meshesOf(late).every((mesh) => mesh.geometry.type === 'BoxGeometry')).toBe(true)
+    const original = Group.prototype.clone
+    Group.prototype.clone = () => {
+      throw new Error('clone quebrado')
+    }
+    try {
+      // O passo de quem hospeda tenta trocar o clone e falha: o quadro não pode explodir.
+      for (let i = 0; i < 5; i++) expect(() => step(1)).not.toThrow()
+      expect(late.parent?.name).toBe('sz-apresentacao')
+      const used = layer.count()
+      expect(layer.createMold('tarde')).toBeNull()
+      expect(layer.count()).toBe(used)
+    } finally {
+      Group.prototype.clone = original
+    }
+    // Com o clone de volta, a instância recebe o modelo no quadro seguinte.
+    step(1)
+    expect(meshesOf(late).some((mesh) => mesh.geometry.type !== 'BoxGeometry')).toBe(true)
+  })
+
+  it('a pausa de quem hospeda também segura os botões das telas da criança', async () => {
+    const { api } = await startKit()
+    expect(api.state()).toBe('menu')
+    const stages = document.querySelectorAll('#szg3k-stage')
+    const play = stages[stages.length - 1]!.querySelector<HTMLButtonElement>(
+      '[data-szg3k-screen="menu"] button',
+    )
+    expect(play).not.toBeNull()
+    api.pause()
+    play!.click()
+    expect(api.state()).toBe('menu')
+    api.resume()
+    play!.click()
+    expect(api.state()).toBe('jogando')
+  })
+
+  it('soltar a câmera devolve a pose sem o tremor que quem hospeda aplicou', async () => {
+    const { api, step, renderers } = await startKit()
+    api.setState('jogando')
+    // A câmera da criança fica parada: segue um objeto que saiu do jogo.
+    const kid = api.spawn('heroi', 3, 0, 3)
+    api.cameraFollow(kid, 6, 3)
+    step(3)
+    api.recycle(kid)
+    step(2)
+    const camera = renderers[0]!.camera!
+    const resting = camera.position.toArray()
+    const scene = api.currentScene() as Game3dAdvancedScene
+    const layer = layerOf(api)
+    const hero = layer.createMold('heroi') as Object3D
+    api.cameraShake(2, 10)
+    expect(api.hostFollowCamera(scene, hero, {})).toBe(true)
+    step(3)
+    expect(api.releaseHostCamera(scene)).toBe(true)
+    step(2)
+    expect(camera.position.toArray()).toEqual(resting)
   })
 })
