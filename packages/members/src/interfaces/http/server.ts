@@ -37,6 +37,7 @@ import {
   activityLibraryAdminRoutes,
   activityLibraryInternalRoutes,
 } from './routes/activity-library.routes'
+import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultJourneyRoutes } from './routes/adult-journey.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
@@ -113,6 +114,7 @@ export interface HttpDeps {
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
+  activityPlayer?: Parameters<typeof activityPlayerRoutes>[0]
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
@@ -470,6 +472,7 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
+  app.use(deps.activityPlayer ? activityPlayerRoutes(deps.activityPlayer) : new Elysia())
   app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
   app.use(
     deps.activityLibraryAdmin

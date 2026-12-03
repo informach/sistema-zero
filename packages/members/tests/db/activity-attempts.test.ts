@@ -1,0 +1,615 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { createHash, randomUUID } from 'node:crypto'
+import { deriveCompletionPolicy } from '@sistemazero/core/activity-attempts'
+import { eq } from 'drizzle-orm'
+import { attemptIdFor } from '../../src/domain/activity-attempts/attempt'
+import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
+import {
+  accessWorkStarts,
+  activityAttempts,
+  attemptProjectRevisions,
+  participationEvidence,
+  xpEvents,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  type ActivityPlayerHarness,
+  type Child,
+  FAILING_PROJECT,
+  openActivityPlayerHarness,
+  PASSING_PROJECT,
+} from '../support/activity-player-harness'
+import { accessRightsDatabaseUrl } from './access-rights-database'
+
+const sha = (text: string) => createHash('sha256').update(text).digest('hex')
+
+/**
+ * P1-11 no PostgreSQL real (migrations oficiais): autoria da P1-10 e decisão da P1-03 reais, o
+ * avaliador real de estrutura do Estúdio e as rotas HTTP do player. Dublês rotulados: Auth
+ * (identidade e guarda), a regra do `ruleRef` (pedido F3) e a queda do executor.
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no PostgreSQL real', () => {
+  let h: ActivityPlayerHarness
+  let published: Awaited<ReturnType<ActivityPlayerHarness['authoring']['publishedLibrary']>>
+  let homeVariant: string
+  let professionalVariant: string
+  let projectStep: string
+  let playStep: string
+
+  beforeAll(async () => {
+    h = await openActivityPlayerHarness()
+    published = await h.authoring.publishedLibrary()
+    const variants = published.activity.publication.variants
+    const home = variants.find((variant) => variant.audience === 'home')
+    const professional = variants.find((variant) => variant.audience === 'professional')
+    if (!home || !professional) throw new Error('fixture sem variantes')
+    homeVariant = home.id
+    professionalVariant = professional.id
+    const [build, play] = home.steps
+    if (!build || !play) throw new Error('fixture sem etapas')
+    projectStep = build.id
+    playStep = play.id
+  }, 120_000)
+
+  afterAll(async () => {
+    await h?.close()
+  }, 30_000)
+
+  const revisionId = () => published.activity.revision.id
+  const libraryId = () => published.library.id
+
+  async function licensed(kid: Child, library = libraryId()) {
+    await h.grantLibrary(library, kid.profileId)
+    const listed = await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries')
+    expect(listed.status).toBe(200)
+    const card = (listed.body as unknown as { libraryId: string; libraryLicenseId: string }[]).find(
+      (item) => item.libraryId === library,
+    )
+    if (!card) throw new Error('biblioteca não listada')
+    return card.libraryLicenseId
+  }
+
+  async function start(
+    kid: Child,
+    license: string,
+    variantId = homeVariant,
+    revision = revisionId(),
+  ) {
+    return h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', {
+      operationId: randomUUID(),
+      revisionId: revision,
+      variantId,
+      origin: { kind: 'family_library', libraryLicenseId: license },
+    })
+  }
+
+  const attemptOf = (body: Record<string, unknown>) =>
+    body.attempt as { id: string; version: number; state: string; completedAt: string | null }
+
+  async function save(kid: Child, attemptId: string, project: unknown, expectedRevision: number) {
+    const text = JSON.stringify(project)
+    return h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attemptId}/projects/${projectStep}`,
+      {
+        operationId: randomUUID(),
+        expectedRevision,
+        sha256: sha(text),
+        bytes: Buffer.byteLength(text),
+      },
+    )
+  }
+
+  const verify = (kid: Child, attemptId: string, revision: number, project: unknown) =>
+    h.call(h.studentHeaders(kid), 'POST', `/members/activity-attempts/${attemptId}/verifications`, {
+      operationId: randomUUID(),
+      stepId: projectStep,
+      revision,
+      projectText: JSON.stringify(project),
+    })
+
+  const play = (kid: Child, attemptId: string, revision: number, withSupport = false) =>
+    h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attemptId}/participation-records`,
+      {
+        operationId: randomUUID(),
+        stepId: playStep,
+        criterionId: null,
+        projectRevision: revision,
+        statement: 'Joguei e a regra funcionou.',
+        withSupport,
+      },
+    )
+
+  const complete = (kid: Child, attemptId: string, expectedVersion: number) =>
+    h.call(h.studentHeaders(kid), 'POST', `/members/activity-attempts/${attemptId}/complete`, {
+      operationId: randomUUID(),
+      expectedVersion,
+    })
+
+  const get = (kid: Child, attemptId: string) =>
+    h.call(h.studentHeaders(kid), 'GET', `/members/activity-attempts/${attemptId}`)
+
+  const xpOf = async (profileId: string) =>
+    (await h.db.select().from(xpEvents).where(eq(xpEvents.userId, profileId))).length
+
+  test('jogar obrigatório pendente impede concluir; concluída não gera XP', async () => {
+    const kid = h.child()
+    const started = await start(kid, await licensed(kid))
+    expect(started.status).toBe(200)
+    const attempt = attemptOf(started.body)
+    expect(attempt.state).toBe('created')
+    expect((await save(kid, attempt.id, PASSING_PROJECT, 0)).body).toMatchObject({ revision: 1 })
+    const checked = await verify(kid, attempt.id, 1, PASSING_PROJECT)
+    expect(checked.status).toBe(200)
+    expect((checked.body.checks as { result: string }[]).every((c) => c.result === 'passed')).toBe(
+      true,
+    )
+    const current = attemptOf((await get(kid, attempt.id)).body)
+    const early = await complete(kid, attempt.id, current.version)
+    expect(early.status).toBe(422)
+    expect(early.body.error?.code).toBe('ATTEMPT_INCOMPLETE')
+    expect(attemptOf((await get(kid, attempt.id)).body).state).toBe('in_progress')
+    expect((await play(kid, attempt.id, 1, true)).status).toBe(200)
+    const done = await complete(kid, attempt.id, current.version)
+    expect(done.status).toBe(200)
+    expect(attemptOf(done.body)).toMatchObject({ state: 'completed' })
+    expect(attemptOf(done.body).completedAt).not.toBeNull()
+    expect((done.body.attempt as { completionMode: string }).completionMode).toBe('with_support')
+    expect(await xpOf(kid.profileId)).toBe(0)
+    // Recibo da continuidade 30/90 (P1-03) do trabalho iniciado.
+    const receipts = await h.db
+      .select()
+      .from(accessWorkStarts)
+      .where(eq(accessWorkStarts.profileId, kid.profileId))
+    expect(receipts.length).toBeGreaterThan(0)
+  })
+
+  test('conferência só da revisão salva; o navegador não aprova; executor fora não aprova', async () => {
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    await save(kid, attempt.id, FAILING_PROJECT, 0)
+    // Texto diferente do salvo (projeto forjado): recusado sem gravar.
+    const forged = await verify(kid, attempt.id, 1, PASSING_PROJECT)
+    expect(forged.status).toBe(422)
+    expect(forged.body.error?.code).toBe('ATTEMPT_PROJECT_MISMATCH')
+    const notYet = await verify(kid, attempt.id, 1, FAILING_PROJECT)
+    expect((notYet.body.checks as { result: string }[])[0]?.result).toBe('not_yet')
+    h.state.evaluatorDown = true
+    try {
+      const down = await verify(kid, attempt.id, 1, FAILING_PROJECT)
+      expect(down.status).toBe(200)
+      expect((down.body.checks as { result: string }[])[0]?.result).toBe('technical_unavailable')
+    } finally {
+      h.state.evaluatorDown = false
+    }
+    const smuggled = await h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attempt.id}/verifications`,
+      {
+        operationId: randomUUID(),
+        stepId: projectStep,
+        revision: 1,
+        projectText: JSON.stringify(FAILING_PROJECT),
+        result: 'passed',
+      },
+    )
+    expect(smuggled.status).toBe(400)
+    const rows = await h.db
+      .select()
+      .from(participationEvidence)
+      .where(eq(participationEvidence.attemptId, attempt.id))
+    expect(rows.some((row) => row.result === 'passed')).toBe(false)
+  })
+
+  test('recomeçar cria outra tentativa e preserva a anterior com projeto e evidências', async () => {
+    const kid = h.child()
+    const first = attemptOf((await start(kid, await licensed(kid))).body)
+    await save(kid, first.id, PASSING_PROJECT, 0)
+    await play(kid, first.id, 1)
+    const current = attemptOf((await get(kid, first.id)).body)
+    const restarted = await h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${first.id}/restarts`,
+      { operationId: randomUUID(), expectedVersion: current.version, reason: 'learner_restart' },
+    )
+    expect(restarted.status).toBe(200)
+    const next = restarted.body.attempt as { id: string; predecessorAttemptId: string }
+    expect(next.predecessorAttemptId).toBe(first.id)
+    expect(attemptOf((await get(kid, first.id)).body).state).toBe('abandoned')
+    const kept = await h.db
+      .select()
+      .from(attemptProjectRevisions)
+      .where(eq(attemptProjectRevisions.attemptId, first.id))
+    expect(kept).toHaveLength(1)
+    const evidence = await h.db
+      .select()
+      .from(participationEvidence)
+      .where(eq(participationEvidence.attemptId, first.id))
+    expect(evidence).toHaveLength(1)
+    // A nova começa do ponto de partida publicado, não do projeto anterior.
+    const source = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-attempts/${next.id}/projects/${projectStep}`,
+    )
+    expect(source.body).toMatchObject({ kind: 'material', revision: 0 })
+  })
+
+  test('duas abas na mesma revisão: uma salva, a outra recebe conflito; outra criança não vê', async () => {
+    const kid = h.child()
+    const other = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    const [a, b] = await Promise.all([
+      save(kid, attempt.id, PASSING_PROJECT, 0),
+      save(kid, attempt.id, FAILING_PROJECT, 0),
+    ])
+    expect([a.status, b.status].sort()).toEqual([200, 409])
+    expect([a.body.error?.code, b.body.error?.code]).toContain('ATTEMPT_PROJECT_CONFLICT')
+    await licensed(other)
+    expect((await get(other, attempt.id)).status).toBe(404)
+    const foreignSave = await save(other, attempt.id, PASSING_PROJECT, 1)
+    expect(foreignSave.status).toBe(404)
+    const own = attemptOf((await start(other, await licensed(other))).body)
+    const source = await h.call(
+      h.studentHeaders(other),
+      'GET',
+      `/members/activity-attempts/${own.id}/projects/${projectStep}`,
+    )
+    expect(source.body).toMatchObject({ kind: 'material' })
+  })
+
+  test('repetir a operação devolve a mesma tentativa; outro pedido com a mesma chave é conflito', async () => {
+    const kid = h.child()
+    const license = await licensed(kid)
+    const body = {
+      operationId: randomUUID(),
+      revisionId: revisionId(),
+      variantId: homeVariant,
+      origin: { kind: 'family_library', libraryLicenseId: license },
+    }
+    const [first, second] = await Promise.all([
+      h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', body),
+      h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', body),
+    ])
+    expect(attemptOf(first.body).id).toBe(attemptIdFor(kid.profileId, body.operationId))
+    expect(attemptOf(second.body).id).toBe(attemptOf(first.body).id)
+    const rows = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.profileId, kid.profileId))
+    expect(rows).toHaveLength(1)
+    // A mesma chave num outro comando (pausar) é outro pedido: conflito, nada muda.
+    const conflict = await h.call(
+      h.studentHeaders(kid),
+      'POST',
+      `/members/activity-attempts/${attemptOf(first.body).id}/pause`,
+      { operationId: body.operationId, expectedVersion: 1 },
+    )
+    expect(conflict.status).toBe(409)
+    expect(conflict.body.error?.code).toBe('ATTEMPT_OPERATION_CONFLICT')
+  })
+
+  test('sem licença, Auth fora, variante profissional e retirada por segurança têm respostas próprias', async () => {
+    const kid = h.child()
+    const nobody = h.child()
+    const refused = await start(nobody, randomUUID())
+    expect(refused.status).toBe(403)
+    expect(refused.body.error?.code).toBe('ACTIVITY_ACCESS_DENIED')
+    const license = await licensed(kid)
+    const professional = await start(kid, license, professionalVariant)
+    expect(professional.status).toBe(403)
+    h.state.authDown = true
+    try {
+      const down = await start(kid, license)
+      expect(down.status).toBe(503)
+    } finally {
+      h.state.authDown = false
+    }
+    expect(
+      await h.db
+        .select()
+        .from(activityAttempts)
+        .where(eq(activityAttempts.profileId, kid.profileId)),
+    ).toHaveLength(0)
+    // Biblioteca própria para a retirada não afetar as outras provas.
+    const other = await h.authoring.publishedLibrary()
+    const otherHome = other.activity.publication.variants.find((v) => v.audience === 'home')
+    if (!otherHome) throw new Error('sem variante')
+    const otherLicense = await licensed(kid, other.library.id)
+    const attempt = attemptOf(
+      (await start(kid, otherLicense, otherHome.id, other.activity.revision.id)).body,
+    )
+    await h.libraryRepo.withdraw(h.author, {
+      requestId: randomUUID(),
+      revisionId: other.activity.revision.id,
+      expectedCurrentRevisionId: other.activity.revision.id,
+      reason: 'safety',
+      impact: 'Retirada sintética de segurança para a prova da P1-11.',
+      replacementRevisionId: null,
+    })
+    const blocked = await get(kid, attempt.id)
+    expect(blocked.status).toBe(410)
+    const [row] = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, attempt.id))
+    expect(row?.state).toBe('blocked_by_policy')
+    const again = await start(kid, otherLicense, otherHome.id, other.activity.revision.id)
+    expect(again.status).toBe(410)
+  })
+
+  test('regra com profissional sem quem confirme encerra aguardando validação, sem concluir', async () => {
+    // Publicação real (P1-10) com uma observação editorial na partida: na variante profissional
+    // ela exige quem tem o papel. A F1 não abre variante profissional para a família, então a
+    // tentativa é montada pelo repositório (a origem de oficina e escola chega com P1-15 e F2);
+    // salvar, conferir, jogar e fechar passam pelas rotas e pelo serviço reais.
+    const lib = await h.authoring.library()
+    const base = await h.authoring.content('Atividade com observação')
+    const observation = randomUUID()
+    const body = {
+      ...base,
+      objectives: [
+        ...base.objectives,
+        {
+          id: randomUUID(),
+          observableResult: 'Conta o que mudou ao jogar.',
+          criterionIds: [observation],
+        },
+      ],
+      criteria: [
+        ...base.criteria,
+        {
+          id: observation,
+          statement: 'Jogou e percebeu a mudança da regra.',
+          verification: 'editorial_observation' as const,
+          scope: 'creator_action' as const,
+          requiresAuthorialChange: false as const,
+          ruleRef: 'observacao-jogar',
+        },
+      ],
+      variants: base.variants.map((variant) => ({
+        ...variant,
+        steps: variant.steps.map((step) =>
+          step.workspace.kind === 'playtest'
+            ? { ...step, criterionIds: [...step.criterionIds, observation] }
+            : step,
+        ),
+      })),
+    }
+    const approved = await h.authoring.approvedPreview(lib, body)
+    const revision = await h.libraryRepo.publish(h.author, {
+      requestId: randomUUID(),
+      draftId: approved.draft.id,
+      expectedVersion: approved.draft.version,
+      expectedCurrentRevisionId: null,
+      previewId: approved.preview.id,
+      contentSha256: approved.preview.contentSha256,
+      reviewId: approved.review.id,
+    })
+    const professional = approved.publication.variants.find((v) => v.audience === 'professional')
+    if (!professional) throw new Error('sem variante profissional')
+    const [build, playing] = professional.steps
+    if (!build || !playing) throw new Error('sem etapas')
+    const kid = h.child()
+    await h.grantLibrary(lib.id, kid.profileId)
+    const policy = deriveCompletionPolicy(approved.publication, professional.id)
+    if (!policy) throw new Error('sem política')
+    expect(policy.requirements.some((item) => item.kind === 'authorized_confirmation')).toBe(true)
+    const repository = new DrizzleActivityAttemptRepository(h.db)
+    const attemptId = randomUUID()
+    const familyId = randomUUID()
+    await h.db.transaction((tx) =>
+      repository.insertAttempt(tx, {
+        id: attemptId,
+        profileId: kid.profileId,
+        creatorAccountId: kid.userId,
+        familyId,
+        libraryId: lib.id,
+        activityId: revision.activityId,
+        revisionId: revision.id,
+        variantId: professional.id,
+        origin: { kind: 'family_library', familyId, libraryLicenseId: randomUUID() },
+        libraryLicenseId: randomUUID(),
+        policy,
+        state: 'created',
+        completedAt: null,
+        completionMode: null,
+        closedReason: null,
+        predecessorAttemptId: null,
+        sharedSessionId: null,
+        startedAt: h.now(),
+      }),
+    )
+    const text = JSON.stringify(PASSING_PROJECT)
+    const headers = h.studentHeaders(kid)
+    const path = `/members/activity-attempts/${attemptId}`
+    expect(
+      (
+        await h.call(headers, 'POST', `${path}/projects/${build.id}`, {
+          operationId: randomUUID(),
+          expectedRevision: 0,
+          sha256: sha(text),
+          bytes: Buffer.byteLength(text),
+        })
+      ).status,
+    ).toBe(200)
+    await h.call(headers, 'POST', `${path}/verifications`, {
+      operationId: randomUUID(),
+      stepId: build.id,
+      revision: 1,
+      projectText: text,
+    })
+    await h.call(headers, 'POST', `${path}/participation-records`, {
+      operationId: randomUUID(),
+      stepId: playing.id,
+      criterionId: null,
+      projectRevision: 1,
+      statement: 'Joguei',
+      withSupport: false,
+    })
+    // A criança não declara a observação da variante profissional: só quem tem o papel confirma.
+    const declared = await h.call(headers, 'POST', `${path}/participation-records`, {
+      operationId: randomUUID(),
+      stepId: playing.id,
+      criterionId: observation,
+      projectRevision: 1,
+      statement: 'Consegui',
+      withSupport: false,
+    })
+    expect(declared.status).toBe(422)
+    const [before] = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, attemptId))
+    const closed = await complete(kid, attemptId, before?.version ?? 0)
+    expect(closed.status).toBe(200)
+    expect(attemptOf(closed.body)).toMatchObject({
+      state: 'closed_pending_validation',
+      completedAt: null,
+    })
+    const [row] = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, attemptId))
+    expect(row?.state).toBe('closed_pending_validation')
+    expect(row?.completedAt).toBeNull()
+    expect(await xpOf(kid.profileId)).toBe(0)
+  })
+
+  test('dupla: cada criança com a própria licença e tentativa; autoria por quem estava na vez', async () => {
+    const family = randomUUID()
+    const ana = h.child(family)
+    const bia = h.child(family)
+    const stranger = h.parentOf()
+    const parent = h.parentOf(ana, bia)
+    const anaLicense = await licensed(ana)
+    const biaLicense = await licensed(bia)
+    const pair = `${ana.profileId},${bia.profileId}`
+    const refused = await h.call(
+      h.parentHeaders(stranger),
+      'GET',
+      `/members/parents/shared-learning-options?profileIds=${pair}`,
+    )
+    expect(refused.status).toBe(404)
+    const options = await h.call(
+      h.parentHeaders(parent),
+      'GET',
+      `/members/parents/shared-learning-options?profileIds=${pair}`,
+    )
+    expect(options.status).toBe(200)
+    expect(JSON.stringify(options.body)).toContain(revisionId())
+    const created = await h.call(
+      h.parentHeaders(parent),
+      'POST',
+      '/members/parents/shared-learning-sessions',
+      {
+        operationId: randomUUID(),
+        revisionId: revisionId(),
+        variantId: homeVariant,
+        profileIds: [ana.profileId, bia.profileId],
+      },
+    )
+    expect(created.status).toBe(200)
+    const sessionId = String(created.body.id)
+    // Criança de outra família não entra.
+    const outsider = h.child()
+    await licensed(outsider)
+    expect(
+      (
+        await h.call(
+          h.studentHeaders(outsider),
+          'POST',
+          `/members/shared-learning-sessions/${sessionId}/join`,
+          {
+            operationId: randomUUID(),
+            libraryLicenseId: randomUUID(),
+          },
+        )
+      ).status,
+    ).toBe(404)
+    const joinA = await h.call(
+      h.studentHeaders(ana),
+      'POST',
+      `/members/shared-learning-sessions/${sessionId}/join`,
+      {
+        operationId: randomUUID(),
+        libraryLicenseId: anaLicense,
+      },
+    )
+    const joinB = await h.call(
+      h.studentHeaders(bia),
+      'POST',
+      `/members/shared-learning-sessions/${sessionId}/join`,
+      {
+        operationId: randomUUID(),
+        libraryLicenseId: biaLicense,
+      },
+    )
+    const a = attemptOf(joinA.body)
+    const b = attemptOf(joinB.body)
+    expect(a.id).not.toBe(b.id)
+    // Ana salva (vez dela); a conferência do artefato vale para as duas.
+    expect((await save(ana, a.id, PASSING_PROJECT, 0)).status).toBe(200)
+    await verify(bia, b.id, 1, PASSING_PROJECT)
+    await play(bia, b.id, 1)
+    const biaNow = attemptOf((await get(bia, b.id)).body)
+    const biaEarly = await complete(bia, b.id, biaNow.version)
+    expect(biaEarly.status).toBe(422)
+    // Bia muda o projeto na vez dela: a partida da Ana na revisão 1 deixa de valer.
+    await play(ana, a.id, 1)
+    const changed = {
+      blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }, { type: 'sz_frame_start' }] } },
+    }
+    expect((await save(bia, b.id, changed, 1)).status).toBe(200)
+    const anaNow = attemptOf((await get(ana, a.id)).body)
+    expect((await complete(ana, a.id, anaNow.version)).status).toBe(422)
+    await verify(ana, a.id, 2, changed)
+    await play(ana, a.id, 2)
+    await play(bia, b.id, 2)
+    expect((await complete(ana, a.id, anaNow.version)).status).toBe(200)
+    expect((await complete(bia, b.id, biaNow.version)).status).toBe(200)
+    const writers = await h.db
+      .select({
+        writer: attemptProjectRevisions.writerProfileId,
+        revision: attemptProjectRevisions.revision,
+      })
+      .from(attemptProjectRevisions)
+      .where(eq(attemptProjectRevisions.sharedSessionId, sessionId))
+    expect(writers.map((row) => row.writer).sort()).toEqual([ana.profileId, bia.profileId].sort())
+    const listed = await h.call(
+      h.parentHeaders(parent),
+      'GET',
+      `/members/parents/children/${ana.profileId}/shared-learning-sessions`,
+    )
+    expect(listed.status).toBe(200)
+  })
+
+  test('Jornada: a execução própria é uma por perfil e curso e fixa o manifesto', async () => {
+    const kid = h.child()
+    const other = h.child()
+    const courseId = randomUUID()
+    h.journeyCourses.set(courseId, [randomUUID(), randomUUID()])
+    const resolve = (who: Child, selection: unknown = { kind: 'self_directed' }) =>
+      h.call(h.studentHeaders(who), 'POST', '/members/journey-executions', { courseId, selection })
+    const first = await resolve(kid)
+    const second = await resolve(kid)
+    expect(first.status).toBe(200)
+    const execution = first.body.execution as { id: string; coursePublicationRevisionId: string }
+    expect((second.body.execution as { id: string }).id).toBe(execution.id)
+    expect((first.body.manifest as unknown[]).length).toBe(2)
+    const theirs = await resolve(other)
+    expect((theirs.body.execution as { id: string }).id).not.toBe(execution.id)
+    expect(
+      (await h.call(h.studentHeaders(other), 'GET', `/members/journey-executions/${execution.id}`))
+        .status,
+    ).toBe(404)
+    const assignment = await resolve(kid, { kind: 'assignment', recipientId: randomUUID() })
+    expect(assignment.status).toBe(503)
+    expect(assignment.body.error?.code).toBe('ACTIVITY_ORIGIN_UNAVAILABLE')
+  })
+})

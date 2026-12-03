@@ -1,0 +1,356 @@
+import { randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import {
+  AccessIdentityRequestSchema,
+  AccessIdentityScopeSchema,
+} from '@sistemazero/core/access-rights'
+import {
+  GuardianAuthorizationDecisionSchema,
+  GuardianAuthorizationRequestSchema,
+  LearnerProfileActorSchema,
+} from '@sistemazero/core/family-identity'
+import { LearnerStorageScopeSchema } from '@sistemazero/core/learning-identity'
+import { createLogger, type Logger } from '@sistemazero/core/logging'
+import { evaluateStudioSectionObjectives } from '@sistemazero/studio/server-project-checks'
+import { Elysia } from 'elysia'
+import { createAccessRights } from '../../src/access-rights.composition'
+import { createActivityPlayer } from '../../src/activity-player.composition'
+import type {
+  ActivityObjectiveEvaluator,
+  ActivityRuleSource,
+} from '../../src/application/activity-attempts/activity-attempt.service'
+import { ActivityLearnerService } from '../../src/application/activity-library/activity-learner.service'
+import { ResolveLearnerExecutionService } from '../../src/application/learning/resolve-learner-execution.service'
+import { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
+import { UsageTimeService } from '../../src/application/usage-time/usage-time.service'
+import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
+import { createGuardianAuthorizationHttpGateway } from '../../src/infrastructure/gateways/guardian-authorization-http.gateway'
+import { createLearnerStorageHttpGateway } from '../../src/infrastructure/gateways/learner-storage-http.gateway'
+import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleParentControlsRepository } from '../../src/infrastructure/persistence/drizzle/parent-controls.repository'
+import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { createLearnerSubjectFactory } from '../../src/interfaces/http/learner-subject'
+import { accessRightsInternalRoutes } from '../../src/interfaces/http/routes/access-rights-internal.routes'
+import { activityPlayerRoutes } from '../../src/interfaces/http/routes/activity-player.routes'
+import { openAccessRightsDatabase } from '../db/access-rights-database'
+import { activityLibraryFixture } from './activity-library-fixture'
+
+const AUTH_TOKEN = 'p111-auth-token-0123456789'
+const RIGHTS_TOKEN = 'p111-rights-token-0123456789'
+export const P111_INTERNAL_TOKEN = 'p111-members-internal-0123'
+const DAY = 86_400_000
+
+/**
+ * Até a coordenação passar o ordinal da migration (pedido F1), o DDL das tabelas da P1-11 é
+ * gerado FORA do repositório e aplicado só no banco descartável local por esta variável. No CI,
+ * as migrations oficiais já trazem as tabelas e a variável não existe. Remover com a migration.
+ */
+async function applyLocalDdl(connection: DbConnection) {
+  const [{ exists }] = await connection.sql<{ exists: boolean }[]>`
+    select to_regclass('members.activity_attempts') is not null as exists`
+  if (exists) return
+  const file = process.env.P111_LOCAL_DDL
+  if (!file) throw new Error('Tabelas da P1-11 ausentes: falta a migration oficial.')
+  for (const statement of readFileSync(file, 'utf-8').split('--> statement-breakpoint'))
+    if (statement.trim()) await connection.sql.unsafe(statement)
+}
+
+/** Regra executável do critério `p110-rule` (dublê rotulado do pedido F3: a convenção do ruleRef). */
+export const P111_RULES: ActivityRuleSource = {
+  resolve: async ({ ruleRef }) =>
+    ruleRef === 'p110-rule'
+      ? [{ id: 'inicio', rule: { type: 'usesBlock', blockType: 'sz_frame_start' } }]
+      : null,
+}
+/** Projeto que cumpre a regra e o que não cumpre (avaliador real de estrutura do Estúdio). */
+export const PASSING_PROJECT = { blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }] } } }
+export const FAILING_PROJECT = { blocksState: { blocks: { blocks: [] } } }
+
+export type Child = Readonly<{ profileId: string; userId: string; sessionId: string }>
+export type Parent = Readonly<{ userId: string; sessionId: string }>
+
+/**
+ * Harness da P1-11 sobre PostgreSQL real com as migrations oficiais: autoria real da P1-10,
+ * decisão e continuidade reais da P1-03 (concessões gravadas pela rota interna) e o avaliador real
+ * de estrutura do Estúdio. Dublês rotulados: o Auth (sessão de estudo, identidade de acesso e
+ * guarda, validados pelos schemas do Core), a regra do `ruleRef` (F3) e a queda do executor.
+ */
+export async function openActivityPlayerHarness(options: { logger?: Logger } = {}) {
+  const database = await openAccessRightsDatabase()
+  await applyLocalDdl(database.connection)
+  const db = database.connection.db
+  let now = new Date()
+  const clock = () => now
+  const state = {
+    authDown: false,
+    evaluatorDown: false,
+    families: new Map<string, string>(),
+    guardians: new Map<string, Set<string>>(),
+  }
+  const auth = Bun.serve({
+    port: 0,
+    async fetch(request) {
+      if (request.headers.get('x-internal-token') !== AUTH_TOKEN)
+        return new Response(null, { status: 401 })
+      if (state.authDown) return new Response(null, { status: 503 })
+      const url = new URL(request.url)
+      const at = clock().getTime()
+      if (url.pathname === '/auth/internal/learner-storage') {
+        const actor = LearnerProfileActorSchema.parse(await request.json())
+        return Response.json(
+          LearnerStorageScopeSchema.parse({
+            state: 'resolved',
+            actor,
+            verifiedActor: {
+              actorId: actor.userId,
+              sessionId: actor.sessionId,
+              familyId: state.families.get(actor.profileId) ?? null,
+              kind: 'learner',
+              effectiveProfileId: actor.profileId,
+              supportCaseId: null,
+              authorizationVersion: 1,
+            },
+            identity: {
+              kind: 'learner_profile',
+              profileId: actor.profileId,
+              creatorAccountSnapshotId: actor.userId,
+            },
+            authorizationVersion: 1,
+            checkedAt: new Date(at).toISOString(),
+            validUntil: new Date(at + 2_000).toISOString(),
+          }),
+        )
+      }
+      if (url.pathname === '/auth/internal/access-identity') {
+        const body = AccessIdentityRequestSchema.parse(await request.json())
+        return Response.json(
+          AccessIdentityScopeSchema.parse({
+            profileId: body.profileId,
+            admission: 'ready',
+            actorAllowed: true,
+            authorizationVersion: 1,
+            validUntil: new Date(at + 2_000).toISOString(),
+          }),
+        )
+      }
+      if (url.pathname === '/auth/internal/guardian-authorization') {
+        const body = GuardianAuthorizationRequestSchema.parse(await request.json())
+        const allowed = state.guardians.get(body.actor.userId)?.has(body.profileId) ?? false
+        return Response.json(
+          GuardianAuthorizationDecisionSchema.parse({
+            ...body,
+            allowed,
+            authorizationVersion: allowed ? 3 : null,
+            validUntil: new Date(at + 1_000).toISOString(),
+          }),
+        )
+      }
+      return new Response(null, { status: 404 })
+    },
+  })
+  const authUrl = `http://127.0.0.1:${auth.port}`
+  const logger = options.logger ?? createLogger({ level: 'error' })
+  const parentControls = new ParentControlsService(
+    new DrizzleParentControlsRepository(db, clock),
+    clock,
+  )
+  const accessRights = createAccessRights({
+    db,
+    env: {
+      AUTH_BASE_URL: authUrl,
+      AUTH_INTERNAL_TOKEN: AUTH_TOKEN,
+      MEMBERS_ACCESS_RIGHTS_TOKEN: RIGHTS_TOKEN,
+      ACCESS_SHADOW_SAMPLE_RATE: 0,
+    },
+    clock,
+    logger,
+    parentControls,
+    usage: new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock),
+  })
+  const rights = new Elysia().use(accessRightsInternalRoutes(accessRights.internalRoutes))
+  const libraryRepo = new DrizzleActivityLibraryRepository(db, clock)
+  const author = randomUUID(),
+    reviewer = randomUUID()
+  const authoring = activityLibraryFixture(libraryRepo, { author, reviewer })
+  const learnerSubject = createLearnerSubjectFactory({
+    internalToken: P111_INTERNAL_TOKEN,
+    learner: new ResolveLearnerExecutionService(
+      createLearnerStorageHttpGateway({ baseUrl: authUrl, internalToken: AUTH_TOKEN, clock }),
+    ),
+    clock,
+  })
+  const evaluator: ActivityObjectiveEvaluator = {
+    async evaluateObjectives(input) {
+      if (state.evaluatorDown) throw new Error('Executor fora do ar')
+      const evaluation = evaluateStudioSectionObjectives(input.checks, input.project)
+      return {
+        results: evaluation.results.map((item) => ({ id: item.checkId, passed: item.passed })),
+        passed: evaluation.passed,
+      }
+    },
+  }
+  const journeyCourses = new Map<string, string[]>()
+  const player = createActivityPlayer({
+    db,
+    env: { INTERNAL_API_TOKEN: P111_INTERNAL_TOKEN },
+    clock,
+    logger,
+    access: accessRights.learner,
+    continuity: accessRights.continuity,
+    coverage: accessRights.guardianCoverage,
+    reader: new ActivityLearnerService({ access: accessRights.learner, repository: libraryRepo }),
+    evaluator,
+    rules: P111_RULES,
+    // Jornada: o acesso de curso é o das aulas (coberto pelas provas delas); aqui um dublê rotulado.
+    courses: {
+      findOutline: async (courseId) => [
+        {
+          lessons: (journeyCourses.get(courseId) ?? []).map((id) => ({ id })),
+        } as never,
+      ],
+    },
+    structures: { getStructure: async () => ({ revision: 'estrutura-1', sections: [] }) },
+    courseAccess: {
+      requireById: async (_account, courseId) => {
+        if (!journeyCourses.has(courseId)) throw new Error('Curso sem acesso')
+        return {} as never
+      },
+    },
+    guardianAuthority: createGuardianAuthorizationHttpGateway({
+      baseUrl: authUrl,
+      internalToken: AUTH_TOKEN,
+    }),
+    learnerSubject,
+  })
+  const app = new Elysia()
+    .onError(({ code, error, set }) => {
+      const { status, body } = buildErrorResponse({ code, error, logger })
+      set.status = status
+      return body
+    })
+    .use(activityPlayerRoutes(player.httpDeps.activityPlayer))
+
+  /** Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. */
+  async function grantLibrary(libraryId: string, profileId: string, endsInDays = 30) {
+    const ref = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
+    const beneficiary = { kind: 'profile' as const, profileId }
+    const command: AccessSourceCommand = {
+      operationId: randomUUID(),
+      expectedVersion: 0,
+      source: ref,
+      beneficiary,
+      profileCapacity: null,
+      state: 'confirmed',
+      grants: [
+        {
+          id: randomUUID(),
+          beneficiary,
+          source: ref,
+          resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+          actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
+          startsAt: new Date(clock().getTime() - 60_000).toISOString(),
+          endsAt: new Date(clock().getTime() + endsInDays * DAY).toISOString(),
+          policyVersion: 'p111-probe-v1',
+          status: 'active',
+        },
+      ],
+    }
+    const response = await rights.handle(
+      new Request('http://members.test/members/internal/access/sources', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-access-rights-token': RIGHTS_TOKEN },
+        body: JSON.stringify(command),
+      }),
+    )
+    if (response.status !== 200)
+      throw new Error(`Concessão recusada: ${response.status} ${await response.text()}`)
+  }
+
+  /** Criança de uma família (a sessão de estudo atesta a família). */
+  function child(familyId: string = randomUUID()): Child {
+    const kid = { profileId: randomUUID(), userId: randomUUID(), sessionId: randomUUID() }
+    state.families.set(kid.profileId, familyId)
+    return kid
+  }
+
+  function parentOf(...children: Child[]): Parent {
+    const parent = { userId: randomUUID(), sessionId: randomUUID() }
+    state.guardians.set(parent.userId, new Set(children.map((kid) => kid.profileId)))
+    return parent
+  }
+
+  /** Cabeçalhos confiáveis que a borda injeta na sessão de estudo. */
+  const studentHeaders = (kid: Child): Record<string, string> => ({
+    'x-internal-token': P111_INTERNAL_TOKEN,
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'student',
+    'x-auth-kids-session-id': kid.sessionId,
+    'x-auth-user-id': kid.profileId,
+    'x-auth-account-id': kid.userId,
+    'content-type': 'application/json',
+  })
+  const parentHeaders = (parent: Parent): Record<string, string> => ({
+    'x-internal-token': P111_INTERNAL_TOKEN,
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'parent',
+    'x-auth-user-id': parent.userId,
+    'x-auth-kids-session-id': parent.sessionId,
+    'content-type': 'application/json',
+  })
+
+  async function call(
+    headers: Record<string, string>,
+    method: string,
+    path: string,
+    body?: unknown,
+  ): Promise<{
+    status: number
+    body: Record<string, unknown> & { error?: { code: string; message: string } }
+  }> {
+    const response = await app.handle(
+      new Request(`http://members.test${path}`, {
+        method,
+        headers,
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
+    )
+    const text = await response.text()
+    return { status: response.status, body: text ? JSON.parse(text) : {} }
+  }
+
+  /** Subject do serviço (mesmo caminho das rotas) para chamadas diretas. */
+  const input = (kid: Child) => ({
+    subject: learnerSubject(studentHeaders(kid)),
+    actor: { userId: kid.profileId },
+  })
+
+  return {
+    database,
+    db,
+    state,
+    player,
+    app,
+    authoring,
+    author,
+    libraryRepo,
+    journeyCourses,
+    setNow: (value: Date) => {
+      now = value
+    },
+    now: clock,
+    grantLibrary,
+    child,
+    parentOf,
+    studentHeaders,
+    parentHeaders,
+    call,
+    input,
+    async close() {
+      auth.stop(true)
+      await database.close()
+    },
+  }
+}
+export type ActivityPlayerHarness = Awaited<ReturnType<typeof openActivityPlayerHarness>>

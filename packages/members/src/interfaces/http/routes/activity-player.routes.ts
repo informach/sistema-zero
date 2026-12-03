@@ -1,0 +1,223 @@
+import { ValidationError } from '@sistemazero/core/errors'
+import { UnauthorizedError } from '@sistemazero/core/http'
+import { Elysia, t } from 'elysia'
+import type {
+  ActivityAttemptService,
+  ActivityLearnerInput,
+} from '../../../application/activity-attempts/activity-attempt.service'
+import type { ActivityLearnerService } from '../../../application/activity-library/activity-learner.service'
+import type { JourneyExecutionService } from '../../../application/journey-executions/journey-execution.service'
+import type { SharedLearningService } from '../../../application/shared-learning/shared-learning.service'
+import { assertInternalCaller, resolveUserId } from '../auth'
+import type { LearnerSubjectFactory } from '../learner-subject'
+import { resolveParentActor } from '../parent-actor'
+
+export interface ActivityPlayerRoutesDeps {
+  attempts: ActivityAttemptService
+  /** Ficha da atividade (P1-10), com a decisão de acesso por pedido. */
+  reader: Pick<ActivityLearnerService, 'read'>
+  journeys: JourneyExecutionService
+  shared: SharedLearningService
+  learnerSubject: LearnerSubjectFactory
+  internalToken: string | undefined
+}
+
+type Headers = Record<string, string | undefined>
+const Uuid = t.String({ format: 'uuid' })
+/** Corpo validado no serviço pelo schema estrito do Core (campo estranho = 400). */
+const Body = t.Unknown()
+const Sha = t.String({ pattern: '^[0-9a-f]{64}$' })
+
+function learnerInput(headers: Headers, subject: LearnerSubjectFactory): ActivityLearnerInput {
+  return { subject: subject(headers), actor: { userId: resolveUserId(headers) } }
+}
+
+/** Dois perfis para as opções da dupla: `?profileIds=a,b`. */
+function pairOf(value: string | undefined) {
+  const ids = (value ?? '').split(',').filter(Boolean)
+  if (ids.length !== 2 || ids.some((id) => !/^[0-9a-f-]{36}$/i.test(id)))
+    throw new ValidationError('Escolha duas crianças.')
+  return ids
+}
+
+/**
+ * P1-11: player de atividades (criança), dupla (responsável e criança) e execução da Jornada.
+ * Identidade só dos cabeçalhos confiáveis da borda; o corpo nunca informa perfil, família,
+ * licença aceita sem conferência, resultado ou autoria.
+ */
+export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
+  const learner = (headers: Headers) => learnerInput(headers, deps.learnerSubject)
+  return (
+    new Elysia({ name: 'activity-player' })
+      .onRequest(({ set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+      })
+      .onTransform(({ headers }) => {
+        if (!deps.internalToken?.trim())
+          throw new UnauthorizedError('Origem interna não configurada.')
+        assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      })
+      // ── Bibliotecas e fichas ──────────────────────────────────────────────────────────
+      .get('/members/activity-libraries', ({ headers }) =>
+        deps.attempts.libraries(learner(headers)),
+      )
+      .get(
+        '/members/activity-libraries/:libraryId/activities',
+        ({ headers, params }) => deps.attempts.activities(learner(headers), params.libraryId),
+        { params: t.Object({ libraryId: Uuid }) },
+      )
+      .get(
+        '/members/activities/:activityId/revisions/:revisionId',
+        async ({ headers, params, query }) => {
+          const input = learner(headers)
+          const who = await deps.attempts.learner(input)
+          const revision = await deps.reader.read(
+            who.actor,
+            params.revisionId,
+            query.variantId ?? null,
+          )
+          if (revision.activityId !== params.activityId)
+            throw new ValidationError('Atividade e versão não combinam.')
+          return revision
+        },
+        {
+          params: t.Object({ activityId: Uuid, revisionId: Uuid }),
+          query: t.Object({ variantId: t.Optional(Uuid) }, { additionalProperties: false }),
+        },
+      )
+      // ── Tentativas ────────────────────────────────────────────────────────────────────
+      .get('/members/activity-attempts', ({ headers }) => deps.attempts.list(learner(headers)))
+      .post(
+        '/members/activity-attempts',
+        ({ headers, body }) => deps.attempts.start(learner(headers), body),
+        { body: Body },
+      )
+      .get(
+        '/members/activity-attempts/:attemptId',
+        ({ headers, params }) => deps.attempts.get(learner(headers), params.attemptId),
+        { params: t.Object({ attemptId: Uuid }) },
+      )
+      .post(
+        '/members/activity-attempts/:attemptId/:action',
+        ({ headers, params, body }) => {
+          const input = learner(headers)
+          switch (params.action) {
+            case 'pause':
+              return deps.attempts.pause(input, params.attemptId, body)
+            case 'resume':
+              return deps.attempts.resume(input, params.attemptId, body)
+            case 'restarts':
+              return deps.attempts.restart(input, params.attemptId, body)
+            case 'variant-successors':
+              return deps.attempts.variantSuccessor(input, params.attemptId, body)
+            case 'verifications':
+              return deps.attempts.verify(input, params.attemptId, body)
+            case 'participation-records':
+              return deps.attempts.recordParticipation(input, params.attemptId, body)
+            case 'complete':
+              return deps.attempts.complete(input, params.attemptId, body)
+            default:
+              throw new ValidationError('Ação desconhecida.')
+          }
+        },
+        {
+          params: t.Object({
+            attemptId: Uuid,
+            action: t.Union([
+              t.Literal('pause'),
+              t.Literal('resume'),
+              t.Literal('restarts'),
+              t.Literal('variant-successors'),
+              t.Literal('verifications'),
+              t.Literal('participation-records'),
+              t.Literal('complete'),
+            ]),
+          }),
+          body: Body,
+        },
+      )
+      .get(
+        '/members/activity-attempts/:attemptId/projects/:stepId',
+        ({ headers, params }) =>
+          deps.attempts.projectSource(learner(headers), params.attemptId, params.stepId),
+        { params: t.Object({ attemptId: Uuid, stepId: Uuid }) },
+      )
+      .get(
+        '/members/activity-attempts/:attemptId/projects/:stepId/key/:sha256',
+        ({ headers, params }) =>
+          deps.attempts.projectKey(
+            learner(headers),
+            params.attemptId,
+            params.stepId,
+            params.sha256,
+          ),
+        { params: t.Object({ attemptId: Uuid, stepId: Uuid, sha256: Sha }) },
+      )
+      .post(
+        '/members/activity-attempts/:attemptId/projects/:stepId',
+        ({ headers, params, body }) =>
+          deps.attempts.commitProject(learner(headers), params.attemptId, params.stepId, body),
+        { params: t.Object({ attemptId: Uuid, stepId: Uuid }), body: Body },
+      )
+      .get(
+        '/members/activity-attempts/:attemptId/materials/:materialId',
+        ({ headers, params }) =>
+          deps.attempts.material(learner(headers), params.attemptId, params.materialId),
+        {
+          params: t.Object({
+            attemptId: Uuid,
+            materialId: t.String({ minLength: 1, maxLength: 200, pattern: '^\\S+$' }),
+          }),
+        },
+      )
+      // ── Jornada ───────────────────────────────────────────────────────────────────────
+      .post(
+        '/members/journey-executions',
+        ({ headers, body }) => deps.journeys.resolve(learner(headers), body),
+        { body: Body },
+      )
+      .get(
+        '/members/journey-executions/:executionId',
+        ({ headers, params }) => deps.journeys.get(learner(headers), params.executionId),
+        { params: t.Object({ executionId: Uuid }) },
+      )
+      // ── Dupla: criança ────────────────────────────────────────────────────────────────
+      .get('/members/shared-learning-sessions/mine', ({ headers }) =>
+        deps.shared.mine(learner(headers)),
+      )
+      .post(
+        '/members/shared-learning-sessions/:sessionId/join',
+        ({ headers, params, body }) => deps.shared.join(learner(headers), params.sessionId, body),
+        { params: t.Object({ sessionId: Uuid }), body: Body },
+      )
+      // ── Dupla: responsável ────────────────────────────────────────────────────────────
+      .get(
+        '/members/parents/shared-learning-options',
+        ({ headers, query }) =>
+          deps.shared.options(resolveParentActor(headers), pairOf(query.profileIds)),
+        { query: t.Object({ profileIds: t.String() }, { additionalProperties: false }) },
+      )
+      .post(
+        '/members/parents/shared-learning-sessions',
+        ({ headers, body }) => deps.shared.create(resolveParentActor(headers), body),
+        { body: Body },
+      )
+      .post(
+        '/members/parents/shared-learning-sessions/:sessionId/participants/:profileId/withdraw',
+        ({ headers, params, body }) =>
+          deps.shared.withdraw(
+            resolveParentActor(headers),
+            params.sessionId,
+            params.profileId,
+            body,
+          ),
+        { params: t.Object({ sessionId: Uuid, profileId: Uuid }), body: Body },
+      )
+      .get(
+        '/members/parents/children/:profileId/shared-learning-sessions',
+        ({ headers, params }) =>
+          deps.shared.listForGuardian(resolveParentActor(headers), params.profileId),
+        { params: t.Object({ profileId: Uuid }) },
+      )
+  )
+}

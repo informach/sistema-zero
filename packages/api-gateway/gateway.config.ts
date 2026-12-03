@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/zappy'
 import { accessRightsGatewayRoutes } from './src/infrastructure/config/access-rights-routes'
 import { activityLibraryGatewayRoutes } from './src/infrastructure/config/activity-library-routes'
+import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activity-player-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
@@ -1734,6 +1735,7 @@ const config: GatewayConfigInput = {
     ...accessRightsGatewayRoutes(membersInternalTransforms),
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
+    ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),

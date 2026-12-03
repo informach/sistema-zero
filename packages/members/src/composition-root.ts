@@ -1477,6 +1477,23 @@ export async function createApplication(env: Env): Promise<Application> {
     guardianAuthority,
     learnerSubject,
   })
+  // P1-11: player de atividades, dupla e Jornada (módulo próprio; ver activity-player.composition.ts).
+  const activityPlayer = createActivityPlayer({
+    db,
+    env,
+    clock,
+    logger,
+    access: accessRights.learner,
+    continuity: accessRights.continuity,
+    coverage: accessRights.guardianCoverage,
+    reader: activityLibrary.learner,
+    evaluator: sectionProgression,
+    courses,
+    structures: learningRepository,
+    courseAccess: checkAccess,
+    guardianAuthority,
+    learnerSubject,
+  })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyProfileSources = new FamilyProfileSourcesService(
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
@@ -1519,6 +1536,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ...learningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
     ...activityLibrary.httpDeps,
+    ...activityPlayer.httpDeps,
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
         ? {
@@ -2119,6 +2137,7 @@ export async function createApplication(env: Env): Promise<Application> {
 
 import { accessRightsHttpDeps, createAccessRights } from './access-rights.composition'
 import { createActivityLibrary } from './activity-library.composition'
+import { createActivityPlayer } from './activity-player.composition'
 import { GalleryDeliveryService } from './application/learning/gallery-delivery.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'

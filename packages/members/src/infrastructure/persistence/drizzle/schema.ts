@@ -5873,6 +5873,279 @@ export const helpRouteEvents = members.table(
   ],
 )
 
+// ── P1-11: player de atividades e execução contextual da Jornada ─────────────────────────────
+
+/**
+ * P1-11: dupla da família (irmãos no mesmo aparelho). O responsável cria com a autorização
+ * atual do Auth para os dois perfis; cada criança entra pela própria sessão de estudo e ganha a
+ * própria tentativa. Revisão e variante ficam fixadas na criação.
+ */
+export const sharedLearningSessions = members.table(
+  'shared_learning_sessions',
+  {
+    id: uuid('id').primaryKey(),
+    /** Fixada quando a primeira criança entra; a segunda precisa ser da mesma família. */
+    familyId: uuid('family_id'),
+    createdByAccountId: uuid('created_by_account_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    state: text('state').notNull(),
+    operatorProfileId: uuid('operator_profile_id'),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('shared_learning_sessions_operation_uq').on(t.createdByAccountId, t.operationId),
+    check('shared_learning_sessions_state_check', sql`${t.state} in ('open', 'closed')`),
+    check(
+      'shared_learning_sessions_hash_check',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.version} >= 1`,
+    ),
+    index('shared_learning_sessions_family_idx').on(t.familyId, t.state, t.createdAt),
+  ],
+)
+
+/**
+ * P1-11: tentativa de atividade de biblioteca. Fixa revisão, variante, origem e a política de
+ * conclusão derivada da variante; nunca muda de variante. Biblioteca não gera XP: nenhuma coluna
+ * de prêmio existe aqui.
+ */
+export const activityAttempts = members.table(
+  'activity_attempts',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    /** Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). */
+    creatorAccountId: uuid('creator_account_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    libraryId: uuid('library_id').notNull(),
+    activityId: uuid('activity_id').notNull(),
+    revisionId: uuid('revision_id').notNull(),
+    variantId: uuid('variant_id').notNull(),
+    originKind: text('origin_kind').notNull(),
+    origin: jsonb('origin').$type<Record<string, unknown>>().notNull(),
+    libraryLicenseId: uuid('library_license_id').notNull(),
+    policy: jsonb('policy').$type<Record<string, unknown>>().notNull(),
+    state: text('state').notNull(),
+    version: integer('version').notNull().default(1),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    completionMode: text('completion_mode'),
+    closedReason: text('closed_reason'),
+    predecessorAttemptId: uuid('predecessor_attempt_id').references(
+      (): AnyPgColumn => activityAttempts.id,
+      { onDelete: 'restrict' },
+    ),
+    sharedSessionId: uuid('shared_session_id').references(() => sharedLearningSessions.id, {
+      onDelete: 'restrict',
+    }),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'activity_attempts_state_check',
+      sql`${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review', 'completed', 'closed_pending_validation', 'abandoned', 'blocked_by_policy')`,
+    ),
+    check(
+      'activity_attempts_completion_check',
+      sql`(${t.state} = 'completed') = (${t.completedAt} is not null) and (${t.state} = 'completed') = (${t.completionMode} is not null) and (${t.completionMode} is null or ${t.completionMode} in ('independent', 'with_support'))`,
+    ),
+    check(
+      'activity_attempts_origin_check',
+      sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment') and ${t.origin} ->> 'kind' = ${t.originKind}`,
+    ),
+    check(
+      'activity_attempts_closed_check',
+      sql`(${t.state} in ('abandoned', 'blocked_by_policy', 'closed_pending_validation')) = (${t.closedReason} is not null)`,
+    ),
+    check('activity_attempts_version_check', sql`${t.version} >= 1`),
+    check(
+      'activity_attempts_predecessor_check',
+      sql`${t.predecessorAttemptId} is null or ${t.predecessorAttemptId} <> ${t.id}`,
+    ),
+    // Uma tentativa aberta por perfil e atividade fora da dupla; na dupla, uma por sessão.
+    uniqueIndex('activity_attempts_open_solo_uq')
+      .on(t.profileId, t.activityId)
+      .where(
+        sql`${t.sharedSessionId} is null and ${t.state} in ('created', 'in_progress', 'paused', 'ready_for_review')`,
+      ),
+    uniqueIndex('activity_attempts_shared_uq')
+      .on(t.profileId, t.sharedSessionId)
+      .where(sql`${t.sharedSessionId} is not null`),
+    index('activity_attempts_profile_idx').on(t.profileId, t.state, t.updatedAt),
+  ],
+)
+
+/** P1-11: participantes da dupla, com a tentativa própria de cada criança. */
+export const sharedLearningParticipants = members.table(
+  'shared_learning_participants',
+  {
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => sharedLearningSessions.id, { onDelete: 'restrict' }),
+    profileId: uuid('profile_id').notNull(),
+    position: smallint('position').notNull(),
+    attemptId: uuid('attempt_id').references(() => activityAttempts.id, { onDelete: 'restrict' }),
+    status: text('status').notNull(),
+    /** Versão da autorização do Auth usada pelo responsável ao criar a dupla. */
+    authorizationVersion: integer('authorization_version').notNull(),
+    joinedAt: timestamp('joined_at', { withTimezone: true }),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ name: 'shared_learning_participants_pk', columns: [t.sessionId, t.profileId] }),
+    unique('shared_learning_participants_position_uq').on(t.sessionId, t.position),
+    check('shared_learning_participants_position_check', sql`${t.position} in (0, 1)`),
+    check(
+      'shared_learning_participants_status_check',
+      sql`${t.status} in ('invited', 'active', 'withdrawn') and (${t.status} = 'active') <= (${t.attemptId} is not null) and (${t.status} = 'withdrawn') = (${t.withdrawnAt} is not null)`,
+    ),
+    index('shared_learning_participants_profile_idx').on(t.profileId, t.status),
+  ],
+)
+
+/**
+ * P1-11: revisão salva de um projeto da tentativa (ou da dupla). Os bytes ficam no bucket
+ * privado pela chave derivada do conteúdo; aqui ficam hash, tamanho e quem salvou.
+ */
+export const attemptProjectRevisions = members.table(
+  'attempt_project_revisions',
+  {
+    id: uuid('id').primaryKey(),
+    attemptId: uuid('attempt_id').references(() => activityAttempts.id, { onDelete: 'restrict' }),
+    sharedSessionId: uuid('shared_session_id').references(() => sharedLearningSessions.id, {
+      onDelete: 'restrict',
+    }),
+    stepId: uuid('step_id').notNull(),
+    revision: integer('revision').notNull(),
+    sha256: varchar('sha256', { length: 64 }).notNull(),
+    bytes: integer('bytes').notNull(),
+    storageKey: text('storage_key').notNull(),
+    writerProfileId: uuid('writer_profile_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'attempt_project_revisions_owner_check',
+      sql`(${t.attemptId} is null) <> (${t.sharedSessionId} is null)`,
+    ),
+    check(
+      'attempt_project_revisions_values_check',
+      sql`${t.revision} >= 1 and ${t.sha256} ~ '^[0-9a-f]{64}$' and ${t.bytes} between 2 and 2097152`,
+    ),
+    uniqueIndex('attempt_project_revisions_attempt_uq')
+      .on(t.attemptId, t.stepId, t.revision)
+      .where(sql`${t.attemptId} is not null`),
+    uniqueIndex('attempt_project_revisions_shared_uq')
+      .on(t.sharedSessionId, t.stepId, t.revision)
+      .where(sql`${t.sharedSessionId} is not null`),
+  ],
+)
+
+/**
+ * P1-11: evidências da tentativa, só acréscimos. Conferência (`project_check`) vem do avaliador
+ * do servidor; declaração (`participation`) é da criança; confirmação, de quem tem o papel.
+ * Declaração e conferência nunca se confundem.
+ */
+export const participationEvidence = members.table(
+  'participation_evidence',
+  {
+    id: uuid('id').primaryKey(),
+    sequence: bigint('sequence', { mode: 'number' }).generatedAlwaysAsIdentity().notNull(),
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => activityAttempts.id, { onDelete: 'restrict' }),
+    kind: text('kind').notNull(),
+    stepId: uuid('step_id').notNull(),
+    criterionId: uuid('criterion_id'),
+    projectRevision: integer('project_revision'),
+    projectSha256: varchar('project_sha256', { length: 64 }),
+    result: text('result').notNull(),
+    source: text('source').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    withSupport: boolean('with_support').notNull().default(false),
+    statement: text('statement'),
+    evaluatorRelease: text('evaluator_release'),
+    operationId: uuid('operation_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('participation_evidence_operation_uq').on(t.attemptId, t.operationId, t.criterionId),
+    check(
+      'participation_evidence_kind_check',
+      sql`${t.kind} in ('project_check', 'participation', 'confirmation')`,
+    ),
+    check(
+      'participation_evidence_result_check',
+      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null)`,
+    ),
+    check(
+      'participation_evidence_statement_check',
+      sql`${t.statement} is null or char_length(${t.statement}) <= 2000`,
+    ),
+    index('participation_evidence_attempt_idx').on(t.attemptId, t.sequence),
+  ],
+)
+
+/**
+ * P1-11: replay de cada comando da tentativa. Mesmo `operationId` com o mesmo pedido devolve a
+ * mesma resposta; com outro pedido, conflito.
+ */
+export const activityAttemptOperations = members.table(
+  'activity_attempt_operations',
+  {
+    actorId: uuid('actor_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    kind: text('kind').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    response: jsonb('response').$type<Record<string, unknown>>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'activity_attempt_operations_pk',
+      columns: [t.actorId, t.operationId],
+    }),
+    check('activity_attempt_operations_hash_check', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+  ],
+)
+
+/**
+ * P1-11: execução canônica de um curso por perfil e origem. Na F1 só há estudo próprio, que é o
+ * adaptador do contexto antigo (o progresso segue nas tabelas atuais). O manifesto fixa a
+ * revisão de estrutura de cada aula no início; o id de publicação é derivado dele, porque o
+ * Members ainda não tem entidade de revisão de curso.
+ */
+export const journeyExecutions = members.table(
+  'journey_executions',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    courseId: uuid('course_id').notNull(),
+    originKind: text('origin_kind').notNull(),
+    origin: jsonb('origin').$type<Record<string, unknown>>().notNull(),
+    coursePublicationRevisionId: uuid('course_publication_revision_id').notNull(),
+    manifest: jsonb('manifest').$type<Record<string, unknown>[]>().notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'journey_executions_origin_check',
+      sql`${t.originKind} in ('self_directed', 'course_assignment') and ${t.origin} ->> 'kind' = ${t.originKind} and ${t.version} >= 1`,
+    ),
+    uniqueIndex('journey_executions_self_uq')
+      .on(t.profileId, t.courseId)
+      .where(sql`${t.originKind} = 'self_directed'`),
+  ],
+)
+
 export const schema = {
   learningPreferences,
   learningLessonSubjects,
@@ -5900,6 +6173,13 @@ export const schema = {
   helpRequests,
   helpRoutes,
   helpRouteEvents,
+  sharedLearningSessions,
+  activityAttempts,
+  sharedLearningParticipants,
+  attemptProjectRevisions,
+  participationEvidence,
+  activityAttemptOperations,
+  journeyExecutions,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,
