@@ -72,13 +72,17 @@ test('runtime recusa complemento sem principal e duplicações', () => {
   ).toThrow()
 })
 
-test('não inventa contexto no Mundo 3D antes da integração específica do motor', () => {
-  expect(
-    lifecycleContractForExtensions([{ extensionId: 'world-3d' }]).managedProjectRun,
-  ).toBeUndefined()
-  expect(() =>
-    lifecycleContractForExtensions([{ extensionId: 'world-3d' }, { extensionId: 'multiplayer' }]),
-  ).toThrow('contexto descartável')
+test('o Mundo 3D declara o contexto descartável (MP-38) e recebe o Multiplayer como complemento', () => {
+  const solo = lifecycleContractForExtensions([{ extensionId: 'world-3d' }])
+  expect(solo.managedProjectRun).toBe(true)
+  // O reinício individual continua o leve do motor: o descritor não troca o método.
+  expect(solo.restartMethod).toBe('restart')
+  expect(solo.companions).toBeUndefined()
+  const shared = lifecycleContractForExtensions([
+    { extensionId: 'world-3d' },
+    { extensionId: 'multiplayer' },
+  ])
+  expect(shared.companions?.map((companion) => companion.globalName)).toEqual(['SZMultiplayer'])
 })
 
 test('metadados que omitem conflitos não autorizam duas principais', () => {

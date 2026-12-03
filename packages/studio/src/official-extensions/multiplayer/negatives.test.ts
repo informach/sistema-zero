@@ -211,9 +211,15 @@ describe('composição: complemento sem motor próprio', () => {
         projectName: 'x',
       }),
     ).toThrow()
+    expect(() => lifecycleContractForExtensions([{ extensionId: 'multiplayer' }])).toThrow()
+    // Duas principais continuam recusadas, mesmo quando cada uma aceita o Multiplayer sozinha.
     expect(() =>
-      lifecycleContractForExtensions([{ extensionId: 'world-3d' }, { extensionId: 'multiplayer' }]),
-    ).toThrow('contexto descartável')
+      lifecycleContractForExtensions([
+        { extensionId: 'world-3d' },
+        { extensionId: 'game-3d' },
+        { extensionId: 'multiplayer' },
+      ]),
+    ).toThrow('incompatíveis')
   })
 
   test('o código escrito à mão no modo Código continua compilando como antes', async () => {

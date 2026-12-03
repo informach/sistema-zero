@@ -67,10 +67,13 @@ export const WORLD_3D_LIFECYCLE: RuntimeLifecycleContract = {
   extensionId: 'world-3d',
   globalName: 'SZWorld3D',
   runMethod: 'runProject',
+  // A execução do projeto tem contexto descartável (o runtime traz o gerente e o encerra no
+  // `disposeAll`): timers, quadros e eventos do código gerado acabam junto com a partida.
+  managedProjectRun: true,
   bootMethod: 'start',
-  // "Reiniciar o jogo" é LEVE no Mundo 3D: o jogador volta ao começo e as regras zeram, mas o
-  // mundo (terreno, cidade, natureza) NÃO é reconstruído e o projeto NÃO roda de novo. Por isso
-  // não há `managedProjectRun`: os listeners e laços da partida continuam valendo.
+  // "Reiniciar o jogo" continua LEVE no Mundo 3D: o jogador volta ao começo e as regras zeram,
+  // mas o mundo (terreno, cidade, natureza) NÃO é reconstruído e o projeto NÃO roda de novo. O
+  // contexto da execução segue o mesmo: os listeners e laços da partida continuam valendo.
   restartMethod: 'restart',
   disposeMethod: 'disposeAll',
 }

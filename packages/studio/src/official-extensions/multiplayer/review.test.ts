@@ -177,8 +177,17 @@ describe('revisão da MP-29: nada some, nada é inventado', () => {
       MULTIPLAYER_COMPOSITION_MESSAGE,
     )
     expect(
-      multiplayerCompositionIssue([{ extensionId: 'world-3d' }, { extensionId: 'multiplayer' }]),
+      multiplayerCompositionIssue([
+        { extensionId: 'world-3d' },
+        { extensionId: 'game-3d' },
+        { extensionId: 'multiplayer' },
+      ]),
     ).toBe(MULTIPLAYER_COMPOSITION_MESSAGE)
+    // MP-38: o Mundo 3D oferece o contexto descartável e passa a aceitar o Multiplayer.
+    expect(
+      multiplayerCompositionIssue([{ extensionId: 'world-3d' }, { extensionId: 'multiplayer' }]),
+    ).toBeNull()
+    expect(MULTIPLAYER_COMPOSITION_MESSAGE).toContain('Mundo 3D')
     expect(
       multiplayerCompositionIssue([{ extensionId: 'game-2d' }, { extensionId: 'multiplayer' }]),
     ).toBeNull()
