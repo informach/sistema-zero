@@ -349,14 +349,23 @@ const BUDGETS: readonly {
   // Revisão do lote 4 (mesmo dia): os outros comentários no fim de linha de código também foram
   // para linha própria, e o recado das faíscas diz o que fazer. Medido no Windows: 217_833
   // caracteres, 63_490 gzip; o Linux estimado pela razão medida no CI (0,962): ~61_080.
+  // 03/12, MP-37: APIs de quem HOSPEDA o Jogo 3D Avançado (`runtimeHost.ts`: cena vigente por
+  // execução, avisos de ciclo de vida em fila, pausa de quem hospeda em entrada, telas e câmera,
+  // recomeço, camada de apresentação com instâncias de molde e primitivas, contagem de usos e
+  // custo de modelo, caminho online da física e câmera sobreposta), mais as guardas da revisão
+  // (passo protegido, clone que falha, cena sempre devolvida). Crescimento funcional de ~15 mil
+  // caracteres nas DUAS variantes; sem adaptador, física ou rede copiados no motor; os outros
+  // motores não mudam. Medido no Windows (Bun 1.3.11) e no contêiner oven/bun:1.3.11 sem rede,
+  // com os mesmos bytes (SHA-256 iguais). Recibo: docs/qa/multiplayer/MP-37-payload.json.
   {
     // 22/11 (lote 6 da conclusão: o bloco "Quando entrar na região", pago pela troca do laço de
     // apoio pelo `fisica.apoio` do SDK e pelos comentários de fim de linha levados para linha própria):
     // 217_947 caracteres, gzip Windows 63_470: o bloco coube no teto de antes.
+    // MP-37 medido: 232_924 caracteres; gzip Linux 65_259 / Windows 67_821.
     extension: gameKit3DExtension,
-    maxChars: 217_950,
-    maxGzipBytes: 61_250,
-    maxGzipBytesWindows: 63_550,
+    maxChars: 233_050,
+    maxGzipBytes: 65_400,
+    maxGzipBytesWindows: 67_950,
   },
   // Sem cenário. Medido: 213_058 caracteres; gzip Windows 62_755. Antes de 19/11 (81dfb3d8d):
   // 210_644 / Windows 62_048 (teto 210_700). Mesma natureza: ganchos do cenário na física, na
@@ -367,9 +376,10 @@ const BUDGETS: readonly {
     context: { code: 'SZGameKit3D.setup({ width: 640, height: 360 })' },
     // 21/11 (lote 4): 210_870 caracteres, gzip Windows 61_667 e Linux 59_316 (CI 44932070234;
     // antes 213_058 / 62_755). Revisão do lote 4: 210_202 / Windows 61_269 (Linux ~58_940).
-    maxChars: 210_300,
-    maxGzipBytes: 59_100,
-    maxGzipBytesWindows: 61_400,
+    // MP-37 medido: 225_242 caracteres; gzip Linux 63_126 / Windows 65_581.
+    maxChars: 225_350,
+    maxGzipBytes: 63_250,
+    maxGzipBytesWindows: 65_700,
   },
 ]
 
