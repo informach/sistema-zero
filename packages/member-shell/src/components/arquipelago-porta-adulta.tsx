@@ -105,7 +105,7 @@ export function AvisoAdultoDaFerramenta({
     <div
       role={falhou ? 'alert' : 'status'}
       aria-live="polite"
-      className="absolute inset-0 z-50 grid place-items-center bg-[color-mix(in_oklab,var(--noite)_80%,transparent)] px-4 backdrop-blur-sm"
+      className="absolute inset-0 z-50 grid place-items-center bg-[color-mix(in_oklab,var(--topo)_80%,transparent)] px-4 backdrop-blur-sm"
     >
       <style>{ANIMACOES}</style>
       <Carta>

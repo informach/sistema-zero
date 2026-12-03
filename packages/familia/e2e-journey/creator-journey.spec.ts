@@ -107,9 +107,9 @@ for (const width of [390, 1440])
     })
     await page.goto('/?skin=adult&screen=map&state=pair')
     const stepper = page.getByRole('list', { name: 'Etapas da jornada' })
-    await expect(stepper.locator('a[href^="/cursos/etapa/"]')).toHaveCount(1)
+    await expect(stepper.locator('a[href^="/criar/jornada/etapa/"]')).toHaveCount(1)
     await expect(stepper.getByText('Ainda bloqueada').first()).toBeAttached()
-    await expect(stepper.locator('a[href="/maestrias"]')).toHaveCount(0)
+    await expect(stepper.locator('a[href="/criar/jornada/maestrias"]')).toHaveCount(0)
   })
 
 for (const width of [390, 1440]) {

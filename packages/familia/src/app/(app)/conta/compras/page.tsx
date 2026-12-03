@@ -8,7 +8,7 @@ export default function PurchasesPage() {
   return (
     <>
       <PageBand
-        back={{ href: '/perfil', label: 'Meu perfil' }}
+        back={{ href: '/conta', label: 'Meu perfil' }}
         title="Compras e assinatura"
         lead="O que você comprou, como pagou e a sua assinatura."
       >

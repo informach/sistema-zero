@@ -85,7 +85,7 @@ describe('cabeçalho do Mural adulto para o visitante', () => {
 
   test('a página esconde "Publicar um jogo meu" e o "comente" do visitante', async () => {
     const source = await Bun.file(
-      new URL('../src/app/(app)/mural-dos-criadores-adulto/page.tsx', import.meta.url),
+      new URL('../src/app/(app)/criar/mural/page.tsx', import.meta.url),
     ).text()
     expect(source).toContain('shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult)')
     expect(source).toContain('const visitor = muralVisitor(space)')

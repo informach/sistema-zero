@@ -5,7 +5,7 @@ import { act } from 'react'
 GlobalRegistrator.register({ url: 'https://community.test/' })
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { createRoot } = await import('react-dom/client')
-const { SubscriptionsSection } = await import('../../src/app/(app)/compras/purchases-client')
+const { SubscriptionsSection } = await import('../../src/app/(app)/conta/compras/purchases-client')
 const nativeFetch = globalThis.fetch
 let dispose: (() => Promise<void>) | undefined
 afterEach(async () => {

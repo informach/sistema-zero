@@ -7,7 +7,7 @@ import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-
 
 /** A etapa atual tem página (há cursos por fazer); sem ela, o botão leva a Seu progresso. */
 function hasCurrentStage(lock: ToolLock): boolean {
-  return lock.stageHref?.startsWith('/cursos/etapa/') === true
+  return lock.stageHref?.startsWith('/criar/jornada/etapa/') === true
 }
 
 /** O recado de quem chegou a uma ferramenta fechada, pelo motivo. */
@@ -109,11 +109,11 @@ export function ToolNotice({
                 {hasCurrentStage(lock) ? 'Ver os cursos da etapa' : 'Ver a sua jornada'}
               </Link>
             ) : null}
-            <Link href="/criar" prefetch={false} className="sz-btn-outline">
+            <Link href="/criar/ferramentas" prefetch={false} className="sz-btn-outline">
               Voltar para Criar
             </Link>
           </div>
-          <Link href="/cursos" prefetch={false} className="sz-link">
+          <Link href="/aprender" prefetch={false} className="sz-link">
             Ver os cursos
           </Link>
         </div>
@@ -124,11 +124,11 @@ export function ToolNotice({
             background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 55%, var(--dourado)))`,
           }}
         >
-          <span className="font-(family-name:--font-pixel) text-[2.6rem] text-white uppercase leading-none tracking-[0.12em] [text-shadow:4px_4px_0_rgb(0_0_0/0.35)]">
+          <span className="font-(family-name:--font-rotulo) text-[2.6rem] text-white uppercase leading-none tracking-[0.12em] [text-shadow:4px_4px_0_rgb(0_0_0/0.35)]">
             {name}
           </span>
           {locked ? (
-            <span className="absolute top-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-(--noite)/80 text-(--texto-claro)">
+            <span className="absolute top-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-(--escuro)/80 text-(--texto-claro)">
               <Lock className="size-7" />
             </span>
           ) : null}

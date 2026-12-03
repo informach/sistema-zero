@@ -16,9 +16,9 @@ export const dynamic = 'force-dynamic'
  * resto cai no Mural, de onde vem a maioria dos links).
  */
 const ORIGINS = {
-  mural: { href: '/mural-dos-criadores-adulto', label: 'Voltar para o Mural' },
+  mural: { href: '/criar/mural', label: 'Voltar para o Mural' },
   ranking: { href: '/ranking', label: 'Voltar para o ranking' },
-  perfil: { href: '/perfil', label: 'Voltar para Meu perfil' },
+  perfil: { href: '/conta', label: 'Voltar para Meu perfil' },
 } as const
 
 const NUMBER = new Intl.NumberFormat('pt-BR')
@@ -153,7 +153,7 @@ export default async function AdultPublicProfile({
             <Eye aria-hidden="true" className="mt-0.5 size-6 flex-none text-(--acao-texto)" />
             <p className="m-0">
               É assim que os outros membros veem o seu perfil.{' '}
-              <Link href="/perfil" className="sz-link">
+              <Link href="/conta" className="sz-link">
                 Mudar o que aparece
               </Link>
             </p>

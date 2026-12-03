@@ -8,7 +8,7 @@ import { getSession } from '@/server/session'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Ajuda para entrar · Comunidade Sistema Zero',
+  title: 'Ajuda para entrar',
   robots: { index: false, follow: false },
 }
 

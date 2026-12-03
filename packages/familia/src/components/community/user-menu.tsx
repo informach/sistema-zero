@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronRight, LogOut, Palette, PersonStanding, Receipt, Sofa, Trophy } from 'lucide-react'
+import { ChevronRight, LogOut, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
@@ -9,6 +9,8 @@ import type { SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName, getUserInitials } from '@/lib/user-display'
 import { useAdultGamification } from './gamification-provider'
 import { StageLine, StageRing } from './journey/stage'
+import { FOOTER_ITEMS, type NavItem, PROFILE_LINKS, visibleCommunityNav } from './nav'
+import { UnreadBadge, UnreadDot, unreadLabel } from './recados-badge'
 
 /**
  * A imagem da pessoa na comunidade adulta: a foto do avatar 3D, como no Kids (direção de arte de
@@ -43,19 +45,24 @@ export function PersonAvatar({
 }
 
 /**
- * O menu do perfil (direção de arte de 18/10/2026): nome e e-mail no cabeçalho, Seu progresso (que
- * saiu da barra do topo) com o resumo da gamificação, avatar 3D, espaço 3D, perfil, compras e Sair.
+ * O menu do perfil: nome e e-mail no cabeçalho, Seu progresso com o resumo da gamificação e os
+ * lugares pessoais (`PROFILE_LINKS`: Recados com os não lidos, oficinas, Arquipélago, certificados,
+ * avatar, espaço 3D, compras) e Sair. No celular (`avatar`) ele também leva Conta e Ajuda, que no
+ * computador ficam no pé do menu lateral (proposta Família: "Conta e Ajuda ficam sempre à mão").
  * É um painel que abre e fecha (botão com `aria-expanded`), não um `role="menu"`: sem as setas do
  * padrão de menu, o leitor de tela anunciaria um controle que não responde. Esc fecha e devolve o
  * foco ao botão; clicar fora ou levar o foco para fora (Tab depois de Sair) também fecha.
- * ⚠️ A cor mora em Meu perfil: dois lugares escrevendo o mesmo estado foi como o adulto e o kids
- * divergiram antes.
  */
 export function UserMenu({
   user,
   variant = 'avatar',
+  unread = 0,
+  arquipelagoLiberado = false,
 }: {
   user: SessionUserWithAvatar
+  /** Os recados ainda não lidos (o selo no item Recados e o ponto no botão). */
+  unread?: number
+  arquipelagoLiberado?: boolean
   /** `avatar`: a foto redonda da barra do celular, o painel abre para baixo. `card`: o cartão da
    *  pessoa no pé do menu lateral (foto, nome e etapa), o painel abre para cima. */
   variant?: 'avatar' | 'card'
@@ -102,6 +109,10 @@ export function UserMenu({
   }
 
   const close = () => setOpen(false)
+  const links: readonly NavItem[] = [
+    ...visibleCommunityNav(PROFILE_LINKS, arquipelagoLiberado),
+    ...(variant === 'avatar' ? FOOTER_ITEMS : []),
+  ]
   const item =
     'flex min-h-[calc(3*var(--sz-community-rem,1rem))] w-full items-center gap-3.5 px-5 text-left text-foreground no-underline transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none'
 
@@ -121,7 +132,7 @@ export function UserMenu({
           ref={trigger}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          aria-label={`Menu do perfil de ${name}${stage ? `, ${stageSpokenLabel(stage)}` : ''}`}
+          aria-label={`Menu do perfil de ${name}${stage ? `, ${stageSpokenLabel(stage)}` : ''}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
@@ -129,12 +140,15 @@ export function UserMenu({
             open && 'shadow-[inset_0_0_0_2px_var(--cta)]',
           )}
         >
-          <StageRing badge={stage} dark>
-            <PersonAvatar
-              user={user}
-              className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
-            />
-          </StageRing>
+          <span className="relative flex shrink-0">
+            <StageRing badge={stage} dark>
+              <PersonAvatar
+                user={user}
+                className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
+              />
+            </StageRing>
+            <UnreadDot count={unread} />
+          </span>
           <span className="flex min-w-0 flex-1 flex-col">
             <strong className="truncate text-(--texto-claro) text-[calc(0.9*var(--sz-community-rem,1rem))]">
               {name}
@@ -156,24 +170,27 @@ export function UserMenu({
           ref={trigger}
           type="button"
           onClick={() => setOpen((value) => !value)}
-          aria-label={`Menu do perfil de ${name}${stage ? `, ${stageSpokenLabel(stage)}` : ''}`}
+          aria-label={`Menu do perfil de ${name}${stage ? `, ${stageSpokenLabel(stage)}` : ''}${unread > 0 ? `, ${unreadLabel(unread)}` : ''}`}
           aria-expanded={open}
           aria-controls={panelId}
           className={cn(
             'block rounded-full transition-opacity hover:opacity-90',
-            // Com a jornada, o anel da etapa é a borda (aberto, um contorno branco em volta); sem
-            // ela, a borda de sempre.
+            // A foto mora na barra clara do topo (celular e sala ao vivo). Com a jornada, o anel da
+            // etapa é a borda (aberto, um contorno azul em volta); sem ela, a borda azul de sempre.
             !stage && 'border-2',
-            !stage && (open ? 'border-white' : 'border-(--sz-community-action-light)'),
-            stage && open && 'outline-2 outline-white outline-offset-2',
+            !stage && (open ? 'border-foreground' : 'border-(--menu-ativo)'),
+            stage && open && 'outline-2 outline-(--menu-ativo) outline-offset-2',
           )}
         >
-          <StageRing badge={stage} dark>
-            <PersonAvatar
-              user={user}
-              className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
-            />
-          </StageRing>
+          <span className="relative flex shrink-0">
+            <StageRing badge={stage}>
+              <PersonAvatar
+                user={user}
+                className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"
+              />
+            </StageRing>
+            <UnreadDot count={unread} />
+          </span>
         </button>
       )}
       {open ? (
@@ -223,30 +240,23 @@ export function UserMenu({
             </span>
             <ChevronRight className="size-5" aria-hidden />
           </Link>
-          <Link href="/certificados" onClick={close} className={item}>
-            <Trophy className="size-5" aria-hidden /> Meus certificados
-          </Link>
-          <Link href="/meu-avatar" prefetch={false} onClick={close} className={item}>
-            <PersonStanding className="size-5" aria-hidden />
-            <strong>Meu avatar 3D</strong>
-          </Link>
-          <Link href="/quarto" prefetch={false} onClick={close} className={item}>
-            <Sofa className="size-5" aria-hidden />
-            <strong>Meu espaço 3D</strong>
-          </Link>
-          <Link href="/perfil" prefetch={false} onClick={close} className={item}>
-            <Palette className="size-5" aria-hidden />
-            <span className="flex flex-col">
-              <strong>Meu perfil</strong>
-              <span className="text-[calc(0.85*var(--sz-community-rem,1rem))] text-muted-foreground">
-                Dados, avatar, senha e cor da plataforma
-              </span>
-            </span>
-          </Link>
-          <Link href="/compras" prefetch={false} onClick={close} className={item}>
-            <Receipt className="size-5" aria-hidden />
-            <strong>Compras e assinatura</strong>
-          </Link>
+          {links.map((link) => {
+            const Icon = link.icon
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                prefetch={false}
+                onClick={close}
+                aria-label={link.href === '/recados' ? unreadLabel(unread) : undefined}
+                className={item}
+              >
+                <Icon className="size-5" aria-hidden />
+                <strong>{link.label}</strong>
+                {link.href === '/recados' ? <UnreadBadge count={unread} /> : null}
+              </Link>
+            )
+          })}
           <div className="border-border border-t" />
           <button
             type="button"

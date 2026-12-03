@@ -150,7 +150,7 @@ function ForumCard({ forum: { space, channels } }: { forum: ForumSpace }) {
                 ) : (
                   <span
                     aria-hidden
-                    className="w-5 flex-none text-center font-(family-name:--font-pixel)"
+                    className="w-5 flex-none text-center font-(family-name:--font-rotulo)"
                   >
                     #
                   </span>

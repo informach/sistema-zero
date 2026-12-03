@@ -56,7 +56,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
     return (
       <>
         <PageBand
-          back={{ href: '/cursos', label: 'Voltar aos cursos' }}
+          back={{ href: '/aprender', label: 'Voltar para Aprender' }}
           kicker="Trilha"
           title={trackLabel(track)}
         />
@@ -112,7 +112,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
     <>
       <section className="sz-band">
         <div className="sz-page flex flex-col gap-4 pt-7 pb-9 md:pb-11">
-          <BackLink href="/cursos" label="Voltar aos cursos" />
+          <BackLink href="/aprender" label="Voltar para Aprender" />
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-2.5">
               <span className="sz-chip sz-chip-escuro self-start">
@@ -189,7 +189,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
               Publique no Mural dos Criadores e veja quantas vezes ele foi jogado.
             </p>
           </div>
-          <Link href="/mural-dos-criadores-adulto" prefetch={false} className="sz-btn-white">
+          <Link href="/criar/mural" prefetch={false} className="sz-btn-white">
             Ver o Mural
           </Link>
         </section>
@@ -204,7 +204,7 @@ function TimelineNode({ state, number }: { state: LevelState; number: number | n
     <div aria-hidden className="flex w-[2.4rem] flex-none flex-col items-center md:w-[3.2rem]">
       <span
         className={cn(
-          'inline-flex size-[2.4rem] items-center justify-center rounded-full font-(family-name:--font-pixel) text-[1.1rem] md:size-[3.2rem]',
+          'inline-flex size-[2.4rem] items-center justify-center rounded-full font-(family-name:--font-rotulo) text-[1.1rem] md:size-[3.2rem]',
           state === 'done' && 'bg-(--pen-sucesso) text-white',
           state === 'current' &&
             'bg-(--cta) text-(--cta-tinta) shadow-[0_0_0_6px_var(--aviso-tint)]',

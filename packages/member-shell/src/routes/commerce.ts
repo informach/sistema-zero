@@ -536,7 +536,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         if (decision.kind === 'manage')
           return NextResponse.json({
             mode: 'manage',
-            manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/compras',
+            manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/conta/compras',
             message:
               'reason' in decision && decision.reason === 'plan-group'
                 ? PLAN_GROUP_MANAGE_MESSAGE
@@ -672,7 +672,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
             ...item,
             decision: {
               ...item.decision,
-              manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/compras',
+              manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/conta/compras',
             },
           })),
         },

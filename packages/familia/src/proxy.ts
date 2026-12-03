@@ -13,17 +13,18 @@ export const proxy = createMemberProxy({
   cookies: { accessCookie: ACCESS_COOKIE, refreshCookie: REFRESH_COOKIE },
   paletteCookie: PALETTE_COOKIE,
   // `/oficinas`: as oficinas ao vivo (cursos ao vivo, 14/10/2026) e a sala de cada encontro.
+  // `/cursos` segue protegido: o detalhe do curso e as aulas (`/cursos/<slug>`) ficaram lá.
   protectedPrefixes: [
+    '/aprender',
     '/cursos',
+    '/minha-familia',
     '/oficinas',
     '/arquipelago',
-    '/perfil',
-    '/compras',
+    '/conta',
     '/comunidade',
     '/ajuda',
     '/progresso',
     '/ranking',
-    '/mural-dos-criadores-adulto',
     '/meu-avatar',
     '/quarto',
     '/desafios',

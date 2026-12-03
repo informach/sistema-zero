@@ -24,6 +24,8 @@
    derivam. ⚠️ Valor Pen NÃO se repete aqui — ele nasce no registro de `packages/ui/src/tokens`
    e a cor escolhida no perfil chega por `data-sz-palette` no <html>. */
 @import "@sistemazero/ui/theme-kids.css";
+/* Os papéis de cada token da paleta no Família (sob `data-sz-system="familia"` no <html>). */
+@import "@sistemazero/ui/system-familia.css";
 @import "./cosmetics-adult.css";
 /* Componentes compartilhados (@sistemazero/ui) — o scanner precisa ver as classes deles. */
 @source "../../../ui/src";
@@ -126,38 +128,48 @@
   --pen-ok-texto: #096b4a;
   --pen-alerta: #d92d34;
 
-  /* ── ESTÚDIO À NOITE (direção de arte de 25/10/2026) ─────────────────────────────────────────
-     O palco escuro (descobrir e comemorar) e a bancada clara (ler e fazer). Os escuros, a menta, o
-     dourado, o laranja e o degrau do amarelo são os MESMOS do tema arcade do funil adulto
-     (`funnel/src/styles/theme-arcade.css`, `--cda-*`): quem compra pelo funil reconhece a casa. Não
-     são cores geradas pelo registro do `ui` (o contrato de lá segue valendo: o amarelo, o rosa e o
-     azul claro vêm dos tokens). Não seguem a cor escolhida pela pessoa: ela tinge o acento pessoal
-     (`--primary`), e o botão principal é sempre o amarelo, para ninguém procurar a ação. */
-  --noite: #0b0e1a;
-  --noite-2: #10142a;
-  --palco: #121733;
-  --carta: #1a2040;
-  --carta-2: #222a52;
-  --linha-escura: #2c3563;
-  --texto-claro: #f2f4fa;
-  --texto-claro-2: #c9d1e6;
-  --legenda-clara: #a3aecb;
-  --cta: var(--sz-community-yellow);
-  --cta-degrau: #c98a00;
-  --cta-tinta: var(--noite);
-  --rosa: var(--sz-community-pink-light);
-  --menta: #7ce3a6;
-  --dourado: #ffd45c;
-  --laranja: #ff9a4d;
-  --degrau-claro: var(--sz-community-card-step);
+  /* ── O ESCURO DO FAMÍLIA (proposta de 03/12/2026) ───────────────────────────────────────────
+     O menu lateral, as abas do celular e os destaques escuros (`.sz-palco`) sobre a bancada clara.
+     Tudo sai dos tokens do sistema (`@sistemazero/ui/system-familia.css`, sob
+     `data-sz-system="familia"`), que leem a paleta da pessoa: sem cor literal aqui. O botão
+     principal é sempre o amarelo, para ninguém procurar a ação. */
+  --escuro: var(--sz-familia-dark);
+  --carta: var(--sz-familia-dark-2);
+  --carta-2: color-mix(in oklab, var(--sz-familia-dark-2) 82%, var(--sz-familia-dark-ink));
+  --linha-escura: color-mix(
+    in oklab,
+    var(--sz-familia-dark-2) 70%,
+    var(--sz-familia-dark-ink-muted)
+  );
+  --texto-claro: var(--sz-familia-dark-ink);
+  --texto-claro-2: var(--sz-familia-dark-ink-muted);
+  --legenda-clara: var(--sz-familia-dark-icon);
+  --cta: var(--sz-familia-cta);
+  --cta-hover: color-mix(in oklab, var(--sz-familia-cta) 82%, white);
+  --cta-degrau: var(--sz-familia-cta-step);
+  --cta-tinta: var(--sz-familia-cta-ink);
+  /* O item ativo do menu: a pílula da cor de ação (as telas da proposta). */
+  --menu-ativo: var(--sz-familia-action);
+  --menu-ativo-tinta: var(--sz-familia-on-action);
+  --rosa: var(--sz-community-pink);
+  /* Acentos de identidade (o certinho, a Lenda, o certificado): não seguem a cor escolhida. Na
+     página clara valem os tons fundos (4,5:1 sobre o fundo e o cartão); o `.sz-palco` troca pelos
+     vivos, feitos para o escuro. */
+  --menta-viva: #7ce3a6;
+  --dourado-vivo: #ffd45c;
+  --laranja-viva: #ff9a4d;
+  --menta: #137a46;
+  --dourado: #8a5a00;
+  --laranja: #a84600;
+  --degrau-claro: var(--sz-familia-card-step);
 
-  /* O menu lateral e as barras escuras: a noite do palco (os nomes `--topo-*` são contrato do
-     member-shell e do `cosmetics-adult.css`). */
-  --topo: var(--noite-2);
+  /* O menu lateral e as barras escuras (os nomes `--topo-*` são contrato do member-shell e do
+     `cosmetics-adult.css`). */
+  --topo: var(--escuro);
   --topo-borda: var(--linha-escura);
   --topo-texto: var(--texto-claro-2);
   --topo-icone: var(--legenda-clara);
-  --topo-vidro: var(--sz-community-menu-glass);
+  --topo-vidro: var(--sz-familia-dark-glass);
 
   /* A cor de cada etapa da jornada adulta (19/10/2026): a MESMA do nível de mesma posição no Kids
      (`--level-*` de lá), fixa, sem seguir a cor escolhida pela pessoa. A cor vem da posição
@@ -183,7 +195,7 @@
   /* Direção de arte de 18/10/2026: o chão do adulto é QUASE BRANCO (o do Pen clareado, ainda com o
      toque da cor escolhida) e a aula fica no chão azulado do Pen, como no Kids. Mistura, não
      literal: o chão continua seguindo a paleta da pessoa. */
-  --background: color-mix(in oklab, var(--pen-chao) 45%, white);
+  --background: var(--sz-familia-page);
   --background-alt: var(--pen-chao);
   --foreground: var(--pen-tinta);
 
@@ -697,16 +709,17 @@ main:has(.sz-aula-adulto) {
   body {
     font-size: var(--sz-community-rem, 1rem);
     --spacing: calc(0.25 * var(--sz-community-rem, 1rem));
+    /* As letras do Família (proposta de 03/12/2026): a Nunito no texto e a Baloo 2 nos títulos,
+       as mesmas do Kids e das aulas (`lib/lesson-fonts.ts`, um arquivo só para as duas peles). */
     --font-sans:
-      var(--font-atkinson), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      var(--font-nunito), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
       Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-display:
-      var(--font-bricolage), var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-baloo), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
     --font-mono:
       var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
       "Liberation Mono", "Courier New", monospace;
-    /* A letra de pixel, só em rótulos curtos de 15 px ou mais (sobretítulo, números de aula). */
-    --font-pixel: var(--font-silkscreen), var(--font-mono);
+    /* A letra dos rótulos curtos (números de aula e de etapa, placares): a dos títulos. */
+    --font-rotulo: var(--font-display);
     font-family: var(--font-sans);
     line-height: 1.6;
     @apply bg-background text-foreground;
@@ -756,7 +769,7 @@ a.bg-primary.text-primary-foreground:hover:not([aria-disabled="true"]) {
     button:hover:not(:disabled),
     a:hover:not([aria-disabled="true"])
   ) {
-  background-color: var(--dourado);
+  background-color: var(--cta-hover);
   color: var(--cta-tinta);
 }
 /* O anel de foco do `Button` é um `ring` (box-shadow), que o degrau acima apaga: o foco volta como
@@ -1106,12 +1119,20 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     margin-inline: auto;
     padding-inline: 1.6rem;
   }
-  /* O PALCO: a faixa escura do topo de cada página e os blocos escuros que comemoram (`sz-palco`).
-     Ele não pinta peça por peça: redefine os tokens semânticos para o subárvore inteiro, e todo
-     cartão, chip, link, campo e texto apagado dentro dele vira a versão escura sozinho. */
-  .sz-band,
+  /* A FAIXA do topo de cada página (`sz-band`): o título na bancada clara, como nas telas da
+     proposta Família. Não redefine token nenhum: o que mora nela usa os da página. */
+  .sz-band {
+    color: var(--foreground);
+  }
+  /* O ESCURO (`sz-palco`): o menu lateral, as abas do celular e os destaques. Ele não pinta peça
+     por peça: redefine os tokens semânticos para o subárvore inteiro, e todo cartão, chip, link,
+     campo e texto apagado dentro dele vira a versão escura sozinho. */
   .sz-palco {
-    --background: var(--noite);
+    --menta: var(--menta-viva);
+    --dourado: var(--dourado-vivo);
+    --laranja: var(--laranja-viva);
+    --rosa: var(--sz-community-pink-light);
+    --background: var(--escuro);
     --foreground: var(--texto-claro);
     --card: var(--carta);
     --card-foreground: var(--texto-claro);
@@ -1124,40 +1145,44 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     --border: var(--linha-escura);
     --input: var(--legenda-clara);
     --ring: var(--cta);
-    /* O acento pessoal (selo, filtro do Mural, ícone do menu) na versão clara da cor: a escura some
-       sobre a carta (2,9:1). O texto em cima dele passa a ser o escuro da noite. */
-    --primary: var(--sz-community-action-light);
-    --primary-foreground: var(--noite);
-    --primary-hover: color-mix(in oklab, var(--sz-community-action-light) 82%, white);
+    /* O acento pessoal (selo, ícone do menu) na versão clara da cor: a escura some sobre a carta.
+       O texto em cima dele passa a ser o escuro. */
+    --primary: var(--sz-familia-action-light);
+    --primary-foreground: var(--escuro);
+    --primary-hover: color-mix(in oklab, var(--sz-familia-action-light) 82%, white);
     --link: var(--cta);
-    --link-hover: var(--dourado);
+    --link-hover: var(--cta-hover);
     --interactive-text: var(--cta);
-    --interactive-text-hover: var(--dourado);
-    --acao-tint: color-mix(in oklab, var(--sz-community-action-light) 22%, var(--carta));
+    --interactive-text-hover: var(--cta-hover);
+    --acao-tint: color-mix(in oklab, var(--sz-familia-action-light) 22%, var(--carta));
     --acao-texto: var(--texto-claro);
     --sucesso-tint: color-mix(in oklab, var(--menta) 18%, var(--carta));
     --pen-ok-texto: var(--menta);
     --aviso-tint: color-mix(in oklab, var(--dourado) 18%, var(--carta));
     --aviso-texto: var(--dourado);
     --degrau-claro: transparent;
-    /* A grade de pontos do palco, como o papel de quem desenha fases. No próprio fundo (e não num
-       `::before`): sem contexto de empilhamento novo, os menus que abrem de dentro da faixa
-       continuam passando por cima do conteúdo de baixo. */
-    background-color: var(--palco);
-    background-image: radial-gradient(rgb(242 244 250 / 0.09) 1px, transparent 1px);
-    background-size: 1.1rem 1.1rem;
+    background-color: var(--escuro);
     color: var(--foreground);
   }
   .sz-kicker {
-    font-family: var(--font-pixel);
+    font-family: var(--font-sans);
+    font-weight: 800;
     font-size: 0.85rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.12em;
     line-height: 1.25;
     text-transform: uppercase;
     color: var(--acao-texto);
   }
-  :is(.sz-band, .sz-palco) .sz-kicker {
-    color: var(--sz-community-action-light);
+  /* O Arquipélago (pacote compilado à parte) é uma cena noturna: a raiz dele lê `--menta` e
+     `--dourado` deste app e precisa dos tons vivos, como o palco. Os `--noite`/`--palco` que ele
+     ainda pede caem nos literais do próprio jogo. */
+  .arq-adulto {
+    --menta: var(--menta-viva);
+    --dourado: var(--dourado-vivo);
+  }
+  /* No destaque escuro o sobretítulo é o amarelo da chamada ("Continue assistindo" da proposta). */
+  .sz-palco .sz-kicker {
+    color: var(--cta);
   }
   .sz-h1,
   .sz-h1-sm,
@@ -1205,7 +1230,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     line-height: 1.55;
     color: var(--muted-foreground);
   }
-  :is(.sz-band, .sz-palco) .sz-lead {
+  .sz-palco .sz-lead {
     color: var(--texto-claro-2);
   }
   /* A FOLHA da bancada: o cartão branco com o degrau embaixo, o mesmo gesto do botão. No palco ele
@@ -1265,7 +1290,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     box-shadow: 0 4px 0 var(--cta-degrau);
   }
   .sz-btn:hover {
-    background-color: var(--dourado);
+    background-color: var(--cta-hover);
     color: var(--cta-tinta);
   }
   /* O secundário: na bancada, branco com contorno e degrau; no palco, só o contorno claro. */
@@ -1280,11 +1305,11 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     background-color: var(--muted);
     color: var(--foreground);
   }
-  :is(.sz-band, .sz-palco) .sz-btn-outline {
+  .sz-palco .sz-btn-outline {
     background-color: transparent;
     box-shadow: inset 0 0 0 2px var(--texto-claro-2);
   }
-  :is(.sz-band, .sz-palco) .sz-btn-outline:hover {
+  .sz-palco .sz-btn-outline:hover {
     background-color: var(--carta-2);
   }
   .sz-btn-quiet {
@@ -1297,12 +1322,12 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   }
   .sz-btn-white {
     background-color: var(--texto-claro);
-    color: var(--noite);
+    color: var(--escuro);
     box-shadow: 0 4px 0 var(--legenda-clara);
   }
   .sz-btn-white:hover {
     background-color: white;
-    color: var(--noite);
+    color: var(--escuro);
   }
   @media (prefers-reduced-motion: no-preference) {
     :is(.sz-btn, .sz-btn-outline, .sz-btn-white):active:not(:disabled, [aria-disabled="true"]) {
@@ -1392,7 +1417,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     background: var(--topo);
     color: var(--texto-claro);
   }
-  :is(.sz-band, .sz-palco) .sz-chip-escuro {
+  .sz-palco .sz-chip-escuro {
     background: var(--carta-2);
   }
   .sz-num {
@@ -1405,7 +1430,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     border-radius: 0.6rem;
     background: var(--muted);
     color: var(--foreground);
-    font-family: var(--font-pixel);
+    font-family: var(--font-rotulo);
     font-size: 0.85rem;
   }
   /* O "você está aqui" é o amarelo da ação, o mesmo do botão que leva até lá. */
@@ -1463,10 +1488,10 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   .sz-hud[data-feito="true"] > span {
     background: var(--pen-sucesso);
   }
-  :is(.sz-band, .sz-palco) .sz-hud {
+  .sz-palco .sz-hud {
     background: rgb(242 244 250 / 0.16);
   }
-  :is(.sz-band, .sz-palco) .sz-hud > span {
+  .sz-palco .sz-hud > span {
     background: var(--menta);
   }
   /* A MIRA: os cantos amarelos em volta da capa em destaque, como a mira de um jogo. Por dentro
@@ -1498,7 +1523,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   .sz-certificado {
     border: 2px solid var(--dourado);
     box-shadow:
-      inset 0 0 0 0.4rem var(--palco),
+      inset 0 0 0 0.4rem var(--escuro),
       inset 0 0 0 0.5rem color-mix(in oklab, var(--dourado) 35%, transparent);
   }
 

@@ -40,7 +40,7 @@ export default async function MasteriesPage() {
         kicker={legend ? 'Você chegou à Lenda' : 'Sua criação vai mais longe'}
         title="Maestrias para os seus jogos"
         lead="Escolha uma linguagem, uma dimensão ou as ferramentas de arte dos seus jogos. Cada área tem três níveis, prática e avaliação do seu projeto pela equipe."
-        back={{ href: '/cursos', label: 'Voltar à jornada' }}
+        back={{ href: '/criar/jornada', label: 'Voltar à jornada' }}
         actions={<StageMedal badge={{ position: total, total, title: null }} big crown />}
       >
         <ul className="m-0 mt-4 grid list-none gap-3 p-0 md:grid-cols-3">

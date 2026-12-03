@@ -306,7 +306,7 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
                       entry.isMe && 'bg-(--aviso-tint) shadow-[inset_4px_0_0_var(--cta)]',
                     )}
                   >
-                    <span className="w-[1.8rem] font-(family-name:--font-pixel)">
+                    <span className="w-[1.8rem] font-(family-name:--font-rotulo)">
                       {entry.position}
                     </span>
                     <Participant
@@ -327,7 +327,7 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
                     ) : null}
                     <span
                       className={cn(
-                        'font-(family-name:--font-pixel) text-[0.95rem]',
+                        'font-(family-name:--font-rotulo) text-[0.95rem]',
                         entry.isMe ? 'text-white' : 'text-(--texto-claro-2)',
                       )}
                     >

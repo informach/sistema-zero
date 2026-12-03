@@ -3,8 +3,8 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 /**
- * A barra escura das páginas públicas ("Estúdio à noite", 25/10/2026): a logo clara sobre a noite e,
- * à direita, a ação da página (Entrar, Ir para o início). Serve a quem está ou não logado: a ajuda
+ * A barra clara das páginas públicas (proposta Família, 03/12/2026: a mesma barra do topo do
+ * celular): a logo para fundo claro e, à direita, a ação da página (Entrar, Ir para o início). Serve a quem está ou não logado: a ajuda
  * para entrar, a validação do certificado e as telas de recado (404 e erro).
  */
 export function PublicTopBar({
@@ -19,7 +19,7 @@ export function PublicTopBar({
   children?: ReactNode
 }) {
   return (
-    <header className="sz-palco border-(--linha-escura) border-b bg-(--topo) bg-none">
+    <header className="border-border border-b bg-card text-foreground">
       <div className="sz-page flex min-h-20 flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3">
         {href ? (
           <Link
@@ -27,10 +27,10 @@ export function PublicTopBar({
             aria-label={label}
             className="rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
           >
-            <SystemLogo system="familia" surface="escuro" label={label} className="w-32 sm:w-40" />
+            <SystemLogo system="familia" surface="claro" label={label} className="w-32 sm:w-40" />
           </Link>
         ) : (
-          <SystemLogo system="familia" surface="escuro" label={label} className="w-32 sm:w-40" />
+          <SystemLogo system="familia" surface="claro" label={label} className="w-32 sm:w-40" />
         )}
         {children}
       </div>

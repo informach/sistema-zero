@@ -60,11 +60,11 @@ export default async function AjudaPage() {
           prefetch={false}
           role="search"
           // A busca é a folha clara no meio do palco, como no Canvas: o campo e o botão numa peça só.
-          className="mt-2 flex max-w-[46rem] flex-wrap items-center gap-2 rounded-[1.1rem] bg-white p-2 pl-4 text-(--noite) shadow-[0_5px_0_var(--texto-claro-2)] focus-within:outline focus-within:outline-3 focus-within:outline-(--ring) focus-within:outline-offset-3"
+          className="mt-2 flex max-w-[46rem] flex-wrap items-center gap-2 rounded-[1.1rem] bg-white p-2 pl-4 text-(--escuro) shadow-[0_5px_0_var(--texto-claro-2)] focus-within:outline focus-within:outline-3 focus-within:outline-(--ring) focus-within:outline-offset-3"
         >
           <label className="flex min-h-[3.2rem] min-w-0 flex-[1_1_16rem] items-center gap-3">
             <Search
-              className="size-6 flex-none text-[color-mix(in_oklab,var(--noite)_65%,white)]"
+              className="size-6 flex-none text-[color-mix(in_oklab,var(--escuro)_65%,white)]"
               aria-hidden
             />
             <span className="sr-only">Buscar um passo a passo</span>
@@ -73,7 +73,7 @@ export default async function AjudaPage() {
               name="q"
               maxLength={120}
               placeholder="O que você quer fazer? Ex.: trocar a senha"
-              className="min-h-[3rem] w-full min-w-0 border-0 bg-transparent text-(--noite) text-[1.05rem] outline-none placeholder:text-[color-mix(in_oklab,var(--noite)_62%,white)]"
+              className="min-h-[3rem] w-full min-w-0 border-0 bg-transparent text-(--escuro) text-[1.05rem] outline-none placeholder:text-[color-mix(in_oklab,var(--escuro)_62%,white)]"
             />
           </label>
           <button type="submit" className="sz-btn min-h-[3.2rem] flex-[1_0_auto] sm:flex-none">

@@ -113,7 +113,7 @@ describe('toolStageTitle (a etapa em que a ferramenta abre)', () => {
   })
 
   test('o botão leva à etapa atual; sem etapa aberta, a Seu progresso', () => {
-    expect(currentStageHref(journey(STAGES, ['studio']))).toBe('/cursos/etapa/etapa-2')
+    expect(currentStageHref(journey(STAGES, ['studio']))).toBe('/criar/jornada/etapa/etapa-2')
     expect(currentStageHref(journey([]))).toBe('/progresso')
   })
 })
@@ -142,7 +142,7 @@ describe('toolLock (o que o ToolNotice recebe)', () => {
     expect(toolLock('pensa', state())).toEqual({
       reason: 'advanced',
       stageTitle: null,
-      stageHref: '/cursos/etapa/etapa-2',
+      stageHref: '/criar/jornada/etapa/etapa-2',
       earned: false,
     })
   })
@@ -157,7 +157,7 @@ describe('ToolNotice por motivo', () => {
     const html = notice('pinta', state({ journey: view }))
     expect(html).toContain(`cursos do posto ${first.title}`)
     expect(html).not.toContain('quando você chega à etapa')
-    expect(html).toContain('href="/cursos/etapa/noob"')
+    expect(html).toContain('href="/criar/jornada/etapa/noob"')
     const noPlan = notice('pinta', state({ journey: view, access: {} }))
     expect(noPlan).toContain('Ver como continuar')
     expect(noPlan).not.toContain('quando você chega à etapa')
@@ -226,7 +226,7 @@ describe('ToolNotice por motivo', () => {
     expect(html).toContain(
       'O Pinta abre quando você chega à etapa Construtor(a). O caminho começa pelos cursos da etapa atual.',
     )
-    expect(html).toContain('href="/cursos/etapa/etapa-2"')
+    expect(html).toContain('href="/criar/jornada/etapa/etapa-2"')
     expect(html).toContain('Ver os cursos da etapa')
     expect(html).not.toContain('Ver como continuar')
   })
@@ -244,7 +244,7 @@ describe('ToolNotice por motivo', () => {
       'O Estúdio abre conforme você avança nas etapas da jornada. O caminho começa pelos cursos da etapa atual.',
     )
     expect(html).not.toContain('mais adiante')
-    expect(html).toContain('href="/cursos/etapa/etapa-2"')
+    expect(html).toContain('href="/criar/jornada/etapa/etapa-2"')
   })
 
   test('etapa concluída pelo piso sem a capacidade: nada de "mais adiante"', () => {
@@ -264,7 +264,7 @@ describe('ToolNotice por motivo', () => {
   test('avançado: o curso avançado e o botão para a etapa atual', () => {
     const html = notice('pensa', state())
     expect(html).toContain('O Pensa abre depois que você conclui um curso avançado da jornada.')
-    expect(html).toContain('href="/cursos/etapa/etapa-2"')
+    expect(html).toContain('href="/criar/jornada/etapa/etapa-2"')
     expect(html).toContain('Ver os cursos da etapa')
     expect(html).not.toContain('Ver como continuar')
   })
@@ -273,7 +273,7 @@ describe('ToolNotice por motivo', () => {
     const html = renderToStaticMarkup(<ToolNotice tool="molda" />)
     expect(html).toContain('Esta ferramenta ainda não está liberada para sua conta.')
     expect(html).not.toContain('Ver como continuar')
-    expect(html).toContain('href="/criar"')
+    expect(html).toContain('href="/criar/ferramentas"')
   })
 
   test('consulta indisponível e suporte somente-leitura não mostram motivo', () => {

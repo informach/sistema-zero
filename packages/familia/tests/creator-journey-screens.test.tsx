@@ -83,9 +83,9 @@ test('the next step points to the open course and respects access', () => {
 test('the stepper marks where you are; at the start only that stage is a link', () => {
   const { view } = creatorSceneFixture('adult', 'pair')
   const html = renderToStaticMarkup(<AdultCreatorStepper view={view} />)
-  expect(html).toContain(`href="/cursos/etapa/${view.level}"`)
+  expect(html).toContain(`href="/criar/jornada/etapa/${view.level}"`)
   expect(html).toContain('Você está aqui')
-  expect(html.match(/href="\/cursos\/etapa\//g)?.length).toBe(1)
+  expect(html.match(/href="\/criar\/jornada\/etapa\//g)?.length).toBe(1)
 })
 
 test('masteries show the real entry, the rubric and the nucleus credit without inventing completion', () => {
@@ -134,24 +134,27 @@ test('the stepper opens only the stages already reached; the rest are gray and n
   const [faisca, construtor, inventor] = view.stages
   const html = renderToStaticMarkup(<AdultCreatorStepper view={view} />)
   for (const open of [faisca!, construtor!])
-    expect(html).toContain(`href="/cursos/etapa/${open.level}"`)
-  expect(html).not.toContain(`href="/cursos/etapa/${inventor!.level}"`)
+    expect(html).toContain(`href="/criar/jornada/etapa/${open.level}"`)
+  expect(html).not.toContain(`href="/criar/jornada/etapa/${inventor!.level}"`)
   expect(html).toContain('Ainda bloqueada')
   // A Lenda só leva às Maestrias quando alcançada.
-  expect(html).not.toContain('href="/maestrias"')
+  expect(html).not.toContain('href="/criar/jornada/maestrias"')
 })
 
 test('the team opens every stage and the legend from the stepper', () => {
   const { view } = creatorSceneFixture('adult', 'coder')
   const html = renderToStaticMarkup(<AdultCreatorStepper view={view} staff />)
-  for (const stage of view.stages) expect(html).toContain(`href="/cursos/etapa/${stage.level}"`)
-  expect(html).toContain('href="/maestrias"')
+  for (const stage of view.stages)
+    expect(html).toContain(`href="/criar/jornada/etapa/${stage.level}"`)
+  expect(html).toContain('href="/criar/jornada/maestrias"')
   expect(html).not.toContain('Ainda bloqueada')
 })
 
 test('reaching the legend opens it as the way to the masteries', () => {
   const { view } = creatorSceneFixture('adult', 'legend')
-  expect(renderToStaticMarkup(<AdultCreatorStepper view={view} />)).toContain('href="/maestrias"')
+  expect(renderToStaticMarkup(<AdultCreatorStepper view={view} />)).toContain(
+    'href="/criar/jornada/maestrias"',
+  )
 })
 
 test('a stage not reached yet stays locked, also by its address', () => {
@@ -164,7 +167,7 @@ test('a stage not reached yet stays locked, also by its address', () => {
   expect(html).toContain(`a etapa ${future.title}`)
   // Embaixo, o caminho: o próximo passo da etapa em que a pessoa está.
   expect(html).toContain('O caminho até lá')
-  expect(html).toContain(`href="/cursos/etapa/${view.level}"`)
+  expect(html).toContain(`href="/criar/jornada/etapa/${view.level}"`)
   // Nenhum curso da etapa trancada vira link.
   const entries = [
     future.base2d,

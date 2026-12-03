@@ -216,7 +216,7 @@ export function ProgressClient({
 function TileLabel({ icon: Icon, label, tone }: { icon: LucideIcon; label: string; tone: string }) {
   return (
     <span
-      className="flex items-center gap-2 font-(family-name:--font-pixel) text-[0.85rem] uppercase tracking-[0.06em]"
+      className="flex items-center gap-2 font-(family-name:--font-rotulo) text-[0.85rem] uppercase tracking-[0.06em]"
       style={{ color: tone }}
     >
       <Icon className="size-[1.1rem]" aria-hidden />
@@ -317,7 +317,7 @@ function JourneySection({
         legendReached={isLegend(stage)}
         items={journey.stages.map((item) => ({
           key: item.id,
-          href: `/cursos/etapa/${encodeURIComponent(item.id)}`,
+          href: `/criar/jornada/etapa/${encodeURIComponent(item.id)}`,
           title: item.title,
           state: item.completed ? 'feita' : item.available ? 'aqui' : 'fechada',
         }))}
@@ -352,7 +352,7 @@ function JourneySection({
             </p>
           </div>
           <Link
-            href={`/cursos/etapa/${encodeURIComponent(current.id)}`}
+            href={`/criar/jornada/etapa/${encodeURIComponent(current.id)}`}
             prefetch={false}
             className="sz-btn"
           >
@@ -537,7 +537,7 @@ const MORE_LINKS: readonly { href: string; label: string; icon: LucideIcon }[] =
   { href: '/ranking', label: 'Ranking e liga', icon: Trophy },
   { href: '/meu-avatar', label: 'Meu avatar 3D', icon: UserRound },
   { href: '/quarto', label: 'Meu espaço 3D', icon: Armchair },
-  { href: '/criar', label: 'Ferramentas de criação', icon: Monitor },
+  { href: '/criar/ferramentas', label: 'Ferramentas de criação', icon: Monitor },
 ]
 
 function MoreLinks() {

@@ -10,6 +10,63 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Cinco destinos e endereços novos (proposta Família, 03/12/2026)
+
+"Cinco destinos no sistema Família, no computador e no celular. Conta e Ajuda ficam sempre à mão."
+- **Endereços:** fonte única em `src/lib/familia-routes.ts` (`FAMILIA_ROUTES`, `trilhaHref`,
+  `etapaHref`, `maestriaHref`). Mudaram de lugar (`git mv`): `/cursos` → `/aprender`, a trilha →
+  `/aprender/trilhas/<trilha>`, `/certificados` → `/aprender/certificados`, a etapa da Jornada →
+  `/criar/jornada/etapa/<posto>`, as Maestrias → `/criar/jornada/maestrias[/<área>]`, o quadro das
+  ferramentas (o antigo `/criar`) → `/criar/ferramentas`, o Mural adulto → `/criar/mural`,
+  `/perfil` → `/conta`, `/compras` → `/conta/compras`. O curso e as aulas (`/cursos/<curso>`) NÃO
+  mudaram. Os antigos respondem 308 (`FAMILIA_REDIRECTS` → `redirects()` do `next.config.ts`, que
+  mantém método e consulta, como o `?thread=` do Mural). `/criar` é uma página que redireciona para
+  a Jornada (não entra na tabela de 308, para não ficar guardado no navegador).
+- **Menu** (`components/community/nav.ts`): `NAV_ITEMS` = Início, Aprender (acende também em
+  `/cursos` e `/oficinas`), Comunidade, Criar jogos (acende em `/criar/*`, nas ferramentas e no
+  `/progresso`) e Minha família; `FOOTER_ITEMS` = Conta e Ajuda, no pé do menu lateral;
+  `PROFILE_LINKS` = Recados (com os não lidos), Oficinas ao vivo, Arquipélago (só liberado),
+  certificados, avatar, espaço 3D e compras, no menu do perfil. No celular: cinco abas
+  (`shortLabel` "Criar" e "Minha", com o nome inteiro no `aria-label`), sem "Mais"; Conta e Ajuda
+  entram no menu do perfil da barra do topo. O ponto amarelo na foto avisa recado novo
+  (`recados-badge.tsx`).
+- **Criar jogos:** três abas de página (`components/familia/criar-tabs.tsx`): Jornada
+  (`criar/jornada/page.tsx`, o mapa, o próximo passo, "Antes de começar" e as Maestrias abertas, que
+  saíram do Aprender), Ferramentas e Mural. A alternância "Acompanhar o filho" entra com a área da
+  família (etapa 1.6).
+- **Minha família** (`/minha-familia`): página de transição honesta, sem ler dado de criança; a
+  gestão dos filhos chega com a sessão única do responsável (etapas 1.4 a 1.6).
+- **member-shell:** `creatorPostHref`/`creatorMasteryHref` dão os endereços novos na pele adulta; o
+  "gerenciar" do mini checkout adulto vai a `/conta/compras`. O que o member-shell ainda manda para
+  `/perfil` (retorno do avatar) e o Mural adulto pelo slug passam pelo 308.
+- Testes: `tests/familia-routes.test.ts` (tabela, toda página de destino existe e a antiga não) e o
+  bloco "o menu do Família" de `tests/menu-recolhivel.test.tsx`.
+
+## Tema do Família: página clara, menu marinho (proposta Família, 03/12/2026)
+
+O visual segue as telas da proposta (`docs/propostas/sistema-zero-familia-2026-12-03/telas/`) e
+substitui o "Estúdio à noite" (as seções de 25/10/2026 abaixo são HISTÓRICAS no que dizem de
+cor, faixa e fonte).
+- **Camadas:** paleta (`--sz-*`, gerada no `ui`) → aliases `--sz-community-*` → papéis do público
+  `--sz-familia-*` (`@sistemazero/ui/system-familia.css`, sob `data-sz-system="familia"` no
+  `<html>` do `layout.tsx`) → tokens do app no `globals.css`. Não existe mais `--noite`,
+  `--noite-2`, `--palco` nem `--font-pixel`; o escuro chama `--escuro` e segue a paleta escolhida.
+- **Fontes:** Nunito (texto, `--font-sans`) e Baloo 2 (títulos, `--font-display`), as mesmas do
+  Kids (`lib/lesson-fonts.ts`, carregadas para o app inteiro). `--font-rotulo` (rótulos curtos,
+  números) é a Baloo. Saíram Atkinson, Bricolage e Silkscreen.
+- **`sz-band`** é o cabeçalho CLARO da página (título escuro, sem grade de pontos). **`sz-palco`**
+  continua o destaque escuro: redefine os tokens semânticos do subárvore e troca os acentos
+  (`--menta`, `--dourado`, `--laranja`, `--rosa`) pelos vivos; fora dele os acentos são os tons
+  fundos com 4,5:1 sobre o fundo e o cartão. O sobretítulo no palco é amarelo (`--cta`).
+- **Moldura:** menu lateral marinho com o item ativo na pílula azul (`--menu-ativo`,
+  `--menu-ativo-tinta`); barra do topo do celular e barra pública (`PublicTopBar`) CLARAS, com a
+  logo `surface="claro"`; abas de baixo escuras com o ativo amarelo e largura pelo nome. As abas
+  de Criar jogos têm o sublinhado azul. As telas de recado (404/erro) usam a página clara.
+- **Títulos:** o template é `%s | Sistema Zero Família`; página não repete o sufixo.
+- Depois de mexer no `globals.css`: `bun run lesson-theme:gen` na raiz (e rode o Biome ANTES, ou o
+  arquivo gerado deixa de bater). Contratos: `ui/tests/system-familia.test.ts`,
+  `ui/tests/community-kids-theme.test.ts`, `ui/tests/lesson-theme.test.ts`.
+
 ## Sem telas de instituição (proposta Família, 03/12/2026)
 
 Decisão da dona (fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html`): não existe mais
@@ -25,8 +82,8 @@ o produto de instituições. A futura "Escola" será um sistema próprio, feito 
   `@sistemazero/core/institutions`, as rotas de instituição da borda, os vínculos de instituição do
   Auth (a claim `inst`, que o member-shell ainda lê em `SessionUser.institutions`) e o código dos
   murais de instituição no Hub (que responde "indisponível" a todo espaço de instituição).
-- Teste: o bloco "o menu do aluno sem telas de instituição" em `tests/menu-recolhivel.test.tsx` (os
-  itens de sempre, na ordem, o proxy sem o prefixo e o login sem o `voltar`).
+- Teste: `tests/menu-recolhivel.test.tsx` (o menu sem a área, o proxy sem o prefixo e o login sem o
+  `voltar`).
 
 ## Sem compra de protetor de sequência (28/11/2026)
 
@@ -1113,8 +1170,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Arquipélago na comunidade adulta (fase3-13, 29/10/2026)
 
 `/arquipelago` monta `ArquipelagoHostAdulto` (a entrada adulta do member-shell: a porta no palco,
-sem mascote) e o jogo veste a pele adulta pelos tokens deste `globals.css` (`--noite`, `--palco`,
-`--carta`, `--cta`, `--cta-degrau`, `--font-sans`, `--font-display`), que a raiz do jogo herda.
+sem mascote) e o jogo veste a pele adulta pelos tokens deste `globals.css` (`--carta`, `--cta`,
+`--cta-degrau`, `--font-sans`, `--font-display`), que a raiz do jogo herda. Desde o tema do Família
+(03/12/2026) não existem mais `--noite`/`--palco` aqui (o jogo cai nos literais dele) e o
+`globals.css` devolve à `.arq-adulto` os acentos vivos (`--menta`, `--dourado`).
 Sem família: os shims `api/arquipelago/irmaos/*` saíram e o host recusa `/irmaos` fora do Kids.
 O item do menu continua pela liberação do serviço (`ARQUIPELAGO_PUBLICOS`). Lista de lançamento:
 `docs/plans/2026-10-29-arquipelago-lancamento-adulto.md`.

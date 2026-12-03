@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 const SPACES = [
   {
     kind: 'mural',
-    href: '/mural-dos-criadores-adulto',
+    href: '/criar/mural',
     title: 'Mural dos Criadores',
     text: 'Jogos feitos por gente como você. Jogue, comente e faça a sua versão.',
     cta: 'Ver o Mural',
@@ -116,7 +116,7 @@ export default async function ComunidadePage() {
                     : 'Com o perfil público desligado, as outras pessoas veem você como “Colega”. Ligando, aparecem o seu nome, os seus jogos e as suas conquistas.'}
               </p>
               <Link
-                href="/perfil"
+                href="/conta"
                 prefetch={false}
                 className="sz-link inline-flex min-h-[2.4rem] items-center self-start"
               >
@@ -185,7 +185,7 @@ function SpaceArt({ kind }: { kind: 'mural' | 'desafio' | 'ranking' }) {
         <rect x="194" y="32" width="16" height="20" fill="var(--dourado)" />
         <rect x="162" y="68" width="16" height="16" fill="var(--dourado)" />
         <rect x="150" y="84" width="40" height="12" fill="var(--cta-degrau)" />
-        <rect x="158" y="40" width="8" height="8" fill="var(--noite)" opacity="0.25" />
+        <rect x="158" y="40" width="8" height="8" fill="var(--escuro)" opacity="0.25" />
       </svg>
     )
   return (
@@ -202,7 +202,7 @@ function SpaceArt({ kind }: { kind: 'mural' | 'desafio' | 'ranking' }) {
         width="40"
         height="92"
         fill="var(--cta)"
-        stroke="var(--noite)"
+        stroke="var(--escuro)"
         strokeWidth="3"
       />
       <rect x="190" y="88" width="40" height="48" fill="var(--laranja)" />

@@ -60,7 +60,7 @@ export async function ShowcaseNews({ viewerId }: { viewerId: string | null }) {
           title="Jogos novos de quem cria com você"
           action={
             <Link
-              href="/mural-dos-criadores-adulto"
+              href="/criar/mural"
               prefetch={false}
               className="sz-link inline-flex min-h-[2.4rem] items-center"
             >
@@ -110,7 +110,7 @@ export async function ShowcaseNews({ viewerId }: { viewerId: string | null }) {
                     ) : (
                       // Post sem link jogável (antigo ou do fluxo da aula): o jogo mora só no Mural.
                       <Link
-                        href="/mural-dos-criadores-adulto"
+                        href="/criar/mural"
                         prefetch={false}
                         aria-label={`Ver ${game.title} no Mural`}
                         className="sz-btn-outline sz-btn-sm"

@@ -87,8 +87,22 @@ export function CommunityFrame({
       className={`sz-app flex flex-col bg-background ${framed ? 'sz-lesson-ui' : ''} ${embedded ? 'h-dvh overflow-hidden' : 'min-h-screen'}`}
     >
       {banner}
-      {live ? <CommunityTopBar user={user} unread={unread} compact /> : null}
-      {app ? <CommunityTopBar user={user} unread={unread} lesson={lesson} /> : null}
+      {live ? (
+        <CommunityTopBar
+          user={user}
+          unread={unread}
+          compact
+          arquipelagoLiberado={arquipelagoLiberado}
+        />
+      ) : null}
+      {app ? (
+        <CommunityTopBar
+          user={user}
+          unread={unread}
+          lesson={lesson}
+          arquipelagoLiberado={arquipelagoLiberado}
+        />
+      ) : null}
       {app ? (
         <div className={`${lesson ? 'kids-shell-row' : ''} flex min-h-0 flex-1`}>
           <CommunitySidebar
@@ -103,9 +117,7 @@ export function CommunityFrame({
       ) : (
         main
       )}
-      {app ? (
-        <CommunityTabs lesson={lesson} unread={unread} arquipelagoLiberado={arquipelagoLiberado} />
-      ) : null}
+      {app ? <CommunityTabs lesson={lesson} /> : null}
       {focus ? (
         // O menu só existe do `lg` para cima, e a alça também (por CSS: medir a janela no
         // primeiro quadro desencontraria o HTML do servidor). Irmã do menu, não mora no cabeçalho:

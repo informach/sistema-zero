@@ -25,8 +25,8 @@ test('adult enters as the account, sees persisted progress and foundation tools 
   })
   expect(progress.status).toBe(200)
   expect(progress.body.journey.capabilities).toContain('studio')
-  await page.goto('/criar')
-  await expect(page.getByRole('heading', { name: 'Criar', exact: true })).toBeVisible()
+  await page.goto('/criar/ferramentas')
+  await expect(page.getByRole('heading', { name: 'Criar jogos', exact: true })).toBeVisible()
   await expect(
     page
       .locator('section')
@@ -42,7 +42,7 @@ test('adult enters as the account, sees persisted progress and foundation tools 
 test('public identity opt-in persists and can be revoked without exposing account data', async ({
   page,
 }) => {
-  await page.goto('/perfil')
+  await page.goto('/conta')
   await page.getByLabel('Nome de exibição', { exact: true }).fill('Criador QA')
   const publicOptIn = page.getByRole('checkbox', { name: /Exibir meu perfil/ })
   await publicOptIn.check()

@@ -10,6 +10,7 @@ import {
   classicShellHostHeaders,
 } from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import type { NextConfig } from 'next'
+import { familiaRedirects } from './src/lib/familia-routes'
 
 // Raiz do MONOREPO: o file tracing do standalone precisa enxergar o workspace
 // (@sistemazero/ui, sharp hasteado) — sem isso o server.js sai sem dependências.
@@ -140,6 +141,10 @@ const nextConfig: NextConfig = {
     '@sistemazero/pensa',
     'three',
   ],
+  // Endereços que mudaram de lugar com a proposta Família (03/12/2026): `src/lib/familia-routes.ts`.
+  async redirects() {
+    return familiaRedirects()
+  },
   // Security headers em TODAS as respostas (inclui `/api/me/avatar` e estáticos,
   // fora do matcher do `proxy.ts`). Fonte única — não duplicar no proxy.
   async headers() {

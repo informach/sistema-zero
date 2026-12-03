@@ -44,7 +44,7 @@ function PixelMonitor() {
   return (
     <svg viewBox="0 0 64 40" width="168" height="105" shapeRendering="crispEdges">
       <rect x="8" y="8" width="48" height="28" fill="var(--carta)" />
-      <rect x="12" y="12" width="40" height="20" fill="var(--noite)" />
+      <rect x="12" y="12" width="40" height="20" fill="var(--escuro)" />
       <rect x="18" y="18" width="4" height="4" fill="var(--laranja)" />
       <rect x="42" y="18" width="4" height="4" fill="var(--laranja)" />
       <rect x="24" y="26" width="16" height="2" fill="var(--laranja)" />

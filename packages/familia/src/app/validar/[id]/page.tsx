@@ -12,7 +12,7 @@ import { shell } from '@/server/shell'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Validar certificado | Sistema Zero',
+  title: 'Validar certificado',
   description: 'Confirme a autenticidade de um certificado emitido pelo Sistema Zero.',
   robots: { index: false, follow: false },
 }
@@ -91,7 +91,7 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                   </span>
                 </div>
                 <div className="flex flex-col gap-3">
-                  <span className="font-(family-name:--font-pixel) text-(--dourado) text-[0.9rem] uppercase tracking-[0.06em]">
+                  <span className="font-(family-name:--font-rotulo) text-(--dourado) text-[0.9rem] uppercase tracking-[0.06em]">
                     Certificado de conclusão
                   </span>
                   <p className="sz-h1 m-0">{v.studentName}</p>
@@ -129,7 +129,7 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                   {v.serial ? (
                     <div className="flex flex-col">
                       <dt className="text-xs">Número do certificado</dt>
-                      <dd className="m-0 font-(family-name:--font-pixel) text-white tracking-[0.04em]">
+                      <dd className="m-0 font-(family-name:--font-rotulo) text-white tracking-[0.04em]">
                         {v.serial}
                       </dd>
                     </div>

@@ -78,10 +78,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <BackLink
             href={
               course.curriculum?.level
-                ? `/cursos/etapa/${course.curriculum.level}`
+                ? `/criar/jornada/etapa/${course.curriculum.level}`
                 : course.curriculum?.masteryId
-                  ? `/maestrias/${course.curriculum.masteryId}`
-                  : `/cursos/trilha/${track}`
+                  ? `/criar/jornada/maestrias/${course.curriculum.masteryId}`
+                  : `/aprender/trilhas/${track}`
             }
             label={course.curriculum ? 'Voltar ao meu caminho' : `Trilha ${trackLabel(track)}`}
           />
@@ -170,7 +170,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 >
                   <span
                     className={cn(
-                      'font-(family-name:--font-pixel) text-[0.85rem] uppercase tracking-[0.06em]',
+                      'font-(family-name:--font-rotulo) text-[0.85rem] uppercase tracking-[0.06em]',
                       current ? 'text-(--aviso-texto)' : 'text-muted-foreground',
                     )}
                   >

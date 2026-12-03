@@ -478,7 +478,7 @@ export function AdultCreatorTrail({
         style={{ ...color, borderTop: `6px solid ${stageColor(badge)}` }}
       >
         <div className="sz-page flex flex-col gap-4 pt-7 pb-9 md:pb-11">
-          <BackLink href="/cursos" label="Voltar à jornada" />
+          <BackLink href="/criar/jornada" label="Voltar à jornada" />
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="flex min-w-0 flex-[1_1_28rem] flex-col items-start gap-5 sm:flex-row sm:items-center">
               <span
@@ -550,7 +550,7 @@ export function AdultCreatorTrail({
               {next ? (
                 <UnlockTile
                   icon={ArrowRight}
-                  tone="text-(--sz-community-action-light)"
+                  tone="text-(--link)"
                   name={`A etapa ${badge.position + 1}`}
                   text={next.title}
                 />
@@ -590,7 +590,7 @@ export function AdultCreatorTrail({
           {future && currentStage ? (
             <p className="m-0 text-muted-foreground">
               Você está na etapa {current.position}, {currentStage.title}.{' '}
-              <Link href={`/cursos/etapa/${currentStage.level}`} className="sz-link">
+              <Link href={`/criar/jornada/etapa/${currentStage.level}`} className="sz-link">
                 Ir para a minha etapa
               </Link>
             </p>
@@ -751,7 +751,7 @@ export function AdultCreatorNextStep({
           <h2 className="sz-h3">Você chegou à Lenda</h2>
           <p className="m-0 text-muted-foreground">{creatorJourneyHint(view)}</p>
         </div>
-        <Link href="/maestrias" prefetch={false} className="sz-btn">
+        <Link href="/criar/jornada/maestrias" prefetch={false} className="sz-btn">
           Ver as Maestrias <ArrowRight aria-hidden />
         </Link>
       </section>
@@ -814,7 +814,7 @@ export function AdultCreatorNextStep({
           </Link>
         ) : null}
         <Link
-          href={`/cursos/etapa/${encodeURIComponent(stage.level)}`}
+          href={`/criar/jornada/etapa/${encodeURIComponent(stage.level)}`}
           prefetch={false}
           className={nextStep ? 'sz-btn-outline' : 'sz-btn'}
         >
@@ -842,11 +842,11 @@ export function AdultCreatorStepper({
     <JourneyStepper
       total={view.stages.length + 1}
       legendReached={reached}
-      legendHref="/maestrias"
+      legendHref="/criar/jornada/maestrias"
       legendLocked={!reached && !staff}
       items={view.stages.map((stage) => ({
         key: stage.level,
-        href: `/cursos/etapa/${encodeURIComponent(stage.level)}`,
+        href: `/criar/jornada/etapa/${encodeURIComponent(stage.level)}`,
         title: stage.title,
         state:
           stage.level === view.level
@@ -915,7 +915,7 @@ function AdultLockedStage({
     <>
       <section className="sz-band">
         <div className="sz-page flex flex-col gap-6 pt-7 pb-10 md:pb-12">
-          <BackLink href="/cursos" label="Voltar à jornada" />
+          <BackLink href="/criar/jornada" label="Voltar à jornada" />
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
             <StageMedal badge={badge} big locked />
             <div className="flex min-w-0 flex-col gap-1.5">
@@ -967,7 +967,7 @@ export function AdultMasteriesOpen({ view }: { view: CreatorJourneyView }) {
         </p>
       </div>
       {/* Contorno: o amarelo da tela é o do próximo passo, logo acima. */}
-      <Link href="/maestrias" prefetch={false} className="sz-btn-outline">
+      <Link href="/criar/jornada/maestrias" prefetch={false} className="sz-btn-outline">
         Ver as Maestrias <ArrowRight aria-hidden />
       </Link>
     </section>
@@ -1019,7 +1019,7 @@ export function AdultMasteryHub({
         return (
           <li key={area.id}>
             <Link
-              href={`/maestrias/${encodeURIComponent(area.id)}`}
+              href={`/criar/jornada/maestrias/${encodeURIComponent(area.id)}`}
               prefetch={false}
               className="sz-card flex h-full flex-col gap-4 p-5 text-foreground no-underline focus-visible:outline-3 focus-visible:outline-(--ring) focus-visible:outline-offset-2"
             >

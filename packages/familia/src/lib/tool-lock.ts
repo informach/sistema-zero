@@ -91,7 +91,7 @@ export function toolStageTitle(tool: CreativeToolKey, journey: AdultJourneyView)
 /** A página da etapa atual (os cursos que faltam), ou Seu progresso quando não há etapa aberta. */
 export function currentStageHref(journey: AdultJourneyView): string {
   const stageId = adultJourneyPosition(journey)?.stageId
-  return stageId ? `/cursos/etapa/${encodeURIComponent(stageId)}` : '/progresso'
+  return stageId ? `/criar/jornada/etapa/${encodeURIComponent(stageId)}` : '/progresso'
 }
 
 /** A jornada já entregou tudo o que a ferramenta pede (as capacidades sobrevivem ao fim do acesso). */

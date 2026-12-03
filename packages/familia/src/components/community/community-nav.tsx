@@ -5,23 +5,15 @@ import { LessonMobileTopbar } from '@sistemazero/member-shell/components/lesson-
 import { StreakWidget } from '@sistemazero/member-shell/components/lesson-ui/streak-widget'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
 import { SystemLogo } from '@sistemazero/ui/system-logo'
-import {
-  CircleHelp,
-  Ellipsis,
-  Mail,
-  Palette,
-  PersonStanding,
-  Receipt,
-  Sofa,
-  Trophy,
-} from 'lucide-react'
+import { CircleHelp, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
+import { type CSSProperties, useRef } from 'react'
 import { cn } from '@/lib/cn'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import { useAdultGamification } from './gamification-provider'
-import { isNavItemActive, NAV_ITEMS, type NavItem, visibleCommunityNav } from './nav'
+import { FOOTER_ITEMS, isNavItemActive, NAV_ITEMS, type NavItem } from './nav'
+import { unreadLabel } from './recados-badge'
 import { UserMenu } from './user-menu'
 
 // `prefetch={false}` PROPOSITAL em todos os links (mesmo motivo do kids): rotas `force-dynamic` +
@@ -34,27 +26,11 @@ export const COMMUNITY_SIDEBAR_WIDTH = '14.4rem'
 export const communitySidebarWidth = (lesson: boolean) =>
   lesson ? 'calc(14.4 * 1.125rem)' : COMMUNITY_SIDEBAR_WIDTH
 
-function unreadLabel(count: number) {
-  return count > 0 ? `Recados, ${count} ${count === 1 ? 'novo' : 'novos'}` : 'Recados'
-}
-
-function UnreadBadge({ count }: { count: number }) {
-  if (count <= 0) return null
-  return (
-    <span
-      aria-hidden
-      className="ml-auto inline-grid h-[calc(1.4*var(--sz-community-rem,1rem))] min-w-[calc(1.4*var(--sz-community-rem,1rem))] place-items-center rounded-full bg-(--cta) px-1.5 font-bold text-(--cta-tinta) text-[calc(0.85*var(--sz-community-rem,1rem))]"
-    >
-      {count > 9 ? '9+' : count}
-    </span>
-  )
-}
-
 /**
- * O MENU LATERAL do "Estúdio à noite" (25/10/2026), do `lg` para cima: a logo, os seis destinos com
- * ícone E texto, Recados com o selo de não lidos e, no pé, o cartão da pessoa (foto com o anel da
- * etapa, nome e etapa), que abre o menu do perfil. O item da página atual ganha a carta escura e a
- * barra amarela à esquerda, além do `aria-current`.
+ * O MENU LATERAL do Família (proposta de 03/12/2026), do `lg` para cima: a logo, os cinco destinos
+ * com ícone E texto e, no pé, Conta, Ajuda e o cartão da pessoa (foto com o anel da etapa, nome e
+ * etapa), que abre o menu do perfil (Recados com os não lidos, oficinas, avatar, espaço 3D e
+ * compras). O item da página atual ganha o destaque e o `aria-current`.
  *
  * `collapsed` (27/10/2026): nas telas de foco o menu recolhe (a alça mora no `CommunityFrame`). A
  * coluna encolhe até zero enquanto o conteúdo, de largura fixa, desliza junto para fora da tela:
@@ -74,7 +50,6 @@ export function CommunitySidebar({
   arquipelagoLiberado?: boolean
 }) {
   const pathname = usePathname() ?? ''
-  const recadosActive = pathname === '/recados' || pathname.startsWith('/recados/')
 
   return (
     <aside
@@ -109,29 +84,27 @@ export function CommunitySidebar({
             system="familia"
             surface="escuro"
             priority
-            className="w-[calc(8*var(--sz-community-rem,1rem))]"
+            className="w-[calc(11*var(--sz-community-rem,1rem))]"
           />
         </Link>
-        {/* Só a lista rola numa janela baixa: o cartão da pessoa fica sempre à vista no pé. */}
+        {/* Só a lista rola numa janela baixa: Conta, Ajuda e o cartão da pessoa ficam no pé. */}
         <nav aria-label="Principal" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
-          {visibleCommunityNav(NAV_ITEMS, arquipelagoLiberado).map((item) => (
+          {NAV_ITEMS.map((item) => (
             <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
           ))}
-          <span aria-hidden className="mx-2 my-2.5 h-px bg-(--linha-escura)" />
-          <Link
-            href="/recados"
-            prefetch={false}
-            aria-current={recadosActive ? 'page' : undefined}
-            aria-label={unreadLabel(unread)}
-            className={sidebarItemClass(recadosActive)}
-          >
-            <Mail className="size-6 shrink-0" aria-hidden />
-            Recados
-            <UnreadBadge count={unread} />
-          </Link>
         </nav>
-        <div className="shrink-0 pt-4">
-          <UserMenu user={user} variant="card" />
+        <nav aria-label="Conta e ajuda" className="flex shrink-0 flex-col gap-1 pt-3">
+          {FOOTER_ITEMS.map((item) => (
+            <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
+          ))}
+        </nav>
+        <div className="shrink-0 pt-3">
+          <UserMenu
+            user={user}
+            variant="card"
+            unread={unread}
+            arquipelagoLiberado={arquipelagoLiberado}
+          />
         </div>
       </div>
     </aside>
@@ -142,7 +115,7 @@ function sidebarItemClass(active: boolean) {
   return cn(
     'flex min-h-[calc(2.8*var(--sz-community-rem,1rem))] items-center gap-3.5 rounded-[calc(0.7*var(--sz-community-rem,1rem))] px-3.5 font-bold text-[calc(0.95*var(--sz-community-rem,1rem))] no-underline transition-colors',
     active
-      ? 'bg-(--carta) text-(--texto-claro) shadow-[inset_4px_0_0_var(--cta)]'
+      ? 'bg-(--menu-ativo) text-(--menu-ativo-tinta)'
       : 'text-(--texto-claro-2) hover:bg-(--carta) hover:text-(--texto-claro)',
   )
 }
@@ -163,7 +136,8 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
 
 /**
  * A barra do topo do celular e do tablet (abaixo do `lg`): a logo, Recados (ícone com o selo) e a
- * foto que abre o menu do perfil. A navegação mora nas abas de baixo. `compact` é a sala ao vivo:
+ * foto que abre o menu do perfil, onde ficam também Conta e Ajuda. A navegação mora nas abas de
+ * baixo. `compact` é a sala ao vivo:
  * a mesma barra em toda largura, sem menu lateral nem abas, porque a sala desenha a própria barra
  * fixa embaixo.
  */
@@ -172,11 +146,13 @@ export function CommunityTopBar({
   unread,
   compact = false,
   lesson = false,
+  arquipelagoLiberado = false,
 }: {
   user: SessionUserWithAvatar
   unread: number
   compact?: boolean
   lesson?: boolean
+  arquipelagoLiberado?: boolean
 }) {
   const pathname = usePathname() ?? ''
   const recadosActive = pathname === '/recados' || pathname.startsWith('/recados/')
@@ -219,23 +195,20 @@ export function CommunityTopBar({
             </span>
           ) : null}
         </Link>
-        <UserMenu user={user} />
+        <UserMenu user={user} unread={unread} arquipelagoLiberado={arquipelagoLiberado} />
       </LessonMobileTopbar>
     )
   return (
     <header
-      className={cn(
-        'sz-palco sticky top-0 z-40 border-(--linha-escura) border-b bg-(--topo) bg-none',
-        !compact && 'lg:hidden',
-      )}
+      className={cn('sticky top-0 z-40 bg-background text-foreground', !compact && 'lg:hidden')}
     >
       <div className="flex min-h-[calc(3.4*var(--sz-community-rem,1rem))] items-center justify-between gap-3 px-4">
         <Link href="/" prefetch={false} aria-label="Início" className="flex shrink-0 items-center">
           <SystemLogo
             system="familia"
-            surface="escuro"
+            surface="claro"
             priority
-            className="w-[calc(6.4*var(--sz-community-rem,1rem))]"
+            className="w-[calc(8.5*var(--sz-community-rem,1rem))]"
           />
         </Link>
         <div className="flex shrink-0 items-center gap-2.5">
@@ -245,8 +218,8 @@ export function CommunityTopBar({
             aria-current={recadosActive ? 'page' : undefined}
             aria-label={unreadLabel(unread)}
             className={cn(
-              'relative inline-flex h-[calc(2.4*var(--sz-community-rem,1rem))] items-center gap-2 rounded-[calc(0.6*var(--sz-community-rem,1rem))] bg-(--carta) px-3 font-bold text-(--texto-claro) text-[calc(0.9*var(--sz-community-rem,1rem))]',
-              recadosActive && 'shadow-[inset_0_0_0_2px_var(--cta)]',
+              'relative inline-flex h-[calc(2.4*var(--sz-community-rem,1rem))] items-center gap-2 rounded-[calc(0.6*var(--sz-community-rem,1rem))] border border-border bg-card px-3 font-bold text-foreground text-[calc(0.9*var(--sz-community-rem,1rem))]',
+              recadosActive && 'shadow-[inset_0_0_0_2px_var(--menu-ativo)]',
             )}
           >
             <Mail className="size-5" aria-hidden />
@@ -260,198 +233,61 @@ export function CommunityTopBar({
               </span>
             ) : null}
           </Link>
-          <UserMenu user={user} />
+          <UserMenu user={user} unread={unread} arquipelagoLiberado={arquipelagoLiberado} />
         </div>
       </div>
     </header>
   )
 }
 
-/** As quatro abas fixas do celular; o resto mora em "Mais". */
-const TAB_HREFS = ['/', '/cursos', '/criar', '/comunidade'] as const
-
-function navItem(href: string): NavItem {
-  const item = NAV_ITEMS.find((candidate) => candidate.href === href)
-  if (!item) throw new Error(`Item de navegação ausente: ${href}`)
-  return item
-}
-
 /**
- * O que fica em "Mais": as rotas que não têm aba (e acendem "Mais" quando abertas). Oficinas e
- * Ajuda vêm do `NAV_ITEMS` (os mesmos prefixos do menu lateral); só o rótulo muda.
+ * As ABAS de baixo do celular (abaixo do `lg`): os cinco destinos (Início, Aprender, Comunidade,
+ * Criar e Minha), com ícone E texto e 64 px de altura; o botão amarelo de cada tela fica ao alcance
+ * do polegar. Conta, Ajuda e o resto moram no menu do perfil, na barra do topo.
  */
-const MORE_LINKS: readonly NavItem[] = [
-  { ...navItem('/oficinas'), label: 'Oficinas ao vivo' },
-  navItem('/arquipelago'),
-  { href: '/recados', label: 'Recados', icon: Mail },
-  { href: '/progresso', label: 'Seu progresso', icon: Trophy },
-  navItem('/ajuda'),
-  { href: '/perfil', label: 'Meu perfil', icon: Palette },
-  { href: '/meu-avatar', label: 'Meu avatar 3D', icon: PersonStanding },
-  { href: '/quarto', label: 'Meu espaço 3D', icon: Sofa },
-  { href: '/compras', label: 'Compras e assinatura', icon: Receipt },
-]
-
-function inMore(pathname: string, links: readonly NavItem[]) {
-  return links.some((link) => isNavItemActive(link, pathname))
-}
-
-/**
- * As ABAS de baixo do celular (abaixo do `lg`): Início, Cursos, Criar, Comunidade e Mais. O botão
- * amarelo de cada tela fica ao alcance do polegar, e as abas têm 64 px de altura com ícone E texto.
- * "Mais" abre um painel com o resto (Oficinas, Recados, Seu progresso, Ajuda, perfil e compras):
- * botão com `aria-expanded`, Esc fecha e devolve o foco, clicar fora fecha.
- */
-export function CommunityTabs({
-  lesson = false,
-  unread,
-  arquipelagoLiberado = false,
-}: {
-  unread: number
-  lesson?: boolean
-  arquipelagoLiberado?: boolean
-}) {
+export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
   const pathname = usePathname() ?? ''
-  const [open, setOpen] = useState(false)
-  const panelId = useId()
-  const ref = useRef<HTMLDivElement>(null)
-  const trigger = useRef<HTMLButtonElement>(null)
   const navigation = useRef<HTMLElement>(null)
-  const tabs = TAB_HREFS.map((href) => NAV_ITEMS.find((item) => item.href === href)).filter(
-    (item): item is NavItem => Boolean(item),
-  )
-  const moreLinks = visibleCommunityNav(MORE_LINKS, arquipelagoLiberado)
-  const moreActive = inMore(pathname, moreLinks)
 
   // O rodapé fixo da aula fica logo acima destas abas: elas publicam a altura medida (a mesma régua
   // da barra do Kids, no member-shell).
   useLessonTabsHeight(navigation)
 
-  // Trocar de página fecha o painel.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: o efeito reage SÓ à troca de rota.
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
-    if (!open) return
-    const onClick = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false)
-    }
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      trigger.current?.focus()
-    }
-    document.addEventListener('mousedown', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
   const tabClass = (active: boolean) =>
     cn(
       lesson
         ? 'flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 py-1.5 font-bold text-[calc(0.68*var(--sz-community-rem,1rem))] tracking-tight transition-colors'
-        : 'flex min-h-[var(--sz-community-tab-min-height,calc(3.2*var(--sz-community-rem,1rem)))] min-w-0 flex-col items-center justify-center gap-0.5 pt-1.5 pb-2 font-bold text-[calc(0.85*var(--sz-community-rem,1rem))] leading-tight no-underline',
+        : 'flex min-h-[var(--sz-community-tab-min-height,calc(3.2*var(--sz-community-rem,1rem)))] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 pt-1.5 pb-2 font-semibold text-[calc(0.74*var(--sz-community-rem,1rem))] leading-tight no-underline',
       active ? 'text-(--cta)' : 'text-(--legenda-clara) hover:text-(--texto-claro)',
     )
 
-  // ⚠️ A ordem no DOM é abas → painel (o leitor de tela chega ao "Mais" e logo depois ao que ele
-  // abriu); o `flex-col-reverse` só desenha o painel por cima das abas.
   return (
-    <div
-      ref={ref}
+    <nav
+      ref={navigation}
+      aria-label="Principal"
       className={cn(
-        'sz-palco fixed inset-x-0 bottom-0 z-40 flex flex-col-reverse bg-(--topo) bg-none',
+        // Larguras pelo nome ("Comunidade" é a mais longa), como nas telas da proposta.
+        'sz-palco fixed inset-x-0 bottom-0 z-40 flex justify-around border-(--linha-escura) border-t bg-(--topo) bg-none px-1 pb-[env(safe-area-inset-bottom)]',
         lesson ? 'md:hidden' : 'lg:hidden',
       )}
-      // Como no menu do perfil: só fecha quando o foco VAI para fora (Tab); o clique fora já fecha
-      // pelo `mousedown`.
-      onBlur={(event) => {
-        const next = event.relatedTarget as Node | null
-        if (open && next && !ref.current?.contains(next)) setOpen(false)
-      }}
     >
-      <nav
-        ref={navigation}
-        aria-label="Principal"
-        className="grid grid-cols-[1fr_1fr_1fr_1.85fr_1fr] border-(--linha-escura) border-t pb-[env(safe-area-inset-bottom)]"
-      >
-        {tabs.map((item) => {
-          const Icon = item.icon
-          const current = isNavItemActive(item, pathname)
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              prefetch={false}
-              aria-current={current ? 'page' : undefined}
-              // Com o painel aberto, o destaque passa para "Mais"; a página atual segue anunciada.
-              // A aba da página atual não troca a rota: fecha o painel no clique.
-              onClick={() => setOpen(false)}
-              className={tabClass(current && !open)}
-            >
-              <Icon className="size-6" aria-hidden />
-              {item.label}
-            </Link>
-          )
-        })}
-        <button
-          ref={trigger}
-          type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
-          className={cn(tabClass(open || moreActive), 'relative')}
-        >
-          <span className="relative">
-            <Ellipsis className="size-6" aria-hidden />
-            {unread > 0 ? (
-              <span
-                aria-hidden
-                className="absolute -top-1 -right-2 size-3 rounded-full bg-(--cta) ring-2 ring-(--topo)"
-              />
-            ) : null}
-          </span>
-          Mais
-          {unread > 0 ? <span className="sr-only">, {unreadLabel(unread)}</span> : null}
-        </button>
-      </nav>
-      {open ? (
-        <nav
-          id={panelId}
-          aria-labelledby={`${panelId}-titulo`}
-          className="max-h-[70dvh] overflow-y-auto border-(--linha-escura) border-t px-3 pt-3 pb-2"
-        >
-          <p id={`${panelId}-titulo`} className="sz-kicker px-2 pb-2">
-            Mais
-          </p>
-          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-            {moreLinks.map((link) => {
-              const Icon = link.icon
-              const active = isNavItemActive(link, pathname)
-              return (
-                <li key={link.href}>
-                  <ArquipelagoNavLink
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    // O link da página atual não troca a rota: fecha o painel no clique.
-                    onClick={() => setOpen(false)}
-                    className={sidebarItemClass(active)}
-                  >
-                    <Icon className="size-6 shrink-0" aria-hidden />
-                    {link.label}
-                    {link.href === '/recados' ? <UnreadBadge count={unread} /> : null}
-                  </ArquipelagoNavLink>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-      ) : null}
-    </div>
+      {NAV_ITEMS.map((item) => {
+        const Icon = item.icon
+        const current = isNavItemActive(item, pathname)
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            prefetch={false}
+            aria-current={current ? 'page' : undefined}
+            aria-label={item.shortLabel ? item.label : undefined}
+            className={tabClass(current)}
+          >
+            <Icon className="size-6" aria-hidden />
+            <span className="max-w-full truncate px-0.5">{item.shortLabel ?? item.label}</span>
+          </Link>
+        )
+      })}
+    </nav>
   )
 }

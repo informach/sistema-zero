@@ -30,7 +30,7 @@ export function TrackCard({
   const label = trackLabel(summary.track)
   return (
     <Link
-      href={`/cursos/trilha/${summary.track}`}
+      href={`/aprender/trilhas/${summary.track}`}
       prefetch={false}
       className="sz-card group flex flex-col overflow-hidden text-foreground no-underline transition-colors hover:border-foreground/40"
     >
@@ -72,7 +72,7 @@ export function TrackCard({
         <span
           className={cn(
             'mt-auto self-start',
-            primary ? 'sz-btn' : 'sz-btn-outline group-hover:bg-(--carta-2)',
+            primary ? 'sz-btn' : 'sz-btn-outline group-hover:bg-muted',
           )}
         >
           Ver a trilha {summary.track.toUpperCase()}

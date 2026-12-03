@@ -65,7 +65,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
         <div role="status" className="sz-card flex flex-col items-start gap-3 p-7">
           <strong className="sz-h3">Etapa indisponível agora.</strong>
           <p className="m-0 text-muted-foreground">Tente novamente em alguns instantes.</p>
-          <Link href={`/cursos/etapa/${encodeURIComponent(id)}`} className="sz-btn">
+          <Link href={`/criar/jornada/etapa/${encodeURIComponent(id)}`} className="sz-btn">
             Tentar de novo
           </Link>
         </div>
@@ -73,7 +73,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
     )
   const curriculum = gamification.body?.journey?.curriculum
   if (curriculum) {
-    if (id === 'god' || id === 'lenda') redirect('/maestrias')
+    if (id === 'god' || id === 'lenda') redirect('/criar/jornada/maestrias')
     if (!curriculum.stages.some((item) => item.level === id)) notFound()
     // As ferramentas de cada etapa: a jornada adulta do currículo usa o `level` como id da etapa.
     const capabilities = Object.fromEntries(
@@ -223,7 +223,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
               ) : (
                 <UnlockTile
                   icon={ArrowRight}
-                  tone="text-(--sz-community-action-light)"
+                  tone="text-(--link)"
                   name={`A etapa ${badge.position + 1}`}
                   text={nextStage?.title ?? 'A próxima etapa da jornada.'}
                 />

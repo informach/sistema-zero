@@ -47,7 +47,7 @@ jobs:
           - grupo: financeiro
             pacotes: catalog payments fiscal funnel messaging
           - grupo: interfaces
-            pacotes: member-shell community community-kids admin
+            pacotes: member-shell familia community-kids admin
     env:
       NODE_OPTIONS: --max-old-space-size=8192
       PACOTES: ${{ matrix.pacotes }}

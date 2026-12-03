@@ -61,7 +61,7 @@ export function CatalogFilterBar({ filters, onChange }: Props) {
                 'sz-btn-sm px-1 text-[0.85rem] sm:px-[0.9rem] sm:text-[0.9rem]',
                 // O filtro escolhido é a ficha escura: o amarelo fica só para a ação da tela.
                 pressed
-                  ? 'sz-btn-quiet bg-(--noite) text-(--texto-claro) hover:bg-(--noite) hover:text-(--texto-claro)'
+                  ? 'sz-btn-quiet bg-(--escuro) text-(--texto-claro) hover:bg-(--escuro) hover:text-(--texto-claro)'
                   : 'sz-btn-quiet bg-transparent hover:bg-muted',
               )}
             >

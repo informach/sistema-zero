@@ -2,7 +2,7 @@
 
 Estado: checkpoint de integração local, ainda em validação. Não é aceite das MP-30 a MP-38, nem autorização operacional de implantação. Sem push, deploy ou alteração de banco compartilhado nesta rodada.
 
-Base local: `e4fe80c58`. Remoto incorporado neste checkpoint: `6600156b856143d4dd6c2f8ddf76721650d2f473`. Nova leitura do remoto encontrou `52fbf1701`; os três commits posteriores ainda não foram incorporados.
+Base local: `e4fe80c58`. Remoto incorporado neste checkpoint: `6600156b856143d4dd6c2f8ddf76721650d2f473`. Os três commits remotos seguintes, até `52fbf1701`, foram incorporados em um segundo merge sem conflitos, depois da revisão da navegação, do tema e dos caminhos de CI renomeados.
 
 ## Contratos preservados
 
@@ -73,3 +73,10 @@ O kernel da worktree anterior foi copiado como cache e qualificado contra as fon
 ## CI preparado
 
 O diagnóstico de tipos específico de Members ainda não existe na branch padrão `main`. A execução canônica de CI pode ser despachada na branch de revisão após o checkpoint: `deploy-staging` exige literalmente `github.ref == 'refs/heads/staging'`, portanto não publica a branch de revisão. Esse despacho é validação, não promoção de staging ou produção. O resultado ainda não foi obtido neste relatório.
+
+
+## Segundo checkpoint remoto
+
+Incorporados `0f0ffa2cb`, `0d44facef` e `52fbf1701`: cinco destinos do Família, caminhos legados com redirecionamento, tema semântico e referências de CI ao pacote renomeado. Nenhuma mudança de autorização ou migration veio nesses três commits. Foram executados, um arquivo por processo, os oito arquivos de teste alterados de Família/UI, todos com saída zero. Biome conferiu 74 arquivos sem correção. A conferência conjunta dos contratos de tipos do CI, artefato do kernel e integridade das migrations passou em 18 casos e 580 asserções. A árvore não contém conflitos ou erros de whitespace neste merge.
+
+Os tipos globais de Members e Studio continuam sem aceite local por memória. A validação canônica será executada na branch própria de integração. Isso não altera os gates de implantação nem marca tarefas Multiplayer como concluídas.

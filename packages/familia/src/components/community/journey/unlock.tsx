@@ -20,7 +20,7 @@ export const UNLOCK_TILES: Record<
     name: 'O Estúdio livre',
     text: 'Crie jogos seus, fora das aulas.',
     icon: Puzzle,
-    tone: 'text-(--cta)',
+    tone: 'text-(--link)',
   },
   pinta: {
     name: 'O Pinta',
@@ -68,7 +68,7 @@ export const UNLOCK_TILES: Record<
     name: 'O Pensa',
     text: 'Planeja o jogo com você, em missões.',
     icon: Lightbulb,
-    tone: 'text-(--cta)',
+    tone: 'text-(--link)',
   },
 }
 
@@ -88,7 +88,7 @@ export function UnlockTile({
       <span
         aria-hidden="true"
         className={cn(
-          'inline-flex size-11 flex-none items-center justify-center rounded-xl bg-(--carta-2)',
+          'inline-flex size-11 flex-none items-center justify-center rounded-xl bg-muted',
           tone,
         )}
       >
