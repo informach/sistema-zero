@@ -1,6 +1,6 @@
 # Mensagem para a outra sessão: MP-39
 
-Implemente a parte local da **MP-39, Turtle**, em branch e worktree próprias a partir de `21e93a098`, HEAD da sua entrega revisada da MP-38. A frente principal está revisando e integrando a MP-38; eventuais correções comuns serão enviadas depois. Não edite a worktree principal nem incorpore alterações financeiras.
+Implemente a parte local da **MP-39, Turtle**, em branch e worktree próprias a partir de `21e93a098`, HEAD da sua entrega revisada da MP-38. Antes de começar, aplique `git cherry-pick 25e049cca12eb5505bf05d5112eeee63d26de0eb`: é a revisão de integração local aprovada da MP-38, com as correções comuns. O patch completo foi conferido sobre essa base. Se o trabalho já começou, aplique o commit antes da revisão final e comunique qualquer conflito; não descarte as alterações próprias. Não edite a worktree principal nem incorpore alterações financeiras.
 
 Leia as regras do repositório, a MP-39 em `docs/superpowers/plans/2026-11-29-multiplayer-completo/06-adaptadores-python.md`, os contratos comuns, `adapter-runtime-contract.ts`, `replicaAdapter.ts` e o runtime real em `packages/studio/src/runtime/python/turtle/`.
 

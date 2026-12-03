@@ -81,3 +81,7 @@ Esta revisão não é homologação online. O port de captura do compilador deve
 A implementação desse port deve executar o projeto exato no ambiente isolado, sem usar o `new Function` dos helpers de teste no servidor. Captura e participação precisam aplicar o mesmo congelamento do mundo na notificação oficial de cena e uma receita reproduzível por revisão; timers ou construção não determinística não podem gerar um mapa publicado e outro mapa nos participantes. Esses contratos ficam explícitos antes de conectar o port às MP-21/31.
 
 Água alagando o terreno e cenário do Molda ficam recusados na publicação local; não foram implementados no kernel. A precisão do heightfield de 65 × 65 e a apresentação local de minimapa/amigos continuam com os limites do relatório externo e sem aceite completo. A MP-38 global e o total integralmente concluído permanecem inalterados.
+
+## Registro local
+
+Correções e evidências registradas em `25e049cca12eb5505bf05d5112eeee63d26de0eb`. O patch completo foi conferido por `git apply --cached --check` sobre um índice isolado de `21e93a098`, sem modificar a worktree externa. O acompanhamento principal mantém a MP-38 global aberta e quatorze tarefas inteiramente aceitas em 64. A [MP-39](MP-39-delegacao.md) recebe a base externa mais esse commit, sem herdar alterações financeiras.

@@ -110,7 +110,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-35 | game-2d-advanced | 08,18,21,31,33 | [ ] [Revisão e integração locais](../../../qa/multiplayer/MP-35-integracao-20261202.md); compilação de campanha e dependências online pendentes |
 | MP-36 | game-3d | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-36-integracao-20261202.md) |
 | MP-37 | game-3d-advanced | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-37-integracao-20261203.md), `1c1877194`; online pendente |
-| MP-38 | world-3d | 08,18,21,31,33 | [ ] |
+| MP-38 | world-3d | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-38-integracao-20261203.md), `25e049cca`; online pendente |
 | MP-39 | python-turtle | 08,22,30,31,33 | [ ] |
 | MP-40 | python-pgzero | 08,22,30,31,33 | [ ] |
 | MP-41 | python-pygame | 08,22,30,31,33 | [ ] |
