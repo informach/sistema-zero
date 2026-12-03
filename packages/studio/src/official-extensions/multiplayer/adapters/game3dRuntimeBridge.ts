@@ -20,8 +20,9 @@
  * - o modelo GLB é só aparência: o tamanho vem dos colliders das regras e, enquanto o arquivo não
  *   chega (ou se falhar), aparece o cubo de reserva do motor, do mesmo tamanho;
  * - o placar do Multiplayer vai para a camada de texto do anfitrião (`hud`), não para o HUD da
- *   criança; a câmera que acompanha o próprio herói volta ao enquadramento do projeto quando o
- *   herói deixa de ser do jogador, sai da cena, na limpeza e no descarte.
+ *   criança; a câmera que acompanha o próprio herói é a de quem hospeda (`hostFollowCamera`), por
+ *   cima do modo de câmera do projeto, e é solta quando o herói deixa de ser do jogador, sai da
+ *   cena, na troca de cena, na limpeza e no descarte (o projeto volta exatamente ao que era).
  */
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
 import type { Object3D } from 'three'
@@ -153,12 +154,8 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   let stopped = api.isPaused()
   let scene: Game3dScene | null = null
   let layer: Game3dPresentationLayer | null = null
-  /** O herói que a câmera acompanha e o enquadramento do projeto antes disso. */
-  let camera: {
-    target: Replica
-    position: [number, number, number]
-    quaternion: [number, number, number, number]
-  } | null = null
+  /** O herói que a câmera de quem hospeda acompanha (por cima do modo de câmera do projeto). */
+  let camera: { target: Replica } | null = null
   const replicas = new Map<number, Replica>()
   const byEntity = new Map<number, number>()
   const inputListeners = new Set<(input: PlayerInput) => void>()
@@ -253,29 +250,22 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   }
 
   /**
-   * Devolve a câmera ao enquadramento do projeto (o de antes de a ponte acompanhar o herói). Numa
-   * cena que deixou de ser a vigente não há o que devolver: o recomeço refaz a câmera do projeto.
+   * Devolve a câmera ao projeto: o runtime volta a pose de antes e o modo de câmera da criança
+   * (que nunca mudou) segue valendo. Numa cena já descartada não há o que devolver.
    */
   function releaseCamera() {
     const current = camera
     camera = null
-    if (!current || current.target.scene !== scene) return
-    const [x, y, z] = current.position
-    api.setCameraPosition(current.target.scene, x, y, z)
-    const [qx, qy, qz, qw] = current.quaternion
-    api.setQuaternion(current.target.scene.camera, qx, qy, qz, qw)
+    if (current) api.releaseHostCamera(current.target.scene)
   }
 
   function follow(replica: Replica) {
     if (camera) return
-    const view = replica.scene.camera
-    camera = {
-      target: replica,
-      position: [view.position.x, view.position.y, view.position.z],
-      quaternion: [view.quaternion.x, view.quaternion.y, view.quaternion.z, view.quaternion.w],
-    }
-    api.cameraDistance(replica.scene, FOLLOW_DISTANCE, FOLLOW_HEIGHT)
-    api.cameraMode(replica.scene, 'longe', replica.root)
+    camera = { target: replica }
+    api.hostFollowCamera(replica.scene, replica.root, {
+      distance: FOLLOW_DISTANCE,
+      height: FOLLOW_HEIGHT,
+    })
   }
 
   /** Solta todas as réplicas e invalida os handles (os objetos saem com `layer.remove`). */
@@ -294,8 +284,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   function switchTo(next: Game3dScene | null, restarted: boolean) {
     if (next === scene && !restarted) return
     const previous = scene
-    // A câmera de uma cena que saiu não volta; a de uma cena que continua é devolvida no dropAll.
-    if (camera && camera.target.scene !== next) camera = null
+    // O dropAll devolve a câmera da cena anterior (se ela continua viva, o projeto a reencontra).
     dropAll()
     layer?.dispose()
     scene = next

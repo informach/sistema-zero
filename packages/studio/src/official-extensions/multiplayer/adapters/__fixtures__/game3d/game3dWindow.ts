@@ -43,6 +43,9 @@ export interface Game3dTestApi extends Game3dHostApi {
   keyDown(code: string): boolean
   hudText(corner: string, value: string): void
   createScene(canvasId: string): RuntimeScene
+  createFullscreenScene(background?: string): RuntimeScene
+  dispose(scene: Game3dScene): void
+  animate(scene: Game3dScene, callback: (dt: number) => void): void
   createBox(scene: Game3dScene, options?: { size?: number; color?: string }): RealThree.Mesh | null
   pickAtMouse(scene: Game3dScene): RealThree.Object3D | null
 }

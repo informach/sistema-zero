@@ -771,3 +771,68 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(window.warnings).toEqual(solo.warnings)
   })
 })
+
+describe('ponte do Jogo 3D · a câmera do projeto fica intacta', () => {
+  test('projeto com câmera isométrica: a ponte acompanha o herói e devolve o modo da criança', async () => {
+    const window = newWindow()
+    let kid: THREE.Mesh | null = null
+    const { bridge } = await setup({ window, run: false })
+    window.api.runProject(() => {
+      const scene = window.api.createScene('palco')
+      kid = window.api.createBox(scene, { size: 1 })
+      window.api.cameraMode(scene, 'isometrica', kid!)
+      window.api.animate(scene, () => {})
+    })
+    await settle()
+    const scene = window.scene()! as unknown as {
+      camera: THREE.Camera
+      _cameraMode: string
+      _camDistance?: unknown
+    }
+    window.frame()
+    const projectCamera = scene.camera
+    const own = bridge.createReplica(
+      view(1, KIND.hero, [3, 0.75, -2], { owned: true, ownerSlot: 1 }),
+    )
+    window.frame()
+    expect(scene.camera.position.toArray()).toEqual([3, 4.75, 5])
+    expect(scene._cameraMode).toBe('isometric')
+    expect(scene.camera === projectCamera).toBe(true)
+    expect(scene._camDistance === undefined).toBe(true)
+    bridge.removeReplica(own)
+    window.frame()
+    const before = scene.camera.position.clone()
+    window.api.setPosition(kid!, 6, 0, 6)
+    window.frame()
+    // A câmera isométrica do projeto volta a seguir o objeto da criança.
+    expect(scene.camera.position.equals(before)).toBe(false)
+    expect(scene._cameraMode).toBe('isometric')
+  })
+
+  test('segunda cena com a primeira viva: a câmera da primeira é devolvida ao projeto', async () => {
+    const { window, bridge } = await setup()
+    const first = window.scene()!
+    const pose = first.camera.position.toArray()
+    bridge.createReplica(view(1, KIND.hero, [3, 0.75, -2], { owned: true, ownerSlot: 1 }))
+    window.frame()
+    expect(first.camera.position.toArray()).toEqual([3, 4.75, 5])
+    const events: string[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    // O projeto abre outra cena em tela cheia; a primeira continua viva.
+    const second = window.api.createFullscreenScene('#000000')
+    await settle()
+    expect(first._disposed).toBe(false)
+    expect(window.scene() === second).toBe(true)
+    expect(events).toEqual(['restart'])
+    window.frame()
+    expect(first.camera.position.toArray()).toEqual(pose)
+    // A segunda some: a primeira volta a ser a vigente, com a câmera do projeto.
+    window.api.dispose(second)
+    await settle()
+    expect(window.scene() === first).toBe(true)
+    expect(events).toEqual(['restart', 'restart'])
+    window.frame()
+    expect(first.camera.position.toArray()).toEqual(pose)
+    expect((first as unknown as { _cameraMode: string })._cameraMode).toBe('manual')
+  })
+})
