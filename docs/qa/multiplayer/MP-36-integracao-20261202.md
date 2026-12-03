@@ -77,3 +77,5 @@ A sessão externa pode avançar na [entrega local da MP-37](MP-37-tarefa-local-2
 ## Encerramento da revisão local
 
 O [recibo do harness](MP-36-integracao-harness.json) foi regenerado no final, com as fontes atuais: 92 checagens em cooperação, 104 em turnos e 92 em ação competitiva, todas aprovadas. Ele registra os hashes de kernel, runtime, regras e adaptador compartilhado. O full review final conferiu descarte, aquisição parcial, gerações, entrada, privado, observação nativa, orçamento, geração, escopo e coerência do plano; os limites pendentes estão descritos acima e a caixa global da MP-36 permanece aberta. Não houve push, merge, CI remoto, deploy ou acesso a banco compartilhado.
+
+O commit das correções e da integração é `ec888dd0f`. Os hashes originais de congelamento são dos bytes da cópia de trabalho Windows; o recibo também registra `sha256Lf` para conferir textos normalizados em LF no Git e preservar portabilidade das evidências. Imagens conservam seu hash binário.
