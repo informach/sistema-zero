@@ -4,8 +4,8 @@
  */
 import type { EntityStateView, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { PYTHON_TURTLE_PRESENTATION } from '../../pythonTurtlePresentation'
+import { TURTLE_PALETTE } from './layout'
 import type { TurtleRoom } from './room'
-import { TURTLE_PALETTE } from './rules'
 
 const SCALE = PYTHON_TURTLE_PRESENTATION.unitsPerKernelUnit
 

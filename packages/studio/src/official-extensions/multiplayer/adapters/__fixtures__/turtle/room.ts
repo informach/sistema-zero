@@ -31,7 +31,7 @@ import {
   type PythonTurtleRuntimeHost,
 } from '../../pythonTurtleRuntimeBridge'
 import { TURTLE_APPEARANCE, TURTLE_DEFINITIONS } from './appearance'
-import { TURTLE_DRAWING_BUDGET, TURTLE_PALETTE } from './rules'
+import { TURTLE_DRAWING_BUDGET, TURTLE_PALETTE } from './layout'
 import { createTurtleScreen, type TurtleScreen } from './screen'
 
 export const SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
