@@ -1,4 +1,4 @@
-import type { MontarArquipelago } from '@sistemazero/arquipelago-contracts'
+import type { MontarArquipelago } from '@sistemazero/arquipelago-contracts/browser'
 import { createRoot } from 'react-dom/client'
 import { conferirContrato } from './contrato-da-entrada'
 import { ESTILOS } from './interface/estilos'

@@ -1,3 +1,29 @@
+## Coordenação — diagnóstico antecipado e integração em revisão, 02/12/2026
+
+O snapshot de tipos `de7c09ebb`, branch isolada
+`codex/fase1-native-types-20261202-cec4b7a6`, run47007627627, é diagnóstico
+de trabalho parcial: jamais integrar ou implantar essa branch. Financeiro passou;
+os outros grupos apontaram contratos/chamadas/fixtures incompatíveis e foram
+distribuídos às frentes donas. Novo snapshot será necessário após as correções.
+
+Correção independente do contrato do Arquipélago: tipos da montagem visual
+passam pelo subpath `/browser`, preservando o contrato de serviço sem DOM.
+Isso resolve o vazamento de `HTMLElement` para os testes Auth que exercitam o
+Members real, sem adicionar DOM ao serviço nem enfraquecer tipos. Os dois
+consumidores visuais foram atualizados; contratos/gateway288/11230 passaram.
+
+Em trabalho local, a revisão da interface encontrou invalidação de sessão em
+qualquer evento storage. RED1 comprovou que mudar uma preferência em outra aba
+interrompia a consulta; agora só o sinal real de sessão invalida. Fixture real
+React/HappyDOM9/32 verde, com transportes simulados declarados, sem aceite visual.
+
+Hub nativo: RED real reproduziu publicação adulta após recibo terminal. Protocolo
+compartilhado sujeito→conteúdo fecha os cinco escritores da publicação qualificada;
+SQL16/65 cobre duas ordens concorrentes, prazo original, UUID adulto igual ao
+perfil e regressão dos recibos. Não fecha o restante do Hub, jobs ou046002.
+Essas duas últimas unidades ainda não estão publicadas e aguardam integração.
+As quatro etapas prioritárias continuam abertas; nenhuma produção ou venda.
+
 ## Coordenação — fontes atuais e prova real da ajuda, 02/12/2026
 
 Fechadas para publicação independente as leituras privadas Auth de vínculos

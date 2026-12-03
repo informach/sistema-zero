@@ -5,7 +5,6 @@ import {
   type ClubeDoJogo,
   type DesafioAberto,
   EnvioAoClubeSchema,
-  type ModuloDoArquipelago,
   type MoldeDaRotina,
   MoldeDeDesafioSchema,
   MoldeDoJogoDoMuralSchema,
@@ -24,6 +23,7 @@ import {
   SituacaoDoClubeSchema,
   VERSAO_CONTRATO_PLATAFORMA,
 } from '@sistemazero/arquipelago-contracts'
+import type { ModuloDoArquipelago } from '@sistemazero/arquipelago-contracts/browser'
 import { type AdultJourneyView, adultJourneyPosition } from '@sistemazero/core/journey'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
 import { Component, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
