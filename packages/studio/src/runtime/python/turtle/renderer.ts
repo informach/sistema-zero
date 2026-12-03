@@ -16,6 +16,7 @@ import {
 import {
   createTurtleHostPresentation,
   type TurtleHostKeyListener,
+  type TurtleHostPresentationContents,
   type TurtleHostPresentationCounts,
 } from './hostPresentation'
 import { decodeTurtleImage, readTurtleImage, TurtleImageError } from './images'
@@ -104,6 +105,8 @@ export interface TurtleRendererPresentation {
   /** Teclas do canvas para a partida, sem repetição automática, só com uma camada viva. */
   subscribeKeys(listener: TurtleHostKeyListener): () => void
   counts(): TurtleHostPresentationCounts
+  /** O conteúdo atual da camada (para o anfitrião conferir; o Python não o vê). */
+  inspect(): TurtleHostPresentationContents
 }
 export interface TurtleRenderer {
   readonly presentation: TurtleRendererPresentation
@@ -711,6 +714,7 @@ export function createTurtleRenderer(
       },
       subscribeKeys: (listener) => host.subscribeKeys(listener),
       counts: () => host.counts(),
+      inspect: () => host.inspect(),
     },
     missionPose(objectId) {
       if (disposed || closed || !actorItems.get(objectId)?.every((id) => scene.has(id))) return null

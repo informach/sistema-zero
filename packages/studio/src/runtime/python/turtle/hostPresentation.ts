@@ -14,9 +14,9 @@ import {
   type TurtlePresentationPoint,
 } from './presentationProtocol'
 
-type Sprite = Omit<Extract<TurtlePresentationOperation, { op: 'sprite' }>, 'op'>
-type Stroke = Omit<Extract<TurtlePresentationOperation, { op: 'stroke' }>, 'op'>
-type View = { zoom: 1 | 2; x: number; y: number }
+export type Sprite = Omit<Extract<TurtlePresentationOperation, { op: 'sprite' }>, 'op'>
+export type Stroke = Omit<Extract<TurtlePresentationOperation, { op: 'stroke' }>, 'op'>
+export type View = { zoom: 1 | 2; x: number; y: number }
 
 export interface TurtleHostPresentationCounts {
   readonly layer: number
@@ -27,12 +27,23 @@ export interface TurtleHostPresentationCounts {
 
 export type TurtleHostKeyListener = (key: string, down: boolean) => void
 
+/** O que a camada mostra agora (só para quem hospeda: o Python nunca recebe isto). */
+export interface TurtleHostPresentationContents {
+  readonly layer: number
+  readonly sprites: readonly Readonly<Sprite>[]
+  readonly strokes: readonly Readonly<Stroke>[]
+  readonly hud: readonly string[]
+  readonly notice: string | null
+  readonly view: Readonly<View>
+}
+
 export interface TurtleHostPresentation {
   /** Aplica um lote já validado. Uma camada menor que a atual é de uma ponte antiga: `stale`. */
   apply(batch: TurtlePresentationBatch): 'applied' | 'stale'
   /** Alguma camada foi aberta e ainda não foi descartada. */
   live(): boolean
   counts(): TurtleHostPresentationCounts
+  inspect(): TurtleHostPresentationContents
   /** Desenha no espaço da cena (origem no centro, y para baixo). */
   draw(ctx: CanvasRenderingContext2D): void
   /** Desenha o placar e o aviso no espaço da tela. */
@@ -170,6 +181,14 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
     },
     live: () => !disposed && layer > 0,
     counts: () => ({ layer, sprites: sprites.size, strokes: strokes.size, points }),
+    inspect: () => ({
+      layer,
+      sprites: [...sprites.values()].map((sprite) => ({ ...sprite })),
+      strokes: [...strokes.values()].map((stroke) => ({ ...stroke, points: [...stroke.points] })),
+      hud: [...hud],
+      notice,
+      view: { ...view },
+    }),
     draw(ctx) {
       if (disposed || !layer) return
       ctx.save()
