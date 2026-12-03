@@ -48,13 +48,7 @@ function buildSender(now: Date) {
   const award = new AwardGamificationService(gamification, clock, silentLogger)
   const hub: HubGateway = {
     async notifyAccessChanged() {},
-    async listShowcaseByAuthors() {
-      return null
-    },
     async listShowcaseByAuthor() {
-      return null
-    },
-    async listActivityByAuthors() {
       return null
     },
     async checkPlay() {
@@ -205,6 +199,9 @@ describe('SendParentReportsService.runCycle', () => {
     expect(email?.variables.criancas).toBe('Lia')
     expect(email?.variables.resumo).toContain('Lia')
     expect(email?.variables.resumo).toContain('aula concluída')
+    expect(email?.variables.resumo).toContain(
+      'Os jogos desta semana não estão disponíveis neste resumo.',
+    )
     expect(email?.idempotencyKey).toBe(`weekly-report:${ACCOUNT}:w:2026-06-29`)
     // O resumo é do responsável: o botão abre a Família da Área dos pais, não a grade da criança.
     expect(email?.variables.link).toBe('https://kids.example.com/pais/familia')

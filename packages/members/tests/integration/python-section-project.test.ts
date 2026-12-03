@@ -245,6 +245,7 @@ async function setup(
   const env = buildApp({
     pythonProjectChecker: options.unavailable ? undefined : inspector,
     sectionPythonLive: live?.workspace,
+    learningLiveProject: live?.learningProject,
     ...(live ? { now: new Date('2026-11-07T17:00:00Z') } : {}),
   })
   const seeded = seedSampleCourse(
@@ -341,7 +342,9 @@ async function setup(
           signal,
           headers: {
             'x-auth-user-id': userId,
-            'x-auth-account-id': accountId,
+            ...((options.audience ?? 'kids') === 'kids'
+              ? { 'x-auth-account-id': accountId, 'x-auth-kids-context': 'student' }
+              : {}),
             'content-type': 'application/json',
           },
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),

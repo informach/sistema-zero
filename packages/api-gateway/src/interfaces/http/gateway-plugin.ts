@@ -3,6 +3,11 @@ import type { Logger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { createContext, resolveClientIp } from '../../application/pipeline/context'
 import type { Pipeline } from '../../application/pipeline/pipeline'
+import type { GatewayContext } from '../../application/pipeline/stage.port'
+import {
+  type RouteResolveDeps,
+  resolveRequestRoute,
+} from '../../application/pipeline/stages/route-resolve.stage'
 import type { GatewayStore } from '../../domain/ports/gateway-store.port'
 import type { HealthRegistry } from '../../domain/resilience/health.port'
 import { buildCorsPluginOptions } from '../../infrastructure/config/cors.config'
@@ -17,6 +22,7 @@ export interface GatewayAppDeps {
   env: Env
   logger: Logger
   pipeline: Pipeline
+  routing: Pick<RouteResolveDeps, 'resolver' | 'defaultVersion' | 'versionHeaders'>
   corsConfig?: CorsConfig
   health: HealthRegistry
   store: GatewayStore
@@ -50,6 +56,7 @@ export function idleTimeoutSecondsFor(maxUpstreamTimeoutMs: number): number {
  * pelo pipeline (Chain of Responsibility) via catch-all `.all('/*')`.
  */
 export function createGatewayApp(deps: GatewayAppDeps) {
+  const contexts = new WeakMap<Request, GatewayContext>()
   return (
     // `maxRequestBodySize` enforça o teto do corpo no nível do Bun.serve (413
     // automático), de forma robusta — sem pipar o stream de entrada (frágil no Bun).
@@ -63,8 +70,20 @@ export function createGatewayApp(deps: GatewayAppDeps) {
       // Retornar o corpo (stream) faz o Elysia pular o parser default e NÃO consumir
       // o stream → o proxy encaminha o corpo intacto. '' quando não há corpo.
       .onParse({ as: 'global' }, ({ request }) => request.body ?? '')
-      .onError({ as: 'global' }, ({ code, error, set }) => {
-        const { status, body } = buildGatewayErrorResponse({ code, error, logger: deps.logger })
+      .onError({ as: 'global' }, ({ code, error, set, request }) => {
+        const ctx =
+          contexts.get(request) ?? createContext({ request, clientIp: '', logger: deps.logger })
+        if (!ctx.route)
+          ctx.route = resolveRequestRoute(
+            { method: ctx.method, url: ctx.url, headers: request.headers },
+            deps.routing,
+          ).match
+        const { status, body } = buildGatewayErrorResponse({
+          code,
+          error,
+          logger: ctx?.logger ?? deps.logger,
+          protectedRoute: ctx?.route?.route.telemetry === 'protected',
+        })
         set.status = status
         return body
       })
@@ -94,6 +113,7 @@ export function createGatewayApp(deps: GatewayAppDeps) {
           deps.env.TRUSTED_PROXY_HOPS,
         )
         const ctx = createContext({ request, clientIp, logger: deps.logger })
+        contexts.set(request, ctx)
         return deps.pipeline.run(ctx)
       })
   )

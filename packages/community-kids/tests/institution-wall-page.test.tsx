@@ -28,7 +28,9 @@ const originalFetch = globalThis.fetch
 beforeEach(() => {
   // O retorno da moderação (no cabeçalho) pede os avisos: nada a mostrar.
   globalThis.fetch = Object.assign(
-    mock(async () => Response.json({ unseen: 0, reports: [], removed: [] })),
+    mock(async () =>
+      Response.json({ unseen: 0, reportsState: 'protected_hold', reports: [], removed: [] }),
+    ),
     { preconnect: originalFetch.preconnect },
   )
 })

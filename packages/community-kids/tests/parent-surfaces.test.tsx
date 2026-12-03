@@ -99,6 +99,42 @@ afterEach(() => {
 })
 
 describe('o progresso de uma criança', () => {
+  test('jogos indisponíveis não viram zero nem uma semana sem novidades', () => {
+    const unavailable = { ...child, games: null }
+    const view = render(
+      <ChildProgress profileId="profile-1" stats={{ state: 'ready', children: [unavailable] }} />,
+    )
+    const week = screen.getByRole('region', { name: 'Esta semana' })
+    expect(within(week).getByText('Jogos indisponíveis')).toBeTruthy()
+    expect(within(week).queryByText('jogos publicados')).toBeNull()
+    view.unmount()
+    render(
+      <ChildProgress
+        profileId="profile-1"
+        stats={{
+          state: 'ready',
+          children: [
+            {
+              ...unavailable,
+              week: {
+                xpEarned: 0,
+                lessonsCompleted: 0,
+                quizzesPassed: 0,
+                badgesUnlocked: 0,
+                projectsSubmitted: 0,
+                submissionsSubmitted: 0,
+              },
+            },
+          ],
+        }}
+      />,
+    )
+    expect(
+      screen.getByText('Os jogos desta semana não estão disponíveis nesta consulta.'),
+    ).toBeTruthy()
+    expect(screen.queryByText('Sem novidades nesta semana. Que tal criar junto?')).toBeNull()
+  })
+
   test('mostra a semana, a jornada, as ferramentas e o cartão do jogo', () => {
     render(<ChildProgress profileId="profile-1" stats={{ state: 'ready', children: [child] }} />)
     const week = screen.getByRole('region', { name: 'Esta semana' })

@@ -2,6 +2,7 @@ import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { type PintaLessonDeliveryPlan, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import { learningDeliveryActor } from '../src/lib/learning-delivery-actor'
 import type { SessionUser } from '../src/lib/types'
 import type { CallOpts } from '../src/server/gateway'
 
@@ -15,6 +16,8 @@ const user: SessionUser = {
   role: 'customer',
   status: 'active',
   activeProfile: { accountId: randomUUID() },
+  kids: { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
+  sessionExpiresAt: new Date(Date.now() + 600_000).toISOString(),
 }
 const lessonId = randomUUID(),
   blockId = randomUUID(),
@@ -56,12 +59,13 @@ function fixture(current: SessionUser | null = user, gate: () => Promise<void> =
     storage: string[] = []
   let failed = false
   const route = createPintaLessonDeliveryRoutes(
-    { audience: 'kids', getSession: async () => current },
+    { audience: 'kids', getSession: async () => current, verifyAccessToken: async () => ({ ok: false, expired: true }) },
     {
       gatewayFetch: async (path, opts) => {
         calls.push({ path, opts })
         return { status: 200, body: plan }
       },
+      refreshSession: async () => ({ state: 'invalid' }),
       gatewayFetchHmac: async (path, opts) => {
         calls.push({ path, opts })
         return { status: 200, body: { submittedAt: 'now' } }
@@ -107,7 +111,7 @@ test('copia uma vez e confirma por HMAC uma referÃªncia pequena do dono da sessÃ
     '/members/internal/lessons/' + lessonId + '/blocks/' + blockId + '/pinta-document-commit',
   ])
   expect(f.calls[1]?.opts.body).toEqual({
-    actor: { userId: user.id, accountId: user.activeProfile!.accountId, privileged: false },
+    actor: learningDeliveryActor(user),
     input,
     copyGeneration: generation,
     source: {

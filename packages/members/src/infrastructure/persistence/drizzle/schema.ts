@@ -1,3 +1,7 @@
+import { creationSubjectGenerations } from './creation-subject-generation.schema'
+import * as pensaSubjectTables from './pensa-subject-schema'
+export { creationSubjectGenerations } from './creation-subject-generation.schema'
+export * from './pensa-subject-schema'
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
@@ -87,7 +91,7 @@ import type {
   FragmentoBasico,
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
-import { isNull, sql } from 'drizzle-orm'
+import { isNotNull, isNull, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   bigint,
@@ -1083,6 +1087,39 @@ export const courseRatings = members.table(
   (t) => [uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId)],
 )
 
+/** Opinião nativa por sujeito. As candidatas V1 permanecem intocadas até classificação factual. */
+export const learningCourseRatings = members.table(
+  'learning_course_ratings',
+  {
+    id: uuid('id').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    ratingHalf: smallint('rating_half').notNull(),
+    comment: text('comment'),
+    feedbackAnswers: jsonb('feedback_answers').$type<CourseFeedbackAnswers>(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
+    uniqueIndex('learning_course_ratings_id_uq').on(t.id),
+    check(
+      'learning_course_ratings_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.subjectId}=${t.creatorAccountSnapshotId})`,
+    ),
+    check('learning_course_ratings_value_ck', sql`${t.ratingHalf} between 2 and 10`),
+    check('learning_course_ratings_time_ck', sql`${t.updatedAt}>=${t.createdAt}`),
+    check(
+      'learning_course_ratings_comment_ck',
+      sql`${t.comment} is null or length(${t.comment})<=5000`,
+    ),
+  ],
+)
+
 // ── Gamificação (XP/streak/badges — fatia 06/2026, vitrine v1 = kids) ───────
 export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'lesson_complete',
@@ -1513,7 +1550,7 @@ export const certificatesIssued = members.table(
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
-    // Null is unclassified historical issuance, never an inferred adult/child namespace.
+    // Null conserva emissão histórica sem classificação; nunca infere o namespace de adulto ou criança.
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
     courseId: uuid('course_id').notNull(),
     courseRef: text('course_ref').notNull(),
@@ -1529,7 +1566,12 @@ export const certificatesIssued = members.table(
     workloadHours: smallint('workload_hours'),
   },
   (t) => [
-    uniqueIndex('certificates_issued_user_course_uq').on(t.userId, t.courseId),
+    uniqueIndex('certificates_issued_native_subject_course_uq')
+      .on(t.subjectKind, t.userId, t.courseId)
+      .where(isNotNull(t.subjectKind)),
+    uniqueIndex('certificates_issued_legacy_user_course_uq')
+      .on(t.userId, t.courseId)
+      .where(isNull(t.subjectKind)),
     uniqueIndex('certificates_issued_serial_uq').on(t.serial),
     check(
       'certificates_issued_subject_kind_check',
@@ -2169,7 +2211,10 @@ export const learningConversationMessages = members.table(
     request: jsonb('request').$type<
       | import('../../../domain/conversations/learning-conversation').LearningConversationPost
       | import('../../../domain/conversations/learning-conversation').StaffConversationReply
+      | import('../../../domain/conversations/learning-conversation').StaffConversationStart
+      | import('../../../domain/conversations/learning-conversation').StaffConversationSubmissionStart
       | import('../../../domain/conversations/system-team-broadcast').SystemTeamBroadcastMessageRequest
+      | import('../../../domain/learning/hub-moderation-delivery').HubModerationMessageRequest
     >(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
@@ -2271,7 +2316,7 @@ export const systemTeamBroadcastRecipients = members.table(
     ),
     check(
       'system_team_broadcast_recipients_reason_check',
-      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author')`,
+      sql`${t.cancellationReason} is null or ${t.cancellationReason} in ('profile_missing','profile_archived','admission_pending','custody_changed','identity_changed','profile_erased','author_removed','cancelled_by_author','license_ended','course_unavailable','learning_locked')`,
     ),
     index('system_team_broadcast_recipients_pending_idx').on(t.broadcastId, t.status, t.profileId),
   ],
@@ -2430,7 +2475,7 @@ export const conversationSourceOperations = members.table(
     mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull(),
     command: jsonb('command')
       .$type<
-        import('../../../domain/conversations/conversation-source-control').FreezeConversationSource
+        import('../../../domain/conversations/conversation-source-control').ConversationSourceCommand
       >()
       .notNull(),
     requestHash: varchar('request_hash', { length: 64 }).notNull(),
@@ -3015,9 +3060,87 @@ export const creationToolEnum = members.enum('creation_tool', [
   'lesson-molda',
 ])
 
-export const creations = members.table(
-  'creations',
+/**
+ * Identidade imutável da chave física, separada da audiência histórica e do catálogo.
+ * Não depende da sobrevivência do item: a compactação de uma lápide não libera seu sujeito.
+ * Nenhuma linha antiga é adotada por leitura ou por uma reserva posterior.
+ */
+export const creationSubjectBindings = members.table(
+  'creation_subject_bindings',
   {
+    userId: uuid('user_id').notNull(),
+    physicalAudience: text('physical_audience').$type<CourseAudience>().notNull(),
+    scope: text('scope').$type<'item' | 'inventory' | 'causal_unit'>().notNull(),
+    tool: creationToolEnum('tool').notNull(),
+    scopeRef: varchar('scope_ref', { length: 64 }).notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    source: text('source').$type<'native_reservation' | 'reviewed_history'>().notNull(),
+    decisionId: uuid('decision_id'),
+    sourceHash: varchar('source_hash', { length: 64 }),
+    boundAt: timestamp('bound_at', { withTimezone: true, precision: 6 }).notNull(),
+    bindingHash: varchar('binding_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef] }),
+    check(
+      'creation_subject_bindings_audience_check',
+      sql`${t.physicalAudience} in ('adult','kids')`,
+    ),
+    check(
+      'creation_subject_bindings_kind_check',
+      sql`${t.subjectKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'creation_subject_bindings_origin_check',
+      sql`${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.userId}`,
+    ),
+    check(
+      'creation_subject_bindings_scope_check',
+      sql`(
+      (${t.scope}='item' and length(${t.scopeRef})>0)
+      or (${t.scope}='inventory' and ${t.scopeRef}='')
+      or (${t.scope}='causal_unit' and ${t.tool}='pinta' and ${t.scopeRef} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
+    ) is true`,
+    ),
+    check(
+      'creation_subject_bindings_source_check',
+      sql`(
+      (${t.source}='native_reservation' and ${t.decisionId} is null and ${t.sourceHash} is null)
+      or (${t.source}='reviewed_history' and ${t.decisionId} is not null and ${t.sourceHash} ~ '^[0-9a-f]{64}$')
+    ) is true`,
+    ),
+    check('creation_subject_bindings_hash_check', sql`${t.bindingHash} ~ '^[0-9a-f]{64}$'`),
+    foreignKey({
+      name: 'creation_binding_decision_fk',
+      columns: [
+        t.decisionId,
+        t.userId,
+        t.physicalAudience,
+        t.scope,
+        t.tool,
+        t.scopeRef,
+        t.subjectKind,
+        t.creatorAccountSnapshotId,
+        t.sourceHash,
+      ],
+      foreignColumns: [
+        creationHistoryDecisions.id,
+        creationHistoryDecisions.userId,
+        creationHistoryDecisions.physicalAudience,
+        creationHistoryDecisions.scope,
+        creationHistoryDecisions.tool,
+        creationHistoryDecisions.scopeRef,
+        creationHistoryDecisions.targetKind,
+        creationHistoryDecisions.targetCreatorAccountSnapshotId,
+        creationHistoryDecisions.sourceHash,
+      ],
+    }),
+  ],
+)
+
+function creationFields() {
+  return {
     id: uuid('id').primaryKey(),
     audience: text('audience').$type<CourseAudience>().notNull().default('kids'),
     /** Dono: o perfil da criança no kids; a própria conta no adulto. */
@@ -3096,32 +3219,37 @@ export const creations = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     /** Última sincronia bem-sucedida (commit) ou remoção. */
     syncedAt: timestamp('synced_at', { withTimezone: true }).notNull(),
-  },
-  (t) => [
-    check('creations_audience_check', sql`${t.audience} in ('adult', 'kids')`),
-    uniqueIndex('creations_user_audience_tool_item_uq').on(t.userId, t.audience, t.tool, t.itemId),
-    index('creations_user_tool_idx').on(t.userId, t.audience, t.tool, t.deletedAt),
-    index('creations_tombstone_cleanup_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
-    // Quota por perfil (`usageWith`: count + sum(bytes) dos vivos já confirmados) a cada
-    // reserva E commit, sob o advisory lock do perfil: índice PARCIAL com `bytes` como
-    // coluna final → index-only scan, sem heap fetch por linha (até 4.000 linhas/perfil).
-    index('creations_usage_idx')
-      .on(t.userId, t.tool, t.bytes)
-      .where(sql`${t.deletedAt} is null and ${t.storageRef} is not null`),
-  ],
-)
+  }
+}
+
+export const creations = members.table('creations', creationFields(), (t) => [
+  check('creations_audience_check', sql`${t.audience} in ('adult', 'kids')`),
+  uniqueIndex('creations_user_audience_tool_item_uq').on(t.userId, t.audience, t.tool, t.itemId),
+  index('creations_user_tool_idx').on(t.userId, t.audience, t.tool, t.deletedAt),
+  index('creations_tombstone_cleanup_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
+  // Quota por perfil (`usageWith`: count + sum(bytes) dos vivos já confirmados) a cada
+  // reserva E commit, sob o advisory lock do perfil: índice PARCIAL com `bytes` como
+  // coluna final → index-only scan, sem heap fetch por linha (até 4.000 linhas/perfil).
+  index('creations_usage_idx')
+    .on(t.userId, t.tool, t.bytes)
+    .where(sql`${t.deletedAt} is null and ${t.storageRef} is not null`),
+])
 
 /** Survives tombstones and abandoned reservations. Scoped to the inventory where IDs resolve. */
 /** Durable per-item write authority survives physical compaction of a Studio tombstone. */
-export const studioSealedHeads = members.table(
-  'studio_sealed_heads',
-  {
+function studioSealedHeadFields() {
+  return {
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
     audience: text('audience').$type<CourseAudience>().notNull(),
     itemId: varchar('item_id', { length: 64 }).notNull(),
     generation: uuid('generation').notNull(),
-  },
+  }
+}
+
+export const studioSealedHeads = members.table(
+  'studio_sealed_heads',
+  studioSealedHeadFields(),
   (t) => [
     primaryKey({ columns: [t.userId, t.audience, t.itemId] }),
     index('studio_sealed_heads_account_idx').on(t.accountId),
@@ -3130,9 +3258,8 @@ export const studioSealedHeads = members.table(
 )
 
 /** Exact staged/immutable addresses, registered before a presign may exist. */
-export const studioSealedObjects = members.table(
-  'studio_sealed_objects',
-  {
+function studioSealedObjectFields() {
+  return {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
@@ -3144,7 +3271,12 @@ export const studioSealedObjects = members.table(
     notBefore: timestamp('not_before', { withTimezone: true }).notNull(),
     lockedAt: timestamp('locked_at', { withTimezone: true }),
     attempts: integer('attempts').notNull().default(0),
-  },
+  }
+}
+
+export const studioSealedObjects = members.table(
+  'studio_sealed_objects',
+  studioSealedObjectFields(),
   (t) => [
     uniqueIndex('studio_sealed_objects_key_uq').on(t.objectKey),
     index('studio_sealed_objects_due_idx').on(t.notBefore),
@@ -3153,9 +3285,8 @@ export const studioSealedObjects = members.table(
   ],
 )
 
-export const creationInventoryFloors = members.table(
-  'creation_inventory_floors',
-  {
+function creationInventoryFloorFields() {
+  return {
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
     audience: text('audience').$type<CourseAudience>().notNull(),
@@ -3165,7 +3296,12 @@ export const creationInventoryFloors = members.table(
     requiresCausalRead: boolean('requires_causal_read').notNull().default(false),
     /** Sticky writer authority for the reserved item, independent of the graph and format floor. */
     paletteGeneration: uuid('palette_generation'),
-  },
+  }
+}
+
+export const creationInventoryFloors = members.table(
+  'creation_inventory_floors',
+  creationInventoryFloorFields(),
   (t) => [
     primaryKey({ columns: [t.userId, t.audience, t.tool] }),
     index('creation_inventory_floors_account_idx').on(t.accountId),
@@ -3173,9 +3309,8 @@ export const creationInventoryFloors = members.table(
 )
 
 /** Idempotency metadata and pending descriptors only. The current document lives in creations. */
-export const pintaCausalUnits = members.table(
-  'pinta_causal_units',
-  {
+function pintaCausalUnitFields() {
+  return {
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
     audience: text('audience').$type<CourseAudience>().notNull(),
@@ -3193,7 +3328,12 @@ export const pintaCausalUnits = members.table(
       priorAuthored?: Record<string, PintaCausalAuthoredFingerprint>
     }>(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-  },
+  }
+}
+
+export const pintaCausalUnits = members.table(
+  'pinta_causal_units',
+  pintaCausalUnitFields(),
   (t) => [
     primaryKey({ columns: [t.userId, t.audience, t.opId] }),
     index('pinta_causal_units_expiry_idx').on(t.expiresAt),
@@ -3202,9 +3342,8 @@ export const pintaCausalUnits = members.table(
 )
 
 /** Exact immutable keys awaiting retirement; a live pointer is never eligible. */
-export const pintaCausalObjects = members.table(
-  'pinta_causal_objects',
-  {
+function pintaCausalObjectFields() {
+  return {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
     accountId: uuid('account_id').notNull(),
@@ -3215,10 +3354,368 @@ export const pintaCausalObjects = members.table(
     notBefore: timestamp('not_before', { withTimezone: true }).notNull(),
     lockedAt: timestamp('locked_at', { withTimezone: true }),
     attempts: integer('attempts').notNull().default(0),
-  },
+  }
+}
+
+export const pintaCausalObjects = members.table(
+  'pinta_causal_objects',
+  pintaCausalObjectFields(),
   (t) => [
     uniqueIndex('pinta_causal_objects_key_uq').on(t.objectKey),
     index('pinta_causal_objects_due_idx').on(t.notBefore),
+  ],
+)
+
+/**
+ * Store canônico por sujeito: os mesmos campos e protocolos, sem ocupar chaves do legado.
+ * subject_id é UUID real; audience é apenas o espaço lógico do protocolo, conferido pelo CHECK.
+ */
+function canonicalCreationOwnerFields() {
+  return {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    userId: uuid('subject_id').notNull(),
+    accountId: uuid('creator_account_snapshot_id').notNull(),
+  }
+}
+
+
+function creationGenerationForeignKey(
+  name: string,
+  t: { subjectKind: AnyPgColumn; userId: AnyPgColumn; accountId: AnyPgColumn },
+) {
+  return foreignKey({
+    name,
+    columns: [t.subjectKind, t.userId, t.accountId],
+    foreignColumns: [
+      creationSubjectGenerations.subjectKind,
+      creationSubjectGenerations.subjectId,
+      creationSubjectGenerations.creatorAccountSnapshotId,
+    ],
+  })
+}
+
+export const learningCreations = members.table(
+  'learning_creations',
+  {
+    ...creationFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_creations_generation_fk', t),
+    uniqueIndex('learning_creations_subject_item_uq').on(t.subjectKind, t.userId, t.tool, t.itemId),
+    index('learning_creations_subject_tool_idx').on(t.subjectKind, t.userId, t.tool, t.deletedAt),
+    index('learning_creations_cleanup_idx').on(t.deletedAt).where(sql`${t.deletedAt} is not null`),
+    index('learning_creations_usage_idx')
+      .on(t.subjectKind, t.userId, t.tool, t.bytes)
+      .where(sql`${t.deletedAt} is null and ${t.storageRef} is not null`),
+    check(
+      'learning_creations_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningCreationInventoryFloors = members.table(
+  'learning_creation_inventory_floors',
+  {
+    ...creationInventoryFloorFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_creation_floors_generation_fk', t),
+    primaryKey({ name: 'learning_creation_floors_pk', columns: [t.subjectKind, t.userId, t.tool] }),
+    check(
+      'learning_creation_floors_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningStudioSealedHeads = members.table(
+  'learning_studio_sealed_heads',
+  {
+    ...studioSealedHeadFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_studio_heads_generation_fk', t),
+    primaryKey({ name: 'learning_studio_heads_pk', columns: [t.subjectKind, t.userId, t.itemId] }),
+    check(
+      'learning_studio_heads_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningStudioSealedObjects = members.table(
+  'learning_studio_sealed_objects',
+  {
+    ...studioSealedObjectFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_studio_objects_generation_fk', t),
+    uniqueIndex('learning_studio_objects_key_uq').on(t.objectKey),
+    index('learning_studio_objects_due_idx').on(t.notBefore),
+    index('learning_studio_objects_subject_idx').on(t.subjectKind, t.userId),
+    check(
+      'learning_studio_objects_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningPintaCausalUnits = members.table(
+  'learning_pinta_causal_units',
+  {
+    ...pintaCausalUnitFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_pinta_units_generation_fk', t),
+    primaryKey({ name: 'learning_pinta_units_pk', columns: [t.subjectKind, t.userId, t.opId] }),
+    index('learning_pinta_units_expiry_idx').on(t.expiresAt),
+    check(
+      'learning_pinta_units_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+export const learningPintaCausalObjects = members.table(
+  'learning_pinta_causal_objects',
+  {
+    ...pintaCausalObjectFields(),
+    ...canonicalCreationOwnerFields(),
+  },
+  (t) => [
+    creationGenerationForeignKey('learning_pinta_objects_generation_fk', t),
+    uniqueIndex('learning_pinta_objects_key_uq').on(t.objectKey),
+    index('learning_pinta_objects_due_idx').on(t.notBefore),
+    index('learning_pinta_objects_subject_idx').on(t.subjectKind, t.userId),
+    check(
+      'learning_pinta_objects_subject_check',
+      sql`((${t.subjectKind}='adult_account' and ${t.audience}='adult' and ${t.accountId}=${t.userId}) or (${t.subjectKind}='learner_profile' and ${t.audience}='kids')) is true`,
+    ),
+  ],
+)
+
+function creationHistoryPhysicalKeyFields() {
+  return {
+    userId: uuid('user_id').notNull(),
+    physicalAudience: text('physical_audience').$type<CourseAudience>().notNull(),
+    scope: text('scope').$type<'item' | 'inventory' | 'causal_unit'>().notNull(),
+    tool: creationToolEnum('tool').notNull(),
+    scopeRef: varchar('scope_ref', { length: 64 }).notNull(),
+  }
+}
+
+/** Coortes congelam referências/hash, não bytes R2, licença ou atribuição de identidade. */
+export const creationHistoryPlans = members.table(
+  'creation_history_plans',
+  {
+    id: uuid('id').primaryKey(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionId: uuid('actor_session_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    record: jsonb('record')
+      .$type<import('../../../domain/creations/creation-history').CreationHistoryPlanRecord>()
+      .notNull(),
+    recordHash: varchar('record_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    check('creation_history_plans_record_check', sql`(jsonb_typeof(${t.record})='object') is true`),
+    check(
+      'creation_history_plans_hash_check',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.recordHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+  ],
+)
+
+export const creationHistoryItems = members.table(
+  'creation_history_items',
+  {
+    planId: uuid('plan_id')
+      .notNull()
+      .references(() => creationHistoryPlans.id),
+    ...creationHistoryPhysicalKeyFields(),
+    keyHash: varchar('key_hash', { length: 64 }).notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    summary: jsonb('summary')
+      .$type<import('../../../domain/creations/creation-history').CreationHistorySummary>()
+      .notNull(),
+    summaryHash: varchar('summary_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'creation_history_items_pk', columns: [t.planId, t.keyHash] }),
+    unique('creation_history_items_snapshot_uq').on(
+      t.planId,
+      t.userId,
+      t.physicalAudience,
+      t.scope,
+      t.tool,
+      t.scopeRef,
+      t.sourceHash,
+    ),
+    check('creation_history_items_json_check', sql`(jsonb_typeof(${t.summary})='object') is true`),
+    check(
+      'creation_history_items_hash_check',
+      sql`${t.keyHash} ~ '^[0-9a-f]{64}$' and ${t.sourceHash} ~ '^[0-9a-f]{64}$' and ${t.summaryHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'creation_history_items_scope_check',
+      sql`(${t.physicalAudience} in ('adult','kids') and ((${t.scope}='inventory' and ${t.scopeRef}='') or (${t.scope}='item' and length(${t.scopeRef})>0) or (${t.scope}='causal_unit' and ${t.tool}='pinta' and ${t.scopeRef} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'))) is true`,
+    ),
+  ],
+)
+
+export const creationHistoryDecisions = members.table(
+  'creation_history_decisions',
+  {
+    id: uuid('id').primaryKey(),
+    planId: uuid('plan_id').notNull(),
+    ...creationHistoryPhysicalKeyFields(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    identityHash: varchar('identity_hash', { length: 64 }).notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionId: uuid('actor_session_id').notNull(),
+    state: text('state').$type<'assigned' | 'retained_review'>().notNull(),
+    targetKind: text('target_kind').$type<LearningSubject['kind']>(),
+    targetCreatorAccountSnapshotId: uuid('target_creator_account_snapshot_id'),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    record: jsonb('record')
+      .$type<import('../../../domain/creations/creation-history').CreationHistoryDecisionRecord>()
+      .notNull(),
+    recordHash: varchar('record_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    unique('creation_history_decisions_key_uq').on(
+      t.id,
+      t.userId,
+      t.physicalAudience,
+      t.scope,
+      t.tool,
+      t.scopeRef,
+    ),
+    unique('creation_history_decisions_binding_uq').on(
+      t.id,
+      t.userId,
+      t.physicalAudience,
+      t.scope,
+      t.tool,
+      t.scopeRef,
+      t.targetKind,
+      t.targetCreatorAccountSnapshotId,
+      t.sourceHash,
+    ),
+    foreignKey({
+      name: 'creation_history_decision_item_fk',
+      columns: [t.planId, t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef, t.sourceHash],
+      foreignColumns: [
+        creationHistoryItems.planId,
+        creationHistoryItems.userId,
+        creationHistoryItems.physicalAudience,
+        creationHistoryItems.scope,
+        creationHistoryItems.tool,
+        creationHistoryItems.scopeRef,
+        creationHistoryItems.sourceHash,
+      ],
+    }),
+    check(
+      'creation_history_decisions_record_check',
+      sql`(jsonb_typeof(${t.record})='object') is true`,
+    ),
+    check(
+      'creation_history_decisions_hash_check',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.recordHash} ~ '^[0-9a-f]{64}$' and ${t.sourceHash} ~ '^[0-9a-f]{64}$' and ${t.identityHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'creation_history_decisions_target_check',
+      sql`((${t.state}='retained_review' and ${t.targetKind} is null and ${t.targetCreatorAccountSnapshotId} is null) or (${t.state}='assigned' and ${t.targetCreatorAccountSnapshotId} is not null and ((${t.targetKind}='adult_account' and ${t.targetCreatorAccountSnapshotId}=${t.userId}) or ${t.targetKind}='learner_profile'))) is true`,
+    ),
+  ],
+)
+
+export const creationHistoryHeads = members.table(
+  'creation_history_heads',
+  {
+    ...creationHistoryPhysicalKeyFields(),
+    decisionId: uuid('decision_id').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'creation_history_heads_pk',
+      columns: [t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef],
+    }),
+    foreignKey({
+      name: 'creation_history_head_decision_fk',
+      columns: [t.decisionId, t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef],
+      foreignColumns: [
+        creationHistoryDecisions.id,
+        creationHistoryDecisions.userId,
+        creationHistoryDecisions.physicalAudience,
+        creationHistoryDecisions.scope,
+        creationHistoryDecisions.tool,
+        creationHistoryDecisions.scopeRef,
+      ],
+    }),
+  ],
+)
+
+export const creationSourceOperations = members.table(
+  'creation_source_operations',
+  {
+    id: uuid('id').primaryKey(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionId: uuid('actor_session_id').notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    mode: text('mode').$type<'frozen'>().notNull(),
+    version: integer('version').notNull(),
+    record: jsonb('record')
+      .$type<import('../../../domain/creations/creation-history').CreationSourceOperationRecord>()
+      .notNull(),
+    recordHash: varchar('record_hash', { length: 64 }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    unique('creation_source_operations_state_uq').on(t.id, t.mode, t.version),
+    check('creation_source_operations_state_check', sql`${t.mode}='frozen' and ${t.version}=1`),
+    check(
+      'creation_source_operations_record_check',
+      sql`(jsonb_typeof(${t.record})='object') is true`,
+    ),
+    check(
+      'creation_source_operations_hash_check',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.recordHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+  ],
+)
+
+export const creationSourceControls = members.table(
+  'creation_source_controls',
+  {
+    id: text('id').$type<'creations'>().primaryKey(),
+    mode: text('mode').$type<'legacy' | 'frozen' | 'canonical'>().notNull().default('legacy'),
+    version: integer('version').notNull().default(0),
+    operationId: uuid('operation_id'),
+  },
+  (t) => [
+    check(
+      'creation_source_controls_state_check',
+      sql`(${t.id}='creations' and ((${t.mode}='legacy' and ${t.version}=0 and ${t.operationId} is null) or (${t.mode} in ('frozen','canonical') and ${t.version}>0 and ${t.operationId} is not null))) is true`,
+    ),
+    foreignKey({
+      name: 'creation_source_control_operation_fk',
+      columns: [t.operationId, t.mode, t.version],
+      foreignColumns: [
+        creationSourceOperations.id,
+        creationSourceOperations.mode,
+        creationSourceOperations.version,
+      ],
+    }),
   ],
 )
 
@@ -5874,6 +6371,7 @@ export const helpRouteEvents = members.table(
 )
 
 export const schema = {
+  ...pensaSubjectTables,
   learningPreferences,
   learningLessonSubjects,
   learnerMaterializationOperations,
@@ -6029,6 +6527,20 @@ export const schema = {
   adultHelpCollections,
   adultHelpTutorials,
   creations,
+  creationSubjectBindings,
+  creationHistoryPlans,
+  creationHistoryItems,
+  creationHistoryDecisions,
+  creationHistoryHeads,
+  creationSourceOperations,
+  creationSourceControls,
+  creationSubjectGenerations,
+  learningCreations,
+  learningCreationInventoryFloors,
+  learningStudioSealedHeads,
+  learningStudioSealedObjects,
+  learningPintaCausalUnits,
+  learningPintaCausalObjects,
   creationInventoryFloors,
   pintaCausalUnits,
   pintaCausalObjects,
@@ -6067,3 +6579,121 @@ export const schema = {
 // Linha-tipo (importado por testes/seed se útil).
 export type EntitlementRow = typeof entitlements.$inferSelect
 export type CourseRow = typeof courses.$inferSelect
+
+/** A private, transaction-bound purpose; its persisted row never authorizes a later transaction. */
+export const conversationAdultPurgeIntents = members.table(
+  'conversation_adult_purge_intents',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    purposeHash: varchar('purpose_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    transactionId: text('transaction_id').notNull().default(sql`pg_current_xact_id()::text`),
+    purposeCheckedAt: timestamp('purpose_checked_at', { withTimezone: true }).notNull(),
+    purposeValidUntil: timestamp('purpose_valid_until', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('conversation_adult_purge_intents_target_uq').on(t.operationId, t.targetAccountId),
+    unique('conversation_adult_purge_intents_artifact_uq').on(
+      t.operationId,
+      t.targetAccountId,
+      t.transactionId,
+      t.purposeHash,
+      t.requestHash,
+    ),
+    check(
+      'conversation_adult_purge_intents_hash_check',
+      sql`${t.purposeHash} ~ '^[a-f0-9]{64}$' and ${t.requestHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'conversation_adult_purge_intents_window_check',
+      sql`${t.createdAt}>=${t.purposeCheckedAt} and ${t.createdAt}<${t.purposeValidUntil} and ${t.purposeValidUntil}<=${t.purposeCheckedAt}+interval '2 seconds'`,
+    ),
+    index('conversation_adult_purge_intents_target_idx').on(t.targetAccountId),
+  ],
+)
+
+/** Only IDs, hashes, enums, counts and dates. No message, free text, credential or session. */
+export const conversationAdultPurgeRoots = members.table(
+  'conversation_adult_purge_roots',
+  {
+    conversationId: uuid('conversation_id').primaryKey(),
+    operationId: uuid('operation_id').notNull(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    kind: text('kind').$type<'native' | 'imported'>().notNull(),
+    importId: uuid('import_id'),
+    record: jsonb('record')
+      .$type<
+        import('../../../domain/account-removal/conversation-erasure').ConversationAdultErasureRecord
+      >()
+      .notNull(),
+    recordHash: varchar('record_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'conversation_adult_purge_roots_intent_fk',
+      columns: [t.operationId, t.targetAccountId],
+      foreignColumns: [
+        conversationAdultPurgeIntents.operationId,
+        conversationAdultPurgeIntents.targetAccountId,
+      ],
+    }).onDelete('restrict'),
+    unique('conversation_adult_purge_roots_import_uq').on(t.importId),
+    index('conversation_adult_purge_roots_target_idx').on(t.targetAccountId, t.conversationId),
+    check(
+      'conversation_adult_purge_roots_state_check',
+      sql`${t.kind} in ('native','imported') and ((${t.kind}='imported')=(${t.importId} is not null))`,
+    ),
+    check('conversation_adult_purge_roots_hash_check', sql`${t.recordHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'conversation_adult_purge_roots_record_check',
+      sql`${t.record}->>'version'='members-conversation-erasure-v1' and ${t.record}->>'namespace'='adult_account' and ${t.record}->>'operationId'=${t.operationId}::text and ${t.record}->>'conversationId'=${t.conversationId}::text and ${t.record}->>'targetAccountId'=${t.targetAccountId}::text and ${t.record}->>'kind'=${t.kind}`,
+    ),
+  ],
+)
+
+/** Scope is the adult account's contact fields, never the recipient profile or child message. */
+export const adultNamespacePurgeArtifacts = members.table(
+  'adult_namespace_purge_artifacts',
+  {
+    operationId: uuid('operation_id').notNull(),
+    targetAccountId: uuid('target_account_id').notNull(),
+    transactionId: text('transaction_id').notNull().default(sql`pg_current_xact_id()::text`),
+    purposeHash: varchar('purpose_hash', { length: 64 }).notNull(),
+    requestHash: varchar('request_hash', { length: 64 }).notNull(),
+    kind: text('kind').$type<'legacy_broadcast_account_contact'>().notNull(),
+    artifactId: uuid('artifact_id').notNull(),
+    recipientProfileId: uuid('recipient_profile_id').notNull(),
+    originalHash: varchar('original_hash', { length: 64 }).notNull(),
+    redactedHash: varchar('redacted_hash', { length: 64 }).notNull(),
+    fieldCount: smallint('field_count').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.operationId, t.kind, t.artifactId, t.recipientProfileId] }),
+    foreignKey({
+      name: 'adult_namespace_purge_artifacts_intent_fk',
+      columns: [t.operationId, t.targetAccountId, t.transactionId, t.purposeHash, t.requestHash],
+      foreignColumns: [
+        conversationAdultPurgeIntents.operationId,
+        conversationAdultPurgeIntents.targetAccountId,
+        conversationAdultPurgeIntents.transactionId,
+        conversationAdultPurgeIntents.purposeHash,
+        conversationAdultPurgeIntents.requestHash,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'adult_namespace_purge_artifacts_kind_check',
+      sql`${t.kind}='legacy_broadcast_account_contact' and ${t.fieldCount} between 1 and 2`,
+    ),
+    check(
+      'adult_namespace_purge_artifacts_hash_check',
+      sql`${t.originalHash} ~ '^[a-f0-9]{64}$' and ${t.redactedHash} ~ '^[a-f0-9]{64}$' and ${t.originalHash}<>${t.redactedHash}`,
+    ),
+    index('adult_namespace_purge_artifacts_target_idx').on(t.targetAccountId, t.kind),
+  ],
+)
+
+export { canonicalCreationRetirementReceipts } from './canonical-creation-retirement.schema'
+export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'

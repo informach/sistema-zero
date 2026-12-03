@@ -1,0 +1,495 @@
+import { isInstitutionGrade } from '@sistemazero/core/institutions'
+import { and, asc, desc, eq, inArray, isNull, max, or, type SQL, sql } from 'drizzle-orm'
+import {
+  CommentNotFoundError,
+  ConcurrencyConflictError,
+  ThreadNotFoundError,
+} from '../../../domain/hub-errors'
+import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
+import {
+  assertHubSubjectUser,
+  HubLegacyOperationRetiredError,
+  HubSubjectClassificationRequiredError,
+} from '../../../domain/identity/hub-general-context'
+import type {
+  CreateCommentInput,
+  CreateThreadInput,
+  ListCommentsOpts,
+  ListThreadsOpts,
+} from '../../../domain/ports/thread-repository.port'
+import type { Comment, Thread } from '../../../domain/thread/thread'
+import { COMMENT_HIDDEN_BY_MOVE } from '../../../domain/thread/thread'
+import { lockContentThread } from './content-lock'
+import type { Database } from './db'
+import { linkGeneralAttachments } from './general-attachment-binding'
+import { assertGeneralParticipation } from './general-participation'
+import {
+  generalSubjectPredicate,
+  projectGeneralSubjects,
+  recordGeneralContentSubject,
+  withGeneralContentEdit,
+  withGeneralHubOperation,
+} from './general-subject-context'
+import { type CommentRow, channels, comments, spaces, type ThreadRow, threads } from './schema'
+import { DrizzleThreadRepository } from './thread.repository'
+
+const toThread = (r: ThreadRow): Thread => ({
+  ...r,
+  studioMeta: r.studioMeta ?? null,
+  authorGrade: isInstitutionGrade(r.authorGrade) ? r.authorGrade : null,
+})
+const toComment = (r: CommentRow): Comment => ({
+  ...r,
+  hiddenByMove: r.movedAt !== null || r.moderationSource === COMMENT_HIDDEN_BY_MOVE,
+})
+
+/** Corte geral do mesmo port. Publicação/reservas continuam na implementação Root herdada. */
+export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
+  override activityByAuthors(..._input: Parameters<DrizzleThreadRepository['activityByAuthors']>): ReturnType<DrizzleThreadRepository['activityByAuthors']> {
+    throw new HubLegacyOperationRetiredError()
+  }
+  override listShowcaseByAuthors(..._input: Parameters<DrizzleThreadRepository['listShowcaseByAuthors']>): ReturnType<DrizzleThreadRepository['listShowcaseByAuthors']> {
+    throw new HubLegacyOperationRetiredError()
+  }
+  constructor(
+    private readonly generalDb: Database,
+    clock: () => Date = () => new Date(),
+  ) {
+    super(generalDb, clock)
+  }
+  override setThreadStatus(
+    ..._args: Parameters<DrizzleThreadRepository['setThreadStatus']>
+  ): ReturnType<DrizzleThreadRepository['setThreadStatus']> {
+    throw new HubLegacyOperationRetiredError()
+  }
+  override setCommentStatus(
+    ..._args: Parameters<DrizzleThreadRepository['setCommentStatus']>
+  ): ReturnType<DrizzleThreadRepository['setCommentStatus']> {
+    throw new HubLegacyOperationRetiredError()
+  }
+  override setThreadPinned(
+    ..._args: Parameters<DrizzleThreadRepository['setThreadPinned']>
+  ): ReturnType<DrizzleThreadRepository['setThreadPinned']> {
+    throw new HubLegacyOperationRetiredError()
+  }
+  override setThreadLocked(
+    ..._args: Parameters<DrizzleThreadRepository['setThreadLocked']>
+  ): ReturnType<DrizzleThreadRepository['setThreadLocked']> {
+    throw new HubLegacyOperationRetiredError()
+  }
+  override async hasVisibleShowcasePlayId(
+    playId: string,
+    countHit = false,
+    audience?: 'adult' | 'kids',
+    context?: HubActorIdentityContext,
+  ) {
+    if (countHit) throw new HubLegacyOperationRetiredError()
+    return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
+      await scope.budget()
+      const [row] = await scope.tx
+        .select({
+          id: threads.id,
+          authorId: threads.authorId,
+          authorAccountId: threads.authorAccountId,
+          authorDisplayName: threads.authorDisplayName,
+          playsCount: threads.playsCount,
+        })
+        .from(threads)
+        .innerJoin(channels, eq(channels.id, threads.channelId))
+        .innerJoin(spaces, eq(spaces.id, channels.spaceId))
+        .where(
+          and(
+            eq(threads.playId, playId),
+            eq(threads.isShowcase, true),
+            eq(threads.status, 'visible'),
+            isNull(spaces.institutionId),
+            audience ? eq(spaces.audience, audience) : undefined,
+          ),
+        )
+        .limit(1)
+      if (row) {
+        await scope.budget()
+        await projectGeneralSubjects(scope.tx, 'thread', [row])
+      }
+      return {
+        visible: Boolean(row),
+        authorDisplayName: row?.authorDisplayName ?? null,
+        authorId: row?.authorId ?? null,
+        authorAccountId: row?.authorAccountId ?? null,
+        playsCount: row?.playsCount ?? 0,
+      }
+    })
+  }
+  override async latestActivityByChannel(
+    channelIds: string[],
+    context?: HubActorIdentityContext,
+  ): Promise<Map<string, Date>> {
+    return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
+      const result = new Map<string, Date>()
+      if (!channelIds.length) return result
+      await scope.budget()
+      const rows = await scope.tx
+        .select({ id: threads.channelId, last: max(threads.lastActivityAt) })
+        .from(threads)
+        .where(and(inArray(threads.channelId, channelIds), eq(threads.status, 'visible')))
+        .groupBy(threads.channelId)
+      for (const row of rows) if (row.last) result.set(row.id, row.last)
+      return result
+    })
+  }
+  override async createThread(input: CreateThreadInput): Promise<Thread> {
+    const { subject, context } = assertHubSubjectUser(input.context, input.authorId)
+    if (input.authorAccountId !== subject.creatorAccountSnapshotId)
+      throw new HubSubjectClassificationRequiredError()
+    return withGeneralHubOperation(this.generalDb, input.context, input.authorId, async (scope) => {
+      await scope.budget()
+      await assertGeneralParticipation(scope, context, input.channelId, 'post')
+      const [row] = await scope.tx
+        .insert(threads)
+        .values({
+          id: input.id,
+          channelId: input.channelId,
+          authorId: input.authorId,
+          authorAccountId: subject.creatorAccountSnapshotId,
+          authorDisplayName: input.authorDisplayName,
+          authorPublic: input.authorPublic,
+          title: input.title,
+          slug: input.slug,
+          body: input.body,
+          status: input.status,
+          playId: input.playId ?? null,
+          createdAt: input.now,
+          lastActivityAt: input.now,
+        })
+        .returning()
+      if (!row) throw new ThreadNotFoundError()
+      await recordGeneralContentSubject(scope, { kind: 'thread', id: row.id }, input.now)
+      await linkGeneralAttachments(scope, input.attachmentIds, { kind: 'thread', id: row.id })
+      return { ...toThread(row), authorSubject: scope.subject, viewerOwns: true }
+    })
+  }
+  override async createComment(input: CreateCommentInput): Promise<Comment> {
+    const { subject, context } = assertHubSubjectUser(input.context, input.authorId)
+    if (input.authorAccountId !== subject.creatorAccountSnapshotId)
+      throw new HubSubjectClassificationRequiredError()
+    return withGeneralHubOperation(this.generalDb, input.context, input.authorId, async (scope) => {
+      const thread = await lockContentThread(scope.tx, input.threadId)
+      if (
+        !thread ||
+        thread.channelId !== input.expectedChannelId ||
+        thread.status !== 'visible' ||
+        (thread.isLocked && !input.allowLocked)
+      )
+        throw new ConcurrencyConflictError()
+      await assertGeneralParticipation(scope, context, thread.channelId, 'post')
+      if (input.replyToId) {
+        const [reply] = await scope.tx
+          .select({ id: comments.id })
+          .from(comments)
+          .where(
+            and(
+              eq(comments.id, input.replyToId),
+              eq(comments.threadId, thread.id),
+              eq(comments.status, 'visible'),
+              isNull(comments.movedAt),
+            ),
+          )
+          .for('update')
+        if (!reply) throw new CommentNotFoundError()
+      }
+      await scope.budget()
+      const [row] = await scope.tx
+        .insert(comments)
+        .values({
+          id: input.id,
+          threadId: thread.id,
+          originChannelId: thread.channelId,
+          authorId: input.authorId,
+          authorAccountId: subject.creatorAccountSnapshotId,
+          authorDisplayName: input.authorDisplayName,
+          authorPublic: input.authorPublic,
+          body: input.body,
+          status: input.status,
+          replyToId: input.replyToId,
+          createdAt: input.now,
+        })
+        .returning()
+      if (!row) throw new CommentNotFoundError()
+      await recordGeneralContentSubject(scope, { kind: 'comment', id: row.id }, input.now)
+      if (row.status === 'visible')
+        await scope.tx
+          .update(threads)
+          .set({ commentCount: sql`${threads.commentCount}+1`, lastActivityAt: input.now })
+          .where(eq(threads.id, thread.id))
+      await linkGeneralAttachments(scope, input.attachmentIds, { kind: 'comment', id: row.id })
+      return { ...toComment(row), authorSubject: scope.subject, viewerOwns: true }
+    })
+  }
+  override async findThreadById(
+    id: string,
+    context?: HubActorIdentityContext,
+  ): Promise<Thread | null> {
+    return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
+      const [row] = await scope.tx.select().from(threads).where(eq(threads.id, id)).limit(1)
+      return row
+        ? ((await projectGeneralSubjects(scope.tx, 'thread', [toThread(row)]))[0] ?? null)
+        : null
+    })
+  }
+  override async findCommentById(
+    id: string,
+    context?: HubActorIdentityContext,
+  ): Promise<Comment | null> {
+    return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
+      const [row] = await scope.tx.select().from(comments).where(eq(comments.id, id)).limit(1)
+      return row
+        ? ((await projectGeneralSubjects(scope.tx, 'comment', [toComment(row)]))[0] ?? null)
+        : null
+    })
+  }
+  override async updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean> {
+    return withGeneralContentEdit(
+      this.generalDb,
+      context,
+      { kind: 'thread', id: thread.id },
+      async (scope, binding) => {
+        const row = await lockContentThread(scope.tx, thread.id)
+        if (!row || row.channelId !== thread.channelId) return false
+        if (
+          row.authorId !== binding.subjectId ||
+          row.authorAccountId !== binding.creatorAccountSnapshotId
+        )
+          throw new HubSubjectClassificationRequiredError()
+        await scope.budget()
+        const rows = await scope.tx
+          .update(threads)
+          .set({ body: thread.body, editedAt: thread.editedAt, version: thread.version + 1 })
+          .where(
+            and(
+              eq(threads.id, thread.id),
+              eq(threads.version, thread.version),
+              eq(threads.channelId, thread.channelId),
+            ),
+          )
+          .returning({ id: threads.id })
+        return rows.length > 0
+      },
+    )
+  }
+  override async updateComment(
+    comment: Comment,
+    expectedChannelId: string,
+    context?: HubActorIdentityContext,
+  ): Promise<boolean> {
+    return withGeneralContentEdit(
+      this.generalDb,
+      context,
+      { kind: 'comment', id: comment.id },
+      async (scope, binding) => {
+        const thread = await lockContentThread(scope.tx, comment.threadId)
+        if (!thread || thread.channelId !== expectedChannelId) return false
+        const [stored] = await scope.tx
+          .select()
+          .from(comments)
+          .where(eq(comments.id, comment.id))
+          .limit(1)
+        if (
+          !stored ||
+          stored.authorId !== binding.subjectId ||
+          stored.authorAccountId !== binding.creatorAccountSnapshotId
+        )
+          throw new HubSubjectClassificationRequiredError()
+        await scope.budget()
+        const rows = await scope.tx
+          .update(comments)
+          .set({ body: comment.body, editedAt: comment.editedAt, version: comment.version + 1 })
+          .where(
+            and(
+              eq(comments.id, comment.id),
+              eq(comments.threadId, thread.id),
+              eq(comments.version, comment.version),
+              isNull(comments.movedAt),
+            ),
+          )
+          .returning({ id: comments.id })
+        return rows.length > 0
+      },
+    )
+  }
+  override async listByAuthor(
+    authorId: string,
+    limit: number,
+    context?: HubActorIdentityContext,
+  ): Promise<Thread[]> {
+    return withGeneralHubOperation(this.generalDb, context, authorId, async (scope) => {
+      await scope.budget()
+      const rows = await scope.tx
+        .select()
+        .from(threads)
+        .where(
+          and(
+            eq(threads.status, 'visible'),
+            eq(threads.authorId, authorId),
+            generalSubjectPredicate('thread', sql`${threads.id}`, scope.subject),
+          ),
+        )
+        .orderBy(desc(threads.lastActivityAt), desc(threads.id))
+        .limit(limit)
+      return projectGeneralSubjects(scope.tx, 'thread', rows.map(toThread))
+    })
+  }
+  override async listThreads(
+    channelId: string,
+    opts: ListThreadsOpts,
+  ): Promise<{ items: Thread[]; hasMore: boolean }> {
+    return withGeneralHubOperation(this.generalDb, opts.context, opts.viewerId, async (scope) => {
+      const vis =
+        or(
+          eq(threads.status, 'visible'),
+          and(
+            eq(threads.status, 'pending'),
+            opts.includeAllPending &&
+              ['admin', 'superadmin', 'staff'].includes(opts.context?.currentRole ?? '')
+              ? sql`true`
+              : generalSubjectPredicate('thread', sql`${threads.id}`, scope.subject),
+          ),
+        ) ?? sql`false`
+      // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
+      // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
+      const filters: SQL[] = []
+      if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
+      if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
+      if (opts.authorId)
+        filters.push(generalSubjectPredicate('thread', sql`${threads.id}`, scope.subject))
+      if (opts.participantsOfSpace)
+        filters.push(
+          sql`${threads.authorId} in(select wp.profile_id from hub.wall_participants wp where wp.space_id=${opts.participantsOfSpace}::uuid)`,
+        )
+      const challenge = filters.length > 0 ? and(...filters) : undefined
+      const sort = opts.sort ?? 'activity'
+      if (sort !== 'activity') {
+        // Filtros do Mural ("Novidades" e "Mais jogados"): ordem ÚNICA, sem puxar os
+        // fixados para o topo. Desempate sempre por `created_at` e depois `id`, então a
+        // chave é total e o cursor nunca pula nem repete um item entre páginas.
+        // ⚠️ Parâmetros do `sql` cru com CAST explícito e o timestamp em ISO: bindar um
+        // `Date` cru num `sql` já quebrou só no container de produção (ver o CLAUDE.md).
+        const where: SQL[] = [eq(threads.channelId, channelId), vis]
+        if (challenge) where.push(challenge)
+        const c = opts.cursor
+        if (c) {
+          const t = sql`${c.t.toISOString()}::timestamptz`
+          const id = sql`${c.id}::uuid`
+          where.push(
+            sort === 'plays'
+              ? sql`(${threads.playsCount}, ${threads.createdAt}, ${threads.id}) < (${c.n ?? 0}::int, ${t}, ${id})`
+              : sql`(${threads.createdAt}, ${threads.id}) < (${t}, ${id})`,
+          )
+        }
+        const order =
+          sort === 'plays'
+            ? [desc(threads.playsCount), desc(threads.createdAt), desc(threads.id)]
+            : [desc(threads.createdAt), desc(threads.id)]
+        await scope.budget()
+        const rows = await scope.tx
+          .select()
+          .from(threads)
+          .where(and(...where))
+          .orderBy(...order)
+          .limit(opts.limit + 1)
+        return {
+          items: await projectGeneralSubjects(
+            scope.tx,
+            'thread',
+            rows.slice(0, opts.limit).map(toThread),
+          ),
+          hasMore: rows.length > opts.limit,
+        }
+      }
+      // Página 1 (sem cursor): os FIXADOS vêm primeiro (sempre visíveis).
+      const pinned =
+        opts.cursor === null
+          ? await scope.tx
+              .select()
+              .from(threads)
+              .where(
+                and(eq(threads.channelId, channelId), eq(threads.isPinned, true), vis, challenge),
+              )
+              .orderBy(desc(threads.lastActivityAt), desc(threads.id))
+          : []
+
+      const where: SQL[] = [eq(threads.channelId, channelId), eq(threads.isPinned, false), vis]
+      if (challenge) where.push(challenge)
+      if (opts.cursor) {
+        // Row comparison: (last_activity_at, id) < (cursor) → próxima página (desc).
+        // ⚠️ ISO + cast, NUNCA o `Date` cru: o postgres.js recusa `Date` como parâmetro de
+        // `sql` ("Received an instance of Date"). A 2ª página do Clube e do Mural caía aqui
+        // desde sempre; o teste SQL das ordens (tests/db) foi quem pegou, em 09/2026.
+        where.push(
+          sql`(${threads.lastActivityAt}, ${threads.id}) < (${opts.cursor.t.toISOString()}::timestamptz, ${opts.cursor.id}::uuid)`,
+        )
+      }
+      await scope.budget()
+      const rows = await scope.tx
+        .select()
+        .from(threads)
+        .where(and(...where))
+        .orderBy(desc(threads.lastActivityAt), desc(threads.id))
+        .limit(opts.limit + 1)
+
+      const hasMore = rows.length > opts.limit
+      const page = rows.slice(0, opts.limit)
+      return {
+        items: await projectGeneralSubjects(scope.tx, 'thread', [...pinned, ...page].map(toThread)),
+        hasMore,
+      }
+    })
+  }
+  override async listComments(
+    threadId: string,
+    opts: ListCommentsOpts,
+  ): Promise<{ items: Comment[]; hasMore: boolean }> {
+    return withGeneralHubOperation(this.generalDb, opts.context, opts.viewerId, async (scope) => {
+      const where: SQL[] = [
+        eq(comments.threadId, threadId),
+        or(
+          eq(comments.status, 'visible'),
+          and(
+            eq(comments.status, 'pending'),
+            opts.includeAllPending &&
+              ['admin', 'superadmin', 'staff'].includes(opts.context?.currentRole ?? '')
+              ? sql`true`
+              : generalSubjectPredicate('comment', sql`${comments.id}`, scope.subject),
+          ),
+        ) as SQL,
+      ]
+      where.push(sql`${comments.movedAt} is null`)
+      if (opts.participantsOfSpace)
+        where.push(
+          sql`${comments.authorId} in(select wp.profile_id from hub.wall_participants wp where wp.space_id=${opts.participantsOfSpace}::uuid)`,
+        )
+      if (opts.after) {
+        // ISO + cast pelo mesmo motivo da listagem de tópicos: `Date` cru num `sql` quebra
+        // no postgres.js, e o "Carregar mais respostas" morria na 2ª página.
+        where.push(
+          sql`(${comments.createdAt}, ${comments.id}) > (${opts.after.t.toISOString()}::timestamptz, ${opts.after.id}::uuid)`,
+        )
+      }
+      await scope.budget()
+      const rows = await scope.tx
+        .select()
+        .from(comments)
+        .where(and(...where))
+        .orderBy(asc(comments.createdAt), asc(comments.id))
+        .limit(opts.limit + 1)
+      const hasMore = rows.length > opts.limit
+      return {
+        items: await projectGeneralSubjects(
+          scope.tx,
+          'comment',
+          rows.slice(0, opts.limit).map(toComment),
+        ),
+        hasMore,
+      }
+    })
+  }
+}

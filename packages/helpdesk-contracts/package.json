@@ -7,7 +7,8 @@
   "module": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./quote": "./src/quote.ts"
+    "./quote": "./src/quote.ts",
+    "./protected-reports": "./src/protected-reports.ts"
   },
   "scripts": {
     "test": "bun test",
@@ -15,8 +16,12 @@
     "check": "biome check .",
     "check:fix": "biome check --write ."
   },
+  "dependencies": {
+    "@sistemazero/core": "workspace:*",
+    "zod": "^4.3.6"
+  },
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "1.4.4",
     "typescript": "^5"
   }
 }

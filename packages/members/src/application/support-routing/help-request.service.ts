@@ -1,6 +1,7 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import type { LearnerProfileActor } from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import {
   type AffiliationFacts,
@@ -13,36 +14,38 @@ import {
   HelpRequestVersionCommandSchema,
   type HelpRequestView,
 } from '@sistemazero/core/support-routing'
-import {
-  ActivityAccessDeniedError,
-  ActivityAccessUnavailableError,
-  ActivityRevisionWithdrawnError,
-} from '../../domain/activity-library/errors'
+import { captureConversationDeliveryLifecycle } from '../../domain/conversations/conversation-delivery-lifecycle'
+import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
+import type { ConversationDeliveryLifecycleSource } from '../../domain/ports/conversation-delivery-lifecycle.port'
 import type {
   HelpConversationWriter,
   ProfileAffiliationDirectory,
   SupportRoutingRepository,
 } from '../../domain/ports/support-routing.port'
+import { stableJson } from '../../domain/shared/stable-json'
+import { captureProfileAffiliations } from '../../domain/support-routing/profile-affiliations'
 import {
   applicableDecision,
   canChangeRequest,
   GENERAL_HELP_TITLE,
+  HelpAcceptedLearningSourceSchema,
   type HelpDelivery,
   type HelpRequestRecord,
+  HelpRoutingError,
   helpErrors,
   helpMessageId,
   helpRequestHash,
   helpRequestId,
   type StoredHelpRoute,
 } from '../../domain/support-routing/support-route'
-import type { LearningActor, LearningService } from '../learning/learning.service'
+import type { LearningActor } from '../learning/learning.service'
+import type { LearningExecutionService } from '../learning/learning-execution.service'
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 
-/** Pedido vindo da borda: identidade dos cabeçalhos confiáveis e candidatos de vínculo do token. */
+/** Pedido vindo da borda; vínculos atuais são consultados no Auth, fora do token. */
 export type HelpLearnerInput = Readonly<{
   subject: LearnerGateSubject
   actor: LearningActor
-  claimedInstitutionIds: readonly string[]
 }>
 
 type ActivityReader = {
@@ -53,7 +56,20 @@ type ActivityReader = {
   ): Promise<{ activityId: string; content: { title: string } }>
 }
 
-type VerifiedOrigin = Readonly<{ mediator: HelpMediator; delivery: HelpDelivery }>
+type VerifiedOrigin = Readonly<{
+  mediator: HelpMediator
+  delivery: HelpDelivery
+  context: Extract<LearningStorageContext, { kind: 'learner_profile' }> | null
+  assertCurrent: (() => unknown) | null
+}>
+export type HelpLessonOriginReader = {
+  helpOrigin(
+    actor: LearningActor,
+    subject: LearnerGateSubject,
+    lessonId: string,
+    sectionId: string,
+  ): ReturnType<LearningExecutionService['helpOrigin']>
+}
 
 const NO_MEDIATOR: HelpMediator = { kind: 'none' }
 const MAX_OPEN_REQUESTS = 50
@@ -67,9 +83,10 @@ export class HelpRequestService {
   constructor(
     private readonly deps: {
       repository: SupportRoutingRepository
+      lifecycle: ConversationDeliveryLifecycleSource
       affiliations: ProfileAffiliationDirectory
       writer: HelpConversationWriter
-      lessons: Pick<LearningService, 'helpOrigin'>
+      lessons: HelpLessonOriginReader
       activities?: ActivityReader
       clock: () => Date
       logger: Logger
@@ -83,11 +100,13 @@ export class HelpRequestService {
     const learner = await this.learner(input)
     const id = helpRequestId(learner.profileId, command.operationId)
     const hash = helpRequestHash(command)
-    const existing = await this.deps.repository.find(id)
+    const existing = await this.deps.repository.findForLearner(id, learner.context)
+    learner.window.assertCurrent()
     if (existing) return this.replay(existing, hash)
 
-    const origin = await this.verifyOrigin(command.origin, input, learner.actor)
-    const facts = await this.facts(origin.mediator, learner.profileId, input)
+    const origin = await this.verifyOrigin(command.origin, input)
+    const affiliations = await this.facts(origin.mediator, learner.profileId)
+    const { facts } = affiliations
     const applicable = applicableDecision(
       decideHelpRoute({
         purpose: command.purpose,
@@ -96,6 +115,7 @@ export class HelpRequestService {
         affiliations: facts,
       }),
     )
+    const accepted = await this.accept(this.narrowLearner(learner, origin, affiliations.proof), id)
     const now = this.deps.clock()
     const route: StoredHelpRoute | null =
       applicable.kind === 'deliver'
@@ -114,7 +134,7 @@ export class HelpRequestService {
         accountId: input.actor.accountId,
         purpose: command.purpose,
         origin: command.origin,
-        delivery: origin.delivery,
+        delivery: { ...origin.delivery, learningSource: accepted.source },
         body: command.body,
         spoken: command.spoken === true,
         state: route ? 'delivering' : 'route_pending',
@@ -128,10 +148,13 @@ export class HelpRequestService {
         actor: { kind: 'learner', id: learner.profileId },
       },
       now,
+      accepted.authorization,
     )
+    learner.window.assertCurrent()
+    accepted.assertCurrent()
     // Corrida com a mesma operação: quem perdeu devolve o resultado de quem ganhou.
     if (!created) {
-      const winner = await this.deps.repository.find(id)
+      const winner = await this.deps.repository.findForLearner(id, learner.context)
       if (!winner) throw helpErrors.unavailable()
       return this.replay(winner, hash)
     }
@@ -148,12 +171,13 @@ export class HelpRequestService {
   async retry(input: HelpLearnerInput & { requestId: string; command: unknown }) {
     const { expectedVersion } = parseVersion(input.command)
     const learner = await this.learner(input)
-    const request = await this.ownRequest(input.requestId, learner.profileId)
+    const request = await this.ownRequest(input.requestId, learner)
     if (request.state === 'delivering') return this.deliver(request)
     if (!canChangeRequest(request.state)) throw helpErrors.state()
     if (request.version !== expectedVersion) throw helpErrors.version()
-    const origin = await this.verifyOrigin(request.origin, input, learner.actor)
-    const facts = await this.facts(origin.mediator, learner.profileId, input)
+    const origin = await this.verifyOrigin(request.origin, input)
+    const affiliations = await this.facts(origin.mediator, learner.profileId)
+    const { facts } = affiliations
     const applicable = applicableDecision(
       decideHelpRoute({
         purpose: request.purpose,
@@ -161,6 +185,10 @@ export class HelpRequestService {
         mediator: origin.mediator,
         affiliations: facts,
       }),
+    )
+    const accepted = await this.accept(
+      this.narrowLearner(learner, origin, affiliations.proof),
+      request.id,
     )
     const now = this.deps.clock()
     const actor = { kind: 'learner', id: learner.profileId } as const
@@ -172,6 +200,7 @@ export class HelpRequestService {
           applicable.reason,
           actor,
           now,
+          accepted.authorization,
         ),
       )
     const started = await this.deps.repository.startDelivery(
@@ -184,67 +213,67 @@ export class HelpRequestService {
       },
       actor,
       now,
+      {
+        ...accepted.authorization,
+        delivery: { ...origin.delivery, learningSource: accepted.source },
+      },
     )
+    learner.window.assertCurrent()
+    accepted.assertCurrent()
     return this.deliver(started)
   }
 
   async cancel(input: HelpLearnerInput & { requestId: string; command: unknown }) {
     const { expectedVersion } = parseVersion(input.command)
     const learner = await this.learner(input)
-    await this.ownRequest(input.requestId, learner.profileId)
+    await this.ownRequest(input.requestId, learner)
     const canceled = await this.deps.repository.cancel(
       input.requestId,
       expectedVersion,
       { kind: 'learner', id: learner.profileId },
       this.deps.clock(),
+      { context: learner.context },
     )
+    learner.window.assertCurrent()
     return toRequestView(canceled)
   }
 
   async listOwn(input: Pick<HelpLearnerInput, 'subject' | 'actor'>) {
     const learner = await this.learner(input)
-    const rows = await this.deps.repository.listForProfile(learner.profileId, MAX_OPEN_REQUESTS)
+    const rows = await this.deps.repository.listForProfile(
+      learner.profileId,
+      MAX_OPEN_REQUESTS,
+      learner.context,
+    )
+    learner.window.assertCurrent()
     return { requests: rows.map(toRequestView) }
   }
 
-  /**
-   * Entrega com lease curto: reserva, grava o recado sem transação aberta (id determinístico) e
-   * conclui. Outra entrega em curso → 503 (quem tem o lease termina); falha ao gravar devolve o
-   * lease e fica para o ciclo.
-   */
+  /** Conclui a entrega com a linha travada; falha transitória fica para o ciclo e responde 503. */
   async deliver(request: HelpRequestRecord): Promise<HelpRequestResult> {
-    const claim = await this.deps.repository.acquireDelivery(request.id, this.deps.clock())
-    if (claim.kind === 'done') return deliveredResult(claim.request)
-    if (claim.kind === 'busy') throw helpErrors.unavailable()
-    let conversationId: string
     try {
-      conversationId = await this.deps.writer.post(claim.request)
+      const done = await this.deps.writer.deliver(request.id)
+      if (!done.conversationId) throw helpErrors.state()
+      this.deps.logger.info('help.request_delivered', {
+        requestId: done.id,
+        conversationId: done.conversationId,
+      })
+      return { state: 'delivered', requestId: done.id, conversationId: done.conversationId }
     } catch (error) {
-      await this.deps.repository
-        .releaseDelivery(request.id, claim.lease, this.deps.clock())
-        .catch(() => {})
+      if (error instanceof HelpRoutingError && error.code !== 'HELP_ROUTE_UNAVAILABLE') throw error
+      await this.deps.repository.deferDelivery(request.id, this.deps.clock()).catch(() => {})
       this.deps.logger.warn('help.delivery_deferred', {
         requestId: request.id,
         error: error instanceof Error ? error.name : 'unknown',
       })
       throw helpErrors.unavailable()
     }
-    const done = await this.deps.repository.finishDelivery(
-      request.id,
-      claim.lease,
-      conversationId,
-      this.deps.clock(),
-    )
-    this.deps.logger.info('help.request_delivered', {
-      requestId: done.id,
-      conversationId: done.conversationId,
-    })
-    return deliveredResult(done)
   }
 
   private async replay(existing: HelpRequestRecord, hash: string): Promise<HelpRequestResult> {
     if (existing.requestHash !== hash) throw helpErrors.operationConflict()
-    if (existing.state === 'delivered') return deliveredResult(existing)
+    if (existing.state === 'delivered' && existing.conversationId)
+      return { state: 'delivered', requestId: existing.id, conversationId: existing.conversationId }
     if (existing.state === 'route_pending') return pendingResult(existing)
     if (existing.state === 'canceled') return { state: 'canceled', requestId: existing.id }
     return this.deliver(existing)
@@ -256,43 +285,135 @@ export class HelpRequestService {
     if (context.kind !== 'learner_profile')
       throw new ForbiddenError('O pedido de ajuda é feito pela criança, na sessão de estudo.')
     const profileId = context.scope.identity.profileId
-    if (profileId !== input.actor.userId) throw helpErrors.unavailable()
-    return { profileId, actor: context.scope.actor }
+    if (profileId !== input.actor.userId || context.scope.actor.userId !== input.actor.accountId)
+      throw helpErrors.unavailable()
+    const window = captureLearningStorageWindow(context, this.deps.clock)
+    return { profileId, actor: context.scope.actor, context, window }
   }
 
-  private async ownRequest(requestId: string, profileId: string) {
-    const request = await this.deps.repository.find(requestId)
-    if (!request || request.profileId !== profileId) throw helpErrors.notFound()
+  private async accept(
+    learner: Awaited<ReturnType<HelpRequestService['learner']>>,
+    requestId: string,
+  ) {
+    learner.window.assertCurrent()
+    const request = {
+        purpose: 'conversation_delivery' as const,
+        operationId: requestId,
+        profileIds: [learner.profileId],
+      },
+      proof = captureConversationDeliveryLifecycle(
+        await this.deps.lifecycle.read(request),
+        request,
+        this.deps.clock,
+      ),
+      profileSnapshot = proof.facts.records[0]?.profile
+    if (!profileSnapshot) throw helpErrors.unavailable()
+    const source = HelpAcceptedLearningSourceSchema.safeParse({
+      version: 'learning_conversation_v1',
+      identity: learner.context.scope.identity,
+      profileSnapshot,
+    })
+    if (!source.success) throw helpErrors.unavailable()
+    const custody = profileSnapshot.custody,
+      actualFamily = learner.context.scope.verifiedActor.familyId
+    if (custody?.kind === 'family_account' && custody.familyId !== actualFamily)
+      throw helpErrors.unavailable()
+    learner.window.assertCurrent()
+    proof.assertCurrent()
+    return {
+      source: source.data,
+      authorization: { context: learner.context, lifecycle: proof.facts },
+      assertCurrent: proof.assertCurrent,
+    }
+  }
+
+  private async ownRequest(
+    requestId: string,
+    learner: Awaited<ReturnType<HelpRequestService['learner']>>,
+  ) {
+    const request = await this.deps.repository.findForLearner(requestId, learner.context)
+    learner.window.assertCurrent()
+    if (!request || request.profileId !== learner.profileId) throw helpErrors.notFound()
     return request
   }
 
   private async facts(
     mediator: HelpMediator,
     profileId: string,
-    input: HelpLearnerInput,
-  ): Promise<AffiliationFacts> {
+  ): Promise<{
+    facts: AffiliationFacts
+    proof: ReturnType<typeof captureProfileAffiliations> | null
+  }> {
     // Origem com mediador conferido não depende dos vínculos gerais.
     if (mediator.kind !== 'none')
       return {
-        state: 'known',
-        activeInstitutionIds: [],
-        principal: { state: 'not_applicable' },
-        version: null,
+        proof: null,
+        facts: {
+          state: 'known',
+          activeInstitutionIds: [],
+          principal: { state: 'not_applicable' },
+          version: null,
+        },
       }
-    return this.deps.affiliations.facts({
-      profileId,
-      claimedInstitutionIds: input.claimedInstitutionIds,
-    })
+    const request = { purpose: 'profile_help_affiliations' as const, profileId },
+      proof = captureProfileAffiliations(
+        await this.deps.affiliations.read(request),
+        request,
+        this.deps.clock,
+      )
+    const activeInstitutionIds = proof.snapshot.activeInstitutionIds
+    return {
+      proof,
+      facts: {
+        state: 'known',
+        activeInstitutionIds,
+        principal: activeInstitutionIds.length ? { state: 'unknown' } : { state: 'not_applicable' },
+        version: null,
+      },
+    }
   }
 
-  private async verifyOrigin(
-    origin: HelpOrigin,
-    input: HelpLearnerInput,
-    learnerActor: LearnerProfileActor,
-  ): Promise<VerifiedOrigin> {
+  private narrowLearner(
+    learner: Awaited<ReturnType<HelpRequestService['learner']>>,
+    origin: VerifiedOrigin,
+    affiliations: ReturnType<typeof captureProfileAffiliations> | null,
+  ) {
+    learner.window.assertCurrent()
+    origin.assertCurrent?.()
+    affiliations?.assertCurrent()
+    let deadline = learner.window.deadline
+    if (origin.context) {
+      const found = origin.context.scope,
+        original = learner.context.scope
+      if (
+        stableJson(found.identity) !== stableJson(original.identity) ||
+        stableJson(found.actor) !== stableJson(original.actor) ||
+        found.authorizationVersion !== original.authorizationVersion ||
+        found.verifiedActor.familyId !== original.verifiedActor.familyId
+      )
+        throw helpErrors.unavailable()
+      deadline = Math.min(
+        deadline,
+        captureLearningStorageWindow(origin.context, this.deps.clock).deadline,
+      )
+    }
+    if (affiliations) deadline = Math.min(deadline, affiliations.deadline)
+    const context = {
+      ...learner.context,
+      executionWindow: {
+        checkedAt: learner.window.started.toISOString(),
+        validUntil: new Date(deadline).toISOString(),
+      },
+    }
+    return { ...learner, context, window: captureLearningStorageWindow(context, this.deps.clock) }
+  }
+
+  private async verifyOrigin(origin: HelpOrigin, input: HelpLearnerInput): Promise<VerifiedOrigin> {
     switch (origin.kind) {
       case 'general':
         return {
+          context: null,
+          assertCurrent: null,
           mediator: NO_MEDIATOR,
           delivery: {
             audience: 'kids',
@@ -312,8 +433,11 @@ export class HelpRequestService {
           origin.lessonId,
           origin.sectionId,
         )
-        if (found.audience !== 'kids') throw helpErrors.originInvalid()
+        if (found.audience !== 'kids' || found.context.kind !== 'learner_profile')
+          throw helpErrors.originInvalid()
         return {
+          context: found.context,
+          assertCurrent: found.assertCurrent,
           mediator: NO_MEDIATOR,
           delivery: {
             audience: 'kids',
@@ -327,33 +451,9 @@ export class HelpRequestService {
         }
       }
       case 'activity': {
-        // Biblioteca familiar sem educador designado: ajuda geral. Leitura conferida pela P1-03.
-        if (!this.deps.activities) throw helpErrors.unavailable()
-        let read: Awaited<ReturnType<ActivityReader['read']>>
-        try {
-          read = await this.deps.activities.read(learnerActor, origin.revisionId, null)
-        } catch (error) {
-          if (error instanceof ActivityAccessUnavailableError) throw helpErrors.unavailable()
-          if (
-            error instanceof ActivityAccessDeniedError ||
-            error instanceof ActivityRevisionWithdrawnError
-          )
-            throw helpErrors.originInvalid()
-          throw error
-        }
-        if (read.activityId !== origin.activityId) throw helpErrors.originInvalid()
-        return {
-          mediator: NO_MEDIATOR,
-          delivery: {
-            audience: 'kids',
-            contextType: 'general',
-            contextRef: null,
-            courseId: null,
-            lessonId: null,
-            title: `Atividade · ${read.content.title}`.slice(0, 300),
-            helpContext: null,
-          },
-        }
+        // A leitura de conteúdo não atesta origem/educador nem conserva a licença até este efeito.
+        // A P1-11 deve fornecer a inspeção privada qualificada antes de liberar este contexto.
+        throw helpErrors.unavailable()
       }
       case 'workshop_occurrence':
         // Ocorrência oficial e educador da ocorrência chegam com a P1-15/P1-16.
@@ -369,11 +469,6 @@ function parseVersion(command: unknown) {
   const parsed = HelpRequestVersionCommandSchema.safeParse(command)
   if (!parsed.success) throw new ValidationError('Informe a versão do pedido.')
   return parsed.data
-}
-
-function deliveredResult(request: HelpRequestRecord): HelpRequestResult {
-  if (request.state !== 'delivered' || !request.conversationId) throw helpErrors.state()
-  return { state: 'delivered', requestId: request.id, conversationId: request.conversationId }
 }
 
 function pendingResult(request: HelpRequestRecord): HelpRequestResult {

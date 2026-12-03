@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 const USER = '44444444-4444-4444-4444-444444444444'
 const authHeaders = {
@@ -169,7 +169,7 @@ describe('Trava sequencial das aulas (estilo Duolingo)', () => {
       new Request(`http://localhost/members/lessons/${l2}/blocks/${blockId}/quiz-attempts`, {
         method: 'POST',
         headers: authHeaders,
-        body: JSON.stringify({ answers: { q1: ['b'] } }),
+        body: JSON.stringify({ operationId: randomUUID(), revision: await quizRevisionForTest(app, blockId), answers: { q1: ['b'] } }),
       }),
     )
     expect(quiz.status).toBe(423)

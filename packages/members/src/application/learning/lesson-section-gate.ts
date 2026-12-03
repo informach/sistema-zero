@@ -1,10 +1,13 @@
-import type { SectionProgressView } from '@sistemazero/core/learning'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { playbackLessonStructure, type SectionProgressView } from '@sistemazero/core/learning'
 import type { LessonWithContent } from '../../domain/course/course'
+import { LessonNotFoundError } from '../../domain/course/course.errors'
 import {
   accessibleSectionBlockIds,
   type SectionSettle,
 } from '../../domain/learning/section-progress-calculation'
-import type { LearningOwner } from '../../domain/ports/learning-repository.port'
+import type { LearningOwner, LearningRepository } from '../../domain/ports/learning-repository.port'
 import type {
   CheckLearnerPlatformAction,
   LearnerSectionProgressionService,
@@ -51,7 +54,17 @@ export class LessonSectionGate {
       SectionProgressionService,
       'read' | 'assertSection' | 'assertBlock'
     >,
+    private readonly content: Pick<LearningRepository, 'getStructure'>,
   ) {}
+
+  /** Staff inspect content as their own account; they never become a synthetic child learner. */
+  private async preview(caller: LearnerGateSubject, options: LearnerGateOptions) {
+    options.signal?.throwIfAborted()
+    const context = await caller.storage.resolve()
+    if (context.kind !== 'adult_account')
+      throw new ForbiddenError('Use a sua conta da equipe para conferir a aula.')
+    options.signal?.throwIfAborted()
+  }
 
   async read(
     caller: LessonGateCaller,
@@ -59,6 +72,10 @@ export class LessonSectionGate {
     options: LearnerGateOptions = {},
   ): Promise<SectionProgressView | undefined> {
     if (!isLearner(caller)) return this.legacy.read(caller.legacy, lesson, options)
+    if (caller.preview) {
+      await this.preview(caller, options)
+      return undefined
+    }
     const context = await caller.storage.resolve()
     return this.native.read(context, lesson, options)
   }
@@ -71,8 +88,16 @@ export class LessonSectionGate {
   ): Promise<SectionProgressView | undefined> {
     if (!isLearner(caller))
       return this.legacy.assertSection(caller.legacy, lesson, sectionId, caller.privileged, options)
+    if (caller.preview) {
+      await this.preview(caller, options)
+      const section = IdentityUuidSchema.parse(sectionId),
+        structure = playbackLessonStructure(lesson, await this.content.getStructure(lesson.id))
+      options.signal?.throwIfAborted()
+      if (!structure.sections.some((item) => item.id === section))
+        throw new LessonNotFoundError('Seção não encontrada')
+      return undefined
+    }
     const context = await caller.storage.resolve()
-    if (caller.preview) return this.native.read(context, lesson, options)
     return (await this.native.assertSection(context, lesson, sectionId, options)).sectionProgress
   }
 
@@ -94,7 +119,10 @@ export class LessonSectionGate {
         submission,
         options,
       )
-    if (caller.preview) return
+    if (caller.preview) {
+      await this.preview(caller, options)
+      return
+    }
     const context = await caller.storage.resolve()
     await this.native.assertBlock(context, lesson, blockId, submission, options)
   }
@@ -105,6 +133,10 @@ export class LessonSectionGate {
     lesson: LessonWithContent,
     options: LearnerGateOptions = {},
   ): Promise<{ sectionProgress: SectionProgressView | undefined; accessible: Set<string> | null }> {
+    if (caller.preview) {
+      await this.preview(caller, options)
+      return { sectionProgress: undefined, accessible: null }
+    }
     const context = await caller.storage.resolve()
     const { facts, sectionProgress } = await this.native.inspect(context, lesson, options)
     return {
@@ -122,7 +154,10 @@ export class LessonSectionGate {
     blockId: string,
     options: LearnerGateOptions = {},
   ): Promise<boolean> {
-    if (caller.preview) return true
+    if (caller.preview) {
+      await this.preview(caller, options)
+      return true
+    }
     const context = await caller.storage.resolve()
     const { facts, sectionProgress } = await this.native.inspect(context, lesson, options)
     return (
@@ -141,6 +176,10 @@ export class LessonSectionGate {
     command: CheckLearnerPlatformAction,
     options: LearnerGateOptions = {},
   ) {
+    if (caller.preview) {
+      await this.preview(caller, options)
+      throw new ForbiddenError('A prévia da equipe não registra ações nem progresso de aluno.')
+    }
     const context = await caller.storage.resolve()
     return this.native.checkAction(context, lesson, command, options)
   }

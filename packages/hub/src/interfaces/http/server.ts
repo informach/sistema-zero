@@ -22,6 +22,8 @@ import { type ReportRoutesDeps, reportRoutes } from './routes/report.routes'
 import { type ShowcaseRoutesDeps, showcaseRoutes } from './routes/showcase.routes'
 import { type SpacesRoutesDeps, spacesRoutes } from './routes/spaces.routes'
 import { type ThreadsRoutesDeps, threadsRoutes } from './routes/threads.routes'
+import { subjectReportRoutes } from './routes/subject-report.routes'
+import { generalModerationDeliveryRoutes } from './routes/general-moderation-delivery.routes'
 import { type WebhooksRoutesDeps, webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
@@ -43,6 +45,8 @@ export interface HttpDeps {
   webhooks: WebhooksRoutesDeps
   /** S2S direto members→hub (HMAC) — report dos pais. */
   internal: InternalRoutesDeps
+  subjectReport?: Parameters<typeof subjectReportRoutes>[0]
+  moderationDelivery?: Parameters<typeof generalModerationDeliveryRoutes>[0]
   /** O mural de cada instituição (lote 17): a sincronização e a moderação da instituição. */
   institution: InstitutionRoutesDeps
 }
@@ -129,5 +133,7 @@ export function createServer(deps: HttpDeps) {
     .use(moderationRoutes(deps.moderation))
     .use(webhooksRoutes(deps.webhooks))
     .use(internalRoutes(deps.internal))
+    .use(deps.subjectReport ? subjectReportRoutes(deps.subjectReport) : new Elysia())
+    .use(deps.moderationDelivery ? generalModerationDeliveryRoutes(deps.moderationDelivery) : new Elysia())
     .use(institutionRoutes(deps.institution))
 }

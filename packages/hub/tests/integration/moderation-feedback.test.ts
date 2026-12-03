@@ -6,8 +6,9 @@ import {
 } from '../../src/application/moderation/feedback.service'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
+import { historicalReport } from '../support/historical-report-fixture'
 
-// Famílias e Escolas, lote 7 (ECA Digital): quem denuncia vê o desfecho; quem teve a publicação
+// Relatos ficam protegidos; quem teve a publicação
 // tirada do ar vê o motivo e pode pedir revisão uma vez; a equipe decide na fila de pedidos.
 
 const PUBLIC: AccessConfig = { visibility: 'public', courses: [], roles: [] }
@@ -42,7 +43,8 @@ async function json<T>(res: Response): Promise<T> {
 
 type MyModeration = {
   unseen: number
-  reports: Array<{ id: string; reason: string; outcome: string }>
+  reportsState: 'protected_hold'
+  reports: []
   removed: Array<{
     targetType: string
     targetId: string
@@ -55,7 +57,7 @@ type MyModeration = {
 }
 
 describe('retorno da moderação e pedido de revisão', () => {
-  test('esconder com motivo fecha a denúncia; quem denunciou vê o desfecho e o autor, o motivo', async () => {
+  test('esconder preserva o histórico protegido; autor vê motivo próprio e recurso', async () => {
     const ctx = buildApp()
     const { channelId } = await seed(ctx)
     const author = randomUUID()
@@ -68,19 +70,15 @@ describe('retorno da moderação e pedido de revisão', () => {
         }),
       ),
     )
-    await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${thread.id}/report`, {
-        headers: studentHeaders(reporter),
-        body: { reason: 'palavrão no título' },
-      }),
-    )
+    await historicalReport(ctx, thread.id, studentHeaders(reporter), 'palavrão no título')
     // Antes da decisão: em análise, nada novo.
     const before = await json<MyModeration>(
       await ctx.app.handle(
         jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
       ),
     )
-    expect(before.reports).toMatchObject([{ reason: 'palavrão no título', outcome: 'open' }])
+    expect(before.reportsState).toBe('protected_hold')
+    expect(before.reports).toEqual([])
     expect(before.unseen).toBe(0)
 
     const hide = await ctx.app.handle(
@@ -98,8 +96,9 @@ describe('retorno da moderação e pedido de revisão', () => {
         jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
       ),
     )
-    expect(reporterView.reports[0]?.outcome).toBe('removed')
-    expect(reporterView.unseen).toBe(1)
+    expect(reporterView.reportsState).toBe('protected_hold')
+    expect(reporterView.reports).toEqual([])
+    expect(reporterView.unseen).toBe(0)
     // Quem denunciou nunca recebe o conteúdo de outra pessoa.
     expect(JSON.stringify(reporterView)).not.toContain('Meu jogo de nave')
 
@@ -308,12 +307,7 @@ describe('retorno da moderação e pedido de revisão', () => {
         ),
       )
     const restored = await post('Volta depois')
-    await ctx.app.handle(
-      jsonRequest('POST', `/hub/threads/${restored.id}/report`, {
-        headers: studentHeaders(reporter),
-        body: { reason: 'spam' },
-      }),
-    )
+    await historicalReport(ctx, restored.id, studentHeaders(reporter), 'spam')
     await ctx.app.handle(
       jsonRequest('POST', `/hub/admin/threads/${restored.id}/hide`, {
         headers: adminHeaders(),
@@ -342,13 +336,14 @@ describe('retorno da moderação e pedido de revisão', () => {
         body: { action: 'accept' },
       }),
     )
-    // Voltou ao ar pelo pedido, mas quem denunciou continua lendo o que a equipe decidiu na hora.
+    // A revisão da publicação não abre o relato protegido ao denunciante.
     const reporterView = await json<MyModeration>(
       await ctx.app.handle(
         jsonRequest('GET', '/hub/my-moderation', { headers: studentHeaders(reporter) }),
       ),
     )
-    expect(reporterView.reports[0]?.outcome).toBe('removed')
+    expect(reporterView.reportsState).toBe('protected_hold')
+    expect(reporterView.reports).toEqual([])
 
     // Apagar sem escrever motivo não apaga o motivo dado antes, e o pedido aberto fecha negado.
     const gone = await post('Some de vez')
@@ -408,11 +403,17 @@ describe('retorno da moderação e pedido de revisão', () => {
       requiresApproval: true,
       status: 'active',
     })
-    const author = randomUUID()
+    const author = randomUUID(),
+      accountId = randomUUID()
+    ctx.members.learnerCreatorsByProfile.set(author, accountId)
+    const authorHeaders = studentHeaders(author, {
+      'x-auth-account-id': accountId,
+      'x-auth-kids-context': 'student',
+    })
     const thread = await json<{ id: string }>(
       await ctx.app.handle(
         jsonRequest('POST', `/hub/channels/${channel.id}/threads`, {
-          headers: studentHeaders(author, { 'x-auth-account-id': randomUUID() }),
+          headers: authorHeaders,
           body: { title: 'Pergunta', body: 'corpo' },
         }),
       ),
@@ -425,7 +426,7 @@ describe('retorno da moderação e pedido de revisão', () => {
     )
     await ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${thread.id}/appeal`, {
-        headers: studentHeaders(author),
+        headers: authorHeaders,
         body: { message: 'É sobre o curso, sim.' },
       }),
     )

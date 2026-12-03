@@ -44,6 +44,7 @@ export interface SystemTeamBroadcastSummary extends SystemTeamBroadcastCounts {
   cancelledAt: string | null
   /** Factual UI hint. Every manage operation independently obtains its current authorization. */
   isAuthor: boolean
+  preparation: { expectedRecipients: number | null; complete: boolean }
 }
 export interface SystemTeamBroadcastListPage {
   items: SystemTeamBroadcastSummary[]
