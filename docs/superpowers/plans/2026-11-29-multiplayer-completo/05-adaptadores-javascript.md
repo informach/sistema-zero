@@ -104,6 +104,8 @@ test('handle de uma geração encerrada não controla a entidade nova', async ()
 
 ## MP-38 · Mundo 3D
 
+**Estado:** parte local entregue em 03/12/2026 na branch `feat/multiplayer-world3d-mp38` (base `23ed806b5`), sem push nem merge; [relatório](../../../qa/multiplayer/MP-38.md). O motor ganhou o contexto descartável da execução, com o reinício individual ainda leve, e o `managedProjectRun` foi declarado por decisão da dona. Ganhou também as APIs de quem hospeda: jogador da criança suspenso, camada de réplicas, câmera própria e a foto do mapa. O mapa publicado imutável compila terreno, obstáculos e limites para o kernel, com hash do terreno e recusa localizada. A ponte e o adaptador fino `createWorld3dAdapter` estão sobre `createReplicaAdapter`, com câmera, escolha e ferramenta pessoais. Conferidos com o compilador real e o kernel qualificado nos três modos e no híbrido, além de sala nova sem mudanças da anterior, troca de revisão, modelo atrasado, cem ciclos e Chromium. Não concluída: registro no runner/harness, mapa no compilador comum e recusa na publicação, MP-18/21/22, água e cenário do Molda no kernel, reconexão real, fim do direito, Pro/export, Firefox/WebKit, suíte completa e homologação.
+
 **Arquivos:** criar `multiplayer/adapters/world3d.ts`, `world3d.test.ts`; modificar `official-extensions/world-3d/{runtime,runtimeScene,worldIR,worldCodec}.ts` e compilação canônica de mapa.
 
 **Interface:** `createWorld3dAdapter(runtime:World3dRuntimeBridge):Adapter`. Mundo publicado imutável e modificações temporárias da partida são modelos separados; nenhuma ação do visitante edita o projeto do autor.
