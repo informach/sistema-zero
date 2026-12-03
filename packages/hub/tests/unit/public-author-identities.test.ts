@@ -73,8 +73,8 @@ test('missing identity, old records and upstream failures are generic, including
     authorSubject: hubSubjectSnapshot(fixture.adult()),
     authorDisplayName: 'Ana Criadora',
   }
-  const unchanged: Record<string, unknown> = { ...adult, viewerOwns: false }
-  expect(await names.one(adult, 'adult')).toEqual(unchanged)
+  const projected: Record<string, unknown> = await names.one(adult, 'adult')
+  expect(projected).toEqual({ ...adult, viewerOwns: false })
   expect(lookups).toBe(1)
 })
 

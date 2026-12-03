@@ -9,6 +9,7 @@ import {
   institutionWallSlug,
 } from '@sistemazero/core/institutions'
 import type { AccessConfig } from '../src/domain/access/access-config'
+import { HubSubjectSnapshotSchema } from '../src/domain/identity/hub-general-context'
 import {
   adminHeaders,
   type buildApp,
@@ -88,12 +89,12 @@ export async function seedWallGame(
   return { ...thread, playId: thread.playId }
 }
 
-/** Um comentário visível (com anexo opcional) que já estava no mural, direto no repositório. */
+/** Um comentário (visível ou ainda pendente, com anexo opcional) que já estava no mural. */
 export async function seedWallComment(
   ctx: Ctx,
   thread: { id: string; channelId: string },
   author: WallAuthor,
-  over: { body?: string; withAttachment?: boolean } = {},
+  over: { body?: string; withAttachment?: boolean; status?: 'visible' | 'pending' } = {},
 ) {
   const now = new Date()
   const attachment = over.withAttachment
@@ -118,12 +119,40 @@ export async function seedWallComment(
     authorDisplayName: 'Sofia',
     authorPublic: false,
     body: over.body ?? 'Comentário guardado no mural',
-    status: 'visible',
+    status: over.status ?? 'visible',
     replyToId: null,
     attachmentIds: attachment ? [attachment.id] : [],
     now,
   })
   return { comment, attachmentId: attachment?.id ?? null }
+}
+
+/**
+ * Vínculo de sujeito sintético (perfil infantil) num registro guardado, como o que a publicação
+ * qualificada grava. O conteúdo antigo dos murais não tem vínculo; com ele, a recusa observada é
+ * a da fronteira institucional e não a da classificação pendente do legado.
+ */
+export function bindLearnerSubject(
+  ctx: Ctx,
+  kind: 'thread' | 'comment',
+  id: string,
+  author: WallAuthor,
+): void {
+  const row =
+    kind === 'thread'
+      ? ctx.threadRepo.threads.find((t) => t.id === id)
+      : ctx.threadRepo.comments.find((c) => c.id === id)
+  if (!row) throw new Error('fixture: registro do mural ausente')
+  const creator =
+    ctx.members.learnerCreatorsByProfile.get(author.profileId) ??
+    ctx.members.fixtureCreatorAccountId
+  row.authorAccountId = creator
+  row.authorSubject = HubSubjectSnapshotSchema.parse({
+    subjectKind: 'learner_profile',
+    subjectId: author.profileId,
+    creatorAccountSnapshotId: creator,
+    subjectCreatedAt: '2020-01-01T00:00:00.123456Z',
+  })
 }
 
 /**

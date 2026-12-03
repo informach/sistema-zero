@@ -76,7 +76,14 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
         withAttachment: true,
       })
       if (!attachmentId) throw new Error('fixture: anexo do mural ausente')
-      walls.push({ slug: wall.slug, channelSlug, owner, thread, commentId: comment.id, attachmentId })
+      walls.push({
+        slug: wall.slug,
+        channelSlug,
+        owner,
+        thread,
+        commentId: comment.id,
+        attachmentId,
+      })
     }
   })
 
@@ -146,7 +153,10 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
         await get(`/hub/attachments/${wall.attachmentId}/resolve`, headers),
       )
       // Denunciar: a denúncia pública do Hub está fora do ar para qualquer espaço (canal protegido).
-      for (const path of [`/hub/threads/${thread.id}/report`, `/hub/comments/${commentId}/report`]) {
+      for (const path of [
+        `/hub/threads/${thread.id}/report`,
+        `/hub/comments/${commentId}/report`,
+      ]) {
         const report = await post(path, headers, { reason: 'não' })
         expect(report.status).toBe(503)
         expect((await json<{ error: { code: string } }>(report)).error.code).toBe(
@@ -204,7 +214,7 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
     }
   })
 
-  test('publicar no mural da instituição é recusado para todo vínculo, e nada nasce', async () => {
+  test('publicar no mural da instituição é recusado para todo vínculo (ou sem ele, ou forjado), e nada nasce', async () => {
     const before = wallSnapshot(ctx)
     // Com o vínculo de aluno daquela instituição: a contenção (503, o erro documentado).
     for (const [child, wall] of [
@@ -219,6 +229,15 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
     const wrongKind = kidHeaders(ctx, kidA.profileId, kidA.accountId, [
       { i: schoolA.institutionId, k: 'parceira', r: 'aluno' },
     ])
+    for (const headers of [naked, wrongKind]) {
+      await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}`, headers))
+      await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}/channels`, headers))
+      expect(await json<MyWallsView>(await get('/hub/my-walls', headers))).toEqual({
+        creators: 'locked',
+        walls: [],
+        defaultWall: null,
+      })
+    }
     for (const [headers, slug] of [
       [kidA.headers, clinicB.slug],
       [kidA.headers, partnerC.slug],
@@ -235,6 +254,8 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
     }
     // A escola sem o ano no vínculo cai na mesma contenção (antes era WALL_GRADE_MISSING).
     const noGrade = kid(ctx, () => [{ i: schoolA.institutionId, k: 'escola', r: 'aluno' }])
+    await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}`, noGrade.headers))
+    await expectSpaceNotFound(await get(`/hub/spaces/${schoolA.slug}/channels`, noGrade.headers))
     await expectAuthorityUnavailable(await publishFree(ctx, noGrade.headers, schoolA.slug))
     // Quem trabalha na instituição não é aluno: não publica.
     expect((await publishFree(ctx, teacher(), schoolA.slug)).status).toBe(403)
@@ -280,9 +301,7 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
     expect((await json<{ error: { code: string } }>(across)).error.code).toBe('WALL_CLOSED')
     expect(wallSnapshot(ctx)).toBe(before)
     expect(ctx.threadRepo.threads.find((t) => t.id === thread.id)?.channelId).toBe(thread.channelId)
-    expect(ctx.threadRepo.threads.find((t) => t.id === stored.id)?.channelId).toBe(
-      stored.channelId,
-    )
+    expect(ctx.threadRepo.threads.find((t) => t.id === stored.id)?.channelId).toBe(stored.channelId)
   })
 
   test('my-walls nunca lista mural de instituição: só o Mural dos Criadores, aberto ou fechado', async () => {
@@ -299,7 +318,7 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
       kidA.accountId,
       new Set(['estudio-completo', 'mural-dos-criadores']),
     )
-    const creatorsOnly = {
+    const creatorsOnly: MyWallsView = {
       creators: 'open',
       walls: [
         {
@@ -344,9 +363,7 @@ describe('mural de cada instituição: contido, caminho por caminho', () => {
         expect(publish.status).toBe(403)
         expect((await json<{ error: { code: string } }>(publish)).error.code).toBe('WALL_CLOSED')
         expect(read.status).toBe(404)
-        expect((await json<{ error: { code: string } }>(read)).error.code).toBe(
-          'CHANNEL_NOT_FOUND',
-        )
+        expect((await json<{ error: { code: string } }>(read)).error.code).toBe('CHANNEL_NOT_FOUND')
       } else {
         // Em uso ou pausada: a contenção (antes, a pausada ainda lia e jogava).
         await expectAuthorityUnavailable(publish)

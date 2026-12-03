@@ -4,10 +4,12 @@ import { adminHeaders, buildApp, jsonRequest, TEST_WEBHOOK_SECRET } from '../hel
 import {
   type Ctx,
   createWall,
+  expectAuthorityUnavailable,
   json,
   kid,
   publishFree,
   seedCreatorsMural,
+  seedWallGame,
 } from '../institution-walls'
 
 /**
@@ -48,22 +50,40 @@ describe('o mural da instituição fora do perfil público e do Admin do hub', (
     expect(
       (await publishFree(ctx, child.headers, 'mural-dos-criadores', { title: 'No Mural' })).status,
     ).toBe(200)
-    expect(
-      (await publishFree(ctx, child.headers, school.slug, { title: 'Na escola' })).status,
-    ).toBe(200)
+    // O mural da escola está contido: a publicação nova é recusada. O jogo "Na escola" é um que já
+    // estava lá antes da contenção.
+    await expectAuthorityUnavailable(
+      await publishFree(ctx, child.headers, school.slug, { title: 'Recusado na escola' }),
+    )
+    await seedWallGame(ctx, school.slug, 'anos-finais', child, {
+      title: 'Na escola',
+      authorGrade: 'ef6',
+    })
     const profile = await ctx.app.handle(
       signed('/hub/internal/showcase-by-author', { authorId: child.profileId }),
     )
     expect(profile.status).toBe(200)
     const { items } = await json<{ items: { title: string }[] }>(profile)
     expect(items.map((i) => i.title)).toEqual(['No Mural'])
-    // A lista dos jogos da própria criança (Arquipélago) segue com os dois.
+    // A lista dos jogos da própria criança (Arquipélago) segue com os dois: é só dela, e o jogo
+    // antigo da escola continua sendo dela. O recusado não existe em lugar nenhum.
     const mine = await json<{ jogos: { titulo: string }[] }>(
       await ctx.app.handle(
         jsonRequest('GET', '/hub/my-playable-showcase', { headers: child.headers }),
       ),
     )
     expect(mine.jogos.map((j) => j.titulo).sort()).toEqual(['Na escola', 'No Mural'])
+    // Outra criança (até da mesma escola) não recebe nenhum dos dois nessa lista.
+    const classmate = kid(ctx, () => [
+      { i: school.institutionId, k: 'escola', r: 'aluno', g: 'ef6' },
+    ])
+    expect(
+      await json(
+        await ctx.app.handle(
+          jsonRequest('GET', '/hub/my-playable-showcase', { headers: classmate.headers }),
+        ),
+      ),
+    ).toEqual({ jogos: [] })
   })
 
   test('o Admin do hub não muda nem apaga o mural da instituição (409 INSTITUTION_WALL_MANAGED)', async () => {

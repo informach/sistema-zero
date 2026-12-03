@@ -1,5 +1,35 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Suíte reconciliada com o corte por sujeito e o mural contido (03/12/2026)
+
+- **Mural de instituição CONTIDO** (código do lote 17 dormente; a seção dele abaixo descreve o que
+  NÃO vale hoje): `AccessResolutionService.wallAccess` lança `HubInstitutionAuthorityUnavailableError`
+  (503 `HUB_INSTITUTION_AUTHORITY_UNAVAILABLE`). Servidor/canais = 404 `SPACE_NOT_FOUND`; lista,
+  detalhe, comentar, editar, reagir, visto e anexo = 503; publicar/trocar para lá = 503 com o
+  vínculo de aluno e 403 `WALL_CLOSED` sem ele; `my-walls` só lista o Mural dos Criadores; a rota
+  `/hub/institution/...` responde 503 para qualquer sessão. A sincronização segue aceita.
+  Os testes `institution-*`, `showcase-one-wall` e o bloco do lote 17 de `showcase-family-tier`
+  provam a contenção; conteúdo "que já estava no mural" entra por `seedWallGame`/`seedWallComment`
+  (`tests/institution-walls.ts`), nunca pela API. Ainda sai de lá: o próprio autor troca o jogo
+  para os Criadores (`showcase-move` não exige acesso à origem) e vê o próprio jogo em
+  `my-playable-showcase`/estatísticas; o `/jogar` público do jogo segue pelo `playId`.
+- **Equipe × instituição:** a fronteira real é SQL (`general-moderation-boundary.ts`); os dublês
+  `systemModerationReads`/`protocolModerationDecisions` (`tests/fakes/general-moderation-protocol.ts`)
+  só a espelham para o contrato HTTP. A prova de verdade é `tests/db/general-subjects.test.ts`.
+- **Nome público = vínculo de sujeito.** A linha que o repositório de PUBLICAÇÃO devolve não leva
+  `authorSubject`: a resposta de publicar mostra `Criador(a)`; as leituras gerais e o `/jogar`
+  projetam o vínculo da prova da aula. ⚠️ O Estúdio livre e a oficina não gravam vínculo nenhum:
+  esses jogos aparecem como `Criador(a)` e o autor não consegue pedir revisão deles
+  (`ownsGeneralContent`). O fake (`publicationRow`) espelha isso; não "consertar" no teste.
+- **Sem cache de permissão:** `resolveCourseAccess` consulta a fonte qualificada a cada leitura; o
+  `MicroCache` e o `invalidate` do webhook de grant ficaram sem efeito (o webhook segue aceito). A
+  licença e a chave dos pais do Clube vêm da MESMA consulta: com ela fora, a lista fecha tudo.
+- **Papel da equipe** vem da conta adulta atestada, não do cabeçalho numa sessão de perfil (a
+  chave dos pais vale para a equipe dentro do perfil). Mute/ban pedem `subject` qualificado.
+- **Mostra adulta:** o `ShowcaseService` qualifica o ator (`qualifyActor`, composição) antes do
+  `canInteractChannel`; sem isso toda publicação adulta em Mostra `community_gated` dava 403.
+  `POST /hub/internal/adult-community-access` não tem sessão: numa Mostra fechada responde `false`.
+
 ## Histórico de denúncias protegido (03/12/2026)
 
 `GeneralModerationService` conserva os gates atuais e responde503 `HUB_LEGACY_REPORT_HISTORY_HELD` antes de ler/repetir/resolver `hub.reports`, inclusive Admin. O intake protegido novo do Helpdesk continua separado. `my-moderation` não consulta relatos: devolve `reportsState:protected_hold`, reports vazio e unseen somente de remoções/decisões de recursos. O estado é genérico, nunca confirma relato por perfil. Plano/inventário readonly: `docs/superpowers/plans/2026-12-03-historico-denuncias-protegido-p1-14.md`; contenção não é migração/aceite do legado.
