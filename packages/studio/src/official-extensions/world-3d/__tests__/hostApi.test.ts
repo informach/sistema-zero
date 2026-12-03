@@ -621,3 +621,52 @@ describe('Mundo 3D — achados da revisão (jogador suspenso)', () => {
     )
   })
 })
+
+describe('Mundo 3D — achados da segunda revisão', () => {
+  it('desligar os efeitos descarta o compositor que já existia (mesma configuração gráfica)', async () => {
+    let created = 0
+    let disposed = 0
+    class SpyTarget extends RealTHREE.WebGLRenderTarget {
+      constructor(...args: ConstructorParameters<typeof RealTHREE.WebGLRenderTarget>) {
+        super(...args)
+        created++
+      }
+      override dispose() {
+        disposed++
+        super.dispose()
+      }
+    }
+    const out = await loadStartedWorld(undefined, { WebGLRenderTarget: SpyTarget })
+    const api = out.api as Api & { setEffects(on: string): void }
+    loaded.push(api)
+    out.step(5)
+    expect(created).toBeGreaterThan(0)
+    const before = disposed
+    api.setEffects('desligados')
+    expect(disposed).toBeGreaterThan(before)
+    const createdOff = created
+    out.step(5)
+    // Sem efeitos, nenhum compositor novo nasce.
+    expect(created).toBe(createdOff)
+  })
+
+  it('mesmo se soltar a cena falhar, o descarte avisa "dispose" e a pausa acaba de vez', async () => {
+    const { api, step } = await world()
+    const token = sceneOf(api)
+    const layer = layerOf(api)
+    const avatar = layer.createAvatar() as Object3D
+    api.hostFollowCamera(token, avatar)
+    step(3)
+    api.pause()
+    const seen = events(api)
+    // Uma falha ao devolver a câmera (soltar a cena) no meio do descarte.
+    token.camera.position.copy = () => {
+      throw new Error('falhei ao devolver a câmera')
+    }
+    api.disposeAll()
+    expect(api.resume()).toBe(false)
+    await tick()
+    expect(seen.map((event) => event.type)).toEqual(['pause', 'dispose'])
+    expect(api.currentScene()).toBeNull()
+  })
+})

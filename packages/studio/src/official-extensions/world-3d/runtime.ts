@@ -9734,6 +9734,9 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       config.bloom = ligado;
       config.vignette = ligado;
       config.bloomStrength = clamp(num(strength, config.bloomStrength), 0, 3);
+      // Efeitos desligados: o compositor que já existia sai junto (as texturas dele na placa de
+      // vídeo), como o modo leve faz; ligar de novo o recria no próximo quadro.
+      if (!config.bloom && !config.vignette && composer) disposeComposer();
     }),
     onCrash: guard('onCrash', function (fn) {
       if (typeof fn !== 'function') {

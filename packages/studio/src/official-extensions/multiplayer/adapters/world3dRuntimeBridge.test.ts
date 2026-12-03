@@ -394,3 +394,29 @@ describe('ponte do Mundo 3D · achados da revisão', () => {
     }
   })
 })
+
+describe('ponte do Mundo 3D · teto dos corpos de avatar', () => {
+  test('passado o teto, os próximos avatares usam o boneco; tirar um devolve a vaga do modelo', async () => {
+    const window = createKitWindow()
+    opened.push({ window, bridge: null })
+    await window.run()
+    await window.loaded()
+    const scene = window.api.currentScene()
+    if (!scene) throw new Error('sem cena')
+    const layer = window.api.createPresentationLayer(scene)
+    if (!layer) throw new Error('sem camada')
+    const hasModel = (avatar: THREE.Object3D) => {
+      let model = false
+      avatar.traverse((node) => {
+        if ((node as THREE.Mesh).geometry?.type === 'BufferGeometry') model = true
+      })
+      return model
+    }
+    const avatars = Array.from({ length: 40 }, () => layer.createAvatar() as THREE.Object3D)
+    expect(avatars.filter(hasModel)).toHaveLength(32)
+    expect(window.warnings.some((text) => text.includes('limite desta cena'))).toBe(true)
+    layer.remove(avatars[0]!)
+    expect(hasModel(layer.createAvatar() as THREE.Object3D)).toBe(true)
+    expect(hasModel(layer.createAvatar() as THREE.Object3D)).toBe(false)
+  })
+})

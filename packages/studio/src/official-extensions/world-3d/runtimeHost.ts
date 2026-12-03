@@ -37,6 +37,11 @@ export const world3DHostRuntimeSource = `
   // ---- Quem hospeda o mundo (a prévia e o Multiplayer) ----
   var MAX_HOSTED_OBJECTS = ${WORLD_3D_PRESENTATION_MAX_OBJECTS};
   var _hostTerminal = false;
+  // Corpos de avatar com o modelo do Molda por cena (os demais usam o boneco, leve).
+  var HOST_AVATAR_MODELS_MAX = 32;
+  var HOST_AVATAR_TRIANGLES_MAX = 600000;
+  var _hostAvatarModels = 0;
+  var _hostAvatarTriangles = 0;
   var HOST_MAP_SAMPLES = 65;
   var _hostPaused = false;
   var _hostRestartQueued = false;
@@ -111,16 +116,22 @@ export const world3DHostRuntimeSource = `
     emitLifecycle(type);
   }
   // O disposeAll começa por aqui: nada de quem hospeda sobrevive ao mundo.
+  // Mesmo que algo falhe ao soltar a cena, a pausa acaba e o aviso de descarte sai (quem
+  // acompanha precisa dele para soltar os próprios ouvintes).
   function disposeHost() {
-    retireHostScene();
     _hostPaused = false;
     _hostRestartQueued = false;
     _hostMap = null;
-    for (var key in _hostGeos) {
-      try { _hostGeos[key].geo.dispose(); } catch (e) {}
+    try {
+      retireHostScene();
+    } finally {
+      _hostScene = null;
+      for (var key in _hostGeos) {
+        try { _hostGeos[key].geo.dispose(); } catch (e) {}
+      }
+      _hostGeos = Object.create(null);
+      emitLifecycle('dispose');
     }
-    _hostGeos = Object.create(null);
-    emitLifecycle('dispose');
   }
 
   function hostReleaseKeys() {
@@ -135,7 +146,7 @@ export const world3DHostRuntimeSource = `
     return true;
   }
   function hostResume() {
-    if (!_hostPaused) return false;
+    if (!_hostPaused || disposed) return false;
     _hostPaused = false;
     hostReleaseKeys();
     emitLifecycle('resume');
@@ -243,7 +254,19 @@ export const world3DHostRuntimeSource = `
     var hit = pm && pm.hit ? pm.hit : null;
     var body = null;
     av.tried = hit;
-    if (hit) body = modelBody(hit, 'height', pm.size);
+    if (hit) {
+      var triangles = hit.metrics && hit.metrics.triangles > 0 ? hit.metrics.triangles : 0;
+      if (_hostAvatarModels + 1 > HOST_AVATAR_MODELS_MAX || _hostAvatarTriangles + triangles > HOST_AVATAR_TRIANGLES_MAX) {
+        warnOnce('host-avatar-budget', 'os modelos dos avatares chegaram ao limite desta cena: os próximos aparecem como boneco.');
+      } else {
+        body = modelBody(hit, 'height', pm.size);
+        if (body) {
+          av.cost = triangles;
+          _hostAvatarModels++;
+          _hostAvatarTriangles += triangles;
+        }
+      }
+    }
     if (body) {
       av.model = body;
       av.parts = null;
@@ -270,6 +293,9 @@ export const world3DHostRuntimeSource = `
       if (av.model.holder.parent) av.model.holder.parent.remove(av.model.holder);
       disposeModelBody(av.model);
       av.model = null;
+      _hostAvatarModels = Math.max(0, _hostAvatarModels - 1);
+      _hostAvatarTriangles = Math.max(0, _hostAvatarTriangles - (av.cost || 0));
+      av.cost = 0;
     }
     if (av.rig) {
       if (av.rig.parent) av.rig.parent.remove(av.rig);
