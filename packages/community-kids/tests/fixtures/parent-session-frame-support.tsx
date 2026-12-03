@@ -82,7 +82,7 @@ test('suporte recebe orientação para o Admin sem abrir o portal exclusivo do r
     firstName: 'Responsável',
     act: { sub: 'operator', mode: 'readonly' },
   })
-  const result = await AtendimentoPage()
+  const result = await AtendimentoPage({ searchParams: Promise.resolve({}) })
   expect(gatewayFetchReadonly).not.toHaveBeenCalled()
   expect(result.props.children.type).toBe('section')
   const children = Children.toArray(result.props.children.props.children).filter(
@@ -101,7 +101,7 @@ test('responsável mantém o portal de atendimento e a leitura dos próprios cha
   })
   const page = { items: [], total: 0, hasMore: false, nextCursor: null }
   gatewayFetchReadonly.mockResolvedValue({ status: 200, body: page })
-  const result = await AtendimentoPage()
+  const result = await AtendimentoPage({ searchParams: Promise.resolve({}) })
   expect(gatewayFetchReadonly).toHaveBeenCalledTimes(1)
   const portal = Children.toArray(result.props.children)
     .filter(isValidElement<{ initialPage: unknown; initialLoadFailed: boolean }>)
