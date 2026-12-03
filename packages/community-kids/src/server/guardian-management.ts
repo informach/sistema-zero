@@ -7,6 +7,7 @@ import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/rout
 import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
 import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
+import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent-games'
 import { createParentLearnerDirectoryRoutes } from '@sistemazero/member-shell/routes/parent-learner-directory'
 import { createParentProfileDetailsRoutes } from '@sistemazero/member-shell/routes/parent-profile-details'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
@@ -48,6 +49,7 @@ export const parentDashboard = createParentDashboardRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )
+export const parentGames = createParentGamesRoutes(shell.session, shell.gateway.gatewayFetch)
 export const parentAgeDeclaration = createParentAgeDeclarationRoutes(
   shell.session,
   shell.gateway.gatewayFetch,

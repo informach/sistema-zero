@@ -1,3 +1,6 @@
+/** Original expiry of the verified access JWT; never a renewed current-authority proof. */
+export const SESSION_EXPIRATION_HEADER = 'x-auth-session-expires-at'
+
 /** Signed ID of the persisted regular refresh family; never a Kids or desktop session. */
 export const REGULAR_SESSION_HEADER = 'x-auth-regular-session-id'
 export function parseRegularSessionId(value: unknown): string | null {

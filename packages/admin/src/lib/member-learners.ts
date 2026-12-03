@@ -9,7 +9,7 @@ export interface MemberLearner {
 }
 
 export function memberHistoryQuery(learner: MemberLearner): string {
-  return `?${new URLSearchParams({ audience: learner.audience, learner: learner.kind === 'parents' ? 'parents' : 'child' })}`
+  return `?${new URLSearchParams({ subjectKind: learner.kind === 'child' ? 'learner_profile' : 'adult_account', audience: learner.audience, learner: learner.kind === 'parents' ? 'parents' : 'child' })}`
 }
 
 export function memberActivityScope(learner: MemberLearner): string | null {

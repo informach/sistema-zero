@@ -1,3 +1,4 @@
+import { telemetryRequestId } from '../route-telemetry'
 import type {
   LoadBalancer,
   UpstreamTarget,
@@ -50,12 +51,13 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
         clientIp: ctx.clientIp,
         proto: ctx.url.protocol.replace(/:$/, ''),
         host: ctx.url.host,
-        requestId: ctx.requestId,
+        requestId: telemetryRequestId(ctx),
         via: deps.via,
         traceparent: ctx.traceparent,
       })
 
       const result = await deps.engine.proxy({
+        logger: ctx.logger,
         serviceId: route.service,
         targets,
         lb: deps.getLoadBalancer(route.id),
@@ -75,7 +77,7 @@ export function createProxyStage(deps: ProxyStageDeps): Stage {
           perTryTimeoutMs: service.retry.perTryTimeoutMs,
           budgetMs: service.retry.budgetMs,
         },
-        requestId: ctx.requestId,
+        requestId: telemetryRequestId(ctx),
       })
       ctx.upstreamTarget = result.targetId
       ctx.attempts = result.attempts

@@ -11,8 +11,10 @@ import { OAuthService } from '../../src/application/connection/oauth.service'
 import { KbService } from '../../src/application/kb/kb.service'
 import { SettingsService } from '../../src/application/settings/settings.service'
 import { CustomerTicketService } from '../../src/application/tickets/customer-ticket.service'
+import { ProtectedHubReportService } from '../../src/application/tickets/protected-hub-report.service'
 import { ReplyService } from '../../src/application/tickets/reply.service'
 import { TicketService } from '../../src/application/tickets/ticket.service'
+import type { ProtectedHubTargetSourcePort } from '../../src/domain/ports/protected-hub-report.port'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { DrizzleAiRunRepository } from '../../src/infrastructure/persistence/drizzle/ai-run.repository'
 import { DrizzleAutomationRepository } from '../../src/infrastructure/persistence/drizzle/automation.repository'
@@ -26,6 +28,7 @@ import { DrizzleKbRepository } from '../../src/infrastructure/persistence/drizzl
 import { DrizzleMessageRepository } from '../../src/infrastructure/persistence/drizzle/message.repository'
 import { DrizzleOAuthStateRepository } from '../../src/infrastructure/persistence/drizzle/oauth-state.repository'
 import { DrizzlePortalNotificationOutboxRepository } from '../../src/infrastructure/persistence/drizzle/portal-notification-outbox.repository'
+import { DrizzleProtectedHubReportRepository } from '../../src/infrastructure/persistence/drizzle/protected-hub-report.repository'
 import { DrizzleReplyDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/reply-delivery.repository'
 import { DrizzleSettingsRepository } from '../../src/infrastructure/persistence/drizzle/settings.repository'
 import { DrizzleTicketRepository } from '../../src/infrastructure/persistence/drizzle/ticket.repository'
@@ -49,9 +52,21 @@ const silent = { debug: () => {}, info: () => {}, warn: () => {}, error: () => {
  * mesmas classes do `composition-root`. Dublês só nos externos: Gmail, modelo de IA e o envio
  * do messaging (o aviso fica na outbox real e o worker real o entrega ao dublê).
  */
-export async function openProtectedChannelsApp() {
-  if (!helpdeskTestDatabaseUrl) throw new Error('URL ausente.')
-  const base = new URL(helpdeskTestDatabaseUrl)
+export async function openProtectedChannelsApp(
+  options: {
+    databaseUrl?: string
+    clock?: () => Date
+    protectedHubTargets?: (clock: () => Date) => ProtectedHubTargetSourcePort
+  } = {},
+) {
+  const configured = options.databaseUrl ?? helpdeskTestDatabaseUrl
+  if (!configured) throw new Error('URL ausente.')
+  const base = new URL(configured)
+  if (
+    !['localhost', '127.0.0.1', '[::1]'].includes(base.hostname) ||
+    !/^\/helpdesk_test/.test(base.pathname)
+  )
+    throw new Error('Banco Helpdesk descartável local obrigatório.')
   const databaseName = `helpdesk_test_p114_${randomUUID().replaceAll('-', '')}`
   const adminUrl = new URL(base)
   adminUrl.pathname = '/postgres'
@@ -73,7 +88,7 @@ export async function openProtectedChannelsApp() {
   await migrator.end({ timeout: 2 })
 
   let clock = new Date('2027-03-01T12:00:00.000Z')
-  const now = () => clock
+  const now = () => options.clock?.() ?? clock
   const idGen = () => randomUUID()
   const db = connection.db
   const tickets = new DrizzleTicketRepository(connection)
@@ -133,6 +148,17 @@ export async function openProtectedChannelsApp() {
     config: { intervalMs: 1_000, leaseMs: 30_000, retryBaseMs: 1_000, retryMaxMs: 60_000 },
   })
   const app = createServer({
+    protectedHubReports: options.protectedHubTargets
+      ? {
+          internalToken: INTERNAL_TOKEN,
+          service: new ProtectedHubReportService(
+            new DrizzleProtectedHubReportRepository(db),
+            options.protectedHubTargets(now),
+            now,
+            idGen,
+          ),
+        }
+      : undefined,
     env,
     logger: silent,
     readiness: async () => ({ ready: true, checks: { db: 'ok' } }),

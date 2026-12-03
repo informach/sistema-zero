@@ -1,13 +1,13 @@
 'use client'
 
 import { Badge } from '@sistemazero/ui/badge'
+import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import { Card } from '@sistemazero/ui/card'
 import { Progress } from '@sistemazero/ui/progress'
 import { Box, Gamepad2, Lightbulb, MessagesSquare, Palette, Trophy } from 'lucide-react'
 import { relativeDayLabel } from '@/lib/format'
 import type {
   ClubeUsage,
-  LearnerToolUsageView,
   MoldaUsage,
   MuralUsage,
   PensaUsage,
@@ -222,7 +222,7 @@ export function ToolUsageGrid({
   usage,
   owned,
 }: {
-  usage: LearnerToolUsageView
+  usage: SubjectToolUsage
   /** Cartões a mostrar (das matrículas tool/community) com o nome do produto. */
   owned: { kind: ToolCardKind; name: string }[]
 }) {
@@ -230,11 +230,15 @@ export function ToolUsageGrid({
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {owned.map(({ kind, name }) => {
-        if (kind === 'pensa') return <PensaUsageCard key={kind} name={name} usage={usage.pensa} />
-        if (kind === 'pinta') return <PintaUsageCard key={kind} name={name} usage={usage.pinta} />
+        const value = usage[kind]
+        if (value === null) return <UsageCardShell key={kind} icon={kind === 'pensa' ? Lightbulb : kind === 'pinta' ? Palette : kind === 'molda' ? Box : kind === 'estudio' ? Gamepad2 : kind === 'clube' ? MessagesSquare : Trophy} name={name}>
+          {usage.states[kind] === 'classification_pending' ? <p className="text-muted-foreground text-xs">O histórico ainda precisa de conferência.</p> : <Unavailable />}
+        </UsageCardShell>
+        if (kind === 'pensa' && usage.pensa) return <PensaUsageCard key={kind} name={name} usage={usage.pensa} />
+        if (kind === 'pinta' && usage.pinta) return <PintaUsageCard key={kind} name={name} usage={usage.pinta} />
         if (kind === 'molda')
           return <MoldaUsageCard key={kind} name={name} usage={usage.molda ?? null} />
-        if (kind === 'estudio')
+        if (kind === 'estudio' && usage.estudio)
           return <EstudioUsageCard key={kind} name={name} usage={usage.estudio} />
         if (kind === 'clube') return <ClubeUsageCard key={kind} name={name} usage={usage.clube} />
         return <MuralUsageCard key={kind} name={name} usage={usage.mural} />

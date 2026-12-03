@@ -2,6 +2,8 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { isPaidCodePlanEntitlement } from '@sistemazero/core/family-tier'
+import { ForbiddenError } from '@sistemazero/core/http'
+import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { type AvatarConfig, defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import type { CertificateRecord } from '../../src/domain/certificate/certificate'
@@ -85,6 +87,7 @@ import {
 } from '../../src/domain/gamification/levels'
 import { type MissionGoalType, weeklyPeriodKey } from '../../src/domain/gamification/missions'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
+import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type {
   AnalyticsRepository,
   CourseLessonCount,
@@ -186,6 +189,10 @@ import {
   type StudioChainEnvironment,
   studioChainCandidate,
 } from '../../src/domain/studio/chain-environment'
+import {
+  learningAudience,
+  learningSubjectCoordinates,
+} from '../../src/infrastructure/persistence/drizzle/learning-subject-coordinates'
 
 export const silentLogger: Logger = {
   debug() {},
@@ -628,6 +635,10 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   ): Promise<LessonWithContent | null> {
     const lesson = this.lessons.find((l) => l.id === lessonId)
     if (!lesson) return null
+    // Raw fixture inserts simulate the NOT NULL DEFAULT assigned by PostgreSQL on INSERT.
+    for (const block of this.blocks)
+      if (block.lessonId === lessonId && !block.contentRevision)
+        block.contentRevision = randomUUID().replaceAll('-', '')
     return {
       ...lesson,
       blocks: this.blocks
@@ -2618,6 +2629,24 @@ export class InMemoryGamificationRepository implements GamificationRepository {
         return true
     }
     return false
+  }
+
+  /** HTTP fixture only; SQL tests prove lifecycle, terminal fences and atomic rollback. */
+  async awardForSubject(context: LearningStorageContext, input: AwardInput): Promise<AwardResult> {
+    const current = captureLearningStorageWindow(context, () => input.now)
+    const owner = learningSubjectCoordinates(current.identity)
+    if (
+      input.userId !== owner.userId ||
+      input.accountId !== owner.accountId ||
+      input.audience !== learningAudience(current.identity.kind)
+    )
+      throw new ForbiddenError('A premiação não pertence a este sujeito de aprendizagem.')
+    const accountId = this.accountIds.get(this.profileKey(input.userId, input.audience))
+    if (accountId && accountId !== owner.accountId)
+      throw new ForbiddenError('Origem da premiação divergente.')
+    const result = await this.award(input)
+    current.assertCurrent()
+    return result
   }
 
   async award(input: AwardInput): Promise<AwardResult> {

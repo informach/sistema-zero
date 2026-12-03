@@ -376,7 +376,10 @@ describe('a página do curso para pais', () => {
 })
 
 describe('a régua do Início e da Família (resolveParentArea)', () => {
-  const lidos = (courses: MyCourseView[]) => ({ status: 200, body: { courses } })
+  const lidos = (courses: MyCourseView[]) => ({
+    status: 200,
+    body: { viewMode: 'study' as const, courses },
+  })
   test('sem perfil liberado: curso para pais entra; nada entra em "não incluído"', () => {
     const nenhum = { kind: 'none' } as const
     expect(
@@ -562,10 +565,10 @@ describe('o Início de quem comprou só um curso para pais', () => {
 })
 
 describe('Ajuda: as dúvidas dos cursos para pais', () => {
-  const doubt = {
+  const doubt: TeacherThreadSummaryView = {
     id: 't1',
-    userId: 'conta',
-    accountId: 'conta',
+    subject: { kind: 'adult_account', accountId: 'conta' },
+    lastMessageSequence: 2,
     audience: 'kids',
     contextType: 'lesson_section',
     contextRef: 'l2:s1',
@@ -579,7 +582,7 @@ describe('Ajuda: as dúvidas dos cursos para pais', () => {
     messageCount: 2,
     unread: true,
     workflowStatus: 'waiting_student',
-  } as TeacherThreadSummaryView
+  }
 
   test('a lista aparece depois da primeira dúvida e leva à conversa', () => {
     render(<HelpContent parentName="Helena" doubts={[doubt]} />)

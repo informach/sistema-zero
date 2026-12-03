@@ -205,7 +205,7 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
     expect(onLoadMoreThreads).toHaveBeenCalledTimes(1)
   })
 
-  test('encaminha motivo, cancelamento e envio do aviso ao professor', async () => {
+  test('encaminha motivo, cancelamento e envio do relato protegido', async () => {
     const props = contentProps()
     const onReportReasonChange = mock(() => {})
     const onCloseReport = mock(() => {})
@@ -230,7 +230,7 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
       target: { value: 'Mensagem inadequada' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar aviso' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar relato' }))
 
     expect(onReportReasonChange).toHaveBeenCalledWith('Mensagem inadequada')
     expect(onCloseReport).toHaveBeenCalledTimes(1)

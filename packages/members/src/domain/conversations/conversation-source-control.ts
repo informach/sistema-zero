@@ -10,6 +10,28 @@ export const FreezeConversationSourceSchema = z.strictObject({
   reason: z.string().trim().min(20).max(2000),
 })
 export type FreezeConversationSource = z.infer<typeof FreezeConversationSourceSchema>
+export const ActivateConversationSourceSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    action: z.literal('activate'),
+    expectedVersion: z.number().int().min(1).max(2_147_483_646),
+    plans: z
+      .array(
+        z.strictObject({
+          planId: IdentityUuidSchema,
+          expectedPlanHash: z.string().regex(/^[a-f0-9]{64}$/),
+        }),
+      )
+      .min(1)
+      .max(1000),
+    reason: z.string().trim().min(20).max(2000),
+  })
+  .superRefine((command, ctx) => {
+    if (new Set(command.plans.map((plan) => plan.planId)).size !== command.plans.length)
+      ctx.addIssue({ code: 'custom', message: 'O manifesto repete uma captura.' })
+  })
+export type ActivateConversationSource = z.infer<typeof ActivateConversationSourceSchema>
+export type ConversationSourceCommand = FreezeConversationSource | ActivateConversationSource
 export interface ConversationSourceState {
   mode: 'legacy' | 'frozen' | 'canonical'
   version: number
@@ -21,6 +43,10 @@ export interface ConversationSourceFreezeReceipt {
   performedBy: string
   createdAt: string
   state: 'recorded' | 'replayed'
+}
+export interface ConversationSourceActivationReceipt extends ConversationSourceFreezeReceipt {
+  source: ConversationSourceState & { mode: 'canonical' }
+  manifestHash: string
 }
 export class ConversationSourceConflictError extends DomainError {
   readonly code = 'CONVERSATION_SOURCE_CONFLICT'

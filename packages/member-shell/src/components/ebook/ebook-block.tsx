@@ -3,6 +3,7 @@
 import { BookOpen } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { EbookBlock } from '../../lib/types'
+import { useLessonContentLocation } from '../lesson-content-location'
 import { useLessonCopy } from '../lesson-copy-context'
 import { useLessonPlayer } from '../lesson-player-context'
 import { PdfBookView } from './pdf-book-view'
@@ -16,12 +17,14 @@ import { PdfBookView } from './pdf-book-view'
  */
 export function EbookBlockView({ blockId, content }: { blockId: string; content: EbookBlock }) {
   const player = useLessonPlayer()
+  const contentLocation = useLessonContentLocation(),
+    location = player ?? contentLocation
   const { material } = useLessonCopy()
   const [error, setError] = useState('')
   const [accessed, setAccessed] = useState(player?.materialAccessed ?? false)
   const [accessSaveFailed, setAccessSaveFailed] = useState(false)
   const recording = useRef(false)
-  if (!player)
+  if (!location)
     return (
       <div className="space-y-3 rounded-2xl border border-dashed p-6">
         <BookOpen aria-hidden className="size-10 text-primary" />
@@ -30,8 +33,8 @@ export function EbookBlockView({ blockId, content }: { blockId: string; content:
       </div>
     )
 
-  const pdfUrl = `/api/cursos/${encodeURIComponent(player.courseSlug)}/aulas/${encodeURIComponent(
-    player.lessonId,
+  const pdfUrl = `/api/cursos/${encodeURIComponent(location.courseSlug)}/aulas/${encodeURIComponent(
+    location.lessonId,
   )}/blocos/${encodeURIComponent(blockId)}/ebook`
 
   async function recordAccess() {
@@ -59,7 +62,7 @@ export function EbookBlockView({ blockId, content }: { blockId: string; content:
           void recordAccess()
         }}
       />
-      {player.onMaterialAccess && (
+      {player?.onMaterialAccess && (
         <p className="text-sm text-muted-foreground">
           {accessed || player.materialAccessed
             ? 'Material acessado. Você pode continuar!'

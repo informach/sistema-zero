@@ -87,3 +87,21 @@ test('atendimento: relato protegido só da criança; afastar do caso só a admin
   expect(exclusion?.audit).toBeDefined()
   expect(kidsMayAccess(parent(), `/helpdesk/tickets/${ID}/exclusions`, 'POST', ID)).toBe(false)
 })
+
+test('denúncia de conteúdo segue só para Atendimento; fonte privada não aceita JWT nem outro consumidor', () => {
+  for (const path of [
+    `/hub/threads/${ID}/report`,
+    `/hub/comments/${ID}/report`,
+    '/helpdesk/protected-hub-reports',
+  ]) {
+    const route = registry.resolve('POST', path, 'v1')?.route
+    expect(route?.service).toBe('helpdesk')
+    expect(route?.auth).toMatchObject({ strategies: ['jwt'] })
+    expect(kidsMayAccess(student(), path, 'POST', ID)).toBe(true)
+  }
+  const source = registry.resolve('POST', '/hub/internal/protected-report-target', 'v1')?.route
+  expect(source?.service).toBe('hub')
+  expect(source?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['helpdesk'] })
+  expect(kidsMayAccess(student(), '/helpdesk/protected-hub-reports', 'GET', ID)).toBe(false)
+  expect(kidsMayAccess(student(), '/hub/internal/protected-report-target', 'POST', ID)).toBe(false)
+})

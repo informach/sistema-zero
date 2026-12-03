@@ -57,13 +57,7 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
     name: 'route-resolve',
     run(ctx) {
       const declared = Number(ctx.request.headers.get('content-length') ?? '0')
-      if (Number.isFinite(declared) && declared > deps.maxBodyBytes) {
-        return errorResponse(
-          413,
-          'PAYLOAD_TOO_LARGE',
-          'Corpo da requisição excede o limite permitido',
-        )
-      }
+
 
       const { version, fromPath } = parseRequestedVersion(
         ctx.url.pathname,
@@ -76,6 +70,15 @@ export function createRouteResolveStage(deps: RouteResolveDeps): Stage {
 
       const basePath = fromPath ? stripVersionPrefix(ctx.url.pathname) : ctx.url.pathname
       const match = deps.resolver.resolve(ctx.method, basePath, version)
+      // A política de telemetria precisa existir também nas recusas anteriores à autenticação.
+      if (match) ctx.route = match
+      if (Number.isFinite(declared) && declared > deps.maxBodyBytes) {
+        return errorResponse(
+          413,
+          'PAYLOAD_TOO_LARGE',
+          'Corpo da requisição excede o limite permitido',
+        )
+      }
       if (!match) return errorResponse(404, 'NOT_FOUND', 'Rota não encontrada')
 
       // Se a rota declara versões, a pedida precisa existir (falha alto).

@@ -131,6 +131,8 @@ export const routeConfigSchema = z.object({
   methods: z.array(httpMethod).min(1),
   pathPattern: z.string(), // ex.: '/payments', '/payments/:id', '/payments/*'
   service: z.string(),
+  /** Rotas que podem receber casos protegidos nunca registram identidade ou conteúdo em logs/auditoria comuns. */
+  telemetry: z.enum(['standard', 'protected']).optional(),
   upstreamGroup: z.string().default('default'),
   auth: authPolicySchema.default('public'),
   authorize: authorizePolicySchema.optional(),

@@ -1,3 +1,5 @@
+import { requireHubGeneralActor, ownsGeneralContent } from '../access/general-actor'
+import { hubSubjectSnapshot } from '../../domain/identity/hub-general-context'
 import type { WallRemovedBy } from '@sistemazero/core/institutions'
 import {
   AppealExistsError,
@@ -107,10 +109,11 @@ export class ModerationFeedbackService {
   ) {}
 
   async myModeration(actor: Actor): Promise<MyModerationView> {
+    const context=requireHubGeneralActor(actor)
     const [reportRows, moderatedRows, seenAt] = await Promise.all([
-      this.mod.listReportsByReporter(actor.userId, MY_MODERATION_LIMIT),
-      this.mod.listModeratedByAuthor(actor.userId, MY_MODERATION_LIMIT),
-      this.mod.getModerationSeenAt(actor.userId),
+      this.mod.listReportsByReporter(actor.userId,MY_MODERATION_LIMIT,context),
+      this.mod.listModeratedByAuthor(actor.userId,MY_MODERATION_LIMIT,context),
+      this.mod.getModerationSeenAt(actor.userId,context),
     ])
     const after = (at: Date | null | undefined) => Boolean(at && (!seenAt || at > seenAt))
     let unseen = 0
@@ -147,11 +150,12 @@ export class ModerationFeedbackService {
           : null,
       }
     })
+    context.assertCurrent()
     return { unseen, reports, removed }
   }
 
   async markSeen(actor: Actor): Promise<{ ok: true }> {
-    await this.mod.markModerationSeen(actor.userId, this.clock())
+    await this.mod.markModerationSeen(actor.userId,this.clock(),requireHubGeneralActor(actor))
     return { ok: true }
   }
 
@@ -162,26 +166,27 @@ export class ModerationFeedbackService {
     id: string,
     message: string,
   ): Promise<{ ok: true }> {
+    const context=requireHubGeneralActor(actor)
     const text = message.trim()
     if (!text) throw new ValidationError('Conte por que a publicação deveria voltar.')
     let channelId: string
     if (target === 'thread') {
-      const thread = await this.threads.findThreadById(id)
+      const thread = await this.threads.findThreadById(id,requireHubGeneralActor(actor))
       // Publicação de outra pessoa responde como inexistente (não confirma o que existe).
-      if (!thread || thread.authorId !== actor.userId) throw new ThreadNotFoundError()
+      if (!thread || !ownsGeneralContent(actor,thread)) throw new ThreadNotFoundError()
       if (
         !canAppealModerated({ status: thread.status, isShowcase: thread.isShowcase, appeal: null })
       )
         throw new AppealNotAllowedError()
       channelId = thread.channelId
     } else {
-      const comment = await this.threads.findCommentById(id)
-      if (!comment || comment.authorId !== actor.userId) throw new CommentNotFoundError()
+      const comment = await this.threads.findCommentById(id,requireHubGeneralActor(actor))
+      if (!comment || !ownsGeneralContent(actor,comment)) throw new CommentNotFoundError()
       // O comentário escondido pela troca de mural (lote 17) não volta: voltar ao ar o poria no
       // mural novo do post, onde quem o escreveu pode não estar.
       if ((comment.status !== 'hidden' && comment.status !== 'rejected') || comment.hiddenByMove)
         throw new AppealNotAllowedError()
-      const thread = await this.threads.findThreadById(comment.threadId)
+      const thread = await this.threads.findThreadById(comment.threadId,requireHubGeneralActor(actor))
       if (!thread) throw new CommentNotFoundError()
       channelId = thread.channelId
     }
@@ -194,7 +199,8 @@ export class ModerationFeedbackService {
       spaceId: space.id,
       spaceAudience: space.audience,
       authorId: actor.userId,
-      authorAccountId: actor.accountId,
+      authorAccountId:hubSubjectSnapshot(context).creatorAccountSnapshotId,
+      context,
       authorDisplayName: actor.displayName,
       message: text.slice(0, 1000),
       now: this.clock(),

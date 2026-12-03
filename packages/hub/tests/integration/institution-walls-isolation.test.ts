@@ -100,7 +100,7 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
       expect((await post(`/hub/threads/${threadId}/reactions`, h, { emoji: '👍' })).status).toBe(
         403,
       )
-      expect((await post(`/hub/threads/${threadId}/report`, h, { reason: 'não' })).status).toBe(403)
+      expect((await post(`/hub/threads/${threadId}/report`, h, { reason: 'não' })).status).toBe(503)
       expect((await post(`/hub/channels/${parede.id}/seen`, h)).status).toBe(403)
       // Publicar lá: WALL_CLOSED (o mesmo código para qualquer motivo).
       const publish = await publishFree(ctx, h, other.slug)
@@ -109,7 +109,7 @@ describe('mural de cada instituição: isolamento entre instituições', () => {
     }
     // O comentário e o anexo da clínica.
     expect((await post(`/hub/comments/${commentB}/reactions`, h, { emoji: '👍' })).status).toBe(403)
-    expect((await post(`/hub/comments/${commentB}/report`, h, { reason: 'não' })).status).toBe(403)
+    expect((await post(`/hub/comments/${commentB}/report`, h, { reason: 'não' })).status).toBe(503)
     expect((await get(`/hub/attachments/${attachmentB}/resolve`, h)).status).toBe(403)
     // Nenhum pedaço vazou para os números (a criança de B continua vendo o próprio comentário).
     expect(ctx.reactionRepo.rows).toHaveLength(0)

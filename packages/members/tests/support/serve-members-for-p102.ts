@@ -57,6 +57,8 @@ try {
         MEMBERS_ACCESS_RIGHTS_TOKEN: accessRightsToken,
         AUTH_BASE_URL: authBaseUrl,
         AUTH_INTERNAL_TOKEN: authInternalToken,
+        HUB_BASE_URL: process.env.P102_HUB_BASE_URL,
+        HUB_INTERNAL_TOKEN: process.env.P102_HUB_INTERNAL_TOKEN,
       }),
     )
     try {

@@ -404,11 +404,22 @@ export function SpaceViewClient({
     }
   }
 
+  const pendingReports = useRef(new Map<string, { operationId: string; reason: string }>())
+
   async function report(target: 'threads' | 'comments', id: string) {
-    const reason = window.prompt('Por que está denunciando?')?.trim()
-    if (!reason) return
+    const key = `${target}:${id}`
+    let intent = pendingReports.current.get(key)
+    if (!intent) {
+      const reason = window
+        .prompt('Seu relato vai para o canal protegido de segurança. O que aconteceu?')
+        ?.trim()
+      if (!reason) return
+      intent = { operationId: crypto.randomUUID(), reason }
+      pendingReports.current.set(key, intent)
+    } else if (!window.confirm('Tentar novamente o envio do mesmo relato protegido?')) return
     try {
-      await apiSend(`/api/hub/${target}/${id}/report`, 'POST', { reason })
+      await apiSend(`/api/hub/${target}/${id}/report`, 'POST', intent)
+      pendingReports.current.delete(key)
       toast.success('Denúncia enviada. Obrigado!')
     } catch (err) {
       toast.error((err as ApiError).message ?? 'Não foi possível denunciar.')

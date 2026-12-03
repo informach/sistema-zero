@@ -7,8 +7,15 @@ import {
 } from '@sistemazero/core/creations/pinta-palette-writer'
 import { and, eq, sql } from 'drizzle-orm'
 import { PintaPaletteWriteError } from '../../../domain/creations/pinta-palette-write'
+import {
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  floorConflict,
+  insertCreationFloor,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
-import { accountDeletionFences, creationInventoryFloors as floors } from './schema'
+import { accountDeletionFences } from './schema'
 
 export const PALETTE_UPLOAD_TTL_MS = 10 * 60_000
 
@@ -20,15 +27,26 @@ type Row = {
   storageRef: string | null
 }
 
-function ownerScope({ userId, audience }: PaletteOwner) {
-  return and(eq(floors.userId, userId), eq(floors.audience, audience), eq(floors.tool, 'pinta'))
+function ownerScope({ userId, audience }: PaletteOwner, selection: CreationSqlStoreSelection) {
+  const floors = selection.tables.floors
+  return and(
+    creationStoreSubject(selection, 'floors'),
+    eq(floors.userId, userId),
+    eq(floors.audience, audience),
+    eq(floors.tool, 'pinta'),
+  )
 }
 
-export async function paletteGeneration(db: Pick<Database, 'select'>, owner: PaletteOwner) {
+export async function paletteGeneration(
+  db: Pick<Database, 'select'>,
+  owner: PaletteOwner,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+) {
+  const floors = selection.tables.floors
   const [scope] = await db
     .select({ generation: floors.paletteGeneration, accountId: floors.accountId })
     .from(floors)
-    .where(ownerScope(owner))
+    .where(ownerScope(owner, selection))
   if (owner.accountId && scope && owner.accountId !== scope.accountId)
     throw new PintaPaletteWriteError('ticket-invalid')
   return scope?.generation ?? null
@@ -102,17 +120,15 @@ export async function publishPaletteGeneration(
   db: Pick<Database, 'insert'>,
   actor: PintaCausalViewer,
   generation: string,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
-  await db
-    .insert(floors)
-    .values({
-      ...actor,
-      tool: 'pinta',
-      requiredVersion: 1,
-      paletteGeneration: generation,
-    })
-    .onConflictDoUpdate({
-      target: [floors.userId, floors.audience, floors.tool],
-      set: { paletteGeneration: generation },
-    })
+  await insertCreationFloor(db, selection, {
+    ...actor,
+    tool: 'pinta',
+    requiredVersion: 1,
+    paletteGeneration: generation,
+  }).onConflictDoUpdate({
+    target: floorConflict(selection),
+    set: { paletteGeneration: generation },
+  })
 }

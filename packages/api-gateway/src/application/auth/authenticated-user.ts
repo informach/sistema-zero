@@ -7,6 +7,7 @@ import type { Principal } from './auth-strategy.port'
  * `phone`/`signupSource`). É a forma confiável repassada ao upstream.
  */
 export interface AuthenticatedUser {
+  readonly sessionExpiresAt?: string
   readonly regularSessionId?: string
   readonly desktopDeviceId?: string
   readonly id: string

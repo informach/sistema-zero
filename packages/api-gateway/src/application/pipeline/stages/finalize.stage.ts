@@ -1,3 +1,4 @@
+import { telemetryRequestId } from '../route-telemetry'
 import { redactHeaders } from '../../../infrastructure/proxy/header-rules'
 import type { RateLimiter } from '../../rate-limit/rate-limiter'
 import type { Stage } from '../stage.port'
@@ -21,7 +22,7 @@ export function createFinalizeStage(
   return {
     name: 'finalize',
     async run(ctx) {
-      ctx.responseHeaders.set('x-request-id', ctx.requestId)
+      ctx.responseHeaders.set('x-request-id', telemetryRequestId(ctx))
 
       if (ctx.rateLimit) {
         ctx.responseHeaders.set('ratelimit-limit', String(ctx.rateLimit.limit))
@@ -60,7 +61,7 @@ export function createFinalizeStage(
         latencyMs,
       })
 
-      if (debugHeaders) {
+      if (debugHeaders && ctx.route?.route.telemetry !== 'protected') {
         ctx.logger.debug('gateway.headers', {
           requestId: ctx.requestId,
           request: redactHeaders(ctx.request.headers),

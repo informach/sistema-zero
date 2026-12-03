@@ -20,17 +20,24 @@ export function captureLearningStorageWindow(
   const deadline = Math.min(
     started + 2000,
     context.kind === 'learner_profile' ? Date.parse(context.scope.validUntil) : Infinity,
+    context.executionWindow ? Date.parse(context.executionWindow.validUntil) : Infinity,
   )
   if (
     !Number.isFinite(started) ||
     (context.kind === 'learner_profile' && Date.parse(context.scope.checkedAt) > started) ||
+    (context.executionWindow && Date.parse(context.executionWindow.checkedAt) > started) ||
     deadline <= started
   )
     throw new LearningIdentityUnavailableError()
+  let last = started,
+    closed = false
   const assertCurrent = () => {
     const end = clock().getTime()
-    if (!Number.isFinite(end) || end < started || end >= deadline)
+    if (closed || !Number.isFinite(end) || end < last || end >= deadline) {
+      closed = true
       throw new LearningIdentityUnavailableError()
+    }
+    last = end
     return end
   }
   return { context, identity, started: new Date(started), deadline, assertCurrent }

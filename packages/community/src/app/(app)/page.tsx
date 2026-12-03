@@ -1,4 +1,6 @@
 import { nextJourneyCourse } from '@sistemazero/core/journey'
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses, studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen, Play } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
@@ -29,9 +31,15 @@ export const dynamic = 'force-dynamic'
  * palco no pé, as novidades do Mural. Cada parte some sozinha quando o dado não existe.
  */
 export default async function HomePage() {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const [user, courses, threads, unread, gamification, catalog] = await Promise.all([
     getSession(),
-    listMyCourses(),
+    Promise.resolve(collection),
     listTeacherThreadsReadonly().catch(() => null),
     getTeacherThreadsUnreadReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
@@ -40,12 +48,12 @@ export default async function HomePage() {
   ])
   if (courses.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
-  const myCourses = courses.body?.courses ?? []
+  const myCourses = nativeCourses
   const curriculum =
     gamification?.status === 200 ? gamification.body?.journey?.curriculum : undefined
   const nextCourse = nextJourneyCourse(myCourses)
   const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
-  const course = detail?.status === 200 ? detail.body : null
+  const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
   const candidate = course ? nextLessonOf(course) : null
   // Curso já concluído (o "publicar" da jornada) não tem aula para continuar: o cartão sai.
   const next = candidate && !candidate.lesson.completed ? candidate : null
