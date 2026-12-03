@@ -25,10 +25,13 @@ export default async function AtendimentoPage() {
         <section className="space-y-4">
           <h1 className="sz-display text-3xl">Atendimento</h1>
           <p>
-            Para consultar os chamados desta conta, abra o Helpdesk no Admin. O atendimento por
-            aqui fica disponível quando o próprio responsável entra na conta.
+            Para consultar os chamados desta conta, abra o Helpdesk no Admin. O atendimento por aqui
+            fica disponível quando o próprio responsável entra na conta.
           </p>
-          <Link href="/pais/ajuda" className="inline-flex min-h-11 items-center font-bold underline">
+          <Link
+            href="/pais/ajuda"
+            className="inline-flex min-h-11 items-center font-bold underline"
+          >
             Voltar à Ajuda
           </Link>
         </section>
