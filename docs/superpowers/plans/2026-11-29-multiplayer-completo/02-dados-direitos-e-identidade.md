@@ -69,7 +69,7 @@ Fixtures e serviço são configurados no teste por factories do rig e portas rea
 
 ## MP-11 · Resolver temporal de hospedagem
 
-**Estado:** checkpoint financeiro implementado em `277583ebd`; [evidências e aceite restante](../../../qa/multiplayer/MP-11-progresso.md). Core e projeção já podem alimentar MP-12/13. A integração contextual e os players continuam exigidos nas tarefas seguintes; MP-11 permanece aberto no aceite integrado.
+**Estado:** concluída e revisada localmente em 03/12/2026; ver [aceite MP-11](../../../qa/multiplayer/MP-11.md). Core, projeção transacional e API financeira foram conferidos com 32 testes SQL/HTTP/contrato e tipos completos. A prova de calendário bissexto, limite exato e renovação conserva publicação, revisão e artefato reais. Contexto familiar/institucional, salas e todos os players continuam obrigatórios nas MP-14/17/25/26; esse aceite não afirma a implementação dessas tarefas.
 
 **Depende de:** MP-03, MP-09, MP-10. **Consome:** RightsInterval/HostingPolicyInput; **produz:** `resolveHostingPolicy` puro e HostingPolicyService de Members.
 
@@ -89,7 +89,7 @@ test('intervalo futuro não cobre um intervalo vazio atual', () => {
 `hostingFixture` preenche binding válido e manifesto conforme modo; `periods` vira RightsInterval completo com benefícios explícitos.
 - [x] Rodar teste Core; implementar união por capacidade e resolução do segmento contínuo vigente. Não reutilizar `latestActiveFixedExpiry` como política. Reusar calendário canônico da plataforma, normalizar UTC e clamp do fim do mês.
 - [x] Construir projeção transacional em Members com rightsEpoch, recheckAt e fence de exclusão. Testar sobreposição, compras empilhadas com accessStartsAt futuro e entitlement revogado. `isActiveAt` existente não deve ser alterado globalmente para resolver apenas esta feature. Os ensaios usam fatos normalizados; os produtores financeiros reais são conectados em MP-13.
-- [ ] Rodar Core e integração; comprovar individual adormecendo exatamente em T+12 meses, multiplayer em T e renovação reativando mesmo endereço. Registrar MP-11 e comitar.
+- [x] Rodar Core e integração; comprovar individual adormecendo exatamente em T+12 meses, multiplayer em T e renovação reativando mesmo endereço. Registrar MP-11 e comitar.
 
 ## MP-12 · Benefícios estruturados no catálogo e snapshots
 

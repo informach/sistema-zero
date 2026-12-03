@@ -1,5 +1,7 @@
 # MP-11: checkpoint da política temporal
 
+Histórico do checkpoint. O [aceite final da MP-11](MP-11.md) registra a revisão e a conferência de 03/12/2026.
+
 Código: `277583ebd`. Core, projeção SQL e consulta financeira interna implementados e revisados. A tarefa permanece aberta até o aceite integrado dos contextos de autorização. Não houve push, deploy ou mudança de catálogo/contrato em produção. MP-12 pode consumir estes contratos de dados; o fluxo financeiro completo ainda depende de MP-12 e MP-13.
 
 ## Política e consistência

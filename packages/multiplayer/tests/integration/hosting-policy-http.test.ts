@@ -125,6 +125,106 @@ test('rota de hospedagem sem dependências e credencial configuradas falha fecha
   }
 })
 
+test('calendário bissexto encerra a graça no instante exato e renovação conserva endereço e artefato', async () => {
+  const rig = await createPublicationBindingRig()
+  const connection = createDbConnection(assertDisposableEnvironment(process.env).databaseUrl, {
+    max: 3,
+  })
+  const token = randomUUID() + randomUUID()
+  let node: Awaited<ReturnType<typeof createStudioHostingNode>> | undefined
+  try {
+    let now = '2028-02-19T23:59:59.999Z'
+    const service = createStudioHostingPolicy({
+      db: connection.db,
+      env: rig.hostingConfig,
+      clock: () => new Date(now),
+    })
+    if (!service) throw new Error('A configuração completa não produziu a política de hospedagem.')
+    const { publication, state, ownerHash } = await rig.publishOwnedFixture()
+    const binding = {
+      publicationId: publication.publicationId,
+      revision: state.activeRevision,
+      accountId: publication.input.accountId,
+      profileId: publication.input.authorId,
+      audience: 'kids' as const,
+      ownershipVersion: 1,
+      space: { kind: 'public' as const, id: null },
+    }
+    // These are explicit normalized manual facts, not a simulated payment or institution grant.
+    const facts = createHostingFactsFixture(connection)
+    await facts(binding, {
+      capability: 'single-player',
+      startsAt: '2028-02-20T10:15:30.123Z',
+      endsAt: '2028-02-29T10:15:30.123Z',
+    })
+    node = await createStudioHostingNode({ hostingPolicy: service, internalToken: token })
+    const endpoint = `${node.url}/members/internal/authorize-execution`
+    const request = () =>
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-internal-token': token },
+        body: JSON.stringify({
+          publicationId: binding.publicationId,
+          revision: binding.revision,
+          mode: 'individual',
+        }),
+        signal: AbortSignal.timeout(10000),
+      })
+    for (const [instant, allowed] of [
+      ['2028-02-20T10:15:30.122Z', false],
+      ['2028-02-20T10:15:30.123Z', true],
+      ['2028-02-29T10:15:30.123Z', true],
+      ['2029-02-28T10:15:30.122Z', true],
+      ['2029-02-28T10:15:30.123Z', false],
+    ] as const) {
+      now = instant
+      const response = await request()
+      expect(response.status).toBe(200)
+      expect(await response.json()).toMatchObject({
+        allowed,
+        binding: { publicationId: binding.publicationId, revision: binding.revision },
+        ...(allowed ? { effectiveEnd: '2029-02-28T10:15:30.123Z' } : {}),
+      })
+    }
+    await facts(binding, {
+      capability: 'single-player',
+      startsAt: '2031-01-01T00:00:00Z',
+      endsAt: '2031-02-01T00:00:00Z',
+    })
+    expect(await (await request()).json()).toMatchObject({
+      allowed: false,
+      reason: 'ACCESS_ENDED',
+    })
+    await facts(binding, {
+      capability: 'single-player',
+      startsAt: now,
+      endsAt: '2029-08-28T10:15:30.123Z',
+    })
+    expect(await (await request()).json()).toMatchObject({
+      allowed: true,
+      effectiveEnd: '2030-08-28T10:15:30.123Z',
+      binding: { publicationId: binding.publicationId, revision: binding.revision },
+    })
+    const retained = await rig.runtime.command({
+      operation: 'get',
+      playId: publication.publicationId,
+      owner: ownerHash,
+    })
+    expect(retained.status).toBe(200)
+    expect(retained.body).toEqual(state)
+  } finally {
+    try {
+      await node?.dispose()
+    } finally {
+      try {
+        await connection.close()
+      } finally {
+        await rig.dispose()
+      }
+    }
+  }
+}, 120000)
+
 test('pendência retorna indisponibilidade sem declarar prazo encerrado e outra fonte confirmada continua válida', async () => {
   const rig = await createPublicationBindingRig(),
     connection = createDbConnection(assertDisposableEnvironment(process.env).databaseUrl, {
