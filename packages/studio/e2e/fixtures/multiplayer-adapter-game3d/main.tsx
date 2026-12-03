@@ -2,16 +2,16 @@ import type { PlayerInput, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import type * as THREE from 'three'
+import { makeAnimatedGlb } from '../../../src/official-extensions/__tests__/three3d/assetFixtures'
 import { gameThreeDRuntime } from '../../../src/official-extensions/game-3d/runtime'
 import type { LocalEntityHandle } from '../../../src/official-extensions/multiplayer/adapter-runtime-contract'
 import type {
   Game3dTestApi,
   Game3dWindow,
-  RuntimeScene,
 } from '../../../src/official-extensions/multiplayer/adapters/__fixtures__/game3d/game3dWindow'
-import { GAME_3D_SOLO_FACTORY } from '../../../src/official-extensions/multiplayer/adapters/__fixtures__/game3d/project'
+import { GAME_3D_SOLO_SCRIPT } from '../../../src/official-extensions/multiplayer/adapters/__fixtures__/game3d/project'
 import {
-  GAME_3D_MODELS,
+  GAME_3D_MODEL_NAMES,
   type Game3dRoom,
   openGame3dRoom,
   SLOTS,
@@ -66,7 +66,7 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
       '<body style="margin:0;background:#0b1020;overflow:hidden;position:relative">' +
       '<canvas id="palco" width="480" height="270" style="display:block;width:100%;height:100%"></canvas>' +
       // A camada do Multiplayer é do anfitrião (o placar da partida), separada do HUD do jogo.
-      '<div data-mp-hud role="status" style="position:absolute;right:8px;bottom:8px;' +
+      '<div data-mp-hud role="status" style="display:none;position:absolute;right:8px;bottom:8px;' +
       'padding:2px 8px;border-radius:8px;background:#0f172a;color:#fff;font:bold 14px sans-serif"></div>' +
       '</body></html>',
   )
@@ -77,16 +77,25 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
   win.console.error = (...parts: unknown[]) => warnings.push(`erro: ${parts.map(String).join(' ')}`)
   const raw = win as unknown as Record<string, unknown>
   raw.__SZGAME_ASSETS = {}
-  raw.__SZGAME_ASSETS_3D = GAME_3D_MODELS
+  raw.__SZGAME_ASSETS_3D = Object.fromEntries(
+    GAME_3D_MODEL_NAMES.map((name) => [name, { kind: 'model3d', dataUrl: makeAnimatedGlb(name) }]),
+  )
+  // O runtime como a prévia o carrega: um módulo com o texto composto, sem nada a mais.
   const script = doc.createElement('script')
   script.type = 'module'
-  script.textContent = `${gameThreeDRuntime}\nwindow.__soloFactory = ${GAME_3D_SOLO_FACTORY};`
+  script.textContent = gameThreeDRuntime
   doc.body.appendChild(script)
-  for (let index = 0; index < 400 && !raw.__soloFactory; index++)
+  for (let index = 0; index < 400 && !raw.SZGame3D; index++)
     await new Promise((done) => setTimeout(done, 25))
   const api = raw.SZGame3D as Game3dTestApi | undefined
-  const soloFactory = raw.__soloFactory as (() => void) | undefined
-  if (!api || !soloFactory) throw new Error('O runtime do Jogo 3D não iniciou no iframe.')
+  if (!api) throw new Error('O runtime do Jogo 3D não iniciou no iframe.')
+  /** O projeto da criança, como ela o escreve: outro módulo, que roda depois do runtime. */
+  const run = () => {
+    const project = doc.createElement('script')
+    project.type = 'module'
+    project.textContent = GAME_3D_SOLO_SCRIPT
+    doc.body.appendChild(project)
+  }
 
   // Só observa: quem treme a câmera continua sendo o runtime.
   let shakes = 0
@@ -111,11 +120,9 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
     api,
     events,
     warnings,
-    soloFactory,
-    run(wrap) {
-      api.runProject(wrap ? wrap(soloFactory) : soloFactory)
-    },
-    scene: () => (raw.__mpScene as RuntimeScene | null | undefined) ?? null,
+    soloFactory: run,
+    run,
+    scene: () => api.currentScene(),
     // O navegador desenha no laço de animação do próprio runtime.
     frame() {},
     key(code, type, repeat = false) {
@@ -135,8 +142,11 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
       ),
     shakes: () => shakes,
     hud: (text) => {
-      const layer = doc.querySelector('[data-mp-hud]')
-      if (layer) layer.textContent = text
+      const layer = doc.querySelector<HTMLElement>('[data-mp-hud]')
+      if (!layer) return
+      layer.textContent = text
+      // Sem placar, a camada some (não fica um retângulo vazio sobre o jogo).
+      layer.style.display = text ? 'block' : 'none'
     },
     hostHud: () => doc.querySelector('[data-mp-hud]')?.textContent ?? '',
   }
@@ -191,6 +201,11 @@ interface Proof {
   error: string | null
 }
 
+/** A camada de apresentação da cena vigente da tela (onde a ponte põe as réplicas). */
+function presentationGroup(window: Game3dWindow): THREE.Object3D | null {
+  return window.scene()?.scene.getObjectByName('sz-apresentacao') ?? null
+}
+
 interface Shown {
   readonly handle: LocalEntityHandle
   readonly root: THREE.Object3D
@@ -204,7 +219,7 @@ function showInitial(match: Game3dRoom): Map<PlayerSlot, Map<number, Shown>> {
       const screen = new Map<number, Shown>()
       for (const id of INITIAL) {
         const handle = seat.bridge.createReplica(match.view(slot, id)!)
-        screen.set(id, { handle, root: seat.window.scene()!._models!.at(-1)! })
+        screen.set(id, { handle, root: presentationGroup(seat.window)!.children.at(-1)! })
       }
       return [slot, screen] as const
     }),
@@ -364,7 +379,7 @@ function Fixture() {
                 replicas: Object.fromEntries(
                   SLOTS.map((slot) => [
                     slot,
-                    match.seat(slot).window.scene()?._models?.length ?? 0,
+                    presentationGroup(match.seat(slot).window)?.children.length ?? 0,
                   ]),
                 ),
                 misplaced,
@@ -429,7 +444,7 @@ function Fixture() {
         // Um restart pela prévia por volta: espera a cena nova da fábrica embrulhada.
         const seat = match.seat(((cycle % 4) + 1) as PlayerSlot)
         const before = seat.window.scene()
-        seat.bridge.restart()
+        seat.window.api.restart()
         for (let index = 0; index < 100 && seat.window.scene() === before; index++)
           await new Promise((done) => setTimeout(done, 10))
         await match.step(2)
@@ -447,7 +462,9 @@ function Fixture() {
         samples.push({
           cycle,
           kernelInstances: current.room.stats().liveKernelInstances,
-          models: SLOTS.map((slot) => current.seat(slot).window.scene()?._models?.length ?? -1),
+          models: SLOTS.map(
+            (slot) => presentationGroup(current.seat(slot).window)?.children.length ?? -1,
+          ),
           geometries: SLOTS.map((slot) => info(slot).geometries ?? -1),
           textures: SLOTS.map((slot) => info(slot).textures ?? -1),
           listeners: SLOTS.map((slot) => current.seat(slot).window.listenerCount()),

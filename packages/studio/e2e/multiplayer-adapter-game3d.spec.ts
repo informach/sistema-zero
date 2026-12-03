@@ -272,6 +272,28 @@ test('partida ao vivo: réplicas renderizadas, teclado real, câmera própria e 
   }
   expect(after.platformX).not.toBe(before.platformX)
 
+  // Pausa do JOGO pelo ciclo de vida real (o pauseMethod do GAME_3D_LIFECYCLE) na tela 1: a seta
+  // segurada não anda; ao retomar, a mesma seta volta a andar.
+  const frameOne = page.locator('[data-sz-mp-frame="1"]')
+  const runtime = (method: 'pause' | 'resume') =>
+    frameOne.evaluate((element: HTMLIFrameElement, name) => {
+      const api = (element.contentWindow as unknown as Record<string, Record<string, () => void>>)
+        .SZGame3D
+      api?.[name]?.()
+    }, method)
+  await runtime('pause')
+  const paused = (await proof(page)).live!.heroes['1']![0]
+  await page.keyboard.down('ArrowLeft')
+  await page.waitForTimeout(800)
+  expect((await proof(page)).live!.heroes['1']![0]).toBeCloseTo(paused, 3)
+  await page.keyboard.up('ArrowLeft')
+  await runtime('resume')
+  await page.keyboard.down('ArrowLeft')
+  await expect
+    .poll(async () => (await proof(page)).live!.heroes['1']?.[0] ?? 0, { timeout: 10_000 })
+    .toBeLessThan(paused - 0.5)
+  await page.keyboard.up('ArrowLeft')
+
   // GLB: chega em tempos diferentes (0; 1,5 s; 4 s) e a tela 4 fica no cubo de reserva.
   await expect
     .poll(async () => (await proof(page)).live!.modelLoaded, { timeout: 30_000 })
