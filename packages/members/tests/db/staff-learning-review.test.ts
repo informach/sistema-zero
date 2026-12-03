@@ -1,6 +1,6 @@
-import type { PintaLessonDelivery } from '@sistemazero/core/learning'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { PintaLessonDelivery } from '@sistemazero/core/learning'
 import { pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { eq, sql } from 'drizzle-orm'

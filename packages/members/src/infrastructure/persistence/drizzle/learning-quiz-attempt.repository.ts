@@ -2,8 +2,8 @@ import { ValidationError } from '@sistemazero/core/errors'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq, sql } from 'drizzle-orm'
 import { QuizBlockNotFoundError } from '../../../domain/course/course.errors'
-import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { quizPassedEvents } from '../../../domain/gamification/learning-awards'
+import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import {
   type LearningLessonPublication,
   LearningLessonPublicationSchema,
@@ -15,13 +15,13 @@ import type {
 } from '../../../domain/ports/learning-quiz-attempt-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
 import type { Database } from './db'
-import { withPrivateLearningStorage } from './private-learning-storage'
 import { awardLearningEvents } from './learning-award'
 import {
   assertLearningLessonPublication,
   withLearningLessonRead,
   withLearningLessonWrite,
 } from './learning-lesson-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import { readQuizSummaries, saveQuizAttempt } from './quiz-attempt-store'
 import { lessonBlocks, lessonEvidence, quizAttempts } from './schema'
 

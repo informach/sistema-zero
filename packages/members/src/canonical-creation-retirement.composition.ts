@@ -3,10 +3,19 @@ import { DrizzleCanonicalCreationRetirementRepository } from './infrastructure/p
 import type { Database } from './infrastructure/persistence/drizzle/db'
 
 export function createCanonicalCreationRetirement(input: {
-  db: Database; clock: () => Date; env: Readonly<{ INTERNAL_API_TOKEN?: string }>
+  db: Database
+  clock: () => Date
+  env: Readonly<{ INTERNAL_API_TOKEN?: string }>
 }) {
-  return { httpDeps: { canonicalCreationRetirement: {
-    internalToken: input.env.INTERNAL_API_TOKEN,
-    service: new CanonicalCreationRetirementService(new DrizzleCanonicalCreationRetirementRepository(input.db, input.clock), input.clock),
-  } } }
+  return {
+    httpDeps: {
+      canonicalCreationRetirement: {
+        internalToken: input.env.INTERNAL_API_TOKEN,
+        service: new CanonicalCreationRetirementService(
+          new DrizzleCanonicalCreationRetirementRepository(input.db, input.clock),
+          input.clock,
+        ),
+      },
+    },
+  }
 }

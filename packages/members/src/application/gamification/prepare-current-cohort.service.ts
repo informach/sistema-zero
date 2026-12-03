@@ -5,6 +5,7 @@ import {
   RankingCohortFactsRequestSchema,
 } from '@sistemazero/core/ranking-cohort-facts'
 import {
+  type CohortCapture,
   type CohortScope,
   CohortScopeSchema,
   CurrentCohortEvidence,
@@ -29,7 +30,7 @@ export class PrepareCurrentCohortService {
     const capture = await this.store.capture(scope, window)
     window.assertCurrent()
     if (canonicalJson(capture.scope) !== canonicalJson(scope)) return window.fail()
-    const batches = []
+    const batches: CohortCapture['candidates'][] = []
     for (let start = 0; start < capture.candidates.length; start += 50)
       batches.push(capture.candidates.slice(start, start + 50))
     const frames: RankingCohortFacts[] = new Array(batches.length)

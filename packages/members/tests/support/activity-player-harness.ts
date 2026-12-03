@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import {
   AccessIdentityRequestSchema,
   AccessIdentityScopeSchema,
@@ -27,7 +26,6 @@ import type { AccessSourceCommand } from '../../src/domain/access-rights/source-
 import { createGuardianAuthorizationHttpGateway } from '../../src/infrastructure/gateways/guardian-authorization-http.gateway'
 import { createLearnerStorageHttpGateway } from '../../src/infrastructure/gateways/learner-storage-http.gateway'
 import { DrizzleActivityLibraryRepository } from '../../src/infrastructure/persistence/drizzle/activity-library.repository'
-import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleParentControlsRepository } from '../../src/infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -41,21 +39,6 @@ const AUTH_TOKEN = 'p111-auth-token-0123456789'
 const RIGHTS_TOKEN = 'p111-rights-token-0123456789'
 export const P111_INTERNAL_TOKEN = 'p111-members-internal-0123'
 const DAY = 86_400_000
-
-/**
- * Até a coordenação passar o ordinal da migration (pedido F1), o DDL das tabelas da P1-11 é
- * gerado FORA do repositório e aplicado só no banco descartável local por esta variável. No CI,
- * as migrations oficiais já trazem as tabelas e a variável não existe. Remover com a migration.
- */
-async function applyLocalDdl(connection: DbConnection) {
-  const [{ exists }] = await connection.sql<{ exists: boolean }[]>`
-    select to_regclass('members.activity_attempts') is not null as exists`
-  if (exists) return
-  const file = process.env.P111_LOCAL_DDL
-  if (!file) throw new Error('Tabelas da P1-11 ausentes: falta a migration oficial.')
-  for (const statement of readFileSync(file, 'utf-8').split('--> statement-breakpoint'))
-    if (statement.trim()) await connection.sql.unsafe(statement)
-}
 
 /** Regra executável do critério `p110-rule` (dublê rotulado do pedido F3: a convenção do ruleRef). */
 export const P111_RULES: ActivityRuleSource = {
@@ -79,7 +62,6 @@ export type Parent = Readonly<{ userId: string; sessionId: string }>
  */
 export async function openActivityPlayerHarness(options: { logger?: Logger } = {}) {
   const database = await openAccessRightsDatabase()
-  await applyLocalDdl(database.connection)
   const db = database.connection.db
   let now = new Date()
   const clock = () => now

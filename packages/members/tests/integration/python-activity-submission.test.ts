@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { studioProjectContinuityReference } from '@sistemazero/core/studio/project-continuity'
 import { authoringFixture } from '../fakes/studio-authoring-policy'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '22222222-2222-4222-8222-222222222222'
 
@@ -48,13 +48,20 @@ async function setup() {
       })
     ).status,
   ).toBe(200)
-  const submit = (candidate: unknown = project, extra: Record<string, unknown> = {}) =>
-    request('studio-submission', { project: candidate, ...extra })
+  // The delivery command carries the operation nonce and the published block revision.
+  const submit = async (candidate: unknown = project, extra: Record<string, unknown> = {}) =>
+    request('studio-submission', {
+      operationId: randomUUID(),
+      revision: await lessonBlockRevisionForTest(env.app, blockId),
+      project: candidate,
+      ...extra,
+    })
   return {
     ...env,
     project,
     blockId,
     lessonId,
+    request,
     submit,
     saved: () => env.studioSubmissions.getOne(USER, blockId),
   }
@@ -71,6 +78,24 @@ test('Python delivery preserves the project and returns a receipt without runnin
   f.project.name = 'Nova versão'
   expect((await f.submit()).status).toBe(200)
   expect((await f.saved())?.project).toMatchObject({ name: 'Nova versão' })
+})
+
+test('the former body without operation nonce or block revision is refused and persists nothing', async () => {
+  const f = await setup()
+  expect((await f.request('studio-submission', { project: f.project })).status).toBe(400)
+  expect(
+    (await f.request('studio-submission', { operationId: randomUUID(), project: f.project }))
+      .status,
+  ).toBe(400)
+  expect(
+    (
+      await f.request('studio-submission', {
+        revision: await lessonBlockRevisionForTest(f.app, f.blockId),
+        project: f.project,
+      })
+    ).status,
+  ).toBe(400)
+  expect(await f.saved()).toBeNull()
 })
 
 test('browser-provided check results cannot create approval on the submission endpoint', async () => {

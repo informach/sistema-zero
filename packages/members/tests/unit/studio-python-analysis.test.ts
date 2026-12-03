@@ -17,10 +17,20 @@ async function fixture() {
       set.status = response.status
       return response.body
     })
-    .use(studioPythonAnalysisRoutes({ service, internalToken: 'local-analysis-internal',
-      lesson: { lessonRuntime: async () => { throw new AccessDeniedError('Este ensaio só qualifica o contexto live.') } },
-      learnerSubject: () => { throw new AccessDeniedError('O contexto live não fabrica sessão de estudo.') },
-    }))
+    .use(
+      studioPythonAnalysisRoutes({
+        service,
+        internalToken: 'local-analysis-internal',
+        lesson: {
+          lessonRuntime: async () => {
+            throw new AccessDeniedError('Este ensaio só qualifica o contexto live.')
+          },
+        },
+        learnerSubject: () => {
+          throw new AccessDeniedError('O contexto live não fabrica sessão de estudo.')
+        },
+      }),
+    )
   const { expectedWorkspaceRevision, context, ...candidate } = f.request
   const authorization = {
     ...candidate,

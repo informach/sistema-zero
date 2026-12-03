@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { Elysia, t } from 'elysia'
-import { teamToolUsageActor } from '../team-tool-usage-actor'
 import type { CreationCleanupService } from '../../../application/admin/creation-cleanup/creation-cleanup.service'
 import type { PurgeUserDataService } from '../../../application/admin/purge-user-data/purge-user-data.service'
 import type { GetAiUsageStatsService } from '../../../application/ai-usage/get-ai-usage-stats.service'
@@ -27,11 +26,7 @@ import { InvalidEntitlementCommandError } from '../../../domain/entitlement/enti
 import type { SkillsCoverageReader } from '../../../domain/learning/skills-coverage'
 import type { CourseStartsReader } from '../../../domain/ports/course-starts.port'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
-import {
-  assertInternalCaller,
-  requireAdmin,
-  resolveOptionalUserId,
-} from '../auth'
+import { assertInternalCaller, requireAdmin, resolveOptionalUserId } from '../auth'
 import {
   AdminActivityQuery,
   AdminGamificationQuery,
@@ -55,6 +50,7 @@ import {
   parseRankingUserIds,
   UserIdParams,
 } from '../dtos'
+import { teamToolUsageActor } from '../team-tool-usage-actor'
 
 const DEFAULT_LIMIT = 20
 const MAX_LIMIT = 100
@@ -160,12 +156,25 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         '/learners/:subjectKind/:subjectId/tool-usage',
         async ({ params, headers, request }) => {
           requireAdmin(headers, deps.requireAdminEnabled)
-          if (new URL(request.url).searchParams.size > 0) throw new ValidationError('Selecione somente o sujeito da consulta de uso.')
+          if (new URL(request.url).searchParams.size > 0)
+            throw new ValidationError('Selecione somente o sujeito da consulta de uso.')
           const actor = teamToolUsageActor(headers)
-          return deps.getMemberToolUsage.execute({ actor, operationId: randomUUID(),
-            subject: params.subjectKind === 'adult_account' ? { kind: 'adult_account', accountId: params.subjectId } : { kind: 'learner_profile', profileId: params.subjectId } })
+          return deps.getMemberToolUsage.execute({
+            actor,
+            operationId: randomUUID(),
+            subject:
+              params.subjectKind === 'adult_account'
+                ? { kind: 'adult_account', accountId: params.subjectId }
+                : { kind: 'learner_profile', profileId: params.subjectId },
+          })
         },
-        { params: t.Object({ subjectKind: t.Union([t.Literal('adult_account'), t.Literal('learner_profile')]), subjectId: t.String({ format: 'uuid' }) }), query: t.Object({}, { additionalProperties: false }) },
+        {
+          params: t.Object({
+            subjectKind: t.Union([t.Literal('adult_account'), t.Literal('learner_profile')]),
+            subjectId: t.String({ format: 'uuid' }),
+          }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
       )
       // Gamificação do APRENDIZE (ficha admin): XP/nível/streak/badges/coins da vitrine
       // pedida. O `:userId` é o aprendiz (conta=adult / perfil=kids — o BFF passa a

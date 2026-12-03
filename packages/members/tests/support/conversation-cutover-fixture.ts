@@ -11,27 +11,39 @@ import { DrizzleConversationHistoryBackupRepository } from '../../src/infrastruc
 import { DrizzleConversationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-classification.repository'
 import { DrizzleConversationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-import.repository'
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
-import { DrizzleConversationSourceControlRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-control.repository'
 import { DrizzleConversationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-activation.repository'
+import { DrizzleConversationSourceControlRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-control.repository'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
 
 /** Empty GUID fixtures only: production history must be reviewed/imported instead of guessed. */
 export async function activateEmptyConversationSourceFixture(db: Database, clock: () => Date) {
   const proof: ResolvedStaffConversationAuthorization = {
-    state: 'resolved', request: { actor: { userId: randomUUID(), sessionId: randomUUID() }, action: 'manage' },
-    role: 'admin', userVersion: 1, checkedAt: clock().toISOString(), validUntil: new Date(clock().getTime() + 2000).toISOString(),
+    state: 'resolved',
+    request: { actor: { userId: randomUUID(), sessionId: randomUUID() }, action: 'manage' },
+    role: 'admin',
+    userVersion: 1,
+    checkedAt: clock().toISOString(),
+    validUntil: new Date(clock().getTime() + 2000).toISOString(),
   }
   const { plan } = await new DrizzleConversationHistoryPlanRepository(db, clock).capture(proof, {
-    id: randomUUID(), after: null, limit: 1, reason: 'Captura vazia do banco descartável antes do teste nativo.',
+    id: randomUUID(),
+    after: null,
+    limit: 1,
+    reason: 'Captura vazia do banco descartável antes do teste nativo.',
   })
   if (plan.candidates.length !== 0 || plan.upperBound !== null)
     throw new Error('A fixture vazia não pode classificar ou ignorar histórico existente.')
   await new DrizzleConversationSourceControlRepository(db, clock).freeze(proof, {
-    id: randomUUID(), action: 'freeze', expectedVersion: 0, reason: 'Pausa da fonte vazia conferida no banco descartável.',
+    id: randomUUID(),
+    action: 'freeze',
+    expectedVersion: 0,
+    reason: 'Pausa da fonte vazia conferida no banco descartável.',
   })
   return new DrizzleConversationSourceActivationRepository(db, clock).activate(proof, {
-    id: randomUUID(), action: 'activate', expectedVersion: 1,
+    id: randomUUID(),
+    action: 'activate',
+    expectedVersion: 1,
     plans: [{ planId: plan.id, expectedPlanHash: plan.sourceHash }],
     reason: 'Ativação da fonte vazia conferida antes da execução nativa.',
   })

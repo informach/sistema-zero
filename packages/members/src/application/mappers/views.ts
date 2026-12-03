@@ -114,7 +114,9 @@ export interface CertificateView {
   workloadHours: number | null
 }
 
-export function toCertificateView(record: Omit<CertificateRecord, 'userId' | 'accountId'>): CertificateView {
+export function toCertificateView(
+  record: Omit<CertificateRecord, 'userId' | 'accountId'>,
+): CertificateView {
   return {
     id: record.id,
     serial: record.serial,
@@ -797,8 +799,17 @@ export function toCourseDetailView(
   /** Unidades cujo baú já foi aberto. `null` = curso sem trilha (adulto). */
   claimedUnitIds: Set<string> | null = null,
 ): CourseDetailView {
-  return toCourseDetailViewWithAccess(course, modules, completedLessonIds, toAccessView(entitlement), progress,
-    continueLessonId, myRating, lockedLessonIds, claimedUnitIds)
+  return toCourseDetailViewWithAccess(
+    course,
+    modules,
+    completedLessonIds,
+    toAccessView(entitlement),
+    progress,
+    continueLessonId,
+    myRating,
+    lockedLessonIds,
+    claimedUnitIds,
+  )
 }
 
 export function toCourseDetailViewWithAccess(

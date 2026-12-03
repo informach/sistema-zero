@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import type { LearningActivityRepository } from '../../domain/ports/learning-activity-repository.port'
 import type { LearningCertificateRepository } from '../../domain/ports/learning-certificate-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
@@ -18,7 +19,6 @@ import type { LearningSectionFactsReader } from '../../domain/ports/learning-sec
 import type { LearningSectionProgressRepository } from '../../domain/ports/learning-section-progress-repository.port'
 import type { LearningStudioBindingRepository } from '../../domain/ports/learning-studio-binding-repository.port'
 import type { LearningSubmissionRepository } from '../../domain/ports/learning-submission-repository.port'
-import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import { toGamificationDeltaView } from '../mappers/views'
 import type { AuthorizedLearningLesson } from './learning-lesson-authorization'
 import type { SectionProgressionService } from './section-progression.service'
@@ -39,7 +39,6 @@ export class LearnerProjectCheckService {
       drafts: LearningLessonDraftReader
       bindings: Pick<LearningStudioBindingRepository, 'prepare'>
       live: LearningLiveProjectReader
-
     },
   ) {}
 

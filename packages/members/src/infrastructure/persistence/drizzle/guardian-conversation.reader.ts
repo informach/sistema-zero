@@ -128,7 +128,7 @@ export class DrizzleGuardianConversationReader implements GuardianConversationRe
         )
         .orderBy(desc(helpRequests.createdAt), desc(helpRequests.id))
         .limit(50)
-      return rows.map(row=>qualifyHelpRequest(row,identity))
+      return rows.map((row) => qualifyHelpRequest(row, identity))
     })
   }
 }

@@ -66,7 +66,11 @@ function captureInspection(
       Date.parse(frame.lifecycle.validUntil),
       Date.parse(actor.jwtExpiresAt),
     )
-  if (!(purpose === 'admin_history' ? TEAM_ADMIN_ROLES : TEAM_ROLES).some((role) => role === operator.role))
+  if (
+    !(purpose === 'admin_history' ? TEAM_ADMIN_ROLES : TEAM_ROLES).some(
+      (role) => role === operator.role,
+    )
+  )
     throw new ForbiddenError('Esta consulta exige uma sessão própria da administração.')
   if (
     canonicalJson(operator.request) !== canonicalJson(expectedSession) ||
@@ -152,10 +156,16 @@ function captureInspection(
 }
 
 /** Certificates/ratings retain their original administrative authority. */
-export function captureAdminLearningInspection(input: AdminLearningInspectionFrame, clock: () => Date) {
+export function captureAdminLearningInspection(
+  input: AdminLearningInspectionFrame,
+  clock: () => Date,
+) {
   return captureInspection(input, clock, 'admin_history')
 }
 /** Counts only; this authority cannot authorize certificates, ratings or private project inspection. */
-export function captureTeamToolUsageInspection(input: AdminLearningInspectionFrame, clock: () => Date) {
+export function captureTeamToolUsageInspection(
+  input: AdminLearningInspectionFrame,
+  clock: () => Date,
+) {
   return captureInspection(input, clock, 'team_tool_usage')
 }

@@ -25,14 +25,14 @@ import {
 import { captureStaffRecipientDirectory } from '../../domain/conversations/staff-recipient-directory'
 import { SystemTeamConversationInboxQuerySchema } from '../../domain/conversations/system-team-conversation-inbox'
 import { MarkSystemTeamConversationsReadSchema } from '../../domain/conversations/system-team-conversation-read'
+import { LearningStorageUnavailableError } from '../../domain/learning/learning-storage.errors'
 import type { StaffConversationAuthority } from '../../domain/ports/staff-conversation-authority.port'
 import type { StaffConversationRepository } from '../../domain/ports/staff-conversation-repository.port'
+import type { StaffLearnerLessonProgressReader } from '../../domain/ports/staff-learner-lesson-progress-reader.port'
 import type { StaffRecipientDirectorySource } from '../../domain/ports/staff-recipient-directory.port'
 import type { SystemTeamConversationInboxReader } from '../../domain/ports/system-team-conversation-inbox-reader.port'
 import type { SystemTeamConversationReadRepository } from '../../domain/ports/system-team-conversation-read-repository.port'
 import type { SystemTeamConversationTargetReader } from '../../domain/ports/system-team-conversation-target-reader.port'
-import type {StaffLearnerLessonProgressReader} from '../../domain/ports/staff-learner-lesson-progress-reader.port'
-import {LearningStorageUnavailableError} from '../../domain/learning/learning-storage.errors'
 import {
   conversationInboxCursor,
   conversationMessageCursor,
@@ -49,7 +49,7 @@ export class SystemTeamConversationsService {
       inbox: SystemTeamConversationInboxReader
       reads: SystemTeamConversationReadRepository
       directory: StaffRecipientDirectorySource
-      progress:StaffLearnerLessonProgressReader
+      progress: StaffLearnerLessonProgressReader
       clock: () => Date
     },
   ) {}
@@ -103,7 +103,8 @@ export class SystemTeamConversationsService {
         )
       current.assertCurrent()
       directory.assertCurrent()
-      for(const row of directory.directory.records)if(row.profile)names.set(row.profileId,row.profile.displayName)
+      for (const row of directory.directory.records)
+        if (row.profile) names.set(row.profileId, row.profile.displayName)
     }
     return TeamConversationPageSchema.parse({
       threads: result.conversations.map((row) => ({
@@ -179,59 +180,110 @@ export class SystemTeamConversationsService {
       nextCursor: result.nextCursor ? encodeConversationCursor(result.nextCursor) : null,
     })
   }
-  async review(actor:StaffConversationRequest['actor'],idInput:string){
-    const id=IdentityUuidSchema.parse(idInput),current=await this.own(actor,'read'),target=await this.deps.targets.byId(current.authorization,id)
+  async review(actor: StaffConversationRequest['actor'], idInput: string) {
+    const id = IdentityUuidSchema.parse(idInput),
+      current = await this.own(actor, 'read'),
+      target = await this.deps.targets.byId(current.authorization, id)
     current.assertCurrent()
-    const result=await this.deps.progress.read(current.authorization,target,id)
-    current.assertCurrent()
-    return result
-  }
-  async report(actor:StaffConversationRequest['actor'],idInput:string,beforeEvidenceId?:string){
-    const id=IdentityUuidSchema.parse(idInput),before=beforeEvidenceId===undefined?undefined:IdentityUuidSchema.parse(beforeEvidenceId),
-      current=await this.own(actor,'read'),target=await this.deps.targets.byId(current.authorization,id)
-    current.assertCurrent()
-    const result=await this.deps.progress.report(current.authorization,target,id,before)
+    const result = await this.deps.progress.read(current.authorization, target, id)
     current.assertCurrent()
     return result
   }
-  async evidencePage(actor:StaffConversationRequest['actor'],id:string,before?:string){
-    const report=await this.report(actor,id,before)
-    if(!Array.isArray(report.evidence)||(report.evidenceNextCursor!==null&&typeof report.evidenceNextCursor!=='string'))throw new LearningStorageUnavailableError()
-    return {items:report.evidence,nextCursor:report.evidenceNextCursor}
-  }
-  async evidence(actor:StaffConversationRequest['actor'],idInput:string,evidenceInput:string){
-    const id=IdentityUuidSchema.parse(idInput),evidenceId=IdentityUuidSchema.parse(evidenceInput),
-      current=await this.own(actor,'read'),target=await this.deps.targets.byId(current.authorization,id)
+  async report(
+    actor: StaffConversationRequest['actor'],
+    idInput: string,
+    beforeEvidenceId?: string,
+  ) {
+    const id = IdentityUuidSchema.parse(idInput),
+      before =
+        beforeEvidenceId === undefined ? undefined : IdentityUuidSchema.parse(beforeEvidenceId),
+      current = await this.own(actor, 'read'),
+      target = await this.deps.targets.byId(current.authorization, id)
     current.assertCurrent()
-    const result=await this.deps.progress.evidence(current.authorization,target,id,evidenceId)
-    current.assertCurrent()
-    return result
-  }
-  async pintaEvidence(actor:StaffConversationRequest['actor'],idInput:string,evidenceInput:string){
-    const id=IdentityUuidSchema.parse(idInput),evidenceId=IdentityUuidSchema.parse(evidenceInput),
-      current=await this.own(actor,'read'),target=await this.deps.targets.byId(current.authorization,id)
-    current.assertCurrent()
-    const result=await this.deps.progress.pintaEvidence(current.authorization,target,id,evidenceId)
+    const result = await this.deps.progress.report(current.authorization, target, id, before)
     current.assertCurrent()
     return result
   }
-  async submissionTarget(actor:StaffConversationRequest['actor'],input:Parameters<SystemTeamConversationTargetReader['bySubmission']>[1]){
-    const current=await this.own(actor,'read'),source=await this.deps.targets.bySubmission(current.authorization,input)
-    current.assertCurrent()
-    return ConversationSubmissionTargetSchema.parse({subject:source.target.subject,audience:source.target.scope.audience,...source.metadata})
+  async evidencePage(actor: StaffConversationRequest['actor'], id: string, before?: string) {
+    const report = await this.report(actor, id, before)
+    if (
+      !Array.isArray(report.evidence) ||
+      (report.evidenceNextCursor !== null && typeof report.evidenceNextCursor !== 'string')
+    )
+      throw new LearningStorageUnavailableError()
+    return { items: report.evidence, nextCursor: report.evidenceNextCursor }
   }
-  async startForSubmission(actor:StaffConversationRequest['actor'],input:unknown){
-    const command=StaffConversationSubmissionStartSchema.parse(input),current=await this.own(actor,'reply'),
-      source=await this.deps.targets.bySubmission(current.authorization,{userId:command.userId,blockId:command.blockId})
+  async evidence(actor: StaffConversationRequest['actor'], idInput: string, evidenceInput: string) {
+    const id = IdentityUuidSchema.parse(idInput),
+      evidenceId = IdentityUuidSchema.parse(evidenceInput),
+      current = await this.own(actor, 'read'),
+      target = await this.deps.targets.byId(current.authorization, id)
     current.assertCurrent()
-    let directory:ReturnType<typeof captureStaffRecipientDirectory>|null=null
-    if(source.target.subject.kind==='learner_profile'){
-      const request={actor:current.authorization.request.actor,query:{kind:'select' as const,profileIds:[source.target.subject.profileId]}}
-      directory=captureStaffRecipientDirectory(await this.deps.directory.read(request),request,this.deps.clock)
+    const result = await this.deps.progress.evidence(current.authorization, target, id, evidenceId)
+    current.assertCurrent()
+    return result
+  }
+  async pintaEvidence(
+    actor: StaffConversationRequest['actor'],
+    idInput: string,
+    evidenceInput: string,
+  ) {
+    const id = IdentityUuidSchema.parse(idInput),
+      evidenceId = IdentityUuidSchema.parse(evidenceInput),
+      current = await this.own(actor, 'read'),
+      target = await this.deps.targets.byId(current.authorization, id)
+    current.assertCurrent()
+    const result = await this.deps.progress.pintaEvidence(
+      current.authorization,
+      target,
+      id,
+      evidenceId,
+    )
+    current.assertCurrent()
+    return result
+  }
+  async submissionTarget(
+    actor: StaffConversationRequest['actor'],
+    input: Parameters<SystemTeamConversationTargetReader['bySubmission']>[1],
+  ) {
+    const current = await this.own(actor, 'read'),
+      source = await this.deps.targets.bySubmission(current.authorization, input)
+    current.assertCurrent()
+    return ConversationSubmissionTargetSchema.parse({
+      subject: source.target.subject,
+      audience: source.target.scope.audience,
+      ...source.metadata,
+    })
+  }
+  async startForSubmission(actor: StaffConversationRequest['actor'], input: unknown) {
+    const command = StaffConversationSubmissionStartSchema.parse(input),
+      current = await this.own(actor, 'reply'),
+      source = await this.deps.targets.bySubmission(current.authorization, {
+        userId: command.userId,
+        blockId: command.blockId,
+      })
+    current.assertCurrent()
+    let directory: ReturnType<typeof captureStaffRecipientDirectory> | null = null
+    if (source.target.subject.kind === 'learner_profile') {
+      const request = {
+        actor: current.authorization.request.actor,
+        query: { kind: 'select' as const, profileIds: [source.target.subject.profileId] },
+      }
+      directory = captureStaffRecipientDirectory(
+        await this.deps.directory.read(request),
+        request,
+        this.deps.clock,
+      )
       current.assertCurrent()
     }
-    const result=await this.deps.conversations.startForSubmission(current.authorization,source.target,directory?.directory??null,command)
-    current.assertCurrent();directory?.assertCurrent()
+    const result = await this.deps.conversations.startForSubmission(
+      current.authorization,
+      source.target,
+      directory?.directory ?? null,
+      command,
+    )
+    current.assertCurrent()
+    directory?.assertCurrent()
     return ConversationReceiptSchema.parse(result)
   }
   async byContext(

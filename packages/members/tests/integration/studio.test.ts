@@ -8,8 +8,15 @@ import { buildApp, grantLifetime, lessonBlockRevisionForTest, seedSampleCourse }
 const USER = '22222222-2222-2222-2222-222222222222'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
 // Operador explícito da fixture HTTP; a fonte Auth real é qualificada no SQL/probe.
-const conversationHeaders = { 'x-auth-user-id': '55555555-5555-4555-8555-555555555555', 'x-auth-user-role': 'staff', 'x-auth-user-status': 'active', 'x-auth-regular-session-id': '66666666-6666-4666-8666-666666666666' }
-const conversationSubject = encodeURIComponent(JSON.stringify({ kind: 'adult_account', accountId: USER }))
+const conversationHeaders = {
+  'x-auth-user-id': '55555555-5555-4555-8555-555555555555',
+  'x-auth-user-role': 'staff',
+  'x-auth-user-status': 'active',
+  'x-auth-regular-session-id': '66666666-6666-4666-8666-666666666666',
+}
+const conversationSubject = encodeURIComponent(
+  JSON.stringify({ kind: 'adult_account', accountId: USER }),
+)
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
@@ -27,7 +34,9 @@ function seedStudioBlock(courses: InMemoryCourseRepository, lessonId: string): s
       level: 'iniciante',
       allowCategories: ['HTML', 'JavaScript'],
       initialProject: {
-        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+        formatVersion: 2,
+        mode: 'blocks',
         name: 'Atividade da aula',
         files: { 'index.html': '<h1>Oi</h1>', 'style.css': '', 'script.js': '' },
       },
@@ -84,13 +93,17 @@ const getOwnSubmission = (app: App, lessonId: string, blockId: string) =>
   )
 
 const STUDENT_PROJECT = {
-  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+  formatVersion: 2,
+  mode: 'blocks',
   name: 'Minha entrega',
   files: { 'index.html': '<h1>Feito</h1>', 'style.css': '', 'script.js': 'console.log(1)' },
 }
 
 const STUDIO_LOOP_PROJECT = {
-  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
+  ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+  formatVersion: 2,
+  mode: 'blocks',
   name: 'Projeto com loop',
   files: { 'index.html': '', 'style.css': '', 'script.js': 'for (let i = 0; i < 3; i++) {}' },
   ir: { js: [{ type: 'repeat' }] },
@@ -142,7 +155,9 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
         level: 'iniciante',
         allowCategories: ['JavaScript'],
         initialProject: {
-          ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
+          ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+          formatVersion: 2,
+          mode: 'blocks',
           name: 'x',
           files: { 'index.html': '', 'style.css': '', 'script.js': '' },
         },
@@ -160,7 +175,9 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
       level: 'intermediario',
       allowBlocks: ['sz_js_var_create'],
       initialProject: {
-        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks',
+        ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+        formatVersion: 2,
+        mode: 'blocks',
         name: 'x (retocado pela professora)',
         files: { 'index.html': '<h1>novo</h1>', 'style.css': '', 'script.js': '' },
       },
@@ -298,7 +315,13 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const blockId = seedStudioBlock(courses, lessonIds[0])
 
     // ~300 KB: passa do teto pequeno (64 KB) mas cabe no teto do Estúdio (2 MB).
-    const big = { ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'), formatVersion: 2, mode: 'blocks', name: 'Grande', files: { 'app.js': 'x'.repeat(300_000) } }
+    const big = {
+      ...createBlankProjectSnapshot(randomUUID(), 'Projeto da fixture'),
+      formatVersion: 2,
+      mode: 'blocks',
+      name: 'Grande',
+      files: { 'app.js': 'x'.repeat(300_000) },
+    }
     const res = await submit(app, lessonIds[0], blockId, big)
     expect(res.status).toBe(200)
   })
@@ -438,7 +461,13 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
         ),
       )
     const admin = (path: string) =>
-      app.handle(new Request(`http://localhost/members/admin${path}`, { headers: path.startsWith('/teacher-threads') ? conversationHeaders : undefined })).then(readJson)
+      app
+        .handle(
+          new Request(`http://localhost/members/admin${path}`, {
+            headers: path.startsWith('/teacher-threads') ? conversationHeaders : undefined,
+          }),
+        )
+        .then(readJson)
     const detail = () => admin(`/blocks/${blockId}/studio-submissions/${USER}`)
     const thread = () =>
       admin(
@@ -514,7 +543,8 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const { thread } = await app
       .handle(
         new Request(
-          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`, { headers: conversationHeaders },
+          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`,
+          { headers: conversationHeaders },
         ),
       )
       .then(readJson)
@@ -576,7 +606,8 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const { thread } = await app
       .handle(
         new Request(
-          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`, { headers: conversationHeaders },
+          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`,
+          { headers: conversationHeaders },
         ),
       )
       .then(readJson)
@@ -595,7 +626,8 @@ describe('Bloco Estúdio — gate de conclusão + entrega', () => {
     const { thread } = await app
       .handle(
         new Request(
-          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`, { headers: conversationHeaders },
+          `http://localhost/members/admin/teacher-threads/by-context?subject=${conversationSubject}&contextType=studio_submission&contextRef=${blockId}`,
+          { headers: conversationHeaders },
         ),
       )
       .then(readJson)

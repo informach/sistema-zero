@@ -8,9 +8,10 @@
   `docs/implantacao/fase-1/player-atividades.md`.
 - Tabelas novas em `schema.ts` (`activity_attempts`, `attempt_project_revisions`,
   `participation_evidence`, `activity_attempt_operations`, `shared_learning_*`,
-  `journey_executions`) **sem migration até a coordenação passar o ordinal**. Localmente o DDL é
-  gerado fora do repo e aplicado só no banco descartável (`P111_LOCAL_DDL`, ver
-  `tests/support/activity-player-harness.ts`); remover essa variável quando a migration entrar.
+  `journey_executions`) criadas pela migration gerada `0234_activity_player` (só as sete tabelas,
+  FKs e índices delas). As correções de proveniência pedidas na revisão
+  (`docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md`) entram por migration nova,
+  nunca editando a 0234.
 - Toda ação confere a sessão de estudo e a licença atual (`LearnerAccessService.decide`); fora da
   licença, a continuidade 30/90 (`activity_attempt`). Biblioteca NUNCA chama a gamificação.
 - O Members não lê nem grava R2: autoriza e deriva a chave; o BFF grava/lê e confere o SHA-256.

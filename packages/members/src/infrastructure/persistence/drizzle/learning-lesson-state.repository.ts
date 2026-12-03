@@ -7,15 +7,13 @@ import {
   LearningLessonPublicationSchema,
 } from '../../../domain/learning/lesson-publication'
 import type {
-  LearningLessonState,
   LearningLessonCompletion,
+  LearningLessonState,
   LearningLessonStateRepository,
 } from '../../../domain/ports/learning-lesson-state-repository.port'
 import type { Database } from './db'
-import { withPrivateLearningStorage } from './private-learning-storage'
 import { awardLearningEvents } from './learning-award'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
-import { lessons } from './schema'
 import {
   assertLearningLessonPublication,
   withLearningLessonRead,
@@ -27,6 +25,8 @@ import {
   recordLessonCompletion,
   saveLessonVideoPosition,
 } from './lesson-state-store'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { lessons } from './schema'
 
 export class DrizzleLearningLessonStateRepository implements LearningLessonStateRepository {
   constructor(

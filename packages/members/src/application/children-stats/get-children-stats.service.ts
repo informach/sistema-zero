@@ -188,7 +188,12 @@ export class GetChildrenStatsService {
     const skillsSince = weekFrom < monthFrom ? weekFrom : monthFrom
     // This financial legacy report has no current guardian or durable delivery purpose.
     // Native interactive games use GetGuardianGamesService; a weekly job cannot invent its SID.
-    const weekXpByProfile = await this.gamification.sumWeeklyXp(audience, authorizedIds, weekFrom, now)
+    const weekXpByProfile = await this.gamification.sumWeeklyXp(
+      audience,
+      authorizedIds,
+      weekFrom,
+      now,
+    )
 
     // 4) Por filho (em paralelo): badges + progresso + entregas + contadores da semana.
     return Promise.all(

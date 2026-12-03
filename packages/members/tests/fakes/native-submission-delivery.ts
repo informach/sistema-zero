@@ -1,17 +1,17 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { localDateSaoPaulo } from '../../src/domain/gamification/gamification'
+import { studioSubmittedEvents } from '../../src/domain/gamification/learning-awards'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
+import type { GamificationRepository } from '../../src/domain/ports/gamification-repository.port'
 import type {
   LearningSubmissionDeliveryCommand,
   LearningSubmissionDeliveryRepository,
 } from '../../src/domain/ports/learning-submission-delivery-repository.port'
 import type { StudioSubmissionRepository } from '../../src/domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../src/domain/shared/stable-json'
-import { nativeCoordinates } from './native-learning-in-memory'
 import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
-import type { GamificationRepository } from '../../src/domain/ports/gamification-repository.port'
-import { studioSubmittedEvents } from '../../src/domain/gamification/learning-awards'
-import { localDateSaoPaulo } from '../../src/domain/gamification/gamification'
+import { nativeCoordinates } from './native-learning-in-memory'
 
 /** Dublê de transporte; atomicidade e prazo são aferidos exclusivamente no PostgreSQL real. */
 export class InMemoryNativeSubmissionDelivery implements LearningSubmissionDeliveryRepository {

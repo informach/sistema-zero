@@ -51,7 +51,6 @@ export class LearnerSubmissionService {
       drafts: LearningLessonDraftReader
       submissions: Pick<LearningSubmissionRepository, 'find'>
       delivery: LearningSubmissionDeliveryRepository
-
     },
   ) {}
 
@@ -185,7 +184,8 @@ export class LearnerSubmissionService {
         throw submissionBlockNotFoundError(captured.kind)
       if (
         content.kind !== captured.kind ||
-        (content.kind !== 'molda' && content.purpose === 'experiment') ||
+        // Exploração não recebe entrega em NENHUM dos três tipos (o Molda também declara `purpose`).
+        content.purpose === 'experiment' ||
         hasComingSoonBlock(scope.lesson.blocks)
       )
         throw submissionBlockNotFoundError(captured.kind)

@@ -16,7 +16,8 @@ export function createHubModerationPurposeHttpGateway(options: {
 }): HubModerationDeliverySource {
   return {
     async read(input, window) {
-      const clock = window.clock ?? options.clock, deadline = window.deadline,
+      const clock = window.clock ?? options.clock,
+        deadline = window.deadline,
         started = clock().getTime()
       try {
         const request = HubModerationDeliveryRequestSchema.parse(input),

@@ -14,7 +14,9 @@ export interface LearningSubmissionDeliveryCommand extends SaveLearningSubmissio
 export interface LearningSubmissionDeliveryRepository {
   lookup(
     context: LearningStorageContext,
-    query: Pick<LearningSubmissionDeliveryCommand, 'id' | 'lessonId' | 'blockId' | 'revision'> & { kind?: LearningSubmissionDeliveryCommand['kind'] },
+    query: Pick<LearningSubmissionDeliveryCommand, 'id' | 'lessonId' | 'blockId' | 'revision'> & {
+      kind?: LearningSubmissionDeliveryCommand['kind']
+    },
   ): Promise<{ command: LearningSubmissionDeliveryCommand; submittedAt: Date } | null>
   findReceipt(
     context: LearningStorageContext,

@@ -33,7 +33,12 @@ describe('gallery submission as a section criterion', () => {
     expect(unsigned.status).toBe(401)
     const received = await ctx.request(
       `/internal${ctx.path}/gallery-commit`,
-      { actor: ctx.deliveryActor, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+      {
+        actor: ctx.deliveryActor,
+        input,
+        projectForChecks: null,
+        copyGeneration: plan.copyGeneration,
+      },
       { 'x-consumer-id': 'member-shell' },
     )
     expect(received.status).toBe(200)
@@ -62,7 +67,12 @@ describe('gallery submission as a section criterion', () => {
       if (plan.completed) throw new Error('Unexpected completion')
       const committed = await ctx.request(
         `/internal${ctx.path}/gallery-commit`,
-        { actor: ctx.deliveryActor, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+        {
+          actor: ctx.deliveryActor,
+          input,
+          projectForChecks: null,
+          copyGeneration: plan.copyGeneration,
+        },
         { 'x-consumer-id': 'member-shell' },
       )
       expect(committed.status).toBe(200)
@@ -174,7 +184,12 @@ describe('gallery submission as a section criterion', () => {
       (
         await ctx.request(
           `/internal${ctx.path}/gallery-commit`,
-          { actor: ctx.deliveryActor, input, projectForChecks: null, copyGeneration: plan.copyGeneration },
+          {
+            actor: ctx.deliveryActor,
+            input,
+            projectForChecks: null,
+            copyGeneration: plan.copyGeneration,
+          },
           { 'x-consumer-id': 'member-shell' },
         )
       ).status,

@@ -82,8 +82,7 @@ test('Study, área parental e impersonação não substituem a sessão administr
     { 'x-auth-impersonator-id': sid },
     { 'x-auth-user-role': 'customer' },
   ]
-  for (const changes of cases)
-    expect((await f.get(path, changes)).status).toBe(403)
+  for (const changes of cases) expect((await f.get(path, changes)).status).toBe(403)
   expect(f.calls).toHaveLength(0)
 })
 test('token, SID e namespace inválidos são recusados antes do serviço', async () => {

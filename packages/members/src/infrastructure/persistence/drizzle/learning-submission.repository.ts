@@ -1,6 +1,10 @@
-import { isGallerySubmission, isLessonCopySnapshot, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
-import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
+import {
+  isGallerySubmission,
+  isLessonCopySnapshot,
+  pintaLessonDeliveryForOwner,
+} from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { and, eq, sql } from 'drizzle-orm'
 import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import { isSubmissionBlockKind } from '../../../domain/course/lesson-block'
@@ -63,7 +67,10 @@ async function readAcceptedReceipt(
 }
 
 function captureSubmission(input: SaveLearningSubmission) {
-  const command = LearningSubmissionCommandSchema.parse({ ...input, project: copyStudioProjectJson(input.project) }),
+  const command = LearningSubmissionCommandSchema.parse({
+      ...input,
+      project: copyStudioProjectJson(input.project),
+    }),
     gallery = isLessonCopySnapshot(command.project) ? command.project : null
   if (gallery && (!gallery.copyGeneration || gallery.requestId !== command.id))
     throw new LearningConflictError()
@@ -106,7 +113,14 @@ export async function saveLearningSubmissionInTransaction(
   )
     throw new LessonNotFoundError('Atividade de entrega não encontrada.')
   if (block.contentRevision !== command.revision) throw new LearningConflictError()
-  if (gallery && (isGallerySubmission(gallery) ? gallery.tool !== block.kind : block.kind !== 'pinta' || !pintaLessonDeliveryForOwner(gallery, { userId: owner.userId, blockId: command.blockId }))) throw new LearningConflictError()
+  if (
+    gallery &&
+    (isGallerySubmission(gallery)
+      ? gallery.tool !== block.kind
+      : block.kind !== 'pinta' ||
+        !pintaLessonDeliveryForOwner(gallery, { userId: owner.userId, blockId: command.blockId }))
+  )
+    throw new LearningConflictError()
   await assertLearningLessonPublication(tx, command.lessonId, course, expected)
   const result = await writeStudioSubmission(
     tx,

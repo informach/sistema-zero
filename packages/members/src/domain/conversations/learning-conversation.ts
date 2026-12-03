@@ -3,10 +3,14 @@ import { LearningSubjectSchema } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 
 /** PostgreSQL char_length counts code points; the UTF-16 bound limits parser work first. */
-export const ConversationMessageBodySchema=z.string().max(16000).trim().refine(value=>{
-  const length=[...value].length
-  return length>=1&&length<=8000
-},'Escreva de 1 a 8000 caracteres.')
+export const ConversationMessageBodySchema = z
+  .string()
+  .max(16000)
+  .trim()
+  .refine((value) => {
+    const length = [...value].length
+    return length >= 1 && length <= 8000
+  }, 'Escreva de 1 a 8000 caracteres.')
 
 /** Presentation/operational scope, never an authorization or a substitute subject ID. */
 export const LearningConversationScopeSchema = z.strictObject({

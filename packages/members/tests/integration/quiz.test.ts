@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { falasDoQuiz } from '@sistemazero/core/learning/scene'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }

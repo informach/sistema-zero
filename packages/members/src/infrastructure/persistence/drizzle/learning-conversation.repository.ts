@@ -1,4 +1,3 @@
-import { withPrivateLearningStorage } from './private-learning-storage'
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -28,27 +27,35 @@ import { assertCanonicalConversationSource } from './conversation-source-control
 import type { Database } from './db'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   learningConversations as conversations,
-  learningConversationMessages as messages,
   courses,
+  learningConversationMessages as messages,
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Conversation = typeof conversations.$inferSelect
 
-export async function readLearningConversationCourseTitle(tx:Transaction,courseId:string|null){
-  if(courseId===null)return null
-  const [course]=await tx.select({title:courses.title}).from(courses).where(eq(courses.id,courseId))
-  return course?.title??null
+export async function readLearningConversationCourseTitle(
+  tx: Transaction,
+  courseId: string | null,
+) {
+  if (courseId === null) return null
+  const [course] = await tx
+    .select({ title: courses.title })
+    .from(courses)
+    .where(eq(courses.id, courseId))
+  return course?.title ?? null
 }
 
-function toView(row: Conversation, unread: boolean, courseTitle?: string|null) {
+function toView(row: Conversation, unread: boolean, courseTitle?: string | null) {
   return {
     id: row.id,
-    subject: row.subjectKind === 'learner_profile'
-      ? { kind: 'learner_profile' as const, profileId: row.subjectId }
-      : { kind: 'adult_account' as const, accountId: row.subjectId },
+    subject:
+      row.subjectKind === 'learner_profile'
+        ? { kind: 'learner_profile' as const, profileId: row.subjectId }
+        : { kind: 'adult_account' as const, accountId: row.subjectId },
     audience: row.audience,
     lastMessageSequence: row.lastMessageSequence,
     courseTitle,
@@ -322,10 +329,16 @@ export class DrizzleLearningConversationRepository implements LearningConversati
     const scope = LearningConversationScopeSchema.parse(scopeInput)
     return withLearningStorageRead(this.db, context, this.clock, async (tx, identity) => {
       await assertCanonicalConversationSource(tx)
-      return tx.$count(conversations, and(subjectWhere(identity, scope), sql`exists(
+      return tx.$count(
+        conversations,
+        and(
+          subjectWhere(identity, scope),
+          sql`exists(
         select 1 from ${messages} incoming where incoming.conversation_id=${conversations.id}
         and incoming.author_role='teacher' and incoming.sequence>${conversations.studentReadSequence}
-      )`))
+      )`,
+        ),
+      )
     })
   }
 
@@ -356,7 +369,9 @@ export class DrizzleLearningConversationRepository implements LearningConversati
           lastMessagePreview: sql<string | null>`left(${messages.body},140)`,
           lastMessageRole: messages.authorRole,
           messageCount: tx.$count(messages, eq(messages.conversationId, conversations.id)),
-          courseTitle:sql<string|null>`(select title from ${courses} course where course.id=${conversations.courseId})`,
+          courseTitle: sql<
+            string | null
+          >`(select title from ${courses} course where course.id=${conversations.courseId})`,
           unread: sql<boolean>`exists(${unreadMessages})`,
         })
         .from(conversations)
@@ -402,9 +417,11 @@ export class DrizzleLearningConversationRepository implements LearningConversati
     const scope = LearningConversationScopeSchema.parse(scopeInput),
       command = LearningConversationPostSchema.parse(structuredClone(commandInput)),
       metadata = LearningConversationMetadataSchema.parse(metadataInput)
-    return withPrivateLearningStorage(() => withLearningStorageWrite(this.db, context, this.clock, (tx, identity, at) =>
-      postLearningConversationInTransaction(tx, identity, scope, command, metadata, at),
-    ))
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(this.db, context, this.clock, (tx, identity, at) =>
+        postLearningConversationInTransaction(tx, identity, scope, command, metadata, at),
+      ),
+    )
   }
 
   async read(
@@ -431,7 +448,11 @@ export class DrizzleLearningConversationRepository implements LearningConversati
         )
         .limit(1)
       return {
-        conversation: toView(row, Boolean(unread),await readLearningConversationCourseTitle(tx,row.courseId)),
+        conversation: toView(
+          row,
+          Boolean(unread),
+          await readLearningConversationCourseTitle(tx, row.courseId),
+        ),
         ...(await readLearningConversationMessagePage(tx, id, before)),
       }
     })
@@ -464,7 +485,4 @@ export class DrizzleLearningConversationRepository implements LearningConversati
   }
 }
 
-export {
-  findOwned as findOwnedLearningConversation,
-  toView as toLearningConversationView,
-}
+export { findOwned as findOwnedLearningConversation, toView as toLearningConversationView }

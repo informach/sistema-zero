@@ -1,4 +1,3 @@
-import { nativeOwnGamificationFixture } from './fakes/native-own-gamification-fixture'
 import { randomUUID } from 'node:crypto'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import {
@@ -204,6 +203,7 @@ import {
   nativeCoordinates,
 } from './fakes/native-learning-in-memory'
 import { InMemoryLearningLessonAssetsReader } from './fakes/native-learning-lesson-assets'
+import { nativeOwnGamificationFixture } from './fakes/native-own-gamification-fixture'
 import { nativeOwnPersonaFixture } from './fakes/native-own-persona-fixture'
 import { InMemoryNativeSubmissionDelivery } from './fakes/native-submission-delivery'
 import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
@@ -1174,10 +1174,22 @@ export function buildApp(
           },
         },
       }),
-      ownGamification:nativeOwnGamificationFixture({clock,gamification,kids:kidsJourneyQuery,adult:adultJourney,
-        parents:parentControls,courses,entitlements,access:accessCheck,courseAccess:checkAccess,
-        progress:new InMemoryLearningCourseProgressReader(courses,progress,positions),live:liveLessonAccess,
-        community:hub,creators:kidsJourneySnapshots.owners,authority:opts.ownGamificationAuthority}),
+      ownGamification: nativeOwnGamificationFixture({
+        clock,
+        gamification,
+        kids: kidsJourneyQuery,
+        adult: adultJourney,
+        parents: parentControls,
+        courses,
+        entitlements,
+        access: accessCheck,
+        courseAccess: checkAccess,
+        progress: new InMemoryLearningCourseProgressReader(courses, progress, positions),
+        live: liveLessonAccess,
+        community: hub,
+        creators: kidsJourneySnapshots.owners,
+        authority: opts.ownGamificationAuthority,
+      }),
       persona: nativeOwnPersonaFixture({
         avatar,
         room,

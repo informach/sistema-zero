@@ -42,7 +42,17 @@ export class DrizzleSystemTeamConversationInboxReader implements SystemTeamConve
           and(c.broadcast_id is null or exists(select 1 from ${learningConversationMessages} incoming where incoming.conversation_id=c.id and incoming.author_role='student'))
           ${query.subject ? sql`and c.subject_kind=${query.subject.kind} and c.subject_id=${query.subject.kind === 'learner_profile' ? query.subject.profileId : query.subject.accountId}::uuid` : sql``}
           ${query.subjectId ? sql`and c.subject_id=${query.subjectId}::uuid` : sql``}
-          ${query.subjects ? sql`and (${sql.join(query.subjects.map(subject=>sql`(c.subject_kind=${subject.kind} and c.subject_id=${subject.kind==='learner_profile'?subject.profileId:subject.accountId}::uuid)`),sql` or `)})` : sql``}
+          ${
+            query.subjects
+              ? sql`and (${sql.join(
+                  query.subjects.map(
+                    (subject) =>
+                      sql`(c.subject_kind=${subject.kind} and c.subject_id=${subject.kind === 'learner_profile' ? subject.profileId : subject.accountId}::uuid)`,
+                  ),
+                  sql` or `,
+                )})`
+              : sql``
+          }
           ${query.workflowStatus ? sql`and c.workflow_status=${query.workflowStatus}` : sql``}
           ${query.contextType ? sql`and c.context_type=${query.contextType}` : sql``}
           ${query.courseId ? sql`and c.course_id=${query.courseId}::uuid` : sql``}

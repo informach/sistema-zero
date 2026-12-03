@@ -8,12 +8,22 @@ import { ResolvedLearnerStorageScopeSchema } from '@sistemazero/core/learning-id
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import type { LessonWithContent } from '../../src/domain/course/course'
 import type { CreationDraftState } from '../../src/domain/creations/creation'
+import { localDateSaoPaulo } from '../../src/domain/gamification/gamification'
+import {
+  lessonCompletionEvents,
+  quizPassedEvents,
+  sectionProjectEvents,
+} from '../../src/domain/gamification/learning-awards'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { sectionDraftWorkspaces } from '../../src/domain/learning/section-progress-calculation'
 import type { AvatarRepository } from '../../src/domain/ports/avatar-repository.port'
 import type { CertificateRepository } from '../../src/domain/ports/certificate-repository.port'
 import type { CourseRepository } from '../../src/domain/ports/course-repository.port'
 import type { CreationsRepository } from '../../src/domain/ports/creations-repository.port'
+import type {
+  AwardXpEventInput,
+  GamificationRepository,
+} from '../../src/domain/ports/gamification-repository.port'
 import type { LearningActivityRepository } from '../../src/domain/ports/learning-activity-repository.port'
 import type { LearningAppearanceReader } from '../../src/domain/ports/learning-appearance-reader.port'
 import type { LearningCourseProgressReader } from '../../src/domain/ports/learning-course-progress-reader.port'
@@ -39,19 +49,9 @@ import type { StudioLessonBindingRepository } from '../../src/domain/ports/studi
 import type { StudioSubmissionRepository } from '../../src/domain/ports/studio-submission-repository.port'
 import type { VideoPositionRepository } from '../../src/domain/ports/video-position-repository.port'
 import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
+import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
 import type { InMemoryProgressRepository, InMemoryQuizAttemptRepository } from './in-memory'
 import type { InMemoryLearningRepository } from './learning-in-memory'
-import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
-import type {
-  GamificationRepository,
-  AwardXpEventInput,
-} from '../../src/domain/ports/gamification-repository.port'
-import {
-  lessonCompletionEvents,
-  quizPassedEvents,
-  sectionProjectEvents,
-} from '../../src/domain/gamification/learning-awards'
-import { localDateSaoPaulo } from '../../src/domain/gamification/gamification'
 
 function nativeAward(
   context: LearningStorageContext,

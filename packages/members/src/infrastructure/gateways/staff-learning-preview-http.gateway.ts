@@ -12,7 +12,12 @@ export function createStaffLearningPreviewHttpGateway(options: {
   clock: () => Date
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
 }): StaffLearningPreviewAuthority {
-  if (!options.baseUrl?.trim() || !options.internalToken?.trim()) return { read: async () => { throw new LearningIdentityUnavailableError() } }
+  if (!options.baseUrl?.trim() || !options.internalToken?.trim())
+    return {
+      read: async () => {
+        throw new LearningIdentityUnavailableError()
+      },
+    }
   const url = new URL('/auth/internal/staff-learning-preview', options.baseUrl)
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('URL de prévia inválida.')
   return {

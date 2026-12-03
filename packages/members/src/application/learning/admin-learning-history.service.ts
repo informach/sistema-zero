@@ -1,7 +1,4 @@
-import { resolveAdminLearningInspection } from './resolve-admin-learning-inspection'
-import {
-  type AdminLearningInspectionRequest,
-} from '../../domain/learning/admin-learning-inspection'
+import type { AdminLearningInspectionRequest } from '../../domain/learning/admin-learning-inspection'
 import {
   AdminLearningHistoryFilterSchema,
   type AdminLearningHistoryReader,
@@ -9,6 +6,7 @@ import {
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
 import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
 import { toMemberCertificateView, toMemberRatingView } from '../mappers/admin-views'
+import { resolveAdminLearningInspection } from './resolve-admin-learning-inspection'
 
 /** Inspeção administrativa explícita; a identidade do operador nunca vira identidade do aluno. */
 export class AdminLearningHistoryService {

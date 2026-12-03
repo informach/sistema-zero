@@ -8,7 +8,7 @@ import {
   type SectionProgressView,
 } from '@sistemazero/core/learning'
 import { sceneSegmentAnswers } from '@sistemazero/core/learning/scene'
-import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 type Payload = {
   blocks: { id: string }[]
@@ -256,6 +256,8 @@ describe('section gates across HTTP and persistence', () => {
       })
     const submit = (snapshot: unknown = project) =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`, 'POST', {
+        operationId: randomUUID(),
+        revision: REVISION,
         project: snapshot,
       })
     expect((await discover(1)).status).toBe(423)
@@ -317,7 +319,8 @@ describe('section gates across HTTP and persistence', () => {
     section.completion.blockIds = [quizId]
     const attempt = async (answer: string) =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
-        operationId: randomUUID(), revision: await quizRevisionForTest(ctx.app, quizId),
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
         answers: { q: [answer] },
       })
     const wrong = await attempt('no')
@@ -536,7 +539,11 @@ describe('section gates across HTTP and persistence', () => {
     const response = await ctx.request(
       `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
       'POST',
-      { operationId: randomUUID(), revision: await quizRevisionForTest(ctx.app, quizId), answers: { q: ['yes'] } },
+      {
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
+        answers: { q: ['yes'] },
+      },
     )
     expect(response.status).toBe(423)
     expect(await response.text()).not.toContain('correctChoiceIds')
@@ -577,7 +584,8 @@ describe('section gates across HTTP and persistence', () => {
     expect((await json(ctx.read())).blocks.some((b) => b.id === quizId)).toBe(true)
     const answer = async () =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
-        operationId: randomUUID(), revision: await quizRevisionForTest(ctx.app, quizId),
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(ctx.app, quizId),
         answers: { q: ['prepare'] },
       })
     expect((await answer()).status).toBe(200)
@@ -623,6 +631,8 @@ describe('section gates across HTTP and persistence', () => {
     })
     const submit = () =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`, 'POST', {
+        operationId: randomUUID(),
+        revision: REVISION,
         project: { formatVersion: 2, name: 'Meu projeto', files: {} },
       })
     expect((await submit()).status).toBe(423)
@@ -700,7 +710,11 @@ describe('section gates across HTTP and persistence', () => {
         await ctx.request(
           `/lessons/${ctx.lessonId}/blocks/${projectId}/studio-submission`,
           'POST',
-          { project: { name: 'Meu projeto', files: {} } },
+          {
+            operationId: randomUUID(),
+            revision: REVISION,
+            project: { formatVersion: 2, name: 'Meu projeto', files: {} },
+          },
         )
       ).status,
     ).toBe(423)

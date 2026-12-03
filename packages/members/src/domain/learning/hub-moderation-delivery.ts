@@ -97,9 +97,12 @@ export class AcceptedHubModerationScope {
       lifecycle = captureLearningEventLifecycle(input.lifecycle, expected, input.clock),
       record = lifecycle.facts.records[0]
     if (record?.kind !== 'learner_profile') throw new HubModerationDeliveryUnavailableError()
-    if (record.profile?.status === 'active' && record.profile.admissionState !== 'ready' &&
+    if (
+      record.profile?.status === 'active' &&
+      record.profile.admissionState !== 'ready' &&
       record.profile.creatorAccountSnapshotId === subject.creatorAccountSnapshotId &&
-      record.profile.createdAt === subject.subjectCreatedAt)
+      record.profile.createdAt === subject.subjectCreatedAt
+    )
       throw new HubModerationDeliveryUnavailableError()
     const ended =
         record.profile?.status !== 'active' ||

@@ -108,7 +108,10 @@ function setup(
           'content-type': 'application/json',
           'x-auth-user-id': USER,
           ...(audience === 'kids'
-            ? { 'x-auth-account-id': headers['x-auth-user-id'] ?? USER, 'x-auth-kids-context': 'student' }
+            ? {
+                'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+                'x-auth-kids-context': 'student',
+              }
             : {}),
           ...headers,
         },

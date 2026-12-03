@@ -1584,7 +1584,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   }
 
   async claimMission(input: ClaimMissionInput): Promise<ClaimMissionResult> {
-    return this.db.transaction(tx => claimMissionInTransaction(tx, input, this.beforeSql))
+    return this.db.transaction((tx) => claimMissionInTransaction(tx, input, this.beforeSql))
   }
 
   async setVacation(
@@ -2035,7 +2035,7 @@ export async function claimMissionInTransaction(
   const saverBadges = coinsSaverBadgeSlugs(newLifetime)
   if (saverBadges.length > 0) {
     await beforeSql()
-  await tx
+    await tx
       .insert(userBadges)
       .values(
         saverBadges.map((slug) => ({
@@ -2055,8 +2055,13 @@ export async function claimMissionInTransaction(
 
 /** Upsert legado compartilhado; origem e lifecycle são qualificados pelo chamador. */
 export async function setVacationOn(
-  tx: Pick<Database, 'insert'>, userId: string, accountId: string, audience: CourseAudience,
-  from: string | null, to: string | null, now: Date,
+  tx: Pick<Database, 'insert'>,
+  userId: string,
+  accountId: string,
+  audience: CourseAudience,
+  from: string | null,
+  to: string | null,
+  now: Date,
   beforeSql: () => Promise<void> = async () => {},
 ): Promise<void> {
   // O perfil pode não existir ainda (criança que nunca pontuou querendo agendar férias):

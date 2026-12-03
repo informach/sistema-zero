@@ -50,7 +50,11 @@ export interface PlayCheckResult {
  * do hub, ~30s, cobre como rede de segurança se a notificação falhar).
  */
 export interface HubGateway {
-  canUseAdultShowcase?(userId: string, accountId: string, window?: {signal:AbortSignal}): Promise<boolean | null>
+  canUseAdultShowcase?(
+    userId: string,
+    accountId: string,
+    window?: { signal: AbortSignal },
+  ): Promise<boolean | null>
   /**
    * Sinaliza ao hub que o acesso do `userId` mudou (`event` = `grant`/`revoke`/…,
    * só para log/dedupe). **NUNCA lança** (implementações engolem erro/timeout).

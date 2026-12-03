@@ -120,7 +120,7 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
           project: lessonCarryoverProject({
             kind,
             project: saved?.project ?? null,
-          hasSubmission: saved !== null,
+            hasSubmission: saved !== null,
             owner: { userId: owner.userId, blockId: previous.blockId },
             initialProject:
               block.content.kind === 'studio'

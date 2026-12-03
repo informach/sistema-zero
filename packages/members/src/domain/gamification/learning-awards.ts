@@ -1,12 +1,12 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
+import type { LessonEvidence } from '@sistemazero/core/learning'
+import { z } from 'zod'
 import type { CourseAudience } from '../course/course'
 import type { AwardXpEventInput } from '../ports/gamification-repository.port'
 import { COIN_VALUES, quizPassedCoins } from './coins'
 import { quizPassedXp, XP_VALUES } from './gamification'
 import { objectiveExtraSourceId } from './source-id'
-import type { LessonEvidence } from '@sistemazero/core/learning'
-import { z } from 'zod'
 
 /** A avaliação é produzida no servidor; o mesmo snapshot alimenta evidência e prêmio. */
 export function sectionProjectEvents(
@@ -114,6 +114,12 @@ export function studioSubmittedEvents(blockId: string): AwardXpEventInput[] {
 
 /** Mesmo prêmio de baú da unidade; execução/posse são conferidas pelo chamador. */
 export function unitChestEvents(moduleId: string): AwardXpEventInput[] {
-  return [{ sourceType: 'unit_complete', sourceId: moduleId,
-    amount: XP_VALUES.UNIT_COMPLETE, coins: COIN_VALUES.UNIT_COMPLETE }]
+  return [
+    {
+      sourceType: 'unit_complete',
+      sourceId: moduleId,
+      amount: XP_VALUES.UNIT_COMPLETE,
+      coins: COIN_VALUES.UNIT_COMPLETE,
+    },
+  ]
 }

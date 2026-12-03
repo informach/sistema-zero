@@ -66,7 +66,8 @@ const failed = (promise: Promise<unknown>) =>
   )
 
 test('janela factual encerrada não reabre após retrocesso do relógio', () => {
-  const f = fixture(), scope = captureLearningEventLifecycle(f.facts, f.request, f.clock)
+  const f = fixture(),
+    scope = captureLearningEventLifecycle(f.facts, f.request, f.clock)
   f.set(f.base + 1000)
   expect(scope.assertCurrent).toThrow(LearningEventDeliveryLifecycleUnavailableError)
   f.set(f.base + 1)
@@ -76,19 +77,33 @@ test('janela factual encerrada não reabre após retrocesso do relógio', () => 
 test('redirecionamento real não transporta a credencial privada do Auth a outro host', async () => {
   const f = fixture()
   let destinationCalls = 0
-  const destination = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => {
-    destinationCalls++
-    return Response.json(f.facts)
-  } })
-  const source = Bun.serve({ hostname: '127.0.0.1', port: 0,
-    fetch: () => Response.redirect(new URL('/captura', destination.url).toString(), 307) })
+  const destination = Bun.serve({
+    hostname: '127.0.0.1',
+    port: 0,
+    fetch: () => {
+      destinationCalls++
+      return Response.json(f.facts)
+    },
+  })
+  const source = Bun.serve({
+    hostname: '127.0.0.1',
+    port: 0,
+    fetch: () => Response.redirect(new URL('/captura', destination.url).toString(), 307),
+  })
   try {
     const gateway = createLearningEventDeliveryLifecycleHttpGateway({
-      baseUrl: source.url.toString(), internalToken: 'synthetic-redirect-guard', clock: f.clock,
+      baseUrl: source.url.toString(),
+      internalToken: 'synthetic-redirect-guard',
+      clock: f.clock,
     })
-    expect(await failed(gateway.read(f.request))).toBeInstanceOf(LearningEventDeliveryLifecycleUnavailableError)
+    expect(await failed(gateway.read(f.request))).toBeInstanceOf(
+      LearningEventDeliveryLifecycleUnavailableError,
+    )
     expect(destinationCalls).toBe(0)
-  } finally { source.stop(true); destination.stop(true) }
+  } finally {
+    source.stop(true)
+    destination.stop(true)
+  }
 })
 
 test('fonte de eventos usa propósito próprio e preserva geração exata e namespaces com UUID igual', async () => {

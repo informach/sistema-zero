@@ -34,7 +34,6 @@ export function createLearningGalleryExecution(input: {
   regular: OwnRegularSessionAuthority
   studioSource: Pick<StudioGallerySourceService, 'load'>
   pintaSource: Pick<PintaLessonSourceService, 'load'>
-
 }): { gallery: LearningGalleryExecution; pintaDelivery: LearningPintaDeliveryExecution } {
   const { db, clock } = input,
     delivery = new DrizzleLearningSubmissionDeliveryRepository(db, clock),
@@ -58,7 +57,6 @@ export function createLearningGalleryExecution(input: {
         drafts: new DrizzleLearningLessonDraftReader(db, clock),
         submissions,
         delivery,
-
       }),
       studioSource: input.studioSource,
       pintaSource: input.pintaSource,

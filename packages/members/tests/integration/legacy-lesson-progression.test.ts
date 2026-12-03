@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection } from '@sistemazero/core/learning'
 import type { LessonDetailView } from '../../src/application/mappers/views'
-import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, quizRevisionForTest, seedSampleCourse } from '../helpers'
 
 function setup(studio = false, backfill = true) {
   const env = buildApp(),

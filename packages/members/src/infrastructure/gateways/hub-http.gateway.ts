@@ -48,7 +48,7 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
   const now = opts.now ?? (() => new Date())
 
   return {
-    async canUseAdultShowcase(userId: string, accountId: string, window?: {signal:AbortSignal}) {
+    async canUseAdultShowcase(userId: string, accountId: string, window?: { signal: AbortSignal }) {
       try {
         const path = '/hub/internal/adult-community-access'
         const rawBody = JSON.stringify({ userId, accountId })
@@ -62,7 +62,9 @@ export function createHubHttpGateway(opts: HubHttpGatewayOptions): HubGateway {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` },
           body: rawBody,
-          signal: window ? AbortSignal.any([window.signal,AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
+          signal: window
+            ? AbortSignal.any([window.signal, AbortSignal.timeout(timeoutMs)])
+            : AbortSignal.timeout(timeoutMs),
         })
         if (!response.ok) return null
         const body: unknown = await response.json()

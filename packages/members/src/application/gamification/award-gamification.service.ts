@@ -12,11 +12,11 @@ import {
   studioSubmittedEvents,
   unitChestEvents,
 } from '../../domain/gamification/learning-awards'
-import { avatarPartBuyEvents, roomItemBuyEvents } from '../../domain/gamification/persona-awards'
 import {
   clubeContributionEvents,
   muralCommentEvents,
 } from '../../domain/gamification/moderation-awards'
+import { avatarPartBuyEvents, roomItemBuyEvents } from '../../domain/gamification/persona-awards'
 import {
   studioActivityDaySourceId,
   studioPublishDaySourceId,

@@ -35,10 +35,10 @@ import type { GalleryCopyRepository } from '../../domain/ports/gallery-copy-repo
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
 import { stableJson } from '../../domain/shared/stable-json'
-import type { LessonDeliveryCourseAccess } from './lesson-delivery-protocol'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
 import type { SubmitStudioProjectService } from '../submit-studio-project/submit-studio-project.service'
 import type { LearningActor } from './learning.service'
+import type { LessonDeliveryCourseAccess } from './lesson-delivery-protocol'
 import type { SectionProgressionService } from './section-progression.service'
 import type { StudioGallerySourceService } from './studio-gallery-source.service'
 

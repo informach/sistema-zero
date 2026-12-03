@@ -1,16 +1,51 @@
 import { creationToolEnum } from './creation-tool.schema'
+
 export { creationToolEnum } from './creation-tool.schema'
-import { creationHistoryPlans, creationHistoryItems, creationHistoryDecisions, creationHistoryHeads, creationSourceOperations, creationSourceControls } from './creation-history.schema'
-export { creationHistoryPlans, creationHistoryItems, creationHistoryDecisions, creationHistoryHeads, creationSourceOperations, creationSourceControls } from './creation-history.schema'
+
+import {
+  creationHistoryDecisions,
+  creationHistoryHeads,
+  creationHistoryItems,
+  creationHistoryPlans,
+  creationSourceControls,
+  creationSourceOperations,
+} from './creation-history.schema'
+
+export {
+  creationHistoryDecisions,
+  creationHistoryHeads,
+  creationHistoryItems,
+  creationHistoryPlans,
+  creationSourceControls,
+  creationSourceOperations,
+} from './creation-history.schema'
+
+import {
+  creationSourceCutItems,
+  creationSourceCutOperations,
+  creationSourceCuts,
+  creationSourceImportObjects,
+} from './creation-source-cut.schema'
 import { creationSubjectGenerations } from './creation-subject-generation.schema'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
-import { creationSourceCuts, creationSourceCutItems, creationSourceCutOperations, creationSourceImportObjects } from './creation-source-cut.schema'
-export { creationSourceCuts, creationSourceCutItems, creationSourceCutOperations, creationSourceImportObjects } from './creation-source-cut.schema'
-import { lessonCreationIntents, learningLessonCreationObjects } from './lesson-creation-intent.schema'
+
+export {
+  creationSourceCutItems,
+  creationSourceCutOperations,
+  creationSourceCuts,
+  creationSourceImportObjects,
+} from './creation-source-cut.schema'
+
 import { learningMoldaObjects } from './canonical-molda-objects.schema'
+import {
+  learningLessonCreationObjects,
+  lessonCreationIntents,
+} from './lesson-creation-intent.schema'
 import * as pensaSubjectTables from './pensa-subject-schema'
+
 export { creationSubjectGenerations } from './creation-subject-generation.schema'
 export * from './pensa-subject-schema'
+
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
@@ -3060,7 +3095,6 @@ export const adultHelpTutorials = members.table(
 // `lesson-studio`/`lesson-pinta` (10/10/2026, `0100`): o rascunho do Estúdio e do Pinta DENTRO
 // da fase, um item por bloco.
 
-
 /**
  * Identidade imutável da chave física, separada da audiência histórica e do catálogo.
  * Não depende da sobrevivência do item: a compactação de uma lápide não libera seu sujeito.
@@ -3378,7 +3412,6 @@ function canonicalCreationOwnerFields() {
     accountId: uuid('creator_account_snapshot_id').notNull(),
   }
 }
-
 
 function creationGenerationForeignKey(
   name: string,
@@ -6769,7 +6802,9 @@ export const adultNamespacePurgeArtifacts = members.table(
 export { canonicalCreationRetirementReceipts } from './canonical-creation-retirement.schema'
 export { learningMoldaObjects } from './canonical-molda-objects.schema'
 export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'
-
+export {
+  learningLessonCreationObjects,
+  lessonCreationIntents,
+} from './lesson-creation-intent.schema'
 export { numberedCreationIntents } from './numbered-creation-intent.schema'
 export { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
-export { lessonCreationIntents, learningLessonCreationObjects } from './lesson-creation-intent.schema'

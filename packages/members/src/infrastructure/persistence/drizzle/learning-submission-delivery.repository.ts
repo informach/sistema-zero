@@ -5,13 +5,14 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { deterministicSourceId } from '../../../domain/gamification/source-id'
 import { studioSubmittedEvents } from '../../../domain/gamification/learning-awards'
+import { deterministicSourceId } from '../../../domain/gamification/source-id'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import {
   type LearningLessonPublication,
   LearningLessonPublicationSchema,
 } from '../../../domain/learning/lesson-publication'
+import { LearningSubmissionCommandSchema } from '../../../domain/learning/submission-command'
 import type {
   LearningSubmissionDeliveryCommand,
   LearningSubmissionDeliveryRepository,
@@ -31,10 +32,9 @@ import {
   readAcceptedLearningSubmissionReceipt,
   saveLearningSubmissionInTransaction,
 } from './learning-submission.repository'
+import { assertLearningSubmissionSource } from './learning-submission-source'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { lessonEvidence, lessons } from './schema'
-import { LearningSubmissionCommandSchema } from '../../../domain/learning/submission-command'
-import { assertLearningSubmissionSource } from './learning-submission-source'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 const markerSchema = z.strictObject({

@@ -141,7 +141,9 @@ describe('reconstrução privada do recibo por domínio', () => {
         ...row.record,
         after: {
           ...row.record.after,
-          tables: [{ ...row.record.after.tables[0], rowsDigest: 'd'.repeat(64) }],
+          tables: row.record.after.tables
+            .slice(0, 1)
+            .map((table) => ({ ...table, rowsDigest: 'd'.repeat(64) })),
         },
       },
       changedRow = {

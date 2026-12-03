@@ -7,7 +7,12 @@ import { createStudioRuntimeCatalog } from '@sistemazero/core/studio/runtime-cat
 import { PythonProjectCheckerService } from '../../src/application/studio/python-project-checker.service'
 import { createStudioRuntimeHosts } from '../../src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../src/domain/studio/runtime-policy'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import {
+  buildApp,
+  grantLifetime,
+  LEARNING_TEST_INTERNAL_TOKEN,
+  seedSampleCourse,
+} from '../helpers'
 import { galleryPythonSourceFixture, PNG } from './gallery-python-source'
 import { controlledPythonValidation } from './python-execution-evidence'
 
@@ -136,6 +141,14 @@ export async function pythonGalleryFixture(
     ).ok,
   ).toBe(true)
   const actor = { userId: GALLERY_TEST_USER, accountId: GALLERY_TEST_USER, privileged: false }
+  // The private commit receives the authenticated BFF claims of the same owner, never a bare
+  // {userId, accountId}. Auth revalidation of this session is qualified by the SQL/Auth probes.
+  const deliveryActor = {
+    kind: 'adult_account' as const,
+    accountId: GALLERY_TEST_USER,
+    sessionId: '00000000-0000-4000-8000-0000000051d2',
+    sessionExpiresAt: new Date(env.clockRef.now.getTime() + 60_000).toISOString(),
+  }
   const input = {
     requestId: randomUUID(),
     revision,
@@ -150,9 +163,13 @@ export async function pythonGalleryFixture(
         `http://localhost/members/internal/lessons/${lessonId}/blocks/${blockId}/gallery-commit`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json', 'x-consumer-id': 'member-shell' },
+          headers: {
+            'content-type': 'application/json',
+            'x-consumer-id': 'member-shell',
+            'x-internal-token': LEARNING_TEST_INTERNAL_TOKEN,
+          },
           body: JSON.stringify({
-            actor,
+            actor: deliveryActor,
             input,
             projectForChecks,
             copyGeneration: plan.copyGeneration,
@@ -164,6 +181,7 @@ export async function pythonGalleryFixture(
     ...env,
     source,
     actor,
+    deliveryActor,
     input,
     lessonId,
     blockId,

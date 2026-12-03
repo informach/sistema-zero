@@ -9,13 +9,13 @@ import type {
   SaveLearningSectionProgress,
 } from '../../../domain/ports/learning-section-progress-repository.port'
 import type { Database } from './db'
-import { withPrivateLearningStorage } from './private-learning-storage'
 import { awardLearningEvents } from './learning-award'
 import {
   assertLearningLessonPublication,
   withLearningLessonRead,
   withLearningLessonWrite,
 } from './learning-lesson-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import { readSectionProgress, writeSectionProgress } from './section-progress-store'
 
 /** Subject, catalogue, provenance and effect window are qualified in one transaction. */

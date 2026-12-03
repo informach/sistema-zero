@@ -190,9 +190,10 @@ export async function readSubjectDomainOriginOn(
     )
     .limit(2)
   context.assertCurrent()
-  if (!rows.length) return null
-  if (rows.length !== 1) throw new SubjectDomainOriginIntegrityError()
-  const result = decode(rows[0])
+  const [row, extra] = rows
+  if (!row) return null
+  if (extra) throw new SubjectDomainOriginIntegrityError()
+  const result = decode(row)
   if (canonicalJson(result.key) !== canonicalJson(key))
     throw new LearningSubjectClassificationRequiredError()
   return result
@@ -319,8 +320,8 @@ export async function readSubjectDomainOriginsOn(
         learningAudience(origin.key.identity.kind) === key.physicalAudience
       )
     })
-    if (matching.length !== 1) throw new LearningSubjectClassificationRequiredError()
-    const origin = matching[0]
+    const [origin, extra] = matching
+    if (!origin || extra) throw new LearningSubjectClassificationRequiredError()
     return {
       key,
       target: { identity: origin.key.identity, generationCreatedAt: origin.key.authCreatedAtUTC6 },
