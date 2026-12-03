@@ -1,8 +1,7 @@
 import type { LearnerStorageScopeRequest } from '@sistemazero/core/learning-identity'
-import { eq } from 'drizzle-orm'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import type { Database } from './db'
-import { familyAccounts, profileCreationIntents } from './schema'
+import { readLearnerCreationIntent, readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
 import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -26,26 +25,12 @@ export async function readLearnerLegacyOriginContext(
       )
     : null
   if (!scope) return null
-  await beforeRead(scope.validUntil)
-  const [intent] = await tx
-    .select({ creator: profileCreationIntents.userId })
-    .from(profileCreationIntents)
-    .where(eq(profileCreationIntents.profileId, actor.profileId))
-    .limit(1)
+  const intent = await readLearnerCreationIntent(tx, actor.profileId, () =>
+    beforeRead(scope.validUntil),
+  )
   if (intent && intent.creator !== scope.profile.accountUserId)
     throw new StudyAuthorityUnavailableError()
-  await beforeRead()
-  const [family] = scope.profile.familyId
-    ? await tx
-        .select({
-          familyId: familyAccounts.id,
-          legacyAccountId: familyAccounts.legacyOwnerUserId,
-          state: familyAccounts.state,
-        })
-        .from(familyAccounts)
-        .where(eq(familyAccounts.id, scope.profile.familyId))
-        .limit(1)
-    : []
+  const family = await readLearnerFamilyOrigin(tx, scope.profile.familyId, beforeRead)
   if (scope.profile.familyId && (!family || !['active', 'recovery_pending'].includes(family.state)))
     throw new StudyAuthorityUnavailableError()
   return {

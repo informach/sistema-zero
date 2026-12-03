@@ -39,7 +39,13 @@ export class AdultRemovalPeerService {
       confirmation.purposeHash !== command.expectedPurposeHash
     )
       throw new AdultRemovalPeerNotConfirmedError()
-    const { assertCurrent } = captureAdultRemovalPurpose(purpose, request, this.clock)
-    return this.repository.purge(command, assertCurrent)
+    const current = captureAdultRemovalPurpose(purpose, request, this.clock)
+    return this.repository.purge(command, {
+      request: current.facts.request,
+      purposeHash: confirmation.purposeHash,
+      checkedAt: current.facts.checkedAt,
+      validUntil: current.facts.validUntil,
+      assertCurrent: current.assertCurrent,
+    })
   }
 }

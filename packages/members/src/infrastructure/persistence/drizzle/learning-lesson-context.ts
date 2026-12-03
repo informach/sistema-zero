@@ -19,7 +19,12 @@ import { activeLessonBlocks, courses, lessons } from './schema'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Qualifies the physical lesson namespace, not a commercial permission to open that lesson. */
-async function readLessonCourse(tx: Transaction, lessonId: string) {
+async function readLessonCourse(
+  tx: Transaction,
+  lessonId: string,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
   const [course] = await tx
     .select({
       id: courses.id,
@@ -36,8 +41,13 @@ async function readLessonCourse(tx: Transaction, lessonId: string) {
   return course
 }
 
-async function lockLessonCourse(tx: Transaction, lessonId: string) {
-  const reference = await readLessonCourse(tx, lessonId)
+export async function lockLessonCourse(
+  tx: Transaction,
+  lessonId: string,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  const reference = await readLessonCourse(tx, lessonId, beforeSql)
+  await beforeSql()
   const [course] = await tx
     .select({
       id: courses.id,
@@ -51,7 +61,9 @@ async function lockLessonCourse(tx: Transaction, lessonId: string) {
     .for('share')
   if (!course) throw new LessonNotFoundError()
   // Match catalogue publication: course row -> structure advisory -> lesson row.
+  await beforeSql()
   await lockLessonStructureForLearning(tx, lessonId)
+  await beforeSql()
   const [lesson] = await tx
     .select({ courseId: lessons.courseId })
     .from(lessons)
@@ -62,7 +74,7 @@ async function lockLessonCourse(tx: Transaction, lessonId: string) {
   return course
 }
 
-function assertLessonSubject(
+export function assertLessonSubject(
   identity: LearningStorageIdentity,
   course: Awaited<ReturnType<typeof readLessonCourse>>,
 ) {
@@ -77,18 +89,22 @@ export async function assertLearningLessonPublication(
   lessonId: string,
   course: Awaited<ReturnType<typeof readLessonCourse>>,
   expected: LearningLessonPublication,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   if (!isCourseAccessible(course.status)) throw new CourseNotFoundError()
   if (course.id !== expected.courseId || course.modality !== expected.modality)
     throw new LearningConflictError()
+  await beforeSql()
   const [lesson] = await tx
     .select({ published: lessons.isPublished, archivedAt: lessons.archivedAt })
     .from(lessons)
     .where(eq(lessons.id, lessonId))
   if (!lesson?.published || lesson.archivedAt) throw new LessonNotFoundError()
+  await beforeSql()
   const structure = await readLessonStructure(tx, lessonId)
   if ((structure?.revision ?? null) !== expected.structureRevision)
     throw new LearningConflictError()
+  await beforeSql()
   const blocks = await tx
     .select({
       id: activeLessonBlocks.id,
@@ -147,6 +163,7 @@ export async function withLearningLessonWrite<T>(
     coordinates: ReturnType<typeof learningSubjectCoordinates>,
     at: Date,
     course: Awaited<ReturnType<typeof readLessonCourse>>,
+    identity: LearningStorageIdentity,
   ) => Promise<T>,
 ): Promise<T> {
   return withLearningStorageWrite(db, context, clock, async (tx, identity, at) => {
@@ -155,6 +172,6 @@ export async function withLearningLessonWrite<T>(
     assertLessonSubject(identity, course)
     await assertLearningFactProvenance(tx, identity, [lessonId])
     await bindLearningLessonSubject(tx, identity, lessonId, at)
-    return work(tx, learningSubjectCoordinates(identity), at, course)
+    return work(tx, learningSubjectCoordinates(identity), at, course, identity)
   })
 }

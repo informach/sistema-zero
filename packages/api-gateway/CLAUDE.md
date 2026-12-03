@@ -5,7 +5,11 @@
 `support-routing-routes.ts`: `members-help-requests-*` (criança), `members-parents-child-*`
 (responsável; o cancelamento é auditado), `members-admin-help-routing-summary` (equipe) e, no
 Helpdesk, `helpdesk-learner-protected-report` e `helpdesk-ticket-exclusions` (admin, auditado).
-`kids-access-policy.ts` libera ao estudante só o POST exato `/helpdesk/learner/protected-reports`.
+`kids-access-policy.ts` libera ao estudante os POSTs exatos `/helpdesk/learner/protected-reports`
+e `/helpdesk/protected-hub-reports`; a fila e o portal adulto continuam bloqueados.
+As rotas públicas de denúncia de tópico/comentário encaminham ao Helpdesk. A fonte
+`/hub/internal/protected-report-target` aceita somente HMAC do consumer `helpdesk`, sem JWT;
+o corpo nunca contém o motivo do relato.
 Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 
 ## Bibliotecas de atividades (P1-10, 02/12/2026)

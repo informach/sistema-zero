@@ -1,83 +1,41 @@
 import {
-  AccessDeniedError,
-  ChannelNotFoundError,
-  ThreadNotFoundError,
-} from '../../domain/hub-errors'
-import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
-import type {
-  ModeratableTarget,
-  ModerationRepository,
-} from '../../domain/ports/moderation-repository.port'
-import type { ThreadRepository } from '../../domain/ports/thread-repository.port'
+  type ProtectedHubTargetRequest,
+  ProtectedHubTargetSourceSchema,
+} from '@sistemazero/helpdesk-contracts/protected-reports'
+import { AccessDeniedError, ThreadNotFoundError } from '../../domain/hub-errors'
+import { hubSubjectSnapshot } from '../../domain/identity/hub-general-context'
+import type { ProtectedReportTargetReader } from '../../domain/ports/protected-report-target.port'
+import { ProtectedReportUnavailableError } from '../../domain/protected-report-errors'
 import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
+import { requireHubGeneralActor } from '../access/general-actor'
 
-/** Denúncia de conteúdo pelo aluno (alimenta a fila de denúncias do admin). */
+/** Só fornece evidência privada do alvo. O relato e seu caso pertencem ao Helpdesk. */
 export class ReportService {
   constructor(
-    private readonly read: CommunityReadRepository,
     private readonly access: AccessResolutionService,
-    private readonly threads: ThreadRepository,
-    private readonly mod: ModerationRepository,
-    private readonly clock: () => Date,
+    private readonly targets: ProtectedReportTargetReader,
   ) {}
 
-  async report(
-    actor: Actor,
-    target: ModeratableTarget,
-    targetId: string,
-    reason: string,
-  ): Promise<{ ok: true }> {
-    const space = await this.resolveSpaceWithAccess(actor, target, targetId)
-    await this.mod.createReport({
-      targetType: target,
-      targetId,
-      spaceId: space.id,
-      expectedChannelId: space.channelId,
-      spaceAudience: space.audience,
-      reporterId: actor.userId,
-      reporterAccountId: actor.accountId,
-      reporterDisplayName: actor.displayName,
-      reason,
-      now: this.clock(),
-    })
-    return { ok: true }
-  }
-
-  /** Resolve o servidor do alvo, garantindo acesso ao canal e visibilidade do alvo. */
-  private async resolveSpaceWithAccess(
-    actor: Actor,
-    target: ModeratableTarget,
-    targetId: string,
-  ): Promise<{ id: string; audience: 'adult' | 'kids'; channelId: string }> {
-    const { channelId, authorIds } =
-      target === 'thread' ? await this.threadTarget(targetId) : await this.commentTarget(targetId)
-    const channel = await this.read.findActiveChannelById(channelId)
-    if (!channel) throw new ChannelNotFoundError()
-    const space = await this.read.findActiveSpaceById(channel.spaceId)
-    if (!space) throw new ChannelNotFoundError()
-    if (!(await this.access.canAccessChannel(actor, space, channel))) throw new AccessDeniedError()
-    // Clínica (lote 17): o conteúdo de quem deixou de participar não existe para os outros.
-    for (const authorId of authorIds)
-      if (!(await this.access.isAuthorVisible(actor, space, authorId)))
+  async source(actor: Actor, request: ProtectedHubTargetRequest) {
+    const context = requireHubGeneralActor(actor)
+    if (JSON.stringify(actor.learningActor) !== JSON.stringify(request.actor))
+      throw new ProtectedReportUnavailableError()
+    const target = await this.targets.read(context, request.target)
+    if (!(await this.access.canAccessChannel(actor, target.space, target.channel)))
+      throw new AccessDeniedError()
+    for (const author of target.visibleAuthors)
+      if (!(await this.access.isAuthorVisible(actor, target.space, author)))
         throw new ThreadNotFoundError()
-    return { id: space.id, audience: space.audience, channelId }
-  }
-
-  private async threadTarget(id: string) {
-    const thread = await this.requireThread(id)
-    return { channelId: thread.channelId, authorIds: [thread.authorId] }
-  }
-
-  private async commentTarget(commentId: string) {
-    const comment = await this.threads.findCommentById(commentId)
-    if (!comment) throw new ThreadNotFoundError()
-    const thread = await this.requireThread(comment.threadId)
-    return { channelId: thread.channelId, authorIds: [thread.authorId, comment.authorId] }
-  }
-
-  private async requireThread(id: string) {
-    const thread = await this.threads.findThreadById(id)
-    if (!thread) throw new ThreadNotFoundError()
-    return thread
+    context.assertCurrent()
+    const answer = ProtectedHubTargetSourceSchema.parse({
+      source: 'hub-protected-report-target-v1',
+      request,
+      reporter: hubSubjectSnapshot(context),
+      evidence: target.evidence,
+      checkedAt: context.checkedAt,
+      validUntil: context.validUntil,
+    })
+    context.assertCurrent()
+    return answer
   }
 }

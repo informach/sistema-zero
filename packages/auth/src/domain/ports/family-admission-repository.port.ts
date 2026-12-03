@@ -2,10 +2,10 @@ import type { VerifiedActor } from '@sistemazero/core/family-identity'
 import type {
   FamilyAdmissionChangeCommand,
   FamilyAdmissionView,
-  FamilyLearnerMaterializationReceipt,
   ProfileCapacityCancellation,
   ProfileCapacityReservation,
 } from '@sistemazero/core/profile-admission'
+import type { LearnerMaterializationV2Receipt as FamilyLearnerMaterializationReceipt } from '@sistemazero/core/profile-admission/materialization-v2'
 import type { FamilyAdmissionFailure, FamilyAdmissionJob } from '../profile/family-admission'
 
 export interface FamilyAdmissionRepository {

@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import {
   AI_DISCLOSURE,
   AiTransparencyNotice,
@@ -13,40 +15,33 @@ import { ParentSubscriptions, PurchaseHistory } from '../src/app/pais/_component
 import type { ChildrenStats } from '../src/app/pais/_components/use-children-stats'
 import { WeeklyReportToggle } from '../src/app/pais/_components/weekly-report-toggle'
 import { HelpContent } from '../src/app/pais/ajuda/help-content'
-import type { ChildDashboardView, MySubscriptionView, PaymentView } from '../src/lib/types'
+import type { MySubscriptionView, PaymentView } from '../src/lib/types'
 
 const originalFetch = globalThis.fetch
+const originalUrl = window.location.href
+function setBrowserUrl(url: string) {
+  if (
+    !('happyDOM' in window) ||
+    !window.happyDOM ||
+    typeof window.happyDOM !== 'object' ||
+    !('setURL' in window.happyDOM) ||
+    typeof window.happyDOM.setURL !== 'function'
+  )
+    throw new Error('Janela do navegador de teste ausente.')
+  window.happyDOM.setURL(url)
+}
 
-const child: ChildDashboardView = {
-  profileId: 'profile-1',
-  name: 'Lia',
-  avatarUrl: null,
-  xp: 480,
-  streak: { current: 4, best: 8 },
-  badgesCount: 3,
-  coursesInProgress: 2,
-  coursesCompleted: 1,
-  projectsCount: 5,
-  submissionsCount: 5,
-  rankingPosition: 7,
+const profileId = '11111111-1111-4111-8111-111111111111'
+const child: ParentDashboard = {
+  ...parentDashboardFixture(profileId),
+  gamification: { state: 'recorded', xp: 480, streak: { current: 4, best: 8 } },
+  counts: { badges: 3, coursesInProgress: 2, coursesCompleted: 1, submissions: 5 },
   week: {
     xpEarned: 80,
     lessonsCompleted: 2,
     quizzesPassed: 1,
     badgesUnlocked: 1,
-    projectsSubmitted: 1,
     submissionsSubmitted: 1,
-  },
-  games: [{ title: 'Corre Dino', playId: 'play-1', publishedAt: '2026-10-09T12:00:00.000Z' }],
-  career: {
-    level: 'coder',
-    nextLevel: 'hacker',
-    pendingPublications: [{ courseSlug: 'cade', title: 'Cadê Todo Mundo?' }],
-    tools: [
-      { id: 'estudio-completo', owned: true, state: 'available', requiredLevel: 'coder' },
-      { id: 'pensa', owned: true, state: 'career-locked', requiredLevel: 'hacker' },
-      { id: 'molda', owned: false, state: 'not-included', requiredLevel: 'explorer' },
-    ],
   },
 }
 
@@ -96,31 +91,65 @@ function installFetch(handler: (path: string, method: string, init?: RequestInit
 
 afterEach(() => {
   globalThis.fetch = originalFetch
+  setBrowserUrl(originalUrl)
 })
 
 describe('o progresso de uma criança', () => {
-  test('mostra a semana, a jornada, as ferramentas e o cartão do jogo', () => {
-    render(<ChildProgress profileId="profile-1" stats={{ state: 'ready', children: [child] }} />)
-    const week = screen.getByRole('region', { name: 'Esta semana' })
-    expect(within(week).getByText('+80')).toBeTruthy()
-    expect(within(week).getByText('aulas concluídas')).toBeTruthy()
-    expect(within(week).getByText('Corre Dino')).toBeTruthy()
-    // O cartão monta o endereço absoluto do jogo a partir da origem da página.
-    ;(window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL(
-      'https://kids.test/pais/acompanhamento',
+  test('jogos indisponíveis não viram zero e os extras não consultados são explícitos', async () => {
+    installFetch(() => Response.json({}, { status: 503 }))
+    render(
+      <ChildProgress
+        profileId={profileId}
+        name="Lia"
+        stats={{ state: 'ready', children: [child] }}
+      />,
     )
-    fireEvent.click(within(week).getByRole('button', { name: /Cartão do jogo/ }))
-    expect(screen.getByRole('dialog')).toBeTruthy()
-
-    const journey = screen.getByRole('region', { name: 'Jornada do Criador' })
-    expect(within(journey).getByText('Cadê Todo Mundo?')).toBeTruthy()
-    const tools = screen.getByRole('region', { name: 'Ferramentas' })
-    expect(within(tools).getByText('Liberado')).toBeTruthy()
-    expect(within(tools).getByText(/^Libera no /)).toBeTruthy()
-    expect(within(tools).getByText('Não incluído na conta')).toBeTruthy()
+    const week = screen.getByRole('region', { name: 'Esta semana' })
+    expect(within(week).getByText('80')).toBeTruthy()
+    expect(within(week).getByText('Aulas concluídas')).toBeTruthy()
+    expect(await screen.findByText('Não foi possível consultar os jogos agora.')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Ferramentas, ranking e publicações pendentes não foram consultados neste resumo.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText('0 jogos publicados')).toBeNull()
+    expect(screen.getByRole('region', { name: 'Jornada do Criador' })).toBeTruthy()
     const totals = screen.getByRole('region', { name: 'No total' })
-    expect(within(totals).getByText('7º lugar')).toBeTruthy()
-    expect(within(totals).getByText('4 (recorde 8)')).toBeTruthy()
+    expect(within(totals).getByText('480')).toBeTruthy()
+    expect(within(totals).getByText('4')).toBeTruthy()
+    expect(within(totals).getByText('8')).toBeTruthy()
+  })
+
+  test('XP não registrado não é zero e cartão conserva o jogo factual do canal parental', async () => {
+    setBrowserUrl('https://kids.test/pais/acompanhamento')
+    installFetch(() =>
+      Response.json({
+        profileId,
+        state: 'available',
+        games: [
+          {
+            id: '22222222-2222-4222-8222-222222222222',
+            title: 'Corre Dino',
+            playId: 'play-1',
+            publishedAt: '2026-12-03T12:00:00Z',
+          },
+        ],
+        nextCursor: null,
+      }),
+    )
+    render(
+      <ChildProgress
+        profileId={profileId}
+        stats={{ state: 'ready', children: [parentDashboardFixture(profileId)] }}
+      />,
+    )
+    expect(screen.getByText('XP e dias seguidos ainda não têm registro neste perfil.')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'No total' })).queryByText('XP')).toBeNull()
+    const games = screen.getByRole('region', { name: 'Jogos publicados nesta semana' })
+    expect(await within(games).findByRole('link', { name: 'Corre Dino' })).toBeTruthy()
+    fireEvent.click(within(games).getByRole('button', { name: /Cartão do jogo/ }))
+    expect(screen.getByRole('dialog')).toBeTruthy()
   })
 
   // O e-mail semanal manda desligar o resumo no Acompanhamento: o interruptor não pode depender
@@ -134,19 +163,23 @@ describe('o progresso de uma criança', () => {
       { state: 'ready', children: [child] },
     ]
     for (const stats of estados) {
-      const view = render(<ChildProgress profileId="profile-1" stats={stats} aside={aside} />)
+      const view = render(<ChildProgress profileId={profileId} stats={stats} aside={aside} />)
       expect(screen.getByText('interruptor do resumo')).toBeTruthy()
       view.unmount()
     }
   })
 
   test('falha da consulta oferece tentar de novo; criança sem dados ganha um recado', () => {
-    const failed = render(<ChildProgress profileId="profile-1" stats={{ state: 'failed' }} />)
-    expect(screen.getByText('Não conseguimos consultar o acompanhamento')).toBeTruthy()
+    const failed = render(<ChildProgress profileId={profileId} stats={{ state: 'failed' }} />)
+    expect(
+      screen.getByText('Não foi possível abrir o acompanhamento agora. Tente novamente.'),
+    ).toBeTruthy()
     expect(screen.getByRole('button', { name: /Tentar de novo/ })).toBeTruthy()
     failed.unmount()
     render(<ChildProgress profileId="outra" stats={{ state: 'ready', children: [child] }} />)
-    expect(screen.getByText(/O acompanhamento aparece quando a criança começa/)).toBeTruthy()
+    expect(
+      screen.getByText('Não foi possível abrir o acompanhamento agora. Tente novamente.'),
+    ).toBeTruthy()
   })
 })
 

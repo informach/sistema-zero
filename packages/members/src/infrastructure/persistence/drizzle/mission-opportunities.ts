@@ -9,6 +9,7 @@ export async function contentMissionOpportunities(
   userId: string,
   audience: CourseAudience,
   courseSlugs: string[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<Map<MissionGoalType, number>> {
   const result = new Map<MissionGoalType, number>()
   for (const goal of [
@@ -21,6 +22,7 @@ export async function contentMissionOpportunities(
   ] as const)
     result.set(goal, 0)
   if (!courseSlugs.length) return result
+  await beforeSql()
   const rows = await db.execute<{ goal: MissionGoalType; remaining: string }>(sql`
     with accessible as (
       select id, sequential_lock from members.courses

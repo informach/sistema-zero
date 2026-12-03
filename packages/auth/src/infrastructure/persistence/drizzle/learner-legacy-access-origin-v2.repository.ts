@@ -4,13 +4,12 @@ import {
   type LearnerLegacyAccessOriginV2Scope,
   LearnerLegacyAccessOriginV2ScopeSchema,
 } from '@sistemazero/core/learning-identity/legacy-access-origin-v2'
-import { and, eq, isNull, notExists, sql } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import type { LearnerLegacyAccessOriginV2Repository } from '../../../domain/ports/learner-legacy-access-origin-v2.port'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import type { Database } from './db'
 import { readLearnerLegacyOriginContext } from './learner-legacy-access-origin-context'
-import { legacyProfileRegistrationPredicate } from './legacy-profile-read'
-import { profiles, userDeletionReceipts, users } from './schema'
+import { readLegacyPrivateRegistration } from './learner-legacy-origin-facts'
 
 /** Financial provenance only. Global Auth account fences apply to the private current actor; not to a family's historical payer. */
 export class DrizzleLearnerLegacyAccessOriginV2Repository
@@ -61,26 +60,12 @@ export class DrizzleLearnerLegacyAccessOriginV2Repository
               familyId: facts.family.familyId,
             }
           else if (facts && request.actor.userId === facts.identity.creatorAccountSnapshotId) {
-            await beforeRead()
-            const [qualified] = await tx
-              .select({ id: profiles.id })
-              .from(profiles)
-              .innerJoin(users, eq(users.id, profiles.accountUserId))
-              .where(
-                and(
-                  eq(profiles.id, request.actor.profileId),
-                  eq(profiles.accountUserId, request.actor.userId),
-                  isNull(profiles.familyId),
-                  legacyProfileRegistrationPredicate(false),
-                  notExists(
-                    tx
-                      .select({ id: userDeletionReceipts.userId })
-                      .from(userDeletionReceipts)
-                      .where(eq(userDeletionReceipts.userId, users.id)),
-                  ),
-                ),
-              )
-              .limit(1)
+            const qualified = await readLegacyPrivateRegistration(
+              tx,
+              request.actor.profileId,
+              request.actor.userId,
+              beforeRead,
+            )
             assertCurrent()
             if (qualified)
               financialOrigin = { kind: 'legacy_private', accountId: request.actor.userId }

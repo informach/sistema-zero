@@ -469,3 +469,40 @@ pessoa (sem criança, responsável ou Área dos pais), pelo `templates:seed` do 
 com UTM. Enquanto o seed não roda, o funil cai em `welcome`/`new-access` (404 `TEMPLATE_NOT_FOUND`); o
 members não tem reserva e o envio falha e é tentado de novo no ciclo seguinte. Teste:
 `tests/challenge-adult-copy.test.ts` (contrato, canais, botões, segunda pessoa e Light Copy na fonte).
+
+
+## Aceitação privada do relatório parental (P1-02, 03/12/2026)
+
+Unidade preparada: `AcceptParentReportService`, porta de autoridade de finalidade fixa e
+`DrizzleMessageRepository.createQualifiedWeekly/findQualifiedWeekly`. A integração do produtor
+Members/Auth, Gateway e cron é um gate separado; dublê não qualifica a fonte real.
+
+`POST /messaging/parent-reports/accept` recebe ParentReportAcceptRequest do Core e retorna202
+recibo `accepted` (não sent/delivered). `POST /messaging/parent-reports/status` recebe locator
+`{guardian:{accountId,generationCreatedAt},weekKey}`. Exige token interno e consumer members;
+recusa Authorization, x-auth-*, query e aliases com barra. Cache privado/no-store é restrito aos
+paths canônicos. O aceite admite1MiB (Core constante compartilhada), sem mudar64KiB genérico.
+
+Chave lógica é por responsável+geração UTC6+semanaSP. Primeiro aceite vence; payload/escopo
+conflitante retorna409. Status not_found não prova ausência de outro POST em voo: outro candidato
+atualmente qualificado pode disputar o primeiro aceite, mas somente um Message/outbox é gravado;
+409 deve consultar o vencedor pelo locator, sem atribuí-lo ao hash do perdedor. Semana encerrada
+retorna410 sem abrir admissão antiga; histórico não retido não permite reenviar. Não há ledger
+perpétuo. Generic send só admite replay factual de weekly-report existente; novo envio exige a
+borda qualificada, inclusive tombstone genérico novo não contorna a política.
+
+Messaging0004 adiciona somente JSONB nullable `messages.parent_report_acceptance`, privado,
+sem dados pessoais/texto duplicados no evento ou MessageView. Custom0005 protege contexto/payload
+imutáveis e usa constraint diferida/clock_timestamp para aceite NOVO até o fechamento da TX.
+Update do worker após prazo não repete autoridade. Source RPC é foraTX; original2s e fim de semana
+só estreitam. acceptedAt é expressão DB no INSERT. Message/context/outbox reverte integralmente.
+
+Retenção terminal preserva qualificado até o fim da admissão mesmo com MESSAGES_RETENTION_DAYS=1;
+demais mensagens mantêm política existente. Contexto malformado não vira registro ausente nem é
+expurgado por inferência. Weekly V1 sem contexto é preservado conservadoramente na semana atual,
+sem classificar destinatário/geração como V2.
+
+Provas: `tests/unit/weekly-report-generic.test.ts`, `tests/unit/parent-report-acceptance.test.ts`,
+`tests/integration/parent-report-acceptance.test.ts`, `tests/db/parent-report-acceptance.test.ts`.
+O SQL cria/migra/apaga só GUID messaging_parent_test_*, usa TEST_DATABASE_URL local para servidor
+e falha se MESSAGING_PARENT_REPORT_TEST_REQUIRED=1 sem DSN. Não envia a provedor real.

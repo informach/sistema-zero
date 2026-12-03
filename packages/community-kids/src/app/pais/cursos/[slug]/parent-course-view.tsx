@@ -57,9 +57,11 @@ function minutesLabel(minutes: number | null | undefined): string | null {
 export function ParentCourseView({
   parentName,
   course,
+  accessPeriod,
 }: {
   parentName?: string
   course: CourseDetailView
+  accessPeriod?: string | null
 }) {
   const numbers = lessonNumbers(course.modules)
   const next = nextLessonOf(course)
@@ -85,6 +87,7 @@ export function ParentCourseView({
             {totalMinutes ? ` · cerca de ${totalMinutes} min` : ''}
           </span>
           <h1 className="sz-display text-[2.25rem] leading-tight">{course.title}</h1>
+          {accessPeriod ? <p className="text-sm text-muted-foreground">{accessPeriod}</p> : null}
           {course.subtitle ? <p className="text-[1.0625rem]">{course.subtitle}</p> : null}
           {course.description ? (
             <p className="whitespace-pre-line text-muted-foreground text-sm">

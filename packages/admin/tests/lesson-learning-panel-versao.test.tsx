@@ -90,9 +90,7 @@ async function abrir(report: LessonLearningReport) {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  await act(async () =>
-    root.render(<LessonLearningPanel lessonId="lesson" userId="child" accountId="account" />),
-  )
+  await act(async () => root.render(<LessonLearningPanel conversationId="conversation" />))
   await act(async () => container.querySelector('button')!.click())
   return {
     texto: container.textContent ?? '',

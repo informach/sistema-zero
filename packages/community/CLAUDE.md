@@ -1157,3 +1157,22 @@ O item do menu continua pela liberação do serviço (`ARQUIPELAGO_PUBLICOS`). L
 ## Minijogos aprovados do Arquipélago (29/10/2026)
 
 As rotas GET /api/arquipelago/minijogos e /:id usam o mesmo repasse do member-shell que o Kids. A conta adulta abre somente suas cópias aprovadas. Player e autorização continuam compartilhados.
+
+
+## P1-02 E6/E7 — curso nativo, prévia e certificados próprios (02/12/2026)
+
+- `getMyCourse[Readonly]` retorna `NativeCourseDetailView`: `study` conserva os fatos reais;
+  `content_preview` tem metadados e progresso nulo. Páginas de curso/aula distinguem os modos
+  antes de consultar avatar/perfil/gamificação. Retomada usa `studyCourseOf`, sem progresso fictício.
+- `LessonContentPreview` remove explicitamente o contexto de estudo. `LessonContentLocation`
+  fornece só curso/aula para materiais e e-books: o BFF autoriza cada leitura com fonte atual;
+  nenhuma evidência de aluno é enviada. Autoria isolada continua sem URL protegida.
+- `CertificateStateView` também distingue estudo/prévia. Já emitido baixa por ID com GET;
+  uma emissão nova usa POST idempotente e relê o estado real depois do PDF. A lista própria
+  `/certificados` (e `/pais/certificados` no Kids) independe da licença atual do curso.
+- Cursor da lista preserva UTC6; pendência de classificação não vira ausência. Corpo público
+  não recebe `readReceipt`. Downloads/ACKs tardios são ignorados após troca de alvo/sessão.
+- Conferência dirigida: `native-course-pages`, `native-course-presentation`,
+  `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
+  São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
+  Não representam aceite/deploy de P1-02 nem substituem os checks remotos.

@@ -1,0 +1,130 @@
+import { Sha256Schema } from '@sistemazero/core/contracts'
+import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
+import { z } from 'zod'
+import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
+import { OwnParentLessonCreationOrigin } from './own-parent-lesson-creation-origin'
+
+/** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
+export class LearningCreationContext {
+  #source: CurrentLearningActorContext | OwnParentLessonCreationOrigin
+  #clock: () => Date
+  #deadline: number
+  #last: number
+  #closed = false
+  #restrictions: (() => number)[] = []
+  private constructor(
+    source: CurrentLearningActorContext | OwnParentLessonCreationOrigin,
+    clock: () => Date,
+  ) {
+    this.#source = source
+    this.#clock = clock
+    this.#last = source.assertCurrent()
+    this.#deadline = Date.parse(source.validUntil)
+    z.iso.datetime({ precision: 6 }).parse(source.generationCreatedAt)
+    Sha256Schema.parse(source.frameHash)
+    this.assertCurrent()
+  }
+  static capture(source: CurrentLearningActorContext, clock: () => Date) {
+    if (source instanceof OwnParentLessonCreationOrigin)
+      throw new LearningIdentityUnavailableError()
+    return new LearningCreationContext(source, clock)
+  }
+  static captureOwnParent(source: OwnParentLessonCreationOrigin, clock: () => Date) {
+    if (!(source instanceof OwnParentLessonCreationOrigin))
+      throw new LearningIdentityUnavailableError()
+    return new LearningCreationContext(source, clock)
+  }
+  assertCurrent() {
+    try {
+      for (const guard of this.#restrictions) guard()
+      this.#source.assertCurrent()
+      const now = this.#clock().getTime()
+      this.#deadline = Math.min(this.#deadline, Date.parse(this.#source.validUntil))
+      if (this.#closed || !Number.isFinite(now) || now < this.#last || now >= this.#deadline)
+        throw new LearningIdentityUnavailableError()
+      this.#last = now
+      for (const guard of this.#restrictions) guard()
+      return now
+    } catch (error) {
+      this.#closed = true
+      throw error
+    }
+  }
+  /** Só reduz a janela pelo prazo comercial real; jamais cria/renova autoridade. */
+  restrictUntil(validUntil: string) {
+    const end = Date.parse(z.iso.datetime().parse(validUntil))
+    this.#deadline = Math.min(this.#deadline, end)
+    this.assertCurrent()
+  }
+  /** Só estreita: não concede licença, reserva ou identidade de aula a um contexto FREE. */
+  restrictBy(authority: { readonly validUntil: string; assertCurrent(): number }) {
+    try {
+      const deadline = Date.parse(z.iso.datetime().parse(authority.validUntil)),
+        guard = authority.assertCurrent.bind(authority)
+      this.#deadline = Math.min(this.#deadline, deadline)
+      this.#restrictions.push(guard)
+      this.assertCurrent()
+    } catch (error) {
+      this.#closed = true
+      throw error
+    }
+  }
+  get identity() {
+    return this.#source.identity
+  }
+  get authCreatedAtUTC6() {
+    return this.#source.generationCreatedAt
+  }
+  get sourceFrameSha256() {
+    return this.#source.frameHash
+  }
+  /** A finalidade nominal original acompanha a prova; um arquivo parental não qualifica XP. */
+  get originSourceKind() {
+    this.assertCurrent()
+    return this.#source instanceof OwnParentLessonCreationOrigin
+      ? ('own_parent_lesson_creation_v1' as const)
+      : ('current_learning_actor' as const)
+  }
+  get financialOrigin() {
+    return this.#source.financialOrigin
+  }
+  get currentRole() {
+    return this.#source.currentRole
+  }
+  get validUntil() {
+    this.assertCurrent()
+    return new Date(this.#deadline).toISOString()
+  }
+  get storage() {
+    this.assertCurrent()
+    if (this.#source instanceof OwnParentLessonCreationOrigin) {
+      return LearningStorageContextSchema.parse({
+        ...this.#source.storage,
+        executionWindow: {
+          checkedAt: this.#source.checkedAt,
+          validUntil: new Date(this.#deadline).toISOString(),
+        },
+      })
+    }
+    const frame = this.#source.frames,
+      executionWindow = {
+        checkedAt: this.#source.checkedAt,
+        validUntil: new Date(this.#deadline).toISOString(),
+      }
+    if (this.#source.kind === 'learner_profile') {
+      if (frame.kind !== 'learner_profile') throw new LearningIdentityUnavailableError()
+      return LearningStorageContextSchema.parse({
+        kind: 'learner_profile',
+        scope: frame.study,
+        executionWindow,
+      })
+    }
+    if (frame.kind !== 'adult_account') throw new LearningIdentityUnavailableError()
+    return LearningStorageContextSchema.parse({
+      kind: 'adult_account',
+      accountId: this.#source.identity.accountId,
+      executionWindow,
+    })
+  }
+}

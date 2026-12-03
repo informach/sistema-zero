@@ -124,6 +124,17 @@ export function supportChannelsHelpdeskRoutes(transforms: Route['transforms']): 
       maxBodyBytes: 16 * 1024,
     },
     {
+      id: 'helpdesk-hub-protected-report',
+      methods: ['POST'],
+      pathPattern: '/helpdesk/protected-hub-reports',
+      service: 'helpdesk',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 5, windowMs: 10 * 60_000, by: 'principal' },
+      maxBodyBytes: 16 * 1024,
+    },
+    {
       id: 'helpdesk-ticket-exclusions',
       methods: ['POST'],
       pathPattern: '/helpdesk/tickets/:id/exclusions',

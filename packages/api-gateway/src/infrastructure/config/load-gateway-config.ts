@@ -53,6 +53,7 @@ function validateReferences(
   let usesJwt = false
   let usesResign = false
   const seenRouteIds = new Set<string>()
+  const rateBuckets = new Map<string, { routeId: string; signature: string }>()
   const knownTransforms = validTransformTypes ? new Set(validTransformTypes) : undefined
 
   for (const route of config.routes) {
@@ -60,6 +61,36 @@ function validateReferences(
       problems.push(`rota com id duplicado: "${route.id}" (cada rota precisa de um id único)`)
     }
     seenRouteIds.add(route.id)
+    const rule = route.rateLimit,
+      bucket = rule?.bucketId ?? route.id
+    const auth =
+      route.auth === 'public'
+        ? 'public'
+        : {
+            required: route.auth.required,
+            mode: route.auth.mode,
+            strategies: route.auth.strategies,
+            allowedConsumers: route.auth.allowedConsumers?.slice().sort() ?? null,
+          }
+    const signature = JSON.stringify({
+      max: rule?.max ?? env.RATE_LIMIT_PER_MINUTE,
+      windowMs: rule?.windowMs ?? env.RATE_LIMIT_WINDOW_MS,
+      by: rule?.by ?? 'principal',
+      field: rule?.field ?? null,
+      identity: {
+        service: route.service,
+        auth,
+        roles: route.authorize?.roles?.slice().sort() ?? null,
+        statuses: route.authorize?.statuses?.slice().sort() ?? null,
+        scopes: route.authorize?.scopes?.slice().sort() ?? null,
+      },
+    })
+    const previous = rateBuckets.get(bucket)
+    if (previous && previous.signature !== signature)
+      problems.push(
+        `bucketId "${bucket}": rotas "${previous.routeId}" e "${route.id}" precisam da mesma regra e identidade base`,
+      )
+    else rateBuckets.set(bucket, { routeId: route.id, signature })
 
     const service = config.services[route.service]
     if (!service) {

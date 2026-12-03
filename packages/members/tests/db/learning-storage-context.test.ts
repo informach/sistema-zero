@@ -1,5 +1,16 @@
-import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  test as registerHistoryTest,
+  test,
+} from 'bun:test'
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
@@ -17,18 +28,37 @@ import {
   type HistoryIdentityRecord,
   type LearningStorageContext,
 } from '@sistemazero/core/learning-identity'
+import { createLogger } from '@sistemazero/core/logging'
 import { sha256Hex } from '@sistemazero/core/security'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
+import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
+import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
+import {
+  pintaLessonDocumentFingerprint,
+  readPintaLessonDocument,
+  writePintaLessonDocument,
+} from '@sistemazero/pinta/assets/lesson'
 import { and, eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
+import { automapFixture } from '../../../pinta/src/testing/automapFixture'
+import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
+import { documentFixture } from '../../../studio/src/state/fixtures/projectDocuments'
+import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
 import { GetGuardianCourseProgressService } from '../../src/application/guardians/get-guardian-course-progress.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
+import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
+import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
 import { LearnerLessonStateService } from '../../src/application/learning/learner-lesson-state.service'
 import { LearnerLessonViewService } from '../../src/application/learning/learner-lesson-view.service'
 import { LearnerQuizService } from '../../src/application/learning/learner-quiz.service'
 import { LearnerSectionProgressionService } from '../../src/application/learning/learner-section-progression.service'
 import { LearnerStudioBindingService } from '../../src/application/learning/learner-studio-binding.service'
+import { LearningLessonAuthorization } from '../../src/application/learning/learning-lesson-authorization'
+import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
+import { LessonSectionGate } from '../../src/application/learning/lesson-section-gate'
+import { PintaLessonSourceService } from '../../src/application/learning/pinta-lesson-source.service'
+import { SectionProgressionService } from '../../src/application/learning/section-progression.service'
 import { defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import { generateSerial } from '../../src/domain/certificate/certificate'
 import {
@@ -64,6 +94,7 @@ import {
 } from '../../src/domain/course/course.errors'
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
+import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import type { GuardianActionAuthorization } from '../../src/domain/guardians/guardian-action-authorization'
 import {
   CanonicalAccountRemovalRequiredError,
@@ -75,6 +106,7 @@ import {
   SectionLockedError,
 } from '../../src/domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
+import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { LiveConflictError } from '../../src/domain/live/live.errors'
 import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
@@ -85,6 +117,7 @@ import type { SaveLearningSectionProgress } from '../../src/domain/ports/learnin
 import type { SaveLearningSubmission } from '../../src/domain/ports/learning-submission-repository.port'
 import { defaultRoomState } from '../../src/domain/room/room-catalog'
 import { studioLessonBaseline } from '../../src/domain/studio/lesson-baseline'
+import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCertificateRepository } from '../../src/infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleConversationHistoryReader } from '../../src/infrastructure/persistence/drizzle/conversation-history.reader'
@@ -101,12 +134,16 @@ import { conversationImportResultHash } from '../../src/infrastructure/persisten
 import { DrizzleConversationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/conversation-history-plan.repository'
 import { DrizzleConversationHistoryReconciliationReader } from '../../src/infrastructure/persistence/drizzle/conversation-history-reconciliation.reader'
 import { readConversationHistoryTargetHash } from '../../src/infrastructure/persistence/drizzle/conversation-history-target'
+import { DrizzleConversationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-activation.repository'
 import { DrizzleConversationSourceControlRepository } from '../../src/infrastructure/persistence/drizzle/conversation-source-control.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from '../../src/infrastructure/persistence/drizzle/guardian-course-progress.reader'
 import { DrizzleGuardianDashboardReader } from '../../src/infrastructure/persistence/drizzle/guardian-dashboard.reader'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from '../../src/infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLearningActivityRepository } from '../../src/infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningAppearanceReader } from '../../src/infrastructure/persistence/drizzle/learning-appearance.reader'
@@ -114,8 +151,11 @@ import { DrizzleLearningCertificateRepository } from '../../src/infrastructure/p
 import { DrizzleLearningConversationRepository } from '../../src/infrastructure/persistence/drizzle/learning-conversation.repository'
 import { DrizzleLearningCourseProgressReader } from '../../src/infrastructure/persistence/drizzle/learning-course-progress.reader'
 import { DrizzleLearningGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/learning-gallery-copy.repository'
+import { DrizzleLearningLessonAssetsReader } from '../../src/infrastructure/persistence/drizzle/learning-lesson-assets.reader'
 import { DrizzleLearningLessonDraftReader } from '../../src/infrastructure/persistence/drizzle/learning-lesson-draft.reader'
 import { DrizzleLearningLessonStateRepository } from '../../src/infrastructure/persistence/drizzle/learning-lesson-state.repository'
+import { DrizzleLearningLiveLessonReader } from '../../src/infrastructure/persistence/drizzle/learning-live-lesson.reader'
+import { DrizzleLearningLiveProjectReader } from '../../src/infrastructure/persistence/drizzle/learning-live-project.reader'
 import { DrizzleLearningPlatformActionRepository } from '../../src/infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from '../../src/infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/learning-quiz-attempt.repository'
@@ -123,6 +163,7 @@ import { DrizzleLearningSectionFactsReader } from '../../src/infrastructure/pers
 import { DrizzleLearningSectionProgressRepository } from '../../src/infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { DrizzleLearningStudioBindingRepository } from '../../src/infrastructure/persistence/drizzle/learning-studio-binding.repository'
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
+import { DrizzleLearningSubmissionDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission-delivery.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
 import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
@@ -162,6 +203,12 @@ import {
   lessonSectionProgress,
   lessonStructures,
   lessons,
+  liveAccessGrants,
+  liveCohorts,
+  liveEnrollments,
+  liveOccurrences,
+  liveSessions,
+  liveWorkspaces,
   modules,
   profilePreferences,
   quizAttempts,
@@ -172,20 +219,27 @@ import {
   teacherBroadcastRecipients,
   teacherBroadcasts,
   teacherThreads,
-  userBadges,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStaffConversationRepository } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
+import { DrizzleStudioSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/studio-submission.repository'
 import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
 import { DrizzleSystemTeamConversationReadRepository } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-read.repository'
 import { DrizzleTeacherBroadcastRepository } from '../../src/infrastructure/persistence/drizzle/teacher-broadcast.repository'
 import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
 import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { createLearningExecution } from '../../src/learning-execution.composition'
+import { createLearningGalleryExecution } from '../../src/learning-gallery.composition'
+import { LearningEventLifecycleFixture } from '../fakes/learning-event-lifecycle-fixture'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
+import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import {
   openKidsJourneyTestDatabase,
   waitForKidsJourneyTestDatabaseDisconnect,
 } from './kids-journey-database'
+import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const target = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !target)
@@ -200,10 +254,13 @@ if (target) {
 }
 const name = `kids_journey_storage_${randomUUID().replaceAll('-', '')}`,
   base = Date.parse('2026-12-01T00:00:00Z')
+const historyDatabase = new AsyncLocalStorage<DbConnection>()
 let connection: DbConnection | null = null,
   admin: ReturnType<typeof postgres> | null = null,
   created = false
 function current() {
+  const historical = historyDatabase.getStore()
+  if (historical) return historical
   if (!connection) throw new Error('Banco ausente.')
   return connection
 }
@@ -285,6 +342,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     created = true
     url.pathname = `/${name}`
     connection = await openKidsJourneyTestDatabase(url.toString())
+    await publishKidsSeedForTest(connection.db)
+    await activateEmptyConversationSourceFixture(connection.db, clock)
   }, 60_000)
   afterAll(async () => {
     await connection?.close()
@@ -334,51 +393,175 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
   }
 
+  /** These pre-cutover negatives own a legacy GUID, never inject V1 rows into the native database. */
+  function legacySourceTest(name: string, operation: () => Promise<void>) {
+    describe(name, () => {
+      let owned: DbConnection | null = null
+      beforeAll(async () => {
+        if (!target) throw new Error('URL ausente.')
+        const url = new URL(target)
+        url.pathname = '/kids_journey_pending_source'
+        owned = await openOwnedKidsJourneyTestDatabase(url.toString())
+      }, 60000)
+      afterAll(async () => {
+        await owned?.close()
+      })
+      test('executa cenário na fonte legada isolada', () => {
+        if (!owned) throw new Error('GUID legacy ausente.')
+        return historyDatabase.run(owned, operation)
+      })
+    })
+  }
+
+  async function freezeUnreviewedConversationSource() {
+    const proof = { ...staffProof('manage'), role: 'admin' as const },
+      { plan } = await new DrizzleConversationHistoryPlanRepository(current().db, clock).capture(
+        proof,
+        {
+          id: randomUUID(),
+          after: null,
+          limit: 200,
+          reason: 'Capturar integralmente a fonte pendente desta fixture isolada.',
+        },
+      )
+    expect(plan.candidates.length).toBeGreaterThan(0)
+    await new DrizzleConversationSourceControlRepository(current().db, clock).freeze(proof, {
+      id: randomUUID(),
+      action: 'freeze',
+      expectedVersion: 0,
+      reason: 'Pausa real antes da tentativa de ativação sem revisão.',
+    })
+    expect(
+      await rejected(() =>
+        new DrizzleConversationSourceActivationRepository(current().db, clock).activate(proof, {
+          id: randomUUID(),
+          action: 'activate',
+          expectedVersion: 1,
+          plans: [{ planId: plan.id, expectedPlanHash: plan.sourceHash }],
+          reason: 'Não pode ativar coorte sem classificação e importação.',
+        }),
+      ),
+    ).toBeInstanceOf(ConversationSourceConflictError)
+    expect(await current().db.select().from(conversationSourceControls)).toMatchObject([
+      { mode: 'frozen', version: 1 },
+    ])
+  }
+
+  async function pendingInboxFixture() {
+    const c = child(),
+      conversationId = randomUUID(),
+      legacyId = randomUUID()
+    // Namespace already materialized elsewhere; conversation migration is still incomplete.
+    await current().db.insert(canonicalLearnerProfiles).values({
+      profileId: c.profileId,
+      creatorAccountSnapshotId: c.creator,
+      createdAt: clock(),
+    })
+    await current().db.insert(teacherThreads).values({
+      id: legacyId,
+      userId: c.profileId,
+      accountId: null,
+      audience: 'kids',
+      contextType: 'general',
+      lastMessageAt: clock(),
+      createdAt: clock(),
+    })
+    // Partial staged destination, not an accepted post or a completed import. Gate must hide it.
+    await current()
+      .db.insert(learningConversations)
+      .values({
+        id: conversationId,
+        subjectKind: 'learner_profile',
+        subjectId: c.profileId,
+        creatorAccountSnapshotId: c.creator,
+        ...conversationScope,
+        ...conversationMetadata,
+        contextType: 'general',
+        contextRef: null,
+        workflowStatus: 'waiting_teacher',
+        lastMessageSequence: 1,
+        studentReadSequence: 0,
+        lastMessageAt: clock(),
+        createdAt: clock(),
+      })
+    return {
+      c,
+      conversationId,
+      proof: staffProof(),
+      query: {
+        audience: 'kids' as const,
+        subject: { kind: 'learner_profile' as const, profileId: c.profileId },
+      },
+      inbox: new DrizzleSystemTeamConversationInboxReader(current().db, clock),
+    }
+  }
+
   describe('conferência histórica', () => {
     const ownedBroadcastIds = new Set<string>()
-    afterEach(async () => {
-      // Explicit reset of the only source control in this owned disposable database.
-      await current()
-        .db.update(conversationSourceControls)
-        .set({ mode: 'legacy', version: 0, operationId: null })
-      await current().db.delete(conversationSourceOperations)
-      for (const id of ownedBroadcastIds)
-        await current().db.delete(teacherBroadcasts).where(eq(teacherBroadcasts.id, id))
-      ownedBroadcastIds.clear()
-      // Only the fixed conversation owned by these disposable history fixtures.
-      await current()
-        .db.delete(conversationHistoryImports)
-        .where(
-          eq(conversationHistoryImports.conversationId, '00000000-0000-0000-0000-000000000001'),
-        )
-      await current()
-        .db.delete(learningConversations)
-        .where(eq(learningConversations.id, '00000000-0000-0000-0000-000000000001'))
-      await current()
-        .db.delete(conversationHistoryBackups)
-        .where(
-          eq(conversationHistoryBackups.conversationId, '00000000-0000-0000-0000-000000000001'),
-        )
-      await current()
-        .db.delete(conversationHistoryClassificationHeads)
-        .where(
-          eq(
-            conversationHistoryClassificationHeads.conversationId,
-            '00000000-0000-0000-0000-000000000001',
-          ),
-        )
-      await current()
-        .db.delete(conversationHistoryClassifications)
-        .where(
-          eq(
-            conversationHistoryClassifications.conversationId,
-            '00000000-0000-0000-0000-000000000001',
-          ),
-        )
-      await current().sql`delete from members.teacher_threads where id in (
+    let historicalConnection: DbConnection | null = null
+    beforeAll(async () => {
+      if (!target) throw new Error('URL ausente.')
+      const url = new URL(target)
+      url.pathname = '/kids_journey_history_source'
+      historicalConnection = await openOwnedKidsJourneyTestDatabase(url.toString())
+      await publishKidsSeedForTest(historicalConnection.db)
+    }, 60000)
+    afterAll(async () => {
+      await historicalConnection?.close()
+    })
+    function historyConnection() {
+      if (!historicalConnection) throw new Error('Banco histórico ausente.')
+      return historicalConnection
+    }
+    // The legacy/frozen workflow owns another GUID; no reset can reopen the native runtime source.
+    function test(name: string, operation: () => Promise<void>, timeout?: number) {
+      registerHistoryTest(name, () => historyDatabase.run(historyConnection(), operation), timeout)
+    }
+    afterEach(() =>
+      historyDatabase.run(historyConnection(), async () => {
+        // Explicit reset of the only source control in this owned disposable database.
+        await current()
+          .db.update(conversationSourceControls)
+          .set({ mode: 'legacy', version: 0, operationId: null })
+        await current().db.delete(conversationSourceOperations)
+        for (const id of ownedBroadcastIds)
+          await current().db.delete(teacherBroadcasts).where(eq(teacherBroadcasts.id, id))
+        ownedBroadcastIds.clear()
+        // Only the fixed conversation owned by these disposable history fixtures.
+        await current()
+          .db.delete(conversationHistoryImports)
+          .where(
+            eq(conversationHistoryImports.conversationId, '00000000-0000-0000-0000-000000000001'),
+          )
+        await current()
+          .db.delete(learningConversations)
+          .where(eq(learningConversations.id, '00000000-0000-0000-0000-000000000001'))
+        await current()
+          .db.delete(conversationHistoryBackups)
+          .where(
+            eq(conversationHistoryBackups.conversationId, '00000000-0000-0000-0000-000000000001'),
+          )
+        await current()
+          .db.delete(conversationHistoryClassificationHeads)
+          .where(
+            eq(
+              conversationHistoryClassificationHeads.conversationId,
+              '00000000-0000-0000-0000-000000000001',
+            ),
+          )
+        await current()
+          .db.delete(conversationHistoryClassifications)
+          .where(
+            eq(
+              conversationHistoryClassifications.conversationId,
+              '00000000-0000-0000-0000-000000000001',
+            ),
+          )
+        await current().sql`delete from members.teacher_threads where id in (
         '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000002',
         '00000000-0000-0000-0000-000000000003', 'ffffffff-ffff-ffff-ffff-ffffffffffff')`
-    })
+      }),
+    )
 
     test('prévia histórica captura referências e hash SQL exato sem conteúdo, origem inventada ou classificação', async () => {
       const repo = new DrizzleConversationHistoryReader(current().db, clock),
@@ -1211,6 +1394,22 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       }
     }
 
+    async function activateReviewedHistory(f: Awaited<ReturnType<typeof historicalImportFixture>>) {
+      return new DrizzleConversationSourceActivationRepository(current().db, clock).activate(
+        f.proof,
+        {
+          id: randomUUID(),
+          action: 'activate',
+          expectedVersion: 1,
+          plans: [
+            { planId: f.importCommand.planId, expectedPlanHash: f.importCommand.expectedPlanHash },
+          ],
+          reason:
+            'Ativar somente a coorte capturada, classificada, protegida e importada desta fixture.',
+        },
+      )
+    }
+
     function reconciliationFixture(f: Awaited<ReturnType<typeof historicalImportFixture>>) {
       return {
         reader: new DrizzleConversationHistoryReconciliationReader(current().db, clock),
@@ -1687,6 +1886,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       expect(rows.map((row) => row.exact)).toEqual([exact, exact, later])
       expect(rows.map((row) => row.request)).toEqual([null, null, null])
       expect(rows[2]?.author_id).toBeNull()
+      await activateReviewedHistory(f)
       expect(
         await current()
           .db.select()
@@ -1738,6 +1938,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     test('importação histórica mantém watermark NULL e não transforma mensagem importada em recibo de novo comando', async () => {
       const f = await historicalImportFixture()
       await f.importer.import(f.inspection, f.importCommand)
+      await activateReviewedHistory(f)
       expect(
         await current()
           .db.select()
@@ -1836,8 +2037,9 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
 
     test('importação histórica repete recibo original depois de mensagem nova sem voltar ao snapshot antigo', async () => {
       const f = await historicalImportFixture(),
-        first = await f.importer.import(f.inspection, f.importCommand),
-        reply = await conversations().post(
+        first = await f.importer.import(f.inspection, f.importCommand)
+      await activateReviewedHistory(f)
+      const reply = await conversations().post(
           importedLearnerContext(f),
           conversationScope,
           {
@@ -1971,6 +2173,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         identity: { kind: 'adult_account', accountId: f.userId },
         state: 'recorded',
       })
+      await activateReviewedHistory(f)
       expect(
         await current()
           .db.select()
@@ -2110,6 +2313,47 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           .db.delete(learningConversations)
           .where(eq(learningConversations.id, otherId))
       }
+    })
+
+    test('importação histórica sanitiza falha SQL inesperada sem vazar recado e reverte o destino', async () => {
+      const f = await historicalImportFixture(),
+        marker = 'PRIVATE_IMPORT_SQL_FIXTURE_8'
+      await current().db.execute(
+        sql`create function members.test_unexpected_import() returns trigger language plpgsql as $$ begin raise exception using errcode='P0001',message='PRIVATE_IMPORT_SQL_FIXTURE_8'; end $$`,
+      )
+      await current().db.execute(
+        sql`create trigger test_unexpected_import before insert on members.learning_conversation_messages for each row execute function members.test_unexpected_import()`,
+      )
+      try {
+        const error = await rejectedOrNull(() => f.importer.import(f.inspection, f.importCommand))
+        expect(error).toBeInstanceOf(LearningStorageUnavailableError)
+        expect(String(error)).not.toContain(marker)
+        expect(JSON.stringify(error)).not.toContain(marker)
+        expect(error instanceof Error && Object.hasOwn(error, 'cause')).toBe(false)
+      } finally {
+        await current().db.execute(
+          sql`drop trigger test_unexpected_import on members.learning_conversation_messages`,
+        )
+        await current().db.execute(sql`drop function members.test_unexpected_import()`)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.id, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.conversationId, f.id)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(conversationHistoryImports)
+          .where(eq(conversationHistoryImports.id, f.importCommand.id)),
+      ).toHaveLength(0)
     })
 
     test('importação histórica reverte thread criada quando um ID de mensagem pertence a outro destino', async () => {
@@ -3743,25 +3987,20 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     })
   })
 
-  test('caixa canônica da equipe bloqueia histórico pendente em vez de apresentar caixa parcial', async () => {
-    const f = await teamInboxFixture(),
-      id = randomUUID()
-    try {
-      await current().db.insert(teacherThreads).values({
-        id,
-        userId: randomUUID(),
-        audience: 'kids',
-        contextType: 'general',
-        lastMessageAt: clock(),
-        createdAt: clock(),
-      })
+  legacySourceTest(
+    'caixa canônica da equipe bloqueia histórico pendente em vez de apresentar caixa parcial',
+    async () => {
+      const f = await pendingInboxFixture()
+      await freezeUnreviewedConversationSource()
       expect(await rejected(() => f.inbox.read(f.proof, f.query))).toBeInstanceOf(
-        LearningSubjectClassificationRequiredError,
+        ConversationSourceUnavailableError,
       )
-    } finally {
-      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
-    }
-  })
+      expect(await current().db.select().from(learningConversations)).toMatchObject([
+        { id: f.conversationId, lastMessageSequence: 1, studentReadSequence: 0 },
+      ])
+      expect(await current().db.select().from(learningConversationStaffReads)).toHaveLength(0)
+    },
+  )
 
   test('caixa canônica da equipe exige finalidade, prazo e operador ativo', async () => {
     const f = await teamInboxFixture()
@@ -4213,39 +4452,38 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect((await f.inbox.read(f.proof, f.query)).unreadCount).toBe(0)
   })
 
-  test('leitura em lote da equipe exige finalidade atual, ator sem cerca e nenhuma fonte pendente', async () => {
-    const f = await teamInboxFixture(),
-      g = teamReadFixture(f),
-      id = randomUUID()
-    expect(await rejected(() => g.repo.mark(staffProof('reply'), g.command))).toBeInstanceOf(
-      ForbiddenError,
-    )
-    try {
-      await current().db.insert(teacherThreads).values({
-        id,
-        userId: randomUUID(),
-        audience: 'kids',
-        contextType: 'general',
-        lastMessageAt: clock(),
-        createdAt: clock(),
-      })
-      expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(
-        LearningSubjectClassificationRequiredError,
+  legacySourceTest(
+    'leitura em lote da equipe exige finalidade atual, ator sem cerca e nenhuma fonte pendente',
+    async () => {
+      const f = await pendingInboxFixture(),
+        g = {
+          repo: new DrizzleSystemTeamConversationReadRepository(current().db, clock),
+          command: {
+            audience: 'kids' as const,
+            items: [
+              { subject: f.query.subject, conversationId: f.conversationId, throughSequence: 1 },
+            ],
+          },
+        }
+      expect(await rejected(() => g.repo.mark(staffProof('reply'), g.command))).toBeInstanceOf(
+        ForbiddenError,
       )
-    } finally {
-      await current().db.delete(teacherThreads).where(eq(teacherThreads.id, id))
-    }
-    await current()
-      .db.insert(accountDeletionFences)
-      .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
-    expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(ForbiddenError)
-    expect(
+      await freezeUnreviewedConversationSource()
+      expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(
+        ConversationSourceUnavailableError,
+      )
       await current()
-        .db.select()
-        .from(learningConversationStaffReads)
-        .where(eq(learningConversationStaffReads.conversationId, f.receipt.conversationId)),
-    ).toHaveLength(0)
-  })
+        .db.insert(accountDeletionFences)
+        .values({ accountId: f.proof.request.actor.userId, createdAt: clock() })
+      expect(await rejected(() => g.repo.mark(f.proof, g.command))).toBeInstanceOf(ForbiddenError)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationStaffReads)
+          .where(eq(learningConversationStaffReads.conversationId, f.conversationId)),
+      ).toHaveLength(0)
+    },
+  )
 
   test('leitura em lote da equipe conserva conversa vazia sem inventar leitor de mensagens', async () => {
     const f = await teamInboxFixture(),
@@ -5010,93 +5248,109 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toMatchObject([{ studentReadSequence: 52 }])
   })
 
-  test('conversa canônica bloqueia história não classificada sem importar ou abrir thread nova', async () => {
-    const c = child(),
-      repo = conversations(),
-      legacyId = randomUUID()
-    await current().db.insert(teacherThreads).values({
-      id: legacyId,
-      userId: c.profileId,
-      accountId: null,
-      audience: 'kids',
-      contextType: 'general',
-      contextRef: null,
-      lastMessageAt: clock(),
-      createdAt: clock(),
-    })
-    expect(await rejected(() => repo.read(c.scope, conversationScope, legacyId))).toBeInstanceOf(
-      LearningSubjectClassificationRequiredError,
-    )
-    expect(
-      await rejected(() =>
-        repo.post(c.scope, conversationScope, conversationPost(), conversationMetadata),
-      ),
-    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
-    expect(
-      await current()
-        .db.select()
-        .from(learningConversations)
-        .where(eq(learningConversations.subjectId, c.profileId)),
-    ).toHaveLength(0)
-    expect(
-      await current()
-        .db.select()
-        .from(canonicalLearnerProfiles)
-        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
-    ).toHaveLength(0)
-  })
-
-  test('conversa canônica não regulariza histórico por ID copiado para sujeito ou vitrine divergente', async () => {
-    const c = child(),
-      repo = conversations(),
-      legacyId = randomUUID()
-    await current().db.insert(teacherThreads).values({
-      id: legacyId,
-      userId: c.profileId,
-      accountId: null,
-      audience: 'kids',
-      contextType: 'general',
-      contextRef: null,
-      lastMessageAt: clock(),
-      createdAt: clock(),
-    })
-    await current()
-      .db.insert(learningConversations)
-      .values({
+  legacySourceTest(
+    'conversa canônica bloqueia história não classificada sem importar ou abrir thread nova',
+    async () => {
+      const c = child(),
+        repo = conversations(),
+        legacyId = randomUUID()
+      await current().db.insert(teacherThreads).values({
         id: legacyId,
-        subjectKind: 'learner_profile',
-        subjectId: randomUUID(),
-        creatorAccountSnapshotId: randomUUID(),
-        ...conversationScope,
-        ...conversationMetadata,
+        userId: c.profileId,
+        accountId: null,
+        audience: 'kids',
         contextType: 'general',
         contextRef: null,
-        workflowStatus: 'waiting_teacher',
         lastMessageAt: clock(),
         createdAt: clock(),
-        lastMessageSequence: 0,
-        studentReadSequence: 0,
       })
-    expect(
-      await rejected(() =>
-        repo.post(c.scope, conversationScope, conversationPost(), conversationMetadata),
-      ),
-    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
-    await current()
-      .db.update(learningConversations)
-      .set({
-        subjectKind: 'adult_account',
-        subjectId: c.profileId,
-        creatorAccountSnapshotId: c.profileId,
-        audience: 'adult',
+      await freezeUnreviewedConversationSource()
+      expect(await rejected(() => repo.read(c.scope, conversationScope, legacyId))).toBeInstanceOf(
+        ConversationSourceUnavailableError,
+      )
+      expect(
+        await rejected(() =>
+          repo.post(c.scope, conversationScope, conversationPost(), conversationMetadata),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.subjectId, c.profileId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+      ).toHaveLength(0)
+    },
+  )
+
+  legacySourceTest(
+    'conversa canônica não regulariza histórico por ID copiado para sujeito ou vitrine divergente',
+    async () => {
+      const c = child(),
+        repo = conversations(),
+        legacyId = randomUUID()
+      await current().db.insert(teacherThreads).values({
+        id: legacyId,
+        userId: c.profileId,
+        accountId: null,
+        audience: 'kids',
+        contextType: 'general',
+        contextRef: null,
+        lastMessageAt: clock(),
+        createdAt: clock(),
       })
-      .where(eq(learningConversations.id, legacyId))
-    expect(
-      await rejected(() =>
-        repo.post(c.scope, conversationScope, conversationPost(), conversationMetadata),
-      ),
-    ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
-  })
+      await current()
+        .db.insert(learningConversations)
+        .values({
+          id: legacyId,
+          subjectKind: 'learner_profile',
+          subjectId: randomUUID(),
+          creatorAccountSnapshotId: randomUUID(),
+          ...conversationScope,
+          ...conversationMetadata,
+          contextType: 'general',
+          contextRef: null,
+          workflowStatus: 'waiting_teacher',
+          lastMessageAt: clock(),
+          createdAt: clock(),
+          lastMessageSequence: 0,
+          studentReadSequence: 0,
+        })
+      await freezeUnreviewedConversationSource()
+      expect(
+        await rejected(() =>
+          repo.post(c.scope, conversationScope, conversationPost(), conversationMetadata),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+      await current()
+        .db.update(learningConversations)
+        .set({
+          subjectKind: 'adult_account',
+          subjectId: c.profileId,
+          creatorAccountSnapshotId: c.profileId,
+          audience: 'adult',
+        })
+        .where(eq(learningConversations.id, legacyId))
+      expect(
+        await rejected(() =>
+          repo.post(c.scope, conversationScope, conversationPost(), conversationMetadata),
+        ),
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
+      expect(await current().db.select().from(learningConversationMessages)).toHaveLength(0)
+      expect(await current().db.select().from(conversationHistoryImports)).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
+      ).toHaveLength(0)
+    },
+  )
 
   test('inbox canônica é readonly e pagina microssegundos sem perder conversas ou misturar sujeitos', async () => {
     const c = child(),
@@ -5416,6 +5670,17 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       expect(
         await upgrade.sql`select provolatile from pg_proc where pronamespace='members'::regnamespace and proname='guard_legacy_conversation_source'`,
       ).toMatchObject([{ provolatile: 'v' }])
+      expect(
+        Array.from(
+          await upgrade.sql`select to_regclass('members.adult_removal_peer_receipts') as dependency`,
+        ),
+      ).toEqual([{ dependency: null }])
+      // Current services also query later lifecycle/receipt tables: complete the real journal first.
+      await upgrade.close()
+      upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      upgrade = await openKidsJourneyTestDatabase(url.toString())
+      expect(await snapshot(upgrade)).toEqual(before)
       await new DrizzleTeacherThreadRepository(upgrade.db).setWorkflowStatus(threadId, 'resolved')
       expect(
         await upgrade.sql`select workflow_status from members.teacher_threads where id=${threadId}`,
@@ -5496,7 +5761,18 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       expect(row?.micros).toBe(56_123_456)
       expect(await upgrade.db.select().from(learningConversations)).toHaveLength(0)
       expect(await upgrade.db.select().from(learningConversationMessages)).toHaveLength(0)
+      // Keep the boundary190 preservation proof above; runtime needs all its current dependencies.
+      expect(
+        Array.from(
+          await upgrade.sql`select to_regclass('members.conversation_source_controls') as dependency`,
+        ),
+      ).toEqual([{ dependency: null }])
+      await upgrade.close()
+      upgrade = null
+      await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
+      upgrade = await openKidsJourneyTestDatabase(url.toString())
       const client = upgrade
+      await historyDatabase.run(client, freezeUnreviewedConversationSource)
       expect(
         await rejected(() =>
           new DrizzleLearningConversationRepository(client.db, clock).post(
@@ -5506,8 +5782,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
             conversationMetadata,
           ),
         ),
-      ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+      ).toBeInstanceOf(ConversationSourceUnavailableError)
       expect(await snapshot(upgrade)).toEqual(before)
+      expect(await upgrade.db.select().from(learningConversations)).toHaveLength(0)
+      expect(await upgrade.db.select().from(learningConversationMessages)).toHaveLength(0)
+      expect(await upgrade.db.select().from(canonicalLearnerProfiles)).toHaveLength(0)
     } finally {
       await upgrade?.close()
       if (owned) await authority.unsafe(`drop database "${upgradeName}"`)
@@ -5564,68 +5843,28 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       adult.command(),
       adult.publication,
     )
-    await current()
-      .db.insert(gamificationProfiles)
-      .values([
-        {
-          id: randomUUID(),
-          userId: c.profileId,
-          accountId: c.creator,
-          audience: 'kids',
-          xp: 7,
-          createdAt: clock(),
-          updatedAt: clock(),
-        },
-        {
-          id: randomUUID(),
-          userId: c.profileId,
-          accountId: c.profileId,
-          audience: 'adult',
-          xp: 90,
-          createdAt: clock(),
-          updatedAt: clock(),
-        },
-      ])
-    await current()
-      .db.insert(xpEvents)
-      .values([
-        {
-          id: randomUUID(),
-          userId: c.profileId,
-          audience: 'kids',
-          sourceType: 'lesson_complete',
-          sourceId: lesson.lessonId,
-          amount: 7,
-          createdAt: clock(),
-        },
-        {
-          id: randomUUID(),
-          userId: c.profileId,
-          audience: 'adult',
-          sourceType: 'lesson_complete',
-          sourceId: adult.lessonId,
-          amount: 90,
-          createdAt: clock(),
-        },
-      ])
-    await current()
-      .db.insert(userBadges)
-      .values([
-        {
-          id: randomUUID(),
-          userId: c.profileId,
-          audience: 'kids',
-          badgeSlug: 'synthetic-child',
-          unlockedAt: clock(),
-        },
-        {
-          id: randomUUID(),
-          userId: c.profileId,
-          audience: 'adult',
-          badgeSlug: 'synthetic-adult',
-          unlockedAt: clock(),
-        },
-      ])
+    // Os escritores nativos já gravam os prêmios e badges atomicamente. Uma
+    // conclusão adulta real mantém o sentinela de XP distinto no mesmo UUID.
+    const adultScope: LearningStorageContext = { kind: 'adult_account', accountId: c.profileId },
+      adultLesson = await serverLesson(adult.lessonId)
+    await preferences().setPalette(adultScope, 'green')
+    await nativeSections().checkAction(adultScope, adultLesson, {
+      id: randomUUID(),
+      sectionId: adult.sectionId,
+      revision: adult.input.structureRevision,
+    })
+    await nativeLessonState().complete(adultScope, adultLesson)
+    expect(
+      await current()
+        .db.select({ audience: gamificationProfiles.audience, xp: gamificationProfiles.xp })
+        .from(gamificationProfiles)
+        .where(eq(gamificationProfiles.userId, c.profileId)),
+    ).toEqual(
+      expect.arrayContaining([
+        { audience: 'kids', xp: 10 },
+        { audience: 'adult', xp: 35 },
+      ]),
+    )
     // The adult fact remains adult even after today's catalogue moves to Kids.
     await current()
       .db.update(courses)
@@ -5639,11 +5878,11 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const view = await reader.read(selection)
     expect(view).toMatchObject({
       profileId: c.profileId,
-      gamification: { xp: 7 },
-      badgesCount: 1,
+      gamification: { xp: 10 },
+      badgesCount: 2,
       coursesCompleted: 1,
       submissionsCount: 1,
-      week: { xpEarned: 7, lessonsCompleted: 1, badgesUnlocked: 1, submissionsSubmitted: 1 },
+      week: { xpEarned: 10, lessonsCompleted: 1, badgesUnlocked: 2, submissionsSubmitted: 1 },
     })
     expect(view.journey.journey.earned.level).toBe('coder')
     // Child delivery history survives a subsequent catalogue-audience change.
@@ -5697,8 +5936,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(ParentDashboardSchema.safeParse(JSON.parse(JSON.stringify(view))).success).toBe(true)
     expect(view).toMatchObject({
       profileId: c.profileId,
-      gamification: { state: 'not_recorded' },
-      counts: { coursesCompleted: 1 },
+      gamification: { state: 'recorded', xp: 10 },
+      counts: { coursesCompleted: 1, badges: 2 },
       limits: { skills: false, topics: false },
     })
     const serialized = JSON.stringify(view)
@@ -6387,30 +6626,33 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     ).toHaveLength(0)
   })
 
-  test('purga legada de adulto sem criança canônica remove somente suas novas preferências', async () => {
-    const accountId = randomUUID(),
-      c = child(),
-      repo = preferences()
-    await repo.setPalette({ kind: 'adult_account', accountId }, 'orange')
-    await repo.setPalette(c.scope, 'green')
-    await new DrizzleUserDataPurgeRepository(current().db).purgeForUser({
-      accountId,
-      userIds: [accountId],
-      cleanup: {
-        id: randomUUID(),
-        prefixes: ['synthetic/'],
-        createdAt: clock(),
-        notBefore: clock(),
-      },
-    })
-    expect(
-      await current()
-        .db.select()
-        .from(learningPreferences)
-        .where(eq(learningPreferences.subjectId, accountId)),
-    ).toHaveLength(0)
-    expect(await repo.getPalette(c.scope)).toBe('green')
-  })
+  legacySourceTest(
+    'purga legada de adulto sem criança canônica remove somente suas novas preferências',
+    async () => {
+      const accountId = randomUUID(),
+        c = child(),
+        repo = preferences()
+      await repo.setPalette({ kind: 'adult_account', accountId }, 'orange')
+      await repo.setPalette(c.scope, 'green')
+      await new DrizzleUserDataPurgeRepository(current().db).purgeForUser({
+        accountId,
+        userIds: [accountId],
+        cleanup: {
+          id: randomUUID(),
+          prefixes: ['synthetic/'],
+          createdAt: clock(),
+          notBefore: clock(),
+        },
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(learningPreferences)
+          .where(eq(learningPreferences.subjectId, accountId)),
+      ).toHaveLength(0)
+      expect(await repo.getPalette(c.scope)).toBe('green')
+    },
+  )
 
   async function waitForDatabaseWait(
     waitEvent: 'advisory' | 'relation' | 'transactionid' = 'advisory',
@@ -6542,6 +6784,97 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
     }
   }
+
+  test.each([
+    'kids',
+    'adult',
+  ] as const)('prévia da equipe em curso %s não consulta nem materializa fatos do aluno', async (audience) => {
+    const fixture = await platformActionFixture(),
+      accountId = randomUUID(),
+      repository = new DrizzleLearningRepository(current().db),
+      gate = new LessonSectionGate(
+        nativeSections(),
+        {
+          read: async () => {
+            throw new Error('Leitor antigo não pode atender a prévia')
+          },
+          assertSection: async () => {
+            throw new Error('Portão antigo não pode atender a prévia')
+          },
+          assertBlock: async () => {
+            throw new Error('Portão antigo não pode atender a prévia')
+          },
+        },
+        repository,
+      )
+    if (audience === 'adult')
+      await current()
+        .db.update(courses)
+        .set({ audience: 'adult' })
+        .where(eq(courses.id, fixture.lesson.courseId))
+    await current()
+      .db.update(lessonStructures)
+      .set({
+        sections: [
+          {
+            ...defaultLessonSection(fixture.sectionId, 'Conferência editorial', []),
+            completion: { version: 1, blockIds: [] },
+          },
+        ],
+      })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    const lesson = await new DrizzleCourseRepository(current().db).findLessonWithContent(
+      fixture.lessonId,
+    )
+    if (!lesson) throw new Error('Aula da prévia ausente')
+    const preview = {
+      preview: true,
+      storage: {
+        resolve: async (): Promise<LearningStorageContext> => ({
+          kind: 'adult_account',
+          accountId,
+        }),
+      },
+    }
+    let view: Awaited<ReturnType<LessonSectionGate['assertSection']>>
+    const failure = await rejectedOrNull(async () => {
+      view = await gate.assertSection(preview, lesson, fixture.sectionId)
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(lessonSectionProgress)
+        .where(eq(lessonSectionProgress.userId, accountId)),
+    ).toHaveLength(0)
+    expect(failure).toBeNull()
+    expect(view).toBeUndefined()
+    expect(await gate.read(preview, lesson)).toBeUndefined()
+    expect(await gate.readAccessible(preview, lesson)).toEqual({
+      sectionProgress: undefined,
+      accessible: null,
+    })
+    expect(await rejected(() => gate.assertSection(preview, lesson, randomUUID()))).toBeInstanceOf(
+      LessonNotFoundError,
+    )
+    expect(await rejected(() => gate.checkAction(preview, lesson, fixture.command))).toBeInstanceOf(
+      ForbiddenError,
+    )
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.userId, accountId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(lessonSectionProgress)
+        .where(eq(lessonSectionProgress.userId, accountId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, accountId)),
+    ).toHaveLength(0)
+  })
 
   test('conferência nativa da cor preserva origem, repete recibo e mantém conclusão após limpar preferência', async () => {
     const c = child(),
@@ -7355,7 +7688,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       repo.complete(c.scope, fixture.lessonId, fixture.publication),
       repo.complete(next, fixture.lessonId, fixture.publication),
     ])
-    expect(completed.filter(Boolean)).toHaveLength(1)
+    expect(completed.filter((item) => item.firstCompletion)).toHaveLength(1)
     await repo.savePosition(next, fixture.lessonId, 18, fixture.publication)
     expect(await repo.read(next, fixture.lessonId)).toEqual({
       completedAt: clock(),
@@ -7473,7 +7806,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         adultLesson.lessonId,
         adultLesson.publication,
       ),
-    ).toBe(true)
+    ).toMatchObject({ firstCompletion: true })
     expect(
       await current()
         .db.select()
@@ -8550,6 +8883,180 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     }
   }
 
+  test('entrega composta confirma recado e evidência juntos e conserva ACK histórico após outra publicação', async () => {
+    const [source] = await current().db.select().from(conversationSourceControls)
+    if (source?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = { ...fixture.command(), kind: 'studio' as const },
+      repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, clock)
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const first = await repo.deliver(c.scope, command, fixture.publication)
+    expect(first.state).toBe('recorded')
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toMatchObject([{ userId: c.profileId, accountId: c.creator }])
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.subjectId, c.profileId)),
+    ).toMatchObject([{ subjectKind: 'learner_profile', creatorAccountSnapshotId: c.creator }])
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toMatchObject([{ body: command.message, authorId: c.profileId }])
+    await current()
+      .db.update(lessonBlocks)
+      .set({ contentRevision: 'a'.repeat(32) })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    const ack = await repo.findReceipt(withAnotherAuthorizer(c.scope), command)
+    expect(ack?.submittedAt).toEqual(first.submittedAt)
+    expect(await repo.deliver(c.scope, command, fixture.publication)).toMatchObject({
+      state: 'replayed',
+      submittedAt: first.submittedAt,
+    })
+    expect(
+      await rejected(() => repo.findReceipt(c.scope, { ...command, message: 'Outro corpo' })),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(1)
+  })
+
+  test('prazo no INSERT do recado desfaz entrega, backup, evidência e conversa na mesma transação', async () => {
+    const [source] = await current().db.select().from(conversationSourceControls)
+    if (source?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = { ...fixture.command(), kind: 'studio' as const },
+      lock = 'storage-test:submission-note',
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_block_submission_note() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:submission-note',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_block_submission_note before insert on members.learning_conversation_messages for each row execute function members.test_block_submission_note()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lock},0))`)
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.deliver(c.scope, command, fixture.publication))
+    try {
+      await waitForDatabaseWait()
+      time = base + 2001
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_block_submission_note on members.learning_conversation_messages`,
+      )
+      await current().db.execute(sql`drop function members.test_block_submission_note()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.subjectId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('falha SQL com recado privado é sanitizada depois do rollback da entrega e da conversa', async () => {
+    const [source] = await current().db.select().from(conversationSourceControls)
+    if (source?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    const c = child(),
+      fixture = await submissionFixture(),
+      secret = 'Recado privado da prova que não deve aparecer no diagnóstico.',
+      command = { ...fixture.command(), kind: 'studio' as const, message: secret },
+      repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, clock)
+    await current().db.execute(
+      sql`create function members.test_private_note_failure() returns trigger language plpgsql as $$ begin raise exception 'Falha privada: %',NEW.body; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_private_note_failure after insert on members.learning_conversation_messages for each row execute function members.test_private_note_failure()`,
+    )
+    try {
+      for (const operation of [
+        () => repo.deliver(c.scope, command, fixture.publication),
+        () =>
+          conversations().post(c.scope, conversationScope, conversationPost(secret), {
+            courseId: null,
+            lessonId: null,
+            title: null,
+          }),
+      ]) {
+        const error = await rejected(operation)
+        expect(error).toHaveProperty('code', 'LEARNING_STORAGE_UNAVAILABLE')
+        expect(error).not.toHaveProperty('cause')
+        expect(error).not.toHaveProperty('query')
+        expect(error).not.toHaveProperty('params')
+        expect(
+          error instanceof Error ? `${error.message}\n${error.stack}` : String(error),
+        ).not.toContain(secret)
+      }
+    } finally {
+      await current().db.execute(
+        sql`drop trigger test_private_note_failure on members.learning_conversation_messages`,
+      )
+      await current().db.execute(sql`drop function members.test_private_note_failure()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.subjectId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
   test.each([
     'course',
     'lesson',
@@ -9518,12 +10025,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       .set({ audience: 'adult' })
       .where(eq(courses.id, childCourse.courseId))
     expect(await repo.find(c.scope, childCourse.courseId)).toEqual(childCertificate)
-    expect(await rejected(() => repo.find(adult, childCourse.courseId))).toBeInstanceOf(
-      LearningConflictError,
-    )
-    expect(await rejected(() => repo.issue(adult, childCourse.command()))).toBeInstanceOf(
-      LearningConflictError,
-    )
+    expect(await repo.find(adult, childCourse.courseId)).toBeNull()
+    const adultAfterRetag = await repo.issue(adult, {
+      ...childCourse.command(),
+      id: randomUUID(),
+      serial: `SZ-ADULTO-${randomUUID()}`,
+    })
+    expect(adultAfterRetag.id).not.toBe(childCertificate.id)
+    expect(await repo.find(c.scope, childCourse.courseId)).toEqual(childCertificate)
+    expect(await repo.find(adult, childCourse.courseId)).toEqual(adultAfterRetag)
     await current()
       .db.update(canonicalLearnerProfiles)
       .set({ deletedAt: clock() })
@@ -9782,6 +10292,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       tool,
       itemId: blockId,
       name: 'Rascunho sintético',
+      formatVersion: 1,
       kind,
       itemUpdatedAt: clock(),
       createdAt: clock(),
@@ -9799,7 +10310,12 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         seed(deleted.blockId, null, clock()),
       ])
     const expected = [
-      { itemId: fixture.blockId, fingerprint: `v1:${'1'.repeat(64)}`, syncedAt: clock() },
+      {
+        itemId: fixture.blockId,
+        fingerprint: `v1:${'1'.repeat(64)}`,
+        formatVersion: 1,
+        syncedAt: clock(),
+      },
     ]
     expect(
       await repo.read(c.scope, fixture.lessonId, tool, [fixture.blockId.toUpperCase()]),
@@ -9819,7 +10335,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await new DrizzleCreationsRepository(current().db).getDraftStates(c.profileId, tool, [
         fixture.blockId,
       ]),
-    ).toEqual(expected)
+    ).toEqual(expected.map(({ formatVersion: _formatVersion, ...state }) => state))
     await current()
       .db.update(creations)
       .set({ accountId: c.scope.scope.actor.userId })
@@ -10032,6 +10548,1701 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     })
     return { ...fixture, activitySectionId, lesson, service }
   }
+
+  test('galeria nativa compõe licença real, fonte de A cercado, sessão B/C e ACK composto sem republicar o trabalho', async () => {
+    const [control] = await current().db.select().from(conversationSourceControls)
+    if (control?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    if (
+      !(
+        await current().db.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
+      )[0]
+    )
+      await publishKidsSeedForTest(current().db)
+    const c = child(true),
+      fixture = await submissionFixture('pinta'),
+      itemId = randomUUID(),
+      source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      beneficiary = { kind: 'profile' as const, profileId: c.profileId },
+      rights = new DrizzleAccessRightsRepository(current().db),
+      logger = createLogger({ level: 'error' }),
+      coursesRepo = new DrizzleCourseRepository(current().db),
+      sections = nativeSections()
+    await current()
+      .db.update(lessonStructures)
+      .set({
+        sections: [
+          {
+            ...defaultLessonSection(fixture.sectionId, 'Minha entrega', [fixture.blockId]),
+            intent: 'delivery',
+            completion: { version: 1, blockIds: [fixture.blockId] },
+          },
+        ],
+      })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    await current()
+      .db.insert(creations)
+      .values({
+        id: randomUUID(),
+        audience: 'kids',
+        userId: c.profileId,
+        accountId: c.creator,
+        tool: 'pinta',
+        itemId,
+        name: 'Desenho preservado',
+        kind: 'pixel-sprite',
+        itemUpdatedAt: clock(),
+        revision: 1,
+        storageRef: `creations/${c.profileId}/pinta/${itemId}/1.gz`,
+        createdAt: clock(),
+        syncedAt: clock(),
+      })
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        beneficiary,
+        profileCapacity: null,
+        state: 'confirmed',
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource: { kind: 'course', courseId: fixture.courseId },
+            actions: ['execute', 'read', 'continue'],
+            startsAt: new Date(base - 1).toISOString(),
+            endsAt: new Date(base + 86400000).toISOString(),
+            policyVersion: 'native-gallery-sql-v1',
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    // Somente as respostas factuais Auth são dublês de contrato; licença, publicação,
+    // criações, cópias, entrega, conversa, evidência e recompensa usam SQL real.
+    let scope = c.scope,
+      pintaReader: PintaLessonSourceService | undefined
+    const decisions = new AccessDecisionService({
+        identity: {
+          scope: async (_actor, selection) => ({
+            profileId: selection.profileId,
+            actorAllowed: true,
+            admission: 'ready',
+            authorizationVersion: scope.scope.authorizationVersion,
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        policy: {
+          policy: async (_actor, selection) => ({
+            state: 'available',
+            actions: [selection.action],
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        rights,
+        clock,
+        id: randomUUID,
+        logger,
+      }),
+      authorization = new LearningLessonAuthorization({
+        own: new LearningOwnIdentityService({
+          clock: clock,
+          regular: {
+            read: async () => {
+              throw new Error('Study não consulta sessão adulta.')
+            },
+          },
+          parent: {
+            read: async () => {
+              throw new Error('Study não consulta sessão parental.')
+            },
+          },
+        }),
+        courses: coursesRepo,
+        decisions,
+        clock,
+        recorded: await recordedAccessFixture(c.scope, fixture.courseId),
+        legacy: {
+          requireById: async () => {
+            throw new Error('Não há matrícula virtual na entrega nativa.')
+          },
+        },
+        journey: {
+          courseState: async () => {
+            throw new Error('Concessão do curso dispensa a Jornada.')
+          },
+        },
+        live: {
+          open: async () => {
+            throw new Error('Curso gravado não consulta vaga ao vivo.')
+          },
+        },
+        preview: {
+          read: async () => {
+            throw new Error('Sessão infantil não usa prévia de equipe.')
+          },
+        },
+      }),
+      deliveries = createLearningGalleryExecution({
+        db: current().db,
+        clock,
+        courses: coursesRepo,
+        sections,
+        execution: {
+          authorizeLesson: (request, lessonId, action, slug) =>
+            authorization.lesson(request.actor, request.storage, lessonId, action, slug),
+        },
+        learner: {
+          resolve: async (actor) => {
+            if (JSON.stringify(actor) !== JSON.stringify(scope.scope.actor))
+              throw new ForbiddenError('SID da prova divergente.')
+            return scope.scope
+          },
+        },
+        regular: {
+          read: async () => {
+            throw new Error('Sessão infantil não usa sessão adulta.')
+          },
+        },
+        studioSource: {
+          load: async () => {
+            throw new Error('Galeria Pinta não baixa projeto Estúdio.')
+          },
+        },
+        pintaSource: {
+          load: (...args) => {
+            if (!pintaReader) throw new Error('A leitura selada exige o leitor real da prova.')
+            return pintaReader.load(...args)
+          },
+        },
+      }),
+      gallery = deliveries.gallery,
+      request = () => ({
+        actor: { userId: c.profileId, accountId: scope.scope.actor.userId, privileged: false },
+        storage: { resolve: async () => scope },
+      }),
+      actor = () => ({
+        kind: 'learner_profile' as const,
+        actor: scope.scope.actor,
+        sessionExpiresAt: new Date(base + 60_000).toISOString(),
+      }),
+      input = {
+        requestId: randomUUID(),
+        revision: fixture.revision,
+        items: [{ itemId, revision: 1 }],
+        message: 'Meu desenho guardado',
+        messageSpoken: false,
+      },
+      plan = await gallery.prepare(request(), fixture.lessonId, fixture.blockId, input)
+    if (plan.completed) throw new Error('A primeira preparação não é recibo histórico.')
+    expect(plan.copies).toHaveLength(1)
+    const receipt = await gallery.commit(
+      actor(),
+      fixture.lessonId,
+      fixture.blockId,
+      input,
+      plan.snapshot,
+      { copyGeneration: plan.copyGeneration },
+    )
+    expect(receipt.submittedAt).toBe(clock().toISOString())
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.generation, plan.copyGeneration)),
+    ).toMatchObject([{ retainedAt: clock(), accountId: c.creator }])
+    expect(
+      await current()
+        .db.select()
+        .from(lessonEvidence)
+        .where(eq(lessonEvidence.id, input.requestId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toMatchObject([{ body: input.message }])
+    expect(
+      await current()
+        .db.select()
+        .from(xpEvents)
+        .where(and(eq(xpEvents.userId, c.profileId), eq(xpEvents.sourceType, 'studio_submitted'))),
+    ).toMatchObject([{ sourceId: fixture.blockId, amount: 0 }])
+    await current()
+      .db.update(creations)
+      .set({ deletedAt: clock() })
+      .where(and(eq(creations.userId, c.profileId), eq(creations.itemId, itemId)))
+    await current()
+      .db.update(lessonBlocks)
+      .set({ contentRevision: 'a'.repeat(32) })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    scope = withAnotherAuthorizer(c.scope)
+    expect(
+      await gallery.commit(actor(), fixture.lessonId, fixture.blockId, input, null, {
+        copyGeneration: randomUUID(),
+      }),
+    ).toEqual(receipt)
+    expect(
+      await rejected(() =>
+        gallery.commit(
+          actor(),
+          fixture.lessonId,
+          fixture.blockId,
+          { ...input, message: 'Comando diferente' },
+          null,
+          { copyGeneration: randomUUID() },
+        ),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toMatchObject([{ userId: c.profileId, accountId: c.creator, previousProject: null }])
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.authorId, c.profileId)),
+    ).toHaveLength(1)
+    const { map, sheet, book } = await automapFixture(),
+      regions = prepareMapRegions(map)
+    if (!regions.ok) throw new Error(regions.reason)
+    const encoded = await writePintaLessonDocument(
+      { ...regions.map, schema: 9, automapping: book },
+      [sheet],
+    )
+    if (!encoded.ok) throw new Error(encoded.reason)
+    const decoded = await readPintaLessonDocument(encoded.json)
+    if (!decoded.ok) throw new Error(decoded.reason)
+    const fingerprint = await pintaLessonDocumentFingerprint(decoded)
+    if (!fingerprint) throw new Error('O desenho selado da prova precisa de impressão real.')
+    const compressed = gzipSync(encoded.json),
+      server = Bun.serve({
+        hostname: '127.0.0.1',
+        port: 0,
+        fetch: () => new Response(Uint8Array.from(compressed)),
+      })
+    try {
+      pintaReader = new PintaLessonSourceService({
+        storageBaseURL: server.url.href,
+        allowLoopbackHttp: true,
+      })
+      await current()
+        .db.update(lessonBlocks)
+        .set({ content: { kind: 'pinta', initialAsset: null } })
+        .where(eq(lessonBlocks.id, fixture.blockId))
+      await current()
+        .db.insert(creations)
+        .values({
+          id: randomUUID(),
+          audience: 'kids',
+          userId: c.profileId,
+          accountId: c.creator,
+          tool: 'lesson-pinta',
+          itemId: fixture.blockId,
+          name: 'Cenário completo',
+          kind: 'tilemap',
+          itemUpdatedAt: clock(),
+          revision: 1,
+          formatVersion: 8,
+          contentFingerprint: fingerprint,
+          storageRef: pintaLessonDraftSealedKey(c.profileId, fixture.blockId, 1, 'kids'),
+          createdAt: clock(),
+          syncedAt: clock(),
+        })
+      const sealedInput = {
+          requestId: randomUUID(),
+          revision: 'a'.repeat(32),
+          sourceRevision: 1,
+          message: 'Cenário com todas as peças',
+          messageSpoken: false,
+        },
+        sealed = await deliveries.pintaDelivery.prepare(
+          request(),
+          fixture.lessonId,
+          fixture.blockId,
+          sealedInput,
+        )
+      if (sealed.completed) throw new Error('A primeira preparação selada não é um ACK.')
+      const location = {
+          storageKey: sealed.snapshot.source.storageKey,
+          url: new URL(sealed.snapshot.source.storageKey, server.url).href,
+        },
+        accepted = await deliveries.pintaDelivery.commit(
+          actor(),
+          fixture.lessonId,
+          fixture.blockId,
+          sealedInput,
+          location,
+          { copyGeneration: sealed.copyGeneration },
+        )
+      expect(accepted.submittedAt).toBe(clock().toISOString())
+      expect(
+        await current()
+          .db.select()
+          .from(galleryCopyAttempts)
+          .where(eq(galleryCopyAttempts.generation, sealed.copyGeneration)),
+      ).toMatchObject([{ retainedAt: clock() }])
+      expect(
+        await current()
+          .db.select()
+          .from(studioSubmissions)
+          .where(eq(studioSubmissions.blockId, fixture.blockId)),
+      ).toMatchObject([
+        {
+          contentFingerprint: fingerprint,
+          project: sealed.snapshot,
+          previousProject: plan.snapshot,
+        },
+      ])
+      await current()
+        .db.update(creations)
+        .set({ deletedAt: clock() })
+        .where(and(eq(creations.userId, c.profileId), eq(creations.tool, 'lesson-pinta')))
+      expect(
+        await deliveries.pintaDelivery.commit(
+          actor(),
+          fixture.lessonId,
+          fixture.blockId,
+          sealedInput,
+          null,
+          { copyGeneration: randomUUID() },
+        ),
+      ).toEqual(accepted)
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.authorId, c.profileId)),
+      ).toHaveLength(2)
+    } finally {
+      server.stop(true)
+    }
+  })
+
+  test.each([
+    'revision',
+    'origin',
+  ] as const)('entrega nativa recusa fonte alterada em %s enquanto aguarda a quota', async (change) => {
+    const [control] = await current().db.select().from(conversationSourceControls)
+    if (control?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    const c = child(),
+      fixture = await submissionFixture(),
+      command = await galleryFixture(c, fixture),
+      repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, clock)
+    await current()
+      .db.insert(creations)
+      .values({
+        id: randomUUID(),
+        audience: 'kids',
+        userId: c.profileId,
+        accountId: c.creator,
+        tool: 'studio',
+        itemId:
+          command.project.items[0]?.itemId ??
+          (() => {
+            throw new Error('A fixture da galeria exige um item.')
+          })(),
+        name: 'Projeto',
+        kind: 'program',
+        itemUpdatedAt: clock(),
+        revision: 1,
+        storageRef: 'origem-privada-da-prova',
+        createdAt: clock(),
+        syncedAt: clock(),
+      })
+    const error = await failureWhileQuotaHeld(
+      c.profileId,
+      () => repo.deliver(c.scope, { ...command, kind: 'studio' }, fixture.publication),
+      async () => {
+        await current()
+          .db.update(creations)
+          .set(change === 'origin' ? { accountId: randomUUID() } : { revision: 2 })
+          .where(and(eq(creations.userId, c.profileId), eq(creations.tool, 'studio')))
+      },
+    )
+    expect(error).toBeInstanceOf(LearningConflictError)
+    expect(
+      await current()
+        .db.select()
+        .from(studioSubmissions)
+        .where(eq(studioSubmissions.blockId, fixture.blockId)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.subjectId, c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(galleryCopyAttempts)
+        .where(eq(galleryCopyAttempts.generation, command.project.copyGeneration)),
+    ).toMatchObject([{ retainedAt: null }])
+  })
+
+  test('licença nativa de curso ao vivo exige vaga da sessão e preserva seu prazo até a gravação', async () => {
+    const c = child(true),
+      fixture = await sectionFixture(),
+      cohortId = randomUUID(),
+      sessionId = randomUUID(),
+      enrollmentId = randomUUID(),
+      source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      beneficiary = { kind: 'profile' as const, profileId: c.profileId },
+      rights = new DrizzleAccessRightsRepository(current().db),
+      logger = createLogger({ level: 'error' })
+    let time = base
+    const now = () => new Date(time)
+    await current()
+      .db.update(courses)
+      .set({ modality: 'live' })
+      .where(eq(courses.id, fixture.courseId))
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        beneficiary,
+        profileCapacity: null,
+        state: 'confirmed',
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource: { kind: 'course', courseId: fixture.courseId },
+            actions: ['execute'],
+            startsAt: new Date(base - 1).toISOString(),
+            endsAt: new Date(base + 86400000).toISOString(),
+            policyVersion: 'native-live-sql-v1',
+            status: 'active',
+          },
+        ],
+      },
+      now(),
+    )
+    const decisions = new AccessDecisionService({
+        identity: {
+          scope: async (_actor, selection) => ({
+            profileId: selection.profileId,
+            actorAllowed: true,
+            admission: 'ready',
+            authorizationVersion: 1,
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        policy: {
+          policy: async (_actor, selection) => ({
+            state: 'available',
+            actions: [selection.action],
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        rights,
+        clock: now,
+        id: randomUUID,
+        logger,
+      }),
+      live = new DrizzleLearningLiveLessonReader(current().db),
+      authorization = new LearningLessonAuthorization({
+        own: new LearningOwnIdentityService({
+          clock: now,
+          regular: {
+            read: async () => {
+              throw new Error('Study não consulta sessão adulta.')
+            },
+          },
+          parent: {
+            read: async () => {
+              throw new Error('Study não consulta sessão parental.')
+            },
+          },
+        }),
+        courses: new DrizzleCourseRepository(current().db),
+        decisions,
+        live,
+        clock: now,
+        recorded: {
+          read: async () => {
+            throw new Error('Vaga ao vivo não usa matrícula V1 gravada.')
+          },
+        },
+        legacy: {
+          requireById: async () => {
+            throw new Error('A vaga não usa matrícula fictícia.')
+          },
+        },
+        journey: {
+          courseState: async () => {
+            throw new Error('Jornada não concede vaga ao vivo.')
+          },
+        },
+        preview: {
+          read: async () => {
+            throw new Error('Perfil infantil não é prévia.')
+          },
+        },
+      }),
+      authorize = () =>
+        authorization.lesson(
+          { userId: c.profileId, accountId: c.scope.scope.actor.userId, privileged: false },
+          { resolve: async () => c.scope },
+          fixture.lessonId,
+          'execute',
+        )
+    expect(await rejected(authorize)).toHaveProperty('code', 'ACCESS_DENIED')
+    await current()
+      .db.insert(liveCohorts)
+      .values({
+        id: cohortId,
+        courseId: fixture.courseId,
+        document: {
+          id: cohortId,
+          programId: '',
+          title: 'Turma da prova',
+          timeZone: 'America/Sao_Paulo',
+          capacity: 1,
+          accessDays: 1,
+          teacherIds: [],
+          status: 'open',
+          createdAt: now().toISOString(),
+          courseId: fixture.courseId,
+        },
+      })
+    await current()
+      .db.insert(liveSessions)
+      .values({
+        id: sessionId,
+        cohortId,
+        document: {
+          id: sessionId,
+          cohortId,
+          order: 0,
+          lessonId: fixture.lessonId,
+          plan: {
+            title: 'Encontro da prova',
+            instructions: '',
+            starterProjectId: null,
+            materials: [],
+          },
+          startsAt: new Date(base - 1000).toISOString(),
+          endsAt: new Date(base + 100).toISOString(),
+          accessEndsAt: new Date(base + 200).toISOString(),
+          occurrenceId: randomUUID(),
+        },
+      })
+    await current()
+      .db.insert(liveEnrollments)
+      .values({
+        id: enrollmentId,
+        cohortId,
+        accountId: c.creator,
+        learnerId: c.profileId,
+        status: 'active',
+        document: {
+          id: enrollmentId,
+          cohortId,
+          accountId: c.creator,
+          learnerId: c.profileId,
+          learnerName: 'Aprendiz da prova',
+          status: 'active',
+          source: 'manual',
+          createdAt: now().toISOString(),
+        },
+      })
+    const grantId = randomUUID()
+    await current()
+      .db.insert(liveAccessGrants)
+      .values({
+        id: grantId,
+        enrollmentId,
+        sessionId,
+        startsAt: new Date(base - 1000),
+        endsAt: new Date(base + 200),
+      })
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: now() })
+    const qualified = await authorize()
+    expect(qualified.context.executionWindow?.validUntil).toBe(new Date(base + 200).toISOString())
+    expect(
+      await live.open({
+        profileId: c.scope.scope.actor.userId,
+        courseId: fixture.courseId,
+        now: now(),
+      }),
+    ).toHaveLength(0)
+    const failure = await failureWhileQuotaHeld(
+      c.profileId,
+      () =>
+        new DrizzleLearningLessonStateRepository(current().db, now).savePosition(
+          qualified.context,
+          fixture.lessonId,
+          10,
+          { ...fixture.publication, modality: 'live' },
+        ),
+      async () => {
+        time = base + 250
+      },
+    )
+    expect(failure).toBeInstanceOf(LearningIdentityUnavailableError)
+    expect(
+      await current()
+        .db.select()
+        .from(lessonProgress)
+        .where(eq(lessonProgress.lessonId, fixture.lessonId)),
+    ).toHaveLength(0)
+    time = base
+    await current()
+      .db.update(liveAccessGrants)
+      .set({ revokedAt: now() })
+      .where(eq(liveAccessGrants.id, grantId))
+    expect(await rejected(authorize)).toHaveProperty('code', 'ACCESS_DENIED')
+    await current()
+      .db.update(liveAccessGrants)
+      .set({ revokedAt: null })
+      .where(eq(liveAccessGrants.id, grantId))
+    await current()
+      .db.update(liveEnrollments)
+      .set({ status: 'revoked' })
+      .where(eq(liveEnrollments.id, enrollmentId))
+    expect(await rejected(authorize)).toHaveProperty('code', 'ACCESS_DENIED')
+  })
+
+  test('assets nativos qualificam cadeia, desenho e vitrine na mesma RR sem usar a conta autorizadora', async () => {
+    const c = child(true),
+      fixture = await submissionFixture('pinta'),
+      lessonId = randomUUID(),
+      blockId = randomUUID(),
+      pintaId = randomUUID(),
+      revision = 'b'.repeat(32),
+      source = fixture.command(),
+      repo = new DrizzleLearningLessonAssetsReader(current().db, clock),
+      [previous] = await current().db.select().from(lessons).where(eq(lessons.id, fixture.lessonId))
+    if (!previous) throw new Error('Aula anterior da prova ausente.')
+    const sourceProject = source.project
+    if (!sourceProject || typeof sourceProject !== 'object')
+      throw new Error('A entrega sintética deve conter um objeto.')
+    await current()
+      .db.update(lessonBlocks)
+      .set({
+        content: {
+          kind: 'pinta',
+          initialAsset: null,
+          chain: 'meu-projeto',
+          artSlot: { name: 'personagem', replaces: 'hero' },
+        },
+      })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    await new DrizzleLearningSubmissionRepository(current().db, clock).save(
+      c.scope,
+      source,
+      fixture.publication,
+    )
+    await current()
+      .db.insert(lessons)
+      .values({
+        id: lessonId,
+        moduleId: previous.moduleId,
+        courseId: fixture.courseId,
+        slug: `continua-${lessonId}`,
+        title: 'Continuar projeto',
+        sortOrder: 1,
+        estimatedMinutes: 1,
+        isPublished: true,
+        createdAt: clock(),
+        updatedAt: clock(),
+      })
+    await current()
+      .db.insert(lessonBlocks)
+      .values([
+        {
+          id: blockId,
+          lessonId,
+          kind: 'studio',
+          contentRevision: revision,
+          sortOrder: 0,
+          content: {
+            kind: 'studio',
+            initialProject: null,
+            artSlots: [{ name: 'personagem', mode: 'replace' }],
+            showcase: { enabled: true, title: 'Minha vitrine', summary: 'Projeto completo' },
+          },
+        },
+        {
+          id: pintaId,
+          lessonId,
+          kind: 'pinta',
+          contentRevision: revision,
+          sortOrder: 1,
+          content: { kind: 'pinta', initialAsset: null, chain: 'meu-projeto' },
+        },
+      ])
+    const publication = {
+        courseId: fixture.courseId,
+        modality: 'recorded' as const,
+        structureRevision: null,
+        blocks: [
+          { id: blockId, kind: 'studio' as const, revision, sortOrder: 0 },
+          { id: pintaId, kind: 'pinta' as const, revision, sortOrder: 1 },
+        ],
+      },
+      query = { lessonId, blockId, publication }
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    expect(
+      await repo.carryover(withAnotherAuthorizer(c.scope), { ...query, blockId: pintaId }, 'pinta'),
+    ).toEqual({ project: sourceProject })
+    expect(await repo.artSlots(c.scope, query)).toMatchObject({
+      slots: [{ name: 'personagem', replaces: 'hero', asset: sourceProject }],
+    })
+    expect(await repo.showcase(c.scope, query)).toMatchObject({ eligible: false })
+    await new DrizzleLearningSubmissionRepository(current().db, clock).save(
+      c.scope,
+      { ...source, id: randomUUID(), lessonId, blockId, revision, project: sourceProject },
+      publication,
+    )
+    expect(await repo.showcase(withAnotherAuthorizer(c.scope), query)).toMatchObject({
+      eligible: true,
+      title: 'Minha vitrine',
+      summary: 'Projeto completo',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(learningLessonSubjects)
+        .where(eq(learningLessonSubjects.subjectId, c.profileId)),
+    ).toHaveLength(2)
+    await current()
+      .db.update(studioSubmissions)
+      .set({ accountId: c.scope.scope.actor.userId })
+      .where(eq(studioSubmissions.blockId, fixture.blockId))
+    expect(await rejected(() => repo.artSlots(c.scope, query))).toBeInstanceOf(
+      LearningConflictError,
+    )
+    expect(
+      await rejected(() => repo.carryover(c.scope, { ...query, blockId: pintaId }, 'pinta')),
+    ).toBeInstanceOf(LearningConflictError)
+  })
+
+  test('assets nativos não devolvem projeto após expiração dentro do SELECT de entregas', async () => {
+    const c = child(),
+      fixture = await submissionFixture(),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningLessonAssetsReader(current().db, () => new Date(time)),
+      holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table members.studio_submissions in access exclusive mode`)
+        locked.resolve()
+        await release.promise
+      })
+    await locked.promise
+    const pending = rejectedOrNull(() =>
+      repo.showcase(c.scope, {
+        lessonId: fixture.lessonId,
+        blockId: fixture.blockId,
+        publication: fixture.publication,
+      }),
+    )
+    try {
+      await waitForDatabaseWait('relation')
+      time = base + 2000
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
+
+  test.each([
+    'conclusão',
+    'quiz',
+    'projeto',
+    'entrega',
+  ] as const)('prêmio atômico nativo de %s reverte o efeito e aceita retry uma única vez', async (effect) => {
+    const c = child(true),
+      fixture = await submissionFixture(),
+      command = fixture.command(),
+      repo = new DrizzleLearningSubmissionDeliveryRepository(current().db, clock),
+      quiz = {
+        kind: 'quiz' as const,
+        passingScore: 100,
+        questions: [
+          {
+            id: 'q',
+            prompt: 'Qual?',
+            choices: [
+              { id: 'yes', label: 'Sim' },
+              { id: 'no', label: 'Não' },
+            ],
+            correctChoiceIds: ['yes'],
+          },
+        ],
+      },
+      publication =
+        effect === 'quiz'
+          ? {
+              ...fixture.publication,
+              blocks: fixture.publication.blocks.map((row) => ({ ...row, kind: 'quiz' as const })),
+            }
+          : fixture.publication
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const [control] = await current().db.select().from(conversationSourceControls)
+    if (control?.mode !== 'canonical')
+      await activateEmptyConversationSourceFixture(current().db, clock)
+    if (effect === 'quiz')
+      await current()
+        .db.update(lessonBlocks)
+        .set({ kind: 'quiz', content: quiz })
+        .where(eq(lessonBlocks.id, fixture.blockId))
+    if (effect === 'entrega')
+      await current()
+        .db.update(lessonBlocks)
+        .set({ content: { kind: 'studio', initialProject: null } })
+        .where(eq(lessonBlocks.id, fixture.blockId))
+    const execute = async () => {
+      if (effect === 'conclusão')
+        return new DrizzleLearningLessonStateRepository(current().db, clock).complete(
+          c.scope,
+          fixture.lessonId,
+          publication,
+        )
+      if (effect === 'quiz') {
+        const answers = { q: ['yes'] },
+          grade = gradeQuizAttempt(quiz, answers)
+        return new DrizzleLearningQuizAttemptRepository(current().db, clock).save(
+          c.scope,
+          {
+            id: command.id,
+            lessonId: fixture.lessonId,
+            blockId: fixture.blockId,
+            revision: fixture.revision,
+            score: grade.score,
+            passed: grade.passed,
+            answers,
+            cooldownMs: 0,
+          },
+          publication,
+        )
+      }
+      if (effect === 'projeto')
+        return new DrizzleLearningSectionProgressRepository(current().db, clock).save(
+          c.scope,
+          {
+            ...fixture.input,
+            records: fixture.input.records.map((row) => ({
+              ...row,
+              completedAt: null,
+              projectPassed: true,
+            })),
+            evidence: {
+              id: randomUUID(),
+              kind: 'section_project',
+              sectionId: fixture.sectionId,
+              blockId: fixture.blockId,
+              revision: 'f'.repeat(32),
+              createdAt: clock().toISOString(),
+              payload: {
+                passed: true,
+                results: [{ checkId: 'laco', passed: true, optional: false }],
+              },
+            },
+          },
+          publication,
+        )
+      return repo.deliver(
+        c.scope,
+        {
+          ...command,
+          project: { formatVersion: 2, files: {} },
+          message: 'Recado privado da prova atômica',
+          contentFingerprint: null,
+          kind: 'studio',
+        },
+        publication,
+      )
+    }
+    await current().db.execute(
+      sql`create function members.test_atomic_learning_award() returns trigger language plpgsql as $$ begin raise exception 'atomic-learning-award-probe'; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_atomic_learning_award before insert on members.xp_events for each row execute function members.test_atomic_learning_award()`,
+    )
+    try {
+      expect(await rejectedOrNull(execute)).toBeInstanceOf(Error)
+      for (const table of [
+        'lesson_evidence',
+        'lesson_completions',
+        'lesson_section_progress',
+        'quiz_attempts',
+        'studio_submissions',
+      ]) {
+        const rows = await current().db.execute(
+          sql`select user_id from ${sql.identifier('members')}.${sql.identifier(table)} where user_id=${c.profileId}::uuid`,
+        )
+        expect(rows).toHaveLength(0)
+      }
+      expect(
+        await current()
+          .db.select()
+          .from(learningConversationMessages)
+          .where(eq(learningConversationMessages.authorId, c.profileId)),
+      ).toHaveLength(0)
+      expect(
+        await current().db.select().from(xpEvents).where(eq(xpEvents.userId, c.profileId)),
+      ).toHaveLength(0)
+      expect(
+        await current()
+          .db.select()
+          .from(gamificationProfiles)
+          .where(eq(gamificationProfiles.userId, c.profileId)),
+      ).toHaveLength(0)
+    } finally {
+      await current().db.execute(sql`drop trigger test_atomic_learning_award on members.xp_events`)
+      await current().db.execute(sql`drop function members.test_atomic_learning_award()`)
+    }
+    await execute()
+    const awarded = await current()
+      .db.select()
+      .from(xpEvents)
+      .where(eq(xpEvents.userId, c.profileId))
+    expect(awarded.length).toBeGreaterThan(0)
+    await execute()
+    expect(
+      await current().db.select().from(xpEvents).where(eq(xpEvents.userId, c.profileId)),
+    ).toHaveLength(awarded.length)
+    expect(
+      await current()
+        .db.select()
+        .from(gamificationProfiles)
+        .where(eq(gamificationProfiles.userId, c.profileId)),
+    ).toMatchObject(effect === 'entrega' ? [] : [{ accountId: c.creator }])
+  })
+
+  async function recordedAccessFixture(
+    scope: ReturnType<typeof child>['scope'],
+    courseId: string,
+    version = () => scope.scope.authorizationVersion,
+  ) {
+    const catalogue = new DrizzleCourseRepository(current().db),
+      course = await catalogue.findCourseById(courseId),
+      entitlements = new DrizzleEntitlementRepository(current().db),
+      journey = new DrizzleKidsJourneyRepository(current().db),
+      financialOwner = randomUUID(),
+      productId = randomUUID(),
+      offerId = randomUUID(),
+      familyId = scope.scope.verifiedActor.familyId
+    if (!course || !familyId) throw new Error('A prova V1 exige curso e família reais da fixture.')
+    // Explicit V2 protocol fixture; the real Auth producer is proved in the integrated probe.
+    const materialized = await journey.initializeLearnerV2(
+      learnerMaterializationV2Fixture({
+        creatorAccountSnapshotId: scope.scope.identity.creatorAccountSnapshotId,
+        learner: {
+          profileId: scope.scope.identity.profileId,
+          admission: 'pending',
+          custody: { kind: 'family_account', familyId },
+        },
+      }),
+    )
+    if (!materialized) throw new Error('A fixture de acesso exige admissão V2 concluída.')
+    await preferences().setPalette(scope, 'green')
+    await entitlements.save(
+      EntitlementAggregate.grant({
+        id: randomUUID(),
+        userId: financialOwner,
+        productId,
+        productKind: 'course',
+        accessType: 'course',
+        courseRef: course.slug,
+        offerId,
+        sourceKind: 'payment',
+        sourceId: randomUUID(),
+        grantedAt: clock(),
+        expiresAt: new Date(base + 86400000),
+        idempotencyKey: randomUUID(),
+        snapshot: {
+          offerId,
+          offerSlug: course.slug,
+          productId,
+          sku: 'v1-prova',
+          name: 'Matrícula V1 da prova',
+          kind: 'course',
+          accessType: 'course',
+          courseRef: course.slug,
+          fulfillment: null,
+          resolvedAt: clock().toISOString(),
+        },
+      }),
+    )
+    // Só a fonte Auth é dublê de contrato. Origem comercial C é distinta do criador A e Study B.
+    return new LearnerLegacyRecordedAccessService({
+      origin: {
+        read: async (request) => ({
+          state: 'resolved',
+          request,
+          identity: scope.scope.identity,
+          authorizationVersion: version(),
+          family: { familyId, legacyAccountId: financialOwner },
+          financialOrigin: { kind: 'family_legacy', familyId, accountId: financialOwner },
+          checkedAt: clock().toISOString(),
+          validUntil: new Date(base + 2000).toISOString(),
+        }),
+      },
+      courses: catalogue,
+      entitlements,
+      journey: new KidsJourneyQueryService(journey),
+      shadow: { observeRecordedCourse: () => {} },
+      clock,
+    })
+  }
+
+  async function nativeLiveProjectFixture() {
+    const c = child(true),
+      fixture = await studioBindingFixture(),
+      cohortId = randomUUID(),
+      sessionId = randomUUID(),
+      occurrenceId = randomUUID(),
+      workspaceId = randomUUID(),
+      enrollmentId = randomUUID(),
+      grantId = randomUUID(),
+      deviceId = randomUUID(),
+      project = StudioProjectDocumentSchema.parse({
+        ...documentFixture('python', 'pro'),
+        id: workspaceId,
+        assets: [],
+      }),
+      baseline = studioLessonBaseline({
+        blockId: fixture.blockId,
+        lessonId: fixture.lessonId,
+        courseId: fixture.courseId,
+        configuration: { initialProject: project, pythonLevel: 2 },
+      })
+    await current()
+      .db.update(courses)
+      .set({ modality: 'live' })
+      .where(eq(courses.id, fixture.courseId))
+    await current()
+      .db.update(lessonBlocks)
+      .set({ content: { kind: 'studio', initialProject: project, pythonLevel: 2 } })
+      .where(eq(lessonBlocks.id, fixture.blockId))
+    await current()
+      .db.insert(liveCohorts)
+      .values({
+        id: cohortId,
+        courseId: fixture.courseId,
+        document: {
+          id: cohortId,
+          programId: '',
+          title: 'Turma nativa da prova',
+          timeZone: 'America/Sao_Paulo',
+          capacity: 1,
+          accessDays: 1,
+          teacherIds: [],
+          status: 'open',
+          createdAt: clock().toISOString(),
+          courseId: fixture.courseId,
+        },
+      })
+    await current()
+      .db.insert(liveSessions)
+      .values({
+        id: sessionId,
+        cohortId,
+        document: {
+          id: sessionId,
+          cohortId,
+          order: 0,
+          lessonId: fixture.lessonId,
+          plan: { title: 'Encontro', instructions: '', starterProjectId: null, materials: [] },
+          startsAt: new Date(base - 1000).toISOString(),
+          endsAt: new Date(base + 60000).toISOString(),
+          accessEndsAt: new Date(base + 120000).toISOString(),
+          occurrenceId,
+        },
+      })
+    await current()
+      .db.insert(liveOccurrences)
+      .values({
+        id: occurrenceId,
+        cohortId,
+        sessionId,
+        document: {
+          id: occurrenceId,
+          sessionId,
+          startsAt: new Date(base - 1000).toISOString(),
+          endsAt: new Date(base + 60000).toISOString(),
+          hardEndsAt: new Date(base + 120000).toISOString(),
+          state: 'live',
+          version: 1,
+          speakingMode: 'open',
+          chatEnabled: true,
+          teachers: {},
+          participants: [],
+          messages: [],
+          recording: { state: 'not_started', published: false, version: 0, storageKey: null },
+        },
+      })
+    await current()
+      .db.insert(liveEnrollments)
+      .values({
+        id: enrollmentId,
+        cohortId,
+        accountId: c.creator,
+        learnerId: c.profileId,
+        status: 'active',
+        document: {
+          id: enrollmentId,
+          cohortId,
+          accountId: c.creator,
+          learnerId: c.profileId,
+          learnerName: 'Aprendiz da prova',
+          status: 'active',
+          source: 'manual',
+          createdAt: clock().toISOString(),
+        },
+      })
+    await current()
+      .db.insert(liveAccessGrants)
+      .values({
+        id: grantId,
+        enrollmentId,
+        sessionId,
+        startsAt: new Date(base - 1000),
+        endsAt: new Date(base + 1500),
+      })
+    await current()
+      .db.insert(liveWorkspaces)
+      .values({
+        id: workspaceId,
+        sessionId,
+        learnerId: c.profileId,
+        accountId: c.creator,
+        revision: 1,
+        writerEpoch: 2,
+        writerId: c.profileId,
+        writerDeviceId: deviceId,
+        leaseExpiresAt: new Date(base + 1000),
+        project,
+        projectKey: `${fixture.courseId}:${fixture.blockId}`,
+        lessonIds: [fixture.lessonId],
+        updatedAt: clock(),
+      })
+    await current().db.insert(studioLessonBaselines).values(baseline)
+    await current().db.insert(studioLessonBindings).values({
+      userId: c.profileId,
+      accountId: c.creator,
+      blockId: fixture.blockId,
+      baselineId: baseline.id,
+      workspaceId,
+    })
+    // Classificação explícita já qualificada da ligação histórica; GET não produz binding nem identidade.
+    await current().db.insert(learningLessonSubjects).values({
+      subjectId: c.profileId,
+      lessonId: fixture.lessonId,
+      subjectKind: 'learner_profile',
+      creatorAccountSnapshotId: c.creator,
+      createdAt: clock(),
+    })
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    const input = {
+      lessonId: fixture.lessonId,
+      live: {
+        context: {
+          kind: 'live' as const,
+          workspaceId,
+          sessionId,
+          blockId: fixture.blockId,
+          deviceId,
+          writerEpoch: 2,
+        },
+        expectedWorkspaceRevision: 1,
+      },
+      subject: studioRuntimeSubject(project),
+    }
+    return { ...fixture, c, input, baseline, workspaceId, grantId, enrollmentId, occurrenceId }
+  }
+
+  test('projeto ao vivo nativo lê autoria real com B/C, origem A cercada e UUID compartilhado, sem materializar', async () => {
+    const fixture = await nativeLiveProjectFixture(),
+      repo = new DrizzleLearningLiveProjectReader(current().db, clock)
+    const first = await repo.read(fixture.c.scope, fixture.input)
+    expect(first).toMatchObject({
+      baselineId: fixture.baseline.id,
+      validUntil: new Date(base + 1000).toISOString(),
+      curation: { pythonLevel: 2 },
+    })
+    expect(await repo.read(withAnotherAuthorizer(fixture.c.scope), fixture.input)).toEqual(first)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, fixture.c.profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(liveWorkspaces)
+        .where(eq(liveWorkspaces.id, fixture.workspaceId)),
+    ).toMatchObject([{ revision: 1, writerEpoch: 2, accountId: fixture.c.creator }])
+    for (const change of ['device', 'epoch', 'revision', 'session', 'subject'] as const) {
+      const invalid = structuredClone(fixture.input)
+      if (change === 'device') invalid.live.context.deviceId = randomUUID()
+      if (change === 'epoch') invalid.live.context.writerEpoch++
+      if (change === 'revision') invalid.live.expectedWorkspaceRevision++
+      if (change === 'session') invalid.live.context.sessionId = randomUUID()
+      if (change === 'subject') invalid.subject = { ...invalid.subject, id: randomUUID() }
+      expect(await rejected(() => repo.read(fixture.c.scope, invalid))).toBeInstanceOf(Error)
+    }
+    await current()
+      .db.update(liveAccessGrants)
+      .set({ revokedAt: clock() })
+      .where(eq(liveAccessGrants.id, fixture.grantId))
+    expect(await rejected(() => repo.read(fixture.c.scope, fixture.input))).toHaveProperty(
+      'code',
+      'LIVE_ACCESS_DENIED',
+    )
+    await current()
+      .db.update(liveAccessGrants)
+      .set({ revokedAt: null })
+      .where(eq(liveAccessGrants.id, fixture.grantId))
+    await current()
+      .db.delete(learningLessonSubjects)
+      .where(
+        and(
+          eq(learningLessonSubjects.subjectId, fixture.c.profileId),
+          eq(learningLessonSubjects.lessonId, fixture.lessonId),
+        ),
+      )
+    expect(await rejected(() => repo.read(fixture.c.scope, fixture.input))).toBeInstanceOf(
+      LearningSubjectClassificationRequiredError,
+    )
+  })
+
+  test('projeto ao vivo nativo recusa lease vencida durante SELECT sem renovar prova Auth ou autoria', async () => {
+    const fixture = await nativeLiveProjectFixture(),
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningLiveProjectReader(current().db, () => new Date(time)),
+      holder = current().db.transaction(async (tx) => {
+        await tx.execute(sql`lock table members.live_occurrences in access exclusive mode`)
+        locked.resolve()
+        await release.promise
+      })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.read(fixture.c.scope, fixture.input))
+    try {
+      await waitForDatabaseWait('relation')
+      time = base + 1000
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+      expect(
+        await current()
+          .db.select()
+          .from(liveWorkspaces)
+          .where(eq(liveWorkspaces.id, fixture.workspaceId)),
+      ).toMatchObject([{ leaseExpiresAt: new Date(base + 1000), revision: 1 }])
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+    }
+  })
+
+  test('composição E1 preserva matrícula V1 factual C e guarda navegação/resposta/tentativa na origem A com B e C', async () => {
+    if (
+      !(
+        await current().db.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
+      )[0]
+    )
+      await publishKidsSeedForTest(current().db)
+    const c = child(),
+      fixture = await nativeActivityFixture(),
+      rights = new DrizzleAccessRightsRepository(current().db),
+      source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+      beneficiary = { kind: 'profile' as const, profileId: c.profileId },
+      logger = createLogger({ level: 'error' })
+    await rights.applySource(
+      {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        beneficiary,
+        profileCapacity: null,
+        state: 'confirmed',
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource: { kind: 'course', courseId: fixture.lesson.courseId },
+            actions: ['execute', 'continue', 'read'],
+            startsAt: new Date(base - 1000).toISOString(),
+            endsAt: new Date(base + 86400000).toISOString(),
+            policyVersion: 'native-execution-test-v1',
+            status: 'active',
+          },
+        ],
+      },
+      clock(),
+    )
+    // Only Auth identity/policy are contract doubles here. Decision, license/audit, production
+    // composition, course publication and every learning read/write are the real implementations.
+    let authorizationVersion = 1
+    const lifecycleFixture = new LearningEventLifecycleFixture(clock)
+    lifecycleFixture.observe(c.scope)
+    const rewardRepository = new DrizzleGamificationRepository(current().db, clock)
+    const decisions = new AccessDecisionService({
+        identity: {
+          scope: async (_actor, selection) => ({
+            profileId: selection.profileId,
+            actorAllowed: true,
+            admission: 'ready',
+            authorizationVersion,
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        policy: {
+          policy: async (_actor, selection) => ({
+            state: 'available',
+            actions: [selection.action],
+            validUntil: new Date(base + 2000).toISOString(),
+          }),
+        },
+        rights,
+        clock,
+        id: randomUUID,
+        logger,
+      }),
+      service = createLearningExecution({
+        regular: {
+          read: async () => {
+            throw new Error('Study não consulta sessão adulta.')
+          },
+        },
+        parent: {
+          read: async () => {
+            throw new Error('Study não consulta sessão parental.')
+          },
+        },
+        lifecycle: lifecycleFixture,
+        recorded: await recordedAccessFixture(
+          c.scope,
+          fixture.courseId,
+          () => authorizationVersion,
+        ),
+        db: current().db,
+        clock,
+        courses: new DrizzleCourseRepository(current().db),
+        decisions,
+        preview: {
+          read: async () => {
+            throw new Error('Fluxo infantil não chama prévia de equipe.')
+          },
+        },
+        legacyAccess: {
+          requireById: async () => {
+            throw new Error('Licença positiva não inventa matrícula legada')
+          },
+        },
+        journey: {
+          courseState: async () => {
+            throw new Error('Concessão específica não depende da Jornada')
+          },
+        },
+        sections: nativeSections(),
+        content: new DrizzleLearningRepository(current().db),
+        projectEvaluator: new SectionProgressionService(
+          new DrizzleLearningRepository(current().db),
+          new DrizzleProgressRepository(current().db),
+          new DrizzleQuizAttemptRepository(current().db),
+          new DrizzleStudioSubmissionRepository(current().db),
+          clock,
+          new DrizzleCertificateRepository(current().db),
+          new DrizzleCreationsRepository(current().db),
+          async (id) =>
+            (await new DrizzleCourseRepository(current().db).findCourseById(id))?.modality ??
+            'recorded',
+        ),
+      }),
+      request = (scope: typeof c.scope) => ({
+        actor: {
+          userId: scope.scope.identity.profileId,
+          accountId: scope.scope.actor.userId,
+          privileged: false,
+        },
+        storage: { resolve: async () => scope },
+      })
+    await preferences().setPalette(c.scope, 'green')
+    await current()
+      .db.insert(accountDeletionFences)
+      .values({ accountId: c.creator, createdAt: clock() })
+    await service.checkAction(request(c.scope), fixture.lessonId, fixture.sectionId, {
+      operationId: randomUUID(),
+      revision: fixture.input.structureRevision,
+    })
+    await service.navigate(request(c.scope), fixture.lessonId, fixture.activitySectionId)
+    const command = {
+      revision: fixture.attempt.revision,
+      answers: fixture.attempt.answers,
+      hintsUsed: 0,
+      positionSeconds: null,
+    }
+    await service.save(request(c.scope), fixture.lessonId, fixture.activityId, command)
+    const accepted = await service.attempt(
+      request(withAnotherAuthorizer(c.scope)),
+      fixture.lessonId,
+      fixture.activityId,
+      { ...command, id: randomUUID() },
+    )
+    expect(accepted.attempt.result.passed).toBe(true)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(lessonNavigation)
+          .where(eq(lessonNavigation.lessonId, fixture.lessonId))
+      ).map((row) => row.accountId),
+    ).toEqual([c.creator])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(lessonBlockProgress)
+          .where(eq(lessonBlockProgress.blockId, fixture.activityId))
+      ).map((row) => row.accountId),
+    ).toEqual([c.creator])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(learningAttempts)
+          .where(eq(learningAttempts.lessonId, fixture.lessonId))
+      ).map((row) => row.accountId),
+    ).toEqual([c.creator])
+    const course = await new DrizzleCourseRepository(current().db).findCourseById(fixture.courseId)
+    if (!course) throw new Error('Curso da prova ausente.')
+    const resume = await service.position(request(c.scope), course.slug, fixture.lessonId, 7)
+    expect(resume.positionSeconds).toBe(7)
+    const completed = await service.complete(
+      request(withAnotherAuthorizer(c.scope)),
+      fixture.lessonId,
+    )
+    expect(completed.completedLessons).toBe(1)
+    expect(completed.gamification?.xpAwarded).toBe(10)
+    const replay = await service.complete(request(c.scope), fixture.lessonId)
+    expect(replay.gamification?.xpAwarded).toBe(0)
+    expect((await rewardRepository.getProfile(c.profileId, 'kids'))?.accountId).toBe(c.creator)
+    const quizId = randomUUID()
+    await current()
+      .db.insert(lessonBlocks)
+      .values({
+        id: quizId,
+        lessonId: fixture.lessonId,
+        kind: 'quiz',
+        sortOrder: 3,
+        contentRevision: 'd'.repeat(32),
+        content: {
+          kind: 'quiz',
+          passingScore: 100,
+          questions: [
+            {
+              id: 'q1',
+              prompt: 'Escolha',
+              choices: [
+                { id: 'yes', label: 'Sim' },
+                { id: 'no', label: 'Não' },
+              ],
+              correctChoiceIds: ['yes'],
+            },
+          ],
+        },
+      })
+    const [structure] = await current()
+      .db.select()
+      .from(lessonStructures)
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    if (!structure) throw new Error('Estrutura da prova ausente.')
+    await current()
+      .db.update(lessonStructures)
+      .set({
+        sections: structure.sections.map((section) =>
+          section.id === fixture.activitySectionId
+            ? { ...section, blockIds: [...section.blockIds, quizId] }
+            : section,
+        ),
+      })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    const quizOperation = randomUUID(),
+      wrong = { q1: ['no'] },
+      failed = await service.quiz(
+        request(c.scope),
+        fixture.lessonId,
+        quizId,
+        wrong,
+        quizOperation,
+        'd'.repeat(32),
+      ),
+      repeated = await service.quiz(
+        request(c.scope),
+        fixture.lessonId,
+        quizId,
+        wrong,
+        quizOperation,
+        'd'.repeat(32),
+      )
+    expect(failed.passed).toBe(false)
+    expect(repeated.attemptsCount).toBe(1)
+    expect(
+      await rejected(() =>
+        service.quiz(
+          request(c.scope),
+          fixture.lessonId,
+          quizId,
+          { q1: ['yes'] },
+          quizOperation,
+          'd'.repeat(32),
+        ),
+      ),
+    ).toBeInstanceOf(LearningConflictError)
+    expect(
+      await rejected(() =>
+        service.quiz(
+          request(c.scope),
+          fixture.lessonId,
+          quizId,
+          wrong,
+          randomUUID(),
+          'd'.repeat(32),
+        ),
+      ),
+    ).toHaveProperty('code', 'QUIZ_COOLDOWN')
+    await current()
+      .db.update(lessonBlocks)
+      .set({ contentRevision: 'e'.repeat(32) })
+      .where(eq(lessonBlocks.id, quizId))
+    for (const revision of ['d'.repeat(32), 'e'.repeat(32)])
+      expect(
+        await rejected(() =>
+          service.quiz(request(c.scope), fixture.lessonId, quizId, wrong, quizOperation, revision),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
+    expect(
+      (await current().db.select().from(quizAttempts).where(eq(quizAttempts.id, quizOperation)))
+        .length,
+    ).toBe(1)
+    const workspaceId = randomUUID(),
+      projectSectionId = randomUUID(),
+      project = {
+        formatVersion: 2,
+        name: 'Projeto com laço',
+        files: {},
+        ir: {
+          version: 2,
+          html: [],
+          css: [],
+          extensions: [],
+          behavior: {
+            molds: [],
+            start: [],
+            events: [],
+            loops: [{ type: 'repeat', times: { type: 'num', value: 3 }, body: [] }],
+          },
+        },
+      }
+    await current()
+      .db.insert(lessonBlocks)
+      .values({
+        id: workspaceId,
+        lessonId: fixture.lessonId,
+        kind: 'studio',
+        sortOrder: 4,
+        contentRevision: 'f'.repeat(32),
+        content: { kind: 'studio', initialProject: project },
+      })
+    const [beforeProject] = await current()
+      .db.select()
+      .from(lessonStructures)
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    if (!beforeProject) throw new Error('Estrutura de projetos da prova ausente.')
+    await current()
+      .db.update(lessonStructures)
+      .set({
+        sections: [
+          ...beforeProject.sections,
+          {
+            ...defaultLessonSection(projectSectionId, 'Use um laço', []),
+            intent: 'application',
+            workspaceBlockId: workspaceId,
+            completion: {
+              version: 1,
+              blockIds: [],
+              projectChecks: [{ id: 'laco', label: 'Use um laço', rule: { type: 'usesLoop' } }],
+            },
+          },
+        ],
+      })
+      .where(eq(lessonStructures.lessonId, fixture.lessonId))
+    const checkedProject = await service.projectCheck(
+      request(c.scope),
+      fixture.lessonId,
+      projectSectionId,
+      beforeProject.revision,
+      project,
+      {},
+    )
+    expect(checkedProject).toMatchObject({ passed: true, results: [{ id: 'laco', passed: true }] })
+    expect(
+      await current()
+        .db.select()
+        .from(lessonEvidence)
+        .where(
+          and(
+            eq(lessonEvidence.lessonId, fixture.lessonId),
+            eq(lessonEvidence.kind, 'section_project'),
+          ),
+        ),
+    ).toMatchObject([{ userId: c.profileId, accountId: c.creator, sectionId: projectSectionId }])
+    const factual = await service.showcaseSource(request(c.scope), {
+      actor: {
+        kind: 'learner_profile',
+        actor: c.scope.scope.actor,
+        sessionExpiresAt: new Date(base + 700).toISOString(),
+      },
+      lessonId: fixture.lessonId,
+      blockId: workspaceId,
+    })
+    expect(factual.validUntil).toBe(new Date(base + 700).toISOString())
+    expect(factual.identity).toEqual(c.scope.scope.identity)
+    authorizationVersion = 2
+    expect(
+      await rejected(() =>
+        service.save(request(c.scope), fixture.lessonId, fixture.activityId, command),
+      ),
+    ).toBeInstanceOf(LearningIdentityUnavailableError)
+  })
 
   test('pipeline nativo bloqueia atividade futura, corrige resposta no servidor e mantém progresso entre autorizadores', async () => {
     const c = child(),
@@ -11001,6 +13212,68 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .db.select()
         .from(learningPreferences)
         .where(eq(learningPreferences.subjectId, c.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test.each([
+    'adult_account',
+    'learner_profile',
+  ] as const)('janela comercial %s vence durante INSERT sem renovar Auth ou conservar efeito', async (kind) => {
+    const c = child(),
+      accountId = randomUUID(),
+      context: LearningStorageContext = {
+        ...(kind === 'adult_account' ? { kind, accountId } : c.scope),
+        executionWindow: {
+          checkedAt: new Date(base).toISOString(),
+          validUntil: new Date(base + 100).toISOString(),
+        },
+      },
+      subjectId = kind === 'adult_account' ? accountId : c.profileId,
+      locked = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    let time = base
+    const repo = new DrizzleLearningPreferencesRepository(current().db, () => new Date(time))
+    await current().db.execute(
+      sql`create function members.test_commercial_window() returns trigger language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended('storage-test:commercial-window',0)); return NEW; end $$`,
+    )
+    await current().db.execute(
+      sql`create trigger test_commercial_window before insert on members.learning_preferences for each row execute function members.test_commercial_window()`,
+    )
+    const holder = current().db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended('storage-test:commercial-window',0))`,
+      )
+      locked.resolve()
+      await release.promise
+    })
+    await locked.promise
+    const pending = rejectedOrNull(() => repo.setPalette(context, 'green'))
+    try {
+      await waitForDatabaseWait()
+      // Auth itself still has 1.8 seconds; the independent purchased period has ended.
+      time = base + 200
+      release.resolve()
+      expect(await pending).toBeInstanceOf(LearningIdentityUnavailableError)
+    } finally {
+      release.resolve()
+      await holder
+      await pending
+      await current().db.execute(
+        sql`drop trigger test_commercial_window on members.learning_preferences`,
+      )
+      await current().db.execute(sql`drop function members.test_commercial_window()`)
+    }
+    expect(
+      await current()
+        .db.select()
+        .from(learningPreferences)
+        .where(eq(learningPreferences.subjectId, subjectId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, c.profileId)),
     ).toHaveLength(0)
   })
 

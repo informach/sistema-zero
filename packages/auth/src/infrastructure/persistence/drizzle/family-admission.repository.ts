@@ -3,17 +3,22 @@ import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/famil
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import type {
   FamilyAdmissionChangeCommand,
-  FamilyLearnerMaterializationReceipt,
   ProfileCapacityCancellation,
   ProfileCapacityReservation,
 } from '@sistemazero/core/profile-admission'
 import {
   FamilyAdmissionChangeCommandSchema,
   FamilyAdmissionViewSchema,
-  FamilyLearnerMaterializationReceiptSchema,
   ProfileCapacityCancellationSchema,
   ProfileCapacityReservationSchema,
 } from '@sistemazero/core/profile-admission'
+import {
+  type LearnerMaterializationV2Receipt as FamilyLearnerMaterializationReceipt,
+  LearnerMaterializationV2ReceiptSchema as FamilyLearnerMaterializationReceiptSchema,
+  LearnerMaterializationV2CommandSchema,
+  learnerMaterializationV2RequestHash,
+  learnerMaterializationV2SourceHash,
+} from '@sistemazero/core/profile-admission/materialization-v2'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
@@ -52,29 +57,71 @@ type State = {
   intent: Intent
   admission: Admission
   profile: typeof profiles.$inferSelect
+  profileCreatedAtUTC6: string
+  intentCreatedAtUTC6: string
 }
 
-function commands(attempt: Attempt, intent: Intent) {
+type GenerationProjection = {
+  profileCreatedAtUTC6: string | null
+  intentCreatedAtUTC6: string | null
+}
+/** O birth é lido do profile em SQL UTC6 e precisa corresponder à criação original preservada. */
+function commands(
+  attempt: Attempt,
+  intent: Intent,
+  profile: typeof profiles.$inferSelect | null,
+  generation: GenerationProjection,
+) {
+  if (
+    !profile ||
+    profile.id !== intent.profileId ||
+    attempt.profileId !== intent.profileId ||
+    profile.accountUserId !== intent.userId ||
+    profile.familyId !== intent.familyId ||
+    profile.custodyKind !== 'family_account' ||
+    !generation.profileCreatedAtUTC6 ||
+    generation.profileCreatedAtUTC6 !== generation.intentCreatedAtUTC6
+  )
+    return null
   const learner = {
     profileId: attempt.profileId,
     admission: 'pending' as const,
     custody: { kind: 'family_account' as const, familyId: intent.familyId },
   }
-  return {
-    reservation: {
-      operationId: attempt.reservationOperationId,
-      allocationId: attempt.allocationId,
-      source: { kind: attempt.sourceKind, id: attempt.sourceId, version: attempt.sourceVersion },
-      learner,
-    },
-    materialization: {
+  try {
+    const source = {
+      purpose: 'family_learner_materialization_v2' as const,
       operationId: attempt.materializationOperationId,
+      admissionAttemptId: attempt.id,
       learner,
       creatorAccountSnapshotId: intent.userId,
-    },
-    cancellationOperationId: attempt.cancellationOperationId,
+      authProfileCreatedAtUTC6: generation.profileCreatedAtUTC6,
+      creation: {
+        requestId: intent.requestId,
+        requestHash: intent.requestHash,
+        authorityRef: intent.authorityRef,
+        createdAtUTC6: generation.intentCreatedAtUTC6,
+      },
+    }
+    return {
+      reservation: {
+        operationId: attempt.reservationOperationId,
+        allocationId: attempt.allocationId,
+        source: { kind: attempt.sourceKind, id: attempt.sourceId, version: attempt.sourceVersion },
+        learner,
+      },
+      materialization: LearnerMaterializationV2CommandSchema.parse({
+        ...source,
+        sourceHash: learnerMaterializationV2SourceHash(source),
+      }),
+      cancellationOperationId: attempt.cancellationOperationId,
+    }
+  } catch {
+    return null
   }
 }
+const QUARANTINED_GENERATION = Symbol('quarantined-generation')
+
 function view(attempt: Attempt) {
   return FamilyAdmissionViewSchema.parse({
     profileId: attempt.profileId,
@@ -141,55 +188,96 @@ export class DrizzleFamilyAdmissionRepository implements FamilyAdmissionReposito
       leaseUntil <= at
     )
       throw new FamilyAuthorityUnavailableError()
-    return this.db.transaction(async (tx) => {
-      const [candidate] = await tx
-        .select({
-          admission: familyClaim,
-          attempt: profileAdmissionAttempts,
-          intent: profileCreationIntents,
+    // Limite operacional, sem recursão/uma transação longa. Cada poison libera a fila ao commit.
+    for (let skipped = 0; skipped < 100; skipped++) {
+      const claimed = await this.db.transaction<
+        FamilyAdmissionJob | null | typeof QUARANTINED_GENERATION
+      >(async (tx) => {
+        const [candidate] = await tx
+          .select({
+            admission: familyClaim,
+            attempt: profileAdmissionAttempts,
+            intent: profileCreationIntents,
+            profile: profiles,
+            profileCreatedAtUTC6: sql<
+              string | null
+            >`to_char(${profiles.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+            intentCreatedAtUTC6: sql<string>`to_char(${profileCreationIntents.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          })
+          .from(familyClaim)
+          .innerJoin(
+            profileAdmissionAttempts,
+            and(
+              eq(profileAdmissionAttempts.id, familyClaim.currentAttemptId),
+              eq(profileAdmissionAttempts.profileId, familyClaim.profileId),
+            ),
+          )
+          .innerJoin(
+            profileCreationIntents,
+            eq(profileCreationIntents.profileId, familyClaim.profileId),
+          )
+          .leftJoin(profiles, eq(profiles.id, familyClaim.profileId))
+          .where(
+            and(
+              eq(familyClaim.status, 'pending'),
+              profileId ? eq(familyClaim.profileId, profileId) : undefined,
+              inArray(profileAdmissionAttempts.state, ['pending', 'cancelling']),
+              lte(familyClaim.nextAttemptAt, at),
+              or(isNull(familyClaim.leaseUntil), lte(familyClaim.leaseUntil, at)),
+            ),
+          )
+          .orderBy(asc(familyClaim.nextAttemptAt), asc(familyClaim.profileId))
+          .limit(1)
+          .for('update', { of: familyClaim, skipLocked: true })
+        if (!candidate) return null
+        const projected = commands(
+          candidate.attempt,
+          candidate.intent,
+          candidate.profile,
+          candidate,
+        )
+        if (!projected) {
+          await tx
+            .update(profileAdmissionAttempts)
+            .set({
+              state: 'needs_action',
+              cancelAction: null,
+              failureCode: 'PROFILE_CUSTODY_CHANGED',
+              version: candidate.attempt.version + 1,
+              updatedAt: at,
+            })
+            .where(eq(profileAdmissionAttempts.id, candidate.attempt.id))
+          await tx
+            .update(profileAdmissions)
+            .set({
+              leaseId: null,
+              leaseUntil: null,
+              lastErrorCode: 'PROFILE_CUSTODY_CHANGED',
+              updatedAt: at,
+            })
+            .where(eq(profileAdmissions.profileId, candidate.admission.profileId))
+          return QUARANTINED_GENERATION
+        }
+        const leaseId = this.newId(),
+          count = candidate.admission.attempts + 1
+        await tx
+          .update(profileAdmissions)
+          .set({ leaseId, leaseUntil, attempts: count, updatedAt: at })
+          .where(eq(profileAdmissions.profileId, candidate.admission.profileId))
+        return FamilyAdmissionJobSchema.parse({
+          profileId: candidate.attempt.profileId,
+          attemptId: candidate.attempt.id,
+          attemptVersion: candidate.attempt.version,
+          state: candidate.attempt.state,
+          leaseId,
+          leaseUntil: leaseUntil.toISOString(),
+          attempts: count,
+          ...projected,
         })
-        .from(familyClaim)
-        .innerJoin(
-          profileAdmissionAttempts,
-          and(
-            eq(profileAdmissionAttempts.id, familyClaim.currentAttemptId),
-            eq(profileAdmissionAttempts.profileId, familyClaim.profileId),
-          ),
-        )
-        .innerJoin(
-          profileCreationIntents,
-          eq(profileCreationIntents.profileId, familyClaim.profileId),
-        )
-        .where(
-          and(
-            eq(familyClaim.status, 'pending'),
-            profileId ? eq(familyClaim.profileId, profileId) : undefined,
-            inArray(profileAdmissionAttempts.state, ['pending', 'cancelling']),
-            lte(familyClaim.nextAttemptAt, at),
-            or(isNull(familyClaim.leaseUntil), lte(familyClaim.leaseUntil, at)),
-          ),
-        )
-        .orderBy(asc(familyClaim.nextAttemptAt), asc(familyClaim.profileId))
-        .limit(1)
-        .for('update', { of: familyClaim, skipLocked: true })
-      if (!candidate) return null
-      const leaseId = this.newId(),
-        count = candidate.admission.attempts + 1
-      await tx
-        .update(profileAdmissions)
-        .set({ leaseId, leaseUntil, attempts: count, updatedAt: at })
-        .where(eq(profileAdmissions.profileId, candidate.admission.profileId))
-      return FamilyAdmissionJobSchema.parse({
-        profileId: candidate.attempt.profileId,
-        attemptId: candidate.attempt.id,
-        attemptVersion: candidate.attempt.version,
-        state: candidate.attempt.state,
-        leaseId,
-        leaseUntil: leaseUntil.toISOString(),
-        attempts: count,
-        ...commands(candidate.attempt, candidate.intent),
       })
-    })
+      if (claimed !== QUARANTINED_GENERATION) return claimed
+    }
+    return null
   }
 
   private async withJob<T>(
@@ -223,6 +311,8 @@ export class DrizzleFamilyAdmissionRepository implements FamilyAdmissionReposito
           attempt: profileAdmissionAttempts,
           intent: profileCreationIntents,
           profile: profiles,
+          profileCreatedAtUTC6: sql<string>`to_char(${profiles.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          intentCreatedAtUTC6: sql<string>`to_char(${profileCreationIntents.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
         })
         .from(profileAdmissions)
         .innerJoin(
@@ -240,15 +330,17 @@ export class DrizzleFamilyAdmissionRepository implements FamilyAdmissionReposito
         .where(eq(profileAdmissions.profileId, job.profileId))
         .for('update')
       const at = now(this.clock)
+      const projected = state ? commands(state.attempt, state.intent, state.profile, state) : null
       if (
         state?.admission.status !== 'pending' ||
+        !projected ||
         state.admission.leaseId !== job.leaseId ||
         !state.admission.leaseUntil ||
         state.admission.leaseUntil <= at ||
         state.attempt.id !== job.attemptId ||
         state.attempt.version !== job.attemptVersion ||
         state.attempt.state !== job.state ||
-        JSON.stringify(commands(state.attempt, state.intent)) !==
+        JSON.stringify(projected) !==
           JSON.stringify({
             reservation: job.reservation,
             materialization: job.materialization,
@@ -376,6 +468,11 @@ export class DrizzleFamilyAdmissionRepository implements FamilyAdmissionReposito
       JSON.stringify(receipt.source) !== JSON.stringify(expected.source) ||
       receipt.allocationVersion !== 1 ||
       materialization.operationId !== job.materialization.operationId ||
+      materialization.purpose !== job.materialization.purpose ||
+      materialization.admissionAttemptId !== job.attemptId ||
+      materialization.authProfileCreatedAtUTC6 !== job.materialization.authProfileCreatedAtUTC6 ||
+      materialization.sourceHash !== job.materialization.sourceHash ||
+      materialization.requestHash !== learnerMaterializationV2RequestHash(job.materialization) ||
       materialization.profileId !== job.profileId ||
       materialization.familyId !== custody.familyId ||
       materialization.creatorAccountSnapshotId !== job.materialization.creatorAccountSnapshotId

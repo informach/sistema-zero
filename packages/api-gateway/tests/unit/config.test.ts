@@ -1253,7 +1253,7 @@ describe('gateway.config.ts (configuração real)', () => {
       methods: ['POST'],
       pathPattern: '/members/internal/material-downloads',
       auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
-      rateLimit: { by: 'json-field', field: 'actor.userId' },
+      rateLimit: { by: 'json-field', field: 'requesterAccountId' },
     })
   })
 

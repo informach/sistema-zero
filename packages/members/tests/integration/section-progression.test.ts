@@ -8,7 +8,7 @@ import {
   type SectionProgressView,
 } from '@sistemazero/core/learning'
 import { sceneSegmentAnswers } from '@sistemazero/core/learning/scene'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { quizRevisionForTest, buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 type Payload = {
   blocks: { id: string }[]
@@ -315,8 +315,9 @@ describe('section gates across HTTP and persistence', () => {
     })
     section.blockIds.push(quizId)
     section.completion.blockIds = [quizId]
-    const attempt = (answer: string) =>
+    const attempt = async (answer: string) =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
+        operationId: randomUUID(), revision: await quizRevisionForTest(ctx.app, quizId),
         answers: { q: [answer] },
       })
     const wrong = await attempt('no')
@@ -535,7 +536,7 @@ describe('section gates across HTTP and persistence', () => {
     const response = await ctx.request(
       `/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`,
       'POST',
-      { answers: { q: ['yes'] } },
+      { operationId: randomUUID(), revision: await quizRevisionForTest(ctx.app, quizId), answers: { q: ['yes'] } },
     )
     expect(response.status).toBe(423)
     expect(await response.text()).not.toContain('correctChoiceIds')
@@ -574,8 +575,9 @@ describe('section gates across HTTP and persistence', () => {
       ),
     })
     expect((await json(ctx.read())).blocks.some((b) => b.id === quizId)).toBe(true)
-    const answer = () =>
+    const answer = async () =>
       ctx.request(`/lessons/${ctx.lessonId}/blocks/${quizId}/quiz-attempts`, 'POST', {
+        operationId: randomUUID(), revision: await quizRevisionForTest(ctx.app, quizId),
         answers: { q: ['prepare'] },
       })
     expect((await answer()).status).toBe(200)

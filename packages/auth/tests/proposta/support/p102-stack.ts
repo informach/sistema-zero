@@ -27,6 +27,8 @@ import { ConsentService } from '../../../src/application/consents/consent.servic
 import { GuardianService } from '../../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../../src/application/guardians/guardian-invitation.service'
 import { AdultRemovalOrchestratorService } from '../../../src/application/internal/adult-removal-orchestrator.service'
+import { ParentReportDeliveryService } from '../../../src/application/internal/parent-report-delivery.service'
+import { ParentReportGamesService } from '../../../src/application/internal/parent-report-games.service'
 import { ReadAccessIdentityService } from '../../../src/application/internal/read-access-identity.service'
 import { ReadAdultRemovalPurposeService } from '../../../src/application/internal/read-adult-removal-purpose.service'
 import { ReadConversationDeliveryLifecycleService } from '../../../src/application/internal/read-conversation-delivery-lifecycle.service'
@@ -39,9 +41,11 @@ import { ReadLearningEventDeliveryLifecycleService } from '../../../src/applicat
 import { ReadOwnParentSessionService } from '../../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../../src/application/internal/read-own-regular-session.service'
 import { ReadProfileAffiliationsService } from '../../../src/application/internal/read-profile-affiliations.service'
+import { ReadRankingCohortFactsService } from '../../../src/application/internal/read-ranking-cohort-facts.service'
 import { ReadStaffAccessRightsAuthorityService } from '../../../src/application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from '../../../src/application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from '../../../src/application/internal/read-staff-learning-preview.service'
+import { ReadStaffRecipientDirectoryService } from '../../../src/application/internal/read-staff-recipient-directory.service'
 import { FamilyAdmissionService } from '../../../src/application/profiles/family-admission.service'
 import { createAdultRemovalPeerHttpGateway } from '../../../src/infrastructure/gateways/adult-removal-peer-http.gateway'
 import { createMembersLearnerMaterializationGateway } from '../../../src/infrastructure/gateways/members-learner-materialization.gateway'
@@ -77,7 +81,10 @@ import { DrizzleLearningEventDeliveryLifecycleRepository } from '../../../src/in
 import { DrizzleLegacyFamilyBridgeRepository } from '../../../src/infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOwnParentSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-parent-session.repository'
 import { DrizzleOwnRegularSessionRepository } from '../../../src/infrastructure/persistence/drizzle/own-regular-session.repository'
+import { DrizzleParentReportDeliveryRepository } from '../../../src/infrastructure/persistence/drizzle/parent-report-delivery.repository'
+import { DrizzleProfileRepository } from '../../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAffiliationsRepository } from '../../../src/infrastructure/persistence/drizzle/profile-affiliations.repository'
+import { DrizzleRankingCohortFactsRepository } from '../../../src/infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import {
   profileAdmissionAttempts,
   profileAdmissions,
@@ -90,6 +97,7 @@ import {
 import { DrizzleStaffAccessRightsAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from '../../../src/infrastructure/persistence/drizzle/staff-conversation-authority.repository'
 import { DrizzleStaffLearningPreviewRepository } from '../../../src/infrastructure/persistence/drizzle/staff-learning-preview.repository'
+import { DrizzleStaffRecipientDirectoryRepository } from '../../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from '../../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { buildErrorResponse } from '../../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../../src/interfaces/http/routes/access-identity.routes'
@@ -100,6 +108,7 @@ import {
   legacyFamilyBridgeRoutes,
 } from '../../../src/interfaces/http/routes/family-authority.routes'
 import { guardianAuthorizationRoutes } from '../../../src/interfaces/http/routes/guardian-authorization.routes'
+import { internalProfileIdentitiesRoutes } from '../../../src/interfaces/http/routes/internal-profile-identities.routes'
 import { learnerCertificateIdentityRoutes } from '../../../src/interfaces/http/routes/learner-certificate-identity.routes'
 import { learnerLegacyAccessOriginRoutes } from '../../../src/interfaces/http/routes/learner-legacy-access-origin.routes'
 import { learnerLegacyAccessOriginV2Routes } from '../../../src/interfaces/http/routes/learner-legacy-access-origin-v2.routes'
@@ -108,10 +117,15 @@ import { learningEventDeliveryLifecycleRoutes } from '../../../src/interfaces/ht
 import { ownParentSessionRoutes } from '../../../src/interfaces/http/routes/own-parent-session.routes'
 import { ownRegularSessionRoutes } from '../../../src/interfaces/http/routes/own-regular-session.routes'
 import { parentConsentsRoutes } from '../../../src/interfaces/http/routes/parent-consents.routes'
+import { parentReportDeliveryRoutes } from '../../../src/interfaces/http/routes/parent-report-delivery.routes'
+import { parentReportGamesRoutes } from '../../../src/interfaces/http/routes/parent-report-games.routes'
 import { profileAffiliationsRoutes } from '../../../src/interfaces/http/routes/profile-affiliations.routes'
+import { rankingCohortFactsRoutes } from '../../../src/interfaces/http/routes/ranking-cohort-facts.routes'
 import { staffAccessRightsAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from '../../../src/interfaces/http/routes/staff-conversation-authority.routes'
 import { staffLearningPreviewRoutes } from '../../../src/interfaces/http/routes/staff-learning-preview.routes'
+import { staffRecipientDirectoryRoutes } from '../../../src/interfaces/http/routes/staff-recipient-directory.routes'
+import { reserveServicePort } from './service-port-reservation'
 
 /** Servidor local e caminho nomeado: a prova nunca aponta para um banco que não seja descartável. */
 /** Criança de 9 anos hoje: data fixa venceria quando ela fizesse 18. */
@@ -142,6 +156,7 @@ const tokens = {
   membersAdmission: 'p102-members-admission-token-0123456789a',
   membersAccessRights: 'p102-members-access-rights-token-0123456789',
   hubInternal: 'p102-hub-internal-token-0123456789abcdef',
+  parentReportHmac: 'p102-parent-report-members-hmac-0123456789',
 } as const
 
 type Ready = { port: number; databaseUrl: string }
@@ -272,35 +287,49 @@ export async function startP102Stack(configuredUrl: string) {
       P102_AUTH_INTERNAL_TOKEN: tokens.authInternal,
     }
     const packages = path.resolve(import.meta.dir, '../../../..')
-    // allSettled: se um serviço falhar no boot, o outro que subiu também é encerrado.
-    const started = await Promise.allSettled([
-      spawnService(
-        'Members',
-        path.join(packages, 'members/tests/support/serve-members-for-p102.ts'),
-        {
-          ...shared,
-          P102_MEMBERS_INTERNAL_TOKEN: tokens.membersInternal,
-          P102_MEMBERS_ADMISSION_TOKEN: tokens.membersAdmission,
-          P102_MEMBERS_ACCESS_RIGHTS_TOKEN: tokens.membersAccessRights,
-        },
-        'P102_MEMBERS_READY',
-      ),
-      spawnService(
-        'Hub',
-        path.join(packages, 'hub/tests/support/serve-hub-for-p102.ts'),
-        { ...shared, P102_HUB_INTERNAL_TOKEN: tokens.hubInternal },
-        'P102_HUB_READY',
-      ),
-    ])
-    for (const result of started)
-      if (result.status === 'fulfilled') cleanups.push(result.value.stop)
-    const [membersStarted, hubStarted] = started
-    if (membersStarted.status === 'rejected') throw membersStarted.reason
-    if (hubStarted.status === 'rejected') throw hubStarted.reason
-    const members = membersStarted.value,
-      hub = hubStarted.value
+    const hubPortReservation = await reserveServicePort()
+    const hubReservedPort = hubPortReservation.port
+    const releaseHubPort = hubPortReservation.release
+    cleanups.push(releaseHubPort)
+    // Members fornece acesso privado ao Hub. Cada processo entra na limpeza assim que sobe,
+    // inclusive quando o segundo falha no boot; nenhum proxy/dublê substitui essa fronteira.
+    const members = await spawnService(
+      'Members',
+      path.join(packages, 'members/tests/support/serve-members-for-p102.ts'),
+      {
+        ...shared,
+        P102_MEMBERS_INTERNAL_TOKEN: tokens.membersInternal,
+        P102_MEMBERS_ADMISSION_TOKEN: tokens.membersAdmission,
+        P102_MEMBERS_ACCESS_RIGHTS_TOKEN: tokens.membersAccessRights,
+        P102_HUB_BASE_URL: `http://127.0.0.1:${hubReservedPort}`,
+        P102_HUB_INTERNAL_TOKEN: tokens.hubInternal,
+        P102_PARENT_REPORT_HMAC_SECRET: tokens.parentReportHmac,
+      },
+      'P102_MEMBERS_READY',
+    )
+    cleanups.push(members.stop)
+    // Soltar a reserva somente imediatamente antes de o processo real tomar a mesma porta.
+    await releaseHubPort()
+    const hub = await spawnService(
+      'Hub',
+      path.join(packages, 'hub/tests/support/serve-hub-for-p102.ts'),
+      {
+        ...shared,
+        P102_HUB_INTERNAL_TOKEN: tokens.hubInternal,
+        P102_PARENT_REPORT_HMAC_SECRET: tokens.parentReportHmac,
+        P102_MEMBERS_BASE_URL: members.url,
+        P102_MEMBERS_INTERNAL_TOKEN: tokens.membersInternal,
+        P102_HUB_PORT: String(hubReservedPort),
+      },
+      'P102_HUB_READY',
+    )
+    cleanups.push(hub.stop)
+    if (hub.url !== `http://127.0.0.1:${hubReservedPort}`)
+      throw new Error('O Hub não tomou a porta reservada para os consumidores Members.')
     const membersSql = postgres(members.databaseUrl, { max: 2, onnotice: () => {} })
     cleanups.push(() => membersSql.end({ timeout: 2 }))
+    const hubSql = postgres(hub.databaseUrl, { max: 2, onnotice: () => {} })
+    cleanups.push(() => hubSql.end({ timeout: 2 }))
 
     // Auth composto como no composition-root, só com o que os cinco cenários usam.
     const logger = createLogger({ level: 'error' })
@@ -350,6 +379,31 @@ export async function startP102Stack(configuredUrl: string) {
         return result.body
       })
       .use(
+        parentReportDeliveryRoutes({
+          service: new ParentReportDeliveryService(
+            new DrizzleParentReportDeliveryRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        rankingCohortFactsRoutes({
+          service: new ReadRankingCohortFactsService(
+            new DrizzleRankingCohortFactsRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        parentReportGamesRoutes({
+          service: new ParentReportGamesService(
+            new DrizzleParentReportDeliveryRepository(db, clock),
+            clock,
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
         guardianAuthorizationRoutes({
           service: new ReadGuardianAuthorizationService(
             new DrizzleGuardianAuthorizationRepository(db),
@@ -374,6 +428,14 @@ export async function startP102Stack(configuredUrl: string) {
           ),
           internalToken: tokens.authInternal,
         }),
+      )
+      .use(
+        new Elysia({ prefix: '/auth/internal' }).use(
+          internalProfileIdentitiesRoutes({
+            profiles: new DrizzleProfileRepository(db),
+            internalToken: tokens.authInternal,
+          }),
+        ),
       )
       .use(
         parentConsentsRoutes({
@@ -444,6 +506,14 @@ export async function startP102Stack(configuredUrl: string) {
         staffConversationAuthorityRoutes({
           service: new ReadStaffConversationAuthorityService(
             new DrizzleStaffConversationAuthorityRepository(db, clock),
+          ),
+          internalToken: tokens.authInternal,
+        }),
+      )
+      .use(
+        staffRecipientDirectoryRoutes({
+          service: new ReadStaffRecipientDirectoryService(
+            new DrizzleStaffRecipientDirectoryRepository(db, clock),
           ),
           internalToken: tokens.authInternal,
         }),
@@ -889,6 +959,13 @@ export async function startP102Stack(configuredUrl: string) {
       db,
       sql: connection.sql,
       membersSql,
+      hubSql,
+      // Fixture-local capabilities for actual private Gateway integration. Never production secrets.
+      testServiceTokens: {
+        members: tokens.membersInternal,
+        auth: tokens.authInternal,
+        parentReportHmac: tokens.parentReportHmac,
+      },
       authUrl,
       members,
       hub,

@@ -1,0 +1,73 @@
+{
+  "status": "frozen_for_root_review",
+  "scope": "BFF privado preparado: arquivos numerados monolíticos Pinta/Molda, sem transporte/DI/rotas/worker",
+  "newFiles": [
+    "packages/member-shell/src/server/native-numbered-creation-files.ts",
+    "packages/member-shell/tests/native-numbered-creation-files.test.ts",
+    "packages/member-shell/tests/r2-ugc-checksum-presign.test.ts"
+  ],
+  "partialOnly": [
+    "packages/member-shell/src/server/r2.ts"
+  ],
+  "partialDescription": "r2PresignPutUgc reutiliza builder puro com checksumSha256 opcional; defaults legados preservados. Nenhum NativeStudio/Download editado.",
+  "verification": {
+    "unitStorageDoubleRealCodecs": {
+      "tests": 16,
+      "log": ".tmp/native-numbered-files-final.log"
+    },
+    "sdkRealSigV4NoNetwork": {
+      "tests": 2,
+      "log": ".tmp/native-numbered-files-final.log"
+    },
+    "combined": {
+      "pass": 18,
+      "asserts": 88
+    },
+    "regressionStudioPaletteDownload": {
+      "pass": 15,
+      "asserts": 109,
+      "log": ".tmp/native-numbered-files-regression.log"
+    },
+    "redAbortLateOpen": {
+      "pass": 0,
+      "fail": 1,
+      "log": ".tmp/native-numbered-abort-red.log",
+      "cause": "Stream devolvido pelo open no mesmo instante do abort ficava aberto antes de o leitor limitado assumir; cancelamento explícito resolve."
+    },
+    "biomeFiles": 4,
+    "sqlAuthR2OrCorsReal": false,
+    "networkCalls": 0,
+    "typesBuildBrowserGlobal": false
+  },
+  "api": {
+    "reservation": "captureNativeNumberedReservation({raw,user,expected:NumberedCreationRequest,catalogAudience,started,clock?})",
+    "lookup": "captureNativeNumberedIntent({raw,user,expected:{tool,itemId,operationId,catalogAudience,ticketHash?},started,clock?})",
+    "presign": "signNativeNumberedUpload({intent,presignPut})",
+    "verify": "verifyNativeNumberedUpload({intent,open,signal}):NumberedCreationProof",
+    "ack": "readNativeNumberedConfirmation({raw,user,intent,proof,catalogAudience,started,clock?}):{item}"
+  },
+  "invariants": [
+    "RequestHash é calculado independentemente do expected normalizado; ticketHash recalculado; item/op/revisão/chave/namespace/origem/UTC6 e todos metadados são correlacionados.",
+    "Assinatura usa janela original min2s/fonte/JWT, deadline de intenção600s não renovado; PUT imutável, tamanho/tipo/checksum gzip assinados.",
+    "Verificação lê só chave aceita, mede bytes, confere SHA gzip, gzip único/CRC/UTF8/orçamento e codec real; nenhuma cópia/mutação R2 ou SQL.",
+    "Pinta pinta-gallery com um único asset; Molda1 assetFromJson/assetToJson e Molda2 readSceneDocument/sceneToJson; futuro/normalização destrutiva recusados.",
+    "Prova contém só nonce/ticketHash/hashes/bytes/versão, sem ator/SID/namespace/chave; confirmação depende de nova fonte atual no transporte Root.",
+    "ACK histórico é validado com frame novo/SID novo, identidade/geração/mesma prova e metadados exatos; TTL antigo não é renovado nem exigido para ler ACK.",
+    "Molda/Pinta multipart, Studio, Palette, causal e lesson-* ficam fora do helper; partes externas recusadas com NATIVE_NUMBERED_FILE_FORMAT_UNSUPPORTED.",
+    "Erros próprios sem cause/SQL/corpo/chave; abort de requisição preservado e streams tardios cancelados."
+  ],
+  "rolloutDependencies": [
+    "Root integra operações privadas com HMAC member-shell no Gateway + consumer/internalToken Members; corpo browser nunca fornece proof/source/ator.",
+    "Expected NumberedCreationRequest deve vir de comando capturado/normalização e limites catalogados reais, nunca do requestHash ecoado.",
+    "Bucket UGC precisa CORS PUT e cabeçalhos content-type,if-none-match,x-amz-checksum-sha256; é separado dos buckets privados Admin/P111. Nenhum CORS/env foi alterado.",
+    "Cliente atual deve repassar TODOS os headers devolvidos; content-length é calculado pelo navegador para o Blob gzip exato e está assinado.",
+    "Sem prova real de R2/Auth/CORS nem teste de navegador; SDK SigV4 e codecs são reais, storage/fonte são dublês declarados.",
+    "Não fecha recuperação de bytes históricos, ligação DI/rotas/BFF, Studio/Palette/causal ou P1-02."
+  ],
+  "sha256": {
+    "packages/member-shell/src/server/native-numbered-creation-files.ts": "3c5b87592fb48a3164554441cf13e53dd210f746c835fa167dc36dfd303f925f",
+    "packages/member-shell/tests/native-numbered-creation-files.test.ts": "cacb37c61e987ab2939cb08bfc48929e4b7442c37dd26a82d6e85a1be1e2bdc2",
+    "packages/member-shell/tests/r2-ugc-checksum-presign.test.ts": "4fd310f66b32f685b826eb2e33eec887f84bcc728e9b93d6937afa561b103b76",
+    "packages/member-shell/src/server/r2.ts": "3c00973557887f8b4abc010a98c686d39d122a4ef293a0718d29063fecce0e06"
+  }
+}

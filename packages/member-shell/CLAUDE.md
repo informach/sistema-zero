@@ -1,5 +1,10 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Avisos sem relatos protegidos (03/12/2026)
+
+`HubMyModerationView` exige reportsState=protected_hold e reports vazio. `ModerationNotices` recusa resposta antiga que contenha relatos e mostra somente remoções próprias, motivos públicos e recursos. Não exibe desfecho/texto/contagem de denúncias nem botão por mera existência de relato. O estado é genérico do serviço legado; não revela situação individual.
+
+
 ## Ajuda roteada e canal do atendimento (P1-14, 02/12/2026)
 
 `LessonPlayerContextValue.helpRouting`: o "Preciso de ajuda" da aula vai a
@@ -482,8 +487,8 @@ instituição. É informativo para a tela: quem autoriza é o serviço, pelo cab
 
 `routes/hub.ts`: `hubMyModeration` (GET), `hubMyModerationSeen` e `hubThreadAppeal`/`hubCommentAppeal`
 (POST, `requireWritableSession`, texto de 1 a 1000 aparado). `components/hub/moderation-notices.tsx`
-(`ModerationNotices`): o botão com a bolinha de novidade e a janela com as denúncias (o desfecho,
-`REPORT_OUTCOME_TEXT`) e as publicações tiradas do ar (motivo, pedido de revisão). Some sem nada a
+(`ModerationNotices`): o botão com a bolinha de novidade e a janela com as publicações tiradas
+do ar (motivo, pedido de revisão). Denúncias não entram nesta projeção. Some sem nada a
 mostrar ou com a leitura falha. `buttonClassName` troca o desenho do botão. Teste do repasse:
 `tests/hub-moderation-feedback-routes.test.ts` (a tela é testada no Kids).
 
@@ -5097,3 +5102,22 @@ O host só acrescenta `apresentacao=1` à lista quando o jogo pede
 `apresentacaoDosDesafios: true`. A abertura feita pelo host novo também pede essa vista.
 O BFF valida e repassa somente `ilha` e `apresentacao`; chamadas antigas continuam sem a opção.
 Assim a API não manda campos novos para um jogo ou uma página antiga com schema estrito.
+
+
+## P1-02 E6/E7 — curso nativo, prévia e certificados próprios (02/12/2026)
+
+- `getMyCourse[Readonly]` retorna `NativeCourseDetailView`: `study` conserva os fatos reais;
+  `content_preview` tem metadados e progresso nulo. Páginas de curso/aula distinguem os modos
+  antes de consultar avatar/perfil/gamificação. Retomada usa `studyCourseOf`, sem progresso fictício.
+- `LessonContentPreview` remove explicitamente o contexto de estudo. `LessonContentLocation`
+  fornece só curso/aula para materiais e e-books: o BFF autoriza cada leitura com fonte atual;
+  nenhuma evidência de aluno é enviada. Autoria isolada continua sem URL protegida.
+- `CertificateStateView` também distingue estudo/prévia. Já emitido baixa por ID com GET;
+  uma emissão nova usa POST idempotente e relê o estado real depois do PDF. A lista própria
+  `/certificados` (e `/pais/certificados` no Kids) independe da licença atual do curso.
+- Cursor da lista preserva UTC6; pendência de classificação não vira ausência. Corpo público
+  não recebe `readReceipt`. Downloads/ACKs tardios são ignorados após troca de alvo/sessão.
+- Conferência dirigida: `native-course-pages`, `native-course-presentation`,
+  `native-course-client`, `native-certificates-ui` e regressões de certificados/materiais.
+  São provas de UI/transporte; a autoridade real fica nos produtores e no backend nativo.
+  Não representam aceite/deploy de P1-02 nem substituem os checks remotos.

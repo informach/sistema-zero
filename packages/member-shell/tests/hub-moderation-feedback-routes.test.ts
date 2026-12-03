@@ -18,9 +18,16 @@ function montar(
     audience: 'kids',
     session: { getSession: async () => session },
     hub: {
+      report: async (target: string, id: string, reason: string, operationId: string) => {
+        chamadas.push(['protectedReport', target, id, reason, operationId])
+        return { status: 201, body: { received: true } }
+      },
       myModeration: async () => {
         chamadas.push(['myModeration'])
-        return { status: 200, body: { unseen: 0, reports: [], removed: [] } }
+        return {
+          status: 200,
+          body: { unseen: 0, reportsState: 'protected_hold', reports: [], removed: [] },
+        }
       },
       myModerationSeen: async () => {
         chamadas.push(['seen'])
@@ -79,6 +86,46 @@ describe('retorno da moderação no BFF', () => {
     })
     expect(seen.status).toBeGreaterThanOrEqual(400)
     expect(appeal.status).toBeGreaterThanOrEqual(400)
+    expect(chamadas).toEqual([])
+  })
+})
+
+describe('intake protegido no BFF', () => {
+  test('preserva operação do cliente e responde só recibo; não aceita prova, destinatário ou motivo vazio', async () => {
+    const { routes, chamadas } = montar(),
+      operationId = crypto.randomUUID(),
+      ctx = { params: Promise.resolve({ id: ID }) }
+    const response = await routes.hubThreadReport.POST(
+      pedido({ operationId, reason: '  Relato privado  ' }),
+      ctx,
+    )
+    expect(response.status).toBe(201)
+    expect(await response.json()).toEqual({ received: true })
+    expect(chamadas).toEqual([['protectedReport', 'thread', ID, 'Relato privado', operationId]])
+    for (const body of [
+      { reason: 'sem operação' },
+      { operationId, reason: ' ' },
+      { operationId, reason: 'privado', automaticConflicts: [ID] },
+      { operationId, reason: 'privado', actor: { accountId: ID } },
+    ])
+      expect((await routes.hubCommentReport.POST(pedido(body), ctx)).status).toBe(400)
+    expect(chamadas).toHaveLength(1)
+  })
+  test('suporte somente leitura não envia relato em nome do aluno', async () => {
+    const { routes, chamadas } = montar({
+      id: ID,
+      role: 'customer',
+      status: 'active',
+      act: { sub: 'operador', mode: 'readonly' },
+    })
+    expect(
+      (
+        await routes.hubThreadReport.POST(
+          pedido({ operationId: crypto.randomUUID(), reason: 'Privado' }),
+          { params: Promise.resolve({ id: ID }) },
+        )
+      ).status,
+    ).toBeGreaterThanOrEqual(400)
     expect(chamadas).toEqual([])
   })
 })

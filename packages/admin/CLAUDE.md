@@ -1,5 +1,10 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Hold do histórico de denúncias (03/12/2026)
+
+`readLegacyReports` reconhece somente503 com código `HUB_LEGACY_REPORT_HISTORY_HELD`. A aba mostra situação de encaminhamento protegido, sem contador ou falso vazio; pendências e recursos continuam carregando. Falha genérica não é convertida em hold. Não atribuir autorização protegida ao papel Admin da fila comum.
+
+
 ## Preços familiares e bibliotecas livres (03/12/2026)
 
 `/admin/catalogo/familias` conserva9ofertas gerais e prepara2condições por biblioteca escolhida.
@@ -23,7 +28,6 @@ Provas: `tests/family-catalog-bff.test.ts`, `tests/family-library-prices-ui.test
 em processo isolado, transporte explicitamente simulado) e `tests/family-catalog-browser.mjs`
 (5larguras, execução somente no CI). Não usar a prova de UI como aceite da fonte/checkout;
 SQL/TCP Members→Catalog e gates remotos são separados. Sem mudança no MemberShell.
-
 
 ## Origem e destino dos recados (P1-14, 02/12/2026)
 

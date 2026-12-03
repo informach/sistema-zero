@@ -1,0 +1,160 @@
+import { isTeamRole } from '@sistemazero/core/identity'
+import {
+  type LearningDeliveryActor,
+  LearningDeliveryActorSchema,
+} from '@sistemazero/core/learning-identity'
+import type { CourseAudience } from '../../domain/course/course'
+import { LearningCreationContext } from '../../domain/creations/learning-creation-context'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { NativeOwnGamificationUnavailableError } from '../../domain/gamification/native-own-gamification.errors'
+import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
+import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
+import type { HubGateway } from '../../domain/ports/hub-gateway.port'
+import type {
+  AuthorizedLearningCourse,
+  LearningCourseAuthorization,
+  LearningCourseRequest,
+} from '../learning/learning-course-authorization'
+import type {
+  GamificationDeltaView,
+  GamificationMeView,
+  MissionClaimView,
+  MissionsMeView,
+} from '../mappers/views'
+
+export interface NativeOwnGamificationStore {
+  me(context: LearningCreationContext): Promise<GamificationMeView>
+  vacation(
+    context: LearningCreationContext,
+    from: string | null,
+    to: string | null,
+  ): Promise<{ vacationFrom: string | null; vacationTo: string | null }>
+  missions(context: LearningCreationContext, communityAvailable: boolean): Promise<MissionsMeView>
+  claimMission(
+    context: LearningCreationContext,
+    communityAvailable: boolean,
+    slug: string,
+  ): Promise<MissionClaimView>
+  unitChest(
+    context: LearningCreationContext,
+    authorized: AuthorizedLearningCourse,
+    moduleId: string,
+  ): Promise<GamificationDeltaView | null>
+}
+
+/** Sessão atual autoriza o próprio sujeito; A, B e C conservam funções distintas. */
+export class NativeOwnGamificationService {
+  constructor(
+    private readonly deps: {
+      actors: CurrentLearningActorAuthority
+      store: NativeOwnGamificationStore
+      courses: Pick<LearningCourseAuthorization, 'course'>
+      community: Pick<HubGateway, 'canUseAdultShowcase'>
+      clock: () => Date
+    },
+  ) {}
+
+  private async current(input: LearningDeliveryActor, presentation?: CourseAudience) {
+    const actor = LearningDeliveryActorSchema.parse(input),
+      source = await this.deps.actors.resolve(actor)
+    source.assertCurrent()
+    if (JSON.stringify(source.actor) !== JSON.stringify(actor))
+      throw new NativeOwnGamificationUnavailableError()
+    if (source.kind === 'learner_profile' && presentation === 'adult')
+      throw new AccessDeniedError('Use a gamificação do seu perfil de estudo.')
+    return LearningCreationContext.capture(source, this.deps.clock)
+  }
+  async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {
+    const context = await this.current(actor, presentation)
+    if (
+      withRanking &&
+      !(context.identity.kind === 'adult_account' && isTeamRole(context.currentRole))
+    )
+      throw new NativeOwnGamificationUnavailableError(
+        'O ranking aguarda a conferência da coorte atual. Sua posição não foi calculada.',
+      )
+    return this.deps.store.me(context)
+  }
+  async vacation(
+    actor: LearningDeliveryActor,
+    presentation: CourseAudience | undefined,
+    input: { from: string | null; to: string | null },
+  ) {
+    return this.deps.store.vacation(await this.current(actor, presentation), input.from, input.to)
+  }
+  private async community(context: LearningCreationContext) {
+    if (context.identity.kind === 'learner_profile' || isTeamRole(context.currentRole)) return true
+    const origin = context.financialOrigin.accountId,
+      accountId = context.identity.accountId
+    if (origin !== accountId || !this.deps.community.canUseAdultShowcase)
+      throw new NativeOwnGamificationUnavailableError()
+    const remaining = Math.max(
+      1,
+      Math.floor(Date.parse(context.validUntil) - context.assertCurrent()),
+    )
+    let available: boolean | null
+    try {
+      available = await this.deps.community.canUseAdultShowcase(accountId, origin, {
+        signal: AbortSignal.timeout(remaining),
+      })
+    } catch {
+      context.assertCurrent()
+      throw new NativeOwnGamificationUnavailableError()
+    }
+    context.assertCurrent()
+    if (available === null) throw new NativeOwnGamificationUnavailableError()
+    return available
+  }
+  async missions(actor: LearningDeliveryActor, presentation?: CourseAudience) {
+    const context = await this.current(actor, presentation),
+      community = await this.community(context)
+    return this.deps.store.missions(context, community)
+  }
+  async claimMission(
+    actor: LearningDeliveryActor,
+    presentation: CourseAudience | undefined,
+    slug: string,
+  ) {
+    const context = await this.current(actor, presentation),
+      community = await this.community(context)
+    return this.deps.store.claimMission(context, community, slug)
+  }
+  async unitChest(input: LearningDeliveryActor, courseSlug: string, moduleId: string) {
+    const actor = LearningDeliveryActorSchema.parse(input),
+      context = await this.current(actor),
+      request: LearningCourseRequest = {
+        actor:
+          actor.kind === 'learner_profile'
+            ? {
+                userId: actor.actor.profileId,
+                accountId: actor.actor.userId,
+                privileged: false,
+                sessionExpiresAt: actor.sessionExpiresAt,
+              }
+            : {
+                userId: actor.accountId,
+                accountId: actor.accountId,
+                regularSessionId: actor.sessionId,
+                sessionExpiresAt: actor.sessionExpiresAt,
+                privileged: isTeamRole(context.currentRole),
+              },
+        storage: {
+          resolve: async () => {
+            context.assertCurrent()
+            return context.storage
+          },
+        },
+      },
+      authorized = await this.deps.courses.course(request, { kind: 'slug', slug: courseSlug })
+    context.restrictBy({
+      validUntil: authorized.window.validUntil,
+      assertCurrent: authorized.assertCurrent,
+    })
+    if (authorized.mode === 'content_preview')
+      throw new AccessDeniedError('A prévia de conteúdo não abre baús de aluno.')
+    const accepted = captureLearningStorageWindow(authorized.context, this.deps.clock)
+    if (JSON.stringify(accepted.identity) !== JSON.stringify(context.identity))
+      throw new NativeOwnGamificationUnavailableError()
+    return this.deps.store.unitChest(context, authorized, moduleId)
+  }
+}

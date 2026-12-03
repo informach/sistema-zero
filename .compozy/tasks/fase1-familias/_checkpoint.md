@@ -1,5 +1,48 @@
 # Checkpoint de execução — fase 1 inteira
 
+**03/12 — Root: diagnóstico17 e quatro achados corrigidos localmente.**
+Tipos17 passou4/4; SQL8/9 serviços, Members4falhas. Adaptador de callback corrigido sem afrouxar budget; fixtures ajustadas, focal13/75 verde. Fonte factual Auth/coorte actual1/31 (sem ranking). Reservas0230 para2tabelas de origem por domínio e0231 custom immutable; P1-11 fica sem ordinal até journal/coordenação. C1 preparado28/144, sem DDL/ativação. Foto Root protocolo5/35/tabelas isoladas, ainda sem backend/BFF/R2. As quatro etapas continuam abertas, nada recente publicado. Detalhes e limites na coordenação.
+
+**03/12 — atualização Root: tipos15 verdes; integração factual dos jogos nos relatórios.**
+Snapshot15 tipos47110496129 passou nos quatro grupos, mas deltas novos precisam captura posterior. Probe real com Auth/Members/Hub/Gateway/Messaging/PG1/9: jogo publicado no resumo, recuperação de ACK depois de202, uma Message/outbox e segundo ciclo sem reenvio. Sem SMTP. Focais21/464; parent-controls+games15/69. G3 congelado para revisão, guard de budget com mínimo acumulado e rollback final; ranking/coorte/histórico ainda pendentes. Unidade B de aula recebeu0229 após revisão de schema, P1-11 muda de reserva provisória para0230. Prova SQL B em preparação. Nada recente publicado: staging d7b33ee02, quatro etapas continuam abertas.
+
+**03/12 — direção vigente: Root implementa e fecha P1-02/P1-03/P1-05/P1-09.**
+As notas históricas abaixo sobre P1-02 externa foram superadas pela instrução
+posterior da usuária de finalizar essas quatro etapas. Nenhuma está aceita.
+Staging continua `d7b33ee02`; os avanços recentes estão na worktree de integração.
+
+Relatórios: fontes próprias Auth/Members, opt-out atual, geração, mesmo instante
+observado e coorte completa. Root reproduziu e corrigiu resumo parcial quando um
+filho surge depois da enumeração: RED SQL0/1, GREEN9/40. O pipeline real com Auth,
+Members, API Gateway, Messaging e PG passou1/7, incluindo ACK perdido DEPOIS de202,
+Message/outbox únicos e segundo ciclo sem reenvio. Sem worker/provedor SMTP.
+O primeiro ensaio integrava Gateway.handle fora do listener e foi recusado por IP;
+a fixture foi corrigida para o servidor real, sem afrouxar a allowlist. Fonte
+Auth→Members isolada1/15; fatos SQL4/16; regressão dashboard9/23. Fonte dos jogos
+qualificada no resumo, rollout/env e aceite no mesmo SHA ainda são gates.
+
+Materialização V2 recebida e revisada. Root corrigiu dois achados independentes:
+grants/mastery infantis antigos sem âncora eram incorporados (RED2/2, GREEN8/26,
+incluindo adulto de UUID igual separado); redirect307 levava token/comando a outro
+listener (REDTCP0/1, redirect:error/no-store e GREEN19/27). COMPLETE é atômico em
+registry/âncora/operação/earned; initializing é preparação pendente sem earned.
+Nenhuma adoção automática dos sete perfis históricos. G3 continua em implementação.
+
+Snapshot14 diagnóstico `1730cebfff`: SQL47106477714 teve oito serviços verdes e
+três falhas Members. Duas eram fixtures que chamavam o V1 agora readonly: Root
+atualizou para V2 explícito com assert ready, GREEN2/36. Falha concorrente
+award/publicação ainda investigada (focal1/5 passou, arquivo45 em execução).
+Tipos47106359877: interfaces verdes; outros apontaram resíduos de fixture e um
+import de agregado que carregava Studio DOM no Auth. Root corrigiu fixtures sem
+casts e extraiu porta backend de autorização, com revisão do grafo confirmando
+a raiz. Snapshot15 `28d58774a710a9658bb1a83fb424c4f95c14af32`, tipos47110496129:
+identidade e financeiro verdes; aprendizagem/interfaces ainda em execução no
+registro. Nunca integrar/deploy esses snapshots de diagnóstico.
+
+Repasses/limites e arquivos em `docs/implantacao/fase-1/coordenacao-frentes.md`.
+P1-11 permanece preservada sem publicação, com onze achados sob responsabilidade
+Root e reserva0229 provisória. Sem produção, cobrança, bolsa ou mensagem real.
+
 **02/12 — P1-10 B5 (fechamento da frente Claude Code), sem aceite.**
 B1–B4 em 7d579dd29/26ea8b8c5/3cb0e8f1e/c3f706bd0/531d91d45/410d7e068/9d83180d7.
 Revisão independente do B4: 9 achados, todos corrigidos com RED/GREEN (PUT com

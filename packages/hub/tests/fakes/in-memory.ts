@@ -1,5 +1,10 @@
+import {hubSubjectSnapshot} from '../../src/domain/identity/hub-general-context'
 import { randomUUID } from 'node:crypto'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import {
+  LearningDeliveryActorSchema,
+  LearningShowcaseSourceSchema,
+} from '@sistemazero/core/learning-identity'
 import type { FamilyTier } from '@sistemazero/core/family-tier'
 import {
   INSTITUTION_GRADES,
@@ -447,6 +452,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       channelId: input.channelId,
       authorId: input.authorId,
       authorAccountId: input.authorAccountId,
+      ...(input.context?{authorSubject:hubSubjectSnapshot(input.context)}:{}),
       title: input.title,
       slug: input.slug,
       body: input.body,
@@ -1069,6 +1075,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       threadId: input.threadId,
       authorId: input.authorId,
       authorAccountId: input.authorAccountId,
+      ...(input.context?{authorSubject:hubSubjectSnapshot(input.context)}:{}),
       authorDisplayName: input.authorDisplayName,
       authorPublic: input.authorPublic,
       hiddenByMove: false,
@@ -1142,6 +1149,7 @@ export class InMemoryAttachmentRepository implements AttachmentRepository {
     const a: Attachment = {
       id: input.id,
       ownerId: input.ownerId,
+      ...(input.context?{ownerSubject:hubSubjectSnapshot(input.context)}:{}),
       threadId: null,
       commentId: null,
       kind: input.kind,
@@ -1342,6 +1350,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         threadId: null,
         authorId: t.authorId,
         authorAccountId: t.authorAccountId,
+        authorSubject:t.authorSubject,
         authorDisplayName: t.authorDisplayName,
         title: t.title,
         body: t.body,
@@ -1370,6 +1379,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         threadId: c.threadId,
         authorId: c.authorId,
         authorAccountId: c.authorAccountId,
+        authorSubject:c.authorSubject,
         authorDisplayName: c.authorDisplayName,
         title: null,
         body: c.body,
@@ -1398,6 +1408,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       spaceAudience: input.spaceAudience,
       reporterId: input.reporterId,
       reporterAccountId: input.reporterAccountId,
+      ...(input.context?{reporterSubject:hubSubjectSnapshot(input.context)}:{}),
       reporterDisplayName: input.reporterDisplayName,
       reason: input.reason,
       status: 'open',
@@ -1447,6 +1458,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
             id: thread.id,
             authorId: thread.authorId,
             authorAccountId: thread.authorAccountId,
+            authorSubject:thread.authorSubject,
             authorDisplayName: thread.authorDisplayName,
             title: thread.title,
             body: thread.body,
@@ -1458,6 +1470,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
             id: replyTo.id,
             authorId: replyTo.authorId,
             authorAccountId: replyTo.authorAccountId,
+            authorSubject:replyTo.authorSubject,
             authorDisplayName: replyTo.authorDisplayName,
             title: null,
             body: replyTo.body,
@@ -1481,6 +1494,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         threadId: null,
         authorId: thread.authorId,
         authorAccountId: thread.authorAccountId,
+        authorSubject:thread.authorSubject,
         authorDisplayName: thread.authorDisplayName,
         title: thread.title,
         body: thread.body,
@@ -1503,6 +1517,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       threadId: thread.id,
       authorId: comment.authorId,
       authorAccountId: comment.authorAccountId,
+      authorSubject:comment.authorSubject,
       authorDisplayName: comment.authorDisplayName,
       title: null,
       body: comment.body,
@@ -1746,6 +1761,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       spaceAudience: input.spaceAudience,
       authorId: input.authorId,
       authorAccountId: input.authorAccountId,
+      ...(input.context?{authorSubject:hubSubjectSnapshot(input.context)}:{}),
       authorDisplayName: input.authorDisplayName,
       message: input.message,
       status: 'open',
@@ -1846,8 +1862,15 @@ export class InMemoryProcessedWebhookRepository implements ProcessedWebhookRepos
   }
 }
 
-/** Fake do gateway do members: grants e master configuráveis por usuário. */
+/** UUID do curso na fonte de protocolo; os slugs de checkAccess continuam sendo referências de catálogo. */
+export const TEST_SHOWCASE_COURSE_ID = '90000000-0000-4000-8000-000000000001'
+
+/** Dublê identificado do Members: não atesta Auth real nem autoriza por igualdade de UUID. */
 export class FakeMembersGateway implements MembersGateway {
+  constructor(private readonly clock: () => Date = () => new Date()) {}
+  /** Origem sintética explícita de protocolo; nunca deduzida do responsável que fez o pedido. */
+  readonly learnerCreatorsByProfile = new Map<string, string>()
+  readonly fixtureCreatorAccountId = '90000000-0000-4000-8000-000000000002'
   publicIdentities = new Map<string, { publicNickname: string; publicProfileEnabled: boolean }>()
   async getPublicProfileIdentities(ids: string[]) {
     return new Map(
@@ -1902,7 +1925,7 @@ export class FakeMembersGateway implements MembersGateway {
     summary: 'Um jogo de plataforma com a faísca pulando.',
     defaultCoverUrl: 'https://cdn.example.com/capa-padrao.png',
     chain: 'cadeia-1',
-    courseId: 'curso-1',
+    courseId: TEST_SHOWCASE_COURSE_ID,
     audience: 'kids',
   }
   eligibilityCalls: ShowcaseEligibilityArgs[] = []
@@ -1933,8 +1956,34 @@ export class FakeMembersGateway implements MembersGateway {
   }
 
   async getShowcaseEligibility(args: ShowcaseEligibilityArgs): Promise<ShowcaseEligibilityResult> {
-    this.eligibilityCalls.push(args)
-    return this.showcaseEligibility
+    this.eligibilityCalls.push(structuredClone(args))
+    if (args.privileged)
+      throw new PostingNotAllowedError('A prévia da equipe não publica como aluno.')
+    const actor = LearningDeliveryActorSchema.parse(args.actor),
+      at = this.clock().toISOString(),
+      { authority: override, ...payload } = this.showcaseEligibility
+    if ((actor.kind === 'learner_profile') !== (payload.audience === 'kids'))
+      return { ...payload, eligible: false }
+    const source = LearningShowcaseSourceSchema.parse({
+      learnerProfileCreatedAt: actor.kind === 'learner_profile' ? '2020-01-01T00:00:00.123456Z' : null,
+      request: { actor, lessonId: args.lessonId, blockId: args.blockId },
+      identity:
+        actor.kind === 'learner_profile'
+          ? {
+              kind: 'learner_profile',
+              profileId: actor.actor.profileId,
+              creatorAccountSnapshotId:
+                this.learnerCreatorsByProfile.get(actor.actor.profileId) ??
+                this.fixtureCreatorAccountId,
+            }
+          : { kind: 'adult_account', accountId: actor.accountId },
+      checkedAt: at,
+      validUntil: new Date(
+        Math.min(Date.parse(at) + 2000, Date.parse(actor.sessionExpiresAt)),
+      ).toISOString(),
+      payload,
+    })
+    return { ...payload, authority: override ?? { source, transportStartedAt: at, receivedAt: at, observedAt:at, closed:false } }
   }
 
   /** Registra as notificações de "publicou no Mural" (nível do aluno) — best-effort. */

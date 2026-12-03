@@ -4,6 +4,7 @@
  */
 
 import type { WallRemovedBy } from '@sistemazero/core/institutions'
+import type { LearningSubject } from '@sistemazero/core/learning-identity'
 
 export type HubAudience = 'adult' | 'kids'
 export type HubSpaceStatus = 'active' | 'archived'
@@ -33,10 +34,12 @@ export interface HubResolvedAttachment {
   kind: HubAttachmentKind
   originalName: string
   sizeBytes: number
+  checkedAt: string
+  validUntil: string
 }
 
 export interface HubModerationIdentity {
-  /** Nome da conta (responsável no kids; autor no adulto). */
+  /** Nome da própria conta adulta; não representa guarda ou vínculo financeiro. */
   accountName: string | null
   accountEmail: string | null
   /** Nome atual do perfil da criança, quando houver. */
@@ -44,6 +47,7 @@ export interface HubModerationIdentity {
 }
 
 export interface HubModerationExcerptView {
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
   authorId: string
   authorAccountId: string | null
@@ -112,6 +116,7 @@ export interface HubSpaceTreeView extends HubSpaceView {
 }
 
 export interface HubPendingItemView {
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   type: HubModeratableTarget
   id: string
   spaceId: string
@@ -133,6 +138,7 @@ export interface HubReportedContentView extends HubPendingItemView {
 }
 
 export interface HubReportView {
+  reporterKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
   targetType: HubModeratableTarget
   targetId: string
@@ -153,6 +159,7 @@ export interface HubReportView {
 
 /** Pedido de revisão de quem teve a publicação tirada do ar (Famílias e Escolas, lote 7). */
 export interface HubAppealView {
+  authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
   targetType: HubModeratableTarget
   targetId: string
@@ -183,6 +190,7 @@ export interface HubAppealView {
 }
 
 export interface HubMuteBanView {
+  subject: LearningSubject | null
   id: string
   userId: string
   spaceId: string

@@ -16,7 +16,6 @@ import type {
   KidsJourneyOwner,
   KidsJourneyPreparation,
 } from '../../src/domain/ports/kids-journey-repository.port'
-import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
@@ -26,12 +25,12 @@ import {
   kidsJourneyRevisions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
-import { seedLegacyConversationControlFixture } from './conversation-control-fixture'
 import {
   kidsJourneyTestTarget,
   OwnedKidsJourneyTestWork,
   openKidsJourneyTestDatabase,
 } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 // Each suite owns its migrated database; the opt-in URL is only the guarded base.
 const providedDatabaseUrl = process.env.KIDS_JOURNEY_TEST_DATABASE_URL
@@ -45,7 +44,7 @@ if (databaseTarget) {
 const target = databaseTarget?.toString()
 
 describe.skipIf(!target)('Kids journey repository / real migrations', () => {
-  let conn: DbConnection
+  let conn: Awaited<ReturnType<typeof openOwnedKidsJourneyTestDatabase>>
   let repo: DrizzleKidsJourneyRepository
   let seedFixture: {
     policy: typeof kidsJourneyPolicy.$inferSelect
@@ -62,9 +61,8 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   beforeAll(
     () =>
       ownedWork.track(async () => {
-        conn = await openKidsJourneyTestDatabase(target!)
+        conn = await openOwnedKidsJourneyTestDatabase(target!)
         repo = new DrizzleKidsJourneyRepository(conn.db)
-        await truncate()
         // Capture a genuine empty-cohort bootstrap once; dedicated tests exercise populated bootstrap.
         await repo.initializeSeed()
         const preparation = await repo.createSeedPreparation()
@@ -133,14 +131,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       }
     }),
   )
-  async function truncate() {
-    const tables = await conn.sql<
-      { name: string }[]
-    >`select format('%I.%I', schemaname, tablename) as name from pg_tables where schemaname = 'members'`
-    await conn.sql.unsafe(`truncate table ${tables.map((table) => table.name).join(', ')} cascade`)
-    await seedLegacyConversationControlFixture(conn)
-  }
-
   /** No relation-file recreation/fsync per case. Reset every reused singleton/cohort/catalog/award state. */
   async function resetFixtureRows() {
     await conn.sql.begin(async (tx) => {
@@ -277,6 +267,22 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       if (state!.blocked) return
     } while (Date.now() < deadline)
     throw new Error('Expected the repository operation to wait on the held advisory lock')
+  }
+  async function waitForPolicyPublication() {
+    const deadline = Date.now() + 2000
+    do {
+      const [state] = await conn.sql`select exists(
+        select 1 from pg_locks l join pg_stat_activity a on a.pid=l.pid
+        where l.locktype='advisory' and not l.granted and l.mode='ExclusiveLock'
+          and l.database=(select oid from pg_database where datname=current_database())
+          and l.classid=((hashtextextended('kids-journey-policy',0)>>32)&4294967295)::oid
+          and l.objid=(hashtextextended('kids-journey-policy',0)&4294967295)::oid
+          and a.query like '%pg_advisory_xact_lock(%kids-journey-policy%'
+      ) as blocked`
+      if (state?.blocked) return
+      await Bun.sleep(5)
+    } while (Date.now() < deadline)
+    throw new Error('The policy publication did not reach its exact exclusive advisory lock.')
   }
 
   test('lifetime: freeze captures owner A before awaits even when the caller changes it to B', async () => {
@@ -1094,7 +1100,7 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   })
 
   test('the QA harness refuses reuse while a client is connected', async () => {
-    await refusal(() => openKidsJourneyTestDatabase(target!))
+    await refusal(() => openKidsJourneyTestDatabase(conn.url))
     expect((await conn.sql`select 1 as alive`)[0]!.alive).toBe(1)
   })
 
@@ -1259,9 +1265,24 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       const [uncommitted] =
         await conn.sql`select count(*)::int as count from members.xp_events where user_id=${subject.userId}`
       expect(uncommitted!.count).toBe(0)
-      publication = publish(ready)
+      publication = publish(ready).catch(async (error: unknown) => {
+        if (error instanceof KidsJourneyCatalogBusyError) {
+          // Only this owned fixture database; preserve evidence instead of guessing why NOWAIT refused.
+          const locks =
+            await conn.sql`select a.pid,a.backend_type,l.mode,l.granted,l.relation::regclass::text as relation,
+            pg_blocking_pids(a.pid) as blockers,left(a.query,256) as query
+            from pg_locks l join pg_stat_activity a on a.pid=l.pid
+            where l.database=(select oid from pg_database where datname=current_database())
+              and l.relation in ('members.courses'::regclass,'members.lessons'::regclass,'members.lesson_blocks'::regclass)`
+          const maintenance =
+            await conn.sql`select relname,last_autovacuum,last_autoanalyze from pg_stat_all_tables
+            where schemaname='members' and relname in ('courses','lessons','lesson_blocks')`
+          console.warn('[kids-policy-catalog-busy-fixture]', JSON.stringify({ locks, maintenance }))
+        }
+        throw error
+      })
       void publication.catch(() => {})
-      await waitForBlockedAdvisory()
+      await waitForPolicyPublication()
       release()
       await holder
       expect((await award).newEvents).toHaveLength(1)
@@ -1299,6 +1320,7 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
   })
 
   for (const [name, statement] of [
+    ['catalog maintenance', 'lock table members.courses in share update exclusive mode'],
     ['courses', 'update members.courses set title=title where false'],
     ['lessons', 'update members.lessons set title=title where false'],
     ['lesson_blocks', 'update members.lesson_blocks set sort_order=sort_order where false'],
@@ -1311,38 +1333,43 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       'update members.courses set title=title where false; update members.lessons set title=title where false; update members.lesson_blocks set sort_order=sort_order where false',
     ],
   ] as const) {
-    test(`publication refuses an existing RowExclusive writer on ${name} without advancing policy/history`, async () => {
-      const ready = await prepare()
-      let acquired!: () => void, failed!: (error: unknown) => void, release!: () => void
-      const locked = new Promise<void>((resolve, reject) => {
-        acquired = resolve
-        failed = reject
-      })
-      const released = new Promise<void>((resolve) => {
-        release = resolve
-      })
-      const writer = conn.sql.begin(async (tx) => {
-        await tx.unsafe(statement)
-        acquired()
-        await released
-      })
-      void writer.catch(failed)
-      let result: { value: unknown; error: unknown } | undefined
-      try {
-        await locked
-        result = await publish(ready).then(
-          (value) => ({ value, error: null }),
-          (error: unknown) => ({ value: null, error }),
-        )
-      } finally {
-        release()
-        await writer
-      }
-      expect(result!.error).toBeInstanceOf(KidsJourneyCatalogBusyError)
-      expect((await repo.readSnapshot([])).policy.version).toBe(1)
-      expect((await repo.getPreparation(ready.id))!.status).toBe('ready')
-      expect(await repo.listHistory()).toHaveLength(1)
-    })
+    test(
+      name === 'catalog maintenance'
+        ? 'publication refuses a maintenance ShareUpdateExclusive lock without advancing policy/history'
+        : `publication refuses an existing RowExclusive writer on ${name} without advancing policy/history`,
+      async () => {
+        const ready = await prepare()
+        let acquired!: () => void, failed!: (error: unknown) => void, release!: () => void
+        const locked = new Promise<void>((resolve, reject) => {
+          acquired = resolve
+          failed = reject
+        })
+        const released = new Promise<void>((resolve) => {
+          release = resolve
+        })
+        const writer = conn.sql.begin(async (tx) => {
+          await tx.unsafe(statement)
+          acquired()
+          await released
+        })
+        void writer.catch(failed)
+        let result: { value: unknown; error: unknown } | undefined
+        try {
+          await locked
+          result = await publish(ready).then(
+            (value) => ({ value, error: null }),
+            (error: unknown) => ({ value: null, error }),
+          )
+        } finally {
+          release()
+          await writer
+        }
+        expect(result!.error).toBeInstanceOf(KidsJourneyCatalogBusyError)
+        expect((await repo.readSnapshot([])).policy.version).toBe(1)
+        expect((await repo.getPreparation(ready.id))!.status).toBe('ready')
+        expect(await repo.listHistory()).toHaveLength(1)
+      },
+    )
   }
 
   test('publication refuses a real course deletion cascading through lessons and blocks, then rejects its committed catalog', async () => {

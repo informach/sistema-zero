@@ -31,6 +31,8 @@ import type { InstitutionLinksService } from '../../application/institution-link
 import type { AdultRemovalCaseService } from '../../application/internal/adult-removal-case.service'
 import type { AdultRemovalOperationService } from '../../application/internal/adult-removal-operation.service'
 import type { InspectHistoryIdentitiesService } from '../../application/internal/inspect-history-identities.service'
+import type { ParentReportDeliveryService } from '../../application/internal/parent-report-delivery.service'
+import type { ParentReportGamesService } from '../../application/internal/parent-report-games.service'
 import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadAdultRemovalPreflightService } from '../../application/internal/read-adult-removal-preflight.service'
 import type { ReadAdultRemovalPurposeService } from '../../application/internal/read-adult-removal-purpose.service'
@@ -43,8 +45,11 @@ import type { ReadLearnerStorageService } from '../../application/internal/read-
 import type { ReadLearningEventDeliveryLifecycleService } from '../../application/internal/read-learning-event-delivery-lifecycle.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
+import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
+import type { ReadGuardianSubjectContextService } from '../../application/internal/read-guardian-subject-context.service'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
+import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
@@ -114,9 +119,14 @@ import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.rout
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
+import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.routes'
+import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
+import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
+import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
+import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
@@ -145,6 +155,11 @@ export interface HttpDeps {
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   learningEventDeliveryLifecycle?: ReadLearningEventDeliveryLifecycleService
+  pensaParticipantFacts?: ReadPensaParticipantFactsService
+  guardianSubjectContext?: ReadGuardianSubjectContextService
+  parentReportDelivery?: ParentReportDeliveryService
+  parentReportGames?: ParentReportGamesService
+  rankingCohortFacts?: ReadRankingCohortFactsService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -437,6 +452,41 @@ export function createServer(deps: HttpDeps) {
     app.use(
       adultRemovalPreflightRoutes({
         service: deps.adultRemovalPreflight,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.parentReportDelivery)
+    app.use(
+      parentReportDeliveryRoutes({
+        service: deps.parentReportDelivery,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.rankingCohortFacts)
+    app.use(
+      rankingCohortFactsRoutes({
+        service: deps.rankingCohortFacts,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.parentReportGames)
+    app.use(
+      parentReportGamesRoutes({
+        service: deps.parentReportGames,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.pensaParticipantFacts)
+    app.use(
+      pensaParticipantFactsRoutes({
+        service: deps.pensaParticipantFacts,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.guardianSubjectContext)
+    app.use(
+      guardianSubjectContextRoutes({
+        service: deps.guardianSubjectContext,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

@@ -87,3 +87,40 @@ test('atendimento: relato protegido só da criança; afastar do caso só a admin
   expect(exclusion?.audit).toBeDefined()
   expect(kidsMayAccess(parent(), `/helpdesk/tickets/${ID}/exclusions`, 'POST', ID)).toBe(false)
 })
+
+test('denúncia de conteúdo segue só para Atendimento; fonte privada não aceita JWT nem outro consumidor', () => {
+  for (const path of [
+    `/hub/threads/${ID}/report`,
+    `/hub/comments/${ID}/report`,
+    '/helpdesk/protected-hub-reports',
+  ]) {
+    const route = registry.resolve('POST', path, 'v1')?.route
+    expect(route?.service).toBe('helpdesk')
+    expect(route?.auth).toMatchObject({ strategies: ['jwt'] })
+    expect(kidsMayAccess(student(), path, 'POST', ID)).toBe(true)
+  }
+  const source = registry.resolve('POST', '/hub/internal/protected-report-target', 'v1')?.route
+  expect(source?.service).toBe('hub')
+  expect(source?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['helpdesk'] })
+  expect(kidsMayAccess(student(), '/helpdesk/protected-hub-reports', 'GET', ID)).toBe(false)
+  expect(kidsMayAccess(student(), '/hub/internal/protected-report-target', 'POST', ID)).toBe(false)
+})
+
+test('todo Helpdesk é protegido, inclusive rotas compartilhadas; outras rotas preservam política', () => {
+  const support = config.routes.filter((route) => route.service === 'helpdesk')
+  expect(support.length).toBeGreaterThan(0)
+  for (const route of support) expect(route.telemetry).toBe('protected')
+  expect(
+    registry.resolve('POST', '/hub/internal/protected-report-target', 'v1')?.route.telemetry,
+  ).toBe('protected')
+  // Relatos históricos têm rotas próprias; o retorno pessoal compartilha conteúdo sensível.
+  for (const [method, path] of [
+    ['GET', '/hub/admin/reports'],
+    ['POST', `/hub/admin/reports/${ID}/resolve`],
+    ['GET', '/hub/my-moderation'],
+    ['POST', '/hub/my-moderation/seen'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.telemetry).toBe('protected')
+  expect(registry.resolve('POST', '/hub/admin/spaces', 'v1')?.route.telemetry).toBeUndefined()
+  expect(registry.resolve('POST', '/payments', 'v1')?.route.telemetry).toBeUndefined()
+})

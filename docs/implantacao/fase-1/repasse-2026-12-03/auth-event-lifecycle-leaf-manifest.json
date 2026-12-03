@@ -1,0 +1,69 @@
+{
+  "unit": "Auth learning_event_delivery_lifecycle factual producer; closed for independent publication review",
+  "fullFiles": [
+    "packages/core/src/learning-identity/learning-subject.ts",
+    "packages/core/src/learning-identity/profile-lifecycle.ts",
+    "packages/core/src/learning-identity/learning-event-delivery-lifecycle.ts",
+    "packages/core/src/learning-identity/conversation-delivery-lifecycle.ts",
+    "packages/core/tests/learning-event-delivery-lifecycle.test.ts",
+    "packages/auth/src/domain/ports/learning-event-delivery-lifecycle.port.ts",
+    "packages/auth/src/domain/profile/learning-event-delivery-lifecycle.errors.ts",
+    "packages/auth/src/application/internal/read-learning-event-delivery-lifecycle.service.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/learner-profile-lifecycle.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/conversation-delivery-lifecycle.repository.ts",
+    "packages/auth/src/infrastructure/persistence/drizzle/legacy-profile-read.ts",
+    "packages/auth/src/interfaces/http/routes/learning-event-delivery-lifecycle.routes.ts",
+    "packages/auth/tests/db/learning-event-delivery-lifecycle.test.ts"
+  ],
+  "partialOnly": [
+    {
+      "file": "packages/core/src/learning-identity/index.ts",
+      "scope": "Only extract LearningSubjectSchema/type from this index to learning-subject.ts and export learning-subject, profile-lifecycle, learning-event-delivery-lifecycle. Preserve existing other exports; exclude E8 execution-window/delivery-actor/showcase exports."
+    },
+    {
+      "file": "packages/auth/src/composition-root.ts",
+      "scope": "Only ReadLearningEventDeliveryLifecycleService/DrizzleLearningEventDeliveryLifecycleRepository imports and real learningEventDeliveryLifecycle dependency."
+    },
+    {
+      "file": "packages/auth/src/interfaces/http/server.ts",
+      "scope": "Only learningEventDeliveryLifecycle service type, route import, optional HttpDeps property, guarded registration using env.AUTH_INTERNAL_TOKEN."
+    },
+    {
+      "file": "packages/auth/src/interfaces/http/error-handler.ts",
+      "scope": "Only LEARNING_EVENT_DELIVERY_LIFECYCLE_UNAVAILABLE:503."
+    }
+  ],
+  "excludes": [
+    "All Members/Hub/Gateway/E8 files",
+    "Auth proposta p102-stack harness and p1-02-learning-showcase-source integration test, which depend on Members E8 WIP",
+    "Core learning-showcase-source.ts and its tests, execution-window, delivery-actor, other E8 exports",
+    "Migrations/schema/package changes: none required for this leaf"
+  ],
+  "evidence": [
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-learning-event-lifecycle-auth-registration-sql.log",
+      "result": "4 SQL/HTTP tests, 26 expectations, 0 failures, 4.18s; final producer including registrationKind and timeout recalculated between reads; GUID database removed"
+    },
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-learning-event-source-unit-final.log",
+      "result": "Core event 4 tests/17 expectations within combined 14 tests/72; canonical Conversation v1 byte equality; no behavioral changes after this run"
+    },
+    {
+      "file": "D:/sistema-zero-review-fase1-20261129-evidencias/native-learning-showcase-source-real.log",
+      "result": "Broader E8 Auth/Members/Hub 3DB proof 1/10, actual original Study/commercial window; ran BEFORE final registrationKind extension. Not an independent leaf requirement."
+    }
+  ],
+  "semantics": [
+    "Request purpose+operationId+1..50 distinct namespace subjects; no actor/SID/license/job authorization",
+    "Profile createdAt UTC6 generation and minimum factual state; account/profile same UUID remain separate",
+    "Only new purpose profile adds registrationKind legacy_private/custody/unproven using exact A7 registration predicate; SharedProfile and Conversation v1 shape/hash stay unchanged",
+    "Readonly RR, finite/monotonic original 2s deadline before transaction; remaining SQL timeout recalculated between reads; final guard after transaction",
+    "Private token required; Bearer/x-auth denied; no-store; unexpected SQL/schema errors fail closed with own 503"
+  ],
+  "limits": [
+    "No DI/worker job authorization or deletion policy supplied by this factual leaf",
+    "No migration, source data updates, operational remote action, push, heavy checks, local tsc/build/browser performed",
+    "Full CI/static qualification remains parent responsibility"
+  ]
+}

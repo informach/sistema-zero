@@ -1,5 +1,10 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Histórico de denúncias protegido (03/12/2026)
+
+`GeneralModerationService` conserva os gates atuais e responde503 `HUB_LEGACY_REPORT_HISTORY_HELD` antes de ler/repetir/resolver `hub.reports`, inclusive Admin. O intake protegido novo do Helpdesk continua separado. `my-moderation` não consulta relatos: devolve `reportsState:protected_hold`, reports vazio e unseen somente de remoções/decisões de recursos. O estado é genérico, nunca confirma relato por perfil. Plano/inventário readonly: `docs/superpowers/plans/2026-12-03-historico-denuncias-protegido-p1-14.md`; contenção não é migração/aceite do legado.
+
+
 ## Recusa do responsável na publicação do Mural (P1-14, 02/12/2026)
 
 `ShowcaseService` confere `social_publication` (contexto `platform`) no Auth antes de publicar a

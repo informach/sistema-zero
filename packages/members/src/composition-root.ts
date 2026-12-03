@@ -27,7 +27,7 @@ import { CenariosService } from './application/cenarios/cenarios.service'
 import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenarios'
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
-import { GetChildrenStatsService } from './application/children-stats/get-children-stats.service'
+import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
 import { CodePlanPayersService } from './application/code-plan-payers/code-plan-payers.service'
 import {
   CourseAdminService,
@@ -65,24 +65,20 @@ import { LiveRewardsService } from './application/gamification/live-rewards.serv
 import { RecordStudioActivityDayService } from './application/gamification/record-studio-activity-day.service'
 import { RecordStudioRemixService } from './application/gamification/record-studio-remix.service'
 import { SetVacationService } from './application/gamification/set-vacation.service'
-import { GetArtSlotsService } from './application/get-art-slots/get-art-slots.service'
 import { GetAttachmentDownloadService } from './application/get-attachment-download/get-attachment-download.service'
 import { RecordMaterialDownloadService } from './application/get-attachment-download/record-material-download.service'
 import { GetCertificateService } from './application/get-certificate/get-certificate.service'
 import { GetCourseProgressService } from './application/get-course-progress/get-course-progress.service'
 import { GetCourseRatingService } from './application/get-course-rating/get-course-rating.service'
 import { GetEbookDownloadService } from './application/get-ebook-download/get-ebook-download.service'
-import { GetLessonService } from './application/get-lesson/get-lesson.service'
 import { GetMemberActivityService } from './application/get-member-activity/get-member-activity.service'
 import { GetMemberDetailService } from './application/get-member-detail/get-member-detail.service'
 import { GetMyCourseService } from './application/get-my-course/get-my-course.service'
-import { GetOwnStudioSubmissionService } from './application/get-own-studio-submission/get-own-studio-submission.service'
-import { GetShowcasePayloadService } from './application/get-showcase-payload/get-showcase-payload.service'
-import { GetStudioCarryoverService } from './application/get-studio-carryover/get-studio-carryover.service'
 import { GrantEntitlementService } from './application/grant-entitlement/grant-entitlement.service'
 import { GrantManualEntitlementService } from './application/grant-manual-entitlement/grant-manual-entitlement.service'
 import { GetGuardianCourseProgressService } from './application/guardians/get-guardian-course-progress.service'
 import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
+import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
 import { KidsJourneyConfigurationService } from './application/kids-journey/kids-journey-configuration.service'
@@ -93,10 +89,9 @@ import { ProfileCapacityService } from './application/kids-journey/profile-capac
 import { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
+import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
-import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
-import { PintaLessonModelReadService } from './application/learning/pinta-lesson-model-read.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
@@ -105,8 +100,6 @@ import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence
 import { LessonSetAdminService } from './application/lesson-sets/lesson-set-admin.service'
 import { LessonSetCatalogService } from './application/lesson-sets/lesson-set-catalog.service'
 import { ListCatalogService } from './application/list-catalog/list-catalog.service'
-import { ListMemberCertificatesService } from './application/list-member-certificates/list-member-certificates.service'
-import { ListMemberRatingsService } from './application/list-member-ratings/list-member-ratings.service'
 import { ListMembersService } from './application/list-members/list-members.service'
 import { ListMyCoursesService } from './application/list-my-courses/list-my-courses.service'
 import { LiveService } from './application/live/live.service'
@@ -115,11 +108,12 @@ import { LivePublicationService } from './application/live/live-publication.serv
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
 import { LiveTeacherNotesService } from './application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
-import { MarkLessonCompleteService } from './application/mark-lesson-complete/mark-lesson-complete.service'
 import { MasteryService } from './application/mastery/mastery.service'
 import { ParentControlsService } from './application/parent-controls/parent-controls.service'
+import { AuthorizeParentReportAcceptanceService } from './application/parent-report/authorize-parent-report-acceptance.service'
+import { ParentReportSnapshotReader } from './application/parent-report/parent-report-snapshot.reader'
 import { ParentReportPrefsService } from './application/parent-report/report-prefs.service'
-import { SendParentReportsService } from './application/parent-report/send-parent-reports.service'
+import { SendCurrentParentReportsService } from './application/parent-report/send-current-parent-reports.service'
 import { GetPensaFunnelService } from './application/pensa/pensa-funnel.service'
 import { PensaProjectService } from './application/pensa/project.service'
 import { PensaTeamService } from './application/pensa/team.service'
@@ -138,17 +132,14 @@ import { GetRoomService } from './application/room/get-room.service'
 import { MoradaHouseService } from './application/room/morada-house.service'
 import { SaveRoomService } from './application/room/save-room.service'
 import { SaveCourseRatingService } from './application/save-course-rating/save-course-rating.service'
-import { SaveVideoPositionService } from './application/save-video-position/save-video-position.service'
 import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize-authoring-runtime.service'
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
-import { AuthorizeLessonRuntimeService } from './application/studio/authorize-lesson-runtime.service'
 import { AuthorizeLivePublicationRuntimeService } from './application/studio/authorize-live-publication-runtime.service'
 import { AuthorizeLiveRuntimeService } from './application/studio/authorize-live-runtime.service'
 import { AuthorizeMasteryReviewRuntimeService } from './application/studio/authorize-mastery-review-runtime.service'
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
-import { OpenLessonStudioService } from './application/studio/open-lesson-studio.service'
 import { PythonProjectCheckerService } from './application/studio/python-project-checker.service'
 import { StudioStudentTestsService } from './application/studio/studio-student-tests.service'
 import { StudioPythonBuilderPolicy } from './application/studio-pro/python-builder-policy'
@@ -156,11 +147,7 @@ import { StudioBuilderService } from './application/studio-pro/studio-builder.se
 import { createStudioBuilderCoordinator } from './application/studio-pro/studio-builder-coordinator'
 import { StudioSubmissionsAdminService } from './application/studio-submissions-admin/studio-submissions-admin.service'
 import { GetStudioUnlocksService } from './application/studio-unlocks/get-studio-unlocks.service'
-import { SubmitQuizAttemptService } from './application/submit-quiz-attempt/submit-quiz-attempt.service'
-import { SubmitStudioProjectService } from './application/submit-studio-project/submit-studio-project.service'
-import { TeacherBroadcastsService } from './application/teacher-threads/teacher-broadcasts.service'
 import { TeacherThreadsService } from './application/teacher-threads/teacher-threads.service'
-import { GetMemberToolUsageService } from './application/tool-usage/get-member-tool-usage.service'
 import { UsageTimeService } from './application/usage-time/usage-time.service'
 import {
   RevokeCertificateService,
@@ -189,11 +176,14 @@ import { FunnelChallengeAnalyticsGateway } from './infrastructure/gateways/funne
 import { createGatewayMessagingClient } from './infrastructure/gateways/gateway-messaging-client'
 import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createHubHttpGateway, noopHubGateway } from './infrastructure/gateways/hub-http.gateway'
+import { createHubSubjectReportHttpGateway } from './infrastructure/gateways/hub-subject-report-http.gateway'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
+import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
+import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
+import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
 import { createStudioBuilderExecutorDelivery } from './infrastructure/gateways/studio-builder-executor.gateway'
 import { createStudioRuntimeChecker } from './infrastructure/gateways/studio-runtime-checker'
-import { teacherRecipientDirectory } from './infrastructure/gateways/teacher-recipient-http.gateway'
 import type { CloudflareSfuMediaProvider } from './infrastructure/live/cloudflare-sfu.provider'
 import { createLiveMediaInfrastructure } from './infrastructure/live/create-live-media'
 import { OwnRecordingProvider } from './infrastructure/live/own-recording.provider'
@@ -226,7 +216,6 @@ import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
-import { DrizzleGalleryCopyRepository } from './infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
 import { DrizzleGuardianDashboardReader } from './infrastructure/persistence/drizzle/guardian-dashboard.reader'
@@ -252,6 +241,7 @@ import { DrizzleMasteryRepository } from './infrastructure/persistence/drizzle/m
 import { readMasteryJourneyFacts } from './infrastructure/persistence/drizzle/mastery-journey-facts'
 import { DrizzleMoradaHouseRepository } from './infrastructure/persistence/drizzle/morada-house.repository'
 import { DrizzleParentReportRepository } from './infrastructure/persistence/drizzle/parent-report.repository'
+import { DrizzleParentReportFactsReader } from './infrastructure/persistence/drizzle/parent-report-facts.reader'
 import { DrizzlePensaCheckpointsRepository } from './infrastructure/persistence/drizzle/pensa-checkpoints.repository'
 import { DrizzlePensaFunnelRepository } from './infrastructure/persistence/drizzle/pensa-funnel.repository'
 import { DrizzlePensaNarrationsRepository } from './infrastructure/persistence/drizzle/pensa-narrations.repository'
@@ -275,9 +265,7 @@ import { DrizzleStudioBuilderRepository } from './infrastructure/persistence/dri
 import { DrizzleStudioLessonBindingRepository } from './infrastructure/persistence/drizzle/studio-lesson-binding.repository'
 import { DrizzleStudioSubmissionRepository } from './infrastructure/persistence/drizzle/studio-submission.repository'
 import { DrizzleStudioUnlockRepository } from './infrastructure/persistence/drizzle/studio-unlock.repository'
-import { DrizzleTeacherBroadcastRepository } from './infrastructure/persistence/drizzle/teacher-broadcast.repository'
 import { DrizzleTeacherThreadRepository } from './infrastructure/persistence/drizzle/teacher-thread.repository'
-import { DrizzleToolUsageRepository } from './infrastructure/persistence/drizzle/tool-usage.repository'
 import { DrizzleUserDataPurgeRepository } from './infrastructure/persistence/drizzle/user-data-purge.repository'
 import { DrizzleVideoPositionRepository } from './infrastructure/persistence/drizzle/video-position.repository'
 import { DrizzleZappyRepository } from './infrastructure/persistence/drizzle/zappy.repository'
@@ -287,6 +275,9 @@ import { studioAiVaultConfig } from './infrastructure/security/studio-ai-vault-c
 import { parsePublicationSource } from './interfaces/http/course-publication-source.dtos'
 import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
 import { createServer } from './interfaces/http/server'
+import { createNativeOwnGamification } from './native-own-gamification.composition'
+import { createNativeOwnPersona } from './native-own-persona.composition'
+import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
 export interface Application {
   logger: Logger
@@ -654,25 +645,47 @@ export async function createApplication(env: Env): Promise<Application> {
   const aiUsageStats = new GetAiUsageStatsService(aiUsageRepo, clock, studioAiUsageRepo)
   const pensaFunnel = new GetPensaFunnelService(new DrizzlePensaFunnelRepository(db), clock)
   const zappy = new ZappyHistoryService(new DrizzleZappyRepository(db), clock)
-  // S2S: resumo de progresso dos filhos (consumido pelo BFF da área dos pais, kids).
-  // O hub entra p/ os JOGOS da semana no Mural (best-effort — sem HUB_BASE_URL degrada).
-  const childrenStats = new GetChildrenStatsService(
-    gamificationRepo,
-    courses,
-    progress,
-    studioSubmissions,
-    accessCheck,
-    learningRepository,
+  // Preferência própria e relatório por guarda atual. A leitura não concede licença;
+  // o job precisa também da URL pública e da fronteira qualificada de mensageria.
+  const parentReports = new DrizzleParentReportRepository(db, clock)
+  const parentReportAuthority = createParentReportDeliveryHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
     clock,
-    kidsJourneyProfiles,
-    hub,
+  })
+  const parentReportFacts = new ParentReportSnapshotReader(
+    new DrizzleParentReportFactsReader(db),
+    createParentReportGamesGateway({
+      hubUrl: env.HUB_BASE_URL,
+      hmacSecret: env.MEMBERS_HMAC_SECRET,
+      clock,
+    }),
   )
-
-  // Report SEMANAL dos pais (Fase 5): prefs (opt-out) sempre; o JOB de envio só
-  // liga com o quarteto AUTH_BASE_URL/AUTH_INTERNAL_TOKEN/GATEWAY_URL/
-  // MEMBERS_HMAC_SECRET configurado (sem eles = no-op, dev).
-  const parentReports = new DrizzleParentReportRepository(db)
-  const parentReportPrefs = new ParentReportPrefsService(parentReports, clock)
+  const parentReportAcceptanceSource =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN && env.KIDS_COMMUNITY_URL
+      ? new AuthorizeParentReportAcceptanceService({
+          authority: parentReportAuthority,
+          facts: parentReportFacts,
+          kidsUrl: env.KIDS_COMMUNITY_URL,
+          clock,
+        })
+      : undefined
+  const parentReportPrefs = new ParentReportPrefsService({
+    identity: new LearningOwnIdentityService({
+      parent: createOwnParentSessionHttpGateway({
+        baseUrl: env.AUTH_BASE_URL,
+        internalToken: env.AUTH_INTERNAL_TOKEN,
+        clock,
+      }),
+      regular: createOwnRegularSessionHttpGateway({
+        baseUrl: env.AUTH_BASE_URL,
+        internalToken: env.AUTH_INTERNAL_TOKEN,
+        clock,
+      }),
+      clock,
+    }),
+    preferences: parentReports,
+  })
   // Auth S2S (nomes/flag-público das crianças) — reusado pelo report dos pais E pela
   // liga kids (rosto+nome dos colegas). `null` (dev/local sem envs) → ambos degradam.
   const authGateway =
@@ -685,28 +698,27 @@ export async function createApplication(env: Env): Promise<Application> {
         })
       : null
   const parentReportSender =
-    authGateway && env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
-      ? new SendParentReportsService(
-          gamificationRepo,
-          studioSubmissions,
-          learningRepository,
-          childrenStats,
-          parentReports,
-          authGateway,
-          createGatewayMessagingClient({
+    parentReportAcceptanceSource &&
+    env.GATEWAY_URL &&
+    env.MEMBERS_HMAC_SECRET &&
+    env.KIDS_COMMUNITY_URL
+      ? new SendCurrentParentReportsService({
+          authority: parentReportAuthority,
+          facts: parentReportFacts,
+          acceptance: createParentReportAcceptanceHttpGateway({
             gatewayUrl: env.GATEWAY_URL,
-            consumerId: 'members',
             hmacSecret: env.MEMBERS_HMAC_SECRET,
+            clock,
           }),
           clock,
           logger,
-          {
+          options: {
             dow: env.PARENT_REPORT_DOW,
             hour: env.PARENT_REPORT_HOUR,
             batchLimit: env.PARENT_REPORT_BATCH_LIMIT,
             kidsUrl: env.KIDS_COMMUNITY_URL,
           },
-        )
+        })
       : null
 
   const challengeAnalytics =
@@ -954,17 +966,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultHelp,
   )
   const teacherThreads = new TeacherThreadsService(new DrizzleTeacherThreadRepository(db), clock)
-  const teacherBroadcasts = new TeacherBroadcastsService(
-    new DrizzleTeacherBroadcastRepository(db),
-    teacherRecipientDirectory(
-      env.AUTH_BASE_URL ?? 'http://localhost:3002',
-      env.AUTH_INTERNAL_TOKEN,
-    ),
-    courses,
-    entitlements,
-    checkAccess,
-    clock,
-  )
+
   const avatarRepo = new DrizzleAvatarRepository(db)
   const roomRepo = new DrizzleRoomRepository(db)
   const preferencesRepository = new DrizzleLearningPreferencesRepository(db, clock)
@@ -991,6 +993,21 @@ export async function createApplication(env: Env): Promise<Application> {
   const guardianDashboard = new GetGuardianDashboardService({
     authority: guardianAuthority,
     reader: new DrizzleGuardianDashboardReader(db, clock),
+    clock,
+  })
+  const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
+  const guardianGames = new GetGuardianGamesService({
+    authority: guardianAuthority,
+    lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    reports: createHubSubjectReportHttpGateway({
+      baseUrl: env.HUB_BASE_URL,
+      hmacSecret: env.GATEWAY_HMAC_SECRET,
+      clock,
+    }),
     clock,
   })
   // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
@@ -1036,7 +1053,7 @@ export async function createApplication(env: Env): Promise<Application> {
     preferences: preferencesRepository,
     clock,
   })
-  const sectionGate = new LessonSectionGate(learnerSections, sectionProgression)
+  const sectionGate = new LessonSectionGate(learnerSections, sectionProgression, learningRepository)
   const learnerSubject = createLearnerSubjectFactory({
     internalToken: env.INTERNAL_API_TOKEN,
     learner,
@@ -1052,16 +1069,7 @@ export async function createApplication(env: Env): Promise<Application> {
     sectionProgression,
     sectionGate,
   )
-  const getLesson = new GetLessonService(
-    checkAccess,
-    courses,
-    progress,
-    positions,
-    quizAttempts,
-    studioSubmissions,
-    clock,
-    learning,
-  )
+
   const resolveAttachment = new GetAttachmentDownloadService(checkAccess, courses, progress)
   const recordMaterialDownload = new RecordMaterialDownloadService(
     resolveAttachment,
@@ -1193,24 +1201,9 @@ export async function createApplication(env: Env): Promise<Application> {
     accessCheck,
     parentControls,
   )
-  const markComplete = new MarkLessonCompleteService(
-    checkAccess,
-    courses,
-    progress,
-    quizAttempts,
-    studioSubmissions,
-    awardGamification,
-    clock,
-    learning,
-  )
+
   const getProgress = new GetCourseProgressService(checkAccess, courses, progress)
-  const savePosition = new SaveVideoPositionService(
-    checkAccess,
-    courses,
-    progress,
-    positions,
-    clock,
-  )
+
   const getCourseRating = new GetCourseRatingService(checkAccess, ratings)
   const saveCourseRating = new SaveCourseRatingService(
     checkAccess,
@@ -1218,65 +1211,7 @@ export async function createApplication(env: Env): Promise<Application> {
     awardGamification,
     clock,
   )
-  const submitQuiz = new SubmitQuizAttemptService(
-    checkAccess,
-    courses,
-    progress,
-    quizAttempts,
-    awardGamification,
-    () => randomUUID(),
-    clock,
-    sectionProgression,
-  )
-  // Antes do submitStudio: o envio espelha o recado do aluno na conversa (histórico).
-  const submitStudio = new SubmitStudioProjectService(
-    checkAccess,
-    courses,
-    progress,
-    studioSubmissions,
-    awardGamification,
-    teacherThreads,
-    logger,
-    () => randomUUID(),
-    clock,
-    sectionProgression,
-    studioBindings,
-    creationsRepo,
-  )
-  const getStudioCarryover = new GetStudioCarryoverService(
-    checkAccess,
-    courses,
-    progress,
-    studioSubmissions,
-    sectionGate,
-    studioBindings,
-  )
-  const getArtSlots = new GetArtSlotsService(
-    checkAccess,
-    courses,
-    progress,
-    studioSubmissions,
-    sectionGate,
-  )
-  const openLessonStudio = new OpenLessonStudioService(
-    new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
-    courses,
-    studioBindings,
-  )
-  const getOwnStudioSubmission = new GetOwnStudioSubmissionService(
-    checkAccess,
-    courses,
-    progress,
-    studioSubmissions,
-    sectionGate,
-  )
-  const getShowcasePayload = new GetShowcasePayloadService(
-    checkAccess,
-    courses,
-    progress,
-    studioSubmissions,
-    sectionGate,
-  )
+
   const studioSubmissionsAdmin = new StudioSubmissionsAdminService(studioSubmissions, clock)
   const getCertificate = new GetCertificateService(
     checkAccess,
@@ -1362,8 +1297,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const listMembers = new ListMembersService(entitlements, clock)
   const getMemberDetail = new GetMemberDetailService(entitlements, courses, progress, positions)
   // Uso por ferramenta (ficha admin) — hub best-effort (noop sem HUB_BASE_URL → cartões null).
-  const toolUsage = new DrizzleToolUsageRepository(db)
-  const getMemberToolUsage = new GetMemberToolUsageService(toolUsage, hub)
+  const getMemberToolUsage = createSubjectToolUsage({ db, clock, env })
   const profilesOverview = new GetProfilesOverviewService(
     gamificationRepo,
     studioSubmissions,
@@ -1376,8 +1310,6 @@ export async function createApplication(env: Env): Promise<Application> {
     quizAttempts,
     studioSubmissions,
   )
-  const listMemberCertificates = new ListMemberCertificatesService(certificates, courses)
-  const listMemberRatings = new ListMemberRatingsService(ratings, courses)
   const analytics = new GetCourseAnalyticsService(new DrizzleAnalyticsRepository(db))
   const grantManual = new GrantManualEntitlementService({
     catalog,
@@ -1418,10 +1350,6 @@ export async function createApplication(env: Env): Promise<Application> {
     studioDrafts,
     studioRuntimePolicy,
   )
-  const authorizeLessonRuntime = new AuthorizeLessonRuntimeService(
-    openLessonStudio,
-    studioRuntimePolicy,
-  )
   const authorizeLiveRuntime = new AuthorizeLiveRuntimeService(
     liveWorkspace,
     studioRuntimePolicy,
@@ -1442,6 +1370,115 @@ export async function createApplication(env: Env): Promise<Application> {
     parentControls,
     usage: usageTime,
   })
+  const recordedLearningAccess = new LearnerLegacyRecordedAccessService({
+    origin: createLearnerLegacyAccessOriginHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    entitlements,
+    courses,
+    journey: kidsJourneyQuery,
+    shadow: accessRights.shadow,
+    clock,
+  })
+  const learningExecution = createLearningExecution({
+    regular: createOwnRegularSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    parent: createOwnParentSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    db,
+    clock,
+    courses,
+    legacyAccess: checkAccess,
+    recorded: recordedLearningAccess,
+    decisions: accessRights.decisions,
+    journey: kidsJourneyQuery,
+    sections: learnerSections,
+    content: learningRepository,
+    projectEvaluator: sectionProgression,
+    preview: createStaffLearningPreviewHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    runtimePolicy: studioRuntimePolicy,
+  })
+  const learningDeliveries = createLearningGalleryExecution({
+    db,
+    clock,
+    courses,
+    execution: learningExecution,
+    sections: learnerSections,
+    learner,
+    regular: createOwnRegularSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    studioSource: new StudioGallerySourceService({
+      storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
+      allowLoopbackHttp: env.NODE_ENV !== 'production',
+    }),
+    pintaSource: new PintaLessonSourceService({
+      storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
+      allowLoopbackHttp: env.NODE_ENV !== 'production',
+    }),
+  })
+  const learningDeliveryActors = new ResolveLearningDeliveryActorService({
+    learner,
+    regular: createOwnRegularSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    clock,
+  })
+  const courseExecution = createLearningCourseExecution({
+    db,
+    clock,
+    courses,
+    legacyAccess: checkAccess,
+    decisions: accessRights.decisions,
+    rights: accessRights.rights,
+    recorded: recordedLearningAccess,
+    entitlements,
+    adultJourney,
+    journey: kidsJourneyQuery,
+    learner,
+    sections: learnerSections,
+    preview: createStaffLearningPreviewHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    regular: createOwnRegularSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    parent: createOwnParentSessionHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    certificateIdentity: createLearnerCertificateIdentityHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+  })
   // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
   const scholarships = createScholarships({
     db,
@@ -1461,7 +1498,19 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
   const learningHistory = createLearningHistory({ db, env, clock, logger })
-  const hubAccessCheck = createHubAccessCheck({ db, env, clock })
+  const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
+  const hubAccessCheck = createHubAccessCheck({ env, clock, db })
+  const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
+  const hubModerationDelivery = createHubModerationDeliveryService(env, db)
+  const conversationHistory = createConversationHistory({ db, env, clock })
+  const conversations = createConversations({
+    db,
+    env,
+    clock,
+    learnerSubject,
+    courses,
+    journey: kidsJourneyQuery,
+  })
   // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
   const activityLibrary = createActivityLibrary({ db, env, clock, access: accessRights.learner })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
@@ -1471,8 +1520,10 @@ export async function createApplication(env: Env): Promise<Application> {
     env,
     clock,
     logger,
-    threads: teacherThreads,
-    lessons: learning,
+    lessons: {
+      helpOrigin: (actor, subject, lessonId, sectionId) =>
+        learningExecution.helpOrigin({ actor, storage: subject.storage }, lessonId, sectionId),
+    },
     activities: activityLibrary.learner,
     guardianAuthority,
     learnerSubject,
@@ -1508,16 +1559,29 @@ export async function createApplication(env: Env): Promise<Application> {
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
     familyProfileSources: { service: familyProfileSources, internalToken: env.INTERNAL_API_TOKEN },
+    parentReportAcceptance: {
+      service: parentReportAcceptanceSource,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
     guardianProgress: {
       service: guardianProgress,
       dashboard: guardianDashboard,
+      games: guardianGames,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
     ...learningHistory.httpDeps,
+    ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
+    ...canonicalCreationRetirement.httpDeps,
+    hubModerationDelivery: {
+      service: hubModerationDelivery,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    ...conversationHistory.httpDeps,
+    ...conversations.httpDeps,
     ...activityLibrary.httpDeps,
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
@@ -1572,7 +1636,6 @@ export async function createApplication(env: Env): Promise<Application> {
     publicRuntime: new AuthorizePublicRuntimeService(studioRuntimePolicy),
     pythonAnalysis: new AuthorizePythonAnalysisService({
       authoring: authorizeAuthoringRuntime,
-      lesson: authorizeLessonRuntime,
       free: authorizeFreeRuntime,
       live: authorizeLiveRuntime,
     }),
@@ -1585,35 +1648,8 @@ export async function createApplication(env: Env): Promise<Application> {
     liveMedia,
     liveRecording,
     learning: {
-      pintaDelivery: new PintaLessonDeliveryService(
-        courses,
-        checkAccess,
-        progress,
-        sectionProgression,
-        creationsRepo,
-        studioSubmissions,
-        submitStudio,
-        new DrizzleGalleryCopyRepository(db),
-        new PintaLessonSourceService({
-          storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
-          allowLoopbackHttp: env.NODE_ENV !== 'production',
-        }),
-      ),
-      gallery: new GalleryDeliveryService(
-        courses,
-        checkAccess,
-        progress,
-        sectionProgression,
-        creationsRepo,
-        studioSubmissions,
-        submitStudio,
-        new DrizzleGalleryCopyRepository(db),
-        new StudioGallerySourceService({
-          storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
-          allowLoopbackHttp: env.NODE_ENV !== 'production',
-        }),
-        { heads: pintaCausal },
-      ),
+      execution: learningExecution,
+      ...learningDeliveries,
       preferences,
       learner,
       learnerSubject,
@@ -1621,10 +1657,6 @@ export async function createApplication(env: Env): Promise<Application> {
       learning,
       imports: new LearningImportService(studioDrafts, courses),
       drafts: studioDrafts,
-      pintaModelReader: new PintaLessonModelReadService(
-        courses,
-        new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
-      ),
       pintaModels: new PintaLessonModelAuthoringService(
         studioDrafts,
         new PintaLessonModelSourceService({
@@ -1642,6 +1674,17 @@ export async function createApplication(env: Env): Promise<Application> {
     readiness,
     members: {
       learnerSubject,
+      // Prepared joint cut: ranking callers remain a release gate until the factual cohort is wired.
+      ownGamification: createNativeOwnGamification({
+        db,
+        clock,
+        env,
+        courses: courseExecution.authorization,
+        community: hub,
+        shadow: accessRights.shadow,
+      }),
+      execution: learningExecution,
+      courseExecution,
       accessShadow: accessRights.shadow,
       adultJourney,
       listMyCourses,
@@ -1649,22 +1692,11 @@ export async function createApplication(env: Env): Promise<Application> {
       accessCheck,
       codePlanPayers,
       getMyCourse,
-      getLesson,
       resolveAttachment,
       recordMaterialDownload,
       resolveEbook,
-      markComplete,
       getProgress,
-      savePosition,
-      submitQuiz,
-      submitStudio,
-      getStudioCarryover,
-      getArtSlots,
-      openLessonStudio,
-      authorizeLessonRuntime,
-      getOwnStudioSubmission,
       teacherThreads,
-      getShowcasePayload,
       getCertificate,
       issueCertificate,
       getCourseRating,
@@ -1682,10 +1714,11 @@ export async function createApplication(env: Env): Promise<Application> {
       setVacation,
       getLeague,
       getRankingLeaderboard,
-      childrenStats,
+      guardianChildrenStats,
       parentReportPrefs,
       parentControls,
       usageTime,
+      persona: createNativeOwnPersona({ db, clock, env }),
       getAvatar,
       buyAvatarPart,
       equipAvatar,
@@ -1825,7 +1858,6 @@ export async function createApplication(env: Env): Promise<Application> {
       logger,
     },
     admin: {
-      teacherBroadcasts,
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,
       listMembers,
@@ -1833,8 +1865,6 @@ export async function createApplication(env: Env): Promise<Application> {
       getMemberToolUsage,
       profilesOverview,
       getMemberActivity,
-      listMemberCertificates,
-      listMemberRatings,
       courseStarts: new DrizzleCourseStartsRepository(db),
       skillsCoverage: new DrizzleSkillsCoverageRepository(db),
       getGamification,
@@ -1877,11 +1907,17 @@ export async function createApplication(env: Env): Promise<Application> {
       purgeUserData,
       accessCheck,
       profileAllowance,
-      showcasePayload: getShowcasePayload,
+      showcase: {
+        execute: async (actor, lessonId, blockId) =>
+          learningExecution.showcaseSource(await learningDeliveryActors.resolve(actor), {
+            actor,
+            lessonId,
+            blockId,
+          }),
+      },
       validateCertificate,
       internalToken: env.INTERNAL_API_TOKEN,
     },
-    pintaRecoveryHelp: { teacherThreads, internalToken: env.INTERNAL_API_TOKEN },
     adultHelp: {
       help: adultHelp,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -1908,6 +1944,7 @@ export async function createApplication(env: Env): Promise<Application> {
   let broadcastTimer: ReturnType<typeof setInterval> | null = null
   let broadcastCycle: Promise<unknown> | null = null
   let parentReportTimer: ReturnType<typeof setInterval> | null = null
+  let parentReportCycle: Promise<void> | null = null
   let renewalReminderTimer: ReturnType<typeof setInterval> | null = null
   let renewalReminderCycle: Promise<void> | null = null
   let retentionCycle: Promise<void> | null = null
@@ -1947,19 +1984,23 @@ export async function createApplication(env: Env): Promise<Application> {
     })
   }
 
-  // Report SEMANAL dos pais: ciclo horário sob advisory lock PRÓPRIO (1 réplica).
-  // O lock cobre a duração do CICLO inteiro (a transação fica aberta enquanto o
-  // sender roda) — dois ciclos concorrentes não disputam contas; o dedupe do
-  // messaging por idempotencyKey é o backstop.
+  // O ciclo faz HTTP: reaproveita lock de sessão, sem transação ociosa no percurso.
+  // O aceite único da mensageria continua sendo o efeito durável, distinto do envio.
   const runParentReportCycle = async () => {
     if (!parentReportSender) return
-    await connection.sql.begin(async (gate) => {
-      const [row] = await gate`
-        select pg_try_advisory_xact_lock(${PARENT_REPORT_ADVISORY_LOCK_KEY}::bigint) as locked
-      `
-      if (!row?.locked) return // outra réplica está enviando neste ciclo
+    await withSessionAdvisoryLock(connection.sql, PARENT_REPORT_ADVISORY_LOCK_KEY, async () => {
       await parentReportSender.runCycle()
     })
+  }
+  const parentReportSafely = (): Promise<void> => {
+    parentReportCycle ??= runParentReportCycle()
+      .catch(() =>
+        logger.error('parent_report.cycle_failed', { code: 'PARENT_REPORT_CYCLE_FAILED' }),
+      )
+      .finally(() => {
+        parentReportCycle = null
+      })
+    return parentReportCycle
   }
 
   // Renovação anual + ciclo do Desafio + fim do acesso: um advisory lock cobre os envios. Lock de
@@ -2042,11 +2083,13 @@ export async function createApplication(env: Env): Promise<Application> {
           })
       }, 5000)
       const deliverRecados = () => {
-        if (broadcastCycle) return
-        broadcastCycle = teacherBroadcasts
-          .runCycle()
+        if (broadcastCycle || !conversations.broadcasts) return
+        broadcastCycle = conversations.broadcasts
+          .deliverNext()
           .catch((error) =>
-            logger.error('teacher_broadcast.cycle_failed', { error: String(error) }),
+            logger.error('teacher_broadcast.cycle_failed', {
+              error: error instanceof Error ? error.name : 'unknown',
+            }),
           )
           .finally(() => {
             broadcastCycle = null
@@ -2056,13 +2099,10 @@ export async function createApplication(env: Env): Promise<Application> {
       broadcastTimer = setInterval(deliverRecados, 5000)
       cleanupTimer = setInterval(() => void retentionSafely(), env.RETENTION_CLEANUP_INTERVAL_MS)
       if (parentReportSender) {
-        parentReportTimer = setInterval(() => {
-          void runParentReportCycle().catch((error) =>
-            logger.error('parent_report.cycle_failed', {
-              error: error instanceof Error ? error.message : String(error),
-            }),
-          )
-        }, env.PARENT_REPORT_INTERVAL_MS)
+        parentReportTimer = setInterval(
+          () => void parentReportSafely(),
+          env.PARENT_REPORT_INTERVAL_MS,
+        )
       }
       if (hasLifecycleSenders) {
         renewalReminderTimer = setInterval(
@@ -2109,6 +2149,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (broadcastCycle) await broadcastCycle
       if (bootCycle) await bootCycle
       if (retentionCycle) await retentionCycle
+      if (parentReportCycle) await parentReportCycle
       if (renewalReminderCycle) await renewalReminderCycle
       await server.stop()
       await connection.close()
@@ -2119,13 +2160,25 @@ export async function createApplication(env: Env): Promise<Application> {
 
 import { accessRightsHttpDeps, createAccessRights } from './access-rights.composition'
 import { createActivityLibrary } from './activity-library.composition'
-import { GalleryDeliveryService } from './application/learning/gallery-delivery.service'
+import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
+import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { LearningPreferencesService } from './application/profile-preferences/learning-preferences.service'
+import { createCanonicalCreationRetirement } from './canonical-creation-retirement.composition'
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
+import { createConversationHistory } from './conversation-history.composition'
+import { createConversations } from './conversations.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
+import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
+import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'
+import { createLearnerLegacyAccessOriginHttpGateway } from './infrastructure/gateways/learner-legacy-access-origin-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
+import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
+import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
+import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
+import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'
@@ -2134,6 +2187,9 @@ import { DrizzleLearningSectionProgressRepository } from './infrastructure/persi
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
+import { createLearningCourseExecution } from './learning-course-execution.composition'
+import { createLearningExecution } from './learning-execution.composition'
+import { createLearningGalleryExecution } from './learning-gallery.composition'
 import { createLearningHistory } from './learning-history.composition'
 import { createScholarships } from './scholarships.composition'
 import { createSupportRouting } from './support-routing.composition'

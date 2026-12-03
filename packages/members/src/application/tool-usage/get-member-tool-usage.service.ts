@@ -1,130 +1,84 @@
-import type { HubGateway } from '../../domain/ports/hub-gateway.port'
-import type { ToolUsageRepository } from '../../domain/ports/tool-usage-repository.port'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { HubSubjectReportRequestSchema } from '@sistemazero/core/hub-subject-report'
+import {
+  type SubjectToolUsage,
+  SubjectToolUsageSchema,
+} from '@sistemazero/core/learning-identity/tool-usage'
+import type { AdminLearningInspectionRequest } from '../../domain/learning/admin-learning-inspection'
+import type { AdminSubjectToolUsageReader } from '../../domain/ports/admin-subject-tool-usage-reader.port'
+import type { HubSubjectReportGateway } from '../../domain/ports/hub-subject-report.port'
+import {
+  type AdminLearningInspectionDependencies,
+  resolveTeamToolUsageInspection,
+} from '../learning/resolve-admin-learning-inspection'
 
-/** Uso de UMA ferramenta com barra de tempo ("N criações · última atividade em X"). */
-export interface ToolUsageEntryView {
-  count: number
-  lastActivityAt: string | null
-}
-
-export interface LearnerToolUsageView {
-  /** O aprendiz (a conta no adulto; o PERFIL no kids). */
-  userId: string
-  pensa: { projects: number; projectsCompleted: number; lastActivityAt: string | null }
-  /** Desenhos vivos na nuvem + entregas de bloco `pinta`; lastActivity = max dos dois. */
-  pinta: { drawings: number; deliveries: number; lastActivityAt: string | null }
-  /** Jogos vivos na nuvem + entregas de bloco `studio`; lastActivity = max dos dois. */
-  estudio: { creations: number; deliveries: number; lastActivityAt: string | null }
-  /**
-   * Criações VIVAS do Molda na nuvem (modelos, texturas e céus) + entregas de bloco `molda` (desde
-   * 29/11/2026); lastActivity = max dos dois. Mesma forma do `estudio`.
-   */
-  molda: { creations: number; deliveries: number; lastActivityAt: string | null }
-  /** Participação APROVADA no Clube. `null` = hub indisponível (não é "zero"). */
-  clube: { posts: number; comments: number; lastActivityAt: string | null } | null
-  /** Jogos publicados no Mural + jogadas. `null` = hub indisponível. */
-  mural: { published: number; plays: number; lastPublishedAt: string | null } | null
-}
-
-export interface MemberToolUsageView {
-  learners: LearnerToolUsageView[]
-}
-
-/**
- * USO das ferramentas por aprendiz (ficha admin): Pensa/Pinta/Estúdio/Molda dos dados
- * locais (lote, sem N+1) + Clube/Mural via hub S2S **best-effort** (hub fora →
- * campos `null`, a rota NUNCA 500a). 1 chamada por FAMÍLIA: `userId` (conta) +
- * `profileIds` (perfis kids) viram a lista de aprendizes.
- */
+/** One explicit subject under current administrative purpose; never a financial-family aggregate. */
 export class GetMemberToolUsageService {
   constructor(
-    private readonly toolUsage: ToolUsageRepository,
-    private readonly hub: HubGateway,
+    private readonly deps: AdminLearningInspectionDependencies & {
+      reader: AdminSubjectToolUsageReader
+      reports: HubSubjectReportGateway
+    },
   ) {}
-
-  async execute(userId: string, profileIds: string[] = []): Promise<MemberToolUsageView> {
-    const learners = [...new Set([userId, ...profileIds])]
-    const [
-      pensa,
-      pintaCreations,
-      studioCreations,
-      moldaCreations,
-      pintaSubs,
-      studioSubs,
-      moldaSubs,
-      hubActivity,
-    ] = await Promise.all([
-      this.toolUsage.pensaUsageByUsers(learners),
-      this.toolUsage.creationsUsageByUsers(learners, 'pinta'),
-      this.toolUsage.creationsUsageByUsers(learners, 'studio'),
-      this.toolUsage.creationsUsageByUsers(learners, 'molda'),
-      this.toolUsage.submissionsUsageByUsers(learners, 'pinta'),
-      this.toolUsage.submissionsUsageByUsers(learners, 'studio'),
-      this.toolUsage.submissionsUsageByUsers(learners, 'molda'),
-      this.hub.listActivityByAuthors(learners),
-    ])
-    const hubBy = hubActivity ? new Map(hubActivity.map((a) => [a.authorId, a])) : null
-
-    return {
-      learners: learners.map((learnerId) => {
-        const p = pensa.get(learnerId)
-        const pinta = combineTool(pintaCreations.get(learnerId), pintaSubs.get(learnerId))
-        const estudio = combineTool(studioCreations.get(learnerId), studioSubs.get(learnerId))
-        const molda = combineTool(moldaCreations.get(learnerId), moldaSubs.get(learnerId))
-        const hub = hubBy?.get(learnerId) ?? null
-        return {
-          userId: learnerId,
-          pensa: {
-            projects: p?.projects ?? 0,
-            projectsCompleted: p?.projectsCompleted ?? 0,
-            lastActivityAt: p?.lastActivityAt ? p.lastActivityAt.toISOString() : null,
-          },
-          pinta: { drawings: pinta.created, deliveries: pinta.delivered, lastActivityAt: pinta.at },
-          estudio: {
-            creations: estudio.created,
-            deliveries: estudio.delivered,
-            lastActivityAt: estudio.at,
-          },
-          molda: {
-            creations: molda.created,
-            deliveries: molda.delivered,
-            lastActivityAt: molda.at,
-          },
-          // hub best-effort: null quando a FONTE caiu (hubBy null) OU o autor não
-          // veio na resposta (o hub devolve TODO id pedido — ausência = defensivo).
-          clube:
-            hubBy === null
-              ? null
-              : {
-                  posts: hub?.clubThreads ?? 0,
-                  comments: hub?.clubComments ?? 0,
-                  lastActivityAt: hub?.lastClubActivityAt ?? null,
-                },
-          mural:
-            hubBy === null
-              ? null
-              : {
-                  published: hub?.showcasePublished ?? 0,
-                  plays: hub?.showcasePlays ?? 0,
-                  lastPublishedAt: hub?.lastShowcaseAt ?? null,
-                },
-        }
+  async execute(input: AdminLearningInspectionRequest): Promise<SubjectToolUsage> {
+    const current = await resolveTeamToolUsageInspection(this.deps, input)
+    const identity = current.identity
+    const request = HubSubjectReportRequestSchema.parse({
+      purpose: 'team_tool_usage',
+      operationId: current.frame.request.operationId,
+      subject: {
+        subjectKind: identity.kind,
+        subjectId: identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
+        creatorAccountSnapshotId:
+          identity.kind === 'adult_account'
+            ? identity.accountId
+            : identity.creatorAccountSnapshotId,
+        subjectCreatedAt: identity.kind === 'learner_profile' ? current.generationCreatedAt : null,
+      },
+      window: {
+        checkedAt: current.frame.startedAt,
+        validUntil: new Date(current.deadline).toISOString(),
+      },
+      actor: current.frame.request.actor,
+      operator: current.frame.operator,
+      query: { kind: 'activity' },
+    })
+    const [local, remote] = await Promise.all([
+      this.deps.reader.read(current.frame),
+      this.deps.reports.read(request, current.assertCurrent).catch((error) => {
+        if (error instanceof ForbiddenError) throw error
+        current.assertCurrent()
+        return null
       }),
-    }
-  }
-}
-
-function combineTool(
-  created: { count: number; lastActivityAt: Date | null } | undefined,
-  delivered: { count: number; lastActivityAt: Date | null } | undefined,
-): { created: number; delivered: number; at: string | null } {
-  const dates = [created?.lastActivityAt, delivered?.lastActivityAt].filter(
-    (d): d is Date => d instanceof Date,
-  )
-  const latest = dates.length > 0 ? new Date(Math.max(...dates.map((d) => d.getTime()))) : null
-  return {
-    created: created?.count ?? 0,
-    delivered: delivered?.count ?? 0,
-    at: latest ? latest.toISOString() : null,
+    ])
+    current.assertCurrent()
+    remote?.assertCurrent()
+    const activity = remote?.response.result.kind === 'activity' ? remote.response.result : null
+    const known = activity?.legacyState === 'known'
+    const state = activity ? activity.legacyState : 'unavailable'
+    const view = SubjectToolUsageSchema.parse({
+      subject: current.frame.request.subject,
+      ...local,
+      clube:
+        known && activity
+          ? {
+              posts: activity.clubThreads,
+              comments: activity.clubComments,
+              lastActivityAt: activity.lastClubActivityAt,
+            }
+          : null,
+      mural:
+        known && activity
+          ? {
+              published: activity.showcasePublished,
+              plays: activity.showcasePlays,
+              lastPublishedAt: activity.lastShowcaseAt,
+            }
+          : null,
+      states: { ...local.states, clube: state, mural: state },
+    })
+    current.assertCurrent()
+    remote?.assertCurrent()
+    return view
   }
 }

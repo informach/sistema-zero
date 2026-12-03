@@ -1,0 +1,31 @@
+import type { FreeToolSelection } from '@sistemazero/core/creations/free-tool-access'
+import type { FamilyTierView } from '@sistemazero/core/family-tier'
+import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
+
+/** Fatos V1 mínimos, sem transportar agregado de matrícula ou corpo privado para o browser. */
+export interface FreeToolAccessFacts {
+  mode: 'editor' | 'own_library'
+  licenseOwned: boolean
+  journeyAllowed: boolean
+  dailyLimitReached: boolean
+  nextChangeAt: string | null
+  familyTier: FamilyTierView | null
+  observationHash: string
+}
+export interface FreeToolAccessReadWindow {
+  readonly validUntil: string
+  assertCurrent(): number
+}
+export interface FreeToolAccessReader {
+  read(
+    context: CurrentLearningActorContext,
+    selection: FreeToolSelection,
+    window: FreeToolAccessReadWindow,
+  ): Promise<FreeToolAccessFacts>
+}
+export interface FreeToolSubjectReader {
+  assertSubject(
+    context: CurrentLearningActorContext,
+    window: FreeToolAccessReadWindow,
+  ): Promise<void>
+}

@@ -1,0 +1,287 @@
+{
+  "unit": "G3 own gamification: cinco paths preparados e qualificados, retidos para corte conjunto",
+  "frozen": true,
+  "noDdl": true,
+  "noSqlProcessActive": true,
+  "productionRolloutAuthorized": false,
+  "rootOwnedIntegration": [
+    "packages/members/src/composition-root.ts",
+    "packages/members/src/interfaces/http/error-handler.ts"
+  ],
+  "files": [
+    {
+      "path": "packages/members/src/domain/gamification/native-own-gamification.errors.ts",
+      "partialOnly": false,
+      "sha256": "b0fb0c72291abe07c60d1809d7fed37d1875a81567521e63569f0047f914787e"
+    },
+    {
+      "path": "packages/members/src/application/gamification/native-own-gamification.service.ts",
+      "partialOnly": false,
+      "sha256": "0d1adf94cd822b03837bd28a91f38df35bf3632537532e62151f51670438256c"
+    },
+    {
+      "path": "packages/members/src/application/gamification/claim-mission-reward.ts",
+      "partialOnly": false,
+      "sha256": "70b05fcc7e5eaa1638bb001324f79d55716d713e81542e6f1d81f6b5f513d90a"
+    },
+    {
+      "path": "packages/members/src/application/gamification/mission-shelf.ts",
+      "partialOnly": false,
+      "sha256": "0e7ed732f68843bc8f9f4c92b97ce083e1b1852116c69f9cdfcea3ae9b41228d"
+    },
+    {
+      "path": "packages/members/src/application/gamification/mission-catalogue.ts",
+      "partialOnly": false,
+      "sha256": "4cf8a69598f2a3269c0231f4277b781389b2748126746d424df54bccef92fbf7"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/native-own-gamification.repository.ts",
+      "partialOnly": false,
+      "sha256": "7ee058cbd62653adcf7857474193a52572373b2e88f91c87aec5dbf49798c67a"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/native-own-mission-facts.ts",
+      "partialOnly": false,
+      "sha256": "552500db79ed600539c9db3247c0ac67ade49c16e1443d546c09e8224d95091c"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/native-own-course-reward-license.ts",
+      "partialOnly": false,
+      "sha256": "c97da46a319c05755ca16389f804570f03e0ed8757e2959dbc7e03c2894fe7e0"
+    },
+    {
+      "path": "packages/members/src/native-own-gamification.composition.ts",
+      "partialOnly": false,
+      "sha256": "2a1cd4f1642498b82a3a234323bfbfe53391447b39bf7ff307011935cbe42638"
+    },
+    {
+      "path": "packages/members/tests/fakes/native-own-gamification-fixture.ts",
+      "partialOnly": false,
+      "sha256": "9ff46464eb70b1c5f989b54b3703c25466eba44057cab614fa2e91acd2f71efc"
+    },
+    {
+      "path": "packages/members/tests/db/native-own-gamification.test.ts",
+      "partialOnly": false,
+      "sha256": "fc3b0d666a3644f99136c4e75351ffb945b1be128e7c4cb9b919d5430d24d820"
+    },
+    {
+      "path": "packages/members/tests/integration/native-own-gamification.test.ts",
+      "partialOnly": false,
+      "sha256": "0144c9f9479d5eff1bf1954de0c48907fbd46b2432baf471cb856dbe359a93fa"
+    },
+    {
+      "path": "packages/auth/tests/proposta/p1-02-own-gamification.test.ts",
+      "partialOnly": false,
+      "sha256": "c968b57880126d75643c119eb7e26695d3f05eed06544957a7b1c8cb1a340ddc"
+    },
+    {
+      "path": "packages/members/src/interfaces/http/routes/members.routes.ts",
+      "partialOnly": true,
+      "hunks": "tipo/dependência ownGamification, extrator privado e somente cinco paths G3",
+      "sha256": "fc94ed363a95fedf31ad99edf6f734764906f21f17797071ca94e5788cc7cd55"
+    },
+    {
+      "path": "packages/members/src/interfaces/http/own-persona-actor.ts",
+      "partialOnly": true,
+      "hunks": "recusa estreita de impersonation-mode, também válida para persona",
+      "sha256": "6978979d1b2f3d57fd123e251d20428d7a9b23a48e83c0ef50d6a5ff9db722a2"
+    },
+    {
+      "path": "packages/members/src/learning-course-execution.composition.ts",
+      "partialOnly": true,
+      "hunks": "retorna authorization já instanciada; nenhuma autorização fabricada",
+      "sha256": "a421dc6462f653c4cea7e39a1b86a866ef75e445429063a896745f882d161e82"
+    },
+    {
+      "path": "packages/members/src/domain/ports/hub-gateway.port.ts",
+      "partialOnly": true,
+      "hunks": "signal opcional só em canUseAdultShowcase",
+      "sha256": "f263aac32519e26faed6f7fd7ed7ce56f40c77260ff4f10bddfeb735f193c054"
+    },
+    {
+      "path": "packages/members/src/infrastructure/gateways/hub-http.gateway.ts",
+      "partialOnly": true,
+      "hunks": "combina AbortSignal original com timeout do transporte de disponibilidade",
+      "sha256": "fe870cf84121e8dac71d809a7e7ca152ed7698685c345a6674fc0c105a4747db"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learning-storage-context.ts",
+      "partialOnly": true,
+      "hunks": "budget(validUntil?) aditivo, MIN acumulado/latch/guard final por TX; defaults preservados",
+      "sha256": "46d7aca0e02916fd35c68db763fc299ad3335758f78cf7bf334dea7b28dbbc6d"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/gamification.repository.ts",
+      "partialOnly": true,
+      "hunks": "budget opcional nos leitores usados e extrações literais claimMissionInTransaction/setVacationOn; preservar demais WIP de prêmio/persona",
+      "sha256": "bb572b4a212938cd52ce15e5d13e097a06f092482406e324c705c1e4932dfa07"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/adult-journey.repository.ts",
+      "partialOnly": true,
+      "hunks": "beforeSql opcional nos fatos/freezes, incluindo listReachedForUsers",
+      "sha256": "5d22b12bcfeec7643229fdff6253caa98abb6b85a8e0fb2c812370b740b1130a"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/course.repository.ts",
+      "partialOnly": true,
+      "hunks": "beforeSql opcional nos leitores usados, outlines sequenciais",
+      "sha256": "d30b34b925bc861297e0ec78dea10f3e3a3e6a6ddc9aa5d56968200340dac052"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learning-course-progress.reader.ts",
+      "partialOnly": true,
+      "hunks": "beforeSql opcional na leitura qualificada e dependências, queries sequenciais",
+      "sha256": "7056e0560e6a133110a5b27156f1ff75b86d7a33f2184e1df9b76c7ef2fab5d6"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learning-lesson-subject.ts",
+      "partialOnly": true,
+      "hunks": "beforeSql opcional no leitor batch/prova de ausência",
+      "sha256": "bd67995b1bb7df14704c3f50f49c64be5e3f330b977f592e4051950a5e28170f"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/learning-live-lesson.reader.ts",
+      "partialOnly": true,
+      "hunks": "mesma consulta de vaga extraída para readSeats + modo FOR SHARE do prêmio",
+      "sha256": "845642d46be5ec5bdf08b5f11cb68a40acaf0a49b96d1e5b63f46df8c8b10335"
+    },
+    {
+      "path": "packages/members/src/infrastructure/persistence/drizzle/mission-opportunities.ts",
+      "partialOnly": true,
+      "hunks": "beforeSql opcional antes da única query de metadados",
+      "sha256": "b2556c331fc14945a3c71185f938dece3b08831f0b87e9837c15b195ed9f0384"
+    },
+    {
+      "path": "packages/members/src/application/gamification/get-gamification.service.ts",
+      "partialOnly": true,
+      "hunks": "deps estreitas e leituras sequenciais para orçamento; projeção compartilhada",
+      "sha256": "88bdcfcf06b12f61a91b67d19c960a8d6cc8ad0840ce264f16b7553e063fbc99"
+    },
+    {
+      "path": "packages/members/src/application/gamification/get-missions.service.ts",
+      "partialOnly": true,
+      "hunks": "projeção/atribuição extraída para mission-shelf sem alterar regras antigas",
+      "sha256": "120bad88dbd89faf105eaf2baed7f1d86966bdcca7b4a99dcfaa219acb5fea9e"
+    },
+    {
+      "path": "packages/members/src/application/gamification/claim-mission.service.ts",
+      "partialOnly": true,
+      "hunks": "atribuição/recontagem/projeção extraída para claim-mission-reward mantendo guards legados",
+      "sha256": "d609e671d1957f0538fb7da52edee89ec5e55d18bc91661475ea14d097f43507"
+    },
+    {
+      "path": "packages/members/src/application/gamification/set-vacation.service.ts",
+      "partialOnly": true,
+      "hunks": "port estreito para reuso do mesmo validador/upsert",
+      "sha256": "da6845187d61b14513c86cad84027a55404b7582d854bc4e5c1a4831cab733a0"
+    },
+    {
+      "path": "packages/members/src/application/gamification/award-gamification.service.ts",
+      "partialOnly": true,
+      "hunks": "usa plano puro compartilhado unitChestEvents; preservar demais planos E1/E5/E7",
+      "sha256": "b5fdee6a79129e9c5e5c653666435694a047d1878b7fe00dd6da087ee6ab6525"
+    },
+    {
+      "path": "packages/members/src/domain/gamification/learning-awards.ts",
+      "partialOnly": true,
+      "hunks": "plano puro unitChestEvents; preservar planos de aprendizagem já existentes",
+      "sha256": "50bb9d2ad608a1f3048c023c993b9efebe6d68fb24865fc0746477512cafc835"
+    },
+    {
+      "path": "packages/members/src/application/adult-journey/adult-journey.service.ts",
+      "partialOnly": true,
+      "hunks": "get/courseState sequenciais sob budget, mesmas regras/facts",
+      "sha256": "1029b8355f5d349aca1f098bbe70696bc1e1555662e947fc62182a90b6425432"
+    },
+    {
+      "path": "packages/members/tests/helpers.ts",
+      "partialOnly": true,
+      "hunks": "fixture nominal G3, opção de autoridade explícita e uso do mesmo Hub fixture; preservar demais montagens Root/peers",
+      "sha256": "da2dfd642a34598856dbaeca89371433c8d3026a8214cfe21a99ce1b67bc93fe"
+    },
+    {
+      "path": "packages/members/tests/integration/gamification.test.ts",
+      "partialOnly": true,
+      "hunks": "Study explícito nas fixtures infantis; algoritmo histórico de ranking preservado como prova direta do motor; equipe com fonte factual",
+      "sha256": "5942a2c8600467b8659827b2a386e89abc2fc57df018fcee4a7319498cc223eb"
+    },
+    {
+      "path": "packages/members/tests/integration/kids-staff-profile-preview.test.ts",
+      "partialOnly": true,
+      "hunks": "Study conserva conquistas reais e não vira preview por claim de equipe; suporte nega",
+      "sha256": "d9f04d8ee5145fe67a699b4aa952d77c2f22bd1df7846d4e6117645f15f649d5"
+    },
+    {
+      "path": "packages/members/tests/integration/kids-journey-gamification.test.ts",
+      "partialOnly": true,
+      "hunks": "equipe regular mantém namespace adulto na Kids; sem parent/support preview",
+      "sha256": "8934d6a2b976aa883b5c0abe84110b9609cd4f288666d06345cc681d72da5b42"
+    },
+    {
+      "path": "packages/members/tests/integration/privileged-coins.test.ts",
+      "partialOnly": true,
+      "hunks": "autoridade atual de equipe explícita para persona/G3, namespace adulto",
+      "sha256": "a581cc7739e38460427ef7ec2b1bcc77cb2be64e68191102a3284102b1f327a9"
+    }
+  ],
+  "evidence": [
+    {
+      "log": ".tmp/native-own-gamification-origin-red.log",
+      "kind": "RED de identidade HTTP anterior",
+      "result": "0/1, B não era origem A"
+    },
+    {
+      "log": ".tmp/native-own-gamification-budget-red.log",
+      "kind": "RED PostgreSQL real do limite menor",
+      "result": "0/4"
+    },
+    {
+      "log": ".tmp/native-own-gamification-budget-green.log",
+      "kind": "SQL real consolidado",
+      "result": "17/50"
+    },
+    {
+      "log": ".tmp/native-own-gamification-shared-budget-regression.log",
+      "kind": "SQL real callers sem novo argumento",
+      "result": "2/7"
+    },
+    {
+      "log": ".tmp/p102-own-gamification-actual-final.log",
+      "kind": "Auth/Study/Members/PostgreSQL reais",
+      "result": "1/26"
+    },
+    {
+      "log": ".tmp/native-own-gamification-http-final.log",
+      "kind": "HTTP com dublês de protocolo declarados",
+      "result": "65/239"
+    },
+    {
+      "log": ".tmp/native-own-gamification-http-guards-final.log",
+      "kind": "HTTP guards, reforço de erro tipado de clock",
+      "result": "7/53; contido nos65"
+    },
+    {
+      "log": ".tmp/native-own-gamification-consumers-second.log",
+      "kind": "consumidores HTTP com fontes factuais sintéticas declaradas",
+      "result": "31/162"
+    },
+    {
+      "log": ".tmp/native-own-gamification-extraction-second.log",
+      "kind": "regras/missões regressão dirigida",
+      "result": "26/1718"
+    }
+  ],
+  "notProductReds": [
+    ".tmp/native-own-gamification-sql-full-first.log:12/13, fixture live Date/raw; corrigida apenas serialização e depois consolidado17/50 verde",
+    ".tmp/native-own-gamification-consumers-first.log: fixtures antigas role/namespace e uma recusa de suporte mode isolado corrigida; parent-controls fora de escopo reportado"
+  ],
+  "limits": [
+    "Ranking/coorte/league e demais itens do inventário continuam obrigatórios; não ativar corte/deploy com /me?ranking=true indisponível.",
+    "222 comprova geração atual, não classifica automaticamente todos os fatos antigos; âncora criada por outro domínio requer barreira/classificação global antes de histórico G3.",
+    "Live SQL usa linhas factuais de fixture e licença positiva+vaga reais no SQL; não qualifica produto comercial/oficinas novas.",
+    "Dois sentidos de revogação V1 foram observados em SQL real no baú; purga total/cron/ranking e demais escritores continuam fora deste bloco.",
+    "Snapshot15 tipos passou até captura; novos hunks posteriores precisam próxima onda remota. Nenhum tsc/build local.",
+    "Nada de browser/R2 foi executado. Provas HTTP in-memory não substituem o probe Auth/SQL real separado."
+  ]
+}

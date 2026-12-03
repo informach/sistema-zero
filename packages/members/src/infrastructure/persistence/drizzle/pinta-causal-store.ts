@@ -11,12 +11,25 @@ import {
 } from '@sistemazero/core/creations/pinta-causal'
 import { and, desc, eq, gt, isNotNull, isNull, ne, type SQL, sql } from 'drizzle-orm'
 import { CREATION_LIMITS } from '../../../domain/creations/creation'
+import { CreationObjectNotPromotableError } from '../../../domain/creations/creation-object-state.errors'
+import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { PALETTE_LIBRARY_ITEM_ID } from '../../../domain/creations/palette-library'
 import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
+import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
+import { assertCanonicalCreationObjectsPromotable } from './canonical-creation-object-state'
+import {
+  type CreationSqlStoreSelection,
+  canonicalCreationSqlStore,
+  creationProtocolObjectKey,
+  creationStoreSubject,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
+import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement'
 import { bumpPintaEpoch, type PintaCausalActor, pintaScope } from './pinta-causal-scope'
-import { accountDeletionFences, creations as c, pintaCausalUnits as units } from './schema'
+import { type PintaSqlRuntime, withPintaSqlStore } from './pinta-causal-sql-runtime'
+import type { creations as c } from './schema'
 
 export type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type Actor = PintaCausalActor
@@ -25,33 +38,53 @@ export const namespace = (a: Actor) => ({
   audience: a.audience,
   tool: 'pinta' as const,
 })
-export const wherePersonal = (a: Actor) =>
-  and(
+export function wherePersonal(
+  a: Actor,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+) {
+  const c = selection.tables.creations
+  return and(
+    creationStoreSubject(selection, 'creations'),
     eq(c.userId, a.userId),
     eq(c.accountId, a.accountId),
     eq(c.audience, a.audience),
     eq(c.tool, 'pinta'),
     ne(c.itemId, PALETTE_LIBRARY_ITEM_ID),
   )
-export const whereUnit = (a: Actor, opId: string) =>
-  and(
+}
+export function whereUnit(
+  a: Actor,
+  opId: string,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+) {
+  const units = selection.tables.units
+  return and(
+    creationStoreSubject(selection, 'units'),
     eq(units.userId, a.userId),
     eq(units.accountId, a.accountId),
     eq(units.audience, a.audience),
     eq(units.opId, opId),
   )
-export const alive = () => and(isNull(c.deletedAt), isNotNull(c.storageRef))
-export const entryColumns = {
-  itemId: c.itemId,
-  name: c.name,
-  kind: c.kind,
-  revision: c.revision,
-  formatVersion: c.formatVersion,
-  bytes: c.bytes,
-  itemUpdatedAt: c.itemUpdatedAt,
-  sha256: c.causalSha256,
-  layout: c.layoutRevision,
 }
+export function alive(selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE) {
+  const c = selection.tables.creations
+  return and(isNull(c.deletedAt), isNotNull(c.storageRef))
+}
+export function pintaEntryColumns(selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE) {
+  const c = selection.tables.creations
+  return {
+    itemId: c.itemId,
+    name: c.name,
+    kind: c.kind,
+    revision: c.revision,
+    formatVersion: c.formatVersion,
+    bytes: c.bytes,
+    itemUpdatedAt: c.itemUpdatedAt,
+    sha256: c.causalSha256,
+    layout: c.layoutRevision,
+  }
+}
+export const entryColumns = pintaEntryColumns()
 export type EntryRow = Pick<
   typeof c.$inferSelect,
   'itemId' | 'name' | 'kind' | 'revision' | 'formatVersion' | 'bytes' | 'itemUpdatedAt'
@@ -69,30 +102,19 @@ export const entry = (r: EntryRow): PintaCausalEntry => ({
   coverage: r.sha256 ? 'certified' : 'unknown',
 })
 
-export async function lock(tx: Tx, a: Actor) {
-  // Purge takes the exclusive account lock before enumerating and draining profile writers.
-  // A first collecting page can precede the first creation row for this profile.
-  await tx.execute(
-    sql`select pg_advisory_xact_lock_shared(hashtextextended(${`members-account:${a.accountId}`},0))`,
-  )
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${a.userId}`},0))`,
-  )
-  await tx.execute(sql`select set_config('members.pinta_graph_writer','unit-v1',true)`)
-  const [fence] = await tx
-    .select({ id: accountDeletionFences.accountId })
-    .from(accountDeletionFences)
-    .where(eq(accountDeletionFences.accountId, a.accountId))
-  if (fence) throw new PintaCausalError('account-deleting')
-}
+export { lockLegacyPinta as lock } from './pinta-causal-sql-runtime'
 
 export async function checkEpoch(
-  tx: Tx,
+  tx: Pick<Database, 'select'>,
   a: Actor,
   expected?: string,
   reader: number | 'archive' = PINTA_INVENTORY_READER_VERSION,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget?: LearningStorageSqlBudget,
 ) {
-  const state = await pintaScope(tx, a.userId, a.audience)
+  if (selection.kind === 'canonical' && !budget) throw new LearningIdentityUnavailableError()
+  await budget?.()
+  const state = await pintaScope(tx, a.userId, a.audience, selection)
   if (state.accountId && state.accountId !== a.accountId) throw new PintaCausalError('not-found')
   if (
     reader !== 'archive' &&
@@ -104,11 +126,59 @@ export async function checkEpoch(
   return state
 }
 
+/** A trava/cerca do namespace pertence ao chamador; esta primitiva não presume que o criador ainda tenha login. */
+export async function readCommittedPintaItem(
+  tx: Pick<Database, 'select'>,
+  actor: Actor,
+  query: { epoch?: string; itemId: string; revision: number },
+  mode: number | 'archive',
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget?: LearningStorageSqlBudget,
+) {
+  const c = selection.tables.creations,
+    fields = pintaEntryColumns(selection)
+  await checkEpoch(tx, actor, query.epoch, mode, selection, budget)
+  await budget?.()
+  const [row] = await tx
+    .select({ ...fields, storageRef: c.storageRef })
+    .from(c)
+    .where(
+      and(
+        wherePersonal(actor, selection),
+        eq(c.itemId, query.itemId),
+        alive(selection),
+        eq(c.revision, query.revision),
+      ),
+    )
+  if (!row?.storageRef) throw new PintaCausalError('stale-base', query.itemId)
+  if (mode !== 'archive' && !row.sha256)
+    throw new PintaCausalError('unverified-content', query.itemId)
+  return { entry: entry(row), storageRef: row.storageRef }
+}
+
 export class DrizzlePintaGraphRepository {
+  protected readonly context: LearningCreationContext | null
+  protected readonly selection: CreationSqlStoreSelection
   constructor(
     protected readonly db: Database,
     protected readonly clock: () => Date = () => new Date(),
-  ) {}
+    context?: LearningCreationContext,
+  ) {
+    this.context = context ?? null
+    if (this.context) {
+      if (!(this.context instanceof LearningCreationContext))
+        throw new LearningIdentityUnavailableError()
+      this.context.assertCurrent()
+      this.selection = canonicalCreationSqlStore(this.context.identity)
+    } else this.selection = LEGACY_CREATION_STORE
+  }
+  protected transaction<T>(
+    actor: Actor,
+    write: boolean,
+    work: (tx: Tx, runtime: PintaSqlRuntime) => Promise<T>,
+  ) {
+    return withPintaSqlStore(this.db, this.clock, actor, this.selection, this.context, write, work)
+  }
 
   async page(
     a: Actor,
@@ -160,10 +230,12 @@ export class DrizzlePintaGraphRepository {
     mode: number | 'archive',
     view: 'inventory' | 'gallery' = 'inventory',
   ) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
+    return this.transaction(a, false, async (tx, { budget }) => {
+      const selection = this.selection,
+        c = selection.tables.creations,
+        entryColumns = pintaEntryColumns(selection)
       if (p.cursor && !p.epoch) throw new PintaCausalError('epoch-changed')
-      const state = await checkEpoch(tx, a, p.epoch, mode)
+      const state = await checkEpoch(tx, a, p.epoch, mode, selection, budget)
       const key = sql<string>`${c.itemId} collate "C"`
       const gallery = view === 'gallery'
       // A data da galeria é a do fio (milissegundos), para a ordem do banco ser a que o cliente confere.
@@ -172,14 +244,16 @@ export class DrizzlePintaGraphRepository {
       )
       let after: SQL | undefined
       if (p.cursor && gallery) {
+        await budget()
         const [from] = await tx
           .select({ at: newest })
           .from(c)
-          .where(and(wherePersonal(a), alive(), eq(c.itemId, p.cursor)))
+          .where(and(wherePersonal(a, selection), alive(selection), eq(c.itemId, p.cursor)))
         // Na mesma época o cursor existe; sem ele a página seguinte pularia desenhos em silêncio.
         if (!from) throw new PintaCausalError('epoch-changed')
         after = sql`(${newest}, ${key}) < (${from.at.toISOString()}::timestamptz, ${p.cursor} collate "C")`
       } else if (p.cursor) after = gt(key, p.cursor)
+      await budget()
       const rows = await tx
         // Só a galeria lê a miniatura (TOAST); o inventário do Pinta segue sem ela.
         .select({
@@ -188,7 +262,7 @@ export class DrizzlePintaGraphRepository {
           thumb: gallery ? c.thumb : sql<string | null>`null`,
         })
         .from(c)
-        .where(and(wherePersonal(a), alive(), after))
+        .where(and(wherePersonal(a, selection), alive(selection), after))
         .orderBy(...(gallery ? [desc(newest), desc(key)] : [key]))
         .limit(PINTA_CAUSAL_LIMITS.page + 1)
       const selected = rows.slice(0, PINTA_CAUSAL_LIMITS.page)
@@ -219,28 +293,30 @@ export class DrizzlePintaGraphRepository {
     p: { epoch?: string; itemId: string; revision: number },
     mode: number | 'archive',
   ) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
-      await checkEpoch(tx, a, p.epoch, mode)
-      const [row] = await tx
-        .select({ ...entryColumns, storageRef: c.storageRef })
-        .from(c)
-        .where(and(wherePersonal(a), eq(c.itemId, p.itemId), alive(), eq(c.revision, p.revision)))
-      if (!row?.storageRef) throw new PintaCausalError('stale-base', p.itemId)
-      if (mode !== 'archive' && !row.sha256)
-        throw new PintaCausalError('unverified-content', p.itemId)
-      return { entry: entry(row), storageRef: row.storageRef }
+    return this.transaction(a, false, async (tx, { budget }) => {
+      const selection = this.selection
+      return readCommittedPintaItem(tx, a, p, mode, selection, budget)
     })
   }
 
   backfillTicket(a: Actor, p: { epoch: string; itemId: string; revision: number; reader: number }) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
-      await checkEpoch(tx, a, p.epoch, p.reader)
+    return this.transaction(a, true, async (tx, { budget }) => {
+      const selection = this.selection,
+        c = selection.tables.creations,
+        entryColumns = pintaEntryColumns(selection)
+      await checkEpoch(tx, a, p.epoch, p.reader, selection, budget)
+      await budget()
       const [row] = await tx
         .select({ ...entryColumns, storageRef: c.storageRef, ticket: c.backfillTicket })
         .from(c)
-        .where(and(wherePersonal(a), eq(c.itemId, p.itemId), alive(), eq(c.revision, p.revision)))
+        .where(
+          and(
+            wherePersonal(a, selection),
+            eq(c.itemId, p.itemId),
+            alive(selection),
+            eq(c.revision, p.revision),
+          ),
+        )
         .for('update')
       if (!row?.storageRef || row.sha256) throw new PintaCausalError('stale-base', p.itemId)
       const now = this.clock()
@@ -261,30 +337,45 @@ export class DrizzlePintaGraphRepository {
               expiresAt: new Date(now.getTime() + 600_000).toISOString(),
             }
       if (binding !== prev?.binding) {
-        await trackPintaObjects(tx, a, binding)
+        await budget()
+        await trackPintaObjects(tx, a, binding, selection)
+        await budget()
         await tx
           .update(c)
           .set({ backfillTicket: { binding, storageRef: row.storageRef } })
-          .where(and(wherePersonal(a), eq(c.itemId, p.itemId)))
+          .where(and(wherePersonal(a, selection), eq(c.itemId, p.itemId)))
       }
       return { binding, storageRef: row.storageRef, entry: entry(row) }
     })
   }
 
   backfillAttest(a: Actor, p: PintaCausalBackfillAttestation) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
+    return this.transaction(a, true, async (tx, { budget }) => {
+      const selection = this.selection,
+        c = selection.tables.creations,
+        entryColumns = pintaEntryColumns(selection)
       const b = p.binding
       if (b.namespace.userId !== a.userId || b.namespace.audience !== a.audience)
         throw new PintaCausalError('unverified-content')
+      await budget()
       const [row] = await tx
         .select({ ...entryColumns, ticket: c.backfillTicket, storageRef: c.storageRef })
         .from(c)
-        .where(and(wherePersonal(a), eq(c.itemId, b.itemId), eq(c.revision, b.revision), alive()))
+        .where(
+          and(
+            wherePersonal(a, selection),
+            eq(c.itemId, b.itemId),
+            eq(c.revision, b.revision),
+            alive(selection),
+          ),
+        )
         .for('update')
-      if (row?.storageRef === pintaCausalBlobKey(b, 'sealed') && row.sha256 === p.sha256)
+      if (
+        row?.storageRef === creationProtocolObjectKey(selection, pintaCausalBlobKey(b, 'sealed')) &&
+        row.sha256 === p.sha256
+      )
         return { entry: entry(row) }
-      await checkEpoch(tx, a, b.baseEpoch)
+      await checkEpoch(tx, a, b.baseEpoch, PINTA_INVENTORY_READER_VERSION, selection, budget)
       if (
         !row?.ticket ||
         row.ticket.storageRef !== row.storageRef ||
@@ -297,19 +388,46 @@ export class DrizzlePintaGraphRepository {
         p.manifest.itemId !== row.itemId
       )
         throw new PintaCausalError('unverified-content', b.itemId)
-      await retirePintaPointer(tx, a, b.itemId, b.revision, row.storageRef, this.clock())
-      const epoch = await bumpPintaEpoch(tx, a)
-      const [verified] = await tx
-        .update(c)
-        .set({
-          storageRef: pintaCausalBlobKey(b, 'sealed'),
+      this.context?.restrictUntil(b.expiresAt)
+      if (selection.kind === 'canonical') {
+        try {
+          await assertCanonicalCreationObjectsPromotable(tx, {
+            identity: selection.identity,
+            tool: 'pinta',
+            objectKeys: [creationProtocolObjectKey(selection, pintaCausalBlobKey(b, 'sealed'))],
+            beforeSql: budget,
+          })
+        } catch (error) {
+          if (error instanceof CreationObjectNotPromotableError)
+            throw new PintaCausalError('operation-expired')
+          throw error
+        }
+      }
+      await budget()
+      await retirePintaPointer(tx, a, b.itemId, b.revision, row.storageRef, this.clock(), selection)
+      await budget()
+      const epoch = await bumpPintaEpoch(tx, a, false, 1, selection)
+      await budget()
+      const patch = {
+          storageRef: creationProtocolObjectKey(selection, pintaCausalBlobKey(b, 'sealed')),
           causalSha256: p.sha256,
           causalManifest: p.manifest,
           layoutRevision: p.manifest.sheet ? epoch : null,
           backfillTicket: null,
-        })
-        .where(and(wherePersonal(a), eq(c.itemId, b.itemId)))
-        .returning(entryColumns)
+        },
+        where = and(wherePersonal(a, selection), eq(c.itemId, b.itemId))
+      const [verified] =
+        selection.kind === 'canonical'
+          ? await tx
+              .update(selection.tables.creations)
+              .set(patch)
+              .where(where)
+              .returning(entryColumns)
+          : await tx
+              .update(selection.tables.creations)
+              .set(patch)
+              .where(where)
+              .returning(entryColumns)
       if (!verified) throw new PintaCausalError('stale-base', b.itemId)
       return { entry: entry(verified) }
     })

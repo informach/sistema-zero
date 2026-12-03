@@ -13,7 +13,7 @@
   "proposalContractsSha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831",
   "releaseState": "not_released",
   "executionProtocol": {
-    "changedOn": "2026-12-02",
+    "changedOn": "2026-12-03",
     "direction": "Direção posterior02/12: a coordenação deve terminar implementação, revisão, integração, entrega e aceite de P1-02/P1-03/P1-05/P1-09. A usuária confirmou outra sessão já na P1-10 e solicitou outra tarefa para nova sessão: repasse P1-14 registrado. Preservar entregas e exigir provas reais de integração; nenhum aceite, venda ou produção presumido.",
     "activeTask": "P1-02",
     "classificationGate": {
@@ -176,6 +176,37 @@
       "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
       "status": "in_progress",
       "evidence": [
+        {
+          "kind": "coordinator_native_integration_review_2026_12_03",
+          "sourceSha": "5481bf3d32be26cc399d3df56c12c997435a0e04",
+          "diagnosticOnly": true,
+          "deployable": false,
+          "typesRun": 47124059218,
+          "typesGroupsPassed": 4,
+          "sqlRun": 47124064959,
+          "sqlServicesPassed": 8,
+          "membersSqlFindings": 4,
+          "localRemediation": {
+            "log": ".tmp/native-sql-seventeenth-four-remediation.log",
+            "testsPassed": 13,
+            "assertions": 75,
+            "ruleWeakened": false
+          },
+          "qualifiedLocally": [
+            "Relatório com Auth/Members/Hub/Gateway/Messaging/PostgreSQL reais:1/9, sem SMTP; jogo factual, ACK perdido e Message/outbox únicos.",
+            "Primeira âncora: RED de adoção XP777/moedas333 corrigido; SQL3/17, callers20 e actual1/26, sem adoção por data/UUID.",
+            "Fonte factual da coorte montada no Auth: actual1/31 inclui P/A/C e namespace adulto de UUID igual ausente; nenhum ranking calculado.",
+            "Gateway de guarda: redirect307 real RED e correção sem encaminhar token; suporte isolado negado na fronteira parental."
+          ],
+          "remaining": [
+            "Origem por domínio, revisão histórica e inicialização antes dos primeiros efeitos/controles pending.",
+            "Coorte/ranking/league e demais consumidores G3, com adapter real e classificação persistida.",
+            "Importação completa de metadados/bytes, drenagem, aposentadoria e ativação da fonte canônica.",
+            "Snapshot do avatar: protocolo e tabelas isoladas em implementação; BFF/R2 e worker ainda não integrados.",
+            "Demais gates do plano, CI completo e operação no mesmo SHA em staging."
+          ],
+          "scope": "Snapshot17 usa tree16 e16overlays estáveis; exclui C/coorte/origens/foto em andamento. O focal local corrige suas quatro falhas, mas não substitui novo SQL remoto. Nada recente publicado; P1-02/P1-03/P1-05/P1-09 continuam abertas, sem venda ou produção."
+        },
         {
           "kind": "coordinator_lesson_history_stage1_qualified_on_staging",
           "sourceSha": "ceba6c387dbeb4f0ac24cdac4d7bfe8f0e5e4f74",
