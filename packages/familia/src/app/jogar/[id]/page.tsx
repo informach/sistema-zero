@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
-  title: 'Jogar | Sistema Zero',
+  title: 'Jogar',
   description: 'Um jogo criado na comunidade Sistema Zero.',
   robots: { index: false, follow: false },
 }

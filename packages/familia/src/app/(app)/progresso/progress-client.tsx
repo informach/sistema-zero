@@ -216,7 +216,7 @@ export function ProgressClient({
 function TileLabel({ icon: Icon, label, tone }: { icon: LucideIcon; label: string; tone: string }) {
   return (
     <span
-      className="flex items-center gap-2 font-(family-name:--font-pixel) text-[0.85rem] uppercase tracking-[0.06em]"
+      className="flex items-center gap-2 font-(family-name:--font-rotulo) text-[0.85rem] uppercase tracking-[0.06em]"
       style={{ color: tone }}
     >
       <Icon className="size-[1.1rem]" aria-hidden />

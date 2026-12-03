@@ -175,15 +175,15 @@ export function UserMenu({
           aria-controls={panelId}
           className={cn(
             'block rounded-full transition-opacity hover:opacity-90',
-            // Com a jornada, o anel da etapa é a borda (aberto, um contorno branco em volta); sem
-            // ela, a borda de sempre.
+            // A foto mora na barra clara do topo (celular e sala ao vivo). Com a jornada, o anel da
+            // etapa é a borda (aberto, um contorno azul em volta); sem ela, a borda azul de sempre.
             !stage && 'border-2',
-            !stage && (open ? 'border-white' : 'border-(--sz-community-action-light)'),
-            stage && open && 'outline-2 outline-white outline-offset-2',
+            !stage && (open ? 'border-foreground' : 'border-(--menu-ativo)'),
+            stage && open && 'outline-2 outline-(--menu-ativo) outline-offset-2',
           )}
         >
           <span className="relative flex shrink-0">
-            <StageRing badge={stage} dark>
+            <StageRing badge={stage}>
               <PersonAvatar
                 user={user}
                 className="size-[calc(2.4*var(--sz-community-rem,1rem))] text-[calc(0.85*var(--sz-community-rem,1rem))]"

@@ -174,10 +174,10 @@ function ToolArt({ tool, available }: { tool: Tool; available: boolean }) {
         background: `linear-gradient(135deg, ${tool.color}, color-mix(in oklab, ${tool.color} 55%, var(--dourado)))`,
       }}
     >
-      <span className="font-(family-name:--font-pixel) text-[2rem] text-white uppercase leading-none tracking-[0.12em] [text-shadow:3px_3px_0_rgb(0_0_0/0.35)]">
+      <span className="font-(family-name:--font-rotulo) text-[2rem] text-white uppercase leading-none tracking-[0.12em] [text-shadow:3px_3px_0_rgb(0_0_0/0.35)]">
         {tool.name}
       </span>
-      <span className="inline-flex size-[2.6rem] items-center justify-center rounded-[0.8rem] bg-(--noite)/80 text-(--texto-claro)">
+      <span className="inline-flex size-[2.6rem] items-center justify-center rounded-[0.8rem] bg-(--escuro)/80 text-(--texto-claro)">
         {available ? <Icon className="size-[1.3rem]" /> : <Lock className="size-[1.2rem]" />}
       </span>
     </div>

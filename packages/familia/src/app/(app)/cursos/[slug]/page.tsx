@@ -170,7 +170,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 >
                   <span
                     className={cn(
-                      'font-(family-name:--font-pixel) text-[0.85rem] uppercase tracking-[0.06em]',
+                      'font-(family-name:--font-rotulo) text-[0.85rem] uppercase tracking-[0.06em]',
                       current ? 'text-(--aviso-texto)' : 'text-muted-foreground',
                     )}
                   >

@@ -84,7 +84,7 @@ export function CommunitySidebar({
             system="familia"
             surface="escuro"
             priority
-            className="w-[calc(8*var(--sz-community-rem,1rem))]"
+            className="w-[calc(11*var(--sz-community-rem,1rem))]"
           />
         </Link>
         {/* Só a lista rola numa janela baixa: Conta, Ajuda e o cartão da pessoa ficam no pé. */}
@@ -115,7 +115,7 @@ function sidebarItemClass(active: boolean) {
   return cn(
     'flex min-h-[calc(2.8*var(--sz-community-rem,1rem))] items-center gap-3.5 rounded-[calc(0.7*var(--sz-community-rem,1rem))] px-3.5 font-bold text-[calc(0.95*var(--sz-community-rem,1rem))] no-underline transition-colors',
     active
-      ? 'bg-(--carta) text-(--texto-claro) shadow-[inset_4px_0_0_var(--cta)]'
+      ? 'bg-(--menu-ativo) text-(--menu-ativo-tinta)'
       : 'text-(--texto-claro-2) hover:bg-(--carta) hover:text-(--texto-claro)',
   )
 }
@@ -200,18 +200,15 @@ export function CommunityTopBar({
     )
   return (
     <header
-      className={cn(
-        'sz-palco sticky top-0 z-40 border-(--linha-escura) border-b bg-(--topo) bg-none',
-        !compact && 'lg:hidden',
-      )}
+      className={cn('sticky top-0 z-40 bg-background text-foreground', !compact && 'lg:hidden')}
     >
       <div className="flex min-h-[calc(3.4*var(--sz-community-rem,1rem))] items-center justify-between gap-3 px-4">
         <Link href="/" prefetch={false} aria-label="Início" className="flex shrink-0 items-center">
           <SystemLogo
             system="familia"
-            surface="escuro"
+            surface="claro"
             priority
-            className="w-[calc(6.4*var(--sz-community-rem,1rem))]"
+            className="w-[calc(8.5*var(--sz-community-rem,1rem))]"
           />
         </Link>
         <div className="flex shrink-0 items-center gap-2.5">
@@ -221,8 +218,8 @@ export function CommunityTopBar({
             aria-current={recadosActive ? 'page' : undefined}
             aria-label={unreadLabel(unread)}
             className={cn(
-              'relative inline-flex h-[calc(2.4*var(--sz-community-rem,1rem))] items-center gap-2 rounded-[calc(0.6*var(--sz-community-rem,1rem))] bg-(--carta) px-3 font-bold text-(--texto-claro) text-[calc(0.9*var(--sz-community-rem,1rem))]',
-              recadosActive && 'shadow-[inset_0_0_0_2px_var(--cta)]',
+              'relative inline-flex h-[calc(2.4*var(--sz-community-rem,1rem))] items-center gap-2 rounded-[calc(0.6*var(--sz-community-rem,1rem))] border border-border bg-card px-3 font-bold text-foreground text-[calc(0.9*var(--sz-community-rem,1rem))]',
+              recadosActive && 'shadow-[inset_0_0_0_2px_var(--menu-ativo)]',
             )}
           >
             <Mail className="size-5" aria-hidden />
@@ -260,7 +257,7 @@ export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
     cn(
       lesson
         ? 'flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 py-1.5 font-bold text-[calc(0.68*var(--sz-community-rem,1rem))] tracking-tight transition-colors'
-        : 'flex min-h-[var(--sz-community-tab-min-height,calc(3.2*var(--sz-community-rem,1rem)))] min-w-0 flex-col items-center justify-center gap-0.5 pt-1.5 pb-2 font-bold text-[calc(0.8*var(--sz-community-rem,1rem))] leading-tight no-underline',
+        : 'flex min-h-[var(--sz-community-tab-min-height,calc(3.2*var(--sz-community-rem,1rem)))] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 pt-1.5 pb-2 font-semibold text-[calc(0.74*var(--sz-community-rem,1rem))] leading-tight no-underline',
       active ? 'text-(--cta)' : 'text-(--legenda-clara) hover:text-(--texto-claro)',
     )
 
@@ -269,7 +266,8 @@ export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
       ref={navigation}
       aria-label="Principal"
       className={cn(
-        'sz-palco fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-(--linha-escura) border-t bg-(--topo) bg-none pb-[env(safe-area-inset-bottom)]',
+        // Larguras pelo nome ("Comunidade" é a mais longa), como nas telas da proposta.
+        'sz-palco fixed inset-x-0 bottom-0 z-40 flex justify-around border-(--linha-escura) border-t bg-(--topo) bg-none px-1 pb-[env(safe-area-inset-bottom)]',
         lesson ? 'md:hidden' : 'lg:hidden',
       )}
     >

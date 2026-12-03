@@ -72,7 +72,7 @@ export function TrackCard({
         <span
           className={cn(
             'mt-auto self-start',
-            primary ? 'sz-btn' : 'sz-btn-outline group-hover:bg-(--carta-2)',
+            primary ? 'sz-btn' : 'sz-btn-outline group-hover:bg-muted',
           )}
         >
           Ver a trilha {summary.track.toUpperCase()}

@@ -223,7 +223,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
               ) : (
                 <UnlockTile
                   icon={ArrowRight}
-                  tone="text-(--sz-community-action-light)"
+                  tone="text-(--link)"
                   name={`A etapa ${badge.position + 1}`}
                   text={nextStage?.title ?? 'A próxima etapa da jornada.'}
                 />

@@ -24,6 +24,15 @@
 - O `BrandLogo` (abaixo) continua sendo a logo das ferramentas internas, do funil, do Estúdio e do
   player público.
 
+## Sistema por público: `system-familia.css` (03/12/2026)
+
+`src/styles/system-familia.css` (export `@sistemazero/ui/system-familia.css`) declara, sob
+`[data-sz-system="familia"]`, os papéis `--sz-familia-*` do app Família (página, cartão, tinta,
+ação, escuro do menu, chamada amarela, estado). NÃO tem cor: todo valor é um `var(--sz-community-*)`
+que existe, e a paleta escolhida (`data-sz-palette`) continua valendo. Componentes compartilhados
+seguem lendo os tokens de sempre; nenhum decide cor por público. O Kids ganha o seu quando a área
+dele mudar (etapa 1.7). Contrato: `tests/system-familia.test.ts`.
+
 ## `Dialog.bodyClassName` (25/11/2026)
 
 Prop opcional que troca o espaçamento do corpo (padrão `p-5`). O mini checkout usa `p-0` para as

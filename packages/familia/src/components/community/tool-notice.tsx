@@ -124,11 +124,11 @@ export function ToolNotice({
             background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 55%, var(--dourado)))`,
           }}
         >
-          <span className="font-(family-name:--font-pixel) text-[2.6rem] text-white uppercase leading-none tracking-[0.12em] [text-shadow:4px_4px_0_rgb(0_0_0/0.35)]">
+          <span className="font-(family-name:--font-rotulo) text-[2.6rem] text-white uppercase leading-none tracking-[0.12em] [text-shadow:4px_4px_0_rgb(0_0_0/0.35)]">
             {name}
           </span>
           {locked ? (
-            <span className="absolute top-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-(--noite)/80 text-(--texto-claro)">
+            <span className="absolute top-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-(--escuro)/80 text-(--texto-claro)">
               <Lock className="size-7" />
             </span>
           ) : null}

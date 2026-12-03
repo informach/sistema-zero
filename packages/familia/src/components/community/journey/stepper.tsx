@@ -91,7 +91,7 @@ export function JourneyStepper({
               <span
                 className={cn(
                   'text-[0.85rem] leading-tight',
-                  item.state === 'aqui' ? 'font-bold' : 'text-(--texto-claro-2)',
+                  item.state === 'aqui' ? 'font-bold' : 'text-muted-foreground',
                 )}
               >
                 <span className="sr-only">Etapa {index + 1}: </span>
@@ -146,7 +146,7 @@ export function StageMedal({
     <span
       aria-hidden="true"
       className={cn(
-        'inline-flex flex-none items-center justify-center rounded-full font-(family-name:--font-pixel) text-[1.1rem]',
+        'inline-flex flex-none items-center justify-center rounded-full font-(family-name:--font-rotulo) text-[1.1rem]',
         big ? 'size-16' : 'size-12',
       )}
       style={{

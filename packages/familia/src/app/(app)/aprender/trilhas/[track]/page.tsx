@@ -204,7 +204,7 @@ function TimelineNode({ state, number }: { state: LevelState; number: number | n
     <div aria-hidden className="flex w-[2.4rem] flex-none flex-col items-center md:w-[3.2rem]">
       <span
         className={cn(
-          'inline-flex size-[2.4rem] items-center justify-center rounded-full font-(family-name:--font-pixel) text-[1.1rem] md:size-[3.2rem]',
+          'inline-flex size-[2.4rem] items-center justify-center rounded-full font-(family-name:--font-rotulo) text-[1.1rem] md:size-[3.2rem]',
           state === 'done' && 'bg-(--pen-sucesso) text-white',
           state === 'current' &&
             'bg-(--cta) text-(--cta-tinta) shadow-[0_0_0_6px_var(--aviso-tint)]',

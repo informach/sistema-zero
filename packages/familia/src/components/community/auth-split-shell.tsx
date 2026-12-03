@@ -82,7 +82,7 @@ export function AuthAside({
     <section aria-label={label} className="flex max-w-[36rem] flex-col gap-9">
       <div className="flex flex-col gap-4">
         {kicker ? (
-          <span className="font-(family-name:--font-pixel) text-(--menta) text-[0.9rem] uppercase tracking-[0.06em]">
+          <span className="font-(family-name:--font-rotulo) text-(--menta) text-[0.9rem] uppercase tracking-[0.06em]">
             {kicker}
           </span>
         ) : null}
@@ -97,7 +97,7 @@ export function AuthAside({
               <span
                 aria-hidden="true"
                 className={cn(
-                  'inline-flex size-[2.4rem] flex-none items-center justify-center rounded-xl bg-(--carta) font-(family-name:--font-pixel)',
+                  'inline-flex size-[2.4rem] flex-none items-center justify-center rounded-xl bg-(--carta) font-(family-name:--font-rotulo)',
                   NUMBER_TONES[i % NUMBER_TONES.length],
                 )}
               >

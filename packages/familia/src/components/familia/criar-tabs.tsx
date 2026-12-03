@@ -13,12 +13,13 @@ const TABS: readonly { key: CriarTab; href: string; label: string }[] = [
 /**
  * As três abas de Criar jogos (proposta Família, tela "Criar jogos: Jornada do adulto"): Jornada,
  * Ferramentas e Mural. São links de página (cada aba tem endereço próprio e o voltar do navegador
- * funciona); a atual leva `aria-current`. Mora dentro da faixa do topo de cada uma das três páginas.
+ * funciona); a atual leva `aria-current`. Mora dentro da faixa clara do topo de cada uma das três páginas; a aba atual
+ * leva o sublinhado azul da ação, como na tela da proposta.
  */
 export function CriarTabs({ current }: { current: CriarTab }) {
   return (
     <nav aria-label="Criar jogos" className="mt-3 overflow-x-auto">
-      <ul className="flex min-w-max gap-1 border-(--linha-escura) border-b">
+      <ul className="flex min-w-max gap-1 border-border border-b">
         {TABS.map((tab) => {
           const active = tab.key === current
           return (
@@ -30,8 +31,8 @@ export function CriarTabs({ current }: { current: CriarTab }) {
                 className={cn(
                   'inline-flex min-h-12 items-center px-4 font-bold no-underline transition-colors',
                   active
-                    ? 'text-(--texto-claro) shadow-[inset_0_-3px_0_var(--cta)]'
-                    : 'text-(--legenda-clara) hover:text-(--texto-claro)',
+                    ? 'text-(--menu-ativo) shadow-[inset_0_-3px_0_var(--menu-ativo)]'
+                    : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {tab.label}

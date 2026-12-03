@@ -27,8 +27,8 @@ export function StatusScreen({
   children: ReactNode
 }) {
   return (
-    // O recado inteiro no palco (Estúdio à noite): a barra com a logo e o número grande em pixel.
-    <div className="sz-palco flex min-h-dvh flex-col">
+    // O recado na página clara do Família: a barra com a logo e o número grande na cor da ação.
+    <div className="flex min-h-dvh flex-col bg-background">
       <PublicTopBar href="/" label="Sistema Zero Família: ir para o início" />
       <main className="sz-page flex flex-1 items-center justify-center py-14">
         <section
@@ -38,7 +38,7 @@ export function StatusScreen({
           {big ? (
             <span
               aria-hidden="true"
-              className="text-(--cta) text-[6.5rem] leading-none [font-family:var(--font-pixel)] [text-shadow:0.3rem_0.3rem_0_var(--cta-degrau)]"
+              className="text-(--menu-ativo) text-[6.5rem] leading-none [font-family:var(--font-rotulo)] [text-shadow:0.3rem_0.3rem_0_var(--cta)]"
             >
               {big}
             </span>

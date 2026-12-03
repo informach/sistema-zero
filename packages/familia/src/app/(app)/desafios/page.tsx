@@ -60,9 +60,7 @@ export default async function AdultChallengesPage() {
         <div className="sz-page flex flex-col gap-4 pt-7 pb-10">
           <BackLink href="/criar/mural" label="Mural dos Criadores" />
           <div className="flex flex-wrap items-center gap-3">
-            <span className="sz-kicker text-(--cta)">
-              {month ? `Desafio de ${month}` : 'Desafio do mês'}
-            </span>
+            <span className="sz-kicker">{month ? `Desafio de ${month}` : 'Desafio do mês'}</span>
             {entered ? (
               <span className="sz-chip sz-chip-ok">
                 <Check aria-hidden />

@@ -202,7 +202,7 @@ export function CodeInput({
       aria-describedby={ariaDescribedBy}
       className={cn(
         inputClass(invalid),
-        'font-(family-name:--font-pixel) text-[1.5rem] tracking-[0.4em]',
+        'font-(family-name:--font-rotulo) text-[1.5rem] tracking-[0.4em]',
       )}
     />
   )

@@ -550,7 +550,7 @@ export function AdultCreatorTrail({
               {next ? (
                 <UnlockTile
                   icon={ArrowRight}
-                  tone="text-(--sz-community-action-light)"
+                  tone="text-(--link)"
                   name={`A etapa ${badge.position + 1}`}
                   text={next.title}
                 />
