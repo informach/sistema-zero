@@ -7,7 +7,7 @@ import { saoPauloDayKey } from '@sistemazero/core/time'
 import type { Database } from '../db/client'
 import { createFunnelRepo, type FunnelRepo } from '../db/repo'
 import { type GatewayClient, PLAN_CHANGE_CANCEL_TIMEOUT_MS } from '../lib/gateway-client'
-import { formatarPreco, readCommunityMonthlyCents } from './codigo-page'
+import { formatarPreco, readCommunityMonthlyCents } from './community-price'
 import {
   addDays,
   cancelOldAndRecord,

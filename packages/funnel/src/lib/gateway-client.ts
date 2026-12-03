@@ -661,23 +661,7 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       )
     },
 
-    // ── Instituições: o código e a inscrição da família (lote 14, via gateway) ──
-
-    /**
-     * POST /institutions/internal/codes/lookup — a consulta do código para o SSR de
-     * `/codigo/<código>` (HMAC `funnel`). 200 `{ code: InstitutionCodePublicView }`; 404
-     * `INSTITUTION_CODE_NOT_FOUND`. Sem o módulo das instituições na borda (produção), a rota
-     * não existe (404 `NOT_FOUND`): a página trata como fora do ar.
-     */
-    async lookupInstitutionCode(code: string): Promise<GatewayResult> {
-      const rawBody = JSON.stringify({ code })
-      const path = '/institutions/internal/codes/lookup'
-      return requestJson(
-        `${opts.baseUrl}${path}`,
-        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
-        timeoutMs,
-      )
-    },
+    // ── Instituições: a inscrição da família pelo código (lote 14, via gateway) ──
 
     /**
      * POST /institutions/internal/enrollments/check — a conferência da inscrição ANTES de cobrar

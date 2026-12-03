@@ -2322,6 +2322,8 @@ export const seeds = [
   // (nome), `papel` (rótulo do papel: Gestão, Coordenação, Professor, Profissional) e `link`
   // (`<COMMUNITY_URL>/convite/instituicao?token=`). Sem artigo antes do nome da instituição
   // ("Colégio" e "Escola" pedem artigos diferentes). O prazo de 14 dias é o do core.
+  // ⚠️ PARADO desde 03/12/2026 (proposta Família): a página do link saiu e nada no produto envia
+  // este e-mail. Fica com o serviço `institutions` (parado), base do futuro Sistema Zero Escola.
   {
     key: 'institutions-staff-invite',
     channel: 'email' as const,

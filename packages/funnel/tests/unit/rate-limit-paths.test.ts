@@ -53,11 +53,9 @@ describe('isRateLimitedGetPath', () => {
     expect(isRateLimitedGetPath('/api/events')).toBe(false)
   })
 
-  test('lote 14: /codigo e /codigo/<código> entram no teto (consulta assinada e catálogo)', () => {
-    expect(isRateLimitedGetPath('/codigo')).toBe(true)
-    expect(isRateLimitedGetPath('/codigo/')).toBe(true)
-    expect(isRateLimitedGetPath('/codigo/GIRASSOL-CRIAR')).toBe(true)
-    expect(isRateLimitedGetPath('/codigos')).toBe(false)
+  test('a página pública do código da instituição saiu (03/12/2026): /codigo não é mais limitado', () => {
+    expect(isRateLimitedGetPath('/codigo')).toBe(false)
+    expect(isRateLimitedGetPath('/codigo/GIRASSOL-CRIAR')).toBe(false)
     expect(isRateLimitedGetPath('/termos/plano-pelo-codigo')).toBe(false)
   })
 })

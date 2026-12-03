@@ -319,7 +319,7 @@ describe('timeout/falha de rede (nunca pendura o handler nem lança)', () => {
 })
 
 describe('lote 14: as rotas das instituições (HMAC funnel)', () => {
-  test('consulta do código, conferência e confirmação: POST assinado no pathname, rede vira status', async () => {
+  test('conferência e confirmação da inscrição: POST assinado no pathname, rede vira status', async () => {
     const captured: Request[] = []
     const fetchImpl: typeof fetch = Object.assign(
       async (input: string | URL | Request, init?: RequestInit) => {
@@ -336,7 +336,6 @@ describe('lote 14: as rotas das instituições (HMAC funnel)', () => {
       hmacSecret: SECRET,
       fetchImpl,
     })
-    await gateway.lookupInstitutionCode('GIRASSOL-CRIAR')
     await gateway.checkInstitutionEnrollment({
       enrollmentId: '40000000-0000-4000-8000-0000000000e1',
       accountId: '10000000-0000-4000-8000-000000000001',
@@ -355,7 +354,6 @@ describe('lote 14: as rotas das instituições (HMAC funnel)', () => {
     // Rede fora não lança: vira 502 (o afterGrant trata como falha passageira).
     expect(confirmed.status).toBe(502)
     expect(captured.map((r) => new URL(r.url).pathname)).toEqual([
-      '/institutions/internal/codes/lookup',
       '/institutions/internal/enrollments/check',
       '/institutions/internal/enrollments/confirm',
     ])

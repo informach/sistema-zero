@@ -1,9 +1,7 @@
 ---
-// `/entrar` (D6, "Escolher a área"; Famílias e Escolas, lote 19, seção 2.1 do contrato
-// `docs/familias-e-escolas/contratos/lote-19-area.md`): a área dos pais (login do responsável no
-// Kids) e a área da instituição (login da comunidade adulta, que volta para `/instituicao`). A
-// página não chama a borda: só monta os links com as URLs que o funil já tem, então fica fora do
-// teto de GET por IP (`rate-limit-paths.ts`). Textos e links em `content/entrar.ts`.
+// `/entrar`: o Sistema Zero Família (adultos) e o Sistema Zero Kids (criança), como na proposta de
+// 03/12/2026. A página não chama a borda: só monta os links com as URLs que o funil já tem, então
+// fica fora do teto de GET por IP (`rate-limit-paths.ts`). Textos e links em `content/entrar.ts`.
 import Footer from '../components/Footer.astro'
 import { ENTRAR_TEXTOS, entrarLinks } from '../content/entrar'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -13,11 +11,11 @@ export const prerender = false
 Astro.response.headers.set('cache-control', 'no-store')
 Astro.response.headers.set('x-robots-tag', 'noindex')
 const { env } = getDeps()
-const links = entrarLinks({ kidsUrl: env.KIDS_COMMUNITY_URL, communityUrl: env.COMMUNITY_URL })
+const links = entrarLinks({ kidsUrl: env.KIDS_COMMUNITY_URL })
 const t = ENTRAR_TEXTOS
 const cartoes = [
   { ...t.familia, href: links.familia, id: 'entrar-familia' },
-  { ...t.trabalho, href: links.trabalho, id: 'entrar-trabalho' },
+  { ...t.kids, href: links.kids, id: 'entrar-kids' },
 ]
 ---
 
@@ -67,18 +65,9 @@ const cartoes = [
     >
       <h2 id="entrar-ajuda" class="text-lg font-bold text-ink">{t.ajuda.titulo}</h2>
       <p class="mt-2 text-muted">{t.ajuda.texto}</p>
-      <ul class="mt-4 flex flex-col gap-2">
-        <li>
-          <a class="font-semibold text-ink underline underline-offset-4" href={links.ajudaFamilia}>
-            {t.ajuda.familia}
-          </a>
-        </li>
-        <li>
-          <a class="font-semibold text-ink underline underline-offset-4" href={links.ajudaTrabalho}>
-            {t.ajuda.trabalho}
-          </a>
-        </li>
-      </ul>
+      <a class="mt-4 inline-block font-semibold text-ink underline underline-offset-4" href={links.ajuda}>
+        {t.ajuda.link}
+      </a>
     </section>
   </main>
   <Footer audience="kids" />

@@ -15,6 +15,10 @@ funil. Teste: `tests/plans-copy.test.ts` (contrato, canal, textos, Light Copy na
 
 ## Convite para a equipe de uma instituição (28/11/2026, Famílias e Escolas, lote 11)
 
+⚠️ **Parado desde 03/12/2026 (proposta Família):** a página `/convite/instituicao` e as telas de
+instituição do Admin saíram, então nada no produto envia este e-mail hoje. O modelo fica porque o
+serviço `institutions` fica parado como base do futuro Sistema Zero Escola; quando o Escola existir,
+o link muda para a área dele.
 `institutions-staff-invite` (só e-mail), enviado pelo serviço `institutions` (consumer HMAC
 `institutions`, que na borda só alcança o `messaging-send` e as rotas de vínculo do auth) ao
 convidar e ao reenviar. Variáveis (contrato em `docs/familias-e-escolas/contratos/lote-11-api.md`):
