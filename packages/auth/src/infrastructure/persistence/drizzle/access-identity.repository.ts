@@ -5,13 +5,14 @@ import {
 } from '@sistemazero/core/access-rights'
 import type { ProfileGuardianPermission } from '@sistemazero/core/family-identity'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, isNull } from 'drizzle-orm'
+import { and, eq, gt, isNull, sql } from 'drizzle-orm'
 import type { AccessIdentityRepository } from '../../../domain/ports/access-identity-repository.port'
 import type { StudyAccessRepository } from '../../../domain/ports/study-access-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import { profileHasGuardianHistory } from './guardian-authority-state'
+import { guardianSessionState, verifyGuardianSessionRow } from './parent-session-state'
 import {
   familyAccounts,
   guardianAuthorities,
@@ -48,8 +49,16 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
       })
     // A política de suporte será explicitamente delimitada; o papel ou um caso declarado não basta.
     if (actor.kind === 'service' || actor.supportCaseId !== null) return result()
+    // O aprendiz usa a família Kids do aluno; o adulto, o portador único da sessão do
+    // responsável (Kids adulto ou regular própria), avaliado no mesmo SQL da família.
+    const carrier = guardianSessionState(this.db, now)
     const [session] = await this.db
-      .select({ session: refreshTokenFamilies, userVersion: users.version })
+      .select({
+        session: refreshTokenFamilies,
+        userVersion: users.version,
+        guardian: carrier.columns,
+        isGuardianCarrier: sql<boolean>`${carrier.predicate}`,
+      })
       .from(refreshTokenFamilies)
       .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
       .where(
@@ -66,7 +75,10 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
       .limit(1)
     if (!session) return result()
     const claim = parseKidsSessionClaim(session.session.kidsContext)
-    if (!claim || claim.sessionId !== actor.sessionId) return result()
+    const guardianSession =
+      session.isGuardianCarrier === true ? verifyGuardianSessionRow(session.guardian) : null
+    const student = claim?.kind === 'student' && claim.sessionId === actor.sessionId ? claim : null
+    if (!student && guardianSession?.sessionId !== actor.sessionId) return result()
     const [profileRow] = await this.db
       .select({ profile: profiles, hasGuardianHistory: profileHasGuardianHistory() })
       .from(profiles)
@@ -91,21 +103,21 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
     }
     admission = profile.admissionState
     version = session.userVersion + 1
-    until = Math.min(until, session.session.expiresAt.getTime())
+    until = Math.min(until, (guardianSession?.expiresAt ?? session.session.expiresAt).getTime())
     if (actor.kind === 'learner') {
       if (
         actor.effectiveProfileId !== profile.id ||
-        claim.kind !== 'student' ||
+        !student ||
         ['manage', 'mediate'].includes(request.action)
       )
         return result()
-      allowed = await this.study.validateSession(claim, actor.actorId, profile.id, now)
+      allowed = await this.study.validateSession(student, actor.actorId, profile.id, now)
       if (!allowed) return result()
       const [delegation] = await this.db
         .select({ grantEnd: studyGrants.expiresAt, deviceEnd: studyDevices.expiresAt })
         .from(studyGrants)
         .innerJoin(studyDevices, eq(studyDevices.id, studyGrants.deviceId))
-        .where(and(eq(studyGrants.id, claim.grantId), eq(studyDevices.id, claim.deviceId)))
+        .where(and(eq(studyGrants.id, student.grantId), eq(studyDevices.id, student.deviceId)))
         .limit(1)
       if (!delegation) {
         allowed = false
@@ -115,8 +127,8 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
     } else {
       if (
         actor.effectiveProfileId !== null ||
-        claim.kind !== 'parent' ||
-        claim.authenticatedAt > Math.floor(now.getTime() / 1_000) ||
+        !guardianSession ||
+        guardianSession.authenticatedAt > Math.floor(now.getTime() / 1_000) ||
         request.action === 'mediate'
       )
         return result()

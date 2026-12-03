@@ -1,4 +1,12 @@
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import {
+  KIDS_IDENTITY_HEADERS,
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+} from '@sistemazero/core/security'
+import {
+  type GuardianSessionCarrier,
+  resolveGuardianSessionCarrier,
+} from '../../domain/guardian-session/guardian-session-carrier'
 import { isPrivilegedUserRole, isUserRole, type UserRole } from '../../domain/user/user.role'
 import { isUserStatus, type UserStatus } from '../../domain/user/user.status'
 
@@ -52,6 +60,37 @@ export function resolveGatewayKidsContext(
   const raw = headers[KIDS_IDENTITY_HEADERS.authTime]?.trim() ?? ''
   const authenticatedAt = /^\d{1,12}$/.test(raw) ? Number(raw) : 0
   return { kind: 'parent', authenticatedAt }
+}
+
+/**
+ * A sessão do RESPONSÁVEL que o Gateway declarou nos headers de identidade: a adulta do Kids
+ * (`x-auth-kids-*`) OU a regular própria (`x-auth-regular-session-id` + hora da autenticação
+ * em `x-auth-session-auth-time`), nunca as duas, e nunca uma sessão de perfil, aluno, suporte
+ * ou desktop. É o único leitor HTTP do portador: toda rota "da área dos responsáveis" passa
+ * por aqui e o repositório relê a família no banco (o header sozinho não prova nada).
+ * ⚠️ Só vale depois do `requireInternalToken`. Hora ausente ou ilegível vale como login
+ * ANTIGO (`authenticatedAt: 0`): a exigência de login recente falha fechada.
+ */
+export function resolveGatewayGuardianSession(
+  headers: Record<string, string | undefined>,
+): GuardianSessionCarrier | null {
+  const kids = resolveGatewayKidsContext(headers)
+  const present = (name: string) => headers[name] !== undefined
+  return resolveGuardianSessionCarrier({
+    kidsPresent: Object.values(KIDS_IDENTITY_HEADERS).some(present),
+    kidsParent:
+      kids?.kind === 'parent'
+        ? {
+            sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId] ?? '',
+            authenticatedAt: kids.authenticatedAt,
+          }
+        : null,
+    regularSessionId: headers[REGULAR_SESSION_HEADER],
+    regularAuthenticatedAt: headers[REGULAR_SESSION_AUTH_TIME_HEADER],
+    profile: present('x-auth-account-id'),
+    impersonation: present('x-auth-impersonator-id'),
+    desktop: present('x-auth-desktop-device-id'),
+  })
 }
 
 /**

@@ -53,8 +53,9 @@ export class LoginService {
     if (!user.isActive()) throw new UserNotActiveError(statusMessage(user.status))
 
     const tokens = await this.tokens.issueForUser(user, {
-      // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh).
-      ...(command.platform === 'kids' ? newParentKidsSession() : {}),
+      // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh). Nos outros
+      // produtos a senha conferida agora é a autenticação da sessão regular (`auth_time`).
+      ...(command.platform === 'kids' ? newParentKidsSession() : { authenticatedAt: new Date() }),
       userAgent: command.userAgent,
       ip: command.ip,
     })

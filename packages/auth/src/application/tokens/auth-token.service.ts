@@ -45,6 +45,12 @@ export interface AuthTokens {
 export interface IssueContext {
   /** Only when reissuing an access token for an already identified regular refresh family. */
   regularSessionId?: string
+  /**
+   * Hora da autenticação REAL do dono da conta nesta sessão regular: "agora" no login por
+   * senha/código e no cadastro; o valor da família na rotação e na confirmação (step-up).
+   * Ausente = desconhecida. Ignorada fora da sessão regular (Kids, suporte, perfil).
+   */
+  authenticatedAt?: Date | null
   kids?: KidsSessionClaim
   /** Deadline absoluto das sessões Kids; renovar o refresh não renova a autorização. */
   familyExpiresAt?: Date
@@ -124,8 +130,13 @@ export class AuthTokenService {
       : await this.institutionClaims(
           profile ? { id: profile.profileId, kind: 'profile' } : { id: user.id, kind: 'account' },
         )
+    const regularAuthTime =
+      ctx.regularSessionId !== undefined && ctx.authenticatedAt
+        ? Math.floor(ctx.authenticatedAt.getTime() / 1000)
+        : undefined
     const issued = await this.tokenIssuer.issueAccessToken(user, {
       regularSessionId: ctx.regularSessionId,
+      ...(regularAuthTime !== undefined && regularAuthTime > 0 ? { regularAuthTime } : {}),
       kids: ctx.kids,
       act,
       institutions,
@@ -175,9 +186,12 @@ export class AuthTokenService {
     familyId: string,
     ctx: IssueContext,
   ): Promise<AuthTokens> {
+    const regular = !ctx.kids && !ctx.impersonation && !ctx.profile
+    const authenticatedAt = regular ? (ctx.authenticatedAt ?? null) : null
     const access = await this.issueAccessForUser(user, {
       ...ctx,
-      regularSessionId: !ctx.kids && !ctx.impersonation && !ctx.profile ? familyId : undefined,
+      regularSessionId: regular ? familyId : undefined,
+      authenticatedAt,
     })
     const now = Date.now()
     const absoluteDeadline = ctx.familyExpiresAt ?? ctx.impersonation?.familyExpiresAt
@@ -204,6 +218,7 @@ export class AuthTokenService {
       impersonatorUserId: ctx.impersonation?.actorId ?? null,
       impersonationWritable: ctx.impersonation?.act.mode === 'write',
       activeProfileId: ctx.profile?.profileId ?? null,
+      authenticatedAt,
     })
     if (!created) throw new InvalidRefreshTokenError()
 

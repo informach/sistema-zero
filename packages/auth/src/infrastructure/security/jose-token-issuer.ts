@@ -2,6 +2,7 @@ import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
 import {
   parseDesktopSessionClaim,
   parseKidsSessionClaim,
+  parseRegularSessionAuthTime,
   parseRegularSessionId,
 } from '@sistemazero/core/security'
 import { type JWTPayload, jwtVerify, SignJWT } from 'jose'
@@ -50,6 +51,13 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
         if (!sid || opts.kids || opts.desktop || opts.act || opts.profile)
           throw new Error('Sessão regular incompatível com o contexto')
         claims.sid = sid
+      }
+      // `auth_time` só acompanha o `sid` regular: perfil, suporte, Kids e desktop nunca o levam.
+      if (opts?.regularAuthTime !== undefined) {
+        const authTime = parseRegularSessionAuthTime(opts.regularAuthTime)
+        if (!authTime || claims.sid === undefined)
+          throw new Error('Hora de autenticação incompatível com o contexto')
+        claims.auth_time = authTime
       }
       // ⚠️ O token do ALUNO não carrega e-mail, telefone nem nome do RESPONSÁVEL: o JWT fica
       // no navegador da criança. Quem precisa do nome dela usa `pfl.name`.
@@ -160,6 +168,9 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
       payload.pfl !== undefined)
   )
     return null
+  // `auth_time` só vale na sessão regular (junto do `sid`, já isolado acima) e em forma estrita.
+  const authTime = parseRegularSessionAuthTime(payload.auth_time)
+  if (payload.auth_time !== undefined && (!sid || !authTime)) return null
   if (payload.desktop !== undefined && (!desktop || payload.kids || payload.act || payload.pfl))
     return null
   if (payload.kids !== undefined && !kids) return null
@@ -175,6 +186,7 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
   return {
     sub,
     ...(sid ? { sid } : {}),
+    ...(sid && authTime ? { authTime } : {}),
     email: email ?? '',
     firstName: firstName ?? '',
     lastName: lastName ?? '',

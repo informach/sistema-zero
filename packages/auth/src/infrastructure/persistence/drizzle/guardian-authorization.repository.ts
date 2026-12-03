@@ -3,15 +3,14 @@ import {
   type GuardianAuthorizationRequest,
   GuardianAuthorizationRequestSchema,
 } from '@sistemazero/core/family-identity'
-import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import type { GuardianAuthorizationRepository } from '../../../domain/ports/guardian-authorization-repository.port'
-import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
   guardianAuthorityMatchesActivation,
   profileHasGuardianHistory,
 } from './guardian-authority-state'
+import { guardianSessionState, verifyGuardianSessionRow } from './parent-session-state'
 import {
   guardianAuthorities,
   profileGuardians,
@@ -28,9 +27,11 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio de autorização inválido.')
     let until = now.getTime() + 2_000
     let version: number | null = null
+    // Portador único da sessão do responsável (Kids adulto ou regular própria), no MESMO SQL.
+    const carrier = guardianSessionState(this.db, now)
     const [row] = await this.db
       .select({
-        session: refreshTokenFamilies,
+        session: carrier.columns,
         userVersion: users.version,
         hasGuardianHistory: profileHasGuardianHistory(),
         profile: { custodyKind: profiles.custodyKind, accountUserId: profiles.accountUserId },
@@ -70,22 +71,18 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
         and(
           eq(refreshTokenFamilies.id, request.actor.sessionId),
           eq(refreshTokenFamilies.userId, request.actor.userId),
-          activeAccountPredicate(),
-          isNull(refreshTokenFamilies.revokedAt),
-          isNull(refreshTokenFamilies.impersonatorUserId),
-          isNull(refreshTokenFamilies.desktopContext),
-          gt(refreshTokenFamilies.expiresAt, now),
+          carrier.predicate,
         ),
       )
       .limit(1)
     if (row) {
-      const claim = parseKidsSessionClaim(row.session.kidsContext)
+      const session = verifyGuardianSessionRow(row.session)
       if (
-        claim?.kind === 'parent' &&
-        claim.sessionId === request.actor.sessionId &&
-        claim.authenticatedAt <= Math.floor(now.getTime() / 1_000)
+        session &&
+        session.sessionId === request.actor.sessionId &&
+        session.authenticatedAt <= Math.floor(now.getTime() / 1_000)
       ) {
-        until = Math.min(until, row.session.expiresAt.getTime())
+        until = Math.min(until, session.expiresAt.getTime())
         if (
           ['family_account', 'recovery_pending'].includes(row.profile.custodyKind ?? '') &&
           row.guardian &&

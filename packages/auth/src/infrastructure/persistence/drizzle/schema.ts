@@ -60,7 +60,7 @@ export const userStatusEnum = auth.enum('user_status', [
   'suspended',
   'blocked',
 ])
-export const otpPurposeEnum = auth.enum('otp_purpose', ['sign_in', 'password_reset'])
+export const otpPurposeEnum = auth.enum('otp_purpose', ['sign_in', 'password_reset', 'step_up'])
 export const profileStatusEnum = auth.enum('profile_status', ['active', 'archived'])
 
 /** Usuários (identidade). A senha é guardada apenas como hash argon2id. */
@@ -327,6 +327,10 @@ export const refreshTokenFamilies = auth.table(
     desktopContext: jsonb('desktop_context').$type<DesktopSessionClaim>(),
     impersonatorUserId: uuid('impersonator_user_id'),
     impersonationWritable: boolean('impersonation_writable').notNull().default(false),
+    // Última autenticação REAL do dono NESTA sessão regular (senha, código, cadastro ou
+    // `POST /auth/session/step-up`). NULL = desconhecida: nunca vale como login recente.
+    // Sessões Kids/suporte/desktop/perfil não a usam (o Kids guarda a hora na própria claim).
+    authenticatedAt: timestamp('authenticated_at', { withTimezone: true }),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

@@ -24,6 +24,7 @@ export type GuardianRevocationCommand = Readonly<{
 
 export type VerifiedParentSession = Readonly<{
   actor: VerifiedActor
+  /** Segundos; `0` na sessão regular sem hora conhecida (nunca conta como login recente). */
   authenticatedAt: number
   expiresAt: string
 }>

@@ -1,6 +1,7 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { StudyAccessService } from '../../../application/study-access/study-access.service'
+import { guardianSessionFromClaims } from '../../../domain/guardian-session/guardian-session-carrier'
 import type { TokenIssuer } from '../../../domain/ports/token-issuer.port'
 import { KidsSessionInvalidError } from '../../../domain/study-access/errors'
 import { extractBearer, resolveClientIp } from '../auth'
@@ -21,6 +22,15 @@ export function studyAccessRoutes(deps: {
     if (!result?.kids) throw new UnauthorizedError('Entre novamente para continuar.')
     return result
   }
+  // Gestão dos aparelhos pelo RESPONSÁVEL: a sessão Kids (como sempre) ou a sessão regular
+  // própria do adulto. Só o portador único decide; o serviço relê sessão, guarda e recência.
+  async function guardianClaims(authorization?: string) {
+    const token = extractBearer(authorization)
+    const result = token ? await deps.tokenIssuer.verifyAccessToken(token) : null
+    if (!result || (!result.kids && !guardianSessionFromClaims(result)))
+      throw new UnauthorizedError('Entre novamente para continuar.')
+    return result
+  }
   return (
     new Elysia({ prefix: '/auth/kids' })
       // ⚠️ Sessão encerrada/vencida responde um código PRÓPRIO (`KIDS_SESSION_INVALID`):
@@ -36,12 +46,17 @@ export function studyAccessRoutes(deps: {
       .post(
         '/grants/list',
         async ({ body, headers }) =>
-          deps.service.list(await claims(headers.authorization), body.profileId, body.deviceToken),
+          deps.service.list(
+            await guardianClaims(headers.authorization),
+            body.profileId,
+            body.deviceToken,
+          ),
         { body: t.Object({ profileId: id, deviceToken: t.Optional(deviceToken) }) },
       )
       .post(
         '/grants',
-        async ({ body, headers }) => deps.service.create(await claims(headers.authorization), body),
+        async ({ body, headers }) =>
+          deps.service.create(await guardianClaims(headers.authorization), body),
         {
           body: t.Object({
             profileId: id,
@@ -55,7 +70,7 @@ export function studyAccessRoutes(deps: {
       .patch(
         '/grants/:id',
         async ({ body, params, headers }) =>
-          deps.service.update(await claims(headers.authorization), params.id, body),
+          deps.service.update(await guardianClaims(headers.authorization), params.id, body),
         {
           params: t.Object({ id }),
           body: t.Object({
@@ -122,7 +137,10 @@ export function studyAccessRoutes(deps: {
       .post(
         '/forget',
         async ({ body, headers }) => {
-          await deps.service.forgetDevice(await claims(headers.authorization), body.deviceToken)
+          await deps.service.forgetDevice(
+            await guardianClaims(headers.authorization),
+            body.deviceToken,
+          )
           return { ok: true }
         },
         { body: t.Object({ deviceToken }) },
