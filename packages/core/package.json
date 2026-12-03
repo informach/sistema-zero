@@ -59,6 +59,7 @@
     "./scholarships": "./src/scholarships/index.ts",
     "./support-routing": "./src/support-routing/index.ts",
     "./learning-context": "./src/learning-context/index.ts",
+    "./activity-attempts": "./src/activity-attempts/index.ts",
     "./pensa": "./src/pensa/index.ts",
     "./live": "./src/live/index.ts",
     ".": "./src/index.ts",

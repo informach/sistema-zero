@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Player de atividades (P1-11, 03/12/2026)
+
+- `src/infrastructure/config/activity-player-routes.ts` (1 linha no `gateway.config.ts`): rotas
+  da criança com JWT ativo e corpo limitado (só a conferência leva o projeto), e escritas do
+  responsável auditadas. A `kids-access-policy` já cobre: criança em `/members/*`, responsável
+  em `/members/parents/*`.
+
 ## Ajuda, recados e canais próprios (P1-14, 02/12/2026)
 
 `support-routing-routes.ts`: `members-help-requests-*` (criança), `members-parents-child-*`

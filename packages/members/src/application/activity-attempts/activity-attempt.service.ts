@@ -1,0 +1,1124 @@
+import type {
+  AccessAction,
+  AccessDecision,
+  LearnerAccessDecisionRequest,
+} from '@sistemazero/core/access-rights'
+import {
+  type ActivityAttempt,
+  type ActivityAttemptCard,
+  type ActivityAttemptState,
+  type ActivityCompletionPolicy,
+  type ActivityPlayerView,
+  ActivityPlayerViewSchema,
+  type AttemptCompletionFacts,
+  type AttemptProjectSource,
+  AttemptVersionCommandSchema,
+  attemptProjectKey,
+  CommitAttemptProjectCommandSchema,
+  decideAttemptCompletion,
+  deriveCompletionPolicy,
+  isOpenAttemptState,
+  type LearnerLibraryCard,
+  OPEN_ATTEMPT_STATES,
+  RecordParticipationCommandSchema,
+  RestartAttemptCommandSchema,
+  StartActivityAttemptCommandSchema,
+  VariantSuccessorCommandSchema,
+  VerifyAttemptCommandSchema,
+} from '@sistemazero/core/activity-attempts'
+import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
+import { ValidationError } from '@sistemazero/core/errors'
+import { ForbiddenError } from '@sistemazero/core/http'
+import type { SectionObjectiveRule } from '@sistemazero/core/learning'
+import type { Logger } from '@sistemazero/core/logging'
+import {
+  attemptErrors,
+  attemptIdFor,
+  evidenceIdFor,
+  requestHashOf,
+  revisionRowIdFor,
+  sha256Hex,
+} from '../../domain/activity-attempts/attempt'
+import {
+  ActivityAccessDeniedError,
+  ActivityAccessUnavailableError,
+  ActivityRevisionWithdrawnError,
+} from '../../domain/activity-library/errors'
+import type {
+  AttemptRecord,
+  DrizzleActivityAttemptRepository,
+  EvidenceRecord,
+  ProjectOwner,
+  ProjectRevisionRecord,
+} from '../../infrastructure/persistence/drizzle/activity-attempts.repository'
+import { ownerIdOf } from '../../infrastructure/persistence/drizzle/activity-attempts.repository'
+import type {
+  DrizzleActivityLibraryRepository,
+  PinnedActivityRevision,
+} from '../../infrastructure/persistence/drizzle/activity-library.repository'
+import type { LearnerGateSubject } from '../learning/lesson-section-gate'
+
+type Actor = LearnerAccessDecisionRequest['actor']
+type Library = Pick<
+  DrizzleActivityLibraryRepository,
+  'pinnedRevision' | 'listLibraries' | 'listPublishedActivities'
+>
+type Repository = Pick<
+  DrizzleActivityAttemptRepository,
+  | 'inOperation'
+  | 'findAttempt'
+  | 'findOpenSolo'
+  | 'listAttempts'
+  | 'insertAttempt'
+  | 'casAttempt'
+  | 'touchWorking'
+  | 'revisions'
+  | 'insertRevision'
+  | 'evidence'
+  | 'insertEvidence'
+  | 'findSharedSession'
+  | 'setOperator'
+  | 'lockAttempt'
+  | 'lockSession'
+  | 'blockAttempt'
+  | 'hasSuccessor'
+>
+
+export type ActivityRuleCheck = Readonly<{
+  id: string
+  rule: SectionObjectiveRule
+  optional?: true
+}>
+/**
+ * Regra executável de um critério `native_check` na revisão fixada. `null` = não há regra
+ * resolvível (a convenção do `ruleRef` é pedido F3 à coordenação): a conferência fica
+ * "indisponível" e nunca aprova.
+ */
+export interface ActivityRuleSource {
+  resolve(
+    input: Readonly<{ revisionId: string; criterionId: string; ruleRef: string }>,
+  ): Promise<readonly ActivityRuleCheck[] | null>
+}
+/** Avaliador real do Estúdio (estrutura no Members, execução no studio-runtime). */
+export interface ActivityObjectiveEvaluator {
+  evaluateObjectives(input: {
+    checks: readonly ActivityRuleCheck[]
+    project: unknown
+    requester: string
+    screenshots: boolean
+  }): Promise<{ results: readonly { id: string; passed: boolean }[]; passed: boolean }>
+}
+/** Há quem possa confirmar regras com papel? Na F1 não há profissional (oficina e escola). */
+export interface ActivityConfirmerDirectory {
+  available(attempt: AttemptRecord): Promise<boolean>
+}
+export const NO_CONFIRMER_IN_F1: ActivityConfirmerDirectory = {
+  available: async () => false,
+}
+
+export type ActivityLearnerInput = Readonly<{
+  subject: LearnerGateSubject
+  actor: Readonly<{ userId: string }>
+}>
+export type ActivityLearner = Readonly<{
+  profileId: string
+  accountId: string
+  familyId: string | null
+  actor: Actor
+}>
+
+const MAX_LIBRARIES = 24
+export const ACTIVITY_EVALUATOR_RELEASE = 'members-section-objectives-v1'
+
+const iso = (value: Date | null) => (value ? value.toISOString() : null)
+
+/** O que a tentativa expõe pelo contrato do Core (sem política nem conta). */
+export function toAttemptView(attempt: AttemptRecord): ActivityAttempt {
+  return {
+    id: attempt.id,
+    profileId: attempt.profileId,
+    activityId: attempt.activityId,
+    libraryId: attempt.libraryId,
+    revisionId: attempt.revisionId,
+    variantId: attempt.variantId,
+    origin: attempt.origin,
+    state: attempt.state,
+    version: attempt.version,
+    startedAt: attempt.startedAt.toISOString(),
+    completedAt: iso(attempt.completedAt),
+    completionMode: attempt.completionMode,
+    predecessorAttemptId: attempt.predecessorAttemptId,
+    sharedSessionId: attempt.sharedSessionId,
+    continuationEndsAt: null,
+    exportEndsAt: null,
+  }
+}
+
+function deniedMessage(decision: Extract<AccessDecision, { status: 'denied' }>) {
+  if (decision.reason === 'expired' || decision.reason === 'revoked')
+    return 'O acesso a esta biblioteca terminou. Seus projetos continuam guardados.'
+  if (decision.reason === 'policy_blocked')
+    return 'As atividades estão pausadas agora pelos combinados da família.'
+  return 'Esta biblioteca não está disponível para você.'
+}
+
+/**
+ * Tentativa de atividade de biblioteca (P1-11). Cada comando confere a sessão de estudo, a
+ * licença atual (P1-03) e a revisão fixada (P1-10). A conclusão sai da política derivada da
+ * variante e das evidências gravadas; o navegador nunca envia resultado. Biblioteca não chama a
+ * gamificação: nenhum XP, moeda, posto ou ranking.
+ */
+export class ActivityAttemptService {
+  constructor(
+    private readonly deps: {
+      repository: Repository
+      library: Library
+      access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
+      continuity?: {
+        recordStart(input: {
+          profileId: string
+          work: { kind: 'activity_attempt'; attemptId: string }
+          licensedResource: {
+            kind: 'activity_library'
+            libraryId: string
+            catalogAudience: 'family'
+          }
+        }): Promise<unknown>
+      }
+      rules: ActivityRuleSource
+      evaluator: ActivityObjectiveEvaluator | null
+      confirmers: ActivityConfirmerDirectory
+      clock: () => Date
+      logger: Logger
+    },
+  ) {}
+
+  // ── Identidade e acesso ────────────────────────────────────────────────────────────────
+
+  /** Só a sessão de estudo atestada pelo Auth trabalha numa atividade. */
+  async learner(input: ActivityLearnerInput): Promise<ActivityLearner> {
+    const context = await input.subject.storage.resolve()
+    if (context.kind !== 'learner_profile')
+      throw new ForbiddenError('A atividade é feita pela criança, na sessão de estudo.')
+    const profileId = context.scope.identity.profileId
+    if (profileId !== input.actor.userId) throw new ActivityAccessUnavailableError()
+    return {
+      profileId,
+      accountId: context.scope.identity.creatorAccountSnapshotId,
+      familyId: context.scope.verifiedActor.familyId,
+      actor: context.scope.actor,
+    }
+  }
+
+  /**
+   * Licença da biblioteca para a ação; fora dela, a continuidade 30/90 do trabalho iniciado
+   * (P1-03). Indisponível nunca vira liberado nem negado.
+   */
+  async allowed(
+    learner: ActivityLearner,
+    libraryId: string,
+    action: AccessAction,
+    attemptId: string | null,
+  ) {
+    const library = await this.deps.access.decide({
+      actor: learner.actor,
+      resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+      action,
+    })
+    if (library.status === 'allowed') return library
+    if (attemptId && action !== 'start') {
+      const work = await this.deps.access.decide({
+        actor: learner.actor,
+        resource: { kind: 'activity_attempt', attemptId },
+        action,
+      })
+      if (work.status === 'allowed') return work
+      if (work.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
+    }
+    if (library.status === 'temporarily_unavailable') throw new ActivityAccessUnavailableError()
+    throw new ActivityAccessDeniedError(deniedMessage(library))
+  }
+
+  /**
+   * A tentativa da própria criança (outra criança recebe 404, sem revelar). Revisão retirada por
+   * segurança encerra a tentativa aberta como bloqueada e responde 410; o histórico fica.
+   */
+  private async own(learner: ActivityLearner, attemptId: string) {
+    const attempt = await this.deps.repository.findAttempt(attemptId)
+    if (!attempt || attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
+    if (isOpenAttemptState(attempt.state)) {
+      const pinned = await this.deps.library.pinnedRevision(attempt.revisionId)
+      if (pinned?.revision.withdrawal?.blocksExecution) {
+        await this.deps.repository.blockAttempt(attempt.id, this.deps.clock())
+        throw new ActivityRevisionWithdrawnError()
+      }
+    }
+    return attempt
+  }
+
+  private async pinned(revisionId: string) {
+    const pinned = await this.deps.library.pinnedRevision(revisionId)
+    if (!pinned) throw new ActivityAccessDeniedError()
+    return pinned
+  }
+
+  // ── Leituras ───────────────────────────────────────────────────────────────────────────
+
+  /** Bibliotecas publicadas que a licença atual da família cobre para esta criança. */
+  async libraries(input: ActivityLearnerInput): Promise<readonly LearnerLibraryCard[]> {
+    const learner = await this.learner(input)
+    const published = (await this.deps.library.listLibraries())
+      .filter((library) => library.state === 'published' && library.publishedActivityCount > 0)
+      .slice(0, MAX_LIBRARIES)
+    const decisions = await Promise.all(
+      published.map((library) =>
+        this.deps.access.decide({
+          actor: learner.actor,
+          resource: { kind: 'activity_library', libraryId: library.id, catalogAudience: 'family' },
+          action: 'read',
+        }),
+      ),
+    )
+    if (decisions.some((decision) => decision.status === 'temporarily_unavailable'))
+      throw new ActivityAccessUnavailableError()
+    const cards: LearnerLibraryCard[] = []
+    for (const [index, library] of published.entries()) {
+      const decision = decisions[index]
+      const licenseId = decision?.status === 'allowed' ? decision.sourceGrantIds[0] : undefined
+      if (licenseId)
+        cards.push({
+          libraryId: library.id,
+          title: library.title,
+          description: library.description,
+          libraryLicenseId: licenseId,
+        })
+    }
+    return cards
+  }
+
+  async activities(input: ActivityLearnerInput, libraryId: string) {
+    const learner = await this.learner(input)
+    await this.allowed(learner, libraryId, 'read', null)
+    return this.deps.library.listPublishedActivities(libraryId)
+  }
+
+  async list(input: ActivityLearnerInput): Promise<readonly ActivityAttemptCard[]> {
+    const learner = await this.learner(input)
+    const attempts = await this.deps.repository.listAttempts(learner.profileId)
+    const titles = new Map<string, string>()
+    const cards: ActivityAttemptCard[] = []
+    for (const attempt of attempts) {
+      let title = titles.get(attempt.revisionId)
+      if (title === undefined) {
+        title = (await this.deps.library.pinnedRevision(attempt.revisionId))?.content.title ?? ''
+        titles.set(attempt.revisionId, title)
+      }
+      cards.push({
+        attemptId: attempt.id,
+        activityId: attempt.activityId,
+        libraryId: attempt.libraryId,
+        activityTitle: title,
+        state: attempt.state,
+        sharedSessionId: attempt.sharedSessionId,
+        updatedAt: attempt.updatedAt.toISOString(),
+      })
+    }
+    return cards
+  }
+
+  async get(input: ActivityLearnerInput, attemptId: string): Promise<ActivityPlayerView> {
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
+    return this.view(attempt)
+  }
+
+  // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────
+
+  async start(input: ActivityLearnerInput, raw: unknown): Promise<ActivityPlayerView> {
+    const command = parse(StartActivityAttemptCommandSchema, raw)
+    const learner = await this.learner(input)
+    if (command.origin.kind !== 'family_library') throw attemptErrors.originUnavailable()
+    const licenseId = command.origin.libraryLicenseId
+    const pinned = await this.startable(command.revisionId, command.variantId)
+    const decision = await this.allowed(learner, pinned.revision.libraryId, 'start', null)
+    if (!decision.sourceGrantIds.includes(licenseId) || !learner.familyId)
+      throw new ActivityAccessDeniedError()
+    const familyId = learner.familyId
+    const policy = this.policy(pinned, command.variantId)
+    const now = this.deps.clock()
+    const { response } = await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.start',
+        requestHash: requestHashOf('attempt.start', learner.profileId, command),
+      },
+      now,
+      async (tx) => {
+        const open = await this.deps.repository.findOpenSolo(
+          learner.profileId,
+          pinned.revision.activityId,
+          tx,
+        )
+        if (open) {
+          // Começar de novo pede "Recomeçar" ou "Trocar variante" explícitos.
+          if (open.revisionId !== command.revisionId || open.variantId !== command.variantId)
+            throw attemptErrors.version()
+          return { attemptId: open.id }
+        }
+        const attempt = await this.deps.repository.insertAttempt(tx, {
+          id: attemptIdFor(learner.profileId, command.operationId),
+          profileId: learner.profileId,
+          creatorAccountId: learner.accountId,
+          familyId,
+          libraryId: pinned.revision.libraryId,
+          activityId: pinned.revision.activityId,
+          revisionId: pinned.revision.id,
+          variantId: command.variantId,
+          origin: { kind: 'family_library', familyId, libraryLicenseId: licenseId },
+          libraryLicenseId: licenseId,
+          policy,
+          state: 'created',
+          completedAt: null,
+          completionMode: null,
+          closedReason: null,
+          predecessorAttemptId: null,
+          sharedSessionId: null,
+          startedAt: now,
+        })
+        if (attempt) return { attemptId: attempt.id }
+        throw attemptErrors.version()
+      },
+    )
+    const attemptId = String(response.attemptId)
+    await this.recordStart(learner, pinned.revision.libraryId, attemptId)
+    return this.view(await this.own(learner, attemptId))
+  }
+
+  /** Recomeçar: nova tentativa na revisão atual; a anterior fica preservada. */
+  async restart(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(RestartAttemptCommandSchema, raw)
+    return this.successor(input, attemptId, command, null, 'restarted')
+  }
+
+  /** Trocar de variante: sucessora com outro ponto de partida; nenhuma evidência é copiada. */
+  async variantSuccessor(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(VariantSuccessorCommandSchema, raw)
+    return this.successor(input, attemptId, command, command.variantId, 'variant_changed')
+  }
+
+  private async successor(
+    input: ActivityLearnerInput,
+    attemptId: string,
+    command: Readonly<{ operationId: string; expectedVersion: number }>,
+    variantId: string | null,
+    reason: 'restarted' | 'variant_changed',
+  ) {
+    const learner = await this.learner(input)
+    const previous = await this.own(learner, attemptId)
+    if (previous.sharedSessionId) throw attemptErrors.closed()
+    if (previous.state === 'blocked_by_policy' || previous.state === 'abandoned')
+      throw attemptErrors.closed()
+    if (variantId === previous.variantId) throw attemptErrors.version()
+    const current = await this.deps.library.pinnedRevision(previous.revisionId)
+    const currentId = current?.revision.current
+      ? current.revision.id
+      : await this.currentRevisionId(previous)
+    const nextVariant = variantId ?? previous.variantId
+    const pinned = await this.startable(currentId, nextVariant)
+    const decision = await this.allowed(learner, pinned.revision.libraryId, 'start', null)
+    const licenseId = decision.sourceGrantIds.includes(previous.libraryLicenseId)
+      ? previous.libraryLicenseId
+      : decision.sourceGrantIds[0]
+    if (!licenseId || !learner.familyId) throw new ActivityAccessDeniedError()
+    const familyId = learner.familyId
+    const policy = this.policy(pinned, nextVariant)
+    const now = this.deps.clock()
+    const { response } = await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: `attempt.${reason}`,
+        requestHash: requestHashOf(`attempt.${reason}`, attemptId, command),
+      },
+      now,
+      async (tx) => {
+        await this.deps.repository.lockAttempt(tx, previous.id)
+        const locked = await this.deps.repository.findAttempt(previous.id, tx)
+        if (!locked) throw attemptErrors.notFound()
+        if (locked.version !== command.expectedVersion) throw attemptErrors.version()
+        if (await this.deps.repository.hasSuccessor(tx, previous.id)) throw attemptErrors.closed()
+        if (isOpenAttemptState(locked.state))
+          await this.deps.repository.casAttempt(
+            tx,
+            previous.id,
+            command.expectedVersion,
+            OPEN_ATTEMPT_STATES,
+            { state: 'abandoned', closedReason: reason },
+            now,
+          )
+        else if (locked.state === 'blocked_by_policy' || locked.state === 'abandoned')
+          throw attemptErrors.closed()
+        const next = await this.deps.repository.insertAttempt(tx, {
+          id: attemptIdFor(learner.profileId, command.operationId),
+          profileId: learner.profileId,
+          creatorAccountId: learner.accountId,
+          familyId,
+          libraryId: pinned.revision.libraryId,
+          activityId: pinned.revision.activityId,
+          revisionId: pinned.revision.id,
+          variantId: nextVariant,
+          origin: { kind: 'family_library', familyId, libraryLicenseId: licenseId },
+          libraryLicenseId: licenseId,
+          policy,
+          state: 'created',
+          completedAt: null,
+          completionMode: null,
+          closedReason: null,
+          predecessorAttemptId: previous.id,
+          sharedSessionId: null,
+          startedAt: now,
+        })
+        if (!next) throw attemptErrors.version()
+        return { attemptId: next.id }
+      },
+    )
+    const nextId = String(response.attemptId)
+    await this.recordStart(learner, pinned.revision.libraryId, nextId)
+    return this.view(await this.own(learner, nextId))
+  }
+
+  private async currentRevisionId(previous: AttemptRecord) {
+    const listed = await this.deps.library.listPublishedActivities(previous.libraryId)
+    const current = listed.find((item) => item.activityId === previous.activityId)
+    if (!current) throw attemptErrors.notCurrent()
+    return current.revisionId
+  }
+
+  /** Só a revisão vigente, não retirada, e variante doméstica começam. */
+  async startable(revisionId: string, variantId: string): Promise<PinnedActivityRevision> {
+    const pinned = await this.pinned(revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    if (!pinned.revision.current || pinned.revision.withdrawal) throw attemptErrors.notCurrent()
+    const variant = pinned.content.variants.find((item) => item.id === variantId)
+    if (variant?.audience !== 'home') throw new ActivityAccessDeniedError()
+    return pinned
+  }
+
+  /**
+   * Revisão fixada por quem já começou (a dupla): não precisa ser a vigente, mas a retirada por
+   * segurança para tudo e só variante doméstica abre para a família.
+   */
+  async continuable(revisionId: string, variantId: string): Promise<PinnedActivityRevision> {
+    const pinned = await this.pinned(revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    const variant = pinned.content.variants.find((item) => item.id === variantId)
+    if (variant?.audience !== 'home') throw new ActivityAccessDeniedError()
+    return pinned
+  }
+
+  policy(pinned: PinnedActivityRevision, variantId: string): ActivityCompletionPolicy {
+    const policy = deriveCompletionPolicy(pinned.content, variantId)
+    if (!policy) throw new ActivityAccessDeniedError()
+    return policy
+  }
+
+  /** Recibo da continuidade 30/90 (P1-03); idempotente. Falha não desfaz o início já coberto. */
+  async recordStart(learner: ActivityLearner, libraryId: string, attemptId: string) {
+    if (!this.deps.continuity) return
+    try {
+      await this.deps.continuity.recordStart({
+        profileId: learner.profileId,
+        work: { kind: 'activity_attempt', attemptId },
+        licensedResource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+      })
+    } catch (error) {
+      this.deps.logger.error('activity_attempt.continuity_failed', {
+        attemptId,
+        error: error instanceof Error ? error.name : 'unknown',
+      })
+    }
+  }
+
+  // ── Pausar e retomar ───────────────────────────────────────────────────────────────────
+
+  async pause(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    return this.toggle(input, attemptId, raw, 'paused')
+  }
+  async resume(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    return this.toggle(input, attemptId, raw, 'in_progress')
+  }
+
+  private async toggle(
+    input: ActivityLearnerInput,
+    attemptId: string,
+    raw: unknown,
+    to: 'paused' | 'in_progress',
+  ) {
+    const command = parse(AttemptVersionCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.allowed(learner, attempt.libraryId, 'continue', attempt.id)
+    const from: readonly ActivityAttemptState[] =
+      to === 'paused' ? ['created', 'in_progress', 'ready_for_review'] : ['paused']
+    await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: `attempt.${to}`,
+        requestHash: requestHashOf(`attempt.${to}`, attemptId, command),
+      },
+      this.deps.clock(),
+      async (tx) => {
+        const next = await this.deps.repository.casAttempt(
+          tx,
+          attempt.id,
+          command.expectedVersion,
+          from,
+          { state: to },
+          this.deps.clock(),
+        )
+        return { attemptId: next.id }
+      },
+    )
+    return this.view(await this.own(learner, attemptId))
+  }
+
+  // ── Projeto ────────────────────────────────────────────────────────────────────────────
+
+  private ownerOf(attempt: AttemptRecord): ProjectOwner {
+    return attempt.sharedSessionId
+      ? { kind: 'shared', sharedSessionId: attempt.sharedSessionId }
+      : { kind: 'attempt', attemptId: attempt.id }
+  }
+
+  private projectStep(attempt: AttemptRecord, stepId: string) {
+    const step = attempt.policy.steps.find((item) => item.stepId === stepId)
+    if (step?.workspace !== 'project') throw attemptErrors.stepInvalid()
+    return step
+  }
+
+  /**
+   * Onde o BFF busca o projeto da etapa: a revisão salva mais recente ou, sem nenhuma, o começo
+   * (material da criança fixado na revisão, ou a etapa anterior). O material só sai se for da
+   * audiência `learner` (nunca a solução).
+   */
+  async projectSource(
+    input: ActivityLearnerInput,
+    attemptId: string,
+    stepId: string,
+  ): Promise<AttemptProjectSource> {
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    // Quem saiu da dupla não acompanha o projeto que segue com o irmão.
+    if (attempt.closedReason === 'withdrawn_from_pair') throw attemptErrors.notFound()
+    await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
+    const pinned = await this.pinned(attempt.revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    const revisions = await this.deps.repository.revisions(this.ownerOf(attempt))
+    return this.sourceOf(attempt, pinned, revisions, stepId, 0)
+  }
+
+  private sourceOf(
+    attempt: AttemptRecord,
+    pinned: PinnedActivityRevision,
+    revisions: readonly ProjectRevisionRecord[],
+    stepId: string,
+    depth: number,
+  ): AttemptProjectSource {
+    if (depth > 64) throw attemptErrors.stepInvalid()
+    const step = this.projectStep(attempt, stepId)
+    const latest = latestOf(revisions, stepId)
+    if (latest)
+      return {
+        kind: 'saved',
+        storageKey: latest.storageKey,
+        sha256: latest.sha256,
+        revision: latest.revision,
+      }
+    if (!step.start) throw attemptErrors.stepInvalid()
+    if (step.start.kind === 'previous_step')
+      return this.sourceOf(attempt, pinned, revisions, step.start.stepId, depth + 1)
+    const start = step.start
+    const material = pinned.materials.find(
+      (item) =>
+        item.materialId === start.materialId &&
+        item.sha256 === start.sha256 &&
+        item.audience === 'learner',
+    )
+    if (!material) throw new ActivityAccessDeniedError()
+    return {
+      kind: 'material',
+      materialId: material.materialId,
+      sha256: material.sha256,
+      revision: 0,
+    }
+  }
+
+  /** Material da criança citado pela variante (documento da etapa ou recurso), com o tipo. */
+  async material(input: ActivityLearnerInput, attemptId: string, materialId: string) {
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
+    const pinned = await this.pinned(attempt.revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
+    const cited = new Set(
+      content?.steps.flatMap((step) => [
+        step.learnerDocument.materialId,
+        ...step.assets.map((asset) => asset.materialId),
+      ]) ?? [],
+    )
+    const material = pinned.materials.find(
+      (item) => item.materialId === materialId && item.audience === 'learner',
+    )
+    if (!material || !cited.has(materialId)) throw attemptErrors.notFound()
+    return {
+      materialId: material.materialId,
+      sha256: material.sha256,
+      mime: material.mime,
+      bytes: material.bytes,
+      title: material.title,
+    }
+  }
+
+  /**
+   * Confirma a revisão salva que o BFF gravou pela chave derivada do conteúdo. Salvar nunca é
+   * bloqueado por pausa; duas abas na mesma revisão: a segunda recebe conflito.
+   */
+  async commitProject(
+    input: ActivityLearnerInput,
+    attemptId: string,
+    stepId: string,
+    raw: unknown,
+  ) {
+    const command = parse(CommitAttemptProjectCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    this.projectStep(attempt, stepId)
+    if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
+    await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
+    const owner = this.ownerOf(attempt)
+    const ownerId = ownerIdOf(owner)
+    const now = this.deps.clock()
+    const { response } = await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.project',
+        requestHash: requestHashOf('attempt.project', `${attemptId}:${stepId}`, command),
+      },
+      now,
+      async (tx) => {
+        if (attempt.sharedSessionId) {
+          await this.deps.repository.lockSession(tx, attempt.sharedSessionId)
+          await this.deps.repository.setOperator(
+            tx,
+            attempt.sharedSessionId,
+            learner.profileId,
+            now,
+          )
+        }
+        await this.deps.repository.touchWorking(tx, attempt.id, now)
+        const revision = await this.deps.repository.insertRevision(
+          tx,
+          owner,
+          {
+            id: revisionRowIdFor(ownerId, stepId, command.expectedRevision + 1),
+            stepId,
+            expectedRevision: command.expectedRevision,
+            sha256: command.sha256,
+            bytes: command.bytes,
+            storageKey: attemptProjectKey(ownerId, stepId, command.sha256),
+            writerProfileId: learner.profileId,
+            operationId: command.operationId,
+          },
+          now,
+        )
+        return { stepId, revision: revision.revision, sha256: revision.sha256 }
+      },
+    )
+    return { stepId, revision: Number(response.revision), sha256: String(response.sha256) }
+  }
+
+  /** Chave onde o BFF grava os bytes antes da confirmação (a mesma que o Members confirma). */
+  async projectKey(input: ActivityLearnerInput, attemptId: string, stepId: string, sha256: string) {
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    this.projectStep(attempt, stepId)
+    if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
+    await this.allowed(learner, attempt.libraryId, 'edit', attempt.id)
+    if (!/^[0-9a-f]{64}$/.test(sha256)) throw new ValidationError('Projeto inválido.')
+    return { storageKey: attemptProjectKey(ownerIdOf(this.ownerOf(attempt)), stepId, sha256) }
+  }
+
+  // ── Conferir, declarar e concluir ──────────────────────────────────────────────────────
+
+  /**
+   * Conferência no servidor: o texto do projeto precisa ser exatamente a revisão salva mais
+   * recente (mesmo hash). O avaliador real roda fora da transação; queda vira
+   * `technical_unavailable` (nunca aprovado) e pode ser repetida com outra operação.
+   */
+  async verify(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(VerifyAttemptCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    this.projectStep(attempt, command.stepId)
+    if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
+    await this.allowed(learner, attempt.libraryId, 'execute', attempt.id)
+    const latest = latestOf(
+      await this.deps.repository.revisions(this.ownerOf(attempt)),
+      command.stepId,
+    )
+    const sha256 = sha256Hex(JSON.stringify(command.project))
+    if (!latest || latest.revision !== command.revision || latest.sha256 !== sha256)
+      throw attemptErrors.projectMismatch()
+    const project: unknown = command.project
+    const criteria = new Map<string, string>()
+    for (const requirement of attempt.policy.requirements)
+      if (requirement.kind === 'system_check' && requirement.projectStepId === command.stepId)
+        criteria.set(requirement.criterionId, requirement.ruleRef)
+    const results: {
+      criterionId: string
+      result: 'passed' | 'not_yet' | 'technical_unavailable'
+    }[] = []
+    for (const [criterionId, ruleRef] of criteria)
+      results.push({
+        criterionId,
+        result: await this.evaluate(attempt, learner, criterionId, ruleRef, project),
+      })
+    const now = this.deps.clock()
+    await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.verify',
+        requestHash: requestHashOf('attempt.verify', attemptId, {
+          stepId: command.stepId,
+          revision: command.revision,
+          sha256,
+        }),
+      },
+      now,
+      async (tx) => {
+        await this.deps.repository.touchWorking(tx, attempt.id, now)
+        await this.deps.repository.insertEvidence(
+          tx,
+          results.map((item) => ({
+            id: evidenceIdFor(attempt.id, command.operationId, item.criterionId),
+            attemptId: attempt.id,
+            kind: 'project_check',
+            stepId: command.stepId,
+            criterionId: item.criterionId,
+            projectRevision: latest.revision,
+            projectSha256: latest.sha256,
+            result: item.result,
+            source: 'system',
+            actorId: learner.profileId,
+            withSupport: false,
+            statement: null,
+            evaluatorRelease: ACTIVITY_EVALUATOR_RELEASE,
+            operationId: command.operationId,
+          })),
+          now,
+        )
+        return { checked: results.length }
+      },
+    )
+    return this.view(await this.own(learner, attemptId))
+  }
+
+  private async evaluate(
+    attempt: AttemptRecord,
+    learner: ActivityLearner,
+    criterionId: string,
+    ruleRef: string,
+    project: unknown,
+  ): Promise<'passed' | 'not_yet' | 'technical_unavailable'> {
+    let checks: readonly ActivityRuleCheck[] | null
+    try {
+      checks = await this.deps.rules.resolve({
+        revisionId: attempt.revisionId,
+        criterionId,
+        ruleRef,
+      })
+    } catch {
+      checks = null
+    }
+    if (!checks?.length || !this.deps.evaluator) return 'technical_unavailable'
+    try {
+      const evaluation = await this.deps.evaluator.evaluateObjectives({
+        checks,
+        project,
+        requester: learner.profileId,
+        screenshots: false,
+      })
+      return evaluation.passed ? 'passed' : 'not_yet'
+    } catch (error) {
+      this.deps.logger.warn('activity_attempt.verification_unavailable', {
+        attemptId: attempt.id,
+        error: error instanceof Error ? error.name : 'unknown',
+      })
+      return 'technical_unavailable'
+    }
+  }
+
+  /**
+   * Declaração da criança (testei, joguei, contei o que mudou), com "tive ajuda". Jogar e
+   * observar só valem sobre a revisão mais recente do projeto.
+   */
+  async recordParticipation(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(RecordParticipationCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    if (!isOpenAttemptState(attempt.state)) throw attemptErrors.closed()
+    const requirement = attempt.policy.requirements.find(
+      (item) =>
+        item.stepId === command.stepId &&
+        ((item.kind === 'playtest' && command.criterionId === null) ||
+          (item.kind === 'learner_declaration' && item.criterionId === command.criterionId)),
+    )
+    if (!requirement) throw attemptErrors.stepInvalid()
+    await this.allowed(learner, attempt.libraryId, 'continue', attempt.id)
+    const projectStepId =
+      requirement.kind === 'playtest' || requirement.kind === 'learner_declaration'
+        ? requirement.projectStepId
+        : null
+    let projectSha256: string | null = null
+    if (projectStepId) {
+      const latest = latestOf(
+        await this.deps.repository.revisions(this.ownerOf(attempt)),
+        projectStepId,
+      )
+      if (!latest || command.projectRevision !== latest.revision)
+        throw attemptErrors.projectMismatch()
+      projectSha256 = latest.sha256
+    } else if (command.projectRevision !== null) throw attemptErrors.stepInvalid()
+    const now = this.deps.clock()
+    await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.participation',
+        requestHash: requestHashOf('attempt.participation', attemptId, command),
+      },
+      now,
+      async (tx) => {
+        await this.deps.repository.touchWorking(tx, attempt.id, now)
+        await this.deps.repository.insertEvidence(
+          tx,
+          [
+            {
+              id: evidenceIdFor(attempt.id, command.operationId, command.criterionId ?? 'step'),
+              attemptId: attempt.id,
+              kind: 'participation',
+              stepId: command.stepId,
+              criterionId: command.criterionId,
+              projectRevision: command.projectRevision,
+              projectSha256,
+              result: 'declared',
+              source: 'learner',
+              actorId: learner.profileId,
+              withSupport: command.withSupport,
+              statement: command.statement || null,
+              evaluatorRelease: null,
+              operationId: command.operationId,
+            },
+          ],
+          now,
+        )
+        return { recorded: true }
+      },
+    )
+    return this.view(await this.own(learner, attemptId))
+  }
+
+  /**
+   * Conclui só com todos os requisitos da política (lidos na mesma transação, com a tentativa e
+   * a dupla travadas). Falta só confirmação com papel e ninguém pode confirmar: encerra em
+   * `closed_pending_validation`, sem data de conclusão e sem prêmio. Nunca chama a gamificação.
+   */
+  async complete(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(AttemptVersionCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.allowed(learner, attempt.libraryId, 'continue', attempt.id)
+    const confirmerAvailable = await this.deps.confirmers.available(attempt)
+    const now = this.deps.clock()
+    await this.deps.repository.inOperation(
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.complete',
+        requestHash: requestHashOf('attempt.complete', attemptId, command),
+      },
+      now,
+      async (tx) => {
+        if (attempt.sharedSessionId)
+          await this.deps.repository.lockSession(tx, attempt.sharedSessionId)
+        await this.deps.repository.lockAttempt(tx, attempt.id)
+        const current = await this.deps.repository.findAttempt(attempt.id, tx)
+        if (!current) throw attemptErrors.notFound()
+        if (current.version !== command.expectedVersion) throw attemptErrors.version()
+        if (!isOpenAttemptState(current.state)) throw attemptErrors.closed()
+        const { facts } = await this.facts(current, confirmerAvailable, tx)
+        const decision = decideAttemptCompletion(current.policy, facts)
+        if (decision.kind === 'incomplete') throw attemptErrors.incomplete()
+        const next = await this.deps.repository.casAttempt(
+          tx,
+          current.id,
+          command.expectedVersion,
+          OPEN_ATTEMPT_STATES,
+          decision.kind === 'complete'
+            ? { state: 'completed', completedAt: now, completionMode: decision.mode }
+            : { state: 'closed_pending_validation', closedReason: 'validation_unavailable' },
+          now,
+        )
+        return { state: next.state }
+      },
+    )
+    const done = await this.own(learner, attemptId)
+    this.deps.logger.info('activity_attempt.closed', { attemptId: done.id, state: done.state })
+    return this.view(done)
+  }
+
+  // ── Fatos e visão ──────────────────────────────────────────────────────────────────────
+
+  private async facts(
+    attempt: AttemptRecord,
+    confirmerAvailable: boolean,
+    tx?: Parameters<Repository['revisions']>[1],
+  ): Promise<{
+    facts: AttemptCompletionFacts
+    revisions: readonly ProjectRevisionRecord[]
+    evidence: readonly EvidenceRecord[]
+  }> {
+    const revisions = await this.deps.repository.revisions(this.ownerOf(attempt), tx)
+    let attemptIds = [attempt.id]
+    if (attempt.sharedSessionId) {
+      const session = await this.deps.repository.findSharedSession(attempt.sharedSessionId, tx)
+      attemptIds = [
+        ...new Set([
+          attempt.id,
+          ...(session?.participants.flatMap((item) => (item.attemptId ? [item.attemptId] : [])) ??
+            []),
+        ]),
+      ]
+    }
+    const evidence = await this.deps.repository.evidence(attemptIds, tx)
+    const own = evidence.filter((item) => item.attemptId === attempt.id)
+    const startSha256: Record<string, string | null> = {}
+    for (const step of attempt.policy.steps) {
+      if (step.workspace !== 'project') continue
+      startSha256[step.stepId] =
+        step.start?.kind === 'material'
+          ? step.start.sha256
+          : step.start
+            ? (latestOf(revisions, step.start.stepId)?.sha256 ?? null)
+            : null
+    }
+    return {
+      revisions,
+      evidence,
+      facts: {
+        profileId: attempt.profileId,
+        startSha256,
+        projects: revisions.map((item) => ({
+          stepId: item.stepId,
+          revision: item.revision,
+          sha256: item.sha256,
+          writerProfileId: item.writerProfileId,
+        })),
+        // A conferência é do artefato: na dupla vale a de qualquer participante.
+        checks: evidence
+          .filter(
+            (item) => item.kind === 'project_check' && item.criterionId && item.projectRevision,
+          )
+          .map((item) => ({
+            stepId: item.stepId,
+            criterionId: item.criterionId as string,
+            revision: item.projectRevision as number,
+            result: item.result as 'passed' | 'not_yet' | 'technical_unavailable',
+          })),
+        declarations: own
+          .filter((item) => item.kind === 'participation')
+          .map((item) => ({
+            stepId: item.stepId,
+            criterionId: item.criterionId,
+            projectRevision: item.projectRevision,
+            withSupport: item.withSupport,
+          })),
+        confirmations: own
+          .filter((item) => item.kind === 'confirmation' && item.criterionId)
+          .map((item) => ({
+            stepId: item.stepId,
+            criterionId: item.criterionId as string,
+            role: item.source as 'guardian' | 'teacher' | 'professional',
+            result: item.result as 'confirmed' | 'not_yet',
+          })),
+        confirmerAvailable,
+      },
+    }
+  }
+
+  async view(attempt: AttemptRecord): Promise<ActivityPlayerView> {
+    const pinned = await this.pinned(attempt.revisionId)
+    if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
+    if (!content) throw new ActivityAccessDeniedError()
+    const { facts, revisions, evidence } = await this.facts(attempt, true)
+    const decision = decideAttemptCompletion(attempt.policy, facts)
+    const missing = decision.kind === 'complete' ? [] : decision.missing
+    const latestChecks = new Map<string, (typeof evidence)[number]>()
+    for (const item of evidence)
+      if (item.kind === 'project_check' && item.criterionId)
+        latestChecks.set(`${item.stepId}:${item.criterionId}`, item)
+    return ActivityPlayerViewSchema.parse({
+      attempt: toAttemptView(attempt),
+      activityTitle: pinned.content.title,
+      revisionNumber: pinned.revision.number,
+      revisionWithdrawn: pinned.revision.withdrawal !== null,
+      content,
+      steps: attempt.policy.steps.map((step) => ({
+        stepId: step.stepId,
+        stage: step.stage,
+        latestRevision: step.projectStepId
+          ? (latestOf(revisions, step.projectStepId)?.revision ?? 0)
+          : 0,
+        done: !missing.some((item) => item.stepId === step.stepId),
+      })),
+      checks: [...latestChecks.values()].map((item) => ({
+        stepId: item.stepId,
+        criterionId: item.criterionId,
+        revision: item.projectRevision,
+        result: item.result,
+      })),
+      missing,
+      context: {
+        kind: 'activity',
+        activityId: attempt.activityId,
+        revisionId: attempt.revisionId,
+        variantId: attempt.variantId,
+        attemptId: attempt.id,
+        origin: attempt.origin,
+      },
+    })
+  }
+}
+
+function latestOf(revisions: readonly ProjectRevisionRecord[], stepId: string) {
+  let latest: ProjectRevisionRecord | null = null
+  for (const item of revisions)
+    if (item.stepId === stepId && (!latest || item.revision > latest.revision)) latest = item
+  return latest
+}
+
+function parse<T>(
+  schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
+  raw: unknown,
+): T {
+  const parsed = schema.safeParse(raw)
+  if (!parsed.success) throw new ValidationError('Pedido inválido para esta atividade.')
+  return parsed.data
+}

@@ -18,7 +18,7 @@ P1-02/P1-03/P1-05/P1-09 continuam abertas. P1-10/P1-11/P1-14 também não recebe
 
 A branch local staging da pasta principal estava em 2a984371788fe6cc49a5101452054c1f3efe61c7 e divergia da staging remota; contém outras frentes e arquivos locais em edição. Não sobrescrevê-la nem misturar suas alterações automaticamente neste repasse. Integração desta frente parte da staging remota d7b33ee02.
 
-Entrega P1-11: commits747bcfae4..c448dad63 na antiga worktree D:/sz-p111-20261203. Revisão: docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md. Integração é de WIP, não comprova licença, Auth, R2, exportação, ferramentas ou tablet real. Número de migration não pode ser inventado/renomeado para acomodar a entrega.
+Entrega P1-11: commits747bcfae4..c448dad63 na antiga worktree D:/sz-p111-20261203. Revisão: docs/implantacao/fase-1/revisao-entrega-p1-11-2026-12-03.md. Integração é de WIP, não comprova licença, Auth, R2, exportação, ferramentas ou tablet real. A entrega foi integrada neste repasse, preservando também os consumidores nativos e testes de aposentadoria canônica da coordenação. Cinco conflitos foram resolvidos combinando as duas frentes; um import antigo sem uso foi removido. A P1-11 continua sem migration gerada e sem aceite, com os limites da revisão registrados. Número de migration não pode ser inventado/renomeado para acomodar a entrega.
 
 ## Evidências e limites atuais
 
@@ -43,3 +43,7 @@ Migrations são fonte versionada, não prova de aplicação remota. Conferir jou
 Na outra máquina:clonar ou atualizar origin/staging; instalar com Bun1.3.11 pelo lockfile; ler este repasse, a proposta comercial, coordenacao-frentes.md, execucao.json e os checkpoint/tasks. Replanejar o delta da proposta nova contra o estado integrado antes de retomar implementação. Fazer nova qualificação de tipos/SQL/integração/global e revisão de segurança/UX antes de produzir qualquer aceite ou promover para main.
 
 A prioridade agora é preservar e revisar o trabalho à luz da nova proposta. Números de lotes e tarefas antigos não provam que o produto novo esteja implementado.
+
+## Registro do envio
+
+Commit de preservação do WIP: f5c83df5d. A integração inclui também a história local da P1-11 até c448dad63. Sem marcadores de conflito. Diff-check verificado no commit inicial e na integração. O envio para staging não exige esperar CI para preservar o código; resultados de CI/deploy são registrados separadamente e não são assumidos verdes.

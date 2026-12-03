@@ -146,7 +146,8 @@ export const HELP_NAV: NavItem = {
 export function navMatch(item: NavItem): string[] {
   return [
     ...(item.children ?? []).map((child) => child.href).filter((href) => href !== item.href),
-    ...(item.href === '/cursos' ? ['/maestrias'] : []),
+    // Bibliotecas de atividades (P1-11) ficam dentro de Cursos.
+    ...(item.href === '/cursos' ? ['/maestrias', '/bibliotecas'] : []),
     // Os murais das instituições (lote 17) são filhos que dependem da criança: o prefixo acende a
     // Comunidade (e dá a setinha de volta) em qualquer `/murais/<id>`.
     ...(item.href === '/comunidade' ? ['/murais'] : []),

@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Bibliotecas de atividades e dupla (P1-11, 03/12/2026)
+
+- `/bibliotecas/**` dentro de Cursos (`navMatch` e `protectedPrefixes`), "Continuar atividade"
+  no Início e entrada em `/cursos`; `/pais/duplas` para o responsável.
+- BFF `server/activity-player-route.ts` (fábrica testável) e `server/activity-player.ts`
+  (bucket privado `R2_PRIVATE_BUCKET`): projeto e materiais só na chave que o Members autoriza,
+  com o SHA-256 conferido. Testes: `tests/activity-player.test.tsx` e a prova de navegador
+  `tests/activity-player-browser.mjs` (editor do Estúdio por dublê rotulado).
+
 ## Ajuda da criança e recados do filho (P1-14, 02/12/2026)
 
 `/recados` ganhou a central de ajuda (`help-center.tsx`): dúvida geral, pedidos guardados

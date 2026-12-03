@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/bun'
+import { ACTIVITY_ATTEMPT_ERROR_STATUS } from '@sistemazero/core/activity-attempts'
 import type { ActivityPublicationIssue } from '@sistemazero/core/activity-library'
 import type { PintaPaletteHead } from '@sistemazero/core/creations/pinta-palette-writer'
 import { DomainError } from '@sistemazero/core/errors'
@@ -51,6 +52,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   CANONICAL_RETIREMENT_UNAVAILABLE: 503,
   ...SCHOLARSHIP_ERROR_STATUS,
   ...HELP_ERROR_STATUS,
+  ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,

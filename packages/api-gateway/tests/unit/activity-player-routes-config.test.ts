@@ -1,0 +1,82 @@
+import { expect, test } from 'bun:test'
+import config from '../../gateway.config'
+import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
+import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+
+const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+const ID = '11111111-1111-4111-8111-111111111111'
+const OTHER = '22222222-2222-4222-8222-222222222222'
+const SHA = 'a'.repeat(64)
+const student = () =>
+  ({
+    kind: 'student',
+    sessionId: crypto.randomUUID(),
+    deviceId: crypto.randomUUID(),
+    grantId: crypto.randomUUID(),
+  }) as const
+const parent = () =>
+  ({ kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1 }) as const
+
+test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora da área dos pais', () => {
+  for (const [method, path, id] of [
+    ['GET', '/members/activity-libraries', 'members-activity-libraries'],
+    ['GET', `/members/activity-libraries/${ID}/activities`, 'members-activity-library-activities'],
+    ['GET', `/members/activities/${ID}/revisions/${OTHER}`, 'members-activity-revision'],
+    ['GET', '/members/activity-attempts', 'members-activity-attempts-list'],
+    ['POST', '/members/activity-attempts', 'members-activity-attempts-start'],
+    ['GET', `/members/activity-attempts/${ID}`, 'members-activity-attempt'],
+    ['POST', `/members/activity-attempts/${ID}/complete`, 'members-activity-attempt-action'],
+    ['POST', `/members/activity-attempts/${ID}/verifications`, 'members-activity-attempt-action'],
+    [
+      'GET',
+      `/members/activity-attempts/${ID}/projects/${OTHER}`,
+      'members-activity-attempt-project',
+    ],
+    [
+      'GET',
+      `/members/activity-attempts/${ID}/projects/${OTHER}/key/${SHA}`,
+      'members-activity-attempt-project-key',
+    ],
+    [
+      'POST',
+      `/members/activity-attempts/${ID}/projects/${OTHER}`,
+      'members-activity-attempt-project-commit',
+    ],
+    ['GET', `/members/activity-attempts/${ID}/materials/m-1`, 'members-activity-attempt-material'],
+    ['POST', '/members/journey-executions', 'members-journey-executions-resolve'],
+    ['GET', `/members/journey-executions/${ID}`, 'members-journey-execution'],
+    ['GET', '/members/shared-learning-sessions/mine', 'members-shared-learning-mine'],
+    ['POST', `/members/shared-learning-sessions/${ID}/join`, 'members-shared-learning-join'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route?.id).toBe(id)
+    expect(route?.service).toBe('members')
+    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.authorize).toEqual({ statuses: ['active'] })
+    if (method === 'POST') expect(route?.maxBodyBytes).toBeGreaterThan(0)
+    expect(kidsMayAccess(student(), path, method, ID)).toBe(true)
+  }
+  // Só a conferência leva o texto do projeto; o resto é comando pequeno.
+  expect(
+    registry.resolve('POST', '/members/activity-attempts', 'v1')?.route.maxBodyBytes,
+  ).toBeLessThanOrEqual(8 * 1024)
+  expect(registry.resolve('DELETE', `/members/activity-attempts/${ID}`, 'v1')).toBeUndefined()
+})
+
+test('dupla: o responsável monta e retira com auditoria; a criança não alcança essas rotas', () => {
+  for (const [method, path] of [
+    ['GET', `/members/parents/shared-learning-options?profileIds=${ID},${OTHER}`],
+    ['POST', '/members/parents/shared-learning-sessions'],
+    ['POST', `/members/parents/shared-learning-sessions/${ID}/participants/${OTHER}/withdraw`],
+    ['GET', `/members/parents/children/${ID}/shared-learning-sessions`],
+  ] as const) {
+    const bare = path.split('?')[0] ?? path
+    const route = registry.resolve(method, bare, 'v1')?.route
+    expect(route?.service).toBe('members')
+    expect(route?.authorize).toEqual({ statuses: ['active'] })
+    if (method === 'POST') expect(route?.audit).toBeDefined()
+    expect(kidsMayAccess(parent(), bare, method, ID)).toBe(true)
+    expect(kidsMayAccess(student(), bare, method, ID)).toBe(false)
+  }
+})

@@ -3,7 +3,13 @@
 ## Avisos sem relatos protegidos (03/12/2026)
 
 `HubMyModerationView` exige reportsState=protected_hold e reports vazio. `ModerationNotices` recusa resposta antiga que contenha relatos e mostra somente remoções próprias, motivos públicos e recursos. Não exibe desfecho/texto/contagem de denúncias nem botão por mera existência de relato. O estado é genérico do serviço legado; não revela situação individual.
+## Player de atividades (P1-11, 03/12/2026)
 
+- `components/activity-library/`: `activity-player.tsx` (etapas, estados, faltas, concluir),
+  `activity-player-api.tsx` (cliente do BFF; `.tsx` por causa do export `./components/*`) e
+  `activity-studio-workspace.tsx` (Estúdio real com persistência pelo BFF e revisão esperada;
+  player isolado no jogar). Sem XP, posto ou ranking na tela. Pinta, Molda e Pensa ainda não
+  abrem (aviso na etapa).
 
 ## Ajuda roteada e canal do atendimento (P1-14, 02/12/2026)
 
