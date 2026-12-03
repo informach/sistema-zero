@@ -75,6 +75,9 @@ export const WORLD_3D_LIFECYCLE: RuntimeLifecycleContract = {
   // mas o mundo (terreno, cidade, natureza) NÃO é reconstruído e o projeto NÃO roda de novo. O
   // contexto da execução segue o mesmo: os listeners e laços da partida continuam valendo.
   restartMethod: 'restart',
+  // Pausa de quem hospeda (separada da pausa da criança): solta as teclas e congela o mundo.
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
   disposeMethod: 'disposeAll',
 }
 
