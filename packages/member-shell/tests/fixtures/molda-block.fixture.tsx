@@ -158,7 +158,7 @@ const ROTA = `/api/members/lessons/${AULA}/blocks/${BLOCO}/molda-submission`
 
 type Pedido = { url: string; method: string; body: unknown }
 let pedidos: Pedido[] = []
-let respostas: Record<string, () => Response> = {}
+let respostas: Record<string, () => Response | Promise<Response>> = {}
 
 beforeEach(() => {
   bancos.clear()
@@ -215,7 +215,7 @@ async function montar(options: {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  const player = {
+  let player = {
     lessonId: AULA,
     courseSlug: 'curso',
     viewerWatermark: null,
@@ -223,24 +223,31 @@ async function montar(options: {
     refreshAfterStudio: refresh,
     ...options.player,
   }
+  const render = () => (
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      <LessonPlayerProvider value={player as never}>
+        <MoldaBlockView
+          blockId={BLOCO}
+          content={(options.content ?? conteudo()) as never}
+          moldaState={(options.moldaState ?? null) as never}
+        />
+      </LessonPlayerProvider>
+    </LessonCopyProvider>
+  )
+  const updatePlayer = async (next: Record<string, unknown>) => {
+    player = { ...player, ...next }
+    await act(async () => {
+      root.render(render())
+    })
+  }
   await act(async () => {
-    root.render(
-      <LessonCopyProvider value={KIDS_LESSON_COPY}>
-        <LessonPlayerProvider value={player as never}>
-          <MoldaBlockView
-            blockId={BLOCO}
-            content={(options.content ?? conteudo()) as never}
-            moldaState={(options.moldaState ?? null) as never}
-          />
-        </LessonPlayerProvider>
-      </LessonCopyProvider>,
-    )
+    root.render(render())
   })
   cleanup = async () => {
     await act(async () => root.unmount())
     container.remove()
   }
-  return { container, refresh }
+  return { container, refresh, updatePlayer }
 }
 
 const oficina = (container: HTMLElement) =>
@@ -783,4 +790,28 @@ test('modelo de uma versão mais nova: oferece atualizar a página primeiro e ex
     true,
   )
   expect(gravacoesForcadas).toBe(0)
+})
+
+test.each([
+  'alvo',
+  'sessão',
+] as const)('ACK tardio de entrega não altera a nova instância após troca de %s', async (change) => {
+  bancos.set(NS, modelo('modelo-da-criança-anterior'))
+  const response = Promise.withResolvers<Response>()
+  respostas[`POST ${ROTA}`] = () => response.promise
+  const { container, refresh, updatePlayer } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  await enviar(container)
+  await esperar(() => pedidos.some((item) => item.method === 'POST'))
+  if (change === 'alvo') await updatePlayer({ viewerId: 'outro-perfil' })
+  else
+    await act(async () => {
+      window.dispatchEvent(new Event('sz:session-changed'))
+    })
+  await act(async () => {
+    response.resolve(Response.json({ submittedAt: '2026-12-02T15:00:00Z' }))
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  })
+  expect(refresh).toHaveBeenCalledTimes(0)
+  expect(container.textContent?.includes('Modelo enviado!')).toBe(false)
 })

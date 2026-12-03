@@ -13,8 +13,16 @@ import {
 } from '@sistemazero/core/creations/studio-sealed-writer'
 import { and, eq, sql } from 'drizzle-orm'
 import { StudioSealedWriteError } from '../../../domain/creations/studio-sealed-write'
+import {
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  insertStudioHead,
+  LEGACY_CREATION_STORE,
+  studioHeadConflict,
+} from './creation-sql-store'
 import type { Database } from './db'
-import { accountDeletionFences, studioSealedHeads } from './schema'
+import type { LearningStorageSqlBudget } from './learning-storage-context'
+import { accountDeletionFences } from './schema'
 
 export type StudioSealOwner = StudioSealedTicket['scope']
 type VisibleRow = {
@@ -43,12 +51,17 @@ export function studioHead(
 export async function studioGeneration(
   db: Pick<Database, 'select'>,
   owner: Omit<StudioSealOwner, 'accountId'> & { accountId?: string },
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
 ) {
+  const studioSealedHeads = selection.tables.studioHeads
+  await budget()
   const [entry] = await db
     .select({ generation: studioSealedHeads.generation, accountId: studioSealedHeads.accountId })
     .from(studioSealedHeads)
     .where(
       and(
+        creationStoreSubject(selection, 'studioHeads'),
         eq(studioSealedHeads.userId, owner.userId),
         eq(studioSealedHeads.audience, owner.audience),
         eq(studioSealedHeads.itemId, owner.itemId),
@@ -156,7 +169,11 @@ export function proveStudioSealedParts(proof: StudioSealedCommitProof) {
   return parts
 }
 
-export async function authorizeStudioTransaction(db: Pick<Database, 'execute'>) {
+export async function authorizeStudioTransaction(
+  db: Pick<Database, 'execute'>,
+  budget: LearningStorageSqlBudget = async () => {},
+) {
+  await budget()
   await db.execute(sql`select set_config('members.studio_sealed_writer', 'studio-sealed-v1', true)`)
 }
 
@@ -164,12 +181,12 @@ export async function publishStudioGeneration(
   db: Pick<Database, 'insert'>,
   owner: StudioSealOwner,
   generation: string,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
 ) {
-  await db
-    .insert(studioSealedHeads)
-    .values({ ...owner, generation })
-    .onConflictDoUpdate({
-      target: [studioSealedHeads.userId, studioSealedHeads.audience, studioSealedHeads.itemId],
-      set: { generation },
-    })
+  await budget()
+  await insertStudioHead(db, selection, { ...owner, generation }).onConflictDoUpdate({
+    target: studioHeadConflict(selection),
+    set: { generation },
+  })
 }

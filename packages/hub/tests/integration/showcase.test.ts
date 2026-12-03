@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { z } from 'zod'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import {
@@ -62,7 +63,12 @@ describe('vitrine (Mural dos Criadores)', () => {
   // Criança: token interno (gateway) + nome do PERFIL no header confiável (x-auth-profile-name).
   const child = (id: string) => {
     ctx.members.publicIdentities.set(id, { publicNickname: 'Sofia', publicProfileEnabled: false })
-    return studentHeaders(id, { 'x-internal-token': INTERNAL, 'x-auth-profile-name': 'Sofia' })
+    return studentHeaders(id, {
+      'x-internal-token': INTERNAL,
+      'x-auth-kids-context': 'student',
+      'x-auth-account-id': id,
+      'x-auth-profile-name': 'Sofia',
+    })
   }
 
   test('Mural, comentários e jogo público usam apelido atual mesmo com nome privado no snapshot', async () => {
@@ -117,6 +123,36 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(await unavailable.json()).toMatchObject({ authorDisplayName: 'Criador(a)' })
   })
 
+  test('publicação da aula conserva origem A do envelope com Study B e perfil de UUID igual a A', async () => {
+    const profileId = randomUUID(),
+      authorizer = randomUUID()
+    ctx.members.learnerCreatorsByProfile.set(profileId, profileId)
+    const response = await ctx.app.handle(
+      jsonRequest('POST', '/hub/internal/showcase-thread', {
+        headers: { ...child(profileId), 'x-auth-account-id': authorizer },
+        body: showcaseBody(),
+      }),
+    )
+    expect(response.status).toBe(200)
+    const text = await response.clone().text(),
+      result = z.object({ thread: z.object({ id: z.uuid() }) }).parse(await response.json())
+    expect(ctx.members.eligibilityCalls.at(-1)?.actor).toMatchObject({
+      kind: 'learner_profile',
+      actor: { userId: authorizer, profileId },
+    })
+    expect(ctx.threadRepo.showcaseDeliveries.get(result.thread.id)).toMatchObject({
+      userId: profileId,
+      accountId: profileId,
+    })
+    expect(ctx.members.showcaseNotifications).toMatchObject([
+      { userId: profileId, accountId: profileId },
+    ])
+    // O envelope é privado: a projeção pública nunca leva SID, prova ou origem.
+    expect(text).not.toContain('sessionId')
+    expect(text).not.toContain('creatorAccountSnapshotId')
+    expect(text).not.toContain('learningAuthority')
+  })
+
   test('auto-publica o projeto: visível, autor do header de perfil, conteúdo do members', async () => {
     const res = await ctx.app.handle(
       jsonRequest('POST', '/hub/internal/showcase-thread', {
@@ -151,7 +187,7 @@ describe('vitrine (Mural dos Criadores)', () => {
     // E notificou o members (nível do aluno) com o curso autoritativo da elegibilidade.
     expect(ctx.members.showcaseNotifications.length).toBe(1)
     expect(ctx.members.showcaseNotifications[0]).toMatchObject({
-      courseId: 'curso-1',
+      courseId: '90000000-0000-4000-8000-000000000001',
       audience: 'kids',
     })
   })
@@ -996,73 +1032,13 @@ describe('vitrine (Mural dos Criadores)', () => {
     })
   })
 
-  // ── showcase-by-authors (S2S members→hub, HMAC — report dos pais) ──
-
-  describe('showcase-by-authors (rota interna HMAC)', () => {
-    const PATH = '/hub/internal/showcase-by-authors'
-    const signedRequest = (bodyStr: string, secret = 'test-gateway-hmac-secret-0001') => {
-      const ts = Math.floor(Date.now() / 1000)
-      const sig = signHmac(
-        secret,
-        canonicalHmacMessage({ method: 'POST', path: PATH, body: bodyStr }),
-        ts,
-      )
-      return new Request(`http://local${PATH}`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${sig}` },
-        body: bodyStr,
-      })
-    }
-
-    test('devolve SÓ os posts dos autores pedidos na janela; sem HMAC → 401', async () => {
-      const kidA = randomUUID()
-      const kidB = randomUUID()
-      for (const kid of [kidA, kidB]) {
-        ctx.members.communitiesByUser.set(kid, new Set(['estudio-completo']))
-        const res = await publishStudioRequest(
-          ctx.app,
-          jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
-            headers: child(kid),
-            body: standaloneBody(),
-          }),
-        )
-        expect(res.status).toBe(200)
-      }
-
-      const from = new Date(Date.now() - 3_600_000).toISOString()
-      const to = new Date(Date.now() + 3_600_000).toISOString()
-      const ok = await ctx.app.handle(
-        signedRequest(JSON.stringify({ authorIds: [kidA], from, to })),
-      )
-      expect(ok.status).toBe(200)
-      const { items } = (await ok.json()) as {
-        items: { authorId: string; title: string; playId: string | null }[]
-      }
-      expect(items.length).toBe(1)
-      expect(items[0]?.authorId).toBe(kidA)
-      expect(items[0]?.playId).toBeTruthy()
-
-      // Fora da janela → vazio.
-      const past = await ctx.app.handle(
-        signedRequest(
-          JSON.stringify({
-            authorIds: [kidA],
-            from: new Date(Date.now() - 7_200_000).toISOString(),
-            to: new Date(Date.now() - 3_600_000).toISOString(),
-          }),
-        ),
-      )
-      expect(((await past.json()) as { items: unknown[] }).items.length).toBe(0)
-
-      // Assinatura errada → 401 (a rota NUNCA aceita chamada sem HMAC válido).
-      const bad = await ctx.app.handle(
-        signedRequest(JSON.stringify({ authorIds: [kidA], from, to }), 'segredo-errado-123456'),
-      )
-      expect(bad.status).toBe(401)
-    })
+  test('agregado privado antigo por authorIds foi retirado mesmo com HMAC válido', async () => {
+    const path = '/hub/internal/showcase-by-authors', body = JSON.stringify({ authorIds: [randomUUID()], from: new Date(Date.now()-1000).toISOString(), to: new Date().toISOString() })
+    const ts = Math.floor(Date.now()/1000), signature = signHmac('test-gateway-hmac-secret-0001', canonicalHmacMessage({ method: 'POST', path, body }), ts)
+    const response = await ctx.app.handle(new Request(`http://local${path}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-signature': `t=${ts},v1=${signature}` }, body }))
+    expect(response.status).toBe(404)
+    expect(await response.json()).not.toHaveProperty('items')
   })
-
-  // ── Retenção pós-cursos (07/2026): notify standalone + marcos de plays + play-check ──
 
   describe('gamificação do standalone (retenção pós-cursos)', () => {
     const flush = () => new Promise((r) => setTimeout(r, 0))

@@ -39,6 +39,8 @@ const attachmentsFor = (map: AttachmentMap | undefined, id: string): AttachmentV
   (map?.get(id) ?? []).map(toAttachmentView)
 
 export interface ThreadView {
+  isOwn: boolean
+  authorKind: 'adult_account'|'learner_profile'|'unknown'
   id: string
   version: number
   channelId: string
@@ -80,6 +82,8 @@ export interface ThreadView {
 }
 
 export interface CommentView {
+  isOwn: boolean
+  authorKind: 'adult_account'|'learner_profile'|'unknown'
   id: string
   version: number
   threadId: string
@@ -110,6 +114,8 @@ export function toThreadView(
   attachments: AttachmentView[] = [],
 ): ThreadView {
   return {
+    isOwn:t.viewerOwns===true,
+    authorKind:t.authorSubject?.subjectKind??'unknown',
     id: t.id,
     version: t.version,
     channelId: t.channelId,
@@ -146,6 +152,8 @@ export function toCommentView(
   attachments: AttachmentView[] = [],
 ): CommentView {
   return {
+    isOwn:c.viewerOwns===true,
+    authorKind:c.authorSubject?.subjectKind??'unknown',
     id: c.id,
     version: c.version,
     threadId: c.threadId,

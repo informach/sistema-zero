@@ -1,3 +1,9 @@
+import type {
+  NumberedCreationAcceptance,
+  NumberedCreationAck,
+  NumberedCreationProof,
+  NumberedCreationTicket,
+} from '@sistemazero/core/creations/numbered-intent'
 import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import type {
   PintaPaletteBase,
@@ -26,6 +32,7 @@ import type {
 
 /** Metadados que o cliente manda ao reservar um upload (o `updatedAt` é o do item). */
 export interface CreationUploadInput {
+  numberedIntent?: NumberedCreationAcceptance
   userId: string
   accountId: string
   tool: CreationTool
@@ -72,6 +79,8 @@ export type CreationUploadReservation =
   | {
       ok: true
       revision: number
+      numberedTicket?: NumberedCreationTicket
+      numberedTicketHash?: string
       missingParts: CreationPartRef[]
       inventoryFloor?: number
       paletteTicket?: PintaPaletteTicket
@@ -120,6 +129,8 @@ export type CreationCommitResult =
       alreadyCommitted: false
       previousStorageRef: string | null
       releasedPartRefs: CreationPartRef[]
+      numberedItem?: CreationSummary
+      numberedAck?: NumberedCreationAck
       paletteHead?: PintaPaletteHead
       paletteItem?: CreationSummary
       studioSeal?: StudioSealedCommitResult
@@ -130,6 +141,8 @@ export type CreationCommitResult =
       alreadyCommitted: true
       previousStorageRef: null
       releasedPartRefs: []
+      numberedItem?: CreationSummary
+      numberedAck?: NumberedCreationAck
       paletteHead?: PintaPaletteHead
       paletteItem?: CreationSummary
       studioSeal?: StudioSealedCommitResult
@@ -150,6 +163,8 @@ export type CreationDeleteResult =
       storageRef: string | null
       partRefs: CreationPartRef[]
       revision: number
+      numberedItem?: CreationSummary
+      numberedAck?: NumberedCreationAck
       paletteHead?: PintaPaletteHead
       studioHead?: StudioSealedHead
     }
@@ -218,6 +233,7 @@ export interface CreationsRepository {
     uploadedParts?: readonly string[]
     verifiedPartHashes?: readonly string[]
     verifiedFormatVersion?: number
+    numberedProof?: NumberedCreationProof
     paletteProof?: PintaPaletteCommitProof & { accountId: string }
     studioProof?: StudioSealedCommitProof
     pintaLessonProof?: PintaLessonDraftSealProof

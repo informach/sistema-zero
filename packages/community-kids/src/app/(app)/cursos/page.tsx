@@ -1,3 +1,5 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import {
   isKidsStaffPreview,
   kidsJourneyAccess,
@@ -25,6 +27,12 @@ export const dynamic = 'force-dynamic'
 
 /** Map and trails read the canonical published view; curricular counters remain separate. */
 export default async function CatalogPage() {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const [{ status, body }, gamification, studioRes, mineRes, unlocksRes] = await Promise.all([
     listCatalog(),
     getGamificationReadonly(),
@@ -33,7 +41,7 @@ export default async function CatalogPage() {
     checkStudioAccessReadonly().catch(() => null),
     // O progresso das aventuras (aulas feitas) mora em "Meus cursos"; o catálogo é vitrine.
     // Best-effort: sem ele, o cartão cai no "Liberado" + "Acessar aventura".
-    listMyCourses().catch(() => null),
+    Promise.resolve(collection),
     // Os blocos conquistados: sem nenhum, o Estúdio livre está trancado e o atalho some.
     getStudioUnlocksReadonly().catch(() => null),
   ])
@@ -61,7 +69,7 @@ export default async function CatalogPage() {
       <KidsCreatorCatalog
         view={journey.curriculum}
         courses={courses}
-        mine={mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []}
+        mine={mineRes?.status === 200 ? nativeCourses : []}
       />
     )
   const completionByLevel = tierCompletionByLevel(courses, journey)
@@ -90,7 +98,7 @@ export default async function CatalogPage() {
     })
     const trilha = completionByLevel[level]
     const mine = new Map(
-      (mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []).map((c) => [c.courseSlug, c]),
+      (mineRes?.status === 200 ? nativeCourses : []).map((c) => [c.courseSlug, c]),
     )
     const titleBySlug = new Map(courses.map((c) => [c.courseSlug, c.title]))
 

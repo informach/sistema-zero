@@ -1,6 +1,8 @@
+import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 import type { Thread } from '../thread/thread'
 
 export interface StudioReservationInput {
+  learningAuthority?: LearningPublicationAuthority
   id: string
   scopeKey: string
   idempotencyKey: string

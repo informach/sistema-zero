@@ -383,6 +383,8 @@ export function createGatewayModule(session: SessionModule) {
         },
         body: opts.body === undefined ? undefined : rawBody,
         cache: 'no-store',
+        // The signature and private actor belong only to this configured origin.
+        redirect: 'error',
         signal: AbortSignal.any([
           AbortSignal.timeout(GATEWAY_TIMEOUT_MS),
           ...(opts.signal ? [opts.signal] : []),

@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import { ADULT_REMOVAL_RETENTION_POLICIES } from '@sistemazero/core/account-removal/peer'
 import {
   AdultRemovalPurposeRequestSchema,
   canonicalAdultRemovalPurpose,
@@ -189,9 +190,18 @@ describe.skipIf(!databaseUrl)('par Hub da remoção adulta V2 (PostgreSQL)', () 
         expectedPurposeHash: '1'.repeat(64),
       },
       receipt = await peer().purge(command)
-    expect(receipt.policy).toBe('hub-adult-namespace-v2')
-    expect(receipt.deleted).toEqual({ appeals: 1 })
+    expect(receipt.policy).toBe('hub-adult-namespace-v3')
+    expect(receipt.deleted).toEqual({
+      appeals: 1,
+      native_reactions: 0,
+      native_read_state: 0,
+      native_mutes_bans: 0,
+      general_moderation_seen: 0,
+    })
     expect(receipt.retained).toEqual({
+      ...Object.fromEntries(
+        Object.keys(ADULT_REMOVAL_RETENTION_POLICIES.hub.dispositions).map((key) => [key, 0]),
+      ),
       ambiguous_reactions: 2,
       ambiguous_read_state: 2,
       ambiguous_mutes_bans: 0,

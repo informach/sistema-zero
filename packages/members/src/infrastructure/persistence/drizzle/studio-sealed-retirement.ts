@@ -8,7 +8,14 @@ import type { StudioSealedTicket } from '@sistemazero/core/creations/studio-seal
 import { and, eq, isNull, lt, lte, notExists, or, sql } from 'drizzle-orm'
 import { type CreationPartRef, isCreationPartHash } from '../../../domain/creations/creation'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import {
+  type CreationSqlStoreSelection,
+  creationProtocolObjectKey,
+  insertStudioObjects,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
+import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { creations, studioSealedObjects } from './schema'
 import type { StudioSealOwner } from './studio-sealed-write-state'
 
@@ -16,13 +23,18 @@ const GRACE_MS = 20 * 60_000
 type Insert = Pick<Database, 'insert'>
 
 /** Register both physical names before an uploader can receive a presign. */
-export async function trackStudioSeal(tx: Insert, ticket: StudioSealedTicket) {
+export async function trackStudioSeal(
+  tx: Insert,
+  ticket: StudioSealedTicket,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
+) {
   const { scope, nonce } = ticket
   const notBefore = new Date(Date.parse(ticket.expiresAt) + GRACE_MS)
   const record = (stage: 'upload' | 'sealed', hash?: string) => ({
     ...scope,
     id: randomUUID(),
-    objectKey: studioSealedBlobKey(scope, nonce, stage, hash),
+    objectKey: creationProtocolObjectKey(selection, studioSealedBlobKey(scope, nonce, stage, hash)),
     notBefore,
     ...(stage === 'sealed' && hash ? { partNonce: nonce, partHash: hash } : {}),
   })
@@ -32,7 +44,8 @@ export async function trackStudioSeal(tx: Insert, ticket: StudioSealedTicket) {
     if (part.source === 'upload') names.push(record('upload', part.hash))
     names.push(record('sealed', part.hash))
   }
-  await tx.insert(studioSealedObjects).values(names)
+  await budget()
+  await insertStudioObjects(tx, selection, names)
 }
 
 /** Delay release of superseded keys beyond their last GET and any old numbered PUT. */
@@ -42,9 +55,16 @@ export async function retireStudioRevision(
   previous: { storageRef: string | null; revision: number; parts: CreationPartRef[] },
   retained: readonly CreationPartRef[],
   notBefore: Date,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+  budget: LearningStorageSqlBudget = async () => {},
 ) {
+  const studioSealedObjects = selection.tables.studioObjects
   const locator = { ...owner, tool: 'studio' as const }
-  const keep = new Set(retained.map((part) => resolveCreationPartKey(locator, part)))
+  const keep = new Set(
+    retained.map((part) =>
+      creationProtocolObjectKey(selection, resolveCreationPartKey(locator, part)),
+    ),
+  )
   const records: (typeof studioSealedObjects.$inferInsert)[] = []
   const eligibility = new Date(Math.max(notBefore.getTime(), Date.now()) + GRACE_MS)
   const entry = (objectKey: string) => ({
@@ -54,22 +74,22 @@ export async function retireStudioRevision(
     notBefore: eligibility,
   })
   // Newly sealed pointers are always registered already. Accept the old key only at its exact locator.
-  const legacyMain = creationStorageKey(
-    owner.userId,
-    'studio',
-    owner.itemId,
-    previous.revision,
-    owner.audience,
-  )
-  if (
-    previous.storageRef === legacyMain ||
-    previous.storageRef?.startsWith(legacyMain.slice(0, legacyMain.lastIndexOf('/') + 1) + 'seals/')
-  ) {
-    records.push(entry(previous.storageRef))
+  if (previous.storageRef !== null) {
+    const legacyMain = creationProtocolObjectKey(
+      selection,
+      creationStorageKey(owner.userId, 'studio', owner.itemId, previous.revision, owner.audience),
+    )
+    if (
+      previous.storageRef === legacyMain ||
+      previous.storageRef.startsWith(
+        `${legacyMain.slice(0, legacyMain.lastIndexOf('/') + 1)}seals/`,
+      )
+    )
+      records.push(entry(previous.storageRef))
   }
   for (const part of previous.parts) {
     if (!isCreationPartHash(part.hash)) continue
-    const objectKey = resolveCreationPartKey(locator, part)
+    const objectKey = creationProtocolObjectKey(selection, resolveCreationPartKey(locator, part))
     if (keep.has(objectKey)) continue
     records.push(
       'rev' in part
@@ -78,13 +98,11 @@ export async function retireStudioRevision(
     )
   }
   if (records.length) {
-    await tx
-      .insert(studioSealedObjects)
-      .values(records)
-      .onConflictDoUpdate({
-        target: studioSealedObjects.objectKey,
-        set: { notBefore: sql`greatest(${studioSealedObjects.notBefore}, excluded.not_before)` },
-      })
+    await budget()
+    await insertStudioObjects(tx, selection, records).onConflictDoUpdate({
+      target: studioSealedObjects.objectKey,
+      set: { notBefore: sql`greatest(${studioSealedObjects.notBefore}, excluded.not_before)` },
+    })
   }
 }
 

@@ -26,6 +26,7 @@ import {
   profiles,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { activateEmptyConversations } from './support/activate-empty-conversations'
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 /** Contrato de aceite da P1-02: o resultado observável de cada cenário obrigatório. */
@@ -172,6 +173,9 @@ function probe(stack: P102Stack): ProbeP102 {
         actor = { userId: operator.userId, sessionId: operator.sessionId },
         target = { kind: 'adult_account', accountId: home.principalId } as const
       const repos = stack.removalRepositories
+      // The peer erases canonical conversations only. Exercise the real cutover rather than
+      // retrying an unavailable legacy source or bypassing its operational guard.
+      await activateEmptyConversations(stack, operator)
       const inventory = await repos.preflight.read(
         AdultRemovalPreflightRequestSchema.parse({
           purpose: 'adult_removal_preflight',

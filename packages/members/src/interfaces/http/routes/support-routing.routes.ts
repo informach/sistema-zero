@@ -1,9 +1,5 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
-import {
-  INSTITUTION_LINKS_HEADER,
-  parseInstitutionLinksHeader,
-} from '@sistemazero/core/institutions'
 import { Elysia, t } from 'elysia'
 import type { GuardianHelpService } from '../../../application/support-routing/guardian-help.service'
 import type {
@@ -20,6 +16,7 @@ import {
 } from '../auth'
 import type { LearnerSubjectFactory } from '../learner-subject'
 import { resolveParentActor } from '../parent-actor'
+import { staffConversationActor } from './canonical-conversation.routes'
 
 export interface SupportRoutingRoutesDeps {
   helpRequests: HelpRequestService
@@ -36,8 +33,8 @@ const Uuid = t.String({ format: 'uuid' })
 const Body = t.Unknown()
 
 /**
- * Entrada da criança: identidade dos cabeçalhos confiáveis da borda e, como candidatos de vínculo,
- * só os vínculos de aluno do token. O corpo nunca informa perfil, família, dono ou destino.
+ * Entrada da criança: identidade dos cabeçalhos confiáveis da borda. Os vínculos são lidos no Auth.
+ * O corpo nunca informa perfil, família, dono ou destino.
  */
 function learnerInput(headers: Headers, subject: LearnerSubjectFactory): HelpLearnerInput {
   return {
@@ -47,9 +44,6 @@ function learnerInput(headers: Headers, subject: LearnerSubjectFactory): HelpLea
       accountId: resolveAccountId(headers),
       privileged: isPrivilegedActor(headers),
     },
-    claimedInstitutionIds: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER])
-      .filter((claim) => claim.r === 'aluno')
-      .map((claim) => claim.i),
   }
 }
 
@@ -158,13 +152,13 @@ export function supportRoutingRoutes(deps: SupportRoutingRoutesDeps) {
         '/members/admin/teacher-threads/:id/route',
         ({ headers, params }) => {
           requireAdmin(headers, deps.requireAdminEnabled)
-          return deps.helpRoutingStaff.route(params.id)
+          return deps.helpRoutingStaff.route(staffConversationActor(headers), params.id)
         },
         { params: t.Object({ id: Uuid }) },
       )
       .get('/members/admin/help-routing/summary', ({ headers }) => {
         requireAdmin(headers, deps.requireAdminEnabled)
-        return deps.helpRoutingStaff.summary()
+        return deps.helpRoutingStaff.summary(staffConversationActor(headers))
       })
   )
 }

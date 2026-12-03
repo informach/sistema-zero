@@ -134,7 +134,9 @@ async function lockPolicy(tx: Transaction, exclusive = false) {
 async function readPolicy(
   tx: Transaction,
   allowInitializing = false,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<KidsJourneyPolicyRecord> {
+  await beforeSql()
   const [row] = await tx.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
   if (!row) throw new KidsJourneyUnavailableError()
   if (
@@ -154,7 +156,7 @@ async function readPolicy(
   }
 }
 
-async function readCatalog(tx: Transaction): Promise<KidsJourneyCatalogCourse[]> {
+async function readCatalog(tx: Transaction, beforeSql: () => Promise<void> = async () => {}): Promise<KidsJourneyCatalogCourse[]> {
   const showcase = tx
     .select({ id: activeLessonBlocks.id })
     .from(lessons)
@@ -168,6 +170,7 @@ async function readCatalog(tx: Transaction): Promise<KidsJourneyCatalogCourse[]>
         lessonContentAvailable(lessons.id),
       ),
     )
+  await beforeSql()
   const rows = await tx
     .select({
       id: courses.id,
@@ -200,15 +203,18 @@ async function readCatalog(tx: Transaction): Promise<KidsJourneyCatalogCourse[]>
 async function readOwnedEarned(
   tx: Transaction,
   owners: readonly KidsJourneyOwner[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<Map<string, KidsJourneyEarned>> {
   if (!owners.length) return new Map()
   const ids = owners.map((owner) => owner.userId)
+  await beforeSql()
   const bindings = await tx
     .select({ userId: gamificationProfiles.userId, accountId: gamificationProfiles.accountId })
     .from(gamificationProfiles)
     .where(
       and(inArray(gamificationProfiles.userId, ids), eq(gamificationProfiles.audience, 'kids')),
     )
+  await beforeSql()
   const earnedRows = await tx
     .select()
     .from(kidsJourneyEarned)
@@ -218,6 +224,7 @@ async function readOwnedEarned(
   const courseGrants = await listCreatorCourseGrants(
     tx,
     owners.map((owner) => ({ ...owner, audience: 'kids' })),
+    beforeSql,
   )
   for (const owner of owners) {
     const binding = bindingById.get(owner.userId)
@@ -251,14 +258,17 @@ async function readProfiles(
   tx: Transaction,
   owners: readonly KidsJourneyOwner[],
   catalog: readonly KidsJourneyCatalogCourse[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<KidsJourneySnapshot['profiles']> {
   if (!owners.length) return new Map()
   const ids = owners.map((owner) => owner.userId)
-  const earnedById = await readOwnedEarned(tx, owners)
+  const earnedById = await readOwnedEarned(tx, owners, beforeSql)
   const masteryFacts = await readMasteryJourneyFacts(
     tx,
     owners.map((owner) => ({ ...owner, audience: 'kids' })),
+    beforeSql,
   )
+  await beforeSql()
   const rows = await tx
     .select({
       userId: xpEvents.userId,
@@ -298,6 +308,7 @@ async function readProfiles(
 export async function readKidsJourneySnapshot(
   tx: Transaction,
   owners: readonly KidsJourneyOwner[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<KidsJourneySnapshot> {
   const unique = new Map<string, KidsJourneyOwner>()
   for (const input of owners) {
@@ -307,9 +318,9 @@ export async function readKidsJourneySnapshot(
       throw new Error('Conflicting Kids journey owners')
     unique.set(owner.userId, owner)
   }
-  const policy = await readPolicy(tx)
-  const catalog = await readCatalog(tx)
-  return { policy, catalog, profiles: await readProfiles(tx, [...unique.values()], catalog) }
+  const policy = await readPolicy(tx, false, beforeSql)
+  const catalog = await readCatalog(tx, beforeSql)
+  return { policy, catalog, profiles: await readProfiles(tx, [...unique.values()], catalog, beforeSql) }
 }
 
 async function saveEarned(

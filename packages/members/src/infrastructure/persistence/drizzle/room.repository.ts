@@ -7,10 +7,13 @@ import type { Database } from './db'
 import { roomInventory, roomState } from './schema'
 
 export class DrizzleRoomRepository implements RoomRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Pick<Database, 'select' | 'insert'>,
+    private readonly beforeSql: () => Promise<void> = async () => {},
+  ) {}
 
   async getState(userId: string, audience: CourseAudience): Promise<RoomState | null> {
-    const row = await readRoomConfiguration(this.db, userId, audience)
+    const row = await readRoomConfiguration(this.db, userId, audience, this.beforeSql)
     return row?.state ?? null
   }
 
@@ -21,6 +24,7 @@ export class DrizzleRoomRepository implements RoomRepository {
     state: RoomState,
     now: Date,
   ): Promise<void> {
+    await this.beforeSql()
     await this.db
       .insert(roomState)
       .values({
@@ -40,7 +44,7 @@ export class DrizzleRoomRepository implements RoomRepository {
   }
 
   async listInventory(userId: string, audience: CourseAudience): Promise<string[]> {
-    return readRoomInventory(this.db, userId, audience)
+    return readRoomInventory(this.db, userId, audience, this.beforeSql)
   }
 
   async addToInventory(
@@ -49,6 +53,7 @@ export class DrizzleRoomRepository implements RoomRepository {
     itemId: string,
     now: Date,
   ): Promise<{ added: boolean }> {
+    await this.beforeSql()
     const inserted = await this.db
       .insert(roomInventory)
       .values({ id: randomUUID(), userId, audience, itemId, acquiredAt: now })

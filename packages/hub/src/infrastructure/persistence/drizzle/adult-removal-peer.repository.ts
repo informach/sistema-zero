@@ -9,17 +9,23 @@ import {
   canonicalAdultRemovalPeerRequest,
 } from '@sistemazero/core/account-removal/peer'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, type SQL, sql } from 'drizzle-orm'
+import { and, eq, isNull, type SQL, sql } from 'drizzle-orm'
 import type { PgTable } from 'drizzle-orm/pg-core'
 import {
   AdultRemovalPeerConflictError,
   type AdultRemovalPeerRepository,
 } from '../../../domain/account-removal/adult-removal'
+import {
+  readAdultHubNativeInventory,
+  unclassifiedHubTarget,
+} from './adult-removal-native-inventory'
 import type { Database } from './db'
+import { lockLearningSubject } from './learning-subject-lock'
 import {
   adultRemovalPeerReceipts,
   appeals,
   comments,
+  generalModerationSeen,
   moderationSeen,
   mutesBans,
   reactions,
@@ -27,36 +33,78 @@ import {
   threads,
 } from './schema'
 
-export const HUB_ADULT_NAMESPACE_POLICY = 'hub-adult-namespace-v2'
+export const HUB_ADULT_NAMESPACE_POLICY = 'hub-adult-namespace-v3'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 
 /**
- * Namespace adulto no Hub: appeals têm snapshot histórico de audiência próprio.
- * Outros fatos não têm namespace imutável do sujeito. O catálogo atual não o prova:
- * preservar e contar ambiguidade, inclusive quando o perfil Kids tem UUID igual.
- * A destinação desses resíduos precisa de revisão antes da finalização (046003).
+ * Interações tipadas usam o namespace persistido; conteúdo nativo é inventariado,
+ * sem declarar limpeza externa. O legado sem vínculo continua ambíguo. A audiência
+ * atual do catálogo e o UUID da conta criadora não classificam o sujeito.
  */
 const DELETE_STEPS: Step[] = [
   {
+    key: 'native_reactions',
+    table: reactions,
+    where: (a) => and(eq(reactions.userId, a), eq(reactions.subjectKind, 'adult_account')),
+  },
+  {
+    key: 'native_read_state',
+    table: readState,
+    where: (a) => and(eq(readState.userId, a), eq(readState.subjectKind, 'adult_account')),
+  },
+  {
+    key: 'native_mutes_bans',
+    table: mutesBans,
+    where: (a) => and(eq(mutesBans.userId, a), eq(mutesBans.subjectKind, 'adult_account')),
+  },
+  {
+    key: 'general_moderation_seen',
+    table: generalModerationSeen,
+    where: (a) =>
+      and(
+        eq(generalModerationSeen.subjectId, a),
+        eq(generalModerationSeen.subjectKind, 'adult_account'),
+      ),
+  },
+  {
     key: 'appeals',
     table: appeals,
-    where: (a) => and(eq(appeals.authorId, a), eq(appeals.spaceAudience, 'adult')),
+    where: (a) =>
+      and(
+        eq(appeals.authorId, a),
+        eq(appeals.spaceAudience, 'adult'),
+        unclassifiedHubTarget('appeal', sql`${appeals.id}`, a),
+      ),
   },
 ]
 const RETAINED_STEPS: Step[] = [
-  { key: 'ambiguous_reactions', table: reactions, where: (a) => eq(reactions.userId, a) },
-  { key: 'ambiguous_read_state', table: readState, where: (a) => eq(readState.userId, a) },
-  { key: 'ambiguous_mutes_bans', table: mutesBans, where: (a) => eq(mutesBans.userId, a) },
+  {
+    key: 'ambiguous_reactions',
+    table: reactions,
+    where: (a) => and(eq(reactions.userId, a), isNull(reactions.subjectKind)),
+  },
+  {
+    key: 'ambiguous_read_state',
+    table: readState,
+    where: (a) => and(eq(readState.userId, a), isNull(readState.subjectKind)),
+  },
+  {
+    key: 'ambiguous_mutes_bans',
+    table: mutesBans,
+    where: (a) => and(eq(mutesBans.userId, a), isNull(mutesBans.subjectKind)),
+  },
   {
     key: 'ambiguous_threads',
     table: threads,
-    where: (a) => eq(threads.authorId, a),
+    where: (a) =>
+      and(eq(threads.authorId, a), unclassifiedHubTarget('thread', sql`${threads.id}`, a)),
   },
   {
     key: 'ambiguous_comments',
     table: comments,
-    where: (a) => eq(comments.authorId, a),
+    where: (a) =>
+      and(eq(comments.authorId, a), unclassifiedHubTarget('comment', sql`${comments.id}`, a)),
   },
   // Sem espaço/audiência: pode ser do perfil-padrão Kids de UUID igual.
   {
@@ -100,6 +148,9 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-peer:${command.operationId}`},0))`,
       )
+      // Mesmo protocolo dos escritores nativos: sujeito antes de reserva/conteúdo.
+      await lockLearningSubject(tx, command.target)
+      assertPurposeCurrent()
       const [previous] = await tx
         .select()
         .from(adultRemovalPeerReceipts)
@@ -129,6 +180,9 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
           .where(step.where(accountId))
         retained[step.key] = Number(row?.n ?? 0)
       }
+      assertPurposeCurrent()
+      Object.assign(retained, await readAdultHubNativeInventory(tx, accountId))
+      assertPurposeCurrent()
       const completedAt = this.clock()
       if (!Number.isFinite(completedAt.getTime())) throw new Error('Relógio inválido.')
       assertPurposeCurrent()

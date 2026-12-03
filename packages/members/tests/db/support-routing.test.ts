@@ -4,8 +4,22 @@ import {
   GuardianAuthorizationDecisionSchema,
   type GuardianAuthorizationRequest,
 } from '@sistemazero/core/family-identity'
-import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import {
+  type ConversationDeliveryLifecycleRequest,
+  ConversationDeliveryLifecycleSchema,
+  canonicalConversationDeliveryLifecycle,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
 import type { Logger } from '@sistemazero/core/logging'
+import { sha256Hex } from '@sistemazero/core/security'
+import {
+  StaffConversationAuthorizationSchema,
+  type StaffConversationRequest,
+} from '@sistemazero/core/staff'
+import {
+  ProfileAffiliationsRequestSchema,
+  ProfileAffiliationsSnapshotSchema,
+} from '@sistemazero/core/support-routing'
 import { eq, sql } from 'drizzle-orm'
 import { GuardianHelpService } from '../../src/application/support-routing/guardian-help.service'
 import { HelpRequestService } from '../../src/application/support-routing/help-request.service'
@@ -13,21 +27,25 @@ import {
   HelpRoutingCycleService,
   HelpRoutingStaffService,
 } from '../../src/application/support-routing/help-routing-staff.service'
-import { TeacherThreadsService } from '../../src/application/teacher-threads/teacher-threads.service'
 import { LessonNotFoundError } from '../../src/domain/course/course.errors'
+import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type { HelpConversationWriter } from '../../src/domain/ports/support-routing.port'
 import { createProfileAffiliationHttpDirectory } from '../../src/infrastructure/gateways/profile-affiliation-http.gateway'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleGuardianConversationReader } from '../../src/infrastructure/persistence/drizzle/guardian-conversation.reader'
 import {
+  accountDeletionFences,
   helpRequests,
   helpRouteEvents,
   helpRoutes,
-  teacherMessages,
-  teacherThreads,
+  learningConversationMessages as teacherMessages,
+  learningConversations as teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSupportRoutingRepository } from '../../src/infrastructure/persistence/drizzle/support-routing.repository'
-import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
+import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
+import { DrizzleSystemTeamConversationTargetReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-target.reader'
 import { createHelpConversationWriter } from '../../src/infrastructure/support-routing/help-conversation-writer'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const LESSON = randomUUID()
@@ -60,9 +78,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
   () => {
     let database: { connection: DbConnection; close(): Promise<void> }
     let repository: DrizzleSupportRoutingRepository
-    let threads: TeacherThreadsService
     let service: HelpRequestService
     let guardian: GuardianHelpService
+    const staffActor = { userId: randomUUID(), sessionId: randomUUID() }
+    let staffDenied = false
+    const staffAuthority = {
+      async read(request: StaffConversationRequest) {
+        return StaffConversationAuthorizationSchema.parse(
+          staffDenied
+            ? { state: 'denied', request }
+            : {
+                state: 'resolved',
+                request,
+                role: 'staff',
+                userVersion: 1,
+                checkedAt: clock().toISOString(),
+                validUntil: new Date(clock().getTime() + 1000).toISOString(),
+              },
+        )
+      },
+    }
     let staff: HelpRoutingStaffService
     let cycle: HelpRoutingCycleService
     let now = new Date('2027-02-01T13:00:00.000Z')
@@ -74,16 +109,36 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       warn: (message, context) => logs.push(JSON.stringify([message, context])),
       error: (message, context) => logs.push(JSON.stringify([message, context])),
     }
-    // Dublê da rota `/auth/internal/institution-links/check` (o adaptador real a consome).
+    // Dublê do contrato completo de vínculos Auth; o adaptador HTTP e as janelas são reais.
     const activeLinks = new Set<string>()
     let linksDown = false
+    let affiliationLifetime = 1000,
+      originLifetime = 1000,
+      originFamilyDrift = false
     const authChecks: string[] = []
-    const fetchImpl = async (input: string | URL) => {
+    const fetchImpl = async (input: string | URL, init?: RequestInit) => {
       const url = new URL(String(input))
       authChecks.push(url.pathname)
       if (linksDown) return new Response('fora', { status: 503 })
-      const key = `${url.searchParams.get('subjectId')}:${url.searchParams.get('institutionId')}`
-      return Response.json({ active: activeLinks.has(key), links: [] })
+      if (
+        url.pathname !== '/auth/internal/profile-help-affiliations' ||
+        init?.method !== 'POST' ||
+        typeof init.body !== 'string'
+      )
+        throw new Error('Contrato Auth inesperado')
+      const request = ProfileAffiliationsRequestSchema.parse(JSON.parse(init.body))
+      const activeInstitutionIds = [...activeLinks]
+        .filter((key) => key.startsWith(`${request.profileId}:`))
+        .map((key) => key.slice(request.profileId.length + 1))
+        .sort()
+      return Response.json(
+        ProfileAffiliationsSnapshotSchema.parse({
+          request,
+          activeInstitutionIds,
+          checkedAt: clock().toISOString(),
+          validUntil: new Date(clock().getTime() + affiliationLifetime).toISOString(),
+        }),
+      )
     }
     // Dublê da guarda (`/auth/internal/guardian-authorization`), validado pelo Core.
     const guardians = new Map<string, Set<string>>()
@@ -106,21 +161,85 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let writerFailure: 'none' | 'before' | 'after' = 'none'
     let realWriter: HelpConversationWriter
     const writer: HelpConversationWriter = {
-      post: async (request) => {
+      deliver: async (requestId) => {
         if (writerFailure === 'before') throw new Error('Fonte de recados pausada')
-        const conversationId = await realWriter.post(request)
+        const result = await realWriter.deliver(requestId)
         if (writerFailure === 'after') throw new Error('Queda depois de gravar')
-        return conversationId
+        return result
       },
     }
 
-    type Child = { profileId: string; accountId: string; sessionId: string; claims: string[] }
-    const child = (claims: string[] = []): Child => ({
-      profileId: randomUUID(),
-      accountId: randomUUID(),
-      sessionId: randomUUID(),
-      claims,
-    })
+    type Child = {
+      profileId: string
+      accountId: string
+      sessionId: string
+      familyId: string
+      detailsVersion: number
+      authorizerId: string
+      claims: string[]
+    }
+    const children = new Map<string, Child>()
+    const child = (claims: string[] = [], sharedUuid = false): Child => {
+      const accountId = randomUUID()
+      const who = {
+        profileId: sharedUuid ? accountId : randomUUID(),
+        accountId,
+        authorizerId: accountId,
+        detailsVersion: 1,
+        sessionId: randomUUID(),
+        familyId: randomUUID(),
+        claims,
+      }
+      children.set(who.profileId, who)
+      return who
+    }
+    // External Auth lifecycle protocol fixture; actual ledger, locks and cutover stay SQL-native.
+    const lifecycle = {
+      read: async (request: ConversationDeliveryLifecycleRequest) => {
+        const records = request.profileIds.map((profileId) => {
+          const who = children.get(profileId)
+          return {
+            profileId,
+            profile: who
+              ? {
+                  profileId,
+                  creatorAccountSnapshotId: who.accountId,
+                  status: 'active',
+                  admissionState: 'ready',
+                  detailsVersion: who.detailsVersion,
+                  createdAt: '2026-11-29T00:00:00.123456Z',
+                  custody: { kind: 'family_account', familyId: who.familyId },
+                }
+              : null,
+          }
+        })
+        return ConversationDeliveryLifecycleSchema.parse({
+          source: 'auth-conversation-delivery-lifecycle-v1',
+          request,
+          records,
+          checkedAt: now.toISOString(),
+          validUntil: new Date(now.getTime() + 1000).toISOString(),
+          snapshotHash: sha256Hex(canonicalConversationDeliveryLifecycle({ request, records })),
+        })
+      },
+    }
+    const inboxOf = async (profileId: string) => {
+      const inbox = await new DrizzleSystemTeamConversationInboxReader(
+        database.connection.db,
+        clock,
+      ).read(
+        {
+          state: 'resolved',
+          request: { actor: { userId: randomUUID(), sessionId: randomUUID() }, action: 'read' },
+          role: 'staff',
+          userVersion: 1,
+          checkedAt: now.toISOString(),
+          validUntil: new Date(now.getTime() + 1000).toISOString(),
+        },
+        { audience: 'kids', subject: { kind: 'learner_profile', profileId }, limit: 50 },
+      )
+      return inbox.conversations
+    }
     // Dublê da sessão de estudo atestada pelo Auth, validada pelo schema do Core.
     const subjectOf = (who: Child, kind: 'learner' | 'adult' = 'learner') => ({
       preview: false,
@@ -136,14 +255,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
                 scope: {
                   state: 'resolved',
                   actor: {
-                    userId: who.accountId,
+                    userId: who.authorizerId,
                     profileId: who.profileId,
                     sessionId: who.sessionId,
                   },
                   verifiedActor: {
-                    actorId: who.accountId,
+                    actorId: who.authorizerId,
                     sessionId: who.sessionId,
-                    familyId: randomUUID(),
+                    familyId: who.familyId,
                     kind: 'learner',
                     effectiveProfileId: who.profileId,
                     supportCaseId: null,
@@ -163,7 +282,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     })
     const input = (who: Child) => ({
       subject: subjectOf(who),
-      actor: { userId: who.profileId, accountId: who.accountId, privileged: false },
+      actor: { userId: who.profileId, accountId: who.authorizerId, privileged: false },
       claimedInstitutionIds: who.claims,
     })
     const lessonCommand = (
@@ -185,13 +304,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       database.connection.db
         .select()
         .from(teacherThreads)
-        .where(eq(teacherThreads.userId, profileId))
+        .where(eq(teacherThreads.subjectId, profileId))
     const messagesOf = async (profileId: string) =>
       database.connection.db
         .select({ id: teacherMessages.id, body: teacherMessages.body })
         .from(teacherMessages)
-        .innerJoin(teacherThreads, eq(teacherThreads.id, teacherMessages.threadId))
-        .where(eq(teacherThreads.userId, profileId))
+        .innerJoin(teacherThreads, eq(teacherThreads.id, teacherMessages.conversationId))
+        .where(eq(teacherThreads.subjectId, profileId))
     const requestsOf = (profileId: string) =>
       database.connection.db
         .select()
@@ -201,22 +320,45 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
       const db = database.connection.db
-      repository = new DrizzleSupportRoutingRepository(db)
-      threads = new TeacherThreadsService(new DrizzleTeacherThreadRepository(db), clock)
-      realWriter = createHelpConversationWriter({ db, threads })
+      repository = new DrizzleSupportRoutingRepository(db, clock)
+      await activateEmptyConversationSourceFixture(db, clock)
+      realWriter = createHelpConversationWriter({ db, lifecycle, clock })
       service = new HelpRequestService({
         repository,
+        lifecycle,
         affiliations: createProfileAffiliationHttpDirectory({
           baseUrl: 'http://auth.test',
           internalToken: 'token-interno-de-teste-0123',
           fetchImpl,
+          clock,
         }),
         writer,
-        // Dublê da conferência de aula (o método real é `LearningService.helpOrigin`).
+        // Dublê do protocolo do LearningExecution.helpOrigin, nunca aprovação pedagógica ou licença real.
         lessons: {
-          helpOrigin: async (_actor, _subject, lessonId, sectionId) => {
+          helpOrigin: async (_actor, subject, lessonId, sectionId) => {
             if (lessonId !== LESSON || sectionId !== SECTION) throw new LessonNotFoundError()
+            const original = await subject.storage.resolve()
+            if (original.kind !== 'learner_profile') throw new Error('Contexto infantil esperado')
+            const context = LearningStorageContextSchema.parse({
+                ...original,
+                scope: {
+                  ...original.scope,
+                  verifiedActor: {
+                    ...original.scope.verifiedActor,
+                    familyId: originFamilyDrift
+                      ? randomUUID()
+                      : original.scope.verifiedActor.familyId,
+                  },
+                },
+                executionWindow: {
+                  checkedAt: clock().toISOString(),
+                  validUntil: new Date(clock().getTime() + originLifetime).toISOString(),
+                },
+              }),
+              window = captureLearningStorageWindow(context, clock)
             return {
+              context,
+              assertCurrent: window.assertCurrent,
               audience: 'kids' as const,
               courseId: COURSE,
               lessonId,
@@ -235,8 +377,18 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         clock,
         logger,
       })
-      guardian = new GuardianHelpService({ authority, threads, repository, clock })
-      staff = new HelpRoutingStaffService({ repository, clock })
+      guardian = new GuardianHelpService({
+        authority,
+        reader: new DrizzleGuardianConversationReader(db, clock),
+        repository,
+        clock,
+      })
+      staff = new HelpRoutingStaffService({
+        repository,
+        clock,
+        authority: staffAuthority,
+        targets: new DrizzleSystemTeamConversationTargetReader(db, clock),
+      })
       cycle = new HelpRoutingCycleService({ repository, requests: service, clock, logger })
     }, 120_000)
 
@@ -247,8 +399,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeEach(() => {
       activeLinks.clear()
       linksDown = false
+      affiliationLifetime = 1000
+      originLifetime = 1000
+      originFamilyDrift = false
       guardianDown = false
       writerFailure = 'none'
+      staffDenied = false
       authChecks.length = 0
       now = new Date(now.getTime() + 60_000)
     })
@@ -266,7 +422,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         workflowStatus: 'waiting_teacher',
       })
       expect(await messagesOf(kid.profileId)).toHaveLength(1)
-      const view = await staff.route(result.conversationId)
+      const view = await staff.route(staffActor, result.conversationId)
       expect(view.route).toMatchObject({
         owner: { kind: 'platform' },
         reason: 'no_active_affiliation',
@@ -278,20 +434,28 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const [stored] = await requestsOf(kid.profileId)
       expect(stored?.body).toBeNull()
       // Equipe lê o recado na caixa existente (sem terceira caixa).
-      const inbox = await threads.listForAdmin({
-        staffUserId: randomUUID(),
-        audience: 'kids',
-        userIds: [kid.profileId],
-        limit: 50,
-        offset: 0,
-      })
+      const inbox = await inboxOf(kid.profileId)
       expect(inbox.map((row) => row.id)).toEqual([result.conversationId])
+    })
+
+    test('equipe precisa de autoridade própria atual e cabeçalho factual para ler rotas', async () => {
+      const kid = child(),
+        result = await service.request({ ...input(kid), command: generalCommand() })
+      if (result.state !== 'delivered') throw new Error('não entregue')
+      staffDenied = true
+      expect(await failure(staff.route(staffActor, result.conversationId))).toBe('ForbiddenError')
+      expect(await failure(staff.summary(staffActor))).toBe('ForbiddenError')
+      staffDenied = false
+      expect(await failure(staff.route(staffActor, randomUUID()))).toBe('CONTENT_NOT_FOUND')
+      expect((await staff.route(staffActor, result.conversationId)).route?.owner).toEqual({
+        kind: 'platform',
+      })
     })
 
     test('com vínculo e sem principal: fica guardado com a família, sem recado nem equipe', async () => {
       const kid = child([SCHOOL])
       activeLinks.add(`${kid.profileId}:${SCHOOL}`)
-      const before = await staff.summary()
+      const before = await staff.summary(staffActor)
       const result = await service.request({ ...input(kid), command: generalCommand() })
       expect(result).toMatchObject({
         state: 'route_pending',
@@ -299,18 +463,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         version: 1,
       })
       expect(await threadsOf(kid.profileId)).toHaveLength(0)
-      const inbox = await threads.listForAdmin({
-        staffUserId: randomUUID(),
-        userIds: [kid.profileId, kid.accountId],
-        limit: 50,
-        offset: 0,
-      })
+      const inbox = await inboxOf(kid.profileId)
       expect(inbox).toHaveLength(0)
-      const after = await staff.summary()
+      const after = await staff.summary(staffActor)
       expect(after.pending.count).toBe(before.pending.count + 1)
       expect(JSON.stringify(after)).not.toContain(kid.profileId)
       expect(JSON.stringify(after)).not.toContain(BODY_MARKER)
-      expect(authChecks).toEqual(['/auth/internal/institution-links/check'])
+      expect(authChecks).toEqual(['/auth/internal/profile-help-affiliations'])
       const own = await service.listOwn(input(kid))
       expect(own.requests).toHaveLength(1)
       expect(own.requests[0]).toMatchObject({
@@ -345,6 +504,102 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect(await requestsOf(kid.profileId)).toHaveLength(0)
       expect(await threadsOf(kid.profileId)).toHaveLength(0)
+    })
+
+    test('vínculo criado depois do login é factual e Auth fora sem claims não fabrica atendimento SZ', async () => {
+      const kid = child()
+      activeLinks.add(`${kid.profileId}:${SCHOOL}`)
+      expect((await service.request({ ...input(kid), command: generalCommand() })).state).toBe(
+        'route_pending',
+      )
+      const another = child()
+      linksDown = true
+      expect(await failure(service.request({ ...input(another), command: generalCommand() }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      expect(await requestsOf(another.profileId)).toHaveLength(0)
+    })
+
+    test('origem com outra família e atividade sem inspeção qualificada não gravam pedido', async () => {
+      const kid = child()
+      originFamilyDrift = true
+      expect(await failure(service.request({ ...input(kid), command: lessonCommand() }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      originFamilyDrift = false
+      expect(
+        await failure(
+          service.request({
+            ...input(kid),
+            command: {
+              ...generalCommand(),
+              purpose: 'activity_help',
+              origin: { kind: 'activity', activityId: randomUUID(), revisionId: randomUUID() },
+            },
+          }),
+        ),
+      ).toBe('HELP_ROUTE_UNAVAILABLE')
+      expect(await requestsOf(kid.profileId)).toHaveLength(0)
+    })
+
+    test('prazo curto da origem ou dos vínculos vence durante INSERT: aceite inteiro reverte', async () => {
+      for (const source of ['origin', 'affiliations'] as const) {
+        const kid = child(),
+          command = source === 'origin' ? lessonCommand() : generalCommand(),
+          { db, sql: connection } = database.connection,
+          { helpRequestId } = await import('../../src/domain/support-routing/support-route'),
+          requestId = helpRequestId(kid.profileId, command.operationId),
+          key = `qa-help-accept:${requestId}`,
+          held = Promise.withResolvers<number>(),
+          release = Promise.withResolvers<void>()
+        originLifetime = source === 'origin' ? 500 : 1000
+        affiliationLifetime = source === 'affiliations' ? 500 : 1000
+        await db.execute(
+          sql.raw(
+            `create function members.qa_help_accept_barrier() returns trigger language plpgsql as $$ begin if NEW.id='${requestId}'::uuid then perform pg_advisory_xact_lock(hashtextextended('${key}',0)); end if; return NEW; end $$`,
+          ),
+        )
+        await db.execute(
+          sql`create trigger qa_help_accept_barrier before insert on members.help_requests for each row execute function members.qa_help_accept_barrier()`,
+        )
+        const holding = connection.begin(async (tx) => {
+            const [session] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+            if (!session) throw new Error('Sessão ausente')
+            await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+            held.resolve(session.pid)
+            await release.promise
+          }),
+          blocker = await held.promise,
+          observed = failure(service.request({ ...input(kid), command }))
+        try {
+          let blocked = false
+          const until = performance.now() + 400
+          while (performance.now() < until) {
+            const [state] = await connection<
+              { blocked: boolean }[]
+            >`select exists(select 1 from pg_stat_activity where datname=current_database() and ${blocker}=any(pg_blocking_pids(pid))) as blocked`
+            if (state?.blocked) {
+              blocked = true
+              break
+            }
+            await new Promise<void>((resolve) => setImmediate(resolve))
+          }
+          expect(blocked).toBe(true)
+          now = new Date(now.getTime() + 501)
+          release.resolve()
+          await holding
+          expect(await observed).toBe('LEARNING_IDENTITY_UNAVAILABLE')
+          expect(await requestsOf(kid.profileId)).toHaveLength(0)
+          expect(await threadsOf(kid.profileId)).toHaveLength(0)
+          expect(await messagesOf(kid.profileId)).toHaveLength(0)
+        } finally {
+          release.resolve()
+          await holding
+          await observed
+          await db.execute(sql`drop trigger qa_help_accept_barrier on members.help_requests`)
+          await db.execute(sql`drop function members.qa_help_accept_barrier()`)
+        }
+      }
     })
 
     test('a criança não escolhe destino, dono, perfil nem contexto pelo corpo', async () => {
@@ -457,17 +712,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(stalled).toMatchObject({ state: 'delivering', attempts: 1 })
       expect(stalled?.body).toContain(BODY_MARKER)
       expect(await threadsOf(kid.profileId)).toHaveLength(0)
-      // Queda depois de gravar: a mensagem existe, o pedido não foi marcado.
+      // Lost ACK after the atomic commit: both message and delivered ledger already exist.
       writerFailure = 'after'
       now = new Date(now.getTime() + 10 * 60_000)
       await cycle.runCycle()
-      expect((await requestsOf(kid.profileId))[0]?.state).toBe('delivering')
+      expect((await requestsOf(kid.profileId))[0]?.state).toBe('delivered')
       expect(await threadsOf(kid.profileId)).toHaveLength(1)
-      // A próxima volta reaproveita a mesma mensagem e conversa (recado geral abriria outro).
+      // The next recovery cycle must not dispatch a committed delivery again.
       writerFailure = 'none'
       now = new Date(now.getTime() + 60 * 60_000)
       const run = await cycle.runCycle()
-      expect(run.delivered).toBeGreaterThanOrEqual(1)
+      expect(run.delivered).toBe(0)
       const [done] = await requestsOf(kid.profileId)
       expect(done).toMatchObject({ state: 'delivered', body: null })
       expect(await threadsOf(kid.profileId)).toHaveLength(1)
@@ -479,34 +734,104 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     })
 
-    test('só quem tem o lease grava a entrega; um segundo entregador espera', async () => {
-      const kid = child()
+    test('entregadores concorrentes usam locks nativos e confirmam mensagem e recibo uma única vez', async () => {
+      const kid = child(),
+        { sql: connection } = database.connection
       writerFailure = 'before'
-      expect(await failure(service.request({ ...input(kid), command: generalCommand() }))).toBe(
-        'HELP_ROUTE_UNAVAILABLE',
-      )
+      await failure(service.request({ ...input(kid), command: generalCommand() }))
       writerFailure = 'none'
       const [stalled] = await requestsOf(kid.profileId)
-      if (!stalled) throw new Error('pedido ausente')
-      const at = new Date(now.getTime() + 60 * 60_000)
-      const first = await repository.acquireDelivery(stalled.id, at)
-      if (first.kind !== 'acquired') throw new Error('lease não reservado')
-      expect((await repository.acquireDelivery(stalled.id, at)).kind).toBe('busy')
-      // Lease vencido: outro entregador reserva, e o lease antigo não conclui mais nada.
-      const later = new Date(at.getTime() + 10 * 60_000)
-      expect((await repository.acquireDelivery(stalled.id, later)).kind).toBe('acquired')
+      if (!stalled) throw new Error('Pedido ausente')
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>(),
+        holding = connection.begin(async (tx) => {
+          const [session] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+          if (!session) throw new Error('Sessão ausente')
+          await tx`select pg_advisory_xact_lock(hashtextextended(${`members-account:${kid.accountId}`},0))`
+          held.resolve(session.pid)
+          await release.promise
+        }),
+        blocker = await held.promise,
+        work = Promise.all([realWriter.deliver(stalled.id), realWriter.deliver(stalled.id)])
+      try {
+        let blocked = false
+        const deadline = performance.now() + 700
+        while (performance.now() < deadline) {
+          const [row] = await connection<
+            { count: number }[]
+          >`select count(*)::int as count from pg_stat_activity where datname=current_database() and ${blocker}=any(pg_blocking_pids(pid))`
+          if ((row?.count ?? 0) >= 2) {
+            blocked = true
+            break
+          }
+          await new Promise<void>((resolve) => setImmediate(resolve))
+        }
+        expect(blocked).toBe(true)
+        release.resolve()
+        await holding
+        const results = await work
+        expect(results[0]?.conversationId).toBe(results[1]?.conversationId)
+        expect(results.every((result) => result.state === 'delivered')).toBe(true)
+        expect(await messagesOf(kid.profileId)).toHaveLength(1)
+        expect(await threadsOf(kid.profileId)).toHaveLength(1)
+        expect((await requestsOf(kid.profileId))[0]?.version).toBe(stalled.version + 1)
+      } finally {
+        release.resolve()
+        await holding
+        await work
+      }
+    })
+
+    test('selector de recuperação é readonly e lease antigo ativo impede cancelar até expirar', async () => {
+      const kid = child(),
+        { db } = database.connection
+      writerFailure = 'before'
+      await failure(service.request({ ...input(kid), command: generalCommand() }))
+      writerFailure = 'none'
+      const [stalled] = await requestsOf(kid.profileId)
+      if (!stalled) throw new Error('Pedido ausente')
+      const leaseUntil = new Date(now.getTime() + 60_000)
+      await db.update(helpRequests).set({ leaseUntil }).where(eq(helpRequests.id, stalled.id))
       expect(
-        await failure(repository.finishDelivery(stalled.id, first.lease, randomUUID(), later)),
-      ).toBe('HELP_ROUTE_UNAVAILABLE')
-      const [still] = await requestsOf(kid.profileId)
-      expect(still).toMatchObject({ state: 'delivering', conversationId: null })
-      expect(await threadsOf(kid.profileId)).toHaveLength(0)
-      await repository.cancel(
-        stalled.id,
-        still?.version ?? 0,
-        { kind: 'learner', id: kid.profileId },
-        new Date(later.getTime() + 10 * 60_000),
+        await failure(
+          service.cancel({
+            ...input(kid),
+            requestId: stalled.id,
+            command: { expectedVersion: stalled.version },
+          }),
+        ),
+      ).toBe('HELP_INVALID_STATE')
+      const later = new Date(now.getTime() + 10 * 60_000)
+      expect((await repository.listStalled(later, 100)).some((row) => row.id === stalled.id)).toBe(
+        true,
       )
+      expect((await repository.listStalled(later, 100)).some((row) => row.id === stalled.id)).toBe(
+        true,
+      )
+      expect((await requestsOf(kid.profileId))[0]).toMatchObject({
+        version: stalled.version,
+        attempts: stalled.attempts,
+        leaseUntil,
+      })
+      now = later
+      expect(
+        (
+          await service.cancel({
+            ...input(kid),
+            requestId: stalled.id,
+            command: { expectedVersion: stalled.version },
+          })
+        ).state,
+      ).toBe('canceled')
+      expect((await requestsOf(kid.profileId))[0]).toMatchObject({
+        body: null,
+        route: null,
+        pendingReason: null,
+        nextAttemptAt: null,
+        leaseUntil: null,
+      })
+      expect(await failure(realWriter.deliver(stalled.id))).toBe('HELP_INVALID_STATE')
+      expect(await threadsOf(kid.profileId)).toHaveLength(0)
     })
 
     test('rajada de pedidos com o pool pequeno não trava (entrega sem segurar conexão)', async () => {
@@ -565,13 +890,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBe('HELP_INVALID_STATE')
     })
 
-    test('lista de vínculos cheia no token e nenhum ativo: indisponível, não Sistema Zero', async () => {
+    test('claims antigos cheios não substituem a fonte completa atual sem vínculos', async () => {
       const claims = Array.from({ length: 10 }, () => randomUUID())
       const kid = child(claims)
-      expect(await failure(service.request({ ...input(kid), command: generalCommand() }))).toBe(
-        'HELP_ROUTE_UNAVAILABLE',
+      expect((await service.request({ ...input(kid), command: generalCommand() })).state).toBe(
+        'delivered',
       )
-      expect(await requestsOf(kid.profileId)).toHaveLength(0)
+      expect(await requestsOf(kid.profileId)).toHaveLength(1)
+      expect(await threadsOf(kid.profileId)).toHaveLength(1)
+      expect(authChecks).toEqual(['/auth/internal/profile-help-affiliations'])
     })
 
     test('nova tentativa respeita a versão; sem vínculo, o pedido guardado é entregue', async () => {
@@ -595,6 +922,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
       ).toBe('HELP_VERSION_CONFLICT')
       // Duas abas leram a versão 1 antes da gravação: a escrita confere a versão de novo.
+      const currentContext = await subjectOf(kid).storage.resolve()
+      if (currentContext.kind !== 'learner_profile') throw new Error('Perfil esperado na fixture.')
       expect(
         await failure(
           repository.keepPending(
@@ -603,6 +932,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             'principal_required',
             { kind: 'learner', id: kid.profileId },
             now,
+            {
+              context: currentContext,
+              lifecycle: await lifecycle.read({
+                purpose: 'conversation_delivery',
+                operationId: pending.requestId,
+                profileIds: [kid.profileId],
+              }),
+            },
           ),
         ),
       ).toBe('HELP_VERSION_CONFLICT')
@@ -614,7 +951,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       expect(delivered.state).toBe('delivered')
       if (delivered.state !== 'delivered') throw new Error('não entregue')
-      const view = await staff.route(delivered.conversationId)
+      const view = await staff.route(staffActor, delivered.conversationId)
       expect(view.events.map((event) => event.kind)).toEqual([
         'pending',
         'retried',
@@ -725,6 +1062,189 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .from(helpRequests)
         .where(eq(helpRequests.id, pending.requestId))
       expect(stored?.body).toBeNull()
+    })
+
+    test('uma falha no recibo reverte mensagem, conversa, rota e evento juntos', async () => {
+      const kid = child(),
+        command = generalCommand(),
+        db = database.connection.db
+      const failId = (await import('../../src/domain/support-routing/support-route')).helpRequestId(
+        kid.profileId,
+        command.operationId,
+      )
+      await db.execute(
+        sql.raw(
+          `create function members.qa_help_receipt_failure() returns trigger language plpgsql as $$ begin if NEW.id='${failId}'::uuid and NEW.state='delivered' then raise exception 'PRIVATE_RECEIPT_BODY'; end if; return NEW; end $$`,
+        ),
+      )
+      await db.execute(
+        sql`create trigger qa_help_receipt_failure before update on members.help_requests for each row execute function members.qa_help_receipt_failure()`,
+      )
+      try {
+        expect(await failure(service.request({ ...input(kid), command }))).toBe(
+          'HELP_ROUTE_UNAVAILABLE',
+        )
+        expect(await threadsOf(kid.profileId)).toHaveLength(0)
+        expect(await messagesOf(kid.profileId)).toHaveLength(0)
+        expect((await requestsOf(kid.profileId))[0]?.state).toBe('delivering')
+        const routes = await db
+          .select()
+          .from(helpRoutes)
+          .where(eq(helpRoutes.subjectId, kid.profileId))
+        expect(routes).toHaveLength(0)
+        const events = await db
+          .select()
+          .from(helpRouteEvents)
+          .where(eq(helpRouteEvents.requestId, failId))
+        expect(events.map((event) => event.kind)).toEqual(['routed'])
+        expect(logs.join(' ')).not.toContain('PRIVATE_RECEIPT_BODY')
+      } finally {
+        await db.execute(sql`drop trigger qa_help_receipt_failure on members.help_requests`)
+        await db.execute(sql`drop function members.qa_help_receipt_failure()`)
+      }
+      expect((await service.request({ ...input(kid), command })).state).toBe('delivered')
+      expect(await messagesOf(kid.profileId)).toHaveLength(1)
+    })
+
+    test('o ciclo não adota nova custódia; mudança inócua de detalhes não bloqueia a origem aceita', async () => {
+      const kid = child(),
+        command = generalCommand(),
+        originalFamily = kid.familyId
+      writerFailure = 'before'
+      expect(await failure(service.request({ ...input(kid), command }))).toBe(
+        'HELP_ROUTE_UNAVAILABLE',
+      )
+      writerFailure = 'none'
+      kid.familyId = randomUUID()
+      now = new Date(now.getTime() + 10 * 60_000)
+      await cycle.runCycle()
+      expect(await messagesOf(kid.profileId)).toHaveLength(0)
+      expect((await requestsOf(kid.profileId))[0]?.state).toBe('delivering')
+      kid.familyId = originalFamily
+      kid.detailsVersion += 1
+      now = new Date(now.getTime() + 60 * 60_000)
+      await cycle.runCycle()
+      expect((await requestsOf(kid.profileId))[0]?.state).toBe('delivered')
+      expect(await messagesOf(kid.profileId)).toHaveLength(1)
+    })
+
+    test('criador removido e UUID adulto igual não cercam a criança nem o guardião atual', async () => {
+      const kid = child([], true),
+        parent = { userId: randomUUID(), sessionId: randomUUID() }
+      kid.authorizerId = parent.userId
+      guardians.set(parent.userId, new Set([kid.profileId]))
+      await database.connection.db
+        .insert(accountDeletionFences)
+        .values({ accountId: kid.accountId, createdAt: clock() })
+      const delivered = await service.request({ ...input(kid), command: generalCommand() })
+      if (delivered.state !== 'delivered') throw new Error('Conversa infantil não entregue.')
+      const opened = await guardian.conversation(
+        parent,
+        kid.profileId,
+        delivered.conversationId,
+        undefined,
+      )
+      expect(opened.messages).toHaveLength(1)
+      expect(JSON.stringify(opened)).not.toContain('creatorAccountSnapshotId')
+      const [row] = await threadsOf(kid.profileId)
+      expect(row).toMatchObject({
+        subjectKind: 'learner_profile',
+        subjectId: kid.profileId,
+        creatorAccountSnapshotId: kid.accountId,
+      })
+      activeLinks.add(`${kid.profileId}:${SCHOOL}`)
+      kid.claims = [SCHOOL]
+      const pending = await service.request({ ...input(kid), command: generalCommand() })
+      if (pending.state !== 'route_pending') throw new Error('Pedido não ficou guardado.')
+      expect(
+        (
+          await guardian.cancel(parent, kid.profileId, pending.requestId, {
+            expectedVersion: pending.version,
+          })
+        ).state,
+      ).toBe('canceled')
+      expect(await messagesOf(kid.profileId)).toHaveLength(1)
+    })
+
+    test('janela factual vence depois da mensagem e antes do recibo: TX inteira reverte', async () => {
+      const kid = child(),
+        command = generalCommand(),
+        { db, sql: connection } = database.connection
+      writerFailure = 'before'
+      await failure(service.request({ ...input(kid), command }))
+      writerFailure = 'none'
+      const [request] = await requestsOf(kid.profileId)
+      if (!request) throw new Error('Pedido de teste ausente')
+      const key = `qa-help-final:${request.id}`,
+        held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      await db.execute(
+        sql.raw(
+          `create function members.qa_help_final_barrier() returns trigger language plpgsql as $$ begin if NEW.id='${request.id}'::uuid and NEW.state='delivered' then perform pg_advisory_xact_lock(hashtextextended('${key}',0)); end if; return NEW; end $$`,
+        ),
+      )
+      await db.execute(
+        sql`create trigger qa_help_final_barrier before update on members.help_requests for each row execute function members.qa_help_final_barrier()`,
+      )
+      const holding = connection.begin(async (tx) => {
+          const [session] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+          if (!session) throw new Error('Sessão ausente')
+          await tx`select pg_advisory_xact_lock(hashtextextended(${key},0))`
+          held.resolve(session.pid)
+          await release.promise
+        }),
+        blocker = await held.promise,
+        observed = failure(realWriter.deliver(request.id))
+      try {
+        let blocked = false
+        const until = performance.now() + 700
+        while (performance.now() < until) {
+          const [state] = await connection<
+            { blocked: boolean }[]
+          >`select exists(select 1 from pg_stat_activity where datname=current_database() and ${blocker}=any(pg_blocking_pids(pid))) as blocked`
+          if (state?.blocked) {
+            blocked = true
+            break
+          }
+          await new Promise<void>((resolve) => setImmediate(resolve))
+        }
+        expect(blocked).toBe(true)
+        now = new Date(now.getTime() + 1001)
+        release.resolve()
+        await holding
+        expect(await observed).toBe('CONVERSATION_DELIVERY_LIFECYCLE_UNAVAILABLE')
+        expect(await messagesOf(kid.profileId)).toHaveLength(0)
+        expect(await threadsOf(kid.profileId)).toHaveLength(0)
+        expect((await requestsOf(kid.profileId))[0]?.state).toBe('delivering')
+        expect(
+          await db.select().from(helpRoutes).where(eq(helpRoutes.subjectId, kid.profileId)),
+        ).toHaveLength(0)
+      } finally {
+        release.resolve()
+        await holding
+        await observed
+        await db.execute(sql`drop trigger qa_help_final_barrier on members.help_requests`)
+        await db.execute(sql`drop function members.qa_help_final_barrier()`)
+      }
+    })
+
+    test('leitura própria e familiar não adotam pedido histórico sem origem aceita', async () => {
+      const kid = child([SCHOOL]),
+        parent = { userId: randomUUID(), sessionId: randomUUID() }
+      activeLinks.add(`${kid.profileId}:${SCHOOL}`)
+      guardians.set(parent.userId, new Set([kid.profileId]))
+      const pending = await service.request({ ...input(kid), command: generalCommand() })
+      if (pending.state !== 'route_pending') throw new Error('Pedido não ficou guardado')
+      await database.connection.db.execute(
+        sql`update ${helpRequests} set delivery=delivery-'learningSource' where id=${pending.requestId}::uuid`,
+      )
+      expect(await failure(service.listOwn(input(kid)))).toBe(
+        'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED',
+      )
+      expect(await failure(guardian.requests(parent, kid.profileId))).toBe(
+        'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED',
+      )
+      expect((await requestsOf(kid.profileId))[0]?.body).toContain(BODY_MARKER)
     })
 
     test('registros e histórico nunca levam o texto do pedido', async () => {

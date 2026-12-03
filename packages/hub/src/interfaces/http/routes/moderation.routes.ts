@@ -1,23 +1,14 @@
 import { Elysia } from 'elysia'
-import type { ModerationService } from '../../../application/moderation/moderation.service'
-import { assertInternalCaller, requireAdmin, resolveDisplayName, resolveUserId } from '../auth'
-import {
-  AppealsQuery,
-  IdParams,
-  MuteBanBody,
-  PendingQuery,
-  ReportsQuery,
-  ResolveAppealBody,
-  ResolveReportBody,
-  SpaceIdQuery,
-  UnMuteBanBody,
-} from '../dtos'
+import { z } from 'zod'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LearningSubjectSchema } from '@sistemazero/core/learning-identity'
+import type { ResolveHubGeneralActorService } from '../../../application/access/resolve-general-actor.service'
+import type { GeneralModerationService } from '../../../application/moderation/general-moderation.service'
+import { ValidationError } from '../../../domain/shared/errors'
+import { assertInternalCaller, requireAdmin, resolveActor, resolveDisplayName } from '../auth'
+import { AppealsQuery,IdParams,PendingQuery,ReportsQuery,SpaceIdQuery } from '../dtos'
 
-const DEFAULT_LIMIT = 20
-const MAX_LIMIT = 100
-const clampLimit = (l: number | undefined) =>
-  l === undefined ? DEFAULT_LIMIT : Math.min(Math.max(1, l), MAX_LIMIT)
-
+const clampLimit=(value:number|undefined)=>value===undefined?20:Math.min(100,Math.max(1,value))
 /**
  * Motivo OPCIONAL da moderação (esconder/recusar um jogo do Mural) → vira o recado ao
  * aluno. Lido do corpo SEM schema (as rotas hoje são POST sem corpo — um schema
@@ -32,210 +23,50 @@ export function reasonFromBody(body: unknown): string | undefined {
   return trimmed ? trimmed.slice(0, 1000) : undefined
 }
 
-export interface ModerationRoutesDeps {
-  requireAdminEnabled: boolean
-  internalToken?: string
-  moderation: ModerationService
+export function operationIdFromBody(body:unknown):string|undefined{
+  if(typeof body!=='object'||body===null||!('operationId' in body)||body.operationId===undefined)return undefined
+  const parsed=IdentityUuidSchema.safeParse(body.operationId)
+  if(!parsed.success)throw new ValidationError('Informe uma operação válida.')
+  return parsed.data
 }
-
-/**
- * Rotas ADMIN de MODERAÇÃO (fila de aprovação + denúncias + ocultar/apagar +
- * fixar/trancar + silenciar/banir). Mesmo gating do admin de estrutura
- * (`requireAdmin` + `x-internal-token`); prefixo `/hub/admin`.
- */
-export function moderationRoutes(deps: ModerationRoutesDeps) {
-  const guardId = (headers: Record<string, string | undefined>): string => {
-    requireAdmin(headers, deps.requireAdminEnabled)
-    return resolveUserId(headers)
+const resolveReportBody=z.strictObject({action:z.enum(['resolve','dismiss']),operationId:IdentityUuidSchema.optional()})
+const resolveAppealBody=z.strictObject({action:z.enum(['accept','deny']),note:z.string().max(1000).nullable().optional(),operationId:IdentityUuidSchema.optional()})
+const restrictionBody=z.strictObject({subject:LearningSubjectSchema,spaceId:IdentityUuidSchema,channelId:IdentityUuidSchema.nullable().optional(),expiresAt:z.iso.datetime().nullable().optional(),reason:z.string().max(1000).nullable().optional(),operationId:IdentityUuidSchema.optional()})
+const removeRestrictionBody=z.strictObject({subject:LearningSubjectSchema,spaceId:IdentityUuidSchema,operationId:IdentityUuidSchema.optional()})
+export interface ModerationRoutesDeps {
+  actors:ResolveHubGeneralActorService
+  requireAdminEnabled:boolean
+  internalToken?:string
+  moderation:GeneralModerationService
+}
+/** Operador atual próprio e alvo concreto; não usa o papel do JWT como bypass. */
+export function moderationRoutes(deps:ModerationRoutesDeps){
+  const m=deps.moderation,actor=async(headers:Record<string,string|undefined>)=>{
+    requireAdmin(headers,deps.requireAdminEnabled)
+    return deps.actors.resolve(resolveActor(headers))
   }
-  const m = deps.moderation
-
-  return (
-    new Elysia({ prefix: '/hub/admin' })
-      .onBeforeHandle(({ headers }) =>
-        assertInternalCaller(headers['x-internal-token'], deps.internalToken),
-      )
-      // ── Fila de aprovação ──
-      .get(
-        '/pending',
-        ({ headers, query }) => {
-          guardId(headers)
-          return m.listPending({
-            spaceId: query.spaceId,
-            audience: query.audience,
-            limit: clampLimit(query.limit),
-            offset: query.offset ?? 0,
-          })
-        },
-        { query: PendingQuery },
-      )
-      .post(
-        '/threads/:id/approve',
-        ({ headers, params }) => m.approveThread(guardId(headers), params.id),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/threads/:id/reject',
-        ({ headers, params, body }) =>
-          m.rejectThread(
-            guardId(headers),
-            params.id,
-            reasonFromBody(body),
-            resolveDisplayName(headers),
-          ),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/comments/:id/approve',
-        ({ headers, params }) => m.approveComment(guardId(headers), params.id),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/comments/:id/reject',
-        ({ headers, params, body }) =>
-          m.rejectComment(guardId(headers), params.id, reasonFromBody(body)),
-        {
-          params: IdParams,
-        },
-      )
-      // ── Ocultar / apagar ──
-      .post(
-        '/threads/:id/hide',
-        ({ headers, params, body }) =>
-          m.hideThread(
-            guardId(headers),
-            params.id,
-            reasonFromBody(body),
-            resolveDisplayName(headers),
-          ),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/threads/:id/delete',
-        ({ headers, params, body }) =>
-          m.deleteThread(guardId(headers), params.id, reasonFromBody(body)),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/comments/:id/hide',
-        ({ headers, params, body }) =>
-          m.hideComment(guardId(headers), params.id, reasonFromBody(body)),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/comments/:id/delete',
-        ({ headers, params, body }) =>
-          m.deleteComment(guardId(headers), params.id, reasonFromBody(body)),
-        {
-          params: IdParams,
-        },
-      )
-      // ── Fixar / trancar ──
-      .post(
-        '/threads/:id/pin',
-        ({ headers, params }) => m.setPinned(guardId(headers), params.id, true),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/threads/:id/unpin',
-        ({ headers, params }) => m.setPinned(guardId(headers), params.id, false),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/threads/:id/lock',
-        ({ headers, params }) => m.setLocked(guardId(headers), params.id, true),
-        {
-          params: IdParams,
-        },
-      )
-      .post(
-        '/threads/:id/unlock',
-        ({ headers, params }) => m.setLocked(guardId(headers), params.id, false),
-        {
-          params: IdParams,
-        },
-      )
-      // ── Denúncias ──
-      .get(
-        '/reports',
-        ({ headers, query }) => {
-          guardId(headers)
-          return m.listReports({
-            spaceId: query.spaceId,
-            audience: query.audience,
-            status: query.status,
-            limit: clampLimit(query.limit),
-            offset: query.offset ?? 0,
-          })
-        },
-        { query: ReportsQuery },
-      )
-      .post(
-        '/reports/:id/resolve',
-        ({ headers, params, body }) => m.resolveReport(guardId(headers), params.id, body.action),
-        { params: IdParams, body: ResolveReportBody },
-      )
-      // ── Pedidos de revisão (lote 7): a fila e a decisão da equipe ──
-      .get(
-        '/appeals',
-        ({ headers, query }) => {
-          guardId(headers)
-          return m.listAppeals({
-            spaceId: query.spaceId,
-            audience: query.audience,
-            status: query.status,
-            limit: clampLimit(query.limit),
-            offset: query.offset ?? 0,
-          })
-        },
-        { query: AppealsQuery },
-      )
-      .post(
-        '/appeals/:id/resolve',
-        ({ headers, params, body }) =>
-          m.resolveAppeal(guardId(headers), params.id, body.action, body.note),
-        { params: IdParams, body: ResolveAppealBody },
-      )
-      // ── Silenciar / banir ──
-      .post('/mutes', ({ headers, body }) => m.createMuteBan(guardId(headers), 'mute', body), {
-        body: MuteBanBody,
-      })
-      .post('/bans', ({ headers, body }) => m.createMuteBan(guardId(headers), 'ban', body), {
-        body: MuteBanBody,
-      })
-      .post(
-        '/mutes/remove',
-        ({ headers, body }) => m.removeMuteBan(guardId(headers), 'mute', body.userId, body.spaceId),
-        { body: UnMuteBanBody },
-      )
-      .post(
-        '/bans/remove',
-        ({ headers, body }) => m.removeMuteBan(guardId(headers), 'ban', body.userId, body.spaceId),
-        { body: UnMuteBanBody },
-      )
-      .get(
-        '/mutes-bans',
-        ({ headers, query }) => {
-          guardId(headers)
-          return m.listMutesBans(query.spaceId)
-        },
-        { query: SpaceIdQuery },
-      )
-  )
+  return new Elysia({prefix:'/hub/admin'})
+    .onBeforeHandle(({headers})=>assertInternalCaller(headers['x-internal-token'],deps.internalToken))
+    .get('/pending',async({headers,query})=>m.listPending(await actor(headers),{spaceId:query.spaceId,audience:query.audience,limit:clampLimit(query.limit),offset:query.offset??0}),{query:PendingQuery})
+    .post('/threads/:id/approve',async({headers,params,body})=>m.approveThread(await actor(headers),params.id,operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/reject',async({headers,params,body})=>m.rejectThread(await actor(headers),params.id,reasonFromBody(body),resolveDisplayName(headers),operationIdFromBody(body)),{params:IdParams})
+    .post('/comments/:id/approve',async({headers,params,body})=>m.approveComment(await actor(headers),params.id,operationIdFromBody(body)),{params:IdParams})
+    .post('/comments/:id/reject',async({headers,params,body})=>m.rejectComment(await actor(headers),params.id,reasonFromBody(body),operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/hide',async({headers,params,body})=>m.hideThread(await actor(headers),params.id,reasonFromBody(body),resolveDisplayName(headers),operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/delete',async({headers,params,body})=>m.deleteThread(await actor(headers),params.id,reasonFromBody(body),operationIdFromBody(body)),{params:IdParams})
+    .post('/comments/:id/hide',async({headers,params,body})=>m.hideComment(await actor(headers),params.id,reasonFromBody(body),operationIdFromBody(body)),{params:IdParams})
+    .post('/comments/:id/delete',async({headers,params,body})=>m.deleteComment(await actor(headers),params.id,reasonFromBody(body),operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/pin',async({headers,params,body})=>m.setPinned(await actor(headers),params.id,true,operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/unpin',async({headers,params,body})=>m.setPinned(await actor(headers),params.id,false,operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/lock',async({headers,params,body})=>m.setLocked(await actor(headers),params.id,true,operationIdFromBody(body)),{params:IdParams})
+    .post('/threads/:id/unlock',async({headers,params,body})=>m.setLocked(await actor(headers),params.id,false,operationIdFromBody(body)),{params:IdParams})
+    .get('/reports',async({headers,query})=>m.listReports(await actor(headers),{spaceId:query.spaceId,audience:query.audience,status:query.status,limit:clampLimit(query.limit),offset:query.offset??0}),{query:ReportsQuery})
+    .post('/reports/:id/resolve',async({headers,params,body})=>m.resolveReport(await actor(headers),params.id,body.action,body.operationId),{params:IdParams,body:resolveReportBody})
+    .get('/appeals',async({headers,query})=>m.listAppeals(await actor(headers),{spaceId:query.spaceId,audience:query.audience,status:query.status,limit:clampLimit(query.limit),offset:query.offset??0}),{query:AppealsQuery})
+    .post('/appeals/:id/resolve',async({headers,params,body})=>m.resolveAppeal(await actor(headers),params.id,body.action,body.note,body.operationId),{params:IdParams,body:resolveAppealBody})
+    .post('/mutes',async({headers,body})=>m.createMuteBan(await actor(headers),'mute',body),{body:restrictionBody})
+    .post('/bans',async({headers,body})=>m.createMuteBan(await actor(headers),'ban',body),{body:restrictionBody})
+    .post('/mutes/remove',async({headers,body})=>m.removeMuteBan(await actor(headers),'mute',body),{body:removeRestrictionBody})
+    .post('/bans/remove',async({headers,body})=>m.removeMuteBan(await actor(headers),'ban',body),{body:removeRestrictionBody})
+    .get('/mutes-bans',async({headers,query})=>m.listMutesBans(await actor(headers),query.spaceId),{query:SpaceIdQuery})
 }

@@ -15,6 +15,7 @@ export type { ErrorEnvelope }
 
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
+  PROTECTED_HUB_REPORT_UNAVAILABLE: 503,
   VALIDATION_ERROR: 400,
   OAUTH_STATE_INVALID: 400,
   CUSTOMER_TICKET_CURSOR_INVALID: 400,

@@ -3,7 +3,7 @@
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { LogOut, ShieldCheck, User, Users } from 'lucide-react'
+import { Award, LogOut, ShieldCheck, User, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -212,6 +212,9 @@ export function UserMenu({
           <Link href="/perfil" onClick={() => setOpen(false)} className={itemClass}>
             <User className="size-4" />
             Meu perfil
+          </Link>
+          <Link href="/certificados" onClick={() => setOpen(false)} className={itemClass}>
+            <Award className="size-4" aria-hidden /> Meus certificados
           </Link>
           {!user.act ? (
             <button

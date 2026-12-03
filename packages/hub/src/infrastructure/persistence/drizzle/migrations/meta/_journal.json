@@ -218,6 +218,20 @@
       "when": 1796159082960,
       "tag": "0030_outstanding_ender_wiggin",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796262330839,
+      "tag": "0031_greedy_cannonball",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796269464230,
+      "tag": "0032_minor_sasquatch",
+      "breakpoints": true
     }
   ]
 }

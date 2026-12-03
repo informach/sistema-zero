@@ -147,19 +147,12 @@ describe('chave dos pais: aparecer no ranking (lote 12)', () => {
     )
     expect(siblingPublic.ranking).toEqual({ position: 1, totalStudents: 2 })
 
-    // Área dos pais: a posição de quem está fora não aparece; a do irmão, sim.
-    const stats = await json(
-      await get(
-        ctx,
-        `/members/parents/children-stats?${new URLSearchParams({
-          profileIds: `${hidden},${sibling}`,
-          audience: 'kids',
-        })}`,
-        { 'x-internal-token': TOKEN, 'x-auth-user-id': account },
-      ),
-    )
+    // Serviço V1 do cron; a rota parental atual não recebe este relatório financeiro.
+    const stats = await ctx.legacyChildrenStats.execute(account, [hidden, sibling], {
+      audience: 'kids',
+    })
     const position = (id: string) =>
-      stats.children.find((c: { profileId: string }) => c.profileId === id)?.rankingPosition
+      stats.find((c: { profileId: string }) => c.profileId === id)?.rankingPosition
     expect(position(hidden)).toBeNull()
     expect(position(sibling)).toBe(1)
   })

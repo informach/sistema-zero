@@ -7,7 +7,9 @@ import type { LessonOutlineView, ModuleOutlineView } from './types'
  */
 
 /** Número da aula no curso inteiro, de 1 em diante, na ordem do índice. */
-export function lessonNumbers(modules: readonly ModuleOutlineView[]): Map<string, number> {
+export function lessonNumbers(
+  modules: readonly { lessons: readonly { id: string }[] }[],
+): Map<string, number> {
   const numbers = new Map<string, number>()
   for (const lesson of modules.flatMap((module) => module.lessons))
     numbers.set(lesson.id, numbers.size + 1)

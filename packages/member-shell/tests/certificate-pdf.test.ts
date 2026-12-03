@@ -2,6 +2,7 @@ import { describe, expect, mock, test } from 'bun:test'
 import { inflateSync } from 'node:zlib'
 import { PDFDocument } from '@cantoo/pdf-lib'
 import sharp from 'sharp'
+import { certificateReadReceipt } from './support/certificate-read-fixture'
 
 // `server-only` lança fora do React Server — neutraliza para testar o renderizador puro.
 mock.module('server-only', () => ({}))
@@ -386,28 +387,48 @@ describe('a chave do PDF guardado leva a versão do desenho', () => {
           ? { contentType: 'application/pdf', contentLength: bytes.length, etag: null }
           : null
       },
-      get: async (key: string) => ({
-        body: new Response(guardado.get(key)).body as ReadableStream<Uint8Array>,
-        contentType: 'application/pdf',
-        contentLength: null,
-      }),
+      get: async (key: string) => {
+        const bytes = guardado.get(key)
+        if (!bytes) throw new Error('Artefato não preparado no armazenamento do teste.')
+        return {
+          body: new ReadableStream<Uint8Array>({
+            start(controller) {
+              controller.enqueue(bytes)
+              controller.close()
+            },
+          }),
+          contentType: 'application/pdf',
+          contentLength: bytes.length,
+        }
+      },
       put: async ({ key, body }: { key: string; body: Buffer | Uint8Array }) => {
         guardado.set(key, new Uint8Array(body))
       },
     }
     // O members é chamado nas duas vezes (é idempotente); o PDF só é MONTADO na primeira.
     let emissoes = 0
-    const members = {
+    const unused = async (): Promise<never> => {
+      throw new Error('Operação não prevista nesta prova de PDF.')
+    }
+    const members: Parameters<typeof createCertificateRoutes>[0]['members'] = {
+      getCertificateState: unused,
+      validateCertificate: unused,
+      listOwnCertificates: unused,
       issueCertificate: async () => {
         emissoes++
-        return { status: 200, body: { certificate: CERT, config: {} } }
+        return {
+          status: 200,
+          body: { certificate: CERT, config: {}, readReceipt: certificateReadReceipt() },
+        }
       },
+      exportOwnCertificate: async () => ({
+        status: 200,
+        body: { certificate: CERT, config: {}, readReceipt: certificateReadReceipt() },
+      }),
     }
     const routes = createCertificateRoutes({
-      members: members as unknown as Parameters<typeof createCertificateRoutes>[0]['members'],
-      session: { getSession: async () => null } as unknown as Parameters<
-        typeof createCertificateRoutes
-      >[0]['session'],
+      members,
+      session: { getSession: async () => null },
       storage,
     })
     const ctx = { params: Promise.resolve({ lessonId: 'aula', blockId: 'bloco' }) }

@@ -28,10 +28,10 @@ import { type FamilyTierReader, outsideRankingByFamilyTier } from './general-ran
  */
 export class GetGamificationService {
   constructor(
-    private readonly repo: GamificationRepository,
+    private readonly repo: Pick<GamificationRepository, 'getProfile' | 'listBadges' | 'getRanking' | 'listQualifyingJourneySlots' | 'getStudioUnlockRevision' | 'hasActiveAudienceAccess'>,
     private readonly clock: () => Date,
     private readonly kidsJourney: Pick<KidsJourneyQueryService, 'get' | 'staffPreview'>,
-    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'>,
+    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'> | undefined,
     private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
     /** Chaves dos pais: sem elas (testes antigos), nada é filtrado. */
     private readonly parentControls?: Pick<ParentControlsService, 'forChild'>,
@@ -73,6 +73,7 @@ export class GetGamificationService {
   async inspect(inputUserId: string, audience: CourseAudience): Promise<GamificationMeView> {
     const userId = audience === 'kids' ? IdentityUuidSchema.parse(inputUserId) : inputUserId
     if (audience !== 'kids') return this.read(userId, userId, { audience }, null)
+    if (!this.kidsProfiles) throw new KidsJourneyUnavailableError()
     const kids = (await this.kidsProfiles.getMany([userId])).get(userId)
     if (!kids) throw new KidsJourneyUnavailableError()
     // Ranking is deliberately absent: no account identity is fabricated for this inspection.

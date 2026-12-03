@@ -1,3 +1,5 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
+import { requireStudyCourses, studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { ArrowRight, Check, Lock, MapIcon, Play, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -33,9 +35,16 @@ const courseHref = (slug: string) => `/cursos/${encodeURIComponent(slug)}`
 export default async function TrackPage({ params }: { params: Promise<{ track: string }> }) {
   const { track } = await params
   if (!isTrack(track)) notFound()
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses.filter((course) => course.track === track)} skin="adult" />
+  const nativeCourses = requireStudyCourses(collection.body)
+
   const [catalog, mine] = await Promise.all([
     listCatalog().catch(() => null),
-    listMyCourses().catch(() => null),
+    Promise.resolve(collection),
   ])
   // Catálogo fora do ar: um recado na página, como em /cursos, e não a tela de erro do Next.
   if (catalog?.status !== 200)
@@ -54,7 +63,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
       </>
     )
   const progressBySlug = new Map(
-    (mine?.status === 200 ? (mine.body?.courses ?? []) : []).map((course) => [
+    (mine?.status === 200 ? nativeCourses : []).map((course) => [
       course.courseSlug,
       course.progress,
     ]),
@@ -76,10 +85,10 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
     highlighted && (highlighted.progress?.completedLessons ?? 0) > 0
       ? await getMyCourse(highlighted.courseSlug).catch(() => null)
       : null
-  const highlightedNext =
-    highlightedDetail?.status === 200 && highlightedDetail.body
-      ? nextLessonOf(highlightedDetail.body)
-      : null
+  const highlightedStudy = studyCourseOf(
+    highlightedDetail?.status === 200 ? highlightedDetail.body : null,
+  )
+  const highlightedNext = highlightedStudy ? nextLessonOf(highlightedStudy) : null
   const ladder = summary.levels.filter((level) => level.level !== 'lenda')
   const total = summary.courses.length
   const where =
