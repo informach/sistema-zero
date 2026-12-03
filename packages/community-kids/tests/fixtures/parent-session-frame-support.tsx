@@ -2,9 +2,12 @@ import { beforeEach, expect, mock, test } from 'bun:test'
 import { Children, isValidElement } from 'react'
 
 const getSession = mock()
+const gatewayFetchReadonly = mock()
 mock.module('server-only', () => ({}))
 mock.module('@/server/session', () => ({ getSession }))
 mock.module('../../src/server/session', () => ({ getSession }))
+mock.module('@/server/shell', () => ({ shell: { gateway: { gatewayFetchReadonly } } }))
+mock.module('../../src/server/shell', () => ({ shell: { gateway: { gatewayFetchReadonly } } }))
 mock.module('next/navigation', () => ({
   redirect: (url: string) => {
     throw new Error('REDIRECT:' + url)
@@ -17,8 +20,15 @@ const { ImpersonationBanner } = await import(
   '@sistemazero/member-shell/components/impersonation-banner'
 )
 const { SessionBoundary } = await import('../../src/components/kids/session-boundary')
+const { default: AtendimentoPage } = await import('../../src/app/pais/ajuda/atendimento/page')
+const { CustomerHelpdeskPortal } = await import(
+  '@sistemazero/member-shell/components/customer-helpdesk-portal'
+)
 
-beforeEach(() => getSession.mockReset())
+beforeEach(() => {
+  getSession.mockReset()
+  gatewayFetchReadonly.mockReset()
+})
 
 test('suporte da conta abre a área dos pais em leitura sem pedir perfil de criador', async () => {
   getSession.mockResolvedValue({
@@ -61,4 +71,38 @@ test('perfil de criança em suporte continua recusado na área dos pais', async 
   await expect(ParentSessionFrame({ children: <p>Curso</p> })).rejects.toThrow(
     'REDIRECT:/login/responsavel',
   )
+})
+
+test('suporte recebe orientação para o Admin sem abrir o portal exclusivo do responsável', async () => {
+  getSession.mockResolvedValue({
+    id: 'account',
+    firstName: 'Responsável',
+    act: { sub: 'operator', mode: 'readonly' },
+  })
+  const result = await AtendimentoPage()
+  expect(gatewayFetchReadonly).not.toHaveBeenCalled()
+  expect(result.props.children.type).toBe('section')
+  const children = Children.toArray(result.props.children.props.children).filter(
+    isValidElement<{ children?: React.ReactNode }>,
+  )
+  expect(children.some((child) => child.type === CustomerHelpdeskPortal)).toBe(false)
+  const paragraph = children.find((child) => child.type === 'p')
+  expect(Children.toArray(paragraph?.props.children).join('')).toContain('Helpdesk no Admin')
+})
+
+test('responsável mantém o portal de atendimento e a leitura dos próprios chamados', async () => {
+  getSession.mockResolvedValue({
+    id: 'account',
+    firstName: 'Responsável',
+    kids: { kind: 'parent', sessionId: 'parent-session', authenticatedAt: 1 },
+  })
+  const page = { items: [], total: 0, hasMore: false, nextCursor: null }
+  gatewayFetchReadonly.mockResolvedValue({ status: 200, body: page })
+  const result = await AtendimentoPage()
+  expect(gatewayFetchReadonly).toHaveBeenCalledTimes(1)
+  const portal = Children.toArray(result.props.children)
+    .filter(isValidElement<{ initialPage: unknown; initialLoadFailed: boolean }>)
+    .find((child) => child.type === CustomerHelpdeskPortal)
+  expect(portal?.props.initialPage).toEqual(page)
+  expect(portal?.props.initialLoadFailed).toBe(false)
 })
