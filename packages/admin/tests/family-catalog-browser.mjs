@@ -42,8 +42,8 @@ const librarySource = JSON.parse(
       '--eval',
       `
 import {familyCatalogSourceView} from './packages/catalog/src/domain/pricing/family-catalog.ts';
-import {activityLibraryCommercialIdentityText} from '@sistemazero/core/activity-library';
-import {sha256Hex} from '@sistemazero/core/security';
+import {activityLibraryCommercialIdentityText} from './packages/core/src/activity-library/index.ts';
+import {sha256Hex} from './packages/core/src/security/hash.ts';
 const identity={libraryId:'00000000-0000-4000-8000-000000000011',slug:'matematica-livre',title:'Matemática criativa',metadataVersion:1};
 console.log(JSON.stringify(familyCatalogSourceView(()=>crypto.randomUUID(),new Date('2027-01-10T15:00:00Z'),{...identity,fingerprint:sha256Hex(activityLibraryCommercialIdentityText(identity))})))
 `,

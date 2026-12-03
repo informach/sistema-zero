@@ -28,7 +28,7 @@ const invalid = {
 } as const
 export function readFamilyPricingState(
   input: unknown = {},
-): Promise<GatewayResponse<FamilyPricingStateView>> {
+): Promise<GatewayResponse<FamilyPricingStateView> | typeof invalid> {
   const parsed = FamilyPricingStateRequestSchema.safeParse(input)
   if (!parsed.success) return Promise.resolve(invalid)
   const query = new URLSearchParams()
@@ -38,7 +38,7 @@ export function readFamilyPricingState(
 }
 export function readFamilyCatalogLibrarySource(
   body: unknown,
-): Promise<GatewayResponse<FamilyCatalogSourceView>> {
+): Promise<GatewayResponse<FamilyCatalogSourceView> | typeof invalid> {
   const parsed = z.strictObject({ libraryId: IdentityUuidSchema }).safeParse(body)
   if (!parsed.success) return Promise.resolve(invalid)
   return gatewayFetch('/catalog/admin/family-prices/source/library', {
