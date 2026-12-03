@@ -10,6 +10,8 @@ test('autoridade privada não segue redirect que exponha credencial e SID a outr
     sessionId: '22222222-2222-4222-8222-222222222222',
     sessionExpiresAt: new Date(Date.now() + 60_000).toISOString(),
   })
+  if (actor.kind !== 'adult_account') throw new Error('A fixture exige a sessão adulta real.')
+  const sessionId = actor.sessionId
   let leakedCredential = false,
     leakedSid = false
   const target = Bun.serve({
@@ -18,7 +20,7 @@ test('autoridade privada não segue redirect que exponha credencial e SID a outr
     async fetch(request) {
       const body = await request.text()
       leakedCredential ||= request.headers.get('x-internal-token') === token
-      leakedSid ||= body.includes(actor.sessionId)
+      leakedSid ||= body.includes(sessionId)
       return Response.json({ state: 'denied', request: JSON.parse(body) })
     },
   })

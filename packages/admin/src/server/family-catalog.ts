@@ -34,14 +34,14 @@ export function readFamilyPricingState(
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(parsed.data))
     if (value !== undefined) query.set(key, String(value))
-  return gatewayFetch(`/catalog/admin/family-prices/state?${query}`)
+  return gatewayFetch<FamilyPricingStateView>(`/catalog/admin/family-prices/state?${query}`)
 }
 export function readFamilyCatalogLibrarySource(
   body: unknown,
 ): Promise<GatewayResponse<FamilyCatalogSourceView> | typeof invalid> {
   const parsed = z.strictObject({ libraryId: IdentityUuidSchema }).safeParse(body)
   if (!parsed.success) return Promise.resolve(invalid)
-  return gatewayFetch('/catalog/admin/family-prices/source/library', {
+  return gatewayFetch<FamilyCatalogSourceView>('/catalog/admin/family-prices/source/library', {
     method: 'POST',
     body: parsed.data,
   })
