@@ -85,6 +85,11 @@ export interface World3dPublishedMap {
   readonly entities: readonly EntityDefinition[]
   readonly initialState: readonly EntityInstance[]
   readonly budget: World3dMapBudget
+  /**
+   * Os colisores da foto (círculos no chão), para uma tela conferir se o mundo que ela abriu é o
+   * publicado: o mesmo terreno com uma árvore mudada de lugar é outro mundo.
+   */
+  readonly colliders: readonly World3dMapCollider[]
 }
 
 export type World3dMapResult =
@@ -404,6 +409,7 @@ export async function compileWorld3dMap(
     entities: [ground, ...compiled.value.entities],
     initialState: [groundInstance, ...compiled.value.initialState],
     budget: { colliders, entities, geometryBytes },
+    colliders: exported.colliders.map((collider) => ({ ...collider })),
   }
   return Object.freeze({ ok: true, map: deepFreeze(JSON.parse(JSON.stringify(map))) })
 }
@@ -432,12 +438,13 @@ export async function withWorld3dMap(
     ) as World3dRulesResult
   }
   const base = parsed.value
-  if (base.entities.some((definition) => definition.id.startsWith(WORLD_3D_TERRAIN_PREFIX))) {
+  // Os prefixos do mapa são reservados: uma definição das regras com um deles seria lida como mapa.
+  if (base.entities.some((definition) => isWorld3dMapDefinition(definition.id))) {
     return refuse(
       issue(
         'MAP_INVALID',
-        'Estas regras já têm um mapa.',
-        'Compile as regras de novo antes de juntar o mapa.',
+        'Estas regras já têm um mapa ou usam um nome reservado ao mapa (terreno-, map-).',
+        'Compile as regras de novo, com outros nomes, antes de juntar o mapa.',
       ),
     ) as World3dRulesResult
   }

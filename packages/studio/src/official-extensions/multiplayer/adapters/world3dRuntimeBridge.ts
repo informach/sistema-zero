@@ -55,6 +55,7 @@ import { world3dReplicaShapes } from './world3dPresentation'
 export interface World3dKeyboardLike {
   readonly code?: unknown
   readonly repeat?: unknown
+  preventDefault?(): void
 }
 export interface World3dEventTarget {
   addEventListener(type: string, listener: (event: World3dKeyboardLike) => void): void
@@ -326,8 +327,12 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
   }
 
   const onKeyDown = (event: World3dKeyboardLike) => {
-    if (disposed || paused()) return
+    if (disposed) return
     const code = codeOf(event)
+    // Tab escolhe uma réplica (não tira o foco do mundo); andar e pular não rolam a página.
+    if (code === WORLD_3D_SELECT_KEY || code in MOVE_KEYS || JUMP_KEYS.has(code))
+      event.preventDefault?.()
+    if (paused()) return
     if (code in MOVE_KEYS) {
       held.add(code)
       emitMovement(false)
@@ -449,13 +454,30 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       photo.bounds.maxZ === map.bounds.maxZ &&
       field.rows === photo.terrain.columns &&
       field.columns === photo.terrain.rows
+    // Uma folga do tamanho do arredondamento da foto: o mapa pode ter sido medido noutro motor
+    // de JavaScript (o Bun publica, o navegador confere) e um último dígito pode cair diferente.
+    const near = (a: number | undefined, b: number | undefined, slack: number) =>
+      typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= slack
     if (same && field?.kind === 'heightfield') {
       const { rows, columns, heights } = photo.terrain
       for (let x = 0; x < columns && same; x++)
         for (let z = 0; z < rows && same; z++)
-          same = field.heights[x * rows + z] === heights[z * columns + x]
+          same = near(field.heights[x * rows + z], heights[z * columns + x], 0.0101)
+    }
+    // O mesmo terreno com uma árvore mudada de lugar é outro mundo.
+    same &&= photo.colliders.length === map.colliders.length
+    for (let index = 0; same && index < photo.colliders.length; index++) {
+      const seen = photo.colliders[index]!
+      const published = map.colliders[index]!
+      same =
+        near(seen.x, published.x, 0.0011) &&
+        near(seen.z, published.z, 0.0011) &&
+        near(seen.r, published.r, 0.0011) &&
+        near(seen.ground, published.ground, 0.0101)
     }
     worldChecked = same ? 'same' : 'different'
+    // As réplicas mostradas enquanto a foto não saía não ficam presas na tela.
+    if (!same) dropAll()
   }
 
   function currentScene(): { scene: World3dScene; layer: World3dPresentationLayer } {

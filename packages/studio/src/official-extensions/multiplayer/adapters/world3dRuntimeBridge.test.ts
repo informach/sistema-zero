@@ -23,6 +23,7 @@ import {
   photographWorld,
   settle,
 } from './__fixtures__/world3d/kitWindow'
+import { WORLD_3D_SOLO_SOURCE } from './__fixtures__/world3d/project'
 import { compileWorld3dRules, WORLD_3D_REACTIONS } from './__fixtures__/world3d/rules'
 import { WORLD_3D_PRESENTATION } from './world3dPresentation'
 import { createWorld3dRuntimeBridge, type World3dRuntimeHost } from './world3dRuntimeBridge'
@@ -321,5 +322,75 @@ describe('ponte do Mundo 3D · ciclo de vida e o jogo individual', () => {
     expect(meshes.some((type) => type !== 'BoxGeometry' && type !== 'CylinderGeometry')).toBe(true)
     expect(height()).toBeGreaterThan(1)
     expect(Math.abs(height() - rigHeight)).toBeLessThan(0.5)
+  })
+})
+
+describe('ponte do Mundo 3D · achados da revisão', () => {
+  async function bridgeWith(options: {
+    map?: World3dPublishedMap
+    source?: string
+    holdModels?: boolean
+  }) {
+    const { rules, map } = await rulesAndMap()
+    const window = createKitWindow({
+      ...(options.source ? { source: options.source } : {}),
+      ...(options.holdModels ? { holdModels: true } : {}),
+    })
+    const entry: { window: KitWindow; bridge: World3dRuntimeHost | null } = { window, bridge: null }
+    opened.push(entry)
+    const bridge = createWorld3dRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      rules,
+      map: options.map ?? map,
+      appearance: WORLD_3D_APPEARANCE,
+      tools: WORLD_3D_TOOLS,
+      descriptor: WORLD_3D_PRESENTATION,
+      controls: simulatorControls(rules),
+      hud: window.hud,
+    })
+    entry.bridge = bridge
+    window.run()
+    await settle()
+    return { window, bridge, map }
+  }
+
+  test('o mesmo terreno com uma árvore mudada de lugar é outro mundo; as réplicas de antes saem', async () => {
+    const moved = WORLD_3D_SOLO_SOURCE.replace(
+      'SZWorld3D.placeThing("arvores", -4, 6);',
+      'SZWorld3D.placeThing("arvores", -4, 8);',
+    )
+    expect(moved).not.toBe(WORLD_3D_SOLO_SOURCE)
+    const { window, bridge } = await bridgeWith({ source: moved, holdModels: true })
+    // Enquanto o modelo não chega não há foto: a réplica aparece (a colisão é do kernel).
+    const handle = bridge.createReplica(avatarView(1, true))
+    expect(layerOf(window).children).toHaveLength(1)
+    await window.releaseModels()
+    await window.loaded()
+    expect(codeOf(() => bridge.applyReplica(handle, avatarView(1, true)))).toBe('STATE_INVALID')
+    expect(layerOf(window).children).toHaveLength(0)
+    expect(bridge.findBoundEntity(1)).toBeNull()
+  })
+
+  test('um último dígito diferente no terreno (outro motor de JavaScript) não recusa a sala', async () => {
+    const { map } = await rulesAndMap()
+    const copy = JSON.parse(JSON.stringify(map)) as World3dPublishedMap & {
+      assets: Array<{ heights?: number[] }>
+    }
+    copy.assets[0]!.heights = copy.assets[0]!.heights!.map((height) => height + 0.004)
+    const { window, bridge } = await bridgeWith({ map: copy })
+    await window.loaded()
+    expect(codeOf(() => bridge.createReplica(avatarView(1, true)))).toBe('ok')
+  })
+
+  test('Tab, andar e pular não fazem o navegador tirar o foco nem rolar a página', async () => {
+    const { window } = await bridgeWith({})
+    await window.loaded()
+    for (const code of ['Tab', 'KeyW', 'ArrowLeft', 'Space']) {
+      let prevented = 0
+      window.fire('keydown', { code, key: code, preventDefault: () => prevented++ })
+      window.fire('keyup', { code, key: code })
+      expect({ code, prevented: prevented > 0 }).toEqual({ code, prevented: true })
+    }
   })
 })

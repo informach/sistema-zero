@@ -199,3 +199,19 @@ describe('Mundo 3D — regras com o mapa', () => {
     expect(together.ok).toBe(false)
   })
 })
+
+describe('Mundo 3D — nomes reservados do mapa', () => {
+  it('regras com uma definição "map-…" ou "terreno-…" são recusadas antes de juntar o mapa', async () => {
+    const { rules } = await compileGame3dAdvancedRules('cooperative', 'a'.repeat(64))
+    const parsed = validateRules(rules)
+    if (!parsed.ok) throw new Error('regras inválidas')
+    const exported = synthetic([])
+    for (const id of ['map-pedra', 'terreno-falso']) {
+      const sample = parsed.value.entities.find((definition) => definition.owner === 'world')!
+      const tricky = { ...parsed.value, entities: [...parsed.value.entities, { ...sample, id }] }
+      expect(validateRules(tricky).ok).toBe(true)
+      const result = await withWorld3dMap(tricky, exported)
+      expect(result.ok ? null : result.issues[0]?.code).toBe('MAP_INVALID')
+    }
+  })
+})
