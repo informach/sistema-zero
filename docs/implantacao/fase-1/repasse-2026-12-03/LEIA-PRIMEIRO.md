@@ -47,3 +47,5 @@ A prioridade agora é preservar e revisar o trabalho à luz da nova proposta. N�
 ## Registro do envio
 
 Commit de preservação do WIP: f5c83df5d. A integração inclui também a história local da P1-11 até c448dad63. Sem marcadores de conflito. Diff-check verificado no commit inicial e na integração. O envio para staging não exige esperar CI para preservar o código; resultados de CI/deploy são registrados separadamente e não são assumidos verdes.
+
+Integração P1-11 registrada em c38f9655917fe95ddae2a404ef9aa7b664f3e6e0. Biome nos dois arquivos de código com conflitos passou após formatação; JSON de execução/exports/journal e diff-check passaram. A branch local anterior staging é preservada como preservado/staging-local-20261203-2a9843717; seus67commits divergentes e arquivos em edição pertencem a outras frentes e não foram sobrescritos. A nova staging local corresponde à worktree de integração desta frente. Na máquina nova, usar origin/staging, não o antigo HEAD2a9843717.
