@@ -96,7 +96,8 @@ export const gameThreeDPresentationRuntimeSource = `
     };
     // Pendura uma peça num modelo, os dois desta camada.
     layer.add = function (parent, part) {
-      if (!live() || !owns(parent) || !owns(part) || parent === part) {
+      // Sem ciclo: o modelo não pode ir parar dentro da própria peça.
+      if (!live() || !owns(parent) || !owns(part) || parent === part || objectContains(part, parent)) {
         warnOnce('presentation-add', 'só dá para juntar peças da mesma camada de apresentação.');
         return false;
       }

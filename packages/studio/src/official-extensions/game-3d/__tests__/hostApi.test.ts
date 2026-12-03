@@ -79,6 +79,8 @@ type Api = Game3dHostApi & {
   getRot(object: RealThree.Object3D, axis: string): number
   setScale(object: RealThree.Object3D, factor: number): void
   pickAtMouse(world: World): RealThree.Object3D | null
+  gridPosition(object: RealThree.Object3D, row: number, col: number): void
+  gridStep(object: RealThree.Object3D): void
   createModelFile(world: World, name: string, size: number): RealThree.Mesh | null
 }
 
@@ -648,5 +650,150 @@ describe('Jogo 3D · camada de apresentação', () => {
     api.setVisible(hero, 'hide')
     expect(hero.visible).toBe(false)
     expect(api.setScaleXYZ(hero, 1, 1, 1)).toBe(true)
+  })
+})
+
+describe('Jogo 3D · câmera de quem hospeda e fim da execução', () => {
+  test('a câmera de quem hospeda acompanha por cima do modo do projeto e o devolve intacto', async () => {
+    const harness = boot()
+    const { api } = harness
+    let kid: RealThree.Mesh | null = null
+    api.runProject(() => {
+      const world = api.createScene('tela')
+      kid = api.createBox(world, { size: 1 })
+      api.cameraMode(world, 'isometrica', kid!)
+      api.animate(world, () => {})
+    })
+    await settle()
+    const world = api.currentScene() as World & {
+      _cameraMode: string
+      _camDistance?: unknown
+    }
+    harness.frame()
+    const projectCamera = world.camera
+    const mode = world._cameraMode
+    expect(mode).toBe('isometric')
+    const layer = api.createPresentationLayer(world)!
+    const hero = layer.createCapsule({ radius: 0.35, height: 1.5 })!
+    api.setPosition(hero, 3, 0.75, -2)
+    expect(api.hostFollowCamera(world, hero, { distance: 7, height: 4 })).toBe(true)
+    harness.frame()
+    // A câmera mostra o herói de quem hospeda; o modo e a câmera do projeto não mudaram.
+    expect(world.camera.position.toArray()).toEqual([3, 4.75, 5])
+    expect(world._cameraMode).toBe(mode)
+    expect(world.camera === projectCamera).toBe(true)
+    expect(world._camDistance === undefined).toBe(true)
+    api.setPosition(hero, 5, 0.75, -2)
+    harness.frame()
+    expect(world.camera.position.toArray()).toEqual([5, 4.75, 5])
+    // Solta: o modo isométrico do projeto volta a seguir o objeto da criança.
+    expect(api.releaseHostCamera(world)).toBe(true)
+    expect(api.releaseHostCamera(world)).toBe(false)
+    harness.frame()
+    const before = world.camera.position.clone()
+    api.setPosition(kid!, 6, 0, 6)
+    harness.frame()
+    expect(world.camera.position.equals(before)).toBe(false)
+    expect(world._cameraMode).toBe(mode)
+  })
+
+  test('num projeto de câmera manual, soltar devolve a pose de antes', async () => {
+    const harness = boot()
+    const { api } = harness
+    api.runProject(() => {
+      const world = api.createScene('tela')
+      api.setCameraPosition(world, 0, 9, 16)
+      api.animate(world, () => {})
+    })
+    await settle()
+    const world = api.currentScene() as World
+    const pose = { p: world.camera.position.toArray(), q: world.camera.quaternion.toArray() }
+    const layer = api.createPresentationLayer(world)!
+    const hero = layer.createBox()!
+    api.hostFollowCamera(world, hero)
+    harness.frame()
+    expect(world.camera.position.toArray()).not.toEqual(pose.p)
+    api.releaseHostCamera(world)
+    harness.frame()
+    expect(world.camera.position.toArray()).toEqual(pose.p)
+    expect(world.camera.quaternion.toArray()).toEqual(pose.q)
+  })
+
+  test('um recomeço que estava na fila não roda depois do descarte geral', async () => {
+    const harness = boot()
+    const { api } = harness
+    const events = harness.events()
+    let runs = 0
+    api.runProject(() => {
+      runs++
+      api.createScene('tela')
+    })
+    await settle()
+    api.restart()
+    api.disposeAll()
+    await settle()
+    expect(runs).toBe(1)
+    expect(api.currentScene() === null).toBe(true)
+    expect(kinds(events)).toEqual(['scene', 'dispose'])
+    // Um projeto novo (runProject) volta a funcionar, e o recomeço também.
+    api.runProject(() => {
+      runs++
+      api.createScene('tela')
+    })
+    api.restart()
+    await settle()
+    expect(runs).toBe(3)
+    expect(api.currentScene() === null).toBe(false)
+  })
+
+  test('o descarte geral encerra a pausa do anfitrião', async () => {
+    const { api } = boot()
+    api.runProject(() => {
+      api.createScene('tela')
+    })
+    api.pause()
+    api.disposeAll()
+    expect(api.isPaused()).toBe(false)
+  })
+
+  test('na pausa, as setas não enfileiram passos em grade (nada anda depois da retomada)', async () => {
+    const harness = boot()
+    const { api } = harness
+    let hero: RealThree.Mesh | null = null
+    api.runProject(() => {
+      const world = api.createScene('tela')
+      hero = api.createBox(world)
+      api.gridPosition(hero!, 0, 0)
+      api.animate(world, () => api.gridStep(hero!))
+    })
+    await settle()
+    harness.frame()
+    api.pause()
+    harness.key('ArrowRight', 'keydown')
+    harness.key('ArrowRight', 'keyup')
+    harness.key('ArrowRight', 'keydown')
+    harness.key('ArrowRight', 'keyup')
+    api.resume()
+    for (let frame = 0; frame < 120; frame++) harness.frame()
+    expect(hero!.position.x).toBe(0)
+    // Fora da pausa, a mesma seta anda um passo.
+    harness.key('ArrowRight', 'keydown')
+    for (let frame = 0; frame < 120; frame++) harness.frame()
+    expect(hero!.position.x).toBeGreaterThan(0.5)
+  })
+
+  test('a camada recusa juntar um modelo dentro da própria peça (ciclo)', async () => {
+    const { api } = boot()
+    api.runProject(() => {
+      api.createScene('tela')
+    })
+    const layer = api.createPresentationLayer(api.currentScene()!)!
+    const model = layer.createModel()!
+    const part = layer.createBox()!
+    expect(layer.add(model, part)).toBe(true)
+    expect(layer.add(part, model)).toBe(false)
+    expect(model.parent === part).toBe(false)
+    expect(layer.remove(model)).toBe(true)
+    expect(layer.count()).toBe(0)
   })
 })

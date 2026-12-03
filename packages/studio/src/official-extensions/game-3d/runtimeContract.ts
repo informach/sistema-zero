@@ -5,7 +5,7 @@
  *
  * O runtime continua sendo um texto concatenado (`runtime.ts`); este arquivo só descreve, em
  * TypeScript, o que ele exporta. `GAME_3D_HOST_API_KEYS` é conferido contra as chaves reais do
- * runtime avaliado (`__tests__/runtimeContract.test.ts`).
+ * runtime avaliado (`__tests__/hostApi.test.ts`).
  *
  * Convenções:
  * - unidades: 1 unidade = 1 bloco do motor; y para cima; mão direita;
@@ -31,7 +31,7 @@ export interface Game3dScene {
  * - `restart`: o recomeço terminou; a cena do evento é a nova (ou `null` se a fábrica falhou
  *   antes de criar uma). Uma cena descartada nunca volta a ser a vigente;
  * - `pause`/`resume`: a pausa do anfitrião (teclas soltas, laços, regras e animações parados);
- * - `dispose`: tudo foi descartado.
+ * - `dispose`: tudo foi descartado (um recomeço que estava na fila não roda mais; a pausa acaba).
  */
 export type Game3dLifecycleType = 'scene' | 'restart' | 'pause' | 'resume' | 'dispose'
 
@@ -102,6 +102,17 @@ export interface Game3dHostApi {
   cameraDistance(scene: Game3dScene, distance: number, height: number): void
   setCameraPosition(scene: Game3dScene, x: number, y: number, z: number): void
   cameraShake(strength: number, seconds: number): void
+  /**
+   * Câmera de quem hospeda: acompanha `object` (distância atrás em z e altura) POR CIMA do modo de
+   * câmera do projeto, sem mudar o modo, o alvo, a distância nem a câmera da criança.
+   */
+  hostFollowCamera(
+    scene: Game3dScene,
+    object: Object3D,
+    options?: { readonly distance?: number; readonly height?: number },
+  ): boolean
+  /** Solta a câmera de quem hospeda: a pose de antes volta e o modo do projeto segue valendo. */
+  releaseHostCamera(scene: Game3dScene): boolean
 }
 
 export const GAME_3D_HOST_API_KEYS = [
@@ -125,6 +136,8 @@ export const GAME_3D_HOST_API_KEYS = [
   'cameraDistance',
   'setCameraPosition',
   'cameraShake',
+  'hostFollowCamera',
+  'releaseHostCamera',
 ] as const satisfies readonly (keyof Game3dHostApi)[]
 
 /** Teto de objetos de apresentação por cena, somando todas as camadas (o mesmo do runtime). */

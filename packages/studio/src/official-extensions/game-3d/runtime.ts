@@ -1528,7 +1528,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       else if (n === 2) { drag = null; pinch = { spread: spread(), zoom: world._framedView.zoom }; }
     });
     listen(world, canvas, 'pointermove', function (e) {
-      if (!active() || !pointers[e.pointerId]) return;
+      if (_hostPaused || !active() || !pointers[e.pointerId]) return;
       pointers[e.pointerId] = { x: e.clientX || 0, y: e.clientY || 0 };
       var v = world._framedView;
       if (pinch && count() >= 2) {
@@ -2937,7 +2937,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       });
     }
     listen(world, window, 'mousemove', function (e) {
-      if (world._cameraMode !== 'fps') return;
+      if (_hostPaused || world._cameraMode !== 'fps') return;
       if (document.pointerLockElement !== world._canvas) return;
       var mx = e.movementX || 0, my = e.movementY || 0;
       if (world._fpsObj && world._fpsObj.rotation) world._fpsObj.rotation.y -= mx * 0.0025;
@@ -2970,7 +2970,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
         });
       }
       listen(world, window, 'pointermove', function (e) {
-        if (!st.dragging) return;
+        if (_hostPaused || !st.dragging) return;
         var cx = e.clientX || 0, cy = e.clientY || 0;
         st.az -= (cx - st.px) * 0.01;
         st.el -= (cy - st.py) * 0.01;
@@ -3068,6 +3068,53 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       if (cam.updateProjectionMatrix) cam.updateProjectionMatrix();
     }
   }
+  // Câmera de quem HOSPEDA o jogo (o Multiplayer acompanha o próprio herói): aplicada a cada
+  // quadro POR CIMA do modo de câmera do projeto, sem mexer nele (modo, alvo, distância e câmera
+  // da criança ficam como estão). Ao soltar, a pose de antes volta e o modo do projeto segue
+  // valendo do próximo quadro em diante, como se nada tivesse acontecido.
+  var _hostCameraTarget = null;
+  function hostFollowCamera(world, obj, opts) {
+    if (!world || world._disposed || !world.camera || !obj || !obj.position) return false;
+    if (!belongsToWorld(world, obj, 'host-camera-world', 'A câmera de quem hospeda o jogo')) return false;
+    opts = opts || {};
+    var hold = world._hostCamera;
+    if (!hold || hold.camera !== world.camera) {
+      if (hold) releaseHostCamera(world);
+      var cam = world.camera;
+      hold = world._hostCamera = { camera: cam, position: cam.position.clone(), quaternion: cam.quaternion.clone() };
+    }
+    hold.target = obj;
+    hold.distance = clamp(opts.distance, 0.5, 500, 7);
+    hold.height = clamp(opts.height, -500, 500, 4);
+    applyHostCamera(world);
+    return true;
+  }
+  function releaseHostCamera(world) {
+    var hold = world && world._hostCamera;
+    if (!hold) return false;
+    world._hostCamera = null;
+    if (!world._disposed && world.camera === hold.camera) {
+      hold.camera.position.copy(hold.position);
+      hold.camera.quaternion.copy(hold.quaternion);
+    }
+    return true;
+  }
+  function applyHostCamera(world) {
+    var hold = world._hostCamera;
+    if (!hold || !hold.target || hold.target._szRemoved || world.camera !== hold.camera) return;
+    var cam = hold.camera;
+    var at = _hostCameraTarget || (_hostCameraTarget = new THREE.Vector3());
+    hold.target.updateWorldMatrix(true, false);
+    hold.target.getWorldPosition(at);
+    var x = at.x, y = at.y, z = at.z;
+    cam.position.set(x, y + hold.height, z + hold.distance);
+    // Câmera pendurada num objeto do projeto (1ª pessoa): a pose vai no espaço do pai.
+    if (cam.parent && cam.parent !== world.scene && cam.parent.worldToLocal) {
+      cam.parent.updateWorldMatrix(true, false);
+      cam.parent.worldToLocal(cam.position);
+    }
+    cam.lookAt(x, y, z);
+  }
   function _updateCameras(world) {
     if (world._cameraMode === 'follow') updateFollow(world);
     else if (world._cameraMode === 'orbit') updateOrbit(world);
@@ -3124,6 +3171,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
           if (!world._animationLoopInstalled) return;
         }
         _updateCameras(world);
+        applyHostCamera(world);
         occludeImportedCamera(world);
         var frameDelta = _paused || _hostPaused || waitingForScene ? 0 : d;
         if (ruled) rules.afterFrame(world.camera, frameDelta);
@@ -3205,7 +3253,17 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     // Copia a lista: dispose() mexe no array original via splice.
     var pending = worlds.slice();
     var announce = pending.length > 0 || _announcedScene !== null;
+    // Fim da execução: um recomeço ainda na fila (as regras o adiam para fora do quadro) não
+    // roda a fábrica de novo, e a pausa do anfitrião acaba junto. Um runProject novo recomeça.
+    _disposedAll = true;
+    _hostPaused = false;
     _quietScenes++;
+    try { disposeEverything(pending); } finally {
+      _quietScenes--;
+      if (announce) emitLifecycle('dispose');
+    }
+  }
+  function disposeEverything(pending) {
     for (var i = 0; i < pending.length; i++) {
       if (pending[i].renderer) pending[i].renderer.setAnimationLoop(null);
     }
@@ -3225,8 +3283,6 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     }
     disposeAudio();
     if (rules) rules.dispose();
-    _quietScenes--;
-    if (announce) emitLifecycle('dispose');
   }
 
   // ======================================================================
@@ -3365,6 +3421,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     g.wired = true;
     if (typeof window === 'undefined' || !window.addEventListener) return;
     listen(world, window, 'keydown', function (e) {
+      if (_hostPaused) return;
       var dir =
         e.code === 'ArrowUp' ? 'forward'
         : e.code === 'ArrowDown' ? 'backward'
@@ -4423,6 +4480,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   var _announcedScene = null;
   var _sceneCheckQueued = false;
   var _quietScenes = 0;
+  var _disposedAll = false;
   function currentScene() { return _currentWorld(); }
   function onLifecycle(fn) {
     if (typeof fn !== 'function') return function () {};
@@ -4488,12 +4546,15 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       return;
     }
     _projectFactory = fn;
+    _disposedAll = false;
     _runFactory();
   }
   // O recomeçar de verdade (as regras o chamam FORA do quadro): descarta as cenas, os
   // objetos, os laços e os listeners da partida e roda a fábrica outra vez. Caches (texturas,
   // modelos, sons carregados) ficam: são do documento, não da partida.
   function _restartNow() {
+    // Depois do descarte geral não há o que recomeçar (o pedido ficou na fila das regras).
+    if (_disposedAll) return;
     // Um aviso só, no fim: as cenas que saem e a que entra não avisam 'scene' no meio.
     _quietScenes++;
     try { restartWorlds(); } finally {
@@ -4603,6 +4664,8 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     currentScene: currentScene,
     onLifecycle: onLifecycle,
     createPresentationLayer: createPresentationLayer,
+    hostFollowCamera: hostFollowCamera,
+    releaseHostCamera: releaseHostCamera,
     hudText: rules.hudText,
     addScore: rules.addScore,
     score: rules.score,
