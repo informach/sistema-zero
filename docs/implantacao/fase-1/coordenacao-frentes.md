@@ -1,3 +1,27 @@
+## Coordenação — tipos completos do SHA03d e prova visual, 03/12/2026
+
+Os quatro grupos de tipos do03d859bb1 passaram no run47027355738.
+CI completo47027355714 ainda não aprovou: o navegador do catálogo esperava13
+ofertas, incluindo as duas bibliotecas fechadas removidas do produto base;
+agora são9 condições gerais e bibliotecas selecionadas separadamente.
+Corrigido somente o contrato visual da base para9, mantendo todas as provas de
+revisão, aceites, retomada, cinco larguras e isolamento. O restante da UI aberta
+continua na unidade4 e não entra nesse leaf. O CI já reprovado foi encerrado
+para não continuar ocupando dois runners Chromium; novo SHA exige CI próprio.
+Houve também retry recuperado no player público móvel; não é causa deste aceite
+nem prova do corte nativo, que segue local.
+
+O consumidor Members V2 e a ponte OwnParent/OwnRegular das aulas passaram em
+Auth+Members reais4/40, incluindo revogação parental sem renovar JWT. O Hub
+preparado já exige origem V2 factual e passou em Auth real4/19 e unidade8/51.
+Sem ativação isolada; os consumidores e writers seguem o corte conjunto.
+
+O avanço local de Members218/219 expôs FK sem UNIQUE inline no banco fresco;
+a frente está regenerando oficialmente as duas últimas migrations inéditas,
+sem enfraquecer a chave. Probes que não chegaram ao corpo não foram aprovados.
+Não integrar essas migrations antes de migração fresca/revisão/gates.
+P1-02/03/05/09/14 seguem abertas; venda e remoção V2 desligadas, produção intacta.
+
 ## Coordenação — vendabilidade e reserva até o efeito final, 03/12/2026
 
 Revisada a unidade3 comercial: nova cotação/reserva reconfere a biblioteca real,

@@ -280,7 +280,7 @@ try {
   await page.getByRole('button', { name: 'Tentar de novo', exact: true }).click()
   await page.getByRole('heading', { name: 'O que cada compra entrega', exact: true }).waitFor()
   const sourceTable = page.locator('table').filter({ hasText: 'Preço proposto' })
-  assert.equal(await sourceTable.locator('tbody tr').count(), 13)
+  assert.equal(await sourceTable.locator('tbody tr').count(), 9)
   await page.getByRole('heading', { name: 'Revisões de preço', exact: true }).waitFor()
   await page.getByText('Pagamento único · 12 meses', { exact: true }).first().waitFor()
   await page
@@ -450,7 +450,7 @@ try {
   await page.screenshot({ path: join(artifacts, 'catalogo-tema-console.png'), fullPage: true })
   assert.deepEqual(errors, [])
   console.log(
-    'OK: fonte real, 13 ofertas, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
+    'OK: tabela oficial, 9 ofertas gerais, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
   )
 } finally {
   await browser?.close()
