@@ -7,16 +7,20 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
 
   function transitionGameState(n) {
     var prev = state;
-    var resuming = n === 'jogando' && prev === 'pausado';
+    // Recomeço pedido por quem hospeda: partida nova mesmo no meio de uma (hostRestart).
+    var forced = _forceNewRun && n === 'jogando';
+    _forceNewRun = false;
+    var resuming = n === 'jogando' && prev === 'pausado' && !forced;
     state = n;
     mouseHeld = false;
     mouseJust = false;
     if (n !== 'jogando') releaseFpsInput();
     applyStateScreens(n);
-    var newRun = n === 'jogando' && prev !== 'jogando' && prev !== 'pausado';
+    var newRun = n === 'jogando' && (forced || (prev !== 'jogando' && prev !== 'pausado'));
     // Voltar ao menu também volta para a fase 1 (o "o número da fase" lido lá diz 1).
     if (n === 'menu') resetLevels();
     if (newRun) {
+      retireHostScene();
       resetLevels();
       playTime = 0;
       entityLimitWarned = false;
@@ -46,6 +50,8 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     }
     // Começar a partida é começar a fase 1 (depois do "Quando o jogo entrar no estado jogando").
     if (newRun) runLevelStart();
+    // Os moldes foram refeitos: a cena de quem hospeda é outra.
+    if (newRun) renewHostScene('restart');
   }
 
   function setState(name) {
@@ -59,7 +65,7 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     try {
       while (stateQueue.length) {
         var requested = stateQueue.shift();
-        if (!requested || requested === state) continue;
+        if (!requested || (requested === state && !_forceNewRun)) continue;
         if (transitions >= MAX_GAME_STATE_TRANSITIONS) {
           warnOnce('game-state-cycle', 'as mudanças de estado do jogo entraram em ciclo — revise os "Quando o jogo entrar no estado"');
           stateQueue.length = 0;
@@ -129,6 +135,9 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
       return;
     }
     projectFactory = fn;
+    if (worldReady) retireHostScene();
     executeProjectFactory();
+    // Uma receita nova com o mundo já pronto: os moldes mudaram, a cena de quem hospeda também.
+    if (worldReady) renewHostScene('scene');
   }
 `

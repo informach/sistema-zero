@@ -56,6 +56,9 @@ export const GAME_3D_ADVANCED_LIFECYCLE: RuntimeLifecycleContract = {
   runMethod: 'runProject',
   managedProjectRun: true,
   bootMethod: 'start',
+  // Pausa de quem hospeda (separada do estado "pausado" da criança): solta teclas e congela o mundo.
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
   disposeMethod: 'disposeAll',
 }
 
