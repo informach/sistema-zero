@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import path from 'node:path'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { normalizeFinancialCaptures } from '../../../members/src/domain/entitlement/financial-coverage'
 import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from '../../src/application/create-subscription/plan-change-credit.service'
 import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
@@ -20,6 +21,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleFinancialSourceJournal } from '../../src/infrastructure/persistence/drizzle/financial-source-journal'
 import { DrizzleIdempotencyStore } from '../../src/infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzleMetricsRepository } from '../../src/infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzlePaidPeriodRecoveryQueue } from '../../src/infrastructure/persistence/drizzle/paid-period-recovery.repository'
@@ -121,7 +123,7 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
       migrationsSchema: 'drizzle',
     })
     repo = new DrizzlePaymentRepository(conn.db)
-  })
+  }, 60_000)
 
   afterAll(async () => {
     await conn?.close()
@@ -415,6 +417,70 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
       expect((await f.required()).refundOperation).toBeNull()
     }
     expect(f.gateway.refundedCard).toHaveLength(0)
+  })
+
+  test('cash arriving after a qualified unpaid reversal remains recorded without resurrecting the released financing', async () => {
+    const f = await unpaidCreditReversal()
+    await repo.save(f.source, f.basis)
+    expect((await f.required()).planChangeCredit).toMatchObject({
+      state: 'RELEASED',
+      releaseReason: 'TARGET_UNPAID_AND_CANCELED',
+    })
+    const parent = (await f.subscriptions.findById(f.target.id))!
+    parent.registerInitialProviderPayment('492')
+    await f.subscriptions.save(parent)
+    await f.subscriptions.bindInitialPayment({
+      subscriptionId: parent.id,
+      consumerId: parent.consumerId,
+      provider: parent.provider,
+      providerSubscriptionId: parent.providerSubscriptionId!,
+      providerPaymentId: '492',
+      paymentId: f.cash.id,
+    })
+    const cash = (await repo.findById(f.cash.id))!,
+      paidAt = new Date(),
+      period = {
+        startsAt: paidAt.toISOString(),
+        endsAt: new Date(paidAt.getTime() + 30 * 86_400_000).toISOString(),
+      }
+    cash.confirmSubscriptionChargePaid({
+      subscriptionId: parent.id,
+      provider: parent.provider,
+      providerPaymentId: '492',
+      amount: cash.amount,
+      paidAt,
+      access: { version: 1, kind: 'VERIFIED_PERIOD', period },
+    })
+    await repo.save(cash)
+    await f.subscriptions.recordPaidCycle({
+      subscriptionId: parent.id,
+      consumerId: parent.consumerId,
+      provider: parent.provider,
+      providerSubscriptionId: parent.providerSubscriptionId!,
+      chargeId: '492',
+      paidAt,
+    })
+    const current = await new DrizzleFinancialSourceJournal(conn.db).observe(
+      { kind: 'subscription', id: parent.id },
+      parent.consumerId,
+    )
+    expect(current.snapshot.facts.captures).toMatchObject([
+      {
+        paymentId: cash.id,
+        state: 'PAID',
+        amountInCents: '2710',
+        ledgerConfirmed: true,
+        financing: { status: 'unqualified' },
+      },
+    ])
+    const normalized = normalizeFinancialCaptures(current.snapshot, {
+      accessPolicy: { mode: 'billing_cycle', durationValue: null, durationUnit: null },
+      oneTimeStartsAt: null,
+    })
+    expect(normalized.captures).toEqual([])
+    expect(normalized.review).toEqual([{ paymentId: cash.id, reason: 'FINANCING_UNQUALIFIED' }])
+    expect((await repo.findById(cash.id))?.status).toBe('PAID')
+    expect((await f.required()).planChangeCredit?.state).toBe('RELEASED')
   })
 
   test('credit reversal holds the target source until its own commit across two connections', async () => {

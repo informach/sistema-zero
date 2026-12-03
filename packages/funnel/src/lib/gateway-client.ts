@@ -2,6 +2,8 @@ import type { BillingPeriod } from '@sistemazero/core/billing'
 import {
   FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
   FINANCIAL_SOURCE_MAX_BYTES,
+  FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+  FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS,
   type FinancialSourceLookupRequest,
   FinancialSourceLookupRequestSchema,
   type FinancialSourceReference,
@@ -600,6 +602,22 @@ export function createGatewayClient(opts: GatewayClientOptions) {
      * Delivery id determinístico pelo pagamento — a entrega é deduplicável e o
      * header integra a assinatura HMAC de ponta a ponta.
      */
+    async recordFinancialSource(input: FinancialSourceReference): Promise<GatewayResult> {
+      const reference = FinancialSourceReferenceSchema.parse(input),
+        rawBody = JSON.stringify(reference),
+        path = '/members/webhooks/financial-source'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody, undefined, reference.eventId),
+          body: rawBody,
+        },
+        FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS,
+        FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+      )
+    },
+
     async grantMembersAccess(input: GrantMembersInput): Promise<GatewayResult> {
       const rawBody = JSON.stringify(input)
       const path = '/members/webhooks/grant'

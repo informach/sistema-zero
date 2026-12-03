@@ -24,6 +24,7 @@ import { ValidationError } from '../../../domain/shared/errors'
 import { cancellationRecordFromWire } from './cancellation-record.mapper'
 import { PG_CHANNELS } from './channels'
 import type { Database } from './db'
+import { readInitialCreditFinancing } from './financial-credit-financing'
 import {
   entitlementSourceHeads as heads,
   outbox,
@@ -341,10 +342,18 @@ async function collectFacts(
       status: subscriptions.status,
       provider: subscriptions.provider,
       currency: subscriptions.currency,
+      amountInCents: subscriptions.amountInCents,
       intervalMonths: subscriptions.intervalMonths,
       canceledAt: subscriptions.canceledAt,
       cancellationRecord: subscriptions.cancellationRecord,
       initialPaymentId: subscriptions.initialPaymentId,
+      creditMetadata: sql<
+        Record<string, unknown>
+      >`(select case when octet_length(value::text)<=8192 then value
+          else '{"planChangeId":"unavailable"}'::jsonb end from (
+        select coalesce(jsonb_object_agg(key,item),'{}'::jsonb) as value
+        from jsonb_each(${subscriptions.metadata}) fields(key,item)
+        where key in ('planChangeCreditSource','planChangeId')) bounded_credit)`,
       metadata: sql<
         Record<string, unknown>
       >`payments.financial_contract_metadata(${subscriptions.metadata})`,
@@ -399,6 +408,19 @@ async function collectFacts(
     throw new ValidationError('Fonte financeira excede o limite de capturas')
   const contract = readPurchaseContractReference(parent.metadata) ?? null
   const cancellation = cancellationRecordFromWire(parent.cancellationRecord)
+  const unknownCreditRole =
+    parent.initialPaymentId === null &&
+    (Object.hasOwn(parent.creditMetadata, 'planChangeCreditSource') ||
+      Object.hasOwn(parent.creditMetadata, 'planChangeId'))
+  const financing =
+    parent.initialPaymentId === null
+      ? undefined
+      : await readInitialCreditFinancing(tx, {
+          subscriptionId: parent.id,
+          initialPaymentId: parent.initialPaymentId,
+          consumerId,
+          metadata: parent.creditMetadata,
+        })
   return {
     source,
     consumerId,
@@ -418,7 +440,15 @@ async function collectFacts(
         canonicalJson(childContract) !== canonicalJson(contract)
       )
         throw new ValidationError('Captura não corresponde à fonte financeira')
-      return captureOf(payment, ledgerId !== null, true)
+      return {
+        ...captureOf(payment, ledgerId !== null, true),
+        // Old sources do not acquire an initial role by chronology. Reduced cash with an
+        // unproven credit role stays unqualified; independent full-price cycles stay separate.
+        ...(unknownCreditRole && payment.amountInCents !== parent.amountInCents
+          ? { financing: { status: 'unqualified' as const } }
+          : {}),
+        ...(payment.id === parent.initialPaymentId && financing ? { financing } : {}),
+      }
     }),
   }
 }

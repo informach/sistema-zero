@@ -7,7 +7,10 @@ import {
 } from '@sistemazero/core/zappy'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
-import { financialGrantRoute } from './src/infrastructure/config/financial-grant-route'
+import {
+  financialGrantRoute,
+  financialNotificationRoute,
+} from './src/infrastructure/config/financial-grant-route'
 import { financialRecoveryRoute } from './src/infrastructure/config/financial-recovery-route'
 import { financialRefreshRoute } from './src/infrastructure/config/financial-refresh-route'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
@@ -3653,6 +3656,10 @@ const config: GatewayConfigInput = {
     // Concessão/assinatura (funil → gateway → members): HMAC de borda do funil +
     // o gateway re-assina como consumer `gateway` (members verifica com GATEWAY_HMAC_SECRET).
     financialGrantRoute({
+      membersInternalToken: MEMBERS_INTERNAL_TOKEN,
+      paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
+    }),
+    financialNotificationRoute({
       membersInternalToken: MEMBERS_INTERNAL_TOKEN,
       paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
     }),

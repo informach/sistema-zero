@@ -5,8 +5,11 @@ import {
 } from '@sistemazero/core/billing'
 import {
   FINANCIAL_SOURCE_CHANGED_EVENT,
+  FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+  FinancialSourceReferenceSchema,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
+import { RequestBodyTooLargeError, readTextBodyWithLimit } from '@sistemazero/core/http'
 import type { FunnelRepo, Lead } from '../db/repo'
 import type { GatewayClient } from '../lib/gateway-client'
 import { json, jsonError } from '../lib/http'
@@ -28,6 +31,7 @@ export interface WebhookDeps {
   /** Financial owner attested by the authenticated Gateway, not the Funnel edge consumer. */
   expectedConsumerId?: string
   readCurrentFinancialSource?: GatewayClient['readCurrentFinancialSource']
+  recordFinancialSource?: GatewayClient['recordFinancialSource']
   clock?: () => Date
   deliverAcceptedPurchase?: (
     notice: AcceptedPaymentNotice,
@@ -76,8 +80,18 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
     return jsonError('Não autorizado.', 401, 'UNAUTHORIZED')
   }
 
-  const raw = await request.text()
+  let raw: string
+  try {
+    raw = await readTextBodyWithLimit(request, 128 * 1024, request.signal)
+  } catch (error) {
+    return jsonError(
+      'Corpo da notificação inválido.',
+      error instanceof RequestBodyTooLargeError ? 413 : 400,
+      'BAD_REQUEST',
+    )
+  }
   let payload: {
+    id?: unknown
     event?: string
     data?: {
       paymentId?: string
@@ -93,17 +107,53 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
   } catch {
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload))
+    return jsonError('Notificação inválida.', 400, 'BAD_REQUEST')
 
   const deliveryId = request.headers.get('x-delivery-id')
   const eventName = payload.event ?? request.headers.get('x-event-type') ?? ''
-  // Reader-first rollout: never acknowledge a financial version before the
-  // Members inbox/projection transaction is connected. The sender must retry.
-  if (eventName === FINANCIAL_SOURCE_CHANGED_EVENT)
-    return jsonError(
-      'Conferência financeira indisponível; reentregar.',
-      503,
-      'FINANCIAL_SOURCE_RETRY',
-    )
+  if (eventName === FINANCIAL_SOURCE_CHANGED_EVENT) {
+    if (new TextEncoder().encode(raw).byteLength > FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES)
+      return jsonError('Notificação financeira excede o limite.', 413, 'PAYLOAD_TOO_LARGE')
+    const reference = FinancialSourceReferenceSchema.safeParse(payload.data)
+    if (!reference.success || !deliveryId || deliveryId.length > 200 || payload.id !== deliveryId)
+      return jsonError('Referência financeira inválida.', 400, 'BAD_REQUEST')
+    if (!deps.expectedConsumerId || reference.data.consumerId !== deps.expectedConsumerId)
+      return jsonError('Origem financeira não autorizada.', 403, 'FORBIDDEN')
+    if (!deps.recordFinancialSource)
+      return jsonError(
+        'Conferência financeira indisponível; reentregar.',
+        503,
+        'FINANCIAL_SOURCE_RETRY',
+      )
+    try {
+      const result = await deps.recordFinancialSource(reference.data)
+      if (
+        result.status !== 202 ||
+        !result.body ||
+        typeof result.body !== 'object' ||
+        !('ok' in result.body) ||
+        result.body.ok !== true ||
+        !('eventId' in result.body) ||
+        result.body.eventId !== reference.data.eventId ||
+        !('duplicate' in result.body) ||
+        typeof result.body.duplicate !== 'boolean'
+      )
+        return jsonError(
+          'Notificação financeira não persistida; reentregar.',
+          503,
+          'FINANCIAL_SOURCE_RETRY',
+        )
+      // The queue is the ONLY delivery ledger. Generic legacy dedupe must not hide financial work.
+      return json({ ok: true }, 202)
+    } catch {
+      return jsonError(
+        'Notificação financeira não persistida; reentregar.',
+        503,
+        'FINANCIAL_SOURCE_RETRY',
+      )
+    }
+  }
   const paymentId = payload.data?.paymentId ?? null
   const subscriptionId =
     typeof payload.data?.subscriptionId === 'string' ? payload.data.subscriptionId : null

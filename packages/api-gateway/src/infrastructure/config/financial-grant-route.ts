@@ -1,6 +1,8 @@
 import {
   FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
   FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
+  FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+  FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import type { GatewayConfigInput } from './gateway-config.schema'
@@ -35,5 +37,18 @@ export function financialGrantRoute(input: {
     maxBodyBytes: FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
     timeoutMs: FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
     rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+  }
+}
+
+/** This endpoint only durably schedules reconciliation; it cannot grant access. */
+export function financialNotificationRoute(
+  input: Parameters<typeof financialGrantRoute>[0],
+): Route {
+  return {
+    ...financialGrantRoute(input),
+    id: 'members-webhook-financial-source',
+    pathPattern: '/members/webhooks/financial-source',
+    maxBodyBytes: FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+    timeoutMs: FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS,
   }
 }

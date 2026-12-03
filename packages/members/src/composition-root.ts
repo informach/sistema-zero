@@ -1649,6 +1649,7 @@ export async function createApplication(env: Env): Promise<Application> {
       grant,
       internalToken: env.INTERNAL_API_TOKEN,
       financialGrant: financialConsumer?.receiver,
+      financialNotifications: financialConsumer?.queue,
       grantManual,
       revoke,
       processed,

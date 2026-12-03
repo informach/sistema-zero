@@ -32,6 +32,7 @@ export interface FinancialCoverageWindow {
   paymentIds: string[]
 }
 export type FinancialCaptureReviewReason =
+  | 'FINANCING_UNQUALIFIED'
   | 'LEDGER_UNCONFIRMED'
   | 'PAYMENT_TIME_UNAVAILABLE'
   | 'PERIOD_UNAVAILABLE'

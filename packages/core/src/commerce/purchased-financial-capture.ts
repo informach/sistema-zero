@@ -195,7 +195,16 @@ function assessCapture(
     return review('CAPTURE_PERIOD_UNAVAILABLE')
   // A smaller first payment does not itself prove the original credit is still financing it.
   // A later independently paid full-price cycle has its own monetary basis.
-  if (paymentId === initialPaymentId && commercial.planChangeCreditCents !== undefined)
-    return review('FINANCING_UNQUALIFIED')
+  if (capture.financing?.status === 'unqualified') return review('FINANCING_UNQUALIFIED')
+  if (paymentId === initialPaymentId && commercial.planChangeCreditCents !== undefined) {
+    const funding = capture.financing
+    if (
+      funding?.status !== 'allocated' ||
+      funding.amountInCents !== BigInt(commercial.planChangeCreditCents).toString() ||
+      funding.sourcePaymentId === paymentId ||
+      Date.parse(funding.allocatedAt) > Date.parse(capturedAt)
+    )
+      return review('FINANCING_UNQUALIFIED')
+  }
   return { kind: 'PAID', paymentId, paidAt: capture.paidAt, billingPeriod: capture.billingPeriod }
 }

@@ -17,6 +17,7 @@ import {
 import { FinancialSourceUnavailableError } from '../../../domain/entitlement/financial-source.errors'
 import { currentChallengeKey } from '../../../domain/gamification/challenges'
 import { deterministicSourceId } from '../../../domain/gamification/source-id'
+import type { FinancialSourceNotificationQueue } from '../../../domain/ports/financial-source-notification-queue.port'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
 import type { ProcessedWebhookRepository } from '../../../domain/ports/processed-webhook-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
@@ -34,6 +35,7 @@ import {
   SubscriptionWebhookBody,
 } from '../dtos'
 import { readFinancialGrantInput } from '../financial-grant-input'
+import { readFinancialNotificationInput } from '../financial-notification-input'
 import { getRawBody, isOversizeBody } from '../raw-body'
 import { assertWebhookSignature } from '../webhook-auth'
 
@@ -80,6 +82,7 @@ export interface WebhooksRoutesDeps {
   /** Existing Gateway → Members credential; required for the new financial protocol. */
   internalToken?: string
   financialGrant?: Pick<ReceiveFinancialPurchaseService, 'execute'>
+  financialNotifications?: Pick<FinancialSourceNotificationQueue, 'record'>
   toleranceSeconds: number
   now: () => Date
   logger: Logger
@@ -115,6 +118,19 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
 
   return new Elysia({ prefix: '/members/webhooks' })
     .onTransform(verify)
+    .post('/financial-source', async ({ request, headers, set }) => {
+      const input = readFinancialNotificationInput({
+        request,
+        deliveryId: resolveDeliveryId(headers),
+        internalToken: deps.internalToken,
+      })
+      if (!deps.financialNotifications) throw new FinancialSourceUnavailableError()
+      const result = await deps.financialNotifications.record(input.reference, {
+        expectedConsumerId: input.expectedConsumerId,
+      })
+      set.status = 202
+      return { ok: true, eventId: input.reference.eventId, duplicate: result.duplicate }
+    })
     .post(
       '/grant',
       async ({ request, headers, body, set }) => {

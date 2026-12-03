@@ -294,6 +294,44 @@ test('coupon is initial only and an unqualified credit does not become money', a
   )
 })
 
+test('a native retained allocation qualifies only its exact credit amount and initial cash', async () => {
+  const f = await fixture(true)
+  f.commercial.planChangeCreditCents = 1000
+  f.commercial.chargedPriceCents = 8700
+  f.facts.purchaseContract!.hash = await purchasedOfferFingerprint(f.commercial)
+  const capture = f.facts.captures[0]!
+  capture.amountInCents = '8700'
+  capture.financing = {
+    status: 'allocated',
+    sourcePaymentId: crypto.randomUUID(),
+    amountInCents: '1000',
+    allocatedAt: '2026-11-30T11:59:00.000Z',
+  }
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment.kind).toBe(
+    'PAID',
+  )
+  capture.financing.amountInCents = '999'
+  expect((await verifyPurchasedFinancialCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'FINANCING_UNQUALIFIED',
+  })
+  capture.financing = { status: 'unqualified' }
+  expect((await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment).toEqual({
+    kind: 'REVIEW',
+    reason: 'FINANCING_UNQUALIFIED',
+  })
+  f.facts.captures.push({
+    ...capture,
+    paymentId: crypto.randomUUID(),
+    providerPaymentId: '392',
+    amountInCents: '9700',
+    financing: undefined,
+  })
+  const recovered = (await verifyRecoverablePurchasedCapture(await f.observe(), f.input)).assessment
+  expect(recovered.kind).toBe('PAID')
+  if (recovered.kind === 'PAID') expect(recovered.paymentId).not.toBe(f.paymentId)
+})
+
 test('the original observation lease cannot be extended by waiting or changing the proof body', async () => {
   const f = await fixture(),
     observation = await f.observe()

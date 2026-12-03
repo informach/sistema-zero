@@ -43,8 +43,6 @@ export class DeliverRecoveredFinancialPurchaseService {
       if (signal?.aborted) throw new FinancialSourceUnavailableError()
     }
     ensureActive()
-    // No original credit financing is authorized until its reservation/dependencies qualify.
-    if (commercial.planChangeCreditCents !== undefined) throw new FinancialFinancingRequiredError()
     let proof: Awaited<ReturnType<typeof verifyRecoverablePurchasedCapture>>
     try {
       const observed = await this.deps.authority.refresh(
@@ -75,7 +73,11 @@ export class DeliverRecoveredFinancialPurchaseService {
         throw new FinancialSourceConflictError()
       throw new FinancialSourceUnavailableError()
     }
-    if (proof.assessment.kind !== 'PAID') throw new FinancialSourceUnavailableError()
+    if (proof.assessment.kind !== 'PAID') {
+      if (proof.assessment.reason === 'FINANCING_UNQUALIFIED')
+        throw new FinancialFinancingRequiredError()
+      throw new FinancialSourceUnavailableError()
+    }
     const capture = proof.assessment,
       source = proof.observation.reference.source
     const grant = FinancialPurchaseGrantSchema.parse({

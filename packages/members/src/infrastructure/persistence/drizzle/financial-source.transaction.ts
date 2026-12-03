@@ -254,6 +254,7 @@ function freezeObservation(value: FinancialSourceObservation) {
           value.snapshot.facts.captures.map((capture) =>
             Object.freeze({
               ...capture,
+              ...(capture.financing ? { financing: Object.freeze({ ...capture.financing }) } : {}),
               billingPeriod: capture.billingPeriod
                 ? Object.freeze({ ...capture.billingPeriod })
                 : null,

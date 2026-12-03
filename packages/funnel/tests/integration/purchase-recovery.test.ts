@@ -22,7 +22,7 @@ import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-sto
 import { fakePurchaseFulfillment } from '../fakes/purchase-fulfillment'
 
 const token = 'local-purchase-recovery-token'
-test('versão financeira nova não é confirmada antes da conexão da inbox transacional de Members', async () => {
+test('a referência financeira válida continua pendente quando a fila de Members não está configurada', async () => {
   const fake = createFakeRepo(),
     deliveryId = crypto.randomUUID()
   const request = () =>
@@ -30,13 +30,22 @@ test('versão financeira nova não é confirmada antes da conexão da inbox tran
       method: 'POST',
       headers: { 'x-internal-token': token, 'x-delivery-id': deliveryId },
       body: JSON.stringify({
+        id: deliveryId,
         event: 'entitlement_source.changed',
-        data: { eventId: crypto.randomUUID() },
+        data: {
+          version: 1,
+          eventId: crypto.randomUUID(),
+          source: { kind: 'payment', id: crypto.randomUUID() },
+          consumerId: 'actual-money-owner',
+          sourceVersion: 1,
+          snapshotHash: 'a'.repeat(64),
+        },
       }),
     })
   const deps = {
     repo: fake.repo,
     internalToken: token,
+    expectedConsumerId: 'actual-money-owner',
     fulfill: async () => {
       throw new Error('Cannot grant before financial projection')
     },

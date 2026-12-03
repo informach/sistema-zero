@@ -2,6 +2,7 @@ import type { FinancialSourceSnapshot } from '@sistemazero/core/commerce'
 
 type Capture = FinancialSourceSnapshot['facts']['captures'][number]
 export type FinancialSettlementFailureReason =
+  | 'FINANCING_UNQUALIFIED'
   | 'LEDGER_UNCONFIRMED'
   | 'PAYMENT_TIME_UNAVAILABLE'
   | 'CAPTURE_TIME_DIVERGENCE'
@@ -32,6 +33,8 @@ export function inspectFinancialCaptureSettlement(
       openReviews: ProviderReviewReason[]
     } {
   if (!capture.ledgerConfirmed) return { status: 'review', reason: 'LEDGER_UNCONFIRMED' }
+  if (capture.financing?.status === 'unqualified')
+    return { status: 'review', reason: 'FINANCING_UNQUALIFIED' }
   if (capture.paidAt === null) return { status: 'review', reason: 'PAYMENT_TIME_UNAVAILABLE' }
   const paidAt = Date.parse(capture.paidAt),
     refundedAt = capture.refundedAt === null ? null : Date.parse(capture.refundedAt)

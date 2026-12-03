@@ -107,7 +107,10 @@ function applyLicensedCourseTimeline(
   if (
     course.review.length &&
     (course.periods.length === 0 ||
-      course.review.some(({ reason }) => !isProviderFinancialCoverageReview(reason)))
+      course.review.some(
+        ({ reason }) =>
+          !isProviderFinancialCoverageReview(reason) && reason !== 'FINANCING_UNQUALIFIED',
+      ))
   )
     return {
       status: 'review',
@@ -238,7 +241,10 @@ function applyFinancialTimeline(
   if (
     financial.review.length &&
     (financial.captures.length === 0 ||
-      financial.review.some(({ reason }) => !isProviderFinancialCoverageReview(reason)))
+      financial.review.some(
+        ({ reason }) =>
+          !isProviderFinancialCoverageReview(reason) && reason !== 'FINANCING_UNQUALIFIED',
+      ))
   )
     return { status: 'review', reason: 'financial-captures-unresolved' }
 

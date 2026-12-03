@@ -193,6 +193,10 @@ export function buildApp(
       import('../src/application/grant-entitlement/receive-financial-purchase.service').ReceiveFinancialPurchaseService,
       'execute'
     >
+    financialNotifications?: Pick<
+      import('../src/domain/ports/financial-source-notification-queue.port').FinancialSourceNotificationQueue,
+      'record'
+    >
     manageEntitlement?: ManageEntitlementService
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
@@ -925,6 +929,7 @@ export function buildApp(
       grant,
       internalToken: opts.internalToken,
       financialGrant: opts.financialGrant,
+      financialNotifications: opts.financialNotifications,
       grantManual:
         opts.grantManual ??
         new GrantManualEntitlementService({

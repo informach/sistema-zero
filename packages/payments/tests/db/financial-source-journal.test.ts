@@ -152,6 +152,7 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     f: Awaited<ReturnType<typeof recurring>>,
     total: number,
     reviewed = false,
+    providerIdBase = 1000000,
   ) {
     await tx.execute(sql`insert into payments.payments
       (id,version,consumer_id,status,method,amount_in_cents,currency,provider,provider_payment_id,
@@ -162,7 +163,7 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       from payments.payments cross join generate_series(2,${total}::integer) n where id=${f.child.id}`)
     if (reviewed) {
       // Each native ID remains numeric and globally unique. One open warning per real child.
-      await tx.execute(sql`update payments.payments set provider_payment_id=(1000000+row_number)::text
+      await tx.execute(sql`update payments.payments set provider_payment_id=(${providerIdBase}::bigint+row_number)::text
         from (select id as child_id,row_number() over(order by id) from payments.payments where subscription_id=${f.parent.id}) ids
         where id=ids.child_id`)
       await tx.execute(sql`update payments.payments set version=version+1, metadata=metadata || jsonb_build_object(
@@ -209,6 +210,57 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
       )[0]?.n,
     ).toBe(3200)
   })
+  test('legacy financing markers share the source byte budget without rejecting the cash commit', async () => {
+    const probe = await recurring()
+    await journal.transact(probe.source, 'funnel', (tx) =>
+      addControlledCycles(tx, probe, 1, true, 2000000),
+    )
+    // Size one native fixture before creating the large set. Recorded cash/reviews are never pruned.
+    const [sample] = await conn.sql<{ bytes: number }[]>`select octet_length(jsonb_build_object(
+      'paymentId',p.id::text,'providerPaymentId',p.provider_payment_id,'state',p.status::text,
+      'amountInCents',p.amount_in_cents::text,'currency',p.currency,
+      'paidAt',p.paid_at::text,'refundedAt',null,'billingPeriod',p.cycle_access,'ledgerConfirmed',false,
+      'metadata',payments.financial_projection_metadata(p.metadata))::text) as bytes
+      from payments.payments p where p.id=${probe.child.id}`
+    if (!sample || !Number.isSafeInteger(sample.bytes) || sample.bytes <= 0)
+      throw new Error('Invalid native fixture size')
+    const total = Math.floor((2097152 - 8192 - 32768) / sample.bytes)
+    expect(total).toBeGreaterThan(1000)
+    expect(total).toBeLessThan(4096)
+    const f = await recurring()
+    const result = await journal.transact(f.source, 'funnel', async (tx) => {
+      await addControlledCycles(tx, f, total, true)
+      const [available] = await tx.execute<{ reason: string | null }>(
+        sql`select payments.financial_source_capacity('subscription',${f.parent.id}::uuid) as reason`,
+      )
+      expect(available?.reason).toBeNull()
+      await tx
+        .update(subscriptions)
+        .set({
+          amountInCents: 2000n,
+          metadata: {
+            ...f.parent.metadata,
+            planChangeId: crypto.randomUUID(),
+            planChangeCreditSource: crypto.randomUUID(),
+          },
+        })
+        .where(eq(subscriptions.id, f.parent.id))
+      const [budget] = await tx.execute<{ reason: string | null }>(
+        sql`select payments.financial_source_capacity('subscription',${f.parent.id}::uuid) as reason`,
+      )
+      expect(budget?.reason).toBe('SOURCE_BYTES_LIMIT')
+    })
+    expect(result.snapshot.facts).toMatchObject({
+      status: 'ACTIVE',
+      unavailable: 'SOURCE_BYTES_LIMIT',
+      captures: [],
+    })
+    const [cash] =
+      await conn.sql`select count(*)::int n from payments.payments where subscription_id=${f.parent.id} and status='PAID'`
+    expect(cash!.n).toBeGreaterThan(1000)
+    expect((await journal.observe(f.source, 'funnel')).reference).toEqual(result.reference)
+  }, 15_000)
+
   test('all 4096 bounded captures remain available and unrelated large metadata is never projected', async () => {
     const f = await recurring()
     const result = await journal.transact(f.source, 'funnel', async (tx) => {

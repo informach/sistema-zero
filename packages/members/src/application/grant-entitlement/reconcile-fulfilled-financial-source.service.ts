@@ -10,7 +10,6 @@ import {
 } from '@sistemazero/core/commerce'
 import {
   FinancialAccountInactiveError,
-  FinancialFinancingRequiredError,
   FinancialSourceConflictError,
   FinancialSourceUnavailableError,
 } from '../../domain/entitlement/financial-source.errors'
@@ -108,9 +107,6 @@ export class ReconcileFulfilledFinancialSourceService {
     )
       throw new FinancialSourceConflictError()
     if (!stored.fulfilledAt) return { status: 'first-delivery-required', original }
-    // Original credit financing still needs the dedicated reservation/revision qualification.
-    // This private partial path must never acknowledge or grant based on unqualified credit.
-    if (commercial.planChangeCreditCents !== undefined) throw new FinancialFinancingRequiredError()
     let active: boolean
     try {
       active = await this.deps.accounts.isActive(accountId, { signal })

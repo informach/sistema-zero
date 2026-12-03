@@ -458,6 +458,9 @@ export function createFakeGateway(): FakeGatewayState {
       calls.ensureBuyer.push({ input })
       return { status: ensureBuyerStatus, body: ensureBuyerBody }
     },
+    async recordFinancialSource(): Promise<GatewayResult> {
+      throw new Error('Financial notification transport must be explicitly configured in this test')
+    },
     async grantMembersAccess(input): Promise<GatewayResult> {
       calls.grant.push({ input })
       return { status: grantStatus, body: { ok: true, granted: 1 } }

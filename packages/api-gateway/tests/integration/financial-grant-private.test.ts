@@ -2,27 +2,47 @@ import { expect, test } from 'bun:test'
 import {
   FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
   FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
+  FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+  FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
 } from '@sistemazero/core/commerce'
 import { canonicalHmacMessage, signHmac, verifyHmacSignature } from '@sistemazero/core/security'
 import config from '../../gateway.config'
 import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
-import { financialGrantRoute } from '../../src/infrastructure/config/financial-grant-route'
+import {
+  financialGrantRoute,
+  financialNotificationRoute,
+} from '../../src/infrastructure/config/financial-grant-route'
 import { fakeForwarder } from '../helpers'
 
-test('paid grant accepts only Funnel and attests the actual financial owner before resigning exact bytes', async () => {
+test.each([
+  {
+    build: financialGrantRoute,
+    bytes: FINANCIAL_PURCHASE_GRANT_MAX_BYTES,
+    timeout: FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS,
+  },
+  {
+    build: financialNotificationRoute,
+    bytes: FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES,
+    timeout: FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS,
+  },
+])('financial ingress accepts only Funnel and attests the actual financial owner before resigning exact bytes: %j', async ({
+  build,
+  bytes,
+  timeout,
+}) => {
   const owner = 'actual-payments-owner',
     secret = 'controlled-funnel-grant-secret',
     upstreamSecret = 'controlled-upstream-grant-secret',
     token = 'controlled-members-internal-token',
-    route = financialGrantRoute({ membersInternalToken: token, paymentsConsumerId: owner }),
+    route = build({ membersInternalToken: token, paymentsConsumerId: owner }),
     path = route.pathPattern,
     deliveryId = `grant:${crypto.randomUUID()}:${crypto.randomUUID()}`
   const registered = config.routes.find((candidate) => candidate.id === route.id)
   expect(registered?.auth).toEqual(route.auth)
-  expect(registered?.maxBodyBytes).toBe(FINANCIAL_PURCHASE_GRANT_MAX_BYTES)
-  expect(registered?.timeoutMs).toBe(FINANCIAL_PURCHASE_GRANT_TIMEOUT_MS)
+  expect(registered?.maxBodyBytes).toBe(bytes)
+  expect(registered?.timeoutMs).toBe(timeout)
   let forwards = 0,
     expectedBody = '{}'
   const app = await createApplication(
@@ -95,16 +115,12 @@ test('paid grant accepts only Funnel and attests the actual financial owner befo
       expect((await call(consumer)).status).toBe(403)
     expect((await call('funnel', '{}', '/members/webhooks/grant-manual')).status).toBe(401)
     expect((await call('funnel', '{}', path, 'changed-delivery-id')).status).toBe(401)
-    expect((await call('funnel', 'x'.repeat(FINANCIAL_PURCHASE_GRANT_MAX_BYTES + 1))).status).toBe(
-      413,
-    )
-    expect(
-      (await call('funnel', 'é'.repeat(FINANCIAL_PURCHASE_GRANT_MAX_BYTES / 2 + 1))).status,
-    ).toBe(413)
+    expect((await call('funnel', 'x'.repeat(bytes + 1))).status).toBe(413)
+    expect((await call('funnel', 'é'.repeat(bytes / 2 + 1))).status).toBe(413)
     expect(forwards).toBe(0)
     expectedBody = JSON.stringify({ message: 'Ação 🧡', financialPurchase: { version: 1 } })
     expect((await call('funnel')).status).toBe(200)
-    expectedBody = `${' '.repeat(FINANCIAL_PURCHASE_GRANT_MAX_BYTES - 2)}{}`
+    expectedBody = `${' '.repeat(bytes - 2)}{}`
     expect((await call('funnel')).status).toBe(200)
     expect(forwards).toBe(2)
     expect(

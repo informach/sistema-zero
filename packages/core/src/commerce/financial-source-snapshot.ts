@@ -9,6 +9,8 @@ import { PurchaseContractReferenceSchema } from './purchase-contract-reference'
 export const FINANCIAL_SOURCE_CAPTURE_LIMIT = 4096
 export const FINANCIAL_SOURCE_MAX_BYTES = 2 * 1024 * 1024
 export const FINANCIAL_SOURCE_CHANGED_EVENT = 'entitlement_source.changed'
+export const FINANCIAL_SOURCE_NOTIFICATION_MAX_BYTES = 8192
+export const FINANCIAL_SOURCE_NOTIFICATION_TIMEOUT_MS = 5000
 export const FINANCIAL_SOURCE_UNAVAILABLE_REASONS = [
   'PROVIDER_REVIEW_HISTORY_LIMIT',
   'CAPTURE_LIMIT',
@@ -65,6 +67,18 @@ export const FinancialSourceFactsSchema = z
           refundedAt: instant.nullable(),
           billingPeriod,
           ledgerConfirmed: z.boolean(),
+          /** Native allocation, not permission to spend the origin again. Absent on old snapshots. */
+          financing: z
+            .discriminatedUnion('status', [
+              z.strictObject({ status: z.literal('unqualified') }),
+              z.strictObject({
+                status: z.literal('allocated'),
+                sourcePaymentId: IdentityUuidSchema,
+                amountInCents: z.string().regex(/^[1-9][0-9]{0,19}$/),
+                allocatedAt: instant,
+              }),
+            ])
+            .optional(),
           // No default: historical financial snapshots must retain their exact canonical body/hash.
           providerReview: ProviderFinancialReviewSchema.optional(),
         }),
@@ -81,6 +95,18 @@ export const FinancialSourceFactsSchema = z
     const ids = new Set<string>()
     const providerIds = new Set<string>()
     for (const [index, capture] of facts.captures.entries()) {
+      if (
+        capture.financing &&
+        (facts.source.kind !== 'subscription' ||
+          (capture.financing.status === 'allocated' &&
+            (capture.paymentId !== facts.initialPaymentId ||
+              capture.financing.sourcePaymentId === capture.paymentId)))
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['captures', index, 'financing'],
+          message: 'O financiamento não pertence à captura inicial.',
+        })
       const review = capture.providerReview
       if (
         review &&
@@ -182,6 +208,14 @@ export const FinancialSourceSnapshotSchema = z
     facts: FinancialSourceFactsSchema,
   })
   .superRefine((snapshot, ctx) => {
+    if (
+      snapshot.facts.captures.some(
+        (capture) =>
+          capture.financing?.status === 'allocated' &&
+          Date.parse(capture.financing.allocatedAt) > Date.parse(snapshot.capturedAt),
+      )
+    )
+      ctx.addIssue({ code: 'custom', message: 'Financiamento posterior à observação financeira.' })
     if (new TextEncoder().encode(JSON.stringify(snapshot)).byteLength > FINANCIAL_SOURCE_MAX_BYTES)
       ctx.addIssue({ code: 'custom', message: 'Snapshot financeiro excede o limite.' })
   })

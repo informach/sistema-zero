@@ -1,5 +1,7 @@
 # MP-13: progresso do ciclo financeiro e da hospedagem
 
+> Registro histórico de 01/12. A etapa foi concluída e revisada localmente em 03/12/2026; o estado atual e as evidências estão no [aceite MP-13](MP-13.md). As pendências abaixo descrevem aquele checkpoint, sem autorizar publicação isolada.
+
 Data: 01/12/2026. Estado: **em andamento**. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
 
 ## Estado atual consolidado

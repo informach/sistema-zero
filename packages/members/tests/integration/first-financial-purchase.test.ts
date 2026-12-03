@@ -10,19 +10,33 @@ import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/sec
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import gatewayConfig from '../../../api-gateway/gateway.config'
+import { createApplication as createGatewayApp } from '../../../api-gateway/src/composition-root'
+import { loadEnv as loadGatewayEnv } from '../../../api-gateway/src/infrastructure/config/env'
+import { financialNotificationRoute } from '../../../api-gateway/src/infrastructure/config/financial-grant-route'
+import { fakeForwarder, silentLogger } from '../../../api-gateway/tests/helpers'
+import { createGatewayClient } from '../../../funnel/src/lib/gateway-client'
+import { handleGatewayPaymentWebhook } from '../../../funnel/src/server/webhook'
+import { createFakeRepo } from '../../../funnel/tests/fakes/fake-db'
 import { applyMembersHistory } from '../../../multiplayer/tests/helpers/members-history'
 import { createMultiplayerRig } from '../../../multiplayer/tests/helpers/rig'
 import { sqlRejection } from '../../../multiplayer/tests/helpers/sql-error'
+import { registerPaymentEventHandlers } from '../../../payments/src/application/event-handlers/payment-event-handlers'
 import { buildCyclePayment } from '../../../payments/src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../../payments/src/domain/payment/payment.aggregate'
+import type { PlanChangeCreditClaim } from '../../../payments/src/domain/payment/plan-change-credit'
 import { SubscriptionAggregate } from '../../../payments/src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../../payments/src/domain/value-objects/idempotency-key'
 import { Money } from '../../../payments/src/domain/value-objects/money'
 import { PaymentMethod } from '../../../payments/src/domain/value-objects/payment-method'
+import { InProcessEventPublisher } from '../../../payments/src/infrastructure/events/in-process-event-publisher'
+import { DrizzleConsumerRepository } from '../../../payments/src/infrastructure/persistence/drizzle/consumer.repository'
 import { createDbConnection as createPaymentsConnection } from '../../../payments/src/infrastructure/persistence/drizzle/db'
 import { DrizzleFinancialSourceJournal } from '../../../payments/src/infrastructure/persistence/drizzle/financial-source-journal'
 import { DrizzlePaymentRepository } from '../../../payments/src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../../payments/src/infrastructure/persistence/drizzle/subscription.repository'
+import { DrizzleWebhookDeliveryRepository } from '../../../payments/src/infrastructure/persistence/drizzle/webhook-delivery.repository'
+import { WebhookDeliveryWorker } from '../../../payments/src/infrastructure/workers/webhook-delivery-worker'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
 import { DeliverRecoveredFinancialPurchaseService } from '../../src/application/grant-entitlement/deliver-recovered-financial-purchase.service'
 import { FinancialSourceNotificationWorker } from '../../src/application/grant-entitlement/financial-source-notification.worker'
@@ -33,7 +47,12 @@ import { ReconcileFinancialSourceService } from '../../src/application/grant-ent
 import { ReconcileFulfilledFinancialSourceService } from '../../src/application/grant-entitlement/reconcile-fulfilled-financial-source.service'
 import { ManageEntitlementService } from '../../src/application/manage-entitlement/manage-entitlement.service'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
-import { FinancialSourceUnavailableError } from '../../src/domain/entitlement/financial-source.errors'
+import { normalizeFinancialCaptures } from '../../src/domain/entitlement/financial-coverage'
+import {
+  FinancialFinancingRequiredError,
+  FinancialSourceConflictError,
+  FinancialSourceUnavailableError,
+} from '../../src/domain/entitlement/financial-source.errors'
 import {
   createMuralVisitorSnapshot,
   MURAL_GIFT_ACCESS,
@@ -50,7 +69,7 @@ import { DrizzleGrantEntitlementUnitOfWork } from '../../src/infrastructure/pers
 import { DrizzlePurchaseContractRepository } from '../../src/infrastructure/persistence/drizzle/purchase-contract.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { financialPurchaseGrantFixture } from '../fixtures/financial-purchase-grant'
-import { buildApp, signedWebhookHeaders } from '../helpers'
+import { buildApp, signedWebhookHeaders, WEBHOOK_SECRET } from '../helpers'
 
 async function rejected(operation: Promise<unknown>) {
   try {
@@ -101,17 +120,31 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
     async function recurringPayment(
       grant: ReturnType<typeof financialPurchaseGrantFixture>,
       paidAt: Date,
+      credit?: PlanChangeCreditClaim,
+      proveInitial = true,
     ) {
       const repository = new DrizzleSubscriptionRepository(money.db),
         payments = new DrizzlePaymentRepository(money.db)
       let parent = SubscriptionAggregate.create({
+        ...(credit ? { id: credit.targetSubscriptionId } : {}),
         consumerId: 'actual-money-owner',
-        amount: Money.fromCents(grant.financialPurchase.commercial.chargedPriceCents),
+        amount: Money.fromCents(grant.financialPurchase.commercial.listPriceCents),
+        ...(credit
+          ? { firstChargeAmountInCents: grant.financialPurchase.commercial.chargedPriceCents }
+          : {}),
         card: { brand: 'visa', last4: '4242' },
         providerPlanId: 'controlled-plan',
         intervalMonths: 1,
-        idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+        idempotencyKey: IdempotencyKey.create(credit?.targetIdempotencyKey ?? crypto.randomUUID()),
         metadata: {
+          accountUserId: grant.userId,
+          ...(credit
+            ? {
+                planChangeCreditSource: credit.sourcePaymentId,
+                planChangeId: credit.changeId,
+                leadId: credit.targetLeadId,
+              }
+            : {}),
           purchaseContractId: grant.financialPurchase.contractId,
           purchaseContractHash: await purchasedOfferFingerprint(grant.financialPurchase.commercial),
         },
@@ -127,7 +160,8 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
           Number.parseInt(crypto.randomUUID().replaceAll('-', '').slice(0, 12), 16) + 1,
         )
       parent.registerProviderSubscription(nativeSubscription)
-      parent.registerInitialProviderPayment(nativeCharge)
+      if (credit) parent.registerFirstCharge(nativeCharge)
+      if (proveInitial) parent.registerInitialProviderPayment(nativeCharge)
       parent.activate()
       await repository.save(parent)
       parent = (await repository.findById(parent.id))!
@@ -137,20 +171,21 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         status: 'PENDING',
       })
       await payments.save(child)
-      await repository.bindInitialPayment({
-        subscriptionId: parent.id,
-        consumerId: parent.consumerId,
-        provider: parent.provider,
-        providerSubscriptionId: nativeSubscription,
-        providerPaymentId: nativeCharge,
-        paymentId: child.id,
-      })
+      if (proveInitial)
+        await repository.bindInitialPayment({
+          subscriptionId: parent.id,
+          consumerId: parent.consumerId,
+          provider: parent.provider,
+          providerSubscriptionId: nativeSubscription,
+          providerPaymentId: nativeCharge,
+          paymentId: child.id,
+        })
       const stored = (await payments.findById(child.id))!
       stored.confirmSubscriptionChargePaid({
         subscriptionId: parent.id,
         provider: parent.provider,
         providerPaymentId: nativeCharge,
-        amount: parent.amount,
+        amount: parent.chargeAmount(nativeCharge),
         paidAt,
         access: {
           version: 1,
@@ -200,8 +235,58 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       return { payment: storedPayment, source: { kind: 'payment' as const, id: payment.id } }
     }
 
-    async function fixture(recurring = false, mural?: 'kids' | 'adult') {
+    async function fixture(
+      recurring = false,
+      mural?: 'kids' | 'adult',
+      financing?: {
+        paymentId: string
+        userId: string
+        released?: boolean
+        unprovenInitial?: boolean
+        startOffsetMs?: number
+      },
+    ) {
       const grant = financialPurchaseGrantFixture(recurring)
+      let credit: PlanChangeCreditClaim | undefined
+      if (financing) {
+        grant.userId = financing.userId
+        const repository = new DrizzlePaymentRepository(money.db),
+          origin = (await repository.findById(financing.paymentId))!,
+          amount = Number(origin.amount.amountInCents),
+          now = new Date()
+        grant.financialPurchase.commercial.listPriceCents = amount + 20000
+        grant.financialPurchase.commercial.chargedPriceCents = 20000
+        grant.financialPurchase.commercial.planChangeCreditCents = amount
+        credit = origin.reservePlanChangeCredit(
+          {
+            sourcePaymentId: origin.id,
+            changeId: crypto.randomUUID(),
+            accountId: grant.userId,
+            accountEmail: 'controlled@example.invalid',
+            targetLeadId: crypto.randomUUID(),
+            creditCents: amount,
+            consumerId: origin.consumerId,
+            targetIdempotencyKey: crypto.randomUUID(),
+            targetRequestHash: 'controlled-native-request',
+          },
+          now,
+        ).claim
+        await repository.save(origin)
+        const current = (await repository.findById(origin.id))!
+        if (financing.released)
+          current.releaseUnstartedPlanChangeCredit(
+            credit.changeId,
+            credit.targetSubscriptionId,
+            new Date(),
+          )
+        else
+          credit = current.startPlanChangeCredit(
+            credit.changeId,
+            credit.targetSubscriptionId,
+            new Date(Date.now() + (financing.startOffsetMs ?? 0)),
+          )!
+        await repository.save(current)
+      }
       if (mural) {
         const item = grant.purchaseFulfillment.items[0]!
         item.kind = 'community'
@@ -220,7 +305,12 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         paidAt = new Date(Date.now() - 100),
         journal = new DrizzleFinancialSourceJournal(money.db),
         cash = recurring
-          ? await recurringPayment(grant, paidAt)
+          ? await recurringPayment(
+              grant,
+              financing ? new Date() : paidAt,
+              credit,
+              financing?.unprovenInitial !== true,
+            )
           : await oneTimePayment(grant, paidAt),
         source = cash.source,
         observation = await journal.observe(source, consumerId)
@@ -854,6 +944,215 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       }
     })
 
+    test('native outbox and signed HTTP reach the durable SQL queue, survive failures around acknowledgement, and reconcile real refunds', async () => {
+      const f = await fixture(),
+        queue = new DrizzleFinancialSourceNotificationQueue(members.db),
+        token = 'controlled-financial-ingress-token',
+        secret = 'controlled-funnel-hmac',
+        secretKey = 'MP_TEST_INGRESS_SECRET',
+        ownerKey = 'MP_TEST_INGRESS_OWNER',
+        priorSecret = process.env[secretKey],
+        priorOwner = process.env[ownerKey],
+        webhook = gatewayConfig.routes.find((r) => r.id === 'webhooks-payments')!,
+        membersHttp = buildApp({ internalToken: token, financialNotifications: queue }),
+        fake = createFakeRepo(),
+        deliveries = new DrizzleWebhookDeliveryRepository(money.db),
+        consumers = new DrizzleConsumerRepository(money.db),
+        publisher = registerPaymentEventHandlers(
+          new InProcessEventPublisher(silentLogger),
+          deliveries,
+          consumers,
+          silentLogger,
+        )
+      process.env[secretKey] = WEBHOOK_SECRET
+      process.env[ownerKey] = f.context.expectedConsumerId
+      fake.repo.isWebhookProcessed = async () => {
+        throw new Error('Financial ingress must bypass legacy dedupe')
+      }
+      fake.repo.markWebhookProcessed = async () => {
+        throw new Error('Financial ingress must bypass legacy dedupe')
+      }
+      let failAfterCommit = false
+      const gateway = await createGatewayApp(
+        loadGatewayEnv({
+          TRUST_PROXY: 'true',
+          TRUSTED_PROXY_HOPS: '1',
+          GATEWAY_CONSUMER_ID: f.context.expectedConsumerId,
+          GATEWAY_HMAC_SECRET: WEBHOOK_SECRET,
+        }),
+        {
+          rawConfig: {
+            services: {
+              members: {
+                name: 'members',
+                upstreamGroups: { default: [{ url: 'http://members.test.invalid' }] },
+              },
+              funnel: {
+                name: 'funnel',
+                upstreamGroups: { default: [{ url: 'http://funnel.test.invalid' }] },
+              },
+            },
+            consumers: [{ id: 'funnel', hmacSecret: secret }],
+            routes: [
+              financialNotificationRoute({
+                membersInternalToken: token,
+                paymentsConsumerId: f.context.expectedConsumerId,
+              }),
+              {
+                ...webhook,
+                transforms: webhook.transforms?.map((transform) => {
+                  if (typeof transform === 'string') return transform
+                  if (transform.type === 'verify-webhook')
+                    return {
+                      ...transform,
+                      options: {
+                        ...transform.options,
+                        secretEnvVar: secretKey,
+                        consumerIdEnvVar: ownerKey,
+                      },
+                    }
+                  if (transform.type === 'header-inject')
+                    return { ...transform, options: { headers: { 'x-internal-token': token } } }
+                  return transform
+                }),
+              },
+            ],
+          },
+          forwarder: fakeForwarder(async (upstream) => {
+            const request = new Request(`http://owned.test.invalid${upstream.path}`, {
+              method: upstream.method,
+              headers: upstream.headers,
+              body: upstream.body,
+            })
+            if (upstream.path === '/members/webhooks/financial-source') {
+              const response = await membersHttp.app.handle(request)
+              if (response.status === 202 && failAfterCommit) {
+                failAfterCommit = false
+                throw new Error('controlled reply loss after durable commit')
+              }
+              return response
+            }
+            return handleGatewayPaymentWebhook(request, {
+              repo: fake.repo,
+              internalToken: token,
+              fulfill: async () => {
+                throw new Error('Financial notification must not call legacy fulfillment')
+              },
+              recordFinancialSource: client.recordFinancialSource,
+            })
+          }),
+        },
+      )
+      const client = createGatewayClient({
+          baseUrl: 'http://gateway.test.invalid',
+          consumerId: 'funnel',
+          hmacSecret: secret,
+          fetchImpl: Object.assign(
+            async (url: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+              const headers = new Headers(init?.headers)
+              headers.set('x-forwarded-for', '127.0.0.1')
+              return gateway.handle(new Request(url, { ...init, headers }))
+            },
+            { preconnect: fetch.preconnect },
+          ),
+        }),
+        server = Bun.serve({
+          port: 0,
+          hostname: '127.0.0.1',
+          fetch: (request) => {
+            const headers = new Headers(request.headers)
+            headers.set('x-forwarded-for', '127.0.0.1')
+            return gateway.handle(new Request(request, { headers }))
+          },
+        }),
+        worker = new WebhookDeliveryWorker(deliveries, consumers, silentLogger, {
+          intervalMs: 1000,
+          batchSize: 20,
+          maxAttempts: 1,
+        }),
+        consumer = new FinancialSourceNotificationWorker(queue, f.processor())
+      async function emit(reference: typeof f.grant.financialPurchase.reference) {
+        const [row] = await money.sql`select * from payments.outbox where id=${reference.eventId}`
+        if (!row) throw new Error('The real native source outbox is missing')
+        await publisher.publish({
+          id: row.id,
+          aggregateId: row.aggregate_id,
+          eventName: row.event_name,
+          payload: row.payload,
+          attemptCount: row.attempt_count,
+          createdAt: new Date(row.created_at),
+        })
+      }
+      async function retry() {
+        await money.sql`update payments.webhook_deliveries set next_attempt_at=clock_timestamp()-interval '1 second' where consumer_id=${f.context.expectedConsumerId} and event_name='entitlement_source.changed' and status='PENDING'`
+        await worker.tick()
+      }
+      try {
+        await money.sql`insert into payments.consumers(id,name,hmac_secret,webhook_url) values(${f.context.expectedConsumerId},'owned disposable consumer',${WEBHOOK_SECRET},${`${server.url.origin}/webhooks/payments`}) on conflict(id) do update set hmac_secret=excluded.hmac_secret,webhook_url=excluded.webhook_url`
+        await emit(f.grant.financialPurchase.reference)
+        await emit(f.grant.financialPurchase.reference)
+        await members.sql`create function members.mp13_fail_notification() returns trigger language plpgsql as $$ begin raise exception 'controlled before durable notification commit'; end $$`
+        await members.sql`create trigger mp13_fail_notification before insert on members.financial_source_notifications for each row execute function members.mp13_fail_notification()`
+        await worker.tick()
+        expect(
+          await members.sql`select 1 from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`,
+        ).toHaveLength(0)
+        expect((await f.counts())?.entitlements).toBe(0)
+        await members.sql`drop trigger mp13_fail_notification on members.financial_source_notifications`
+        await members.sql`drop function members.mp13_fail_notification()`
+        failAfterCommit = true
+        await retry()
+        expect(
+          await members.sql`select 1 from members.financial_source_notifications where event_id=${f.grant.financialPurchase.reference.eventId}`,
+        ).toHaveLength(1)
+        const [pending] =
+          await money.sql`select status,attempts from payments.webhook_deliveries where dedup_key=${f.grant.financialPurchase.reference.eventId}`
+        expect(pending).toMatchObject({ status: 'PENDING', attempts: 2 })
+        await retry()
+        const [delivered] =
+          await money.sql`select status,attempts from payments.webhook_deliveries where dedup_key=${f.grant.financialPurchase.reference.eventId}`
+        expect(delivered).toMatchObject({ status: 'SUCCEEDED', attempts: 3 })
+        expect((await f.counts())?.entitlements).toBe(0)
+        expect(await consumer.runOnce()).toBe(1)
+        const [receipt] = await new DrizzleEntitlementRepository(members.db).listByUserId(
+            f.grant.userId,
+          ),
+          reader = new DrizzleEntitlementAccessReader(members.db, f.grant.userId)
+        expect(
+          (await reader.readMany([receipt!.id], new Date())).get(receipt!.id)?.resolution.status,
+        ).toBe('active')
+        const payments = new DrizzlePaymentRepository(money.db),
+          paid = (await payments.findById(f.grant.paymentId))!
+        paid.refund({ providerRefundId: 'owned-integrated-refund', refundedAt: new Date() })
+        await payments.save(paid)
+        const refunded = await new DrizzleFinancialSourceJournal(money.db).observe(
+          f.source,
+          f.context.expectedConsumerId,
+        )
+        await emit(refunded.reference)
+        await worker.tick()
+        expect(await consumer.runOnce()).toBe(1)
+        expect(
+          (await reader.readMany([receipt!.id], new Date())).get(receipt!.id)?.resolution.status,
+        ).toBe('inactive')
+        // Old paid event delivery after the refund must observe the current head, never reopen access.
+        await queue.record(f.grant.financialPurchase.reference, f.context)
+        expect(await consumer.runOnce()).toBe(0)
+      } finally {
+        await consumer.stop()
+        await worker.stop()
+        await server.stop(true)
+        await gateway.stop()
+        await members.sql`drop trigger if exists mp13_fail_notification on members.financial_source_notifications`
+        await members.sql`drop function if exists members.mp13_fail_notification()`
+        await f.clearNotifications()
+        if (priorSecret === undefined) delete process.env[secretKey]
+        else process.env[secretKey] = priorSecret
+        if (priorOwner === undefined) delete process.env[ownerKey]
+        else process.env[ownerKey] = priorOwner
+      }
+    }, 20_000)
+
     test('failure after recovered normalization rolls back its grant and the durable worker can retry', async () => {
       const f = await fixture(),
         queue = new DrizzleFinancialSourceNotificationQueue(members.db),
@@ -998,7 +1297,116 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
       ).toBe('inactive')
     })
 
-    test('an unqualified credit original cannot enter the positive reconciliation path', async () => {
+    test.each([
+      'allocated',
+      'released',
+      'future',
+    ] as const)('native financing %s retains real cash and independently paid cycles without inventing credit authority', async (scenario) => {
+      const released = scenario === 'released',
+        future = scenario === 'future'
+      const origin = await fixture(true),
+        f = await fixture(true, undefined, {
+          paymentId: origin.cash.payment.id,
+          userId: origin.grant.userId,
+          released,
+          startOffsetMs: future ? 60000 : 0,
+        }),
+        journal = new DrizzleFinancialSourceJournal(money.db),
+        current = await journal.observe(f.source, f.context.expectedConsumerId),
+        initial = current.snapshot.facts.captures.find((c) => c.paymentId === f.cash.payment.id)!
+      expect(initial.state).toBe('PAID')
+      expect(initial.amountInCents).toBe('20000')
+      expect(initial.financing?.status).toBe(released || future ? 'unqualified' : 'allocated')
+      expect(
+        await sqlRejection(
+          money.sql`update payments.subscriptions set metadata=metadata-'planChangeCreditSource' where id=${f.source.id}`,
+        ),
+      ).toEqual({ code: '23514', constraint: 'credit_destination_binding' })
+      if (released || future) {
+        expect(
+          await rejected(f.processor().execute({ reference: current.reference }, f.context)),
+        ).toBeInstanceOf(FinancialFinancingRequiredError)
+        expect((await f.counts())?.contracts).toBe(0)
+        await addPaidCycle(f)
+      }
+      expect(
+        (await f.processor().execute({ reference: current.reference }, f.context)).status,
+      ).toBe('applied')
+      if (!released && !future) {
+        const payments = new DrizzlePaymentRepository(money.db),
+          source = (await payments.findById(origin.cash.payment.id))!,
+          claim = source.planChangeCredit!
+        source.observePlanChangeCredit(
+          claim.changeId,
+          f.source.id,
+          claim.executionId,
+          'APPLIED',
+          f.cash.payment.id,
+          new Date(),
+        )
+        await payments.save(source)
+        const reviewed = (await payments.findById(source.id))!
+        reviewed.recordProviderFinancialReview({
+          observation: {
+            providerPaymentId: reviewed.providerPaymentId!,
+            localReference: reviewed.id,
+            method: reviewed.method.type,
+            currency: 'BRL',
+            amountInCents: reviewed.amount.amountInCents,
+            status: 'PAID',
+            paidAt: reviewed.paidAt!,
+            reviewReason: 'CONTESTED',
+          },
+          observedAt: new Date(),
+        })
+        await payments.save(reviewed)
+        expect(reviewed.providerFinancialReviewPending).toBe(true)
+        const funded = await journal.observe(f.source, f.context.expectedConsumerId)
+        expect(funded.snapshot.facts.captures[0]?.financing?.status).toBe('allocated')
+        expect(funded.snapshot.facts.captures[0]?.amountInCents).toBe('20000')
+      }
+      const [row] = await new DrizzleEntitlementRepository(members.db).listByUserId(f.grant.userId)
+      expect(row).toBeDefined()
+      const rights = await new DrizzleEntitlementAccessReader(members.db, f.grant.userId).readMany(
+        [row!.id],
+        new Date(),
+      )
+      expect(rights.get(row!.id)?.resolution.status).toBe('active')
+      expect((await f.normalize()).status).toBe('refreshed')
+    })
+
+    test('legacy credit without an initial role cannot turn discounted cash into rights or poison independently paid cycles', async () => {
+      const origin = await fixture(true),
+        f = await fixture(true, undefined, {
+          paymentId: origin.cash.payment.id,
+          userId: origin.grant.userId,
+          unprovenInitial: true,
+        }),
+        journal = new DrizzleFinancialSourceJournal(money.db),
+        current = await journal.observe(f.source, f.context.expectedConsumerId),
+        terms = {
+          accessPolicy: { mode: 'billing_cycle', durationValue: null, durationUnit: null },
+          oneTimeStartsAt: null,
+        }
+      expect(current.snapshot.facts.initialPaymentId).toBeUndefined()
+      expect(current.snapshot.facts.captures[0]).toMatchObject({
+        state: 'PAID',
+        amountInCents: '20000',
+        financing: { status: 'unqualified' },
+      })
+      expect(normalizeFinancialCaptures(current.snapshot, terms).captures).toEqual([])
+      const later = await addPaidCycle(f),
+        renewed = await journal.observe(f.source, f.context.expectedConsumerId),
+        normalized = normalizeFinancialCaptures(renewed.snapshot, terms)
+      expect(renewed.snapshot.facts.initialPaymentId).toBeUndefined()
+      expect(normalized.captures.map((c) => c.paymentId)).toEqual([later.paymentId])
+      expect(normalized.review).toEqual([
+        { paymentId: f.cash.payment.id, reason: 'FINANCING_UNQUALIFIED' },
+      ])
+      expect((await f.counts())?.contracts).toBe(0)
+    })
+
+    test('a substituted commercial credit cannot enter the positive reconciliation path', async () => {
       const f = await fixture(true)
       await f.receiver(members).execute(f.grant, f.context)
       const receipt = structuredClone(f.grant.financialPurchase),
@@ -1023,8 +1431,8 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         await rejected(
           service.execute({ reference: f.grant.financialPurchase.reference }, f.context),
         ),
-      ).toBeInstanceOf(FinancialSourceUnavailableError)
-      expect(authCalls).toBe(0)
+      ).toBeInstanceOf(FinancialSourceConflictError)
+      expect(authCalls).toBe(1)
       expect(await f.counts()).toEqual(before)
     })
 
