@@ -3,7 +3,7 @@ import type { CustomerTicketPage } from '@sistemazero/member-shell/lib/customer-
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { canViewParentArea } from '@/lib/parent-view-session'
+import { canViewParentArea, isParentSupportView } from '@/lib/parent-view-session'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 import { ParentShell } from '../../_components/parent-shell'
@@ -27,6 +27,25 @@ export default async function AtendimentoPage({
   const canal = (await searchParams).canal
   const initialPurpose = CHANNELS.find((item) => item === canal) ?? 'support'
   if (!session || !canViewParentArea(session)) redirect('/login/responsavel')
+  // O portal é exclusivo da própria conta. A equipe consulta os chamados pelo Admin.
+  if (isParentSupportView(session))
+    return (
+      <ParentShell active="ajuda" parentName={session.firstName}>
+        <section className="space-y-4">
+          <h1 className="sz-display text-3xl">Atendimento</h1>
+          <p>
+            Para consultar os chamados desta conta, abra o Helpdesk no Admin. O atendimento por aqui
+            fica disponível quando o próprio responsável entra na conta.
+          </p>
+          <Link
+            href="/pais/ajuda"
+            className="inline-flex min-h-11 items-center font-bold underline"
+          >
+            Voltar à Ajuda
+          </Link>
+        </section>
+      </ParentShell>
+    )
   const response = await shell.gateway.gatewayFetchReadonly<CustomerTicketPage>(
     '/helpdesk/portal/tickets',
     { query: { limit: 50 } },
