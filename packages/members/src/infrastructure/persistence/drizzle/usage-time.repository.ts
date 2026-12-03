@@ -8,6 +8,20 @@ import type {
 import type { Database } from './db'
 import { usageTimeClocks, usageTimeDays } from './schema'
 
+/** Mesma leitura por perfil/dia, sem batimento ou materialização. */
+export async function readUsageSecondsOn(
+  db: Pick<Database, 'select'>,
+  userId: string,
+  day: string,
+) {
+  const [row] = await db
+    .select({ seconds: usageTimeDays.seconds })
+    .from(usageTimeDays)
+    .where(and(eq(usageTimeDays.userId, userId), eq(usageTimeDays.day, day)))
+    .limit(1)
+  return row?.seconds ?? 0
+}
+
 export class DrizzleUsageTimeRepository implements UsageTimeRepository {
   constructor(private readonly db: Database) {}
 
@@ -51,12 +65,7 @@ export class DrizzleUsageTimeRepository implements UsageTimeRepository {
   }
 
   async secondsOn(userId: string, day: string) {
-    const [row] = await this.db
-      .select({ seconds: usageTimeDays.seconds })
-      .from(usageTimeDays)
-      .where(and(eq(usageTimeDays.userId, userId), eq(usageTimeDays.day, day)))
-      .limit(1)
-    return row?.seconds ?? 0
+    return readUsageSecondsOn(this.db, userId, day)
   }
 
   async days(userId: string, fromDay: string, toDay: string) {

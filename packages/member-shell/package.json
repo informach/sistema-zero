@@ -25,6 +25,7 @@
     "./routes/parent-learner-directory": "./src/routes/parent-learner-directory.ts",
     "./routes/parent-course-progress": "./src/routes/parent-course-progress.ts",
     "./routes/parent-dashboard": "./src/routes/parent-dashboard.ts",
+    "./routes/parent-games": "./src/routes/parent-games.ts",
     "./lib/parent-learner-directory": "./src/lib/parent-learner-directory.ts",
     "./server/parent-learner-directory": "./src/server/parent-learner-directory.ts",
     "./routes/live": "./src/routes/live.ts",
@@ -119,6 +120,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.184.1",
+    "drizzle-orm": "^0.44.5",
     "fake-indexeddb": "6.2.5",
     "typescript": "^5.7.0"
   }

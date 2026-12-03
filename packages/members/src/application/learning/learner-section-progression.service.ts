@@ -158,6 +158,37 @@ export class LearnerSectionProgressionService {
     // Bloco fora das partes abertas (inclusive inexistente) é 423: a seção barra antes de dizer
     // se o bloco existe, mesmo contrato público do legado.
     const inspection = await this.inspectCaptured(context, lesson, options)
+    this.assertInspectedBlock(inspection, blockId, submission)
+    return inspection
+  }
+
+  /** Autosave admission reads the same eligibility without settling or saving progress. */
+  async assertBlockReadOnly(
+    input: LearningStorageContext,
+    lessonInput: LessonWithContent,
+    blockInput: string,
+    submission = false,
+    options: Pick<ReadOptions, 'signal'> = {},
+  ) {
+    const context = LearningStorageContextSchema.parse(input),
+      lesson = structuredClone(lessonInput),
+      blockId = IdentityUuidSchema.parse(blockInput)
+    const read = () => this.deps.facts.read(context, lesson)
+    const facts = await (options.signal ? awaitWithSignal(read, options.signal) : read())
+    const sectionProgress =
+      hasComingSoonBlock(lesson.blocks) || !hasSectionProgression(facts.structure.sections)
+        ? undefined
+        : calculateSectionProgress({ ...facts, lesson, now: this.deps.clock() }).view
+    const inspection = { facts, sectionProgress }
+    this.assertInspectedBlock(inspection, blockId, submission)
+    return inspection
+  }
+
+  private assertInspectedBlock(
+    inspection: Awaited<ReturnType<LearnerSectionProgressionService['inspectCaptured']>>,
+    blockId: string,
+    submission: boolean,
+  ) {
     const { structure } = inspection.facts,
       state = inspection.sectionProgress
     if (!state) return inspection
@@ -171,7 +202,6 @@ export class LearnerSectionProgressionService {
         throw new SectionLockedError()
     } else if (!accessibleSectionBlockIds(structure, state).has(blockId))
       throw new SectionLockedError()
-    return inspection
   }
 
   async read(

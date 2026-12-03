@@ -9,7 +9,9 @@ export async function readAvatarConfiguration(
   store: Store,
   userId: string,
   audience: CourseAudience,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
+  await beforeSql()
   const [row] = await store
     .select({ equipped: avatarConfigs.equipped, accountId: avatarConfigs.accountId })
     .from(avatarConfigs)
@@ -22,7 +24,9 @@ export async function readRoomConfiguration(
   store: Store,
   userId: string,
   audience: CourseAudience,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
+  await beforeSql()
   const [row] = await store
     .select({ state: roomState.state, accountId: roomState.accountId })
     .from(roomState)
@@ -31,7 +35,13 @@ export async function readRoomConfiguration(
   return row ?? null
 }
 
-export async function readRoomInventory(store: Store, userId: string, audience: CourseAudience) {
+export async function readRoomInventory(
+  store: Store,
+  userId: string,
+  audience: CourseAudience,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
   const rows = await store
     .select({ itemId: roomInventory.itemId })
     .from(roomInventory)

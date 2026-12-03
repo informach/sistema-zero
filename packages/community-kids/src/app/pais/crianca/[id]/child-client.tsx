@@ -91,7 +91,7 @@ export function ChildClient({
   const studentEntry = studentEntryFor(studentDestination)
   const stats = useChildrenStats()
   const child = statsFor(stats, profile.id)
-  const level = child?.career ? levelInfo(child.career.level) : null
+  const level = child ? levelInfo(child.journey.level) : null
   // O dia de São Paulo, igual no servidor e no navegador: a idade não muda na hidratação.
   const age = profileAgeOn(profile.birthDate, saoPauloDayKey())
   const [removing, setRemoving] = useState(false)
@@ -287,6 +287,7 @@ export function ChildClient({
       >
         {/* O resumo da semana por e-mail fica aqui: é onde o próprio e-mail manda desligá-lo. */}
         <ChildProgress
+          name={profile.name}
           profileId={profile.id}
           stats={stats}
           aside={<WeeklyReportToggle />}

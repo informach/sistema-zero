@@ -1,11 +1,23 @@
 import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { CreationTool } from '../../../domain/creations/creation'
+import {
+  type CreationSqlStoreSelection,
+  creationStoreSubject,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
 import type { Database } from './db'
-import { creations } from './schema'
 
-export const aliveCommittedCreations = () =>
-  and(isNull(creations.deletedAt), isNotNull(creations.storageRef))
+export const aliveCommittedCreations = (
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
+) => {
+  const creations = selection.tables.creations
+  return and(
+    creationStoreSubject(selection, 'creations'),
+    isNull(creations.deletedAt),
+    isNotNull(creations.storageRef),
+  )
+}
 
 export async function readCreationDraftStateRows(
   store: Pick<Database, 'select'>,
@@ -13,7 +25,9 @@ export async function readCreationDraftStateRows(
   tool: CreationTool,
   itemIds: readonly string[],
   audience: CourseAudience,
+  selection: CreationSqlStoreSelection = LEGACY_CREATION_STORE,
 ) {
+  const creations = selection.tables.creations
   if (!itemIds.length) return []
   return store
     .select({
@@ -21,6 +35,7 @@ export async function readCreationDraftStateRows(
       fingerprint: creations.contentFingerprint,
       syncedAt: creations.syncedAt,
       accountId: creations.accountId,
+      formatVersion: creations.formatVersion,
     })
     .from(creations)
     .where(
@@ -29,7 +44,7 @@ export async function readCreationDraftStateRows(
         eq(creations.audience, audience),
         eq(creations.tool, tool),
         inArray(creations.itemId, [...itemIds]),
-        aliveCommittedCreations(),
+        aliveCommittedCreations(selection),
       ),
     )
 }

@@ -1,5 +1,7 @@
+import { createParentChildrenStatsRoute } from './parent-children-stats'
+import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createHash } from 'node:crypto'
-import { isContentFingerprint } from '@sistemazero/core/creations'
+import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
@@ -50,6 +52,7 @@ import {
   r2PresignGetPrivate,
 } from '../server/r2'
 import type { SessionModule } from '../server/session'
+import { readLearningCourseDeliverySession } from '../server/learning-course-delivery-session'
 import { watermarkImage } from '../server/watermark'
 import { WatermarkUnavailableError } from '../server/watermark-error'
 import { WATERMARK_WAIT_TIMEOUT_MS, watermarkGate } from '../server/watermark-queue'
@@ -266,51 +269,14 @@ const ParentReportPrefsBody = z.object({
 const ImpersonationModeBody = z.object({ mode: z.enum(IMPERSONATION_MODES) })
 
 /** Resposta do aluno numa conversa com o professor (o members revalida ≤1000 + trim). */
-const TeacherReplyBody = z.object({
+const TeacherReplyBody = z.strictObject({
+  id: z.uuid(),
   body: z.string().trim().min(1).max(1000),
   // O texto veio da fala transcrita (botão "Falar" do Kids): a equipe vê o chip "falado".
   spoken: z.boolean().optional(),
 })
 
-/** O recado do envio veio da fala transcrita? Só `true` conta. */
-function readMessageSpoken(raw: unknown): boolean {
-  return (raw as { messageSpoken?: unknown } | null)?.messageSpoken === true
-}
-
-const QuizAttemptBody = z.object({
-  questionId: z.string().min(1).max(64).optional(),
-  // Espelha o TypeBox do members: ≤100 questões, ≤20 choices/questão, chaves/ids ≤64.
-  answers: z
-    .record(z.string().min(1).max(64), z.array(z.string().min(1).max(64)).max(20))
-    .refine((a) => Object.keys(a).length <= 100, 'Máximo de 100 questões'),
-})
-
-/**
- * Valida o corpo da entrega do Estúdio SEM reserializar/strip — o projeto precisa
- * chegar ao members INTACTO (zod `.parse` removeria `mode`/`ir`/`blocksState`/
- * `installedExtensions`, corrompendo a entrega). Só checamos a forma mínima e
- * devolvemos a referência ORIGINAL; o shape inteiro é sanitizado no front da lib e
- * revalidado no members. Teto de tamanho é da borda (gateway 2 MB) e do members.
- */
-function extractStudioProject(raw: unknown): Record<string, unknown> | null {
-  if (!raw || typeof raw !== 'object') return null
-  const project = (raw as { project?: unknown }).project
-  if (!project || typeof project !== 'object' || Array.isArray(project)) return null
-  const p = project as Record<string, unknown>
-  if (typeof p.name !== 'string' || typeof p.files !== 'object' || p.files === null) return null
-  return p
-}
-
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
-
-/**
- * A impressão digital do conteúdo enviado ("envio em dia"). Só a FORMA é conferida; fora dela,
- * fica de fora (o envio continua valendo, sem a conferência).
- */
-function readFingerprint(raw: unknown): string | undefined {
-  const value = (raw as { fingerprint?: unknown } | null)?.fingerprint
-  return isContentFingerprint(value) ? value : undefined
-}
 
 /** Valida ids de path (perfil etc.) ANTES de tocar gateway/R2 — fail-fast e não
  * deixa um id forjado virar prefixo de chave no R2 (ex.: avatarSnapshot). */
@@ -708,6 +674,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           },
           { status: 400 },
         )
+      const downloadStarted = Date.now()
       const resolved = await members.resolveAttachment(slug, lessonId, attachmentId)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -717,10 +684,34 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       }
 
       const { label, storageRef } = resolved.body
+      let downloadRead: ReturnType<typeof captureCourseDownloadRead>
+      try { downloadRead = captureCourseDownloadRead(resolved.body.readReceipt,user,downloadStarted) }
+      catch { return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Não foi possível conferir o material agora.'}},{status:503}) }
       const finish = async (response: Response): Promise<Response> => {
+        try {
+          if (Date.now() >= downloadRead.deadline) {
+            // A preparação pode ser longa. A nova consulta confere o mesmo alvo e o mesmo SID original.
+            const started = Date.now(), next = await members.resolveAttachment(slug,lessonId,attachmentId)
+            if (next.status!==200 || !next.body || next.body.storageRef!==storageRef || next.body.label!==label ||
+              next.body.fileType!==resolved.body?.fileType || next.body.sizeBytes!==resolved.body?.sizeBytes) throw Error('Material alterado.')
+            downloadRead = captureCourseDownloadRead(next.body.readReceipt,user,started)
+          }
+          req.signal.throwIfAborted()
+          downloadRead.assertCurrent()
+        } catch {
+          await response.body?.cancel().catch(()=>undefined)
+          return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Abra o material novamente para conferir sua autorização.'}},{status:503})
+        }
         if (!blockId || !itemId || !blockRevision || user.act) return response
+        const current = await readLearningCourseDeliverySession(session, gateway)
+        if (current.state !== 'resolved' || current.user.id !== user.id || current.user.activeProfile?.accountId !== user.activeProfile?.accountId) {
+          await response.body?.cancel().catch(() => undefined)
+          return NextResponse.json({ error: { code: current.state === 'denied' ? current.code : 'VIEWER_CHANGED',
+            message: current.state === 'denied' ? current.message : 'O perfil mudou. Abra o material novamente.' } }, { status: current.state === 'denied' ? current.status : 409 })
+        }
         const recorded = await members.recordMaterialDownload({
-          actor: { userId: user.id, accountId: user.activeProfile?.accountId ?? user.id },
+          actor: current.actor,
+          readReceipt: downloadRead.receipt,
           courseSlug: slug,
           lessonId,
           attachmentId,
@@ -740,6 +731,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
             },
             { status: recorded.status },
           )
+        }
+        try { downloadRead.assertCurrent(); req.signal.throwIfAborted() } catch {
+          await response.body?.cancel().catch(()=>undefined)
+          return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'A conferência do material expirou. Tente novamente.'}},{status:503})
         }
         return response
       }
@@ -881,6 +876,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       if (user instanceof NextResponse) return user
 
       const { slug, lessonId, blockId } = await ctx.params
+      const downloadStarted = Date.now()
       const resolved = await members.resolveEbook(slug, lessonId, blockId)
       if (resolved.status !== 200 || !resolved.body) {
         return NextResponse.json(
@@ -890,6 +886,21 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       }
 
       const { storageRef } = resolved.body
+      let downloadRead: ReturnType<typeof captureCourseDownloadRead>
+      try { downloadRead = captureCourseDownloadRead(resolved.body.readReceipt,user,downloadStarted) }
+      catch { return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Não foi possível conferir o livro agora.'}},{status:503}) }
+      const finish = async (response:Response) => {
+        try {
+          if (Date.now()>=downloadRead.deadline) {
+            const started=Date.now(),next=await members.resolveEbook(slug,lessonId,blockId)
+            if (next.status!==200 || !next.body || next.body.storageRef!==storageRef || next.body.title!==resolved.body?.title) throw Error('Livro alterado.')
+            downloadRead=captureCourseDownloadRead(next.body.readReceipt,user,started)
+          }
+          downloadRead.assertCurrent(); req.signal.throwIfAborted()
+          return response
+        } catch { await response.body?.cancel().catch(()=>undefined)
+          return NextResponse.json({error:{code:'DOWNLOAD_UNAVAILABLE',message:'Abra o livro novamente para conferir sua autorização.'}},{status:503}) }
+      }
 
       // Livro 3D exige PDF privado para que a marca chegue ao pdf.js.
       if (!storageRef.startsWith(R2_PRIVATE_PREFIX)) {
@@ -927,7 +938,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
             responseContentDisposition: 'inline',
             signal: req.signal,
           })
-          return NextResponse.redirect(url, 302)
+          return finish(NextResponse.redirect(url, 302))
         }
 
         const headers = {
@@ -948,9 +959,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
           userId: watermarkIdentity(user).cacheUser,
           signal: req.signal,
         })
-        return new Response(pdf.body instanceof Uint8Array ? new Uint8Array(pdf.body) : pdf.body, {
+        return finish(new Response(pdf.body instanceof Uint8Array ? new Uint8Array(pdf.body) : pdf.body, {
           headers,
-        })
+        }))
       } catch (error) {
         return mediaErrorResponse(error)
       }
@@ -1250,57 +1261,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /**
-   * Resumo de progresso dos FILHOS p/ a área dos pais (kids). Junta a IDENTIDADE dos
-   * perfis (auth — nome/foto) com os STATS por perfil (members).
-   *
-   * ⚠️ `profiles.list()` usa o `accountContext` do auth, que ACEITA tanto sessão de
-   * conta quanto de perfil (resolve pela conta) — NÃO recusa 403 numa sessão de perfil.
-   * Os STATS, porém, ficam zerados p/ a criança: o members keya por `x-auth-user-id`
-   * (= profileId numa sessão de perfil), que não casa nenhum `account_id` → tudo 0
-   * (intencional). Mesmo assim, p/ o portão ser coerente o shim do KIDS gateia esta
-   * rota com `requireParentGateAccountOnly` (recusa sessão de perfil), então a criança
-   * não chega aqui — é uma tela exclusiva dos pais.
-   */
-  const childrenStats = {
-    GET: async () => {
-      const list = await profiles.list()
-      if (list.status !== 200) {
-        return NextResponse.json(list.body ?? { children: [] }, { status: list.status })
-      }
-      const accountProfiles = list.body?.profiles ?? []
-      if (accountProfiles.length === 0) return NextResponse.json({ children: [] })
-
-      const stats = await members.getChildrenStats(accountProfiles.map((p) => p.id))
-      if (stats.status !== 200) {
-        return NextResponse.json(stats.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
-          status: stats.status,
-        })
-      }
-      const byId = new Map((stats.body?.children ?? []).map((c) => [c.profileId, c]))
-      const children: ChildDashboardView[] = accountProfiles.map((p) => {
-        const s = byId.get(p.id)
-        return {
-          profileId: p.id,
-          name: p.name,
-          avatarUrl: p.avatarUrl,
-          xp: s?.xp ?? 0,
-          streak: s?.streak ?? { current: 0, best: 0 },
-          badgesCount: s?.badgesCount ?? 0,
-          coursesInProgress: s?.coursesInProgress ?? 0,
-          coursesCompleted: s?.coursesCompleted ?? 0,
-          projectsCount: s?.projectsCount ?? 0,
-          submissionsCount: s?.submissionsCount ?? s?.projectsCount ?? 0,
-          rankingPosition: s?.rankingPosition ?? null,
-          career: s?.career,
-          // "Esta semana" + jogos do Mural (Fase 5) — opcionais (members antigo).
-          week: s?.week,
-          games: s?.games ?? null,
-        }
-      })
-      return NextResponse.json({ children })
-    },
-  }
+  const childrenStats = createParentChildrenStatsRoute({
+    listProfiles: () => profiles.list(),
+    readStats: (ids) => members.getChildrenStats(ids),
+  })
 
   /**
    * A foto do avatar 3D de cada filho da conta, para o menu da área dos pais (kids), que monta
@@ -1517,61 +1481,11 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningProjectCheck,
     learningProjectCheckWarm,
     learningActionCheck,
+    quizAttempts,
+    studioSubmit,
+    pintaSubmit,
+    moldaSubmit,
   } = createLearningRoutes({ session, gateway })
-
-  /** Submete o quiz ao members (score no servidor; gabarito SÓ na resposta). */
-  const quizAttempts = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const parsed = QuizAttemptBody.safeParse(await req.json().catch(() => null))
-      if (!parsed.success) {
-        return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: 'Respostas inválidas' } },
-          { status: 400 },
-        )
-      }
-      const { status, body } = await members.submitQuizAttempt(
-        lessonId,
-        blockId,
-        parsed.data.answers,
-        parsed.data.questionId,
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
-  /** Entrega do projeto do Estúdio ao members (destrava a conclusão da aula). */
-  const studioSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const project = extractStudioProject(raw)
-      if (!project) return invalidInput()
-      // Resultados das checagens rodadas no cliente (correção híbrida). Repassa como
-      // veio; o members revalida o shape (DTO) e RECALCULA a estrutura no servidor.
-      const results = Array.isArray((raw as { results?: unknown })?.results)
-        ? (raw as { results?: unknown[] }).results
-        : undefined
-      // Recado OPCIONAL do aluno ao professor (cap defensivo; o members revalida ≤1000 + trim).
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitStudioProject(
-        lessonId,
-        blockId,
-        project,
-        results,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-        req.signal,
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
 
   /** Carrega o projeto da aula contínua anterior (cadeia) p/ semear o editor (lazy). */
   const studioCarryover = {
@@ -1628,59 +1542,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Entrega do DESENHO do bloco de Pinta ao members (destrava a conclusão da aula). */
-  const pintaSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const asset = (raw as { asset?: unknown })?.asset
-      // Só a FORMA mínima aqui; quem valida o desenho é o members (DTO) e o Pinta (sanitize).
-      if (!asset || typeof asset !== 'object') return invalidInput()
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitPintaAsset(
-        lessonId,
-        blockId,
-        asset,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
   const pintaReads = createPintaLessonReadRoutes(session, members)
   const pintaSubmissionGet = pintaReads.own
   const pintaCarryover = pintaReads.chain
-
-  /**
-   * Entrega do MODELO 3D do bloco de Molda (29/11/2026), espelho do `pintaSubmit`. Só a forma
-   * mínima aqui; quem lê o documento, a geração e o teto de triângulos é o members.
-   */
-  const moldaSubmit = {
-    POST: async (req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { lessonId, blockId } = await ctx.params
-      const raw = await req.json().catch(() => null)
-      const scene = (raw as { scene?: unknown } | null)?.scene
-      if (!scene || typeof scene !== 'object' || Array.isArray(scene)) return invalidInput()
-      const rawMessage = (raw as { message?: unknown })?.message
-      const message = typeof rawMessage === 'string' ? rawMessage.slice(0, 1000) : undefined
-      const { status, body } = await members.submitMoldaModel(
-        lessonId,
-        blockId,
-        scene,
-        message,
-        readFingerprint(raw),
-        readMessageSpoken(raw),
-      )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
 
   /** GET do MESMO path: o modelo já enviado (retomar num navegador novo). */
   const moldaSubmissionGet = {
@@ -1702,11 +1566,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   const teacherThreadsList = {
     GET: async (req: Request) => {
       const { searchParams } = new URL(req.url)
-      const offset = Number(searchParams.get('offset'))
+      const before = searchParams.get('before') ?? undefined
+      if (before && before.length > 300) return invalidInput()
       const { status, body } = await members.listTeacherThreads({
-        ...(Number.isInteger(offset) && offset >= 0 ? { offset } : {}),
+        before,
       })
-      return NextResponse.json(body ?? { threads: [], nextOffset: null }, { status })
+      return NextResponse.json(body, { status })
     },
   }
   /** Contador de conversas não-lidas — alimenta o sino. */
@@ -1739,8 +1604,14 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
         threadId,
         parsed.data.body,
         parsed.data.spoken === true,
+        parsed.data.id,
       )
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+      if (status !== 200) return NextResponse.json(body, { status })
+      const receipt = ConversationReceiptSchema.safeParse(body)
+      if (!receipt.success || receipt.data.messageId !== parsed.data.id || receipt.data.conversationId !== threadId)
+        return NextResponse.json({error:{code:'UPSTREAM_ERROR',message:'Não foi possível confirmar o recado.'}},{status:502})
+      const refreshed = await members.getTeacherThread(threadId)
+      return NextResponse.json(refreshed.body, { status: refreshed.status })
     },
   }
   /** Marca a conversa como lida (zera o não-lido do aluno). */

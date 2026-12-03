@@ -3,6 +3,8 @@ import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { GetGuardianCourseProgressService } from '../../../application/guardians/get-guardian-course-progress.service'
 import type { GetGuardianDashboardService } from '../../../application/guardians/get-guardian-dashboard.service'
+import type { GetGuardianGamesService } from '../../../application/guardians/get-guardian-games.service'
+import { HubShowcaseCursorSchema } from '@sistemazero/core/hub-subject-report'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 import { resolveParentActor } from '../parent-actor'
@@ -11,6 +13,7 @@ import { resolveParentActor } from '../parent-actor'
 export function guardianProgressRoutes(deps: {
   service: Pick<GetGuardianCourseProgressService, 'execute'> | undefined
   dashboard?: Pick<GetGuardianDashboardService, 'execute'>
+  games?: Pick<GetGuardianGamesService, 'execute'>
   internalToken: string | undefined
 }) {
   return new Elysia()
@@ -22,6 +25,13 @@ export function guardianProgressRoutes(deps: {
         throw new UnauthorizedError('Origem interna não configurada.')
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
     })
+    .get('/members/parents/children/:profileId/games', ({ headers, params, query, request }) => {
+      if ([...new URL(request.url).searchParams.keys()].some(key => !['afterAt', 'afterId'].includes(key)) || Boolean(query.afterAt) !== Boolean(query.afterId))
+        throw new ValidationError('Cursor dos jogos inválido.')
+      if (!deps.games) throw new ParentAuthorityUnavailableError()
+      const after = query.afterAt && query.afterId ? HubShowcaseCursorSchema.parse({ createdAt: query.afterAt, id: query.afterId }) : null
+      return deps.games.execute(resolveParentActor(headers), params.profileId, { after })
+    }, { params: t.Object({ profileId: t.String({ format: 'uuid' }) }), query: t.Object({ afterAt: t.Optional(t.String()), afterId: t.Optional(t.String({ format: 'uuid' })) }, { additionalProperties: false }) })
     .get(
       '/members/parents/children/:profileId/dashboard',
       ({ headers, params, request }) => {

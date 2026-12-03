@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
+import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
 import { archiveProfile } from '../src/app/pais/_components/remove-profile'
 import { ChildClient, type ChildTab } from '../src/app/pais/crianca/[id]/child-client'
 import { FamilyClient } from '../src/app/pais/familia/family-client'
@@ -10,7 +12,7 @@ import { guideDismissedKey, guideWelcomeSeenKey } from '../src/lib/guide'
 import { comunidadeContinuarUrl } from '../src/lib/links'
 import type { ProfileAllowance } from '../src/lib/profile-allowance'
 import { StudyRequestError } from '../src/lib/study-access-client'
-import type { ChildDashboardView, ProfileView } from '../src/lib/types'
+import type { ProfileView } from '../src/lib/types'
 
 const originalFetch = globalThis.fetch
 const profileId = '11111111-1111-4111-8111-111111111111'
@@ -35,33 +37,23 @@ function grant(over: Partial<StudyGrantView> = {}): StudyGrantView {
     ...over,
   }
 }
-const stats: ChildDashboardView = {
-  profileId,
-  name: 'André',
-  avatarUrl: null,
-  xp: 1240,
-  streak: { current: 5, best: 9 },
-  badgesCount: 8,
-  coursesInProgress: 1,
-  coursesCompleted: 2,
-  projectsCount: 3,
-  submissionsCount: 3,
-  rankingPosition: 4,
+const stats: ParentDashboard = {
+  ...parentDashboardFixture(profileId),
+  gamification: { state: 'recorded', xp: 1240, streak: { current: 5, best: 9 } },
+  counts: { badges: 8, coursesInProgress: 1, coursesCompleted: 2, submissions: 3 },
   week: {
     xpEarned: 90,
     lessonsCompleted: 3,
     quizzesPassed: 1,
     badgesUnlocked: 1,
-    projectsSubmitted: 0,
     submissionsSubmitted: 0,
   },
-  games: [],
 }
 
 /** Fetch de mentira: guarda os eventos do guia e responde as listas pedidas. */
 function install(
   grants: () => StudyGrantView[] = () => [],
-  children: ChildDashboardView[] | null = [],
+  children: ParentDashboard[] | null = [],
 ) {
   const events: Array<Record<string, unknown> & { action: string }> = []
   globalThis.fetch = Object.assign(

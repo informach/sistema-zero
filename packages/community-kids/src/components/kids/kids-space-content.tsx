@@ -134,6 +134,7 @@ type KidsSpaceFeed = {
 
 type KidsSpaceReport = {
   reportOpen: boolean
+  reportReasonLocked?: boolean
   reportReason: string
   reportBusy: boolean
   onReportReasonChange: (value: string) => void
@@ -273,15 +274,15 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
     <Dialog
       open={report.reportOpen}
       onClose={report.onCloseReport}
-      title="Avisar a equipe"
-      description="Conta o que aconteceu. Alguém da equipe vai dar uma olhada, e depois você vê o que ela decidiu em Avisos da equipe. 💙"
+      title="Relato protegido"
+      description="Conta o que aconteceu. Seu relato vai para a equipe de segurança e não aparece nos avisos da turma. 💙"
       footer={
         <>
           <Button variant="outline" onClick={report.onCloseReport} disabled={report.reportBusy}>
             Cancelar
           </Button>
           <Button onClick={report.onSubmitReport} disabled={report.reportBusy}>
-            Enviar aviso
+            {report.reportReasonLocked ? 'Tentar novamente' : 'Enviar relato'}
           </Button>
         </>
       }
@@ -291,6 +292,7 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
       </label>
       <Textarea
         id="report-reason"
+        readOnly={report.reportReasonLocked}
         name="reportReason"
         value={report.reportReason}
         onChange={(event) => report.onReportReasonChange(event.target.value)}

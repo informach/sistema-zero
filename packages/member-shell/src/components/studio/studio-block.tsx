@@ -54,6 +54,8 @@ import {
   prepareLessonArt,
 } from '../../lib/lesson-art-slots'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
+import { PendingLearningOperation } from '../../lib/pending-learning-operation'
+import { useLearningRequestInstance } from '../../lib/learning-request-instance'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import {
   confirmStudioLessonContext,
@@ -110,6 +112,7 @@ const expandedByProject = new Map<string, boolean>()
 
 interface Props {
   blockId: string
+  blockRevision?: string
   content: StudioBlock
   /** Estado da entrega vindo do GET da aula (já enviou? quando?). */
   studioState: StudioStateView | null
@@ -334,6 +337,7 @@ function BoundLessonStudioBlockView(props: Props) {
   if (state?.scope === scope && state.configuration && state.storage)
     return (
       <LessonStudioBlockView
+        key={scope}
         {...props}
         storage={state.storage}
         resumeOffline={state.offline}
@@ -374,6 +378,7 @@ function BoundLessonStudioBlockView(props: Props) {
 
 function LessonStudioBlockView({
   blockId,
+  blockRevision,
   content,
   studioState,
   enableShare,
@@ -421,6 +426,7 @@ function LessonStudioBlockView({
     studioState?.contentFingerprint ?? null,
   )
   const [currentFingerprint, setCurrentFingerprint] = useState<string | null>(null)
+  const pendingDelivery = useRef(new PendingLearningOperation())
   // A preparação (qual versão abre) roda UMA vez por rascunho, e quem chega depois ESPERA a mesma:
   // um `router.refresh()` no meio dela reexecuta o efeito, e pular a espera abriria o disco antigo.
   const preparing = useRef<{
@@ -975,7 +981,14 @@ function LessonStudioBlockView({
   // O vídeo da parte sai de baixo do editor expandido (o flutuante da aula).
   useReportActivityExpanded(expanded)
 
+  const captureInstance = useLearningRequestInstance(
+    `${player?.viewerId}:${lessonId}:${blockId}:${blockRevision}`,
+    () => setSubmitting(false),
+  )
+
   const submit = useCallback(async () => {
+    const isCurrent = captureInstance()
+    if (!isCurrent()) return
     const handle = handleRef.current
     if (!handle) return
     setSubmitting(true)
@@ -999,16 +1012,25 @@ function LessonStudioBlockView({
       }
       // Recado opcional ao professor (trim → omite se vazio).
       const note = message.trim()
-      const res = await apiSend<StudioSubmissionResultView>(
-        `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/studio-submission`,
-        'POST',
+      if (!isCurrent()) return
+      const command = pendingDelivery.current.capture(
+        `${player?.viewerId}:${lessonId}:${blockId}`,
         {
+          revision: blockRevision,
           project,
           ...(note ? { message: note } : {}),
           ...(note && messageSpoken ? { messageSpoken: true } : {}),
           ...(fingerprint ? { fingerprint } : {}),
         },
       )
+      const res = await apiSend<StudioSubmissionResultView>(
+        `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/studio-submission`,
+        'POST',
+        command,
+        { 'x-sz-viewer': player?.viewerId ?? '' },
+      )
+      if (!isCurrent()) return
+      pendingDelivery.current.confirmed(command.operationId)
       setSentFingerprint(fingerprint)
       setCurrentFingerprint(fingerprint)
       setSubmitted(true)
@@ -1019,6 +1041,7 @@ function LessonStudioBlockView({
       // Destrava o "Concluir aula" (gate do backend) → re-render da página.
       player?.refreshAfterStudio?.()
     } catch (err) {
+      if (!isCurrent()) return
       const apiErr = err as ApiError
       setError(
         apiErr?.code === 'IMPERSONATION_READONLY'
@@ -1028,9 +1051,21 @@ function LessonStudioBlockView({
             : 'Não foi possível enviar o projeto. Tente de novo.',
       )
     } finally {
-      setSubmitting(false)
+      if (isCurrent()) setSubmitting(false)
     }
-  }, [lessonId, blockId, player, message, messageSpoken, studioMod, projectId, channel, storage])
+  }, [
+    captureInstance,
+    lessonId,
+    blockId,
+    blockRevision,
+    player,
+    message,
+    messageSpoken,
+    studioMod,
+    projectId,
+    channel,
+    storage,
+  ])
 
   // Abre a confirmação de "Trazer o que eu enviei" (item do menu ⋯ do Estúdio).
   // Estável (o Studio latcha este callback no mount).

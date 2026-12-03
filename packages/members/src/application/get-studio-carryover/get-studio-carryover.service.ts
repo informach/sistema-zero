@@ -1,5 +1,3 @@
-import { pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
-import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import {
   LessonNotFoundError,
   PintaBlockNotFoundError,
@@ -9,7 +7,7 @@ import type { CourseRepository } from '../../domain/ports/course-repository.port
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../domain/ports/studio-submission-repository.port'
-import { ValidationError } from '../../domain/shared/errors'
+import { lessonCarryoverProject } from '../../domain/studio/lesson-project-assets'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { LessonGateCaller, LessonSectionGate } from '../learning/lesson-section-gate'
 import { assertLessonUnlocked } from '../lesson-locking/lesson-locking'
@@ -95,30 +93,17 @@ export class GetStudioCarryoverService {
 
     // Última entrega do PRÓPRIO aluno/perfil no bloco anterior. Nunca enviou → null.
     const sub = await this.submissions.getOne(userId, prev.blockId)
-    if (
-      kind === 'studio' &&
-      sub &&
-      block.content.kind === 'studio' &&
-      studioProjectContinuityIssue(
-        sub.project,
-        binding?.baseline.configuration.initialProject ?? block.content.initialProject,
-      )
-    )
-      throw new ValidationError(
-        'O projeto anterior e esta aula usam ambientes diferentes. O trabalho anterior foi preservado; peça à equipe para conferir a configuração.',
-      )
-    const raw = sub?.project
-    if (
-      kind === 'pinta' &&
-      raw &&
-      typeof raw === 'object' &&
-      'kind' in raw &&
-      raw.kind === 'pinta-lesson-delivery' &&
-      !pintaLessonDeliveryForOwner(raw, { userId, blockId: prev.blockId })
-    )
-      throw new ValidationError(
-        'A cópia completa do desenho não corresponde ao perfil e à aula de origem. A entrega foi mantida.',
-      )
-    return { project: sub?.project ?? null }
+    return {
+      project: lessonCarryoverProject({
+        kind,
+        project: sub?.project ?? null,
+        hasSubmission: sub !== null,
+        owner: { userId, blockId: prev.blockId },
+        initialProject:
+          kind === 'studio' && block.content.kind === 'studio'
+            ? (binding?.baseline.configuration.initialProject ?? block.content.initialProject)
+            : null,
+      }),
+    }
   }
 }

@@ -10,6 +10,7 @@ import { KbService } from './application/kb/kb.service'
 import { SettingsService } from './application/settings/settings.service'
 import { CustomerTicketService } from './application/tickets/customer-ticket.service'
 import { IngestService } from './application/tickets/ingest.service'
+import { ProtectedHubReportService } from './application/tickets/protected-hub-report.service'
 import { ReplyService } from './application/tickets/reply.service'
 import { TicketService } from './application/tickets/ticket.service'
 import {
@@ -21,6 +22,7 @@ import {
 } from './infrastructure/config/env'
 import { GoogleGmailClient } from './infrastructure/gateways/google/gmail-client'
 import { GmailOAuthProvider } from './infrastructure/gateways/google/gmail-oauth-provider'
+import { createHubProtectedTargetClient } from './infrastructure/gateways/hub-protected-target.client'
 import { createGatewayMessagingClient } from './infrastructure/gateways/messaging/gateway-messaging-client'
 import { OpenRouterClient } from './infrastructure/gateways/openrouter/openrouter-client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
@@ -34,6 +36,7 @@ import { DrizzleKbRepository } from './infrastructure/persistence/drizzle/kb.rep
 import { DrizzleMessageRepository } from './infrastructure/persistence/drizzle/message.repository'
 import { DrizzleOAuthStateRepository } from './infrastructure/persistence/drizzle/oauth-state.repository'
 import { DrizzlePortalNotificationOutboxRepository } from './infrastructure/persistence/drizzle/portal-notification-outbox.repository'
+import { DrizzleProtectedHubReportRepository } from './infrastructure/persistence/drizzle/protected-hub-report.repository'
 import { DrizzleReplyDeliveryRepository } from './infrastructure/persistence/drizzle/reply-delivery.repository'
 import { DrizzleSettingsRepository } from './infrastructure/persistence/drizzle/settings.repository'
 import { DrizzleTicketRepository } from './infrastructure/persistence/drizzle/ticket.repository'
@@ -295,6 +298,19 @@ export function createApplication(env: Env): Application {
   }
 
   const server = createServer({
+    protectedHubReports: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new ProtectedHubReportService(
+        new DrizzleProtectedHubReportRepository(db),
+        createHubProtectedTargetClient({
+          gatewayUrl: env.GATEWAY_URL,
+          secret: env.HELPDESK_HMAC_SECRET,
+          clock: now,
+        }),
+        now,
+        idGen,
+      ),
+    },
     env,
     logger,
     readiness,

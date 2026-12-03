@@ -9,7 +9,9 @@ export async function readGamificationProfile(
   db: Pick<Database, 'select'>,
   userId: string,
   audience: CourseAudience,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<GamificationProfileRecord | null> {
+  await beforeSql()
   const [row] = await db
     .select()
     .from(gamificationProfiles)

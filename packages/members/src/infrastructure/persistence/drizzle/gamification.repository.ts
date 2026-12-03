@@ -8,6 +8,11 @@ import {
 } from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
+  type LearningStorageContext,
+  type LearningStorageIdentity,
+  LearningStorageIdentitySchema,
+} from '@sistemazero/core/learning-identity'
+import {
   and,
   count,
   countDistinct,
@@ -62,6 +67,8 @@ import {
 } from '../../../domain/gamification/levels'
 import { type MissionGoalType, weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
+import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import {
   type AwardInput,
   type AwardResult,
@@ -88,6 +95,9 @@ import type { Database } from './db'
 import { readGamificationProfile } from './gamification-profile-read'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
+import { hasForeignRewardAudience } from './learning-reward-namespace'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { contentMissionOpportunities } from './mission-opportunities'
 import {
   avatarInventory,
@@ -218,7 +228,11 @@ function shownInRanking(
 type AwardTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 export class DrizzleGamificationRepository implements GamificationRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+    private readonly beforeSql: () => Promise<void> = async () => {},
+  ) {}
 
   async award(input: AwardInput): Promise<AwardResult> {
     return this.db.transaction(this.awardOperation(input))
@@ -229,8 +243,61 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return this.awardOperation(input)(tx)
   }
 
+  async awardForSubject(context: LearningStorageContext, input: AwardInput): Promise<AwardResult> {
+    const captured = structuredClone(input)
+    const award = this.awardLockedOperation(captured)
+    return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
+      const owner = learningSubjectCoordinates(identity)
+      if (
+        captured.userId !== owner.userId ||
+        captured.accountId !== owner.accountId ||
+        captured.audience !== learningAudience(identity.kind)
+      )
+        throw new ForbiddenError('A premiação não pertence a este sujeito de aprendizagem.')
+      const result = await award(tx)
+      // O perfil tem origem imutável; um resíduo legado conflitante não pode receber o novo fato.
+      const profile = await readGamificationProfile(tx, owner.userId, captured.audience)
+      if (profile && profile.accountId !== owner.accountId) throw new LearnerProfileConflictError()
+      return result
+    })
+  }
+
+  /** O chamador mantém locks/identidade e a janela nativa até o commit da unidade composta. */
+  async awardForSubjectInTransaction(
+    tx: AwardTransaction,
+    identityInput: LearningStorageIdentity,
+    input: AwardInput,
+    beforeSql: () => Promise<void> = async () => {},
+  ): Promise<AwardResult> {
+    const identity = LearningStorageIdentitySchema.parse(identityInput),
+      captured = structuredClone(input),
+      owner = learningSubjectCoordinates(identity)
+    if (
+      captured.userId !== owner.userId ||
+      captured.accountId !== owner.accountId ||
+      captured.audience !== learningAudience(identity.kind)
+    )
+      throw new ForbiddenError('A premiação não pertence a este sujeito de aprendizagem.')
+    await beforeSql()
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`}, 0))`,
+    )
+    await beforeSql()
+    if (await hasForeignRewardAudience(tx, owner.userId, captured.audience, captured.events))
+      throw new LearningSubjectClassificationRequiredError('reward_namespace_conflict')
+    await beforeSql()
+    const before = await readGamificationProfile(tx, owner.userId, captured.audience)
+    if (before && before.accountId !== owner.accountId) throw new LearnerProfileConflictError()
+    const result = await this.awardLockedOperation(captured, beforeSql)(tx)
+    await beforeSql()
+    const after = await readGamificationProfile(tx, owner.userId, captured.audience)
+    if (after && after.accountId !== owner.accountId) throw new LearnerProfileConflictError()
+    return result
+  }
+
   private awardOperation(input: AwardInput) {
     input = structuredClone(input)
+    const award = this.awardLockedOperation(input)
     return async (tx: AwardTransaction) => {
       // Same ownership/account fence and lock order as learning, journey and purge.
       // A delivery after deletion is terminally acknowledged without recreating data.
@@ -249,10 +316,18 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           coinsCapped: false,
         }
       }
+      return award(tx)
+    }
+  }
+
+  /** Shared SQL primitive. Both entrances hold their own authenticated ownership locks first. */
+  private awardLockedOperation(input: AwardInput, beforeSql: () => Promise<void> = async () => {}) {
+    return async (tx: AwardTransaction) => {
       // Serializa o award POR ALUNO: dois completes simultâneos não correm no
       // read-then-upsert do perfil. Namespace 'gamification:' distinto do lock
       // de quiz ('userId:blockId') — o espaço de advisory locks é global ao
       // banco compartilhado. Solta sozinho no commit/rollback.
+      await beforeSql()
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${input.userId}`}, 0))`,
       )
@@ -275,6 +350,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       // vira `live_course_complete` em quem o pede (`awardLessonCompletion`).
       const liveCourseIds = new Set<string>()
       if (requestedMarcoIds.length > 0) {
+        await beforeSql()
         const tierRows = await tx
           .select({
             id: courses.id,
@@ -297,6 +373,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           })
         }
       }
+      await beforeSql()
       const [publication] = input.standalonePublicationId
         ? await tx
             .select({ id: xpEvents.id })
@@ -331,6 +408,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       // Account/owner and gamification locks are already held before every read above.
       // Add the shared Kids policy only for recorded-course milestones; ordinary XP,
       // Adult and filtered live milestones remain independent of Kids policy.
+      await beforeSql()
       const reconcileKidsJourney =
         input.audience === 'kids' && courseMarcoIds.length > 0
           ? await beginLockedKidsJourneyMilestone(tx, {
@@ -340,6 +418,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           : null
 
       // Ledger idempotente: só os eventos realmente NOVOS voltam do RETURNING.
+      await beforeSql()
       const newEvents =
         events.length > 0
           ? await tx
@@ -371,13 +450,18 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       // Freeze the earned curriculum in the SAME transaction as its milestone.
       // Retried events also reconcile existing qualifying courses; no first GET is required.
       if (curriculumIds.length > 0) {
+        await beforeSql()
         const grants = await eligibleStudioGrants(tx, input.userId, input.audience, curriculumIds)
+        await beforeSql()
         await new DrizzleStudioUnlockRepository(tx).saveGrants(input.userId, input.audience, grants)
       }
 
       // Same TX and shared version as the milestone, including a deduplicated replay.
       // Live milestones were filtered above and must not create Kids journey concessions.
-      if (reconcileKidsJourney && courseMarcoIds.length > 0) await reconcileKidsJourney()
+      if (reconcileKidsJourney && courseMarcoIds.length > 0) {
+        await beforeSql()
+        await reconcileKidsJourney()
+      }
 
       // Todas as badges são DERIVADAS do estado (ledger/streak) — sem candidatas
       // do caller (o dedupe do user_badges torna o re-check inócuo).
@@ -385,6 +469,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 
       // Contagens de marco são POR VITRINE (o ledger carrega a audiência).
       const countByType = async (sourceType: (typeof xpEvents.sourceType.enumValues)[number]) => {
+        await beforeSql()
         const [row] = await tx
           .select({ c: count() })
           .from(xpEvents)
@@ -517,6 +602,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         }
       }
 
+      await beforeSql()
       const [profile] = await tx
         .select()
         .from(gamificationProfiles)
@@ -608,6 +694,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         const historicalWallet = Boolean(
           profile?.coinsEarnedDate && profile.coinsEarnedDate > input.today,
         )
+        await beforeSql()
         const [historicalCoins] = historicalWallet
           ? await tx
               .select({ total: sum(coinEvents.amount) })
@@ -650,6 +737,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         const freshMilestones =
           milestones.length > 0
             ? await (async () => {
+                await beforeSql()
                 const existing = await tx
                   .select({ sourceId: coinEvents.sourceId })
                   .from(coinEvents)
@@ -687,6 +775,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             createdAt: input.now,
           }
         })
+        await beforeSql()
         const insertedCoins =
           coinRows.length > 0
             ? await tx
@@ -709,6 +798,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 
         // Valores absolutos calculados sob o lock — o upsert não precisa de
         // incremento relativo no banco.
+        await beforeSql()
         await tx
           .insert(gamificationProfiles)
           .values({
@@ -755,6 +845,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         for (const slug of coinsSaverBadgeSlugs(newLifetime)) badgeCandidates.add(slug)
       }
 
+      await beforeSql()
       const badgesUnlocked =
         badgeCandidates.size > 0
           ? await tx
@@ -781,6 +872,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         .map((b) => TROPHY_FOR_BADGE[b.slug as BadgeSlug])
         .filter((id): id is string => Boolean(id))
       if (trophyIds.length > 0) {
+        await beforeSql()
         // A ESTANTE DE TROFÉUS (24/07) vem junto com o 1º troféu — nos seguintes o
         // onConflictDoNothing ignora (mesma idempotência dos troféus).
         await tx
@@ -872,6 +964,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     userId: string,
     audience: CourseAudience,
   ): Promise<GamificationProfileRecord | null> {
+    await this.beforeSql()
     return readGamificationProfile(this.db, userId, audience)
   }
 
@@ -940,6 +1033,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     userId: string,
     audience: CourseAudience,
   ): Promise<{ badgeSlug: string; unlockedAt: Date }[]> {
+    await this.beforeSql()
     const rows = await this.db
       .select({ badgeSlug: userBadges.badgeSlug, unlockedAt: userBadges.unlockedAt })
       .from(userBadges)
@@ -965,6 +1059,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     const careerSlot = sql<
       number | null
     >`coalesce(${showcased.sourceCareerSlot}, ${xpEvents.sourceCareerSlot}, ${courses.careerSlot})`
+    await this.beforeSql()
     const rows = await this.db
       .select({ level, track, careerSlot })
       .from(xpEvents)
@@ -1111,6 +1206,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   }
 
   async getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string> {
+    await this.beforeSql()
     const rows = await this.db
       .select({
         courseId: xpEvents.sourceId,
@@ -1568,6 +1664,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     to: Date,
   ): Promise<number> {
     if (sourceTypes.length === 0) return 0
+    await this.beforeSql()
     const [row] = await this.db
       .select({ c: count() })
       .from(xpEvents)
@@ -1584,7 +1681,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   }
 
   listContentMissionOpportunities(userId: string, audience: CourseAudience, courseSlugs: string[]) {
-    return contentMissionOpportunities(this.db, userId, audience, courseSlugs)
+    return contentMissionOpportunities(this.db, userId, audience, courseSlugs, this.beforeSql)
   }
 
   async listClaimedMissions(
@@ -1593,6 +1690,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     periodKeys: string[],
   ): Promise<Set<string>> {
     if (periodKeys.length === 0) return new Set()
+    await this.beforeSql()
     const rows = await this.db
       .select({ slug: missionClaims.missionSlug, period: missionClaims.periodKey })
       .from(missionClaims)
@@ -1607,121 +1705,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   }
 
   async claimMission(input: ClaimMissionInput): Promise<ClaimMissionResult> {
-    return this.db.transaction(async (tx) => {
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${input.userId}`}, 0))`,
-      )
-      // Idempotência do PRÊMIO: 1 linha por (perfil, missão, período). Conflito = já resgatou.
-      const claimed = await tx
-        .insert(missionClaims)
-        .values({
-          id: randomUUID(),
-          userId: input.userId,
-          audience: input.audience,
-          missionSlug: input.missionSlug,
-          periodKey: input.periodKey,
-          claimedAt: input.now,
-        })
-        .onConflictDoNothing({
-          target: [
-            missionClaims.userId,
-            missionClaims.audience,
-            missionClaims.missionSlug,
-            missionClaims.periodKey,
-          ],
-        })
-        .returning({ id: missionClaims.id })
-
-      const [profile] = await tx
-        .select({
-          coinBalance: gamificationProfiles.coinBalance,
-          coinsEarnedToday: gamificationProfiles.coinsEarnedToday,
-          coinsEarnedDate: gamificationProfiles.coinsEarnedDate,
-          lifetimeCoinsEarned: gamificationProfiles.lifetimeCoinsEarned,
-        })
-        .from(gamificationProfiles)
-        .where(
-          and(
-            eq(gamificationProfiles.userId, input.userId),
-            eq(gamificationProfiles.audience, input.audience),
-          ),
-        )
-        .limit(1)
-      const balance = profile?.coinBalance ?? 0
-      const claim = claimed[0]
-      if (!claim) {
-        return { claimed: false, xpAwarded: 0, coinsAwarded: 0, coinBalance: balance }
-      }
-
-      // O prêmio continua sem passar pelo motor de award (não move streak), mas
-      // entra no ledger para snapshots do ranking e métricas semanais de XP ganho.
-      if (input.rewardXp > 0) {
-        await tx.insert(xpEvents).values({
-          id: randomUUID(),
-          userId: input.userId,
-          audience: input.audience,
-          sourceType: 'mission_reward',
-          sourceId: claim.id,
-          amount: input.rewardXp,
-          createdAt: input.now,
-        })
-      }
-
-      // Moedas do prêmio CONTAM no teto diário (anti-bypass ético).
-      const earnedTodayBase =
-        profile?.coinsEarnedDate === input.today ? (profile?.coinsEarnedToday ?? 0) : 0
-      const cap = applyDailyCap([input.rewardCoins], earnedTodayBase, DAILY_COIN_CAP)
-      const coinsAwarded = cap.totalGranted
-      const coinBalance = balance + coinsAwarded
-      const newLifetime = (profile?.lifetimeCoinsEarned ?? 0) + coinsAwarded
-      if (coinsAwarded > 0) {
-        await tx.insert(coinEvents).values({
-          id: randomUUID(),
-          userId: input.userId,
-          audience: input.audience,
-          sourceType: 'mission_reward',
-          sourceId: `${input.missionSlug}:${input.periodKey}`,
-          amount: coinsAwarded,
-          balanceAfter: coinBalance,
-          createdAt: input.now,
-        })
-      }
-      // XP do prêmio é absoluto no perfil (idempotência = o claim). NÃO mexe no streak.
-      await tx
-        .update(gamificationProfiles)
-        .set({
-          xp: sql`${gamificationProfiles.xp} + ${input.rewardXp}`,
-          coinBalance,
-          coinsEarnedToday: earnedTodayBase + coinsAwarded,
-          coinsEarnedDate: input.today,
-          lifetimeCoinsEarned: newLifetime,
-          updatedAt: input.now,
-        })
-        .where(
-          and(
-            eq(gamificationProfiles.userId, input.userId),
-            eq(gamificationProfiles.audience, input.audience),
-          ),
-        )
-      const saverBadges = coinsSaverBadgeSlugs(newLifetime)
-      if (saverBadges.length > 0) {
-        await tx
-          .insert(userBadges)
-          .values(
-            saverBadges.map((slug) => ({
-              id: randomUUID(),
-              userId: input.userId,
-              audience: input.audience,
-              badgeSlug: slug,
-              unlockedAt: input.now,
-            })),
-          )
-          .onConflictDoNothing({
-            target: [userBadges.userId, userBadges.audience, userBadges.badgeSlug],
-          })
-      }
-      return { claimed: true, xpAwarded: input.rewardXp, coinsAwarded, coinBalance }
-    })
+    return this.db.transaction(tx => claimMissionInTransaction(tx, input, this.beforeSql))
   }
 
   async setVacation(
@@ -1732,29 +1716,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     to: string | null,
     now: Date,
   ): Promise<void> {
-    // O perfil pode não existir ainda (criança que nunca pontuou querendo agendar férias):
-    // upsert garante a linha. `accountId` imutável (só no INSERT).
-    await this.db
-      .insert(gamificationProfiles)
-      .values({
-        id: randomUUID(),
-        userId,
-        accountId,
-        audience,
-        xp: 0,
-        streakCurrent: 0,
-        streakBest: 0,
-        lastActivityDate: null,
-        privileged: false,
-        vacationFrom: from,
-        vacationTo: to,
-        createdAt: now,
-        updatedAt: now,
-      })
-      .onConflictDoUpdate({
-        target: [gamificationProfiles.userId, gamificationProfiles.audience],
-        set: { vacationFrom: from, vacationTo: to, updatedAt: now },
-      })
+    return setVacationOn(this.db, userId, accountId, audience, from, to, now, this.beforeSql)
   }
 
   async getLeagueMembership(
@@ -1938,14 +1900,17 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 export async function spendCoinsInTransaction(
   tx: Parameters<Parameters<Database['transaction']>[0]>[0],
   input: SpendCoinsInput,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<SpendCoinsResult> {
   // MESMO lock por aluno do award — serializa o read-then-write do saldo
   // (dois gastos simultâneos não furam o saldo).
+  await beforeSql()
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${input.userId}`}, 0))`,
   )
   // O swap usa a mesma trava: uma compra antiga já em voo não pode debitar depois da devolução.
   if (input.grantInventory?.scope === 'room' && RETIRED_ROOM_IDS.has(input.grantInventory.itemId)) {
+    await beforeSql()
     const [migrated] = await tx
       .select({ id: moradaHouses.id })
       .from(moradaHouses)
@@ -1955,6 +1920,7 @@ export async function spendCoinsInTransaction(
       throw new RoomItemNotPurchasableError('Este item foi substituído pela biblioteca Morada.')
   }
   // Idempotência: a MESMA compra (reason + key) já debitou? (duplo-clique/retry).
+  await beforeSql()
   const [existing] = await tx
     .select({ id: coinEvents.id })
     .from(coinEvents)
@@ -1967,6 +1933,7 @@ export async function spendCoinsInTransaction(
       ),
     )
     .limit(1)
+  await beforeSql()
   const [profile] = await tx
     .select({ balance: gamificationProfiles.coinBalance })
     .from(gamificationProfiles)
@@ -1982,6 +1949,7 @@ export async function spendCoinsInTransaction(
   // sob a trava da carteira evita cobrar novamente numa corrida com esses caminhos.
   if (input.grantInventory) {
     const g = input.grantInventory
+    await beforeSql()
     const owned =
       g.scope === 'room'
         ? await tx
@@ -2015,6 +1983,7 @@ export async function spendCoinsInTransaction(
     const g = input.grantInventory
     if (!g) return
     if (g.scope === 'avatar') {
+      await beforeSql()
       await tx
         .insert(avatarInventory)
         .values({
@@ -2028,6 +1997,7 @@ export async function spendCoinsInTransaction(
           target: [avatarInventory.userId, avatarInventory.audience, avatarInventory.partId],
         })
     } else {
+      await beforeSql()
       await tx
         .insert(roomInventory)
         .values({
@@ -2050,6 +2020,7 @@ export async function spendCoinsInTransaction(
   if (balance < input.amount) return { ok: false, code: 'INSUFFICIENT_BALANCE', balance }
 
   const balanceAfter = balance - input.amount
+  await beforeSql()
   await tx.insert(coinEvents).values({
     id: randomUUID(),
     userId: input.userId,
@@ -2061,6 +2032,7 @@ export async function spendCoinsInTransaction(
     createdAt: input.now,
   })
   // O perfil existe (balance ≥ amount > 0 implica linha): atualiza só o saldo.
+  await beforeSql()
   await tx
     .update(gamificationProfiles)
     .set({ coinBalance: balanceAfter, updatedAt: input.now })
@@ -2072,4 +2044,164 @@ export async function spendCoinsInTransaction(
     )
   await grantInventory()
   return { ok: true, balanceAfter }
+}
+
+/** Mesma operação de claim; chamador nativo conserva identidade, orçamento e TX. */
+export async function claimMissionInTransaction(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  input: ClaimMissionInput,
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<ClaimMissionResult> {
+  await beforeSql()
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${input.userId}`}, 0))`,
+  )
+  // Idempotência do PRÊMIO: 1 linha por (perfil, missão, período). Conflito = já resgatou.
+  await beforeSql()
+  const claimed = await tx
+    .insert(missionClaims)
+    .values({
+      id: randomUUID(),
+      userId: input.userId,
+      audience: input.audience,
+      missionSlug: input.missionSlug,
+      periodKey: input.periodKey,
+      claimedAt: input.now,
+    })
+    .onConflictDoNothing({
+      target: [
+        missionClaims.userId,
+        missionClaims.audience,
+        missionClaims.missionSlug,
+        missionClaims.periodKey,
+      ],
+    })
+    .returning({ id: missionClaims.id })
+
+  await beforeSql()
+  const [profile] = await tx
+    .select({
+      coinBalance: gamificationProfiles.coinBalance,
+      coinsEarnedToday: gamificationProfiles.coinsEarnedToday,
+      coinsEarnedDate: gamificationProfiles.coinsEarnedDate,
+      lifetimeCoinsEarned: gamificationProfiles.lifetimeCoinsEarned,
+    })
+    .from(gamificationProfiles)
+    .where(
+      and(
+        eq(gamificationProfiles.userId, input.userId),
+        eq(gamificationProfiles.audience, input.audience),
+      ),
+    )
+    .limit(1)
+  const balance = profile?.coinBalance ?? 0
+  const claim = claimed[0]
+  if (!claim) {
+    return { claimed: false, xpAwarded: 0, coinsAwarded: 0, coinBalance: balance }
+  }
+
+  // O prêmio continua sem passar pelo motor de award (não move streak), mas
+  // entra no ledger para snapshots do ranking e métricas semanais de XP ganho.
+  if (input.rewardXp > 0) {
+    await beforeSql()
+    await tx.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: input.userId,
+      audience: input.audience,
+      sourceType: 'mission_reward',
+      sourceId: claim.id,
+      amount: input.rewardXp,
+      createdAt: input.now,
+    })
+  }
+
+  // Moedas do prêmio CONTAM no teto diário (anti-bypass ético).
+  const earnedTodayBase =
+    profile?.coinsEarnedDate === input.today ? (profile?.coinsEarnedToday ?? 0) : 0
+  const cap = applyDailyCap([input.rewardCoins], earnedTodayBase, DAILY_COIN_CAP)
+  const coinsAwarded = cap.totalGranted
+  const coinBalance = balance + coinsAwarded
+  const newLifetime = (profile?.lifetimeCoinsEarned ?? 0) + coinsAwarded
+  if (coinsAwarded > 0) {
+    await beforeSql()
+    await tx.insert(coinEvents).values({
+      id: randomUUID(),
+      userId: input.userId,
+      audience: input.audience,
+      sourceType: 'mission_reward',
+      sourceId: `${input.missionSlug}:${input.periodKey}`,
+      amount: coinsAwarded,
+      balanceAfter: coinBalance,
+      createdAt: input.now,
+    })
+  }
+  // XP do prêmio é absoluto no perfil (idempotência = o claim). NÃO mexe no streak.
+  await beforeSql()
+  await tx
+    .update(gamificationProfiles)
+    .set({
+      xp: sql`${gamificationProfiles.xp} + ${input.rewardXp}`,
+      coinBalance,
+      coinsEarnedToday: earnedTodayBase + coinsAwarded,
+      coinsEarnedDate: input.today,
+      lifetimeCoinsEarned: newLifetime,
+      updatedAt: input.now,
+    })
+    .where(
+      and(
+        eq(gamificationProfiles.userId, input.userId),
+        eq(gamificationProfiles.audience, input.audience),
+      ),
+    )
+  const saverBadges = coinsSaverBadgeSlugs(newLifetime)
+  if (saverBadges.length > 0) {
+    await beforeSql()
+  await tx
+      .insert(userBadges)
+      .values(
+        saverBadges.map((slug) => ({
+          id: randomUUID(),
+          userId: input.userId,
+          audience: input.audience,
+          badgeSlug: slug,
+          unlockedAt: input.now,
+        })),
+      )
+      .onConflictDoNothing({
+        target: [userBadges.userId, userBadges.audience, userBadges.badgeSlug],
+      })
+  }
+  return { claimed: true, xpAwarded: input.rewardXp, coinsAwarded, coinBalance }
+}
+
+/** Upsert legado compartilhado; origem e lifecycle são qualificados pelo chamador. */
+export async function setVacationOn(
+  tx: Pick<Database, 'insert'>, userId: string, accountId: string, audience: CourseAudience,
+  from: string | null, to: string | null, now: Date,
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<void> {
+  // O perfil pode não existir ainda (criança que nunca pontuou querendo agendar férias):
+  // upsert garante a linha. `accountId` imutável (só no INSERT).
+  await beforeSql()
+  await tx
+    .insert(gamificationProfiles)
+    .values({
+      id: randomUUID(),
+      userId,
+      accountId,
+      audience,
+      xp: 0,
+      streakCurrent: 0,
+      streakBest: 0,
+      lastActivityDate: null,
+      privileged: false,
+      vacationFrom: from,
+      vacationTo: to,
+      createdAt: now,
+      updatedAt: now,
+    })
+    .onConflictDoUpdate({
+      target: [gamificationProfiles.userId, gamificationProfiles.audience],
+      set: { vacationFrom: from, vacationTo: to, updatedAt: now },
+    })
 }

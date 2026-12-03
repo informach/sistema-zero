@@ -51,7 +51,7 @@ export default async function RecadosPage() {
       </KidsBand>
       <KidsBand tone="ceu">
         <HelpCenter />
-        <RecadosClient initialThreads={threads} initialNextOffset={res.body?.nextOffset ?? null} />
+        <RecadosClient initialThreads={threads} initialNextCursor={res.body?.nextCursor ?? null} />
       </KidsBand>
       <KidsBand tone="lilas">
         <section aria-labelledby="como-funciona-heading">

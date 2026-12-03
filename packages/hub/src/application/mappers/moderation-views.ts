@@ -13,6 +13,7 @@ import { type AttachmentView, toAttachmentView } from './thread-views'
 type AttachmentMap = Map<string, Attachment[]>
 
 export interface ModerationExcerptView {
+  authorKind:'adult_account'|'learner_profile'|'unknown'
   id: string
   authorId: string
   authorAccountId: string | null
@@ -32,6 +33,7 @@ export interface ModerationContextView {
 }
 
 export interface PendingItemView {
+  authorKind:'adult_account'|'learner_profile'|'unknown'
   type: ModeratableTarget
   id: string
   spaceId: string
@@ -52,6 +54,7 @@ export interface ReportedContentView extends PendingItemView {
 }
 
 export interface ReportView {
+  reporterKind:'adult_account'|'learner_profile'|'unknown'
   id: string
   targetType: ModeratableTarget
   targetId: string
@@ -69,6 +72,7 @@ export interface ReportView {
 }
 
 export interface MuteBanView {
+  subject: import('@sistemazero/core/learning-identity').LearningSubject|null
   id: string
   userId: string
   spaceId: string
@@ -98,7 +102,8 @@ function toExcerptView(
 ): ModerationExcerptView | null {
   if (!excerpt) return null
   return {
-    ...excerpt,
+    id:excerpt.id,authorId:excerpt.authorId,authorAccountId:null,authorDisplayName:excerpt.authorDisplayName,title:excerpt.title,
+    authorKind:excerpt.authorSubject?.subjectKind??'unknown',
     body: contextExcerpt(excerpt.body),
     createdAt: excerpt.createdAt.toISOString(),
     attachments: attachmentsFor(
@@ -127,7 +132,8 @@ export const toPendingItemView = (
   threadAttachments?: AttachmentMap,
   commentAttachments?: AttachmentMap,
 ): PendingItemView => ({
-  ...p,
+  type:p.type,id:p.id,spaceId:p.spaceId,channelId:p.channelId,threadId:p.threadId,authorId:p.authorId,authorAccountId:null,authorDisplayName:p.authorDisplayName,title:p.title,body:p.body,
+  authorKind:p.authorSubject?.subjectKind??'unknown',
   createdAt: p.createdAt.toISOString(),
   attachments: attachmentsFor(p.type === 'thread' ? threadAttachments : commentAttachments, p.id),
   context: toContextView(p.context, threadAttachments, commentAttachments),
@@ -138,13 +144,14 @@ export const toReportView = (
   threadAttachments?: AttachmentMap,
   commentAttachments?: AttachmentMap,
 ): ReportView => ({
+  reporterKind:r.reporterSubject?.subjectKind??'unknown',
   id: r.id,
   targetType: r.targetType,
   targetId: r.targetId,
   spaceId: r.spaceId,
   spaceAudience: r.spaceAudience,
   reporterId: r.reporterId,
-  reporterAccountId: r.reporterAccountId,
+  reporterAccountId:null,
   reporterDisplayName: r.reporterDisplayName,
   reason: r.reason,
   status: r.status,
@@ -160,6 +167,7 @@ export const toReportView = (
 })
 
 export const toMuteBanView = (m: MuteBan): MuteBanView => ({
+  subject:m.subject??null,
   id: m.id,
   userId: m.userId,
   spaceId: m.spaceId,

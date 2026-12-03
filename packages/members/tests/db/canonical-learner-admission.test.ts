@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
-  type FamilyLearnerMaterializationCommand,
-  FamilyLearnerMaterializationReceiptSchema,
-} from '@sistemazero/core/profile-admission'
+  LearnerMaterializationV2ReceiptSchema,
+  type LearnerMaterializationV2Source,
+} from '@sistemazero/core/profile-admission/materialization-v2'
 import { eq, sql } from 'drizzle-orm'
 import postgres from 'postgres'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
@@ -23,6 +23,7 @@ import {
   learnerMaterializationOperations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
@@ -53,23 +54,24 @@ async function rejected(action: () => Promise<unknown>) {
   }
   throw new Error('Deveria falhar.')
 }
-function command(sharedId = false): FamilyLearnerMaterializationCommand {
+function command(sharedId = false) {
   const creatorAccountSnapshotId = randomUUID()
-  return {
-    operationId: randomUUID(),
+  return learnerMaterializationV2Fixture({
     creatorAccountSnapshotId,
     learner: {
       profileId: sharedId ? creatorAccountSnapshotId : randomUUID(),
       admission: 'pending',
       custody: { kind: 'family_account', familyId: randomUUID() },
     },
-  }
+  })
 }
 
 describe.skipIf(!target)(
   'materialização da identidade infantil canônica no PostgreSQL real',
   () => {
     let repository: DrizzleKidsJourneyRepository, service: KidsProfileAdmissionService
+    const materialize = (input: LearnerMaterializationV2Source) =>
+      service.initializeLearnerV2(learnerMaterializationV2Fixture(input))
     beforeAll(async () => {
       if (!target) throw new Error('URL ausente.')
       const url = new URL(target)
@@ -108,7 +110,7 @@ describe.skipIf(!target)(
           accountId: input.creatorAccountSnapshotId,
         }),
       ).toBeNull()
-      expect(await service.initializeLearner(input)).toMatchObject({
+      expect(await materialize(input)).toMatchObject({
         profileId: input.learner.profileId,
         creatorAccountSnapshotId: input.creatorAccountSnapshotId,
         operationId: input.operationId,
@@ -138,16 +140,17 @@ describe.skipIf(!target)(
 
     test('retry mantém a mesma identidade e snapshot sem duplicar registro nem conceder produto', async () => {
       const input = command(),
-        first = await service.initializeLearner(input)
+        first = await materialize(input)
       const [before] = await current()
         .db.select()
         .from(canonicalLearnerProfiles)
         .where(eq(canonicalLearnerProfiles.profileId, input.learner.profileId))
       if (!before) throw new Error('Identidade materializada ausente.')
-      expect(await service.initializeLearner(input)).toEqual(first)
-      expect(
-        await service.initializeLearner({ ...input, operationId: randomUUID() }),
-      ).toMatchObject({ profileId: input.learner.profileId, status: 'materialized' })
+      expect(await materialize(input)).toEqual(first)
+      expect(await materialize({ ...input, operationId: randomUUID() })).toMatchObject({
+        profileId: input.learner.profileId,
+        status: 'materialized',
+      })
       expect(
         await current()
           .db.select()
@@ -165,16 +168,14 @@ describe.skipIf(!target)(
 
     test('snapshot do criador não pode ser trocado por outro adulto ou pela família', async () => {
       const input = command()
-      await service.initializeLearner(input)
+      await materialize(input)
       expect(
-        await rejected(() =>
-          service.initializeLearner({ ...input, creatorAccountSnapshotId: randomUUID() }),
-        ),
+        await rejected(() => materialize({ ...input, creatorAccountSnapshotId: randomUUID() })),
       ).toBeInstanceOf(LearnerProfileConflictError)
       if (input.learner.custody.kind !== 'family_account') throw new Error('Fixture inválida.')
       expect(
         await rejected(() =>
-          service.initializeLearner({
+          materialize({
             ...input,
             creatorAccountSnapshotId:
               input.learner.custody.kind === 'family_account'
@@ -198,8 +199,8 @@ describe.skipIf(!target)(
       'family',
     ] as const)('operação de materialização não aceita outro corpo após confirmar (%s)', async (kind) => {
       const input = command()
-      await service.initializeLearner(input)
-      const changed =
+      await materialize(input)
+      const changed: LearnerMaterializationV2Source =
         kind === 'profile'
           ? { ...input, learner: { ...input.learner, profileId: randomUUID() } }
           : {
@@ -209,10 +210,8 @@ describe.skipIf(!target)(
                 custody: { kind: 'family_account', familyId: randomUUID() },
               },
             }
-      expect(await rejected(() => service.initializeLearner(changed))).toBeInstanceOf(
-        LearnerProfileConflictError,
-      )
-      expect(await service.initializeLearner(input)).toMatchObject({
+      expect(await rejected(() => materialize(changed))).toBeInstanceOf(LearnerProfileConflictError)
+      expect(await materialize(input)).toMatchObject({
         operationId: input.operationId,
         profileId: input.learner.profileId,
         status: 'materialized',
@@ -223,10 +222,10 @@ describe.skipIf(!target)(
       const input = command()
       await current().db.update(kidsJourneyPolicy).set({ phase: 'initializing', version: 0 })
       try {
-        expect(await service.initializeLearner(input)).toBeNull()
+        expect(await materialize(input)).toBeNull()
         expect(
           await rejected(() =>
-            service.initializeLearner({
+            materialize({
               ...input,
               learner: { ...input.learner, profileId: randomUUID() },
             }),
@@ -240,7 +239,7 @@ describe.skipIf(!target)(
       } finally {
         await current().db.update(kidsJourneyPolicy).set({ phase: 'published', version: 1 })
       }
-      expect(await service.initializeLearner(input)).toMatchObject({ status: 'materialized' })
+      expect(await materialize(input)).toMatchObject({ status: 'materialized' })
       const [completed] = await current()
         .db.select()
         .from(learnerMaterializationOperations)
@@ -248,7 +247,7 @@ describe.skipIf(!target)(
       if (!completed) throw new Error('Checkpoint materializado ausente.')
       expect(completed.firstPolicyVersion).toBe(1)
       expect(completed.completedAt instanceof Date).toBe(true)
-      await service.initializeLearner(input)
+      await materialize(input)
       expect(
         await current()
           .db.select()
@@ -259,7 +258,7 @@ describe.skipIf(!target)(
 
     test('banco recusa checkpoint concluído sem versão pedagógica', async () => {
       const input = command()
-      await service.initializeLearner(input)
+      await materialize(input)
       expect(
         await rejected(() =>
           current()
@@ -296,7 +295,7 @@ describe.skipIf(!target)(
         expect(waiting).toBe(count)
       }
       await ready.promise
-      const materialized = Promise.allSettled([service.initializeLearner(input)])
+      const materialized = Promise.allSettled([materialize(input)])
       let purged: Promise<PromiseSettledResult<void>[]> | null = null
       try {
         await waitForAdvisoryWaiters(1)
@@ -347,7 +346,7 @@ describe.skipIf(!target)(
 
     test('encerramento infantil terminal impede RPC atrasado de recriar projeção', async () => {
       const input = command()
-      await service.initializeLearner(input)
+      await materialize(input)
       const [before] = await current()
         .db.select()
         .from(kidsJourneyEarned)
@@ -357,9 +356,7 @@ describe.skipIf(!target)(
         .db.update(canonicalLearnerProfiles)
         .set({ deletedAt: new Date() })
         .where(eq(canonicalLearnerProfiles.profileId, input.learner.profileId))
-      expect(await rejected(() => service.initializeLearner(input))).toBeInstanceOf(
-        LearnerProfileConflictError,
-      )
+      expect(await rejected(() => materialize(input))).toBeInstanceOf(LearnerProfileConflictError)
       expect(
         await current()
           .db.select()
@@ -370,7 +367,7 @@ describe.skipIf(!target)(
 
     test('inicializador legado não reassume uma identidade canônica pelo snapshot financeiro', async () => {
       const input = command()
-      await service.initializeLearner(input)
+      await materialize(input)
       expect(
         await repository.initializeProfile({
           userId: input.learner.profileId,
@@ -390,7 +387,7 @@ describe.skipIf(!target)(
       true,
     ])('purga legada recusa escopo canônico antes de cerca/limpeza (UUID compartilhado=%s)', async (shared) => {
       const input = command(shared)
-      await service.initializeLearner(input)
+      await materialize(input)
       const id = randomUUID()
       expect(
         await rejected(() =>
@@ -424,16 +421,17 @@ describe.skipIf(!target)(
         kidsProfileAdmission: { service, admissionToken: 'canonical-synthetic-token' },
       }).app
       const request = (body: unknown, headers: Record<string, string> = {}) =>
-        new Request('http://members.test/members/internal/kids-journey/materializations', {
+        new Request('http://members.test/members/internal/kids-journey/materializations/v2', {
           method: 'POST',
           headers: {
             'content-type': 'application/json',
             'x-internal-token': 'canonical-synthetic-token',
+            'x-consumer-id': 'auth-family-admission',
             ...headers,
           },
           body: JSON.stringify(body),
         })
-      const input = command()
+      const input = learnerMaterializationV2Fixture()
       const deniedHeaders: Record<string, string>[] = [
         { 'x-internal-token': 'wrong' },
         { authorization: 'Bearer rejected' },
@@ -455,7 +453,7 @@ describe.skipIf(!target)(
       const response = await app.handle(request(input))
       expect(response.status).toBe(200)
       expect(response.headers.get('cache-control')).toBe('private, no-store')
-      const receipt = FamilyLearnerMaterializationReceiptSchema.parse(await response.json())
+      const receipt = LearnerMaterializationV2ReceiptSchema.parse(await response.json())
       expect(receipt).toMatchObject({
         operationId: input.operationId,
         profileId: input.learner.profileId,

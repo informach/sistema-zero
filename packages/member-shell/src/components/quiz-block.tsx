@@ -18,6 +18,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiSend } from '../lib/api'
 import { cn } from '../lib/cn'
 import { renderMarkdown } from '../lib/markdown'
+import { PendingLearningOperation } from '../lib/pending-learning-operation'
 import type { QuizAttemptResultView, QuizBlock, QuizStateView } from '../lib/types'
 import { useLessonPlayer } from './lesson-player-context'
 import { useLessonPreview } from './lesson-preview-context'
@@ -26,6 +27,7 @@ import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 interface Props {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   /** Estado das tentativas vindo do GET da aula (hidrata score/cooldown). */
   quizState: QuizStateView | null
@@ -48,19 +50,21 @@ export function QuizBlockView(props: Props) {
     <ClassicQuizBlockView {...props} />
   )
 }
-function ClassicQuizBlockView({ blockId, content, quizState }: Props) {
+function ClassicQuizBlockView({ blockId, blockRevision, content, quizState }: Props) {
   const player = useLessonPlayer()
   return (
     <QuizSession
       key={`${player?.viewerId ?? 'preview'}:${player?.lessonId ?? ''}:${blockId}:${JSON.stringify(content)}`}
       blockId={blockId}
+      blockRevision={blockRevision}
       content={content}
       quizState={quizState}
     />
   )
 }
 
-function QuizSession({ blockId, content, quizState }: Props) {
+function QuizSession({ blockId, blockRevision, content, quizState }: Props) {
+  const operation = useRef(new PendingLearningOperation())
   const player = useLessonPlayer()
   const rehearsal = useLessonPreview()
   const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -157,12 +161,17 @@ function QuizSession({ blockId, content, quizState }: Props) {
         })
         return
       }
+      const command = operation.current.capture(
+        `${player.viewerId}:${player.lessonId}:${blockId}`,
+        { revision: blockRevision, answers: body },
+      )
       const res = await apiSend<QuizAttemptResultView>(
         `/api/members/lessons/${encodeURIComponent(player?.lessonId ?? '')}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
         'POST',
-        { answers: body },
+        command,
         { 'x-sz-viewer': player.viewerId ?? '' },
       )
+      operation.current.confirmed(command.operationId)
       setResult(res)
       if (res.passed) {
         // Aprovado destrava o "Concluir aula" (gate do backend) → re-render da página.
@@ -173,6 +182,10 @@ function QuizSession({ blockId, content, quizState }: Props) {
       if (apiErr?.code === 'QUIZ_COOLDOWN') {
         if (apiErr.retryAvailableAt) setCooldownUntil(apiErr.retryAvailableAt)
         setError('Aguarde o tempo de espera para refazer o quiz.')
+      } else if (apiErr?.code === 'LEARNING_CONFLICT') {
+        setError(
+          'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.',
+        )
       } else {
         setError(
           !player && err instanceof Error

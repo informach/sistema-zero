@@ -1,12 +1,12 @@
 import type {
-  FamilyLearnerMaterializationCommand,
-  FamilyLearnerMaterializationReceipt,
-} from '@sistemazero/core/profile-admission'
+  LearnerMaterializationV2Command,
+  LearnerMaterializationV2Receipt,
+} from '@sistemazero/core/profile-admission/materialization-v2'
 
 export type LearnerMaterializationResult =
-  | Readonly<{ state: 'materialized'; receipt: FamilyLearnerMaterializationReceipt }>
+  | Readonly<{ state: 'materialized'; receipt: LearnerMaterializationV2Receipt }>
   | Readonly<{ state: 'not_ready' | 'conflict' | 'unavailable' }>
 
 export interface LearnerMaterializationGateway {
-  materialize(command: FamilyLearnerMaterializationCommand): Promise<LearnerMaterializationResult>
+  materialize(command: LearnerMaterializationV2Command): Promise<LearnerMaterializationResult>
 }

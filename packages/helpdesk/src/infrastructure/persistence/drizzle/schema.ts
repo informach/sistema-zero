@@ -13,6 +13,7 @@ import {
   TICKET_REQUESTER_KINDS,
   TRIAGE_KINDS,
 } from '@sistemazero/helpdesk-contracts'
+import type { ProtectedHubStoredEvidence } from '@sistemazero/helpdesk-contracts/protected-reports'
 import { sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
@@ -604,6 +605,44 @@ export const customerCommands = helpdesk.table(
   (t) => [uniqueIndex('customer_commands_key_uq').on(t.accountId, t.key)],
 )
 
+/** Intenção e evidência privadas; conflito automático não finge afastamento por um operador. */
+export const protectedHubReports = helpdesk.table(
+  'protected_hub_reports',
+  {
+    requesterKind: text('requester_kind').$type<'adult_account' | 'learner_profile'>().notNull(),
+    requesterId: uuid('requester_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    commandHash: text('command_hash').notNull(),
+    ticketId: uuid('ticket_id')
+      .notNull()
+      .references(() => tickets.id, { onDelete: 'cascade' }),
+    evidence: jsonb('evidence').$type<ProtectedHubStoredEvidence>().notNull(),
+    evidenceSha256: text('evidence_sha256').notNull(),
+    automaticConflicts: uuid('automatic_conflicts').array().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.requesterKind, t.requesterId, t.operationId] }),
+    uniqueIndex('protected_hub_report_ticket_uq').on(t.ticketId),
+    check(
+      'protected_hub_report_kind_ck',
+      sql`${t.requesterKind} in ('adult_account','learner_profile')`,
+    ),
+    check(
+      'protected_hub_report_hash_ck',
+      sql`${t.commandHash} ~ '^[0-9a-f]{64}$' and ${t.evidenceSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'protected_hub_report_reporter_ck',
+      sql`(${t.evidence}->'reporter'->>'subjectKind'=${t.requesterKind} and (${t.evidence}->'reporter'->>'subjectId')::uuid=${t.requesterId}) is true`,
+    ),
+    check(
+      'protected_hub_report_conflict_ck',
+      sql`(${t.automaticConflicts}=case when ${t.evidence}->'evidence'->'author'->>'subjectKind'='adult_account' then array[(${t.evidence}->'evidence'->'author'->>'subjectId')::uuid] else array[]::uuid[] end) is true`,
+    ),
+  ],
+)
+
 export const aiFeedback = helpdesk.table(
   'ai_feedback',
   {
@@ -685,6 +724,7 @@ export const schema = {
   automationJobs,
   automationReservations,
   customerCommands,
+  protectedHubReports,
   aiRuns,
   aiFeedback,
   gmailConnections,

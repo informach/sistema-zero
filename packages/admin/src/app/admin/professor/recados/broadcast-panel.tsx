@@ -1,12 +1,20 @@
 'use client'
 
+import type {
+  ConversationBroadcastCursor,
+  ConversationBroadcastDetail,
+  ConversationBroadcastPage,
+  ConversationBroadcastSummary,
+  ConversationRecipientPageSchema,
+} from '@sistemazero/core/conversations'
 import { renderMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Input } from '@sistemazero/ui/input'
 import { Select } from '@sistemazero/ui/select'
-import { useEffect, useRef, useState } from 'react'
+import { type Dispatch, type SetStateAction, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import type { z } from 'zod'
 import { RichTextEditor } from '@/components/editor/rich-text-editor'
 import { ReplyTemplatesMenu } from '@/components/professor/reply-templates'
 import { apiGet, apiSend } from '@/lib/api'
@@ -14,25 +22,23 @@ import { COMMUNITY_NAMES } from '@/lib/platform'
 import type { CourseView } from '@/lib/types'
 import { ThreadDialog } from './thread-dialog'
 
-interface Recipient {
-  profileId: string
-  name: string
-  accountName: string
-  accountEmail: string
-  status?: string
-  threadId?: string
-  read?: boolean
-}
-interface Broadcast {
-  id: string
-  title: string
-  body: string
-  recipients: number
-  delivered: number
-  failed: number
-  read: number
-  sentAt: string | null
-  items?: Recipient[]
+type Recipient = z.infer<typeof ConversationRecipientPageSchema>['items'][number]
+type Broadcast = ConversationBroadcastDetail
+const CANCELLATION_LABELS: Record<
+  NonNullable<Broadcast['items'][number]['cancellationReason']>,
+  string
+> = {
+  profile_missing: 'Perfil não está mais disponível.',
+  profile_archived: 'Perfil arquivado.',
+  admission_pending: 'A entrada do perfil ainda não foi concluída.',
+  custody_changed: 'A guarda do perfil mudou.',
+  identity_changed: 'A identidade do destinatário mudou.',
+  profile_erased: 'Perfil removido.',
+  author_removed: 'A conta de quem enviou foi removida.',
+  cancelled_by_author: 'Envio cancelado por quem preparou.',
+  license_ended: 'O acesso a este público terminou.',
+  course_unavailable: 'O curso não está disponível para crianças.',
+  learning_locked: 'O curso está bloqueado no percurso atual.',
 }
 const base = '/api/members/teacher-broadcasts'
 function errorMessage(error: unknown, fallback: string): string {
@@ -53,19 +59,23 @@ export function BroadcastPanel({
 }) {
   const [compose, setCompose] = useState(Boolean(initialProfileId))
   const [sentOpen, setSentOpen] = useState(false)
-  const [sent, setSent] = useState<Broadcast[]>([])
+  const [sent, setSent] = useState<ConversationBroadcastSummary[]>([])
+  const [sentPages, setSentPages] = useState(1)
+  const [sentCursor, setSentCursor] = useState<ConversationBroadcastCursor | null>(null)
+  const [historyState, setHistoryState] = useState<'confirmed' | 'draft' | 'cancelled'>('confirmed')
   const [kind, setKind] = useState('student')
   const [courseId, setCourseId] = useState('')
   const [q, setQ] = useState('')
   const [students, setStudents] = useState<Recipient[]>([])
+  const [searchCursor, setSearchCursor] = useState<string | null>(null)
+  const [searchBusy, setSearchBusy] = useState(false)
+  const searchGeneration = useRef(0)
   const [searchError, setSearchError] = useState('')
   const [student, setStudent] = useState<Recipient | null>(
     initialProfileId
       ? {
-          profileId: initialProfileId,
-          name: 'Criança escolhida na ficha',
-          accountName: '',
-          accountEmail: '',
+          subject: { kind: 'learner_profile', profileId: initialProfileId },
+          displayName: 'Criança escolhida na ficha',
         }
       : null,
   )
@@ -84,11 +94,19 @@ export function BroadcastPanel({
   useEffect(() => {
     if (!compose || kind !== 'student' || student) return
     let active = true
+    searchGeneration.current += 1
+    setSearchCursor(null)
+    setStudents([])
     const timer = setTimeout(() => {
       setSearchError('')
-      void apiGet<{ items: Recipient[] }>(`${base}/recipients?q=${encodeURIComponent(q)}`)
+      void apiGet<z.infer<typeof ConversationRecipientPageSchema>>(
+        `${base}/recipients?q=${encodeURIComponent(q)}`,
+      )
         .then((r) => {
-          if (active) setStudents(r.items)
+          if (active) {
+            setStudents(r.items)
+            setSearchCursor(r.nextCursor)
+          }
         })
         .catch(() => {
           if (active)
@@ -97,31 +115,48 @@ export function BroadcastPanel({
     }, 250)
     return () => {
       active = false
+      searchGeneration.current += 1
       clearTimeout(timer)
     }
   }, [q, compose, kind, student])
 
   useEffect(() => {
     if (!sentOpen) return
-    let active = true
-    const refresh = () => {
-      void apiGet<Broadcast[]>(base)
-        .then((r) => {
-          if (active) setSent(r)
-        })
-        .catch(() => {
-          if (active) toast.error('Não conseguimos atualizar os recados enviados.')
-        })
+    let active = true,
+      refreshing = false
+    const refresh = async () => {
+      if (refreshing) return
+      refreshing = true
+      try {
+        const items: ConversationBroadcastSummary[] = []
+        let before: ConversationBroadcastCursor | null = null
+        for (let page = 0; page < sentPages; page++) {
+          const result: ConversationBroadcastPage = await apiGet(
+            `${base}?state=${historyState}${before ? `&before=${encodeURIComponent(JSON.stringify(before))}` : ''}`,
+          )
+          items.push(...result.items)
+          before = result.nextCursor
+          if (before === null) break
+        }
+        if (active) {
+          setSent([...new Map(items.map((row) => [row.id, row])).values()])
+          setSentCursor(before)
+        }
+      } catch {
+        if (active) toast.error('Não conseguimos atualizar os recados enviados.')
+      } finally {
+        refreshing = false
+      }
     }
-    refresh()
+    void refresh()
     const timer = setInterval(() => {
-      if (!document.hidden) refresh()
+      if (!document.hidden) void refresh()
     }, 5000)
     return () => {
       active = false
       clearInterval(timer)
     }
-  }, [sentOpen])
+  }, [sentOpen, sentPages, historyState])
 
   useEffect(() => {
     if (!sentOpen || !detailId) return
@@ -132,14 +167,24 @@ export function BroadcastPanel({
       refreshing = true
       setDetailBusy(true)
       try {
-        const pages = await Promise.all(
-          Array.from({ length: detailPages }, (_, page) =>
-            apiGet<Broadcast>(`${base}/${detailId}?offset=${page * 50}`),
-          ),
-        )
-        const first = pages[0]
+        let after: string | null = null,
+          first: Broadcast | null = null
+        const items: Broadcast['items'] = []
+        for (let page = 0; page < detailPages; page++) {
+          const result: Broadcast = await apiGet(
+            `${base}/${detailId}${after ? `?after=${encodeURIComponent(after)}` : ''}`,
+          )
+          first ??= result
+          items.push(...result.items)
+          after = result.nextCursor
+          if (after === null) break
+        }
         if (active && first) {
-          setDetail({ ...first, items: pages.flatMap((page) => page.items ?? []) })
+          setDetail({
+            ...first,
+            items: [...new Map(items.map((row) => [row.subject.profileId, row])).values()],
+            nextCursor: after,
+          })
           setDetailError('')
         }
       } catch {
@@ -162,12 +207,33 @@ export function BroadcastPanel({
     }
   }, [sentOpen, detailId, detailPages])
 
+  async function moreStudents() {
+    if (!searchCursor || searchBusy) return
+    const generation = searchGeneration.current
+    setSearchBusy(true)
+    try {
+      const next = await apiGet<z.infer<typeof ConversationRecipientPageSchema>>(
+        `${base}/recipients?q=${encodeURIComponent(q)}&after=${encodeURIComponent(searchCursor)}`,
+      )
+      if (generation !== searchGeneration.current) return
+      setStudents((current) => [
+        ...new Map([...current, ...next.items].map((row) => [row.subject.profileId, row])).values(),
+      ])
+      setSearchCursor(next.nextCursor)
+    } catch {
+      if (generation === searchGeneration.current)
+        setSearchError('Não conseguimos carregar mais crianças. Tente novamente.')
+    } finally {
+      setSearchBusy(false)
+    }
+  }
+
   async function prepare() {
     setBusy(true)
     try {
       const audience =
         kind === 'student'
-          ? { kind, profileId: student?.profileId }
+          ? { kind, profileId: student?.subject.profileId }
           : kind === 'course'
             ? { kind, courseId }
             : { kind }
@@ -192,12 +258,17 @@ export function BroadcastPanel({
     if (!preview) return
     setBusy(true)
     try {
-      await apiSend(`${base}/${preview.id}/confirm`, 'POST', {})
+      await apiSend(`${base}/${preview.id}/confirm`, 'POST', {
+        expectedManifestHash: preview.manifestHash,
+        expectedRecipients: preview.recipients,
+      })
       setCompose(false)
       setPreview(null)
       setTitle('')
       setBody('')
       request.current = null
+      setHistoryState('confirmed')
+      setSentPages(1)
       setSentOpen(true)
       toast.success('Recado enviado. Acompanhe quem já recebeu em Recados enviados.')
     } catch (error) {
@@ -207,42 +278,59 @@ export function BroadcastPanel({
     }
   }
 
-  async function more(target: Broadcast, update: (value: Broadcast) => void) {
+  async function more(target: Broadcast, update: Dispatch<SetStateAction<Broadcast | null>>) {
+    if (!target.nextCursor) return
     try {
       const next = await apiGet<Broadcast>(
-        `${base}/${target.id}?offset=${target.items?.length ?? 0}`,
+        `${base}/${target.id}?after=${encodeURIComponent(target.nextCursor)}`,
       )
-      update({ ...next, items: [...(target.items ?? []), ...(next.items ?? [])] })
+      update((current) =>
+        current?.id === target.id
+          ? {
+              ...next,
+              items: [
+                ...new Map(
+                  [...current.items, ...next.items].map((row) => [row.subject.profileId, row]),
+                ).values(),
+              ],
+            }
+          : current,
+      )
     } catch {
       toast.error('Não conseguimos carregar mais crianças da lista.')
     }
   }
 
-  function recipientList(target: Broadcast, update: (value: Broadcast) => void, live = false) {
+  function recipientList(
+    target: Broadcast,
+    update: Dispatch<SetStateAction<Broadcast | null>>,
+    live = false,
+  ) {
     return (
       <div className="space-y-2">
         <ul className="max-h-56 space-y-2 overflow-auto text-sm">
-          {target.items?.map((r) => (
-            <li key={r.profileId} className="rounded border p-2">
-              <strong>{r.name}</strong> · {r.accountName}{' '}
-              <span className="text-muted-foreground">{r.accountEmail}</span>
-              {target.sentAt && (
+          {target.items.map((r) => (
+            <li key={r.subject.profileId} className="rounded border p-2">
+              <strong>{r.displayName}</strong>
+              {target.confirmedAt && (
                 <span className="block">
                   {r.status === 'delivered'
                     ? r.read
                       ? 'Leu'
                       : 'Recebeu'
-                    : r.status === 'failed'
-                      ? 'Não chegou'
+                    : r.status === 'cancelled'
+                      ? r.cancellationReason
+                        ? CANCELLATION_LABELS[r.cancellationReason]
+                        : 'Atualize para conferir o motivo.'
                       : 'Enviando'}
                 </span>
               )}
-              {target.sentAt && r.status === 'delivered' && r.threadId && (
+              {target.confirmedAt && r.status === 'delivered' && r.conversationId && (
                 <Button
                   variant="ghost"
                   onClick={() => {
-                    if (r.threadId) {
-                      setReading({ id: r.threadId, name: r.name })
+                    if (r.conversationId) {
+                      setReading({ id: r.conversationId, name: r.displayName })
                       setSentOpen(false)
                     }
                   }}
@@ -253,7 +341,7 @@ export function BroadcastPanel({
             </li>
           ))}
         </ul>
-        {(target.items?.length ?? 0) < target.recipients && (
+        {target.nextCursor && (
           <Button
             variant="outline"
             disabled={live && detailBusy}
@@ -296,11 +384,15 @@ export function BroadcastPanel({
               {preview.recipients === 1
                 ? '1 criança vai receber este recado em Recados da equipe.'
                 : `${preview.recipients} crianças vão receber este recado em Recados da equipe, cada uma só o seu.`}{' '}
-              A lista ficou fixa agora e vale por 30 minutos.
+              A lista ficou fixa agora e vale por 30 minutos. O acesso e a situação do perfil serão
+              conferidos na entrega; mudanças aparecem com o motivo na lista.
             </p>
             {recipientList(preview, setPreview)}
             <div className="flex gap-2">
-              <Button disabled={busy} onClick={() => void confirm()}>
+              <Button
+                disabled={busy || !preview.preparation.complete || preview.recipients === 0}
+                onClick={() => void confirm()}
+              >
                 {busy ? 'Enviando…' : `Enviar para ${preview.recipients}`}
               </Button>
               <Button
@@ -331,7 +423,10 @@ export function BroadcastPanel({
                 <Select value={courseId} onChange={(e) => setCourseId(e.target.value)}>
                   <option value="">Selecione um curso</option>
                   {courses
-                    .filter((c) => c.audience === 'kids' && c.status !== 'draft')
+                    .filter(
+                      (c) =>
+                        c.audience === 'kids' && c.learner !== 'parents' && c.status !== 'draft',
+                    )
                     .map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.title}
@@ -344,7 +439,7 @@ export function BroadcastPanel({
               <div className="space-y-2">
                 {student ? (
                   <p>
-                    {student.name} · {student.accountName}{' '}
+                    {student.displayName}{' '}
                     <Button variant="ghost" onClick={() => setStudent(null)}>
                       Trocar criança
                     </Button>
@@ -352,28 +447,36 @@ export function BroadcastPanel({
                 ) : (
                   <>
                     <label className="block">
-                      Criança ou responsável
+                      Nome da criança
                       <Input
                         value={q}
                         onChange={(e) => setQ(e.target.value)}
-                        placeholder="Nome da criança, responsável ou e-mail"
+                        placeholder="Nome da criança"
                       />
                     </label>
                     {searchError && <p role="alert">{searchError}</p>}
                     <ul className="max-h-44 overflow-auto">
                       {students.map((r) => (
-                        <li key={r.profileId}>
+                        <li key={r.subject.profileId}>
                           <button
                             type="button"
                             className="w-full rounded p-2 text-left hover:bg-muted"
                             onClick={() => setStudent(r)}
                           >
-                            <strong>{r.name}</strong> · {r.accountName}
-                            <span className="block text-xs">{r.accountEmail}</span>
+                            <strong>{r.displayName}</strong>
                           </button>
                         </li>
                       ))}
                     </ul>
+                    {searchCursor ? (
+                      <Button
+                        variant="outline"
+                        disabled={searchBusy}
+                        onClick={() => void moreStudents()}
+                      >
+                        {searchBusy ? 'Buscando…' : 'Ver mais crianças da busca'}
+                      </Button>
+                    ) : null}
                     <p className="text-xs text-muted-foreground">
                       Digite mais do nome para achar a criança. O acesso dela é conferido antes do
                       envio.
@@ -419,6 +522,22 @@ export function BroadcastPanel({
         title="Recados enviados"
         className="max-w-2xl"
       >
+        <div className="mb-3 flex gap-2" role="group" aria-label="Situação dos envios">
+          {(['confirmed', 'draft', 'cancelled'] as const).map((state) => (
+            <Button
+              key={state}
+              variant={historyState === state ? 'default' : 'outline'}
+              onClick={() => {
+                setHistoryState(state)
+                setSentPages(1)
+                setDetailId(null)
+                setDetail(null)
+              }}
+            >
+              {state === 'confirmed' ? 'Enviados' : state === 'draft' ? 'Prévias' : 'Cancelados'}
+            </Button>
+          ))}
+        </div>
         {detailId ? (
           <div className="space-y-3">
             <Button
@@ -448,9 +567,56 @@ export function BroadcastPanel({
                 <strong>{item.title}</strong>
                 <p className="text-sm">
                   {item.delivered} de {item.recipients} receberam · {item.read} leram
-                  {item.failed > 0 ? ` · ${item.failed} não chegaram` : ''}
-                  {item.delivered + item.failed < item.recipients ? ' · Ainda enviando' : ''}
+                  {item.cancelled > 0 ? ` · ${item.cancelled} entregas canceladas` : ''}
+                  {item.pending > 0 ? ' · Ainda enviando' : ''}
                 </p>
+                {item.state === 'draft' && item.isAuthor ? (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      void apiGet<Broadcast>(`${base}/${item.id}`)
+                        .then(async (draft) => {
+                          setBusy(true)
+                          try {
+                            const prepared = await apiSend<Broadcast>(base, 'POST', {
+                              id: draft.id,
+                              title: draft.title,
+                              body: draft.body,
+                              audience: draft.audience,
+                            })
+                            setPreview(prepared)
+                            setCompose(true)
+                            setSentOpen(false)
+                          } finally {
+                            setBusy(false)
+                          }
+                        })
+                        .catch((error) =>
+                          toast.error(errorMessage(error, 'Não conseguimos retomar a prévia.')),
+                        )
+                    }
+                  >
+                    Retomar prévia
+                  </Button>
+                ) : null}
+                {item.state !== 'cancelled' &&
+                item.isAuthor &&
+                (item.state === 'draft' || item.pending > 0) ? (
+                  <Button
+                    variant="outline"
+                    onClick={() =>
+                      void apiSend(`${base}/${item.id}/cancel`, 'POST', {})
+                        .then(() => {
+                          setDetailId(null)
+                          setHistoryState('cancelled')
+                          setSentPages(1)
+                        })
+                        .catch(() => toast.error('Não conseguimos cancelar o envio.'))
+                    }
+                  >
+                    Cancelar entregas pendentes
+                  </Button>
+                ) : null}
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -462,7 +628,7 @@ export function BroadcastPanel({
                 >
                   Ver quem recebeu
                 </Button>
-                {item.failed > 0 && (
+                {item.pending > 0 && item.isAuthor && item.state === 'confirmed' && (
                   <Button
                     variant="outline"
                     onClick={() =>
@@ -471,12 +637,19 @@ export function BroadcastPanel({
                         .catch(() => toast.error('Não conseguimos tentar de novo agora.'))
                     }
                   >
-                    Tentar de novo onde não chegou
+                    Retomar entregas pendentes
                   </Button>
                 )}
               </li>
             ))}
-            {sent.length === 0 && <li>Nenhum recado enviado ainda.</li>}
+            {sent.length === 0 && <li>Nenhum envio nesta situação.</li>}
+            {sentCursor ? (
+              <li>
+                <Button variant="outline" onClick={() => setSentPages((pages) => pages + 1)}>
+                  Ver mais envios
+                </Button>
+              </li>
+            ) : null}
           </ul>
         )}
       </Dialog>

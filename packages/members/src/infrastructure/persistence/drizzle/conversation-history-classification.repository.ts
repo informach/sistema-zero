@@ -14,14 +14,20 @@ import {
   HistoryClassificationConflictError,
   HistoryClassificationReviewRequiredError,
 } from '../../../domain/conversations/conversation-history-classification'
+import { ConversationSourceConflictError } from '../../../domain/conversations/conversation-source-control'
 import { captureHistoryIdentitySource } from '../../../domain/conversations/history-identity-source'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { ConversationHistoryClassificationRepository } from '../../../domain/ports/conversation-history-classification-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
 import { lockCanonicalLearnerProfile } from './canonical-learner-profile'
+import { verifiedConversationRedaction } from './conversation-adult-erasure-record'
 import { withConversationHistoryAuthority } from './conversation-history-context'
 import { readConversationHistoryPlan } from './conversation-history-plan.repository'
 import { legacyConversationHashSql } from './conversation-history-source'
+import {
+  lockConversationSource,
+  readConversationSourceControl,
+} from './conversation-source-control'
 import type { Database } from './db'
 import {
   accountDeletionFences,
@@ -144,6 +150,7 @@ export class DrizzleConversationHistoryClassificationRepository
           )
             throw new HistoryClassificationConflictError()
           if (previous) {
+            const redaction = await verifiedConversationRedaction(tx, 'classification', previous.id)
             if (
               previous.requestHash !== digest ||
               previous.actorId !== actor.userId ||
@@ -153,7 +160,7 @@ export class DrizzleConversationHistoryClassificationRepository
               previous.planHash !== command.expectedPlanHash ||
               previous.sourceHash !== command.expectedSourceHash ||
               previous.identityHash !== command.expectedIdentityHash ||
-              previous.reason !== command.reason ||
+              (previous.reason !== command.reason && !redaction) ||
               previous.replacesId !== command.replaces ||
               previous.state !== command.decision.state ||
               previous.audience !== candidate.audience ||
@@ -197,6 +204,9 @@ export class DrizzleConversationHistoryClassificationRepository
               if (fence) throw new HistoryClassificationReviewRequiredError()
             }
           }
+          await lockConversationSource(tx, false)
+          if ((await readConversationSourceControl(tx)).mode === 'canonical')
+            throw new ConversationSourceConflictError()
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`history-classification-conversation:${command.conversationId}`},0))`,
           )

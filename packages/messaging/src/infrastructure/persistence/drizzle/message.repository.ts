@@ -1,10 +1,30 @@
+import {
+  ParentReportAcceptanceContextSchema,
+  type ParentReportAcceptanceReceipt,
+  ParentReportAcceptanceReceiptSchema,
+  type ParentReportIntentLocator,
+  ParentReportIntentLocatorSchema,
+  parentReportIntentKey,
+  parentReportWeekBounds,
+} from '@sistemazero/core/parent-report-delivery/acceptance'
 import { and, asc, count, desc, eq, inArray, lt, lte, type SQL, sql } from 'drizzle-orm'
+import {
+  parentReportFingerprints,
+  parentReportMessageInput,
+} from '../../../application/parent-report/parent-report-command'
+import { assertSameMessageIntent } from '../../../application/send-message/message-intent'
 import { Message, type MessageProps } from '../../../domain/message/message.aggregate'
 import { IdempotencyConflictError } from '../../../domain/message/message.errors'
+import { ParentReportAcceptanceUnavailableError } from '../../../domain/parent-report/errors'
+import { type Clock, systemClock } from '../../../domain/ports/clock.port'
 import type {
   ListMessagesQuery,
   MessageRepository,
 } from '../../../domain/ports/message-repository.port'
+import type {
+  ParentReportAcceptanceRepository,
+  ParentReportQualification,
+} from '../../../domain/ports/parent-report-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
@@ -97,8 +117,165 @@ function toAggregate(row: MessageRow): Message {
   return Message.fromState(row.id, props)
 }
 
-export class DrizzleMessageRepository implements MessageRepository {
-  constructor(private readonly db: Database) {}
+export class DrizzleMessageRepository
+  implements MessageRepository, ParentReportAcceptanceRepository
+{
+  constructor(
+    private readonly db: Database,
+    private readonly clock: Clock = systemClock,
+  ) {}
+
+  private qualifiedReceipt(
+    row: { id: string; parentReportAcceptance: unknown },
+    expectedKey: string,
+  ): ParentReportAcceptanceReceipt {
+    const context = ParentReportAcceptanceContextSchema.safeParse(row.parentReportAcceptance)
+    if (!context.success) throw new ParentReportAcceptanceUnavailableError()
+    if (context.data.intentKey !== expectedKey) throw new ParentReportAcceptanceUnavailableError()
+    return ParentReportAcceptanceReceiptSchema.parse({
+      state: 'accepted',
+      messageId: row.id,
+      intent: context.data.intent,
+      intentKey: context.data.intentKey,
+      fingerprint: context.data.fingerprint,
+      scopeFingerprint: context.data.scopeFingerprint,
+      acceptedAt: context.data.acceptedAt,
+      admissionExpiresAt: context.data.admissionExpiresAt,
+    })
+  }
+
+  async findQualifiedWeekly(
+    input: ParentReportIntentLocator,
+  ): Promise<ParentReportAcceptanceReceipt | null> {
+    const locator = ParentReportIntentLocatorSchema.parse(input),
+      key = parentReportIntentKey(locator)
+    const start = this.clock.now().getTime(),
+      deadline = start + 2000
+    let last = start,
+      closed = false
+    const current = () => {
+      const at = this.clock.now().getTime()
+      if (closed || !Number.isFinite(at) || at < last || at >= deadline) {
+        closed = true
+        throw new ParentReportAcceptanceUnavailableError()
+      }
+      last = at
+      return at
+    }
+    try {
+      const found = await this.db.transaction(
+        async (tx) => {
+          const ms = `${Math.max(1, Math.floor(deadline - current()))}ms`
+          await tx.execute(
+            sql`select set_config('statement_timeout',${ms},true),set_config('lock_timeout',${ms},true)`,
+          )
+          current()
+          const [row] = await tx
+            .select({ id: messages.id, parentReportAcceptance: messages.parentReportAcceptance })
+            .from(messages)
+            .where(and(eq(messages.consumerId, 'members'), eq(messages.idempotencyKey, key)))
+            .limit(1)
+          current()
+          return row ? this.qualifiedReceipt(row, key) : null
+        },
+        { isolationLevel: 'read committed', accessMode: 'read only' },
+      )
+      current()
+      return found
+    } catch {
+      closed = true
+      throw new ParentReportAcceptanceUnavailableError()
+    }
+  }
+
+  async createQualifiedWeekly(
+    message: Message,
+    qualification: ParentReportQualification,
+  ): Promise<ParentReportAcceptanceReceipt> {
+    const { request, window } = qualification,
+      command = request.command,
+      key = parentReportIntentKey(command)
+    const hashes = parentReportFingerprints(command)
+    if (
+      hashes.fingerprint !== qualification.fingerprint ||
+      hashes.scopeFingerprint !== qualification.scopeFingerprint
+    )
+      throw new ParentReportAcceptanceUnavailableError()
+    assertSameMessageIntent(message, parentReportMessageInput(command, key))
+    if (
+      message.state.consumerId !== 'members' ||
+      message.state.idempotencyKey !== key ||
+      message.state.channel !== 'email' ||
+      message.state.templateKey !== 'weekly-report'
+    )
+      throw new ParentReportAcceptanceUnavailableError()
+    try {
+      return await this.db.transaction(async (tx) => {
+        const beforeSql = async () => {
+          const ms = `${Math.max(1, Math.floor(window.deadline - window.assertCurrent()))}ms`
+          await tx.execute(
+            sql`select set_config('statement_timeout',${ms},true),set_config('lock_timeout',${ms},true),set_config('idle_in_transaction_session_timeout',${ms},true)`,
+          )
+          window.assertCurrent()
+        }
+        await beforeSql()
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`messaging:weekly-parent-report:${key}`},0))`,
+        )
+        // Um vencedor já aceito é fato anterior; não se torna novo efeito por expiração do perdedor.
+        const [previous] = await tx
+          .select({ id: messages.id, parentReportAcceptance: messages.parentReportAcceptance })
+          .from(messages)
+          .where(and(eq(messages.consumerId, 'members'), eq(messages.idempotencyKey, key)))
+          .limit(1)
+        if (previous) {
+          const receipt = this.qualifiedReceipt(previous, key)
+          if (
+            receipt.fingerprint !== hashes.fingerprint ||
+            receipt.scopeFingerprint !== hashes.scopeFingerprint
+          )
+            throw new IdempotencyConflictError(
+              'A intenção já existe com conteúdo ou destinação diferente.',
+            )
+          return receipt
+        }
+        await beforeSql()
+        const base = {
+          schemaVersion: 1,
+          purpose: 'weekly_parent_report_v2',
+          intent: { guardian: command.guardian, weekKey: command.weekKey },
+          intentKey: key,
+          ...hashes,
+          authorizationSnapshotHash: qualification.authorizationSnapshotHash,
+          originalWindow: request.window,
+          authorityValidUntil: qualification.authorityValidUntil,
+          admissionExpiresAt: parentReportWeekBounds(command.weekKey).to,
+        }
+        const [inserted] = await tx
+          .insert(messages)
+          .values({
+            ...toRow(message),
+            parentReportAcceptance: sql`${JSON.stringify(base)}::jsonb || jsonb_build_object('acceptedAt',to_char(clock_timestamp() at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))`,
+          })
+          .returning({ id: messages.id, parentReportAcceptance: messages.parentReportAcceptance })
+        if (!inserted) throw new ParentReportAcceptanceUnavailableError()
+        window.assertCurrent()
+        const receipt = this.qualifiedReceipt(inserted, key)
+        await beforeSql()
+        const hadEvents = await this.writeEvents(tx, message)
+        window.assertCurrent()
+        await beforeSql()
+        await tx.execute(sql`select pg_notify(${PG_CHANNELS.sends}, '')`)
+        if (hadEvents) await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
+        window.assertCurrent()
+        // A constraint diferida valida o relógio DB novamente ao fechar o COMMIT.
+        return receipt
+      })
+    } catch (error) {
+      if (error instanceof IdempotencyConflictError) throw error
+      throw new ParentReportAcceptanceUnavailableError()
+    }
+  }
 
   async create(message: Message): Promise<void> {
     try {
@@ -276,6 +453,12 @@ export class DrizzleMessageRepository implements MessageRepository {
         // NUNCA toca pendentes nem SENT — webhooks de entrega/leitura podem chegar tarde.
         inArray(messages.status, ['DELIVERED', 'READ', 'FAILED', 'SUPPRESSED']),
         lt(messages.createdAt, olderThan),
+        // O dedupe do relatório fica disponível até fechar a admissão, mesmo com retenção1dia.
+        sql`case when ${messages.parentReportAcceptance} is not null
+          then messaging.weekly_parent_report_admission_closed(${messages.parentReportAcceptance})
+          when ${messages.templateKey}='weekly-report'
+          then ${messages.createdAt} < (date_trunc('week',clock_timestamp() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')
+          else true end`,
       ),
     )
     return Number((result as unknown as { count?: number }).count ?? 0)

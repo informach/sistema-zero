@@ -1,18 +1,19 @@
 'use client'
 
+import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ChevronRight, Flame, Medal, Monitor, Pencil, Plus, Star } from 'lucide-react'
 import Link from 'next/link'
 import { levelInfo } from '@/lib/level-info'
-import type { ChildDashboardView, ProfileView } from '@/lib/types'
+import type { ProfileView } from '@/lib/types'
 import { ChildAccessStatus } from '../child-access-status'
 import { childEditHref, childHref, NEW_CHILD_HREF } from '../parent-routes'
 import { LevelChip, OptionsMenu, PRIMARY_ACTION, SECONDARY_ACTION, StatTile } from './parent-ui'
 import { type ChildrenStats, statsFor, weekWithPractice } from './use-children-stats'
 
-function Numbers({ child, stats }: { child: ChildDashboardView | null; stats: ChildrenStats }) {
+function Numbers({ child, stats }: { child: ParentDashboard | null; stats: ChildrenStats }) {
   if (stats.state === 'loading')
     return (
       <div className="grid grid-cols-3 gap-2" aria-hidden="true">
@@ -24,21 +25,29 @@ function Numbers({ child, stats }: { child: ChildDashboardView | null; stats: Ch
   if (!child) return null
   return (
     <div className="grid grid-cols-3 gap-2">
-      <StatTile
-        icon={Flame}
-        value={child.streak.current}
-        label="dias seguidos"
-        color="var(--sz-hot)"
-      />
-      <StatTile
-        icon={Star}
-        value={child.xp.toLocaleString('pt-BR')}
-        label="XP"
-        color="var(--primary)"
-      />
+      {child.gamification.state === 'recorded' ? (
+        <>
+          <StatTile
+            icon={Flame}
+            value={child.gamification.streak.current}
+            label="dias seguidos"
+            color="var(--sz-hot)"
+          />
+          <StatTile
+            icon={Star}
+            value={child.gamification.xp.toLocaleString('pt-BR')}
+            label="XP"
+            color="var(--primary)"
+          />
+        </>
+      ) : (
+        <p className="col-span-2 text-sm text-muted-foreground">
+          XP e dias seguidos ainda não têm registro neste perfil.
+        </p>
+      )}
       <StatTile
         icon={Medal}
-        value={child.badgesCount}
+        value={child.counts.badges}
         label="medalhas"
         color="var(--kids-ouro-texto)"
       />
@@ -62,7 +71,7 @@ export function ChildSummaryRow({
   studentDestination?: string
 }) {
   const child = statsFor(stats, profile.id)
-  const level = child?.career ? levelInfo(child.career.level) : null
+  const level = child ? levelInfo(child.journey.level) : null
   const week = weekWithPractice(child)
   return (
     <li className="border-(--linha-carta) border-t first:border-t-0">
@@ -80,7 +89,7 @@ export function ChildSummaryRow({
           </span>
           {stats.state === 'ready' && child ? (
             <span className="text-muted-foreground text-sm">
-              {week ? `Esta semana: ${week}` : 'Nenhuma atividade esta semana ainda.'}
+              {week ? `Esta semana: ${week}` : 'Sem prática registrada neste resumo da semana.'}
             </span>
           ) : null}
         </span>
@@ -106,7 +115,7 @@ export function ChildCard({
   studentDestination?: string
 }) {
   const child = statsFor(stats, profile.id)
-  const level = child?.career ? levelInfo(child.career.level) : null
+  const level = child ? levelInfo(child.journey.level) : null
   const week = weekWithPractice(child)
   return (
     <li className="kids-carta flex flex-col gap-5 p-5 sm:p-6">
@@ -138,7 +147,7 @@ export function ChildCard({
       {stats.state === 'ready' && child ? (
         <p className="text-muted-foreground text-sm">
           <strong className="text-foreground">Esta semana:</strong>{' '}
-          {week ?? 'nenhuma atividade ainda. Que tal criar junto?'}
+          {week ?? 'sem prática registrada neste resumo da semana.'}
         </p>
       ) : null}
       <div className="mt-auto flex flex-col gap-2">

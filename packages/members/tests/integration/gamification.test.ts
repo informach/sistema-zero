@@ -3,13 +3,36 @@ import { randomUUID } from 'node:crypto'
 import { BADGE_SLUGS, HIDDEN_UNTIL_UNLOCKED_BADGES } from '../../src/domain/gamification/badges'
 import { DAILY_COIN_CAP } from '../../src/domain/gamification/coins'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
-import { buildApp, grantLifetime, seedSampleCourse, signedWebhookHeaders } from '../helpers'
+import {
+  buildApp,
+  grantLifetime,
+  quizRevisionForTest,
+  seedSampleCourse as seedCourse,
+  signedWebhookHeaders,
+} from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const authHeaders = { 'x-auth-user-id': USER, 'content-type': 'application/json' }
 
 type App = ReturnType<typeof buildApp>['app']
 const readJson = (res: Response): Promise<any> => res.json()
+const learnerAudiences = new Map<string, 'kids' | 'adult'>()
+function seedSampleCourse(...args: Parameters<typeof seedCourse>) {
+  const course = seedCourse(...args)
+  for (const lessonId of course.lessonIds) learnerAudiences.set(lessonId, args[3] ?? 'adult')
+  return course
+}
+
+/** These fixtures explicitly choose a Study token for the Kids scenario, including UUID equality.
+ * The production subject factory never derives identity from a catalogue audience. */
+function learningHeaders(lessonId: string, headers: Record<string, string>) {
+  if (learnerAudiences.get(lessonId) !== 'kids' || headers['x-auth-user-role']) return headers
+  return {
+    ...headers,
+    'x-auth-account-id': headers['x-auth-user-id'] ?? USER,
+    'x-auth-kids-context': 'student',
+  }
+}
 
 /**
  * O curso de ENTRADA da jornada: degrau `primeiros-passos-2d`, posição 1. Concluí-lo e
@@ -33,7 +56,7 @@ const complete = (app: App, lessonId: string, headers: Record<string, string> = 
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/complete`, {
       method: 'POST',
-      headers,
+      headers: learningHeaders(lessonId, headers),
     }),
   )
 
@@ -51,12 +74,16 @@ const claimChest = (
     }),
   )
 
-const submitQuiz = (app: App, lessonId: string, blockId: string, answers: unknown) =>
+const submitQuiz = async (app: App, lessonId: string, blockId: string, answers: unknown) =>
   app.handle(
     new Request(`http://localhost/members/lessons/${lessonId}/blocks/${blockId}/quiz-attempts`, {
       method: 'POST',
       headers: authHeaders,
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify({
+        operationId: randomUUID(),
+        revision: await quizRevisionForTest(app, blockId),
+        answers,
+      }),
     }),
   )
 
@@ -695,38 +722,36 @@ describe('Gamificação — ranking por vitrine (?audience= + ?ranking=true)', (
 })
 
 describe('Gamificação — resiliência e impersonação', () => {
-  test('FAIL-OPEN: gamificação fora do ar NÃO derruba o complete (gamification null)', async () => {
+  test('falha de prêmio não confirma conclusão parcial; retry conserva prêmio único', async () => {
     const { app, courses, entitlements, gamification } = buildApp()
     const course = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: course.slug })
     gamification.failAlways = true
 
     const res = await complete(app, course.lessonIds[0])
-    expect(res.status).toBe(200)
-    const body = await readJson(res)
-    expect(body).toMatchObject({ completedLessons: 1, totalLessons: 2, percent: 50 })
-    expect(body.gamification).toBeNull()
+    expect(res.status).toBe(503)
+    expect(await readJson(res)).toMatchObject({ error: { code: 'LEARNING_STORAGE_UNAVAILABLE' } })
 
-    // Ledger se auto-cura: a próxima chamada do MESMO source premia.
+    // O rollback real de conclusão + prêmio é qualificado também em PostgreSQL.
     gamification.failAlways = false
     const retry = await readJson(await complete(app, course.lessonIds[0]))
     expect(retry.gamification).toMatchObject({ xpAwarded: 10, totalXp: 10 })
   })
 
-  test('ator privilegiado (equipe/impersonação): XP credita no usuário exibido', async () => {
-    const { app, courses } = buildApp()
+  test('prévia privilegiada não grava conclusão nem XP', async () => {
+    const { app, courses, progress, gamification } = buildApp()
     const course = seedSampleCourse(courses)
     const STAFF = '22222222-2222-2222-2222-222222222222'
 
-    // Staff sem matrícula completa via chave-mestra virtual → XP gravado nele.
+    // A staff session is a content preview, never a learner storage authority.
     const res = await complete(app, course.lessonIds[0], {
       'x-auth-user-id': STAFF,
       'x-auth-user-role': 'staff',
       'x-auth-user-status': 'active',
     })
-    expect(res.status).toBe(200)
-    const body = await readJson(res)
-    expect(body.gamification).toMatchObject({ xpAwarded: 10, streak: { current: 1 } })
+    expect(res.status).toBe(403)
+    expect(progress.completions).toHaveLength(0)
+    expect(await gamification.getProfile(STAFF, 'adult')).toBeNull()
   })
 })
 
