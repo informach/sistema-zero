@@ -5,9 +5,11 @@
  * Regras do Mundo 3D no teto do kernel (128 entidades, contando as do mapa publicado, e quase 512
  * colisores), com o estado inicial vindo de uma instância WASM qualificada. A ponte real do Mundo 3D
  * mostra tudo dentro do orçamento comum de apresentação (768), e as definições do mapa não ocupam
- * vagas. Depois, um pacote estrutural do receptor troca a geração de TODAS as entidades com os mesmos
- * IDs: a conciliação retira as antigas antes de criar as novas, então o pico não dobra. Esse pacote
- * prova a conciliação e o descarte dos handles antigos, não uma transição de regras do kernel.
+ * vagas. Depois, um pacote estrutural do receptor recria TODAS as entidades com os mesmos IDs numa
+ * geração nova e troca os tamanhos entre elas (as primeiras peças pequenas viram as grandes e as
+ * grandes viram pequenas). Criar cada nova antes de retirar todas as antigas passaria do orçamento
+ * (a conciliação anterior à revisão da MP-37 reprova aqui); retirando antes, o pico não sobe. Esse
+ * pacote prova a conciliação e o descarte dos handles antigos, não uma transição de regras do kernel.
  */
 import { expect, test } from 'bun:test'
 import {
@@ -112,7 +114,11 @@ test('128 entidades no teto do kernel cabem no orçamento comum; a troca de gera
   if (!merged.ok) throw new Error(JSON.stringify(merged.issues))
   const rules = merged.rules
   const cost = estimateRuleCost(rules)
-  expect(cost.maxEntities).toBeGreaterThanOrEqual(MULTIPLAYER_LIMITS_V1.maxEntities - 1)
+  // No teto do kernel: as entidades (com as do mapa) ou os colisores chegaram ao limite.
+  expect(
+    cost.maxEntities === MULTIPLAYER_LIMITS_V1.maxEntities ||
+      cost.maxColliders === MULTIPLAYER_LIMITS_V1.maxColliders,
+  ).toBe(true)
   expect(cost.maxColliders).toBeGreaterThan(480)
 
   const simulation = await createSimulation({
@@ -170,11 +176,19 @@ test('128 entidades no teto do kernel cabem no orçamento comum; a troca de gera
     const replacement = {
       publicState: {
         ...packet.publicState,
-        entities: packet.publicState.entities.map((entity) =>
-          isWorld3dMapDefinition(entity.definitionId)
-            ? entity
-            : { ...entity, generation: entity.generation + 1 },
-        ),
+        entities: packet.publicState.entities.map((entity) => {
+          if (isWorld3dMapDefinition(entity.definitionId) || entity.definitionId === 'avatar')
+            return entity.definitionId === 'avatar'
+              ? { ...entity, generation: entity.generation + 1 }
+              : entity
+          // Os tamanhos trocam de dono: as primeiras peças viram as grandes, e o resto, pequenas.
+          const index = entity.entityId - 200
+          return {
+            ...entity,
+            generation: entity.generation + 1,
+            definitionId: index < GRANDES ? 'grande' : 'peca',
+          }
+        }),
       },
       privateState: packet.privateState,
     }
@@ -182,6 +196,15 @@ test('128 entidades no teto do kernel cabem no orçamento comum; a troca de gera
     expect(host.findBoundEntity(200)).not.toBe(first)
     expect(layer?.children.length).toBe(ruleEntities.length)
     expect(hostedObjects(layer)).toBe(expected)
+    // A peça 200 agora é uma das grandes (raiz, anel e as quinze partes).
+    const grande = layer?.children.find(
+      (root) =>
+        root.position.x ===
+          packet.publicState.entities.find((e) => e.entityId === 200)!.position[0] &&
+        root.position.z ===
+          packet.publicState.entities.find((e) => e.entityId === 200)!.position[2],
+    )
+    expect(grande?.children.length).toBe(GRANDE_PIECES + 1)
     expect(window.warnings.filter((text) => text.includes('limite'))).toEqual([])
   } finally {
     adapter.detach()

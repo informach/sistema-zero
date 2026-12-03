@@ -798,7 +798,7 @@ describe('Mundo 3D · mundo publicado imutável', () => {
     }
     // Uma tela que abriu a revisão nova do mundo não mostra a sala da revisão antiga.
     const stale = createKitWindow({ source: otherSource })
-    stale.run()
+    await stale.run()
     await stale.loaded()
     await settle()
     const bridge = createWorld3dRuntimeBridge({

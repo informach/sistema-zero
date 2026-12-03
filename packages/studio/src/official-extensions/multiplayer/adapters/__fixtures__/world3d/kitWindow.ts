@@ -208,12 +208,13 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
           finish()
           reject(new Error('O mundo não criou a cena.'))
         }, 20_000)
+        // Só a cena que ainda é a vigente conta: um aviso enfileirado antes de um descarte não.
         stop = api.onLifecycle((event) => {
           if (settled) return
           if (event.type === 'dispose') {
             finish()
             reject(new Error('O mundo foi descartado durante o início.'))
-          } else if (event.type === 'scene' && event.scene) {
+          } else if (event.type === 'scene' && event.scene && event.scene === api.currentScene()) {
             finish()
             resolve()
           }
@@ -267,10 +268,14 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
 /** A foto do mundo da fixture (o mapa publicado), tirada numa janela própria e descartada. */
 export async function photographWorld(source = WORLD_3D_SOLO_SOURCE) {
   const window = createKitWindow({ source })
-  window.run()
-  await window.loaded()
-  const result = window.api.exportCollisionMap()
-  window.api.disposeAll()
+  let result: ReturnType<KitWindow['api']['exportCollisionMap']>
+  try {
+    await window.run()
+    await window.loaded()
+    result = window.api.exportCollisionMap()
+  } finally {
+    window.api.disposeAll()
+  }
   if (!result.ok) throw new Error(`O mundo não foi fotografado: ${result.code}`)
   return result.map
 }

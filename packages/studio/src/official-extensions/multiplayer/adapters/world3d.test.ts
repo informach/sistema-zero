@@ -46,7 +46,7 @@ async function attached() {
     controls: simulatorControls(rules),
     hud: window.hud,
   })
-  window.run()
+  await window.run()
   await window.loaded()
   await settle()
   const adapter = createWorld3dAdapter(bridge)

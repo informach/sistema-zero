@@ -110,14 +110,23 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
         finish()
         reject(new Error(message))
       }
-      stop = api.onLifecycle((event) => {
+      // Um módulo inline que falha ao rodar avisa no 'error' da janela (o onerror do script só
+      // vale para o carregamento): os dois contam como falha do início.
+      const onError = (event: ErrorEvent) => fail(`O módulo do mundo falhou: ${event.message}`)
+      win.addEventListener('error', onError)
+      const unsubscribe = api.onLifecycle((event) => {
         if (settled) return
         if (event.type === 'dispose') fail('O mundo foi descartado durante o início.')
-        else if (event.type === 'scene' && event.scene) {
+        // Só a cena que ainda é a vigente: um aviso enfileirado antes de um descarte não conta.
+        else if (event.type === 'scene' && event.scene && event.scene === api.currentScene()) {
           finish()
           resolve()
         }
       })
+      stop = () => {
+        unsubscribe()
+        win.removeEventListener('error', onError)
+      }
       deadline = window.setTimeout(() => fail('O mundo não criou a cena.'), 20_000)
       const project = doc.createElement('script')
       project.type = 'module'

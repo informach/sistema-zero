@@ -67,7 +67,7 @@ async function world(options: KitWindowOptions & { load?: boolean } = {}) {
   entry.bridge = bridge
   const events: RuntimeLifecycleEvent[] = []
   bridge.subscribeLifecycle((event) => events.push(event))
-  window.run()
+  await window.run()
   if (options.load !== false) await window.loaded()
   await settle()
   return { window, bridge, rules, map, events }
@@ -350,7 +350,7 @@ describe('ponte do Mundo 3D · achados da revisão', () => {
       hud: window.hud,
     })
     entry.bridge = bridge
-    window.run()
+    await window.run()
     await settle()
     return { window, bridge, map }
   }
@@ -392,6 +392,16 @@ describe('ponte do Mundo 3D · achados da revisão', () => {
       window.fire('keyup', { code, key: code })
       expect({ code, prevented: prevented > 0 }).toEqual({ code, prevented: true })
     }
+  })
+})
+
+describe('ponte do Mundo 3D · início pela notificação oficial', () => {
+  test('o início não vale para um mundo descartado logo depois (o aviso da cena já estava na fila)', async () => {
+    const window = createKitWindow()
+    opened.push({ window, bridge: null })
+    const started = window.run()
+    window.api.disposeAll()
+    await expect(started).rejects.toThrow('descartado')
   })
 })
 
