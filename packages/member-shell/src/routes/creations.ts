@@ -3,6 +3,7 @@ import type { createPintaLessonDraftCommit } from './pinta-lesson-draft'
 import 'server-only'
 import {
   CONTENT_FINGERPRINT_PATTERN,
+  CREATION_UPLOAD_URL_TTL_SECONDS,
   creationPartStorageKey,
   creationStorageKey,
   PINTA_INVENTORY_READER_VERSION,
@@ -55,7 +56,7 @@ interface CreationsStorage {
 export { CREATION_BLOB_CONTENT_TYPE }
 
 /** TTL curto do PUT (o upload de 40 MB numa conexão ruim cabe em 10 min). */
-const PUT_TTL_SECONDS = 600
+const PUT_TTL_SECONDS = CREATION_UPLOAD_URL_TTL_SECONDS
 /**
  * Tetos do members (`CREATION_LIMITS`). Nome e kind são CORTADOS aqui, não recusados: o
  * Estúdio aceita nomes de até 200 caracteres, e recusar com 400 deixava o jogo sem

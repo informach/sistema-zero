@@ -1,4 +1,6 @@
 import type { FamilyTier } from '@sistemazero/core/family-tier'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import type { LearningPublicationAuthority } from '../showcase/learning-publication-authority'
 
 export interface CourseAccessResult {
   /** Subconjunto dos `courseRefs` pedidos em que o usuário tem matrícula ATIVA. */
@@ -30,6 +32,7 @@ export interface CourseAccessResult {
 
 /** Argumentos da checagem de elegibilidade da vitrine (Mural). */
 export interface ShowcaseEligibilityArgs {
+  actor?: LearningDeliveryActor
   /** PERFIL de criança (autoria/entrega) — `x-auth-user-id`. */
   userId: string
   /** CONTA do responsável (acesso/matrícula) — `x-auth-account-id ?? userId`. */
@@ -46,6 +49,8 @@ export interface ShowcaseEligibilityArgs {
 
 /** Conteúdo AUTORITATIVO do projeto + elegibilidade (espelha o `ShowcasePayloadView` do members). */
 export interface ShowcaseEligibilityResult {
+  /** Apenas o RPC privado atual produz esta prova; conserva-se até a escrita no Hub. */
+  authority?: LearningPublicationAuthority
   eligible: boolean
   title: string
   summary: string
@@ -179,7 +184,7 @@ export interface MembersGateway {
     communityRefs?: string[],
     profileId?: string,
   ): Promise<CourseAccessResult>
-  /** `GET /members/internal/showcase-eligibility`. Erro/timeout → lança (fail-closed). */
+  /** `POST /members/internal/showcase-eligibility`. Erro/timeout → lança (fail-closed). */
   getShowcaseEligibility(args: ShowcaseEligibilityArgs): Promise<ShowcaseEligibilityResult>
   /**
    * Avisa o members que o aluno PUBLICOU o projeto do curso no Mural — grava o marco

@@ -2,10 +2,18 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type {
+  ConversationDeliveryLifecycle,
   ConversationDeliveryLifecycleRecord,
   ConversationDeliveryLifecycleRequest,
+  LearningEventDeliveryLifecycleRequest,
+  LearningEventProfileLifecycle,
 } from '@sistemazero/core/learning-identity'
-import { canonicalConversationDeliveryLifecycle } from '@sistemazero/core/learning-identity'
+import {
+  canonicalConversationDeliveryLifecycle,
+  canonicalLearningEventDeliveryLifecycle,
+  LearningEventDeliveryLifecycleRequestSchema,
+  LearningEventDeliveryLifecycleSchema,
+} from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import type {
   ResolvedStaffConversationAuthorization,
@@ -15,6 +23,8 @@ import type {
 import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
 import { eq, inArray } from 'drizzle-orm'
 import postgres from 'postgres'
+import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
+import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/conversations/conversation-delivery-lifecycle'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import type {
@@ -22,7 +32,14 @@ import type {
   SystemTeamBroadcastProfile,
 } from '../../src/domain/conversations/system-team-broadcast'
 import { SystemTeamBroadcastConflictError } from '../../src/domain/conversations/system-team-broadcast'
+import { LearningEventDeliveryLifecycleUnavailableError } from '../../src/domain/learning/learning-event-lifecycle'
+import { createLearningEventDeliveryLifecycleHttpGateway } from '../../src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
+import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleBroadcastEligibilityReader } from '../../src/infrastructure/persistence/drizzle/broadcast-eligibility.reader'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleLearningLiveLessonReader } from '../../src/infrastructure/persistence/drizzle/learning-live-lesson.reader'
 import {
   accountDeletionFences,
   systemTeamBroadcasts as broadcasts,
@@ -32,6 +49,7 @@ import {
   systemTeamBroadcastRecipients as recipients,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSystemTeamBroadcastRepository } from '../../src/infrastructure/persistence/drizzle/system-team-broadcast.repository'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import {
   openKidsJourneyTestDatabase,
   waitForKidsJourneyTestDatabaseDisconnect,
@@ -72,6 +90,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     url.pathname = `/${name}`
     databaseUrl = url.toString()
     connection = await openKidsJourneyTestDatabase(databaseUrl)
+    await activateEmptyConversationSourceFixture(connection.db, () => new Date(base))
   }, 60_000)
   afterEach(async () => {
     if (owned.size)
@@ -94,7 +113,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       await admin.end()
     }
   })
-  async function fixture(count = 1, clockInput?: () => Date) {
+  async function fixture(count = 1, clockInput?: () => Date, sealedCount?: number) {
     let time = base
     const clock = clockInput ?? (() => new Date(time)),
       actor = { userId: randomUUID(), sessionId: randomUUID() },
@@ -116,6 +135,10 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       },
       repo = new DrizzleSystemTeamBroadcastRepository(db().db, clock)
     profiles.sort((a, b) => a.profileId.localeCompare(b.profileId))
+    if (sealedCount !== undefined)
+      command.selection = {
+        profileIds: profiles.slice(0, sealedCount).map((profile) => profile.profileId),
+      }
     owned.add(command.id)
     await db()
       .db.insert(canonicalLearnerProfiles)
@@ -125,6 +148,106 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
           creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
           createdAt: new Date(base),
         })),
+      )
+    const registrations = new Map<string, LearningEventProfileLifecycle['registrationKind']>(),
+      eventRequests: LearningEventDeliveryLifecycleRequest[] = []
+    let eventLifetime = 2000,
+      eventIdentityDrift = false,
+      eventOperationDrift = false
+    const eventLifecycle = createLearningEventDeliveryLifecycleHttpGateway({
+      baseUrl: 'http://auth.fixture.test',
+      internalToken: 'labelled-protocol-fixture',
+      clock,
+      async fetchImpl(_url, init) {
+        const request = LearningEventDeliveryLifecycleRequestSchema.parse(
+          typeof init?.body === 'string' ? JSON.parse(init.body) : null,
+        )
+        eventRequests.push(request)
+        const records = request.subjects.map((subject) => {
+            if (subject.kind !== 'learner_profile')
+              throw new Error('Broadcast não pede sujeito adulto')
+            const profile = profiles.find((profile) => profile.profileId === subject.profileId)
+            return {
+              kind: 'learner_profile' as const,
+              profileId: subject.profileId,
+              profile: profile
+                ? {
+                    ...structuredClone(profile),
+                    creatorAccountSnapshotId: eventIdentityDrift
+                      ? randomUUID()
+                      : profile.creatorAccountSnapshotId,
+                    registrationKind: profile.custody
+                      ? 'custody'
+                      : (registrations.get(profile.profileId) ?? 'unproven'),
+                  }
+                : null,
+            }
+          }),
+          replyRequest = eventOperationDrift ? { ...request, operationId: randomUUID() } : request
+        return Response.json(
+          LearningEventDeliveryLifecycleSchema.parse({
+            source: 'auth-learning-event-delivery-lifecycle-v1',
+            request: replyRequest,
+            records,
+            checkedAt: clock().toISOString(),
+            validUntil: new Date(clock().getTime() + eventLifetime).toISOString(),
+            snapshotHash: sha256Hex(
+              canonicalLearningEventDeliveryLifecycle({ request: replyRequest, records }),
+            ),
+          }),
+        )
+      },
+    })
+    const rights = new DrizzleAccessRightsRepository(db().db),
+      eligibilityDependencies = {
+        db: db().db,
+        rights,
+        courses: new DrizzleCourseRepository(db().db),
+        journey: new KidsJourneyQueryService(new DrizzleKidsJourneyRepository(db().db)),
+        live: new DrizzleLearningLiveLessonReader(db().db),
+        clock,
+        eventLifecycle,
+      },
+      eligibility = new DrizzleBroadcastEligibilityReader(eligibilityDependencies)
+    const issuedSources: AccessSourceCommand[] = []
+    for (const profile of profiles) {
+      const source = { kind: 'manual' as const, id: randomUUID(), version: 1 },
+        beneficiary = { kind: 'profile' as const, profileId: profile.profileId }
+      const issued: AccessSourceCommand = {
+        operationId: randomUUID(),
+        expectedVersion: 0,
+        source,
+        beneficiary,
+        profileCapacity: null,
+        state: 'confirmed',
+        grants: [
+          {
+            id: randomUUID(),
+            source,
+            beneficiary,
+            resource: { kind: 'journey', audience: 'kids' },
+            actions: ['read'],
+            startsAt: new Date(base - 1000).toISOString(),
+            endsAt: null,
+            policyVersion: 'broadcast-sql-fixture-v1',
+            status: 'active',
+          },
+        ],
+      }
+      issuedSources.push(issued)
+      await rights.applySource(issued, clock())
+    }
+    const deliver = async (
+      facts: ConversationDeliveryLifecycle,
+      request: ConversationDeliveryLifecycleRequest,
+    ) =>
+      repo.deliver(
+        facts,
+        request,
+        await eligibility.read(
+          { broadcastId: command.id, audience: command.audience, profileIds: request.profileIds },
+          { kind: 'delivery', lifecycle: facts },
+        ),
       )
     const proof = (
       action: ResolvedStaffConversationAuthorization['request']['action'] = 'manage',
@@ -155,11 +278,28 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
         snapshotHash: sha256Hex(canonicalStaffRecipientDirectorySnapshot({ records, page })),
       }
     }
-    const append = async (selected = profiles) =>
-      repo.append(directory(selected), {
-        broadcastId: command.id,
-        profileIds: selected.map((p) => p.profileId),
-      })
+    const append = async (selected = profiles) => {
+      const source = directory(selected),
+        commandInput = {
+          broadcastId: command.id,
+          profileIds: selected.map((profile) => profile.profileId),
+        }
+      return repo.append(
+        source,
+        commandInput,
+        command.selection
+          ? await eligibility.read(
+              {
+                broadcastId: command.id,
+                audience: command.audience,
+                profileIds: commandInput.profileIds,
+              },
+              { kind: 'selection', actor, directory: source },
+            )
+          : undefined,
+        command.selection ? proof() : undefined,
+      )
+    }
     const request: ConversationDeliveryLifecycleRequest = {
       purpose: 'conversation_delivery',
       operationId: command.id,
@@ -198,6 +338,21 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       profiles,
       command,
       repo,
+      deliver,
+      rights,
+      issuedSources,
+      eligibility,
+      registrations,
+      eventRequests,
+      setEventLifetime: (value: number) => {
+        eventLifetime = value
+      },
+      driftEventIdentity: () => {
+        eventIdentityDrift = true
+      },
+      driftEventOperation: () => {
+        eventOperationDrift = true
+      },
       proof,
       directory,
       append,
@@ -222,6 +377,170 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       .where(eq(recipients.broadcastId, id))
       .orderBy(recipients.profileId)
 
+  test('privado legado confirmado: seleção e envio usam fato Auth próprio sem inventar custódia', async () => {
+    const f = await fixture(1, undefined, 1),
+      profile = first(f.profiles)
+    profile.custody = null
+    f.registrations.set(profile.profileId, 'legacy_private')
+    await f.append()
+    expect(f.eventRequests).toHaveLength(1)
+    const snapshot = first(await targets(f.command.id)).profileSnapshot
+    expect(snapshot.custody).toBeNull()
+    await f.confirm()
+    expect(await f.deliver(f.facts(), f.request)).toEqual([
+      { profileId: profile.profileId, status: 'delivered', reason: null },
+    ])
+    expect(f.eventRequests).toHaveLength(2)
+    expect(
+      first(
+        await db()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.broadcastId, f.command.id)),
+      ),
+    ).toMatchObject({
+      subjectKind: 'learner_profile',
+      subjectId: profile.profileId,
+      creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+    })
+  })
+  test('privado sem prova de registro não entra na seleção; licença forjada não substitui a fonte', async () => {
+    const f = await fixture(1, undefined, 1),
+      profile = first(f.profiles)
+    profile.custody = null
+    const directory = f.directory(),
+      requestLicense = {
+        broadcastId: f.command.id,
+        audience: f.command.audience,
+        profileIds: [profile.profileId],
+      },
+      license = await f.eligibility.read(requestLicense, {
+        kind: 'selection',
+        actor: f.actor,
+        directory,
+      })
+    expect(first(license.records).state).toBe('not_applicable')
+    expect(
+      await rejected(() =>
+        f.repo.append(
+          directory,
+          { broadcastId: f.command.id, profileIds: [profile.profileId] },
+          { ...license, records: [{ profileId: profile.profileId, state: 'eligible' }] },
+          f.proof(),
+        ),
+      ),
+    ).toBeDefined()
+    expect(await targets(f.command.id)).toHaveLength(0)
+  })
+  test('guarda passada ou criador indisponível não autorizam nova entrega privada; recibo já aceito permanece histórico', async () => {
+    const f = await fixture(1, undefined, 1),
+      profile = first(f.profiles)
+    profile.custody = null
+    f.registrations.set(profile.profileId, 'legacy_private')
+    await f.append()
+    await f.confirm()
+    // O novo produtor Auth informa unproven nos dois casos; não inferimos a causa por UUID/role.
+    f.registrations.set(profile.profileId, 'unproven')
+    expect(await rejected(() => f.deliver(f.facts(), f.request))).toBeDefined()
+    expect(first(await targets(f.command.id)).status).toBe('pending')
+    expect(
+      await db()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.broadcastId, f.command.id)),
+    ).toHaveLength(0)
+    f.registrations.set(profile.profileId, 'legacy_private')
+    const accepted = await f.deliver(f.facts(), f.request)
+    f.registrations.set(profile.profileId, 'unproven')
+    expect(await f.deliver(f.facts(), f.request)).toEqual(accepted)
+    expect(
+      await db()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.id, first(await targets(f.command.id)).messageId)),
+    ).toHaveLength(1)
+  })
+  test('fatos privados de outra operação ou de outra origem não são adotados', async () => {
+    for (const drift of ['identity', 'operation'] as const) {
+      const f = await fixture(1, undefined, 1),
+        profile = first(f.profiles)
+      profile.custody = null
+      f.registrations.set(profile.profileId, 'legacy_private')
+      if (drift === 'identity') f.driftEventIdentity()
+      else f.driftEventOperation()
+      expect(await rejected(() => f.append())).toBeDefined()
+      expect(await targets(f.command.id)).toHaveLength(0)
+    }
+  })
+  test('custódia adquirida depois da confirmação não é adotada como a origem privada antiga', async () => {
+    const f = await fixture(1, undefined, 1),
+      profile = first(f.profiles)
+    profile.custody = null
+    f.registrations.set(profile.profileId, 'legacy_private')
+    await f.append()
+    await f.confirm()
+    profile.custody = { kind: 'family_account', familyId: randomUUID() }
+    expect(await f.deliver(f.facts(), f.request)).toEqual([
+      { profileId: profile.profileId, status: 'cancelled', reason: 'custody_changed' },
+    ])
+    expect(
+      await db()
+        .db.select()
+        .from(learningConversations)
+        .where(eq(learningConversations.broadcastId, f.command.id)),
+    ).toHaveLength(0)
+  })
+  test('janela factual privada vence sob lock real: seleção e entrega revertem sem renovar', async () => {
+    for (const stage of ['selection', 'delivery'] as const) {
+      const f = await fixture(1, undefined, 1),
+        profile = first(f.profiles)
+      profile.custody = null
+      f.registrations.set(profile.profileId, 'legacy_private')
+      if (stage === 'delivery') {
+        await f.append()
+        await f.confirm()
+      }
+      f.setEventLifetime(100)
+      const entered = Promise.withResolvers<void>(),
+        release = Promise.withResolvers<void>()
+      const blocker = db().sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`members-account:${f.actor.userId}`},0))`
+        entered.resolve()
+        await release.promise
+      })
+      await entered.promise
+      const operation = rejected(() =>
+        stage === 'selection' ? f.append() : f.deliver(f.facts(), f.request),
+      )
+      let blocked = false
+      try {
+        for (let round = 0; round < 100; round++) {
+          const [observed] = await db().sql<
+            { present: boolean }[]
+          >`select exists(select 1 from pg_stat_activity where datname=current_database() and pid<>pg_backend_pid() and cardinality(pg_blocking_pids(pid))>0) as present`
+          if (observed?.present) {
+            blocked = true
+            break
+          }
+        }
+        expect(blocked).toBe(true)
+        f.setTime(base + 101)
+      } finally {
+        release.resolve()
+        await blocker
+      }
+      expect(await operation).toBeDefined()
+      const rows = await targets(f.command.id)
+      expect(rows).toHaveLength(stage === 'selection' ? 0 : 1)
+      if (stage === 'delivery') expect(first(rows).status).toBe('pending')
+      expect(
+        await db()
+          .db.select()
+          .from(learningConversations)
+          .where(eq(learningConversations.broadcastId, f.command.id)),
+      ).toHaveLength(0)
+    }
+  })
   test('rascunho e prévia não enviam; propósito confirmado corresponde ao manifesto observado', async () => {
     const f = await fixture(),
       empty = await f.repo.preview(f.proof('read'), f.command.id)
@@ -234,14 +553,14 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     })
     expect(await f.repo.pending()).toBeNull()
     await f.append()
-    expect(await rejected(() => f.repo.deliver(f.facts(), f.request))).toBeInstanceOf(
+    expect(await rejected(() => f.deliver(f.facts(), f.request))).toBeInstanceOf(
       SystemTeamBroadcastConflictError,
     )
     const c = await f.confirm()
     expect((await f.repo.preview(f.proof('read'), f.command.id)).manifestHash).toBe(
       c.expectedManifestHash,
     )
-    const [result] = await f.repo.deliver(f.facts(), f.request)
+    const [result] = await f.deliver(f.facts(), f.request)
     expect(result).toMatchObject({
       profileId: first(f.profiles).profileId,
       status: 'delivered',
@@ -268,6 +587,62 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     })
     expect((await f.repo.preview(f.proof('read'), f.command.id)).delivered).toBe(1)
   })
+  test('seleção selada exige todos os destinatários e nunca permite ampliar a coorte', async () => {
+    const f = await fixture(3, undefined, 2),
+      allowed = f.profiles.slice(0, 2)
+    await f.append(allowed.slice(0, 1))
+    expect(await rejected(() => f.confirm())).toBeInstanceOf(SystemTeamBroadcastConflictError)
+    expect(await rejected(() => f.append(f.profiles.slice(2)))).toBeInstanceOf(
+      SystemTeamBroadcastConflictError,
+    )
+    expect(await targets(f.command.id)).toHaveLength(1)
+    await f.append(allowed.slice(1))
+    await f.confirm()
+    const request = { ...f.request, profileIds: allowed.map((profile) => profile.profileId) },
+      records = allowed.map((profile) => ({ profileId: profile.profileId, profile }))
+    expect((await f.deliver(f.facts(records, request), request)).map((row) => row.status)).toEqual([
+      'delivered',
+      'delivered',
+    ])
+    expect(await targets(f.command.id)).toHaveLength(2)
+  })
+
+  test('fim positivo da licença após confirmar cancela apenas esse destinatário e não envia mensagem', async () => {
+    const f = await fixture(2, undefined, 2)
+    await f.append()
+    await f.confirm()
+    const source = f.issuedSources[0]
+    if (!source) throw new Error('Fonte esperada')
+    await f.rights.applySource(
+      {
+        ...source,
+        operationId: randomUUID(),
+        expectedVersion: 1,
+        source: { ...source.source, version: 2 },
+        state: 'revoked',
+        endCause: 'commercial_end',
+        grants: [],
+      },
+      f.clock(),
+    )
+    const result = await f.deliver(f.facts(), f.request)
+    expect(result).toEqual([
+      { profileId: first(f.profiles).profileId, status: 'cancelled', reason: 'license_ended' },
+      { profileId: first(f.profiles.slice(1)).profileId, status: 'delivered', reason: null },
+    ])
+    const selected = await targets(f.command.id),
+      canceled = first(selected)
+    expect(
+      await db()
+        .db.select()
+        .from(learningConversationMessages)
+        .where(eq(learningConversationMessages.id, canceled.messageId)),
+    ).toHaveLength(0)
+    expect((await targets(f.command.id)).filter((row) => row.status === 'delivered')).toHaveLength(
+      1,
+    )
+  })
+
   test('nonce captura comando completo e ator; ação, confirmação desatualizada e contagem incorreta são recusadas', async () => {
     const f = await fixture()
     await f.append()
@@ -325,11 +700,11 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     const records = f.profiles
       .filter((p) => a.profileIds.includes(p.profileId))
       .map((profile) => ({ profileId: profile.profileId, profile }))
-    expect(await f.repo.deliver(f.facts(records, a), a)).toHaveLength(50)
+    expect(await f.deliver(f.facts(records, a), a)).toHaveLength(50)
     const b = await f.repo.pending()
     if (!b) throw new Error('Segundo lote ausente.')
     expect(b.profileIds).toHaveLength(5)
-    await f.repo.deliver(
+    await f.deliver(
       f.facts(
         f.profiles
           .filter((p) => b.profileIds.includes(p.profileId))
@@ -356,7 +731,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       ])
     await f.append()
     await f.confirm()
-    expect(await f.repo.deliver(f.facts(), f.request)).toEqual([
+    expect(await f.deliver(f.facts(), f.request)).toEqual([
       { profileId: p.profileId, status: 'delivered', reason: null },
     ])
     expect(
@@ -378,23 +753,36 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     await f.confirm()
     f.setTime(base + 60_000)
     expect(JSON.stringify(f.facts())).not.toContain(f.actor.sessionId)
-    expect(first(await f.repo.deliver(f.facts(), f.request)).status).toBe('delivered')
+    expect(first(await f.deliver(f.facts(), f.request)).status).toBe('delivered')
   })
   test('dois workers concorrentes e repetição preservam uma só conversa/mensagem', async () => {
     const f = await fixture(3)
     await f.append()
     await f.confirm()
+    const originalFacts = f.facts(),
+      eligibility = await f.eligibility.read(
+        {
+          broadcastId: f.command.id,
+          audience: f.command.audience,
+          profileIds: f.request.profileIds,
+        },
+        { kind: 'delivery', lifecycle: originalFacts },
+      )
     const results = await Promise.all([
-      f.repo.deliver(f.facts(), f.request),
+      f.deliver(originalFacts, f.request),
       f.repo
-        .deliver(f.facts(), { ...f.request, profileIds: [...f.request.profileIds].reverse() })
+        .deliver(
+          originalFacts,
+          { ...f.request, profileIds: [...f.request.profileIds].reverse() },
+          eligibility,
+        )
         .catch((cause) => cause),
     ])
     // A response for a different order is not accepted even when all UUIDs match.
     expect(results[1]).toBeInstanceOf(ConversationDeliveryLifecycleUnavailableError)
     const again = await Promise.all([
-      f.repo.deliver(f.facts(), f.request),
-      f.repo.deliver(f.facts(), f.request),
+      f.deliver(f.facts(), f.request),
+      f.deliver(f.facts(), f.request),
     ])
     expect(again[0]).toEqual(again[1])
     const selected = await targets(f.command.id)
@@ -430,8 +818,8 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
         .reverse()
         .map((profile) => ({ profileId: profile.profileId, profile }))
     const results = await Promise.all([
-      f.repo.deliver(f.facts(), f.request),
-      f.repo.deliver(f.facts(records, reverse), reverse),
+      f.deliver(f.facts(), f.request),
+      f.deliver(f.facts(records, reverse), reverse),
     ])
     expect(results[0]).toEqual(results[1])
     expect((await targets(f.command.id)).filter((t) => t.status === 'delivered')).toHaveLength(3)
@@ -459,7 +847,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     await db()
       .db.delete(canonicalLearnerProfiles)
       .where(eq(canonicalLearnerProfiles.profileId, h.profileId))
-    expect((await f.repo.deliver(f.facts(records), f.request)).map((r) => r.reason)).toEqual([
+    expect((await f.deliver(f.facts(records), f.request)).map((r) => r.reason)).toEqual([
       'profile_missing',
       'profile_archived',
       'admission_pending',
@@ -495,7 +883,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       .db.update(recipients)
       .set({ displayName: 'Destino alterado' })
       .where(eq(recipients.broadcastId, f.command.id))
-    expect(await rejected(() => f.repo.deliver(f.facts(), f.request))).toBeInstanceOf(
+    expect(await rejected(() => f.deliver(f.facts(), f.request))).toBeInstanceOf(
       SystemTeamBroadcastConflictError,
     )
     expect(first(await targets(f.command.id)).status).toBe('pending')
@@ -525,7 +913,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
         createdAt: new Date(base),
         lastMessageAt: new Date(base),
       })
-    expect(await rejected(() => f.repo.deliver(f.facts(), f.request))).toBeDefined()
+    expect(await rejected(() => f.deliver(f.facts(), f.request))).toBeDefined()
     expect((await targets(f.command.id)).map((t) => t.status)).toEqual(['pending', 'pending'])
     expect(
       await db()
@@ -549,7 +937,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     const f = await fixture()
     await f.append()
     const command = await f.confirm()
-    await f.repo.deliver(f.facts(), f.request)
+    await f.deliver(f.facts(), f.request)
     const target = first(await targets(f.command.id))
     await db()
       .db.delete(learningConversations)
@@ -560,9 +948,8 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       .where(eq(canonicalLearnerProfiles.profileId, target.profileId))
     await f.repo.confirm(f.proof(), command)
     expect(
-      first(
-        await f.repo.deliver(f.facts([{ profileId: target.profileId, profile: null }]), f.request),
-      ).status,
+      first(await f.deliver(f.facts([{ profileId: target.profileId, profile: null }]), f.request))
+        .status,
     ).toBe('delivered')
     expect(
       await db()
@@ -578,7 +965,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     await f.repo.cancel(f.proof(), f.command.id)
     await f.repo.cancel(f.proof(), f.command.id)
     await f.repo.confirm(f.proof(), command)
-    expect(first(await f.repo.deliver(f.facts(), f.request))).toMatchObject({
+    expect(first(await f.deliver(f.facts(), f.request))).toMatchObject({
       status: 'cancelled',
       reason: 'cancelled_by_author',
     })
@@ -589,7 +976,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     const f = await fixture()
     await f.append()
     await f.confirm()
-    await f.repo.deliver(f.facts(), f.request)
+    await f.deliver(f.facts(), f.request)
     const target = first(await targets(f.command.id))
     await db()
       .db.update(learningConversations)
@@ -626,7 +1013,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       { ...facts, validUntil: facts.checkedAt },
       { ...facts, request: { ...facts.request, operationId: randomUUID() } },
     ])
-      expect(await rejected(() => f.repo.deliver(input, f.request))).toBeInstanceOf(
+      expect(await rejected(() => f.deliver(input, f.request))).toBeInstanceOf(
         ConversationDeliveryLifecycleUnavailableError,
       )
     expect(first(await targets(f.command.id)).status).toBe('pending')
@@ -645,7 +1032,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       for each row execute function members.broadcast_delivery_delay()`)
     let failure: unknown
     try {
-      failure = await rejected(() => f.repo.deliver(f.facts(undefined, f.request, 250), f.request))
+      failure = await rejected(() => f.deliver(f.facts(undefined, f.request, 250), f.request))
     } finally {
       await db().sql.unsafe(
         'drop trigger broadcast_delivery_delay on members.system_team_broadcast_recipients; drop function members.broadcast_delivery_delay()',
@@ -690,7 +1077,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     await db()
       .db.insert(accountDeletionFences)
       .values({ accountId: f.actor.userId, createdAt: new Date(base) })
-    expect(first(await f.repo.deliver(f.facts(), f.request))).toMatchObject({
+    expect(first(await f.deliver(f.facts(), f.request))).toMatchObject({
       status: 'cancelled',
       reason: 'author_removed',
     })
@@ -708,7 +1095,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     if (!a || !b) throw new Error('Destinos ausentes.')
     a.profile.detailsVersion++
     b.profile.createdAt = '2026-11-29T00:00:00.123457Z'
-    expect((await f.repo.deliver(f.facts(records), f.request)).map((row) => row.reason)).toEqual([
+    expect((await f.deliver(f.facts(records), f.request)).map((row) => row.reason)).toEqual([
       null,
       'identity_changed',
     ])
@@ -782,7 +1169,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       last = records.at(-1)
     if (!last) throw new Error('Destino ausente.')
     last.profile.status = 'archived'
-    await f.repo.deliver(f.facts(records, request), request)
+    await f.deliver(f.facts(records, request), request)
     const all = await targets(f.command.id)
     await db()
       .db.update(learningConversations)
@@ -829,7 +1216,7 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
     const f = await fixture()
     await f.append()
     await f.confirm()
-    await f.repo.deliver(f.facts(), f.request)
+    await f.deliver(f.facts(), f.request)
     const target = first(await targets(f.command.id))
     await db()
       .db.update(learningConversations)
@@ -920,11 +1307,13 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       ForbiddenError,
     )
   })
-  test('seleção sem custódia ou canônico real não cria destinatário/perfil', async () => {
+  test('seleção sem prova de registro privado ou canônico real não cria destinatário/perfil', async () => {
     const f = await fixture(),
       p = first(f.profiles)
     p.custody = null
-    expect(await rejected(() => f.append())).toBeInstanceOf(SystemTeamBroadcastConflictError)
+    expect(await rejected(() => f.append())).toBeInstanceOf(
+      LearningEventDeliveryLifecycleUnavailableError,
+    )
     p.custody = { kind: 'family_account', familyId: randomUUID() }
     await db()
       .db.delete(canonicalLearnerProfiles)

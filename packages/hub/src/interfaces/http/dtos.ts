@@ -346,15 +346,7 @@ export const PlayResolveQuery = t.Object({
   count: t.Optional(t.Literal('1')),
 })
 
-/**
- * `POST /hub/internal/showcase-by-authors` (members→hub S2S, HMAC — report dos
- * pais). `authorIds` = perfis dos filhos (o members garante a posse da conta).
- */
-export const ShowcaseByAuthorsBody = t.Object({
-  authorIds: t.Array(UUID, { minItems: 1, maxItems: 50 }),
-  from: t.String({ maxLength: 40 }),
-  to: t.String({ maxLength: 40 }),
-})
+
 
 // Perfil público kids: vitrine INTEIRA de UM autor (sem janela), com capa.
 export const ShowcaseByAuthorBody = t.Object({
@@ -363,14 +355,7 @@ export const ShowcaseByAuthorBody = t.Object({
   limit: t.Optional(t.Integer({ minimum: 1, maximum: 50 })),
 })
 
-/**
- * `POST /hub/internal/activity-by-authors` (members→hub S2S, HMAC — "uso por
- * ferramenta" do admin): participação agregada no Clube e no Mural por perfil.
- * Duplicados são aceitos (dedupe interno); teto 50, como as irmãs em lote.
- */
-export const ActivityByAuthorsBody = t.Object({
-  authorIds: t.Array(UUID, { minItems: 1, maxItems: 50 }),
-})
+
 
 /**
  * `POST /hub/internal/play-check` (members→hub S2S, HMAC — validação do REMIX):

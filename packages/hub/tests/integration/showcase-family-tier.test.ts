@@ -49,6 +49,8 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
     ctx.members.publicIdentities.set(id, { publicNickname: 'Sofia', publicProfileEnabled: false })
     return studentHeaders(id, {
       'x-internal-token': INTERNAL,
+      'x-auth-kids-context': 'student',
+      'x-auth-account-id': id,
       'x-auth-profile-name': 'Sofia',
       ...extra,
     })
@@ -133,11 +135,12 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
     expect((await publishStandalone(child(accountId))).status).toBe(200)
   })
 
-  test('a equipe (privileged) continua publicando', async () => {
+  test('a equipe não publica aula como aluno; a publicação livre de ensaio permanece própria', async () => {
     const staffId = randomUUID()
     ctx.members.withoutFullPlan.add(staffId)
     const headers = child(staffId, { 'x-auth-user-role': 'staff' })
-    expect((await publishLesson(headers)).status).toBe(200)
+    expect((await publishLesson(headers)).status).toBe(403)
+    expect((await publishStudio(headers)).status).toBe(403)
     expect((await publishStandalone(headers)).status).toBe(200)
   })
 

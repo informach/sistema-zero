@@ -13,12 +13,14 @@ import {
   type StaffRecipientDirectoryRecord,
 } from '@sistemazero/core/staff'
 import { SystemTeamBroadcastService } from '../../src/application/teacher-threads/system-team-broadcast.service'
+import type { BroadcastEligibilityReader } from '../../src/domain/conversations/broadcast-eligibility'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/conversations/conversation-delivery-lifecycle'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
 import type {
   PrepareSystemTeamBroadcast,
   SystemTeamBroadcastProfile,
 } from '../../src/domain/conversations/system-team-broadcast'
+import type { StaffRecipientDirectorySource } from '../../src/domain/ports/staff-recipient-directory.port'
 import type { SystemTeamBroadcastRepository } from '../../src/domain/ports/system-team-broadcast-repository.port'
 
 const base = Date.parse('2026-12-01T00:00:00Z')
@@ -64,6 +66,14 @@ function fixture() {
       profileIds: [profile.profileId],
     },
     repository: SystemTeamBroadcastRepository = {
+      prepared: async () => {
+        calls.push('prepared')
+        return command
+      },
+      deliveryAudience: async () => {
+        calls.push('audience')
+        return command.audience
+      },
       list: async () => {
         calls.push('list')
         return { items: [], nextCursor: null }
@@ -108,7 +118,7 @@ function fixture() {
         return proof(request)
       },
     },
-    directory = {
+    directory: StaffRecipientDirectorySource = {
       read: async (request: import('@sistemazero/core/staff').StaffRecipientDirectoryRequest) => {
         calls.push('directory')
         return {
@@ -137,7 +147,26 @@ function fixture() {
         }
       },
     },
-    service = new SystemTeamBroadcastService(authority, directory, lifecycle, repository, clock)
+    eligibility: BroadcastEligibilityReader = {
+      read: async (request) => {
+        calls.push('eligibility')
+        return {
+          source: 'members-broadcast-license-v1',
+          request,
+          records: request.profileIds.map((profileId) => ({ profileId, state: 'eligible' })),
+          checkedAt: clock().toISOString(),
+          validUntil: new Date(clock().getTime() + 2000).toISOString(),
+        }
+      },
+    },
+    service = new SystemTeamBroadcastService(
+      authority,
+      directory,
+      lifecycle,
+      repository,
+      clock,
+      eligibility,
+    )
   return {
     actor,
     command,
@@ -152,12 +181,121 @@ function fixture() {
     directory,
     lifecycle,
     service,
+    eligibility,
     calls,
     setTime: (value: number) => {
       time = value
     },
   }
 }
+test('preparação percorre o diretório inteiro, sela a seleção elegível e retoma sem ampliar a coorte', async () => {
+  const f = fixture(),
+    seed = f.records[0]
+  if (!seed?.profile) throw new Error('Perfil factual esperado')
+  const profileSeed = seed.profile,
+    records = Array.from({ length: 61 }, () => {
+      const profileId = randomUUID()
+      return { ...seed, profileId, profile: { ...profileSeed, profileId } }
+    }).sort((a, b) => a.profileId.localeCompare(b.profileId))
+  const last = records[60],
+    boundary = records[49]
+  if (!last || !boundary) throw new Error('Página esperada')
+  const excluded = last.profileId,
+    cursor = boundary.profileId,
+    searchCalls: string[] = []
+  let saved: PrepareSystemTeamBroadcast | null = null
+  const appended: string[][] = []
+  f.repository.prepared = async () => saved
+  f.repository.prepare = async (_authority, command) => {
+    saved = structuredClone(command)
+  }
+  f.repository.append = async (_directory, command) => {
+    appended.push([...command.profileIds])
+  }
+  f.directory.read = async (request) => {
+    const selected =
+      request.query.kind === 'select'
+        ? request.query.profileIds.map((profileId) => {
+            const row = records.find((row) => row.profileId === profileId)
+            if (!row) throw new Error('Seleção desconhecida')
+            return row
+          })
+        : request.query.after
+          ? records.slice(50)
+          : records.slice(0, 50)
+    if (request.query.kind === 'search') searchCalls.push(request.query.after ?? 'first')
+    const page = {
+      total: request.query.kind === 'select' ? selected.length : 61,
+      nextCursor: request.query.kind === 'search' && !request.query.after ? cursor : null,
+    }
+    return {
+      source: 'staff-recipient-directory-v1',
+      request,
+      operator: f.proof({ actor: f.actor, action: 'read' }),
+      records: selected,
+      page,
+      snapshotHash: sha256Hex(
+        canonicalStaffRecipientDirectorySnapshot({ records: selected, page }),
+      ),
+    }
+  }
+  f.eligibility.read = async (request) => ({
+    source: 'members-broadcast-license-v1',
+    request,
+    records: request.profileIds.map((profileId) => ({
+      profileId,
+      state: profileId === excluded ? 'license_ended' : 'eligible',
+    })),
+    checkedAt: f.clock().toISOString(),
+    validUntil: new Date(f.clock().getTime() + 2000).toISOString(),
+  })
+  f.repository.detail = async () => ({
+    id: f.command.id,
+    authorId: f.actor.userId,
+    authorName: f.command.authorName,
+    title: f.command.title,
+    audience: f.command.audience,
+    state: 'draft',
+    createdAt: f.clock().toISOString(),
+    confirmedAt: null,
+    cancelledAt: null,
+    isAuthor: true,
+    recipients: 60,
+    pending: 60,
+    delivered: 0,
+    cancelled: 0,
+    read: 0,
+    preparation: { expectedRecipients: 60, complete: true },
+    body: f.command.body,
+    manifestHash: 'a'.repeat(64),
+    items: [],
+    matchingRecipients: 60,
+    nextCursor: null,
+  })
+  const input = {
+    id: f.command.id,
+    title: f.command.title,
+    body: f.command.body,
+    audience: f.command.audience,
+  }
+  await f.service.prepareAudience(f.actor, input, f.command.authorName)
+  const sealed = await f.repository.prepared(
+    f.proof({ actor: f.actor, action: 'manage' }),
+    f.command.id,
+  )
+  expect(sealed?.selection?.profileIds).toEqual(
+    records
+      .filter((row) => row.profileId !== excluded)
+      .map((row) => row.profileId)
+      .sort(),
+  )
+  expect(appended.map((ids) => ids.length)).toEqual([50, 10])
+  expect(searchCalls).toEqual(['first', cursor])
+  await f.service.prepareAudience(f.actor, input, 'Nome alterado depois do aceite')
+  expect(searchCalls).toEqual(['first', cursor])
+  expect(appended.slice(2)).toEqual(appended.slice(0, 2))
+  expect(sealed?.authorName).toBe(f.command.authorName)
+})
 test('comandos estritos recusam autoridade/origem extras e lote inválido antes das fontes', async () => {
   const f = fixture()
   for (const input of [
@@ -194,6 +332,7 @@ test('própria sessão/ação atual precede armazenamento; resposta de outro ope
       f.lifecycle,
       f.repository,
       f.clock,
+      f.eligibility,
     )
   await expect(swapped.prepare(f.actor, f.command)).rejects.toBeInstanceOf(
     StaffConversationAuthorityUnavailableError,
@@ -204,6 +343,7 @@ test('própria sessão/ação atual precede armazenamento; resposta de outro ope
     f.lifecycle,
     f.repository,
     f.clock,
+    f.eligibility,
   )
   await expect(
     denied.confirm(f.actor, {
@@ -239,6 +379,7 @@ test('comando e ator são capturados antes da rede; mutação externa não muda 
         },
       },
       f.clock,
+      f.eligibility,
     ),
     work = service.prepare(f.actor, f.command)
   await entered.promise
@@ -273,6 +414,7 @@ test('diretório atual é correlacionado com seleção/operador e nunca vira fal
       f.lifecycle,
       f.repository,
       f.clock,
+      f.eligibility,
     )
   await expect(
     service.appendSelected(f.actor, {
@@ -286,20 +428,21 @@ test('diretório atual é correlacionado com seleção/operador e nunca vira fal
     broadcastId: f.command.id,
     profileIds: [f.profile.profileId],
   })
-  expect(f.calls).toEqual(['directory', 'append'])
+  expect(f.calls).toEqual(['directory', 'authority', 'prepared', 'eligibility', 'append'])
 })
 test('worker lê propósito persistido e fonte factual antes da transação, sem consultar sessão da equipe', async () => {
   const f = fixture()
   expect(await f.service.deliverNext()).toEqual([
     { profileId: f.profile.profileId, status: 'delivered', reason: null },
   ])
-  expect(f.calls).toEqual(['pending', 'lifecycle', 'deliver'])
+  expect(f.calls).toEqual(['pending', 'lifecycle', 'audience', 'eligibility', 'deliver'])
   const empty = new SystemTeamBroadcastService(
     f.authority,
     f.directory,
     f.lifecycle,
     { ...f.repository, pending: async () => null },
     f.clock,
+    f.eligibility,
   )
   f.calls.length = 0
   expect(await empty.deliverNext()).toEqual([])
@@ -317,6 +460,7 @@ test('falha factual preserva a pendência; expiração ao retornar não é repor
       },
       f.repository,
       f.clock,
+      f.eligibility,
     )
   await expect(unavailable.deliverNext()).rejects.toBeInstanceOf(
     ConversationDeliveryLifecycleUnavailableError,
@@ -334,6 +478,7 @@ test('falha factual preserva a pendência; expiração ao retornar não é repor
       },
     },
     f.clock,
+    f.eligibility,
   )
   await expect(expired.deliverNext()).rejects.toBeInstanceOf(
     ConversationDeliveryLifecycleUnavailableError,
@@ -385,6 +530,7 @@ test('consulta captura filtro antes da rede e conserva prazo até o retorno', as
         },
       },
       f.clock,
+      f.eligibility,
     ),
     work = service.list(f.actor, query)
   await entered.promise
@@ -405,6 +551,7 @@ test('consulta captura filtro antes da rede e conserva prazo até o retorno', as
       },
     },
     f.clock,
+    f.eligibility,
   )
   await expect(expired.list(f.actor)).rejects.toBeInstanceOf(
     StaffConversationAuthorityUnavailableError,

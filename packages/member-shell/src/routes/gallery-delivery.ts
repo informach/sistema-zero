@@ -10,7 +10,8 @@ import { assetFromJson } from '@sistemazero/pinta/assets'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
-import type { CallOpts, GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
+import { readLearningDeliverySession } from '../server/learning-delivery-session'
 import { r2CopyObjectUgc, r2PresignGetUgc, r2ReadCreationJson } from '../server/r2'
 import type { SessionModule } from '../server/session'
 
@@ -42,12 +43,14 @@ const Input = z
   .strict()
 const record = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
+class GalleryDeliveryValidationError extends Error {}
 
 export function createGalleryDeliveryRoutes(
-  session: Pick<SessionModule, 'getSession'>,
+  session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>,
   gateway: {
     gatewayFetch: (path: string, opts: CallOpts) => Promise<GatewayResponse<GalleryDeliveryPlan>>
     gatewayFetchHmac: (path: string, opts: CallOpts) => Promise<GatewayResponse>
+    refreshSession: GatewayModule['refreshSession']
   },
   storage: {
     copy: typeof r2CopyObjectUgc
@@ -63,12 +66,13 @@ export function createGalleryDeliveryRoutes(
       const owned = <Value>(operation: () => Promise<Value>) =>
         awaitWithSignal(operation, request.signal)
       const execute = async () => {
-        const user = await owned(() => session.getSession())
-        if (!user)
+        const current = await owned(() => readLearningDeliverySession(session, gateway))
+        if (current.state !== 'resolved')
           return NextResponse.json(
-            { error: { code: 'UNAUTHORIZED', message: 'Sessão expirada.' } },
-            { status: 401 },
+            { error: { code: current.code, message: current.message } },
+            { status: current.status, headers: { 'Cache-Control': 'private, no-store' } },
           )
+        const { user, actor } = current
         if (user.status !== 'active' || isReadonlyImpersonation(user))
           return NextResponse.json(
             { error: { code: 'FORBIDDEN', message: 'Não é possível enviar nesta sessão.' } },
@@ -116,7 +120,7 @@ export function createGalleryDeliveryRoutes(
         if (plan.completed) return NextResponse.json(plan.result)
         try {
           if (!GalleryCopyGenerationSchema.safeParse(plan.copyGeneration).success)
-            throw new Error('A tentativa de cópia da galeria é inválida.')
+            throw new GalleryDeliveryValidationError('A tentativa de cópia da galeria é inválida.')
           let cursor = 0
           const copies = plan.copies
           async function worker() {
@@ -131,19 +135,20 @@ export function createGalleryDeliveryRoutes(
           let pythonItem: GallerySubmissionItem | undefined
           for (const item of plan.snapshot.items) {
             const source = plan.copies.find((copy) => copy.destination === item.storageKey)
-            if (!source) throw new Error('Referência do envio indisponível.')
+            if (!source)
+              throw new GalleryDeliveryValidationError('Referência do envio indisponível.')
             // O desenho causal escolhido pelo hash só segue com ESSE hash, conferido nos bytes
             // da cópia; um plano que perdeu ou trocou o hash nunca chega à confirmação.
             const chosen = parsed.data.items.find((selected) => selected.itemId === item.itemId)
             if (!chosen || chosen.causalSha256 !== item.causalSha256)
-              throw new Error(
+              throw new GalleryDeliveryValidationError(
                 'O envio não corresponde aos desenhos escolhidos. Atualize a galeria.',
               )
             const sourceJson = await owned(() => storage.read(item.storageKey, item.causalSha256))
             if (plan.snapshot.tool === 'pinta') {
               const asset = assetFromJson(JSON.stringify(sourceJson)).asset
               if (!asset || asset.id !== item.itemId)
-                throw new Error(
+                throw new GalleryDeliveryValidationError(
                   'Um desenho não pôde ser aberto. Abra o Pinta, salve novamente e atualize a galeria.',
                 )
             } else {
@@ -157,11 +162,13 @@ export function createGalleryDeliveryRoutes(
                 !record(full) ||
                 !(record(full.files) || (full.kind === 'pro' && record(full.tree)))
               )
-                throw new Error('O projeto não pôde ser aberto. Salve novamente no Estúdio.')
+                throw new GalleryDeliveryValidationError(
+                  'O projeto não pôde ser aberto. Salve novamente no Estúdio.',
+                )
               if (full.programmingLanguage === 'python') {
                 const document = StudioProjectDocumentSchema.safeParse(full)
                 if (!document.success || document.data.id !== item.itemId)
-                  throw new Error(
+                  throw new GalleryDeliveryValidationError(
                     'Este projeto Python é diferente do que foi escolhido. Salve novamente no Estúdio.',
                   )
                 pythonItem = item
@@ -170,12 +177,17 @@ export function createGalleryDeliveryRoutes(
               const { assets: _assets, ...withoutAssets } = full
               program = withoutAssets
               if (JSON.stringify(program).length > 1_500_000)
-                throw new Error('O programa deste projeto passa do limite do envio.')
+                throw new GalleryDeliveryValidationError(
+                  'O programa deste projeto passa do limite do envio.',
+                )
             }
           }
           if (pythonItem) {
             const sign = storage.sign
-            if (!sign) throw new Error('A leitura da cópia Python está indisponível agora.')
+            if (!sign)
+              throw new GalleryDeliveryValidationError(
+                'A leitura da cópia Python está indisponível agora.',
+              )
             const item = pythonItem
             program = GalleryStudioSourceSchema.parse({
               format: 'sz-studio-gallery-source',
@@ -199,11 +211,7 @@ export function createGalleryDeliveryRoutes(
               method: 'POST',
               signal: request.signal,
               body: {
-                actor: {
-                  userId: user.id,
-                  accountId: user.activeProfile?.accountId ?? user.id,
-                  privileged: ['superadmin', 'admin', 'staff'].includes(user.role),
-                },
+                actor,
                 input: parsed.data,
                 copyGeneration: plan.copyGeneration,
                 projectForChecks: program,
@@ -222,7 +230,7 @@ export function createGalleryDeliveryRoutes(
               error: {
                 code: 'GALLERY_DELIVERY_FAILED',
                 message:
-                  cause instanceof Error
+                  cause instanceof GalleryDeliveryValidationError
                     ? cause.message
                     : 'Não foi possível enviar. Suas criações continuam na galeria; tente novamente.',
               },

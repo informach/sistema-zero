@@ -1,3 +1,4 @@
+import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 import { type InstitutionGrade, WALL_MODERATION_SOURCES } from '@sistemazero/core/institutions'
 
 /**
@@ -26,6 +27,8 @@ export type ThreadStudioMeta =
 
 /** Tópico (postagem) de um canal. `body` é Markdown. */
 export interface Thread {
+  authorSubject?: HubSubjectSnapshot | null
+  viewerOwns?: boolean
   id: string
   version: number
   channelId: string
@@ -72,6 +75,8 @@ export interface Thread {
 
 /** Comentário (resposta) de um tópico. */
 export interface Comment {
+  authorSubject?: HubSubjectSnapshot | null
+  viewerOwns?: boolean
   id: string
   version: number
   threadId: string

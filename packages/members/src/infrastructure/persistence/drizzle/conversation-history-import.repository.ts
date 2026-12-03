@@ -43,6 +43,20 @@ import {
 } from './schema'
 import { sqlFailureMatches } from './transient-sql-failure'
 
+/** Translate known integrity failures before the enclosing private boundary removes SQL details. */
+async function withImportConflict<T>(operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation()
+  } catch (cause) {
+    if (
+      cause instanceof LearningConflictError ||
+      sqlFailureMatches(cause, ['23505', '23503', '23514', '22001', '22003'])
+    )
+      throw new ConversationHistoryImportConflictError()
+    throw cause
+  }
+}
+
 /** One reviewed item, atomically. No dual writer, grants, XP or operational activation. */
 export class DrizzleConversationHistoryImportRepository
   implements ConversationHistoryImportRepository
@@ -66,13 +80,13 @@ export class DrizzleConversationHistoryImportRepository
       record.profile?.recordCreatorAccountId,
       record.creation?.creatorAccountId,
     ].filter((id): id is string => id !== undefined)
-    try {
-      return await withConversationHistoryAuthority(
-        this.db,
-        inspection.operator,
-        this.clock,
-        true,
-        async (tx, authority, at) => {
+    return await withConversationHistoryAuthority(
+      this.db,
+      inspection.operator,
+      this.clock,
+      true,
+      (tx, authority, at) =>
+        withImportConflict(async () => {
           await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`history-import-op:${command.id}`},0))`,
           )
@@ -82,7 +96,7 @@ export class DrizzleConversationHistoryImportRepository
             if (
               previous.row.actorId !== authority.request.actor.userId ||
               previous.row.requestHash !== requestHash ||
-              stableJson(previous.command) !== stableJson(command)
+              (!previous.erased && stableJson(previous.command) !== stableJson(command))
             )
               throw new ConversationHistoryImportConflictError()
             source.assertCurrent()
@@ -269,16 +283,8 @@ export class DrizzleConversationHistoryImportRepository
           source.assertCurrent()
           assertConversationHistoryBackupRetained(backup, this.clock())
           return conversationHistoryImportReceipt(stored, 'recorded')
-        },
-        accounts,
-      )
-    } catch (cause) {
-      if (
-        cause instanceof LearningConflictError ||
-        sqlFailureMatches(cause, ['23505', '23503', '23514', '22001', '22003'])
-      )
-        throw new ConversationHistoryImportConflictError()
-      throw cause
-    }
+        }),
+      accounts,
+    )
   }
 }

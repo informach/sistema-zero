@@ -1,3 +1,4 @@
+import {z} from 'zod'
 import { NextResponse } from 'next/server'
 import { forwardUpstream } from '@/server/forward'
 import { commentAction } from '@/server/hub'
@@ -11,10 +12,8 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string; ac
   }
   // O motivo OPCIONAL que a pessoa lê em Avisos da equipe (lote 7), como na rota do tópico.
   const raw = await req.json().catch(() => null)
-  const reason =
-    raw && typeof (raw as { reason?: unknown }).reason === 'string'
-      ? (raw as { reason: string }).reason.trim().slice(0, 1000) || undefined
-      : undefined
-  const { status, body } = await commentAction(id, action, reason)
+  const parsed=z.strictObject({reason:z.string().trim().max(1000).optional(),operationId:z.string().uuid().optional()}).safeParse(raw??{})
+  if(!parsed.success)return NextResponse.json({error:{code:'INVALID_INPUT'}},{status:400})
+  const { status, body } = await commentAction(id, action, parsed.data.reason, parsed.data.operationId)
   return forwardUpstream({ status, body })
 }

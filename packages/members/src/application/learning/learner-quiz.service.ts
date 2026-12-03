@@ -24,7 +24,7 @@ export interface CheckLearnerQuiz {
   questionId?: string
 }
 
-/** Server-authorized lesson, server grading and one concrete study window. Reward delivery is a separate effect. */
+/** Correção do servidor e uma janela concreta; tentativa e prêmio compartilham a transação. */
 export class LearnerQuizService {
   constructor(
     private readonly deps: {
@@ -83,6 +83,7 @@ export class LearnerQuizService {
       )
     return {
       ...grade,
+      award: receipt.award,
       state: receipt.state,
       attemptsCount: receipt.summary.attemptsCount,
       retryAvailableAt: formative

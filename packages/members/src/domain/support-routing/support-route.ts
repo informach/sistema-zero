@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto'
 import { DomainError } from '@sistemazero/core/errors'
+import {
+  ConversationDeliveryLifecycleRecordSchema,
+  LearnerStorageIdentitySchema,
+} from '@sistemazero/core/learning-identity'
 import type {
   HelpErrorCode,
   HelpOrigin,
@@ -9,6 +13,7 @@ import type {
   HelpRoutingDecision,
   PedagogicalPurpose,
 } from '@sistemazero/core/support-routing'
+import { z } from 'zod'
 import type { CourseAudience } from '../course/course'
 import { deterministicSourceId } from '../gamification/source-id'
 import type {
@@ -101,8 +106,29 @@ function canonicalOrigin(origin: HelpOrigin) {
   }
 }
 
+/** Fatos imutáveis aceitos no pedido; não guarda SID ou reaproveita uma autorização vencida. */
+export const HelpAcceptedLearningSourceSchema = z
+  .strictObject({
+    version: z.literal('learning_conversation_v1'),
+    identity: LearnerStorageIdentitySchema,
+    profileSnapshot: ConversationDeliveryLifecycleRecordSchema.shape.profile.unwrap(),
+  })
+  .superRefine((value, ctx) => {
+    if (
+      value.identity.profileId !== value.profileSnapshot.profileId ||
+      value.identity.creatorAccountSnapshotId !== value.profileSnapshot.creatorAccountSnapshotId ||
+      value.profileSnapshot.status !== 'active' ||
+      value.profileSnapshot.admissionState !== 'ready'
+    )
+      ctx.addIssue({ code: 'custom', message: 'A origem aceita não corresponde ao perfil atual.' })
+  })
+  .readonly()
+export type HelpAcceptedLearningSource = z.infer<typeof HelpAcceptedLearningSourceSchema>
+
 /** Como o recado é gravado, montado no servidor a partir da origem conferida. */
 export type HelpDelivery = Readonly<{
+  /** Ausente apenas em dados históricos; o escritor nativo não adivinha a proveniência. */
+  learningSource?: HelpAcceptedLearningSource | null
   audience: CourseAudience
   contextType: Extract<TeacherThreadContext, 'lesson_section' | 'general'>
   contextRef: string | null
@@ -162,4 +188,10 @@ export function applicableDecision(decision: HelpRoutingDecision): ApplicableDec
   if (decision.kind === 'route_pending') return { kind: 'pending', reason: decision.reason }
   if (decision.owner.kind === 'platform') return { kind: 'deliver', decision }
   return { kind: 'pending', reason: 'principal_required' }
+}
+
+/** Retry backoff only; never extends the authorization or creates a delivery lease. */
+export function nextDeliveryAttempt(now: Date, attempts: number): Date {
+  const delay = Math.min(6 * 60 * 60_000, 60_000 * 2 ** Math.max(0, attempts - 1))
+  return new Date(now.getTime() + delay)
 }

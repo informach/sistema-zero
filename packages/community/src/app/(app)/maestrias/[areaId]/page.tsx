@@ -1,4 +1,6 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { MasterySubmission } from '@sistemazero/member-shell/components/mastery-submission'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { creatorMasteryProgress } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { notFound } from 'next/navigation'
 import {
@@ -16,11 +18,17 @@ export const dynamic = 'force-dynamic'
  * conquista cada nível e os três níveis em cartões (o atual já aberto), com a entrega do projeto.
  */
 export default async function MasteryPage({ params }: { params: Promise<{ areaId: string }> }) {
+  const collection = await shell.members.listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const { areaId } = await params
   const [result, catalog, mine, evidence, gamification] = await Promise.all([
     shell.members.getCreatorMasteriesReadonly().catch(() => null),
     shell.members.listCatalog().catch(() => null),
-    shell.members.listMyCourses().catch(() => null),
+    Promise.resolve(collection),
     shell.members.getCreatorMasteryEvidenceReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
   ])
@@ -58,7 +66,7 @@ export default async function MasteryPage({ params }: { params: Promise<{ areaId
         <AdultMasteryArea
           area={area}
           catalog={catalog?.status === 200 ? catalog.body.courses : []}
-          mine={mine?.status === 200 ? mine.body.courses : []}
+          mine={mine?.status === 200 ? nativeCourses : []}
           view={view}
           submission={(level) => (
             <MasterySubmission

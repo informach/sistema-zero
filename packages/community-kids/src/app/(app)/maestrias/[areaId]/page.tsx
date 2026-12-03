@@ -1,4 +1,6 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { MasterySubmission } from '@sistemazero/member-shell/components/mastery-submission'
+import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import {
   creatorMasteryEntryNote,
   creatorPostHref,
@@ -22,13 +24,19 @@ import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 export default async function MasteryPage({ params }: { params: Promise<{ areaId: string }> }) {
+  const collection = await listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="kids" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const { areaId } = await params
   const [result, catalog, evidence, mineRes, gamification] = await Promise.all([
     shell.members.getCreatorMasteriesReadonly().catch(() => null),
     shell.members.listCatalog().catch(() => null),
     shell.members.getCreatorMasteryEvidenceReadonly().catch(() => null),
     // As aulas feitas de cada curso vêm de "Meus cursos"; sem elas o cartão só perde a barra.
-    listMyCourses().catch(() => null),
+    Promise.resolve(collection),
     getGamificationReadonly().catch(() => null),
   ])
   if (result?.status !== 200)
@@ -83,7 +91,7 @@ export default async function MasteryPage({ params }: { params: Promise<{ areaId
         <KidsMasteryArea
           area={area}
           catalog={catalog?.status === 200 ? catalog.body.courses : []}
-          mine={mineRes?.status === 200 ? (mineRes.body?.courses ?? []) : []}
+          mine={mineRes?.status === 200 ? nativeCourses : []}
           view={view}
           submission={(level) => (
             <MasterySubmission

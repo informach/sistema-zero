@@ -1,11 +1,11 @@
+import type { MyCourseView, NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import { type ParentPurpose, parentPurpose } from '@/lib/guide'
 import type { ProfileAllowance } from '@/lib/profile-allowance'
-import type { MyCourseView } from '@/lib/types'
 
 /** A leitura de "meus cursos para pais" (`listParentCourses`); `null` = a chamada falhou. */
 export type ParentCoursesRead = {
   status: number
-  body?: { courses?: MyCourseView[] } | null
+  body?: NativeCourseCollectionView | null
 } | null
 
 /**
@@ -27,8 +27,9 @@ export function resolveParentArea(input: {
   allowance: ProfileAllowance
   parentCourses: ParentCoursesRead
 }): ParentArea {
-  const lidos = input.parentCourses?.status === 200
-  const courses = lidos ? (input.parentCourses?.body?.courses ?? []) : []
+  const body = input.parentCourses?.status === 200 ? input.parentCourses.body : null
+  const lidos = body?.viewMode === 'study'
+  const courses = body?.viewMode === 'study' ? body.courses : []
   if (!input.profilesCount) {
     if (input.allowance.kind === 'unavailable') return { tela: 'indisponivel' }
     if (input.allowance.kind === 'none') {

@@ -68,8 +68,24 @@ export async function readActiveEntitlements(
   userId: string,
   now: Date,
 ) {
-  const rows = await db.select().from(entitlements).where(activePredicate(userId, now))
+  const rows = await activeEntitlementQuery(db, userId, now)
   return rows.map(fromRow)
+}
+
+/** A decisão transacional consome as próprias linhas travadas, sem releitura de outro snapshot. */
+export async function readActiveEntitlementsForReservation(
+  tx: Parameters<Parameters<Database['transaction']>[0]>[0],
+  userId: string,
+  now: Date,
+) {
+  const rows = await activeEntitlementQuery(tx, userId, now)
+    .orderBy(asc(entitlements.id))
+    .for('share')
+  return rows.map(fromRow)
+}
+
+function activeEntitlementQuery(db: Pick<Database, 'select'>, userId: string, now: Date) {
+  return db.select().from(entitlements).where(activePredicate(userId, now))
 }
 
 /** Matrícula ativa = `status='active'` E (vitalícia OU dentro da validade). */

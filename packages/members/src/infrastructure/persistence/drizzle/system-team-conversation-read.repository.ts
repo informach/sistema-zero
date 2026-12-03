@@ -1,4 +1,3 @@
-import { ForbiddenError } from '@sistemazero/core/http'
 import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
 import { asc, inArray, sql } from 'drizzle-orm'
 import {
@@ -12,11 +11,12 @@ import {
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { SystemTeamConversationReadRepository } from '../../../domain/ports/system-team-conversation-read-repository.port'
+import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
 import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
-import { assertConversationHistoryImported } from './conversation-history-import-fence'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
-  accountDeletionFences,
   learningConversations as conversations,
   learningConversationMessages as messages,
   learningConversationStaffReads as reads,
@@ -89,18 +89,14 @@ export class DrizzleSystemTeamConversationReadRepository
           })
         }
         current.assertCurrent()
-        const fences = await tx
-          .select()
-          .from(accountDeletionFences)
-          .where(
-            inArray(accountDeletionFences.accountId, [
-              staffId,
-              ...initial
-                .filter((row) => row.subjectKind === 'adult_account')
-                .map((row) => row.subjectId),
-            ]),
-          )
-        if (fences.length) throw new ForbiddenError('Esta conta foi excluída.')
+        for (const id of new Set([
+          staffId,
+          ...initial
+            .filter((row) => row.subjectKind === 'adult_account')
+            .map((row) => row.subjectId),
+        ]))
+          await assertAdultNamespaceOpen(tx, id)
+        await assertCanonicalConversationSource(tx)
         current.assertCurrent()
         const locked = await tx
           .select()
@@ -116,7 +112,6 @@ export class DrizzleSystemTeamConversationReadRepository
             throw new LearningConflictError()
         }
         current.assertCurrent()
-        await assertConversationHistoryImported(tx)
         const result: Array<{ id: string; readSequence: number; changed: boolean }> = []
         for (const row of locked) {
           const item = selected.get(row.id)
@@ -159,7 +154,7 @@ export class DrizzleSystemTeamConversationReadRepository
       })
     } catch (cause) {
       if (transientSqlFailure(cause)) throw new StaffConversationAuthorityUnavailableError()
-      throw cause
+      return withPrivateLearningStorage(() => Promise.reject(cause))
     }
   }
 }

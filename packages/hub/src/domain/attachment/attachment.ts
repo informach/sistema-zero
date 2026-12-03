@@ -1,3 +1,4 @@
+import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 export type AttachmentKind = 'image' | 'pdf' | 'document' | 'audio' | 'video'
 export type AttachmentStatus = 'pending_upload' | 'ready'
 
@@ -8,6 +9,7 @@ export type AttachmentStatus = 'pending_upload' | 'ready'
  * conteúdo (tópico/comentário) é submetido e o anexo é vinculado.
  */
 export interface Attachment {
+  ownerSubject?:HubSubjectSnapshot|null
   id: string
   ownerId: string
   threadId: string | null

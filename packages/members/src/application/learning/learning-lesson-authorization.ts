@@ -1,0 +1,204 @@
+import type { AccessAction, AccessDecision } from '@sistemazero/core/access-rights'
+import type { CommerceAccessSource } from '@sistemazero/core/commerce'
+import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
+import {
+  type LearningStorageContext,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
+import { type Course, isCourseAccessible, type LessonWithContent } from '../../domain/course/course'
+import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
+import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type { LearningLiveLessonReader } from '../../domain/ports/learning-live-lesson-reader.port'
+import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
+import type { CheckAccessService } from '../access/check-access.service'
+import type { AccessDecisionService } from '../access-rights/access-decision.service'
+import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
+import type { LearningOwnIdentityService } from './learning-own-identity.service'
+import type { LearningStorageProvider } from './learning-storage-provider'
+
+export interface LearningExecutionActor {
+  userId: string
+  accountId: string
+  privileged: boolean
+  regularSessionId?: string
+  parentSessionId?: string
+  sessionExpiresAt?: string
+}
+
+export interface AuthorizedLearningLesson {
+  context: LearningStorageContext
+  lesson: LessonWithContent
+  course: Course
+  privileged: boolean
+  /** Existing enrollment reference only; a positive grant is never a fictional enrollment. */
+  commerceAccessSource: CommerceAccessSource | null
+  assertCurrent(): number
+}
+
+/** Commercial authority and storage provenance remain separate even when A paid and B authorized. */
+export class LearningLessonAuthorization {
+  constructor(
+    private readonly deps: {
+      courses: CourseRepository
+      legacy: Pick<CheckAccessService, 'requireById'>
+      recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
+      decisions: Pick<AccessDecisionService, 'decide'>
+      journey: Pick<KidsJourneyQueryService, 'courseState'>
+      live: LearningLiveLessonReader
+      preview: StaffLearningPreviewAuthority
+      clock: () => Date
+      own: Pick<LearningOwnIdentityService, 'resolve'>
+    },
+  ) {}
+
+  async lesson(
+    actorInput: LearningExecutionActor,
+    provider: LearningStorageProvider,
+    lessonInput: string,
+    action: AccessAction = 'read',
+    expectedCourseSlug?: string,
+  ): Promise<AuthorizedLearningLesson> {
+    const actor = {
+        ...actorInput,
+        userId: IdentityUuidSchema.parse(actorInput.userId),
+        accountId: IdentityUuidSchema.parse(actorInput.accountId),
+      },
+      lessonId = IdentityUuidSchema.parse(lessonInput),
+      lesson = await this.deps.courses.findLessonWithContent(lessonId)
+    if (!lesson?.isPublished) throw new LessonNotFoundError()
+    const course = await this.deps.courses.findCourseById(lesson.courseId)
+    if (
+      !course ||
+      !isCourseAccessible(course.status) ||
+      (expectedCourseSlug !== undefined && course.slug !== expectedCourseSlug)
+    )
+      throw new LessonNotFoundError()
+    const own = await this.deps.own.resolve({ actor, storage: provider }),
+      context = own.context,
+      window = captureLearningStorageWindow(context, this.deps.clock)
+    actor.privileged = own.role !== null && isTeamRole(own.role)
+    own.assertCurrent()
+    const subjectId =
+      context.kind === 'adult_account' ? context.accountId : context.scope.identity.profileId
+    if (subjectId !== actor.userId) throw new LearningIdentityUnavailableError()
+    let commerceAccessSource: AuthorizedLearningLesson['commerceAccessSource'] = null
+    let grantDeadline = Infinity
+    if (context.kind === 'adult_account') {
+      if (actor.accountId !== context.accountId) throw new AccessDeniedError()
+      // Staff sees content only. Preview creates no fictional enrollment or learner license.
+      if (!actor.privileged) {
+        if (course.modality === 'live') throw new AccessDeniedError()
+        if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
+        if (course.audience === 'kids' && !isParentsCourse(course)) throw new AccessDeniedError()
+        const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
+          context.accountId,
+          course.id,
+          actor.privileged,
+          subjectId,
+          { lessonId },
+        )
+        if (currentCourse.id !== course.id || currentCourse.version !== course.version)
+          throw new LearningIdentityUnavailableError()
+        const source = entitlement.toSnapshot()
+        grantDeadline = source.expiresAt?.getTime() ?? Infinity
+        commerceAccessSource = {
+          entitlementId: source.id,
+          sourceKind: source.sourceKind,
+          sourceId: source.sourceId,
+          subscriptionId: source.subscriptionId,
+        }
+      } else {
+        const sid = IdentityUuidSchema.safeParse(actor.regularSessionId)
+        if (!sid.success) throw new ForbiddenError('Entre novamente na sessão própria da equipe.')
+        const proof = await this.deps.preview.read({
+          purpose: 'learning_preview',
+          actor: { userId: actor.userId, sessionId: sid.data },
+          target: { kind: 'lesson', lessonId },
+        })
+        if (proof.state !== 'resolved')
+          throw new ForbiddenError('A prévia exige uma sessão atual da equipe.')
+        if (
+          proof.request.actor.userId !== actor.userId ||
+          proof.request.actor.sessionId !== sid.data ||
+          proof.request.target.kind !== 'lesson' ||
+          proof.request.target.lessonId !== lessonId ||
+          Date.parse(proof.checkedAt) > window.assertCurrent()
+        )
+          throw new LearningIdentityUnavailableError()
+        grantDeadline = Date.parse(proof.validUntil)
+      }
+    } else {
+      if (
+        actor.privileged ||
+        actor.accountId !== context.scope.actor.userId ||
+        course.audience !== 'kids' ||
+        isParentsCourse(course)
+      )
+        throw new AccessDeniedError()
+      if (course.modality === 'recorded') {
+        // A regra vigente é V1 com comparação em sombra. A origem vem do Auth,
+        // separada do criador histórico e do responsável que autorizou esta Study.
+        const access = await this.deps.recorded.read(context, course, action),
+          source = access.entitlement.toSnapshot()
+        access.assertCurrent()
+        grantDeadline = Math.min(grantDeadline, Date.parse(access.validUntil))
+        commerceAccessSource = {
+          entitlementId: source.id,
+          sourceKind: source.sourceKind,
+          sourceId: source.sourceId,
+          subscriptionId: source.subscriptionId,
+        }
+      } else {
+        const decision: AccessDecision = await this.deps.decisions.decide(
+          context.scope.verifiedActor,
+          { profileId: subjectId, resource: { kind: 'course', courseId: course.id }, action },
+        )
+        window.assertCurrent()
+        if (decision.status === 'temporarily_unavailable')
+          throw new LearningIdentityUnavailableError()
+        if (decision.status !== 'allowed') throw new AccessDeniedError()
+        if (decision.authorizationVersion !== context.scope.authorizationVersion)
+          throw new LearningIdentityUnavailableError()
+        grantDeadline = Math.min(grantDeadline, Date.parse(decision.validUntil))
+        // A licença do curso não substitui a vaga efetiva na ocorrência desta aula.
+        const open = await this.deps.live.open({
+            profileId: subjectId,
+            courseId: course.id,
+            now: new Date(window.assertCurrent()),
+          }),
+          seat = open.find((item) => item.lessonId === lesson.id)
+        if (!seat) throw new AccessDeniedError()
+        grantDeadline = Math.min(grantDeadline, seat.endsAt.getTime())
+      }
+    }
+    const assertCurrent = () => {
+      own.assertCurrent()
+      const at = window.assertCurrent()
+      if ((!Number.isFinite(grantDeadline) && grantDeadline !== Infinity) || at >= grantDeadline)
+        throw new LearningIdentityUnavailableError()
+      return at
+    }
+    assertCurrent()
+    const qualified = LearningStorageContextSchema.parse({
+      ...window.context,
+      executionWindow: {
+        checkedAt: window.started.toISOString(),
+        validUntil: new Date(Math.min(window.deadline, grantDeadline)).toISOString(),
+      },
+    })
+    return {
+      context: qualified,
+      lesson,
+      course,
+      commerceAccessSource,
+      privileged: actor.privileged,
+      assertCurrent,
+    }
+  }
+}
