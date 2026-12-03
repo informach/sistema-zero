@@ -64,6 +64,23 @@ const codeOf = async (work: () => unknown) => {
 }
 
 describe('adaptador do Mundo 3D', () => {
+  test('pausar cancela a ferramenta ainda não enviada e não a usa ao retomar', async () => {
+    const { adapter, window } = await attached()
+    try {
+      window.key('KeyE', 'keydown')
+      window.api.pause()
+      await settle()
+      expect(adapter.collectInput(1).some((input) => input.action === 'quebrar')).toBe(false)
+      window.api.resume()
+      await settle()
+      expect(adapter.collectInput(2).some((input) => input.action === 'quebrar')).toBe(false)
+      window.key('KeyE', 'keydown')
+      expect(adapter.collectInput(3).some((input) => input.action === 'quebrar')).toBe(true)
+    } finally {
+      adapter.detach()
+    }
+  })
+
   test('declara o motor, as unidades e os eixos: 1 metro por unidade, y para cima, origem no centro', async () => {
     const { adapter } = await attached()
     expect(adapter.engineId).toBe('world-3d')

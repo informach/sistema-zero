@@ -587,6 +587,125 @@ describe('Mundo 3D · adaptador fino com o kernel qualificado', () => {
 })
 
 describe('Mundo 3D · mundo publicado imutável', () => {
+  test('troca de revisão preservando a sala antiga: a sala da revisão 1 segue enquanto a da 2 abre', async () => {
+    const { kernel, rules, map } = await setup('cooperative')
+    const otherSource = WORLD_3D_SOLO_SOURCE.replace(
+      'SZWorld3D.placeThing("pedras", 7, -7);',
+      'SZWorld3D.placeThing("pedras", 9, -9);',
+    )
+    expect(otherSource).not.toBe(WORLD_3D_SOLO_SOURCE)
+    const mapBefore = JSON.stringify(map)
+    const old = await open('cooperative', { simulationId: 'a0000000-0000-4000-8000-0000000038c1' })
+    let fresh: World3dRoom | null = null
+    try {
+      await loadedAll(old)
+      await old.step(3)
+      old.seat(1).window.key('KeyD', 'keydown')
+      await old.step(5)
+      // A revisão 2 é publicada e uma sala nova abre com ela, com a sala antiga ainda andando.
+      const newer = await photographWorld(otherSource)
+      const revised = await compileWorld3dRules('cooperative', kernel.hash, newer, otherSource)
+      expect(revised.map.terrainHash).not.toBe(map.terrainHash)
+      fresh = await openWorld3dAdapterRoom({
+        rules: revised.rules,
+        map: revised.map,
+        kernel,
+        simulationId: 'a0000000-0000-4000-8000-0000000038c2',
+        windows: () => createKitWindow({ source: otherSource }),
+      })
+      await loadedAll(fresh)
+      for (let tick = 0; tick < 10; tick++) {
+        await old.step()
+        await fresh.step()
+        expect(await hashes(old)).toHaveProperty('size', 1)
+        expect(await hashes(fresh)).toHaveProperty('size', 1)
+        expectScreensMatchKernel(old)
+        expectScreensMatchKernel(fresh)
+      }
+      old.seat(1).window.key('KeyD', 'keyup')
+      // A sala antiga continua com o próprio mapa; o avatar dela andou.
+      expect(old.entity(1, 1)!.position[0]).toBeGreaterThan(WORLD_3D_LAYOUT.avatars[1][0] + 0.5)
+      expect(JSON.stringify(old.map)).toBe(mapBefore)
+      // Cada sala recusa o mapa da outra; nenhuma muda o mapa da outra.
+      const crossed = createKitWindow({ source: otherSource })
+      try {
+        const base = {
+          api: crossed.api,
+          events: crossed.events,
+          appearance: WORLD_3D_APPEARANCE,
+          descriptor: WORLD_3D_PRESENTATION,
+          hud: crossed.hud,
+        }
+        expect(
+          codeOf(() =>
+            createWorld3dRuntimeBridge({
+              ...base,
+              rules,
+              map: revised.map,
+              controls: simulatorControls(rules),
+            }),
+          ),
+        ).toBe('STATE_INVALID')
+        expect(
+          codeOf(() =>
+            createWorld3dRuntimeBridge({
+              ...base,
+              rules: revised.rules,
+              map,
+              controls: simulatorControls(revised.rules),
+            }),
+          ),
+        ).toBe('STATE_INVALID')
+      } finally {
+        crossed.api.disposeAll()
+      }
+      expect(JSON.stringify(map)).toBe(mapBefore)
+    } finally {
+      await old.close()
+      await fresh?.close()
+    }
+  }, 120_000)
+
+  test('modelo recusado: a tela fica com o boneco, fotografa o mesmo mapa e mostra o kernel', async () => {
+    const windows = new Map<PlayerSlot, KitWindow>([
+      [1, createKitWindow()],
+      [2, createKitWindow({ brokenModel: true })],
+      [3, createKitWindow()],
+      [4, createKitWindow()],
+    ])
+    const { map } = await setup('cooperative')
+    const match = await open('cooperative', { windows: (slot) => windows.get(slot)! })
+    try {
+      await loadedAll(match)
+      match.seat(1).window.key('KeyD', 'keydown')
+      for (let tick = 0; tick < 12; tick++) {
+        await match.step()
+        expect(await hashes(match)).toHaveProperty('size', 1)
+        expectScreensMatchKernel(match)
+      }
+      const refused = windows.get(2)!
+      // O mundo dela é o publicado: a foto bate (o modelo da pessoa não entra no mapa).
+      const photoResult = refused.api.exportCollisionMap()
+      expect(photoResult.ok).toBe(true)
+      if (photoResult.ok) expect(photoResult.map.colliders).toEqual(map.colliders)
+      // O avatar ficou no boneco: nenhuma malha do .glb (que entra como BufferGeometry) na tela 2,
+      // enquanto a tela 1 já mostra o modelo.
+      const types = (slot: PlayerSlot) => {
+        const found = new Set<string>()
+        group(match, slot).traverse((node) => {
+          const geometry = (node as THREE.Mesh).geometry
+          if (geometry) found.add(geometry.type)
+        })
+        return found
+      }
+      expect(types(1).has('BufferGeometry')).toBe(true)
+      expect(types(2).has('BufferGeometry')).toBe(false)
+      expect(refused.warnings.some((text) => /modelo|heroi/.test(text))).toBe(true)
+    } finally {
+      await match.close()
+    }
+  }, 90_000)
+
   test('immutable-world-reset: a próxima sala começa no mundo publicado, sem mutação da anterior', async () => {
     const { rules, map } = await setup('cooperative')
     const mapBefore = JSON.stringify(map)
