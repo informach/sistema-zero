@@ -243,6 +243,7 @@ export function FamilyLibraryPrices({
             preparação pedem nova conferência.
           </p>
           <Button
+            className="h-auto min-h-8 max-w-full whitespace-normal py-2"
             disabled={busy || preparing}
             onClick={() =>
               confirm({
