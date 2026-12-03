@@ -1,6 +1,6 @@
 {
   "sourcePath": "docs/familias-e-escolas/proposta-recomendada/precificacao.py",
-  "sourceSha256": "0e8d2c9d612f98d5784ae123cfd223f591bde952206bcdb714d1e179e16e651e",
+  "sourceSha256": "267d5b1086151c53d706b53179eb02c545a8a6460a8efae45156de0b42844623",
   "publicationState": "hypothesis",
   "prices": {
     "version": "proposta-2026-11-29-v7",
@@ -89,6 +89,8 @@
       "family_annual_cents": 19900,
       "family_profiles": 2,
       "price_per_library": true,
+      "catalog": "admin_managed_open_catalog",
+      "example_topics": ["Matemática", "Português", "Socioemocional", "Questões bíblicas"],
       "scope": "all_current_and_new_published_during_term",
       "institution_blocks": [
         {

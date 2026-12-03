@@ -94,6 +94,8 @@ export const FamilyPricingSourceSchema = z.strictObject({
       family_annual_cents: CentsSchema,
       family_profiles: positive,
       price_per_library: z.literal(true),
+      catalog: z.literal('admin_managed_open_catalog'),
+      example_topics: z.array(z.string().min(1)),
       scope: z.literal('all_current_and_new_published_during_term'),
       institution_blocks: z.array(profileBlock).min(1),
     }),

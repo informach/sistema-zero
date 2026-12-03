@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { calculateSchedulePrice } from '@sistemazero/core/family-commerce'
 import {
   buildFamilyPriceDrafts,
+  FamilyPricingSourceSchema,
   familyPricingSource,
   simulateFamilyPriceDrafts,
 } from '../src/domain/pricing/pricing-table'
@@ -25,6 +26,29 @@ describe('fonte comercial familiar do catálogo', () => {
     expect(createHash('sha256').update(raw).digest('hex')).toBe(source.sourceSha256)
     expect(source.publicationState).toBe('hypothesis')
     expect('cost_assumptions' in source.prices).toBe(false)
+    expect(source.prices.library.catalog).toBe('admin_managed_open_catalog')
+    expect(source.prices.library.example_topics).toEqual([
+      'Matemática',
+      'Português',
+      'Socioemocional',
+      'Questões bíblicas',
+    ])
+  })
+
+  test('temas são exemplos livres de catálogo aberto e não alteram preço ou capacidade', () => {
+    const source = familyPricingSource()
+    source.prices.library.example_topics = ['Ciências', 'Bíblia e leitura', 'Outro tema autoral']
+    const verified = FamilyPricingSourceSchema.parse(source)
+    expect(verified.prices.library.example_topics).toEqual(source.prices.library.example_topics)
+    expect(verified.prices.library.family_monthly_cents).toBe(1990)
+    expect(verified.prices.library.family_annual_cents).toBe(19900)
+    expect(verified.prices.library.family_profiles).toBe(2)
+    expect(
+      FamilyPricingSourceSchema.safeParse({
+        ...source,
+        prices: { ...source.prices, library: { ...source.prices.library, libraryKind: 'school' } },
+      }).success,
+    ).toBe(false)
   })
 
   test('anual direto é avulso, cobre dois perfis e inclui jogo/criação; mensal é assinatura', () => {

@@ -79,7 +79,7 @@ const PURPOSE_HINT: Record<TicketPurpose, string> = {
   financial:
     'Cobrança, pagamento ou cancelamento. Vai para o atendimento financeiro do Sistema Zero, nunca para escola ou professor.',
   privacy:
-    'Acesso, correção, cópia ou exclusão de dados. Só a equipe autorizada lê, sem assistente de IA. Respondemos em até um dia útil com o próximo passo.',
+    'Acesso, correção, cópia ou exclusão de dados. Só a equipe autorizada lê. O atendimento é feito por pessoas. Respondemos em até um dia útil com o próximo passo.',
   safety:
     'Denúncia de conteúdo, contato ou abuso. Canal protegido: só a equipe autorizada lê, nunca a pessoa citada. Triagem em até um dia útil.',
 }
