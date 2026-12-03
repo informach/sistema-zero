@@ -19,6 +19,13 @@ export class GetGuardianDashboardService {
     },
   ) {}
   async execute(actor: ParentProfileActor, profileId: string) {
+    const prepared = await this.prepare(actor, profileId)
+    prepared.assertCurrent()
+    return prepared.value
+  }
+
+  /** Somente composição interna: conserva a janela de cada filho até o retorno do lote. */
+  async prepare(actor: ParentProfileActor, profileId: string) {
     const authorization = await authorizeGuardianAction(this.deps.authority, this.deps.clock, {
       actor,
       profileId,
@@ -80,6 +87,6 @@ export class GetGuardianDashboardService {
     })
     if (!result.success) throw new ParentAuthorityUnavailableError(result.error)
     current.assertCurrent()
-    return result.data
+    return { value: result.data, assertCurrent: current.assertCurrent }
   }
 }

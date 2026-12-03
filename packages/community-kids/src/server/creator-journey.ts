@@ -1,3 +1,4 @@
+import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import 'server-only'
 import {
   type CreativeToolId,
@@ -62,5 +63,12 @@ export const getCreatorJourney = cache(async () => {
     getCreativeTools(),
     listMyCourses().catch(() => null),
   ])
-  return { ...tools, courses: courses?.status === 200 ? (courses.body?.courses ?? null) : null }
+  return {
+    ...tools,
+    courses: courses?.status === 200 ? studyCoursesOf(courses.body) : null,
+    coursePreview:
+      courses?.status === 200 && courses.body?.viewMode === 'content_preview'
+        ? courses.body.courses
+        : null,
+  }
 })

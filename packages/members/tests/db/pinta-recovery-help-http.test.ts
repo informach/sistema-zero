@@ -2,8 +2,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
-import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persistence/drizzle/teacher-thread.repository'
-import { openKidsJourneyTestDatabase, optInKidsJourneyDatabase } from './kids-journey-database'
+import { optInKidsJourneyDatabase } from './kids-journey-database'
+import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const target = optInKidsJourneyDatabase('PINTA_RECOVERY_HELP_TEST_DATABASE_URL')
 const path = '/members/internal/teacher-threads/pinta-recovery-help'
@@ -24,19 +24,20 @@ const report = (drawings = 1) => ({
   ],
 })
 
-describe.skipIf(!target)('Ajuda do Pinta na composição real do Members com PostgreSQL', () => {
-  let db: Awaited<ReturnType<typeof openKidsJourneyTestDatabase>>
+/** Positive Study/nonce/native SQL workflow: auth/tests/proposta/p1-02-help-native.test.ts. */
+describe.skipIf(!target)('Ajuda do Pinta: S2S aposentado na composição real do Members', () => {
+  let db: Awaited<ReturnType<typeof openOwnedKidsJourneyTestDatabase>>
   let port = 0
   let stop: (() => Promise<void>) | null = null
   beforeAll(async () => {
-    db = await openKidsJourneyTestDatabase(target!)
+    db = await openOwnedKidsJourneyTestDatabase(target!)
     const socket = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response(null) })
     port = socket.port!
     await socket.stop(true)
     const app = await createApplication(
       loadEnv({
         NODE_ENV: 'test',
-        DATABASE_URL: target,
+        DATABASE_URL: db.url,
         HOST: '127.0.0.1',
         PORT: String(port),
         GATEWAY_HMAC_SECRET: 'local-verified-upstream-fixture',
@@ -58,48 +59,31 @@ describe.skipIf(!target)('Ajuda do Pinta na composição real do Members com Pos
       body: JSON.stringify(body),
     })
 
-  test('a migração aceita o assunto novo e a conversa é uma por perfil, sem aula', async () => {
+  async function assertNoConversations() {
+    const [row] = await db.sql`select
+      (select count(*)::int from members.teacher_threads) as legacy_threads,
+      (select count(*)::int from members.teacher_messages) as legacy_messages,
+      (select count(*)::int from members.learning_conversations) as native_threads,
+      (select count(*)::int from members.learning_conversation_messages) as native_messages`
+    expect(row).toEqual({
+      legacy_threads: 0,
+      legacy_messages: 0,
+      native_threads: 0,
+      native_messages: 0,
+    })
+  }
+
+  test('assunto histórico continua válido, mas S2S antigo não adota UUID/conta nem cria conversa', async () => {
+    expect((await fetch(`http://127.0.0.1:${port}/health`)).status).toBe(200)
+    const labels =
+      await db.sql`select enumlabel from pg_enum where enumtypid='members.teacher_thread_context'::regtype and enumlabel='pinta_recovery'`
+    expect(labels.map((row) => row.enumlabel)).toEqual(['pinta_recovery'])
     const actor = { userId: randomUUID(), accountId: randomUUID(), audience: 'kids' }
     const first = await send({ ...actor, payload: report() })
-    expect(first.status).toBe(200)
-    const { threadId } = (await first.json()) as { threadId: string }
-    const repo = new DrizzleTeacherThreadRepository(db.db)
-    await repo.setWorkflowStatus(threadId, 'resolved')
+    expect(first.status).toBe(404)
     const second = await send({ ...actor, payload: report(2) })
-    expect(((await second.json()) as { threadId: string }).threadId).toBe(threadId)
-
-    const rows = await db.sql<{ id: string; context_type: string; workflow_status: string }[]>`
-      select id, context_type, workflow_status, course_id, lesson_id
-        from members.teacher_threads where user_id = ${actor.userId}`
-    expect(rows).toHaveLength(1)
-    expect(rows[0]).toMatchObject({
-      context_type: 'pinta_recovery',
-      workflow_status: 'waiting_teacher',
-      course_id: null,
-      lesson_id: null,
-    })
-    const page = await repo.listMessages(threadId)
-    expect(page.messages.map((m) => m.authorRole)).toEqual(['student', 'student'])
-    expect(page.messages[1]?.body).toContain('Desenho 1 (d-1)')
-
-    // A caixa da equipe lista a conversa sem aula, filtrada pelo assunto ou não.
-    const staffUserId = randomUUID()
-    const filtered = await repo.listForAdmin({
-      staffUserId,
-      contextType: 'pinta_recovery',
-      userIds: [actor.userId],
-      limit: 10,
-      offset: 0,
-    })
-    expect(filtered.map((t) => t.id)).toEqual([threadId])
-    expect(filtered[0]).toMatchObject({ courseTitle: null, unread: true, messageCount: 2 })
-    const all = await repo.listForAdmin({
-      staffUserId,
-      userIds: [actor.accountId],
-      limit: 10,
-      offset: 0,
-    })
-    expect(all.map((t) => t.id)).toEqual([threadId])
+    expect(second.status).toBe(404)
+    await assertNoConversations()
   })
 
   test('recusas não gravam nada no banco', async () => {
@@ -113,9 +97,9 @@ describe.skipIf(!target)('Ajuda do Pinta na composição real do Members com Pos
       await send({ ...actor, audience: 'adult', payload: report() }),
       await send({ ...actor, payload: report(41) }),
     ]
-    expect(refused.map((r) => r.status)).toEqual([401, 401, 422, 400])
-    const [row] = await db.sql<{ count: number }[]>`
-      select count(*)::int as count from members.teacher_threads where user_id = ${actor.userId}`
-    expect(row?.count).toBe(0)
+    // No credential, consumer or payload resurrects the removed route. Current refusals have
+    // separate real Auth+Study coverage in the positive probe, rather than fabricated authority.
+    expect(refused.map((r) => r.status)).toEqual([404, 404, 404, 404])
+    await assertNoConversations()
   })
 })

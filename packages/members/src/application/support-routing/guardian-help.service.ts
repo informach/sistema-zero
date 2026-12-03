@@ -5,22 +5,19 @@ import {
   type GuardianConversationSummary,
   HelpRequestVersionCommandSchema,
 } from '@sistemazero/core/support-routing'
+import { LearningConversationCursorSchema } from '../../domain/conversations/learning-conversation'
 import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
+import type {
+  GuardianConversationHeader,
+  GuardianConversationReader,
+} from '../../domain/ports/guardian-conversation-reader.port'
 import type {
   HelpRouteRecord,
   SupportRoutingRepository,
 } from '../../domain/ports/support-routing.port'
 import { helpErrors } from '../../domain/support-routing/support-route'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
-import type {
-  TeacherThreadSummaryView,
-  TeacherThreadsService,
-  TeacherThreadView,
-} from '../teacher-threads/teacher-threads.service'
 import { toRequestView } from './help-request.service'
-
-const PAGE_SIZE = 50
-const MAX_OPEN_REQUESTS = 50
 
 /**
  * Responsável autorizado lê a conversa pedagógica do filho (P1-14). A permissão `communicate`
@@ -32,7 +29,7 @@ export class GuardianHelpService {
   constructor(
     private readonly deps: {
       authority: GuardianAuthorizationAuthority | undefined
-      threads: Pick<TeacherThreadsService, 'listForStudent' | 'getForStudent'>
+      reader: GuardianConversationReader
       repository: SupportRoutingRepository
       clock: () => Date
     },
@@ -53,18 +50,13 @@ export class GuardianHelpService {
   ): Promise<{ conversations: GuardianConversationSummary[]; hasMore: boolean }> {
     if (!Number.isInteger(page) || page < 0 || page > 1000)
       throw new ValidationError('Página inválida.')
-    await this.authorize(actor, profileId)
-    const rows = await this.deps.threads.listForStudent(
-      profileId,
-      'kids',
-      PAGE_SIZE + 1,
-      page * PAGE_SIZE,
-    )
-    const visible = rows.slice(0, PAGE_SIZE)
-    const routes = await this.deps.repository.routesOf(visible.map((row) => row.id))
+    const authority = await this.authorize(actor, profileId),
+      pageData = await this.deps.reader.list(authority, page)
     return {
-      conversations: visible.map((row) => toSummary(row, routes.get(row.id))),
-      hasMore: rows.length > PAGE_SIZE,
+      conversations: pageData.conversations.map((row) =>
+        toSummary(row, pageData.routes.get(row.id)),
+      ),
+      hasMore: pageData.hasMore,
     }
   }
 
@@ -74,42 +66,51 @@ export class GuardianHelpService {
     conversationId: string,
     before: string | undefined,
   ): Promise<GuardianConversation> {
-    await this.authorize(actor, profileId)
-    // Mesma posse da criança: conversa de outro perfil é 404, sem revelar que existe.
-    const thread = await this.deps.threads.getForStudent(profileId, 'kids', conversationId, before)
-    const routes = await this.deps.repository.routesOf([thread.id])
+    let cursor: ReturnType<typeof LearningConversationCursorSchema.parse> | undefined
+    if (before) {
+      try {
+        cursor = LearningConversationCursorSchema.parse(
+          JSON.parse(Buffer.from(before, 'base64url').toString('utf8')),
+        )
+      } catch {
+        throw new ValidationError('Página inválida.')
+      }
+    }
+    const authority = await this.authorize(actor, profileId),
+      page = await this.deps.reader.read(authority, conversationId, cursor)
     return {
-      conversation: toSummary(thread, routes.get(thread.id)),
-      messages: thread.messages.map((message) => ({
+      conversation: toSummary(page.conversation, page.route ?? undefined),
+      messages: page.messages.map((message) => ({
         id: message.id,
         authorRole: message.authorRole,
         authorName: message.authorName,
         body: message.body,
         spoken: message.spoken,
-        createdAt: message.createdAt,
+        createdAt: message.createdAt.toISOString(),
       })),
-      hasMore: thread.nextCursor !== null,
-      nextCursor: thread.nextCursor,
+      hasMore: page.nextCursor !== null,
+      nextCursor: page.nextCursor
+        ? Buffer.from(JSON.stringify(page.nextCursor)).toString('base64url')
+        : null,
     }
   }
 
   async requests(actor: ParentProfileActor, profileId: string) {
-    await this.authorize(actor, profileId)
-    const rows = await this.deps.repository.listForProfile(profileId, MAX_OPEN_REQUESTS)
+    const authority = await this.authorize(actor, profileId)
+    const rows = await this.deps.reader.requests(authority)
     return { requests: rows.map(toRequestView) }
   }
 
   async cancel(actor: ParentProfileActor, profileId: string, requestId: string, command: unknown) {
     const parsed = HelpRequestVersionCommandSchema.safeParse(command)
     if (!parsed.success) throw new ValidationError('Informe a versão do pedido.')
-    await this.authorize(actor, profileId)
-    const request = await this.deps.repository.find(requestId)
-    if (!request || request.profileId !== profileId) throw helpErrors.notFound()
+    const authority = await this.authorize(actor, profileId)
     const canceled = await this.deps.repository.cancel(
       requestId,
       parsed.data.expectedVersion,
       { kind: 'guardian', id: actor.userId },
       this.deps.clock(),
+      { guardian: authority },
     )
     return toRequestView(canceled)
   }
@@ -124,7 +125,7 @@ export function routeOwner(route: HelpRouteRecord | undefined | null) {
 }
 
 function toSummary(
-  thread: TeacherThreadSummaryView | TeacherThreadView,
+  thread: GuardianConversationHeader,
   route: HelpRouteRecord | undefined,
 ): GuardianConversationSummary {
   return {
@@ -132,8 +133,8 @@ function toSummary(
     title: thread.title,
     contextType: thread.contextType,
     owner: routeOwner(route),
-    workflowStatus: thread.workflowStatus ?? 'waiting_student',
-    lastMessageAt: thread.lastMessageAt,
-    createdAt: thread.createdAt,
+    workflowStatus: thread.workflowStatus,
+    lastMessageAt: thread.lastMessageAt.toISOString(),
+    createdAt: thread.createdAt.toISOString(),
   }
 }

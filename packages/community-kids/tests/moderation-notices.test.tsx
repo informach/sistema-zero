@@ -2,8 +2,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
-// Famílias e Escolas, lote 7 (ECA Digital): "Avisos da equipe" no Clube e no Mural. Quem denunciou
-// vê o desfecho; quem teve a publicação tirada do ar vê o motivo e pede revisão.
+// Relatos de segurança não entram nos avisos do Clube/Mural; remoção própria mantém motivo e recurso.
 
 const originalFetch = globalThis.fetch
 afterEach(() => {
@@ -32,17 +31,9 @@ function serve(view: unknown, appealStatus = 200) {
 }
 
 const VIEW = {
-  unseen: 2,
-  reports: [
-    {
-      id: 'r1',
-      targetType: 'thread',
-      reason: 'palavrão no título',
-      createdAt: '2026-11-20T12:00:00.000Z',
-      resolvedAt: '2026-11-21T12:00:00.000Z',
-      outcome: 'removed',
-    },
-  ],
+  unseen: 1,
+  reportsState: 'protected_hold',
+  reports: [],
   removed: [
     {
       targetType: 'thread',
@@ -59,19 +50,20 @@ const VIEW = {
 
 describe('Avisos da equipe', () => {
   test('sem nada a mostrar, o botão não aparece', async () => {
-    serve({ unseen: 0, reports: [], removed: [] })
+    serve({ unseen: 0, reportsState: 'protected_hold', reports: [], removed: [] })
     const { container } = render(<ModerationNotices />)
     await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
     expect(container.innerHTML).toBe('')
   })
 
-  test('mostra a bolinha, abre com o desfecho e o motivo e marca como visto', async () => {
+  test('mostra somente aviso de remoção, motivo público e marca como visto', async () => {
     const calls = serve(VIEW)
     render(<ModerationNotices />)
     const button = await screen.findByRole('button', { name: /Avisos da equipe/ })
-    expect(button.textContent).toContain('2 avisos novos')
+    expect(button.textContent).toContain('1 aviso novo')
     fireEvent.click(button)
-    expect(screen.getByText('A equipe tirou do ar. Obrigado por avisar.')).toBeTruthy()
+    expect(screen.queryByText('A equipe tirou do ar. Obrigado por avisar.')).toBeNull()
+    expect(screen.getByText(/Relatos de segurança ficam no canal protegido/)).toBeTruthy()
     expect(screen.getByText('O título tem uma palavra que não usamos aqui.')).toBeTruthy()
     await waitFor(() =>
       expect(calls.some((call) => call.url.endsWith('/api/hub/my-moderation/seen'))).toBe(true),
@@ -81,7 +73,10 @@ describe('Avisos da equipe', () => {
   test('pede revisão com o texto da criança e recarrega os avisos', async () => {
     const calls = serve(VIEW)
     render(<ModerationNotices />)
-    fireEvent.click(await screen.findByRole('button', { name: /Avisos da equipe/ }))
+    const notices = await screen.findByRole('button', { name: /Avisos da equipe/ })
+    await act(async () => {
+      fireEvent.click(notices)
+    })
     fireEvent.click(screen.getByRole('button', { name: 'Pedir revisão' }))
     fireEvent.change(screen.getByLabelText(/por que a publicação deveria voltar/), {
       target: { value: 'Era sem querer.' },
@@ -99,7 +94,10 @@ describe('Avisos da equipe', () => {
   test('pedido repetido mostra o recado certo', async () => {
     serve(VIEW, 409)
     render(<ModerationNotices />)
-    fireEvent.click(await screen.findByRole('button', { name: /Avisos da equipe/ }))
+    const notices = await screen.findByRole('button', { name: /Avisos da equipe/ })
+    await act(async () => {
+      fireEvent.click(notices)
+    })
     fireEvent.click(screen.getByRole('button', { name: 'Pedir revisão' }))
     fireEvent.change(screen.getByLabelText(/por que a publicação deveria voltar/), {
       target: { value: 'de novo' },
@@ -115,6 +113,7 @@ describe('Avisos da equipe: quem tirou do ar (lote 17)', () => {
   test('a instituição tirou do ar: a frase dela, e sem o recado da equipe sem motivo', async () => {
     serve({
       unseen: 1,
+      reportsState: 'protected_hold',
       reports: [],
       removed: [
         { ...VIEW.removed[0], reason: null, removedBy: 'escola' },
@@ -122,7 +121,10 @@ describe('Avisos da equipe: quem tirou do ar (lote 17)', () => {
       ],
     })
     render(<ModerationNotices />)
-    fireEvent.click(await screen.findByRole('button', { name: /Avisos da equipe/ }))
+    const notices = await screen.findByRole('button', { name: /Avisos da equipe/ })
+    await act(async () => {
+      fireEvent.click(notices)
+    })
     expect(screen.getByText('A escola tirou do ar.')).toBeTruthy()
     expect(screen.getByText('A clínica tirou do ar.')).toBeTruthy()
     expect(screen.queryByText('A equipe não escreveu um motivo.')).toBeNull()
@@ -131,12 +133,29 @@ describe('Avisos da equipe: quem tirou do ar (lote 17)', () => {
   test('a equipe (ou o hub de antes) mantém o texto de hoje', async () => {
     serve({
       unseen: 1,
+      reportsState: 'protected_hold',
       reports: [],
       removed: [{ ...VIEW.removed[0], reason: null, removedBy: 'equipe' }],
     })
     render(<ModerationNotices />)
-    fireEvent.click(await screen.findByRole('button', { name: /Avisos da equipe/ }))
+    const notices = await screen.findByRole('button', { name: /Avisos da equipe/ })
+    await act(async () => {
+      fireEvent.click(notices)
+    })
     expect(screen.getByText('A equipe não escreveu um motivo.')).toBeTruthy()
     expect(screen.queryByText(/^(A escola|A clínica|O projeto) tirou do ar\.$/)).toBeNull()
   })
+})
+
+test('resposta antiga com relato não instala texto nem contagem privada', async () => {
+  serve({
+    ...VIEW,
+    reportsState: 'protected_hold',
+    unseen: 99,
+    reports: [{ reason: 'PRIVATE_REPORT_CANARY', outcome: 'removed' }],
+  })
+  const { container } = render(<ModerationNotices />)
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 0)))
+  expect(container.innerHTML).toBe('')
+  expect(screen.queryByText('PRIVATE_REPORT_CANARY')).toBeNull()
 })

@@ -21,88 +21,136 @@ import { lessonBlockProgress, lessonCompletions, lessonNavigation, lessonProgres
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-/** Caller owns the concrete learner/guardian read authority and readonly snapshot. No license is inferred. */
+/** O chamador mantém a identidade real e a RR. Nenhuma licença ou binding é inventado na leitura. */
+export async function readQualifiedLearningCourseProgressCollection(
+  tx: Transaction,
+  identity: LearningStorageIdentity,
+  courseInputs: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
+): Promise<Map<string, LearningCourseProgress>> {
+  const courseIds = [...new Set(courseInputs.map((id) => IdentityUuidSchema.parse(id)))],
+    catalogue = new DrizzleCourseRepository(tx, beforeSql),
+    courses = courseIds.length ? await catalogue.findCoursesByIds(courseIds) : [],
+    byCourse = new Map(courses.map((course) => [course.id, course]))
+  if (
+    courses.length !== courseIds.length ||
+    courses.some((course) => !isCourseAccessible(course.status))
+  )
+    throw new CourseNotFoundError()
+  for (const course of courses) {
+    const child = course.audience === 'kids' && course.learner === 'child'
+    if ((identity.kind === 'learner_profile') !== child)
+      throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
+  }
+  const outlines = await catalogue.findOutlinesByCourseIds(courseIds, { publishedOnly: true }),
+    lessonIds = courseIds.flatMap((id) =>
+      (outlines.get(id) ?? []).flatMap((module) => module.lessons.map((lesson) => lesson.id)),
+    ),
+    lessonCourse = new Map<string, string>(),
+    owner = learningSubjectCoordinates(identity),
+    result = new Map<string, LearningCourseProgress>()
+  for (const id of courseIds) {
+    const course = byCourse.get(id)
+    if (!course) throw new CourseNotFoundError()
+    const modules = outlines.get(id) ?? []
+    for (const module of modules)
+      for (const lesson of module.lessons) lessonCourse.set(lesson.id, id)
+    result.set(id, {
+      course,
+      modules,
+      completedLessonIds: [],
+      totalLessons: modules.reduce((sum, module) => sum + module.lessons.length, 0),
+      completedLessons: 0,
+      lastCompletedAt: null,
+      lastAccess: null,
+    })
+  }
+  await readLearningLessonSubjects(tx, identity, lessonIds, beforeSql)
+  await assertLearningFactProvenance(tx, identity, lessonIds, beforeSql)
+  if (!lessonIds.length) return result
+  await beforeSql()
+  const completions = await tx
+    .select({ lessonId: lessonCompletions.lessonId, at: lessonCompletions.completedAt })
+    .from(lessonCompletions)
+    .where(
+      and(
+        eq(lessonCompletions.userId, owner.userId),
+        inArray(lessonCompletions.lessonId, lessonIds),
+      ),
+    )
+  await beforeSql()
+  const positions = await tx
+    .select({ lessonId: lessonProgress.lessonId, at: lessonProgress.updatedAt })
+    .from(lessonProgress)
+    .where(
+      and(eq(lessonProgress.userId, owner.userId), inArray(lessonProgress.lessonId, lessonIds)),
+    )
+  await beforeSql()
+  const blocks = await tx
+    .select({ lessonId: lessonBlockProgress.lessonId, at: lessonBlockProgress.updatedAt })
+    .from(lessonBlockProgress)
+    .where(
+      and(
+        eq(lessonBlockProgress.userId, owner.userId),
+        eq(lessonBlockProgress.accountId, owner.accountId),
+        inArray(lessonBlockProgress.lessonId, lessonIds),
+      ),
+    )
+  await beforeSql()
+  const navigation = await tx
+    .select({ lessonId: lessonNavigation.lessonId, at: lessonNavigation.updatedAt })
+    .from(lessonNavigation)
+    .where(
+      and(
+        eq(lessonNavigation.userId, owner.userId),
+        eq(lessonNavigation.accountId, owner.accountId),
+        inArray(lessonNavigation.lessonId, lessonIds),
+      ),
+    )
+  const completed = new Set(completions.map((item) => item.lessonId))
+  for (const state of result.values()) {
+    state.completedLessonIds = state.modules
+      .flatMap((module) => module.lessons.map((lesson) => lesson.id))
+      .filter((id) => completed.has(id))
+    state.completedLessons = state.completedLessonIds.length
+  }
+  for (const completion of completions) {
+    const id = lessonCourse.get(completion.lessonId),
+      state = id ? result.get(id) : null
+    if (state && (!state.lastCompletedAt || completion.at > state.lastCompletedAt))
+      state.lastCompletedAt = completion.at
+  }
+  for (const activity of [...positions, ...blocks, ...navigation]) {
+    const id = lessonCourse.get(activity.lessonId),
+      state = id ? result.get(id) : null
+    if (
+      state &&
+      (!state.lastAccess ||
+        activity.at > state.lastAccess.at ||
+        (activity.at.getTime() === state.lastAccess.at.getTime() &&
+          activity.lessonId > state.lastAccess.lessonId))
+    )
+      state.lastAccess = activity
+  }
+  return result
+}
+
+/** O leitor de detalhe reutiliza exatamente a mesma qualificação da coleção. */
 export async function readQualifiedLearningCourseProgress(
   tx: Transaction,
   identity: LearningStorageIdentity,
   courseId: string,
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<LearningCourseProgress> {
-  const catalogue = new DrizzleCourseRepository(tx),
-    course = await catalogue.findCourseById(courseId)
-  if (!course || !isCourseAccessible(course.status)) throw new CourseNotFoundError()
-  const childCourse = course.audience === 'kids' && course.learner === 'child'
-  if ((identity.kind === 'learner_profile') !== childCourse)
-    throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
-  const modules = await catalogue.findOutline(courseId, { publishedOnly: true })
-  const lessonIds = modules.flatMap((module) => module.lessons.map((lesson) => lesson.id))
-  const owner = learningSubjectCoordinates(identity)
-  await readLearningLessonSubjects(tx, identity, lessonIds)
-  await assertLearningFactProvenance(tx, identity, lessonIds)
-  const result: LearningCourseProgress = {
-    course,
-    modules,
-    completedLessonIds: [],
-    totalLessons: lessonIds.length,
-    completedLessons: 0,
-    lastCompletedAt: null,
-    lastAccess: null,
-  }
-  if (!lessonIds.length) return result
-  const [completions, positions, blocks, navigation] = await Promise.all([
-    tx
-      .select({ lessonId: lessonCompletions.lessonId, at: lessonCompletions.completedAt })
-      .from(lessonCompletions)
-      .where(
-        and(
-          eq(lessonCompletions.userId, owner.userId),
-          inArray(lessonCompletions.lessonId, lessonIds),
-        ),
-      ),
-    tx
-      .select({ lessonId: lessonProgress.lessonId, at: lessonProgress.updatedAt })
-      .from(lessonProgress)
-      .where(
-        and(eq(lessonProgress.userId, owner.userId), inArray(lessonProgress.lessonId, lessonIds)),
-      ),
-    tx
-      .select({ lessonId: lessonBlockProgress.lessonId, at: lessonBlockProgress.updatedAt })
-      .from(lessonBlockProgress)
-      .where(
-        and(
-          eq(lessonBlockProgress.userId, owner.userId),
-          eq(lessonBlockProgress.accountId, owner.accountId),
-          inArray(lessonBlockProgress.lessonId, lessonIds),
-        ),
-      ),
-    tx
-      .select({ lessonId: lessonNavigation.lessonId, at: lessonNavigation.updatedAt })
-      .from(lessonNavigation)
-      .where(
-        and(
-          eq(lessonNavigation.userId, owner.userId),
-          eq(lessonNavigation.accountId, owner.accountId),
-          inArray(lessonNavigation.lessonId, lessonIds),
-        ),
-      ),
-  ])
-  const completed = new Set(completions.map((completion) => completion.lessonId))
-  result.completedLessonIds = lessonIds.filter((id) => completed.has(id))
-  result.completedLessons = result.completedLessonIds.length
-  for (const completion of completions)
-    if (!result.lastCompletedAt || completion.at > result.lastCompletedAt)
-      result.lastCompletedAt = completion.at
-  for (const activity of [...positions, ...blocks, ...navigation])
-    if (
-      !result.lastAccess ||
-      activity.at > result.lastAccess.at ||
-      (activity.at.getTime() === result.lastAccess.at.getTime() &&
-        activity.lessonId > result.lastAccess.lessonId)
-    )
-      result.lastAccess = activity
+  const id = IdentityUuidSchema.parse(courseId),
+    result = (
+      await readQualifiedLearningCourseProgressCollection(tx, identity, [id], beforeSql)
+    ).get(id)
+  if (!result) throw new CourseNotFoundError()
   return result
 }
 
-/** One read-only snapshot for catalogue, qualified completions and the latest learning activity. */
+/** Um snapshot somente de leitura para catálogo, conclusões qualificadas e última atividade. */
 export class DrizzleLearningCourseProgressReader implements LearningCourseProgressReader {
   constructor(
     private readonly db: Database,

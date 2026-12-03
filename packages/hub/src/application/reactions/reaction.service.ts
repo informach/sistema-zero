@@ -1,3 +1,4 @@
+import { requireHubGeneralActor, ownsGeneralContent } from '../access/general-actor'
 import {
   AccessDeniedError,
   ChannelNotFoundError,
@@ -36,6 +37,7 @@ export class ReactionService {
     targetId: string,
     emoji: string,
   ): Promise<{ ok: true }> {
+    const context=requireHubGeneralActor(actor)
     const { space, channelId } = await this.requireTargetVisible(actor, target, targetId)
     if (!(await this.access.canInteractSpace(actor, space))) throw new AccessDeniedError()
     // Banido não participa (silenciado ainda pode reagir). Escopo: este canal.
@@ -45,6 +47,7 @@ export class ReactionService {
         space.id,
         channelId,
         this.clock(),
+        context,
       )
       if (mb?.kind === 'ban') throw new UserBannedError()
     }
@@ -52,7 +55,7 @@ export class ReactionService {
     await this.reactions.add(target, targetId, actor.userId, emoji.trim(), this.clock(), {
       kind: 'channel',
       channelId,
-    })
+    },context)
     return { ok: true }
   }
 
@@ -62,12 +65,13 @@ export class ReactionService {
     targetId: string,
     emoji: string,
   ): Promise<{ ok: true }> {
+    const context=requireHubGeneralActor(actor)
     const { space, channelId } = await this.requireTargetVisible(actor, target, targetId)
     if (!(await this.access.canInteractSpace(actor, space))) throw new AccessDeniedError()
     await this.reactions.remove(target, targetId, actor.userId, emoji.trim(), {
       kind: 'channel',
       channelId,
-    })
+    },context)
     return { ok: true }
   }
 
@@ -78,19 +82,19 @@ export class ReactionService {
     targetId: string,
   ): Promise<{ space: Space; channelId: string }> {
     if (target === 'thread') {
-      const thread = await this.threads.findThreadById(targetId)
+      const thread = await this.threads.findThreadById(targetId,requireHubGeneralActor(actor))
       if (!thread) throw new ThreadNotFoundError()
       const space = await this.requireChannelAccess(actor, thread.channelId)
-      this.assertContentVisible(actor, thread.status, thread.authorId)
+      this.assertContentVisible(actor,thread.status,ownsGeneralContent(actor,thread))
       await this.assertAuthorsVisible(actor, space, [thread.authorId])
       return { space, channelId: thread.channelId }
     }
-    const comment = await this.threads.findCommentById(targetId)
+    const comment = await this.threads.findCommentById(targetId,requireHubGeneralActor(actor))
     if (!comment) throw new ThreadNotFoundError()
-    const thread = await this.threads.findThreadById(comment.threadId)
+    const thread = await this.threads.findThreadById(comment.threadId,requireHubGeneralActor(actor))
     if (!thread) throw new ThreadNotFoundError()
     const space = await this.requireChannelAccess(actor, thread.channelId)
-    this.assertContentVisible(actor, comment.status, comment.authorId)
+    this.assertContentVisible(actor,comment.status,ownsGeneralContent(actor,comment))
     await this.assertAuthorsVisible(actor, space, [thread.authorId, comment.authorId])
     return { space, channelId: thread.channelId }
   }
@@ -111,10 +115,10 @@ export class ReactionService {
     return space
   }
 
-  private assertContentVisible(actor: Actor, status: string, authorId: string): void {
+  private assertContentVisible(actor: Actor, status: string, owned: boolean): void {
     const visible =
       status === 'visible' ||
-      (status === 'pending' && (authorId === actor.userId || actor.privileged))
+      (status === 'pending' && (owned || actor.privileged))
     if (!visible) throw new ThreadNotFoundError()
   }
 }

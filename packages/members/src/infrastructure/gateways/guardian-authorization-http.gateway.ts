@@ -18,11 +18,16 @@ export function createGuardianAuthorizationHttpGateway(options: {
       const request = GuardianAuthorizationRequestSchema.parse(input)
       const response = await doFetch(`${base}/auth/internal/guardian-authorization`, {
         method: 'POST',
+        redirect: 'error',
+        cache: 'no-store',
         headers: { 'content-type': 'application/json', 'x-internal-token': options.internalToken },
         body: JSON.stringify(request),
         signal: AbortSignal.timeout(options.timeoutMs ?? 2_000),
       })
-      if (!response.ok) throw new Error(`Dependência de guarda respondeu ${response.status}.`)
+      if (!response.ok) {
+        await response.body?.cancel()
+        throw new Error(`Dependência de guarda respondeu ${response.status}.`)
+      }
       return GuardianAuthorizationDecisionSchema.parse(await response.json())
     },
   }

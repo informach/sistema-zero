@@ -1,3 +1,5 @@
+import type { HubActorIdentityContext } from '../identity/hub-actor-identity'
+import type { HubSubjectSnapshot } from '../identity/hub-general-context'
 import type { WallModerationSource, WallRemovedBy } from '@sistemazero/core/institutions'
 import type { MuteBan, MuteBanKind } from '../moderation/mute-ban'
 import type { ContentStatus } from '../thread/thread'
@@ -19,6 +21,7 @@ export type ModerationKind =
   | 'unban'
 
 export interface ModerationExcerpt {
+  authorSubject?:HubSubjectSnapshot|null
   id: string
   authorId: string
   authorAccountId: string | null
@@ -40,6 +43,7 @@ export interface ModerationContext {
 
 /** Item da fila de aprovação (tópico ou comentário pendente), com contexto. */
 export interface PendingItem {
+  authorSubject?:HubSubjectSnapshot|null
   type: ModeratableTarget
   id: string
   spaceId: string
@@ -59,6 +63,7 @@ export interface ReportedContent extends PendingItem {
 }
 
 export interface ReportRecord {
+  reporterSubject?:HubSubjectSnapshot|null
   id: string
   targetType: ModeratableTarget
   targetId: string
@@ -78,6 +83,7 @@ export interface ReportRecord {
 }
 
 export interface CreateReportInput {
+  context?:HubActorIdentityContext
   expectedChannelId?: string
   targetType: ModeratableTarget
   targetId: string
@@ -95,6 +101,7 @@ export type AppealStatus = 'open' | 'accepted' | 'denied'
 
 /** Recurso de quem teve a publicação tirada do ar (um por publicação). */
 export interface AppealRecord {
+  authorSubject?:HubSubjectSnapshot|null
   id: string
   targetType: ModeratableTarget
   targetId: string
@@ -119,6 +126,7 @@ export interface AppealRecord {
 }
 
 export interface CreateAppealInput {
+  context?:HubActorIdentityContext
   targetType: ModeratableTarget
   targetId: string
   spaceId: string
@@ -166,6 +174,8 @@ export interface AuthorModeratedRow {
 }
 
 export interface CreateMuteBanInput {
+  context?:HubActorIdentityContext
+  targetSubject?:HubSubjectSnapshot
   userId: string
   spaceId: string
   channelId: string | null
@@ -195,7 +205,7 @@ export interface ModerationRepository {
     audience?: 'adult' | 'kids'
     limit: number
     offset: number
-  }): Promise<{
+  }, context?:HubActorIdentityContext): Promise<{
     items: PendingItem[]
     total: number
   }>
@@ -208,11 +218,11 @@ export interface ModerationRepository {
     status?: ReportStatus
     limit: number
     offset: number
-  }): Promise<{
+  }, context?:HubActorIdentityContext): Promise<{
     items: ReportRecord[]
     total: number
   }>
-  findReportById(id: string): Promise<ReportRecord | null>
+  findReportById(id: string, context?:HubActorIdentityContext): Promise<ReportRecord | null>
   resolveReport(id: string, status: ReportStatus, resolvedBy: string, now: Date): Promise<boolean>
 
   // ── Silenciar/banir ──
@@ -229,8 +239,9 @@ export interface ModerationRepository {
     spaceId: string,
     channelId: string,
     now: Date,
+    context?:HubActorIdentityContext,
   ): Promise<MuteBan | null>
-  listMutesBans(spaceId: string): Promise<MuteBan[]>
+  listMutesBans(spaceId: string, context?:HubActorIdentityContext): Promise<MuteBan[]>
 
   // ── Auditoria ──
   logAction(input: ModerationActionInput): Promise<void>
@@ -254,8 +265,8 @@ export interface ModerationRepository {
     resolvedBy: string,
     at: Date,
   ): Promise<number>
-  listReportsByReporter(reporterId: string, limit: number): Promise<ReporterReportRow[]>
-  listModeratedByAuthor(authorId: string, limit: number): Promise<AuthorModeratedRow[]>
+  listReportsByReporter(reporterId: string, limit: number, context?:HubActorIdentityContext): Promise<ReporterReportRow[]>
+  listModeratedByAuthor(authorId: string, limit: number, context?:HubActorIdentityContext): Promise<AuthorModeratedRow[]>
   /** `null` = a publicação já tem recurso (um por publicação). */
   createAppeal(input: CreateAppealInput): Promise<AppealRecord | null>
   listAppeals(opts: {
@@ -264,8 +275,8 @@ export interface ModerationRepository {
     spaceId?: string
     limit: number
     offset: number
-  }): Promise<{ items: AppealRecord[]; total: number }>
-  findAppealById(id: string): Promise<AppealRecord | null>
+  }, context?:HubActorIdentityContext): Promise<{ items: AppealRecord[]; total: number }>
+  findAppealById(id: string, context?:HubActorIdentityContext): Promise<AppealRecord | null>
   /** Fecha (negado, sem nota) o pedido aberto do conteúdo apagado. */
   closeOpenAppealForTarget(
     target: ModeratableTarget,
@@ -283,6 +294,6 @@ export interface ModerationRepository {
     note: string | null,
     at: Date,
   ): Promise<boolean>
-  getModerationSeenAt(userId: string): Promise<Date | null>
-  markModerationSeen(userId: string, at: Date): Promise<void>
+  getModerationSeenAt(userId: string, context?:HubActorIdentityContext): Promise<Date | null>
+  markModerationSeen(userId: string, at: Date, context?:HubActorIdentityContext): Promise<void>
 }

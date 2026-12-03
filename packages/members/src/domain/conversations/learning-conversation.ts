@@ -2,6 +2,12 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { LearningSubjectSchema } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
 
+/** PostgreSQL char_length counts code points; the UTF-16 bound limits parser work first. */
+export const ConversationMessageBodySchema=z.string().max(16000).trim().refine(value=>{
+  const length=[...value].length
+  return length>=1&&length<=8000
+},'Escreva de 1 a 8000 caracteres.')
+
 /** Presentation/operational scope, never an authorization or a substitute subject ID. */
 export const LearningConversationScopeSchema = z.strictObject({
   audience: z.enum(['kids', 'adult']),
@@ -23,7 +29,7 @@ export type StaffConversationTarget = z.infer<typeof StaffConversationTargetSche
 export const StaffConversationReplySchema = z.strictObject({
   id: IdentityUuidSchema,
   conversationId: IdentityUuidSchema,
-  body: z.string().trim().min(1).max(8000),
+  body: ConversationMessageBodySchema,
   authorName: z.string().max(200).nullable(),
 })
 export type StaffConversationReply = z.infer<typeof StaffConversationReplySchema>
@@ -66,7 +72,7 @@ export const LearningConversationPostSchema = z.strictObject({
     contextTarget,
     z.strictObject({ kind: z.literal('conversation'), conversationId: IdentityUuidSchema }),
   ]),
-  body: z.string().trim().min(1).max(8000),
+  body: ConversationMessageBodySchema,
   spoken: z.boolean(),
   /** Server-supplied display snapshot. Author ID is always derived from the subject. */
   authorName: z.string().max(200).nullable(),
@@ -89,6 +95,37 @@ export const LearningConversationMetadataSchema = z.strictObject({
   title: z.string().nullable(),
 })
 export type LearningConversationMetadata = z.infer<typeof LearningConversationMetadataSchema>
+
+/** New child attendance uses current Auth directory facts, not a caller-supplied identity. */
+export const StaffConversationStartSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    profileId: IdentityUuidSchema,
+    contextType: z.enum(['studio_submission', 'general']),
+    contextRef: z.string().min(1).max(500).nullable(),
+    metadata: LearningConversationMetadataSchema,
+    body: ConversationMessageBodySchema,
+    authorName: z.string().max(200).nullable(),
+  })
+  .superRefine((value, ctx) => {
+    if ((value.contextType === 'general') !== (value.contextRef === null))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['contextRef'],
+        message: 'Referência incompatível com o contexto.',
+      })
+  })
+export type StaffConversationStart = z.infer<typeof StaffConversationStartSchema>
+export const StaffConversationSubmissionStartSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  userId: IdentityUuidSchema,
+  blockId: IdentityUuidSchema,
+  body: ConversationMessageBodySchema,
+  authorName: z.string().max(200).nullable(),
+})
+export type StaffConversationSubmissionStart = z.infer<
+  typeof StaffConversationSubmissionStartSchema
+>
 
 /** Per-conversation sequence is stable even when two messages have the same timestamp. */
 export const LearningConversationCursorSchema = z.strictObject({

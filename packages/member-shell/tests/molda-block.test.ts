@@ -15,7 +15,7 @@ test('bloco de Molda: ordem da semente, rascunho da conta, envio e tetos', async
       new Response(child.stderr).text(),
     ])
     expect(code, stdout + stderr).toBe(0)
-    expect(stdout + stderr).toMatch(/\b27 pass\b/)
+    expect(stdout + stderr).toMatch(/\b29 pass\b/)
   } finally {
     clearTimeout(deadline)
     if (child.exitCode === null) child.kill()

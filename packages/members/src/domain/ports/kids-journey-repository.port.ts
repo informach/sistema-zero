@@ -7,6 +7,7 @@ import type {
   KidsJourneyView,
 } from '@sistemazero/core/journey'
 import type { FamilyLearnerMaterializationCommand } from '@sistemazero/core/profile-admission'
+import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
 import type { CourseLevel, CourseTrack } from '../course/course'
 
 /** Authenticated account ownership; pedagogical rights belong to the profile. */
@@ -138,7 +139,10 @@ export interface KidsJourneyRepository {
   initializeProfile(owner: KidsJourneyOwner): Promise<KidsJourneyPolicyRecord | null>
   initializeLearner(
     command: FamilyLearnerMaterializationCommand,
-  ): Promise<KidsJourneyPolicyRecord | null>
+  ): Promise<Pick<KidsJourneyPolicyRecord, 'version'> | null>
+  initializeLearnerV2(
+    command: LearnerMaterializationV2Command,
+  ): Promise<{ policyVersion: number } | null>
   /** Internal batch identity lookup from the materialized registry; never authorizes a session. */
   listOwners(profileIds: readonly string[]): Promise<readonly KidsJourneyOwner[]>
   readSnapshot(owners: readonly KidsJourneyOwner[]): Promise<KidsJourneySnapshot>

@@ -29,11 +29,13 @@ export async function readLearningLessonSubjects(
   tx: Transaction,
   identity: LearningStorageIdentity,
   lessonInputs: readonly string[],
+  beforeSql: () => Promise<void> = async () => {},
 ) {
   const lessonIds = [...new Set(lessonInputs.map((id) => IdentityUuidSchema.parse(id)))]
   const bindings = new Map<string, typeof learningLessonSubjects.$inferSelect>()
   if (!lessonIds.length) return bindings
   const owner = learningSubjectCoordinates(identity)
+  await beforeSql()
   const rows = await tx
     .select()
     .from(learningLessonSubjects)
@@ -72,6 +74,7 @@ export async function readLearningLessonSubjects(
   checks.push(
     sql`select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${inArray(studioLessonBaselines.lessonId, missing)}`,
   )
+  await beforeSql()
   const [facts] = await tx.execute<{ present: boolean }>(
     sql`select exists (${sql.join(checks, sql` union all `)}) as present`,
   )

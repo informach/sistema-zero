@@ -1,10 +1,25 @@
 import type {
-  AffiliationFacts,
+  ConversationDeliveryLifecycle,
+  LearningStorageContext,
+} from '@sistemazero/core/learning-identity'
+import type { ResolvedStaffConversationAuthorization } from '@sistemazero/core/staff'
+import type {
   HelpPendingReason,
   HelpQueueSummary,
   HelpRoutingDecision,
+  ProfileAffiliationsRequest,
+  ProfileAffiliationsSnapshot,
 } from '@sistemazero/core/support-routing'
+import type { StaffConversationTarget } from '../conversations/learning-conversation'
+import type { GuardianActionAuthorization } from '../guardians/guardian-action-authorization'
 import type { HelpRequestRecord, StoredHelpRoute } from '../support-routing/support-route'
+export type HelpRequestAcceptance = Readonly<{
+  context: Extract<LearningStorageContext, { kind: 'learner_profile' }>
+  lifecycle: ConversationDeliveryLifecycle
+}>
+export type HelpRequestCancellationAuthority =
+  | Readonly<{ context: Extract<LearningStorageContext, { kind: 'learner_profile' }> }>
+  | Readonly<{ guardian: GuardianActionAuthorization }>
 
 export type HelpActor = Readonly<{ kind: 'learner' | 'guardian' | 'system'; id: string | null }>
 
@@ -37,11 +52,16 @@ export type HelpRouteEventRecord = Readonly<{
 /** Persistência do roteamento. Cada efeito é uma transação; o pedido é o ponto de retomada. */
 export interface SupportRoutingRepository {
   find(requestId: string): Promise<HelpRequestRecord | null>
+  findForLearner(
+    requestId: string,
+    context: LearningStorageContext,
+  ): Promise<HelpRequestRecord | null>
   /** Grava o pedido novo (pendente ou entregando) com o evento; `null` se a operação já existe. */
   create(
     request: NewHelpRequest,
     event: { kind: 'pending' | 'routed'; reason: string; actor: HelpActor },
     now: Date,
+    accepted?: HelpRequestAcceptance,
   ): Promise<HelpRequestRecord | null>
   /** Pendente → entregando (nova tentativa com a mesma versão esperada). */
   startDelivery(
@@ -50,6 +70,7 @@ export interface SupportRoutingRepository {
     route: StoredHelpRoute,
     actor: HelpActor,
     now: Date,
+    accepted?: HelpRequestAcceptance & Readonly<{ delivery: HelpRequestRecord['delivery'] }>,
   ): Promise<HelpRequestRecord>
   /** Pendente continua pendente (nova tentativa sem destino): só versão e evento. */
   keepPending(
@@ -58,39 +79,34 @@ export interface SupportRoutingRepository {
     reason: HelpPendingReason,
     actor: HelpActor,
     now: Date,
+    accepted?: HelpRequestAcceptance,
   ): Promise<HelpRequestRecord>
   cancel(
     requestId: string,
     expectedVersion: number,
     actor: HelpActor,
     now: Date,
+    authorization?: HelpRequestCancellationAuthority,
   ): Promise<HelpRequestRecord>
-  /** Reserva a entrega por lease curto (transação curta, sem segurar conexão na escrita). */
-  acquireDelivery(
-    requestId: string,
-    now: Date,
-  ): Promise<
-    | { kind: 'acquired'; request: HelpRequestRecord; lease: Date }
-    | { kind: 'done'; request: HelpRequestRecord }
-    | { kind: 'busy' }
-  >
-  /** Conclui a entrega de quem tem o lease; lease perdido sem conclusão = indisponível. */
-  finishDelivery(
-    requestId: string,
-    lease: Date,
-    conversationId: string,
-    now: Date,
-  ): Promise<HelpRequestRecord>
-  /** Falha ao gravar: devolve o próprio lease e agenda a próxima tentativa (espera crescente). */
-  releaseDelivery(requestId: string, lease: Date, now: Date): Promise<void>
-  /** Pedidos em "entregando" com a próxima tentativa vencida e sem entrega em curso. */
+  /** Falha transitória ao entregar: agenda a próxima tentativa do ciclo. */
+  deferDelivery(requestId: string, now: Date): Promise<void>
+  /** Read-only recovery selector. The native writer owns all effects and the receipt in one transaction. */
   listStalled(now: Date, limit: number): Promise<HelpRequestRecord[]>
-  listForProfile(profileId: string, limit: number): Promise<HelpRequestRecord[]>
+  listForProfile(
+    profileId: string,
+    limit: number,
+    context: LearningStorageContext,
+  ): Promise<HelpRequestRecord[]>
   routesOf(conversationIds: readonly string[]): Promise<Map<string, HelpRouteRecord>>
   routeHistory(
+    authority: ResolvedStaffConversationAuthorization,
+    target: StaffConversationTarget,
     conversationId: string,
   ): Promise<{ route: HelpRouteRecord | null; events: HelpRouteEventRecord[] }>
-  queueSummary(now: Date): Promise<HelpQueueSummary>
+  queueSummary(
+    authority: ResolvedStaffConversationAuthorization,
+    now: Date,
+  ): Promise<HelpQueueSummary>
 }
 
 /**
@@ -98,14 +114,11 @@ export interface SupportRoutingRepository {
  * a principal é `unknown` (nunca presumida). Indisponível nunca vira "sem vínculo".
  */
 export interface ProfileAffiliationDirectory {
-  facts(input: {
-    profileId: string
-    claimedInstitutionIds: readonly string[]
-  }): Promise<AffiliationFacts>
+  read(input: ProfileAffiliationsRequest): Promise<ProfileAffiliationsSnapshot>
 }
 
 /** Escrita do recado pelo núcleo de recados existente (consumido, nunca editado). */
 export interface HelpConversationWriter {
-  /** Grava a mensagem com id determinístico e devolve a conversa. Repetir não duplica. */
-  post(request: HelpRequestRecord): Promise<string>
+  /** Accepted ledger + current lifecycle; message, route, event and receipt commit together. */
+  deliver(requestId: string): Promise<HelpRequestRecord>
 }

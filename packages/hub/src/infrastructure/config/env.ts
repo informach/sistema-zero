@@ -55,6 +55,8 @@ const EnvSchema = z
 
     // Verificação dos webhooks de entrada (o gateway re-assina como consumer `gateway`).
     GATEWAY_HMAC_SECRET: z.string().min(16, 'GATEWAY_HMAC_SECRET deve ter ao menos 16 caracteres'),
+    // Chave exclusiva do Members para o relatório por guarda atual; ausência mantém a rota fechada.
+    MEMBERS_PARENT_REPORT_HMAC_SECRET: z.string().min(16).optional(),
     HMAC_TOLERANCE_SECONDS: z.coerce.number().int().positive().default(300),
 
     // Defesa em profundidade: o gateway injeta `x-internal-token` com ESTE valor e o

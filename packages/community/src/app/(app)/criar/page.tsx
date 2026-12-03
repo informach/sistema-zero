@@ -1,3 +1,4 @@
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import {
   BookOpen,
   Box,
@@ -313,11 +314,16 @@ export default async function CreatePage() {
         </div>
       </PageBand>
       <PageBody>
-        {state.kind === 'ready' && state.journey.curriculum ? (
+        {mine?.status === 200 && mine.body?.viewMode === 'content_preview' ? (
+          <CourseCollectionPreview courses={mine.body.courses} />
+        ) : state.kind === 'ready' &&
+          state.journey.curriculum &&
+          mine?.status === 200 &&
+          mine.body?.viewMode === 'study' ? (
           <AdultCreatorNextStep
             view={state.journey.curriculum}
             catalog={catalog?.status === 200 ? (catalog.body?.courses ?? []) : []}
-            mine={mine?.status === 200 ? (mine.body?.courses ?? []) : []}
+            mine={mine.body.courses}
           />
         ) : null}
         <section aria-labelledby="mostrar-e-aprender" className="flex flex-col gap-5">

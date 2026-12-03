@@ -3,6 +3,11 @@ import {
   FamilyLearnerMaterializationCommandSchema,
   FamilyLearnerMaterializationReceiptSchema,
 } from '@sistemazero/core/profile-admission'
+import {
+  LearnerMaterializationV2CommandSchema,
+  LearnerMaterializationV2ReceiptSchema,
+  learnerMaterializationV2RequestHash,
+} from '@sistemazero/core/profile-admission/materialization-v2'
 import type {
   KidsJourneyOwner,
   KidsJourneyRepository,
@@ -13,7 +18,7 @@ export class KidsProfileAdmissionService {
   constructor(
     private readonly journey: Pick<
       KidsJourneyRepository,
-      'initializeProfile' | 'initializeLearner'
+      'initializeProfile' | 'initializeLearner' | 'initializeLearnerV2'
     >,
   ) {}
 
@@ -39,6 +44,27 @@ export class KidsProfileAdmissionService {
       familyId: custody.familyId,
       creatorAccountSnapshotId: command.creatorAccountSnapshotId,
       policyVersion: policy.version,
+      status: 'materialized',
+    })
+  }
+
+  async initializeLearnerV2(input: unknown) {
+    const command = LearnerMaterializationV2CommandSchema.parse(input),
+      custody = command.learner.custody
+    if (custody.kind !== 'family_account') throw new Error('Custódia de materialização inválida.')
+    const result = await this.journey.initializeLearnerV2(command)
+    if (!result) return null
+    return LearnerMaterializationV2ReceiptSchema.parse({
+      purpose: command.purpose,
+      operationId: command.operationId,
+      admissionAttemptId: command.admissionAttemptId,
+      profileId: command.learner.profileId,
+      familyId: custody.familyId,
+      creatorAccountSnapshotId: command.creatorAccountSnapshotId,
+      authProfileCreatedAtUTC6: command.authProfileCreatedAtUTC6,
+      sourceHash: command.sourceHash,
+      requestHash: learnerMaterializationV2RequestHash(command),
+      policyVersion: result.policyVersion,
       status: 'materialized',
     })
   }

@@ -1,5 +1,7 @@
 import type { AdultJourneyView } from '@sistemazero/core/journey'
+import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { requireStudyCourses, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import type { CatalogCourseView, MyCourseView } from '@sistemazero/member-shell/lib/types'
 import { getSession } from '@/server/session'
@@ -36,7 +38,7 @@ async function pendingCourseTitles(journey: AdultJourneyView | undefined) {
   const weight = (course: MyCourseView) =>
     (course.milestones?.completed && course.milestones.showcased ? 2 : 0) +
     (course.careerSlot == null ? 1 : 0)
-  const slugs = (mine?.status === 200 ? (mine.body?.courses ?? []) : [])
+  const slugs = (mine?.status === 200 ? (studyCoursesOf(mine.body) ?? []) : [])
     .slice()
     .sort((a, b) => weight(a) - weight(b))
     .slice(0, MAX_COURSE_LOOKUPS)
@@ -52,6 +54,12 @@ async function pendingCourseTitles(journey: AdultJourneyView | undefined) {
 }
 
 export default async function ProgressPage() {
+  const collection = await shell.members.listMyCourses()
+  if (collection.status !== 200)
+    throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
+  if (collection.body?.viewMode === 'content_preview')
+    return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
+  const nativeCourses = requireStudyCourses(collection.body)
   const [session, missions, gamification] = await Promise.all([
     getSession(),
     shell.members.getMissionsReadonly().catch(() => null),
@@ -66,7 +74,7 @@ export default async function ProgressPage() {
   const [courseTitles, catalog, mine] = await Promise.all([
     curriculum ? {} : pendingCourseTitles(progress?.journey),
     curriculum ? shell.members.listCatalog().catch(() => null) : null,
-    curriculum ? shell.members.listMyCourses().catch(() => null) : null,
+    curriculum ? Promise.resolve(collection) : null,
   ])
   return (
     <ProgressClient
@@ -82,7 +90,7 @@ export default async function ProgressPage() {
       catalog={
         catalog?.status === 200 ? (catalog.body?.courses ?? []) : ([] as CatalogCourseView[])
       }
-      mine={mine?.status === 200 ? (mine.body?.courses ?? []) : ([] as MyCourseView[])}
+      mine={mine?.status === 200 ? nativeCourses : ([] as MyCourseView[])}
     />
   )
 }

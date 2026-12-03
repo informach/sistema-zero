@@ -121,13 +121,11 @@ export class AdultJourneyService {
    */
   async get(userId: string, privileged = false): Promise<AdultJourneyView> {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const [record, milestones, frozen, reached, retainedCourseIds] = await Promise.all([
-        this.policy(),
-        this.repository.listMilestones(userId),
-        this.repository.listGranted(userId),
-        this.repository.getReached(userId),
-        this.repository.listCourseGrants(userId),
-      ])
+      const record = await this.policy(),
+        milestones = await this.repository.listMilestones(userId),
+        frozen = await this.repository.listGranted(userId),
+        reached = await this.repository.getReached(userId),
+        retainedCourseIds = await this.repository.listCourseGrants(userId)
       const masteryFacts = record.policy.curriculum
         ? await this.readMasteryFacts({ userId, accountId: userId, audience: 'adult' })
         : await noMasteryJourneyFacts({ userId, accountId: userId, audience: 'adult' })
@@ -249,13 +247,11 @@ export class AdultJourneyService {
 
   /** The same projection that supplies the journey also authorizes course navigation. */
   async courseState(userId: string, courseIds: readonly string[]) {
-    const [record, milestones, frozen, reached, retainedCourseIds] = await Promise.all([
-      this.policy(),
-      this.repository.listMilestones(userId),
-      this.repository.listGranted(userId),
-      this.repository.getReached(userId),
-      this.repository.listCourseGrants(userId),
-    ])
+    const record = await this.policy(),
+      milestones = await this.repository.listMilestones(userId),
+      frozen = await this.repository.listGranted(userId),
+      reached = await this.repository.getReached(userId),
+      retainedCourseIds = await this.repository.listCourseGrants(userId)
     const masteryFacts = record.policy.curriculum
       ? await this.readMasteryFacts({ userId, accountId: userId, audience: 'adult' })
       : await noMasteryJourneyFacts({ userId, accountId: userId, audience: 'adult' })

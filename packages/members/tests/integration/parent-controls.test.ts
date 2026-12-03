@@ -281,6 +281,32 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
 })
 
 describe('controles parentais: autoridade atual na porta HTTP', () => {
+  test('marcação isolada de suporte não autoriza consultar ou alterar controles parentais', async () => {
+    let calls = 0
+    const ctx = buildApp({
+        internalToken: TOKEN,
+        guardianAuthority: {
+          authorize: async () => {
+            calls++
+            throw new Error('Suporte não é sessão parental própria')
+          },
+        },
+      }),
+      { accountId, profileId } = ids()
+    for (const mode of ['', 'read', 'write'])
+      for (const method of ['GET', 'PUT']) {
+        const response = await ctx.app.handle(
+          new Request(controlsUrl(profileId), {
+            method,
+            headers: parentHeaders(accountId, { 'x-auth-impersonation-mode': mode }),
+            ...(method === 'PUT' ? { body: JSON.stringify({ clube: false }) } : {}),
+          }),
+        )
+        expect(response.status).toBe(403)
+      }
+    expect(calls).toBe(0)
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
+  })
   test('papel de equipe ou dono antigo sem SID não substitui a sessão parental', async () => {
     let calls = 0
     const ctx = buildApp({
@@ -295,7 +321,8 @@ describe('controles parentais: autoridade atual na porta HTTP', () => {
     const { accountId, profileId } = ids()
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
     const headers = new Headers(parentHeaders(accountId, { 'x-auth-user-role': 'superadmin' }))
-    headers.delete('x-auth-kids-session-id')
+    // The legacy fixture completes omitted gateway headers; an explicit empty SID reaches the real guard.
+    headers.set('x-auth-kids-session-id', '')
     for (const method of ['GET', 'PUT']) {
       const response = await ctx.app.handle(
         new Request(controlsUrl(profileId), {

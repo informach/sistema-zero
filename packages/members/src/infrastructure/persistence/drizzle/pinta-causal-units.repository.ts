@@ -18,29 +18,38 @@ import {
 } from '@sistemazero/core/creations/pinta-causal'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { CREATION_LIMITS } from '../../../domain/creations/creation'
+import { CreationObjectNotPromotableError } from '../../../domain/creations/creation-object-state.errors'
 import {
   PintaCausalError,
   type PintaGraphItem,
   verifyPintaGraph,
 } from '../../../domain/creations/pinta-causal-graph'
+import { assertCanonicalCreationObjectsPromotable } from './canonical-creation-object-state'
+import {
+  type CreationSqlStoreSelection,
+  creationProtocolObjectKey,
+  creationStoreSubject,
+  insertCreation,
+  insertPintaUnit,
+} from './creation-sql-store'
 import { raiseInventoryFloor, usageWith } from './creations.repository'
 import { clearPending, expirePintaUnits as expire } from './pinta-causal-leases'
 import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement'
 import { bumpPintaEpoch } from './pinta-causal-scope'
+import type { PintaSqlRuntime } from './pinta-causal-sql-runtime'
 import {
   type Actor,
   alive,
   checkEpoch,
   DrizzlePintaGraphRepository,
   entry,
-  entryColumns,
-  lock,
   namespace,
+  pintaEntryColumns,
   type Tx,
   wherePersonal,
   whereUnit,
 } from './pinta-causal-store'
-import { creations as c, pintaCausalUnits as u } from './schema'
+import type { creations as c, pintaCausalUnits as u } from './schema'
 
 type Unit = typeof u.$inferSelect
 type Row = typeof c.$inferSelect
@@ -48,11 +57,24 @@ const LEASE_MS = 600_000
 const MAX_ACTIVE = 8
 // Aggregate manifests and attestations, independent of the (up to 1 GiB) document bytes on R2.
 const GRAPH_WORK_BYTES = 32 * 1024 * 1024
-const byScope = (a: Actor) =>
-  and(eq(u.userId, a.userId), eq(u.accountId, a.accountId), eq(u.audience, a.audience))
+const byScope = (a: Actor, selection: CreationSqlStoreSelection) => {
+  const u = selection.tables.units
+  return and(
+    creationStoreSubject(selection, 'units'),
+    eq(u.userId, a.userId),
+    eq(u.accountId, a.accountId),
+    eq(u.audience, a.audience),
+  )
+}
 
-async function unit(tx: Tx, a: Actor, id: string) {
-  const [op] = await tx.select().from(u).where(whereUnit(a, id))
+async function unit(tx: Tx, a: Actor, id: string, runtime: PintaSqlRuntime) {
+  const { selection, budget } = runtime,
+    u = selection.tables.units
+  await budget()
+  const [op] = await tx
+    .select()
+    .from(u)
+    .where(whereUnit(a, id, selection))
   if (!op) throw new PintaCausalError('not-found')
   return op
 }
@@ -61,8 +83,11 @@ async function status(
   tx: Tx,
   a: Actor,
   op: Unit,
+  runtime: PintaSqlRuntime,
   cursor?: string,
 ): Promise<{ status: PintaCausalStatus; uploadBytes: Record<string, number> }> {
+  const { selection, budget } = runtime,
+    c = selection.tables.creations
   const { opId, intentHash, state } = op
   if (state === 'committed' && op.result)
     return { status: { state, result: op.result.receipt }, uploadBytes: {} }
@@ -80,11 +105,16 @@ async function status(
     return { status: { state, opId, intentHash }, uploadBytes: {} }
   if (state !== 'reserved') throw new PintaCausalError('operation-conflict')
   const key = sql<string>`${c.itemId} collate "C"`
+  await budget()
   const rows = await tx
     .select({ binding: c.pendingBinding, bytes: c.pendingBytes })
     .from(c)
     .where(
-      and(wherePersonal(a), eq(c.pendingUnit, opId), cursor ? sql`${key} > ${cursor}` : undefined),
+      and(
+        wherePersonal(a, selection),
+        eq(c.pendingUnit, opId),
+        cursor ? sql`${key} > ${cursor}` : undefined,
+      ),
     )
     .orderBy(key)
     .limit(L.page + 1)
@@ -114,8 +144,10 @@ async function quota(
   a: Actor,
   intent: PintaCausalIntent,
   rows: Map<string, Pick<Row, 'storageRef' | 'deletedAt' | 'bytes'>>,
+  runtime: PintaSqlRuntime,
 ) {
-  const usage = await usageWith(tx, a.userId, a.audience)
+  await runtime.budget()
+  const usage = await usageWith(tx, a.userId, a.audience, runtime.selection)
   let count = usage.countByTool.pinta,
     bytes = usage.totalBytes
   for (const m of intent.members) {
@@ -155,29 +187,35 @@ function matchesHistoricalSlots(operation: PintaCausalOperation, count: number, 
   return true
 }
 
-const revisionColumns = {
-  rowId: c.id,
-  itemId: c.itemId,
-  kind: c.kind,
-  name: c.name,
-  revision: c.revision,
-  formatVersion: c.formatVersion,
-  storageRef: c.storageRef,
-  deletedAt: c.deletedAt,
-  bytes: c.bytes,
-  pendingUnit: c.pendingUnit,
-  pendingRevision: c.pendingRevision,
-  pendingFormat: c.pendingFormatVersion,
-  lastReservedRevision: c.lastReservedRevision,
-  sha: c.causalSha256,
+const revisionColumns = (selection: CreationSqlStoreSelection) => {
+  const c = selection.tables.creations
+  return {
+    rowId: c.id,
+    itemId: c.itemId,
+    kind: c.kind,
+    name: c.name,
+    revision: c.revision,
+    formatVersion: c.formatVersion,
+    storageRef: c.storageRef,
+    deletedAt: c.deletedAt,
+    bytes: c.bytes,
+    pendingUnit: c.pendingUnit,
+    pendingRevision: c.pendingRevision,
+    pendingFormat: c.pendingFormatVersion,
+    lastReservedRevision: c.lastReservedRevision,
+    sha: c.causalSha256,
+  }
 }
-async function revisions(tx: Tx, a: Actor, intent: PintaCausalIntent) {
+async function revisions(tx: Tx, a: Actor, intent: PintaCausalIntent, runtime: PintaSqlRuntime) {
+  const { selection, budget } = runtime,
+    c = selection.tables.creations
+  await budget()
   const rows = await tx
-    .select(revisionColumns)
+    .select(revisionColumns(selection))
     .from(c)
     .where(
       and(
-        wherePersonal(a),
+        wherePersonal(a, selection),
         inArray(
           c.itemId,
           intent.members.map((m) => m.itemId),
@@ -190,33 +228,38 @@ async function revisions(tx: Tx, a: Actor, intent: PintaCausalIntent) {
 
 export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
   reserve(a: Actor, page: PintaCausalReservePage) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
+    return this.transaction(a, true, async (tx, runtime) => {
+      const { selection, budget } = runtime,
+        { creations: c, units: u } = selection.tables
       const now = this.clock()
-      await expire(tx, a, now)
-      let [op] = await tx.select().from(u).where(whereUnit(a, page.opId))
+      await expire(tx, a, now, false, selection, budget)
+      await budget()
+      let [op] = await tx
+        .select()
+        .from(u)
+        .where(whereUnit(a, page.opId, selection))
       if (op && op.intentHash !== page.intentHash) throw new PintaCausalError('operation-conflict')
-      if (op && op.state !== 'collecting') return status(tx, a, op)
-      await checkEpoch(tx, a, page.baseEpoch, page.reader)
+      if (op && op.state !== 'collecting') return status(tx, a, op, runtime)
+      await checkEpoch(tx, a, page.baseEpoch, page.reader, selection, budget)
       if (!op) {
+        await budget()
         const [active] = await tx
           .select({ n: sql<number>`count(*)::int` })
           .from(u)
-          .where(and(byScope(a), inArray(u.state, ['collecting', 'reserved'])))
+          .where(and(byScope(a, selection), inArray(u.state, ['collecting', 'reserved'])))
         if ((active?.n ?? 0) >= MAX_ACTIVE) throw new PintaCausalError('quota')
-        ;[op] = await tx
-          .insert(u)
-          .values({
-            ...a,
-            opId: page.opId,
-            intentHash: page.intentHash,
-            state: 'collecting',
-            pages: [],
-            expiresAt: new Date(now.getTime() + LEASE_MS),
-          })
-          .returning()
+        await budget()
+        ;[op] = await insertPintaUnit(tx, selection, {
+          ...a,
+          opId: page.opId,
+          intentHash: page.intentHash,
+          state: 'collecting',
+          pages: [],
+          expiresAt: new Date(now.getTime() + LEASE_MS),
+        }).returning()
       }
       if (!op) throw new PintaCausalError('operation-conflict')
+      this.context?.restrictUntil(op.expiresAt.toISOString())
       const pages = Array.isArray(op.pages) ? op.pages : []
       const first = pages[0]
       if (
@@ -233,8 +276,12 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
       if (Buffer.byteLength(JSON.stringify(pages)) > L.intentBytes + pages.length * 384)
         throw new PintaCausalError('quota')
       if (pages.length < page.pages) {
-        await tx.update(u).set({ pages }).where(whereUnit(a, page.opId))
-        return status(tx, a, { ...op, pages })
+        await budget()
+        await tx
+          .update(u)
+          .set({ pages })
+          .where(whereUnit(a, page.opId, selection))
+        return status(tx, a, { ...op, pages }, runtime)
       }
       pages.sort((a, b) => a.page - b.page)
       const parsed = PintaCausalIntentSchema.safeParse({
@@ -249,12 +296,13 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
       if (!parsed.success || (await pintaCausalIntentHash(parsed.data)) !== page.intentHash)
         throw new PintaCausalError('operation-conflict')
       const intent = parsed.data
-      const rows = await revisions(tx, a, intent)
-      await quota(tx, a, intent, rows)
+      const rows = await revisions(tx, a, intent, runtime)
+      await quota(tx, a, intent, rows, runtime)
+      await budget()
       const [staged] = await tx
         .select({ bytes: sql<string>`coalesce(sum(${c.pendingBytes}),0)` })
         .from(c)
-        .where(and(wherePersonal(a), sql`${c.pendingUnit} is not null`))
+        .where(and(wherePersonal(a, selection), sql`${c.pendingUnit} is not null`))
       const candidateBytes = intent.members.reduce(
         (sum, m) => sum + (m.action === 'put' ? m.bytes : 0),
         0,
@@ -313,13 +361,15 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
               }
             : {}),
         }
-        if (r)
+        if (r) {
+          await budget()
           await tx
             .update(c)
             .set(pending)
-            .where(and(wherePersonal(a), eq(c.itemId, m.itemId)))
-        else if (m.action === 'put')
-          await tx.insert(c).values({
+            .where(and(wherePersonal(a, selection), eq(c.itemId, m.itemId)))
+        } else if (m.action === 'put') {
+          await budget()
+          await insertCreation(tx, selection, {
             ...a,
             id: randomUUID(),
             tool: 'pinta',
@@ -331,36 +381,53 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
             syncedAt: now,
             ...pending,
           })
+        }
         if (m.action === 'put') {
-          await trackPintaObjects(tx, a, binding)
+          await budget()
+          await trackPintaObjects(tx, a, binding, selection)
           floor = Math.max(floor, pintaInventoryFloor('pinta', m.kind, m.formatVersion))
         }
       }
-      if (floor > 1) await raiseInventoryFloor(tx, { ...a, tool: 'pinta' }, a.audience, floor)
+      if (floor > 1) {
+        await budget()
+        await raiseInventoryFloor(tx, { ...a, tool: 'pinta' }, a.audience, floor, selection)
+      }
+      await budget()
       await tx
         .update(u)
         .set({ state: 'reserved', intent, pages: null })
-        .where(whereUnit(a, op.opId))
-      return status(tx, a, { ...op, state: 'reserved', intent, pages: null })
+        .where(whereUnit(a, op.opId, selection))
+      return status(tx, a, { ...op, state: 'reserved', intent, pages: null }, runtime)
     })
   }
 
   status(a: Actor, p: { opId: string; cursor?: string }) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
-      await expire(tx, a, this.clock())
-      return status(tx, a, await unit(tx, a, p.opId), p.cursor)
+    return this.transaction(a, this.selection.kind === 'legacy', async (tx, runtime) => {
+      const { selection, budget } = runtime
+      if (selection.kind === 'legacy') await expire(tx, a, this.clock(), false, selection, budget)
+      const op = await unit(tx, a, p.opId, runtime)
+      const current: Unit =
+        selection.kind === 'canonical' &&
+        (op.state === 'collecting' || op.state === 'reserved') &&
+        op.expiresAt <= this.clock()
+          ? { ...op, state: 'expired', intent: null, pages: null }
+          : op
+      return status(tx, a, current, runtime, p.cursor)
     })
   }
 
   member(a: Actor, p: { opId: string; itemId: string }) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
-      const op = await unit(tx, a, p.opId)
+    return this.transaction(a, false, async (tx, runtime) => {
+      const { selection, budget } = runtime,
+        c = selection.tables.creations,
+        entryColumns = pintaEntryColumns(selection)
+      const op = await unit(tx, a, p.opId, runtime)
       if (op.state !== 'reserved' || !op.intent || op.expiresAt <= this.clock())
         throw new PintaCausalError('operation-expired')
-      await checkEpoch(tx, a, op.intent.baseEpoch, op.intent.reader)
+      this.context?.restrictUntil(op.expiresAt.toISOString())
+      await checkEpoch(tx, a, op.intent.baseEpoch, op.intent.reader, selection, budget)
       const member = op.intent.members.find((m) => m.itemId === p.itemId)
+      await budget()
       const [row] = await tx
         .select({
           ...entryColumns,
@@ -369,9 +436,11 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
           manifest: c.causalManifest,
         })
         .from(c)
-        .where(and(wherePersonal(a), eq(c.pendingUnit, p.opId), eq(c.itemId, p.itemId)))
+        .where(and(wherePersonal(a, selection), eq(c.pendingUnit, p.opId), eq(c.itemId, p.itemId)))
       if (!member || !row?.binding) throw new PintaCausalError('not-found')
-      const original = op.intent.inverseOf ? (await unit(tx, a, op.intent.inverseOf)).result : null
+      const original = op.intent.inverseOf
+        ? (await unit(tx, a, op.intent.inverseOf, runtime)).result
+        : null
       const oldMember = original?.receipt.members.find((m) => m.itemId === p.itemId)
       const inverse =
         original && oldMember
@@ -403,73 +472,97 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
   }
 
   attest(a: Actor, p: PintaCausalAttestation) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
+    return this.transaction(a, true, async (tx, runtime) => {
+      const { selection, budget } = runtime,
+        { creations: c, units: u } = selection.tables
       const b = p.binding
+      await budget()
       const [row] = await tx
         .select({ binding: c.pendingBinding, proof: c.pendingAttestation })
         .from(c)
-        .where(and(wherePersonal(a), eq(c.pendingUnit, b.opId), eq(c.itemId, b.itemId)))
+        .where(and(wherePersonal(a, selection), eq(c.pendingUnit, b.opId), eq(c.itemId, b.itemId)))
       if (
         !row?.binding ||
         !isDeepStrictEqual(row.binding, b) ||
         Date.parse(b.expiresAt) <= this.clock().getTime()
       )
         throw new PintaCausalError('unverified-content', b.itemId)
+      this.context?.restrictUntil(b.expiresAt)
       if (row.proof && !isDeepStrictEqual(row.proof, p))
         throw new PintaCausalError('operation-conflict', b.itemId)
       if (!row.proof) {
         const bytes = Buffer.byteLength(JSON.stringify(p))
         const used = sql<number>`coalesce((${u.pages}->>'proofBytes')::integer,0)+${bytes}`
-        const [accepted] = await tx
-          .update(u)
-          .set({ pages: sql`jsonb_build_object('proofBytes',${used})` })
-          .where(
-            and(whereUnit(a, b.opId), eq(u.state, 'reserved'), sql`${used}<=${GRAPH_WORK_BYTES}`),
+        await budget()
+        const patch = { pages: sql`jsonb_build_object('proofBytes',${used})` },
+          where = and(
+            whereUnit(a, b.opId, selection),
+            eq(u.state, 'reserved'),
+            sql`${used}<=${GRAPH_WORK_BYTES}`,
           )
-          .returning({ opId: u.opId })
+        const [accepted] =
+          selection.kind === 'canonical'
+            ? await tx
+                .update(selection.tables.units)
+                .set(patch)
+                .where(where)
+                .returning({ opId: selection.tables.units.opId })
+            : await tx
+                .update(selection.tables.units)
+                .set(patch)
+                .where(where)
+                .returning({ opId: selection.tables.units.opId })
         if (!accepted) throw new PintaCausalError('quota')
+        await budget()
         await tx
           .update(c)
           .set({ pendingAttestation: p })
-          .where(and(wherePersonal(a), eq(c.pendingUnit, b.opId), eq(c.itemId, b.itemId)))
+          .where(
+            and(wherePersonal(a, selection), eq(c.pendingUnit, b.opId), eq(c.itemId, b.itemId)),
+          )
       }
       return { verified: true }
     })
   }
 
   abort(a: Actor, p: { opId: string }) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
-      await expire(tx, a, this.clock())
-      const op = await unit(tx, a, p.opId)
+    return this.transaction(a, true, async (tx, runtime) => {
+      const { selection, budget } = runtime,
+        { creations: c, units: u } = selection.tables
+      await expire(tx, a, this.clock(), false, selection, budget)
+      const op = await unit(tx, a, p.opId, runtime)
       if (op.state === 'collecting' || op.state === 'reserved') {
+        await budget()
         await tx
           .update(c)
           .set(clearPending())
-          .where(and(wherePersonal(a), eq(c.pendingUnit, p.opId)))
+          .where(and(wherePersonal(a, selection), eq(c.pendingUnit, p.opId)))
+        await budget()
         await tx
           .update(u)
           .set({ state: 'aborted', intent: null, pages: null })
-          .where(whereUnit(a, p.opId))
-        return status(tx, a, { ...op, state: 'aborted' })
+          .where(whereUnit(a, p.opId, selection))
+        return status(tx, a, { ...op, state: 'aborted' }, runtime)
       }
-      return status(tx, a, op)
+      return status(tx, a, op, runtime)
     })
   }
 
   commit(a: Actor, p: { opId: string }) {
-    return this.db.transaction(async (tx) => {
-      await lock(tx, a)
+    return this.transaction(a, true, async (tx, runtime) => {
+      const { selection, budget } = runtime,
+        { creations: c, units: u } = selection.tables,
+        entryColumns = pintaEntryColumns(selection)
       const now = this.clock()
-      const op = await unit(tx, a, p.opId)
-      if (op.state === 'committed') return status(tx, a, op)
+      const op = await unit(tx, a, p.opId, runtime)
+      if (op.state === 'committed') return status(tx, a, op, runtime)
       if (op.expiresAt <= now) throw new PintaCausalError('operation-expired')
+      this.context?.restrictUntil(op.expiresAt.toISOString())
       const intent = op.intent
       if (op.state !== 'reserved' || !intent) throw new PintaCausalError('operation-conflict')
-      const state = await checkEpoch(tx, a, intent.baseEpoch, intent.reader)
-      const rows = await revisions(tx, a, intent)
-      await quota(tx, a, intent, rows)
+      const state = await checkEpoch(tx, a, intent.baseEpoch, intent.reader, selection, budget)
+      const rows = await revisions(tx, a, intent, runtime)
+      await quota(tx, a, intent, rows, runtime)
       // Keep complete old manifests for writers. On unchanged consumers only references to
       // affected IDs and selectors whose resolution could change participate in the proof.
       // Unknown stays SQL NULL, so absence of coverage can never look like an empty manifest.
@@ -489,24 +582,27 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
            where ${idSet}::jsonb ? (edge->>'id')),'[]'::jsonb),
          'doorSelectors',coalesce((select jsonb_agg(value) from jsonb_array_elements_text(${c.causalManifest}->'doorSelectors') value
            where ${selectorSet}::jsonb ? value),'[]'::jsonb)) end`
+      await budget()
       const [size] = await tx
         .select({
           bytes: sql<string>`coalesce(sum(coalesce(octet_length((${projected})::text),0) + case when ${c.pendingUnit}=${p.opId} then coalesce(octet_length(${c.pendingAttestation}::text),0) else 0 end),0)`,
         })
         .from(c)
-        .where(wherePersonal(a))
+        .where(wherePersonal(a, selection))
       if (Number(size?.bytes ?? 0) > GRAPH_WORK_BYTES) throw new PintaCausalError('quota')
+      await budget()
       const items = await tx
         .select({ ...entryColumns, manifest: projected })
         .from(c)
-        .where(and(wherePersonal(a), alive()))
+        .where(and(wherePersonal(a, selection), alive(selection)))
       const before = new Map<string, PintaGraphItem>(
         items.map((r) => [r.itemId, { ...entry(r), manifest: r.manifest }]),
       )
+      await budget()
       const pending = await tx
         .select({ itemId: c.itemId, b: c.pendingBinding, p: c.pendingAttestation })
         .from(c)
-        .where(and(wherePersonal(a), eq(c.pendingUnit, op.opId)))
+        .where(and(wherePersonal(a, selection), eq(c.pendingUnit, op.opId)))
       const proofs = new Map<string, PintaCausalAttestation>()
       for (const r of pending) {
         if (!r.p || !r.b || !isDeepStrictEqual(r.b, r.p.binding))
@@ -527,7 +623,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
           throw new PintaCausalError('stale-base', m.itemId)
       }
       if (intent.inverseOf) {
-        const source = await unit(tx, a, intent.inverseOf)
+        const source = await unit(tx, a, intent.inverseOf, runtime)
         if (
           !source.result ||
           source.state !== 'committed' ||
@@ -566,6 +662,28 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
       }
       const nextEpoch = (state.epoch + 1n).toString()
       const after = verifyPintaGraph(before, intent, proofs, nextEpoch, !!intent.inverseOf)
+      if (selection.kind === 'canonical') {
+        const objectKeys = intent.members.flatMap((member) => {
+          if (member.action !== 'put') return []
+          const proof = proofs.get(member.itemId)
+          if (!proof) throw new PintaCausalError('unverified-content', member.itemId)
+          return [creationProtocolObjectKey(selection, pintaCausalBlobKey(proof.binding, 'sealed'))]
+        })
+        if (objectKeys.length) {
+          try {
+            await assertCanonicalCreationObjectsPromotable(tx, {
+              identity: selection.identity,
+              tool: 'pinta',
+              objectKeys,
+              beforeSql: budget,
+            })
+          } catch (error) {
+            if (error instanceof CreationObjectNotPromotableError)
+              throw new PintaCausalError('operation-expired')
+            throw error
+          }
+        }
+      }
       const result: PintaCausalResult = {
         opId: op.opId,
         intentHash: op.intentHash,
@@ -578,6 +696,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
       for (const m of intent.members) {
         const proof = proofs.get(m.itemId)!,
           b = proof.binding
+        await budget()
         await retirePintaPointer(
           tx,
           a,
@@ -585,6 +704,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
           b.baseRevision,
           rows.get(m.itemId)?.storageRef ?? null,
           now,
+          selection,
         )
         const layoutRevision = after.get(m.itemId)?.layoutRevision ?? null
         const oldSheet = before.get(m.itemId)?.manifest?.sheet
@@ -606,7 +726,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
             ? { deletedAt: now, storageRef: null, bytes: 0, thumb: null }
             : {
                 deletedAt: null,
-                storageRef: pintaCausalBlobKey(b, 'sealed'),
+                storageRef: creationProtocolObjectKey(selection, pintaCausalBlobKey(b, 'sealed')),
                 bytes: m.bytes,
                 formatVersion: m.formatVersion,
                 name: m.name,
@@ -614,6 +734,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
                 itemUpdatedAt: new Date(m.itemUpdatedAt),
                 thumb: m.thumb?.startsWith('data:image/') ? m.thumb : null,
               }
+        await budget()
         await tx
           .update(c)
           .set({
@@ -628,10 +749,14 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
             parts: [],
             syncedAt: now,
           })
-          .where(and(wherePersonal(a), eq(c.itemId, m.itemId), eq(c.pendingUnit, p.opId)))
+          .where(
+            and(wherePersonal(a, selection), eq(c.itemId, m.itemId), eq(c.pendingUnit, p.opId)),
+          )
       }
       // A protocol-aware commit publishes certified links. A queued single-item upload can no longer supersede them.
-      await bumpPintaEpoch(tx, a, true)
+      await budget()
+      await bumpPintaEpoch(tx, a, true, 1, selection)
+      await budget()
       await tx
         .update(u)
         .set({
@@ -640,7 +765,7 @@ export class DrizzlePintaCausalRepository extends DrizzlePintaGraphRepository {
           pages: null,
           intent: null,
         })
-        .where(whereUnit(a, p.opId))
+        .where(whereUnit(a, p.opId, selection))
       return { status: { state: 'committed' as const, result }, uploadBytes: {} }
     })
   }

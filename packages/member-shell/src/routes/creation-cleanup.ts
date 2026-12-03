@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
 import type { GatewayModule } from '../server/gateway'
+import { drainCanonicalCreationRetirements } from '../server/canonical-creation-retirement'
 import { r2DeleteObjectsUgc, r2DeleteUgcPrefixes } from '../server/r2'
 
 interface CleanupJob {
@@ -56,6 +57,7 @@ export function createCreationCleanupWorkerRoutes(deps: {
         // A nuvem causal do Pinta vale para todo perfil (23/11/2026): o worker declara sempre que
         // entende as chaves exatas de `pinta` e de `studio-seal`.
         const scopes = ['pensa', 'gallery', 'pinta', 'studio-seal']
+        const canonical = await drainCanonicalCreationRetirements({ gateway: deps.gateway, deleteObjects: deps.deleteObjects })
         let rewardsFailed = false
         try {
           const drained = await deps.gateway.gatewayFetchHmac(
@@ -80,7 +82,7 @@ export function createCreationCleanupWorkerRoutes(deps: {
           const job = claimed.body?.job
           if (claimed.status >= 400 || !job) {
             return NextResponse.json(
-              { completed, failed, rewardsFailed, upstreamStatus: claimed.status },
+              { completed, failed, rewardsFailed, canonical, upstreamStatus: claimed.status },
               { status: 502 },
             )
           }
@@ -142,10 +144,11 @@ export function createCreationCleanupWorkerRoutes(deps: {
         return NextResponse.json({
           completed,
           failed,
+          canonical,
           compacted,
           tombstoneCompactionFailed,
           rewardsFailed,
-        })
+        }, { status: canonical.unavailable ? 502 : 200 })
       },
     },
   }

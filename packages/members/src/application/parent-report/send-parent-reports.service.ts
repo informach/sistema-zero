@@ -64,7 +64,14 @@ function childSummary(name: string, stats: ChildStatsView): string {
   for (const game of stats.games ?? []) {
     lines.push(`   • 🎮 Publicou o jogo "${game.title}" no Mural!`)
   }
-  if (lines.length === 1) lines.push('   • Semana tranquila, sem atividade registrada.')
+  if (lines.length === 1)
+    lines.push(
+      stats.games === null
+        ? '   • Não há outras atividades nos registros disponíveis desta semana.'
+        : '   • Semana tranquila, sem atividade registrada.',
+    )
+  if (stats.games === null)
+    lines.push('   • Os jogos desta semana não estão disponíveis neste resumo.')
   const highlight = stats.skills?.highlight
   if (highlight) {
     const skill = SKILLS[highlight.skill]

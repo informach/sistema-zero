@@ -1,7 +1,7 @@
 import { expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection } from '@sistemazero/core/learning'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
+import { buildApp, grantLifetime, seedSampleCourse, LEARNING_TEST_INTERNAL_TOKEN, LEARNING_TEST_KIDS_SESSION_ID } from '../helpers'
 
 /**
  * Uma aula Kids publicada com uma entrega pela galeria (Pinta: 2 a 3 desenhos; Estúdio: 1 projeto)
@@ -16,6 +16,7 @@ export function galleryLesson(
     course = seedSampleCourse(env.courses, 'galeria', 'published', 'kids')
   const owner = { userId: randomUUID(), accountId: randomUUID(), privileged: false },
     sibling = randomUUID()
+  const deliveryActor = { kind: 'learner_profile' as const, actor: { userId: owner.accountId, profileId: owner.userId, sessionId: LEARNING_TEST_KIDS_SESSION_ID }, sessionExpiresAt: new Date(env.clockRef.now.getTime() + 60_000).toISOString() }
   grantLifetime(env.entitlements, { userId: owner.accountId, courseRef: course.slug })
   grantLifetime(env.entitlements, { userId: owner.accountId, courseRef: 'pinta' })
   const lessonId = course.lessonIds[0],
@@ -89,8 +90,7 @@ export function galleryLesson(
       new Request(`http://localhost/members${path}`, {
         method: body === undefined ? 'GET' : 'POST',
         headers: {
-          'x-auth-user-id': userId,
-          'x-auth-account-id': owner.accountId,
+          ...(path.startsWith('/internal') ? { 'x-internal-token': options.internalToken ?? LEARNING_TEST_INTERNAL_TOKEN } : { 'x-auth-user-id': userId, 'x-auth-account-id': owner.accountId }),
           'content-type': 'application/json',
           ...extra,
         },
@@ -122,6 +122,7 @@ export function galleryLesson(
   return {
     ...env,
     owner,
+    deliveryActor,
     sibling,
     course,
     lessonId,

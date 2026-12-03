@@ -8,7 +8,8 @@ export function resolveParentActor(headers: Record<string, string | undefined>) 
   if (
     headers['x-auth-account-id'] ||
     headers['x-auth-kids-context'] !== 'parent' ||
-    headers['x-auth-impersonator-id']
+    headers['x-auth-impersonator-id'] ||
+    headers['x-auth-impersonation-mode'] !== undefined
   )
     throw new AccessDeniedError('Use a sessão do responsável na área dos pais.')
   const actor = ParentProfileActorSchema.safeParse({

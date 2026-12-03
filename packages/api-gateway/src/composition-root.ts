@@ -269,6 +269,7 @@ export async function createApplication(
     env,
     logger,
     pipeline,
+    routing: {resolver, defaultVersion:config.defaultVersion, versionHeaders:config.versionHeaders},
     corsConfig: config.cors,
     health,
     store,
