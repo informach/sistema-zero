@@ -16,6 +16,7 @@
  *   centrada na origem; o avatar tem a origem nos pés.
  */
 import type { Camera, Object3D, Scene, WebGLRenderer } from 'three'
+import { MULTIPLAYER_PRESENTATION_MAX_OBJECTS } from '../multiplayer/presentationLimits'
 
 /** A cena vigente: um marcador congelado por mundo carregado. */
 export interface World3dScene {
@@ -198,8 +199,11 @@ export const WORLD_3D_HOST_API_KEYS = [
   'exportCollisionMap',
 ] as const satisfies readonly (keyof World3dHostApi)[]
 
-/** Teto de objetos de apresentação por cena, somando as camadas (o mesmo do runtime). */
-export const WORLD_3D_PRESENTATION_MAX_OBJECTS = 300
+/**
+ * Teto de objetos de apresentação por cena, somando as camadas (o mesmo do runtime): o orçamento
+ * comum dos motores 3D, derivado dos limites da simulação (`presentationLimits.ts`).
+ */
+export const WORLD_3D_PRESENTATION_MAX_OBJECTS = MULTIPLAYER_PRESENTATION_MAX_OBJECTS
 
 /** Amostras por lado do terreno exportado (o teto do heightfield do kernel). */
 export const WORLD_3D_MAP_SAMPLES = 65

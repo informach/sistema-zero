@@ -1,3 +1,5 @@
+import { WORLD_3D_PRESENTATION_MAX_OBJECTS } from './runtimeContract'
+
 /**
  * Quem HOSPEDA o Mundo 3D (MP-38): a prévia (pausa) e o Multiplayer, que mostra numa camada
  * própria o que o kernel decidiu. Fragmento inserido na IIFE do runtime principal (marcador
@@ -19,17 +21,22 @@
  *   andam nem aparecem, e o que eles disparam no mundo (moedas, pontos, portas, corrida) fica
  *   parado. É o caminho online explícito: quem anda é a réplica, pela pose que o kernel decidiu.
  * - CAMADA de apresentação: objetos fora dos colisores, das moedas, das portas, do minimapa e dos
- *   ganchos da criança, com teto próprio de 300 por cena somando as camadas. O avatar usa o
+ *   ganchos da criança, com o teto comum dos motores 3D por cena (`presentationLimits.ts`),
+ *   somando as camadas. O avatar usa o
  *   visual da pessoa da criança (o modelo do Molda quando ele já chegou, o boneco enquanto não).
  * - MAPA DE COLISÃO: a foto do mundo PUBLICADO, tirada uma vez quando tudo carregou (terreno,
  *   colisores e limites). O que muda durante o jogo não entra nela.
  *
- * ⚠️ Sem crase e sem cifrão-chave dentro do literal. Avisos sem o vocabulário interno
+ * - FIM: depois do `disposeAll` nada roda nem avisa: `dispose` é o último aviso, uma execução nova
+ *   do projeto é ignorada e um "Jogar de novo" que estava a caminho não recomeça o mundo descartado.
+ *
+ * ⚠️ Sem crase e sem cifrão-chave dentro do literal (fora o teto, interpolado aqui no TypeScript). Avisos sem o vocabulário interno
  * (`docDrift.test.ts`).
  */
 export const world3DHostRuntimeSource = `
   // ---- Quem hospeda o mundo (a prévia e o Multiplayer) ----
-  var MAX_HOSTED_OBJECTS = 300;
+  var MAX_HOSTED_OBJECTS = ${WORLD_3D_PRESENTATION_MAX_OBJECTS};
+  var _hostTerminal = false;
   var HOST_MAP_SAMPLES = 65;
   var _hostPaused = false;
   var _hostRestartQueued = false;
@@ -60,6 +67,9 @@ export const world3DHostRuntimeSource = `
     };
   }
   function emitLifecycle(type) {
+    // Depois do descarte não sai mais nada: o aviso de descarte é o último.
+    if (_hostTerminal) return;
+    if (type === 'dispose') _hostTerminal = true;
     _lifecycleQueue.push(Object.freeze({ type: type, scene: _hostScene }));
     if (_lifecycleBusy) return;
     _lifecycleBusy = true;
@@ -94,6 +104,7 @@ export const world3DHostRuntimeSource = `
   }
   function renewHostScene(type) {
     retireHostScene();
+    if (disposed) return;
     _hostScene = !disposed && worldReady && scene
       ? Object.freeze({ serial: ++_hostSerial, scene: scene, camera: camera, renderer: renderer })
       : null;
@@ -433,7 +444,7 @@ export const world3DHostRuntimeSource = `
       obj.add(ring);
       return true;
     };
-    layer.isSelected = function (obj) { return owns(obj) && !!obj.userData.szRing; };
+    layer.isSelected = function (obj) { return live() && owns(obj) && !!obj.userData.szRing; };
     // Estado do avatar ('parado', 'andando', 'correndo', 'pulando'…): toca a animação que a
     // criança amarrou ao personagem; vazio volta ao automático (pela velocidade da pose).
     layer.setState = function (obj, stateName) {
@@ -441,7 +452,7 @@ export const world3DHostRuntimeSource = `
       obj.userData.szAvatar.state = text(stateName, '');
       return true;
     };
-    layer.stateOf = function (obj) { return owns(obj) && obj.userData.szAvatar ? obj.userData.szAvatar.state : ''; };
+    layer.stateOf = function (obj) { return live() && owns(obj) && obj.userData.szAvatar ? obj.userData.szAvatar.state : ''; };
     // Explosão de partículas num ponto (um efeito confirmado).
     layer.burst = function (x, y, z) {
       if (!live() || !finite(x) || !finite(y) || !finite(z)) return false;

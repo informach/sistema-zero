@@ -2214,6 +2214,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     };
   }
   function restartLight() {
+    // Um "Jogar de novo" a caminho (o recomeço das regras é adiado) não refaz um mundo descartado.
+    if (disposed) return;
     rules.reset(true);
     if (spawnSnap) {
       restoreBody(carState, spawnSnap.car);
@@ -8877,6 +8879,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   }
 
   function runProject(fn) {
+    // Um mundo descartado não roda o projeto de novo (uma nova carga é um documento novo).
+    if (disposed) return;
     if (typeof fn !== 'function') {
       warn('o projeto precisa de uma função de início');
       return;

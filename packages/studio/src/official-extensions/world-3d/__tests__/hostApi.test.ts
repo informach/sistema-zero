@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test'
 import type { Object3D } from 'three'
 import * as RealTHREE from 'three'
+import { MULTIPLAYER_PRESENTATION_MAX_OBJECTS } from '../../multiplayer/presentationLimits'
 import { world3DRuntimeForVariant } from '../runtime'
 import {
   WORLD_3D_HOST_API_KEYS,
@@ -76,6 +77,52 @@ describe('Mundo 3D — chaves de quem hospeda', () => {
       expect(Object.keys(api)).not.toContain(key)
     }
     expect(Object.keys(api)).not.toContain('exportCollisionMap')
+  })
+})
+
+describe('Mundo 3D — fim do mundo (estado terminal)', () => {
+  it('depois do descarte, uma execução nova do projeto não roda', async () => {
+    const { api } = await world()
+    api.disposeAll()
+    let ran = 0
+    ;(api as unknown as { runProject(fn: () => void): void }).runProject(() => {
+      ran++
+    })
+    expect(ran).toBe(0)
+  })
+
+  it('um "Jogar de novo" a caminho não refaz o mundo descartado', async () => {
+    const { api } = await world((a) => {
+      a.person('#f97316', 'bone')
+      a.hudText('top-left', 'Floresta')
+    })
+    const warnings: string[] = []
+    const original = console.warn
+    console.warn = (...parts: unknown[]) => warnings.push(parts.map(String).join(' '))
+    try {
+      // O recomeço das regras é adiado (pausa agora, recomeça no próximo giro).
+      api.restart()
+      api.disposeAll()
+      await tick()
+      await tick()
+    } finally {
+      console.warn = original
+    }
+    expect(warnings.filter((text) => text.includes('recomeçar'))).toEqual([])
+    // Nada do mundo voltou à página depois do descarte.
+    expect(document.querySelectorAll('#szw3d-stage')).toHaveLength(0)
+  })
+
+  it('o aviso de descarte é o último: nada sai depois dele', async () => {
+    const { api } = await world()
+    const seen = events(api)
+    api.pause()
+    api.disposeAll()
+    api.resume()
+    api.restart()
+    await tick()
+    await tick()
+    expect(seen.map((event) => event.type)).toEqual(['pause', 'dispose'])
   })
 })
 
@@ -334,14 +381,19 @@ describe('Mundo 3D — camada de apresentação', () => {
     expect(other.count()).toBe(1)
   })
 
-  it('o teto de 300 vale somando as camadas e a remoção devolve a vaga', async () => {
+  it('o teto comum dos motores 3D vale somando as camadas e a remoção devolve a vaga', async () => {
+    // O orçamento de apresentação v1 (128 raízes + 128 marcadores + 512 formas), o mesmo do
+    // Jogo 3D e do 3D Avançado.
+    expect(WORLD_3D_PRESENTATION_MAX_OBJECTS).toBe(MULTIPLAYER_PRESENTATION_MAX_OBJECTS)
+    expect(WORLD_3D_PRESENTATION_MAX_OBJECTS).toBe(768)
     const { api } = await world()
-    const first = layerOf(api, 250)
+    const first = layerOf(api, 700)
     const second = layerOf(api)
     const made: Object3D[] = []
-    for (let i = 0; i < 250; i++) made.push(first.createBox() as Object3D)
+    for (let i = 0; i < 700; i++) made.push(first.createBox() as Object3D)
     expect(first.createBox()).toBeNull()
-    for (let i = 0; i < 50; i++) expect(second.createSphere()).not.toBeNull()
+    for (let i = 0; i < WORLD_3D_PRESENTATION_MAX_OBJECTS - 700; i++)
+      expect(second.createSphere()).not.toBeNull()
     expect(second.createSphere()).toBeNull()
     expect(first.count() + second.count()).toBe(WORLD_3D_PRESENTATION_MAX_OBJECTS)
     expect(first.remove(made[0] as Object3D)).toBe(true)
