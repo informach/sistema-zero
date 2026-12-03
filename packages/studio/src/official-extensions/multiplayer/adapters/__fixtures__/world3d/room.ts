@@ -173,7 +173,8 @@ async function openSession(
         },
       })
       if (adapter) await adapter.attach({ playerSlot: slot, rules: options.rules })
-      window.run()
+      // O início é o aviso oficial da cena nova (os modelos podem continuar chegando).
+      await window.run()
     }
     // O aviso da cena nova sai numa microtarefa do runtime.
     await new Promise((done) => setTimeout(done, 0))

@@ -89,12 +89,42 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
   const api = raw.SZWorld3D as TestApi | undefined
   if (!api) throw new Error('O runtime do Mundo 3D não iniciou no iframe.')
   /** O mundo da criança, como sai do gerador: outro módulo, que roda depois do runtime. */
-  const run = () => {
-    const project = doc.createElement('script')
-    project.type = 'module'
-    project.textContent = world3dGeneratedScript()
-    doc.body.appendChild(project)
-  }
+  /**
+   * O mundo da criança como sai do gerador (outro módulo, depois do runtime). O começo é o aviso
+   * oficial da cena nova (`onLifecycle('scene')`), não uma sondagem; os modelos podem continuar
+   * chegando, e o atraso ou a falha deles só muda a aparência.
+   */
+  const run = () =>
+    new Promise<void>((resolve, reject) => {
+      let settled = false
+      let deadline: number | null = null
+      let stop = () => {}
+      const finish = () => {
+        settled = true
+        if (deadline !== null) window.clearTimeout(deadline)
+        deadline = null
+        stop()
+      }
+      const fail = (message: string) => {
+        if (settled) return
+        finish()
+        reject(new Error(message))
+      }
+      stop = api.onLifecycle((event) => {
+        if (settled) return
+        if (event.type === 'dispose') fail('O mundo foi descartado durante o início.')
+        else if (event.type === 'scene' && event.scene) {
+          finish()
+          resolve()
+        }
+      })
+      deadline = window.setTimeout(() => fail('O mundo não criou a cena.'), 20_000)
+      const project = doc.createElement('script')
+      project.type = 'module'
+      project.textContent = world3dGeneratedScript()
+      project.onerror = () => fail('O módulo do mundo não executou.')
+      doc.body.appendChild(project)
+    })
   let shakes = 0
   const cameraShake = api.cameraShake
   api.cameraShake = (strength, seconds) => {
@@ -123,6 +153,8 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
       // A foto do mundo sai quando tudo carregou, logo antes de o laço ligar.
       for (let index = 0; index < 800 && !api.exportCollisionMap().ok; index++)
         await new Promise((done) => setTimeout(done, 25))
+      const result = api.exportCollisionMap()
+      if (!result.ok) throw new Error(`O mundo não terminou de carregar (${result.code}).`)
     },
     // O navegador desenha no laço de animação do próprio runtime.
     frame() {},
@@ -196,7 +228,7 @@ interface Proof {
     errors: string[]
   } | null
   liveFailures: string[] | null
-  cycleBaseline: { geometries: number[]; textures: number[] } | null
+  cycleBaseline: { postProcessing: false; geometries: number[]; textures: number[] } | null
   cycles:
     | {
         cycle: number
@@ -337,6 +369,7 @@ function Fixture() {
         match
           .step()
           .then(() => {
+            if (live.current !== match) return
             for (const slot of SLOTS) misplaced += misplacedOn(match, slot)
             const states = SLOTS.map((slot) => JSON.stringify(match.state(slot).publicState))
             if (states.some((state) => state !== states[0])) diverged++
@@ -346,72 +379,68 @@ function Fixture() {
               publicState.entities.find(
                 (item) => item.definitionId === 'avatar' && item.ownerSlot === slot,
               )
-            setProof((current) => ({
-              ...current,
-              live: {
-                tick: match.room.stats().tick,
-                avatars: Object.fromEntries(
-                  SLOTS.map((slot) => {
-                    const found = avatar(slot)
-                    return [
-                      slot,
-                      found
-                        ? ([found.position[0], found.position[1], found.position[2]] as const)
-                        : null,
-                    ]
-                  }),
-                ),
-                lives: Object.fromEntries(
-                  SLOTS.map((slot) => {
-                    const value = avatar(slot)?.fields.find(
-                      (item) => item.fieldId === 'vida',
-                    )?.value
-                    return [slot, typeof value === 'number' ? value : null]
-                  }),
-                ),
-                flags: publicState.entities.filter((item) => item.definitionId === 'flag').length,
-                stones: publicState.entities.filter((item) => item.definitionId === 'stone').length,
-                replicas: Object.fromEntries(
-                  SLOTS.map((slot) => [
+            const snapshot: NonNullable<Proof['live']> = {
+              tick: match.room.stats().tick,
+              avatars: Object.fromEntries(
+                SLOTS.map((slot) => {
+                  const found = avatar(slot)
+                  return [
                     slot,
-                    presentationGroup(match.seat(slot).window)?.children.length ?? 0,
-                  ]),
-                ),
-                entities: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, ruleEntities(match, slot).length]),
-                ),
-                misplaced,
-                diverged,
-                cameras: Object.fromEntries(
-                  SLOTS.map((slot) => [
-                    slot,
-                    match.seat(slot).window.api.currentScene()?.camera.position.toArray() ?? [],
-                  ]),
-                ),
-                modelLoaded: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, avatarModelLoaded(match, slot)]),
-                ),
-                suspended: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, match.seat(slot).window.api.isLocalPlayerSuspended()]),
-                ),
-                personal: Object.fromEntries(
-                  SLOTS.map((slot) => {
-                    const own = match.seat(slot).bridge.personal()
-                    return [
-                      slot,
-                      { camera: own.camera, tool: own.toolLabel, selected: own.selected },
-                    ]
-                  }),
-                ),
-                hud: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, match.seat(slot).window.hostHud()]),
-                ),
-                warnings: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, [...match.seat(slot).window.warnings]]),
-                ),
-                errors: [...errors],
-              },
-            }))
+                    found
+                      ? ([found.position[0], found.position[1], found.position[2]] as const)
+                      : null,
+                  ]
+                }),
+              ),
+              lives: Object.fromEntries(
+                SLOTS.map((slot) => {
+                  const value = avatar(slot)?.fields.find((item) => item.fieldId === 'vida')?.value
+                  return [slot, typeof value === 'number' ? value : null]
+                }),
+              ),
+              flags: publicState.entities.filter((item) => item.definitionId === 'flag').length,
+              stones: publicState.entities.filter((item) => item.definitionId === 'stone').length,
+              replicas: Object.fromEntries(
+                SLOTS.map((slot) => [
+                  slot,
+                  presentationGroup(match.seat(slot).window)?.children.length ?? 0,
+                ]),
+              ),
+              entities: Object.fromEntries(
+                SLOTS.map((slot) => [slot, ruleEntities(match, slot).length]),
+              ),
+              misplaced,
+              diverged,
+              cameras: Object.fromEntries(
+                SLOTS.map((slot) => [
+                  slot,
+                  match.seat(slot).window.api.currentScene()?.camera.position.toArray() ?? [],
+                ]),
+              ),
+              modelLoaded: Object.fromEntries(
+                SLOTS.map((slot) => [slot, avatarModelLoaded(match, slot)]),
+              ),
+              suspended: Object.fromEntries(
+                SLOTS.map((slot) => [slot, match.seat(slot).window.api.isLocalPlayerSuspended()]),
+              ),
+              personal: Object.fromEntries(
+                SLOTS.map((slot) => {
+                  const own = match.seat(slot).bridge.personal()
+                  return [slot, { camera: own.camera, tool: own.toolLabel, selected: own.selected }]
+                }),
+              ),
+              hud: Object.fromEntries(
+                SLOTS.map((slot) => [slot, match.seat(slot).window.hostHud()]),
+              ),
+              warnings: Object.fromEntries(
+                SLOTS.map((slot) => [slot, [...match.seat(slot).window.warnings]]),
+              ),
+              errors: [...errors],
+            }
+            // O React pode rodar o updater depois de a sala ser descartada: só dados prontos.
+            setProof((current) =>
+              live.current === match ? { ...current, live: snapshot } : current,
+            )
           })
           .catch((error) => errors.push(String(error)))
           .finally(() => {
@@ -448,7 +477,14 @@ function Fixture() {
     }))
     let active: World3dRoom | null = null
     const ready = async (match: World3dRoom) => {
-      for (const slot of SLOTS) await match.seat(slot).window.loaded()
+      for (const slot of SLOTS) {
+        const window = match.seat(slot).window
+        await window.loaded()
+        // O orçamento automático pode desligar o pós-processamento numa sala e mantê-lo noutra: a
+        // comparação de recursos é feita sob a mesma configuração pública de efeitos (os testes
+        // de partida e de pixels ficam com os efeitos automáticos do projeto).
+        ;(window.api as unknown as { setEffects(on: string): void }).setEffects('desligados')
+      }
       await match.step(2)
       await frames()
     }
@@ -458,6 +494,7 @@ function Fixture() {
       await ready(match)
       const samples: NonNullable<Proof['cycles']> = []
       const cycleBaseline = {
+        postProcessing: false as const,
         geometries: SLOTS.map((slot) => gpuInfo(match.seat(slot).window).geometries),
         textures: SLOTS.map((slot) => gpuInfo(match.seat(slot).window).textures),
       }

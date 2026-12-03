@@ -111,7 +111,7 @@ interface Proof {
     errors: string[]
   } | null
   liveFailures: string[] | null
-  cycleBaseline: { geometries: number[]; textures: number[] } | null
+  cycleBaseline: { postProcessing: false; geometries: number[]; textures: number[] } | null
   cycles:
     | {
         cycle: number
@@ -128,12 +128,14 @@ interface Proof {
 }
 
 const proof = async (page: Page): Promise<Proof> =>
-  JSON.parse((await page.getByLabel('Dados da prova').textContent()) ?? '{}')
+  JSON.parse((await page.getByLabel('Dados da prova').textContent({ timeout: 2000 })) ?? '{}')
 
 test.afterEach(async ({ page }, info) => {
   if (info.status !== info.expectedStatus)
     await info.attach('prova', {
-      body: JSON.stringify(await proof(page)),
+      body: JSON.stringify(
+        await proof(page).catch((error) => ({ diagnosticError: String(error), url: page.url() })),
+      ),
       contentType: 'application/json',
     })
 })
@@ -448,6 +450,8 @@ test('cem ciclos de deltas, reinício e nova carga no navegador: kernel, réplic
   const { cycles, error, cycleBaseline } = await proof(page)
   expect(error).toBeNull()
   if (!cycleBaseline) throw new Error('A medição inicial da GPU não foi produzida.')
+  // Recursos comparados sob a mesma configuração gráfica (sem bloom nem vinheta).
+  expect(cycleBaseline.postProcessing).toBe(false)
   const { geometries, textures } = cycleBaseline
   expect(geometries.every((count) => count > 0)).toBe(true)
   for (const sample of cycles!) {

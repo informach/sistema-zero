@@ -68,8 +68,11 @@ export interface KitWindow {
   /** Avisos e erros do runtime desta janela. */
   readonly warnings: readonly string[]
   readonly renderer: () => FakeRenderer | null
-  /** Roda o projeto como o código gerado: `runProject(execução gerenciada)` e `start()`. */
-  run(): void
+  /**
+   * Roda o projeto como o código gerado (`runProject` com a execução gerenciada e `start()`) e
+   * resolve no aviso oficial da cena nova (`onLifecycle`), sem esperar os modelos.
+   */
+  run(): Promise<void>
   /** Espera o carregamento (o modelo da pessoa) terminar e o laço ligar. */
   loaded(): Promise<void>
   /** Um quadro do navegador (60 Hz), se o laço estiver ligado. */
@@ -101,6 +104,8 @@ export interface KitWindowOptions {
   readonly holdModels?: boolean
   /** Outro código do mundo (padrão: o da fixture). */
   readonly source?: string
+  /** O `.glb` da pessoa chega quebrado (o leitor recusa): o avatar fica no boneco. */
+  readonly brokenModel?: boolean
 }
 
 export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
@@ -150,7 +155,9 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
     SZWorld3D: undefined,
     __SZGAME_ASSETS: {},
     __SZGAME_SOUNDS: {},
-    __SZGAME_ASSETS_3D: { ...models.assets },
+    __SZGAME_ASSETS_3D: options.brokenModel
+      ? { heroi: { kind: 'model3d', dataUrl: 'data:model/gltf-binary;base64,Z2xURgIAAAAMAAAA' } }
+      : { ...models.assets },
   }
   const consoleObject = {
     log() {},
@@ -188,7 +195,36 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
     warnings,
     renderer: () => renderers[0] ?? null,
     run() {
-      new Function('SZWorld3D', 'window', script)(api, windowObject)
+      return new Promise<void>((resolve, reject) => {
+        let settled = false
+        let stop = () => {}
+        const finish = () => {
+          settled = true
+          clearTimeout(deadline)
+          stop()
+        }
+        const deadline = setTimeout(() => {
+          if (settled) return
+          finish()
+          reject(new Error('O mundo não criou a cena.'))
+        }, 20_000)
+        stop = api.onLifecycle((event) => {
+          if (settled) return
+          if (event.type === 'dispose') {
+            finish()
+            reject(new Error('O mundo foi descartado durante o início.'))
+          } else if (event.type === 'scene' && event.scene) {
+            finish()
+            resolve()
+          }
+        })
+        try {
+          new Function('SZWorld3D', 'window', script)(api, windowObject)
+        } catch (error) {
+          finish()
+          reject(error)
+        }
+      })
     },
     async loaded() {
       for (let index = 0; index < 400 && !renderers[0]?.loop; index++) await settle(1)
