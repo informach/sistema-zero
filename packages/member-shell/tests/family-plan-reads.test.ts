@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
-import { createInstitutionEnrollmentReads } from '../src/server/institution-enrollments'
+import { createFamilyPlanAccountReads } from '../src/server/family-plan-reads'
 
-/** As leituras do servidor para as páginas da inscrição pelo código (lote 14). */
+/** As leituras do servidor que a Conta e a tela Planos fazem direto nos serviços. */
 
 const reply = <T>(body: unknown, status = 200): GatewayResponse<T> => ({ body: body as T, status })
 
@@ -34,88 +34,18 @@ function offer(slug: string, sku: string, extra: Partial<CommerceCatalogOffer> =
   } satisfies CommerceCatalogOffer
 }
 
-function setup(
-  routes: Record<string, GatewayResponse<unknown>>,
-  lookup?: GatewayResponse<unknown>,
-) {
+function setup(routes: Record<string, GatewayResponse<unknown>>) {
   const reads: { path: string; opts?: CallOpts }[] = []
-  const posts: { path: string; body: unknown }[] = []
-  const api = createInstitutionEnrollmentReads({
+  const api = createFamilyPlanAccountReads({
     gateway: {
       async gatewayFetchReadonly<T>(path: string, opts?: CallOpts) {
         reads.push({ path, opts })
         return (routes[path] ?? reply({ error: { code: 'NOT_FOUND' } }, 404)) as GatewayResponse<T>
       },
     },
-    publicPost: async <T>(path: string, body: unknown) => {
-      posts.push({ path, body })
-      return (lookup ?? reply({}, 503)) as GatewayResponse<T>
-    },
   })
-  return { api, reads, posts }
+  return { api, reads }
 }
-
-describe('lote 14: a consulta pública do código', () => {
-  test('formato impossível nem vai ao gateway; o código vai normalizado', async () => {
-    const q = setup(
-      {},
-      reply({
-        code: {
-          kind: 'instituicao',
-          code: 'GIRASSOL-CRIAR',
-          institutionName: 'Clínica Girassol',
-          institutionKind: 'clinica',
-          state: 'disponivel',
-        },
-      }),
-    )
-    expect(await q.api.readInstitutionCode('?')).toEqual({ kind: 'not-found' })
-    expect(q.posts).toEqual([])
-    const read = await q.api.readInstitutionCode('girassol criar')
-    expect(read.kind).toBe('ok')
-    expect(q.posts).toEqual([
-      { path: '/institutions/codes/lookup', body: { code: 'GIRASSOL-CRIAR' } },
-    ])
-  })
-  test('404 do serviço é "não encontramos"; rota ausente e 5xx são "indisponível"; 429 é o limite', async () => {
-    expect(
-      (
-        await setup(
-          {},
-          reply({ error: { code: 'INSTITUTION_CODE_NOT_FOUND' } }, 404),
-        ).api.readInstitutionCode('ABCD')
-      ).kind,
-    ).toBe('not-found')
-    expect(
-      (
-        await setup({}, reply({ error: { code: 'NOT_FOUND' } }, 404)).api.readInstitutionCode(
-          'ABCD',
-        )
-      ).kind,
-    ).toBe('unavailable')
-    expect((await setup({}, reply({}, 502)).api.readInstitutionCode('ABCD')).kind).toBe(
-      'unavailable',
-    )
-    expect((await setup({}, reply({}, 429)).api.readInstitutionCode('ABCD')).kind).toBe(
-      'rate-limited',
-    )
-  })
-  test('um tipo de código que esta versão não conhece (o bilhete) é "não encontramos"', async () => {
-    const q = setup(
-      {},
-      reply({
-        code: {
-          kind: 'bilhete',
-          code: 'ABCD',
-          institutionName: 'Escola',
-          institutionKind: 'escola',
-          state: 'disponivel',
-        },
-      }),
-    )
-    expect((await q.api.readInstitutionCode('ABCD')).kind).toBe('not-found')
-  })
-})
 
 describe('lote 14: o plano da família da conta', () => {
   const community = offer('comunidade-mensal', 'comunidade-dos-criadores')

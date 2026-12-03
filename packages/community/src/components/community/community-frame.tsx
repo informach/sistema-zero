@@ -1,5 +1,4 @@
 'use client'
-import type { InstitutionSpaceSummaryView } from '@sistemazero/core/institutions'
 import { isEmbeddedAppPath } from '@sistemazero/member-shell/lib/embedded-app-path'
 import { isFocusOnlyPath } from '@sistemazero/member-shell/lib/focus-route'
 import { isLessonPath } from '@sistemazero/member-shell/lib/lesson-path'
@@ -15,7 +14,6 @@ import {
   CommunityTopBar,
   communitySidebarWidth,
 } from './community-nav'
-import { institutionNavItem } from './nav'
 
 /** A sala da oficina ao vivo mantém a barra compacta também no computador. */
 function isLiveRoomPath(pathname: string): boolean {
@@ -34,21 +32,14 @@ export function CommunityFrame({
   user,
   banner,
   arquipelagoLiberado = false,
-  institutionSpaces,
   children,
 }: {
   user: SessionUserWithAvatar
   banner: ReactNode
   arquipelagoLiberado?: boolean
-  /**
-   * As áreas das instituições de quem vê (lote 19, seção 3.1): `undefined` = sem vínculo de área
-   * (o menu de sempre); `null` = a leitura falhou ("Área da instituição"); a lista, as áreas.
-   */
-  institutionSpaces?: readonly InstitutionSpaceSummaryView[] | null
   children: ReactNode
 }) {
   const pathname = usePathname() ?? ''
-  const institutionItem = institutionNavItem(institutionSpaces)
   const embedded = isEmbeddedAppPath(pathname)
   const lesson = isLessonPath(pathname)
   const live = isLiveRoomPath(pathname)
@@ -106,7 +97,6 @@ export function CommunityFrame({
             collapsed={menuCollapsed}
             lesson={lesson}
             arquipelagoLiberado={arquipelagoLiberado}
-            institutionItem={institutionItem}
           />
           {main}
         </div>
@@ -118,7 +108,6 @@ export function CommunityFrame({
           lesson={lesson}
           unread={unread}
           arquipelagoLiberado={arquipelagoLiberado}
-          institutionItem={institutionItem}
         />
       ) : null}
       {focus ? (

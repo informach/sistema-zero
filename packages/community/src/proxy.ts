@@ -13,12 +13,9 @@ export const proxy = createMemberProxy({
   cookies: { accessCookie: ACCESS_COOKIE, refreshCookie: REFRESH_COOKIE },
   paletteCookie: PALETTE_COOKIE,
   // `/oficinas`: as oficinas ao vivo (cursos ao vivo, 14/10/2026) e a sala de cada encontro.
-  // `/instituicao`: a área das instituições (Famílias e Escolas, lote 19); `/convite/instituicao`
-  // continua pública (começa por `/convite`).
   protectedPrefixes: [
     '/cursos',
     '/oficinas',
-    '/instituicao',
     '/arquipelago',
     '/perfil',
     '/compras',
@@ -41,8 +38,6 @@ export const proxy = createMemberProxy({
   isRootProtected: true,
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.
   publicPaths: ['/ajuda/entrar'],
-  // Sem sessão, a área das instituições vai ao login e volta para ela depois (lote 19).
-  loginReturnPrefixes: ['/instituicao'],
 })
 
 export const config = {

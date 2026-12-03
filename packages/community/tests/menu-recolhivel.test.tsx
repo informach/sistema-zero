@@ -22,6 +22,7 @@ mock.module('next/navigation', () => ({
 }))
 
 const { CommunityFrame } = await import('../src/components/community/community-frame')
+const { NAV_ITEMS } = await import('../src/components/community/nav')
 
 const user = {
   id: 'conta-1',
@@ -113,5 +114,33 @@ describe('o Meu espaço 3D ocupa a tela, como o avatar', () => {
     const semCamada = css.slice(fimDaCamada)
     expect(semCamada).toContain('.sz-cos-room-canvas')
     expect(semCamada).toContain('aspect-ratio: auto;')
+  })
+})
+
+describe('o menu do aluno sem telas de instituição (proposta Família, 03/12/2026)', () => {
+  test('os itens de sempre, na ordem, e nenhuma porta para a área das instituições', () => {
+    const html = render('/cursos')
+    expect(html).not.toContain('/instituicao')
+    expect(html).not.toContain('Área da instituição')
+    const hrefs = NAV_ITEMS.filter((item) => item.href !== '/arquipelago').map((item) => item.href)
+    let last = -1
+    for (const href of hrefs) {
+      const at = html.indexOf(`href="${href}"`)
+      expect(at > last).toBe(true)
+      last = at
+    }
+    // Recados continua logo depois do separador do menu lateral.
+    const aside = html.slice(html.indexOf('<aside id="community-sidebar"'))
+    expect(aside.indexOf('href="/recados"') > aside.indexOf('href="/ajuda"')).toBe(true)
+  })
+
+  test('o proxy não protege nem devolve o login para a área, e o login não lê o `voltar`', () => {
+    const proxy = source('src/proxy.ts')
+    expect(proxy).not.toContain('/instituicao')
+    expect(proxy).not.toContain('loginReturnPrefixes')
+    expect(proxy).toContain("publicPaths: ['/ajuda/entrar']")
+    const login = source('src/app/(auth)/login/page.tsx')
+    expect(login).not.toContain('voltar')
+    expect(source('src/app/(app)/layout.tsx')).not.toContain('institution')
   })
 })

@@ -59,10 +59,8 @@ type Errors = { email?: string; password?: string; code?: string }
 /**
  * Entrar (direção de arte de 18/10/2026): por SENHA (padrão) ou por CÓDIGO no e-mail. Os erros
  * ficam escritos embaixo do campo e a recusa do servidor vira um aviso fixo acima do botão.
- * `returnTo` (já conferido pela página com `safeReturnPath`) é para onde a pessoa volta depois de
- * entrar; sem ele, o Início.
  */
-export function LoginForm({ notice, returnTo }: { notice?: ReactNode; returnTo?: string }) {
+export function LoginForm({ notice }: { notice?: ReactNode }) {
   const [mode, setMode] = useState<Mode>('password')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -90,7 +88,7 @@ export function LoginForm({ notice, returnTo }: { notice?: ReactNode; returnTo?:
     // Navegação de DOCUMENTO de propósito: o login muda cookies HttpOnly e o par
     // `router.replace + router.refresh` corre um contra o outro (vercel/next.js#54766). O full
     // load garante que o servidor veja a sessão nova; `replace` tira o /login do histórico.
-    window.location.replace(returnTo ?? '/')
+    window.location.replace('/')
   }
 
   async function run(fn: () => Promise<void>) {

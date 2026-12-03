@@ -66,15 +66,12 @@ export function CommunitySidebar({
   collapsed = false,
   lesson = false,
   arquipelagoLiberado = false,
-  institutionItem = null,
 }: {
   user: SessionUserWithAvatar
   unread: number
   collapsed?: boolean
   lesson?: boolean
   arquipelagoLiberado?: boolean
-  /** A área das instituições (lote 19): só com vínculo de área; `null` = o menu de sempre. */
-  institutionItem?: NavItem | null
 }) {
   const pathname = usePathname() ?? ''
   const recadosActive = pathname === '/recados' || pathname.startsWith('/recados/')
@@ -121,12 +118,6 @@ export function CommunitySidebar({
             <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
           ))}
           <span aria-hidden className="mx-2 my-2.5 h-px bg-(--linha-escura)" />
-          {institutionItem ? (
-            <SidebarLink
-              item={institutionItem}
-              active={isNavItemActive(institutionItem, pathname)}
-            />
-          ) : null}
           <Link
             href="/recados"
             prefetch={false}
@@ -304,13 +295,6 @@ const MORE_LINKS: readonly NavItem[] = [
   { href: '/compras', label: 'Compras e assinatura', icon: Receipt },
 ]
 
-/** O item da área entra no "Mais" logo antes de Recados (a mesma ordem do menu lateral). */
-function withInstitutionItem(links: readonly NavItem[], item: NavItem | null): readonly NavItem[] {
-  if (!item) return links
-  const at = links.findIndex((link) => link.href === '/recados')
-  return at < 0 ? [...links, item] : [...links.slice(0, at), item, ...links.slice(at)]
-}
-
 function inMore(pathname: string, links: readonly NavItem[]) {
   return links.some((link) => isNavItemActive(link, pathname))
 }
@@ -325,13 +309,10 @@ export function CommunityTabs({
   lesson = false,
   unread,
   arquipelagoLiberado = false,
-  institutionItem = null,
 }: {
   unread: number
   lesson?: boolean
   arquipelagoLiberado?: boolean
-  /** A área das instituições (lote 19): entra no "Mais", antes de Recados. */
-  institutionItem?: NavItem | null
 }) {
   const pathname = usePathname() ?? ''
   const [open, setOpen] = useState(false)
@@ -342,10 +323,7 @@ export function CommunityTabs({
   const tabs = TAB_HREFS.map((href) => NAV_ITEMS.find((item) => item.href === href)).filter(
     (item): item is NavItem => Boolean(item),
   )
-  const moreLinks = withInstitutionItem(
-    visibleCommunityNav(MORE_LINKS, arquipelagoLiberado),
-    institutionItem,
-  )
+  const moreLinks = visibleCommunityNav(MORE_LINKS, arquipelagoLiberado)
   const moreActive = inMore(pathname, moreLinks)
 
   // O rodapé fixo da aula fica logo acima destas abas: elas publicam a altura medida (a mesma régua

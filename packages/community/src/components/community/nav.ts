@@ -1,15 +1,4 @@
-import type { InstitutionSpaceSummaryView } from '@sistemazero/core/institutions'
-import {
-  BookOpen,
-  Building2,
-  CircleHelp,
-  Home,
-  Radio,
-  Sparkles,
-  TreePalm,
-  Users,
-} from 'lucide-react'
-import { INSTITUTION_AREA_PATH, institutionNavTarget } from '@/lib/institution-area'
+import { BookOpen, CircleHelp, Home, Radio, Sparkles, TreePalm, Users } from 'lucide-react'
 
 export interface NavItem {
   href: string
@@ -57,18 +46,4 @@ export function visibleCommunityNav(
   arquipelagoLiberado: boolean,
 ): readonly NavItem[] {
   return items.filter((item) => item.href !== '/arquipelago' || arquipelagoLiberado)
-}
-
-/**
- * O item da área das instituições no menu do aluno (Famílias e Escolas, lote 19, seção 3.1): só com
- * vínculo de coordenação ou profissional numa clínica ou num projeto. Logo abaixo do separador,
- * antes de Recados; no celular, no "Mais". `undefined` (sem vínculo) = nenhum item: o menu fica
- * exatamente o de hoje. Acende em toda a área (`/instituicao` e as sub-rotas).
- */
-export function institutionNavItem(
-  spaces: readonly InstitutionSpaceSummaryView[] | null | undefined,
-): NavItem | null {
-  const target = institutionNavTarget(spaces)
-  if (target === null) return null
-  return { href: target.href, label: target.label, icon: Building2, match: [INSTITUTION_AREA_PATH] }
 }

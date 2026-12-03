@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import type { FamilyPlanOptionsView, PlanChangeView } from '@sistemazero/core/family-plan'
 import {
   FAMILY_PLAN_READ_FAILED,
-  INVALID_CODE_MESSAGE,
   isFamilyPlanOptionsView,
   SUPPORT_SESSION_MESSAGE,
 } from '../src/lib/family-plans'
@@ -234,10 +233,6 @@ describe('lote 15: a leitura dos planos', () => {
     expect((await q.routes.familyPlanOptions.GET()).status).toBe(403)
     const adult = setup('adult')
     expect((await adult.routes.familyPlanOptions.GET()).status).toBe(404)
-    expect(
-      (await adult.routes.parentCodeSubmit.POST(post('/api/parents/codigo', { code: 'ABC-123' })))
-        .status,
-    ).toBe(404)
     expect([...q.hmac, ...adult.hmac]).toEqual([])
   })
   test('funil antigo (sem a ação) ou resposta fora da forma: "não conseguimos conferir"', async () => {
@@ -474,25 +469,7 @@ describe('lote 15: cancelar o plano', () => {
   })
 })
 
-describe('lote 15: "Tenho um código"', () => {
-  test('o código é normalizado e vira o endereço da inscrição', async () => {
-    const q = setup()
-    const response = await q.routes.parentCodeSubmit.POST(
-      post('/api/parents/codigo', { code: '  girassol criar ' }),
-    )
-    expect(response.status).toBe(200)
-    expect(await response.json()).toEqual({ next: '/pais/codigo/GIRASSOL-CRIAR' })
-  })
-  test('o que não é código volta com a frase da tela', async () => {
-    const q = setup()
-    for (const body of [{ code: 'a' }, { code: '' }, {}]) {
-      const response = await q.routes.parentCodeSubmit.POST(post('/api/parents/codigo', body))
-      expect(response.status).toBe(400)
-      expect(await response.json()).toEqual({
-        error: { code: 'INVALID_CODE', message: INVALID_CODE_MESSAGE },
-      })
-    }
-  })
+describe('lote 15: a política do BFF', () => {
   test('as rotas novas são só do responsável na política do BFF', () => {
     const parentClaim = { kind: 'parent' as const, sessionId: 's', authenticatedAt: 1 }
     const studentClaim = { kind: 'student' as const, sessionId: 's', deviceId: 'd', grantId: 'g' }
@@ -500,7 +477,6 @@ describe('lote 15: "Tenho um código"', () => {
       '/api/parents/planos',
       '/api/parents/planos/troca',
       '/api/parents/planos/cancelar',
-      '/api/parents/codigo',
     ]) {
       expect(kidsMayUseBff(parentClaim, path, 'POST', accountId)).toBe(true)
       expect(kidsMayUseBff(studentClaim, path, 'GET', 'perfil-1')).toBe(false)

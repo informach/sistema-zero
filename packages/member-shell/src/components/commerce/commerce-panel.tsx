@@ -404,7 +404,7 @@ export function CommercePanel({
         <div className="flex flex-col gap-4">
           <p>{view.message}</p>
           <a href={view.manageUrl} className={buttonVariants()}>
-            {view.manageLabel ?? 'Ver meus acessos e compras'}
+            Ver meus acessos e compras
           </a>
         </div>
       ) : null}
@@ -714,8 +714,7 @@ function PurchaseDone({
             : 'Sua assinatura está ativa'}
         </h3>
         <p className="m-0 max-w-[30rem] text-base text-muted-foreground">
-          {/* A frase do próximo passo vale também na assinatura (lote 14: a inscrição pelo código
-              passa a dela); a da Comunidade fica como é. */}
+          {/* A frase do próximo passo vale também na assinatura; a da Comunidade fica como é. */}
           {next?.text && !community
             ? next.text
             : community

@@ -32,22 +32,17 @@ afterAll(() => {
   globalThis.fetch = realFetch
 })
 
-test('lote 19: sem sessão, a área das instituições vai ao login com o destino; o resto, pelado', async () => {
+test('sem sessão, a comunidade adulta vai ao login sem levar o destino', async () => {
   const proxy = createMemberProxy({
     cookies: { accessCookie: 'adult_access', refreshCookie: 'adult_refresh' },
-    protectedPrefixes: ['/cursos', '/instituicao'],
+    protectedPrefixes: ['/cursos'],
     isRootProtected: true,
-    loginReturnPrefixes: ['/instituicao'],
   })
-  const id = '11111111-1111-4111-8111-111111111111'
-  const area = await proxy(new NextRequest(`http://localhost/instituicao/${id}/criancas?x=1`))
-  const target = new URL(area.headers.get('location') ?? '')
-  expect(target.pathname).toBe('/login')
-  expect(target.searchParams.get('voltar')).toBe(`/instituicao/${id}/criancas?x=1`)
   const course = await proxy(new NextRequest('http://localhost/cursos/x'))
   const plain = new URL(course.headers.get('location') ?? '')
   expect(plain.pathname).toBe('/login')
   expect(plain.search).toBe('')
+  expect(plain.searchParams.has('voltar')).toBe(false)
 })
 
 function jwt(payload: Record<string, unknown>): string {

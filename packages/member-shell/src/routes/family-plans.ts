@@ -1,5 +1,4 @@
 import type { FamilyPlanOptionsView } from '@sistemazero/core/family-plan'
-import { normalizeInstitutionCode } from '@sistemazero/core/institutions'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isSameOriginRequest } from '../lib/csrf'
@@ -7,21 +6,20 @@ import {
   FAMILY_PLAN_READ_FAILED,
   type FamilyPlanCancelOutcome,
   type FamilyPlanCancelResult,
-  INVALID_CODE_MESSAGE,
   isFamilyPlanOptionsView,
   isPlanChangeView,
   SUPPORT_SESSION_MESSAGE,
+  upstreamError,
 } from '../lib/family-plans'
-import { upstreamError } from '../lib/institution-enrollment'
 import type { AuthClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
 import type { SessionModule } from '../server/session'
 import { type CommerceActor, commerceActorOf } from './commerce'
 
 /**
- * O BFF da tela Planos e do "Tenho um código" da Conta (29/11/2026, Famílias e Escolas, lote 15;
- * contrato em `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 4.5, 8.9 e 11.3). Só a
- * área dos pais do Kids: no app adulto tudo responde 404.
+ * O BFF da tela Planos, em Conta (29/11/2026, Famílias e Escolas, lote 15; contrato em
+ * `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 4.5, 8.9 e 11.3). Só a área dos
+ * pais do Kids: no app adulto tudo responde 404.
  *
  * - `familyPlanOptions` (GET): a ação `plan-options` do funil, por HMAC, com a conta do responsável.
  *   A sessão de suporte LÊ (só olha); a escrita recusa com `SUPPORT_SESSION`.
@@ -31,7 +29,6 @@ import { type CommerceActor, commerceActorOf } from './commerce'
  *   achar os ids (nunca aceita id do navegador), desiste do pedido guardado aberto, cancela a
  *   assinatura do plano pela rota de sempre do payments (origem `CUSTOMER`) e, SÓ se a família
  *   marcou, cada perfil extra. Uma falha num não desfaz o outro: a resposta diz o que aconteceu.
- * - `parentCodeSubmit` (POST `{code}`): o campo do "Tenho um código", normalizado.
  *
  * Os atalhos do Kids embrulham as rotas com `requireParentGateAccountOnly`; a régua de sessão roda
  * aqui também (defesa em profundidade). As rotas moram em `/api/parents/*`, que a política do BFF
@@ -130,7 +127,6 @@ const ChangeBody = z.discriminatedUnion('op', [
 ])
 
 const CancelBody = z.strictObject({ extraProfiles: z.boolean() })
-const CodeBody = z.strictObject({ code: z.string().max(64) })
 
 export function createFamilyPlanRoutes(deps: FamilyPlanRouteDeps) {
   /**
@@ -271,24 +267,5 @@ export function createFamilyPlanRoutes(deps: FamilyPlanRouteDeps) {
     },
   }
 
-  const parentCodeSubmit = {
-    POST: async (req: Request) => {
-      if (deps.audience !== 'kids') return fail(404, 'NOT_FOUND')
-      if (!sameOrigin(req)) return fail(403, 'FORBIDDEN', 'Origem não permitida.')
-      const user = await deps.session.getSession()
-      if (!user) return fail(401, 'UNAUTHENTICATED')
-      if (user.kids?.kind !== 'parent' || user.activeProfile)
-        return fail(403, 'PARENT_SESSION_REQUIRED')
-      const parsed = CodeBody.safeParse(await readBody(req, 1024))
-      const code = parsed.success ? normalizeInstitutionCode(parsed.data.code) : null
-      if (!code) return fail(400, 'INVALID_CODE', INVALID_CODE_MESSAGE)
-      // O bilhete do lote 28 entra aqui, antes do ramo da instituição.
-      return NextResponse.json(
-        { next: `/pais/codigo/${encodeURIComponent(code)}` },
-        { headers: NO_STORE },
-      )
-    },
-  }
-
-  return { familyPlanOptions, familyPlanChange, familyPlanCancel, parentCodeSubmit }
+  return { familyPlanOptions, familyPlanChange, familyPlanCancel }
 }
