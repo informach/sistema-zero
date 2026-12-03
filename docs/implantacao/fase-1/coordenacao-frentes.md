@@ -1,3 +1,18 @@
+## Coordenação — conferência remota da fonte e integrações nativas, 02/12/2026
+
+O SQL remoto do8d8f557c7 passou (run47016998708). Tipos47016998483
+identificou `toSorted` no Core consumido por apps ES2022 e nível `silent` não
+aceito pelo logger no teste. Correções: ordenar uma cópia e usar `error`;
+sem ampliação de lib TS, mudança de contrato ou ocultação de erro.
+Novo gate remoto é obrigatório; não declarar deploy/CI geral aprovados.
+
+Recebido o repasse da P1-14/1dd15ccf8, sem aceite. A coordenação mantém os ajustes
+e a integração final. A prova atual Auth+Members+Hub real da ajuda nativa já
+passou; limpeza na exclusão, escritores, jobs e corte conjunto ainda precisam
+fechar. Histórico administrativo nativo teve prova Auth+Members real1/12 verde,
+UI/contrato8/28 e borda+autoridade5/29; continua local aguardando corte integrado.
+P1-02/03/05/09 e P1-14 permanecem abertas. Sem venda, bolsa, mensagem ou produção.
+
 ## Coordenação — fonte de bibliotecas aberta e revisão do corte, 02/12/2026
 
 Fechada para integração independente a primeira unidade do catálogo aberto:

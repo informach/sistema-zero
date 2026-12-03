@@ -11,7 +11,7 @@ const selection = <T extends z.ZodType<string>>(item: T) =>
     .min(1)
     .max(ACTIVITY_LIBRARY_COMMERCIAL_SELECTION_LIMIT)
     .refine((values) => new Set(values).size === values.length, 'Seleção repetida.')
-    .transform((values) => values.toSorted())
+    .transform((values) => [...values].sort())
     .readonly()
 export const ActivityLibraryCommercialQuerySchema = z
   .discriminatedUnion('by', [
