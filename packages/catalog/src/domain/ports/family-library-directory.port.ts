@@ -1,6 +1,8 @@
 import type {
   ActivityLibraryCommercialAnswer,
   ActivityLibraryCommercialQuery,
+  ActivityLibraryCommercialSearch,
+  ActivityLibraryCommercialSearchPage,
 } from '@sistemazero/core/activity-library'
 
 /** Prova privada de metadados, nunca corpo público, licença ou aceite comercial. */
@@ -12,4 +14,6 @@ export interface QualifiedFamilyLibraryDirectory {
 }
 export interface FamilyLibraryDirectory {
   read(query: ActivityLibraryCommercialQuery): Promise<QualifiedFamilyLibraryDirectory>
+  /** Descoberta de nomes; leitores antigos sem esse recurso recusam a nova consulta. */
+  search?(query: ActivityLibraryCommercialSearch): Promise<ActivityLibraryCommercialSearchPage>
 }

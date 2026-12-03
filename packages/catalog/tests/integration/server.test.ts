@@ -38,6 +38,7 @@ function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
     throw new Error('Use tests/db/family-pricing.test.ts para o catálogo familiar persistido.')
   }
   const familyPricing: FamilyPricingRepository = {
+    searchLibraries: sqlOnlyOperation,
     librarySource: sqlOnlyOperation,
     prepareCatalog: sqlOnlyOperation,
     createDraft: sqlOnlyOperation,

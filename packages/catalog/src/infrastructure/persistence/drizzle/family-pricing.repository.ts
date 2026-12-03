@@ -1,13 +1,13 @@
 import {
   ActivityLibraryCommercialIdentitySchema,
+  type ActivityLibraryCommercialSearch,
   activityLibraryCommercialIdentityText,
 } from '@sistemazero/core/activity-library'
 import {
   type FamilyPriceApproval,
   FamilyPriceApprovalSchema,
   FamilyPricingQuoteSchema,
-  type FamilyPricingStateView,
-  FamilyPricingStateViewSchema,
+  type FamilyPricingStateRequest,
   FamilyQuoteClaimSchema,
   type FamilyQuoteScopeRequest,
   FamilyQuoteScopeRequestSchema,
@@ -50,11 +50,11 @@ import {
   buildFamilyLibraryPriceDrafts,
   buildFamilyPriceDrafts,
   FamilyDraftOfferSchema,
-  familyPricingSource,
 } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
 import { prepareFamilyCatalog } from './family-catalog.repository'
 import { configureFamilyLibraryWindow, familyLibrarySqlTimeout } from './family-library-window'
+import { readFamilyPricingState } from './family-pricing-state.reader'
 import {
   familyPriceApprovals,
   familyPriceHeads,
@@ -120,17 +120,6 @@ function approvalView(row: typeof familyPriceApprovals.$inferSelect): FamilyPric
     revokedBy: row.revokedBy,
     revokeReason: row.revokeReason,
   })
-}
-/** Head com preço e termos próprios: aparece mesmo fora das revisões listadas. */
-function headView(row: typeof familyPriceRevisions.$inferSelect) {
-  const document = FamilyPriceRevisionSchema.parse(row.document)
-  return {
-    revisionId: row.id,
-    revision: row.revision,
-    state: row.state,
-    priceCents: document.draft.schedule.bands[0]?.unitPriceCents ?? 0,
-    termsVersion: document.terms.version,
-  }
 }
 function validClock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio comercial inválido.')
@@ -242,6 +231,10 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       source = familyCatalogSourceView(this.options.newId, now, library)
     proof.assertCurrent()
     return source
+  }
+  searchLibraries(input: ActivityLibraryCommercialSearch) {
+    if (!this.options.libraryDirectory.search) throw new FamilyLibrarySourceUnavailableError()
+    return this.options.libraryDirectory.search(input)
   }
 
   async createDraft(input: FamilyPriceDraftCommand, now: Date) {
@@ -658,132 +651,8 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
     })
   }
 
-  /** Leitura administrativa consistente (uma transação), sem dados de pedido ou comprador. */
-  async state(now: Date): Promise<FamilyPricingStateView> {
-    validClock(now)
-    // SQL cru com postgres.js: Date vira texto ISO na escrita (ver CLAUDE.md do hub).
-    const nowIso = now.toISOString()
-    return this.db.transaction(
-      async (tx) => {
-        const rows = await tx
-          .select({ offer: offers, product: products })
-          .from(offers)
-          .innerJoin(products, eq(products.id, offers.productId))
-          .where(sql`${offers.content}->>'commerceModel' = 'family_v2'`)
-          .orderBy(asc(offers.code))
-          .limit(100)
-        const offerIds = rows.map((row) => row.offer.id)
-        const revisions = offerIds.length
-          ? await tx
-              .select()
-              .from(familyPriceRevisions)
-              .where(inArray(familyPriceRevisions.offerId, offerIds))
-              .orderBy(desc(familyPriceRevisions.revision))
-          : []
-        const heads = offerIds.length
-          ? await tx
-              .select()
-              .from(familyPriceHeads)
-              .where(inArray(familyPriceHeads.offerId, offerIds))
-          : []
-        const publications = offerIds.length
-          ? await tx
-              .select({
-                publication: familyPricePublications,
-                offerId: familyPriceRevisions.offerId,
-              })
-              .from(familyPricePublications)
-              .innerJoin(
-                familyPriceRevisions,
-                eq(familyPriceRevisions.id, familyPricePublications.revisionId),
-              )
-              .where(inArray(familyPriceRevisions.offerId, offerIds))
-              // No mesmo instante, a retirada de uma revisão é posterior à sua publicação.
-              .orderBy(
-                desc(familyPricePublications.happenedAt),
-                desc(sql`${familyPricePublications.kind} = 'withdraw'`),
-              )
-          : []
-        const approvals = await tx
-          .select()
-          .from(familyPriceApprovals)
-          .orderBy(desc(familyPriceApprovals.createdAt))
-          .limit(100)
-        const [quotes] = await tx
-          .select({
-            open: sql<number>`count(*) filter (where ${familyPricingQuotes.claimedOrderId} is null and ${familyPricingQuotes.expiresAt} > ${nowIso})`.mapWith(
-              Number,
-            ),
-            claimed:
-              sql<number>`count(*) filter (where ${familyPricingQuotes.claimedOrderId} is not null)`.mapWith(
-                Number,
-              ),
-            expired:
-              sql<number>`count(*) filter (where ${familyPricingQuotes.claimedOrderId} is null and ${familyPricingQuotes.expiresAt} <= ${nowIso})`.mapWith(
-                Number,
-              ),
-          })
-          .from(familyPricingQuotes)
-        const headByOffer = new Map(heads.map((head) => [head.offerId, head.revisionId]))
-        return FamilyPricingStateViewSchema.parse({
-          generatedAt: now.toISOString(),
-          sourceSha256: familyPricingSource().sourceSha256,
-          offers: rows.map(({ offer, product }) => {
-            const own = revisions.filter((revision) => revision.offerId === offer.id)
-            const headId = headByOffer.get(offer.id) ?? null
-            const head = own.find((revision) => revision.id === headId)
-            return {
-              offerId: offer.id,
-              productId: product.id,
-              code: offer.code,
-              name: offer.name,
-              offerStatus: offer.status,
-              productStatus: product.status,
-              offerVersion: offer.version,
-              offerPriceCents: offer.priceCents,
-              latestRevision: own[0]?.revision ?? 0,
-              head: head ? headView(head) : null,
-              revisions: own.slice(0, 20).map((row) => {
-                const document = FamilyPriceRevisionSchema.parse(row.document)
-                return {
-                  id: row.id,
-                  revision: row.revision,
-                  state: row.state,
-                  priceCents: document.draft.schedule.bands[0]?.unitPriceCents ?? 0,
-                  sourceSha256:
-                    document.draft.provenance.kind === 'source'
-                      ? document.draft.provenance.sourceSha256
-                      : document.draft.provenance.baseSourceSha256,
-                  termsVersion: document.terms.version,
-                  termsUrl: document.terms.documentUrl,
-                  guaranteeDays: document.guaranteeDays,
-                  createdAt: row.createdAt.toISOString(),
-                  createdBy: document.createdBy,
-                }
-              }),
-              publications: publications
-                .filter((item) => item.offerId === offer.id)
-                .slice(0, 20)
-                .map(({ publication }) => ({
-                  operationId: publication.operationId,
-                  revisionId: publication.revisionId,
-                  kind: publication.kind,
-                  actorUserId: publication.actorUserId,
-                  happenedAt: publication.happenedAt.toISOString(),
-                  reason:
-                    publication.kind === 'withdraw' &&
-                    typeof publication.details.reason === 'string'
-                      ? publication.details.reason
-                      : null,
-                })),
-            }
-          }),
-          approvals: approvals.map(approvalView),
-          quotes: quotes ?? { open: 0, claimed: 0, expired: 0 },
-        })
-      },
-      { accessMode: 'read only', isolationLevel: 'repeatable read' },
-    )
+  state(now: Date, input: FamilyPricingStateRequest = { limit: 100 }) {
+    return readFamilyPricingState(this.db, now, input)
   }
 
   async withdraw(input: WithdrawFamilyPrice, now: Date) {

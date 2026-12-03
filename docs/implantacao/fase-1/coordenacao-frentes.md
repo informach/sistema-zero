@@ -1,3 +1,17 @@
+## Coordenação — bibliotecas abertas: gestão completa revisada, 03/12/2026
+
+Unidade4 recebida pelo manifesto03ddda0c (37caminhos/hashes conferidos). Revisão
+Root de pesquisa/seleção, fonte, paginação de ofertas/aceites, cursor UTC6 e
+histórico sem truncamento não encontrou bloqueador nesta unidade. Preservados
+9produtos gerais, acervos arbitrários e novas atividades durante a vigência;
+preparo/publicação de preço não ativa a venda. Nenhum DDL ou pagamento alterado.
+
+Verificação Root atual: contratos Catalog102/3475 e Admin5/20 (wrapper inclui
+5cenáriosReact), além das provas SQL/TCP documentadas no handoff. Não é aceite
+de navegador real: tipos/interfaces/global remotos ainda obrigatórios. Publicação
+seletiva inclui somente o comando Catalog nos workflows; corte nativo Auth/Hub/
+Members permanece em revisão e não foi incluído. P1-02/03/05/09 continuam abertas.
+
 ## Coordenação — tipos completos do SHA03d e prova visual, 03/12/2026
 
 Os quatro grupos de tipos do03d859bb1 passaram no run47027355738.

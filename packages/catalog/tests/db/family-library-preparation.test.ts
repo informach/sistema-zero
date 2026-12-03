@@ -4,6 +4,7 @@ import path from 'node:path'
 import {
   FamilyCatalogPreparationSchema,
   FamilyCatalogSourceViewSchema,
+  FamilyPricingStateViewSchema,
 } from '@sistemazero/core/family-commerce'
 import { createLogger } from '@sistemazero/core/logging'
 import { eq, inArray, sql } from 'drizzle-orm'
@@ -614,6 +615,58 @@ describe.skipIf(!configured)('biblioteca aberta: preparação Catalog com fonte 
     const replay = await call('prepare', body)
     expect(replay.status).toBe(200)
     expect(await replay.json()).toEqual(receipt)
+  })
+  test('pesquisa administrativa usa o TCP Members e estado recém-preparado preserva CASzero real', async () => {
+    const f = await fixture(),
+      page = await f.service.searchLibraries({ query: f.library.title, limit: 100 })
+    expect(page.libraries.some((library) => library.libraryId === f.library.id)).toBe(true)
+    expect(page.libraries.every((library) => library.title.includes('Matemática'))).toBe(true)
+    const receipt = await f.service.prepareCatalog(f.command),
+      productId = receipt.products[0]?.id
+    if (!productId) throw new Error('Produto não preparado.')
+    const app = new Elysia()
+      .onError(({ code, error, set }) => {
+        const response = buildErrorResponse({
+          code,
+          error,
+          logger: createLogger({ level: 'error' }),
+        })
+        set.status = response.status
+        return response.body
+      })
+      .use(
+        familyPricingRoutes({
+          service: f.service,
+          internalToken: token,
+          invalidateOffer: () => {},
+        }),
+      )
+    const headers = {
+      'x-internal-token': token,
+      'x-auth-user-id': f.author,
+      'x-auth-user-status': 'active',
+      'x-auth-user-role': 'admin',
+    }
+    const response = await app.handle(
+      new Request(
+        `http://localhost/catalog/admin/family-prices/state?productId=${productId}&limit=20`,
+        { headers },
+      ),
+    )
+    expect(response.status).toBe(200)
+    const state = FamilyPricingStateViewSchema.parse(await response.json())
+    expect(state.offers).toHaveLength(2)
+    expect(
+      state.offers.every((offer) => offer.productId === productId && offer.offerVersion === 0),
+    ).toBe(true)
+    const refused = await app.handle(
+      new Request('http://localhost/catalog/admin/family-prices/libraries/search', {
+        method: 'POST',
+        headers: { ...headers, 'content-type': 'application/json', 'x-auth-user-role': 'customer' },
+        body: JSON.stringify({ query: f.library.title, limit: 20 }),
+      }),
+    )
+    expect(refused.status).toBe(403)
   })
   test('replay aceito não depende da fonte atual depois de uma queda real do Members', async () => {
     const f = await fixture(),

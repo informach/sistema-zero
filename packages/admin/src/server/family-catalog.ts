@@ -1,4 +1,5 @@
 import 'server-only'
+import { ActivityLibraryCommercialSearchSchema } from '@sistemazero/core/activity-library'
 import type {
   FamilyCatalogPreparation,
   FamilyCatalogSourceView,
@@ -6,7 +7,9 @@ import type {
   FamilyPriceApproval,
   FamilyPricingStateView,
 } from '@sistemazero/core/family-commerce'
-import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
+import { FamilyPricingStateRequestSchema } from '@sistemazero/core/family-commerce'
+import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
+import { z } from 'zod'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 
 const UUID = new RegExp(IDENTITY_UUID_PATTERN)
@@ -19,8 +22,37 @@ export function prepareFamilyCatalog(
 ): Promise<GatewayResponse<FamilyCatalogPreparation>> {
   return gatewayFetch('/catalog/admin/family-prices/prepare', { method: 'POST', body })
 }
-export function readFamilyPricingState(): Promise<GatewayResponse<FamilyPricingStateView>> {
-  return gatewayFetch('/catalog/admin/family-prices/state')
+const invalid = {
+  status: 400,
+  body: { error: { code: 'VALIDATION_ERROR', message: 'Consulta comercial inválida.' } },
+} as const
+export function readFamilyPricingState(
+  input: unknown = {},
+): Promise<GatewayResponse<FamilyPricingStateView>> {
+  const parsed = FamilyPricingStateRequestSchema.safeParse(input)
+  if (!parsed.success) return Promise.resolve(invalid)
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(parsed.data))
+    if (value !== undefined) query.set(key, String(value))
+  return gatewayFetch(`/catalog/admin/family-prices/state?${query}`)
+}
+export function readFamilyCatalogLibrarySource(
+  body: unknown,
+): Promise<GatewayResponse<FamilyCatalogSourceView>> {
+  const parsed = z.strictObject({ libraryId: IdentityUuidSchema }).safeParse(body)
+  if (!parsed.success) return Promise.resolve(invalid)
+  return gatewayFetch('/catalog/admin/family-prices/source/library', {
+    method: 'POST',
+    body: parsed.data,
+  })
+}
+export function searchFamilyCatalogLibraries(body: unknown): Promise<GatewayResponse<unknown>> {
+  const parsed = ActivityLibraryCommercialSearchSchema.safeParse(body)
+  if (!parsed.success) return Promise.resolve(invalid)
+  return gatewayFetch('/catalog/admin/family-prices/libraries/search', {
+    method: 'POST',
+    body: parsed.data,
+  })
 }
 export function readFamilyPreparedPricing(): Promise<GatewayResponse<FamilyPreparedPricingView>> {
   return gatewayFetch('/catalog/admin/family-prices/prepared')

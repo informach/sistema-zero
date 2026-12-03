@@ -8,6 +8,47 @@ const https = z
   .refine((url) => new URL(url).protocol === 'https:', 'Documento exige HTTPS.')
 const count = z.number().int().min(0).max(2_147_483_647)
 
+export const FamilyPricePublicationCursorSchema = z
+  .strictObject({
+    happenedAt: z.iso.datetime().regex(/^(?!0000-)\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/),
+    kind: z.enum(['publish', 'withdraw']),
+    operationId: IdentityUuidSchema,
+  })
+  .readonly()
+export const FamilyPricingStateRequestSchema = z
+  .strictObject({
+    limit: z.coerce.number().int().min(1).max(100).default(100),
+    afterOfferId: IdentityUuidSchema.optional(),
+    afterApprovalId: IdentityUuidSchema.optional(),
+    productId: IdentityUuidSchema.optional(),
+    historyOfferId: IdentityUuidSchema.optional(),
+    revisionBefore: z.coerce.number().int().min(1).max(2_147_483_647).optional(),
+    publicationBeforeAt: FamilyPricePublicationCursorSchema.unwrap().shape.happenedAt.optional(),
+    publicationBeforeKind: z.enum(['publish', 'withdraw']).optional(),
+    publicationBeforeId: IdentityUuidSchema.optional(),
+  })
+  .superRefine((request, ctx) => {
+    const publication = [
+      request.publicationBeforeAt,
+      request.publicationBeforeKind,
+      request.publicationBeforeId,
+    ]
+    if (
+      publication.some((value) => value !== undefined) &&
+      publication.some((value) => value === undefined)
+    )
+      ctx.addIssue({ code: 'custom', message: 'Cursor de publicação incompleto.' })
+    if (
+      (request.revisionBefore !== undefined || publication.some((value) => value !== undefined)) &&
+      !request.historyOfferId
+    )
+      ctx.addIssue({ code: 'custom', message: 'O histórico precisa selecionar uma oferta.' })
+    if (request.historyOfferId && request.afterOfferId)
+      ctx.addIssue({ code: 'custom', message: 'Histórico não percorre a lista de ofertas.' })
+  })
+  .readonly()
+export type FamilyPricingStateRequest = z.infer<typeof FamilyPricingStateRequestSchema>
+
 export const FamilyPriceApprovalKindSchema = z.enum(['pricing', 'delivery_qualification'])
 export const FamilyPriceApprovalScopeSchema = z.enum(['homologation', 'sale'])
 
@@ -59,9 +100,20 @@ export const FamilyPricingStateViewSchema = z
             name: z.string().min(1).max(500),
             offerStatus: z.enum(['draft', 'active', 'paused', 'archived']),
             productStatus: z.enum(['draft', 'active', 'archived']),
-            offerVersion: VersionSchema,
+            /** CAS da oferta começa em0 no agregado e no banco; revisão comercial começa em1. */
+            offerVersion: count,
             offerPriceCents: CentsSchema,
             latestRevision: count,
+            /** Janelas do histórico desta oferta; não declara inexistência além da página. */
+            history: z
+              .strictObject({
+                revisionsTotal: count,
+                publicationsTotal: count,
+                nextRevisionBefore: VersionSchema.nullable(),
+                nextPublicationBefore: FamilyPricePublicationCursorSchema.nullable(),
+              })
+              .readonly()
+              .optional(),
             head: z
               .strictObject({
                 revisionId: IdentityUuidSchema,
@@ -97,6 +149,7 @@ export const FamilyPricingStateViewSchema = z
                   .strictObject({
                     operationId: IdentityUuidSchema,
                     revisionId: IdentityUuidSchema,
+                    revision: VersionSchema.optional(),
                     kind: z.enum(['publish', 'withdraw']),
                     actorUserId: IdentityUuidSchema,
                     happenedAt: InstantSchema,
@@ -113,6 +166,14 @@ export const FamilyPricingStateViewSchema = z
       .readonly(),
     approvals: z.array(FamilyPriceApprovalSchema).max(100).readonly(),
     quotes: z.strictObject({ open: count, claimed: count, expired: count }).readonly(),
+    /** Aditivo para leitores antigos; o produtor atual sempre informa a continuação. */
+    pagination: z
+      .strictObject({
+        nextOfferId: IdentityUuidSchema.nullable(),
+        nextApprovalId: IdentityUuidSchema.nullable(),
+      })
+      .readonly()
+      .optional(),
   })
   .readonly()
 export type FamilyPricingStateView = z.infer<typeof FamilyPricingStateViewSchema>

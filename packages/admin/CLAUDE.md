@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Preços familiares e bibliotecas livres (03/12/2026)
+
+`/admin/catalogo/familias` conserva9ofertas gerais e prepara2condições por biblioteca escolhida.
+`family-library-prices.tsx` pesquisa nomes/slugs publicados pelo Catalog (`libraries/search`),
+percorre páginas e pede `source/library` pelo UUID antes da confirmação. Nome/versão/fingerprint
+vêm do Members; o navegador não classifica assunto, capacidade ou preço. Preparar envia somente
+operação, hash da tabela e seleção/fingerprint conferidos. Resposta perdida reaproveita operação;
+recibo precisa corresponder à seleção e foca o produto na gestão. Não ativa oferta nem venda.
+
+`family-price-revisions.tsx` navega ofertas e aceites independentemente; `productId` filtra ambos.
+Snapshot da tela fica vinculado ao produto consultado: trocar seleção retira as ações antigas,
+resposta divergente é recusada, carga bloqueia ações, página vazia conserva o retorno. A palavra
+"página" é explícita; não tratar100itens como inventário completo. `family-price-history.tsx`
+navega revisões/eventos além20 com head atual intacto; cursor de evento conserva UTC6casas,
+tipo e operação. Fonte2condições/valores/capacidade vem do Core, sem enum de bibliotecas.
+
+BFF `src/server/family-catalog.ts` + `api/catalog/family-prices/{source/library,libraries/search,state}`
+confere seleção/cursor pelo Core, mantém no-store e não envia ator no corpo. Fonte atual é
+consultada novamente no servidor antes de preparar; a pesquisa não qualifica uma venda.
+Provas: `tests/family-catalog-bff.test.ts`, `tests/family-library-prices-ui.test.ts` (5cenáriosReact
+em processo isolado, transporte explicitamente simulado) e `tests/family-catalog-browser.mjs`
+(5larguras, execução somente no CI). Não usar a prova de UI como aceite da fonte/checkout;
+SQL/TCP Members→Catalog e gates remotos são separados. Sem mudança no MemberShell.
+
+
 ## Origem e destino dos recados (P1-14, 02/12/2026)
 
 O diálogo do recado mostra "Origem e destino" (`help-route-panel.tsx`, BFF

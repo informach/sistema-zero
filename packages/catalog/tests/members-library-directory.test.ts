@@ -146,3 +146,44 @@ test('falta de configuração não chama rede nem inventa biblioteca inexistente
   expect(await failure(client.read(f.query))).toBeInstanceOf(FamilyLibrarySourceUnavailableError)
   expect(calls).toBe(0)
 })
+
+test('busca privada ecoa página e nomes sem converter metadados em preço ou capacidade', async () => {
+  const f = fixture(),
+    library = f.reply.entries[0]?.library,
+    request = { query: 'Matemática', limit: 20 }
+  if (!library) throw new Error('Fixture incompleta.')
+  const metadata = {
+    libraryId: library.libraryId,
+    slug: library.slug,
+    title: library.title,
+    metadataVersion: library.metadataVersion,
+  }
+  f.state.reply = { request, libraries: [metadata], nextLibraryId: null }
+  expect(await f.client.search(request)).toEqual(f.state.reply)
+  expect(f.calls[0]?.url).toBe(
+    'http://members.internal:3010/members/internal/activity-libraries/commercial-search',
+  )
+  expect(f.calls[0]?.init).toMatchObject({
+    method: 'POST',
+    redirect: 'error',
+    body: JSON.stringify(request),
+    headers: { 'x-consumer-id': 'catalog', 'x-internal-token': 'fixture-members-commercial-token' },
+  })
+})
+test('página trocada, fonte lenta e erro privado da busca falham sem inventário vazio nem detalhes', async () => {
+  for (const mode of ['echo', 'slow', 'private'] as const) {
+    const f = fixture(),
+      request = { query: 'Matemática', limit: 20 }
+    f.state.reply = {
+      request: mode === 'echo' ? { ...request, query: 'Outro assunto' } : request,
+      libraries: [],
+      nextLibraryId: null,
+    }
+    if (mode === 'slow') f.state.elapsed = 2000
+    if (mode === 'private') f.state.unavailable = true
+    const error = await failure(f.client.search(request))
+    expect(error).toBeInstanceOf(FamilyLibrarySourceUnavailableError)
+    expect(String(error)).not.toContain('PRIVATE')
+    expect(String(error)).not.toContain('fixture-token')
+  }
+})

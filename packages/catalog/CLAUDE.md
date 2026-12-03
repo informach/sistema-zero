@@ -29,7 +29,25 @@ O componente novo congela `libraryBinding:{libraryId,slug}`; histórico sem o ca
 legível e não é regravado. Funnel confere o destino ao montar a entrega. Replay de quote válida e
 claim já aceito não exige Members atual; o claim aceito permanece retomável após prazo/arquivo
 ou venda desabilitada. Nunca converte indisponibilidade em ausência/zero. Gestão paginada e UI
-selecionada pertencem à unidade4; ainda não alegar catálogo aberto completo ou liberação comercial.
+selecionada são descritas abaixo; liberação comercial e aceite de fase continuam dependentes dos gates.
+
+`POST /catalog/admin/family-prices/libraries/search` busca nomes/slugs reais no Members por
+`{query,limit,afterLibraryId?}`. `limit`1..100 é página, não inventário. A pesquisa devolve só
+metadados publicados com atividade vigente, nunca preço/capacidade/qualificação. Escolher um
+UUID exige a consulta `source/library` atual e preparar com seu fingerprint; não copiar nome
+ou assunto do navegador para classificar produto. O endpoint privado Members é
+`/members/internal/activity-libraries/commercial-search`, consumer `catalog`, mesmo token/config
+da fonte selecionada, sem ator humano ou fallback. SQL readonlyRR e orçamento original2s.
+
+`GET state` recebe `limit,afterOfferId?,afterApprovalId?,productId?`; cursores UUID estáveis e
+independentes informam `pagination.nextOfferId/nextApprovalId`. Filtro de produto também filtra
+aceites pelo destino factual, sem misturar páginas de outras ofertas. `historyOfferId` seleciona
+uma oferta; `revisionBefore` navega revisões e a tríade
+`publicationBeforeAt/publicationBeforeKind/publicationBeforeId` navega eventos. Tempo do cursor
+é UTC com6casas (não derivar do Date truncado a ms). Os cursores continuam válidos se a âncora
+sair da página. Head/latestRevision e contagens são do histórico completo. A consulta usa
+row_number por oferta e21itens para expor janelas20+continuação real, sem materializar todo o histórico no processo.
+CAS de oferta começa em0; o DTO preserva esse valor, diferente da revisão comercial>=1.
 
 ## Fase 1, P1-04: preço versionado, catálogo e cotações (01/12/2026)
 
@@ -90,7 +108,7 @@ Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas 
   aceites, contagem de cotações, sem dados de pedido) e a seção "Revisões de preço" em
   `/admin/catalogo/familias`: criar, descartar rascunho, registrar aceites e publicar, retirar,
   revogar aceite. Rascunho de outra versão da fonte não pode ser publicado.
-- **Seed:** `db:seed plan|status|apply` inclui `family` (inspeção das 13 ofertas contra a fonte:
+- **Seed:** `db:seed plan|status|apply` inclui `family` (inspeção das9ofertas gerais contra a fonte:
   ausente/preparada/bloqueada, preço e head). O seed NUNCA cria nem altera ofertas familiares; a
   preparação é `POST .../family-prices/prepare` (Admin), com recibo.
 - **Entrega:** ofertas `family_v2` não usam `FulfillmentSpec`; o manifesto e a cotação legados

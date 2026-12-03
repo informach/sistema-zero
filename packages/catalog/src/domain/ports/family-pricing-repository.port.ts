@@ -1,8 +1,13 @@
 import type {
+  ActivityLibraryCommercialSearch,
+  ActivityLibraryCommercialSearchPage,
+} from '@sistemazero/core/activity-library'
+import type {
   FamilyCatalogPreparation,
   FamilyCatalogSourceView,
   FamilyPriceApproval,
   FamilyPricingQuote,
+  FamilyPricingStateRequest,
   FamilyPricingStateView,
   FamilyQuoteClaim,
   FamilyQuoteLibraryScope,
@@ -24,10 +29,13 @@ import type {
 
 /** Escritas administrativas e chamadas do checkout são autorizadas pelo caso de uso/borda. */
 export interface FamilyPricingRepository {
+  searchLibraries(
+    input: ActivityLibraryCommercialSearch,
+  ): Promise<ActivityLibraryCommercialSearchPage>
   librarySource(libraryId: string, now: Date): Promise<FamilyCatalogSourceView>
   prepareCatalog(command: PrepareFamilyCatalogCommand, now: Date): Promise<FamilyCatalogPreparation>
   createDraft(command: FamilyPriceDraftCommand, now: Date): Promise<FamilyPriceRevision>
-  state(now: Date): Promise<FamilyPricingStateView>
+  state(now: Date, input?: FamilyPricingStateRequest): Promise<FamilyPricingStateView>
   registerApproval(command: RegisterFamilyPriceApproval, now: Date): Promise<FamilyPriceApproval>
   revokeApproval(command: RevokeFamilyPriceApproval, now: Date): Promise<FamilyPriceApproval>
   publish(command: PublishFamilyPrice, now: Date): Promise<FamilyPriceRevision>

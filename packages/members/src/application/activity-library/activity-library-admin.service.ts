@@ -1,5 +1,6 @@
 import {
   ActivityLibraryCommercialQuerySchema,
+  ActivityLibraryCommercialSearchSchema,
   ChangeActivityLibraryStateCommandSchema,
   CreateActivityLibraryCommandSchema,
   type PublishedActivityLibraryAnswer,
@@ -50,7 +51,7 @@ export class ActivityLibraryDirectoryService {
   constructor(
     private readonly repository: Pick<
       DrizzleActivityLibraryRepository,
-      'publishedLibraryId' | 'commercialDirectory'
+      'publishedLibraryId' | 'commercialDirectory' | 'commercialSearch'
     >,
   ) {}
 
@@ -60,5 +61,8 @@ export class ActivityLibraryDirectoryService {
   }
   commercial(body: unknown) {
     return this.repository.commercialDirectory(ActivityLibraryCommercialQuerySchema.parse(body))
+  }
+  search(body: unknown) {
+    return this.repository.commercialSearch(ActivityLibraryCommercialSearchSchema.parse(body))
   }
 }

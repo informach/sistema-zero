@@ -103,7 +103,7 @@ RED real da unidade3 em `open-library-quotes-red.log`: 0/2; biblioteca publicada
 - [x] Barreiras SQL reais, sem sleeps, provam rollback da quote/claim quando a janela original vence durante lock. Novo head entre fonte HTTP e trava recusa com conflito; retry usa o novo head explicitamente. Nenhum RPC sob TX.
 - [x] Core6/17 e Funnel9/41 verificam binding aditivo e destino da entrega; Catalog103/3482 de domínio/HTTP/cliente e regressão SQL34/161 verdes. Logs no `.tmp` original. Prova SQL nova incluída nos dois workflows com REQUIRED e banco descartável já canônicos.
 - [x] A revisão da coordenação encontrou expiração de negócio durante UPDATE com lease ainda vigente. RED real1/1 (controleRPC verde) em `open-library-quotes-final-effect-red.log`; guardas antes/depois do efeito reconferem TTL, disponibilidade e cobertura com relógio monotônico. SQL completo11/37 e regressão34/161 verdes; replay aceito continua fora dessas guardas.
-- [ ] Revisão independente/gates remotos da unidade3 e gestão completa da unidade4 ainda pendentes. Nada aqui ativa oferta, altera UNKNOWN, tenta nova cobrança, modifica estorno ou conclui P1-04/P1-05.
+- [x] Revisão independente da coordenação concluiu a unidade3 e a publicou em03d859bb1, com frozen e guarda final conferidos. Gates remotos/aceite de fase continuam pendentes. Nada aqui ativa oferta, altera UNKNOWN, tenta nova cobrança, modifica estorno ou conclui P1-04/P1-05.
 
 ## Unidade4 — gestão utilizável e inventário completo
 
@@ -111,11 +111,18 @@ RED real da unidade3 em `open-library-quotes-red.log`: 0/2; biblioteca publicada
 
 Admin escolhe uma biblioteca por UUID explícito (incluindo link a partir da autoria quando essa frente puder integrar), consulta e vê título, slug, versão e as duas condições. Não baixar o catálogo inteiro para montar um enum/dropdown. Os dados do formulário não substituem o source S2S.
 
+A seleção primária pesquisa nomes/slugs reais e percorre páginas do diretório comercial publicado do Members, via Catalog privado; o operador não precisa copiar UUID. A pesquisa não qualifica preço: escolher um resultado faz `source/library` e só então aceita o fingerprint atual. Fonte pesquisável usa cursor UUID estável, seleção explícita e limite de página, nunca limite de inventário. A autoria antiga e seu contrato de lista não são alterados.
+
+O estado tem cursores independentes para ofertas e aceites, filtro explícito por produto e navegação própria do histórico de uma oferta. Revisões anteriores usam número exclusivo; publicações usam instante UTC com6casas, ordem retirada/publicação e UUID, preservando eventos no mesmo instante. Head/latestRevision e contagens não mudam quando se navega para uma janela antiga. Cada resposta é um snapshot readonlyRR e uma página; a UI não apresenta uma coleção truncada como inventário completo. Sem DDL.
+
 Estado comercial terá cursor estável de ofertas ou filtro explícito que cobre integralmente a seleção; não manter `limit100` global sem indicação/página seguinte. Biblioteca além da centésima oferta deve poder ser preparada, revisada e publicada pelo mesmo caminho. História congelada continua visível; limite de página não declara inexistência de oferta/opinião/direito.
 
-- [ ] RED: interface prepara biblioteca inédita e mostra os dois preços, capacidade2 e acervo dinâmico; sem ativar oferta.
-- [ ] HTTP/SQL: 100+1ofertas e seleção tardia sem omissão; cursor/filtro não mistura ofertas e aceites.
-- [ ] Conferir o exporter oficial e testes da fonte novamente; Biome por arquivos e diffcheck. SQL dirigido serial com bancoGUID e limpeza. CI global/tipos/browser ficam remotos.
+- [x] RED de estado100+1:0/1 por ausência de continuação. Fonte de pesquisa RED0/1 por404. Novo endpoint privado Members `commercial-search`, consumerCatalog sem ator humano, página de nomes/slugs/versão por UUID, readonlyRR, prazo original2s/timeout SQL e erro503 sem dados SQL. Seleção posterior reconsulta a fonte exata; pesquisa não fixa preço/benefício.
+- [x] SQL Members9/48 em `open-library-commercial-search-final.log`: publicações editoriais reais fora210rascunhos, paginação, arquivo, consumer/token/ator e lock real da pesquisa interrompido em2s sem query/parâmetros. EstadoSQL3/26 em `open-library-admin-state-final.log`:101ofertas/aceites, âncora retirada, filtro de produto correlacionado,25revisões/26eventos e cursorUTC123456 preservando head/latestRevision.
+- [x] Regeneração externa218/219 inicialmente bloqueou dois hooks de setup (42830), sem falha comercial. Log bruto preservado. Após liberação de fresh0–219 pela coordenação, somente os dois probes foram repetidos:20/94 verdes em `open-library-admin-catalog-2db-final.log`, incluindo buscaTCP Members→Catalog e HTTPestadoCAS0/customer403. Os37SQL puros anteriores permaneceram verdes; nenhum teste foi pulado para contornar migração.
+- [x] UI/BFF selecionam nome/UUID factual, dois preços oficiais, capacidade2, acervo dinâmico, confirmação e retomada do mesmo comando. Interface navega ofertas/aceites e histórico antigo, sem truncamento silencioso. REDsReact de seleção indisponível, troca de produto e página vazia corrigidos por remoção de preços anteriores, snapshot de escopo/controle de carga/retorno preservado. Admin5/20 (wrapper com5cenáriosUI), Catalog105/3494 e Gateway2/48 verdes; positivos da UI são dublês de transporte, não aceite da fonte real.
+- [x] Browser canônico atualizado para9gerais+2biblioteca selecionada e5larguras; execução remota obrigatória. A correção mínima13→9 compatível com HEAD foi entregue separadamente à coordenação para não bloquear gates anteriores; o fluxoUI4 não foi incluído naquele leaf.
+- [ ] Revisão independente da unidade4 e gates remotos (tipos/global/browser), publicação e autorização de ambiente permanecem com a coordenação. Não há liberação comercial ou encerramento da fase nesta unidade.
 
 ## Implantação e fechamento
 

@@ -9,6 +9,7 @@ export function familyPricingGatewayRoutes(transforms: Route['transforms']): Rou
     ...[
       ['source', 'GET', 'source', 60],
       ['library-source', 'POST', 'source/library', 60],
+      ['library-search', 'POST', 'libraries/search', 60],
       ['prepared', 'GET', 'prepared', 60],
       ['state', 'GET', 'state', 60],
       ['prepare', 'POST', 'prepare', 6],

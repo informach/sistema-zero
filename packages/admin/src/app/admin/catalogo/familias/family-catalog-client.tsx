@@ -31,6 +31,7 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCents } from '@/lib/format'
 import type { Platform } from '@/lib/platform'
+import { FamilyLibraryPrices } from './family-library-prices'
 import { FamilyPriceRevisions } from './family-price-revisions'
 
 function coverage(benefits: FamilyOfferBenefits): string {
@@ -52,6 +53,8 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
   const [preparing, setPreparing] = useState(false)
   const [prepareError, setPrepareError] = useState<string | null>(null)
   const [receipt, setReceipt] = useState<FamilyCatalogPreparation | null>(null)
+  const [libraryReceipt, setLibraryReceipt] = useState<FamilyCatalogPreparation | null>(null)
+  const [productScope, setProductScope] = useState<string | null>(null)
   const operation = useRef<{ id: string; source: string } | null>(null)
   const loadedSource = useRef<string | null>(null)
   const { confirm, confirmDialog } = useConfirm()
@@ -98,6 +101,8 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
           'A resposta não corresponde à preparação solicitada. Confira a tabela e tente de novo.',
         )
       setReceipt(prepared)
+      setLibraryReceipt(null)
+      setProductScope(null)
     } catch (error) {
       if (!isCanceledCommunityRequest(error)) {
         const message =
@@ -236,7 +241,25 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
               </Table>
             </div>
           </Card>
-          <FamilyPriceRevisions audience="kids" refreshKey={receipt?.operationId ?? null} />
+          <FamilyLibraryPrices
+            onPrepared={(next) => {
+              setLibraryReceipt(next)
+              setProductScope(next.products[0]?.id ?? null)
+            }}
+          />
+          {productScope ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-4 text-sm">
+              <p>Revisões da biblioteca preparada estão selecionadas.</p>
+              <Button variant="outline" onClick={() => setProductScope(null)}>
+                Ver todas as ofertas
+              </Button>
+            </div>
+          ) : null}
+          <FamilyPriceRevisions
+            audience="kids"
+            productId={productScope}
+            refreshKey={libraryReceipt?.operationId ?? receipt?.operationId ?? null}
+          />
           <details className="rounded-xl border border-border px-5 py-4 text-sm">
             <summary className="cursor-pointer font-bold">Origem e versão da tabela</summary>
             <dl className="mt-4 grid gap-2 text-muted-foreground">

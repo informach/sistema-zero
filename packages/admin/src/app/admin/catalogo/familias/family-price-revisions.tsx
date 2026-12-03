@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  type FamilyPricingStateRequest,
   type FamilyPricingStateView,
   FamilyPricingStateViewSchema,
 } from '@sistemazero/core/family-commerce'
@@ -24,6 +25,7 @@ import { useCommunityRequests } from '@/components/admin/community-page'
 import { LoadError } from '@/components/admin/empty-state'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCents } from '@/lib/format'
+import { FamilyPriceHistory } from './family-price-history'
 
 type OfferState = FamilyPricingStateView['offers'][number]
 type Approval = FamilyPricingStateView['approvals'][number]
@@ -57,33 +59,84 @@ function message(error: unknown, fallback: string) {
 export function FamilyPriceRevisions({
   audience,
   refreshKey,
+  productId = null,
 }: {
   audience: 'kids'
+  productId?: string | null
   /** Muda quando a página prepara o catálogo: a lista é relida. */
   refreshKey: string | null
 }) {
   const { get, send } = useCommunityRequests(audience)
-  const [view, setView] = useState<FamilyPricingStateView | null>(null)
+  const [snapshot, setSnapshot] = useState<{
+    productId: string | null
+    view: FamilyPricingStateView
+  } | null>(null)
+  const view = snapshot?.productId === productId ? snapshot.view : null
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [action, setAction] = useState<Action | null>(null)
+  const query = useRef<Partial<FamilyPricingStateRequest>>({ limit: 20 })
+  const offerHistory = useRef<(string | undefined)[]>([]),
+    approvalHistory = useRef<(string | undefined)[]>([])
+  const requestSequence = useRef(0)
+  const [historyOfferId, setHistoryOfferId] = useState<string | null>(null)
   const load = useCallback(async () => {
+    const sequence = ++requestSequence.current,
+      params = new URLSearchParams()
+    for (const [key, value] of Object.entries({
+      ...query.current,
+      ...(productId ? { productId } : {}),
+    }))
+      if (value !== undefined) params.set(key, String(value))
     setLoading(true)
     setFailed(false)
     try {
-      setView(
-        FamilyPricingStateViewSchema.parse(await get<unknown>('/api/catalog/family-prices/state')),
+      const next = FamilyPricingStateViewSchema.parse(
+        await get<unknown>(`/api/catalog/family-prices/state?${params}`),
       )
+      if (productId && next.offers.some((offer) => offer.productId !== productId))
+        throw new Error('Resposta fora do produto selecionado.')
+      if (sequence === requestSequence.current) setSnapshot({ productId, view: next })
     } catch (error) {
-      if (!isCanceledCommunityRequest(error)) setFailed(true)
+      if (sequence === requestSequence.current && !isCanceledCommunityRequest(error))
+        setFailed(true)
     } finally {
-      setLoading(false)
+      if (sequence === requestSequence.current) setLoading(false)
     }
-  }, [get])
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey só sinaliza releitura.
+  }, [get, productId])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey sinaliza novo preparo.
   useEffect(() => {
+    query.current = { limit: 20 }
+    offerHistory.current = []
+    approvalHistory.current = []
+    setAction(null)
+    setHistoryOfferId(null)
     void load()
   }, [load, refreshKey])
+  const nextOffers = () => {
+    const next = view?.pagination?.nextOfferId
+    if (!next) return
+    offerHistory.current.push(query.current.afterOfferId)
+    query.current = { ...query.current, afterOfferId: next }
+    void load()
+  }
+  const previousOffers = () => {
+    if (!offerHistory.current.length) return
+    query.current = { ...query.current, afterOfferId: offerHistory.current.pop() }
+    void load()
+  }
+  const nextApprovals = () => {
+    const next = view?.pagination?.nextApprovalId
+    if (!next) return
+    approvalHistory.current.push(query.current.afterApprovalId)
+    query.current = { ...query.current, afterApprovalId: next }
+    void load()
+  }
+  const previousApprovals = () => {
+    if (!approvalHistory.current.length) return
+    query.current = { ...query.current, afterApprovalId: approvalHistory.current.pop() }
+    void load()
+  }
 
   return (
     <Card className="space-y-4 p-5 md:p-6">
@@ -105,120 +158,157 @@ export function FamilyPriceRevisions({
         </div>
       ) : failed || !view ? (
         <LoadError what="as revisões de preço" onRetry={() => void load()} />
-      ) : view.offers.length === 0 ? (
-        <p className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-          Nenhuma oferta familiar preparada ainda. Prepare os rascunhos acima para começar.
-        </p>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <Table>
-              <caption className="sr-only">
-                Revisão vigente e próxima ação de cada oferta familiar.
-              </caption>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Oferta</TableHead>
-                  <TableHead>Revisão vigente</TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {view.offers.map((offer) => {
-                  const latest = offer.revisions[0]
-                  const head = offer.head
-                  const draft = latest?.state === 'draft' ? latest : null
-                  const staleDraft = draft !== null && draft.sourceSha256 !== view.sourceSha256
-                  return (
-                    <TableRow key={offer.offerId} data-offer={offer.code}>
-                      <TableCell className="whitespace-normal align-top">
-                        <p className="font-bold">{offer.name}</p>
-                        <p className="mt-1 break-all font-mono text-xs text-muted-foreground">
-                          {offer.code}
-                        </p>
-                        <Badge variant="muted" className="mt-2">
-                          {OFFER_STATUS[offer.offerStatus]}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="whitespace-normal align-top text-sm">
-                        {head ? (
-                          <>
-                            <p className="font-bold tabular-nums">{formatCents(head.priceCents)}</p>
-                            <p className="mt-1 text-muted-foreground">
-                              Revisão {head.revision}, {REVISION_STATE[head.state]} · termos{' '}
-                              {head.termsVersion}
-                            </p>
-                          </>
-                        ) : (
-                          <p className="text-muted-foreground">Sem revisão publicada</p>
-                        )}
-                        {draft ? (
-                          <p className="mt-1 text-muted-foreground">
-                            Revisão {draft.revision} aguardando publicação
+          {view.offers.length === 0 ? (
+            <p className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+              Não há ofertas nesta página. Volte à página anterior, mude a seleção ou prepare os
+              cadastros acima.
+            </p>
+          ) : (
+            <div className="overflow-x-auto rounded-lg border border-border">
+              <Table>
+                <caption className="sr-only">
+                  Revisão vigente e próxima ação de cada oferta familiar.
+                </caption>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Oferta</TableHead>
+                    <TableHead>Revisão vigente</TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {view.offers.map((offer) => {
+                    const latest = offer.revisions[0]
+                    const head = offer.head
+                    const draft = latest?.state === 'draft' ? latest : null
+                    const staleDraft = draft !== null && draft.sourceSha256 !== view.sourceSha256
+                    return (
+                      <TableRow key={offer.offerId} data-offer={offer.code}>
+                        <TableCell className="whitespace-normal align-top">
+                          <p className="font-bold">{offer.name}</p>
+                          <p className="mt-1 break-all font-mono text-xs text-muted-foreground">
+                            {offer.code}
                           </p>
-                        ) : null}
-                        {staleDraft ? (
-                          <p className="mt-1 font-medium text-destructive">
-                            Rascunho feito com outra versão da tabela de preços. Descarte e crie uma
-                            revisão nova.
-                          </p>
-                        ) : null}
-                      </TableCell>
-                      <TableCell className="align-top">
-                        <div className="flex flex-wrap justify-end gap-2">
-                          {draft ? (
+                          <Badge variant="muted" className="mt-2">
+                            {OFFER_STATUS[offer.offerStatus]}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="whitespace-normal align-top text-sm">
+                          {head ? (
                             <>
-                              {staleDraft ? null : (
+                              <p className="font-bold tabular-nums">
+                                {formatCents(head.priceCents)}
+                              </p>
+                              <p className="mt-1 text-muted-foreground">
+                                Revisão {head.revision}, {REVISION_STATE[head.state]} · termos{' '}
+                                {head.termsVersion}
+                              </p>
+                            </>
+                          ) : (
+                            <p className="text-muted-foreground">Sem revisão publicada</p>
+                          )}
+                          {draft ? (
+                            <p className="mt-1 text-muted-foreground">
+                              Revisão {draft.revision} aguardando publicação
+                            </p>
+                          ) : null}
+                          {staleDraft ? (
+                            <p className="mt-1 font-medium text-destructive">
+                              Rascunho feito com outra versão da tabela de preços. Descarte e crie
+                              uma revisão nova.
+                            </p>
+                          ) : null}
+                        </TableCell>
+                        <TableCell className="align-top">
+                          <fieldset
+                            disabled={loading}
+                            className="flex min-w-0 flex-wrap justify-end gap-2"
+                          >
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setHistoryOfferId(offer.offerId)}
+                            >
+                              Histórico
+                            </Button>
+                            {draft ? (
+                              <>
+                                {staleDraft ? null : (
+                                  <Button
+                                    size="sm"
+                                    onClick={() =>
+                                      setAction({ kind: 'publish', offerId: offer.offerId })
+                                    }
+                                  >
+                                    Publicar revisão {draft.revision}
+                                  </Button>
+                                )}
                                 <Button
                                   size="sm"
+                                  variant="outline"
                                   onClick={() =>
-                                    setAction({ kind: 'publish', offerId: offer.offerId })
+                                    setAction({ kind: 'discard', offerId: offer.offerId })
                                   }
                                 >
-                                  Publicar revisão {draft.revision}
+                                  Descartar rascunho
                                 </Button>
-                              )}
+                              </>
+                            ) : (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setAction({ kind: 'draft', offerId: offer.offerId })}
+                              >
+                                Nova revisão
+                              </Button>
+                            )}
+                            {offer.head?.state === 'published' ? (
                               <Button
                                 size="sm"
                                 variant="outline"
                                 onClick={() =>
-                                  setAction({ kind: 'discard', offerId: offer.offerId })
+                                  setAction({ kind: 'withdraw', offerId: offer.offerId })
                                 }
                               >
-                                Descartar rascunho
+                                Retirar
                               </Button>
-                            </>
-                          ) : (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => setAction({ kind: 'draft', offerId: offer.offerId })}
-                            >
-                              Nova revisão
-                            </Button>
-                          )}
-                          {offer.head?.state === 'published' ? (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() =>
-                                setAction({ kind: 'withdraw', offerId: offer.offerId })
-                              }
-                            >
-                              Retirar
-                            </Button>
-                          ) : null}
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
+                            ) : null}
+                          </fieldset>
+                        </TableCell>
+                      </TableRow>
+                    )
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <p className="text-muted-foreground">
+              Página {offerHistory.current.length + 1} de ofertas · {view.offers.length} nesta
+              página{productId ? ' · produto selecionado' : ''}.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                disabled={loading || !offerHistory.current.length || action !== null}
+                onClick={previousOffers}
+              >
+                Ofertas anteriores
+              </Button>
+              <Button
+                variant="outline"
+                disabled={loading || !view.pagination?.nextOfferId || action !== null}
+                onClick={nextOffers}
+              >
+                Próximas ofertas
+              </Button>
+            </div>
           </div>
           <details className="rounded-lg border border-border px-4 py-3 text-sm">
             <summary className="cursor-pointer font-bold">
-              Aceites registrados ({view.approvals.length})
+              Aceites registrados nesta página ({view.approvals.length})
             </summary>
             {view.approvals.length === 0 ? (
               <p className="mt-3 text-muted-foreground">Nenhum aceite registrado ainda.</p>
@@ -266,13 +356,38 @@ export function FamilyPriceRevisions({
                 ))}
               </ul>
             )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={loading || !approvalHistory.current.length || action !== null}
+                onClick={previousApprovals}
+              >
+                Aceites anteriores
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={loading || !view.pagination?.nextApprovalId || action !== null}
+                onClick={nextApprovals}
+              >
+                Próximos aceites
+              </Button>
+            </div>
           </details>
           <p className="text-sm text-muted-foreground">
-            Cotações: {view.quotes.open} vigentes, {view.quotes.claimed} reservadas por pedido e{' '}
-            {view.quotes.expired} expiradas.
+            Cotações gerais do catálogo: {view.quotes.open} vigentes, {view.quotes.claimed}{' '}
+            reservadas por pedido e {view.quotes.expired} expiradas.
           </p>
         </>
       )}
+      {historyOfferId ? (
+        <FamilyPriceHistory
+          key={historyOfferId}
+          offerId={historyOfferId}
+          onClose={() => setHistoryOfferId(null)}
+        />
+      ) : null}
       <RevisionDialog
         action={action}
         view={view}

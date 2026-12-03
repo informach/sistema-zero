@@ -1,4 +1,7 @@
-import { ACTIVITY_LIBRARY_SLUG_PATTERN } from '@sistemazero/core/activity-library'
+import {
+  ACTIVITY_LIBRARY_SLUG_PATTERN,
+  ActivityLibraryCommercialSearchSchema,
+} from '@sistemazero/core/activity-library'
 import { FAMILY_QUOTE_MAX_LIBRARIES } from '@sistemazero/core/family-commerce'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -88,11 +91,41 @@ export function familyPricingRoutes(deps: {
       },
       { body: t.Object({ libraryId: id }, { additionalProperties: false }) },
     )
-    .get('/catalog/admin/family-prices/state', ({ headers, set }) => {
-      operator(headers)
-      set.headers['cache-control'] = 'private, no-store'
-      return deps.service.state()
-    })
+    .post(
+      '/catalog/admin/family-prices/libraries/search',
+      ({ headers, body, set }) => {
+        operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.searchLibraries(body)
+      },
+      { body: ActivityLibraryCommercialSearchSchema },
+    )
+    .get(
+      '/catalog/admin/family-prices/state',
+      ({ headers, set, query }) => {
+        operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.state(query)
+      },
+      {
+        query: t.Object(
+          {
+            limit: t.Optional(t.String({ pattern: '^[0-9]{1,3}$' })),
+            afterOfferId: t.Optional(id),
+            afterApprovalId: t.Optional(id),
+            productId: t.Optional(id),
+            historyOfferId: t.Optional(id),
+            revisionBefore: t.Optional(t.String({ pattern: '^[0-9]{1,10}$' })),
+            publicationBeforeAt: t.Optional(t.String({ maxLength: 32 })),
+            publicationBeforeKind: t.Optional(
+              t.Union([t.Literal('publish'), t.Literal('withdraw')]),
+            ),
+            publicationBeforeId: t.Optional(id),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
     .get('/catalog/admin/family-prices/prepared', ({ headers, set }) => {
       operator(headers)
       set.headers['cache-control'] = 'private, no-store'

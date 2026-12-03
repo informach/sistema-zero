@@ -1,6 +1,7 @@
 import {
   ACTIVITY_MATERIAL_CONFIRM_CONSUMER,
   ActivityLibraryCommercialQuerySchema,
+  ActivityLibraryCommercialSearchSchema,
   ChangeActivityLibraryStateCommandSchema,
   CreateActivityDraftCommandSchema,
   CreateActivityLibraryCommandSchema,
@@ -291,5 +292,19 @@ export function activityLibraryInternalRoutes(deps: {
         return deps.directory.commercial(body)
       },
       { body: ActivityLibraryCommercialQuerySchema },
+    )
+    .post(
+      '/commercial-search',
+      ({ headers, body }) => {
+        assertServiceContext(headers, 'catalog', deps.internalToken)
+        if (
+          headers['x-auth-user-id'] ||
+          headers['x-auth-account-id'] ||
+          headers['x-auth-impersonator-id']
+        )
+          throw new UnauthorizedError('Use a consulta interna do catálogo.')
+        return deps.directory.search(body)
+      },
+      { body: ActivityLibraryCommercialSearchSchema },
     )
 }

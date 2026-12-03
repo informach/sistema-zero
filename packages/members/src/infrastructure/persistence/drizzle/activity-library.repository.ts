@@ -4,6 +4,7 @@ import {
   ActivityDraftContentSchema,
   type ActivityDraftView,
   type ActivityLibraryCommercialQuery,
+  type ActivityLibraryCommercialSearch,
   type ActivityLibraryView,
   type ActivityMaterialBinding,
   type ActivityMaterialRecord,
@@ -38,6 +39,7 @@ import {
 } from '../../../domain/activity-library/errors'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import { readCommercialActivityLibraries } from './activity-library-commercial-directory'
+import { searchCommercialActivityLibraries } from './activity-library-commercial-search'
 import type { Database } from './db'
 import {
   activities,
@@ -370,6 +372,9 @@ export class DrizzleActivityLibraryRepository {
 
   commercialDirectory(query: ActivityLibraryCommercialQuery) {
     return readCommercialActivityLibraries(this.db, this.clock, query)
+  }
+  commercialSearch(query: ActivityLibraryCommercialSearch) {
+    return searchCommercialActivityLibraries(this.db, this.clock, query)
   }
 
   // ── Materiais ──────────────────────────────────────────────────────────────────────────────

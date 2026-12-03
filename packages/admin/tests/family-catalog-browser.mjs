@@ -35,6 +35,34 @@ const source = JSON.parse(
     { cwd: root, encoding: 'utf8' },
   ),
 )
+const librarySource = JSON.parse(
+  execFileSync(
+    'bun',
+    [
+      '--eval',
+      `
+import {familyCatalogSourceView} from './packages/catalog/src/domain/pricing/family-catalog.ts';
+import {activityLibraryCommercialIdentityText} from '@sistemazero/core/activity-library';
+import {sha256Hex} from '@sistemazero/core/security';
+const identity={libraryId:'00000000-0000-4000-8000-000000000011',slug:'matematica-livre',title:'Matemática criativa',metadataVersion:1};
+console.log(JSON.stringify(familyCatalogSourceView(()=>crypto.randomUUID(),new Date('2027-01-10T15:00:00Z'),{...identity,fingerprint:sha256Hex(activityLibraryCommercialIdentityText(identity))})))
+`,
+    ],
+    { cwd: root, encoding: 'utf8' },
+  ),
+)
+const libraryMetadata = {
+  libraryId: librarySource.library.libraryId,
+  slug: librarySource.library.slug,
+  title: librarySource.library.title,
+  metadataVersion: librarySource.library.metadataVersion,
+}
+const nextLibrary = {
+  ...libraryMetadata,
+  libraryId: '00000000-0000-4000-8000-000000000012',
+  slug: 'biblia-livre',
+  title: 'Bíblia e histórias',
+}
 // Estado comercial simulado: uma oferta sem revisão e outra com revisão em rascunho.
 const annual = source.offers.find((offer) => offer.code === 'familia-completa-12-meses-v1')
 const monthly = source.offers.find((offer) => offer.code === 'familia-completa-mensal-v1')
@@ -146,7 +174,41 @@ try {
         }
         return send(source)
       }
-      if (url.pathname.endsWith('/family-prices/state')) return send(state)
+      if (url.pathname.endsWith('/libraries/search'))
+        return send({
+          request: body,
+          libraries: [body.afterLibraryId ? nextLibrary : libraryMetadata],
+          nextLibraryId: body.afterLibraryId ? null : libraryMetadata.libraryId,
+        })
+      if (url.pathname.endsWith('/source/library')) return send(librarySource)
+      if (url.pathname.endsWith('/family-prices/state')) {
+        const selectedProductId = url.searchParams.get('productId')
+        const selected = [...receipts.values()].find(
+          (item) => item.library && item.products[0].id === selectedProductId,
+        )
+        if (selected)
+          return send({
+            ...state,
+            approvals: [],
+            pagination: { nextOfferId: null, nextApprovalId: null },
+            offers: selected.offers.map((item) => ({
+              offerId: item.id,
+              productId: item.productId,
+              code: item.code,
+              name: librarySource.offers.find((offer) => offer.code === item.code).name,
+              offerStatus: 'draft',
+              productStatus: 'draft',
+              offerVersion: 0,
+              offerPriceCents: librarySource.offers.find((offer) => offer.code === item.code)
+                .priceCents,
+              latestRevision: 0,
+              head: null,
+              revisions: [],
+              publications: [],
+            })),
+          })
+        return send(state)
+      }
       if (url.pathname.endsWith('/family-prices/revisions') && req.method === 'POST') {
         writes.push({ kind: 'revision', body })
         return send({ id: body.revisionId })
@@ -210,17 +272,24 @@ try {
         return send({ ok: true })
       }
       if (url.pathname.endsWith('/prepare')) {
-        assert.equal(body.expectedSourceSha256, source.sourceSha256)
+        const selectedSource = body.librarySelection ? librarySource : source
+        assert.equal(body.expectedSourceSha256, selectedSource.sourceSha256)
+        if (body.librarySelection)
+          assert.deepEqual(body.librarySelection, {
+            libraryId: librarySource.library.libraryId,
+            expectedFingerprint: librarySource.library.fingerprint,
+          })
         if (!receipts.has(body.operationId)) {
-          const products = [...new Set(source.offers.map((offer) => offer.productKey))].map(
+          const products = [...new Set(selectedSource.offers.map((offer) => offer.productKey))].map(
             (key) => ({ key, id: randomUUID(), created: true }),
           )
           receipts.set(body.operationId, {
             operationId: body.operationId,
-            sourceSha256: source.sourceSha256,
+            sourceSha256: selectedSource.sourceSha256,
             preparedAt: '2026-11-29T12:00:00.000Z',
+            ...(selectedSource.library ? { library: selectedSource.library } : {}),
             products,
-            offers: source.offers.map((offer) => ({
+            offers: selectedSource.offers.map((offer) => ({
               id: randomUUID(),
               productId: products.find((product) => product.key === offer.productKey).id,
               code: offer.code,
@@ -280,7 +349,8 @@ try {
   await page.getByRole('button', { name: 'Tentar de novo', exact: true }).click()
   await page.getByRole('heading', { name: 'O que cada compra entrega', exact: true }).waitFor()
   const sourceTable = page.locator('table').filter({ hasText: 'Preço proposto' })
-  assert.equal(await sourceTable.locator('tbody tr').count(), 9)
+  assert.equal(source.offers.length, 9)
+  assert.equal(await sourceTable.locator('tbody tr').count(), source.offers.length)
   await page.getByRole('heading', { name: 'Revisões de preço', exact: true }).waitFor()
   await page.getByText('Pagamento único · 12 meses', { exact: true }).first().waitFor()
   await page
@@ -366,7 +436,7 @@ try {
   assert.equal(writes.find((write) => write.kind === 'withdraw').body.reason, 'Termos em revisão.')
   await page.getByText('Revisão 1, retirada', { exact: false }).waitFor()
   // Aceite registrado por engano: revogar pelo Admin, com motivo.
-  await page.getByText('Aceites registrados (2)', { exact: true }).click()
+  await page.getByText('Aceites registrados nesta página (2)', { exact: true }).click()
   await page.getByRole('button', { name: 'Revogar', exact: true }).first().click()
   await dialog.getByLabel('Motivo da revogação').fill('Documento substituído.')
   await dialog.getByRole('button', { name: 'Revogar aceite', exact: true }).click()
@@ -414,6 +484,54 @@ try {
     true,
   )
   await page.screenshot({ path: join(artifacts, 'preparacao-confirmada.png'), fullPage: true })
+  // Seleção por nomes reais na UI; transporte simulado não qualifica o produtor Members.
+  await page.getByRole('button', { name: 'Buscar bibliotecas', exact: true }).click()
+  await page.getByText('Matemática criativa', { exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Próxima página de bibliotecas', exact: true }).click()
+  await page.getByText('Bíblia e histórias', { exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Voltar ao início da busca', exact: true }).click()
+  await page
+    .getByRole('button', { name: 'Conferir preços de Matemática criativa', exact: true })
+    .click()
+  await page
+    .getByText(/R\$\s*19,90/)
+    .first()
+    .waitFor()
+  await page
+    .getByText(/R\$\s*199,00/)
+    .first()
+    .waitFor()
+  await page.getByRole('button', { name: 'Preparar biblioteca selecionada', exact: true }).click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Preparar biblioteca', exact: true })
+    .click()
+  await page
+    .getByText(
+      'Biblioteca preparada. As duas ofertas estão selecionadas na gestão de revisões abaixo.',
+      { exact: true },
+    )
+    .waitFor()
+  const selectedTable = page.locator('table').filter({ hasText: 'Revisão vigente' })
+  assert.equal(await selectedTable.locator('tbody tr').count(), 2)
+  const libraryPreparation = requests.filter((request) => request.path.endsWith('/prepare')).at(-1)
+  assert.deepEqual(libraryPreparation.body.librarySelection, {
+    libraryId: librarySource.library.libraryId,
+    expectedFingerprint: librarySource.library.fingerprint,
+  })
+  assert.equal(receipts.size, 2)
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 })
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    )
+    await page.screenshot({
+      path: join(artifacts, `biblioteca-selecionada-${width}.png`),
+      fullPage: true,
+    })
+  }
+  await page.getByRole('button', { name: 'Ver todas as ofertas', exact: true }).click()
   deferLoad = true
   const held = once(loadEvents, 'held', { signal: AbortSignal.timeout(15_000) })
   const sourceRequest = page.waitForRequest((request) =>
@@ -450,7 +568,7 @@ try {
   await page.screenshot({ path: join(artifacts, 'catalogo-tema-console.png'), fullPage: true })
   assert.deepEqual(errors, [])
   console.log(
-    'OK: tabela oficial, 9 ofertas gerais, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
+    'OK: tabela oficial com9ofertas base+2porbiblioteca, UI com transporte simulado, pesquisa/paginação/seleção, revisões (criar, aceites com retomada, publicar, retirar), erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
   )
 } finally {
   await browser?.close()

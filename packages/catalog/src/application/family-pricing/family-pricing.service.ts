@@ -1,4 +1,8 @@
-import { PrepareFamilyCatalogCommandSchema } from '@sistemazero/core/family-commerce'
+import { ActivityLibraryCommercialSearchSchema } from '@sistemazero/core/activity-library'
+import {
+  FamilyPricingStateRequestSchema,
+  PrepareFamilyCatalogCommandSchema,
+} from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
 import { familyCatalogSourceView } from '../../domain/pricing/family-catalog'
@@ -31,6 +35,11 @@ export class FamilyPricingService {
   librarySource(libraryId: unknown) {
     return this.repository.librarySource(parseCommand(IdentityUuidSchema, libraryId), this.clock())
   }
+  searchLibraries(input: unknown) {
+    return this.repository.searchLibraries(
+      parseCommand(ActivityLibraryCommercialSearchSchema, input),
+    )
+  }
   /** Tabelas preparadas (parceria, instituições, oficinas): leitura, sem publicação na F1. */
   prepared() {
     return buildPreparedPricing(familyPricingSource(), {
@@ -50,8 +59,8 @@ export class FamilyPricingService {
       this.clock(),
     )
   }
-  state() {
-    return this.repository.state(this.clock())
+  state(input: unknown = {}) {
+    return this.repository.state(this.clock(), parseCommand(FamilyPricingStateRequestSchema, input))
   }
   registerApproval(input: unknown) {
     return this.repository.registerApproval(

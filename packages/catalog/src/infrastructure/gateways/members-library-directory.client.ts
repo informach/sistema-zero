@@ -2,6 +2,9 @@ import {
   ActivityLibraryCommercialAnswerSchema,
   type ActivityLibraryCommercialQuery,
   ActivityLibraryCommercialQuerySchema,
+  type ActivityLibraryCommercialSearch,
+  ActivityLibraryCommercialSearchPageSchema,
+  ActivityLibraryCommercialSearchSchema,
   activityLibraryCommercialIdentityText,
 } from '@sistemazero/core/activity-library'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -19,6 +22,52 @@ export class MembersLibraryDirectoryHttpClient implements FamilyLibraryDirectory
     private readonly clock: () => Date = () => new Date(),
     private readonly transport: Transport = fetch,
   ) {}
+  async search(input: ActivityLibraryCommercialSearch) {
+    const request = ActivityLibraryCommercialSearchSchema.parse(input),
+      started = this.clock().getTime()
+    let last = started
+    const current = () => {
+      const at = this.clock().getTime()
+      if (!Number.isFinite(started) || !Number.isFinite(at) || at < last || at >= started + 2000)
+        throw new FamilyLibrarySourceUnavailableError()
+      last = at
+      return at
+    }
+    try {
+      if (
+        !this.options.baseUrl ||
+        !this.options.internalToken ||
+        this.options.internalToken.trim().length < 16
+      )
+        throw new FamilyLibrarySourceUnavailableError()
+      const response = await this.transport(
+        new URL(
+          '/members/internal/activity-libraries/commercial-search',
+          this.options.baseUrl,
+        ).toString(),
+        {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-internal-token': this.options.internalToken,
+            'x-consumer-id': 'catalog',
+          },
+          body: JSON.stringify(request),
+          signal: AbortSignal.timeout(Math.max(1, Math.ceil(started + 2000 - current()))),
+          redirect: 'error',
+        },
+      )
+      current()
+      if (!response.ok) throw new FamilyLibrarySourceUnavailableError()
+      const page = ActivityLibraryCommercialSearchPageSchema.parse(await response.json())
+      current()
+      if (JSON.stringify(page.request) !== JSON.stringify(request))
+        throw new FamilyLibrarySourceUnavailableError()
+      return page
+    } catch {
+      throw new FamilyLibrarySourceUnavailableError()
+    }
+  }
   async read(input: ActivityLibraryCommercialQuery): Promise<QualifiedFamilyLibraryDirectory> {
     const request = ActivityLibraryCommercialQuerySchema.parse(input),
       started = this.clock().getTime()

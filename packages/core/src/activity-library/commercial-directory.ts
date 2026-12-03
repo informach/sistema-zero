@@ -98,3 +98,36 @@ export type ActivityLibraryCommercialIdentity = z.infer<
   typeof ActivityLibraryCommercialIdentitySchema
 >
 export type ActivityLibraryCommercialAnswer = z.infer<typeof ActivityLibraryCommercialAnswerSchema>
+
+/** Pesquisa de metadados para a seleção administrativa, sem conceder direito nem fixar preço. */
+export const ActivityLibraryCommercialSearchSchema = z
+  .strictObject({
+    query: z.string().trim().max(120).default(''),
+    limit: z.number().int().min(1).max(100).default(20),
+    afterLibraryId: IdentityUuidSchema.optional(),
+  })
+  .readonly()
+export const ActivityLibraryCommercialSearchPageSchema = z
+  .strictObject({
+    request: ActivityLibraryCommercialSearchSchema,
+    libraries: z.array(z.strictObject(identityFields).readonly()).max(100).readonly(),
+    nextLibraryId: IdentityUuidSchema.nullable(),
+  })
+  .superRefine((page, ctx) => {
+    if (
+      page.libraries.length > page.request.limit ||
+      page.libraries.some((item, index) => {
+        const previous =
+          index === 0 ? page.request.afterLibraryId : page.libraries[index - 1]?.libraryId
+        return previous !== undefined && item.libraryId <= previous
+      })
+    )
+      ctx.addIssue({ code: 'custom', message: 'Página de bibliotecas fora da seleção ou ordem.' })
+    if (page.nextLibraryId !== null && page.nextLibraryId !== page.libraries.at(-1)?.libraryId)
+      ctx.addIssue({ code: 'custom', message: 'Continuação de bibliotecas divergente.' })
+  })
+  .readonly()
+export type ActivityLibraryCommercialSearch = z.infer<typeof ActivityLibraryCommercialSearchSchema>
+export type ActivityLibraryCommercialSearchPage = z.infer<
+  typeof ActivityLibraryCommercialSearchPageSchema
+>

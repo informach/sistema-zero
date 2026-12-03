@@ -7,6 +7,8 @@ const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchem
 test('catálogo familiar: escrita e leitura da fonte exigem gestão ativa por JWT', () => {
   for (const [method, path] of [
     ['GET', 'source'],
+    ['POST', 'source/library'],
+    ['POST', 'libraries/search'],
     ['GET', 'prepared'],
     ['GET', 'state'],
     ['POST', 'prepare'],
