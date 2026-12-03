@@ -71,7 +71,9 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     await conn?.close()
   })
   beforeEach(async () => {
-    await conn.sql`truncate payments.entitlement_source_heads, payments.entitlement_source_snapshots,
+    // Each scenario gets a new provider fake, including a new plan registry.
+    // Its local SQL plan cache must have the same lifetime as that remote state.
+    await conn.sql`truncate payments.subscription_plans, payments.entitlement_source_heads, payments.entitlement_source_snapshots,
       payments.payments, payments.subscriptions, payments.outbox, payments.idempotency_keys, payments.provider_notification_requests restart identity cascade`
   })
 
@@ -1010,9 +1012,11 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     'payment',
     'subscription',
   ] as const)('identity migration refuses legacy duplicates atomically without removing either source: %s', async (kind) => {
+    // Historical upgrade proof: the original unpublished DDL is preserved byte for byte.
+    // The current generated delta creates these same indexes in the consolidated schema.
     const migration = await readFile(
       new URL(
-        '../../src/infrastructure/persistence/drizzle/migrations/0037_provider_source_identity.sql',
+        '../../../../docs/qa/multiplayer/migration-sources-familia-20261203/payments/0037_provider_source_identity.sql',
         import.meta.url,
       ),
       'utf8',

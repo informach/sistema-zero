@@ -41,14 +41,12 @@ A consolidação do schema local não publicado traz as tabelas de fila e o orç
 
 Essas rodadas são parciais e ocorreram em momentos diferentes da integração. Não equivalem a uma suíte global final sobre fontes congeladas.
 
-## Pendências
+## Pendências vigentes
 
-1. Conferência global de tipos de Members com capacidade suficiente e Studio. A tentativa de Studio foi encerrada pelo monitor de memória com saída 130 antes de restar menos de 1 GiB físico livre; não foi aprovada. Os dois processos globais pesados precisam concluir em CI com capacidade própria. Não repetir o mesmo processo de 4 GiB que já encerrou por memória.
-2. Testes de integridade do histórico consolidado e ensaios SQL de preservação de dados, autorização e concorrência.
-3. Revisão dos demais leitores de prazos e das fixtures legadas da frente remota.
-4. Conferência final dos contratos gerados após incorporar o próximo remoto. A regeneração oficial atual já foi feita; nenhuma implantação de studio-runtime foi realizada.
-5. Incorporar os novos commits remotos revisados e repetir somente as verificações afetadas.
-6. Revisão completa da integração e continuação das dependências reais para fechar MP-30 a MP-38.
+1. Concluir o CI canônico do último checkpoint, incluindo as suítes globais e provas nativas. Os tipos completos já passaram no Linux em revisões anteriores; as novas correções de testes ainda precisam entrar na rodada final. As tentativas locais interrompidas por memória continuam registradas como não aprovadas.
+2. Requalificar o modelo de autoria/sujeito/guarda Família nas MP-09 a MP-13 e implementar os pré-requisitos reais de contexto, admissão, servidor, SDK e autorização de artefatos. As provas legadas não substituem esses contratos novos.
+3. Manter a sincronização com o remoto, incorporando e revisando somente alterações novas e repetindo as verificações afetadas. Até a última leitura, `52fbf1701` continua sendo a ponta remota incorporada.
+4. Fazer a revisão completa final das MP-30 a MP-38. Nenhuma foi encerrada por compilar ou ter testes locais de adaptador aprovados. Nenhuma implantação foi realizada.
 
 
 ## Complemento de revisão dos consumidores de aprendizagem
@@ -128,3 +126,14 @@ O CI avançou até a checagem operacional do promotor Python, onde o contrato na
 A única falha do Biome integral era a formatação de `MP-32-navegador.json`; ela foi normalizada pelo formatador, com igualdade semântica JSON conferida antes/depois. A rodada intermediária de CI foi cancelada após preservar seus resultados e identificar a falha operacional, para não continuar navegadores de um commit que já exigia correção. A próxima rodada canônica deve usar o checkpoint seguinte. Nenhum check foi removido ou afrouxado.
 
 O Biome integral final terminou com saída zero em 22.013 arquivos, sem erros, com 443 avisos e 615 informações. Esses avisos não foram ocultados ou convertidos em critérios de aceite de outras etapas.
+
+
+## Preflight agrupado dos serviços e da manutenção
+
+Os comandos padrão completos de teste dos serviços foram executados um pacote por vez, sem `.env`. Resultado local por pacote (aprovados/pulados): Core 4.540/0; Catálogo 226/81; Auth 482/712; Hub 311/144; Funil 1.097/105; Gateway 479/2; member-shell 3.311/11; UI 143/0; Família 136/0. Members mantém os resultados separados de unitários e HTTP acima; pagamentos tem 801/435. Casos SQL pulados não foram contados como autorização ou qualificação de banco.
+
+Os dois casos inicialmente reprovados no Core apontavam para o pacote removido `community`. As mesmas asserções de CSP agora carregam o `next.config.ts` real de `familia`, sem ampliar origens, diretivas ou permissões. A suíte completa foi repetida e passou.
+
+A barreira de manutenção do CI encontrou apenas a expectativa de orçamento que não incluía o produtor novo do kernel. A comparação continua exata e passa a exigir também `multiplayer-kernel: 20`. Nenhum prazo de job ou de prova individual mudou. A bateria canônica de manutenção inteira passou: 460 casos, zero falhas, 1.754 asserções em 34 arquivos.
+
+A revisão de referências às migrations encontrou um ensaio que tentava ler o arquivo antigo removido da cadeia ativa. O teste de upgrade histórico agora usa a cópia arquivada idêntica de `0037_provider_source_identity.sql`; os dois casos reais de duplicidade falharam com ENOENT antes e passaram depois, sem apagar as fontes. A suíte inteira de criação financeira em PostgreSQL revelou ainda uma fixture que recriava o provedor falso, mas conservava seu cache de planos SQL entre cenários. O cache passa a ter a mesma duração do provedor da fixture. Os 38 casos SQL passaram, com 306 asserções, inclusive promoção V2, resposta perdida, concorrência, primeira cobrança e histórico. Os serviços de produção não foram flexibilizados.
