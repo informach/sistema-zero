@@ -6,12 +6,11 @@ import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export * from './conversation-delivery-lifecycle'
 export * from './history-inspection'
-export * from './lesson-history'
-export * from './storage-identity'
-
-export * from './profile-lifecycle'
-export * from './learning-subject'
 export * from './learning-event-delivery-lifecycle'
+export * from './learning-subject'
+export * from './lesson-history'
+export * from './profile-lifecycle'
+export * from './storage-identity'
 
 /** The private caller derives these IDs from the authenticated student session. */
 export const LearnerStorageScopeRequestSchema = LearnerProfileActorSchema
