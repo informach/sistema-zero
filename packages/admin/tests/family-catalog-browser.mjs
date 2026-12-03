@@ -526,9 +526,15 @@ try {
       path: join(artifacts, `biblioteca-selecionada-${width}.png`),
       fullPage: true,
     })
-    const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: innerWidth }))
-    assert.equal(dimensions.document <= dimensions.viewport, true,
-      `Biblioteca selecionada em ${width}px: documento=${dimensions.document}, viewport=${dimensions.viewport}`)
+    const dimensions = await page.evaluate(() => ({
+      document: document.documentElement.scrollWidth,
+      viewport: innerWidth,
+    }))
+    assert.equal(
+      dimensions.document <= dimensions.viewport,
+      true,
+      `Biblioteca selecionada em ${width}px: documento=${dimensions.document}, viewport=${dimensions.viewport}`,
+    )
   }
   await page.getByRole('button', { name: 'Ver todas as ofertas', exact: true }).click()
   deferLoad = true
