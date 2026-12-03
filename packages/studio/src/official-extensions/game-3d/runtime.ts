@@ -1220,9 +1220,10 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     return true;
   }
   // Giro exato por quaternion [x, y, z, w], a convenção do Three: mão direita, y para cima, w por
-  // último (o mesmo formato do kernel do Multiplayer). É normalizado; valores não finitos ou um
-  // quaternion nulo são RECUSADOS (devolve false e o objeto não muda). O giro em graus da criança
-  // continua sendo setRotation; getRot lê os graus de um giro feito por aqui.
+  // último (o mesmo formato do kernel do Multiplayer). Um quaternion que já é unitário (até 1e-6)
+  // entra como veio; os outros são normalizados. Valores não finitos ou um quaternion nulo são
+  // RECUSADOS (devolve false e o objeto não muda). O giro em graus da criança continua sendo
+  // setRotation; getRot lê os graus de um giro feito por aqui.
   function setQuaternion(obj, x, y, z, w) {
     if (!obj || !obj.quaternion) return false;
     if (!allFinite([x, y, z, w])) {
@@ -1234,7 +1235,8 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       warnOnce('quaternion-zero', 'um quaternion de tamanho zero não é um giro.');
       return false;
     }
-    obj.quaternion.set(x / length, y / length, z / length, w / length);
+    if (Math.abs(length - 1) <= 1e-6) obj.quaternion.set(x, y, z, w);
+    else obj.quaternion.set(x / length, y / length, z / length, w / length);
     return true;
   }
   function getQuaternion(obj) {

@@ -386,6 +386,19 @@ describe('Jogo 3D · pausa do anfitrião', () => {
 })
 
 describe('Jogo 3D · quaternion e escala por eixo', () => {
+  test('quaternion unitário entra exato (o do kernel, em 32 bits); o resto é normalizado', async () => {
+    const { api } = boot()
+    api.runProject(() => {
+      api.createScene('tela')
+    })
+    const box = api.createBox(api.currentScene() as World)!
+    // Um giro do kernel guardado em 32 bits: tamanho 1 até a 7ª casa, não exato.
+    const kernel = [0, Math.fround(Math.sin(Math.PI / 12)), 0, Math.fround(Math.cos(Math.PI / 12))]
+    expect(Math.hypot(...kernel)).not.toBe(1)
+    expect(api.setQuaternion(box, kernel[0]!, kernel[1]!, kernel[2]!, kernel[3]!)).toBe(true)
+    expect(api.getQuaternion(box)).toEqual(kernel)
+  })
+
   test('quaternion normalizado; não finito ou nulo recusado sem mudar o objeto', async () => {
     const { api } = boot()
     api.runProject(() => {

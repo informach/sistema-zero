@@ -9,9 +9,9 @@
  *
  * Convenções:
  * - unidades: 1 unidade = 1 bloco do motor; y para cima; mão direita;
- * - `setQuaternion` usa `[x, y, z, w]` (w por último), normaliza e recusa valores não finitos ou
- *   quaternion nulo (devolve `false` e o objeto não muda); o giro em graus continua em
- *   `setRotation`/`getRot`;
+ * - `setQuaternion` usa `[x, y, z, w]` (w por último); um quaternion já unitário (até 1e-6) entra
+ *   como veio e os outros são normalizados; valores não finitos ou quaternion nulo são recusados
+ *   (devolve `false` e o objeto não muda); o giro em graus continua em `setRotation`/`getRot`;
  * - `setScaleXYZ` aceita só escala positiva por eixo (escala negativa espelharia o objeto e o
  *   sentido dos giros); a escala uniforme continua em `setScale`;
  * - `createCapsule` recebe o raio e a ALTURA TOTAL (as duas pontas incluídas), em pé no eixo y.
