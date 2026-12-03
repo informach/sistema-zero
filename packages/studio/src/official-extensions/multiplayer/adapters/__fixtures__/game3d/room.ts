@@ -2,10 +2,9 @@
  * A sala local da MP-32 com o kernel qualificado e quatro janelas do Jogo 3D, cada uma com a sua
  * ponte (MP-36).
  *
- * Esta fixture NÃO liga entidade a réplica: não há reconciliação, fila de entrada nem dedupe de
- * efeitos (isso é do adaptador, que espera a base comum dos adaptadores). Ela só abre a sala,
- * avança os ticks e lê o estado de cada vaga; cada teste chama a ponte em passos explícitos com as
- * vistas autorizadas que ela devolve.
+ * Duas entradas explícitas: `openGame3dRoom` abre probes diretos da ponte, cujos testes aplicam as
+ * vistas em passos nomeados; `openGame3dAdapterRoom` liga o adaptador oficial e deixa a base comum
+ * controlar entrada, conciliação, previsão e efeitos. As duas usam o mesmo kernel e runtime reais.
  */
 import type {
   EntityStateView,
@@ -14,8 +13,11 @@ import type {
   PublicState,
 } from '@sistemazero/core/multiplayer'
 import {
+  type Adapter,
   type AuthorizedEntityView,
   authorizedView,
+  encodeParticipantState,
+  encodePredictionRender,
   type ParticipantState,
 } from '../../../adapter-runtime-contract'
 import { createLocalRoom } from '../../../simulator/controller'
@@ -26,6 +28,7 @@ import {
   type NetworkProfile,
   type PlayerView,
 } from '../../../simulator/types'
+import { createGame3dAdapter } from '../../game3d'
 import { GAME_3D_PRESENTATION } from '../../game3dPresentation'
 import { createGame3dRuntimeBridge, type Game3dRuntimeHost } from '../../game3dRuntimeBridge'
 import { GAME_3D_APPEARANCE } from './appearance'
@@ -69,7 +72,7 @@ export interface Game3dRoom {
   close(): Promise<void>
 }
 
-export async function openGame3dRoom(options: {
+export interface Game3dRoomOptions {
   rules: unknown
   kernel: { bytes: Uint8Array; hash: string }
   network?: NetworkProfile
@@ -79,7 +82,22 @@ export async function openGame3dRoom(options: {
    */
   windows: (slot: PlayerSlot) => Game3dWindow | Promise<Game3dWindow>
   camera?: 'follow-own' | 'project'
-}): Promise<Game3dRoom> {
+}
+
+/** Explicit bridge-only probes, kept distinct from adapter integration. */
+export function openGame3dRoom(options: Game3dRoomOptions): Promise<Game3dRoom> {
+  return openSession(options)
+}
+
+/** The real adapter drives every input and every replica; no page-side reconciliation. */
+export function openGame3dAdapterRoom(options: Game3dRoomOptions): Promise<Game3dRoom> {
+  return openSession(options, createGame3dAdapter)
+}
+
+async function openSession(
+  options: Game3dRoomOptions,
+  createAdapter?: (bridge: Game3dRuntimeHost) => Adapter,
+): Promise<Game3dRoom> {
   const room = await createLocalRoom({
     rules: options.rules,
     kernel: options.kernel,
@@ -88,8 +106,6 @@ export async function openGame3dRoom(options: {
     network: options.network ?? NETWORK_PRESETS.ideal,
     networkSeed: 0x36,
   })
-  for (const slot of SLOTS) await room.join(slot)
-  await room.start()
   const controls = simulatorControls(options.rules)
   const definitions = new Map(
     ((options.rules as { entities?: readonly { id?: unknown }[] }).entities ?? []).flatMap(
@@ -97,25 +113,90 @@ export async function openGame3dRoom(options: {
     ),
   )
   const seats = new Map<PlayerSlot, Game3dSeat>()
-  for (const slot of SLOTS) {
-    const window = await options.windows(slot)
-    // A ponte nasce antes do jogo e acha a cena pelo aviso do próprio runtime.
-    const bridge = createGame3dRuntimeBridge({
-      api: window.api,
-      events: window.events,
-      rules: options.rules,
-      appearance: GAME_3D_APPEARANCE,
-      descriptor: GAME_3D_PRESENTATION,
-      controls,
-      approvedAsset: (kind, name) => kind === 'model3d' && GAME_3D_MODEL_NAMES.includes(name),
-      hud: window.hud,
-      ...(options.camera ? { camera: options.camera } : {}),
-    })
-    window.run()
-    seats.set(slot, { slot, window, bridge, view: room.view(slot) })
+  const adapters = new Map<PlayerSlot, Adapter>()
+  const windows = new Set<Game3dWindow>()
+  async function disposeOwned() {
+    const errors: unknown[] = []
+    try {
+      await room.dispose()
+    } catch (error) {
+      errors.push(error)
+    }
+    for (const adapter of adapters.values())
+      try {
+        adapter.detach()
+      } catch (error) {
+        errors.push(error)
+      }
+    for (const seat of seats.values())
+      try {
+        seat.bridge.dispose()
+      } catch (error) {
+        errors.push(error)
+      }
+    for (const window of windows)
+      try {
+        window.api.disposeAll()
+      } catch (error) {
+        errors.push(error)
+      }
+    if (errors.length) throw new AggregateError(errors, 'Falha ao descartar a partida 3D.')
   }
-  // O aviso da cena nova sai numa microtarefa do runtime.
-  await new Promise((done) => setTimeout(done, 0))
+  try {
+    for (const slot of SLOTS) await room.join(slot)
+    await room.start()
+    for (const slot of SLOTS) {
+      const window = await options.windows(slot)
+      windows.add(window)
+      // A ponte nasce antes do jogo e acha a cena pelo aviso do próprio runtime.
+      const bridge = createGame3dRuntimeBridge({
+        api: window.api,
+        events: window.events,
+        rules: options.rules,
+        appearance: GAME_3D_APPEARANCE,
+        descriptor: GAME_3D_PRESENTATION,
+        controls,
+        approvedAsset: (kind, name) => kind === 'model3d' && GAME_3D_MODEL_NAMES.includes(name),
+        hud: window.hud,
+        ...(options.camera ? { camera: options.camera } : {}),
+      })
+      seats.set(slot, {
+        slot,
+        window,
+        bridge,
+        get view() {
+          return room.view(slot)
+        },
+      })
+      if (createAdapter) {
+        const adapter = createAdapter(bridge)
+        adapters.set(slot, adapter)
+        await adapter.attach({ playerSlot: slot, rules: options.rules })
+      }
+      window.run()
+    }
+    // O aviso da cena nova sai numa microtarefa do runtime.
+    await new Promise((done) => setTimeout(done, 0))
+  } catch (error) {
+    try {
+      await disposeOwned()
+    } catch (cleanup) {
+      throw new AggregateError([error, cleanup], 'Falha ao preparar e descartar a partida 3D.')
+    }
+    throw error
+  }
+  let pending: Promise<void> = Promise.resolve()
+  let closing = false
+  let disposal: Promise<void> | undefined
+  function enqueue(work: () => Promise<void>) {
+    if (closing) return Promise.reject(new Error('A partida 3D está encerrando.'))
+    const operation = pending.then(work)
+    pending = operation.then(
+      () => undefined,
+      () => undefined,
+    )
+    return operation
+  }
 
   const state = (slot: PlayerSlot): ParticipantState => {
     const confirmed = room.view(slot).current().confirmed
@@ -128,14 +209,29 @@ export async function openGame3dRoom(options: {
     rules: options.rules,
     seats,
     seat: (slot) => seats.get(slot)!,
-    async step(count = 1) {
-      for (let index = 0; index < count; index++) {
-        await room.step()
-        for (const seat of seats.values()) {
-          seat.window.frame()
-          seat.window.frame()
+    step(count = 1) {
+      return enqueue(async () => {
+        for (let index = 0; index < count; index++) {
+          for (const [slot, adapter] of adapters) {
+            for (const input of adapter.collectInput(room.stats().tick + 1)) {
+              const request = { action: input.action, values: input.values }
+              if (input.action === controls.movement?.action) room.view(slot).sendInput(request)
+              else room.view(slot).sendAction(request)
+            }
+          }
+          await room.step()
+          for (const seat of seats.values()) {
+            const adapter = adapters.get(seat.slot)
+            const current = seat.view.current()
+            if (adapter && current.confirmed) {
+              adapter.applyConfirmed(encodeParticipantState(current.confirmed), current.effects)
+              if (current.render) adapter.applyPredicted(encodePredictionRender(current.render))
+            }
+            seat.window.frame()
+            seat.window.frame()
+          }
         }
-      }
+      })
     },
     state,
     entity(slot, entityId) {
@@ -166,18 +262,24 @@ export async function openGame3dRoom(options: {
           .actions.find((item) => item.operationId === operationId)?.state ?? null
       )
     },
-    async reset() {
-      await room.reset()
-      for (const seat of seats.values()) seat.bridge.clear()
-      await room.start()
+    reset() {
+      return enqueue(async () => {
+        for (const adapter of adapters.values()) adapter.detach()
+        await room.reset()
+        for (const seat of seats.values()) seat.bridge.clear()
+        for (const [slot, adapter] of adapters)
+          await adapter.attach({ playerSlot: slot, rules: options.rules })
+        await room.start()
+      })
     },
-    async close() {
-      await room.dispose()
-      for (const seat of seats.values()) {
-        seat.bridge.dispose()
-        // Como a página fechando: o runtime de cada janela libera cenas, caches e listeners.
-        seat.window.api.disposeAll()
-      }
+    close() {
+      if (disposal) return disposal
+      closing = true
+      disposal = pending.then(disposeOwned).catch((error) => {
+        disposal = undefined
+        throw error
+      })
+      return disposal
     },
   }
   return match

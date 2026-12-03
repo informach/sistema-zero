@@ -1,7 +1,7 @@
 /**
  * Ponte do Jogo 3D com o kernel qualificado e a sala local da MP-32 (MP-36).
  *
- * Sem adaptador: a base comum dos adaptadores ainda não existe. Cada cenário chama a ponte em
+ * Probes diretos da ponte; o adaptador sobre a base comum tem sua suíte de integração. Cada cenário chama a ponte em
  * passos explícitos com as vistas autorizadas da sala (criar, aplicar e remover pelas entidades que
  * o próprio teste nomeia). Não há reconciliação genérica, fila de entrada nem dedupe de efeitos.
  *

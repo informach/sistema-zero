@@ -1,4 +1,4 @@
-import type { PlayerInput, PlayerSlot } from '@sistemazero/core/multiplayer'
+import type { PlayerSlot } from '@sistemazero/core/multiplayer'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import type * as THREE from 'three'
@@ -13,7 +13,7 @@ import { GAME_3D_SOLO_SCRIPT } from '../../../src/official-extensions/multiplaye
 import {
   GAME_3D_MODEL_NAMES,
   type Game3dRoom,
-  openGame3dRoom,
+  openGame3dAdapterRoom,
   SLOTS,
 } from '../../../src/official-extensions/multiplayer/adapters/__fixtures__/game3d/room'
 import type { Game3dEventTarget } from '../../../src/official-extensions/multiplayer/adapters/game3dRuntimeBridge'
@@ -29,8 +29,8 @@ import '../../../playground/styles.css'
  * pelo spec (sem internet). Cada iframe lê os leitores por um endereço próprio, para o spec
  * atrasar (ou recusar) o GLB de uma tela sem mexer nas outras.
  *
- * Sem adaptador (a base comum ainda não existe): a página chama a ponte em passos explícitos,
- * só com as entidades do começo da partida, como os testes do Bun.
+ * O adaptador oficial, sobre a base comum, controla a entrada, as réplicas, a previsão e os
+ * efeitos. A página apenas observa a cena renderizada e a compara ao kernel.
  */
 
 const t = simulatorCopy('pt-BR')
@@ -188,6 +188,7 @@ interface Proof {
     errors: string[]
   } | null
   liveFailures: string[] | null
+  cycleBaseline: { geometries: number[]; textures: number[] } | null
   cycles:
     | {
         cycle: number
@@ -211,49 +212,28 @@ interface Shown {
   readonly root: THREE.Object3D
 }
 
-/** As réplicas do começo da partida em cada tela, criadas em passos explícitos. */
+/** Observação das réplicas criadas pelo adaptador na ordem do estado autorizado. */
 function showInitial(match: Game3dRoom): Map<PlayerSlot, Map<number, Shown>> {
   return new Map(
     SLOTS.map((slot) => {
       const seat = match.seat(slot)
       const screen = new Map<number, Shown>()
       for (const id of INITIAL) {
-        const handle = seat.bridge.createReplica(match.view(slot, id)!)
-        screen.set(id, { handle, root: presentationGroup(seat.window)!.children.at(-1)! })
+        const handle = seat.bridge.findBoundEntity(id)
+        const index = match
+          .state(slot)
+          .publicState.entities.findIndex((entity) => entity.entityId === id)
+        const root = presentationGroup(seat.window)?.children[index]
+        if (!handle || !root)
+          throw new Error(`A entidade ${id} não foi apresentada pelo adaptador.`)
+        screen.set(id, { handle, root })
       }
       return [slot, screen] as const
     }),
   )
 }
 
-/**
- * O teclado de cada tela levado à sala: o andar segurado é reenviado a cada tick (o kernel só
- * aplica a entrada do tick em que ela chega) e o pulo vale uma vez.
- */
-function keyboards(match: Game3dRoom) {
-  const drivers = SLOTS.map((slot) => {
-    let held: readonly number[] = [0, 0, 0]
-    let jump: readonly number[] | null = null
-    const buttons: string[] = []
-    match.seat(slot).bridge.subscribeInput((input: PlayerInput) => {
-      if (input.action !== 'move') buttons.push(input.action)
-      else if (input.values[2] === 1) {
-        jump = input.values
-        held = [input.values[0]!, input.values[1]!, 0]
-      } else held = input.values
-    })
-    return () => {
-      match.move(slot, jump ?? held)
-      jump = null
-      for (const action of buttons.splice(0)) match.action(slot, action)
-    }
-  })
-  return () => {
-    for (const send of drivers) send()
-  }
-}
-
-/** Aplica o estado confirmado em cada tela e conta o que ficou fora do lugar. */
+/** Compara a apresentação ao estado confirmado/previsto, sem escrever na cena. */
 function presentAll(
   match: Game3dRoom,
   screens: Map<PlayerSlot, Map<number, Shown>>,
@@ -268,21 +248,66 @@ function presentAll(
         errors.push(`vaga ${slot}: a entidade ${id} saiu do estado`)
         continue
       }
-      try {
-        match.seat(slot).bridge.applyReplica(shown.handle, view)
-      } catch (error) {
-        errors.push(`vaga ${slot}: ${String(error)}`)
-      }
+      const predicted = match
+        .seat(slot)
+        .view.current()
+        .render?.entities.find(
+          (candidate) => candidate.entityId === id && candidate.generation === entity.generation,
+        )
       const position = shown.root.position.toArray()
       const rotation = shown.root.quaternion.toArray()
       if (
-        position.some((value, axis) => value !== entity.position[axis]) ||
-        rotation.some((value, axis) => value !== entity.rotation[axis])
+        position.some((value, axis) => value !== (predicted?.position ?? entity.position)[axis]) ||
+        rotation.some((value, axis) => value !== (predicted?.rotation ?? entity.rotation)[axis])
       )
         wrong++
     }
   }
   return wrong
+}
+
+function gpuInfo(window: Game3dWindow): { geometries: number; textures: number } {
+  const renderer = window.scene()?.renderer
+  if (
+    !renderer ||
+    !('info' in renderer) ||
+    !renderer.info ||
+    typeof renderer.info !== 'object' ||
+    !('memory' in renderer.info)
+  )
+    throw new Error('O renderer não expôs sua memória.')
+  const memory = renderer.info.memory
+  if (
+    !memory ||
+    typeof memory !== 'object' ||
+    !('geometries' in memory) ||
+    !('textures' in memory) ||
+    typeof memory.geometries !== 'number' ||
+    typeof memory.textures !== 'number'
+  )
+    throw new Error('Contagem de GPU inválida.')
+  return { geometries: memory.geometries, textures: memory.textures }
+}
+
+/** Load the declared assets BEFORE measuring the baseline; a late GLB is not a leak. */
+async function warmResources(match: Game3dRoom, screens: Map<PlayerSlot, Map<number, Shown>>) {
+  const deadline = performance.now() + 30_000
+  while (
+    !SLOTS.every((slot) =>
+      slot === 4
+        ? match.seat(slot).window.warnings.some((warning) => warning.includes('leitor de modelos'))
+        : screens.get(slot)?.get(SAMPLE_COIN)?.root.children[0]?.userData.sz?.modelLoaded === true,
+    )
+  ) {
+    if (performance.now() >= deadline)
+      throw new Error('Os modelos não chegaram antes da medição da GPU.')
+    await new Promise((done) => requestAnimationFrame(done))
+  }
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  return {
+    geometries: SLOTS.map((slot) => gpuInfo(match.seat(slot).window).geometries),
+    textures: SLOTS.map((slot) => gpuInfo(match.seat(slot).window).textures),
+  }
 }
 
 function Fixture() {
@@ -293,6 +318,7 @@ function Fixture() {
     rulesHash: null,
     live: null,
     liveFailures: null,
+    cycleBaseline: null,
     cycles: null,
     error: null,
   })
@@ -318,7 +344,7 @@ function Fixture() {
   }, [])
 
   const open = () =>
-    openGame3dRoom({
+    openGame3dAdapterRoom({
       rules: inputs.current!.compiled.rules,
       kernel: inputs.current!.kernel,
       windows: async (slot) => {
@@ -341,7 +367,6 @@ function Fixture() {
       live.current = match
       await match.step(2)
       const screens = showInitial(match)
-      const send = keyboards(match)
       const errors: string[] = []
       let misplaced = 0
       let diverged = 0
@@ -350,7 +375,6 @@ function Fixture() {
       timer.current = window.setInterval(() => {
         if (busy || live.current !== match) return
         busy = true
-        send()
         match
           .step()
           .then(() => {
@@ -430,18 +454,28 @@ function Fixture() {
   }
 
   const cycles = async () => {
-    setProof((current) => ({ ...current, status: 'cycling', cycles: null }))
+    setProof((current) => ({
+      ...current,
+      status: 'cycling',
+      cycles: null,
+      cycleBaseline: null,
+      error: null,
+    }))
+    let active: Game3dRoom | null = null
     try {
       let match = await open()
+      active = match
       const samples: NonNullable<Proof['cycles']> = []
       await match.step(2)
-      showInitial(match)
+      const initial = showInitial(match)
+      const cycleBaseline = await warmResources(match, initial)
       for (let cycle = 1; cycle <= 100; cycle++) {
         if (cycle % 10 === 0) {
           await closeRoom(match)
           match = await open()
+          active = match
         } else await match.reset()
-        // Um restart pela prévia por volta: espera a cena nova da fábrica embrulhada.
+        // Um restart pela prévia por volta: espera a cena nova do ciclo de vida oficial.
         const seat = match.seat(((cycle % 4) + 1) as PlayerSlot)
         const before = seat.window.scene()
         seat.window.api.restart()
@@ -453,12 +487,7 @@ function Fixture() {
         // Dois quadros desenhados antes de medir a GPU.
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
         const current = match
-        const info = (slot: PlayerSlot) =>
-          (
-            current.seat(slot).window.scene()?.renderer as unknown as {
-              info?: { memory?: { geometries?: number; textures?: number } }
-            }
-          )?.info?.memory ?? {}
+        const info = (slot: PlayerSlot) => gpuInfo(current.seat(slot).window)
         samples.push({
           cycle,
           kernelInstances: current.room.stats().liveKernelInstances,
@@ -471,9 +500,12 @@ function Fixture() {
         })
       }
       await closeRoom(match)
-      setProof((current) => ({ ...current, status: 'ready', cycles: samples }))
+      active = null
+      setProof((current) => ({ ...current, status: 'ready', cycles: samples, cycleBaseline }))
     } catch (error) {
       setProof((current) => ({ ...current, status: 'failed', error: String(error) }))
+    } finally {
+      if (active) await closeRoom(active)
     }
   }
 

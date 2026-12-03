@@ -827,28 +827,38 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   }
   // As primitivas de geometria compartilhada (por cena, com contagem de usos): a chave do cache,
   // a receita e a régua de colisão local. Servem aos objetos da criança e à camada de apresentação.
-  function primitiveSpec(kind, opts) {
+  function primitiveMeasure(value, fallback, max, exact) {
+    if (!exact) return positive(value, fallback, max);
+    if (value === undefined) return fallback;
+    return typeof value === 'number' && isFinite(value) && value > 0 ? value : NaN;
+  }
+  function primitiveSpec(kind, opts, exact) {
     opts = opts || {};
     var r, h;
     if (kind === 'sphere') {
-      r = positive(opts.radius, 0.5, 1000);
+      r = primitiveMeasure(opts.radius, 0.5, 1000, exact);
+      if (!(r > 0)) return null;
       return { key: 'sphere|' + r, dims: { hw: r, hh: r, hd: r },
         make: function () { return new THREE.SphereGeometry(r, 32, 16); } };
     }
     if (kind === 'cylinder') {
-      r = positive(opts.radius, 0.5, 1000);
-      h = positive(opts.height, 1, 1000);
+      r = primitiveMeasure(opts.radius, 0.5, 1000, exact);
+      h = primitiveMeasure(opts.height, 1, 1000, exact);
+      if (!(r > 0) || !(h > 0)) return null;
       return { key: 'cylinder|' + r + '|' + h, dims: { hw: r, hh: h / 2, hd: r },
         make: function () { return new THREE.CylinderGeometry(r, r, h, 24); } };
     }
     if (kind === 'capsule') {
       // Cápsula em pé (eixo y): raio e ALTURA TOTAL, as duas pontas redondas incluídas.
-      r = positive(opts.radius, 0.5, 1000);
-      h = Math.max(positive(opts.height, 2, 2000), 2 * r);
+      r = primitiveMeasure(opts.radius, 0.5, 1000, exact);
+      h = primitiveMeasure(opts.height, 2, 2000, exact);
+      if (!(r > 0) || !(h > 0) || (exact && h < 2 * r)) return null;
+      h = Math.max(h, 2 * r);
       return { key: 'capsule|' + r + '|' + h, dims: { hw: r, hh: h / 2, hd: r },
         make: function () { return new THREE.CapsuleGeometry(r, h - 2 * r, 8, 24); } };
     }
-    var s = positive(opts.size, 1, 1000);
+    var s = primitiveMeasure(opts.size, 1, 1000, exact);
+    if (!(s > 0)) return null;
     return { key: 'box|' + s + '|' + s + '|' + s, dims: { hw: s / 2, hh: s / 2, hd: s / 2 },
       make: function () { return new THREE.BoxGeometry(s, s, s); } };
   }
@@ -1230,13 +1240,21 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       warnOnce('quaternion-finite', 'o giro por quaternion precisa de quatro números.');
       return false;
     }
-    var length = Math.sqrt(x * x + y * y + z * z + w * w);
+    // Scale first: squaring a finite large component must not overflow into a zero quaternion.
+    var span = Math.max(Math.abs(x), Math.abs(y), Math.abs(z), Math.abs(w));
+    if (span === 0) {
+      warnOnce('quaternion-zero', 'um quaternion de tamanho zero não é um giro.');
+      return false;
+    }
+    var sx = x / span, sy = y / span, sz = z / span, sw = w / span;
+    var scaledLength = Math.sqrt(sx * sx + sy * sy + sz * sz + sw * sw);
+    var length = span * scaledLength;
     if (!(length > 1e-9)) {
       warnOnce('quaternion-zero', 'um quaternion de tamanho zero não é um giro.');
       return false;
     }
     if (Math.abs(length - 1) <= 1e-6) obj.quaternion.set(x, y, z, w);
-    else obj.quaternion.set(x / length, y / length, z / length, w / length);
+    else obj.quaternion.set(sx / scaledLength, sy / scaledLength, sz / scaledLength, sw / scaledLength);
     return true;
   }
   function getQuaternion(obj) {
@@ -1253,8 +1271,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       warnOnce('scale-axes', 'a escala por eixo precisa de três números positivos.');
       return false;
     }
-    obj.scale.set(Math.min(Math.max(x, 0.001), 1000), Math.min(Math.max(y, 0.001), 1000),
-      Math.min(Math.max(z, 0.001), 1000));
+    obj.scale.set(x, y, z);
     return true;
   }
 
@@ -3252,10 +3269,11 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   function disposeAll() {
     // Copia a lista: dispose() mexe no array original via splice.
     var pending = worlds.slice();
-    var announce = pending.length > 0 || _announcedScene !== null;
+    var announce = !_disposedAll || pending.length > 0 || _announcedScene !== null;
     // Fim da execução: um recomeço ainda na fila (as regras o adiam para fora do quadro) não
     // roda a fábrica de novo, e a pausa do anfitrião acaba junto. Um runProject novo recomeça.
     _disposedAll = true;
+    _executionEpoch++;
     _hostPaused = false;
     _quietScenes++;
     try { disposeEverything(pending); } finally {
@@ -4481,6 +4499,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   var _sceneCheckQueued = false;
   var _quietScenes = 0;
   var _disposedAll = false;
+  var _executionEpoch = 0;
   function currentScene() { return _currentWorld(); }
   function onLifecycle(fn) {
     if (typeof fn !== 'function') return function () {};
@@ -4546,6 +4565,9 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
       return;
     }
     _projectFactory = fn;
+    _executionEpoch++;
+    // Discard any rule-level restart reservation owned by the previous execution.
+    rules.reset();
     _disposedAll = false;
     _runFactory();
   }
@@ -4597,6 +4619,10 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     pause: function () { _paused = true; },
     resume: function () { _paused = false; },
     restart: _restartNow,
+    defer: function (work) {
+      var epoch = _executionEpoch;
+      setTimeout(function () { if (epoch === _executionEpoch && !_disposedAll) work(); }, 0);
+    },
     warn: warnOnce,
     // Contagem, piscar e encostar andam no quadro: sem "A cada quadro" a cena liga um vazio.
     wake: function () {

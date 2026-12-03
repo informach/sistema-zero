@@ -1,8 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // Ponte do Jogo 3D (MP-36) com o runtime real em WebGL, a sala local e o kernel WASM real (precisa
-// do artefato em .cache/multiplayer-sim, conferido pelo spec). Firefox e WebKit ficam para a
-// integração.
+// do artefato em .cache/multiplayer-sim, conferido pelo spec), nos três navegadores.
 export default defineConfig({
   testDir: '.',
   testMatch: 'multiplayer-adapter-game3d.spec.ts',
@@ -13,5 +12,9 @@ export default defineConfig({
     viewport: { width: 1280, height: 900 },
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
 })

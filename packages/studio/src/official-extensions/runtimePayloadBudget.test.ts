@@ -129,14 +129,23 @@ const BUDGETS: readonly {
   // Completo (kit e cenário), o de quem chama sem contexto. Medido 20/11 (Bun 1.3.11, com a
   // sombra): 248_765 caracteres; gzip Windows 70_123. Linux medido no CI em 386eb685b (89
   // caracteres a menos): 67_504.
+  // 02/12, MP-36: APIs oficiais do anfitrião (cena vigente, avisos de ciclo de vida,
+  // pausa de entrada/câmera, câmera sobreposta, quaternion/escala exatos, cápsula e camada
+  // de apresentação com recursos e teto próprios), mais as guardas de descarte/restart.
+  // Crescimento funcional ~11 mil caracteres nas QUATRO variantes; sem copiar adaptadores,
+  // física de servidor ou rede para o motor. Este contrato também serve às prévias individuais.
+  // Medidas abaixo são do mesmo texto/hash, Bun 1.3.11 Windows e compressor Linux em
+  // oven/bun:1.3.11, sem rede. Os tetos próximos das medidas preservam a catraca; os
+  // outros motores não mudam. Recibo: docs/qa/multiplayer/MP-36-integracao-payload.json.
   {
     // 22/11 (lote 6 da conclusão: o bloco "Quando entrar na região", pago pela troca do laço de
     // apoio pelo `fisica.apoio` do SDK e pelos comentários de fim de linha levados para linha própria):
     // 248_020 caracteres, gzip Windows 69_686 (o Linux desce com a medida do CI).
     extension: gameThreeDExtension,
-    maxChars: 248_100,
-    maxGzipBytes: 67_650, // Linux medido: 67_520
-    maxGzipBytesWindows: 69_800,
+    // MP-36 medido: 259_049 caracteres; gzip Linux 70_076 / Windows 72_704.
+    maxChars: 259_150,
+    maxGzipBytes: 70_200,
+    maxGzipBytesWindows: 72_850,
   },
   // Sem cenário, com o kit. Medido: 241_722 caracteres; gzip Windows 68_289. Antes de 19/11
   // (e193c8f8f): 238_497 / Linux 64_810 / Windows 67_291 (teto 238_550). A diferença,
@@ -148,9 +157,10 @@ const BUDGETS: readonly {
     variant: 'sem cenário',
     context: { code: 'SZGame3D.loadStage(cena, mapa)' },
     // 22/11 (lote 6): 240_939 caracteres, gzip Windows 67_786.
-    maxChars: 241_000,
-    maxGzipBytes: 65_900, // Linux medido: 65_783
-    maxGzipBytesWindows: 67_900,
+    // MP-36 medido: 251_924 caracteres; gzip Linux 68_256 / Windows 70_805.
+    maxChars: 252_050,
+    maxGzipBytes: 68_400,
+    maxGzipBytesWindows: 70_950,
   },
   // ⬇️ Lote 14 do review 3D (P2): o Kit Plataforma (`runtimePlatform.ts`) só entra quando o
   // código do projeto usa um método dele (`game-3d/platformKitVariant.ts`); os outros 20
@@ -184,9 +194,10 @@ const BUDGETS: readonly {
     // 20/11 (decisão acima): este contexto não usa cenário. Medido: 207_640 caracteres; gzip
     // Windows 58_573. A mesma composição da variante "sem cenário" do Jogo 3D.
     // 22/11 (lote 6): 207_326 caracteres, gzip Windows 58_329.
-    maxChars: 207_400,
-    maxGzipBytes: 56_450, // Linux medido: 56_343
-    maxGzipBytesWindows: 58_450,
+    // MP-36 medido: 218_311 caracteres; gzip Linux 59_078 / Windows 61_330.
+    maxChars: 218_450,
+    maxGzipBytes: 59_200,
+    maxGzipBytesWindows: 61_450,
   },
   // Com cenário, sem o kit. Medido 20/11: 214_683 caracteres; gzip Windows 60_412. Linux
   // medido no CI em 386eb685b (89 caracteres a menos): 58_082.
@@ -197,9 +208,10 @@ const BUDGETS: readonly {
       code: 'const cena = SZGame3D.createScene("tela"); SZGame3D.loadScene(cena, "ilha")',
     },
     // 22/11 (lote 6): 214_407 caracteres, gzip Windows 60_237.
-    maxChars: 214_500,
-    maxGzipBytes: 58_250, // Linux medido: 58_099
-    maxGzipBytesWindows: 60_350,
+    // MP-36 medido: 225_436 caracteres; gzip Linux 60_889 / Windows 63_225.
+    maxChars: 225_550,
+    maxGzipBytes: 61_000,
+    maxGzipBytesWindows: 63_350,
   },
   // Medido: 341_986 caracteres, 93_312 bytes gzip.
   // ⚠️ SUBIU nos lotes 8-9 do review 3D: o Mundo 3D passou a injetar o fragmento COMPARTILHADO

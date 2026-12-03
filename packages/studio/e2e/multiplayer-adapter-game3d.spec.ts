@@ -103,6 +103,7 @@ interface Proof {
     errors: string[]
   } | null
   liveFailures: string[] | null
+  cycleBaseline: { geometries: number[]; textures: number[] } | null
   cycles:
     | {
         cycle: number
@@ -335,10 +336,12 @@ test('acessibilidade: sem violações Axe sérias ou críticas, nos dois temas, 
 
 test('cem recomeços e dez encerramentos no navegador: kernel, réplicas, GPU e memória', async ({
   page,
+  browserName,
 }, info) => {
   test.setTimeout(420_000)
   await open(page)
   const heap = async () => {
+    if (browserName !== 'chromium') return null
     const client = await page.context().newCDPSession(page)
     await client.send('Performance.enable')
     await client.send('HeapProfiler.collectGarbage')
@@ -349,19 +352,28 @@ test('cem recomeços e dez encerramentos no navegador: kernel, réplicas, GPU e 
   const first = await heap()
   await page.getByRole('button', { name: 'Recomeçar cem vezes' }).click()
   await expect
-    .poll(async () => (await proof(page)).cycles?.length ?? 0, {
-      timeout: 380_000,
-      intervals: [2000],
-    })
-    .toBe(100)
-  const { cycles, error } = await proof(page)
+    .poll(
+      async () => {
+        const current = await proof(page)
+        // Surface a recorded failure immediately; do not wait the entire cycle budget for null.
+        return current.error !== null || current.cycles?.length === 100
+      },
+      {
+        timeout: 380_000,
+        intervals: [2000],
+      },
+    )
+    .toBe(true)
+  const { cycles, error, cycleBaseline } = await proof(page)
   expect(error).toBeNull()
-  // Teto da GPU nas dez primeiras voltas: o número oscila um pouco conforme o GLB de cada tela já
-  // chegou ou não (o cubo de reserva sai da GPU depois), mas não pode crescer volta após volta.
-  const ceiling = (key: 'geometries' | 'textures') =>
-    [0, 1, 2, 3].map((index) => Math.max(...cycles!.slice(0, 10).map((each) => each[key][index]!)))
-  const geometries = ceiling('geometries')
-  const textures = ceiling('textures')
+  expect(cycleBaseline).not.toBeNull()
+  if (!cycleBaseline) throw new Error('A medição inicial da GPU não foi produzida.')
+  // Baseline is recorded independently before any measured cycle, with all declared assets ready.
+  const { geometries, textures } = cycleBaseline
+  expect(geometries).toHaveLength(4)
+  expect(textures).toHaveLength(4)
+  expect(geometries.every((count) => count > 0)).toBe(true)
+  expect(textures.every((count) => count >= 0)).toBe(true)
   for (const sample of cycles!) {
     expect(sample.kernelInstances).toBe(5)
     expect(sample.models).toEqual([14, 14, 14, 14])
@@ -380,6 +392,7 @@ test('cem recomeços e dez encerramentos no navegador: kernel, réplicas, GPU e 
   await expect(page.locator('[data-sz-mp-frame]')).toHaveCount(0)
   const last = await heap()
   const report = {
+    cycleBaseline,
     jsHeapInicio: first,
     jsHeapFim: last,
     iframes: await page.locator('[data-sz-mp-frame]').count(),

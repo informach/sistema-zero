@@ -333,6 +333,12 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   }
 
   function place(replica: Replica, view: AuthorizedEntityView) {
+    if (
+      !view.position.every(Number.isFinite) ||
+      !view.rotation.every(Number.isFinite) ||
+      !(Math.hypot(...view.rotation) > 1e-9)
+    )
+      throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
     const appearance = options.appearance[replica.kind]!
     const [x, y, z] = view.position
     api.setPosition(replica.root, x, y, z)
@@ -376,7 +382,15 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     }
     if (usesModelOf(appearance) && appearance.model) {
       // O modelo encaixa pela maior medida da forma das regras, centrado nela.
-      const part = attach(target.createModelFile(appearance.model, game3dModelSize(shape)))
+      // Normalize the asset in engine units, then map its size to the authorized collider.
+      // Passing the physical size to the didactic asset loader would clamp large models.
+      const part = attach(target.createModelFile(appearance.model, 1))
+      const side = game3dModelSize(shape)
+      if (!api.setScaleXYZ(part, side, side, side))
+        throw new PresentationError(
+          'PRESENTATION_INVALID',
+          'O tamanho autorizado do modelo é inválido.',
+        )
       api.setPosition(part, shape.center[0], shape.center[1], shape.center[2])
       return made
     }
@@ -480,9 +494,15 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
         hidden: false,
         owned: false,
       }
+      try {
+        place(replica, view)
+      } catch (error) {
+        if (camera?.target === replica) releaseCamera()
+        presentation.remove(root)
+        throw error
+      }
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
-      place(replica, view)
       return handle
     },
     applyReplica(handle, view) {
@@ -562,21 +582,32 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     },
     dispose() {
       if (disposed) return
-      emitLifecycle('dispose')
       disposed = true
-      stopRuntime()
-      dropAll()
-      layer?.dispose()
+      const errors: unknown[] = []
+      const clean = (work: () => void) => {
+        try {
+          work()
+        } catch (error) {
+          errors.push(error)
+        }
+      }
+      clean(() => emitLifecycle('dispose'))
+      clean(stopRuntime)
+      clean(dropAll)
+      clean(() => layer?.dispose())
       layer = null
       scene = null
-      options.hud('')
-      events.removeEventListener('keydown', onKeyDown)
-      events.removeEventListener('keyup', onKeyUp)
-      events.removeEventListener('blur', releaseAll)
-      events.removeEventListener('visibilitychange', releaseAll)
+      clean(() => options.hud(''))
+      clean(() => events.removeEventListener('keydown', onKeyDown))
+      clean(() => events.removeEventListener('keyup', onKeyUp))
+      clean(() => events.removeEventListener('blur', releaseAll))
+      clean(() => events.removeEventListener('visibilitychange', releaseAll))
+      replicas.clear()
+      byEntity.clear()
       inputListeners.clear()
       lifecycleListeners.clear()
       held.clear()
+      if (errors.length) throw new AggregateError(errors, 'Falha ao descartar a ponte do Jogo 3D.')
     },
   }
   return host

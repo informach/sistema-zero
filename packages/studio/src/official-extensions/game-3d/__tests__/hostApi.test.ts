@@ -157,6 +157,90 @@ describe('Jogo 3D · contrato das APIs de quem hospeda o jogo', () => {
   })
 })
 
+describe('MP-36 · revisão da integração do motor', () => {
+  test('escala do anfitrião preserva medidas positivas sem o clamp didático da criança', () => {
+    const { api } = boot()
+    const world = api.createScene('tela')
+    const box = api.createBox(world)
+    if (!box) throw new Error('Objeto ausente.')
+    expect(api.setScaleXYZ(box, 0.0001, 2000, 1)).toBe(true)
+    expect(box.scale.toArray()).toEqual([0.0001, 2000, 1])
+    api.disposeAll()
+  })
+
+  test('cápsulas da apresentação preservam medidas autorizadas pequenas e grandes', () => {
+    const { api } = boot()
+    const world = api.createScene('tela')
+    const layer = api.createPresentationLayer(world)
+    if (!layer) throw new Error('Camada ausente.')
+    for (const [radius, height] of [
+      [0.0001, 0.0005],
+      [1500, 6000],
+    ]) {
+      const capsule = layer.createCapsule({ radius, height })
+      if (!capsule) throw new Error('Cápsula ausente.')
+      const bounds = new RealThree.Box3().setFromObject(capsule).getSize(new RealThree.Vector3())
+      expect(bounds.x).toBeCloseTo(radius! * 2, 6)
+      expect(bounds.y).toBeCloseTo(height!, 6)
+    }
+    api.disposeAll()
+  })
+  test('quaternion com números finitos grandes normaliza sem virar um giro nulo', () => {
+    const { api } = boot()
+    const scene = api.createScene('tela')
+    const box = api.createBox(scene)
+    if (!box) throw new Error('Objeto ausente.')
+    expect(api.setQuaternion(box, Number.MAX_VALUE, Number.MAX_VALUE, 0, 0)).toBe(true)
+    expect(box.quaternion.length()).toBeCloseTo(1, 12)
+    expect(box.quaternion.x).toBeCloseTo(Math.SQRT1_2, 12)
+    api.disposeAll()
+  })
+  test('o primeiro descarte avisa mesmo quando a fábrica falhou antes de criar uma cena', () => {
+    const { api, events } = boot()
+    const notices = events()
+    api.runProject(() => {
+      throw new Error('injected factory failure')
+    })
+    api.disposeAll()
+    api.disposeAll()
+    expect(kinds(notices)).toEqual(['dispose'])
+  })
+
+  test('recomeço enfileirado da execução descartada não reinicia o projeto seguinte', async () => {
+    const { api } = boot()
+    api.runProject(() => {
+      api.createScene('tela')
+    })
+    await settle()
+    api.restart()
+    api.disposeAll()
+    let runs = 0
+    api.runProject(() => {
+      runs++
+      api.createScene('tela')
+    })
+    await settle()
+    expect(runs).toBe(1)
+    api.disposeAll()
+  })
+
+  test('camadas vazias também têm orçamento e devolvem a vaga no descarte', () => {
+    const { api } = boot()
+    const scene = api.createScene('tela')
+    const layers = Array.from({ length: GAME_3D_PRESENTATION_MAX_OBJECTS }, () =>
+      api.createPresentationLayer(scene),
+    )
+    try {
+      expect(layers.every(Boolean)).toBe(true)
+      expect(api.createPresentationLayer(scene)).toBeNull()
+      layers[0]?.dispose()
+      expect(api.createPresentationLayer(scene)).not.toBeNull()
+    } finally {
+      api.disposeAll()
+    }
+  })
+})
+
 describe('Jogo 3D · cena vigente', () => {
   test('null antes da criação; a cena do projeto; nova no recomeço; a antiga nunca volta', async () => {
     const harness = boot()

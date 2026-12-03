@@ -12,8 +12,8 @@
  * - `setQuaternion` usa `[x, y, z, w]` (w por último); um quaternion já unitário (até 1e-6) entra
  *   como veio e os outros são normalizados; valores não finitos ou quaternion nulo são recusados
  *   (devolve `false` e o objeto não muda); o giro em graus continua em `setRotation`/`getRot`;
- * - `setScaleXYZ` aceita só escala positiva por eixo (escala negativa espelharia o objeto e o
- *   sentido dos giros); a escala uniforme continua em `setScale`;
+ * - `setScaleXYZ` aceita só escala positiva por eixo e conserva as medidas (escala negativa
+ *   espelharia o objeto e o sentido dos giros); o clamp didático continua só em `setScale`;
  * - `createCapsule` recebe o raio e a ALTURA TOTAL (as duas pontas incluídas), em pé no eixo y.
  */
 import type { Camera, Object3D, Scene } from 'three'
@@ -48,7 +48,8 @@ export interface Game3dPrimitiveOptions {
 /**
  * Objetos de quem hospeda o jogo: fora do teto de 300 objetos do projeto, da mira e do clique da
  * criança, da física local e dos grupos, com teto próprio por cena
- * (`GAME_3D_PRESENTATION_MAX_OBJECTS`, somando as camadas). Morrem com a cena.
+ * (`GAME_3D_PRESENTATION_MAX_OBJECTS`, somando as camadas). Até esse mesmo número de camadas
+ * podem coexistir, incluindo as vazias que ainda possuem um grupo. Morrem com a cena.
  */
 export interface Game3dPresentationLayer {
   /** Um modelo vazio (grupo) para juntar peças com `add`. */

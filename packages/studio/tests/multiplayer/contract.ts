@@ -96,6 +96,9 @@ export interface NativeReplica {
   readonly w: number
   readonly h: number
   readonly angle?: number
+  /** Real 3D transforms; mandatory in a 3D driver, never inferred from a 2D angle. */
+  readonly z?: number
+  readonly quaternion?: readonly [number, number, number, number]
   readonly color?: string
   readonly opacity?: number
 }
@@ -108,7 +111,7 @@ export interface PresentationObservation {
 export interface PresentationHost extends EngineRuntimeBridge<EngineId> {
   stop(): void
   resume(): void
-  restart(): void
+  restart(): void | Promise<void>
   clear(): void
   dispose(): void
 }
@@ -328,6 +331,27 @@ function inspectTransform(
   )
   const position = predicted?.position ?? entity.position
   const rotation = predicted?.rotation ?? entity.rotation
+  if (seat.descriptor.dimension === '3d') {
+    const scale = seat.descriptor.unitsPerKernelUnit
+    const q = sprite.quaternion
+    const matches =
+      q !== undefined &&
+      Math.min(
+        Math.max(...q.map((value, axis) => Math.abs(value - rotation[axis]!))),
+        Math.max(...q.map((value, axis) => Math.abs(value + rotation[axis]!))),
+      ) < EPSILON
+    ledger.expect(
+      'transform',
+      scenario,
+      Math.abs(sprite.x - position[0] * scale) < EPSILON &&
+        Math.abs(sprite.y - position[1] * scale) < EPSILON &&
+        sprite.z !== undefined &&
+        Math.abs(sprite.z - position[2] * scale) < EPSILON &&
+        matches,
+      () => `${at}: entidade ${entity.entityId}, posição 3D ou quaternion diverge do kernel`,
+    )
+    return
+  }
   // Conversão declarada no descritor do adaptador, recalculada aqui sem usar o código da ponte.
   const { unitsPerKernelUnit: scale, origin, verticalAxis } = seat.descriptor
   const flip = verticalAxis === 'y-down' ? -1 : 1

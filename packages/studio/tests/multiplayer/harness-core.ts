@@ -110,7 +110,7 @@ export interface HarnessPresentation {
   readonly host: PresentationHost
   readonly baseline: number
   stage(): { width: number; height: number }
-  restartProject(): void
+  restartProject(): void | Promise<void>
   release(): void
 }
 
@@ -726,9 +726,7 @@ const pausaReinicioRecomeco: ScenarioRun = async (match) => {
   const later = heroOf(match, 1)?.position ?? null
   const stopped =
     settled !== null &&
-    later !== null &&
-    Math.abs(later[0] - settled[0]) < 1e-9 &&
-    Math.abs(later[1] - settled[1]) < 1e-9
+    (later?.every((value, axis) => Math.abs(value - settled[axis]!) < 1e-9) ?? false)
   match.ledger.expect(
     'pause',
     match.scenario,
@@ -742,7 +740,7 @@ const pausaReinicioRecomeco: ScenarioRun = async (match) => {
   // continuam ligadas e o desenho volta; o cenário individual também.
   const seat2 = match.seat(2)
   const bound = seat2.record.handles.size
-  seat2.presentation.restartProject()
+  await seat2.presentation.restartProject()
   await match.advance(2)
   match.ledger.expect(
     'solo-intact',
@@ -754,7 +752,7 @@ const pausaReinicioRecomeco: ScenarioRun = async (match) => {
   // Restart da execução pela prévia: handles antigos morrem, réplicas voltam, o cenário fica.
   const old = [...seat2.record.handles.values()][0]
   const view = old ? seat2.record.views.get(old.entityId) : undefined
-  seat2.host.restart()
+  await seat2.host.restart()
   let stale = false
   if (old && view)
     try {

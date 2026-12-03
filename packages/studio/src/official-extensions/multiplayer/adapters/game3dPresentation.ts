@@ -221,7 +221,7 @@ export function game3dReplicaShapes(rules: unknown): readonly Game3dReplicaShape
   })
 }
 
-/** O lado do modelo GLB: a maior medida da forma das regras (o `size` de `createModelFile`). */
+/** Lado final do GLB: a maior medida das regras, aplicada como escala ao modelo de uma unidade. */
 export function game3dModelSize(shape: Game3dReplicaShape): number {
   return Math.max(...shape.size)
 }

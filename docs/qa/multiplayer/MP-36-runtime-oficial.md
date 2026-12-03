@@ -1,5 +1,7 @@
 # MP-36 (complemento): APIs oficiais do runtime Jogo 3D
 
+**Histórico da entrega externa.** Ver a [revisão da integração](MP-36-integracao-20261202.md) para o estado da frente principal, as correções posteriores e os aceites ainda abertos.
+
 **Branch:** `feat/multiplayer-game3d-runtime-mp36`, numa worktree própria, a partir de `ebaea61b8`.
 A branch da ponte (`feat/multiplayer-game3d-mp36`) ficou como estava. Sem push, merge, deploy nem
 acesso a banco.

@@ -9,7 +9,7 @@
  * `GAME_3D_LIFECYCLE` da prévia); a ponte só os acompanha.
  */
 import { describe, expect, test } from 'bun:test'
-import type { PlayerInput } from '@sistemazero/core/multiplayer'
+import { type PlayerInput, validateRules } from '@sistemazero/core/multiplayer'
 import * as THREE from 'three'
 import { type AuthorizedEntityView, PresentationError } from '../adapter-runtime-contract'
 import { simulatorControls } from '../simulator/rulesControls'
@@ -53,6 +53,7 @@ async function setup(
     camera?: 'follow-own' | 'project'
     window?: Game3dWindow
     run?: boolean
+    rules?: unknown
   } = {},
 ): Promise<Setup> {
   const window = options.window ?? newWindow()
@@ -61,7 +62,7 @@ async function setup(
   const bridge = createGame3dRuntimeBridge({
     api: window.api,
     events: window.events,
-    rules: RULES,
+    rules: options.rules ?? RULES,
     appearance: options.appearance ?? GAME_3D_APPEARANCE,
     descriptor: GAME_3D_PRESENTATION,
     controls: simulatorControls(RULES),
@@ -834,5 +835,97 @@ describe('ponte do Jogo 3D · a câmera do projeto fica intacta', () => {
     window.frame()
     expect(first.camera.position.toArray()).toEqual(pose)
     expect((first as unknown as { _cameraMode: string })._cameraMode).toBe('manual')
+  })
+})
+
+describe('MP-36 · revisão da integração', () => {
+  test('GLB e reserva conservam o tamanho autorizado acima do limite didático dos modelos', async () => {
+    const checked = validateRules(RULES)
+    if (!checked.ok) throw new Error('Regras inválidas.')
+    const rules = {
+      ...checked.value,
+      assets: checked.value.assets.map((asset) =>
+        asset.kind === 'sphere' && asset.id === 'coin-shape' ? { ...asset, radius: 150 } : asset,
+      ),
+    }
+    const { window, bridge } = await setup({ rules })
+    window.holdModels()
+    try {
+      bridge.createReplica(view(21, KIND.coin, [0, 0, 0]))
+      const root = lastRoot(window)
+      const size = () => new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3())
+      expect(Math.max(...size().toArray())).toBeCloseTo(300, 2)
+      await window.releaseModels()
+      expect(root.children[0]?.userData.sz.modelLoaded).toBe(true)
+      expect(Math.max(...size().toArray())).toBeCloseTo(300, 2)
+    } finally {
+      bridge.dispose()
+      window.api.disposeAll()
+    }
+  })
+  test('descarte é terminal antes de avisar observadores que podem pedir o mesmo descarte', async () => {
+    const { window, bridge } = await setup()
+    bridge.createReplica(view(1, KIND.hero, [1, 1, 1]))
+    let notices = 0
+    bridge.subscribeLifecycle((event) => {
+      if (event === 'dispose' && ++notices < 3) bridge.dispose()
+    })
+    bridge.dispose()
+    expect(notices).toBe(1)
+    expect(replicaCount(window)).toBe(0)
+    window.api.disposeAll()
+  })
+
+  test('uma réplica com quaternion inválido não fica registrada nem consome a camada', async () => {
+    const { window, bridge } = await setup()
+    try {
+      expect(() =>
+        bridge.createReplica(
+          view(1, KIND.hero, [1, 1, 1], {
+            rotation: [0, 0, 0, 0],
+          }),
+        ),
+      ).toThrow()
+      expect(bridge.findBoundEntity(1)).toBeNull()
+      expect(replicaCount(window)).toBe(0)
+    } finally {
+      bridge.dispose()
+      window.api.disposeAll()
+    }
+  })
+
+  test('falha no HUD não impede retirar os listeners e a camada da ponte', async () => {
+    const window = newWindow()
+    window.run()
+    await settle()
+    const baseline = window.listenerCount()
+    const failure = new Error('injected HUD failure')
+    const bridge = createGame3dRuntimeBridge({
+      api: window.api,
+      events: window.events,
+      rules: RULES,
+      appearance: GAME_3D_APPEARANCE,
+      descriptor: GAME_3D_PRESENTATION,
+      controls: simulatorControls(RULES),
+      approvedAsset: () => false,
+      hud: () => {
+        throw failure
+      },
+      reportError: () => {},
+    })
+    bridge.createReplica(view(1, KIND.hero, [1, 1, 1]))
+    let error: unknown
+    try {
+      bridge.dispose()
+    } catch (caught) {
+      error = caught
+    }
+    try {
+      expect(error).toBeInstanceOf(AggregateError)
+      expect(window.listenerCount()).toBe(baseline)
+      expect(layerGroup(window)).toBeNull()
+    } finally {
+      window.api.disposeAll()
+    }
   })
 })

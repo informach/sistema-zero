@@ -31,10 +31,16 @@ export const gameThreeDPresentationRuntimeSource = `
       return null;
     }
     opts = opts || {};
+    // Empty layers still own a scene group; cap them independently of their payload objects.
+    if ((world._presentationLayers || 0) >= MAX_PRESENTATION_OBJECTS) {
+      warnOnce('presentation-layers', 'a cena chegou ao limite de camadas de apresentação.');
+      return null;
+    }
     var budget = Math.floor(clamp(opts.budget, 1, MAX_PRESENTATION_OBJECTS, MAX_PRESENTATION_OBJECTS));
     var group = new THREE.Group();
     group.name = 'sz-apresentacao';
     world.scene.add(group);
+    world._presentationLayers = (world._presentationLayers || 0) + 1;
     var count = 0;
     var closed = false;
     var layer = {};
@@ -62,7 +68,12 @@ export const gameThreeDPresentationRuntimeSource = `
     function owns(obj) { return !!obj && obj._szLayer === layer && !obj._szRemoved; }
     function primitive(kind, o) {
       if (!take()) return null;
-      var spec = primitiveSpec(kind, o);
+      var spec = primitiveSpec(kind, o, true);
+      if (!spec) {
+        give(1);
+        warnOnce('presentation-size', 'as medidas da apresentação precisam ser positivas e válidas.');
+        return null;
+      }
       return own(makeMesh(world, sharedGeometry(world, spec.key, spec.make), o && o.color, spec.dims));
     }
     // Tira o objeto (e as peças penduradas nele) da cena e devolve as vagas da camada.
@@ -114,12 +125,13 @@ export const gameThreeDPresentationRuntimeSource = `
     layer.budget = budget;
     layer.dispose = function () {
       if (closed) return;
+      closed = true;
+      world._presentationLayers = Math.max(0, (world._presentationLayers || 0) - 1);
       if (!world._disposed) {
         var children = group.children.slice();
         for (var i = 0; i < children.length; i++) if (owns(children[i])) release(children[i]);
         if (group.parent) group.parent.remove(group);
       } else give(count);
-      closed = true;
     };
     return Object.freeze(layer);
   }

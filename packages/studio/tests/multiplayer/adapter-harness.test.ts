@@ -106,7 +106,7 @@ describe('harness de adaptadores: os defeitos de fixture são pegos', () => {
 
 describe('harness de adaptadores: fronteiras', () => {
   test('motor sem adaptador e alvo sem harness reprovam sem rodar nada', async () => {
-    const missing = await verifyAdapter('game-3d', 'cooperative', 'browser')
+    const missing = await verifyAdapter('game-3d-advanced', 'cooperative', 'browser')
     expect(missing.passed).toBe(false)
     expect(failedNames(missing.checks)).toEqual(['adapter-registered'])
     expect(missing.stateHashes).toEqual({})
@@ -149,7 +149,7 @@ describe('harness de adaptadores: fronteiras', () => {
         encoding: 'utf8',
         windowsHide: true,
       })
-    const missing = run('--engine=game-3d', '--mode=cooperative')
+    const missing = run('--engine=game-3d-advanced', '--mode=cooperative')
     expect(missing.status).toBe(1)
     const report = JSON.parse(missing.stdout) as { passed: boolean; scope: string }
     expect(report).toMatchObject({ passed: false, scope: 'local' })

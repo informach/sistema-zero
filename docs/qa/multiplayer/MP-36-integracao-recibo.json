@@ -1,0 +1,364 @@
+{
+  "scope": "local",
+  "recordedAt": "2026-12-02T22:55:36.8266796-03:00",
+  "branch": "feat/multiplayer-completo-20261129",
+  "incorporatedThrough": "59e199117",
+  "headBeforeReviewCommit": "00826954fe0f052be26325deb9ea786c08852b76",
+  "studio": {
+    "files": 1055,
+    "groups": 322,
+    "first239": {
+      "pass": 4301,
+      "fail": 0,
+      "skip": 4,
+      "assertions": 197062
+    },
+    "group240": {
+      "pass": 5710,
+      "fail": 1,
+      "skip": 0,
+      "assertions": 104231
+    },
+    "compilerRetry": {
+      "pass": 36,
+      "fail": 0,
+      "skip": 0,
+      "assertions": 105
+    },
+    "last82": {
+      "pass": 3319,
+      "fail": 0,
+      "skip": 3,
+      "assertions": 687172
+    },
+    "consolidatedPass": 13331,
+    "consolidatedSkip": 7,
+    "outstandingFailures": 0,
+    "note": "Cobertura segmentada: orçamento corrigido; um timeout Python aprovado na repetição integral do arquivo sem mudança de código ou prazo. Não é um único processo global com saída zero."
+  },
+  "types": {
+    "core": 0,
+    "studio": 0
+  },
+  "sources": [
+    {
+      "Path": "docs/qa/multiplayer/MP-36-navegador-ciclos.json",
+      "Hash": "0F0B772C7172A465D43E2D0B289C1B3E54A078A2CEE007E0BE9FE9A2866DD907"
+    },
+    {
+      "Path": "docs/qa/multiplayer/MP-36-navegador-pixels.json",
+      "Hash": "3C9523AAECD2687899FC87EC52C9A1D562DECB7DC18AC3E4B32B67FEEA1AE6B6"
+    },
+    {
+      "Path": "docs/qa/multiplayer/MP-36-runtime-navegador-ciclos.json",
+      "Hash": "E494392B1D6CA0542A9C36D126208AE0EED1D311DB2D0FF20F7F8C9CDCA2D000"
+    },
+    {
+      "Path": "docs/qa/multiplayer/MP-36-runtime-navegador-pixels.json",
+      "Hash": "8A47165208896571CB5C6E1E498716202C9A4846B0C27E9927F386D661103C8E"
+    },
+    {
+      "Path": "packages/core/package.json",
+      "Hash": "D751919C45B9878D8993DA2B7FC2057EEB3C03B34C1AC4F2BB7B4297B6F7B0D6"
+    },
+    {
+      "Path": "packages/studio-runtime/runtime/validation-profile.json",
+      "Hash": "B90A8431126D7C437BC20149C224E50445F6FF0495637EBEA4847BAA0B7EBE73"
+    },
+    {
+      "Path": "packages/studio/e2e/fixtures/multiplayer-adapter-game3d/main.tsx",
+      "Hash": "4A3AA1B5458071B004293EF8B4C2A151C16097443583F9E24FA7C8B67BA2C5C7"
+    },
+    {
+      "Path": "packages/studio/e2e/multiplayer-adapter-game3d.config.ts",
+      "Hash": "910C08E5F2B035E9ECB67A4BFBFB436B82ED181CFB19012A4EFE9EDAE7DA0BB5"
+    },
+    {
+      "Path": "packages/studio/e2e/multiplayer-adapter-game3d.spec.ts",
+      "Hash": "662AF96C5CCA04C51C0B2CF0A6D6B2288FCA3B980B71AA90358D6AA9362CD009"
+    },
+    {
+      "Path": "packages/studio/src/core/pintaRegionalMaterial.ts",
+      "Hash": "CF15A48190D9E680D164CD999F00B9E39ED949D607351A4A8B64E54679B889C8"
+    },
+    {
+      "Path": "packages/studio/src/extensions/lifecycle.ts",
+      "Hash": "2CCE4F45455C757082D484D3F6FD9BB675DB87781E40747A01D8CDE9DFF38B8E"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/game-3d/__tests__/hostApi.test.ts",
+      "Hash": "7A44006200BC9D935E3D5E7423124819AA21C79E5B935D6C3E7D5AB332B66646"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/game-3d/runtime.ts",
+      "Hash": "A7FDC522555A7433EE87A1DD5ECCA947E5528E0B3E1ED4BF067FC77150AC1A8F"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/game-3d/runtimeContract.ts",
+      "Hash": "9891D2FBF5048CA53459CF9102C89ACA338FFA98A7EBE78B4FA2797DDB1332FE"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/game-3d/runtimeModelAssets.ts",
+      "Hash": "83405F52E40A63C3EA652FE577ADC34634CDEF7FD70F9147E7FE257A7BFD6CCF"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/game-3d/runtimePresentation.ts",
+      "Hash": "0602246563342AB5E115F4626A1A46ED5DDBA6186584EF43FEF9C8CBEDE1C322"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/appearance.ts",
+      "Hash": "DB2D97E12037E5E1D38E105CE0BB10581F9BF80B46A1B70D1F86F5A0272AF781"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/compile-cli.ts",
+      "Hash": "BE195D0CF66CE6CFB7DAB4DF80554B3A0979BB71E328F3CB0CDCEE7E0F6E5D3C"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/game3dWindow.ts",
+      "Hash": "64EEE620E6BAAEDED0C090FC71B3399A6E92BD7A7FCBC05FA498A3BD2F4B6A13"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/gltfGate.ts",
+      "Hash": "E0D088546C0FF2F4B59E47A85E6BFFE66F5DD187A5BD1B617634F902F33AFE2E"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/project.ts",
+      "Hash": "1C8117EF164AD1330BAA8440284C1B3E233E7DF0B1C0655659A67E8F727AE2DC"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/room.ts",
+      "Hash": "0DDBD6B7D2627AA912806E596B8C05943F9DE07CE1EB50834F03D14072FCC13D"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3d/rules.ts",
+      "Hash": "D77E61DE78DD1C69DD831C92652F938D8C52E85136D19BD544099E0E7A409700"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3d.ts",
+      "Hash": "78BCE287E6C5847DD0A5E1C6F0F2C13006A4954CC1EEA0E55EE18963A3BC50B0"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3dCycles.test.ts",
+      "Hash": "15EEC564EEC4E09AC3EB1CCEF16CEF52FEAE8921D39EF65A8EDB5C91EA0150F4"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3dKernel.test.ts",
+      "Hash": "79572F34B0BA98676E4971F0AF93D3CC71F852E78DF61B63CE4206D3C5EA4BED"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3dPresentation.test.ts",
+      "Hash": "A852548E398AC6E54F8268AF3AAC626CF89839B0AA82D9E86D6A956ADCB0AD4C"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3dPresentation.ts",
+      "Hash": "8ECDFE4092FB7F40E88FBD3E6309B3939D63E7720045C0CB66D91AE469B82CC8"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3dRuntimeBridge.test.ts",
+      "Hash": "99D7025C654F47AA30376734646D5A4FB5EB5415014642213C38C70AFE022483"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/multiplayer/adapters/game3dRuntimeBridge.ts",
+      "Hash": "8B8AD4CA181DC173A64DD2C58CFD85F301271FF80D1D8013ED1593D0DE657FE2"
+    },
+    {
+      "Path": "packages/studio/src/three/scene3dProRuntime.generated.ts",
+      "Hash": "E4E601D47CF0E6DB1399ECDAC25A77DB02137D9F2DBF098DF7EED671EE7BED67"
+    },
+    {
+      "Path": "packages/studio/src/three/scene3dRuntime.generated.ts",
+      "Hash": "313D0138E4F14EDA36E483FCEF8C2D33549C90DF0E678CA3BCD42E640AC3FDCA"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/adapter-harness.test.ts",
+      "Hash": "B32D814E64CAC004D6973C6C7B17DF4264FC5FAA508A13651E6BC1AF9B39212C"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/adapter-harness.ts",
+      "Hash": "33F4AB09D324E5F9802231A18A30B98B9C7A6E86C4EDE23CB36497EE3E5A649F"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/contract.ts",
+      "Hash": "75C705B95B43993D5254BB5A1D90B18BA7A8BA88582567ED7F261873EC125DFD"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/fixtures.ts",
+      "Hash": "5EC0BD5E0FBD2557036041C756FED16385DB968BE0DC25749D95E8806D15C810"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/game3dPresentation.ts",
+      "Hash": "E25E0D80F5F9FA2A3CFA63B805A8411551331451D7D3CC11759C25A15F8523B7"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/harness-core.ts",
+      "Hash": "72712BB0D2AC11732B0B69986E6F6FA34B088086F2F3A8DEEEB9B2F91234474E"
+    },
+    {
+      "Path": "packages/studio/tests/multiplayer/mp36-integration-review.test.ts",
+      "Hash": "D622B19102118B8F2FE8812CE140D2855FB860D96F30206102FBF9466614088C"
+    },
+    {
+      "Path": "packages/studio/src/official-extensions/runtimePayloadBudget.test.ts",
+      "Hash": "163AF0A6157EDD29B6405656764A4F9346B8A5CB720D0362E0A0B1B360C3E461"
+    }
+  ],
+  "validationProfile": {
+    "profileVersion": 1,
+    "runtimeFingerprint": "82310d3213859c94bc71f1d4b3ce508488ee48ad2692fcd0cfe3da9c90b4fe50"
+  },
+  "browsers": [
+    {
+      "browser": "chromium",
+      "passed": 3,
+      "cycles": 100,
+      "closures": 10,
+      "baseline": {
+        "geometries": [9, 9, 9, 8],
+        "textures": [3, 3, 3, 3]
+      },
+      "heapStart": 6404600,
+      "heapEnd": 8178468,
+      "iframesAfter": 0
+    },
+    {
+      "browser": "firefox",
+      "passed": 3,
+      "cycles": 100,
+      "closures": 10,
+      "baseline": {
+        "geometries": [9, 9, 9, 8],
+        "textures": [3, 3, 3, 3]
+      },
+      "heapStart": null,
+      "heapEnd": null,
+      "iframesAfter": 0
+    },
+    {
+      "browser": "webkit",
+      "passed": 3,
+      "cycles": 100,
+      "closures": 10,
+      "baseline": {
+        "geometries": [9, 9, 9, 8],
+        "textures": [3, 3, 3, 3]
+      },
+      "heapStart": null,
+      "heapEnd": null,
+      "iframesAfter": 0
+    }
+  ],
+  "generatedChecks": [
+    "scene3d-runtime",
+    "game-3d-examples",
+    "game-3d-scene-example",
+    "pro-engine-copies",
+    "pro-runtime-declarations",
+    "validation-profile"
+  ],
+  "harness": [
+    {
+      "mode": "cooperative",
+      "passed": true,
+      "checks": 92,
+      "artifactHashes": {
+        "kernel": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+        "game-3d-runtime": "91cabe5b97b50a7883fcc8e95f2025e47c2ca218b1205e597327125002ef28ac",
+        "rules:cooperative": "ea30ae6ccc0086a7eac26ea6f2daa0fa8f1684e1eee78631caa22cc9f4659665",
+        "rules:turn-based": "ef3b4586245718024e440e1f6529777a07fd7f021f65a7ef397b766ab469cca4",
+        "rules:competitive-action": "04438a1d4cc38f6769346379b01517d8c8cb298269383cd6f46e1f729d5785b0",
+        "rules:hybrid": "dd2951cf384185ecc56b18051b1628b2693b5a18d1310d2b833236fa680089c8",
+        "game-3d-adapter": "36da1aec0fb09950df910059f0c819ae80a17118c547e88bad6b32e44a1226e1"
+      }
+    },
+    {
+      "mode": "turn-based",
+      "passed": true,
+      "checks": 104,
+      "artifactHashes": {
+        "kernel": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+        "game-3d-runtime": "91cabe5b97b50a7883fcc8e95f2025e47c2ca218b1205e597327125002ef28ac",
+        "rules:cooperative": "ea30ae6ccc0086a7eac26ea6f2daa0fa8f1684e1eee78631caa22cc9f4659665",
+        "rules:turn-based": "ef3b4586245718024e440e1f6529777a07fd7f021f65a7ef397b766ab469cca4",
+        "rules:competitive-action": "04438a1d4cc38f6769346379b01517d8c8cb298269383cd6f46e1f729d5785b0",
+        "rules:hybrid": "dd2951cf384185ecc56b18051b1628b2693b5a18d1310d2b833236fa680089c8",
+        "game-3d-adapter": "36da1aec0fb09950df910059f0c819ae80a17118c547e88bad6b32e44a1226e1"
+      }
+    },
+    {
+      "mode": "competitive-action",
+      "passed": true,
+      "checks": 92,
+      "artifactHashes": {
+        "kernel": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+        "game-3d-runtime": "91cabe5b97b50a7883fcc8e95f2025e47c2ca218b1205e597327125002ef28ac",
+        "rules:cooperative": "ea30ae6ccc0086a7eac26ea6f2daa0fa8f1684e1eee78631caa22cc9f4659665",
+        "rules:turn-based": "ef3b4586245718024e440e1f6529777a07fd7f021f65a7ef397b766ab469cca4",
+        "rules:competitive-action": "04438a1d4cc38f6769346379b01517d8c8cb298269383cd6f46e1f729d5785b0",
+        "rules:hybrid": "dd2951cf384185ecc56b18051b1628b2693b5a18d1310d2b833236fa680089c8",
+        "game-3d-adapter": "36da1aec0fb09950df910059f0c819ae80a17118c547e88bad6b32e44a1226e1"
+      }
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-20261202.md",
+      "sha256": "757D260D5D81344C1242FB3289F031F287B2E398DAF00366DF8289F97033B54B"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-chromium-ciclos.json",
+      "sha256": "BF7DE87D5D315FA9B0D8B59F1CA5D6BBF8DF40AE4176C78D09BAEA12F369802A"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-chromium-claro.png",
+      "sha256": "279E39E83A5AD09DAB2A2F774C175D3E3ECF5A0209B8EA109355C7E1F015B55E"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-chromium-escuro.png",
+      "sha256": "3486159D4BAD9AE5B5FA00ADA9CF50D6BF9189C3C64516DF390755F754FC43E1"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-chromium-pixels.json",
+      "sha256": "3B465D44612261C9D3405FD26B2CAA5755593E41CAB47C87291A724BBD3508B4"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-firefox-ciclos.json",
+      "sha256": "54418C9F398BFA4A6C3166CDE541FC513870637BFB5B87F5E6EC8C6DB61B7E45"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-firefox-claro.png",
+      "sha256": "9DA426AECA22FD34B672623EE9459AC8EBFD3D5AF3846872D388E975162A827A"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-firefox-escuro.png",
+      "sha256": "4B9925185A19F7B9FA190F34C55CDDB4C913906B862ECF516FBA2570F0DA0C3D"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-firefox-pixels.json",
+      "sha256": "14A3E610942535C527A2016CE1CB51C075FD5182FBA9AFE596A7AD0A900360F4"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-harness.json",
+      "sha256": "B0B2651BED6B035501AFC3CA3F29B28D611EFDF701602A8B9FFBFBBA1F28ECC3"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-payload.json",
+      "sha256": "8908917B24342670FA342732F82EDDE680256B0A40A51D60B568A0C0E43B96BE"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-webkit-ciclos.json",
+      "sha256": "DE2728E1AD5FFC4D4DB612D40A7A744E4C8A220B3321C282406EEDCF3951C773"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-webkit-claro.png",
+      "sha256": "6BD642969C2CF80F213DB2A64EB252C5A64438D8AA01B280D6C1A3F1E2810443"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-webkit-escuro.png",
+      "sha256": "E0F987DB00E983191477A195D957394567D08EC60F4BEF5F71ABB22026188338"
+    },
+    {
+      "path": "docs/qa/multiplayer/MP-36-integracao-webkit-pixels.json",
+      "sha256": "79AE2F7A4CFB826D7B9AEF439FA15A1A373FEBFC80B2252BF5BC35600D81A517"
+    }
+  ]
+}
