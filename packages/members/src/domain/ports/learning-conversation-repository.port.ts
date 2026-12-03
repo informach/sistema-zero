@@ -1,4 +1,4 @@
-import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
+import type { LearningStorageContext, LearningSubject } from '@sistemazero/core/learning-identity'
 import type {
   LearningConversationCursor,
   LearningConversationInboxCursor,
@@ -16,6 +16,10 @@ import type {
 
 export interface LearningConversationView extends LearningConversationMetadata {
   id: string
+  subject: LearningSubject
+  audience: 'kids' | 'adult'
+  lastMessageSequence: number
+  courseTitle?: string | null
   contextType: TeacherThreadContext
   contextRef: string | null
   workflowStatus: TeacherWorkflowStatus
@@ -26,6 +30,7 @@ export interface LearningConversationView extends LearningConversationMetadata {
 }
 
 export interface LearningConversationRepository {
+  unreadCount(context: LearningStorageContext, scope: LearningConversationScope): Promise<number>
   list(
     context: LearningStorageContext,
     scope: LearningConversationScope,

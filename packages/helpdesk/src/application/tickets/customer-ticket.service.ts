@@ -24,6 +24,7 @@ import {
 } from '../views'
 import { decodeCustomerTicketCursor, encodeCustomerTicketCursor } from './customer-ticket-cursor'
 import { decodeMessageCursor, encodeMessageCursor } from './message-cursor'
+import { protectedTicketDraft } from './protected-ticket-draft'
 
 export interface CustomerRequester extends CustomerTicketOwner {
   name: string | null
@@ -294,63 +295,14 @@ export class CustomerTicketService {
     const subject = input.about
       ? `${LEARNER_REPORT_SUBJECT}: ${LEARNER_REPORT_ABOUT[input.about]}`
       : LEARNER_REPORT_SUBJECT
-    const ticket = {
-      id: ticketId,
-      version: 0,
-      gmailThreadId: null,
-      source: 'portal' as const,
-      portal: 'kids' as const,
+    const { ticket, message } = protectedTicketDraft({
+      requester: { kind: 'learner_profile', id: learner.profileId },
+      ticketId,
+      messageId: this.idGen(),
       subject,
-      status: 'new' as const,
-      resolvedAt: null,
-      category: 'outro' as const,
-      categoryManual: true,
-      priority: 'alta' as const,
-      purpose: 'safety' as const,
-      protection: 'protected' as const,
-      subjectKind: 'profile' as const,
-      subjectId: learner.profileId,
-      requesterKind: 'learner_profile' as const,
-      requesterProfileId: learner.profileId,
-      requesterName: null,
-      requesterEmail: null,
-      requesterAccountId: null,
-      assignedTo: null,
-      assignedToName: null,
-      firstMessageAt: at,
-      lastMessageAt: at,
-      lastInboundAt: at,
-      messageCount: 1,
-      aiSummary: null,
-      aiSummaryAt: null,
-      aiDraftRunId: null,
-      aiDraft: null,
-      aiDraftAt: null,
-      aiDraftEdited: false,
-      aiClassification: null,
-      ...initialHandling(),
-      aiGeneration: 1,
-      aiStatus: 'skipped' as const,
-      aiNextAttemptAt: null,
-      aiAttempts: 0,
-      aiLastError: null,
-      triage: 'human' as const,
-      triageRule: null,
-      triagedAt: null,
-      createdAt: at,
-      updatedAt: at,
-    }
-    const message: TicketMessage = {
-      ...this.customerMessage({
-        ticketId,
-        body,
-        requester: { accountId: learner.profileId, email: '', name: null },
-        subject,
-        at,
-      }),
-      fromEmail: null,
-      toEmails: [],
-    }
+      body,
+      at,
+    })
     await this.tickets.createLearnerReport({
       ticket,
       message,

@@ -5,7 +5,6 @@ import { IdentityUuidSchema } from '../identity'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export * from './conversation-delivery-lifecycle'
-export * from './delivery-actor'
 export * from './history-inspection'
 export * from './learning-event-delivery-lifecycle'
 export * from './learning-subject'
@@ -53,13 +52,35 @@ export const LearnerStorageScopeSchema = z
 export type LearnerStorageScope = z.infer<typeof LearnerStorageScopeSchema>
 
 /** Trusted storage context from the authenticated boundary; never accepted as browser authority. */
+export const LearningExecutionWindowSchema = z
+  .strictObject({
+    checkedAt: InstantSchema,
+    validUntil: InstantSchema,
+  })
+  .superRefine((window, ctx) => {
+    const start = Date.parse(window.checkedAt),
+      end = Date.parse(window.validUntil)
+    if (end <= start || end > start + 2000)
+      ctx.addIssue({ code: 'custom', message: 'Janela de execução inconsistente.' })
+  })
+  .readonly()
+
 export const LearningStorageContextSchema = z
   .discriminatedUnion('kind', [
-    z.strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema }),
+    z.strictObject({
+      kind: z.literal('adult_account'),
+      accountId: IdentityUuidSchema,
+      executionWindow: LearningExecutionWindowSchema.optional(),
+    }),
     z.strictObject({
       kind: z.literal('learner_profile'),
       scope: ResolvedLearnerStorageScopeSchema.readonly(),
+      executionWindow: LearningExecutionWindowSchema.optional(),
     }),
   ])
   .readonly()
 export type LearningStorageContext = z.infer<typeof LearningStorageContextSchema>
+export * from './course-actor'
+export * from './delivery-actor'
+export * from './learning-showcase-source'
+export * from './own-read-authority'

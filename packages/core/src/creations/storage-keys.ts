@@ -20,6 +20,10 @@ export type CreationStorageTool =
   | 'lesson-pinta'
   | 'lesson-molda'
 
+/** Prazo do PUT numerado; registro de limpeza também cobre essa janela e a graça. */
+export const CREATION_UPLOAD_URL_TTL_SECONDS = 600
+export const CREATION_OBJECT_RELEASE_GRACE_MS = 20 * 60_000
+
 /**
  * O blob principal (o item inteiro, ou o MANIFESTO quando há partes): imutável por revisão —
  * a revisão vem de um contador que nunca volta, então duas reservas nunca dividem chave.

@@ -105,18 +105,7 @@ export function emptyCountByTool(): Record<CreationTool, number> {
  * nem a lista do Estúdio têm teto de quantidade, então este número é só o freio de
  * abuso; o teto que governa é o de bytes.
  */
-export const CREATION_LIMITS = {
-  maxItemBytes: 40 * 1024 * 1024,
-  maxTotalBytes: 1024 * 1024 * 1024,
-  maxItemsPerTool: 2000,
-  maxNameChars: 120,
-  maxKindChars: 40,
-  maxItemIdChars: 64,
-  /** A miniatura é opcional e PEQUENA (PNG data URL); acima disso é descartada, não recusada. */
-  maxThumbChars: 12_000,
-  /** Partes por item (= `PROJECT_ASSET_LIMITS.maxAssetsCount` do Estúdio: uma parte por asset). */
-  maxPartsPerItem: 128,
-} as const
+export { CREATION_LIMITS } from '@sistemazero/core/creations'
 
 /**
  * PARTES (revisão de desempenho, 19/08/2026): um item pode ser um MANIFESTO (o blob

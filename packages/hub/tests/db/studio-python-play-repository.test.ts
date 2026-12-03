@@ -12,6 +12,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { recordGeneralContentSubject } from '../../src/infrastructure/persistence/drizzle/general-subject-context'
 import { channels, spaces, threads } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleThreadRepository } from '../../src/infrastructure/persistence/drizzle/thread.repository'
 
@@ -273,6 +274,31 @@ describe.skipIf(!available)('public Python game visibility in real Hub PostgreSQ
         authorDisplayName: 'Criador(a)',
       })
       publicIdentity = { publicNickname: 'Fada Azul', publicProfileEnabled: false }
+      expect((await resolvePlay(kid.playId!, 'kids')).body).toMatchObject({
+        visible: true,
+        authorDisplayName: 'Criador(a)',
+      })
+      // Binding sintético explicitamente infantil: audiência/UUID por si não
+      // autorizam consultar nem exibir a identidade do perfil.
+      if (!kid.authorAccountId) throw new Error('Origem da fixture ausente.')
+      const creatorAccountSnapshotId = kid.authorAccountId
+      await connection.db.transaction((tx) =>
+        recordGeneralContentSubject(
+          {
+            tx,
+            subject: {
+              subjectKind: 'learner_profile',
+              subjectId: kid.authorId,
+              creatorAccountSnapshotId,
+              subjectCreatedAt: '2026-01-01T00:00:00.123456Z',
+            },
+            assertCurrent: () => kids.now.getTime(),
+            budget: async () => {},
+          },
+          { kind: 'thread', id: kid.id },
+          kids.now,
+        ),
+      )
       expect((await resolvePlay(kid.playId!, 'kids')).body).toMatchObject({
         visible: true,
         authorDisplayName: 'Fada Azul',

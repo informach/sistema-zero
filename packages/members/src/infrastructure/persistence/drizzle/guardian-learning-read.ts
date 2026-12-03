@@ -10,11 +10,60 @@ import {
 } from '../../../domain/guardians/guardian-action-authorization'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
+import { lockExistingCanonicalLearnerProfile } from './canonical-learner-profile'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
-import { accountDeletionFences, canonicalLearnerProfiles } from './schema'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { canonicalLearnerProfiles } from './schema'
 import { transientSqlFailure } from './transient-sql-failure'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** The guardian is the current authorizer, never the child's historical storage origin. */
+export async function withGuardianConversationWrite<T>(
+  db: Database,
+  input: GuardianActionAuthorization,
+  clock: () => Date,
+  work: (
+    tx: Transaction,
+    identity: Extract<LearnerStorageIdentity, { kind: 'learner_profile' }>,
+  ) => Promise<T>,
+): Promise<T> {
+  const current = captureGuardianActionWindow(input, 'communicate', clock),
+    scope = current.authorization
+  return withPrivateLearningStorage(() =>
+    db.transaction(async (tx) => {
+      const remaining = Math.max(1, Date.parse(scope.validUntil) - current.assertCurrent())
+      await tx.execute(sql`select set_config('statement_timeout',${`${remaining}ms`},true)`)
+      const [profile] = await tx
+        .select()
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, scope.profileId))
+      if (!profile) throw new LearningSubjectClassificationRequiredError()
+      for (const accountId of [
+        ...new Set([scope.actor.userId, profile.creatorAccountSnapshotId]),
+      ].sort())
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${accountId}`},0))`,
+        )
+      current.assertCurrent()
+      if (await isAdultNamespaceClosed(tx, scope.actor.userId))
+        throw new ContentNotFoundError('Perfil não encontrado.')
+      const identity = {
+        kind: 'learner_profile' as const,
+        profileId: scope.profileId,
+        creatorAccountSnapshotId: profile.creatorAccountSnapshotId,
+      }
+      await lockExistingCanonicalLearnerProfile(tx, identity)
+      await assertCanonicalConversationSource(tx)
+      current.assertCurrent()
+      const result = await work(tx, identity)
+      current.assertCurrent()
+      return result
+    }),
+  )
+}
 
 /** Guardian reporting only: reads durable Members identity, never materializes it or invents Study SID. */
 export async function withGuardianLearningRead<T>(
@@ -23,7 +72,18 @@ export async function withGuardianLearningRead<T>(
   clock: () => Date,
   work: (tx: Transaction, identity: LearnerStorageIdentity) => Promise<T>,
 ): Promise<T> {
-  const current = captureGuardianActionWindow(input, 'read_progress', clock),
+  return withGuardianSubjectRead(db, input, 'read_progress', clock, work)
+}
+
+/** Purpose is fixed by each server reader; neither a caller option nor a Study context. */
+export async function withGuardianSubjectRead<T>(
+  db: Database,
+  input: GuardianActionAuthorization,
+  permission: 'read_progress' | 'communicate',
+  clock: () => Date,
+  work: (tx: Transaction, identity: LearnerStorageIdentity) => Promise<T>,
+): Promise<T> {
+  const current = captureGuardianActionWindow(input, permission, clock),
     scope = current.authorization
   try {
     return await db.transaction(
@@ -31,11 +91,8 @@ export async function withGuardianLearningRead<T>(
         const checkedAt = current.assertCurrent(),
           remaining = Math.max(1, Date.parse(scope.validUntil) - checkedAt)
         await tx.execute(sql`select set_config('statement_timeout',${`${remaining}ms`},true)`)
-        const [actorFence] = await tx
-          .select({ id: accountDeletionFences.accountId })
-          .from(accountDeletionFences)
-          .where(eq(accountDeletionFences.accountId, scope.actor.userId))
-        if (actorFence) throw new ContentNotFoundError('Perfil não encontrado.')
+        if (await isAdultNamespaceClosed(tx, scope.actor.userId))
+          throw new ContentNotFoundError('Perfil não encontrado.')
         const [profile] = await tx
           .select()
           .from(canonicalLearnerProfiles)
@@ -54,7 +111,7 @@ export async function withGuardianLearningRead<T>(
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
   } catch (cause) {
-    if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError(cause)
-    throw cause
+    if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+    return withPrivateLearningStorage(() => Promise.reject(cause))
   }
 }

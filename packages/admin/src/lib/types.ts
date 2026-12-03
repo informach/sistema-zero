@@ -978,47 +978,8 @@ export interface TeacherMessageView {
   createdAt: string
 }
 
-export interface TeacherThreadView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  /** Título ATUAL do curso (ausente num members antigo; null sem curso). */
-  courseTitle?: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  messages: TeacherMessageView[]
-  nextCursor: string | null
-}
-
-/** Resumo de conversa na caixa de entrada do PROFESSOR (espelha o members). */
-export interface TeacherThreadSummaryView {
-  workflowStatus?: 'waiting_teacher' | 'waiting_student' | 'resolved'
-  id: string
-  userId: string
-  accountId: string | null
-  audience: 'adult' | 'kids'
-  contextType: TeacherThreadContext
-  contextRef: string | null
-  courseId: string | null
-  /** Título ATUAL do curso (ausente num members antigo; null sem curso). */
-  courseTitle?: string | null
-  lessonId: string | null
-  title: string | null
-  lastMessageAt: string
-  createdAt: string
-  lastMessagePreview: string | null
-  lastMessageRole: TeacherMessageRole | null
-  messageCount: number
-  /** Há mensagem do ALUNO depois do watermark do professor. */
-  unread: boolean
-}
+export type TeacherThreadView = import('@sistemazero/core/conversations').ConversationView
+export type TeacherThreadSummaryView = import('@sistemazero/core/conversations').ConversationSummary
 
 /** Linha da caixa de entrada com a identidade hidratada do auth (BFF). */
 export interface TeacherThreadRow extends TeacherThreadSummaryView {

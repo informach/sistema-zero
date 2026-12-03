@@ -11,10 +11,12 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 export async function readMasteryJourneyFacts(
   db: Database | Transaction,
   owners: readonly MasteryOwner[],
+  beforeSql: () => Promise<void> = async () => {},
 ): Promise<Map<string, CreatorMasteryJourneyFacts>> {
   if (!owners.length) return new Map()
   const ids = owners.map((owner) => owner.userId)
   const audiences = [...new Set(owners.map((owner) => owner.audience))]
+  await beforeSql()
   const rows = await db
     .select({
       submission: {
@@ -34,6 +36,7 @@ export async function readMasteryJourneyFacts(
     .where(
       and(inArray(masterySubmissions.userId, ids), inArray(masterySubmissions.audience, audiences)),
     )
+  await beforeSql()
   const awards = await db
     .select()
     .from(masteryAwards)

@@ -1,7 +1,12 @@
+import { UnauthorizedError } from '@sistemazero/core/http'
+import {
+  type LearningDeliveryActor,
+  LearningShowcaseRequestSchema,
+  type LearningShowcaseSource,
+} from '@sistemazero/core/learning-identity'
 import { Elysia, t } from 'elysia'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
 import type { PurgeUserDataService } from '../../../application/admin/purge-user-data/purge-user-data.service'
-import type { GetShowcasePayloadService } from '../../../application/get-showcase-payload/get-showcase-payload.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
 import type { ValidateCertificateService } from '../../../application/validate-certificate/validate-certificate.service'
 import type { AuthGateway } from '../../../domain/ports/auth-gateway.port'
@@ -11,7 +16,6 @@ import {
   AccountDeletionFinalizeBody,
   IdParams,
   ProfileAllowanceQuery,
-  ShowcaseEligibilityQuery,
 } from '../dtos'
 
 export interface InternalRoutesDeps {
@@ -20,7 +24,13 @@ export interface InternalRoutesDeps {
   /** Teto de perfis (kids) da conta — consumido pelo `auth` ao criar perfil. */
   profileAllowance: GetProfileAllowanceService
   /** Elegibilidade + conteúdo autoritativo do Mural — consumido pelo `hub` ao publicar. */
-  showcasePayload: GetShowcasePayloadService
+  showcase: {
+    execute(
+      actor: LearningDeliveryActor,
+      lessonId: string,
+      blockId: string,
+    ): Promise<LearningShowcaseSource>
+  }
   /** Validação PÚBLICA de certificado (consumida pelo BFF da página `/validar/:id`). */
   validateCertificate: ValidateCertificateService
   /** Segunda purga pós-TTL, consumida pelo worker durável do member-shell. */
@@ -91,29 +101,23 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       .get('/profile-allowance', ({ query }) => deps.profileAllowance.execute(query.accountId), {
         query: ProfileAllowanceQuery,
       })
-      // O hub re-valida a elegibilidade aqui (não confia no corpo da publicação): acesso
-      // pela CONTA (`accountId`), entrega pelo PERFIL (`userId`). **`privileged` HONRADO**
-      // (07/2026): o hub deriva o papel do header confiável do gateway e o repassa; equipe
-      // (superadmin/admin/staff) publica no Mural p/ TESTAR o fluxo inteiro — CONSISTENTE
-      // com a rota de aluno `showcase-payload` (que já honra `isPrivilegedActor`) e com a
-      // chave-mestra virtual da equipe. Aluno comum NUNCA vem com `privileged=true` (o papel
-      // é do gateway); a rota é S2S (x-internal-token), inalcançável por quem forjaria o param.
-      .get(
+      // O ator original é somente uma referência privada. Auth revalida sua sessão;
+      // o leitor nativo confere licença e namespace sem inferir autoridade pelo pagador.
+      .post(
         '/showcase-eligibility',
-        ({ query }) =>
-          deps.showcasePayload.execute(
-            // S2S do hub ainda sem o contexto atestado do aluno: só lê a trava (troca na área E5).
-            {
-              legacy: { userId: query.userId, accountId: query.accountId },
-              privileged: query.privileged === 'true',
-            },
-            query.userId,
-            query.lessonId,
-            query.blockId,
-            query.privileged === 'true',
-            query.accountId,
-          ),
-        { query: ShowcaseEligibilityQuery },
+        ({ headers, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (
+            !deps.internalToken?.trim() ||
+            headers.authorization !== undefined ||
+            Object.keys(headers).some((key) => key.startsWith('x-auth-'))
+          )
+            throw new UnauthorizedError('Use somente a origem privada da publicação.')
+          return deps.showcase.execute(body.actor, body.lessonId, body.blockId)
+        },
+        {
+          body: LearningShowcaseRequestSchema,
+        },
       )
       // Validação PÚBLICA do certificado pelo id (lido do QR). Exposta no gateway como
       // rota `public` (o gateway injeta o `x-internal-token`); só dados não-sensíveis.

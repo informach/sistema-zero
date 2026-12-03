@@ -1,8 +1,9 @@
-import { eq, inArray, or, sql } from 'drizzle-orm'
+import { eq, inArray, or } from 'drizzle-orm'
 import {
   CanonicalAccountRemovalRequiredError,
   LearnerProfileConflictError,
 } from '../../../domain/learning/learner-profile.errors'
+import { lockCanonicalSubject } from './canonical-subject-lock'
 import type { Database } from './db'
 import { canonicalLearnerProfiles, kidsJourneyEarned } from './schema'
 
@@ -11,21 +12,16 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 async function lockCanonicalLearnerState(
   tx: Transaction,
   input: { profileId: string; creatorAccountSnapshotId: string },
+  beforeSql: () => Promise<void> = async () => {},
 ) {
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`members-account:${input.creatorAccountSnapshotId}`},0))`,
-  )
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${input.profileId}`},0))`,
-  )
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.profileId}`},0))`,
-  )
+  await lockCanonicalSubject(tx, { kind: 'learner_profile', ...input }, beforeSql)
+  await beforeSql()
   const [existing] = await tx
     .select()
     .from(canonicalLearnerProfiles)
     .where(eq(canonicalLearnerProfiles.profileId, input.profileId))
     .for('update')
+  await beforeSql()
   const [earned] = await tx
     .select({ accountId: kidsJourneyEarned.accountId })
     .from(kidsJourneyEarned)
@@ -44,9 +40,17 @@ export async function lockCanonicalLearnerProfile(
   tx: Transaction,
   input: { profileId: string; creatorAccountSnapshotId: string },
   now: Date,
+  beforeSql: () => Promise<void> = async () => {},
 ) {
-  const existing = await lockCanonicalLearnerState(tx, input)
-  if (!existing) await tx.insert(canonicalLearnerProfiles).values({ ...input, createdAt: now })
+  const existing = await lockCanonicalLearnerState(tx, input, beforeSql)
+  if (!existing) {
+    await beforeSql()
+    await tx.insert(canonicalLearnerProfiles).values({
+      profileId: input.profileId,
+      creatorAccountSnapshotId: input.creatorAccountSnapshotId,
+      createdAt: now,
+    })
+  }
 }
 
 /** Historical copy cannot create or resurrect a child; current Auth facts are still required. */

@@ -24,7 +24,7 @@ import type { AdultJourneyBadgeView } from './types'
  * Estrutural e tolerante: trata página (`{ items: [...] }`), item único (com
  * `authorId`) e deixa intacto qualquer outra coisa (envelopes de erro, `null` etc.).
  */
-export function redactAuthors<T>(body: T, viewerId: string | null, revealNames = false): T {
+export function redactAuthors<T>(body: T, viewerId: string | null, revealNames = false, publicLinkKind:'adult_account'|'learner_profile'='learner_profile'): T {
   if (!body || typeof body !== 'object') return body
 
   // Página por cursor: redige cada item.
@@ -32,7 +32,7 @@ export function redactAuthors<T>(body: T, viewerId: string | null, revealNames =
     const page = body as unknown as { items: unknown[] }
     return {
       ...page,
-      items: page.items.map((i) => redactAuthors(i, viewerId, revealNames)),
+      items: page.items.map((i) => redactAuthors(i, viewerId, revealNames,publicLinkKind)),
     } as unknown as T
   }
 
@@ -40,13 +40,15 @@ export function redactAuthors<T>(body: T, viewerId: string | null, revealNames =
   if ('authorId' in body) {
     const item = body as unknown as {
       authorId: string | null
+      authorKind?: 'adult_account'|'learner_profile'|'unknown'
+      isOwn?: boolean
       authorPublic?: boolean
       authorDisplayName?: string | null
     }
-    if (viewerId !== null && item.authorId === viewerId) return body
+    if (item.isOwn === true && viewerId !== null && item.authorId === viewerId) return body
     // Terceiro: zera o id cru; expõe o alvo do link SÓ quando o perfil é público.
     const isPublic = item.authorPublic === true
-    const authorProfileId = isPublic && item.authorId ? item.authorId : null
+    const authorProfileId = isPublic && item.authorKind === publicLinkKind && item.authorId ? item.authorId : null
     return {
       ...item,
       authorId: null,
@@ -85,9 +87,10 @@ export function attachAdultPublicIdentities(
       items: body.items.map((item) => attachAdultPublicIdentities(item, identities)),
     }
   if ('authorId' in body && typeof body.authorId === 'string') {
-    const identity = identities.get(body.authorId)
+    if('authorKind' in body&&body.authorKind==='learner_profile')return body
+    const identity = 'authorKind' in body && body.authorKind==='adult_account' ? identities.get(body.authorId) : undefined
     if (!identity)
-      return { ...body, authorPublic: false, authorAvatarUrl: null, authorJourney: null }
+      return { ...body, authorPublic: false, authorDisplayName:null, authorAvatarUrl: null, authorJourney: null }
     return {
       ...body,
       authorPublic: true,
@@ -109,15 +112,15 @@ export interface AuthorAvatarInfo {
  * Coleta os `authorId` CRUS (ANTES da redação, que os zera) de uma página/item — o BFF
  * usa a lista p/ buscar avatar+nível em LOTE no members. Tolerante (página/item/outro).
  */
-export function collectAuthorIds(body: unknown, into: Set<string> = new Set()): Set<string> {
+export function collectAuthorIds(body: unknown, into: Set<string> = new Set(), kind?:'adult_account'|'learner_profile'): Set<string> {
   if (!body || typeof body !== 'object') return into
   if ('items' in body && Array.isArray((body as { items: unknown[] }).items)) {
-    for (const i of (body as { items: unknown[] }).items) collectAuthorIds(i, into)
+    for (const i of (body as { items: unknown[] }).items) collectAuthorIds(i,into,kind)
     return into
   }
   if ('authorId' in body) {
     const id = (body as { authorId: unknown }).authorId
-    if (typeof id === 'string' && id) into.add(id)
+    if (typeof id === 'string' && id && (!kind || ('authorKind' in body && body.authorKind === kind))) into.add(id)
   }
   return into
 }
@@ -138,7 +141,7 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
   }
   if ('authorId' in body) {
     const item = body as unknown as { authorId: string | null }
-    const info = item.authorId ? avatars[item.authorId] : undefined
+    const info = 'authorKind' in body && body.authorKind==='learner_profile' && item.authorId ? avatars[item.authorId] : undefined
     if (!info) return body
     return { ...item, authorAvatarUrl: info.photoUrl, authorLevel: info.level } as unknown as T
   }

@@ -114,3 +114,77 @@ test('cancelamento durante a autorização não produz URL privada tardia', asyn
     release.resolve()
   }
 })
+
+test('fonte da conversa exige janela e não assina após expirar durante transporte', async () => {
+  const base = Date.parse('2026-12-02T15:00:00Z')
+  let now = base,
+    signatures = 0
+  const GET = createPintaLessonReviewRead(
+    async () => {
+      now = base + 2000
+      return {
+        ok: true,
+        owner,
+        snapshot,
+        window: {
+          checkedAt: new Date(base).toISOString(),
+          validUntil: new Date(base + 2000).toISOString(),
+        },
+      }
+    },
+    async () => {
+      signatures++
+      return 'https://ugc.test/private'
+    },
+    { clock: () => now, requireWindow: true },
+  )
+  const response = await GET(
+    new Request(
+      'https://admin.test/document?requestId=' + requestId + '&copyGeneration=' + copyGeneration,
+    ),
+    { params: Promise.resolve({}) },
+  )
+  expect(response.status).toBe(503)
+  expect(signatures).toBe(0)
+})
+
+test('assinatura lenta não devolve URL após o prazo original e ausência da janela recusa antes de assinar', async () => {
+  const base = Date.parse('2026-12-02T15:00:00Z')
+  let now = base,
+    signatures = 0
+  const options = { clock: () => now, requireWindow: true },
+    GET = createPintaLessonReviewRead(
+      async () => ({
+        ok: true,
+        owner,
+        snapshot,
+        window: {
+          checkedAt: new Date(base).toISOString(),
+          validUntil: new Date(base + 1000).toISOString(),
+        },
+      }),
+      async () => {
+        signatures++
+        now = base + 1000
+        return 'https://ugc.test/private'
+      },
+      options,
+    ),
+    context = { params: Promise.resolve({}) },
+    url = 'https://admin.test/document?requestId=' + requestId + '&copyGeneration=' + copyGeneration
+  const response = await GET(new Request(url), context)
+  expect(response.status).toBe(503)
+  expect(JSON.stringify(await response.json()).includes('https://ugc.test/private')).toBe(false)
+  expect(signatures).toBe(1)
+  now = base
+  const missing = createPintaLessonReviewRead(
+    async () => ({ ok: true, owner, snapshot }),
+    async () => {
+      signatures++
+      return 'https://ugc.test/private'
+    },
+    options,
+  )
+  expect((await missing(new Request(url), context)).status).toBe(503)
+  expect(signatures).toBe(1)
+})

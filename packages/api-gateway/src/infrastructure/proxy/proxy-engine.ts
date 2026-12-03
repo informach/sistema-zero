@@ -13,6 +13,8 @@ import { idleTimeoutStream } from './stream-guards'
 import { type UpstreamErrorKind, upstreamErrorResponse } from './upstream-error'
 
 export interface ProxyInput {
+  /** Logger já qualificado pela política da rota; nunca vem do HTTP. */
+  logger?: Logger
   signal?: AbortSignal
   serviceId: string
   targets: readonly UpstreamTarget[]
@@ -59,6 +61,7 @@ export class ProxyEngine {
   constructor(private readonly deps: ProxyEngineDeps) {}
 
   async proxy(input: ProxyInput): Promise<ProxyResult> {
+    const logger = input.logger ?? this.deps.logger
     const observed: { attempts: number; targetId?: string } = { attempts: 0 }
     if (!input.signal) return this.proxyOwned(input, observed)
     try {
@@ -71,7 +74,7 @@ export class ProxyEngine {
       )
     } catch (error) {
       if (!input.signal.aborted) throw error
-      this.deps.logger.info('proxy.cancelled', { requestId: input.requestId, ...observed })
+      logger.info('proxy.cancelled', { requestId: input.requestId, ...observed })
       return { response: upstreamErrorResponse('client_closed', input.requestId), ...observed }
     }
   }
@@ -80,6 +83,7 @@ export class ProxyEngine {
     input: ProxyInput,
     observed: { attempts: number; targetId?: string },
   ): Promise<ProxyResult> {
+    const logger = input.logger ?? this.deps.logger
     const {
       serviceId,
       targets,
@@ -129,7 +133,7 @@ export class ProxyEngine {
       }
       if (!decision.allow) {
         lastError = 'open_circuit'
-        this.deps.logger.warn('proxy.attempt_failed', {
+        logger.warn('proxy.attempt_failed', {
           serviceId,
           requestId,
           target: target.id,
@@ -193,7 +197,7 @@ export class ProxyEngine {
         if (RETRYABLE_STATUSES.has(upstream.status) && attempt < maxAttempts - 1) {
           lastError = upstream.status === 504 ? 'timeout' : 'bad_gateway'
           if (await this.maybeBackoff(attempt, retry, start)) {
-            this.deps.logger.warn('proxy.attempt_failed', {
+            logger.warn('proxy.attempt_failed', {
               serviceId,
               requestId,
               target: target.id,
@@ -233,7 +237,7 @@ export class ProxyEngine {
         await this.deps.breaker.onResult(serviceId, target.id, false, decision.token)
         lastError = ctrl.signal.aborted ? 'timeout' : 'connect'
         if (attempt < maxAttempts - 1 && (await this.maybeBackoff(attempt, retry, start))) {
-          this.deps.logger.warn('proxy.attempt_failed', {
+          logger.warn('proxy.attempt_failed', {
             serviceId,
             requestId,
             target: target.id,
@@ -249,7 +253,7 @@ export class ProxyEngine {
       }
     }
 
-    this.deps.logger.warn('proxy.exhausted', {
+    logger.warn('proxy.exhausted', {
       serviceId,
       requestId,
       reason: lastError,

@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { StudioLiveRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { Elysia } from 'elysia'
 import { AuthorizePythonAnalysisService } from '../../src/application/studio/authorize-python-analysis.service'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { studioPythonAnalysisRoutes } from '../../src/interfaces/http/routes/studio-python-analysis.routes'
 import { silentLogger } from '../fakes/in-memory'
@@ -16,7 +17,10 @@ async function fixture() {
       set.status = response.status
       return response.body
     })
-    .use(studioPythonAnalysisRoutes({ service, internalToken: 'local-analysis-internal' }))
+    .use(studioPythonAnalysisRoutes({ service, internalToken: 'local-analysis-internal',
+      lesson: { lessonRuntime: async () => { throw new AccessDeniedError('Este ensaio só qualifica o contexto live.') } },
+      learnerSubject: () => { throw new AccessDeniedError('O contexto live não fabrica sessão de estudo.') },
+    }))
   const { expectedWorkspaceRevision, context, ...candidate } = f.request
   const authorization = {
     ...candidate,
