@@ -38,6 +38,10 @@ import type {
   ThreadRepository,
 } from '../../domain/ports/thread-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
+import {
+  captureLearningPublicationAuthority,
+  type LearningPublicationAuthority,
+} from '../../domain/showcase/learning-publication-authority'
 import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
 import type { Channel, Space } from '../../domain/space/space'
 import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
@@ -272,6 +276,7 @@ export class ShowcaseService {
       throw new ValidationError('Snapshot da publicação inválido.')
     const audience = cmd.publisher.audience
     return {
+      ...(input.learningAuthority ? { learningAuthority: input.learningAuthority } : {}),
       id: this.newId(),
       authorId: actor.userId,
       accountId: actor.accountId,
@@ -371,7 +376,9 @@ export class ShowcaseService {
    */
   async showcaseSource(actor: Actor, query: ShowcaseSourceQuery) {
     if (query.kind === 'lesson') {
+      this.assertLearningActor(actor)
       const elig = await this.members.getShowcaseEligibility({
+        actor: actor.learningActor,
         userId: actor.userId,
         accountId: actor.accountId,
         lessonId: query.lessonId,
@@ -379,11 +386,21 @@ export class ShowcaseService {
         privileged: actor.privileged,
       })
       if (!elig.eligible) return { thread: null, wall: null }
+      if (!elig.authority) throw new AccessUnavailableError()
+      const current = captureLearningPublicationAuthority(
+        elig.authority,
+        { authorId: actor.userId, accountId: actor.accountId, courseId: elig.courseId },
+        this.clock,
+      )
       const found = await this.existingSource(
         actor,
         this.lessonSourceKey(actor, elig.courseId, elig.chain ?? query.blockId),
-        { context: this.lessonContext(query.lessonId, query.blockId) },
+        {
+          context: this.lessonContext(query.lessonId, query.blockId),
+          learningAuthority: current.authority,
+        },
       )
+      current.assertCurrent()
       return { thread: found?.thread ?? null, wall: found?.wall ?? null }
     }
     if (query.kind === 'live') {
@@ -482,16 +499,26 @@ export class ShowcaseService {
   private async existingSource(
     actor: Actor,
     sourceKey: string,
-    adopt: { context?: string; playId?: string },
+    adopt: { context?: string; playId?: string; learningAuthority?: LearningPublicationAuthority },
   ) {
     let thread = await this.threads.findShowcaseBySourceKey(sourceKey)
     if (!thread && adopt.context) {
       const legacy = await this.threads.findFinalizedReservationThread(actor.userId, adopt.context)
       if (legacy?.playId)
-        thread = await this.threads.adoptShowcaseSource(actor.userId, legacy.playId, sourceKey)
+        thread = await this.threads.adoptShowcaseSource(
+          actor.userId,
+          legacy.playId,
+          sourceKey,
+          adopt.learningAuthority,
+        )
     }
     if (!thread && adopt.playId)
-      thread = await this.threads.adoptShowcaseSource(actor.userId, adopt.playId, sourceKey)
+      thread = await this.threads.adoptShowcaseSource(
+        actor.userId,
+        adopt.playId,
+        sourceKey,
+        adopt.learningAuthority,
+      )
     if (!thread?.playId || thread.authorId !== actor.userId) return null
     return {
       state: 'existing' as const,
@@ -512,9 +539,13 @@ export class ShowcaseService {
       body: string
       coverImageUrl: string | null
       studioMeta: ThreadStudioMeta | null
+      learningAuthority?: LearningPublicationAuthority
     },
   ) {
+    const current=input.learningAuthority?captureLearningPublicationAuthority(input.learningAuthority,{authorId:actor.userId,accountId:actor.accountId},this.clock):null
+    const mutationAt=current?new Date(current.assertCurrent()):this.clock()
     const result = await this.threads.updateShowcaseThread({
+      ...(current ? { learningAuthority: current.authority } : {}),
       authorId: actor.userId,
       sourceKey,
       playId: input.playId,
@@ -523,7 +554,7 @@ export class ShowcaseService {
       body: input.body,
       coverImageUrl: input.coverImageUrl,
       studioMeta: input.studioMeta,
-      now: this.clock(),
+      now: mutationAt,
     })
     if (!result) throw new PostingNotAllowedError('Esta publicação não pode mais ser atualizada')
     // Sem notificação ao members: atualizar não é publicar de novo (sem XP, marco nem desafio).
@@ -532,6 +563,11 @@ export class ShowcaseService {
       previousCoverUrl: result.previousCoverUrl,
       updated: true as const,
     }
+  }
+
+  private assertLearningActor(actor: Actor) {
+    if (!actor.learningActor)
+      throw new PostingNotAllowedError('Entre na sessão de estudo para compartilhar esta aula.')
   }
 
   async adultCommunityAvailable(userId: string, accountId: string): Promise<boolean> {
@@ -704,7 +740,9 @@ export class ShowcaseService {
     cmd: CreateShowcaseCommand,
   ): Promise<{ thread: ThreadView; deduped: boolean }> {
     // 1+2. Elegibilidade + conteúdo autoritativo (acesso pela CONTA, entrega pelo PERFIL).
+    this.assertLearningActor(actor)
     const elig = await this.members.getShowcaseEligibility({
+      actor: actor.learningActor,
       userId: actor.userId,
       accountId: actor.accountId,
       lessonId: cmd.lessonId,
@@ -714,6 +752,16 @@ export class ShowcaseService {
       privileged: actor.privileged,
     })
     if (!elig.eligible) throw new PostingNotAllowedError('Projeto não elegível para o Mural')
+    if (!elig.authority) throw new AccessUnavailableError()
+    const current = captureLearningPublicationAuthority(
+      elig.authority,
+      { authorId: actor.userId, accountId: actor.accountId, courseId: elig.courseId },
+      this.clock,
+    )
+    const publicationAccountId =
+      current.source.identity.kind === 'learner_profile'
+        ? current.source.identity.creatorAccountSnapshotId
+        : current.source.identity.accountId
 
     // Destino: a auto-publicação antiga (ressalva do lote 17) só vai ao Mural dos Criadores, com a
     // guarda dele dentro do destino (ver helper).
@@ -746,10 +794,11 @@ export class ShowcaseService {
 
     const id = this.newId()
     const { thread, deduped } = await this.threads.createShowcaseThread({
+      learningAuthority: current.authority,
       id,
       channelId: channel.id,
       authorId: actor.userId,
-      ...(adultIdentity ? { authorAccountId: actor.accountId } : {}),
+      authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
       authorPublic: adultIdentity?.publicEnabled ?? actor.profilePublic,
       title,
@@ -759,12 +808,12 @@ export class ShowcaseService {
       playId: null,
       coursePublication: {
         userId: actor.userId,
-        accountId: actor.accountId,
+        accountId: publicationAccountId,
         courseId: elig.courseId,
         audience: elig.audience,
       },
       idempotencyKey,
-      now: this.clock(),
+      now: new Date(current.assertCurrent()),
     })
     // Nível do aluno: avisa o members que este curso foi publicado no Mural (best-effort,
     // idempotente por user+curso; nunca derruba a publicação). Notifica mesmo no deduped —
@@ -775,7 +824,7 @@ export class ShowcaseService {
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
     void this.members.notifyShowcasePublished({
       userId: actor.userId,
-      accountId: actor.accountId,
+      accountId: publicationAccountId,
       courseId: elig.courseId,
       audience: elig.audience,
     })
@@ -926,7 +975,9 @@ export class ShowcaseService {
     cmd = structuredClone(cmd)
     if (cmd.publisher.authorId !== actor.userId || cmd.publisher.accountId !== actor.accountId)
       throw new PostingNotAllowedError('Autor da publicação divergente')
+    this.assertLearningActor(actor)
     const elig = await this.members.getShowcaseEligibility({
+      actor: actor.learningActor,
       userId: actor.userId,
       accountId: actor.accountId,
       lessonId: cmd.lessonId,
@@ -938,6 +989,16 @@ export class ShowcaseService {
     if (!elig.eligible) throw new PostingNotAllowedError('Projeto não elegível para o Mural')
     if (cmd.publisher.audience !== elig.audience)
       throw new PostingNotAllowedError('Audiência da publicação divergente')
+    if (!elig.authority) throw new AccessUnavailableError()
+    const current = captureLearningPublicationAuthority(
+      elig.authority,
+      { authorId: actor.userId, accountId: actor.accountId, courseId: elig.courseId },
+      this.clock,
+    )
+    const publicationAccountId =
+      current.source.identity.kind === 'learner_profile'
+        ? current.source.identity.creatorAccountSnapshotId
+        : current.source.identity.accountId
 
     // Destino (lote 17): o Mural dos Criadores (com a guarda dele) ou o mural da instituição pelo
     // vínculo. A elegibilidade da aula vale para qualquer mural.
@@ -970,10 +1031,11 @@ export class ShowcaseService {
 
     const id = this.newId()
     const candidate: CreateShowcaseThreadInput = {
+      learningAuthority: current.authority,
       id,
       channelId: channel.id,
       authorId: actor.userId,
-      ...(adultIdentity ? { authorAccountId: actor.accountId } : {}),
+      authorAccountId: publicationAccountId,
       authorDisplayName: displayName,
       authorPublic: adultIdentity?.publicEnabled ?? actor.profilePublic,
       title,
@@ -984,18 +1046,19 @@ export class ShowcaseService {
       studioMeta: sanitizeStudioMeta(cmd.studioMeta),
       coursePublication: {
         userId: actor.userId,
-        accountId: actor.accountId,
+        accountId: publicationAccountId,
         courseId: elig.courseId,
         audience: elig.audience,
       },
       idempotencyKey,
       showcaseSourceKey: this.lessonSourceKey(actor, elig.courseId, elig.chain ?? cmd.blockId),
       authorGrade: destination.authorGrade,
-      now: this.clock(),
+      now: new Date(current.assertCurrent()),
     }
     const sourceKey = candidate.showcaseSourceKey as string
     if (mode === 'update')
       return this.applyUpdate(actor, sourceKey, {
+        learningAuthority: current.authority,
         expectedChannelId: channel.id,
         playId: cmd.playId,
         title,
@@ -1007,7 +1070,9 @@ export class ShowcaseService {
     if (prepare) {
       const existing = await this.existingSource(actor, sourceKey, {
         context: this.lessonContext(cmd.lessonId, cmd.blockId),
+        learningAuthority: current.authority,
       })
+      current.assertCurrent()
       if (existing) return existing
     }
     const reservation = this.reservationInput(
@@ -1036,7 +1101,7 @@ export class ShowcaseService {
     // grava em background (idempotente) e a UI o reflete na próxima leitura. NUNCA lança.
     void this.members.notifyShowcasePublished({
       userId: actor.userId,
-      accountId: actor.accountId,
+      accountId: publicationAccountId,
       courseId: elig.courseId,
       audience: elig.audience,
     })

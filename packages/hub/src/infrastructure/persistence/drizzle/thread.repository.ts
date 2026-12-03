@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { canonicalJson } from '@sistemazero/core/creations'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
 import { and, asc, desc, eq, gte, inArray, lt, max, or, type SQL, sql } from 'drizzle-orm'
 import {
@@ -23,9 +24,14 @@ import type {
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../../domain/ports/thread-repository.port'
+import {
+  captureLearningPublicationAuthority,
+  type LearningPublicationAuthority,
+} from '../../../domain/showcase/learning-publication-authority'
 import { COMMENT_HIDDEN_BY_MOVE, type Comment, type Thread } from '../../../domain/thread/thread'
 import { contentScopeMatches, lockContentThread, lockStudioAccount } from './content-lock'
 import type { Database } from './db'
+import { assertLearningSubjectOpen, lockLearningSubject } from './learning-subject-lock'
 
 export { lockStudioAccount } from './content-lock'
 
@@ -133,7 +139,33 @@ function commentVisibility(opts: { viewerId: string; includeAllPending: boolean 
 }
 
 export class DrizzleThreadRepository implements ThreadRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  private publicationTransaction<T>(
+    authority: LearningPublicationAuthority | undefined,
+    expected: { authorId: string; accountId?: string; courseId?: string },
+    work: (tx: Transaction) => Promise<T>,
+  ): Promise<T> {
+    const current = authority
+      ? captureLearningPublicationAuthority(authority, expected, this.clock)
+      : null
+    return this.db.transaction(async (tx) => {
+      current?.assertCurrent()
+      if (current) {
+        await lockLearningSubject(tx, current.source.identity)
+        current.assertCurrent()
+        await assertLearningSubjectOpen(tx, current.source.identity)
+        current.assertCurrent()
+      }
+      const result = await work(tx)
+      // Inclui a espera por locks e todos os efeitos: expirar aqui desfaz a TX inteira.
+      current?.assertCurrent()
+      return result
+    })
+  }
 
   async createThread(input: CreateThreadInput): Promise<Thread> {
     try {
@@ -187,12 +219,37 @@ export class DrizzleThreadRepository implements ThreadRepository {
   async createShowcaseThread(
     input: CreateShowcaseThreadInput,
   ): Promise<{ thread: Thread; deduped: boolean }> {
-    return this.db.transaction(async (tx) => {
-      return this.createShowcaseInTransaction(tx, input)
-    })
+    input = structuredClone(input)
+    return this.publicationTransaction(
+      input.learningAuthority,
+      { authorId: input.authorId, courseId: input.coursePublication?.courseId },
+      async (tx) => {
+        return this.createShowcaseInTransaction(tx, input)
+      },
+    )
   }
 
   private async createShowcaseInTransaction(tx: Transaction, input: CreateShowcaseThreadInput) {
+    if (input.learningAuthority) {
+      const source = input.learningAuthority.source,
+        identity = source.identity,
+        origin =
+          identity.kind === 'learner_profile'
+            ? identity.creatorAccountSnapshotId
+            : identity.accountId,
+        publication = input.coursePublication
+      if (
+        input.authorAccountId !== origin ||
+        !publication ||
+        publication.userId !== input.authorId ||
+        publication.accountId !== origin ||
+        publication.courseId !== source.payload.courseId ||
+        publication.audience !== source.payload.audience
+      )
+        throw new PostingNotAllowedError(
+          'A origem da publicação não corresponde ao projeto conferido.',
+        )
+    }
     // O post novo passa a representar o projeto: quem tinha a chave vira post comum
     // ("Publicar como jogo novo", ou duas primeiras publicações em corrida).
     if (input.showcaseSourceKey) {
@@ -267,126 +324,130 @@ export class DrizzleThreadRepository implements ThreadRepository {
   async prepareStudioPublication(input: StudioReservationInput): Promise<StudioReservationOutcome> {
     const captured = structuredClone(input)
     try {
-      return await this.db.transaction(async (tx) => {
-        await assertStudioAccount(tx, captured.accountId)
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`hub-studio-key:${captured.idempotencyKey}`}, 0))`,
-        )
-        const [saved] = await tx
-          .select()
-          .from(studioPublicationReservations)
-          .where(
-            or(
-              eq(studioPublicationReservations.scopeKey, captured.scopeKey),
-              eq(studioPublicationReservations.idempotencyKey, captured.idempotencyKey),
-            ),
+      return await this.publicationTransaction(
+        captured.learningAuthority,
+        { authorId: captured.authorId, accountId: captured.accountId },
+        async (tx) => {
+          await assertStudioAccount(tx, captured.accountId)
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended(${`hub-studio-key:${captured.idempotencyKey}`}, 0))`,
           )
-          .for('update')
-        if (saved) {
-          if (
-            saved.authorId !== captured.authorId ||
-            (saved.accountId !== null && saved.accountId !== captured.accountId) ||
-            saved.audience !== captured.audience
-          )
-            throw new PostingNotAllowedError('Reserva pertence a outro autor')
-          if (saved.phase !== 'reserved') {
-            const [thread] = saved.threadId
-              ? await tx.select().from(threads).where(eq(threads.id, saved.threadId)).limit(1)
-              : []
-            if (
-              saved.phase === 'retired' ||
-              !thread ||
-              thread.status === 'deleted' ||
-              thread.status === 'rejected'
+          const [saved] = await tx
+            .select()
+            .from(studioPublicationReservations)
+            .where(
+              or(
+                eq(studioPublicationReservations.scopeKey, captured.scopeKey),
+                eq(studioPublicationReservations.idempotencyKey, captured.idempotencyKey),
+              ),
             )
-              return {
-                state: 'retired',
-                playId: saved.playId,
-                thread: thread ? toThread(thread) : null,
-              }
-            return { state: 'finalized', thread: toThread(thread), deduped: true }
+            .for('update')
+          if (saved) {
+            if (
+              saved.authorId !== captured.authorId ||
+              (saved.accountId !== null && saved.accountId !== captured.accountId) ||
+              saved.audience !== captured.audience
+            )
+              throw new PostingNotAllowedError('Reserva pertence a outro autor')
+            if (saved.phase !== 'reserved') {
+              const [thread] = saved.threadId
+                ? await tx.select().from(threads).where(eq(threads.id, saved.threadId)).limit(1)
+                : []
+              if (
+                saved.phase === 'retired' ||
+                !thread ||
+                thread.status === 'deleted' ||
+                thread.status === 'rejected'
+              )
+                return {
+                  state: 'retired',
+                  playId: saved.playId,
+                  thread: thread ? toThread(thread) : null,
+                }
+              return { state: 'finalized', thread: toThread(thread), deduped: true }
+            }
+            if (
+              saved.scopeKey !== captured.scopeKey ||
+              saved.idempotencyKey !== captured.idempotencyKey ||
+              saved.semanticHash !== captured.semanticHash ||
+              saved.snapshotHash !== captured.snapshotHash ||
+              saved.context !== captured.context ||
+              (captured.livePlayId && saved.playId !== captured.livePlayId)
+            )
+              throw new ConcurrencyConflictError()
+            return {
+              state: 'reserved',
+              reservationId: saved.id,
+              playId: saved.playId,
+              snapshotHash: captured.snapshotHash,
+            }
           }
-          if (
-            saved.scopeKey !== captured.scopeKey ||
-            saved.idempotencyKey !== captured.idempotencyKey ||
-            saved.semanticHash !== captured.semanticHash ||
-            saved.snapshotHash !== captured.snapshotHash ||
-            saved.context !== captured.context ||
-            (captured.livePlayId && saved.playId !== captured.livePlayId)
+          // Existing posts are references only; they are not evidence of artifact ownership.
+          const [existing] = await tx
+            .select()
+            .from(threads)
+            .where(eq(threads.showcaseIdempotencyKey, captured.idempotencyKey))
+            .limit(1)
+          if (existing) {
+            if (existing.authorId !== captured.authorId)
+              throw new PostingNotAllowedError('Autor divergente')
+            if (!existing.playId) throw new ConcurrencyConflictError()
+            const retired = existing.status === 'deleted' || existing.status === 'rejected'
+            await tx.insert(studioPublicationReservations).values({
+              id: captured.id,
+              idempotencyKey: captured.idempotencyKey,
+              playId: existing.playId,
+              authorId: captured.authorId,
+              accountId: null,
+              audience: captured.audience,
+              phase: retired ? 'retired' : 'finalized',
+              threadId: existing.id,
+              createdAt: captured.now,
+              updatedAt: captured.now,
+            })
+            return retired
+              ? { state: 'retired', playId: existing.playId, thread: toThread(existing) }
+              : { state: 'finalized', thread: toThread(existing), deduped: true }
+          }
+          const playId = captured.livePlayId ?? randomUUID()
+          // Live IDs come from a signed Members claim, but cannot alias another post/reservation.
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended(${`hub-studio-play:${playId}`}, 0))`,
           )
-            throw new ConcurrencyConflictError()
-          return {
-            state: 'reserved',
-            reservationId: saved.id,
-            playId: saved.playId,
-            snapshotHash: captured.snapshotHash,
-          }
-        }
-        // Existing posts are references only; they are not evidence of artifact ownership.
-        const [existing] = await tx
-          .select()
-          .from(threads)
-          .where(eq(threads.showcaseIdempotencyKey, captured.idempotencyKey))
-          .limit(1)
-        if (existing) {
-          if (existing.authorId !== captured.authorId)
-            throw new PostingNotAllowedError('Autor divergente')
-          if (!existing.playId) throw new ConcurrencyConflictError()
-          const retired = existing.status === 'deleted' || existing.status === 'rejected'
+          const [playThread] = await tx
+            .select({ id: threads.id })
+            .from(threads)
+            .where(eq(threads.playId, playId))
+            .limit(1)
+          const [playReservation] = await tx
+            .select({ id: studioPublicationReservations.id })
+            .from(studioPublicationReservations)
+            .where(eq(studioPublicationReservations.playId, playId))
+            .limit(1)
+          if (playThread || playReservation) throw new ConcurrencyConflictError()
           await tx.insert(studioPublicationReservations).values({
             id: captured.id,
+            scopeKey: captured.scopeKey,
             idempotencyKey: captured.idempotencyKey,
-            playId: existing.playId,
+            playId,
             authorId: captured.authorId,
-            accountId: null,
+            accountId: captured.accountId,
             audience: captured.audience,
-            phase: retired ? 'retired' : 'finalized',
-            threadId: existing.id,
+            context: captured.context,
+            semanticHash: captured.semanticHash,
+            snapshotHash: captured.snapshotHash,
+            phase: 'reserved',
             createdAt: captured.now,
             updatedAt: captured.now,
           })
-          return retired
-            ? { state: 'retired', playId: existing.playId, thread: toThread(existing) }
-            : { state: 'finalized', thread: toThread(existing), deduped: true }
-        }
-        const playId = captured.livePlayId ?? randomUUID()
-        // Live IDs come from a signed Members claim, but cannot alias another post/reservation.
-        await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended(${`hub-studio-play:${playId}`}, 0))`,
-        )
-        const [playThread] = await tx
-          .select({ id: threads.id })
-          .from(threads)
-          .where(eq(threads.playId, playId))
-          .limit(1)
-        const [playReservation] = await tx
-          .select({ id: studioPublicationReservations.id })
-          .from(studioPublicationReservations)
-          .where(eq(studioPublicationReservations.playId, playId))
-          .limit(1)
-        if (playThread || playReservation) throw new ConcurrencyConflictError()
-        await tx.insert(studioPublicationReservations).values({
-          id: captured.id,
-          scopeKey: captured.scopeKey,
-          idempotencyKey: captured.idempotencyKey,
-          playId,
-          authorId: captured.authorId,
-          accountId: captured.accountId,
-          audience: captured.audience,
-          context: captured.context,
-          semanticHash: captured.semanticHash,
-          snapshotHash: captured.snapshotHash,
-          phase: 'reserved',
-          createdAt: captured.now,
-          updatedAt: captured.now,
-        })
-        return {
-          state: 'reserved',
-          reservationId: captured.id,
-          playId,
-          snapshotHash: captured.snapshotHash,
-        }
-      })
+          return {
+            state: 'reserved',
+            reservationId: captured.id,
+            playId,
+            snapshotHash: captured.snapshotHash,
+          }
+        },
+      )
     } catch (error) {
       if (isUniqueViolation(error)) throw new ConcurrencyConflictError()
       throw error
@@ -400,54 +461,67 @@ export class DrizzleThreadRepository implements ThreadRepository {
   ) {
     const captured = structuredClone(input),
       candidate = structuredClone(thread)
-    return this.db.transaction(async (tx) => {
-      await assertStudioAccount(tx, captured.accountId)
-      const [saved] = await tx
-        .select()
-        .from(studioPublicationReservations)
-        .where(eq(studioPublicationReservations.id, reservationId))
-        .for('update')
-      if (
-        !saved ||
-        saved.authorId !== captured.authorId ||
-        saved.accountId !== captured.accountId ||
-        saved.audience !== captured.audience
-      )
-        throw new PostingNotAllowedError('Reserva inválida')
-      if (
-        saved.scopeKey !== captured.scopeKey ||
-        saved.idempotencyKey !== captured.idempotencyKey ||
-        saved.semanticHash !== captured.semanticHash ||
-        saved.snapshotHash !== captured.snapshotHash ||
-        saved.context !== captured.context ||
-        saved.playId !== candidate.playId
-      )
-        throw new ConcurrencyConflictError()
-      if (saved.phase !== 'reserved') {
-        const [existing] = saved.threadId
-          ? await tx.select().from(threads).where(eq(threads.id, saved.threadId)).limit(1)
-          : []
-        if (!existing) throw new ConcurrencyConflictError()
-        return { thread: toThread(existing), deduped: true }
-      }
-      const result = await this.createShowcaseInTransaction(tx, candidate)
-      if (result.thread.playId !== saved.playId) throw new ConcurrencyConflictError()
-      for (const event of candidate.studioEvents ?? [])
+    return this.publicationTransaction(
+      captured.learningAuthority,
+      {
+        authorId: captured.authorId,
+        accountId: captured.accountId,
+        courseId: candidate.coursePublication?.courseId,
+      },
+      async (tx) => {
+        if (
+          canonicalJson(captured.learningAuthority ?? null) !==
+          canonicalJson(candidate.learningAuthority ?? null)
+        )
+          throw new ConcurrencyConflictError()
+        await assertStudioAccount(tx, captured.accountId)
+        const [saved] = await tx
+          .select()
+          .from(studioPublicationReservations)
+          .where(eq(studioPublicationReservations.id, reservationId))
+          .for('update')
+        if (
+          !saved ||
+          saved.authorId !== captured.authorId ||
+          saved.accountId !== captured.accountId ||
+          saved.audience !== captured.audience
+        )
+          throw new PostingNotAllowedError('Reserva inválida')
+        if (
+          saved.scopeKey !== captured.scopeKey ||
+          saved.idempotencyKey !== captured.idempotencyKey ||
+          saved.semanticHash !== captured.semanticHash ||
+          saved.snapshotHash !== captured.snapshotHash ||
+          saved.context !== captured.context ||
+          saved.playId !== candidate.playId
+        )
+          throw new ConcurrencyConflictError()
+        if (saved.phase !== 'reserved') {
+          const [existing] = saved.threadId
+            ? await tx.select().from(threads).where(eq(threads.id, saved.threadId)).limit(1)
+            : []
+          if (!existing) throw new ConcurrencyConflictError()
+          return { thread: toThread(existing), deduped: true }
+        }
+        const result = await this.createShowcaseInTransaction(tx, candidate)
+        if (result.thread.playId !== saved.playId) throw new ConcurrencyConflictError()
+        for (const event of candidate.studioEvents ?? [])
+          await tx
+            .insert(studioPublicationEvents)
+            .values({
+              eventId: `studio:${result.thread.id}:${event.kind}`,
+              threadId: result.thread.id,
+              event: studioPublicationEventAt(event, result.thread.createdAt.toISOString()),
+              nextAttemptAt: captured.now,
+            })
+            .onConflictDoNothing()
         await tx
-          .insert(studioPublicationEvents)
-          .values({
-            eventId: `studio:${result.thread.id}:${event.kind}`,
-            threadId: result.thread.id,
-            event: studioPublicationEventAt(event, result.thread.createdAt.toISOString()),
-            nextAttemptAt: captured.now,
-          })
-          .onConflictDoNothing()
-      await tx
-        .update(studioPublicationReservations)
-        .set({ phase: 'finalized', threadId: result.thread.id, updatedAt: captured.now })
-        .where(eq(studioPublicationReservations.id, saved.id))
-      return result
-    })
+          .update(studioPublicationReservations)
+          .set({ phase: 'finalized', threadId: result.thread.id, updatedAt: captured.now })
+          .where(eq(studioPublicationReservations.id, saved.id))
+        return result
+      },
+    )
   }
 
   async hasVisibleShowcasePlayId(
@@ -827,22 +901,25 @@ export class DrizzleThreadRepository implements ThreadRepository {
     authorId: string,
     playId: string,
     sourceKey: string,
+    learningAuthority?: LearningPublicationAuthority,
   ): Promise<Thread | null> {
     try {
-      const [row] = await this.db
-        .update(threads)
-        .set({ showcaseSourceKey: sourceKey })
-        .where(
-          and(
-            eq(threads.authorId, authorId),
-            eq(threads.playId, playId),
-            eq(threads.isShowcase, true),
-            inArray(threads.status, LINKABLE_STATUSES),
-            sql`${threads.showcaseSourceKey} is null`,
-          ),
-        )
-        .returning()
-      return row ? toThread(row) : null
+      return await this.publicationTransaction(learningAuthority, { authorId }, async (tx) => {
+        const [row] = await tx
+          .update(threads)
+          .set({ showcaseSourceKey: sourceKey })
+          .where(
+            and(
+              eq(threads.authorId, authorId),
+              eq(threads.playId, playId),
+              eq(threads.isShowcase, true),
+              inArray(threads.status, LINKABLE_STATUSES),
+              sql`${threads.showcaseSourceKey} is null`,
+            ),
+          )
+          .returning()
+        return row ? toThread(row) : null
+      })
     } catch (error) {
       // Outro post já representa o projeto (corrida): ele vence, este fica como está.
       if (isUniqueViolation(error)) return this.findShowcaseBySourceKey(sourceKey)
@@ -872,39 +949,48 @@ export class DrizzleThreadRepository implements ThreadRepository {
   async updateShowcaseThread(
     input: UpdateShowcaseThreadInput,
   ): Promise<{ thread: Thread; previousCoverUrl: string | null } | null> {
-    return this.db.transaction(async (tx) => {
-      const [current] = await tx
-        .select()
-        .from(threads)
-        .where(
-          and(
-            eq(threads.showcaseSourceKey, input.sourceKey),
-            eq(threads.authorId, input.authorId),
-            eq(threads.playId, input.playId),
-            eq(threads.channelId, input.expectedChannelId),
-            eq(threads.isShowcase, true),
-            inArray(threads.status, LINKABLE_STATUSES),
-          ),
-        )
-        .for('update')
-        .limit(1)
-      if (!current) return null
-      const set: Partial<typeof threads.$inferInsert> = {
-        body: input.body,
-        studioMeta: input.studioMeta,
-        gameUpdatedAt: input.now,
-        version: current.version + 1,
-      }
-      if (input.title) set.title = input.title
-      if (input.coverImageUrl) set.coverImageUrl = input.coverImageUrl
-      const [row] = await tx.update(threads).set(set).where(eq(threads.id, current.id)).returning()
-      if (!row) return null
-      const replaced =
-        input.coverImageUrl && current.coverImageUrl !== input.coverImageUrl
-          ? current.coverImageUrl
-          : null
-      return { thread: toThread(row), previousCoverUrl: replaced }
-    })
+    input = structuredClone(input)
+    return this.publicationTransaction(
+      input.learningAuthority,
+      { authorId: input.authorId },
+      async (tx) => {
+        const [current] = await tx
+          .select()
+          .from(threads)
+          .where(
+            and(
+              eq(threads.showcaseSourceKey, input.sourceKey),
+              eq(threads.authorId, input.authorId),
+              eq(threads.playId, input.playId),
+              eq(threads.channelId, input.expectedChannelId),
+              eq(threads.isShowcase, true),
+              inArray(threads.status, LINKABLE_STATUSES),
+            ),
+          )
+          .for('update')
+          .limit(1)
+        if (!current) return null
+        const set: Partial<typeof threads.$inferInsert> = {
+          body: input.body,
+          studioMeta: input.studioMeta,
+          gameUpdatedAt: input.now,
+          version: current.version + 1,
+        }
+        if (input.title) set.title = input.title
+        if (input.coverImageUrl) set.coverImageUrl = input.coverImageUrl
+        const [row] = await tx
+          .update(threads)
+          .set(set)
+          .where(eq(threads.id, current.id))
+          .returning()
+        if (!row) return null
+        const replaced =
+          input.coverImageUrl && current.coverImageUrl !== input.coverImageUrl
+            ? current.coverImageUrl
+            : null
+        return { thread: toThread(row), previousCoverUrl: replaced }
+      },
+    )
   }
 
   async touchShowcaseGame(authorId: string, playId: string, now: Date): Promise<boolean> {

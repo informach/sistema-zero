@@ -30,6 +30,15 @@ export async function readConversationSourceControl(tx: ConversationHistoryTrans
   if (!state) throw new ConversationSourceUnavailableError()
   return state
 }
+
+/** Runtime-only gate, retained through the effect; imports have their separate frozen-purpose gate. */
+export async function assertCanonicalConversationSource(tx: ConversationHistoryTransaction) {
+  await lockConversationSource(tx, false)
+  const [state] = await tx.select().from(conversationSourceControls).where(eq(conversationSourceControls.source, CONVERSATION_SOURCE))
+  if (!state || state.mode !== 'canonical' || state.version < 2 || state.operationId === null)
+    throw new ConversationSourceUnavailableError()
+  return state
+}
 /** Importer acquires accounts first, then this source lock, and retains it until commit. */
 export async function lockFrozenConversationSource(
   tx: ConversationHistoryTransaction,

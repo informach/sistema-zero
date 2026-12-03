@@ -21,6 +21,7 @@ export async function readCreationDraftStateRows(
       fingerprint: creations.contentFingerprint,
       syncedAt: creations.syncedAt,
       accountId: creations.accountId,
+      formatVersion: creations.formatVersion,
     })
     .from(creations)
     .where(

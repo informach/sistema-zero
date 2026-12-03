@@ -16,6 +16,7 @@ import {
   type AdultRemovalPeerRepository,
 } from '../../../domain/account-removal/adult-removal'
 import type { Database } from './db'
+import { lockLearningSubject } from './learning-subject-lock'
 import {
   adultRemovalPeerReceipts,
   appeals,
@@ -100,6 +101,9 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`adult-removal-peer:${command.operationId}`},0))`,
       )
+      // Mesmo protocolo dos escritores nativos: sujeito antes de reserva/conteúdo.
+      await lockLearningSubject(tx, command.target)
+      assertPurposeCurrent()
       const [previous] = await tx
         .select()
         .from(adultRemovalPeerReceipts)

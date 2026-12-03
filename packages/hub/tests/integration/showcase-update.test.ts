@@ -46,7 +46,12 @@ async function seedMural(ctx: Ctx) {
 }
 
 const child = (id: string) =>
-  studentHeaders(id, { 'x-internal-token': INTERNAL, 'x-auth-profile-name': 'Sofia' })
+  studentHeaders(id, {
+    'x-internal-token': INTERNAL,
+    'x-auth-kids-context': 'student',
+    'x-auth-account-id': id,
+    'x-auth-profile-name': 'Sofia',
+  })
 
 const standaloneBody = (over: Record<string, unknown> = {}) => ({
   spaceSlug: 'mural-dos-criadores',

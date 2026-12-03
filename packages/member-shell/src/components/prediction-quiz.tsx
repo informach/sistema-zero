@@ -3,8 +3,9 @@ import { gradeLearningQuiz, isManifestQuiz } from '@sistemazero/core/learning'
 import { falaDaExplicacaoDoQuiz, falaDaQuestaoDoQuiz } from '@sistemazero/core/learning/scene'
 import { ArrowRight, Check, CheckCircle2, Hand, Play, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { apiSend } from '../lib/api'
+import { type ApiError, apiSend } from '../lib/api'
 import { renderInline, renderMarkdown } from '../lib/markdown'
+import { PendingLearningOperation } from '../lib/pending-learning-operation'
 import type {
   QuizAttemptResultView,
   QuizBlock,
@@ -32,6 +33,7 @@ import { ZappyOuvirButton } from './zappy-ouvir-button'
 /** Same radio-card recipe as KidsQuiz; the approved prediction flow needs immediate feedback. */
 export function PredictionQuiz(props: {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   quizState: QuizStateView | null
 }) {
@@ -45,15 +47,18 @@ export function PredictionQuiz(props: {
 }
 function PredictionQuizSession({
   blockId,
+  blockRevision,
   content,
   quizState,
 }: {
   blockId: string
+  blockRevision?: string
   content: QuizBlock
   quizState: QuizStateView | null
 }) {
   const player = useLessonPlayer()
   const rehearsal = useLessonPreview()
+  const operation = useRef(new PendingLearningOperation())
   const questions = content.questions
   const [answers, setAnswers] = useState<Record<string, string[]>>({})
   const [feedback, setFeedback] = useState<QuizQuestionResultView | null>(null)
@@ -74,11 +79,19 @@ function PredictionQuizSession({
       )
     }
     if (!player) throw Error('Abra esta revisão pela aula.')
-    return apiSend<QuizAttemptResultView>(
+    const command = operation.current.capture(`${player.viewerId}:${player.lessonId}:${blockId}`, {
+      revision: blockRevision,
+      answers: body,
+      ...(questionId ? { questionId } : {}),
+    })
+    const result = await apiSend<QuizAttemptResultView>(
       `/api/members/lessons/${encodeURIComponent(player.lessonId)}/blocks/${encodeURIComponent(blockId)}/quiz-attempts`,
       'POST',
-      { answers: body, ...(questionId ? { questionId } : {}) },
+      command,
+      { 'x-sz-viewer': player.viewerId ?? '' },
     )
+    operation.current.confirmed(command.operationId)
+    return result
   }
   async function reveal() {
     if (!selected || busy || !question) return
@@ -92,8 +105,12 @@ function PredictionQuizSession({
       setAnswers(nextAnswers)
       saveDraft(nextAnswers, index, selected)
       setFeedback(correction)
-    } catch {
-      setError('Não foi possível conferir a resposta. Tente de novo.')
+    } catch (error) {
+      setError(
+        (error as ApiError)?.code === 'LEARNING_CONFLICT'
+          ? 'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.'
+          : 'Não foi possível conferir a resposta. Tente de novo.',
+      )
     } finally {
       setBusy(false)
     }
@@ -116,8 +133,12 @@ function PredictionQuizSession({
       else player?.refreshAfterQuiz?.()
       setIndex(questions.length)
       setFocusRevision((v) => v + 1)
-    } catch {
-      setError('Não foi possível concluir a revisão. Tente de novo.')
+    } catch (error) {
+      setError(
+        (error as ApiError)?.code === 'LEARNING_CONFLICT'
+          ? 'Esta revisão mudou. Atualize a página e inicie uma nova tentativa com as perguntas atuais.'
+          : 'Não foi possível concluir a revisão. Tente de novo.',
+      )
     } finally {
       setBusy(false)
     }

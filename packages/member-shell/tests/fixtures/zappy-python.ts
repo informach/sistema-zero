@@ -10,7 +10,6 @@ import type {
 } from '@sistemazero/core/studio/runtime-catalog'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { AuthorizeLessonRuntimeService } from '../../../members/src/application/studio/authorize-lesson-runtime.service'
-import { AuthorizePythonAnalysisService } from '../../../members/src/application/studio/authorize-python-analysis.service'
 import { studioLessonBaseline } from '../../../members/src/domain/studio/lesson-baseline'
 import { createStudioRuntimeHosts } from '../../../members/src/domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from '../../../members/src/domain/studio/runtime-policy'
@@ -121,12 +120,10 @@ export async function pythonZappyFixture(
     onGamification: () => {},
     mutate: (value: unknown): unknown => value,
   }
-  const service = new AuthorizePythonAnalysisService({
-    lesson: new AuthorizeLessonRuntimeService(
-      { execute: async () => ({ ...baseline, bound: state.allowed, readOnly: false }) },
-      policy,
-    ),
-  })
+  const service = new AuthorizeLessonRuntimeService(
+    { execute: async () => ({ ...baseline, bound: state.allowed, readOnly: false }) },
+    policy,
+  )
   const subject = studioRuntimeSubject(project)
   const authorization = StudioPythonAnalysisAuthorizationSchema.parse({
     operation: 'analyze',
@@ -178,7 +175,8 @@ export async function pythonZappyFixture(
                 privileged: false,
                 readOnly: false,
               },
-              value,
+              { lessonId, blockId },
+              { ...value, baselineId: baseline.id },
             ),
           ),
         }

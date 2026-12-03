@@ -498,7 +498,7 @@ describe('learning activities and sections', () => {
           `/admin/lessons/${ctx.lessonId}/learning-report?userId=${USER}&accountId=${USER}`,
         )
       ).status,
-    ).toBe(401)
+    ).toBe(404)
   })
 
   test('section authoring preserves IDs, checks coverage, and detects a stale edit', async () => {

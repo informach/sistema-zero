@@ -71,6 +71,8 @@ import {
   LEARNING_HISTORY_DECISIONS_PATH,
   learningHistoryAdminRoutes,
 } from './routes/learning-history-admin.routes'
+import { conversationHistoryAdminRoutes } from './routes/conversation-history-admin.routes'
+import { canonicalConversationRoutes } from './routes/canonical-conversation.routes'
 import { type LessonSetsRoutesDeps, lessonSetsRoutes } from './routes/lesson-sets.routes'
 import { type LiveRoutesDeps, liveRoutes } from './routes/live.routes'
 import { type LiveCourseRoutesDeps, liveCourseRoutes } from './routes/live-course.routes'
@@ -83,10 +85,6 @@ import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
 import { pintaCausalRoutes } from './routes/pinta-causal.routes'
 import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
-import {
-  type PintaRecoveryHelpRoutesDeps,
-  pintaRecoveryHelpRoutes,
-} from './routes/pinta-recovery-help.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
 import { scholarshipRoutes } from './routes/scholarship.routes'
 import { studioAiAccountRoutes } from './routes/studio-ai-account.routes'
@@ -113,6 +111,8 @@ export interface HttpDeps {
   scholarships?: Parameters<typeof scholarshipRoutes>[0]
   supportRouting?: Parameters<typeof supportRoutingRoutes>[0]
   learningHistory?: Parameters<typeof learningHistoryAdminRoutes>[0]
+  conversationHistory?: Parameters<typeof conversationHistoryAdminRoutes>[0]
+  conversations?: Parameters<typeof canonicalConversationRoutes>[0]
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
@@ -161,7 +161,6 @@ export interface HttpDeps {
   coursePromotionSource?: Parameters<typeof coursePromotionSourceRoutes>[0]
   internal: InternalRoutesDeps
   /** Ajuda do Pinta: o aluno abre a conversa de recuperação de desenhos (S2S do member-shell). */
-  pintaRecoveryHelp?: PintaRecoveryHelpRoutesDeps
   /** "Como fazer": a biblioteca de ajuda do Kids (leitura da criança + autoria do admin). */
   help: HelpRoutesDeps
   adultHelp?: HelpRoutesDeps
@@ -399,6 +398,8 @@ export function createServer(deps: HttpDeps) {
   app.use(
     studioPythonAnalysisRoutes({
       service: deps.pythonAnalysis,
+      lesson: deps.members.execution,
+      learnerSubject: deps.members.learnerSubject,
       internalToken: deps.env.INTERNAL_API_TOKEN,
     }),
   )
@@ -438,7 +439,6 @@ export function createServer(deps: HttpDeps) {
   app.use(contentRoutes(deps.content))
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))
-  app.use(deps.pintaRecoveryHelp ? pintaRecoveryHelpRoutes(deps.pintaRecoveryHelp) : new Elysia())
   app.use(deps.arquipelagoCoins ? arquipelagoCoinsRoutes(deps.arquipelagoCoins) : new Elysia())
   app.use(
     deps.arquipelagoInternal ? arquipelagoInternalRoutes(deps.arquipelagoInternal) : new Elysia(),
@@ -468,6 +468,8 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.learningHistory ? learningHistoryAdminRoutes(deps.learningHistory) : new Elysia())
+  app.use(deps.conversationHistory ? conversationHistoryAdminRoutes(deps.conversationHistory) : new Elysia())
+  app.use(deps.conversations ? canonicalConversationRoutes(deps.conversations) : new Elysia())
   app.use(
     deps.activityLibraryAdmin
       ? activityLibraryAdminRoutes(deps.activityLibraryAdmin)

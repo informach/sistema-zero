@@ -1,57 +1,52 @@
-import { Elysia, t } from 'elysia'
-import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
-import { MAX_SUBMISSION_MESSAGE_CHARS } from '../../../domain/course/lesson-block'
-import {
-  assertInternalCaller,
-  assertMemberShellConsumer,
-  isPrivilegedActor,
-  resolveAccountId,
-  resolveUserId,
-} from '../auth'
+import { UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
+import { Elysia } from 'elysia'
+import { z } from 'zod'
+import type { LearningGalleryExecution } from '../../../application/learning/learning-gallery-execution'
+import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
+import type { LearnerSubjectFactory } from '../learner-subject'
+import { learningExecutionRequest } from '../learning-execution-request'
 
-const Id = t.String({ format: 'uuid' })
-const Params = t.Object({ lessonId: Id, blockId: Id })
-const Input = t.Object({
-  requestId: Id,
-  revision: t.String({ minLength: 1, maxLength: 32 }),
-  items: t.Array(
-    t.Object({
-      itemId: t.String({ pattern: '^[A-Za-z0-9_-]{1,64}$' }),
-      revision: t.Integer({ minimum: 1 }),
-      /**
-       * Perfil com o Pinta causal: o hash da cabeça confirmada que o seletor mostrou. Declarado
-       * aqui de propósito: o normalize do Elysia apagaria o campo, e a cópia perderia a conferência.
-       */
-      causalSha256: t.Optional(t.String({ pattern: '^[0-9a-f]{64}$' })),
-    }),
-    { minItems: 1, maxItems: 12 },
-  ),
-  /**
-   * Recado OPCIONAL ao professor, o mesmo teto do Estúdio e do Pinta (a coluna é
-   * `varchar(1000)`). Vale no preparo E no commit assinado: o preparo recusa ANTES de o BFF
-   * copiar os trabalhos no armazenamento.
-   */
-  message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
-  /** O recado foi falado e transcrito (voz para texto). Ausente = digitado. */
-  messageSpoken: t.Optional(t.Boolean()),
+const Params = z.strictObject({ lessonId: IdentityUuidSchema, blockId: IdentityUuidSchema })
+const Input = z.strictObject({
+  requestId: IdentityUuidSchema,
+  revision: z.string().min(1).max(32),
+  items: z
+    .array(
+      z.strictObject({
+        itemId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+        revision: z.number().int().positive(),
+        causalSha256: z
+          .string()
+          .regex(/^[a-f0-9]{64}$/)
+          .optional(),
+      }),
+    )
+    .min(1)
+    .max(12),
+  message: z.string().max(1000).optional(),
+  messageSpoken: z.boolean().optional(),
 })
 export function galleryDeliveryRoutes(deps: {
-  gallery: GalleryDeliveryService
+  gallery: LearningGalleryExecution
+  learnerSubject: LearnerSubjectFactory
   internalToken?: string
 }) {
   return new Elysia({ name: 'gallery-delivery' })
-    .onTransform(({ headers }) =>
-      assertInternalCaller(headers['x-internal-token'], deps.internalToken),
-    )
+    .onRequest(({ set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .onTransform(({ headers }) => {
+      if (!deps.internalToken?.trim())
+        throw new UnauthorizedError('Origem interna não configurada.')
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+    })
     .post(
       '/lessons/:lessonId/blocks/:blockId/gallery-prepare',
       ({ headers, params, body, request }) =>
         deps.gallery.prepare(
-          {
-            userId: resolveUserId(headers),
-            accountId: resolveAccountId(headers),
-            privileged: isPrivilegedActor(headers),
-          },
+          learningExecutionRequest(headers, deps.learnerSubject),
           params.lessonId,
           params.blockId,
           body,
@@ -63,6 +58,11 @@ export function galleryDeliveryRoutes(deps: {
       '/internal/lessons/:lessonId/blocks/:blockId/gallery-commit',
       ({ headers, params, body, request }) => {
         assertMemberShellConsumer(headers['x-consumer-id'])
+        if (
+          headers.authorization !== undefined ||
+          Object.keys(headers).some((key) => key.startsWith('x-auth-'))
+        )
+          throw new UnauthorizedError('Use somente a origem privada da entrega.')
         return deps.gallery.commit(
           body.actor,
           params.lessonId,
@@ -74,11 +74,11 @@ export function galleryDeliveryRoutes(deps: {
       },
       {
         params: Params,
-        body: t.Object({
-          actor: t.Object({ userId: Id, accountId: Id, privileged: t.Boolean() }),
+        body: z.strictObject({
+          actor: LearningDeliveryActorSchema,
           input: Input,
-          projectForChecks: t.Unknown(),
-          copyGeneration: Id,
+          projectForChecks: z.unknown(),
+          copyGeneration: IdentityUuidSchema,
         }),
       },
     )

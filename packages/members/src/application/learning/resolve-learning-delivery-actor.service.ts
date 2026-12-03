@@ -1,0 +1,124 @@
+import { ForbiddenError } from '@sistemazero/core/http'
+import { TEAM_ROLES } from '@sistemazero/core/identity'
+import {
+  type LearningDeliveryActor,
+  LearningDeliveryActorSchema,
+  type LearningStorageContext,
+  LearningStorageContextSchema,
+} from '@sistemazero/core/learning-identity'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
+import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-session-authority.port'
+import type { LearningExecutionRequest } from './learning-execution.service'
+import type { ResolveLearnerExecutionService } from './resolve-learner-execution.service'
+
+/** Origem HMAC privada. Cada efeito exige fatos atuais; nunca transforma snapshots em VerifiedActor. */
+export class ResolveLearningDeliveryActorService {
+  constructor(
+    private readonly deps: {
+      learner: Pick<ResolveLearnerExecutionService, 'resolve'>
+      regular: OwnRegularSessionAuthority
+      clock: () => Date
+    },
+  ) {}
+  async resolve(input: LearningDeliveryActor): Promise<LearningExecutionRequest> {
+    const actor = LearningDeliveryActorSchema.parse(input),
+      expiry = Date.parse(actor.sessionExpiresAt)
+    let cached: LearningStorageContext | null = null,
+      key: string | null = null,
+      lastTime = -Infinity,
+      privileged = false
+    const time = () => {
+      const at = this.deps.clock().getTime()
+      if (!Number.isFinite(at) || at < lastTime || at >= expiry)
+        throw new LearningIdentityUnavailableError()
+      lastTime = at
+      return at
+    }
+    const storage = {
+      resolve: async (): Promise<LearningStorageContext> => {
+        const started = time()
+        if (
+          cached?.executionWindow &&
+          Date.parse(cached.executionWindow.validUntil) > started
+        )
+          return cached
+        let next: LearningStorageContext, fingerprint: string
+        if (actor.kind === 'learner_profile') {
+          const scope = await this.deps.learner.resolve(actor.actor)
+          if (
+            scope.actor.userId !== actor.actor.userId ||
+            scope.actor.profileId !== actor.actor.profileId ||
+            scope.actor.sessionId !== actor.actor.sessionId
+          )
+            throw new LearningIdentityUnavailableError()
+          fingerprint = JSON.stringify({
+            identity: scope.identity,
+            actor: scope.actor,
+            version: scope.authorizationVersion,
+            familyId: scope.verifiedActor.familyId,
+          })
+          next = LearningStorageContextSchema.parse({
+            kind: 'learner_profile',
+            scope,
+            executionWindow: {
+              checkedAt: new Date(started).toISOString(),
+              validUntil: new Date(
+                Math.min(expiry, started + 2000, Date.parse(scope.validUntil)),
+              ).toISOString(),
+            },
+          })
+          if (Date.parse(scope.checkedAt) > time()) throw new LearningIdentityUnavailableError()
+        } else {
+          const proof = await this.deps.regular.read({
+            purpose: 'own_regular_session',
+            actor: { userId: actor.accountId, sessionId: actor.sessionId },
+          })
+          if (proof.state !== 'resolved')
+            throw new ForbiddenError('Entre novamente na sua sessão regular.')
+          if (
+            proof.request.actor.userId !== actor.accountId ||
+            proof.request.actor.sessionId !== actor.sessionId ||
+            proof.accountId !== actor.accountId ||
+            Date.parse(proof.checkedAt) > time()
+          )
+            throw new LearningIdentityUnavailableError()
+          privileged = TEAM_ROLES.some((role) => role === proof.role)
+          fingerprint = JSON.stringify({
+            accountId: proof.accountId,
+            role: proof.role,
+            version: proof.userVersion,
+          })
+          next = LearningStorageContextSchema.parse({
+            kind: 'adult_account',
+            accountId: proof.accountId,
+            executionWindow: {
+              checkedAt: new Date(started).toISOString(),
+              validUntil: new Date(
+                Math.min(expiry, started + 2000, Date.parse(proof.validUntil)),
+              ).toISOString(),
+            },
+          })
+        }
+        if (key !== null && key !== fingerprint) throw new LearningIdentityUnavailableError()
+        if (!next.executionWindow || Date.parse(next.executionWindow.validUntil) <= time())
+          throw new LearningIdentityUnavailableError()
+        key = fingerprint
+        cached = next
+        return next
+      },
+    }
+    await storage.resolve()
+    return {
+      actor:
+        actor.kind === 'learner_profile'
+          ? { userId: actor.actor.profileId, accountId: actor.actor.userId, privileged: false }
+          : {
+              userId: actor.accountId,
+              accountId: actor.accountId,
+              privileged,
+              regularSessionId: actor.sessionId,
+            },
+      storage,
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
+import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { notFound } from 'next/navigation'
 import { journeyLockReason, KidsLockedCourse } from '@/components/kids/kids-locked-course'
@@ -24,20 +25,10 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const { slug, lessonId } = await params
-  const [courseRes, lessonRes, session, avatar, profileRes, gam] = await Promise.all([
+  const [courseRes, lessonRes, session] = await Promise.all([
     getMyCourse(slug),
     getLesson(slug, lessonId),
     getSession(),
-    // Foto do agradecimento da classificação = snapshot do avatar 3D da CRIANÇA
-    // (desde 24/07 é a ÚNICA imagem dela — nunca a foto da conta do responsável).
-    getAvatarReadonly(),
-    // O PRÓPRIO perfil (a criança) dá nome + nascimento p/ a classificação (nunca o
-    // e-mail/nome do responsável). Pelo `/auth/me` da sessão de perfil: a lista da família
-    // é da área dos pais e o Gateway a recusa para o aluno. Best-effort.
-    shell.auth.getMyProfileReadonly(),
-    // As chaves dos pais (a sequência escondida tira o fogo da comemoração). Mesma chave do
-    // React.cache do layout (`withRanking: true`): não abre outra ida ao gateway.
-    getGamificationReadonly({ withRanking: true }).catch(() => null),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
   if (courseRes.status === 423)
@@ -51,6 +42,14 @@ export default async function LessonPage({
   if (lessonRes.status !== 200 || !lessonRes.body) throw new Error('Falha ao carregar a aula')
 
   const lesson = lessonRes.body
+  if (course.viewMode === 'content_preview')
+    return <LessonContentPreview skin="kids" course={course} lesson={lesson} />
+  if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
+  const [avatar, profileRes, gam] = await Promise.all([
+    getAvatarReadonly(),
+    shell.auth.getMyProfileReadonly(),
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
+  ])
 
   // Próxima aula para a comemoração; a navegação durante a aula é por seções.
   const flat: LessonOutlineView[] = course.modules.flatMap((m) => m.lessons)
