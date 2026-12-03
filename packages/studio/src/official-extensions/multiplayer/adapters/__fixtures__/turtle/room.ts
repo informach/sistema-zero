@@ -60,7 +60,7 @@ export interface TurtleRoom {
    * Nova execução do programa na tela (parar e rodar de novo): renderizador novo, ponte e
    * adaptador novos, e o estado confirmado atual reconstrói a partida.
    */
-  rerun(slot: PlayerSlot): Promise<TurtleSeat>
+  rerun(slot: PlayerSlot, screen?: () => Promise<TurtleScreen>): Promise<TurtleSeat>
   /** A tela sai da partida (o adaptador solta tudo) e volta depois, com o estado atual. */
   leaveScreen(slot: PlayerSlot): void
   rejoinScreen(slot: PlayerSlot): Promise<void>
@@ -75,6 +75,8 @@ export interface TurtleRoomOptions {
   simulationId?: string
   /** Entrega os quadros de animação pendentes (a pintura da camada da partida). */
   frames(): void
+  /** Outra tela para uma vaga (por exemplo, a do programa Python real). */
+  screens?: (slot: PlayerSlot) => Promise<TurtleScreen> | null
 }
 
 export async function openTurtleRoom(options: TurtleRoomOptions): Promise<TurtleRoom> {
@@ -90,8 +92,11 @@ export async function openTurtleRoom(options: TurtleRoomOptions): Promise<Turtle
   const seats = new Map<PlayerSlot, TurtleSeat>()
   const away = new Set<PlayerSlot>()
 
-  async function seatFor(slot: PlayerSlot): Promise<TurtleSeat> {
-    const screen = await createTurtleScreen()
+  async function seatFor(
+    slot: PlayerSlot,
+    make: () => Promise<TurtleScreen> = () => options.screens?.(slot) ?? createTurtleScreen(),
+  ): Promise<TurtleSeat> {
+    const screen = await make()
     const errors: unknown[] = []
     const bridge = createPythonTurtleRuntimeBridge({
       target: screen.target,
@@ -210,10 +215,10 @@ export async function openTurtleRoom(options: TurtleRoomOptions): Promise<Turtle
           .actions.find((item) => item.operationId === operationId)?.state ?? null
       )
     },
-    rerun(slot) {
+    rerun(slot, screen) {
       return enqueue(async () => {
         release(seats.get(slot)!)
-        const seat = await seatFor(slot)
+        const seat = await seatFor(slot, screen)
         seats.set(slot, seat)
         await deliver(seat)
         options.frames()

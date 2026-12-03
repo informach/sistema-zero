@@ -49,13 +49,15 @@ export const childDrawing = (id = 1) => [
   },
 ]
 
-export async function createTurtleScreen(): Promise<TurtleScreen> {
+/** `child: false`: a tela nasce vazia e o programa (o Python real) abre a tela dele. */
+export async function createTurtleScreen(options: { child?: boolean } = {}): Promise<TurtleScreen> {
   const container = document.createElement('div')
   document.body.append(container)
   const renderer = createTurtleRenderer(container, { activityPresentation: true })
   let batches = 0
   let disposed = false
-  await renderer.exchange(request([{ op: 'open' }, ...childDrawing()]), [])
+  if (options.child !== false)
+    await renderer.exchange(request([{ op: 'open' }, ...childDrawing()]), [])
   const canvas = () => container.querySelector('canvas')
   return {
     container,

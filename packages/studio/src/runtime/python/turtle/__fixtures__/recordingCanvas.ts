@@ -114,9 +114,16 @@ export function installRecordingCanvas(): RecordingCanvas {
 export function sharedMarks(paint: readonly DrawCall[], color: string) {
   let lines = 0
   let dots = 0
-  for (const call of paint) {
+  for (const [index, call] of paint.entries()) {
     if (call.name === 'stroke' && call.args.length === 0 && call.strokeStyle === color) lines++
-    if (call.name === 'fill' && call.args.length === 0 && call.fillStyle === color) dots++
+    // Um disco é um `arc` preenchido; o corpo de uma tartaruga da mesma cor não conta.
+    if (
+      call.name === 'fill' &&
+      call.args.length === 0 &&
+      call.fillStyle === color &&
+      paint[index - 1]?.name === 'arc'
+    )
+      dots++
   }
   return { lines, dots }
 }
