@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
-import { LearnerCustodySchema } from '../family-identity'
+import { InstantSchema, Sha256Schema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { LearnerProfileLifecycleSchema } from './profile-lifecycle'
 
 export const ConversationDeliveryLifecycleRequestSchema = z
   .strictObject({
@@ -20,17 +20,11 @@ export const ConversationDeliveryLifecycleRequestSchema = z
 export type ConversationDeliveryLifecycleRequest = z.infer<
   typeof ConversationDeliveryLifecycleRequestSchema
 >
-const ProfileSchema = z.strictObject({
-  profileId: IdentityUuidSchema,
-  creatorAccountSnapshotId: IdentityUuidSchema,
-  status: z.enum(['active', 'archived']),
-  admissionState: z.enum(['pending', 'ready']),
-  detailsVersion: VersionSchema,
-  createdAt: z.iso.datetime({ precision: 6 }),
-  custody: LearnerCustodySchema.nullable(),
-})
 export const ConversationDeliveryLifecycleRecordSchema = z
-  .strictObject({ profileId: IdentityUuidSchema, profile: ProfileSchema.nullable() })
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    profile: LearnerProfileLifecycleSchema.nullable(),
+  })
   .superRefine((value, ctx) => {
     if (value.profile && value.profileId !== value.profile.profileId)
       ctx.addIssue({ code: 'custom', message: 'Fatos de outro perfil.' })

@@ -2,6 +2,8 @@ import { z } from 'zod'
 import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
+export * from './profile-affiliations'
+
 /**
  * Ajuda, recados e canais próprios (P1-14). O navegador só indica a referência de origem e o tema;
  * o servidor confere a origem, os vínculos atuais e decide o destino. Nunca há dono, instituição,

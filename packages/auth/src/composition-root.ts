@@ -43,8 +43,10 @@ import { ReadGuardianAuthorizationService } from './application/internal/read-gu
 import { ReadLearnerCertificateIdentityService } from './application/internal/read-learner-certificate-identity.service'
 import { ReadLearnerLegacyAccessOriginService } from './application/internal/read-learner-legacy-access-origin.service'
 import { ReadLearnerStorageService } from './application/internal/read-learner-storage.service'
+import { ReadLearningEventDeliveryLifecycleService } from './application/internal/read-learning-event-delivery-lifecycle.service'
 import { ReadOwnParentSessionService } from './application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from './application/internal/read-own-regular-session.service'
+import { ReadProfileAffiliationsService } from './application/internal/read-profile-affiliations.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
@@ -133,6 +135,7 @@ import { DrizzleLearnerCertificateIdentityRepository } from './infrastructure/pe
 import { DrizzleLearnerLegacyAccessOriginRepository } from './infrastructure/persistence/drizzle/learner-legacy-access-origin.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleLearnerStorageRepository } from './infrastructure/persistence/drizzle/learner-storage.repository'
+import { DrizzleLearningEventDeliveryLifecycleRepository } from './infrastructure/persistence/drizzle/learning-event-delivery-lifecycle.repository'
 import { DrizzleLegacyFamilyBridgeRepository } from './infrastructure/persistence/drizzle/legacy-family-bridge.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzleOwnParentSessionRepository } from './infrastructure/persistence/drizzle/own-parent-session.repository'
@@ -144,6 +147,7 @@ import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/p
 import { DrizzleProfileAdministrationRepository } from './infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistence/drizzle/profile-adult-notice.repository'
+import { DrizzleProfileAffiliationsRepository } from './infrastructure/persistence/drizzle/profile-affiliations.repository'
 import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
 import { DrizzleProfileCreationTermsRepository } from './infrastructure/persistence/drizzle/profile-creation-terms.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
@@ -642,6 +646,9 @@ export async function createApplication(env: Env): Promise<Application> {
     learnerStorage: new ReadLearnerStorageService(
       new DrizzleLearnerStorageRepository(db, () => new Date()),
     ),
+    profileAffiliations: new ReadProfileAffiliationsService(
+      new DrizzleProfileAffiliationsRepository(db, () => new Date()),
+    ),
     staffAccessRightsAuthority: new ReadStaffAccessRightsAuthorityService(
       new DrizzleStaffAccessRightsAuthorityRepository(db, () => new Date()),
     ),
@@ -665,6 +672,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
       new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
+    ),
+    learningEventDeliveryLifecycle: new ReadLearningEventDeliveryLifecycleService(
+      new DrizzleLearningEventDeliveryLifecycleRepository(db, () => new Date()),
     ),
     conversationDeliveryLifecycle: new ReadConversationDeliveryLifecycleService(
       new DrizzleConversationDeliveryLifecycleRepository(db, () => new Date()),

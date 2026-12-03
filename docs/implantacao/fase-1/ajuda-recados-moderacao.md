@@ -229,7 +229,7 @@ guia não inventa nomes.
 | Falta | Contrato | Consumidor | Enquanto não existe |
 |---|---|---|---|
 | Preferência de instituição principal (Auth, P1-02/F2) | `ProfileAffiliation.principalPreference` | `ProfileAffiliationDirectory` | Principal `unknown`: perfil com vínculo ativo fica guardado |
-| Lista S2S dos vínculos atuais (Auth sobre `listInForce`) | `POST /auth/internal/profile-affiliations` | o mesmo adaptador | Candidatos do claim `x-auth-institutions` conferidos um a um em `/auth/internal/institution-links/check`; vínculo criado depois do token só aparece na renovação |
+| Lista S2S dos vínculos atuais (Auth) | `POST /auth/internal/profile-help-affiliations` | `ProfileAffiliationDirectory.read` | Fonte completa atual implementada; consumidor nativo em qualificação. Não depende da lista do login. Conserva prazo até aceitar o pedido; falha nunca vira ausência de vínculo. Ver `fontes-atuais-ajuda-eventos.md`. |
 | Destino institucional (Institutions, F2) | `HelpRoute` com dono `institution` | entrega do pedido | Política testada, nunca entregue |
 | Contexto de execução e tentativa (P1-11) | origem `activity`/`journey_execution` | `HelpRequestService` | Atividade conferida pela P1-03, sem tela do player |
 | Ocorrência e educador da oficina oficial (P1-15/P1-16) | origem `workshop_occurrence` | `HelpRequestService` | 503 "ainda não disponível" |

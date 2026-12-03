@@ -39,8 +39,10 @@ import type { ReadGuardianAuthorizationService } from '../../application/interna
 import type { ReadLearnerCertificateIdentityService } from '../../application/internal/read-learner-certificate-identity.service'
 import type { ReadLearnerLegacyAccessOriginService } from '../../application/internal/read-learner-legacy-access-origin.service'
 import type { ReadLearnerStorageService } from '../../application/internal/read-learner-storage.service'
+import type { ReadLearningEventDeliveryLifecycleService } from '../../application/internal/read-learning-event-delivery-lifecycle.service'
 import type { ReadOwnParentSessionService } from '../../application/internal/read-own-parent-session.service'
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
+import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
@@ -103,12 +105,14 @@ import { learnerCertificateIdentityRoutes } from './routes/learner-certificate-i
 import { learnerLegacyAccessOriginRoutes } from './routes/learner-legacy-access-origin.routes'
 import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { learnerStorageRoutes } from './routes/learner-storage.routes'
+import { learningEventDeliveryLifecycleRoutes } from './routes/learning-event-delivery-lifecycle.routes'
 import { ownParentSessionRoutes } from './routes/own-parent-session.routes'
 import { ownRegularSessionRoutes } from './routes/own-regular-session.routes'
 import { parentAgeDeclarationRoutes } from './routes/parent-age-declaration.routes'
 import { parentConsentsRoutes } from './routes/parent-consents.routes'
 import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.routes'
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
+import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { staffRoutes } from './routes/staff.routes'
@@ -127,6 +131,7 @@ export interface HttpDeps {
     terms: { current(): Promise<ProfileCreationTerms> }
   }
   learnerStorage?: ReadLearnerStorageService
+  profileAffiliations?: ReadProfileAffiliationsService
   learnerLegacyAccessOrigin?: ReadLearnerLegacyAccessOriginService
   learnerCertificateIdentity?: ReadLearnerCertificateIdentityService
   ownParentSession?: ReadOwnParentSessionService
@@ -136,6 +141,7 @@ export interface HttpDeps {
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
+  learningEventDeliveryLifecycle?: ReadLearningEventDeliveryLifecycleService
   adultRemovalPreflight?: ReadAdultRemovalPreflightService
   adultRemovalRecovery?: Parameters<typeof adultRemovalAdminRoutes>[0]['recovery']
   adultRemovalCases?: AdultRemovalCaseService
@@ -431,6 +437,13 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.learningEventDeliveryLifecycle)
+    app.use(
+      learningEventDeliveryLifecycleRoutes({
+        service: deps.learningEventDeliveryLifecycle,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   if (deps.conversationDeliveryLifecycle)
     app.use(
       conversationDeliveryLifecycleRoutes({
@@ -505,6 +518,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       learnerStorageRoutes({
         service: deps.learnerStorage,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.profileAffiliations)
+    app.use(
+      profileAffiliationsRoutes({
+        service: deps.profileAffiliations,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

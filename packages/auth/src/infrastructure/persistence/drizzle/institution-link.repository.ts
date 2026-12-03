@@ -215,7 +215,7 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
           eq(institutionLinks.subjectId, subject.id),
           // O perfil-padrão legado tem o id da conta: o tipo separa os dois.
           eq(institutionLinks.subjectKind, subject.kind),
-          inForce(at),
+          institutionLinkInForce(at),
         ),
       )
       .orderBy(
@@ -237,7 +237,7 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
           input.subjectKind ? eq(institutionLinks.subjectKind, input.subjectKind) : undefined,
           eq(institutionLinks.institutionId, input.institutionId),
           input.role ? eq(institutionLinks.role, input.role) : undefined,
-          inForce(input.at),
+          institutionLinkInForce(input.at),
         ),
       )
       .orderBy(asc(institutionLinks.startsAt), asc(institutionLinks.id))
@@ -246,7 +246,7 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
 }
 
 /** Ativo e no prazo (a mesma régua de `isLinkInForce`). */
-function inForce(at: Date) {
+export function institutionLinkInForce(at: Date) {
   return and(
     eq(institutionLinks.status, 'active'),
     lte(institutionLinks.startsAt, at),

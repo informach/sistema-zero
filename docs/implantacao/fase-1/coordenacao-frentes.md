@@ -1,3 +1,30 @@
+## Coordenação — fontes atuais e prova real da ajuda, 02/12/2026
+
+Fechadas para publicação independente as leituras privadas Auth de vínculos
+atuais do perfil e do ciclo dos eventos de aprendizagem. Sem migration ou
+alteração de direitos: a lista do JWT não comprova ausência de vínculo, e o
+registro privado legado exige seus predicados reais. Contratos e operação em
+fontes-atuais-ajuda-eventos.md. A fonte de conversas v1 conserva forma e hash.
+
+Revisão independente da lista atual encontrou dois problemas: recuo observado
+do relógio e timeout SQL retornando500. Ambos reproduzidos antes da correção;
+agora há relógio monotônico observado, orçamento restante por SELECT e503
+próprio sem consulta/dados no erro. SQL/HTTP7/23; fonte de eventos4/26; regressão
+da projeção de conversas6/36. Novo SHA ainda exige tipos e CI completos.
+
+No corte nativo em trabalho local, Help já passou com Auth, Members e Hub reais,
+três bancos GUID,1/17: captura/pausa/ativação pelas APIs com autoridade real;
+A removido/cercado e criança com B; entrega/replay; vínculo novo sem novo login;
+pedido privado; responsável atual lê/cancela; retirada de communicate bloqueia;
+Auth fora503 sem gravar. Fonte de aula/vínculos conserva o prazo até o SQL.
+Essa prova não publica nem aceita sozinha o corte nativo ou a P1-14 inteira.
+
+E6/E7 backend entregue internamente para revisão, UI em andamento separadamente.
+Purga canônica v3 tem reserva Members0212/0213, sem editar migrations publicadas.
+Root segue responsável por Hub, demais escritores/arquivos/jobs, revisão e
+integração final. P1-02/03/05/09 permanecem em andamento; vendas e remoção
+adulta continuam desligadas. Nenhuma produção, cobrança ou mensagem real.
+
 ## Coordenação — entrega P1-14 e origem comercial factual, 02/12/2026
 
 Recebida a P1-14 até1dd15ccf8 para conferência, sem aceite. Integração publicada

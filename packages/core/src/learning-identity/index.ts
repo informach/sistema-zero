@@ -9,14 +9,9 @@ export * from './history-inspection'
 export * from './lesson-history'
 export * from './storage-identity'
 
-/** Storage subject, independent of the current authorizer, payer and custody. */
-export const LearningSubjectSchema = z
-  .discriminatedUnion('kind', [
-    z.strictObject({ kind: z.literal('adult_account'), accountId: IdentityUuidSchema }),
-    z.strictObject({ kind: z.literal('learner_profile'), profileId: IdentityUuidSchema }),
-  ])
-  .readonly()
-export type LearningSubject = z.infer<typeof LearningSubjectSchema>
+export * from './profile-lifecycle'
+export * from './learning-subject'
+export * from './learning-event-delivery-lifecycle'
 
 /** The private caller derives these IDs from the authenticated student session. */
 export const LearnerStorageScopeRequestSchema = LearnerProfileActorSchema
