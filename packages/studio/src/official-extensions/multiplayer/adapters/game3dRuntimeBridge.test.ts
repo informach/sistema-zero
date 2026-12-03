@@ -11,6 +11,7 @@
 import { describe, expect, test } from 'bun:test'
 import { type PlayerInput, validateRules } from '@sistemazero/core/multiplayer'
 import * as THREE from 'three'
+import { GAME_3D_PRESENTATION_MAX_OBJECTS } from '../../game-3d/runtimeContract'
 import { type AuthorizedEntityView, PresentationError } from '../adapter-runtime-contract'
 import { simulatorControls } from '../simulator/rulesControls'
 import {
@@ -365,7 +366,9 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     const scene = window.scene()!
     let created = 0
     let refused = ''
-    for (let id = 1000; id < 1400 && !refused; id++) {
+    // Plataforma = raiz + uma peça. A camada tem orçamento próprio, separado do projeto.
+    const replicaCapacity = GAME_3D_PRESENTATION_MAX_OBJECTS / 2
+    for (let id = 1000; id <= 1000 + replicaCapacity && !refused; id++) {
       try {
         bridge.createReplica(view(id, KIND.platform, [0, -50, 0]))
         created++
@@ -373,8 +376,7 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
         refused = codeOf(error)
       }
     }
-    // Plataforma = raiz + uma peça: o teto da camada (300 por cena) dá 150 réplicas.
-    expect(created).toBe(150)
+    expect(created).toBe(replicaCapacity)
     expect(refused).toBe('PRESENTATION_INVALID')
     // O projeto continua com as suas 300 vagas: 3 do jogo já criados, mais 297.
     let kid = scene._objects.length

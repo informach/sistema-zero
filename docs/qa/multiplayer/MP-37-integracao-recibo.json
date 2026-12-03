@@ -68,6 +68,21 @@
           "postProcessing": false
         }
       }
+    },
+    "game3dBridgeFollowUp": {
+      "externalHead": "00938df42",
+      "before": {
+        "pass": 27,
+        "fail": 1
+      },
+      "after": {
+        "pass": 28,
+        "fail": 0,
+        "assertions": 188
+      },
+      "reason": "Expectation retained the old 300-object presentation limit; repeated in isolation, not attributed to memory pressure.",
+      "runtimeChanged": false,
+      "coverageCaveat": "Earlier consolidated pass for this file preceded the presentation-limit change; the whole file has now been repeated against that limit."
     }
   },
   "kernelSha256": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
@@ -111,7 +126,8 @@
     "packages/studio/tests/multiplayer/game3dPresentation.ts": "9a3d7be069f9f03ffd21ef064366f163457c612d1ac3587d1bcb90fe02f1b1a1",
     "packages/studio/tests/multiplayer/mp36-integration-review.test.ts": "1e88e960ecdf7a931e06e55bf11bf233e13e070fa04e40c4949794144a7257a6",
     "packages/studio/tests/multiplayer/mp37-presentation-capacity.test.ts": "d83bdf9dcaeddc5171b7882d6152db35a6cd1e86b0614305151967cf5c2ae37c",
-    "packages/studio/tests/multiplayer/threeObservation.ts": "833cfd9afb3ba76a31ec574b0277d29db5995bdc958846d9b4ddf7f80665b914"
+    "packages/studio/tests/multiplayer/threeObservation.ts": "833cfd9afb3ba76a31ec574b0277d29db5995bdc958846d9b4ddf7f80665b914",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dRuntimeBridge.test.ts": "e8a86521d15b2653c8cc781ce34c79e73c0b7d07a8e914dd549690f5089acf09"
   },
   "delivery": {
     "push": false,

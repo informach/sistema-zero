@@ -106,4 +106,10 @@ O ensaio de recursos passou a desativar bloom e vinheta pela API pública `setEf
 
 ## Limites do aceite
 
+### Complemento da conferência durante a MP-38
+
+O arquivo `game3dRuntimeBridge.test.ts` foi repetido isoladamente na branch externa `feat/multiplayer-world3d-mp38-revisao`, HEAD `00938df42`, com Bun 1.3.11: 27 aprovações e uma falha. A expectativa de 150 plataformas ainda calculava o teto anterior de 300 objetos, embora o runtime já usasse 768. A falha é reproduzível sem a bateria interrompida e não pode ser atribuída à falta de memória.
+
+A aprovação anterior desse arquivo na consolidação antecedia a mudança do teto; faltou repeti-lo sobre esse ajuste. O teste agora calcula a capacidade pela constante pública, exige a recusa da próxima réplica e conserva as conferências do orçamento e dos cliques da criança. Nenhum limite do runtime foi alterado. Na branch de integração, o arquivo inteiro passou novamente: 28 testes, zero falhas e 188 asserções, em 11,10 s. Os logs locais são `mp38-game3d-bridge-isolated.log` e `mp38-game3d-bridge-fixed.log`. Este complemento não constitui aceite da MP-38.
+
 Esta é uma integração local. Não libera o motor no catálogo, não gera `adapter-support.json` assinado e não substitui a homologação online. Permanecem MP-18/21/22 para servidor, autoridade e rewind no servidor, prévia/SDK, reconexão e fim do direito. Pro/export, publicação retida e amostra de dispositivos dependem das etapas próprias. A caixa global da MP-37 e o total de quatorze tarefas inteiramente aceitas permanecem inalterados.
