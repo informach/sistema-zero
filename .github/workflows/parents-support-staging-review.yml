@@ -1,0 +1,23 @@
+name: Suporte pais — integração preservada de staging
+on:
+  push:
+    branches: [ops/suporte-pais-staging-check-20261202]
+permissions:
+  contents: read
+jobs:
+  support-staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 5d37c89ceb22812afd6cda46b8bee60f797d162c
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Conferir o frame e o Atendimento reais na integração de staging
+        working-directory: packages/community-kids
+        run: bun --no-env-file test tests/parent-view-session.test.ts tests/parent-session-frame-support.test.ts tests/support-parent-entry.test.tsx tests/impersonation-banner.test.tsx tests/impersonation-layout.test.ts tests/session-boundary.test.tsx
+      - name: Conferir formatação dos dois arquivos integrados
+        run: bunx --no-install biome check packages/community-kids/src/app/pais/ajuda/atendimento/page.tsx packages/community-kids/tests/fixtures/parent-session-frame-support.tsx
