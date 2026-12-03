@@ -5,9 +5,12 @@
  * Cada volta: recomeço da sala (a cada dez, encerra e abre outra: NOVA CARGA, quatro mundos novos),
  * o reinício leve da criança numa das telas, duas bandeiras fincadas, três acenos no avatar 2 (a
  * vida acaba e o tick o devolve ao começo) e o tick de volta. A medida é da cena de cada tela
- * (réplicas, geometrias e materiais pendurados), dos listeners, das instâncias do kernel e da
- * memória do processo depois da coleta.
+ * (réplicas, geometrias e materiais pendurados), dos listeners, das instâncias do kernel e do
+ * heap do JavaScript depois da coleta. O RSS do processo vai só para o registro: com quarenta
+ * mundos novos ele oscila ±150 MiB entre duas medidas sem nada vivo a mais (medido na MP-38).
  */
+
+import { heapStats } from 'bun:jsc'
 import { expect, test } from 'bun:test'
 import type { PlayerSlot } from '@sistemazero/core/multiplayer'
 import type * as THREE from 'three'
@@ -27,6 +30,7 @@ interface Sample {
   materials: number[]
   listeners: number[]
   memory: number
+  rss: number
 }
 
 function resources(scene: THREE.Scene) {
@@ -51,7 +55,8 @@ function sample(match: World3dRoom, cycle: number, respawned: boolean): Sample {
     geometries: [],
     materials: [],
     listeners: [],
-    memory: process.memoryUsage().rss,
+    memory: heapStats().heapSize,
+    rss: process.memoryUsage().rss,
   }
   for (const slot of SLOTS) {
     const window = match.seat(slot).window
@@ -144,14 +149,19 @@ test('cem ciclos de deltas, respawn, reinício e nova carga: réplicas, recursos
   const mean = (from: number, to: number) =>
     samples.slice(from, to).reduce((total, each) => total + each.memory, 0) / (to - from)
   const growth = (mean(90, 100) - mean(10, 20)) / 2 ** 20
+  const rssGrowth =
+    (samples.slice(90).reduce((total, each) => total + each.rss, 0) / 10 -
+      samples.slice(10, 20).reduce((total, each) => total + each.rss, 0) / 10) /
+    2 ** 20
   console.log(
     JSON.stringify({
-      crescimentoMiB: growth,
+      crescimentoHeapMiB: growth,
+      crescimentoRssMiB: rssGrowth,
       replicas: first.replicas,
       geometrias: first.geometries,
       materiais: first.materials,
       listeners: first.listeners,
     }),
   )
-  expect(growth).toBeLessThan(64)
+  expect(growth).toBeLessThan(16)
 }, 1_800_000)
