@@ -90,19 +90,49 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
   if (!api) throw new Error('O runtime do Jogo 3D Avançado não iniciou no iframe.')
   let playing: number | null = null
   /** O projeto da criança, como sai do gerador: outro módulo, que roda depois do runtime. */
-  const run = () => {
-    const project = doc.createElement('script')
-    project.type = 'module'
-    project.textContent = GAME_3D_ADVANCED_SOLO_SCRIPT
-    doc.body.appendChild(project)
-    // Quem hospeda começa a partida da criança quando o carregamento (os modelos) termina.
-    playing = win.setInterval(() => {
-      if (api.state() !== 'menu') return
-      if (playing !== null) win.clearInterval(playing)
-      playing = null
-      api.setState('jogando')
-    }, 50)
-  }
+  const run = () =>
+    new Promise<void>((resolve, reject) => {
+      let started = false
+      let deadline: number | null = null
+      let unsubscribe = () => {}
+      const cleanup = () => {
+        if (playing !== null) win.clearInterval(playing)
+        playing = null
+        if (deadline !== null) window.clearTimeout(deadline)
+        deadline = null
+        unsubscribe()
+      }
+      const fail = (message: string) => {
+        cleanup()
+        reject(new Error(message))
+      }
+      unsubscribe = api.onLifecycle((event) => {
+        if (event.type === 'dispose') {
+          fail('O projeto foi descartado durante o início.')
+          return
+        }
+        if (started || event.type !== 'scene' || !event.scene) return
+        started = true
+        if (deadline !== null) window.clearTimeout(deadline)
+        deadline = null
+        // The official scene notification occurs after start, unlike the initial menu state.
+        // Models may still be loading: the simulation must not wait for them.
+        playing = win.setInterval(() => {
+          const state = api.state()
+          if (state !== 'menu' && state !== 'jogando') return
+          cleanup()
+          if (state === 'menu') api.setState('jogando')
+        }, 50)
+        resolve()
+      })
+      deadline = window.setTimeout(() => fail('O projeto não criou a cena.'), 20_000)
+      const project = doc.createElement('script')
+      project.type = 'module'
+      project.textContent = GAME_3D_ADVANCED_SOLO_SCRIPT
+      project.onerror = () => fail('O módulo do projeto não executou.')
+      doc.body.appendChild(project)
+    })
+
   let shakes = 0
   const cameraShake = api.cameraShake
   api.cameraShake = (strength, seconds) => {
@@ -130,6 +160,8 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
     async loaded() {
       for (let index = 0; index < 800 && api.state() !== 'jogando'; index++)
         await new Promise((done) => setTimeout(done, 25))
+      if (api.state() !== 'jogando')
+        throw new Error(`O projeto não começou (estado: ${api.state()}).`)
     },
     // O navegador desenha no laço de animação do próprio runtime.
     frame() {},
@@ -194,7 +226,7 @@ interface Proof {
     errors: string[]
   } | null
   liveFailures: string[] | null
-  cycleBaseline: { geometries: number[]; textures: number[] } | null
+  cycleBaseline: { postProcessing: false; geometries: number[]; textures: number[] } | null
   cycles:
     | {
         cycle: number
@@ -327,6 +359,7 @@ function Fixture() {
         match
           .step()
           .then(() => {
+            if (live.current !== match) return
             for (const slot of SLOTS) misplaced += misplacedOn(match, slot)
             const states = SLOTS.map((slot) => JSON.stringify(match.state(slot).publicState))
             if (states.some((state) => state !== states[0])) diverged++
@@ -336,58 +369,58 @@ function Fixture() {
               publicState.entities.find(
                 (item) => item.definitionId === 'hero' && item.ownerSlot === slot,
               )
-            setProof((current) => ({
-              ...current,
-              live: {
-                tick: match.room.stats().tick,
-                heroes: Object.fromEntries(
-                  SLOTS.map((slot) => {
-                    const found = hero(slot)
-                    return [
-                      slot,
-                      found
-                        ? ([found.position[0], found.position[1], found.position[2]] as const)
-                        : null,
-                    ]
-                  }),
-                ),
-                lives: Object.fromEntries(
-                  SLOTS.map((slot) => {
-                    const value = hero(slot)?.fields.find((item) => item.fieldId === 'vida')?.value
-                    return [slot, typeof value === 'number' ? value : null]
-                  }),
-                ),
-                bullets: publicState.entities.filter((item) => item.definitionId === 'bullet')
-                  .length,
-                replicas: Object.fromEntries(
-                  SLOTS.map((slot) => [
+            const snapshot: NonNullable<Proof['live']> = {
+              tick: match.room.stats().tick,
+              heroes: Object.fromEntries(
+                SLOTS.map((slot) => {
+                  const found = hero(slot)
+                  return [
                     slot,
-                    presentationGroup(match.seat(slot).window)?.children.length ?? 0,
-                  ]),
-                ),
-                entities: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, match.state(slot).publicState.entities.length]),
-                ),
-                misplaced,
-                diverged,
-                cameras: Object.fromEntries(
-                  SLOTS.map((slot) => [
-                    slot,
-                    match.seat(slot).window.api.currentScene()?.camera.position.toArray() ?? [],
-                  ]),
-                ),
-                modelLoaded: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, coinModelLoaded(match, slot)]),
-                ),
-                hud: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, match.seat(slot).window.hostHud()]),
-                ),
-                warnings: Object.fromEntries(
-                  SLOTS.map((slot) => [slot, [...match.seat(slot).window.warnings]]),
-                ),
-                errors: [...errors],
-              },
-            }))
+                    found
+                      ? ([found.position[0], found.position[1], found.position[2]] as const)
+                      : null,
+                  ]
+                }),
+              ),
+              lives: Object.fromEntries(
+                SLOTS.map((slot) => {
+                  const value = hero(slot)?.fields.find((item) => item.fieldId === 'vida')?.value
+                  return [slot, typeof value === 'number' ? value : null]
+                }),
+              ),
+              bullets: publicState.entities.filter((item) => item.definitionId === 'bullet').length,
+              replicas: Object.fromEntries(
+                SLOTS.map((slot) => [
+                  slot,
+                  presentationGroup(match.seat(slot).window)?.children.length ?? 0,
+                ]),
+              ),
+              entities: Object.fromEntries(
+                SLOTS.map((slot) => [slot, match.state(slot).publicState.entities.length]),
+              ),
+              misplaced,
+              diverged,
+              cameras: Object.fromEntries(
+                SLOTS.map((slot) => [
+                  slot,
+                  match.seat(slot).window.api.currentScene()?.camera.position.toArray() ?? [],
+                ]),
+              ),
+              modelLoaded: Object.fromEntries(
+                SLOTS.map((slot) => [slot, coinModelLoaded(match, slot)]),
+              ),
+              hud: Object.fromEntries(
+                SLOTS.map((slot) => [slot, match.seat(slot).window.hostHud()]),
+              ),
+              warnings: Object.fromEntries(
+                SLOTS.map((slot) => [slot, [...match.seat(slot).window.warnings]]),
+              ),
+              errors: [...errors],
+            }
+            // React may execute this updater after stopLive has disposed the room.
+            setProof((current) =>
+              live.current === match ? { ...current, live: snapshot } : current,
+            )
           })
           .catch((error) => errors.push(String(error)))
           .finally(() => {
@@ -424,7 +457,14 @@ function Fixture() {
     }))
     let active: Game3dAdvancedRoom | null = null
     const ready = async (match: Game3dAdvancedRoom) => {
-      for (const slot of SLOTS) await match.seat(slot).window.loaded()
+      for (const slot of SLOTS) {
+        const window = match.seat(slot).window
+        await window.loaded()
+        // The automatic FPS tier may dispose the composer in one room and retain it in
+        // another. Compare multiplayer allocations under the same public effects setting;
+        // functional/pixel tests keep the project's original automatic post-processing.
+        window.api.setEffects({ bloom: false, vignette: false })
+      }
       await match.step(2)
       await frames()
     }
@@ -434,6 +474,7 @@ function Fixture() {
       await ready(match)
       const samples: NonNullable<Proof['cycles']> = []
       const cycleBaseline = {
+        postProcessing: false as const,
         geometries: SLOTS.map((slot) => gpuInfo(match.seat(slot).window).geometries),
         textures: SLOTS.map((slot) => gpuInfo(match.seat(slot).window).textures),
       }

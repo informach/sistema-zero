@@ -1,3 +1,5 @@
+import { GAME_3D_PRESENTATION_MAX_OBJECTS } from './runtimeContract'
+
 /**
  * Camada de apresentação do Jogo 3D (MP-36): objetos de quem HOSPEDA o jogo, não da criança.
  *
@@ -23,7 +25,7 @@ export const gameThreeDPresentationRuntimeSource = `
   // ====================================================================
   // CAMADA DE APRESENTAÇÃO — objetos de quem hospeda o jogo (o Multiplayer).
   // ====================================================================
-  var MAX_PRESENTATION_OBJECTS = 300;
+  var MAX_PRESENTATION_OBJECTS = ${GAME_3D_PRESENTATION_MAX_OBJECTS};
   function presentationUsed(world) { return world._presentationUsed || 0; }
   function createPresentationLayer(world, opts) {
     if (!world || world._disposed || !world.scene || worlds.indexOf(world) === -1) {

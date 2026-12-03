@@ -29,6 +29,7 @@ export interface Game3dAdvancedTestApi extends Game3dAdvancedHostApi {
   start(): void
   state(): string
   setState(name: string): void
+  setEffects(options: { bloom?: boolean; vignette?: boolean }): void
   score(): number
   countAlive(mold: string): number
   forEachAlive(mold: string, fn: (entity: unknown) => void): void
@@ -72,7 +73,7 @@ export interface KitWindow {
   readonly warnings: readonly string[]
   readonly renderer: () => FakeRenderer | null
   /** Roda o projeto como o código gerado: `runProject(receita)` e `start()`. */
-  run(): void
+  run(): void | Promise<void>
   /** Espera o carregamento (modelos) terminar e o laço ligar. */
   loaded(): Promise<void>
   /** Um quadro do navegador (60 Hz), se o laço estiver ligado. */

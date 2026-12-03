@@ -1,0 +1,122 @@
+{
+  "task": "MP-37",
+  "scope": "local",
+  "incomingHead": "23ed806b5",
+  "integratedThrough": "652da9ae4",
+  "incomingCommits": 10,
+  "branch": "feat/multiplayer-completo-20261129",
+  "verification": {
+    "fullSuite": {
+      "baselinePass": 13403,
+      "addedAcceptanceCases": 3,
+      "pass": 13406,
+      "skip": 7,
+      "files": 1062,
+      "groups": 328,
+      "singleCleanRun": false
+    },
+    "globalTypes": {
+      "studio": 0,
+      "core": 0
+    },
+    "finalScopedTypes": 0,
+    "negativeHarness": {
+      "pass": 7,
+      "fail": 0
+    },
+    "officialRunnerCombinations": 12,
+    "runnerSourceHashesMatch": true,
+    "commonReplayHashesUnchanged": true,
+    "generationAndCapacityFocused": {
+      "pass": 18,
+      "fail": 0,
+      "expect": 100
+    },
+    "asyncRoomRegressions": {
+      "pass": 20,
+      "fail": 0
+    },
+    "generationChecks": 7,
+    "validationProfile": "82310d3213859c94bc71f1d4b3ce508488ee48ad2692fcd0cfe3da9c90b4fe50",
+    "browserFunctional": {
+      "pass": 6,
+      "fail": 0
+    },
+    "browserCycles": {
+      "pass": 3,
+      "fail": 0,
+      "browsers": {
+        "chromium": {
+          "cycles": 100,
+          "iframesAfterDispose": 0,
+          "jsHeapStart": 8283412,
+          "jsHeapEnd": 19319364,
+          "postProcessing": false
+        },
+        "firefox": {
+          "cycles": 100,
+          "iframesAfterDispose": 0,
+          "jsHeapStart": null,
+          "jsHeapEnd": null,
+          "postProcessing": false
+        },
+        "webkit": {
+          "cycles": 100,
+          "iframesAfterDispose": 0,
+          "jsHeapStart": null,
+          "jsHeapEnd": null,
+          "postProcessing": false
+        }
+      }
+    }
+  },
+  "kernelSha256": "c10a1c5186323f3a1cd22d8810d0d3872519254af9347916c6f775a8361c56c6",
+  "sourceSha256Lf": {
+    "packages/studio/e2e/fixtures/multiplayer-adapter-game3d-advanced/main.tsx": "342ea0c0c7bca179d66d2e7998f43c39eb7e5d2fbadf9c9c2081def6edb5c745",
+    "packages/studio/e2e/multiplayer-adapter-game3d-advanced.config.ts": "2ee552e2309273b9147c32218b407c6dd20eeb78fb557b0446cf2786853b5e68",
+    "packages/studio/e2e/multiplayer-adapter-game3d-advanced.spec.ts": "fd2e7822c878bfaf6e864dc377a5e2ac316c56ea942091d3cb07cb56700ee359",
+    "packages/studio/src/components/layout/ClassicDock.test.tsx": "2974cc9448e2af0e5816bfadf0d6fefe8df30c131896da21a281cbda50f20a3e",
+    "packages/studio/src/extensions/lifecycle.ts": "2477610c3a779b119f124792da90e11a2657ffd81d6b89fc61273b46030689e4",
+    "packages/studio/src/official-extensions/game-3d-advanced/__tests__/hostApi.test.ts": "06c0ad49a3495d3a5fc68607f0eb8837cf9e0cc44238f94f9e97c073d6d9507a",
+    "packages/studio/src/official-extensions/game-3d-advanced/runtime.ts": "2a2852b01461f911bdf1a410e34db2f53bdd5ac7d6e8889d44531c4d56c34dd1",
+    "packages/studio/src/official-extensions/game-3d-advanced/runtimeCamera.ts": "4fdd35847296f9ce3e8ccbe4c1cf6f4788b30b26015aadb8a70df98707b2f2a3",
+    "packages/studio/src/official-extensions/game-3d-advanced/runtimeContract.ts": "d8be56e3de4eb7b81e766919a604937491ec21e567f279e57dab286608105bc4",
+    "packages/studio/src/official-extensions/game-3d-advanced/runtimeHost.ts": "959cf8daf47e83a23a4dd19c0ce4a2b29f478d8a0aab1d88728fb64873b4a1f5",
+    "packages/studio/src/official-extensions/game-3d-advanced/runtimePhysics.ts": "73ed354103cbee899a027216f2ffda5849125fc2c7aaefec3d14fc7a2c66d8a4",
+    "packages/studio/src/official-extensions/game-3d-advanced/runtimeProject.ts": "f1afa593eda58ba9d55c3462e61f2604f03d0751a88454cbed7fdf8793ac3b79",
+    "packages/studio/src/official-extensions/game-3d/runtimeContract.ts": "bf677f1ee318b7d2d26eaf8e2901e8e1471dc0bb540355117332ff228577ff6a",
+    "packages/studio/src/official-extensions/game-3d/runtimePresentation.ts": "aedab6b04f93bdd4843f6702104cbf0bbeda3265332b9ce1a76ec5d18fdb2cce",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3dAdvanced/appearance.ts": "677ad337715b2aa5a4adc5fccd38e690521fa6dbd121b413276531cfc96d1620",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3dAdvanced/compile-cli.ts": "0c4a250c010252556d3f98db31a9dbc3f57caabc2a03be39548c560351821779",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3dAdvanced/kitWindow.ts": "922870c605021b7dba671bb22908f0234125363de6033a75d9b9f89864df3282",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3dAdvanced/project.ts": "c256ba9f13a0a8b109a6079c5a9d33312608eeba82431864c2035b18abca1cd6",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3dAdvanced/room.ts": "eccfb0dea6862f7cd81a43d2a2dbcd008f9202ba979c6fca7b7aff51e7b546bf",
+    "packages/studio/src/official-extensions/multiplayer/adapters/__fixtures__/game3dAdvanced/rules.ts": "aee1ee021da022a52e6e83df0277b9297cf8b2677e11340c48fda2c337ee0137",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvanced.test.ts": "dbe206007b33070ceb841aa36884af9528053da9b73452b1b71621bd75803188",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvanced.ts": "95155b6a9b8ef2ad9f9534cd3b00e2917e2768b2d5ad1ef66774afc307086ab9",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvancedCycles.test.ts": "37318a489b94faf71c9c0b7fcfa999aa128abd3a182bab49c48a342854cd07a6",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvancedKernel.test.ts": "e0b256ee236a3af6af33fa51da77abc3bace76e95e065cd27e2ab68b819ba70b",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvancedPresentation.test.ts": "0ff1bedd51f36dd6451141e6bac0c80e4fda2afa46291aeb408399d99638560f",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvancedPresentation.ts": "700b3237ce7b8fe2a2ef42c8444b0599bbea11cef1e0436553689b7a0b015626",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvancedRuntimeBridge.test.ts": "a5d4c648148fb8f3a6828183fcfc929c6bfa9d0b5f09049e3a03a193cb41ad96",
+    "packages/studio/src/official-extensions/multiplayer/adapters/game3dAdvancedRuntimeBridge.ts": "c8569313c153a836f1438a3e09b42a69a541c27f9ff87f5b9c3cf062e85c3309",
+    "packages/studio/src/official-extensions/multiplayer/adapters/replicaAdapter.ts": "ee2e61bf759357e45ad32a0769e57f6e1529992024d5194c243cb56ac8e027b4",
+    "packages/studio/src/official-extensions/multiplayer/presentationLimits.ts": "291e8e64ad41aab36b6c1ea43a62c3a8983a1e5f37bc2e9ca7b56c4daf9e6495",
+    "packages/studio/src/official-extensions/runtimePayloadBudget.test.ts": "a7f1b26c5840fe0c311e2abd814f2ae37553dc4106f2b09353a50dc2360cbd6b",
+    "packages/studio/src/python/blocks/blockly.test.ts": "a22dbd47ecf0c60967c4dc1aa339455a779f0add55f81d67099b6aa0f39eb3a3",
+    "packages/studio/tests/multiplayer/adapter-harness.test.ts": "9a747a48cdf0f3d75913f554411bd732ebdaea35ff6eb5b61b3501e955089b1e",
+    "packages/studio/tests/multiplayer/adapter-harness.ts": "2627b77b7eb38baec0382eb596b716efdeeb6d1a0c9d7597fb4ec52e517ccf63",
+    "packages/studio/tests/multiplayer/fixtures.ts": "162615c6145e0184522f818a2129e8abf43eae878bff689a4162880b9294c8ea",
+    "packages/studio/tests/multiplayer/game3dAdvancedPresentation.ts": "8a130b2c57863ea42f2effc14820b8370c205610d4224816f1b3322ddb183449",
+    "packages/studio/tests/multiplayer/game3dPresentation.ts": "9a3d7be069f9f03ffd21ef064366f163457c612d1ac3587d1bcb90fe02f1b1a1",
+    "packages/studio/tests/multiplayer/mp36-integration-review.test.ts": "1e88e960ecdf7a931e06e55bf11bf233e13e070fa04e40c4949794144a7257a6",
+    "packages/studio/tests/multiplayer/mp37-presentation-capacity.test.ts": "d83bdf9dcaeddc5171b7882d6152db35a6cd1e86b0614305151967cf5c2ae37c",
+    "packages/studio/tests/multiplayer/threeObservation.ts": "833cfd9afb3ba76a31ec574b0277d29db5995bdc958846d9b4ddf7f80665b914"
+  },
+  "delivery": {
+    "push": false,
+    "merge": false,
+    "deploy": false,
+    "sharedDatabaseAccess": false
+  }
+}

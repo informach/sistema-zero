@@ -49,7 +49,7 @@ const phase = (id: string, mode: string, next: string | null, untilTick: number 
 })
 
 /** As regras de cada variante, ainda como dados do projeto (antes de compilar). */
-export type FamilyEngine = 'game-2d' | 'game-2d-advanced' | 'game-3d'
+export type FamilyEngine = 'game-2d' | 'game-2d-advanced' | 'game-3d' | 'game-3d-advanced'
 
 export function familyRules(variant: RulesVariant, engine: FamilyEngine = 'game-2d'): Json {
   const base = structuredClone(race2d) as Json
@@ -72,7 +72,7 @@ export function familyRules(variant: RulesVariant, engine: FamilyEngine = 'game-
     if (variant === 'turn-based') actions.push({ ...PASS_ACTION, phaseIds: ['play'] })
   }
   base.actions = actions
-  if (engine === 'game-3d') {
+  if (engine === 'game-3d' || engine === 'game-3d-advanced') {
     // The shared contract uses a neutral scene, now in true 3D. The park's ramps, capsules,
     // gravity and delayed GLBs have their separate real-kernel suite (MP-36).
     const checked = validateRules(base)

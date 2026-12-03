@@ -3567,6 +3567,7 @@ const gameKit3DRuntimeAfterModelSource = `
   function disposeAll() {
     if (disposed) return;
     disposed = true;
+    stateQueue.length = 0;
     lifecycleGeneration++;
     if (renderer) renderer.setAnimationLoop(null);
     _hostPaused = false;

@@ -17,6 +17,7 @@
  * - `createCapsule` recebe o raio e a ALTURA TOTAL (as duas pontas incluídas), em pé no eixo y.
  */
 import type { Camera, Object3D, Scene } from 'three'
+import { MULTIPLAYER_PRESENTATION_MAX_OBJECTS } from '../multiplayer/presentationLimits'
 
 /** Uma cena viva do Jogo 3D (o `world` de `createScene`); os demais campos são do motor. */
 export interface Game3dScene {
@@ -142,4 +143,4 @@ export const GAME_3D_HOST_API_KEYS = [
 ] as const satisfies readonly (keyof Game3dHostApi)[]
 
 /** Teto de objetos de apresentação por cena, somando todas as camadas (o mesmo do runtime). */
-export const GAME_3D_PRESENTATION_MAX_OBJECTS = 300
+export const GAME_3D_PRESENTATION_MAX_OBJECTS = MULTIPLAYER_PRESENTATION_MAX_OBJECTS

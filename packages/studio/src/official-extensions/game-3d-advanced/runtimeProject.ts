@@ -43,19 +43,21 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
         executeProjectFactory();
       }
     }
+    if (disposed) return;
     var hooks = resuming ? null : enterStateHooks[n];
     if (hooks) {
-      for (var i = 0; i < hooks.length; i++) {
+      for (var i = 0; i < hooks.length && !disposed; i++) {
         try { hooks[i](); } catch (e) { warn('erro no "quando o jogo entrar no estado ' + n + '": ' + e); }
       }
     }
     // Começar a partida é começar a fase 1 (depois do "Quando o jogo entrar no estado jogando").
-    if (newRun) runLevelStart();
+    if (newRun && !disposed) runLevelStart();
     // Os moldes foram refeitos: a cena de quem hospeda é outra.
     if (newRun) renewHostScene('restart');
   }
 
   function setState(name) {
+    if (disposed) return;
     var n = text(name, '');
     if (!n) return;
     stateQueue.push(n);
@@ -64,7 +66,7 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     changingState = true;
     var transitions = 0;
     try {
-      while (stateQueue.length) {
+      while (stateQueue.length && !disposed) {
         var requested = stateQueue.shift();
         if (!requested || (requested === state && !_forceNewRun)) continue;
         if (transitions >= MAX_GAME_STATE_TRANSITIONS) {
@@ -133,6 +135,7 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
   }
 
   function runProject(fn) {
+    if (disposed) return;
     if (typeof fn !== 'function') {
       warn('o projeto precisa de uma função de início');
       return;

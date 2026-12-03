@@ -1,3 +1,5 @@
+import { GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS } from './runtimeContract'
+
 /**
  * Quem HOSPEDA o Jogo 3D Avançado (MP-37): a prévia (pausa e recomeço) e o Multiplayer, que mostra
  * numa camada própria o que o kernel decidiu. Fragmento inserido na IIFE do runtime principal
@@ -18,7 +20,7 @@
  *   câmera; o desenho continua. Acaba no `disposeAll`.
  * - CAMADA de apresentação: objetos fora dos moldes vivos da criança (fora do teto de 200, da
  *   grade, da mira, das zonas, do "Para cada", da física local e dos ganchos de estado), com teto
- *   próprio de 300 por cena somando as camadas. Instância de molde = clone do molde da criança
+ *   próprio derivado dos limites da simulação por cena somando as camadas. Instância de molde = clone do molde da criança
  *   (recursos compartilhados com contagem de usos, custo de modelo dentro do orçamento global). A
  *   pose entra só por `setPose` (o caminho online da física, `runtimePhysics.ts`).
  *
@@ -27,7 +29,7 @@
  */
 export const gameKit3DHostRuntimeSource = `
   // ---- Quem hospeda o jogo (a prévia e o Multiplayer) ----
-  var MAX_HOSTED_OBJECTS = 300;
+  var MAX_HOSTED_OBJECTS = ${GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS};
   var _hostPaused = false;
   var _hostScene = null;
   var _hostSerial = 0;
@@ -86,6 +88,7 @@ export const gameKit3DHostRuntimeSource = `
   function renewHostScene(type) {
     _hostRenewPending = false;
     retireHostScene();
+    if (disposed) return;
     _hostScene = !disposed && worldReady && scene
       ? Object.freeze({ serial: ++_hostSerial, scene: scene, camera: camera, renderer: renderer })
       : null;
@@ -316,6 +319,7 @@ export const gameKit3DHostRuntimeSource = `
     };
     // A caixa DECLARADA do molde (as medidas das peças), que não muda quando um modelo chega.
     layer.moldBox = function (name) {
+      if (!live()) return null;
       var m = molds[text(name, '')];
       if (!m || !m.partBoxes.length) return null;
       var box = null;

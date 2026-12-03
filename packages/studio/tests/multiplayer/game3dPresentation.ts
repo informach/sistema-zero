@@ -1,5 +1,4 @@
 /** Observe actual scene objects, independently of the adapter's recorded requests. Bun only. */
-import { Box3, type Object3D, Vector3 } from 'three'
 import {
   createGame3dWindow,
   settle,
@@ -7,8 +6,8 @@ import {
 import { GAME_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dPresentation'
 import { createGame3dRuntimeBridge } from '../../src/official-extensions/multiplayer/adapters/game3dRuntimeBridge'
 import { simulatorControls } from '../../src/official-extensions/multiplayer/simulator/rulesControls'
-import type { NativeReplica } from './contract'
 import { FAMILY_APPEARANCE, type HarnessPresentation } from './harness-core'
+import { createThreeObserver } from './threeObservation'
 
 export async function createThreePresentation(rules: unknown): Promise<HarnessPresentation> {
   const window = createGame3dWindow()
@@ -37,36 +36,7 @@ export async function createThreePresentation(rules: unknown): Promise<HarnessPr
     approvedAsset: () => false,
     hud: window.hud,
   })
-  const cache = new WeakMap<Object3D, NativeReplica>()
-  const native = (object: Object3D): NativeReplica => {
-    const existing = cache.get(object)
-    if (existing) return existing
-    const result: NativeReplica = {
-      get x() {
-        return object.position.x
-      },
-      get y() {
-        return object.position.y
-      },
-      get z() {
-        return object.position.z
-      },
-      get quaternion(): readonly [number, number, number, number] {
-        return [object.quaternion.x, object.quaternion.y, object.quaternion.z, object.quaternion.w]
-      },
-      get w() {
-        return new Box3().setFromObject(object).getSize(new Vector3()).x
-      },
-      get h() {
-        return new Box3().setFromObject(object).getSize(new Vector3()).y
-      },
-      get opacity() {
-        return object.visible ? 1 : 0
-      },
-    }
-    cache.set(object, result)
-    return result
-  }
+  const native = createThreeObserver()
   const roots = () => window.scene()?.scene.getObjectByName('sz-apresentacao')?.children ?? []
   const restart = () =>
     new Promise<void>((resolve, reject) => {

@@ -18,6 +18,7 @@
  *   modelo .glb chega: é por ela que a instância é encaixada no collider das regras.
  */
 import type { Camera, Object3D, Scene, WebGLRenderer } from 'three'
+import { MULTIPLAYER_PRESENTATION_MAX_OBJECTS } from '../multiplayer/presentationLimits'
 
 /** A cena vigente: um marcador congelado por execução do mundo. */
 export interface Game3dAdvancedScene {
@@ -152,4 +153,4 @@ export const GAME_3D_ADVANCED_HOST_API_KEYS = [
 ] as const satisfies readonly (keyof Game3dAdvancedHostApi)[]
 
 /** Teto de objetos de apresentação por cena, somando as camadas (o mesmo do runtime). */
-export const GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS = 300
+export const GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS = MULTIPLAYER_PRESENTATION_MAX_OBJECTS

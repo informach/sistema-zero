@@ -168,7 +168,7 @@ describe('a aba Desempenho (proposta aprovada em 20/11/2026)', () => {
     expect(stores.ui.getState().measuring).toBe(true)
     act(() => perfWindowFor(stores.ui).getState().push(fatia))
     const painel = screen.getByRole('tabpanel')
-    expect(within(painel).getByText('22')).toBeTruthy()
+    expect(await within(painel).findByText('22')).toBeTruthy()
     expect(within(painel).getByText('45')).toBeTruthy()
     // A memória do jogo o navegador não informa: sem leitura, marcada como indisponível.
     expect(within(painel).getAllByText('Sem leitura')).toHaveLength(1)

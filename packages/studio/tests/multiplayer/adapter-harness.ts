@@ -16,15 +16,19 @@ import type { EngineId, MultiplayerMode, PlayerSlot } from '@sistemazero/core/mu
 import { gameTwoDRuntime } from '../../src/official-extensions/game-2d/runtime'
 import { gameKitRuntime } from '../../src/official-extensions/game-2d-advanced/runtime'
 import { gameThreeDRuntime } from '../../src/official-extensions/game-3d/runtime'
+import { gameKit3DRuntime } from '../../src/official-extensions/game-3d-advanced/runtime'
 import { createGame2dAdapter } from '../../src/official-extensions/multiplayer/adapters/game2d'
 import { createGame2dAdvancedAdapter } from '../../src/official-extensions/multiplayer/adapters/game2dAdvanced'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedPhysics'
 import { createGame3dAdapter } from '../../src/official-extensions/multiplayer/adapters/game3d'
+import { createGame3dAdvancedAdapter } from '../../src/official-extensions/multiplayer/adapters/game3dAdvanced'
+import { GAME_3D_ADVANCED_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dAdvancedPresentation'
 import { GAME_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dPresentation'
 import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simulator/__tests__/kernel'
 import { compileFamilyRules, type FamilyEngine } from './fixtures'
 import { createAdvancedPresentation } from './game2dAdvancedPresentation'
 import { createGame2dWindow, FAMILY_GAME_SCRIPT } from './game2dWindow'
+import { createThreeAdvancedPresentation } from './game3dAdvancedPresentation'
 import { createThreePresentation } from './game3dPresentation'
 import {
   type AdapterEvidence,
@@ -45,15 +49,39 @@ export const OFFICIAL_ADAPTERS: Partial<Record<EngineId, AdapterUnderTest['creat
   'game-2d-advanced': (bridge) =>
     createGame2dAdvancedAdapter(bridgeForEngine(bridge, 'game-2d-advanced')),
   'game-3d': (bridge) => createGame3dAdapter(bridgeForEngine(bridge, 'game-3d')),
+  'game-3d-advanced': (bridge) =>
+    createGame3dAdvancedAdapter(bridgeForEngine(bridge, 'game-3d-advanced')),
 }
 
 const studio = resolve(import.meta.dir, '../..')
-const ADAPTER_SOURCES = [
-  'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
-  'src/official-extensions/multiplayer/adapters/game2d.ts',
-  'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
-  'src/official-extensions/multiplayer/adapters/game2dRuntimeBridge.ts',
-]
+const RUNTIMES: Record<FamilyEngine, string> = {
+  'game-2d': gameTwoDRuntime,
+  'game-2d-advanced': gameKitRuntime,
+  'game-3d': gameThreeDRuntime,
+  'game-3d-advanced': gameKit3DRuntime,
+}
+const ADAPTER_MODULES: Record<FamilyEngine, readonly string[]> = {
+  'game-2d': ['game2d', 'game2dRuntimeBridge'],
+  'game-2d-advanced': ['game2dAdvanced', 'game2dAdvancedRuntimeBridge', 'game2dAdvancedPhysics'],
+  'game-3d': ['game3d', 'game3dRuntimeBridge', 'game3dPresentation'],
+  'game-3d-advanced': [
+    'game3dAdvanced',
+    'game3dAdvancedRuntimeBridge',
+    'game3dAdvancedPresentation',
+    'game3dPresentation',
+  ],
+}
+const PRESENTATIONS = {
+  'game-2d-advanced': {
+    descriptor: GAME_2D_ADVANCED_PRESENTATION,
+    create: createAdvancedPresentation,
+  },
+  'game-3d': { descriptor: GAME_3D_PRESENTATION, create: createThreePresentation },
+  'game-3d-advanced': {
+    descriptor: GAME_3D_ADVANCED_PRESENTATION,
+    create: createThreeAdvancedPresentation,
+  },
+}
 const VARIANTS: readonly RulesVariant[] = [
   'cooperative',
   'turn-based',
@@ -78,13 +106,7 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
     const rules = {} as Record<RulesVariant, unknown>
     const hashes: Record<string, string> = {
       kernel: kernel.hash,
-      [`${engine}-runtime`]: sha256(
-        engine === 'game-2d'
-          ? gameTwoDRuntime
-          : engine === 'game-3d'
-            ? gameThreeDRuntime
-            : gameKitRuntime,
-      ),
+      [`${engine}-runtime`]: sha256(RUNTIMES[engine]),
     }
     for (const variant of VARIANTS) {
       const compiled = await compileFamilyRules(variant, kernel.hash, engine)
@@ -92,42 +114,25 @@ export function bunEnvironment(engine: FamilyEngine = 'game-2d'): Promise<Harnes
       hashes[`rules:${variant}`] = compiled.manifest.rulesHash
     }
     const sources = await Promise.all(
-      (engine === 'game-2d'
-        ? ADAPTER_SOURCES
-        : engine === 'game-3d'
-          ? [
-              'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
-              'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
-              'src/official-extensions/multiplayer/adapters/game3d.ts',
-              'src/official-extensions/multiplayer/adapters/game3dRuntimeBridge.ts',
-              'src/official-extensions/multiplayer/adapters/game3dPresentation.ts',
-            ]
-          : [
-              'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
-              'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
-              'src/official-extensions/multiplayer/adapters/game2dAdvanced.ts',
-              'src/official-extensions/multiplayer/adapters/game2dAdvancedRuntimeBridge.ts',
-              'src/official-extensions/multiplayer/adapters/game2dAdvancedPhysics.ts',
-            ]
-      ).map((path) => readFile(resolve(studio, path), 'utf8')),
+      [
+        'src/official-extensions/multiplayer/adapter-runtime-contract.ts',
+        'src/official-extensions/multiplayer/adapters/replicaAdapter.ts',
+        ...ADAPTER_MODULES[engine].map(
+          (module) => `src/official-extensions/multiplayer/adapters/${module}.ts`,
+        ),
+      ].map((path) => readFile(resolve(studio, path), 'utf8')),
     )
     // Fim de linha normalizado: o mesmo hash no Windows (CRLF na cópia de trabalho) e no CI.
     hashes[`${engine}-adapter`] = sha256(sources.join('\n').replace(/\r\n/g, '\n'))
     return {
       engineId: engine,
-      ...(engine === 'game-3d'
-        ? {
-            descriptor: GAME_3D_PRESENTATION,
+      ...(engine === 'game-2d'
+        ? {}
+        : {
+            descriptor: PRESENTATIONS[engine].descriptor,
             createPresentation: (_slot: PlayerSlot, rules: unknown) =>
-              createThreePresentation(rules),
-          }
-        : engine === 'game-2d-advanced'
-          ? {
-              descriptor: GAME_2D_ADVANCED_PRESENTATION,
-              createPresentation: (_slot: PlayerSlot, rules: unknown) =>
-                createAdvancedPresentation(rules),
-            }
-          : {}),
+              PRESENTATIONS[engine].create(rules),
+          }),
       name: 'bun-window-falsa',
       kernel,
       rules,
@@ -152,7 +157,7 @@ export async function verifyAdapter(
     target,
     adapter: create ? { name: 'official', create } : null,
     environment: await bunEnvironment(
-      engineId === 'game-2d-advanced' || engineId === 'game-3d' ? engineId : 'game-2d',
+      engineId in RUNTIMES ? (engineId as FamilyEngine) : 'game-2d',
     ),
     scenarios: options.scenarios,
   })

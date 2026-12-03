@@ -67,10 +67,20 @@ export function createReplicaAdapter<E extends EngineId>(
   }
 
   function reconcile(state: ParticipantState) {
-    const seen = new Set<number>()
+    const generations = new Map(
+      state.publicState.entities
+        .filter((entity) => definitions.has(entity.definitionId))
+        .map((entity) => [entity.entityId, entity.generation] as const),
+    )
+    // Retire obsolete replicas first: two valid snapshots must not require double capacity.
+    for (const [entityId, current] of bound) {
+      if (generations.get(entityId) === current.generation) continue
+      if (runtime.findBoundEntity(entityId) === current.handle)
+        runtime.removeReplica(current.handle)
+      bound.delete(entityId)
+    }
     for (const entity of state.publicState.entities) {
       if (!definitions.has(entity.definitionId)) continue
-      seen.add(entity.entityId)
       const view = authorizedView(entity, state, definitions)
       const current = bound.get(entity.entityId)
       // clear/restart can invalidate local handles while the authoritative entity survives.
@@ -84,12 +94,6 @@ export function createReplicaAdapter<E extends EngineId>(
         generation: entity.generation,
         handle: runtime.createReplica(view),
       })
-    }
-    for (const [entityId, current] of bound) {
-      if (seen.has(entityId)) continue
-      if (runtime.findBoundEntity(entityId) === current.handle)
-        runtime.removeReplica(current.handle)
-      bound.delete(entityId)
     }
   }
 
@@ -121,9 +125,10 @@ export function createReplicaAdapter<E extends EngineId>(
   function onLifecycle(event: 'stop' | 'restart' | 'dispose') {
     if (event === 'stop') {
       pulse = null
+      // Pausing cancels commands that have not been dispatched, including discrete actions.
+      queued = []
       if (continuous) {
         continuous = { ...continuous, values: continuous.values.map(() => 0) }
-        queued = queued.filter((input) => input.action !== movement?.action)
         queued.push(continuous)
       }
       return

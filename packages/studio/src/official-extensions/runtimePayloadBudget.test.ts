@@ -363,7 +363,10 @@ const BUDGETS: readonly {
     // 217_947 caracteres, gzip Windows 63_470: o bloco coube no teto de antes.
     // MP-37 medido: 232_924 caracteres; gzip Linux 65_259 / Windows 67_821.
     extension: gameKit3DExtension,
-    maxChars: 233_050,
+    // Integração MP-37: +176 caracteres pelas guardas de descarte e camada vigente.
+    // Medido: 233_100; gzip Linux 65_306 / Windows 67_866, ainda nos tetos existentes.
+    // Recibo: docs/qa/multiplayer/MP-37-integracao-payload.json.
+    maxChars: 233_200,
     maxGzipBytes: 65_400,
     maxGzipBytesWindows: 67_950,
   },
@@ -377,7 +380,8 @@ const BUDGETS: readonly {
     // 21/11 (lote 4): 210_870 caracteres, gzip Windows 61_667 e Linux 59_316 (CI 44932070234;
     // antes 213_058 / 62_755). Revisão do lote 4: 210_202 / Windows 61_269 (Linux ~58_940).
     // MP-37 medido: 225_242 caracteres; gzip Linux 63_126 / Windows 65_581.
-    maxChars: 225_350,
+    // Mesmas guardas: 225_418 caracteres; gzip Linux 63_174 / Windows 65_630.
+    maxChars: 225_500,
     maxGzipBytes: 63_250,
     maxGzipBytesWindows: 65_700,
   },

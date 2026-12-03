@@ -10,54 +10,59 @@ import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simul
 import { bunEnvironment, MODES, OFFICIAL_ADAPTERS, verifyAdapter } from './adapter-harness'
 import { runAdapterVerification } from './harness-core'
 
-test('Jogo 3D usa o contrato completo nos três modos, incluindo híbrido, privado e replay', async () => {
-  for (const mode of MODES) {
-    const result = await verifyAdapter('game-3d', mode, 'browser')
-    expect(result.passed, JSON.stringify(result.checks.filter((check) => !check.passed))).toBe(true)
-    expect(result.checks.length).toBeGreaterThanOrEqual(92)
-  }
-}, 120_000)
+for (const engine of ['game-3d', 'game-3d-advanced'] as const) {
+  test(`${engine} usa o contrato completo nos três modos, incluindo híbrido, privado e replay`, async () => {
+    for (const mode of MODES) {
+      const result = await verifyAdapter(engine, mode, 'browser')
+      expect(result.passed, JSON.stringify(result.checks.filter((check) => !check.passed))).toBe(
+        true,
+      )
+      expect(result.checks.length).toBeGreaterThanOrEqual(92)
+    }
+  }, 120_000)
 
-for (const corrupted of ['z', 'quaternion'] as const)
-  test(`a observação nativa do contrato recusa ${corrupted} incorreto no motor 3D`, async () => {
-    const environment = await bunEnvironment('game-3d')
-    const create = environment.createPresentation
-    const adapter = OFFICIAL_ADAPTERS['game-3d']
-    if (!create || !adapter) throw new Error('Jogo 3D não registrado.')
-    const result = await runAdapterVerification({
-      engineId: 'game-3d',
-      mode: 'cooperative',
-      target: 'browser',
-      adapter: { name: `fixture:wrong-native-${corrupted}`, create: adapter },
-      scenarios: ['partida'],
-      environment: {
-        ...environment,
-        async createPresentation(slot, rules) {
-          const driver = await create(slot, rules)
-          return {
-            ...driver,
-            observed: {
-              ...driver.observed,
-              lastReplica() {
-                const native = driver.observed.lastReplica()
-                return native
-                  ? new Proxy(native, {
-                      get(target, key, receiver) {
-                        if (key === 'z' && corrupted === 'z') return (target.z ?? 0) + 1
-                        if (key === 'quaternion' && corrupted === 'quaternion') return [1, 0, 0, 0]
-                        return Reflect.get(target, key, receiver)
-                      },
-                    })
-                  : null
+  for (const corrupted of ['z', 'quaternion'] as const)
+    test(`a observação nativa do contrato recusa ${corrupted} incorreto no motor ${engine}`, async () => {
+      const environment = await bunEnvironment(engine)
+      const create = environment.createPresentation
+      const adapter = OFFICIAL_ADAPTERS[engine]
+      if (!create || !adapter) throw new Error('Jogo 3D não registrado.')
+      const result = await runAdapterVerification({
+        engineId: engine,
+        mode: 'cooperative',
+        target: 'browser',
+        adapter: { name: `fixture:wrong-native-${corrupted}`, create: adapter },
+        scenarios: ['partida'],
+        environment: {
+          ...environment,
+          async createPresentation(slot, rules) {
+            const driver = await create(slot, rules)
+            return {
+              ...driver,
+              observed: {
+                ...driver.observed,
+                lastReplica() {
+                  const native = driver.observed.lastReplica()
+                  return native
+                    ? new Proxy(native, {
+                        get(target, key, receiver) {
+                          if (key === 'z' && corrupted === 'z') return (target.z ?? 0) + 1
+                          if (key === 'quaternion' && corrupted === 'quaternion')
+                            return [1, 0, 0, 0]
+                          return Reflect.get(target, key, receiver)
+                        },
+                      })
+                    : null
+                },
               },
-            },
-          }
+            }
+          },
         },
-      },
-    })
-    expect(result.passed).toBe(false)
-    expect(result.checks.some((check) => check.name === 'transform' && !check.passed)).toBe(true)
-  }, 60_000)
+      })
+      expect(result.passed).toBe(false)
+      expect(result.checks.some((check) => check.name === 'transform' && !check.passed)).toBe(true)
+    }, 60_000)
+}
 
 test('falha ao abrir a segunda janela libera a primeira cena, ponte e listeners', async () => {
   const kernel = await qualifiedKernel()

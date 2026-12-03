@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test'
+import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
 import {
   type AnimationMixer,
   type BufferGeometry,
@@ -90,7 +91,9 @@ describe('SZGameKit3D — APIs de quem hospeda', () => {
       expect(typeof api[key]).toBe('function')
       expect(Object.keys(api)).not.toContain(key)
     }
-    expect(GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS).toBe(300)
+    expect(GAME_3D_ADVANCED_PRESENTATION_MAX_OBJECTS).toBe(
+      2 * MULTIPLAYER_LIMITS_V1.maxEntities + MULTIPLAYER_LIMITS_V1.maxColliders,
+    )
   })
 
   it('a cena nasce com o mundo, muda a cada partida nova e nunca volta; avisos fora da chamada', async () => {
@@ -486,7 +489,7 @@ describe('SZGameKit3D — APIs de quem hospeda · revisão', () => {
     expect(runtimeBody.split(anchor)).toHaveLength(2)
     const body = runtimeBody.replace(
       anchor,
-      '\nwindow.__szG3kCost = function () { return activeModelCost.meshes; };' + anchor,
+      `\nwindow.__szG3kCost = function () { return activeModelCost.meshes; };${anchor}`,
     )
     const kit = (await loadStartedKit(
       (kitApi) =>
@@ -542,6 +545,41 @@ describe('SZGameKit3D — APIs de quem hospeda · revisão', () => {
 })
 
 describe('SZGameKit3D — APIs de quem hospeda · revisão independente', () => {
+  it('descarte durante uma transição cancela os recomeços já enfileirados', async () => {
+    let recipes = 0
+    const { api } = await startKit((kit) => {
+      recipes++
+      heroMold(kit)
+      kit.onEnterState('jogando', () => {
+        kit.setState('menu')
+        kit.setState('jogando')
+        ;(kit as Api).disposeAll()
+      })
+    })
+    const lifecycle = record(api)
+    expect(api.restart()).toBe(true)
+    expect(recipes).toBe(2)
+    expect(api.currentScene()).toBeNull()
+    api.setState('menu')
+    api.setState('jogando')
+    api.runProject(() => {
+      recipes++
+    })
+    expect(recipes).toBe(2)
+    await settle()
+    expect(lifecycle.types().at(-1)).toBe('dispose')
+    lifecycle.stop()
+  })
+
+  it('uma camada descartada não consulta moldes da cena seguinte', async () => {
+    const { api } = await startKit()
+    const old = layerOf(api)
+    expect(old.moldBox('heroi')).not.toBeNull()
+    expect(api.restart()).toBe(true)
+    expect(layerOf(api).moldBox('heroi')).not.toBeNull()
+    expect(old.moldBox('heroi')).toBeNull()
+  })
+
   it('um clone que falha não para o laço nem gasta vaga da camada', async () => {
     ;(window as unknown as Record<string, unknown>).__SZGAME_ASSETS_3D = {
       simples: { kind: 'model3d', dataUrl: makeAnimatedGlb('simples') },

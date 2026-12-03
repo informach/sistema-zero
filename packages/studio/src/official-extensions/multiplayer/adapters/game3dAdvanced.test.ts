@@ -53,6 +53,24 @@ const codeOf = async (work: () => unknown) => {
 }
 
 describe('adaptador do Jogo 3D Avançado', () => {
+  test('pausar cancela o tiro ainda não enviado e não o executa ao retomar', async () => {
+    const { adapter, window } = await attached()
+    try {
+      window.key('Enter', 'keydown')
+      window.api.pause()
+      await settle()
+      expect(adapter.collectInput(1).some((input) => input.action === 'fire')).toBe(false)
+      window.api.resume()
+      await settle()
+      expect(adapter.collectInput(2).some((input) => input.action === 'fire')).toBe(false)
+      window.key('Enter', 'keydown')
+      expect(adapter.collectInput(3).some((input) => input.action === 'fire')).toBe(true)
+    } finally {
+      adapter.detach()
+      window.api.disposeAll()
+    }
+  })
+
   test('declara o motor, as unidades e os eixos: 1 bloco por unidade, y para cima, origem no centro', async () => {
     const { adapter, window } = await attached()
     expect(adapter.engineId).toBe('game-3d-advanced')
