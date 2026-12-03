@@ -8,6 +8,9 @@ mock.module('@/server/session', () => ({ getSession }))
 mock.module('../../src/server/session', () => ({ getSession }))
 mock.module('@/server/shell', () => ({ shell: { gateway: { gatewayFetchReadonly } } }))
 mock.module('../../src/server/shell', () => ({ shell: { gateway: { gatewayFetchReadonly } } }))
+mock.module('../../src/app/pais/_components/parent-shell', () => ({
+  ParentShell: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}))
 mock.module('next/navigation', () => ({
   redirect: (url: string) => {
     throw new Error('REDIRECT:' + url)
