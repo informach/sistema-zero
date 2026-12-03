@@ -2457,9 +2457,91 @@
         "R96"
       ],
       "acceptance": ["T09", "T10", "T11", "T19", "T30", "T31", "T37"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": []
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "implementation_front_delivery",
+          "base": "d7b33ee02",
+          "commits": [
+            "747bcfae4",
+            "165adc8fd",
+            "1a1c51a5d",
+            "6f33e8303",
+            "4c2b61914",
+            "a2208c29a",
+            "3f0c2a981"
+          ],
+          "migrations": {
+            "members": "pending ordinal from coordination (F1); tables only in schema.ts: activity_attempts, attempt_project_revisions, participation_evidence, activity_attempt_operations, shared_learning_sessions, shared_learning_participants, journey_executions; no existing table altered"
+          },
+          "guide": "docs/implantacao/fase-1/player-atividades.md",
+          "decisions": [
+            "Home variant: the child declares non-automatic criteria (with \"tive ajuda\"); pending validation only for rules with a professional.",
+            "Libraries inside Cursos (/bibliotecas) plus \"Continuar atividade\" on the home page.",
+            "Sibling pair complete: guardian creates with organize_activities and coverage for both; each child joins with own study session and license; authorship per saved revision."
+          ],
+          "scope": "Core contract (attempt, strict commands, completion policy derived from the P1-10 variant, pure completion decision). Members: attempts with current license on every command (30/90 continuity after), start only on current non-withdrawn revision and home variant, replay by operationId, expectedVersion, restart and variant successor preserving the previous attempt, project revisions by sha256 (bytes through the BFF private bucket), server-side verification on the exact latest saved revision (evaluator outage = technical_unavailable), child declarations, completion without XP, safety withdrawal blocks (410), sibling pair, journey self_directed execution with pinned manifest. Gateway routes. Kids pages, BFF and parents pair page; member-shell player with the real Studio editor."
+        },
+        {
+          "kind": "local_verification",
+          "database": "disposable PostgreSQL 16 with official migrations plus P1-11 DDL generated outside the repository (P111_LOCAL_DDL) until the official migration (F1)",
+          "core": {
+            "file": "tests/activity-attempts-contracts.test.ts",
+            "passed": 14,
+            "failed": 0
+          },
+          "membersSql": {
+            "file": "tests/db/activity-attempts.test.ts",
+            "passed": 12,
+            "failed": 0
+          },
+          "membersProbe": {
+            "file": "tests/proposta/p1-11.test.ts",
+            "assert": "assertP111",
+            "passed": 1,
+            "failed": 0
+          },
+          "gateway": {
+            "file": "tests/unit/activity-player-routes-config.test.ts",
+            "passed": 2,
+            "failed": 0
+          },
+          "kids": {
+            "file": "tests/activity-player.test.tsx",
+            "passed": 8,
+            "failed": 0
+          },
+          "kidsRegression": "nav-menu 9, component-boundaries 3, copy-sem-travessao 3, copy-sem-ia 3, copy-vocabulario 7, copy-jornada 3, back-button 5",
+          "browser": "tests/activity-player-browser.mjs added to the interfaces workflow; runs on GitHub only",
+          "sabotage": {
+            "cases": 23,
+            "detected": 23,
+            "method": "one protection broken per run (contract, service, repository, pair, Gateway, BFF), targeted single-file suite, restored by inverse replacement with SHA-256 check; the only survivor of the first round (stale playtest in SQL) was closed by a new test"
+          },
+          "qualification": "Real sources: P1-10 authoring/publication, P1-03 decision and continuity, PostgreSQL, Studio structure evaluator. Labelled doubles: Auth (study session, access identity, guardian authorization, validated by Core schemas), the ruleRef rule (F3) and evaluator outage; the browser proof also doubles the Studio editor. Doubles are not integration acceptance. No typecheck/build/browser run locally (machine constraint)."
+        },
+        {
+          "kind": "independent_review",
+          "findings": {
+            "total": 12,
+            "high": 2,
+            "medium": 3,
+            "low": 7,
+            "fixCommit": "3f0c2a981",
+            "corrected": "learner sheet schema in the BFF; long-session reads hiding new revisions and evidence; identical save no longer creates a revision or counts as contribution; restart only from the latest attempt of the lineage and races mapped to 409; safety-withdrawn project not served; withdrawn pair participant no longer reads the shared project; current license on restart; pair join after new publication; access rechecked on rejoin; verification body as object with the Studio body ceiling in Members (default 64 KB would reject it); same save retried with the same operation",
+            "keptByDesign": "completing while paused is allowed (pause coexists with any stage in the proposal)"
+          }
+        }
+      ],
+      "limitations": [
+        "F1: ordinal da migration do Members pendente com a coordenação; o SQL da P1-11 no CI só passa com a migration oficial.",
+        "F2: uso do bucket privado pelo BFF (activity-attempts/ e activity-materials/) a confirmar, ou troca pelo adaptador da fachada canônica de criações.",
+        "F3: ruleRef executável sem convenção (P1-10); native_check responde indisponível e não aprova até lá.",
+        "Pinta, Molda e Pensa ainda não abrem no player; exportação de projeto sem rota própria; V05 (tablet físico) pendente.",
+        "Members sem revisão de publicação de curso: a execução própria usa o id derivado do manifesto. Oficina (P1-15) e atribuição institucional (F2) só como contrato.",
+        "Sem publicação, venda, produção, envio real ou variável alterada. Integração, ajustes e aceite com a coordenação."
+      ],
+      "assignment": "Frente Claude Code (sessão ex-P1-14), repasse-p1-11-player-atividades.md; entregue para conferência da coordenação, sem aceite. Commits locais até a janela de publicação (F5)."
     },
     {
       "id": "P1-12",

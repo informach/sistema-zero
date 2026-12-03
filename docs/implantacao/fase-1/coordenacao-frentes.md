@@ -282,6 +282,26 @@ conversas fecha writer+status+rota+evento na mesma TX e adapta o aceite SQL.
 
 # Coordenação das frentes — fase 1
 
+**03/12 — P1-11 (frente Claude Code ex-P1-14): entregue para conferência, sem aceite.**
+Commits locais sobre d7b33ee02, publicados só na janela combinada (F5): reserva 747bcfae4;
+Core 165adc8fd; Members e Gateway 1a1c51a5d; telas 6f33e8303; provas e CI 4c2b61914; docs
+a2208c29a; correções da revisão 3f0c2a981; controle no commit desta nota. Guia:
+player-atividades.md.
+Sem migration: as 7 tabelas novas estão só no schema.ts até o ordinal (F1); o SQL da P1-11
+no CI só passa com a migration oficial, por isso não publicar antes dela. Provas locais, um
+arquivo por vez com Postgres descartável e o DDL gerado fora do repo: Core 14; Members SQL
+12 e assertP111 1 (P1-10 e P1-03 reais); Gateway 2; Kids 9; regressão Kids de textos e
+menu verde. Sabotagem: 23 casos, 23 acusados. Revisão independente: 12 achados (2 altos), todos
+os confirmados corrigidos com teste; concluir em pausa fica permitido. Integração não
+concluída: Auth (sessão de estudo, identidade, guarda) por dublê rotulado; editor do Estúdio
+por dublê na prova de navegador; R2 do BFF não exercitado (F2). Regiões editadas em
+compartilhados: core/package.json (export), members schema.ts (tabelas), composition-root
+(1 linha), server.ts (2 ganchos e o teto do corpo da conferência), error-handler (mapa),
+gateway.config.ts (1 linha), Kids nav.ts, proxy.ts, Início e /cursos (entrada), workflows
+ci/SQL/UI. Pendências: F1 ordinal; F2 bucket privado pelo BFF; F3 ruleRef executável
+(native_check responde indisponível); Pinta, Molda e Pensa fora do player; exportação sem rota;
+V05 no tablet físico. Sem venda, produção, envio real ou variável alterada.
+
 **03/12 — P1-11 (frente Claude Code ex-P1-14): início e reserva antes de editar.**
 Base staging d7b33ee02, worktree D:/sz-p111-20261203 (sem branch). Repasse
 repasse-p1-11-player-atividades.md. Decisões da direção: na variante doméstica a
