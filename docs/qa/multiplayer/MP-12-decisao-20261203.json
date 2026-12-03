@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "decisionRef": "owner-decision-mp12-20261203-v1",
+  "approvalSource": "Resposta da proprietária nesta conversa em 03/12/2026",
+  "answer": "Usar a regra proposta",
+  "recordedAt": "2026-12-03T09:10:41.886Z",
+  "selectionHash": "273844e8455d83422eaffe01cdb8d6be2feac49d081e13ea9a175c80adad8712",
+  "observedPlanHash": "cf015c3bda516f3f37f75b8be15840fcc38acdde016040ea6a1a220bc9e984d6",
+  "hashFormat": "sha256 of canonicalJson",
+  "activation": "not-applied",
+  "offers": 17,
+  "both": 4,
+  "individualOnly": 10,
+  "neither": 3,
+  "historicalSnapshots": "preserved",
+  "institutions": "require-explicit-license-MP-14"
+}

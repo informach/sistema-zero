@@ -1,5 +1,7 @@
 # MP-12: contrato da compra e benefícios de hospedagem
 
+Histórico do checkpoint. O [aceite final da MP-12](MP-12.md) registra a revisão, a decisão comercial e a homologação de 03/12/2026.
+
 Data: 30/11/2026. Branch: `feat/multiplayer-completo-20261129`. Estado: checkpoint implementado, revisado e verificado localmente. MP-12 permanece aberto para a homologação financeira em sandbox e a seleção comercial de ofertas e licenças. Nenhum catálogo real foi alterado; não houve push ou deploy.
 
 ## Comportamento implementado

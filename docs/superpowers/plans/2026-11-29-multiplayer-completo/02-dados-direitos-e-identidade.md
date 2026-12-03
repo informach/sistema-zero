@@ -93,11 +93,14 @@ test('intervalo futuro não cobre um intervalo vazio atual', () => {
 
 ## MP-12 · Benefícios estruturados no catálogo e snapshots
 
+**Estado:** concluída e revisada localmente em 03/12/2026; ver [aceite MP-12](../../../qa/multiplayer/MP-12.md). A proprietária aprovou a regra das dezessete ofertas; o plano real de staging permanece somente leitura e não aplicado. Contratos/snapshots, Catálogo/Admin e a API de homologação foram conferidos com seus limites explícitos. A aplicação comercial aguarda os leitores da release e a reconferência do plano; a transição histórica continua na MP-28.
+
+
 **Depende de:** MP-11. **Produz:** `studioHosting:{singlePlayer:boolean,multiplayer:boolean}` em fulfillment e snapshot versionados, com leitura de legado explícita.
 
 **Arquivos:** modificar `packages/catalog/src/domain/product/fulfillment.ts`, `interfaces/http/dtos.ts`, `packages/members/src/domain/entitlement/fulfillment.ts` e factories de snapshot de compra; criar `packages/core/src/multiplayer/hosting-benefits.ts`, `packages/catalog/tests/hosting-benefits.test.ts`, `packages/members/tests/integration/hosting-snapshot.test.ts`; criar `scripts/multiplayer/plan-catalog-benefits.ts`.
 
-- [ ] Escrever teste que preserva o benefício adquirido mesmo após edição da oferta:
+- [x] Escrever teste que preserva o benefício adquirido mesmo após edição da oferta:
 
 ```ts
 test('uma compra usa seu snapshot, não o catálogo editado depois', async () => {
@@ -109,8 +112,8 @@ test('uma compra usa seu snapshot, não o catálogo editado depois', async () =>
 
 As funções são helpers da integração que chamam catálogo/compra reais; `benefitsFromPurchase(id)` é adaptador de leitura da aplicação sob teste.
 - [x] Rodar teste via runner protegido; implementar leitores do formato novo antes de ativar escritores. Dado legado usa tabela de mapeamento versionada por produto/contrato, nunca inferência por nome visível ou slug parcialmente parecido. [Checkpoint local](../../../qa/multiplayer/MP-12-progresso.md); ativação pública e mapa comercial continuam pendentes.
-- [ ] Gerar plano read-only de ofertas e licenças selecionadas. Assinaturas/instituições podem receber multiplayer; cursos avulsos e presentes não recebem automaticamente. Não reescrever snapshots históricos ou fim de compras antigas.
-- [ ] Rodar testes catálogo/Members, DTOs Admin e compra real em sandbox financeiro, sem QA em métricas de produção. Registrar MP-12, versão do mapa e decisão comercial necessária para ativação; comitar.
+- [x] Gerar plano read-only de ofertas e licenças selecionadas. Assinaturas/instituições podem receber multiplayer; cursos avulsos e presentes não recebem automaticamente. Não reescrever snapshots históricos ou fim de compras antigas.
+- [x] Rodar testes catálogo/Members, DTOs Admin e compra real em sandbox financeiro, sem QA em métricas de produção. Registrar MP-12, versão do mapa e decisão comercial necessária para ativação; comitar.
 
 ## MP-13 · Ciclo financeiro V2 e outbox/inbox
 

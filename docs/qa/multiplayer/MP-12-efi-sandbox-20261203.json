@@ -1,0 +1,55 @@
+{
+  "scope": "provider-contract-only",
+  "environment": "efi-sandbox",
+  "startedAt": "2026-12-03T09:11:35.387Z",
+  "steps": [
+    {
+      "stage": "card-token",
+      "passed": true,
+      "tokenPrinted": false
+    },
+    {
+      "stage": "card-create",
+      "chargeId": "45133073",
+      "status": "PAID",
+      "totalInCents": "300"
+    },
+    {
+      "stage": "card-detail",
+      "chargeId": "45133073",
+      "status": "PAID",
+      "amountInCents": "300",
+      "paidAt": "2026-12-03T09:11:38.000Z"
+    },
+    {
+      "stage": "plan-create",
+      "planId": "72730"
+    },
+    {
+      "stage": "subscription-create",
+      "subscriptionId": "110207",
+      "status": "ACTIVE",
+      "firstChargeId": "45133074",
+      "firstChargeStatus": "PENDING"
+    },
+    {
+      "stage": "subscription-detail",
+      "subscriptionId": "110207",
+      "status": "ACTIVE",
+      "charges": [
+        {
+          "chargeId": "45133074",
+          "status": "PENDING",
+          "createdAt": "2026-12-03T09:11:40.000Z"
+        }
+      ]
+    },
+    {
+      "stage": "subscription-cancel",
+      "subscriptionId": "110207",
+      "status": "CANCELED",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
