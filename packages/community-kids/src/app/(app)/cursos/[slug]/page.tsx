@@ -58,8 +58,8 @@ export default async function CoursePage({
       ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
       : null
   const deliveryState = delivery?.status === 200 ? delivery.body?.state : null
-  // O "Abrir o Mural" do aviso de publicação (lote 17): o mural da instituição para quem não lê
-  // o Mural dos Criadores pelo degrau da conta. Só lido com o aviso na tela.
+  // O "Abrir o Mural" do aviso de publicação (lote 17): some para quem não lê o Mural dos
+  // Criadores pelo degrau da conta. Só lido com o aviso na tela.
   const muralHref =
     deliveryState === 'pending' || deliveryState === 'delivered'
       ? courseMuralHref(await getMyWallsReadonly())

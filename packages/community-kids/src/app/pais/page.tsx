@@ -5,13 +5,11 @@ import { lessonNumbers } from '@sistemazero/member-shell/lib/course-outline'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
-import { enrollmentAlerts, followUpCards } from '@/lib/codigo-inscricao'
 import { requestedStudyDestination } from '@/lib/entry-destination'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import type { CatalogCourseView } from '@/lib/types'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
-import { listEnrollments } from '@/server/institution-enrollments'
 import {
   getMyCourse,
   getProfileAllowanceReadonly,
@@ -69,12 +67,10 @@ export default async function ParentsPage({
   const ids = profiles.map((profile) => profile.id)
   // As autorizações de cada criança: o guia e o aviso de vencimento seguem o estado REAL da
   // família desde o primeiro quadro, não só o painel que o responsável abrir.
-  const [avatars, access, parentLessonIds, enrollments] = await Promise.all([
+  const [avatars, access, parentLessonIds] = await Promise.all([
     ids.length ? listAvatarsByProfileIdsReadonly(ids).catch(() => null) : null,
     listFamilyGrantsReadonly(ids),
     loadSkillLessonIds(courses.map((course) => course.courseSlug)),
-    // A inscrição pelo código esperando a criança (lote 14): melhor esforço, nunca derruba o Início.
-    listEnrollments().catch(() => null),
   ])
   const parentCourse =
     courses.find((course) => course.progress.percent > 0 && course.progress.percent < 100) ??
@@ -114,8 +110,6 @@ export default async function ParentsPage({
       parentLessonIds={parentLessonIds}
       saleCourse={saleCourse}
       purpose={purpose}
-      enrollmentAlerts={enrollmentAlerts(enrollments)}
-      followUps={followUpCards(enrollments)}
     />
   )
 }

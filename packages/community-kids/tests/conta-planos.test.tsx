@@ -4,7 +4,6 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import {
   CODE_SIX_MONTHS,
   COMMUNITY_MONTHLY_RENEWING,
-  enrollment,
   OFFERS,
   options,
   quote,
@@ -17,7 +16,7 @@ import {
 /**
  * A Conta (B8) do lote 15 (contrato `docs/familias-e-escolas/contratos/lote-15-planos.md`, seção
  * 9.1): "Você paga hoje" nos estados do plano, "De onde vem o acesso de cada filho" (com o recado
- * de cobertura e o do perfil extra sem plano), "Se algo mudar", "Tenho um código" e "Seus dados".
+ * de cobertura e o do perfil extra sem plano), "Se algo mudar" e "Seus dados".
  * Os preços saem das ofertas da leitura, nunca escritos à mão.
  */
 
@@ -48,7 +47,6 @@ const { ChildrenAccess } = await import('../src/app/pais/conta/_components/child
 const { IfSomethingChanges } = await import(
   '../src/app/pais/conta/_components/if-something-changes'
 )
-const { CodeButton } = await import('../src/app/pais/conta/_components/code-dialog')
 const { AccountData } = await import('../src/app/pais/conta/_components/account-data')
 const { ProfileAllowanceNote } = await import('../src/app/pais/profile-allowance-note')
 const { PlanosClient } = await import('../src/app/pais/conta/planos/planos-client')
@@ -288,51 +286,39 @@ describe('lote 15: o bloco "Você paga hoje" na tela', () => {
 })
 
 describe('lote 15: de onde vem o acesso de cada filho', () => {
-  test('a inscrição confirmada, por onde entra e o link da inscrição', () => {
+  test('um cartão por filho com por onde entra, sem linha nem link de inscrição', () => {
     render(
       <ChildrenAccess
         view={options()}
         items={[
-          { id: 'p1', name: 'Theo', enrollments: [enrollment()] },
-          {
-            id: 'p2',
-            name: 'Lia',
-            enrollments: [
-              enrollment({
-                id: '70000000-0000-4000-8000-000000000016',
-                institutionName: 'Colégio Araucária',
-                institutionKind: 'escola',
-                grade: 'ef6',
-                child: { profileId: 'p2', name: 'Lia' },
-              }),
-            ],
-          },
+          { id: 'p1', name: 'Theo' },
+          { id: 'p2', name: 'Lia' },
         ]}
         maxProfiles={2}
       />,
     )
-    expect(page()).toContain('Clínica Girassol, atendimento')
-    expect(page()).toContain('Entra pelo seu plano, com o código da Clínica Girassol.')
-    expect(page()).toContain('Colégio Araucária, contraturno, 6º ano')
-    expect(page()).toContain('Entra pelo seu plano, com o código do Colégio Araucária.')
-    expect(
-      screen
-        .getByRole('link', { name: 'Ver a inscrição na Clínica Girassol' })
-        .getAttribute('href'),
-    ).toBe('/pais/inscricao/70000000-0000-4000-8000-000000000015')
+    const cards = screen.getAllByRole('listitem')
+    expect(cards.map((card) => card.querySelector('h3')?.textContent)).toEqual(['Theo', 'Lia'])
+    // O plano pelo código diz a instituição que dá o preço (a da elegibilidade do funil).
+    for (const card of cards)
+      expect(card.textContent).toContain('Entra pelo seu plano, com o código da Clínica Girassol.')
+    expect(lib.childAccessLine(options({ eligibility: { codePlan: 'no', institutions: [] } }))).toBe(
+      'Entra pelo seu plano pelo código.',
+    )
+    expect(page().includes('Ver a inscrição')).toBe(false)
+    expect(screen.queryAllByRole('link').length).toBe(0)
     expect(page().includes('Nada foi apagado')).toBe(false)
   })
   test('o plano de R$ 97, sem plano, e o recado de cobertura acima do teto', () => {
     expect(
-      lib.childAccessLine(options({ current: COMMUNITY_MONTHLY_RENEWING }), [])?.replace(/ /g, ' '),
+      lib.childAccessLine(options({ current: COMMUNITY_MONTHLY_RENEWING }))?.replace(/ /g, ' '),
     ).toBe('Entra pelo seu plano de R$ 97.')
-    expect(lib.childAccessLine(options({ current: { state: 'none' } }), [])).toBe(
+    expect(lib.childAccessLine(options({ current: { state: 'none' } }))).toBe(
       'Sem o plano da família agora.',
     )
     expect(
       lib.childAccessLine(
         options({ current: { state: 'manual', sku: 'comunidade-dos-criadores' } }),
-        [],
       ),
     ).toBe('Entra pelo plano da família.')
     render(
@@ -341,7 +327,6 @@ describe('lote 15: de onde vem o acesso de cada filho', () => {
         items={['Theo', 'Lia', 'Bia', 'Davi'].map((name, index) => ({
           id: `p${index}`,
           name,
-          enrollments: [],
         }))}
         maxProfiles={3}
       />,
@@ -390,44 +375,7 @@ describe('lote 15: "Se algo mudar"', () => {
   })
 })
 
-describe('lote 15: "Tenho um código" e "Seus dados"', () => {
-  test('o código vai ao BFF e a tela segue para a inscrição', async () => {
-    render(<CodeButton />)
-    fireEvent.click(screen.getByRole('button', { name: 'Tenho um código' }))
-    expect(
-      screen.queryByRole('dialog', { name: 'Digite o código que você recebeu' }) !== null,
-    ).toBe(true)
-    fireEvent.change(screen.getByLabelText('Código que você recebeu'), {
-      target: { value: 'girassol criar' },
-    })
-    answer = () => ({ status: 200, body: { next: '/pais/codigo/GIRASSOL-CRIAR' } })
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
-    })
-    await waitFor(() => expect(pushes).toEqual(['/pais/codigo/GIRASSOL-CRIAR']))
-    expect(calls[0]).toEqual({
-      path: '/api/parents/codigo',
-      method: 'POST',
-      body: { code: 'girassol criar' },
-    })
-  })
-  test('código fora da forma: a frase da tela', async () => {
-    render(<CodeButton />)
-    fireEvent.click(screen.getByRole('button', { name: 'Tenho um código' }))
-    fireEvent.change(screen.getByLabelText('Código que você recebeu'), { target: { value: 'x' } })
-    answer = () => ({ status: 400, body: { error: { code: 'INVALID_CODE' } } })
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
-    })
-    await waitFor(() =>
-      expect(
-        screen.queryByText(
-          'Confira o código: ele tem letras, números e hífen, como GIRASSOL-CRIAR.',
-        ) !== null,
-      ).toBe(true),
-    )
-    expect(pushes).toEqual([])
-  })
+describe('lote 15: "Seus dados"', () => {
   test('"Alterar" grava nome, sobrenome e celular pelo PATCH de sempre', async () => {
     render(
       <AccountData
@@ -524,7 +472,7 @@ describe('lote 16: a Conta e a tela Planos com o plano de cortesia da instituiç
   })
 
   test('a linha de cada filho e o recado dos alvos', () => {
-    expect(lib.childAccessLine(courtesyView(), [enrollment()])).toBe(
+    expect(lib.childAccessLine(courtesyView())).toBe(
       'Entra pelo plano de cortesia.',
     )
     const manualQuote = manualTargets[0] ?? quote({ offerSlug: 'x', reason: 'manual-plan' })
@@ -548,7 +496,6 @@ describe('lote 16: a Conta e a tela Planos com o plano de cortesia da instituiç
       <PlanosClient
         view={courtesyView()}
         maxProfiles={MAX}
-        enrollments={[enrollment()]}
         childNames={['Theo']}
         profileLimit={2}
       />,
@@ -581,7 +528,6 @@ describe('lote 16: a Conta e a tela Planos com o plano de cortesia da instituiç
       <PlanosClient
         view={view}
         maxProfiles={MAX}
-        enrollments={[enrollment()]}
         childNames={['Theo']}
         profileLimit={2}
       />,

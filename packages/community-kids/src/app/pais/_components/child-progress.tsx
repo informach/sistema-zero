@@ -1,7 +1,5 @@
 'use client'
-import type { EnrollmentFollowUpView } from '@sistemazero/core/institutions'
 import { Skeleton } from '@sistemazero/ui/skeleton'
-import { ChildPlanBlock } from './child-plan-block'
 import { GuardedChildProgress } from './guarded-child-progress'
 import { type ChildrenStats, statsFor } from './use-children-stats'
 
@@ -13,17 +11,12 @@ export function ChildProgress({
   name = 'esta criança',
   stats,
   aside,
-  institutionPlans = [],
 }: {
   profileId: string
   name?: string
   stats: ChildrenStats
   aside?: React.ReactNode
-  institutionPlans?: readonly EnrollmentFollowUpView[]
 }) {
-  const plans = institutionPlans.map((view) => (
-    <ChildPlanBlock key={view.enrollmentId} view={view} />
-  ))
   if (stats.state === 'loading')
     return (
       <div aria-busy className="space-y-4">
@@ -37,7 +30,6 @@ export function ChildProgress({
       name={name}
       read={child ? { kind: 'ok', value: child } : { kind: 'unavailable' }}
       aside={aside}
-      afterSkills={plans}
     />
   )
 }

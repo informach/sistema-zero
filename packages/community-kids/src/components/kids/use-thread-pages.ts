@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { apiGet } from '@/lib/api'
 import type { HubPage, HubThreadView } from '@/lib/types'
-import { type MuralSort, sortQuery, type WallFilter, wallFilterQuery } from './mural-sort'
+import { type MuralSort, sortQuery } from './mural-sort'
 
 const enc = encodeURIComponent
 
@@ -18,12 +18,7 @@ const enc = encodeURIComponent
  * listas; e, até a primeira página nova chegar, o botão seguia na tela com o cursor antigo, que o
  * hub recusa na ordem nova.
  */
-export function useThreadPages(
-  channelId: string | null,
-  sort: MuralSort,
-  /** O filtro do mural da instituição (lote 17); trocar de filtro também recomeça a lista. */
-  filter: WallFilter | null = null,
-) {
+export function useThreadPages(channelId: string | null, sort: MuralSort) {
   const [threads, setThreads] = useState<HubThreadView[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
   const [hasMore, setHasMore] = useState(false)
@@ -54,7 +49,7 @@ export function useThreadPages(
     setLoadingMore(true)
     try {
       const page = await apiGet<HubPage<HubThreadView>>(
-        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${sortQuery(sort, '&')}${wallFilterQuery(filter)}`,
+        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${sortQuery(sort, '&')}`,
       )
       if (t !== turn.current) return
       setThreads((prev) => [...prev, ...page.items])
@@ -66,7 +61,7 @@ export function useThreadPages(
     } finally {
       if (t === turn.current) setLoadingMore(false)
     }
-  }, [channelId, cursor, loadingMore, sort, filter])
+  }, [channelId, cursor, loadingMore, sort])
 
   return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore }
 }

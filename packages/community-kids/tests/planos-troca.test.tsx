@@ -6,7 +6,6 @@ import {
   CODE_MONTHLY_RENEWING,
   CODE_SIX_MONTHS,
   COMMUNITY_MONTHLY_RENEWING,
-  enrollment,
   OFFERS,
   options,
   quote,
@@ -87,7 +86,6 @@ function show(view: FamilyPlanOptionsView | null, profileLimit: number | null = 
     <PlanosClient
       view={view}
       maxProfiles={MAX}
-      enrollments={[enrollment()]}
       childNames={['Theo', 'Lia']}
       profileLimit={profileLimit}
     />,
@@ -125,7 +123,7 @@ describe('lote 15: os cartões e a compra comum', () => {
     expect(page()).toContain('Você paga um plano só.')
     expect(page()).toContain('R$ 69,90 por mês')
     expect(page()).toContain('Ou 6 meses por R$ 399, no Pix')
-    expect(page()).toContain('O acompanhamento da Clínica Girassol')
+    expect(page().includes('O acompanhamento')).toBe(false)
     expect(page()).toContain('Ou R$ 970 por ano')
     fireEvent.click(card('Plano de R$ 97').getByRole('button', { name: 'Assinar este plano' }))
     const dialog = screen.getByRole('dialog', { name: 'Como você quer pagar?' })
@@ -146,7 +144,7 @@ describe('lote 15: os cartões e a compra comum', () => {
       place: 'pais-planos',
     })
   })
-  test('sem a inscrição que dá o preço: o cartão do código não vende e oferece "Tenho um código"', () => {
+  test('sem a elegibilidade que dá o preço: o cartão do código não vende nem pede código', () => {
     show(
       options({
         current: { state: 'none' },
@@ -162,7 +160,7 @@ describe('lote 15: os cartões e a compra comum', () => {
       code.queryByText('Para famílias de escolas e instituições parceiras, com o código delas.') !==
         null,
     ).toBe(true)
-    expect(code.queryByRole('button', { name: 'Tenho um código' }) !== null).toBe(true)
+    expect(code.queryByRole('button', { name: 'Tenho um código' }) === null).toBe(true)
     expect(code.queryByRole('button', { name: /Assinar/ }) === null).toBe(true)
   })
   test('a leitura falhou: só a frase, nada à venda', () => {

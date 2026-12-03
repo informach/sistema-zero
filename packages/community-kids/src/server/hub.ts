@@ -8,7 +8,7 @@ import { shell } from './shell'
 /**
  * Os murais da criança (Famílias e Escolas, lote 17; contrato em
  * `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 3.4 e 8): o que o menu, a
- * Comunidade, o Início, a página do curso e a página `/murais/[instituicao]` mostram.
+ * Comunidade, o Início e a página do curso mostram do Mural dos Criadores.
  *
  * Uma ida por requisição (`cache` aqui e no member-shell), só na sessão de perfil da criança (o hub
  * responde `KIDS_ONLY` ao resto) e com o prazo curto do menu (1,5 s). Qualquer falha (rede, prazo,

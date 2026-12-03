@@ -1,5 +1,6 @@
-// Shim: a leitura dos planos da conta (Conta e Planos, lote 15) vive no @sistemazero/member-shell
-// (`server/family-plans.ts`), parametrizada pelos cookies deste app via `shell.ts`.
+// Shim: as leituras da Conta e da tela Planos (lote 15) vivem no @sistemazero/member-shell
+// (`server/family-plans.ts`, os planos da conta pelo funil; `server/family-plan-reads.ts`, as
+// ofertas do catálogo), parametrizadas pelos cookies deste app via `shell.ts`.
 import { shell } from './shell'
 
-export const { readFamilyPlanOptions } = shell.familyPlans
+export const { readFamilyPlanOptions, readCodePlanOffers, readCommunityOffer } = shell.familyPlans

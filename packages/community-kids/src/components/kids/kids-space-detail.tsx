@@ -1,6 +1,5 @@
 'use client'
 
-import { isNewWallPost, wallAuthorLine } from '@sistemazero/core/institutions'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import {
   AttachmentUploader,
@@ -246,7 +245,6 @@ export function ShowcaseCard({
   onOpen,
   onRemix = null,
   remixLock = false,
-  wallCard = null,
 }: {
   thread: HubThreadView
   viewerId: string
@@ -254,11 +252,6 @@ export function ShowcaseCard({
   onRemix?: ((thread: HubThreadView) => void) | null
   /** Cadeado do remix: o jogo usa ferramentas que os cursos ainda não deram — ver `PlayLinkActions`. */
   remixLock?: boolean
-  /**
-   * O cartão do mural de uma instituição (lote 17, C4): "de Sofia · 6º ano" e o selo "Novo" nos
-   * jogos dos últimos 7 dias (`now` é o relógio da lista). Ausente = o cartão do Mural de sempre.
-   */
-  wallCard?: { now: Date } | null
 }) {
   const playUrl = playPathFor(thread)
   const plays = thread.playsCount ?? 0
@@ -289,14 +282,7 @@ export function ShowcaseCard({
           )}
         </div>
         <div className="flex flex-1 flex-col p-5">
-          <p className="sz-display line-clamp-2 text-xl">
-            {thread.title}
-            {wallCard && isNewWallPost(thread.createdAt, wallCard.now) ? (
-              <span className="ml-2 inline-flex translate-y-[-0.125rem] items-center rounded-full bg-(--sz-kids-amarelo) px-2 py-0.5 align-middle font-bold font-sans text-foreground text-xs">
-                Novo
-              </span>
-            ) : null}
-          </p>
+          <p className="sz-display line-clamp-2 text-xl">{thread.title}</p>
           {/* Card é um <button> (abre o post) → não aninhar âncora aqui; o nome vira
               link clicável DENTRO do post aberto (ThreadDetail) e nos comentários. */}
           {thread.authorDisplayName ? (
@@ -304,11 +290,7 @@ export function ShowcaseCard({
               <AuthorBadge
                 item={thread}
                 viewerId={viewerId}
-                nameNode={
-                  wallCard
-                    ? wallAuthorLine(thread.authorDisplayName, thread.authorGrade ?? null)
-                    : `por ${thread.authorDisplayName}`
-                }
+                nameNode={`por ${thread.authorDisplayName}`}
               />
             </p>
           ) : null}

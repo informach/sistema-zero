@@ -48,10 +48,6 @@ mock.module('@/server/family-access', () => ({
   },
 }))
 mock.module('@/server/family-plans', () => ({ readFamilyPlanOptions: async () => null }))
-mock.module('@/server/institution-enrollments', () => ({
-  listEnrollments: async () => null,
-  readEnrollmentFollowUp: async () => null,
-}))
 mock.module('@/server/parent-course-offers', () => ({ loadParentSaleOffers: async () => ({}) }))
 mock.module('@/server/members', () => ({
   getProfileAllowanceReadonly: async () => ({ status: 503 }),

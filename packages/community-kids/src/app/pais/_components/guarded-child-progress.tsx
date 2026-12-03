@@ -13,12 +13,10 @@ export function GuardedChildProgress({
   name,
   read,
   aside,
-  afterSkills,
 }: {
   name: string
   read: ParentDashboardRead
   aside?: React.ReactNode
-  afterSkills?: React.ReactNode
 }) {
   if (read.kind !== 'ok') {
     const message =
@@ -43,7 +41,6 @@ export function GuardedChildProgress({
             </button>
           ) : null}
         </section>
-        {afterSkills}
         {aside}
       </div>
     )
@@ -114,7 +111,6 @@ export function GuardedChildProgress({
             </p>
           ) : null}
         </section>
-        {afterSkills}
         <ConversationCard />
         <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
       </div>

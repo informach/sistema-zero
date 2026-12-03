@@ -63,7 +63,6 @@ mock.module('@/server/shell', () => ({
     auth: new Proxy({}, { get: () => noPrivate }),
     hub: new Proxy({}, { get: () => noPrivate }),
     gateway: new Proxy({}, { get: () => noPrivate }),
-    institutionEnrollments: new Proxy({}, { get: () => noPrivate }),
   },
 }))
 const user: SessionUser = {

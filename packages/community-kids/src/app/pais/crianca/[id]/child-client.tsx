@@ -1,6 +1,5 @@
 'use client'
 
-import type { EnrollmentFollowUpView } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
@@ -64,7 +63,6 @@ export function ChildClient({
   familyReady,
   studentDestination,
   voiceAvailable = false,
-  institutionPlans = [],
 }: {
   accountId: string
   parentName?: string
@@ -77,8 +75,6 @@ export function ChildClient({
   studentDestination?: string
   /** A fala está ligada no servidor: o formulário do perfil oferece "Falar em vez de escrever". */
   voiceAvailable?: boolean
-  /** Lote 19: os acompanhamentos de clínica ou projeto desta criança (o plano na aba Progresso). */
-  institutionPlans?: readonly EnrollmentFollowUpView[]
 }) {
   const [tab, setTab] = useState<ChildTab>(initialTab)
   const tabRefs = useRef<Record<ChildTab, HTMLButtonElement | null>>({
@@ -291,7 +287,6 @@ export function ChildClient({
           profileId={profile.id}
           stats={stats}
           aside={<WeeklyReportToggle />}
-          institutionPlans={institutionPlans}
         />
       </div>
       <div
