@@ -62,6 +62,7 @@ import { familyProfileSourcesRoutes } from './routes/family-profile-sources.rout
 import { guardianProgressRoutes } from './routes/guardian-progress.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
+import { hubAccessCheckRoutes } from './routes/hub-access-check.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
 import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
@@ -159,6 +160,7 @@ export interface HttpDeps {
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
   coursePromotionSource?: Parameters<typeof coursePromotionSourceRoutes>[0]
+  hubAccessCheck?: Parameters<typeof hubAccessCheckRoutes>[0]
   internal: InternalRoutesDeps
   /** Ajuda do Pinta: o aluno abre a conversa de recuperação de desenhos (S2S do member-shell). */
   pintaRecoveryHelp?: PintaRecoveryHelpRoutesDeps
@@ -438,6 +440,7 @@ export function createServer(deps: HttpDeps) {
   app.use(contentRoutes(deps.content))
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))
+  app.use(deps.hubAccessCheck ? hubAccessCheckRoutes(deps.hubAccessCheck) : new Elysia())
   app.use(deps.pintaRecoveryHelp ? pintaRecoveryHelpRoutes(deps.pintaRecoveryHelp) : new Elysia())
   app.use(deps.arquipelagoCoins ? arquipelagoCoinsRoutes(deps.arquipelagoCoins) : new Elysia())
   app.use(

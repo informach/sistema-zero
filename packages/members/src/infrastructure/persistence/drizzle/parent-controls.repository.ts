@@ -24,6 +24,16 @@ function toControls(row: Row): ParentControls {
   }
 }
 
+/** Profile-keyed facts, also usable inside the qualified access read transaction. */
+export async function readParentControls(db: Pick<Database, 'select'>, userId: string) {
+  const [row] = await db
+    .select()
+    .from(parentControls)
+    .where(eq(parentControls.userId, userId))
+    .limit(1)
+  return row ? toControls(row) : null
+}
+
 /** Persistência por perfil. A autorização atual acontece no serviço antes desta fronteira. */
 export class DrizzleParentControlsRepository implements ParentControlsRepository {
   constructor(
@@ -31,13 +41,9 @@ export class DrizzleParentControlsRepository implements ParentControlsRepository
     private readonly clock: () => Date = () => new Date(),
   ) {}
   async get(userId: string) {
-    const [row] = await this.db
-      .select()
-      .from(parentControls)
-      .where(eq(parentControls.userId, userId))
-      .limit(1)
-    return row ? toControls(row) : null
+    return readParentControls(this.db, userId)
   }
+
   private current(authorization: ParentControlsAuthorization, startedAt: Date) {
     const now = this.clock(),
       until = Date.parse(authorization.validUntil)

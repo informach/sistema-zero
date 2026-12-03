@@ -1461,6 +1461,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
   const learningHistory = createLearningHistory({ db, env, clock, logger })
+  const hubAccessCheck = createHubAccessCheck({ db, env, clock })
   // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
   const activityLibrary = createActivityLibrary({ db, env, clock, access: accessRights.learner })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
@@ -1516,6 +1517,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
     ...learningHistory.httpDeps,
+    ...hubAccessCheck.httpDeps,
     ...activityLibrary.httpDeps,
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
@@ -2122,6 +2124,7 @@ import { ResolveLearnerExecutionService } from './application/learning/resolve-l
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { LearningPreferencesService } from './application/profile-preferences/learning-preferences.service'
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
+import { createHubAccessCheck } from './hub-access-check.composition'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'

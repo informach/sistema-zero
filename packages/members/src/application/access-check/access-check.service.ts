@@ -45,7 +45,7 @@ export interface AccessCheckResult {
  */
 export class AccessCheckService {
   constructor(
-    private readonly entitlements: EntitlementRepository,
+    private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly clock: () => Date,
     /**
      * As chaves dos pais (lote 17). Opcional só para quem usa o serviço no processo (Molda,
@@ -92,8 +92,14 @@ export class AccessCheckService {
     courseRefs: string[],
     profileId?: string,
   ): Promise<AccessCheckResult> {
+    return (await this.executeQualified(userId, courseRefs, profileId)).access
+  }
+
+  /** Same V1 decision, with the next real entitlement boundary for a short private lease. */
+  async executeQualified(userId: string, courseRefs: string[], profileId?: string) {
     const clube = profileId === undefined ? undefined : await this.clubeOf(profileId)
-    const active = await this.entitlements.listActiveByUser(userId, this.clock())
+    const at = this.clock()
+    const active = await this.entitlements.listActiveByUser(userId, at)
     const hasMaster = active.some((e) => e.accessType === 'all_courses')
     const hasMasterKids = active.some((e) => e.accessType === 'all_kids_courses')
     // `courseRef` é a chave do recurso; separamos por accessType (curso × comunidade).
@@ -106,7 +112,7 @@ export class AccessCheckService {
     const communities = [...new Set(refsByType('community'))]
     const wanted = new Set(courseRefs)
     const grants = [...wanted].filter((ref) => owned.has(ref))
-    return {
+    const access: AccessCheckResult = {
       grants,
       hasMaster,
       hasMasterKids,
@@ -114,6 +120,11 @@ export class AccessCheckService {
       ...familyTierOfEntitlements(active.map((e) => e.toSnapshot())),
       ...(clube === undefined ? {} : { clube }),
     }
+    const boundaries = active.flatMap((entry) => {
+      const end = entry.toSnapshot().expiresAt
+      return end !== null ? [end.getTime()] : []
+    })
+    return { access, nextChangeAt: boundaries.length ? new Date(Math.min(...boundaries)) : null }
   }
 
   private async clubeOf(profileId: string): Promise<boolean> {

@@ -1,3 +1,21 @@
+## Coordenação — produtor privado de acesso Hub revisado, 03/12/2026
+
+Unidade aditiva Core/Auth-consumer/Members e clientes Hub preparada e revisada.
+Auth+Members+cliente Hub reais:3/25; fronteira/regressões/reproduções:32/133.
+O pagador C atestado não é o responsável B, controles são de P, Cnull não assume
+A/B, fim de matrícula estreita recibo e SQL bloqueado respeita orçamento original.
+Mesma decisão comercial V1; novas fontes positivas não foram ativadas no Clube.
+
+Revisão independente encontrou redirect de credenciais/SID e mistura de registro
+privado com custódia institucional. Coordenação corrigiu ambas; reproduções
+passaram depois. SQL agora tem TX readonly/RR, timeout remanescente antes de
+cada consulta e resposta503 própria. Sem DDL, nova variável, cobrança ou grant.
+
+Publicação seletiva monta somente o produtor privado Members. O Hub geral e o
+corte de identidade de aprendizagem continuam em revisão, com consumidores,
+retenção, jobs/arquivos e gates próprios. Guia:acesso-qualificado-hub.md. Não
+encerrar P1-02/03/05/09/14 por esta unidade. CI remoto ainda precisa aprovar.
+
 ## Coordenação — bibliotecas abertas: gestão completa revisada, 03/12/2026
 
 Unidade4 recebida pelo manifesto03ddda0c (37caminhos/hashes conferidos). Revisão

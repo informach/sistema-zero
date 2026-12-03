@@ -5,6 +5,7 @@ import { IdentityUuidSchema } from '../identity'
 import { LearnerStorageIdentitySchema } from './storage-identity'
 
 export * from './conversation-delivery-lifecycle'
+export * from './delivery-actor'
 export * from './history-inspection'
 export * from './learning-event-delivery-lifecycle'
 export * from './learning-subject'
