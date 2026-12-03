@@ -22,18 +22,25 @@ export const REGULAR_SESSION_AUTH_TIME_HEADER = 'x-auth-session-auth-time'
 const MAX_AUTH_TIME_SECONDS = 253_402_300_799
 
 /**
- * Leitura estrita da hora de autenticação: inteiro positivo de segundos, vindo da claim
- * (número) ou do header (dígitos decimais sem sinal, espaço ou zero à esquerda). Qualquer
- * outra forma devolve `null`, e quem recebe `null` trata a sessão como login antigo.
+ * Leitura estrita da hora de autenticação na CLAIM `auth_time`: número inteiro positivo de
+ * segundos. Qualquer outra forma (inclusive texto) devolve `null`, e quem recebe `null` trata
+ * a sessão como login antigo.
  */
 export function parseRegularSessionAuthTime(value: unknown): number | null {
-  const seconds =
-    typeof value === 'number'
-      ? value
-      : typeof value === 'string' && /^[1-9]\d{0,11}$/.test(value)
-        ? Number(value)
-        : Number.NaN
-  return Number.isSafeInteger(seconds) && seconds > 0 && seconds <= MAX_AUTH_TIME_SECONDS
-    ? seconds
+  return typeof value === 'number' &&
+    Number.isSafeInteger(value) &&
+    value > 0 &&
+    value <= MAX_AUTH_TIME_SECONDS
+    ? value
+    : null
+}
+
+/**
+ * A mesma hora lida do HEADER `x-auth-session-auth-time`: só dígitos decimais, sem sinal,
+ * espaço ou zero à esquerda. Ausente ou fora do formato devolve `null` (login antigo).
+ */
+export function parseRegularSessionAuthTimeHeader(value: unknown): number | null {
+  return typeof value === 'string' && /^[1-9]\d{0,11}$/.test(value)
+    ? parseRegularSessionAuthTime(Number(value))
     : null
 }

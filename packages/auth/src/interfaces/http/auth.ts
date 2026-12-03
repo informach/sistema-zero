@@ -1,5 +1,6 @@
 import {
   KIDS_IDENTITY_HEADERS,
+  parseRegularSessionAuthTimeHeader,
   REGULAR_SESSION_AUTH_TIME_HEADER,
   REGULAR_SESSION_HEADER,
 } from '@sistemazero/core/security'
@@ -7,6 +8,7 @@ import {
   type GuardianSessionCarrier,
   resolveGuardianSessionCarrier,
 } from '../../domain/guardian-session/guardian-session-carrier'
+import { isRecentParentAuth } from '../../domain/study-access/policy'
 import { isPrivilegedUserRole, isUserRole, type UserRole } from '../../domain/user/user.role'
 import { isUserStatus, type UserStatus } from '../../domain/user/user.status'
 
@@ -86,11 +88,32 @@ export function resolveGatewayGuardianSession(
           }
         : null,
     regularSessionId: headers[REGULAR_SESSION_HEADER],
-    regularAuthenticatedAt: headers[REGULAR_SESSION_AUTH_TIME_HEADER],
+    regularAuthenticatedAt: parseRegularSessionAuthTimeHeader(
+      headers[REGULAR_SESSION_AUTH_TIME_HEADER],
+    ),
     profile: present('x-auth-account-id'),
     impersonation: present('x-auth-impersonator-id'),
     desktop: present('x-auth-desktop-device-id'),
   })
+}
+
+/**
+ * A sessão do responsável tem autenticação de até 15 minutos? Para as rotas que só recebem os
+ * headers do Gateway (perfis). `undefined` = não há responsável declarado (sessão de perfil,
+ * suporte, desktop ou chamada sem SID): essas seguem sem a exigência, como sempre. Headers que
+ * DECLARAM o responsável (Kids `parent` ou SID regular) mas não formam um portador válido
+ * (os dois juntos, misturados com perfil/suporte, SID ilegível) valem como login ANTIGO.
+ */
+export function resolveGatewayGuardianAuthRecent(
+  headers: Record<string, string | undefined>,
+  now = new Date(),
+): boolean | undefined {
+  const session = resolveGatewayGuardianSession(headers)
+  if (session) return isRecentParentAuth(session.authenticatedAt, now)
+  const declared =
+    resolveGatewayKidsContext(headers)?.kind === 'parent' ||
+    headers[REGULAR_SESSION_HEADER] !== undefined
+  return declared ? false : undefined
 }
 
 /**

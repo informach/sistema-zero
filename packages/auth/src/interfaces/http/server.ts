@@ -69,6 +69,7 @@ import type { FamilyProfileCreationService } from '../../application/profiles/fa
 import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
+import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
@@ -127,6 +128,7 @@ import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
+import { sessionStepUpRoutes } from './routes/session-step-up.routes'
 import { staffRoutes } from './routes/staff.routes'
 import { staffAccessRightsAuthorityRoutes } from './routes/staff-access-rights-authority.routes'
 import { staffConversationAuthorityRoutes } from './routes/staff-conversation-authority.routes'
@@ -228,6 +230,8 @@ export interface HttpDeps {
   createImpersonationToken: CreateImpersonationTokenService
   exchangeImpersonationToken: ExchangeImpersonationTokenService
   changeImpersonationMode: ChangeImpersonationModeService
+  /** Confirmação de identidade da sessão regular própria (`/auth/session/step-up*`). */
+  sessionStepUp?: SessionStepUpService
   /** Report dos pais (S2S members): identidade mínima em lote (users/emails + profiles/batch). */
   users: UserRepository
   profilesRepo: ProfileRepository
@@ -658,6 +662,16 @@ export function createServer(deps: HttpDeps) {
         exchange: deps.exchangeImpersonationToken,
         changeMode: deps.changeImpersonationMode,
       }),
+    )
+    .use(
+      deps.sessionStepUp
+        ? sessionStepUpRoutes({
+            service: deps.sessionStepUp,
+            tokenIssuer: deps.tokenIssuer,
+            trustProxy: deps.env.TRUST_PROXY,
+            trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          })
+        : new Elysia(),
     )
     .use(profilesRoutes(deps.profiles))
     .use(

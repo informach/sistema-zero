@@ -1272,6 +1272,32 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
     },
+    // Confirmar de novo quem está na sessão regular (senha ou código), antes das ações sensíveis
+    // do responsável. O Auth confere a própria sessão pelo Bearer; o teto por conta segura a
+    // tentativa de adivinhar a senha (a falha também vai ao log do Auth).
+    {
+      id: 'auth-session-step-up',
+      methods: ['POST'],
+      pathPattern: '/auth/session/step-up',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      upstreamAuth: 'passthrough',
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 5, windowMs: 60_000, by: 'principal' },
+    },
+    // O código de confirmação vai só para o e-mail da própria sessão.
+    {
+      id: 'auth-session-step-up-request',
+      methods: ['POST'],
+      pathPattern: '/auth/session/step-up/request',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      upstreamAuth: 'passthrough',
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 3, windowMs: 60_000, by: 'principal' },
+    },
     // Token de DEFINIÇÃO de senha do 1º acesso pós-compra (S2S: funil → auth).
     // HMAC de borda (consumer `funnel`) + injeção do token interno do auth
     // (defesa em profundidade, igual ao members/messaging). SEM `resign`.

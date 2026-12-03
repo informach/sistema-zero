@@ -9,6 +9,12 @@ import type { Principal } from './auth-strategy.port'
 export interface AuthenticatedUser {
   readonly sessionExpiresAt?: string
   readonly regularSessionId?: string
+  /**
+   * Só na sessão regular: hora (segundos) da última autenticação real do dono (claim
+   * `auth_time`) → `x-auth-session-auth-time`. Ausente = desconhecida; o Auth a trata como
+   * login antigo e pede a confirmação de identidade nas ações sensíveis do responsável.
+   */
+  readonly regularSessionAuthTime?: number
   readonly desktopDeviceId?: string
   readonly id: string
   readonly email: string

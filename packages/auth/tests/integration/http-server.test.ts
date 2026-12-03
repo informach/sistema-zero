@@ -76,6 +76,7 @@ import { SelectProfileService } from '../../src/application/profiles/select-prof
 import { UpdateProfileDetailsService } from '../../src/application/profiles/update-profile.service'
 import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
+import { SessionStepUpService } from '../../src/application/session/session-step-up.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
 import type { FamilyRepository } from '../../src/domain/ports/family-repository.port'
@@ -103,6 +104,7 @@ import {
   InMemoryPasswordResetTokenRepository,
   InMemoryProfileRepository,
   InMemoryRefreshTokenRepository,
+  InMemoryRegularSessionStepUpRepository,
   InMemoryUserRepository,
   silentLogger,
 } from '../fakes/in-memory'
@@ -448,6 +450,16 @@ function buildApp(
     createImpersonationToken,
     exchangeImpersonationToken,
     changeImpersonationMode,
+    sessionStepUp: new SessionStepUpService(
+      users,
+      fakeHasher,
+      otpCodes,
+      new InMemoryRegularSessionStepUpRepository(refreshTokens, users),
+      authTokens,
+      requestOtp,
+      { otpMaxAttempts: 5 },
+      silentLogger,
+    ),
     users,
     profilesRepo,
     readProfileCohort: new ReadProfileCohortService(
@@ -4794,4 +4806,291 @@ test('as fontes próprias e a origem legada são compostas sem espalhar o guard 
   expect(calls).toBe(4)
   expect((await app.handle(new Request('http://localhost/health'))).status).toBe(200)
   expect((await app.handle(post('/auth/login', {}))).status).toBe(400)
+})
+
+describe('Sessão regular como portadora do responsável: login recente nos perfis e confirmação de identidade', () => {
+  const PROFILE_ID = '77777777-7777-4777-8777-777777777777'
+  const nowSeconds = () => Math.floor(Date.now() / 1000)
+  const req = (method: string, path: string, headers: Record<string, string>, body?: unknown) =>
+    new Request(`http://localhost${path}`, {
+      method,
+      headers: { 'content-type': 'application/json', ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  const code = async (res: Response) =>
+    ((await res.json()) as { error?: { code?: string } }).error?.code
+  // O que o Gateway injeta a partir de um access token de sessão regular (claims `sid` e
+  // `auth_time`); `authTime` permite simular o token de uma sessão autenticada há mais tempo.
+  const gwRegular = (accessToken: string, authTime?: number | null) => {
+    const claims = decodeJwt(accessToken)
+    const time = authTime === undefined ? claims.auth_time : authTime
+    return {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': String(claims.sub),
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+      'x-auth-regular-session-id': String(claims.sid),
+      ...(time ? { 'x-auth-session-auth-time': String(time) } : {}),
+    }
+  }
+  async function setup() {
+    const built = buildApp()
+    const registered = (await (
+      await built.app.handle(post('/auth/register', REGISTER_BODY))
+    ).json()) as { user: { id: string }; tokens: Tokens }
+    built.profilesRepo.seedReady(
+      ProfileAggregate.create({
+        id: PROFILE_ID,
+        accountUserId: registered.user.id,
+        name: 'Sofia',
+        birthDate: '2016-05-01',
+      }),
+    )
+    return { ...built, accountId: registered.user.id, tokens: registered.tokens }
+  }
+  const stepUp = (app: ReturnType<typeof buildApp>['app'], accessToken: string, body: unknown) =>
+    app.handle(post('/auth/session/step-up', body, { authorization: `Bearer ${accessToken}` }))
+
+  test('cadastro e login no produto adulto emitem sid e auth_time; a renovação os preserva', async () => {
+    const { app, tokens } = await setup()
+    const first = decodeJwt(tokens.accessToken)
+    expect(first.sid).toBeString()
+    expect(Number(first.auth_time)).toBeGreaterThan(nowSeconds() - 5)
+    const refreshed = (await (
+      await app.handle(post('/auth/refresh', { refreshToken: tokens.refreshToken }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(refreshed.tokens.accessToken)).toMatchObject({
+      sid: first.sid,
+      auth_time: first.auth_time,
+    })
+    const kids = (await (
+      await app.handle(
+        post('/auth/login', {
+          email: REGISTER_BODY.email,
+          password: REGISTER_BODY.password,
+          platform: 'kids',
+        }),
+      )
+    ).json()) as { tokens: Tokens }
+    const kidsClaims = decodeJwt(kids.tokens.accessToken)
+    expect(kidsClaims.auth_time).toBeUndefined()
+    expect(kidsClaims.sid).toBeUndefined()
+    expect(kidsClaims.kids).toMatchObject({ kind: 'parent' })
+  })
+
+  test('arquivar, mudar nascimento ou perfil público pela sessão regular pede a autenticação de até 15 minutos', async () => {
+    const { app, tokens } = await setup()
+    const old = nowSeconds() - 16 * 60
+    const change = (headers: Record<string, string>, body: unknown) =>
+      app.handle(req('PATCH', `/auth/profiles/${PROFILE_ID}`, headers, body))
+    // Hora antiga, ausente (NULL no banco) ou ilegível: mesma recusa do Kids.
+    for (const headers of [
+      gwRegular(tokens.accessToken, old),
+      gwRegular(tokens.accessToken, null),
+      { ...gwRegular(tokens.accessToken, null), 'x-auth-session-auth-time': 'agora' },
+    ]) {
+      const archive = await app.handle(req('DELETE', `/auth/profiles/${PROFILE_ID}`, headers))
+      expect(archive.status).toBe(403)
+      expect(await code(archive)).toBe('PARENT_REAUTH_REQUIRED')
+      const birth = await change(headers, { birthDate: '2016-06-01' })
+      expect(birth.status).toBe(403)
+      expect(await code(birth)).toBe('PARENT_REAUTH_REQUIRED')
+      const visibility = await change(headers, { publicProfileEnabled: true })
+      expect(visibility.status).toBe(403)
+      expect(await code(visibility)).toBe('PARENT_REAUTH_REQUIRED')
+      // O que não é sensível continua livre (o formulário reenvia os mesmos valores).
+      expect((await change(headers, { name: 'Sofia Maria', birthDate: '2016-05-01' })).status).toBe(
+        200,
+      )
+    }
+    // Declaração inválida do responsável (os dois portadores, ou SID com suporte) falha fechada.
+    const invalidDeclarations: Record<string, string>[] = [
+      { 'x-auth-kids-context': 'parent', 'x-auth-kids-auth-time': String(nowSeconds()) },
+      { 'x-auth-impersonator-id': crypto.randomUUID() },
+    ]
+    for (const extra of invalidDeclarations) {
+      const mixed = await change(
+        { ...gwRegular(tokens.accessToken), ...extra },
+        {
+          birthDate: '2016-06-01',
+        },
+      )
+      expect(mixed.status).toBe(403)
+      expect(await code(mixed)).toBe('PARENT_REAUTH_REQUIRED')
+    }
+    // Autenticação recente (o token do login de agora): passa.
+    expect((await change(gwRegular(tokens.accessToken), { birthDate: '2016-06-01' })).status).toBe(
+      200,
+    )
+    expect(
+      (
+        await app.handle(
+          req('DELETE', `/auth/profiles/${PROFILE_ID}`, gwRegular(tokens.accessToken)),
+        )
+      ).status,
+    ).toBe(200)
+  })
+
+  test('a criança no próprio perfil e o suporte seguem sem a exigência; só o responsável declarado a recebe', async () => {
+    const { app, accountId } = await setup()
+    const account = {
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-role': 'customer',
+      'x-auth-user-status': 'active',
+    }
+    // Sessão de perfil (a criança): edita o próprio apelido, sem login recente.
+    const child = await app.handle(
+      req(
+        'PATCH',
+        `/auth/profiles/${PROFILE_ID}`,
+        { ...account, 'x-auth-user-id': PROFILE_ID, 'x-auth-account-id': accountId },
+        { publicNickname: 'Fada Azul' },
+      ),
+    )
+    expect(child.status).toBe(200)
+    // Suporte em modo escrita: mesma semântica de antes (sem a exigência do responsável).
+    const support = await app.handle(
+      req(
+        'PATCH',
+        `/auth/profiles/${PROFILE_ID}`,
+        { ...account, 'x-auth-user-id': accountId, 'x-auth-impersonator-id': crypto.randomUUID() },
+        { birthDate: '2016-07-01' },
+      ),
+    )
+    expect(support.status).toBe(200)
+  })
+
+  test('confirmação de identidade por HTTP: renova auth_time sem trocar o refresh e libera a ação sensível', async () => {
+    const { app, tokens, refreshTokens, accountId } = await setup()
+    const sid = String(decodeJwt(tokens.accessToken).sid)
+    const family = refreshTokens.families.get(sid)
+    if (!family) throw new Error('Família ausente.')
+    // Sessão antiga: a hora gravada passou dos 15 minutos.
+    const old = new Date(Date.now() - 20 * 60_000)
+    family.authenticatedAt = old
+    const renewed = (await (
+      await app.handle(post('/auth/refresh', { refreshToken: tokens.refreshToken }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(renewed.tokens.accessToken).auth_time).toBe(Math.floor(old.getTime() / 1000))
+    const archiveWith = (accessToken: string) =>
+      app.handle(req('DELETE', `/auth/profiles/${PROFILE_ID}`, gwRegular(accessToken)))
+    const stale = await archiveWith(renewed.tokens.accessToken)
+    expect(stale.status).toBe(403)
+    expect(await code(stale)).toBe('PARENT_REAUTH_REQUIRED')
+
+    // Sem Bearer, com as duas provas, sem prova ou com senha errada: nada muda.
+    expect((await app.handle(post('/auth/session/step-up', { password: 'x' }))).status).toBe(401)
+    for (const invalid of [{}, { password: REGISTER_BODY.password, code: '123456' }])
+      expect((await stepUp(app, renewed.tokens.accessToken, invalid)).status).toBe(400)
+    const wrong = await stepUp(app, renewed.tokens.accessToken, { password: 'senha-errada' })
+    expect(wrong.status).toBe(401)
+    expect(await code(wrong)).toBe('INVALID_CREDENTIALS')
+    expect(refreshTokens.families.get(sid)?.authenticatedAt).toEqual(old)
+
+    const liveBefore = [...refreshTokens.byId.values()].map((token) => ({ ...token }))
+    const confirmed = await stepUp(app, renewed.tokens.accessToken, {
+      password: REGISTER_BODY.password,
+    })
+    expect(confirmed.status).toBe(200)
+    expect(confirmed.headers.get('cache-control')).toBe('private, no-store')
+    const body = (await confirmed.json()) as { tokens: Record<string, unknown> }
+    expect(Object.keys(body.tokens).sort()).toEqual([
+      'accessToken',
+      'expiresIn',
+      'refreshExpiresIn',
+      'tokenType',
+    ])
+    const fresh = decodeJwt(String(body.tokens.accessToken))
+    expect(fresh).toMatchObject({ sid, sub: accountId })
+    expect(Number(fresh.auth_time)).toBeGreaterThan(nowSeconds() - 5)
+    expect([...refreshTokens.byId.values()]).toEqual(liveBefore)
+    // O refresh de antes continua valendo e leva a nova hora adiante.
+    const after = (await (
+      await app.handle(post('/auth/refresh', { refreshToken: renewed.tokens.refreshToken }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(after.tokens.accessToken).auth_time).toBe(fresh.auth_time)
+    expect((await archiveWith(String(body.tokens.accessToken))).status).toBe(200)
+  })
+
+  test('confirmação por código vai ao e-mail do dono; a rota pública não emite step_up; perfil, suporte e Kids são recusados', async () => {
+    const { app, tokens, messaging, users, accountId, impersonationTokens } = await setup()
+    // A rota pública recusa a finalidade na borda (400) e não envia nada.
+    const publicRequest = await app.handle(
+      post('/auth/otp/request', { email: REGISTER_BODY.email, purpose: 'step_up' }),
+    )
+    expect(publicRequest.status).toBe(400)
+    expect(messaging.sent).toEqual([])
+
+    const requested = await app.handle(
+      post('/auth/session/step-up/request', {}, { authorization: `Bearer ${tokens.accessToken}` }),
+    )
+    expect(requested.status).toBe(200)
+    expect(requested.headers.get('cache-control')).toBe('private, no-store')
+    expect(await requested.json()).toEqual({ ok: true, sent: true })
+    expect(messaging.sent).toHaveLength(1)
+    expect(messaging.sent[0]?.recipient.email).toBe(REGISTER_BODY.email.toLowerCase())
+    const otp = String(messaging.sent[0]?.variables.codigo)
+    // O código de confirmação não abre sessão no login por código.
+    expect(
+      (await app.handle(post('/auth/otp/verify', { email: REGISTER_BODY.email, code: otp })))
+        .status,
+    ).toBe(401)
+    const viaCode = await stepUp(app, tokens.accessToken, { code: otp })
+    expect(viaCode.status).toBe(200)
+    expect((await stepUp(app, tokens.accessToken, { code: otp })).status).toBe(401)
+
+    // Sessão de perfil (a criança no navegador do responsável) não confirma a identidade.
+    const profileSession = (await (
+      await app.handle(
+        req('POST', `/auth/profiles/${PROFILE_ID}/select`, gwRegular(tokens.accessToken)),
+      )
+    ).json()) as { tokens: Tokens }
+    const fromProfile = await stepUp(app, profileSession.tokens.accessToken, {
+      password: REGISTER_BODY.password,
+    })
+    expect(fromProfile.status).toBe(403)
+    expect(await code(fromProfile)).toBe('STEP_UP_SESSION_REQUIRED')
+    // Sessão de suporte ("entrar como"), mesmo conhecendo a senha do alvo.
+    const admin = UserAggregate.register({
+      id: crypto.randomUUID(),
+      email: Email.create('suporte-step-up@example.com'),
+      passwordHash: await fakeHasher.hash('senha-do-suporte'),
+      firstName: 'Suporte',
+      lastName: 'Teste',
+      role: 'superadmin',
+      passwordSet: true,
+    })
+    await users.create(admin)
+    const handoff = 'handoff-step-up-token-de-teste-0001'
+    await impersonationTokens.create({
+      id: crypto.randomUUID(),
+      actorId: admin.id,
+      targetUserId: accountId,
+      tokenHash: sha256Hex(handoff),
+      expiresAt: new Date(Date.now() + 60_000),
+    })
+    const support = (await (
+      await app.handle(post('/auth/impersonate/exchange', { token: handoff }))
+    ).json()) as { tokens: Tokens }
+    expect(decodeJwt(support.tokens.accessToken).act).toBeDefined()
+    for (const proof of [{ password: REGISTER_BODY.password }, { code: otp }]) {
+      const fromSupport = await stepUp(app, support.tokens.accessToken, proof)
+      expect(fromSupport.status).toBe(403)
+      expect(await code(fromSupport)).toBe('STEP_UP_SESSION_REQUIRED')
+    }
+    expect(
+      (
+        await app.handle(
+          post(
+            '/auth/session/step-up/request',
+            {},
+            {
+              authorization: `Bearer ${support.tokens.accessToken}`,
+            },
+          ),
+        )
+      ).status,
+    ).toBe(403)
+    expect(messaging.sent).toHaveLength(1)
+  })
 })

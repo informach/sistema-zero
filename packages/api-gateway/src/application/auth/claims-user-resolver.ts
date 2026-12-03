@@ -2,6 +2,7 @@ import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
 import {
   parseDesktopSessionClaim,
   parseKidsSessionClaim,
+  parseRegularSessionAuthTime,
   parseRegularSessionId,
 } from '@sistemazero/core/security'
 import type { AuthenticatedUser, UserResolver } from './authenticated-user'
@@ -41,6 +42,11 @@ export function createClaimsUserResolver(): UserResolver {
         claims.pfl === undefined
           ? parseRegularSessionId(claims.sid)
           : null
+      // Hora da autenticação da sessão REGULAR (claim `auth_time`): só existe junto do SID
+      // regular. Perfil, suporte, Kids e desktop nunca a recebem, mesmo que o token a traga.
+      const regularSessionAuthTime = regularSessionId
+        ? parseRegularSessionAuthTime(claims.auth_time)
+        : null
       const student = kids?.kind === 'student'
       if (!id || !role || !status) return null
       if (!student && (!email || !firstName || !lastName)) return null
@@ -81,6 +87,7 @@ export function createClaimsUserResolver(): UserResolver {
       const user: AuthenticatedUser = {
         ...(sessionExpiresAt ? { sessionExpiresAt } : {}),
         ...(regularSessionId ? { regularSessionId } : {}),
+        ...(regularSessionAuthTime ? { regularSessionAuthTime } : {}),
         ...(desktop ? { desktopDeviceId: desktop.deviceId } : {}),
         id,
         email: email ?? '',

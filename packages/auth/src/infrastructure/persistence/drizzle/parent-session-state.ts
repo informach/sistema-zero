@@ -81,9 +81,7 @@ export function verifyGuardianSessionRow(
     impersonation: row.impersonatorUserId !== null,
     desktop: row.desktopContext !== null,
   })
-  return carrier && carrier.sessionId === row.id
-    ? { ...carrier, expiresAt: row.expiresAt }
-    : null
+  return carrier && carrier.sessionId === row.id ? { ...carrier, expiresAt: row.expiresAt } : null
 }
 
 /** O portador atual (qual sessão, hora da autenticação e prazo) com a versão da conta. */

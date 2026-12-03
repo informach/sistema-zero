@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
   parseRegularSessionAuthTime,
+  parseRegularSessionAuthTimeHeader,
   parseRegularSessionId,
   REGULAR_SESSION_AUTH_TIME_HEADER,
   REGULAR_SESSION_HEADER,
@@ -20,37 +21,49 @@ describe('sessão regular: SID e hora de autenticação', () => {
       expect(parseRegularSessionId(value)).toBeNull()
   })
 
-  test('aceita a hora como inteiro positivo de segundos, da claim ou do header', () => {
+  test('claim: aceita só número inteiro positivo de segundos, até o teto', () => {
     expect(parseRegularSessionAuthTime(1_796_000_000)).toBe(1_796_000_000)
-    expect(parseRegularSessionAuthTime('1796000000')).toBe(1_796_000_000)
     expect(parseRegularSessionAuthTime(253_402_300_799)).toBe(253_402_300_799)
-  })
-
-  test('recusa hora ausente, zero, negativa, fracionada, com sinal, espaço ou fora do teto', () => {
     for (const value of [
       undefined,
       null,
       '',
+      '1796000000',
       0,
-      '0',
       -1,
+      1.5,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      253_402_300_800,
+      true,
+      {},
+      [10],
+    ])
+      expect(parseRegularSessionAuthTime(value)).toBeNull()
+  })
+
+  test('header: aceita só dígitos decimais sem sinal, espaço ou zero à esquerda', () => {
+    expect(parseRegularSessionAuthTimeHeader('1796000000')).toBe(1_796_000_000)
+    expect(parseRegularSessionAuthTimeHeader('253402300799')).toBe(253_402_300_799)
+    for (const value of [
+      undefined,
+      null,
+      '',
+      '0',
       '-1',
       '+10',
-      1.5,
       '1.5',
       ' 10',
       '10 ',
       '010',
       '1e9',
       '0x10',
-      Number.NaN,
-      Number.POSITIVE_INFINITY,
-      253_402_300_800,
+      '253402300800',
       '9999999999999',
+      1_796_000_000,
       true,
       {},
-      [10],
     ])
-      expect(parseRegularSessionAuthTime(value)).toBeNull()
+      expect(parseRegularSessionAuthTimeHeader(value)).toBeNull()
   })
 })

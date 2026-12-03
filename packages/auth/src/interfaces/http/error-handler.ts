@@ -88,6 +88,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   ADULT_REMOVAL_DESTINATION_REVIEW_REQUIRED: 409,
   STUDY_GRANT_CLOSED: 409,
   PARENT_REAUTH_REQUIRED: 403,
+  // Confirmação de identidade fora da sessão regular própria (perfil, suporte, Kids, desktop).
+  STEP_UP_SESSION_REQUIRED: 403,
   // Navegador preso a OUTRA família com acesso vivo (a interface explica "use outro navegador").
   DEVICE_OTHER_FAMILY: 409,
   KIDS_CONTEXT_FORBIDDEN: 403,

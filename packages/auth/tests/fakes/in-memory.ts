@@ -45,6 +45,10 @@ import type {
   RefreshTokenRecord,
   RefreshTokenRepository,
 } from '../../src/domain/ports/refresh-token-repository.port'
+import type {
+  RegularSessionActor,
+  RegularSessionStepUpRepository,
+} from '../../src/domain/ports/regular-session-step-up-repository.port'
 import type { ListUsersFilter, UserRepository } from '../../src/domain/ports/user-repository.port'
 import {
   ProfileAggregate,
@@ -990,5 +994,57 @@ export class FakeMessagingClient implements MessagingClient {
       throw new Error('messaging indisponível (fake)')
     }
     this.sent.push(input)
+  }
+}
+
+/**
+ * Confirmação de identidade da sessão regular em memória. Espelha o adapter: só a família
+ * regular própria e viva (sem Kids, suporte nem perfil ativo, com refresh vivo da conta, conta
+ * ativa e sem exclusão) aceita a nova hora, que nunca anda para trás.
+ */
+export class InMemoryRegularSessionStepUpRepository implements RegularSessionStepUpRepository {
+  constructor(
+    private readonly refresh: InMemoryRefreshTokenRepository,
+    private readonly users: InMemoryUserRepository,
+  ) {}
+
+  private current(actor: RegularSessionActor, at: Date) {
+    const family = this.refresh.families.get(actor.sessionId)
+    const user = this.users.byId.get(actor.userId)
+    if (
+      !family ||
+      family.userId !== actor.userId ||
+      !user?.isActive() ||
+      this.users.deletionPreparations.has(actor.userId) ||
+      this.users.deletionReceipts.has(actor.userId) ||
+      family.revokedAt ||
+      family.expiresAt.getTime() <= at.getTime() ||
+      family.kidsContext ||
+      family.impersonatorUserId
+    )
+      return null
+    const live = [...this.refresh.byId.values()].filter(
+      (token) =>
+        token.familyId === actor.sessionId &&
+        !token.rotatedAt &&
+        !token.revokedAt &&
+        token.expiresAt.getTime() > at.getTime(),
+    )
+    if (live.length === 0 || live.some((token) => token.activeProfileId !== null)) return null
+    const latest = Math.max(...live.map((token) => token.expiresAt.getTime()))
+    return { family, expiresAt: new Date(Math.min(family.expiresAt.getTime(), latest)) }
+  }
+
+  async isCurrent(actor: RegularSessionActor, at: Date): Promise<boolean> {
+    return this.current(actor, at) !== null
+  }
+
+  async confirm(actor: RegularSessionActor, at: Date) {
+    const current = Number.isFinite(at.getTime()) ? this.current(actor, at) : null
+    if (!current) return null
+    const previous = current.family.authenticatedAt
+    current.family.authenticatedAt =
+      previous && previous.getTime() > at.getTime() ? previous : new Date(at.getTime())
+    return { authenticatedAt: current.family.authenticatedAt, expiresAt: current.expiresAt }
   }
 }

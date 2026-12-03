@@ -1,5 +1,88 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Sessão do responsável: dois portadores e confirmação de identidade (03/12/2026)
+
+A área dos responsáveis está saindo do Kids para o app adulto "Família". O adulto passa a agir
+com a **sessão regular** dele; a sessão adulta do Kids continua valendo até ser aposentada. A
+**guarda não mudou**: o que cada adulto pode fazer por cada criança segue em `profile_guardians`,
+`guardian_authorities` e custódia. O tipo de sessão e quem pagou nunca concedem nada; o portador
+só prova QUEM age e QUANDO se autenticou.
+
+- **Dois portadores, uma definição.** `resolveGuardianSessionCarrier`
+  (`domain/guardian-session/guardian-session-carrier.ts`) é a única regra: perfil, suporte e
+  desktop nunca portam; o contexto Kids só porta quando é do responsável e nunca convive com o
+  SID regular. Três leitores usam essa regra e nenhum caminho guarda cópia dela:
+  - claims do JWT: `guardianSessionFromClaims` (estudo/aparelhos e a confirmação de identidade);
+  - headers do Gateway: `resolveGatewayGuardianSession` em `interfaces/http/auth.ts`
+    (`parent-session.ts`, `parent-consents.routes.ts`) e `resolveGatewayGuardianAuthRecent`
+    (`profiles.routes.ts`);
+  - família no banco: `guardianSessionState` + `verifyGuardianSessionRow` em
+    `parent-session-state.ts`, compostos em `readGuardianSession`/`readCurrentParentSession`
+    (comandos parentais, consentimentos, contexto do sujeito, identidade parental própria) e no
+    SQL único de `guardian-authorization`, `family-authority` e `access-identity`.
+- **Portador regular** = `ownLiveFamilyPredicate` + `regularRefreshState`
+  (`regular-session-state.ts`, os mesmos de `readCurrentRegularSession`): conta ativa sem recibo
+  nem intenção de exclusão, família viva, sem `kids_context`, `desktop_context` ou
+  `impersonator_user_id`, com refresh vivo SEM perfil ativo e nenhum refresh vivo COM perfil.
+  O prazo é o menor entre a família e o último refresh vivo. Durante a rotação do refresh a
+  família fica um instante sem refresh vivo e o portador falha fechado (repetir a chamada).
+  Essas expressões só podem entrar em consulta que une `refresh_token_families` a `users`.
+- **Portador Kids** = a regra de sempre (claim `kids.parent` estrita, presa ao id da família,
+  12 h). A claim Kids de um JWT só é sustentada pela família Kids (`validateSession` exige
+  `carrier === 'kids_parent'`). As três leituras de autoridade passaram a recusar também a conta
+  com recibo de exclusão, como `readCurrentParentSession` já fazia.
+- **`refresh_token_families.authenticated_at`** (migration `0051`, nullable, sem backfill): última
+  autenticação REAL do dono na sessão regular. Nasce em "agora" no login por senha, no login por
+  código e no cadastro público (produtos que não são o Kids); só a criação da família a grava
+  (`CreateRefreshTokenInput.authenticatedAt`, ignorada em Kids/suporte/perfil), e a rotação a
+  preserva (`RefreshTokenRecord.familyAuthenticatedAt`). Seleção e saída de perfil, troca de
+  suporte, desktop e sessão de navegador abrem ou reusam famílias com NULL.
+- **NULL falha fechado.** NULL = hora desconhecida = `authenticatedAt: 0` no portador: a sessão
+  lê normalmente, mas NUNCA conta como login recente (`isRecentParentAuth`, 15 min,
+  `PARENT_REAUTH_REQUIRED`). Toda sessão anterior à `0051` está nesse estado até confirmar a
+  identidade ou entrar de novo. Nunca trate NULL, header ausente ou header ilegível como recente.
+- **Claim `auth_time`** (segundos) no access token: só na sessão regular com hora conhecida, ao
+  lado do `sid`. Perfil (`pfl`), suporte (`act`), Kids e desktop nunca a levam; o verificador
+  recusa o token que a traga fora do contrato. Em `AccessTokenClaims` o campo é `authTime`. O
+  Gateway a repassa como `x-auth-session-auth-time` (`REGULAR_SESSION_AUTH_TIME_HEADER` do core).
+  A hora do token ou do header é só o primeiro filtro: os comandos releem a família no banco.
+- **Login recente vale para os dois portadores.** Convites, retirada de acompanhante, aparelhos,
+  consentimentos e cadastro parental já passavam por `withCurrentParentCommand`/
+  `requireRecentParent`. Nas rotas de perfis (`/auth/profiles*`), a sessão regular agindo sobre
+  perfil de criança agora segue a regra dos 15 minutos para arquivar, mudar nascimento ou perfil
+  público e ligar a fala. Sem exigência só onde não há responsável declarado: sessão de perfil (a
+  criança no próprio perfil), suporte, desktop e chamada sem SID regular (sessão de navegador da
+  equipe, que não tem `sid`). Headers que declaram o responsável mas não formam portador (os dois
+  juntos, SID com suporte ou perfil) valem como login antigo.
+- **Confirmação de identidade (step-up)**, `SessionStepUpService` +
+  `DrizzleRegularSessionStepUpRepository` + `session-step-up.routes.ts`:
+  - `POST /auth/session/step-up` com EXATAMENTE uma prova, `{ password }` ou `{ code }` (as duas
+    ou nenhuma: 400). Exige o Bearer da sessão regular própria; perfil, suporte, Kids e desktop
+    recebem `STEP_UP_SESSION_REQUIRED` (403) antes de qualquer prova. A família é travada
+    (`FOR UPDATE`) na mesma transação que revalida a sessão com `readCurrentRegularSession` e
+    grava `authenticated_at = agora` (nunca anda para trás). Devolve `{ tokens }` só com o access
+    novo da MESMA família (`auth_time` novo), sem rotacionar nem invalidar o refresh (modelo:
+    `/auth/impersonate/mode`). Senha errada: `INVALID_CREDENTIALS` genérico e
+    `auth.session.step_up.failed` com `userId` + `ip`, como o login. Cliente sem senha definida
+    só confirma por código.
+  - `POST /auth/session/step-up/request` envia o código ao e-mail do DONO da sessão (a rota não
+    aceita endereço). Finalidade nova de OTP `step_up` (enum `otp_purpose` estendido na `0051`),
+    com as regras de sempre: só hash, uso único, limite de tentativas e cooldown por conta. A
+    rota pública `/auth/otp/request` só aceita `PUBLIC_OTP_PURPOSES` e nunca emite `step_up`;
+    o código de login não confirma identidade e vice-versa. Resposta `{ ok, sent }`.
+  - As duas rotas respondem `private, no-store` e verificam o Bearer no próprio Auth (como
+    `/auth/me/password`), sem depender de headers `x-auth-*`. ⚠️ Ainda **sem entrada no
+    Gateway**: `gateway.config.ts` precisa das duas rotas (JWT + `passthrough`, limite por
+    principal) antes de qualquer app chamá-las; o limite de tentativas de senha é o do Gateway.
+- **Não mudou:** emissão e prazo da sessão Kids, `/auth/kids/session/validate` (só Kids), o
+  suporte nos consentimentos (`readCurrentSupportSession`), a seleção/saída de perfil e a
+  equipe (`readCurrentStaffSession`). `VerifiedParentSession` conserva a forma.
+- **Provas:** `tests/db/guardian-session-carriers.test.ts` (PostgreSQL real, banco próprio,
+  mesma variável `FAMILY_IDENTITY_TEST_DATABASE_URL`), `tests/unit/guardian-session-carrier.test.ts`,
+  `tests/unit/session-step-up.test.ts` e o bloco "Sessão regular como portadora" de
+  `tests/integration/http-server.test.ts`. Mudar a regra do portador, a recência ou a emissão de
+  `authenticated_at` exige rodar as quatro e `tests/proposta/p1-02.test.ts`.
+
 ## Prévia atual da equipe — P1-02, 02/12/2026
 
 Fonte privada `/auth/internal/staff-learning-preview`, finalidade learning_preview,
@@ -605,8 +688,10 @@ verifica a conta para uma vaga ainda sem perfil.
 - **Login recente (≤ 15 min)** nas ações de aparelho E em arquivar perfil, mudar `birthDate` e ligar/
   desligar `publicProfileEnabled` (só quando o valor MUDA). Mesmo erro `PARENT_REAUTH_REQUIRED` (403).
   As rotas de perfis leem o contexto pelos headers do Gateway `x-auth-kids-context` /
-  `x-auth-kids-auth-time` (`KIDS_IDENTITY_HEADERS` do core, `resolveGatewayKidsContext`); sem eles
-  (outros produtos) não há exigência; hora ilegível vale como login antigo.
+  `x-auth-kids-auth-time` (`KIDS_IDENTITY_HEADERS` do core); hora ilegível vale como login antigo.
+  Desde 03/12/2026 a sessão REGULAR própria também recebe a exigência (ver "Sessão do
+  responsável: dois portadores" no topo); sem responsável declarado (perfil, suporte, desktop,
+  chamada sem SID) segue sem ela.
 - **Token do ALUNO mínimo:** sem `email`/`firstName`/`lastName`/`phone`/`signupSource` (o nome da
   criança é `pfl.name`). O papel da EQUIPE (superadmin/admin/staff, `isPrivilegedUserRole`) é
   conservado; qualquer outro vira `customer`. `toClaims` aceita o aluno sem esses campos (chegam `''`).
@@ -859,7 +944,8 @@ src/
     (`consumed_at`), TTL `OTP_TTL_MINUTES` (10); brute-force travado por `attempts`
     (`OTP_MAX_ATTEMPTS`, 5 — estourou → consome o código). Um código ativo por
     (usuário, finalidade): pedir outro consome os pendentes daquela finalidade.
-    `POST /auth/otp/request` `{email, purpose: 'sign_in'|'password_reset'}` responde
+    `POST /auth/otp/request` `{email, purpose: 'sign_in'|'password_reset'}` (a finalidade
+    `step_up`, de 03/12/2026, só sai pela rota autenticada `/auth/session/step-up/request`) responde
     **SEMPRE 200** (anti-enumeração) e envia o template `otp` via gateway→messaging
     (o código CRU só trafega ao messaging — nunca é persistido; a `idempotencyKey`
     do envio vem do **uuid do registro** (`otp-<uuid>`), NUNCA do código — sha256 de

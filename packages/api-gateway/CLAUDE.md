@@ -43,6 +43,29 @@ Entra em IDENTITY_HEADERS: strip de entrada e redação de diagnóstico automát
 Ausência nunca deriva ID pelo usuário. Upstream confere sessão/papel atuais no
 Auth por finalidade; sid não é permissão nem substitui a sessão Kids.
 
+### Hora da autenticação da sessão regular (03/12/2026)
+
+`x-auth-session-auth-time` (`REGULAR_SESSION_AUTH_TIME_HEADER` do core) leva ao upstream a claim
+`auth_time` do access token: segundos da última autenticação REAL do dono naquela sessão regular
+(login, cadastro ou a confirmação `POST /auth/session/step-up` do Auth). O Auth a usa para exigir
+login recente (15 min) do responsável que age pela sessão regular (app Família).
+
+- `claims-user-resolver.ts` só lê `auth_time` quando já derivou `regularSessionId` (mesmas
+  condições: sem `kids`/`desktop`/`act`/`pfl`) e só aceita inteiro positivo de segundos
+  (`parseRegularSessionAuthTime`); fora disso `regularSessionAuthTime` fica ausente.
+- `header-rules.ts`: entra em `IDENTITY_HEADERS` (strip da entrada e redação no log automáticos) e
+  só é injetado ao lado de `x-auth-regular-session-id`. Sessão Kids, suporte, perfil e desktop
+  nunca o recebem.
+- Ausente = hora desconhecida. O Auth trata como login ANTIGO e pede a confirmação; o Gateway
+  nunca inventa, aproxima ou deriva a hora do relógio.
+- Rotas `auth-session-step-up` (POST `/auth/session/step-up`, 5/min) e
+  `auth-session-step-up-request` (POST `/auth/session/step-up/request`, 3/min): JWT de conta
+  ativa, `passthrough` (o Auth revalida o Bearer), corpo pequeno, limite por principal. As duas
+  estão em `NEVER_WRITABLE_ROUTES` (`impersonation-write.stage.ts`), ao lado da troca de senha:
+  sessão de suporte nunca renova a autenticação do dono. Testes em `config.test.ts` e
+  `impersonation-write-stage.test.ts`.
+- Testes: `tests/unit/claims-user-resolver.test.ts` e `tests/unit/edge-auth-headers.test.ts`.
+
 ## Aferição etária — P1-02 (30/11/2026)
 
 `assurance-routes.ts` expõe sete rotas administrativas exatas de políticas e

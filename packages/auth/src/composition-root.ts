@@ -91,6 +91,7 @@ import { SelectProfileService } from './application/profiles/select-profile.serv
 import { UpdateProfileDetailsService } from './application/profiles/update-profile.service'
 import { RefreshService } from './application/refresh/refresh.service'
 import { RegisterService } from './application/register/register.service'
+import { SessionStepUpService } from './application/session/session-step-up.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
 import { AuthTokenService } from './application/tokens/auth-token.service'
@@ -162,6 +163,7 @@ import { DrizzleProfileCohortRepository } from './infrastructure/persistence/dri
 import { DrizzleProfileCreationTermsRepository } from './infrastructure/persistence/drizzle/profile-creation-terms.repository'
 import { DrizzleRankingCohortFactsRepository } from './infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
+import { DrizzleRegularSessionStepUpRepository } from './infrastructure/persistence/drizzle/regular-session-step-up.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { DrizzleStaffAccessRightsAuthorityRepository } from './infrastructure/persistence/drizzle/staff-access-rights-authority.repository'
 import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/persistence/drizzle/staff-conversation-authority.repository'
@@ -366,6 +368,18 @@ export async function createApplication(env: Env): Promise<Application> {
   const verifyOtp = new VerifyOtpService(users, otpCodes, authTokens, {
     maxAttempts: env.OTP_MAX_ATTEMPTS,
   })
+  // Confirmação de identidade da sessão regular própria (senha ou código `step_up`): renova
+  // `authenticated_at` da família e reemite só o access token.
+  const sessionStepUp = new SessionStepUpService(
+    users,
+    hasher,
+    otpCodes,
+    new DrizzleRegularSessionStepUpRepository(db),
+    authTokens,
+    requestOtp,
+    { otpMaxAttempts: env.OTP_MAX_ATTEMPTS },
+    logger,
+  )
   const resetPasswordWithOtp = new ResetPasswordWithOtpService(
     users,
     otpCodes,
@@ -771,6 +785,7 @@ export async function createApplication(env: Env): Promise<Application> {
     createImpersonationToken,
     exchangeImpersonationToken,
     changeImpersonationMode,
+    sessionStepUp,
     // Report dos pais (S2S members): identidade mínima em lote.
     users,
     profilesRepo,

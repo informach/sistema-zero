@@ -11,7 +11,11 @@ import { KIDS_IDENTITY_HEADERS, REGULAR_SESSION_HEADER } from '@sistemazero/core
 import { Elysia, t } from 'elysia'
 import { z } from 'zod'
 import type { ConsentService } from '../../../application/consents/consent.service'
-import { resolveGatewayActor, resolveGatewayGuardianSession, resolveGatewayKidsContext } from '../auth'
+import {
+  resolveGatewayActor,
+  resolveGatewayGuardianSession,
+  resolveGatewayKidsContext,
+} from '../auth'
 import { requireInternalToken } from '../internal-auth'
 
 type ConsentHttpActor =
