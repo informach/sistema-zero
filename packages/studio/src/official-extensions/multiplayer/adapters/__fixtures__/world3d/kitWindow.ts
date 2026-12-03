@@ -1,0 +1,240 @@
+/**
+ * Uma janela por jogador com o runtime REAL do Mundo 3D (`world3DRuntime`), sem navegador (MP-38).
+ *
+ * Segue a bancada dos testes do motor (`world-3d/__tests__/kitHarness.ts`): o runtime composto
+ * roda via `new Function` com o `three` de verdade e um `WebGLRenderer` falso que só guarda o laço
+ * e a câmera e conta os desenhos. Cada janela tem o próprio documento, a própria janela
+ * (listeners contados), o próprio console e o próprio portão do leitor de GLB
+ * (`../game3d/gltfGate.ts`), para o modelo da pessoa chegar em tempos diferentes em cada tela.
+ *
+ * O projeto roda como o código gerado (`runProject` com a execução gerenciada e `start`). A cena,
+ * a pausa e o descarte são os do próprio runtime; a janela não mexe no texto do runtime.
+ *
+ * O que esta janela prova: cena, objetos, transformações, recursos e entrada. Ela NÃO renderiza;
+ * pixel é conferido no Chromium (`e2e/multiplayer-adapter-world3d.spec.ts`). Só para o Bun.
+ */
+import * as RealThree from 'three'
+import { world3DRuntime } from '../../../../world-3d/runtime'
+import type { World3dHostApi } from '../../../../world-3d/runtimeContract'
+import type { World3dEventTarget } from '../../world3dRuntimeBridge'
+import { createModelGate } from '../game3d/gltfGate'
+import { WORLD_3D_SOLO_SOURCE, world3dGeneratedScript } from './project'
+
+type Listener = (event: Record<string, unknown>) => void
+
+/** O que os testes usam do `window.SZWorld3D`: o de quem hospeda e um pouco da criança. */
+export interface World3dTestApi extends World3dHostApi {
+  start(): void
+  restart(): void
+  playerPos(axis: string): number
+  keyDown(key: string): boolean
+  groundHeight(x: number, z: number): number
+  cameraMode(mode: string): void
+}
+
+export class FakeRenderer {
+  loop: ((time: number) => void) | null = null
+  renders = 0
+  disposals = 0
+  camera: RealThree.PerspectiveCamera | null = null
+  scene: RealThree.Scene | null = null
+  capabilities = { maxTextureSize: 2048 }
+  shadowMap = { enabled: false, type: 0 }
+  toneMapping = 0
+  info = { memory: { geometries: 0, textures: 0 } }
+  setPixelRatio() {}
+  setSize() {}
+  setRenderTarget() {}
+  setAnimationLoop(loop: ((time: number) => void) | null) {
+    this.loop = loop
+  }
+  render(scene?: RealThree.Scene, camera?: RealThree.Camera) {
+    this.renders++
+    scene?.updateMatrixWorld()
+    if ((camera as RealThree.PerspectiveCamera | undefined)?.isPerspectiveCamera) {
+      this.camera = camera as RealThree.PerspectiveCamera
+      this.scene = scene ?? null
+    }
+  }
+  dispose() {
+    this.disposals++
+  }
+  forceContextLoss() {}
+}
+
+export interface KitWindow {
+  readonly api: World3dTestApi
+  readonly events: World3dEventTarget
+  /** Avisos e erros do runtime desta janela. */
+  readonly warnings: readonly string[]
+  readonly renderer: () => FakeRenderer | null
+  /** Roda o projeto como o código gerado: `runProject(execução gerenciada)` e `start()`. */
+  run(): void
+  /** Espera o carregamento (o modelo da pessoa) terminar e o laço ligar. */
+  loaded(): Promise<void>
+  /** Um quadro do navegador (60 Hz), se o laço estiver ligado. */
+  frame(): void
+  key(code: string, type: 'keydown' | 'keyup', repeat?: boolean): void
+  fire(type: string, event?: Record<string, unknown>): void
+  listenerCount(): number
+  /** Segura o modelo da pessoa desta janela (padrão: solto). */
+  holdModels(): void
+  /** Solta o segurado e espera o encaixe. */
+  releaseModels(): Promise<void>
+  heldModels(): number
+  /** A camada de texto do Multiplayer do anfitrião nesta janela (o `hud` da ponte). */
+  readonly hud: (text: string) => void
+  hostHud(): string
+  /** Quantos tremores de câmera a ponte pediu. */
+  shakes(): number
+  /** Quadros do "A cada quadro" da criança nesta janela. */
+  soloFrames(): number
+}
+
+/** Espera microtarefas e temporizadores curtos (o encaixe do GLB e os avisos saem em promessas). */
+export async function settle(rounds = 6) {
+  for (let index = 0; index < rounds; index++) await new Promise((done) => setTimeout(done, 0))
+}
+
+export interface KitWindowOptions {
+  /** Começa com o portão fechado (o modelo da pessoa chega só no `releaseModels`). */
+  readonly holdModels?: boolean
+  /** Outro código do mundo (padrão: o da fixture). */
+  readonly source?: string
+}
+
+export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
+  const listeners = new Map<string, Listener[]>()
+  const renderers: FakeRenderer[] = []
+  const warnings: string[] = []
+  const models = createModelGate(['heroi'])
+  if (options.holdModels) models.gate.hold()
+  let time = 1000
+  let shakes = 0
+  const document = globalThis.document.implementation.createHTMLDocument('Mundo 3D')
+  document.body.innerHTML = '<div data-mp-hud role="status"></div>'
+  const hostLayer = document.querySelector('[data-mp-hud]')!
+  const storage = new Map<string, string>()
+
+  const add = (name: string, listener: Listener) => {
+    const group = listeners.get(name) ?? []
+    group.push(listener)
+    listeners.set(name, group)
+  }
+  const remove = (name: string, listener: Listener) => {
+    const group = listeners.get(name) ?? []
+    const index = group.indexOf(listener)
+    if (index >= 0) group.splice(index, 1)
+  }
+
+  class Renderer extends FakeRenderer {
+    constructor() {
+      super()
+      renderers.push(this)
+    }
+  }
+
+  const windowObject: Record<string, unknown> = {
+    document,
+    devicePixelRatio: 1,
+    innerWidth: 1280,
+    innerHeight: 720,
+    addEventListener: add,
+    removeEventListener: remove,
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    localStorage: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, String(value)),
+      removeItem: (key: string) => storage.delete(key),
+    },
+    SZWorld3D: undefined,
+    __SZGAME_ASSETS: {},
+    __SZGAME_SOUNDS: {},
+    __SZGAME_ASSETS_3D: { ...models.assets },
+  }
+  const consoleObject = {
+    log() {},
+    info() {},
+    debug() {},
+    warn(...parts: unknown[]) {
+      warnings.push(parts.map(String).join(' '))
+    },
+    error(...parts: unknown[]) {
+      warnings.push(`erro: ${parts.map(String).join(' ')}`)
+    },
+  }
+  // A bancada do motor: o `three` (com o renderer falso) entra como parâmetro no lugar da linha
+  // de import do módulo; o resto do runtime roda como é.
+  const source = world3DRuntime.replace(/^import \* as THREE from 'three';\n/, '')
+  new Function('THREE', 'window', 'document', 'console', source)(
+    { ...RealThree, WebGLRenderer: Renderer },
+    windowObject,
+    document,
+    consoleObject,
+  )
+  const api = windowObject.SZWorld3D as World3dTestApi | undefined
+  if (!api) throw new Error('O runtime não montou window.SZWorld3D.')
+  // Só observa: quem treme a câmera continua sendo o runtime.
+  const cameraShake = api.cameraShake
+  api.cameraShake = (strength, seconds) => {
+    shakes++
+    cameraShake(strength, seconds)
+  }
+  const script = world3dGeneratedScript(options.source ?? WORLD_3D_SOLO_SOURCE)
+
+  return {
+    api,
+    events: { addEventListener: add, removeEventListener: remove },
+    warnings,
+    renderer: () => renderers[0] ?? null,
+    run() {
+      new Function('SZWorld3D', 'window', script)(api, windowObject)
+    },
+    async loaded() {
+      for (let index = 0; index < 400 && !renderers[0]?.loop; index++) await settle(1)
+      if (!renderers[0]?.loop) throw new Error('O laço do mundo não ligou.')
+    },
+    frame() {
+      time += 1000 / 60
+      renderers[0]?.loop?.(time)
+    },
+    key(code, type, repeat = false) {
+      const event = { code, key: code, repeat, target: null, preventDefault() {} }
+      for (const listener of [...(listeners.get(type) ?? [])]) listener(event)
+    },
+    fire(type, event = {}) {
+      for (const listener of [...(listeners.get(type) ?? [])]) listener(event)
+    },
+    listenerCount() {
+      let total = 0
+      for (const group of listeners.values()) total += group.length
+      return total
+    },
+    holdModels() {
+      models.gate.hold()
+    },
+    async releaseModels() {
+      await settle(12)
+      models.gate.release()
+      await settle(12)
+    },
+    heldModels: () => models.gate.held(),
+    shakes: () => shakes,
+    hud: (text) => {
+      hostLayer.textContent = text
+    },
+    hostHud: () => hostLayer.textContent ?? '',
+    soloFrames: () => Number(windowObject.__szSoloFrames ?? 0),
+  }
+}
+
+/** A foto do mundo da fixture (o mapa publicado), tirada numa janela própria e descartada. */
+export async function photographWorld(source = WORLD_3D_SOLO_SOURCE) {
+  const window = createKitWindow({ source })
+  window.run()
+  await window.loaded()
+  const result = window.api.exportCollisionMap()
+  window.api.disposeAll()
+  if (!result.ok) throw new Error(`O mundo não foi fotografado: ${result.code}`)
+  return result.map
+}
