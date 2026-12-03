@@ -32,6 +32,7 @@ function setup() {
     role: UserRole
     expireInFacts: boolean
     provedUntil?: number
+    narrowProofInFacts?: boolean
   } = {
     now: base,
     originCalls: 0,
@@ -265,6 +266,7 @@ function setup() {
         state.factsCalls++
         factsContext = scope
         if (state.expireInFacts) state.now = base + 2000
+        if (state.narrowProofInFacts) state.provedUntil = base + 100
         return {
           courses: new Map(
             courses
@@ -401,4 +403,29 @@ test('course cards and the collection lease keep the proved finite access window
     new Date(f.base + 500).toISOString(),
   ])
   expect(f.factsContext()?.executionWindow?.validUntil).toBe(new Date(f.base + 500).toISOString())
+})
+
+test('a shorter proved window during facts prevents returning stale course cards for child and adult', async () => {
+  for (const child of [true, false]) {
+    const f = setup()
+    f.state.narrowProofInFacts = true
+    const accountId = f.owner
+    for (const course of f.courses) course.audience = child ? 'kids' : 'adult'
+    const request: LearningCourseRequest = child
+      ? f.request
+      : {
+          actor: {
+            userId: accountId,
+            accountId,
+            regularSessionId: f.sessionId,
+            sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
+            privileged: false,
+          },
+          storage: { resolve: async () => ({ kind: 'adult_account', accountId }) },
+        }
+    await expect(f.service.list(request, child ? 'kids' : 'adult')).rejects.toBeInstanceOf(
+      LearningIdentityUnavailableError,
+    )
+    expect(f.state.factsCalls).toBe(1)
+  }
 })

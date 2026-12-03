@@ -1,6 +1,6 @@
 # Integração Multiplayer com Família e Kids
 
-Estado: checkpoint de integração local, ainda em validação. Não é aceite das MP-30 a MP-38, nem autorização operacional de implantação. Sem push, deploy ou alteração de banco compartilhado nesta rodada.
+Estado: checkpoint de integração local, ainda em validação. Não é aceite das MP-30 a MP-38, nem autorização operacional de implantação. Checkpoints enviados somente à branch própria de revisão; sem deploy ou alteração de banco compartilhado nesta rodada.
 
 Base local: `e4fe80c58`. Remoto incorporado neste checkpoint: `6600156b856143d4dd6c2f8ddf76721650d2f473`. Os três commits remotos seguintes, até `52fbf1701`, foram incorporados em um segundo merge sem conflitos, depois da revisão da navegação, do tema e dos caminhos de CI renomeados.
 
@@ -80,3 +80,10 @@ O diagnóstico de tipos específico de Members ainda não existe na branch padr�
 Incorporados `0f0ffa2cb`, `0d44facef` e `52fbf1701`: cinco destinos do Família, caminhos legados com redirecionamento, tema semântico e referências de CI ao pacote renomeado. Nenhuma mudança de autorização ou migration veio nesses três commits. Foram executados, um arquivo por processo, os oito arquivos de teste alterados de Família/UI, todos com saída zero. Biome conferiu 74 arquivos sem correção. A conferência conjunta dos contratos de tipos do CI, artefato do kernel e integridade das migrations passou em 18 casos e 580 asserções. A árvore não contém conflitos ou erros de whitespace neste merge.
 
 Os tipos globais de Members e Studio continuam sem aceite local por memória. A validação canônica será executada na branch própria de integração. Isso não altera os gates de implantação nem marca tarefas Multiplayer como concluídas.
+
+
+## Revalidação da coleção durante a leitura
+
+A comparação final conferia apenas a versão do recibo histórico, mesmo quando uma nova prova de acesso reduzia a janela efetiva. A regressão reproduziu uma coleção devolvida com prazo desatualizado. As duas coleções, adulta e infantil, conservam agora o read model imutável da primeira leitura e comparam autoridade e limites da janela na segunda leitura. Mudança exige uma nova solicitação, sem prolongar a prova antiga. Os 20 testes de coleção, acesso gravado e autorização de curso passaram; o caso novo reprovou antes da correção.
+
+O CI canônico foi iniciado no SHA `62a0ee608` em https://github.com/informach/sistema-zero/actions/runs/47218824819. Está em andamento e não qualifica ainda a integração nem esta correção posterior. A branch de revisão não satisfaz o gate de deploy.

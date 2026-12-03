@@ -40,7 +40,7 @@ export class LearnerLegacyRecordedAccessService {
         ? await this.deps.entitlements.listActiveByUser(accountId, new Date(origin.assertCurrent()))
         : []
     origin.assertCurrent()
-    const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
+    const expected = new Map(active.map((item) => [item.id, item]))
     for (const item of active) {
       const state = item.toSnapshot()
       if (state.userId !== accountId || !item.isActiveAt(new Date(origin.assertCurrent())))
@@ -80,7 +80,12 @@ export class LearnerLegacyRecordedAccessService {
             !state ||
             state.userId !== accountId ||
             state.version !== old.version ||
-            !next.isActiveAt(new Date(origin.assertCurrent()))
+            !next.isActiveAt(new Date(origin.assertCurrent())) ||
+            old.resolution.status !== 'active' ||
+            next.resolution.status !== 'active' ||
+            next.resolution.authority !== old.resolution.authority ||
+            next.resolution.window.startsAt !== old.resolution.window.startsAt ||
+            next.resolution.window.endsAt !== old.resolution.window.endsAt
           )
             throw new LearningIdentityUnavailableError()
         }

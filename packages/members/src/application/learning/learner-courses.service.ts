@@ -115,7 +115,7 @@ export class LearnerCoursesService {
       ownAccountId = own.context.kind === 'adult_account' ? own.context.accountId : null,
       window = captureLearningStorageWindow(context, this.deps.clock),
       active = recorded ? recorded.active : await readOwnActive(new Date(own.assertCurrent())),
-      expected = new Map(active.map((item) => [item.id, item.toSnapshot()])),
+      expected = new Map(active.map((item) => [item.id, item])),
       selection = courseEnrollments(active, audience)
     let deadline = window.deadline,
       last = window.started.getTime(),
@@ -234,7 +234,12 @@ export class LearnerCoursesService {
           snapshot.version !== old.version ||
           snapshot.userId !== ownAccountId ||
           snapshot.revokedAt ||
-          !next.isActiveAt(new Date(assertCurrent()))
+          !next.isActiveAt(new Date(assertCurrent())) ||
+          old.resolution.status !== 'active' ||
+          next.resolution.status !== 'active' ||
+          next.resolution.authority !== old.resolution.authority ||
+          next.resolution.window.startsAt !== old.resolution.window.startsAt ||
+          next.resolution.window.endsAt !== old.resolution.window.endsAt
         )
           throw new LearningIdentityUnavailableError()
       }
