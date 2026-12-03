@@ -1,8 +1,8 @@
 {
   "tarefa": "MP-38",
   "data": "2026-12-03",
-  "fonte": "be85c67f74a17ace917b5e15a032128dde9a14cb",
-  "base": "23ed806b5",
+  "fonte": "678dd2a21fa8daf0beea006727709291081c3cfa",
+  "base": "23ed806b5 + 1c1877194 (revisão da MP-37, aplicada como 727911390)",
   "medida": "texto que o loadBootstrapScript do Mundo 3D injeta; gzip por Bun.gzipSync",
   "windows": {
     "bun": "1.3.11",
@@ -11,45 +11,47 @@
   "linux": {
     "imagem": "oven/bun:1.3.11",
     "rede": "nenhuma",
-    "montagem": "somente leitura (/srv/medida-mp38/payload)",
+    "montagem": "somente leitura (/srv/medida-mp38r/payload)",
     "observacao": "mede o compressor do Linux sobre os mesmos bytes; não é uma execução do mundo no Linux"
   },
   "variantes": {
     "completo": {
       "antes": {
         "caracteres": 350369,
-        "gzipWindows": 103365
+        "gzipWindows": 103365,
+        "sha256": "289ac5ac990df8442c6be98ac19d10a07e6223f22017a0abb9c1311107c1cb4c"
       },
       "depois": {
-        "caracteres": 376522,
-        "gzipWindows": 110413,
-        "gzipLinux": 106183,
-        "sha256": "965776cbdcbce32b4b58e9039ba954b2a4c8608774b7aa99f03ef67e0eb60a79"
+        "caracteres": 377537,
+        "gzipWindows": 110724,
+        "gzipLinux": 106479,
+        "sha256": "af50113aec3075d61f53ee400c2f35940a0dab838c3610eadb348d4f40666f39"
       },
       "tetos": {
-        "maxChars": 376650,
-        "maxGzipBytes": 106300,
-        "maxGzipBytesWindows": 110550
+        "maxChars": 377650,
+        "maxGzipBytes": 106600,
+        "maxGzipBytesWindows": 110850
       }
     },
     "sem-cenario": {
       "contexto": "SZWorld3D.setup({ style: \"floresta\" })",
       "antes": {
         "caracteres": 342602,
-        "gzipWindows": 101147
+        "gzipWindows": 101147,
+        "sha256": "7671f8e9cc31e38086244dfd907d304aca5989fe7466d199d1b42e42a2599c84"
       },
       "depois": {
-        "caracteres": 368755,
-        "gzipWindows": 108248,
-        "gzipLinux": 104115,
-        "sha256": "bcdc898653ad2051f632927df8ef0246fff704aa0203f1ef6697128b03e99c5c"
+        "caracteres": 369770,
+        "gzipWindows": 108563,
+        "gzipLinux": 104412,
+        "sha256": "2837a9789e41bb5cffff4c6a3e1da12166fe4d852862bf04ffda95ad11b67c21"
       },
       "tetos": {
-        "maxChars": 368850,
-        "maxGzipBytes": 104250,
-        "maxGzipBytesWindows": 108350
+        "maxChars": 369850,
+        "maxGzipBytes": 104550,
+        "maxGzipBytesWindows": 108700
       }
     }
   },
-  "justificativa": "contexto descartável da execução (o mesmo dos outros motores) e APIs de quem hospeda (runtimeHost.ts), com as correções da revisão; os outros motores não mudam"
+  "justificativa": "contexto descartável da execução (o mesmo dos outros motores), APIs de quem hospeda (runtimeHost.ts) com o orçamento comum de apresentação, estado terminal, compositor descartado sem efeitos e teto dos corpos de avatar; os outros motores não mudam"
 }

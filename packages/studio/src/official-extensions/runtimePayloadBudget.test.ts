@@ -282,12 +282,14 @@ const BUDGETS: readonly {
     // 03/12 (MP-38, Multiplayer no Mundo 3D): o contexto descartável da execução (o mesmo dos
     // outros motores, +6,8 mil) e as APIs de quem hospeda (`runtimeHost.ts`: cena, pausa, jogador
     // suspenso, camada de réplicas, câmera e a foto do mapa). Base 23ed806b5: 350_369 caracteres,
-    // gzip Windows 103_365. Medido: 376_522 caracteres; gzip Windows 110_413, Linux 106_183 (os
-    // mesmos bytes, SHA-256 965776cb…; recibo docs/qa/multiplayer/MP-38-payload.json).
+    // gzip Windows 103_365 (a revisão da MP-37, 1c1877194, não muda o Mundo 3D). Com o orçamento
+    // comum, o estado terminal, o compositor descartado sem efeitos e o teto dos corpos de avatar:
+    // 377_537 caracteres; gzip Windows 110_724, Linux 106_479 (os mesmos bytes, SHA-256
+    // af50113a…; recibo docs/qa/multiplayer/MP-38-payload.json).
     extension: worldThreeDExtension,
-    maxChars: 376_650,
-    maxGzipBytes: 106_300,
-    maxGzipBytesWindows: 110_550,
+    maxChars: 377_650,
+    maxGzipBytes: 106_600,
+    maxGzipBytesWindows: 110_850,
   },
   // Sem cenário. Medido: 349_931 caracteres; gzip Windows 104_710. Antes de 19/11: 346_415 /
   // Windows 103_642 (teto 346_500). A diferença é da mesma natureza da do Jogo 3D: ganchos do
@@ -299,10 +301,10 @@ const BUDGETS: readonly {
     context: { code: 'SZWorld3D.setup({ style: "floresta" })' },
     // 22/11 (lote 6): 342_786 caracteres, gzip Windows 101_227 (antes 349_931 / 104_710).
     // 03/12 (MP-38, a mesma justificativa do completo): base 23ed806b5 342_602 / Windows 101_147.
-    // Medido: 368_755 caracteres; gzip Windows 108_248, Linux 104_115 (SHA-256 bcdc8986…).
-    maxChars: 368_850,
-    maxGzipBytes: 104_250,
-    maxGzipBytesWindows: 108_350,
+    // Medido: 369_770 caracteres; gzip Windows 108_563, Linux 104_412 (SHA-256 2837a978…).
+    maxChars: 369_850,
+    maxGzipBytes: 104_550,
+    maxGzipBytesWindows: 108_700,
   },
   // Medido: 213_707 caracteres, 62_113 bytes gzip.
   // ⬇️ DESCEU no lote 11 (o Avançado consome as regras comuns): entrou o fragmento
