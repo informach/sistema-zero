@@ -50,5 +50,5 @@ consultas limitadas, cópias pequenas e conferência de formatação. A promoç�
 no caminho aguarda a resolução deste incidente prioritário.
 
 A regra de regressão para toda promoção foi registrada em `docs/ambientes-e-fluxo.md` e vinculada
-no `CLAUDE.md` raiz: verificar funcionalidades existentes, preservar dados e trabalho de outras
+no guia do Estúdio: verificar funcionalidades existentes, preservar dados e trabalho de outras
 frentes, qualificar o SHA exato e conferir o resultado após a implantação.
