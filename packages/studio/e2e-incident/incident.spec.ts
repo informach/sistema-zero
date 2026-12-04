@@ -1,4 +1,20 @@
 import { expect, test } from '@playwright/test'
+test('mantém a autoria ao avançar pela revisão até Sua ilha está pronta',async({page},info)=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('/?navigation=1')
+  await expect(page.locator('.blocklyWorkspace .sz_val_number').first()).toBeVisible({timeout:60000})
+  await page.evaluate(()=>(window as any).navigationProbe.edit())
+  await expect.poll(async()=>page.evaluate(async()=>{const p=await(window as any).navigationProbe.saved();return p?.files?.['script.js']}),{timeout:15000}).toContain('18')
+  for(const title of ['O que você descobriu no 3D','Sua ilha está pronta']){
+    await page.locator('summary').filter({hasText:/Índice|Partes/}).click()
+    await page.getByRole('button',{name:new RegExp(title)}).click()
+    await page.waitForTimeout(1000)
+    const result=await page.evaluate(async()=>({saved:await(window as any).navigationProbe.saved(),events:(window as any).navigationProbe.events}))
+    await info.attach(title+'.json',{body:JSON.stringify({result,errors}),contentType:'application/json'})
+    expect(result.saved?.ir?.behavior?.start?.length).toBe(1)
+    expect(result.saved?.files?.['script.js']).toContain('18')
+  }
+})
 for (const race of [false, true]) test(`preserva o programa ao trocar o canvas; race=${race}`, async ({ page }, info) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message))
   await page.goto('/?race=' + Number(race))
