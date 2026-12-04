@@ -4,12 +4,12 @@ import type { Sql } from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 
 /** Explicitly reviewed owner history; unexpected additions still fail before replay. */
-export const REVIEWED_MEMBERS_MIGRATION_COUNT = 257
+export const REVIEWED_MEMBERS_MIGRATION_COUNT = 259
 export const REVIEWED_MEMBERS_HISTORY_STAGES = Object.freeze({
-  'before-hosting': 239,
-  'before-access-point': 254,
-  'before-financial-worker': 255,
-  'before-financial-notifications': 255,
+  'before-hosting': 241,
+  'before-access-point': 256,
+  'before-financial-worker': 257,
+  'before-financial-notifications': 257,
 })
 
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */

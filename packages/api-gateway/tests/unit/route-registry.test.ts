@@ -1150,3 +1150,43 @@ test('Famílias e Escolas, lote 19: as rotas da área não colidem com as irmãs
       route: undefined,
     })
 })
+
+test('Minha lista (Família 1.8): leitura e PUT/DELETE do aluno, literal `saved` vence o `:slug`', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const list = registry.resolve('GET', '/members/courses/saved', 'v1')?.route
+  expect(list).toMatchObject({
+    id: 'members-courses-saved-list',
+    service: 'members',
+    auth: { required: true, strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    rateLimit: { by: 'principal' },
+  })
+  expect(list?.authorize?.roles).toBeUndefined()
+  expect(registry.resolve('GET', '/members/courses/meu-curso', 'v1')?.route.id).toBe(
+    'members-course-detail',
+  )
+  for (const [method, id] of [
+    ['PUT', 'members-course-saved-put'],
+    ['DELETE', 'members-course-saved-delete'],
+  ] as const) {
+    const match = registry.resolve(method, '/members/courses/meu-curso/saved', 'v1')
+    expect(match?.route).toMatchObject({
+      id,
+      service: 'members',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { max: 120, by: 'principal' },
+    })
+    expect(match?.route.authorize?.roles).toBeUndefined()
+    expect(match?.route.maxBodyBytes).toBe(1024)
+    expect(match?.params.slug).toBe('meu-curso')
+  }
+  // Leitura por slug e escrita na lista não existem.
+  expect(registry.resolve('GET', '/members/courses/meu-curso/saved', 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', '/members/courses/saved', 'v1')).toBeUndefined()
+  // Mesmo transformador do members (x-internal-token) que a classificação usa.
+  const rating = registry.resolve('PUT', '/members/courses/meu-curso/rating', 'v1')?.route
+  expect(list?.transforms).toEqual(rating?.transforms)
+})

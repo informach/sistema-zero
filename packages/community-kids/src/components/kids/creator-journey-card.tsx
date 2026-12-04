@@ -1,5 +1,6 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import {
+  creatorChecklistItems,
   creatorCurrentStage,
   creatorEntryCard,
   creatorJourneyHint,
@@ -17,7 +18,7 @@ import { canonicalJourneyProgress } from '@/lib/journey-presentation'
 import { journeyEarnedRewardInfo } from '@/lib/journey-rewards'
 import type { GamificationMeView, MyCourseView } from '@/lib/types'
 import { AvatarWithAura } from './avatar-with-aura'
-import { ChecklistPills, checklistItems } from './creator-journey/parts'
+import { ChecklistPills } from './creator-journey/parts'
 import { LevelBadge } from './level-badge'
 
 /** A pílula dos números à direita (fogo, XP): a mesma fileira do rodapé do menu. */
@@ -108,7 +109,7 @@ export function CreatorJourneyCard({
           : creatorJourneyHint(curriculum)
     : canonicalJourneyProgress(journey).hint
   const pills = stage
-    ? checklistItems(
+    ? creatorChecklistItems(
         creatorStageChecklist(stage),
         creatorEntryCard(stage.mission, [], courses).lessons,
       )

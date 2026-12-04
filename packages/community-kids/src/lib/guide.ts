@@ -1,4 +1,4 @@
-import type { ProfileAllowance } from './profile-allowance'
+import type { ProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
 
 /**
  * Tutorial guiado de primeiro acesso — o CÉREBRO puro (testável, sem DOM).

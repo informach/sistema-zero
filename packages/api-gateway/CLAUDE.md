@@ -9,6 +9,14 @@
 - `verify-webhook` aceita `consumerIdEnvVar`; a rota de pagamentos usa o `GATEWAY_CONSUMER_ID` existente, o mesmo da re-assinatura. Após assinatura válida, injeta `x-payments-source-consumer-id`. Esse header é removido de toda entrada pelo conjunto `INTERNAL_TRUST_HEADERS`, inclusive em passthrough. Não confundir com o consumidor de borda `funnel`.
 - `ensureRawBody` usa o reader de texto limitado do Core, com teto efetivo global/rota e sinal da requisição, nos caminhos HMAC/resign. Conta bytes reais, não caracteres ou só Content-Length. Excesso retorna 413 e conserva finalizers. O proxy sem buffer continua com seu teto global.
 - O consumidor financeiro de Members ainda está em implementação. Funil responde 503 ao evento novo sem confirmar entrega; o produtor conserva retry. Este lote não deve ser promovido sozinho. Evidência e limites: `docs/qa/multiplayer/MP-13-fontes-financeiras.md`.
+## Minha lista (proposta Família 1.8, 04/12/2026)
+
+Ao lado da classificação: `members-courses-saved-list` (`GET /members/courses/saved`, 300/min) e
+`members-course-saved-put`/`-delete` (`PUT|DELETE /members/courses/:slug/saved`, 120/min, corpo até
+1 KB). JWT + `statuses: ['active']`, sem papéis, `membersInternalTransforms`. O literal `saved` vence
+o `:slug` no matcher (curso com slug `saved` fica sombreado no GET). O `kidsMayAccess` já cobre
+`/members/courses/*` para aluno e responsável. Testes: `route-registry.test.ts` e
+`kids-access-policy.test.ts` (blocos "Minha lista").
 
 ## Revisão do Admin (04/12/2026)
 

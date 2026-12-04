@@ -1,5 +1,17 @@
 # @sistemazero/studio
 
+## O canvas descartado não escreve no projeto (04/12/2026)
+
+O callback de pós-carga em `BlocklyPanel` pertence ao efeito que carregou aquele canvas.
+Ele confere `cancelled` antes de serializar ou regenerar: trocar de modo ou de layout pode
+descartar o workspace enquanto o projeto continua aberto. Serializar o canvas descartado
+produz um programa vazio e pode apagar blocos, IR e arquivos pelo autosave.
+Regressão com Blockly e editor reais: `community-kids/e2e-lesson-layout/workspace-lifetime.spec.ts`,
+incluída no CI obrigatório. Evidência e implantação: `docs/qa/2026-12-04-estudio-preservacao-entre-partes.md`.
+Toda promoção segue os critérios de preservação das funcionalidades existentes em
+`docs/ambientes-e-fluxo.md`, inclusive a conferência do artefato publicado e dos trabalhos anteriores.
+
+
 ## Compartilhar: a escolha do mural (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 4.6, 13.2 e 15.3.

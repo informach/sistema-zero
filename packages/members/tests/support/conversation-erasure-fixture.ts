@@ -27,14 +27,17 @@ export async function importedAdultAndEqualChildFixture(
     authorizer = randomUUID(),
     actor = { userId: randomUUID(), sessionId: randomUUID() },
     marker = `ADULT_PRIVATE_${randomUUID()}`,
-    proof = (): ResolvedStaffConversationAuthorization => ({
-      state: 'resolved',
-      request: { actor, action: 'manage' },
-      role: 'admin',
-      userVersion: 1,
-      checkedAt: clock().toISOString(),
-      validUntil: new Date(clock().getTime() + 2000).toISOString(),
-    }),
+    proof = (): ResolvedStaffConversationAuthorization => {
+      const checkedAt = clock().getTime()
+      return {
+        state: 'resolved',
+        request: { actor, action: 'manage' },
+        role: 'admin',
+        userVersion: 1,
+        checkedAt: new Date(checkedAt).toISOString(),
+        validUntil: new Date(checkedAt + 2000).toISOString(),
+      }
+    },
     record: HistoryIdentityRecord = {
       id: accountId,
       account: {

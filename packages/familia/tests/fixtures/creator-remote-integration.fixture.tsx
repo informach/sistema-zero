@@ -10,6 +10,7 @@ let journey: AdultJourneyView | null = current()
 mock.module('@/server/members', () => ({
   listCatalog: async () => ({ status: 200, body: { courses: fixture.catalog.slice(0, 8) } }),
   listMyCourses: async () => ({ status: 200, body: { viewMode: 'study', courses: [] } }),
+  listSavedCoursesReadonly: async () => ({ status: 200, body: { courses: [] } }),
 }))
 mock.module('@/server/shell', () => ({
   shell: { members: { getGamificationReadonly: async () => ({ status: 200, body: { journey } }) } },
@@ -17,6 +18,7 @@ mock.module('@/server/shell', () => ({
 // Quem está vendo: a régua da trava pergunta se a pessoa é da equipe.
 let session: { role: string } | null = { role: 'customer' }
 mock.module('@/server/session', () => ({ getSession: async () => session }))
+mock.module('@/server/family-children', () => ({ readFamilyChildren: async () => [] }))
 mock.module('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => '/cursos',
@@ -47,7 +49,7 @@ test('a stage not reached yet is locked by its address; the team still opens it'
   const open = renderToStaticMarkup(await StagePage({ params: Promise.resolve({ id: 'hacker' }) }))
   expect(open).toContain('Cursos da trilha')
   expect(open).not.toContain('Esta etapa ainda está bloqueada')
-  const map = renderToStaticMarkup(await JourneyPage())
+  const map = renderToStaticMarkup(await JourneyPage({ searchParams: Promise.resolve({}) }))
   expect(map).toContain('/criar/jornada/etapa/hacker')
   expect(map).toContain('href="/criar/jornada/maestrias"')
 })
@@ -87,7 +89,7 @@ test('historical stages retain the new remote unlock tiles, including both prese
 })
 
 test('Criar jogos → Jornada shows the curriculum map; Aprender keeps the tracks for everyone', async () => {
-  const html = renderToStaticMarkup(await JourneyPage())
+  const html = renderToStaticMarkup(await JourneyPage({ searchParams: Promise.resolve({}) }))
   expect(html).toContain('aria-label="Etapas da jornada"')
   expect(html).toContain('aria-current="page"')
   // A Lenda só leva às Maestrias quando alcançada (a trava das etapas, 26/10/2026).
@@ -98,7 +100,7 @@ test('Criar jogos → Jornada shows the curriculum map; Aprender keeps the track
   expect(catalog.includes('aria-label="Etapas da jornada"')).toBe(false)
   expect(catalog.includes('href="/aprender/trilhas/2d"')).toBe(true)
   journey = null
-  const legacy = renderToStaticMarkup(await JourneyPage())
+  const legacy = renderToStaticMarkup(await JourneyPage({ searchParams: Promise.resolve({}) }))
   expect(legacy).toContain('Sua Jornada ainda não abriu')
   expect(legacy.includes('aria-label="Seu próximo passo na jornada"')).toBe(false)
 })

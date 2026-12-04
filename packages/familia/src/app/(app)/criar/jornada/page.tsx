@@ -9,8 +9,11 @@ import {
   AdultMasteriesOpen,
 } from '@/components/community/journey/creator'
 import { PageBand, PageBody } from '@/components/community/page'
+import { ChildJourney } from '@/components/familia/criar/child-journey'
+import { JourneySwitch } from '@/components/familia/criar/journey-switch'
 import { CriarTabs } from '@/components/familia/criar-tabs'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { readFamilyChildren } from '@/server/family-children'
 import { listCatalog, listMyCourses } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
@@ -23,10 +26,17 @@ const LEAD = 'Aprenda a criar seus próprios jogos, passo a passo, no seu ritmo.
 /**
  * Criar jogos → Jornada (proposta Família, tela "Criar jogos: Jornada do adulto"): o mapa dos
  * postos, do Faísca à Lenda, o próximo passo e as Maestrias abertas. O progresso é o da própria
- * pessoa (cada adulto tem a sua Jornada). A alternância "Acompanhar o filho" entra com a área da
- * família (etapa 1.6), quando a sessão do responsável chega ao Família.
+ * pessoa (cada adulto tem a sua Jornada). Com filhos na família, "Minha Jornada | Acompanhar X"
+ * (`?acompanhar=<perfil>`) troca o corpo pelo mapa da criança, só leitura; perfil fora da família
+ * cai na Jornada do próprio adulto.
  */
-export default async function JornadaPage() {
+export default async function JornadaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ acompanhar?: string | string[] }>
+}) {
+  // A coleção antes de tudo: na prévia de conteúdo (equipe) nenhuma leitura pessoal acontece,
+  // nem a das crianças.
   const collection = await listMyCourses()
   if (collection.status !== 200)
     throw new Error('Não foi possível consultar sua Jornada. Tente novamente.')
@@ -41,11 +51,32 @@ export default async function JornadaPage() {
         </PageBody>
       </>
     )
+  const [query, session] = await Promise.all([searchParams, getSession()])
+  const kids = await readFamilyChildren(session, { photos: false })
+  const asked = typeof query.acompanhar === 'string' ? query.acompanhar : null
+  const following = kids.find((kid) => kid.id === asked) ?? null
+  const band = (
+    <PageBand
+      title={TITLE}
+      lead={LEAD}
+      actions={<JourneySwitch kids={kids} current={following?.id ?? null} />}
+    >
+      <CriarTabs current="jornada" />
+    </PageBand>
+  )
+  if (following)
+    return (
+      <>
+        {band}
+        <PageBody>
+          <ChildJourney child={following} />
+        </PageBody>
+      </>
+    )
   const mine = requireStudyCourses(collection.body)
-  const [catalog, gamification, session] = await Promise.all([
+  const [catalog, gamification] = await Promise.all([
     listCatalog(),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
-    getSession(),
   ])
   // A equipe abre todas as etapas da régua; numa sessão de suporte o papel é o da pessoa.
   const staff = isPrivilegedRole(session?.role)
@@ -55,9 +86,7 @@ export default async function JornadaPage() {
 
   return (
     <>
-      <PageBand title={TITLE} lead={LEAD}>
-        <CriarTabs current="jornada" />
-      </PageBand>
+      {band}
       <PageBody>
         {curriculum ? (
           <section aria-labelledby="jornada-do-criador" className="flex flex-col gap-5">

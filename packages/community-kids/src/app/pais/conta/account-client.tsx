@@ -3,14 +3,13 @@
 import type { FamilyPlanOptionsView } from '@sistemazero/core/family-plan'
 import { PendingPurchases } from '@sistemazero/member-shell/components/commerce/pending-purchases'
 import { useState } from 'react'
-import { ParentPasswordChange } from '@/components/kids/profile-management'
+import { ParentPasswordChange } from '@/components/kids/parent-password-change'
 import { AiTransparencyNotice, FamilyAiCredits } from '../_components/ai-credits-card'
 import { AmbassadorCard } from '../_components/ambassador-card'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { ParentSubscriptions, PasswordCard, PurchaseHistory } from '../_components/purchase-history'
 import { StudioOpenRouterCard } from '../_components/studio-openrouter-card'
-import { WeeklyReportToggle } from '../_components/weekly-report-toggle'
 import { AccountData, type AccountDataView } from './_components/account-data'
 import { type ChildAccess, ChildrenAccess } from './_components/children-access'
 import { FamilyScholarships } from './_components/family-scholarships'
@@ -76,9 +75,6 @@ export function AccountClient({
           <FamilyAiCredits />
           <AiTransparencyNotice />
           <StudioOpenRouterCard />
-          {/* E-mails que você recebe (redesenho de 14/11/2026): o resumo da semana também mora
-              na aba Progresso de cada filho, onde o próprio e-mail manda desligar. */}
-          <WeeklyReportToggle />
           <PasswordCard onChange={() => setPassword(true)} />
         </aside>
       </div>

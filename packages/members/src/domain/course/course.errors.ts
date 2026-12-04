@@ -329,3 +329,16 @@ export class ProfileIdentityUnavailableError extends DomainError {
     super('Não foi possível conferir o nome do certificado. Tente novamente.')
   }
 }
+
+/**
+ * Jornada única: curso com equivalência registrada (cópia antiga ou curso canônico) não é
+ * apagado, porque a conversão do histórico e os direitos antigos dependem dele. → 409.
+ */
+export class CourseEquivalenceInUseError extends DomainError {
+  readonly code = 'COURSE_EQUIVALENCE_IN_USE'
+  constructor() {
+    super(
+      'Este curso faz parte de uma equivalência da Jornada única e não pode ser apagado. Arquive o curso em vez de apagar.',
+    )
+  }
+}

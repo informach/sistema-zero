@@ -29,6 +29,7 @@
     "./routes/activity-player": "./src/routes/activity-player.ts",
     "./routes/support-routing": "./src/routes/support-routing.ts",
     "./routes/family-scholarships": "./src/routes/family-scholarships.ts",
+    "./routes/session-step-up": "./src/routes/session-step-up.ts",
     "./lib/parent-learner-directory": "./src/lib/parent-learner-directory.ts",
     "./server/parent-learner-directory": "./src/server/parent-learner-directory.ts",
     "./routes/live": "./src/routes/live.ts",

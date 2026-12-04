@@ -18,13 +18,14 @@ import { DrizzleTeacherThreadRepository } from '../../src/infrastructure/persist
 
 /** Empty GUID fixtures only: production history must be reviewed/imported instead of guessed. */
 export async function activateEmptyConversationSourceFixture(db: Database, clock: () => Date) {
+  const checkedAt = clock().getTime()
   const proof: ResolvedStaffConversationAuthorization = {
     state: 'resolved',
     request: { actor: { userId: randomUUID(), sessionId: randomUUID() }, action: 'manage' },
     role: 'admin',
     userVersion: 1,
-    checkedAt: clock().toISOString(),
-    validUntil: new Date(clock().getTime() + 2000).toISOString(),
+    checkedAt: new Date(checkedAt).toISOString(),
+    validUntil: new Date(checkedAt + 2000).toISOString(),
   }
   const { plan } = await new DrizzleConversationHistoryPlanRepository(db, clock).capture(proof, {
     id: randomUUID(),
@@ -55,13 +56,14 @@ export async function importedConversationSourceFixture(
   clock: () => Date,
   count = 1,
 ) {
+  const checkedAt = clock().getTime()
   const proof: ResolvedStaffConversationAuthorization = {
     state: 'resolved',
     request: { actor: { userId: randomUUID(), sessionId: randomUUID() }, action: 'manage' },
     role: 'admin',
     userVersion: 1,
-    checkedAt: clock().toISOString(),
-    validUntil: new Date(clock().getTime() + 2000).toISOString(),
+    checkedAt: new Date(checkedAt).toISOString(),
+    validUntil: new Date(checkedAt + 2000).toISOString(),
   }
   const legacy = new DrizzleTeacherThreadRepository(db)
   const records: HistoryIdentityRecord[] = []
