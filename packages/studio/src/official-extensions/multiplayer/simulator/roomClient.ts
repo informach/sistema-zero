@@ -11,6 +11,7 @@ import {
   type LocalActionRequest,
   type LocalRoomConfig,
   LocalRoomError,
+  type LocalRoomParticipation,
   type NetworkProfile,
 } from './types'
 
@@ -41,7 +42,7 @@ export interface LocalRoomClient {
     signal?: AbortSignal,
   ): Promise<RoomConfirmationSubscription>
   join(slot: number): Promise<void>
-  leave(slot: number): Promise<void>
+  leave(slot: number, participation?: LocalRoomParticipation): Promise<void>
   start(): Promise<void>
   step(ticks?: number): Promise<void>
   pause(): Promise<void>
@@ -49,8 +50,16 @@ export interface LocalRoomClient {
   reset(): Promise<void>
   dispose(): Promise<void>
   injectNetwork(profile: NetworkProfile, slot?: number): Promise<void>
-  sendInput(slot: number, input: { action: string; values?: readonly number[] }): Promise<void>
-  sendAction(slot: number, request: LocalActionRequest): Promise<string>
+  sendInput(
+    slot: number,
+    input: { action: string; values?: readonly number[] },
+    participation?: LocalRoomParticipation,
+  ): Promise<void>
+  sendAction(
+    slot: number,
+    request: LocalActionRequest,
+    participation?: LocalRoomParticipation,
+  ): Promise<string>
 }
 
 export interface OpenLocalRoomOptions {
@@ -205,7 +214,8 @@ export async function openLocalRoom(
     subscribeConfirmations: (slot, listener, onClose, signal) =>
       confirmations!.subscribe(slot, listener, onClose, signal),
     join: (slot) => control({ method: 'join', slot }),
-    leave: (slot) => control({ method: 'leave', slot }),
+    leave: (slot, participation) =>
+      control({ method: 'leave', slot, ...(participation === undefined ? {} : { participation }) }),
     start: () => request({ method: 'start' }, ROOM_SETUP_DEADLINE_MS).then(() => undefined),
     step(ticks = 1) {
       if (closed)
@@ -258,10 +268,22 @@ export async function openLocalRoom(
       control(
         slot === undefined ? { method: 'network', profile } : { method: 'network', profile, slot },
       ),
-    sendInput: (slot, input) => control({ method: 'input', slot, input }),
-    sendAction: (slot, actionRequest) =>
-      request({ method: 'action', slot, request: actionRequest }, ROOM_CONTROL_DEADLINE_MS).then(
-        (value) => value ?? '',
-      ),
+    sendInput: (slot, input, participation) =>
+      control({
+        method: 'input',
+        slot,
+        input,
+        ...(participation === undefined ? {} : { participation }),
+      }),
+    sendAction: (slot, actionRequest, participation) =>
+      request(
+        {
+          method: 'action',
+          slot,
+          request: actionRequest,
+          ...(participation === undefined ? {} : { participation }),
+        },
+        ROOM_CONTROL_DEADLINE_MS,
+      ).then((value) => value ?? ''),
   }
 }
