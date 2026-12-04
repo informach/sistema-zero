@@ -9,6 +9,7 @@ import {
 } from './nickname'
 
 export * from './family-showcase'
+export * from './family-showcase-roster-v2'
 export * from './nickname'
 
 /**

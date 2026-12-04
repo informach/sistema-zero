@@ -28,7 +28,7 @@ import { GetShowcaseDeliveryService } from '../src/application/showcase/get-show
 import { ShowcaseService } from '../src/application/showcase/showcase.service'
 import { ThreadService } from '../src/application/threads/thread.service'
 import type { AttachmentLimits } from '../src/domain/attachment/attachment'
-import type { FamilyShowcaseRosterSource } from '../src/domain/ports/family-showcase-roster-source.port'
+import type { FamilyShowcaseRosterV2Source } from '../src/domain/ports/family-showcase-roster-v2-source.port'
 import type { PublicationConsentSource } from '../src/domain/ports/publication-consent.port'
 import type { StudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
 import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-gateway.port'
@@ -90,7 +90,7 @@ export function buildApp(
     /** Dublê do apelido público adulto do Auth (proposta Família). */
     adultNicknames?: FakeAdultPublicIdentities
     /** Dublê do roster da família do Auth (Mural "Da minha família"); ausente = não composto. */
-    familyRoster?: FamilyShowcaseRosterSource
+    familyRoster?: FamilyShowcaseRosterV2Source
   } = {},
 ) {
   const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()

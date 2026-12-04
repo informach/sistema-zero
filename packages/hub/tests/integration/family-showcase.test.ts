@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { FamilyShowcaseRoster } from '@sistemazero/core/family-membership'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
-import type { FamilyShowcaseRosterSource } from '../../src/domain/ports/family-showcase-roster-source.port'
+import { KIDS_IDENTITY_HEADERS, SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
+import type { FamilyShowcaseRosterV2Source } from '../../src/domain/ports/family-showcase-roster-v2-source.port'
 import { buildApp, jsonRequest, studentHeaders } from '../helpers'
+import {
+  adultSubject,
+  childSubject,
+  familyRosterFrame,
+} from '../support/family-showcase-v2-fixture'
 
 const viewer = randomUUID()
 const partner = randomUUID()
@@ -13,19 +18,23 @@ const session = '90000000-0000-4000-8000-000000000003'
 
 function roster(over: Partial<FamilyShowcaseRoster> = {}) {
   const calls: { userId: string; sessionId: string }[] = []
-  const source: FamilyShowcaseRosterSource & { calls: typeof calls; fail: boolean } = {
+  const source: FamilyShowcaseRosterV2Source & { calls: typeof calls; fail: boolean } = {
     calls,
     fail: false,
-    async read(actor) {
-      calls.push({ ...actor })
+    async read(request) {
+      calls.push({ ...request.actor })
       if (source.fail) throw new Error('auth fora')
-      return { viewerId: viewer, adults: [viewer, partner], children: [child], ...over }
+      const current = { adults: [viewer, partner], children: [child], ...over }
+      return familyRosterFrame(request, [
+        ...current.adults.map(adultSubject),
+        ...current.children.map((id) => childSubject(id)),
+      ])
     },
   }
   return source
 }
 
-async function preparar(source?: FamilyShowcaseRosterSource) {
+async function preparar(source?: FamilyShowcaseRosterV2Source) {
   const ctx = buildApp({ familyRoster: source })
   const canais: Record<string, string> = {}
   for (const audience of ['kids', 'adult'] as const) {
@@ -73,6 +82,7 @@ async function preparar(source?: FamilyShowcaseRosterSource) {
       playId: randomUUID(),
       now: new Date(2026, 11, 1, 0, 0, indice),
     })
+    row.authorSubject = audience === 'adult' ? adultSubject(autor) : childSubject(autor)
     row.isShowcase = true
     row.coverImageUrl = extra.cover ?? null
     return row
@@ -148,7 +158,7 @@ describe('GET /hub/showcase/family', () => {
     await ctx.publicar(partner, 'adult')
     await ctx.publicar(child, 'kids')
     expect(((await (await ctx.ler()).json()) as { items: unknown[] }).items).toHaveLength(2)
-    source.read = async () => ({ viewerId: viewer, adults: [viewer], children: [] })
+    source.read = async (request) => familyRosterFrame(request, [adultSubject(viewer)])
     expect(((await (await ctx.ler()).json()) as { items: unknown[] }).items).toEqual([])
   })
 
@@ -166,11 +176,15 @@ describe('GET /hub/showcase/family', () => {
       studentHeaders(viewer, { 'x-auth-account-id': randomUUID() }),
       studentHeaders(viewer, { [KIDS_IDENTITY_HEADERS.context]: 'student' }),
       studentHeaders(viewer, { 'x-auth-impersonator-id': randomUUID() }),
+      studentHeaders(viewer, { 'x-auth-impersonation-mode': 'support_readonly' }),
       studentHeaders(viewer, { 'x-auth-desktop-device-id': randomUUID() }),
     ]
     const semSessao = studentHeaders(viewer)
     delete semSessao['x-auth-regular-session-id']
     recusas.push(semSessao)
+    const semPrazo = studentHeaders(viewer)
+    delete semPrazo[SESSION_EXPIRATION_HEADER]
+    recusas.push(semPrazo)
     for (const headers of recusas) expect((await ctx.ler(headers)).status).toBe(403)
     const semToken = studentHeaders(viewer)
     delete semToken['x-internal-token']

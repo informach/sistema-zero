@@ -6,9 +6,10 @@ import {
 } from '@sistemazero/core/family-membership'
 import { AccessUnavailableError } from '../../domain/hub-errors'
 import { NEUTRAL_AUTHOR_LABEL } from '../../domain/identity/adult-author-name'
-import type { FamilyShowcaseRosterSource } from '../../domain/ports/family-showcase-roster-source.port'
+import type { FamilyShowcaseRosterV2Source } from '../../domain/ports/family-showcase-roster-v2-source.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import type { ThreadRepository } from '../../domain/ports/thread-repository.port'
+import { FamilyShowcaseReadContext } from '../../domain/showcase/family-showcase-read-context'
 import { type AdultAuthorNames, adultDisplayName } from '../adult-author-names'
 
 const DISPLAY_NAME_MAX = 80
@@ -38,7 +39,8 @@ function displayName(name: string | undefined): string {
 export class FamilyShowcaseService {
   constructor(
     private readonly deps: {
-      roster?: FamilyShowcaseRosterSource
+      roster?: FamilyShowcaseRosterV2Source
+      clock?: () => Date
       threads: Pick<ThreadRepository, 'listFamilyShowcase'>
       adultNames: AdultAuthorNames
       members: Pick<MembersGateway, 'getPublicProfileIdentities'>
@@ -50,22 +52,16 @@ export class FamilyShowcaseService {
   }
 
   async execute(
-    actor: Readonly<{ userId: string; sessionId: string }>,
+    actor: Readonly<{ userId: string; sessionId: string; sessionExpiresAt: string }>,
   ): Promise<FamilyShowcaseView> {
     if (!this.deps.roster) throw new AccessUnavailableError()
-    let roster: Awaited<ReturnType<FamilyShowcaseRosterSource['read']>>
-    try {
-      roster = await this.deps.roster.read(actor)
-    } catch {
-      throw new AccessUnavailableError()
-    }
-    // Lê o dobro: o mesmo jogo pode ter mais de um post (republicado como novo), e só o mais
-    // novo de cada jogo fica.
-    const rows = await this.deps.threads.listFamilyShowcase({
-      adults: roster.adults,
-      children: roster.children,
-      limit: FAMILY_SHOWCASE_LIMIT * 2,
-    })
+    const context = await FamilyShowcaseReadContext.capture(
+      actor,
+      this.deps.roster,
+      this.deps.clock,
+    )
+    const rows = await this.deps.threads.listFamilyShowcase(context, FAMILY_SHOWCASE_LIMIT * 2)
+    context.assertCurrent()
     const seen = new Set<string>()
     const unique = rows
       .filter((row) => {
@@ -81,11 +77,13 @@ export class FamilyShowcaseService {
     const childIds = [
       ...new Set(unique.filter((r) => r.authorKind === 'child').map((r) => r.authorId)),
     ]
+    context.assertCurrent()
     const [adultIdentities, childIdentities] = await Promise.all([
       this.deps.adultNames.current(adultIds),
       this.childNames(childIds),
     ])
 
+    context.assertCurrent()
     const items: FamilyShowcaseItem[] = unique.map((row) => ({
       threadId: row.threadId,
       playId: row.playId,
@@ -98,9 +96,11 @@ export class FamilyShowcaseService {
         row.authorKind === 'adult'
           ? displayName(adultDisplayName(adultIdentities?.get(row.authorId), null))
           : displayName(childIdentities.get(row.authorId)),
-      isViewer: row.authorKind === 'adult' && row.authorId.toLowerCase() === roster.viewerId,
+      isViewer: row.authorKind === 'adult' && row.authorId.toLowerCase() === context.viewerId,
     }))
-    return FamilyShowcaseViewSchema.parse({ items })
+    const result = FamilyShowcaseViewSchema.parse({ items })
+    context.assertCurrent()
+    return result
   }
 
   /**

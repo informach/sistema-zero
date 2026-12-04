@@ -1,4 +1,8 @@
-import { guardianSessionFromGatewayHeaders } from '@sistemazero/core/security'
+import { InstantSchema } from '@sistemazero/core/contracts'
+import {
+  guardianSessionFromGatewayHeaders,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { FamilyShowcaseService } from '../../../application/showcase/family-showcase.service'
 import { AccessDeniedError } from '../../../domain/hub-errors'
@@ -20,9 +24,15 @@ export function familyShowcaseRoutes(deps: {
     .get('/hub/showcase/family', async ({ headers, set }) => {
       set.headers['cache-control'] = 'private, no-store'
       const carrier = guardianSessionFromGatewayHeaders(headers)
-      if (carrier?.carrier !== 'regular')
+      if (carrier?.carrier !== 'regular' || headers['x-auth-impersonation-mode'])
         throw new AccessDeniedError('Só os adultos da família veem esta aba.')
       const actor = resolveActor(headers)
-      return deps.service.execute({ userId: actor.userId, sessionId: carrier.sessionId })
+      const expiry = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
+      if (!expiry.success) throw new AccessDeniedError('Sessão regular inválida.')
+      return deps.service.execute({
+        userId: actor.userId,
+        sessionId: carrier.sessionId,
+        sessionExpiresAt: expiry.data,
+      })
     })
 }

@@ -24,6 +24,7 @@ import {
   type HubSubjectSnapshot,
   HubSubjectSnapshotSchema,
   hubSubjectSnapshot,
+  sameHubSubject,
 } from '../../src/domain/identity/hub-general-context'
 import type { MuteBan, MuteBanKind } from '../../src/domain/moderation/mute-ban'
 import { isActiveMuteBan } from '../../src/domain/moderation/mute-ban'
@@ -98,6 +99,7 @@ import type {
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
+import type { FamilyShowcaseReadContext } from '../../src/domain/showcase/family-showcase-read-context'
 import type { Audience, Channel, Space } from '../../src/domain/space/space'
 import type { Comment, Thread } from '../../src/domain/thread/thread'
 
@@ -888,26 +890,19 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }))
   }
 
-  async listFamilyShowcase(input: {
-    adults: readonly string[]
-    children: readonly string[]
-    limit: number
-  }) {
-    const adults = new Set(input.adults)
-    const children = new Set(input.children)
-    const audienceOf = (channelId: string) =>
-      this.audienceForChannel ? this.audienceForChannel(channelId) : 'kids'
+  async listFamilyShowcase(context: FamilyShowcaseReadContext, limit: number) {
+    context.assertCurrent()
     return this.threads
       .flatMap((t) => {
         if (!t.isShowcase || t.status !== 'visible' || !t.playId) return []
         if (this.institutionForChannel?.(t.channelId)) return []
-        const audience = audienceOf(t.channelId)
+        const bound = t.authorSubject
         const kind =
-          audience === 'adult' && adults.has(t.authorId)
-            ? ('adult' as const)
-            : audience === 'kids' && children.has(t.authorId)
-              ? ('child' as const)
-              : null
+          bound && context.subjects.some((s) => sameHubSubject(s, bound))
+            ? bound.subjectKind === 'adult_account'
+              ? ('adult' as const)
+              : ('child' as const)
+            : null
         if (!kind) return []
         return [
           {
@@ -925,7 +920,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
         (a, b) =>
           b.createdAt.getTime() - a.createdAt.getTime() || b.threadId.localeCompare(a.threadId),
       )
-      .slice(0, Math.max(0, input.limit))
+      .slice(0, Math.max(0, limit))
   }
 
   async listShowcaseByAuthor(
