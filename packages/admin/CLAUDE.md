@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Melhoria do admin em andamento (03/12/2026)
+
+A frente de melhoria do admin reorganiza o menu em 21 itens: Hoje, Caixa, Revisão da semana,
+Indicadores; Pessoas; Conteúdo; Negócio; Configuração. Ela traz Caixa única com dono, substituto
+e prazo, ficha da família, Publicação, Indicadores e papel Professor. Lotes, provas e limites
+ficam em `docs/implantacao/admin-melhoria/README.md`. Antes de mexer no menu, nas abas ou no
+filtro de público, leia esse documento.
+
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
 A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola
