@@ -89,11 +89,20 @@ edição, lint dos arquivos próprios e empacotamento/conferência do pequeno as
   forma anterior. Corrigida a causa em `c0386b00a`; rodada antiga cancelada e nova regressão
   completa [47396847225](https://github.com/informach/sistema-zero/actions/runs/47396847225).
   Resultados e integração serão registrados abaixo após término.
+- [47396842724](https://github.com/informach/sistema-zero/actions/runs/47396842724): reprodução
+  antes/depois, restrições do montador, demais regressões focadas e tipos passaram em `c0386b00a`.
+- [47398074146](https://github.com/informach/sistema-zero/actions/runs/47398074146): o job
+  `guided-editor` passou os dois cenários no editor completo em `65a9a529f`, incluindo IndexedDB,
+  tentativa de escrita, reabertura e controle de projeto comum. A rodada anterior encontrou uma
+  seleção incorreta de aba no teste de controle (a reabertura começa no HTML); corrigido o teste
+  para abrir `script.js`, mantendo as verificações de persistência.
 
 ## Integração
 
-Em acompanhamento. Não declarar staging publicada até o CI e o fluxo autorizado de integração
-confirmarem o resultado. Nenhuma publicação em produção foi solicitada nesta tarefa.
+Integração preparada no [PR 327](https://github.com/informach/sistema-zero/pull/327), exclusivamente
+para staging, com merges normais das entregas concorrentes. Não declarar staging publicada até
+o CI e o fluxo autorizado de integração confirmarem o resultado. Nenhuma publicação em produção
+foi solicitada nesta tarefa.
 
 ### Superfície de regressão e recuperação
 
