@@ -1,0 +1,125 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { createLogger } from '@sistemazero/core/logging'
+import { Elysia } from 'elysia'
+import { EditorialService } from '../src/application/editorial/editorial.service'
+import { buildErrorResponse } from '../src/interfaces/http/error-handler'
+import { editorialRoutes } from '../src/interfaces/http/routes/editorial.routes'
+import { InMemoryEditorialRepository } from './fakes/editorial-in-memory'
+
+/** Rotas da Publicação (melhoria do admin, Lote 8): sessão própria da equipe e nome de quem age. */
+const token = 'publicacao-token-interno'
+const userId = randomUUID()
+const team = (role: string, extra: Record<string, string> = {}): Record<string, string> => ({
+  'x-internal-token': token,
+  'x-auth-user-id': userId,
+  'x-auth-user-role': role,
+  'x-auth-user-status': 'active',
+  'x-auth-user-name': encodeURIComponent('Júlio Prado'),
+  'content-type': 'application/json',
+  ...extra,
+})
+
+function app() {
+  const repository = new InMemoryEditorialRepository()
+  const server = new Elysia()
+    .onError({ as: 'global' }, ({ code, error, set }) => {
+      const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+      set.status = result.status
+      return result.body
+    })
+    .use(
+      editorialRoutes({
+        editorial: new EditorialService(repository),
+        internalToken: token,
+        requireAdminEnabled: true,
+      }),
+    )
+  const call = (method: string, path: string, headers: Record<string, string>, body?: unknown) =>
+    server.handle(
+      new Request(`http://members.test${path}`, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      }),
+    )
+  return { call, repository }
+}
+
+describe('rotas da Publicação', () => {
+  test('cria com o nome de quem está na sessão e lista o quadro', async () => {
+    const { call } = app()
+    const created = await call('POST', '/members/admin/editorial/items', team('staff'), {
+      kind: 'atividade',
+      title: 'Corrida de regras',
+    })
+    expect(created.status).toBe(201)
+    const item = (await created.json()) as { id: string; createdBy: { name: string } }
+    expect(item.createdBy.name).toBe('Júlio Prado')
+    const list = await call('GET', '/members/admin/editorial/items', team('staff'))
+    expect(((await list.json()) as { items: unknown[] }).items).toHaveLength(1)
+    const check = await call(
+      'PUT',
+      `/members/admin/editorial/items/${item.id}/checks/acessibilidade`,
+      team('staff'),
+      { done: true, note: null },
+    )
+    expect(check.status).toBe(200)
+  })
+
+  test('sem token interno, em nome de outra pessoa ou sem nome não entra', async () => {
+    const { call } = app()
+    const { 'x-internal-token': _token, ...semToken } = team('staff')
+    expect((await call('GET', '/members/admin/editorial/items', semToken)).status).toBe(401)
+    expect(
+      (
+        await call(
+          'GET',
+          '/members/admin/editorial/items',
+          team('staff', { 'x-auth-impersonator-id': randomUUID() }),
+        )
+      ).status,
+    ).toBe(403)
+    const { 'x-auth-user-name': _name, ...semNome } = team('staff')
+    expect((await call('GET', '/members/admin/editorial/items', semNome)).status).toBe(401)
+    expect((await call('GET', '/members/admin/editorial/items', team('user'))).status).toBe(403)
+  })
+
+  test('campo estranho é 400 e item que não existe é 404', async () => {
+    const { call } = app()
+    const extra = await call('POST', '/members/admin/editorial/items', team('staff'), {
+      kind: 'curso',
+      title: 'Curso',
+      stage: 'publicado',
+    })
+    expect(extra.status).toBe(400)
+    const missing = await call(
+      'GET',
+      `/members/admin/editorial/items/${randomUUID()}`,
+      team('staff'),
+    )
+    expect(missing.status).toBe(404)
+  })
+
+  test('quem faz e quem revisa: a equipe lê, só a administração muda', async () => {
+    const { call } = app()
+    const targetId = randomUUID()
+    const body = {
+      targetKind: 'course',
+      targetId,
+      roles: [{ person: { userId, name: 'Júlio Prado' }, role: 'revisor' }],
+    }
+    expect((await call('PUT', '/members/admin/content-roles', team('staff'), body)).status).toBe(
+      403,
+    )
+    expect((await call('PUT', '/members/admin/content-roles', team('admin'), body)).status).toBe(
+      200,
+    )
+    const read = await call(
+      'GET',
+      `/members/admin/content-roles?targetKind=course&targetId=${targetId}`,
+      team('staff'),
+    )
+    expect(((await read.json()) as { roles: unknown[] }).roles).toHaveLength(1)
+  })
+})

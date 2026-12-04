@@ -29,7 +29,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 5 | Hoje | admin | publicado |
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | publicado |
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | publicado |
-| 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | pendente |
+| 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | publicado |
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | pendente |
 | 11 | Aba Saúde do curso | members, admin | pendente |
@@ -55,7 +55,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
-| Members | 0234 | próximos livres a partir de 0235 (Lotes 8, 9, 10, 11) |
+| Members | 0234 | 0235_editorial_pipeline (Lote 8); próximos livres a partir de 0236 (Lotes 9, 10, 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
 
@@ -353,3 +353,65 @@ Provas na máquina:
 
 A prova de navegador de Direitos foi ajustada: a concessão agora é testada no componente da ficha.
 Ela fica com o CI.
+
+### Lote 8: Publicação (esteira, qualificação e autoria)
+
+O que entrou:
+- Core `@sistemazero/core/editorial`:
+  - tipos (curso, aula, biblioteca, atividade de biblioteca, explicação coletiva, correção);
+  - as cinco etapas com o que cada uma registra;
+  - a lista de qualificação por tipo. A da atividade é a do canvas, com oito itens; a revisão
+    final é sempre de outra pessoa;
+  - contratos estritos do item, das conferências e de quem faz e quem revisa cada conteúdo.
+- Members, migration `0235_editorial_pipeline` com três tabelas:
+  - `editorial_items`: o item, que aponta para o conteúdo real sem copiar nada;
+  - `editorial_checks`: cada conferência, com quem marcou, quando e a nota;
+  - `content_roles`: quem faz e quem revisa cada curso, trilha ou biblioteca, base do papel
+    Professor do Lote 16.
+- Rotas `/members/admin/editorial/items*` e `/members/admin/content-roles`:
+  - pedem a sessão própria da equipe, sem atendimento em nome de outra pessoa;
+  - o nome de quem marcou vem da sessão;
+  - versão contra edição velha;
+  - item publicado não muda mais.
+- A trava da publicação: curso, aula, atividade e biblioteca com item aberto na esteira só
+  publicam com a lista completa, e o item passa a Publicado sozinho. Sem item na esteira, nada
+  muda, e os cursos gravados seguem publicando como sempre.
+- Gateway (`editorial-routes.ts`): a equipe lê e trabalha a esteira; quem faz e quem revisa é da
+  administração.
+- Admin, `/admin/publicacao` (primeiro item de Conteúdo):
+  - quadro em cinco colunas, com filtros de tipo e público, prazo em texto e qualificação em
+    cada cartão;
+  - o item abre com os campos, o conteúdo ligado (curso, aula, biblioteca ou atividade), a lista
+    de qualificação e quem faz e quem revisa;
+  - Publicar fica apagado até a lista completar;
+  - item com conteúdo ligado publica pelo editor do conteúdo;
+  - item com conteúdo ligado avisa que publicar já entra na assinatura; sem conteúdo ligado, o
+    aviso diz que Publicar só fecha o item no quadro.
+
+Revisão (`code-review` high): 6 achados importantes e 3 menores, todos corrigidos.
+- A aula publicada pelo editor de rascunho passava por fora da trava; agora a trava roda lá, dentro da operação nova.
+- A trava devolve os itens que conferiu, e só eles fecham, numa transação que confere a lista de novo. Item criado ou conferência desmarcada no meio do caminho não fecha sozinho.
+- Na primeira ida ao ar, todo item aberto conta. Num conteúdo que já está no ar, só o item em Qualificação conta: uma pauta nova não congela uma aula publicada.
+- O item cujo conteúdo já está no ar (uma correção numa aula publicada, por exemplo) fecha pelo quadro com a lista completa; o Members confere se o conteúdo está mesmo no ar.
+- Na biblioteca e na atividade, a trava roda dentro da operação nova, então a repetição de um pedido devolve o resultado guardado.
+- A revisão final e a troca de quem fez são conferidas sob a trava do item no banco.
+- Na tela: marcar uma conferência não apaga o que foi digitado, o seletor carrega todos os cursos, a falha da lista da equipe aparece e o texto sobre publicar diz a verdade nos dois casos.
+
+Correção de fora do lote: o teste do Escola no gateway afirmava que nenhuma rota real tinha
+`/assignments` sem o Escola ligado, e o "Passar para" do Lote 2 (`/helpdesk/team/assignments`)
+derrubava a suíte do gateway no CI desde então. O teste agora olha só as tarefas do Escola
+(`/institutions/...`).
+
+Provas na máquina:
+- Members:
+  - `tests/unit/editorial-service.test.ts` 11/11, com a trava no curso e o fechamento só do
+    conferido;
+  - `tests/editorial-routes.test.ts` 4/4;
+  - `activity-library-routes` 5/5;
+  - `creator-journey-access` 6/6.
+- Gateway: `editorial-routes-config` 3/3, `institutions-config` 31/31, `role-lists` 2/2.
+- Admin: `editorial-logic` 4/4, `editorial-bff` 2/2, `publicacao-ui` 6/6, `nav` 18/18.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`tests/db/editorial.repository.test.ts`, inclusive a trava no rascunho
+da aula) e os tipos do Members, do gateway e do admin.

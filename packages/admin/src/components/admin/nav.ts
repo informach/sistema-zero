@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarDays,
+  ClipboardCheck,
   Compass,
   CreditCard,
   Gamepad2,
@@ -117,6 +118,8 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'conteudo',
     label: 'Conteúdo',
     items: [
+      // Melhoria do admin, Lote 8: a esteira de cada conteúdo, da pauta à publicação.
+      { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck },
       {
         label: 'Cursos e trilhas',
         href: '/admin/membros/cursos',

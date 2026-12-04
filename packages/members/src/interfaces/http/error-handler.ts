@@ -2,6 +2,7 @@ import * as Sentry from '@sentry/bun'
 import { ACTIVITY_ATTEMPT_ERROR_STATUS } from '@sistemazero/core/activity-attempts'
 import type { ActivityPublicationIssue } from '@sistemazero/core/activity-library'
 import type { PintaPaletteHead } from '@sistemazero/core/creations/pinta-palette-writer'
+import { EDITORIAL_ERROR_STATUS } from '@sistemazero/core/editorial'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
 import {
@@ -54,6 +55,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ...HELP_ERROR_STATUS,
   ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
+  ...EDITORIAL_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
   CENARIOS_INDISPONIVEIS: 424,

@@ -1646,6 +1646,13 @@
       "when": 1796322763949,
       "tag": "0234_activity_player",
       "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1796351989462,
+      "tag": "0235_editorial_pipeline",
+      "breakpoints": true
     }
   ]
 }

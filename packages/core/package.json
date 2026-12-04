@@ -90,6 +90,7 @@
     "./creations/studio-sealed-writer": "./src/creations/studio-sealed-writer.ts",
     "./security": "./src/security/index.ts",
     "./logging": "./src/logging/index.ts",
+    "./editorial": "./src/editorial/index.ts",
     "./errors": "./src/errors/index.ts",
     "./result": "./src/result/index.ts",
     "./http": "./src/http/index.ts",

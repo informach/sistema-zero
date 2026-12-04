@@ -6801,6 +6801,7 @@ export const adultNamespacePurgeArtifacts = members.table(
 
 export { canonicalCreationRetirementReceipts } from './canonical-creation-retirement.schema'
 export { learningMoldaObjects } from './canonical-molda-objects.schema'
+export { contentRoles, editorialChecks, editorialItems } from './editorial.schema'
 export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'
 export {
   learningLessonCreationObjects,

@@ -40,6 +40,10 @@ import { LessonDraftConflictError } from '../../../domain/learning/lesson-draft.
 import { assertPintaModelReferences } from '../../../domain/learning/pinta-lesson-model'
 import { publishedLessonRevisions } from '../../../domain/learning/published-lesson-revisions'
 import type {
+  EditorialClearance,
+  EditorialPublicationGate,
+} from '../../../domain/ports/editorial-repository.port'
+import type {
   LessonDraftModelAdmission,
   LessonDraftRepository,
   StudioDraftRuntimeContext,
@@ -219,6 +223,8 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     private readonly db: Database | Transaction,
     private readonly parseBlock: ParsePublishedBlock,
     private readonly studioPolicy?: StudioAuthoringPolicy,
+    /** Trava da Publicação (melhoria do admin, Lote 8); ausente = nada muda (ex.: sincronia). */
+    private readonly editorial?: EditorialPublicationGate,
   ) {}
 
   async read(lessonId: string) {
@@ -620,7 +626,9 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     operationId: string,
     readyVideoIds: string[],
   ) {
-    return this.write(
+    // A trava roda dentro da operação nova: a repetição devolve o rascunho sem conferir de novo.
+    const cleared: { value?: EditorialClearance } = {}
+    const result = await this.write(
       lessonId,
       authorId,
       expectedRevision,
@@ -642,6 +650,10 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
         if (publishingCourse?.learner === 'parents')
           issues.push(...parentsLessonIssues(draft.document.blocks))
         if (issues.length) throw new ValidationError(issues.map((i) => i.message).join('\n'))
+        if (this.editorial)
+          cleared.value = await this.editorial.assertReady('lesson', lessonId, {
+            goingLive: !snapshot.lesson.isPublished,
+          })
         const content = new DrizzleContentAdminRepository(tx, this.studioPolicy)
         const hadShowcase =
           (await content.listCourseIdsWithShowcaseBlock([snapshot.lesson.courseId])).length > 0
@@ -790,5 +802,7 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
         }
       },
     )
+    if (cleared.value) await this.editorial?.markPublished(cleared.value)
+    return result
   }
 }

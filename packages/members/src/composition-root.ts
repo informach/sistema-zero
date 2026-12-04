@@ -1286,12 +1286,21 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const revoke = new RevokeEntitlementService({ entitlements, clock, logger })
 
+  // Publicação (melhoria do admin, Lote 8): a esteira também é a trava que os editores consultam.
+  const editorial = new EditorialService(new DrizzleEditorialRepository(db), {
+    clock,
+    logger,
+    targets: new DrizzleEditorialTargetStatus(db),
+  })
   // Autoria de conteúdo (painel)
-  const courseAdmin = new CourseAdminService(content, courses, async () =>
-    Boolean((await kidsJourneyConfiguration.policy()).policy.curriculum),
+  const courseAdmin = new CourseAdminService(
+    content,
+    courses,
+    async () => Boolean((await kidsJourneyConfiguration.policy()).policy.curriculum),
+    editorial,
   )
   const moduleAdmin = new ModuleAdminService(content, courses)
-  const lessonAdmin = new LessonAdminService(content, courses, learning)
+  const lessonAdmin = new LessonAdminService(content, courses, learning, editorial)
 
   // Gestão admin (painel)
   const listMembers = new ListMembersService(entitlements, clock)
@@ -1345,6 +1354,7 @@ export async function createApplication(env: Env): Promise<Application> {
     db,
     parsePublishedLessonBlock,
     studioAuthoringPolicy,
+    editorial,
   )
   const authorizeAuthoringRuntime = new AuthorizeAuthoringRuntimeService(
     studioDrafts,
@@ -1512,7 +1522,13 @@ export async function createApplication(env: Env): Promise<Application> {
     journey: kidsJourneyQuery,
   })
   // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
-  const activityLibrary = createActivityLibrary({ db, env, clock, access: accessRights.learner })
+  const activityLibrary = createActivityLibrary({
+    db,
+    env,
+    clock,
+    access: accessRights.learner,
+    editorial,
+  })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
   const supportRouting = createSupportRouting({
     db,
@@ -1589,6 +1605,11 @@ export async function createApplication(env: Env): Promise<Application> {
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
+    editorial: {
+      editorial,
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
     ...learningHistory.httpDeps,
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
@@ -2180,6 +2201,7 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { EditorialService } from './application/editorial/editorial.service'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
@@ -2198,6 +2220,10 @@ import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructur
 import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
+import {
+  DrizzleEditorialRepository,
+  DrizzleEditorialTargetStatus,
+} from './infrastructure/persistence/drizzle/editorial.repository'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'

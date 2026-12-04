@@ -51,6 +51,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['Hoje', 'Caixa'],
       ['Famílias'],
       [
+        'Publicação',
         'Cursos e trilhas',
         'Bibliotecas',
         'Jornada',
@@ -106,6 +107,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/responsabilidade-inicial', '/admin/autorizacoes'],
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
       ['/admin/equipe', '/admin/equipe'],
+      ['/admin/publicacao', '/admin/publicacao'],
     ]
     for (const [path, owner] of casos) expect([path, activeHref(path)]).toEqual([path, owner])
     // Prefixo por SEGMENTO: /admin/membrosxyz não casa /admin/membros.
