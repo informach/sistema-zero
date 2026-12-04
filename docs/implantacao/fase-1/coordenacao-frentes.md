@@ -2352,3 +2352,17 @@ Feita a comparação, a coordenação preservou ambos os commits em merge normal
 com os dois campos do port; leitor nativo com `StudioLessonOwner` e tipo do contexto;
 uma única declaração de tipo em cada fato. Foram conferidos também os trechos que o Git
 mesclou automaticamente, evitando campo `subjectKind` duplicado na entrega de perfil.
+
+### Qualificação da coordenação — navegador do catálogo v2 (04/12/2026)
+
+A coordenação assumiu `admin/tests/family-catalog-browser.mjs`. Interfaces `47345979222`
+do pacote v2 (`c3c994fca`, job `145085673898`) falharam em `annual.code`: os dois códigos
+v1 não existem mais na fonte real. RED isolado confirmado. A seleção usa a chave do produto
+e a vigência, com assertiva explícita de existência e catálogo digital; a contagem base é
+quatro ofertas e o texto responsivo é o de dois adultos/duas crianças. Todas as demais provas
+de revisão, aceites, retomada, biblioteca, identidade visual e cinco larguras foram mantidas.
+
+Preparação com a fonte real, sintaxe Node e Biome passaram; o navegador completo fica no CI,
+sem build ou browser pesado local. Quinze testes/82 verificações dos modelos/BFFs de bolsas e
+catálogo também passaram na composição atualizada. O grupo dedicado de aprendizagem de
+`a393b5498` aprovou as quatro fixtures C08; a qualificação global continua aberta.
