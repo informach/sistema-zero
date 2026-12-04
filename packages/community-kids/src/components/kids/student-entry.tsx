@@ -1,6 +1,7 @@
 'use client'
 
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
+import { notifySessionChange } from '@sistemazero/member-shell/lib/session-fetch'
 import type { StudyProfile } from '@sistemazero/member-shell/lib/study-access'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
@@ -37,16 +38,33 @@ function isCodeProblem(error: unknown): boolean {
 }
 
 export function StudentEntry({
-  profiles,
+  profiles: deviceProfiles,
   unavailable = false,
   destination = '/',
+  preferredProfileId,
 }: {
   profiles: StudyProfile[]
   unavailable?: boolean
   destination?: string
+  /**
+   * A criança que o responsável escolheu ao entregar o aparelho no Sistema Zero Família ("Abrir o
+   * Kids de <nome>", `?perfil=`). Não é credencial: só põe o perfil dela primeiro. Sem acesso
+   * neste aparelho, abre direto o código; perfil que o aparelho não conhece, o código sem nome.
+   */
+  preferredProfileId?: string
 }) {
-  const [selected, setSelected] = useState<StudyProfile | null>(null)
-  const [showCode, setShowCode] = useState(profiles.length === 0)
+  const preferred = deviceProfiles.find((profile) => profile.id === preferredProfileId) ?? null
+  const profiles = preferred
+    ? [preferred, ...deviceProfiles.filter((profile) => profile !== preferred)]
+    : deviceProfiles
+  /** Veio do Família com uma criança que este aparelho ainda não conhece. */
+  const unknownPreferred = Boolean(preferredProfileId) && !preferred
+  const [selected, setSelected] = useState<StudyProfile | null>(
+    preferred && !preferred.available ? preferred : null,
+  )
+  const [showCode, setShowCode] = useState(
+    profiles.length === 0 || unknownPreferred || Boolean(preferred && !preferred.available),
+  )
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [entering, setEntering] = useState<string | null>(null)
@@ -59,7 +77,8 @@ export function StudentEntry({
   const gridRef = useRef<HTMLDivElement>(null)
   const prepare = useCallback(async () => {
     try {
-      await studyRequest('/api/study/prepare', {})
+      const result = await studyRequest<{ sessionEnded?: boolean }>('/api/study/prepare', {})
+      if (result.sessionEnded) notifySessionChange()
       setReady(true)
       setError('')
     } catch {
@@ -72,6 +91,13 @@ export function StudentEntry({
   useEffect(() => {
     if (showCode && ready) formRef.current?.querySelector('input')?.focus()
   }, [showCode, ready])
+  // Do Família com a criança já escolhida e o acesso deste aparelho em dia: o foco vai ao cartão
+  // dela, e um Enter entra.
+  const preferredId = preferred?.available ? preferred.id : null
+  useEffect(() => {
+    if (!preferredId || showCode || !ready) return
+    gridRef.current?.querySelector<HTMLElement>(`[data-entry-focus="${preferredId}"]`)?.focus()
+  }, [preferredId, showCode, ready])
   useEffect(() => {
     if (showCode || !returnFocus.current) return
     gridRef.current
@@ -166,7 +192,9 @@ export function StudentEntry({
           <p id="study-code-help" className="mt-3 text-muted-foreground">
             {selected
               ? `Digite o código para entrar como ${selected.name}. Se não tiver um, peça ao responsável.`
-              : 'Peça ao seu responsável o código para entrar neste aparelho.'}{' '}
+              : unknownPreferred
+                ? 'Este aparelho ainda não está liberado para você. Digite o código que o seu responsável gerou em Minha família, na parte de Aparelhos.'
+                : 'Peça ao seu responsável o código para entrar neste aparelho.'}{' '}
             Você só precisa dele na primeira vez, até o acesso vencer.
           </p>
           <form

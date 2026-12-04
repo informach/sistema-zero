@@ -13,6 +13,7 @@ on:
       - 'packages/hub/**'
       - 'packages/members/**'
       - 'packages/messaging/**'
+      - 'packages/helpdesk/**'
       - 'packages/catalog/**'
       - 'packages/payments/**'
       - 'packages/fiscal/**'
@@ -46,6 +47,8 @@ jobs:
             pacotes: members
           - grupo: financeiro
             pacotes: catalog payments fiscal funnel messaging
+          - grupo: operacao
+            pacotes: helpdesk
           - grupo: interfaces
             pacotes: member-shell familia community-kids admin
     env:

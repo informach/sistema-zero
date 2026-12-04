@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import {
   MURAL_VISITOR_NOTE,
   ThreadDetail,
-} from '../src/app/(app)/comunidade/[slug]/space-view-client'
+} from '../src/components/familia/community/space-view-client'
 import { muralVisitor } from '../src/lib/mural-visitor'
 import type { HubThreadView } from '../src/lib/types'
 

@@ -1,0 +1,146 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-7",
+  "title": "A casa que aprende junto",
+  "blocks": [
+    {
+      "key": "video-a7-privacidade",
+      "plannedVideo": "Título: A praça que tem memória\n\nExplicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e as permissões que cada aplicativo pede. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-7.roteiro.md, Parte 1."
+    },
+    {
+      "key": "quiz-a7",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Você quer postar a foto do primeiro dia de aula, com o nome da escola no uniforme e o horário de saída na legenda. O que é melhor?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Postar assim mesmo, todo mundo faz."
+              },
+              {
+                "id": "b",
+                "label": "Postar sem os detalhes que mostram a escola e a rotina, ou mandar só para a família."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Dá para postar a alegria sem postar o endereço. Escola, rua e horários juntos dizem onde a criança está todo dia."
+          },
+          {
+            "id": "q2",
+            "prompt": "Qual destas senhas é a mais segura?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "A data de aniversário do filho."
+              },
+              {
+                "id": "b",
+                "label": "Uma frase com palavras aleatórias, diferente para cada serviço."
+              },
+              {
+                "id": "c",
+                "label": "A mesma senha forte em todos os aplicativos."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Frase-senha é fácil de lembrar e difícil de adivinhar. Repetir a mesma senha em tudo abre todas as portas de uma vez."
+          },
+          {
+            "id": "q3",
+            "prompt": "Você quer postar a foto engraçada do seu filho fazendo birra no mercado. O que fazer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Postar, porque é só uma brincadeira."
+              },
+              {
+                "id": "b",
+                "label": "Perguntar a ele antes e respeitar a resposta."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Pedir permissão ensina que a imagem dele é dele, e evita uma lembrança que ele não queria ver na internet."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-a7-convivencia",
+      "plannedVideo": "Título: Do outro lado da tela tem gente\n\nDesenvolver a convivência online, o teste de dizer olhando nos olhos, cyberbullying, o plano para quando algo ruim acontece, o exemplo dos adultos e o equilíbrio com tempo sem tela. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-7.roteiro.md, Parte 2."
+    },
+    {
+      "key": "plano-a7",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Se acontecer alguma coisa ruim na internet\n\n1. Não responder com raiva.\n2. Guardar a prova: tirar uma foto da tela. **Exceção:** foto ou vídeo íntimo de criança ou adolescente não se guarda nem se encaminha, nem como prova. Denuncie direto na plataforma e na SaferNet.\n3. Bloquear e denunciar na própria plataforma.\n4. Contar para um adulto, sem medo de castigo.\n\nPara orientação, a SaferNet Brasil tem um canal de ajuda para crianças, adolescentes e famílias. Em situações graves, procure a escola, o conselho tutelar ou a polícia.\n\n**O teste antes de escrever:** eu diria isso olhando nos olhos da pessoa?"
+      }
+    },
+    {
+      "key": "video-a7-acordo",
+      "plannedVideo": "Título: O acordo digital da família\n\nConstruir o acordo digital da família com a analogia do jogo de tabuleiro, um modelo de combinados, quatro passos para escrever e o que fazer quando alguém descumprir. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-7.roteiro.md, Parte 3."
+    },
+    {
+      "key": "atividade-a7",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa: o acordo digital da família\n\n### Um modelo para começar\n\n- **Horários sem tela:** refeições e a última hora antes de dormir. Vale para todos.\n- **Onde os aparelhos dormem:** fora dos quartos, carregando na sala. Vale para todos.\n- **Fotos e postagens:** pedir permissão antes de postar alguém. Vale para todos.\n- **Problemas online:** contar para um adulto, sem medo de castigo. Vale para crianças e jovens.\n- **Tempo de criar:** pelo menos um projeto criativo por semana. Vale para todos.\n- **Revisão do acordo:** conversa mensal para ajustar o que não funcionou. Vale para todos.\n\n### Escrevendo o nosso acordo\n\n1. Reúnam a família e usem o modelo acima como rascunho.\n2. Cada pessoa sugere um combinado e explica por quê.\n3. Votem e escrevam a versão final com as palavras de vocês.\n4. Todos assinam, e o acordo fica num lugar visível da casa.\n\n### Para conversar\n\n- Qual combinado vai ser mais difícil para os adultos cumprirem?\n- O que fazemos se alguém da família passar por uma situação ruim na internet?"
+      }
+    },
+    {
+      "key": "resumo-a7",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- **A internet é uma praça pública com memória:** o que se pendura no mural pode ser visto, fotografado e guardado.\n- **Quatro cuidados:** não publicar endereço, escola ou rotina; frase-senha e verificação em duas etapas; pedir permissão antes de postar alguém, inclusive os filhos; conferir as permissões que o aplicativo pede e preferir os que respeitam os dados das crianças.\n- **Do outro lado da tela tem gente:** eu diria isso olhando nos olhos da pessoa?\n- **Quando algo ruim acontece:** não responder com raiva, guardar a prova, bloquear e denunciar, contar para um adulto.\n- **O exemplo e o equilíbrio:** as crianças aprendem com o que veem. Refeições, hora de dormir e passeios sem tela também são aprendizagem.\n- **O acordo digital da família** é feito por todos, vale para os adultos e é revisado todo mês."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "privacidade",
+      "title": "A praça que tem memória",
+      "objective": "Explicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e as permissões que cada aplicativo pede.",
+      "intent": "explanation",
+      "blockKeys": ["video-a7-privacidade", "quiz-a7"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a7-privacidade"]
+      }
+    },
+    {
+      "key": "convivencia",
+      "title": "Do outro lado da tela tem gente",
+      "objective": "Desenvolver a convivência online, o teste de dizer olhando nos olhos, cyberbullying, o plano para quando algo ruim acontece, o exemplo dos adultos e o equilíbrio com tempo sem tela.",
+      "intent": "explanation",
+      "blockKeys": ["video-a7-convivencia", "plano-a7"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a7-convivencia"]
+      }
+    },
+    {
+      "key": "acordo",
+      "title": "O acordo digital da família",
+      "objective": "Construir o acordo digital da família com a analogia do jogo de tabuleiro, um modelo de combinados, quatro passos para escrever e o que fazer quando alguém descumprir.",
+      "intent": "explanation",
+      "blockKeys": ["video-a7-acordo", "atividade-a7", "resumo-a7"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a7-acordo"]
+      }
+    }
+  ]
+}

@@ -145,8 +145,8 @@ describe('a aula dos cursos para pais', () => {
       { preconnect: () => {} },
     ) as typeof fetch
     const { container } = render(
-      <ParentShell active="inicio">
-        <p>início</p>
+      <ParentShell active="cursos">
+        <p>cursos para pais</p>
       </ParentShell>,
     )
     const main = container.querySelector('main') as HTMLElement | null

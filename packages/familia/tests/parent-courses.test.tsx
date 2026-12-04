@@ -1,0 +1,60 @@
+import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { render, screen } from '@testing-library/react'
+import {
+  CHILD_TABS,
+  childTabOf,
+  PARENT_COURSES_HREF,
+  parentCourseHref,
+} from '../src/app/(app)/minha-familia/parent-routes'
+import { ParentsClient } from '../src/app/(app)/minha-familia/parents-client'
+
+/**
+ * Os cursos para pais vistos do Família (veio do `parent-courses.test.tsx` do Kids). Os cursos
+ * ainda moram no Kids até a Etapa 3: o Família só aponta para eles pela ponte `/kids/...`, sem ler
+ * nem vender nada. O Início que lia o curso comprado, o guia do curso e o destaque da Comunidade
+ * (a régua `resolveParentArea`) ficaram para trás com a mudança.
+ */
+const originalFetch = globalThis.fetch
+afterEach(() => {
+  globalThis.fetch = originalFetch
+})
+
+describe('endereços dos cursos para pais e das abas do filho', () => {
+  test('o curso e a aula abrem no Kids pela ponte', () => {
+    expect(PARENT_COURSES_HREF).toBe('/kids/pais/cursos')
+    expect(parentCourseHref('ajudar')).toBe('/kids/pais/cursos/ajudar')
+    expect(parentCourseHref('ajudar', 'l1')).toBe('/kids/pais/cursos/ajudar/aulas/l1')
+  })
+
+  test('a aba do filho: as cinco conhecidas, o nome antigo e o padrão', () => {
+    expect(CHILD_TABS).toEqual(['progresso', 'aparelhos', 'limites', 'jogo', 'perfil'])
+    expect(childTabOf('jogo')).toBe('jogo')
+    expect(childTabOf('acesso')).toBe('aparelhos')
+    expect(childTabOf('qualquer')).toBe('progresso')
+    expect(childTabOf(undefined)).toBe('progresso')
+  })
+})
+
+describe('o Resumo de quem ainda não tem criança na família', () => {
+  test('aponta os cursos para pais no Kids e não oferece a área da criança', () => {
+    globalThis.fetch = Object.assign(
+      mock(async () => Response.json({}, { status: 503 })),
+      { preconnect: originalFetch.preconnect },
+    )
+    render(
+      <ParentsClient
+        accountId="conta-curso"
+        parentName="Helena"
+        initialProfiles={[]}
+        avatarPhotoByProfile={{}}
+        profileAllowance={{ kind: 'none' }}
+      />,
+    )
+    expect(
+      screen.getByRole('link', { name: 'Abrir os cursos para pais' }).getAttribute('href'),
+    ).toBe('/kids/pais/cursos')
+    expect(screen.getByText('Ainda não há nenhuma criança na sua família.')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Ir para a área da criança' }) === null).toBe(true)
+    expect(screen.queryByText('R$', { exact: false }) === null).toBe(true)
+  })
+})

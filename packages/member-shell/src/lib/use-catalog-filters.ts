@@ -54,7 +54,7 @@ function parseLevel(v: string | null): CatalogLevelFilter {
  * doloroso no tablet da criança em conexão fraca. `acesso`/`ordem` (Select, não
  * por tecla) seguem escrevendo na URL na hora.
  */
-export function useCatalogFilters(courses: CatalogCourseView[]) {
+export function useCatalogFilters<T extends CatalogCourseView>(courses: T[]) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()

@@ -40,6 +40,8 @@ export function createCourseExecutionHttpFixture(input: {
   clock: () => Date
   materialActors: MembersRoutesDeps['courseExecution']['materialActors']
   downloads?: MembersRoutesDeps['courseExecution']['downloads']
+  /** "Minha lista": o serviço real com identidade própria sintética e repositório em memória. */
+  saved: MembersRoutesDeps['courseExecution']['saved']
 }): MembersRoutesDeps['courseExecution'] {
   const { legacy, courses, certificates, clock } = input
   async function own(request: LearningCourseRequest) {
@@ -137,6 +139,7 @@ export function createCourseExecutionHttpFixture(input: {
       },
     },
     materialActors: input.materialActors,
+    saved: input.saved,
     courses: {
       detail: async (request, slug, audience) => {
         if (request.actor.privileged) {

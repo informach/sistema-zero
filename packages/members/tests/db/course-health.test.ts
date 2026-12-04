@@ -28,7 +28,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('Saúde do curso no PostgreSQL real', 
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
     repository = new DrizzleCourseHealthRepository(database.connection.db)
-    await activateEmptyConversationSourceFixture(database.connection.db, () => new Date())
+    // A fonte precisa aceitar um relógio que avança entre leituras. Dois samples para montar
+    // a mesma prova produziam uma janela de 2001 ms e falhavam intermitentemente no CI.
+    let proofAt = Date.now()
+    await activateEmptyConversationSourceFixture(database.connection.db, () => new Date(proofAt++))
   }, 120_000)
   afterAll(async () => {
     await database?.close()

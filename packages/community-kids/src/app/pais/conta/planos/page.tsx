@@ -1,7 +1,7 @@
+import { resolveProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { offerMaxProfiles, PLANOS_HREF } from '@/lib/planos'
-import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import {
   readCodePlanOffers,
   readCommunityOffer,
