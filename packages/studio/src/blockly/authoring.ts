@@ -5,8 +5,11 @@ import {
   canMarkAssembler,
   setAssemblerMarkedFields,
 } from './assembler'
+import { updateBlockMetadata } from './blockMetadataEvents'
 import { GAP_BLOCK_TYPE } from './blocks/gap'
-import { isBlockLocked, setBlockLocked, syncLockIcons } from './lockIcon'
+import { isBlockLocked, setBlockLocked } from './lockIcon'
+
+export { notifyBlockMetadataChange, onBlockMetadataChange } from './blockMetadataEvents'
 
 /**
  * MENU DE AUTORIA da atividade guiada (botão direito num bloco): travar, virar lacuna, oferecer na
@@ -28,7 +31,6 @@ export interface StudioAuthoringHandlers {
 }
 
 const AUTHORING = new WeakMap<Blockly.Workspace, StudioAuthoringHandlers>()
-const METADATA_LISTENERS = new WeakMap<Blockly.Workspace, Set<() => void>>()
 
 /** Liga (handlers) ou desliga (null) a autoria neste espaço de blocos. */
 export function setWorkspaceAuthoring(
@@ -41,29 +43,6 @@ export function setWorkspaceAuthoring(
 
 export function workspaceAuthoring(workspace: Blockly.Workspace): StudioAuthoringHandlers | null {
   return AUTHORING.get(workspace) ?? null
-}
-
-/**
- * Trava e `data` do bloco mudam SEM evento do Blockly. Quem precisa saber (gravar o projeto,
- * redesenhar o montador) se inscreve aqui, por workspace.
- */
-export function onBlockMetadataChange(
-  workspace: Blockly.Workspace,
-  listener: () => void,
-): () => void {
-  let set = METADATA_LISTENERS.get(workspace)
-  if (!set) {
-    set = new Set()
-    METADATA_LISTENERS.set(workspace, set)
-  }
-  set.add(listener)
-  return () => {
-    METADATA_LISTENERS.get(workspace)?.delete(listener)
-  }
-}
-
-export function notifyBlockMetadataChange(workspace: Blockly.Workspace): void {
-  for (const listener of [...(METADATA_LISTENERS.get(workspace) ?? [])]) listener()
 }
 
 /** O bloco de valor está num soquete que aceita a lacuna. */
@@ -115,16 +94,15 @@ export function blockFieldValues(block: Blockly.Block): Record<string, string | 
 
 /** Trava ou destrava (com o que está dentro) e avisa quem acompanha. */
 export function toggleBlockLock(block: Blockly.Block): void {
-  setBlockLocked(block, !isBlockLocked(block))
-  syncLockIcons(block.workspace)
-  notifyBlockMetadataChange(block.workspace)
+  updateBlockMetadata(block, () => setBlockLocked(block, !isBlockLocked(block)))
 }
 
 /** Mostra todos os campos que o montador sabe mostrar, ou tira o bloco do montador. */
 export function toggleAssembler(block: Blockly.Block): void {
   const marked = assemblerMarkedFields(block).length > 0
-  setAssemblerMarkedFields(block, marked ? [] : assemblerEligibleFields(block))
-  notifyBlockMetadataChange(block.workspace)
+  updateBlockMetadata(block, () =>
+    setAssemblerMarkedFields(block, marked ? [] : assemblerEligibleFields(block)),
+  )
 }
 
 type Scope = Blockly.ContextMenuRegistry.Scope
