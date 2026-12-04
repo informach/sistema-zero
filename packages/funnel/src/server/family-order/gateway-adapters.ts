@@ -1,13 +1,16 @@
 import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
-  CreditApplicationReceiptSchema,
   ProfileSelectionReceiptSchema,
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
+  type CourseCreditReceipt,
+  CourseCreditReceiptSchema,
+  CourseCreditSourcesResponseSchema,
   FamilyPricingQuoteSchema,
   FamilyQuoteLibraryScopeSchema,
+  StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 
@@ -18,6 +21,7 @@ import { readPaymentError } from '../payment-creation'
 import {
   type CatalogQuotes,
   type ChargeResult,
+  type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
@@ -131,44 +135,104 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
   }
 }
 
+/** Recusa do Payments por código canônico; status sozinho nunca prova recusa. */
+const COURSE_CREDIT_UNAVAILABLE: Readonly<Record<string, string>> = {
+  COURSE_CREDIT_NOT_ELIGIBLE: 'O pagamento do curso não pode mais gerar crédito.',
+  COURSE_CREDIT_SOURCE_BUSY: 'O crédito deste curso já está em uso em outro pedido.',
+  COURSE_CREDIT_FAMILY_TAKEN: 'A família já usou o crédito de outro curso.',
+}
+
+/**
+ * Crédito do curso avulso no Payments (`/payments/course-credits*`, só o funil). Todo recibo é
+ * conferido contra o pedido por quem chama; aqui só o contrato e a identidade da reserva.
+ */
 export function gatewayCredits(gateway: GatewayClient): CreditsPort {
-  function receipt(result: GatewayResult) {
+  function receipt(result: GatewayResult, claimId?: string): CourseCreditReceipt {
     const { code } = readPaymentError(result.status, result.body)
-    if (result.status === 422 && code === 'CREDIT_RESERVATION_REFUSED')
-      throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
-    if (result.status === 409 && code === 'CREDIT_APPLICATION_CONFLICT')
-      throw new CreditRefusedError('conflict', 'A aplicação de crédito precisa de revisão.')
-    const parsed = CreditApplicationReceiptSchema.safeParse(result.body)
+    const unavailable = COURSE_CREDIT_UNAVAILABLE[code]
+    if (unavailable && (result.status === 409 || result.status === 422))
+      throw new CreditRefusedError('not_available', unavailable)
+    if (
+      (result.status === 409 && code === 'COURSE_CREDIT_CONFLICT') ||
+      (result.status === 404 && code === 'COURSE_CREDIT_NOT_FOUND')
+    )
+      throw new CreditRefusedError('conflict', 'A reserva do crédito do curso precisa de revisão.')
+    // 503 COURSE_CREDIT_RELEASE_PENDING: as cobranças ainda podem pagar; o ciclo repete depois.
+    const parsed = CourseCreditReceiptSchema.safeParse(result.body)
     if (result.status < 200 || result.status >= 300 || !parsed.success)
-      throw new OrderDependencyUnavailableError('payments', 'Crédito não pôde ser conferido.')
+      throw new OrderDependencyUnavailableError(
+        'payments',
+        'Crédito do curso não pôde ser conferido.',
+      )
+    if (claimId !== undefined && parsed.data.claim.id !== claimId)
+      throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
     return parsed.data
   }
-  async function transition(applicationId: string, action: 'apply' | 'release') {
-    const value = receipt(
-      await gateway.postSigned(
-        `/payments/credit-applications/${encodeURIComponent(applicationId)}/${action}`,
-        {},
-      ),
-    )
-    if (value.application.id !== applicationId)
-      throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
-    return value
-  }
+  const path = (claimId: string, action: 'start' | 'apply' | 'release') =>
+    `/payments/course-credits/${encodeURIComponent(claimId)}/${action}`
   return {
     async reserve(command) {
-      const value = receipt(await gateway.postSigned('/payments/credit-applications', command))
-      const application = value.application
+      const value = receipt(await gateway.postSigned('/payments/course-credits', command))
+      const claim = value.claim
       if (
-        application.operationId !== command.operationId ||
-        application.accountId !== command.accountId ||
-        application.orderId !== command.orderId ||
-        application.amountCents !== command.amountCents
+        claim.operationId !== command.operationId ||
+        claim.orderId !== command.orderId ||
+        claim.familyId !== command.familyId ||
+        claim.sourcePaymentId !== command.sourcePaymentId ||
+        claim.buyerAccountId !== command.buyerAccountId ||
+        claim.amountCents !== command.amountCents
       )
         throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente.')
       return value
     },
-    apply: (applicationId) => transition(applicationId, 'apply'),
-    release: (applicationId) => transition(applicationId, 'release'),
+    start: async (claimId, targets) =>
+      receipt(await gateway.postSigned(path(claimId, 'start'), { targets }), claimId),
+    apply: async (claimId, zeroCharge) =>
+      receipt(await gateway.postSigned(path(claimId, 'apply'), { zeroCharge }), claimId),
+    release: async (claimId) =>
+      receipt(await gateway.postSigned(path(claimId, 'release'), {}), claimId),
+  }
+}
+
+/**
+ * Fatos do crédito do curso: o curso e o prazo pelo Members, o dinheiro e a reserva pelo Payments.
+ * Resposta fora do contrato ou de outra conta é indisponibilidade, nunca "sem curso".
+ */
+export function gatewayCourseCreditFacts(gateway: GatewayClient): CourseCreditFacts {
+  return {
+    async purchases(accountIds) {
+      const answer = read(
+        'members',
+        await gateway.postSigned('/members/internal/commerce/standalone-courses', { accountIds }),
+        StandaloneCoursePurchasesResponseSchema,
+      )
+      if (answer.courses.some((course) => !accountIds.includes(course.accountId)))
+        throw new OrderDependencyUnavailableError('members', 'Curso de outra conta na resposta.')
+      return answer.courses.map((course) => ({
+        paymentId: course.paymentId,
+        accountId: course.accountId,
+        name: course.name,
+        accessEndsAt: course.accessEndsAt,
+      }))
+    },
+    async sources(accountIds, paymentIds) {
+      const answer = read(
+        'payments',
+        await gateway.postSigned('/payments/course-credits/sources', { accountIds, paymentIds }),
+        CourseCreditSourcesResponseSchema,
+      )
+      if (
+        answer.sources.some(
+          (source) =>
+            !paymentIds.includes(source.paymentId) || !accountIds.includes(source.ownerAccountId),
+        )
+      )
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'Pagamento fora do pedido na resposta.',
+        )
+      return answer.sources
+    },
   }
 }
 

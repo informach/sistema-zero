@@ -487,10 +487,13 @@ export const familyOrders = funil.table(
     saleTotalCents: integer('sale_total_cents').notNull(),
     appliedCreditCents: integer('applied_credit_cents').notNull(),
     newMoneyCents: integer('new_money_cents').notNull(),
+    /** Id da reserva do crédito do curso no Payments (nome da coluna é do crédito anterior). */
     creditApplicationId: uuid('credit_application_id'),
     creditState: text('credit_state')
       .$type<'none' | 'pending' | 'reserved' | 'applied' | 'released'>()
       .notNull(),
+    /** Pagamento do curso avulso que financia o crédito (proposta Família). */
+    creditSourcePaymentId: uuid('credit_source_payment_id'),
     reviewReason: text('review_reason'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -512,6 +515,11 @@ export const familyOrders = funil.table(
     check(
       'family_orders_credit_check',
       sql`(${t.appliedCreditCents} = 0) = (${t.creditState} = 'none')`,
+    ),
+    // Pedidos anteriores ao crédito do curso têm crédito sem origem; o código os segura em revisão.
+    check(
+      'family_orders_credit_source_check',
+      sql`${t.creditSourcePaymentId} is null or ${t.appliedCreditCents} > 0`,
     ),
   ],
 )

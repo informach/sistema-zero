@@ -14,14 +14,18 @@ const StatusBody = z.strictObject({ accountId: z.uuid(), orderId: z.uuid() })
 /**
  * POST /api/internal/family-orders/:action (P1-05), só com o token interno do funil. A conta vem
  * do BFF autenticado; a tela da família é da P1-18 e a venda ativada, da P1-21.
- * Ações: `create`, `status`, `select-profiles`, `attention`.
+ * Ações: `create`, `status`, `select-profiles`, `attention` e `course-credit-options` (cursos
+ * avulsos dos adultos e quanto cada um abate da base mostrada).
  */
 export async function handleFamilyOrderAction(
   request: Request,
   action: string,
   deps: Readonly<{
     internalToken: string
-    orders: Pick<FamilyOrderService, 'create' | 'status' | 'selectProfiles' | 'attention'>
+    orders: Pick<
+      FamilyOrderService,
+      'create' | 'status' | 'selectProfiles' | 'attention' | 'courseCreditOptions'
+    >
   }>,
 ): Promise<Response> {
   const token = request.headers.get('x-internal-token')
@@ -49,7 +53,9 @@ export async function handleFamilyOrderAction(
               )
             : action === 'attention'
               ? await deps.orders.attention(body)
-              : null
+              : action === 'course-credit-options'
+                ? await deps.orders.courseCreditOptions(body)
+                : null
     if (result === null) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
     return json(result, 200, { 'cache-control': 'private, no-store' })
   } catch (error) {

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import {
-  applyCreditToQuote,
+  applyCourseCreditToBase,
   benefitDelivery,
   fundingGroups,
 } from '@sistemazero/core/commerce/family-order'
@@ -84,7 +84,8 @@ export function buildFamilyOrder(
       component: PurchasedOfferComponent
       line: PricingQuoteSnapshot['lines'][number]
     }>[]
-    creditCents: number
+    /** Crédito do curso avulso já conferido no servidor: só a base o recebe. */
+    courseCredit: Readonly<{ baseComponentId: string; creditCents: number }> | null
     acceptedAt: string
   }>,
 ): BuiltOrder {
@@ -185,9 +186,17 @@ export function buildFamilyOrder(
     appliedCreditCents: 0,
     newMoneyChargedCents: total,
   })
-  let funded: PricingQuoteSnapshot
+  let funded: PricingQuoteSnapshot = priced
   try {
-    funded = applyCreditToQuote(priced, oneTime, input.creditCents)
+    // Base mensal com crédito na 1ª cobrança ainda não é montada aqui (só a de 12 meses).
+    if (input.courseCredit && !oneTime.has(input.courseCredit.baseComponentId))
+      throw new Error('O crédito do curso vale, por enquanto, no plano de 12 meses.')
+    if (input.courseCredit)
+      funded = applyCourseCreditToBase(
+        priced,
+        input.courseCredit.baseComponentId,
+        input.courseCredit.creditCents,
+      )
   } catch (error) {
     throw new FamilyOrderValidationError(
       error instanceof Error ? error.message : 'Crédito não aplicável.',

@@ -2,23 +2,31 @@ import { createHash } from 'node:crypto'
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
-  type CreditApplicationReceipt,
   FAMILY_ORDER_BILLING_SOURCE,
   type FamilyOrderState,
   type FulfillmentOperationState,
   fundingGroups,
   subscriptionEndedByRequest,
 } from '@sistemazero/core/commerce/family-order'
-import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
+import type {
+  CourseCreditReceipt,
+  PurchasedOfferComponent,
+} from '@sistemazero/core/family-commerce'
 import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
+import {
+  type CourseCreditOption,
+  courseCreditOptions,
+  resolveOrderCourseCredit,
+} from './family-order/course-credit'
 import { type UnplannedPaidCycle, unplannedPaidCycles } from './family-order/cycle-attention'
 import { familyOrderDiagnostic as errorText } from './family-order/diagnostics'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
+  type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
@@ -59,7 +67,17 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
     .min(1)
     .max(100),
   workshopRefs: z.array(z.string().min(1).max(200)).max(20).default([]),
-  creditCents: z.number().int().min(0).default(0),
+  /**
+   * Crédito do curso avulso (proposta Família): a tela diz qual curso e o valor que mostrou; o
+   * servidor confere tudo de novo e recusa se o valor não for o mesmo. Nunca um valor livre.
+   */
+  courseCredit: z
+    .strictObject({
+      sourcePaymentId: uuid,
+      expectedCreditCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+    })
+    .nullable()
+    .default(null),
   // Os mesmos limites do `POST /payments` e `POST /subscriptions` (dtos.ts do Payments): dado que
   // o Payments recusaria para aqui, antes de reservar crédito ou gravar o pedido.
   payer: z
@@ -96,6 +114,12 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
 })
 export type CreateFamilyOrderInput = z.input<typeof CreateFamilyOrderInputSchema>
 type ParsedOrderInput = z.output<typeof CreateFamilyOrderInputSchema>
+
+export const CourseCreditOptionsInputSchema = z.strictObject({
+  accountId: uuid,
+  /** A base mostrada na tela (só para exibir quanto abate; o pedido confere de novo). */
+  baseNetCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+})
 
 export const SelectOrderProfilesInputSchema = z.strictObject({
   accountId: uuid,
@@ -155,6 +179,7 @@ export type FamilyOrderDeps = Readonly<{
   workshops: WorkshopQuotes
   payments: PaymentsPort
   credits: CreditsPort
+  courseCredits: CourseCreditFacts
   members: MembersDelivery
   clock: () => Date
   log: (msg: string, meta?: Record<string, unknown>) => void
@@ -180,17 +205,19 @@ function retryDelay(attempts: number) {
 }
 
 function assertOrderCredit(
-  receipt: CreditApplicationReceipt,
+  receipt: CourseCreditReceipt,
   order: OrderDetail['order'],
-  applicationId?: string,
+  claimId?: string,
 ) {
-  const application = receipt.application
+  const claim = receipt.claim
   if (
-    application.operationId !== stableUuid(order.id, 'credit') ||
-    application.accountId !== order.accountId ||
-    application.orderId !== order.id ||
-    application.amountCents !== order.appliedCreditCents ||
-    (applicationId !== undefined && application.id !== applicationId)
+    claim.operationId !== stableUuid(order.id, 'credit') ||
+    claim.buyerAccountId !== order.accountId ||
+    claim.orderId !== order.id ||
+    claim.familyId !== order.familyId ||
+    claim.sourcePaymentId !== order.creditSourcePaymentId ||
+    claim.amountCents !== order.appliedCreditCents ||
+    (claimId !== undefined && claim.id !== claimId)
   )
     throw new OrderDependencyUnavailableError('payments', 'Recibo de crédito divergente do pedido.')
 }
@@ -251,6 +278,13 @@ function view(detail: OrderDetail): FamilyOrderView {
  * a mesma chave retoma a compra, o webhook confirma o dinheiro e o ciclo conclui o que ficou aberto.
  */
 export function createFamilyOrderService(deps: FamilyOrderDeps) {
+  const creditFacts = {
+    family: deps.family,
+    courseCredits: deps.courseCredits,
+    familyHadBase: (familyId: string, exceptOrderId: string | null) =>
+      deps.store.familyHadBase(familyId, exceptOrderId),
+    clock: deps.clock,
+  }
   async function detailOrThrow(orderId: string) {
     const detail = await deps.store.detail(orderId)
     if (!detail) throw new FamilyOrderNotFoundError('Pedido não encontrado.')
@@ -352,12 +386,24 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     }
     if (creditRequiresReview(detail.components)) return
     if (detail.order.creditState === 'pending') {
+      const sourcePaymentId = detail.order.creditSourcePaymentId
+      // Crédito gravado antes do crédito do curso não tem origem: uma pessoa confere.
+      if (!sourcePaymentId) {
+        await deps.store.holdCredit(
+          orderId,
+          'Crédito do pedido sem origem identificada.',
+          deps.clock(),
+        )
+        return
+      }
       let reserved: Awaited<ReturnType<CreditsPort['reserve']>>
       try {
         reserved = await deps.credits.reserve({
           operationId: stableUuid(orderId, 'credit'),
-          accountId: detail.order.accountId,
           orderId,
+          familyId: detail.order.familyId,
+          sourcePaymentId,
+          buyerAccountId: detail.order.accountId,
           amountCents: detail.order.appliedCreditCents,
         })
         assertOrderCredit(reserved, detail.order)
@@ -376,7 +422,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         )
         return
       }
-      await deps.store.attachCredit(orderId, reserved.application.id, deps.clock())
+      await deps.store.attachCredit(orderId, reserved.claim.id, deps.clock())
       detail = await detailOrThrow(orderId)
     }
     const { order } = detail
@@ -384,13 +430,14 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     if (order.creditState !== 'reserved' || !order.creditApplicationId) return
     const decision = creditDecision(detail)
     if (decision === 'wait') return
-    let application: Awaited<ReturnType<CreditsPort['apply']>>['application']
+    let claim: CourseCreditReceipt['claim']
     try {
+      // Sem cobrança nenhuma, o crédito financia tudo e aplica direto da reserva.
       const receipt =
         decision === 'apply'
-          ? await deps.credits.apply(order.creditApplicationId)
+          ? await deps.credits.apply(order.creditApplicationId, detail.charges.length === 0)
           : await deps.credits.release(order.creditApplicationId)
-      application = receipt.application
+      claim = receipt.claim
       assertOrderCredit(receipt, order, order.creditApplicationId)
     } catch (error) {
       if (!(error instanceof CreditRefusedError)) throw error
@@ -403,11 +450,40 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       )
       return
     }
-    if (decision === 'apply' && application.state === 'applied')
-      await deps.store.creditApplied(orderId, new Date(application.updatedAt), deps.clock())
-    else if (decision === 'release' && application.state === 'released')
+    if (decision === 'apply' && claim.state === 'applied')
+      await deps.store.creditApplied(orderId, new Date(claim.updatedAt), deps.clock())
+    else if (decision === 'release' && claim.state === 'released')
       await deps.store.creditReleased(orderId, deps.clock())
     else throw new OrderDependencyUnavailableError('payments', 'Estado do crédito não confirmado.')
+  }
+
+  /**
+   * Antes da primeira cobrança de um pedido com crédito, o Payments registra todas as cobranças do
+   * pedido na reserva (idempotente). Sem a reserva viva, nada é cobrado.
+   */
+  async function startCredit(detail: OrderDetail): Promise<boolean> {
+    const { order } = detail
+    if (order.appliedCreditCents === 0) return true
+    if (order.creditState !== 'reserved' || !order.creditApplicationId) return false
+    const targets = [...detail.charges]
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+      .map((charge) => ({ idempotencyKey: charge.idempotencyKey, chargeId: charge.id }))
+    try {
+      const receipt = await deps.credits.start(order.creditApplicationId, targets)
+      assertOrderCredit(receipt, order, order.creditApplicationId)
+      if (receipt.claim.state !== 'executing')
+        throw new OrderDependencyUnavailableError('payments', 'Crédito do curso não iniciado.')
+    } catch (error) {
+      if (!(error instanceof CreditRefusedError)) throw error
+      deps.log('family_order.credit_refused', { orderId: order.id, decision: 'start' })
+      await deps.store.holdCredit(
+        order.id,
+        `O Payments recusou iniciar o crédito: ${errorText(error)}`,
+        deps.clock(),
+      )
+      return false
+    }
+    return true
   }
 
   /**
@@ -418,6 +494,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     const charges = [...detail.charges].sort(
       (a, b) => Number(a.kind === 'one_time') - Number(b.kind === 'one_time'),
     )
+    let creditStarted = false
     for (const charge of charges) {
       if (
         charge.kind === 'subscription' &&
@@ -463,6 +540,10 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             description: 'Sistema Zero — compra da família',
             method: oneTimeMethod,
           })
+      }
+      if (!creditStarted) {
+        if (!(await startCredit(detail))) return
+        creditStarted = true
       }
       const authority = await deps.family.buyerFamily(input.accountId, detail.order.familyId)
       authority.assertCurrent()
@@ -625,6 +706,25 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       return claimed
     },
 
+    /** Cursos avulsos dos adultos e quanto cada um abate da base mostrada (proposta Família). */
+    async courseCreditOptions(raw: unknown): Promise<{ options: readonly CourseCreditOption[] }> {
+      const input = CourseCreditOptionsInputSchema.parse(raw)
+      const { familyId } = await deps.family.buyerFamily(input.accountId)
+      const coverage = await deps.family.coverage({
+        accountId: input.accountId,
+        familyId,
+        libraries: [],
+      })
+      return {
+        options: await courseCreditOptions(creditFacts, {
+          accountId: input.accountId,
+          familyId,
+          coverage,
+          baseNetCents: input.baseNetCents,
+        }),
+      }
+    },
+
     async create(rawInput: CreateFamilyOrderInput): Promise<FamilyOrderView> {
       const input = CreateFamilyOrderInputSchema.parse(rawInput)
       const requestHash = createHash('sha256').update(JSON.stringify(input)).digest('hex')
@@ -675,6 +775,17 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           )
         libraryIds[library] = libraryId
       }
+      const courseCredit = input.courseCredit
+        ? await resolveOrderCourseCredit(creditFacts, {
+            accountId: input.accountId,
+            familyId,
+            orderId,
+            quote,
+            coverage,
+            sourcePaymentId: input.courseCredit.sourcePaymentId,
+            expectedCreditCents: input.courseCredit.expectedCreditCents,
+          })
+        : null
       const workshops = []
       for (const workshopRef of input.workshopRefs)
         workshops.push(await deps.workshops.priced({ accountId: input.accountId, workshopRef }))
@@ -686,7 +797,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         acceptances: input.acceptances,
         libraryIds,
         workshops,
-        creditCents: input.creditCents,
+        courseCredit,
         acceptedAt: input.acceptances.reduce(
           (latest, item) => (item.acceptedAt > latest ? item.acceptedAt : latest),
           input.acceptances[0]?.acceptedAt ?? now.toISOString(),
@@ -768,6 +879,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             snapshot,
             snapshotSha256: built.sha256,
             quoteId: input.quoteId,
+            creditSourcePaymentId: courseCredit?.sourcePaymentId ?? null,
           },
           components: snapshot.components.map((component, position) => ({
             orderId,

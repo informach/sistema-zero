@@ -28,7 +28,10 @@ export function gatewayFamilyAuthority(
       response.status === 200 ? FamilyCommerceAuthorityResultSchema.safeParse(response.body) : null
     if (
       !parsed?.success ||
-      (parsed.data.op !== 'checkout_scope' && parsed.data.op !== 'selection_scope') ||
+      (parsed.data.op !== 'checkout_scope' &&
+        parsed.data.op !== 'selection_scope' &&
+        parsed.data.op !== 'course_credit_scope') ||
+      parsed.data.op !== request.op ||
       !isCurrentFamilyCommerceProof(parsed.data, startedAt, clock()) ||
       parsed.data.accountId !== ('accountId' in request ? request.accountId : undefined)
     )
@@ -94,6 +97,12 @@ export function gatewayFamilyAuthority(
           'Não foi possível conferir integralmente a cobertura desta família.',
         )
       return parsed.data.coverage
+    },
+    async courseCreditAdults(accountId, familyId) {
+      const { result } = await read({ op: 'course_credit_scope', accountId, familyId })
+      if (result.op !== 'course_credit_scope' || result.familyId !== familyId)
+        throw new OrderDependencyUnavailableError('P1-02', 'Resposta dos adultos divergente.')
+      return result.family?.adultAccountIds ?? null
     },
   }
 }

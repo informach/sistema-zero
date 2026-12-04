@@ -1,43 +1,55 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type {
-  CreditApplicationReceipt,
-  ReserveCreditCommand,
-} from '@sistemazero/core/commerce/family-order'
+  CourseCreditReceipt,
+  CourseCreditReserveCommand,
+} from '@sistemazero/core/family-commerce'
 import { createGatewayClient } from '../../src/lib/gateway-client'
-import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
+import {
+  gatewayCourseCreditFacts,
+  gatewayCredits,
+} from '../../src/server/family-order/gateway-adapters'
 import { OrderDependencyUnavailableError } from '../../src/server/family-order/ports'
 
-const command: ReserveCreditCommand = {
+const command: CourseCreditReserveCommand = {
   operationId: randomUUID(),
-  accountId: randomUUID(),
   orderId: randomUUID(),
+  familyId: randomUUID(),
+  sourcePaymentId: randomUUID(),
+  buyerAccountId: randomUUID(),
   amountCents: 5000,
 }
-function receipt(): CreditApplicationReceipt {
+function receipt(state: 'reserved' | 'executing' | 'applied' = 'reserved'): CourseCreditReceipt {
+  const { buyerAccountId, ...rest } = command
   return {
-    application: {
-      ...command,
+    claim: {
+      ...rest,
+      buyerAccountId,
+      ownerAccountId: buyerAccountId,
       id: randomUUID(),
-      state: 'reserved',
-      createdAt: '2026-12-02T12:00:00Z',
-      updatedAt: '2026-12-02T12:00:00Z',
+      state,
+      releaseReason: null,
+      createdAt: '2026-12-02T12:00:00.000Z',
+      updatedAt: '2026-12-02T12:00:00.000Z',
     },
-    availableCents: 5000,
   }
 }
-function adapter(status: number, body: unknown) {
-  const fetchImpl: typeof fetch = Object.assign(async () => Response.json(body, { status }), {
-    preconnect() {},
-  })
-  return gatewayCredits(
-    createGatewayClient({
-      baseUrl: 'http://payments.test',
-      consumerId: 'funnel',
-      hmacSecret: 'segredo-de-teste',
-      fetchImpl,
-    }),
+type Call = { url: string; body: unknown }
+function adapter(status: number, body: unknown, calls: Call[] = []) {
+  const fetchImpl: typeof fetch = Object.assign(
+    async (target: string | URL | Request, init?: RequestInit) => {
+      calls.push({ url: String(target), body: init?.body ? JSON.parse(String(init.body)) : null })
+      return Response.json(body, { status })
+    },
+    { preconnect() {} },
   )
+  const gateway = createGatewayClient({
+    baseUrl: 'http://payments.test',
+    consumerId: 'funnel',
+    hmacSecret: 'segredo-de-teste',
+    fetchImpl,
+  })
+  return { credits: gatewayCredits(gateway), facts: gatewayCourseCreditFacts(gateway) }
 }
 async function errorOf(work: Promise<unknown>) {
   return work.then(
@@ -46,80 +58,160 @@ async function errorOf(work: Promise<unknown>) {
   )
 }
 
-describe('P1-05: crédito usa prova financeira e recibo correlacionado', () => {
+describe('crédito do curso: o adaptador do Payments', () => {
   for (const status of [400, 401, 403, 404, 409, 422, 429, 500, 503])
     test(`HTTP${status} genérico conserva resultado incerto`, async () => {
-      const port = adapter(status, {
+      const { credits } = adapter(status, {
         error: { code: 'UNEXPECTED_ERROR', message: 'Falha transitória.' },
       })
-      expect(await errorOf(port.reserve(command))).toBeInstanceOf(OrderDependencyUnavailableError)
-      expect(await errorOf(port.apply(randomUUID()))).toBeInstanceOf(
-        OrderDependencyUnavailableError,
-      )
-      expect(await errorOf(port.release(randomUUID()))).toBeInstanceOf(
-        OrderDependencyUnavailableError,
-      )
+      for (const work of [
+        credits.reserve(command),
+        credits.start(randomUUID(), [{ idempotencyKey: 'k', chargeId: randomUUID() }]),
+        credits.apply(randomUUID(), false),
+        credits.release(randomUUID()),
+      ])
+        expect(await errorOf(work)).toBeInstanceOf(OrderDependencyUnavailableError)
     })
 
-  for (const [status, code, reason] of [
-    [422, 'CREDIT_RESERVATION_REFUSED', 'not_available'],
-    [409, 'CREDIT_APPLICATION_CONFLICT', 'conflict'],
-  ] as const)
-    test(`somente ${status}/${code} prova a recusa própria`, async () => {
+  for (const code of [
+    'COURSE_CREDIT_NOT_ELIGIBLE',
+    'COURSE_CREDIT_SOURCE_BUSY',
+    'COURSE_CREDIT_FAMILY_TAKEN',
+  ])
+    test(`${code} prova a recusa da origem só com 409/422`, async () => {
+      for (const status of [409, 422])
+        expect(
+          await errorOf(
+            adapter(status, { error: { code, message: 'Recusa.' } }).credits.reserve(command),
+          ),
+        ).toMatchObject({ reason: 'not_available' })
       expect(
-        await errorOf(adapter(status, { error: { code, message: 'Recusa.' } }).reserve(command)),
-      ).toMatchObject({ reason })
-      expect(
-        await errorOf(adapter(status === 422 ? 409 : 422, { error: { code } }).reserve(command)),
+        await errorOf(adapter(503, { error: { code } }).credits.reserve(command)),
       ).toBeInstanceOf(OrderDependencyUnavailableError)
     })
 
-  test('recusa do produtor antigo não prova ausência de reserva concorrente', async () => {
+  test('conflito e reserva não encontrada pedem revisão; devolução pendente é indisponibilidade', async () => {
     expect(
       await errorOf(
-        adapter(422, {
-          error: { code: 'CREDIT_NOT_AVAILABLE', message: 'Crédito insuficiente.' },
-        }).reserve(command),
+        adapter(409, { error: { code: 'COURSE_CREDIT_CONFLICT' } }).credits.apply(
+          randomUUID(),
+          true,
+        ),
       ),
-    ).toBeInstanceOf(OrderDependencyUnavailableError)
+    ).toMatchObject({ reason: 'conflict' })
     expect(
       await errorOf(
-        adapter(201, {
-          ...receipt(),
-          application: { ...receipt().application, state: 'refused' },
-        }).reserve(command),
+        adapter(404, { error: { code: 'COURSE_CREDIT_NOT_FOUND' } }).credits.release(randomUUID()),
+      ),
+    ).toMatchObject({ reason: 'conflict' })
+    expect(
+      await errorOf(
+        adapter(503, { error: { code: 'COURSE_CREDIT_RELEASE_PENDING' } }).credits.release(
+          randomUUID(),
+        ),
       ),
     ).toBeInstanceOf(OrderDependencyUnavailableError)
   })
 
-  for (const field of ['operationId', 'accountId', 'orderId', 'amountCents'] as const)
+  for (const field of [
+    'operationId',
+    'orderId',
+    'familyId',
+    'sourcePaymentId',
+    'buyerAccountId',
+    'amountCents',
+  ] as const)
     test(`reserva com ${field} divergente não pertence ao pedido`, async () => {
       const value = receipt()
       const changed = {
-        ...value,
-        application: { ...value.application, [field]: field === 'amountCents' ? 1 : randomUUID() },
+        claim: { ...value.claim, [field]: field === 'amountCents' ? 1 : randomUUID() },
       }
-      expect(await errorOf(adapter(201, changed).reserve(command))).toBeInstanceOf(
+      expect(await errorOf(adapter(201, changed).credits.reserve(command))).toBeInstanceOf(
         OrderDependencyUnavailableError,
       )
     })
 
-  test('ID de outra aplicação não confirma apply ou release', async () => {
-    const port = adapter(200, receipt())
-    expect(await errorOf(port.apply(randomUUID()))).toBeInstanceOf(OrderDependencyUnavailableError)
-    expect(await errorOf(port.release(randomUUID()))).toBeInstanceOf(
+  test('recibo de outra reserva não confirma start, apply ou release', async () => {
+    const { credits } = adapter(200, receipt('executing'))
+    expect(
+      await errorOf(credits.start(randomUUID(), [{ idempotencyKey: 'k', chargeId: randomUUID() }])),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(await errorOf(credits.apply(randomUUID(), false))).toBeInstanceOf(
+      OrderDependencyUnavailableError,
+    )
+    expect(await errorOf(credits.release(randomUUID()))).toBeInstanceOf(
       OrderDependencyUnavailableError,
     )
   })
 
-  test('recibo legítimo conserva identidade e estado financeiro', async () => {
+  test('recibo legítimo: caminhos e corpos do contrato', async () => {
     const value = receipt()
-    expect(await adapter(201, value).reserve(command)).toEqual(value)
+    const calls: Call[] = []
+    expect(await adapter(201, value, calls).credits.reserve(command)).toEqual(value)
+    const id = value.claim.id
+    const targets = [{ idempotencyKey: 'funil-1', chargeId: randomUUID() }]
+    await adapter(200, receipt(), calls)
+      .credits.start(id, targets)
+      .catch(() => null)
+    const applied = { claim: { ...value.claim, state: 'applied' as const } }
+    expect(await adapter(200, applied, calls).credits.apply(id, true)).toEqual(applied)
+    expect(calls.map((call) => new URL(call.url).pathname)).toEqual([
+      '/payments/course-credits',
+      `/payments/course-credits/${id}/start`,
+      `/payments/course-credits/${id}/apply`,
+    ])
+    expect(calls[0]?.body).toEqual(command)
+    expect(calls[1]?.body).toEqual({ targets })
+    expect(calls[2]?.body).toEqual({ zeroCharge: true })
+  })
+})
+
+describe('crédito do curso: os fatos do Members e do Payments', () => {
+  const owner = randomUUID()
+  const paymentId = randomUUID()
+  test('curso de outra conta na resposta do Members é indisponibilidade', async () => {
+    const course = {
+      paymentId,
+      accountId: randomUUID(),
+      offerId: null,
+      offerSlug: 'curso',
+      name: 'Curso',
+      accessEndsAt: null,
+    }
+    const asOf = '2026-12-02T12:00:00.000Z'
     expect(
-      await adapter(200, {
-        ...value,
-        application: { ...value.application, state: 'applied' },
-      }).apply(value.application.id),
-    ).toMatchObject({ application: { id: value.application.id, state: 'applied' } })
+      await errorOf(adapter(200, { asOf, courses: [course] }).facts.purchases([owner])),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(
+      await adapter(200, { asOf, courses: [{ ...course, accountId: owner }] }).facts.purchases([
+        owner,
+      ]),
+    ).toEqual([{ paymentId, accountId: owner, name: 'Curso', accessEndsAt: null }])
+  })
+  test('pagamento ou titular fora do pedido na resposta do Payments é indisponibilidade', async () => {
+    const source = {
+      paymentId: randomUUID(),
+      ownerAccountId: owner,
+      paidCents: 19700,
+      settled: true,
+      refunded: false,
+      claim: null,
+    }
+    expect(
+      await errorOf(adapter(200, { sources: [source] }).facts.sources([owner], [paymentId])),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(
+      await errorOf(
+        adapter(200, {
+          sources: [{ ...source, paymentId, ownerAccountId: randomUUID() }],
+        }).facts.sources([owner], [paymentId]),
+      ),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+    expect(
+      await adapter(200, { sources: [{ ...source, paymentId }] }).facts.sources(
+        [owner],
+        [paymentId],
+      ),
+    ).toEqual([{ ...source, paymentId }])
   })
 })

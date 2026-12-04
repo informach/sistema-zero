@@ -1,5 +1,48 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Crédito do curso avulso no pedido familiar (proposta Família, 04/12/2026)
+
+O crédito do curso SUBSTITUIU o crédito de carteira (`credit_applications`) no pedido familiar. A
+regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e reserva no Payments.
+- **Entrada:** `CreateFamilyOrderInput.courseCredit = {sourcePaymentId, expectedCreditCents} | null`
+  (o `creditCents` saiu). `expectedCreditCents` é o ACEITE explícito do valor: diferente do que a
+  regra dá agora → 422 "O valor do crédito do curso mudou…".
+- **Resolução** (`family-order/course-credit.ts`, `resolveOrderCourseCredit`, antes de gravar o
+  pedido): adultos atuais pelo Auth (`FamilyAuthority.courseCreditAdults`, op `course_credit_scope`;
+  quem compra precisa estar entre eles), cursos pelo Members (`/members/internal/commerce/standalone-courses`)
+  e dinheiro/reserva pelo Payments (`/payments/course-credits/sources`, até 50), adaptador
+  `gatewayCourseCreditFacts`. Titular divergente entre Members e Payments, ou resposta de outra
+  conta, é indisponibilidade (nunca "sem curso"). Primeira assinatura = `activeFamilyPlan === null`
+  E nenhuma base FINANCIADA da família em outro pedido (`store.familyHadBase`, mesma régua
+  `baseComponentRow`; 200 ou mais componentes contam como base). A reserva do PRÓPRIO pedido não
+  conta como uso (retomada pela mesma chave).
+- **Por enquanto só no plano de 12 meses:** `creditableBase` exige base sem `coTerm`, sem
+  `renewsLicense` e NENHUM componente `subscription` (mensal com crédito → "Por enquanto, o crédito
+  do curso vale no plano de 12 meses."; biblioteca sozinha → "O crédito do curso vale na assinatura
+  familiar."). `buildFamilyOrder` recebe `courseCredit {baseComponentId, creditCents}` e aloca com
+  `applyCourseCreditToBase` (só a linha da base). Ainda NÃO entram: cupom (`couponCents: 0`), a
+  autorização do outro adulto (`ownerAuthorized: false` → `owner_authorization_required`), mensal
+  com primeira cobrança ≥ R$ 3 e o estorno de curso já usado.
+- **Persistência:** `family_orders.credit_source_payment_id` (migration `0032`, CHECK só com
+  crédito > 0); `credit_application_id` guarda o id da reserva do curso.
+- **Ciclo da reserva** (`CreditsPort`, `gatewayCredits` em `/payments/course-credits*`): `reserve`
+  → `start(targets)` ANTES do `beginDispatch` (todas as cobranças do pedido, por id; falha nunca
+  deixa `attemptedAt` sem cobrança; recusa → `holdCredit` e log `family_order.credit_refused`
+  com `decision: 'start'`) → `apply(id, zeroCharge)` (`zeroCharge` = pedido sem cobrança, 100%
+  crédito) ou `release`. Recibo conferido por operação, comprador, pedido, família, origem e valor.
+  Recusa só por código canônico em 409/422 (`COURSE_CREDIT_NOT_ELIGIBLE|SOURCE_BUSY|FAMILY_TAKEN` →
+  `not_available`; `COURSE_CREDIT_CONFLICT` 409 e `NOT_FOUND` 404 → `conflict`); 503
+  `RELEASE_PENDING` e o resto são indisponibilidade.
+- **Tela:** ação interna `course-credit-options` (`{accountId, baseNetCents}` → `{options}`: curso,
+  titular, prazo, pago, quanto abate, o que sobra e a recusa com a frase de
+  `COURSE_CREDIT_REFUSALS`). Sem rota no Gateway, como as outras ações do pedido familiar.
+- ⚠️ A base do plano de 12 meses é `fixed`, e `familyReferralBasisMetadata` só grava a base do bônus
+  para `billing_cycle`: o anual hoje vai sem a base do bônus (FAM-12, da frente de revisão).
+- Testes: `tests/unit/family-order-course-credit.test.ts` (recusas, aceite, primeira assinatura,
+  opções), `family-order-credit-gateway.test.ts` (contrato HTTP), `family-order-http.test.ts` e o
+  bloco "primeira base" e os casos de crédito de `tests/integration/family-order-postgres.test.ts`
+  (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodado num Postgres local em 04/12/2026).
+
 ## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
 
 Fila extra do relógio do pedido familiar (`cycle-runner.ts` aceita filas extras com trava própria;

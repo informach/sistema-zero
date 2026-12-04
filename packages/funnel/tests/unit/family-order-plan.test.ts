@@ -37,7 +37,7 @@ function build(items: Parameters<typeof familyQuote>[0]) {
     acceptances: acceptancesFor(quote),
     libraryIds: { school: randomUUID() },
     workshops: [],
-    creditCents: 0,
+    courseCredit: null,
     acceptedAt: '2026-12-01T12:02:00.000Z',
   })
 }
@@ -116,7 +116,7 @@ describe('P1-05: regras do pedido familiar', () => {
       acceptances: acceptancesFor(quote),
       libraryIds: {},
       workshops: [],
-      creditCents: 0,
+      courseCredit: null,
       acceptedAt: '2026-12-01T12:02:00.000Z',
     })
     const extra = built.snapshot.components[0]
@@ -199,7 +199,7 @@ describe('P1-05: regras do pedido familiar', () => {
       acceptances: acceptancesFor(quote),
       libraryIds: {},
       workshops: [],
-      creditCents: 0,
+      courseCredit: null,
       acceptedAt: '2026-12-01T12:02:00.000Z',
     })
     const [base, child] = built.snapshot.components
@@ -245,7 +245,7 @@ describe('P1-05: regras do pedido familiar', () => {
       acceptances: acceptancesFor(quote),
       libraryIds: { school: libraryId },
       workshops: [],
-      creditCents: 0,
+      courseCredit: null,
       acceptedAt: '2026-12-01T12:02:00.000Z',
     }
     expect(buildFamilyOrder(input).snapshot.components[0]?.delivery).toMatchObject({
@@ -457,7 +457,7 @@ describe('P1-05: regras do pedido familiar', () => {
         acceptances: acceptancesFor(quote),
         libraryIds: { school: randomUUID() },
         workshops: [],
-        creditCents: 0,
+        courseCredit: null,
         acceptedAt: '2026-12-01T12:02:00.000Z',
       })
     } catch (caught) {
