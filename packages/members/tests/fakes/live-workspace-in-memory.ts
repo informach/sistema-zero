@@ -34,7 +34,11 @@ export class InMemoryLiveWorkspaceRepository implements LiveWorkspaceRepository 
         : null
     const found = blockId
       ? await this.findBinding(
-          { userId: workspace.learnerId, accountId: workspace.accountId },
+          {
+            userId: workspace.learnerId,
+            subjectKind: 'learner_profile' as const,
+            accountId: workspace.accountId,
+          },
           blockId,
         )
       : null
@@ -55,7 +59,7 @@ export class InMemoryLiveWorkspaceRepository implements LiveWorkspaceRepository 
         : null,
     }
   }
-  async findBinding(owner: StudioLessonOwner, blockId: string) {
+  async findBinding(owner: Pick<StudioLessonOwner, 'userId' | 'accountId'>, blockId: string) {
     const found = this.bindings.get(`${owner.userId}:${blockId}`)
     return found?.accountId === owner.accountId ? structuredClone(found) : null
   }

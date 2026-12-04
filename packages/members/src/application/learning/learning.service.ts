@@ -39,6 +39,8 @@ import type { SectionProgressionService } from './section-progression.service'
 export interface LearningActor extends LearningOwner {
   privileged: boolean
 }
+/** Quem chama este serviço: o tipo do sujeito sai do curso da aula (ver `requireLesson`). */
+export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'>
 export class LearningService {
   constructor(
     private readonly repository: LearningRepository,
@@ -57,11 +59,7 @@ export class LearningService {
    * (`legacyLessonFactKind`), como nos outros serviços antigos e no preenchimento da 0243; o
    * cabeçalho da sessão não decide (a prévia da equipe numa aula Kids grava como antes).
    */
-  private async requireLesson(
-    actor: Pick<LearningActor, 'userId' | 'accountId' | 'privileged'>,
-    lessonId: string,
-    signal?: AbortSignal,
-  ) {
+  private async requireLesson(actor: LearningServiceActor, lessonId: string, signal?: AbortSignal) {
     const owned = <Value>(operation: () => Promise<Value>) =>
       signal ? awaitWithSignal(operation, signal) : operation()
     const lesson = await owned(() => this.courses.findLessonWithContent(lessonId))
@@ -129,7 +127,7 @@ export class LearningService {
     }
   }
   async navigation(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -150,7 +148,7 @@ export class LearningService {
    * contexto que acompanha a dúvida. O roteamento da P1-14 decide o destino a partir daqui.
    */
   async helpOrigin(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -185,7 +183,7 @@ export class LearningService {
    * o pedido dela passa pelo roteamento (`/members/help-requests`, P1-14), que decide o destino.
    */
   async help(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -218,7 +216,7 @@ export class LearningService {
     return { threadId }
   }
   async save(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     blockId: string,
@@ -250,7 +248,7 @@ export class LearningService {
   }
 
   async attempt(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     blockId: string,
@@ -274,7 +272,7 @@ export class LearningService {
   }
   /** Ação da plataforma pelo caminho nativo; o `operationId` do cliente é o nonce (021/001). */
   async checkAction(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -289,7 +287,7 @@ export class LearningService {
   }
   /** O executor liga o contêiner da criança quando ela abre a parte (23/11/2026). */
   async warmProjectCheck(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,
@@ -306,7 +304,7 @@ export class LearningService {
     return this.sections.warmProjectCheck(owner, lesson, sectionId, revision)
   }
   async checkProject(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     lessonId: string,
     sectionId: string,
     revision: string,

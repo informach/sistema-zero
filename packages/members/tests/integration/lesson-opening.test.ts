@@ -189,8 +189,12 @@ describe('abertura conserva a navegação já guardada', () => {
         ?.positionSeconds,
     ).toBe(87)
     expect(
-      (await ctx.learningRepository.getProgress({ userId: randomUUID(), accountId }, lessonId))
-        .blocks,
+      (
+        await ctx.learningRepository.getProgress(
+          { userId: randomUUID(), subjectKind: 'learner_profile' as const, accountId },
+          lessonId,
+        )
+      ).blocks,
     ).toEqual([])
   })
   test('um registro de abertura atrasado não substitui uma parte mais recente', async () => {
@@ -220,14 +224,18 @@ describe('abertura conserva a navegação já guardada', () => {
     expect((await request(second.id)).status).toBe(200)
     expect((await request(first.id, true)).status).toBe(200)
     const saved = await ctx.learningRepository.getProgress(
-      { userId: user, accountId: user },
+      { userId: user, subjectKind: 'adult_account' as const, accountId: user },
       lessonId,
     )
     expect(saved.sectionId).toBe(second.id)
     expect((await request(first.id)).status).toBe(200)
     expect(
-      (await ctx.learningRepository.getProgress({ userId: user, accountId: user }, lessonId))
-        .sectionId,
+      (
+        await ctx.learningRepository.getProgress(
+          { userId: user, subjectKind: 'adult_account' as const, accountId: user },
+          lessonId,
+        )
+      ).sectionId,
     ).toBe(first.id)
   })
 })

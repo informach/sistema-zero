@@ -91,6 +91,7 @@ describe('Members HTTP — admin: linha do tempo de atividade', () => {
     await quizAttempts.save({
       id: randomUUID(),
       userId: A,
+      subjectKind: 'adult_account' as const,
       accountId: A,
       lessonId: lesson,
       blockId: studioBlock,
@@ -103,6 +104,7 @@ describe('Members HTTP — admin: linha do tempo de atividade', () => {
     await studioSubmissions.upsert({
       id: randomUUID(),
       userId: A,
+      subjectKind: 'adult_account' as const,
       accountId: A,
       blockId: studioBlock,
       lessonId: lesson,
@@ -114,6 +116,7 @@ describe('Members HTTP — admin: linha do tempo de atividade', () => {
     await studioSubmissions.upsert({
       id: randomUUID(),
       userId: A,
+      subjectKind: 'adult_account' as const,
       accountId: A,
       blockId: pintaBlock,
       lessonId: lesson,

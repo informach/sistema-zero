@@ -160,7 +160,13 @@ test.skipIf(!url)(
   },
 )
 function persist(
-  value: { userId: string; accountId: string; blockId: string; snapshot: { requestId: string } },
+  value: {
+    userId: string
+    accountId: string
+    subjectKind: 'adult_account' | 'learner_profile'
+    blockId: string
+    snapshot: { requestId: string }
+  },
   contentRevision = revision,
 ) {
   return new DrizzleStudioSubmissionRepository(get().db).upsert(

@@ -88,6 +88,7 @@ import {
 import { type MissionGoalType, weeklyPeriodKey } from '../../src/domain/gamification/missions'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
+import type { LessonFactKind } from '../../src/domain/learning/legacy-lesson-fact-kind'
 import type {
   AnalyticsRepository,
   CourseLessonCount,
@@ -1459,6 +1460,8 @@ export class InMemoryProgressRepository implements ProgressRepository {
     lessonId: string,
     courseId: string,
     now: Date,
+    // Jornada única: o tipo do sujeito; o fake guarda um fato por UUID, como a chave antiga.
+    _subjectKind?: LessonFactKind,
   ): Promise<boolean> {
     if (this.completions.some((c) => c.userId === userId && c.lessonId === lessonId)) return false
     this.completions.push({ userId, lessonId, courseId, completedAt: now })
@@ -1719,6 +1722,7 @@ export class InMemoryVideoPositionRepository implements VideoPositionRepository 
     courseId: string,
     positionSeconds: number,
     now: Date,
+    _subjectKind?: LessonFactKind,
   ): Promise<void> {
     const existing = this.rows.find((r) => r.userId === userId && r.lessonId === lessonId)
     if (existing) {
@@ -1729,7 +1733,11 @@ export class InMemoryVideoPositionRepository implements VideoPositionRepository 
     this.rows.push({ userId, lessonId, courseId, positionSeconds, updatedAt: now })
   }
 
-  async findPosition(userId: string, lessonId: string): Promise<number | null> {
+  async findPosition(
+    userId: string,
+    lessonId: string,
+    _subjectKind?: LessonFactKind,
+  ): Promise<number | null> {
     const row = this.rows.find((r) => r.userId === userId && r.lessonId === lessonId)
     return row?.positionSeconds ?? null
   }
@@ -3869,7 +3877,7 @@ export class InMemoryStudioUnlockRepository implements StudioUnlockRepository {
   readonly grants: { userId: string; audience: CourseAudience; grant: StudioBlockGrant }[] = []
 
   async freezeGrants(
-    owner: LearningOwner,
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBlockGrant[],
   ): Promise<void> {

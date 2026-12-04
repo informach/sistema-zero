@@ -101,14 +101,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('native material health projection', (
             await db.insert(lessonCompletions).values({
               id: randomUUID(),
               userId,
-              subjectKind: 'learner_profile',
+              subjectKind: 'learner_profile' as const,
               lessonId,
               courseId,
               completedAt: now,
             })
           await db.insert(lessonBlockProgress).values({
             userId,
-            subjectKind: 'learner_profile',
+            subjectKind: 'learner_profile' as const,
             accountId: creator,
             lessonId,
             blockId,
@@ -181,7 +181,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('native material health projection', (
         [archivedLesson, moduleLesson].map((lessonId) => ({
           id: randomUUID(),
           userId: randomUUID(),
-          subjectKind: 'learner_profile',
+          subjectKind: 'learner_profile' as const,
           lessonId,
           courseId,
           completedAt: now,
@@ -223,7 +223,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('native material health projection', (
       await db.insert(lessonCompletions).values({
         id: randomUUID(),
         userId: unbound,
-        subjectKind: 'learner_profile',
+        subjectKind: 'learner_profile' as const,
         lessonId,
         courseId,
         completedAt: now,

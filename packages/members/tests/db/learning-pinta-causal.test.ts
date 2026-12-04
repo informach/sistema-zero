@@ -284,8 +284,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Pinta causal nativo: SQL por sujeito'
     const owner = learningSubjectCoordinates(context.identity)
     await db.insert(learningPintaCausalObjects).values({
       id: randomUUID(),
-      subjectKind: context.identity.kind,
       ...owner,
+      subjectKind: context.identity.kind,
       audience: learningAudience(context.identity.kind),
       itemId: binding.itemId,
       objectKey: key,

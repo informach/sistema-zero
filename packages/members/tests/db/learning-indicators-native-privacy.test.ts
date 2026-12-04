@@ -119,7 +119,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         adults.map((userId) => ({
           id: randomUUID(),
           userId,
-          subjectKind: 'learner_profile',
+          subjectKind: 'learner_profile' as const,
           courseId: legacyCourse,
           ratingHalf: 2,
           createdAt: now,

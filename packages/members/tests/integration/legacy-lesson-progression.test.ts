@@ -130,7 +130,7 @@ describe('legacy lessons with two sections', () => {
     expect((await ctx.request(`/lessons/${ctx.lessonId}/complete`, 'POST')).status).toBe(200)
     expect(
       await ctx.learningRepository.getSectionProgress(
-        { userId: ctx.userId, accountId: ctx.userId },
+        { userId: ctx.userId, subjectKind: 'adult_account' as const, accountId: ctx.userId },
         ctx.lessonId,
       ),
     ).toEqual([])
@@ -141,6 +141,7 @@ describe('legacy lessons with two sections', () => {
     await ctx.studioSubmissions.upsert({
       id: randomUUID(),
       userId: ctx.userId,
+      subjectKind: 'adult_account' as const,
       accountId: ctx.userId,
       lessonId: ctx.lessonId,
       courseId: ctx.course.courseId,
@@ -158,6 +159,7 @@ describe('legacy lessons with two sections', () => {
     const ctx = setup()
     await ctx.learningRepository.saveProgress({
       userId: ctx.userId,
+      subjectKind: 'adult_account' as const,
       accountId: ctx.userId,
       lessonId: ctx.lessonId,
       progress: {

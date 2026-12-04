@@ -247,7 +247,7 @@ async function seed(kidsCreatorId?: string) {
       {
         id: randomUUID(),
         userId: accountId,
-        subjectKind: 'adult_account',
+        subjectKind: 'adult_account' as const,
         lessonId: kidsLesson,
         courseId: kidsCourse,
         completedAt: now,
@@ -255,7 +255,7 @@ async function seed(kidsCreatorId?: string) {
       {
         id: randomUUID(),
         userId: accountId,
-        subjectKind: 'adult_account',
+        subjectKind: 'adult_account' as const,
         lessonId: adultLesson,
         courseId: adultCourse,
         completedAt: now,
@@ -289,8 +289,18 @@ async function seed(kidsCreatorId?: string) {
   await db()
     .insert(learningPreferences)
     .values([
-      { subjectKind: 'adult_account', subjectId: accountId, palette: 'blue', updatedAt: now },
-      { subjectKind: 'learner_profile', subjectId: accountId, palette: 'pink', updatedAt: now },
+      {
+        subjectKind: 'adult_account' as const,
+        subjectId: accountId,
+        palette: 'blue',
+        updatedAt: now,
+      },
+      {
+        subjectKind: 'learner_profile' as const,
+        subjectId: accountId,
+        palette: 'pink',
+        updatedAt: now,
+      },
     ])
   await db()
     .insert(learningLessonSubjects)
@@ -298,14 +308,14 @@ async function seed(kidsCreatorId?: string) {
       {
         subjectId: accountId,
         lessonId: kidsLesson,
-        subjectKind: 'learner_profile',
+        subjectKind: 'learner_profile' as const,
         creatorAccountSnapshotId: kidsCreatorId ?? accountId,
         createdAt: now,
       },
       {
         subjectId: accountId,
         lessonId: adultLesson,
-        subjectKind: 'adult_account',
+        subjectKind: 'adult_account' as const,
         creatorAccountSnapshotId: accountId,
         createdAt: now,
       },
@@ -881,23 +891,27 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         createdAt: now,
         updatedAt: now,
       })
-      await db().insert(lessonCompletions).values({
-        id: randomUUID(),
-        userId: s.accountId,
-        subjectKind: 'adult_account',
-        lessonId: legacyLesson,
-        courseId: s.kidsCourse,
-        completedAt: now,
-      })
-      await db().insert(courseRatings).values({
-        id: randomUUID(),
-        userId: s.accountId,
-        subjectKind: 'adult_account',
-        courseId: s.kidsCourse,
-        ratingHalf: 10,
-        createdAt: now,
-        updatedAt: now,
-      })
+      await db()
+        .insert(lessonCompletions)
+        .values({
+          id: randomUUID(),
+          userId: s.accountId,
+          subjectKind: 'adult_account' as const,
+          lessonId: legacyLesson,
+          courseId: s.kidsCourse,
+          completedAt: now,
+        })
+      await db()
+        .insert(courseRatings)
+        .values({
+          id: randomUUID(),
+          userId: s.accountId,
+          subjectKind: 'adult_account' as const,
+          courseId: s.kidsCourse,
+          ratingHalf: 10,
+          createdAt: now,
+          updatedAt: now,
+        })
       const certificate = (courseId: string) => ({
         id: randomUUID(),
         userId: s.accountId,
@@ -961,7 +975,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           [s.accountId, foreign, null].map((accountId) => ({
             id: randomUUID(),
             userId: s.accountId,
-            subjectKind: 'adult_account',
+            subjectKind: 'adult_account' as const,
             accountId,
             lessonId: s.adultLesson,
             kind: 'platform_action' as const,
@@ -975,32 +989,36 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .values(
           [s.accountId, foreign].map((accountId) => ({
             userId: s.accountId,
-            subjectKind: 'adult_account',
+            subjectKind: 'adult_account' as const,
             accountId,
             lessonId: s.adultLesson,
             sectionId: randomUUID(),
             revision: 'r1',
           })),
         )
-      await db().insert(lessonEvidence).values({
-        id: randomUUID(),
-        userId: s.accountId,
-        subjectKind: 'adult_account',
-        accountId: foreign,
-        lessonId: s.kidsLesson,
-        kind: 'platform_action',
-        revision: 'r1',
-        payload: {},
-        createdAt: now,
-      })
-      await db().insert(lessonSectionProgress).values({
-        userId: s.accountId,
-        subjectKind: 'adult_account',
-        accountId: foreign,
-        lessonId: s.kidsLesson,
-        sectionId: randomUUID(),
-        revision: 'r1',
-      })
+      await db()
+        .insert(lessonEvidence)
+        .values({
+          id: randomUUID(),
+          userId: s.accountId,
+          subjectKind: 'adult_account' as const,
+          accountId: foreign,
+          lessonId: s.kidsLesson,
+          kind: 'platform_action',
+          revision: 'r1',
+          payload: {},
+          createdAt: now,
+        })
+      await db()
+        .insert(lessonSectionProgress)
+        .values({
+          userId: s.accountId,
+          subjectKind: 'adult_account' as const,
+          accountId: foreign,
+          lessonId: s.kidsLesson,
+          sectionId: randomUUID(),
+          revision: 'r1',
+        })
       const receipt = await service(({ operationId }) =>
         Response.json(purposeFor(operationId, s.accountId)),
       ).purge({
