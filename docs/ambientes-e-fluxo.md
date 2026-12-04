@@ -45,6 +45,34 @@ Regras práticas:
   ⚠️ As suítes passam **sem nenhum `.env`** (fakes; `tests/db` do auth se auto-pulam
   sem banco) — teste novo não pode depender de env local.
 
+## Preservação das funcionalidades existentes em toda promoção
+
+Toda promoção de funcionalidade ou correção deve comprovar que os fluxos existentes continuam
+funcionando. Esta exigência vale para todas as entregas, inclusive hotfixes. CI verde, build pronto
+e healthcheck aprovado são necessários, mas não substituem a verificação dos fluxos do produto.
+
+Antes da implantação, registrar no plano da entrega:
+
+1. O SHA candidato, os serviços que serão implantados, as dependências compartilhadas alteradas
+   e os fluxos existentes que podem ser afetados. Preservar os commits de outras frentes já em
+   produção e integrar o código também em staging.
+2. As evidências de regressão da candidata exata. Para mudanças nos editores, armazenamento,
+   aulas ou publicação de projetos, conferir abrir trabalho anterior, editar, salvar, reabrir,
+   continuar entre aulas e partes, enviar e compartilhar, preservando código, blocos e materiais.
+   Incluir troca de perfil e conflitos entre abas quando a mudança atravessar essas fronteiras.
+3. O resultado dos testes automatizados e da conferência funcional em staging, com dados de teste
+   e versões anteriores representativas. Uma falha não resolvida em fluxo afetado bloqueia a
+   promoção; não remover testes nem enfraquecer validações para liberar a candidata.
+4. A recuperação prevista para código e dados. Preservar o estado anterior antes de reparos e
+   distinguir rollback de aplicativo da recuperação de trabalhos de alunos: um não desfaz o outro.
+5. A conferência após a implantação, no artefato realmente publicado, e o acompanhamento de erros.
+   Só declarar a entrega concluída depois dessa conferência; registrar qualquer limite pendente.
+
+Builds, suítes de testes, processamento de mídia e outras operações pesadas rodam nos workflows
+do GitHub ou nos serviços remotos apropriados. A máquina local fica com edição, consultas
+limitadas e conferências leves. Nenhum conjunto de testes prova ausência absoluta de falhas;
+o registro deve indicar o que foi exercitado e a evidência obtida, sem prometer risco zero.
+
 ## Ambientes no Railway (projeto `sistema-zero`)
 
 Dois environments, **Postgres separado em cada um** (1 schema por serviço em ambos):
@@ -240,6 +268,21 @@ mesmos valores do `community-kids` do staging (ver `.railway/variables.ts`). O C
 dele depois que o id do serviço entra no mapa `SVC_ID` de `ci.yml`. O serviço é criado antes do
 merge que o declara (o gate do staging recusa criar), na ordem do
 `packages/palco-gravacao/README.md`.
+
+### Instituições (só no staging, por enquanto)
+
+`institutions` (28/11/2026, porta 3016, schema `institutions`) segue o mesmo caminho: definição em
+`.railway/staging-services/institutions.json`, variáveis do serviço em `.railway/variables.ts` e as
+do gateway (`INSTITUTIONS_URL`, `INSTITUTIONS_INTERNAL_TOKEN`) só na lista do staging. A produção
+não ganha o serviço nem as variáveis, e o gateway sem `INSTITUTIONS_URL` fica como era. Ordem: criar
+o serviço no painel do staging (repositório na branch `staging`, sem diretório raiz) com as
+variáveis listadas, criar as duas variáveis no `api-gateway` do staging e a variável de repositório
+`RAILWAY_INSTITUTIONS_SERVICE_ID` com o id do serviço, e só então integrar o commit que o declara.
+Desde o lote 11 (28/11/2026) o serviço também chama a borda como consumidor HMAC `institutions`
+(vínculos no auth e e-mail do convite): `GATEWAY_URL`, `INSTITUTIONS_HMAC_SECRET` e `COMMUNITY_URL`
+no serviço, e `INSTITUTIONS_HMAC_SECRET` (o mesmo valor) no `api-gateway` do staging, criadas antes
+do push.
+Com a variável de repositório vazia, o CI não faz deploy do serviço.
 
 ## Custo do staging
 
