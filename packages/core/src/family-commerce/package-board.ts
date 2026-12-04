@@ -48,3 +48,24 @@ export type FamilyPackagePlan = 'mensal' | 'anual'
 export function isFamilyPackagePlan(value: unknown): value is FamilyPackagePlan {
   return value === 'mensal' || value === 'anual'
 }
+
+/**
+ * Os códigos das ofertas do pacote no Catalog, por condição: a base da família e a criança extra.
+ * A tabela comercial do Catalog (`pricing-table.ts`) gera as ofertas com estes códigos, e o funil
+ * os procura pelo slug de `familyOfferSlug` para cotar a assinatura pela conta. Nunca vêm do
+ * navegador.
+ */
+export const FAMILY_PACKAGE_OFFER_CODES: Readonly<
+  Record<FamilyPackagePlan, Readonly<{ base: string; extra: string }>>
+> = Object.freeze({
+  mensal: Object.freeze({ base: 'familia-completa-mensal-v2', extra: 'perfil-extra-mensal-v2' }),
+  anual: Object.freeze({
+    base: 'familia-completa-12-meses-v2',
+    extra: 'perfil-extra-12-meses-v2',
+  }),
+})
+
+/** O slug público da oferta familiar V2 no Catalog, o mesmo que a preparação grava. */
+export function familyOfferSlug(code: string): string {
+  return `family-v2-${code.replaceAll('_', '-')}`
+}

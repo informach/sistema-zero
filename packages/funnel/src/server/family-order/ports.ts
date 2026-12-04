@@ -130,6 +130,26 @@ export interface CatalogQuotes {
     input: Readonly<{ checkoutContextId: string; orderId: string; coverage: FamilyQuoteCoverage }>,
   ): Promise<FamilyPricingQuote>
 }
+/** A assinatura pela conta ainda fechada (venda desligada, oferta não publicada ou fora do ar). */
+export const FAMILY_PACKAGE_UNAVAILABLE = 'A assinatura da família ainda não está disponível.'
+
+/**
+ * O pacote da família no Catalog (proposta Família): o id de cada oferta pelo código do pacote
+ * (`FAMILY_PACKAGE_OFFER_CODES` do core, nunca vindo do navegador) e a cotação nova. Oferta ainda
+ * não publicada ou fora do ar = `FamilyOrderConflictError`; Catalog fora = indisponível.
+ */
+export interface FamilyPackageCatalog {
+  /** O id da oferta ATIVA com esse código (um de `FAMILY_PACKAGE_OFFER_CODES`). */
+  offerId(code: string): Promise<string>
+  quote(
+    input: Readonly<{
+      quoteId: string
+      checkoutContextId: string
+      items: readonly Readonly<{ offerId: string; quantity: number }>[]
+      coverage: FamilyQuoteCoverage
+    }>,
+  ): Promise<FamilyPricingQuote>
+}
 /** Pagador como o Payments exige (endereço completo: é obrigatório na assinatura de cartão). */
 export type PayerData = Readonly<{
   name: string

@@ -14,6 +14,7 @@ const NOW = new Date('2026-12-04T12:00:00.000Z')
 const nowSeconds = Math.floor(NOW.getTime() / 1000)
 type Riders = Parameters<typeof familyAccountActions>[0]['riders']
 type CourseCredit = Parameters<typeof familyAccountActions>[0]['courseCredit']
+type Subscribe = Parameters<typeof familyAccountActions>[0]['subscribe']
 
 const accountId = randomUUID()
 const regular = (authTime: number | null = nowSeconds - 60): Record<string, string> => ({
@@ -30,6 +31,7 @@ function call(
   riders: Partial<Riders> = {},
   body: unknown = {},
   courseCredit: Partial<CourseCredit> = {},
+  subscribe: Partial<Subscribe> = {},
 ) {
   return handleFamilyAccountAction(
     new Request(`http://funnel.test/api/internal/family-account/${action}`, {
@@ -43,6 +45,7 @@ function call(
       actions: familyAccountActions({
         riders: riders as Riders,
         courseCredit: courseCredit as CourseCredit,
+        subscribe: subscribe as Subscribe,
       }),
       clock: () => NOW,
     },
@@ -220,5 +223,28 @@ describe('porta da conta: autorização do crédito do curso (passo 7)', () => {
   test('nome de ação herdado do objeto não vira ação', async () => {
     for (const action of ['toString', 'constructor', '__proto__', 'hasOwnProperty'])
       expect((await call(action, regular())).status).toBe(404)
+  })
+})
+
+describe('porta da conta: cotação da assinatura', () => {
+  test('cota sem pedir login recente; o corpo segue com a conta da sessão', async () => {
+    const seen: string[] = []
+    const subscribe: Partial<Subscribe> = {
+      async quoteForAccount(id, body) {
+        seen.push(`${id}:${JSON.stringify(body)}`)
+        return { quoteId: 'q' } as never
+      },
+    }
+    const response = await call(
+      'subscribe-quote',
+      regular(1),
+      {},
+      { plano: 'anual', extras: 1 },
+      {},
+      subscribe,
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual([`${accountId}:${JSON.stringify({ plano: 'anual', extras: 1 })}`])
   })
 })

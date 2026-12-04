@@ -34,7 +34,10 @@ Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS
   extra"). Nomes neutros enquanto a marca é decidida: "Assinatura familiar" e "Criança extra".
   Bibliotecas selecionadas geram `biblioteca-<uuid>-{mensal,12-meses}-v2` (avulsas para quem não
   assina). Os avulsos de jogo e criação livre não são mais gerados; os códigos `-v1` e
-  documentos antigos continuam legíveis (`FamilyDraftOfferSchema` aceita 6 meses).
+  documentos antigos continuam legíveis (`FamilyDraftOfferSchema` aceita 6 meses). Os códigos
+  das quatro gerais vêm de `FAMILY_PACKAGE_OFFER_CODES` do Core e o slug da preparação, de
+  `familyOfferSlug` (o funil procura a oferta por ele para a assinatura pela conta); teste "os
+  códigos do pacote no Core…" em `tests/family-pricing-source.test.ts`.
 - **Schema da fonte:** `family_package`, `extra_profile` (`max_per_family` 3, termo
   `co_termed_prorata_by_days`), `standalone_course_credit`, `pause_reminder_days` [30, 60],
   `grace` (7 dias, tentativas D0/D3/D7), `referral_bonus`, `withdrawal_days` 7. Os blocos

@@ -130,6 +130,18 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
       maxBodyBytes: 2048,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
     })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/subscribe-quote', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-subscribe-quote',
+    authorize: { statuses: ['active'] },
+    maxBodyBytes: 2048,
+    rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 20_000,
+  })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/subscribe-quote', 'v1')?.route.audit,
+  ).toBeUndefined()
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

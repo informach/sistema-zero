@@ -2,6 +2,7 @@ import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
 import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
+import { type AccountSubscribe, createAccountSubscribe } from './account-subscribe'
 import { createAnnualNoticeStore } from './annual-notice-store'
 import {
   createAnnualRenewalNotices,
@@ -17,6 +18,7 @@ import {
   gatewayCourseCreditFacts,
   gatewayCredits,
   gatewayFamilyAuthority,
+  gatewayFamilyPackageCatalog,
   gatewayLibraryDirectory,
   gatewayMembersDelivery,
   gatewayPartialRefunds,
@@ -33,6 +35,7 @@ let service: FamilyOrderService | undefined
 let earlyExits: EarlyExits | undefined
 let recurringRiders: RecurringRiders | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
+let accountSubscribe: AccountSubscribe | undefined
 let started = false
 
 /**
@@ -108,6 +111,22 @@ export function familyAccountCourseCredit(
     orders: familyOrderService(db, gateway, log),
   })
   return accountCourseCredit
+}
+
+/** Assinatura do pacote pela conta do Família (cotação; o pedido usa o mesmo serviço). */
+export function familyAccountSubscribe(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+  options: Readonly<{ enabled: boolean }>,
+): AccountSubscribe {
+  accountSubscribe ??= createAccountSubscribe({
+    family: gatewayFamilyAuthority(gateway),
+    catalog: gatewayFamilyPackageCatalog(gateway),
+    orders: familyOrderService(db, gateway, log),
+    enabled: options.enabled,
+  })
+  return accountSubscribe
 }
 
 /**

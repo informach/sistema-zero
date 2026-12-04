@@ -21,6 +21,14 @@ coterminal como `[fundedAt, endsAt]`.
 crianças, até 3 extras a R$ 49,90 / R$ 539, o que inclui e oficinas à parte) e
 `isFamilyPackagePlan`. É o que as páginas de venda MOSTRAM; a cobrança é a cotação do Catalog. O
 teste do Catalog (`family-pricing-eligibility.test.ts`) prova que bate com a tabela oficial.
+`FAMILY_PACKAGE_OFFER_CODES` (base e criança extra por condição) e `familyOfferSlug(código)`
+(`family-v2-<código>`) são a fonte única dos códigos: a tabela do Catalog gera as ofertas com eles,
+a preparação grava o slug e o funil procura a oferta por ele (`family-pricing-source.test.ts` do
+Catalog confere). Assinatura pela conta (`commerce/family-order.ts`):
+`FamilyAccountSubscribeQuoteRequestSchema` (`{plano, extras: 0..FAMILY_EXTRA_PROFILES_MAX}`) e
+`FamilyAccountSubscribeQuoteViewSchema` (cotação, componentes `base`/`extra` com termos e meios,
+total, meios comuns e crédito do curso com `owner: 'self'|'other'`), estritos.
+`FAMILY_COURSE_CREDIT_REFUSALS` é a lista dos motivos (o tipo `FamilyCourseCreditRefusal` sai dela).
 
 ## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)
 
