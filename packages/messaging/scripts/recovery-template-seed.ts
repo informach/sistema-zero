@@ -1,7 +1,6 @@
 import type { TemplateRepository } from '../src/domain/ports/template-repository.port'
 import { type CreateTemplateInput, Template } from '../src/domain/template/template.aggregate'
 
-// Kids, adulto e a família (carência da assinatura familiar, proposta Família 04/12/2026).
 const keys = ['kids', 'adult', 'family'].flatMap((audience) =>
   ['initial', 'reminder', 'recovered', 'canceled'].map(
     (purpose) => `recovery-${audience}-${purpose}`,
@@ -20,7 +19,7 @@ function matches(item: Template, seed: Seed): boolean {
   )
 }
 
-/** Only the twelve recovery models; unrelated templates and sender settings remain untouched. */
+/** Somente os modelos de regularização conhecidos; preserva outros modelos e remetentes. */
 export async function seedRecoveryTemplates(
   repository: Repository,
   catalog: Seed[],

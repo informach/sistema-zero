@@ -19,6 +19,14 @@ const object = (value) => value !== null && typeof value === 'object' && !Array.
 const withoutPaths = (build) =>
   Object.fromEntries(Object.entries(build).filter(([key]) => !pathFields.includes(key)))
 
+// A CLI projeta `after` sobre o manifesto: omite campos remotos não gerenciados.
+// O patch parcial preserva esses campos. Todo campo declarado no destino ou no
+// manifesto continua precisando ser idêntico; nenhuma remoção é enviada.
+const unchangedManagedBuild = (before, after, approved) =>
+  [...new Set([...Object.keys(after), ...Object.keys(approved)])]
+    .filter((key) => !pathFields.includes(key))
+    .every((key) => same(before[key], after[key]))
+
 function approvedBuild(address) {
   if (!Object.hasOwn(serviceIds, address)) throw new Error('Consumidor de build desconhecido')
   const name = address.slice('service.'.length)
@@ -46,6 +54,7 @@ export function buildPathsPatch(plan, config, tree) {
     if (!id && !['service.auth', 'service.members'].includes(change.address)) continue
     const before = change.before
     const after = change.after
+    const approved = id ? approvedBuild(change.address) : undefined
     if (
       !id ||
       change.field !== 'build' ||
@@ -57,14 +66,15 @@ export function buildPathsPatch(plan, config, tree) {
       !Array.isArray(before.watchPatterns) ||
       !Array.isArray(after.watchPatterns) ||
       !after.watchPatterns.every((pattern) => typeof pattern === 'string') ||
-      !same(withoutPaths(before), withoutPaths(after)) ||
+      !unchangedManagedBuild(before, after, approved) ||
+      !object(config.services?.[id]?.build) ||
+      !same(withoutPaths(config.services[id].build), withoutPaths(before)) ||
       !same(config.services?.[id]?.build?.watchPatterns, before.watchPatterns) ||
       config.services?.[id]?.build?.builder !== before.builder ||
       config.services?.[id]?.build?.dockerfilePath !== before.dockerfilePath ||
       services[id]
     )
       throw new Error('Plano de caminhos não é exclusivo, conhecido ou atual')
-    const approved = approvedBuild(change.address)
     const changed = pathFields.filter((field) => !same(before[field], after[field]))
     if (
       !changed.length ||
@@ -106,7 +116,10 @@ export async function reconcileBuildPaths(plan, config, tree, ports) {
   for (const serviceId of ids) {
     const address = Object.keys(serviceIds).find((key) => serviceIds[key] === serviceId)
     const approved = approvedBuild(address)
+    const before = plan.changeSet.changes.find((change) => change.address === address).before
     if (
+      !object(actual.services?.[serviceId]?.build) ||
+      !same(withoutPaths(actual.services[serviceId].build), withoutPaths(before)) ||
       !['builder', ...pathFields].every((field) =>
         same(actual.services?.[serviceId]?.build?.[field], approved[field]),
       )
