@@ -358,7 +358,7 @@ node() {
     echo "CHECK-$checks"
     if [ "$checks" -eq 1 ] && [[ "$CASE" == first-* ]]; then return 1; fi
     if [ "$checks" -eq 2 ] && [[ "$CASE" == second-* ]]; then return 1; fi
-  elif [ "$1" = scripts/ci/staging-watch-paths.mjs ]; then echo POST-WATCH;
+  elif [ "$1" = scripts/ci/staging-build-paths.mjs ]; then echo POST-WATCH;
   elif [ "$1" = scripts/ci/railway-config.mjs ] && [ "$2" = apply ]; then echo POST-APPLY;
   elif [ "$1" = scripts/ci/railway-config.mjs ] || [ "$1" = scripts/ci/kids-journey-rollout.mjs ]; then echo READ-PLAN;
   else return 1; fi

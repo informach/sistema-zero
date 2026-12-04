@@ -2411,6 +2411,37 @@ Novo avanço `885da5f84` (uma base por família no pedido) foi incorporado por f
 sem interseção com este delta Admin. Tipos 5/5, interfaces e SQL 9/9 de `0260fbbdf` passaram;
 isso não qualifica automaticamente o delta financeiro posterior ou a nova correção de UI.
 
+### Qualificação da coordenação — caminhos de build do Família (04/12/2026)
+
+O CI completo `47354101427` de `d53658e92` aprovou os 17 jobs de validação. Só o deploy
+`145152340647` falhou: o plano real tem uma alteração `community.build`, com Dockerfile
+Community → Família e watch patterns correspondentes. O helper anterior recusava a troca
+de Dockerfile. A falha aconteceu antes do PATCH de caminhos e do rollout de aplicativos.
+
+A coordenação assume `scripts/ci/staging-build-paths.{mjs,test.ts}` (renomeados de
+`staging-watch-paths`), sua chamada em `ci.yml` e o stub de integração. A regra agora aceita
+apenas os dois caminhos iguais ao manifesto `.railway/services/<nome>.json` do tree pinado;
+todos os outros campos before/after devem permanecer iguais. IDs fixos, builder intacto,
+ambiente staging, base fresca, patch único `skipDeploys: true` e confirmação após ACK dos
+dois caminhos e builder. Nada de source, segredos, comandos ou deploys nesta preparação.
+Leitura fresca continua sem CAS contra um escritor externo no intervalo GET/POST.
+
+RED com o plano real reproduzido; GREEN 13 testes/44 verificações do helper, mais 22/144
+do shell do workflow. Preservadas as recusas anteriores; acrescentadas provas de destino
+não aprovado, campo escondido, Dockerfile isolado, base concorrente e readback divergente.
+Biome, Node, YAML e diff limpos; revisão independente sem achado material. O helper tem
+teste antecipado no primeiro grupo de tipos, mantendo a bateria global. Nenhuma mutação
+manual no Railway ou cancelamento do CI saudável de `37be316c9`.
+
+A staging local incorporou até `37be316c9`; os tipos e SQL dedicados dessa fonte passaram
+5/5 e 9/9. J4a/J4b e as etapas comerciais externas continuam sem aceite integral por
+esta revisão do Admin. O sucesso do CI de d536 não é prova das migrations posteriores.
+
+Antes de publicar C12, novo fast-forward incorporou `3b2808542`/`0e7e812f3`, com a
+expansão J2b-1 de chaves tipadas (Members 0252/0253) e sua correção de teste. Não houve
+interseção com os scripts de preparação. Os 13 testes/44 verificações do reconciliador
+foram repetidos depois do avanço. Nenhuma aceitação dessas migrations pelo CI anterior.
+
 ### Jornada única — lotes entregues na staging até a J4b (04/12/2026, sessão externa)
 
 Entregues para revisão, sem aceite, cada um com Biome, testes focados e a revisão de código do
