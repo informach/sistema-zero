@@ -71,6 +71,20 @@ async function pair(overrides: Partial<BridgeHostSink> = {}) {
 const move: BridgeIntent = { action: 'move', values: [1, 0] }
 const collect: BridgeIntent = { action: 'collect', values: [20, 0, 1, 0] }
 
+test('descartar a apresentação revoga o canal sem anunciar uma saída voluntária da sala', async () => {
+  const p = await pair()
+  try {
+    p.sandbox.dispose()
+    expect(await p.sandbox.closed).toBe('disposed')
+    expect(await p.host.closed).toBe('disposed')
+    await p.host.close()
+    expect(p.leaves).toEqual(['disposed'])
+    expect(p.sandbox.bridge.sendInput(move)).toBe(false)
+  } finally {
+    await p.dispose()
+  }
+})
+
 test('porta real encaminha só intenções limitadas e confirma encaminhamento, não vitória', async () => {
   const p = await pair()
   try {

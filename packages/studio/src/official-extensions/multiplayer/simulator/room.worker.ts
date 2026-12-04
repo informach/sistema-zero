@@ -131,6 +131,32 @@ function snapshot(): RoomSnapshot | null {
   return { stats, views }
 }
 
+/** Validate at the mutation boundary, not against a page snapshot while reset is in flight. */
+function requireParticipation(slot: number, participation: unknown) {
+  if (participation === undefined) return // The trusted panel's global room controls.
+  const active = room
+  if (
+    !active ||
+    !participation ||
+    typeof participation !== 'object' ||
+    Array.isArray(participation) ||
+    Object.keys(participation).length !== 2 ||
+    !('generation' in participation) ||
+    !('seatEpoch' in participation) ||
+    typeof participation.generation !== 'number' ||
+    typeof participation.seatEpoch !== 'number' ||
+    !Number.isInteger(participation.generation) ||
+    !Number.isInteger(participation.seatEpoch) ||
+    participation.generation < 1 ||
+    participation.generation > 0xffffffff ||
+    participation.seatEpoch < 1 ||
+    participation.seatEpoch > 0xffffffff ||
+    participation.generation !== active.stats().generation ||
+    participation.seatEpoch !== active.view(slot).current().seatEpoch
+  )
+    throw new LocalRoomError('STALE_VIEW', 'Esta execução pertence a outra participação.')
+}
+
 async function handle(request: RoomRequest): Promise<string | undefined> {
   if (request.method === 'open') {
     if (room) throw new LocalRoomError('WRONG_STATUS', 'A sala deste Worker já foi aberta.')
@@ -150,6 +176,7 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
     case 'join':
       return void (await room.join(request.slot))
     case 'leave':
+      requireParticipation(request.slot, request.participation)
       return void (await room.leave(request.slot))
     case 'start':
       return void (await room.start())
@@ -166,8 +193,10 @@ async function handle(request: RoomRequest): Promise<string | undefined> {
     case 'network':
       return void room.injectNetwork(request.profile, request.slot)
     case 'input':
+      requireParticipation(request.slot, request.participation)
       return void room.view(request.slot).sendInput(request.input)
     case 'action':
+      requireParticipation(request.slot, request.participation)
       return room.view(request.slot).sendAction(request.request)
   }
 }

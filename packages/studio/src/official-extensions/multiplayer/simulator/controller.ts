@@ -699,7 +699,10 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       subscribeConfirmations(listener, onClose) {
         const seat = seatFor(slot, gen, binding)
         if (!seat.prediction || seat.needsResync || seat.connecting)
-          throw new LocalRoomError('WRONG_STATUS', 'Aguarde a confirmação atual da partida antes de abrir esta execução.')
+          throw new LocalRoomError(
+            'WRONG_STATUS',
+            'Aguarde a confirmação atual da partida antes de abrir esta execução.',
+          )
         if (
           typeof listener !== 'function' ||
           typeof onClose !== 'function' ||

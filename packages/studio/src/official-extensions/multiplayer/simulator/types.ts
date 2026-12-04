@@ -73,6 +73,12 @@ export interface LocalRoomConfig {
 /** Teto do diário de frames guardado; acima disso os mais antigos saem e `truncated` liga. */
 export const JOURNAL_LIMIT = 20_000
 
+/** Owner-captured participation. The Worker checks both fields before any execution command. */
+export interface LocalRoomParticipation {
+  readonly generation: number
+  readonly seatEpoch: number
+}
+
 export type LocalRoomStatus = 'lobby' | 'running' | 'paused' | 'failed' | 'disposed'
 
 export type LocalRoomErrorCode =

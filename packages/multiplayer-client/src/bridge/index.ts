@@ -10,8 +10,10 @@ export {
 } from './endpoint'
 export {
   type BridgeCloseReason,
+  type BridgeCodec,
   type BridgeContext,
   type BridgeIntent,
   BridgeProtocolError,
   captureBridgeContext,
+  createBridgeCodec,
 } from './protocol'
