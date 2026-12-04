@@ -7,7 +7,25 @@
  * receita do documento. Por instância, no molde do `editorHistory`: dois Estúdios na mesma página
  * não rodam o jogo um do outro.
  */
+import type { LocalMultiplayerExecution } from '../official-extensions/multiplayer/bridge/localExecution'
+import type { Game2dMultiplayerPreludeData } from '../official-extensions/multiplayer/preview/game2dBootstrap'
+
+/** Parent-owned preparation of the exact saved snapshot. No session is saved in the project. */
+export interface MultiplayerPreviewDocumentRequest {
+  readonly signal: AbortSignal
+  prepare(
+    snapshot: unknown,
+    signal: AbortSignal,
+  ): Promise<{
+    readonly execution: LocalMultiplayerExecution
+    readonly declarationRules: unknown
+    readonly appearance: Game2dMultiplayerPreludeData['appearance']
+    readonly controls: Game2dMultiplayerPreludeData['controls']
+  }>
+}
+
 export interface PreviewDocumentRequest {
+  readonly multiplayer?: MultiplayerPreviewDocumentRequest
   /** O script da criança como vai ao documento (o leitor das variáveis entra aqui). */
   transformScript: (source: string) => string
   /** Scripts confiáveis a mais, depois dos motores (o piloto do teste). */
@@ -26,7 +44,9 @@ export interface PreviewDocumentRequest {
  * (os materiais ou os motores ainda chegando, ou quem olha não pode rodar o jogo) e `unsaved`
  * quando o projeto não pôde ser gravado antes (a regra do Rodar: só roda o que está gravado).
  */
-export type PreviewDocumentResult = { document: string } | { unavailable: 'loading' | 'unsaved' }
+export type PreviewDocumentResult =
+  | { document: string; execution?: LocalMultiplayerExecution }
+  | { unavailable: 'loading' | 'unsaved' }
 
 /**
  * Prepara como o Rodar (descarrega o que o editor ainda segura e grava o projeto) e monta o

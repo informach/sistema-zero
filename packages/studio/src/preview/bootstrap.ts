@@ -6,6 +6,7 @@ import { buildAssetsRuntime } from './assetsBridge'
 import { buildAudioRuntime } from './audioBridge'
 import { buildPreviewCSPMetaTag, type PreviewSecurityProfile } from './csp'
 import { rewriteCssAssetUrls } from './cssAssets'
+import { type PreparedPreviewPrelude, readPreviewPrelude } from './executionPrelude'
 import { prepareHtmlEventHandlers } from './htmlEventHandlers'
 import { buildInputBridgeRuntime } from './inputBridge'
 import { buildInterceptorScript } from './interceptors'
@@ -32,6 +33,8 @@ export interface BuildPreviewDocInput {
   js: string
   /** Scripts adicionais (ex.: runtimes de extensões oficiais instaladas). */
   extensionScripts?: string[]
+  /** Execution-owned packaging, prepared in memory; never read from the project document. */
+  executionPrelude?: PreparedPreviewPrelude
   /** Trusted opt-in diagnostics; initialized before extensions and any student HTML. */
   runtimeInspection?: boolean
   /** Arquivos extras criados pelo aluno (Fase 3). */
@@ -151,6 +154,11 @@ export function buildPreviewDoc(input: BuildPreviewDocInput): string {
   // module para enxergar o global. (Caso comum sem isso: o script clássico do
   // aluno roda durante o parse, antes do module da extensão → SZGame3D undefined.)
   const needsModules = Object.keys(input.extensionImports ?? {}).length > 0
+  // A blocking classic data script runs the official bootstrap/engine before any author HTML,
+  // including when the project's own imports require deferred modules. No author source wraps.
+  const executionPreludeTag = input.executionPrelude
+    ? `${scriptTag('', { src: authorizeDataScript(readPreviewPrelude(input.executionPrelude)).url })}\n`
+    : ''
   const extScripts = (input.extensionScripts ?? [])
     .map((s) => trustedScriptTag(s, needsModules ? { type: 'module' } : {}))
     .join('\n')
@@ -402,7 +410,7 @@ ${assetsBridgeTag}
 ${gameUiFontTag}
 ${runtimeInspectorsTag}
 ${importmapTag}
-${extScripts}
+${executionPreludeTag}${extScripts}
 ${styleTag}
 ${extraCss}
 ${headInner}

@@ -1,0 +1,53 @@
+/** Real Classic recipe, kernel-produced initial view and opaque browser document. */
+import { authoringFixture } from '../../../../multiplayer-client/tests/support/authoring-fixture'
+import { extensionBootstrapContext } from '../../../src/extensions/runtime'
+import { DEFAULT_GAME_UI_FONT } from '../../../src/official-extensions/gameUiFonts/catalog'
+import { prepareGame2dMultiplayerResources } from '../../../src/official-extensions/multiplayer/preview/game2dPrelude'
+import { simulatorControls } from '../../../src/official-extensions/multiplayer/simulator/rulesControls'
+import {
+  buildJavaScriptClassicDocument,
+  loadJavaScriptClassicResources,
+} from '../../../src/runtime/javascript/classicDocument'
+
+const port = Number(process.env.MULTIPLAYER_PRELUDE_PORT ?? 5238)
+const origin = `http://127.0.0.1:${port}`
+const data = await authoringFixture()
+const controls = simulatorControls(data.rules)
+const ids = ['game-2d', 'multiplayer']
+const ordinary = await loadJavaScriptClassicResources(
+  ids,
+  DEFAULT_GAME_UI_FONT,
+  extensionBootstrapContext({ js: 'SZGame2D.setupStage(480,360);' }),
+)
+const resources = prepareGame2dMultiplayerResources(ordinary, ids, {
+  parentOrigin: origin,
+  context: data.context,
+  rules: data.rules,
+  declarationRules: data.rules,
+  initial: data.initial,
+  appearance: data.rules.entities.map(() => ({ w: 16, h: 16, color: '#38bdf8' })),
+  controls: { movement: controls.movement, buttons: controls.buttons.slice(0, 2) },
+})
+const document = buildJavaScriptClassicDocument({
+  html: '<!doctype html><html><head><title>Partida de teste</title><script>window.HEAD_SDK = typeof mp;</script></head><body><canvas id="tela"></canvas><button onclick="return authorGlobal()">Meu botão</button></body></html>',
+  css: '',
+  resources,
+  parentOrigin: origin,
+  js: `SZGame2D.setupStage(480,360,'#11172a');
+function authorGlobal(){ document.body.dataset.clicked = 'true'; return false; }
+window.CLASSIC_FACTS = { sdkAtHead: window.HEAD_SDK, connected: ctx.canvas.isConnected, sameCanvas: ctx.canvas === document.querySelector('canvas'), width: ctx.canvas.width, height: ctx.canvas.height, privateBootstrapAbsent: !('__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP' in window) };
+SZGame2D.gameLoop(function(){ SZGame2D.clear(); ctx.fillStyle = '#ff0000'; ctx.fillRect(10,10,20,20); }, 'author-draw');`,
+})
+data.dispose()
+Bun.serve({
+  hostname: '127.0.0.1',
+  port,
+  fetch(request) {
+    return new Response(
+      new URL(request.url).pathname === '/game'
+        ? document
+        : '<!doctype html><iframe title="Jogo da criança" sandbox="allow-scripts" src="/game"></iframe>',
+      { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+    )
+  },
+})
