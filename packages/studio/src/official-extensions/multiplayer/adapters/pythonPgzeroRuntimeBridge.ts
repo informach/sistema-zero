@@ -25,6 +25,8 @@
  */
 import type { PlayerInput } from '@sistemazero/core/multiplayer'
 import {
+  isPgzeroPresentationImage,
+  isPgzeroPresentationText,
   PGZERO_PRESENTATION_LIMITS,
   PGZERO_PRESENTATION_VERSION,
   type PgzeroPresentationBatch,
@@ -125,6 +127,13 @@ export interface PythonPgzeroRuntimeHost extends PythonPgzeroBridge {
   counts(): { layer: number; replicas: number; players: number; intents: number }
   /** O estado pessoal desta tela (nunca enviado). */
   personal(): { camera: 'quadro' | 'seguir' }
+  /**
+   * Um botão da tela (toque, sem teclado): a ação sem argumentos sai pela mesma fila limitada das
+   * teclas. `false` se as regras não têm essa ação.
+   */
+  press(action: string): boolean
+  /** Troca a câmera desta tela (quadro inteiro ou seguir a própria nave). Nunca vira comando. */
+  toggleCamera(): void
 }
 
 interface Replica {
@@ -237,9 +246,28 @@ export function createPythonPgzeroRuntimeBridge(
     throw new PresentationError('ENGINE_MISMATCH', 'A ponte do Pygame Zero só apresenta regras 2D.')
   if (!palette.length || !palette.every((color) => COLOR.test(color)))
     throw new PresentationError('PRESENTATION_INVALID', 'A paleta precisa de cores #rrggbb.')
-  for (const appearance of options.appearance)
-    if (appearance?.role === 'item' && !COLOR.test(appearance.color))
-      throw new PresentationError('PRESENTATION_INVALID', 'Item sem cor #rrggbb.')
+  // Tudo o que vira texto ou imagem na camada precisa caber no protocolo: um lote com um campo
+  // fora dele seria recusado inteiro, a cada atualização, e a partida nunca apareceria.
+  const invalid = (message: string) => new PresentationError('PRESENTATION_INVALID', message)
+  for (const appearance of options.appearance) {
+    if (!appearance) continue
+    if (appearance.image !== undefined && !isPgzeroPresentationImage(appearance.image))
+      throw invalid('Imagem da aparência fora do projeto ou do formato aceito.')
+    if (appearance.role !== 'item') continue
+    if (!COLOR.test(appearance.color)) throw invalid('Item sem cor #rrggbb.')
+    if (
+      appearance.label !== undefined &&
+      !isPgzeroPresentationText(appearance.label, PGZERO_PRESENTATION_LIMITS.labelChars)
+    )
+      throw invalid(
+        `O nome de um item vai até ${PGZERO_PRESENTATION_LIMITS.labelChars} caracteres, sem quebras.`,
+      )
+  }
+  for (const label of Object.values(options.teams ?? {}))
+    if (!isPgzeroPresentationText(label, 24))
+      throw invalid('O nome de um time vai até 24 caracteres, sem quebras.')
+  if (options.privateField && !isPgzeroPresentationText(options.privateField.label, 40))
+    throw invalid('O nome do campo privado vai até 40 caracteres, sem quebras.')
   const buttons = options.buttons ?? DEFAULT_BUTTONS
   const now = options.clock?.now ?? (() => performance.now())
   const setTimer = options.clock?.setTimer ?? ((run, ms) => setTimeout(run, ms))
@@ -284,6 +312,11 @@ export function createPythonPgzeroRuntimeBridge(
     finished: false,
     winner: null as number | null,
   }
+  /**
+   * O placar do último estado conferido, à espera: só vale quando o adaptador aplica as réplicas
+   * ou os efeitos desse estado (um pacote recusado depois da conferência não aparece).
+   */
+  let pendingHud: { slot: number; values: typeof hud } | null = null
   const seenEffects = new Set<string>()
   let scheduled = false
   /** O lote a caminho do alvo (um por vez). */
@@ -523,7 +556,10 @@ export function createPythonPgzeroRuntimeBridge(
     const { x, y } = canvasPoint(view)
     const scale = descriptor.unitsPerKernelUnit
     const [, , qz, qw] = view.rotation
-    const angle = qz === 0 ? 0 : Math.round(((2 * Math.atan2(qz, qw) * 180) / Math.PI) * 100) / 100
+    // De −180 a 180 graus: o mesmo giro sempre com o mesmo número (a animação vai pelo mais curto).
+    const degrees = (2 * Math.atan2(qz, qw) * 180) / Math.PI
+    const angle =
+      qz === 0 ? 0 : Math.round((((((degrees + 180) % 360) + 360) % 360) - 180) * 100) / 100 + 0
     const common = {
       op: 'actor' as const,
       id: replica.handle.localId,
@@ -578,8 +614,9 @@ export function createPythonPgzeroRuntimeBridge(
           : hud.turn === ownSlot
             ? 'Sua vez'
             : `Vez do Jogador ${hud.turn}`),
-      scores || null,
-      hud.objective === null ? null : `Objetivo: ${hud.objective}`,
+      [scores, hud.objective === null ? '' : `Objetivo: ${hud.objective}`]
+        .filter(Boolean)
+        .join(' · ') || null,
       field && typeof secret === 'number' ? `${field.label}: ${secret + 1}` : null,
       `Câmera: ${camera}`,
     ].filter((line): line is string => line !== null)
@@ -692,13 +729,24 @@ export function createPythonPgzeroRuntimeBridge(
       hud.objective = null
       hud.turn = hud.winner = null
       hud.finished = false
+      pendingHud = null
       seenEffects.clear()
     }
     generation++
     layer = ++layers
   }
 
+  /** O estado conferido foi aplicado (réplicas ou efeitos): o placar dele passa a valer. */
+  function commitHud() {
+    if (!pendingHud) return
+    ownSlot = pendingHud.slot
+    Object.assign(hud, pendingHud.values)
+    pendingHud = null
+    schedule()
+  }
+
   function place(replica: Replica, view: AuthorizedEntityView, fresh: boolean) {
+    commitHud()
     const before = replica.view.position
     const jump = Math.hypot(view.position[0] - before[0], view.position[1] - before[1])
     replica.view = view
@@ -755,6 +803,7 @@ export function createPythonPgzeroRuntimeBridge(
     },
     presentEffect(effect: ConfirmedEffect) {
       alive()
+      commitHud()
       // Cada efeito aparece uma vez só, mesmo que chegue de novo (reconexão, pacote repetido).
       if (seenEffects.has(effect.effectId)) return
       seenEffects.add(effect.effectId)
@@ -795,16 +844,19 @@ export function createPythonPgzeroRuntimeBridge(
           )
         owners.add(entity.ownerSlot)
       }
-      // O placar desta tela sai do estado que acabou de ser conferido.
+      // O placar desta tela sai do estado que acabou de ser conferido (vale quando for aplicado).
       const { publicState, privateState } = state
-      ownSlot = privateState.playerSlot
-      hud.scores = new Map(publicState.teams.map((team) => [team.teamId, team.score]))
       const objective = publicState.objectives[0]
-      hud.objective = objective ? `${objective.progress}/${objective.target}` : null
-      hud.turn = publicState.mode === 'turn-based' ? publicState.currentPlayer : null
-      hud.finished = publicState.finished
-      hud.winner = publicState.winner
-      schedule()
+      pendingHud = {
+        slot: privateState.playerSlot,
+        values: {
+          scores: new Map(publicState.teams.map((team) => [team.teamId, team.score])),
+          objective: objective ? `${objective.progress}/${objective.target}` : null,
+          turn: publicState.mode === 'turn-based' ? publicState.currentPlayer : null,
+          finished: publicState.finished,
+          winner: publicState.winner,
+        },
+      }
     },
     subscribeInput(listener) {
       alive()
@@ -855,6 +907,14 @@ export function createPythonPgzeroRuntimeBridge(
     dispose() {
       if (disposed) return
       releaseNow()
+      // A partida sai da tela: uma camada nova e vazia (o programa da criança pode continuar).
+      try {
+        void Promise.resolve(
+          target.apply({ version: PGZERO_PRESENTATION_VERSION, layer: ++layers, operations: [] }),
+        ).catch(() => {})
+      } catch {
+        // A tela já fechou: nada a tirar.
+      }
       // Revogar antes dos observadores: eles podem descartar de novo ou tentar usar a ponte.
       disposed = true
       emitLifecycle('dispose')
@@ -877,6 +937,20 @@ export function createPythonPgzeroRuntimeBridge(
       return { layer, replicas: replicas.size, players, intents }
     },
     personal: () => ({ camera }),
+    press(action) {
+      alive()
+      if (stopped || !controls.buttons.includes(action)) return false
+      if (!buttonsWaiting.includes(action) && buttonsWaiting.length < PENDING_BUTTONS) {
+        buttonsWaiting.push(action)
+        pumpIntents()
+      }
+      return true
+    },
+    toggleCamera() {
+      alive()
+      camera = camera === 'quadro' ? 'seguir' : 'quadro'
+      schedule()
+    },
   }
   return host
 }

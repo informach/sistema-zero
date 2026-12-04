@@ -221,6 +221,141 @@ const effect = (
   }) as KernelEffect
 
 describe('ponte do Pygame Zero', () => {
+  test('revisão: o placar de um pacote recusado pelo adaptador não aparece', async () => {
+    const port = fakeTarget()
+    const bridge = bridgeOn(port)
+    try {
+      const ship = bridge.createReplica(shipView(1, 1, [0, 0], true))
+      await bridge.flush()
+      // O estado passou na conferência da ponte, mas o adaptador o recusou depois (efeitos ou
+      // réplicas inválidos): nenhuma réplica foi aplicada com ele.
+      bridge.validateState(participant({ teams: [['familia', 5]], finished: true, winner: 3 }))
+      await bridge.flush()
+      expect(JSON.stringify(port.batches)).not.toContain('Fim: o Jogador 3 venceu')
+      expect(JSON.stringify(port.batches)).not.toContain('Família: 5')
+      // O pacote seguinte é aplicado de verdade: o placar dele aparece.
+      bridge.validateState(participant({ teams: [['familia', 6]] }))
+      bridge.applyReplica(ship, shipView(1, 1, [0, 0], true))
+      await bridge.flush()
+      expect(JSON.stringify(hudOf(port.batches))).toContain('Família: 6')
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('revisão: uma aparência fora do protocolo é recusada já na criação da ponte', () => {
+    const port = fakeTarget()
+    const invalid = (change: Partial<PythonPgzeroBridgeOptions>) =>
+      expect(() => bridgeOn(port, change)).toThrow(
+        expect.objectContaining({ code: 'PRESENTATION_INVALID' }),
+      )
+    invalid({
+      appearance: [{ role: 'item', color: '#facc15', label: 'Estrela dourada do castelo' }],
+    })
+    invalid({ appearance: [{ role: 'item', color: '#facc15', image: '../segredo.png' }] })
+    invalid({ appearance: [{ role: 'player', image: 'images/nave.exe' }] })
+    invalid({ teams: { familia: 'x'.repeat(70) } })
+    invalid({ privateField: { id: 'ficha', label: 'linha\nquebrada' } })
+  })
+
+  test('revisão: botões e câmera também pela interface da tela (sem teclado)', () => {
+    const time = clock()
+    const port = fakeTarget()
+    const bridge = bridgeOn(port, { clock: time })
+    const inputs: PlayerInput[] = []
+    try {
+      bridge.subscribeInput((input) => inputs.push(input))
+      bridge.createReplica(shipView(1, 1, [0, 0], true))
+      expect(bridge.press('turbo')).toBe(true)
+      // Só as ações sem argumentos que as regras têm.
+      expect(bridge.press('passar')).toBe(false)
+      expect(bridge.press('move')).toBe(false)
+      expect(inputs.map((input) => input.action)).toEqual(['turbo'])
+      bridge.toggleCamera()
+      expect(bridge.personal()).toEqual({ camera: 'seguir' })
+      expect(inputs).toHaveLength(1)
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('revisão: descartar a ponte tira a partida da tela (camada nova e vazia)', async () => {
+    const port = fakeTarget()
+    const bridge = bridgeOn(port)
+    bridge.createReplica(shipView(1, 1, [0, 0], true))
+    await bridge.flush()
+    const layer = port.batches.at(-1)!.layer
+    bridge.dispose()
+    await new Promise((done) => setTimeout(done, 0))
+    const last = port.batches.at(-1)!
+    expect(last.layer).toBeGreaterThan(layer)
+    expect(last.operations).toEqual([])
+  })
+
+  test('revisão: o ângulo vai de −180 a 180 graus', async () => {
+    const port = fakeTarget()
+    const bridge = bridgeOn(port)
+    try {
+      // Um quaternion de 350° (o mesmo giro de −10°).
+      const half = (350 * Math.PI) / 360
+      bridge.createReplica({
+        ...shipView(1, 1, [0, 0], true),
+        rotation: [0, 0, Math.sin(half), Math.cos(half)],
+      })
+      await bridge.flush()
+      expect(actors(port.batches)[0]!.angle).toBeCloseTo(-10, 5)
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('revisão: com vez, placar, objetivo e ficha, a câmera continua no placar', async () => {
+    const port = fakeTarget()
+    const bridge = bridgeOn(port)
+    try {
+      bridge.createReplica(shipView(1, 1, [0, 0], true))
+      bridge.validateState(
+        participant({
+          mode: 'turn-based',
+          currentPlayer: 1,
+          teams: [['familia', 2]],
+          progress: 2,
+        }),
+      )
+      bridge.applyReplica(bridge.findBoundEntity(1)!, shipView(1, 1, [0, 0], true))
+      await bridge.flush()
+      expect(hudOf(port.batches)).toEqual({
+        op: 'hud',
+        lines: ['Sua vez', 'Família: 2 · Objetivo: 2/6', 'Sua ficha: 3', 'Câmera: quadro'],
+      })
+    } finally {
+      bridge.dispose()
+    }
+  })
+
+  test('revisão: depois de parar, a próxima intenção também espera o intervalo', () => {
+    const time = clock()
+    const port = fakeTarget()
+    const bridge = bridgeOn(port, { clock: time })
+    const inputs: PlayerInput[] = []
+    try {
+      bridge.subscribeInput((input) => inputs.push(input))
+      bridge.createReplica(shipView(1, 1, [0, 0], true))
+      time.advance(100)
+      port.key('ArrowUp')
+      time.advance(100)
+      bridge.stop()
+      bridge.resume()
+      const count = inputs.length
+      port.key('ArrowDown')
+      expect(inputs).toHaveLength(count)
+      time.advance(PGZERO_INTENT_INTERVAL_MS)
+      expect(inputs).toHaveLength(count + 1)
+    } finally {
+      bridge.dispose()
+    }
+  })
+
   test('só apresenta regras 2D do Pygame Zero, com paleta e cores válidas', () => {
     const port = fakeTarget()
     expect(() =>
@@ -447,8 +582,13 @@ describe('ponte do Pygame Zero', () => {
     const port = fakeTarget()
     const bridge = bridgeOn(port)
     try {
-      bridge.createReplica(shipView(1, 1, [0, 0], true))
+      const own = bridge.createReplica(shipView(1, 1, [0, 0], true))
       bridge.createReplica(shipView(2, 2, [1, 0], false))
+      /** Como o adaptador faz: confere o estado e aplica as réplicas dele. */
+      const apply = (state: ParticipantState) => {
+        bridge.validateState(state)
+        bridge.applyReplica(own, shipView(1, 1, [0, 0], true))
+      }
       // O mesmo estado e o mesmo efeito três vezes (reconexão, pacote repetido): uma vez só.
       for (let index = 0; index < 3; index++) {
         bridge.validateState(participant({ teams: [['familia', 1]], progress: 1 }))
@@ -457,11 +597,9 @@ describe('ponte do Pygame Zero', () => {
       await bridge.flush()
       expect(hudOf(port.batches)).toEqual({
         op: 'hud',
-        lines: ['Família: 1', 'Objetivo: 1/6', 'Sua ficha: 3', 'Câmera: quadro'],
+        lines: ['Família: 1 · Objetivo: 1/6', 'Sua ficha: 3', 'Câmera: quadro'],
       })
-      bridge.validateState(
-        participant({ teams: [['familia', 1]], progress: 1, finished: true, winner: 2 }),
-      )
+      apply(participant({ teams: [['familia', 1]], progress: 1, finished: true, winner: 2 }))
       await bridge.flush()
       expect(hudOf(port.batches)?.op === 'hud' && hudOf(port.batches)?.lines[0]).toBe(
         'Fim: o Jogador 2 venceu',
@@ -471,10 +609,10 @@ describe('ponte do Pygame Zero', () => {
         .filter((op) => op.op === 'notice')
       expect(notices.at(-1)).toEqual({ op: 'notice', text: 'Fim: o Jogador 2 venceu' })
       // A vez: a própria tela diz "Sua vez"; as outras, de quem é.
-      bridge.validateState(participant({ mode: 'turn-based', currentPlayer: 1 }))
+      apply(participant({ mode: 'turn-based', currentPlayer: 1 }))
       await bridge.flush()
       expect(hudOf(port.batches)?.op === 'hud' && hudOf(port.batches)?.lines[0]).toBe('Sua vez')
-      bridge.validateState(participant({ mode: 'turn-based', currentPlayer: 2 }))
+      apply(participant({ mode: 'turn-based', currentPlayer: 2 }))
       await bridge.flush()
       expect(hudOf(port.batches)?.op === 'hud' && hudOf(port.batches)?.lines[0]).toBe(
         'Vez do Jogador 2',
@@ -571,12 +709,13 @@ describe('ponte do Pygame Zero', () => {
     const failing = fakeTarget({ fail: true })
     const broken = bridgeOn(failing, {}, errors)
     try {
-      broken.createReplica(shipView(1, 1, [0, 0], true))
+      const ship = broken.createReplica(shipView(1, 1, [0, 0], true))
       broken.createReplica(starView(20, [1, 1]))
       await broken.flush()
       expect(errors).toHaveLength(1)
       const firstLayer = failing.batches[0]!.layer
       broken.validateState(participant({ teams: [['familia', 1]] }))
+      broken.applyReplica(ship, shipView(1, 1, [0, 0], true))
       await broken.flush()
       const resent = failing.batches.at(-1)!
       expect(resent.layer).toBeGreaterThan(firstLayer)
@@ -603,15 +742,19 @@ describe('ponte do Pygame Zero', () => {
     const port = fakeTarget()
     const bridge = bridgeOn(port)
     try {
-      bridge.createReplica(shipView(1, 1, [0, 0], true))
+      const ship = bridge.createReplica(shipView(1, 1, [0, 0], true))
       bridge.validateState(participant({ teams: [['familia', 2]] }))
+      bridge.applyReplica(ship, shipView(1, 1, [0, 0], true))
+      // Nova execução: o adaptador recria as réplicas; o placar continua.
       bridge.restart()
+      bridge.createReplica(shipView(1, 1, [0, 0], true))
       await bridge.flush()
       expect(JSON.stringify(hudOf(port.batches))).toContain('Família: 2')
       bridge.clear()
       await bridge.flush()
       expect(JSON.stringify(hudOf(port.batches))).not.toContain('Família')
       bridge.validateState(participant({ teams: [['familia', 0]] }))
+      bridge.createReplica(shipView(1, 1, [0, 0], true))
       await bridge.flush()
       expect(JSON.stringify(hudOf(port.batches))).toContain('Família: 0')
     } finally {

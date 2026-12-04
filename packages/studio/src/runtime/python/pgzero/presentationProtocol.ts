@@ -284,6 +284,21 @@ export function isPgzeroPresentationKey(key: string) {
   return KEY.test(key)
 }
 
+/** Se um caminho de imagem cabe no protocolo (do projeto, sem subir de pasta). */
+export function isPgzeroPresentationImage(path: string) {
+  return path.length <= PGZERO_PRESENTATION_LIMITS.imageChars && IMAGE.test(path)
+}
+
+/** Se um texto cabe no protocolo: até `max` caracteres e sem caracteres de controle. */
+export function isPgzeroPresentationText(value: string, max: number) {
+  try {
+    text(value, max)
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** Valida uma entrada devolvida pelo quadro; `undefined` para qualquer coisa fora do formato. */
 export function readPgzeroPresentationInput(raw: unknown): PgzeroPresentationInput | undefined {
   if (!record(raw) || typeof raw.down !== 'boolean') return
