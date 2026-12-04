@@ -455,10 +455,57 @@ describe('Mundo 3D · adaptador fino com o kernel qualificado', () => {
       expect(match.room.stats().finished).toBe(true)
       expect(match.room.stats().winner).toBe(3)
       for (const slot of SLOTS) expect(match.seat(slot).window.hostHud()).toMatch(/Fim da partida/)
+      // A sala continua viva para mostrar o resultado; terminar a rodada não para os ticks.
+      await match.step(60)
+      expect(match.room.stats().finished).toBe(true)
+      expect(match.room.stats().winner).toBe(3)
+      for (const slot of SLOTS) expect(match.seat(slot).window.hostHud()).toMatch(/Fim da partida/)
+      expectScreensMatchKernel(match)
     } finally {
       await match.close()
     }
   }, 90_000)
+
+  test('chegada simultânea confirma um vencedor e continua viva depois do resultado', async () => {
+    const { rules, map, kernel } = await setup('competitive-action')
+    const finish = rules.initialState.entities.find((entity) => entity.definitionId === 'finish')
+    if (!finish) throw new Error('A corrida não tem chegada.')
+    const match = await openWorld3dAdapterRoom({
+      kernel,
+      map,
+      // Duas cápsulas em lados opostos da mesma chegada no primeiro tick.
+      rules: {
+        ...rules,
+        initialState: {
+          ...rules.initialState,
+          entities: rules.initialState.entities.map((entity) =>
+            entity.entityId === 1 || entity.entityId === 2
+              ? {
+                  ...entity,
+                  position: [
+                    finish.position[0] + (entity.entityId === 1 ? -0.8 : 0.8),
+                    finish.position[1],
+                    finish.position[2],
+                  ],
+                }
+              : entity,
+          ),
+        },
+      },
+      windows: () => createKitWindow(),
+    })
+    try {
+      await loadedAll(match)
+      await match.step(2)
+      expect(match.room.stats().finished).toBe(true)
+      expect(match.room.stats().winner).toBe(1)
+      await match.step(60)
+      expect(match.room.stats().winner).toBe(1)
+      expectScreensMatchKernel(match)
+    } finally {
+      await match.close()
+    }
+  }, 60_000)
 
   test('efeito duplicado: o mesmo estado e os mesmos efeitos aplicados de novo não apresentam outra vez', async () => {
     const match = await open('cooperative')

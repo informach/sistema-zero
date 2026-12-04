@@ -375,7 +375,7 @@ export function world3dRules(variant: World3dRulesVariant, map: World3dCollision
         allowedRoles: [],
         phaseIds: [actionPhase],
         arguments: [],
-        condition: lit(true),
+        condition: { kind: 'unary', op: 'not', value: { kind: 'round-finished' } },
         effects: [
           {
             kind: 'for-players',
@@ -386,8 +386,13 @@ export function world3dRules(variant: World3dRulesVariant, map: World3dCollision
                 kind: 'if',
                 condition: bin(
                   'and',
-                  { kind: 'exists', target: avatarOf('corredor') },
-                  { kind: 'touching', a: avatarOf('corredor'), b: fixed(finish.id) },
+                  // Conferir de novo dentro da repetição: dois jogadores podem chegar juntos.
+                  { kind: 'unary', op: 'not', value: { kind: 'round-finished' } },
+                  bin(
+                    'and',
+                    { kind: 'exists', target: avatarOf('corredor') },
+                    { kind: 'touching', a: avatarOf('corredor'), b: fixed(finish.id) },
+                  ),
                 ),
                 onTrue: [{ kind: 'result', winner: playerOf('corredor') }],
                 onFalse: [],
