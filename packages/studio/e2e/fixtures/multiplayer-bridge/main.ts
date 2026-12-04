@@ -20,6 +20,7 @@ interface Run {
   leaves: number
   closed: boolean
   nonce: string
+  trace: string[]
 }
 let current: Run | undefined
 const runs: Run[] = []
@@ -32,6 +33,7 @@ type Proof = {
   closed: number
   frames: number
   attacks: number
+  trace: readonly string[]
 }
 interface Probe {
   open(options?: {
@@ -117,9 +119,11 @@ window.__mp21Probe = {
       leaves: 0,
       closed: false,
       nonce,
+      trace: [],
     }
     runs.push(run)
     current = run
+    frame.addEventListener('load', () => run.trace.push('native-frame-load'))
     const loaded = new Promise<void>((resolve, reject) => {
       const abort = () => {
         frame.removeEventListener('load', load)
@@ -152,6 +156,7 @@ window.__mp21Probe = {
           )
             return
           detach()
+          run.trace.push(type)
           resolve(event)
         }
         window.addEventListener('message', receive)
@@ -166,6 +171,7 @@ window.__mp21Probe = {
     run.ready = (async () => {
       try {
         await loaded
+        run.trace.push('native-frame-load-awaited')
         let shellLoaded: MessageEvent<unknown> | undefined
         const seq = ++shellSequence
         if (options.shell) {
@@ -220,7 +226,9 @@ window.__mp21Probe = {
             })
           : await bindLoadedMultiplayerFrame(binding)
         run.host = host
-        void host.closed.then(() => {
+        run.trace.push('bound')
+        void host.closed.then((reason) => {
+          run.trace.push(`closed:${reason}`)
           run.closed = true
         })
         return host.pushState(payload.snapshot)
@@ -271,6 +279,7 @@ window.__mp21Probe = {
       closed: runs.filter((run) => run.closed).length,
       frames: document.querySelectorAll('iframe').length,
       attacks,
+      trace: current?.trace ?? runs.at(-1)?.trace ?? [],
     }
   },
   tryOldState() {

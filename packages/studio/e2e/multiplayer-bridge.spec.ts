@@ -120,6 +120,11 @@ async function close(page: Page) {
   await page.evaluate(() => window.__mp21Probe?.close())
 }
 
+test.afterEach(async ({ page }, info) => {
+  if (info.status !== info.expectedStatus && !page.isClosed())
+    console.info('Multiplayer bridge diagnostic:', JSON.stringify(await proof(page)))
+})
+
 test('a janela opaca recebe só a própria projeção e o programa não captura a porta', async ({
   page,
 }) => {

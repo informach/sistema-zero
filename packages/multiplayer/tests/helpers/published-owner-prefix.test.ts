@@ -46,3 +46,17 @@ test('um nome publicado inválido não pode escapar do diretório temporário pr
     ).rejects.toThrow('Nome de migration inválido.')
   }
 })
+
+test('nenhum arquivo é copiado sem um hash publicado completo', async () => {
+  const source = manifest.packages.members
+  const first = source.preservedRemoteJournal.entries[0]!
+  for (const hashes of [{}, { [first.tag]: 'incompleto' }]) {
+    await expect(
+      publishedOwnerPrefix('members', '', {
+        ...source,
+        preservedRemoteSqlSha256: hashes,
+        preservedRemoteJournal: { ...source.preservedRemoteJournal, entries: [first] },
+      }),
+    ).rejects.toThrow('Hash publicado da migration ausente ou inválido.')
+  }
+})

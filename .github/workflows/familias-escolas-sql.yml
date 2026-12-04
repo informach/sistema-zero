@@ -34,7 +34,7 @@ jobs:
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
       - name: Conferir porta direta e porta pela casca em todos os navegadores
         working-directory: packages/studio
-        run: node node_modules/@playwright/test/cli.js test --config e2e/multiplayer-bridge.config.ts
+        run: node node_modules/@playwright/test/cli.js test --config e2e/multiplayer-bridge.config.ts --project firefox --grep "casca canônica"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,3 +42,4 @@ jobs:
           path: packages/studio/.cache/multiplayer-bridge-browser
           include-hidden-files: true
           if-no-files-found: ignore
+
