@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
+import migrationManifest from '../../../../docs/qa/multiplayer/migration-sources-familia-20261203/manifest.json'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleFinancialSourceNotificationQueue } from '../../../members/src/infrastructure/persistence/drizzle/financial-source-notification-queue.repository'
@@ -8,7 +9,6 @@ import { grantProvedIndependentResource } from '../../../members/tests/fixtures/
 import { applyMembersHistory, REVIEWED_MEMBERS_MIGRATION_COUNT } from '../helpers/members-history'
 import { createMultiplayerRig, OWNED_RIG_CLEANUP_TIMEOUT_MS } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
-import migrationManifest from '../../../../docs/qa/multiplayer/migration-sources-familia-20261203/manifest.json'
 
 let rig: Awaited<ReturnType<typeof createMultiplayerRig>>,
   connection: ReturnType<typeof createDbConnection>

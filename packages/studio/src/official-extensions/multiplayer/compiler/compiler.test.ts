@@ -640,6 +640,32 @@ test('diagnósticos e mapas preservam os offsets UTF-16 e o cancelamento da aná
   await expect(pythonParser.parse('pass', 'main.py', controller.signal)).rejects.toThrow()
 })
 
+test('um construtor inválido aninhado conserva a localização UTF-16 da chamada nas duas linguagens', async () => {
+  for (const language of ['javascript', 'python'] as const) {
+    const invalidBuilder =
+      language === 'javascript'
+        ? 'mp.rules.my_player({extra:true})'
+        : 'sz.rules.my_player(extra=True)'
+    const action =
+      language === 'javascript'
+        ? `mp.rules.action({id:'invalid-nested',trigger:'tick',allowedRoles:[],phaseIds:[],arguments:[],when:mp.rules.is_connected({player:${invalidBuilder}}),effects:[]});`
+        : `sz.rules.action(id='invalid-nested',trigger='tick',allowedRoles=[],phaseIds=[],arguments=[],when=sz.rules.is_connected(player=${invalidBuilder}),effects=[])`
+    const prefix = language === 'javascript' ? "const legenda='🧩';\n" : "legenda='🧩'\n"
+    const text = `${prefix}${source(language)}\n${action}`
+    const result = await compile(language, text)
+    expect(result.ok).toBe(false)
+    if (result.ok) throw new Error('Construtor inválido aceito')
+    expect(result.diagnostics[0]?.message).toBe(
+      'Use parâmetros estruturados nos blocos Multiplayer.',
+    )
+    expect(result.diagnostics[0]?.location).toEqual({
+      path: language === 'javascript' ? 'script.js' : 'main.py',
+      start: text.indexOf(invalidBuilder),
+      end: text.indexOf(invalidBuilder) + invalidBuilder.length,
+    })
+  }
+})
+
 test('uma edição durante a análise Python não mistura fontes ou descritores de revisões diferentes', async () => {
   const raw = project('python', source('python'))
   const original = structuredClone(raw),

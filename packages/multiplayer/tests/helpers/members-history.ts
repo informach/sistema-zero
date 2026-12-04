@@ -54,9 +54,7 @@ export async function applyMembersHistory(
     )
   })
   const targetCount = beforeHosting
-    ? REVIEWED_MEMBERS_HISTORY_STAGES[
-        beforeHosting === true ? 'before-hosting' : beforeHosting
-      ]
+    ? REVIEWED_MEMBERS_HISTORY_STAGES[beforeHosting === true ? 'before-hosting' : beforeHosting]
     : files.length
   for (let position = appliedCount; position < targetCount; position++) {
     const file = files[position]!

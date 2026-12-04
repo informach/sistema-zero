@@ -12,7 +12,7 @@ beforeAll(async () => {
   try {
     await applyMembersHistory(rig.db.sql)
     connection = createDbConnection(assertDisposableEnvironment(process.env).databaseUrl, {
-      max: 2,
+      max: 1,
       statementTimeoutMs: 5000,
     })
   } catch (error) {
@@ -52,8 +52,10 @@ async function component(hashes: readonly (string | null)[], at: string) {
       await tx.unsafe('deallocate access_profile')
     })
   }
+  if (hashes.length === 2 && at === '2026-11-01T01:08:16.500Z') await connection.sql`set auto_explain.log_min_duration=0`
   const [row] = await connection.sql`select * from members.entitlement_access_definition_component(
     array(select jsonb_array_elements_text(${JSON.stringify(hashes)}::jsonb)),${at}::timestamptz)`
+  await connection.sql`set auto_explain.log_min_duration=100`
   if (!row) throw new Error('The component function must return exactly one bounded result')
   return {
     complete: row.complete,
