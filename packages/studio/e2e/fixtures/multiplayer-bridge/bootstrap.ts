@@ -25,18 +25,19 @@ if ('poisonGlobals' in raw && raw.poisonGlobals === true) {
 }
 if ('spoofEvents' in raw && raw.spoofEvents === true) {
   const fake = new MessageChannel()
-  window.dispatchEvent(
-    new MessageEvent('message', {
-      source: parent,
-      origin: raw.parentOrigin,
-      data: {
-        type: 'sz:multiplayer:offer',
-        version: 1,
-        nonce: captureBridgeContext(raw.context).nonce,
-      },
-      ports: [fake.port2],
-    }),
-  )
+  const forged = new MessageEvent('message', {
+    origin: raw.parentOrigin,
+    data: {
+      type: 'sz:multiplayer:offer',
+      version: 1,
+      nonce: captureBridgeContext(raw.context).nonce,
+    },
+    ports: [fake.port2],
+  })
+  // Firefox rejects a cross-origin WindowProxy in the constructor. Author JavaScript can
+  // nevertheless shadow the readable source property; isTrusted remains unforgeable.
+  Object.defineProperty(forged, 'source', { value: parent })
+  window.dispatchEvent(forged)
   fake.port1.close()
   fake.port2.close()
 }
