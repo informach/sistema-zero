@@ -8,6 +8,7 @@
  */
 import {
   TURTLE_PRESENTATION_LIMITS as LIMITS,
+  readTurtlePresentationKey,
   type TurtlePresentationBatch,
   TurtlePresentationError,
   type TurtlePresentationOperation,
@@ -297,7 +298,15 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
     key(code, key, down, repeat) {
       if (disposed || repeat) return
       if (down) {
-        if (!layer || held.has(code) || held.size >= HELD_KEYS) return
+        // The local Python program still receives every key. Only keys admitted by the
+        // presentation wire can enter this channel, or the session rejects its own message.
+        if (
+          !layer ||
+          held.has(code) ||
+          held.size >= HELD_KEYS ||
+          !readTurtlePresentationKey({ key, down })
+        )
+          return
         held.set(code, key)
         emit(key, true)
         return
