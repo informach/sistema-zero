@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## Criança extra na mensalidade: renova com a base (proposta Família, 04/12/2026)
+
+Sem rota nova: a cada período novo da base mensal que a família paga com a extra na mensalidade,
+o funil entrega a extra de novo como a GERAÇÃO seguinte da mesma fonte
+(`purchaseSourceId(pedido, componente)`), com o componente derivado do Core
+`riderCycleComponent` (período novo, versão da base depois da renovação, preço cheio aceito). As
+guardas de sempre valem: base confirmada na versão pedida, período da base terminando junto, teto
+de extras (o período anterior termina onde o novo começa e não conta), `current.version ===
+generation - 1`. A criança escolhida na compra continua na vaga (só a geração 1 aloca). A base
+precisa ser entregue ANTES: sem o período novo da base a resposta é `needs_review`, que não fica no
+ledger (a mesma operação pode ser repetida depois). Teste: "a extra na mensalidade renova com a
+base" em `tests/db/commerce-fulfillment.test.ts` (rodado no Postgres 16 local em 04/12/2026).
+
 ## Saída antecipada do anual: encerrar por componente (proposta Família, 04/12/2026)
 
 `POST /members/internal/commerce/license-early-ends` (só o funil, `LicenseEarlyEndCommandSchema`)

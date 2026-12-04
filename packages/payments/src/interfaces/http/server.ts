@@ -25,6 +25,7 @@ import type { GetPaymentsStatsService } from '../../application/payments-stats/g
 import type { GetSubscriptionStatsService } from '../../application/payments-stats/get-subscription-stats.service'
 import type { ProcessPaymentService } from '../../application/process-payment/process-payment.service'
 import type { RefundPaymentService } from '../../application/refund-payment/refund-payment.service'
+import type { RecurringAmountService } from '../../application/subscription/recurring-amount.service'
 import type { RetrySubscriptionChargeService } from '../../application/subscription-card/retry-subscription-charge.service'
 import type { UpdateSubscriptionCardService } from '../../application/subscription-card/update-subscription-card.service'
 import type { PauseSubscriptionService } from '../../application/subscription-pause/pause-subscription.service'
@@ -56,6 +57,7 @@ import { metricsRoutes } from './routes/metrics.routes'
 import { myRoutes } from './routes/my.routes'
 import { partialRefundsRoutes } from './routes/partial-refunds.routes'
 import { paymentsRoutes } from './routes/payments.routes'
+import { recurringAmountRoutes } from './routes/recurring-amount.routes'
 import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
@@ -71,6 +73,7 @@ export interface HttpDeps {
   courseCredits?: CourseCreditService
   /** Devolução parcial por componente (proposta Família). */
   partialRefunds?: PartialRefundService
+  recurringAmounts?: RecurringAmountService
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -296,6 +299,21 @@ export function createServer(deps: HttpDeps) {
             },
             rateLimiter: deps.rateLimiter,
             partialRefunds: deps.partialRefunds,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.recurringAmounts
+        ? recurringAmountRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            recurringAmounts: deps.recurringAmounts,
           })
         : new Elysia(),
     )

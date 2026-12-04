@@ -23,6 +23,7 @@ import { GetPaymentsStatsService } from '../../src/application/payments-stats/ge
 import { GetSubscriptionStatsService } from '../../src/application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
+import { RecurringAmountService } from '../../src/application/subscription/recurring-amount.service'
 import { RetrySubscriptionChargeService } from '../../src/application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from '../../src/application/subscription-card/update-subscription-card.service'
 import { ConfirmSubscriptionPeriodService } from '../../src/application/subscription-recovery/confirm-subscription-period.service'
@@ -392,6 +393,12 @@ function buildApp(opts: BuildOpts = {}) {
     getPaymentsOps: new GetPaymentsOpsService(paymentsAdminRead),
     refundPayment: new RefundPaymentService(repo, gateway, silentLogger),
     partialRefunds: new PartialRefundService(repo, gateway, silentLogger),
+    recurringAmounts: new RecurringAmountService(
+      subscriptionRepo,
+      subscriptionOperations,
+      gateway,
+      silentLogger,
+    ),
     listMyPayments: new ListMyPaymentsService(paymentsMyRead),
     getMyPayment: new GetMyPaymentService(paymentsMyRead),
     listMySubscriptions: new ListMySubscriptionsService(
@@ -1027,6 +1034,69 @@ describe('HTTP server', () => {
     expect(over.status).toBe(409)
     expect(((await over.json()) as { error: { code: string } }).error.code).toBe(
       'PARTIAL_REFUND_CONFLICT',
+    )
+  })
+
+  test('valor recorrente da base: escopo do consumidor, corpo estrito e repetição sem novo PUT', async () => {
+    const { app, subscriptionRepo, gateway } = buildApp()
+    const subscription = SubscriptionAggregate.create({
+      consumerId: 'sys-a',
+      amount: Money.fromCents(29_700),
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'plan-familia',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(`familia-${crypto.randomUUID()}`),
+    })
+    subscription.registerProviderSubscription('provider-familia')
+    subscription.activate()
+    await subscriptionRepo.save(subscription)
+    gateway.subscriptionPlanIds.set('provider-familia', 'plan-familia')
+    gateway.planIntervals.set('plan-familia', 1)
+    gateway.recurringAmounts.set('provider-familia', 29_700n)
+    gateway.subscriptionNextExecution = '2099-01-01'
+    const path = `/payments/subscriptions/${subscription.id}/recurring-amount`
+    const send = (
+      value: unknown,
+      who: { consumerId?: string; secret?: string } = {},
+      target = path,
+    ) => {
+      const body = JSON.stringify(value)
+      return app.handle(
+        new Request(`http://localhost${target}`, {
+          method: 'POST',
+          headers: postHeaders(body, { ...who, path: target, key: '' }),
+          body,
+        }),
+      )
+    }
+    const command = { key: 'extra:pedido-1:entra', amountCents: 34_690, itemName: 'Família + 1' }
+    expect((await send(command, { consumerId: 'sys-b', secret: 'secret-b' })).status).toBe(404)
+    expect((await send({ ...command, extra: true })).status).toBe(400)
+    expect((await send({ ...command, amountCents: 299 })).status).toBe(400)
+    const malformed = '/payments/subscriptions/nao-uuid/recurring-amount'
+    expect((await send(command, {}, malformed)).status).toBe(400)
+    expect(gateway.recurringAmounts.get('provider-familia')).toBe(29_700n)
+    const response = await send(command)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({
+      subscriptionId: subscription.id,
+      previousCents: 29_700,
+      amountCents: 34_690,
+      state: 'confirmed',
+      currentCents: 34_690,
+    })
+    expect((await send(command)).status).toBe(200)
+    const conflict = await send({ ...command, amountCents: 39_680 })
+    expect(conflict.status).toBe(409)
+    expect(((await conflict.json()) as { error: { code: string } }).error.code).toBe(
+      'RECURRING_AMOUNT_CONFLICT',
+    )
+    gateway.subscriptionNextExecution = undefined
+    const unavailable = await send({ ...command, key: 'extra:pedido-2:entra', amountCents: 39_680 })
+    expect(unavailable.status).toBe(409)
+    expect(((await unavailable.json()) as { error: { code: string } }).error.code).toBe(
+      'RECURRING_AMOUNT_UNAVAILABLE',
     )
   })
 

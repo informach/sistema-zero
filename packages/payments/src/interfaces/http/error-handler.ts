@@ -49,6 +49,9 @@ const DOMAIN_STATUS: Record<string, number> = {
   COURSE_CREDIT_REFUND_ACK_REQUIRED: 409,
   PARTIAL_REFUND_CONFLICT: 409,
   PARTIAL_REFUND_NOT_SUPPORTED: 422,
+  // Mudança do valor recorrente (proposta Família): outra em andamento / agora não dá.
+  RECURRING_AMOUNT_CONFLICT: 409,
+  RECURRING_AMOUNT_UNAVAILABLE: 409,
   // Ainda sem prova de que as cobranças não foram pagas: o funil repete, nunca libera às cegas.
   COURSE_CREDIT_RELEASE_PENDING: 503,
   SUBSCRIPTION_OPERATION_IN_PROGRESS: 409,

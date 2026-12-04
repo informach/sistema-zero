@@ -29,6 +29,8 @@ export function buildCyclePayment(input: {
   const amount = subscription.chargeAmount(chargeId)
   const metadata = subscription.metadata
   delete metadata.planChangeCreditSource
+  // Histórico de mudanças do valor recorrente é da assinatura, não de cada ciclo.
+  delete metadata.recurringAmountChanges
   if (
     subscription.firstChargePricing &&
     subscription.firstChargePricing.providerChargeId !== chargeId

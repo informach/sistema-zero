@@ -16,6 +16,13 @@ import {
 } from './cancellation-record'
 import type { FirstChargePricing } from './first-charge-pricing'
 import {
+  planRecurringAmountChange,
+  RECURRING_AMOUNT_METADATA_KEY,
+  type RecurringAmountChange,
+  RecurringAmountUnavailableError,
+  readRecurringAmountChanges,
+} from './recurring-amount'
+import {
   SubscriptionActivatedEvent,
   SubscriptionCanceledEvent,
   SubscriptionCancellationRecordedEvent,
@@ -348,6 +355,94 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       throw new ValidationError('Primeira cobrança ainda não identificada')
     this.state.firstChargePricing.renewalPriceConfirmed = true
     this.touch()
+  }
+
+  /** Mudanças do valor recorrente (proposta Família); leitor estrito. */
+  get recurringAmountChanges(): RecurringAmountChange[] {
+    return readRecurringAmountChanges(this.state.metadata[RECURRING_AMOUNT_METADATA_KEY])
+  }
+
+  /**
+   * Pede a mudança do valor das PRÓXIMAS cobranças. Repetir a mesma chave devolve a mesma
+   * mudança, mesmo depois de a assinatura mudar de estado; mudança nova só com a assinatura
+   * ativa, sem cancelamento pedido e com a primeira cobrança já configurada.
+   */
+  requestRecurringAmount(
+    input: Readonly<{
+      consumerId: string
+      key: string
+      toCents: bigint
+      itemName: string
+      knownChargeIds: readonly string[]
+    }>,
+    now: Date,
+  ): { change: RecurringAmountChange; created: boolean } {
+    if (input.consumerId !== this.state.consumerId)
+      throw new ValidationError('Mudança de valor de outro consumidor')
+    const changes = this.recurringAmountChanges
+    const same = changes.find(
+      (item) => item.consumerId === input.consumerId && item.key === input.key,
+    )
+    if (!same) {
+      if (
+        this.state.status !== SubscriptionStatus.ACTIVE ||
+        this.state.cancelRequestedAt ||
+        !this.state.providerSubscriptionId
+      )
+        throw new RecurringAmountUnavailableError('A assinatura não está ativa para mudar o valor.')
+      const first = this.state.firstChargePricing
+      if (first && !first.renewalPriceConfirmed)
+        throw new RecurringAmountUnavailableError(
+          'A primeira cobrança da assinatura ainda está sendo configurada.',
+        )
+    }
+    const result = planRecurringAmountChange(changes, {
+      ...input,
+      currentCents: this.state.amount.amountInCents,
+      now,
+    })
+    if (!result.created) return result
+    this.state.metadata = {
+      ...this.state.metadata,
+      [RECURRING_AMOUNT_METADATA_KEY]: [...changes, result.change],
+    }
+    this.touch()
+    return result
+  }
+
+  /**
+   * Resolve a mudança aberta: CONFIRMED (a Efí mostra o valor novo) troca o valor do agregado;
+   * ABANDONED (a Efí ainda tem o valor antigo e não dá mais para mudar antes da próxima cobrança)
+   * mantém; REVIEW (cobrança nova no meio, ou valor desconhecido na Efí) segura para a equipe.
+   * Devolve `false` quando não há o que mudar (já resolvida).
+   */
+  resolveRecurringAmount(
+    key: string,
+    consumerId: string,
+    outcome: 'CONFIRMED' | 'ABANDONED' | 'REVIEW',
+    note: string | null,
+    now: Date,
+  ): boolean {
+    const changes = this.recurringAmountChanges
+    const index = changes.findIndex((item) => item.consumerId === consumerId && item.key === key)
+    const change = changes[index]
+    if (!change) throw new ValidationError('Mudança de valor recorrente desconhecida')
+    if (change.state !== 'REQUESTED') return false
+    if (outcome === 'CONFIRMED') {
+      if (BigInt(change.fromCents) !== this.state.amount.amountInCents)
+        throw new ValidationError('O valor recorrente mudou por outro caminho')
+      this.state.amount = Money.fromCents(BigInt(change.toCents), this.state.amount.currency)
+    }
+    const next = [...changes]
+    next[index] = {
+      ...change,
+      state: outcome,
+      resolvedAt: now.toISOString(),
+      note: note ? note.slice(0, 500) : null,
+    }
+    this.state.metadata = { ...this.state.metadata, [RECURRING_AMOUNT_METADATA_KEY]: next }
+    this.touch()
+    return true
   }
 
   chargeAmount(chargeId: string): Money {

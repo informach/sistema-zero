@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Valor recorrente da base mensal (proposta Família, 04/12/2026)
+
+`payments-subscription-recurring-amount` (`POST /payments/subscriptions/:id/recurring-amount`) em
+`familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, `upstreamAuth: 'resign'`, corpo até
+1 KiB, 120/min, `timeoutMs: 35_000` (o Payments lê, troca e relê a assinatura na Efí). Teste:
+`tests/unit/family-order-config.test.ts`.
+
 ## Saída antecipada e devolução por componente (proposta Família, 04/12/2026)
 
 `family-order-routes.ts`: `members-commerce-license-early-ends` e `payments-partial-refunds`

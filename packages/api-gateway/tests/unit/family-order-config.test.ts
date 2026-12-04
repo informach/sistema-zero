@@ -23,6 +23,7 @@ test('P1-05: entrega e crédito só para o consumer funnel por HMAC', () => {
     ['POST', `/payments/course-credits/${ID}/apply`, 'payments'],
     ['POST', `/payments/course-credits/${ID}/release`, 'payments'],
     ['POST', '/payments/partial-refunds', 'payments'],
+    ['POST', `/payments/subscriptions/${ID}/recurring-amount`, 'payments'],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect(route?.service).toBe(service)
@@ -41,6 +42,17 @@ test('P1-05: entrega e crédito só para o consumer funnel por HMAC', () => {
   })
   expect(registry.resolve('GET', '/payments/partial-refunds', 'v1')?.route.id).not.toBe(
     'payments-partial-refunds',
+  )
+  // Valor da mensalidade da base: só o funil, re-assinado, corpo pequeno e só POST.
+  const recurring = `/payments/subscriptions/${ID}/recurring-amount`
+  expect(registry.resolve('POST', recurring, 'v1')?.route).toMatchObject({
+    id: 'payments-subscription-recurring-amount',
+    upstreamAuth: 'resign',
+    timeoutMs: 35_000,
+    maxBodyBytes: 1024,
+  })
+  expect(registry.resolve('GET', recurring, 'v1')?.route.id).not.toBe(
+    'payments-subscription-recurring-amount',
   )
 })
 

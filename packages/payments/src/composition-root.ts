@@ -28,6 +28,7 @@ import { GetPaymentsStatsService } from './application/payments-stats/get-paymen
 import { GetSubscriptionStatsService } from './application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from './application/process-payment/process-payment.service'
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
+import { RecurringAmountService } from './application/subscription/recurring-amount.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from './application/subscription-card/update-subscription-card.service'
 import { PauseSubscriptionService } from './application/subscription-pause/pause-subscription.service'
@@ -559,6 +560,12 @@ export function createApplication(env: Env): Application {
     credits: new DrizzleCreditApplicationRepository(db),
     courseCredits: new CourseCreditService(payments, courseCreditLookup, subscriptions),
     partialRefunds: new PartialRefundService(payments, gateway, logger),
+    recurringAmounts: new RecurringAmountService(
+      subscriptions,
+      subscriptionOperations,
+      gateway,
+      logger,
+    ),
     recoveryPolicy,
     env,
     logger,

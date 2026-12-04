@@ -388,6 +388,39 @@ export const PartialRefundReceiptSchema = z.strictObject({
 export type PartialRefundReceipt = z.infer<typeof PartialRefundReceiptSchema>
 
 /**
+ * Funil → Payments: valor das PRÓXIMAS cobranças da assinatura da base mensal (proposta Família:
+ * "No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente aceito").
+ * O valor é absoluto (base + extras que continuam); a chave identifica a mudança (repetir consulta,
+ * nunca muda duas vezes). Mínimo de R$ 3, o do cartão na Efí.
+ */
+export const RecurringAmountCommandSchema = z.strictObject({
+  key: z.string().min(1).max(200),
+  amountCents: z.number().int().min(300).max(Number.MAX_SAFE_INTEGER),
+  itemName: z.string().trim().min(1).max(120),
+})
+export type RecurringAmountCommand = z.infer<typeof RecurringAmountCommandSchema>
+
+/**
+ * `requested`: ainda sem a Efí mostrar o valor novo (repetir a chave confere de novo);
+ * `confirmed`: as próximas cobranças saem com o valor novo; `abandoned`: a Efí manteve o valor
+ * antigo e a próxima cobrança chegou perto demais (pedir de novo depois, com outra chave);
+ * `review`: apareceu cobrança no meio da mudança ou valor desconhecido na Efí (equipe confere).
+ */
+export const RECURRING_AMOUNT_STATES = ['requested', 'confirmed', 'abandoned', 'review'] as const
+export const RecurringAmountReceiptSchema = z.strictObject({
+  subscriptionId: id,
+  key: z.string().min(1).max(200),
+  previousCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+  amountCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+  state: z.enum(RECURRING_AMOUNT_STATES),
+  requestedAt: InstantSchema,
+  resolvedAt: InstantSchema.nullable(),
+  /** Valor que as próximas cobranças levam agora, segundo o Payments. */
+  currentCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+})
+export type RecurringAmountReceipt = z.infer<typeof RecurringAmountReceiptSchema>
+
+/**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada
  * do anual, encerrar os componentes vinculados e devolver individualmente a parcela cabível"). A
  * saída vale na hora do pedido; o `operationId` é o pedido (repetir retoma, nunca duplica).
