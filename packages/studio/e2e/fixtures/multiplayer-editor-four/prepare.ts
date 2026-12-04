@@ -3,11 +3,17 @@ import { compileMultiplayerProject } from '../../../src/official-extensions/mult
 import { prepareEditableStudioProject } from '../../../src/state/editableProjectValidation'
 import { familyProject } from '../../../tests/multiplayer/fixtures'
 import { payloadSchema, SAVED_MARKER } from './payload'
+import { semanticSource } from './semanticProject'
 
 const kernelHash = process.argv[2]
 if (!kernelHash || !/^[a-f0-9]{64}$/.test(kernelHash))
   throw new Error('Kernel qualificado ausente.')
 const original = familyProject('cooperative', 'game-2d')
+const scenario = process.argv[3]
+if (scenario) {
+  if (scenario !== 'cooperative' && scenario !== 'turn-based') throw new Error('Cenário inválido.')
+  original.files['script.js'] = semanticSource(scenario)
+}
 original.files['index.html'] = '<canvas id="tela"></canvas>'
 original.files['script.js'] += `
 SZGame2D.onStart(function () {

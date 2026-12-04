@@ -12,6 +12,7 @@ import { z } from 'zod'
  * Local compilation descriptor only; does not qualify online admission or publication. */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 let root: string, server: PreviewServer, origin: string, kernel: Buffer, payload: string
+const semanticPayloads = new Map<string, string>()
 const bun = (args: string[]) =>
   execFileSync('bun', ['--no-env-file', ...args], {
     cwd: repo,
@@ -31,6 +32,15 @@ test.beforeAll(async () => {
     resolve(repo, 'packages/studio/e2e/fixtures/multiplayer-editor-four/prepare.ts'),
     verified.hash,
   ])
+  for (const mode of ['cooperative', 'turn-based'])
+    semanticPayloads.set(
+      mode,
+      bun([
+        resolve(repo, 'packages/studio/e2e/fixtures/multiplayer-editor-four/prepare.ts'),
+        verified.hash,
+        mode,
+      ]),
+    )
   root = await mkdtemp(join(tmpdir(), 'sz-mp-editor-four-'))
   const configFile = fileURLToPath(new URL('../playground/vite.config.ts', import.meta.url))
   const fixture = fileURLToPath(new URL('./fixtures/multiplayer-editor-four', import.meta.url))
@@ -70,6 +80,24 @@ const proofSchema = z.object({
   saved: z.number(),
   sourceSaved: z.boolean(),
   kernelHash: z.string().nullable(),
+  publicState: z
+    .object({
+      round: z.number(),
+      finished: z.boolean(),
+      winner: z.number().nullable(),
+      currentPlayer: z.number().nullable(),
+      teams: z.array(
+        z.object({ teamId: z.string(), players: z.array(z.number()), score: z.number() }),
+      ),
+      entities: z.array(
+        z.object({
+          definitionId: z.string(),
+          ownerSlot: z.number().nullable(),
+          playerBinding: z.boolean(),
+        }),
+      ),
+    })
+    .nullable(),
   heroes: z.array(
     z.array(z.object({ owner: z.number().nullable(), x: z.number(), y: z.number() })),
   ),
@@ -101,12 +129,15 @@ async function author(page: Page, slot: number) {
     })
   return authorSchema.parse(raw)
 }
-async function open(page: Page) {
+async function open(page: Page, mode?: string) {
   await page.route('**/kernel.wasm', (r) =>
     r.fulfill({ body: kernel, contentType: 'application/wasm' }),
   )
   await page.route('**/project.json', (r) =>
-    r.fulfill({ body: payload, contentType: 'application/json' }),
+    r.fulfill({
+      body: mode ? semanticPayloads.get(mode) : payload,
+      contentType: 'application/json',
+    }),
   )
   await page.goto(origin)
   await expect(page.locator('[data-phase="pronto"]')).toBeVisible({ timeout: 60_000 })
@@ -154,6 +185,172 @@ test('four saved-project documents bind native sprites and confirm keyboard move
   // Full-page capture can suspend WebKit while resizing the viewport. Capture the
   // inspected, drained state, not a running tick with a 100 ms external watchdog.
   await page.screenshot({ path: test.info().outputPath('quatro-jogadores.png'), fullPage: true })
+})
+
+const operationsSchema = z.object({
+  slot: z.number(),
+  count: z.number(),
+  players: z.array(z.object({ slot: z.number(), connected: z.boolean() })),
+  counter: z.number(),
+  score: z.number(),
+  current: z.number().nullable(),
+  mine: z.boolean(),
+  secretDenied: z.boolean(),
+  result: z
+    .object({
+      round: z.number(),
+      winner: z.number().nullable(),
+      winnerSeatEpoch: z.number().nullable(),
+    })
+    .nullable(),
+  events: z.object({
+    started: z.number(),
+    joined: z.number(),
+    left: z.number(),
+    changed: z.array(z.number()),
+    completed: z.number(),
+  }),
+})
+async function operations(page: Page, slot: number) {
+  return operationsSchema.parse(
+    await page
+      .frameLocator(`iframe[data-player="${slot}"]`)
+      .locator('body')
+      .evaluate(() => {
+        const reader = Reflect.get(window, 'fatosDasOperacoes')
+        if (typeof reader !== 'function') throw new Error('Programa autoral ausente.')
+        const value: unknown = reader()
+        return value
+      }),
+  )
+}
+async function request(page: Page, slot: number, name: string) {
+  return page
+    .frameLocator(`iframe[data-player="${slot}"]`)
+    .locator('body')
+    .evaluate((_body, name) => {
+      const send = Reflect.get(window, 'pedirOperacao')
+      if (typeof send !== 'function') throw new Error('Pedido autoral ausente.')
+      const value: unknown = send(name)
+      return value
+    }, name)
+}
+
+test('authored cooperation declarations produce shared state, points, objective and native authority through the saved factory', async ({
+  page,
+}) => {
+  await open(page, 'cooperative')
+  for (const slot of [1, 2, 3, 4]) {
+    const state = await operations(page, slot)
+    expect(state).toMatchObject({
+      slot,
+      count: 4,
+      counter: 0,
+      score: 0,
+      secretDenied: true,
+      result: null,
+      events: { started: 1, completed: 0 },
+    })
+    expect(state.players).toEqual([1, 2, 3, 4].map((slot) => ({ slot, connected: true })))
+  }
+  // The acknowledgment is transport admission only. Effects below must be confirmed by the kernel.
+  expect(await request(page, 2, 'prepare')).toBe(true)
+  for (const slot of [1, 2, 3, 4])
+    await expect
+      .poll(async () => ({
+        counter: (await operations(page, slot)).counter,
+        score: (await operations(page, slot)).score,
+      }))
+      .toEqual({ counter: 4, score: 5 })
+  const prepared = (await facts(page)).publicState
+  expect(prepared?.teams.find((t) => t.teamId === 'family')?.players).toEqual([1, 2])
+  expect(
+    prepared?.entities.filter((e) => e.definitionId === 'spark' && e.ownerSlot === 2),
+  ).toHaveLength(1)
+  expect(
+    prepared?.entities.filter(
+      (e) => e.definitionId === 'hero' && e.ownerSlot === 2 && e.playerBinding,
+    ),
+  ).toHaveLength(1)
+  const local = z.object({ before: z.number(), after: z.number() }).parse(
+    await page
+      .frameLocator('iframe[data-player="2"]')
+      .locator('body')
+      .evaluate(() => {
+        const write = Reflect.get(window, 'tentarMoverLocalmente')
+        if (typeof write !== 'function') throw new Error('Tentativa autoral ausente.')
+        const value: unknown = write()
+        return value
+      }),
+  )
+  expect(local.after).toBe(local.before)
+  expect(await request(page, 2, 'award')).toBe(true)
+  for (const slot of [1, 2, 3, 4]) {
+    await expect
+      .poll(async () => ({
+        counter: (await operations(page, slot)).counter,
+        score: (await operations(page, slot)).score,
+        completed: (await operations(page, slot)).events.completed,
+      }))
+      .toEqual({ counter: 5, score: 7, completed: 1 })
+    expect((await operations(page, slot)).events.changed).toEqual([4, 5])
+  }
+  await page.getByRole('button', { name: 'Encerrar Jogador 1', exact: true }).click()
+  for (const slot of [2, 3, 4])
+    await expect
+      .poll(async () => ({
+        count: (await operations(page, slot)).count,
+        left: (await operations(page, slot)).events.left,
+      }))
+      .toEqual({ count: 3, left: 1 })
+  await page.getByRole('button', { name: 'Reabrir vaga 1', exact: true }).click()
+  for (const slot of [2, 3, 4])
+    await expect
+      .poll(async () => ({
+        count: (await operations(page, slot)).count,
+        joined: (await operations(page, slot)).events.joined,
+      }))
+      .toEqual({ count: 4, joined: 1 })
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+})
+
+test('authored turns are kernel confirmed, refuse the wrong player and preserve round lifecycle and winner', async ({
+  page,
+}) => {
+  await open(page, 'turn-based')
+  for (const slot of [1, 2, 3, 4]) {
+    const state = await operations(page, slot)
+    expect(state).toMatchObject({ current: 1, mine: slot === 1, result: null })
+  }
+  // A request from the wrong player can be admitted to the transport, but cannot pass the turn.
+  const tick = (await facts(page)).tick
+  await request(page, 3, 'pass')
+  await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(tick + 5)
+  expect((await operations(page, 3)).current).toBe(1)
+  expect(await request(page, 1, 'pass')).toBe(true)
+  for (const slot of [1, 2, 3, 4])
+    await expect
+      .poll(async () => ({
+        current: (await operations(page, slot)).current,
+        mine: (await operations(page, slot)).mine,
+      }))
+      .toEqual({ current: 2, mine: slot === 2 })
+  expect(await request(page, 2, 'end')).toBe(true)
+  await expect
+    .poll(async () => (await operations(page, 2)).result)
+    .toEqual({ round: 1, winner: null, winnerSeatEpoch: null })
+  expect(await request(page, 2, 'restart')).toBe(true)
+  await expect.poll(async () => (await facts(page)).publicState?.round).toBe(2)
+  await expect.poll(async () => (await operations(page, 1)).mine).toBe(true)
+  expect((await operations(page, 1)).result).toBeNull()
+  expect(await request(page, 1, 'win')).toBe(true)
+  for (const slot of [1, 2, 3, 4])
+    await expect
+      .poll(async () => (await operations(page, slot)).result)
+      .toEqual({ round: 2, winner: 1, winnerSeatEpoch: 1 })
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
 })
 
 test('stopping retires all four real transports, frames and kernel instances', async ({ page }) => {
