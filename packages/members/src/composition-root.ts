@@ -1071,12 +1071,16 @@ export async function createApplication(env: Env): Promise<Application> {
   )
 
   const resolveAttachment = new GetAttachmentDownloadService(checkAccess, courses, progress)
+  // Saúde do curso (melhoria do admin, Lote 11): quem baixou cada material e a leitura por aula.
+  const courseHealth = new DrizzleCourseHealthRepository(db)
   const recordMaterialDownload = new RecordMaterialDownloadService(
     resolveAttachment,
     courses,
     learningRepository,
     sectionProgression,
     clock,
+    courseHealth,
+    logger,
   )
   const resolveEbook = new GetEbookDownloadService(checkAccess, courses, progress, sectionGate)
   liveRewardsImpl = new LiveRewardsService(awardGamification)
@@ -1612,6 +1616,7 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
     lessonQuestions: {
+      health: new CourseHealthService(courseHealth, clock),
       questions: new LessonQuestionService(
         new DrizzleLessonQuestionRepository(db, clock),
         editorial,
@@ -2211,6 +2216,7 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
 import { LessonQuestionService } from './application/editorial/lesson-question.service'
@@ -2232,6 +2238,7 @@ import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructur
 import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
+import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'
 import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,

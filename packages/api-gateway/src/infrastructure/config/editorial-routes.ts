@@ -42,6 +42,8 @@ export function editorialGatewayRoutes(transforms: Route['transforms']): Route[]
       1_024,
     ],
     ['lesson-question-group-item', 'POST', 'lesson-question-groups/:id/item', team, 30, 1_024],
+    // Saúde do curso (Lote 11): leitura da equipe, com o piso de 10 pessoas no Members.
+    ['course-health', 'GET', 'course-health/:id', team, 120, 0],
   ]
   const teamRoutes = routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => ({
     id: `members-editorial-${id}`,

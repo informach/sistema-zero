@@ -32,7 +32,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | publicado |
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
-| 11 | Aba Saúde do curso | members, admin | pendente |
+| 11 | Aba Saúde do curso | members, admin | publicado |
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | pendente |
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | pendente |
 | 14 | Revisão da semana | helpdesk, admin | pendente |
@@ -55,7 +55,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
-| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10); próximos livres a partir de 0238 (Lote 11) |
+| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
 
@@ -539,3 +539,59 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (`tests/db/lesson-questions.test.ts`) e os tipos do Members, do
 member-shell, do gateway e do admin.
+
+### Lote 11: Saúde do curso
+
+O que entrou:
+- Core `@sistemazero/core/course-health`:
+  - o contrato da Saúde (por aula e do curso);
+  - o piso de 10 pessoas (o número vem `null`, a razão só com os dois números à mostra);
+  - "O que olhar primeiro", com regras simples sobre os números que aparecem, no máximo três:
+    - a maior queda de uma aula para a seguinte, de 15 pontos ou mais;
+    - a aula com mais dúvidas, com o minuto mais citado;
+    - o material que menos de 30% de quem concluiu baixa;
+    - a volta depois de 30 dias abaixo de 20%.
+- Members, migration `0238_lesson_material_downloads`: quem baixou cada material de cada aula
+  (primeiro e último download e quantas vezes).
+  - A gravação acontece no registro do download, depois das conferências. Todo material de bloco
+    de materiais passa por ele (o member-shell manda o item em todo download).
+  - A purga dos dados da pessoa apaga essas linhas.
+  - Uma falha na contagem fica registrada e o download segue.
+- Leitura `GET /members/admin/course-health/:id` (equipe), com:
+  - quem chegou (abriu ou concluiu) e quem terminou cada aula;
+  - quem começou e quem terminou o curso;
+  - a volta depois de 30 dias (da primeira aula concluída até a última atividade no curso; quem
+    nunca concluiu uma aula fica fora da base);
+  - as dúvidas por aula em 180 dias, com o minuto mais citado;
+  - quem baixou o material.
+- Admin: o editor do curso ganhou as abas Habilidades (a marcação das seis habilidades no curso,
+  a mesma leitura do Mapa) e Saúde, ao lado de Estrutura, Projetos e Benefícios.
+  - `?aba=saude` abre direto a aba.
+  - `/admin/membros/analises` redireciona para a lista de cursos, e a aba "Análises" saiu de
+    Cursos e trilhas.
+
+Limite: a contagem de quem baixou o material começa com esta entrega (não há histórico antes).
+
+Revisão (`code-review` high): 5 achados importantes e 5 menores, todos corrigidos.
+- O material opcional não chegava ao registro (a tela só mandava o item quando ele era obrigatório). Agora todo material do bloco leva o item, e o servidor decide pela estrutura da aula se ele conta para concluir a parte.
+- Apagar a conta apaga também quem baixou cada material (a purga dos dados da pessoa ganhou a tabela nova, com prova no SQL real).
+- Bloco de materiais apagado (arquivado) deixa de contar como material da aula.
+- A contagem acontece depois de todas as conferências: download recusado não conta.
+- O material compara com quem concluiu a aula desde que a contagem começou (não com todas as conclusões de antes), e o caso de quase ninguém baixar (menos de 10 com base grande) também aparece.
+- A volta depois de 30 dias parte da primeira conclusão, que nunca é sobrescrita.
+- A aba Habilidades mostra carregando e o aviso de falha.
+- O comentário do editor não promete mais que Análises abre a Saúde.
+- O minuto mais citado vira faixa de tempo ("entre 3:00 e 3:59").
+
+Provas na máquina:
+- Core: `course-health.test.ts` 4/4 e typecheck limpo.
+- Members:
+  - `tests/lesson-questions-routes.test.ts` 3/3;
+  - `tests/unit/record-material-download-count.test.ts` 2/2.
+- Gateway: `editorial-routes-config` 6/6.
+- member-shell: `materials-block` 12/12.
+- Admin: `course-health-ui` 3/3, `course-editor-new-module` 1/1, `lesson-publish-navigation`
+  2/2, `nav` 18/18.
+
+Ficam com o CI: SQL real (`tests/db/course-health.test.ts` e `tests/db/user-data-purge.test.ts`) e
+os tipos do Members, do member-shell, do gateway e do admin.

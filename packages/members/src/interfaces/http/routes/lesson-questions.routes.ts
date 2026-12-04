@@ -1,11 +1,14 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
+import type { CourseHealthService } from '../../../application/editorial/course-health.service'
 import type { LessonQuestionService } from '../../../application/editorial/lesson-question.service'
 import { assertInternalCaller } from '../auth'
 import { editorialActor, type Headers } from './editorial.routes'
 
 export interface LessonQuestionRoutesDeps {
   questions: LessonQuestionService
+  /** A Saúde do curso (Lote 11): leitura da equipe, com o piso de privacidade. */
+  health: CourseHealthService
   internalToken: string | undefined
   requireAdminEnabled: boolean
 }
@@ -41,6 +44,14 @@ export function lessonQuestionRoutes(deps: LessonQuestionRoutesDeps) {
           { additionalProperties: false },
         ),
       },
+    )
+    .get(
+      '/members/admin/course-health/:id',
+      ({ headers, params }) => {
+        actor(headers)
+        return deps.health.read(params.id)
+      },
+      { params: t.Object({ id: Uuid }) },
     )
     .get(
       '/members/admin/lesson-questions/lessons/:id',

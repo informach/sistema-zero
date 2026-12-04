@@ -279,7 +279,6 @@ export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Cursos', href: '/admin/membros/cursos' },
   // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
   { label: 'Trilhas', href: '/admin/membros/trilhas' },
-  { label: 'Análises', href: '/admin/membros/analises' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },
 ]

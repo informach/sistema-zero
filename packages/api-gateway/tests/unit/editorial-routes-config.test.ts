@@ -97,3 +97,10 @@ test('dúvidas das aulas: a triagem inteira é da equipe, com auditoria nas escr
     expect(route?.audit !== undefined).toBe(method !== 'GET')
   }
 })
+
+test('Saúde do curso: só leitura, da equipe', () => {
+  const route = registry.resolve('GET', `/members/admin/course-health/${ID}`, 'v1')?.route
+  expect(route?.id).toBe('members-editorial-course-health')
+  expect(route?.authorize?.roles).toEqual(TEAM)
+  expect(registry.resolve('POST', `/members/admin/course-health/${ID}`, 'v1')).toBeUndefined()
+})

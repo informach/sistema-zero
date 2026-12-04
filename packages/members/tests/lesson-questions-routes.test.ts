@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
+import { CourseHealthService } from '../src/application/editorial/course-health.service'
 import { EditorialService } from '../src/application/editorial/editorial.service'
 import { LessonQuestionService } from '../src/application/editorial/lesson-question.service'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
@@ -11,6 +12,17 @@ import { InMemoryLessonQuestionRepository } from './fakes/lesson-question-in-mem
 
 /** Rotas da triagem das dúvidas (melhoria do admin, Lote 10): sessão própria da equipe. */
 const token = 'duvidas-token-interno'
+const KNOWN_COURSE = randomUUID()
+const health = (courseId: string) => ({
+  courseId,
+  title: 'Vilão em aliado',
+  starters: 12,
+  finishers: null,
+  eligibleForReturn: null,
+  returned: null,
+  returnRate: null,
+  lessons: [],
+})
 const team = (role: string, extra: Record<string, string> = {}): Record<string, string> => ({
   'x-internal-token': token,
   'x-auth-user-id': randomUUID(),
@@ -31,6 +43,9 @@ function app() {
     })
     .use(
       lessonQuestionRoutes({
+        health: new CourseHealthService({
+          read: async (courseId) => (courseId === KNOWN_COURSE ? health(courseId) : null),
+        }),
         questions: new LessonQuestionService(
           repository,
           new EditorialService(new InMemoryEditorialRepository()),
@@ -108,5 +123,18 @@ describe('rotas da triagem das dúvidas', () => {
     const { 'x-internal-token': _token, ...semToken } = team('staff')
     expect((await call('GET', path, semToken)).status).toBe(401)
     expect((await call('GET', path, team('user'))).status).toBe(403)
+  })
+
+  test('a Saúde do curso: a equipe lê; curso que não existe é 404', async () => {
+    const { call } = app()
+    const ok = await call('GET', `/members/admin/course-health/${KNOWN_COURSE}`, team('staff'))
+    expect(ok.status).toBe(200)
+    expect(((await ok.json()) as { starters: number }).starters).toBe(12)
+    expect(
+      (await call('GET', `/members/admin/course-health/${randomUUID()}`, team('staff'))).status,
+    ).toBe(404)
+    expect(
+      (await call('GET', `/members/admin/course-health/${KNOWN_COURSE}`, team('user'))).status,
+    ).toBe(403)
   })
 })
