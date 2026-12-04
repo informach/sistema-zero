@@ -159,4 +159,14 @@ describe('Jogo de Treino: código, IR e blocos', () => {
     expect(text).toContain('SZTreino.certa(1)')
     expect(text).toContain('SZTreino.certa(2)')
   })
+
+  test('a volta para blocos preserva a ordem e qual jogo fica ativo', () => {
+    for (const source of [
+      'SZTreino.jogo({ regra: function () { SZTreino.certa(1); } }); SZTreino.jogo({ regra: function () { SZTreino.certa(2); } });',
+      'SZTreino.jogo({ regra: function () { SZTreino.certa(1); } }); console.log("depois");',
+    ]) {
+      const { ir, rebuilt } = roundTrip(source)
+      expect(code(rebuilt)).toBe(code(ir))
+    }
+  })
 })

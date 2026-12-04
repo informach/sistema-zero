@@ -1,0 +1,19 @@
+name: Revisão Jogo de Treino
+on:
+  push:
+    branches: [review/jogo-treino-20261204]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Reproduzir codec e motor reais
+        working-directory: packages/studio
+        run: bun test ./src/official-extensions/training-game/__tests__/codec.test.ts ./src/official-extensions/training-game/__tests__/review.test.ts
