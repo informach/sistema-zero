@@ -309,6 +309,184 @@ export const SubscriptionEndReceiptSchema = z.discriminatedUnion('status', [
 export type SubscriptionEndReceipt = z.infer<typeof SubscriptionEndReceiptSchema>
 
 /**
+ * Saída antecipada de um componente de prazo fixo (proposta Família, "Perfis extras e devolução por
+ * componente"): a equipe encerra o plano de 12 meses, ou só uma criança extra anual, antes do fim.
+ * O Members encerra a fonte do componente na data da saída e, quando ele é a base, também as fontes
+ * das crianças extras ligadas a ela ("Na saída antecipada do anual, encerrar os componentes
+ * vinculados"); extra sozinha nunca arrasta a base. O recibo traz o período comprado de cada fonte
+ * (antes do encerramento), para a memória de cálculo usar as datas reais. Idempotente pela operação.
+ */
+export const LICENSE_EARLY_END_MAX_SOURCES = 100
+export const LicenseEarlyEndCommandSchema = z
+  .strictObject({ operationId: id, orderId: id, componentId: id, endsAt: InstantSchema })
+  .readonly()
+export type LicenseEarlyEndCommand = z.infer<typeof LicenseEarlyEndCommandSchema>
+export const LicenseEarlyEndSourceSchema = z
+  .strictObject({
+    id,
+    version: VersionSchema,
+    /** `base`: a base familiar; `extra`: criança extra ligada a ela. */
+    role: z.enum(['base', 'extra']),
+    purchasedStart: InstantSchema,
+    purchasedEnd: InstantSchema,
+  })
+  .refine(
+    (source) => Date.parse(source.purchasedEnd) > Date.parse(source.purchasedStart),
+    'Período comprado inválido.',
+  )
+  .readonly()
+export type LicenseEarlyEndSource = z.infer<typeof LicenseEarlyEndSourceSchema>
+export const LicenseEarlyEndReceiptSchema = z.discriminatedUnion('status', [
+  z.strictObject({
+    status: z.literal('completed'),
+    operationId: id,
+    endsAt: InstantSchema,
+    sources: z.array(LicenseEarlyEndSourceSchema).min(1).max(LICENSE_EARLY_END_MAX_SOURCES),
+  }),
+  /** Nada vigente a encerrar na data (não entregue, já terminado ou ainda não começado). */
+  z.strictObject({
+    status: z.literal('not_active'),
+    operationId: id,
+    reason: z.string().min(1).max(300),
+  }),
+])
+export type LicenseEarlyEndReceipt = z.infer<typeof LicenseEarlyEndReceiptSchema>
+
+/**
+ * Funil → Payments: devolução parcial de um pagamento do pedido, uma por componente encerrado
+ * (proposta Família, "devolver individualmente a parcela cabível"). A chave identifica o pedido
+ * de devolução (repetir devolve o mesmo); o motivo leva a memória de cálculo resumida. Só Pix.
+ */
+export const PartialRefundCommandSchema = z.strictObject({
+  paymentId: id,
+  key: z.string().trim().min(1).max(200),
+  amountCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+  reason: z.string().trim().min(1).max(500),
+})
+export type PartialRefundCommand = z.infer<typeof PartialRefundCommandSchema>
+export const PARTIAL_REFUND_STATES = [
+  'executing',
+  'unknown',
+  'pending',
+  'succeeded',
+  'rejected',
+] as const
+export const PartialRefundReceiptSchema = z.strictObject({
+  refund: z.strictObject({
+    id,
+    paymentId: id,
+    key: z.string().min(1).max(200),
+    amountCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+    state: z.enum(PARTIAL_REFUND_STATES),
+    providerStatus: z.string().min(1).max(200).nullable(),
+    requestedAt: InstantSchema,
+    completedAt: InstantSchema.nullable(),
+  }),
+  /** Devolvido com prova do provedor neste pagamento, somando todas as devoluções parciais. */
+  refundedCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+})
+export type PartialRefundReceipt = z.infer<typeof PartialRefundReceiptSchema>
+
+/**
+ * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada
+ * do anual, encerrar os componentes vinculados e devolver individualmente a parcela cabível"). A
+ * saída vale na hora do pedido; o `operationId` é o pedido (repetir retoma, nunca duplica).
+ */
+export const FamilyEarlyExitRequestSchema = z.strictObject({
+  operationId: id,
+  orderId: id,
+  componentId: id,
+  reason: z.string().trim().min(3).max(300),
+})
+export type FamilyEarlyExitRequest = z.infer<typeof FamilyEarlyExitRequestSchema>
+
+/** Memória de cálculo de UM componente (a mesma de `refundUnusedDays`, gravada como saiu). */
+export const FamilyRefundMemorySchema = z.strictObject({
+  kind: z.literal('unused_days'),
+  timeZone: z.literal('America/Sao_Paulo'),
+  paidCents: CentsSchema,
+  alreadyRefundedCents: CentsSchema,
+  purchasedStart: InstantSchema,
+  purchasedEnd: InstantSchema,
+  exitAt: InstantSchema,
+  purchasedDays: z.number().int().min(1),
+  unusedDays: z.number().int().min(0),
+  proportionalCents: CentsSchema,
+  refundCents: CentsSchema,
+})
+
+export const FAMILY_EARLY_EXIT_STATES = [
+  /** O Members ainda não confirmou o encerramento. */
+  'requested',
+  /** Encerrado; ao menos uma devolução ainda sem liquidação confirmada. */
+  'refunding',
+  /** Encerrado e cada devolução liquidada (ou nada a devolver). */
+  'completed',
+  /** Nada vigente deste componente na hora da saída. */
+  'not_active',
+  /** Encerrado, mas alguma devolução precisa da equipe financeira. */
+  'needs_review',
+] as const
+export type FamilyEarlyExitState = (typeof FAMILY_EARLY_EXIT_STATES)[number]
+export const FAMILY_EARLY_EXIT_REFUND_STATES = [
+  'nothing_to_refund',
+  'pending',
+  'succeeded',
+  'rejected',
+  'needs_review',
+] as const
+
+export const FamilyEarlyExitLineSchema = z.strictObject({
+  sourceId: id,
+  role: z.enum(['base', 'extra']),
+  orderId: id.nullable(),
+  componentId: id.nullable(),
+  paymentId: id.nullable(),
+  memory: FamilyRefundMemorySchema.nullable(),
+  refundCents: CentsSchema,
+  refundState: z.enum(FAMILY_EARLY_EXIT_REFUND_STATES),
+  providerStatus: z.string().min(1).max(200).nullable(),
+  /** Por que a equipe precisa olhar (sem pagamento conferível, cartão, recusa do provedor). */
+  note: z.string().min(1).max(300).nullable(),
+})
+export type FamilyEarlyExitLine = z.infer<typeof FamilyEarlyExitLineSchema>
+
+export const FamilyEarlyExitViewSchema = z.strictObject({
+  operationId: id,
+  familyId: id,
+  orderId: id,
+  componentId: id,
+  actorId: z.string().min(1).max(200),
+  reason: z.string().min(1).max(300),
+  endsAt: InstantSchema,
+  state: z.enum(FAMILY_EARLY_EXIT_STATES),
+  note: z.string().min(1).max(300).nullable(),
+  lines: z.array(FamilyEarlyExitLineSchema).max(LICENSE_EARLY_END_MAX_SOURCES),
+  createdAt: InstantSchema,
+  updatedAt: InstantSchema,
+})
+export type FamilyEarlyExitView = z.infer<typeof FamilyEarlyExitViewSchema>
+
+/** Componente anual entregue e vigente que a equipe pode encerrar, com a prévia de hoje. */
+export const FamilyEarlyExitCandidateSchema = z.strictObject({
+  orderId: id,
+  componentId: id,
+  role: z.enum(['base', 'extra']),
+  title: z.string().min(1).max(200),
+  periodStartsAt: InstantSchema,
+  periodEndsAt: InstantSchema,
+  paidCents: CentsSchema,
+  /** Devolução se a saída fosse agora; `null` sem pagamento conferível. */
+  preview: FamilyRefundMemorySchema.nullable(),
+})
+export type FamilyEarlyExitCandidate = z.infer<typeof FamilyEarlyExitCandidateSchema>
+export const FamilyEarlyExitOverviewSchema = z.strictObject({
+  candidates: z.array(FamilyEarlyExitCandidateSchema).max(200),
+  exits: z.array(FamilyEarlyExitViewSchema).max(200),
+})
+export type FamilyEarlyExitOverview = z.infer<typeof FamilyEarlyExitOverviewSchema>
+
+/**
  * Período da licença de um componente. Avulso conta da confirmação do financiamento;
  * recorrente usa o período verificado pelo Payments (nunca estimado aqui); o coterminal termina
  * com o principal; a oficina não abre licença por período (ingresso é da P1-16).

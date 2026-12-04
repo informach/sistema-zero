@@ -18,6 +18,7 @@ import type { ListMyPaymentsService } from '../../application/list-my-payments/l
 import type { ListMySubscriptionsService } from '../../application/list-my-subscriptions/list-my-subscriptions.service'
 import type { ListPaymentsService } from '../../application/list-payments/list-payments.service'
 import type { ListSubscriptionsService } from '../../application/list-subscriptions/list-subscriptions.service'
+import type { PartialRefundService } from '../../application/partial-refund/partial-refund.service'
 import type { GetPaymentsOpsService } from '../../application/payments-ops/get-payments-ops.service'
 import type { GetDailyPaymentsStatsService } from '../../application/payments-stats/get-daily-payments-stats.service'
 import type { GetPaymentsStatsService } from '../../application/payments-stats/get-payments-stats.service'
@@ -51,6 +52,7 @@ import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { metricsRoutes } from './routes/metrics.routes'
 import { myRoutes } from './routes/my.routes'
+import { partialRefundsRoutes } from './routes/partial-refunds.routes'
 import { paymentsRoutes } from './routes/payments.routes'
 import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
@@ -64,6 +66,8 @@ export interface HttpDeps {
   credits?: DrizzleCreditApplicationRepository
   /** Proposta Família: crédito do curso avulso reservado no pagamento do curso. */
   courseCredits?: CourseCreditService
+  /** Devolução parcial por componente (proposta Família). */
+  partialRefunds?: PartialRefundService
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -274,6 +278,21 @@ export function createServer(deps: HttpDeps) {
             },
             rateLimiter: deps.rateLimiter,
             courseCredits: deps.courseCredits,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.partialRefunds
+        ? partialRefundsRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            partialRefunds: deps.partialRefunds,
           })
         : new Elysia(),
     )

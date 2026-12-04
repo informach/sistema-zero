@@ -14,6 +14,28 @@
 - Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do
   retorno factual (FAM-24) ainda está em integração; não assumir que email+assinatura extra é base.
 
+
+## Devolução parcial por componente (proposta Família, 04/12/2026)
+
+"Na saída antecipada do anual, encerrar os componentes vinculados e devolver individualmente a
+parcela cabível." `POST /payments/partial-refunds` (só o funil, `PartialRefundCommandSchema`:
+`paymentId`, `key`, `amountCents`, `reason`) devolve PARTE de um pagamento Pix pago. Cada
+devolução mora no próprio pagamento (`metadata.partialRefunds`, chave reservada; leitor estrito
+`readPartialRefunds` com 15 campos) e segue a disciplina do estorno integral: execução
+identificada durável ANTES do PUT, 2xx só prova a solicitação, liquidação pela consulta da
+devolução pelo id com o valor conferido (`getPixRefund`), resposta perdida fica `UNKNOWN` e a
+mesma chave nunca reenvia (consulta). Regras do agregado (`requestPartialRefund`): mesma chave
+com outro valor/motivo → 409; só PAID, só Pix com txid (cartão → 422
+`PARTIAL_REFUND_NOT_SUPPORTED`: a consulta disponível só mostra a cobrança inteira, sem prova
+do valor devolvido); uma em andamento por vez; até 20; a soma das não recusadas nunca passa do
+pago; não convive com estorno integral em andamento nem com crédito (troca de plano ou curso)
+vivo. Depois de qualquer devolução parcial, o estorno integral recusa
+(`PARTIAL_REFUND_CONFLICT`): devolveria de novo o que já saiu.
+
+Pendente (não fingir pronto): devolução parcial NÃO emite evento de pagamento, então a redução
+proporcional do bônus do embaixador e o tratamento fiscal da devolução ficam para a equipe; o
+`refundedAmountInCents` das leituras de negócio ainda conta só o estorno integral.
+
 ## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
 
 A reserva mora no PRÓPRIO pagamento do curso, em `metadata.courseCredit` (+ `courseCreditHistory`

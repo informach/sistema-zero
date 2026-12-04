@@ -21,6 +21,7 @@ import { ListMyPaymentsService } from './application/list-my-payments/list-my-pa
 import { ListMySubscriptionsService } from './application/list-my-subscriptions/list-my-subscriptions.service'
 import { ListPaymentsService } from './application/list-payments/list-payments.service'
 import { ListSubscriptionsService } from './application/list-subscriptions/list-subscriptions.service'
+import { PartialRefundService } from './application/partial-refund/partial-refund.service'
 import { GetPaymentsOpsService } from './application/payments-ops/get-payments-ops.service'
 import { GetDailyPaymentsStatsService } from './application/payments-stats/get-daily-payments-stats.service'
 import { GetPaymentsStatsService } from './application/payments-stats/get-payments-stats.service'
@@ -550,6 +551,7 @@ export function createApplication(env: Env): Application {
     recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
     credits: new DrizzleCreditApplicationRepository(db),
     courseCredits: new CourseCreditService(payments, courseCreditLookup, subscriptions),
+    partialRefunds: new PartialRefundService(payments, gateway, logger),
     recoveryPolicy,
     env,
     logger,

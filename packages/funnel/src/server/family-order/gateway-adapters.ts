@@ -1,6 +1,8 @@
 import { PublishedActivityLibraryAnswerSchema } from '@sistemazero/core/activity-library'
 import {
   ComponentFulfillmentReceiptSchema,
+  LicenseEarlyEndReceiptSchema,
+  PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
@@ -30,6 +32,8 @@ import {
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
+  PartialRefundRefusedError,
+  type PartialRefunds,
   type PayerData,
   type PaymentsPort,
 } from './ports'
@@ -122,6 +126,16 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
         SubscriptionEndReceiptSchema,
       )
     },
+    async endLicenseEarly(command) {
+      const receipt = read(
+        'members',
+        await gateway.postSigned('/members/internal/commerce/license-early-ends', command),
+        LicenseEarlyEndReceiptSchema,
+      )
+      if (receipt.operationId !== command.operationId)
+        throw new OrderDependencyUnavailableError('members', 'Recibo de saída divergente.')
+      return receipt
+    },
     async selectProfiles(command, accountId) {
       return read(
         'members',
@@ -131,6 +145,39 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
         }),
         ProfileSelectionReceiptSchema,
       )
+    },
+  }
+}
+
+/** Recusas da devolução parcial: a equipe financeira decide; o resto tenta de novo depois. */
+const PARTIAL_REFUND_REFUSALS = new Set([
+  'PARTIAL_REFUND_CONFLICT',
+  'PARTIAL_REFUND_NOT_SUPPORTED',
+  'PAYMENT_NOT_FOUND',
+])
+
+/**
+ * Devolução parcial no Payments (`/payments/partial-refunds`, só o funil). O recibo precisa ser
+ * desta chave, deste pagamento e deste valor; qualquer outra coisa é indisponibilidade.
+ */
+export function gatewayPartialRefunds(gateway: GatewayClient): PartialRefunds {
+  return {
+    async request(command) {
+      const result = await gateway.postSigned('/payments/partial-refunds', command)
+      const { code, message } = readPaymentError(result.status, result.body)
+      if ([404, 409, 422].includes(result.status) && PARTIAL_REFUND_REFUSALS.has(code))
+        throw new PartialRefundRefusedError(message ?? 'Devolução recusada pelo Payments.')
+      const parsed = PartialRefundReceiptSchema.safeParse(result.body)
+      if (result.status !== 200 || !parsed.success)
+        throw new OrderDependencyUnavailableError('payments', 'Devolução ainda sem resposta.')
+      const refund = parsed.data.refund
+      if (
+        refund.key !== command.key ||
+        refund.paymentId !== command.paymentId ||
+        refund.amountCents !== command.amountCents
+      )
+        throw new OrderDependencyUnavailableError('payments', 'Recibo de devolução divergente.')
+      return parsed.data
     },
   }
 }

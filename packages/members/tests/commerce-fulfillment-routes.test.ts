@@ -40,6 +40,10 @@ function app(calls: unknown[], token: string | null = TOKEN) {
         calls.push(body)
         return { status: 'not_delivered' as const, operationId: body.operationId }
       },
+      endLicenseEarly: async (body) => {
+        calls.push(body)
+        return { status: 'not_active' as const, operationId: body.operationId, reason: 'teste' }
+      },
       selectProfiles: async (body) => {
         calls.push(body)
         return { operationId: randomUUID(), allocationIds: [], capacity: 2, allocated: 0 }
@@ -89,7 +93,12 @@ describe('P1-05: rotas internas da entrega', () => {
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', authorization: 'Bearer forged' },
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', 'x-auth-user-id': randomUUID() },
     ]
-    for (const path of ['fulfillments', 'profile-selections', 'subscription-ends']) {
+    for (const path of [
+      'fulfillments',
+      'profile-selections',
+      'subscription-ends',
+      'license-early-ends',
+    ]) {
       for (const headers of rejectedHeaders)
         expect((await post(app(calls), headers, path)).status).toBe(401)
       for (const provided of [TOKEN, GENERAL_TOKEN]) {
@@ -105,6 +114,39 @@ describe('P1-05: rotas internas da entrega', () => {
         expect(absent.headers.get('cache-control')).toBe('private, no-store')
       }
     }
+    expect(calls).toHaveLength(1)
+  })
+
+  test('saída antecipada: só o funil, com o comando estrito', async () => {
+    const calls: unknown[] = []
+    const command = {
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      componentId: randomUUID(),
+      endsAt: '2027-03-01T12:00:00.000Z',
+    }
+    const send = (body: unknown) =>
+      app(calls).handle(
+        new Request('http://members.test/members/internal/commerce/license-early-ends', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-internal-token': TOKEN,
+            'x-consumer-id': 'funnel',
+          },
+          body: JSON.stringify(body),
+        }),
+      )
+    const ok = await send(command)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({
+      status: 'not_active',
+      operationId: command.operationId,
+      reason: 'teste',
+    })
+    expect(calls).toEqual([command])
+    expect((await send({ ...command, extra: true })).status).toBe(400)
+    expect((await send({ ...command, endsAt: 'amanhã' })).status).toBe(400)
     expect(calls).toHaveLength(1)
   })
 })
@@ -127,6 +169,9 @@ describe('proposta Família: cursos avulsos dos adultos para o crédito do curso
           throw new Error('Fora deste cenário.')
         },
         endSubscription: async () => {
+          throw new Error('Fora deste cenário.')
+        },
+        endLicenseEarly: async () => {
           throw new Error('Fora deste cenário.')
         },
         selectProfiles: async () => {

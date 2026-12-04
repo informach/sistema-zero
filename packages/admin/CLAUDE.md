@@ -63,6 +63,17 @@ o JWT humano. Custo informado é o custo observado do Estúdio; Pensa/Mural sem 
 não são tratados como gratuitos. Trilhas da Família incluem também cursos parentais existentes,
 sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-2026-12-04.md`.
 
+## Saída antecipada do plano de 12 meses (proposta Família, 04/12/2026)
+
+Na ficha da família (`familias/[familyId]/early-exit-panel.tsx`): o que pode ser encerrado hoje
+(plano de 12 meses e crianças extras anuais, com a prévia "se sair agora") e as saídas pedidas,
+com a memória e o estado de cada devolução. BFF: `GET /api/familias/:id/saidas`,
+`POST /api/familias/saidas` (corpo estrito do core) e `POST /api/familias/saidas/retomar`, todos
+pela borda com o JWT de quem está na tela. A equipe lê; só a administração encerra (o botão fica
+apagado para quem só lê, e a borda e o funil recusam de novo). Uma operação por confirmação:
+repetir o clique retoma a mesma saída. A resposta é conferida pelo contrato do core antes de
+mostrar valores. "Devolvido" só aparece com a liquidação confirmada pelo provedor.
+
 ## Estorno de curso cujo crédito já foi usado (proposta Família, 04/12/2026)
 
 "Se já houve uso, vincular os pedidos para conciliação e tratamento dos direitos aplicáveis, sem

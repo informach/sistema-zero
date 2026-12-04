@@ -733,6 +733,10 @@ export function membersDouble() {
       subscriptionEnds.push(command)
       return { status: 'completed', operationId: command.operationId, sources: [] }
     },
+    async endLicenseEarly(command) {
+      if (mode === 'down') throw unavailable()
+      return { status: 'not_active', operationId: command.operationId, reason: 'Sem fonte.' }
+    },
     async selectProfiles(command) {
       selections.push(command)
       return {

@@ -641,6 +641,11 @@ export class FakePixGateway implements PaymentGateway {
     return { providerRefundId, status: 'EM_PROCESSAMENTO' }
   }
 
+  /** O provedor recebeu a devolução mesmo com a resposta perdida (para a conciliação nos testes). */
+  observePixRefund(txid: string, observation: RefundObservation): void {
+    this.pixRefunds.set(`${txid}:${observation.providerRefundId}`, { ...observation })
+  }
+
   async getPixRefund(txid: string, refundId: string): Promise<RefundObservation> {
     const refund = this.pixRefunds.get(`${txid}:${refundId}`)
     if (!refund) throw new Error('Devolução não encontrada no provedor fake')

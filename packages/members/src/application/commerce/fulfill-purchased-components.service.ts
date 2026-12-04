@@ -3,6 +3,8 @@ import {
   AuthorizedProfileSelectionSchema,
   type ComponentFulfillmentCommand,
   ComponentFulfillmentCommandSchema,
+  type LicenseEarlyEndCommand,
+  LicenseEarlyEndCommandSchema,
   type ProfileSelectionCommand,
   ProfileSelectionCommandSchema,
   type SubscriptionEndCommand,
@@ -41,6 +43,13 @@ export class FulfillPurchasedComponentsService {
   async endSubscription(input: SubscriptionEndCommand) {
     return this.deps.purchases.endSubscription(
       SubscriptionEndCommandSchema.parse(input),
+      this.deps.clock(),
+    )
+  }
+
+  async endLicenseEarly(input: LicenseEarlyEndCommand) {
+    return this.deps.purchases.endLicenseEarly(
+      LicenseEarlyEndCommandSchema.parse(input),
       this.deps.clock(),
     )
   }

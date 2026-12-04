@@ -17,6 +17,7 @@ import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
+import { familyEarlyExitGatewayRoutes } from './src/infrastructure/config/family-early-exit-routes'
 import {
   adultRemovalAdminGatewayRoutes,
   familyIdentityGatewayRoutes,
@@ -1832,6 +1833,7 @@ const config: GatewayConfigInput = {
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    ...familyEarlyExitGatewayRoutes({ funnelInternalToken: FUNNEL_INTERNAL_TOKEN }),
     ...businessMetricsGatewayRoutes({
       payments: paymentsInternalTransforms,
       funnelInternalToken: FUNNEL_INTERNAL_TOKEN,

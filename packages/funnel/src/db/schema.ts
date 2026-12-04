@@ -1,7 +1,10 @@
 import type { CommerceContact, CommerceOrigin } from '@sistemazero/core/commerce'
 import {
   type ComponentFulfillmentReceipt,
+  FAMILY_EARLY_EXIT_STATES,
   FAMILY_ORDER_STATES,
+  type FamilyEarlyExitLine,
+  type FamilyEarlyExitState,
   type FamilyOrderState,
   FULFILLMENT_OPERATION_STATES,
   type FulfillmentOperationState,
@@ -836,8 +839,48 @@ export const annualRenewalNoticeAttempts = funil.table(
   ],
 )
 
+/**
+ * Saída antecipada de um componente anual (proposta Família, devolução por componente): uma linha
+ * por pedido da equipe (`operation_id`). `lines` guarda, por fonte que o Members encerrou, a
+ * memória de cálculo e a devolução no Payments (a chave é a operação mais a fonte). Gravada antes
+ * de qualquer chamada: o ciclo retoma o que ficou no meio, sem duplicar encerramento ou devolução.
+ */
+export const componentEarlyExits = funil.table(
+  'component_early_exits',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    orderId: uuid('order_id').notNull(),
+    componentId: uuid('component_id').notNull(),
+    actorId: text('actor_id').notNull(),
+    reason: text('reason').notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    state: text('state').$type<FamilyEarlyExitState>().notNull(),
+    note: text('note'),
+    lines: jsonb('lines').$type<FamilyEarlyExitLine[]>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('component_early_exits_family_idx').on(t.familyId, t.createdAt),
+    index('component_early_exits_component_idx').on(t.orderId, t.componentId),
+    index('component_early_exits_due_idx')
+      .on(t.updatedAt)
+      .where(sql`${t.state} in ('requested', 'refunding')`),
+    check(
+      'component_early_exits_state_check',
+      sql`${t.state} in (${sqlList(FAMILY_EARLY_EXIT_STATES)})`,
+    ),
+    check(
+      'component_early_exits_lines_check',
+      sql`jsonb_typeof(${t.lines}) = 'array' and (${t.state} <> 'requested' or jsonb_array_length(${t.lines}) = 0)`,
+    ),
+  ],
+)
+
 export const schema = {
   familyOrders,
+  componentEarlyExits,
   purchasedComponents,
   componentAcceptances,
   orderCharges,

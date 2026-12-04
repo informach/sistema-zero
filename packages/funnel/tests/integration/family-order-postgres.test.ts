@@ -32,6 +32,8 @@ import {
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
 import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
+import { createEarlyExits } from '../../src/server/family-order/early-exit'
+import { createEarlyExitStore } from '../../src/server/family-order/early-exit-store'
 import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
@@ -43,6 +45,7 @@ import {
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
+  ANNUAL_EXTRA,
   ANNUAL_LIBRARY,
   ANNUAL_PLAN,
   acceptancesFor,
@@ -251,6 +254,124 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
     })
   }
+
+  test('proposta Família: saída antecipada do anual grava a memória e devolve por componente uma vez', async () => {
+    const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
+    const created = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    const operations = (await operationsOf(created.orderId)).filter(
+      (item) => item.state === 'completed',
+    )
+    expect(operations).toHaveLength(2)
+    const [order] = await db.select().from(familyOrders).where(eq(familyOrders.id, created.orderId))
+    if (!order) throw new Error('Pedido ausente.')
+    const snapshot = order.snapshot.components
+    const roleOf = (componentId: string) =>
+      snapshot.find((item) => item.id === componentId)?.delivery.kind === 'family_profile_extension'
+        ? ('extra' as const)
+        : ('base' as const)
+    const baseOperation = operations.find((item) => roleOf(item.componentId) === 'base')
+    if (!baseOperation) throw new Error('Base ausente.')
+    const sources = operations.map((item) => {
+      if (item.receipt?.status !== 'completed' || !item.period?.endsAt)
+        throw new Error('Entrega sem fonte.')
+      return {
+        id: item.receipt.source.id,
+        version: item.receipt.source.version + 1,
+        role: roleOf(item.componentId),
+        purchasedStart: item.period.startsAt,
+        purchasedEnd: item.period.endsAt,
+      }
+    })
+    const ends: string[] = []
+    const refunds: { key: string; paymentId: string; amountCents: number }[] = []
+    const exitNow = new Date('2027-06-01T12:05:00.000Z')
+    const exits = createEarlyExits({
+      store: createEarlyExitStore(db),
+      members: {
+        async endLicenseEarly(command) {
+          ends.push(command.componentId)
+          return {
+            status: 'completed',
+            operationId: command.operationId,
+            endsAt: command.endsAt,
+            sources,
+          }
+        },
+      },
+      refunds: {
+        async request(command) {
+          refunds.push(command)
+          return {
+            refund: {
+              id: randomUUID(),
+              paymentId: command.paymentId,
+              key: command.key,
+              amountCents: command.amountCents,
+              state: 'succeeded',
+              providerStatus: 'DEVOLVIDO',
+              requestedAt: exitNow.toISOString(),
+              completedAt: exitNow.toISOString(),
+            },
+            refundedCents: command.amountCents,
+          }
+        },
+      },
+      clock: () => exitNow,
+      log: () => {},
+    })
+    const before = await exits.overview({ familyId: order.familyId })
+    expect(before.candidates.map((item) => [item.role, item.paidCents]).sort()).toEqual([
+      ['base', 319_000],
+      ['extra', 53_900],
+    ])
+    const operationId = randomUUID()
+    const request = {
+      operationId,
+      orderId: created.orderId,
+      componentId: baseOperation.componentId,
+      reason: 'A família pediu para sair do plano.',
+    }
+    const exit = await exits.request(request, 'admin-1')
+    expect(exit.state).toBe('completed')
+    expect(exit.endsAt).toBe(exitNow.toISOString())
+    // Um pagamento financia os dois componentes: duas devoluções parciais dele, cada uma com a sua parte.
+    const paymentId = ctx.payments.oneTime()
+    expect(refunds.map((item) => item.paymentId)).toEqual([paymentId, paymentId])
+    expect(exit.lines.map((line) => line.memory?.paidCents).sort()).toEqual(
+      [319_000, 53_900].sort(),
+    )
+    expect(
+      exit.lines.every(
+        (line) =>
+          line.refundState === 'succeeded' &&
+          line.memory?.exitAt === exitNow.toISOString() &&
+          line.refundCents === line.memory.refundCents &&
+          line.refundCents > 0,
+      ),
+    ).toBe(true)
+    // Repetir retoma a mesma operação: nada é encerrado ou devolvido de novo.
+    expect(await exits.request(request, 'admin-1')).toEqual(exit)
+    expect(ends).toHaveLength(1)
+    expect(refunds).toHaveLength(2)
+    const after = await exits.overview({ familyId: order.familyId })
+    expect(after.candidates).toEqual([])
+    expect(after.exits.map((item) => item.operationId)).toEqual([operationId])
+    expect(await createEarlyExitStore(db).due(new Date('2030-01-01T00:00:00.000Z'), 10)).toEqual([])
+    // O banco recusa linhas de devolução antes da resposta do Members.
+    const invalid = await db
+      .execute(sql`
+        insert into funil.component_early_exits (operation_id, family_id, order_id, component_id,
+          actor_id, reason, ends_at, state, note, lines, created_at, updated_at)
+        values (${randomUUID()}::uuid, ${order.familyId}::uuid, ${order.id}::uuid,
+          ${baseOperation.componentId}::uuid, 'admin-1', 'x', now(), 'requested', null,
+          '[{"sourceId":"x"}]'::jsonb, now(), now())`)
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(invalid).toBeInstanceOf(Error)
+  })
 
   test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
     const ctx = setup([MONTHLY_PLAN])

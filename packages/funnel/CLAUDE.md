@@ -12,6 +12,32 @@
 - O anual à vista leva `familyBasis` pelos12 meses; renovação explícita não recebe bônus.
   O consumidor confere histórico factual do Payments, independente da ordem dos webhooks.
 
+
+## Saída antecipada do anual com devolução por componente (proposta Família, 04/12/2026)
+
+`src/server/family-order/early-exit.ts` (regras e orquestração), `early-exit-store.ts`
+(Postgres, tabela `funil.component_early_exits`, migration 0036) e `early-exit-http.ts`
+(`POST /api/internal/family-early-exits/:action`, só pela borda com JWT da equipe: `early-exits`
+lê, `early-exit`/`early-exit-resume` são da administração; sessão de suporte e de perfil → 403).
+
+- Elegível (`earlyExitRole`): componente avulso pago e entregue, base de 12 meses ou criança
+  extra desse plano (12 meses no mesmo carrinho ou coterminal avulsa). Mensal, mês sem cobrança
+  do crédito do curso e bibliotecas ficam fora (o mensal só não renova). Renovação já paga da
+  família começando no fim do período → 409 (tratar a renovação antes).
+- A saída vale na hora do pedido (`endsAt` gravado no `begin`). O Members encerra
+  (`license-early-ends`, a base leva as extras vinculadas) e devolve, por fonte, o período
+  comprado. Cada fonte é ligada ao pedido pela entrega concluída (`receipt.source.id`) e o
+  dinheiro é a soma dos financiamentos `payment` confirmados do componente: crédito não é
+  dinheiro devolvido ("Não descontar crédito promocional como se fosse dinheiro"). A memória
+  é a de `refundUnusedDays`, limitada ao já devolvido por outras saídas do mesmo componente.
+- Sem exatamente um pedido e um pagamento conferíveis, a linha vai para a equipe
+  (`needs_review`), nunca se devolve valor não conferido. Cada linha pede
+  `/payments/partial-refunds` com a chave `early-exit:<operação>:<fonte>`; só `succeeded` conta
+  como devolvido. Recusa do Payments (cartão, saldo, outro estorno) → `needs_review`; sem
+  resposta → continua `pending` e o ciclo (`family_order.early_exit_cycle`, parada há 2 min)
+  consulta pela mesma chave. Repetir a mesma operação retoma, nunca duplica; outra operação
+  sobre o mesmo componente recebe `not_active` do Members.
+
 ## Crédito do curso avulso no pedido familiar (proposta Família, 04/12/2026)
 
 O crédito do curso SUBSTITUIU o crédito de carteira (`credit_applications`) no pedido familiar. A

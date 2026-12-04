@@ -253,6 +253,13 @@
       "when": 1796413684315,
       "tag": "0035_fast_madame_masque",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796416078132,
+      "tag": "0036_curved_lady_bullseye",
+      "breakpoints": true
     }
   ]
 }

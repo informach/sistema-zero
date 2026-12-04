@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)
+
+Em `commerce/family-order.ts`: `LicenseEarlyEnd*` (funil → Members: encerrar na data e devolver o
+período comprado por fonte), `PartialRefund*` (funil → Payments: devolução parcial de um
+pagamento, uma por componente) e `FamilyEarlyExit*` (Admin → funil: pedido, linhas com a
+`FamilyRefundMemorySchema`, estados e a visão da família com a prévia de hoje). A fórmula é a de
+`family-commerce/proration.ts` (`refundUnusedDays`): pago em dinheiro × dias não usados do
+intervalo que o componente comprou, no fuso do contrato, arredondada uma vez por componente e
+limitada ao saldo ainda não devolvido (exemplo da proposta: R$ 265,81 por 180 dias, saída com 90
+→ R$ 132,91, provado no teste do funil).
+
 ## Crédito do curso avulso: a regra (proposta Família, 04/12/2026)
 
 `family-commerce/course-credit.ts`: `familyCourseCredit` decide o crédito de UM curso avulso na
