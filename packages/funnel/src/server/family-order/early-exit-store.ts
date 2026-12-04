@@ -13,7 +13,12 @@ import {
   orderFundings,
   purchasedComponents,
 } from '../../db/schema'
-import { type EarlyExitMoney, type EarlyExitStore, earlyExitState } from './early-exit'
+import {
+  type EarlyExitMoney,
+  type EarlyExitStore,
+  earlyExitRole,
+  earlyExitState,
+} from './early-exit'
 import { FamilyOrderConflictError } from './ports'
 import { readOrderSnapshot } from './snapshot'
 
@@ -94,6 +99,67 @@ export function createEarlyExitStore(db: Database): EarlyExitStore {
     })
   }
 
+  /** A extra aponta uma base real da mesma família; preço ou prazo restante não provam anual. */
+  async function annualParentOf(
+    order: typeof familyOrders.$inferSelect,
+    component: PurchasedOfferComponent,
+  ): Promise<boolean> {
+    if (component.delivery.kind !== 'family_profile_extension') return false
+    const parent = component.delivery.parent
+    if (parent.kind === 'purchase_component') {
+      const base = componentOf(order, parent.componentId)
+      const [funding] = await db
+        .select({ kind: purchasedComponents.fundingKind, state: purchasedComponents.fundingState })
+        .from(purchasedComponents)
+        .where(
+          and(
+            eq(purchasedComponents.orderId, order.id),
+            eq(purchasedComponents.componentId, parent.componentId),
+          ),
+        )
+        .limit(1)
+      return (
+        base !== null && funding?.state === 'funded' && earlyExitRole(base, funding.kind) === 'base'
+      )
+    }
+    if (component.duration.kind !== 'co_termed') return false
+    // Uma licença pode ter renovações. O contrato precisa explicar o mesmo término adquirido
+    // pela extra; uma compra anual antiga da família não torna anual uma base mensal atual.
+    const rows = await db
+      .select({
+        order: familyOrders,
+        componentId: fulfillmentOperations.componentId,
+        fundingKind: purchasedComponents.fundingKind,
+      })
+      .from(fulfillmentOperations)
+      .innerJoin(familyOrders, eq(familyOrders.id, fulfillmentOperations.orderId))
+      .innerJoin(
+        purchasedComponents,
+        and(
+          eq(purchasedComponents.orderId, fulfillmentOperations.orderId),
+          eq(purchasedComponents.componentId, fulfillmentOperations.componentId),
+        ),
+      )
+      .where(
+        and(
+          eq(familyOrders.familyId, order.familyId),
+          eq(fulfillmentOperations.state, 'completed'),
+          eq(purchasedComponents.fundingState, 'funded'),
+          sql`${fulfillmentOperations.receipt}->'source'->>'id' = ${parent.licenseId}`,
+          sql`(${fulfillmentOperations.period}->>'endsAt')::timestamptz = ${component.duration.endsAt}::timestamptz`,
+        ),
+      )
+      .limit(201)
+    if (rows.length > 200)
+      throw new FamilyOrderConflictError('Histórico da base exige conferência antes da saída.')
+    const owners = new Map(rows.map((row) => [`${row.order.id}:${row.componentId}`, row]))
+    if (owners.size !== 1) return false
+    const source = [...owners.values()][0]
+    if (!source) return false
+    const base = componentOf(source.order, source.componentId)
+    return base !== null && earlyExitRole(base, source.fundingKind) === 'base'
+  }
+
   return {
     async componentFacts(orderId, componentId) {
       const [row] = await db
@@ -146,6 +212,7 @@ export function createEarlyExitStore(db: Database): EarlyExitStore {
       return {
         familyId: row.order.familyId,
         component,
+        annualParent: await annualParentOf(row.order, component),
         fundingKind: row.fundingKind,
         funded: row.fundingState === 'funded',
         reviewReason: row.reviewReason ?? row.order.reviewReason,
@@ -326,23 +393,26 @@ export function createEarlyExitStore(db: Database): EarlyExitStore {
         db,
         rows.map((row) => ({ orderId: row.order.id, componentId: row.componentId })),
       )
-      return rows.flatMap((row) => {
+      const candidates: EarlyExitCandidateFacts[] = []
+      for (const row of rows) {
         const component = componentOf(row.order, row.componentId)
         const period = row.period
-        if (!component || !period?.endsAt) return []
+        if (!component || !period?.endsAt) continue
+        const annualParent = await annualParentOf(row.order, component)
+        if (!earlyExitRole(component, row.fundingKind, annualParent)) continue
         const paid = money.get(`${row.order.id}:${row.componentId}`)
-        return [
-          {
-            orderId: row.order.id,
-            componentId: row.componentId,
-            component,
-            fundingKind: row.fundingKind,
-            period: { startsAt: period.startsAt, endsAt: period.endsAt },
-            paymentIds: paid?.paymentIds ?? [],
-            paidCents: paid?.paidCents ?? 0,
-          },
-        ]
-      })
+        candidates.push({
+          orderId: row.order.id,
+          componentId: row.componentId,
+          component,
+          annualParent,
+          fundingKind: row.fundingKind,
+          period: { startsAt: period.startsAt, endsAt: period.endsAt },
+          paymentIds: paid?.paymentIds ?? [],
+          paidCents: paid?.paidCents ?? 0,
+        })
+      }
+      return candidates
     },
 
     async list(familyId) {

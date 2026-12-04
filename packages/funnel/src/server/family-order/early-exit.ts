@@ -38,6 +38,8 @@ export type EarlyExitRole = 'base' | 'extra'
 export type EarlyExitComponentFacts = Readonly<{
   familyId: string
   component: PurchasedOfferComponent
+  /** Prova local do contrato original da base; coterminalidade não basta. */
+  annualParent: boolean
   fundingKind: 'recurring' | 'one_time'
   funded: boolean
   reviewReason: string | null
@@ -59,6 +61,7 @@ export type EarlyExitMoney = Readonly<{
 export type EarlyExitCandidateFacts = EarlyExitMoney &
   Readonly<{
     component: PurchasedOfferComponent
+    annualParent: boolean
     fundingKind: 'recurring' | 'one_time'
     period: Readonly<{ startsAt: string; endsAt: string }>
   }>
@@ -128,13 +131,14 @@ const RESUME_AFTER_MS = 2 * 60_000
 export function earlyExitRole(
   component: PurchasedOfferComponent,
   fundingKind: 'recurring' | 'one_time',
+  annualParent = false,
 ): EarlyExitRole | null {
   if (fundingKind !== 'one_time') return null
   const duration = component.duration
   const annual =
     (duration.kind === 'calendar_months' && duration.months === 12) || duration.kind === 'co_termed'
   if (!annual) return null
-  if (component.delivery.kind === 'family_profile_extension') return 'extra'
+  if (component.delivery.kind === 'family_profile_extension') return annualParent ? 'extra' : null
   if (isFamilyBaseDelivery(component.delivery) && duration.kind === 'calendar_months') return 'base'
   return null
 }
@@ -335,7 +339,7 @@ export function createEarlyExits(deps: EarlyExitDeps) {
           ]),
       )
       const candidates = facts.flatMap<FamilyEarlyExitCandidate>((fact) => {
-        const role = earlyExitRole(fact.component, fact.fundingKind)
+        const role = earlyExitRole(fact.component, fact.fundingKind, fact.annualParent)
         if (!role || exited.has(pairKey(fact.orderId, fact.componentId))) return []
         let preview: FamilyEarlyExitCandidate['preview'] = null
         if (fact.paymentIds.length <= 1)
@@ -382,7 +386,7 @@ export function createEarlyExits(deps: EarlyExitDeps) {
       }
       const facts = await store.componentFacts(command.orderId, command.componentId)
       if (!facts) throw new FamilyOrderNotFoundError('Componente não encontrado neste pedido.')
-      if (!earlyExitRole(facts.component, facts.fundingKind))
+      if (!earlyExitRole(facts.component, facts.fundingKind, facts.annualParent))
         throw new FamilyOrderValidationError(
           'Só o plano de 12 meses e as crianças extras dele têm saída antecipada com devolução.',
         )

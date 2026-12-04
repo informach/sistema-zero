@@ -444,3 +444,15 @@ estável, antes do RPC. Não marca liquidação, recibo ou conclusão; estado e 
 Outro worker recebe linhas distintas e um processo reiniciado alcança o restante. Provas SQL2/23
 incluem disputa de duas seleções e regressão da saída anual; unitários11/60 verdes. Sem DDL,
 nenhum HTTP dentro da trava, nenhum estorno real.
+
+## FAM-32 — coterminalidade não comprova base anual
+
+O classificador aceitava toda extra de cobrança única coterminal como anual, embora esse formato
+também exista na base mensal. Agora exige a definição anual factual do pai, na mesma família,
+ligada à fonte entregue e ao mesmo término contratado. Compra no mesmo carrinho lê também o
+financiamento do pai. Não infere anual por preço nem por dias restantes; base mensal e o mês
+único financiado integralmente por crédito não entram. Fonte ambígua/ausente não autoriza.
+
+RED puro→GREEN11/62; SQL2/26 inclui leitura real de contratos armazenados nas três modalidades e
+regressão anual. Os contratos coterminais dessa prova são fixtures explicitamente armazenadas,
+com schema/hash conferidos; não foi alegado um checkout/Efí real. Sem DDL ou devolução real.

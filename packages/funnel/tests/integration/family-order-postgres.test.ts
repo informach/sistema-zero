@@ -7,6 +7,7 @@ import {
   CourseCreditReserveCommandSchema,
   FamilyPricingQuoteSchema,
   familyQuoteLibraryScope,
+  PurchasedOfferSnapshotV2Schema,
 } from '@sistemazero/core/family-commerce'
 import { FAMILY_BONUS_BASIS_KEYS } from '@sistemazero/core/referrals'
 import { eq, inArray, sql } from 'drizzle-orm'
@@ -43,6 +44,7 @@ import {
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
+import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
@@ -296,6 +298,95 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     expect(new Set(waves.flat()).size).toBe(20)
     // Limpeza só das linhas desta prova no banco GUID descartável.
     await db.delete(componentEarlyExits).where(eq(componentEarlyExits.familyId, familyId))
+  })
+
+  test('saída: extra coterminal exige o contrato anual factual da fonte, não preço ou fim restante', async () => {
+    for (const term of ['annual', 'monthly', 'zero-month'] as const) {
+      const ctx = setup([ANNUAL_PLAN, ANNUAL_EXTRA])
+      const created = await ctx.create()
+      await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+      const [order] = await db
+        .select()
+        .from(familyOrders)
+        .where(eq(familyOrders.id, created.orderId))
+      const operations = await operationsOf(created.orderId)
+      if (!order) throw new Error('Pedido ausente.')
+      const base = order.snapshot.components.find(
+        (c) => c.delivery.kind !== 'family_profile_extension',
+      )
+      const extra = order.snapshot.components.find(
+        (c) => c.delivery.kind === 'family_profile_extension',
+      )
+      const nativeBase = operations.find((op) => op.componentId === base?.id)
+      if (!base || !extra || nativeBase?.receipt?.status !== 'completed')
+        throw new Error('Fonte ausente.')
+      const endsAt = term === 'annual' ? '2027-12-01T12:05:00.000Z' : '2027-01-01T12:05:00.000Z'
+      // Fixture explícita de contratos já confirmados: não exercita aqui o produtor da cotação.
+      // Mantém inclusive o mesmo preço, para impedir inferência de anual por valor cobrado.
+      const baseSourceId = nativeBase.receipt.source.id
+      const snapshot = {
+        ...order.snapshot,
+        pricingMode: term === 'monthly' ? 'mixed' : 'one_time',
+        components: order.snapshot.components.map((c) => {
+          if (c.id === base.id)
+            return {
+              ...c,
+              duration:
+                term === 'monthly'
+                  ? { kind: 'billing_cycle', intervalMonths: 1 }
+                  : { kind: 'calendar_months', months: term === 'annual' ? 12 : 1 },
+              billingAgreementRef: term === 'monthly' ? randomUUID() : null,
+              autoRenew: term === 'monthly',
+            }
+          return {
+            ...c,
+            delivery: {
+              ...extra.delivery,
+              parent: {
+                kind: 'existing_family_license',
+                licenseId: baseSourceId,
+                expectedLicenseVersion: 1,
+              },
+            },
+            duration: {
+              kind: 'co_termed',
+              parentComponentId: baseSourceId,
+              parentContractVersion: 1,
+              endsAt,
+            },
+            billingAgreementRef: null,
+            autoRenew: false,
+          }
+        }),
+      }
+      await db
+        .update(familyOrders)
+        .set({
+          snapshot: PurchasedOfferSnapshotV2Schema.parse(snapshot),
+          snapshotSha256: snapshotSha256(snapshot),
+        })
+        .where(eq(familyOrders.id, order.id))
+      await db
+        .update(purchasedComponents)
+        .set({ fundingKind: term === 'monthly' ? 'recurring' : 'one_time' })
+        .where(eq(purchasedComponents.componentId, base.id))
+      await db
+        .update(fulfillmentOperations)
+        .set({ period: { startsAt: PAID_AT, endsAt } })
+        .where(eq(fulfillmentOperations.orderId, order.id))
+      const store = createEarlyExitStore(db)
+      const facts = await store.componentFacts(order.id, extra.id)
+      expect(facts).not.toBeNull()
+      expect(facts?.annualParent).toBe(term === 'annual')
+      const candidates = await store.candidates(order.familyId, new Date('2026-12-15T12:00:00Z'))
+      const candidate = candidates.find((c) => c.componentId === extra.id)
+      expect(candidate?.annualParent).toBe(term === 'annual')
+      const { earlyExitRole } = await import('../../src/server/family-order/early-exit')
+      if (!facts) throw new Error('Fatos ausentes.')
+      expect(earlyExitRole(facts.component, facts.fundingKind, facts.annualParent)).toBe(
+        term === 'annual' ? 'extra' : null,
+      )
+    }
   })
 
   test('proposta Família: saída antecipada do anual grava a memória e devolve por componente uma vez', async () => {
