@@ -18,19 +18,25 @@ function message(error: unknown): string {
   return (error as ApiError | null)?.message ?? 'Algo deu errado.'
 }
 
-/** A marcação que vale para a conta: pela conta ou pelo e-mail. */
+/** Todas as marcações que valem para a conta: pela conta ou pelo e-mail. */
+export function exclusionsFor(
+  exclusions: readonly MetricsExclusionView[],
+  target: { accountUserId: string | null; email: string | null },
+): MetricsExclusionView[] {
+  const email = target.email?.trim().toLowerCase() ?? null
+  return exclusions.filter(
+    (row) =>
+      (target.accountUserId !== null && row.accountUserId === target.accountUserId) ||
+      (email !== null && row.email === email),
+  )
+}
+
+/** A marcação que vale para a conta (a primeira), para mostrar quem marcou e por quê. */
 export function exclusionFor(
   exclusions: readonly MetricsExclusionView[],
   target: { accountUserId: string | null; email: string | null },
 ): MetricsExclusionView | null {
-  const email = target.email?.trim().toLowerCase() ?? null
-  return (
-    exclusions.find(
-      (row) =>
-        (target.accountUserId !== null && row.accountUserId === target.accountUserId) ||
-        (email !== null && row.email === email),
-    ) ?? null
-  )
+  return exclusionsFor(exclusions, target)[0] ?? null
 }
 
 /**
@@ -82,6 +88,8 @@ export function TestAccountToggle({
     )
 
   const marked = exclusionFor(load.data, { accountUserId, email })
+  // A mesma conta pode ter sido marcada pela conta e pelo e-mail: desmarcar tira as duas.
+  const allMarks = exclusionsFor(load.data, { accountUserId, email })
   const run = async (work: () => Promise<unknown>, done: string) => {
     setBusy(true)
     try {
@@ -112,7 +120,12 @@ export function TestAccountToggle({
             disabled={!canWrite || busy}
             onClick={() =>
               run(
-                () => apiSend(`/api/admin/business/exclusions/${marked.id}`, 'DELETE'),
+                () =>
+                  Promise.all(
+                    allMarks.map((row) =>
+                      apiSend(`/api/admin/business/exclusions/${row.id}`, 'DELETE'),
+                    ),
+                  ),
                 'A conta voltou a contar nos números.',
               )
             }

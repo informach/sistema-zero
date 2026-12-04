@@ -115,6 +115,7 @@ function baseRoutes(): typeof routes {
     '/hub/admin/appeals': { status: 200, body: { items: [], total: 0, limit: 50, offset: 0 } },
     '/helpdesk/team/queues': { status: 200, body: { queues: [] } },
     '/helpdesk/team/absences': { status: 200, body: { absences: [] } },
+    '/helpdesk/team/members': { status: 200, body: { members: [] } },
     '/helpdesk/team/assignments/lookup': { status: 200, body: { assignments: [] } },
     '/members/admin/help-routing/summary': {
       status: 200,
@@ -200,6 +201,43 @@ describe('loadCaixa', () => {
     expect(caixa.sources.find((source) => source.id === 'recados')?.state).toBe('error')
     expect(caixa.queues.find((queue) => queue.key === 'recados')?.partial).toBe(true)
     expect(caixa.items.some((item) => item.queue === 'projetos')).toBe(true)
+  })
+
+  test('quem saiu do cadastro da equipe não recebe item: cai no substituto', async () => {
+    const julio = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
+    const helena = { userId: '11111111-1111-4111-8111-111111111111', name: 'Helena' }
+    const member = (person: typeof julio, active: boolean) => ({
+      ...person,
+      active,
+      plannedHours: 24,
+      reserveHours: 6,
+      updatedBy: helena,
+      updatedAt: AT,
+    })
+    routes['/helpdesk/team/queues'] = {
+      status: 200,
+      body: {
+        queues: [
+          {
+            key: 'projetos',
+            label: 'Projetos',
+            owner: julio,
+            substitute: helena,
+            deadlineHours: 48,
+            updatedBy: helena,
+            updatedAt: AT,
+          },
+        ],
+      },
+    }
+    routes['/helpdesk/team/members'] = {
+      status: 200,
+      body: { members: [member(julio, false), member(helena, true)] },
+    }
+    const caixa = await loadCaixa(request(false))
+    const projeto = caixa.items.find((item) => item.queue === 'projetos')
+    expect(projeto?.owner).toMatchObject({ person: helena, reason: 'substituto' })
+    expect(caixa.teamConfigPartial).toBe(false)
   })
 
   test('sem a configuração das filas, dono e prazo seguem o padrão e a tela avisa', async () => {

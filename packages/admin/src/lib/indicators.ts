@@ -78,14 +78,20 @@ export function monthLabel(month: string): string {
 
 // ── Negócio ────────────────────────────────────────────────────────────────────────────────
 
-/** Famílias ativas (assinaturas mais os planos pagos à vista) e a receita mensal equivalente. */
-export function activeFamilies(stats: Pick<BusinessStats, 'activeByPlan' | 'prepaid'>): {
+/**
+ * Famílias ativas (assinaturas mais os planos pagos à vista, cada família uma vez só, pelo número
+ * do Payments) e a receita mensal equivalente. Sem o número do Payments (versão anterior), soma
+ * as linhas.
+ */
+export function activeFamilies(
+  stats: Pick<BusinessStats, 'activeByPlan' | 'prepaid'> & { activeFamilies?: number },
+): {
   families: number
   monthlyCents: number
 } {
   const rows = [...stats.activeByPlan, ...stats.prepaid]
   return {
-    families: rows.reduce((sum, row) => sum + row.families, 0),
+    families: stats.activeFamilies ?? rows.reduce((sum, row) => sum + row.families, 0),
     monthlyCents: rows.reduce((sum, row) => sum + row.monthlyEquivalentCents, 0),
   }
 }

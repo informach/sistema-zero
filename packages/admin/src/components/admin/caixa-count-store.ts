@@ -27,6 +27,8 @@ function publish(next: CaixaSummary | null) {
 }
 
 export function ensureCaixaCount(force = false): Promise<void> {
+  // Depois de uma ação, a contagem nova não pode ser engolida pela busca que já estava no ar.
+  if (inflight && force) return inflight.then(() => ensureCaixaCount(true))
   if (inflight) return inflight
   if (!force && Date.now() - fetchedAt < TTL_MS) return Promise.resolve()
   inflight = apiGet<CaixaSummary>(`/api/admin/caixa?resumo=1${force ? '&fresco=1' : ''}`)

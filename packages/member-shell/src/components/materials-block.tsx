@@ -87,10 +87,9 @@ export function MaterialsBlockView({
       location.courseSlug,
       location.lessonId,
       item.attachmentId,
-      // Todo material do bloco leva o item: o registro conta quem baixou (Saúde do curso) e, quando
-      // o item é obrigatório para concluir a parte, também a conclusão. Quem decide se é
-      // obrigatório é o servidor, pela estrutura da aula.
-      player?.viewerId && blockRevision
+      // Só o material obrigatório leva o item: o registro (que conta a conclusão e quem baixou, na
+      // Saúde do curso) não pode travar o download de um material opcional.
+      required.includes(item.id) && player?.viewerId && blockRevision
         ? { blockId, itemId: item.id, viewerId: player.viewerId, blockRevision }
         : undefined,
     )

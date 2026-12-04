@@ -100,14 +100,8 @@ describe('contas de teste e leitura de negócio', () => {
       (await call('POST', '/metrics-exclusions', headers('admin'), { reason: 'Sem alvo' })).status,
     ).toBe(400)
     expect((await call('DELETE', `/metrics-exclusions/${SUB}`, headers('admin'))).status).toBe(404)
-    // O professor (Lote 16) não lê a lista inteira, só os ids.
+    // A lista inteira das contas de teste é da equipe (o professor não lê).
     expect((await call('GET', '/metrics-exclusions', headers('professor'))).status).toBe(403)
-    const ids = await call('GET', '/metrics-exclusions/account-ids', headers('professor'))
-    expect(ids.status).toBe(200)
-    expect(await ids.json()).toEqual({ accountUserIds: [] })
-    expect((await call('GET', '/metrics-exclusions/account-ids', headers('customer'))).status).toBe(
-      403,
-    )
   })
 
   test('o período da leitura vai até 400 dias e o começo vem antes do fim', () => {

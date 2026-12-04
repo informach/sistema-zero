@@ -1,5 +1,4 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { TEACHING_ROLES } from '@sistemazero/core/identity'
 import { assertInternalCaller } from './internal-auth'
 
 /**
@@ -10,16 +9,6 @@ import { assertInternalCaller } from './internal-auth'
  */
 const ADMIN_READ_ROLES = new Set(['superadmin', 'admin', 'staff'])
 const ADMIN_WRITE_ROLES = new Set(['superadmin', 'admin'])
-/** A equipe e o professor (melhoria do admin, Lote 16): só a lista de ids das contas de teste. */
-const TEACHING_READ_ROLES = new Set<string>(TEACHING_ROLES)
-
-export function requireTeaching(
-  headers: Record<string, string | undefined>,
-  requireAdminEnabled: boolean,
-  internalToken?: string,
-): void {
-  requireAdminRole(headers, requireAdminEnabled, TEACHING_READ_ROLES, internalToken)
-}
 
 /**
  * Garante que a requisição vem de um usuário admin/staff ATIVO **via gateway**:

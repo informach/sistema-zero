@@ -7,10 +7,18 @@ import type {
   TeamSettingsView,
 } from '@sistemazero/core/team-operations'
 import { TEAM_QUEUE_LABELS } from '@sistemazero/core/team-operations'
-import { eq, gte, inArray } from 'drizzle-orm'
+import { eq, gte, inArray, sql } from 'drizzle-orm'
 import type { TeamRepository } from '../../../domain/ports/team-repository.port'
 import type { Database } from './db'
-import { teamAbsences, teamItemAssignments, teamMembers, teamQueues, teamSettings } from './schema'
+import {
+  protectedHubReports,
+  teamAbsences,
+  teamItemAssignments,
+  teamMembers,
+  teamQueues,
+  teamSettings,
+  ticketAccessExclusions,
+} from './schema'
 
 const SETTINGS_KEY = 'equipe'
 
@@ -218,5 +226,18 @@ export class DrizzleTeamRepository implements TeamRepository {
       .insert(teamSettings)
       .values({ key: SETTINGS_KEY, ...set })
       .onConflictDoUpdate({ target: teamSettings.key, set })
+  }
+
+  async hiddenFromProtectedTicket(ticketId: string, userId: string): Promise<boolean> {
+    const rows = await this.db.execute<{ hidden: boolean }>(sql`
+      select exists(
+        select 1 from ${ticketAccessExclusions}
+        where ${ticketAccessExclusions.ticketId} = ${ticketId}::uuid
+          and ${ticketAccessExclusions.accountId} = ${userId}::uuid
+      ) or exists(
+        select 1 from ${protectedHubReports} p
+        where p.ticket_id = ${ticketId}::uuid and p.automatic_conflicts @> array[${userId}::uuid]
+      ) as hidden`)
+    return Boolean([...rows][0]?.hidden)
   }
 }

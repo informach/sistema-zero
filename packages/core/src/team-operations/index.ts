@@ -264,8 +264,16 @@ export function resolveTeamOwner(input: {
   day: string
   assignment?: Pick<TeamAssignmentView, 'assignee' | 'assignedAt'> | null
   openedAt?: Date | null
+  /**
+   * Quem saiu do cadastro da equipe (inativo): não recebe nada, nem pela fila, nem pela passagem,
+   * nem pela cobertura. O item cai no próximo da régua, como se a pessoa não estivesse ali.
+   */
+  inactive?: ReadonlySet<string>
 }): ResolvedTeamOwner {
   const { queue, absences, day } = input
+  const inactive = input.inactive ?? new Set<string>()
+  const gone = (person: TeamPerson | null | undefined) =>
+    person !== null && person !== undefined && inactive.has(person.userId)
   const assignment =
     input.assignment && assignmentApplies(input.assignment, input.openedAt)
       ? input.assignment
@@ -275,18 +283,19 @@ export function resolveTeamOwner(input: {
   const away: { first: TeamPerson | null } = { first: null }
   const candidates: Array<{ person: TeamPerson; reason: TeamOwnerReason }> = []
   const consider = (person: TeamPerson | null | undefined, reason: TeamOwnerReason) => {
-    if (!person) return
+    if (!person || gone(person)) return
     if (!isAway(person)) {
       candidates.push({ person, reason })
       return
     }
     away.first ??= person
     const cover = absenceOf(person.userId, absences, day)?.coveredBy
-    if (cover && !isAway(cover)) candidates.push({ person: cover, reason: 'cobertura' })
+    if (cover && !isAway(cover) && !gone(cover))
+      candidates.push({ person: cover, reason: 'cobertura' })
   }
   if (assignment) consider(assignment.assignee, 'passado')
   consider(queue.owner, 'dono')
-  if (queue.substitute && !isAway(queue.substitute))
+  if (queue.substitute && !isAway(queue.substitute) && !gone(queue.substitute))
     candidates.push({ person: queue.substitute, reason: 'substituto' })
   const chosen = candidates[0]
   if (!chosen) return { person: null, reason: 'sem_dono', absent: away.first }

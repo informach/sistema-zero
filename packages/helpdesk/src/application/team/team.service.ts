@@ -42,6 +42,12 @@ function adminOnly(queue: TeamQueueKey | null): boolean {
   return queue !== null && ADMIN_ONLY_TEAM_QUEUES.includes(queue)
 }
 
+/** O chamado de uma chave de caso protegido (`protegidos:chamado:<id>`), ou `null`. */
+function protectedTicketOf(itemKey: string): string | null {
+  const match = /^protegidos:chamado:([0-9a-f-]{36})$/i.exec(itemKey)
+  return match?.[1] ?? null
+}
+
 /** A fila declarada E a fila da chave: se qualquer uma for só da administração, o item é. */
 function itemIsAdminOnly(itemKey: string, queue?: TeamQueueKey | null): boolean {
   return adminOnly(queueOfItemKey(itemKey)) || adminOnly(queue ?? null)
@@ -197,11 +203,27 @@ export class TeamService {
     const keys = [...new Set(itemKeys)].filter((key) => admin || !itemIsAdminOnly(key))
     if (keys.length === 0) return { assignments: [] }
     const found = await this.repo.lookupAssignments(keys)
-    return {
-      assignments: admin
-        ? found
-        : found.filter((entry) => !itemIsAdminOnly(entry.itemKey, entry.queue)),
-    }
+    const visible = admin
+      ? found
+      : found.filter((entry) => !itemIsAdminOnly(entry.itemKey, entry.queue))
+    // Quem foi afastado de um caso protegido não sabe nem com quem ele está.
+    const allowed = await Promise.all(
+      visible.map(async (entry) => !(await this.hiddenFrom(entry.itemKey, actor.userId))),
+    )
+    return { assignments: visible.filter((_entry, index) => allowed[index]) }
+  }
+
+  /** A pessoa foi afastada do caso protegido desta chave (falso para as outras filas). */
+  private async hiddenFrom(itemKey: string, userId: string): Promise<boolean> {
+    const ticketId = protectedTicketOf(itemKey)
+    return ticketId !== null && (await this.repo.hiddenFromProtectedTicket(ticketId, userId))
+  }
+
+  /** Caso protegido: nem quem passa nem quem recebe pode estar afastado dele. */
+  private async assertProtectedAccess(itemKey: string, userIds: readonly string[]) {
+    for (const userId of userIds)
+      if (await this.hiddenFrom(itemKey, userId))
+        throw new ForbiddenError('Este caso não pode passar por esta pessoa.')
   }
 
   async assign(actor: Actor, input: unknown): Promise<TeamAssignmentView> {
@@ -210,6 +232,7 @@ export class TeamService {
     const previous = await this.repo.getAssignment(data.itemKey)
     if (previous && itemIsAdminOnly(previous.itemKey, previous.queue))
       requireAdmin(actor, PROTECTED_MESSAGE)
+    await this.assertProtectedAccess(data.itemKey, [actor.userId, data.assignee.userId])
     const assignment: TeamAssignmentView = {
       itemKey: data.itemKey,
       queue: data.queue,
@@ -224,6 +247,7 @@ export class TeamService {
   async clearAssignment(actor: Actor, input: unknown): Promise<{ cleared: boolean }> {
     const { itemKey } = parse(teamItemKeyBodySchema, input)
     if (itemIsAdminOnly(itemKey)) requireAdmin(actor, PROTECTED_MESSAGE)
+    await this.assertProtectedAccess(itemKey, [actor.userId])
     const previous = await this.repo.getAssignment(itemKey)
     if (!previous) return { cleared: false }
     if (itemIsAdminOnly(previous.itemKey, previous.queue)) requireAdmin(actor, PROTECTED_MESSAGE)

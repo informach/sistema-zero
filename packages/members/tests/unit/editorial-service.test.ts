@@ -193,7 +193,10 @@ describe('a trava confere e fecha só o que conferiu', () => {
     await service.create(helena, { kind: 'explicacao', title: 'Explicar o laço', target })
     const pronta = await service.assertReady('lesson', lessonId, { goingLive: false })
     expect(pronta.itemIds).toEqual([])
-    // Na primeira ida ao ar, todo item aberto conta.
+    // Ao pôr no ar, a explicação que nasceu das dúvidas e está no começo não trava (a aula pode
+    // voltar ao ar); o item da própria aula trava até a lista completar.
+    expect((await service.assertReady('lesson', lessonId, { goingLive: true })).itemIds).toEqual([])
+    await service.create(helena, { kind: 'aula', title: 'A própria aula', target })
     await expect(
       service.assertReady('lesson', lessonId, { goingLive: true }),
     ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })

@@ -197,15 +197,20 @@ export class DrizzleFamilyDirectoryReader implements FamilyDirectoryReader {
         .where(and(inArray(profiles.familyId, ids), eq(profiles.status, 'active')))
         .orderBy(asc(profiles.sortOrder), asc(profiles.createdAt)),
     ])
-    // O titular sem vínculo ativo (família migrada ou vínculo encerrado) aparece mesmo assim.
-    const principalIds = rows
-      .map((row) => row.principalUserId)
-      .filter(
-        (id, index, all): id is string =>
-          id !== null &&
-          all.indexOf(id) === index &&
-          !members.some((member) => member.userId === id),
-      )
+    // O titular sem vínculo ativo (família migrada ou vínculo encerrado) aparece mesmo assim. A
+    // conferência é pela PRÓPRIA família: ser membro de outra família da mesma página não conta.
+    const principalIds = [
+      ...new Set(
+        rows.flatMap((row) =>
+          row.principalUserId &&
+          !members.some(
+            (member) => member.familyId === row.id && member.userId === row.principalUserId,
+          )
+            ? [row.principalUserId]
+            : [],
+        ),
+      ),
+    ]
     const principals = principalIds.length
       ? await this.db
           .select({

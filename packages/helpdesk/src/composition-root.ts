@@ -69,7 +69,12 @@ export interface Application {
  */
 const RETENTION_ADVISORY_LOCK_KEY = '71130324050607093'
 /** "Passar para" mais antigo que isto sai na retenção (a Caixa já o ignora quando o item reabre). */
-const TEAM_ASSIGNMENT_RETENTION_DAYS = 90
+/**
+ * Quanto tempo uma passagem ("Passar para") fica guardada. A Caixa já ignora a passagem quando o
+ * item reabre; um ano cobre os casos longos (um caso protegido, um projeto parado) sem a tabela
+ * crescer sem fim.
+ */
+const TEAM_ASSIGNMENT_RETENTION_DAYS = 365
 
 /**
  * Raiz de composição (injeção de dependências). ÚNICO lugar que instancia
@@ -400,7 +405,7 @@ export function createApplication(env: Env): Application {
       `
       await pruneAiData(gate, retentionNow, env.AI_RUN_RETENTION_DAYS)
       // "Passar para" de itens antigos: a Caixa já ignora a passagem quando o item reabre; o que
-      // passou de 90 dias sai, para a tabela não crescer sem fim.
+      // passou de um ano sai, para a tabela não crescer sem fim.
       const assignmentsBefore = new Date(
         retentionNow.getTime() - TEAM_ASSIGNMENT_RETENTION_DAYS * 24 * 60 * 60_000,
       ).toISOString()

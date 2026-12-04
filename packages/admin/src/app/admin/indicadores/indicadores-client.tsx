@@ -451,10 +451,12 @@ function ConversionCard({
       />
     )
   const total = conversionRate(data.summary.sessions, data.summary.paid)
+  const day = (iso: string) =>
+    new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })
   return (
     <IndicatorCard
       question="De onde vêm as compras?"
-      answer={`${data.summary.paid} compras de ${data.summary.sessions} visitas qualificadas (${percentLabel(total)}).`}
+      answer={`${data.summary.paid} compras de ${data.summary.sessions} visitas qualificadas (${percentLabel(total)}), de ${day(data.window.from)} a ${day(data.window.to)}. O funil lê até 92 dias, mesmo quando o período escolhido é maior.`}
       howToRead={howToRead}
     >
       <Table>
@@ -503,7 +505,7 @@ function LearningTab({ query }: { query: string }) {
       <p className="text-sm text-muted-foreground">
         {platformWide
           ? 'Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa.'
-          : 'Só os cursos em que você é autor ou revisor. Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa. Contas de teste marcadas só pelo e-mail podem entrar nestes números.'}
+          : 'Só os cursos em que você é autor ou revisor. Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa. As contas de teste da equipe podem entrar nestes números.'}
       </p>
       {platformWide ? (
         <PlatformLearning data={data} activation={activation} levels={levels} />

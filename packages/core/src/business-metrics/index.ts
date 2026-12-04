@@ -71,12 +71,6 @@ export const metricsExclusionListSchema = z
   .object({ exclusions: z.array(metricsExclusionViewSchema) })
   .strict()
 
-/**
- * Só as contas (ids) marcadas como de teste, sem e-mail nem motivo: a leitura de aprendizagem do
- * professor (melhoria do admin, Lote 16) deixa estas contas de fora sem ver a lista inteira.
- */
-export const metricsExclusionAccountIdsSchema = z.object({ accountUserIds: z.array(uuid) }).strict()
-
 /** Marcar uma conta de teste: pela conta, pelo e-mail ou pelos dois, com o motivo. */
 export const metricsExclusionInputSchema = z
   .object({
@@ -95,6 +89,11 @@ export const businessStatsSchema = z
     window: z.object({ from: instant, to: instant }).strict(),
     /** Quantas contas de teste estão fora das contas. */
     excludedAccounts: amount,
+    /**
+     * As famílias ativas contadas uma vez só, somando assinaturas e planos pagos à vista (a família
+     * com duas assinaturas, ou plano e assinatura, é uma). Opcional: um Payments anterior não manda.
+     */
+    activeFamilies: amount.optional(),
     /** Assinaturas ativas por oferta e periodicidade, com o equivalente mensal. */
     activeByPlan: z.array(
       z

@@ -152,7 +152,8 @@ export function adminRoutes(deps: AdminRoutesDeps) {
               people.push({
                 userId: user.id,
                 name: `${user.firstName} ${user.lastName}`.trim() || 'Sem nome',
-                role: user.role,
+                // A página veio filtrada por este papel.
+                role,
               })
             if (page.items.length < 100) break
           }

@@ -272,6 +272,59 @@ describe('"Passar para"', () => {
     ).toBe(403)
   })
 
+  test('caso protegido: quem foi afastado não consulta, não passa, não recebe e não desfaz', async () => {
+    const { app, repos } = await appComEquipe()
+    const ticketId = '88888888-8888-4888-8888-888888888888'
+    const itemKey = `protegidos:chamado:${ticketId}`
+    const afastado = '66666666-6666-4666-8666-666666666666'
+    const adminAfastado = () =>
+      staffHeaders({ 'x-auth-user-id': afastado, 'x-auth-user-role': 'admin' })
+    repos.team.hiddenProtected.add(`${ticketId}:${afastado}`)
+    // A administração que pode ver passa para a Helena.
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/assignments', {
+          headers: admin(),
+          body: { itemKey, queue: 'protegidos', assignee: HELENA },
+        })
+      ).status,
+    ).toBe(200)
+    // Quem foi afastado nem sabe com quem o caso está.
+    const lookup = await json(
+      await request(app, 'POST', '/helpdesk/team/assignments/lookup', {
+        headers: adminAfastado(),
+        body: { itemKeys: [itemKey] },
+      }),
+    )
+    expect(lookup.assignments).toEqual([])
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/assignments', {
+          headers: adminAfastado(),
+          body: { itemKey, queue: 'protegidos', assignee: JULIO },
+        })
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await request(app, 'POST', '/helpdesk/team/assignments/clear', {
+          headers: adminAfastado(),
+          body: { itemKey },
+        })
+      ).status,
+    ).toBe(403)
+    // Também não dá para passar o caso a quem foi afastado.
+    repos.team.hiddenProtected.add(`${ticketId}:${JULIO.userId}`)
+    expect(
+      (
+        await request(app, 'PUT', '/helpdesk/team/assignments', {
+          headers: admin(),
+          body: { itemKey, queue: 'protegidos', assignee: JULIO },
+        })
+      ).status,
+    ).toBe(403)
+  })
+
   test('declarar outra fila não abre o caso protegido para a equipe', async () => {
     const { app, repos } = await appComEquipe()
     const itemKey = 'protegidos:report:abc'

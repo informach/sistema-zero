@@ -154,6 +154,40 @@ describe('leitura de negócio no BFF', () => {
     ])
   })
 
+  test('a marcada só pela conta vira o e-mail da conta; lista grande demais recusa', async () => {
+    const ACCOUNT = '33333333-3333-4333-8333-333333333333'
+    const mark = (accountUserId: string | null, email: string | null) => ({
+      id: crypto.randomUUID(),
+      accountUserId,
+      email,
+      reason: 'Equipe',
+      markedBy: { userId: '22222222-2222-4222-8222-222222222222', name: 'Helena' },
+      markedAt: '2026-12-01T12:00:00.000Z',
+    })
+    routes['/payments/admin/metrics-exclusions'] = () => ({
+      status: 200,
+      body: { exclusions: [mark(null, 'teste@exemplo.com'), mark(ACCOUNT, null)] },
+    })
+    routes['/auth/admin/users/batch'] = () => ({
+      status: 200,
+      body: { users: [{ id: ACCOUNT, email: 'Conta@Exemplo.com' }] },
+    })
+    expect((await getCampaignConversion({ from: new Date(), to: new Date() })).status).toBe(200)
+    expect((signed.at(-1)?.body as { excludeEmails: string[] }).excludeEmails.sort()).toEqual([
+      'conta@exemplo.com',
+      'teste@exemplo.com',
+    ])
+    routes['/auth/admin/users/batch'] = () => ({ status: 500, body: { error: {} } })
+    expect((await getCampaignConversion({ from: new Date(), to: new Date() })).status).toBe(503)
+    routes['/payments/admin/metrics-exclusions'] = () => ({
+      status: 200,
+      body: {
+        exclusions: Array.from({ length: 501 }, (_, index) => mark(null, `t${index}@exemplo.com`)),
+      },
+    })
+    expect((await getCampaignConversion({ from: new Date(), to: new Date() })).status).toBe(503)
+  })
+
   test('sem a lista das contas de teste, a conversão não sai', async () => {
     routes['/payments/admin/metrics-exclusions'] = () => ({
       status: 503,

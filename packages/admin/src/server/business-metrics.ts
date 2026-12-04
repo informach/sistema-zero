@@ -14,6 +14,7 @@ import type { OfferListItem, Paginated, ProductView } from '@/lib/types'
 import { adminSignedFetch } from './admin-hmac'
 import { listOffers, listProducts } from './catalog'
 import { type GatewayResponse, gatewayFetch } from './gateway'
+import { batchGetUsers } from './users'
 
 const UUID = new RegExp(IDENTITY_UUID_PATTERN)
 const OFF_CONTRACT = (what: string) => ({
@@ -165,15 +166,45 @@ export async function getCampaignConversion(input: {
         },
       },
     }
-  const emails = (exclusions.body as { exclusions: { email: string | null }[] }).exclusions
-    .map((row) => row.email)
-    .filter((email): email is string => email !== null)
+  const rows = (
+    exclusions.body as { exclusions: { email: string | null; accountUserId: string | null }[] }
+  ).exclusions
+  const emails = new Set(rows.flatMap((row) => (row.email ? [row.email.toLowerCase()] : [])))
+  // A marcada só pela conta vira o e-mail da conta (o funil conhece as compras pelo e-mail).
+  const accountOnly = [
+    ...new Set(rows.flatMap((row) => (!row.email && row.accountUserId ? [row.accountUserId] : []))),
+  ]
+  for (let start = 0; start < accountOnly.length; start += 100) {
+    const batch = await batchGetUsers(accountOnly.slice(start, start + 100))
+    if (batch.status >= 400 || !Array.isArray(batch.body?.users))
+      return {
+        status: 503,
+        body: {
+          error: {
+            code: 'EXCLUSIONS_UNAVAILABLE',
+            message: 'Não conseguimos conferir as contas de teste agora. Tente de novo.',
+          },
+        },
+      }
+    for (const user of batch.body.users) if (user.email) emails.add(user.email.toLowerCase())
+  }
+  // Mais e-mails do que o funil aceita: recusa em vez de deixar contas de teste contando.
+  if (emails.size > 500)
+    return {
+      status: 503,
+      body: {
+        error: {
+          code: 'EXCLUSIONS_TOO_MANY',
+          message: 'Há contas de teste demais para esta leitura. Fale com a equipe técnica.',
+        },
+      },
+    }
   return project(
     adminSignedFetch('/funnel/internal/campaign-conversion', {
       body: {
         from: input.from.toISOString(),
         to: input.to.toISOString(),
-        excludeEmails: emails.slice(0, 500),
+        excludeEmails: [...emails],
       },
     }),
     campaignConversionSchema,

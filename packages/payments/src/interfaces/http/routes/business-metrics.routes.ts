@@ -2,7 +2,7 @@ import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { BusinessMetricsService } from '../../../application/business-metrics/business-metrics.service'
-import { requireAdmin, requireAdminWrite, requireTeaching } from '../admin-auth'
+import { requireAdmin, requireAdminWrite } from '../admin-auth'
 
 export interface BusinessMetricsRoutesDeps {
   businessMetrics: BusinessMetricsService
@@ -44,44 +44,37 @@ function writer(headers: Record<string, string | undefined>) {
  * desmarcar conta de teste é da administração.
  */
 export function businessMetricsRoutes(deps: BusinessMetricsRoutesDeps) {
-  return (
-    new Elysia({ prefix: '/payments/admin' })
-      .get('/metrics-exclusions', ({ headers }) => {
-        requireAdmin(headers, deps.requireAdminEnabled, deps.internalToken)
-        return deps.businessMetrics.exclusions()
-      })
-      // O professor (Lote 16) lê só os ids das contas de teste, sem e-mail nem motivo.
-      .get('/metrics-exclusions/account-ids', ({ headers }) => {
-        requireTeaching(headers, deps.requireAdminEnabled, deps.internalToken)
-        return deps.businessMetrics.exclusionAccountIds()
-      })
-      .post('/metrics-exclusions', ({ headers, body, set }) => {
+  return new Elysia({ prefix: '/payments/admin' })
+    .get('/metrics-exclusions', ({ headers }) => {
+      requireAdmin(headers, deps.requireAdminEnabled, deps.internalToken)
+      return deps.businessMetrics.exclusions()
+    })
+    .post('/metrics-exclusions', ({ headers, body, set }) => {
+      requireAdminWrite(headers, deps.requireAdminEnabled, deps.internalToken)
+      set.status = 201
+      return deps.businessMetrics.markExclusion(writer(headers), body)
+    })
+    .delete(
+      '/metrics-exclusions/:id',
+      ({ headers, params }) => {
         requireAdminWrite(headers, deps.requireAdminEnabled, deps.internalToken)
-        set.status = 201
-        return deps.businessMetrics.markExclusion(writer(headers), body)
-      })
-      .delete(
-        '/metrics-exclusions/:id',
-        ({ headers, params }) => {
-          requireAdminWrite(headers, deps.requireAdminEnabled, deps.internalToken)
-          return deps.businessMetrics.unmarkExclusion(writer(headers).userId, params.id)
-        },
-        { params: IdParam },
-      )
-      .get(
-        '/stats/business',
-        ({ headers, query }) => {
-          requireAdmin(headers, deps.requireAdminEnabled, deps.internalToken)
-          const to = query.to ? new Date(query.to) : new Date()
-          const from = query.from ? new Date(query.from) : new Date(to.getTime() - 30 * 86_400_000)
-          const prepaidOfferIds = (query.prepaidOfferIds ?? '')
-            .split(',')
-            .map((id) => id.trim())
-            .filter((id) => /^[A-Za-z0-9_.:-]{1,120}$/.test(id))
-            .slice(0, 50)
-          return deps.businessMetrics.stats({ from, to, prepaidOfferIds })
-        },
-        { query: StatsQuery },
-      )
-  )
+        return deps.businessMetrics.unmarkExclusion(writer(headers).userId, params.id)
+      },
+      { params: IdParam },
+    )
+    .get(
+      '/stats/business',
+      ({ headers, query }) => {
+        requireAdmin(headers, deps.requireAdminEnabled, deps.internalToken)
+        const to = query.to ? new Date(query.to) : new Date()
+        const from = query.from ? new Date(query.from) : new Date(to.getTime() - 30 * 86_400_000)
+        const prepaidOfferIds = (query.prepaidOfferIds ?? '')
+          .split(',')
+          .map((id) => id.trim())
+          .filter((id) => /^[A-Za-z0-9_.:-]{1,120}$/.test(id))
+          .slice(0, 50)
+        return deps.businessMetrics.stats({ from, to, prepaidOfferIds })
+      },
+      { query: StatsQuery },
+    )
 }

@@ -140,18 +140,4 @@ describe('indicadores de aprendizagem no BFF', () => {
     })
     expect((await getLearningIndicators(window)).status).toBe(502)
   })
-
-  test('professor: só os ids das contas de teste, pela rota estreita', async () => {
-    const { teachingTestAccountIds } = await import('../src/server/learning-indicators')
-    routes['/payments/admin/metrics-exclusions/account-ids'] = () => ({
-      status: 200,
-      body: { accountUserIds: [TEST_ACCOUNT] },
-    })
-    expect(await teachingTestAccountIds()).toEqual({ ids: [TEST_ACCOUNT] })
-    routes['/payments/admin/metrics-exclusions/account-ids'] = () => ({
-      status: 403,
-      body: { error: {} },
-    })
-    expect('error' in (await teachingTestAccountIds())).toBe(true)
-  })
 })

@@ -166,6 +166,7 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
 
     const [
       excluded,
+      distinctFamilies,
       activeRows,
       prepaidRows,
       cohortRows,
@@ -177,6 +178,23 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
       this.db.execute<{ count: number }>(
         sql`select count(*)::int as count from ${metricsExclusions} where removed_at is null`,
       ),
+      // Cada família uma vez só: assinatura ativa e plano pago à vista pelo mesmo e-mail (ou pela
+      // conta, quando a assinatura não tem e-mail) contam como uma.
+      this.db.execute<{ families: number }>(sql`
+          select count(distinct key)::int as families from (
+            select coalesce(lower(s.customer->>'email'), s.metadata->>'accountUserId', s.id::text) as key
+            from ${subscriptions} s
+            where s.status = 'ACTIVE' and ${subscriptionIsReal}
+            ${
+              prepaid.length === 0
+                ? sql``
+                : sql`union
+            select lower(p.customer->>'email') as key
+            from ${payments} p
+            where p.subscription_id is null and p.status = 'PAID' and p.paid_at >= ${yearAgo}
+              and p.metadata->>'offerId' in (${textList(prepaid)}) and ${paymentIsReal}`
+            }
+          ) as families`),
       this.db.execute<{
         offerId: string | null
         intervalMonths: number
@@ -297,6 +315,7 @@ export class DrizzleBusinessMetricsRepository implements BusinessMetricsReposito
     return {
       window: { from: input.from.toISOString(), to: input.to.toISOString() },
       excludedAccounts: Number([...excluded][0]?.count ?? 0),
+      activeFamilies: Number([...distinctFamilies][0]?.families ?? 0),
       activeByPlan: [...activeRows].map((row) => ({
         offerId: row.offerId === null ? null : String(row.offerId),
         intervalMonths: Math.max(1, Number(row.intervalMonths)),

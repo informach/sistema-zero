@@ -71,8 +71,11 @@ export function lessonQuestionRoutes(deps: LessonQuestionRoutesDeps) {
         '/members/admin/indicators/learning',
         async ({ headers, query }) => {
           const scope = await deps.scope.of(actor(headers))
-          // O professor lê só o que é dos cursos dele (notas, quedas, dúvidas).
-          return deps.indicators.read(query, scope === 'all' ? null : [...scope])
+          // O professor lê só o que é dos cursos dele (notas, quedas, dúvidas), e a lista de
+          // contas a tirar não é dele: comparar leituras com e sem uma conta diria o que ela fez.
+          if (scope !== 'all')
+            return deps.indicators.read({ from: query.from, to: query.to }, [...scope])
+          return deps.indicators.read(query, null)
         },
         {
           query: t.Object(

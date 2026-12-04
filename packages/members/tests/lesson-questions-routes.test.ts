@@ -236,7 +236,7 @@ describe('rotas da triagem das dúvidas', () => {
   })
 
   test('o professor: só as aulas, a Saúde e os indicadores dos cursos dele, e "Meus cursos"', async () => {
-    const { call, repository, scopes } = app()
+    const { call, repository, scopes, windows } = app()
     const professor = team('professor', { 'x-auth-user-id': PROFESSOR })
     const mineLesson = randomUUID()
     const otherLesson = randomUUID()
@@ -293,8 +293,18 @@ describe('rotas da triagem das dúvidas', () => {
     expect(
       (await call('GET', `/members/admin/course-health/${randomUUID()}`, professor)).status,
     ).toBe(403)
-    expect((await call('GET', '/members/admin/indicators/learning', professor)).status).toBe(200)
+    // A lista de contas a tirar não é do professor: o Members a ignora na leitura dele.
+    expect(
+      (
+        await call(
+          'GET',
+          `/members/admin/indicators/learning?excludeAccountIds=${randomUUID()}`,
+          professor,
+        )
+      ).status,
+    ).toBe(200)
     expect(scopes.at(-1)).toEqual([KNOWN_COURSE])
+    expect(windows.at(-1)?.excludeAccountIds).toEqual([])
     await call('GET', '/members/admin/indicators/learning', team('staff'))
     expect(scopes.at(-1)).toBeNull()
     const mine = await call('GET', '/members/admin/teaching/courses', professor)

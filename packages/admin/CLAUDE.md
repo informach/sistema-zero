@@ -1,12 +1,47 @@
 # CLAUDE.md — @sistemazero/admin
 
-## Melhoria do admin em andamento (03/12/2026)
+## Melhoria do admin (03 e 04/12/2026)
 
-A frente de melhoria do admin reorganiza o menu em 21 itens: Hoje, Caixa, Revisão da semana,
-Indicadores; Pessoas; Conteúdo; Negócio; Configuração. Ela traz Caixa única com dono, substituto
-e prazo, ficha da família, Publicação, Indicadores e papel Professor. Lotes, provas e limites
-ficam em `docs/implantacao/admin-melhoria/README.md`. Antes de mexer no menu, nas abas ou no
-filtro de público, leia esse documento.
+Lotes, provas e limites ficam em `docs/implantacao/admin-melhoria/README.md`. Leia esse
+documento antes de mexer no menu, nas abas, no filtro de público, na Caixa ou nos papéis.
+
+**Menu** (`components/admin/nav.ts`, fonte única). São cinco partes:
+- dia a dia, sem título: Hoje, Caixa, Revisão da semana, Indicadores;
+- Pessoas: Famílias;
+- Conteúdo: Publicação, Cursos e trilhas, Bibliotecas, Jornada, Oficinas, Comunidade, Como fazer,
+  Jogo;
+- Negócio: Vendas, Ofertas e preços, Origem das vendas, Custos de uso;
+- Configuração: Equipe e filas, Políticas, Auditoria, Transição.
+
+As telas que saíram do menu viraram abas (`*_TABS`) e continuam no mesmo endereço. O `alsoMatch`
+liga cada uma ao item dono. O público (Família, Kids) é um filtro no `AdminHeader`, no mesmo
+`platform-store`.
+
+**Caixa** (`server/caixa.ts` + `lib/caixa.ts`). Junta as filas que já existem numa lista só:
+- projetos, recados, dúvidas das aulas, Atendimento e comunidade;
+- casos protegidos, só para superadmin e admin (`canReadProtected`);
+- o dono, o substituto e o prazo de cada fila vêm de Equipe e filas, no Helpdesk.
+
+Cada fonte falha sozinha e aparece como "Não carregou", nunca como lista vazia. O chip do menu lê
+`?resumo=1`, com cache de 30 segundos por pessoa.
+
+**Leituras novas:**
+- Indicadores (`/admin/indicadores`), em três abas, com contas de teste fora;
+- Revisão da semana (`/admin/revisao`), com sinais lidos pelo BFF e congelados ao fechar;
+- horas da equipe ("Semana em horas" no Hoje);
+- Publicação, trilhas, Dúvidas das aulas e a aba Saúde do curso.
+
+**Papéis:**
+- `ADMIN_ROLES` (quem entra) inclui o `professor`;
+- `isTeamRole` (superadmin, admin, staff) é a régua das rotas e telas da equipe;
+- `canWriteRole` (superadmin, admin) continua para quem muda configuração.
+
+**Professor** (Lote 16). Entra com o menu reduzido: Hoje (o Hoje da professora), Caixa (só as
+dúvidas das aulas dele), Indicadores (só Aprendizagem), Publicação e Meus cursos.
+- O resto do painel fica fechado por lista de permitidos (`teachingMayOpen`, no `proxy.ts`).
+- Toda rota nova do BFF que não seja do professor confere `isTeamRole`, ou deixa a borda
+  recusar.
+- Nunca use `isAdminRole` como régua de rota da equipe.
 
 ## Sem console de instituições (proposta Família, 03/12/2026)
 

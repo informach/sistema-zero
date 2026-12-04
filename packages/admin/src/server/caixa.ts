@@ -9,6 +9,7 @@ import {
   type TeamQueueView,
   teamAbsenceViewSchema,
   teamAssignmentViewSchema,
+  teamMemberViewSchema,
   teamQueueViewSchema,
   withDefaultQueues,
 } from '@sistemazero/core/team-operations'
@@ -333,23 +334,33 @@ async function appeals(request: CaixaRequest) {
 
 const Queues = z.object({ queues: z.array(teamQueueViewSchema) })
 const Absences = z.object({ absences: z.array(teamAbsenceViewSchema) })
+const Members = z.object({ members: z.array(teamMemberViewSchema) })
 const Assignments = z.object({ assignments: z.array(teamAssignmentViewSchema) })
 
 async function teamConfig(): Promise<{
   queues: TeamQueueView[]
   absences: TeamAbsenceView[]
+  inactive: ReadonlySet<string>
   partial: boolean
 }> {
-  const [queues, absences] = await Promise.all([
+  const [queues, absences, members] = await Promise.all([
     gatewayFetch('/helpdesk/team/queues').catch(() => null),
     gatewayFetch('/helpdesk/team/absences').catch(() => null),
+    gatewayFetch('/helpdesk/team/members').catch(() => null),
   ])
   const parsedQueues = queues && ok(queues) ? Queues.safeParse(queues.body) : null
   const parsedAbsences = absences && ok(absences) ? Absences.safeParse(absences.body) : null
+  const parsedMembers = members && ok(members) ? Members.safeParse(members.body) : null
   return {
     queues: withDefaultQueues(parsedQueues?.success ? parsedQueues.data.queues : []),
     absences: parsedAbsences?.success ? parsedAbsences.data.absences : [],
-    partial: !parsedQueues?.success || !parsedAbsences?.success,
+    // Quem saiu do cadastro não recebe item (cai no substituto ou fica sem dono).
+    inactive: new Set(
+      parsedMembers?.success
+        ? parsedMembers.data.members.filter((member) => !member.active).map((m) => m.userId)
+        : [],
+    ),
+    partial: !parsedQueues?.success || !parsedAbsences?.success || !parsedMembers?.success,
   }
 }
 
@@ -444,6 +455,7 @@ export async function loadCaixa(request: CaixaRequest): Promise<CaixaResponse> {
     absences: config.absences,
     assignments: lookup.assignments,
     now: request.now,
+    inactive: config.inactive,
   })
   return { ...view, help, teamConfigPartial: config.partial || lookup.partial }
 }

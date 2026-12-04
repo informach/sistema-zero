@@ -14,6 +14,8 @@ export class InMemoryTeamRepository implements TeamRepository {
   readonly absences = new Map<string, TeamAbsenceView>()
   readonly assignments = new Map<string, TeamAssignmentView>()
   settings: TeamSettingsView | null = null
+  /** Pares `chamado:pessoa` afastados de um caso protegido. */
+  readonly hiddenProtected = new Set<string>()
 
   async listMembers(): Promise<TeamMemberView[]> {
     return [...this.members.values()]
@@ -78,5 +80,9 @@ export class InMemoryTeamRepository implements TeamRepository {
 
   async saveSettings(settings: TeamSettingsView): Promise<void> {
     this.settings = structuredClone(settings)
+  }
+
+  async hiddenFromProtectedTicket(ticketId: string, userId: string): Promise<boolean> {
+    return this.hiddenProtected.has(`${ticketId}:${userId}`)
   }
 }

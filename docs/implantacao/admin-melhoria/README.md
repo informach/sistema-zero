@@ -1008,3 +1008,77 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (Members `editorial.repository` e `learning-indicators`, com "Meus
 cursos" e o filtro por curso) e os tipos do Auth, Members, Gateway e admin.
+
+### Revisão completa e entrega
+
+Duas revisões sobre os 23 commits da frente (`c815541df` a `f1900eafd`):
+- `code-review` em `xhigh`: 7 achados importantes e 4 menores, todos corrigidos;
+- uma revisão de segurança independente do papel Professor e dos casos protegidos: nada crítico
+  nem alto, e os três achados baixos foram tratados (dois corrigidos, um registrado como limite).
+
+O que mudou:
+- O material opcional da aula volta a baixar sem passar pelo registro. Só o material obrigatório
+  leva o item, então a contagem da Saúde também fica só nos obrigatórios.
+- A trava da Publicação, ao pôr uma aula ou um curso no ar, exige o item do próprio conteúdo e o
+  que já está em qualificação. A explicação ou correção que nasceu das dúvidas e ainda está no
+  começo não impede uma aula pronta de voltar ao ar.
+- A conta sem família (anterior às famílias) volta a receber acesso manual, na tela da conta em
+  Famílias.
+- "Famílias ativas" conta cada família uma vez só: o Payments manda o número único, somando
+  assinaturas e planos pagos à vista. Ele alimenta o cartão, o custo por família e a Revisão da
+  semana.
+- Quem saiu do cadastro da equipe não recebe mais item da Caixa (dono, substituto, cobertura ou
+  passagem): o item cai no próximo da régua.
+- A busca de famílias não perde mais o titular que também é membro de outra família da mesma
+  página.
+- O cartão de compras por origem diz o período que leu (o funil lê até 92 dias).
+- A conversão tira também as contas de teste marcadas só pela conta, pelo e-mail delas. Lista
+  maior que o funil aceita recusa em vez de cortar.
+- "Desmarcar" a conta de teste tira todas as marcações da conta (pela conta e pelo e-mail).
+- O chip da Caixa não engole a contagem nova depois de uma ação.
+- A passagem ("Passar para") fica guardada por um ano, não por 90 dias.
+- Segurança, casos protegidos: quem foi afastado de um caso protegido não consulta com quem ele
+  está, não passa, não desfaz e não recebe a passagem.
+- Segurança, professor: a lista de contas a tirar da leitura de aprendizagem não é dele. O Members
+  a ignora na leitura do professor (comparar leituras com e sem uma conta diria o que ela fez), e
+  a rota só de ids das contas de teste saiu.
+- Tipos: a rota só de nomes do Auth devolve o papel da página filtrada.
+
+Limites que ficam (entrega):
+- Esta frente entrega a API e o admin. O consumo no app da família fica com a frente Família:
+  - a vitrine de trilhas;
+  - a pergunta com o minuto no caminho do Kids.
+- A parceria familiar não está publicada; as visitas do funil e os planos de 12 meses aparecem
+  conforme os dados existirem.
+- As origens do Referrals (Origem das vendas) seguem sem tirar as contas de teste.
+- A contagem de quem baixou o material começou no Lote 11 e conta só os materiais obrigatórios.
+- A ativação dos pais lê os direitos antigos (`entitlements`); os acessos por fonte (P1-03) entram
+  quando os adultos migrarem.
+- Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora do custo por
+  família.
+- A capacidade das horas é a do cadastro de hoje (sem histórico).
+- O professor:
+  - ainda não abre Bibliotecas, Jornada e Como fazer;
+  - não edita rascunho nem sobe mídia;
+  - na leitura dele, as contas de teste da equipe podem entrar.
+- A administração ainda pode pôr alguém da equipe sem acesso a casos protegidos como dono da fila
+  protegida (o cadastro da equipe não guarda o papel). Essa pessoa continua sem ver o caso.
+
+Provas desta etapa, na máquina:
+- Members:
+  - `editorial-service` 11/11;
+  - `editorial-routes` 7/7, `lesson-questions-routes` 5/5.
+- Helpdesk: `team` 17/17.
+- member-shell: `materials-block` 12/12.
+- Payments: `business-metrics` 5/5.
+- Gateway: `business-metrics-routes-config` e `editorial-routes-config` 10/10.
+- Admin:
+  - `caixa-server` 10/10, `business-bff` 7/7, `test-account-toggle` 3/3;
+  - `indicadores-ui` 7/7, `indicators-bff` 6/6, `indicators-logic` 9/9.
+- Core:
+  - `team-operations` 20/20;
+  - typecheck limpo.
+- Payments: typecheck limpo.
+
+Com o CI: tipos de todos os pacotes, as suítes inteiras, SQL real (inclusive
+`payments/tests/db/business-metrics` com as famílias únicas) e os testes de navegador.

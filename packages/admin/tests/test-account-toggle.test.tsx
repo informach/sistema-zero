@@ -15,7 +15,7 @@ Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
 const React = await import('react')
 const { act } = React
 const { createRoot } = await import('react-dom/client')
-const { TestAccountToggle, exclusionFor } = await import(
+const { TestAccountToggle, exclusionFor, exclusionsFor } = await import(
   '../src/components/admin/test-account-toggle'
 )
 
@@ -78,6 +78,11 @@ describe('conta de teste', () => {
   test('acha a marcação pela conta ou pelo e-mail, sem diferenciar maiúsculas', () => {
     expect(exclusionFor([marca], { accountUserId: null, email: 'Mariana@Exemplo.com' })).toBe(marca)
     expect(exclusionFor([marca], { accountUserId: ACCOUNT, email: null })).toBeNull()
+    // Marcada pela conta e pelo e-mail: as duas marcações valem (e as duas saem ao desmarcar).
+    const pelaConta = { ...marca, id: crypto.randomUUID(), accountUserId: ACCOUNT, email: null }
+    expect(
+      exclusionsFor([marca, pelaConta], { accountUserId: ACCOUNT, email: 'mariana@exemplo.com' }),
+    ).toHaveLength(2)
   })
 
   test('marcada: mostra quem marcou e o motivo; quem só lê vê o Desmarcar apagado', async () => {

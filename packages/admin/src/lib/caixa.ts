@@ -144,6 +144,8 @@ export function buildCaixa(input: {
   absences: readonly TeamAbsenceView[]
   assignments: readonly TeamAssignmentView[]
   now: Date
+  /** Quem saiu do cadastro da equipe: não recebe item (cai no próximo da régua). */
+  inactive?: ReadonlySet<string>
 }): CaixaView {
   const { now } = input
   const day = saoPauloDayKey(now)
@@ -172,6 +174,7 @@ export function buildCaixa(input: {
           day,
           assignment: assignmentOf.get(raw.key) ?? null,
           openedAt,
+          inactive: input.inactive,
         }),
       })
     }

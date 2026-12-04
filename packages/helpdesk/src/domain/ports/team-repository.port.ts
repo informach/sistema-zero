@@ -27,6 +27,11 @@ export interface TeamRepository {
   /** Um item tem no máximo uma pessoa: gravar de novo troca quem recebeu. */
   saveAssignment(assignment: TeamAssignmentView): Promise<void>
   clearAssignment(itemKey: string): Promise<boolean>
+  /**
+   * A pessoa foi afastada do chamado protegido (pedido de afastamento ou conflito automático do
+   * relato): a mesma régua da visibilidade dos chamados.
+   */
+  hiddenFromProtectedTicket(ticketId: string, userId: string): Promise<boolean>
   /** A configuração da equipe (`null` enquanto ninguém configurou). */
   getSettings(): Promise<TeamSettingsView | null>
   saveSettings(settings: TeamSettingsView): Promise<void>

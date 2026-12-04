@@ -1,5 +1,4 @@
 import 'server-only'
-import { metricsExclusionAccountIdsSchema } from '@sistemazero/core/business-metrics'
 import {
   LEARNING_INDICATORS_MAX_EXCLUSIONS,
   type LearningIndicators,
@@ -52,21 +51,6 @@ export async function testAccountIds(): Promise<{ ids: string[] } | { error: str
   if (ids.size > LEARNING_INDICATORS_MAX_EXCLUSIONS)
     return { error: 'Há contas de teste demais para esta leitura. Fale com a equipe técnica.' }
   return { ids: [...ids] }
-}
-
-/**
- * As contas de teste para a leitura do professor (Lote 16): só os ids, pela rota estreita do
- * Payments. As marcadas só pelo e-mail não entram (procurar no Auth é da equipe); a tela avisa.
- */
-export async function teachingTestAccountIds(): Promise<{ ids: string[] } | { error: string }> {
-  const result = await gatewayFetch('/payments/admin/metrics-exclusions/account-ids')
-  const parsed =
-    result.status < 400 ? metricsExclusionAccountIdsSchema.safeParse(result.body) : null
-  if (!parsed?.success)
-    return { error: 'Não conseguimos conferir as contas de teste agora. Tente de novo.' }
-  if (parsed.data.accountUserIds.length > LEARNING_INDICATORS_MAX_EXCLUSIONS)
-    return { error: 'Há contas de teste demais para esta leitura. Fale com a equipe técnica.' }
-  return { ids: parsed.data.accountUserIds }
 }
 
 /**

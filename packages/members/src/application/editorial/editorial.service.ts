@@ -75,6 +75,14 @@ function missingLabels(item: EditorialItemView): string[] {
   return qualificationState(item.kind, item.checks).missing.map((check) => check.label)
 }
 
+/** O tipo de item que é o próprio conteúdo de cada alvo. */
+const OWN_KIND_OF_TARGET: Record<EditorialTargetKind, EditorialItemView['kind']> = {
+  course: 'curso',
+  lesson: 'aula',
+  library: 'biblioteca',
+  activity: 'atividade',
+}
+
 /**
  * A esteira de publicação: pauta, autoria e revisão, produção, qualificação e publicado. Também é
  * a trava que os editores do conteúdo consultam antes de publicar.
@@ -206,7 +214,14 @@ export class EditorialService implements EditorialPublicationGate {
     options: { goingLive: boolean },
   ): Promise<EditorialClearance> {
     const open = await this.repository.openByTarget(kind, id)
-    const counted = options.goingLive ? open : open.filter((item) => item.stage === 'qualificacao')
+    // Pôr no ar exige o item do próprio conteúdo (a aula, o curso...) e o que já está em
+    // qualificação. Uma explicação ou correção que nasceu das dúvidas e ainda está no começo não
+    // trava a volta de uma aula que já estava pronta.
+    const counted = open.filter(
+      (item) =>
+        item.stage === 'qualificacao' ||
+        (options.goingLive && item.kind === OWN_KIND_OF_TARGET[kind]),
+    )
     for (const item of counted) {
       const missing = missingLabels(item)
       if (missing.length > 0)

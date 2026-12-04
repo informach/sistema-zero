@@ -36,16 +36,6 @@ export class BusinessMetricsService {
     return { exclusions: await this.repository.listExclusions() }
   }
 
-  /** Só os ids das contas de teste (sem e-mail nem motivo), para a leitura do professor. */
-  async exclusionAccountIds(): Promise<{ accountUserIds: string[] }> {
-    const rows = await this.repository.listExclusions()
-    return {
-      accountUserIds: [
-        ...new Set(rows.flatMap((row) => (row.accountUserId ? [row.accountUserId] : []))),
-      ],
-    }
-  }
-
   async markExclusion(
     actor: { userId: string; name: string },
     body: unknown,

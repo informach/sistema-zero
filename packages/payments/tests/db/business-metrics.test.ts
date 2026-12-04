@@ -205,6 +205,8 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
     const annual = stats.activeByPlan.find((row) => row.intervalMonths === 12)
     expect(monthly).toMatchObject({ families: 2, monthlyEquivalentCents: 59400 })
     expect(annual).toMatchObject({ families: 1, monthlyEquivalentCents: Math.floor(319000 / 12) })
+    // Cada família uma vez só, somando os planos (a conta de teste fica fora).
+    expect(stats.activeFamilies).toBe(3)
     expect(stats.exits).toEqual({
       total: 1,
       byOrigin: [{ origin: 'CUSTOMER', count: 1 }],
