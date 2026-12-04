@@ -32,7 +32,7 @@ test.beforeAll(async () => {
     resolve(repo, 'packages/studio/e2e/fixtures/multiplayer-editor-four/prepare.ts'),
     verified.hash,
   ])
-  for (const mode of ['cooperative', 'turn-based'])
+  for (const mode of ['cooperative', 'turn-based', 'hostile'])
     semanticPayloads.set(
       mode,
       bun([
@@ -435,5 +435,58 @@ test('changing the editor project revokes all old document capabilities without 
   await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
   await expect(page.locator('[data-phase="parado"]')).toBeVisible()
   await expect(page.locator('iframe[data-player]')).toHaveCount(0)
+  expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+})
+
+test('author prototype hooks cannot capture native bindings and forged proxies are refused before property reads', async ({
+  page,
+}) => {
+  await open(page, 'hostile')
+  const attackSchema = z.object({
+    detector: z.boolean(),
+    calls: z.number(),
+    captures: z.number(),
+    proxyReads: z.number(),
+    forgedDenied: z.boolean(),
+  })
+  async function inspect(slot: number) {
+    return attackSchema.parse(
+      await page
+        .frameLocator(`iframe[data-player="${slot}"]`)
+        .locator('body')
+        .evaluate(() => {
+          const inspect = Reflect.get(window, 'conferirAtaque')
+          if (typeof inspect !== 'function') throw new Error('O ataque autoral não foi instalado.')
+          const value: unknown = inspect()
+          return value
+        }),
+    )
+  }
+  await expect.poll(async () => (await facts(page)).tick).toBeGreaterThanOrEqual(60)
+  for (const slot of [1, 2, 3, 4]) {
+    expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
+    const observed = await inspect(slot)
+    expect(observed).toMatchObject({
+      detector: true,
+      captures: 0,
+      proxyReads: 0,
+      forgedDenied: true,
+    })
+    expect(observed.calls).toBeGreaterThan(0)
+  }
+  const before = await author(page, 1)
+  await page.frameLocator('iframe[data-player="1"]').locator('canvas').click()
+  await page.keyboard.down('ArrowRight')
+  try {
+    await expect.poll(async () => (await author(page, 1)).x).toBeGreaterThan(before.x + 2)
+  } finally {
+    await page.keyboard.up('ArrowRight')
+  }
+  await page.getByRole('button', { name: 'Conferir partida', exact: true }).click()
+  await expect(page.locator('[data-phase="conferindo"]')).toBeVisible()
+  for (const slot of [1, 2, 3, 4])
+    expect(await inspect(slot)).toMatchObject({ captures: 0, proxyReads: 0, forgedDenied: true })
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
   expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
 })
