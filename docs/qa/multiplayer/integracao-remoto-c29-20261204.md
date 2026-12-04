@@ -47,3 +47,16 @@ Esta integração não constitui o aceite online das MP-30 à MP-38. As nove eta
 A MP-41 continua recebida, sem integração integral. A correção isolada da camada tardia do Pygame Zero já tem prova e commit próprios; ela não equivale ao aceite do pygame-ce. Os achados de concorrência do kernel precisam de reprodução e correção com nova qualificação oficial do WASM; mudar a fixture não os encerra.
 
 Não houve deploy, mudança de catálogo ou acesso a banco compartilhado. O CI normal final da branch permanece uma conferência distinta dos roteiros deste recibo.
+
+
+## Complemento do CI normal, 04/12
+
+O CI normal do commit `2af8e6dc9`, [run 47359587044](https://github.com/informach/sistema-zero/actions/runs/47359587044), aprovou os quatro grupos globais de tipos, os três grupos Chromium, Firefox, WebKit, Kids, Molda, Arquipélago, kernel, extensões Python, macOS e a imagem Members. O job geral reprovou em dois casos da contagem de downloads; os bancos explícitos posteriores desse job não devem ser apresentados como executados.
+
+O teste antigo forçava objetos incompletos com `as never` e não fornecia `findCourseById`, agora obrigatório para classificar o fato pelo curso. A falha foi reproduzida localmente: zero aprovações e duas reprovações com o mesmo erro. Foram incorporadas somente as correções desse arquivo já publicadas em `d53658e92`, `089655a04` e `8d893bf6d`, conforme o blob final `14e960778c06c7d47de61c1e2595b8fca05cd820` de `0260fbbdf`. Não se importou o J3 nem se alterou o serviço para aceitar a fixture incompleta.
+
+A prova passa a usar o resolvedor real do anexo e os serviços tipados de `buildApp`, com curso publicado, concessão de acesso e material válido. Confere as contagens de Kids e adulto, com o tipo do sujeito, e a entrega preservada quando o registro da contagem falha. A conferência local passou com três casos e seis asserções. O [run 47367200246](https://github.com/informach/sistema-zero/actions/runs/47367200246), árvore `7fb35e047850f8d180077e330992b25dd8b9e2fd`, aprovou novamente esses casos, a formatação e os tipos completos do Members. Pacotes e scripts coincidem com os preparados para o commit.
+
+O primeiro job Windows reprovou a consulta de versão do Node, embora o runner tivesse Node 24.22.3. A causa não foi reproduzida na execução instrumentada: os quatro probes ficaram entre 109 e 2.718 ms, com o orçamento original de dez segundos; os 66 casos nativos passaram. A primeira reprodução reduzida tinha três falhas de importação de receitas pela ausência de `.sistemazero`, corrigida no checkout de QA. A reexecução do próprio job original também passou, sem alterar código ou limites: 66 casos nativos e 95 do desktop. Não se afirma uma correção de causa que não foi identificada.
+
+Esse histórico conserva as falhas iniciais e suas provas. Um CI normal do novo HEAD ainda precisa conferir o conjunto após a correção da fixture e o complemento nativo; o run antigo não é rotulado como integralmente verde. Não houve deploy ou banco compartilhado.
