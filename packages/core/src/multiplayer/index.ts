@@ -58,6 +58,22 @@ export {
   PublicationSpaceSchema,
   studioPublicationOwnerMaterial,
 } from './publication-binding'
+export type {
+  PublicationBindingEvidenceV2,
+  PublicationBindingRead,
+  PublicationBindingV2,
+  PublicationBoundEvent,
+  StoredPublicationBindingV2,
+} from './publication-binding-v2'
+export {
+  PublicationBindingEvidenceV2Schema,
+  PublicationBindingReadSchema,
+  PublicationBindingV2Schema,
+  PublicationBoundEventSchema,
+  publicationBindingEvidenceV2Material,
+  readStoredPublicationBindingV2,
+  StoredPublicationBindingV2Schema,
+} from './publication-binding-v2'
 export type { PublicationExecution } from './publication-execution'
 export { PublicationExecutionSchema, readPublicationExecution } from './publication-execution'
 export type {

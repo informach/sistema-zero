@@ -42,6 +42,8 @@ Usar o `LearningSubjectSchema` que já existe no remoto: `adult_account` com `ac
 
 A publicação e as cotas precisam de identidade tipada de autor e proveniência conferida no servidor. O alvo do binding passa a ser versionado com sujeito; a mudança exige readers, storage e eventos compatíveis antes dos escritores. O antigo par conta/perfil não pode ser convertido por substituição textual ou usado como fallback de autoria. Inventariar consumidores e migrar apenas registros cuja origem foi demonstrada.
 
+O [lote do contrato de leitura](../2026-12-03-multiplayer-autoria-tipagem.md) implementa a representação v2, a correlação do recibo integral e a leitura explícita dos dois formatos. O escritor operacional continua no formato histórico até que persistência, fontes e consumidores nativos estejam integrados. As [provas do lote](../../../qa/multiplayer/MP-09-10-autoria-v2-contratos.md) não constituem aceite integral das MP-09/10.
+
 Os dois adultos com aprendizagem coberta possuem contas, progresso, perguntas privadas e projetos próprios. Gestão da criança depende de guarda atual e permissão específica. Terceiro responsável legítimo pode ter gestão necessária sem receber uma terceira vaga paga. Saída do pacote, guarda restrita, maioridade e exclusão têm tratamentos próprios, sem transferir obra ou apagar criança de outro sujeito.
 
 No remoto, a fonte de controles está em `packages/core/src/guardian-subject-context/index.ts`, `packages/auth/src/application/internal/read-guardian-subject-context.service.ts` e no adaptador de Members. Consumir a finalidade e a permissão que essa fonte realmente comprova; ela não concede automaticamente outras ações do Multiplayer. Propagar a janela original e versões sem renová-las no consumidor. Vínculo escolar e matrícula não substituem guarda nem dão acesso ao histórico doméstico.
@@ -107,7 +109,7 @@ Os aceites locais de MP-09 a MP-13 são preservados como história e reabertos p
 
 ## 8. Sincronização contínua com o remoto
 
-Bases remotas inspecionadas: `10b760a47` e, na segunda busca, `origin/staging` em `6600156b8`. Os três commits adicionais renomeiam o app para `packages/familia` / `@sistemazero/familia`, atualizam referências e mudam a entrada do funil para Família/Kids, retirando a página pública do código institucional. Código Multiplayer preservado em `f03e086ae`. A [conferência inicial](../../../qa/multiplayer/sincronizacao-familia-20261203.md) distingue recebimento, integração e qualificação. A proposta foi materializada nesta branch; o código remoto ainda não foi mergeado.
+Bases remotas inicialmente inspecionadas: `10b760a47` e `6600156b8`. Os três commits adicionais renomeiam o app para `packages/familia` / `@sistemazero/familia`, atualizam referências e mudam a entrada do funil para Família/Kids, retirando a página pública do código institucional. Código Multiplayer preservado em `f03e086ae`. A [conferência inicial](../../../qa/multiplayer/sincronizacao-familia-20261203.md) distingue recebimento, integração e qualificação. A integração posterior incorporou o remoto até `52fbf1701` no checkout próprio, pelos merges `db9d53af9` e `62a0ee608`; o [relatório de integração](../../../qa/multiplayer/integracao-familia-20261203.md) registra conflitos, migrations, correções e limites da qualificação. Nenhuma mudança foi aplicada à staging compartilhada ou à produção nesta rodada.
 
 Antes de cada lote e de seu fechamento:
 

@@ -12,14 +12,14 @@
 
 ## Revisão vigente de 03/12/2026
 
-A [adequação Família/Kids/Escola](2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) prevalece sobre os pressupostos anteriores. Família preserva aprendizagem adulta e recebe gestão parental; Kids mantém perfil e aparelho próprios; Escola é etapa futura. Nenhum produto de clínicas/instituições. A proposta consolidada já está no remoto e foi materializada nesta branch; a integração de código remoto ainda exige resolver e qualificar os conflitos.
+A [adequação Família/Kids/Escola](2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md) prevalece sobre os pressupostos anteriores. Família preserva aprendizagem adulta e recebe gestão parental; Kids mantém perfil e aparelho próprios; Escola é etapa futura. Nenhum produto de clínicas/instituições. O remoto até `52fbf1701` foi integrado em checkout próprio e seus conflitos foram resolvidos por domínio. A qualificação global e a adequação dos escritores ao sujeito nativo continuam em andamento.
 
 **Execução confirmada pela dona:** Multiplayer termina em T e individual em T + 12 meses de calendário. Edição de projetos iniciados termina em T + 30 dias, consulta/exportação em T + 90 dias. Retenção não concede uso; arquivos de jogo ainda autorizado não podem ser apagados pelo GC de exportação. T é o fim da última fonte aplicável ao escopo.
 
 ## Restrições globais
 
 - Uma extensão principal por projeto; Multiplayer é o único complemento permitido. Não confundir bibliotecas npm ou recursos internos com extensões principais.
-- Três salas simultâneas por perfil autor, somadas entre todas as suas publicações. Quatro pessoas por sala, incluindo o anfitrião. Um anfitrião pode ser outra pessoa autorizada e o autor pode estar ausente.
+- Três salas simultâneas por sujeito de aprendizagem autor, somadas entre todas as suas publicações. Quatro pessoas por sala, incluindo o anfitrião. Um anfitrião pode ser outra pessoa autorizada e o autor pode estar ausente.
 - Mesmos blocos visíveis e contrato semântico; adaptações próprias para cinco motores JavaScript e cinco Python. Uma partida usa uma revisão, linguagem e motor determinados.
 - Blocos, Ponte, Código e Pro, onde o modo existe, são parte da entrega. Não inventar um modo Pro Python para declarar uma matriz artificialmente simétrica.
 - Multiplayer para no encerramento efetivo do direito do autor. Cancelar renovação preserva o período já pago. Jogos individuais hospedados têm mais doze meses de calendário.

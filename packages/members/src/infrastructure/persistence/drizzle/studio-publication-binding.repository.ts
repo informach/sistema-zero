@@ -3,6 +3,7 @@ import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import {
   PublicationBindingCandidateSchema,
   PublicationBindingSchema,
+  PublicationBoundEventSchema,
 } from '@sistemazero/core/multiplayer'
 import { and, eq, max, ne, or, sql } from 'drizzle-orm'
 import type {
@@ -98,7 +99,7 @@ export class DrizzleStudioPublicationBindingRepository
         spaceId: binding.space.id,
         ...captured,
       })
-      const payload = {
+      const payload = PublicationBoundEventSchema.parse({
         version: 1,
         publicationId: binding.publicationId,
         revision: binding.revision,
@@ -107,7 +108,7 @@ export class DrizzleStudioPublicationBindingRepository
         audience: binding.audience,
         receiptHash: captured.receiptHash,
         ownershipVersion,
-      }
+      })
       await tx.insert(hostingOutbox).values({
         eventId: captured.receiptId,
         aggregateId: binding.publicationId,

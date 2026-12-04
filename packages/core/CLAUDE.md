@@ -1,5 +1,9 @@
 # CLAUDE.md — @sistemazero/core
 
+## Multiplayer: contrato de autoria v2 preparado (03/12/2026)
+
+`multiplayer/publication-binding-v2.ts` usa o `LearningSubjectSchema` canônico e preserva o vínculo histórico sem conversão. Recibo integral correlaciona autor, prova Hub e revisão/owner/hashes do artefato; `readStoredPublicationBindingV2` confere SHA-256 do corpo canônico capturado antes do await. Integridade não comprova autoridade atual. Eventos v1/v2 explícitos; nenhuma emissão operacional v2, licença ou ativação escolar. Persistência e consumidores nativos ainda pendentes. Provas em `docs/qa/multiplayer/MP-09-10-autoria-v2-contratos.md`.
+
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 
 `commercial-directory.ts`: seleção privada por UUID ou slug (até100 referências, não o inventário),
