@@ -8,11 +8,9 @@ import { NativeFreeCreationsService } from '../../src/application/creations/nati
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
-import {
-  entitlements,
-  learningCreations,
-} from '../../src/infrastructure/persistence/drizzle/schema'
+import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { grantProvedIndependentEntitlement } from '../fixtures/proved-independent-course'
 import {
   numberedAcceptanceFixture,
   numberedProofFixture,
@@ -33,35 +31,30 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
     const id = randomUUID(),
       productId = randomUUID(),
       at = new Date(base)
-    await db()
-      .insert(entitlements)
-      .values({
-        id,
-        userId: owner,
+    await grantProvedIndependentEntitlement(db(), {
+      id,
+      userId: owner,
+      productId,
+      productKind: 'content',
+      accessType: 'community',
+      courseRef: 'molda',
+      sourceId: id,
+      idempotencyKey: id,
+      snapshot: {
+        offerId: id,
+        offerSlug: 'fixture',
         productId,
-        productKind: 'content',
+        sku: 'molda',
+        name: 'Ferramenta QA',
+        kind: 'content',
         accessType: 'community',
         courseRef: 'molda',
-        sourceKind: 'manual',
-        sourceId: id,
-        idempotencyKey: id,
-        snapshot: {
-          offerId: id,
-          offerSlug: 'fixture',
-          productId,
-          sku: 'molda',
-          name: 'Ferramenta QA',
-          kind: 'content',
-          accessType: 'community',
-          courseRef: 'molda',
-          fulfillment: null,
-          resolvedAt: at.toISOString(),
-        },
-        grantedAt: at,
-        expiresAt,
-        createdAt: at,
-        updatedAt: at,
-      })
+        fulfillment: null,
+        resolvedAt: at.toISOString(),
+      },
+      grantedAt: at,
+      expiresAt,
+    })
   }
   function create(
     source: ReturnType<typeof freeToolActorFixture>,
