@@ -961,9 +961,9 @@ const config: GatewayConfigInput = {
       ],
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
-      // Lote 14 (Famílias e Escolas): o `enroll-existing-plan` (conferir a inscrição + ler o plano +
-      // confirmar no `institutions`, que cria o perfil e o vínculo no auth) e o `status` com a
-      // confirmação depois do pagamento passam dos 15 s de sempre.
+      // Lote 15 (Famílias e Escolas): o `status` e o `pay` com a conclusão da troca de plano depois
+      // do pagamento (cancelar a assinatura antiga) passam dos 15 s de sempre. O `enroll-existing-plan`
+      // do lote 14 saiu no E1 do Sistema Zero Escola (04/12/2026); o prazo fica.
       timeoutMs: 45_000,
     },
     {
@@ -3949,16 +3949,16 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/members/webhooks/grant-manual',
       service: 'members',
-      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) e, desde o lote 16
-      // de Famílias e Escolas, o institutions (cada mês do plano de cortesia) chamam. Sem a
-      // allowlist, qualquer consumer HMAC do registry (auth/fiscal/members/marketing, que só
-      // mandam e-mail) alcançaria a concessão com assinatura válida. A borda não confere se o
-      // consumidor existe: na produção, sem o consumidor `institutions`, nada muda.
+      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) chama. O institutions
+      // (cada mês do plano de cortesia, lote 16 de Famílias e Escolas) saiu no E1 do Sistema Zero
+      // Escola (04/12/2026). Sem a allowlist, qualquer consumer HMAC do registry
+      // (auth/fiscal/members/marketing, que só mandam e-mail) alcançaria a concessão com
+      // assinatura válida.
       auth: {
         required: true,
         mode: 'any',
         strategies: ['hmac'],
-        allowedConsumers: ['referrals', 'institutions'],
+        allowedConsumers: ['referrals'],
       },
       upstreamAuth: 'resign',
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
@@ -6113,12 +6113,12 @@ if (ARQUIPELAGO_URL) {
 // tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Lote 11: o
 // consumidor HMAC `institutions` (INSTITUTIONS_HMAC_SECRET, o MESMO do serviço; opcional, fora do
 // PROD_REQUIRED_SECRETS) e as rotas internas de vínculo do auth, com o token interno do auth.
-// Lote 16: a rota interna do members que conta as famílias pagantes pelo código mora no módulo
-// (só existe com o serviço) e leva o token interno do members.
+// Lote 16: a rota interna do members que contava as famílias pagantes pelo código saiu no E1
+// (04/12/2026), com o plano de cortesia.
 // Lote 17: a sincronização do mural (`PUT /hub/internal/institution-walls/:id`) e a moderação
 // da instituição (`/hub/institution/:id/...`) também moram no módulo, com o token interno do hub.
-// Lote 18: as leituras internas do members para a tarefa e o plano (os conjuntos usáveis e as
-// evidências de vários perfis) moram no módulo, com o token interno do members.
+// Lote 18: as leituras internas do members para a tarefa (os conjuntos usáveis e as evidências
+// de vários perfis) moram no módulo, com o token interno do members.
 const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
   authTransforms: authInternalTransforms,
   membersTransforms: membersInternalTransforms,

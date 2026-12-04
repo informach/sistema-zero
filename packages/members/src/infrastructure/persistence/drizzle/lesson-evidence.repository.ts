@@ -1,4 +1,3 @@
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import { and, desc, eq, gte, inArray, isNull, lte, sql } from 'drizzle-orm'
 import type {
   LessonEvidenceFacts,
@@ -6,15 +5,11 @@ import type {
   LessonEvidenceTimelineRow,
 } from '../../../domain/lesson-sets/lesson-evidence'
 import type { SkillFacts } from '../../../domain/ports/learning-repository.port'
-import type {
-  JourneyLevelsReader,
-  LessonEvidenceReader,
-} from '../../../domain/ports/lesson-evidence-reader.port'
+import type { LessonEvidenceReader } from '../../../domain/ports/lesson-evidence-reader.port'
 import type { Database } from './db'
 import { DrizzleLearningRepository } from './learning.repository'
 import {
   courses,
-  kidsJourneyEarned,
   lessonBlocks,
   lessonCompletions,
   lessonEvidence,
@@ -371,25 +366,5 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         },
       ]
     })
-  }
-}
-
-/**
- * Lote 19 (`POST /members/internal/journey-levels`): `select user_id, level from
- * members.kids_journey_earned where user_id = any(...)`, pela PK. SÓ LEITURA: o posto ganho e
- * guardado; nada é calculado nem gravado.
- */
-export class DrizzleJourneyLevelsRepository implements JourneyLevelsReader {
-  constructor(private readonly db: Database) {}
-
-  async levels(
-    profileIds: readonly string[],
-  ): Promise<{ profileId: string; level: JourneyLevelSlug }[]> {
-    if (!profileIds.length) return []
-    const rows = await this.db
-      .select({ profileId: kidsJourneyEarned.userId, level: kidsJourneyEarned.level })
-      .from(kidsJourneyEarned)
-      .where(inArray(kidsJourneyEarned.userId, [...profileIds]))
-    return rows
   }
 }

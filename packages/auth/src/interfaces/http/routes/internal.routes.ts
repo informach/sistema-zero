@@ -1,5 +1,3 @@
-import { ageOnDay, parseProfileAgesRequest } from '@sistemazero/core/institutions'
-import { saoPauloDayKey } from '@sistemazero/core/time'
 import { Elysia, t } from 'elysia'
 import type { EnsureBuyerService } from '../../../application/ensure-buyer/ensure-buyer.service'
 import type { WriteAuditLogService } from '../../../application/internal/write-audit-log/write-audit-log.service'
@@ -133,38 +131,6 @@ export function internalRoutes(deps: InternalRoutesDeps) {
             profileId: t.Union([t.String({ format: 'uuid' }), t.Null()]),
           }),
         },
-      )
-      // Lote 19 (Famílias e Escolas, contrato `lote-19-area.md`, seção 7): a idade em anos de cada
-      // perfil, para a área da instituição (as listas e a ficha). Só o consumidor `institutions`
-      // alcança na borda. Lê pela PK (`listActiveByIds`, a mesma do `/ownership`); a idade é
-      // `ageOnDay` no dia de São Paulo. Perfil arquivado, inexistente ou sem nascimento → `null`.
-      // ⚠️ Nunca a data, o nome, a conta ou o apelido: só `profileId` e `age`.
-      .post(
-        '/profiles/ages',
-        async ({ body, headers, set }) => {
-          requireInternalToken(headers, deps.internalToken)
-          set.headers['cache-control'] = 'private, no-store'
-          const request = parseProfileAgesRequest(body)
-          if (!request) {
-            set.status = 400
-            return { error: { code: 'VALIDATION_ERROR', message: 'Peça de 1 a 60 perfis.' } }
-          }
-          const found = await deps.profiles.listActiveByIds(request.profileIds)
-          const today = saoPauloDayKey(new Date())
-          const ages = new Map(
-            found.map((profile) => [
-              profile.id.toLowerCase(),
-              profile.birthDate ? ageOnDay(profile.birthDate, today) : null,
-            ]),
-          )
-          return {
-            ages: request.profileIds.map((profileId) => ({
-              profileId,
-              age: ages.get(profileId) ?? null,
-            })),
-          }
-        },
-        { body: t.Object({ profileIds: t.Optional(t.Unknown()) }) },
       )
       .get(
         '/teacher-recipients',

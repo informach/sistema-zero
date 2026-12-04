@@ -24,7 +24,6 @@ import { SetAvatarPhotoService } from '../src/application/avatar/set-avatar-phot
 import { CenariosService } from '../src/application/cenarios/cenarios.service'
 import { PublicacoesDeCenariosService } from '../src/application/cenarios/publicacoes.service'
 import { GetChildrenStatsService } from '../src/application/children-stats/get-children-stats.service'
-import { CodePlanPayersService } from '../src/application/code-plan-payers/code-plan-payers.service'
 import {
   CourseAdminService,
   LessonAdminService,
@@ -248,7 +247,7 @@ export function buildApp(
     /** Conjuntos de aulas e evidências (lote 18); sem eles, as rotas respondem 424. */
     lessonSets?: Pick<
       import('../src/interfaces/http/routes/lesson-sets.routes').LessonSetsRoutesDeps,
-      'admin' | 'catalog' | 'evidence' | 'journeyLevels'
+      'admin' | 'catalog' | 'evidence'
     >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
@@ -1127,7 +1126,6 @@ export function buildApp(
         adultJourney,
       ),
       accessCheck: new AccessCheckService(entitlements, clock),
-      codePlanPayers: new CodePlanPayersService(entitlements, clock),
       ...courseHttpServices,
       courseExecution: courseHttpExecution,
 

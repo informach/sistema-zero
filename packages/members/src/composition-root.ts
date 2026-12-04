@@ -28,7 +28,6 @@ import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenari
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
 import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
-import { CodePlanPayersService } from './application/code-plan-payers/code-plan-payers.service'
 import {
   CourseAdminService,
   LessonAdminService,
@@ -95,7 +94,6 @@ import { PintaLessonModelAuthoringService } from './application/learning/pinta-l
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
-import { JourneyLevelsService } from './application/lesson-sets/journey-levels.service'
 import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence.service'
 import { LessonSetAdminService } from './application/lesson-sets/lesson-set-admin.service'
 import { LessonSetCatalogService } from './application/lesson-sets/lesson-set-catalog.service'
@@ -227,10 +225,7 @@ import {
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
-import {
-  DrizzleJourneyLevelsRepository,
-  DrizzleLessonEvidenceRepository,
-} from './infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
@@ -498,8 +493,6 @@ export async function createApplication(env: Env): Promise<Application> {
   const accessCheck = new AccessCheckService(entitlements, clock, {
     forChild: (profileId) => parentControls.forChild(profileId),
   })
-  // Lote 16: as contas que pagam o plano pelo código (a contagem da cortesia do `institutions`).
-  const codePlanPayers = new CodePlanPayersService(entitlements, clock)
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
     modo: env.CENARIOS_MODO,
@@ -1749,7 +1742,6 @@ export async function createApplication(env: Env): Promise<Application> {
       listMyCourses,
       listCatalog,
       accessCheck,
-      codePlanPayers,
       getMyCourse,
       resolveAttachment,
       recordMaterialDownload,
@@ -1947,8 +1939,6 @@ export async function createApplication(env: Env): Promise<Application> {
       admin: new LessonSetAdminService(lessonSetRepository, clock, () => randomUUID()),
       catalog: new LessonSetCatalogService(lessonSetRepository),
       evidence: new LessonEvidenceService(new DrizzleLessonEvidenceRepository(db), clock, logger),
-      // Lote 19: o posto guardado de cada perfil, para a ficha do profissional (só leitura).
-      journeyLevels: new JourneyLevelsService(new DrizzleJourneyLevelsRepository(db), logger),
     },
     content: {
       requireAdminEnabled: env.REQUIRE_ADMIN,

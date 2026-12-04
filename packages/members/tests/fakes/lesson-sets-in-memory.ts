@@ -1,9 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import type { LessonSection } from '@sistemazero/core/learning'
 import type { LessonSetStatus } from '@sistemazero/core/lesson-sets'
 import type { Logger } from '@sistemazero/core/logging'
-import { JourneyLevelsService } from '../../src/application/lesson-sets/journey-levels.service'
 import { LessonEvidenceService } from '../../src/application/lesson-sets/lesson-evidence.service'
 import { LessonSetAdminService } from '../../src/application/lesson-sets/lesson-set-admin.service'
 import { LessonSetCatalogService } from '../../src/application/lesson-sets/lesson-set-catalog.service'
@@ -18,10 +16,7 @@ import type {
   LessonSetRecord,
 } from '../../src/domain/lesson-sets/lesson-set'
 import type { SkillFacts } from '../../src/domain/ports/learning-repository.port'
-import type {
-  JourneyLevelsReader,
-  LessonEvidenceReader,
-} from '../../src/domain/ports/lesson-evidence-reader.port'
+import type { LessonEvidenceReader } from '../../src/domain/ports/lesson-evidence-reader.port'
 import type {
   LessonSetChanges,
   LessonSetRepository,
@@ -555,28 +550,11 @@ export class InMemoryLessonEvidenceReader implements LessonEvidenceReader {
   }
 }
 
-/**
- * Lote 19: o posto guardado de cada perfil (`kids_journey_earned`). Só leitura: a porta não tem
- * escrita, e o teste confere que o mapa não muda.
- */
-export class InMemoryJourneyLevelsReader implements JourneyLevelsReader {
-  readonly earned = new Map<string, JourneyLevelSlug>()
-  readonly calls: string[][] = []
-
-  async levels(profileIds: readonly string[]) {
-    this.calls.push([...profileIds])
-    return profileIds.flatMap((profileId) => {
-      const level = this.earned.get(profileId)
-      return level ? [{ profileId, level }] : []
-    })
-  }
-}
-
-/** Os serviços das rotas dos lotes 18 e 19 sobre os falsos (o `lessonSets` do `buildApp`). */
+/** Os serviços das rotas do lote 18 sobre os falsos (o `lessonSets` do `buildApp`). */
 export function lessonSetsServices(
   content: LessonSetsContent,
   reader: InMemoryLessonEvidenceReader,
-  opts: { clock?: () => Date; logger?: Logger; levels?: InMemoryJourneyLevelsReader } = {},
+  opts: { clock?: () => Date; logger?: Logger } = {},
 ) {
   const repo = new InMemoryLessonSetRepository(content)
   const clock = opts.clock ?? (() => new Date('2026-09-10T12:00:00.000Z'))
@@ -585,9 +563,5 @@ export function lessonSetsServices(
     admin: new LessonSetAdminService(repo, clock, () => randomUUID()),
     catalog: new LessonSetCatalogService(repo),
     evidence: new LessonEvidenceService(reader, clock, logger),
-    journeyLevels: new JourneyLevelsService(
-      opts.levels ?? new InMemoryJourneyLevelsReader(),
-      logger,
-    ),
   }
 }
