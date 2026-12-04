@@ -823,8 +823,9 @@ export function createPythonTurtleRuntimeBridge(
     },
     dispose() {
       if (disposed) return
-      emitLifecycle('dispose')
+      // Revogar antes dos observadores: eles podem descartar de novo ou tentar usar a ponte.
       disposed = true
+      emitLifecycle('dispose')
       stopKeys()
       replicas.clear()
       byEntity.clear()

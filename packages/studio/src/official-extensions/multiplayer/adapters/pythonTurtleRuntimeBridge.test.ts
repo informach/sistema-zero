@@ -542,3 +542,27 @@ describe('ponte do Turtle', () => {
     }
   })
 })
+
+test('descarte revoga antes dos observadores e notifica uma única vez com reentrada', async () => {
+  const port = fakeTarget()
+  const bridge = bridgeOn(port)
+  bridge.createReplica(turtleView(1, 1, [0, 0], true))
+  await bridge.flush()
+  let calls = 0
+  let revoked = false
+  bridge.subscribeLifecycle((event) => {
+    if (event !== 'dispose') return
+    calls++
+    if (calls === 1) bridge.dispose()
+    try {
+      bridge.createReplica(turtleView(2, 2, [1, 0]))
+    } catch {
+      revoked = true
+    }
+  })
+  bridge.dispose()
+  expect(calls).toBe(1)
+  expect(revoked).toBe(true)
+  expect(bridge.counts().replicas).toBe(0)
+  expect(port.listeners()).toBe(0)
+})

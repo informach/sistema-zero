@@ -1,17 +1,119 @@
+import {
+  type ConfirmedSnapshot,
+  type RulesArtifact,
+  validateRules,
+} from '@sistemazero/core/multiplayer'
+import { coalesceConfirmedSnapshots } from '@sistemazero/multiplayer-client/bridge'
 import { createLocalRoom } from './controller'
-import type { RoomRequest, RoomResponse, RoomSnapshot } from './roomProtocol'
-import { type LocalRoomController, LocalRoomError, PLAYER_SLOTS, type PlayerSlot } from './types'
+import type {
+  RoomConfirmationPacket,
+  RoomRequest,
+  RoomResponse,
+  RoomSnapshot,
+} from './roomProtocol'
+import {
+  type ConfirmationCloseReason,
+  type LocalRoomController,
+  LocalRoomError,
+  PLAYER_SLOTS,
+  type PlayerSlot,
+} from './types'
 
 /**
  * O Worker da sala local: a autoridade, a rede simulada e as previsões rodam aqui, longe da
  * página. O contrato do Multiplayer pede o kernel num Worker supervisionado no navegador
  * (`kernelDeadlineMs`): se um passo travar, a página encerra este Worker inteiro.
  *
- * Depois de cada operação, a página recebe só as estatísticas e as visões das vagas.
+ * Depois de cada operação, a página recebe as vistas e um lote limitado por destinatário.
+ * Não há stream paralelo: confirmações completas só saem na resposta do RPC supervisionado.
  */
 
 let room: LocalRoomController | null = null
 let queue: Promise<unknown> = Promise.resolve()
+let rules: RulesArtifact | null = null
+interface ConfirmationChannel {
+  slot: PlayerSlot
+  generation: number
+  channelId: number
+  pending: ConfirmedSnapshot | null
+  reason: ConfirmationCloseReason | null
+  release(): void
+}
+// No máximo uma assinatura física e um lote pendente por vaga.
+const confirmations = new Map<number, ConfirmationChannel>()
+
+function openConfirmations(slot: number, generation: number, channelId: number) {
+  if (!room || !rules) throw new LocalRoomError('WRONG_STATUS', 'A sala ainda não foi aberta.')
+  if (!Number.isInteger(slot) || !PLAYER_SLOTS.includes(slot as PlayerSlot))
+    throw new LocalRoomError('INVALID_SLOT', 'A vaga não existe.')
+  if (
+    ![generation, channelId].every(
+      (value) => Number.isInteger(value) && value > 0 && value <= 0xffffffff,
+    )
+  )
+    throw new LocalRoomError('INVALID_INPUT', 'A identidade da assinatura não confere.')
+  if (generation !== room.stats().generation)
+    throw new LocalRoomError('STALE_VIEW', 'Esta participação pertence a outra sala.')
+  const previous = confirmations.get(slot)
+  if (previous?.generation === generation && previous.channelId === channelId) return
+  // Conferir a participação antes de substituir o canal válido.
+  const view = room.view(slot)
+  const channel: ConfirmationChannel = {
+    slot: slot as PlayerSlot,
+    generation,
+    channelId,
+    pending: null,
+    reason: null,
+    release() {},
+  }
+  channel.release = view.subscribeConfirmations(
+    (snapshot) => {
+      channel.pending = coalesceConfirmedSnapshots(channel.pending, snapshot, rules!)
+    },
+    (reason) => {
+      channel.pending = null
+      channel.reason = reason
+    },
+  )
+  previous?.release()
+  confirmations.set(slot, channel)
+}
+
+function closeConfirmations(slot: number, generation: number, channelId: number) {
+  const channel = confirmations.get(slot)
+  if (!channel || channel.generation !== generation || channel.channelId !== channelId) return
+  confirmations.delete(slot)
+  channel.release()
+}
+
+function drainConfirmations(): readonly RoomConfirmationPacket[] {
+  const packets: RoomConfirmationPacket[] = []
+  for (const [slot, channel] of confirmations) {
+    const { generation, channelId } = channel
+    if (!channel.reason && room?.stats().generation !== generation) channel.reason = 'replaced'
+    if (channel.reason) {
+      confirmations.delete(slot)
+      channel.release()
+      packets.push({
+        kind: 'closed',
+        slot: channel.slot,
+        generation,
+        channelId,
+        reason: channel.reason,
+      })
+    } else if (channel.pending) {
+      packets.push({
+        kind: 'state',
+        slot: channel.slot,
+        generation,
+        channelId,
+        snapshot: channel.pending,
+      })
+      channel.pending = null
+    }
+  }
+  return packets
+}
 
 function snapshot(): RoomSnapshot | null {
   if (!room) return null
@@ -32,11 +134,19 @@ function snapshot(): RoomSnapshot | null {
 async function handle(request: RoomRequest): Promise<string | undefined> {
   if (request.method === 'open') {
     if (room) throw new LocalRoomError('WRONG_STATUS', 'A sala deste Worker já foi aberta.')
+    const checked = validateRules(request.config.rules)
+    if (!checked.ok)
+      throw new LocalRoomError('INVALID_INPUT', 'As regras não passaram na conferência do kernel.')
     room = await createLocalRoom(request.config)
+    rules = checked.value
     return
   }
   if (!room) throw new LocalRoomError('WRONG_STATUS', 'A sala ainda não foi aberta.')
   switch (request.method) {
+    case 'confirmations-open':
+      return void openConfirmations(request.slot, request.generation, request.channelId)
+    case 'confirmations-close':
+      return void closeConfirmations(request.slot, request.generation, request.channelId)
     case 'join':
       return void (await room.join(request.slot))
     case 'leave':
@@ -80,6 +190,8 @@ self.onmessage = (event: MessageEvent<RoomRequest>) => {
         snapshot: snapshot(),
       }
     }
+    const packets = drainConfirmations()
+    if (packets.length) response.confirmations = packets
     self.postMessage(response)
   })
 }

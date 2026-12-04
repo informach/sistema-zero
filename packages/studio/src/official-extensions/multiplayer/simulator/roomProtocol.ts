@@ -1,4 +1,6 @@
+import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
 import type {
+  ConfirmationCloseReason,
   LocalActionRequest,
   LocalRoomConfig,
   LocalRoomStats,
@@ -9,7 +11,7 @@ import type {
 
 /**
  * Mensagens entre a página e o Worker da sala local. A página só recebe o que um painel de
- * teste pode mostrar: as estatísticas da sala e a visão de cada vaga (`PlayerViewState`).
+ * teste pode mostrar: estatísticas, vistas resumidas e confirmações por destinatário para o anfitrião.
  * O frame autoritativo, checkpoints e a semente ficam dentro do Worker.
  */
 
@@ -21,6 +23,12 @@ export type RoomRequestBody =
   | { method: 'network'; profile: NetworkProfile; slot?: number }
   | { method: 'input'; slot: number; input: { action: string; values?: readonly number[] } }
   | { method: 'action'; slot: number; request: LocalActionRequest }
+  | {
+      method: 'confirmations-open' | 'confirmations-close'
+      slot: number
+      generation: number
+      channelId: number
+    }
 
 export type RoomRequest = RoomRequestBody & { id: number }
 
@@ -30,7 +38,23 @@ export interface RoomSnapshot {
   views: Partial<Record<PlayerSlot, PlayerViewState>>
 }
 
-export type RoomResponse =
+export type RoomConfirmationPacket =
+  | {
+      kind: 'state'
+      slot: PlayerSlot
+      generation: number
+      channelId: number
+      snapshot: ConfirmedSnapshot
+    }
+  | {
+      kind: 'closed'
+      slot: PlayerSlot
+      generation: number
+      channelId: number
+      reason: ConfirmationCloseReason
+    }
+
+export type RoomResponse = { confirmations?: readonly RoomConfirmationPacket[] } & (
   | { id: number; ok: true; value?: string; snapshot: RoomSnapshot | null }
   | {
       id: number
@@ -38,3 +62,4 @@ export type RoomResponse =
       error: { code: string; message: string }
       snapshot: RoomSnapshot | null
     }
+)
