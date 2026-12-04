@@ -2307,3 +2307,19 @@ antes de compilar, sem remover as provas globais. O fingerprint alterado aciona 
 Linux da imagem; ainda é necessário acompanhar esse workflow. Não houve build Docker local,
 implantação manual, alteração de produção nem aceite da frente Jornada. Avanços externos
 incorporados até `622df1791`, incluindo a expansão J2, ainda sujeitos à revisão integrada.
+
+### Qualificação da coordenação — fixtures Python após expansão J2 (04/12/2026)
+
+Fast-forward incorporado até `7993937af`, com as correções externas de tipos do Members.
+A coordenação assumiu somente os dois fixtures compartilhados que o CI `47342112538`,
+grupo 3/job `145073130195`, recusou por ausência de `StudioLessonOwner.subjectKind`:
+`member-shell/tests/fixtures/zappy-python.ts` e `tests/studio-python-publish.test.ts`.
+O primeiro deriva o tipo da sessão simulada efetiva. O segundo declara o ator pelo contrato
+do serviço com `satisfies` e cria perfil na sessão apenas quando esse ator é infantil.
+Não alterar a obrigatoriedade do campo nem o runtime reservado da Jornada.
+
+As baterias completas de assistência e publicação Python passaram, respectivamente
+13/135 e 94/672: 107 testes/807 verificações. Biome limpo. Tipos e aceite integrado continuam
+dependentes do CI da composição. O workflow de imagem C06 `47342112433` terminou verde,
+com recibo final, contratos, cenas regionais e Python/Three reais sem rede. Não foi feita
+implantação manual do Worker nem alteração em produção.
