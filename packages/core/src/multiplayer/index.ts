@@ -120,6 +120,7 @@ export {
 export type { RuleBudget } from './rule-budget'
 export { estimateRuleCost } from './rule-budget'
 export { buildMultiplayerRuleNode, MultiplayerRuleBuilderError } from './rule-builders'
+export { copyRuleWireJson } from './rule-wire'
 export { canonicalRulesBytes, validateRules } from './rules'
 export type { RuleCommandContext } from './schemas'
 export {

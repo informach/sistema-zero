@@ -10,6 +10,7 @@ import {
   type MultiplayerCompileResult,
   type MultiplayerSourceMapping,
   parseMultiplayerManifest,
+  type RulesArtifact,
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import {
@@ -49,9 +50,19 @@ export interface CompilerServices {
     signal: AbortSignal,
   ): Promise<World3dCollisionMapExport | World3dCollisionMapResult>
 }
-export type CompileResult = MultiplayerCompileResult & { readonly world3dMap?: World3dPublishedMap }
+export type CompileResult =
+  | (Extract<MultiplayerCompileResult, { ok: true }> & {
+      /** Author data before engine-owned terrain. Derived per compilation, not a stored session. */
+      readonly declarationRules: RulesArtifact
+      readonly world3dMap?: World3dPublishedMap
+    })
+  | (Extract<MultiplayerCompileResult, { ok: false }> & {
+      readonly declarationRules?: never
+      readonly world3dMap?: never
+    })
 const compiledHere = new WeakSet<object>()
 const compiledWorlds = new WeakMap<object, World3dPublishedMap>()
+const compiledDeclarations = new WeakMap<object, string>()
 const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
 function projectHash(project: StudioProjectDocument) {
   return compilerProjectHash(project)
@@ -247,6 +258,7 @@ export async function compileMultiplayerProject(
     const result: CompileResult = {
       ok: true,
       rules: compiledRules,
+      declarationRules: checked.value,
       ...(world3dMap ? { world3dMap } : {}),
       manifest: manifest.value,
       sourceMap,
@@ -260,6 +272,7 @@ export async function compileMultiplayerProject(
       diagnostics: [],
     }
     compiledHere.add(result)
+    compiledDeclarations.set(result, hash(canonicalRulesBytes(checked.value)))
     if (world3dMap) compiledWorlds.set(result, world3dMap)
     return result
   } catch (error) {
@@ -305,6 +318,11 @@ export async function compilationMatchesProject(
 ): Promise<boolean> {
   try {
     if (!result.ok || !compiledHere.has(result)) return false
+    if (
+      !result.declarationRules ||
+      compiledDeclarations.get(result) !== hash(canonicalRulesBytes(result.declarationRules))
+    )
+      return false
     if (
       descriptor.engineId === 'world-3d' &&
       (!compiledWorlds.has(result) || compiledWorlds.get(result) !== result.world3dMap)

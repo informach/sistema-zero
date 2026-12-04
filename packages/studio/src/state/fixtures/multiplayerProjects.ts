@@ -1,4 +1,4 @@
-import type { EngineDescriptor, MultiplayerCompileResult } from '@sistemazero/core/multiplayer'
+import type { EngineDescriptor } from '@sistemazero/core/multiplayer'
 import {
   type StudioProjectDocument,
   StudioProjectDocumentSchema,
@@ -15,7 +15,10 @@ import {
   descriptor as javascriptDescriptor,
   fixtureSource as javascriptSource,
 } from '../../official-extensions/multiplayer/__tests__/harness'
-import { compileMultiplayerProject } from '../../official-extensions/multiplayer/compiler'
+import {
+  type CompileResult,
+  compileMultiplayerProject,
+} from '../../official-extensions/multiplayer/compiler'
 import {
   descriptor as pythonDescriptor,
   pythonFixtureSource,
@@ -37,7 +40,7 @@ export async function multiplayerProjectFixture(
   /** Com o registro completo. */
   document: StudioProjectDocument & { multiplayer: StudioProjectMultiplayer }
   record: StudioProjectMultiplayer
-  result: Extract<MultiplayerCompileResult, { ok: true }>
+  result: Extract<CompileResult, { ok: true }>
 }> {
   const python = language === 'python'
   const descriptor: EngineDescriptor = python
