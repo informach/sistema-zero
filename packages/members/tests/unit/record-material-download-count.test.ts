@@ -29,6 +29,7 @@ function service(downloads: { record: (input: unknown) => Promise<void> } | unde
           },
         ],
       }),
+      findCourseById: async () => ({ id: courseId, audience: 'kids', learner: 'parents' }),
     } as never,
     { getStructure: async () => null } as never,
     {} as never,
@@ -66,6 +67,7 @@ describe('contagem de downloads do material', () => {
         courseId,
         attachmentId,
         userId: input.userId,
+        subjectKind: 'adult_account',
         at: new Date('2026-12-04T12:00:00.000Z'),
       },
     ])
