@@ -8,8 +8,8 @@
  */
 export const trainingPiecesRuntime = `
   var PIECE_CSS = [
-    '.szp-group{width:min(30%,150px);aspect-ratio:1.15;background:#c98b4e;border-radius:10px 10px 26px 26px;border:3px solid #8f5a2b;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;padding:8px;align-content:center}',
-    '.szp-item{aspect-ratio:1;display:block}',
+    '.szp-group{width:min(30%,150px);aspect-ratio:1.15;background:#c98b4e;border-radius:10px 10px 26px 26px;border:3px solid #8f5a2b;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;padding:8px;align-content:center}',
+    '.szp-item{aspect-ratio:1;display:block;min-width:0;min-height:0}',
     '.szp-frame{display:grid;grid-template-columns:repeat(5,minmax(36px,64px));gap:4px;background:#3730a3;padding:4px;border-radius:12px}',
     '.szp-cell{aspect-ratio:1;background:#eef0ff;border-radius:8px;padding:6px}',
     '.szp-number{font-weight:800;font-size:clamp(48px,10vw,110px);line-height:1;background:#ffffffd9;border-radius:24px;padding:10px 28px}',
@@ -43,7 +43,7 @@ export const trainingPiecesRuntime = `
     wrap.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%';
     for (var g = 0; g < groups; g++) {
       var box = el('div', 'szp-group');
-      box.style.setProperty('--cols', String(each > 4 ? 3 : 2));
+      box.style.setProperty('--cols', String(each > 9 ? 4 : each > 4 ? 3 : 2));
       for (var i = 0; i < each; i++) box.appendChild(item(objectArt, ART));
       wrap.appendChild(box);
     }

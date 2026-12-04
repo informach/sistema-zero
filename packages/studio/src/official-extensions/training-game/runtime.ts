@@ -33,7 +33,7 @@ const trainingEngineSource = `
       rules: { mechanic: 'tocar', options: 4, total: 10, onMiss: 'tentar', harder: 0, seconds: 0 },
       events: { hit: [], miss: [], end: [] },
       round: 0, level: 0, streak: 0, firstTry: 0, retries: 0, tries: 0,
-      current: null, root: null, timers: [], voice: true, captions: true, calm: false
+      current: null, root: null, timers: [], voice: true, sound: true, captions: true, calm: false
     };
   }
   var S = fresh();
@@ -86,7 +86,7 @@ const trainingEngineSource = `
     } catch (e) {}
   }
   function beep(ok) {
-    if (S.look.sound === 'nenhum' || !ok) return;
+    if (!S.sound || S.look.sound === 'nenhum' || !ok) return;
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -327,6 +327,7 @@ const trainingEngineSource = `
       b.onclick = function () { S[key] = !S[key]; S.root.removeChild(over); pausePanel(); };
       p.appendChild(b);
     }
+    toggle('Som', 'sound');
     toggle('Voz', 'voice');
     toggle('Legendas', 'captions');
     toggle('Modo calmo', 'calm');

@@ -10,6 +10,7 @@ import {
   isProjectAreaType,
 } from './blockContracts'
 import { getSuperName } from './blocks/extendsMutator'
+import { isExtensionAreaFrame } from './extensionAreas'
 import { getParamNames } from './blocks/paramsMutator'
 import type { BehaviorArea, EventObjectCapability, StatementContext } from './blocks/types'
 
@@ -466,6 +467,9 @@ function placementFits(destinationOwner: Blockly.Block, movedRoot: Blockly.Block
 
     const ancestors = prospectiveAncestors(block, movedRoot, destinationOwner)
     const areaIndex = ancestors.findIndex((ancestor) => isProjectAreaType(ancestor.type))
+    // Áreas de extensão (ex.: as três do Jogo de Treino) decidem o encaixe pelos próprios tipos de
+    // conexão (`JTLook`, `JTRule`, `JTRounds`): o mapa de posição das áreas do núcleo não vale lá.
+    if (areaIndex >= 0 && isExtensionAreaFrame(ancestors[areaIndex]?.type ?? '')) continue
     const containers = areaIndex >= 0 ? ancestors.slice(0, areaIndex) : ancestors
 
     if (containers.length === 0 && areaIndex >= 0) {
