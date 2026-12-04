@@ -2143,3 +2143,25 @@ a coordenação não iniciou essa implementação e continua na revisão e quali
   operação. Os critérios de aceite do documento são obrigatórios; dublês não provam integração.
 - A coordenação revisará a entrega, fará os ajustes necessários e cuidará da integração final
   na staging. Nenhum aceite da Jornada decorre da publicação da revisão Admin.
+
+### Complemento do repasse — compradores adultos de avulsos (04/12/2026)
+
+A direção reafirmou a substituição da comunidade adulta pelo app Família e esclareceu que
+**não há assinantes da comunidade adulta em produção: somente cursos avulsos**. A coorte real,
+as ofertas e seus prazos devem ser inventariados; não fixar a estimativa antiga de quatro
+pessoas ou trinta dias. Nenhuma conta, assinatura ou cobrança é criada pela transição.
+
+Requisitos, divisão e aceite estão em
+`docs/implantacao/admin-melhoria/transicao-comunidade-adulta.md`, vinculados também à Jornada
+única e às decisões preservadas da proposta. A sessão da Jornada deve conservar equivalências,
+direitos e fatos individuais; a frente Família cuida da entrada, navegação e endereços.
+A coordenação revisa e integra o conjunto. O corte exige continuidade dos avulsos no Família,
+sem filho nem assinatura obrigatórios, preservando prazos reais e arquivos. Não confundir a
+retirada do aplicativo antigo com os fluxos de exclusão de conta chamados `remocao-adulta`.
+
+Nenhum inventário de cliente, envio de mensagem, alteração de DNS ou migração em produção foi
+feito neste registro. A estrutura antiga só pode ser retirada depois do aceite do novo percurso.
+
+Na atualização desta nota, a staging local incorporou por fast-forward `b32ab9432`, com a
+entrega externa Família 1.7 de passagem do aparelho à criança. O novo fetch solicitado pela
+direção confirmou o mesmo SHA remoto; a qualificação de `57639e785` não cobre esse novo delta.
