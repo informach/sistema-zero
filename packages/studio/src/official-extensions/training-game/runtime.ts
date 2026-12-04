@@ -147,7 +147,7 @@ const trainingEngineSource = `
 
   // ------------------------------------------------------------------ estilo e tela
   var CSS = [
-    '.szt{position:fixed;inset:0;display:flex;flex-direction:column;font-family:' + FONT + ';color:#1b2340;overflow:hidden;user-select:none}',
+    '.szt{position:fixed;inset:0;display:flex;flex-direction:column;font-family:' + FONT + ';color:#1b2340;overflow-x:hidden;overflow-y:auto;user-select:none}',
     '.szt *{box-sizing:border-box}',
     '.szt-top{display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap}',
     '.szt-pill{color:#1b2340;background:#ffffffe6;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 0 #0000001a}',
@@ -157,7 +157,7 @@ const trainingEngineSource = `
     '.szt-icon:focus-visible,.szt-ans:focus-visible,.szt-btn:focus-visible{outline:3px solid #4f46e5;outline-offset:2px}',
     '.szt-q{color:#1b2340;margin:8px 14px 0;background:#fff;border-radius:18px;padding:12px 14px;font-weight:800;font-size:clamp(16px,2.6vw,22px);line-height:1.3;display:flex;gap:12px;align-items:center;box-shadow:0 3px 0 #0000001a}',
     '.szt-host{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden}',
-    '.szt-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 12px;min-height:0}',
+    '.szt-stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 12px;min-height:0}',
     '.szt-msg{min-height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(15px,2.2vw,19px);padding:0 14px;text-align:center}',
     '.szt-msg.ok{color:#0d5c37}.szt-msg.try{color:#3730a3}',
     '.szt-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;padding:8px 14px 16px}',
@@ -199,6 +199,10 @@ const trainingEngineSource = `
   function render() {
     if (!S.root || !S.current) return;
     var c = S.current;
+    var focused = document.activeElement;
+    var hadFocus = focused && S.root.contains(focused);
+    var focusLabel = hadFocus ? focused.getAttribute('aria-label') : null;
+    var focusText = hadFocus ? focused.textContent : null;
     S.root.innerHTML = '';
     S.root.className = 'szt' + (S.calm ? ' calm' : '');
     ART.paintScene(S.root, S.look.scene);
@@ -239,6 +243,13 @@ const trainingEngineSource = `
     if (c.broken) S.root.appendChild(brokenNotice(c.broken));
     else (MECH[S.rules.mechanic] || MECH.tocar)(S.root, c, answer, el);
     drawCaption();
+    if (hadFocus) {
+      var controls = Array.prototype.slice.call(S.root.querySelectorAll('button'));
+      var target = controls.filter(function (b) {
+        return focusLabel ? b.getAttribute('aria-label') === focusLabel : b.textContent === focusText;
+      })[0] || S.root.querySelector('.szt-answers button') || controls[0];
+      if (target) target.focus({ preventScroll: true });
+    }
   }
   /** Regra sem resposta certa: um aviso para quem montou o jogo e um botão para seguir. */
   function brokenNotice(text) {
@@ -252,6 +263,9 @@ const trainingEngineSource = `
     return box;
   }
   function missingAnswer(c) {
+    if (c.configurationError) return c.configurationError;
+    if (typeof c.answer === 'number' && !isFinite(c.answer))
+      return 'A regra precisa de uma resposta numérica finita. Confira a conta e os divisores.';
     var m = S.rules.mechanic;
     if (m === 'caixas' && !(c.sortItems && c.sortItems.length))
       return 'Para responder com caixas, a regra do desafio precisa do bloco "Separar itens".';
@@ -301,6 +315,13 @@ const trainingEngineSource = `
     for (var i = 0; i < steps.length && out.length < count; i++) {
       var v = a + steps[i];
       if ((a < 0 || v >= 0) && v !== a && out.indexOf(v) === -1) out.push(v);
+    }
+    // Também preenche as oito opções junto do zero e em números de grande magnitude.
+    var unit = Math.max(1, Math.abs(a) * Number.EPSILON * 16);
+    for (var k = 1; k <= count * 4 && out.length < count; k++) {
+      var candidate = a + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * unit;
+      if (isFinite(candidate) && (a < 0 || candidate >= 0) && candidate !== a && out.indexOf(candidate) === -1)
+        out.push(candidate);
     }
     return out;
   }
@@ -410,7 +431,7 @@ const trainingEngineSource = `
   }
 
   function boot() {
-    if (S.booted || !S.game) return;
+    if (S.disposed || S.booted || !S.game) return;
     S.booted = true;
     ensureStyle();
     S.root = el('div', 'szt');
@@ -424,8 +445,10 @@ const trainingEngineSource = `
   }
 
   function pausePanel() {
+    Array.prototype.forEach.call(S.root.children, function (child) { child.setAttribute('inert', ''); });
     var over = el('div', 'szt-over');
     over.setAttribute('role', 'dialog');
+    over.setAttribute('aria-modal', 'true');
     over.setAttribute('aria-label', 'Em pausa');
     var p = el('div', 'szt-panel');
     p.appendChild(el('h2', '', 'Em pausa'));
@@ -446,6 +469,14 @@ const trainingEngineSource = `
     toggle('Modo calmo', 'calm');
     over.appendChild(p);
     S.root.appendChild(over);
+    over.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); api.resume(); return; }
+      if (e.key !== 'Tab') return;
+      var buttons = over.querySelectorAll('button');
+      var first = buttons[0], last = buttons[buttons.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     go.focus();
   }
 
@@ -477,10 +508,16 @@ const trainingEngineSource = `
       if (!S.paused) return;
       S.paused = false;
       if (S.current) render(); else if (S.finished) drawEnd(); else finish();
+      var focus = S.root && (S.root.querySelector('[aria-label="Pausar o jogo"]') || S.root.querySelector('button'));
+      if (focus) focus.focus();
       releaseTimers();
     },
     disposeAll: function () {
+      if (S.disposed) return;
       S.disposed = true;
+      document.removeEventListener('DOMContentLoaded', boot);
+      var lifecycle = window.__SZProjectLifecycle;
+      if (lifecycle && typeof lifecycle.dispose === 'function') lifecycle.dispose();
       clearTimers();
       if (S.keyListener) {
         window.removeEventListener('keydown', S.keyListener);
@@ -525,7 +562,7 @@ const trainingEngineSource = `
       if (op === '*') return x * y;
       if (op === '+') return x + y;
       if (op === '-') return x - y;
-      if (op === '/') return y === 0 ? 0 : Math.round((x / y) * 100) / 100;
+      if (op === '/') return y === 0 ? NaN : Math.round((x / y) * 100) / 100;
       return 0;
     },
 
@@ -575,11 +612,21 @@ const trainingEngineSource = `
     var n = Math.max(2, Math.min(8, Math.round(num(count, 5))));
     var lo = Math.round(num(a, 1)), hi = Math.round(num(b, 50));
     if (hi < lo) { var t = lo; lo = hi; hi = t; }
-    var pool = [];
-    while (pool.length < n && pool.length <= hi - lo) {
-      var v = lo + Math.floor(Math.random() * (hi - lo + 1));
-      if (pool.indexOf(v) === -1) pool.push(v);
+    var range = hi - lo + 1;
+    if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(hi) || !Number.isSafeInteger(range)) {
+      c.configurationError = 'O intervalo para ordenar precisa usar inteiros seguros.';
+      return;
     }
+    // Amostragem sem reposição em no máximo oito passos. Um sorteio repetido nunca trava o jogo.
+    var pool = [], selected = [];
+    n = Math.min(n, range);
+    for (var j = range - n; j < range; j++) {
+      var pick = Math.floor(Math.random() * (j + 1));
+      var index = selected.indexOf(pick) === -1 ? pick : j;
+      selected.push(index);
+      pool.push(lo + index);
+    }
+    shuffle(pool);
     c.orderItems = pool;
     c.answer = pool.slice().sort(function (x, y) { return x - y; }).join(',');
     c.successText = 'Isso! Na ordem certa.';

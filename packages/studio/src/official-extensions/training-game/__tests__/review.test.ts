@@ -46,6 +46,53 @@ afterEach(() => {
 })
 
 describe('revisão de continuidade e representação do Jogo de Treino', () => {
+  test('oito alternativas continuam distintas junto do zero e em números grandes', () => {
+    for (const value of [0, 1e20]) {
+      win.SZTreino?.disposeAll()
+      delete win.SZTreino
+      document.body.innerHTML = ''
+      boot(
+        (api) => api.certa(value),
+        (api) => api.responder('tocar', 8),
+      )
+      const answers = [...document.querySelectorAll('.szt-answers button')].map(
+        (b) => b.textContent,
+      )
+      expect(answers.length).toBe(8)
+      expect(new Set(answers).size).toBe(8)
+    }
+  })
+
+  test('descartar antes do DOM pronto não cria um jogo órfão depois', () => {
+    const original = Object.getOwnPropertyDescriptor(document, 'readyState')
+    Object.defineProperty(document, 'readyState', { configurable: true, value: 'loading' })
+    try {
+      const api = boot((a) => a.certa(1))
+      api.disposeAll()
+      document.dispatchEvent(new Event('DOMContentLoaded'))
+      expect(document.querySelector('.szt') === null).toBe(true)
+    } finally {
+      if (original) Object.defineProperty(document, 'readyState', original)
+      else Reflect.deleteProperty(document, 'readyState')
+    }
+  })
+
+  test('descartar o jogo também encerra os temporizadores do código do projeto', async () => {
+    const api = boot((a) => a.certa(1))
+    const lifecycle = (
+      window as unknown as {
+        __SZProjectLifecycle: { begin(): { setTimeout(fn: () => void, ms: number): unknown } }
+      }
+    ).__SZProjectLifecycle
+    let called = 0
+    lifecycle.begin().setTimeout(() => {
+      called++
+    }, 30)
+    api.disposeAll()
+    await new Promise((resolve) => setTimeout(resolve, 60))
+    expect(called).toBe(0)
+  })
+
   test('ordenar termina mesmo quando o sorteio repete sempre o mesmo número', () => {
     const original = Math.random
     let calls = 0
