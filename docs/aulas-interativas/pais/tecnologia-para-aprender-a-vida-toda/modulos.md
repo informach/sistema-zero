@@ -30,7 +30,7 @@
 
 **Formato:** oito aulas e 22 partes com vídeo, de cerca de três minutos cada (por volta de 65 minutos de vídeo no total). Cada aula traz, abaixo dos vídeos, uma atividade para fazer em casa com perguntas para conversar e o resumo **Para consultar**. Seis aulas têm um **desafio rápido** (quiz) opcional, que não trava a conclusão. Apostila de consulta na Aula 1. Sem oferta no final.
 
-**Conclusão:** visualização dos vídeos e, na última parte, emissão do certificado como registro.
+**Conclusão:** visualização dos vídeos e, na última parte, emissão do certificado como registro. **Carga horária do certificado:** 2 horas.
 
 **Fio condutor:** a família do almoço de domingo (Dona Maria, 71 anos; João, 42; Lucas, 14; Ana, 9) aparece na abertura, acompanha cada aula com um exemplo e volta transformada no fechamento.
 
