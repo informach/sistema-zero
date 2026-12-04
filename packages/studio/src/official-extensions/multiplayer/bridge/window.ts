@@ -12,6 +12,7 @@ import {
   type BridgeHostSink,
   BridgeProtocolError,
   captureBridgeContext,
+  captureNativeBridgePortFactory,
   createHostBridge,
   createSandboxBridge,
   type HostBridge,
@@ -293,6 +294,7 @@ export async function receiveMultiplayerFrame(options: {
   if (scope !== window || parent === scope || signal.aborted) throw new BridgeProtocolError()
   const sendWindow = parent.postMessage.bind(parent)
   const NativeMessagePort = MessagePort
+  const capturePort = captureNativeBridgePortFactory(NativeMessagePort.prototype)
   const stopPropagation = Event.prototype.stopImmediatePropagation
   const apply = Reflect.apply
   const controller = new AbortController()
@@ -349,7 +351,12 @@ export async function receiveMultiplayerFrame(options: {
         return
       }
       offered = true
-      void createSandboxBridge({ port, context, rules, signal: controller.signal }).then(
+      void createSandboxBridge({
+        port: capturePort(port),
+        context,
+        rules,
+        signal: controller.signal,
+      }).then(
         (bridge) => {
           if (controller.signal.aborted) {
             bridge.dispose()

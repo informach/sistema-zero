@@ -5,6 +5,7 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { coalesceConfirmedSnapshots } from './confirmed'
+import { captureMethod } from './intrinsics'
 import {
   type BridgeCloseReason,
   type BridgeCodec,
@@ -66,10 +67,11 @@ function channel(
   receive: (packet: BridgePacket) => void,
   terminate: (reason: BridgeCloseReason) => void,
 ) {
-  // Capture native methods before running any author code in the sandbox realm.
-  const post = options.port.postMessage.bind(options.port)
-  const remove = options.port.removeEventListener.bind(options.port)
-  const closePort = options.port.close.bind(options.port)
+  // Binding itself uses the intrinsic captured by the official bootstrap. A native port may
+  // arrive after author scripts; the receiving window supplies its captured native facade.
+  const post = captureMethod(options.port.postMessage, options.port)
+  const remove = captureMethod(options.port.removeEventListener, options.port)
+  const closePort = captureMethod(options.port.close, options.port)
   const clock = options.clockMs ?? (() => performance.now())
   let previousTime = clock()
   if (!Number.isFinite(previousTime)) {

@@ -9,6 +9,7 @@ import {
   parsePlayerInput,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import { sha256Hex } from '@sistemazero/core/security/sha256'
 import { confirmedProjection } from '../prediction/reconcile'
 
 export const BRIDGE_HEADER_BYTES = 30
@@ -165,15 +166,21 @@ export async function createBridgeCodec(
   rawRules: unknown,
   side: BridgeSide,
 ): Promise<BridgeCodec> {
+  return captureBridgeCodec(rawContext, rawRules, side)
+}
+
+/** Prepare before author scripts, without weakening rule-digest or recipient validation. */
+export function captureBridgeCodec(
+  rawContext: unknown,
+  rawRules: unknown,
+  side: BridgeSide,
+): BridgeCodec {
   if (side !== 'host' && side !== 'sandbox') throw new BridgeProtocolError()
   const context = captureBridgeContext(rawContext)
   const checked = validateRules(rawRules)
   if (!checked.ok) throw new BridgeProtocolError()
   const rules = checked.value
-  const digest = new Uint8Array(
-    await crypto.subtle.digest('SHA-256', new Uint8Array(canonicalRulesBytes(rules))),
-  )
-  const hash = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
+  const hash = sha256Hex(canonicalRulesBytes(rules))
   if (hash !== context.rulesHash) throw new BridgeProtocolError()
   const nonce = Uint8Array.from(context.nonce.match(/../g) ?? [], (byte) =>
     Number.parseInt(byte, 16),

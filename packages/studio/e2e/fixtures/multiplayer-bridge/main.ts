@@ -42,6 +42,8 @@ interface Probe {
     poisonGlobals?: boolean
     spoofEvents?: boolean
     shell?: boolean
+    preparedSdk?: boolean
+    poisonPortMethods?: boolean
   }): Promise<boolean>
   close(): Promise<void>
   attack(): Promise<void>
@@ -101,6 +103,9 @@ window.__mp21Probe = {
     const config = {
       context: childContext,
       rules: payload.rules,
+      initial: payload.snapshot,
+      preparedSdk: options.preparedSdk === true,
+      poisonPortMethods: options.poisonPortMethods === true,
       parentOrigin: options.wrongParent
         ? 'https://wrong.invalid'
         : options.shell
@@ -155,7 +160,10 @@ window.__mp21Probe = {
       run.controller.signal.addEventListener('abort', abort, { once: true })
       frame.addEventListener('load', load, { once: true })
     })
-    const gameDocument = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; style-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title><style nonce="approved">body{margin:0;padding:40px 0 0}.probe{position:fixed;top:0;width:32px;height:32px;background:rgb(250,204,21)}#state-pixel{left:0}#capture-pixel{left:32px}#forward-pixel{left:64px}.probe[data-state=good]{background:rgb(0,128,0)}#capture-pixel[data-state=good]{background:rgb(0,116,253)}#forward-pixel[data-state=good]{background:rgb(138,90,225)}.probe[data-state=bad]{background:rgb(255,0,0)}</style></head><body><span class="probe" id="state-pixel" role="img" aria-label="Estado privado"></span><span class="probe" id="capture-pixel" data-state="good" role="img" aria-label="Porta protegida"></span><span class="probe" id="forward-pixel" role="img" aria-label="Pedido encaminhado"></span><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
+    const authorScript = options.preparedSdk
+      ? `<script nonce="approved">document.body.dataset.earlyPlayer = String(mp.myPlayer()); document.body.dataset.earlyPlayers = String(mp.playerCount()); document.body.dataset.authorStarts = '0'; mp.whenStarted(function () { document.body.dataset.authorStarts = String(Number(document.body.dataset.authorStarts) + 1); }); mp.requestAction('collect', [10, 0, 1, 0]).then(function (forwarded) { document.body.dataset.earlyForwarded = String(forwarded); });</script>`
+      : ''
+    const gameDocument = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; style-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title><style nonce="approved">body{margin:0;padding:40px 0 0}.probe{position:fixed;top:0;width:32px;height:32px;background:rgb(250,204,21)}#state-pixel{left:0}#capture-pixel{left:32px}#forward-pixel{left:64px}.probe[data-state=good]{background:rgb(0,128,0)}#capture-pixel[data-state=good]{background:rgb(0,116,253)}#forward-pixel[data-state=good]{background:rgb(138,90,225)}.probe[data-state=bad]{background:rgb(255,0,0)}</style></head><body><span class="probe" id="state-pixel" role="img" aria-label="Estado privado"></span><span class="probe" id="capture-pixel" data-state="good" role="img" aria-label="Porta protegida"></span><span class="probe" id="forward-pixel" role="img" aria-label="Pedido encaminhado"></span><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script>${authorScript}</body></html>`
     function waitShell(type: string): Promise<MessageEvent<unknown>> {
       return new Promise((resolve, reject) => {
         const detach = () => {

@@ -8,12 +8,14 @@ export {
   type MultiplayerExecutionBridge,
   type SandboxBridge,
 } from './endpoint'
+export { captureNativeBridgePortFactory } from './intrinsics'
 export {
   type BridgeCloseReason,
   type BridgeCodec,
   type BridgeContext,
   type BridgeIntent,
   BridgeProtocolError,
+  captureBridgeCodec,
   captureBridgeContext,
   createBridgeCodec,
 } from './protocol'
