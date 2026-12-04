@@ -33,7 +33,6 @@ import {
   accountDeletionFences,
   coinEvents,
   courses,
-  entitlements,
   gamificationProfiles,
   learningLessonSubjects,
   lessonCompletions,
@@ -42,6 +41,10 @@ import {
   modules,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  grantProvedIndependentEntitlement,
+  revokeProvedIndependentEntitlement,
+} from '../fixtures/proved-independent-course'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -162,44 +165,40 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       owner: string,
       ref: string,
       accessType: 'community' | 'course' = 'community',
+      expiresAt: Date | null = null,
     ) {
       const id = randomUUID(),
         productId = randomUUID()
-      await db()
-        .insert(entitlements)
-        .values({
-          id,
-          userId: owner,
+      await grantProvedIndependentEntitlement(db(), {
+        id,
+        userId: owner,
+        productId,
+        productKind: 'content',
+        accessType,
+        courseRef: ref,
+        sourceId: `fixture:${id}`,
+        idempotencyKey: id,
+        grantedAt: clock(),
+        expiresAt,
+        snapshot: {
+          offerId: id,
+          offerSlug: 'fixture',
           productId,
-          productKind: 'content',
+          sku: ref,
+          name: 'QA',
+          kind: 'content',
           accessType,
           courseRef: ref,
-          sourceKind: 'manual',
-          sourceId: `fixture:${id}`,
-          idempotencyKey: id,
-          grantedAt: clock(),
-          expiresAt: null,
-          createdAt: clock(),
-          updatedAt: clock(),
-          snapshot: {
-            offerId: id,
-            offerSlug: 'fixture',
-            productId,
-            sku: ref,
-            name: 'QA',
-            kind: 'content',
-            accessType,
-            courseRef: ref,
-            fulfillment: null,
-            resolvedAt: clock().toISOString(),
-          },
-        })
+          fulfillment: null,
+          resolvedAt: clock().toISOString(),
+        },
+      })
       return id
     }
-    async function chest() {
+    async function chest(expiresAt: Date | null = null) {
       const payer = randomUUID(),
         s = await child({ payer }),
-        entitlementId = await grant(payer, courseSlug, 'course'),
+        entitlementId = await grant(payer, courseSlug, 'course', expiresAt),
         course = await new DrizzleCourseRepository(db()).findCourseById(courseId)
       if (!course) throw new Error('Curso QA ausente.')
       await db().insert(learningLessonSubjects).values({
@@ -217,7 +216,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           mode: 'study',
           context: context.storage,
           course,
-          access: { accessType: 'course', expiresAt: null },
+          access: { accessType: 'course', expiresAt: expiresAt?.toISOString() ?? null },
           period: null,
           commerceAccessSource: {
             entitlementId,
@@ -509,10 +508,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         release = Promise.withResolvers<void>(),
         holder = db().transaction(async (tx) => {
           const [pid] = await tx.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`)
-          await tx
-            .update(entitlements)
-            .set({ status: 'revoked', revokedAt: clock(), version: 2, updatedAt: clock() })
-            .where(eq(entitlements.id, s.entitlementId))
+          await revokeProvedIndependentEntitlement(tx, s.entitlementId, clock())
           if (!pid) throw new Error('PID ausente.')
           ready.resolve(pid.pid)
           await release.promise
@@ -562,10 +558,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         action = repo().unitChest(context, s.authorized(context), moduleId)
         const writer = await blockedBy(blocker)
         revoke = db().transaction(async (tx) => {
-          await tx
-            .update(entitlements)
-            .set({ status: 'revoked', revokedAt: clock(), version: 2, updatedAt: clock() })
-            .where(eq(entitlements.id, s.entitlementId))
+          await revokeProvedIndependentEntitlement(tx, s.entitlementId, clock())
         })
         await blockedBy(writer)
         release.resolve()
@@ -590,12 +583,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
     })
     test('SQL do prêmio recebe o prazo comprado de C, menor que os dois segundos Auth', async () => {
-      const s = await chest()
+      const s = await chest(new Date(base + 1000))
       await s.complete()
-      await db()
-        .update(entitlements)
-        .set({ expiresAt: new Date(base + 1000) })
-        .where(eq(entitlements.id, s.entitlementId))
       await database.connection
         .sql`create function members.assert_g3_commercial_budget() returns trigger language plpgsql as $$ begin
         if new.source_type='unit_complete' and extract(epoch from current_setting('statement_timeout')::interval)*1000 > 1000 then
