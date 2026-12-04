@@ -2,7 +2,9 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type ConfirmedSnapshot,
   canonicalRulesBytes,
+  decodeActionValues,
   MULTIPLAYER_LIMITS_V1 as limits,
+  multiplayerActionChannel,
   type PlayerSlot,
   parsePlayerInput,
   validateRules,
@@ -55,6 +57,7 @@ export type BridgeCloseReason = (typeof BRIDGE_CLOSE_REASONS)[number]
 export type BridgePacket = { readonly sequence: number } & (
   | { readonly type: 'input' | 'action'; readonly body: BridgeIntent }
   | { readonly type: 'leave'; readonly body: null }
+  | { readonly type: 'state-ack'; readonly body: { readonly stateSequence: number } }
   | { readonly type: 'state'; readonly body: ConfirmedSnapshot }
   | { readonly type: 'closed'; readonly body: { readonly reason: BridgeCloseReason } }
   // Forwarding is not an authoritative acceptance or a durable game result.
@@ -64,7 +67,15 @@ export type BridgePacket = { readonly sequence: number } & (
     }
 )
 type PacketType = BridgePacket['type']
-const TYPES: readonly PacketType[] = ['input', 'action', 'leave', 'state', 'closed', 'ack']
+const TYPES: readonly PacketType[] = [
+  'input',
+  'action',
+  'leave',
+  'state',
+  'closed',
+  'ack',
+  'state-ack',
+]
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 const exact = (value: Record<string, unknown>, keys: readonly string[]) =>
@@ -125,6 +136,9 @@ function intentOf(raw: unknown): BridgeIntent {
 
 export interface BridgeCodec {
   readonly context: BridgeContext
+  /** Signature and delivery only; role, turn, conditions and rights remain authoritative checks. */
+  matchesIntent(type: 'input' | 'action', intent: unknown): boolean
+  captureState(value: unknown): ConfirmedSnapshot
   encode(packet: BridgePacket): Uint8Array
   decode(bytes: unknown): BridgePacket
 }
@@ -153,8 +167,27 @@ export async function createBridgeCodec(
     Number.parseInt(byte, 16),
   )
   const fromSandbox = (type: PacketType) =>
-    type === 'input' || type === 'action' || type === 'leave'
+    type === 'input' || type === 'action' || type === 'leave' || type === 'state-ack'
   const sends = (type: PacketType) => (side === 'sandbox' ? fromSandbox(type) : !fromSandbox(type))
+
+  function stateOf(body: unknown): ConfirmedSnapshot {
+    let snapshot: ConfirmedSnapshot
+    try {
+      snapshot = confirmedProjection(body, rules)
+    } catch {
+      throw new BridgeProtocolError()
+    }
+    if (
+      snapshot.simulationId !== context.simulationId ||
+      snapshot.processGeneration !== context.processGeneration ||
+      snapshot.rulesHash !== context.rulesHash ||
+      snapshot.kernelHash !== context.kernelHash ||
+      snapshot.privateState.playerSlot !== context.playerSlot ||
+      snapshot.privateState.seatEpoch !== context.seatEpoch
+    )
+      throw new BridgeProtocolError()
+    return snapshot
+  }
 
   function packetOf(type: PacketType, sequence: unknown, body: unknown): BridgePacket {
     if (!uint(sequence)) throw new BridgeProtocolError()
@@ -165,6 +198,10 @@ export async function createBridgeCodec(
       case 'leave':
         if (body !== null) throw new BridgeProtocolError()
         return { type, sequence, body: null }
+      case 'state-ack':
+        if (!object(body) || !exact(body, ['stateSequence']) || !uint(body.stateSequence))
+          throw new BridgeProtocolError()
+        return { type, sequence, body: { stateSequence: body.stateSequence } }
       case 'ack': {
         if (
           !object(body) ||
@@ -185,24 +222,8 @@ export async function createBridgeCodec(
         if (!reason) throw new BridgeProtocolError()
         return { type, sequence, body: { reason } }
       }
-      case 'state': {
-        let snapshot: ConfirmedSnapshot
-        try {
-          snapshot = confirmedProjection(body, rules)
-        } catch {
-          throw new BridgeProtocolError()
-        }
-        if (
-          snapshot.simulationId !== context.simulationId ||
-          snapshot.processGeneration !== context.processGeneration ||
-          snapshot.rulesHash !== context.rulesHash ||
-          snapshot.kernelHash !== context.kernelHash ||
-          snapshot.privateState.playerSlot !== context.playerSlot ||
-          snapshot.privateState.seatEpoch !== context.seatEpoch
-        )
-          throw new BridgeProtocolError()
-        return { type, sequence, body: snapshot }
-      }
+      case 'state':
+        return { type, sequence, body: stateOf(body) }
       default:
         throw new BridgeProtocolError()
     }
@@ -210,6 +231,23 @@ export async function createBridgeCodec(
 
   return {
     context,
+    captureState: stateOf,
+    matchesIntent(type, raw) {
+      let intent: BridgeIntent
+      try {
+        intent = intentOf(raw)
+      } catch {
+        return false
+      }
+      const action = rules.actions.find((action) => action.id === intent.action)
+      if (!action) return false
+      const channel = multiplayerActionChannel(action)
+      return (
+        channel !== null &&
+        (type === 'action' || channel === 'movement') &&
+        decodeActionValues(action.arguments, intent.values).ok
+      )
+    },
     encode(packet) {
       if (!TYPES.includes(packet.type) || !sends(packet.type)) throw new BridgeProtocolError()
       const checked = packetOf(packet.type, packet.sequence, packet.body)

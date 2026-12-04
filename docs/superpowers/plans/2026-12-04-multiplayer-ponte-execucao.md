@@ -22,4 +22,4 @@ Este lote implementa o canal de capacidades do plano 03. Não cria servidor alte
 
 Cada item requer revisão e evidência antes do seguinte. Os testes de pacotes não substituem as provas no navegador ou com o servidor.
 
-Estado: item 1 implementado e revisado, com prova em `docs/qa/multiplayer/MP-21-codec-execucao-20261204.md`. Os endpoints, o handshake, o SDK e as integrações seguintes continuam pendentes.
+Estado: itens 1 e 2 implementados e revisados localmente. Provas em `docs/qa/multiplayer/MP-21-codec-execucao-20261204.md` e `MP-21-portas-execucao-20261204.md`. O controle de fluxo retém efeitos e resultados confirmados ao coalescer poses. Handshake, SDK, navegador, tipos globais e integrações seguintes continuam pendentes; a etapa MP-21 não está concluída.

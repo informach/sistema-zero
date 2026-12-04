@@ -1,75 +1,14 @@
 import { expect, test } from 'bun:test'
-import { createHash } from 'node:crypto'
-import {
-  type ConfirmedSnapshot,
-  canonicalRulesBytes,
-  validateRules,
-} from '@sistemazero/core/multiplayer'
-import { readQualifiedKernel } from '../../../scripts/multiplayer/qualified-kernel'
-import { createRecipientSnapshot } from '../../multiplayer-sim/src/recipient'
-import { createSimulation } from '../../multiplayer-sim/src/session'
+import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
 import rules from '../../multiplayer-sim/tests/fixtures/2d-race.json'
 import {
   BRIDGE_CONTROL_BYTES,
   BRIDGE_HEADER_BYTES,
   BRIDGE_STATE_BYTES,
-  type BridgeContext,
   BridgeProtocolError,
   createBridgeCodec,
 } from '../src/bridge/protocol'
-
-const nonce = '0123456789abcdef0123456789abcdef'
-let prepared: Promise<Awaited<ReturnType<typeof prepare>>> | undefined
-async function prepare() {
-  const kernel = await readQualifiedKernel()
-  const checked = validateRules(rules)
-  if (!checked.ok) throw new Error('Regras da fixture inválidas')
-  const rulesHash = createHash('sha256').update(canonicalRulesBytes(checked.value)).digest('hex')
-  const context: BridgeContext = {
-    nonce,
-    simulationId: 'a0000000-0000-4000-8000-000000000021',
-    processGeneration: 1,
-    playerSlot: 1,
-    seatEpoch: 1,
-    rulesHash,
-    kernelHash: kernel.hash,
-  }
-  const simulation = await createSimulation({
-    rules,
-    kernelBytes: kernel.bytes,
-    kernelHash: kernel.hash,
-    simulationId: context.simulationId,
-    seed: { public: [11, 22, 55, 66], private: [33, 44, 77, 88, 99, 111, 222, 333] },
-    players: [1, 2, 3, 4],
-    hostSlot: 1,
-  })
-  try {
-    const result = simulation.step([], [])
-    const snapshots = [1, 2].map((slot) =>
-      createRecipientSnapshot(result, {
-        simulationId: context.simulationId,
-        processGeneration: 1,
-        playerSlot: slot === 1 ? 1 : 2,
-        seatEpoch: 1,
-        kernelHash: kernel.hash,
-        rulesHash,
-      }),
-    )
-    return {
-      context,
-      one: snapshots[0]!,
-      two: snapshots[1]!,
-      host: await createBridgeCodec(context, rules, 'host'),
-      sandbox: await createBridgeCodec(context, rules, 'sandbox'),
-    }
-  } finally {
-    simulation.dispose()
-  }
-}
-function fixture() {
-  prepared ??= prepare()
-  return prepared
-}
+import { fixture, nonce } from './support/bridge-fixture'
 
 /** Independent wire fixture: fixed v1 header from the written protocol, then JSON bytes. */
 function wire(body: unknown, type = 4, sequence = 1, payload?: Uint8Array) {
@@ -295,4 +234,36 @@ test('o contexto e as regras são capturados antes da primeira espera', async ()
     await expect(createBridgeCodec(changed, rules, 'host')).rejects.toBeInstanceOf(
       BridgeProtocolError,
     )
+})
+
+test('só controles vão no canal contínuo; coleta exige comando e assinatura declarada', async () => {
+  const { host } = await fixture()
+  expect(host.matchesIntent('input', { action: 'move', values: [1, 0] })).toBe(true)
+  expect(host.matchesIntent('input', { action: 'move', values: [2, 0] })).toBe(false)
+  expect(host.matchesIntent('input', { action: 'collect', values: [20, 0, 1, 0] })).toBe(false)
+  expect(host.matchesIntent('action', { action: 'collect', values: [20, 0, 1, 0] })).toBe(true)
+  expect(host.matchesIntent('action', { action: 'collect', values: [20] })).toBe(false)
+  expect(host.matchesIntent('action', { action: 'inventada', values: [] })).toBe(false)
+  const automatic = rules.actions.find((action) => action.trigger !== 'input')
+  if (!automatic) throw new Error('Falta a regra automática da fixture')
+  expect(host.matchesIntent('action', { action: automatic.id, values: [] })).toBe(false)
+})
+
+test('confirmação de consumo só informa sequência e o estado é capturado sem referências externas', async () => {
+  const { host, sandbox, one } = await fixture()
+  const acknowledgement = { type: 'state-ack' as const, sequence: 1, body: { stateSequence: 7 } }
+  expect(host.decode(sandbox.encode(acknowledgement))).toEqual(acknowledgement)
+  expect(() => sandbox.encode({ ...acknowledgement, body: { stateSequence: 0 } })).toThrow(
+    BridgeProtocolError,
+  )
+  expect(() => host.decode(wire({ stateSequence: 7, accepted: true }, 7))).toThrow(
+    BridgeProtocolError,
+  )
+  const original = {
+    ...one,
+    publicState: { ...one.publicState, entities: [...one.publicState.entities] },
+  }
+  const captured = host.captureState(original)
+  original.publicState.entities.length = 0
+  expect(captured).toEqual(one)
 })

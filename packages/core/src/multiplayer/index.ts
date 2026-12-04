@@ -1,3 +1,4 @@
+export { multiplayerActionChannel } from './action-channel'
 export { actionValuesWidth, decodeActionValues, encodeActionValues } from './action-values'
 export type { CompiledCollisionMap } from './collision-map'
 export { compileCollisionMap } from './collision-map'
