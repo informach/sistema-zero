@@ -46,6 +46,19 @@ export class AdultJourneyService {
   }
 
   /**
+   * A política para o Admin, com o impacto de uma publicação da Jornada nos adultos (J6): quantos
+   * têm algo na Jornada e se o currículo adulto já cita os cursos canônicos.
+   */
+  async adminPolicy() {
+    const [record, adultsWithJourney, canonical] = await Promise.all([
+      this.policy(),
+      this.repository.countJourneyAdults(),
+      this.repository.isCurriculumCanonical(),
+    ])
+    return { ...record, audience: { adultsWithJourney, canonical } }
+  }
+
+  /**
    * As regras do adulto. Jornada única (J3): o currículo vem da fonte única, pela publicação da
    * Jornada do Criador; esta configuração nunca o cria nem o muda.
    */

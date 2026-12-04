@@ -24,6 +24,10 @@ export class InMemoryAdultJourneyRepository implements AdultJourneyRepository {
   async isCurriculumCanonical() {
     return this.canonical
   }
+  journeyAdults = 0
+  async countJourneyAdults() {
+    return this.journeyAdults
+  }
   async savePolicy(policy: AdultJourneyPolicy, expectedVersion: number) {
     if ((this.record?.version ?? 0) !== expectedVersion) return null
     this.record = { version: expectedVersion + 1, policy: structuredClone(policy) }

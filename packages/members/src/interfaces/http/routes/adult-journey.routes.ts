@@ -41,7 +41,7 @@ export function adultJourneyRoutes(deps: {
       })
       .get('/members/admin/journey/adult', ({ headers }) => {
         requireAdmin(headers, deps.requireAdminEnabled)
-        return deps.service.policy()
+        return deps.service.adminPolicy()
       })
       .put(
         '/members/admin/journey/adult',

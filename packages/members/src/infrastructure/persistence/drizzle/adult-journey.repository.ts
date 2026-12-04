@@ -116,6 +116,16 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
     private readonly db: Database,
     private readonly beforeSql: () => Promise<void> = async () => {},
   ) {}
+  async countJourneyAdults() {
+    await this.beforeSql()
+    const [row] = await this.db.execute<{ total: number }>(sql`
+      select count(*)::int as total from (
+        select user_id from members.xp_events where audience = 'adult'
+        union select user_id from members.adult_journey_grants
+        union select user_id from members.adult_journey_reached
+      ) adults`)
+    return row?.total ?? 0
+  }
   async isCurriculumCanonical() {
     await this.beforeSql()
     const [row] = await this.db

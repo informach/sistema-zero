@@ -586,3 +586,47 @@ diferentes e cada um tem o seu vínculo.
 
   Também valem `tests/integration/adult-journey.test.ts` (curso da Jornada compartilhada aceito,
   específico do Kids recusado) e a prova J3 de `tests/db/kids-journey.repository.test.ts`.
+
+### J6. Admin: um editor e prévias (em partes)
+
+**J6a (feito, commit local): origem no cadastro do curso.**
+
+- O cadastro aceita `distribution`: "Curso da Jornada compartilhada" ou "Curso específico" do
+  Kids, do Família ou do Escola.
+- O servidor confere a escolha contra o público, o "Para quem" e a modalidade. A regra fica no
+  Core (`@sistemazero/core/course/distribution`) e vale igual no Admin e no Members:
+  - Jornada compartilhada: curso Kids gravado para a criança;
+  - Família: curso adulto ou para pais;
+  - Escola: formação do professor, no público adulto.
+- A origem só muda com o curso em rascunho. A cópia antiga da Jornada não muda de origem.
+- Sair da Jornada é recusado, sob a trava da fonte curricular, quando o curso está no currículo
+  publicado, é o canônico de uma equivalência ou foi gerado pela Jornada. É o mesmo critério da
+  regra única do banco, que devolveria o curso à Jornada na publicação seguinte.
+- Prova: `tests/integration/course-distribution-choice.test.ts` e o caso "J6" de
+  `tests/db/course-distribution.test.ts` (Postgres real).
+
+**J6b (feito, commit local): o formulário e a lista do Admin.**
+
+- O formulário pede a origem e desliga as opções que não valem. A escolha que deixa de valer
+  volta ao padrão do público, e o campo fica travado fora do rascunho.
+- A lista mostra a origem de cada curso. O curso da Jornada não tem mais "Publicar e atualizar no
+  adulto" nem a cópia para a outra comunidade.
+- Prova: `admin/tests/course-distribution-field.test.tsx`.
+
+**J6c (feito, commit local): o editor único.**
+
+- `/admin/professor/jornada` é o único editor, nas duas lentes. Ele mostra quem recebe a revisão
+  (Kids, Família e Escola em preparação) e tem três abas:
+  - "Editar e publicar": o editor da Jornada, sem seguir a lente;
+  - "Regras do Família";
+  - "Prévias" Kids, Família e Escola da mesma revisão publicada. Cada curso aparece como
+    "Aparece", "Fora deste app" ou "Ainda não publicado", e a prévia não grava nada.
+- A publicação acontece uma vez e mostra os três destinos. O impacto nas crianças continua na
+  comparação; para os adultos, aparece quantos têm progresso na Jornada (`countJourneyAdults`) e
+  se o currículo adulto já é o canônico.
+- `jornada-kids` e `jornada-adulta` redirecionam no servidor, levando `preparacao` e `posto`. O
+  menu, as abas e os links apontam para o editor único.
+- Prova: `admin/tests/creator-journey-workspace.test.tsx`, os testes de menu, e o caso "J6" de
+  `members/tests/db/adult-journey.repository.test.ts`.
+- Limite: o impacto nos adultos é a contagem de quem tem progresso, não a simulação por pessoa
+  que o Kids faz. A captura preserva o que eles já conquistaram.

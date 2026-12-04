@@ -148,8 +148,11 @@ export function creatorJourneyGrid(
   }
 }
 
-/** O editor da jornada já aberto no posto (ou na Maestria) pedido. */
-export function creatorJourneyEditorHref(audience: string, target?: string): string {
-  const base = `/admin/professor/jornada-${audience === 'adult' ? 'adulta' : 'kids'}`
+/**
+ * O editor da jornada já aberto no posto (ou na Maestria) pedido. Jornada única (J6): o editor é
+ * um só nas duas lentes; o público fica na assinatura para os chamadores atuais.
+ */
+export function creatorJourneyEditorHref(_audience: string, target?: string): string {
+  const base = '/admin/professor/jornada'
   return target ? `${base}?posto=${encodeURIComponent(target)}` : base
 }

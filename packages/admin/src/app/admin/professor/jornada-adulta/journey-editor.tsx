@@ -53,8 +53,14 @@ async function listAdultCourses() {
 /** A página da Jornada do Criador: o item "Jornada" do menu segue a lente (23/10/2026). */
 const KIDS_JOURNEY_PATH = '/admin/professor/jornada-kids'
 
-export function AdultJourneyEditor() {
-  const platform = usePlatform()
+export function AdultJourneyEditor({
+  embedded = false,
+}: {
+  /** Dentro do editor único da Jornada (J6): sem cabeçalho próprio e sem seguir a lente. */
+  embedded?: boolean
+} = {}) {
+  const lens = usePlatform()
+  const platform: typeof lens = embedded ? 'adult' : lens
   const router = useRouter()
   // Trocar a lente para Kids aqui leva à jornada de lá, em vez de um aviso sem saída. O
   // endereço vai junto: o `?preparacao=` que veio da Jornada Kids volta com ela e a retoma.
@@ -153,17 +159,21 @@ export function AdultJourneyEditor() {
   const dirty = draft && record && JSON.stringify(draft) !== JSON.stringify(record.policy)
   return (
     <div className="space-y-6">
-      <AdminHeader
-        title="Jornada do Criador"
-        description={
-          !draft
-            ? 'As etapas da Comunidade Sistema Zero e o que cada etapa libera.'
-            : draft.curriculum
-              ? 'As etapas da Comunidade Sistema Zero: os cursos da trilha, a missão, os Poderes e o que cada etapa libera. Você muda aqui e salva quando estiver tudo conferido.'
-              : 'As etapas da Comunidade Sistema Zero: os cursos que cada etapa pede e o que ela libera. Você muda aqui e salva quando estiver tudo conferido.'
-        }
-      />
-      <JornadaTabs />
+      {embedded ? null : (
+        <>
+          <AdminHeader
+            title="Jornada do Criador"
+            description={
+              !draft
+                ? 'As etapas da Comunidade Sistema Zero e o que cada etapa libera.'
+                : draft.curriculum
+                  ? 'As etapas da Comunidade Sistema Zero: os cursos da trilha, a missão, os Poderes e o que cada etapa libera. Você muda aqui e salva quando estiver tudo conferido.'
+                  : 'As etapas da Comunidade Sistema Zero: os cursos que cada etapa pede e o que ela libera. Você muda aqui e salva quando estiver tudo conferido.'
+            }
+          />
+          <JornadaTabs />
+        </>
+      )}
       {platform !== 'adult' ? (
         <p role="status" className="text-sm text-muted-foreground">
           Abrindo a Jornada do Criador…
@@ -207,13 +217,15 @@ export function AdultJourneyEditor() {
                 <>
                   <Card className="space-y-3 p-5">
                     <p>
-                      O currículo da Jornada do Criador é publicado uma vez só, na Jornada do
-                      Criador, e chega aqui com os cursos adultos de cada curso. Esta página mostra
-                      como ele está para os adultos.
+                      {embedded
+                        ? 'O currículo é editado e publicado uma vez só, na aba Editar e publicar. Aqui está como ele chega aos adultos, no Família.'
+                        : 'O currículo da Jornada do Criador é publicado uma vez só, na Jornada do Criador, e chega aqui com os cursos adultos de cada curso. Esta página mostra como ele está para os adultos.'}
                     </p>
-                    <Button variant="outline" onClick={() => setPlatform('kids')}>
-                      Abrir a Jornada do Criador
-                    </Button>
+                    {embedded ? null : (
+                      <Button variant="outline" onClick={() => setPlatform('kids')}>
+                        Abrir a Jornada do Criador
+                      </Button>
+                    )}
                   </Card>
                   <CreatorCurriculumEditor
                     value={draft.curriculum}

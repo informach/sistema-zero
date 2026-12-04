@@ -15,6 +15,11 @@ export interface AdultJourneyRepository {
    * canônicos da Jornada compartilhada (antes dela, só as cópias adultas).
    */
   isCurriculumCanonical(): Promise<boolean>
+  /**
+   * Jornada única (J6): quantos adultos têm algo na Jornada (XP adulto, ferramentas congeladas ou
+   * piso alcançado). O impacto da publicação no Admin.
+   */
+  countJourneyAdults(): Promise<number>
   savePolicy(
     policy: AdultJourneyPolicy,
     expectedVersion: number,

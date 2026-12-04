@@ -91,9 +91,10 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/membros/analises', '/admin/membros/cursos'],
       ['/admin/mapa-de-habilidades', '/admin/membros/cursos'],
       ['/admin/conjuntos', '/admin/membros/cursos'],
-      ['/admin/professor/jornada-kids', '/admin/professor/jornada-kids'],
-      ['/admin/professor/jornada-adulta', '/admin/professor/jornada-kids'],
-      ['/admin/professor/desafio', '/admin/professor/jornada-kids'],
+      ['/admin/professor/jornada', '/admin/professor/jornada'],
+      ['/admin/professor/jornada-kids', '/admin/professor/jornada'],
+      ['/admin/professor/jornada-adulta', '/admin/professor/jornada'],
+      ['/admin/professor/desafio', '/admin/professor/jornada'],
       ['/admin/comunidade/servidores/s-1', '/admin/comunidade/servidores'],
       ['/admin/comunidade/moderacao', '/admin/comunidade/servidores'],
       ['/admin/pagamentos/resumo', '/admin/pagamentos/resumo'],
@@ -128,11 +129,11 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
     expect(sectionForPath('/fora-da-nav')).toBeNull()
   })
 
-  test('a Jornada leva à tela do público do filtro', () => {
+  test('a Jornada tem um editor só, nas duas lentes (J6)', () => {
     const jornada = item('Jornada')
-    expect(hrefForPlatform(jornada, 'kids')).toBe('/admin/professor/jornada-kids')
-    expect(hrefForPlatform(jornada, 'adult')).toBe('/admin/professor/jornada-adulta')
-    expect(hrefFor(jornada, 'staff', 'adult')).toBe('/admin/professor/jornada-adulta')
+    expect(hrefForPlatform(jornada, 'kids')).toBe('/admin/professor/jornada')
+    expect(hrefForPlatform(jornada, 'adult')).toBe('/admin/professor/jornada')
+    expect(hrefFor(jornada, 'staff', 'adult')).toBe('/admin/professor/jornada')
   })
 
   test('Hoje é a entrada de todo mundo', () => {

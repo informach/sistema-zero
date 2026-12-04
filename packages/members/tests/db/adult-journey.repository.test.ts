@@ -143,4 +143,22 @@ describe.skipIf(!url)('jornada adulta (Postgres real)', () => {
     expect(after).toEqual(before)
     expect(before?.version).toBe(2)
   })
+
+  test('J6: conta os adultos com algo na Jornada, sem a criança da mesma conta', async () => {
+    const kidOnly = randomUUID()
+    await conn.sql`insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
+      values (${randomUUID()}, ${kidOnly}, 'kids', 'course_complete', ${randomUUID()}, 50, ${now.toISOString()})`
+    const [expected] = await conn.sql<{ total: number }[]>`
+      select count(*)::int as total from (
+        select user_id from members.xp_events where audience = 'adult'
+        union select user_id from members.adult_journey_grants
+        union select user_id from members.adult_journey_reached
+      ) adults`
+    expect(expected!.total).toBeGreaterThan(0)
+    expect(await repository.countJourneyAdults()).toBe(expected!.total)
+    const [kid] = await conn.sql<{ found: boolean }[]>`
+      select exists (select 1 from members.adult_journey_grants where user_id = ${kidOnly}) as found`
+    expect(kid?.found).toBe(false)
+    expect(await repository.isCurriculumCanonical()).toBe(false)
+  })
 })

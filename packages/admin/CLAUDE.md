@@ -723,9 +723,20 @@ publicação à vista (Mudar no rascunho, Comparar com a versão no ar, Dizer o 
 perfis, Publicar), só LENDO o estado do editor. ⚠️ Decisão da dona: **"Conferir o próximo grupo
 de perfis" continua MANUAL, um grupo por clique** (o antigo "Verificar próximo lote"); nada de
 laço automático nem nova tentativa sozinha. O ID da preparação e o da conta que publicou ficam em
-"Detalhes técnicos" (o histórico não traz o nome: aparece "Alguém da equipe"). O item "Jornada"
-do menu segue a lente, e as duas páginas fazem `router.replace` para a outra quando a lente
-muda (Kids na lente Adultos vai para `/jornada-adulta`, e vice-versa).
+"Detalhes técnicos" (o histórico não traz o nome: aparece "Alguém da equipe"). ~~O item "Jornada"
+do menu segue a lente~~ (substituído pela J6 abaixo).
+
+**Editor único da Jornada (J6, Jornada compartilhada, 04/12/2026):** `/admin/professor/jornada`
+(`jornada/creator-journey-workspace.tsx`) é o único editor, nas duas lentes (está em
+`BOTH_COMMUNITIES_PREFIXES`). Abas: "Editar e publicar" (o editor Kids com `embedded`, que não
+segue a lente e guarda `?preparacao=` na página única), "Regras do Família" (o editor adulto com
+`embedded`) e "Prévias" Kids/Família/Escola da mesma revisão publicada. As prévias só leem e
+marcam cada curso como "Aparece", "Fora deste app" ou "Ainda não publicado" pela origem do curso.
+O Escola aparece como "em preparação". `jornada-kids` e `jornada-adulta` redirecionam no servidor
+(`lib/creator-journey-path.ts`), levando `preparacao` e `posto`. O modo de lente dos dois editores
+continua só nos testes antigos. O cadastro do curso pede a origem
+(`lib/course-distribution.ts`, regra do Core `@sistemazero/core/course/distribution`). O curso
+da Jornada não tem mais "Publicar e atualizar no adulto".
 
 ## Autoria do Estúdio em duas linguagens (18/10/2026)
 
