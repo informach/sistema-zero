@@ -284,7 +284,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
     })
     // Com teto 1, o item que aparece é do curso dele (o de outro curso não ocupa a vaga).
     expect(scoped.items.map((item) => item.id)).toHaveLength(1)
-    expect([course.id, lesson.id]).toContain(scoped.items[0]?.id)
+    expect([course.id, lesson.id].includes(scoped.items[0]?.id ?? '')).toBe(true)
     expect(scoped.capped).toBe(true)
     const all = await repository.list({
       publishedSince: new Date(now.getTime() - 30 * 86_400_000),
