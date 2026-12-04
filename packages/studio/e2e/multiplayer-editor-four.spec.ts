@@ -79,6 +79,7 @@ const proofSchema = z.object({
   players: z.number(),
   saved: z.number(),
   sourceSaved: z.boolean(),
+  editorProject: z.string().nullable(),
   kernelHash: z.string().nullable(),
   publicState: z
     .object({
@@ -373,6 +374,8 @@ test('closing one execution leaves three native documents and the real room work
 }) => {
   await open(page)
   const before = await facts(page)
+  for (const slot of [1, 2, 3, 4])
+    expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
   await page.getByRole('button', { name: 'Encerrar Jogador 1', exact: true }).click()
   await expect(page.locator('iframe[data-player="1"]')).toHaveCount(0)
   await expect.poll(async () => (await facts(page)).active).toBe(3)
@@ -391,5 +394,46 @@ test('closing one execution leaves three native documents and the real room work
   }
   await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
   await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
+})
+
+test('changing the editor project revokes all old document capabilities without silently leaving their room', async ({
+  page,
+}) => {
+  await open(page)
+  const before = await facts(page)
+  for (const slot of [1, 2, 3, 4])
+    expect(await author(page, slot)).toMatchObject({ slot, players: 4, canvas: true })
+  await page.getByRole('button', { name: 'Trocar o projeto', exact: true }).click()
+  await expect
+    .poll(async () => (await facts(page)).editorProject)
+    .toBe(`${before.editorProject}-outro-projeto`)
+  await expect.poll(async () => (await facts(page)).active).toBe(0)
+  // Document replacement is not a player's explicit departure. The room keeps its
+  // four seats until the simulator owner decides to close it.
+  expect(await facts(page)).toMatchObject({ players: 4, instances: 5 })
+  await expect.poll(async () => (await facts(page)).tick).toBeGreaterThan(before.tick)
+  for (const slot of [1, 2, 3, 4])
+    await expect
+      .poll(async () =>
+        page
+          .frameLocator(`iframe[data-player="${slot}"]`)
+          .locator('body')
+          .evaluate(() => {
+            const read = Reflect.get(window, 'fatosDoAutor')
+            if (typeof read !== 'function')
+              throw new Error('O documento antigo desapareceu antes da prova.')
+            try {
+              read()
+              return false
+            } catch (error) {
+              return error instanceof Error && error.name === 'AuthoringStateError'
+            }
+          }),
+      )
+      .toBe(true)
+  await page.getByRole('button', { name: 'Parar a partida', exact: true }).click()
+  await expect(page.locator('[data-phase="parado"]')).toBeVisible()
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
   expect(await facts(page)).toMatchObject({ active: 0, instances: 0 })
 })

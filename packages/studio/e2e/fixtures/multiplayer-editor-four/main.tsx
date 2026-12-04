@@ -107,6 +107,7 @@ function App() {
       active: runs.current.filter((run) => !run.signal.aborted).length,
       saved: writes.current,
       sourceSaved: saved.current !== null,
+      editorProject: stores.project.getState().project?.id ?? null,
       publicState: state?.views[2]?.confirmed?.publicState ?? null,
       heroes: slots.map(
         (slot) =>
@@ -288,6 +289,13 @@ function App() {
     await room.current.join(1)
     publish()
   }
+  function replaceProject() {
+    if (!loaded) throw new Error('Projeto ausente.')
+    const next = structuredClone(loaded.project)
+    next.id = `${loaded.project.id}-outro-projeto`
+    stores.project.getState().hydrateProject(next)
+    publish()
+  }
   async function inspect() {
     clock.current?.stop()
     await room.current?.step()
@@ -355,6 +363,14 @@ function App() {
                 onClick={() => void rejoinFirst().catch(fail)}
               >
                 Reabrir vaga 1
+              </button>
+              <button
+                type="button"
+                className="rounded-xl border-2 border-sz-border px-4 py-3 font-bold disabled:opacity-50"
+                disabled={phase !== 'jogando'}
+                onClick={replaceProject}
+              >
+                Trocar o projeto
               </button>
             </div>
             <div ref={host} className="grid grid-cols-1 gap-4 md:grid-cols-2">
