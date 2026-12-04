@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.json","include":["../src/official-extensions/multiplayer/bridge/window.ts","../e2e/multiplayer-bridge.spec.ts","../e2e/multiplayer-bridge.config.ts","../e2e/fixtures/multiplayer-bridge"],"exclude":[]}
