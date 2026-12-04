@@ -3,6 +3,7 @@ import { MULTIPLAYER_OPERATIONS } from '@sistemazero/core/multiplayer'
 import { compileMultiplayerProject } from '../../../src/official-extensions/multiplayer/compiler'
 import { prepareEditableStudioProject } from '../../../src/state/editableProjectValidation'
 import { familyProject } from '../../../tests/multiplayer/fixtures'
+import { hostileAuthorSource } from './hostileAuthorSource'
 import { payloadSchema, SAVED_MARKER } from './payload'
 import { presentationSource } from './presentationSource'
 import { semanticSource } from './semanticProject'
@@ -13,8 +14,13 @@ if (!kernelHash || !/^[a-f0-9]{64}$/.test(kernelHash))
 const original = familyProject('cooperative', 'game-2d')
 const scenario = process.argv[3]
 if (scenario) {
-  if (scenario !== 'cooperative' && scenario !== 'turn-based') throw new Error('Cenário inválido.')
-  original.files['script.js'] = semanticSource(scenario)
+  if (scenario === 'hostile')
+    original.files['script.js'] = hostileAuthorSource + original.files['script.js']
+  else {
+    if (scenario !== 'cooperative' && scenario !== 'turn-based')
+      throw new Error('Cenário inválido.')
+    original.files['script.js'] = semanticSource(scenario)
+  }
 }
 original.files['index.html'] = '<canvas id="tela"></canvas>'
 original.files['script.js'] += presentationSource + SAVED_MARKER
