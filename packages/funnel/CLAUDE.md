@@ -1,3 +1,15 @@
+## Revisão Família — fronteiras comerciais (04/12/2026)
+
+- `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
+  da cobertura; comparar sob a trava `family-order:<familyId>` antes de aceitar pedido novo.
+  Grant/revoke usam a mesma trava, e seus instantes efetivos são posteriores à espera e nunca
+  anteriores à concessão. Replay conhecido não é uma compra nova. Nenhum HTTP sob locks.
+- Avisos anuais: Funnel0035 guarda tentativas/leases por30/7. Seleção devida e base completa
+  precedem LIMIT; falhas são adiadas com justiça durável. Envio aceito+ACK no mesmo commit,
+  Messaging idempotente pela chave existente. Não marcar envio em falta de contato/erro.
+- O anual à vista leva `familyBasis` pelos12 meses; renovação explícita não recebe bônus.
+  O consumidor confere histórico factual do Payments, independente da ordem dos webhooks.
+
 # CLAUDE.md — `@sistemazero/funnel`
 
 ## Crédito do curso avulso no pedido familiar (proposta Família, 04/12/2026)
@@ -68,7 +80,7 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   titular, prazo, pago, quanto abate, o que sobra e a recusa com a frase de
   `COURSE_CREDIT_REFUSALS`). Sem rota no Gateway, como as outras ações do pedido familiar.
 - ⚠️ A base do plano de 12 meses é `fixed`, e `familyReferralBasisMetadata` só grava a base do bônus
-  para `billing_cycle`: o anual hoje vai sem a base do bônus (FAM-12, da frente de revisão).
+  pelo ciclo faturado ou pelos12 meses do anual à vista; renovação explícita fica fora do bônus.
 - Testes: `tests/unit/family-order-course-credit.test.ts` (recusas, aceite, primeira assinatura,
   opções), `family-order-credit-gateway.test.ts` (contrato HTTP), `family-order-http.test.ts` e o
   bloco "primeira base" e os casos de crédito de `tests/integration/family-order-postgres.test.ts`

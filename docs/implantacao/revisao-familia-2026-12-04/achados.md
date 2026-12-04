@@ -25,7 +25,12 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Corrigido; recibo atômico e fonte digital_catalog real qualificados |
 | FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Confirmado na fonte; reprodução e paginação em desenho |
 | FAM-19 | P2 | Evento de retorno entregue primeiro gera bônus indevido | Corrigido; histórico factual do Payments independe da chegada dos eventos |
-| FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | RED confirmado; adiamento e seleção justos duráveis em correção |
+| FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | Corrigido; fila/leases/ACK e restart qualificados em PostgreSQL |
+
+| FAM-21 | P1 | Consentimento revogado atravessa aceite financeiro | Corrigido; witness, fila e relógio efetivo qualificados em SQL |
+| FAM-22 | P1 | Guard da primeira mensalidade não reconfere situação financeira da fonte | Corrigido; PAID e ausência de estorno exigidos em cada rechecagem |
+| FAM-23 | P2 | Retry da pausa move a âncora e adia o lembrete | Corrigido; âncora persistida preservada, inclusive ao trocar 30/60 |
+| FAM-24 | P2 | Extra ativa pode ser confundida com retorno da assinatura principal | RED confirmado; consulta factual do retorno em correção |
 
 ## FAM-00 — readiness do Auth
 
@@ -292,3 +297,52 @@ recurso factual do grant e reconhece `digital_catalog` cobrindo a biblioteca pel
 a continuidade criada cobre só a tentativa original. A tradução SQL tem teste de paridade Core.
 Repetição da coordenação:15 testes/67 verificações em três arquivos, com banco real e sem skips,
 incluindo rollback,30/90, fonte explícita e catálogo digital, revogação e propósito parental.
+
+
+## FAM-20 e complemento FAM-14 — fila anual integrada
+
+A entrega `30dd9dc51` foi incorporada como `d723d2518`, migration oficial Funnel0035. A coordenação
+repetiu23 testes/107 verificações (SQL real, ciclo e unitários), sem falhas. Tentativas/leases
+ficam separadas de envios aceitos; o ACK e o recibo são atômicos. Repetição após aceite remoto
+perdido usa a mesma chave do Messaging. Não houve email real; esse transporte é dublê declarado.
+
+A conferência final ainda reproduziu um complemento da FAM-14: Jornada sem capacidade familiar
+ocupava o LIMIT e era descartada só depois. O filtro de capacidade agora precede LIMIT, como o
+predicado canônico de base. RED→GREEN e regressão SQL/unitária19/92, sem falhas.
+
+## FAM-21 — consentimento vigente na aceitação financeira
+
+RED em PostgreSQL: revogar depois da leitura `live` ainda aceitava o pedido e reservava crédito.
+O witness da família agora inclui as versões de consentimento; grant/revoke compartilham a
+trava da aceitação financeira. Uma revogação confirmada antes do aceite impede pedido, reserva
+e cobrança. Replay do pedido conhecido preserva o resultado já aceito, sem novo efeito.
+
+A revisão independente apontou ainda relógio capturado antes da fila: uma concessão posterior
+podia fazer a revogação falhar no CHECK e continuar viva. RED SQL23514 confirmado. O registro
+agora usa instante efetivo após a trava, nunca anterior à concessão. CHECK preservado. Provas:
+78 testes/576 verificações na bateria completa; depois do complemento,6/37 focais, incluindo
+witness de espera real por pg_locks, troca/revogação e replay após revogar. Sem HTTP sob locks.
+
+## FAM-22 — a fonte deve continuar liquidada antes da primeira mensalidade
+
+Reprodução na composição de serviço/guard/agregado mostrou que fonte já REFUNDED com claim
+EXECUTING ainda autorizava preparar cobrança reduzida. O caminho normal de estorno já bloqueia
+EXECUTING: esta prova não demonstrou bypass HTTP, e esse limite é explícito. A fronteira agora
+exige PAID e estorno ausente ou definitivamente REJECTED em todas as rechecagens. Preserva replay
+de assinatura já criada. Entrega5e6157de→4079e3a95;28 testes/186 verificações e tipos Payments verdes.
+
+## FAM-23 — repetição da pausa não reinicia a contagem
+
+Repetir a pausa depois do fim pago substituía `pausedFrom` pelo dia atual e adiava o lembrete.
+Agora a âncora persistida permanece; repetir30 mantém a data e trocar para60 usa a mesma âncora.
+RED real→GREEN SQL5/26; unitários da pausa e HTTP do roster19/76. As duas asserções antigas
+`.rejects` da prova PG foram trocadas por await/resultado explícito: Bun1.3.11 travava nelas,
+escondendo a prova de posse/token. Não foi relaxado timeout, CHECK ou regra da plataforma.
+
+## FAM-24 — retorno familiar factual, sem confundir extra
+
+RED dirigido confirmou que a origem genérica do pedido fazia extra parecer base e outra
+assinatura ativa parecer retorno. A correção em preparação distingue a base, usa familyId
+factual e consulta pedidos/financiamentos/períodos atuais, inclusive anual à vista e crédito
+integral, sem transformar bolsa em compra ou criar PAID fictício. Lista truncada por email não
+prova ausência; versão antiga, estorno incerto ou fonte indisponível devem adiar o lembrete.
