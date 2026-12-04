@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./bridge": "./src/bridge/index.ts",
     "./transport": "./src/transport.ts",
     "./prediction": "./src/prediction/session.ts"
   },

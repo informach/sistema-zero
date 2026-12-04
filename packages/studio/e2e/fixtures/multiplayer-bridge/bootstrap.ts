@@ -1,0 +1,64 @@
+import { receiveMultiplayerFrame } from '../../../src/official-extensions/multiplayer/bridge/window'
+
+const raw: unknown = JSON.parse(document.getElementById('configuration')?.textContent ?? 'null')
+if (
+  !raw ||
+  typeof raw !== 'object' ||
+  !('context' in raw) ||
+  !('rules' in raw) ||
+  !('parentOrigin' in raw) ||
+  typeof raw.parentOrigin !== 'string'
+)
+  throw new Error('Fixture inválida')
+const controller = new AbortController()
+const waiting = receiveMultiplayerFrame({
+  scope: window,
+  expectedParentOrigin: raw.parentOrigin,
+  context: raw.context,
+  rules: raw.rules,
+  signal: controller.signal,
+})
+let stolen = 0
+// Simulate author listeners installed after the official bootstrap, before readiness resolves.
+window.addEventListener(
+  'message',
+  (event) => {
+    if (event.source === parent && event.data === 'probe:ping')
+      parent.postMessage('probe:pong', '*')
+    if (event.source === parent && event.data?.type === 'sz:multiplayer:hello')
+      document.body.dataset.hello = 'true'
+    stolen += event.ports.length
+    const marker = document.getElementById('stolen')
+    if (marker) marker.textContent = String(stolen)
+  },
+  true,
+)
+waiting.then(
+  (sandbox) => {
+    document.body.dataset.ready = 'true'
+    sandbox.bridge.subscribeState((snapshot) => {
+      const state = document.getElementById('state')
+      if (state)
+        state.textContent = JSON.stringify({
+          tick: snapshot.publicState.tick,
+          player: snapshot.privateState.playerSlot,
+          owners: snapshot.privateState.entities.map((entity) => entity.ownerSlot),
+        })
+    })
+    sandbox.bridge.sendInput({ action: 'move', values: [1, 0] })
+    void sandbox.bridge.sendAction({ action: 'collect', values: [10, 0, 1, 0] }).then(
+      (forwarded) => {
+        document.body.dataset.forwarded = String(forwarded)
+      },
+      () => {
+        document.body.dataset.forwarded = 'closed'
+      },
+    )
+    void sandbox.closed.then(() => {
+      document.body.dataset.closed = 'true'
+    })
+  },
+  () => {
+    document.body.dataset.closed = 'true'
+  },
+)

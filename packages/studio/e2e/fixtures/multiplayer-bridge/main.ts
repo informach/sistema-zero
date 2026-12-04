@@ -1,0 +1,193 @@
+import { parseConfirmedSnapshotShape, validateRules } from '@sistemazero/core/multiplayer'
+import { captureBridgeContext, type HostBridge } from '@sistemazero/multiplayer-client/bridge'
+import { bindLoadedMultiplayerFrame } from '../../../src/official-extensions/multiplayer/bridge/window'
+
+interface Run {
+  frame: HTMLIFrameElement
+  controller: AbortController
+  host?: HostBridge
+  ready?: Promise<boolean>
+  inputs: number
+  actions: number
+  leaves: number
+  closed: boolean
+}
+let current: Run | undefined
+const runs: Run[] = []
+let attacks = 0
+type Proof = {
+  state: string
+  inputs: number
+  actions: number
+  leaves: number
+  closed: number
+  frames: number
+  attacks: number
+}
+interface Probe {
+  open(options?: { wrongNonce?: boolean; wrongParent?: boolean }): Promise<boolean>
+  close(): Promise<void>
+  attack(): Promise<void>
+  proof(): Proof
+  tryOldState(): boolean
+}
+declare global {
+  interface Window {
+    __mp21Probe?: Probe
+  }
+}
+const raw: unknown = await fetch('/data.json').then((response) => response.json())
+if (
+  !raw ||
+  typeof raw !== 'object' ||
+  !('context' in raw) ||
+  !('rules' in raw) ||
+  !('snapshot' in raw)
+)
+  throw new Error('Fixture sem dados')
+const checkedRules = validateRules(raw.rules)
+const checkedSnapshot = parseConfirmedSnapshotShape(raw.snapshot)
+if (!checkedRules.ok || !checkedSnapshot.ok) throw new Error('Fixture fora do contrato')
+const payload = {
+  context: captureBridgeContext(raw.context),
+  rules: checkedRules.value,
+  snapshot: checkedSnapshot.value,
+}
+const bootstrap = await fetch('/bootstrap.js').then((response) => response.text())
+function json(value: unknown) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+const container = document.getElementById('frames')
+if (!container) throw new Error('Falta a área das telas')
+
+async function close() {
+  const run = current
+  current = undefined
+  if (!run) return
+  run.controller.abort()
+  if (run.host) await run.host.close()
+  await run.ready
+  run.frame.remove()
+}
+window.__mp21Probe = {
+  close,
+  async open(options = {}) {
+    await close()
+    const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+      byte.toString(16).padStart(2, '0'),
+    ).join('')
+    const context = { ...payload.context, nonce }
+    const childContext = { ...context, nonce: options.wrongNonce ? '0'.repeat(32) : nonce }
+    const config = {
+      context: childContext,
+      rules: payload.rules,
+      parentOrigin: options.wrongParent ? 'https://wrong.invalid' : location.origin,
+    }
+    const frame = document.createElement('iframe')
+    frame.title = 'Jogador 1'
+    frame.sandbox.add('allow-scripts')
+    const run: Run = {
+      frame,
+      controller: new AbortController(),
+      inputs: 0,
+      actions: 0,
+      leaves: 0,
+      closed: false,
+    }
+    runs.push(run)
+    current = run
+    const loaded = new Promise<void>((resolve, reject) => {
+      const abort = () => {
+        frame.removeEventListener('load', load)
+        reject(new Error('Execução encerrada'))
+      }
+      const load = () => {
+        run.controller.signal.removeEventListener('abort', abort)
+        resolve()
+      }
+      run.controller.signal.addEventListener('abort', abort, { once: true })
+      frame.addEventListener('load', load, { once: true })
+    })
+    frame.srcdoc = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title></head><body><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
+    container.append(frame)
+    run.ready = (async () => {
+      try {
+        await loaded
+        const host = await bindLoadedMultiplayerFrame({
+          frame,
+          owner: window,
+          context,
+          rules: payload.rules,
+          signal: run.controller.signal,
+          sink: {
+            sendInput: () => {
+              run.inputs++
+            },
+            sendAction: async () => {
+              run.actions++
+            },
+            leave: async () => {
+              run.leaves++
+            },
+          },
+        })
+        run.host = host
+        void host.closed.then(() => {
+          run.closed = true
+        })
+        return host.pushState(payload.snapshot)
+      } catch {
+        run.closed = true
+        return false
+      }
+    })()
+    return run.ready
+  },
+  async attack() {
+    const targetRun = current
+    if (!targetRun) throw new Error('Não há execução')
+    const attacker = document.createElement('iframe')
+    attacker.title = 'Quadro hostil de teste'
+    attacker.sandbox.add('allow-scripts')
+    const source = targetRun.frame.srcdoc.match(/"nonce":"([a-f0-9]{32})"/)?.[1]
+    if (!source) throw new Error('Nonce ausente da fixture')
+    const completed = new Promise<void>((resolve) => {
+      const receive = (event: MessageEvent) => {
+        if (event.source !== attacker.contentWindow || event.data !== 'probe:attacked') return
+        attacks++
+        window.removeEventListener('message', receive)
+        resolve()
+      }
+      window.addEventListener('message', receive)
+    })
+    attacker.srcdoc = `<script>parent.postMessage(${json({ type: 'sz:multiplayer:ready', version: 1, nonce: source })},'*');parent.postMessage('probe:attacked','*')</script>`
+    container.append(attacker)
+    await completed
+    attacker.remove()
+    const pong = new Promise<void>((resolve) => {
+      const receive = (event: MessageEvent) => {
+        if (event.source !== targetRun.frame.contentWindow || event.data !== 'probe:pong') return
+        window.removeEventListener('message', receive)
+        resolve()
+      }
+      window.addEventListener('message', receive)
+    })
+    targetRun.frame.contentWindow?.postMessage('probe:ping', '*')
+    await pong
+  },
+  proof() {
+    return {
+      state: !current ? 'closed' : current.closed ? 'failed' : current.host ? 'ready' : 'opening',
+      inputs: runs.reduce((n, run) => n + run.inputs, 0),
+      actions: runs.reduce((n, run) => n + run.actions, 0),
+      leaves: runs.reduce((n, run) => n + run.leaves, 0),
+      closed: runs.filter((run) => run.closed).length,
+      frames: document.querySelectorAll('iframe').length,
+      attacks,
+    }
+  },
+  tryOldState() {
+    return runs[0]?.host?.pushState(payload.snapshot) ?? false
+  },
+}
+document.body.dataset.ready = 'true'

@@ -1,0 +1,287 @@
+import { validateRules } from '@sistemazero/core/multiplayer'
+import {
+  BRIDGE_DEADLINE_MS,
+  type BridgeCloseReason,
+  type BridgeHostSink,
+  BridgeProtocolError,
+  captureBridgeContext,
+  createHostBridge,
+  createSandboxBridge,
+  type HostBridge,
+  type SandboxBridge,
+} from '@sistemazero/multiplayer-client/bridge'
+
+const PREFIX = 'sz:multiplayer:'
+type Kind = 'hello' | 'ready' | 'offer' | 'bound'
+function envelope(kind: Kind, nonce: string) {
+  return { type: `${PREFIX}${kind}`, version: 1, nonce }
+}
+function matches(value: unknown, kind: Kind, nonce: string): boolean {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const keys = Object.keys(value)
+  if (keys.length !== 3 || !keys.every((key) => ['type', 'version', 'nonce'].includes(key)))
+    return false
+  const descriptors = Object.getOwnPropertyDescriptors(value)
+  return (
+    descriptors.type?.value === `${PREFIX}${kind}` &&
+    descriptors.version?.value === 1 &&
+    descriptors.nonce?.value === nonce
+  )
+}
+function parentOrigin(origin: string): string {
+  // Parent is the approved host/shell, not an opaque student document.
+  try {
+    const parsed = new URL(origin)
+    if (parsed.origin === origin && (parsed.protocol === 'https:' || parsed.protocol === 'http:'))
+      return origin
+  } catch {
+    throw new BridgeProtocolError()
+  }
+  throw new BridgeProtocolError()
+}
+function capturedRules(raw: unknown) {
+  const result = validateRules(raw)
+  if (!result.ok) throw new BridgeProtocolError()
+  return result.value
+}
+const currentBindings = new WeakMap<HTMLIFrameElement, () => void>()
+
+/**
+ * Invoke from the loaded student iframe's owner. The run signal MUST be aborted before the
+ * owner changes src/srcdoc or replaces the document; load is an additional revocation fence.
+ * This function does not load projects, approve artifacts or open remote connections.
+ */
+export async function bindLoadedMultiplayerFrame(options: {
+  readonly frame: HTMLIFrameElement
+  readonly owner: Window
+  readonly context: unknown
+  readonly rules: unknown
+  readonly sink: BridgeHostSink
+  readonly signal: AbortSignal
+  readonly clockMs?: () => number
+}): Promise<HostBridge> {
+  const { frame, owner, signal } = options
+  const context = captureBridgeContext(options.context)
+  const rules = capturedRules(options.rules)
+  if (
+    owner !== window ||
+    frame.ownerDocument.defaultView !== owner ||
+    !frame.isConnected ||
+    !frame.contentWindow ||
+    !frame.sandbox.contains('allow-scripts') ||
+    frame.sandbox.contains('allow-same-origin') ||
+    signal.aborted
+  )
+    throw new BridgeProtocolError()
+  currentBindings.get(frame)?.()
+  const target = frame.contentWindow
+  const sendWindow = target.postMessage.bind(target)
+  const ports = new MessageChannel()
+  const controller = new AbortController()
+  let host: HostBridge | undefined
+  let transferred = false
+  let offered = false
+  let settled = false
+  let deadline: ReturnType<typeof setTimeout> | undefined
+  let readyResolve: ((host: HostBridge) => void) | undefined
+  let readyReject: ((error: Error) => void) | undefined
+
+  function detach() {
+    if (deadline !== undefined) clearTimeout(deadline)
+    owner.removeEventListener('message', receive)
+    frame.removeEventListener('load', reload)
+    signal.removeEventListener('abort', abort)
+    if (currentBindings.get(frame) === replace) currentBindings.delete(frame)
+    if (!transferred) ports.port2.close()
+  }
+  function fail(reason: BridgeCloseReason) {
+    if (!settled) {
+      settled = true
+      readyReject?.(new BridgeProtocolError())
+    }
+    detach()
+    // close() owns bounded transport cleanup. A closed capability never revives on failure.
+    if (host) void host.close(reason)
+    else ports.port1.close()
+    controller.abort()
+  }
+  function replace() {
+    fail('replaced')
+  }
+  function reload() {
+    fail('replaced')
+  }
+  function abort() {
+    fail('disposed')
+  }
+  function receive(event: MessageEvent<unknown>) {
+    if (
+      event.source !== target ||
+      event.origin !== 'null' ||
+      frame.contentWindow !== target ||
+      controller.signal.aborted
+    )
+      return
+    if (!offered && matches(event.data, 'ready', context.nonce) && event.ports.length === 0) {
+      offered = true
+      try {
+        // An opaque origin requires '*'. Exact source + fresh run nonce remain mandatory.
+        sendWindow(envelope('offer', context.nonce), '*', [ports.port2])
+        transferred = true
+      } catch {
+        fail('transport')
+      }
+      return
+    }
+    if (
+      offered &&
+      !settled &&
+      matches(event.data, 'bound', context.nonce) &&
+      event.ports.length === 0
+    ) {
+      if (!host) {
+        fail('protocol')
+        return
+      }
+      settled = true
+      if (deadline !== undefined) clearTimeout(deadline)
+      owner.removeEventListener('message', receive)
+      readyResolve?.(host)
+    }
+  }
+  currentBindings.set(frame, replace)
+  frame.addEventListener('load', reload)
+  signal.addEventListener('abort', abort, { once: true })
+  try {
+    host = await createHostBridge({
+      port: ports.port1,
+      context,
+      rules,
+      sink: options.sink,
+      signal: controller.signal,
+      ...(options.clockMs ? { clockMs: options.clockMs } : {}),
+    })
+    if (controller.signal.aborted || signal.aborted || frame.contentWindow !== target) {
+      fail('disposed')
+      await host.close()
+      throw new BridgeProtocolError()
+    }
+    const readiness = new Promise<HostBridge>((resolve, reject) => {
+      readyResolve = resolve
+      readyReject = reject
+    })
+    void host.closed.then(() => {
+      if (!settled) {
+        settled = true
+        readyReject?.(new BridgeProtocolError())
+      }
+      detach()
+    })
+    owner.addEventListener('message', receive)
+    deadline = setTimeout(() => fail('transport'), BRIDGE_DEADLINE_MS)
+    sendWindow(envelope('hello', context.nonce), '*')
+    return await readiness
+  } catch (error) {
+    fail('transport')
+    if (host) await host.close()
+    throw error
+  }
+}
+
+/** Install in the official bootstrap BEFORE any authored script; start it only after await.
+ * The transferred port is intercepted in capture phase and never exposed to author listeners.
+ * The caller supplies the approved context/rules and its run's mandatory cancellation signal.
+ */
+export async function receiveMultiplayerFrame(options: {
+  readonly scope: Window
+  readonly expectedParentOrigin: string
+  readonly context: unknown
+  readonly rules: unknown
+  readonly signal: AbortSignal
+}): Promise<SandboxBridge> {
+  const { scope, signal } = options
+  const context = captureBridgeContext(options.context)
+  const rules = capturedRules(options.rules)
+  const origin = parentOrigin(options.expectedParentOrigin)
+  const parent = scope.parent
+  if (scope !== window || parent === scope || signal.aborted) throw new BridgeProtocolError()
+  const sendWindow = parent.postMessage.bind(parent)
+  const stopPropagation = Event.prototype.stopImmediatePropagation
+  const apply = Reflect.apply
+  const controller = new AbortController()
+  let sandbox: SandboxBridge | undefined
+  let offered = false
+  let settled = false
+  let deadline: ReturnType<typeof setTimeout> | undefined
+  let resolveReady: (bridge: SandboxBridge) => void = () => {}
+  let rejectReady: (error: Error) => void = () => {}
+  const readiness = new Promise<SandboxBridge>((resolve, reject) => {
+    resolveReady = resolve
+    rejectReady = reject
+  })
+  function detach() {
+    if (deadline !== undefined) clearTimeout(deadline)
+    scope.removeEventListener('message', receive, true)
+    scope.removeEventListener('pagehide', abort)
+    signal.removeEventListener('abort', abort)
+  }
+  function fail() {
+    controller.abort()
+    sandbox?.dispose()
+    detach()
+    if (!settled) {
+      settled = true
+      rejectReady(new BridgeProtocolError())
+    }
+  }
+  function abort() {
+    fail()
+  }
+  function receive(event: MessageEvent<unknown>) {
+    if (event.source !== parent || event.origin !== origin || controller.signal.aborted) return
+    if (!offered && matches(event.data, 'hello', context.nonce) && event.ports.length === 0) {
+      apply(stopPropagation, event, [])
+      try {
+        sendWindow(envelope('ready', context.nonce), origin)
+      } catch {
+        fail()
+      }
+      return
+    }
+    if (!offered && matches(event.data, 'offer', context.nonce) && event.ports.length === 1) {
+      apply(stopPropagation, event, [])
+      const port = event.ports[0]
+      if (!(port instanceof MessagePort)) {
+        fail()
+        return
+      }
+      offered = true
+      void createSandboxBridge({ port, context, rules, signal: controller.signal }).then(
+        (bridge) => {
+          if (controller.signal.aborted) {
+            bridge.dispose()
+            return
+          }
+          sandbox = bridge
+          try {
+            sendWindow(envelope('bound', context.nonce), origin)
+            settled = true
+            if (deadline !== undefined) clearTimeout(deadline)
+            scope.removeEventListener('message', receive, true)
+            void bridge.closed.then(detach)
+            resolveReady(bridge)
+          } catch {
+            fail()
+          }
+        },
+        () => fail(),
+      )
+    }
+  }
+  scope.addEventListener('message', receive, true)
+  scope.addEventListener('pagehide', abort, { once: true })
+  signal.addEventListener('abort', abort, { once: true })
+  deadline = setTimeout(fail, BRIDGE_DEADLINE_MS)
+  if (signal.aborted) fail()
+  return readiness
+}
