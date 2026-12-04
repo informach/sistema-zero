@@ -653,7 +653,11 @@ export function composeGameTwoDSpritesRuntime(nativeHost: boolean): string {
    */
   function _drawSprite(ctx, sprite, fora) {
     if (!ctx || !sprite || _isDestroyedSprite(sprite)) return;
-    if (_spriteScene && _spriteScene.owns(sprite) && !_spriteScenePainting) return;
+` +
+    (nativeHost
+      ? '    if (_multiplayerSpriteVisible && !_multiplayerSpriteVisible(sprite)) return;\n'
+      : '') +
+    `    if (_spriteScene && _spriteScene.owns(sprite) && !_spriteScenePainting) return;
     _layoutSpriteText(sprite);
     sprite._paintEpoch = _spritePaintEpoch;
     sprite._paintOrder = ++_spritePaintOrder;
