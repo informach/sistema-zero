@@ -1,3 +1,5 @@
+import { STUDIO_PROJECT_JSON_LIMITS } from '../studio/project-json'
+
 /** Server-side publication inventory. It contains private storage keys, never a member view. */
 export interface CourseMediaOrigin {
   publicBaseUrl: string
@@ -14,7 +16,11 @@ export interface CourseMediaResource {
   videoId?: string
   references: string[]
 }
-const MAX_DEPTH = 80
+// Blockly serializes a sequential chain through next.block, so JSON depth is not
+// program nesting. Accept the project's existing budget plus the course wrappers.
+const MAX_DEPTH = STUDIO_PROJECT_JSON_LIMITS.depth + 64
+const MAX_NODES = STUDIO_PROJECT_JSON_LIMITS.nodes * 8
+const MAX_TEXT_CHARS = STUDIO_PROJECT_JSON_LIMITS.textChars
 const MAX_REFERENCES = 20_000
 const pointer = (value: string) => value.replaceAll('~', '~0').replaceAll('/', '~1')
 const uriTokens = (value: string) =>
@@ -83,42 +89,87 @@ function classify(
 /** Visits values and dictionary keys, including URLs in Markdown, HTML and project source files. */
 function mapTree(
   value: unknown,
-  visit: (value: string, path: string) => string,
-  path = '',
-  depth = 0,
+  visit: (value: string, path: () => string) => string,
   transform = true,
 ): unknown {
-  if (depth > MAX_DEPTH) throw new Error('A árvore do curso excede a profundidade permitida')
-  if (typeof value === 'string') return visit(value, path)
-  if (value instanceof Date) return transform ? new Date(value) : value
-  if (Array.isArray(value)) {
-    if (transform)
-      return value.map((item, index) => mapTree(item, visit, `${path}/${index}`, depth + 1))
-    value.forEach((item, index) => {
-      mapTree(item, visit, `${path}/${index}`, depth + 1, false)
-    })
-    return value
+  type Path = { parent: Path | null; segment: string }
+  type Container = Record<string, unknown> | unknown[]
+  type Work =
+    | { value: unknown; parent: Container; key: string; path: Path | null; depth: number }
+    | { leave: object }
+  const holder: Record<string, unknown> = {}
+  const pending: Work[] = [{ value, parent: holder, key: 'value', path: null, depth: 0 }]
+  const ancestors = new Set<object>()
+  let nodes = 1
+  let textChars = 0
+  // Paths share linked segments. Materialize only actual media references, rather
+  // than retain a growing string at every level of a long Blockly chain.
+  const pathOf = (path: Path | null) => () => {
+    const segments: string[] = []
+    for (let item = path; item; item = item.parent) segments.push(item.segment)
+    return segments.length ? `/${segments.reverse().join('/')}` : ''
   }
-  if (value && typeof value === 'object') {
-    if (!transform) {
-      for (const [key, item] of Object.entries(value)) {
-        visit(key, `${path}/@${pointer(key)}`)
-        mapTree(item, visit, `${path}/${pointer(key)}`, depth + 1, false)
-      }
-      return value
+  const reserveText = (text: string) => {
+    textChars += text.length
+    if (textChars > MAX_TEXT_CHARS) throw new Error('O curso excede o teto de texto das mídias')
+  }
+  while (pending.length) {
+    const work = pending.pop()!
+    if ('leave' in work) {
+      ancestors.delete(work.leave)
+      continue
     }
-    const entries = Object.entries(value).map(
-      ([key, item]) =>
-        [
-          visit(key, `${path}/@${pointer(key)}`),
-          mapTree(item, visit, `${path}/${pointer(key)}`, depth + 1),
-        ] as const,
-    )
-    if (new Set(entries.map(([key]) => key)).size !== entries.length)
+    if (work.depth > MAX_DEPTH) throw new Error('A árvore do curso excede a profundidade permitida')
+    const current = work.value
+    const put = (copy: unknown) => {
+      if (transform)
+        Object.defineProperty(work.parent, work.key, {
+          value: copy,
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        })
+    }
+    if (typeof current === 'string') {
+      reserveText(current)
+      put(visit(current, pathOf(work.path)))
+      continue
+    }
+    if (current instanceof Date) {
+      put(new Date(current))
+      continue
+    }
+    if (!current || typeof current !== 'object') {
+      put(current)
+      continue
+    }
+    if (ancestors.has(current)) throw new Error('O curso contém uma referência circular')
+    const keys = Object.keys(current)
+    nodes += keys.length
+    if (nodes > MAX_NODES) throw new Error('O curso excede o teto de elementos das mídias')
+    const array = Array.isArray(current)
+    if (array && current.length > MAX_NODES)
+      throw new Error('O curso excede o teto de elementos das mídias')
+    const copy: Container = transform ? (array ? new Array(current.length) : {}) : holder
+    put(copy)
+    ancestors.add(current)
+    pending.push({ leave: current })
+    const entries = keys.map((key) => {
+      reserveText(key)
+      const path = { parent: work.path, segment: pointer(key) }
+      const mappedKey = array
+        ? key
+        : visit(key, pathOf({ parent: work.path, segment: `@${pointer(key)}` }))
+      const descriptor = Object.getOwnPropertyDescriptor(current, key)
+      if (!descriptor || !('value' in descriptor))
+        throw new Error('O curso contém uma propriedade executável')
+      return { value: descriptor.value, parent: copy, key: mappedKey, path, depth: work.depth + 1 }
+    })
+    if (new Set(entries.map((entry) => entry.key)).size !== entries.length)
       throw new Error('A troca de mídia causou colisão numa chave do curso')
-    return Object.fromEntries(entries)
+    for (let index = entries.length - 1; index >= 0; index--) pending.push(entries[index]!)
   }
-  return value
+  return transform ? holder.value : value
 }
 
 export function inventoryCourseMedia(
@@ -142,7 +193,7 @@ export function inventoryCourseMedia(
             : `${resource.kind}:${resource.bucket}:${resource.key}`
         const existing = resources.get(identity) ?? { ...resource, sources: [], references: [] }
         if (!existing.sources.includes(token)) existing.sources.push(token)
-        existing.references.push(path)
+        existing.references.push(path())
         resources.set(identity, existing)
       }
       // Private references with literal whitespace cannot be split and copied as another object.
@@ -150,8 +201,6 @@ export function inventoryCourseMedia(
         throw new Error('A chave privada contém espaço sem codificação')
       return value
     },
-    '',
-    0,
     false,
   )
   return [...resources.values()]
@@ -230,8 +279,6 @@ export function remapCourseMedia<T>(
       }
       return value
     },
-    '',
-    0,
     false,
   )
   return output
