@@ -155,6 +155,24 @@ describe('Creator curriculum progression', () => {
     expect(projected.level).toBe('noob')
   })
 
+  test('Jornada única (J4c): o canônico serve o outro público; o curso comum segue a régua', () => {
+    const kidsCatalog = creatorCatalogFixture(curriculum).map((course) => ({
+      ...course,
+      audience: 'kids' as const,
+    }))
+    const adultView = (catalog: typeof kidsCatalog) =>
+      projectCreatorJourney({
+        curriculum,
+        completedCourseIds: [],
+        catalog,
+        audience: 'adult',
+      }).stages[0]!.base2d.state
+    expect(adultView(kidsCatalog)).toBe('unavailable')
+    expect(
+      adultView(kidsCatalog.map((course) => ({ ...course, origin: 'shared_journey' as const }))),
+    ).not.toBe('unavailable')
+  })
+
   test('UUID access survives a later replacement of the pair without giving the next rank', () => {
     const before = view([first.base2dCourseId, first.base3dCourseId])
     const retainedCourseIds = creatorJourneyOpenCourseIds(curriculum, before)

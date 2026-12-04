@@ -456,9 +456,14 @@ precisa de quatro mudanças, nesta ordem:
     da equipe;
   - o pedido de ajuda do adulto no canônico vai para o público adulto;
   - o cache do rascunho separa o tipo do sujeito.
+- Passo 4 (feito): no Core, o `courseState` não marca "indisponível" o canônico
+  (`origin: 'shared_journey'` no fato do catálogo) quando o público da Jornada é o outro. O
+  Members passa a mandar a origem no catálogo quando a Jornada adulta citar o canônico (J5).
+  Prova: `core/tests/creator-curriculum.test.ts`.
+- A sombra (`AccessShadowService.observeRecordedCourse`) só existe no caminho gravado da criança,
+  que já usa o curso canônico. O caminho do adulto nunca teve comparação em sombra, e a V1 dele
+  segue decidindo.
 - Falta na J4c:
-  - o `courseState` do Core (passo 4);
-  - a sombra com o recurso canônico;
   - a sessão nos caminhos que ainda usam a régua antiga: entrega da galeria e do Pinta, Jornada
     em execução, recados em massa e a abertura do certificado. Neles o adulto não abre o
     canônico, e o curso do Escola fecha;
