@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import {
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_HEADER,
@@ -12,6 +13,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from '../src/application/community-admin/community-admin.service'
+import { CommunityAgreementsService } from '../src/application/community-agreements.service'
 import { InstitutionWallService } from '../src/application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from '../src/application/moderation/feedback.service'
 import { GeneralModerationService } from '../src/application/moderation/general-moderation.service'
@@ -36,6 +38,7 @@ import { MicroCache } from '../src/infrastructure/cache/micro-cache'
 import type { Env } from '../src/infrastructure/config/env'
 import { createServer } from '../src/interfaces/http/server'
 import { FakeAdultPublicIdentities } from './fakes/adult-public-identities'
+import { ProtocolCommunityAgreements } from './fakes/community-agreements'
 import {
   protocolModerationDecisions,
   protocolModerationTargets,
@@ -105,7 +108,20 @@ export function buildApp(
     repo.spaces.find(
       (space) => space.id === repo.channels.find((channel) => channel.id === id)?.spaceId,
     )?.audience
+  const agreements = new ProtocolCommunityAgreements()
+  const requireAgreement: NonNullable<typeof threadRepo.beforeParticipation> = async (
+    context,
+    channelId,
+  ) => {
+    if (
+      repo.spaces.find((s) => s.id === repo.channels.find((c) => c.id === channelId)?.spaceId)
+        ?.slug === CREATOR_CLUB_SLUGS.adult
+    )
+      await agreements.require(context)
+  }
+  threadRepo.beforeParticipation = requireAgreement
   const reactionRepo = new InMemoryReactionRepository()
+  reactionRepo.beforeParticipation = requireAgreement
   reactionRepo.scopeAllowed = (target, id, scope) =>
     threadRepo.targetScopeMatches(target, id, scope)
   const readStateRepo = new InMemoryReadStateRepository()
@@ -191,6 +207,11 @@ export function buildApp(
   const env = { NODE_ENV: 'test', MAX_REQUEST_BODY_BYTES: 64 * 1024 } as unknown as Env
 
   const app = createServer({
+    communityAgreements: {
+      actors,
+      service: new CommunityAgreementsService(agreements),
+      internalToken,
+    },
     env,
     logger: silentLogger,
     accountDeletionFence: {
@@ -308,6 +329,7 @@ export function buildApp(
 
   return {
     app,
+    agreements,
     actors,
     repo,
     threadRepo,

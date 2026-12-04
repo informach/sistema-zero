@@ -19,6 +19,7 @@ import type {
 } from '../../../domain/ports/thread-repository.port'
 import type { Comment, Thread } from '../../../domain/thread/thread'
 import { COMMENT_HIDDEN_BY_MOVE } from '../../../domain/thread/thread'
+import { assertCommunityAgreementOn } from './community-agreements.repository'
 import { lockContentThread } from './content-lock'
 import type { Database } from './db'
 import { linkGeneralAttachments } from './general-attachment-binding'
@@ -148,6 +149,8 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
     return withGeneralHubOperation(this.generalDb, input.context, input.authorId, async (scope) => {
       await scope.budget()
       await assertGeneralParticipation(scope, context, input.channelId, 'post')
+      await assertCommunityAgreementOn(scope, context, input.channelId)
+      await scope.budget()
       const [row] = await scope.tx
         .insert(threads)
         .values({
@@ -186,6 +189,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       )
         throw new ConcurrencyConflictError()
       await assertGeneralParticipation(scope, context, thread.channelId, 'post')
+      await assertCommunityAgreementOn(scope, context, thread.channelId)
       if (input.replyToId) {
         const [reply] = await scope.tx
           .select({ id: comments.id })

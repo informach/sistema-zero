@@ -1,10 +1,12 @@
 import { eq, inArray } from 'drizzle-orm'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
 import type { Database } from './db'
+import { lockLearningSubject } from './learning-subject-lock'
 import { retirePendingStudioReservations } from './retire-studio-reservations'
 import {
   accountDeletionFences,
   appeals,
+  communityAgreementReceipts,
   moderationSeen,
   mutesBans,
   reactions,
@@ -33,10 +35,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
     const owners = [...userIds]
     const retiredAt = new Date()
     await this.db.transaction(async (tx) => {
+      await lockLearningSubject(tx, { kind: 'adult_account', accountId })
       await lockStudioAccount(tx, accountId)
       await tx.insert(accountDeletionFences).values({ accountId }).onConflictDoNothing()
       // Retire only unpublished intents. Public history keeps its canonical thread status.
       await retirePendingStudioReservations(tx, accountId, owners, retiredAt)
+      await tx
+        .delete(communityAgreementReceipts)
+        .where(eq(communityAgreementReceipts.accountId, accountId))
       await tx.delete(reactions).where(inArray(reactions.userId, owners))
       await tx.delete(readState).where(inArray(readState.userId, owners))
       await tx.delete(mutesBans).where(inArray(mutesBans.userId, owners))
