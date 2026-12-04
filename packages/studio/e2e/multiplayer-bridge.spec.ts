@@ -146,9 +146,9 @@ async function shellPixels(page: Page): Promise<number[][]> {
   )
 }
 const CONFIRMED_PIXELS = [
+  [0, 128, 0],
   [0, 116, 253],
   [138, 90, 225],
-  [0, 128, 0],
 ]
 
 test.afterEach(async ({ page }, info) => {
