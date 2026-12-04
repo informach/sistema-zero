@@ -1,5 +1,21 @@
 import { expect, test } from '@playwright/test'
 import { writeFile } from 'node:fs/promises'
+for(const delay of[0,32,120,2000])test(`salvar o editor oculto antes de voltar à etapa final; atraso=${delay}`,async({page},info)=>{
+  await page.goto('/')
+  await page.waitForFunction(()=>(window as any).incident?.handle.current)
+  await expect(page.locator('.blocklyWorkspace .sz_val_number').first()).toBeVisible()
+  await page.evaluate(()=>(window as any).incident.setWidth(600))
+  await page.waitForTimeout(200)
+  await page.evaluate(()=>(window as any).incident.hide(true))
+  if(delay)await page.waitForTimeout(delay)
+  await page.evaluate(()=>(window as any).incident.save())
+  await page.evaluate(()=>(window as any).incident.hide(false))
+  await page.waitForTimeout(1500)
+  const result=await page.evaluate(()=>({project:(window as any).incident.project(),events:(window as any).incident.events}))
+  await writeFile(info.outputPath('hidden-save.json'),JSON.stringify(result))
+  expect(result.project.ir.behavior.start.length).toBe(1)
+  expect(result.project.files['script.js']).toContain('17')
+})
 test('mantém a autoria ao avançar pela revisão até Sua ilha está pronta',async({page},info)=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
   await page.goto('/?navigation=1')
