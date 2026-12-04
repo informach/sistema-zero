@@ -22,24 +22,44 @@ export interface EarlyExitIntentReader {
 /** Janela da leitura atual da intenção durável; não estende nem restaura a sessão do operador. */
 export class AcceptedEarlyExit {
   private last: number
+  private lastMonotonic: number
+  private closed = false
   private constructor(
     readonly record: EarlyExitAcceptanceRecord,
     private readonly deadline: number,
     private readonly started: number,
+    private readonly startedMonotonic: number,
     private readonly clock: () => Date,
   ) {
     this.last = started
+    this.lastMonotonic = startedMonotonic
   }
   static async capture(input: unknown, reader: EarlyExitIntentReader, clock: () => Date) {
-    const delivery = AuthorizedLicenseEarlyEndV2Schema.parse(input),
+    const startedMonotonic = performance.now(),
+      delivery = AuthorizedLicenseEarlyEndV2Schema.parse(input),
       started = clock().getTime(),
       deadline = started + 2000
-    let last = started
+    let last = started,
+      lastMonotonic = startedMonotonic,
+      closed = false
     const observe = () => {
-      const at = clock().getTime()
-      if (!Number.isFinite(at) || at < last || at >= deadline)
+      const at = clock().getTime(),
+        monotonic = performance.now()
+      if (
+        closed ||
+        !Number.isFinite(startedMonotonic) ||
+        !Number.isFinite(at) ||
+        !Number.isFinite(monotonic) ||
+        at < last ||
+        at >= deadline ||
+        monotonic < lastMonotonic ||
+        monotonic - startedMonotonic >= deadline - started
+      ) {
+        closed = true
         throw new EarlyExitIntentUnavailableError()
+      }
       last = at
+      lastMonotonic = monotonic
       return at
     }
     observe()
@@ -54,7 +74,16 @@ export class AcceptedEarlyExit {
     })
     let raw: unknown
     try {
-      raw = await reader.read(request, Math.max(1, deadline - observe()))
+      const at = observe()
+      raw = await reader.read(
+        request,
+        Math.max(
+          1,
+          Math.floor(
+            Math.min(deadline - at, deadline - started - (lastMonotonic - startedMonotonic)),
+          ),
+        ),
+      )
     } catch {
       throw new EarlyExitIntentUnavailableError()
     }
@@ -78,21 +107,44 @@ export class AcceptedEarlyExit {
       record,
       Math.min(deadline, Date.parse(parsed.data.validUntil)),
       started,
+      startedMonotonic,
       clock,
     )
     current.last = last
+    current.lastMonotonic = lastMonotonic
     current.assertCurrent()
     return current
   }
   assertCurrent() {
-    const at = this.clock().getTime()
-    if (!Number.isFinite(at) || at < this.last || at < this.started || at >= this.deadline)
+    const at = this.clock().getTime(),
+      monotonic = performance.now()
+    if (
+      this.closed ||
+      !Number.isFinite(at) ||
+      !Number.isFinite(monotonic) ||
+      at < this.last ||
+      at < this.started ||
+      at >= this.deadline ||
+      monotonic < this.lastMonotonic ||
+      monotonic - this.startedMonotonic >= this.deadline - this.started
+    ) {
+      this.closed = true
       throw new EarlyExitIntentUnavailableError()
+    }
     this.last = at
+    this.lastMonotonic = monotonic
   }
   remainingMs() {
     this.assertCurrent()
-    return Math.max(1, Math.floor(this.deadline - this.last))
+    return Math.max(
+      1,
+      Math.floor(
+        Math.min(
+          this.deadline - this.last,
+          this.deadline - this.started - (this.lastMonotonic - this.startedMonotonic),
+        ),
+      ),
+    )
   }
   assertCommand(command: {
     operationId: string

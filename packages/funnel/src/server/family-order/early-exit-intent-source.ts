@@ -16,30 +16,51 @@ export async function readEarlyExitIntentSource(
   input: unknown,
   clock: () => Date = () => new Date(),
 ) {
-  const request = EarlyExitIntentReadRequestSchema.parse(input),
+  const startedMonotonic = performance.now(),
+    request = EarlyExitIntentReadRequestSchema.parse(input),
     started = clock().getTime(),
     deadline = Math.min(started + 2000, Date.parse(request.window.validUntil))
-  let last = started
+  let last = started,
+    lastMonotonic = startedMonotonic,
+    closed = false
   const current = () => {
-    const at = clock().getTime()
+    const at = clock().getTime(),
+      monotonic = performance.now()
     if (
+      closed ||
+      !Number.isFinite(startedMonotonic) ||
       !Number.isFinite(at) ||
+      !Number.isFinite(monotonic) ||
       at < last ||
       at < Date.parse(request.window.checkedAt) ||
-      at >= deadline
-    )
+      at >= deadline ||
+      monotonic < lastMonotonic ||
+      monotonic - startedMonotonic >= deadline - started
+    ) {
+      closed = true
       throw new EarlyExitAuthorityUnavailableError()
+    }
     last = at
+    lastMonotonic = monotonic
     return at
   }
   current()
   const result = await db.transaction(
     async (tx) => {
-      const remaining = Math.max(1, Math.floor(deadline - current()))
-      await tx.execute(
-        sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
-      )
-      current()
+      const beforeSql = async () => {
+        const at = current(),
+          remaining = Math.max(
+            1,
+            Math.floor(
+              Math.min(deadline - at, deadline - started - (lastMonotonic - startedMonotonic)),
+            ),
+          )
+        await tx.execute(
+          sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
+        )
+        current()
+      }
+      await beforeSql()
       const [row] = await tx
         .select()
         .from(componentEarlyExits)
