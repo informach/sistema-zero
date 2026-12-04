@@ -5,6 +5,12 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 
 /** Explicitly reviewed owner history; unexpected additions still fail before replay. */
 export const REVIEWED_MEMBERS_MIGRATION_COUNT = 255
+export const REVIEWED_MEMBERS_HISTORY_STAGES = Object.freeze({
+  'before-hosting': 238,
+  'before-access-point': 253,
+  'before-financial-worker': 254,
+  'before-financial-notifications': 254,
+})
 
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
 export async function applyMembersHistory(
@@ -47,16 +53,9 @@ export async function applyMembersHistory(
       >`select hash,created_at from drizzle.members_migrations order by id limit ${files.length + 1}`,
     )
   })
-  const targetCount =
-    beforeHosting === 'before-access-point'
-      ? 253
-      : beforeHosting === 'before-financial-worker'
-        ? 254
-        : beforeHosting === 'before-financial-notifications'
-          ? 254
-          : beforeHosting
-            ? 238
-            : files.length
+  const targetCount = beforeHosting
+    ? REVIEWED_MEMBERS_HISTORY_STAGES[beforeHosting === true ? 'before-hosting' : beforeHosting]
+    : files.length
   for (let position = appliedCount; position < targetCount; position++) {
     const file = files[position]!
     await client.begin(async (tx) => {

@@ -5,7 +5,7 @@ import { DrizzleEntitlementRepository } from '../../../members/src/infrastructur
 import { FakeCatalogGateway } from '../../../members/tests/fakes/in-memory'
 import { grantProvedFinancialFixture } from '../../../members/tests/fixtures/proved-financial-purchase'
 import { grantProvedIndependentResource } from '../../../members/tests/fixtures/proved-independent-course'
-import { applyMembersHistory } from '../helpers/members-history'
+import { applyMembersHistory, REVIEWED_MEMBERS_HISTORY_STAGES } from '../helpers/members-history'
 import { createMultiplayerRig, OWNED_RIG_CLEANUP_TIMEOUT_MS } from '../helpers/rig'
 
 let rig: Awaited<ReturnType<typeof createMultiplayerRig>>
@@ -143,7 +143,7 @@ test('current access-point migration preserves populated originals without quali
   const [journal] = await rig.db.sql<
     { count: number }[]
   >`select count(*)::int as count from drizzle.members_migrations`
-  expect(journal?.count).toBe(251)
+  expect(journal?.count).toBe(REVIEWED_MEMBERS_HISTORY_STAGES['before-financial-notifications'])
   // Replaying the verified history is idempotent on this populated database.
   await applyMembersHistory(rig.db.sql, 'before-financial-notifications')
   expect(await data()).toEqual(original)
