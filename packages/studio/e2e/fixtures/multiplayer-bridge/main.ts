@@ -25,7 +25,12 @@ type Proof = {
   attacks: number
 }
 interface Probe {
-  open(options?: { wrongNonce?: boolean; wrongParent?: boolean }): Promise<boolean>
+  open(options?: {
+    wrongNonce?: boolean
+    wrongParent?: boolean
+    poisonGlobals?: boolean
+    spoofEvents?: boolean
+  }): Promise<boolean>
   close(): Promise<void>
   attack(): Promise<void>
   proof(): Proof
@@ -82,6 +87,8 @@ window.__mp21Probe = {
       context: childContext,
       rules: payload.rules,
       parentOrigin: options.wrongParent ? 'https://wrong.invalid' : location.origin,
+      poisonGlobals: options.poisonGlobals === true,
+      spoofEvents: options.spoofEvents === true,
     }
     const frame = document.createElement('iframe')
     frame.title = 'Jogador 1'

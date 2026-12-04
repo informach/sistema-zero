@@ -1,3 +1,4 @@
+import { captureBridgeContext } from '@sistemazero/multiplayer-client/bridge'
 import { receiveMultiplayerFrame } from '../../../src/official-extensions/multiplayer/bridge/window'
 
 const raw: unknown = JSON.parse(document.getElementById('configuration')?.textContent ?? 'null')
@@ -18,6 +19,27 @@ const waiting = receiveMultiplayerFrame({
   rules: raw.rules,
   signal: controller.signal,
 })
+if ('poisonGlobals' in raw && raw.poisonGlobals === true) {
+  Object.defineProperty(window, 'MessagePort', { value: class StudentMessagePort {} })
+  Event.prototype.stopImmediatePropagation = () => {}
+}
+if ('spoofEvents' in raw && raw.spoofEvents === true) {
+  const fake = new MessageChannel()
+  window.dispatchEvent(
+    new MessageEvent('message', {
+      source: parent,
+      origin: raw.parentOrigin,
+      data: {
+        type: 'sz:multiplayer:offer',
+        version: 1,
+        nonce: captureBridgeContext(raw.context).nonce,
+      },
+      ports: [fake.port2],
+    }),
+  )
+  fake.port1.close()
+  fake.port2.close()
+}
 let stolen = 0
 // Simulate author listeners installed after the official bootstrap, before readiness resolves.
 window.addEventListener(

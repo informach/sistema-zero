@@ -116,6 +116,7 @@ export async function bindLoadedMultiplayerFrame(options: {
   }
   function receive(event: MessageEvent<unknown>) {
     if (
+      !event.isTrusted ||
       event.source !== target ||
       event.origin !== 'null' ||
       frame.contentWindow !== target ||
@@ -206,6 +207,7 @@ export async function receiveMultiplayerFrame(options: {
   const parent = scope.parent
   if (scope !== window || parent === scope || signal.aborted) throw new BridgeProtocolError()
   const sendWindow = parent.postMessage.bind(parent)
+  const NativeMessagePort = MessagePort
   const stopPropagation = Event.prototype.stopImmediatePropagation
   const apply = Reflect.apply
   const controller = new AbortController()
@@ -238,7 +240,13 @@ export async function receiveMultiplayerFrame(options: {
     fail()
   }
   function receive(event: MessageEvent<unknown>) {
-    if (event.source !== parent || event.origin !== origin || controller.signal.aborted) return
+    if (
+      !event.isTrusted ||
+      event.source !== parent ||
+      event.origin !== origin ||
+      controller.signal.aborted
+    )
+      return
     if (!offered && matches(event.data, 'hello', context.nonce) && event.ports.length === 0) {
       apply(stopPropagation, event, [])
       try {
@@ -251,7 +259,7 @@ export async function receiveMultiplayerFrame(options: {
     if (!offered && matches(event.data, 'offer', context.nonce) && event.ports.length === 1) {
       apply(stopPropagation, event, [])
       const port = event.ports[0]
-      if (!(port instanceof MessagePort)) {
+      if (!(port instanceof NativeMessagePort)) {
         fail()
         return
       }

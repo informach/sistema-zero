@@ -70,7 +70,15 @@ async function start(page: Page) {
   await page.goto(url)
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true')
 }
-async function open(page: Page, options: { wrongNonce?: boolean; wrongParent?: boolean } = {}) {
+async function open(
+  page: Page,
+  options: {
+    wrongNonce?: boolean
+    wrongParent?: boolean
+    poisonGlobals?: boolean
+    spoofEvents?: boolean
+  } = {},
+) {
   return page.evaluate((input) => {
     if (!window.__mp21Probe) throw new Error('Prova não iniciou')
     return window.__mp21Probe.open(input)
@@ -149,4 +157,26 @@ test('cem trocas encerram as capacidades antigas e mantêm uma tela por execuç�
     closed: 100,
     frames: 0,
   })
+})
+
+test('nomes globais do programa não substituem os objetos nativos capturados', async ({ page }) => {
+  await start(page)
+  expect(await open(page, { poisonGlobals: true })).toBe(true)
+  const frame = page.frameLocator('iframe[title="Jogador 1"]')
+  await expect(frame.locator('body')).toHaveAttribute('data-forwarded', 'true')
+  await expect(frame.locator('#stolen')).toHaveText('0')
+  expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+  await close(page)
+})
+
+test('eventos sintéticos com source e origem fabricados não entregam uma porta', async ({
+  page,
+}) => {
+  await start(page)
+  expect(await open(page, { spoofEvents: true })).toBe(true)
+  const frame = page.frameLocator('iframe[title="Jogador 1"]')
+  await expect(frame.locator('body')).toHaveAttribute('data-forwarded', 'true')
+  await expect(frame.locator('#stolen')).toHaveText('0')
+  expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+  await close(page)
 })

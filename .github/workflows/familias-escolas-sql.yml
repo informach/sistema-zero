@@ -49,6 +49,8 @@ jobs:
       - name: Instalar navegadores para a prova isolada
         working-directory: packages/studio
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
+      - name: Provar as duas regressões contra a ponte anterior
+        run: bash scripts/multiplayer/qa-window-negative-control.sh
       - name: Conferir a ponte em navegador real
         working-directory: packages/studio
         run: node node_modules/@playwright/test/cli.js test --config e2e/multiplayer-bridge.config.ts
@@ -56,6 +58,8 @@ jobs:
         if: always()
         with:
           name: multiplayer-window-bridge-diagnostic
-          path: packages/studio/.cache/multiplayer-bridge-browser
+          path: |
+            packages/studio/.cache/multiplayer-bridge-browser
+            .cache/mp21-window-control
           include-hidden-files: true
           if-no-files-found: ignore
