@@ -7,7 +7,8 @@ import {
   type SharedValue,
   validateRules,
 } from '@sistemazero/core/multiplayer'
-import { captureBridgeContext, createBridgeCodec } from '../bridge/protocol'
+import { sealBridgeRecord } from '../bridge/intrinsics'
+import { captureBridgeCodec, captureBridgeContext } from '../bridge/protocol'
 import { type EffectWatermarks, planConfirmedEffects } from '../prediction/effects'
 import { PredictionError } from '../prediction/error'
 import { confirmedProjection } from '../prediction/reconcile'
@@ -56,14 +57,29 @@ export interface ConfirmedAuthoringApi {
 }
 
 /** Only `api` may reach author code. The execution owner keeps admission/update/dispose. */
-export async function createConfirmedAuthoringView(options: {
+export async function createConfirmedAuthoringView(options: ConfirmedAuthoringViewOptions) {
+  const signal = options.signal
+  const view = prepareConfirmedAuthoringView(options)
+  // Preserve the async factory's cancellation boundary even though preparation is now sync.
+  await Promise.resolve()
+  if (signal?.aborted) {
+    view.dispose()
+    throw new AuthoringStateError()
+  }
+  return view
+}
+
+export interface ConfirmedAuthoringViewOptions {
   readonly rules: unknown
   readonly context: unknown
   readonly initial: unknown
   readonly onError: (error: unknown) => void
   readonly signal?: AbortSignal
-}) {
-  // All input is captured synchronously; the rules digest below is asynchronous.
+}
+
+/** Captured state, digest and API are ready before any author script can run. */
+export function prepareConfirmedAuthoringView(options: ConfirmedAuthoringViewOptions) {
+  // Rules, recipient projection and digest are captured in this synchronous preparation.
   const checked = validateRules(options.rules)
   if (!checked.ok) throw new PredictionError('RULES_INVALID')
   const context = captureBridgeContext(options.context)
@@ -85,7 +101,7 @@ export async function createConfirmedAuthoringView(options: {
     { public: 0, own: 0 },
     current.publicState.tick,
   ).next
-  await createBridgeCodec(context, checked.value, 'sandbox')
+  captureBridgeCodec(context, checked.value, 'sandbox')
   if (signal?.aborted) throw new AuthoringStateError()
   let disposed = false
   let started = false
@@ -251,7 +267,7 @@ export async function createConfirmedAuthoringView(options: {
     },
   })
   signal?.addEventListener('abort', dispose, { once: true })
-  return Object.freeze({
+  return sealBridgeRecord({
     api,
     start() {
       live()

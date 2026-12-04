@@ -12,9 +12,11 @@ import {
   type BridgeHostSink,
   BridgeProtocolError,
   captureBridgeContext,
+  captureNativeBridgePortFactory,
   createHostBridge,
   createSandboxBridge,
   type HostBridge,
+  observeBridgePromise,
   type SandboxBridge,
 } from '@sistemazero/multiplayer-client/bridge'
 
@@ -293,6 +295,7 @@ export async function receiveMultiplayerFrame(options: {
   if (scope !== window || parent === scope || signal.aborted) throw new BridgeProtocolError()
   const sendWindow = parent.postMessage.bind(parent)
   const NativeMessagePort = MessagePort
+  const capturePort = captureNativeBridgePortFactory(NativeMessagePort.prototype)
   const stopPropagation = Event.prototype.stopImmediatePropagation
   const apply = Reflect.apply
   const controller = new AbortController()
@@ -349,7 +352,13 @@ export async function receiveMultiplayerFrame(options: {
         return
       }
       offered = true
-      void createSandboxBridge({ port, context, rules, signal: controller.signal }).then(
+      void observeBridgePromise(
+        createSandboxBridge({
+          port: capturePort(port),
+          context,
+          rules,
+          signal: controller.signal,
+        }),
         (bridge) => {
           if (controller.signal.aborted) {
             bridge.dispose()
@@ -361,7 +370,7 @@ export async function receiveMultiplayerFrame(options: {
             settled = true
             if (deadline !== undefined) clearTimeout(deadline)
             scope.removeEventListener('message', receive, true)
-            void bridge.closed.then(detach)
+            void observeBridgePromise(bridge.closed, detach)
             resolveReady(bridge)
           } catch {
             fail()

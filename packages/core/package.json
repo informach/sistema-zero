@@ -130,7 +130,8 @@
     "./multiplayer/composition": "./src/multiplayer/composition.ts",
     "./multiplayer/compiler-contract": "./src/multiplayer/compiler-contract.ts",
     "./creations/content-fingerprint": "./src/creations/content-fingerprint.ts",
-    "./http/await-with-signal": "./src/http/await-with-signal.ts"
+    "./http/await-with-signal": "./src/http/await-with-signal.ts",
+    "./security/sha256": "./src/security/sha256.ts"
   },
   "scripts": {
     "gen:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts",
