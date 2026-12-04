@@ -39,11 +39,13 @@
 
 **Modificar:** `simulator/controller.ts`, `types.ts`, `roomProtocol.ts`, `room.worker.ts`, `roomClient.ts` e testes correspondentes.
 
-- [ ] Guardar por participação somente confirmações realmente aceitas por `createPredictionSession`. Manter metadados e eventos originais; o painel conserva seu resumo independente.
-- [ ] Expor ao anfitrião uma drenagem limitada dos pacotes por destinatário. Reset/saída/descarte limpam os lotes; participar novamente exige a época nova.
-- [ ] Acrescentar o lote à resposta RPC do Worker. Publicar uma vez por resposta, sem stream paralelo ilimitado. Conferir esquema, geração e destinatário no lado da página antes de chamar assinaturas da execução.
-- [ ] Testar mais de 50 efeitos reais num avanço, múltiplos pacotes recebidos na mesma etapa, atraso/perda, quatro privados distintos e reset com resposta antiga atrasada. Usar Worker e kernel reais nos casos positivos.
-- [ ] Rodar regressões MP-32, orçamento de tamanho, tipos e revisão.
+- [x] Guardar por participação somente confirmações realmente aceitas por `createPredictionSession`. Manter metadados e eventos originais; o painel conserva seu resumo independente.
+- [x] Expor ao anfitrião uma drenagem limitada dos pacotes por destinatário. Reset/saída/descarte limpam os lotes; participar novamente exige a época nova.
+- [x] Acrescentar o lote à resposta RPC do Worker. Publicar uma vez por resposta, sem stream paralelo ilimitado. Conferir esquema, geração e destinatário no lado da página antes de chamar assinaturas da execução.
+- [x] Testar mais de 50 efeitos reais num avanço, múltiplos pacotes recebidos na mesma etapa, atraso/perda, quatro privados distintos e reset com resposta antiga atrasada. Usar Worker e kernel reais nos casos positivos.
+- [x] Rodar regressões MP-32, orçamento de tamanho, tipos e revisão.
+
+Evidência: [controlador](../../qa/multiplayer/MP-32-confirmacoes-do-controlador-20261204.md), [Worker](../../qa/multiplayer/MP-32-confirmacoes-do-worker-20261204.md) e [recepção na página](../../qa/multiplayer/MP-32-confirmacoes-da-pagina-20261204.md). Este lote não conclui a MP-32 integral.
 
 ## 3. Ligação da execução
 
