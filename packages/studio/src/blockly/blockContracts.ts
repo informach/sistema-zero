@@ -10,6 +10,7 @@ import type {
   StatementContext,
   UserGestureActivation,
 } from './blocks/types'
+import { EXTENSION_AREA_FRAME_TYPES } from './extensionAreas'
 import { PROJECT_AREA_BY_FRAME, PROJECT_AREA_FRAME_TYPES } from './projectAreas'
 
 export type { ProjectAreaKind } from '../core/behaviorAreas'
@@ -196,7 +197,10 @@ export const ACTION_COMMAND_PLACEMENT: BlockPlacement = Object.freeze({
   role: 'command',
 })
 
-export const PROJECT_AREA_TYPES = new Set<string>([...PROJECT_AREA_FRAME_TYPES])
+export const PROJECT_AREA_TYPES = new Set<string>([
+  ...PROJECT_AREA_FRAME_TYPES,
+  ...EXTENSION_AREA_FRAME_TYPES,
+])
 
 export function isProjectAreaType(type: string): boolean {
   return PROJECT_AREA_TYPES.has(type)

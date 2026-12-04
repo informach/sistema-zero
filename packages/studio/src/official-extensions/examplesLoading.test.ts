@@ -153,6 +153,12 @@ const goldenCatalogs = {
     // Parque dos Brinquedos.
     sha256: '5dc441d78502fc7ce2234d49e0c0ddc602dbd3de2f0d2b72887baed4e5043540',
   },
+  'jogo-de-treino': {
+    count: 6,
+    // 04/12/2026: Grupos iguais, Dá dez, Trem dos padrões, Caixas que decidem, Caminho do robô e
+    // Conto ou não conto? (um por jeito de montar: conta, padrão, decisão, caminho e história).
+    sha256: '4ade54953c92688d1ef610205c086b1eecd884d0e4aa73fdaa1be8ff2c97ab17',
+  },
 } as const
 
 describe('catálogos lazy das extensões oficiais', () => {

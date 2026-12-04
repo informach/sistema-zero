@@ -107,6 +107,7 @@ export type NameKind =
   | 'fight-move'
   | 'enemytype'
   | 'shape'
+  | 'jt-round'
   | 'scene3d'
   | 'g3d-world'
   | 'renderer3d'
@@ -254,6 +255,7 @@ const NAME_KINDS: readonly NameKind[] = [
   'fight-move',
   'enemytype',
   'shape',
+  'jt-round',
   'scene3d',
   'g3d-world',
   'renderer3d',
@@ -563,6 +565,11 @@ const G2D_LEVEL_DECL_BLOCKS: Record<string, string[]> = {
 
 /** Figuras (desenho por código) do Jogo 2D — fonte do seletor SHAPE. */
 const SHAPE_DECL_BLOCKS: Record<string, string[]> = { sz_g2d_define_shape: ['NAME'] }
+/** Jogo de Treino: os nomes que a regra sorteia a cada rodada ("grupos", "itens"). */
+const TRAINING_ROUND_DECL_BLOCKS: Record<string, string[]> = {
+  sz_jt_draw: ['NAME'],
+  sz_jt_pick: ['NAME'],
+}
 function collectShapes(workspace: Blockly.Workspace | null | undefined): string[] {
   return collectDeclaredNames(workspace, SHAPE_DECL_BLOCKS)
 }
@@ -1233,6 +1240,11 @@ const KIND_UI: Record<NameKind, KindUI> = {
     icon: '🥊',
     placeholder: 'nome do golpe de luta',
     empty: 'Nenhum golpe de luta ainda — crie um com o bloco “Golpe”.',
+  },
+  'jt-round': {
+    icon: '🎲',
+    placeholder: 'nome sorteado',
+    empty: 'Nenhum nome ainda: sorteie um na regra (bloco "Cada rodada sorteia").',
   },
   shape: {
     icon: '🎨',
@@ -2304,6 +2316,8 @@ export class FieldNamePicker extends Blockly.FieldTextInput {
         return collectEnemyTypes(ws)
       case 'shape':
         return collectShapes(ws)
+      case 'jt-round':
+        return collectDeclaredNames(ws, TRAINING_ROUND_DECL_BLOCKS)
       case 'class':
         return collectClassNames(block)
       case 'function':

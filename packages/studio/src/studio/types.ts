@@ -260,6 +260,20 @@ export interface StudioCommonProps {
    * `ProjectList` recebe a mesma flag por prop direta — ela vive fora do núcleo.)
    */
   showExamples?: boolean
+  /**
+   * Menu de AUTORIA da atividade guiada (botão direito num bloco): "Travar/Destravar este bloco",
+   * "Virar lacuna" e "Mostrar no montador/Tirar do montador". Um objeto também liga "Oferecer este
+   * bloco na paleta" (`onOfferInPalette`) e "Criar objetivo a partir deste bloco"
+   * (`onCreateObjective`); sem o callback, o item some. Ausente (default) → sem menu de autoria.
+   * A presença é latchada por instância; as chamadas vão sempre ao callback mais recente do host.
+   */
+  authoring?: boolean | import('./authoring').StudioAuthoringConfig
+  /**
+   * MONTADOR POR CARTÕES: um painel ao lado da paleta (no celular, uma faixa acima dos blocos)
+   * com cartões grandes para os campos que a professora marcou ("Mostrar no montador"): tocar no
+   * cartão muda o campo do bloco, mesmo travado. Default false. Latchado por instância.
+   */
+  assembler?: boolean
   /** Classes extras no root. O Studio preenche 100% do container do host. */
   className?: string
   style?: CSSProperties

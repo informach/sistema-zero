@@ -77,6 +77,17 @@ test('capabilities govern Kids modes independently of rank, without granting cur
   expect(hasKidsCapability(lowRank, 'ai')).toBe(false)
 })
 
+test('Jogo de Treino segue a regra dos cursos: aparece com bloco ganho, some sem ele, equipe vê', () => {
+  const learner = child('noob', ['studio'])
+  expect(
+    kidsStudioTier(learner, ['sz_jt_answer', 'sz_g2d_create_ship']).allowedExtensions?.sort(),
+  ).toEqual(['game-2d', 'jogo-de-treino'])
+  expect(kidsStudioTier(learner, ['sz_g2d_create_ship']).allowedExtensions).not.toContain(
+    'jogo-de-treino',
+  )
+  expect(kidsStudioTier(preview, []).allowedExtensions).toContain('jogo-de-treino')
+})
+
 test('actual empty capabilities remain a valid child; absence and unavailable policy are explicit', () => {
   const noob = child('noob', [])
   expect(kidsJourneyAccess({ kidsJourney: noob })).toBe(noob)

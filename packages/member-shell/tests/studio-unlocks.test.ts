@@ -105,6 +105,11 @@ describe('extensionsForBlocks', () => {
   test('lista vazia devolve vazio', () => {
     expect(extensionsForBlocks([])).toEqual([])
   })
+
+  test('bloco do Jogo de Treino liga a extensão; as áreas dela não ligam nada sozinhas', () => {
+    expect(extensionsForBlocks(['sz_jt_answer'])).toEqual(['jogo-de-treino'])
+    expect(extensionsForBlocks(['sz_frame_jt_rule'])).toEqual([])
+  })
 })
 
 /**

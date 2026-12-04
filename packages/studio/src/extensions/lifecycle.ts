@@ -61,12 +61,27 @@ export const WORLD_3D_LIFECYCLE: RuntimeLifecycleContract = {
   disposeMethod: 'disposeAll',
 }
 
+export const TRAINING_GAME_LIFECYCLE: RuntimeLifecycleContract = {
+  target: 'jogo-de-treino',
+  extensionId: 'jogo-de-treino',
+  globalName: 'SZTreino',
+  runMethod: 'runProject',
+  // "Jogar de novo" roda o projeto outra vez no MESMO documento: o contexto da partida encerra
+  // os avisos e os tempos do código gerado antes de cada execução.
+  managedProjectRun: true,
+  restartMethod: 'restart',
+  pauseMethod: 'pause',
+  resumeMethod: 'resume',
+  disposeMethod: 'disposeAll',
+}
+
 const CONTRACT_BY_EXTENSION = new Map<string, RuntimeLifecycleContract>([
   ['game-2d', GAME_2D_LIFECYCLE],
   ['game-2d-advanced', GAME_2D_ADVANCED_LIFECYCLE],
   ['game-3d', GAME_3D_LIFECYCLE],
   ['game-3d-advanced', GAME_3D_ADVANCED_LIFECYCLE],
   ['world-3d', WORLD_3D_LIFECYCLE],
+  ['jogo-de-treino', TRAINING_GAME_LIFECYCLE],
 ])
 
 const TARGET_PRECEDENCE = [
@@ -75,6 +90,7 @@ const TARGET_PRECEDENCE = [
   'world-3d',
   'game-3d',
   'game-2d',
+  'jogo-de-treino',
 ] as const
 
 export function runtimeExtensionForGlobal(globalName: string): string | undefined {

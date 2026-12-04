@@ -1,3 +1,4 @@
+import { isExtensionAreaFrame } from './extensionAreas'
 import { PROJECT_AREA_FRAME_TYPES } from './projectAreas'
 
 /**
@@ -53,6 +54,6 @@ export function blocksStateHasFrame(state: unknown): boolean {
       typeof block === 'object' &&
       'type' in block &&
       typeof block.type === 'string' &&
-      PROJECT_AREA_FRAME_TYPES.has(block.type),
+      (PROJECT_AREA_FRAME_TYPES.has(block.type) || isExtensionAreaFrame(block.type)),
   )
 }
