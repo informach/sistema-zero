@@ -430,8 +430,8 @@ export const weeklySignalsSchema = z
     waitingItems: signalCount,
     overdueItems: signalCount,
     familyCostCents: signalCount,
-    /** As horas da equipe na semana (Lote 15). */
-    teamHours: signalCount,
+    /** As horas da equipe na semana (Lote 15), com uma casa decimal. */
+    teamHours: z.number().min(0).max(100_000).nullable(),
     topics: z
       .array(
         z
@@ -529,3 +529,132 @@ export const weeklyReviewViewSchema = z
   })
   .strict()
 export type WeeklyReviewView = z.infer<typeof weeklyReviewViewSchema>
+
+// ── Horas da equipe (melhoria do admin, Lote 15) ─────────────────────────────
+
+/** As frentes em que a equipe divide as horas da semana. */
+export const TEAM_HOUR_FRONTS = [
+  'caixa',
+  'conteudo',
+  'gravacao',
+  'familias',
+  'gestao',
+  'outros',
+] as const
+export type TeamHourFront = (typeof TEAM_HOUR_FRONTS)[number]
+export const TEAM_HOUR_FRONT_LABELS: Record<TeamHourFront, string> = {
+  caixa: 'Caixa e atendimento',
+  conteudo: 'Conteúdo e publicação',
+  gravacao: 'Gravação e produção',
+  familias: 'Famílias e vendas',
+  gestao: 'Gestão e revisão',
+  outros: 'Outros',
+}
+
+/** A capacidade planejada da proposta: Helena 24, Júlio 24 e Vivianne 8 horas por semana. */
+export const TEAM_CAPACITY_REFERENCE_HOURS = 56
+/** Acima desta parte da capacidade, a semana pesa; duas semanas seguidas pedem reforço. */
+export const TEAM_REINFORCEMENT_SHARE = 0.8
+/** Até quantas semanas para trás a pessoa registra as próprias horas. */
+export const TEAM_HOURS_EDITABLE_WEEKS = 8
+/** Quantas semanas a leitura das horas mostra. */
+export const TEAM_HOURS_WEEKS = 8
+
+/** Horas com uma casa decimal (meia hora = 0,5), de 0 a 60 por frente. */
+const frontHours = z
+  .number({ message: 'As horas precisam ser um número.' })
+  .min(0, 'As horas vão de 0 a 60.')
+  .max(60, 'As horas vão de 0 a 60.')
+  .refine((value) => Math.abs(value * 10 - Math.round(value * 10)) < 1e-9, {
+    message: 'Use no máximo uma casa decimal (por exemplo, 2,5).',
+  })
+
+export const teamHoursInputSchema = z
+  .object({
+    entries: z
+      .array(z.object({ front: z.enum(TEAM_HOUR_FRONTS), hours: frontHours }).strict())
+      .max(TEAM_HOUR_FRONTS.length),
+  })
+  .strict()
+  .refine(
+    (value) => new Set(value.entries.map((entry) => entry.front)).size === value.entries.length,
+    {
+      message: 'Cada frente aparece uma vez só.',
+    },
+  )
+  // Soma em décimos: 4,4 + 59,7 + 15,9 dá 80 certinho, sem a sobra do ponto flutuante.
+  .refine(
+    (value) => value.entries.reduce((sum, entry) => sum + Math.round(entry.hours * 10), 0) <= 800,
+    {
+      message: 'A semana passa de 80 horas: confira os números.',
+    },
+  )
+export type TeamHoursInput = z.infer<typeof teamHoursInputSchema>
+
+export const teamHoursEntrySchema = z
+  .object({ person: teamPersonSchema, front: z.enum(TEAM_HOUR_FRONTS), hours: z.number().min(0) })
+  .strict()
+export type TeamHoursEntry = z.infer<typeof teamHoursEntrySchema>
+
+export const teamHoursWeekSchema = z
+  .object({
+    weekStart: weekStartSchema,
+    hours: z.number().min(0),
+    /** Alguém registrou horas nesta semana (sem registro, `hours` é 0 e não é um número lido). */
+    recorded: z.boolean(),
+    /**
+     * A capacidade planejada: as horas planejadas de quem está ativo no cadastro HOJE (o cadastro
+     * não guarda histórico, então a mesma capacidade vale para todas as semanas mostradas).
+     */
+    planned: z.number().min(0),
+  })
+  .strict()
+export type TeamHoursWeek = z.infer<typeof teamHoursWeekSchema>
+
+export const TEAM_REINFORCEMENT_STATES = ['ok', 'atencao', 'reforco'] as const
+export type TeamReinforcementState = (typeof TEAM_REINFORCEMENT_STATES)[number]
+
+export const teamHoursViewSchema = z
+  .object({
+    weekStart: weekStartSchema,
+    /** As semanas até a pedida, a mais antiga primeiro. */
+    weeks: z.array(teamHoursWeekSchema),
+    /** As horas de cada pessoa na semana pedida. */
+    entries: z.array(teamHoursEntrySchema),
+    /** As horas de quem está lendo, na semana pedida. */
+    mine: z.array(z.object({ front: z.enum(TEAM_HOUR_FRONTS), hours: z.number().min(0) }).strict()),
+    /** Quem lê está no cadastro da equipe, ativo, e pode registrar as próprias horas. */
+    canLog: z.boolean(),
+    reinforcement: z.enum(TEAM_REINFORCEMENT_STATES),
+  })
+  .strict()
+export type TeamHoursView = z.infer<typeof teamHoursViewSchema>
+
+/** A capacidade usada na conta: a do cadastro, ou as 56 h da proposta se ele estiver vazio. */
+export function teamCapacity(planned: number): number {
+  return planned > 0 ? planned : TEAM_CAPACITY_REFERENCE_HOURS
+}
+
+/** O limite da semana: 80% da capacidade (56 h na proposta, se o cadastro estiver vazio). */
+export function teamHoursLimit(planned: number): number {
+  return teamCapacity(planned) * TEAM_REINFORCEMENT_SHARE
+}
+
+/**
+ * Reforço: duas semanas seguidas acima de 80% da capacidade. Contam as semanas que já terminaram
+ * e a semana em curso só quando ela já passou do limite (ela ainda vai crescer). Uma semana acima
+ * é atenção.
+ */
+export function reinforcementState(
+  weeks: readonly TeamHoursWeek[],
+  currentWeek: string,
+): TeamReinforcementState {
+  const above = (week: TeamHoursWeek) => week.hours > teamHoursLimit(week.planned)
+  const ordered = [...weeks].sort((a, b) => a.weekStart.localeCompare(b.weekStart))
+  const ended = ordered.filter((week) => week.weekStart < currentWeek)
+  const current = ordered.find((week) => week.weekStart === currentWeek)
+  const flags = [...ended.slice(-2).map(above), ...(current && above(current) ? [true] : [])]
+  const lastTwo = flags.slice(-2)
+  if (lastTwo.length === 2 && lastTwo.every(Boolean)) return 'reforco'
+  return lastTwo.at(-1) ? 'atencao' : 'ok'
+}

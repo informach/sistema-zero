@@ -1,9 +1,11 @@
 import 'server-only'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import {
+  isWeekStart,
   TEAM_QUEUE_KEYS,
   teamAbsenceViewSchema,
   teamAssignmentViewSchema,
+  teamHoursViewSchema,
   teamMemberViewSchema,
   teamQueueViewSchema,
   teamSettingsViewSchema,
@@ -81,6 +83,24 @@ export function saveTeamSettings(body: unknown) {
   return project(
     gatewayFetch('/helpdesk/team/settings', { method: 'PUT', body }),
     teamSettingsViewSchema,
+  )
+}
+
+/** As horas da equipe (Lote 15): a semana pedida (ou a atual) e as anteriores. */
+export function getTeamHours(week?: string) {
+  if (week !== undefined && !isWeekStart(week)) return Promise.resolve(NOT_FOUND)
+  return project(
+    gatewayFetch('/helpdesk/team/hours', { query: week ? { week } : {} }),
+    teamHoursViewSchema,
+  )
+}
+
+/** As horas da própria pessoa na semana (o Helpdesk grava só as de quem está na sessão). */
+export function saveMyTeamHours(week: string, body: unknown) {
+  if (!isWeekStart(week)) return Promise.resolve(NOT_FOUND)
+  return project(
+    gatewayFetch(`/helpdesk/team/hours/${week}`, { method: 'PUT', body }),
+    teamHoursViewSchema,
   )
 }
 

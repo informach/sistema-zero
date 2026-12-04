@@ -27,6 +27,8 @@ const absence = await import('../src/app/api/team/absences/[id]/route')
 const candidates = await import('../src/app/api/team/candidates/route')
 const lookup = await import('../src/app/api/team/assignments/lookup/route')
 const settings = await import('../src/app/api/team/settings/route')
+const hours = await import('../src/app/api/team/hours/route')
+const hoursWeek = await import('../src/app/api/team/hours/[week]/route')
 
 const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
 const AT = '2026-03-03T13:00:00.000Z'
@@ -108,6 +110,46 @@ describe('cotação do dólar', () => {
       ['/helpdesk/team/settings', 'GET', undefined],
       ['/helpdesk/team/settings', 'PUT', { usdBrlRateCents: 540 }],
     ])
+  })
+})
+
+describe('horas da equipe', () => {
+  test('lê pela semana pedida, salva só numa segunda-feira e confere o contrato', async () => {
+    calls.length = 0
+    const view = {
+      weekStart: '2026-11-30',
+      weeks: [{ weekStart: '2026-11-30', hours: 18.5, recorded: true, planned: 56 }],
+      entries: [],
+      mine: [],
+      canLog: true,
+      reinforcement: 'ok',
+    }
+    replies = [
+      { status: 200, body: view },
+      { status: 200, body: view },
+    ]
+    expect(
+      (await hours.GET(new Request('http://admin.test/api/team/hours?semana=2026-11-30'))).status,
+    ).toBe(200)
+    const saved = await hoursWeek.PUT(
+      new Request('http://admin.test/api/team/hours/2026-11-30', {
+        method: 'PUT',
+        body: JSON.stringify({ entries: [{ front: 'caixa', hours: 2 }] }),
+      }),
+      { params: Promise.resolve({ week: '2026-11-30' }) },
+    )
+    expect(saved.status).toBe(200)
+    expect(calls.map((call) => [call.path, call.method, call.query ?? null])).toEqual([
+      ['/helpdesk/team/hours', 'GET', { week: '2026-11-30' }],
+      ['/helpdesk/team/hours/2026-11-30', 'PUT', null],
+    ])
+    calls.length = 0
+    const tuesday = await hoursWeek.PUT(
+      new Request('http://admin.test/api/team/hours/2026-12-01', { method: 'PUT', body: '{}' }),
+      { params: Promise.resolve({ week: '2026-12-01' }) },
+    )
+    expect(tuesday.status).toBe(404)
+    expect(calls).toEqual([])
   })
 })
 

@@ -24,6 +24,8 @@ let businessReply: Reply
 let learningReply: Reply
 let caixaFails = false
 let caixaPartial = false
+let hoursFail = false
+let hoursRecorded = true
 let accountChecks = 0
 const caixaRequests: { canReadProtected: boolean }[] = []
 
@@ -81,6 +83,27 @@ mock.module('../src/server/team', () => ({
     status: 200,
     body: { usdBrlRateCents: 500, updatedBy: null, updatedAt: null },
   }),
+  getTeamHours: async () =>
+    hoursFail
+      ? { status: 503, body: { error: {} } }
+      : {
+          status: 200,
+          body: {
+            weekStart: WEEK,
+            weeks: [
+              {
+                weekStart: WEEK,
+                hours: hoursRecorded ? 41.5 : 0,
+                recorded: hoursRecorded,
+                planned: 56,
+              },
+            ],
+            entries: [],
+            mine: [],
+            canLog: true,
+            reinforcement: 'ok',
+          },
+        },
 }))
 afterAll(() => {
   mock.module('../src/server/gateway', () => originals.gateway)
@@ -147,6 +170,8 @@ beforeEach(() => {
   learningReply = { status: 200, body: learning }
   caixaFails = false
   caixaPartial = false
+  hoursFail = false
+  hoursRecorded = true
 })
 
 describe('Revisão da semana no BFF', () => {
@@ -165,7 +190,7 @@ describe('Revisão da semana no BFF', () => {
       overdueItems: 1,
       // US$ 20 × R$ 5 = R$ 100 para 20 famílias.
       familyCostCents: 500,
-      teamHours: null,
+      teamHours: 41.5,
       topics: [{ groupId: GROUP, subject: 'Por que repete', lessonTitle: 'O laço', questions: 4 }],
       missing: [],
     })
@@ -177,11 +202,14 @@ describe('Revisão da semana no BFF', () => {
   test('leitura que falha ou vem pela metade deixa o sinal sem número e entra em "missing"', async () => {
     businessReply = { status: 503, body: { error: {} } }
     caixaFails = true
+    hoursFail = true
     const failed = await readWeekSignals(WEEK)
     expect(failed.activeFamilies).toBeNull()
     expect(failed.waitingItems).toBeNull()
     expect(failed.familyCostCents).toBeNull()
-    expect(failed.missing).toEqual(['negócio', 'filas', 'custo'])
+    expect(failed.teamHours).toBeNull()
+    expect(failed.missing).toEqual(['negócio', 'filas', 'custo', 'horas'])
+    hoursFail = false
 
     businessReply = { status: 200, body: { stats, offers: [], catalogPartial: true } }
     caixaFails = false
@@ -193,6 +221,14 @@ describe('Revisão da semana no BFF', () => {
     expect(partial.waitingItems).toBeNull()
     expect(partial.overdueItems).toBeNull()
     expect(partial.missing).toEqual(['negócio', 'filas', 'custo'])
+    caixaPartial = false
+    // Semana sem nenhum registro de horas não é "0 h": fica sem número.
+    hoursRecorded = false
+    businessReply = { status: 200, body: { stats, offers: [], catalogPartial: false } }
+    caixaFails = false
+    const unrecorded = await readWeekSignals(WEEK)
+    expect(unrecorded.teamHours).toBeNull()
+    expect(unrecorded.missing).toContain('horas')
   })
 
   test('fechar manda os sinais lidos pelo BFF; semana inválida nem chega ao gateway', async () => {

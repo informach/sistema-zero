@@ -36,6 +36,9 @@ export function teamOperationsGatewayRoutes(transforms: Route['transforms']): Ro
     ['weekly-learning-create', 'POST', 'weekly-reviews/:week/learnings', team, 30, 4_096],
     ['weekly-review-close', 'POST', 'weekly-reviews/:week/close', team, 10, 16_384],
     ['weekly-agreement-update', 'PATCH', 'weekly-agreements/:id', team, 60, 1_024],
+    // Horas da equipe (Lote 15): a equipe lê e cada pessoa registra as próprias.
+    ['hours-read', 'GET', 'hours', team, 120, 0],
+    ['hours-save', 'PUT', 'hours/:week', team, 30, 2_048],
   ]
   return routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => {
     const write = method !== 'GET' && id !== 'assignments-lookup'

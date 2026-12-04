@@ -9,6 +9,7 @@ import { OAuthService } from './application/connection/oauth.service'
 import { KbService } from './application/kb/kb.service'
 import { SettingsService } from './application/settings/settings.service'
 import { TeamService } from './application/team/team.service'
+import { TeamHoursService } from './application/team/team-hours.service'
 import { WeeklyReviewService } from './application/team/weekly-review.service'
 import { CustomerTicketService } from './application/tickets/customer-ticket.service'
 import { IngestService } from './application/tickets/ingest.service'
@@ -42,6 +43,7 @@ import { DrizzleProtectedHubReportRepository } from './infrastructure/persistenc
 import { DrizzleReplyDeliveryRepository } from './infrastructure/persistence/drizzle/reply-delivery.repository'
 import { DrizzleSettingsRepository } from './infrastructure/persistence/drizzle/settings.repository'
 import { DrizzleTeamRepository } from './infrastructure/persistence/drizzle/team.repository'
+import { DrizzleTeamHoursRepository } from './infrastructure/persistence/drizzle/team-hours.repository'
 import { DrizzleTicketRepository } from './infrastructure/persistence/drizzle/ticket.repository'
 import { DrizzleTicketIngestionRepository } from './infrastructure/persistence/drizzle/ticket-ingestion.repository'
 import { DrizzleWeeklyReviewRepository } from './infrastructure/persistence/drizzle/weekly-review.repository'
@@ -357,6 +359,7 @@ export function createApplication(env: Env): Application {
     team: {
       team: teamService,
       weekly: weeklyReviewService,
+      hours: new TeamHoursService(new DrizzleTeamHoursRepository(db), teamRepo, now),
       internalToken: env.INTERNAL_API_TOKEN,
       requireStaffEnabled: env.REQUIRE_STAFF,
     },

@@ -4,6 +4,7 @@ import type { LearningIndicators } from '@sistemazero/core/learning-indicators'
 import {
   isWeekStart,
   shiftWeek,
+  type TeamHoursView,
   type TeamSettingsView,
   type WeeklyReviewView,
   type WeeklySignals,
@@ -18,7 +19,7 @@ import { loadCaixa } from './caixa'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 import { getLearningIndicators, testAccountIds } from './learning-indicators'
 import { getAiUsageStats } from './members'
-import { getTeamSettings } from './team'
+import { getTeamHours, getTeamSettings } from './team'
 
 const NOT_FOUND = {
   status: 404,
@@ -102,23 +103,25 @@ export async function readWeekSignals(
   const window = weekWindow(week, now)
   // As contas de teste são conferidas uma vez e valem para as duas janelas de aprendizagem.
   const accounts = await testAccountIds()
-  const [business, weekLearning, monthLearning, caixa, usage, settings] = await Promise.allSettled([
-    getBusinessReport(window),
-    getLearningIndicators(window, accounts),
-    getLearningIndicators(
-      { from: new Date(window.to.getTime() - 30 * 86_400_000), to: window.to },
-      accounts,
-    ),
-    loadCaixa({
-      audience: null,
-      canReadProtected: false,
-      helpdeskAppUrl: null,
-      now,
-      countOnly: true,
-    }).then((body) => ({ status: 200, body }) as GatewayResponse<unknown>),
-    getAiUsageStats(currentMonthSaoPaulo(now)),
-    getTeamSettings(),
-  ])
+  const [business, weekLearning, monthLearning, caixa, usage, settings, hours] =
+    await Promise.allSettled([
+      getBusinessReport(window),
+      getLearningIndicators(window, accounts),
+      getLearningIndicators(
+        { from: new Date(window.to.getTime() - 30 * 86_400_000), to: window.to },
+        accounts,
+      ),
+      loadCaixa({
+        audience: null,
+        canReadProtected: false,
+        helpdeskAppUrl: null,
+        now,
+        countOnly: true,
+      }).then((body) => ({ status: 200, body }) as GatewayResponse<unknown>),
+      getAiUsageStats(currentMonthSaoPaulo(now)),
+      getTeamSettings(),
+      getTeamHours(week),
+    ])
   const missing: string[] = []
   const report = ok<{ stats: BusinessStats; catalogPartial: boolean }>(business)
   const stats = report?.stats ?? null
@@ -145,6 +148,10 @@ export async function readWeekSignals(
       ? familyCost({ studioCosts, families: families.families, rateCents: rate })
       : null
   if (cost?.state !== 'ok') missing.push('custo')
+  // Semana sem nenhum registro não é "0 h": fica sem número.
+  const hoursWeek = ok<TeamHoursView>(hours)?.weeks.find((row) => row.weekStart === week)
+  const teamHours = hoursWeek?.recorded ? hoursWeek.hours : null
+  if (teamHours === null) missing.push('horas')
   const health = queues ? queueHealth(queues.queues, queues.items) : null
   const topics = (learningWeek?.questionTopics ?? []).slice(0, 5)
   return {
@@ -158,8 +165,7 @@ export async function readWeekSignals(
     waitingItems: queues ? queues.total : null,
     overdueItems: health ? health.reduce((sum, row) => sum + row.overdue, 0) : null,
     familyCostCents: cost?.state === 'ok' ? Math.round(cost.perFamilyBrl * 100) : null,
-    // As horas da equipe entram no Lote 15.
-    teamHours: null,
+    teamHours,
     topics: topics.map((topic) => ({
       groupId: topic.groupId,
       subject: topic.subject.slice(0, 200),

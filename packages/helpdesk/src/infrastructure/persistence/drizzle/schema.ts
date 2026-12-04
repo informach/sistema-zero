@@ -2,7 +2,9 @@ import {
   MAX_TEAM_QUEUE_DEADLINE_HOURS,
   MAX_USD_BRL_RATE_CENTS,
   MIN_USD_BRL_RATE_CENTS,
+  TEAM_HOUR_FRONTS,
   TEAM_QUEUE_KEYS,
+  type TeamHourFront,
   type TeamQueueKey,
   type WeeklyAgreementState,
   type WeeklySignals,
@@ -911,9 +913,33 @@ export const weeklyLearnings = helpdesk.table(
   ],
 )
 
+// ── Horas da equipe (melhoria do admin, Lote 15) ─────────────────────────────
+// Cada pessoa registra as próprias horas por semana e frente, em décimos de hora.
+export const TEAM_HOUR_FRONT_SQL_VALUES = `(${TEAM_HOUR_FRONTS.map((front) => `'${front}'`).join(', ')})`
+
+export const teamHours = helpdesk.table(
+  'team_hours',
+  {
+    userId: uuid('user_id').notNull(),
+    userName: text('user_name').notNull(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    front: text('front').$type<TeamHourFront>().notNull(),
+    hoursTenths: integer('hours_tenths').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.weekStart, t.front] }),
+    check('team_hours_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('team_hours_front_ck', sql`${t.front} in ${sql.raw(TEAM_HOUR_FRONT_SQL_VALUES)}`),
+    check('team_hours_tenths_ck', sql`${t.hoursTenths} between 0 and 600`),
+    index('team_hours_week_idx').on(t.weekStart),
+  ],
+)
+
 export const schema = {
   teamMembers,
   teamSettings,
+  teamHours,
   weeklyReviews,
   weeklyAgreements,
   weeklyLearnings,

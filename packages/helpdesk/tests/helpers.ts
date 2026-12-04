@@ -7,6 +7,7 @@ import { OAuthService } from '../src/application/connection/oauth.service'
 import { KbService } from '../src/application/kb/kb.service'
 import { SettingsService } from '../src/application/settings/settings.service'
 import { TeamService } from '../src/application/team/team.service'
+import { TeamHoursService } from '../src/application/team/team-hours.service'
 import { WeeklyReviewService } from '../src/application/team/weekly-review.service'
 import { CustomerTicketService } from '../src/application/tickets/customer-ticket.service'
 import { ReplyService } from '../src/application/tickets/reply.service'
@@ -34,6 +35,7 @@ import {
 } from './fakes/in-memory'
 import { FakeMessagingGateway } from './fakes/messaging'
 import { InMemoryTeamRepository } from './fakes/team'
+import { InMemoryTeamHoursRepository } from './fakes/team-hours'
 import { InMemoryWeeklyReviewRepository } from './fakes/weekly-review'
 
 export const INTERNAL_TOKEN = 'test-internal-token-1234'
@@ -62,6 +64,7 @@ export interface TestApp {
     notificationOutbox: InMemoryPortalNotificationOutboxRepository
     team: InMemoryTeamRepository
     weekly: InMemoryWeeklyReviewRepository
+    hours: InMemoryTeamHoursRepository
   }
   provider: FakeGmailOAuthProvider
   gmailClient: FakeGmailClient
@@ -180,6 +183,7 @@ export function buildTestApp(
 
   const team = new InMemoryTeamRepository()
   const weekly = new InMemoryWeeklyReviewRepository()
+  const hours = new InMemoryTeamHoursRepository()
   const app = createServer({
     env,
     logger: silentLogger,
@@ -222,6 +226,7 @@ export function buildTestApp(
     team: {
       team: new TeamService(team, now, idGen),
       weekly: new WeeklyReviewService(weekly, team, now, idGen),
+      hours: new TeamHoursService(hours, team, now),
       internalToken: INTERNAL_TOKEN,
       requireStaffEnabled: true,
     },
@@ -239,6 +244,7 @@ export function buildTestApp(
       notificationOutbox,
       team,
       weekly,
+      hours,
     },
     provider,
     gmailClient,

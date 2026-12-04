@@ -283,3 +283,71 @@ describe('semanas da Revisão', () => {
     expect(weeklySignalsSchema.safeParse({ porPessoa: [] }).success).toBe(false)
   })
 })
+
+describe('horas da equipe', () => {
+  test('uma casa decimal, frente uma vez só e o reforço em duas semanas seguidas', async () => {
+    const { reinforcementState, teamHoursInputSchema, teamHoursLimit } = await import(
+      '../src/team-operations'
+    )
+    expect(
+      teamHoursInputSchema.safeParse({ entries: [{ front: 'caixa', hours: 2.5 }] }).success,
+    ).toBe(true)
+    expect(
+      teamHoursInputSchema.safeParse({ entries: [{ front: 'caixa', hours: 2.25 }] }).success,
+    ).toBe(false)
+    expect(
+      teamHoursInputSchema.safeParse({
+        entries: [
+          { front: 'caixa', hours: 1 },
+          { front: 'caixa', hours: 2 },
+        ],
+      }).success,
+    ).toBe(false)
+    // 4,4 + 59,7 + 15,9 = 80 certinho (a soma em ponto flutuante passaria de 80).
+    expect(
+      teamHoursInputSchema.safeParse({
+        entries: [
+          { front: 'caixa', hours: 4.4 },
+          { front: 'conteudo', hours: 59.7 },
+          { front: 'gravacao', hours: 15.9 },
+        ],
+      }).success,
+    ).toBe(true)
+    expect(teamHoursLimit(56)).toBeCloseTo(44.8)
+    expect(teamHoursLimit(0)).toBeCloseTo(44.8)
+    const week = (weekStart: string, hours: number) => ({
+      weekStart,
+      hours,
+      recorded: true,
+      planned: 56,
+    })
+    const current = '2026-11-30'
+    // Duas semanas encerradas acima: reforço.
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 50), week('2026-11-23', 46), week(current, 5)],
+        current,
+      ),
+    ).toBe('reforco')
+    // Uma encerrada acima e a atual ainda baixa: atenção.
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 30), week('2026-11-23', 46), week(current, 5)],
+        current,
+      ),
+    ).toBe('atencao')
+    // A atual já passou do limite e a anterior também: reforço.
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 30), week('2026-11-23', 46), week(current, 45)],
+        current,
+      ),
+    ).toBe('reforco')
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 50), week('2026-11-23', 30), week(current, 5)],
+        current,
+      ),
+    ).toBe('ok')
+  })
+})

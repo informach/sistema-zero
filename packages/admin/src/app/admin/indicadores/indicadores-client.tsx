@@ -11,7 +11,12 @@ import {
   ACTIVITY_STEP_LABELS,
   type LearningIndicators,
 } from '@sistemazero/core/learning-indicators'
-import type { TeamSettingsView } from '@sistemazero/core/team-operations'
+import {
+  type TeamHoursView,
+  type TeamSettingsView,
+  teamCapacity,
+  teamHoursLimit,
+} from '@sistemazero/core/team-operations'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
@@ -57,6 +62,7 @@ import {
   shortDayLabel,
 } from '@/lib/indicators'
 import { BOTH_COMMUNITIES_LABEL } from '@/lib/platform'
+import { hoursLabel, REINFORCEMENT_TEXT } from '@/lib/team-hours'
 
 interface OfferName {
   id: string
@@ -90,10 +96,13 @@ function useLoad<T>(path: string | null): [Load<T>, () => void] {
   return [load, useCallback(() => setTick((value) => value + 1), [])]
 }
 
-/** Na referência, abaixo dela ou sem dados: sempre com texto, nunca só a cor. */
-function Status({ state }: { state: 'ok' | 'atencao' | 'sem_dados' }) {
+type StatusState = 'ok' | 'atencao' | 'critico' | 'sem_dados'
+
+/** Na referência, fora dela, pedindo ação ou sem dados: sempre com texto, nunca só a cor. */
+function Status({ state }: { state: StatusState }) {
   if (state === 'ok') return <Badge variant="success">Na referência</Badge>
   if (state === 'atencao') return <Badge variant="warning">Fora da referência</Badge>
+  if (state === 'critico') return <Badge variant="destructive">Pede ação agora</Badge>
   return <Badge variant="muted">Sem dados suficientes</Badge>
 }
 
@@ -109,7 +118,7 @@ function IndicatorCard({
   question: string
   answer: ReactNode
   reference?: string
-  status?: 'ok' | 'atencao' | 'sem_dados'
+  status?: StatusState
   howToRead: string
   children?: ReactNode
 }) {
@@ -700,6 +709,7 @@ function OperationTab() {
     `/api/members/ai-usage?month=${currentMonthSaoPaulo()}`,
   )
   const [settings, reloadSettings] = useLoad<TeamSettingsView>('/api/team/settings')
+  const [hours, reloadHours] = useLoad<TeamHoursView>('/api/team/hours')
   const [report, reloadReport] = useLoad<BusinessReportView>(
     `/api/admin/business/stats?${periodQuery(30)}`,
   )
@@ -752,6 +762,7 @@ function OperationTab() {
           </Table>
         ) : null}
       </IndicatorCard>
+      <HoursCard hours={hours} onRetry={reloadHours} />
       <CostCard
         usage={usage}
         settings={settings}
@@ -763,6 +774,51 @@ function OperationTab() {
         }}
       />
     </div>
+  )
+}
+
+function HoursCard({ hours, onRetry }: { hours: Load<TeamHoursView>; onRetry: () => void }) {
+  const question = 'A equipe está dentro das horas?'
+  const howToRead =
+    'Cada pessoa registra as próprias horas da semana em Hoje, em "Minhas horas". A capacidade é a soma das horas planejadas de quem está ativo hoje em Equipe e filas (o cadastro não guarda histórico, então ela vale para todas as semanas do gráfico). Uma semana acima de 80% pede atenção; duas seguidas pedem reforço. A semana em curso ainda vai crescer, e semana sem registro aparece como "Sem registro".'
+  if (hours.state !== 'ready')
+    return (
+      <IndicatorCard
+        question={question}
+        answer={<Loading state={hours.state} what="as horas da equipe" onRetry={onRetry} />}
+        howToRead={howToRead}
+      />
+    )
+  const view = hours.data
+  const current = view.weeks.at(-1)
+  const planned = current?.planned ?? 0
+  const text = REINFORCEMENT_TEXT[view.reinforcement]
+  return (
+    <IndicatorCard
+      question={question}
+      answer={`${text.label}. Nesta semana, ${hoursLabel(current?.hours ?? 0)} até agora.`}
+      reference={`até ${hoursLabel(teamHoursLimit(planned))} por semana (80% de ${hoursLabel(teamCapacity(planned))}${planned > 0 ? ' planejadas' : ', a capacidade da proposta'})`}
+      status={
+        view.reinforcement === 'ok'
+          ? 'ok'
+          : view.reinforcement === 'reforco'
+            ? 'critico'
+            : 'atencao'
+      }
+      howToRead={howToRead}
+    >
+      <IndicatorBarChart
+        categoryHeader="Semana que começa em"
+        measure="Horas da equipe"
+        points={view.weeks.map((week) => ({
+          label: shortDayLabel(week.weekStart),
+          value: week.recorded ? week.hours : null,
+          display: week.recorded
+            ? `${hoursLabel(week.hours)} de ${hoursLabel(teamHoursLimit(week.planned))}`
+            : 'Sem registro',
+        }))}
+      />
+    </IndicatorCard>
   )
 }
 

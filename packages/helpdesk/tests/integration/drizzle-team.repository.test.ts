@@ -5,6 +5,7 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleTeamRepository } from '../../src/infrastructure/persistence/drizzle/team.repository'
+import { DrizzleTeamHoursRepository } from '../../src/infrastructure/persistence/drizzle/team-hours.repository'
 import { DrizzleWeeklyReviewRepository } from '../../src/infrastructure/persistence/drizzle/weekly-review.repository'
 
 const databaseUrl = process.env.HELPDESK_TEST_DATABASE_URL
@@ -29,7 +30,7 @@ integration('DrizzleTeamRepository', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments, helpdesk.team_settings, helpdesk.weekly_reviews, helpdesk.weekly_agreements, helpdesk.weekly_learnings`
+    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments, helpdesk.team_settings, helpdesk.weekly_reviews, helpdesk.weekly_agreements, helpdesk.weekly_learnings, helpdesk.team_hours`
   })
 
   afterAll(async () => {
@@ -232,6 +233,35 @@ integration('DrizzleTeamRepository', () => {
     await expect(
       connection.sql`insert into helpdesk.weekly_learnings (id, week_start, text, created_by, created_by_name, created_at)
         values (${randomUUID()}, '2026-03-03', 'Terça não é semana', ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+  })
+
+  it('horas da equipe: troca as da pessoa na semana, soma por semana e o banco recusa frente desconhecida', async () => {
+    const hours = new DrizzleTeamHoursRepository(connection.db)
+    await hours.replaceMine(
+      HELENA,
+      '2026-03-02',
+      [
+        { front: 'caixa', hours: 10.5 },
+        { front: 'outros', hours: 0 },
+      ],
+      AT,
+    )
+    await hours.replaceMine(JULIO, '2026-03-02', [{ front: 'conteudo', hours: 8 }], AT)
+    await hours.replaceMine(HELENA, '2026-02-23', [{ front: 'gestao', hours: 3 }], AT)
+    expect(await hours.entriesOfWeek('2026-03-02')).toEqual([
+      { person: HELENA, front: 'caixa', hours: 10.5 },
+      { person: JULIO, front: 'conteudo', hours: 8 },
+    ])
+    await hours.replaceMine(HELENA, '2026-03-02', [{ front: 'gravacao', hours: 4 }], AT)
+    const totals = await hours.weeklyTotals('2026-02-23', '2026-03-02')
+    expect(totals.sort((a, b) => a.weekStart.localeCompare(b.weekStart))).toEqual([
+      { weekStart: '2026-02-23', hours: 3 },
+      { weekStart: '2026-03-02', hours: 12 },
+    ])
+    await expect(
+      connection.sql`insert into helpdesk.team_hours (user_id, user_name, week_start, front, hours_tenths, updated_at)
+        values (${HELENA.userId}, 'Helena', '2026-03-02', 'ferias', 10, now())`,
     ).rejects.toThrow()
   })
 })

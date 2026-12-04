@@ -142,6 +142,20 @@ function stubFetch(overrides: Record<string, { status: number; body: unknown }> 
             status: 200,
             body: { usdBrlRateCents: 500, updatedBy: null, updatedAt: null },
           },
+          '/api/team/hours': {
+            status: 200,
+            body: {
+              weekStart: '2026-11-30',
+              weeks: [
+                { weekStart: '2026-11-23', hours: 50, recorded: true, planned: 56 },
+                { weekStart: '2026-11-30', hours: 46, recorded: true, planned: 56 },
+              ],
+              entries: [],
+              mine: [],
+              canLog: true,
+              reinforcement: 'reforco',
+            },
+          },
         } as Record<string, { status: number; body: unknown }>
       )[path]
     if (!reply) return Promise.reject(new Error(`rota inesperada: ${url}`))
@@ -218,6 +232,8 @@ describe('Indicadores', () => {
     expect(content).toContain('(incompleta)')
     // US$ 20 × R$ 5,00 = R$ 100 para 20 famílias: R$ 5,00 por família.
     expect(content).toContain('R$ 5,00 por família')
+    expect(content).toContain('Duas semanas acima de 80%: hora de reforço')
+    expect(content).toContain('50 h de 44,8 h')
     expect(content).toContain('Na referência')
     await act(async () => root.unmount())
   })

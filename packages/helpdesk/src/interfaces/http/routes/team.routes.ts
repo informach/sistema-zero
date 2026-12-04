@@ -1,5 +1,6 @@
 import { Elysia, t } from 'elysia'
 import type { TeamService } from '../../../application/team/team.service'
+import type { TeamHoursService } from '../../../application/team/team-hours.service'
 import type { WeeklyReviewService } from '../../../application/team/weekly-review.service'
 import { assertInternalCaller, requireStaff, resolveActor } from '../auth'
 
@@ -7,6 +8,8 @@ export interface TeamRoutesDeps {
   team: TeamService
   /** Revisão da semana (Lote 14). */
   weekly: WeeklyReviewService
+  /** Horas da equipe (Lote 15). */
+  hours: TeamHoursService
   internalToken?: string
   requireStaffEnabled: boolean
 }
@@ -89,6 +92,16 @@ export function teamRoutes(deps: TeamRoutesDeps) {
     .post(
       '/helpdesk/team/weekly-reviews/:week/close',
       ({ headers, params, body }) => deps.weekly.close(resolveActor(headers), params.week, body),
+      { body: t.Unknown() },
+    )
+    .get(
+      '/helpdesk/team/hours',
+      ({ headers, query }) => deps.hours.get(resolveActor(headers), query.week),
+      { query: t.Object({ week: t.Optional(t.String({ maxLength: 10 })) }) },
+    )
+    .put(
+      '/helpdesk/team/hours/:week',
+      ({ headers, params, body }) => deps.hours.saveMine(resolveActor(headers), params.week, body),
       { body: t.Unknown() },
     )
     .patch(

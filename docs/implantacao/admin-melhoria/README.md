@@ -36,7 +36,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | publicado |
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | publicado |
 | 14 | Revisão da semana | helpdesk, admin | publicado |
-| 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | pendente |
+| 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | publicado |
 | 16 | Papel Professor | core, auth, gateway, members, admin | pendente |
 | final | Revisão completa, CI, documentação e entrega | todos | pendente |
 
@@ -54,7 +54,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
-| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13), 0025_weekly_review (Lote 14); próximo livre no Lote 15 |
+| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13), 0025_weekly_review (Lote 14), 0026_team_hours (Lote 15) |
 | Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0036_sleepy_shiva | 0037_business_metrics (Lote 12) |
@@ -853,3 +853,66 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (Helpdesk `drizzle-team.repository`, Members `learning-indicators`,
 Payments `business-metrics`) e os tipos do Helpdesk, do Gateway, do Members e do admin.
+
+### Lote 15: Horas da equipe
+
+O que entrou:
+- Core, em `team-operations`:
+  - as frentes das horas (Caixa e atendimento, Conteúdo e publicação, Gravação e produção,
+    Famílias e vendas, Gestão e revisão, Outros);
+  - a capacidade da proposta (56 h) e o limite de 80%;
+  - a regra do reforço (`reinforcementState`): duas semanas seguidas acima de 80% da capacidade
+    pedem reforço, uma é atenção. Contam as semanas encerradas e a semana em curso só quando já
+    passou do limite;
+  - os contratos das horas, com uma casa decimal, frente uma vez só e até 80 h na semana (somadas
+    em décimos).
+- Helpdesk, migration `0026_team_hours`:
+  - `team_hours`: pessoa, semana (segunda-feira), frente e décimos de hora;
+  - a capacidade continua em `team_members` (horas planejadas de quem está ativo; Helena 24,
+    Júlio 24, Vivianne 8 e reserva à parte).
+- Rotas:
+  - `GET /helpdesk/team/hours?week=`: as 8 semanas até a pedida, com o total, se houve registro
+    e a capacidade; as horas de cada pessoa na semana; as de quem lê; se a pessoa pode registrar;
+    e o estado do reforço;
+  - `PUT /helpdesk/team/hours/:week`: troca as horas da própria pessoa na semana (da atual até 8
+    semanas atrás), com uma trava por pessoa e semana.
+  - Só quem está no cadastro da equipe, ativo, registra. O Gateway ganhou as duas rotas.
+- Admin:
+  - BFF `/api/team/hours` e `/api/team/hours/[week]`;
+  - no Hoje, "Semana em horas": o total da semana contra o limite, o estado escrito e o formulário
+    "Minhas horas" com a semana à vista. Quem não está no cadastro vê o aviso e o formulário
+    apagado; se a semana virar com a página aberta, ela recarrega antes de salvar;
+  - na Operação dos Indicadores, "A equipe está dentro das horas?": as 8 semanas em gráfico com
+    tabela ("Sem registro" onde ninguém registrou), contra 80% da capacidade, com "Pede ação
+    agora" no reforço;
+  - na Revisão da semana, o sinal "Horas da equipe na semana". Semana sem nenhum registro fica sem
+    número e entra em "Não deu para ler".
+
+Limites:
+- A capacidade é a do cadastro de hoje: o cadastro não guarda histórico, então mudar a equipe muda
+  o limite das semanas passadas no gráfico. A tela diz isso no "Como ler".
+
+Revisão (`code-review` high): 1 achado importante e 8 menores, todos corrigidos.
+- Semana sem registro de horas não congela "0 h" na Revisão: fica sem número.
+- A soma das 80 h é feita em décimos (sem a sobra do ponto flutuante).
+- O texto diz que a capacidade é a do cadastro de hoje.
+- O limite mostra a capacidade usada (a da proposta quando o cadastro está vazio).
+- Duas gravações da mesma pessoa na mesma semana passam uma de cada vez.
+- A semana que virou com a página aberta recarrega antes de salvar, e o formulário mostra a
+  semana.
+- Quem não está no cadastro vê o aviso antes de preencher.
+- O teto das horas nos sinais da Revisão subiu (equipe maior não trava o fechamento).
+- O reforço tem selo próprio na Operação ("Pede ação agora").
+
+Provas na máquina:
+- Helpdesk: `integration/team-hours.test.ts` 3/3, `weekly-review` 3/3, `team` 16/16.
+- Gateway: `team-operations-routes-config` 2/2.
+- Admin:
+  - `team-hours` 3/3, `hoje` 6/6, `team-bff` 10/10;
+  - `weekly-review-bff` 6/6, `revisao-ui` 3/3, `weekly-review-logic` 5/5, `indicadores-ui` 6/6.
+- Core:
+  - `team-operations` 20/20;
+  - typecheck limpo.
+
+Ficam com o CI: SQL real (Helpdesk `drizzle-team.repository`) e os tipos do Helpdesk, do Gateway e
+do admin.
