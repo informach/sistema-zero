@@ -553,3 +553,24 @@ fronteira SQL e antes do commit. A leitura também fecha após o store, inclusiv
 Nenhum RPC ocorre dentro da trava. O teste usa Auth/Payments dublês declarados e banco real;
 não representa uma alteração de mensalidade na Efí. Provas e aceite integrado serão atualizados
 após as verificações do SHA composto.
+
+
+## FAM-44 — extras vigentes não podem sumir atrás das cinquenta históricas
+
+RED PostgreSQL: cinquenta linhas encerradas ocupavam todo o limite, escondendo a extra ativa
+na Conta. O filtro nativo agora elimina as encerradas sem período pago futuro ANTES do limite;
+a encerrada com fulfillment ainda vigente continua visível. O limite do contrato é conferido
+com sentinela51; inventário inconsistente acima dele responde indisponível, sem lista truncada
+plausível. Não se aumentou o limite para encobrir o problema. A regressão composta dos pedidos
+familiares passou91 cenários/715 checks, incluindo43 e44; a conferência final da sentinela é
+registrada no log focal. Histórico armazenado da prova é fixture nativa, não pagamento real.
+
+## FAM-45 — a Conta não anuncia a retirada antes da confirmação financeira
+
+A nova interface dizia “não renova mais” e o toast anunciava conclusão no retorno leaving, que
+significa pedido durável ainda aguardando Payments/Efí. Agora esse estado informa confirmação
+pendente; joining com leaveRequestedAt também mostra retirada solicitada, sem convidar a repetir
+ou anunciar inclusão. Só ended permite a frase definitiva. O período pago permanece visível.
+BFF+UI:12 testes/98 checks verdes. A prova local usa transporte simulado; não prova mudança de
+fatura na Efí. O tratamento de uma cobrança já emitida/próxima do ciclo continua exigindo aceite
+operacional do fluxo de extras; mensagens honestas não substituem essa prova financeira.

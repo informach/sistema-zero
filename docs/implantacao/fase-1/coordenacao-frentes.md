@@ -2634,3 +2634,15 @@ gates próprios explícitos. Não houve alteração em produção, cobrança/est
 CI d6b622c21 falhou no antigo contador de exemplos do Studio; Hub26972f413 apontou recibo e
 JSON unknown de fixtures. Corrigidos em1dc8e8643 com provas17/235 e20/104, respectivamente;
 Mural V2 e fonte de retorno entraram explicitamente nas listas CI, sem declarar verde por skip.
+
+
+## 04/12 — revisão da mensalidade de extras recebida em683d/b01a
+
+Coordenação integrou a UI/portas de conta remotas. FAM43 mantém a autoridade de cobrança atual
+até o SQL/commit; FAM44 filtra encerradas sem vigência antes do limite e recusa truncamento;
+FAM45 distingue retirada pendente de confirmada. PG completo91/715 e Família12/98 locais verdes.
+Fonte Auth/Payments nessas provas são dublês declarados; não afirmar fatura alterada real.
+FAM41 caixa de devoluções parciais repetido pela coordenação9/70 em PG próprio. Frente40 detém
+executor único recorrente e SDK;33–35/36B mantém0038;38 detém atribuição/ledger do bônus e0042.
+CI683d já registra falha nos tipos Hub antigos corrigidos em1dc8e8643 (dez JSON unknown);
+isso é evidência de falha, não motivo para cancelar uma execução saudável.

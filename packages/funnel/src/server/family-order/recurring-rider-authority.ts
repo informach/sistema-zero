@@ -61,6 +61,11 @@ export class CurrentRiderFamilyAuthority {
     }
   }
 
+  asOf(): Date {
+    this.assertFor(this.familyId)
+    return new Date(this.startedAt)
+  }
+
   remainingMs(): number {
     this.assertFor(this.familyId)
     return Math.max(

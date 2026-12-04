@@ -42,6 +42,7 @@ import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
   FamilyOrderConflictError,
+  FamilyOrderInventoryUnavailableError,
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
   type RecurringAmountResult,
@@ -624,6 +625,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       })
       expect(await failure(ctx.service.create(secondInput))).toBeInstanceOf(
         FamilyOrderConflictError,
+        FamilyOrderInventoryUnavailableError,
       )
       expect(
         await ctx.store.findByIdempotency(ctx.accountId, secondInput.idempotencyKey),
@@ -2433,6 +2435,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       }
       expect(await failure(ctx.service.create(ctx.input(credit)))).toBeInstanceOf(
         FamilyOrderConflictError,
+        FamilyOrderInventoryUnavailableError,
       )
       expect(revoked).toBe(true)
       expect(ctx.payments.calls).toHaveLength(0)
@@ -2728,6 +2731,57 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       },
     }
   }
+
+  test('FAM44: histórico encerrado não esconde a extra vigente e período pago continua visível', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    const active = await family.rider(extra)
+    // Native historical projections without any remaining paid fulfillment.
+    await db.insert(recurringRiders).values(
+      Array.from({ length: 50 }, (_, index) => ({
+        ...active,
+        orderId: randomUUID(),
+        componentId: randomUUID(),
+        state: 'ended' as const,
+        leftAt: new Date('2026-11-01T00:00:00.000Z'),
+        createdAt: new Date(Date.parse('2026-10-01T00:00:00.000Z') + index),
+      })),
+    )
+    const input = { accountId: family.ctx.accountId, familyId: family.ctx.stages.familyId }
+    expect((await family.riders.list(input)).riders.map((row) => row.componentId)).toEqual([
+      extra.componentId,
+    ])
+    await db
+      .update(recurringRiders)
+      .set({ state: 'ended', leftAt: now })
+      .where(
+        and(
+          eq(recurringRiders.orderId, extra.orderId),
+          eq(recurringRiders.componentId, extra.componentId),
+        ),
+      )
+    const [paid] = (await family.riders.list(input)).riders
+    expect(paid).toMatchObject({
+      componentId: extra.componentId,
+      state: 'ended',
+      coveredUntil: JANUARY.period.startsAt,
+    })
+    // An inconsistent native inventory is unavailable, never a plausible truncated list.
+    await db
+      .update(recurringRiders)
+      .set({ state: 'active', leftAt: null })
+      .where(
+        and(
+          eq(recurringRiders.familyId, family.ctx.stages.familyId),
+          sql`${recurringRiders.componentId} <> ${extra.componentId}`,
+        ),
+      )
+    expect(await failure(family.riders.list(input))).toBeInstanceOf(
+      FamilyOrderInventoryUnavailableError,
+    )
+  })
 
   test('FAM43: autoridade expirada durante a trava da família não retira a extra', async () => {
     const family = await riderFamily(1)

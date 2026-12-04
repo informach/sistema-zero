@@ -10,7 +10,11 @@ import {
   recurringRiders,
 } from '../../db/schema'
 import type { RiderPlan } from './plan'
-import { FamilyOrderConflictError, OrderDependencyUnavailableError } from './ports'
+import {
+  FamilyOrderConflictError,
+  FamilyOrderInventoryUnavailableError,
+  OrderDependencyUnavailableError,
+} from './ports'
 import type { CurrentRiderFamilyAuthority } from './recurring-rider-authority'
 import {
   type PreparedRiderChange,
@@ -620,9 +624,25 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
         const rows = await tx
           .select()
           .from(recurringRiders)
-          .where(eq(recurringRiders.familyId, familyId))
+          .where(
+            and(
+              eq(recurringRiders.familyId, familyId),
+              or(
+                ne(recurringRiders.state, 'ended'),
+                sql`exists (select 1 from ${fulfillmentOperations}
+              where ${fulfillmentOperations.orderId}=${recurringRiders.orderId}
+                and ${fulfillmentOperations.componentId}=${recurringRiders.componentId}
+                and ${fulfillmentOperations.state}='completed'
+                and (${fulfillmentOperations.period}->>'endsAt')::timestamptz > ${authority.asOf().toISOString()}::timestamptz)`,
+              ),
+            ),
+          )
           .orderBy(asc(recurringRiders.createdAt), asc(recurringRiders.orderId))
-          .limit(50)
+          .limit(51)
+        if (rows.length > 50)
+          throw new FamilyOrderInventoryUnavailableError(
+            'Não foi possível conferir o inventário completo das extras da família.',
+          )
         await beforeSql()
         const operations = await coverage(tx, rows)
         return rows.map((row) =>
