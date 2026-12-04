@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/members
 
+## Jornada única em implantação (04/12/2026)
+
+A frente "Jornada única + Sistema Zero Escola" (`docs/implantacao/escola/README.md`) está
+mudando a Jornada de duas cópias (Kids e `-adulto`) para uma autoria só, com fatos de aula
+chaveados por sujeito (`subject_kind`), distribuição explícita por app e V1 + sombra
+preservadas. Antes de mexer em autorização, leitores de aula, Jornada, gamificação ou cópia de
+curso, ler o documento da frente e `docs/implantacao/admin-melhoria/jornada-compartilhada.md`.
+
 ## Publicação e leituras do Admin (revisão, 04/12/2026)
 
 - `withEditorialPublicationInTransaction` mantém qualificação, efeito de conteúdo e fechamento
