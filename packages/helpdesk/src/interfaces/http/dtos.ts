@@ -51,9 +51,12 @@ export const TicketsQuery = t.Object({
   assignment: t.Optional(TICKET_ASSIGNMENT_FILTER),
   queue: t.Optional(TICKET_QUEUE_FILTER),
   q: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
+  requesterEmail: t.Optional(
+    t.String({ minLength: 3, maxLength: 320, pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$' }),
+  ),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
   cursor: t.Optional(t.String({ minLength: 1, maxLength: 1024 })),
-  protection: t.Optional(t.Literal('protected')),
+  protection: t.Optional(t.Union([t.Literal('standard'), t.Literal('protected')])),
 })
 
 /** P1-14: afastar uma pessoa da equipe de um caso protegido (citada ou em conflito). */

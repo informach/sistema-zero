@@ -1,14 +1,14 @@
 import 'server-only'
 import {
+  type ActivityStorage,
+  createActivityPlayerRoutes,
+  createGuardianPairRoutes,
+} from '@sistemazero/member-shell/routes/activity-player'
+import {
   bufferFromStream,
   r2CreateObjectPrivate,
   r2GetObjectPrivate,
 } from '@sistemazero/member-shell/server/r2'
-import {
-  type ActivityStorage,
-  createActivityPlayerRoutes,
-  createGuardianPairRoutes,
-} from './activity-player-route'
 import { shell } from './shell'
 
 /**

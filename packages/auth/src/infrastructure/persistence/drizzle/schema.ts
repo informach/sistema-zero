@@ -17,6 +17,13 @@ import {
   PROFILE_GUARDIAN_PERMISSIONS,
   type ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
+import {
+  ADULT_NICKNAME_MAX,
+  ADULT_NICKNAME_MIN,
+  FAMILY_EXIT_KINDS,
+  FAMILY_EXIT_REVIEW_REASONS,
+  FAMILY_WELCOME_AUDIENCES,
+} from '@sistemazero/core/family-membership'
 import { GUARDIANSHIP_POLICY_WITHDRAW_REASONS } from '@sistemazero/core/guardianship'
 import {
   INSTITUTION_GRADES,
@@ -53,7 +60,14 @@ import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../../domain/institution-link
 // schema `auth` (isolamento por `pgSchema`). Todo o DDL gerado fica em `auth.*`.
 export const auth = pgSchema('auth')
 
-export const userRoleEnum = auth.enum('user_role', ['superadmin', 'admin', 'staff', 'customer'])
+// O valor `professor` entrou na melhoria do admin (Lote 16); a lista segue a de `USER_ROLES`.
+export const userRoleEnum = auth.enum('user_role', [
+  'superadmin',
+  'admin',
+  'staff',
+  'professor',
+  'customer',
+])
 export const userStatusEnum = auth.enum('user_status', [
   'active',
   'pending',
@@ -1203,6 +1217,134 @@ export const guardianInvitations = auth.table(
       'guardian_invitations_permissions_ck',
       sql`cardinality(${t.permissions}) between 1 and 4 and ${t.permissions} <@ ARRAY[${sqlList(PROFILE_GUARDIAN_PERMISSIONS)}]::text[]`,
     ),
+  ],
+)
+
+/**
+ * Identidade PÚBLICA do adulto (proposta Família): o apelido que a comunidade vê e a resposta das
+ * boas-vindas. Fonte única: o Hub lê daqui; nome, sobrenome e e-mail nunca viram apelido.
+ * `nickname = null` = sem participação pública até escolher (inclusive depois da moderação).
+ */
+export const adultPublicIdentities = auth.table(
+  'adult_public_identities',
+  {
+    userId: uuid('user_id')
+      .primaryKey()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    nickname: text('nickname'),
+    welcomeAudience: text('welcome_audience', { enum: FAMILY_WELCOME_AUDIENCES }),
+    nicknameModeratedAt: timestamp('nickname_moderated_at', { withTimezone: true }),
+    nicknameModeratedBy: uuid('nickname_moderated_by'),
+    lastRequestId: uuid('last_request_id').notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('adult_public_identities_version_ck', sql`${t.version} > 0`),
+    check(
+      'adult_public_identities_nickname_ck',
+      sql`${t.nickname} is null or char_length(${t.nickname}) between ${sql.raw(String(ADULT_NICKNAME_MIN))} and ${sql.raw(String(ADULT_NICKNAME_MAX))}`,
+    ),
+    check(
+      'adult_public_identities_audience_ck',
+      sql`${t.welcomeAudience} is null or ${t.welcomeAudience} in (${sqlList(FAMILY_WELCOME_AUDIENCES)})`,
+    ),
+    check(
+      'adult_public_identities_moderation_ck',
+      sql`(${t.nicknameModeratedAt} is null) = (${t.nicknameModeratedBy} is null)`,
+    ),
+    check('adult_public_identities_dates_ck', sql`${t.updatedAt} >= ${t.createdAt}`),
+  ],
+)
+
+/**
+ * Convite NOMINAL do segundo adulto para a família (não para uma criança). Aceitar vincula a
+ * conta existente do e-mail convidado à família, sem criar guarda: a guarda é confirmada por
+ * criança, depois, por `guardian_invitations`. No máximo um pendente por família (capacidade 2).
+ */
+export const familyAdultInvitations = auth.table(
+  'family_adult_invitations',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id')
+      .notNull()
+      .references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    issuedBy: uuid('issued_by').notNull(),
+    recipientEmail: text('recipient_email').notNull(),
+    tokenHash: text('token_hash').notNull(),
+    state: text('state', { enum: ['pending', 'accepted', 'withdrawn', 'expired'] }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    acceptedBy: uuid('accepted_by'),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+    termsVersion: text('terms_version'),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    version: integer('version').notNull().default(1),
+  },
+  (t) => [
+    uniqueIndex('family_adult_invitations_request_uq').on(t.issuedBy, t.requestId),
+    uniqueIndex('family_adult_invitations_token_uq').on(t.tokenHash),
+    uniqueIndex('family_adult_invitations_pending_uq')
+      .on(t.familyId)
+      .where(sql`${t.state} = 'pending'`),
+    index('family_adult_invitations_recipient_idx').on(t.recipientEmail, t.state),
+    check(
+      'family_adult_invitations_hash_ck',
+      sql`${t.tokenHash} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check('family_adult_invitations_version_ck', sql`${t.version} > 0`),
+    check(
+      'family_adult_invitations_state_ck',
+      sql`${t.state} in ('pending','accepted','withdrawn','expired')`,
+    ),
+    check(
+      'family_adult_invitations_recipient_ck',
+      sql`${t.recipientEmail} = lower(btrim(${t.recipientEmail})) and char_length(${t.recipientEmail}) between 3 and 254`,
+    ),
+    check(
+      'family_adult_invitations_accepted_ck',
+      sql`(${t.state} = 'accepted' and ${t.acceptedBy} is not null and ${t.acceptedAt} is not null and ${t.termsVersion} is not null) or (${t.state} <> 'accepted' and ${t.acceptedBy} is null and ${t.acceptedAt} is null and ${t.termsVersion} is null)`,
+    ),
+    check('family_adult_invitations_dates_ck', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
+/**
+ * Quem saiu da família, quando e quais guardas de acompanhante terminaram junto. A saída comum
+ * segura o próximo convite por 30 dias; o caso analisado pela equipe (`review_reason`) não.
+ * Quem sai conserva a conta e a autoria: nada aqui apaga usuário ou criação.
+ */
+export const familyMemberExits = auth.table(
+  'family_member_exits',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id')
+      .notNull()
+      .references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    userId: uuid('user_id').notNull(),
+    kind: text('kind', { enum: FAMILY_EXIT_KINDS }).notNull(),
+    recordedBy: uuid('recorded_by').notNull(),
+    endedGuardianships: uuid('ended_guardianships').array().notNull(),
+    exitedAt: timestamp('exited_at', { withTimezone: true }).notNull(),
+    requestId: uuid('request_id').notNull(),
+    reviewReason: text('review_reason', { enum: FAMILY_EXIT_REVIEW_REASONS }),
+    reviewNote: text('review_note'),
+    reviewedBy: uuid('reviewed_by'),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    version: integer('version').notNull().default(1),
+  },
+  (t) => [
+    uniqueIndex('family_member_exits_request_uq').on(t.recordedBy, t.requestId),
+    index('family_member_exits_family_idx').on(t.familyId, t.exitedAt),
+    check('family_member_exits_version_ck', sql`${t.version} > 0`),
+    check('family_member_exits_kind_ck', sql`${t.kind} in (${sqlList(FAMILY_EXIT_KINDS)})`),
+    check(
+      'family_member_exits_review_ck',
+      sql`(${t.reviewReason} is null and ${t.reviewNote} is null and ${t.reviewedBy} is null and ${t.reviewedAt} is null) or (${t.reviewReason} in (${sqlList(FAMILY_EXIT_REVIEW_REASONS)}) and char_length(${t.reviewNote}) between 10 and 1000 and ${t.reviewedBy} is not null and ${t.reviewedAt} is not null)`,
+    ),
+    check('family_member_exits_guardianships_ck', sql`cardinality(${t.endedGuardianships}) <= 100`),
   ],
 )
 

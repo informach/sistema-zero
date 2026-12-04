@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { FamilyAccount } from '@/lib/live-teachers'
-import { isAdminRole } from '@/lib/types'
+import { isTeamRole } from '@/lib/types'
 import { normalizeUpstreamError } from '@/lib/upstream'
 import { getSession } from '@/server/session'
 import { batchGetUsers } from '@/server/users'
@@ -13,7 +13,7 @@ const UUID = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i
  */
 export async function POST(req: Request) {
   const user = await getSession()
-  if (user?.status !== 'active' || !isAdminRole(user.role))
+  if (user?.status !== 'active' || !isTeamRole(user.role))
     return NextResponse.json(
       { error: { code: 'UNAUTHORIZED', message: 'Entre novamente para continuar.' } },
       { status: 401 },

@@ -4,6 +4,8 @@ import { eq } from 'drizzle-orm'
 import { DrizzleEditorialTrackRepository } from '../../src/infrastructure/persistence/drizzle/editorial-track.repository'
 import {
   courses,
+  editorialTracks,
+  learningLessonSubjects,
   lessonCompletions,
   lessonProgress,
   lessons,
@@ -102,6 +104,30 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
 
     const db = database.connection.db
     const both = randomUUID()
+    const other = randomUUID()
+    await db.insert(learningLessonSubjects).values([
+      {
+        subjectId: both,
+        lessonId: vilao.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: both,
+        createdAt: now,
+      },
+      {
+        subjectId: other,
+        lessonId: vilao.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: other,
+        createdAt: now,
+      },
+      {
+        subjectId: both,
+        lessonId: telas.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: both,
+        createdAt: now,
+      },
+    ])
     await db.insert(lessonProgress).values([
       {
         id: randomUUID(),
@@ -112,7 +138,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
       },
       {
         id: randomUUID(),
-        userId: randomUUID(),
+        userId: other,
         lessonId: vilao.lessonId,
         courseId: vilao.id,
         updatedAt: now,
@@ -140,6 +166,105 @@ describe.skipIf(!accessRightsDatabaseUrl)('Trilhas no PostgreSQL real', () => {
     expect((await repository.get(track.id))?.courses.map((item) => item.courseId)).toEqual([
       vilao.id,
     ])
+  })
+
+  test('curso parental permanece no registro original e aparece somente em trilhas da Família', async () => {
+    const parents = await course('Apoios parentais da família', 'published')
+    await database.connection.db
+      .update(courses)
+      .set({ audience: 'kids', learner: 'parents' })
+      .where(eq(courses.id, parents.id))
+    const adult = await repository.create(
+      {
+        name: 'Apoios para a família',
+        objective: 'Orientação aos responsáveis.',
+        audience: 'adult',
+        featured: false,
+        courseIds: [parents.id],
+      },
+      randomUUID(),
+      now,
+    )
+    const kids = await repository.create(
+      {
+        name: 'Ligação incorreta de teste',
+        objective: 'A projeção infantil também protege o público.',
+        audience: 'kids',
+        featured: false,
+        courseIds: [parents.id],
+      },
+      randomUUID(),
+      now,
+    )
+    expect(
+      (await repository.published('adult'))
+        .find((track) => track.id === adult.id)
+        ?.courses.map((item) => item.courseId),
+    ).toEqual([parents.id])
+    expect((await repository.published('kids')).some((track) => track.id === kids.id)).toBe(false)
+    const [original] = await database.connection.db
+      .select()
+      .from(courses)
+      .where(eq(courses.id, parents.id))
+    expect(original?.audience).toBe('kids')
+    expect(original?.learner).toBe('parents')
+    await database.connection.db.delete(editorialTracks).where(eq(editorialTracks.id, adult.id))
+    await database.connection.db.delete(editorialTracks).where(eq(editorialTracks.id, kids.id))
+  })
+
+  test('os números da trilha distinguem os sujeitos e recusam fatos ainda sem classificação', async () => {
+    const first = await course('Percurso um', 'published')
+    const second = await course('Percurso dois', 'published')
+    const shared = randomUUID()
+    const db = database.connection.db
+    await db.insert(lessonProgress).values([
+      {
+        id: randomUUID(),
+        userId: shared,
+        lessonId: first.lessonId,
+        courseId: first.id,
+        updatedAt: now,
+      },
+      {
+        id: randomUUID(),
+        userId: shared,
+        lessonId: second.lessonId,
+        courseId: second.id,
+        updatedAt: now,
+      },
+    ])
+    await db.insert(learningLessonSubjects).values([
+      {
+        subjectId: shared,
+        lessonId: first.lessonId,
+        subjectKind: 'adult_account',
+        creatorAccountSnapshotId: shared,
+        createdAt: now,
+      },
+      {
+        subjectId: shared,
+        lessonId: second.lessonId,
+        subjectKind: 'learner_profile',
+        creatorAccountSnapshotId: randomUUID(),
+        createdAt: now,
+      },
+    ])
+    expect(await repository.startCounts([first.id, second.id])).toMatchObject({
+      started: 2,
+      continued: 0,
+    })
+    await db.insert(lessonProgress).values({
+      id: randomUUID(),
+      userId: randomUUID(),
+      lessonId: first.lessonId,
+      courseId: first.id,
+      updatedAt: now,
+    })
+    const failure = await repository.startCounts([first.id]).then(
+      () => null,
+      (error: unknown) => error,
+    )
+    expect(failure).toMatchObject({ code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' })
   })
 
   test('a ordem muda inteira numa transação, e oficina ao vivo não aparece na vitrine', async () => {

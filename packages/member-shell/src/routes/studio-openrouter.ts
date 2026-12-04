@@ -4,6 +4,7 @@ import type { StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { getEnv } from '../lib/env'
+import { parentSessionOf } from '../lib/parent-session'
 import { RequestBodyTooLargeError, readBoundedJson } from '../lib/read-bounded-json'
 import type { MembersClient } from '../server/clients'
 import type { SessionModule } from '../server/session'
@@ -26,11 +27,11 @@ export function createStudioOpenRouterRoutes(deps: {
     maxAge: 600,
   }
   async function parent() {
-    const user = await deps.session.getSession()
-    if (user?.kids?.kind !== 'parent' || user.activeProfile || user.act) return null
+    const parent = parentSessionOf(await deps.session.getSession())
+    if (!parent) return null
     return {
-      actor: { accountId: user.id, userId: user.id, parent: true as const },
-      sessionId: user.kids.sessionId,
+      actor: { accountId: parent.userId, userId: parent.userId, parent: true as const },
+      sessionId: parent.sessionId,
     }
   }
   function sessionBinding(token: string, sessionId: string) {

@@ -4,6 +4,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { EditorialService } from '../src/application/editorial/editorial.service'
 import { EditorialTrackService } from '../src/application/editorial/editorial-track.service'
+import { TeachingScope } from '../src/application/editorial/teaching-scope'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
 import { editorialRoutes } from '../src/interfaces/http/routes/editorial.routes'
 import { InMemoryEditorialRepository } from './fakes/editorial-in-memory'
@@ -22,6 +23,24 @@ const team = (role: string, extra: Record<string, string> = {}): Record<string, 
   ...extra,
 })
 
+/** Os cursos do professor de teste (o primeiro é dele, o segundo não). */
+const MY_COURSE = randomUUID()
+const OTHER_COURSE = randomUUID()
+const teaching = new TeachingScope({
+  coursesOf: async (id) =>
+    id === userId
+      ? [
+          {
+            courseId: MY_COURSE,
+            title: 'Vilão',
+            audience: 'adult',
+            status: 'published',
+            roles: ['autor'],
+          },
+        ]
+      : [],
+})
+
 function app() {
   const repository = new InMemoryEditorialRepository()
   const trackRepository = new InMemoryEditorialTrackRepository()
@@ -35,6 +54,7 @@ function app() {
       editorialRoutes({
         editorial: new EditorialService(repository),
         tracks: new EditorialTrackService(trackRepository),
+        scope: teaching,
         internalToken: token,
         requireAdminEnabled: true,
       }),
@@ -164,5 +184,101 @@ describe('rotas da Publicação', () => {
     const crianca = team('user', { 'x-auth-kids-context': 'student' })
     expect((await call('GET', '/members/tracks?audience=adult', crianca)).status).toBe(403)
     expect((await call('GET', '/members/tracks?audience=kids', crianca)).status).toBe(200)
+  })
+
+  test('o professor lê e trabalha só os itens dos cursos dele; criar e as trilhas são da equipe', async () => {
+    const { call } = app()
+    const create = (target: unknown, title: string) =>
+      call('POST', '/members/admin/editorial/items', team('admin'), {
+        kind: 'curso',
+        title,
+        target,
+      })
+    const mine = (await (
+      await create({ kind: 'course', id: MY_COURSE, parentId: null }, 'Meu curso')
+    ).json()) as { id: string }
+    const other = (await (
+      await create({ kind: 'course', id: OTHER_COURSE, parentId: null }, 'Outro curso')
+    ).json()) as { id: string }
+    const list = await call('GET', '/members/admin/editorial/items', team('professor'))
+    expect(list.status).toBe(200)
+    expect(
+      ((await list.json()) as { items: { id: string }[] }).items.map((item) => item.id),
+    ).toEqual([mine.id])
+    expect(
+      (await call('GET', `/members/admin/editorial/items/${mine.id}`, team('professor'))).status,
+    ).toBe(200)
+    // O item de outro curso nem aparece: 404, como se não existisse.
+    expect(
+      (await call('GET', `/members/admin/editorial/items/${other.id}`, team('professor'))).status,
+    ).toBe(404)
+    expect(
+      (
+        await call(
+          'PUT',
+          `/members/admin/editorial/items/${other.id}/checks/acessibilidade`,
+          team('professor'),
+          {
+            done: true,
+            note: null,
+          },
+        )
+      ).status,
+    ).toBe(404)
+    expect(
+      (
+        await call('POST', '/members/admin/editorial/items', team('professor'), {
+          kind: 'curso',
+          title: 'Novo',
+        })
+      ).status,
+    ).toBe(403)
+    expect((await call('GET', '/members/admin/editorial/tracks', team('professor'))).status).toBe(
+      403,
+    )
+    expect(
+      (
+        await call(
+          'GET',
+          `/members/admin/content-roles?targetKind=course&targetId=${OTHER_COURSE}`,
+          team('professor'),
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await call(
+          'GET',
+          `/members/admin/content-roles?targetKind=course&targetId=${MY_COURSE}`,
+          team('professor'),
+        )
+      ).status,
+    ).toBe(200)
+    // A conta de cliente continua de fora.
+    expect((await call('GET', '/members/admin/editorial/items', team('customer'))).status).toBe(403)
+  })
+
+  test('o professor muda etapa, prazo e nota; quem faz, quem revisa, o conteúdo e publicar são da equipe', async () => {
+    const { call } = app()
+    const created = (await (
+      await call('POST', '/members/admin/editorial/items', team('admin'), {
+        kind: 'curso',
+        title: 'Meu curso',
+        target: { kind: 'course', id: MY_COURSE, parentId: null },
+      })
+    ).json()) as { id: string; version: number }
+    const patch = (body: Record<string, unknown>) =>
+      call('PATCH', `/members/admin/editorial/items/${created.id}`, team('professor'), {
+        version: created.version,
+        ...body,
+      })
+    expect((await patch({ author: { userId: randomUUID(), name: 'Outro' } })).status).toBe(403)
+    expect((await patch({ reviewer: null })).status).toBe(403)
+    expect((await patch({ target: null })).status).toBe(403)
+    expect((await patch({ title: 'Outro título' })).status).toBe(403)
+    expect((await patch({ stage: 'publicado' })).status).toBe(403)
+    const ok = await patch({ stage: 'producao', notes: 'Gravando o vídeo' })
+    expect(ok.status).toBe(200)
+    expect(((await ok.json()) as { stage: string }).stage).toBe('producao')
   })
 })

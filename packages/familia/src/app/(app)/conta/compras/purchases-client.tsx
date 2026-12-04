@@ -1,6 +1,11 @@
 'use client'
 
 import {
+  EXIT_REASON_LABELS,
+  EXIT_REASONS,
+  type ExitReason,
+} from '@sistemazero/core/business-metrics'
+import {
   SubscriptionCardUpdate,
   SubscriptionChargeRetry,
   SubscriptionOperationNotice,
@@ -83,11 +88,17 @@ export function SubscriptionsSection() {
   const { subscriptions: subs, loading, error, refresh: load } = useMySubscriptions()
   const [confirming, setConfirming] = useState<MySubscriptionView | null>(null)
   const [canceling, setCanceling] = useState(false)
+  const [reason, setReason] = useState<ExitReason | ''>('')
 
   async function cancel(sub: MySubscriptionView) {
     setCanceling(true)
     try {
-      await apiSend(`/api/payments/my/subscriptions/${sub.id}`, 'DELETE')
+      // O motivo é opcional: ajuda a equipe a entender as saídas, sem travar o cancelamento.
+      await apiSend(
+        `/api/payments/my/subscriptions/${sub.id}`,
+        'DELETE',
+        reason ? { reason } : undefined,
+      )
       toast.success('Assinatura cancelada. Seu acesso continua até o fim do período já pago.')
       setConfirming(null)
       await load()
@@ -227,6 +238,22 @@ export function SubscriptionsSection() {
             </strong>
             . Depois disso, a plataforma fica indisponível até uma nova assinatura.
           </p>
+          <label className="mt-4 block text-sm">
+            <span className="block font-medium">Quer contar por que está saindo? (opcional)</span>
+            <select
+              className="mt-1 w-full rounded-md border border-border bg-background p-2"
+              value={reason}
+              disabled={canceling}
+              onChange={(event) => setReason(event.target.value as ExitReason | '')}
+            >
+              <option value="">Prefiro não dizer</option>
+              {EXIT_REASONS.map((option) => (
+                <option key={option} value={option}>
+                  {EXIT_REASON_LABELS[option]}
+                </option>
+              ))}
+            </select>
+          </label>
         </Dialog>
       ) : null}
     </section>

@@ -4,6 +4,7 @@ import {
   lessonQuestionDetailSchema,
   lessonQuestionGroupViewSchema,
   lessonQuestionLessonListSchema,
+  lessonQuestionPageQuerySchema,
 } from '@sistemazero/core/lesson-questions'
 import type { z } from 'zod'
 import { type GatewayResponse, gatewayFetch } from './gateway'
@@ -44,10 +45,23 @@ export function listLessonQuestionLessons(audience: 'kids' | 'adult' | null) {
   )
 }
 
-export function getLessonQuestions(lessonId: string) {
+export function getLessonQuestions(lessonId: string, query: unknown = {}) {
+  const parsed = lessonQuestionPageQuerySchema.safeParse(query)
+  if (!parsed.success)
+    return Promise.resolve({
+      status: 400,
+      body: {
+        error: { code: 'LESSON_QUESTION_INPUT_INVALID', message: 'Página de perguntas inválida.' },
+      },
+    })
   if (!UUID.test(lessonId)) return Promise.resolve(NOT_FOUND)
   return project(
-    gatewayFetch(`/members/admin/lesson-questions/lessons/${lessonId}`),
+    gatewayFetch(`/members/admin/lesson-questions/lessons/${lessonId}`, {
+      query: {
+        limit: String(parsed.data.limit),
+        ...(parsed.data.after ? { after: JSON.stringify(parsed.data.after) } : {}),
+      },
+    }),
     lessonQuestionDetailSchema,
   )
 }

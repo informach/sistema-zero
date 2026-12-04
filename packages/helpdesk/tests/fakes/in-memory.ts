@@ -130,12 +130,17 @@ export class InMemoryTicketRepository implements TicketRepository {
     const all = [...this.rows.values()]
       .filter((ticket) => ticket.createdAt.getTime() <= now.getTime())
       .filter((ticket) => this.visible(ticket, filter.viewer))
-      .filter((ticket) => filter.protection !== 'protected' || ticket.protection === 'protected')
+      .filter((ticket) => !filter.protection || ticket.protection === filter.protection)
       // A fila nunca mistura atendimento com ruído: ausente = só `human`.
       .filter((t) => (filter.triage === 'automated' ? t.triage !== 'human' : t.triage === 'human'))
       .filter((t) => !filter.handlingMode || t.handlingMode === filter.handlingMode)
       .filter((t) => !filter.status || t.status === filter.status)
       .filter((t) => !filter.category || t.category === filter.category)
+      .filter(
+        (t) =>
+          filter.requesterEmail === undefined ||
+          t.requesterEmail?.trim().toLowerCase() === filter.requesterEmail.trim().toLowerCase(),
+      )
       .filter(
         (t) => !filter.assignment || (filter.assignment === 'assigned') === (t.assignedTo !== null),
       )

@@ -42,7 +42,8 @@ o produto de instituições. A futura "Escola" será um sistema próprio, feito 
 
 - `/bibliotecas/**` dentro de Cursos (`navMatch` e `protectedPrefixes`), "Continuar atividade"
   no Início e entrada em `/cursos`; `/pais/duplas` para o responsável.
-- BFF `server/activity-player-route.ts` (fábrica testável) e `server/activity-player.ts`
+- BFF `@sistemazero/member-shell/routes/activity-player` (fábrica testável, subiu do Kids em
+  04/12/2026) e `server/activity-player.ts`
   (bucket privado `R2_PRIVATE_BUCKET`): projeto e materiais só na chave que o Members autoriza,
   com o SHA-256 conferido. Testes: `tests/activity-player.test.tsx` e a prova de navegador
   `tests/activity-player-browser.mjs` (editor do Estúdio por dublê rotulado).
@@ -53,7 +54,8 @@ o produto de instituições. A futura "Escola" será um sistema próprio, feito 
 (tentar de novo, cancelar) e "Quero contar algo que me incomodou" (só a confirmação; nada
 listado). A ajuda da aula da criança liga `helpRouting` no player. `/pais/ajuda`: recados de
 cada filho (`children-help.tsx`, só leitura) e atalhos dos canais próprios
-(`/pais/ajuda/atendimento?canal=`). BFFs em `server/support-routing-route.ts`, remontados pelos
+(`/pais/ajuda/atendimento?canal=`). BFFs em `@sistemazero/member-shell/routes/support-routing`
+(composto em `server/support-routing.ts`), remontados pelos
 contratos do Core. Prova de navegador: `tests/help-routing-browser.mjs`.
 Guia: `docs/implantacao/fase-1/ajuda-recados-moderacao.md`.
 

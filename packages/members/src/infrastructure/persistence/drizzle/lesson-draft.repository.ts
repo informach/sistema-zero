@@ -40,10 +40,6 @@ import { LessonDraftConflictError } from '../../../domain/learning/lesson-draft.
 import { assertPintaModelReferences } from '../../../domain/learning/pinta-lesson-model'
 import { publishedLessonRevisions } from '../../../domain/learning/published-lesson-revisions'
 import type {
-  EditorialClearance,
-  EditorialPublicationGate,
-} from '../../../domain/ports/editorial-repository.port'
-import type {
   LessonDraftModelAdmission,
   LessonDraftRepository,
   StudioDraftRuntimeContext,
@@ -54,6 +50,7 @@ import { studioChainCandidate } from '../../../domain/studio/chain-environment'
 import { DrizzleContentAdminRepository, quizGateFingerprint } from './content-admin.repository'
 import { DrizzleCourseRepository } from './course.repository'
 import type { Database } from './db'
+import { withEditorialPublicationInTransaction } from './editorial-publication-transaction'
 import { lockLessonStructure } from './lesson-structure'
 import {
   courses,
@@ -223,8 +220,6 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     private readonly db: Database | Transaction,
     private readonly parseBlock: ParsePublishedBlock,
     private readonly studioPolicy?: StudioAuthoringPolicy,
-    /** Trava da Publicação (melhoria do admin, Lote 8); ausente = nada muda (ex.: sincronia). */
-    private readonly editorial?: EditorialPublicationGate,
   ) {}
 
   async read(lessonId: string) {
@@ -627,7 +622,6 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     readyVideoIds: string[],
   ) {
     // A trava roda dentro da operação nova: a repetição devolve o rascunho sem conferir de novo.
-    const cleared: { value?: EditorialClearance } = {}
     const result = await this.write(
       lessonId,
       authorId,
@@ -650,159 +644,164 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
         if (publishingCourse?.learner === 'parents')
           issues.push(...parentsLessonIssues(draft.document.blocks))
         if (issues.length) throw new ValidationError(issues.map((i) => i.message).join('\n'))
-        if (this.editorial)
-          cleared.value = await this.editorial.assertReady('lesson', lessonId, {
-            goingLive: !snapshot.lesson.isPublished,
-          })
-        const content = new DrizzleContentAdminRepository(tx, this.studioPolicy)
-        const hadShowcase =
-          (await content.listCourseIdsWithShowcaseBlock([snapshot.lesson.courseId])).length > 0
-        const ids = blocks.map((b) => b.id)
-        const existingRows = await tx
-          .select()
-          .from(lessonBlocks)
-          .where(eq(lessonBlocks.lessonId, lessonId))
-        // Vagas de arte: a aula só entra na conferência do curso se preenche ou importa alguma,
-        // antes ou depois (a conferência lê todos os jogos do curso; aula sem vaga não paga isso).
-        const confirmArtSlots =
-          blocks.some((block) => hasArtSlots(block.content)) ||
-          existingRows.some((row) => !row.archivedAt && hasArtSlots(row.content))
-            ? await startArtSlotGuard(content, snapshot.lesson.courseId)
-            : null
-        // Course lock is already held by write(). Claim BEFORE any old chain is overwritten.
-        await content.claimStudioChains(
-          snapshot.lesson.courseId,
-          blocks.flatMap((block) => studioChainCandidate(block.content)),
-          existingRows.flatMap((block) => studioChainCandidate(block.content)),
-        )
-        // Client-provided identities can only create new rows or retain this lesson's own rows.
-        if (ids.length) {
-          const foreign = await tx
-            .select({ id: lessonBlocks.id })
-            .from(lessonBlocks)
-            .where(and(inArray(lessonBlocks.id, ids), sql`${lessonBlocks.lessonId} <> ${lessonId}`))
-          if (foreign.length) throw new ValidationError('Um bloco pertence a outra aula.')
-        }
-        await tx
-          .update(lessonBlocks)
-          .set({ archivedAt: new Date() })
-          .where(
-            and(
-              eq(lessonBlocks.lessonId, lessonId),
-              isNull(lessonBlocks.archivedAt),
-              ids.length ? notInArray(lessonBlocks.id, ids) : undefined,
-            ),
-          )
-        await tx
-          .update(lessonBlocks)
-          .set({ sortOrder: sql`${lessonBlocks.sortOrder} - 2000000` })
-          .where(and(eq(lessonBlocks.lessonId, lessonId), isNull(lessonBlocks.archivedAt)))
-        for (const [sortOrder, block] of blocks.entries()) {
-          const old = existingRows.find((b) => b.id === block.id)
-          if (old && old.kind !== block.content.kind)
-            throw new ValidationError(
-              'Para trocar o tipo, adicione outro bloco. O histórico do bloco original será preservado.',
-            )
-          let previousContent = old?.content
-          if (old) {
-            try {
-              previousContent = canonicalizeBlockContent(this.parseBlock(old.content))
-            } catch {
-              /* Previously invalid content gets a new revision after repair. */
-            }
-          }
-          const changed =
-            !old ||
-            blockRevisionFingerprint(previousContent) !== blockRevisionFingerprint(block.content)
-          const values = {
-            lessonId,
-            kind: block.content.kind,
-            content: block.content,
-            archivedAt: null,
-            sortOrder,
-            contentRevision: changed ? randomUUID().replaceAll('-', '') : old.contentRevision,
-          }
-          await tx
-            .insert(lessonBlocks)
-            .values({ id: block.id, ...values })
-            .onConflictDoUpdate({ target: lessonBlocks.id, set: values })
-          if (old && quizGateFingerprint(old.content) !== quizGateFingerprint(block.content))
-            await tx.delete(quizAttempts).where(eq(quizAttempts.blockId, block.id))
-        }
-        // Validate against the final set, avoiding transient conflicts while replacing content.
-        if ((await content.countCertificateBlocks(snapshot.lesson.courseId)) > 1)
-          throw new ValidationError('O curso já possui um bloco de certificado.')
-        for (const block of blocks)
-          if (block.content.kind === 'pinta' && block.content.chain?.trim())
-            await assertPintaChainTypeMatches(
-              content,
+        return withEditorialPublicationInTransaction(
+          tx,
+          { kind: 'lesson', id: lessonId },
+          { goingLive: !snapshot.lesson.isPublished },
+          async () => {
+            const content = new DrizzleContentAdminRepository(tx, this.studioPolicy)
+            const hadShowcase =
+              (await content.listCourseIdsWithShowcaseBlock([snapshot.lesson.courseId])).length > 0
+            const ids = blocks.map((b) => b.id)
+            const existingRows = await tx
+              .select()
+              .from(lessonBlocks)
+              .where(eq(lessonBlocks.lessonId, lessonId))
+            // Vagas de arte: a aula só entra na conferência do curso se preenche ou importa alguma,
+            // antes ou depois (a conferência lê todos os jogos do curso; aula sem vaga não paga isso).
+            const confirmArtSlots =
+              blocks.some((block) => hasArtSlots(block.content)) ||
+              existingRows.some((row) => !row.archivedAt && hasArtSlots(row.content))
+                ? await startArtSlotGuard(content, snapshot.lesson.courseId)
+                : null
+            // Course lock is already held by write(). Claim BEFORE any old chain is overwritten.
+            await content.claimStudioChains(
               snapshot.lesson.courseId,
-              block.content,
-              block.id,
+              blocks.flatMap((block) => studioChainCandidate(block.content)),
+              existingRows.flatMap((block) => studioChainCandidate(block.content)),
             )
-        const attachmentIds = draft.document.attachments.map((a) => a.id)
-        if (attachmentIds.length) {
-          const foreign = await tx
-            .select({ id: lessonAttachments.id })
-            .from(lessonAttachments)
-            .where(
-              and(
-                inArray(lessonAttachments.id, attachmentIds),
-                sql`${lessonAttachments.lessonId} <> ${lessonId}`,
-              ),
-            )
-          if (foreign.length) throw new ValidationError('Um anexo pertence a outra aula.')
-        }
-        await tx.delete(lessonAttachments).where(eq(lessonAttachments.lessonId, lessonId))
-        if (draft.document.attachments.length)
-          await tx.insert(lessonAttachments).values(
-            draft.document.attachments.map((a, sortOrder) => ({
-              ...a,
-              zappyStudentNotebook: a.zappyStudentNotebook ?? false,
+            // Client-provided identities can only create new rows or retain this lesson's own rows.
+            if (ids.length) {
+              const foreign = await tx
+                .select({ id: lessonBlocks.id })
+                .from(lessonBlocks)
+                .where(
+                  and(inArray(lessonBlocks.id, ids), sql`${lessonBlocks.lessonId} <> ${lessonId}`),
+                )
+              if (foreign.length) throw new ValidationError('Um bloco pertence a outra aula.')
+            }
+            await tx
+              .update(lessonBlocks)
+              .set({ archivedAt: new Date() })
+              .where(
+                and(
+                  eq(lessonBlocks.lessonId, lessonId),
+                  isNull(lessonBlocks.archivedAt),
+                  ids.length ? notInArray(lessonBlocks.id, ids) : undefined,
+                ),
+              )
+            await tx
+              .update(lessonBlocks)
+              .set({ sortOrder: sql`${lessonBlocks.sortOrder} - 2000000` })
+              .where(and(eq(lessonBlocks.lessonId, lessonId), isNull(lessonBlocks.archivedAt)))
+            for (const [sortOrder, block] of blocks.entries()) {
+              const old = existingRows.find((b) => b.id === block.id)
+              if (old && old.kind !== block.content.kind)
+                throw new ValidationError(
+                  'Para trocar o tipo, adicione outro bloco. O histórico do bloco original será preservado.',
+                )
+              let previousContent = old?.content
+              if (old) {
+                try {
+                  previousContent = canonicalizeBlockContent(this.parseBlock(old.content))
+                } catch {
+                  /* Previously invalid content gets a new revision after repair. */
+                }
+              }
+              const changed =
+                !old ||
+                blockRevisionFingerprint(previousContent) !==
+                  blockRevisionFingerprint(block.content)
+              const values = {
+                lessonId,
+                kind: block.content.kind,
+                content: block.content,
+                archivedAt: null,
+                sortOrder,
+                contentRevision: changed ? randomUUID().replaceAll('-', '') : old.contentRevision,
+              }
+              await tx
+                .insert(lessonBlocks)
+                .values({ id: block.id, ...values })
+                .onConflictDoUpdate({ target: lessonBlocks.id, set: values })
+              if (old && quizGateFingerprint(old.content) !== quizGateFingerprint(block.content))
+                await tx.delete(quizAttempts).where(eq(quizAttempts.blockId, block.id))
+            }
+            // Validate against the final set, avoiding transient conflicts while replacing content.
+            if ((await content.countCertificateBlocks(snapshot.lesson.courseId)) > 1)
+              throw new ValidationError('O curso já possui um bloco de certificado.')
+            for (const block of blocks)
+              if (block.content.kind === 'pinta' && block.content.chain?.trim())
+                await assertPintaChainTypeMatches(
+                  content,
+                  snapshot.lesson.courseId,
+                  block.content,
+                  block.id,
+                )
+            const attachmentIds = draft.document.attachments.map((a) => a.id)
+            if (attachmentIds.length) {
+              const foreign = await tx
+                .select({ id: lessonAttachments.id })
+                .from(lessonAttachments)
+                .where(
+                  and(
+                    inArray(lessonAttachments.id, attachmentIds),
+                    sql`${lessonAttachments.lessonId} <> ${lessonId}`,
+                  ),
+                )
+              if (foreign.length) throw new ValidationError('Um anexo pertence a outra aula.')
+            }
+            await tx.delete(lessonAttachments).where(eq(lessonAttachments.lessonId, lessonId))
+            if (draft.document.attachments.length)
+              await tx.insert(lessonAttachments).values(
+                draft.document.attachments.map((a, sortOrder) => ({
+                  ...a,
+                  zappyStudentNotebook: a.zappyStudentNotebook ?? false,
+                  lessonId,
+                  sortOrder,
+                })),
+              )
+            await tx
+              .update(lessons)
+              .set({
+                title: draft.document.title.trim(),
+                slug: draft.document.slug,
+                estimatedMinutes: draft.document.estimatedMinutes,
+                isPublished: true,
+                updatedAt: new Date(),
+              })
+              .where(eq(lessons.id, lessonId))
+            const structure = {
               lessonId,
-              sortOrder,
-            })),
-          )
-        await tx
-          .update(lessons)
-          .set({
-            title: draft.document.title.trim(),
-            slug: draft.document.slug,
-            estimatedMinutes: draft.document.estimatedMinutes,
-            isPublished: true,
-            updatedAt: new Date(),
-          })
-          .where(eq(lessons.id, lessonId))
-        const structure = {
-          lessonId,
-          sections: draft.document.sections,
-          revision: randomUUID(),
-        }
-        await tx
-          .insert(lessonStructures)
-          .values(structure)
-          .onConflictDoUpdate({ target: lessonStructures.lessonId, set: structure })
-        // Depois das partes: a ordem do desenho e do jogo DENTRO da aula vem delas.
-        await confirmArtSlots?.()
-        const [course] = await tx
-          .select()
-          .from(courses)
-          .where(eq(courses.id, snapshot.lesson.courseId))
-        if (
-          hadShowcase &&
-          course?.status === 'published' &&
-          course.audience === 'kids' &&
-          course.careerSlot !== null &&
-          !(await content.listCourseIdsWithShowcaseBlock([course.id])).length
+              sections: draft.document.sections,
+              revision: randomUUID(),
+            }
+            await tx
+              .insert(lessonStructures)
+              .values(structure)
+              .onConflictDoUpdate({ target: lessonStructures.lessonId, set: structure })
+            // Depois das partes: a ordem do desenho e do jogo DENTRO da aula vem delas.
+            await confirmArtSlots?.()
+            const [course] = await tx
+              .select()
+              .from(courses)
+              .where(eq(courses.id, snapshot.lesson.courseId))
+            if (
+              hadShowcase &&
+              course?.status === 'published' &&
+              course.audience === 'kids' &&
+              course.careerSlot !== null &&
+              !(await content.listCourseIdsWithShowcaseBlock([course.id])).length
+            )
+              throw new NoShowcaseBlockError()
+            return {
+              ...draft.document,
+              blocks: blocks.map((b) => ({ id: b.id, content: { ...b.content } })),
+            }
+          },
         )
-          throw new NoShowcaseBlockError()
-        return {
-          ...draft.document,
-          blocks: blocks.map((b) => ({ id: b.id, content: { ...b.content } })),
-        }
       },
     )
-    if (cleared.value) await this.editorial?.markPublished(cleared.value)
     return result
   }
 }

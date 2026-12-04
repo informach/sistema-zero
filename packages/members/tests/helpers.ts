@@ -279,6 +279,7 @@ export function buildApp(
     guardianProgress?: Parameters<typeof createServer>[0]['guardianProgress']
     parentReportAcceptance?: Parameters<typeof createServer>[0]['parentReportAcceptance']
     guardianChildrenStats?: import('../src/application/children-stats/get-guardian-children-stats.service').GetGuardianChildrenStatsService
+    courseDownloads?: Parameters<typeof createCourseExecutionHttpFixture>[0]['downloads']
     getMemberToolUsage?: Parameters<typeof createServer>[0]['admin']['getMemberToolUsage']
     conversationDirectory?: import('../src/domain/ports/staff-recipient-directory.port').StaffRecipientDirectorySource
     conversationAuthority?: import('../src/domain/ports/staff-conversation-authority.port').StaffConversationAuthority
@@ -995,6 +996,7 @@ export function buildApp(
     },
   })
   const courseHttpExecution = createCourseExecutionHttpFixture({
+    downloads: opts.courseDownloads,
     legacy: courseHttpServices,
     courses,
     certificates,

@@ -25,7 +25,7 @@ mock.module('next/navigation', () => ({
 const { HelpCenter } = await import('../src/app/(app)/recados/help-center')
 const { ChildrenHelp } = await import('../src/app/pais/ajuda/children-help')
 const { createChildHelpRoutes, createGuardianHelpRoutes } = await import(
-  '../src/server/support-routing-route'
+  '@sistemazero/member-shell/routes/support-routing'
 )
 
 const originalFetch = globalThis.fetch
@@ -259,7 +259,11 @@ describe('BFFs da ajuda', () => {
   const ID = randomUUID()
   const sessionOf = (user: unknown) => ({ getSession: async () => user as never })
   const student = { status: 'active', kids: { kind: 'student' }, activeProfile: { id: ID } }
-  const parent = { status: 'active', kids: { kind: 'parent' } }
+  const parent = {
+    id: '22222222-aaaa-4222-8222-222222222222',
+    status: 'active',
+    kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+  }
 
   test('criança: só a sessão de estudo; resposta fora do contrato vira indisponível', async () => {
     const calls: string[] = []

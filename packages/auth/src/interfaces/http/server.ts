@@ -19,6 +19,7 @@ import type { ConsentService } from '../../application/consents/consent.service'
 import type { ConsentPolicyService } from '../../application/consents/consent-policy.service'
 import type { DesktopSessionService } from '../../application/desktop/desktop-session.service'
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
+import type { FamilyMembershipService } from '../../application/family/family-membership.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
 import type { GetOwnProfileService } from '../../application/get-me/get-own-profile.service'
 import type { GuardianService } from '../../application/guardians/guardian.service'
@@ -54,6 +55,7 @@ import type { ReadStaffAccessRightsAuthorityService } from '../../application/in
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
 import type { ReadStaffRecipientDirectoryService } from '../../application/internal/read-staff-recipient-directory.service'
+import type { ReadTeamOperationAuthorityService } from '../../application/internal/read-team-operation-authority.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
 import type { LogoutService } from '../../application/logout/logout.service'
@@ -100,6 +102,7 @@ import {
   familyCommerceAuthorityRoutes,
   legacyFamilyBridgeRoutes,
 } from './routes/family-authority.routes'
+import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
@@ -137,9 +140,15 @@ import { staffConversationAuthorityRoutes } from './routes/staff-conversation-au
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
 export interface HttpDeps {
-  familyManagement?: { guardians: GuardianService; invitations: GuardianInvitationService }
+  familyManagement?: {
+    guardians: GuardianService
+    invitations: GuardianInvitationService
+    /** Pertença adulta, apelido e saídas (proposta Família, 1.5). */
+    membership?: FamilyMembershipService
+  }
   /** Criação por fonte + admissão canônica (P1-02); exige também `familyManagement`. */
   familyProfiles?: {
     creation: FamilyProfileCreationService
@@ -157,6 +166,7 @@ export interface HttpDeps {
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+  teamOperationAuthority?: ReadTeamOperationAuthorityService
   /** Leitura da família para a equipe (busca e ficha no admin). */
   familyDirectory?: FamilyDirectoryReader
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
@@ -315,6 +325,14 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+    if (deps.familyManagement.membership)
+      app.use(
+        familyMembershipRoutes({
+          membership: deps.familyManagement.membership,
+          guardians: deps.familyManagement.guardians,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
     // P1-02/A7: consentimentos e cadastro canônico pela sessão do responsável (Auth revalida).
     if (deps.consents)
       app.use(
@@ -523,6 +541,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       staffRecipientDirectoryRoutes({
         service: deps.staffRecipientDirectory,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.teamOperationAuthority)
+    app.use(
+      teamOperationAuthorityRoutes({
+        service: deps.teamOperationAuthority,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

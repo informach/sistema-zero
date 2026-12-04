@@ -1,6 +1,7 @@
 import 'server-only'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { changeStudyAccessSchema, createStudyAccessSchema } from '../lib/study-access'
 import { type GatewayModule, publicAuthPost } from '../server/gateway'
 import { type AuthTokens, type SessionModule, SessionUnavailableError } from '../server/session'
@@ -44,9 +45,9 @@ export function createStudyAccessRoutes({
     return null
   }
   async function requireParent(req: Request) {
-    const user = await session.getSession()
-    if (user?.kids?.kind !== 'parent') return error('PARENT_SESSION_REQUIRED', 403)
-    if (req.method !== 'GET' && req.headers.get('x-sz-session') !== user.kids.sessionId)
+    const parent = parentSessionOf(await session.getSession())
+    if (!parent) return error('PARENT_SESSION_REQUIRED', 403)
+    if (req.method !== 'GET' && !documentMatchesParentSession(req, parent))
       return error('SESSION_CHANGED', 409)
     return null
   }

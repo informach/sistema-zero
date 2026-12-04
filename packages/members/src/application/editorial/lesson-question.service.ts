@@ -7,6 +7,7 @@ import {
   lessonQuestionDecisionInputSchema,
   lessonQuestionGroupInputSchema,
   lessonQuestionGroupPatchSchema,
+  lessonQuestionPageQuerySchema,
   videoTimeLabel,
 } from '@sistemazero/core/lesson-questions'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
@@ -70,18 +71,40 @@ export class LessonQuestionService {
     return new Date(this.clock().getTime() - LESSON_QUESTION_WINDOW_DAYS * 86_400_000)
   }
 
-  async lessons(audience: 'kids' | 'adult' | null): Promise<{ lessons: LessonQuestionLesson[] }> {
-    return { lessons: await this.repository.lessons({ since: this.since(), audience }) }
+  /** `courseIds`: só as aulas destes cursos (o professor, Lote 16); `null` = todas. */
+  async lessons(
+    audience: 'kids' | 'adult' | null,
+    courseIds: readonly string[] | null = null,
+  ): Promise<{ lessons: LessonQuestionLesson[] }> {
+    return {
+      lessons: await this.repository.lessons({ since: this.since(), audience, courseIds }),
+    }
   }
 
-  async detail(lessonId: string): Promise<LessonQuestionDetail> {
+  /** O curso da aula (`null` se a aula não existe), para o alcance do professor. */
+  async courseOfLesson(lessonId: string): Promise<string | null> {
+    return (await this.repository.lesson(lessonId, this.since()))?.courseId ?? null
+  }
+
+  /** O curso do grupo (`null` se o grupo não existe). */
+  async courseOfGroup(id: string): Promise<string | null> {
+    return (await this.repository.group(id))?.courseId ?? null
+  }
+
+  async detail(lessonId: string, query: unknown = {}): Promise<LessonQuestionDetail> {
+    const page = parse(lessonQuestionPageQuerySchema, query)
+    if (page.after && page.after.lessonId !== lessonId)
+      throw new LessonQuestionError(
+        'LESSON_QUESTION_INPUT_INVALID',
+        'O cursor não corresponde a esta aula.',
+      )
     const lesson = await this.repository.lesson(lessonId, this.since())
     if (!lesson) throw lessonNotFound()
     const [questions, groups] = await Promise.all([
-      this.repository.questions(lessonId, this.since()),
+      this.repository.questions(lessonId, this.since(), page),
       this.repository.groups(lessonId),
     ])
-    return { lesson, questions, groups }
+    return { lesson, questions: questions.items, nextCursor: questions.nextCursor, groups }
   }
 
   private async view(id: string): Promise<LessonQuestionGroupView> {

@@ -35,6 +35,15 @@ test('um banco com o journal remoto já aplicado recebe todos os deltas financei
       select to_regclass('payments.credit_ledger_account_created_idx')::text as name`
     expect(index?.name).toBe('payments.credit_ledger_account_created_idx')
     const accountId = randomUUID()
+    const exclusionId = randomUUID()
+    await connection.sql`insert into payments.metrics_exclusions
+      (id,account_user_id,reason,marked_by_user_id,marked_by_name)
+      values(${exclusionId},${accountId},'Ensaio descartável de atualização',${randomUUID()},'Prova descartável')`
+    const exclusions =
+      () => connection.sql`select to_jsonb(item) as payload from payments.metrics_exclusions item
+      where id=${exclusionId}`
+    const originalExclusions = await exclusions()
+    expect(originalExclusions).toHaveLength(1)
     const credits = new DrizzleCreditApplicationRepository(connection.db)
     await credits.issue(
       { consumerId: 'funnel', accountId, amountCents: 2700, reference: 'upgrade-fixture' },
@@ -46,6 +55,7 @@ test('um banco com o journal remoto já aplicado recebe todos os deltas financei
     const expected = await Bun.file(join(folder, 'meta/_journal.json')).json()
     const after = await journal()
     expect(after.slice(0, before.length)).toEqual(before)
+    expect(await exclusions()).toEqual(originalExclusions)
     expect(after).toHaveLength(expected.entries.length)
     for (const [i, entry] of expected.entries.entries()) {
       expect(after[i]?.hash).toBe(sha(await Bun.file(join(folder, `${entry.tag}.sql`)).bytes()))
@@ -61,6 +71,7 @@ test('um banco com o journal remoto já aplicado recebe todos os deltas financei
     expect(await credits.accountSummary(accountId)).toEqual(balance)
     await migrate(connection.db, { ...options, migrationsFolder: folder })
     expect(await journal()).toEqual(after)
+    expect(await exclusions()).toEqual(originalExclusions)
   } finally {
     try {
       await close?.()

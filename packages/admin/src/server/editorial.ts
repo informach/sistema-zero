@@ -6,6 +6,8 @@ import {
   editorialTrackListSchema,
   editorialTrackStatsSchema,
   editorialTrackViewSchema,
+  teachingCoursesSchema,
+  teachingPeopleSchema,
 } from '@sistemazero/core/editorial'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import type { z } from 'zod'
@@ -36,6 +38,16 @@ async function project(
   if (result.status >= 400) return result
   const parsed = schema.safeParse(result.body)
   return parsed.success ? { status: result.status, body: parsed.data } : OFF_CONTRACT
+}
+
+/** Os nomes de quem trabalha no conteúdo, para escolher autor e revisor (Lote 16). */
+export function listTeachingPeople() {
+  return project(gatewayFetch('/auth/admin/teaching-people'), teachingPeopleSchema)
+}
+
+/** "Meus cursos": os cursos em que a pessoa da sessão é autora ou revisora (Lote 16). */
+export function listMyTeachingCourses() {
+  return project(gatewayFetch('/members/admin/teaching/courses'), teachingCoursesSchema)
 }
 
 export function listEditorialItems() {

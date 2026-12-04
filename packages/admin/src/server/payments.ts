@@ -18,6 +18,7 @@ import { type GatewayResponse, gatewayFetch } from './gateway'
 export interface ListPaymentsParams {
   audience?: string
   q?: string
+  customerEmail?: string
   status?: string
   method?: string
   consumerId?: string
@@ -40,6 +41,7 @@ function paymentsQuery(p: ListPaymentsParams): Record<string, string | number | 
   return {
     audience: p.audience,
     q: p.q,
+    customerEmail: p.customerEmail,
     status: p.status,
     method: p.method,
     consumerId: p.consumerId,

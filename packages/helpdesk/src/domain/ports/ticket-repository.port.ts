@@ -21,8 +21,8 @@ export interface TicketViewer {
 export interface ListTicketsFilter {
   /** Ausente = só chamados comuns (o padrão mais restrito). */
   viewer?: TicketViewer
-  /** Só os casos protegidos (filtro da fila para quem pode lê-los). */
-  protection?: 'protected'
+  /** Filtra antes da paginação, sem ampliar a ACL do observador. */
+  protection?: 'standard' | 'protected'
   handlingMode?: 'human' | 'assistant'
   status?: TicketStatus
   category?: TicketCategory
@@ -38,6 +38,8 @@ export interface ListTicketsFilter {
   queue?: 'unassigned'
   /** Busca LITERAL em subject/requester (escapeLike no adapter). */
   q?: string
+  /** Igualdade sem distinguir maiúsculas, aplicada antes de contar e paginar. */
+  requesterEmail?: string
   limit: number
   cursor: TicketQueueCursor | null
 }

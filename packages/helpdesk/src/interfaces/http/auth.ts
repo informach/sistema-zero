@@ -62,6 +62,8 @@ export function resolveActor(headers: Record<string, string | undefined>): Actor
     displayName: resolveDisplayName(headers),
     role: headers['x-auth-user-role'],
     status: headers['x-auth-user-status'],
+    regularSessionId: headers['x-auth-regular-session-id'],
+    sessionExpiresAt: headers['x-auth-session-expires-at'],
   }
 }
 

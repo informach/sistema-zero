@@ -17,8 +17,8 @@ import {
   type EditorialTargetKind,
   editorialTargetHref,
   QUALIFICATION_CHECKS,
+  type TeachingPeople,
 } from '@sistemazero/core/editorial'
-import type { TeamMemberView } from '@sistemazero/core/team-operations'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
@@ -87,7 +87,12 @@ export function PublicacaoClient({ currentUser }: { currentUser: CurrentUser }) 
   const [filters, setFilters] = useState<EditorialFilters>({ kind: 'todos', audience: 'todos' })
   const [openId, setOpenId] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
-  const [team, setTeam] = useState<Load<Person[]>>({ state: 'loading' })
+  // O professor (Lote 16) trabalha os itens dos cursos dele; criar item e escolher pessoas é
+  // da equipe.
+  const teaching = currentUser.role === 'professor'
+  const [team, setTeam] = useState<Load<Person[]>>(
+    teaching ? { state: 'ready', data: [] } : { state: 'loading' },
+  )
   const [teamTick, setTeamTick] = useState(0)
   const today = todaySaoPaulo()
 
@@ -108,15 +113,15 @@ export function PublicacaoClient({ currentUser }: { currentUser: CurrentUser }) 
   // Sem a lista da equipe não dá para escolher quem faz e quem revisa: a falha aparece na tela.
   // biome-ignore lint/correctness/useExhaustiveDependencies: teamTick recarrega
   useEffect(() => {
+    if (teaching) return
     const controller = new AbortController()
     setTeam({ state: 'loading' })
-    apiGet<{ members: TeamMemberView[] }>('/api/team/members', { signal: controller.signal })
+    // A equipe e os professores (só nome e papel, Lote 16).
+    apiGet<TeachingPeople>('/api/editorial/people', { signal: controller.signal })
       .then((data) =>
         setTeam({
           state: 'ready',
-          data: data.members
-            .filter((member) => member.active)
-            .map((member) => ({ userId: member.userId, name: member.name })),
+          data: data.people.map((person) => ({ userId: person.userId, name: person.name })),
         }),
       )
       .catch(() => {
@@ -150,7 +155,7 @@ export function PublicacaoClient({ currentUser }: { currentUser: CurrentUser }) 
       <AdminHeader
         title="Publicação"
         description="Do pedido à publicação: cada curso, aula, biblioteca, explicação ou correção passa pela pauta, autoria e revisão, produção e qualificação."
-        action={<Button onClick={() => setCreating(true)}>Novo item</Button>}
+        action={teaching ? undefined : <Button onClick={() => setCreating(true)}>Novo item</Button>}
       />
       <div className="flex flex-wrap items-end gap-3">
         <Field label="Tipo" htmlFor="publicacao-tipo">
@@ -199,7 +204,9 @@ export function PublicacaoClient({ currentUser }: { currentUser: CurrentUser }) 
         <EmptyState
           title="A esteira está vazia"
           description="Comece pela pauta: registre a necessidade, o objetivo, o público e de onde veio o pedido."
-          action={<Button onClick={() => setCreating(true)}>Novo item</Button>}
+          action={
+            teaching ? undefined : <Button onClick={() => setCreating(true)}>Novo item</Button>
+          }
         />
       ) : (
         <>
@@ -519,6 +526,8 @@ function ItemDialog({
   onConflict: () => void
 }) {
   const locked = item.stage === 'publicado'
+  // O professor (Lote 16) muda a etapa (menos publicar), o prazo e a nota; o resto é da equipe.
+  const teaching = currentUser.role === 'professor'
   const [title, setTitle] = useState(item.title)
   const [stage, setStage] = useState<EditorialStage>(item.stage)
   const [audience, setAudience] = useState<'' | 'kids' | 'adult'>(item.audience ?? '')
@@ -562,15 +571,17 @@ function ItemDialog({
   }
   const save = () =>
     send(
-      {
-        title: title.trim(),
-        stage,
-        audience: audience || null,
-        author,
-        reviewer,
-        dueOn: dueOn || null,
-        notes: notes.trim() || null,
-      },
+      teaching
+        ? { stage, dueOn: dueOn || null, notes: notes.trim() || null }
+        : {
+            title: title.trim(),
+            stage,
+            audience: audience || null,
+            author,
+            reviewer,
+            dueOn: dueOn || null,
+            notes: notes.trim() || null,
+          },
       'Item salvo.',
     )
   const publish = publishState(item)
@@ -595,7 +606,7 @@ function ItemDialog({
               Salvar
             </Button>
           )}
-          {publish.kind === 'pelo_conteudo' && item.target ? (
+          {teaching ? null : publish.kind === 'pelo_conteudo' && item.target ? (
             <>
               <Button
                 variant="outline"
@@ -717,7 +728,8 @@ function ItemDialog({
         </section>
         <TargetSection
           item={item}
-          locked={locked}
+          locked={locked || teaching}
+          teaching={teaching}
           busy={busy}
           onChoose={(target) =>
             send({ target }, target ? 'Conteúdo ligado ao item.' : 'Conteúdo desligado do item.')
@@ -749,6 +761,7 @@ function ItemDialog({
 function TargetSection({
   item,
   locked,
+  teaching = false,
   busy,
   onChoose,
 }: {
@@ -756,6 +769,8 @@ function TargetSection({
   locked: boolean
   busy: boolean
   onChoose: (target: EditorialTarget | null) => void
+  /** O professor não abre o editor de cursos (é da equipe). */
+  teaching?: boolean
 }) {
   const [picking, setPicking] = useState(false)
   const allowed = EDITORIAL_TARGETS_BY_KIND[item.kind]
@@ -767,9 +782,11 @@ function TargetSection({
       {item.target ? (
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span>{TARGET_LABELS[item.target.kind]} ligado a este item.</span>
-          <Link href={editorialTargetHref(item.target)} className="text-primary underline">
-            Abrir no editor
-          </Link>
+          {teaching ? null : (
+            <Link href={editorialTargetHref(item.target)} className="text-primary underline">
+              Abrir no editor
+            </Link>
+          )}
           {locked ? null : (
             <Button variant="outline" size="sm" disabled={busy} onClick={() => onChoose(null)}>
               Desligar

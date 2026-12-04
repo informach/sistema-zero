@@ -13,5 +13,10 @@ export default async function DuvidasPage({
   const session = await getSession()
   if (!session) redirect('/login')
   const { aula } = await searchParams
-  return <DuvidasClient initialLessonId={typeof aula === 'string' ? aula : null} />
+  return (
+    <DuvidasClient
+      initialLessonId={typeof aula === 'string' ? aula : null}
+      teaching={session.role === 'professor'}
+    />
+  )
 }

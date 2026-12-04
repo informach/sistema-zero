@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/security'
 import { z } from 'zod'
 import { AccessResolutionService } from '../src/application/access/access-resolution.service'
+import { AdultAuthorNames } from '../src/application/adult-author-names'
 import { AttachmentService } from '../src/application/attachments/attachment.service'
 import {
   ChannelAdminService,
@@ -32,6 +33,7 @@ import { noopStudioArtifactGateway } from '../src/domain/ports/studio-artifact-g
 import { MicroCache } from '../src/infrastructure/cache/micro-cache'
 import type { Env } from '../src/infrastructure/config/env'
 import { createServer } from '../src/interfaces/http/server'
+import { FakeAdultPublicIdentities } from './fakes/adult-public-identities'
 import {
   protocolModerationDecisions,
   protocolModerationTargets,
@@ -83,8 +85,12 @@ export function buildApp(
     deletedAccountIds?: string[]
     /** P1-14: escolha do responsável sobre publicar (dublê do Auth `consent-state`). */
     publicationConsent?: PublicationConsentSource
+    /** Dublê do apelido público adulto do Auth (proposta Família). */
+    adultNicknames?: FakeAdultPublicIdentities
   } = {},
 ) {
+  const adultNicknames = opts.adultNicknames ?? new FakeAdultPublicIdentities()
+  const adultNames = new AdultAuthorNames(adultNicknames)
   const repo = new InMemoryCommunityAdminRepository()
   const threadRepo = new InMemoryThreadRepository()
   threadRepo.scopeForChannel = (id) =>
@@ -140,6 +146,7 @@ export function buildApp(
       consent: opts.publicationConsent,
       // Como na composição real: a licença da Mostra adulta pede a identidade atual da sessão.
       qualifyActor: (actor) => actors.resolve(actor),
+      adultNames,
     })
   const legacyModerationProtocol = new ModerationService(
     threadRepo,
@@ -204,6 +211,7 @@ export function buildApp(
         clock,
         () => randomUUID(),
         members,
+        adultNames,
       ),
       internalToken,
     },
@@ -299,6 +307,7 @@ export function buildApp(
     members,
     access,
     wallRepo,
+    adultNicknames,
   }
 }
 

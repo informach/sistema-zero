@@ -3,6 +3,11 @@ import { randomUUID } from 'node:crypto'
 import { join, resolve } from 'node:path'
 import manifest from '../../../../docs/qa/multiplayer/migration-sources-familia-20261203/manifest.json'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
+import {
+  courses,
+  lessons,
+  modules,
+} from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import { migrate } from '../../../members/tests/drizzle-migrator'
 import { migrationSha, publishedOwnerPrefix } from '../helpers/published-owner-prefix'
 import { createMultiplayerRig } from '../helpers/rig'
@@ -39,6 +44,48 @@ test('Members publicado recebe o delta completo e preserva os dados editoriais e
       values(${itemId},'curso','Curso editorial mantido',${randomUUID()},'Prova descartável')`
     const original =
       await sql`select to_jsonb(item) as payload from members.editorial_items item where id=${itemId}`
+    const courseId = randomUUID(),
+      moduleId = randomUUID(),
+      lessonId = randomUUID(),
+      attachmentId = randomUUID(),
+      userId = randomUUID(),
+      now = new Date()
+    await connection.db.insert(courses).values({
+      id: courseId,
+      slug: `upgrade-${courseId}`,
+      title: 'Curso descartável do ensaio',
+      status: 'published',
+      audience: 'kids',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await connection.db.insert(modules).values({
+      id: moduleId,
+      courseId,
+      title: 'Módulo do ensaio',
+      sortOrder: 0,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await connection.db.insert(lessons).values({
+      id: lessonId,
+      moduleId,
+      courseId,
+      slug: 'material',
+      title: 'Material do ensaio',
+      sortOrder: 0,
+      isPublished: true,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await sql`insert into members.lesson_material_downloads
+      (lesson_id,course_id,attachment_id,user_id,first_at,last_at,downloads)
+      values(${lessonId},${courseId},${attachmentId},${userId},${now},${now},2)`
+    const downloads =
+      () => sql`select to_jsonb(item) as payload from members.lesson_material_downloads item
+      where lesson_id=${lessonId} and attachment_id=${attachmentId} and user_id=${userId}`
+    const originalDownloads = await downloads()
+    expect(originalDownloads).toHaveLength(1)
     await migrate(connection.db, { ...options, migrationsFolder: folder })
     const expected = await Bun.file(join(folder, 'meta/_journal.json')).json()
     const after = await journal()
@@ -53,6 +100,7 @@ test('Members publicado recebe o delta completo e preserva os dados editoriais e
     expect(
       await sql`select to_jsonb(item) as payload from members.editorial_items item where id=${itemId}`,
     ).toEqual(original)
+    expect(await downloads()).toEqual(originalDownloads)
     const [installed] =
       await sql`select to_regclass('members.studio_publication_subject_bindings')::text as name`
     expect(installed?.name).toBe('members.studio_publication_subject_bindings')
@@ -61,6 +109,7 @@ test('Members publicado recebe o delta completo e preserva os dados editoriais e
     expect(financial?.name).toBe('members.financial_entitlement_source_heads')
     await migrate(connection.db, { ...options, migrationsFolder: folder })
     expect(await journal()).toEqual(after)
+    expect(await downloads()).toEqual(originalDownloads)
     expect(
       await sql`select to_jsonb(item) as payload from members.editorial_items item where id=${itemId}`,
     ).toEqual(original)

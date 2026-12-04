@@ -133,7 +133,9 @@ test('moderação adulta envia recado e limpeza ao contexto adulto, sem premiar 
   const userId = randomUUID()
   ctx.members.grantsByUser.set(userId, new Set(['adult-estudio-completo']))
   ctx.members.adultCapabilities.set(userId, ['studio'])
-  ctx.members.adultIdentities.set(userId, { displayName: 'Criador escolhido', publicEnabled: true })
+  ctx.members.adultIdentities.set(userId, { publicEnabled: true })
+  // O nome público do adulto é o apelido do Auth (proposta Família), não o da jornada do Members.
+  ctx.adultNicknames.set(userId, 'Criador escolhido')
   const body = {
     spaceSlug: CREATOR_SHOWCASE_SLUGS.adult,
     title: 'Meu jogo',
@@ -215,4 +217,29 @@ test('disponibilidade da mostra adulta exige HMAC e conta própria', async () =>
   if (!space) throw new Error('Mostra ausente')
   await ctx.repo.updateSpace({ ...space, status: 'archived' })
   expect(await (await ask(userId)).json()).toEqual({ audience: 'adult', available: false })
+})
+
+test('adulto sem apelido não publica na Mostra; a equipe do Members não dá nome', async () => {
+  const ctx = await setup()
+  const userId = randomUUID()
+  ctx.members.grantsByUser.set(userId, new Set(['adult-estudio-completo']))
+  ctx.members.adultCapabilities.set(userId, ['studio'])
+  ctx.members.adultIdentities.set(userId, { publicEnabled: true })
+  ctx.adultNicknames.set(userId, null)
+  const response = await publishStudioRequest(
+    ctx.app,
+    jsonRequest('POST', '/hub/internal/showcase-thread-studio-standalone', {
+      headers: studentHeaders(userId, { 'x-auth-user-name': 'Mariana Souza' }),
+      body: {
+        spaceSlug: CREATOR_SHOWCASE_SLUGS.adult,
+        title: 'Meu jogo',
+        description: 'Um jogo de blocos.',
+        playId: randomUUID(),
+        clientIdempotencyKey: randomUUID(),
+      },
+    }),
+  )
+  expect(response.status).toBe(409)
+  expect(await response.json()).toMatchObject({ error: { code: 'ADULT_NICKNAME_REQUIRED' } })
+  expect(ctx.threadRepo.threads).toHaveLength(0)
 })

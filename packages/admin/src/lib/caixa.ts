@@ -144,6 +144,12 @@ export function buildCaixa(input: {
   absences: readonly TeamAbsenceView[]
   assignments: readonly TeamAssignmentView[]
   now: Date
+  /** Quem saiu do cadastro da equipe: não recebe item (cai no próximo da régua). */
+  inactive?: ReadonlySet<string>
+  /** Obrigatório no BFF produtivo; falha nunca cai na resolução local sem autoridade. */
+  qualifiedOwners?: ReadonlyMap<string, ResolvedTeamOwner>
+  requireQualifiedOwners?: boolean
+  hiddenItems?: ReadonlySet<string>
 }): CaixaView {
   const { now } = input
   const day = saoPauloDayKey(now)
@@ -153,6 +159,7 @@ export function buildCaixa(input: {
   const seen = new Set<string>()
   for (const source of input.sources) {
     for (const raw of source.items) {
+      if (input.hiddenItems?.has(raw.key)) continue
       if (seen.has(raw.key)) continue
       seen.add(raw.key)
       const queue = queueOf.get(raw.queue)
@@ -166,13 +173,18 @@ export function buildCaixa(input: {
         queueLabel: TEAM_QUEUE_LABELS[raw.queue],
         deadline: deadline.toISOString(),
         deadlineState: teamDeadlineState(deadline, now),
-        owner: resolveTeamOwner({
-          queue: { owner: queue?.owner ?? null, substitute: queue?.substitute ?? null },
-          absences: input.absences,
-          day,
-          assignment: assignmentOf.get(raw.key) ?? null,
-          openedAt,
-        }),
+        owner:
+          input.qualifiedOwners?.get(raw.key) ??
+          (input.requireQualifiedOwners
+            ? { person: null, reason: 'unavailable', absent: null }
+            : resolveTeamOwner({
+                queue: { owner: queue?.owner ?? null, substitute: queue?.substitute ?? null },
+                absences: input.absences,
+                day,
+                assignment: assignmentOf.get(raw.key) ?? null,
+                openedAt,
+                inactive: input.inactive,
+              })),
       })
     }
   }
@@ -226,7 +238,7 @@ export function filterCaixa(
   return items.filter((item) => {
     if (filters.queue !== 'tudo' && item.queue !== filters.queue) return false
     if (filters.owner === 'meus' && item.owner.person?.userId !== currentUserId) return false
-    if (filters.owner === 'sem_dono' && item.owner.person !== null) return false
+    if (filters.owner === 'sem_dono' && item.owner.reason !== 'sem_dono') return false
     if (filters.audience !== 'tudo' && item.audience && item.audience !== filters.audience)
       return false
     if (filters.deadline === 'todos') return true
@@ -238,6 +250,7 @@ export function filterCaixa(
 
 /** Como a tela diz quem cuida do item. */
 export function ownerLabel(owner: ResolvedTeamOwner): string {
+  if (owner.reason === 'unavailable') return 'Responsável não conferido'
   if (!owner.person) return owner.absent ? `Sem dono (${owner.absent.name} fora)` : 'Sem dono'
   if (owner.reason === 'cobertura' && owner.absent)
     return `${owner.person.name}, cobrindo ${owner.absent.name}`

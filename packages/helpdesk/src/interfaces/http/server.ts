@@ -16,6 +16,7 @@ import { type OAuthRoutesDeps, oauthRoutes } from './routes/oauth.routes'
 import { protectedHubReportsRoutes } from './routes/protected-hub-reports.routes'
 import { type SettingsRoutesDeps, settingsRoutes } from './routes/settings.routes'
 import { type TeamRoutesDeps, teamRoutes } from './routes/team.routes'
+import { teamOwnHoursRoutes } from './routes/team-own-hours.routes'
 import { type TicketsRoutesDeps, ticketsRoutes } from './routes/tickets.routes'
 
 export interface HttpDeps {
@@ -99,6 +100,7 @@ export function createServer(deps: HttpDeps) {
     )
     .use(kbRoutes(deps.kb))
     .use(settingsRoutes(deps.settings))
+    .use(deps.team ? teamOwnHoursRoutes(deps.team) : new Elysia())
     .use(deps.team ? teamRoutes(deps.team) : new Elysia())
     .use(connectionRoutes(deps.connection))
     .use(oauthRoutes(deps.oauth))

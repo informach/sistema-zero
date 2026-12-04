@@ -5,6 +5,7 @@ import type {
   TeamMemberView,
   TeamPerson,
   TeamQueueView,
+  TeamSettingsView,
 } from '@sistemazero/core/team-operations'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
@@ -33,6 +34,8 @@ import {
   absenceRangeLabel,
   deadlineLabel,
   hoursError,
+  parseRateCents,
+  rateLabel,
   suggestedQueueName,
   teamCapacity,
   todaySaoPaulo,
@@ -84,6 +87,7 @@ export function EquipeClient({ currentUser }: { currentUser: CurrentUser }) {
   const [members, reloadMembers] = useLoad<{ members: TeamMemberView[] }>('/api/team/members')
   const [queues, reloadQueues] = useLoad<{ queues: TeamQueueView[] }>('/api/team/queues')
   const [absences, reloadAbsences] = useLoad<{ absences: TeamAbsenceView[] }>('/api/team/absences')
+  const [settings, reloadSettings] = useLoad<TeamSettingsView>('/api/team/settings')
   const allMembers = members.state === 'ready' ? members.data.members : null
   const activeMembers = allMembers?.filter((member) => member.active) ?? []
 
@@ -122,7 +126,111 @@ export function EquipeClient({ currentUser }: { currentUser: CurrentUser }) {
           reloadQueues()
         }}
       />
+      <SettingsSection
+        settings={settings}
+        admin={admin}
+        onRetry={reloadSettings}
+        onSaved={reloadSettings}
+      />
     </div>
+  )
+}
+
+/**
+ * A cotação do dólar que converte o custo de uso de IA (guardado em dólar) em reais nos
+ * Indicadores (melhoria do admin, Lote 13). A equipe vê; a administração muda.
+ */
+function SettingsSection({
+  settings,
+  admin,
+  onRetry,
+  onSaved,
+}: {
+  settings: Load<TeamSettingsView>
+  admin: boolean
+  onRetry: () => void
+  onSaved: () => void
+}) {
+  const [text, setText] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const current = settings.state === 'ready' ? settings.data : null
+
+  async function save() {
+    const cents = parseRateCents(text)
+    if (cents === null) {
+      setError('Digite um valor entre R$ 1,00 e R$ 50,00, como 5,40.')
+      return
+    }
+    setSaving(true)
+    setError(null)
+    try {
+      await apiSend('/api/team/settings', 'PUT', { usdBrlRateCents: cents })
+      toast.success('Cotação salva.')
+      setText('')
+      onSaved()
+    } catch (err) {
+      setError(message(err))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <Card className="space-y-4 p-5 md:p-6">
+      <div className="space-y-1">
+        <h2 className="font-display text-xl font-bold">Cotação do dólar</h2>
+        <p className="text-[15px] text-muted-foreground">
+          O custo de uso da IA é cobrado em dólar. Esta cotação converte o custo em reais nos
+          Indicadores, para comparar com a referência de R$ 6 por família.
+        </p>
+      </div>
+      {settings.state === 'loading' ? (
+        <Spinner />
+      ) : settings.state === 'error' ? (
+        <LoadError what="a cotação do dólar" onRetry={onRetry} />
+      ) : (
+        <p className="text-[15px]">
+          {current?.usdBrlRateCents ? (
+            <>
+              <span className="font-semibold">{rateLabel(current.usdBrlRateCents)} por US$ 1.</span>{' '}
+              {current.updatedBy && current.updatedAt
+                ? `Mudou ${current.updatedBy.name} em ${new Date(current.updatedAt).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}.`
+                : null}
+            </>
+          ) : (
+            'Ainda sem cotação: o custo em reais não aparece nos Indicadores.'
+          )}
+        </p>
+      )}
+      {admin ? (
+        <form
+          className="flex flex-wrap items-end gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            void save()
+          }}
+        >
+          <Field
+            label="Nova cotação (R$ por US$ 1)"
+            htmlFor="cotacao-dolar"
+            error={error ?? undefined}
+          >
+            <Input
+              id="cotacao-dolar"
+              inputMode="decimal"
+              placeholder="5,40"
+              value={text}
+              disabled={saving || settings.state !== 'ready'}
+              onChange={(event) => setText(event.target.value)}
+            />
+          </Field>
+          <Button type="submit" disabled={saving || !text.trim() || settings.state !== 'ready'}>
+            {saving ? 'Salvando…' : 'Salvar cotação'}
+          </Button>
+        </form>
+      ) : null}
+    </Card>
   )
 }
 
