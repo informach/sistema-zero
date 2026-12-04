@@ -10,7 +10,7 @@ import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/d
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionPlanRegistry } from '../../src/infrastructure/persistence/drizzle/subscription-plan-registry.repository'
 import { DrizzleWebhookInbox } from '../../src/infrastructure/persistence/drizzle/webhook-inbox.repository'
-import { FakePixGateway, silentLogger } from '../fakes/in-memory'
+import { FakePixGateway, observeCurrentCardCharges, silentLogger } from '../fakes/in-memory'
 import { setBillingSource } from '../fakes/subscription-billing-source'
 import { openIsolatedPeriodDatabase } from './isolated-period-database'
 import { prepareTestDatabase } from './test-database'
@@ -38,6 +38,7 @@ describe.skipIf(!url)('Preparação recuperável — PostgreSQL real', () => {
     const subscriptions = new DrizzleSubscriptionRepository(connection.db),
       payments = new DrizzlePaymentRepository(connection.db)
     const gateway = new FakePixGateway()
+    observeCurrentCardCharges(gateway) // Lifecycle fixture: the native observation follows the provider status transition.
     gateway.planIntervals.set('plan-1-inf', 1) // Explicit provider fixture, also when SQL registry already knows the plan.
     gateway.cardStatus = status
     let now = new Date(Date.now() + 10_000)

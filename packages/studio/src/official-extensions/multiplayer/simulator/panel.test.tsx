@@ -61,6 +61,9 @@ function fakeClient() {
       return snapshot
     },
     closed: false,
+    async subscribeConfirmations() {
+      throw new Error('A fixture de layout não fornece confirmações do kernel.')
+    },
     subscribe(next) {
       listener = next
       return () => {

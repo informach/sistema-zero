@@ -1,5 +1,12 @@
-import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
+import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import {
+  canonicalRulesBytes,
+  MULTIPLAYER_LIMITS_V1 as limits,
+  validateRules,
+} from '@sistemazero/core/multiplayer'
+import { createRoomConfirmations, type RoomConfirmationSubscription } from './roomConfirmations'
 import type { RoomRequest, RoomRequestBody, RoomResponse, RoomSnapshot } from './roomProtocol'
+import type { ConfirmationCloseReason } from './types'
 import {
   type LocalActionRequest,
   type LocalRoomConfig,
@@ -26,6 +33,13 @@ export interface LocalRoomClient {
   /** Encerrada por prazo, erro ou `dispose()`. */
   readonly closed: boolean
   subscribe(listener: (snapshot: RoomSnapshot | null) => void): () => void
+  /** Complete recipient confirmations for an execution owner; never expose this to author code. */
+  subscribeConfirmations(
+    slot: number,
+    listener: (snapshot: ConfirmedSnapshot) => void,
+    onClose: (reason: ConfirmationCloseReason) => void,
+    signal?: AbortSignal,
+  ): Promise<RoomConfirmationSubscription>
   join(slot: number): Promise<void>
   leave(slot: number): Promise<void>
   start(): Promise<void>
@@ -52,9 +66,21 @@ export async function openLocalRoom(
   config: LocalRoomConfig,
   options: OpenLocalRoomOptions = {},
 ): Promise<LocalRoomClient> {
+  // Capture all host inputs before the first await; caller mutations cannot retarget an execution.
+  const captured = structuredClone(config)
+  captured.simulationId ??= crypto.randomUUID()
+  const checked = validateRules(captured.rules)
+  if (!checked.ok) throw new LocalRoomError('INVALID_INPUT', 'As regras da sala não conferem.')
+  const rulesDigest = crypto.subtle.digest(
+    'SHA-256',
+    new Uint8Array(canonicalRulesBytes(checked.value)),
+  )
   const worker = (options.createWorker ?? defaultWorker)()
   let nextId = 1
   let closed = false
+  let resetting = 0
+  let disposing = false
+  let confirmations: ReturnType<typeof createRoomConfirmations> | null = null
   let snapshot: RoomSnapshot | null = null
   let stepEpoch = Symbol()
   let stepChain: Promise<void> = Promise.resolve()
@@ -82,6 +108,7 @@ export async function openLocalRoom(
   function close(reason: string, failed: boolean) {
     if (closed) return
     closed = true
+    confirmations?.closeAll(failed ? 'failed' : 'disposed')
     worker.terminate()
     if (failed && snapshot)
       snapshot = {
@@ -102,7 +129,18 @@ export async function openLocalRoom(
     if (!entry) return
     waiting.delete(response.id)
     clearTimeout(entry.timer)
-    if (response.snapshot) snapshot = response.snapshot
+    if (
+      response.snapshot &&
+      (!snapshot || response.snapshot.stats.generation >= snapshot.stats.generation)
+    )
+      snapshot = response.snapshot
+    try {
+      confirmations?.accept(response.confirmations)
+    } catch (error) {
+      entry.reject(error instanceof Error ? error : new Error(String(error)))
+      close('A confirmação recebida do Worker não confere.', true)
+      return
+    }
     publish()
     if (response.ok) entry.resolve(response.value)
     else
@@ -130,7 +168,21 @@ export async function openLocalRoom(
     request(body, ROOM_CONTROL_DEADLINE_MS).then(() => undefined)
 
   try {
-    await request({ method: 'open', config }, ROOM_SETUP_DEADLINE_MS)
+    await request({ method: 'open', config: captured }, ROOM_SETUP_DEADLINE_MS)
+    const rulesHash = Array.from(new Uint8Array(await rulesDigest), (byte) =>
+      byte.toString(16).padStart(2, '0'),
+    ).join('')
+    confirmations = createRoomConfirmations({
+      rules: checked.value,
+      identity: {
+        simulationId: captured.simulationId,
+        kernelHash: captured.kernel.hash,
+        rulesHash,
+      },
+      generation: () => snapshot?.stats.generation ?? null,
+      available: () => !closed && !disposing && resetting === 0,
+      request: control,
+    })
   } catch (error) {
     // Sala que não abriu não deixa Worker para trás.
     close('A sala de teste não abriu.', false)
@@ -150,6 +202,8 @@ export async function openLocalRoom(
         listeners.delete(listener)
       }
     },
+    subscribeConfirmations: (slot, listener, onClose, signal) =>
+      confirmations!.subscribe(slot, listener, onClose, signal),
     join: (slot) => control({ method: 'join', slot }),
     leave: (slot) => control({ method: 'leave', slot }),
     start: () => request({ method: 'start' }, ROOM_SETUP_DEADLINE_MS).then(() => undefined),
@@ -180,11 +234,19 @@ export async function openLocalRoom(
     resume: () => control({ method: 'resume' }),
     reset() {
       stepEpoch = Symbol()
-      return request({ method: 'reset' }, ROOM_SETUP_DEADLINE_MS).then(() => undefined)
+      resetting++
+      confirmations?.closeAll('replaced')
+      return request({ method: 'reset' }, ROOM_SETUP_DEADLINE_MS)
+        .then(() => undefined)
+        .finally(() => {
+          resetting--
+        })
     },
     async dispose() {
       if (closed) return
       stepEpoch = Symbol()
+      disposing = true
+      confirmations?.closeAll('disposed')
       try {
         await control({ method: 'dispose' })
       } catch {

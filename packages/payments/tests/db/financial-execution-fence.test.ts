@@ -83,8 +83,9 @@ describe.skipIf(!url)('execução financeira cercada no PostgreSQL real', () => 
   test('provedor de teste cria, resposta perde-se e TTL/cleanup não autorizam segunda criação', async () => {
     const gateway = new LostProviderResponse()
     // Real application and SQL execution ledger; only provider and aggregate storage are doubles.
+    const payments = new InMemoryPaymentRepository()
     const service = new ProcessPaymentService(
-      new InMemoryPaymentRepository(),
+      payments,
       gateway,
       store,
       {
@@ -104,12 +105,16 @@ describe.skipIf(!url)('execução financeira cercada no PostgreSQL real', () => 
         amountInCents: 1000,
         method: 'PIX',
       }
-    expect(await failure(service.execute(command))).toContain('Resposta perdida')
+    const accepted = await service.execute(command)
+    expect(accepted.status).toBe('PENDING')
+    expect((await payments.findById(accepted.id))?.providerCreation?.state).toBe('UNKNOWN')
     expect(gateway.createCalls).toBe(1)
     expect(gateway.createdCount).toBe(1)
     await expire(input)
     await store.cleanupExpired()
-    expect(await failure(service.execute(command))).toContain('operação em andamento')
+    const replay = await service.execute(command)
+    expect(replay.id).toBe(accepted.id)
+    expect((await payments.findById(accepted.id))?.providerCreation?.state).toBe('UNKNOWN')
     expect(gateway.createCalls).toBe(1)
     expect(await failure(service.execute({ ...command, requestHash: 'different' }))).toContain(
       'payload diferente',
@@ -119,8 +124,9 @@ describe.skipIf(!url)('execução financeira cercada no PostgreSQL real', () => 
   test('assinatura criada no provedor de teste também não é repetida depois de perder resposta', async () => {
     const input = identity(),
       gateway = new LostSubscriptionResponse()
+    const subscriptions = new InMemorySubscriptionRepository()
     const service = new CreateSubscriptionService(
-      new InMemorySubscriptionRepository(),
+      subscriptions,
       new InMemoryPaymentRepository(),
       new InMemorySubscriptionPlanRegistry(),
       gateway,
@@ -151,11 +157,14 @@ describe.skipIf(!url)('execução financeira cercada no PostgreSQL real', () => 
         },
       },
     }
-    expect(await failure(service.execute(command))).toContain('Resposta perdida')
+    const accepted = await service.execute(command)
+    expect((await subscriptions.findById(accepted.id))?.providerCreation?.state).toBe('UNKNOWN')
     expect(gateway.subscriptionCreatedCount).toBe(1)
     await expire(input)
     await store.cleanupExpired()
-    expect(await failure(service.execute(command))).toContain('operação em andamento')
+    const replay = await service.execute(command)
+    expect(replay.id).toBe(accepted.id)
+    expect((await subscriptions.findById(accepted.id))?.providerCreation?.state).toBe('UNKNOWN')
     expect(gateway.subscriptionCreatedCount).toBe(1)
   })
 
