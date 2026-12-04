@@ -380,7 +380,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(facts?.annualParent).toBe(term === 'annual')
       const candidates = await store.candidates(order.familyId, new Date('2026-12-15T12:00:00Z'))
       const candidate = candidates.find((c) => c.componentId === extra.id)
-      expect(candidate?.annualParent).toBe(term === 'annual')
+      if (term === 'annual') expect(candidate?.annualParent).toBe(true)
+      else expect(candidate).toBeUndefined()
       const { earlyExitRole } = await import('../../src/server/family-order/early-exit')
       if (!facts) throw new Error('Fatos ausentes.')
       expect(earlyExitRole(facts.component, facts.fundingKind, facts.annualParent)).toBe(
