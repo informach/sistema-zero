@@ -357,12 +357,9 @@ export class CourseAdminService {
     }
     // Sem item na esteira, nada muda (cursos gravados seguem publicando como sempre).
     const publishing = merged.status === 'published' && existing.status !== 'published'
-    const cleared = publishing
-      ? await this.editorial.assertReady('course', id, { goingLive: true })
-      : null
+    if (publishing) await this.editorial.assertReady('course', id, { goingLive: true })
     const ok = await this.content.updateCourse(merged)
     if (!ok) throw new CourseConflictError()
-    if (cleared) await this.editorial.markPublished(cleared)
     const fresh = await this.courses.findCourseById(id)
     return toCourseView(fresh ?? merged)
   }
@@ -632,10 +629,8 @@ export class LessonAdminService {
       await this.assertNotLastPublished(existing.courseId, id)
     }
     if (fields.isPublished) await this.learning.assertPublishable(id)
-    const cleared =
-      fields.isPublished && !existing.isPublished
-        ? await this.editorial.assertReady('lesson', id, { goingLive: true })
-        : null
+    if (fields.isPublished && !existing.isPublished)
+      await this.editorial.assertReady('lesson', id, { goingLive: true })
     // Publicar ou despublicar muda de quem a criança recebe o desenho de cada vaga de arte (só de
     // aula publicada): passa pela mesma conferência do curso, sob a trava dele.
     const updated =
@@ -645,7 +640,6 @@ export class LessonAdminService {
             guardArtSlots(repository, existing.courseId, () => repository.updateLesson(id, fields)),
           )
     if (!updated) throw new LessonNotFoundError()
-    if (cleared) await this.editorial.markPublished(cleared)
     return toLessonView(updated)
   }
 

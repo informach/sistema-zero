@@ -9,6 +9,7 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -26,6 +27,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Dúvidas das aulas no PostgreSQL real
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
     repository = new DrizzleLessonQuestionRepository(database.connection.db, () => now)
+    await activateEmptyConversationSourceFixture(database.connection.db, () => new Date())
   }, 120_000)
   afterAll(async () => {
     await database?.close()
@@ -148,8 +150,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('Dúvidas das aulas no PostgreSQL real
       (item) => item.lessonId === lessonId,
     )
     expect(lesson).toMatchObject({ total: 2, open: 2, lessonTitle: 'O laço de repetição' })
-    const questions = await repository.questions(lessonId, since)
-    expect(questions.map((q) => [q.videoSecond, q.answered, q.sectionTitle])).toEqual([
+    const questions = await repository.questions(lessonId, since, { after: null, limit: 100 })
+    expect(questions.items.map((q) => [q.videoSecond, q.answered, q.sectionTitle])).toEqual([
       [185, true, 'Repetir sem cansar'],
       [201, true, 'Repetir sem cansar'],
     ])
@@ -196,7 +198,24 @@ describe.skipIf(!accessRightsDatabaseUrl)('Dúvidas das aulas no PostgreSQL real
       now,
     )
     expect(await repository.linkItem(groupId ?? '', item.id, now)).toBe(true)
-    expect(await repository.linkItem(groupId ?? '', item.id, now)).toBe(false)
+    // Repeating the same binding is a successful confirmation, as the port specifies.
+    expect(await repository.linkItem(groupId ?? '', item.id, now)).toBe(true)
+    const other = await new DrizzleEditorialRepository(db).create(
+      {
+        kind: 'correcao',
+        title: 'Outro item',
+        audience: 'adult',
+        target: null,
+        author: null,
+        reviewer: null,
+        dueOn: null,
+        origin: null,
+        notes: null,
+      },
+      julio,
+      now,
+    )
+    expect(await repository.linkItem(groupId ?? '', other.id, now)).toBe(false)
     expect((await repository.group(groupId ?? ''))?.editorialItemId).toBe(item.id)
   })
 })

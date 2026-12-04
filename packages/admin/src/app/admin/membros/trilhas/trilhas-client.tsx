@@ -18,7 +18,12 @@ import { usePlatform } from '@/components/admin/platform-provider'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { CursosTabs } from '@/components/admin/section-tabs'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
-import { type TrackCourseOption, trackPreview, trackStatsLine } from '@/lib/editorial-tracks'
+import {
+  loadTrackCourseOptions,
+  type TrackCourseOption,
+  trackPreview,
+  trackStatsLine,
+} from '@/lib/editorial-tracks'
 import { PLATFORM_LABELS } from '@/lib/platform'
 import type { CourseView } from '@/lib/types'
 import { canWriteRole } from '@/lib/types'
@@ -35,36 +40,22 @@ const STATUS_LABELS: Record<TrackCourseOption['status'], string> = {
   archived: 'Arquivado',
 }
 
-/** Todos os cursos do público, página por página (100 por vez), até o total do Members. */
+/** Cursos técnicos adultos e cursos parentais são opções do mesmo acervo da Família. */
 async function coursesOf(
   audience: 'kids' | 'adult',
   signal: AbortSignal,
 ): Promise<TrackCourseOption[]> {
-  const found: TrackCourseOption[] = []
-  for (let page = 0; page < 20; page += 1) {
-    const data = await apiGet<{ items: CourseView[]; total: number }>(
-      `/api/members/courses?audience=${audience}&limit=100&offset=${page * 100}`,
-      { signal },
-    )
-    found.push(
-      // Oficina ao vivo e curso para pais não entram em trilha (as regras do catálogo).
-      ...data.items
-        .filter(
-          (course) =>
-            (course.modality ?? 'recorded') === 'recorded' &&
-            (course.learner ?? 'child') === 'child',
-        )
-        .map((course) => ({
-          courseId: course.id,
-          title: course.title,
-          status: (['published', 'draft', 'archived'].includes(course.status)
-            ? course.status
-            : 'draft') as TrackCourseOption['status'],
-        })),
-    )
-    if (data.items.length < 100 || found.length >= data.total) break
-  }
-  return found.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
+  return loadTrackCourseOptions(audience, ({ audience: source, learner, limit, offset }) => {
+    const query = new URLSearchParams({
+      audience: source,
+      limit: String(limit),
+      offset: String(offset),
+    })
+    if (learner) query.set('learner', learner)
+    return apiGet<{ items: CourseView[]; total: number }>(`/api/members/courses?${query}`, {
+      signal,
+    })
+  })
 }
 
 /**

@@ -3,14 +3,17 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { familyTitle } from '@/lib/family-format'
+import { canWriteRole } from '@/lib/types'
 import { getFamily, getFamilyOfUser } from '@/server/families'
 import { getSession } from '@/server/session'
+import { GrantWithoutFamily } from './grant-without-family'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * Da conta para a família: abre a ficha da família da conta (titular ou responsável com vínculo
- * ativo). Sem família, diz isso e leva à ficha da conta, sem inventar uma família.
+ * ativo). Sem família, diz isso e leva à ficha da conta, sem inventar uma família; a
+ * administração concede acesso aqui mesmo (a conta anterior às famílias não tem outra ficha).
  */
 export default async function ContaFamiliaPage({
   params,
@@ -62,6 +65,9 @@ export default async function ContaFamiliaPage({
             </li>
           ))}
         </ul>
+      ) : null}
+      {familyIds && familyIds.length === 0 && canWriteRole(session.role) ? (
+        <GrantWithoutFamily userId={userId} />
       ) : null}
       <Link
         href={`/admin/membros/${encodeURIComponent(userId)}`}

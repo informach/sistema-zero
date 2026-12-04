@@ -29,6 +29,7 @@ import {
   CLUBE_KIDS_SLUG,
 } from '../access/access-resolution.service'
 import { ownsGeneralContent, requireHubGeneralActor } from '../access/general-actor'
+import { AdultAuthorNames } from '../adult-author-names'
 import type { CursorPos } from '../cursor'
 import {
   type CommentView,
@@ -92,11 +93,12 @@ export class ThreadService {
     private readonly clock: () => Date,
     private readonly newId: () => string,
     members?: Pick<MembersGateway, 'getPublicProfileIdentities'>,
+    private readonly adultNames: AdultAuthorNames = new AdultAuthorNames(),
   ) {
-    this.identities = new PublicAuthorIdentities(members)
+    this.identities = new PublicAuthorIdentities(members, adultNames)
   }
 
-  private async projectActor(actor: Actor, audience: string) {
+  private async projectActor(actor: Actor, audience: string, authorDisplayName: string) {
     const context = requireHubGeneralActor(actor),
       subject = hubSubjectSnapshot(context)
     return this.identities.one(
@@ -104,7 +106,7 @@ export class ThreadService {
         authorId: actor.userId,
         authorAccountId: subject.creatorAccountSnapshotId,
         authorSubject: subject,
-        authorDisplayName: actor.displayName,
+        authorDisplayName,
         authorPublic: actor.profilePublic,
       },
       audience,
@@ -265,7 +267,9 @@ export class ThreadService {
     }
     const status =
       !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible'
-    const publicAuthor = await this.projectActor(actor, space.audience)
+    // Adulto: o apelido do Auth (sem apelido não publica). Perfil: o nome do cabeçalho.
+    const authorDisplayName = await this.adultNames.forPublication(actor)
+    const publicAuthor = await this.projectActor(actor, space.audience, authorDisplayName)
     const id = this.newId()
     const now = this.clock()
     // O vínculo dos anexos acontece NA MESMA transação da criação (atomicidade).
@@ -278,7 +282,7 @@ export class ThreadService {
       context,
       // Snapshot do nome + flag pública do AUTOR (confiáveis, do gateway) — o nome vira
       // link p/ o perfil público quando os pais liberaram (`profilePublic`).
-      authorDisplayName: actor.displayName,
+      authorDisplayName,
       authorPublic: actor.profilePublic,
       title,
       slug: threadSlug(title, id),
@@ -445,7 +449,9 @@ export class ThreadService {
     const status =
       !actor.privileged && effectiveRequiresApproval(space, channel) ? 'pending' : 'visible'
     // O vínculo dos anexos acontece NA MESMA transação da criação (atomicidade).
-    const publicAuthor = await this.projectActor(actor, space.audience)
+    // Adulto: o apelido do Auth (sem apelido não publica). Perfil: o nome do cabeçalho.
+    const authorDisplayName = await this.adultNames.forPublication(actor)
+    const publicAuthor = await this.projectActor(actor, space.audience, authorDisplayName)
     const comment = await this.threads.createComment({
       id: this.newId(),
       threadId,
@@ -454,7 +460,7 @@ export class ThreadService {
       authorId: actor.userId,
       authorAccountId: hubSubjectSnapshot(context).creatorAccountSnapshotId,
       context,
-      authorDisplayName: actor.displayName,
+      authorDisplayName,
       authorPublic: actor.profilePublic,
       body,
       status,

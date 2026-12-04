@@ -47,6 +47,7 @@ import { studentWallLink, studentWallSegment } from '../../domain/space/institut
 import type { Channel, Space } from '../../domain/space/space'
 import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
 import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
+import { AdultAuthorNames } from '../adult-author-names'
 import { type ThreadView, toThreadView } from '../mappers/thread-views'
 import { PublicAuthorIdentities } from '../public-author-identities'
 import { threadSlug } from '../slug'
@@ -249,14 +250,18 @@ export class ShowcaseService {
        * Mostra adulta `community_gated` recusaria toda publicação.
        */
       qualifyActor?: (actor: Actor) => Promise<Actor>
+      /** Apelido público atual do adulto (Auth): nome da publicação e da leitura. */
+      adultNames?: AdultAuthorNames
     } = {},
   ) {
-    this.identities = new PublicAuthorIdentities(members)
+    this.adultNames = options.adultNames ?? new AdultAuthorNames()
+    this.identities = new PublicAuthorIdentities(members, this.adultNames)
     this.showcaseChannelSlug = options.channelSlug ?? 'parede'
     this.adultWalls = options.adultWalls ?? new Set()
     this.consent = options.consent
     this.qualifyActor = options.qualifyActor
   }
+  private readonly adultNames: AdultAuthorNames
   private readonly showcaseChannelSlug: string
   private readonly adultWalls: ReadonlySet<string>
   private readonly consent: PublicationConsentSource | undefined
@@ -823,7 +828,8 @@ export class ShowcaseService {
     const title = elig.title.trim()
     const body = elig.summary.trim()
     const adultIdentity = elig.audience === 'adult' ? await this.adultCreatorState(actor) : null
-    const displayName = (adultIdentity?.displayName ?? actor.displayName).trim()
+    // Adulto (e equipe sem perfil): o apelido do Auth; perfil: o nome do cabeçalho.
+    const displayName = (await this.adultNames.forPublication(actor)).trim()
     if (!title || title.length > MAX_TITLE) throw new PostingNotAllowedError('Título inválido')
     if (!body || body.length > MAX_BODY) throw new PostingNotAllowedError('Resumo inválido')
     if (!displayName || displayName.length > MAX_DISPLAY_NAME) {
@@ -1042,7 +1048,8 @@ export class ShowcaseService {
     const title = elig.title.trim()
     const body = cmd.description.trim()
     const adultIdentity = elig.audience === 'adult' ? await this.adultCreatorState(actor) : null
-    const displayName = (adultIdentity?.displayName ?? actor.displayName).trim()
+    // Adulto (e equipe sem perfil): o apelido do Auth; perfil: o nome do cabeçalho.
+    const displayName = (await this.adultNames.forPublication(actor)).trim()
     if (!title || title.length > MAX_TITLE) throw new PostingNotAllowedError('Título inválido')
     if (!body || body.length > MAX_STUDIO_DESCRIPTION) {
       throw new PostingNotAllowedError('Descrição inválida')
@@ -1262,7 +1269,8 @@ export class ShowcaseService {
     // Sem aula → título E corpo são da criança (limitados). O nome do autor vem do header.
     const title = cmd.title.trim()
     const body = cmd.description.trim()
-    const displayName = (adultIdentity?.displayName ?? actor.displayName).trim()
+    // Adulto (e equipe sem perfil): o apelido do Auth; perfil: o nome do cabeçalho.
+    const displayName = (await this.adultNames.forPublication(actor)).trim()
     if (!title || title.length > MAX_TITLE) throw new PostingNotAllowedError('Título inválido')
     if (!body || body.length > MAX_STUDIO_DESCRIPTION) {
       throw new PostingNotAllowedError('Descrição inválida')

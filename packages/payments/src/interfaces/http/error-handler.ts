@@ -19,6 +19,9 @@ export type { ErrorEnvelope }
 /** Mapeia o `code` de domínio para o status HTTP apropriado. */
 const DOMAIN_STATUS: Record<string, number> = {
   VALIDATION_ERROR: 400,
+  // Melhoria do admin, Lote 12: contas de teste.
+  METRICS_EXCLUSION_CONFLICT: 409,
+  METRICS_EXCLUSION_NOT_FOUND: 404,
   INVALID_STATE_TRANSITION: 409,
   PAYMENT_NOT_FOUND: 404,
   FINANCIAL_SOURCE_NOT_FOUND: 404,

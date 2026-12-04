@@ -17,6 +17,7 @@ import { ConsentService } from './application/consents/consent.service'
 import { ConsentPolicyService } from './application/consents/consent-policy.service'
 import { DesktopSessionService } from './application/desktop/desktop-session.service'
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
+import { FamilyMembershipService } from './application/family/family-membership.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
 import { GuardianService } from './application/guardians/guardian.service'
@@ -58,6 +59,7 @@ import { ReadStaffAccessRightsAuthorityService } from './application/internal/re
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from './application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
+import { ReadTeamOperationAuthorityService } from './application/internal/read-team-operation-authority.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
 import { LogoutService } from './application/logout/logout.service'
@@ -130,6 +132,7 @@ import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/d
 import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyDirectoryReader } from './infrastructure/persistence/drizzle/family-directory.repository'
+import { DrizzleFamilyMembershipRepository } from './infrastructure/persistence/drizzle/family-membership.repository'
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/drizzle/family-profile-directory.repository'
 import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
@@ -171,6 +174,7 @@ import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/pe
 import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleTeamOperationAuthorityRepository } from './infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
 import { createJoseTokenIssuer } from './infrastructure/security/jose-token-issuer'
@@ -588,6 +592,11 @@ export async function createApplication(env: Env): Promise<Application> {
         () => new Date(),
         () => crypto.randomUUID(),
       ),
+      membership: new FamilyMembershipService(
+        new DrizzleFamilyMembershipRepository(db, () => crypto.randomUUID()),
+        messaging,
+        { familiaUrl: env.COMMUNITY_URL, newId: () => crypto.randomUUID(), logger },
+      ),
     },
     familyProfiles: {
       creation: familyProfileCreation,
@@ -702,6 +711,9 @@ export async function createApplication(env: Env): Promise<Application> {
     familyDirectory: new DrizzleFamilyDirectoryReader(db),
     staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
       new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
+    ),
+    teamOperationAuthority: new ReadTeamOperationAuthorityService(
+      new DrizzleTeamOperationAuthorityRepository(db, () => new Date()),
     ),
     learningEventDeliveryLifecycle: new ReadLearningEventDeliveryLifecycleService(
       new DrizzleLearningEventDeliveryLifecycleRepository(db, () => new Date()),

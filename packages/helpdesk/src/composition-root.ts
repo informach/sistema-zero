@@ -9,6 +9,8 @@ import { OAuthService } from './application/connection/oauth.service'
 import { KbService } from './application/kb/kb.service'
 import { SettingsService } from './application/settings/settings.service'
 import { TeamService } from './application/team/team.service'
+import { TeamHoursService } from './application/team/team-hours.service'
+import { WeeklyReviewService } from './application/team/weekly-review.service'
 import { CustomerTicketService } from './application/tickets/customer-ticket.service'
 import { IngestService } from './application/tickets/ingest.service'
 import { ProtectedHubReportService } from './application/tickets/protected-hub-report.service'
@@ -26,6 +28,7 @@ import { GmailOAuthProvider } from './infrastructure/gateways/google/gmail-oauth
 import { createHubProtectedTargetClient } from './infrastructure/gateways/hub-protected-target.client'
 import { createGatewayMessagingClient } from './infrastructure/gateways/messaging/gateway-messaging-client'
 import { OpenRouterClient } from './infrastructure/gateways/openrouter/openrouter-client'
+import { createTeamAuthorityClient } from './infrastructure/gateways/team-authority.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { pruneAiData } from './infrastructure/persistence/drizzle/ai-retention'
 import { DrizzleAiRunRepository } from './infrastructure/persistence/drizzle/ai-run.repository'
@@ -41,8 +44,10 @@ import { DrizzleProtectedHubReportRepository } from './infrastructure/persistenc
 import { DrizzleReplyDeliveryRepository } from './infrastructure/persistence/drizzle/reply-delivery.repository'
 import { DrizzleSettingsRepository } from './infrastructure/persistence/drizzle/settings.repository'
 import { DrizzleTeamRepository } from './infrastructure/persistence/drizzle/team.repository'
+import { DrizzleTeamHoursRepository } from './infrastructure/persistence/drizzle/team-hours.repository'
 import { DrizzleTicketRepository } from './infrastructure/persistence/drizzle/ticket.repository'
 import { DrizzleTicketIngestionRepository } from './infrastructure/persistence/drizzle/ticket-ingestion.repository'
+import { DrizzleWeeklyReviewRepository } from './infrastructure/persistence/drizzle/weekly-review.repository'
 import { createSecretBox } from './infrastructure/security/secret-box'
 import { AiWorker } from './infrastructure/workers/ai-worker'
 import { AutomationWorker } from './infrastructure/workers/automation-worker'
@@ -65,7 +70,12 @@ export interface Application {
  */
 const RETENTION_ADVISORY_LOCK_KEY = '71130324050607093'
 /** "Passar para" mais antigo que isto sai na retenção (a Caixa já o ignora quando o item reabre). */
-const TEAM_ASSIGNMENT_RETENTION_DAYS = 90
+/**
+ * Quanto tempo uma passagem ("Passar para") fica guardada. A Caixa já ignora a passagem quando o
+ * item reabre; um ano cobre os casos longos (um caso protegido, um projeto parado) sem a tabela
+ * crescer sem fim.
+ */
+const TEAM_ASSIGNMENT_RETENTION_DAYS = 365
 
 /**
  * Raiz de composição (injeção de dependências). ÚNICO lugar que instancia
@@ -302,7 +312,18 @@ export function createApplication(env: Env): Application {
   }
 
   const teamRepo = new DrizzleTeamRepository(db)
-  const teamService = new TeamService(teamRepo, now, idGen)
+  const teamService = new TeamService(
+    teamRepo,
+    now,
+    idGen,
+    createTeamAuthorityClient({ gatewayUrl: env.GATEWAY_URL, secret: env.HELPDESK_HMAC_SECRET }),
+  )
+  const weeklyReviewService = new WeeklyReviewService(
+    new DrizzleWeeklyReviewRepository(db),
+    teamRepo,
+    now,
+    idGen,
+  )
 
   const server = createServer({
     protectedHubReports: {
@@ -348,6 +369,8 @@ export function createApplication(env: Env): Application {
     },
     team: {
       team: teamService,
+      weekly: weeklyReviewService,
+      hours: new TeamHoursService(new DrizzleTeamHoursRepository(db), teamRepo, now),
       internalToken: env.INTERNAL_API_TOKEN,
       requireStaffEnabled: env.REQUIRE_STAFF,
     },
@@ -388,7 +411,7 @@ export function createApplication(env: Env): Application {
       `
       await pruneAiData(gate, retentionNow, env.AI_RUN_RETENTION_DAYS)
       // "Passar para" de itens antigos: a Caixa já ignora a passagem quando o item reabre; o que
-      // passou de 90 dias sai, para a tabela não crescer sem fim.
+      // passou de um ano sai, para a tabela não crescer sem fim.
       const assignmentsBefore = new Date(
         retentionNow.getTime() - TEAM_ASSIGNMENT_RETENTION_DAYS * 24 * 60 * 60_000,
       ).toISOString()

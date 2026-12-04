@@ -1,6 +1,6 @@
 {
-  "id": "123ee545-54b2-4df1-874e-9384b2571ab8",
-  "prevId": "225068ed-7303-439e-b114-a9412623c9cf",
+  "id": "eff98464-6d4e-4708-b835-35939918655b",
+  "prevId": "4d7ea924-5ba6-4052-af08-befcb4b85dce",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -20170,6 +20170,113 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.lesson_material_downloads": {
+      "name": "lesson_material_downloads",
+      "schema": "members",
+      "columns": {
+        "lesson_id": {
+          "name": "lesson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attachment_id": {
+          "name": "attachment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "first_at": {
+          "name": "first_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_at": {
+          "name": "last_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "downloads": {
+          "name": "downloads",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "lesson_material_downloads_course_idx": {
+          "name": "lesson_material_downloads_course_idx",
+          "columns": [
+            {
+              "expression": "course_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "lesson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "lesson_material_downloads_lesson_id_lessons_id_fk": {
+          "name": "lesson_material_downloads_lesson_id_lessons_id_fk",
+          "tableFrom": "lesson_material_downloads",
+          "columnsFrom": [
+            "lesson_id"
+          ],
+          "tableTo": "lessons",
+          "schemaTo": "members",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "lesson_material_downloads_lesson_id_attachment_id_user_id_pk": {
+          "name": "lesson_material_downloads_lesson_id_attachment_id_user_id_pk",
+          "columns": [
+            "lesson_id",
+            "attachment_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "lesson_material_downloads_count_check": {
+          "name": "lesson_material_downloads_count_check",
+          "value": "\"members\".\"lesson_material_downloads\".\"downloads\" >= 1"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_navigation": {

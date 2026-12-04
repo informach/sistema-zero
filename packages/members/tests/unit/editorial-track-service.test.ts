@@ -45,6 +45,27 @@ const base = {
 }
 
 describe('trilhas editoriais', () => {
+  test('um curso parental já existente entra na trilha da Família sem mover nem duplicar o curso', async () => {
+    const { repository, service, vilao } = setup()
+    const parents = {
+      id: randomUUID(),
+      title: 'Apoios para os pais',
+      slug: 'apoios-pais',
+      audience: 'kids' as const,
+      learner: 'parents' as const,
+      status: 'published' as const,
+    }
+    repository.courseList.push(parents)
+    const track = await service.create(admin, { ...base, courseIds: [parents.id, vilao.id] })
+    expect(track.courses.map((course) => course.courseId)).toEqual([parents.id, vilao.id])
+    expect(
+      (await service.published('adult')).tracks[0]?.courses.map((course) => course.courseId),
+    ).toEqual([parents.id, vilao.id])
+    await expect(
+      service.create(admin, { ...base, audience: 'kids', courseIds: [parents.id] }),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_INPUT_INVALID' })
+    expect(repository.courseList.find((course) => course.id === parents.id)?.audience).toBe('kids')
+  })
   test('só a administração monta a trilha, e só com cursos do mesmo público', async () => {
     const { service, vilao, cade } = setup()
     await expect(service.create(staff, { ...base, courseIds: [vilao.id] })).rejects.toThrow(
@@ -110,10 +131,13 @@ describe('trilhas editoriais', () => {
     for (let i = 0; i < 10; i += 1)
       repository.starts.set(randomUUID(), new Set([vilao.id, telas.id]))
     const grown = await service.stats(track.id)
-    expect(grown).toMatchObject({ started: 22, continued: 13 })
+    // 22 - 13 revela o grupo de nove que não seguiu: a mesma régua vale para complementos.
+    expect(grown).toMatchObject({ started: null, continued: null })
+    for (let i = 0; i < 10; i += 1) repository.starts.set(randomUUID(), new Set([vilao.id]))
+    expect(await service.stats(track.id)).toMatchObject({ started: 32, continued: 13 })
   })
 
-  test('oficina ao vivo e curso para pais não entram na trilha', async () => {
+  test('oficina ao vivo e curso para pais não entram na trilha infantil', async () => {
     const { repository, service } = setup()
     const oficina = {
       id: randomUUID(),

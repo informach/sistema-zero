@@ -30,6 +30,17 @@ Na publicação da outbox, a dead letter de `entitlement_source.changed` exige r
 
 Lote privado em andamento, sem deploy ou habilitação. Não promover isoladamente. Ver `docs/qa/multiplayer/MP-13-fontes-financeiras.md` e o plano técnico `10-eventos-financeiros.md`.
 
+## Leituras financeiras do Admin (revisão, 04/12/2026)
+
+`ListPaymentsQuery.customerEmail` é igualdade normalizada antes de COUNT/LIMIT; `q` permanece
+busca textual. A ficha da família usa o filtro exato, sem selecionar depois de paginar.
+
+Conversão de avulso respeita consumidor e exclusões tanto na compra quanto na assinatura alvo.
+`usedCredit` só atribui crédito ao curso com a ligação factual da compra à assinatura, validada
+pelos parsers financeiros existentes. Carteira aplicada no pedido não prova qual compra gerou
+seu saldo. Evidência insuficiente retorna null, mostrado como atribuição não qualificada;
+nunca contar aplicação de outro pedido da mesma conta. Este recorte não altera cobranças ou razão.
+
 ## Execução financeira durável, revisão045/001 (01/12/2026)
 
 IdempotencyStore.claimExecution CAS por consumidor/chave/hash/dono/lease válida

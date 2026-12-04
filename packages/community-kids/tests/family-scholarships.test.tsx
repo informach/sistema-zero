@@ -8,7 +8,9 @@ import { act, cleanup, render, waitFor } from '@testing-library/react'
  * mostra motivo ou justificativa.
  */
 mock.module('server-only', () => ({}))
-const { createFamilyScholarshipsRoute } = await import('../src/server/family-scholarships-route')
+const { createFamilyScholarshipsRoute } = await import(
+  '@sistemazero/member-shell/routes/family-scholarships'
+)
 const { FamilyScholarships, scholarshipCovers } = await import(
   '../src/app/pais/conta/_components/family-scholarships'
 )
@@ -24,7 +26,11 @@ const item = {
   period: { index: 1, startsAt: '2027-01-10T15:00:00.000Z', endsAt: '2027-07-10T15:00:00.000Z' },
   renewable: true,
 }
-const parent = { status: 'active', kids: { kind: 'parent' } }
+const parent = {
+  id: '22222222-aaaa-4222-8222-222222222222',
+  status: 'active',
+  kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+}
 const context = (id: string = FAMILY) => ({ params: Promise.resolve({ id }) })
 
 function route(user: unknown, reply: { status: number; body: unknown }) {
@@ -156,6 +162,20 @@ describe('P1-09: bolsas da família na área dos pais', () => {
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(target.calls).toEqual([`/members/parents/families/${FAMILY}/scholarships`])
     expect(await response.json()).toEqual({ items: [item] })
+  })
+
+  test('rota: a sessão regular do Família também porta o responsável', async () => {
+    const target = route(
+      { ...parent, kids: undefined, regularSessionId: '44444444-aaaa-4444-8444-444444444444' },
+      { status: 200, body: { items: [item] } },
+    )
+    expect((await target.GET(new Request('http://kids.test/x'), context())).status).toBe(200)
+    const mixed = route(
+      { ...parent, regularSessionId: '44444444-aaaa-4444-8444-444444444444' },
+      { status: 200, body: { items: [] } },
+    )
+    expect((await mixed.GET(new Request('http://kids.test/x'), context())).status).toBe(403)
+    expect(mixed.calls).toEqual([])
   })
 
   test('rota: criança, sessão delegada, família inválida e campo restrito não passam', async () => {

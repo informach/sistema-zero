@@ -460,6 +460,14 @@ const trackCourseIds = z
     message: 'O mesmo curso aparece duas vezes na trilha.',
   })
 
+/** Cursos parentais legados estão no cadastro Kids, mas a trilha deles pertence aos adultos. */
+export function editorialTrackAudience(course: {
+  audience: 'kids' | 'adult'
+  learner?: 'child' | 'parents'
+}): 'kids' | 'adult' {
+  return course.learner === 'parents' ? 'adult' : course.audience
+}
+
 export const editorialTrackCourseViewSchema = z
   .object({
     courseId: uuid,
@@ -578,3 +586,39 @@ export const publishedTrackListSchema = z.object({ tracks: z.array(publishedTrac
 export function trackCount(value: number): number | null {
   return value >= EDITORIAL_TRACK_PRIVACY_FLOOR ? value : null
 }
+
+// ── Papel Professor (melhoria do admin, Lote 16) ─────────────────────────────
+
+/** Só os nomes de quem trabalha no conteúdo (a equipe e os professores), sem dados da conta. */
+export const teachingPeopleSchema = z
+  .object({
+    people: z.array(
+      z
+        .object({
+          userId: z.string().uuid(),
+          name: z.string(),
+          role: z.enum(['superadmin', 'admin', 'staff', 'professor']),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+export type TeachingPeople = z.infer<typeof teachingPeopleSchema>
+
+/** Os cursos em que a pessoa é autora ou revisora ("Meus cursos"). */
+export const teachingCoursesSchema = z
+  .object({
+    courses: z.array(
+      z
+        .object({
+          courseId: z.string().uuid(),
+          title: z.string(),
+          audience: z.enum(['kids', 'adult']),
+          status: z.string(),
+          roles: z.array(z.enum(CONTENT_ROLES)),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+export type TeachingCourses = z.infer<typeof teachingCoursesSchema>

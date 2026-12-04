@@ -198,4 +198,39 @@ describe('dúvidas das aulas', () => {
     expect(first.editorialItemId).toBe(editorialRepository.items[0]!.id)
     expect(second.editorialItemId).toBe(first.editorialItemId)
   })
+  test('agrupar as primeiras 500 não impede chegar à pergunta 501 e ao fim da paginação', async () => {
+    const { service, question } = setup()
+    for (let index = 0; index < 500; index++) question(185)
+    for (let index = 0; index < 5; index++) question(null)
+    const first = await service.detail(lessonId, { limit: 500 })
+    expect(first.questions).toHaveLength(500)
+    if (!first.nextCursor) throw new Error('Missing next page')
+    for (let index = 0; index < 500; index += 100)
+      await service.create(julio, {
+        lessonId,
+        subject: `Grupo ${index}`,
+        messageIds: first.questions.slice(index, index + 100).map((q) => q.messageId),
+      })
+    const reread = await service.detail(lessonId, { limit: 500 })
+    expect(reread.questions.every((q) => q.groupId !== null)).toBe(true)
+    expect(reread.nextCursor).toEqual(first.nextCursor)
+    const next = await service.detail(lessonId, {
+      limit: 500,
+      after: JSON.stringify(first.nextCursor),
+    })
+    expect(next.questions).toHaveLength(5)
+    expect(next.questions.every((q) => q.groupId === null && q.videoSecond === null)).toBe(true)
+    expect(next.nextCursor).toBeNull()
+    expect(next.lesson.open).toBe(5)
+    expect(
+      await service
+        .detail(lessonId, {
+          after: JSON.stringify({ ...first.nextCursor, lessonId: randomUUID() }),
+        })
+        .then(
+          () => null,
+          (error: unknown) => error,
+        ),
+    ).toMatchObject({ code: 'LESSON_QUESTION_INPUT_INVALID' })
+  })
 })

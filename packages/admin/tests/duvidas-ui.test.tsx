@@ -133,6 +133,7 @@ describe('dúvidas das aulas', () => {
       '/api/lesson-questions/lessons': { lessons: [lesson] },
       [`/api/lesson-questions/lessons/${LESSON}`]: {
         lesson,
+        nextCursor: null,
         questions: [question(Q1, 185, null), question(Q2, null, null)],
         groups: [],
       },
@@ -171,6 +172,7 @@ describe('dúvidas das aulas', () => {
       '/api/lesson-questions/lessons': { lessons: [lesson] },
       [`/api/lesson-questions/lessons/${LESSON}`]: {
         lesson,
+        nextCursor: null,
         questions: [question(Q1, 185, GROUP)],
         groups: [
           group({
@@ -190,6 +192,56 @@ describe('dúvidas das aulas', () => {
     expect(text).toContain('O item na Publicação não foi criado.')
     expect(buttonNamed('Criar o item na Publicação').disabled).toBe(false)
     expect(text).toContain('antes: 2 por semana')
+    await act(async () => root.unmount())
+  })
+
+  test('uma página toda agrupada ainda leva às próximas perguntas e permite voltar', async () => {
+    const cursor = {
+        lessonId: LESSON,
+        videoSecond: 185,
+        createdAt: '2026-12-01T12:00:00.000001Z',
+        messageId: Q1,
+      },
+      gets: string[] = []
+    globalThis.fetch = Object.assign(
+      async (input: string | URL | Request) => {
+        const url = String(input instanceof Request ? input.url : input)
+        gets.push(url)
+        let body: unknown
+        if (url.startsWith(`/api/lesson-questions/lessons/${LESSON}`)) {
+          const after = new URL(url, 'http://localhost').searchParams.get('after')
+          body = {
+            lesson,
+            groups: [group()],
+            questions: after ? [question(Q2, null, null)] : [question(Q1, 185, GROUP)],
+            nextCursor: after ? null : cursor,
+          }
+        } else body = { lessons: [lesson] }
+        return Response.json(body)
+      },
+      { preconnect: originalFetch.preconnect },
+    )
+    const { container, root } = await montar(LESSON)
+    expect(container.textContent).toContain('No grupo: Por que o laço repete')
+    const first = container.querySelector(`#pergunta-${Q1}`)
+    if (!(first instanceof HTMLInputElement)) throw new Error('Missing first question')
+    expect(first.disabled).toBe(true)
+    await act(async () => buttonNamed('Próximas perguntas').click())
+    await settle()
+    const second = container.querySelector(`#pergunta-${Q2}`)
+    if (!(second instanceof HTMLInputElement)) throw new Error('Missing next question')
+    expect(second.disabled).toBe(false)
+    expect(buttonNamed('Próximas perguntas').disabled).toBe(true)
+    const request = gets.find((url) => new URL(url, 'http://localhost').searchParams.has('after'))
+    expect(
+      request
+        ? JSON.parse(new URL(request, 'http://localhost').searchParams.get('after') ?? 'null')
+        : null,
+    ).toEqual(cursor)
+    await act(async () => buttonNamed('Perguntas anteriores').click())
+    await settle()
+    expect(container.querySelector(`#pergunta-${Q1}`)).not.toBeNull()
+    expect(buttonNamed('Perguntas anteriores').disabled).toBe(true)
     await act(async () => root.unmount())
   })
 

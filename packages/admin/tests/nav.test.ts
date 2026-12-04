@@ -48,7 +48,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
 
   test('os itens de cada parte, na ordem da proposta', () => {
     expect(NAV_GROUPS.map((g) => g.items.map((i) => i.label))).toEqual([
-      ['Hoje', 'Caixa'],
+      ['Hoje', 'Caixa', 'Revisão da semana', 'Indicadores'],
       ['Famílias'],
       [
         'Publicação',
@@ -298,5 +298,45 @@ describe('nav — conteúdo', () => {
     const hrefs = NAV_GROUPS.flatMap((group) => group.items.map((i) => i.href))
     expect(hrefs.some((href) => href.startsWith('/admin/instituicoes'))).toBe(false)
     expect(sectionForPath('/admin/instituicoes')).toBeNull()
+  })
+})
+
+describe('nav — papel Professor (Lote 16)', () => {
+  test('o menu reduzido: Hoje, Caixa (as dúvidas), Indicadores, Publicação e os cursos dele', async () => {
+    const { visibleGroups } = await import('../src/components/admin/nav')
+    const items = visibleGroups('professor').flatMap((group) =>
+      group.items.map((item) => [item.label, item.href]),
+    )
+    expect(items).toEqual([
+      ['Hoje', '/admin/hoje'],
+      ['Caixa', '/admin/duvidas'],
+      ['Indicadores', '/admin/indicadores'],
+      ['Publicação', '/admin/publicacao'],
+      ['Cursos e trilhas', '/admin/meus-cursos'],
+    ])
+  })
+
+  test('o resto do painel fica fechado para ele (lista de permitidos)', async () => {
+    const { canAccessSection, homeForRole, teachingMayOpen } = await import(
+      '../src/components/admin/nav'
+    )
+    expect(homeForRole('professor')).toBe('/admin/hoje')
+    for (const path of ['/admin/hoje', '/admin/duvidas', '/admin/publicacao', '/admin/meus-cursos'])
+      expect([path, canAccessSection('professor', path)]).toEqual([path, true])
+    for (const path of [
+      '/admin/caixa',
+      '/admin/familias',
+      '/admin/pagamentos/transacoes',
+      '/admin/membros/cursos',
+      '/admin/revisao',
+      '/admin/equipe',
+      '/admin/conjuntos',
+      '/admin/auditoria',
+    ]) {
+      expect([path, canAccessSection('professor', path)]).toEqual([path, false])
+      expect(teachingMayOpen(path)).toBe(false)
+    }
+    // A equipe continua como antes.
+    expect(canAccessSection('staff', '/admin/familias')).toBe(true)
   })
 })

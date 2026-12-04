@@ -6,6 +6,8 @@ import { executeUserDeletion } from './user-deletion'
 
 export interface ListUsersParams {
   q?: string
+  /** E-mail normalizado, por igualdade antes da paginação. */
+  email?: string
   role?: string
   status?: string
   source?: string
@@ -20,6 +22,7 @@ export function listUsers(p: ListUsersParams): Promise<GatewayResponse<Paginated
   return gatewayFetch('/auth/admin/users', {
     query: {
       q: p.q,
+      email: p.email,
       role: p.role,
       status: p.status,
       source: p.source,

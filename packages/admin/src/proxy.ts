@@ -1,5 +1,10 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { canAccessSection, homeForRole, pathIsRoleRestricted } from '@/components/admin/nav'
+import {
+  canAccessSection,
+  homeForRole,
+  pathIsRoleRestricted,
+  teachingMayOpen,
+} from '@/components/admin/nav'
 import { ACCESS_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
 import { isSameOriginRequest, requiresOriginCheck } from '@/lib/csrf'
 import { sessionUserFromToken } from '@/server/session'
@@ -13,9 +18,9 @@ import { sessionUserFromToken } from '@/server/session'
  *  2. **Fast-path de UI:** bloqueia `/admin/*` sem cookie de sessão (a checagem
  *     REAL de assinatura/role acontece no layout do admin via `getSession`).
  *  3. **Gate por SEÇÃO da nav** (`canAccessSection`): quando o path pertence a
- *     uma seção com `roles` (hoje só Auditoria; os grupos ligam quando o papel
- *     `professor` nascer), verifica o papel do access JWT e redireciona o
- *     negado p/ a home da seção dele. É gate de UI — a autorização REAL de
+ *     uma seção com `roles`, ou fica fora das telas do professor (Lote 16: para
+ *     ele o painel é uma lista de permitidos), verifica o papel do access JWT e
+ *     redireciona o negado p/ a home da seção dele. É gate de UI — a autorização REAL de
  *     dados continua no gateway (RBAC por rota).
  *
  * Os **security headers** (XFO/CSP/HSTS/…) NÃO ficam mais aqui — migraram p/
@@ -44,7 +49,12 @@ export async function proxy(req: NextRequest) {
   }
 
   // Gate por seção — a verificação de JWT só roda em path restrito por papel.
-  if (pathname.startsWith('/admin') && pathIsRoleRestricted(pathname)) {
+  // Fora das telas do professor (Lote 16) o papel também decide: para ele o painel é uma lista
+  // de permitidos.
+  if (
+    pathname.startsWith('/admin') &&
+    (pathIsRoleRestricted(pathname) || !teachingMayOpen(pathname))
+  ) {
     const access = req.cookies.get(ACCESS_COOKIE)?.value
     const user = access ? await sessionUserFromToken(access) : null
     if (!user || !canAccessSection(user.role, pathname)) {

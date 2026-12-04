@@ -115,11 +115,15 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         .object({
           audience: z.literal('adult'),
           capabilities: z.array(z.enum(ADULT_CREATOR_CAPABILITIES)),
-          identity: AdultProfilePreferencesSchema.pick({ displayName: true, publicEnabled: true }),
+          // O nome público do adulto é o apelido do Auth; daqui só a escolha de aparecer.
+          identity: AdultProfilePreferencesSchema.pick({ publicEnabled: true }),
         })
         .safeParse(await response.json())
       if (!parsed.success) throw new Error('Contrato de jornada adulta inválido')
-      return { capabilities: parsed.data.capabilities, ...parsed.data.identity }
+      return {
+        capabilities: parsed.data.capabilities,
+        publicEnabled: parsed.data.identity.publicEnabled,
+      }
     },
     async getLiveMuralAccess(userId, accountId) {
       const response = await doFetch(`${base}/members/internal/live/mural-access`, {

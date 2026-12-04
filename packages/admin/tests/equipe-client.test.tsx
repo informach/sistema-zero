@@ -16,8 +16,16 @@ const React = await import('react')
 const { act } = React
 const { createRoot } = await import('react-dom/client')
 const { EquipeClient } = await import('../src/app/admin/equipe/equipe-client')
-const { absenceRangeLabel, dayLabel, deadlineLabel, hoursError, suggestedQueueName, teamCapacity } =
-  await import('../src/lib/team-format')
+const {
+  absenceRangeLabel,
+  dayLabel,
+  deadlineLabel,
+  hoursError,
+  parseRateCents,
+  rateLabel,
+  suggestedQueueName,
+  teamCapacity,
+} = await import('../src/lib/team-format')
 
 const originalFetch = globalThis.fetch
 const HELENA = { userId: '11111111-1111-4111-8111-111111111111', name: 'Helena' }
@@ -74,6 +82,7 @@ const ROUTES: Record<string, unknown> = {
       },
     ],
   },
+  '/api/team/settings': { usdBrlRateCents: 540, updatedBy: HELENA, updatedAt: AT },
 }
 
 function stubFetch(routes: Record<string, unknown>) {
@@ -127,6 +136,8 @@ describe('Equipe e filas', () => {
     expect(text).toContain('Planejado: 56 horas por semana, mais 14 de reserva.')
     expect(enabled(container, 'Mudar').length).toBe(5)
     expect(enabled(container, 'Adicionar pessoa').length).toBe(1)
+    expect(text.replace(/\s/g, ' ')).toContain('R$ 5,40 por US$ 1.')
+    expect(container.querySelector('#cotacao-dolar') !== null).toBe(true)
     expect(container.querySelector('[role="note"]')).toBeNull()
     await act(async () => root.unmount())
   })
@@ -143,6 +154,9 @@ describe('Equipe e filas', () => {
     expect(buttons(container, 'Registrar ausência').length).toBe(1)
     // A ausência é de Júlio: Helena (equipe) não retira a de outra pessoa.
     expect(buttons(container, 'Retirar').length).toBe(0)
+    // A cotação aparece, mas só a administração muda.
+    expect((container.textContent ?? '').replace(/\s/g, ' ')).toContain('R$ 5,40 por US$ 1.')
+    expect(container.querySelector('#cotacao-dolar') === null).toBe(true)
     await act(async () => root.unmount())
   })
 
@@ -163,6 +177,7 @@ describe('Equipe e filas', () => {
     expect(text).toContain('as filas')
     expect(text).toContain('as ausências')
     expect(text).toContain('o cadastro da equipe')
+    expect(text).toContain('a cotação do dólar')
     expect(text).not.toContain('Planejado:')
     // Sem o cadastro, nada de editar fila nem adicionar pessoa (não sobrescreve ninguém).
     expect(enabled(container, 'Adicionar pessoa').length).toBe(0)
@@ -222,5 +237,16 @@ describe('textos de prazo e de datas', () => {
   test('o nome sugerido é o da conta inteiro; e-mail não vira nome', () => {
     expect(suggestedQueueName('Ana Souza')).toBe('Ana Souza')
     expect(suggestedQueueName('joao@empresa.com')).toBe('')
+  })
+
+  test('cotação: o que a pessoa digita vira centavos, só entre R$ 1 e R$ 50', () => {
+    expect(parseRateCents('5,40')).toBe(540)
+    expect(parseRateCents('R$ 5.4')).toBe(540)
+    expect(parseRateCents('12')).toBe(1200)
+    expect(parseRateCents('0,99')).toBeNull()
+    expect(parseRateCents('51')).toBeNull()
+    expect(parseRateCents('5,405')).toBeNull()
+    expect(parseRateCents('abc')).toBeNull()
+    expect(rateLabel(540).replace(/\s/g, ' ')).toBe('R$ 5,40')
   })
 })

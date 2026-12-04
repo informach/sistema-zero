@@ -5,6 +5,7 @@ import {
   sameHubSubject,
 } from '../domain/identity/hub-general-context'
 import type { MembersGateway } from '../domain/ports/members-gateway.port'
+import { type AdultAuthorNames, adultDisplayName } from './adult-author-names'
 
 interface AuthorSnapshot {
   authorSubject?: HubSubjectSnapshot | null
@@ -15,9 +16,15 @@ interface AuthorSnapshot {
   authorPublic: boolean
 }
 
-/** Historical snapshots never authorize publishing a child's private name. */
+/**
+ * Historical snapshots never authorize publishing a child's private name. Adult names come from
+ * the current Auth nickname (Família proposal): an old first-name snapshot never reappears.
+ */
 export class PublicAuthorIdentities {
-  constructor(private readonly members?: Pick<MembersGateway, 'getPublicProfileIdentities'>) {}
+  constructor(
+    private readonly members?: Pick<MembersGateway, 'getPublicProfileIdentities'>,
+    private readonly adults?: AdultAuthorNames,
+  ) {}
 
   async project<T extends AuthorSnapshot>(
     rows: T[],
@@ -50,6 +57,14 @@ export class PublicAuthorIdentities {
         /* Fail closed for identity; the creation remains available. */
       }
     }
+    const adultIds = [
+      ...new Set(
+        qualified
+          .filter((row) => row.authorSubject?.subjectKind === 'adult_account')
+          .map((row) => row.authorId),
+      ),
+    ]
+    const adultNames = (await this.adults?.current(adultIds)) ?? null
     context?.assertCurrent()
     return qualified.map((row) => {
       const identity =
@@ -60,7 +75,9 @@ export class PublicAuthorIdentities {
         ...row,
         authorDisplayName:
           row.authorSubject?.subjectKind === 'adult_account'
-            ? row.authorDisplayName
+            ? adultNames
+              ? adultDisplayName(adultNames.get(row.authorId), row.authorDisplayName)
+              : row.authorDisplayName
             : identity?.publicNickname.trim() || 'Criador(a)',
         authorPublic:
           row.authorSubject?.subjectKind === 'adult_account'

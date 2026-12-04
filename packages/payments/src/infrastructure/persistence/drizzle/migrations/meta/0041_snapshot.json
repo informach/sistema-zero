@@ -1,6 +1,6 @@
 {
-  "id": "9368050a-cd77-4bec-b70e-1198fe40c9af",
-  "prevId": "70aba8db-3bc1-4001-8237-f8286c83e2b4",
+  "id": "242731e2-e5c2-4e00-9ebf-912ecae631a4",
+  "prevId": "f719602b-a7df-4eeb-93f9-99a380f58b5f",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -678,6 +678,121 @@
         "idempotency_execution_phase_check": {
           "name": "idempotency_execution_phase_check",
           "value": "\"payments\".\"idempotency_keys\".\"execution_phase\" is null or \"payments\".\"idempotency_keys\".\"execution_phase\" in ('unstarted', 'started')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "payments.metrics_exclusions": {
+      "name": "metrics_exclusions",
+      "schema": "payments",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "account_user_id": {
+          "name": "account_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "marked_by_user_id": {
+          "name": "marked_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "marked_by_name": {
+          "name": "marked_by_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "marked_at": {
+          "name": "marked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "removed_by_user_id": {
+          "name": "removed_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "removed_at": {
+          "name": "removed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "metrics_exclusions_active_account_uq": {
+          "name": "metrics_exclusions_active_account_uq",
+          "columns": [
+            {
+              "expression": "account_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"payments\".\"metrics_exclusions\".\"removed_at\" is null and \"payments\".\"metrics_exclusions\".\"account_user_id\" is not null",
+          "concurrently": false
+        },
+        "metrics_exclusions_active_email_uq": {
+          "name": "metrics_exclusions_active_email_uq",
+          "columns": [
+            {
+              "expression": "email",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"payments\".\"metrics_exclusions\".\"removed_at\" is null and \"payments\".\"metrics_exclusions\".\"email\" is not null",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "metrics_exclusions_target_check": {
+          "name": "metrics_exclusions_target_check",
+          "value": "(\"payments\".\"metrics_exclusions\".\"account_user_id\" is not null or \"payments\".\"metrics_exclusions\".\"email\" is not null) and (\"payments\".\"metrics_exclusions\".\"email\" is null or \"payments\".\"metrics_exclusions\".\"email\" = lower(\"payments\".\"metrics_exclusions\".\"email\"))"
+        },
+        "metrics_exclusions_reason_check": {
+          "name": "metrics_exclusions_reason_check",
+          "value": "char_length(\"payments\".\"metrics_exclusions\".\"reason\") between 3 and 200"
+        },
+        "metrics_exclusions_removed_check": {
+          "name": "metrics_exclusions_removed_check",
+          "value": "(\"payments\".\"metrics_exclusions\".\"removed_at\" is null) = (\"payments\".\"metrics_exclusions\".\"removed_by_user_id\" is null)"
         }
       },
       "isRLSEnabled": false
@@ -1971,6 +2086,64 @@
         "subscription_cancellation_audit_superseded_check": {
           "name": "subscription_cancellation_audit_superseded_check",
           "value": "((\"payments\".\"subscription_cancellation_audit\".\"superseded_by\" is null and \"payments\".\"subscription_cancellation_audit\".\"superseded_at\" is null) or (\"payments\".\"subscription_cancellation_audit\".\"superseded_by\" is not null and \"payments\".\"subscription_cancellation_audit\".\"superseded_at\" is not null and \"payments\".\"subscription_cancellation_audit\".\"superseded_by\" <> \"payments\".\"subscription_cancellation_audit\".\"id\" and \"payments\".\"subscription_cancellation_audit\".\"superseded_at\" >= \"payments\".\"subscription_cancellation_audit\".\"recorded_at\")) and (\"payments\".\"subscription_cancellation_audit\".\"supersedes_id\" is null or \"payments\".\"subscription_cancellation_audit\".\"supersedes_id\" <> \"payments\".\"subscription_cancellation_audit\".\"id\")"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "payments.subscription_exit_reasons": {
+      "name": "subscription_exit_reasons",
+      "schema": "payments",
+      "columns": {
+        "subscription_id": {
+          "name": "subscription_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "subscription_exit_reasons_subscription_id_subscriptions_id_fk": {
+          "name": "subscription_exit_reasons_subscription_id_subscriptions_id_fk",
+          "tableFrom": "subscription_exit_reasons",
+          "columnsFrom": [
+            "subscription_id"
+          ],
+          "tableTo": "subscriptions",
+          "schemaTo": "payments",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "subscription_exit_reasons_reason_check": {
+          "name": "subscription_exit_reasons_reason_check",
+          "value": "\"payments\".\"subscription_exit_reasons\".\"reason\" in ('preco','pouco_uso','perdeu_interesse','sem_tempo','problema_tecnico','outro')"
         }
       },
       "isRLSEnabled": false

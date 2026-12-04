@@ -52,6 +52,7 @@ export function ticketsRoutes(deps: TicketsRoutesDeps) {
             assignment: query.assignment,
             queue: query.queue,
             q: query.q,
+            requesterEmail: query.requesterEmail,
             limit: query.limit ?? 50,
             cursor: query.cursor,
           }),

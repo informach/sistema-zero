@@ -41,8 +41,14 @@ export function getStudioAuthoringOptions(): Promise<GatewayResponse<StudioAutho
  */
 export function getAiUsageStats(
   month?: string,
+  excludeAccountIds?: readonly string[],
 ): Promise<GatewayResponse<Omit<AiUsageStatsView, 'topAccounts'> & AiUsageStatsRaw>> {
-  return gatewayFetch('/members/admin/ai-usage', { query: { month } })
+  return gatewayFetch('/members/admin/ai-usage', {
+    query: {
+      month,
+      ...(excludeAccountIds?.length ? { excludeAccountIds: excludeAccountIds.join(',') } : {}),
+    },
+  })
 }
 
 /** Cobertura do Mapa de habilidades por curso do público (Famílias e Escolas, lote 6), staff+. */
