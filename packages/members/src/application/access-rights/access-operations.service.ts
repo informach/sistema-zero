@@ -23,7 +23,10 @@ import {
   type LegacyMigrationInput,
   LegacyMigrationInputSchema,
 } from '../../domain/access-rights/legacy-migration'
-import type { AccessRightsOperations } from '../../domain/ports/access-rights-operations.port'
+import type {
+  AccessRightsOperations,
+  FamilyAccessSourcesReader,
+} from '../../domain/ports/access-rights-operations.port'
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 import type { LegacyEntitlementMigration } from '../../domain/ports/legacy-entitlement-migration.port'
 import type { ScholarshipFamilyDirectory } from '../../domain/ports/scholarship-family-directory.port'
@@ -81,6 +84,8 @@ export class AccessOperationsService {
       admin?: StaffAccessRightsAuthority
       legacyMigration?: LegacyEntitlementMigration
       legacyFamilyBridge?: ScholarshipFamilyDirectory
+      /** Ficha da família no admin: de onde vem o acesso da família. */
+      familySources?: FamilyAccessSourcesReader
     },
   ) {}
 
@@ -174,6 +179,13 @@ export class AccessOperationsService {
       },
       this.deps.clock(),
     )
+  }
+
+  /** De onde vem o acesso de uma família (a mesma leitura autorizada do estado do perfil). */
+  familyState(actor: StaffAccessRightsRequest['actor'], familyId: string) {
+    const reader = this.deps.familySources
+    if (!reader) throw new StaffAccessRightsUnavailableError()
+    return this.read(actor, () => reader.familySources(IdentityUuidSchema.parse(familyId)))
   }
 
   profileState(actor: StaffAccessRightsRequest['actor'], profileId: string) {

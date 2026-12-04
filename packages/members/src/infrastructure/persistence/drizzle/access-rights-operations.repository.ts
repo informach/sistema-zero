@@ -12,6 +12,7 @@ import { EntitlementConflictError } from '../../../domain/entitlement/entitlemen
 import type {
   AccessRightsOperations,
   ContinuityCandidate,
+  FamilyAccessSources,
   ManualGrantCommand,
   ManualRevokeCommand,
   ProfileAccessState,
@@ -41,6 +42,9 @@ const ms = (column: unknown) => sql<number>`(extract(epoch from ${column}) * 100
 const iso = (value: Date | null | undefined) => value?.toISOString() ?? null
 
 /** Operação da equipe, continuidade, sombra e inventário. Sem leitura de outro schema. */
+/** Teto de direitos lidos na ficha da família (o mesmo do estado do perfil). */
+const FAMILY_GRANTS_LIMIT = 500
+
 export class DrizzleAccessRightsOperationsRepository implements AccessRightsOperations {
   constructor(
     private readonly db: Database,
@@ -217,6 +221,92 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         return finish(tx, command.operationId, hash, receipt.version, now)
       },
     )
+  }
+
+  /** Fontes com a família como beneficiária, os direitos delas e a vaga de cada criança. */
+  async familySources(familyId: string): Promise<FamilyAccessSources> {
+    const sources = await this.db
+      .select()
+      .from(accessGrantSources)
+      .where(
+        and(
+          eq(accessGrantSources.beneficiaryKind, 'family'),
+          eq(accessGrantSources.beneficiaryId, familyId),
+        ),
+      )
+      .orderBy(desc(accessGrantSources.updatedAt))
+      .limit(200)
+    const keys = sources.map((row) =>
+      and(eq(accessGrants.sourceKind, row.kind), eq(accessGrants.sourceId, row.id)),
+    )
+    const [grants, endings, allocations] = sources.length
+      ? await Promise.all([
+          this.db
+            .select()
+            .from(accessGrants)
+            .where(or(...keys))
+            .orderBy(desc(accessGrants.startsAt))
+            .limit(FAMILY_GRANTS_LIMIT + 1),
+          this.db
+            .select()
+            .from(accessSourceEndings)
+            .where(
+              or(
+                ...sources.map((row) =>
+                  and(
+                    eq(accessSourceEndings.sourceKind, row.kind),
+                    eq(accessSourceEndings.sourceId, row.id),
+                  ),
+                ),
+              ),
+            ),
+          this.db
+            .select()
+            .from(profileAllocations)
+            .where(
+              and(
+                eq(profileAllocations.beneficiaryKind, 'family'),
+                eq(profileAllocations.beneficiaryId, familyId),
+              ),
+            )
+            .orderBy(desc(profileAllocations.startsAt))
+            .limit(200),
+        ])
+      : [[], [], []]
+    return {
+      familyId,
+      truncated: grants.length > FAMILY_GRANTS_LIMIT || sources.length >= 200,
+      sources: sources.map((row) => {
+        const ending = endings.find(
+          (item) => item.sourceKind === row.kind && item.sourceId === row.id,
+        )
+        return {
+          kind: row.kind,
+          id: row.id,
+          version: row.version,
+          state: row.state,
+          profileCapacity: row.profileCapacity,
+          updatedAt: row.updatedAt.toISOString(),
+          ending: ending ? { cause: ending.cause, endedAt: ending.endedAt.toISOString() } : null,
+        }
+      }),
+      grants: grants.slice(0, FAMILY_GRANTS_LIMIT).map((row) => ({
+        id: row.id,
+        source: { kind: row.sourceKind, id: row.sourceId, version: row.sourceVersion },
+        resource: row.resource,
+        actions: row.actions,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: iso(row.endsAt),
+        status: row.status,
+      })),
+      allocations: allocations.map((row) => ({
+        profileId: row.profileId,
+        source: { kind: row.sourceKind, id: row.sourceId },
+        state: row.state,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: iso(row.endsAt),
+      })),
+    }
   }
 
   /** Estado do perfil para a equipe: fontes, concessões, alocações, continuidade e decisões. */

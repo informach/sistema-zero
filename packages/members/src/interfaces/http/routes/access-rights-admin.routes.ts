@@ -60,6 +60,13 @@ export function accessRightsAdminRoutes(deps: {
       requireAdmin(headers, deps.requireAdminEnabled)
     })
     .get(
+      '/families/:familyId',
+      ({ params, headers }) => deps.service.familyState(ownRegularActor(headers), params.familyId),
+      {
+        params: t.Object({ familyId: t.String({ format: 'uuid' }) }),
+      },
+    )
+    .get(
       '/profiles/:profileId',
       ({ params, headers }) =>
         deps.service.profileState(ownRegularActor(headers), params.profileId),

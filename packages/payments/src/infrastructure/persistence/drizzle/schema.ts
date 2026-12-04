@@ -909,6 +909,8 @@ export const creditLedgerEntries = paymentsSchema.table(
       'credit_ledger_application_check',
       sql`(${t.kind} = 'issued') = (${t.applicationId} is null)`,
     ),
+    // A ficha da família lê o razão pela conta, sem o consumidor (melhoria do admin).
+    index('credit_ledger_account_created_idx').on(t.accountId, t.createdAt),
     uniqueIndex('credit_ledger_issue_reference_uq')
       .on(t.consumerId, t.accountId, t.reference)
       .where(sql`${t.kind} = 'issued'`),
@@ -942,6 +944,7 @@ export const creditApplications = paymentsSchema.table(
     check('credit_applications_amount_check', sql`${t.amountCents} > 0`),
     uniqueIndex('credit_applications_operation_uq').on(t.consumerId, t.operationId),
     index('credit_applications_account_idx').on(t.consumerId, t.accountId, t.state),
+    index('credit_applications_account_created_idx').on(t.accountId, t.createdAt),
   ],
 )
 

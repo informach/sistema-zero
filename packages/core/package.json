@@ -54,6 +54,7 @@
     "./consents": "./src/consents/index.ts",
     "./activity-library": "./src/activity-library/index.ts",
     "./family-commerce": "./src/family-commerce/index.ts",
+    "./family-directory": "./src/family-directory/index.ts",
     "./contracts": "./src/contracts/index.ts",
     "./access-rights": "./src/access-rights/index.ts",
     "./scholarships": "./src/scholarships/index.ts",

@@ -27,7 +27,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 3 | Configuração › Equipe e filas | admin | publicado |
 | 4 | Caixa única | admin, gateway | publicado |
 | 5 | Hoje | admin | publicado |
-| 6 | Leituras da família para a equipe | auth, members, payments, gateway | pendente |
+| 6 | Leituras da família para a equipe | auth, members, payments, gateway | publicado |
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | pendente |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | pendente |
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
@@ -57,7 +57,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
 | Members | 0234 | próximos livres a partir de 0235 (Lotes 8, 9, 10, 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
-| Payments | 0035 | próximo livre a partir de 0036 (Lote 12) |
+| Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
 
 Regras:
 - antes de cada `db:generate`, fazer `git fetch` e conferir o journal remoto;
@@ -264,3 +264,42 @@ Equipe e filas. Corrigido.
 
 Provas na máquina: `hoje` 6/6, `caixa-server` 7/7, `equipe-client` 9/9,
 `turma-community-scope`, `nav`.
+
+### Lote 6: leituras da família para a equipe
+
+O que entrou (tudo só leitura, da equipe ativa; cada serviço confere de novo):
+- `@sistemazero/core/family-directory`: o contrato da família vista pela equipe (responsáveis,
+  crianças com a idade em anos, nunca a data de nascimento, e aparelhos).
+- Auth: `GET /auth/admin/families?q=`, `/auth/admin/families/:familyId` e
+  `/auth/admin/users/:id/family`.
+  - A busca acha por nome ou e-mail do responsável ou do titular e por nome ou apelido da
+    criança.
+  - O que é digitado vale como texto literal: `%` e `_` não funcionam como curinga.
+  - A autoridade sobre a família continua nas rotas da P1-02.
+- Members: `GET /members/admin/access-rights/families/:familyId`.
+  - Mostra as fontes com a família como beneficiária, os direitos delas e a vaga de cada criança.
+  - Usa a mesma autoridade atestada do estado do perfil (sessão regular própria).
+  - Avisa quando a lista é cortada.
+- Payments: `GET /payments/admin/credits/accounts/:accountId`, com o disponível por origem (o
+  mesmo cálculo do checkout, descontando reservas), os movimentos e as aplicações. A migration
+  0036 cria os índices por conta.
+- Gateway: `family-directory-routes.ts`.
+
+Revisão (`code-review` high): 2 achados importantes e 5 menores, todos corrigidos.
+- O Auth não subia: `/users/:userId/family` colidia com `/users/:id` no roteador. Agora usa
+  `:id`, e um teste monta as duas rotas juntas.
+- O saldo de crédito mostra o disponível por origem.
+- Entraram os índices por conta.
+- A leitura dos direitos avisa o corte.
+- Os comentários de código voltaram ao lugar.
+- A família de uma conta sai em ordem estável.
+- O titular sem vínculo ativo entra na busca e na ficha.
+
+Provas na máquina:
+- Auth: rotas 5/5 e `typecheck` sem erro.
+- Payments: rota 2/2 e `typecheck` sem erro.
+- Members: rota 5/5.
+- Gateway: `family-directory-routes-config`, `route-registry` e `role-lists`.
+
+O SQL real (Auth `tests/db/family-directory.test.ts`, Payments
+`tests/db/admin-credit-summary.test.ts`) e os tipos do Members ficam com o CI.

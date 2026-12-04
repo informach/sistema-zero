@@ -129,6 +129,7 @@ import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/fa
 import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
+import { DrizzleFamilyDirectoryReader } from './infrastructure/persistence/drizzle/family-directory.repository'
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/drizzle/family-profile-directory.repository'
 import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
@@ -698,6 +699,7 @@ export async function createApplication(env: Env): Promise<Application> {
     staffConversationAuthority: new ReadStaffConversationAuthorityService(
       new DrizzleStaffConversationAuthorityRepository(db, () => new Date()),
     ),
+    familyDirectory: new DrizzleFamilyDirectoryReader(db),
     staffRecipientDirectory: new ReadStaffRecipientDirectoryService(
       new DrizzleStaffRecipientDirectoryRepository(db, () => new Date()),
     ),

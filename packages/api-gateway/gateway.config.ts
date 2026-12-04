@@ -14,6 +14,7 @@ import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-ro
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { familyDirectoryGatewayRoutes } from './src/infrastructure/config/family-directory-routes'
 import {
   adultRemovalAdminGatewayRoutes,
   familyIdentityGatewayRoutes,
@@ -1774,6 +1775,11 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
+    ...familyDirectoryGatewayRoutes({
+      auth: authInternalTransforms,
+      members: membersInternalTransforms,
+      payments: paymentsInternalTransforms,
+    }),
     ...familyOrderGatewayRoutes({
       deliveryToken: process.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
       membersInternalToken: MEMBERS_INTERNAL_TOKEN,
