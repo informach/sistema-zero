@@ -2273,3 +2273,20 @@ Melhoria de retorno antecipado em `.github/workflows/familias-escolas-ui.yml`: o
 Mantidos os gates globais e de igualdade. `78605edd1` teve SQL 9/9 e tipos 5/5 verdes;
 o CI completo da composição ainda precisa passar. Novos avanços de conteúdo foram
 incorporados até `ad94615a6`, sem interseção com esse ajuste.
+
+### Qualificação da coordenação — alcance dos testes por aplicativo (04/12/2026)
+
+O CI de `6d9de2c18` passou tipos, interfaces, 16 auxiliares e baterias de pacotes/Estúdio,
+mas reprovou no antigo alcance Kids: quatro críticos parentais migraram para o Família.
+O RED local foi reproduzido. A implementação única agora fica em
+`scripts/ci/report-test-reachability.ts`, com registros de Kids e Família; resolve `@/` pelo
+aplicativo de origem do arquivo e mantém os 25 críticos (21 Kids, quatro Família).
+Os relatórios reais passaram, sem tratar esse grafo estático como cobertura de linhas.
+
+O arquivo `scripts/ci/report-test-reachability.test.ts` verifica os limites entre aplicativos,
+um crítico ausente e resolução de módulos com ponto/índice. Gate global mantido e antecipado
+também no workflow de interfaces. Scripts dos dois pacotes apontam para a implementação única;
+o script antigo saiu, sem cópia ou wrapper permanente. Não há alteração de recurso de produto,
+licença, migração ou código reservado da Jornada. Integrações externas foram preservadas até
+`fc4ef816b`, cujo merge de main manteve a árvore anterior de staging. Produção não foi alterada
+por esta frente.

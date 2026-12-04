@@ -345,12 +345,12 @@ jobs:
           bun run verify:canvas-export
           bun run verify:grid-export
 
-      # ⚠️ Este portão nunca rodou no CI: ele só era encadeado pelo `test:coverage` do
-      # pacote, e o passo global chama `test`. Ele reprova quando um módulo declarado
-      # crítico sai do grafo de import dos testes — o `bun test` verde não percebe isso.
-      - name: Alcance dos testes do Community Kids
-        working-directory: packages/community-kids
-        run: bun run test:reachability
+      # Portão estático adicional ao bun test. Inclui os módulos parentais transferidos
+      # para o Família: nenhum crítico declarado pode sair do grafo de imports dos testes.
+      - name: Alcance dos módulos críticos de Kids e Família
+        run: |
+          bun --no-env-file test scripts/ci/report-test-reachability.test.ts
+          bun --no-env-file scripts/ci/report-test-reachability.ts
 
       # Valida os 42 manifestos comuns, versionados junto dos roteiros em
       # docs/aulas-interativas/<posto>/<curso>.

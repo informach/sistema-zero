@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Alcance estático dos módulos críticos (04/12/2026)
+
+`bun run test:reachability` usa o verificador único `scripts/ci/report-test-reachability.ts` da
+raiz, no escopo Família. Os críticos parentais que vieram do Kids continuam exigidos nos caminhos
+atuais. O CI confere os dois apps; atualizar o registro ao mover módulos e preservar seus testes.
+O grafo não é cobertura de linhas nem prova de integração com Auth.
+
 ## O pacote mudou de nome (03/12/2026)
 
 Este é o antigo `packages/community` (`@sistemazero/community`), agora o app do **Sistema Zero
