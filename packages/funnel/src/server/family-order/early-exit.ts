@@ -241,12 +241,29 @@ export function createEarlyExits(deps: EarlyExitDeps) {
 
   async function refundLine(record: EarlyExitRecord, line: FamilyEarlyExitLine) {
     if (line.refundState !== 'pending' || !line.paymentId) return record
+    if (!line.orderId || !line.componentId)
+      return store.updateLine(
+        record.operationId,
+        line.sourceId,
+        {
+          refundState: 'needs_review',
+          providerStatus: null,
+          note: 'Componente da devolução não comprovado.',
+        },
+        clock(),
+      )
     try {
       const receipt = await deps.refunds.request({
         paymentId: line.paymentId,
         key: `early-exit:${record.operationId}:${line.sourceId}`,
         amountCents: line.refundCents,
         reason: earlyExitRefundReason(line),
+        attribution: {
+          kind: 'family_component_v1',
+          familyId: record.familyId,
+          orderId: line.orderId,
+          componentId: line.componentId,
+        },
       })
       const refundState = refundStateOf(receipt)
       return store.updateLine(

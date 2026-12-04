@@ -9,6 +9,7 @@ import {
 } from '../family-commerce'
 import { IdentityUuidSchema } from '../identity'
 import { addSaoPauloCalendarMonths } from '../time'
+import { FamilyRefundScopeSchema } from './family-refund-attribution'
 
 /**
  * Pedido familiar com componentes independentes (P1-05). Cada componente leva a própria oferta,
@@ -362,6 +363,7 @@ export const PartialRefundCommandSchema = z.strictObject({
   key: z.string().trim().min(1).max(200),
   amountCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
   reason: z.string().trim().min(1).max(500),
+  attribution: FamilyRefundScopeSchema.optional(),
 })
 export type PartialRefundCommand = z.infer<typeof PartialRefundCommandSchema>
 export const PARTIAL_REFUND_STATES = [

@@ -1,8 +1,49 @@
 import {
+  FAMILY_CASH_ALLOCATION_KEY,
+  FamilyCashAllocationSchema,
+  familyCashAllocationCanonical,
+} from '@sistemazero/core/commerce/family-refund-attribution'
+import {
   isFamilyBaseDelivery,
   type PurchasedOfferSnapshotV2,
 } from '@sistemazero/core/family-commerce'
 import { familyBonusBasisMetadata } from '@sistemazero/core/referrals'
+
+/** Caixa da cobrança única, por componente do snapshot aceito; não é crédito nem preço de hoje. */
+export function familyCashAllocationMetadata(
+  snapshot: PurchasedOfferSnapshotV2,
+  charge: { id: string; componentIds: readonly string[]; amountCents: number },
+  familyId: string,
+): Record<string, string> {
+  const components = charge.componentIds
+    .map((id) => {
+      const component = snapshot.components.find((item) => item.id === id),
+        line = snapshot.pricingQuoteSnapshot.lines.find((item) => item.componentId === id)
+      if (!component || !line) throw new Error('Componente financeiro ausente.')
+      return {
+        componentId: id,
+        offerId: component.sourceOffer.offerId,
+        role: isFamilyBaseDelivery(component.delivery)
+          ? ('base' as const)
+          : component.delivery.kind === 'family_profile_extension'
+            ? ('extra' as const)
+            : ('other' as const),
+        cashCents: line.newMoneyCents,
+      }
+    })
+    .sort((a, b) => a.componentId.localeCompare(b.componentId))
+  const allocation = FamilyCashAllocationSchema.parse({
+    version: 1,
+    familyId,
+    orderId: snapshot.orderId,
+    chargeId: charge.id,
+    chargeKind: 'one_time',
+    components,
+  })
+  if (components.reduce((sum, item) => sum + item.cashCents, 0) !== charge.amountCents)
+    throw new Error('Caixa por componente diverge da cobrança.')
+  return { [FAMILY_CASH_ALLOCATION_KEY]: familyCashAllocationCanonical(allocation) }
+}
 
 /**
  * Proposta Família: a base do bônus do embaixador vai no `metadata` da cobrança que leva o plano

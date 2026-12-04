@@ -1,5 +1,19 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import { PARTIAL_REFUND_UPDATED_EVENT } from '@sistemazero/core/commerce/family-refund-attribution'
 import { DomainEvent } from '../shared/domain-event'
+
+export class PaymentPartialRefundUpdatedEvent extends DomainEvent {
+  readonly eventName = PARTIAL_REFUND_UPDATED_EVENT
+  constructor(
+    aggregateId: string,
+    private readonly data: { consumerId: string; partialRefundId: string },
+  ) {
+    super(aggregateId)
+  }
+  toPayload(): Record<string, unknown> {
+    return { paymentId: this.aggregateId, ...this.data }
+  }
+}
 
 export class PaymentCreatedEvent extends DomainEvent {
   readonly eventName = 'payment.created'

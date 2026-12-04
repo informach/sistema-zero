@@ -619,6 +619,7 @@ export function createApplication(env: Env): Application {
     getAdminSubscription,
     paidOffers: paymentsMyRead,
     familyFundingFacts: new DrizzleFamilyFundingFactsReader(db),
+    referralBonusFacts: new DrizzleReferralBonusFactsReader(db),
     getPaymentsStats,
     getDailyPaymentsStats,
     getSubscriptionStats,
@@ -767,3 +768,4 @@ import { createFamilyPauseReturnSource } from './infrastructure/gateways/family-
 import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'
 import { DrizzleFamilyFundingFactsReader } from './infrastructure/persistence/drizzle/family-funding-facts.repository'
+import { DrizzleReferralBonusFactsReader } from './infrastructure/persistence/drizzle/referral-bonus-facts.repository'

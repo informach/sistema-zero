@@ -1,3 +1,7 @@
+import {
+  type FamilyRefundAttribution,
+  FamilyRefundAttributionSchema,
+} from '@sistemazero/core/commerce/family-refund-attribution'
 import { DomainError, ValidationError } from '../shared/errors'
 
 /**
@@ -18,6 +22,8 @@ export const PARTIAL_REFUND_LIMIT = 20
 export type PartialRefundState = 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED'
 
 export interface PartialRefund {
+  version?: 2
+  attribution?: FamilyRefundAttribution
   id: string
   /** Chave de quem pediu (idempotência): o mesmo pedido nunca devolve duas vezes. */
   key: string
@@ -71,7 +77,7 @@ export function partialRefundTerminal(refund: Pick<PartialRefund, 'state'>): boo
 function readOne(value: unknown): PartialRefund {
   if (
     !record(value) ||
-    Object.keys(value).length !== 15 ||
+    (Object.keys(value).length !== 15 && Object.keys(value).length !== 17) ||
     typeof value.id !== 'string' ||
     !uuid.test(value.id) ||
     !text(value.key) ||
@@ -95,6 +101,13 @@ function readOne(value: unknown): PartialRefund {
   )
     throw new ValidationError('Devolução parcial persistida inválida')
   const state = value.state as PartialRefundState
+  const versioned = Object.keys(value).length === 17
+  if (
+    versioned
+      ? value.version !== 2 || !FamilyRefundAttributionSchema.safeParse(value.attribution).success
+      : 'version' in value || 'attribution' in value
+  )
+    throw new ValidationError('Versão de atribuição da devolução inválida')
   const terminal = state === 'SUCCEEDED' || state === 'REJECTED'
   if (
     terminal !== (value.completedAt !== null) ||
@@ -102,6 +115,9 @@ function readOne(value: unknown): PartialRefund {
   )
     throw new ValidationError('Estado da devolução parcial é incoerente')
   return {
+    ...(versioned
+      ? { version: 2 as const, attribution: FamilyRefundAttributionSchema.parse(value.attribution) }
+      : {}),
     id: value.id,
     key: value.key,
     consumerId: value.consumerId,

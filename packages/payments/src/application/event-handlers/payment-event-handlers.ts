@@ -1,3 +1,4 @@
+import { PARTIAL_REFUND_UPDATED_EVENT } from '@sistemazero/core/commerce/family-refund-attribution'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { EventSubscriber } from '../../domain/ports/event-subscriber.port'
 import type { EventPublisher, OutboxMessage } from '../../domain/ports/outbox.port'
@@ -60,6 +61,22 @@ export function registerPaymentEventHandlers(
   }
 
   publisher
+    .on(PARTIAL_REFUND_UPDATED_EVENT, async (message) => {
+      // Transições/reembolsos diferentes do mesmo pagamento não compartilham a chave.
+      // Resolver TODOS inscritos antes de concluir; falha mantém o outbox republicável.
+      const subscribers = await consumers.findSubscribers(message.eventName)
+      const ownerId =
+        typeof message.payload.consumerId === 'string' ? message.payload.consumerId : null
+      const recipients = new Set(subscribers.map((item) => item.id))
+      if (ownerId) recipients.add(ownerId)
+      for (const consumerId of recipients)
+        await deliveries.enqueue({
+          consumerId,
+          eventName: message.eventName,
+          dedupKey: message.id,
+          payload: message.payload,
+        })
+    })
     .on('payment.paid', async (message) => {
       logger.info('handler.payment_paid', { aggregateId: message.aggregateId })
       await enqueueDelivery(message)

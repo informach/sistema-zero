@@ -36,6 +36,7 @@ import type { RecoveryPolicyService } from '../../application/subscription-recov
 import type { ReviewHistoricalAdmissionService } from '../../application/subscription-recovery/review-historical-admission.service'
 import type { ConsumerRepository } from '../../domain/ports/consumer-repository.port'
 import type { PaidOffersReader } from '../../domain/ports/paid-offers-read.port'
+import type { ReferralBonusFactsReader } from '../../domain/ports/referral-bonus-facts.port'
 import type { FamilyFundingFactsReader } from '../../domain/subscription-pause/family-funding-facts.port'
 import type { Env } from '../../infrastructure/config/env'
 import type { Logger } from '../../infrastructure/logging/logger'
@@ -58,10 +59,12 @@ import { myRoutes } from './routes/my.routes'
 import { partialRefundsRoutes } from './routes/partial-refunds.routes'
 import { paymentsRoutes } from './routes/payments.routes'
 import { recurringAmountRoutes } from './routes/recurring-amount.routes'
+import { referralBonusFactsRoutes } from './routes/referral-bonus-facts.routes'
 import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  referralBonusFacts?: ReferralBonusFactsReader
   familyFundingFacts?: FamilyFundingFactsReader
   /** Melhoria do admin, Lote 12: leituras de negócio e contas de teste. */
   businessMetrics?: BusinessMetricsService
@@ -356,6 +359,20 @@ export function createServer(deps: HttpDeps) {
         getSubscription: deps.getAdminSubscription,
         ...(deps.paidOffers ? { paidOffers: deps.paidOffers } : {}),
         logger: deps.logger,
+      }),
+    )
+    .use(
+      referralBonusFactsRoutes({
+        internalToken: deps.internalToken,
+        auth: {
+          consumers: deps.consumers,
+          logger: deps.logger,
+          trustProxy: deps.env.TRUST_PROXY,
+          trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+        },
+        rateLimiter: deps.rateLimiter,
+        ...(deps.referralBonusFacts ? { reader: deps.referralBonusFacts } : {}),
       }),
     )
     .use(

@@ -1,4 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import {
+  FAMILY_CASH_ALLOCATION_KEY,
+  FamilyCashAllocationSchema,
+} from '@sistemazero/core/commerce/family-refund-attribution'
 import { PartialRefundService } from '../../src/application/partial-refund/partial-refund.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { PartialRefundConflictError } from '../../src/domain/payment/partial-refund'
@@ -6,6 +10,84 @@ import { PaymentAggregate, type PaymentSnapshot } from '../../src/domain/payment
 import { assertRefundMetadataNotSupplied } from '../../src/domain/payment/refund-operation'
 import type { Currency } from '../../src/domain/value-objects/money'
 import { FakePixGateway, InMemoryPaymentRepository, silentLogger } from '../fakes/in-memory'
+
+test('FAM38: caixa por componente, owner real e contexto não podem ser retargetados', async () => {
+  const familyId = crypto.randomUUID(),
+    orderId = crypto.randomUUID(),
+    chargeId = crypto.randomUUID(),
+    baseId = crypto.randomUUID(),
+    extraId = crypto.randomUUID()
+  const allocation = FamilyCashAllocationSchema.parse({
+    version: 1,
+    familyId,
+    orderId,
+    chargeId,
+    chargeKind: 'one_time',
+    components: [
+      { componentId: baseId, offerId: crypto.randomUUID(), role: 'base', cashCents: 319000 },
+      { componentId: extraId, offerId: crypto.randomUUID(), role: 'extra', cashCents: 53900 },
+    ].sort((a, b) => a.componentId.localeCompare(b.componentId)),
+  })
+  const ctx = setup({
+    consumerId: 'financial-owner',
+    metadata: {
+      familyId,
+      familyOrderId: orderId,
+      chargeId,
+      [FAMILY_CASH_ALLOCATION_KEY]: JSON.stringify(allocation),
+    },
+  })
+  await ctx.seed()
+  const command = {
+    paymentId: ctx.id,
+    key: 'component-refund',
+    amountCents: 26950,
+    reason: 'Devolução.',
+    attribution: { kind: 'family_component_v1' as const, familyId, orderId, componentId: extraId },
+  }
+  expect(
+    await failure(ctx.service.request('financial-owner', { ...command, attribution: undefined })),
+  ).toBeInstanceOf(PartialRefundConflictError)
+  expect(
+    await failure(ctx.service.request('financial-owner', { ...command, amountCents: 53901 })),
+  ).toBeInstanceOf(PartialRefundConflictError)
+  expect(
+    await failure(
+      ctx.service.request('financial-owner', {
+        ...command,
+        attribution: { ...command.attribution, orderId: crypto.randomUUID() },
+      }),
+    ),
+  ).toBeInstanceOf(PartialRefundConflictError)
+  expect(ctx.gateway.refundedPix).toHaveLength(0)
+  const accepted = await ctx.service.request('financial-owner', command)
+  expect(accepted.refund.state).toBe('succeeded')
+  expect((await ctx.repo.findById(ctx.id))?.partialRefunds[0]?.attribution).toMatchObject({
+    qualification: 'qualified',
+    componentId: extraId,
+    chargeId,
+  })
+  expect(
+    await failure(
+      ctx.service.request('financial-owner', {
+        ...command,
+        attribution: { ...command.attribution, componentId: baseId },
+      }),
+    ),
+  ).toBeInstanceOf(PartialRefundConflictError)
+  expect(ctx.gateway.refundedPix).toHaveLength(1)
+  const stored = await ctx.repo.findById(ctx.id)
+  if (!stored) throw new Error('Missing source')
+  expect(() =>
+    PaymentAggregate.restore({
+      ...stored.toSnapshot(),
+      metadata: {
+        ...stored.metadata,
+        chargeId: crypto.randomUUID(),
+      },
+    }),
+  ).toThrow(PartialRefundConflictError)
+})
 
 // Proposta Família, "Perfis extras e devolução por componente": a saída antecipada devolve a
 // parte não usada de cada componente; um pagamento do pedido pode levar vários componentes.
@@ -43,6 +125,32 @@ function snapshot(over: Partial<PaymentSnapshot> = {}): PaymentSnapshot {
     ...over,
   }
 }
+
+test('FAM38: parcial liquidada gera evento dedicado, sem fingir estorno integral', () => {
+  const payment = PaymentAggregate.restore(snapshot())
+  const { refund } = payment.requestPartialRefund(
+    {
+      consumerId: payment.consumerId,
+      key: 'fam38-event',
+      amountInCents: 1000n,
+      reason: 'Parte do componente.',
+    },
+    new Date('2026-12-04T12:00:00.000Z'),
+  )
+  payment.observePartialRefund(
+    refund.executionId,
+    'SUCCEEDED',
+    'DEVOLVIDO',
+    new Date('2026-12-04T12:01:00.000Z'),
+  )
+  const events = payment.events.map((event) => event.eventName)
+  expect(events).toEqual(['payment.partial_refund_updated', 'payment.partial_refund_updated'])
+  expect(payment.status).toBe('PAID')
+  expect(
+    payment.observePartialRefund(refund.executionId, 'SUCCEEDED', 'DEVOLVIDO', new Date()),
+  ).toBe(false)
+  expect(payment.events).toHaveLength(2)
+})
 
 function setup(over: Partial<PaymentSnapshot> = {}) {
   const repo = new InMemoryPaymentRepository()

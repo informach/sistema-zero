@@ -49,7 +49,10 @@ import {
   type PaymentsPort,
   type WorkshopQuotes,
 } from './family-order/ports'
-import { familyReferralBasisMetadata } from './family-order/referral-basis'
+import {
+  familyCashAllocationMetadata,
+  familyReferralBasisMetadata,
+} from './family-order/referral-basis'
 import { readOrderSnapshot } from './family-order/snapshot'
 import type { ChargeRow, FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
 
@@ -558,6 +561,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         chargeId: charge.id,
         // Bônus do embaixador proporcional ao dinheiro elegível da base (proposta Família).
         ...(read.ok ? familyReferralBasisMetadata(read.snapshot, charge.componentIds) : {}),
+        ...(read.ok && charge.kind === 'one_time'
+          ? familyCashAllocationMetadata(read.snapshot, charge, detail.order.familyId)
+          : {}),
       }
       const common = {
         idempotencyKey: charge.idempotencyKey,
