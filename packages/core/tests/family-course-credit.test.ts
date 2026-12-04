@@ -8,7 +8,9 @@ import {
   courseCreditOwnerAuthorized,
   type FamilyCourseCreditInput,
   familyCourseCredit,
-  familyCourseCreditCeilingCents,
+  familyCourseCreditCents,
+  familyCourseCreditCoversFirstMonth,
+  familyCourseCreditFitsBase,
 } from '../src/family-commerce'
 
 // Proposta Família, "Regra proposta do crédito": um curso avulso, primeira assinatura, pago e não
@@ -31,7 +33,7 @@ const input = (overrides: Partial<FamilyCourseCreditInput> = {}): FamilyCourseCr
   buyerAccountId: ANA,
   ownerAuthorized: false,
   firstSubscription: true,
-  baseNetCents: 29700,
+  base: { netCents: 29700, recurring: true },
   couponCents: 0,
   couponStackingAllowed: false,
   now: '2026-12-04T12:00:00.000Z',
@@ -50,14 +52,21 @@ describe('crédito do curso avulso', () => {
   })
 
   test('o teto é a base depois do cupom: pode zerar a base, nunca passa dela', () => {
-    expect(familyCourseCredit(input({ baseNetCents: 15000 }))).toMatchObject({
+    expect(
+      familyCourseCredit(input({ base: { netCents: 15000, recurring: false } })),
+    ).toMatchObject({
       ok: true,
       creditCents: 15000,
     })
     expect(
-      familyCourseCredit(input({ source: source({ paidCents: 400000 }), baseNetCents: 319000 })),
+      familyCourseCredit(
+        input({
+          source: source({ paidCents: 400000 }),
+          base: { netCents: 319000, recurring: false },
+        }),
+      ),
     ).toMatchObject({ ok: true, creditCents: 319000 })
-    expect(familyCourseCredit(input({ baseNetCents: 0 }))).toEqual({
+    expect(familyCourseCredit(input({ base: { netCents: 0, recurring: false } }))).toEqual({
       ok: false,
       reason: 'nothing_to_credit',
     })
@@ -76,7 +85,9 @@ describe('crédito do curso avulso', () => {
   })
 
   test('cupom só acumula se a oferta autorizar; o crédito incide sobre a base restante', () => {
-    expect(familyCourseCredit(input({ couponCents: 2970, baseNetCents: 26730 }))).toEqual({
+    expect(
+      familyCourseCredit(input({ couponCents: 2970, base: { netCents: 26730, recurring: true } })),
+    ).toEqual({
       ok: false,
       reason: 'coupon_not_stackable',
     })
@@ -84,7 +95,7 @@ describe('crédito do curso avulso', () => {
       familyCourseCredit(
         input({
           couponCents: 2970,
-          baseNetCents: 26730,
+          base: { netCents: 26730, recurring: true },
           couponStackingAllowed: true,
           source: source({ paidCents: 30000 }),
         }),
@@ -125,7 +136,9 @@ describe('crédito do curso avulso', () => {
   })
 
   test('valor ou data inválidos não inventam crédito', () => {
-    expect(() => familyCourseCredit(input({ baseNetCents: -1 }))).toThrow(RangeError)
+    expect(() => familyCourseCredit(input({ base: { netCents: -1, recurring: true } }))).toThrow(
+      RangeError,
+    )
     expect(() => familyCourseCredit(input({ source: source({ paidCents: 1.5 }) }))).toThrow(
       RangeError,
     )
@@ -198,17 +211,63 @@ describe('contrato funil ↔ Payments do crédito do curso', () => {
   })
 })
 
-describe('teto do crédito pela base (proposta Família)', () => {
-  test('12 meses: o crédito pode zerar a base; mensal: a primeira cobrança fica no mínimo do cartão', () => {
-    expect(familyCourseCreditCeilingCents({ netCents: 319_000, recurring: false })).toBe(319_000)
-    expect(familyCourseCreditCeilingCents({ netCents: 29_700, recurring: true })).toBe(29_400)
-    expect(familyCourseCreditCeilingCents({ netCents: 200, recurring: true })).toBe(0)
+describe('quanto o crédito abate da base (proposta Família)', () => {
+  test('12 meses: o crédito pode zerar a base inteira', () => {
+    const annual = { netCents: 319_000, recurring: false }
+    expect(familyCourseCreditCents(400_000, annual)).toBe(319_000)
+    expect(familyCourseCreditCents(19_700, annual)).toBe(19_700)
+    expect(familyCourseCreditCoversFirstMonth(319_000, annual)).toBe(false)
+  })
+
+  test('mensal: zera a primeira mensalidade inteira, ou deixa ao menos o mínimo do cartão', () => {
+    const monthly = { netCents: 29_700, recurring: true }
     // O exemplo da proposta: curso de R$ 197, primeira mensalidade de R$ 100.
-    const ceiling = familyCourseCreditCeilingCents({ netCents: 29_700, recurring: true })
-    expect(29_700 - Math.min(19_700, ceiling)).toBe(10_000)
-    expect(() => familyCourseCreditCeilingCents({ netCents: -1, recurring: true })).toThrow(
+    expect(familyCourseCreditCents(19_700, monthly)).toBe(19_700)
+    // Curso que cobre a mensalidade: o primeiro mês sai sem cobrança (teto de R$ 297).
+    expect(familyCourseCreditCents(29_700, monthly)).toBe(29_700)
+    expect(familyCourseCreditCents(50_000, monthly)).toBe(29_700)
+    expect(familyCourseCreditCoversFirstMonth(29_700, monthly)).toBe(true)
+    // Quase a mensalidade: a primeira cobrança não fica abaixo de R$ 3, a sobra aparece.
+    expect(familyCourseCreditCents(29_500, monthly)).toBe(29_400)
+    expect(familyCourseCreditCents(29_401, monthly)).toBe(29_400)
+    expect(familyCourseCreditCoversFirstMonth(29_400, monthly)).toBe(false)
+    // Base menor que o mínimo: ou zera, ou não abate nada.
+    expect(familyCourseCreditCents(200, { netCents: 200, recurring: true })).toBe(200)
+    expect(familyCourseCreditCents(150, { netCents: 200, recurring: true })).toBe(0)
+    expect(() => familyCourseCreditCents(-1, monthly)).toThrow(RangeError)
+    expect(() => familyCourseCreditCents(100, { netCents: -1, recurring: true })).toThrow(
       RangeError,
     )
+  })
+
+  test('a mesma régua confere o valor que o pedido traz', () => {
+    const monthly = { netCents: 29_700, recurring: true }
+    for (const [credit, fits] of [
+      [29_700, true],
+      [29_400, true],
+      [19_700, true],
+      [29_500, false],
+      [29_701, false],
+      [0, false],
+    ] as const)
+      expect(familyCourseCreditFitsBase(credit, monthly)).toBe(fits)
+    expect(familyCourseCreditFitsBase(29_500, { netCents: 29_700, recurring: false })).toBe(true)
+  })
+
+  test('a regra inteira devolve o valor pela mesma régua', () => {
+    expect(familyCourseCredit(input({ source: source({ paidCents: 29_700 }) }))).toMatchObject({
+      ok: true,
+      creditCents: 29_700,
+    })
+    expect(familyCourseCredit(input({ source: source({ paidCents: 29_500 }) }))).toMatchObject({
+      ok: true,
+      creditCents: 29_400,
+    })
+    expect(
+      familyCourseCredit(
+        input({ source: source({ paidCents: 150 }), base: { netCents: 200, recurring: true } }),
+      ),
+    ).toEqual({ ok: false, reason: 'nothing_to_credit' })
   })
 })
 

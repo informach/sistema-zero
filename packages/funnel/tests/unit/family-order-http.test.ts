@@ -85,6 +85,7 @@ describe('P1-05: rota interna do pedido familiar', () => {
       paidCents: 19700,
       creditCents: 19700,
       unusedCents: 0,
+      coversFirstMonth: false,
       refusal: null,
     }
     const response = await call('course-credit-options', input, {

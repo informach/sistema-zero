@@ -383,7 +383,7 @@ function coTermProblem(
   if (
     base.licenseId !== coTerm.licenseId ||
     base.licenseVersion !== coTerm.licenseVersion ||
-    base.pricingMode !== component.pricingMode ||
+    familyBaseOfferMode(base) !== component.pricingMode ||
     Date.parse(base.periodStart) !== Date.parse(memory.referenceStart) ||
     Date.parse(base.periodEnd) !== Date.parse(memory.referenceEnd) ||
     Date.parse(memory.componentStart) !== Date.parse(quotedAt)
@@ -401,6 +401,27 @@ function coTermProblem(
 /** Meses do plano de 12 meses que a renovação compra. */
 export const FAMILY_ANNUAL_RENEWAL_MONTHS = 12
 
+/**
+ * A base avulsa vigente é o plano de 12 meses: o período cobre 12 meses civis de São Paulo. A outra
+ * base avulsa é o primeiro mês do mensal financiado inteiro pelo crédito do curso (proposta
+ * Família, "base R$ 0 ativa por benefício sem pagamento fictício"): um mês, sem acordo recorrente,
+ * que não renova com o novo aceite dos 12 meses.
+ */
+export function familyBaseIsAnnual(base: FamilyPlanBase): boolean {
+  if (base.pricingMode !== 'one_time') return false
+  const twelve = addSaoPauloCalendarMonths(new Date(base.periodStart), FAMILY_ANNUAL_RENEWAL_MONTHS)
+  return saoPauloDayKey(new Date(base.periodEnd)) >= saoPauloDayKey(twelve)
+}
+
+/**
+ * Forma de pagamento das ofertas que acompanham a base vigente (a criança extra coterminal): a do
+ * próprio plano. O mês sem cobrança do mensal é do mensal, então recebe a extra mensal, cobrada
+ * pelos dias que faltam do mês e terminando com ele.
+ */
+export function familyBaseOfferMode(base: FamilyPlanBase): 'one_time' | 'subscription' {
+  return familyBaseIsAnnual(base) ? 'one_time' : 'subscription'
+}
+
 export type FamilyAnnualRenewal =
   | Readonly<{ state: 'open'; startsAt: string; endsAt: string }>
   /** `opensOn`: o dia civil de São Paulo (AAAA-MM-DD) em que a renovação abre. */
@@ -414,7 +435,7 @@ export type FamilyAnnualRenewal =
  * nada renova sozinho. Régua única do Catalog (cotar), do Core (validar) e das telas.
  */
 export function familyAnnualRenewal(base: FamilyPlanBase, now: Date | string): FamilyAnnualRenewal {
-  if (base.pricingMode !== 'one_time') return { state: 'not_annual' }
+  if (!familyBaseIsAnnual(base)) return { state: 'not_annual' }
   if (base.renewed !== false) return { state: 'renewed' }
   const nowIso = typeof now === 'string' ? now : now.toISOString()
   const days = contractDaysBetween(nowIso, base.periodEnd)

@@ -15,6 +15,8 @@ import { IdentityUuidSchema } from '../identity'
  * - O valor é o que foi efetivamente pago pelo curso (sem recálculo pelo preço novo), dentro do
  *   prazo original do curso, limitado à base restante depois do cupom (nunca negativa) e nunca às
  *   extras: "a primeira mensalidade sai por R$ 100" com um curso de R$ 197 e uma base de R$ 297.
+ *   Crédito que cobre a mensalidade inteira zera o primeiro mês, sem captura fictícia: o mês vira
+ *   um período de um mês financiado só pelo crédito (`familyCourseCreditCents`).
  * - Uma aquisição gera no máximo um crédito; o Payments reserva com origem identificada e aplica
  *   uma vez. Estorno do avulso invalida o crédito não usado.
  *
@@ -48,8 +50,8 @@ export type FamilyCourseCreditInput = Readonly<{
   ownerAuthorized: boolean
   /** É a primeira assinatura da família (nenhuma base anterior, paga ou zerada). */
   firstSubscription: boolean
-  /** A base cotada depois do cupom, em centavos (o teto; extras ficam de fora). */
-  baseNetCents: number
+  /** A base cotada depois do cupom (extras ficam de fora) e se é a mensal. */
+  base: FamilyCourseCreditBase
   /** Desconto de cupom já aplicado na base (0 sem cupom). */
   couponCents: number
   /** A oferta autoriza explicitamente somar cupom e crédito. */
@@ -78,20 +80,45 @@ function cents(value: number, label: string): number {
   return value
 }
 
+/** A base cotada que recebe o crédito: valor depois do cupom e se é a mensal. */
+export type FamilyCourseCreditBase = Readonly<{ netCents: number; recurring: boolean }>
+
 /**
- * Teto do crédito para a base cotada (o `baseNetCents` da regra). A base de 12 meses é paga de uma
- * vez e o crédito pode zerá-la. No mensal, o crédito reduz só a primeira cobrança, que vai ao
- * cartão e não pode ficar abaixo do mínimo da operadora; enquanto a primeira mensalidade sem
- * cobrança não existe, o teto é a base menos esse mínimo (o mesmo da troca de plano,
- * `PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`: o Payments recusa primeira cobrança abaixo de R$ 3), e a
- * parte não aproveitada aparece antes do aceite. As cobranças seguintes do mensal são sempre o
- * preço cheio.
+ * Quanto do valor pago abate a base (proposta Família, "Crédito elegível pode zerar a primeira base
+ * mensal (teto de R$ 297) ou a base de 12 meses (teto de R$ 3.190)"). Nos 12 meses, até a base
+ * inteira. No mensal, ou o crédito cobre a primeira mensalidade inteira (o mês sai sem cobrança,
+ * financiado só pelo crédito), ou a primeira cobrança vai ao cartão e não fica abaixo do mínimo da
+ * operadora (o mesmo da troca de plano, `PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`: o Payments recusa
+ * primeira cobrança abaixo de R$ 3). Um valor pago que deixaria menos que isso abate só até o
+ * mínimo, e a parte não aproveitada aparece antes do aceite. As cobranças seguintes do mensal são
+ * sempre o preço cheio.
  */
-export function familyCourseCreditCeilingCents(
-  base: Readonly<{ netCents: number; recurring: boolean }>,
-): number {
+export function familyCourseCreditCents(paidCents: number, base: FamilyCourseCreditBase): number {
+  const paid = cents(paidCents, 'Valor pago')
   const net = cents(base.netCents, 'Valor da base')
-  return base.recurring ? Math.max(0, net - PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS) : net
+  const credit = Math.min(paid, net)
+  if (!base.recurring || credit === net) return credit
+  return Math.max(0, Math.min(credit, net - PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS))
+}
+
+/** O crédito cobre a primeira mensalidade inteira: o primeiro mês sai sem cobrança. */
+export function familyCourseCreditCoversFirstMonth(
+  creditCents: number,
+  base: FamilyCourseCreditBase,
+): boolean {
+  const net = cents(base.netCents, 'Valor da base')
+  return base.recurring && net > 0 && cents(creditCents, 'Crédito') === net
+}
+
+/** O valor de crédito cabe na base pela mesma régua de `familyCourseCreditCents`. */
+export function familyCourseCreditFitsBase(
+  creditCents: number,
+  base: FamilyCourseCreditBase,
+): boolean {
+  const credit = cents(creditCents, 'Crédito')
+  const net = cents(base.netCents, 'Valor da base')
+  if (credit === 0 || credit > net) return false
+  return !base.recurring || credit === net || credit <= net - PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS
 }
 
 /**
@@ -130,7 +157,7 @@ export function courseCreditOwnerAuthorized(
 
 export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourseCredit {
   const paid = cents(input.source.paidCents, 'Valor pago')
-  const base = cents(input.baseNetCents, 'Valor da base')
+  cents(input.base.netCents, 'Valor da base')
   const coupon = cents(input.couponCents, 'Cupom')
   const now = Date.parse(typeof input.now === 'string' ? input.now : input.now.toISOString())
   if (!Number.isFinite(now)) throw new RangeError('Instante inválido.')
@@ -153,7 +180,7 @@ export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourse
     return { ok: false, reason: 'not_family_adult' }
   if (input.buyerAccountId !== source.ownerAccountId && !input.ownerAuthorized)
     return { ok: false, reason: 'owner_authorization_required' }
-  const creditCents = Math.min(paid, base)
+  const creditCents = familyCourseCreditCents(paid, input.base)
   if (creditCents === 0) return { ok: false, reason: 'nothing_to_credit' }
   return {
     ok: true,

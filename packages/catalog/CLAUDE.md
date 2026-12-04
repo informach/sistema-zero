@@ -10,6 +10,12 @@ renovação as extras do período atual não contam no teto e as novas não têm
 `buildFamilyQuote` (`family-price-revision.ts`) põe `renewsLicense` na base e limita o `expiresAt`
 ao início do período novo. Teste: "renovação do plano de 12 meses…" em
 `tests/family-pricing-eligibility.test.ts`.
+**Mês zerado pelo crédito do curso (proposta "base R$ 0"):** a base `one_time` que não cobre 12 meses
+civis (`familyBaseIsAnnual` do core) é o primeiro mês do mensal pago só pelo crédito. Com ela
+vigente, qualquer pacote é recusado com a data do fim ("O primeiro mês, pago com o crédito do curso,
+vai até DD/MM/AAAA. A mensalidade pode ser contratada a partir desse dia."), e a criança extra
+coterminal é a mensal (`familyBaseOfferMode`), cobrada pelos dias que faltam do mês. Teste: "mês sem
+cobrança do crédito do curso…".
 
 ## Regras da assinatura conferidas contra a tabela (proposta Família, 04/12/2026)
 
@@ -43,7 +49,7 @@ Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS
   `activeFamilyPlan.base` (`licenseId`, `licenseVersion`, `pricingMode`, período vigente e
   `extraProfiles`, lido pelo Members de `purchase_source_periods`). `familyQuoteIneligibility`
   recusa: plano sem base ("não recebe criança extra por aqui; fale com a equipe": parceria e
-  legado), forma de pagamento diferente da base, período que termina hoje em São Paulo
+  legado), forma de pagamento diferente da base (`familyBaseOfferMode`), período que termina hoje em São Paulo
   (`contractDaysBetween` = 0) e extras da base + carrinho acima do teto. `buildFamilyQuote` aplica
   `prorateByRemainingDays` (referência = preço cheio da linha, período = o da base, entrada =
   `quotedAt`): bruto = cheio, desconto = cheio − cobrado, líquido = cobrado; o componente leva
