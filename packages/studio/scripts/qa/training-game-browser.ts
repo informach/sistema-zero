@@ -62,9 +62,9 @@ try {
       const fits = await page
         .locator('.szt')
         .evaluate((root) => root.scrollWidth <= root.clientWidth + 1)
-      expect(fits, example.name + ': sem corte horizontal').toBe(true)
+      expect(fits, `${example.name}: sem corte horizontal`).toBe(true)
       results.push({
-        scenario: 'Exemplo: ' + example.name,
+        scenario: `Exemplo: ${example.name}`,
         viewport: `${viewport.width}x${viewport.height}`,
       })
       if (example === trainingGameExamples[0])
@@ -103,8 +103,8 @@ try {
     ['vermelho', 'A'],
     ['azul', 'B'],
   ]) {
-    await page.getByRole('button', { name: 'Item ' + item, exact: true }).click()
-    await page.getByRole('button', { name: 'Caixa ' + box, exact: true }).click()
+    await page.getByRole('button', { name: `Item ${item}`, exact: true }).click()
+    await page.getByRole('button', { name: `Caixa ${box}`, exact: true }).click()
   }
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await passed('Caixas por toque')
