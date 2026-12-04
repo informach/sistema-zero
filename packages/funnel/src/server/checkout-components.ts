@@ -19,13 +19,18 @@ import { buildFamilyOrder, stableUuid } from './family-order/build-order'
 import {
   type CourseCreditOption,
   courseCreditOptions,
+  grantCourseCreditAuthorization,
+  type OwnCourseCreditAuthorizations,
+  ownCourseCreditAuthorizations,
   resolveOrderCourseCredit,
+  revokeCourseCreditAuthorization,
 } from './family-order/course-credit'
 import { type UnplannedPaidCycle, unplannedPaidCycles } from './family-order/cycle-attention'
 import { familyOrderDiagnostic as errorText } from './family-order/diagnostics'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
+  type CourseCreditAuthorizations,
   type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
@@ -119,6 +124,22 @@ export const CourseCreditOptionsInputSchema = z.strictObject({
   accountId: uuid,
   /** A base mostrada na tela (só para exibir quanto abate; o pedido confere de novo). */
   baseNetCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+  /** A base mostrada é a mensal (o crédito reduz só a primeira cobrança). */
+  baseRecurring: z.boolean(),
+})
+
+export const CourseCreditAuthorizationsInputSchema = z.strictObject({ accountId: uuid })
+/** O titular (`accountId`, do BFF autenticado) autoriza o outro adulto nesta família. */
+export const GrantCourseCreditAuthorizationInputSchema = z.strictObject({
+  accountId: uuid,
+  familyId: uuid,
+  sourcePaymentId: uuid,
+  granteeAccountId: uuid,
+})
+export const RevokeCourseCreditAuthorizationInputSchema = z.strictObject({
+  accountId: uuid,
+  familyId: uuid,
+  sourcePaymentId: uuid,
 })
 
 export const SelectOrderProfilesInputSchema = z.strictObject({
@@ -180,6 +201,8 @@ export type FamilyOrderDeps = Readonly<{
   payments: PaymentsPort
   credits: CreditsPort
   courseCredits: CourseCreditFacts
+  /** Autorizações do titular de um curso para o outro adulto usar o crédito (proposta Família). */
+  courseCreditAuthorizations: CourseCreditAuthorizations
   members: MembersDelivery
   clock: () => Date
   log: (msg: string, meta?: Record<string, unknown>) => void
@@ -281,6 +304,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
   const creditFacts = {
     family: deps.family,
     courseCredits: deps.courseCredits,
+    authorizations: deps.courseCreditAuthorizations,
     familyHadBase: (familyId: string, exceptOrderId: string | null) =>
       deps.store.familyHadBase(familyId, exceptOrderId),
     clock: deps.clock,
@@ -523,6 +547,15 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         if (!recurringCard) return
         const intervalMonths = chargeInterval(detail, charge)
         if (intervalMonths === null) return
+        // Primeira cobrança reduzida pelo crédito do curso: o Payments confere a reserva iniciada.
+        const courseCredit =
+          charge.firstChargeCents !== null && detail.order.creditApplicationId
+            ? {
+                firstChargeCents: charge.firstChargeCents,
+                courseCreditId: detail.order.creditApplicationId,
+              }
+            : null
+        if (charge.firstChargeCents !== null && !courseCredit) return
         send = () =>
           deps.payments.createSubscription({
             ...common,
@@ -531,6 +564,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             intervalMonths,
             description: 'Sistema Zero — plano da família',
             card: recurringCard,
+            courseCredit,
           })
       } else {
         if (!oneTimeMethod) return
@@ -720,9 +754,40 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           accountId: input.accountId,
           familyId,
           coverage,
-          baseNetCents: input.baseNetCents,
+          base: { netCents: input.baseNetCents, recurring: input.baseRecurring },
         }),
       }
+    },
+
+    /** Cursos avulsos do titular e as autorizações vivas de cada um. */
+    async courseCreditAuthorizations(
+      raw: unknown,
+    ): Promise<{ courses: readonly OwnCourseCreditAuthorizations[] }> {
+      const input = CourseCreditAuthorizationsInputSchema.parse(raw)
+      return { courses: await ownCourseCreditAuthorizations(creditFacts, input) }
+    },
+
+    async authorizeCourseCredit(raw: unknown) {
+      const input = GrantCourseCreditAuthorizationInputSchema.parse(raw)
+      const result = await grantCourseCreditAuthorization(creditFacts, input)
+      if (result.created)
+        deps.log('family_order.course_credit_authorized', {
+          authorizationId: result.authorization.id,
+          familyId: input.familyId,
+          sourcePaymentId: input.sourcePaymentId,
+        })
+      return result
+    },
+
+    async revokeCourseCreditAuthorization(raw: unknown) {
+      const input = RevokeCourseCreditAuthorizationInputSchema.parse(raw)
+      const result = await revokeCourseCreditAuthorization(creditFacts, input)
+      if (result.revoked)
+        deps.log('family_order.course_credit_authorization_revoked', {
+          familyId: input.familyId,
+          sourcePaymentId: input.sourcePaymentId,
+        })
+      return result
     },
 
     async create(rawInput: CreateFamilyOrderInput): Promise<FamilyOrderView> {
@@ -841,15 +906,23 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       if (oneTimeNewMoney > 0 && (!input.payer || !input.oneTimeMethod))
         throw new FamilyOrderValidationError('Escolha como pagar os componentes avulsos.')
       const charges = [
-        ...groups.recurring.map((group) => ({
-          id: stableUuid(orderId, 'charge', 'subscription', group.agreementRef),
-          orderId,
-          kind: 'subscription' as const,
-          agreementRef: group.agreementRef,
-          componentIds: [...group.componentIds],
-          amountCents: group.amountCents,
-          idempotencyKey: `family-order:${orderId}:subscription:${group.agreementRef}`,
-        })),
+        ...groups.recurring.map((group) => {
+          // Mensal com o crédito do curso: só a primeira cobrança sai reduzida.
+          const credit = group.componentIds.reduce(
+            (sum, id) => sum + (lines.get(id)?.creditAppliedCents ?? 0),
+            0,
+          )
+          return {
+            id: stableUuid(orderId, 'charge', 'subscription', group.agreementRef),
+            orderId,
+            kind: 'subscription' as const,
+            agreementRef: group.agreementRef,
+            componentIds: [...group.componentIds],
+            amountCents: group.amountCents,
+            firstChargeCents: credit > 0 ? group.amountCents - credit : null,
+            idempotencyKey: `family-order:${orderId}:subscription:${group.agreementRef}`,
+          }
+        }),
         ...(oneTimeNewMoney > 0
           ? [
               {
@@ -861,6 +934,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
                   .filter((item) => (lines.get(item.componentId)?.newMoneyCents ?? 0) > 0)
                   .map((item) => item.componentId),
                 amountCents: oneTimeNewMoney,
+                firstChargeCents: null,
                 idempotencyKey: `family-order:${orderId}:one-time`,
               },
             ]

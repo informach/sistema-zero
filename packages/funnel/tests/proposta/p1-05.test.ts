@@ -37,6 +37,7 @@ import {
   familyQuote,
   inMemoryCredits,
   MONTHLY_PLAN,
+  memoryCourseCreditAuthorizations,
   PAYER,
   paymentEvents,
   pendingStageDoubles,
@@ -352,6 +353,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       payments: paymentsPort ?? payments.port,
       credits: inMemoryCredits(0).port,
       courseCredits: courseCreditFacts().port,
+      courseCreditAuthorizations: memoryCourseCreditAuthorizations(),
       members: gatewayMembersDelivery(
         createGatewayClient({
           baseUrl: gatewayBase,

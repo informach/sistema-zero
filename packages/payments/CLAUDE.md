@@ -25,6 +25,24 @@ estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggr
   Ausente, PENDING ou FAILED de assinatura recuperável → 503 `COURSE_CREDIT_RELEASE_PENDING`;
   paga → 409. Tempo decorrido não é prova de não execução: nunca liberar pela idade da tentativa.
   Aplicado nunca volta por aqui.
+- **Primeira mensalidade com o crédito** (passo 6): `POST /subscriptions` aceita `courseCreditId`
+  (uuid). `CourseCreditFirstChargeGuard` (`application/create-subscription/course-credit-first-charge.ts`)
+  roda ANTES de qualquer efeito: num pedido da família (`metadata.familyOrderId`), primeira
+  cobrança reduzida sem `planChangeCredit` exige o `courseCreditId` (400); com ele, só o consumidor
+  `funnel`, com `orderId`/`chargeId` na metadata e `firstChargeAmountInCents`. A reserva precisa
+  estar EXECUTING, do mesmo consumidor e pedido, com `{idempotencyKey, chargeId}` desta assinatura
+  entre os alvos, crédito exato (`amountInCents − firstChargeAmountInCents`) e dentro de
+  `COURSE_CREDIT_CHARGE_AUTHORITY_MS` (60 s; o funil despacha logo depois de iniciar) desde
+  o início (`courseCreditAuthorizesCharge`, domínio). Fora disso → 409 `COURSE_CREDIT_CONFLICT`,
+  "Nenhuma cobrança foi feita". A mesma conferência é o `assertAuthority` do
+  `FirstChargeSetupService` (antes de preparar e antes de ativar na Efí). As seguintes cobram o
+  preço cheio (fluxo do cupom na primeira cobrança).
+- **Aplicar/devolver com assinatura**: `CourseCreditService.targetPayment` cai, sem pagamento pela
+  chave do pedido, na assinatura da chave de idempotência (`metadata.familyOrderId` e `chargeId`
+  conferidos, divergência → conflito) e acha a primeira cobrança pela chave sintética
+  `sub:<id>:charge:<chargeId da origem confirmada>`. Teste: `tests/application/course-credit-first-charge.test.ts`.
+- Rollout: **Payments antes de Funnel**. O corpo de `POST /subscriptions` não é estrito: um Payments
+  antigo descartaria o `courseCreditId` e cobraria a primeira mensalidade reduzida sem conferir a reserva.
 - **Estorno do curso**: reserva não usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada
   ou aplicada → `COURSE_CREDIT_IN_USE` (409). A conferência da equipe para estornar curso já usado
   é o incremento seguinte.

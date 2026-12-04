@@ -8,6 +8,7 @@ import type {
   SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import type {
+  CourseCreditAuthorizationFact,
   CourseCreditReceipt,
   CourseCreditReserveCommand,
   CourseCreditSourceFact,
@@ -166,6 +167,11 @@ export interface PaymentsPort {
       payer: PayerData
       card: Readonly<{ token: string; brand: string; last4: string }>
       metadata: Readonly<Record<string, string>>
+      /**
+       * Mensal com o crédito do curso: a primeira cobrança reduzida e a reserva que a financia
+       * (já iniciada com esta cobrança). `amountCents` continua o preço de cada ciclo.
+       */
+      courseCredit: Readonly<{ firstChargeCents: number; courseCreditId: string }> | null
     }>,
   ): Promise<ChargeResult>
   /** Pagamento que o pedido não conhece: `null` = não é de um pedido familiar. */
@@ -196,6 +202,34 @@ export interface CourseCreditFacts {
     accountIds: readonly string[],
     paymentIds: readonly string[],
   ): Promise<readonly CourseCreditSourceFact[]>
+}
+/** Autorização do titular de um curso para o outro adulto (proposta Família). */
+export type CourseCreditAuthorization = CourseCreditAuthorizationFact &
+  Readonly<{ id: string; grantedAt: string }>
+export interface CourseCreditAuthorizations {
+  /** As vivas desta família para estes pagamentos. */
+  live(
+    familyId: string,
+    paymentIds: readonly string[],
+  ): Promise<readonly CourseCreditAuthorization[]>
+  /** As vivas dadas por este titular (até 50, as mais novas primeiro). */
+  ofOwner(ownerAccountId: string): Promise<readonly CourseCreditAuthorization[]>
+  /**
+   * Dá (ou troca o adulto de) a autorização viva da família para o curso. Repetir com o mesmo
+   * adulto devolve a mesma (`created: false`). Viva de outro titular → `FamilyOrderConflictError`.
+   */
+  grant(
+    input: CourseCreditAuthorizationFact & Readonly<{ now: Date }>,
+  ): Promise<Readonly<{ authorization: CourseCreditAuthorization; created: boolean }>>
+  /** Revoga a viva do titular; `false` quando não havia. */
+  revoke(
+    input: Readonly<{
+      familyId: string
+      sourcePaymentId: string
+      ownerAccountId: string
+      now: Date
+    }>,
+  ): Promise<boolean>
 }
 export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>

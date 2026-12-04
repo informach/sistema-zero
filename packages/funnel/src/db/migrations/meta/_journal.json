@@ -232,6 +232,20 @@
       "when": 1796409200330,
       "tag": "0032_aspiring_eddie_brock",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796410607728,
+      "tag": "0033_furry_mathemanic",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796411722684,
+      "tag": "0034_absent_alex_wilder",
+      "breakpoints": true
     }
   ]
 }

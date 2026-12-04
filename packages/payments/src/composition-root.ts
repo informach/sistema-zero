@@ -4,6 +4,7 @@ import {
 } from './application/business-metrics/business-metrics.service'
 import { CancelSubscriptionService } from './application/cancel-subscription/cancel-subscription.service'
 import { CourseCreditService } from './application/course-credit/course-credit.service'
+import { CourseCreditFirstChargeGuard } from './application/create-subscription/course-credit-first-charge'
 import { CreateSubscriptionService } from './application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from './application/create-subscription/plan-change-credit.service'
@@ -288,6 +289,7 @@ export function createApplication(env: Env): Application {
     logger,
     { intervalMs: env.RECONCILE_INTERVAL_MS, batchSize: env.RECONCILE_BATCH_SIZE },
   )
+  const courseCreditLookup = new DrizzleCourseCreditLookup(db)
   const firstChargeSetup = new FirstChargeSetupService(
     subscriptions,
     payments,
@@ -309,6 +311,7 @@ export function createApplication(env: Env): Application {
     logger,
     firstChargeSetup,
     confirmSubscriptionPeriod,
+    new CourseCreditFirstChargeGuard(payments, courseCreditLookup),
   )
   // A leitura por e-mail habilita o cancelamento SELF-SERVICE do
   // assinante (executeForEmail — "minhas assinaturas").
@@ -546,7 +549,7 @@ export function createApplication(env: Env): Application {
     businessMetrics: new BusinessMetricsService(businessMetricsRepository),
     recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
     credits: new DrizzleCreditApplicationRepository(db),
-    courseCredits: new CourseCreditService(payments, new DrizzleCourseCreditLookup(db)),
+    courseCredits: new CourseCreditService(payments, courseCreditLookup, subscriptions),
     recoveryPolicy,
     env,
     logger,

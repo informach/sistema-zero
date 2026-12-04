@@ -471,6 +471,39 @@ export const planChanges = funil.table(
  * P1-05: pedido familiar com componentes independentes. O snapshot V2 é gravado uma vez
  * (append-only, sem caminho de atualização no repositório) e é a única fonte do que foi vendido.
  */
+/**
+ * Autorização do titular de um curso avulso para o outro adulto da família usar o crédito dele
+ * (proposta Família: "Se quem contrata for o outro adulto, o titular autoriza o uso do
+ * benefício"). Uma viva por família e curso; revogar marca `revoked_at` (o histórico fica). Só
+ * vale enquanto os dois forem adultos atuais da família no pedido (conferido no Auth ali).
+ */
+export const courseCreditAuthorizations = funil.table(
+  'course_credit_authorizations',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    sourcePaymentId: uuid('source_payment_id').notNull(),
+    ownerAccountId: uuid('owner_account_id').notNull(),
+    granteeAccountId: uuid('grantee_account_id').notNull(),
+    grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('course_credit_authorizations_live_uq')
+      .on(t.familyId, t.sourcePaymentId)
+      .where(sql`${t.revokedAt} is null`),
+    index('course_credit_authorizations_owner_idx').on(t.ownerAccountId),
+    check(
+      'course_credit_authorizations_accounts_check',
+      sql`${t.ownerAccountId} <> ${t.granteeAccountId}`,
+    ),
+    check(
+      'course_credit_authorizations_revoked_check',
+      sql`${t.revokedAt} is null or ${t.revokedAt} >= ${t.grantedAt}`,
+    ),
+  ],
+)
+
 export const familyOrders = funil.table(
   'family_orders',
   {
@@ -587,6 +620,11 @@ export const orderCharges = funil.table(
     agreementRef: uuid('agreement_ref'),
     componentIds: jsonb('component_ids').$type<string[]>().notNull(),
     amountCents: integer('amount_cents').notNull(),
+    /**
+     * Assinatura com o crédito do curso (proposta Família, mensal): a primeira cobrança, reduzida
+     * pelo crédito; `amount_cents` segue o preço de cada ciclo. Nulo = primeira cobrança cheia.
+     */
+    firstChargeCents: integer('first_charge_cents'),
     idempotencyKey: text('idempotency_key').notNull(),
     paymentId: uuid('payment_id'),
     subscriptionId: uuid('subscription_id'),
@@ -617,6 +655,10 @@ export const orderCharges = funil.table(
       sql`${t.state} in ('pending', 'dispatched', 'paid', 'failed')`,
     ),
     check('order_charges_amount_check', sql`${t.amountCents} > 0`),
+    check(
+      'order_charges_first_charge_check',
+      sql`${t.firstChargeCents} is null or (${t.kind} = 'subscription' and ${t.firstChargeCents} >= 300 and ${t.firstChargeCents} < ${t.amountCents})`,
+    ),
     check(
       'order_charges_agreement_check',
       sql`(${t.kind} = 'subscription') = (${t.agreementRef} is not null)`,

@@ -1,0 +1,114 @@
+import { randomUUID } from 'node:crypto'
+import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import type { Database } from '../../db/client'
+import { courseCreditAuthorizations } from '../../db/schema'
+import {
+  type CourseCreditAuthorization,
+  type CourseCreditAuthorizations,
+  FamilyOrderConflictError,
+} from './ports'
+
+type Row = typeof courseCreditAuthorizations.$inferSelect
+
+function view(row: Row): CourseCreditAuthorization {
+  return {
+    id: row.id,
+    familyId: row.familyId,
+    sourcePaymentId: row.sourcePaymentId,
+    ownerAccountId: row.ownerAccountId,
+    granteeAccountId: row.granteeAccountId,
+    grantedAt: row.grantedAt.toISOString(),
+  }
+}
+
+const live = isNull(courseCreditAuthorizations.revokedAt)
+
+/**
+ * Autorizações do titular no schema do funil. Dar e trocar disputam a trava da família + curso
+ * (transação curta), e o índice único parcial garante uma viva por família e curso.
+ */
+export function createCourseCreditAuthorizationStore(db: Database): CourseCreditAuthorizations {
+  return {
+    async live(familyId, paymentIds) {
+      if (!paymentIds.length) return []
+      const rows = await db
+        .select()
+        .from(courseCreditAuthorizations)
+        .where(
+          and(
+            live,
+            eq(courseCreditAuthorizations.familyId, familyId),
+            inArray(courseCreditAuthorizations.sourcePaymentId, [...paymentIds]),
+          ),
+        )
+      return rows.map(view)
+    },
+
+    async ofOwner(ownerAccountId) {
+      const rows = await db
+        .select()
+        .from(courseCreditAuthorizations)
+        .where(and(live, eq(courseCreditAuthorizations.ownerAccountId, ownerAccountId)))
+        .orderBy(desc(courseCreditAuthorizations.grantedAt), desc(courseCreditAuthorizations.id))
+        .limit(50)
+      return rows.map(view)
+    },
+
+    async grant(input) {
+      return db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`course-credit-authorization:${input.familyId}:${input.sourcePaymentId}`}, 0))`,
+        )
+        const [current] = await tx
+          .select()
+          .from(courseCreditAuthorizations)
+          .where(
+            and(
+              live,
+              eq(courseCreditAuthorizations.familyId, input.familyId),
+              eq(courseCreditAuthorizations.sourcePaymentId, input.sourcePaymentId),
+            ),
+          )
+          .for('update')
+        if (current && current.ownerAccountId !== input.ownerAccountId)
+          throw new FamilyOrderConflictError('Este curso já tem outra autorização na família.')
+        if (current && current.granteeAccountId === input.granteeAccountId)
+          return { authorization: view(current), created: false }
+        if (current)
+          await tx
+            .update(courseCreditAuthorizations)
+            .set({ revokedAt: input.now })
+            .where(eq(courseCreditAuthorizations.id, current.id))
+        const [row] = await tx
+          .insert(courseCreditAuthorizations)
+          .values({
+            id: randomUUID(),
+            familyId: input.familyId,
+            sourcePaymentId: input.sourcePaymentId,
+            ownerAccountId: input.ownerAccountId,
+            granteeAccountId: input.granteeAccountId,
+            grantedAt: input.now,
+          })
+          .returning()
+        if (!row) throw new Error('A autorização do crédito do curso não foi gravada.')
+        return { authorization: view(row), created: true }
+      })
+    },
+
+    async revoke(input) {
+      const rows = await db
+        .update(courseCreditAuthorizations)
+        .set({ revokedAt: input.now })
+        .where(
+          and(
+            live,
+            eq(courseCreditAuthorizations.familyId, input.familyId),
+            eq(courseCreditAuthorizations.sourcePaymentId, input.sourcePaymentId),
+            eq(courseCreditAuthorizations.ownerAccountId, input.ownerAccountId),
+          ),
+        )
+        .returning({ id: courseCreditAuthorizations.id })
+      return rows.length > 0
+    },
+  }
+}

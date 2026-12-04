@@ -5,8 +5,10 @@ import {
   CourseCreditReserveCommandSchema,
   CourseCreditSourcesRequestSchema,
   CourseCreditStartCommandSchema,
+  courseCreditOwnerAuthorized,
   type FamilyCourseCreditInput,
   familyCourseCredit,
+  familyCourseCreditCeilingCents,
 } from '../src/family-commerce'
 
 // Proposta Família, "Regra proposta do crédito": um curso avulso, primeira assinatura, pago e não
@@ -193,5 +195,57 @@ describe('contrato funil ↔ Payments do crédito do curso', () => {
         releaseReason: 'SOURCE_REFUNDED',
       }).success,
     ).toBe(true)
+  })
+})
+
+describe('teto do crédito pela base (proposta Família)', () => {
+  test('12 meses: o crédito pode zerar a base; mensal: a primeira cobrança fica no mínimo do cartão', () => {
+    expect(familyCourseCreditCeilingCents({ netCents: 319_000, recurring: false })).toBe(319_000)
+    expect(familyCourseCreditCeilingCents({ netCents: 29_700, recurring: true })).toBe(29_400)
+    expect(familyCourseCreditCeilingCents({ netCents: 200, recurring: true })).toBe(0)
+    // O exemplo da proposta: curso de R$ 197, primeira mensalidade de R$ 100.
+    const ceiling = familyCourseCreditCeilingCents({ netCents: 29_700, recurring: true })
+    expect(29_700 - Math.min(19_700, ceiling)).toBe(10_000)
+    expect(() => familyCourseCreditCeilingCents({ netCents: -1, recurring: true })).toThrow(
+      RangeError,
+    )
+  })
+})
+
+describe('autorização do titular para o outro adulto (proposta Família)', () => {
+  const family = '00000000-0000-4000-8000-0000000000f1'
+  const payment = '00000000-0000-4000-8000-0000000000a9'
+  const owner = '00000000-0000-4000-8000-0000000000a1'
+  const other = '00000000-0000-4000-8000-0000000000b1'
+  const exact = {
+    familyId: family,
+    sourcePaymentId: payment,
+    ownerAccountId: owner,
+    granteeAccountId: other,
+  }
+  const base = { familyId: family, sourcePaymentId: payment, ownerAccountId: owner }
+
+  test('o titular não precisa de autorização', () => {
+    expect(
+      courseCreditOwnerAuthorized({ ...base, buyerAccountId: owner, authorizations: [] }),
+    ).toBe(true)
+  })
+
+  test('o outro adulto só com a autorização exata: família, curso, titular e adulto', () => {
+    expect(
+      courseCreditOwnerAuthorized({ ...base, buyerAccountId: other, authorizations: [] }),
+    ).toBe(false)
+    expect(
+      courseCreditOwnerAuthorized({ ...base, buyerAccountId: other, authorizations: [exact] }),
+    ).toBe(true)
+    for (const wrong of [
+      { ...exact, familyId: '00000000-0000-4000-8000-0000000000f2' },
+      { ...exact, sourcePaymentId: '00000000-0000-4000-8000-0000000000a2' },
+      { ...exact, ownerAccountId: other, granteeAccountId: owner },
+      { ...exact, granteeAccountId: '00000000-0000-4000-8000-0000000000c1' },
+    ])
+      expect(
+        courseCreditOwnerAuthorized({ ...base, buyerAccountId: other, authorizations: [wrong] }),
+      ).toBe(false)
   })
 })

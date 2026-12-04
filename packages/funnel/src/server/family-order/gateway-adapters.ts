@@ -367,6 +367,12 @@ export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
             customer: customer(input.payer),
             card: input.card,
             metadata: input.metadata,
+            ...(input.courseCredit
+              ? {
+                  firstChargeAmountInCents: input.courseCredit.firstChargeCents,
+                  courseCreditId: input.courseCredit.courseCreditId,
+                }
+              : {}),
           },
           input.idempotencyKey,
         ),

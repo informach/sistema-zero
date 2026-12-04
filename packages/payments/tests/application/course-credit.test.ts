@@ -16,6 +16,7 @@ import {
   FakePixGateway,
   InMemoryCourseCreditLookup,
   InMemoryPaymentRepository,
+  InMemorySubscriptionRepository,
   silentLogger,
 } from '../fakes/in-memory'
 
@@ -59,8 +60,14 @@ function snapshot(over: Partial<PaymentSnapshot> = {}): PaymentSnapshot {
 
 async function setup(over: Partial<PaymentSnapshot> = {}) {
   const repo = new InMemoryPaymentRepository()
+  const subscriptions = new InMemorySubscriptionRepository()
   let now = new Date('2026-12-04T12:00:00.000Z')
-  const service = new CourseCreditService(repo, new InMemoryCourseCreditLookup(repo), () => now)
+  const service = new CourseCreditService(
+    repo,
+    new InMemoryCourseCreditLookup(repo),
+    subscriptions,
+    () => now,
+  )
   const source = snapshot(over)
   await repo.save(PaymentAggregate.restore(source))
   const command = {
@@ -73,6 +80,7 @@ async function setup(over: Partial<PaymentSnapshot> = {}) {
   }
   return {
     repo,
+    subscriptions,
     service,
     source,
     command,

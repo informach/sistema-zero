@@ -659,7 +659,11 @@ export function createFamilyOrderStore(db: Database) {
             and(
               eq(orderCharges.id, input.chargeId),
               eq(orderCharges.orderId, input.orderId),
-              eq(orderCharges.amountCents, input.amountCents),
+              // O pagamento perdido é o da primeira cobrança: a reduzida pelo crédito, se houver.
+              eq(
+                sql`coalesce(${orderCharges.firstChargeCents}, ${orderCharges.amountCents})`,
+                input.amountCents,
+              ),
               eq(orderCharges.kind, input.subscriptionId ? 'subscription' : 'one_time'),
               inArray(orderCharges.state, ['pending', 'failed']),
               isNotNull(orderCharges.attemptedAt),
