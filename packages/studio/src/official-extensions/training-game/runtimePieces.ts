@@ -78,17 +78,23 @@ export const trainingPiecesRuntime = `
     var pos = function (v) { return ((v - min) / span) * 100 + '%'; };
     var line = labelled(el('div', 'szp-line'), 'Reta numérica: começa em ' + start + ' e salta ' + jump);
     line.appendChild(el('i', 'szp-axis'));
-    var stepLabel = span > 12 ? Math.ceil(span / 10) : 1;
-    for (var v = min; v <= max; v++) {
+    // Intervalo grande (reta de 0 a um milhão): versão resumida, com no máximo 11 marcas, todas
+    // com número; senão, uma marca por número, como antes.
+    var tickStep = span > 20 ? Math.ceil(span / 10) : 1;
+    var stepLabel = tickStep === 1 && span > 12 ? Math.ceil(span / 10) : 1;
+    var marks = [];
+    for (var k = 0; k * tickStep <= span; k++) marks.push(min + k * tickStep);
+    if (tickStep > 1 && marks[marks.length - 1] !== max) marks.push(max);
+    marks.forEach(function (v, idx) {
       var t = el('i', 'szp-tick');
       t.style.left = pos(v);
       line.appendChild(t);
-      if ((v - min) % stepLabel === 0) {
+      if (idx % stepLabel === 0) {
         var n = el('span', 'szp-num', v);
         n.style.left = pos(v);
         line.appendChild(n);
       }
-    }
+    });
     var arc = el('i', 'szp-jump');
     arc.style.left = pos(lo);
     arc.style.width = ((hi - lo) / span) * 100 + '%';
@@ -107,6 +113,7 @@ export const trainingPiecesRuntime = `
     '.szp-flat{width:90px;height:90px;background:#f4b400;border:2px solid #b07d00;border-radius:4px}',
     '.szp-rod{width:14px;height:90px;background:#2f6fde;border:2px solid #1d4ea3;border-radius:3px}',
     '.szp-unit{width:14px;height:14px;background:#e23b3b;border:2px solid #a12020;border-radius:3px}',
+    '.szp-many{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:18px}',
     '.szp-coin{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe28a,#d4a017 70%);border:3px solid #a67c00;display:grid;place-items:center;font-weight:800;font-size:13px;color:#5a4200}',
     '.szp-note{width:104px;height:56px;border-radius:8px;background:#a8d5ba;border:3px solid #4f8a65;display:grid;place-items:center;font-weight:800;color:#24543a}',
     '.szp-bar{width:min(90%,480px);height:54px;display:flex;border:3px solid #3730a3;border-radius:10px;overflow:hidden;background:#fff}',
@@ -157,16 +164,33 @@ export const trainingPiecesRuntime = `
     stage.appendChild(wrap);
   };
 
-  /** Dinheiro em real: decompõe o valor em cédulas e moedas. */
+  /**
+   * Dinheiro em real: decompõe o valor em cédulas e moedas. Com mais de 30 peças, mostra uma de
+   * cada tipo com a quantidade ("R$ 20 × 50000"), em vez de desenhar milhares de cédulas.
+   */
+  var MONEY = [[2000, 'R$ 20', 'szp-note'], [1000, 'R$ 10', 'szp-note'], [500, 'R$ 5', 'szp-note'], [200, 'R$ 2', 'szp-note'],
+    [100, 'R$1', 'szp-coin'], [50, '50¢', 'szp-coin'], [25, '25¢', 'szp-coin'], [10, '10¢', 'szp-coin'], [5, '5¢', 'szp-coin']];
   PIECE.dinheiro = function (stage, piece) {
     var cents = Math.max(0, Math.round(num(piece.a, 0) * 100));
     var wrap = labelled(el('div'), 'R$ ' + (cents / 100).toFixed(2).replace('.', ','));
     wrap.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center';
-    [[2000, 'R$ 20'], [1000, 'R$ 10'], [500, 'R$ 5'], [200, 'R$ 2']].forEach(function (n) {
-      while (cents >= n[0]) { wrap.appendChild(el('span', 'szp-note', n[1])); cents -= n[0]; }
+    var counts = [], total = 0;
+    MONEY.forEach(function (m) {
+      var n = Math.floor(cents / m[0]);
+      cents -= n * m[0];
+      counts.push(n);
+      total += n;
     });
-    [[100, 'R$1'], [50, '50¢'], [25, '25¢'], [10, '10¢'], [5, '5¢']].forEach(function (c) {
-      while (cents >= c[0]) { wrap.appendChild(el('span', 'szp-coin', c[1])); cents -= c[0]; }
+    MONEY.forEach(function (m, i) {
+      if (!counts[i]) return;
+      if (total <= 30) {
+        for (var j = 0; j < counts[i]; j++) wrap.appendChild(el('span', m[2], m[1]));
+        return;
+      }
+      var many = el('span', 'szp-many');
+      many.appendChild(el('span', m[2], m[1]));
+      many.appendChild(el('b', '', '× ' + counts[i]));
+      wrap.appendChild(many);
     });
     stage.appendChild(wrap);
   };
@@ -235,7 +259,7 @@ export const trainingPiecesRuntime = `
   PIECE.formas = function (stage, piece) {
     var wrap = labelled(el('div'), 'Formas: ' + piece.a);
     wrap.style.cssText = 'display:flex;gap:14px;flex-wrap:wrap;justify-content:center';
-    var sides = Math.round(num(piece.a, NaN));
+    var sides = Math.min(24, Math.round(num(piece.a, NaN)));
     if (isFinite(sides) && sides >= 3) {
       var pts = [];
       for (var i = 0; i < sides; i++) {

@@ -31,6 +31,13 @@ export const trainingArtRuntime = `
     return assets && typeof assets === 'object' && Object.prototype.hasOwnProperty.call(assets, art)
       ? assets[art] : null;
   }
+  /** Endereço seguro dentro de url("…"): aspas, parênteses, barra invertida e espaços viram %XX. */
+  function cssUrl(url) {
+    return String(url).replace(/["'()\\\\\\s]/g, function (ch) {
+      return ch === '(' ? '%28' : ch === ')' ? '%29' : ch === "'" ? '%27' : encodeURIComponent(ch);
+    });
+  }
+  ART.cssUrl = cssUrl;
   ART.paintScene = function (root, art) {
     var id = readyId(art);
     if (id && SCENES[id]) {
@@ -39,7 +46,7 @@ export const trainingArtRuntime = `
       return;
     }
     var url = projectImage(art);
-    root.style.background = url ? 'center / cover no-repeat url("' + url + '")' : SCENES.feira;
+    root.style.background = url ? 'center / cover no-repeat url("' + cssUrl(url) + '")' : SCENES.feira;
   };
   /** Desenha uma arte (pronta ou do projeto) dentro de um elemento, ocupando todo o espaço. */
   ART.paint = function (target, art, label) {

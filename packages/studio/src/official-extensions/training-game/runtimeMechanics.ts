@@ -33,44 +33,62 @@ export const trainingMechanicsRuntime = `
   };
 
   /** Digitar o número: teclado na tela (e o do computador). */
+  function typeKey(round, k) {
+    if (round.done || S.paused) return;
+    var typed = round.typed || '';
+    if (k === 'apagar') round.typed = typed.slice(0, -1);
+    else if (typed.length < 6) round.typed = typed + k;
+    var box = S.root && S.root.querySelector('.szm-typed');
+    if (box) {
+      box.textContent = round.typed || ' ';
+      box.setAttribute('aria-label', 'Sua resposta: ' + (round.typed || 'vazia'));
+    }
+  }
+  function submitTyped(round, respond) {
+    if (!round.typed || round.done || S.paused) return;
+    var value = Number(round.typed);
+    if (!same(value, round.answer)) round.typed = '';
+    respond(value);
+  }
+  // Um listener só por motor (solto no disposeAll), que sempre lê a rodada da vez.
+  function onTypingKey(e) {
+    var round = S.current;
+    if (!round || S.paused || round.done || round.broken || S.rules.mechanic !== 'digitar') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); typeKey(round, e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); typeKey(round, 'apagar'); }
+    else if (e.key === 'Enter') {
+      // Com o foco num botão (Conferir, uma tecla), o Enter já vira clique nele: não responde duas vezes.
+      if (e.target && e.target.tagName === 'BUTTON') return;
+      e.preventDefault();
+      submitTyped(round, answer);
+    }
+  }
   MECH.digitar = function (root, round, respond) {
     var typed = round.typed || '';
     var box = el('div', 'szm-typed', typed || ' ');
     box.setAttribute('aria-label', 'Sua resposta: ' + (typed || 'vazia'));
     root.appendChild(box);
     var keys = el('div', 'szm-keys');
-    var press = function (k) {
-      if (round.done) return;
-      if (k === 'apagar') round.typed = typed.slice(0, -1);
-      else if (typed.length < 6) round.typed = typed + k;
-      box.textContent = round.typed || ' ';
-      typed = round.typed || '';
-    };
     ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].forEach(function (k) {
       var b = el('button', 'szt-ans', k);
       b.type = 'button';
-      b.onclick = function () { press(k); };
+      b.onclick = function () { typeKey(round, k); };
       keys.appendChild(b);
     });
     root.appendChild(keys);
     var row = el('div', 'szm-row');
     var del = el('button', 'szt-btn light', 'Apagar');
     del.type = 'button';
-    del.onclick = function () { press('apagar'); };
+    del.onclick = function () { typeKey(round, 'apagar'); };
     var ok = el('button', 'szt-btn', 'Conferir');
     ok.type = 'button';
-    ok.onclick = function () { if (round.typed) respond(Number(round.typed)); };
+    ok.onclick = function () { submitTyped(round, respond); };
     row.appendChild(del); row.appendChild(ok);
     root.appendChild(row);
-    if (!round.keysBound) {
-      round.keysBound = true;
-      var onKey = function (e) {
-        if (!document.body.contains(box)) { window.removeEventListener('keydown', onKey); return; }
-        if (/^[0-9]$/.test(e.key)) press(e.key);
-        else if (e.key === 'Backspace') press('apagar');
-        else if (e.key === 'Enter' && round.typed) respond(Number(round.typed));
-      };
-      window.addEventListener('keydown', onKey);
+    if (!S.keyListener) {
+      S.keyListener = onTypingKey;
+      window.addEventListener('keydown', onTypingKey);
     }
   };
 
@@ -219,14 +237,23 @@ export const trainingMechanicsRuntime = `
       }, function () { round.placed = {}; render(); }));
   };
 
-  /** Pôr na reta: cada marca da reta é um botão. */
+  /**
+   * Pôr na reta: cada marca da reta é um botão. São 17 marcas ancoradas na resposta (a resposta é
+   * sempre uma delas), de 1 em 1, ou de 0,1 / 0,01 quando a resposta tem casas decimais. Se a
+   * resposta não é negativa, a reta não desce abaixo de zero.
+   */
   MECH.reta = function (root, round, respond) {
     var a = num(round.answer, 0);
-    var lo = Math.floor(Math.min(0, a - 8)), hi = Math.ceil(a + 8);
-    var step = Math.max(1, Math.ceil((hi - lo) / 16));
+    var text = String(a), dot = text.indexOf('.');
+    var places = dot === -1 || text.indexOf('e') !== -1 ? 0 : Math.min(2, text.length - dot - 1);
+    var step = Math.pow(10, -places);
+    var first = a >= 0 ? -Math.min(8, Math.floor(a / step + 1e-9)) : -8;
     var line = el('div', 'szt-answers');
     line.setAttribute('aria-label', 'Reta numérica: toque no número');
-    for (var v = lo; v <= hi; v += step) line.appendChild(answerButton(String(v), v, round, respond));
+    for (var k = first; k <= first + 16; k++) {
+      var v = k === 0 ? a : Number((a + k * step).toFixed(places));
+      line.appendChild(answerButton(String(v), v, round, respond));
+    }
     root.appendChild(line);
   };
 

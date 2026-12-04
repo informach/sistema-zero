@@ -2,12 +2,47 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { TRAINING_PIECES } from '../catalog'
 import { trainingGameRuntime, trainingGameRuntimeSource } from '../runtime'
 
-type Api = Record<string, (...args: unknown[]) => unknown>
+type Fn = (...args: unknown[]) => unknown
+/** Os métodos do `window.SZTreino` que os testes chamam (todos obrigatórios, para o typecheck). */
+type Api = Record<
+  | 'runProject'
+  | 'jogo'
+  | 'pause'
+  | 'resume'
+  | 'disposeAll'
+  | 'nome'
+  | 'sortear'
+  | 'valor'
+  | 'conta'
+  | 'mostrar'
+  | 'perguntar'
+  | 'certa'
+  | 'dizer'
+  | 'sequencia'
+  | 'separar'
+  | 'caixa'
+  | 'resto'
+  | 'itemTem'
+  | 'e'
+  | 'nao'
+  | 'malha'
+  | 'roboInicio'
+  | 'tesouro'
+  | 'responder'
+  | 'rodadas'
+  | 'tempo'
+  | 'quandoAcertar'
+  | 'quandoErrar'
+  | 'quandoTerminar',
+  Fn
+>
 type Win = Window & {
   SZTreino?: Api
   __szReportRound?: (info: Record<string, unknown>) => void
   __SZProjectLifecycle?: unknown
   __szTreinoExtraCss?: string[]
+  __szTreinoInternals?: { ART: { paintScene: (root: unknown, art: string) => void } }
+  __SZGAME_ASSETS?: Record<string, string>
 }
 const win = window as unknown as Win
 
@@ -180,5 +215,307 @@ describe('motor do Jogo de Treino', () => {
       expect(stage?.querySelector('[role="img"]')?.getAttribute('aria-label'), kind).toBeTruthy()
       win.SZTreino?.disposeAll?.()
     }
+  })
+})
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const dialog = () => document.querySelector('[role="dialog"]')
+const key = (k: string, target: EventTarget = window) =>
+  target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }))
+
+describe('motor do Jogo de Treino: defeitos consertados', () => {
+  test('pondo na reta: a resposta certa é sempre uma das marcas, inteira ou não', () => {
+    for (const right of [9, 0, 3, 25, 2.5, -3, 0.33, 1000]) {
+      document.body.innerHTML = ''
+      delete (win as unknown as Record<string, unknown>).SZTreino
+      boot((api) =>
+        api.jogo({
+          regra: () => api.certa(right),
+          rodadas: () => api.responder('reta', 4),
+        }),
+      )
+      const mark = byText(String(right))
+      expect(mark === undefined, `marca ${right}`).toBe(false)
+      mark?.click()
+      expect(status(), `resposta ${right}`).toContain('Isso!')
+      win.SZTreino?.disposeAll?.()
+    }
+  })
+
+  test('pausar logo depois de acertar não trava: a próxima rodada espera o Continuar', async () => {
+    const api = boot((a) => a.jogo({ regra: () => a.certa(1) }))
+    byText('1')?.click()
+    expect(status()).toContain('Isso!')
+    api.pause()
+    await wait(1500)
+    expect(dialog()?.getAttribute('aria-label')).toBe('Em pausa')
+    expect(document.body.textContent).toContain('Rodada 1 de 10')
+    api.resume()
+    expect(dialog() === null).toBe(true)
+    await wait(1450)
+    expect(document.body.textContent).toContain('Rodada 2 de 10')
+    byText('1')?.click()
+    expect(status()).toContain('Isso!')
+  }, 10000)
+
+  test('pausar com o robô andando: os passos esperam o Continuar', async () => {
+    const api = boot((a) =>
+      a.jogo({
+        regra: () => {
+          a.malha(2, 2)
+          a.roboInicio(1, 1)
+          a.tesouro(2, 2)
+        },
+        rodadas: () => a.responder('caminho', 0),
+      }),
+    )
+    buttons()
+      .find((b) => b.getAttribute('aria-label') === 'Andar para baixo')
+      ?.click()
+    buttons()
+      .find((b) => b.getAttribute('aria-label') === 'Andar para a direita')
+      ?.click()
+    byText('Rodar o robô')?.click()
+    api.pause()
+    await wait(800)
+    expect(dialog()?.getAttribute('aria-label')).toBe('Em pausa')
+    api.resume()
+    await wait(900)
+    expect(status()).toContain('O robô chegou ao tesouro')
+  }, 10000)
+
+  test('regra sem resposta certa: aviso para quem montou e botão de seguir, nunca "undefined"', () => {
+    const cases: [string, (api: Api) => void, string, string][] = [
+      ['áreas vazias', () => {}, 'tocar', 'Falta a resposta certa'],
+      [
+        'só Perguntar',
+        (api) => api.perguntar('Quanto é 2 + 2?'),
+        'tocar',
+        'Falta a resposta certa',
+      ],
+      ['caixas sem separar', (api) => api.certa(3), 'caixas', 'Separar itens'],
+      ['ordenar sem números', (api) => api.certa(3), 'ordenar', 'pôr em ordem'],
+      ['verdadeiro ou falso sem resposta', () => {}, 'vf', 'Falta a resposta certa'],
+    ]
+    for (const [name, rule, mechanic, warning] of cases) {
+      document.body.innerHTML = ''
+      delete (win as unknown as Record<string, unknown>).SZTreino
+      const rounds: Record<string, unknown>[] = []
+      win.__szReportRound = (info) => rounds.push(info)
+      let hits = 0
+      boot((api) =>
+        api.jogo({
+          regra: () => rule(api),
+          rodadas: () => {
+            api.responder(mechanic, 4)
+            api.quandoAcertar(() => {
+              hits += 1
+            })
+          },
+        }),
+      )
+      expect(document.body.textContent?.includes('undefined'), name).toBe(false)
+      expect(document.querySelector('[role="alert"]')?.textContent, name).toContain(warning)
+      byText('Próxima rodada')?.click()
+      expect(document.body.textContent, name).toContain('Rodada 2 de 10')
+      expect(hits, name).toBe(0)
+      expect(rounds, name).toHaveLength(0)
+      win.SZTreino?.disposeAll?.()
+    }
+  })
+
+  test('tempo para responder: relógio na barra, para na pausa e passa a rodada sem tirar pontos', async () => {
+    const rounds: Record<string, unknown>[] = []
+    win.__szReportRound = (info) => rounds.push(info)
+    let misses = 0
+    const api = boot((a) =>
+      a.jogo({
+        regra: () => a.certa(1),
+        rodadas: () => {
+          a.tempo(1)
+          a.quandoErrar(() => {
+            misses += 1
+          })
+        },
+      }),
+    )
+    expect(document.querySelector('.szt-clock')?.textContent).toContain('1')
+    api.pause()
+    await wait(1200)
+    expect(status().includes('tempo acabou')).toBe(false)
+    api.resume()
+    await wait(1150)
+    expect(status()).toContain('O tempo acabou')
+    expect(rounds).toEqual([{ round: 1, total: 10, correct: false, firstTry: false }])
+    expect(misses).toBe(0)
+    await wait(1400)
+    expect(document.body.textContent).toContain('Rodada 2 de 10')
+  }, 10000)
+
+  test('tempo para responder: acertar para o relógio; sem tempo não há relógio', async () => {
+    boot((a) =>
+      a.jogo({
+        regra: () => a.certa(1),
+        rodadas: () => a.tempo(1),
+      }),
+    )
+    byText('1')?.click()
+    await wait(1100)
+    expect(status()).toContain('Isso!')
+    win.SZTreino?.disposeAll?.()
+    document.body.innerHTML = ''
+    delete (win as unknown as Record<string, unknown>).SZTreino
+    boot((a) => a.jogo({ regra: () => a.certa(1) }))
+    expect(document.querySelector('.szt-clock') === null).toBe(true)
+  }, 10000)
+
+  test('legendas: começam desligadas; ligadas na pausa, a fala aparece numa faixa e some ao desligar', () => {
+    const api = boot((a) =>
+      a.jogo({
+        regra: () => {
+          a.perguntar('Quanto é 1 + 1?')
+          a.certa(2)
+        },
+      }),
+    )
+    const caption = () => document.querySelector('.szt-cap')?.textContent ?? null
+    expect(caption()).toBeNull()
+    api.pause()
+    byText('Legendas: desligado')?.click()
+    api.resume()
+    api.dizer('Vamos lá!')
+    expect(caption()).toBe('Vamos lá!')
+    api.pause()
+    byText('Legendas: ligado')?.click()
+    api.resume()
+    expect(caption()).toBeNull()
+    api.dizer('Outra fala')
+    expect(caption()).toBeNull()
+  })
+
+  test('digitando o número: o teclado segue depois de errar e de pausar; Enter no Conferir responde uma vez', () => {
+    let misses = 0
+    const api = boot((a) =>
+      a.jogo({
+        regra: () => a.certa(7),
+        rodadas: () => {
+          a.responder('digitar', 4)
+          a.quandoErrar(() => {
+            misses += 1
+          })
+        },
+      }),
+    )
+    const typed = () => document.querySelector('.szm-typed')?.textContent?.trim()
+    key('3')
+    expect(typed()).toBe('3')
+    key('Enter')
+    expect(status()).toContain('Quase')
+    expect(misses).toBe(1)
+    key('4')
+    expect(typed()).toBe('4')
+    api.pause()
+    api.resume()
+    key('Backspace')
+    key('5')
+    expect(typed()).toBe('5')
+    const confirm = byText('Conferir') as HTMLButtonElement
+    confirm.focus()
+    key('Enter', confirm)
+    expect(misses).toBe(1)
+    confirm.click()
+    expect(misses).toBe(2)
+    key('7')
+    key('Enter')
+    expect(status()).toContain('Isso!')
+  })
+
+  test('o listener do teclado sai no disposeAll', () => {
+    let misses = 0
+    const api = boot((a) =>
+      a.jogo({
+        regra: () => a.certa(7),
+        rodadas: () => {
+          a.responder('digitar', 4)
+          a.quandoErrar(() => {
+            misses += 1
+          })
+        },
+      }),
+    )
+    api.disposeAll()
+    key('3')
+    key('Enter')
+    expect(misses).toBe(0)
+  })
+
+  test('números grandes não congelam: reta e dinheiro mostram uma versão resumida', () => {
+    boot((api) =>
+      api.jogo({
+        regra: () => {
+          api.mostrar('reta', 0, 1000000)
+          api.certa(1)
+        },
+      }),
+    )
+    expect(document.querySelectorAll('.szp-tick').length).toBeLessThanOrEqual(12)
+    expect(
+      document.querySelector('[aria-label="Reta numérica: começa em 0 e salta 1000000"]') === null,
+    ).toBe(false)
+    win.SZTreino?.disposeAll?.()
+    document.body.innerHTML = ''
+    delete (win as unknown as Record<string, unknown>).SZTreino
+    boot((api) =>
+      api.jogo({
+        regra: () => {
+          api.mostrar('dinheiro', 1000000)
+          api.certa(1)
+        },
+      }),
+    )
+    const money = document.querySelector('[aria-label="R$ 1000000,00"]')
+    expect(money === null).toBe(false)
+    expect(money?.querySelectorAll('.szp-note, .szp-coin').length).toBeLessThanOrEqual(9)
+    expect(money?.textContent).toContain('× 50000')
+  })
+
+  test('continuar na tela de fim só redesenha: quandoTerminar e a fala não se repetem', async () => {
+    let ends = 0
+    const api = boot((a) =>
+      a.jogo({
+        regra: () => a.certa(1),
+        rodadas: () => {
+          a.rodadas(1)
+          a.quandoTerminar(() => {
+            ends += 1
+          })
+        },
+      }),
+    )
+    byText('1')?.click()
+    await wait(1400)
+    expect(document.body.textContent).toContain('Você jogou as 1 rodadas')
+    expect(ends).toBe(1)
+    api.pause()
+    api.resume()
+    expect(ends).toBe(1)
+    expect(document.body.textContent).toContain('Você jogou as 1 rodadas')
+    expect(byText('Jogar de novo') === undefined).toBe(false)
+  }, 10000)
+
+  test('a arte do projeto no fundo não injeta CSS pelo endereço', () => {
+    boot((api) => api.jogo({ regra: () => api.certa(1) }))
+    const internals = win.__szTreinoInternals
+    expect(internals === undefined).toBe(false)
+    win.__SZGAME_ASSETS = { fundo: 'x.png"); color: red; background: url(\\evil' }
+    const fake: { style: { background?: string } } = { style: {} }
+    try {
+      internals?.ART.paintScene(fake, 'fundo')
+    } finally {
+      delete win.__SZGAME_ASSETS
+    }
+    const inner =
+      /^center \/ cover no-repeat url\("(.*)"\)$/.exec(fake.style.background ?? '')?.[1] ?? ''
+    expect(inner).toBe('x.png%22%29;%20color:%20red;%20background:%20url%28%5Cevil')
   })
 })
