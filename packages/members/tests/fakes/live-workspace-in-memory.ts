@@ -34,10 +34,7 @@ export class InMemoryLiveWorkspaceRepository implements LiveWorkspaceRepository 
         : null
     const found = blockId
       ? await this.findBinding(
-          {
-            userId: workspace.learnerId,
-            accountId: workspace.accountId,
-          },
+          { userId: workspace.learnerId, accountId: workspace.accountId },
           blockId,
         )
       : null

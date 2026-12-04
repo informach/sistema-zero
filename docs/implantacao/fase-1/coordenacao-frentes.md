@@ -2346,3 +2346,9 @@ pacote familiar v2 e suas regras de catálogo/proporcionalidade. Não houve inte
 quatro fixtures corrigidos. Os 33 testes/184 verificações foram repetidos depois do avanço,
 e os checks oficiais de SDK 3D e perfil continuaram verdes, com os mesmos hashes qualificados.
 A incorporação preserva a entrega externa; não é aceite integral do novo pacote comercial.
+
+O primeiro push foi recusado porque `feb791297` acabara de publicar as mesmas quatro correções.
+Feita a comparação, a coordenação preservou ambos os commits em merge normal: consulta ao vivo
+com os dois campos do port; leitor nativo com `StudioLessonOwner` e tipo do contexto;
+uma única declaração de tipo em cada fato. Foram conferidos também os trechos que o Git
+mesclou automaticamente, evitando campo `subjectKind` duplicado na entrega de perfil.
