@@ -1067,7 +1067,25 @@ export const subscriptionPauseReminders = paymentsSchema.table(
   ],
 )
 
+/** Projeção imutável de localização. Estado e recibos vivem só no agregado de pagamento. */
+export const courseCreditKeys = paymentsSchema.table(
+  'course_credit_keys',
+  {
+    claimId: uuid('claim_id').primaryKey(),
+    consumerId: text('consumer_id').notNull(),
+    operationId: uuid('operation_id').notNull(),
+    sourcePaymentId: uuid('source_payment_id')
+      .notNull()
+      .references(() => payments.id, { onDelete: 'restrict' }),
+  },
+  (t) => [
+    uniqueIndex('course_credit_keys_operation_uq').on(t.consumerId, t.operationId),
+    index('course_credit_keys_source_idx').on(t.sourcePaymentId),
+  ],
+)
+
 export const schema = {
+  courseCreditKeys,
   creditLedgerEntries,
   creditApplications,
   consumers,

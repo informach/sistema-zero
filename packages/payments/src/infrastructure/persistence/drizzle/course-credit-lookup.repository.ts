@@ -1,10 +1,10 @@
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import type {
   CourseCreditLookup,
   CourseCreditUniqueViolation,
 } from '../../../domain/ports/course-credit-lookup.port'
 import type { Database } from './db'
-import { payments } from './schema'
+import { courseCreditKeys } from './schema'
 
 /** Nomes dos índices parciais da migration do crédito do curso (`schema.ts`). */
 export const COURSE_CREDIT_INDEXES = {
@@ -23,19 +23,18 @@ function postgresError(error: unknown): { code?: unknown; constraint_name?: unkn
   return null
 }
 
-/** Achar o pagamento de uma reserva pelos índices parciais; o estado vem sempre do agregado. */
+/** Projeção indexada só localiza o pagamento; estado e recibos vêm sempre do agregado. */
 export class DrizzleCourseCreditLookup implements CourseCreditLookup {
   constructor(private readonly db: Database) {}
 
   async paymentIdByOperation(consumerId: string, operationId: string): Promise<string | null> {
     const [row] = await this.db
-      .select({ id: payments.id })
-      .from(payments)
+      .select({ id: courseCreditKeys.sourcePaymentId })
+      .from(courseCreditKeys)
       .where(
         and(
-          eq(payments.consumerId, consumerId),
-          sql`(${payments.metadata}->'courseCredit') is not null`,
-          sql`(${payments.metadata}->'courseCredit'->>'operationId') = ${operationId}`,
+          eq(courseCreditKeys.consumerId, consumerId),
+          eq(courseCreditKeys.operationId, operationId),
         ),
       )
       .limit(1)
@@ -44,14 +43,10 @@ export class DrizzleCourseCreditLookup implements CourseCreditLookup {
 
   async paymentIdByClaim(consumerId: string, claimId: string): Promise<string | null> {
     const [row] = await this.db
-      .select({ id: payments.id })
-      .from(payments)
+      .select({ id: courseCreditKeys.sourcePaymentId })
+      .from(courseCreditKeys)
       .where(
-        and(
-          eq(payments.consumerId, consumerId),
-          sql`(${payments.metadata}->'courseCredit') is not null`,
-          sql`(${payments.metadata}->'courseCredit'->>'id') = ${claimId}`,
-        ),
+        and(eq(courseCreditKeys.consumerId, consumerId), eq(courseCreditKeys.claimId, claimId)),
       )
       .limit(1)
     return row?.id ?? null
@@ -61,8 +56,16 @@ export class DrizzleCourseCreditLookup implements CourseCreditLookup {
     const found = postgresError(error)
     if (!found) return null
     if (found.constraint_name === COURSE_CREDIT_INDEXES.family) return 'family'
-    if (found.constraint_name === COURSE_CREDIT_INDEXES.operation) return 'operation'
-    if (found.constraint_name === COURSE_CREDIT_INDEXES.claim) return 'claim'
+    if (
+      found.constraint_name === COURSE_CREDIT_INDEXES.operation ||
+      found.constraint_name === 'course_credit_keys_operation_uq'
+    )
+      return 'operation'
+    if (
+      found.constraint_name === COURSE_CREDIT_INDEXES.claim ||
+      found.constraint_name === 'course_credit_keys_pkey'
+    )
+      return 'claim'
     return null
   }
 }

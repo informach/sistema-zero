@@ -118,6 +118,21 @@ async function charge(
 }
 
 describe('crédito do curso avulso no pagamento do curso (proposta Família)', () => {
+  test('repetição da reserva liberada conserva o recibo depois de outra reserva no mesmo curso', async () => {
+    const { repo, service, command, source } = await setup()
+    const a = await service.reserve(consumer, command)
+    const released = await service.release(consumer, a.claim.id)
+    const b = await service.reserve(consumer, {
+      ...command,
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+    })
+    await service.release(consumer, b.claim.id)
+    const replay = await service.reserve(consumer, command)
+    expect(replay).toEqual({ claim: released, created: false })
+    expect((await repo.findById(source.id))?.courseCredit?.id).toBe(b.claim.id)
+    expect(await service.release(consumer, a.claim.id)).toEqual(released)
+  })
   test('cobrança ausente depois de iniciar nunca prova não execução só pelo tempo', async () => {
     const { repo, service, command, source, advance } = await setup()
     const { claim } = await service.reserve(consumer, command)
