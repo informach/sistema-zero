@@ -1,0 +1,258 @@
+import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { SubscribeClient } from '../src/components/familia/account/subscribe/subscribe-client'
+import { EMPTY_PAYER } from '../src/lib/family-subscribe'
+import {
+  orderId,
+  orderView,
+  payer,
+  quoteView,
+  sourcePaymentId,
+  viewerId,
+} from './fixtures/family-subscribe'
+
+/**
+ * A tela `/conta/assinar`: cota pela conta da página, mostra o resumo com o crédito do curso,
+ * confere quem paga antes de enviar, pede com o aceite por componente e acompanha o pedido. Sem
+ * resposta do pedido, "Conferir o pedido" repete o MESMO corpo com a MESMA chave.
+ */
+const originalFetch = globalThis.fetch
+type Call = { path: string; method: string; viewer: string | null; body: unknown }
+let calls: Call[] = []
+
+function install(routes: Record<string, (body: unknown) => Response>) {
+  calls = []
+  globalThis.fetch = Object.assign(
+    mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const path = String(input)
+      const body = typeof init?.body === 'string' ? JSON.parse(init.body) : null
+      calls.push({
+        path,
+        method: init?.method ?? 'GET',
+        viewer: new Headers(init?.headers).get('x-sz-viewer'),
+        body,
+      })
+      const route = Object.entries(routes).find(([suffix]) => path.endsWith(suffix))
+      return route
+        ? route[1](body)
+        : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+    }),
+    { preconnect: originalFetch.preconnect },
+  )
+}
+
+afterEach(() => {
+  globalThis.fetch = originalFetch
+  window.history.replaceState(null, '', '/')
+})
+
+const posts = (suffix: string) =>
+  calls.filter((call) => call.method === 'POST' && call.path.endsWith(suffix))
+
+function fillPayer() {
+  const set = (label: string | RegExp, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } })
+  set('Nome completo', payer.name)
+  set('CPF', '529.982.247-25')
+  set('Data de nascimento', payer.birth)
+  set('Telefone com DDD', '(11) 99999-8888')
+  set('CEP', '01001-000')
+  set('Rua', payer.address.street)
+  set('Número', payer.address.number)
+  set('Bairro', payer.address.neighborhood)
+  set('Cidade', payer.address.city)
+  set('Estado', payer.address.state)
+}
+
+function renderClient(over: Partial<Parameters<typeof SubscribeClient>[0]> = {}) {
+  return render(
+    <SubscribeClient
+      viewerId={viewerId}
+      initialPlan="anual"
+      initialOrderId={null}
+      initialPayer={EMPTY_PAYER}
+      {...over}
+    />,
+  )
+}
+
+describe('a tela de assinar o pacote', () => {
+  test('anual no Pix com o crédito do curso: pede e mostra o Pix para pagar', async () => {
+    install({
+      '/assinatura/cotacao': () => Response.json(quoteView()),
+      '/assinatura/pedido': () => Response.json(orderView()),
+      '/assinatura/estado': () => Response.json(orderView()),
+      '/card-config': () =>
+        Response.json({ available: false, accountIdentifier: null, environment: 'sandbox' }),
+    })
+    renderClient()
+    expect(await screen.findByText('Pacote da família por 12 meses')).toBeTruthy()
+    expect(posts('/cotacao')[0]).toEqual({
+      path: '/api/familia/conta/assinatura/cotacao',
+      method: 'POST',
+      viewer: viewerId,
+      body: { plano: 'anual', extras: 0 },
+    })
+    expect(screen.getByText('7 dias para desistir da compra.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('radio', { name: /Transformando o vilão em aliado/ }))
+    expect(screen.getByRole('button', { name: /Assinar e pagar R\$ 2\.993,00/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
+    fillPayer()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+    expect(await screen.findByText('Falta pagar o Pix')).toBeTruthy()
+    const [order] = posts('/pedido')
+    expect(order?.viewer).toBe(viewerId)
+    const body = order?.body as Record<string, unknown>
+    expect(body).toEqual({
+      idempotencyKey: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      quoteId: quoteView().quoteId,
+      checkoutContextId: quoteView().checkoutContextId,
+      acceptances: [
+        {
+          componentId: quoteView().components[0]?.componentId,
+          termsVersion: 'termos-familia-2026-12',
+          termsSha256: 'a'.repeat(64),
+        },
+      ],
+      courseCredit: { sourcePaymentId, expectedCreditCents: 19_700 },
+      payer,
+      payment: { kind: 'pix' },
+    })
+    expect(screen.getByLabelText('Pix copia e cola')).toBeTruthy()
+    expect(window.location.search).toBe(`?pedido=${orderId}`)
+  })
+
+  test('sem os dados de quem paga ou sem o aceite, nada é enviado', async () => {
+    install({ '/assinatura/cotacao': () => Response.json(quoteView()) })
+    renderClient()
+    await screen.findByText('Pacote da família por 12 meses')
+    fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
+    fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+    expect(await screen.findByText(/Faltam alguns dados de quem paga/)).toBeTruthy()
+    expect(screen.getByText('Confira o CPF.')).toBeTruthy()
+    fillPayer()
+    fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+    expect(await screen.findByText(/marque que leu e aceita os termos/)).toBeTruthy()
+    expect(posts('/pedido')).toHaveLength(0)
+  })
+
+  test('sem resposta do pedido, conferir repete o mesmo corpo com a mesma chave', async () => {
+    let attempts = 0
+    install({
+      '/assinatura/cotacao': () => Response.json(quoteView({ courseCredits: [] })),
+      '/assinatura/pedido': () =>
+        ++attempts === 1
+          ? Response.json({ error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } }, { status: 503 })
+          : Response.json(orderView()),
+      '/assinatura/estado': () => Response.json(orderView()),
+    })
+    renderClient()
+    await screen.findByText('Pacote da família por 12 meses')
+    fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
+    fillPayer()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+    expect(await screen.findByText(/Não tivemos a resposta do pedido/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o pedido' }))
+    expect(await screen.findByText('Falta pagar o Pix')).toBeTruthy()
+    const [first, second] = posts('/pedido')
+    expect(second?.body).toEqual(first?.body)
+  })
+
+  test('a recusa do funil aparece e o pedido seguinte usa outra chave', async () => {
+    install({
+      '/assinatura/cotacao': () => Response.json(quoteView({ courseCredits: [] })),
+      '/assinatura/pedido': () =>
+        Response.json(
+          {
+            error: {
+              code: 'FAMILY_ORDER_CONFLICT',
+              message: 'A família já tem uma assinatura vigente.',
+            },
+          },
+          { status: 409 },
+        ),
+    })
+    renderClient()
+    await screen.findByText('Pacote da família por 12 meses')
+    fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
+    fillPayer()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+    expect(await screen.findByText('A família já tem uma assinatura vigente.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+    await waitFor(() => expect(posts('/pedido').length).toBe(2))
+    const [first, second] = posts('/pedido') as [Call, Call]
+    expect((first.body as { idempotencyKey: string }).idempotencyKey).not.toBe(
+      (second.body as { idempotencyKey: string }).idempotencyKey,
+    )
+  })
+
+  test('mensal é só no cartão: sem a escolha do Pix e com os campos do cartão', async () => {
+    install({
+      '/assinatura/cotacao': () =>
+        Response.json(
+          quoteView({
+            plano: 'mensal',
+            paymentMethods: ['card'],
+            totalCents: 29_700,
+            components: [
+              {
+                ...quoteView().components[0]!,
+                description: 'Pacote da família por mês',
+                grossCents: 29_700,
+                netCents: 29_700,
+                recurring: true,
+                paymentMethods: ['card'],
+              },
+            ],
+          }),
+        ),
+      '/card-config': () =>
+        Response.json({ available: true, accountIdentifier: 'conta', environment: 'sandbox' }),
+    })
+    renderClient({ initialPlan: 'mensal' })
+    expect(await screen.findByText('Pacote da família por mês')).toBeTruthy()
+    expect(posts('/cotacao')[0]?.body).toEqual({ plano: 'mensal', extras: 0 })
+    expect(screen.queryByRole('radio', { name: 'Pix' }) === null).toBe(true)
+    expect(screen.getByText('Esta condição é paga no cartão de crédito.')).toBeTruthy()
+    expect(screen.getByLabelText('Número do cartão')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Crianças além das duas do pacote'), {
+      target: { value: '2' },
+    })
+    await waitFor(() => expect(posts('/cotacao').length).toBe(2))
+    expect(posts('/cotacao')[1]?.body).toEqual({ plano: 'mensal', extras: 2 })
+  })
+
+  test('com o pedido na URL, acompanha e mostra a assinatura liberada', async () => {
+    install({
+      '/assinatura/estado': () =>
+        Response.json(
+          orderView({
+            state: 'fulfilled',
+            charges: [],
+            components: [
+              {
+                ...orderView().components[0]!,
+                paid: true,
+                delivered: true,
+                period: {
+                  startsAt: '2026-12-04T15:00:00.000Z',
+                  endsAt: '2027-12-04T15:00:00.000Z',
+                },
+              },
+            ],
+          }),
+        ),
+    })
+    renderClient({ initialOrderId: orderId })
+    expect(await screen.findByText('Assinatura liberada')).toBeTruthy()
+    expect(posts('/estado')[0]?.body).toEqual({ orderId })
+    expect(posts('/cotacao')).toHaveLength(0)
+    expect(screen.getByText('Liberado')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
+      '/minha-familia',
+    )
+  })
+})
