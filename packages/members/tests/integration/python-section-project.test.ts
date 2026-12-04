@@ -30,7 +30,12 @@ test.each([
   'gallery',
 ] as const)('withdrawn %s cannot settle a section after a late authorization read', async (operation) => {
   const env = await setup()
-  const owner = { userId: USER, accountId: USER, privileged: false }
+  const owner = {
+    userId: USER,
+    accountId: USER,
+    subjectKind: 'adult_account' as const,
+    privileged: false,
+  }
   const sectionRevision = createHash('md5')
     .update(
       stableJson({
@@ -372,7 +377,11 @@ async function setup(
       project: override,
       ...(liveContext ? { liveContext } : {}),
     })
-  const saved = () => env.learningRepository.getSectionProgress({ userId, accountId }, lessonId)
+  const saved = () =>
+    env.learningRepository.getSectionProgress(
+      { userId, subjectKind: 'learner_profile' as const, accountId },
+      lessonId,
+    )
   return {
     ...env,
     course,

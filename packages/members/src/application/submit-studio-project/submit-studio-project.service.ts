@@ -307,7 +307,11 @@ export class SubmitStudioProjectService {
       await owned(
         () =>
           this.sections.assertBlock(
-            { userId, accountId: accountId ?? userId },
+            {
+              userId,
+              accountId: accountId ?? userId,
+              subjectKind: legacyLessonFactKind(currentCourse),
+            },
             fresh,
             blockId,
             privileged,

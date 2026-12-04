@@ -115,7 +115,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       parents.slice(0, 10).map((userId) => ({
         id: randomUUID(),
         userId,
-        subjectKind: 'learner_profile',
+        subjectKind: 'learner_profile' as const,
         lessonId: first,
         courseId,
         positionSeconds: 30,
@@ -127,7 +127,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       ...parents.map((userId) => ({
         id: randomUUID(),
         userId,
-        subjectKind: 'learner_profile',
+        subjectKind: 'learner_profile' as const,
         lessonId: first,
         courseId,
         completedAt: new Date(now.getTime() - DAY),
@@ -136,7 +136,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         [second, third].map((lessonId) => ({
           id: randomUUID(),
           userId,
-          subjectKind: 'learner_profile',
+          subjectKind: 'learner_profile' as const,
           lessonId,
           courseId,
           completedAt: new Date(now.getTime() - DAY),
@@ -148,7 +148,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     const testAccount = randomUUID()
     const kids = Array.from({ length: 10 }, () => ({
       userId: randomUUID(),
-      subjectKind: 'learner_profile',
+      subjectKind: 'learner_profile' as const,
       accountId: randomUUID(),
     }))
     await db.insert(usageTimeDays).values([
@@ -205,7 +205,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     const conversationId = randomUUID()
     await db.insert(learningConversations).values({
       id: conversationId,
-      subjectKind: 'adult_account',
+      subjectKind: 'adult_account' as const,
       subjectId: parents[0]!,
       creatorAccountSnapshotId: parents[0]!,
       audience: 'adult',

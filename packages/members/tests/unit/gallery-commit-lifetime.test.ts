@@ -21,7 +21,12 @@ test.each([
   if (preAborted) controller.abort(new DOMException('Leaving the lesson', 'AbortError'))
   const pending = env.gallery
     .commit(
-      { userId: randomUUID(), accountId: randomUUID(), privileged: false },
+      {
+        userId: randomUUID(),
+        subjectKind: 'adult_account' as const,
+        accountId: randomUUID(),
+        privileged: false,
+      },
       randomUUID(),
       randomUUID(),
       {

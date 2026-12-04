@@ -222,7 +222,10 @@ describe('material and watching are distinct section criteria', () => {
     expect((await record(optionalId, optionalAttachmentId)).status).toBe(200)
     expect(
       (
-        await env.learningRepository.getProgress({ userId, accountId: userId }, lessonId)
+        await env.learningRepository.getProgress(
+          { userId, subjectKind: 'adult_account' as const, accountId: userId },
+          lessonId,
+        )
       ).blocks.find((block) => block.blockId === materialsId),
     ).toBeUndefined()
     expect(await progress()).toBe(0)
@@ -238,7 +241,10 @@ describe('material and watching are distinct section criteria', () => {
     expect((await record(requiredId, attachmentId, sibling, userId)).status).toBe(200)
     expect(
       (
-        await env.learningRepository.getProgress({ userId, accountId: userId }, lessonId)
+        await env.learningRepository.getProgress(
+          { userId, subjectKind: 'adult_account' as const, accountId: userId },
+          lessonId,
+        )
       ).blocks.find((block) => block.blockId === materialsId),
     ).toBeUndefined()
     expect((await record(requiredId, attachmentId)).status).toBe(200)

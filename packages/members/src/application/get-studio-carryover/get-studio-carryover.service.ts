@@ -90,9 +90,7 @@ export class GetStudioCarryoverService {
       lessonId,
       chain,
       kind,
-      kind === 'studio'
-        ? { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) }
-        : undefined,
+      kind === 'studio' ? { userId, accountId: accountId ?? userId } : undefined,
     )
     // 1ª aula da cadeia (sem antecessora na mesma cadeia) → começa do template.
     if (!prev) return { project: null }

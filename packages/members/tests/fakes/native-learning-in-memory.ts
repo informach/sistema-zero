@@ -82,10 +82,11 @@ function nativeAward(
  */
 export function nativeCoordinates(context: LearningStorageContext): LearningOwner {
   return context.kind === 'adult_account'
-    ? { userId: context.accountId, accountId: context.accountId }
+    ? { userId: context.accountId, accountId: context.accountId, subjectKind: 'adult_account' }
     : {
         userId: context.scope.identity.profileId,
         accountId: context.scope.identity.creatorAccountSnapshotId,
+        subjectKind: 'learner_profile' as const,
       }
 }
 const audienceOf = (context: LearningStorageContext) =>
@@ -215,7 +216,7 @@ export class InMemoryLearningLessonStateRepository implements LearningLessonStat
       )
     return {
       completedAt: row?.completedAt ?? null,
-      positionSeconds: await this.positions.findPosition(owner.userId, lessonId),
+      positionSeconds: await this.positions.findPosition(owner.userId, lessonId, owner.subjectKind),
     }
   }
   complete: LearningLessonStateRepository['complete'] = async (context, lessonId) => {
@@ -279,6 +280,7 @@ export class InMemoryLearningLessonStateRepository implements LearningLessonStat
       lesson.courseId,
       seconds,
       at,
+      nativeCoordinates(context).subjectKind,
     )
     return at
   }
@@ -434,7 +436,7 @@ export class InMemoryLearningSectionFactsReader implements LearningSectionFactsR
             .filter((b) => b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda')
             .map((b) => b.id),
         ),
-        this.deps.positions.findPosition(owner.userId, lesson.id),
+        this.deps.positions.findPosition(owner.userId, lesson.id, owner.subjectKind),
         lesson.blocks.some((block) => block.kind === 'certificate')
           ? this.deps.certificates.findByUserAndCourse(owner.userId, lesson.courseId)
           : Promise.resolve(null),
