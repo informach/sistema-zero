@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## Crédito do curso avulso: a regra (proposta Família, 04/12/2026)
+
+`family-commerce/course-credit.ts`: `familyCourseCredit` decide o crédito de UM curso avulso na
+primeira assinatura da família ("Regra proposta do crédito"; tabela `standalone_course_credit`):
+pagamento liquidado e não estornado, sem uso anterior, dentro do prazo original do curso (vitalício
+não expira), titular e quem contrata entre os adultos confirmados (o outro adulto precisa da
+autorização do titular), valor = o pago pelo curso limitado à base depois do cupom (pode zerar a
+base; extras ficam de fora). Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
+incrementos. Teste: `tests/family-course-credit.test.ts`.
+
 ## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
 
 `family-commerce/family-quote.ts`: `familyAnnualNoticeDue({periodEnd, now, sent})` devolve o
