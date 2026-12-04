@@ -1,5 +1,6 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type {
   ActivityAttemptService,
@@ -33,7 +34,7 @@ function learnerInput(headers: Headers, subject: LearnerSubjectFactory): Activit
     subject: subject(headers),
     actor: {
       userId: resolveUserId(headers),
-      sessionExpiresAt: headers['x-auth-session-expires-at'],
+      sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
     },
   }
 }
@@ -84,6 +85,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
           )
           if (revision.activityId !== params.activityId)
             throw new ValidationError('Atividade e versão não combinam.')
+          who.assertCurrent()
           return revision
         },
         {

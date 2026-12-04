@@ -8,20 +8,22 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-00 | P1 | Hooks internos do Auth interceptam healthcheck público | Correção isolada integrada na branch de revisão; aguarda CI/deploy |
 | FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Corrigido; provas HTTP/BFF e SQL verdes; CI pendente |
 | FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Corrigido; autoridade atual, corrida e rollback qualificados em SQL/HTTP |
-| FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Em reprodução |
-| FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Em reprodução |
+| FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Infantil corrigido e qualificado; complemento parental em integração |
+| FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Infantil corrigido; ambas as ordens da corrida em SQL; complemento parental em integração |
 | FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Em reprodução |
 | FAM-06 | P2 | Comunidade parental permite anexos livres | Corrigido; servidor e apresentação qualificados localmente |
 | FAM-07 | Gate | Cursos parentais Kids/parents ainda não aparecem no Aprender | Etapa 3 explicitamente pendente; ponte anterior preservada, sem regressão confirmada |
 | FAM-08 | P2 | Falha do catálogo é exibida como ausência de cursos publicados | Corrigido; página SSR real distingue falha, exceção e vazio |
 | FAM-09 | P2 | Retomada ignora primeira aula iniciada sem conclusão | Corrigido; fatos da retomada conservados no catálogo e Início |
 | FAM-10 | P2 | Cartão semanal converte falha de leitura em zero ou ausência de limite | Corrigido; falhas e ausência explícita de limite diferenciadas |
-| FAM-11 | P1 | Aceitação de duas bases pode atravessar a entrega concorrente | Em reprodução |
+| FAM-11 | P1 | Aceitação de duas bases pode atravessar a entrega concorrente | Corrigido; corrida, retry, replay e renovação qualificados em SQL |
 | FAM-12 | P2 | Anual familiar perde a origem factual do bônus | Corrigido; integrado ao contrato atualizado do crédito do curso |
 | FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Corrigido; histórico familiar factual conferido sem confundir outros produtos |
-| FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Em reprodução |
+| FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Corrigido; seleção devida antes do LIMIT e paridade civil com Core |
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
 | FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | RED confirmado; correção em preparação |
+| FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Em reprodução; não declarar 30/90 integralmente aceito |
+| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Confirmado na fonte; reprodução e paginação em desenho |
 
 ## FAM-00 — readiness do Auth
 
@@ -80,6 +82,27 @@ regressão de família e readiness). Inclui revogação concorrente esperando o 
 vencido depois do UPDATE revertendo efeito e auditoria. Gateway é transporte controlado nessa
 prova; não foi declarado um login completo implantado. Nenhuma migration necessária.
 
+## FAM-03/FAM-04 — fronteira transacional das atividades
+
+REDs reais: conclusão esperava um lock, deixava a autorização vencer e ainda gravava;
+retirada de segurança durante avaliação devolvia recusa, mas deixava evidência aceita.
+A criança conserva agora uma capacidade nominal de Study com SID/versão/família, origem
+da identidade e prazo original do JWT. A decisão só encurta esse prazo. O avaliador externo
+fica fora da TX; o registro do resultado exige segunda admissão explícita com a mesma
+identidade/versão e a revisão/hash do projeto ainda atuais.
+
+O writer usa a fronteira nativa, orçamento por SQL, ledger e efeitos na mesma TX. A ordem
+biblioteca → atividade compartilha a trava da retirada editorial; a revisão é relida depois
+de obter a trava. Sem fonte atual ou prazo durante a espera, tudo reverte, inclusive recibo.
+As duas ordens da corrida, alteração do projeto, JWT vencido e drift de versão foram provados.
+
+Entrega infantil `599fb2fbc`, integrada em `0bab00d91`. A coordenação também reproduziu
+dois escapes de leitura — ficha e listagem de duplas — e fechou a guarda final. Moveu a porta
+de identidade para o domínio, sem dependência domínio → aplicação, mantendo uma definição
+única e a importação antiga de tipos. **26 testes/176 verificações verdes** na composição
+integrada: PostgreSQL real, HTTP/editorial/decisão reais; Auth e suspensão do avaliador são
+dublês explicitamente declarados. Complemento parental separado ainda não recebe aceite.
+
 ## FAM-06 — anexos livres na comunidade parental
 
 A reprodução HTTP enviou arquivo ao `clube-dos-criadores-adulto` e recebeu 201. O servidor
@@ -114,6 +137,32 @@ Indisponibilidade do catálogo tem aviso e nova tentativa; vazio confirmado mant
 Provas locais: Família 22 testes/81 verificações em seis arquivos; o cenário isolado executa
 mais quatro casos internos da página SSR real sobre transporte simulado. O navegador de
 Início foi atualizado para a leitura parcial; sua execução completa permanece para o CI.
+
+## FAM-11 — uma cotação antiga não autoriza uma segunda base
+
+RED: B reservava a cotação antes do lock; A pagava e concluía a entrega; B chegava ao lock
+depois e também abria cobrança. Uma cerca factual local é capturada antes da cobertura e
+comparada dentro da transação de aceitação, sob a trava familiar. A ordem de locks nos
+comandos é família → pedido; nenhuma chamada remota ocorre sob esses locks.
+
+O retry do mesmo claim obsoleto também foi reproduzido: recapturar a cerca, sozinho, não
+bastava. A primeira aceitação agora reconfere cobertura atual e o alvo/janela da renovação;
+replay de pedido já persistido permanece idempotente. Não bloqueia uma contratação legítima
+depois do término, nem uma renovação explícita. Versões MVCC de leases podem provocar
+409 conservador, com recotação, mas nunca conceder uma segunda base.
+
+## FAM-14 — aviso devido antes do lote
+
+RED: as primeiras 200 bases já avisadas em D−30 ocupavam o lote até D−7 e escondiam a 201ª.
+A seleção SQL agora usa o prazo civil de São Paulo e retira avisos já atendidos antes do
+LIMIT; o Core continua conferindo a regra. Os casos de fronteira civil são comparados com
+`familyAnnualNoticeDue`, além da fila com 201 famílias.
+
+FAM-11/14 incorporados de `56ab40064`/`8f559698f`, como `f9cc561a9`/`0f3bf41ac`.
+O merge preserva os contratos de crédito da atualização `1475fea22` e a migration 0032.
+Qualificação da composição integrada: **76 testes/553 verificações em PostgreSQL real**,
+com GUIDs próprios e limpeza, incluindo crédito, renovação, UNKNOWN após 24 horas e entrega.
+O transporte remoto usa dublês declarados; não houve cobrança ou envio de aviso real.
 
 ## FAM-12 e FAM-13 — bônus da primeira base familiar
 
@@ -170,6 +219,10 @@ CI enquanto se define a correção durável; não declarar esse contrato idempot
 - Trilhas editoriais e bibliotecas no Família, guias, sugestão e demonstração adulta não estão
   fechadas. Conferência automática ainda tem regras não compostas; bloquear qualificação dos
   percursos que dependem delas.
+- A aceitação versionada dos combinados na primeira participação e sua autoria operacional
+  continuam requisito de abertura da comunidade; mostrar o texto dos combinados não equivale
+  a registrar aceite. Links externos e imagens do corpo já são neutralizados pelo renderer UGC;
+  não foi introduzido um parser paralelo nem relaxada essa proteção.
 - A Jornada compartilhada continua parcial; J2b-3 e os demais aceites não são substituídos por
   estes ajustes. Escola E/G/A/K/F não iniciada permanece fora de uma declaração de entrega.
 - Domínio, migração produtiva dos compradores, aparelhos físicos, acordos de equipe e revisões

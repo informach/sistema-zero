@@ -69,4 +69,27 @@ describe('healthcheck com as rotas internas montadas', () => {
         expect(response.headers.get('cache-control')).toBe('private, no-store')
       }
   })
+
+  test('variações do caminho não alcançam a fonte privada e a autenticação antecede o parse', async () => {
+    for (const path of [GUARDIAN_SUBJECT_CONTEXT_PATH, TEAM_OPERATION_AUTHORITY_PATH]) {
+      const variants = [
+        path,
+        `${path}/`,
+        path.replace('/auth/', '/%61uth/'),
+        path.replace('/internal/', '/%69nternal/'),
+        path.replace('/auth/', '//auth/'),
+        `/temporary/..${path}`,
+      ]
+      for (const variant of variants) {
+        const response = await app.handle(
+          new Request(`http://localhost${variant}`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: '{',
+          }),
+        )
+        expect([401, 404].includes(response.status), `${variant}: ${response.status}`).toBe(true)
+      }
+    }
+  })
 })

@@ -125,6 +125,73 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       throw new Error('Writer did not reach the PostgreSQL lock barrier')
     }
 
+    test('activity details do not escape the original Study window after the reader returns', async () => {
+      const { published, kid, attempt } = await fixture(false)
+      const reader = h.player.httpDeps.activityPlayer.reader
+      const original = reader.read.bind(reader)
+      reader.read = async (...args) => {
+        const result = await original(...args)
+        h.setNow(new Date(h.now().getTime() + 2100))
+        return result
+      }
+      try {
+        const response = await h.call(
+          h.studentHeaders(kid),
+          'GET',
+          `/members/activities/${published.activity.revision.activityId}/revisions/${attempt.revisionId}`,
+        )
+        expect(response.status).toBe(503)
+        expect(response.body).not.toHaveProperty('content')
+      } finally {
+        reader.read = original
+      }
+    })
+
+    test('pair listings held in PostgreSQL cannot return after the original Study window', async () => {
+      const { published, kid, attempt } = await fixture(false)
+      const familyId = h.state.families.get(kid.profileId)
+      if (!familyId) throw new Error('Missing family fixture')
+      const sibling = h.child(familyId),
+        parent = h.parentOf(kid, sibling)
+      await h.grantLibrary(published.library.id, sibling.profileId)
+      const created = await h.call(
+        h.parentHeaders(parent),
+        'POST',
+        '/members/parents/shared-learning-sessions',
+        {
+          operationId: randomUUID(),
+          revisionId: attempt.revisionId,
+          variantId: attempt.variantId,
+          profileIds: [kid.profileId, sibling.profileId],
+        },
+      )
+      expect(created.status).toBe(200)
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      const gate = h.database.connection.sql.begin(async (tx) => {
+        const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!row) throw new Error('Missing reader barrier')
+        await tx`lock table members.shared_learning_sessions in access exclusive mode`
+        held.resolve(row.pid)
+        await release.promise
+      })
+      const pid = await held.promise,
+        originalTime = h.now()
+      const pending = h.call(h.studentHeaders(kid), 'GET', '/members/shared-learning-sessions/mine')
+      try {
+        await untilBlocked(pid)
+        h.setNow(new Date(originalTime.getTime() + 2100))
+        release.resolve()
+        await gate
+        const response = await pending
+        expect(response.status).toBe(503)
+        expect(response.body).not.toHaveProperty('sessions')
+      } finally {
+        release.resolve()
+        await Promise.allSettled([gate, pending])
+      }
+    }, 15_000)
+
     test('expiry while waiting for the attempt lock rolls back completion and operation receipt', async () => {
       const { kid, attempt } = await fixture(true)
       const operationId = randomUUID(),

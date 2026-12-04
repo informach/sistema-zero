@@ -257,7 +257,9 @@ export class SharedLearningService {
   async mine(input: ActivityLearnerInput) {
     const learner = await this.deps.attempts.learner(input)
     const sessions = await this.deps.repository.sharedSessionsOf(learner.profileId)
-    return Promise.all(sessions.map((session) => this.toView(session)))
+    const views = await Promise.all(sessions.map((session) => this.toView(session)))
+    learner.assertCurrent()
+    return views
   }
 
   /** A criança entra com a própria sessão de estudo e a própria licença; ganha a tentativa dela. */

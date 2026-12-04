@@ -1,9 +1,9 @@
 import { type AccessDecision, AccessDecisionSchema } from '@sistemazero/core/access-rights'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
-import type { LearningStorageProvider } from '../../application/learning/learning-storage-provider'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../learning/learning-storage-window'
+import type { LearningStorageProvider } from '../ports/learning-storage-provider.port'
 
 type ChildContext = Extract<LearningStorageContext, { kind: 'learner_profile' }>
 
