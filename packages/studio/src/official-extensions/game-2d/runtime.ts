@@ -26,8 +26,11 @@ import { buildGameTwoDRuntimeApiSource } from './runtimeContract'
  * `SZGame2D.createSprite(...)` no script.js e seguir o link mental até esta
  * função.
  */
-const gameTwoDEngineSource =
+export function composeGameTwoDEngineSource(nativeHost: string): string {
+  return (
   `(function () {
+  var _multiplayerSpriteCreated;
+  var _multiplayerSpriteDestroyed;
   var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
   // ⚠️ Defensivo de propósito: a família deixou de vir embutida no runtime e passou
   // a ser publicada por quem MONTA o documento. Se algum caminho de montagem
@@ -119,8 +122,13 @@ const gameTwoDEngineSource =
   basicSpriteSceneAdapter +
   buildGameTwoDRuntimeApiSource() +
   gameTwoDInspectionRuntime +
+  nativeHost +
   `
 })();`
+  )
+}
+
+const gameTwoDEngineSource = composeGameTwoDEngineSource('')
 
 // biome-ignore lint/style/useTemplate: o templateGuard.test.ts varre o TEXTO deste arquivo a partir da declaração do motor e conta crases e interpolações; aqui a concatenação é de propósito (sem crase nenhuma, nem neste comentário).
 export const gameTwoDRuntimeSource = buildProjectRunContextRuntime() + '\n' + gameTwoDEngineSource
