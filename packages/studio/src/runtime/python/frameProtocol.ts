@@ -13,6 +13,10 @@ import type {
   StudioRuntimeImage,
   StudioRuntimeInput,
 } from '../types'
+import type {
+  PgzeroPresentationBatch,
+  PgzeroPresentationInput,
+} from './pgzero/presentationProtocol'
 import type { PythonExecutionSnapshot } from './protocol'
 import type { TurtlePresentationBatch } from './turtle/presentationProtocol'
 
@@ -106,6 +110,11 @@ export type PythonFrameCommand = {
    * (`turtle/presentationProtocol.ts`). Só o renderizador Turtle aceita; o Python não o vê.
    */
   | { type: 'turtle-presentation'; batch: TurtlePresentationBatch }
+  /**
+   * A camada da partida compartilhada no Pygame Zero (MP-40): um lote validado nas duas pontas
+   * (`pgzero/presentationProtocol.ts`). Só o renderizador Pygame Zero aceita; o Python não o vê.
+   */
+  | { type: 'pgzero-presentation'; batch: PgzeroPresentationBatch }
 )
 export type PythonFrameMessage = {
   protocol: 1
@@ -127,6 +136,8 @@ export type PythonFrameMessage = {
   | { type: 'pause'; held: boolean; frame: number }
   /** Uma tecla do canvas para a partida Turtle (só com a camada viva, sem repetição). */
   | { type: 'turtle-presentation-key'; key: string; down: boolean }
+  /** Tecla ou toque na tela do Pygame Zero para a partida (só com a camada viva). */
+  | { type: 'pgzero-presentation-input'; input: PgzeroPresentationInput }
   | {
       type: 'ack'
       commandId: number
