@@ -10,9 +10,9 @@ import {
   isProjectAreaType,
 } from './blockContracts'
 import { getSuperName } from './blocks/extendsMutator'
-import { isExtensionAreaFrame } from './extensionAreas'
 import { getParamNames } from './blocks/paramsMutator'
 import type { BehaviorArea, EventObjectCapability, StatementContext } from './blocks/types'
+import { isExtensionAreaFrame } from './extensionAreas'
 
 function statementOwner(connection: Blockly.Connection): Blockly.Block | null {
   const source = connection.getSourceBlock()
