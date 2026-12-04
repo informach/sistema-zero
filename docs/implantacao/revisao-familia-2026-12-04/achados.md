@@ -382,3 +382,34 @@ CI1c77 já tinha ci/typecheck-0/typecheck-3 reprovados por fixtures antigas corr
 cancelada apenas essa execução comprovadamente reprovada para liberar o SHA corrigido; nenhuma
 onda saudável de deploy foi interrompida. d6b622c21 está na staging remota com CI próprio em curso.
 Auth em execução ainda é o deployment anterior: não confundir push com rollout aprovado.
+
+## FAM-26 — aceite das regras antes de participar da comunidade
+
+O PDF (página40) exige aceite antes da primeira participação. O fluxo entregue aceitava publicar
+sem recibo. Correção isolada em andamento no Hub e no Família: versão/hash únicos no Core,
+recibo do adulto atual e guarda transacional também em comentários, reações e edição própria.
+Leitura, denúncia, remoção da própria reação e moderação não exigem aceite. Sem aceite fictício
+para contas antigas. Migration Hub0033 reservada; backend e interface serão publicados juntos.
+
+## FAM-27 — acervo administrativo completo
+
+As listas do Admin terminavam nos200 primeiros registros de bibliotecas, atividades e materiais,
+sem informar continuação. Correção em andamento: páginas limitadas, cursor com escopo e lookup
+pontual, preservando os gates de autoria, materiais privados e publicação. Aumentar o limite ou
+carregar tudo não resolve a causa. Design e reserva de arquivos registrados pela coordenação.
+
+## FAM-28 — consumidor financeiro não é o nome do cliente da borda
+
+RED de serviço e da composição Gateway real→Payments por TCP: a reserva e o início do crédito
+funcionavam, mas a assinatura respondia400 se o Gateway re-assinava como consumidor diferente de
+`funnel`. O guard da primeira cobrança confundia esses dois papéis. Removida apenas a suposição
+do nome; continuam obrigatórios fonte PAID, estorno seguro, consumidor da fonte/reserva, pedido,
+claim, cobrança, chave, valor e prazo exatos. A borda continua recusando outro serviço para as
+rotas de crédito. Provas111 testes/531 verificações, sem falhas, incluindo reservar→iniciar→
+cobrarR$100→aplicar→repetir sem nova captura. Repositórios e Efí são dublês declarados; o Gateway,
+a autenticação HTTP e o transporte TCP do Payments são reais. Nenhuma cobrança real.
+
+## Novo recebimento — saída anual
+
+Remoto0a00874a5 incorporado emc6f682457: saída antecipada e devolução parcial por componente,
+Funnel0036. Está sob revisão; o merge não é aceite da função nem da implantação.

@@ -33,7 +33,7 @@ const consumer = 'funnel'
  * R$ 197 = R$ 100); as seguintes cobram R$ 297. O Payments só aceita a redução com a reserva do
  * crédito iniciada para o mesmo pedido, a mesma cobrança e o valor exato.
  */
-async function fixture() {
+async function fixture(consumer = 'funnel') {
   const payments = new InMemoryPaymentRepository()
   const subscriptions = new InMemorySubscriptionRepository()
   const gateway = new FakePixGateway()
@@ -185,6 +185,22 @@ async function persistSourceRefund(
 }
 
 describe('crédito do curso na primeira cobrança do plano mensal (proposta Família)', () => {
+  test('crédito usa o consumidor financeiro da reserva, inclusive o Gateway re-assinante', async () => {
+    for (const owner of ['gateway', 'billing-owner-qa']) {
+      const f = await fixture(owner)
+      await f.start()
+      const view = await f.create.execute(f.command)
+      expect(view.consumerId).toBe(owner)
+      expect(view.firstPayment?.status).toBe('PAID')
+      expect((await f.payments.findById(view.firstPayment!.id))?.consumerId).toBe(owner)
+      expect(f.gateway.preparationCount).toBe(1)
+      expect(f.gateway.activationCount).toBe(1)
+      expect((await f.credits.apply(owner, f.claim.id, false)).state).toBe('APPLIED')
+      expect((await f.create.execute(f.command)).id).toBe(view.id)
+      expect(f.gateway.preparationCount).toBe(1)
+    }
+  })
+
   test('fonte estornada não autoriza nova primeira cobrança reduzida', async () => {
     const f = await fixture()
     await f.start()
@@ -352,7 +368,6 @@ describe('crédito do curso na primeira cobrança do plano mensal (proposta Fam�
     for (const command of [
       withoutCredit,
       fullPrice,
-      { ...f.command, consumerId: 'outro' },
       {
         ...f.command,
         planChangeCredit: {
@@ -367,6 +382,9 @@ describe('crédito do curso na primeira cobrança do plano mensal (proposta Fam�
     ]) {
       expect(await failure(f.create.execute(command))).toBeInstanceOf(ValidationError)
     }
+    expect(await failure(f.create.execute({ ...f.command, consumerId: 'outro' }))).toBeInstanceOf(
+      CourseCreditConflictError,
+    )
     expect(f.gateway.preparationCount).toBe(0)
   })
 

@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { CancelSubscriptionService } from '../../src/application/cancel-subscription/cancel-subscription.service'
 import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
+import { CourseCreditFirstChargeGuard } from '../../src/application/create-subscription/course-credit-first-charge'
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
+import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
 import { GetAdminPaymentService } from '../../src/application/get-admin-payment/get-admin-payment.service'
 import { GetAdminSubscriptionService } from '../../src/application/get-admin-subscription/get-admin-subscription.service'
 import { GetMyPaymentService } from '../../src/application/get-my-payment/get-my-payment.service'
@@ -64,6 +66,8 @@ import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-bil
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 interface BuildOpts {
+  courseCreditFirstCharge?: boolean
+  consumerASecret?: string
   recoveryConfigurationReady?: boolean
   async?: boolean
   rateLimit?: number
@@ -96,7 +100,7 @@ function buildApp(opts: BuildOpts = {}) {
     .add({
       id: 'sys-a',
       name: 'Sistema A',
-      hmacSecret: 'secret-a',
+      hmacSecret: opts.consumerASecret ?? 'secret-a',
       allowedCidrs: opts.allowedCidrsA ?? ['0.0.0.0/0'],
       isActive: true,
     })
@@ -293,6 +297,25 @@ function buildApp(opts: BuildOpts = {}) {
       new InMemoryIdempotencyStore(),
       { idempotencyTtlSeconds: 3600, idempotencyInFlightTtlSeconds: 120 },
       silentLogger,
+      opts.courseCreditFirstCharge
+        ? new FirstChargeSetupService(
+            subscriptionRepo,
+            repo,
+            gateway,
+            new HandleSubscriptionNotificationService(
+              subscriptionRepo,
+              repo,
+              gateway,
+              new InMemoryWebhookInbox(),
+              silentLogger,
+            ),
+            silentLogger,
+          )
+        : undefined,
+      undefined,
+      opts.courseCreditFirstCharge
+        ? new CourseCreditFirstChargeGuard(repo, new InMemoryCourseCreditLookup(repo))
+        : undefined,
     ),
     getSubscription: new GetSubscriptionService(
       subscriptionRepo,
@@ -2484,6 +2507,135 @@ describe('crédito do curso avulso: rotas do consumidor (proposta Família)', ()
       }),
     })
   }
+
+  test('pipeline Gateway real e Payments TCP preservam o dono financeiro ao aplicar o crédito', async () => {
+    const { createApplication } = await import('../../../api-gateway/src/composition-root')
+    const { loadEnv } = await import('../../../api-gateway/src/infrastructure/config/env')
+    const { default: config } = await import('../../../api-gateway/gateway.config')
+    const financialSecret = 'test-financial-owner-secret-at-least-32-chars'
+    const edgeSecret = 'test-funnel-edge-secret-at-least-32-chars'
+    const { app, repo, gateway } = buildApp({
+      courseCreditFirstCharge: true,
+      consumerASecret: financialSecret,
+    })
+    app.listen({ hostname: '127.0.0.1', port: 0 })
+    const upstream = app.server
+    if (!upstream) throw new Error('Payments TCP não iniciou.')
+    const edge = await createApplication(
+      loadEnv({
+        NODE_ENV: 'test',
+        TRUST_PROXY: 'true',
+        TRUSTED_PROXY_HOPS: '1',
+        GATEWAY_CONSUMER_ID: 'sys-a',
+        GATEWAY_HMAC_SECRET: financialSecret,
+        SHUTDOWN_DRAIN_MS: '0',
+      }),
+      {
+        rawConfig: {
+          consumers: [
+            { id: 'funnel', hmacSecret: edgeSecret, allowedCidrs: ['203.0.113.0/24'] },
+            { id: 'other-service', hmacSecret: edgeSecret, allowedCidrs: ['203.0.113.0/24'] },
+          ],
+          services: {
+            payments: {
+              name: 'payments',
+              upstreamGroups: {
+                default: [{ id: 'payments-local', url: upstream.url.toString() }],
+              },
+            },
+          },
+          routes: config.routes.filter(
+            (route) =>
+              route.id.startsWith('payments-course-credit-') ||
+              route.id === 'payments-subscriptions-create',
+          ),
+        },
+      },
+    )
+    const call = (path: string, payload: unknown, key = '', caller = 'funnel') => {
+      const body = JSON.stringify(payload)
+      return edge.handle(
+        new Request(`http://gateway.test${path}`, {
+          method: 'POST',
+          body,
+          headers: {
+            ...postHeaders(body, { path, key, consumerId: caller, secret: edgeSecret }),
+            'x-auth-user-id': 'forged-admin',
+          },
+        }),
+      )
+    }
+    try {
+      const sourcePaymentId = await paidCourse(repo)
+      const orderId = crypto.randomUUID()
+      const chargeId = crypto.randomUUID()
+      const key = `family-order:${orderId}:subscription:base`
+      const reserve = {
+        operationId: crypto.randomUUID(),
+        orderId,
+        familyId: crypto.randomUUID(),
+        sourcePaymentId,
+        buyerAccountId: owner,
+        amountCents: 19700,
+      }
+      expect((await call('/payments/course-credits', reserve, '', 'other-service')).status).toBe(
+        403,
+      )
+      const reserved = await call('/payments/course-credits', reserve)
+      expect(reserved.status).toBe(201)
+      const { claim } = (await reserved.json()) as { claim: { id: string } }
+      expect((await repo.findById(sourcePaymentId))?.courseCredit?.consumerId).toBe('sys-a')
+      expect(
+        (
+          await call(`/payments/course-credits/${claim.id}/start`, {
+            targets: [{ idempotencyKey: key, chargeId }],
+          })
+        ).status,
+      ).toBe(200)
+      const command = {
+        amountInCents: 29700,
+        firstChargeAmountInCents: 10000,
+        courseCreditId: claim.id,
+        intervalMonths: 1,
+        card: { token: 'test-once-token', brand: 'visa', last4: '4242' },
+        customer: {
+          name: 'Responsável Teste',
+          email: 'teste@example.invalid',
+          document: '52998224725',
+          birth: '1990-05-10',
+          phone: '11999998888',
+          address: {
+            street: 'Rua A',
+            number: '1',
+            neighborhood: 'Centro',
+            zipcode: '01001000',
+            city: 'São Paulo',
+            state: 'SP',
+          },
+        },
+        metadata: { familyOrderId: orderId, chargeId },
+      }
+      const result = await call('/subscriptions', command, key)
+      expect(result.status).toBe(201)
+      const view = (await result.json()) as {
+        id: string
+        consumerId: string
+        firstPayment: { id: string; status: string }
+      }
+      expect(view.consumerId).toBe('sys-a')
+      expect(view.firstPayment.status).toBe('PAID')
+      expect((await repo.findById(view.firstPayment.id))?.amount.amountInCents).toBe(10000n)
+      expect(
+        (await call(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: false })).status,
+      ).toBe(200)
+      expect((await call('/subscriptions', command, key)).status).toBe(201)
+      expect(gateway.preparationCount).toBe(1)
+      expect(gateway.activationCount).toBe(1)
+    } finally {
+      await edge.stop()
+      await app.stop(true)
+    }
+  }, 15_000)
 
   test('reserva, repetição, recusa de corpo e de outro consumidor, aplicação sem cobrança', async () => {
     const { app, repo } = buildApp()

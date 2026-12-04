@@ -9,6 +9,9 @@
   liberam reserva. A primeira mensalidade exige fonte PAID sem estorno ativo em cada rechecagem;
   assinatura já criada mantém replay. Fonte do curso estornada após APPLIED exige conferência
   do pedido ligado; não gera dívida/estorno da base automaticamente.
+- A primeira cobrança com crédito usa o consumidor FINANCEIRO autenticado (inclusive Gateway
+  re-assinante), não o nome lógico `funnel`. Ownership/exato pedido/charge/key/valor/prazo vêm
+  da reserva iniciada. O Gateway continua limitando as rotas do crédito ao Funnel na borda.
 - O histórico interno de compras expõe `hasFamilyBase` factual sem offerId fiscal genérico.
   Campo ausente/legado ou histórico truncado não é prova de primeira assinatura.
 - Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do

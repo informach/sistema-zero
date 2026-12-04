@@ -12,7 +12,8 @@ import type { CreateSubscriptionCommand } from './create-subscription.command'
  * base sai reduzida pelo crédito e as seguintes cobram o preço cheio. O Payments só aceita a
  * redução num pedido da família quando a reserva do crédito, no próprio pagamento do curso, já
  * foi iniciada para este pedido, esta cobrança e este valor exato. A checagem devolvida é repetida
- * antes de preparar e antes de ativar na Efí.
+ * antes de preparar e antes de ativar na Efí. O consumidor é o financeiro autenticado no
+ * Payments (pode ser o Gateway re-assinante), não o nome lógico do cliente na borda.
  */
 export class CourseCreditFirstChargeGuard {
   constructor(
@@ -38,7 +39,6 @@ export class CourseCreditFirstChargeGuard {
       !lookup ||
       reduced === undefined ||
       command.planChangeCredit ||
-      command.consumerId !== 'funnel' ||
       typeof orderId !== 'string' ||
       typeof chargeId !== 'string'
     )

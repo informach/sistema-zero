@@ -2601,3 +2601,18 @@ assume a revisão final dos novos caminhos de consentimento e estorno e a compos
 CI096: SQL dedicado9/9 e tipos5/5 verdes; global falhou apenas na expectativa antiga de nome
 público no teste adulto. Corrigida e qualificada em454af8170. Não foi aprovação de deploy.
 Nenhuma produção, cobrança real, email real ou integração em massa dos contratos locais da Jornada.
+
+## 04/12 — continuação da revisão da proposta completa
+
+Worktree da coordenação: D:/sz-familia-proposta-review-20261204. FAM18 integrada com os
+complementos de ACK/escopo e validade após commit; FAM25 alinha o calendário de base+extras.
+FAM28 corrige o consumidor financeiro da primeira cobrança com crédito, sem alias de dados.
+Gateway real + Payments TCP e serviços:111 testes/531 verificações verdes; Efí/bancos dessa
+prova são dublês. Nenhuma cobrança ou mensagem real.
+
+Reservas atuais das frentes: FAM24 retorno factual da pausa (Funnel/Payments/Gateway, sem DDL);
+FAM26 aceite da comunidade (Hub0033, Core/Hub/Gateway/member-shell/Família; backend e UI juntos);
+FAM27 paginação de autoria (Core/Members/Admin/Gateway, sem DDL prevista). Root assume revisão
+da saída anual recebida no remoto0a00874a5, Funnel0036, sem editar os arquivos reservados dessas
+frentes. Payments0040/0041 e Funnel0035 da revisão já estão integradas. CI saudável d6b622c21
+permanece executando; não cancelar para adiantar pushes. Não publicar contratos locais da Jornada.
