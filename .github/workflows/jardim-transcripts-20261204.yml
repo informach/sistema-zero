@@ -1,0 +1,69 @@
+name: Jardim — transcrições remotas
+on:
+  push:
+    branches: [ops/jardim-videos-20261204]
+permissions:
+  contents: read
+jobs:
+  transcripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar ferramentas no executor remoto
+        run: |
+          npm install -g @railway/cli@5.62.1 --no-audit --no-fund
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+      - name: Conferir as versões e transcrever somente as legendas pendentes
+        env:
+          RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+          const root=process.env.RUNNER_TEMP+'/jardim-transcricoes';mkdirSync(root,{recursive:true});
+          const entries=[{"key": "1-2", "id": "1249500048", "versionUri": "/videos/1249500048/versions/1260766593", "marker": "Jardim-20261204-Aula1-Parte2-24e3f1723cae.mp4", "fileSha256": "24e3f1723caed309e93bc85626352a37c530c5a9e583a3e863dbf765f3047d50", "bytes": 45517025, "duration": 76.1, "oldTrackIds": [345613006, 345613031, 345613056, 345613192]}, {"key": "2-3", "id": "1249500125", "versionUri": "/videos/1249500125/versions/1260766799", "marker": "Jardim-20261204-Aula2-Parte3-de85a2217b6c.mp4", "fileSha256": "de85a2217b6c64f1ea1ead7591d2074579e36cdcb105bc32197389ee37d84728", "bytes": 47871323, "duration": 81.4, "oldTrackIds": [345613710]}];
+          const vars=JSON.parse(execFileSync('railway',['variable','list','--project','415d5a1c-5f75-432c-8445-b395d0977ce3','--environment','f634cff6-aafb-4804-8b69-172fad4e946e','--service','admin','--json'],{encoding:'utf8'}));
+          async function api(path){const r=await fetch('https://api.vimeo.com'+path,{headers:{Authorization:'Bearer '+vars.VIMEO_ACCESS_TOKEN},signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('Vimeo HTTP '+r.status);return r.json();}
+          function stamp(value){const n=Math.round(value*1000);return String(Math.floor(n/3600000)).padStart(2,'0')+':'+String(Math.floor(n/60000)%60).padStart(2,'0')+':'+String(Math.floor(n/1000)%60).padStart(2,'0')+'.'+String(n%1000).padStart(3,'0');}
+          for(const e of entries){
+           const version=await api(e.versionUri);
+           if(!version.active||version.transcode?.status!=='complete'||version.filename!==e.marker||Number(version.filesize)!==e.bytes)throw Error('A versão ativa não corresponde à operação: '+e.key);
+           const tracks=(await api('/videos/'+e.id+'/texttracks')).data.filter(t=>t.active&&t.language.startsWith('pt')&&!e.oldTrackIds.includes(t.id));
+           if(tracks.length===1){
+            const r=await fetch(tracks[0].link,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('VTT HTTP '+r.status);const text=await r.text();if(!text.startsWith('WEBVTT'))throw Error('VTT inválido');
+            writeFileSync(root+'/'+e.key+'.vtt',text);writeFileSync(root+'/'+e.key+'.json',JSON.stringify({entry:e,provider:'Vimeo',trackId:tracks[0].id},null,2));console.log(JSON.stringify({part:e.key,provider:'Vimeo',newTrack:true}));continue;
+           }
+           if(tracks.length>1)throw Error('Mais de uma faixa nova ativa: '+e.key);
+           const files=version.play?.progressive?.filter(f=>f.width>=640).sort((a,b)=>a.size-b.size);
+           if(!files?.length)throw Error('Sem rendition: '+e.key);
+           const r=await fetch(files[0].link,{signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('Rendition HTTP '+r.status);const bytes=Buffer.from(await r.arrayBuffer());if(bytes.length>50*1024*1024)throw Error('Rendition excedeu o limite');
+           const video=root+'/'+e.key+'.mp4',audio=root+'/'+e.key+'.wav';writeFileSync(video,bytes,{mode:0o600});
+           const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=codec_name,codec_type,duration','-of','json',video],{encoding:'utf8'}));
+           execFileSync('ffmpeg',['-nostdin','-hide_banner','-loglevel','error','-i',video,'-vn','-ac','1','-ar','16000',audio]);
+           execFileSync('ffmpeg',['-nostdin','-hide_banner','-loglevel','error','-ss','2','-i',video,'-frames:v','1','-vf','scale=640:-2',root+'/'+e.key+'-inicio.png']);
+           if(!vars.ELEVENLABS_API_KEY)throw Error('Provedor não configurado');
+           const form=new FormData();form.append('file',new Blob([readFileSync(audio)],{type:'audio/wav'}),'jardim-'+e.key+'.wav');form.append('model_id','scribe_v2');form.append('language_code','por');form.append('timestamps_granularity','word');form.append('tag_audio_events','false');
+           const response=await fetch('https://api.elevenlabs.io/v1/speech-to-text',{method:'POST',headers:{'xi-api-key':vars.ELEVENLABS_API_KEY},body:form,signal:AbortSignal.timeout(180000)});if(!response.ok)throw Error('Scribe HTTP '+response.status);
+           const result=await response.json(),words=result.words?.filter(w=>w.type==='word');
+           if(!words?.length||words.some(w=>!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.start<0||w.end<w.start||w.end>e.duration+2))throw Error('Tempos inválidos '+e.key);
+           const cues=[];let pending=[];function flush(){if(!pending.length)return;cues.push({start:pending[0].start,end:pending.at(-1).end,text:pending.map(w=>w.text).join(' ')});pending=[];}
+           for(const w of words){if(pending.length&&(pending.map(w=>w.text).join(' ').length+w.text.length>74||w.end-pending[0].start>4))flush();pending.push(w);if(pending.length>=4&&/[.!?]$/.test(w.text))flush();}flush();
+           const vtt='WEBVTT\n\n'+cues.map((c,i)=>String(i+1)+'\n'+stamp(c.start)+' --> '+stamp(c.end)+'\n'+c.text+'\n').join('\n');
+           writeFileSync(root+'/'+e.key+'.vtt',vtt);writeFileSync(root+'/'+e.key+'.json',JSON.stringify({entry:e,provider:'ElevenLabs Scribe v2',probe,result},null,2));
+           console.log(JSON.stringify({part:e.key,provider:'Scribe v2',cues:cues.length,end:words.at(-1).end}));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jardim-transcricoes-20261204
+          path: |
+            ${{ runner.temp }}/jardim-transcricoes/*.vtt
+            ${{ runner.temp }}/jardim-transcricoes/*.json
+            ${{ runner.temp }}/jardim-transcricoes/*.png
+          retention-days: 3
+          if-no-files-found: ignore
+
