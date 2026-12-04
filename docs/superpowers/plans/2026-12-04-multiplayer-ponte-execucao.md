@@ -1,0 +1,25 @@
+# MP-21: canal limitado por execução
+
+Este lote implementa o canal de capacidades do plano 03. Não cria servidor alternativo, admissão ou módulo `sz` provisório. A sessão online e sua autorização continuam sendo dependências reais. O canal também será consumido pelo simulador local, sem licença ou rede remota.
+
+## Contrato
+
+- Canal dedicado por execução. O host conserva credenciais e transporte; o sandbox recebe número da vaga, identidade da simulação e uma capacidade limitada.
+- Pacotes binários com cabeçalho fixo: versão, tipo, nonce de 128 bits, sequência e comprimento. Conferir tamanho e tipo antes de decodificar/copiar o corpo. Sem JSON arbitrário anterior ao limite e sem URL escolhida pelo jogo.
+- Os únicos pedidos do sandbox são `sendInput`, `sendAction` e `leave`. Pedidos contêm ação e valores limitados. O host atribui metadados de rede; o jogo não escolhe conta, perfil, época, operação ou revisão financeira.
+- Estados usam `ConfirmedSnapshot` do Core, com as identidades da simulação, processo, hashes e própria vaga/época conferidos. Nunca aceitar `KernelStepResult` ou o conjunto de privados. Efeitos e resultados de comando só podem ser públicos ou da própria vaga.
+- Sequências monotônicas por direção, sem reutilização no limite inteiro. Mensagens antigas, de outra execução, malformadas ou com campos extras encerram a capacidade.
+- Filas e assinaturas têm limites fixos. Ações assíncronas recebem cancelamento; respostas tardias não podem sair depois do fechamento. Encerramento é terminal e libera portas, ouvintes, timers e pedidos pendentes.
+- O handshake da janela exige o `contentWindow` exato, nonce e origem esperada; origem opaca `null` nunca basta. Troca/reload aborta a execução anterior.
+
+## Ordem e provas
+
+1. Codec de pacotes e validação semântica do destinatário, com testes negativos e limites.
+2. Endpoints host/sandbox sobre `MessagePort` real, com cancelamento, ações, estado e encerramento idempotente.
+3. Handshake e vínculo da janela na prévia real; testes de iframe hostil, mensagens velhas e reload.
+4. SDK autoral e ciclo de vida dos motores, sem alterar CSP para permitir rede ao jogo.
+5. Conectar o simulador e, depois da autoridade real, a sessão online. Rodar os aceites restantes da MP-21/22/32 antes de marcar etapas completas.
+
+Cada item requer revisão e evidência antes do seguinte. Os testes de pacotes não substituem as provas no navegador ou com o servidor.
+
+Estado: item 1 implementado e revisado, com prova em `docs/qa/multiplayer/MP-21-codec-execucao-20261204.md`. Os endpoints, o handshake, o SDK e as integrações seguintes continuam pendentes.
