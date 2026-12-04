@@ -67,8 +67,11 @@ export function getDeps(): Deps {
     // Lote 15: o ciclo da troca de plano (e-mail da troca pronta, cancelamento que falhou, compra
     // parada, pedido vencido). Uma vez por processo; seguro com várias réplicas (SKIP LOCKED).
     startPlanChangeCycle(getDb(), { gateway, kidsCommunityUrl: env.KIDS_COMMUNITY_URL, alert }, log)
-    // P1-05: retomada das entregas do pedido familiar (pago sem entrega volta sozinho).
-    startFamilyOrderCycle(getDb(), gateway, log)
+    // P1-05: retomada das entregas do pedido familiar (pago sem entrega volta sozinho) e os
+    // avisos de 30 e 7 dias do plano de 12 meses, com o link da conta no Família.
+    startFamilyOrderCycle(getDb(), gateway, log, {
+      accountUrl: new URL('/conta', env.COMMUNITY_URL).href,
+    })
   }
   return cached
 }

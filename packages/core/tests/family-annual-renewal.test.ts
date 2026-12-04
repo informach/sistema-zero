@@ -3,6 +3,7 @@ import {
   FAMILY_QUOTE_ELIGIBILITY_POLICY,
   type FamilyPlanBase,
   FamilyPricingQuoteSchema,
+  familyAnnualNoticeDue,
   familyAnnualRenewal,
 } from '../src/family-commerce'
 
@@ -44,6 +45,26 @@ describe('régua da renovação do plano de 12 meses', () => {
     expect(familyAnnualRenewal({ ...base, renewed: true }, now).state).toBe('renewed')
     const { renewed: _renewed, ...historical } = base
     expect(familyAnnualRenewal(historical, now).state).toBe('renewed')
+  })
+})
+
+describe('avisos de 30 e 7 dias antes do fim', () => {
+  const due = (now: string, sent: number[] = []) =>
+    familyAnnualNoticeDue({ periodEnd: END, now, sent })
+
+  test('o de 30 dias abre com a renovação e o de 7 dias uma semana antes do fim', () => {
+    expect(due('2026-12-15T12:00:00.000Z')).toBeNull()
+    expect(due('2026-12-16T03:00:00.000Z')).toBe(30)
+    expect(due('2027-01-07T12:00:00.000Z', [30])).toBeNull()
+    expect(due('2027-01-08T12:00:00.000Z', [30])).toBe(7)
+    expect(due('2027-01-10T12:00:00.000Z', [30, 7])).toBeNull()
+  })
+
+  test('aviso perdido não sai atrasado depois do seguinte; nada no dia do fim', () => {
+    expect(due('2027-01-10T12:00:00.000Z')).toBe(7)
+    expect(due('2026-12-20T12:00:00.000Z')).toBe(30)
+    expect(due('2027-01-15T12:00:00.000Z')).toBeNull()
+    expect(due('2027-01-16T12:00:00.000Z')).toBeNull()
   })
 })
 

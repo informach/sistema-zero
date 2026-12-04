@@ -1,12 +1,32 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
+
+Fila extra do relógio do pedido familiar (`cycle-runner.ts` aceita filas extras com trava própria;
+`wiring.ts` a compõe; `deps.ts` passa `accountUrl` = `COMMUNITY_URL/conta`, a conta no Família onde
+a família renova). `family-order/annual-notices.ts` (`createAnnualRenewalNotices`): no máximo uma
+volta a cada 10 min por processo, só das 8 h às 21 h de São Paulo; o prazo devido vem do Core
+(`familyAnnualNoticeDue`); o contato é de quem comprou (`/auth/internal/users/emails` pelo Gateway,
+lotes de 100; contato ilegível fica sem aviso, Auth fora do ar interrompe a volta) e o envio é o
+modelo `family-annual-renewal-notice` do Messaging com a chave
+`annual-renewal:<pedido>:<componente>:<dias>`. Só depois do envio aceito grava
+`funil.annual_renewal_notices` (PK pedido+componente+prazo, prazo restrito a 30/7; migration
+`0031`). `annual-notice-store.ts`: base de 12 meses (`calendar_months` 12, espelho SQL de
+`isFamilyBaseDelivery`, conferido de novo no Core) com operação de entrega concluída, componente
+sem retenção, `period.endsAt` na janela, sem o aviso de 7 dias e sem renovação PAGA da mesma família
+(`renew_license` financiada começando no fim deste período). Reembolso por componente ainda não
+existe; quando existir, a fila precisa pular o componente devolvido. Testes:
+`tests/unit/family-order-annual-notices.test.ts`, a fila extra em `family-order-cycle.test.ts` e o
+SQL em `tests/integration/family-order-annual-notices-postgres.test.ts`
+(`FAMILY_ORDERS_TEST_DATABASE_URL`, também nos dois workflows de CI).
+
 ## Pedido familiar: renovação do plano de 12 meses (proposta Família, 04/12/2026)
 
 `buildFamilyOrder` (`family-order/build-order.ts`, `acquisitionOf`): a base cotada com
 `renewsLicense` vira a aquisição `renew_license` (licença e versão renovadas, período novo da
 cotação) e cada criança extra da mesma cotação (sem `coTerm`) vira `scheduled_license` com o mesmo
 período; o resto continua `new_license`. Assim o pagamento antes do fim nunca adianta o período: o
-plano de entrega usa o período congelado. Os avisos D-30/D-7 ainda não saem do funil. Fixtures
+plano de entrega usa o período congelado. Os avisos de 30 e 7 dias estão na seção seguinte. Fixtures
 `ANNUAL_PLAN`/`ANNUAL_EXTRA`; teste: o caso "renovação do plano de 12 meses" em
 `tests/unit/family-order-plan.test.ts`.
 

@@ -1362,6 +1362,18 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
     },
     {
+      // Proposta Família, avisos de 30 e 7 dias do plano de 12 meses: e-mail e primeiro nome de
+      // quem comprou, em lotes de até 100 contas. Só o funil, por HMAC; nunca JWT nem criança.
+      id: 'auth-internal-users-emails',
+      methods: ['POST'],
+      pathPattern: '/auth/internal/users/emails',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'auth-jwks',
       methods: ['GET'],
       pathPattern: '/auth/.well-known/jwks.json',

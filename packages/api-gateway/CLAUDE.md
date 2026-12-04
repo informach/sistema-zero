@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Contatos de quem comprou para os avisos do plano de 12 meses (04/12/2026)
+
+`auth-internal-users-emails` (`POST /auth/internal/users/emails`): só o funil, por HMAC
+(`allowedConsumers: ['funnel']`), `authInternalTransforms`, corpo pequeno, 120/min. Devolve e-mail
+e primeiro nome por lote de contas (o Auth aceita até 100). Teste em
+`tests/unit/family-identity-config.test.ts`.
+
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
 `payments-my-subscription-pause` (`POST /payments/my/subscriptions/:id/pause`): JWT, conta

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
+
+`family-commerce/family-quote.ts`: `familyAnnualNoticeDue({periodEnd, now, sent})` devolve o
+prazo devido agora (de `FAMILY_SUBSCRIPTION_RULES.annualNoticeDays`, em dias civis de São Paulo até
+o fim): o menor prazo já alcançado, se ainda não enviado. Um aviso perdido não sai atrasado depois
+do seguinte (no D-5 sem nenhum enviado vai só o de 7), e nada sai no dia do fim nem depois. Quem
+envia é o funil. Teste: "avisos de 30 e 7 dias" em `tests/family-annual-renewal.test.ts`.
+
 ## Renovação do plano de 12 meses com novo aceite (proposta Família, 04/12/2026)
 
 `family-commerce/family-quote.ts`: `familyAnnualRenewal(base, agora)` é a régua única da janela

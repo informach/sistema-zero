@@ -435,6 +435,27 @@ export function familyAnnualRenewal(base: FamilyPlanBase, now: Date | string): F
   }
 }
 
+/**
+ * Qual aviso do fim do plano de 12 meses é devido agora (`annualNoticeDays`, dias civis de São
+ * Paulo até o fim): o menor prazo que já chegou e ainda não foi enviado. Um aviso perdido não é
+ * mandado atrasado quando o seguinte já venceu, e nada sai no dia do fim nem depois dele.
+ */
+export function familyAnnualNoticeDue(input: {
+  periodEnd: string
+  now: Date | string
+  sent: readonly number[]
+}): number | null {
+  const nowIso = typeof input.now === 'string' ? input.now : input.now.toISOString()
+  if (Date.parse(nowIso) >= Date.parse(input.periodEnd)) return null
+  const days = contractDaysBetween(nowIso, input.periodEnd)
+  if (days === 0) return null
+  const due = [...FAMILY_SUBSCRIPTION_RULES.annualNoticeDays]
+    .sort((a, b) => a - b)
+    .find((notice) => notice >= days)
+  if (due === undefined || input.sent.some((notice) => notice <= due)) return null
+  return due
+}
+
 type RenewalCandidate = Readonly<{
   unit: PriceUnit
   pricingMode: 'one_time' | 'subscription'

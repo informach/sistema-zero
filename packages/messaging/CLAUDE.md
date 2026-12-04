@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Aviso do fim do plano de 12 meses (proposta Família, 04/12/2026)
+
+`scripts/family-annual-renewal-templates.ts` → `family-annual-renewal-notice` (só e-mail, consumer
+`funnel`, variáveis `nome`, `dias`, `data`, `link`), composto no `seed-templates.ts`. A copy diz a
+data do fim, que a renovação não é automática e exige novo aceite de 12 meses, que nenhuma cobrança
+acontece sem essa confirmação e a continuidade 30/90 dos trabalhos iniciados. Rodar o seed antes de
+ligar a assinatura familiar. Teste: `tests/unit/family-annual-renewal-templates.test.ts`.
+
 ## Lembrete da pausa mensal (proposta Família, 04/12/2026)
 
 `scripts/family-pause-templates.ts` → `family-pause-reminder` (só e-mail, consumer `payments`,
