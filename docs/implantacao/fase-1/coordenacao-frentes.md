@@ -2165,3 +2165,81 @@ feito neste registro. A estrutura antiga só pode ser retirada depois do aceite 
 Na atualização desta nota, a staging local incorporou por fast-forward `b32ab9432`, com a
 entrega externa Família 1.7 de passagem do aparelho à criança. O novo fetch solicitado pela
 direção confirmou o mesmo SHA remoto; a qualificação de `57639e785` não cobre esse novo delta.
+
+## 04/12 — Reserva: Jornada única + Sistema Zero Escola (sessão externa)
+
+A direção passou a esta sessão a implementação da Jornada única (repasse acima, `3b747c3fc`,
+`d981911ff`, `107d810c0`) e, em seguida, o Sistema Zero Escola do canvas de 04/12/2026 (gestão,
+professores, Kids e Família com escola). Documento da frente:
+[escola](../escola/README.md). Worktree `D:/sz-escola-20261204`, destacada da `origin/staging`
+`107d810c0`. A Jornada vem antes; a coordenação revisa e faz a integração final dela.
+
+Arquivos comuns que esta frente toca (inventário antes de alterar fronteiras):
+
+- **Members:**
+  - aprendizagem: autorização de curso e aula, contexto de aula, leitores de progresso, seção,
+    certificado e avaliação, fatos de aula e entregas;
+  - acesso: `CheckAccessService`, guarda V1, sombra;
+  - gamificação e namespace de recompensa;
+  - Jornada: seed, políticas Kids e adulto, preparação e revisões;
+  - cópia de curso (`course-sync`), equivalências, distribuição de cursos;
+  - rotas internas novas para vagas escolares;
+  - `lesson_curriculum_refs` (BNCC).
+- **Core:** `journey` (currículo único, `courseState` por destino), `course`, `access-rights`,
+  `security/kids-session` (variante `school`), `institutions` (só escola), subpath novo
+  `school-pricing`.
+- **Auth:** claim `app` (kids, familia, escola), perfil com guarda `institutional_provisional`,
+  bilhete, tablet e crachá da escola.
+- **Gateway:** arquivos de rota novos importados numa linha; cabeçalho `x-auth-app` vindo do
+  claim; ramo da sessão `school` na política do Kids; rotas do aluno da escola.
+- **Institutions:** retirada de clínica, parceira, código, cortesia e plano combinado; turma,
+  ano letivo, contrato, cobranças, importação, recados e aula em sala.
+- **Apps:** member-shell (login com app, Zappy pela regra da escola), Kids (Jornada canônica,
+  tablet da escola, Para fazer), Família (Jornada do adulto canônica, bilhete, aba Escola),
+  Admin (um editor da Jornada, origem do curso, Escolas) e o app novo `packages/escola`.
+
+Ordinais assumidos, conferidos de novo antes de cada geração: **Members 0239+, Auth 0054+,
+Institutions 0014+**; Hub 0033+ e Catalog 0020+ só se precisar. Nenhuma migration publicada é
+editada. Se outra frente publicar antes no mesmo número, esta frente gera o seguinte pelo CLI.
+
+Divisão com a frente Família na transição da comunidade adulta: esta sessão entrega a
+correspondência curricular, as equivalências e a conversão qualificada dos fatos e direitos;
+entrada sem filho, telas, endereços e DNS, comunicação e retirada do app antigo continuam com a
+frente Família. Arquivos de Minha família e da Conta são combinados aqui antes de cada lote que
+os toca. Sem produção, cobrança, mensagem real ou consulta a dado de cliente.
+
+### Conferência da coordenação — passagem ao Kids (04/12/2026)
+
+A coordenação verifica a entrega Família 1.7 incorporada em `b32ab9432`. Reserva limitada:
+`member-shell/src/routes/study-access.ts`, sua prova `tests/kids-study-bff.test.ts`,
+`community-kids/src/components/kids/student-entry.tsx` e `community-kids/tests/study-entry.test.tsx`.
+A sessão parental antiga do próprio Kids permanecia aberta na tela da criança depois de o
+Família encerrar sua sessão regular; a revogação do Kids só ocorria em `studyEnter`.
+
+Três REDs reproduziram cookie parental preservado e resposta 200 inclusive quando o Auth
+recusava logout ou ficava indisponível. `studyPrepare` passou a conferir a sessão e encerrar
+somente a parental local, com confirmação antes de preparar a entrada. Preserva aparelho,
+sessão infantil e outros dispositivos; a UI avisa as outras abas do Kids após confirmação.
+A regressão de `studyEnter` conserva o caso de um novo login parental entre preparar e entrar.
+A prova BFF dirigida passou com 23 testes/119 verificações. Fonte Auth foi dublê controlado;
+isso não é aceite publicado nem comprovação da integração real entre os dois aplicativos.
+A UI passou em 13/45; rota Família em 9/34 e botão em 4/15. Duas regressões existentes do
+logout Auth passaram no PostgreSQL real (2/5), em banco por GUID já removido. Qualificam a
+primitiva de revogação; não são uma prova composta de login humano ou BFF ligado ao SQL.
+
+Nova atualização incorporada por fast-forward `5839b972d`: boas-vindas Família 1.8a, curso para
+pais e reserva da frente Jornada/Escola. Foi preservada; somente o arquivo de coordenação
+coincidia com a nota local, reaplicada depois do avanço. Esta correção não implementa a Jornada
+única nem altera login, currículo, licenças, ordinais ou os módulos reservados à frente Escola.
+
+### Conferência da coordenação — boas-vindas e troca de conta (04/12/2026)
+
+A coordenação assumiu o ajuste da entrega Família 1.8a: `familia/src/server/welcome.ts`,
+`app/boas-vindas/{page,welcome-client}.tsx` e suas provas `tests/welcome*`/fixture. Dois REDs
+demonstraram que uma aba antiga podia escrever seu nome na conta de quem entrou depois.
+O formulário passa a conta original em `x-sz-viewer`, e o BFF recusa 409 antes das duas escritas
+se a conta atual for outra ou a prova faltar. Regra alinhada à edição de perfil adulto existente.
+
+O arquivo BFF passou completo (8 testes/39 verificações). A prova de navegador verifica o
+cabeçalho da tela real no GitHub, com transporte controlado; não declarar integração Auth real
+por esses testes. Não altera Auth, identidade escolar, currículo nem as reservas da Jornada.

@@ -39,6 +39,34 @@ afterEach(() => {
 })
 
 describe('entrada da criança', () => {
+  test('preparação que encerrou a sessão parental avisa as outras abas do Kids', async () => {
+    const key = 'sz:kids:session-change'
+    const before = localStorage.getItem(key)
+    install(() => Response.json({ ok: true, sessionEnded: true }))
+    try {
+      render(<StudentEntry profiles={profiles} />)
+      await waitFor(() => expect(localStorage.getItem(key) !== before).toBe(true))
+      expect(screen.getByRole('button', { name: /André/ }).hasAttribute('disabled')).toBe(false)
+    } finally {
+      if (before === null) localStorage.removeItem(key)
+      else localStorage.setItem(key, before)
+    }
+  })
+
+  test('encerramento parental inconclusivo mantém os perfis bloqueados para entrada', async () => {
+    const paths: string[] = []
+    install((path) => {
+      paths.push(path)
+      return Response.json({ error: { code: 'SESSION_REVOKE_FAILED' } }, { status: 503 })
+    })
+    render(<StudentEntry profiles={profiles} />)
+    expect(await screen.findByText(/Não conseguimos preparar o acesso/)).toBeTruthy()
+    const card = screen.getByRole('button', { name: /André/ })
+    expect(card.hasAttribute('disabled')).toBe(true)
+    fireEvent.click(card)
+    expect(paths).toEqual(['/api/study/prepare'])
+  })
+
   test('o suporte escolhe o perfil sem preparar aparelho nem pedir código dos pais', async () => {
     const paths: string[] = []
     install((path) => {

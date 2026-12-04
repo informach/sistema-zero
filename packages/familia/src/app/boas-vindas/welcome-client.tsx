@@ -44,15 +44,19 @@ const ERRORS: Record<string, string> = {
   ADULT_PUBLIC_IDENTITY_CONFLICT: 'O apelido foi alterado em outra tela. Abra esta página de novo.',
   IMPERSONATION_FORBIDDEN: 'No acesso da equipe não dá para escolher o apelido da pessoa.',
   INVALID_INPUT: 'Confira o nome e o apelido e tente de novo.',
+  SESSION_CHANGED: 'A conta mudou em outra aba. Abra as boas-vindas de novo antes de continuar.',
 }
 
 type Errors = { firstName?: string; lastName?: string; nickname?: string; form?: string }
 
 export function WelcomeClient({
+  viewerId,
   firstName: initialFirst,
   lastName: initialLast,
   identity,
 }: {
+  /** Conta que abriu este formulário; o cookie de outra aba não muda o dono do envio. */
+  viewerId: string
   firstName: string
   lastName: string
   /** `null`: o Auth não respondeu; a pessoa ainda pode tentar, e o Auth decide no envio. */
@@ -100,7 +104,7 @@ export function WelcomeClient({
     try {
       const response = await fetch('/api/familia/boas-vindas', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-sz-viewer': viewerId },
         body: JSON.stringify({
           firstName: firstName.trim(),
           lastName: lastName.trim(),

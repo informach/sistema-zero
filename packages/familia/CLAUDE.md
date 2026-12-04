@@ -22,13 +22,16 @@ pergunta de boas-vindas organiza o Início sem obrigar a cadastrar criança."
   (`server/public-identity.ts`, somente leitura, 2,5 s) na conta adulta própria e manda para
   `/boas-vindas` quem está sem apelido (inclusive o moderado). Auth fora: segue sem mandar.
 - **Gravação:** `POST /api/familia/boas-vindas` (`server/welcome.ts`, fábrica testável): sessão
-  própria (suporte, perfil e Kids 403) → corpo estrito → `PATCH /auth/me` só se o nome mudou (antes:
+  própria (suporte, perfil e Kids 403) → conta da página em `x-sz-viewer` (ausente/diferente: 409
+  `SESSION_CHANGED`, antes de qualquer gravação) → corpo estrito → `PATCH /auth/me` só se o nome mudou (antes:
   o Auth confere o apelido contra o nome ATUAL) → `PUT /auth/me/public-identity` → `next`
   (`me_and_child_now` → `/minha-familia/criancas`, o resto → Início). Erro do upstream volta só
   com código e frase.
 - **Mudar depois:** cartão "Você no Sistema Zero" no Resumo de Minha família
   (`components/familia/parents/public-identity-card.tsx`).
 - Provas: `tests/welcome.test.ts` e `tests/welcome-browser.mjs` (1280 e 390 px).
+  `WelcomeClient.viewerId` vem da sessão que abriu o formulário. Trocar o cookie em outra aba
+  não autoriza salvar nome ou apelido do formulário anterior na nova conta.
 
 ## Entregar o aparelho à criança (proposta Família 1.7, 04/12/2026)
 
