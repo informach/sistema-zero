@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type {
-  PurchasedOfferComponent,
-  PurchasedOfferSnapshotV2,
+import { fundingGroups } from '@sistemazero/core/commerce/family-order'
+import {
+  FamilyPricingQuoteSchema,
+  type PurchasedOfferComponent,
+  type PurchasedOfferSnapshotV2,
+  prorateByRemainingDays,
 } from '@sistemazero/core/family-commerce'
 import { buildFamilyOrder } from '../../src/server/family-order/build-order'
 import {
@@ -51,6 +54,109 @@ function edited(
 const empty = { fundings: [], charges: [], cycles: [], operations: [] }
 
 describe('P1-05: regras do pedido familiar', () => {
+  test('proposta Família: criança extra numa base vigente é cobrança única que termina com a base', () => {
+    const original = familyQuote([MONTHLY_EXTRA])
+    const component = original.components[0],
+      line = original.snapshot.lines[0]
+    if (!component || !line) throw new Error('Componente ausente.')
+    const licenseId = randomUUID()
+    const base = {
+      licenseId,
+      licenseVersion: 3,
+      pricingMode: 'subscription' as const,
+      periodStart: '2026-11-11T15:00:00.000Z',
+      periodEnd: '2026-12-11T15:00:00.000Z',
+      extraProfiles: 0,
+    }
+    const proration = prorateByRemainingDays({
+      referenceCents: line.grossCents,
+      referenceStart: base.periodStart,
+      referenceEnd: base.periodEnd,
+      componentStart: original.snapshot.quotedAt,
+    })
+    const charged = proration.chargedCents
+    const quote = FamilyPricingQuoteSchema.parse({
+      ...original,
+      snapshot: {
+        ...original.snapshot,
+        lines: [
+          {
+            ...line,
+            discountCents: line.grossCents - charged,
+            netCents: charged,
+            newMoneyCents: charged,
+          },
+        ],
+        saleTotalCents: charged,
+        newMoneyChargedCents: charged,
+      },
+      eligibility: {
+        ...original.eligibility,
+        coverage: {
+          ...original.eligibility.coverage,
+          activeFamilyPlan: {
+            includesGame: true,
+            includesFreeTools: true,
+            includesDigitalCatalog: true,
+            base,
+          },
+          admittedProfiles: 2,
+        },
+      },
+      components: [{ ...component, coTerm: { licenseId, licenseVersion: 3, proration } }],
+    })
+    expect(charged).toBeGreaterThan(0)
+    expect(charged).toBeLessThan(line.grossCents)
+    const built = buildFamilyOrder({
+      orderId: randomUUID(),
+      accountId: randomUUID(),
+      quote,
+      acceptances: acceptancesFor(quote),
+      libraryIds: {},
+      workshops: [],
+      creditCents: 0,
+      acceptedAt: '2026-12-01T12:02:00.000Z',
+    })
+    const extra = built.snapshot.components[0]
+    expect(extra).toMatchObject({
+      grossCents: line.grossCents,
+      discountCents: line.grossCents - charged,
+      netCents: charged,
+      billingAgreementRef: null,
+      autoRenew: false,
+      duration: {
+        kind: 'co_termed',
+        parentComponentId: licenseId,
+        parentContractVersion: 3,
+        endsAt: base.periodEnd,
+      },
+      delivery: {
+        kind: 'family_profile_extension',
+        parent: { kind: 'existing_family_license', licenseId, expectedLicenseVersion: 3 },
+      },
+    })
+    expect(built.snapshot.pricingMode).toBe('one_time')
+    const groups = fundingGroups(built.snapshot.components)
+    expect(groups.recurring).toHaveLength(0)
+    expect(groups.oneTime.map((item) => item.componentId)).toEqual([extra?.id as string])
+    // Sem a base cotada o mesmo extra não é coterminal: a cotação recusa o documento.
+    expect(() =>
+      FamilyPricingQuoteSchema.parse({
+        ...quote,
+        eligibility: original.eligibility,
+      }),
+    ).toThrow()
+    // A vigência paga vai até o fim da base, nunca um ciclo próprio.
+    const plan = planOperations({
+      ...empty,
+      snapshot: built.snapshot,
+      components: [funded(extra?.id as string)],
+    })
+    expect(plan.operations).toMatchObject([
+      { generation: 1, cyclePaymentId: null, period: { endsAt: base.periodEnd } },
+    ])
+  })
+
   test('a entrega conserva o destino de biblioteca congelado pela quote, sem redirecionar pelo slug', () => {
     const original = familyQuote([ANNUAL_LIBRARY]),
       component = original.components[0],

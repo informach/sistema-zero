@@ -94,7 +94,12 @@ export function buildFamilyOrder(
         quantity: item.quantity,
         libraryId: item.benefits.library ? (input.libraryIds[item.benefits.library] ?? null) : null,
         parentComponentId:
-          item.benefits.additionalProfileCapacity > 0 ? (plan?.componentId ?? null) : null,
+          item.benefits.additionalProfileCapacity > 0 && !item.coTerm
+            ? (plan?.componentId ?? null)
+            : null,
+        existingLicense: item.coTerm
+          ? { licenseId: item.coTerm.licenseId, licenseVersion: item.coTerm.licenseVersion }
+          : null,
       })
     } catch (error) {
       throw new FamilyOrderValidationError(
@@ -118,13 +123,21 @@ export function buildFamilyOrder(
       },
       delivery,
       acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
-      duration:
-        item.accessPolicy.mode === 'billing_cycle'
+      // Criança extra numa base vigente: cobrança única proporcional e o mesmo término da base.
+      // Na renovação ela passa a acompanhar a base (fluxo do Payments), sem acordo próprio.
+      duration: item.coTerm
+        ? {
+            kind: 'co_termed',
+            parentComponentId: item.coTerm.licenseId,
+            parentContractVersion: item.coTerm.licenseVersion,
+            endsAt: item.coTerm.proration.referenceEnd,
+          }
+        : item.accessPolicy.mode === 'billing_cycle'
           ? { kind: 'billing_cycle', intervalMonths: item.billingIntervalMonths ?? 1 }
           : { kind: 'calendar_months', months: item.accessPolicy.months },
       occurrencePriceAllocations: [],
-      billingAgreementRef: recurring ? agreementRef : null,
-      autoRenew: item.autoRenew,
+      billingAgreementRef: recurring && !item.coTerm ? agreementRef : null,
+      autoRenew: item.coTerm ? false : item.autoRenew,
       guaranteeDays: item.guaranteeDays,
       refundPolicyVersion: FAMILY_REFUND_POLICY,
       profileAllocationPolicyVersion: FAMILY_ALLOCATION_POLICY,

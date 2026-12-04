@@ -17,6 +17,19 @@
   limitado ao saldo não devolvido). Meio para cima, uma vez por componente, em BigInt; devolvem a
   memória de cálculo. Exemplo da proposta em `tests/family-proration.test.ts`: 53900 com 180/365
   = 26581; 90/180 desses = 13291.
+- `ProrationMemorySchema` refaz a conta na validação (memória que não sai das próprias datas e
+  do preço é recusada). `FamilyPlanBaseSchema` / `activeFamilyPlan.base` (opcional e anulável:
+  documentos antigos continuam válidos) e o componente `coTerm` da cotação (`{licenseId,
+  licenseVersion, proration}`): só em `additional_profile` com base congelada na mesma cotação,
+  mesmo período e modalidade, entrada = `quotedAt`, bruto = referência, líquido = cobrado.
+- Criança extra numa base vigente no PEDIDO (`commerce/family-order.ts`): `benefitDelivery` recebe
+  `existingLicense` (exclusivo com `parentComponentId`) e emite o pai
+  `{kind:'existing_family_license', licenseId, expectedLicenseVersion}`. O
+  `PurchasedOfferComponentSchema` exige então duração `co_termed` com `parentComponentId =
+  licenseId` e `parentContractVersion = expectedLicenseVersion` ("Perfil extra na base vigente
+  termina junto com ela."). `fundingGroups` a põe em `oneTime` (cobrança única, sem acordo). O
+  teto `FAMILY_EXTRA_PROFILES_MAX` (3, `family-quote.ts`) é o que o Members confere na entrega; o
+  Catalog prova que é igual ao `max_per_family` da tabela. Teste: `tests/family-order.test.ts`.
 
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 

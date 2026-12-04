@@ -385,7 +385,8 @@ export class BenefitDeliveryError extends Error {
  * Entrega congelada de um componente cotado, a partir dos benefícios da oferta (nunca do catálogo
  * atual): plano familiar = Jornada + ferramentas livres (+ jogo no direto) para N perfis;
  * biblioteca = só a biblioteca publicada (id da P1-10); jogo ou ferramentas avulsos = só eles por
- * perfil. Perfil extra amplia o plano principal (`family_profile_extension`).
+ * perfil. Perfil extra amplia o plano principal do mesmo pedido ou a base vigente
+ * (`existing_family_license`), sempre por `family_profile_extension`.
  */
 export function benefitDelivery(
   input: Readonly<{
@@ -393,15 +394,26 @@ export function benefitDelivery(
     quantity: number
     libraryId: string | null
     parentComponentId: string | null
+    /** Base familiar vigente que a criança extra amplia (proposta Família: mesmo término). */
+    existingLicense?: Readonly<{ licenseId: string; licenseVersion: number }> | null
   }>,
 ): PurchasedOfferComponent['delivery'] {
   const { benefits, quantity } = input
   if (benefits.additionalProfileCapacity > 0) {
-    if (!input.parentComponentId)
-      throw new BenefitDeliveryError('Perfil extra sem plano principal no mesmo pedido (P1-06).')
+    const existing = input.existingLicense ?? null
+    if (existing && input.parentComponentId)
+      throw new BenefitDeliveryError('Perfil extra com dois planos principais.')
+    if (!existing && !input.parentComponentId)
+      throw new BenefitDeliveryError('Perfil extra sem plano principal.')
     return {
       kind: 'family_profile_extension',
-      parent: { kind: 'purchase_component', componentId: input.parentComponentId },
+      parent: existing
+        ? {
+            kind: 'existing_family_license',
+            licenseId: existing.licenseId,
+            expectedLicenseVersion: existing.licenseVersion,
+          }
+        : { kind: 'purchase_component', componentId: input.parentComponentId as string },
       additionalProfiles: benefits.additionalProfileCapacity * quantity,
       allocation: { kind: 'pending_selection' },
     }

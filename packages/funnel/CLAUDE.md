@@ -1,5 +1,17 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Pedido familiar: criança extra numa base vigente (proposta Família, 04/12/2026)
+
+Quando a cotação traz `coTerm` (criança extra com a base da família em andamento),
+`buildFamilyOrder` (`family-order/build-order.ts`) monta o componente com pai
+`existing_family_license` (a licença e a versão cotadas), duração `co_termed` até o fim da base,
+`billingAgreementRef: null` e `autoRenew: false`, mesmo que a oferta da extra seja mensal: ela é
+cobrança ÚNICA proporcional (`fundingGroups` → `oneTime`; nada de assinatura nova nem exigência de
+cartão por recorrência; o crédito pode financiar). Na renovação a extra passa a acompanhar o
+acordo da base: isso é do Payments e ainda não existe. A entrega manda `parentComponent: null`
+(o Members lê a base no banco). Teste: o caso "proposta Família" em
+`tests/unit/family-order-plan.test.ts`.
+
 ## Pedido familiar: biblioteca publicada pelo Members (P1-10, 02/12/2026)
 
 `gatewayLibraryDirectory` (`family-order/gateway-adapters.ts`, ligado em `wiring.ts`) pergunta

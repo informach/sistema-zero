@@ -1723,6 +1723,13 @@
       "when": 1796388162921,
       "tag": "0245_course_equivalences_immutable",
       "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1796391891656,
+      "tag": "0246_amusing_penance",
+      "breakpoints": true
     }
   ]
 }

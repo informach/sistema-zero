@@ -5368,6 +5368,49 @@ export const accessSourceEndings = members.table(
 )
 
 /**
+ * Proposta Família (04/12/2026): cada período pago da base familiar e das crianças extras, gravado
+ * na entrega do componente. A criança extra que entra depois acompanha a periodicidade e o término
+ * da base e paga a fração dos dias restantes: a cotação lê daqui o período vigente da base e
+ * quantas extras já estão ligadas a ela. `base_source_id` só existe na linha do extra.
+ */
+export const purchaseSourcePeriods = members.table(
+  'purchase_source_periods',
+  {
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    periodStartsAt: timestamp('period_starts_at', { withTimezone: true }).notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }).notNull(),
+    pricingMode: text('pricing_mode').notNull(),
+    baseSourceId: uuid('base_source_id'),
+    additionalProfiles: integer('additional_profiles'),
+    operationId: uuid('operation_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.sourceKind, t.sourceId, t.periodStartsAt],
+      name: 'purchase_source_periods_pk',
+    }),
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId],
+      foreignColumns: [accessGrantSources.kind, accessGrantSources.id],
+      name: 'purchase_source_periods_source_fk',
+    }),
+    check('purchase_source_periods_kind_check', sql`${t.sourceKind} = 'purchase'`),
+    check('purchase_source_periods_interval_check', sql`${t.periodEndsAt} > ${t.periodStartsAt}`),
+    check(
+      'purchase_source_periods_mode_check',
+      sql`${t.pricingMode} in ('one_time', 'subscription')`,
+    ),
+    check(
+      'purchase_source_periods_extra_check',
+      sql`(${t.baseSourceId} is null and ${t.additionalProfiles} is null) or (${t.baseSourceId} is not null and ${t.baseSourceId} <> ${t.sourceId} and ${t.additionalProfiles} between 1 and 100)`,
+    ),
+    index('purchase_source_periods_base_idx').on(t.baseSourceId, t.periodEndsAt),
+  ],
+)
+
+/**
  * P1-03: início de um trabalho próprio coberto por uma fonte, conferido no servidor contra as
  * concessões atuais. É a prova de cobertura que a continuidade 30/90 usa depois do fim.
  */

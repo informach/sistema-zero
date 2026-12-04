@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { CommercialTermsSchema, type FamilyQuoteCoverage } from '@sistemazero/core/family-commerce'
+import {
+  CommercialTermsSchema,
+  FAMILY_EXTRA_PROFILES_MAX,
+  FamilyPricingQuoteSchema,
+  type FamilyQuoteCoverage,
+} from '@sistemazero/core/family-commerce'
 import {
   buildFamilyQuote,
   type FamilyPriceRevision,
@@ -259,9 +264,119 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
         ]),
       ).message,
     ).toBe('A assinatura aceita até 3 crianças extras.')
-    // Base vigente: a criança entra no mesmo contrato, com valor proporcional (P1-06).
+    // Plano vigente sem base de compra direta (parceria, legado): não recebe extra por aqui.
     for (const code of ['perfil-extra-mensal-v2', 'perfil-extra-12-meses-v2'])
-      expect(refusal(() => quote([[code, 1]], subscriber)).message).toContain('mudança de plano')
+      expect(refusal(() => quote([[code, 1]], subscriber)).message).toContain('fale com a equipe')
+  })
+
+  function withBase(
+    pricingMode: 'one_time' | 'subscription',
+    periodStart: string,
+    periodEnd: string,
+    extraProfiles = 0,
+  ): FamilyQuoteCoverage {
+    return {
+      ...subscriber,
+      activeFamilyPlan: {
+        ...subscriber.activeFamilyPlan,
+        base: {
+          licenseId: '0b6f6d1e-6a43-4c58-9b8e-1f2a3c4d5e6f',
+          licenseVersion: 1,
+          pricingMode,
+          periodStart,
+          periodEnd,
+          extraProfiles,
+        },
+      },
+    }
+  }
+  // 01/12/2026 em São Paulo; faltam 180 dos 365 dias da base anual (exemplo da proposta).
+  const annualBase = withBase('one_time', '2026-05-30T03:00:00.000Z', '2027-05-30T03:00:00.000Z')
+
+  test('criança extra numa base vigente: mesmo término e só os dias que faltam', () => {
+    const result = quote([['perfil-extra-12-meses-v2', 1]], annualBase)
+    const [component] = result.components
+    const [line] = result.snapshot.lines
+    expect(component?.coTerm).toEqual({
+      licenseId: '0b6f6d1e-6a43-4c58-9b8e-1f2a3c4d5e6f',
+      licenseVersion: 1,
+      proration: {
+        kind: 'remaining_days',
+        timeZone: 'America/Sao_Paulo',
+        referenceCents: 53900,
+        referenceStart: '2026-05-30T03:00:00.000Z',
+        referenceEnd: '2027-05-30T03:00:00.000Z',
+        componentStart: now.toISOString(),
+        referenceDays: 365,
+        remainingDays: 180,
+        chargedCents: 26581,
+      },
+    })
+    expect(line).toMatchObject({ grossCents: 53900, discountCents: 27319, netCents: 26581 })
+    expect(result.snapshot.saleTotalCents).toBe(26581)
+    expect(Date.parse(result.snapshot.expiresAt)).toBeLessThanOrEqual(
+      Date.parse('2027-05-30T03:00:00.000Z'),
+    )
+    // Mensal: faltam 10 dos 30 dias do ciclo; R$ 49,90 × 10/30 = R$ 16,63.
+    const monthly = withBase('subscription', '2026-11-11T03:00:00.000Z', '2026-12-11T03:00:00.000Z')
+    expect(quote([['perfil-extra-mensal-v2', 1]], monthly).snapshot.saleTotalCents).toBe(1663)
+    expect(quote([['perfil-extra-mensal-v2', 2]], monthly).snapshot.lines[0]).toMatchObject({
+      grossCents: 9980,
+      netCents: 3327,
+    })
+  })
+
+  test('criança extra numa base vigente: forma de pagamento, teto e base encerrada', () => {
+    expect(refusal(() => quote([['perfil-extra-mensal-v2', 1]], annualBase)).message).toBe(
+      'A criança extra acompanha a forma de pagamento do plano atual.',
+    )
+    const full = withBase('one_time', '2026-05-30T03:00:00.000Z', '2027-05-30T03:00:00.000Z', 3)
+    expect(refusal(() => quote([['perfil-extra-12-meses-v2', 1]], full)).message).toBe(
+      'A assinatura aceita até 3 crianças extras.',
+    )
+    const two = withBase('one_time', '2026-05-30T03:00:00.000Z', '2027-05-30T03:00:00.000Z', 2)
+    expect(quote([['perfil-extra-12-meses-v2', 1]], two).snapshot.saleTotalCents).toBe(26581)
+    expect(refusal(() => quote([['perfil-extra-12-meses-v2', 2]], two)).message).toBe(
+      'A assinatura aceita até 3 crianças extras.',
+    )
+    // O ciclo termina hoje em São Paulo: não sobra dia para cobrar.
+    const ending = withBase('one_time', '2025-12-01T15:00:00.000Z', '2026-12-01T23:00:00.000Z')
+    expect(refusal(() => quote([['perfil-extra-12-meses-v2', 1]], ending)).message).toContain(
+      'já terminou',
+    )
+  })
+
+  test('a cotação coterminal não aceita valor nem período fora da memória de cálculo', () => {
+    const result = quote([['perfil-extra-12-meses-v2', 1]], annualBase)
+    const [line] = result.snapshot.lines
+    const [component] = result.components
+    if (!line || !component?.coTerm) throw new Error('Cotação coterminal ausente.')
+    const charged = { ...line, discountCents: 0, netCents: 53900, newMoneyCents: 53900 }
+    const fullPrice = {
+      ...result,
+      snapshot: {
+        ...result.snapshot,
+        lines: [charged],
+        saleTotalCents: 53900,
+        newMoneyChargedCents: 53900,
+      },
+    }
+    expect(FamilyPricingQuoteSchema.safeParse(fullPrice).success).toBe(false)
+    const { coTerm: _dropped, ...withoutCoTerm } = component
+    expect(
+      FamilyPricingQuoteSchema.safeParse({ ...result, components: [withoutCoTerm] }).success,
+    ).toBe(false)
+    const tampered = {
+      ...component,
+      coTerm: {
+        ...component.coTerm,
+        proration: { ...component.coTerm.proration, remainingDays: 200 },
+      },
+    }
+    expect(FamilyPricingQuoteSchema.safeParse({ ...result, components: [tampered] }).success).toBe(
+      false,
+    )
+    expect(FamilyPricingQuoteSchema.safeParse(result).success).toBe(true)
   })
 
   test('biblioteca avulsa: cada licença atende dois perfis da família sem assinatura', () => {
@@ -378,4 +493,8 @@ test('biblioteca sem cobertura medida explicitamente não é tratada como zero p
   )
   expect(result.code).toBe('FAMILY_QUOTE_NOT_ELIGIBLE')
   expect(result.message).toContain('cobertura')
+})
+
+test('proposta Família: o teto de crianças extras da tabela oficial é o mesmo que o Members confere', () => {
+  expect(familyPricingSource().prices.extra_profile.max_per_family).toBe(FAMILY_EXTRA_PROFILES_MAX)
 })

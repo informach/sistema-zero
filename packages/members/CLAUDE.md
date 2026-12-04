@@ -14,6 +14,36 @@ O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
 - Provado em Postgres 16 local descartável em 04/12/2026 (`ACCESS_RIGHTS_TEST_DATABASE_URL`):
   biblioteca publicada depois da compra conta como coberta, sem grant próprio.
 
+## Período da base familiar e das crianças extras (proposta Família, 04/12/2026)
+
+Migration gerada `0246_amusing_penance` (só CREATE TABLE, FK e índice): `purchase_source_periods`,
+PK `(source_kind='purchase', source_id, period_starts_at)`, FK para `access_grant_sources`,
+`pricing_mode` (`one_time`|`subscription`), `base_source_id` + `additional_profiles` só na linha da
+criança extra (CHECK), índice `(base_source_id, period_ends_at)`.
+- **Escrita:** `DrizzlePurchaseFulfillmentRepository.fulfill`, na mesma transação da fonte, grava o
+  período de `purchaseSourceTerm` (`domain/commerce/purchase-delivery.ts`): base = família como
+  beneficiária, capacidade, jornada Kids e sem biblioteca; extra = `family_profile_extension` com
+  pai no mesmo pedido (`base_source_id = purchaseSourceId(pedido, pai)`). `billing_cycle` →
+  subscription; o resto → one_time. Mesmo início repetido com o mesmo conteúdo é idempotente;
+  conteúdo diferente = `EntitlementConflictError`. A extra do mesmo pedido pode ser entregue antes
+  da base (sem FK na base). Fontes anteriores à tabela não têm linha: a cotação recusa o extra até
+  a renovação.
+- **Leitura:** `family-commerce-coverage.repository.ts` (`currentPlanBase`, mesmo snapshot)
+  devolve `activeFamilyPlan.base` com a única base de compra vigente (`start <= agora < fim`) e a
+  soma das extras confirmadas ligadas a ela no período; nenhuma ou mais de uma base = `null`.
+- **Criança extra numa base vigente** (pai `existing_family_license`, duração `co_termed`): o
+  `fulfill` trava a fonte da BASE antes da própria (`readExistingFamilyBase`, sempre nessa ordem;
+  duas extras da mesma base entram uma de cada vez) e lê no mesmo snapshot a versão, as concessões
+  ativas, a linha de período que contém o início da extra e as extras já ligadas.
+  `purchaseDeliveryPlan(command, base)` exige base confirmada na versão cotada, da mesma família,
+  término igual ao fim do período da base e `extras + novas <= FAMILY_EXTRA_PROFILES_MAX` (3, do
+  Core); senão `needs_review` com o motivo. Copia os recursos/ações da base válidos no início da
+  extra até o fim pago, com `capacity = additionalProfiles`. O período grava `base_source_id` =
+  `licenseId`. Base renovada entre a cotação e a entrega (outra versão) vai para revisão.
+- Testes: os casos "proposta Família" no fim de `tests/db/commerce-fulfillment.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodados num Postgres 16 local descartável em 04/12/2026) e
+  `tests/unit/purchase-delivery-existing-base.test.ts` (roda no CI).
+
 ## Minha lista (proposta Família 1.8) (04/12/2026)
 
 Marcador PRIVADO de curso do aluno. Guardar NÃO matricula, não concede acesso, não toca progresso e

@@ -221,6 +221,20 @@ export const PurchasedOfferComponentSchema = z
         path: ['acquisition'],
         message: 'Período adquirido ultrapassa o término coterminal.',
       })
+    const extensionParent =
+      component.delivery.kind === 'family_profile_extension' ? component.delivery.parent : null
+    // Extra numa base vigente termina com ela: duração coterminal amarrada à mesma licença.
+    if (
+      extensionParent?.kind === 'existing_family_license' &&
+      (component.duration.kind !== 'co_termed' ||
+        component.duration.parentComponentId !== extensionParent.licenseId ||
+        component.duration.parentContractVersion !== extensionParent.expectedLicenseVersion)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['duration'],
+        message: 'Perfil extra na base vigente termina junto com ela.',
+      })
     if (
       component.delivery.kind === 'family_profile_extension' &&
       component.duration.kind === 'workshop_occurrences'

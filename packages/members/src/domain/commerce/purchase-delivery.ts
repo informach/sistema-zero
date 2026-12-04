@@ -3,6 +3,7 @@ import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
 } from '@sistemazero/core/commerce/family-order'
+import { FAMILY_EXTRA_PROFILES_MAX } from '@sistemazero/core/family-commerce'
 import { stableAccessId } from '../access-rights/stable-id'
 import { EntitlementConflictError } from '../entitlement/entitlement.errors'
 
@@ -27,9 +28,108 @@ export type PurchaseDeliveryPlan = Readonly<{
   grants: AccessGrant[]
 }>
 
+/**
+ * Base familiar já entregue, lida sob a trava da fonte dela, para a criança extra comprada depois
+ * (proposta Família: "Ela entra no contrato da sua base e termina na mesma data").
+ */
+export type ExistingFamilyBase = Readonly<{
+  source: Readonly<{
+    version: number
+    state: string
+    beneficiaryKind: string
+    beneficiaryId: string
+  }> | null
+  /** Período pago da base que contém o início da extra; `null` sem linha única. */
+  period: Readonly<{ startsAt: string; endsAt: string }> | null
+  grants: readonly Pick<AccessGrant, 'resource' | 'actions' | 'startsAt' | 'endsAt'>[]
+  /** Crianças extras confirmadas já ligadas a esta base no mesmo período. */
+  extraProfiles: number
+}>
+
+type GrantTemplate = Readonly<{
+  resource: AccessGrant['resource']
+  actions: readonly AccessGrant['actions'][number][]
+  startsAt: string
+  endsAt: string | null
+}>
+
+const needsReview = (
+  command: ComponentFulfillmentCommand,
+  reason: string,
+): ComponentFulfillmentReceipt => ({
+  status: 'needs_review',
+  operationId: command.operationId,
+  reason,
+})
+
+/**
+ * Recursos da base que a criança extra recebe: os que valem no início dela, até o fim pago da
+ * base. A base precisa ser a cotada (mesma versão, confirmada, da mesma família) e o período,
+ * o mesmo; o teto de extras é conferido aqui, sob a trava da base.
+ */
+function existingBaseTemplates(
+  command: ComponentFulfillmentCommand,
+  base: ExistingFamilyBase | undefined,
+): GrantTemplate[] | ComponentFulfillmentReceipt {
+  const delivery = command.component.delivery
+  if (
+    delivery.kind !== 'family_profile_extension' ||
+    delivery.parent.kind !== 'existing_family_license'
+  )
+    return needsReview(command, 'Perfil extra sem base vigente.')
+  const source = base?.source
+  if (!base || !source)
+    return needsReview(command, 'A base desta criança extra não foi encontrada.')
+  if (source.state !== 'confirmed' || source.version !== delivery.parent.expectedLicenseVersion)
+    return needsReview(
+      command,
+      'O plano da família mudou desde a cotação; a entrega precisa de revisão.',
+    )
+  const beneficiary = command.beneficiary
+  if (
+    beneficiary.kind !== 'family' ||
+    source.beneficiaryKind !== 'family' ||
+    source.beneficiaryId.toLowerCase() !== beneficiary.familyId.toLowerCase()
+  )
+    return needsReview(command, 'A base desta criança extra é de outra família.')
+  const { startsAt, endsAt } = command.period
+  const period = base.period
+  if (
+    !period ||
+    endsAt === null ||
+    Date.parse(period.endsAt) !== Date.parse(endsAt) ||
+    Date.parse(period.startsAt) > Date.parse(startsAt) ||
+    Date.parse(startsAt) >= Date.parse(endsAt)
+  )
+    return needsReview(command, 'A criança extra não termina junto com o período atual da base.')
+  if (base.extraProfiles + delivery.additionalProfiles > FAMILY_EXTRA_PROFILES_MAX)
+    return needsReview(command, 'A família já tem o máximo de crianças extras neste período.')
+  const start = Date.parse(startsAt)
+  const seen = new Set<string>()
+  const templates: GrantTemplate[] = []
+  for (const grant of base.grants) {
+    const grantEnd = grant.endsAt === null ? Number.POSITIVE_INFINITY : Date.parse(grant.endsAt)
+    if (Date.parse(grant.startsAt) > start || grantEnd <= start) continue
+    const actions = [...new Set(grant.actions)].sort()
+    const key = JSON.stringify([grant.resource, actions])
+    if (seen.has(key)) continue
+    seen.add(key)
+    templates.push({
+      resource: grant.resource,
+      actions,
+      startsAt,
+      endsAt: grantEnd < Date.parse(endsAt) ? (grant.endsAt as string) : endsAt,
+    })
+  }
+  if (!templates.length)
+    return needsReview(command, 'O plano principal do perfil extra não concede recursos.')
+  return templates
+}
+
 /** Only the acquired component supplies resources; pending workshops never become a broad grant. */
 export function purchaseDeliveryPlan(
   command: ComponentFulfillmentCommand,
+  existingBase?: ExistingFamilyBase,
 ): PurchaseDeliveryPlan | ComponentFulfillmentReceipt {
   const component = command.component,
     delivery = component.delivery
@@ -44,36 +144,41 @@ export function purchaseDeliveryPlan(
       dependency: 'P1-16',
       reason: 'Ingresso da oficina: ocorrência e participação são da P1-16.',
     }
-  let grantsFrom = component
+  let templates: readonly GrantTemplate[]
   let capacity: number | null
   let preselected: readonly string[] = []
-  if (delivery.kind === 'resource_access') capacity = delivery.profileCapacity
-  else {
-    if (delivery.parent.kind !== 'purchase_component' || !command.parentComponent)
-      return {
-        status: 'needs_review',
-        operationId: command.operationId,
-        reason: 'Perfil extra em plano já existente é da troca de plano (P1-06).',
-      }
-    grantsFrom = command.parentComponent
+  const period = { startsAt: command.period.startsAt, endsAt: command.period.endsAt }
+  if (delivery.kind === 'resource_access') {
+    capacity = delivery.profileCapacity
+    templates = delivery.resources.map((resource) => ({
+      resource,
+      actions: delivery.actions,
+      ...period,
+    }))
+  } else {
     capacity = delivery.additionalProfiles
     if (delivery.allocation.kind === 'selected_profiles')
       preselected = delivery.allocation.profileIds
-  }
-  const resources = grantsFrom.delivery
-  if (resources.kind !== 'resource_access')
-    return {
-      status: 'needs_review',
-      operationId: command.operationId,
-      reason: 'O plano principal do perfil extra não concede recursos.',
+    if (delivery.parent.kind === 'existing_family_license') {
+      const fromBase = existingBaseTemplates(command, existingBase)
+      if (!Array.isArray(fromBase)) return fromBase
+      templates = fromBase
+    } else {
+      const resources = command.parentComponent?.delivery
+      if (!resources)
+        return needsReview(command, 'Perfil extra sem o plano principal do mesmo pedido.')
+      if (resources.kind !== 'resource_access')
+        return needsReview(command, 'O plano principal do perfil extra não concede recursos.')
+      templates = resources.resources.map((resource) => ({
+        resource,
+        actions: resources.actions,
+        ...period,
+      }))
     }
+  }
   const beneficiary = command.beneficiary
   if ((beneficiary.kind === 'profile') !== (capacity === null))
-    return {
-      status: 'needs_review',
-      operationId: command.operationId,
-      reason: 'Beneficiário incompatível com a capacidade comprada.',
-    }
+    return needsReview(command, 'Beneficiário incompatível com a capacidade comprada.')
   const source: PurchaseDeliveryPlan['source'] = {
     kind: 'purchase',
     id: purchaseSourceId(command.orderId, command.componentId),
@@ -85,18 +190,67 @@ export function purchaseDeliveryPlan(
     beneficiary,
     capacity,
     preselected,
-    grants: resources.resources.map((resource, index) => ({
+    grants: templates.map((template, index) => ({
       id: stableAccessId('purchase-grant', source.id, String(source.version), String(index)),
       beneficiary,
       source,
-      resource,
-      actions: [...resources.actions],
-      startsAt: command.period.startsAt,
-      endsAt: command.period.endsAt,
+      resource: template.resource,
+      actions: [...template.actions],
+      startsAt: template.startsAt,
+      endsAt: template.endsAt,
       policyVersion: PURCHASE_FULFILLMENT_POLICY,
       status: 'active',
     })),
   }
+}
+
+export type PurchaseSourceTerm = Readonly<{
+  sourceId: string
+  periodStartsAt: string
+  periodEndsAt: string
+  pricingMode: 'one_time' | 'subscription'
+  baseSourceId: string | null
+  additionalProfiles: number | null
+}>
+
+/**
+ * Período pago da base familiar ou da criança extra ligada a ela (proposta Família), guardado na
+ * entrega para a cotação seguinte saber a periodicidade, o término e as extras da base. A extra
+ * aponta para a base do mesmo pedido ou para a base vigente que ela acompanha. Outros
+ * componentes (biblioteca, jogo ou ferramentas avulsos) não guardam nada aqui.
+ */
+export function purchaseSourceTerm(
+  command: ComponentFulfillmentCommand,
+  sourceId: string,
+): PurchaseSourceTerm | null {
+  const { component, period } = command
+  if (command.beneficiary.kind !== 'family' || period.endsAt === null) return null
+  const delivery = component.delivery
+  const common = {
+    sourceId,
+    periodStartsAt: period.startsAt,
+    periodEndsAt: period.endsAt,
+    pricingMode:
+      component.duration.kind === 'billing_cycle'
+        ? ('subscription' as const)
+        : ('one_time' as const),
+  }
+  if (delivery.kind === 'family_profile_extension')
+    return {
+      ...common,
+      baseSourceId:
+        delivery.parent.kind === 'purchase_component'
+          ? purchaseSourceId(command.orderId, delivery.parent.componentId)
+          : delivery.parent.licenseId,
+      additionalProfiles: delivery.additionalProfiles,
+    }
+  const familyBase =
+    delivery.profileCapacity !== null &&
+    delivery.resources.some(
+      (resource) => resource.kind === 'journey' && resource.audience === 'kids',
+    ) &&
+    !delivery.resources.some((resource) => resource.kind === 'activity_library')
+  return familyBase ? { ...common, baseSourceId: null, additionalProfiles: null } : null
 }
 
 /** Paid intervals only merge for equal resources/actions/policy; unpaid gaps stay intact. */

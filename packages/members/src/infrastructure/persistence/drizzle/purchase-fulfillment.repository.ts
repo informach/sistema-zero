@@ -8,13 +8,16 @@ import {
   ProfileSelectionReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, inArray, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import { stableAccessId } from '../../../domain/access-rights/stable-id'
 import {
+  type ExistingFamilyBase,
   fundedPurchaseGrants,
+  type PurchaseSourceTerm,
   purchaseDeliveryPlan,
   purchaseSourceId,
+  purchaseSourceTerm,
 } from '../../../domain/commerce/purchase-delivery'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type { PurchaseFulfillment } from '../../../domain/ports/purchase-fulfillment.port'
@@ -35,7 +38,147 @@ import {
   accessGrants,
   accessRightsOperations,
   profileAllocations,
+  purchaseSourcePeriods,
 } from './schema'
+
+/** Mesmo período repetido é idempotente; outro conteúdo no mesmo início exige revisão. */
+async function recordPurchaseSourcePeriod(
+  tx: AccessSourceTransaction,
+  term: PurchaseSourceTerm,
+  operationId: string,
+  now: Date,
+) {
+  const startsAt = new Date(term.periodStartsAt)
+  const inserted = await tx
+    .insert(purchaseSourcePeriods)
+    .values({
+      sourceKind: 'purchase',
+      sourceId: term.sourceId,
+      periodStartsAt: startsAt,
+      periodEndsAt: new Date(term.periodEndsAt),
+      pricingMode: term.pricingMode,
+      baseSourceId: term.baseSourceId,
+      additionalProfiles: term.additionalProfiles,
+      operationId,
+      recordedAt: now,
+    })
+    .onConflictDoNothing()
+    .returning({ sourceId: purchaseSourcePeriods.sourceId })
+  if (inserted.length) return
+  const [existing] = await tx
+    .select()
+    .from(purchaseSourcePeriods)
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        eq(purchaseSourcePeriods.sourceId, term.sourceId),
+        eq(purchaseSourcePeriods.periodStartsAt, startsAt),
+      ),
+    )
+  if (
+    !existing ||
+    existing.periodEndsAt.getTime() !== Date.parse(term.periodEndsAt) ||
+    existing.pricingMode !== term.pricingMode ||
+    existing.baseSourceId !== term.baseSourceId ||
+    existing.additionalProfiles !== term.additionalProfiles
+  )
+    throw new EntitlementConflictError(
+      'Período já registrado com outro conteúdo; revisão necessária.',
+    )
+}
+
+/**
+ * Criança extra numa base vigente: trava a fonte da base (antes da própria, sempre nessa ordem) e
+ * lê, no mesmo snapshot, a versão, as concessões ativas, o período pago que contém o início da
+ * extra e as extras já ligadas a ele. Duas extras da mesma base entram uma de cada vez, então o
+ * teto não é furado por concorrência.
+ */
+async function readExistingFamilyBase(
+  tx: AccessSourceTransaction,
+  command: ComponentFulfillmentCommand,
+): Promise<ExistingFamilyBase | undefined> {
+  const delivery = command.component.delivery
+  if (
+    delivery.kind !== 'family_profile_extension' ||
+    delivery.parent.kind !== 'existing_family_license'
+  )
+    return undefined
+  const baseId = delivery.parent.licenseId
+  await lockSource(tx, { kind: 'purchase', id: baseId })
+  const [source] = await tx
+    .select()
+    .from(accessGrantSources)
+    .where(and(eq(accessGrantSources.kind, 'purchase'), eq(accessGrantSources.id, baseId)))
+  if (!source) return { source: null, period: null, grants: [], extraProfiles: 0 }
+  const startsAt = new Date(command.period.startsAt)
+  const containing = and(
+    eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+    lte(purchaseSourcePeriods.periodStartsAt, startsAt),
+    gt(purchaseSourcePeriods.periodEndsAt, startsAt),
+  )
+  const periods = await tx
+    .select()
+    .from(purchaseSourcePeriods)
+    .where(
+      and(
+        containing,
+        eq(purchaseSourcePeriods.sourceId, baseId),
+        isNull(purchaseSourcePeriods.baseSourceId),
+      ),
+    )
+    .limit(2)
+  const [period] = periods
+  const grants = await tx
+    .select()
+    .from(accessGrants)
+    .where(
+      and(
+        eq(accessGrants.sourceKind, 'purchase'),
+        eq(accessGrants.sourceId, baseId),
+        eq(accessGrants.sourceVersion, source.version),
+        eq(accessGrants.status, 'active'),
+      ),
+    )
+    .limit(1_001)
+  if (grants.length > 1_000)
+    throw new EntitlementConflictError('Cobertura da base excede o limite; revisão necessária.')
+  const [extras] = await tx
+    .select({
+      total: sql<number>`coalesce(sum(${purchaseSourcePeriods.additionalProfiles}), 0)::int`,
+    })
+    .from(purchaseSourcePeriods)
+    .innerJoin(
+      accessGrantSources,
+      and(
+        eq(accessGrantSources.kind, purchaseSourcePeriods.sourceKind),
+        eq(accessGrantSources.id, purchaseSourcePeriods.sourceId),
+        eq(accessGrantSources.state, 'confirmed'),
+      ),
+    )
+    .where(and(containing, eq(purchaseSourcePeriods.baseSourceId, baseId)))
+  return {
+    source: {
+      version: source.version,
+      state: source.state,
+      beneficiaryKind: source.beneficiaryKind,
+      beneficiaryId: source.beneficiaryId,
+    },
+    period:
+      periods.length === 1 && period
+        ? {
+            startsAt: period.periodStartsAt.toISOString(),
+            endsAt: period.periodEndsAt.toISOString(),
+          }
+        : null,
+    grants: grants.map((row) => ({
+      resource: row.resource,
+      actions: row.actions,
+      startsAt: row.startsAt.toISOString(),
+      endsAt: row.endsAt?.toISOString() ?? null,
+    })),
+    extraProfiles: Number(extras?.total ?? 0),
+  }
+}
 
 function validClock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio comercial inválido.')
@@ -90,7 +233,7 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         ComponentFulfillmentReceiptSchema,
       )
       if (prior) return prior
-      const plan = purchaseDeliveryPlan(command)
+      const plan = purchaseDeliveryPlan(command, await readExistingFamilyBase(tx, command))
       if (plan.status !== 'ready') return plan
       await lockSource(tx, plan.source)
       const [current] = await tx.select().from(accessGrantSources).where(sourceKey(plan.source))
@@ -155,6 +298,8 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         },
         now,
       )
+      const term = purchaseSourceTerm(command, plan.source.id)
+      if (term) await recordPurchaseSourcePeriod(tx, term, command.operationId, now)
       const allocationIds: string[] = []
       if (command.generation === 1)
         for (const profileId of [...plan.preselected].sort()) {

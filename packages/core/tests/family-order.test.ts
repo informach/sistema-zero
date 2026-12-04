@@ -402,4 +402,80 @@ describe('P1-05: pedido com componentes independentes', () => {
       profileCapacity: 2,
     })
   })
+
+  test('proposta Família: criança extra numa base vigente termina com ela', () => {
+    const extra = {
+      familyProfileCapacity: 0,
+      libraryProfileCapacity: 0,
+      additionalProfileCapacity: 1,
+      journey: false,
+      globalCommunity: false,
+      freeTools: false,
+      game: false,
+      library: null,
+      includesNewLibraryPublications: false,
+      digitalCatalog: false,
+    } as const
+    const licenseId = randomUUID()
+    const delivery = benefitDelivery({
+      benefits: extra,
+      quantity: 1,
+      libraryId: null,
+      parentComponentId: null,
+      existingLicense: { licenseId, licenseVersion: 3 },
+    })
+    expect(delivery).toEqual({
+      kind: 'family_profile_extension',
+      parent: { kind: 'existing_family_license', licenseId, expectedLicenseVersion: 3 },
+      additionalProfiles: 1,
+      allocation: { kind: 'pending_selection' },
+    })
+    expect(() =>
+      benefitDelivery({
+        benefits: extra,
+        quantity: 1,
+        libraryId: null,
+        parentComponentId: monthlyPlan.id,
+        existingLicense: { licenseId, licenseVersion: 3 },
+      }),
+    ).toThrow(BenefitDeliveryError)
+    const endsAt = '2027-05-30T03:00:00.000Z'
+    const coTermed = base({
+      grossCents: 53900,
+      discountCents: 27319,
+      netCents: 26581,
+      delivery,
+      duration: {
+        kind: 'co_termed',
+        parentComponentId: licenseId,
+        parentContractVersion: 3,
+        endsAt,
+      },
+    })
+    const parsed = PurchasedOfferComponentSchema.parse(coTermed)
+    expect(componentPeriod(parsed, fundedAt, null)).toEqual({ startsAt: fundedAt, endsAt })
+    expect(fundingGroups([parsed]).oneTime).toEqual([
+      { componentId: parsed.id, amountCents: 26581 },
+    ])
+    // Fim próprio, outra licença ou outra versão da base: o extra não acompanha a base.
+    for (const duration of [
+      { kind: 'calendar_months', months: 12 },
+      { kind: 'co_termed', parentComponentId: randomUUID(), parentContractVersion: 3, endsAt },
+      { kind: 'co_termed', parentComponentId: licenseId, parentContractVersion: 4, endsAt },
+    ] as const)
+      expect(PurchasedOfferComponentSchema.safeParse({ ...coTermed, duration }).success).toBe(false)
+    const command = ComponentFulfillmentCommandSchema.safeParse({
+      operationId: randomUUID(),
+      orderId: randomUUID(),
+      componentId: parsed.id,
+      generation: 1,
+      snapshotSha256: 'b'.repeat(64),
+      component: parsed,
+      parentComponent: null,
+      beneficiary: { kind: 'family', familyId: randomUUID() },
+      fundedAt,
+      period: { startsAt: fundedAt, endsAt },
+    })
+    expect(command.success).toBe(true)
+  })
 })
