@@ -76,6 +76,7 @@ export async function openActivityPlayerHarness(
     logger?: Logger
     evaluator?: ActivityObjectiveEvaluator
     beforeCoverageReturn?: () => Promise<void>
+    afterStartPrepared?: () => Promise<void>
   } = {},
 ) {
   const database = await openAccessRightsDatabase()
@@ -207,7 +208,13 @@ export async function openActivityPlayerHarness(
     clock,
     logger,
     access: accessRights.learner,
-    continuity: accessRights.continuity,
+    continuity: {
+      async prepareStart(...args: Parameters<typeof accessRights.continuity.prepareStart>) {
+        const proof = await accessRights.continuity.prepareStart(...args)
+        await options.afterStartPrepared?.()
+        return proof
+      },
+    },
     coverage: {
       async coverage(input) {
         const response = await accessRights.guardianCoverage.coverage(input)
@@ -375,6 +382,7 @@ export async function openActivityPlayerHarness(
     reviewer,
     libraryRepo,
     journeyCourses,
+    continuity: accessRights.continuity,
     setNow: (value: Date) => {
       now = value
     },

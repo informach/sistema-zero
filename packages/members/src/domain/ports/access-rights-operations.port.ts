@@ -47,6 +47,7 @@ export type ContinuityCandidate = Readonly<{
   sourceId: string
   sourceState: string
   grant: Readonly<{
+    resource: ResourceRef
     id: string
     sourceVersion: number
     beneficiaryKind: string

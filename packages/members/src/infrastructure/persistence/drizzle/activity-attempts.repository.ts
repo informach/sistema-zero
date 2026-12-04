@@ -5,6 +5,8 @@ import type {
 } from '@sistemazero/core/activity-attempts'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { AccessSelection } from '../../../domain/access-rights/access-facts'
+import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
 import type { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
@@ -13,10 +15,12 @@ import {
   ActivityRevisionWithdrawnError,
 } from '../../../domain/activity-library/errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import { readAccessGrantEvidence } from './access-rights.repository'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
 import { lockActivityExecution } from './activity-revision-execution-lock'
+import { insertActivityWorkStart } from './activity-work-start'
 import type { Database } from './db'
-import { withLearningStorageWrite } from './learning-storage-context'
+import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
@@ -292,6 +296,39 @@ export class DrizzleActivityAttemptRepository {
           )
       }
     })
+  }
+
+  async workStartEvidence(learner: CurrentActivityLearner, selection: AccessSelection) {
+    learner.assertCurrent()
+    if (
+      selection.profileId !== learner.profileId ||
+      selection.resource.kind !== 'activity_library' ||
+      selection.action !== 'start'
+    )
+      throw attemptErrors.operation()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageRead(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, budget) => {
+          const beforeSql = async () => {
+            learner.assertCurrent()
+            await budget(learner.validUntil)
+            learner.assertCurrent()
+          }
+          const facts = await readAccessGrantEvidence(tx, selection, beforeSql)
+          learner.assertCurrent()
+          return facts
+        },
+      ),
+    )
+  }
+
+  async insertOriginalWorkStart(tx: Tx, original: OriginalWorkStart, profileId: string) {
+    const budget = this.budgets.get(tx)
+    if (!budget) throw attemptErrors.operation()
+    await insertActivityWorkStart(tx, original, profileId, budget)
   }
 
   /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */

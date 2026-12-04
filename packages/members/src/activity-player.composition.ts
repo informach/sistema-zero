@@ -44,7 +44,7 @@ export function createActivityPlayer(input: {
   clock: () => Date
   logger: Logger
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
-  continuity?: Pick<WorkContinuityService, 'recordStart'>
+  continuity?: Pick<WorkContinuityService, 'prepareStart'>
   coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null

@@ -47,6 +47,7 @@ type Repository = Pick<
   | 'sharedSessionsForProfile'
   | 'fixSessionFamily'
   | 'insertAttempt'
+  | 'insertOriginalWorkStart'
   | 'activateParticipant'
   | 'withdrawParticipant'
   | 'abandonForWithdrawal'
@@ -58,7 +59,7 @@ type Library = Pick<
 >
 type Attempts = Pick<
   ActivityAttemptService,
-  'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'recordStart' | 'view'
+  'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'prepareStart' | 'view'
 >
 
 const MAX_OPTION_LIBRARIES = 24
@@ -331,8 +332,14 @@ export class SharedLearningService {
     if (!decision.sourceGrantIds.includes(command.libraryLicenseId))
       throw new ActivityAccessDeniedError()
     const policy = this.deps.attempts.policy(pinned, session.variantId)
-    const now = this.deps.clock()
     const attemptId = attemptIdFor(learner.profileId, command.operationId)
+    const originalStart = await this.deps.attempts.prepareStart(
+      learner,
+      session.libraryId,
+      attemptId,
+      decision,
+    )
+    const now = originalStart.startedAt
     await this.deps.repository.inLearnerOperation(
       learner,
       this.deps.library,
@@ -367,6 +374,7 @@ export class SharedLearningService {
           startedAt: now,
         })
         if (!inserted) throw attemptErrors.version()
+        await this.deps.repository.insertOriginalWorkStart(tx, originalStart, learner.profileId)
         await this.deps.repository.activateParticipant(
           tx,
           sessionId,
@@ -377,7 +385,6 @@ export class SharedLearningService {
         return { attemptId }
       },
     )
-    await this.deps.attempts.recordStart(learner, session.libraryId, attemptId)
     return this.deps.attempts.view(learner, await this.mustAttempt(attemptId))
   }
 
