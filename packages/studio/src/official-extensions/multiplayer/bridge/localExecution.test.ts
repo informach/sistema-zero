@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import { prepareAuthoringSession } from '@sistemazero/multiplayer-client/authoring'
 import {
   createHostBridge,
   createSandboxBridge,
@@ -202,6 +203,69 @@ function scoringRules() {
     ],
   }
 }
+
+test('fonte prepara o SDK com a confirmação própria e atualiza consultas pelo Worker e portas reais', async () => {
+  const rules = scoringRules(),
+    client = await room(rules),
+    run = await endpoints(client, 1, rules)
+  let connect: (bridge: SandboxBridge) => void = () => {}
+  const opening = new Promise<SandboxBridge>((resolve) => {
+    connect = resolve
+  })
+  const errors: unknown[] = []
+  const noEngineInThisTest = () => {
+    throw new Error('Este ensaio confere a fonte e o SDK, sem oferecer vínculos de motor.')
+  }
+  let disposed = 0
+  const session = prepareAuthoringSession({
+    connection: opening,
+    rules: run.source.rules,
+    declarationRules: run.source.rules,
+    context: run.source.context,
+    initial: run.source.initial,
+    signal: run.source.signal,
+    presentation: {
+      bindPlayer: noEngineInThisTest,
+      usePlayerControls: noEngineInThisTest,
+      followPlayer: noEngineInThisTest,
+      dispose() {
+        disposed++
+      },
+    },
+    onError(error) {
+      errors.push(error)
+    },
+  })
+  try {
+    const initial = run.source.initial
+    expect(initial.privateState.playerSlot).toBe(1)
+    expect(initial.privateState.entities).toHaveLength(1)
+    expect(initial.privateState.entities.every((entity) => entity.ownerSlot === 1)).toBe(true)
+    Reflect.set(initial.publicState, 'players', [])
+    expect(run.source.initial.publicState.players).toEqual([1, 2])
+    expect(session.api.myPlayer()).toBe(1)
+    expect(session.api.playerCount()).toBe(2)
+    expect(session.api.teamScore('family')).toBe(25)
+    connect(run.sandbox)
+    await session.ready
+    session.start()
+    const next = run.observed.next()
+    await client.step()
+    const confirmed = await next
+    expect(confirmed.publicState.teams.find((team) => team.teamId === 'family')?.score).toBe(50)
+    expect(session.api.teamScore('family')).toBe(50)
+    await client.reset()
+    expect(() => session.api.teamScore('family')).toThrow()
+    expect(() => run.source.initial).toThrow()
+    expect(disposed).toBe(1)
+    expect(errors).toEqual([])
+  } finally {
+    connect(run.sandbox)
+    session.dispose()
+    await run.close()
+    await client.dispose()
+  }
+}, 30000)
 
 test('carregar a janela não perde os efeitos confirmados antes do vínculo', async () => {
   const rules = scoringRules(),

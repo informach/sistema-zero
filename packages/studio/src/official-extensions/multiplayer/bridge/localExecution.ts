@@ -22,10 +22,12 @@ import {
   type LocalRoomParticipation,
 } from '../simulator/types'
 
-/** Kept by the execution owner. Only context/rules and the narrow bridge cross the sandbox. */
+/** Owner only. The sandbox receives rules/context, its own initial recipient and narrow bridge. */
 export interface LocalMultiplayerExecution {
   readonly context: BridgeContext
   readonly rules: RulesArtifact
+  /** Actual initial confirmation of this participation; a fresh copy, never the room's state. */
+  readonly initial: ConfirmedSnapshot
   readonly sink: BridgeHostSink
   readonly signal: AbortSignal
   /** Logical revocation, before asynchronous transport cleanup. */
@@ -238,6 +240,10 @@ export async function createLocalMultiplayerExecution(options: {
       context,
       get rules() {
         return structuredClone(rules)
+      },
+      get initial() {
+        current()
+        return structuredClone(initial)
       },
       sink,
       signal: controller.signal,
