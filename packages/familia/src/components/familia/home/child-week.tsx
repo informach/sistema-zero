@@ -1,0 +1,216 @@
+'use client'
+
+import type { ParentControls } from '@sistemazero/core/parent-controls'
+import type { ChildUsageView } from '@sistemazero/core/usage-time'
+import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { Check, ChevronRight } from 'lucide-react'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import {
+  type ChildrenStats,
+  statsFor,
+  useChildrenStats,
+} from '@/app/(app)/minha-familia/_components/use-children-stats'
+import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
+import { childWeekLine, practicedThisWeek, todayUsage } from '@/lib/child-week'
+
+export interface ChildWeekProfile {
+  id: string
+  name: string
+  photoUrl: string | null
+}
+
+/**
+ * "A semana do filho" no Início (proposta Família 1.8): um cartão por criança da família, com o que
+ * ela fez na semana, as habilidades praticadas (cada uma abre o que conta como registro dela), os
+ * cursos em andamento e o tempo de hoje, e o "Abrir o Kids de <nome>" (a entrega do aparelho, 1.7).
+ * Cada leitura falha sozinha: some só o pedaço dela. O registro mostra o que a criança fez, e não
+ * mede o quanto ela sabe.
+ */
+export function ChildWeekSection({ profiles }: { profiles: readonly ChildWeekProfile[] }) {
+  const stats = useChildrenStats(profiles.length > 0)
+  if (!profiles.length) return null
+  return (
+    <div className="flex flex-col gap-6">
+      {profiles.map((profile) => (
+        <ChildWeekCard key={profile.id} profile={profile} stats={stats} />
+      ))}
+    </div>
+  )
+}
+
+type Read<T> = T | null | false
+
+function useChildToday(profileId: string) {
+  const [usage, setUsage] = useState<Read<ChildUsageView>>(null)
+  const [limit, setLimit] = useState<Read<number | null>>(null)
+  useEffect(() => {
+    let alive = true
+    const id = encodeURIComponent(profileId)
+    fetch(`/api/familia/children/${id}/usage`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`tempo ${res.status}`)
+        const body = (await res.json()) as { usage?: ChildUsageView }
+        if (alive) setUsage(body.usage ?? false)
+      })
+      .catch(() => alive && setUsage(false))
+    fetch(`/api/familia/children/${id}/controls`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`limites ${res.status}`)
+        const body = (await res.json()) as { controls?: ParentControls }
+        if (alive) setLimit(body.controls?.dailyLimitMinutes ?? null)
+      })
+      .catch(() => alive && setLimit(false))
+    return () => {
+      alive = false
+    }
+  }, [profileId])
+  return { usage: usage || null, limit: limit === false ? null : limit, loading: usage === null }
+}
+
+function ChildWeekCard({ profile, stats }: { profile: ChildWeekProfile; stats: ChildrenStats }) {
+  const dashboard = statsFor(stats, profile.id)
+  const { usage, limit, loading } = useChildToday(profile.id)
+  const line = childWeekLine(dashboard, usage)
+  const practiced = practicedThisWeek(dashboard)
+  const today = todayUsage(usage, limit ?? null)
+  const inProgress = dashboard?.counts.coursesInProgress ?? 0
+  const titleId = `semana-${profile.id}`
+  return (
+    <section aria-labelledby={titleId} className="sz-card flex flex-col gap-5 p-5 sm:p-7">
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
+          <UserAvatar firstName={profile.name} avatarUrl={profile.photoUrl} size="lg" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h2 id={titleId} className="sz-h3">
+              A semana de {profile.name}
+            </h2>
+            <p className="text-muted-foreground">
+              {line ??
+                (stats.state === 'loading' || loading
+                  ? 'Lendo a semana…'
+                  : `${profile.name} ainda não praticou nesta semana.`)}
+            </p>
+          </div>
+        </div>
+        <KidsHandoffButton
+          profileId={profile.id}
+          childName={profile.name}
+          className="sz-btn min-h-12 gap-2 px-5"
+        />
+      </div>
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="sz-soft flex flex-col gap-3 rounded-2xl p-4 sm:p-5">
+          <span className="sz-kicker">Praticou esta semana</span>
+          {practiced.length ? (
+            <ul className="flex flex-col gap-2">
+              {practiced.map((item) => (
+                <li key={item.skill}>
+                  <details className="group">
+                    <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-[1.25rem] py-1.5 bg-(--sucesso-tint) px-3.5 font-bold text-(--pen-ok-texto) [&::-webkit-details-marker]:hidden">
+                      <Check className="size-4 shrink-0" aria-hidden />
+                      <span>
+                        {item.title} <span className="font-normal">· {item.times}</span>
+                      </span>
+                      <ChevronRight
+                        className="size-4 shrink-0 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+                        aria-hidden
+                      />
+                    </summary>
+                    <p className="mt-2 pl-1 text-[0.9rem] text-muted-foreground">
+                      Conta como registro: {item.records}{' '}
+                      <Link
+                        href={childHref(profile.id, 'progresso')}
+                        prefetch={false}
+                        className="font-bold text-(--link)"
+                      >
+                        Ver no progresso
+                      </Link>
+                    </p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-[0.9rem] text-muted-foreground">
+              {stats.state === 'loading' ? 'Lendo…' : 'Nenhuma habilidade marcada nesta semana.'}
+            </p>
+          )}
+          <p className="text-[0.85rem] text-muted-foreground">
+            Mostra o que {profile.name} fez, e não mede o quanto sabe.
+          </p>
+        </div>
+        <div className="sz-soft flex flex-col gap-2 rounded-2xl p-4 sm:p-5">
+          <span className="sz-kicker">Em andamento</span>
+          {dashboard ? (
+            <strong className="sz-h4">
+              {inProgress === 0
+                ? 'Nenhum curso começado'
+                : inProgress === 1
+                  ? '1 curso em andamento'
+                  : `${inProgress} cursos em andamento`}
+            </strong>
+          ) : (
+            <span className="text-muted-foreground">
+              {stats.state === 'loading' ? 'Lendo…' : 'Sem leitura agora.'}
+            </span>
+          )}
+          <Link
+            href={childHref(profile.id, 'progresso')}
+            prefetch={false}
+            className="mt-auto inline-flex min-h-10 items-center gap-1 font-bold text-(--link)"
+          >
+            Ver o progresso
+            <ChevronRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+        <div className="sz-soft flex flex-col gap-2 rounded-2xl p-4 sm:p-5">
+          <span className="sz-kicker">Tempo hoje</span>
+          {today ? (
+            <>
+              <p className="flex items-baseline gap-1.5">
+                <strong className="font-(family-name:--font-display) text-[1.6rem] leading-none">
+                  {today.used}
+                </strong>
+                {today.limit ? (
+                  <span className="font-bold text-muted-foreground">de {today.limit}</span>
+                ) : null}
+              </p>
+              {today.fraction !== null ? (
+                <div
+                  role="progressbar"
+                  aria-label={`Tempo de hoje de ${profile.name}`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(today.fraction * 100)}
+                  className="h-2.5 overflow-hidden rounded-full bg-card"
+                >
+                  <span
+                    className="block h-full rounded-full bg-(--pen-sucesso)"
+                    style={{ width: `${Math.round(today.fraction * 100)}%` }}
+                  />
+                </div>
+              ) : (
+                <span className="text-[0.85rem] text-muted-foreground">Sem limite por dia.</span>
+              )}
+            </>
+          ) : (
+            <span className="text-muted-foreground">
+              {loading ? 'Lendo…' : 'Sem leitura agora.'}
+            </span>
+          )}
+          <Link
+            href={childHref(profile.id, 'limites')}
+            prefetch={false}
+            className="mt-auto inline-flex min-h-10 items-center gap-1 font-bold text-(--link)"
+          >
+            Ajustar limites
+            <ChevronRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}

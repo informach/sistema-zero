@@ -1231,6 +1231,35 @@ export const learningCourseRatings = members.table(
   ],
 )
 
+// "Minha lista" (proposta Família 1.8, 04/12/2026): marcador privado do sujeito de estudo, no
+// mesmo namespace nativo da classificação. Não concede acesso nem matrícula; curso apagado leva a
+// linha junto, curso que ficou invisível só sai da leitura.
+export const learningSavedCourses = members.table(
+  'learning_saved_courses',
+  {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    savedAt: timestamp('saved_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
+    index('learning_saved_courses_subject_saved_idx').on(
+      t.subjectKind,
+      t.subjectId,
+      t.savedAt.desc(),
+      t.courseId,
+    ),
+    check(
+      'learning_saved_courses_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.subjectId}=${t.creatorAccountSnapshotId})`,
+    ),
+  ],
+)
+
 // ── Gamificação (XP/streak/badges — fatia 06/2026, vitrine v1 = kids) ───────
 export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'lesson_complete',
@@ -7042,5 +7071,35 @@ export const lessonMaterialDownloads = members.table(
     primaryKey({ columns: [t.lessonId, t.attachmentId, t.userId] }),
     index('lesson_material_downloads_course_idx').on(t.courseId, t.lessonId),
     check('lesson_material_downloads_count_check', sql`${t.downloads} >= 1`),
+  ],
+)
+
+/**
+ * Jornada única (J1): cópia antiga `-adulto` → curso canônico, só com prova. A prova é o mapa
+ * `metadata.contentMirror` que a cópia gravou (ver `domain/journey-unification/course-equivalence`).
+ * Cópia sem mapa não entra aqui: fica pendente no inventário, sem inferência por título ou slug.
+ * A linha é imutável; gravar a mesma prova de novo não muda nada, e prova diferente é recusada.
+ */
+export const courseEquivalences = members.table(
+  'course_equivalences',
+  {
+    legacyCourseId: uuid('legacy_course_id')
+      .primaryKey()
+      .references(() => courses.id, { onDelete: 'restrict' }),
+    canonicalCourseId: uuid('canonical_course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'restrict' }),
+    source: text('source').$type<'content_mirror'>().notNull(),
+    proof: jsonb('proof').$type<Record<string, unknown>>().notNull(),
+    proofHash: text('proof_hash').notNull(),
+    recordedBy: text('recorded_by').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('course_equivalences_canonical_idx').on(t.canonicalCourseId),
+    check('course_equivalences_source_check', sql`${t.source} = 'content_mirror'`),
+    check('course_equivalences_distinct_check', sql`${t.legacyCourseId} <> ${t.canonicalCourseId}`),
+    check('course_equivalences_hash_check', sql`${t.proofHash} ~ '^[0-9a-f]{64}$'`),
+    check('course_equivalences_actor_check', sql`char_length(${t.recordedBy}) between 1 and 200`),
   ],
 )

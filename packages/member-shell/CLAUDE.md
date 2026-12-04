@@ -1,5 +1,50 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Minha lista (proposta Família 1.8, 04/12/2026)
+
+Cliente do members (`src/server/clients.ts`): `listSavedCoursesReadonly()` (Server Components, sem
+refresh), `listSavedCourses()`, `saveCourse(slug)` (PUT sem corpo) e `unsaveCourse(slug)` (DELETE),
+tipados com `SavedCourseView`/`SaveCourseResponse`/`UnsaveCourseResponse` do core. Rotas da fábrica:
+`savedCourses: { GET }` e `savedCourse: { PUT, DELETE }` (ctx `{ params: Promise<{ slug }> }`), as
+escritas com `requireWritableSession` como a classificação. Guardar não matricula. Os `route.ts`
+dos apps (`/api/members/courses/saved`, `/api/members/courses/[slug]/saved`) são de cada app
+(o Família já tem os dois). Teste:
+`tests/saved-courses-routes.test.ts`.
+
+## Entrada infantil fecha a sessão parental local (04/12/2026, conferência Família 1.7)
+
+`studyPrepare.POST` confere a sessão atual e, se for `kids.parent`, exige confirmação do logout
+antes de preparar o aparelho. A sessão regular do Família é outra família de refresh: fechá-la
+não encerra a parental antiga do Kids. Auth indisponível ou logout inconclusivo recusa a entrada;
+sessão infantil e autorização do aparelho são preservadas. O resultado `sessionEnded` permite ao
+Kids avisar as outras abas pela notificação existente. `studyEnter` ainda encerra uma sessão
+parental criada entre preparar e escolher o perfil. Prova BFF: `tests/kids-study-bff.test.ts`.
+
+## O que subiu do Kids com a área dos pais (04/12/2026, proposta Família 1.6)
+
+A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps usam subiu para cá.
+- `server/parent-gate.ts` (`createParentGates(session).requireParentAccount`): o portão das rotas
+  finas de responsável nos dois apps (sem sessão 401; suporte 403 `IMPERSONATION_FORBIDDEN`; fora da
+  régua `readParentSession` 403 `PARENT_SESSION_REQUIRED`).
+- `routes/session-step-up.ts` (`createSessionStepUpRoutes`, export `./routes/session-step-up`): o
+  "confirmar a identidade" da sessão regular do Família (senha OU código, `strict`) →
+  `POST /auth/session/step-up[/request]`, que grava os tokens novos da mesma família de sessão.
+  Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
+- `lib/study-request.ts` (cliente de `/api/study/*`, `/api/familia/*` e `/api/parents/*` com
+  `sessionFetch` e frase própria por código; `CONNECTION_MESSAGE`), `lib/study-access.ts`
+  (`requestedStudyDestination`, o `?aluno=` das duas áreas), `lib/profile-allowance.ts`
+  (`resolveProfileAllowance`, `canAddProfile`; teste `tests/profile-allowance.test.ts`),
+  `lib/kids-links.ts` (oferta, embaixadores, Política de Privacidade do Kids e UTM),
+  `lib/level-info.ts`, `lib/guardian-invitation-link.ts` (o link do convite de responsável, segredo
+  só no `#token=` e no `sessionStorage` por 1 h) e `creatorChecklistItems`
+  (`lib/creator-journey-presentation.ts`).
+- Componentes: `components/document-session-boundary.tsx` (a aba aberta com outra sessão para de
+  gravar; textos e destino de cada app), `components/family/guardian-ui.tsx` (permissões, frases
+  de erro e lista; o botão vem de `actionClassName`) e `components/creator/game-card-dialog.tsx`
+  (`GameCardDialog`, com a logo do app em `brand` e o link absoluto do jogo).
+- `server/clients.ts`: `members.listChildAvatarsReadonly(ids)` (`audience: 'kids'`), as fotos do
+  Resumo da família.
+
 ## O responsável nos dois portadores (04/12/2026, proposta Família 1.6)
 
 `lib/parent-session.ts` é a régua ÚNICA do BFF para "quem é o responsável": `readParentSession(user,

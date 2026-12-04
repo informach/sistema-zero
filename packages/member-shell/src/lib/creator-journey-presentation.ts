@@ -196,6 +196,55 @@ function missingCourse(stage: CreatorStageView): '2D' | '3D' | 'both' | null {
   return has2d ? '3D' : '2D'
 }
 
+export type CreatorChecklistItem = {
+  id: string
+  label: string
+  detail: string | null
+  done: boolean
+}
+
+/**
+ * Os três requisitos da etapa com o detalhe de cada um ("1 de 2", "1 de 4 aulas"). Subiu do Kids
+ * (proposta Família 1.6): as pílulas do Kids e o progresso da criança no Família leem a mesma régua.
+ */
+export function creatorChecklistItems(
+  list: CreatorStageChecklist,
+  missionLessons: CreatorEntryCardView['lessons'],
+): CreatorChecklistItem[] {
+  return [
+    {
+      id: 'cursos',
+      label: 'Cursos da trilha',
+      detail: list.courses.complete
+        ? null
+        : list.courses.preparing
+          ? 'Em preparação'
+          : `${list.courses.done} de 2`,
+      done: list.courses.complete,
+    },
+    {
+      id: 'missao',
+      label: 'Missão',
+      detail: list.mission.complete
+        ? null
+        : missionLessons && missionLessons.done > 0
+          ? `${missionLessons.done} de ${missionLessons.total} aulas`
+          : list.mission.preparing
+            ? 'Em preparação'
+            : list.mission.available
+              ? 'Por fazer'
+              : 'Depois dos cursos',
+      done: list.mission.complete,
+    },
+    {
+      id: 'poderes',
+      label: list.powers.required === 1 ? 'Poder' : 'Poderes',
+      detail: list.powers.complete ? null : `${list.powers.done} de ${list.powers.required}`,
+      done: list.powers.complete,
+    },
+  ]
+}
+
 /**
  * O que falta para subir, como AÇÃO ("termine a missão e faça mais 2 Poderes"). `null` quando
  * os requisitos do posto já estão cumpridos.

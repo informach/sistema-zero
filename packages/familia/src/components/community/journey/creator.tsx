@@ -862,6 +862,36 @@ export function AdultCreatorStepper({
 }
 
 /**
+ * O mapa da Jornada do filho, para o responsável acompanhar em Criar jogos (proposta Família 1.8,
+ * "Acompanhar o Theo"): os mesmos postos, sem nenhum link (as páginas de etapa são da Jornada do
+ * próprio adulto) e com o nome da criança no "está aqui". O progresso é o dela, só leitura.
+ */
+export function ChildCreatorStepper({ view, name }: { view: CreatorJourneyView; name: string }) {
+  const reached = view.level === 'god'
+  return (
+    <JourneyStepper
+      total={view.stages.length + 1}
+      legendReached={reached}
+      legendLocked={!reached}
+      here={`${name} está aqui`}
+      reachedLabel={`${name} chegou`}
+      items={view.stages.map((stage) => ({
+        key: stage.level,
+        title: stage.title,
+        state:
+          stage.level === view.level
+            ? 'aqui'
+            : stage.completed
+              ? 'feita'
+              : creatorStageOpen(stage)
+                ? 'fechada'
+                : 'bloqueada',
+      }))}
+    />
+  )
+}
+
+/**
  * A página de uma etapa: a etapa aberta (`AdultCreatorTrail`) ou, quando a pessoa ainda não
  * chegou a ela, o aviso de bloqueio, também para quem digita o endereço. Abre a etapa atual, as
  * concluídas ou conquistadas e a etapa em que o servidor já abriu um curso (compra avulsa,
