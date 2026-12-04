@@ -95,7 +95,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-18 | Sala autoritativa | 05-08,17 | [ ] |
 | MP-19 | Convites e moderação | 14,15,17,18 | [ ] |
 | MP-20 | Gateway WSS real | 03,17-19 | [ ] |
-| MP-21 | Host e ponte browser | 07,20 | [ ] |
+| MP-21 | Host e ponte browser | 07,20 | [ ] Ponte/casca qualificadas; [construtores compartilhados](../../../qa/multiplayer/MP-21-construtores-de-regra-20261204.md) e [vista autoral](../../../qa/multiplayer/MP-21-vista-autoral-confirmada-20261204.md) aceitos; fachada, prévia e host online pendentes |
 | MP-22 | Ponte Python | 08,21 | [ ] |
 | MP-23 | Recuperação durável | 18,20 | [ ] |
 | MP-24 | Múltiplos processos e drain | 20,23 | [ ] |
