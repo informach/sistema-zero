@@ -11,7 +11,7 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Oi! Bem-vindo de volta. [engaging, energetic, conversational voice] Na primeira aula, a gente viu que aprender tecnologia é coisa para a vida toda. Hoje, vamos começar pelo começo da vida: a infância.
+[upbeat, welcoming voice] Oi! Que bom te ver de volta. [engaging, energetic, conversational voice] Na primeira aula, a gente viu que aprender tecnologia é coisa para a vida toda. Hoje, vamos começar pelo começo da vida: a infância.
 
 [confident, clear, unhurried voice] Criança pequena aprende com o corpo, com as mãos e com as pessoas. [engaging, energetic, conversational voice] Ela aprende o que é pesado carregando a sacola. Aprende o que é áspero passando a mão na parede. Aprende a esperar a vez brincando com o irmão. E aprende a falar olhando para a sua boca, ouvindo a sua voz, tentando imitar. [thoughtful] Nenhuma tela, por melhor que seja, faz tudo isso no lugar de um adulto presente.
 
@@ -41,7 +41,7 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 [thoughtful] Na primeira tarde, ela coloca um vídeo. Acaba, começa outro sozinho. Acaba, começa outro. Duas horas depois, ela nem lembra direito o que viu. [engaging, energetic, conversational voice] Sabe uma esteira rolante de aeroporto? Você sobe e ela te leva, sem você precisar dar um passo. Para sair, você precisa decidir sair. O vídeo em sequência automática funciona parecido: ele foi feito para você continuar ali.
 
-[engaging, energetic, conversational voice] Na segunda tarde, a Ana viu um gato diferente no parque. Chegou em casa, pesquisou com o pai que raça era, desenhou o gato no Pinta, aquela ferramenta de desenho aqui da nossa plataforma, e mostrou o desenho para a avó numa videochamada. [pleased, lively voice] Mesmo tablet, mesma menina, mesma quantidade de tempo, talvez. Mas que diferença, né?
+[engaging, energetic, conversational voice] Na segunda tarde, a Ana viu um gato diferente no parque. Chegou em casa, pesquisou com o pai que raça era, desenhou o gato no Pinta, aquela ferramenta de desenho aqui da nossa plataforma, e mostrou o desenho para a avó numa videochamada. [pleased, lively voice] Mesmo tablet, mesma menina, mesma quantidade de tempo, talvez. Mas que diferença, né? [curious] Pensa na última tarde de tela aí na sua casa. Foi mais parecida com a primeira ou com a segunda tarde da Ana? [short pause]
 
 [confident, clear, unhurried voice] Para separar uma tarde da outra, eu uso quatro perguntas. [engaging, energetic, conversational voice] Primeira pergunta: ela está criando ou só recebendo? Desenhar, gravar uma história, montar uma música é criar. Assistir sem parar é só receber.
 
@@ -51,9 +51,9 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 [thoughtful] E a quarta, que é a mais esquecida: tomou o lugar de quê? [engaging, energetic, conversational voice] Meia hora de tela na sala de espera do médico é uma coisa. Meia hora de tela no lugar do sono, da brincadeira na rua ou do almoço em família é outra.
 
-[warmly] Você não precisa acertar as quatro todas as vezes. É uma bússola, não uma prova. Quando várias respostas caem do lado do receber, do sozinho e do afastar, é sinal para ajustar. [engaging, energetic, conversational voice] E repara que nenhuma dessas perguntas proíbe a tecnologia. Elas ajudam a escolher o uso que vale a pena.
+[warmly] Você não precisa acertar as quatro todas as vezes. É uma bússola, não uma prova. Quando várias respostas caem do lado do receber, do sozinho e do afastar, é sinal para ajustar. [engaging, energetic, conversational voice] E nenhuma dessas perguntas proíbe a tecnologia. Elas ajudam a escolher o uso que vale a pena.
 
-[engaging, energetic, conversational voice] Logo abaixo do vídeo, tem a tabela do apoia e do substitui, para você consultar quando quiser. [upbeat, encouraging voice] E, a partir dos seis anos, dá para ir além: dá para mostrar à criança como a tecnologia funciona por dentro. É o que a gente vai fazer agora, com um sanduíche. Clique em Próxima parte.
+[engaging, energetic, conversational voice] A tabela do apoia e do substitui fica aqui na página, para você consultar quando quiser. [upbeat, encouraging voice] E, a partir dos seis anos, dá para ir além: dá para mostrar à criança como a tecnologia funciona por dentro. É o que a gente vai fazer agora, com um sanduíche. Clique em Próxima parte.
 ```
 
 ## Parte 3. O robô da cozinha: abrindo a caixa preta
@@ -71,7 +71,7 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 [engaging, energetic, conversational voice] E aí começa a diversão. A criança fala: "passe a manteiga no pão". [pleased, lively voice] E o robô pega o pote inteiro de manteiga e encosta no pão, com tampa e tudo! [engaging, energetic, conversational voice] A criança ri, corrige: "Não! Abre o pote primeiro. Depois pega a faca." E o robô pega a faca pela lâmina. Corrige de novo. [warmly] Até que, depois de algumas tentativas, sai um sanduíche.
 
-[confident, clear, unhurried voice] Quando terminar, conversem: é assim que os computadores funcionam. [engaging, energetic, conversational voice] Eles não adivinham o que a gente quer. Eles seguem instruções exatas, numa ordem. Se a ordem está errada ou falta um passo, o resultado sai errado. [pleased, lively voice] E essa lista de instruções exatas, numa ordem, tem até nome: algoritmo. Guarda essa palavra, que ela volta na próxima aula. [engaging, energetic, conversational voice] Essa é a base da programação. [thoughtful] E repara no que a criança treinou ali: planejar, colocar em ordem, testar, errar e corrigir, sem desanimar.
+[confident, clear, unhurried voice] Quando terminar, conversem: é assim que os computadores funcionam. [engaging, energetic, conversational voice] Eles não adivinham o que a gente quer. Eles seguem instruções exatas, numa ordem. Se a ordem está errada ou falta um passo, o resultado sai errado. [pleased, lively voice] E essa lista de instruções exatas, numa ordem, tem até nome: algoritmo. Guarda essa palavra, que ela volta na próxima aula. [engaging, energetic, conversational voice] Essa é a base da programação. [thoughtful] E olha só o que a criança treinou ali: planejar, colocar em ordem, testar, errar e corrigir, sem desanimar.
 
 [engaging, energetic, conversational voice] Depois, essa mesma ideia pode ir para a tela. Quando a criança faz um personagem andar até a porta montando blocos, como no Estúdio aqui da plataforma, ela está fazendo exatamente o que fez com o robô: dando instruções na ordem certa e testando para ver se deu certo. [warmly] Só que agora o robô é o computador.
 
@@ -79,5 +79,5 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 [engaging, energetic, conversational voice] Nesta aula, a gente viu que, na infância, a tecnologia vale a pena quando amplia a criatividade, a curiosidade e a convivência, e nunca quando toma o lugar do brincar, do afeto e da presença.
 
-[upbeat, encouraging voice] Logo abaixo do vídeo tem um desafio rápido, com algumas situações para você dizer se o uso apoia ou substitui. É só para praticar, não vale nota. Depois, clique em Concluir aula para continuar.
+[upbeat, encouraging voice] Agora é a sua vez de usar a bússola: aqui na página tem um desafio rápido, com cinco situações para você dizer se o uso apoia ou substitui. É só para praticar, não vale nota. Depois, clique em Concluir aula para continuar.
 ```

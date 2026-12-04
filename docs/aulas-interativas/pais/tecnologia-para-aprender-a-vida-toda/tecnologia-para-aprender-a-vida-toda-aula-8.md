@@ -9,7 +9,7 @@
 | 1. O plano de ação da família | Retomar o mapa digital da família e transformá-lo no plano de aprender e ensinar, com o exemplo da família do curso, a dica de metas pequenas e a autoavaliação. |
 | 2. Um contrato que também se escreve em casa | Retomar o almoço de domingo transformado, recapitular o curso, encerrar com a mensagem do novo contrato social para a educação e emitir o certificado. |
 
-**Na página:** O plano de ação da família; Autoavaliação da família; resumo Para consultar; certificado.
+**Na página:** O plano de ação da família; Autoavaliação da família; resumo Para levar; certificado.
 
 **Formato:** vídeos com o avatar do Júlio, pedagogo, voz gerada no ElevenLabs e os textos e ilustrações de apoio inseridos na edição.
 

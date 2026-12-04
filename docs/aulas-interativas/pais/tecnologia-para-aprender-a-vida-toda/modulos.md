@@ -28,7 +28,7 @@
 - [A casa que aprende junto](tecnologia-para-aprender-a-vida-toda-aula-7.md)
 - [O plano de ação da família](tecnologia-para-aprender-a-vida-toda-aula-8.md)
 
-**Formato:** oito aulas e 21 partes com vídeo, de cerca de três minutos cada (por volta de 65 minutos de vídeo no total). Cada aula traz, abaixo dos vídeos, uma atividade para fazer em casa com perguntas para conversar e o resumo **Para consultar**. Cinco aulas têm um **desafio rápido** (quiz) opcional, que não trava a conclusão. Apostila de consulta na Aula 1. Sem oferta no final.
+**Formato:** oito aulas e 22 partes com vídeo, de cerca de três minutos cada (por volta de 65 minutos de vídeo no total). Cada aula traz, abaixo dos vídeos, uma atividade para fazer em casa com perguntas para conversar e o resumo **Para consultar**. Seis aulas têm um **desafio rápido** (quiz) opcional, que não trava a conclusão. Apostila de consulta na Aula 1. Sem oferta no final.
 
 **Conclusão:** visualização dos vídeos e, na última parte, emissão do certificado como registro.
 

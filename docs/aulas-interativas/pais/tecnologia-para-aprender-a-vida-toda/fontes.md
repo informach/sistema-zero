@@ -22,7 +22,7 @@ O documento base tem cinco módulos e um encerramento. O curso tem oito aulas, p
 | Apresentação e Módulo 1 | Aula 1 (três partes) |
 | Módulo 2, Infância | Aula 2 (três partes) |
 | Módulo 3, Adolescência: informação e algoritmos | Aula 3 (três partes) |
-| Módulo 3, Adolescência: inteligência artificial | Aula 4 (duas partes), ampliada pela pesquisa |
+| Módulo 3, Adolescência: inteligência artificial | Aula 4 (três partes), ampliada pela pesquisa |
 | Módulo 3, "de consumidor a criador" | Aula 5 (duas partes), com um projeto de família passo a passo |
 | Módulo 4, Vida adulta e terceira idade | Aula 6 (três partes), com proteção contra golpes |
 | Módulo 5, A casa como espaço de aprendizagem; a conversa de convivência do Módulo 3 | Aula 7 (três partes) |
@@ -56,7 +56,7 @@ A convivência online (cyberbullying, exposição, discurso de ódio) saiu da Au
 | Módulo 2 | Atividade: o robô da cozinha; perguntas para conversar | Aula 2, Parte 3 e bloco de atividade |
 | Módulo 3 | O adolescente sabe usar; a família ajuda a pensar | Aula 3, Parte 1 |
 | Módulo 3 | Desinformação e alfabetização científica, digital e humanista | Aula 3, Parte 2 |
-| Módulo 3 | Distinguir pesquisa rigorosa de falsidades; uso significativo | Aula 3, Parte 2; Aula 4, Parte 2 |
+| Módulo 3 | Distinguir pesquisa rigorosa de falsidades; uso significativo | Aula 3, Parte 2; Aula 4, Partes 2 e 3 |
 | Módulo 3 | Agir sobre a ciência e a tecnologia | Aula 1, Parte 3; Aula 3, Parte 3 |
 | Módulo 3 | IA e algoritmos não podem reproduzir estereótipos e exclusões | Aula 4, Parte 1 |
 | Módulo 3 | Solidariedade, ética e empatia; desaprender preconceitos | Aula 4, Parte 1; Aula 7, Parte 2 |
@@ -95,7 +95,7 @@ Cada acréscimo ilustra ou torna prático um ponto que já estava no documento b
 | --- | --- | --- |
 | A família do almoço de domingo como fio condutor (Dona Maria, João, Lucas, Ana) | Todas as aulas | Faz o papel da situação da brincadeira no curso da Vivianne. Reaproveita os nomes e idades dos exemplos do plano de ação do documento. |
 | Dados de uso da internet por idade (TIC Kids Online Brasil 2025 e TIC Domicílios 2025) | Aula 1, Parte 2 | Mostra a distância entre gerações que motiva o direito à conectividade. |
-| Analogias: cidade que muda as ruas, carro e carteira, esteira rolante, motorista e instrutor, vendedor que anota, corretor do celular, estagiário confiante, personal, cozinhar e comer, praça com memória, jogo de tabuleiro | Todas as aulas | Pedido da responsável: explicar com exemplos e analogias. |
+| Analogias: cidade que muda as ruas, carro e carteira, esteira rolante, motorista e instrutor, vendedor que anota, corretor do celular, estagiário confiante, professor de academia, cozinhar e comer, praça com memória, jogo de tabuleiro | Todas as aulas | Pedido da responsável: explicar com exemplos e analogias. |
 | Referências de tempo de tela da Sociedade Brasileira de Pediatria (2024) | Aula 2, Parte 1 | O documento remete ao pediatra; as referências dão um ponto de partida e a fala mantém a orientação de ajustar com ele. |
 | Usar junto (mediação ativa) | Aula 2, Parte 1 | Explica o "usar junto com um adulto e conversar" da tabela. |
 | As quatro perguntas para separar apoio e substituição | Aula 2, Parte 2 | Transforma a tabela num critério para situações novas. |
@@ -118,9 +118,9 @@ A responsável pediu que os exemplos de desenho e de jogos usem o que existe na 
 | --- | --- | --- |
 | Aula 2, Parte 2 | Ana desenha o gato no Pinta | Pinta, em Criar (`pinta-criar-um-desenho`) |
 | Aula 2, Parte 3 | Personagem que anda até a porta montando blocos, no Estúdio | Estúdio, jogos com blocos |
-| Aula 4, Parte 2 | O Zappy é um assistente virtual feito com inteligência artificial, que ajuda quando a criança trava num projeto, avisa que não é uma pessoa e pode ser ligado ou desligado pela família na área dos pais | `estudio-perguntar-ao-zappy`, `pensa-pedir-ajuda-ao-zappy`; aviso "O Zappy é um assistente virtual, não uma pessoa da equipe." e chave **Conversa com o Zappy** na aba Limites da página do filho (`packages/community-kids/CLAUDE.md`) |
-| Aula 5, Parte 2 | Pensa organiza o jogo em missões; equipe com Quem programa e Quem faz as artes | `pensa-criar-um-plano`, `pensa-jogar-em-equipe` (janela da equipe com esses rótulos) |
-| Aula 5, Parte 2 | Desenho em papel levado ao Pinta com Trazer foto | `pinta-trazer-uma-foto` (rótulo **Trazer foto**) |
+| Aula 4, Parte 3 | Duas perguntas para qualquer assistente virtual (ele avisa que é uma máquina? o adulto consegue desligar?) e o Zappy como exemplo que faz as duas coisas | `estudio-perguntar-ao-zappy`, `pensa-pedir-ajuda-ao-zappy`; aviso "O Zappy é um assistente virtual, não uma pessoa da equipe." e chave **Conversa com o Zappy** na aba Limites da página do filho (`packages/community-kids/CLAUDE.md`) |
+| Aula 5, Parte 2 | A família divide o jogo em missões no Pensa, com a ressalva de que uma folha de papel também serve | `pensa-criar-um-plano`, `pensa-jogar-em-equipe` (janela da equipe com esses rótulos) |
+| Aula 5, Parte 2 | A Ana fotografa o desenho em papel e leva para o Pinta | `pinta-trazer-uma-foto` (recurso **Trazer foto**, que a fala não cita pelo nome) |
 | Aula 5, Parte 2 | Lucas monta os blocos no Estúdio | Estúdio, jogos com blocos |
 | Aula 6, Parte 3 | Ana ensina a avó a desenhar no Pinta | Pinta |
 | Aula 8, Parte 1 | Ana ensina o pai a desenhar no Pinta | Pinta |
@@ -150,10 +150,10 @@ Consultadas em 04/12/2026:
 2. **Jeito de falar.** Não houve gravação de referência do Júlio. A fala usa "a gente", "né?" e "tá?" com medida, primeira pessoa nos exemplos e perguntas que ele mesmo responde. Ajustar expressões próprias dele antes de gerar a voz.
 3. **Aula 2, Parte 1.** Referências de tempo de tela da SBP e a frase "a tecnologia deve apoiar a família, e não substituir a família".
 4. **Aula 3, Parte 1.** A afirmação de que proibição sem conversa costuma levar ao uso escondido, apresentada como observação educacional, com a ressalva de que limites continuam existindo.
-5. **Aula 4.** A explicação simplificada da IA generativa ("calcula a resposta mais provável") e a menção ao Zappy. Antes de publicar, confirmar que a chave **Conversa com o Zappy** da aba Limites já está em produção; se não estiver, tirar a frase "na área dos pais, dá para deixar a conversa com o Zappy ligada ou desligada" da fala e do Na tela.
+5. **Aula 4.** A explicação simplificada da IA generativa ("calcula a resposta mais provável") e a frase "O Zappy, aqui da plataforma, faz as duas coisas" (avisa que é uma máquina e pode ser desligado pelo adulto). Antes de publicar, confirmar que a chave **Conversa com o Zappy** da aba Limites já está em produção; se não estiver, a frase passa a dizer só que ele avisa que é um assistente virtual.
 6. **Aula 6, Parte 1.** "A ciência mostra que o cérebro adulto continua aprendendo, criando caminhos novos, em qualquer idade" (plasticidade cerebral, dita de forma geral).
-7. **Aula 6, Parte 2.** Orientações sobre golpes e o que fazer depois (banco pelo número oficial, registrar ocorrência).
-8. **Aula 7, Parte 2.** Plano para situações ruins, SaferNet, escola, conselho tutelar e polícia.
+7. **Aula 6, Parte 2.** Orientações sobre golpes e o que fazer depois: ligar para o número antigo do parente, ligar para o banco pelo número do cartão de outro telefone, avisar o banco no mesmo dia, pedir a contestação do Pix (o Mecanismo Especial de Devolução do Banco Central) e registrar a ocorrência.
+8. **Aula 7, Parte 2.** Plano para situações ruins, SaferNet, escola, conselho tutelar e polícia, com a exceção da prova: foto ou vídeo íntimo de criança ou adolescente não se guarda nem se encaminha (guardar esse material é crime pelo ECA, art. 241-B); a orientação é denunciar direto na plataforma e na SaferNet.
 9. **Dados.** Os números são de 2025 (pesquisas publicadas em 2025 e 2026). Se uma edição nova sair antes da gravação, atualizar fala, Na tela, resumos e apostila juntos.
 
 ## Revisão completa (04/12/2026)
@@ -161,7 +161,7 @@ Consultadas em 04/12/2026:
 Leitura de ponta a ponta das falas, do Na tela, das páginas, dos desafios e da apostila, com estes ajustes:
 
 - **Continuidade da família:** a família tem quatro pessoas à mesa e nenhuma personagem fora dela decide nada. Na Aula 1, quem manda o vídeo para a Dona Maria é a irmã (a neta é a Ana, que está na mesa); na Aula 2, a Ana pesquisa o gato com o pai; na Aula 8, quem ajuda o Lucas é a avó, que testa o jogo.
-- **Nada repetido no plano da Aula 8:** a Ana já tinha ensinado a avó no Pinta e a avó já tinha ensinado o bolo na Aula 6. No plano, a Ana ensina o pai e a Dona Maria conta as histórias da família num podcast gravado pelo Lucas. O fechamento mostra a Dona Maria com a consulta marcada, que era a meta dela.
+- **Nada repetido no plano da Aula 8:** a Ana já tinha ensinado a avó no Pinta e a avó já tinha ensinado o bolo na Aula 6. No plano, a Ana ensina o pai e a Dona Maria conta as histórias da família num áudio gravado pelo Lucas. O fechamento mostra a Dona Maria com a consulta marcada, que era a meta dela.
 - **Algoritmo como fio entre as aulas:** a Aula 2 dá nome às instruções do robô da cozinha (algoritmo) e a Aula 3 parte delas para explicar o algoritmo dos aplicativos.
 - **Exemplo mais claro na Aula 2:** a comparação "tela no lugar da televisão" foi trocada pela sala de espera do médico.
 - **A atividade da Aula 4 entrou na fala** (a inteligência artificial na mesa, com a cena da receita de bolo inventada), na apostila e no objetivo da parte.
@@ -170,6 +170,23 @@ Leitura de ponta a ponta das falas, do Na tela, das páginas, dos desafios e da 
 - **Golpes atualizados na Aula 6:** "desligue e ligue para o número atrás do cartão" e o alerta da voz imitada por inteligência artificial, com uma pergunta nova no desafio rápido.
 - **Páginas das aulas:** o campo "Na página" lista os blocos pelo nome, e a Aula 5 avisa na fala que os cinco passos estão abaixo do vídeo.
 
+## Segunda revisão completa (04/12/2026)
+
+Leitura independente das falas, páginas e desafios, comparada com o curso modelo, com estes ajustes:
+
+- **Aula 4 dividida em três partes** (22 clipes no curso): a antiga Parte 2 tinha uns 680 palavras e oito assuntos. Agora são "Usar junto e conferir" (com a atividade da mesa) e "Honesto, cuidadoso e por perto". A abertura retoma a mensagem da falta de água da Aula 3.
+- **Menos tom de propaganda:** o Zappy virou exemplo de duas perguntas que valem para qualquer assistente; na Aula 5, o Pensa vem com a ressalva de que uma folha de papel também serve e o "Trazer foto" saiu da fala; na Aula 7, a plataforma deu lugar a um critério para o pai usar em qualquer aplicativo (as permissões que ele pede).
+- **Segurança e exatidão:** exceção da foto íntima de criança ou adolescente no plano da Aula 7; no golpe do falso parente, ligar para o número antigo; ligar para o banco de outro telefone, contestação do Pix e ocorrência pela internet.
+- **Didática do modelo:** a voz do pai que o Júlio responde ("Mas, Júlio, se eu não proibir...", "todo mundo posta foto dos filhos", "e se eu nunca usei?"), perguntas ao pai com pausa, a promessa "pode me contar" com o "como cumprir", e um "Para guardar desta aula" também nas Aulas 4, 5 e 6.
+- **Menos muletas:** os anúncios do desafio rápido variam; "Repara", "Eu gosto de pensar", "Bem-vindo" no masculino, "almoço de domingo" como apelido e a frase repetida sobre o exemplo saíram; aberturas das Aulas 4, 6 e 7 retomam algo concreto.
+- **Nomes distintos:** as quatro perguntas (apoia ou substitui, Aula 2) e as quatro pistas do detetive (Aula 3).
+- **Fala para a voz:** nomes de pesquisa trocados por descrição ("a maior pesquisa brasileira sobre crianças e adolescentes na internet"), números por extenso, "personal" virou professor de academia, "podcast" e "blog" saíram, "print" virou foto da tela, frases longas partidas.
+- **Pontas soltas da família:** a Dona Maria aprende a abrir os vídeos da irmã (Aula 6) e abre sozinha no fechamento; o João aparece dominando o sistema do trabalho; a cena do "Não sei, vamos descobrir juntos" ganhou um exemplo com a localização do celular.
+- **Desafios com nuance:** perguntas novas (Ana desenhando até meia-noite; Lucas pedindo à IA para revisar a redação), alternativas erradas menos óbvias na Aula 3 e um desafio novo na Aula 5, sobre o papel do adulto.
+- **Página:** a atividade da Aula 3 pergunta por truques de verificação (a pergunta sobre problemas da comunidade é da Aula 5) e o plano da Aula 8 tem um modelo em branco para copiar.
+
+Ficou como estava, por decisão editorial: a analogia do carro nas Partes 2 e 3 da Aula 1 (é uma imagem só, estendida, e ligar o carro e "saber quando deixar o carro em casa" explicam os cinco verbos) e o instrutor da Aula 3, que olha para outro lado da direção.
+
 ## Estado de produção
 
-Texto, manifestos, falas derivadas para o ElevenLabs e apostila são entregas locais. As 21 capas das partes existem em versão provisória, com a arte vetorial. Conferência do Júlio, voz gerada e escutada, vídeos com o avatar, ilustração definitiva (capa do curso, apostila, capas das partes e fundo do certificado), importação no Admin e publicação continuam pendentes e precisam de registros próprios.
+Texto, manifestos, falas derivadas para o ElevenLabs e apostila são entregas locais. As 22 capas das partes existem em versão provisória, com a arte vetorial. Conferência do Júlio, voz gerada e escutada, vídeos com o avatar, ilustração definitiva (capa do curso, apostila, capas das partes e fundo do certificado), importação no Admin e publicação continuam pendentes e precisam de registros próprios.

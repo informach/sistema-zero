@@ -6,7 +6,7 @@
 
 | Parte | O que a explicação desenvolve |
 | --- | --- |
-| 1. A praça que tem memória | Explicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e plataformas que respeitam os dados das crianças. |
+| 1. A praça que tem memória | Explicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e as permissões que cada aplicativo pede. |
 | 2. Do outro lado da tela tem gente | Desenvolver a convivência online, o teste de dizer olhando nos olhos, cyberbullying, o plano para quando algo ruim acontece, o exemplo dos adultos e o equilíbrio com tempo sem tela. |
 | 3. O acordo digital da família | Construir o acordo digital da família com a analogia do jogo de tabuleiro, um modelo de combinados, quatro passos para escrever e o que fazer quando alguém descumprir. |
 

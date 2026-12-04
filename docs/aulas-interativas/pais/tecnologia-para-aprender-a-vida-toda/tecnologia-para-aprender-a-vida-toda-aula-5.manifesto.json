@@ -10,20 +10,89 @@
     },
     {
       "key": "video-a5-projeto",
-      "plannedVideo": "Título: Um projeto de família, do papel à tela\n\nAcompanhar o projeto O Caminho do Bolo da Vó em cinco passos, com o planejamento em equipe, o desenho em papel levado para a tela, os testes e o papel do adulto. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-5.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Um projeto de família, do papel à tela\n\nAcompanhar o projeto O Caminho do Bolo da Vó em cinco passos, com o planejamento em missões, o desenho em papel levado para a tela, os testes, o papel do adulto e o resumo da aula. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-5.roteiro.md, Parte 2."
     },
     {
       "key": "atividade-a5",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para fazer em casa: um projeto de família\n\n1. **Ideia:** escolham algo que a família ama ou um problema que querem resolver (a receita da avó, o bicho de estimação, o lixo da rua).\n2. **Plano:** decidam juntos como vai ser, dividam as funções (quem desenha, quem monta, quem testa) e quebrem o projeto em partes pequenas.\n3. **Criar:** pode começar no papel. Depois, levem para a tela: desenho, história gravada, vídeo ou jogo.\n4. **Testar:** experimentem, riam dos erros e consertem uma coisa de cada vez.\n5. **Mostrar:** apresentem para a família e anotem as ideias para a próxima versão.\n\n### O papel do adulto\n\n- Pergunte em vez de fazer: \"O que você acha que aconteceu?\" \"O que dá para tentar?\"\n- Elogie o esforço, a ideia e a persistência, não só o resultado.\n- Aguente o erro: ele faz parte do caminho.\n- Não pegue o mouse da mão da criança.\n\n### Para conversar\n\n- Que projeto a nossa família poderia criar junta neste mês?\n- Que problema do nosso bairro ou da escola poderia virar um projeto?"
+        "markdown": "## Para fazer em casa: um projeto de família\n\n1. **Ideia:** escolham algo que a família ama ou um problema que querem resolver (a receita da avó, o bicho de estimação, o lixo da rua).\n2. **Plano:** decidam juntos como vai ser, dividam as funções (quem desenha, quem monta, quem testa) e quebrem o projeto em partes pequenas.\n3. **Criar:** pode começar no papel. Depois, levem para a tela: desenho, história gravada, vídeo ou jogo.\n4. **Testar:** experimentem, riam dos erros e consertem uma coisa de cada vez.\n5. **Mostrar:** apresentem para a família e anotem as ideias para a próxima versão.\n\n### O papel do adulto\n\n- Pergunte em vez de fazer: \"O que você acha que aconteceu?\" \"O que dá para tentar?\"\n- Elogie o esforço, a ideia e a persistência, não só o resultado.\n- Aguente o erro: ele faz parte do caminho.\n- Não tire o tablet da mão da criança.\n\n### Para conversar\n\n- Que projeto a nossa família poderia criar junta neste mês?\n- Que problema do nosso bairro ou da escola poderia virar um projeto?"
+      }
+    },
+    {
+      "key": "quiz-a5",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "No primeiro teste do jogo, a personagem atravessa a parede. O que o adulto faz?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Pega o tablet e conserta rapidinho."
+              },
+              {
+                "id": "b",
+                "label": "Pergunta: \"O que você acha que aconteceu? O que dá para tentar?\""
+              },
+              {
+                "id": "c",
+                "label": "Diz que programar é difícil demais e sugere parar."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Perguntar em vez de fazer deixa a criança pensar e consertar. Quem faz por ela tira dela a chance de aprender."
+          },
+          {
+            "id": "q2",
+            "prompt": "O jogo ficou simples e com o desenho meio torto. Qual elogio ajuda mais?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "\"Que lindo, você é um gênio!\""
+              },
+              {
+                "id": "b",
+                "label": "\"Você testou várias vezes até a personagem pegar o ovo. Que persistência!\""
+              },
+              {
+                "id": "c",
+                "label": "\"Ficou bom, mas o do seu primo está melhor.\""
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Elogiar o esforço e o caminho ensina a continuar tentando. Comparar desanima."
+          },
+          {
+            "id": "q3",
+            "prompt": "Por onde começar um projeto de família?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Por uma ideia de que a família gosta ou por um problema que ela quer resolver."
+              },
+              {
+                "id": "b",
+                "label": "Pelo programa mais difícil, para aprender de uma vez."
+              },
+              {
+                "id": "c",
+                "label": "Por uma tarefa que o adulto escolhe sozinho."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Projeto bom nasce do que a criança ama ou de um problema de verdade, e começa pequeno."
+          }
+        ]
       }
     },
     {
       "key": "resumo-a5",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para consultar\n\n- **Quem só come e quem aprende a cozinhar:** criar exige ler, medir, errar, provar e ajustar, e muda o jeito de olhar para a tecnologia.\n- **De consumidor a criador:** programar um jogo, editar um vídeo, escrever um blog, desenhar e animar um personagem.\n- **Para o bem comum:** projetos que resolvem um problema de verdade, no bairro, na escola, no meio ambiente.\n- **No projeto, errar faz parte do caminho:** a criança aprende a tentar de novo sem desistir.\n- **Cinco passos:** ideia, plano, criar, testar e mostrar.\n- **Tempo de criar:** pelo menos um projeto pequeno por semana."
+        "markdown": "## Para consultar\n\n- **Quem só come e quem aprende a cozinhar:** criar exige ler, medir, errar, provar e ajustar, e muda o jeito de olhar para a tecnologia.\n- **De consumidor a criador:** programar um jogo, editar um vídeo, escrever uma história, desenhar e animar um personagem.\n- **Para o bem comum:** projetos que resolvem um problema de verdade, no bairro, na escola, no meio ambiente.\n- **No projeto, errar faz parte do caminho:** a criança aprende a tentar de novo sem desistir.\n- **Cinco passos:** ideia, plano, criar, testar e mostrar.\n- **Tempo de criar:** pelo menos um projeto pequeno por semana."
       }
     }
   ],
@@ -45,9 +114,9 @@
     {
       "key": "projeto",
       "title": "Um projeto de família, do papel à tela",
-      "objective": "Acompanhar o projeto O Caminho do Bolo da Vó em cinco passos, com o planejamento em equipe, o desenho em papel levado para a tela, os testes e o papel do adulto.",
+      "objective": "Acompanhar o projeto O Caminho do Bolo da Vó em cinco passos, com o planejamento em missões, o desenho em papel levado para a tela, os testes, o papel do adulto e o resumo da aula.",
       "intent": "explanation",
-      "blockKeys": ["video-a5-projeto", "atividade-a5", "resumo-a5"],
+      "blockKeys": ["video-a5-projeto", "atividade-a5", "quiz-a5", "resumo-a5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],

@@ -10,13 +10,13 @@
     },
     {
       "key": "video-a3-detetives",
-      "plannedVideo": "Título: Detetives da notícia\n\nDesenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, quatro perguntas, leitura lateral e a atividade semanal com os papéis invertidos. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-3.roteiro.md, Parte 2."
+      "plannedVideo": "Título: Detetives da notícia\n\nDesenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, as quatro pistas do detetive, leitura lateral e a atividade semanal com os papéis invertidos. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-3.roteiro.md, Parte 2."
     },
     {
       "key": "atividade-a3",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para fazer em casa: detetives da notícia\n\n1. Uma vez por semana, cada pessoa da casa traz uma notícia ou postagem que viu nas redes.\n2. Juntos, investiguem com as quatro perguntas: **quem publicou? Tem fonte e data? Outros veículos confiáveis dizem o mesmo? Quer me informar ou me deixar com raiva?**\n3. Classifiquem: confiável, duvidosa ou falsa. Expliquem o porquê.\n4. Invertam os papéis: deixem o adolescente ensinar aos adultos um truque de verificação que ele conhece.\n\n**Dica:** faça leitura lateral. Em vez de ler a página até o fim, abra outras abas e pesquise quem está por trás da informação.\n\n### Para conversar\n\n- Qual foi a última informação falsa que quase enganou alguém da família?\n- Que problema da nossa comunidade poderia ser resolvido com tecnologia?"
+        "markdown": "## Para fazer em casa: detetives da notícia\n\n1. Uma vez por semana, cada pessoa da casa traz uma notícia ou postagem que viu nas redes.\n2. Juntos, investiguem com as quatro pistas do detetive: **quem publicou? Tem fonte e data? Outros veículos confiáveis dizem o mesmo? Quer me informar ou me deixar com raiva?**\n3. Classifiquem: confiável, duvidosa ou falsa. Expliquem o porquê.\n4. Invertam os papéis: deixem o adolescente ensinar aos adultos um truque de verificação que ele conhece.\n\n**Dica:** faça leitura lateral. Em vez de ler a página até o fim, abra outras abas e pesquise quem está por trás da informação.\n\n### Para conversar\n\n- Qual foi a última informação falsa que quase enganou alguém da família?\n- Que truque de verificação cada um de nós já conhece?"
       }
     },
     {
@@ -63,7 +63,7 @@
               },
               {
                 "id": "c",
-                "label": "Ler só o título e a primeira linha."
+                "label": "Confiar no site se ele tiver aparência profissional."
               }
             ],
             "correctChoiceIds": ["b"],
@@ -79,11 +79,11 @@
               },
               {
                 "id": "b",
-                "label": "Porque só existem vídeos desse assunto."
+                "label": "Porque o aplicativo mostra primeiro os vídeos mais recentes."
               },
               {
                 "id": "c",
-                "label": "Porque alguém da família escolheu esses vídeos."
+                "label": "Porque os vídeos são sorteados."
               }
             ],
             "correctChoiceIds": ["a"],
@@ -96,7 +96,7 @@
       "key": "resumo-a3",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para consultar\n\n- **O adolescente sabe usar; a família ajuda a pensar.** Como o instrutor ao lado do motorista: você não precisa dirigir melhor, precisa ajudar a ler a estrada.\n- **Só proibir costuma afastar:** o uso continua escondido e o pedido de ajuda não vem. Limite com conversa vira aprendizado.\n- **A frase que abre a porta:** \"Se acontecer alguma coisa ruim na internet, você pode me contar sem medo de castigo.\"\n- **Antes de compartilhar:** quem publicou? Tem fonte e data? Outros veículos confiáveis dizem o mesmo? Quer me informar ou me deixar com raiva?\n- **Algoritmo** é uma sequência de regras que escolhe o que aparece na tela, muitas vezes pelo que prende a atenção. Pergunte: \"Por que você acha que esse vídeo apareceu para você?\"\n- **ECA Digital (Lei 15.211/2025),** em vigor desde março de 2026: as plataformas precisam proteger crianças e adolescentes e oferecer ferramentas de supervisão. Confira a data de nascimento do seu filho nos aplicativos."
+        "markdown": "## Para consultar\n\n- **O adolescente sabe usar; a família ajuda a pensar.** Como o instrutor ao lado do motorista: você não precisa dirigir melhor, precisa ajudar a ler a estrada.\n- **Só proibir costuma afastar:** o uso continua escondido e o pedido de ajuda não vem. Limite com conversa vira aprendizado.\n- **A frase que abre a porta:** \"Se acontecer alguma coisa ruim na internet, você pode me contar sem medo de castigo.\"\n- **As quatro pistas do detetive, antes de compartilhar:** quem publicou? Tem fonte e data? Outros veículos confiáveis dizem o mesmo? Quer me informar ou me deixar com raiva?\n- **Algoritmo** é uma sequência de regras que escolhe o que aparece na tela, muitas vezes pelo que prende a atenção. Pergunte: \"Por que você acha que esse vídeo apareceu para você?\"\n- **ECA Digital (Lei 15.211/2025),** em vigor desde março de 2026: as plataformas precisam proteger crianças e adolescentes e oferecer ferramentas de supervisão. Confira a data de nascimento do seu filho nos aplicativos."
       }
     }
   ],
@@ -118,7 +118,7 @@
     {
       "key": "detetives",
       "title": "Detetives da notícia",
-      "objective": "Desenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, quatro perguntas, leitura lateral e a atividade semanal com os papéis invertidos.",
+      "objective": "Desenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, as quatro pistas do detetive, leitura lateral e a atividade semanal com os papéis invertidos.",
       "intent": "explanation",
       "blockKeys": ["video-a3-detetives", "atividade-a3"],
       "workspaceKey": null,

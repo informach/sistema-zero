@@ -7,7 +7,8 @@
 | Parte | O que a explicação desenvolve |
 | --- | --- |
 | 1. O que é essa tal de inteligência artificial | Apresentar o dado de uso entre crianças e adolescentes e explicar a inteligência artificial com a analogia do corretor do celular e do estagiário confiante, incluindo erros e preconceitos. |
-| 2. Usar junto, conferir e ser honesto | Desenvolver as três atitudes para casa e escola, a atividade da inteligência artificial na mesa, a analogia do personal, as boas perguntas, os cuidados com dados pessoais e sentimentos e o exemplo do Zappy como assistente virtual que a família pode ligar ou desligar. |
+| 2. Usar junto e conferir | Desenvolver as duas primeiras atitudes, usar junto (com a idade mínima das ferramentas) e conferir as respostas, e a atividade da inteligência artificial na mesa. |
+| 3. Honesto, cuidadoso e por perto | Desenvolver a honestidade no trabalho escolar com a analogia da academia e as boas perguntas, os cuidados com dados pessoais e emoções, as duas perguntas para qualquer assistente virtual e o resumo da aula. |
 
 **Na página:** Para fazer em casa: a inteligência artificial na mesa; desafio rápido opcional (quiz), que não trava a conclusão; resumo Para consultar.
 

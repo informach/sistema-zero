@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-a7-privacidade",
-      "plannedVideo": "Título: A praça que tem memória\n\nExplicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e plataformas que respeitam os dados das crianças. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-7.roteiro.md, Parte 1."
+      "plannedVideo": "Título: A praça que tem memória\n\nExplicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e as permissões que cada aplicativo pede. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-7.roteiro.md, Parte 1."
     },
     {
       "key": "quiz-a7",
@@ -77,7 +77,7 @@
       "key": "plano-a7",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Se acontecer alguma coisa ruim na internet\n\n1. Não responder com raiva.\n2. Guardar a prova: tirar um print da tela.\n3. Bloquear e denunciar na própria plataforma.\n4. Contar para um adulto, sem medo de castigo.\n\nPara orientação, a SaferNet Brasil tem um canal de ajuda para crianças, adolescentes e famílias. Em situações graves, procure a escola, o conselho tutelar ou a polícia.\n\n**O teste antes de escrever:** eu diria isso olhando nos olhos da pessoa?"
+        "markdown": "## Se acontecer alguma coisa ruim na internet\n\n1. Não responder com raiva.\n2. Guardar a prova: tirar uma foto da tela. **Exceção:** foto ou vídeo íntimo de criança ou adolescente não se guarda nem se encaminha, nem como prova. Denuncie direto na plataforma e na SaferNet.\n3. Bloquear e denunciar na própria plataforma.\n4. Contar para um adulto, sem medo de castigo.\n\nPara orientação, a SaferNet Brasil tem um canal de ajuda para crianças, adolescentes e famílias. Em situações graves, procure a escola, o conselho tutelar ou a polícia.\n\n**O teste antes de escrever:** eu diria isso olhando nos olhos da pessoa?"
       }
     },
     {
@@ -95,7 +95,7 @@
       "key": "resumo-a7",
       "content": {
         "kind": "rich_text",
-        "markdown": "## Para consultar\n\n- **A internet é uma praça pública com memória:** o que se pendura no mural pode ser visto, fotografado e guardado.\n- **Quatro cuidados:** não publicar endereço, escola ou rotina; frase-senha e verificação em duas etapas; pedir permissão antes de postar alguém, inclusive os filhos; preferir plataformas que respeitam os dados das crianças.\n- **Do outro lado da tela tem gente:** eu diria isso olhando nos olhos da pessoa?\n- **Quando algo ruim acontece:** não responder com raiva, guardar a prova, bloquear e denunciar, contar para um adulto.\n- **O exemplo e o equilíbrio:** as crianças aprendem com o que veem. Refeições, hora de dormir e passeios sem tela também são aprendizagem.\n- **O acordo digital da família** é feito por todos, vale para os adultos e é revisado todo mês."
+        "markdown": "## Para consultar\n\n- **A internet é uma praça pública com memória:** o que se pendura no mural pode ser visto, fotografado e guardado.\n- **Quatro cuidados:** não publicar endereço, escola ou rotina; frase-senha e verificação em duas etapas; pedir permissão antes de postar alguém, inclusive os filhos; conferir as permissões que o aplicativo pede e preferir os que respeitam os dados das crianças.\n- **Do outro lado da tela tem gente:** eu diria isso olhando nos olhos da pessoa?\n- **Quando algo ruim acontece:** não responder com raiva, guardar a prova, bloquear e denunciar, contar para um adulto.\n- **O exemplo e o equilíbrio:** as crianças aprendem com o que veem. Refeições, hora de dormir e passeios sem tela também são aprendizagem.\n- **O acordo digital da família** é feito por todos, vale para os adultos e é revisado todo mês."
       }
     }
   ],
@@ -103,7 +103,7 @@
     {
       "key": "privacidade",
       "title": "A praça que tem memória",
-      "objective": "Explicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e plataformas que respeitam os dados das crianças.",
+      "objective": "Explicar privacidade com a analogia da praça pública com memória e quatro cuidados: endereço e rotina, senhas, permissão para postar, inclusive os filhos, e as permissões que cada aplicativo pede.",
       "intent": "explanation",
       "blockKeys": ["video-a7-privacidade", "quiz-a7"],
       "workspaceKey": null,

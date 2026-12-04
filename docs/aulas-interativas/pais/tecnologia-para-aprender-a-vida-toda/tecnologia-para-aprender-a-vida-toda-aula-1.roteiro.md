@@ -23,7 +23,7 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 [engaging, energetic, conversational voice] Esse curso se apoia num relatório da UNESCO, que é a organização das Nações Unidas para a educação, a ciência e a cultura. O relatório se chama Reimaginando nossos futuros juntos, e ele defende que todo mundo tem o direito de aprender a vida toda, em qualquer idade. [warmly] A gente vai pegar essa ideia grande e trazer para dentro de casa, com exemplos do dia a dia.
 
-[engaging, energetic, conversational voice] São oito aulas. Primeiro, a gente entende por que a tecnologia precisa ser aprendida a vida toda. Depois, vamos passar pelas fases da vida: a infância, a adolescência, a inteligência artificial, que entrou na rotina de todo mundo, o momento de deixar de só assistir e começar a criar, e os adultos e os avós. No fim, a gente transforma a casa num lugar de aprender e monta um plano para a sua família.
+[engaging, energetic, conversational voice] São oito aulas. Primeiro, a gente entende por que a tecnologia precisa ser aprendida a vida toda. Depois, passa pela infância e pela adolescência. Tem uma aula só sobre inteligência artificial. Outra sobre criar, em vez de só assistir. E uma para os adultos e os avós. No fim, a gente transforma a casa num lugar de aprender e monta um plano para a sua família.
 
 [reassuring, encouraging voice] E fica tranquilo: você não precisa entender nada de tecnologia para acompanhar. Se você sabe usar o celular para assistir a esta aula, já tem tudo de que precisa. [upbeat, encouraging voice] Vamos voltar para aquela mesa de domingo e entender por que essa história não tem fim? Clique em Próxima parte.
 ```
@@ -32,24 +32,24 @@ A voz é gerada no ElevenLabs a partir da fala abaixo, com as tags de direção,
 
 **Clipe:** `video-a1-vida-toda`
 
-**Na tela:** No "aprender a dirigir numa cidade", mostrar a analogia [na edição: um carro numa cidade em que placas e ruas mudam de lugar a cada semana]. No "quase todo mundo já usa a internet", mostrar os dados [na edição: TIC Kids Online Brasil 2025: 92% das crianças e adolescentes de 9 a 17 anos usam a internet]. No "seis em cada dez", mostrar o contraste [na edição: TIC Domicílios 2025: 59% das pessoas com 60 anos ou mais usam a internet; na média do país, 85%]. No "marcar uma consulta", mostrar a lista [na edição: marcar consulta; ver o boletim; pagar contas; falar com a família; procurar emprego]. No "um direito à conectividade", destacar o ponto do relatório [na edição: UNESCO: o direito à educação ao longo de toda a vida inclui o direito à informação, à cultura e à conectividade]. No "Clique em Próxima parte", indicar a navegação [na edição: botão Próxima parte].
+**Na tela:** No "aprender a dirigir numa cidade", mostrar a analogia [na edição: um carro numa cidade em que placas e ruas mudam de lugar a cada semana]. No "mais de nove em cada dez", mostrar os dados [na edição: TIC Kids Online Brasil 2025: 92% das crianças e adolescentes de 9 a 17 anos usam a internet]. No "seis em cada dez", mostrar o contraste [na edição: TIC Domicílios 2025: 59% das pessoas com 60 anos ou mais usam a internet; na média do país, 85%]. No "marcar uma consulta", mostrar a lista [na edição: marcar consulta; ver o boletim; pagar contas; falar com a família; procurar emprego]. No "um direito à conectividade", destacar o ponto do relatório [na edição: UNESCO: o direito à educação ao longo de toda a vida inclui o direito à informação, à cultura e à conectividade]. No "Clique em Próxima parte", indicar a navegação [na edição: botão Próxima parte].
 
 **Fala para ElevenLabs:**
 
 ```text
 [engaging, energetic, conversational voice] Lembra do João, o pai que estava apanhando do aplicativo novo do trabalho? Ele terminou a escola faz muitos anos. E, mesmo assim, está precisando aprender de novo. [curious] Por que será?
 
-[engaging, energetic, conversational voice] Eu gosto de pensar assim: aprender tecnologia é como aprender a dirigir numa cidade em que as ruas mudam de lugar toda semana. Você tira a carteira, aprende o caminho, e na semana seguinte abriram uma avenida nova, mudaram uma placa, inventaram uma rotatória. [thoughtful] Se você parar de aprender, em pouco tempo vai estar perdido, mesmo dirigindo muito bem.
+[engaging, energetic, conversational voice] Pensa assim: aprender tecnologia é como aprender a dirigir numa cidade em que as ruas mudam de lugar toda semana. Você tira a carteira, aprende o caminho, e na semana seguinte abriram uma avenida nova, mudaram uma placa, inventaram uma rotatória. [thoughtful] Se você parar de aprender, em pouco tempo vai estar perdido, mesmo dirigindo muito bem.
 
 [confident, clear, unhurried voice] A tecnologia muda rápido demais para ser aprendida uma vez só, na escola. [engaging, energetic, conversational voice] O celular que a Dona Maria usava há cinco anos não é o mesmo de hoje. O aplicativo do banco muda. O jeito de marcar consulta muda. E a inteligência artificial, que quase ninguém usava há pouco tempo, já está no celular de muita gente.
 
-[engaging, energetic, conversational voice] E olha o tamanho disso no Brasil. Segundo a pesquisa TIC Kids Online Brasil de 2025, entre as crianças e os adolescentes de nove a dezessete anos, quase todo mundo já usa a internet: são mais de nove em cada dez. [thoughtful] Agora, entre as pessoas com sessenta anos ou mais, a pesquisa TIC Domicílios encontrou um número bem diferente: só umas seis em cada dez usam a internet.
+[engaging, energetic, conversational voice] E olha o tamanho disso no Brasil. Segundo a maior pesquisa brasileira sobre crianças e adolescentes na internet, de dois mil e vinte e cinco, quase todo mundo de nove a dezessete anos já usa a internet: são mais de nove em cada dez. [thoughtful] Agora, entre as pessoas com sessenta anos ou mais, outra pesquisa, sobre a internet nas casas brasileiras, encontrou um número bem diferente: só umas seis em cada dez usam a internet.
 
 [curious] E o que acontece com quem fica de fora? [engaging, energetic, conversational voice] Pensa em quanta coisa hoje passa por uma tela: marcar uma consulta, ver o boletim do filho, pagar uma conta, falar com um parente que mora longe, procurar emprego. Quem não sabe usar essas ferramentas fica de fora de serviços, de oportunidades e até de conversas. [warmly] Isso vale para a criança que está começando a estudar, para o adulto que muda de profissão e para a avó que quer ver os netos por vídeo.
 
 [confident, clear, unhurried voice] É por isso que o relatório da UNESCO fala de um direito de aprender ao longo de toda a vida. [engaging, energetic, conversational voice] E ele vai além: diz que esse direito não pode ficar preso só à escola. Inclui o direito à informação, à cultura e um direito à conectividade, que é ter acesso à internet e saber usá-la.
 
-[warmly] Repara que isso tira um peso das costas da gente. Não existe aquela idade em que a pessoa "já passou da hora" de aprender. A Dona Maria não passou da hora. O João não passou da hora. E você também não.
+[warmly] E tem mais: não existe aquela idade em que a pessoa "já passou da hora" de aprender. A Dona Maria não passou da hora. O João não passou da hora. E você também não.
 
 [engaging, energetic, conversational voice] Mas tem um detalhe importante: aprender tecnologia não é só aprender a apertar os botões certos. [upbeat, encouraging voice] Na próxima parte, eu te mostro o que mais cabe dentro dessa palavra. Clique em Próxima parte.
 ```

@@ -28,7 +28,7 @@
           {
             "pageId": "a4",
             "title": "Aula 4. Inteligência artificial sem mistério",
-            "text": "Como funciona e três atitudes. Página {{pagina:a4}}."
+            "text": "Como funciona, as três atitudes e a atividade da mesa. Página {{pagina:a4}}."
           },
           {
             "pageId": "a5",
@@ -212,11 +212,11 @@
     "theme": "roxo",
     "kicker": "Aula 3",
     "title": "Detetives da notícia",
-    "subtitle": "Antes de compartilhar, investigue. Quatro perguntas separam a informação da armadilha.",
+    "subtitle": "Antes de compartilhar, investigue. Quatro pistas separam a informação da armadilha.",
     "items": [
       {
         "kind": "steps",
-        "title": "As quatro perguntas do detetive",
+        "title": "As quatro pistas do detetive",
         "steps": [
           "<b>Quem publicou?</b> Uma pessoa, um site conhecido, um perfil sem nome?",
           "<b>Tem fonte e data?</b> Notícia velha também engana.",
@@ -234,7 +234,7 @@
       {
         "kind": "delivery",
         "title": "Para fazer em casa: detetives da notícia",
-        "text": "Uma vez por semana, cada pessoa traz uma notícia ou postagem que viu nas redes. Investiguem com as quatro perguntas e classifiquem: <b>confiável, duvidosa ou falsa</b>. Depois, invertam os papéis: o adolescente ensina aos adultos um truque de verificação que ele conhece."
+        "text": "Uma vez por semana, cada pessoa traz uma notícia ou postagem que viu nas redes. Investiguem com as quatro pistas e classifiquem: <b>confiável, duvidosa ou falsa</b>. Depois, invertam os papéis: o adolescente ensina aos adultos um truque de verificação que ele conhece."
       }
     ]
   },
@@ -265,7 +265,7 @@
           ],
           [
             "Quem faz a lição treina.",
-            "Se o personal levanta o peso, quem fica forte é ele. Se a ferramenta ajuda a entender e revisar, quem treina é o seu filho."
+            "Se o professor de academia levanta o peso, quem fica forte é ele. Se a ferramenta ajuda a entender e revisar, quem treina é o seu filho."
           ]
         ]
       },
@@ -321,14 +321,14 @@
       {
         "kind": "box",
         "title": "O Caminho do Bolo da Vó",
-        "text": "A família planejou o jogo em missões no Pensa. A Ana desenhou os ingredientes no papel e levou o desenho para o Pinta com o Trazer foto. O Lucas montou os blocos no Estúdio para a personagem pegar cada ingrediente.",
+        "text": "A família dividiu o jogo em missões, no Pensa (uma folha de papel também serve). A Ana desenhou os ingredientes no papel, fotografou o desenho e levou para o Pinta. O Lucas montou os blocos no Estúdio para a personagem pegar cada ingrediente.",
         "tone": "verde",
         "icon": "controle"
       },
       {
         "kind": "box",
         "title": "O papel do adulto",
-        "text": "Pergunte em vez de fazer: \"O que dá para tentar?\". Elogie o esforço e a ideia, aguente o erro e não pegue o mouse da mão da criança.",
+        "text": "Pergunte em vez de fazer: \"O que dá para tentar?\". Elogie o esforço e a ideia, aguente o erro e não tire o tablet da mão da criança.",
         "tone": "amarelo",
         "icon": "pessoa"
       }
@@ -396,7 +396,7 @@
           ],
           [
             "\"Aqui é da central do banco, me passa o código.\"",
-            "O banco não liga pedindo senha, código ou transferência. Desligue e ligue você para o número atrás do cartão."
+            "O banco não liga pedindo senha, código ou transferência. Desligue e ligue para o número atrás do cartão, de preferência de outro telefone."
           ],
           [
             "Um áudio com a voz do neto pedindo dinheiro.",
@@ -406,7 +406,7 @@
       },
       {
         "kind": "note",
-        "text": "Se o golpe acontecer, ninguém é culpado. Ligue para o banco pelo número oficial e registre a ocorrência."
+        "text": "Se o golpe acontecer, ninguém é culpado. Avise o banco no mesmo dia, pelo número oficial, peça a contestação do Pix e registre a ocorrência."
       }
     ]
   },
@@ -424,7 +424,7 @@
           "Não publicar endereço, escola ou rotina da família.",
           "Usar frase-senha e verificação em duas etapas.",
           "Pedir permissão antes de postar alguém, inclusive os filhos.",
-          "Preferir plataformas que respeitam os dados das crianças."
+          "Conferir as permissões que o aplicativo pede e preferir os que respeitam os dados das crianças."
         ]
       },
       {
@@ -437,7 +437,7 @@
         "title": "Se acontecer alguma coisa ruim na internet",
         "steps": [
           "Não responder com raiva.",
-          "Guardar a prova: tirar um print da tela.",
+          "Guardar a prova: tirar uma foto da tela. Imagem íntima de criança ou adolescente não se guarda nem se encaminha: só se denuncia.",
           "Bloquear e denunciar na própria plataforma.",
           "Contar para um adulto, sem medo de castigo."
         ]
@@ -504,7 +504,7 @@
           ],
           [
             "Dona Maria, 71 anos",
-            "Aprende a marcar consulta pelo celular. Conta as histórias da família num podcast gravado pelo Lucas. Com a Ana, em 3 meses."
+            "Aprende a marcar consulta pelo celular. Conta as histórias da família num áudio gravado pelo Lucas. Com a Ana, em 3 meses."
           ],
           [
             "Lucas, 14 anos",

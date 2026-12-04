@@ -99,6 +99,22 @@
             ],
             "correctChoiceIds": ["a"],
             "explanation": "Ela cria uma mensagem e se aproxima de alguém que ama. A tecnologia está a serviço da convivência."
+          },
+          {
+            "id": "q5",
+            "prompt": "A Ana desenha no tablet, sozinha no quarto, até meia-noite, em dia de escola. Apoia ou substitui?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Apoia"
+              },
+              {
+                "id": "b",
+                "label": "Substitui"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Criar é ótimo, mas esse uso tomou o lugar do sono. É a quarta pergunta: tomou o lugar de quê?"
           }
         ]
       }

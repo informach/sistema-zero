@@ -11,7 +11,7 @@ Curso do Sistema Zero **para pais, mães, avós e responsáveis**, apresentado p
 | Título, descrições e organização | [Módulos](modulos.md) |
 | Fontes, cobertura e pontos para o Júlio conferir | [Fontes](fontes.md) |
 | Consulta opcional | [Apostila](apostila.pdf) |
-| Capas das 21 partes (provisórias) | [Capas das aulas](capas-das-aulas/) |
+| Capas das 22 partes (provisórias) | [Capas das aulas](capas-das-aulas/) |
 
 | Aula | Conteúdo | Roteiro | Texto para o ElevenLabs | Importação no Admin |
 | --- | --- | --- | --- | --- |
@@ -28,12 +28,12 @@ Curso do Sistema Zero **para pais, mães, avós e responsáveis**, apresentado p
 
 - **Fio condutor:** o almoço de domingo da família de Dona Maria (71), João (42), Lucas (14) e Ana (9). A cena abre o curso, cada aula usa um pedaço dela (a mensagem falsa do Lucas, o desenho da Ana, o aplicativo novo do João, o celular da avó) e o fechamento volta à mesma mesa, transformada.
 - **Uma ideia por parte**, com cerca de três minutos de fala, uma analogia forte e uma pergunta que o Júlio mesmo desenvolve.
-- **Interação na página:** cada aula traz uma atividade para fazer em casa com perguntas para conversar; cinco aulas têm um **desafio rápido** (Aulas 2, 3, 4, 6 e 7), que é um quiz opcional e não entra na conclusão; a Aula 8 traz o plano de ação e a autoavaliação.
+- **Interação na página:** cada aula traz uma atividade para fazer em casa com perguntas para conversar; seis aulas têm um **desafio rápido** (Aulas 2 a 7), que é um quiz opcional e não entra na conclusão; a Aula 8 traz o plano de ação e a autoavaliação.
 - **Visual:** o **Na tela** de cada parte pede ilustrações, comparações lado a lado, listas que aparecem item a item, dados em destaque e telas reais das ferramentas, sempre presos a uma frase da fala.
 
 ## Voz e edição
 
-- São **21 clipes**. Cada roteiro traz a **Fala para ElevenLabs** com as tags de direção, e cada aula tem o seu `.elevenlabs.txt`: é abrir, selecionar tudo e colar. As partes vêm separadas por `[long pause]`.
+- São **22 clipes**. Cada roteiro traz a **Fala para ElevenLabs** com as tags de direção, e cada aula tem o seu `.elevenlabs.txt`: é abrir, selecionar tudo e colar. As partes vêm separadas por `[long pause]`.
 - O `.elevenlabs.txt` é derivado do roteiro. Mudou a fala? Mude no `.roteiro.md` e gere o `.txt` de novo com `bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts tecnologia-para-aprender-a-vida-toda` (o `validar-roteiros.py` recusa o arquivo desatualizado).
 - A voz precisa ser a do Júlio no ElevenLabs, e o avatar, o dele.
 - O **Na tela** cita trechos da fala e indica o que inserir na edição. As telas do Pinta, do Pensa e do Estúdio podem ser prints reais da área da criança; o projeto do bolo é ilustrativo.
@@ -50,7 +50,8 @@ Curso do Sistema Zero **para pais, mães, avós e responsáveis**, apresentado p
 | 3 | `video-a3-detetives` | Detetives da notícia |
 | 3 | `video-a3-algoritmo` | O vendedor invisível |
 | 4 | `video-a4-o-que-e` | O que é essa tal de inteligência artificial |
-| 4 | `video-a4-honesto` | Usar junto, conferir e ser honesto |
+| 4 | `video-a4-conferir` | Usar junto e conferir |
+| 4 | `video-a4-honesto` | Honesto, cuidadoso e por perto |
 | 5 | `video-a5-cozinhar` | Quem só come e quem aprende a cozinhar |
 | 5 | `video-a5-projeto` | Um projeto de família, do papel à tela |
 | 6 | `video-a6-adultos` | Não sei, vamos descobrir juntos |
@@ -70,20 +71,20 @@ Curso do Sistema Zero **para pais, mães, avós e responsáveis**, apresentado p
 4. Os vídeos estão como `plannedVideo`. Vincular as gravações, cada uma com a sua capa de `capas-das-aulas/aula-0N-parte-0M.png`. Para cadastrar antes das gravações, o passo a passo de publicação usa o vídeo provisório de 2 segundos com essas mesmas capas.
 5. O bloco `apostila` fica na Aula 1, Parte 3, logo abaixo do vídeo, como nos outros cursos para pais. Anexar o `apostila.pdf`.
 6. O bloco `certificado` fica na Aula 8, Parte 2, e registra a conclusão, com as assinaturas institucionais de Helena Oliveira e Júlio Felipe (as mesmas referências do curso Como ajudar seu filho autista a lidar com frustrações e evitar crises). Conferir o fundo do certificado antes de publicar.
-7. Oferta de venda, preço, acesso e carga horária do certificado: a definir pela responsável. Nenhuma aula menciona preço ou compra. Como referência, o curso Transformando o vilão em aliado, com 23 vídeos, usa 2 horas; este tem 21 vídeos (cerca de 65 minutos), atividades para casa e o plano da família.
+7. Oferta de venda, preço, acesso e carga horária do certificado: a definir pela responsável. Nenhuma aula menciona preço ou compra. Como referência, o curso Transformando o vilão em aliado, com 23 vídeos, usa 2 horas; este tem 22 vídeos (cerca de 65 minutos), atividades para casa e o plano da família.
 
 O fluxo de publicação é staging e depois produção pelo operador canônico de [publicação de cursos](../../../operations/cursos-passo-a-passo.md).
 
 ## Apostila
 
-A apostila de consulta tem a capa e uma ou duas folhas por aula, com o mapa do curso, as quatro perguntas, os detetives da notícia, os sinais de golpe, o modelo do acordo e o plano de ação. O gerador fica em `docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/`:
+A apostila de consulta tem a capa e uma ou duas folhas por aula, com o mapa do curso, as quatro perguntas do apoia ou substitui, as quatro pistas do detetive, os sinais de golpe, o modelo do acordo e o plano de ação. O gerador fica em `docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/`:
 
 ```bash
 bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/gerar-arte-capa.ts
 bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/gerar-caderno.ts
 ```
 
-**Capas das partes:** as 21 capas (1672×941) seguem o molde dos cursos Kids: a ilustração em cima, o selo "AULA N DE 8", o título da parte com a última palavra em amarelo e um cartão com o que a parte propõe. O gerador lê os títulos dos manifestos, diminui o título longo até caber e reprova texto fora do lugar:
+**Capas das partes:** as 22 capas (1672×941) seguem o molde dos cursos Kids: a ilustração em cima, o selo "AULA N DE 8", o título da parte com a última palavra em amarelo e um cartão com o que a parte propõe. O gerador lê os títulos dos manifestos, diminui o título longo até caber e reprova texto fora do lugar:
 
 ```bash
 bun docs/aulas-interativas-tecnico/recursos/tecnologia-para-aprender-a-vida-toda/gerar-capas.ts

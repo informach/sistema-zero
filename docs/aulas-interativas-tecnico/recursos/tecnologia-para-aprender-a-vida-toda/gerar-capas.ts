@@ -45,7 +45,8 @@ const cartoes: string[][] = [
   ],
   [
     'Entenda, sem mistério, como a inteligência artificial responde.',
-    'Use junto, confira as respostas e seja honesto.',
+    'Use junto e confira as respostas, até rindo dos erros.',
+    'Ajude seu filho a usar com honestidade e cuidado.',
   ],
   [
     'Descubra o que muda quando a criança passa a criar.',
