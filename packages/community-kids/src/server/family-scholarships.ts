@@ -1,5 +1,5 @@
 import 'server-only'
-import { createFamilyScholarshipsRoute } from './family-scholarships-route'
+import { createFamilyScholarshipsRoute } from '@sistemazero/member-shell/routes/family-scholarships'
 import { shell } from './shell'
 
 export const familyScholarships = createFamilyScholarshipsRoute({

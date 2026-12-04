@@ -9,6 +9,7 @@ import {
   collectParentLearnerDirectory,
   ParentDirectoryReadError,
 } from '../lib/parent-learner-directory'
+import { readParentSession } from '../lib/parent-session'
 import { SessionUnavailableError } from '../lib/session-errors'
 import type { CallOpts, GatewayResponse } from './gateway'
 import type { SessionModule } from './session'
@@ -58,19 +59,8 @@ export function createParentLearnerDirectoryReader(deps: {
     try {
       const user = await deps.session.getSession()
       if (!user) return 'unauthorized'
-      if (
-        user.status !== 'active' ||
-        user.kids?.kind !== 'parent' ||
-        user.act ||
-        user.activeProfile
-      )
-        return 'forbidden'
-      if (
-        !IdentityUuidSchema.safeParse(user.id).success ||
-        !IdentityUuidSchema.safeParse(user.kids.sessionId).success
-      )
-        return 'unauthorized'
-      return null
+      const verdict = readParentSession(user)
+      return verdict.ok ? null : verdict.reason
     } catch (cause) {
       if (cause instanceof SessionUnavailableError) return 'unavailable'
       throw cause

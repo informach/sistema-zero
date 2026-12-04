@@ -9,6 +9,8 @@ import {
 } from '@sistemazero/core/support-routing'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { readParentSession } from '../lib/parent-session'
+import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
 type Method = 'GET' | 'POST'
@@ -22,14 +24,7 @@ type Gateway = (
     query?: Record<string, string | undefined>
   },
 ) => Promise<{ status: number; body: unknown }>
-type Session = {
-  getSession(): Promise<{
-    status: string
-    kids?: { kind: string } | null
-    act?: unknown
-    activeProfile?: unknown
-  } | null>
-}
+type Session = { getSession(): Promise<SessionUser | null> }
 type Params<T> = { params: Promise<T> }
 
 function reply(body: unknown, status = 200) {
@@ -184,8 +179,11 @@ export function createGuardianHelpRoutes(deps: { session: Session; gateway: Gate
   async function parent(write: boolean) {
     const user = await deps.session.getSession()
     if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-    if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.activeProfile)
-      return failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+    const verdict = readParentSession(user, { allowSupport: true })
+    if (!verdict.ok)
+      return verdict.reason === 'unauthorized'
+        ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+        : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
     if (write && user.act)
       return failure('READ_ONLY_SESSION', 'Esta sessão de suporte só consulta.', 403)
     return null

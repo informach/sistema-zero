@@ -30,6 +30,7 @@ import {
   resolveDownloadMedia,
   WATERMARK_MAX_BYTES,
 } from '../lib/download-mime'
+import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
 import { type ChildDashboardView, IMPERSONATION_MODES } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
@@ -1495,11 +1496,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   async function currentParentProfile(req: Request, profileInput: string) {
     const user = await session.getSession()
     if (!user) return privateParentResponse({ error: { code: 'UNAUTHORIZED' } }, 401)
-    if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.act || user.activeProfile)
-      return privateParentResponse({ error: { code: 'PARENT_SESSION_REQUIRED' } }, 403)
-    const expected = IdentityUuidSchema.safeParse(req.headers.get('x-sz-session')),
-      actual = IdentityUuidSchema.safeParse(user.kids.sessionId)
-    if (!expected.success || !actual.success || expected.data !== actual.data)
+    const parent = parentSessionOf(user)
+    if (!parent) return privateParentResponse({ error: { code: 'PARENT_SESSION_REQUIRED' } }, 403)
+    if (!documentMatchesParentSession(req, parent))
       return privateParentResponse({ error: { code: 'SESSION_CHANGED' } }, 409)
     const id = IdentityUuidSchema.safeParse(profileInput)
     return id.success

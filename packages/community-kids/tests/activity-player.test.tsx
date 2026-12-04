@@ -15,7 +15,7 @@ const { createActivityPlayerApi } = await import(
   '@sistemazero/member-shell/components/activity-library/activity-player-api'
 )
 const { createActivityPlayerRoutes, createGuardianPairRoutes } = await import(
-  '../src/server/activity-player-route'
+  '@sistemazero/member-shell/routes/activity-player'
 )
 
 const originalFetch = globalThis.fetch
@@ -168,7 +168,11 @@ describe('BFFs do player', () => {
   const STEP = PLAYER_IDS.build
   const sessionOf = (user: unknown) => ({ getSession: async () => user as never })
   const student = { status: 'active', kids: { kind: 'student' }, activeProfile: { id: ID } }
-  const parent = { status: 'active', kids: { kind: 'parent' } }
+  const parent = {
+    id: '22222222-aaaa-4222-8222-222222222222',
+    status: 'active',
+    kids: { kind: 'parent', sessionId: '33333333-aaaa-4333-8333-333333333333', authenticatedAt: 1 },
+  }
   const params = <T,>(value: T) => ({ params: Promise.resolve(value) })
   const memoryStorage = () => {
     const objects = new Map<string, Uint8Array>()
