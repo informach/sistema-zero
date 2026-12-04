@@ -164,3 +164,49 @@ coordenação decide quando promover.
   lembretes, os indicadores, a saúde do curso e o ciclo dos desafios. Hoje isso não mistura
   sujeitos: cada curso é estudado por um público só e a chave antiga impede dois tipos na mesma
   aula. Na J4 o curso canônico passa a servir os dois públicos.
+
+### J3. Uma fonte curricular (desenho, 04/12)
+
+O currículo está hoje dentro de duas políticas: `kids_journey_policy.policy.curriculum` (com
+preparação, captura da coorte e revisões) e `adult_journey_policy.policy.curriculum` (troca no
+lugar, sem revisões). Cada uma aponta para os próprios cursos. O adulto aponta para as cópias
+`-adulto`, porque o seed gera a árvore duas vezes.
+
+Desenho, na ordem da "Sequência segura" do documento da Jornada (passo 3 antes do 4 e do 5):
+
+- **Fonte única:** tabela de revisões do currículo da Jornada, com o curso canônico (o Kids de
+  origem das cópias). Cada publicação grava uma revisão nova, com hash, autor e motivo. Nunca
+  muda uma revisão publicada.
+- **Uma publicação:** a publicação da Jornada reaproveita a preparação e a captura da coorte
+  Kids, que já existem. Na mesma transação, ela grava a revisão da fonte e captura o adulto
+  (`captureAdultJourneyBeforeChange`), como hoje faz a troca da política adulta.
+- **Políticas por público:** passam a guardar só as regras de apresentação e progressão. O
+  currículo de cada público é lido da fonte.
+- **Adulto até a J4 e a J5:** o adulto ainda estuda as cópias `-adulto` e tem conquistas
+  gravadas com os IDs delas. Até a distribuição (J4) e a conversão do histórico (J5), o
+  currículo do adulto é derivado da revisão canônica pelas equivalências provadas
+  (`course_equivalences`, canônico → cópia). Curso canônico sem equivalência não entra no
+  currículo adulto e aparece no relatório de impacto. A conversão das conquistas adultas para os
+  IDs canônicos passa da J3 para a J5, junto com a conversão dos outros fatos. Converter antes
+  quebraria a Jornada adulta, que ainda não tem acesso aos cursos canônicos.
+- **Prévia de impacto:** antes de publicar, para crianças e adultos, quantos ganham e perdem
+  cursos e marcos. Fica para a J6, na tela única de publicação.
+
+**Como ficou (lote J3):**
+- Migrations 0246 e 0247. A 0246 cria a tabela de revisões e a de recibos da sincronização
+  adulta. A 0247 grava como revisão 1 o currículo Kids publicado e torna as duas tabelas
+  imutáveis no banco, no padrão da 0231 e da 0245.
+- A revisão sai da publicação Kids, na mesma transação, por `publishCreatorJourneyCurriculum`. Um
+  currículo igual ao da última revisão não cria revisão nova; o hash é calculado pelo Postgres.
+- A Jornada adulta recebe o currículo traduzido por `syncAdultJourneyCurriculum`, que faz a
+  captura e troca a versão. Só entram cópias adultas gravadas. Tudo sem espera de trava, porque a
+  cerca da publicação nunca espera segurando travas: travas ocupadas viram "catálogo ocupado".
+- Recibos possíveis: `synced`, `unchanged`, `pending_equivalence` (com os cursos sem prova) e
+  `pending_adult_policy` (o ambiente ainda não tem política adulta; as regras vêm do seed).
+- A configuração adulta não cria nem muda currículo. O seed grava só o primeiro currículo de um
+  ambiente novo (`seedCurriculum`). No Admin, o editor adulto mostra o currículo só para leitura,
+  com o caminho para a Jornada do Criador.
+- Prova: `members/tests/db/kids-journey.repository.test.ts`, caso "J3". Ele confere duas
+  publicações: sem equivalências, o recibo fica pendente; com elas, sai uma revisão nova e a
+  Jornada adulta recebe o currículo traduzido. Confere também a recusa de alterar uma revisão.
+  Teste da tradução: `members/tests/unit/curriculum-translation.test.ts`.

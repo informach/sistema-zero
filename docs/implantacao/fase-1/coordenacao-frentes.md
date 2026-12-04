@@ -2383,3 +2383,11 @@ os repositórios do harness são simulados. Não houve mudança de runtime, port
 O CI anterior aprovou os 16 auxiliares, tipos 5/5 e interfaces; Members teve 3459 verdes
 e estes dois erros, e member-shell 3327 verdes. Deploy foi corretamente pulado; novo CI
 necessário para aceitar a composição corrigida.
+
+Antes do push, chegaram `89201ddc8` (J3, currículo único, Members 0246/0247) e `d53658e92`
+(correção equivalente do teste de download). A coordenação comparou as três linhas externas
+com o fixture tipado, preservou ambos os históricos em merge e manteve a consulta de curso
+e a asserção do tipo na versão com repositórios completos e três cenários. Os três testes/
+seis verificações e o Biome foram repetidos após a composição com J3. Os novos arquivos de
+currículo foram preservados; sua incorporação não constitui aceite da Jornada nem qualifica
+as migrations novas pelo SQL anterior.

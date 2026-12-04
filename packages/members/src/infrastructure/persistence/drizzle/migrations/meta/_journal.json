@@ -1723,6 +1723,20 @@
       "when": 1796388162921,
       "tag": "0245_course_equivalences_immutable",
       "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1796393568950,
+      "tag": "0246_creator_journey_curriculum",
+      "breakpoints": true
+    },
+    {
+      "idx": 247,
+      "version": "7",
+      "when": 1796393573149,
+      "tag": "0247_creator_journey_curriculum_backfill",
+      "breakpoints": true
     }
   ]
 }

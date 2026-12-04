@@ -40,6 +40,7 @@ import {
   type KidsJourneySnapshot,
 } from '../../../domain/ports/kids-journey-repository.port'
 import { listCreatorCourseGrants, saveCreatorCourseGrants } from './creator-journey-course-grants'
+import { publishCreatorJourneyCurriculum } from './creator-journey-curriculum-store'
 import type { Database } from './db'
 import { withKidsJourneyCatalogPublicationFence } from './kids-journey-catalog-fence'
 import { type KidsJourneyEventFact, kidsMilestonesFromEvents } from './kids-journey-facts'
@@ -1185,6 +1186,15 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
         reason: ready.reason,
         createdAt: now,
       })
+      // Jornada única (J3): a publicação Kids é a publicação da Jornada. O currículo vai para a
+      // fonte única e, traduzido pelas equivalências provadas, para a Jornada adulta (com a captura
+      // do que os adultos já conquistaram), tudo nesta transação.
+      if (ready.candidatePolicy.curriculum)
+        await publishCreatorJourneyCurriculum(tx, {
+          curriculum: ready.candidatePolicy.curriculum,
+          kidsPolicyVersion: version,
+          now,
+        })
       await tx
         .update(kidsJourneyPreparations)
         .set({ status: 'published', updatedAt: now })
