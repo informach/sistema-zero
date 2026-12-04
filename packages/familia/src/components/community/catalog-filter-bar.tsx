@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Search } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import type { CatalogFilters } from '@/lib/use-catalog-filters'
 
@@ -26,24 +26,13 @@ const field =
   'flex min-h-[2.8rem] items-center gap-2.5 rounded-[0.6rem] border-2 border-input bg-card px-4 focus-within:outline-3 focus-within:outline-(--ring) focus-within:outline-offset-2'
 
 /**
- * A busca e os filtros de "Todos os cursos" (direção de arte de 18/10/2026), com o estado na URL
- * pelo hook (`?q=&acesso=&ordem=`): o campo com a lupa, o acesso em botões visíveis (não mais numa
- * lista suspensa) e a ordem.
+ * Os filtros de "Todos os cursos" (direção de arte de 18/10/2026), com o estado na URL pelo hook
+ * (`?acesso=&ordem=`): o acesso em botões visíveis e a ordem. A busca (`?q=`) mora no alto do
+ * Aprender (proposta Família 1.8), no mesmo hook (`LearnCatalog`).
  */
 export function CatalogFilterBar({ filters, onChange }: Props) {
   return (
     <div className="sz-card-sm flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-4">
-      <label className={cn(field, 'min-w-0 flex-[1_1_16rem]')}>
-        <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-        <span className="sr-only">Buscar curso</span>
-        <input
-          type="search"
-          value={filters.q}
-          onChange={(event) => onChange('q', event.target.value)}
-          placeholder="Buscar curso pelo nome"
-          className="min-w-0 flex-1 bg-transparent py-2 text-foreground outline-none placeholder:text-muted-foreground"
-        />
-      </label>
       <div
         role="group"
         aria-label="Filtrar por acesso"

@@ -248,6 +248,45 @@ afterEach(() => {
 })
 
 describe('BFF Kids: autorização e entrega do aparelho', () => {
+  test('entrada da criança encerra a sessão parental antiga do Kids antes de preparar o aparelho', async () => {
+    await parent()
+    const response = await shell.routes.studyPrepare.POST()
+    expect(response.status).toBe(200)
+    expect(jar.has(shell.cookies.accessCookie)).toBe(false)
+    expect(jar.has(shell.cookies.refreshCookie)).toBe(false)
+    expect(await shell.session.getSession()).toBeNull()
+    expect(await response.json()).toEqual({ ok: true, sessionEnded: true })
+    expect(calls).toContain('/auth/logout')
+    expect(JSON.parse(sent.get('/auth/logout')?.body ?? '{}').allSessions).toBe(false)
+    expect(await shell.study.getDeviceToken()).toHaveLength(43)
+    const device = await shell.study.getDeviceToken()
+    calls.length = 0
+    const repeated = await shell.routes.studyPrepare.POST()
+    expect(await repeated.json()).toEqual({ ok: true, sessionEnded: false })
+    expect(await shell.study.getDeviceToken()).toBe(device)
+    expect(calls).not.toContain('/auth/logout')
+  })
+  test('entrada da criança não fica pronta se o Auth não confirmar o encerramento parental', async () => {
+    await parent()
+    const previous = jar.get(shell.cookies.accessCookie)
+    logoutFails = true
+    const response = await shell.routes.studyPrepare.POST()
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ error: { code: 'SESSION_REVOKE_FAILED' } })
+    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
+    expect(await shell.study.getDeviceToken()).toBeNull()
+  })
+  test('entrada da criança conserva a sessão parental quando a conferência do Auth está indisponível', async () => {
+    await parent()
+    const previous = jar.get(shell.cookies.accessCookie)
+    validationUnavailable = true
+    const response = await shell.routes.studyPrepare.POST()
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ error: { code: 'SERVICE_UNAVAILABLE' } })
+    expect(jar.get(shell.cookies.accessCookie)).toBe(previous)
+    expect(calls).not.toContain('/auth/logout')
+    expect(await shell.study.getDeviceToken()).toBeNull()
+  })
   test('não aceita sessão legada e consulta revogação mesmo com JWT válido', async () => {
     expect((await shell.session.verifyAccessToken(await token())).ok).toBe(false)
     await parent()
@@ -268,8 +307,9 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(jar.has(shell.cookies.accessCookie)).toBe(false)
   })
   test('só entrega a sessão infantil depois de revogar a sessão adulta', async () => {
-    await parent()
     await shell.routes.studyPrepare.POST()
+    // Outro login parental pode acontecer entre a preparação e a seleção do perfil.
+    await parent()
     const result = await shell.routes.studyEnter.POST(request('enter', { profileId }))
     expect(result.status).toBe(200)
     expect(calls.indexOf('/auth/logout')).toBeLessThan(calls.indexOf('/auth/kids/enter'))
@@ -304,8 +344,8 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(await revoked.json()).toEqual({ sessionId: null })
   })
   test('falha ao encerrar adulto impede emissão e mantém os cookies antigos', async () => {
-    await parent()
     await shell.routes.studyPrepare.POST()
+    await parent()
     logoutFails = true
     const old = jar.get(shell.cookies.accessCookie)
     const result = await shell.routes.studyEnter.POST(request('enter', { profileId }))

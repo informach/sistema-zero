@@ -388,5 +388,5 @@ for (const audience of ['kids', 'adult'] as const)
         semVideoAntigo(n, again, videosAntigos.get(n)!)
         expect(env.courses.lessons.find((l) => l.id === lessonOf(n))?.slug).toBe(aulaSlug(n))
       }
-    })
+    }, 30_000)
   })

@@ -5,6 +5,7 @@ import {
   AttachmentUploader,
   type UploadedAttachment,
 } from '@sistemazero/member-shell/components/attachment-uploader'
+import { GameCardDialog } from '@sistemazero/member-shell/components/creator/game-card-dialog'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-updated'
@@ -25,7 +26,7 @@ import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
 import { KidsBackButton } from './back-button'
-import { GameCardDialog } from './game-card-dialog'
+import { KidsLogo } from './kids-logo'
 import { AuthorBadge, type AuthorItem } from './space-author'
 
 const QUICK_EMOJIS = ['👍', '❤️', '😂', '🎉', '🔥', '⭐', '🤩', '👏']
@@ -233,6 +234,7 @@ function PlayLinkActions({
           coverImageUrl={coverImageUrl}
           playUrl={playUrl}
           onClose={() => setCardOpen(false)}
+          brand={<KidsLogo />}
         />
       ) : null}
     </div>

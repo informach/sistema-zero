@@ -75,6 +75,7 @@ import { LearnerLessonStateService } from '../src/application/learning/learner-l
 import { LearnerLessonViewService } from '../src/application/learning/learner-lesson-view.service'
 import { LearnerProjectCheckService } from '../src/application/learning/learner-project-check.service'
 import { LearnerQuizService } from '../src/application/learning/learner-quiz.service'
+import { LearnerSavedCoursesService } from '../src/application/learning/learner-saved-courses.service'
 import { LearnerSectionProgressionService } from '../src/application/learning/learner-section-progression.service'
 import { LearnerStudioBindingService } from '../src/application/learning/learner-studio-binding.service'
 import { LearnerSubmissionService } from '../src/application/learning/learner-submission.service'
@@ -187,6 +188,7 @@ import {
 import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { LearningEventLifecycleFixture } from './fakes/learning-event-lifecycle-fixture'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
+import { InMemoryLearningSavedCourseRepository } from './fakes/learning-saved-courses-in-memory'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
 import { InMemoryNativeConversations } from './fakes/native-conversations-in-memory'
@@ -995,8 +997,10 @@ export function buildApp(
       }),
     },
   })
+  const savedCourses = new InMemoryLearningSavedCourseRepository(courses, clock)
   const courseHttpExecution = createCourseExecutionHttpFixture({
     downloads: opts.courseDownloads,
+    saved: new LearnerSavedCoursesService({ own: courseHttpOwn, courses, saved: savedCourses }),
     legacy: courseHttpServices,
     courses,
     certificates,
@@ -1597,6 +1601,7 @@ export function buildApp(
     teacherThreadsRepo,
     nativeConversations,
     ratings,
+    savedCourses,
     certificates,
     gamification,
     avatar,

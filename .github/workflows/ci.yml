@@ -902,12 +902,16 @@ jobs:
         run: node packages/admin/tests/activity-library-browser.mjs
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
-      - name: Autorizações na identidade visual dos responsáveis
-        run: node packages/community-kids/tests/parent-consent-browser.mjs
-      - name: Ajuda da criança, pedido guardado, relato protegido e recados do filho
+      - name: Autorizações da criança na Minha família (Família)
+        run: node packages/familia/tests/parent-consent-browser.mjs
+      - name: Ajuda da criança, pedido guardado e relato protegido (Kids)
         run: node packages/community-kids/tests/help-routing-browser.mjs
-      - name: Player de atividades e dupla de irmãos na área dos pais
+      - name: Recados do filho na Minha família (Família)
+        run: node packages/familia/tests/help-routing-browser.mjs
+      - name: Player de atividades (Kids)
         run: node packages/community-kids/tests/activity-player-browser.mjs
+      - name: Dupla de irmãos na Minha família (Família)
+        run: node packages/familia/tests/pairs-browser.mjs
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs

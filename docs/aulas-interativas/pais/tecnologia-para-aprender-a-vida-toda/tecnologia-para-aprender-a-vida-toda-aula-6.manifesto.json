@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-6",
+  "title": "Adultos e avós: aprender além da escola",
+  "blocks": [
+    {
+      "key": "video-a6-adultos",
+      "plannedVideo": "Título: Não sei, vamos descobrir juntos\n\nMostrar por que o adulto precisa continuar aprendendo, no trabalho e para orientar os filhos, e a força da frase \"não sei, vamos descobrir juntos\" e do exemplo. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-6.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-a6-avos",
+      "plannedVideo": "Título: Avós conectados e protegidos\n\nApresentar a tecnologia como ponte e porta para os avós, os golpes do falso parente e da falsa central, os três sinais de golpe, a palavra secreta da família e o combinado \"me liga antes\". Fala completa em tecnologia-para-aprender-a-vida-toda-aula-6.roteiro.md, Parte 2."
+    },
+    {
+      "key": "protecao-a6",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para colar perto do telefone\n\n**Se pedirem senha ou dinheiro por mensagem, me liga antes.**\n\n### Três sinais de golpe\n\n1. **Pressa:** \"tem que ser agora!\"\n2. **Segredo:** \"não conta para ninguém\".\n3. **Pedido de dinheiro ou de senha.**\n\n### Regras de ouro\n\n- O banco não liga pedindo senha, código ou transferência. Se pediu, é golpe. Desligue e ligue você para o número que está atrás do cartão, de preferência de outro telefone.\n- Mensagem de número novo dizendo que é parente e pedindo Pix: ligue para o número antigo da pessoa antes de qualquer coisa.\n- Combine uma **palavra secreta da família**, que não está em nenhuma rede social, para confirmar pedidos de emergência. Ela vale também contra áudios com a voz de um parente imitada por inteligência artificial.\n- Se o golpe acontecer, ninguém é culpado. Avise o banco no mesmo dia, pelo número oficial, peça a contestação do Pix e registre a ocorrência na polícia (em muitos estados, pela internet)."
+      }
+    },
+    {
+      "key": "quiz-a6",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Chega uma mensagem de número novo: \"Oi, vó, troquei de número. Preciso de um Pix urgente, depois eu explico.\" O que fazer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Mandar o Pix rápido, porque é uma emergência."
+              },
+              {
+                "id": "b",
+                "label": "Desconfiar: ligar para o neto no número antigo ou pedir a palavra secreta da família."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Tem pressa, número desconhecido e pedido de dinheiro: os sinais do golpe do falso parente."
+          },
+          {
+            "id": "q2",
+            "prompt": "Alguém liga: \"Aqui é do seu banco. Tem uma compra suspeita na sua conta. Me passe o código que chegou no seu celular.\" O que fazer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Passar o código, já que é o banco."
+              },
+              {
+                "id": "b",
+                "label": "Desligar e ligar para o banco pelo número oficial do cartão."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "O banco não liga pedindo senha, código nem transferência. Se pediu, é golpe."
+          },
+          {
+            "id": "q3",
+            "prompt": "Chega um áudio com a voz do neto, chorando: \"Vó, me ajuda, preciso de dinheiro agora, não conta para ninguém.\" O que fazer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Mandar o dinheiro, porque a voz é dele."
+              },
+              {
+                "id": "b",
+                "label": "Pedir a palavra secreta da família ou ligar para o neto no número de sempre antes de qualquer coisa."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Tem pressa, segredo e pedido de dinheiro. E a voz pode ser imitada por inteligência artificial: a palavra secreta não."
+          },
+          {
+            "id": "q4",
+            "prompt": "O neto manda, do número de sempre, um áudio perguntando a que horas é o almoço de domingo. Isso é golpe?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Sim, todo áudio é suspeito."
+              },
+              {
+                "id": "b",
+                "label": "Não parece: não há pressa, segredo nem pedido de dinheiro ou senha."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Desconfiar de tudo também atrapalha. Os três sinais ajudam a separar a conversa comum da tentativa de golpe."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-a6-troca",
+      "plannedVideo": "Título: Ensinar sem tomar o celular da mão\n\nEnsinar cinco dicas para ensinar adultos e idosos, a troca nos dois sentidos, a atividade da troca de saberes e a ideia de que ensinando a gente aprende. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-6.roteiro.md, Parte 3."
+    },
+    {
+      "key": "atividade-a6",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa: a troca de saberes\n\n1. Formem duplas de gerações diferentes: filho e pai, neta e avô.\n2. Cada pessoa escolhe algo para ensinar: uma ensina algo com tecnologia, a outra, algo sem tecnologia.\n3. Cada uma tem 20 minutos para ensinar a outra.\n4. No fim, registrem a troca com uma foto, um áudio ou um vídeo curto e mostrem para o resto da família.\n\n### Cinco dicas para ensinar um adulto ou idoso\n\n- Deixe a pessoa tocar na tela; não faça por ela.\n- Um passo de cada vez, com paciência para repetir.\n- Anote os passos num papel, com letras grandes.\n- Comece pelo que ela quer fazer, não pelo que você acha importante.\n- Combine um sinal de alerta: \"se pedirem senha ou dinheiro por mensagem, me liga antes\".\n\n### Para conversar\n\n- O que eu, adulto, gostaria de aprender sobre tecnologia este ano?\n- Como podemos ajudar os mais velhos da família a usar a tecnologia com segurança?"
+      }
+    },
+    {
+      "key": "resumo-a6",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- **A escola termina, mas a aprendizagem não.** O trabalho muda com a tecnologia, e a UNESCO pede peso e reconhecimento para a educação de adultos.\n- **\"Não sei, vamos descobrir juntos\"** ensina que não saber não é vergonha e mostra como se procura uma resposta.\n- **O exemplo ensina:** o filho que vê o adulto aprendendo aprende como se aprende. O cérebro continua aprendendo em qualquer idade.\n- **Para os avós, a tecnologia é ponte e porta:** dá autonomia e também abre caminho para golpes. Três sinais: pressa, segredo, pedido de dinheiro ou senha.\n- **Ensinar sem tomar o celular da mão:** deixar tocar, um passo de cada vez, papel com letras grandes, começar pelo que a pessoa quer.\n- **Ensinando, a gente aprende:** na troca entre gerações, todos aprendem e todos ensinam."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "adultos",
+      "title": "Não sei, vamos descobrir juntos",
+      "objective": "Mostrar por que o adulto precisa continuar aprendendo, no trabalho e para orientar os filhos, e a força da frase \"não sei, vamos descobrir juntos\" e do exemplo.",
+      "intent": "explanation",
+      "blockKeys": ["video-a6-adultos"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a6-adultos"]
+      }
+    },
+    {
+      "key": "avos",
+      "title": "Avós conectados e protegidos",
+      "objective": "Apresentar a tecnologia como ponte e porta para os avós, os golpes do falso parente e da falsa central, os três sinais de golpe, a palavra secreta da família e o combinado \"me liga antes\".",
+      "intent": "explanation",
+      "blockKeys": ["video-a6-avos", "protecao-a6", "quiz-a6"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a6-avos"]
+      }
+    },
+    {
+      "key": "troca",
+      "title": "Ensinar sem tomar o celular da mão",
+      "objective": "Ensinar cinco dicas para ensinar adultos e idosos, a troca nos dois sentidos, a atividade da troca de saberes e a ideia de que ensinando a gente aprende.",
+      "intent": "explanation",
+      "blockKeys": ["video-a6-troca", "atividade-a6", "resumo-a6"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a6-troca"]
+      }
+    }
+  ]
+}
