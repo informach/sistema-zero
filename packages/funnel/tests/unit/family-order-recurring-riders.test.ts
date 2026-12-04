@@ -154,6 +154,7 @@ function service(
           )
         return {
           familyId: family.familyId,
+          remainingMs: () => 2_000,
           assertCurrent() {
             if (family.current === false) throw new OrderDependencyUnavailableError('P1-02', 'x')
           },
@@ -300,6 +301,7 @@ describe('criança extra na mensalidade: listar e retirar', () => {
         family: {
           buyerFamily: async () => ({
             familyId,
+            remainingMs: () => 2_000,
             assertCurrent() {
               if (!current)
                 throw new OrderDependencyUnavailableError('P1-02', 'Conferência vencida.')
@@ -338,7 +340,7 @@ describe('criança extra na mensalidade: listar e retirar', () => {
       family: {
         buyerFamily: async () => {
           time = new Date(time.getTime() + 2_001)
-          return { familyId, assertCurrent() {} }
+          return { familyId, assertCurrent() {}, remainingMs: () => 2_000 }
         },
       },
       clock: () => time,

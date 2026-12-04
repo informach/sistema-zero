@@ -90,7 +90,7 @@ export interface FamilyAuthority {
   buyerFamily(
     accountId: string,
     familyId?: string,
-  ): Promise<{ familyId: string; assertCurrent(): void }>
+  ): Promise<{ familyId: string; assertCurrent(): void; remainingMs(): number }>
   /** Precisa conferir a autoridade **e** que todos os perfis escolhidos são desta família. */
   canSelectProfiles(
     accountId: string,

@@ -438,7 +438,7 @@ export function pendingStageDoubles(
 ) {
   const familyProfiles = new Set<string>()
   const family: FamilyAuthority = {
-    buyerFamily: async () => ({ familyId, assertCurrent() {} }),
+    buyerFamily: async () => ({ familyId, assertCurrent() {}, remainingMs: () => 2_000 }),
     canSelectProfiles: async (_accountId, id, profileIds) =>
       id === familyId && profileIds.every((profileId) => familyProfiles.has(profileId)),
     coverage: async ({ libraries }) => ({

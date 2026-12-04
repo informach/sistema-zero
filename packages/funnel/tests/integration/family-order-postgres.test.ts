@@ -804,6 +804,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const startedAt = now.getTime()
       return {
         familyId: ctx.stages.familyId,
+        remainingMs: () => 2_000,
         assertCurrent() {
           if (now.getTime() - startedAt >= 2000)
             throw new OrderDependencyUnavailableError('P1-02', 'Janela original vencida.')
@@ -2781,6 +2782,40 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     )
   })
 
+  test('FAM43: o COMMIT respeita a janela menor da fonte Auth e reverte a retirada', async () => {
+    const family = await riderFamily(1)
+    const [extra] = family.orders
+    if (!extra) throw new Error('Extra ausente.')
+    await family.riders.cycle()
+    family.ctx.stages.family.buyerFamily = async () => {
+      const until = performance.now() + 1_000
+      return {
+        familyId: family.ctx.stages.familyId,
+        assertCurrent() {
+          if (performance.now() >= until)
+            throw new OrderDependencyUnavailableError('P1-02', 'Vínculo terminou.')
+        },
+        remainingMs: () => Math.max(0, until - performance.now()),
+      }
+    }
+    // Only this disposable database: delay the actual COMMIT past the shorter source window.
+    await client.unsafe(
+      `create function funil.fam43_commit_delay() returns trigger language plpgsql as $$ begin perform pg_sleep(1.1); return NEW; end $$`,
+    )
+    await client.unsafe(
+      `create constraint trigger fam43_commit_delay after update on funil.recurring_riders deferrable initially deferred for each row execute function funil.fam43_commit_delay()`,
+    )
+    try {
+      expect(await failure(family.leave(extra))).toBeInstanceOf(OrderDependencyUnavailableError)
+      const row = await family.rider(extra)
+      expect(row.state).toBe('active')
+      expect(row.leaveRequestedAt).toBeNull()
+    } finally {
+      await client.unsafe(`drop trigger fam43_commit_delay on funil.recurring_riders`)
+      await client.unsafe(`drop function funil.fam43_commit_delay()`)
+    }
+  })
+
   test('FAM43: autoridade expirada durante a trava da família não retira a extra', async () => {
     const family = await riderFamily(1)
     const [extra] = family.orders
@@ -2789,6 +2824,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     let current = true
     family.ctx.stages.family.buyerFamily = async () => ({
       familyId: family.ctx.stages.familyId,
+      remainingMs: () => 2_000,
       assertCurrent() {
         if (!current) throw new OrderDependencyUnavailableError('P1-02', 'Autoridade encerrada.')
       },

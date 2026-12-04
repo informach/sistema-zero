@@ -75,7 +75,7 @@ export function familyExtraLine(rider: FamilyRecurringRiderView): FamilyExtraLin
     case 'review':
       return {
         status: 'Em conferência',
-        note: 'A equipe está conferindo a mensalidade antes de qualquer mudança.',
+        note: 'A equipe está conferindo o resultado da mudança na mensalidade.',
         canLeave: false,
         tone: 'aviso',
       }

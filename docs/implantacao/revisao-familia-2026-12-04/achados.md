@@ -577,3 +577,14 @@ ou anunciar inclusão. Só ended permite a frase definitiva. O período pago per
 BFF+UI:12 testes/98 checks verdes. A prova local usa transporte simulado; não prova mudança de
 fatura na Efí. O tratamento de uma cobrança já emitida/próxima do ciclo continua exigindo aceite
 operacional do fluxo de extras; mensagens honestas não substituem essa prova financeira.
+
+
+Revisão independente de43–45: dois argumentos de matcher acidentais corrigidos emfd284e302;
+a fonte Auth podia ter validUntil menor que2s, então remainingMs agora é obrigatório no port e
+vem do prazo real do atestado, incluindo o RPC. A cerca SQL usa o menor dos dois orçamentos.
+A prova de constraint diferido revelou que um erro só depois da transação não desfaz o efeito;
+as verificações diferidas são executadas dentro do statement budget antes da guarda final.
+RED reproduzido com estado leaving já persistido; GREEN3/22 PG e27/127 contratos/adapter. O delay
+só existe no trigger temporário do banco GUID de teste, retirado no finally; não foi introduzido
+atraso ou timer de permissão na plataforma. Copy REVIEW também deixou de pressupor “nenhuma
+mudança”: a equipe confere o resultado, que pode estar incerto no provedor.

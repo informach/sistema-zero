@@ -332,6 +332,9 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
         }
         const result = await work(tx, beforeSql)
         await beforeSql()
+        // Run deferred checks while the original statement budget and rollback still apply.
+        await tx.execute(sql`set constraints all immediate`)
+        await beforeSql()
         return result
       })
       authority.assertFor(familyId)

@@ -2646,3 +2646,9 @@ FAM41 caixa de devoluções parciais repetido pela coordenação9/70 em PG próp
 executor único recorrente e SDK;33–35/36B mantém0038;38 detém atribuição/ledger do bônus e0042.
 CI683d já registra falha nos tipos Hub antigos corrigidos em1dc8e8643 (dez JSON unknown);
 isso é evidência de falha, não motivo para cancelar uma execução saudável.
+
+
+Push composto fd284e302 publicado na staging; CI47439812645 e gates específicos iniciados.
+CI anterior683d/47433861341 foi cancelado pela coordenação SOMENTE após typecheck-3 e jobci
+já reprovados (dez erros Hub antigos, corrigidos localmente/publicados em1dc8e8643). Não era
+uma execução saudável; as provas parciais dela não viram aceite do SHA composto.

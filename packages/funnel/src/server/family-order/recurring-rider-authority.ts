@@ -10,7 +10,7 @@ export class CurrentRiderFamilyAuthority {
   #closed = false
   private constructor(
     readonly familyId: string,
-    private readonly source: { assertCurrent(): void },
+    private readonly source: { assertCurrent(): void; remainingMs(): number },
     private readonly startedAt: number,
     private readonly startedMono: number,
     private readonly clock: () => Date,
@@ -68,11 +68,17 @@ export class CurrentRiderFamilyAuthority {
 
   remainingMs(): number {
     this.assertFor(this.familyId)
+    const sourceRemaining = this.source.remainingMs()
+    if (!Number.isFinite(sourceRemaining) || sourceRemaining <= 0)
+      throw new OrderDependencyUnavailableError('P1-02', 'A janela da fonte familiar não é válida.')
     return Math.max(
       1,
       Math.floor(
-        FAMILY_COMMERCE_AUTHORITY_WINDOW_MS -
-          Math.max(this.clock().getTime() - this.startedAt, performance.now() - this.startedMono),
+        Math.min(
+          sourceRemaining,
+          FAMILY_COMMERCE_AUTHORITY_WINDOW_MS -
+            Math.max(this.clock().getTime() - this.startedAt, performance.now() - this.startedMono),
+        ),
       ),
     )
   }
