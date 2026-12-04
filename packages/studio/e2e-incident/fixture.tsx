@@ -1,5 +1,6 @@
 import { createRef, useState } from 'react'
-import { createRoot, flushSync } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
 import * as Blockly from 'blockly/core'
 import { StudioLesson } from '../src/studio/StudioLesson'
 import { createEmptyProject } from '../src/core/project'
@@ -39,5 +40,6 @@ function NavigationApp() {
   return <main className="kids-aula" style={{width:1200,height:850}}><LessonSections lesson={lesson} kids renderBlocks={blocks=>blocks.map(block=>block.kind==='studio'?<StudioBlockView key={block.id} blockId={block.id} content={studio} studioState={null} />:<p key={block.id}>{block.content.markdown}</p>)} /></main>
 }
 createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).has('navigation')?<NavigationApp/>:<App />)
+
 
 
