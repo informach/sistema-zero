@@ -47,8 +47,11 @@ export async function publishedOwnerPrefix(
     await mkdir(join(directory, 'meta'))
     for (const entry of remote.entries) {
       if (!/^\d{4}_[a-z0-9_-]+$/.test(entry.tag)) throw new Error('Nome de migration inválido.')
+      const expected = source.preservedRemoteSqlSha256[entry.tag]
+      if (typeof expected !== 'string' || !/^[a-f0-9]{64}$/.test(expected))
+        throw new Error('Hash publicado da migration ausente ou inválido.')
       const bytes = await Bun.file(join(folder, `${entry.tag}.sql`)).bytes()
-      expect(migrationSha(bytes)).toBe(source.preservedRemoteSqlSha256[entry.tag])
+      expect(migrationSha(bytes)).toBe(expected)
       await Bun.write(join(directory, `${entry.tag}.sql`), bytes)
     }
     await setLength(remote.entries.length)

@@ -22,6 +22,8 @@ A comparação dos snapshots confirmou a união das tabelas remotas com as 21 ta
 
 O teste auxiliar inicialmente recusava os nomes históricos com hífen. A correção foi demonstrada com os arquivos publicados reais: o caso reprova antes e passa depois; continuam recusados nomes com barras, caminho relativo e extensão adicional. São dois testes locais e 289 asserções. O helper só copia arquivos de teste; os casos SQL continuam usando as conexões e os migradores reais de cada serviço.
 
+Na conferência global da integração `6d1b26c7d`, três grupos de tipos passaram e o quarto apontou que a consulta ao mapa de hashes podia retornar `undefined`. O helper agora exige um SHA-256 publicado completo antes de ler ou copiar o arquivo. A ausência ou o hash malformado interrompem a preparação e limpam o diretório próprio. O conjunto local ficou com três testes e 291 asserções; os tipos do helper e desses testes também passaram. A próxima rodada global ainda é necessária.
+
 O recibo `MP-09-banco-familia-20261203.json` veio da execução real em serviços descartáveis. Cada hash e carimbo foi comparado ao arquivo local antes da importação. O workflow temporário de diagnóstico fica apenas na branch de QA e não integra o produto.
 
 ## Operação e limites
