@@ -1,0 +1,48 @@
+# Vínculos nativos do Jogo 2D para o SDK
+
+> Execução direta pela frente principal, com `executing-plans`, revisão e verificação antes de cada aceite. O plano completo e a implementação já foram autorizados pela dona; não há nova aprovação comercial neste lote.
+
+**Objetivo:** permitir que o executor oficial ligue sprites reais ao estado confirmado sem uma segunda física decidir a posição compartilhada.
+
+**Arquitetura:** o próprio motor fornece uma capacidade de apresentação para referências nativas. A identidade vem de `_managedSprites` e `_destroyedSprites`, nunca de campos copiados do objeto. O executor recebe a capacidade durante o bootstrap confiável, antes do programa autoral; o SDK continua recebendo somente a porta pedagógica. As decisões da partida e os direitos permanecem fora do motor.
+
+**Especificação:** MP-21, MP-33 e MP-34 do plano `2026-11-29-multiplayer-completo`, contrato `AuthoringPresentation` e plano da fachada autoral de 04/12/2026.
+
+## Restrições
+
+- Sem alteração de Core, servidor, direito, rede, catálogo ou blocos da criança.
+- Sem transformar a fonte autoral, embrulhar scripts clássicos ou corrigir a posição depois da física local.
+- O opt-in de apresentação é do bootstrap confiável. Projetos individuais sem ele conservam seu comportamento.
+- O motor recebe poses em suas unidades próprias; converter eixos/tamanhos continua sendo trabalho da ponte.
+- Referência forjada, proxy, sprite destruído, geração antiga, dado não finito, getter autoral ou propriedade já selada são recusados antes de produzir efeito.
+- Métodos nativos e intrínsecos usados depois do programa são capturados antes dele. Nenhuma capacidade física ou porta do protocolo chega ao programa autoral.
+- Não rodar tipos, navegador ou baterias pesadas localmente com menos de 4 GiB livres. A qualificação é feita em uma árvore congelada no CI.
+
+## 1. Porta real do motor
+
+Arquivos: `game-2d/runtimeContract.ts`, `game-2d/runtime/sprites.ts`, novo `game-2d/runtime/multiplayerHost.ts`, composição em `game-2d/runtime.ts` e testes do motor.
+
+- [ ] Acrescentar contrato tipado para capturar um sprite nativo, aplicar pose confirmada e liberar somente esse vínculo.
+- [ ] Provar no runtime real que objetos forjados/proxies não são lidos, sprites destruídos são recusados e duas apresentações não tomam o mesmo sprite.
+- [ ] Guardar os componentes de movimento no próprio motor. Enquanto ligados, escritas locais não mudam a pose compartilhada e geram diagnóstico deduplicado; o caminho privado do anfitrião atualiza o mesmo sprite antes de sua apresentação, sem outra física.
+- [ ] Ao liberar, o sprite volta a aceitar operações locais, sem restaurar coordenadas antigas ou afetar outro vínculo. Provar reentrância, destruição, referências antigas e liberação idempotente.
+- [ ] Oferecer a porta apenas ao registrador confiável, com entrega única durante a inicialização do motor; o objeto autoral `SZGame2D` não ganha métodos de autoridade do anfitrião.
+- [ ] Rodar teste negativo contra o código anterior, regressões individuais, tipos, orçamento e geradores oficiais antes do commit.
+
+## 2. Vínculo na ponte e na fachada
+
+Arquivos: `multiplayer/adapters/game2dRuntimeBridge.ts`, testes e novo módulo de ligação da apresentação autoral.
+
+- [ ] A ponte associa o handle nativo à entidade/geração confirmada exata, substituindo apenas a réplica correspondente. O host não recebe identidade por nome de variável, título ou posição da lista.
+- [ ] O vínculo de jogador usa `playerBinding` e a definição comprovados no estado. Ausência ou ambiguidade produz diagnóstico explícito; não escolher uma entidade arbitrária nem alterar o kernel.
+- [ ] Controles e câmera só aceitam vínculo vivo da própria participação. Troca de dono, despawn, restart, revogação e descarte invalidam o vínculo e liberam recursos uma vez.
+- [ ] Qualificar com kernel, SDK e motor reais: o programa registra os 31 nomes existentes, o movimento é confirmado pelo kernel e alterações locais não criam autoridade.
+
+## 3. Prévia do produto
+
+Arquivos: `preview/bootstrap.ts`, `runtime/javascript/classicDocument.ts`, `components/preview/PreviewIframe.tsx`, simulador e provas de navegador.
+
+- [ ] Empacotar o bootstrap oficial, preparar a API síncrona antes de qualquer script autoral, capturar a porta nativa e manter os scripts clássicos/globais e CSP.
+- [ ] Usar a própria fábrica do documento salvo e a fonte real do Worker para quatro participações, com cancelamento por execução; não construir uma segunda receita de projeto na bancada.
+- [ ] Qualificar a prévia real em Chromium, Firefox e WebKit: fonte sem alteração, teclado/toque, privado, recomeços, troca de projeto e ataques a protótipos. Corrigir cada defeito com prova que falhe antes.
+- [ ] Revisar a integração e registrar os aceites efetivamente cumpridos. MP-30 à MP-38 só encerram depois também dos módulos Python e das dependências reais de servidor/publicação.

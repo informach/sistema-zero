@@ -209,7 +209,11 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    */
   // Private identity, not a mutable property on a student object. Capture add before source runs.
   var _managedSprites = new WeakSet();
-  var _markManagedSprite = _managedSprites.add.bind(_managedSprites);
+  var _addManagedSprite = _managedSprites.add.bind(_managedSprites);
+  function _markManagedSprite(sprite) {
+    _addManagedSprite(sprite);
+    if (_multiplayerSpriteCreated) _multiplayerSpriteCreated(sprite);
+  }
   function createSprite(options) {
     options = options || {};
     var sprite = {
@@ -251,6 +255,7 @@ export const gameTwoDSpritesRuntime = `  // ---- Imagens / assets ----
    * @param {import('./runtimeContract').GameTwoDSprite} sprite */
   function destroySprite(sprite) {
     if (!sprite || typeof sprite !== 'object' || _isDestroyedSprite(sprite)) return;
+    if (_multiplayerSpriteDestroyed) _multiplayerSpriteDestroyed(sprite);
     _spriteScene.release(sprite);
     _destroyedSprites.add(sprite);
     var owners = _spriteGroupOwners.get(sprite);
