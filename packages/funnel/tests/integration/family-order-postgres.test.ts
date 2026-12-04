@@ -514,6 +514,51 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     expect(invalid).toBeInstanceOf(Error)
   })
 
+  test('saída em aceite impede compra concorrente, inclusive se já existia antes de conferir a cotação', async () => {
+    const previous = now
+    try {
+      for (const moment of ['before', 'during'] as const) {
+        now = new Date('2026-12-01T12:03:00Z')
+        const ctx = setup([ANNUAL_PLAN])
+        const base = await ctx.create()
+        await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+        const detail = await ctx.store.detail(base.orderId)
+        if (!detail) throw new Error('Pedido ausente.')
+        const componentId = detail.order.snapshot.components[0]!.id
+        now = new Date('2026-12-01T12:07:00Z')
+        const priorState = await ctx.store.captureFamilyState(detail.order.familyId)
+        const begin = async () => {
+          const result = await createEarlyExitStore(db).begin({
+            operationId: randomUUID(),
+            familyId: detail.order.familyId,
+            orderId: base.orderId,
+            componentId,
+            actorId: 'admin-review',
+            reason: 'Saída aguardando confirmação nativa.',
+            endsAt: now,
+            now,
+          })
+          expect(await ctx.store.captureFamilyState(detail.order.familyId)).not.toBe(priorState)
+          return result
+        }
+        ctx.requote([ANNUAL_LIBRARY])
+        const claim = ctx.catalog.claim
+        if (moment === 'before') await begin()
+        else
+          ctx.catalog.claim = async (id) => {
+            const quote = await claim(id)
+            await begin()
+            return quote
+          }
+        const calls = ctx.payments.calls.length
+        expect(await failure(ctx.create())).toBeInstanceOf(FamilyOrderConflictError)
+        expect(ctx.payments.calls.length).toBe(calls)
+      }
+    } finally {
+      now = previous
+    }
+  })
+
   test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
     const ctx = setup([MONTHLY_PLAN])
     const originalClaim = ctx.catalog.claim

@@ -27,6 +27,7 @@ import { alias } from 'drizzle-orm/pg-core'
 import type { Database } from '../../db/client'
 import {
   componentAcceptances,
+  componentEarlyExits,
   courseCreditAuthorizations,
   familyOrders,
   fulfillmentOperations,
@@ -113,7 +114,10 @@ async function lockKey(tx: Tx, key: string) {
  * O resultado é só um hash, sem limitar a população nem transportar dados de cobrança.
  * Mudanças de lease podem invalidar conservadoramente uma cotação; nunca liberam compra.
  */
-async function familyState(reader: Pick<Database, 'execute'>, familyId: string): Promise<string> {
+export async function captureFamilyOrderState(
+  reader: Pick<Database, 'execute'>,
+  familyId: string,
+): Promise<string> {
   const [row] = await reader.execute<{ fingerprint: string }>(sql`
     select encode(sha256(convert_to(jsonb_build_array(coalesce(jsonb_agg(jsonb_build_array(
       o.id, o.xmin::text,
@@ -129,7 +133,9 @@ async function familyState(reader: Pick<Database, 'execute'>, familyId: string):
         from ${fulfillmentOperations} f where f.order_id = o.id)
     ) order by o.id), '[]'::jsonb),
       (select coalesce(jsonb_agg(jsonb_build_array(a.id, a.xmin::text) order by a.id), '[]'::jsonb)
-        from ${courseCreditAuthorizations} a where a.family_id = ${familyId}::uuid)
+        from ${courseCreditAuthorizations} a where a.family_id = ${familyId}::uuid),
+      (select coalesce(jsonb_agg(jsonb_build_array(e.operation_id, e.xmin::text) order by e.operation_id), '[]'::jsonb)
+        from ${componentEarlyExits} e where e.family_id = ${familyId}::uuid)
     )::text, 'UTF8')), 'hex') as fingerprint
     from ${familyOrders} o where o.family_id = ${familyId}::uuid`)
   if (!row) throw new FamilyOrderConflictError('Estado da família indisponível; confira de novo.')
@@ -324,7 +330,7 @@ export function createFamilyOrderStore(db: Database) {
   }
 
   return {
-    captureFamilyState: (familyId: string) => familyState(db, familyId),
+    captureFamilyState: (familyId: string) => captureFamilyOrderState(db, familyId),
     async findByIdempotency(accountId: string, idempotencyKey: string) {
       const [row] = await db
         .select()
@@ -366,6 +372,20 @@ export function createFamilyOrderStore(db: Database) {
           authorization?.assertCurrent()
           return same
         }
+        const [exitPending] = await tx
+          .select({ id: componentEarlyExits.operationId })
+          .from(componentEarlyExits)
+          .where(
+            and(
+              eq(componentEarlyExits.familyId, input.order.familyId),
+              eq(componentEarlyExits.state, 'requested'),
+            ),
+          )
+          .limit(1)
+        if (exitPending)
+          throw new FamilyOrderConflictError(
+            'A saída deste plano ainda está sendo confirmada; aguarde antes de contratar novamente.',
+          )
         const [open] = await tx
           .select({ id: familyOrders.id })
           .from(familyOrders)
@@ -410,7 +430,7 @@ export function createFamilyOrderStore(db: Database) {
               'O plano da família já foi pago e está sendo liberado; aguarde antes de comprar outro.',
             )
         }
-        if ((await familyState(tx, input.order.familyId)) !== input.expectedFamilyState)
+        if ((await captureFamilyOrderState(tx, input.order.familyId)) !== input.expectedFamilyState)
           throw new FamilyOrderConflictError(
             'A família mudou durante a conferência; solicite uma nova cotação.',
           )

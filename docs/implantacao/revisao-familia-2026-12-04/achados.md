@@ -456,3 +456,21 @@ financiamento do pai. Não infere anual por preço nem por dias restantes; base 
 RED puro→GREEN11/62; SQL2/26 inclui leitura real de contratos armazenados nas três modalidades e
 regressão anual. Os contratos coterminais dessa prova são fixtures explicitamente armazenadas,
 com schema/hash conferidos; não foi alegado um checkout/Efí real. Sem DDL ou devolução real.
+
+## FAM-33/34/35 — autorização atual e retomada da saída
+
+A revisão independente da entrega anual confirmou: headers de um JWT ainda vivo substituíam a
+consulta ao papel/SID atual; o prefixo de100 fontes históricas podia esconder uma extra vigente;
+a primeira entrega após mais de5 minutos de indisponibilidade ficava irretentável. Correção em
+andamento na frente de identidade/Members. A retomada exige intenção durável autorizada, não
+remoção da cerca de datas ou aceite fictício de registros antigos. Funnel0037 reservada para o
+recibo fechado do aceite. Ainda não qualificadas ou aceitas essas três correções.
+
+## FAM-36 — compra e saída da mesma família precisam compartilhar a cerca
+
+RED PG confirmou nova compra aceita enquanto uma saída aguardava confirmação nativa. A aceitação
+agora recusa esse estado antes de criar pedido, reservar crédito ou cobrar; replay conhecido fica
+preservado. O witness familiar inclui também as versões das saídas. Prova inicial1/6 verde cobre
+saída existente antes da leitura e surgindo durante o claim da cotação, sem cobrança extra.
+O sentido inverso (begin da saída sob a mesma trava e witness antes da leitura) será integrado
+com a frente33–35; não declarar a corrida inteira resolvida apenas por esta primeira cerca.
