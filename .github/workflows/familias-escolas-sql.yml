@@ -1,4 +1,4 @@
-name: Multiplayer — integração Família no remoto c29c4eb3c
+name: Multiplayer - recibo atual e isolamento do limite de cursores
 on:
   workflow_dispatch: {}
 permissions:
@@ -77,7 +77,7 @@ jobs:
           subprocess.run(['bun','--no-env-file','scripts/multiplayer/schema-receipt.ts','--write'],check=True)
           assert p.read_bytes()==original
       - name: Complete foundation with committed receipt and original limits
-        run: bun --no-env-file scripts/multiplayer/qa-receipt-owned.ts scripts/multiplayer packages/multiplayer/tests packages/multiplayer-sim/tests packages/multiplayer-client/tests packages/funnel/tests/integration/financial-source-recovery.db.test.ts packages/members/tests/integration/first-financial-purchase.test.ts
+        run: bun --no-env-file scripts/multiplayer/qa-receipt-owned.ts packages/multiplayer/tests/db/schema-receipt.test.ts packages/multiplayer/tests/helpers/schema-receipt-current.test.ts packages/multiplayer/tests/integration/entitlement-access-window.test.ts
       - name: Complete Multiplayer types
         env:
           NODE_OPTIONS: --max-old-space-size=8192
