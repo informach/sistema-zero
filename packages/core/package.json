@@ -92,6 +92,7 @@
     "./creations/pinta-recovery-help": "./src/creations/pinta-recovery-help.ts",
     "./creations/studio-sealed-storage": "./src/creations/studio-sealed-storage.ts",
     "./creations/studio-sealed-writer": "./src/creations/studio-sealed-writer.ts",
+    "./school-pricing": "./src/school-pricing/index.ts",
     "./security": "./src/security/index.ts",
     "./logging": "./src/logging/index.ts",
     "./business-metrics": "./src/business-metrics/index.ts",
