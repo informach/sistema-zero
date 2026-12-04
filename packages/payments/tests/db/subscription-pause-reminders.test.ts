@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import { familyPauseReminderAt } from '@sistemazero/core/family-commerce'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzlePauseReminderRepository } from '../../src/infrastructure/persistence/drizzle/pause-reminder.repository'
@@ -104,6 +105,35 @@ describe.skipIf(!databaseUrl)('lembretes da pausa (SQL)', () => {
     expect(otherConsumer).not.toBeNull()
   })
 
+  test('FAM-23: repetir depois do fim pago não move o início nem adia o lembrete', async () => {
+    const id = await subscription()
+    const first = await request(id)
+    const later = new Date('2026-12-24T03:00:00.000Z')
+    const retry = (days: 30 | 60) =>
+      repository.request({
+        subscriptionId: id,
+        consumerId: 'funnel',
+        actorId: 'ator',
+        days,
+        pausedFrom: later,
+        remindAt: new Date(
+          familyPauseReminderAt({
+            paidEndsAt: PAUSED_FROM.toISOString(),
+            requestedAt: later.toISOString(),
+            days,
+          }),
+        ),
+        now: later,
+      })
+    const same = await retry(30)
+    expect(same.pausedFrom).toEqual(first.pausedFrom)
+    expect(same.remindAt).toEqual(first.remindAt)
+    const changed = await retry(60)
+    expect(changed.days).toBe(60)
+    expect(changed.pausedFrom).toEqual(first.pausedFrom)
+    expect(changed.remindAt).toEqual(new Date(first.pausedFrom.getTime() + 60 * 86_400_000))
+  })
+
   test('recusa dias fora da tabela e datas invertidas', async () => {
     const id = await subscription()
     const refused = (days: number, pausedFrom: Date, remindAt: Date) =>
@@ -140,15 +170,20 @@ describe.skipIf(!databaseUrl)('lembretes da pausa (SQL)', () => {
     // Com a posse viva, outro número de dias não muda o que está saindo.
     expect((await request(id, 60)).days).toBe(30)
 
-    await expect(
-      repository.markSent({ ...lease, token: randomUUID() }, 'msg-forjada', AFTER),
-    ).rejects.toThrow()
+    const refused = (work: Promise<unknown>) =>
+      work.then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(
+      await refused(repository.markSent({ ...lease, token: randomUUID() }, 'msg-forjada', AFTER)),
+    ).toBeInstanceOf(Error)
     const retryAt = new Date(AFTER.getTime() + 900_000)
     await repository.postpone(lease, retryAt, true, AFTER)
     const postponed = await repository.findBySubscription(id)
     expect(postponed).toMatchObject({ state: 'PENDING', attempts: 1 })
     expect(postponed?.nextAttemptAt.toISOString()).toBe(retryAt.toISOString())
-    await expect(repository.markSent(lease, 'msg-tarde', AFTER)).rejects.toThrow()
+    expect(await refused(repository.markSent(lease, 'msg-tarde', AFTER))).toBeInstanceOf(Error)
 
     const [second] = (
       await repository.claimDue({ now: retryAt, limit: 100, leaseMs: 60_000 })
