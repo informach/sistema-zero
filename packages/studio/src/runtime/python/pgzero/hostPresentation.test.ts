@@ -11,6 +11,7 @@ import {
   PgzeroPresentationError,
   type PgzeroPresentationInput,
   type PgzeroPresentationOperation,
+  readPgzeroPresentationInput,
 } from './presentationProtocol'
 
 type Actor = Extract<PgzeroPresentationOperation, { op: 'actor' }>
@@ -50,7 +51,10 @@ function recordingContext() {
           : (...args: unknown[]) => {
               calls.push([String(key), ...args])
             },
-      set: () => true,
+      set: (_target, key, value) => {
+        calls.push([`set:${String(key)}`, value])
+        return true
+      },
     },
   ) as unknown as CanvasRenderingContext2D
   return { ctx, calls }
@@ -83,6 +87,93 @@ function clock() {
 }
 
 describe('camada da partida no Pygame Zero', () => {
+  test('uma tecla fora do protocolo (ç, é) nunca sai: ela derrubaria a execução', () => {
+    const host = createPgzeroHostPresentation({ onChange: () => {} })
+    const got: PgzeroPresentationInput[] = []
+    host.subscribeInput((input) => got.push(input))
+    host.apply(batch(1, []))
+    for (const [code, key] of [
+      ['Semicolon', 'ç'],
+      ['Quote', 'é'],
+      ['KeyA', 'a'.repeat(30)],
+    ] as const) {
+      host.key(code, key, true, false)
+      host.key(code, key, false, false)
+    }
+    host.key('KeyA', 'a', true, false)
+    expect(got).toEqual([{ kind: 'key', key: 'a', down: true }])
+    for (const input of got) expect(readPgzeroPresentationInput(input)).toEqual(input)
+  })
+
+  test('com a imagem carregada, cada vaga continua com a cor e o padrão dela', () => {
+    const source = {} as CanvasImageSource
+    const host = createPgzeroHostPresentation({
+      onChange: () => {},
+      image: () => ({ source, width: 8, height: 8 }),
+    })
+    const { ctx, calls } = recordingContext()
+    host.apply(
+      batch(1, [
+        actor({ id: 1, image: 'images/heroi.png', color: '#ef4444', pattern: 'stripes' }),
+        actor({ id: 2, x: 60, image: 'images/heroi.png', color: '#2563eb', pattern: 'dots' }),
+      ]),
+    )
+    host.draw(ctx, 200, 100, 0)
+    expect(calls.filter(([name]) => name === 'drawImage')).toHaveLength(2)
+    const styles = calls.filter(([name]) => name === 'set:strokeStyle' || name === 'set:fillStyle')
+    for (const color of ['#ef4444', '#2563eb'])
+      expect(styles.some(([, value]) => value === color)).toBe(true)
+  })
+
+  test('o texto da camada não fica pequeno demais quando a tela do jogo encolhe', () => {
+    const host = createPgzeroHostPresentation({ onChange: () => {} })
+    host.apply(batch(1, [actor(), { op: 'hud', lines: ['Família: 1'] }]))
+    const { ctx, calls } = recordingContext()
+    // A tela do jogo aparece com metade do tamanho (1 pixel do jogo = 0,5 pixel da página).
+    host.draw(ctx, 640, 480, 0, 0.5)
+    const fonts = calls.filter(([name]) => name === 'set:font').map(([, value]) => String(value))
+    expect(fonts.some((font) => font.includes('24px'))).toBe(true)
+    expect(fonts.some((font) => font.includes('28px'))).toBe(true)
+  })
+
+  test('o giro mostrado vai pelo caminho mais curto', () => {
+    const time = clock()
+    const host = createPgzeroHostPresentation({ onChange: () => {}, now: time.now })
+    const { ctx, calls } = recordingContext()
+    host.apply(batch(1, [actor({ angle: 170, move: 'snap' })]))
+    host.apply(batch(1, [actor({ angle: -170 })]))
+    host.draw(ctx, 200, 100, time.now() + PGZERO_GLIDE_MS / 2)
+    const rotation = calls.find(([name]) => name === 'rotate')![1] as number
+    // No meio do giro de 170° a −170°, a nave aponta para 180° (não para 0°).
+    expect(Math.abs(Math.abs(rotation) - Math.PI)).toBeLessThan(1e-9)
+  })
+
+  test('o aviso igual a uma linha do placar não é lido duas vezes', () => {
+    const host = createPgzeroHostPresentation({ onChange: () => {} })
+    host.apply(
+      batch(1, [
+        { op: 'hud', lines: ['Fim: o Jogador 2 venceu', 'Família: 3'] },
+        { op: 'notice', text: 'Fim: o Jogador 2 venceu' },
+      ]),
+    )
+    expect(host.text()).toBe('Fim: o Jogador 2 venceu. Família: 3')
+  })
+
+  test('descartar a camada solta as teclas e o toque presos antes de parar de avisar', () => {
+    const host = createPgzeroHostPresentation({ onChange: () => {} })
+    const got: PgzeroPresentationInput[] = []
+    host.subscribeInput((input) => got.push(input))
+    host.apply(batch(1, []))
+    host.key('ArrowLeft', 'ArrowLeft', true, false)
+    host.pointer(10, 10, true)
+    got.length = 0
+    host.dispose()
+    expect(got).toEqual([
+      { kind: 'key', key: 'ArrowLeft', down: false },
+      { kind: 'pointer', x: 0, y: 0, down: false },
+    ])
+  })
+
   test('um lote é aplicado inteiro ou nada, e uma camada antiga é ignorada', () => {
     let changes = 0
     const host = createPgzeroHostPresentation({ onChange: () => changes++ })
@@ -238,8 +329,8 @@ describe('camada da partida no Pygame Zero', () => {
     time.advance(1)
     host.pointer(5, 5, true)
     host.key('KeyA', 'a', true, false)
-    const count = got.length
     host.dispose()
+    const count = got.length
     host.dispose()
     time.advance(PGZERO_POINTER_INTERVAL_MS * 2)
     host.key('KeyA', 'a', false, false)

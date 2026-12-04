@@ -11,6 +11,7 @@
  * (`snap`, teleporte); o que vale para a partida é sempre a pose que o anfitrião mandou.
  */
 import {
+  isPgzeroPresentationKey,
   PGZERO_PRESENTATION_LIMITS as LIMITS,
   type PgzeroPresentationBatch,
   PgzeroPresentationError,
@@ -58,9 +59,17 @@ export interface PgzeroHostPresentation {
   inspect(): PgzeroHostPresentationContents
   /**
    * Desenha a camada inteira numa superfície do tamanho do jogo (`width` × `height` pixels do
-   * jogo, já escalada). Devolve `true` se algum ator ainda desliza (vale pintar de novo).
+   * jogo, já escalada). `cssScale` é quantos pixels da página mostram um pixel do jogo: o texto
+   * cresce quando a tela encolhe, para não ficar menor que o legível. Devolve `true` se algum
+   * ator ainda desliza (vale pintar de novo).
    */
-  draw(ctx: CanvasRenderingContext2D, width: number, height: number, now: number): boolean
+  draw(
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+    now: number,
+    cssScale?: number,
+  ): boolean
   /** O placar e o aviso, em texto (para leitores de tela). */
   text(): string
   /**
@@ -96,6 +105,15 @@ export const PGZERO_GLIDE_MS = 100
 export const PGZERO_POINTER_INTERVAL_MS = 1000 / 30
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+/** O giro mais curto de `from` a `to`, em graus (−180 a 180). */
+const turn = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180
+/** O traço do contorno de cada padrão: com a imagem, o padrão segue visível sem depender da cor. */
+const OUTLINE_DASH: Readonly<Record<string, readonly number[]>> = {
+  solid: [],
+  stripes: [6, 3],
+  dots: [2, 3],
+  checks: [4, 4],
+}
 
 export function createPgzeroHostPresentation(
   options: PgzeroHostPresentationOptions,
@@ -130,6 +148,17 @@ export function createPgzeroHostPresentation(
     }
   }
 
+  function releaseHeld() {
+    const pressed = [...held.values()]
+    held.clear()
+    for (const key of pressed) emit({ kind: 'key', key, down: false })
+    if (pointerDown) {
+      pointerDown = false
+      cancelPointerTimer()
+      emit({ kind: 'pointer', x: 0, y: 0, down: false })
+    }
+  }
+
   function cancelPointerTimer() {
     if (pointerTimer !== undefined) clearTimer(pointerTimer)
     pointerTimer = undefined
@@ -147,7 +176,7 @@ export function createPgzeroHostPresentation(
     return {
       x: lerp(glide.from.x, actor.x, t),
       y: lerp(glide.from.y, actor.y, t),
-      angle: lerp(glide.from.angle, actor.angle, t),
+      angle: glide.from.angle + turn(glide.from.angle, actor.angle) * t,
     }
   }
 
@@ -195,8 +224,15 @@ export function createPgzeroHostPresentation(
       ctx.rotate((-pose.angle * Math.PI) / 180)
       const picture = actor.image ? (options.image?.(actor.image) ?? null) : null
       if (picture) {
-        // Só aparência: a imagem cabe no tamanho do collider, seja qual for o tamanho dela.
+        // Só aparência: a imagem cabe no tamanho do collider, seja qual for o tamanho dela. Com
+        // a mesma imagem para todos, o contorno na cor e no traço da vaga diz de quem é a nave.
         ctx.drawImage(picture.source, -actor.w / 2, -actor.h / 2, actor.w, actor.h)
+        bodyPath(ctx, actor)
+        ctx.setLineDash([...(OUTLINE_DASH[actor.pattern] ?? [])])
+        ctx.strokeStyle = actor.color
+        ctx.lineWidth = 3
+        ctx.stroke()
+        ctx.setLineDash([])
       } else {
         bodyPath(ctx, actor)
         ctx.fillStyle = actor.color
@@ -288,8 +324,14 @@ export function createPgzeroHostPresentation(
       notice,
       view: { ...view },
     }),
-    draw(ctx, width, height, at) {
+    draw(ctx, width, height, at, cssScale = 1) {
       if (disposed || !layer) return false
+      // Nunca menor que 12 (nomes) e 14 (placar) pixels da página.
+      const scale = Number.isFinite(cssScale) && cssScale > 0 ? cssScale : 1
+      const labelSize = Math.max(12, Math.round(12 / scale))
+      const hudSize = Math.max(14, Math.round(14 / scale))
+      const labelBox = labelSize + 2
+      const hudLine = Math.round(hudSize * 1.43)
       ctx.save()
       try {
         ctx.translate(width / 2, height / 2)
@@ -305,7 +347,7 @@ export function createPgzeroHostPresentation(
         }
         // Posições próximas não podem esconder a identidade da pessoa atrás de outro nome.
         // A ordem por id mantém a mesma disposição ao reaplicar o mesmo estado.
-        ctx.font = '600 12px system-ui, sans-serif'
+        ctx.font = `600 ${labelSize}px system-ui, sans-serif`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'top'
         const labels: { left: number; right: number; top: number; bottom: number }[] = []
@@ -319,14 +361,17 @@ export function createPgzeroHostPresentation(
           for (let row = 0; row < labels.length; row++) {
             const collisions = labels.filter(
               (box) =>
-                left < box.right && right > box.left && top < box.bottom && top + 14 > box.top,
+                left < box.right &&
+                right > box.left &&
+                top < box.bottom &&
+                top + labelBox > box.top,
             )
             if (!collisions.length) break
             top = Math.max(...collisions.map((box) => box.bottom)) + 2
           }
-          labels.push({ left, right, top, bottom: top + 14 })
+          labels.push({ left, right, top, bottom: top + labelBox })
           ctx.fillStyle = 'rgba(255, 255, 255, 0.92)'
-          ctx.fillRect(left, top, right - left, 14)
+          ctx.fillRect(left, top, right - left, labelBox)
           ctx.fillStyle = '#0f172a'
           ctx.fillText(actor.label, pose.x, top)
         }
@@ -335,7 +380,7 @@ export function createPgzeroHostPresentation(
       }
       ctx.save()
       try {
-        ctx.font = '600 14px system-ui, sans-serif'
+        ctx.font = `600 ${hudSize}px system-ui, sans-serif`
         ctx.textAlign = 'left'
         ctx.textBaseline = 'top'
         if (hud.length) {
@@ -344,28 +389,35 @@ export function createPgzeroHostPresentation(
             Math.max(...hud.map((line) => ctx.measureText(line).width)) + 16,
           )
           ctx.fillStyle = 'rgba(15, 23, 42, 0.82)'
-          ctx.fillRect(8, 8, boxWidth, hud.length * 20 + 10)
+          ctx.fillRect(8, 8, boxWidth, hud.length * hudLine + 10)
           ctx.fillStyle = '#ffffff'
-          for (const [index, line] of hud.entries()) ctx.fillText(line, 16, 14 + index * 20)
+          for (const [index, line] of hud.entries())
+            ctx.fillText(line, 16, 14 + index * hudLine, width - 32)
         }
         if (notice) {
           const noticeWidth = Math.min(width - 16, ctx.measureText(notice).width + 24)
           ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'
-          ctx.fillRect((width - noticeWidth) / 2, height - 44, noticeWidth, 32)
+          const boxHeight = hudSize + 18
+          ctx.fillRect((width - noticeWidth) / 2, height - 12 - boxHeight, noticeWidth, boxHeight)
           ctx.fillStyle = '#ffffff'
           ctx.textAlign = 'center'
-          ctx.fillText(notice, width / 2, height - 36, width - 32)
+          ctx.fillText(notice, width / 2, height - 3 - boxHeight, width - 32)
         }
       } finally {
         ctx.restore()
       }
       return glides.size > 0
     },
-    text: () => (disposed || !layer ? '' : [...hud, ...(notice ? [notice] : [])].join('. ')),
+    text: () =>
+      disposed || !layer
+        ? ''
+        : [...hud, ...(notice && !hud.includes(notice) ? [notice] : [])].join('. '),
     key(code, key, down, repeat) {
       if (disposed || repeat) return
       if (down) {
-        if (!layer || held.has(code) || held.size >= HELD_KEYS) return
+        // Só o que cabe no protocolo: o resto (ç, é, teclas mortas) fica só com o jogo da criança.
+        if (!layer || held.has(code) || held.size >= HELD_KEYS || !isPgzeroPresentationKey(key))
+          return
         held.set(code, key)
         emit({ kind: 'key', key, down: true })
         return
@@ -413,15 +465,7 @@ export function createPgzeroHostPresentation(
         }, wait)
     },
     release() {
-      if (disposed) return
-      const pressed = [...held.values()]
-      held.clear()
-      for (const key of pressed) emit({ kind: 'key', key, down: false })
-      if (pointerDown) {
-        pointerDown = false
-        cancelPointerTimer()
-        emit({ kind: 'pointer', x: 0, y: 0, down: false })
-      }
+      if (!disposed) releaseHeld()
     },
     subscribeInput(listener) {
       if (disposed) return () => {}
@@ -432,6 +476,8 @@ export function createPgzeroHostPresentation(
     },
     dispose() {
       if (disposed) return
+      // A última coisa que sai: as solturas do que estava apertado (nada fica preso do outro lado).
+      releaseHeld()
       disposed = true
       cancelPointerTimer()
       listeners.clear()

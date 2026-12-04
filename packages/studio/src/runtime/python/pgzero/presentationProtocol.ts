@@ -276,6 +276,14 @@ export function readPgzeroPresentationBatch(raw: unknown): PgzeroPresentationBat
   }
 }
 
+/**
+ * Se uma tecla cabe no protocolo (ASCII visível, até 24 caracteres). A tela só manda o que cabe:
+ * uma tecla como `ç` seria recusada do outro lado e derrubaria a execução.
+ */
+export function isPgzeroPresentationKey(key: string) {
+  return KEY.test(key)
+}
+
 /** Valida uma entrada devolvida pelo quadro; `undefined` para qualquer coisa fora do formato. */
 export function readPgzeroPresentationInput(raw: unknown): PgzeroPresentationInput | undefined {
   if (!record(raw) || typeof raw.down !== 'boolean') return

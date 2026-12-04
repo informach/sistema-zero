@@ -15,6 +15,16 @@ const logOf = (canvas: unknown) => {
   }
   return log
 }
+/** As fontes que cada canvas recebeu (o tamanho do texto da camada). */
+const fonts = new Map<unknown, string[]>()
+const fontsOf = (canvas: unknown) => {
+  let list = fonts.get(canvas)
+  if (!list) {
+    list = []
+    fonts.set(canvas, list)
+  }
+  return list
+}
 const context = function (this: unknown) {
   return new Proxy(
     {},
@@ -34,7 +44,10 @@ const context = function (this: unknown) {
             : (...args: unknown[]) => {
                 logOf(this).push([String(key), ...args])
               },
-      set: () => true,
+      set: (_target, key, value) => {
+        if (key === 'font') fontsOf(this).push(String(value))
+        return true
+      },
     },
   )
 }
@@ -271,8 +284,39 @@ describe('camada da partida no renderizador Pygame Zero', () => {
       screen.renderer.dispose()
       key('keyup', 'KeyS', 's')
       key('keydown', 'KeyS', 's')
-      expect(got).toEqual([{ kind: 'key', key: 's', down: true }])
+      // O descarte solta a tecla presa uma vez; depois dele, nada mais.
+      expect(got).toEqual([
+        { kind: 'key', key: 's', down: true },
+        { kind: 'key', key: 's', down: false },
+      ])
       expect(screen.canvases()).toEqual([])
+    } finally {
+      screen.close()
+    }
+  })
+
+  test('a camada acompanha a tela do jogo e o texto cresce quando ela encolhe', async () => {
+    const screen = open()
+    try {
+      await screen.renderer.exchange(header(), [list()])
+      const game = screen.game()
+      // A tela do jogo (200 × 100) aparece com 100 × 50 pixels da página, deslocada.
+      game.getBoundingClientRect = () =>
+        ({ left: 30, top: 40, width: 100, height: 50, right: 130, bottom: 90 }) as DOMRect
+      screen.renderer.presentation!.apply({
+        version: PGZERO_PRESENTATION_VERSION,
+        layer: 1,
+        operations: [actor(), { op: 'hud', lines: ['Família: 1'] }],
+      } as never)
+      await frames()
+      const layer = screen.layer()!
+      expect([layer.style.left, layer.style.top, layer.style.width, layer.style.height]).toEqual([
+        '30px',
+        '40px',
+        '100px',
+        '50px',
+      ])
+      expect(fontsOf(layer).some((font) => font.includes('24px'))).toBe(true)
     } finally {
       screen.close()
     }

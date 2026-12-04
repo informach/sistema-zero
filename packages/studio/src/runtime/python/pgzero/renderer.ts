@@ -245,7 +245,14 @@ export function createPgzeroRenderer(
     hostContext.setTransform(1, 0, 0, 1, 0, 0)
     hostContext.clearRect(0, 0, hostCanvas.width, hostCanvas.height)
     hostContext.setTransform(scale, 0, 0, scale, 0, 0)
-    const gliding = host.draw(hostContext, width, height, now)
+    // Quantos pixels da página mostram um pixel do jogo: o texto da camada nunca fica ilegível.
+    const gliding = host.draw(
+      hostContext,
+      width,
+      height,
+      now,
+      bounds.width > 0 ? bounds.width / width : 1,
+    )
     hostPaints++
     if (hostStatus) {
       const text = host.text()
@@ -285,6 +292,12 @@ export function createPgzeroRenderer(
       hostCanvas = layer
       hostContext = layerContext
       container.append(layer)
+      // A tela do jogo pode mudar de tamanho ou lugar sem a janela mudar: a camada vai junto.
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => scheduleHostPaint())
+        observer.observe(canvas)
+        listeners.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+      }
       // O placar e o aviso da partida também em texto, para leitores de tela.
       const status = document.createElement('div')
       status.setAttribute('role', 'status')
