@@ -2474,3 +2474,21 @@ Ordem obrigatória na produção, cada passo num deploy próprio, com o anterior
 
 Ordinais usados por outras frentes no meio do caminho: Members 0240 e 0248 (Família). As
 migrations desta frente foram geradas de novo depois delas, com `when` posterior.
+
+### Coordenação — plano real de build e avanço remoto (04/12/2026)
+
+Fast-forward até `853bcde49`, incluindo o bloco de carência/recuperação familiar
+`5e997c30c`, sem conflito com os ajustes da coordenação. Nenhum aceite automático desse bloco.
+
+A consulta readonly ao CLI 5.62.1 revelou que `config plan` inclui o campo remoto não gerenciado
+`buildEnvironment: V3` no before, mas o omite do after. Isso ainda bloqueava a proteção C12.
+O comparador agora distingue a projeção do manifesto de uma remoção: continua recusando
+qualquer mudança nos campos declarados no destino/manifesto; campos remotos omitidos são
+preservados pelo patch parcial. Todos os campos não relacionados a caminhos são conferidos
+na leitura fresca e após ACK, inclusive os não gerenciados. Nenhum comando, builder ou
+buildEnvironment é escrito. Não há exceção específica para o Família ou para um campo remoto.
+
+RED com a forma real do plano; GREEN 14 testes/53 verificações, incluindo alteração concorrente
+antes do POST e confirmação divergente depois do ACK; shell 22/144. O plano real inteiro
+passou na validação readonly e gerou somente Dockerfile/watch paths aprovados. Não houve
+PATCH manual nem rollout. A preparação e a implantação continuam dependentes do CI.

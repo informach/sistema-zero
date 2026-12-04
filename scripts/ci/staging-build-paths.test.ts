@@ -99,6 +99,53 @@ test('Dockerfile isolado só usa o destino versionado e não regrava os caminhos
   })
 })
 
+test('plano real omite campos não gerenciados; patch os preserva e exige leitura estável', async () => {
+  const { plan, config, serviceId, previous, desired } = familyFixture()
+  const observed = { ...previous, buildEnvironment: 'V3' }
+  plan.changeSet.changes[0]!.before = observed
+  config.services[serviceId]!.build = observed
+  const patch = buildPathsPatch(plan, config, tree)
+  expect(patch.services[serviceId].build).toEqual({
+    dockerfilePath: desired.dockerfilePath,
+    watchPatterns: desired.watchPatterns,
+  })
+  for (const stage of ['stable', 'before-post', 'after-ack']) {
+    let reads = 0
+    let commits = 0
+    const result = reconcileBuildPaths(plan, config, tree, {
+      async assertIdle() {},
+      async config() {
+        reads++
+        const drift =
+          (stage === 'before-post' && reads === 1) || (stage === 'after-ack' && reads === 2)
+        return {
+          services: {
+            [serviceId]: {
+              build: {
+                ...(reads === 1 ? observed : desired),
+                buildEnvironment: drift ? 'V2' : 'V3',
+              },
+            },
+          },
+        }
+      },
+      async commit(input: unknown) {
+        commits++
+        expect(input).toEqual({
+          environmentId: railwayEnvironments.staging,
+          skipDeploys: true,
+          patch,
+        })
+        return 'ack'
+      },
+      async wait() {},
+    })
+    if (stage === 'stable') await expect(result).resolves.toEqual({ count: 1, patchId: 'ack' })
+    else await expect(result).rejects.toThrow()
+    expect(commits).toBe(stage === 'before-post' ? 0 : 1)
+  }
+})
+
 test('destino fora do manifesto e campos escondidos continuam proibidos com details válidos', () => {
   const { plan, config, desired } = familyFixture()
   const change = plan.changeSet.changes[0]
