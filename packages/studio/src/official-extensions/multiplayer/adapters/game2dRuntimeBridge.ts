@@ -83,7 +83,12 @@ export interface Game2dBridgeOptions {
   /** Indexada pela chave `kind` do catálogo (ordem de `rules.entities`). */
   readonly appearance: readonly Game2dReplicaAppearance[]
   readonly descriptor: AdapterPresentationDescriptor
-  readonly controls: SimulatorControls
+  readonly controls: Pick<SimulatorControls, 'movement' | 'buttons'>
+  /** Private native layout and renderer. Ordinary harnesses retain their existing loop. */
+  readonly presentation?: {
+    stageSize(): Readonly<{ width: number; height: number }> | null
+    render(draw: () => void): Unsubscribe
+  }
 }
 
 /** O lado do anfitrião: a prévia/harness para, limpa ou descarta a execução. */
@@ -105,6 +110,7 @@ interface Replica {
   readonly entityId: number
   readonly sprite: GameTwoDSprite
   kind: number
+  view: AuthorizedEntityView
 }
 
 const MOVE_KEYS: Readonly<Record<string, readonly [number, number]>> = {
@@ -151,6 +157,8 @@ export function game2dSpritePosition(
 
 export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dRuntimeHost {
   const { events, descriptor, controls } = options
+  const readStage = options.presentation?.stageSize.bind(options.presentation)
+  const registerPresentation = options.presentation?.render.bind(options.presentation)
   // The child may replace SZGame2D methods after bootstrap. Keep only the official methods
   // captured before its scripts, including creation/removal which expose native references.
   const capture = <K extends keyof Game2dBridgeApi>(key: K): Game2dBridgeApi[K] =>
@@ -276,13 +284,16 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   }
 
   function stageSize() {
-    return { width: api.stageWidth(), height: api.stageHeight() }
+    return readStage ? readStage() : { width: api.stageWidth(), height: api.stageHeight() }
   }
 
   function place(replica: Replica, view: AuthorizedEntityView) {
+    replica.view = view
+    const stage = stageSize()
+    if (!stage) return
     const appearance = options.appearance[replica.kind]
     const size = { w: replica.sprite.w, h: replica.sprite.h }
-    const { x, y } = game2dSpritePosition(descriptor, stageSize(), size, view.position)
+    const { x, y } = game2dSpritePosition(descriptor, stage, size, view.position)
     api.setPosition(replica.sprite, x, y)
     replica.sprite.angle = game2dSpriteAngle(descriptor, view.rotation)
     const hidden = appearance?.hiddenWhen
@@ -299,7 +310,15 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
   function draw() {
     const context = options.context()
     if (!context) return
-    for (const replica of replicas.values()) api.drawSprite(context, replica.sprite)
+    for (const replica of replicas.values()) {
+      // Native startup has no physical stage until the authored document configures it.
+      // Reproject the retained canonical view against the current logical layout before paint.
+      if (readStage) {
+        if (!readStage()) return
+        place(replica, replica.view)
+      }
+      api.drawSprite(context, replica.sprite)
+    }
     if (hud) api.drawSprite(context, hud)
   }
 
@@ -308,7 +327,9 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
    * depois de um `restart()` do jogo (que limpa os loops), devolve o desenho das réplicas.
    */
   function ensureDraw() {
-    stopDraw = api.gameLoop(draw, loopId)
+    if (registerPresentation) {
+      if (!stopDraw) stopDraw = registerPresentation(draw)
+    } else stopDraw = api.gameLoop(draw, loopId)
   }
 
   function resolve(handle: LocalEntityHandle): Replica {
@@ -378,7 +399,7 @@ export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dR
         localId: nextLocalId++,
         generation,
       })
-      const replica: Replica = { handle, entityId: view.entityId, sprite, kind }
+      const replica: Replica = { handle, entityId: view.entityId, sprite, kind, view }
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
       place(replica, view)
