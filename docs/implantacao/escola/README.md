@@ -73,6 +73,8 @@ A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na
 Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
 foram geradas de novo depois delas, com `when` posterior.
 
+Uso no Institutions: 0014 a 0016 (E1) e 0017 e 0018 (E2).
+
 ## Integração e deploy (a partir de 04/12/2026)
 
 Esta frente integra na `staging` local, sem push. Os deploys ficam com a frente que coordena essa
@@ -814,3 +816,128 @@ O `packages/institutions` passa a ser só das escolas. O nome técnico continua 
 - Ficam sem chamador, até a E3: `endByInstitution` (a escola vai encerrar a matrícula pela turma). O
   `listCodePlanPayerAccounts` do Members fica porque o teste de bolsas (outra frente) o usa.
 
+
+### E2. Unidade, ano letivo, turma, contrato, cobranças e implantação (commit local)
+
+O serviço das escolas passa a guardar a unidade, o ano letivo, as turmas e quem dá aula nelas, o
+contrato com as vagas, as bibliotecas, as cobranças e a implantação. As telas que isso serve são as
+do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
+
+- **Core:**
+  - `@sistemazero/core/institutions` ganha `school.ts`: as listas (situação do ano, turno, situação
+    da turma, regra do Zappy, situação do contrato, bibliotecas, tipo e situação da cobrança, tipo
+    do passo), as réguas dos nomes, o aviso de 90 dias, a regra do Zappy que vale por ano escolar e
+    as vistas do Admin e do app Escola. Roda no navegador, sem zod.
+  - `InstitutionView` ganha `unitName`; `InvitationPublicView` ganha `unitName` opcional (G1).
+  - O preço segue em `@sistemazero/core/school-pricing`, a mesma função no Admin e no app.
+- **Migrations do Institutions** (gerador oficial):
+  - `0017_e2_escola_unidade_turma_contrato` (gerada): `institutions.unit_name` e as tabelas
+    `school_years`, `classes`, `class_teachers`, `contracts`, `contract_modules`, `charges` e
+    `implantation_steps`;
+  - `0018_e2_escola_rls` (custom): FORCE e as duas políticas em cada tabela nova. A escola lê tudo
+    o que é dela. Ela grava só o ano letivo, as turmas e quem dá aula (`class_teachers` com
+    `DELETE`, para tirar). Contrato, bibliotecas, cobranças e implantação são gravados só pela
+    equipe do Sistema Zero. O espaço não muda `unit_name`.
+- **As tabelas e as regras do banco:**
+  - `school_years`: nome único por escola, no máximo um em andamento (único parcial), fim depois do
+    começo.
+  - `classes`: sempre num ano letivo da mesma escola (FK composta), nome único no ano, de 1 a 40
+    alunos, turno (manhã, tarde, integral, noite), regra do Zappy só no ensino médio, `ended_at` só
+    na encerrada.
+  - `class_teachers`: chave (turma, pessoa) e FK composta para a turma da mesma escola.
+  - `contracts`: de 20 a 5.000 vagas, de 1 a 4 professores, as faixas congeladas em jsonb (conferidas
+    com `schoolPriceBandsRefusal` no serviço), a implantação em centavos, vigência e aviso. No máximo
+    um contrato em vigor (ativo ou em aviso) por escola (único parcial). Em aviso, sempre com o aviso
+    e o fim.
+  - `contract_modules`: uma linha por biblioteca no contrato (hoje só `biblioteca_escolar`), todas as
+    turmas ou a lista delas.
+  - `charges`: mês `AAAA-MM`, vagas só na mensalidade, valor, vencimento (`due_on`), situação, texto
+    do Pix, chave do arquivo da nota e a data do pagamento só na paga. Uma cobrança não cancelada por
+    contrato, tipo e mês; uma implantação não cancelada por contrato.
+  - `implantation_steps`: passo ou encontro, título, explicação (`detail`), data marcada, feito e
+    ordem.
+- **O que a equipe faz (Admin, `InstitutionSchoolAdminService`):**
+  - o contrato: rascunho com as faixas do dia (ou as negociadas), ativar, mudar, dar o aviso (o fim
+    fica 90 dias depois, nunca antes do começo) e encerrar. Em vigor, só mudam as vagas, os
+    professores e o fim (em aviso, nem o fim). As vagas nunca ficam abaixo dos alunos com matrícula
+    ativa, e o limite de professores nunca abaixo dos convidados e aceitos, conferido na mesma
+    transação;
+  - a Biblioteca Escolar com as turmas cobertas (só turmas da própria escola);
+  - a cobrança do mês: o valor sai das faixas congeladas e das vagas do contrato na hora de cobrar,
+    só num mês da vigência. A implantação usa o valor do contrato, uma vez. O texto do Pix e a chave
+    da nota são gravados à mão; pagar e cancelar;
+  - os passos e os encontros: criar, mudar, marcar feito e apagar;
+  - o nome da unidade, pelo `PATCH /:id` de sempre (`unitName`).
+- **O que a escola faz (espaço, `InstitutionSchoolService`):**
+  - quem age vem do vínculo de escola do cabeçalho (`schoolActor`, o de maior alcance). A cada
+    pedido, o serviço confere no banco o convite aceito com a pessoa e o papel. Nas escritas, confere
+    ainda o vínculo no auth. Escola pausada ou encerrada lê, mas não muda;
+  - a gestão lê a unidade, o contrato em vigor com as contas do G5 (vagas usadas e livres, os
+    professores, o preço do mês), as cobranças (o Pix só em aberto; a nota só diz se existe) e a
+    implantação;
+  - a gestão e a coordenação montam o ano letivo (encerrar o ano encerra as turmas dele), as turmas
+    (criar, mudar, encerrar) e quem dá aula (professor ou coordenação desta escola);
+  - o professor lê as turmas em que dá aula (P1), com o ano escolar, o turno e os alunos.
+- **O limite de 4 professores:**
+  - no convite: o `InstitutionPeopleService` recusa o convite de professor quando a escola já tem
+    os que cabem (convites enviados, também os vencidos, e aceitos), com 409 `TEACHER_LIMIT`. A conta
+    e a gravação saem na mesma transação, com uma trava por escola (dois convites ao mesmo tempo não
+    passam do limite);
+  - nas turmas: as pessoas distintas com convite de professor aceito que dão aula não passam do
+    limite do contrato, com a mesma trava;
+  - o limite é o do contrato em vigor; sem contrato em vigor, 4.
+- **Rotas do serviço:**
+  - equipe, prefixo `/institutions/admin/institutions/:id`: `GET /school`, `POST /contracts`,
+    `PATCH /contracts/:contractId`, `POST /contracts/:contractId/activate`, `/notice` e `/end`,
+    `PUT /contracts/:contractId/modules`, `POST /contracts/:contractId/charges`,
+    `PATCH /charges/:chargeId`, `POST /charges/:chargeId/paid` e `/cancel`,
+    `POST /contracts/:contractId/steps`, `PATCH /steps/:stepId` e `DELETE /steps/:stepId`. Leitura
+    da equipe, escrita só admin;
+  - escola, prefixo `/institutions/space/:institutionId/school`: `GET ''`, `GET /contract`,
+    `GET /charges`, `GET /implantation`, `GET /years`, `POST /years`, `PATCH /years/:yearId`,
+    `GET /classes?yearId=`, `POST /classes`, `PATCH /classes/:classId`,
+    `POST /classes/:classId/close`, `PUT` e `DELETE /classes/:classId/teachers/:userId` e
+    `GET /my-classes`;
+  - erros novos: 400 `SCHOOL_INVALID`, 404 `SCHOOL_NOT_FOUND`, 409 `SCHOOL_CONFLICT`, 409
+    `TEACHER_LIMIT` e 409 `INSTITUTION_UNAVAILABLE` (escola pausada).
+- **Borda:** as 28 rotas entram no `institutions-routes.ts`. As da equipe usam os papéis de
+  `TEAM_ROLES` e `TEAM_ADMIN_ROLES`, com trilha nas escritas. As do espaço pedem conta ativa e
+  deixam o vínculo para o serviço. O Kids não alcança nenhuma.
+- **Provas locais** (um arquivo por vez; o resto roda no CI):
+  - `institutions`: todos os arquivos de teste, um a um. Os novos: `institution-school-admin.service`
+    (9), `institution-school.service` (10) e `school-routes` (6), mais os casos novos de pessoas,
+    Admin e journal;
+  - `tests/db/isolation.test.ts` em dois bancos novos do Postgres local: 39 de 39 nas duas vezes.
+    As sete tabelas estão na lista `TABLES` e na semente. B não lê, não grava e não muda nada de A,
+    caminho por caminho. O espaço não grava contrato, biblioteca, cobrança nem passo, nem os
+    próprios. Há os CHECKs, os únicos e as FKs compostas, os dois convites ao mesmo tempo com a
+    trava de verdade, o fluxo inteiro com o SQL de verdade e a prova por mutação das cobranças;
+  - core: `institution-school` (6) e os de instituições e preço; gateway: `institutions-config`
+    (34) e `route-registry` (41);
+  - Biome nos arquivos mexidos.
+- **Limites:**
+  - a vaga usada conta as inscrições confirmadas e os alunos por turma ficam em 0. A matrícula na
+    turma chega no E3 (costura em `seatsUsed` e `studentsByClass`);
+  - a coordenação não vê o contrato nem as cobranças, como diz o G6. O professor lê a unidade sem as
+    vagas e a equipe;
+  - o convite vencido e não cancelado ocupa o lugar de professor, como no único dos convites abertos;
+  - a coordenação pode dar aula numa turma e não conta no limite. Quem sai da equipe fica na turma
+    como inativo e deixa de contar;
+  - os convites continuam pela equipe do Sistema Zero. A turma escolhida no convite (G6) não é
+    guardada: a turma é escolhida depois do aceite;
+  - a Biblioteca Escolar só marca as turmas cobertas. O valor dela no contrato ainda não existe, e a
+    cobrança é só da mensalidade e da implantação;
+  - "Quem acompanha" a implantação (G2) e o contrato assinado para baixar (G5) não têm campo;
+  - da nota fiscal, o E2 guarda só a chave do arquivo. O envio e o link de baixar são do Admin (G) e
+    do app (A);
+  - fora do pedido, entraram `charges.due_on` (vencimento, padrão dia 10, que o G3 e o G5 mostram),
+    `implantation_steps.detail` (a linha de explicação do G2) e `classes.ended_at`. O único da
+    cobrança do mês vale só para as não canceladas, para dar para refazer uma cobrança cancelada;
+  - o aviso põe o fim em aviso + 90 dias, nunca antes do começo do contrato, mesmo que houvesse um
+    fim combinado antes;
+  - encerrar o ano letivo encerra as turmas ativas dele. A exportação e o apagar em 90 dias são do
+    E3;
+  - no médio, sem escolha, a regra do Zappy é "quando o professor liga". O uso da regra é do E6;
+  - com mais de um vínculo na escola, vale o de maior alcance, e o convite aceito desse papel precisa
+    existir no banco;
+  - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.

@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A escola: unidade, ano letivo, turmas, contrato, cobranças e implantação (04/12/2026, lote E2)
+
+Detalhe e limites em `docs/implantacao/escola/README.md` (seção E2). O vocabulário e as vistas moram
+em `@sistemazero/core/institutions` (`school.ts`); o preço, em `@sistemazero/core/school-pricing`.
+- **Banco:** `0017_e2_escola_unidade_turma_contrato` (gerada: `institutions.unit_name` e as tabelas
+  `school_years`, `classes`, `class_teachers`, `contracts`, `contract_modules`, `charges`,
+  `implantation_steps`) e `0018_e2_escola_rls` (custom). O espaço lê tudo o que é dele e grava só ano
+  letivo, turmas e quem dá aula (`class_teachers` com `DELETE`); contrato, bibliotecas, cobranças e
+  passos, só a equipe. FKs compostas: a turma no ano DA MESMA escola; quem dá aula, a cobrança, a
+  biblioteca e o passo no contrato/turma da mesma escola (também na equipe). As sete tabelas estão na
+  `TABLES` da bateria.
+- **Duas portas** (`school.repository.ts`): `DrizzleSchoolTenantRepository.run(member, work)` (uma
+  transação de `withInstitution` que confere ANTES o convite aceito da pessoa com o papel; `{ ok:
+  false }` → 403) e `DrizzleSchoolStaffRepository` (`withStaff`, sempre filtrando pela escola). Os
+  23505 viram `SchoolConflictError` com a frase (`SCHOOL_CONFLICT_MESSAGES`).
+- **Serviços:** `InstitutionSchoolAdminService` (equipe: contrato rascunho → ativo → em aviso →
+  encerrado, faixas congeladas, bibliotecas, cobrança do mês pelas faixas do contrato, Pix e chave da
+  nota à mão, passos) e `InstitutionSchoolService` (espaço: `schoolActor` no `auth.ts`, o de maior
+  alcance entre gestão, coordenação e professor; a coordenação não vê contrato nem cobranças; o
+  professor só `my-classes` e a unidade sem vagas; escritas conferem o vínculo no auth).
+- **Limite de professores:** o convite de professor (`createInvitation` do espaço) e o professor novo
+  nas turmas contam com `lockSchoolTeachers` (trava de transação por escola) contra o
+  `max_teachers` do contrato em vigor (sem contrato, 4): 409 `TEACHER_LIMIT`.
+- **Costura do E3:** `seatsUsed` conta as inscrições confirmadas e `studentsByClass` devolve vazio
+  até a matrícula na turma existir.
+
 ## O serviço das escolas (04/12/2026, Sistema Zero Escola, lote E1)
 
 Não existem mais clínica nem instituição parceira. Este serviço é a base do Sistema Zero Escola

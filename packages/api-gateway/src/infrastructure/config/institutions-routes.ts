@@ -71,6 +71,12 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   HMAC só do `institutions`, o token interno do members; moram aqui porque só existem com o
  *   serviço). O Kids não alcança nada disso: `/institutions/space/*` fica fechado aos dois e os
  *   segmentos `admin` e `internal` são sempre negados.
+ * - A escola (E2 do Sistema Zero Escola, 04/12/2026): o bloco da escola, o contrato, as bibliotecas,
+ *   as cobranças e a implantação pela equipe (`/institutions/admin/institutions/:id/school`,
+ *   `…/contracts*`, `…/charges/*` e `…/steps/*`: leitura da equipe, escrita só admin, com trilha) e
+ *   o espaço da escola (`/institutions/space/:institutionId/school*`: JWT de conta ativa, sem papel
+ *   na borda; o serviço confere o vínculo de escola do `x-auth-institutions`, o convite aceito no
+ *   banco e, nas escritas, o vínculo de novo no auth).
  */
 export function institutionsGateway(opts: {
   url: string
@@ -453,6 +459,180 @@ export function institutionsGateway(opts: {
         id: 'institutions-admin-assignments-get',
         methods: ['GET'],
         pathPattern: `${base}/:id/assignments`,
+      },
+      // ── A escola (E2 do Sistema Zero Escola) ────────────────────────────────────────────────
+      // A equipe: o bloco da escola (leitura da equipe); o contrato, as bibliotecas, as cobranças
+      // (o texto do Pix e a chave do arquivo da nota gravados à mão) e a implantação, só o admin,
+      // com trilha. O nome da unidade muda pelo `PATCH ${base}/:id` de sempre.
+      {
+        ...leituraDaEquipe,
+        id: 'institutions-admin-school-get',
+        methods: ['GET'],
+        pathPattern: `${base}/:id/school`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-create',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-update',
+        methods: ['PATCH'],
+        pathPattern: `${base}/:id/contracts/:contractId`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-activate',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/activate`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-notice',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/notice`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-end',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/end`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-modules',
+        methods: ['PUT'],
+        pathPattern: `${base}/:id/contracts/:contractId/modules`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-create',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/charges`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-update',
+        methods: ['PATCH'],
+        pathPattern: `${base}/:id/charges/:chargeId`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-paid',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/charges/:chargeId/paid`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-charge-cancel',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/charges/:chargeId/cancel`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-step-create',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/contracts/:contractId/steps`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-step-update',
+        methods: ['PATCH'],
+        pathPattern: `${base}/:id/steps/:stepId`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-step-delete',
+        methods: ['DELETE'],
+        pathPattern: `${base}/:id/steps/:stepId`,
+      },
+      // O espaço da escola: quem trabalha nela (o vínculo vem do cabeçalho; o papel e o convite
+      // aceito, o serviço confere). As escritas conferem o vínculo no auth (o prazo maior).
+      {
+        ...espaco,
+        id: 'institutions-space-school-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-contract',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/contract`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-charges',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/charges`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-implantation',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/implantation`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-years-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/years`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-year-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/years`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-year-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/years/:yearId`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-classes-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/school/classes/:classId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-class-close',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/school/classes/:classId/close`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-teacher-add',
+        methods: ['PUT'],
+        pathPattern: `${espacoBase}/school/classes/:classId/teachers/:userId`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-school-teacher-remove',
+        methods: ['DELETE'],
+        pathPattern: `${espacoBase}/school/classes/:classId/teachers/:userId`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-school-my-classes',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/my-classes`,
       },
       // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
       // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de
