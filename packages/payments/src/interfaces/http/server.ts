@@ -38,6 +38,7 @@ import { buildErrorResponse } from './error-handler'
 import { TooManyRequestsError } from './errors'
 import { markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
+import { adminCreditsRoutes } from './routes/admin-credits.routes'
 import { creditApplicationsRoutes } from './routes/credit-applications.routes'
 import { financialSourcesRoutes } from './routes/financial-sources.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
@@ -216,6 +217,15 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(metricsRoutes(deps.getMetrics, deps.env.METRICS_TOKEN))
+    .use(
+      deps.credits
+        ? adminCreditsRoutes({
+            credits: deps.credits,
+            requireAdminEnabled: deps.requireAdminEnabled,
+            internalToken: deps.internalToken,
+          })
+        : new Elysia(),
+    )
     .use(
       webhooksRoutes({
         receiveProviderNotification: deps.receiveProviderNotification,

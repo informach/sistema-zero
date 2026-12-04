@@ -6,7 +6,7 @@ import {
   ReserveCreditCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { DomainError } from '@sistemazero/core/errors'
-import { and, eq, sql } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import type { Database } from './db'
 import { creditApplications, creditLedgerEntries } from './schema'
 
@@ -75,12 +75,94 @@ async function available(tx: Tx, consumerId: string, accountId: string): Promise
   return cents
 }
 
+/** O crédito de uma conta como a equipe vê na ficha da família (melhoria do admin). */
+export interface AccountCreditSummary {
+  accountId: string
+  /**
+   * O que a família pode usar agora em cada origem do crédito (o mesmo cálculo do checkout:
+   * gerado − usado + devolvido − reservado). Cada origem é um saldo separado.
+   */
+  balances: { consumerId: string; availableCents: number; reservedCents: number }[]
+  entries: {
+    kind: 'issued' | 'applied' | 'reversed'
+    amountCents: number
+    reference: string
+    createdAt: string
+  }[]
+  applications: {
+    orderId: string
+    amountCents: number
+    state: 'reserved' | 'applied' | 'released' | 'reversed' | 'refused'
+    createdAt: string
+  }[]
+}
+
 /**
  * Aplicação de crédito (P1-05). Tudo serializado por conta e idempotente por operação: repetir o
  * mesmo comando devolve o mesmo recibo; outro comando na mesma operação conflita.
  */
 export class DrizzleCreditApplicationRepository {
   constructor(private readonly db: Database) {}
+
+  /** Leitura da equipe: saldo por origem e últimos movimentos de crédito de uma conta. */
+  async accountSummary(accountId: string): Promise<AccountCreditSummary> {
+    const [ledger, reserved, entries, applications] = await Promise.all([
+      this.db
+        .select({
+          consumerId: creditLedgerEntries.consumerId,
+          cents: sql<string>`coalesce(sum(case when ${creditLedgerEntries.kind} = 'applied' then -${creditLedgerEntries.amountCents} else ${creditLedgerEntries.amountCents} end), 0)::text`,
+        })
+        .from(creditLedgerEntries)
+        .where(eq(creditLedgerEntries.accountId, accountId))
+        .groupBy(creditLedgerEntries.consumerId),
+      this.db
+        .select({
+          consumerId: creditApplications.consumerId,
+          cents: sql<string>`coalesce(sum(${creditApplications.amountCents}), 0)::text`,
+        })
+        .from(creditApplications)
+        .where(
+          and(
+            eq(creditApplications.accountId, accountId),
+            eq(creditApplications.state, 'reserved'),
+          ),
+        )
+        .groupBy(creditApplications.consumerId),
+      this.db
+        .select()
+        .from(creditLedgerEntries)
+        .where(eq(creditLedgerEntries.accountId, accountId))
+        .orderBy(desc(creditLedgerEntries.createdAt))
+        .limit(50),
+      this.db
+        .select()
+        .from(creditApplications)
+        .where(eq(creditApplications.accountId, accountId))
+        .orderBy(desc(creditApplications.createdAt))
+        .limit(50),
+    ])
+    const consumers = [...new Set([...ledger, ...reserved].map((row) => row.consumerId))].sort()
+    return {
+      accountId,
+      balances: consumers.map((consumerId) => {
+        const gross = Number(ledger.find((row) => row.consumerId === consumerId)?.cents ?? 0)
+        const held = Number(reserved.find((row) => row.consumerId === consumerId)?.cents ?? 0)
+        return { consumerId, availableCents: gross - held, reservedCents: held }
+      }),
+      entries: entries.map((row) => ({
+        kind: row.kind,
+        amountCents: row.amountCents,
+        reference: row.reference,
+        createdAt: row.createdAt.toISOString(),
+      })),
+      applications: applications.map((row) => ({
+        orderId: row.orderId,
+        amountCents: row.amountCents,
+        state: row.state,
+        createdAt: row.createdAt.toISOString(),
+      })),
+    }
+  }
 
   /** Porta da P1-06/P1-07 (troca de plano, estorno em crédito). Não tem rota pública. */
   async issue(

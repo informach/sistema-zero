@@ -1,6 +1,6 @@
 {
-  "id": "021b18a6-dc64-46c2-9aad-747300233b0b",
-  "prevId": "60ca7a0d-ef10-43c8-8038-0e7cb6951871",
+  "id": "70aba8db-3bc1-4001-8237-f8286c83e2b4",
+  "prevId": "a393a633-dfe5-42fb-ab52-3da2e75c871a",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -176,6 +176,27 @@
           "with": {},
           "method": "btree",
           "concurrently": false
+        },
+        "credit_applications_account_created_idx": {
+          "name": "credit_applications_account_created_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
         }
       },
       "foreignKeys": {},
@@ -248,6 +269,27 @@
         }
       },
       "indexes": {
+        "credit_ledger_account_created_idx": {
+          "name": "credit_ledger_account_created_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
         "credit_ledger_issue_reference_uq": {
           "name": "credit_ledger_issue_reference_uq",
           "columns": [

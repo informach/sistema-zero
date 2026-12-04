@@ -2174,7 +2174,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0033_entitlement_source_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0033_entitlement_source_guards.sql",
           "sha256": "82471bdc35ee9c9ae499f044556ca7b85e8fd7af3f1ecb2bef391cbd6551d6af",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0037_mp_familia_entitlement_source_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0038_mp_familia_entitlement_source_guards.sql"
         },
         {
           "tag": "0034_provider_creation",
@@ -2189,7 +2189,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0035_provider_creation_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0035_provider_creation_guards.sql",
           "sha256": "c85cac15fdfee5d03f617ee445474e3c6964a7a2cdacb25be1f1be24423baa78",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0038_mp_familia_provider_creation_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0039_mp_familia_provider_creation_guards.sql"
         },
         {
           "tag": "0036_reconciliation_read_schedule",
@@ -2232,7 +2232,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_provider_financial_review_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0041_provider_financial_review_guards.sql",
           "sha256": "79fc118ee2d5257fd2752c497fa0669c97e45f2692c161b25da0793a50a1fdaf",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0039_mp_familia_provider_financial_review_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0040_mp_familia_provider_financial_review_guards.sql"
         },
         {
           "tag": "0042_initial_subscription_payment",
@@ -2247,7 +2247,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0043_initial_subscription_payment_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0043_initial_subscription_payment_guards.sql",
           "sha256": "42c1ce40987debb857ce63cb8e076d9ed276c91a1e1b6383d0f7b2fb8ecde746",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0040_mp_familia_initial_subscription_payment_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_mp_familia_initial_subscription_payment_guards.sql"
         },
         {
           "tag": "0044_financial_initial_payment_head",
@@ -2255,7 +2255,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0044_financial_initial_payment_head.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0044_financial_initial_payment_head.sql",
           "sha256": "ac68d6c4710deebd932d38a021411db734f3b4032dd716fbe615af1c12032de6",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_mp_familia_financial_initial_payment_head.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0042_mp_familia_financial_initial_payment_head.sql"
         },
         {
           "tag": "0045_financial_credit_destination_binding",
@@ -2263,10 +2263,10 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0045_financial_credit_destination_binding.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0045_financial_credit_destination_binding.sql",
           "sha256": "703435d36d41ae4f37ab34311f25c0b3350f93f4719e7c26d78e84447e8f40aa",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0042_mp_familia_financial_credit_destination_binding.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0043_mp_familia_financial_credit_destination_binding.sql"
         }
       ],
-      "generatedDelta": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0036_multiplayer_familia_integration.sql",
+      "generatedDelta": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0037_multiplayer_familia_integration.sql",
       "preservedRemoteJournal": {
         "version": "7",
         "dialect": "postgresql",
@@ -2522,6 +2522,13 @@
             "when": 1796211468352,
             "tag": "0035_cultured_epoch",
             "breakpoints": true
+          },
+          {
+            "idx": 36,
+            "version": "7",
+            "when": 1796350526214,
+            "tag": "0036_sleepy_shiva",
+            "breakpoints": true
           }
         ]
       },
@@ -2561,7 +2568,14 @@
         "0032_wild_vulcan": "bcdb2490c15c0233b82f95e68a621e953f29cbc12d5a422bcc198af9442cd7de",
         "0033_purple_sway": "8ebe9963a12f08bf35bd5f6b0a1dd5657d87cbb851d508cf11e47b534d868deb",
         "0034_wide_wither": "a4eff6d8e0952765f51c1300f45c11d7c2ccc9fcf05d4d9a6e25849831bafe05",
-        "0035_cultured_epoch": "368ce2ad571f3d1d1bcc01db4dc2fd5e8fb942a590e26880d6b09d30ffe54512"
+        "0035_cultured_epoch": "368ce2ad571f3d1d1bcc01db4dc2fd5e8fb942a590e26880d6b09d30ffe54512",
+        "0036_sleepy_shiva": "7048a35c7161bce1944811f0694042995ad9c419990980bbe919f06d2d62d6b7"
+      },
+      "preservedRemoteRef": "440e85b59d31c0388c78ce767f9e46036b514065",
+      "priorIntegrationDelta": {
+        "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/payments/0036_multiplayer_familia_integration.sql",
+        "sha256": "673f464337a7e22350f73d5f148f41e1bc06a5688cdb449137300aefa9084ece",
+        "previousPath": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0036_multiplayer_familia_integration.sql"
       }
     },
     "funnel": {
