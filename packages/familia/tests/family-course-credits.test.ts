@@ -182,7 +182,7 @@ describe('crédito do curso: o BFF da Conta', () => {
 describe('crédito do curso: o que a Conta mostra', () => {
   test('autorizado oferece deixar de autorizar; sem o outro adulto, nenhuma ação', () => {
     expect(courseCreditLine(course, true)).toEqual({
-      status: 'Só você usa o crédito',
+      status: 'Sem autorização para novos pedidos',
       note: 'Acesso ao curso até 01/03/2027.',
       action: 'authorize',
       tone: 'neutro',

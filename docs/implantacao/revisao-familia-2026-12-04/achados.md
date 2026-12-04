@@ -636,3 +636,30 @@ ou correção da NFS-e. O roteiro de abertura precisa definir a conciliação fi
 com orientação contábil e responsável, antes de habilitar a saída comercial. Esta revisão não
 inventou norma fiscal, transferência, nota substituta ou emissão real. Domínio, oferta vendável,
 conciliação de provedor e aceites humanos mantêm os gates próprios da proposta.
+
+
+## FAM-46 — a visão de saída usa elegibilidade e histórico completos
+
+Quatro REDs nativos confirmados:200 bibliotecas não anuais ou200 saídas antigas escondiam a base
+anual201; uma saída além do histórico mostrado voltava a oferecer a tupla principal ou uma fonte
+encerrada junto com a base. Integraçãof42997c13 percorre keysets com microssegundos na mesma RR e
+janela original e exclui saídas comprovadas de TODO o histórico antes do limite. O201º elegível
+recusa explicitamente, sem aumentar o cap nem truncar resultado plausível. O histórico exibido é
+rotulado como até200 mais recentes e não decide elegibilidade. Root repetiu5/9 PG sem falhas.
+
+## FAM-49 — sessão da Conta revogada não pode continuar mudando cobrança/benefício
+
+O remoto31ca71cb4 (merge4e8f3f2da) acrescentou autorização do crédito à mesma porta JWT da Conta.
+RED atual Auth PG+Login JWT+Gateway+Funnel confirmou: SID revogado ou usuário suspenso, com token
+ainda válido/recente, alcançava list/leave. A fonte OwnRegular já recusava; a nova porta não a
+consultava e validava só o carrier. Família/billing e store dessa prova são dublês positivos,
+nenhum Payments. Correção das cinco ações em andamento; a capacidade atual deverá chegar até
+as transações, sem rearmar prazo nem substituir conta/SID por boolean. Ainda não encerrado49.
+
+## FAM-50 — revogar autorização de crédito não desautoriza pedido já aceito
+
+A nova Conta dizia que o crédito “volta a ser só seu”, embora pedidos já aceitos preservem o
+consentimento da aquisição. O texto agora distingue autorização para novos pedidos dos aceites
+anteriores, no estado, na confirmação e no retorno da ação. Nenhuma reserva ou crédito foi
+apagado. BFF/estado/UI9 testes/100 checks verdes. É correção da explicação do contrato existente,
+sem mudança de regra financeira ou nova cobrança.

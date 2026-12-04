@@ -536,7 +536,7 @@ jobs:
 
       - name: Pedido familiar da P1-05 no PostgreSQL (Funnel e Members reais)
         working-directory: packages/funnel
-        run: bun test tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-pause-presence.test.ts tests/integration/family-early-exit-authority-postgres.test.ts tests/proposta/p1-05.test.ts
+        run: bun test tests/integration/family-order-postgres.test.ts tests/integration/family-order-annual-notices-postgres.test.ts tests/integration/family-pause-presence.test.ts tests/integration/family-early-exit-authority-postgres.test.ts tests/integration/annual-exit-candidates-review.test.ts tests/proposta/p1-05.test.ts
         env:
           FAMILY_ORDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/sistemazero
           ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero

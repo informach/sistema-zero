@@ -55,7 +55,7 @@ describe('crédito do curso na Conta', () => {
     install({ otherAdult: true, courses: [course] })
     render(<CourseCreditsSection viewerId={viewer} />)
     expect(await screen.findByText('Crédito dos seus cursos avulsos')).toBeTruthy()
-    expect(screen.getByText('Só você usa o crédito')).toBeTruthy()
+    expect(screen.getByText('Sem autorização para novos pedidos')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar' }))
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByText(/primeira cobrança da assinatura/)).toBeTruthy()
