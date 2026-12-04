@@ -38,7 +38,7 @@ export interface HostingPolicyInput {
   /** Trusted, separately approved absolute transition date. Never inferred from missing data. */
   legacyGraceEnd: string | null
 }
-export interface ExecutionDecision {
+export interface ExecutionDecision<Binding = PublicationBinding> {
   allowed: boolean
   mode: 'individual' | 'multiplayer'
   reason: MultiplayerErrorCode | null
@@ -47,7 +47,7 @@ export interface ExecutionDecision {
   policyVersion: number
   rightsEpoch: number
   recheckAt: string
-  binding: PublicationBinding
+  binding: Binding
 }
 
 export function addCalendarMonths(utc: string, months: number): string {
@@ -133,14 +133,16 @@ function at(windows: Window[], now: number) {
   return { current, past }
 }
 
-/** Financial hosting only. Call after proving ownership/visibility; admission is a separate policy. */
-export function resolveHostingRights(input: Omit<HostingPolicyInput, 'manifest'>): {
-  individual: ExecutionDecision
-  multiplayer: ExecutionDecision
+/** Package-internal arithmetic after binding validation. Does not resolve identity or sources. */
+export function resolveTemporalHostingRights<Binding>(
+  input: Omit<HostingPolicyInput, 'manifest' | 'binding'>,
+  binding: Binding,
+): {
+  individual: ExecutionDecision<Binding>
+  multiplayer: ExecutionDecision<Binding>
 } {
   const nowIso = instant.parse(input.now),
     now = Date.parse(nowIso),
-    binding = PublicationBindingSchema.parse(input.binding),
     policyVersion = version.parse(input.policyVersion),
     rightsEpoch = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).parse(input.rightsEpoch),
     intervals = mergeRightsIntervals(input.intervals)
@@ -174,7 +176,7 @@ export function resolveHostingRights(input: Omit<HostingPolicyInput, 'manifest'>
   const recheckAt = new Date(
     Math.min(now + MULTIPLAYER_LIMITS_V1.rightsLeaseMs, ...boundaries),
   ).toISOString()
-  function decision(mode: 'individual' | 'multiplayer'): ExecutionDecision {
+  function decision(mode: 'individual' | 'multiplayer'): ExecutionDecision<Binding> {
     const state = at(mode === 'individual' ? singleWindows : multiplayer, now)
     let reason: MultiplayerErrorCode | null = state.current
       ? null
@@ -198,6 +200,14 @@ export function resolveHostingRights(input: Omit<HostingPolicyInput, 'manifest'>
     }
   }
   return { individual: decision('individual'), multiplayer: decision('multiplayer') }
+}
+
+/** Financial hosting only, with historical identity unchanged. Admission is a separate policy. */
+export function resolveHostingRights(input: Omit<HostingPolicyInput, 'manifest'>): {
+  individual: ExecutionDecision
+  multiplayer: ExecutionDecision
+} {
+  return resolveTemporalHostingRights(input, PublicationBindingSchema.parse(input.binding))
 }
 
 export function resolveHostingPolicy(input: HostingPolicyInput): ExecutionDecision {

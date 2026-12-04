@@ -47,6 +47,8 @@ export {
   hostingSourceIntervalId,
 } from './hosting-source-change'
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
+export type { NativeHostingRightsInput } from './native-hosting-policy'
+export { NativeHostingRightsInputSchema, resolveNativeHostingRights } from './native-hosting-policy'
 export type {
   NativeStudioPublicationProvenance,
   NativeStudioPublicationProvenanceReply,
