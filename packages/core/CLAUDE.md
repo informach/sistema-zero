@@ -19,7 +19,9 @@ coterminal como `[fundedAt, endsAt]`.
 
 `family-commerce/package-board.ts`: `FAMILY_PACKAGE_BOARD` (R$ 297 / R$ 3.190, 2 adultos, 2
 crianças, até 3 extras a R$ 49,90 / R$ 539, o que inclui e oficinas à parte) e
-`isFamilyPackagePlan`. É o que as páginas de venda MOSTRAM; a cobrança é a cotação do Catalog. O
+`isFamilyPackagePlan`; por extenso, `FAMILY_PACKAGE_BOARD_TEXT` e `familyPackagePrice` ("R$ 297",
+"R$ 49,90"), o MESMO quadro nas portas do funil e no cadeado do app Família (`/pacote`). É o que
+as páginas de venda MOSTRAM; a cobrança é a cotação do Catalog. O
 teste do Catalog (`family-pricing-eligibility.test.ts`) prova que bate com a tabela oficial.
 `FAMILY_PACKAGE_OFFER_CODES` (base e criança extra por condição) e `familyOfferSlug(código)`
 (`family-v2-<código>`) são a fonte única dos códigos: a tabela do Catalog gera as ofertas com eles,

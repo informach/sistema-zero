@@ -201,8 +201,8 @@ await runFamiliaComponentBrowser(
       .getByRole('heading', { name: 'A Comunidade ainda não está aberta para a sua conta' })
       .waitFor()
     assert.equal(
-      await page.getByRole('link', { name: 'Ver a minha conta' }).getAttribute('href'),
-      '/conta',
+      await page.getByRole('link', { name: 'Ver o pacote da família' }).getAttribute('href'),
+      '/pacote?de=comunidade',
     )
     await page.screenshot({ path: `${artifacts}/comunidade-fechada-1280.png` })
   },

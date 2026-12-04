@@ -1,8 +1,8 @@
 'use client'
 
-import { comunidadeAdultoContinuarUrl } from '@sistemazero/member-shell/lib/adult-links'
 import { Lock } from 'lucide-react'
 import Link from 'next/link'
+import { packageLockHref } from '@/lib/package-lock'
 import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-lock'
 
 /** A etapa atual tem página (há cursos por fazer); sem ela, o botão leva a Seu progresso. */
@@ -13,14 +13,16 @@ function hasCurrentStage(lock: ToolLock): boolean {
 /** O recado de quem chegou a uma ferramenta fechada, pelo motivo. */
 function lockedCopy(name: string, lock: ToolLock | null | undefined) {
   if (lock?.reason === 'plan') {
-    const community = `O ${name} faz parte da Comunidade dos Criadores.`
+    // "O uso livre de Estúdio, Molda, Pensa e Pinta continua bloqueado" para quem tem só avulso:
+    // a criação livre é do pacote da família.
+    const pkg = `Criar à vontade no ${name} faz parte do pacote da família.`
     if (lock.earned)
-      return `${community} Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.`
+      return `${pkg} Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.`
     if (lock.curriculum)
-      return `${community} A liberação acontece durante os cursos ${lock.stageTitle ? `do posto ${lock.stageTitle}` : 'da sua jornada'}, conforme os requisitos de cada ferramenta.`
+      return `${pkg} A liberação acontece durante os cursos ${lock.stageTitle ? `do posto ${lock.stageTitle}` : 'da sua jornada'}, conforme os requisitos de cada ferramenta.`
     return lock.stageTitle
-      ? `${community} Na Comunidade, ele abre quando você chega à etapa ${lock.stageTitle} da jornada.`
-      : `${community} Na Comunidade, ele abre conforme você avança nas etapas da jornada.`
+      ? `${pkg} Com ele, a ferramenta abre quando você chega à etapa ${lock.stageTitle} da jornada.`
+      : `${pkg} Com ele, a ferramenta abre conforme você avança nas etapas da jornada.`
   }
   if (lock?.reason === 'journey') {
     if (lock.curriculum)
@@ -93,14 +95,13 @@ export function ToolNotice({
               </button>
             ) : null}
             {locked && lock?.reason === 'plan' ? (
-              <a
-                href={comunidadeAdultoContinuarUrl(`ferramenta-${tool}`)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={packageLockHref({ kind: 'tool', tool })}
+                prefetch={false}
                 className="sz-btn"
               >
-                Ver como continuar
-              </a>
+                Ver o pacote da família
+              </Link>
             ) : null}
             {locked &&
             (lock?.reason === 'journey' || lock?.reason === 'advanced') &&

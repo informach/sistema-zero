@@ -332,7 +332,7 @@ function AllCourses({
               <CatalogCourseCard
                 course={course}
                 progress={course.progress}
-                locked={lockedCourseLink(course.salesPageUrl)}
+                locked={lockedCourseLink(course)}
               />
             </li>
           ))}

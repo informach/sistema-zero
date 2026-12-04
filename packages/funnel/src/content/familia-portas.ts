@@ -9,66 +9,16 @@
 // ficam na proposta. Nada de promessa do que ainda não existe, de cadência mensal, de escassez ou
 // de preço vitalício.
 
-import {
-  FAMILY_PACKAGE_BOARD,
-  type FamilyPackagePlan,
-  isFamilyPackagePlan,
+import { type FamilyPackagePlan, isFamilyPackagePlan } from '@sistemazero/core/family-commerce'
+
+// O quadro e o preço por extenso moram no Core (`family-commerce/package-board.ts`): o cadeado do
+// app Família mostra o MESMO quadro. Os nomes de antes seguem exportados daqui.
+export {
+  FAMILY_PACKAGE_BOARD_TEXT as QUADRO_DO_PACOTE,
+  familyPackagePrice as precoDoQuadro,
 } from '@sistemazero/core/family-commerce'
 
 export type FamiliaPorta = 'pais' | 'kids'
-
-const BRL0 = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-  maximumFractionDigits: 0,
-})
-const BRL2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
-
-/** Reais inteiros sem centavos ("R$ 297", "R$ 3.190"); com centavos, os dois ("R$ 49,90"). */
-export function precoDoQuadro(cents: number): string {
-  const formato = cents % 100 === 0 ? BRL0 : BRL2
-  return formato.format(cents / 100).replace(/ /g, ' ')
-}
-
-const pacote = FAMILY_PACKAGE_BOARD
-const extras = pacote.extraChildren
-
-/** O quadro do pacote: o MESMO objeto nas duas portas. */
-export const QUADRO_DO_PACOTE = Object.freeze({
-  titulo: 'O pacote da família',
-  texto:
-    'Um pacote só, para os adultos e as crianças da casa. Mesmo preço e mesmos direitos, venha de onde vier.',
-  planos: Object.freeze([
-    Object.freeze({
-      plano: 'mensal' as FamilyPackagePlan,
-      nome: 'Por mês',
-      preco: precoDoQuadro(pacote.monthlyCents),
-      periodo: 'por mês',
-      nota: 'Renova todo mês. Dá para pausar a renovação quando quiser.',
-      botao: 'Assinar por mês',
-    }),
-    Object.freeze({
-      plano: 'anual' as FamilyPackagePlan,
-      nome: 'Por 12 meses',
-      preco: precoDoQuadro(pacote.annualCents),
-      periodo: 'por 12 meses',
-      nota: 'Avisamos 30 e 7 dias antes do fim. Para continuar, você aceita de novo.',
-      botao: 'Assinar por 12 meses',
-    }),
-  ]),
-  quem: `${pacote.adults} adultos responsáveis e ${pacote.children} crianças, cada pessoa com a própria conta.`,
-  inclui: Object.freeze([
-    'Todo o catálogo digital publicado e o que sair durante a assinatura: cursos, bibliotecas de atividades e experiências.',
-    'Cursos para os pais em trilhas, com dúvidas dentro de cada aula.',
-    'Comunidade entre famílias.',
-    'Criação de jogos para adultos e crianças, com Estúdio, Pinta, Molda e Pensa.',
-  ]),
-  extras: `Mais crianças: até ${extras.max} extras, cada uma por ${precoDoQuadro(extras.monthlyCents)} por mês ou ${precoDoQuadro(extras.annualCents)} por 12 meses, terminando junto com o pacote.`,
-  aParte: 'Oficinas ao vivo e presenciais são vendidas à parte, por vaga.',
-  credito:
-    'Já comprou um curso avulso? O valor dele pode abater a primeira cobrança da assinatura, dentro do limite e do prazo do curso.',
-  arrependimento: '7 dias para desistir da compra.',
-})
 
 /** Os textos de cada porta, na ordem em que a página mostra. */
 export const PORTAS = Object.freeze({
