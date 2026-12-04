@@ -367,18 +367,25 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
       })
       .where(eq(subscriptions.id, targetId))
     expect((await row())?.usedCredit).toBe(1)
-    await connection.db
-      .update(subscriptions)
-      .set({
-        metadata: {
-          accountUserId: randomUUID(),
-          familyOrderId: orderId,
-          leadId,
-          planChangeId: changeId,
-          planChangeCreditSource: sourceId,
-        },
-      })
-      .where(eq(subscriptions.id, targetId))
-    expect((await row())?.usedCredit).toBeNull()
+    // O destino comprovado é imutável: a leitura não pode ser testada adulterando-o.
+    // O PostgreSQL recusa a troca e a conversão original continua atribuída uma só vez.
+    await expect(
+      connection.db
+        .update(subscriptions)
+        .set({
+          metadata: {
+            accountUserId: randomUUID(),
+            familyOrderId: orderId,
+            leadId,
+            planChangeId: changeId,
+            planChangeCreditSource: sourceId,
+          },
+        })
+        .where(eq(subscriptions.id, targetId))
+        .execute(),
+    ).rejects.toMatchObject({
+      cause: { code: '23514', constraint_name: 'credit_destination_binding' },
+    })
+    expect((await row())?.usedCredit).toBe(1)
   })
 })
