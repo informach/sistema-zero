@@ -1,7 +1,7 @@
 import { mkdir, unlink } from 'node:fs/promises'
 import { resolve } from 'node:path'
 const root=process.cwd()
-const ref='ab72f9ddf'
+const ref='ab72f9ddfdbc8b33b8cf559dbe3318dc1bb788ce'
 const folder='packages/members/src/infrastructure/persistence/drizzle/migrations'
 const owned='.cache/members-published-upgrade-old-control'
 const control='packages/multiplayer/tests/integration/members-old-prefix.control.test.ts'

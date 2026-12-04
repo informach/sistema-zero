@@ -23,7 +23,7 @@ jobs:
           bun --no-env-file scripts/multiplayer/schema-receipt.ts
       - name: Reproduzir a perda dos deltas na história anterior
         run: |
-          git fetch --depth=1 origin ab72f9ddf
+          git fetch --depth=1 origin ab72f9ddfdbc8b33b8cf559dbe3318dc1bb788ce
           bun --no-env-file scripts/multiplayer/qa-members-prefix-red.ts
       - name: Conferir atualização, repetição e fatos financeiros nativos
         run: |
