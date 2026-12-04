@@ -10,6 +10,58 @@ const image = 'https://test-assets.example/a/image.png'
 const video = 'https://player.vimeo.com/video/1234?h=abc'
 const privateFile = 'r2priv:materials/manual.pdf'
 describe('mídias da publicação de curso', () => {
+  test('promove a mídia no fim de uma cadeia Blockly longa sem alterar os blocos', () => {
+    const first: Record<string, unknown> = { type: 'inicio' }
+    let last = first
+    for (let index = 0; index < 10_000; index++) {
+      const block: Record<string, unknown> = { type: 'passo', fields: { INDEX: index } }
+      last.next = { block }
+      last = block
+    }
+    last.fields = { IMAGE: image }
+    const source = { lessons: [{ project: { blocksState: { blocks: [first] } } }] }
+    const inventory = inventoryCourseMedia(source, origin)
+    expect(inventory).toHaveLength(1)
+    expect(inventory[0]!.source).toBe(image)
+    expect(inventory[0]!.references[0]!.endsWith('/fields/IMAGE')).toBe(true)
+    const target = remapCourseMedia(
+      source,
+      origin,
+      new Map([[image, 'https://cdn.example/new.png']]),
+    )
+    let current = target.lessons[0]!.project.blocksState.blocks[0]!
+    for (let index = 0; index < 10_000; index++) {
+      const next = current.next as { block: Record<string, unknown> }
+      expect(next.block.type).toBe('passo')
+      current = next.block
+    }
+    expect(current.fields).toEqual({ IMAGE: 'https://cdn.example/new.png' })
+    expect(last.fields).toEqual({ IMAGE: image })
+  })
+  test('recusa ciclos e aceita a mesma peça em dois caminhos independentes', () => {
+    const circular: Record<string, unknown> = {}
+    circular.self = circular
+    expect(() => inventoryCourseMedia(circular, origin)).toThrow('circular')
+    const shared = { image }
+    const result = remapCourseMedia(
+      { a: shared, b: shared },
+      origin,
+      new Map([[image, 'https://cdn.example/new.png']]),
+    )
+    expect(result.a).toEqual(result.b)
+    expect(result.a).not.toBe(result.b)
+    expect(shared.image).toBe(image)
+  })
+  test('mantém um limite finito para estruturas que excedem o contrato dos projetos', () => {
+    let source: unknown = image
+    for (let index = 0; index < 41_000; index++) source = { child: source }
+    expect(() => inventoryCourseMedia(source, origin)).toThrow('profundidade')
+  })
+  test('limita a memória dos caminhos quando muitas mídias compartilham uma cadeia profunda', () => {
+    let source: unknown = null
+    for (let index = 0; index < 4_000; index++) source = { image, next: { block: source } }
+    expect(() => inventoryCourseMedia(source, origin)).toThrow('teto de caminhos')
+  })
   test('URLs com query diferente usam uma única transferência e conservam as opções do vídeo', () => {
     const first = `${video}&loop=1`,
       second = `${video}&autoplay=1`

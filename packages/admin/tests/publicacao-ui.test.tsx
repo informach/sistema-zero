@@ -111,7 +111,7 @@ describe('Publicação', () => {
   test('o quadro mostra as cinco etapas e cada item com tipo, público e qualificação', async () => {
     stub({
       '/api/editorial/items': { items: [atividade, curso], capped: false },
-      '/api/team/members': { members: [] },
+      '/api/editorial/people': { people: [] },
     })
     const { container, root } = await montar()
     const headings = [...container.querySelectorAll('h2')].map((h) => h.textContent)
@@ -132,7 +132,7 @@ describe('Publicação', () => {
   test('quem fez não marca a própria revisão final, e Publicar espera a lista completa', async () => {
     stub({
       '/api/editorial/items': { items: [atividade], capped: false },
-      '/api/team/members': { members: [] },
+      '/api/editorial/people': { people: [] },
     })
     const { root } = await montar('staff', HELENA)
     await act(async () => buttonStartingWith('Corrida de regras').click())
@@ -154,7 +154,7 @@ describe('Publicação', () => {
   test('item com curso ligado publica pelo editor e mostra quem faz e quem revisa', async () => {
     stub({
       '/api/editorial/items': { items: [curso], capped: false },
-      '/api/team/members': { members: [] },
+      '/api/editorial/people': { people: [] },
       '/api/editorial/content-roles': {
         targetKind: 'course',
         targetId: COURSE,
@@ -180,7 +180,7 @@ describe('Publicação', () => {
   })
 
   test('falha ao carregar mostra o aviso, não um quadro vazio', async () => {
-    stub({ '/api/team/members': { members: [] } })
+    stub({ '/api/editorial/people': { people: [] } })
     const { container, root } = await montar()
     expect(container.textContent).toContain('os itens da Publicação')
     expect(container.textContent?.includes('A esteira está vazia')).toBe(false)
@@ -202,7 +202,7 @@ describe('Publicação', () => {
     stub({
       [`PUT /api/editorial/items/${atividade.id}/checks/acessibilidade`]: marcado,
       '/api/editorial/items': { items: [atividade], capped: false },
-      '/api/team/members': { members: [] },
+      '/api/editorial/people': { people: [] },
     })
     const { root } = await montar('staff', HELENA)
     await act(async () => buttonStartingWith('Corrida de regras').click())
@@ -228,6 +228,21 @@ describe('Publicação', () => {
     stub({ '/api/editorial/items': { items: [atividade], capped: false } })
     const { container, root } = await montar()
     expect(container.textContent).toContain('a lista da equipe')
+    await act(async () => root.unmount())
+  })
+
+  test('o professor: sem "Novo item" e sem carregar a lista de pessoas da equipe', async () => {
+    const calls: string[] = []
+    stub({ '/api/editorial/items': { items: [atividade, curso], capped: false } })
+    const original = globalThis.fetch
+    globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+      calls.push(String(input instanceof Request ? input.url : input))
+      return original(input, init)
+    }) as typeof fetch
+    const { container, root } = await montar('professor')
+    expect(buttonNamed('Novo item')).toBeUndefined()
+    expect(calls.some((url) => url.startsWith('/api/editorial/people'))).toBe(false)
+    expect(container.textContent).toContain('Corrida de regras')
     await act(async () => root.unmount())
   })
 })

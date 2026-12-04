@@ -223,6 +223,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
           return deps.listPayments.execute({
             audience: query.audience,
             q: query.q,
+            customerEmail: query.customerEmail,
             status: query.status,
             method: query.method,
             consumerId: query.consumerId,

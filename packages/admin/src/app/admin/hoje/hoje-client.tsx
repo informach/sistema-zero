@@ -21,6 +21,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { setPlatform } from '@/components/admin/platform-store'
 import { greetingFor, TodayMeetings } from '@/components/admin/today-meetings'
+import { WeekHours } from '@/components/admin/week-hours'
 import { apiGet } from '@/lib/api'
 import type { CaixaItem, CaixaResponse } from '@/lib/caixa'
 import { formatCents } from '@/lib/format'
@@ -149,6 +150,7 @@ export function HojeClient({ firstName, userId }: { firstName: string; userId: s
         day={day}
       />
       <TodayMeetings />
+      <WeekHours />
       {now ? <Yesterday now={now} /> : null}
     </div>
   )

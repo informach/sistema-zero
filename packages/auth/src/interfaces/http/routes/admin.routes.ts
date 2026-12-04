@@ -1,4 +1,5 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { TEACHING_ROLES } from '@sistemazero/core/identity'
 import { Elysia, t } from 'elysia'
 import type { BatchGetProfilesService } from '../../../application/admin/batch-get-profiles/batch-get-profiles.service'
 import type { BatchGetUsersService } from '../../../application/admin/batch-get-users/batch-get-users.service'
@@ -105,6 +106,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
           requireActor(headers, READ_ROLES)
           return deps.listUsers.execute({
             q: query.q,
+            email: query.email,
             role: query.role,
             status: query.status,
             source: query.source,
@@ -134,6 +136,31 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         },
         { body: CreateUserBody },
       )
+      // Só os nomes de quem trabalha no conteúdo (equipe e professores ativos), sem dados da
+      // conta: o admin escolhe autor e revisor por aqui (melhoria do admin, Lote 16).
+      .get('/teaching-people', async ({ headers }) => {
+        requireActor(headers, READ_ROLES)
+        const people: { userId: string; name: string; role: UserRole }[] = []
+        for (const role of TEACHING_ROLES) {
+          for (let offset = 0; offset < 1_000; offset += 100) {
+            const page = await deps.listUsers.execute({
+              role,
+              status: 'active',
+              limit: 100,
+              offset,
+            })
+            for (const user of page.items)
+              people.push({
+                userId: user.id,
+                name: `${user.firstName} ${user.lastName}`.trim() || 'Sem nome',
+                // A página veio filtrada por este papel.
+                role,
+              })
+            if (page.items.length < 100) break
+          }
+        }
+        return { people: people.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')) }
+      })
       .post(
         '/users/batch',
         async ({ headers, body }) => {

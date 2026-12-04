@@ -5,6 +5,7 @@ import type {
   EditorialTrackView,
   PublishedTrack,
 } from '@sistemazero/core/editorial'
+import { editorialTrackAudience } from '@sistemazero/core/editorial'
 import type {
   EditorialTrackCourseRef,
   EditorialTrackRepository,
@@ -130,9 +131,8 @@ export class InMemoryEditorialTrackRepository implements EditorialTrackRepositor
             (candidate) =>
               candidate.id === courseId &&
               candidate.status === 'published' &&
-              candidate.audience === audience &&
-              (candidate.modality ?? 'recorded') === 'recorded' &&
-              (candidate.learner ?? 'child') === 'child',
+              editorialTrackAudience(candidate) === audience &&
+              (candidate.modality ?? 'recorded') === 'recorded',
           )
           return course
             ? [

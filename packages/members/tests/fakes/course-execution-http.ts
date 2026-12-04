@@ -39,6 +39,7 @@ export function createCourseExecutionHttpFixture(input: {
   certificates: CertificateRepository
   clock: () => Date
   materialActors: MembersRoutesDeps['courseExecution']['materialActors']
+  downloads?: MembersRoutesDeps['courseExecution']['downloads']
 }): MembersRoutesDeps['courseExecution'] {
   const { legacy, courses, certificates, clock } = input
   async function own(request: LearningCourseRequest) {
@@ -296,7 +297,7 @@ export function createCourseExecutionHttpFixture(input: {
         }
       },
     },
-    downloads: {
+    downloads: input.downloads ?? {
       attachment: async (request, slug, lessonId, id) => {
         const scope = await own(request)
         if (!request.actor.privileged) await forCourse(request, slug)

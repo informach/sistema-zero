@@ -255,3 +255,100 @@ describe('contratos', () => {
     expect(teamAssignmentInputSchema.safeParse({ ...ok, queue: 'outra' }).success).toBe(false)
   })
 })
+
+describe('cotação do dólar da equipe', () => {
+  test('centavos inteiros entre R$ 1 e R$ 50; micro-US$ viram reais', async () => {
+    const { microUsdToBrl, teamSettingsUpdateSchema } = await import('../src/team-operations')
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 540 }).success).toBe(true)
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 99 }).success).toBe(false)
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 5.4 }).success).toBe(false)
+    expect(teamSettingsUpdateSchema.safeParse({ usdBrlRateCents: 540, x: 1 }).success).toBe(false)
+    expect(microUsdToBrl(2_000_000, 540)).toBeCloseTo(10.8)
+  })
+})
+
+describe('semanas da Revisão', () => {
+  test('a segunda-feira de São Paulo, só segunda é semana, e o passo de 7 dias', async () => {
+    const { isWeekStart, shiftWeek, weekStartOf, weeklySignalsSchema } = await import(
+      '../src/team-operations'
+    )
+    // Domingo 23h em São Paulo ainda é a semana que começou na segunda anterior.
+    expect(weekStartOf(new Date('2026-12-07T02:30:00.000Z'))).toBe('2026-11-30')
+    expect(weekStartOf(new Date('2026-12-07T03:30:00.000Z'))).toBe('2026-12-07')
+    expect(isWeekStart('2026-11-30')).toBe(true)
+    expect(isWeekStart('2026-12-01')).toBe(false)
+    expect(isWeekStart('2026-02-30')).toBe(false)
+    expect(shiftWeek('2026-12-28', 1)).toBe('2027-01-04')
+    expect(shiftWeek('2026-11-30', -1)).toBe('2026-11-23')
+    expect(weeklySignalsSchema.safeParse({ porPessoa: [] }).success).toBe(false)
+  })
+})
+
+describe('horas da equipe', () => {
+  test('uma casa decimal, frente uma vez só e o reforço em duas semanas seguidas', async () => {
+    const { reinforcementState, teamHoursInputSchema, teamHoursLimit } = await import(
+      '../src/team-operations'
+    )
+    expect(
+      teamHoursInputSchema.safeParse({ entries: [{ front: 'caixa', hours: 2.5 }] }).success,
+    ).toBe(true)
+    expect(
+      teamHoursInputSchema.safeParse({ entries: [{ front: 'caixa', hours: 2.25 }] }).success,
+    ).toBe(false)
+    expect(
+      teamHoursInputSchema.safeParse({
+        entries: [
+          { front: 'caixa', hours: 1 },
+          { front: 'caixa', hours: 2 },
+        ],
+      }).success,
+    ).toBe(false)
+    // 4,4 + 59,7 + 15,9 = 80 certinho (a soma em ponto flutuante passaria de 80).
+    expect(
+      teamHoursInputSchema.safeParse({
+        entries: [
+          { front: 'caixa', hours: 4.4 },
+          { front: 'conteudo', hours: 59.7 },
+          { front: 'gravacao', hours: 15.9 },
+        ],
+      }).success,
+    ).toBe(true)
+    expect(teamHoursLimit(56)).toBeCloseTo(44.8)
+    expect(teamHoursLimit(0)).toBe(0)
+    const week = (weekStart: string, hours: number) => ({
+      weekStart,
+      hours,
+      recorded: true,
+      planned: 56,
+      complete: true,
+    })
+    const current = '2026-11-30'
+    // Duas semanas encerradas acima: reforço.
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 50), week('2026-11-23', 46), week(current, 5)],
+        current,
+      ),
+    ).toBe('reforco')
+    // Uma encerrada acima e a atual ainda baixa: atenção.
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 30), week('2026-11-23', 46), week(current, 5)],
+        current,
+      ),
+    ).toBe('atencao')
+    // A atual já passou do limite e a anterior também: reforço.
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 30), week('2026-11-23', 46), week(current, 45)],
+        current,
+      ),
+    ).toBe('reforco')
+    expect(
+      reinforcementState(
+        [week('2026-11-16', 50), week('2026-11-23', 30), week(current, 5)],
+        current,
+      ),
+    ).toBe('ok')
+  })
+})

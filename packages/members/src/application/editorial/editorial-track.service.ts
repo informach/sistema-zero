@@ -1,6 +1,7 @@
 import {
   type EditorialTrackStats,
   type EditorialTrackView,
+  editorialTrackAudience,
   editorialTrackInputSchema,
   editorialTrackOrderSchema,
   editorialTrackPatchSchema,
@@ -31,6 +32,13 @@ function parse<T>(schema: SafeParser<T>, value: unknown): T {
 const trackNotFound = () =>
   new EditorialError('EDITORIAL_TRACK_NOT_FOUND', 'Não encontramos esta trilha.')
 
+function subsetCount(value: number, total: number): number | null {
+  const complement = total - value
+  return complement < 0 || (complement > 0 && trackCount(complement) === null)
+    ? null
+    : trackCount(value)
+}
+
 function assertAdmin(actor: EditorialActor): void {
   if (!TEAM_ADMIN_ROLES.some((role) => role === actor.role))
     throw new ForbiddenError('Só a administração monta as trilhas que a família vê.')
@@ -51,7 +59,7 @@ export class EditorialTrackService {
     return { tracks: await this.repository.list() }
   }
 
-  /** Todo curso pedido existe e é do público da trilha (curso do Kids não entra na Família). */
+  /** Usa o destinatário real: curso parental legado pertence à trilha adulta. */
   private async assertCourses(audience: 'kids' | 'adult', ids: readonly string[]): Promise<void> {
     if (ids.length === 0) return
     const found = await this.repository.courses(ids)
@@ -60,15 +68,15 @@ export class EditorialTrackService {
         'EDITORIAL_INPUT_INVALID',
         'Um dos cursos da trilha não existe mais.',
       )
-    if (found.some((course) => course.audience !== audience))
+    if (found.some((course) => editorialTrackAudience(course) !== audience))
       throw new EditorialError(
         'EDITORIAL_INPUT_INVALID',
         'A trilha só leva cursos do mesmo público dela.',
       )
-    if (found.some((course) => course.modality !== 'recorded' || course.learner !== 'child'))
+    if (found.some((course) => course.modality !== 'recorded'))
       throw new EditorialError(
         'EDITORIAL_INPUT_INVALID',
-        'A trilha só leva cursos gravados para quem estuda: oficina ao vivo e curso para pais ficam de fora.',
+        'A trilha reúne cursos gravados; oficinas ao vivo são oferecidas separadamente.',
       )
   }
 
@@ -105,7 +113,7 @@ export class EditorialTrackService {
     const counts = await this.repository.startCounts(track.courses.map((course) => course.courseId))
     const perCourse = counts.courses.map((course) => ({
       courseId: course.courseId,
-      started: trackCount(course.started),
+      started: subsetCount(course.started, counts.started),
     }))
     // Com o número de algum curso escondido, o total e "seguiram" somem junto: pela diferença
     // daria para achar o grupo pequeno.
@@ -113,7 +121,7 @@ export class EditorialTrackService {
     return {
       trackId: id,
       started: hidden ? null : trackCount(counts.started),
-      continued: hidden ? null : trackCount(counts.continued),
+      continued: hidden ? null : subsetCount(counts.continued, counts.started),
       courses: perCourse,
     }
   }

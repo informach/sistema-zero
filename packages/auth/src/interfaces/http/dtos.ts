@@ -143,6 +143,7 @@ export const EnsureBuyerBody = t.Object({
 
 /** Query de `GET /auth/admin/users` (listagem paginada do painel). */
 export const ListUsersQuery = t.Object({
+  email: t.Optional(t.String({ minLength: 3, maxLength: 320, pattern: EMAIL_PATTERN })),
   q: t.Optional(t.String({ maxLength: 320 })),
   role: t.Optional(roleLiteral),
   status: t.Optional(statusLiteral),

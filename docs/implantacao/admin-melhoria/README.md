@@ -8,6 +8,23 @@ O plano foi aprovado em 03/12/2026: execução em lotes seguidos, com revisão e
 e revisão completa no fim. A base é a `origin/staging` (início em `22e046e19`) e o trabalho é
 feito na worktree `D:/sz-admin-20261203`.
 
+A coordenação iniciou uma revisão adicional em 04/12/2026, na worktree
+`C:/Users/tocha/projects/sistema-zero-fase1-20261129`, sobre a staging remota atualizada.
+O relatório [revisao-2026-12-04.md](./revisao-2026-12-04.md) registra 17 grupos de achados,
+correções, provas e condições de integração. Ele prevalece sobre os comportamentos anteriores
+descritos nos lotes abaixo, preservados como histórico da entrega original.
+
+Na revisão, publicação e qualificação tornaram-se atômicas; filas protegidas passaram a usar
+autoridade atual por caso; indicadores usam fatos e populações qualificados; capacidade semanal
+é histórica; Professor registra só as próprias horas; perguntas têm paginação; e cursos
+parentais existentes entram nas trilhas da Família por referência. Helpdesk usa também as
+migrations oficiais 0027/0028. A aceitação do commit composto depende dos gates remotos.
+
+Diretriz adicional reafirmada pela direção: a Jornada tem autoria única para Kids, Família e
+Escola. O desenho e os bloqueios estruturais estão em
+[jornada-compartilhada.md](./jornada-compartilhada.md). Essa unificação ainda não é uma entrega
+dos Lotes 0–16; as configurações atuais separadas não devem virar três cópias de cursos/vídeos.
+
 ## O que o admin passa a responder
 
 | Pergunta | Onde |
@@ -30,15 +47,15 @@ feito na worktree `D:/sz-admin-20261203`.
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | publicado |
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | publicado |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | publicado |
-| 9 | Trilhas editoriais por referência | members, admin | pendente |
+| 9 | Trilhas editoriais por referência | members, admin | publicado |
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
-| 11 | Aba Saúde do curso | members, admin | pendente |
-| 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | pendente |
-| 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | pendente |
-| 14 | Revisão da semana | helpdesk, admin | pendente |
-| 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | pendente |
-| 16 | Papel Professor | core, auth, gateway, members, admin | pendente |
-| final | Revisão completa, CI, documentação e entrega | todos | pendente |
+| 11 | Aba Saúde do curso | members, admin | publicado |
+| 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | publicado |
+| 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | publicado |
+| 14 | Revisão da semana | helpdesk, admin | publicado |
+| 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | publicado |
+| 16 | Papel Professor | core, auth, gateway, members, payments, admin | publicado |
+| final | Revisão completa, CI, documentação e entrega | todos | revisões realizadas; aceite remoto em GitHub Actions |
 
 ## Arquivos comuns e migrations
 
@@ -54,10 +71,10 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
-| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
-| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10); próximos livres a partir de 0238 (Lote 11) |
-| Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
-| Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
+| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13), 0025_weekly_review (Lote 14), 0026_team_hours (Lote 15) |
+| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
+| Auth | 0051 | 0052_professor_role (Lote 16) |
+| Payments | 0036_sleepy_shiva | 0037_business_metrics (Lote 12) |
 
 Regras:
 - antes de cada `db:generate`, fazer `git fetch` e conferir o journal remoto;
@@ -539,3 +556,547 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (`tests/db/lesson-questions.test.ts`) e os tipos do Members, do
 member-shell, do gateway e do admin.
+
+### Lote 11: Saúde do curso
+
+O que entrou:
+- Core `@sistemazero/core/course-health`:
+  - o contrato da Saúde (por aula e do curso);
+  - o piso de 10 pessoas (o número vem `null`, a razão só com os dois números à mostra);
+  - "O que olhar primeiro", com regras simples sobre os números que aparecem, no máximo três:
+    - a maior queda de uma aula para a seguinte, de 15 pontos ou mais;
+    - a aula com mais dúvidas, com o minuto mais citado;
+    - o material que menos de 30% de quem concluiu baixa;
+    - a volta depois de 30 dias abaixo de 20%.
+- Members, migration `0238_lesson_material_downloads`: quem baixou cada material de cada aula
+  (primeiro e último download e quantas vezes).
+  - A gravação acontece no registro do download, depois das conferências. Todo material de bloco
+    de materiais passa por ele (o member-shell manda o item em todo download).
+  - A purga dos dados da pessoa apaga essas linhas.
+  - Uma falha na contagem fica registrada e o download segue.
+- Leitura `GET /members/admin/course-health/:id` (equipe), com:
+  - quem chegou (abriu ou concluiu) e quem terminou cada aula;
+  - quem começou e quem terminou o curso;
+  - a volta depois de 30 dias (da primeira aula concluída até a última atividade no curso; quem
+    nunca concluiu uma aula fica fora da base);
+  - as dúvidas por aula em 180 dias, com o minuto mais citado;
+  - quem baixou o material.
+- Admin: o editor do curso ganhou as abas Habilidades (a marcação das seis habilidades no curso,
+  a mesma leitura do Mapa) e Saúde, ao lado de Estrutura, Projetos e Benefícios.
+  - `?aba=saude` abre direto a aba.
+  - `/admin/membros/analises` redireciona para a lista de cursos, e a aba "Análises" saiu de
+    Cursos e trilhas.
+
+Limite: a contagem de quem baixou o material começa com esta entrega (não há histórico antes).
+
+Revisão (`code-review` high): 5 achados importantes e 5 menores, todos corrigidos.
+- O material opcional não chegava ao registro (a tela só mandava o item quando ele era obrigatório). Agora todo material do bloco leva o item, e o servidor decide pela estrutura da aula se ele conta para concluir a parte.
+- Apagar a conta apaga também quem baixou cada material (a purga dos dados da pessoa ganhou a tabela nova, com prova no SQL real).
+- Bloco de materiais apagado (arquivado) deixa de contar como material da aula.
+- A contagem acontece depois de todas as conferências: download recusado não conta.
+- O material compara com quem concluiu a aula desde que a contagem começou (não com todas as conclusões de antes), e o caso de quase ninguém baixar (menos de 10 com base grande) também aparece.
+- A volta depois de 30 dias parte da primeira conclusão, que nunca é sobrescrita.
+- A aba Habilidades mostra carregando e o aviso de falha.
+- O comentário do editor não promete mais que Análises abre a Saúde.
+- O minuto mais citado vira faixa de tempo ("entre 3:00 e 3:59").
+
+Provas na máquina:
+- Core: `course-health.test.ts` 4/4 e typecheck limpo.
+- Members:
+  - `tests/lesson-questions-routes.test.ts` 3/3;
+  - `tests/unit/record-material-download-count.test.ts` 2/2.
+- Gateway: `editorial-routes-config` 6/6.
+- member-shell: `materials-block` 12/12.
+- Admin: `course-health-ui` 3/3, `course-editor-new-module` 1/1, `lesson-publish-navigation`
+  2/2, `nav` 18/18.
+
+Ficam com o CI: SQL real (`tests/db/course-health.test.ts` e `tests/db/user-data-purge.test.ts`) e
+os tipos do Members, do member-shell, do gateway e do admin.
+
+### Lote 12: Leituras de negócio
+
+O que entrou:
+- Core `@sistemazero/core/business-metrics`:
+  - motivos de saída e rótulos da origem do cancelamento;
+  - contratos das contas de teste, da leitura de negócio e da conversão por origem.
+- Payments, migration `0037_business_metrics` com duas tabelas:
+  - `metrics_exclusions`: as contas de teste, pela conta ou pelo e-mail, com o motivo, quem
+    marcou e quem desmarcou;
+  - `subscription_exit_reasons`: o motivo escolhido pela família ao cancelar. Fica fora do
+    registro do cancelamento, que tem regras próprias.
+- Leitura `GET /payments/admin/stats/business`. Toda conta exclui as contas de teste, e ela traz:
+  - famílias ativas por oferta e periodicidade, com o equivalente mensal (valor ÷ meses);
+  - os planos da família pagos à vista nos últimos 12 meses (valor ÷ 12 por mês);
+  - coorte por mês de entrada, contando só quem pagou o primeiro ciclo (12 meses);
+  - saídas no período por origem (a auditoria que o Payments já grava, sem os registros
+    desfeitos ou substituídos) e por motivo;
+  - cobranças recusadas, expiradas e devolvidas, e os casos de regularização abertos;
+  - compra avulsa (por oferta) que virou assinatura em até 180 dias, e quantas usaram crédito.
+- Contas de teste: `/payments/admin/metrics-exclusions`. A equipe lê; a administração marca e
+  desmarca com a própria sessão.
+- O cancelamento pela conta (`DELETE /payments/my/subscriptions/:id`) aceita, se a família
+  quiser, o motivo:
+  - o motivo vem num corpo opcional, de uma lista fechada;
+  - ele é gravado antes do cancelamento, só para a assinatura da própria pessoa;
+  - o cancelamento segue o mesmo caminho.
+- Funil: `POST /api/internal/campaign-conversion`. São as visitas e as compras por origem (fonte
+  e campanha), na régua do painel do funil:
+  - conta as sessões de produção que começaram no período;
+  - conta a compra feita em até 7 dias;
+  - as compras dos e-mails de teste não contam;
+  - o total cobre o período inteiro;
+  - sem visita registrada, `available` volta falso.
+- Gateway: `business-metrics-routes.ts`.
+  - Payments com JWT: a equipe lê, a administração marca.
+  - A conversão do funil aceita só a assinatura do BFF do admin (`admin-bff`).
+- Admin:
+  - `server/business-metrics.ts`: a leitura de negócio com os nomes das ofertas, e as ofertas
+    pagas à vista do plano da família vindas do catálogo;
+  - a conversão pela chamada assinada, que leva os e-mails de teste;
+  - BFF em `/api/admin/business/*`, com período na URL. A rota da conversão confere a sessão
+    da equipe, porque a chamada assinada não leva o login.
+  - A marcação "Conta de teste" fica no detalhe da assinatura (pela conta e pelo e-mail de quem
+    paga) e na ficha da família (cada responsável, pela conta e pelo e-mail).
+- Família: o diálogo de cancelamento da Conta (Compras) ganhou "Quer contar por que está saindo?
+  (opcional)". O member-shell repassa `{ reason }` ao Payments.
+
+Limites:
+- A parceria familiar não está publicada, então não aparece.
+- As origens do Referrals (Origem das vendas) seguem com o relatório próprio, sem excluir contas
+  de teste.
+
+Revisão (`code-review` high): 4 achados importantes e 5 menores, todos corrigidos.
+- A rota das visitas por origem revalida a sessão da equipe (token não vencido, uma renovação, mesma origem), em vez da leitura da sessão que tolera token vencido.
+- O motivo da saída agora é enviado: o Família ganhou a escolha opcional no diálogo de cancelamento, e o member-shell repassa o motivo.
+- O motivo é gravado só depois que o pedido de cancelamento foi aceito (concluído ou aguardando a operadora), e só conta quando quem cancelou foi a família.
+- A conta de teste marcada no detalhe da assinatura vai pela conta e pelo e-mail: a visão da equipe no Payments passou a trazer o e-mail de quem paga (a do consumidor continua sem).
+- Sem a lista das contas de teste, a conversão por origem não sai; sem o catálogo, a leitura de negócio sai marcada como parcial.
+- Na ficha da família, cada responsável tem a própria marcação.
+- "Famílias" por plano conta contas distintas, e o equivalente mensal arredonda no fim.
+- O serviço do Payments depende da porta (`domain/ports/business-metrics.port.ts`), não do adaptador.
+
+Provas na máquina:
+- Payments:
+  - `tests/unit/business-metrics.test.ts` 5/5;
+  - `tests/integration/http-server.test.ts` 94/94;
+  - typecheck limpo.
+- Funil: `tests/integration/campaign-conversion.test.ts` 2/2.
+- Gateway: `business-metrics-routes-config` 2/2, `role-lists` 2/2.
+- Admin: `business-bff` 6/6, `test-account-toggle` 3/3, `familias-ui` 3/3.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`payments/tests/db/business-metrics.test.ts`) e os tipos do funil, do
+gateway, do member-shell, do Família e do admin.
+
+### Lote 13: Indicadores
+
+O que entrou:
+- Core:
+  - `@sistemazero/core/learning-indicators`: o contrato estrito das leituras de aprendizagem, o
+    piso de 10 pessoas e os rótulos das etapas das atividades;
+  - em `team-operations`, a cotação do dólar da equipe (centavos de real por US$ 1, de R$ 1 a
+    R$ 50) e a conversão de micro-US$ em reais.
+- Members, `GET /members/admin/indicators/learning` (sessão própria da equipe, como a
+  Publicação), com período de até 366 dias:
+  - ativação dos pais em 7 dias. Pai novo é o adulto cujo primeiro acesso a curso da Família
+    (`granted_at`, sem os revogados) começou no período e já passou dos 7 dias. Ele começou se
+    abriu ou concluiu uma aula de curso da Família nesses 7 dias. A taxa é do grupo e aparece com
+    10 pais novos;
+  - minutos de uso da área da criança nas 8 semanas mais recentes. A semana com menos de 10
+    crianças ativas não mostra nem as crianças nem os minutos;
+  - crianças por nível da Jornada e tentativas das atividades por etapa;
+  - nota média dos cursos com 10 avaliações ou mais;
+  - em cada curso com 10 alunos ou mais, a aula com a maior queda. Aula com menos de 10
+    conclusões entra pelo teto e a queda vem como mínimo garantido ("pelo menos");
+  - os assuntos da triagem das dúvidas com mais perguntas no período.
+- Contas de teste fora de todas as leituras:
+  - a lista vai pelo BFF em `excludeAccountIds`;
+  - as marcadas só pelo e-mail são procuradas no Auth;
+  - nas tabelas por pessoa (aula, nota, dúvida), os perfis de criança da conta de teste também
+    saem, pelos elos perfil → conta que o Members já guarda;
+  - sem conferir a lista inteira (ou com mais de 200 contas), a leitura não sai.
+- Helpdesk, migration `0024_team_settings`: a configuração da equipe (uma linha) com a cotação
+  do dólar. `GET /helpdesk/team/settings` para a equipe e `PUT` para a administração. O Gateway
+  ganhou as duas rotas em `team-operations-routes.ts` e a leitura do Members em
+  `editorial-routes.ts`.
+- Admin:
+  - Equipe e filas ganhou o bloco "Cotação do dólar";
+  - BFF `/api/admin/indicators/learning` e `/api/team/settings`;
+  - menu "Indicadores" no grupo do dia a dia;
+  - tela `/admin/indicadores` em três abas, cada cartão uma pergunta com a resposta, a
+    referência, o estado escrito, a lista que forma o número e "Como ler".
+- As abas da tela:
+  - Negócio: famílias ativas e receita mensal equivalente por plano, coorte (gráfico com tabela),
+    saídas por motivo e por quem cancelou, cobranças, avulso que vira assinatura e compras por
+    origem. Avisa quando o catálogo não respondeu e quantas contas de teste ficaram fora;
+  - Aprendizagem: ativação contra 60%, uso semanal (gráfico com tabela), níveis da Jornada
+    (gráfico com tabela), etapas das atividades, notas, maior queda (com link para a aba Saúde do
+    curso) e assuntos das dúvidas;
+  - Operação: itens esperando e vencidos por fila da Caixa, contra zero vencidos, e o custo de IA
+    por família no mês até hoje contra R$ 6 e contra a receita por família (zero prejuízo).
+- O custo de IA por família:
+  - conta só o que a chave do Sistema Zero pagou no Estúdio, sem o uso da equipe;
+  - converte pela cotação de Equipe e filas e divide pelas famílias ativas;
+  - sem cotação, mostra só o valor em dólar e manda configurar;
+  - sem a leitura de custos do Estúdio, diz que não há dado em vez de mostrar zero.
+- Gráficos em Recharts no padrão do dataviz: uma série, um eixo, ponta arredondada, dica ao
+  passar o mouse e a tabela com os mesmos números logo abaixo.
+
+Limites:
+- Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora do custo por
+  família.
+- O cartão das horas da equipe entra no Lote 15.
+- A ativação dos pais lê os direitos antigos (`entitlements`). Os acessos novos por fonte (P1-03)
+  entram quando os adultos migrarem.
+
+Revisão (`code-review` high): 6 achados importantes e 3 menores, todos corrigidos.
+- A taxa de ativação não some quando menos de 10 pais começaram: ela é do grupo e aparece com
+  10 pais novos.
+- Quem entrou há menos de 7 dias fica fora da conta até completar os 7 dias.
+- As contas de teste saem também das conclusões por aula, de quem começou cada curso, das notas
+  e dos assuntos das dúvidas, com os perfis de criança delas.
+- As contas de teste marcadas só pelo e-mail são procuradas no Auth.
+- O primeiro acesso usa `granted_at` e deixa de fora o acesso revogado.
+- A maior queda aparece mesmo quando a aula seguinte tem menos de 10 conclusões ("pelo menos",
+  arredondado para baixo).
+- Mais de 200 contas de teste recusa a leitura em vez de cortar a lista calada.
+- Sem a leitura de custos do Estúdio, o cartão diz que não há dado.
+- A linha dos assuntos usa o id do grupo.
+
+Provas na máquina:
+- Members:
+  - `lesson-questions-routes` 4/4;
+  - `learning-indicators` 2/2.
+- Helpdesk: `integration/team.test.ts` 16/16.
+- Gateway: `editorial-routes-config` 7/7, `team-operations-routes-config` 2/2.
+- Admin:
+  - `indicators-logic` 9/9, `indicators-bff` 6/6, `indicadores-ui` 6/6;
+  - `equipe-client` 10/10, `team-bff` 9/9, `nav` 18/18.
+- Core:
+  - `learning-indicators` 2/2, `team-operations` 18/18;
+  - typecheck limpo.
+
+Ficam com o CI: SQL real (`members/tests/db/learning-indicators.test.ts`,
+`helpdesk/tests/integration/drizzle-team.repository.test.ts`) e os tipos do Members, do Helpdesk,
+do Gateway e do admin.
+
+### Lote 14: Revisão da semana
+
+O que entrou:
+- Core, em `team-operations`:
+  - a semana é a segunda-feira de São Paulo (`weekStartOf`, `isWeekStart`, `shiftWeek`);
+  - os contratos dos sinais congelados, dos combinados (em aberto, feito, cancelado) e dos
+    aprendizados, e a visão da semana.
+- Em `learning-indicators`, o total de perguntas feitas nas aulas no período (`questionsAsked`),
+  na mesma régua da triagem do Lote 10, sem as contas de teste. O cartão de assuntos dos
+  Indicadores mostra o total.
+- Helpdesk, migration `0025_weekly_review` com três tabelas:
+  - `weekly_reviews`: nasce só quando a semana fecha, com os sinais congelados, quem fechou e
+    quando;
+  - `weekly_agreements`;
+  - `weekly_learnings`.
+  - O banco recusa semana que não começa na segunda.
+- Rotas `/helpdesk/team/weekly-reviews/:week` (ler, combinados, aprendizados, fechar) e
+  `/helpdesk/team/weekly-agreements/:id` (mudar a situação), todas para a equipe. O Gateway ganhou
+  as cinco em `team-operations-routes.ts`, com auditoria nas escritas.
+- Regras da semana:
+  - semana que não começou não abre;
+  - a semana só fecha depois que termina (a partir da segunda seguinte), uma vez só;
+  - fechada, não recebe combinados nem aprendizados. Fechar e registrar um item da mesma semana
+    passam pela mesma trava no banco, então um não atravessa o outro;
+  - quem cuida do combinado precisa estar no cadastro da equipe, ativo (o nome gravado é o do
+    cadastro);
+  - os combinados em aberto de semanas anteriores seguem nas semanas seguintes até serem feitos
+    ou cancelados (até 100, com aviso quando há mais);
+  - até 200 combinados e 200 aprendizados por semana.
+- Admin, BFF:
+  - `/api/admin/weekly-review/[week]` (a semana) e `/signals` (os sinais);
+  - combinados, aprendizados, fechar e mudar a situação.
+  - Os sinais são lidos pelo próprio BFF das leituras que já existem, e a tela nunca manda
+    números. Ficam congelados ao fechar.
+- Os sinais da semana:
+  - famílias ativas, receita mensal equivalente, saídas e casos de regularização;
+  - pais que começaram em 7 dias (30 dias), minutos das crianças e perguntas nas aulas;
+  - itens esperando e vencidos na Caixa (sempre sem os casos protegidos, para o número não mudar
+    com quem fecha);
+  - custo de IA por família e os assuntos das dúvidas da semana.
+  - Leitura que falha ou vem pela metade (Caixa com fonte fora, catálogo sem resposta) deixa o
+    sinal sem número e entra na frase "Não deu para ler".
+- Tela `/admin/revisao` e o item "Revisão da semana" no menu:
+  - semana à escolha, a partir da semana atual do servidor;
+  - sinais com a semana anterior fechada e "o que mudou" escrito ("Subiu 2, pior"). Com a semana
+    em andamento, o que soma ao longo dela fica "Semana em andamento";
+  - assuntos das dúvidas, combinados com formulário e "Feito", "Cancelar", "Reabrir", e os
+    aprendizados;
+  - "Fechar a semana" com confirmação, só nas semanas que já terminaram;
+  - aviso, na semana atual, quando a semana passada ainda não foi fechada.
+  - Registrar um combinado recarrega só a semana, sem ler os sinais de novo.
+
+Limites:
+- As horas da equipe entram nos sinais no Lote 15.
+- Os itens da Caixa e o custo de IA congelados são os do momento em que a semana foi fechada.
+
+Revisão (`code-review` high): 6 achados importantes e 4 menores, todos corrigidos.
+- Caixa com fonte fora do ar ou catálogo sem resposta não congelam número baixo: o sinal fica sem
+  número e a leitura entra em "Não deu para ler".
+- As filas são lidas sempre sem os casos protegidos, seja quem for que fecha.
+- "Perguntas na semana" é o total da semana, não a soma dos 10 assuntos maiores.
+- A semana só fecha depois que termina, e a tela só mostra "Fechar a semana" nelas.
+- Com a semana em andamento, saídas, minutos, perguntas e horas não se comparam com a semana
+  inteira anterior.
+- Fechar e registrar um item passam pela mesma trava no banco.
+- A taxa compara em pontos inteiros (60% e 60% são "Igual").
+- A lista de semanas parte da semana atual do servidor.
+- Os sinais carregam à parte e as contas de teste são conferidas uma vez por leitura.
+- Lista de combinados que seguem com aviso quando corta; teto de itens por semana.
+
+Junto, o SQL real das leituras de negócio do Payments (Lote 12) passou a usar um banco só dele
+(`openIsolatedPeriodDatabase`): no CI o banco é compartilhado com as outras baterias, e as contas
+pegavam as assinaturas delas.
+
+Provas na máquina:
+- Helpdesk:
+  - `integration/weekly-review.test.ts` 3/3;
+  - `integration/team.test.ts` 16/16.
+- Gateway: `team-operations-routes-config` 2/2.
+- Members: `lesson-questions-routes` 4/4.
+- Admin:
+  - `weekly-review-logic` 5/5, `weekly-review-bff` 6/6, `revisao-ui` 3/3;
+  - `indicators-bff` 6/6, `indicadores-ui` 6/6, `nav` 18/18.
+- Core:
+  - `team-operations` 19/19, `learning-indicators` 2/2;
+  - typecheck limpo.
+- Payments: typecheck limpo.
+
+Ficam com o CI: SQL real (Helpdesk `drizzle-team.repository`, Members `learning-indicators`,
+Payments `business-metrics`) e os tipos do Helpdesk, do Gateway, do Members e do admin.
+
+### Lote 15: Horas da equipe
+
+O que entrou:
+- Core, em `team-operations`:
+  - as frentes das horas (Caixa e atendimento, Conteúdo e publicação, Gravação e produção,
+    Famílias e vendas, Gestão e revisão, Outros);
+  - a capacidade da proposta (56 h) e o limite de 80%;
+  - a regra do reforço (`reinforcementState`): duas semanas seguidas acima de 80% da capacidade
+    pedem reforço, uma é atenção. Contam as semanas encerradas e a semana em curso só quando já
+    passou do limite;
+  - os contratos das horas, com uma casa decimal, frente uma vez só e até 80 h na semana (somadas
+    em décimos).
+- Helpdesk, migration `0026_team_hours`:
+  - `team_hours`: pessoa, semana (segunda-feira), frente e décimos de hora;
+  - a capacidade continua em `team_members` (horas planejadas de quem está ativo; Helena 24,
+    Júlio 24, Vivianne 8 e reserva à parte).
+- Rotas:
+  - `GET /helpdesk/team/hours?week=`: as 8 semanas até a pedida, com o total, se houve registro
+    e a capacidade; as horas de cada pessoa na semana; as de quem lê; se a pessoa pode registrar;
+    e o estado do reforço;
+  - `PUT /helpdesk/team/hours/:week`: troca as horas da própria pessoa na semana (da atual até 8
+    semanas atrás), com uma trava por pessoa e semana.
+  - Só quem está no cadastro da equipe, ativo, registra. O Gateway ganhou as duas rotas.
+- Admin:
+  - BFF `/api/team/hours` e `/api/team/hours/[week]`;
+  - no Hoje, "Semana em horas": o total da semana contra o limite, o estado escrito e o formulário
+    "Minhas horas" com a semana à vista. Quem não está no cadastro vê o aviso e o formulário
+    apagado; se a semana virar com a página aberta, ela recarrega antes de salvar;
+  - na Operação dos Indicadores, "A equipe está dentro das horas?": as 8 semanas em gráfico com
+    tabela ("Sem registro" onde ninguém registrou), contra 80% da capacidade, com "Pede ação
+    agora" no reforço;
+  - na Revisão da semana, o sinal "Horas da equipe na semana". Semana sem nenhum registro fica sem
+    número e entra em "Não deu para ler".
+
+Limites:
+- A capacidade é a do cadastro de hoje: o cadastro não guarda histórico, então mudar a equipe muda
+  o limite das semanas passadas no gráfico. A tela diz isso no "Como ler".
+
+Revisão (`code-review` high): 1 achado importante e 8 menores, todos corrigidos.
+- Semana sem registro de horas não congela "0 h" na Revisão: fica sem número.
+- A soma das 80 h é feita em décimos (sem a sobra do ponto flutuante).
+- O texto diz que a capacidade é a do cadastro de hoje.
+- O limite mostra a capacidade usada (a da proposta quando o cadastro está vazio).
+- Duas gravações da mesma pessoa na mesma semana passam uma de cada vez.
+- A semana que virou com a página aberta recarrega antes de salvar, e o formulário mostra a
+  semana.
+- Quem não está no cadastro vê o aviso antes de preencher.
+- O teto das horas nos sinais da Revisão subiu (equipe maior não trava o fechamento).
+- O reforço tem selo próprio na Operação ("Pede ação agora").
+
+Provas na máquina:
+- Helpdesk: `integration/team-hours.test.ts` 3/3, `weekly-review` 3/3, `team` 16/16.
+- Gateway: `team-operations-routes-config` 2/2.
+- Admin:
+  - `team-hours` 3/3, `hoje` 6/6, `team-bff` 10/10;
+  - `weekly-review-bff` 6/6, `revisao-ui` 3/3, `weekly-review-logic` 5/5, `indicadores-ui` 6/6.
+- Core:
+  - `team-operations` 20/20;
+  - typecheck limpo.
+
+Ficam com o CI: SQL real (Helpdesk `drizzle-team.repository`) e os tipos do Helpdesk, do Gateway e
+do admin.
+
+### Lote 16: Papel Professor
+
+O professor é quem faz o conteúdo do Sistema Zero (não o professor de uma escola, que continua no
+vínculo com a instituição). Ele entra no admin com o menu reduzido e trabalha só nos cursos em que
+é autor ou revisor.
+
+O que entrou:
+- Core:
+  - `professor` em `USER_ROLES`, fora de `TEAM_ROLES`;
+  - a lista nova `TEACHING_ROLES` (equipe e professor) e `isTeachingRole`;
+  - os contratos da lista só de nomes e de "Meus cursos";
+  - o campo `scope` na leitura de aprendizagem (`tudo` ou `meus_cursos`, com padrão `tudo` para
+    o deploy fora de ordem não quebrar);
+  - os ids das contas de teste.
+- Auth:
+  - migration `0052_professor_role` (`ALTER TYPE auth.user_role ADD VALUE 'professor'`). A
+    administração já cria e edita a conta de professor pelas regras de hoje;
+  - `GET /auth/admin/teaching-people`: só nome e papel da equipe e dos professores ativos, sem
+    e-mail nem outro dado da conta, para a equipe escolher autor e revisor;
+  - o token do aluno do Kids continua só com os papéis da equipe (o professor vira cliente lá).
+- Gateway: o professor alcança só a esteira da Publicação (ler, mudar e conferir), quem faz e
+  quem revisa (ler), a triagem das dúvidas, a Saúde do curso, os indicadores de aprendizagem,
+  "Meus cursos" e os ids das contas de teste. Criar item, escolher autoria, trilhas, cursos,
+  rascunhos, contas, cobrança, famílias, filas e a Revisão da semana seguem com a equipe (teste
+  de configuração confere a lista).
+- Members, o alcance do professor (`TeachingScope`, pelos papéis de `content_roles`):
+  - só a equipe vê todos os cursos; qualquer outro papel fica nos cursos em que trabalha;
+  - a esteira e as aulas com dúvidas são filtradas pelos cursos dele na consulta, antes do teto
+    da lista;
+  - item, aula, grupo e Saúde de outro curso são recusados (o item, como se não existisse);
+  - no item, o professor muda a etapa (menos publicar), o prazo e a nota. Quem faz, quem revisa,
+    o conteúdo ligado, o título e o público seguem com a equipe, e a revisão por outra pessoa não
+    muda de mãos;
+  - nos indicadores, ele lê só as notas, as quedas e as dúvidas dos cursos dele; os números da
+    plataforma inteira vêm vazios;
+  - `GET /members/admin/teaching/courses`: os cursos em que a pessoa é autora ou revisora.
+- Payments: `GET /payments/admin/metrics-exclusions/account-ids` devolve só os ids das contas de
+  teste, para a leitura do professor deixá-las de fora sem ver a lista inteira (e-mails e
+  motivos).
+- Admin:
+  - o professor entra no painel (`ADMIN_ROLES`), com o rótulo "Professor";
+  - as rotas da equipe no BFF passam a exigir `isTeamRole`: contas em lote, fatos da Caixa,
+    Revisão da semana e as do ao vivo. As que já exigiam a sessão da administração continuam;
+  - o menu do professor: Hoje, Caixa (as dúvidas das aulas dele), Indicadores (só Aprendizagem),
+    Publicação e Cursos e trilhas (Meus cursos). O resto do painel é fechado por lista de
+    permitidos no proxy (`teachingMayOpen`);
+  - o Hoje da professora: as dúvidas abertas das aulas dela (com o atalho para a triagem), o que
+    espera por ela na Publicação (o que ela faz e o que ela revisa, pelo prazo) e os cursos;
+  - Meus cursos: os cursos com o papel em cada um e a Saúde ao abrir;
+  - a Caixa do professor lê só as dúvidas, sem as outras filas nem a configuração da equipe;
+  - na Publicação ele não cria item, não carrega a lista de pessoas, não publica, não abre o
+    editor de cursos e salva só etapa, prazo e nota. Nas Dúvidas, sem as abas da Caixa e sem
+    Recados;
+  - a Publicação da equipe escolhe autor e revisor entre a equipe e os professores (a lista só de
+    nomes do Auth).
+- `core/CLAUDE.md` e `auth/CLAUDE.md` explicam o professor de conteúdo.
+
+Limites:
+- Bibliotecas, Jornada e Como fazer ainda não abrem para o professor: as leituras deles são da
+  equipe e não têm o recorte por curso.
+- Editar o rascunho da aula e subir mídia continuam com a administração, como hoje para a equipe.
+- Na leitura de aprendizagem do professor, as contas de teste marcadas só pelo e-mail podem
+  entrar (procurar o e-mail no Auth é da equipe). A tela avisa.
+
+Revisão (`code-review` high): 3 achados importantes e 6 menores, todos corrigidos.
+- O professor não muda quem faz, quem revisa, o conteúdo ligado, o título nem publica pelo item.
+- A leitura de aprendizagem do professor deixa as contas de teste de fora pelos ids.
+- As listas da esteira e das dúvidas filtram pelos cursos dele antes do teto.
+- `lessonId` fora do padrão de UUID não vai ao banco.
+- O alcance é fechado por padrão: só a equipe vê todos os cursos.
+- Abas e links para telas da equipe somem para o professor.
+- O item não é lido duas vezes, e a equipe nem paga a leitura do alcance.
+- `scope` com padrão para o deploy fora de ordem.
+- Os CLAUDE.md do Core e do Auth atualizados.
+
+Provas na máquina:
+- Core:
+  - `identity` 2/2, `learning-indicators` 2/2;
+  - typecheck limpo.
+- Auth: `http-server` (teaching-people) 1/1, `user-role-core` 1/1, `token-issuer` 8/8.
+- Gateway: `editorial-routes-config` 8/8, `business-metrics-routes-config`, `role-lists` 2/2.
+- Members: `editorial-routes` 7/7, `lesson-questions-routes` 5/5.
+- Payments:
+  - `business-metrics` 5/5;
+  - typecheck limpo.
+- Admin:
+  - `nav` 20/20, `teaching` 2/2, `professor-ui` 3/3;
+  - `caixa-server` 9/9, `publicacao-ui` 7/7, `indicadores-ui` 7/7, `indicators-bff` 7/7, `hoje` 6/6.
+
+Ficam com o CI: SQL real (Members `editorial.repository` e `learning-indicators`, com "Meus
+cursos" e o filtro por curso) e os tipos do Auth, Members, Gateway e admin.
+
+### Revisão completa e entrega
+
+Duas revisões sobre os 23 commits da frente (`c815541df` a `f1900eafd`):
+- `code-review` em `xhigh`: 7 achados importantes e 4 menores, todos corrigidos;
+- uma revisão de segurança independente do papel Professor e dos casos protegidos: nada crítico
+  nem alto, e os três achados baixos foram tratados (dois corrigidos, um registrado como limite).
+
+O que mudou:
+- O material opcional da aula volta a baixar sem passar pelo registro. Só o material obrigatório
+  leva o item, então a contagem da Saúde também fica só nos obrigatórios.
+- A trava da Publicação, ao pôr uma aula ou um curso no ar, exige o item do próprio conteúdo e o
+  que já está em qualificação. A explicação ou correção que nasceu das dúvidas e ainda está no
+  começo não impede uma aula pronta de voltar ao ar.
+- A conta sem família (anterior às famílias) volta a receber acesso manual, na tela da conta em
+  Famílias.
+- "Famílias ativas" conta cada família uma vez só: o Payments manda o número único, somando
+  assinaturas e planos pagos à vista. Ele alimenta o cartão, o custo por família e a Revisão da
+  semana.
+- Quem saiu do cadastro da equipe não recebe mais item da Caixa (dono, substituto, cobertura ou
+  passagem): o item cai no próximo da régua.
+- A busca de famílias não perde mais o titular que também é membro de outra família da mesma
+  página.
+- O cartão de compras por origem diz o período que leu (o funil lê até 92 dias).
+- A conversão tira também as contas de teste marcadas só pela conta, pelo e-mail delas. Lista
+  maior que o funil aceita recusa em vez de cortar.
+- "Desmarcar" a conta de teste tira todas as marcações da conta (pela conta e pelo e-mail).
+- O chip da Caixa não engole a contagem nova depois de uma ação.
+- A passagem ("Passar para") fica guardada por um ano, não por 90 dias.
+- Segurança, casos protegidos: quem foi afastado de um caso protegido não consulta com quem ele
+  está, não passa, não desfaz e não recebe a passagem.
+- Segurança, professor: a lista de contas a tirar da leitura de aprendizagem não é dele. O Members
+  a ignora na leitura do professor (comparar leituras com e sem uma conta diria o que ela fez), e
+  a rota só de ids das contas de teste saiu.
+- Tipos: a rota só de nomes do Auth devolve o papel da página filtrada.
+
+Limites registrados na entrega original (`203d3ef07`):
+- Esta frente entrega a API e o admin. O consumo no app da família fica com a frente Família:
+  - a vitrine de trilhas;
+  - a pergunta com o minuto no caminho do Kids.
+- A parceria familiar não está publicada; as visitas do funil e os planos de 12 meses aparecem
+  conforme os dados existirem.
+- As origens do Referrals (Origem das vendas) seguem sem tirar as contas de teste.
+- Resolvido em R04: a Saúde lê os fatos nativos de material obrigatório, no mesmo grupo de
+  concluintes. O início global da coleta é desconhecido, não a data do Lote 11.
+- A ativação dos pais lê os direitos antigos (`entitlements`); os acessos por fonte (P1-03) entram
+  quando os adultos migrarem.
+- Os créditos do Pensa e do Mural não têm custo em dólar registrado e ficam fora do custo por
+  família.
+- Resolvido em R09: capacidade semanal imutável e completude; passado sem prova fica desconhecido.
+- O professor:
+  - ainda não abre Bibliotecas, Jornada e Como fazer;
+  - não edita rascunho nem sobe mídia;
+  - na leitura dele, as contas de teste da equipe podem entrar.
+- Resolvido em R02: dono/substituto protegido exige administração atual. A decisão por caso
+  também verifica afastamentos; configuração global não concede acesso individual.
+
+Provas desta etapa, na máquina:
+- Members:
+  - `editorial-service` 11/11;
+  - `editorial-routes` 7/7, `lesson-questions-routes` 5/5.
+- Helpdesk: `team` 17/17.
+- member-shell: `materials-block` 12/12.
+- Payments: `business-metrics` 5/5.
+- Gateway: `business-metrics-routes-config` e `editorial-routes-config` 10/10.
+- Admin:
+  - `caixa-server` 10/10, `business-bff` 7/7, `test-account-toggle` 3/3;
+  - `indicadores-ui` 7/7, `indicators-bff` 6/6, `indicators-logic` 9/9.
+- Core:
+  - `team-operations` 20/20;
+  - typecheck limpo.
+- Payments: typecheck limpo.
+
+Com o CI: tipos de todos os pacotes, as suítes inteiras, SQL real (inclusive
+`payments/tests/db/business-metrics` com as famílias únicas) e os testes de navegador.

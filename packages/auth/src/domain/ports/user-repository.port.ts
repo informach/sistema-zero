@@ -5,6 +5,8 @@ import type { UserStatus } from '../user/user.status'
 /** Filtros da listagem admin (paginada). `q` casa em e-mail/nome (case-insensitive). */
 export interface ListUsersFilter {
   q?: string
+  /** E-mail normalizado, por igualdade antes da paginação. */
+  email?: string
   role?: UserRole
   status?: UserStatus
   /** Origem do cadastro (funnel/web/mobile/admin) — match exato. */

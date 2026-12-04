@@ -191,7 +191,8 @@ describe('moderação', () => {
             headers: studentHeaders(targetAuthor, {
               'x-auth-kids-context': 'student',
               'x-auth-account-id': accountId,
-              'x-auth-user-name': 'Nina',
+              // A sessão de perfil leva o nome da criança em `x-auth-profile-name` (claim pfl).
+              'x-auth-profile-name': 'Nina',
             }),
             body: { body: 'Minha resposta completa', replyToId: replyId },
           }),

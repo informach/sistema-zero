@@ -3,7 +3,7 @@ import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
 import { paymentsOfEmails, whatHappened } from '@/lib/family-facts'
 import type { Paginated, PaymentView } from '@/lib/types'
-import { isAdminRole } from '@/lib/types'
+import { isTeamRole } from '@/lib/types'
 import { getFamily, getFamilyOfUser, searchFamilies } from '@/server/families'
 import { listPayments } from '@/server/payments'
 import { getSession } from '@/server/session'
@@ -20,7 +20,7 @@ const HEADERS = { 'cache-control': 'private, no-store' }
  */
 export async function GET(request: Request) {
   const session = await getSession()
-  if (!session || !isAdminRole(session.role) || session.status !== 'active')
+  if (!session || !isTeamRole(session.role) || session.status !== 'active')
     return NextResponse.json(
       { error: { code: 'FORBIDDEN', message: 'Sem acesso.' } },
       { status: 403, headers: HEADERS },
@@ -53,7 +53,7 @@ export async function GET(request: Request) {
       : null
   const payer = email ?? family?.guardians.find((guardian) => guardian.principal)?.email ?? null
   const payments = payer
-    ? await listPayments({ q: payer, limit: 50, offset: 0 }).then((result) =>
+    ? await listPayments({ customerEmail: payer, limit: 50, offset: 0 }).then((result) =>
         result.status === 200
           ? paymentsOfEmails((result.body as Paginated<PaymentView>).items ?? [], [payer])
           : [],

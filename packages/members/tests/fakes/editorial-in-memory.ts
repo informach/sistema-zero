@@ -30,13 +30,29 @@ export class InMemoryEditorialRepository implements EditorialRepository {
     return structuredClone(item)
   }
 
-  async list(input: { publishedSince: Date; limit: number }): Promise<EditorialListResult> {
+  async list(input: {
+    publishedSince: Date
+    limit: number
+    courseIds?: readonly string[] | null
+  }): Promise<EditorialListResult> {
+    const courseIds = input.courseIds ?? null
+    const courseOf = (item: (typeof this.items)[number]) =>
+      item.target?.kind === 'course'
+        ? item.target.id
+        : item.target?.kind === 'lesson'
+          ? item.target.parentId
+          : null
     const visible = this.items
       .filter(
         (item) =>
           item.stage !== 'publicado' ||
           (item.publishedAt !== null && new Date(item.publishedAt) >= input.publishedSince),
       )
+      .filter((item) => {
+        if (courseIds === null) return true
+        const course = courseOf(item)
+        return course !== null && courseIds.includes(course)
+      })
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     return {
       items: visible.slice(0, input.limit).map((item) => this.clone(item)),
@@ -80,11 +96,20 @@ export class InMemoryEditorialRepository implements EditorialRepository {
     if (!item || item.version !== patch.version || item.stage === 'publicado') return null
     const { version: _version, ...fields } = patch
     const author = fields.author
-    const checks = author
-      ? item.checks.filter(
-          (check) => !(check.key === FINAL_REVIEW_CHECK && check.doneBy.userId === author.userId),
-        )
-      : item.checks
+    const retargeted =
+      fields.target !== undefined &&
+      ((fields.target?.kind ?? null) !== (item.target?.kind ?? null) ||
+        (fields.target?.id ?? null) !== (item.target?.id ?? null) ||
+        (fields.target?.parentId ?? null) !== (item.target?.parentId ?? null))
+    const checks = retargeted
+      ? []
+      : fields.author === undefined
+        ? item.checks
+        : item.checks.filter(
+            (check) =>
+              check.key !== FINAL_REVIEW_CHECK ||
+              (author !== null && check.doneBy.userId !== author?.userId),
+          )
     if (fields.stage === 'publicado') {
       const state = qualificationState(item.kind, checks)
       if (!state.complete) throw notQualified(state.missing.map((check) => check.label))
@@ -123,21 +148,6 @@ export class InMemoryEditorialRepository implements EditorialRepository {
         (item) => item.target?.kind === kind && item.target.id === id && item.stage !== 'publicado',
       )
       .map((item) => this.clone(item))
-  }
-
-  async markPublishedIfQualified(ids: readonly string[], now: Date) {
-    const closing = this.items.filter(
-      (item) =>
-        ids.includes(item.id) &&
-        item.stage !== 'publicado' &&
-        qualificationState(item.kind, item.checks).complete,
-    )
-    for (const item of closing) {
-      item.stage = 'publicado'
-      item.publishedAt = now.toISOString()
-      item.version += 1
-    }
-    return closing.length
   }
 
   async contentRoles(kind: ContentRoleTarget, id: string): Promise<ContentRolesView> {

@@ -3,20 +3,15 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import { FamilyScholarshipsResponseSchema } from '@sistemazero/core/scholarships'
 import { NextResponse } from 'next/server'
+import { readParentSession } from '../lib/parent-session'
+import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
 type Gateway = (
   path: string,
   options: { method: 'GET'; signal: AbortSignal; timeoutMs: number },
 ) => Promise<{ status: number; body: unknown }>
-type Session = {
-  getSession(): Promise<{
-    status: string
-    kids?: { kind: string } | null
-    act?: unknown
-    activeProfile?: unknown
-  } | null>
-}
+type Session = { getSession(): Promise<SessionUser | null> }
 
 function reply(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
@@ -35,13 +30,11 @@ export function createFamilyScholarshipsRoute(deps: { session: Session; gateway:
       try {
         const user = await deps.session.getSession()
         if (!user) return failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-        if (
-          user.status !== 'active' ||
-          user.kids?.kind !== 'parent' ||
-          user.act ||
-          user.activeProfile
-        )
-          return failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+        const verdict = readParentSession(user)
+        if (!verdict.ok)
+          return verdict.reason === 'unauthorized'
+            ? failure('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+            : failure('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
         const id = IdentityUuidSchema.safeParse((await context.params).id)
         if (!id.success) return failure('VALIDATION_ERROR', 'Família inválida.', 400)
         const result = await deps.gateway(`/members/parents/families/${id.data}/scholarships`, {

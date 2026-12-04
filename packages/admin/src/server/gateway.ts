@@ -1,5 +1,6 @@
 import 'server-only'
 import { awaitWithSignal } from '@sistemazero/core/http'
+import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import { headers } from 'next/headers'
 import { getEnv } from '@/lib/env'
 import {
@@ -28,6 +29,8 @@ export interface CallOpts {
   /** Prazo próprio (padrão 60 s): o "Testar agora" espera o jogo rodar no executor. */
   timeoutMs?: number
   signal?: AbortSignal
+  /** Prova adicional do BFF; nunca substitui o JWT humano na borda. */
+  signAsAdminBff?: boolean
 }
 
 /**
@@ -65,11 +68,28 @@ async function rawFetch(path: string, opts: CallOpts, access: string | null): Pr
     ...(await clientForwardHeaders()),
   }
   if (access) reqHeaders.authorization = `Bearer ${access}`
+  const method = opts.method ?? 'GET'
+  const body = opts.body !== undefined ? JSON.stringify(opts.body) : undefined
+  if (opts.signAsAdminBff) {
+    if (!env.ADMIN_HMAC_SECRET)
+      return Response.json(
+        { error: { code: 'ADMIN_HMAC_NOT_CONFIGURED', message: 'Fonte dos sinais indisponível.' } },
+        { status: 503 },
+      )
+    const timestamp = Math.floor(Date.now() / 1000)
+    reqHeaders['x-consumer-id'] = 'admin-bff'
+    reqHeaders['x-signature'] = `t=${timestamp},v1=${signHmac(
+      env.ADMIN_HMAC_SECRET,
+      canonicalHmacMessage({ method, path: url.pathname, body: body ?? '' }),
+      timestamp,
+    )}`
+  }
   opts.signal?.throwIfAborted()
   return fetch(url, {
-    method: opts.method ?? 'GET',
+    method,
     headers: reqHeaders,
-    body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    body,
+    ...(opts.signAsAdminBff ? { redirect: 'error' as const } : {}),
     cache: 'no-store',
     signal: opts.signal
       ? AbortSignal.any([opts.signal, AbortSignal.timeout(opts.timeoutMs ?? GATEWAY_TIMEOUT_MS)])

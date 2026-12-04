@@ -4,7 +4,8 @@ import type {
   EditorialTrackView,
   PublishedTrack,
 } from '@sistemazero/core/editorial'
-import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm'
+import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type {
   EditorialTrackCourseRef,
   EditorialTrackRepository,
@@ -15,6 +16,7 @@ import {
   courses,
   editorialTrackCourses,
   editorialTracks,
+  learningLessonSubjects,
   lessonCompletions,
   lessonProgress,
 } from './schema'
@@ -180,33 +182,46 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
     if (courseIds.length === 0) return { started: 0, continued: 0, courses: [] }
     const ids = [...courseIds]
     // Começar um curso = ter aberto (posição guardada) ou concluído alguma aula dele.
-    const starts = sql`(
-      select ${lessonProgress.userId} as user_id, ${lessonProgress.courseId} as course_id
+    const rawStarts = sql`
+      select ${lessonProgress.userId} as user_id, ${lessonProgress.lessonId} as lesson_id, ${lessonProgress.courseId} as course_id
         from ${lessonProgress} where ${inArray(lessonProgress.courseId, ids)}
       union
-      select ${lessonCompletions.userId} as user_id, ${lessonCompletions.courseId} as course_id
+      select ${lessonCompletions.userId} as user_id, ${lessonCompletions.lessonId} as lesson_id, ${lessonCompletions.courseId} as course_id
         from ${lessonCompletions} where ${inArray(lessonCompletions.courseId, ids)}
-    )`
-    const perCourse = [
-      ...(await this.db.execute<{ courseId: string; started: number }>(
-        sql`select course_id as "courseId", count(*)::int as started
+    `
+    return this.db.transaction(
+      async (tx) => {
+        const [unclassified] = await tx.execute<{ missing: boolean }>(sql`
+        select exists(select 1 from (${rawStarts}) r left join ${learningLessonSubjects} b
+          on b.subject_id=r.user_id and b.lesson_id=r.lesson_id where b.subject_id is null) as missing`)
+        if (unclassified?.missing) throw new LearningSubjectClassificationRequiredError()
+        const starts = sql`(select distinct b.subject_kind,r.user_id,r.course_id from (${rawStarts}) r
+        join ${learningLessonSubjects} b on b.subject_id=r.user_id and b.lesson_id=r.lesson_id)`
+        const perCourse = [
+          ...(await tx.execute<{ courseId: string; started: number }>(
+            sql`select course_id as "courseId", count(*)::int as started
             from ${starts} as starts group by course_id`,
-      )),
-    ]
-    const [totals] = [
-      ...(await this.db.execute<{ started: number; continued: number }>(
-        sql`select count(*)::int as started, count(*) filter (where courses >= 2)::int as continued
-            from (select user_id, count(*) as courses from ${starts} as starts group by user_id) as people`,
-      )),
-    ]
-    return {
-      started: Number(totals?.started ?? 0),
-      continued: Number(totals?.continued ?? 0),
-      courses: ids.map((courseId) => ({
-        courseId,
-        started: Number(perCourse.find((row) => String(row.courseId) === courseId)?.started ?? 0),
-      })),
-    }
+          )),
+        ]
+        const [totals] = [
+          ...(await tx.execute<{ started: number; continued: number }>(
+            sql`select count(*)::int as started, count(*) filter (where courses >= 2)::int as continued
+            from (select subject_kind,user_id, count(*) as courses from ${starts} as starts group by subject_kind,user_id) as people`,
+          )),
+        ]
+        return {
+          started: Number(totals?.started ?? 0),
+          continued: Number(totals?.continued ?? 0),
+          courses: ids.map((courseId) => ({
+            courseId,
+            started: Number(
+              perCourse.find((row) => String(row.courseId) === courseId)?.started ?? 0,
+            ),
+          })),
+        }
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
   }
 
   async published(audience: 'kids' | 'adult'): Promise<PublishedTrack[]> {
@@ -239,11 +254,11 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
             rows.map((row) => row.id),
           ),
           eq(courses.status, 'published'),
-          eq(courses.audience, audience),
-          // As mesmas regras do catálogo: curso ao vivo só existe em Oficinas, e curso para pais
-          // só em "Cursos para pais".
+          // O cadastro parental antigo permanece no Kids, mas sua vitrine é da Família.
+          audience === 'adult'
+            ? or(eq(courses.audience, 'adult'), eq(courses.learner, 'parents'))
+            : and(eq(courses.audience, 'kids'), eq(courses.learner, 'child')),
           eq(courses.modality, 'recorded'),
-          eq(courses.learner, 'child'),
         ),
       )
       .orderBy(asc(editorialTrackCourses.position))

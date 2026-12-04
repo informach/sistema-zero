@@ -1,6 +1,7 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
+import { TEAM_ROLES } from '@sistemazero/core/identity'
 import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
 import type {
   QuizQuestionSpeech,
@@ -25,12 +26,25 @@ export interface SessionUser {
   status: string
 }
 
-/** Papéis com acesso ao painel admin. */
-export const ADMIN_ROLES = ['superadmin', 'admin', 'staff'] as const
+/**
+ * Papéis que entram no painel admin. O professor (melhoria do admin, Lote 16) entra com o menu
+ * reduzido do conteúdo; as telas e rotas da equipe conferem `isTeamRole`.
+ */
+export const ADMIN_ROLES = ['superadmin', 'admin', 'staff', 'professor'] as const
 export type AdminRole = (typeof ADMIN_ROLES)[number]
 
 export function isAdminRole(role: string): role is AdminRole {
   return (ADMIN_ROLES as readonly string[]).includes(role)
+}
+
+/** A equipe interna (sem o professor): cobrança, contas, famílias, filas e a Revisão da semana. */
+export function isTeamRole(role: string): boolean {
+  return (TEAM_ROLES as readonly string[]).includes(role)
+}
+
+/** O professor: só o conteúdo dos cursos em que é autor ou revisor. */
+export function isProfessorRole(role: string): boolean {
+  return role === 'professor'
 }
 
 /** Os papéis escritos para gente (o menu da conta, a lista de contas, os avisos de só leitura). */
@@ -38,6 +52,7 @@ export const ROLE_LABELS: Record<string, string> = {
   superadmin: 'Superadmin',
   admin: 'Admin',
   staff: 'Equipe',
+  professor: 'Professor',
   customer: 'Cliente',
 }
 
@@ -60,7 +75,7 @@ export interface Paginated<T> {
 // ── Usuários (espelha o admin-user-view do @sistemazero/auth) ──
 
 /** Papéis de usuário (RBAC) — todos os do IdP, p/ os selects de edição/filtro. */
-export const USER_ROLES = ['superadmin', 'admin', 'staff', 'customer'] as const
+export const USER_ROLES = ['superadmin', 'admin', 'staff', 'professor', 'customer'] as const
 export type UserRole = (typeof USER_ROLES)[number]
 
 /** Estados de conta — `active` autentica; `suspended`/`blocked` para moderação. */
@@ -1278,6 +1293,8 @@ export interface SubscriptionView {
   providerSubscriptionId: string | null
   canceledAt: string | null
   createdAt: string
+  /** E-mail de quem paga (só na visão da equipe; conta de teste, Lote 12). */
+  customerEmail?: string | null
 }
 
 /** Recorrência do painel (`GET /payments/admin/stats/subscriptions`). */

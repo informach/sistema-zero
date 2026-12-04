@@ -2,7 +2,8 @@ import type {
   LessonQuestionDecision,
   LessonQuestionGroupView,
   LessonQuestionLesson,
-  LessonQuestionView,
+  LessonQuestionPage,
+  LessonQuestionPageInput,
 } from '@sistemazero/core/lesson-questions'
 
 export interface LessonQuestionPerson {
@@ -18,9 +19,15 @@ export interface LessonQuestionRepository {
   lessons(input: {
     since: Date
     audience: 'kids' | 'adult' | null
+    /** Só as aulas destes cursos (o professor, Lote 16), filtradas antes do teto. */
+    courseIds?: readonly string[] | null
   }): Promise<LessonQuestionLesson[]>
   lesson(lessonId: string, since: Date): Promise<LessonQuestionLessonFacts | null>
-  questions(lessonId: string, since: Date): Promise<LessonQuestionView[]>
+  questions(
+    lessonId: string,
+    since: Date,
+    page: LessonQuestionPageInput,
+  ): Promise<LessonQuestionPage>
   /** Os grupos da aula com a contagem das últimas semanas (de segunda a domingo, em São Paulo). */
   groups(lessonId: string): Promise<LessonQuestionGroupView[]>
   group(id: string): Promise<LessonQuestionGroupView | null>

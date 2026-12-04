@@ -136,10 +136,10 @@ export async function listTicketsOfEmail(
   email: string,
 ): Promise<GatewayResponse<{ tickets: FamilyTicketView[] } | unknown>> {
   const q = email.trim().toLowerCase()
-  if (!q.includes('@') || q.length > 200) return { status: 200, body: { tickets: [] } }
+  if (!q.includes('@') || q.length > 320) return { status: 200, body: { tickets: [] } }
   const result = await gatewayFetch<CursorPage<TicketView>>('/helpdesk/tickets', {
-    // A busca casa pedaço do texto: pede o máximo e filtra pelo e-mail exato.
-    query: { q, limit: 50 },
+    // A fonte aplica igualdade antes de contar/paginar; o filtro abaixo é defesa adicional.
+    query: { requesterEmail: q, protection: 'standard', limit: 10 },
   })
   if (result.status >= 400 || !result.body) return result
   return {
@@ -148,7 +148,7 @@ export async function listTicketsOfEmail(
       tickets: result.body.items
         .filter(
           (ticket) =>
-            ticket.protection === 'standard' && ticket.requesterEmail?.toLowerCase() === q,
+            ticket.protection === 'standard' && ticket.requesterEmail?.trim().toLowerCase() === q,
         )
         .slice(0, 10)
         .map((ticket) => ({

@@ -110,7 +110,9 @@ describe('trilhas', () => {
     expect(trackPreview([vilao, telas])).toEqual({ visible: [vilao], hidden: 1 })
     expect(
       trackStatsLine({ trackId: familia.id, started: 14, continued: null, courses: [] }, 'adult'),
-    ).toBe('Começaram: 14 pessoas · Seguiram para outro curso da trilha: menos de 10')
+    ).toBe(
+      'Começaram: 14 pessoas · Seguiram para outro curso da trilha: não exibido por privacidade',
+    )
   })
 
   test('a lista segue o público, mostra cursos e números, e quem só lê vê os botões apagados', async () => {
@@ -229,7 +231,7 @@ describe('trilhas', () => {
     await act(async () => root.unmount())
   })
 
-  test('o seletor de cursos deixa de fora oficina ao vivo e curso para pais', async () => {
+  test('a trilha da Família reúne cursos adultos e parentais, mantendo oficinas fora', async () => {
     stub({
       '/api/editorial/tracks': { tracks: [] },
       '/api/members/courses': {
@@ -237,6 +239,7 @@ describe('trilhas', () => {
           {
             id: VILAO,
             title: 'Vilão em aliado',
+            audience: 'adult',
             status: 'published',
             modality: 'recorded',
             learner: 'child',
@@ -244,6 +247,7 @@ describe('trilhas', () => {
           {
             id: TELAS,
             title: 'Oficina ao vivo',
+            audience: 'adult',
             status: 'published',
             modality: 'live',
             learner: 'child',
@@ -251,6 +255,7 @@ describe('trilhas', () => {
           {
             id: familia.id,
             title: 'Curso para pais',
+            audience: 'kids',
             status: 'published',
             modality: 'recorded',
             learner: 'parents',
@@ -265,7 +270,11 @@ describe('trilhas', () => {
     const opcoes = [...document.querySelectorAll('#trilha-acrescentar option')].map(
       (option) => option.textContent,
     )
-    expect(opcoes).toEqual(['Escolha', 'Vilão em aliado (Publicado)'])
+    expect(opcoes).toEqual([
+      'Escolha',
+      'Curso para pais (Publicado)',
+      'Vilão em aliado (Publicado)',
+    ])
     await act(async () => root.unmount())
   })
 })

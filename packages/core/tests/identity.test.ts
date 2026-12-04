@@ -3,9 +3,11 @@ import {
   DEFAULT_USER_ROLE,
   IDENTITY_UUID_PATTERN,
   IdentityUuidSchema,
+  isTeachingRole,
   isTeamRole,
   isUserRole,
   SUPERADMIN_ONLY,
+  TEACHING_ROLES,
   TEAM_ADMIN_ROLES,
   TEAM_ROLES,
   USER_ROLES,
@@ -33,13 +35,19 @@ test('identity UUID preserves the existing hex-format contract and canonical low
 })
 
 test('a lista única de papéis e os grupos da equipe', () => {
-  expect([...USER_ROLES]).toEqual(['superadmin', 'admin', 'staff', 'customer'])
+  expect([...USER_ROLES]).toEqual(['superadmin', 'admin', 'staff', 'professor', 'customer'])
   expect(DEFAULT_USER_ROLE).toBe('customer')
   expect([...TEAM_ROLES]).toEqual(['superadmin', 'admin', 'staff'])
   expect([...TEAM_ADMIN_ROLES]).toEqual(['superadmin', 'admin'])
+  // O professor trabalha no conteúdo, mas não é da equipe (não vê cobrança, contas nem famílias).
+  expect([...TEACHING_ROLES]).toEqual(['superadmin', 'admin', 'staff', 'professor'])
+  expect(isTeamRole('professor')).toBe(false)
+  expect(isTeachingRole('professor')).toBe(true)
+  expect(isTeachingRole('customer')).toBe(false)
   expect([...SUPERADMIN_ONLY]).toEqual(['superadmin'])
   for (const role of USER_ROLES) expect(isUserRole(role)).toBe(true)
-  for (const valor of ['Admin', 'gestao', 'professor', '', null, 1])
+  // `gestao` e `coordenacao` são papéis do vínculo com a instituição, não da conta.
+  for (const valor of ['Admin', 'gestao', 'coordenacao', '', null, 1])
     expect(isUserRole(valor)).toBe(false)
   expect(TEAM_ROLES.every((role) => isTeamRole(role))).toBe(true)
   expect(isTeamRole('customer')).toBe(false)

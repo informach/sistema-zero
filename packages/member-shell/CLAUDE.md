@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O responsável nos dois portadores (04/12/2026, proposta Família 1.6)
+
+`lib/parent-session.ts` é a régua ÚNICA do BFF para "quem é o responsável": `readParentSession(user,
+{allowSupport?})` aplica o `resolveGuardianSessionCarrier` do core (Kids `parent` OU a sessão
+regular do Família, `user.regularSessionId`; nunca os dois; perfil, conta inativa e, sem
+`allowSupport`, suporte nunca portam) e confere UUIDs (`unauthorized` → 401, o resto → 403).
+`parentSessionOf` é o atalho e `documentMatchesParentSession` compara o `x-sz-session` do documento
+com o `sessionId` do portador (Kids: `kids.sessionId`; Família: o `sid`).
+- Usam a régua: `routes/parent-document-session.ts` (`readParentDocumentSession`),
+  `currentParentProfile` (`routes/index.ts`), `server/parent-learner-directory.ts`,
+  `routes/studio-openrouter.ts` e `routes/study-access.ts` (escrita exige o documento).
+- Subiram do Kids (`git mv`) para o Família poder montar: `routes/support-routing.ts`
+  (`createChildHelpRoutes`, `createGuardianHelpRoutes`), `routes/family-scholarships.ts` e
+  `routes/activity-player.ts` (`createActivityPlayerRoutes`, `createGuardianPairRoutes`), exportados
+  em `./routes/*`. A ajuda e a dupla usam `allowSupport` (leitura com `act`; escrita recusada);
+  as bolsas não. O Kids compõe com as dependências dele (`server/support-routing.ts` etc.).
+- ⚠️ Fixture de teste de responsável precisa de `id` e `sessionId` UUID: id torto vira 401.
+- Testes: `tests/parent-session.test.ts`, o caso "sessão regular do Família" em
+  `tests/parent-learner-directory-route.test.ts` e, no Kids, `family-scholarships.test.tsx`.
+
 ## Sem telas de instituição (proposta Família, 03/12/2026)
 
 Decisão da dona (fonte: `docs/propostas/sistema-zero-familia-2026-12-03/index.html`): não existe mais

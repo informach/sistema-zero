@@ -1,6 +1,8 @@
 import {
   BookOpen,
+  CalendarCheck,
   CalendarDays,
+  ChartColumn,
   ClipboardCheck,
   Compass,
   CreditCard,
@@ -47,6 +49,11 @@ export interface NavItem {
    * o número é o `professor-counts-store` (a sidebar só liga chave → count).
    */
   badgeKey?: 'caixa' | 'moderacao'
+  /**
+   * O item aparece no menu reduzido do professor (melhoria do admin, Lote 16), com outro destino
+   * quando a tela dele é outra (a Caixa dele são as dúvidas das aulas; os cursos são os dele).
+   */
+  teaching?: { href?: string }
 }
 
 export interface NavGroup {
@@ -80,6 +87,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         label: 'Hoje',
         href: '/admin/hoje',
+        teaching: {},
         icon: Sun,
         alsoMatch: ['/admin/professor/ao-vivo'],
       },
@@ -88,6 +96,7 @@ export const NAV_GROUPS: NavGroup[] = [
         // (onde se responde) continuam e acendem a Caixa.
         label: 'Caixa',
         href: '/admin/caixa',
+        teaching: { href: '/admin/duvidas' },
         icon: Inbox,
         alsoMatch: [
           '/admin/professor/entregas',
@@ -98,6 +107,19 @@ export const NAV_GROUPS: NavGroup[] = [
           '/admin/duvidas',
         ],
         badgeKey: 'caixa',
+      },
+      {
+        // Os sinais da semana, o que mudou, os combinados e os aprendizados.
+        label: 'Revisão da semana',
+        href: '/admin/revisao',
+        icon: CalendarCheck,
+      },
+      {
+        // Estamos indo bem? Negócio, Aprendizagem e Operação, cada cartão uma pergunta.
+        label: 'Indicadores',
+        href: '/admin/indicadores',
+        teaching: {},
+        icon: ChartColumn,
       },
     ],
   },
@@ -120,9 +142,10 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Conteúdo',
     items: [
       // Melhoria do admin, Lote 8: a esteira de cada conteúdo, da pauta à publicação.
-      { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck },
+      { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck, teaching: {} },
       {
         label: 'Cursos e trilhas',
+        teaching: { href: '/admin/meus-cursos' },
         href: '/admin/membros/cursos',
         icon: BookOpen,
         // Conjuntos ficam guardados para o Escola: fora do menu, a tela ainda acende aqui.
@@ -279,7 +302,6 @@ export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Cursos', href: '/admin/membros/cursos' },
   // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
   { label: 'Trilhas', href: '/admin/membros/trilhas' },
-  { label: 'Análises', href: '/admin/membros/analises' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },
 ]
@@ -345,8 +367,34 @@ export function visibleTabs(
   )
 }
 
+/**
+ * As telas que o professor abre (Lote 16). Todo o resto do painel é da equipe: para ele, o gate
+ * é por lista de permitidos, não por lista de proibidos.
+ */
+export const TEACHING_PATHS = [
+  '/admin/hoje',
+  '/admin/duvidas',
+  '/admin/indicadores',
+  '/admin/publicacao',
+  '/admin/meus-cursos',
+] as const
+
+const PROFESSOR = 'professor'
+
+/** O professor pode abrir este endereço? */
+export function teachingMayOpen(pathname: string): boolean {
+  return TEACHING_PATHS.some((prefix) => prefixMatches(pathname, prefix))
+}
+
 /** Grupos visíveis p/ o papel (filtra grupo E itens; grupo sem item visível some). */
 export function visibleGroups(role: string): NavGroup[] {
+  if (role === PROFESSOR)
+    return NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items
+        .filter((item) => item.teaching)
+        .map((item) => ({ ...item, href: item.teaching?.href ?? item.href })),
+    })).filter((group) => group.items.length > 0)
   return NAV_GROUPS.filter((group) => !group.roles || group.roles.includes(role))
     .map((group) => ({
       ...group,
@@ -412,6 +460,7 @@ function restrictionsFor(pathname: string): readonly (readonly string[])[] {
  * (o gate binário do layout continua valendo).
  */
 export function canAccessSection(role: string, pathname: string): boolean {
+  if (role === PROFESSOR) return teachingMayOpen(pathname)
   for (const roles of restrictionsFor(pathname)) {
     if (!roles.includes(role)) return false
   }

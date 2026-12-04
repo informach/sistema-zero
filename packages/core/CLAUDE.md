@@ -4,6 +4,17 @@
 
 `multiplayer/publication-binding-v2.ts` usa o `LearningSubjectSchema` canônico e preserva o vínculo histórico sem conversão. Recibo integral correlaciona autor, prova Hub e revisão/owner/hashes do artefato; `readStoredPublicationBindingV2` confere SHA-256 do corpo canônico capturado antes do await. Integridade não comprova autoridade atual. Eventos v1/v2 explícitos; nenhuma emissão operacional v2, licença ou ativação escolar. A origem e a persistência nativas foram preparadas em 04/12; consumidores e corte operacional continuam pendentes. Provas em `docs/qa/multiplayer/MP-09-10-autoria-v2-contratos.md` e `MP-09-10-ledger-nativo-20261204.md`.
 
+## Pertença adulta à família (04/12/2026)
+
+`family-membership/index.ts` (`@sistemazero/core/family-membership`): capacidade de 2 adultos,
+convite de 7 dias, 30 dias de espera depois de uma saída comum (`familyReplacementAvailableAt`),
+versão dos Termos de participação e os schemas dos comandos/respostas do Auth e da fonte interna
+de apelidos (`AdultPublicIdentitiesResponseSchema`, ≤200). `family-membership/nickname.ts`
+(`/family-membership/nickname`) é a régua do apelido adulto SEM imports (o Família a usa no
+navegador): tamanho, contato, caracteres, nome completo, e-mail e `reserved` (imitar a equipe:
+"equipe…", "admin…", "sistema zero", "suporte", "moderador"). O Hub grava "Equipe Sistema Zero"
+para a equipe sem apelido; mudou a lista, confira `hub/src/domain/identity/adult-author-name.ts`.
+
 ## Portador da sessão do responsável (04/12/2026)
 
 `security/guardian-session-carrier.ts` (exportado por `@sistemazero/core/security`):
@@ -1114,7 +1125,7 @@ por conveniência, mas prefira o subpath. Os subpaths são declarados no campo `
 
 | Subpath | O que mora | Arquivos |
 |---|---|---|
-| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor…) NÃO entra: mora no vínculo | `index` |
+| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `TEACHING_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`, `isTeachingRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor de escola…) NÃO entra: mora no vínculo. O `professor` de `USER_ROLES` é outro: quem faz o conteúdo do Sistema Zero (melhoria do admin, Lote 16), fora de `TEAM_ROLES`; `TEACHING_ROLES` = equipe + professor, usado só nas rotas de conteúdo que a borda libera, e o Members o restringe aos cursos em que é autor ou revisor | `index` |
 | `/security` | HMAC de borda, hash, comparação constante, IP do request, rate limiter | `hmac` · `hash` · `safe-equal` · `ip` · `rate-limiter` |
 | `/logging` | logger estruturado + serialização segura de erro (redige segredos) | `logger` · `serialize-error` |
 | `/errors` | hierarquia de erros de domínio compartilhada (base do `shared/errors` dos serviços) | `domain-errors` |

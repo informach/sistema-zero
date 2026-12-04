@@ -155,7 +155,7 @@ describe('trava da publicação no curso', () => {
     expect(updated.status).toBe('published')
   })
 
-  test('com item aberto, só publica qualificado e marca o item como publicado', async () => {
+  test('o serviço avisa antes da publicação quando falta qualificar o item aberto', async () => {
     const ctx = buildApp()
     const seeded = seedSampleCourse(ctx.courses, 'curso-na-esteira', 'draft')
     const { service } = setup()
@@ -178,11 +178,11 @@ describe('trava da publicação no curso', () => {
     ).rejects.toMatchObject({ code: 'EDITORIAL_INPUT_INVALID' })
     await markAll(service, item.id, 'curso')
     expect((await admin.update(course.id, fields)).status).toBe('published')
-    expect((await service.get(item.id)).stage).toBe('publicado')
+    // Card closure belongs to the SQL transaction, exercised by editorial-publication-review.
   })
 })
 
-describe('a trava confere e fecha só o que conferiu', () => {
+describe('o aviso antecipado de qualificação', () => {
   const lessonId = randomUUID()
   const courseId = randomUUID()
   const target = { kind: 'lesson' as const, id: lessonId, parentId: courseId }
@@ -191,9 +191,11 @@ describe('a trava confere e fecha só o que conferiu', () => {
   test('aula no ar: uma pauta nova não trava; o item em Qualificação trava até completar', async () => {
     const { service } = setup()
     await service.create(helena, { kind: 'explicacao', title: 'Explicar o laço', target })
-    const pronta = await service.assertReady('lesson', lessonId, { goingLive: false })
-    expect(pronta.itemIds).toEqual([])
-    // Na primeira ida ao ar, todo item aberto conta.
+    expect(await service.assertReady('lesson', lessonId, { goingLive: false })).toBeUndefined()
+    // Ao pôr no ar, a explicação que nasceu das dúvidas e está no começo não trava (a aula pode
+    // voltar ao ar); o item da própria aula trava até a lista completar.
+    expect(await service.assertReady('lesson', lessonId, { goingLive: true })).toBeUndefined()
+    await service.create(helena, { kind: 'aula', title: 'A própria aula', target })
     await expect(
       service.assertReady('lesson', lessonId, { goingLive: true }),
     ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
@@ -209,7 +211,7 @@ describe('a trava confere e fecha só o que conferiu', () => {
     ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
   })
 
-  test('fecha só os itens conferidos que seguem qualificados', async () => {
+  test('o aviso antecipado não fecha itens e uma conferência retirada volta a impedir a publicação', async () => {
     const { service } = setup()
     const item = await service.create(helena, {
       kind: 'aula',
@@ -221,17 +223,18 @@ describe('a trava confere e fecha só o que conferiu', () => {
       await service.setCheck(check.key === 'revisao_final' ? julio : helena, item.id, check.key, {
         done: true,
       })
-    const cleared = await service.assertReady('lesson', lessonId, { goingLive: true })
-    expect(cleared.itemIds).toEqual([item.id])
-    // Entre conferir e fechar: alguém cria outro item e desmarca uma conferência do primeiro.
+    await service.assertReady('lesson', lessonId, { goingLive: true })
+    expect((await service.get(item.id)).stage).toBe('pauta')
     const novo = await service.create(helena, { kind: 'correcao', title: 'Nova correção', target })
     await service.setCheck(helena, item.id, 'materiais', { done: false })
-    await service.markPublished(cleared)
+    await expect(
+      service.assertReady('lesson', lessonId, { goingLive: true }),
+    ).rejects.toMatchObject({ code: 'EDITORIAL_NOT_QUALIFIED' })
     expect((await service.get(item.id)).stage).toBe('pauta')
     expect((await service.get(novo.id)).stage).toBe('pauta')
     await service.setCheck(helena, item.id, 'materiais', { done: true })
-    await service.markPublished(cleared)
-    expect((await service.get(item.id)).stage).toBe('publicado')
+    await service.assertReady('lesson', lessonId, { goingLive: true })
+    expect((await service.get(item.id)).stage).toBe('pauta')
     expect((await service.get(novo.id)).stage).toBe('pauta')
   })
 

@@ -3,7 +3,10 @@ import {
   type LessonQuestionDecision,
   type LessonQuestionGroupView,
   type LessonQuestionLesson,
+  type LessonQuestionPage,
+  type LessonQuestionPageInput,
   type LessonQuestionView,
+  lessonQuestionCursorFor,
   secondsWindow,
 } from '@sistemazero/core/lesson-questions'
 import { and, desc, eq, inArray, isNotNull, isNull, or, type SQL, sql } from 'drizzle-orm'
@@ -11,6 +14,7 @@ import type {
   LessonQuestionPerson,
   LessonQuestionRepository,
 } from '../../../domain/ports/lesson-question-repository.port'
+import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
 import { editorialItems } from './editorial.schema'
 import {
@@ -75,8 +79,20 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  private async aggregate(where: SQL): Promise<LessonQuestionLesson[]> {
-    const rows = await this.db.execute<Record<string, unknown>>(sql`
+  private read<T>(
+    run: (tx: Parameters<Parameters<Database['transaction']>[0]>[0]) => Promise<T>,
+  ): Promise<T> {
+    return this.db.transaction(
+      async (tx) => {
+        await assertCanonicalConversationSource(tx)
+        return run(tx)
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  private async aggregate(executor: Executor, where: SQL): Promise<LessonQuestionLesson[]> {
+    const rows = await executor.execute<Record<string, unknown>>(sql`
       select c.lesson_id as "lessonId", l.title as "lessonTitle", c.course_id as "courseId",
         co.title as "courseTitle", c.audience as "audience", count(*)::int as total,
         count(*) filter (where g.message_id is null)::int as open,
@@ -102,35 +118,64 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
     }))
   }
 
-  lessons(input: { since: Date; audience: 'kids' | 'adult' | null }) {
-    return this.aggregate(
-      sql`${questionWhere(null, input.since)} ${input.audience ? sql`and c.audience = ${input.audience}` : sql``}`,
+  async lessons(input: {
+    since: Date
+    audience: 'kids' | 'adult' | null
+    courseIds?: readonly string[] | null
+  }) {
+    const courseIds = input.courseIds ?? null
+    if (courseIds !== null && courseIds.length === 0) return this.read(async () => [])
+    const onlyCourses =
+      courseIds === null
+        ? sql``
+        : sql`and c.course_id in (${sql.join(
+            courseIds.map((id) => sql`${id}::uuid`),
+            sql`, `,
+          )})`
+    return this.read((tx) =>
+      this.aggregate(
+        tx,
+        sql`${questionWhere(null, input.since)} ${input.audience ? sql`and c.audience = ${input.audience}` : sql``} ${onlyCourses}`,
+      ),
     )
   }
 
   async lesson(lessonId: string, since: Date): Promise<LessonQuestionLesson | null> {
-    const [counted] = await this.aggregate(questionWhere(lessonId, since))
-    if (counted) return counted
-    // Aula sem pergunta no período: os fatos dela, com zero.
-    const [row] = await this.db
-      .select({
-        lessonId: lessons.id,
-        lessonTitle: lessons.title,
-        courseId: courses.id,
-        courseTitle: courses.title,
-        audience: courses.audience,
-      })
-      .from(lessons)
-      .innerJoin(courses, eq(courses.id, lessons.courseId))
-      .where(eq(lessons.id, lessonId))
-    return row ? { ...row, total: 0, open: 0, oldestOpenAt: null } : null
+    return this.read(async (tx) => {
+      const [counted] = await this.aggregate(tx, questionWhere(lessonId, since))
+      if (counted) return counted
+      // Aula sem pergunta no período: os fatos dela, com zero.
+      const [row] = await tx
+        .select({
+          lessonId: lessons.id,
+          lessonTitle: lessons.title,
+          courseId: courses.id,
+          courseTitle: courses.title,
+          audience: courses.audience,
+        })
+        .from(lessons)
+        .innerJoin(courses, eq(courses.id, lessons.courseId))
+        .where(eq(lessons.id, lessonId))
+      return row ? { ...row, total: 0, open: 0, oldestOpenAt: null } : null
+    })
   }
 
-  async questions(lessonId: string, since: Date): Promise<LessonQuestionView[]> {
-    const rows = await this.db.execute<Record<string, unknown>>(sql`
+  async questions(
+    lessonId: string,
+    since: Date,
+    page: LessonQuestionPageInput,
+  ): Promise<LessonQuestionPage> {
+    return this.read(async (tx) => {
+      const cursor = page.after
+      const after = cursor
+        ? cursor.videoSecond === null
+          ? sql`and m.video_second is null and (m.created_at,m.id)>(${cursor.createdAt}::timestamptz,${cursor.messageId}::uuid)`
+          : sql`and (m.video_second>${cursor.videoSecond} or m.video_second is null or (m.video_second=${cursor.videoSecond} and (m.created_at,m.id)>(${cursor.createdAt}::timestamptz,${cursor.messageId}::uuid)))`
+        : sql``
+      const rows = await tx.execute<Record<string, unknown>>(sql`
       select m.id as "messageId", c.id as "conversationId",
         m.help_context->>'sectionTitle' as "sectionTitle", left(m.body, 600) as body,
-        m.video_second as "videoSecond", m.created_at as "createdAt",
+        m.video_second as "videoSecond", to_char(m.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as "createdAt",
         exists (
           select 1 from ${messages} r
           where r.conversation_id = m.conversation_id and r.author_role = 'teacher'
@@ -140,19 +185,26 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
       from ${messages} m
       join ${conversations} c on c.id = m.conversation_id
       left join ${groupMessages} g on g.message_id = m.id
-      where ${questionWhere(lessonId, since)}
-      order by m.video_second asc nulls last, m.created_at asc
-      limit 500`)
-    return [...rows].map((row) => ({
-      messageId: String(row.messageId),
-      conversationId: String(row.conversationId),
-      sectionTitle: row.sectionTitle === null ? null : String(row.sectionTitle),
-      body: String(row.body),
-      videoSecond: row.videoSecond === null ? null : Number(row.videoSecond),
-      createdAt: iso(row.createdAt),
-      answered: Boolean(row.answered),
-      groupId: row.groupId === null ? null : String(row.groupId),
-    }))
+      where ${questionWhere(lessonId, since)} ${after}
+      order by m.video_second asc nulls last, m.created_at asc,m.id asc
+      limit ${page.limit + 1}`)
+      const items: LessonQuestionView[] = [...rows].slice(0, page.limit).map((row) => ({
+        messageId: String(row.messageId),
+        conversationId: String(row.conversationId),
+        sectionTitle: row.sectionTitle === null ? null : String(row.sectionTitle),
+        body: String(row.body),
+        videoSecond: row.videoSecond === null ? null : Number(row.videoSecond),
+        createdAt: String(row.createdAt),
+        answered: Boolean(row.answered),
+        groupId: row.groupId === null ? null : String(row.groupId),
+      }))
+      const last = items.at(-1)
+      return {
+        items,
+        nextCursor:
+          rows.length > page.limit && last ? lessonQuestionCursorFor(lessonId, last) : null,
+      }
+    })
   }
 
   private async views(executor: Executor, where: SQL): Promise<LessonQuestionGroupView[]> {
@@ -217,11 +269,11 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
   }
 
   groups(lessonId: string) {
-    return this.views(this.db, eq(groups.lessonId, lessonId))
+    return this.read((tx) => this.views(tx, eq(groups.lessonId, lessonId)))
   }
 
   async group(id: string) {
-    return (await this.views(this.db, eq(groups.id, id)))[0] ?? null
+    return this.read(async (tx) => (await this.views(tx, eq(groups.id, id)))[0] ?? null)
   }
 
   /** As perguntas pedidas que são desta aula e estão livres (sem grupo, ou já deste grupo). */
@@ -267,6 +319,7 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
   ): Promise<string | null> {
     try {
       return await this.db.transaction(async (tx) => {
+        await assertCanonicalConversationSource(tx)
         const found = await this.eligible(tx, input.lessonId, input.messageIds, null)
         if (!found) return null
         const [row] = await tx
@@ -307,6 +360,7 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
   ): Promise<'ok' | 'conflict' | 'decided' | 'empty'> {
     try {
       return await this.db.transaction(async (tx) => {
+        await assertCanonicalConversationSource(tx)
         const [current] = await tx
           .select({ lessonId: groups.lessonId, decision: groups.decision })
           .from(groups)
@@ -362,33 +416,39 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
     by: LessonQuestionPerson,
     now: Date,
   ): Promise<boolean> {
-    const rows = await this.db
-      .update(groups)
-      .set({
-        decision,
-        decidedByUserId: by.userId,
-        decidedByName: by.name,
-        decidedAt: now,
-        version: sql`${groups.version} + 1`,
-        updatedAt: now,
-      })
-      .where(and(eq(groups.id, id), eq(groups.version, version), isNull(groups.decision)))
-      .returning({ id: groups.id })
-    return rows.length > 0
+    return this.db.transaction(async (tx) => {
+      await assertCanonicalConversationSource(tx)
+      const rows = await tx
+        .update(groups)
+        .set({
+          decision,
+          decidedByUserId: by.userId,
+          decidedByName: by.name,
+          decidedAt: now,
+          version: sql`${groups.version} + 1`,
+          updatedAt: now,
+        })
+        .where(and(eq(groups.id, id), eq(groups.version, version), isNull(groups.decision)))
+        .returning({ id: groups.id })
+      return rows.length > 0
+    })
   }
 
   async linkItem(id: string, editorialItemId: string, now: Date): Promise<boolean> {
-    const rows = await this.db
-      .update(groups)
-      .set({ editorialItemId, updatedAt: now, version: sql`${groups.version} + 1` })
-      .where(
-        and(
-          eq(groups.id, id),
-          or(isNull(groups.editorialItemId), eq(groups.editorialItemId, editorialItemId)),
-        ),
-      )
-      .returning({ id: groups.id })
-    return rows.length > 0
+    return this.db.transaction(async (tx) => {
+      await assertCanonicalConversationSource(tx)
+      const rows = await tx
+        .update(groups)
+        .set({ editorialItemId, updatedAt: now, version: sql`${groups.version} + 1` })
+        .where(
+          and(
+            eq(groups.id, id),
+            or(isNull(groups.editorialItemId), eq(groups.editorialItemId, editorialItemId)),
+          ),
+        )
+        .returning({ id: groups.id })
+      return rows.length > 0
+    })
   }
 }
 

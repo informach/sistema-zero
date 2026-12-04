@@ -6,12 +6,20 @@ import type {
   EditorialService,
 } from '../../../application/editorial/editorial.service'
 import type { EditorialTrackService } from '../../../application/editorial/editorial-track.service'
-import { assertInternalCaller, requireAdmin, resolveUserId } from '../auth'
+import {
+  inScope,
+  itemCourse,
+  type TeachingScope,
+} from '../../../application/editorial/teaching-scope'
+import { editorialNotFound } from '../../../domain/editorial/editorial.errors'
+import { assertInternalCaller, requireAdmin, requireTeaching, resolveUserId } from '../auth'
 
 export interface EditorialRoutesDeps {
   editorial: EditorialService
   /** Trilhas editoriais (Lote 9): gestão da equipe e a leitura publicada da vitrine. */
   tracks: EditorialTrackService
+  /** O alcance do professor (Lote 16): só os cursos em que ele é autor ou revisor. */
+  scope: TeachingScope
   internalToken: string | undefined
   requireAdminEnabled: boolean
 }
@@ -34,8 +42,14 @@ function decoded(value: string | undefined): string {
  * A sessão própria da equipe. Atendimento em nome de outra pessoa nem sessão de criança mexem na
  * esteira: o nome de quem marcou cada conferência precisa ser de quem estava ali.
  */
-export function editorialActor(headers: Headers, requireAdminEnabled: boolean): EditorialActor {
-  requireAdmin(headers, requireAdminEnabled)
+export function editorialActor(
+  headers: Headers,
+  requireAdminEnabled: boolean,
+  options: { teaching?: boolean } = {},
+): EditorialActor {
+  // `teaching`: a rota também aceita o professor (Lote 16), que a rota restringe aos cursos dele.
+  if (options.teaching) requireTeaching(headers, requireAdminEnabled)
+  else requireAdmin(headers, requireAdminEnabled)
   if (
     [
       'x-auth-impersonator-id',
@@ -56,6 +70,33 @@ export function editorialActor(headers: Headers, requireAdminEnabled: boolean): 
 /** Publicação (melhoria do admin, Lote 8): esteira, qualificação e quem faz cada conteúdo. */
 export function editorialRoutes(deps: EditorialRoutesDeps) {
   const actor = (headers: Headers) => editorialActor(headers, deps.requireAdminEnabled)
+  // O professor (Lote 16) lê e trabalha os itens dos cursos dele; criar item, trocar autores e
+  // revisores e as trilhas continuam com a equipe.
+  const teacher = (headers: Headers) =>
+    editorialActor(headers, deps.requireAdminEnabled, { teaching: true })
+  // A equipe vê todos os cursos: só o professor paga a leitura do item para conferir o alcance.
+  const scopedItem = async (headers: Headers, id: string) => {
+    const who = teacher(headers)
+    const scope = await deps.scope.of(who)
+    if (scope === 'all') return { who, item: null }
+    const item = await deps.editorial.get(id)
+    if (!inScope(scope, itemCourse(item))) throw editorialNotFound()
+    return { who, item }
+  }
+  /**
+   * O professor muda a etapa (menos publicar), o prazo e a nota. Quem faz, quem revisa, o
+   * conteúdo ligado, o título e o público seguem com a equipe: assim a revisão por outra pessoa
+   * não muda de mãos e o item não sai do alcance dele.
+   */
+  const PROFESSOR_PATCH = new Set(['version', 'stage', 'dueOn', 'notes'])
+  const assertProfessorPatch = (role: string, body: unknown) => {
+    if (role !== 'professor') return
+    const fields = body && typeof body === 'object' ? Object.keys(body) : []
+    if (fields.some((field) => !PROFESSOR_PATCH.has(field)))
+      throw new ForbiddenError('Quem faz, quem revisa e o conteúdo ligado são da equipe.')
+    if ((body as { stage?: unknown }).stage === 'publicado')
+      throw new ForbiddenError('Publicar é da equipe, depois da lista completa.')
+  }
   return (
     new Elysia({ name: 'editorial' })
       .onRequest(({ set }) => {
@@ -66,9 +107,10 @@ export function editorialRoutes(deps: EditorialRoutesDeps) {
           throw new UnauthorizedError('Origem interna não configurada.')
         assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       })
-      .get('/members/admin/editorial/items', ({ headers }) => {
-        actor(headers)
-        return deps.editorial.list()
+      .get('/members/admin/editorial/items', async ({ headers }) => {
+        const scope = await deps.scope.of(teacher(headers))
+        // O filtro dos cursos do professor vai para a consulta, antes do teto da lista.
+        return deps.editorial.list(scope === 'all' ? null : [...scope])
       })
       .post(
         '/members/admin/editorial/items',
@@ -80,21 +122,28 @@ export function editorialRoutes(deps: EditorialRoutesDeps) {
       )
       .get(
         '/members/admin/editorial/items/:id',
-        ({ headers, params }) => {
-          actor(headers)
-          return deps.editorial.get(params.id)
-        },
+        async ({ headers, params }) =>
+          (await scopedItem(headers, params.id)).item ?? deps.editorial.get(params.id),
         { params: t.Object({ id: Uuid }) },
       )
       .patch(
         '/members/admin/editorial/items/:id',
-        ({ headers, params, body }) => deps.editorial.update(actor(headers), params.id, body),
+        async ({ headers, params, body }) => {
+          const { who } = await scopedItem(headers, params.id)
+          assertProfessorPatch(who.role, body)
+          return deps.editorial.update(who, params.id, body)
+        },
         { params: t.Object({ id: Uuid }), body: Body },
       )
       .put(
         '/members/admin/editorial/items/:id/checks/:key',
-        ({ headers, params, body }) =>
-          deps.editorial.setCheck(actor(headers), params.id, params.key, body),
+        async ({ headers, params, body }) =>
+          deps.editorial.setCheck(
+            (await scopedItem(headers, params.id)).who,
+            params.id,
+            params.key,
+            body,
+          ),
         {
           params: t.Object({ id: Uuid, key: t.String({ pattern: '^[a-z_]{1,40}$' }) }),
           body: Body,
@@ -102,8 +151,13 @@ export function editorialRoutes(deps: EditorialRoutesDeps) {
       )
       .get(
         '/members/admin/content-roles',
-        ({ headers, query }) => {
-          actor(headers)
+        async ({ headers, query }) => {
+          const who = teacher(headers)
+          if (who.role === 'professor') {
+            if (query.targetKind !== 'course')
+              throw new ForbiddenError('Só os cursos em que você trabalha.')
+            await deps.scope.assertCourse(who, query.targetId)
+          }
           return deps.editorial.contentRoles(query.targetKind, query.targetId)
         },
         {

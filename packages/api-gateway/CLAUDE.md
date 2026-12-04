@@ -10,6 +10,26 @@
 - `ensureRawBody` usa o reader de texto limitado do Core, com teto efetivo global/rota e sinal da requisição, nos caminhos HMAC/resign. Conta bytes reais, não caracteres ou só Content-Length. Excesso retorna 413 e conserva finalizers. O proxy sem buffer continua com seu teto global.
 - O consumidor financeiro de Members ainda está em implementação. Funil responde 503 ao evento novo sem confirmar entrega; o produtor conserva retry. Este lote não deve ser promovido sozinho. Evidência e limites: `docs/qa/multiplayer/MP-13-fontes-financeiras.md`.
 
+## Revisão do Admin (04/12/2026)
+
+`team-authority-routes.ts` expõe a fonte Auth de operação da equipe somente ao HMAC Helpdesk;
+`/helpdesk/team/owners/resolve` usa JWT de equipe ativa e devolve decisões com ACL por caso.
+Fechamento semanal em `team-operations-routes.ts` exige JWT + HMAC `admin-bff` no modo `all`,
+sem substituir o ator humano pelo consumer. O BFF assina novamente após refresh.
+As folhas `/helpdesk/team/hours/mine` permitem autoria ativa e retornam só horas próprias;
+isso não amplia TEAM_ROLES nem o acesso às outras rotas da equipe.
+
+## Pertença adulta à família (04/12/2026)
+
+`src/infrastructure/config/family-membership-routes.ts` (1 linha no `gateway.config.ts`, depois de
+`familyIdentityGatewayRoutes`): apelido (`auth-public-identity-read|save`), pertença
+(`auth-family-membership-read`), convite do segundo adulto (`auth-family-adult-invitation-
+issue|withdraw|preview|accept`), saída e retirada (`auth-family-membership-leave`,
+`auth-family-adult-remove`): JWT de conta ativa, sem papel, corpo ≤4 KB. Equipe
+(`TEAM_ADMIN_ROLES` + `audit`): `auth-admin-family-exit-review` e
+`auth-admin-adult-nickname-moderation`. A fonte `/auth/internal/adult-public-identities` NÃO entra
+na borda (o Hub chama o Auth direto). Teste: `tests/unit/family-identity-config.test.ts`.
+
 ## Player de atividades (P1-11, 03/12/2026)
 
 - `src/infrastructure/config/activity-player-routes.ts` (1 linha no `gateway.config.ts`): rotas

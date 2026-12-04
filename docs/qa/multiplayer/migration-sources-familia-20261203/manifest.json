@@ -40,7 +40,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0185_purchase_contract_immutable.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0185_purchase_contract_immutable.sql",
           "sha256": "e837644730066b3800000ffd430d8dc9e5525698a7cc6d0c9f4bd81cad1caf91",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0239_mp_familia_purchase_contract_immutable.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0240_mp_familia_purchase_contract_immutable.sql"
         },
         {
           "tag": "0186_financial_entitlement_source_heads",
@@ -55,7 +55,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0187_financial_source_receipt_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0187_financial_source_receipt_guards.sql",
           "sha256": "de88319d5d2c5892cf20c740571a88ea9b7566424ab45b3136d312e2c6d411bd",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0240_mp_familia_financial_source_receipt_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0241_mp_familia_financial_source_receipt_guards.sql"
         },
         {
           "tag": "0188_entitlement_admin_actions",
@@ -70,7 +70,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0189_entitlement_admin_action_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0189_entitlement_admin_action_guards.sql",
           "sha256": "79001fbf14f32bad93b9136092981b69b1a597378a61d79831850c138c106978",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0241_mp_familia_entitlement_admin_action_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0242_mp_familia_entitlement_admin_action_guards.sql"
         },
         {
           "tag": "0190_financial_entitlement_writer_fences",
@@ -78,7 +78,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0190_financial_entitlement_writer_fences.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0190_financial_entitlement_writer_fences.sql",
           "sha256": "4d2fc5136551e2e7c6ff1068108190695b463c00f704ebf36d752a8ac29125d1",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0242_mp_familia_financial_entitlement_writer_fences.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0243_mp_familia_financial_entitlement_writer_fences.sql"
         },
         {
           "tag": "0191_entitlement_admin_requested_expiry",
@@ -93,7 +93,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0192_entitlement_admin_intent_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0192_entitlement_admin_intent_guards.sql",
           "sha256": "0d25f07b2b99f3d199b05c48717968064ca4313153aff2fd5f6dc92a49517f73",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0243_mp_familia_entitlement_admin_intent_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0244_mp_familia_entitlement_admin_intent_guards.sql"
         },
         {
           "tag": "0193_grey_vulcan",
@@ -108,7 +108,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0194_hosting_source_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0194_hosting_source_guards.sql",
           "sha256": "d2e3b77d8572b9b0db29e299eea788316bd3769bce3e464ba6c1d91f742d1975",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0244_mp_familia_hosting_source_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0245_mp_familia_hosting_source_guards.sql"
         },
         {
           "tag": "0195_first_unicorn",
@@ -137,7 +137,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0198_entitlement_access_definition_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0198_entitlement_access_definition_guards.sql",
           "sha256": "b4c6bf1dc4aac4a9c36265151d2a1b091416dbf5d0741c04b99a4cee93d6eddf",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0245_mp_familia_entitlement_access_definition_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0246_mp_familia_entitlement_access_definition_guards.sql"
         },
         {
           "tag": "0199_melodic_wind_dancer",
@@ -159,7 +159,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0201_entitlement_access_head_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0201_entitlement_access_head_guards.sql",
           "sha256": "bf29b265b9b6cd396fcf346948443f23d052258b2a0882e887bbee913a0b556e",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0246_mp_familia_entitlement_access_head_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0247_mp_familia_entitlement_access_head_guards.sql"
         },
         {
           "tag": "0202_entitlement_access_visitor_derivation",
@@ -167,7 +167,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0202_entitlement_access_visitor_derivation.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0202_entitlement_access_visitor_derivation.sql",
           "sha256": "a3c14d83ee84db34de42766aada1cf2a935e6550a8f222a8a1710db560a8b841",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0247_mp_familia_entitlement_access_visitor_derivation.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0248_mp_familia_entitlement_access_visitor_derivation.sql"
         },
         {
           "tag": "0203_dazzling_cerebro",
@@ -189,7 +189,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0205_entitlement_access_reconciliation_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0205_entitlement_access_reconciliation_guards.sql",
           "sha256": "eb9e73d9197cb0ccf0c28fce30df744e60c89aed65545469bcb8da1e7fc0efde",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0248_mp_familia_entitlement_access_reconciliation_guards.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0249_mp_familia_entitlement_access_reconciliation_guards.sql"
         },
         {
           "tag": "0206_entitlement_access_projection_read",
@@ -197,7 +197,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0206_entitlement_access_projection_read.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0206_entitlement_access_projection_read.sql",
           "sha256": "d503bd43eb7949101b6eb707a3b2364cb6cbbbde94bb9070b821b0e01ee76766",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0249_mp_familia_entitlement_access_projection_read.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0250_mp_familia_entitlement_access_projection_read.sql"
         },
         {
           "tag": "0207_entitlement_access_current_window",
@@ -205,7 +205,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0207_entitlement_access_current_window.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0207_entitlement_access_current_window.sql",
           "sha256": "d784ee76b385bf97b8cc49b7a693f23c89db8d7102f5f70c022709985b0d9fbf",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0250_mp_familia_entitlement_access_current_window.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0251_mp_familia_entitlement_access_current_window.sql"
         },
         {
           "tag": "0208_entitlement_resource_access_window",
@@ -213,7 +213,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0208_entitlement_resource_access_window.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0208_entitlement_resource_access_window.sql",
           "sha256": "45da4c7c6dabcd176f5df4a54460a95574adf58b938d3f13a4c1ec284b202b87",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0251_mp_familia_entitlement_resource_access_window.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0252_mp_familia_entitlement_resource_access_window.sql"
         },
         {
           "tag": "0209_round_shatterstar",
@@ -228,7 +228,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0210_independent_entitlement_authority.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0210_independent_entitlement_authority.sql",
           "sha256": "e62ba5d8a407b1dfe3c556d7b91d687e60f19f21f68b7279019c4a9a28f1b264",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0252_mp_familia_independent_entitlement_authority.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0253_mp_familia_independent_entitlement_authority.sql"
         },
         {
           "tag": "0211_entitlement_access_point",
@@ -236,7 +236,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0211_entitlement_access_point.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0211_entitlement_access_point.sql",
           "sha256": "9be82b8796c842431a98e7859559f45b3ad7f6ac200b440f2d53944a3d423038",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0253_mp_familia_entitlement_access_point.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0254_mp_familia_entitlement_access_point.sql"
         },
         {
           "tag": "0212_financial_source_notifications",
@@ -251,7 +251,7 @@
           "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0213_financial_notification_identity.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/members/0213_financial_notification_identity.sql",
           "sha256": "c7edc0be2ca6a714479f687fa5a81cc91d2bf3c32558f7490dde9612baf4a3e8",
-          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0254_mp_familia_financial_notification_identity.sql"
+          "reissuedAs": "packages/members/src/infrastructure/persistence/drizzle/migrations/0255_mp_familia_financial_notification_identity.sql"
         },
         {
           "tag": "0214_financial_notification_processing_budget",
@@ -261,7 +261,7 @@
           "sha256": "9a287c0dd29d6d78c0e6f77ba00288721bb39fc62cf72636a288f864e815edbb"
         }
       ],
-      "generatedDelta": "packages/members/src/infrastructure/persistence/drizzle/migrations/0238_multiplayer_familia_integration.sql",
+      "generatedDelta": "packages/members/src/infrastructure/persistence/drizzle/migrations/0239_multiplayer_familia_integration.sql",
       "preservedRemoteJournal": {
         "version": "7",
         "dialect": "postgresql",
@@ -1931,6 +1931,13 @@
             "when": 1796355009403,
             "tag": "0237_lesson_questions",
             "breakpoints": true
+          },
+          {
+            "idx": 238,
+            "version": "7",
+            "when": 1796356122148,
+            "tag": "0238_lesson_material_downloads",
+            "breakpoints": true
           }
         ]
       },
@@ -2172,9 +2179,10 @@
         "0234_activity_player": "60d96b14e640407e14c29d9db89fe5182ef394ba9946a49d1f65629c2ec9dc28",
         "0235_editorial_pipeline": "a3db0176c037a53f669b0a48d8179111d41a709025cf0865189b67cdf7192b93",
         "0236_editorial_tracks": "e6ee26a4d630d7f861af921fdd24da1bb79a8c95dd1c6f15431ccea35da2e5ba",
-        "0237_lesson_questions": "e5524f4dad8c3ed2931126f318e2156ab0e05e47434ad1b74b3acaa17b833bfc"
+        "0237_lesson_questions": "e5524f4dad8c3ed2931126f318e2156ab0e05e47434ad1b74b3acaa17b833bfc",
+        "0238_lesson_material_downloads": "b67aecb42b392aab621544e9f807f24bfed41a5f92c6ccb0a7630c33d4a49212"
       },
-      "preservedRemoteRef": "2f09f44fa92e12acadcb12eb3690cc4fe0d63c2a",
+      "preservedRemoteRef": "7575b8c80a2660086a85bac71b207d43c06c37fb",
       "priorIntegrationDeltas": [
         {
           "previousPath": "packages/members/src/infrastructure/persistence/drizzle/migrations/0235_multiplayer_familia_integration.sql",
@@ -2185,13 +2193,19 @@
           "previousPath": "packages/members/src/infrastructure/persistence/drizzle/migrations/0252_multiplayer_native_publication_binding.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/members/0252_multiplayer_native_publication_binding.sql",
           "sha256": "59442e43a455b8dd6c7e2f930dbe1500512f381f6d8030a457a5320ee811c2e4"
+        },
+        {
+          "previousPath": "packages/members/src/infrastructure/persistence/drizzle/migrations/0238_multiplayer_familia_integration.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/members/0238_multiplayer_familia_integration.sql",
+          "sha256": "eb3384f52826cc7b67b7516523522e17cb057af495612f1e206eab3c1c02af34"
         }
       ],
       "additionalCustomMigrations": [
         {
-          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0255_mp_entitlement_access_parameter_plans.sql",
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0256_mp_entitlement_access_parameter_plans.sql",
           "sha256": "ec36be6de1466c21c9d7f453aee64573ca0abaf156db14b53d9811cc59d58485",
-          "purpose": "Parameter-specific plans inside the bounded immutable-access cursor; no data or rights change."
+          "purpose": "Parameter-specific plans inside the bounded immutable-access cursor; no data or rights change.",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/members/0255_mp_entitlement_access_parameter_plans.sql"
         }
       ]
     },
@@ -2218,7 +2232,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0033_entitlement_source_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0033_entitlement_source_guards.sql",
           "sha256": "82471bdc35ee9c9ae499f044556ca7b85e8fd7af3f1ecb2bef391cbd6551d6af",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0038_mp_familia_entitlement_source_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0039_mp_familia_entitlement_source_guards.sql"
         },
         {
           "tag": "0034_provider_creation",
@@ -2233,7 +2247,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0035_provider_creation_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0035_provider_creation_guards.sql",
           "sha256": "c85cac15fdfee5d03f617ee445474e3c6964a7a2cdacb25be1f1be24423baa78",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0039_mp_familia_provider_creation_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0040_mp_familia_provider_creation_guards.sql"
         },
         {
           "tag": "0036_reconciliation_read_schedule",
@@ -2276,7 +2290,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_provider_financial_review_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0041_provider_financial_review_guards.sql",
           "sha256": "79fc118ee2d5257fd2752c497fa0669c97e45f2692c161b25da0793a50a1fdaf",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0040_mp_familia_provider_financial_review_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_mp_familia_provider_financial_review_guards.sql"
         },
         {
           "tag": "0042_initial_subscription_payment",
@@ -2291,7 +2305,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0043_initial_subscription_payment_guards.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0043_initial_subscription_payment_guards.sql",
           "sha256": "42c1ce40987debb857ce63cb8e076d9ed276c91a1e1b6383d0f7b2fb8ecde746",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0041_mp_familia_initial_subscription_payment_guards.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0042_mp_familia_initial_subscription_payment_guards.sql"
         },
         {
           "tag": "0044_financial_initial_payment_head",
@@ -2299,7 +2313,7 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0044_financial_initial_payment_head.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0044_financial_initial_payment_head.sql",
           "sha256": "ac68d6c4710deebd932d38a021411db734f3b4032dd716fbe615af1c12032de6",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0042_mp_familia_financial_initial_payment_head.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0043_mp_familia_financial_initial_payment_head.sql"
         },
         {
           "tag": "0045_financial_credit_destination_binding",
@@ -2307,10 +2321,10 @@
           "path": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0045_financial_credit_destination_binding.sql",
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261203/payments/0045_financial_credit_destination_binding.sql",
           "sha256": "703435d36d41ae4f37ab34311f25c0b3350f93f4719e7c26d78e84447e8f40aa",
-          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0043_mp_familia_financial_credit_destination_binding.sql"
+          "reissuedAs": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0044_mp_familia_financial_credit_destination_binding.sql"
         }
       ],
-      "generatedDelta": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0037_multiplayer_familia_integration.sql",
+      "generatedDelta": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0038_multiplayer_familia_integration.sql",
       "preservedRemoteJournal": {
         "version": "7",
         "dialect": "postgresql",
@@ -2573,6 +2587,13 @@
             "when": 1796350526214,
             "tag": "0036_sleepy_shiva",
             "breakpoints": true
+          },
+          {
+            "idx": 37,
+            "version": "7",
+            "when": 1796357487655,
+            "tag": "0037_business_metrics",
+            "breakpoints": true
           }
         ]
       },
@@ -2613,14 +2634,22 @@
         "0033_purple_sway": "8ebe9963a12f08bf35bd5f6b0a1dd5657d87cbb851d508cf11e47b534d868deb",
         "0034_wide_wither": "a4eff6d8e0952765f51c1300f45c11d7c2ccc9fcf05d4d9a6e25849831bafe05",
         "0035_cultured_epoch": "368ce2ad571f3d1d1bcc01db4dc2fd5e8fb942a590e26880d6b09d30ffe54512",
-        "0036_sleepy_shiva": "7048a35c7161bce1944811f0694042995ad9c419990980bbe919f06d2d62d6b7"
+        "0036_sleepy_shiva": "7048a35c7161bce1944811f0694042995ad9c419990980bbe919f06d2d62d6b7",
+        "0037_business_metrics": "217d22bbf59924c453d00ed2793d0d6fc41ccda15c5dec8fe1d2daac37a30a28"
       },
-      "preservedRemoteRef": "440e85b59d31c0388c78ce767f9e46036b514065",
+      "preservedRemoteRef": "7575b8c80a2660086a85bac71b207d43c06c37fb",
       "priorIntegrationDelta": {
         "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/payments/0036_multiplayer_familia_integration.sql",
         "sha256": "673f464337a7e22350f73d5f148f41e1bc06a5688cdb449137300aefa9084ece",
         "previousPath": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0036_multiplayer_familia_integration.sql"
-      }
+      },
+      "priorIntegrationDeltas": [
+        {
+          "previousPath": "packages/payments/src/infrastructure/persistence/drizzle/migrations/0037_multiplayer_familia_integration.sql",
+          "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/payments/0037_multiplayer_familia_integration.sql",
+          "sha256": "673f464337a7e22350f73d5f148f41e1bc06a5688cdb449137300aefa9084ece"
+        }
+      ]
     },
     "funnel": {
       "path": "packages/funnel/src/db/migrations",
@@ -3237,5 +3266,6 @@
         "0032_minor_sasquatch": "a41903a57da247e2ff316a226dfc3636df87fbf679b6cfbb55e3661014898e7f"
       }
     }
-  }
+  },
+  "latestIntegrationRemote": "7575b8c80a2660086a85bac71b207d43c06c37fb"
 }

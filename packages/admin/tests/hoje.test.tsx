@@ -147,6 +147,12 @@ describe('regras do Hoje', () => {
     expect(queueOwnerToday({ owner: null, substitute: null }, [], '2026-03-04')).toBe('Sem dono')
   })
 
+  test('fila protegida tem responsável por caso, sem alegar que o padrão lê todos', () => {
+    expect(
+      queueOwnerToday({ key: 'protegidos', owner: JULIO, substitute: HELENA }, [], '2026-03-04'),
+    ).toBe('Responsável definido por caso, conforme o acesso atual.')
+  })
+
   test('cobranças com problema: recusadas e expiradas', () => {
     expect(
       chargeProblems({
@@ -161,41 +167,55 @@ describe('regras do Hoje', () => {
   })
 })
 
+const HOURS = {
+  weekStart: '2026-11-30',
+  weeks: [
+    { weekStart: '2026-11-23', hours: 46, recorded: true, planned: 56 },
+    { weekStart: '2026-11-30', hours: 18.5, recorded: true, planned: 56 },
+  ],
+  entries: [],
+  mine: [{ front: 'caixa', hours: 10.5 }],
+  canLog: true,
+  reinforcement: 'atencao',
+}
+
 describe('tela Hoje', () => {
   test('aviso de ausência, o que vence para a pessoa, filas e o dia de ontem', async () => {
     const now = new Date()
     const today = new Date(now.getTime() - 3 * 3_600_000).toISOString().slice(0, 10)
     globalThis.fetch = ((input: string | URL | Request) => {
       const url = String(input instanceof Request ? input.url : input)
-      const body = url.startsWith('/api/admin/caixa')
-        ? caixaAt(now)
-        : url.startsWith('/api/team/absences')
-          ? { absences: [absence(today, today, HELENA)] }
-          : url.startsWith('/api/payments/stats/subscriptions')
-            ? { newInWindow: 2, canceledInWindow: 1, active: {}, mrrCents: '0', churnRate: 0 }
-            : url.startsWith('/api/payments/stats/daily')
-              ? {
-                  days: [],
-                  totals: {
-                    grossAmountInCents: '98500',
-                    netAmountInCents: '98500',
-                    refundedAmountInCents: '0',
-                    transactions: 6,
-                    cancellations: 0,
-                  },
-                }
-              : url.startsWith('/api/payments/stats')
+      const body = url.startsWith('/api/team/hours')
+        ? HOURS
+        : url.startsWith('/api/admin/caixa')
+          ? caixaAt(now)
+          : url.startsWith('/api/team/absences')
+            ? { absences: [absence(today, today, HELENA)] }
+            : url.startsWith('/api/payments/stats/subscriptions')
+              ? { newInWindow: 2, canceledInWindow: 1, active: {}, mrrCents: '0', churnRate: 0 }
+              : url.startsWith('/api/payments/stats/daily')
                 ? {
-                    totalCount: 6,
-                    paidCount: 5,
-                    paidAmountInCents: '98500',
-                    refundedAmountInCents: '0',
-                    byStatus: [{ status: 'FAILED', count: 1, amountInCents: '0' }],
-                    byMethod: [],
+                    days: [],
+                    totals: {
+                      grossAmountInCents: '98500',
+                      netAmountInCents: '98500',
+                      refundedAmountInCents: '0',
+                      transactions: 6,
+                      cancellations: 0,
+                    },
                   }
-                : url.startsWith('/api/live')
-                  ? { sessions: [], items: [] }
-                  : {}
+                : url.startsWith('/api/payments/stats')
+                  ? {
+                      totalCount: 6,
+                      paidCount: 5,
+                      paidAmountInCents: '98500',
+                      refundedAmountInCents: '0',
+                      byStatus: [{ status: 'FAILED', count: 1, amountInCents: '0' }],
+                      byMethod: [],
+                    }
+                  : url.startsWith('/api/live')
+                    ? { sessions: [], items: [] }
+                    : {}
       return Promise.resolve(
         new Response(JSON.stringify(body), {
           status: 200,
@@ -213,6 +233,10 @@ describe('tela Hoje', () => {
       })
     const text = container.textContent ?? ''
     expect(container.querySelector('h1')?.textContent).toContain('Helena')
+    // Semana em horas: o total, o limite e o estado escrito, com "Minhas horas" preenchido.
+    expect(text.replace(/\s/g, ' ')).toContain('18,5 h')
+    expect(text).toContain('Uma semana acima de 80%')
+    expect((container.querySelector('#horas-caixa') as HTMLInputElement | null)?.value).toBe('10,5')
     expect(text).toContain('Júlio está fora hoje. Helena cobre.')
     expect(text).toContain('Vence hoje ou amanhã para você')
     expect(text).toContain('Não consigo entrar no Kids do Theo')

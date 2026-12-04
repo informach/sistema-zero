@@ -1,7 +1,11 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import postgres from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
-import { applyMembersHistory, REVIEWED_MEMBERS_MIGRATION_COUNT } from '../helpers/members-history'
+import {
+  applyMembersHistory,
+  REVIEWED_MEMBERS_HISTORY_STAGES,
+  REVIEWED_MEMBERS_MIGRATION_COUNT,
+} from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 
 let rig: Awaited<ReturnType<typeof createMultiplayerRig>>,
@@ -20,7 +24,10 @@ beforeAll(async () => {
   await applyMembersHistory(rig.db.sql, true)
   const [prefix] = await rig.db.sql`select count(*)::int as count from drizzle.members_migrations`
   // Other files may have applied the complete shared history first. Both starting states are valid.
-  expect([238, REVIEWED_MEMBERS_MIGRATION_COUNT]).toContain(prefix!.count)
+  expect([
+    REVIEWED_MEMBERS_HISTORY_STAGES['before-hosting'],
+    REVIEWED_MEMBERS_MIGRATION_COUNT,
+  ]).toContain(prefix!.count)
   const replays = await Promise.allSettled([
     applyMembersHistory(rig.db.sql),
     applyMembersHistory(observed),

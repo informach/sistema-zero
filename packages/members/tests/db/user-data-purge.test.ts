@@ -64,6 +64,10 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     await conn.sql`insert into members.lesson_section_progress
       (user_id, account_id, lesson_id, section_id, revision)
       values (${profileId}, ${accountId}, ${lessonId}, ${randomUUID()}, 'revision')`
+    // Saúde do curso (Lote 11 da melhoria do admin): quem baixou o material também sai.
+    await conn.sql`insert into members.lesson_material_downloads
+      (lesson_id, course_id, attachment_id, user_id, first_at, last_at)
+      values (${lessonId}, ${courseId}, ${randomUUID()}, ${profileId}, now(), now())`
   }
 
   test('remove dados de todas as tabelas pessoais, inclusive as adicionadas recentemente', async () => {
@@ -160,6 +164,7 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
       'renewal_reminders_sent',
       'adult_journey_grants',
       'adult_journey_reached',
+      'lesson_material_downloads',
     ]
     for (const table of tables) {
       const rows = await conn.sql.unsafe<{ count: number }[]>(

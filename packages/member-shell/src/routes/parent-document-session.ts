@@ -1,5 +1,5 @@
-import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
+import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import { SessionUnavailableError } from '../lib/session-errors'
 import type { SessionUser } from '../lib/types'
 import type { SessionModule } from '../server/session'
@@ -11,7 +11,10 @@ export function parentRequestError(code: string, message: string, status: number
   return privateParentResponse({ error: { code, message } }, status)
 }
 
-/** Match the current cookie session to the document, without a financial-owner lookup. */
+/**
+ * Match the current cookie session to the document, without a financial-owner lookup. Aceita os
+ * dois portadores do responsável (Kids `parent` ou a sessão regular do Família): `lib/parent-session`.
+ */
 export async function readParentDocumentSession(
   session: Pick<SessionModule, 'getSession'>,
   request: Request,
@@ -33,18 +36,12 @@ export async function readParentDocumentSession(
   request.signal.throwIfAborted()
   if (!user)
     return parentRequestError('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-  if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.act || user.activeProfile)
-    return parentRequestError(
-      'PARENT_SESSION_REQUIRED',
-      'Use a própria sessão do responsável.',
-      403,
-    )
-  const userId = IdentityUuidSchema.safeParse(user.id),
-    sessionId = IdentityUuidSchema.safeParse(user.kids.sessionId),
-    documentSession = IdentityUuidSchema.safeParse(request.headers.get('x-sz-session'))
-  if (!userId.success || !sessionId.success)
-    return parentRequestError('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
-  if (!documentSession.success || documentSession.data !== sessionId.data)
+  const verdict = readParentSession(user)
+  if (!verdict.ok)
+    return verdict.reason === 'unauthorized'
+      ? parentRequestError('UNAUTHORIZED', 'Entre novamente na área dos responsáveis.', 401)
+      : parentRequestError('PARENT_SESSION_REQUIRED', 'Use a própria sessão do responsável.', 403)
+  if (!documentMatchesParentSession(request, verdict.parent))
     return parentRequestError('SESSION_CHANGED', 'A sessão mudou. Abra esta página novamente.', 409)
-  return { userId: userId.data, sessionId: sessionId.data }
+  return { userId: verdict.parent.userId, sessionId: verdict.parent.sessionId }
 }
