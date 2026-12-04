@@ -58,7 +58,12 @@ await runKidsComponentBrowser(
         })
       }
       if (url.pathname === '/api/ajuda/relato') return send({ received: true }, 201)
-      if (url.pathname === `/api/parents/children/${teo}/recados`)
+      // The component reads both resources concurrently. A denied child must be denied in
+      // both fixture endpoints; a stray 503 from the second one made the asserted error race.
+      if (
+        url.pathname === `/api/parents/children/${teo}/recados` ||
+        url.pathname === `/api/parents/children/${teo}/pedidos-de-ajuda`
+      )
         return send({ error: { code: 'CONTENT_NOT_FOUND', message: 'x' } }, 404)
       if (url.pathname === `/api/parents/children/${lua}/recados`)
         return send({
