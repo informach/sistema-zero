@@ -1,4 +1,4 @@
-name: Moedas — integrar histórico sem alterar staging
+name: Estúdio — integrar histórico sem alterar staging
 on:
   push:
     branches: [ops/moedas-videos-20261204]
@@ -16,7 +16,7 @@ jobs:
           fetch-depth: 0
       - name: Integrar somente o histórico já presente no código
         env:
-          EXPECTED_MAIN_SHA: 20900540dc26aa6c18c65a747c376b2c98b98eb1
+          EXPECTED_MAIN_SHA: 72caa91db8731bd5a59e2c6560fe9f7a2e729391
         run: |
           set -euo pipefail
           git fetch --no-tags origin main staging
@@ -27,7 +27,7 @@ jobs:
             echo "Histórico de main já integrado: $before"
             exit 0
           fi
-          for path in packages/core/src/course/publication-media.ts packages/core/src/course/publication-media.test.ts; do
+          for path in packages/studio/src/components/blocks/BlocklyPanel.tsx packages/studio/e2e/helpers/workspaceLifetime.ts packages/community-kids/e2e-lesson-layout/fixtures/workspace-lifetime.tsx packages/community-kids/e2e-lesson-layout/workspace-lifetime.spec.ts packages/community-kids/playwright.lesson-layout.config.ts; do
             test "$(git rev-parse "$actual_main:$path")" = "$(git rev-parse "$before:$path")"
           done
           git config user.name 'github-actions[bot]'
