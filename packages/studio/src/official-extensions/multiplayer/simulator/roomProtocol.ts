@@ -3,6 +3,7 @@ import type {
   ConfirmationCloseReason,
   LocalActionRequest,
   LocalRoomConfig,
+  LocalRoomParticipation,
   LocalRoomStats,
   NetworkProfile,
   PlayerSlot,
@@ -17,12 +18,23 @@ import type {
 
 export type RoomRequestBody =
   | { method: 'open'; config: LocalRoomConfig }
-  | { method: 'join' | 'leave'; slot: number }
+  | { method: 'join'; slot: number }
+  | { method: 'leave'; slot: number; participation?: LocalRoomParticipation }
   | { method: 'start' | 'pause' | 'resume' | 'reset' | 'dispose' }
   | { method: 'step'; ticks: number }
   | { method: 'network'; profile: NetworkProfile; slot?: number }
-  | { method: 'input'; slot: number; input: { action: string; values?: readonly number[] } }
-  | { method: 'action'; slot: number; request: LocalActionRequest }
+  | {
+      method: 'input'
+      slot: number
+      input: { action: string; values?: readonly number[] }
+      participation?: LocalRoomParticipation
+    }
+  | {
+      method: 'action'
+      slot: number
+      request: LocalActionRequest
+      participation?: LocalRoomParticipation
+    }
   | {
       method: 'confirmations-open' | 'confirmations-close'
       slot: number
