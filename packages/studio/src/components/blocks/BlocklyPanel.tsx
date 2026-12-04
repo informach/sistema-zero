@@ -826,7 +826,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
 
   const persistWorkspaceLayout = useCallback(
     (targetWorkspace: Blockly.Workspace) => {
-      // ⚠️⚠️ Uma regeneração JÁ agendada é superconjunto disto: ela grava
+      // !! Uma regeneração JÁ agendada é superconjunto disto: ela grava
       // blocksState, IR, arquivos e diagnósticos. Persistir o layout aqui seria
       // trabalho duplicado.
       //
@@ -1306,7 +1306,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // para o overlay de "carregando" pintar primeiro e a aba não congelar antes
     // do feedback.
     //
-    // ⚠️ Os efeitos colaterais (snapshot `lastAppliedBlocksStateRef`, guard
+    // ! Os efeitos colaterais (snapshot `lastAppliedBlocksStateRef`, guard
     // `isApplyingStateRef`, captura de posições) ficam DENTRO do rAF, NÃO antes.
     // Antes, o snapshot era setado ANTES do load; se o efeito
     // re-rodasse e CANCELASSE este rAF (cleanup) antes do frame, o workspace nunca
@@ -1363,14 +1363,16 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         // snapshot com o estado REAL salvo. O microtask é só um fallback (caso o
         // evento não dispare): também ressincroniza para que o dedup do listener
         // continue confiável e nenhuma normalização regenere/sobrescreva o código.
-        // ⚠️ O Blockly despacha eventos em `requestAnimationFrame → setTimeout(0)`
+        // ! O Blockly despacha eventos em `requestAnimationFrame → setTimeout(0)`
         // (events/utils.ts `fireInternal`). Um microtask rodava SEMPRE antes do
         // FINISHED_LOADING, e a abertura salvava, regenerava e repintava o projeto inteiro
         // DUAS vezes (medido em 19/11/2026: duas repinturas completas por abertura). No mesmo
         // caminho do despacho, este fallback entra na fila DEPOIS dele e só trabalha quando o
         // evento de fato não veio.
         afterBlocklyEventDispatch(() => {
-          if (!isApplyingStateRef.current) return
+          // A troca de parte/layout pode descartar este canvas antes do despacho. Um canvas
+          // descartado está vazio: ele nunca pode regenerar e sobrescrever o projeto vivo.
+          if (cancelled || !isApplyingStateRef.current) return
           // Fallback caso FINISHED_LOADING não dispare: restaura posições aqui.
           const preserved = preservedPositionsRef.current
           preservedPositionsRef.current = null
