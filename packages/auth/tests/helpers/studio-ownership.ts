@@ -34,7 +34,7 @@ export async function createStudioOwnershipRig() {
     profileRepository = new DrizzleProfileRepository(connection.db)
   return {
     ...connection,
-    async seedIdentity(accountId = randomUUID(), profileId = randomUUID()) {
+    async seedIdentity(accountId: string = randomUUID(), profileId: string = randomUUID()) {
       const account = UserAggregate.register({
         id: accountId,
         email: Email.create(`${accountId}@mp-fixture.invalid`),

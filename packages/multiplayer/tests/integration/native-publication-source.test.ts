@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { and, eq } from 'drizzle-orm'
 import { learningPublicationSubjects } from '../../../hub/src/infrastructure/persistence/drizzle/schema'
+import { and, eq } from '../../../hub/tests/drizzle-operators'
 import { createHubProvenanceRig } from '../../../hub/tests/helpers/studio-provenance'
 import { NativeStudioPublicationProofGateway } from '../../../members/src/infrastructure/gateways/native-studio-publication-proof.gateway'
 import { createMultiplayerRig } from '../helpers/rig'
