@@ -7,6 +7,7 @@ import {
   CourseCreditStartCommandSchema,
   type FamilyCourseCreditInput,
   familyCourseCredit,
+  familyCourseCreditCeilingCents,
 } from '../src/family-commerce'
 
 // Proposta Família, "Regra proposta do crédito": um curso avulso, primeira assinatura, pago e não
@@ -193,5 +194,19 @@ describe('contrato funil ↔ Payments do crédito do curso', () => {
         releaseReason: 'SOURCE_REFUNDED',
       }).success,
     ).toBe(true)
+  })
+})
+
+describe('teto do crédito pela base (proposta Família)', () => {
+  test('12 meses: o crédito pode zerar a base; mensal: a primeira cobrança fica no mínimo do cartão', () => {
+    expect(familyCourseCreditCeilingCents({ netCents: 319_000, recurring: false })).toBe(319_000)
+    expect(familyCourseCreditCeilingCents({ netCents: 29_700, recurring: true })).toBe(29_400)
+    expect(familyCourseCreditCeilingCents({ netCents: 200, recurring: true })).toBe(0)
+    // O exemplo da proposta: curso de R$ 197, primeira mensalidade de R$ 100.
+    const ceiling = familyCourseCreditCeilingCents({ netCents: 29_700, recurring: true })
+    expect(29_700 - Math.min(19_700, ceiling)).toBe(10_000)
+    expect(() => familyCourseCreditCeilingCents({ netCents: -1, recurring: true })).toThrow(
+      RangeError,
+    )
   })
 })

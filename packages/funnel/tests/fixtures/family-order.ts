@@ -417,6 +417,7 @@ export function recordingPayments() {
     idempotencyKey: string
     amountCents: number
     metadata: Readonly<Record<string, string>>
+    courseCredit?: Readonly<{ firstChargeCents: number; courseCreditId: string }> | null
   }[] = []
   /** Cobranças que existem no Payments, inclusive as que tiveram a resposta perdida. */
   const created: (PaymentOrigin & { kind: ChargeKind; paymentId: string })[] = []
@@ -429,6 +430,7 @@ export function recordingPayments() {
       idempotencyKey: string
       amountCents: number
       metadata: Readonly<Record<string, string>>
+      courseCredit?: Readonly<{ firstChargeCents: number; courseCreditId: string }> | null
     }>,
   ): ChargeResult {
     calls.push({
@@ -436,6 +438,7 @@ export function recordingPayments() {
       idempotencyKey: input.idempotencyKey,
       amountCents: input.amountCents,
       metadata: input.metadata,
+      ...(input.courseCredit ? { courseCredit: input.courseCredit } : {}),
     })
     const mode = behavior[kind]
     if (mode === 'rejected') return { state: 'rejected', reason: 'Dados recusados.' }
@@ -447,7 +450,8 @@ export function recordingPayments() {
         subscriptionId: kind === 'subscription' ? randomUUID() : null,
         orderId: input.metadata.familyOrderId ?? '',
         chargeId: input.metadata.chargeId ?? '',
-        amountCents: input.amountCents,
+        // O pagamento criado é o da primeira cobrança (a reduzida pelo crédito do curso).
+        amountCents: input.courseCredit?.firstChargeCents ?? input.amountCents,
       }
       created.push(payment)
       byKey.set(input.idempotencyKey, payment)

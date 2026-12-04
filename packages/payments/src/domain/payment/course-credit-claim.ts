@@ -19,6 +19,13 @@ export const COURSE_CREDIT_TARGET_LIMIT = 10
 /** Depois de iniciar, quanto esperar até tratar uma cobrança AUSENTE como nunca enviada. */
 export const COURSE_CREDIT_EXECUTION_WINDOW_MS = 120_000
 
+/**
+ * Até quando, depois de iniciar, a primeira cobrança reduzida de uma assinatura financiada pelo
+ * crédito ainda pode ser preparada: metade da janela. Preparar na Efí (orçamento total de 30 s)
+ * termina e grava a cobrança PENDING antes de a ausência dela poder provar "não enviada".
+ */
+export const COURSE_CREDIT_CHARGE_AUTHORITY_MS = COURSE_CREDIT_EXECUTION_WINDOW_MS / 2
+
 export type CourseCreditReleaseReason =
   | 'BEFORE_TARGET_EXECUTION'
   | 'TARGETS_UNPAID'
@@ -205,4 +212,38 @@ export function readCourseCreditHistory(value: unknown): CourseCreditClaim[] {
       throw new ValidationError('Histórico do crédito do curso incoerente')
     return claim
   })
+}
+
+/** A cobrança do pedido que o crédito financia (plano mensal: a primeira cobrança da base). */
+export interface CourseCreditFundedCharge {
+  consumerId: string
+  orderId: string
+  idempotencyKey: string
+  chargeId: string
+  creditInCents: bigint
+}
+
+/**
+ * O crédito autoriza uma primeira cobrança reduzida só quando está EXECUTING para o mesmo pedido,
+ * com esta cobrança entre as registradas, o valor exato do desconto e dentro do prazo de autoridade.
+ */
+export function courseCreditAuthorizesCharge(
+  claim: CourseCreditClaim | null,
+  charge: CourseCreditFundedCharge,
+  now: Date,
+): boolean {
+  if (
+    !claim ||
+    claim.state !== 'EXECUTING' ||
+    claim.consumerId !== charge.consumerId ||
+    claim.orderId !== charge.orderId ||
+    BigInt(claim.amountInCents) !== charge.creditInCents ||
+    !claim.targets.some(
+      (target) =>
+        target.idempotencyKey === charge.idempotencyKey && target.chargeId === charge.chargeId,
+    )
+  )
+    return false
+  const elapsed = now.getTime() - Date.parse(claim.startedAt ?? '')
+  return Number.isFinite(elapsed) && elapsed >= 0 && elapsed < COURSE_CREDIT_CHARGE_AUTHORITY_MS
 }

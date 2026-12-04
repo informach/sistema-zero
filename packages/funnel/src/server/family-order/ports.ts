@@ -166,6 +166,11 @@ export interface PaymentsPort {
       payer: PayerData
       card: Readonly<{ token: string; brand: string; last4: string }>
       metadata: Readonly<Record<string, string>>
+      /**
+       * Mensal com o crédito do curso: a primeira cobrança reduzida e a reserva que a financia
+       * (já iniciada com esta cobrança). `amountCents` continua o preço de cada ciclo.
+       */
+      courseCredit: Readonly<{ firstChargeCents: number; courseCreditId: string }> | null
     }>,
   ): Promise<ChargeResult>
   /** Pagamento que o pedido não conhece: `null` = não é de um pedido familiar. */

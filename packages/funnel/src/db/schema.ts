@@ -587,6 +587,11 @@ export const orderCharges = funil.table(
     agreementRef: uuid('agreement_ref'),
     componentIds: jsonb('component_ids').$type<string[]>().notNull(),
     amountCents: integer('amount_cents').notNull(),
+    /**
+     * Assinatura com o crédito do curso (proposta Família, mensal): a primeira cobrança, reduzida
+     * pelo crédito; `amount_cents` segue o preço de cada ciclo. Nulo = primeira cobrança cheia.
+     */
+    firstChargeCents: integer('first_charge_cents'),
     idempotencyKey: text('idempotency_key').notNull(),
     paymentId: uuid('payment_id'),
     subscriptionId: uuid('subscription_id'),
@@ -617,6 +622,10 @@ export const orderCharges = funil.table(
       sql`${t.state} in ('pending', 'dispatched', 'paid', 'failed')`,
     ),
     check('order_charges_amount_check', sql`${t.amountCents} > 0`),
+    check(
+      'order_charges_first_charge_check',
+      sql`${t.firstChargeCents} is null or (${t.kind} = 'subscription' and ${t.firstChargeCents} >= 300 and ${t.firstChargeCents} < ${t.amountCents})`,
+    ),
     check(
       'order_charges_agreement_check',
       sql`(${t.kind} = 'subscription') = (${t.agreementRef} is not null)`,

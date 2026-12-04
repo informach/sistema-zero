@@ -17,6 +17,7 @@ import {
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { CourseCreditLookup } from '../../domain/ports/course-credit-lookup.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
+import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
 
 const UNPAID = new Set(['FAILED', 'EXPIRED', 'CANCELED'])
@@ -54,6 +55,7 @@ export class CourseCreditService {
   constructor(
     private readonly payments: PaymentRepository,
     private readonly lookup: CourseCreditLookup,
+    private readonly subscriptions: SubscriptionRepository,
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
@@ -196,21 +198,49 @@ export class CourseCreditService {
     return claim
   }
 
-  /** A cobrança do pedido pela chave dele, conferida pelo vínculo gravado no próprio pagamento. */
+  /**
+   * A cobrança do pedido pela chave dele, conferida pelo vínculo gravado no próprio pagamento. A
+   * chave de uma assinatura é a da assinatura: o dinheiro é o pagamento da primeira cobrança dela
+   * (a da origem de cobrança gravada), que herda o `familyOrderId` e o `chargeId` da assinatura.
+   */
   private async targetPayment(
     claim: CourseCreditClaim,
     target: CourseCreditClaim['targets'][number],
   ): Promise<PaymentAggregate | null> {
-    const payment = await this.payments.findByIdempotencyKey(
-      claim.consumerId,
-      target.idempotencyKey,
-    )
+    const payment =
+      (await this.payments.findByIdempotencyKey(claim.consumerId, target.idempotencyKey)) ??
+      (await this.firstSubscriptionPayment(claim, target))
     if (!payment) return null
     if (
       payment.id === claim.sourcePaymentId ||
       payment.metadata.familyOrderId !== claim.orderId ||
       payment.metadata.chargeId !== target.chargeId
     )
+      throw new CourseCreditConflictError('A cobrança informada não é deste pedido.')
+    return payment
+  }
+
+  private async firstSubscriptionPayment(
+    claim: CourseCreditClaim,
+    target: CourseCreditClaim['targets'][number],
+  ): Promise<PaymentAggregate | null> {
+    const subscription = await this.subscriptions.findByIdempotencyKey(
+      claim.consumerId,
+      target.idempotencyKey,
+    )
+    if (!subscription) return null
+    if (
+      subscription.metadata.familyOrderId !== claim.orderId ||
+      subscription.metadata.chargeId !== target.chargeId
+    )
+      throw new CourseCreditConflictError('A cobrança informada não é deste pedido.')
+    const chargeId = subscription.billingOrigin?.identity.chargeId
+    if (!chargeId) return null
+    const payment = await this.payments.findByIdempotencyKey(
+      claim.consumerId,
+      `sub:${subscription.id}:charge:${chargeId}`,
+    )
+    if (payment && payment.subscriptionId !== subscription.id)
       throw new CourseCreditConflictError('A cobrança informada não é deste pedido.')
     return payment
   }

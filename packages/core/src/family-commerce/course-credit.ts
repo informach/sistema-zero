@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { InstantSchema } from '../contracts'
+import { PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS } from '../family-plan'
 import { IdentityUuidSchema } from '../identity'
 
 /**
@@ -75,6 +76,22 @@ export type FamilyCourseCredit =
 function cents(value: number, label: string): number {
   if (!Number.isSafeInteger(value) || value < 0) throw new RangeError(`${label} inválido.`)
   return value
+}
+
+/**
+ * Teto do crédito para a base cotada (o `baseNetCents` da regra). A base de 12 meses é paga de uma
+ * vez e o crédito pode zerá-la. No mensal, o crédito reduz só a primeira cobrança, que vai ao
+ * cartão e não pode ficar abaixo do mínimo da operadora; enquanto a primeira mensalidade sem
+ * cobrança não existe, o teto é a base menos esse mínimo (o mesmo da troca de plano,
+ * `PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`: o Payments recusa primeira cobrança abaixo de R$ 3), e a
+ * parte não aproveitada aparece antes do aceite. As cobranças seguintes do mensal são sempre o
+ * preço cheio.
+ */
+export function familyCourseCreditCeilingCents(
+  base: Readonly<{ netCents: number; recurring: boolean }>,
+): number {
+  const net = cents(base.netCents, 'Valor da base')
+  return base.recurring ? Math.max(0, net - PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS) : net
 }
 
 export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourseCredit {

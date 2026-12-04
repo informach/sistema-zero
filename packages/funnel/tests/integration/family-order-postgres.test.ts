@@ -1103,8 +1103,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const ctx = setup([ANNUAL_PLAN], 10_000)
       ctx.facts.state.paidCents = 5_000
       const options = async () =>
-        (await ctx.service.courseCreditOptions({ accountId: ctx.accountId, baseNetCents: 319_000 }))
-          .options
+        (
+          await ctx.service.courseCreditOptions({
+            accountId: ctx.accountId,
+            baseNetCents: 319_000,
+            baseRecurring: false,
+          })
+        ).options
       expect((await options()).map((item) => [item.creditCents, item.unusedCents])).toEqual([
         [5_000, 0],
       ])
@@ -1465,17 +1470,63 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(attention?.credit).toEqual({ state: 'reserved', requiresReview: false })
     })
 
-    test('crédito do curso com plano mensal é recusado antes de reservar, gravar ou cobrar', async () => {
-      for (const items of [[MONTHLY_PLAN], [MONTHLY_PLAN, ANNUAL_LIBRARY]]) {
-        const ctx = setup(items, 10000)
-        const input = ctx.input(ctx.credit(5000))
-        expect(await failureMessage(ctx.service.create(input))).toBe(
-          'Por enquanto, o crédito do curso vale no plano de 12 meses.',
-        )
-        expect(await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)).toBeNull()
-        expect(ctx.credits.calls).toEqual([])
-        expect(ctx.payments.calls).toHaveLength(0)
-      }
+    test('proposta Família, mensal: a primeira cobrança sai de R$ 100 com a reserva iniciada e as seguintes são de R$ 297', async () => {
+      const monthly = { ...MONTHLY_PLAN, cents: 29_700 }
+      const ctx = setup([monthly, ANNUAL_LIBRARY], 19_700)
+      const order = await ctx.create(ctx.credit(19_700))
+      const subscription = ctx.payments.calls.find((call) => call.kind === 'subscription')
+      const detail = await ctx.store.detail(order.orderId)
+      const claimId = detail?.order.creditApplicationId
+      if (typeof claimId !== 'string') throw new Error('o pedido não guardou a reserva do crédito')
+      // A recorrência é o preço cheio; só a primeira cobrança leva o crédito, com a reserva.
+      expect(subscription?.amountCents).toBe(29_700)
+      expect(subscription?.courseCredit).toEqual({
+        firstChargeCents: 10_000,
+        courseCreditId: claimId,
+      })
+      expect(ctx.credits.calls.slice(0, 2)).toEqual(['reserve', 'start'])
+      const base = detail?.charges.find((charge) => charge.kind === 'subscription')
+      expect(base).toMatchObject({ amountCents: 29_700, firstChargeCents: 10_000 })
+      // A biblioteca de 12 meses é cobrada inteira, sem crédito.
+      const library = detail?.charges.find((charge) => charge.kind === 'one_time')
+      expect(library?.firstChargeCents).toBeNull()
+      expect(library?.amountCents).toBe(ANNUAL_LIBRARY.cents)
+      const credited = detail?.fundings.filter((item) => item.componentId === base?.componentIds[0])
+      expect(credited?.map((item) => [item.sourceKind, item.amountCents]).sort()).toEqual([
+        ['credit', 19_700],
+        ['payment', 10_000],
+      ])
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      const after = await ctx.store.detail(order.orderId)
+      expect(after?.order.creditState).toBe('applied')
+      expect(after?.components.every((item) => item.fundingState === 'funded')).toBe(true)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
+
+    test('mensal com crédito: resposta perdida da primeira cobrança é adotada pelo valor reduzido', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 19_700)
+      ctx.payments.behavior.subscription = 'lost'
+      const order = await ctx.create(ctx.credit(19_700))
+      const lost = ctx.payments.created.find((item) => item.kind === 'subscription')
+      expect(lost?.amountCents).toBe(10_000)
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      const detail = await ctx.store.detail(order.orderId)
+      expect(detail?.charges[0]?.paymentId).toBe(lost?.paymentId)
+      expect(detail?.order.creditState).toBe('applied')
+    }, 60_000)
+
+    test('mensal: crédito acima do que a primeira mensalidade comporta é recusado antes de reservar', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 29_700)
+      const input = ctx.input(ctx.credit(29_700))
+      expect(await failureMessage(ctx.service.create(input))).toBe(
+        'O valor do crédito do curso mudou. Confira o novo valor antes de continuar.',
+      )
+      expect(await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)).toBeNull()
+      expect(ctx.credits.calls).toEqual([])
+      expect(ctx.payments.calls).toHaveLength(0)
     })
 
     test('crédito do curso fora da base de 12 meses é recusado (biblioteca avulsa)', async () => {

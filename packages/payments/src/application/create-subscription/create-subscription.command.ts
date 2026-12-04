@@ -14,6 +14,11 @@ export interface CreateSubscriptionCommand {
   amountInCents: number
   /** First charge only; amountInCents remains the full recurring price. */
   firstChargeAmountInCents?: number
+  /**
+   * Reserva do crédito do curso avulso que financia a redução da primeira cobrança (plano mensal
+   * da família). Só o funil, só com `firstChargeAmountInCents` e a reserva iniciada para o pedido.
+   */
+  courseCreditId?: string
   /** Intervalo entre cobranças, em meses (≥ 1). */
   intervalMonths: number
   /** Total de cobranças; ausente/null = ilimitado. */

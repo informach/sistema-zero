@@ -205,7 +205,11 @@ function buildApp(opts: BuildOpts = {}) {
   }
 
   const app = createServer({
-    courseCredits: new CourseCreditService(repo, new InMemoryCourseCreditLookup(repo)),
+    courseCredits: new CourseCreditService(
+      repo,
+      new InMemoryCourseCreditLookup(repo),
+      subscriptionRepo,
+    ),
     resolveSupersededRecovery: new ResolveSupersededRecoveryService(
       { findById: async () => null },
       {

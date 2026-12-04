@@ -17,6 +17,7 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { prepareTestDatabase } from './test-database'
 
 const databaseUrl = await prepareTestDatabase('sistemazero_course_credit_test')
@@ -47,7 +48,11 @@ describe.skipIf(!databaseUrl)('crédito do curso avulso no PostgreSQL real', () 
       migrationsSchema: 'drizzle',
     })
     payments = new DrizzlePaymentRepository(connection.db)
-    service = new CourseCreditService(payments, new DrizzleCourseCreditLookup(connection.db))
+    service = new CourseCreditService(
+      payments,
+      new DrizzleCourseCreditLookup(connection.db),
+      new DrizzleSubscriptionRepository(connection.db),
+    )
   }, 60_000)
 
   afterAll(async () => {

@@ -119,6 +119,8 @@ export const CourseCreditOptionsInputSchema = z.strictObject({
   accountId: uuid,
   /** A base mostrada na tela (só para exibir quanto abate; o pedido confere de novo). */
   baseNetCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+  /** A base mostrada é a mensal (o crédito reduz só a primeira cobrança). */
+  baseRecurring: z.boolean(),
 })
 
 export const SelectOrderProfilesInputSchema = z.strictObject({
@@ -523,6 +525,15 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         if (!recurringCard) return
         const intervalMonths = chargeInterval(detail, charge)
         if (intervalMonths === null) return
+        // Primeira cobrança reduzida pelo crédito do curso: o Payments confere a reserva iniciada.
+        const courseCredit =
+          charge.firstChargeCents !== null && detail.order.creditApplicationId
+            ? {
+                firstChargeCents: charge.firstChargeCents,
+                courseCreditId: detail.order.creditApplicationId,
+              }
+            : null
+        if (charge.firstChargeCents !== null && !courseCredit) return
         send = () =>
           deps.payments.createSubscription({
             ...common,
@@ -531,6 +542,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
             intervalMonths,
             description: 'Sistema Zero — plano da família',
             card: recurringCard,
+            courseCredit,
           })
       } else {
         if (!oneTimeMethod) return
@@ -720,7 +732,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           accountId: input.accountId,
           familyId,
           coverage,
-          baseNetCents: input.baseNetCents,
+          base: { netCents: input.baseNetCents, recurring: input.baseRecurring },
         }),
       }
     },
@@ -817,15 +829,23 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       if (oneTimeNewMoney > 0 && (!input.payer || !input.oneTimeMethod))
         throw new FamilyOrderValidationError('Escolha como pagar os componentes avulsos.')
       const charges = [
-        ...groups.recurring.map((group) => ({
-          id: stableUuid(orderId, 'charge', 'subscription', group.agreementRef),
-          orderId,
-          kind: 'subscription' as const,
-          agreementRef: group.agreementRef,
-          componentIds: [...group.componentIds],
-          amountCents: group.amountCents,
-          idempotencyKey: `family-order:${orderId}:subscription:${group.agreementRef}`,
-        })),
+        ...groups.recurring.map((group) => {
+          // Mensal com o crédito do curso: só a primeira cobrança sai reduzida.
+          const credit = group.componentIds.reduce(
+            (sum, id) => sum + (lines.get(id)?.creditAppliedCents ?? 0),
+            0,
+          )
+          return {
+            id: stableUuid(orderId, 'charge', 'subscription', group.agreementRef),
+            orderId,
+            kind: 'subscription' as const,
+            agreementRef: group.agreementRef,
+            componentIds: [...group.componentIds],
+            amountCents: group.amountCents,
+            firstChargeCents: credit > 0 ? group.amountCents - credit : null,
+            idempotencyKey: `family-order:${orderId}:subscription:${group.agreementRef}`,
+          }
+        }),
         ...(oneTimeNewMoney > 0
           ? [
               {
@@ -837,6 +857,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
                   .filter((item) => (lines.get(item.componentId)?.newMoneyCents ?? 0) > 0)
                   .map((item) => item.componentId),
                 amountCents: oneTimeNewMoney,
+                firstChargeCents: null,
                 idempotencyKey: `family-order:${orderId}:one-time`,
               },
             ]

@@ -4,6 +4,7 @@ import {
   type FamilyPricingQuote,
   type FamilyQuoteCoverage,
   familyCourseCredit,
+  familyCourseCreditCeilingCents,
 } from '@sistemazero/core/family-commerce'
 import {
   type CourseCreditFacts,
@@ -27,10 +28,6 @@ export const COURSE_CREDIT_REFUSALS: Readonly<Record<FamilyCourseCreditRefusal, 
     'O curso é do outro adulto da família, e ele precisa autorizar o uso do crédito.',
   nothing_to_credit: 'Não há valor de crédito a usar nesta compra.',
 }
-
-/** Por enquanto o crédito entra só na base de 12 meses (o mensal com crédito é o passo seguinte). */
-export const COURSE_CREDIT_ANNUAL_ONLY =
-  'Por enquanto, o crédito do curso vale no plano de 12 meses.'
 
 export type CourseCreditFactsDeps = Readonly<{
   family: Pick<FamilyAuthority, 'courseCreditAdults'>
@@ -57,6 +54,7 @@ async function evaluate(
     familyId: string
     orderId: string | null
     coverage: FamilyQuoteCoverage
+    /** O teto da regra: a base cotada, no mensal menos o mínimo da primeira cobrança no cartão. */
     baseNetCents: number
     paymentId?: string
   }>,
@@ -113,7 +111,11 @@ async function evaluate(
     })
 }
 
-/** A base da cotação que recebe o crédito, ou a frase que diz por que não há. */
+/**
+ * A base da cotação que recebe o crédito, ou a frase que diz por que não há. No mensal o crédito
+ * reduz só a primeira cobrança da base; nos 12 meses, a base paga de uma vez. Bibliotecas e extras
+ * ficam fora nos dois casos.
+ */
 function creditableBase(quote: FamilyPricingQuote) {
   const base = quote.components.find(
     (item) => item.benefits.familyProfileCapacity > 0 && !item.coTerm,
@@ -121,11 +123,15 @@ function creditableBase(quote: FamilyPricingQuote) {
   if (!base) throw new FamilyOrderValidationError('O crédito do curso vale na assinatura familiar.')
   if (base.renewsLicense)
     throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_first_subscription)
-  if (quote.components.some((item) => item.pricingMode === 'subscription'))
-    throw new FamilyOrderValidationError(COURSE_CREDIT_ANNUAL_ONLY)
   const line = quote.snapshot.lines.find((item) => item.componentId === base.componentId)
   if (!line) throw new FamilyOrderValidationError('A base da assinatura não está na cotação.')
-  return { componentId: base.componentId, netCents: line.netCents }
+  return {
+    componentId: base.componentId,
+    ceilingCents: familyCourseCreditCeilingCents({
+      netCents: line.netCents,
+      recurring: base.pricingMode === 'subscription',
+    }),
+  }
 }
 
 /**
@@ -150,7 +156,7 @@ export async function resolveOrderCourseCredit(
     familyId: input.familyId,
     orderId: input.orderId,
     coverage: input.coverage,
-    baseNetCents: base.netCents,
+    baseNetCents: base.ceilingCents,
     paymentId: input.sourcePaymentId,
   })
   if (!found) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_eligible)
@@ -180,17 +186,26 @@ export type CourseCreditOption = Readonly<{
   refusal: Readonly<{ reason: FamilyCourseCreditRefusal; message: string }> | null
 }>
 
-/** Cursos dos adultos da família e quanto cada um abateria da base mostrada na tela. */
+/**
+ * Cursos dos adultos da família e quanto cada um abateria da base mostrada na tela (mensal ou de
+ * 12 meses), com o mesmo teto que o pedido confere.
+ */
 export async function courseCreditOptions(
   deps: CourseCreditFactsDeps,
   input: Readonly<{
     accountId: string
     familyId: string
     coverage: FamilyQuoteCoverage
-    baseNetCents: number
+    base: Readonly<{ netCents: number; recurring: boolean }>
   }>,
 ): Promise<readonly CourseCreditOption[]> {
-  const evaluated = await evaluate(deps, { ...input, orderId: null })
+  const evaluated = await evaluate(deps, {
+    accountId: input.accountId,
+    familyId: input.familyId,
+    coverage: input.coverage,
+    orderId: null,
+    baseNetCents: familyCourseCreditCeilingCents(input.base),
+  })
   return evaluated.map(({ purchase, source, result }) => ({
     paymentId: purchase.paymentId,
     ownerAccountId: purchase.accountId,

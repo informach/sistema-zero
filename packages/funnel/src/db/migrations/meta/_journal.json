@@ -232,6 +232,13 @@
       "when": 1796409200330,
       "tag": "0032_aspiring_eddie_brock",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796410607728,
+      "tag": "0033_furry_mathemanic",
+      "breakpoints": true
     }
   ]
 }

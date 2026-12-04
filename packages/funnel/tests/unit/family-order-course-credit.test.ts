@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { CourseCreditClaimView, FamilyQuoteCoverage } from '@sistemazero/core/family-commerce'
 import {
-  COURSE_CREDIT_ANNUAL_ONLY,
   COURSE_CREDIT_REFUSALS,
   type CourseCreditFactsDeps,
   courseCreditOptions,
@@ -231,7 +230,30 @@ describe('crédito do curso: o servidor confere o valor antes do pedido', () => 
     expect(history.asked.hadBase).toBe(1)
   })
 
-  test('mensal, biblioteca sozinha e renovação recusam antes de consultar qualquer dono', async () => {
+  test('mensal: o crédito reduz a primeira mensalidade e deixa ao menos o mínimo do cartão', async () => {
+    const monthly = { ...MONTHLY_PLAN, cents: 29_700 }
+    for (const [items, paid, credit] of [
+      // O exemplo da proposta: curso de R$ 197, primeira mensalidade de R$ 100.
+      [[monthly], 19_700, 19_700],
+      // Curso que cobriria a base inteira: a primeira cobrança fica em R$ 3 (a sobra aparece).
+      [[monthly], 29_700, 29_400],
+      // A biblioteca de 12 meses ao lado não recebe crédito.
+      [[monthly, ANNUAL_LIBRARY], 50_000, 29_400],
+    ] as const) {
+      const paymentId = randomUUID()
+      const quote = familyQuote(items)
+      const { deps } = facts([{ paymentId, owner: BUYER, paidCents: paid }])
+      expect(
+        await resolve(deps, { sourcePaymentId: paymentId, quote, expectedCreditCents: credit }),
+      ).toEqual({
+        sourcePaymentId: paymentId,
+        baseComponentId: quote.components[0]?.componentId ?? '',
+        creditCents: credit,
+      })
+    }
+  })
+
+  test('biblioteca sozinha e renovação recusam antes de consultar qualquer dono', async () => {
     const paymentId = randomUUID()
     const { deps, asked } = facts([{ paymentId, owner: BUYER, paidCents: 19_700 }])
     const renewal = familyQuote([ANNUAL_PLAN])
@@ -252,8 +274,6 @@ describe('crédito do curso: o servidor confere o valor antes do pedido', () => 
       ],
     }
     for (const [quote, text] of [
-      [familyQuote([MONTHLY_PLAN]), COURSE_CREDIT_ANNUAL_ONLY],
-      [familyQuote([MONTHLY_PLAN, ANNUAL_LIBRARY]), COURSE_CREDIT_ANNUAL_ONLY],
       [familyQuote([ANNUAL_LIBRARY]), 'O crédito do curso vale na assinatura familiar.'],
       [renewing, COURSE_CREDIT_REFUSALS.not_first_subscription],
     ] as const)
@@ -284,7 +304,7 @@ describe('crédito do curso: as opções da tela', () => {
       accountId: BUYER,
       familyId: FAMILY,
       coverage: NO_PLAN,
-      baseNetCents: 10_000,
+      base: { netCents: 10_000, recurring: false },
     })
     expect(
       options.map(({ paymentId, creditCents, unusedCents, refusal }) => ({
@@ -306,6 +326,18 @@ describe('crédito do curso: as opções da tela', () => {
     expect(options[1]?.refusal?.message).toBe(COURSE_CREDIT_REFUSALS.owner_authorization_required)
   })
 
+  test('na base mensal a opção mostra o teto da primeira mensalidade e o que sobra', async () => {
+    const paymentId = randomUUID()
+    const { deps } = facts([{ paymentId, owner: BUYER, paidCents: 29_700 }])
+    const [option] = await courseCreditOptions(deps, {
+      accountId: BUYER,
+      familyId: FAMILY,
+      coverage: NO_PLAN,
+      base: { netCents: 29_700, recurring: true },
+    })
+    expect(option).toMatchObject({ creditCents: 29_400, unusedCents: 300, refusal: null })
+  })
+
   test('sem curso, a lista vem vazia sem perguntar ao Payments', async () => {
     const { deps, asked } = facts([])
     expect(
@@ -313,7 +345,7 @@ describe('crédito do curso: as opções da tela', () => {
         accountId: BUYER,
         familyId: FAMILY,
         coverage: NO_PLAN,
-        baseNetCents: 10_000,
+        base: { netCents: 10_000, recurring: false },
       }),
     ).toEqual([])
     expect(asked.sources).toEqual([])

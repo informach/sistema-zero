@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import {
   type FamilyPricingQuote,
+  familyCourseCreditCeilingCents,
   type PricingQuoteSnapshot,
   PricingQuoteSnapshotSchema,
   type PurchasedOfferComponent,
@@ -188,9 +189,17 @@ export function buildFamilyOrder(
   })
   let funded: PricingQuoteSnapshot = priced
   try {
-    // Base mensal com crédito na 1ª cobrança ainda não é montada aqui (só a de 12 meses).
-    if (input.courseCredit && !oneTime.has(input.courseCredit.baseComponentId))
-      throw new Error('O crédito do curso vale, por enquanto, no plano de 12 meses.')
+    // Na base mensal o crédito reduz só a 1ª cobrança, que não fica abaixo do mínimo do cartão.
+    const credit = input.courseCredit
+    if (credit && !oneTime.has(credit.baseComponentId)) {
+      const line = priced.lines.find((item) => item.componentId === credit.baseComponentId)
+      if (
+        !line ||
+        credit.creditCents >
+          familyCourseCreditCeilingCents({ netCents: line.netCents, recurring: true })
+      )
+        throw new Error('O crédito do curso passa do que a primeira mensalidade comporta.')
+    }
     if (input.courseCredit)
       funded = applyCourseCreditToBase(
         priced,

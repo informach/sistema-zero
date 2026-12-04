@@ -16,13 +16,26 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   E nenhuma base FINANCIADA da família em outro pedido (`store.familyHadBase`, mesma régua
   `baseComponentRow`; 200 ou mais componentes contam como base). A reserva do PRÓPRIO pedido não
   conta como uso (retomada pela mesma chave).
-- **Por enquanto só no plano de 12 meses:** `creditableBase` exige base sem `coTerm`, sem
-  `renewsLicense` e NENHUM componente `subscription` (mensal com crédito → "Por enquanto, o crédito
-  do curso vale no plano de 12 meses."; biblioteca sozinha → "O crédito do curso vale na assinatura
-  familiar."). `buildFamilyOrder` recebe `courseCredit {baseComponentId, creditCents}` e aloca com
-  `applyCourseCreditToBase` (só a linha da base). Ainda NÃO entram: cupom (`couponCents: 0`), a
-  autorização do outro adulto (`ownerAuthorized: false` → `owner_authorization_required`), mensal
-  com primeira cobrança ≥ R$ 3 e o estorno de curso já usado.
+- **Plano de 12 meses e mensal (passo 6):** `creditableBase` exige base sem `coTerm` e sem
+  `renewsLicense`, e devolve `{componentId, ceilingCents}` com o teto do Core
+  (`familyCourseCreditCeilingCents`): no anual, a base inteira; no mensal (`pricingMode:
+  'subscription'`), a base menos R$ 3 (`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`, o mínimo de cartão
+  da Efí). Ex.: curso de R$ 197 → primeira mensalidade de R$ 100; curso de R$ 297 → crédito de
+  R$ 294 e os R$ 3 que sobram aparecem como não usados antes do aceite. Biblioteca sozinha ou
+  renovação → "O crédito do curso vale na assinatura familiar.". `buildFamilyOrder` recebe
+  `courseCredit {baseComponentId, creditCents}`, aloca com `applyCourseCreditToBase` e, na base
+  recorrente, recusa crédito acima do teto ("O crédito do curso passa do que a primeira
+  mensalidade comporta."). Mensal com primeira cobrança de R$ 0 é o passo 9. Ainda NÃO entram:
+  cupom (`couponCents: 0`), a autorização do outro adulto (`ownerAuthorized: false` →
+  `owner_authorization_required`) e o estorno de curso já usado.
+- **Primeira mensalidade reduzida:** `order_charges.first_charge_cents` (migration `0033`, CHECK:
+  nulo, ou cobrança `subscription` com ≥ 300 e < `amount_cents`) guarda a primeira cobrança
+  (preço cheio − crédito da base). O `dispatch` manda ao Payments `createSubscription({...,
+  courseCredit: {firstChargeCents, courseCreditId: order.creditApplicationId}})`, que vira
+  `firstChargeAmountInCents` + `courseCreditId` no `POST /subscriptions` (o Payments só aceita a
+  redução com a reserva iniciada para este pedido, esta cobrança e este valor). Sem reserva
+  guardada não despacha. `adoptPayment` compara o valor com `coalesce(first_charge_cents,
+  amount_cents)` (resposta perdida da primeira cobrança reduzida é adotada).
 - **Persistência:** `family_orders.credit_source_payment_id` (migration `0032`, CHECK só com
   crédito > 0); `credit_application_id` guarda o id da reserva do curso.
 - **Ciclo da reserva** (`CreditsPort`, `gatewayCredits` em `/payments/course-credits*`): `reserve`
@@ -33,7 +46,7 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   Recusa só por código canônico em 409/422 (`COURSE_CREDIT_NOT_ELIGIBLE|SOURCE_BUSY|FAMILY_TAKEN` →
   `not_available`; `COURSE_CREDIT_CONFLICT` 409 e `NOT_FOUND` 404 → `conflict`); 503
   `RELEASE_PENDING` e o resto são indisponibilidade.
-- **Tela:** ação interna `course-credit-options` (`{accountId, baseNetCents}` → `{options}`: curso,
+- **Tela:** ação interna `course-credit-options` (`{accountId, baseNetCents, baseRecurring}` → `{options}`: curso,
   titular, prazo, pago, quanto abate, o que sobra e a recusa com a frase de
   `COURSE_CREDIT_REFUSALS`). Sem rota no Gateway, como as outras ações do pedido familiar.
 - ⚠️ A base do plano de 12 meses é `fixed`, e `familyReferralBasisMetadata` só grava a base do bônus

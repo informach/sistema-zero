@@ -11,6 +11,10 @@ base; extras ficam de fora); só curso avulso (`standaloneCourse`) e cupom só a
 `couponStackingAllowed`. A alocação é `applyCourseCreditToBase` (`commerce/family-order.ts`): só a
 linha da base; na mensal vale para o primeiro ciclo. Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
 incrementos. Teste: `tests/family-course-credit.test.ts`.
+`familyCourseCreditCeilingCents({netCents, recurring})` é o teto pela base: no anual, a base
+inteira; no mensal, a base menos `PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS` (R$ 3, mínimo de cartão da
+Efí), porque o desconto fica limitado à primeira cobrança e a primeira mensalidade de R$ 0 ainda
+não existe. O que passa do teto aparece como não usado antes do aceite.
 
 Fatos de família do crédito: `FamilyCommerceAuthorityRequestSchema` ganhou
 `{op:'course_credit_scope', accountId, familyId}` (`family-identity/index.ts`). O resultado traz a
