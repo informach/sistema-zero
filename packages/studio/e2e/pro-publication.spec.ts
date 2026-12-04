@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,7 +20,7 @@ test.beforeAll(async () => {
     configFile,
     root,
     logLevel: 'warn',
-    build: { outDir: directory, emptyOutDir: true, target: 'esnext' },
+    build: { outDir: directory, emptyOutDir: true, target: 'esnext', sourcemap: true },
   })
   server = await preview({
     configFile,
@@ -37,6 +37,7 @@ test.beforeAll(async () => {
 test('host-built Pro artifact receives real keyboard and audio controls through the public frame ref', async ({
   page,
 }) => {
+  page.on('pageerror', error => console.error('DIAGNOSTIC_PAGEERROR',error.stack))
   await page.route('**/fixture-publication', (route) => route.fulfill({ json: null }))
   const compiled = await createTestProArtifact(
     page,
@@ -82,6 +83,9 @@ window.addEventListener('studio:host-audio', event => { document.querySelector('
   }
 })
 test.afterAll(async () => {
+  const target = fileURLToPath(new URL('../.cache/pro-publication-diagnostic', import.meta.url))
+  await mkdir(target, { recursive: true })
+  if(directory) await cp(directory, target, { recursive: true })
   if (server)
     await new Promise<void>((done, reject) =>
       server.httpServer.close((error) => (error ? reject(error) : done())),
