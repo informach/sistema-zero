@@ -70,9 +70,10 @@ describe('original work start proof', () => {
     expect(() =>
       proof.revalidate([{ ...f.evidence, source: { ...f.evidence.source, version: 3 } }]),
     ).toThrow()
-    if (!f.evidence.allocation) throw new Error('Missing family allocation')
+    const allocation = f.evidence.allocation
+    if (!allocation) throw new Error('Missing family allocation')
     expect(() =>
-      proof.revalidate([{ ...f.evidence, allocation: { ...f.evidence.allocation, version: 4 } }]),
+      proof.revalidate([{ ...f.evidence, allocation: { ...allocation, version: 4 } }]),
     ).toThrow()
     expect(() => proof.revalidate([f.evidence])).not.toThrow()
   })
