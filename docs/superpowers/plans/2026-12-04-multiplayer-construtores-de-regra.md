@@ -26,8 +26,8 @@
 
 **Interface:** `buildMultiplayerRuleNode(operation:string, argument:unknown):Readonly<Record<string,unknown>>`. Erro tipado `MultiplayerRuleBuilderError`, com as mensagens atuais do compilador.
 
-- [ ] Criar e rodar testes que recusem chamadas de apresentação, objetos com `kind` próprio, argumentos extras das expressões vazias e laços com limite diferente de quatro.
-- [ ] Implementar a construção pura abaixo, preservando a política de cada operação:
+- [x] Criar e rodar testes que recusem chamadas de apresentação, objetos com `kind` próprio, argumentos extras das expressões vazias e laços com limite diferente de quatro.
+- [x] Implementar a construção pura abaixo, preservando a política de cada operação:
 
 ```ts
 // Objetos vazios obrigatórios:
@@ -56,8 +56,8 @@ declare_winner      => {kind:'result',...argument}
 for_each_player => {kind:'for-players',...argument,maxIterations:4}
 ```
 
-- [ ] Conferir que a entrada não foi alterada e que `ownerPolicy`, referências, `axes`, `jump` e corpos aninhados são preservados. A validação completa continua em `validateRules`.
-- [ ] Rodar `bun --no-env-file test src/multiplayer/rule-builders.test.ts` no pacote Core, conferir formatação e revisar o diff.
+- [x] Conferir que a entrada não foi alterada e que `ownerPolicy`, referências, `axes`, `jump` e corpos aninhados são preservados. A validação completa continua em `validateRules`.
+- [x] Rodar `bun --no-env-file test src/multiplayer/rule-builders.test.ts` no pacote Core, conferir formatação e revisar o diff.
 
 ## 2. Compilador usa a mesma construção
 
@@ -65,7 +65,7 @@ for_each_player => {kind:'for-players',...argument,maxIterations:4}
 
 **Interfaces:** consumir `buildMultiplayerRuleNode` e manter `lowerBuilder(method:string,argument:unknown,call:StaticCall):unknown`. `operationName` continua normalizando os nomes já aprovados.
 
-- [ ] Substituir o switch duplicado por uma chamada ao Core. Converter somente `MultiplayerRuleBuilderError` em `CompilerProblem`, preservando `call.location`; outros erros continuam propagando.
+- [x] Substituir o switch duplicado por uma chamada ao Core. Converter somente `MultiplayerRuleBuilderError` em `CompilerProblem`, preservando `call.location`; outros erros continuam propagando.
 
 ```ts
 try {
@@ -77,11 +77,13 @@ try {
 }
 ```
 
-- [ ] Rodar `compiler/compiler.test.ts` sozinho, com CPython 3.14.2 e o kernel qualificado. O teste existente dos 31 blocos compara as duas linguagens e cobre os 19 construtores; os casos de aliases e os diagnósticos continuam obrigatórios.
-- [ ] Rodar os testes da MP-29 de builders, ida e volta e negativas, além dos testes Python da MP-30 e mapa de fonte. Comparar os bytes canônicos de regras dos cenários existentes.
-- [ ] Rodar os tipos completos de Core e Estúdio em runners independentes, com um compilador por runner. Conferir os geradores oficiais afetados e regenerar somente os que acusarem diferença.
-- [ ] Registrar as evidências, revisar a fronteira Core/Studio e comitar este lote. A implementação da fachada e dos vínculos de apresentação segue a MP-21/22; a extensão só poderá ser liberada depois dos aceites integrados do plano principal.
+- [x] Rodar `compiler/compiler.test.ts` sozinho, com CPython 3.14.2 e o kernel qualificado. O teste existente dos 31 blocos compara as duas linguagens e cobre os 19 construtores; os casos de aliases e os diagnósticos continuam obrigatórios.
+- [x] Rodar os testes da MP-29 de builders, ida e volta e negativas, além dos testes Python da MP-30 e mapa de fonte. Comparar os bytes canônicos de regras dos cenários existentes.
+- [x] Rodar os tipos completos de Core e Estúdio em runners independentes, com um compilador por runner. Conferir os geradores oficiais afetados e regenerar somente os que acusarem diferença.
+- [x] Registrar as evidências, revisar a fronteira Core/Studio e comitar este lote. A implementação da fachada e dos vínculos de apresentação segue a MP-21/22; a extensão só poderá ser liberada depois dos aceites integrados do plano principal.
 
 ## Conferência do plano
 
 O lote tem uma entrega independente: o mesmo código puro constrói os dados usados nas duas linguagens e no SDK. Não cria uma segunda implementação de regras, um executor Python alternativo ou um caminho de admissão. A prova principal combina os testes de restrição do Core com o compilador real e seus mapas de fonte. O catálogo e a liberação pública permanecem nos gates já previstos.
+
+Evidência do lote: [qualificação dos construtores](../../../qa/multiplayer/MP-21-construtores-de-regra-20261204.md). Isso aceita este lote de construção de dados; o SDK completo e as MP-30 à MP-38 continuam sujeitos aos gates do plano principal.

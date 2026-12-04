@@ -119,6 +119,7 @@ export {
 } from './rule-bindings.generated'
 export type { RuleBudget } from './rule-budget'
 export { estimateRuleCost } from './rule-budget'
+export { buildMultiplayerRuleNode, MultiplayerRuleBuilderError } from './rule-builders'
 export { canonicalRulesBytes, validateRules } from './rules'
 export type { RuleCommandContext } from './schemas'
 export {
