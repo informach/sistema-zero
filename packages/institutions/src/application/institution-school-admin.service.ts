@@ -23,13 +23,17 @@ import {
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import {
+  formatSchoolCents,
   SCHOOL_IMPLANTATION_CENTS,
+  SCHOOL_MAX_CHARGE_CENTS,
+  SCHOOL_MAX_IMPLANTATION_CENTS,
   SCHOOL_MAX_SEATS,
   SCHOOL_MAX_TEACHERS,
   SCHOOL_MIN_SEATS,
   SCHOOL_PRICE_BANDS,
   type SchoolPriceBand,
   schoolMonthlyPrice,
+  schoolMonthlyTotalRefusal,
   schoolPriceBandsRefusal,
 } from '@sistemazero/core/school-pricing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
@@ -39,13 +43,13 @@ import {
   type ChargeRecord,
   type ContractChange,
   type ContractModuleRecord,
+  type ContractPlan,
   type ContractRecord,
   chargeView,
   contractView,
   type ImplantationStepChange,
   moduleView,
   SchoolConflictError,
-  type SchoolCounts,
   type SchoolInstitution,
   SchoolInvalidError,
   SchoolNotFoundError,
@@ -65,17 +69,22 @@ const MESSAGES = {
   step: 'Não encontramos este passo nesta escola.',
   seats: `O plano vai de ${SCHOOL_MIN_SEATS} a ${SCHOOL_MAX_SEATS.toLocaleString('pt-BR')} vagas.`,
   maxTeachers: `O plano tem de 1 a ${SCHOOL_MAX_TEACHERS} professores.`,
-  implantation: 'O valor da implantação precisa ser em centavos, zero ou mais.',
+  implantation: `O valor da implantação vai de zero a ${formatSchoolCents(SCHOOL_MAX_IMPLANTATION_CENTS)}, em centavos.`,
   day: 'Use uma data de verdade, no formato AAAA-MM-DD.',
   ends: 'O fim do contrato não pode vir antes do começo.',
   bands: `O contrato tem de 1 a ${MAX_BANDS} faixas de preço.`,
   ended: 'Este contrato já foi encerrado e não muda mais.',
+  endDraft: 'Este contrato ainda é um rascunho. Rascunho não se encerra: descarte o rascunho.',
+  discardOnly: 'Só um rascunho é descartado. O contrato que já entrou em vigor é encerrado.',
+  discardCharged: 'Este rascunho tem cobrança e não pode ser descartado.',
   inForceFields: 'Depois de ativo, o contrato só muda as vagas, os professores e o fim.',
   noticeFields: 'Em aviso, o contrato só muda as vagas e os professores.',
   seatsUsed: 'Não dá para ter menos vagas do que alunos com matrícula ativa.',
   teachers:
     'Não dá para ter menos professores no plano do que os convidados e os que já aceitaram.',
-  charge_contract: 'Só se cobra um contrato em vigor.',
+  charge_contract: 'Um contrato em rascunho não é cobrado. Ative o contrato antes.',
+  chargeTooBig:
+    'O valor desta cobrança passa do máximo que uma cobrança guarda. Revise as vagas e as faixas do contrato.',
   month: 'Use o mês no formato AAAA-MM.',
   outside: 'Este mês fica fora da vigência do contrato.',
   noImplantation: 'Este contrato não tem implantação a cobrar.',
@@ -84,19 +93,23 @@ const MESSAGES = {
   charge_cancelled: 'Esta cobrança foi cancelada e não muda mais.',
   charge_paid_pix: 'O Pix só muda enquanto a cobrança está em aberto.',
   paid_cancel: 'Uma cobrança paga não é cancelada.',
-  paidAt: 'Use uma data e hora de verdade para o pagamento.',
+  paidAt:
+    'Use uma data e hora de verdade para o pagamento, com o fuso (por exemplo, 2027-04-09T10:00:00-03:00).',
   modules: 'Cada biblioteca aparece uma vez só.',
   moduleClasses: 'Escolha as turmas cobertas ou marque todas as turmas.',
   moduleForeign: 'Uma das turmas não é desta escola.',
   stepTitle: 'O título do passo precisa ter de 2 a 120 caracteres.',
   stepDetail: `A explicação do passo tem até ${SCHOOL_STEP_DETAIL_MAX} caracteres.`,
-  stepWhen: 'Use uma data e hora de verdade para o encontro.',
+  stepWhen:
+    'Use uma data e hora de verdade para o encontro, com o fuso (por exemplo, 2027-01-27T14:00:00-03:00).',
   stepSort: 'A ordem do passo vai de 0 a 999.',
   onlySchools: 'O contrato é só de escola.',
 } as const
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const INVOICE_KEY = /^[A-Za-z0-9][A-Za-z0-9._/-]*$/
+/** Data e hora sempre com o fuso (`Z` ou `±hh:mm`): sem ele, o instante dependeria do servidor. */
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/
 
 export interface ContractInput {
   seats?: number
@@ -163,9 +176,17 @@ function maxTeachersOf(value: unknown): number {
 }
 
 function implantationOf(value: unknown): number {
-  if (!Number.isSafeInteger(value) || (value as number) < 0)
+  if (!Number.isSafeInteger(value)) throw new SchoolInvalidError(MESSAGES.implantation)
+  const cents = value as number
+  if (cents < 0 || cents > SCHOOL_MAX_IMPLANTATION_CENTS)
     throw new SchoolInvalidError(MESSAGES.implantation)
-  return value as number
+  return cents
+}
+
+/** O total do mês destas vagas cabe numa cobrança (o `integer` do banco)? Senão, 400. */
+function assertMonthlyFits(seats: number, bands: readonly SchoolPriceBand[]): void {
+  const refusal = schoolMonthlyTotalRefusal(seats, bands)
+  if (refusal) throw new SchoolInvalidError(refusal)
 }
 
 function dayOf(value: unknown): string {
@@ -182,9 +203,8 @@ function bandsOf(value: readonly SchoolPriceBand[]): SchoolPriceBand[] {
 }
 
 function instantOf(value: string, message: string): Date {
-  const time = Date.parse(value)
-  if (!/^\d{4}-\d{2}-\d{2}T/.test(value) || !Number.isFinite(time))
-    throw new SchoolInvalidError(message)
+  const time = INSTANT.test(value) ? Date.parse(value) : Number.NaN
+  if (!Number.isFinite(time)) throw new SchoolInvalidError(message)
   return new Date(time)
 }
 
@@ -247,16 +267,18 @@ export class InstitutionSchoolAdminService {
     return charge
   }
 
-  /** A mudança que a situação do contrato não aceita (o 409 com a frase). */
+  /**
+   * A mudança decidida com a linha do contrato travada e relida (`plan`); a situação que não é mais a
+   * esperada dá o 409 com a frase.
+   */
   private changed(
     institutionId: string,
     contractId: string,
     expected: readonly SchoolContractStatus[],
-    change: ContractChange,
-    guard?: (counts: SchoolCounts) => void,
+    plan: ContractPlan,
   ): Promise<ContractRecord> {
     return this.deps.repo
-      .changeContract(institutionId, contractId, expected, change, guard)
+      .changeContract(institutionId, contractId, expected, plan)
       .then(async (record) => {
         if (record) return record
         const current = await this.deps.repo.contract(institutionId, contractId)
@@ -299,12 +321,15 @@ export class InstitutionSchoolAdminService {
     const startsOn = dayOf(input.startsOn)
     const endsOn = input.endsOn == null ? null : dayOf(input.endsOn)
     if (endsOn !== null && endsOn < startsOn) throw new SchoolInvalidError(MESSAGES.ends)
+    const seats = seatsOf(input.seats)
+    const priceBands = bandsOf(input.priceBands ?? SCHOOL_PRICE_BANDS)
+    assertMonthlyFits(seats, priceBands)
     const contract = await this.deps.repo.createContract({
       institutionId,
-      seats: seatsOf(input.seats),
+      seats,
       maxTeachers:
         input.maxTeachers === undefined ? SCHOOL_MAX_TEACHERS : maxTeachersOf(input.maxTeachers),
-      priceBands: bandsOf(input.priceBands ?? SCHOOL_PRICE_BANDS),
+      priceBands,
       implantationCents:
         input.implantationCents === undefined
           ? SCHOOL_IMPLANTATION_CENTS
@@ -324,9 +349,10 @@ export class InstitutionSchoolAdminService {
 
   /**
    * No rascunho, tudo muda. Em vigor, só as vagas, os professores e o fim (as faixas e a
-   * implantação ficam congeladas); em aviso, só as vagas e os professores; encerrado, nada. As vagas
-   * nunca ficam abaixo dos alunos com matrícula ativa, e o limite de professores nunca abaixo dos
-   * convidados e aceitos (conferido na mesma transação).
+   * implantação ficam congeladas); em aviso, só as vagas e os professores; encerrado, nada. As datas,
+   * o total do mês (que cabe numa cobrança) e as contagens são conferidos com a linha do contrato
+   * travada e relida: as vagas nunca ficam abaixo dos alunos com matrícula ativa, e o limite de
+   * professores nunca abaixo dos convidados e aceitos.
    */
   async updateContract(
     institutionId: string,
@@ -354,22 +380,30 @@ export class InstitutionSchoolAdminService {
       if (current.status === 'em_aviso' && change.endsOn !== undefined)
         throw new SchoolConflictError(MESSAGES.noticeFields)
     }
-    const startsOn = change.startsOn ?? current.startsOn
-    const endsOn = change.endsOn === undefined ? current.endsOn : change.endsOn
-    if (endsOn !== null && endsOn < startsOn) throw new SchoolInvalidError(MESSAGES.ends)
-    const inForce = isSchoolContractInForce(current.status)
-    const seats = change.seats
-    const maxTeachers = change.maxTeachers
-    const guard =
-      inForce && (seats !== undefined || maxTeachers !== undefined)
-        ? (counts: SchoolCounts) => {
-            if (seats !== undefined && seats < counts.seatsUsed)
-              throw new SchoolConflictError(MESSAGES.seatsUsed)
-            if (maxTeachers !== undefined && maxTeachers < counts.professors)
-              throw new SchoolConflictError(MESSAGES.teachers)
-          }
-        : undefined
-    const updated = await this.changed(institutionId, contractId, [current.status], change, guard)
+    // A situação esperada é a da leitura: se mudou no meio, nada é gravado (409).
+    const updated = await this.changed(
+      institutionId,
+      contractId,
+      [current.status],
+      async (fresh, counts) => {
+        const startsOn = change.startsOn ?? fresh.startsOn
+        const endsOn = change.endsOn === undefined ? fresh.endsOn : change.endsOn
+        if (endsOn !== null && endsOn < startsOn) throw new SchoolInvalidError(MESSAGES.ends)
+        if (change.seats !== undefined || change.priceBands !== undefined)
+          assertMonthlyFits(change.seats ?? fresh.seats, change.priceBands ?? fresh.priceBands)
+        if (
+          isSchoolContractInForce(fresh.status) &&
+          (change.seats !== undefined || change.maxTeachers !== undefined)
+        ) {
+          const { seatsUsed, professors } = await counts()
+          if (change.seats !== undefined && change.seats < seatsUsed)
+            throw new SchoolConflictError(MESSAGES.seatsUsed)
+          if (change.maxTeachers !== undefined && change.maxTeachers < professors)
+            throw new SchoolConflictError(MESSAGES.teachers)
+        }
+        return change
+      },
+    )
     this.deps.logger.info('institutions.school.contract_updated', {
       institutionId,
       contractId,
@@ -379,7 +413,10 @@ export class InstitutionSchoolAdminService {
     return contractView(updated)
   }
 
-  /** Rascunho → em vigor (um só por escola). Já em vigor devolve igual. */
+  /**
+   * Rascunho → em vigor (um só por escola). Já em vigor devolve igual. As vagas e o limite de
+   * professores conferidos são os da linha travada (uma mudança no meio não escapa da conta).
+   */
   async activate(
     institutionId: string,
     contractId: string,
@@ -392,11 +429,11 @@ export class InstitutionSchoolAdminService {
       institutionId,
       contractId,
       ['rascunho'],
-      { status: 'ativo' },
-      (counts) => {
-        if (current.seats < counts.seatsUsed) throw new SchoolConflictError(MESSAGES.seatsUsed)
-        if (current.maxTeachers < counts.professors)
-          throw new SchoolConflictError(MESSAGES.teachers)
+      async (fresh, counts) => {
+        const { seatsUsed, professors } = await counts()
+        if (fresh.seats < seatsUsed) throw new SchoolConflictError(MESSAGES.seatsUsed)
+        if (fresh.maxTeachers < professors) throw new SchoolConflictError(MESSAGES.teachers)
+        return { status: 'ativo' }
       },
     )
     this.deps.logger.info('institutions.school.contract_activated', {
@@ -408,8 +445,9 @@ export class InstitutionSchoolAdminService {
   }
 
   /**
-   * O aviso para sair: em vigor → em aviso, com o fim 90 dias depois do aviso (nunca antes do
-   * começo). Sem a data, o aviso é de hoje (São Paulo). Já em aviso devolve igual.
+   * O aviso para sair: em vigor → em aviso, com o fim 90 dias depois do aviso. O aviso nunca estica
+   * o fim já combinado (fica o que vier antes) e o fim nunca fica antes do começo. Sem a data, o
+   * aviso é de hoje (São Paulo). Já em aviso devolve igual.
    */
   async notice(
     institutionId: string,
@@ -422,25 +460,25 @@ export class InstitutionSchoolAdminService {
     if (current.status !== 'ativo')
       throw new SchoolConflictError('Só se dá o aviso num contrato em vigor.')
     const noticeOn = input.noticeOn === undefined ? this.today() : dayOf(input.noticeOn)
-    const endsOn = laterDay(schoolContractEndAfterNotice(noticeOn), current.startsOn)
-    const updated = await this.changed(institutionId, contractId, ['ativo'], {
+    const updated = await this.changed(institutionId, contractId, ['ativo'], (fresh) => ({
       status: 'em_aviso',
       noticeOn,
-      endsOn,
-    })
+      endsOn: schoolContractEndAfterNotice(noticeOn, fresh),
+    }))
     this.deps.logger.info('institutions.school.contract_notice', {
       institutionId,
       contractId,
       noticeOn,
-      endsOn,
+      endsOn: updated.endsOn,
       actorId: actor.id,
     })
     return contractView(updated)
   }
 
   /**
-   * Encerra (também o rascunho, que é deixado de lado). O fim vira hoje, ou fica o que já era se veio
-   * antes; nunca antes do começo. Já encerrado devolve igual.
+   * Encerra o contrato em vigor (ou em aviso). O fim vira hoje, ou fica o que já era se veio antes;
+   * nunca antes do começo. Já encerrado devolve igual. O rascunho não se encerra: se descarta
+   * (`discard`), e assim `encerrado` sempre quer dizer que o contrato esteve em vigor.
    */
   async end(
     institutionId: string,
@@ -449,18 +487,44 @@ export class InstitutionSchoolAdminService {
   ): Promise<SchoolContractView> {
     const current = await this.contract(institutionId, contractId)
     if (current.status === 'encerrado') return contractView(current)
+    if (current.status === 'rascunho') throw new SchoolConflictError(MESSAGES.endDraft)
     const today = this.today()
-    const until = current.endsOn !== null && current.endsOn < today ? current.endsOn : today
-    const updated = await this.changed(institutionId, contractId, [current.status], {
-      status: 'encerrado',
-      endsOn: laterDay(until, current.startsOn),
-    })
+    const updated = await this.changed(
+      institutionId,
+      contractId,
+      ['ativo', 'em_aviso'],
+      (fresh) => {
+        const until = fresh.endsOn !== null && fresh.endsOn < today ? fresh.endsOn : today
+        return { status: 'encerrado', endsOn: laterDay(until, fresh.startsOn) }
+      },
+    )
     this.deps.logger.info('institutions.school.contract_ended', {
       institutionId,
       contractId,
       actorId: actor.id,
     })
     return contractView(updated)
+  }
+
+  /**
+   * Descarta o rascunho: apaga o contrato, com as bibliotecas e os passos dele (o rascunho nunca é
+   * cobrado). O contrato que já entrou em vigor não se descarta: se encerra.
+   */
+  async discard(institutionId: string, contractId: string, actor: StaffActor): Promise<void> {
+    const current = await this.contract(institutionId, contractId)
+    if (current.status !== 'rascunho') throw new SchoolConflictError(MESSAGES.discardOnly)
+    if (!(await this.deps.repo.discardContract(institutionId, contractId))) {
+      const now = await this.deps.repo.contract(institutionId, contractId)
+      if (!now) throw new SchoolNotFoundError(MESSAGES.contract)
+      throw new SchoolConflictError(
+        now.status === 'rascunho' ? MESSAGES.discardCharged : MESSAGES.discardOnly,
+      )
+    }
+    this.deps.logger.info('institutions.school.contract_discarded', {
+      institutionId,
+      contractId,
+      actorId: actor.id,
+    })
   }
 
   /** Troca as bibliotecas do contrato (hoje, só a Biblioteca Escolar) e as turmas cobertas. */
@@ -504,8 +568,10 @@ export class InstitutionSchoolAdminService {
 
   /**
    * A cobrança do mês (o valor sai das faixas congeladas e das vagas do contrato agora) ou a
-   * implantação (o valor do contrato, uma vez). Só de contrato em vigor; a mensalidade, só num mês
-   * da vigência. O vencimento padrão é o dia 10 do mês.
+   * implantação (o valor do contrato, uma vez). De contrato em vigor ou encerrado (encerrado sempre
+   * esteve em vigor: os últimos meses e a implantação ainda se cobram); o rascunho, nunca. A
+   * mensalidade, só num mês da vigência. O vencimento padrão é o dia 10 do mês ou, se ele já
+   * passou, hoje: a cobrança nunca nasce vencida. O valor nunca passa do que uma cobrança guarda.
    */
   async createCharge(
     institutionId: string,
@@ -514,10 +580,10 @@ export class InstitutionSchoolAdminService {
     actor: StaffActor,
   ): Promise<SchoolChargeView> {
     const contract = await this.contract(institutionId, contractId)
-    if (!isSchoolContractInForce(contract.status))
-      throw new SchoolConflictError(MESSAGES.charge_contract)
+    if (contract.status === 'rascunho') throw new SchoolConflictError(MESSAGES.charge_contract)
     if (!isSchoolChargeKind(input.kind)) throw new SchoolInvalidError('Tipo de cobrança inválido.')
-    const month = input.month ?? (input.kind === 'implantacao' ? this.today().slice(0, 7) : '')
+    const today = this.today()
+    const month = input.month ?? (input.kind === 'implantacao' ? today.slice(0, 7) : '')
     if (!isSchoolMonth(month)) throw new SchoolInvalidError(MESSAGES.month)
     let seats: number | null = null
     let amountCents: number
@@ -532,6 +598,7 @@ export class InstitutionSchoolAdminService {
       if (contract.implantationCents <= 0) throw new SchoolInvalidError(MESSAGES.noImplantation)
       amountCents = contract.implantationCents
     }
+    if (amountCents > SCHOOL_MAX_CHARGE_CENTS) throw new SchoolConflictError(MESSAGES.chargeTooBig)
     const charge = await this.deps.repo.createCharge({
       institutionId,
       contractId,
@@ -539,7 +606,8 @@ export class InstitutionSchoolAdminService {
       month,
       seats,
       amountCents,
-      dueOn: input.dueOn === undefined ? schoolChargeDefaultDueOn(month) : dayOf(input.dueOn),
+      dueOn:
+        input.dueOn === undefined ? schoolChargeDefaultDueOn(month, today) : dayOf(input.dueOn),
       pixText: pixOf(input.pixText ?? null),
       createdBy: actor.id,
     })

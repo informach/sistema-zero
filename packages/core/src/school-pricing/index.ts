@@ -33,6 +33,15 @@ export const SCHOOL_MIN_SEATS = 20
 export const SCHOOL_MAX_SEATS = 5_000
 export const SCHOOL_MAX_TEACHERS = 4
 export const SCHOOL_IMPLANTATION_CENTS = 149_000
+/** Teto do preço de uma vaga por mês, em qualquer faixa (R$ 10.000,00): contra erro de digitação. */
+export const SCHOOL_MAX_UNIT_CENTS = 1_000_000
+/** Teto da implantação de um contrato (R$ 100.000,00): contra erro de digitação. */
+export const SCHOOL_MAX_IMPLANTATION_CENTS = 10_000_000
+/**
+ * O maior valor que uma cobrança guarda: a coluna é `integer` no Postgres (2^31 - 1 centavos). O
+ * total do mês de um contrato nunca passa disso.
+ */
+export const SCHOOL_MAX_CHARGE_CENTS = 2_147_483_647
 
 export interface SchoolPriceLine {
   from: number
@@ -60,6 +69,8 @@ export function schoolPriceBandsRefusal(bands: readonly SchoolPriceBand[]): stri
       return 'As faixas precisam começar na 1ª vaga e seguir sem buraco.'
     if (!Number.isSafeInteger(band.unitCents) || band.unitCents <= 0)
       return 'Cada faixa precisa de um preço maior que zero.'
+    if (band.unitCents > SCHOOL_MAX_UNIT_CENTS)
+      return `O preço de uma vaga vai até ${formatSchoolCents(SCHOOL_MAX_UNIT_CENTS)} por mês.`
     if (last) {
       if (band.to !== null) return 'A última faixa vale da vaga dela em diante.'
     } else {
@@ -97,6 +108,18 @@ export function schoolMonthlyPrice(
   }
   const totalCents = lines.reduce((sum, line) => sum + line.subtotalCents, 0)
   return { seats, lines, totalCents, averageCents: Math.floor(totalCents / seats) }
+}
+
+/**
+ * Por que o total do mês destas vagas não cabe numa cobrança (`SCHOOL_MAX_CHARGE_CENTS`); `null`
+ * quando cabe. As vagas e as faixas já precisam valer (`schoolMonthlyPrice`).
+ */
+export function schoolMonthlyTotalRefusal(
+  seats: number,
+  bands: readonly SchoolPriceBand[],
+): string | null {
+  if (schoolMonthlyPrice(seats, bands).totalCents <= SCHOOL_MAX_CHARGE_CENTS) return null
+  return `O total do mês passaria de ${formatSchoolCents(SCHOOL_MAX_CHARGE_CENTS)}, o máximo de uma cobrança. Revise as vagas e os preços das faixas.`
 }
 
 /** R$ em português (`R$ 1.490,00`), para telas e documentos da escola. */

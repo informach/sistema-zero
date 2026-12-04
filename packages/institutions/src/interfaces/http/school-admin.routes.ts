@@ -88,8 +88,9 @@ const emptyBody = t.Optional(t.Object({}))
  * - `GET /:id/school`: o bloco da escola (o nome da unidade, os contratos com o preço do mês, as
  *   cobranças, a implantação, as vagas usadas e os professores).
  * - O contrato: `POST /:id/contracts` (o rascunho, 201), `PATCH /:id/contracts/:contractId`,
- *   `POST …/activate`, `POST …/notice` `{noticeOn?}`, `POST …/end` e `PUT …/modules`
- *   `{modules: [{module, allClasses, classIds?}]}`.
+ *   `DELETE /:id/contracts/:contractId` (descarta o rascunho; o que já entrou em vigor se encerra),
+ *   `POST …/activate`, `POST …/notice` `{noticeOn?}`, `POST …/end` (só em vigor ou em aviso) e
+ *   `PUT …/modules` `{modules: [{module, allClasses, classIds?}]}`.
  * - As cobranças: `POST /:id/contracts/:contractId/charges` `{kind, month?, dueOn?, pixText?}`
  *   (201), `PATCH /:id/charges/:chargeId` `{pixText?, invoiceStorageKey?, dueOn?}`,
  *   `POST …/paid` `{paidAt?}` e `POST …/cancel`.
@@ -142,6 +143,18 @@ export function schoolAdminRoutes(deps: {
         ),
       }),
       { params: contractParams, body: patchContractBody },
+    )
+    .delete(
+      '/:id/contracts/:contractId',
+      async ({ params, headers }) => {
+        await deps.schoolAdmin.discard(
+          params.id.toLowerCase(),
+          params.contractId.toLowerCase(),
+          actor(headers),
+        )
+        return { deleted: true }
+      },
+      { params: contractParams },
     )
     .post(
       '/:id/contracts/:contractId/activate',

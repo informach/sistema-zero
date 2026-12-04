@@ -183,6 +183,23 @@ describe('rotas da equipe para a escola (Admin)', () => {
       equipe('admin'),
     )
     expect([conflito.status, code(conflito)]).toEqual([409, 'SCHOOL_CONFLICT'])
+    // O rascunho não se encerra: se descarta (só o admin). O ativo não se descarta.
+    const encerrarRascunho = await call(
+      server,
+      'POST',
+      `${base}/contracts/${outroId}/end`,
+      equipe('admin'),
+    )
+    expect([encerrarRascunho.status, code(encerrarRascunho)]).toEqual([409, 'SCHOOL_CONFLICT'])
+    expect(
+      (await call(server, 'DELETE', `${base}/contracts/${outroId}`, equipe('staff'))).status,
+    ).toBe(403)
+    const descartado = await call(server, 'DELETE', `${base}/contracts/${outroId}`, equipe('admin'))
+    expect([descartado.status, descartado.body]).toEqual([200, { deleted: true }])
+    const deNovo = await call(server, 'DELETE', `${base}/contracts/${outroId}`, equipe('admin'))
+    expect([deNovo.status, code(deNovo)]).toEqual([404, 'SCHOOL_NOT_FOUND'])
+    const ativoNao = await call(server, 'DELETE', `${base}/contracts/${id}`, equipe('admin'))
+    expect([ativoNao.status, code(ativoNao)]).toEqual([409, 'SCHOOL_CONFLICT'])
     const sumido = await call(server, 'POST', `${base}/contracts/${MISSING}/end`, equipe('admin'))
     expect([sumido.status, code(sumido)]).toEqual([404, 'SCHOOL_NOT_FOUND'])
     expect(
@@ -292,6 +309,17 @@ describe('rotas do espaço da escola', () => {
       expect((await call(server, 'GET', base, headers)).status).toBe(403)
     // O vínculo diz gestão, mas o convite aceito no banco não existe: 403.
     expect((await call(server, 'GET', base, espaco(PAULA, A, 'gestao'))).status).toBe(403)
+    // Com os dois vínculos no cabeçalho (gestão e professora), vale o mais alto ainda aceito no
+    // banco: a professora entra como professora, sem o 403 da gestão que não existe.
+    const doisVinculos = {
+      ...espaco(PAULA, A, 'gestao'),
+      'x-auth-institutions': `${A}:escola:gestao,${A}:escola:professor`,
+    }
+    const comoProfessora = await call(server, 'GET', base, doisVinculos)
+    expect([comoProfessora.status, (comoProfessora.body?.school as { role: string }).role]).toEqual(
+      [200, 'professor'],
+    )
+    expect((await call(server, 'GET', `${base}/contract`, doisVinculos)).status).toBe(403)
     // O suporte lê, mas não escreve.
     const suporte = espaco(RENATA, A, 'gestao', { 'x-auth-impersonator-id': EQUIPE })
     expect((await call(server, 'GET', `${base}/years`, suporte)).status).toBe(200)

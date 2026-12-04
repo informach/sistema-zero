@@ -418,6 +418,8 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   /** A ordem das chamadas que mudam algo: `studentLink`. */
   readonly calls: string[] = []
   linkActive = true
+  /** E2: os papéis cujo vínculo o auth diz encerrado (`active: false`), mesmo com `linkActive`. */
+  readonly inactiveLinkRoles = new Set<string>()
   /**
    * Lote 17: as sincronizações do mural pedidas ao hub, a versão guardada por instituição (como o
    * hub: só aplica a versão maior), `hubDown`/`hubStatus` forçam a falha e `beforeWallSync` roda
@@ -569,7 +571,8 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   async checkStaffLink(input: CheckLinkInput): Promise<GatewayResult> {
     this.linkChecks.push(input)
     if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
-    return { status: 200, body: { active: this.linkActive, links: [] } }
+    const active = this.linkActive && !this.inactiveLinkRoles.has(input.role)
+    return { status: 200, body: { active, links: [] } }
   }
 
   async syncInstitutionWall(institutionId: string, input: WallSyncInput): Promise<GatewayResult> {

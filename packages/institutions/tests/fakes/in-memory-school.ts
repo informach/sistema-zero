@@ -3,13 +3,14 @@ import {
   isSchoolContractInForce,
   type SchoolChargeStatus,
   type SchoolContractStatus,
+  type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
 import {
   type ChargeChange,
   type ChargeRecord,
-  type ContractChange,
   type ContractModuleRecord,
+  type ContractPlan,
   type ContractRecord,
   type ImplantationStepChange,
   type ImplantationStepRecord,
@@ -21,9 +22,9 @@ import {
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
-  type SchoolCounts,
   type SchoolInstitution,
   type SchoolMemberRef,
+  type SchoolRowLock,
   type SchoolRun,
   type SchoolStaffPerson,
   type SchoolStaffRepository,
@@ -74,6 +75,13 @@ export class InMemorySchoolWorld {
   readonly seatsUsed = new Map<string, number>()
   /** Alunos por turma (a costura do E3). */
   readonly students = new Map<string, number>()
+  /** As travas de linha pedidas (`year:share:<id>`, `class:update:<id>`...), na ordem. */
+  readonly locks: string[] = []
+  /**
+   * Roda antes de a mudança do contrato travar a linha: o teste grava ali o que outra transação
+   * gravaria no meio (a corrida entre a leitura do serviço e a gravação).
+   */
+  beforeContractLock: (() => Promise<void>) | null = null
   private seq = 0
   private tick = 0
 
@@ -172,8 +180,12 @@ export class InMemorySchoolWorld {
       const owner = s.classes.find((c) => c.id === t.classId)
       if (owner?.institutionId !== t.institutionId) throw new Error('FK class_teachers_class_fk')
     }
+    for (const c of s.charges)
+      if (c.amountCents <= 0 || c.amountCents > 2_147_483_647)
+        throw new Error('integer out of range / CHECK charges_amount_check')
     for (const c of s.contracts) {
       if (c.seats < 20) throw new Error('CHECK contracts_seats_check')
+      if (c.implantationCents > 2_147_483_647) throw new Error('integer out of range')
       if (c.endsOn !== null && c.endsOn < c.startsOn) throw new Error('CHECK contracts_dates_check')
     }
   }
@@ -287,7 +299,8 @@ class InMemorySchoolTx implements SchoolTenantTx {
       .map(({ institutionId: _, ...y }) => ({ ...y }))
   }
 
-  async findYear(yearId: string): Promise<SchoolYearRecord | null> {
+  async findYear(yearId: string, lock?: SchoolRowLock): Promise<SchoolYearRecord | null> {
+    if (lock) this.world.locks.push(`year:${lock}:${yearId}`)
     const found = this.ownYears().find((y) => y.id === yearId)
     if (!found) return null
     const { institutionId: _, ...y } = found
@@ -323,7 +336,8 @@ class InMemorySchoolTx implements SchoolTenantTx {
       .map((c) => this.world.classRecord(c))
   }
 
-  async findClass(classId: string): Promise<SchoolClassRecord | null> {
+  async findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null> {
+    if (lock) this.world.locks.push(`class:${lock}:${classId}`)
     const found = this.ownClasses().find((c) => c.id === classId)
     return found ? this.world.classRecord(found) : null
   }
@@ -436,17 +450,18 @@ class InMemorySchoolTenant implements SchoolTenantRepository {
 
   run<T>(
     member: SchoolMemberRef | null,
-    work: (tx: SchoolTenantTx) => Promise<T>,
+    work: (tx: SchoolTenantTx, role: SchoolStaffRole | null) => Promise<T>,
   ): Promise<SchoolRun<T>> {
     return this.world.transaction(async (): Promise<SchoolRun<T>> => {
-      if (
-        member &&
-        !this.world
-          .accepted(this.institutionId)
-          .some((r) => r.acceptedUserId === member.userId && r.role === member.role)
-      )
-        return { ok: false }
-      return { ok: true, value: await work(new InMemorySchoolTx(this.world, this.institutionId)) }
+      const tx = new InMemorySchoolTx(this.world, this.institutionId)
+      if (!member) return { ok: true, value: await work(tx, null) }
+      // Como o banco: vale o primeiro papel pedido que ainda tem o convite aceito.
+      const accepted = this.world
+        .accepted(this.institutionId)
+        .filter((r) => r.acceptedUserId === member.userId)
+      const role = member.roles.find((wanted) => accepted.some((r) => r.role === wanted)) ?? null
+      if (!role) return { ok: false }
+      return { ok: true, value: await work(tx, role) }
     })
   }
 }
@@ -530,20 +545,35 @@ export class InMemorySchoolStaffRepository implements SchoolStaffRepository {
     institutionId: string,
     contractId: string,
     expected: readonly SchoolContractStatus[],
-    change: ContractChange,
-    guard?: (counts: SchoolCounts) => void,
+    plan: ContractPlan,
   ): Promise<ContractRecord | null> {
+    // A mudança que outra transação gravou antes de esta travar a linha (a corrida dos testes).
+    await this.world.beforeContractLock?.()
     return this.world.transaction(async () => {
-      guard?.({
-        professors: this.world.professorsTaken(institutionId),
-        seatsUsed: this.world.seatsUsed.get(institutionId) ?? 0,
-      })
       const found = this.s.contracts.find(
         (c) => c.institutionId === institutionId && c.id === contractId,
       )
       if (!found || !expected.includes(found.status)) return null
+      const change = await plan(structuredClone(found), async () => ({
+        professors: this.world.professorsTaken(institutionId),
+        seatsUsed: this.world.seatsUsed.get(institutionId) ?? 0,
+      }))
       Object.assign(found, structuredClone(change), { updatedAt: this.world.now() })
       return structuredClone(found)
+    })
+  }
+
+  async discardContract(institutionId: string, contractId: string): Promise<boolean> {
+    return this.world.transaction(async () => {
+      const found = this.s.contracts.find(
+        (c) => c.institutionId === institutionId && c.id === contractId,
+      )
+      if (found?.status !== 'rascunho') return false
+      if (this.s.charges.some((c) => c.contractId === contractId)) return false
+      // A FK em cascata: as bibliotecas (no próprio registro) e os passos vão junto.
+      this.world.state.contracts = this.s.contracts.filter((c) => c.id !== contractId)
+      this.world.state.steps = this.s.steps.filter((s) => s.contractId !== contractId)
+      return true
     })
   }
 

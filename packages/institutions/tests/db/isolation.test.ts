@@ -17,7 +17,12 @@ import { InstitutionSchoolAdminService } from '../../src/application/institution
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
 import { InvitationConflictError } from '../../src/domain/institution'
-import { SchoolNotFoundError, TeacherLimitError } from '../../src/domain/school'
+import {
+  SchoolConflictError,
+  SchoolInvalidError,
+  SchoolNotFoundError,
+  TeacherLimitError,
+} from '../../src/domain/school'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
@@ -2468,8 +2473,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await aceita(C, RENATA, 'gestao', 'Renata Souza')
     await aceita(C, PAULA, 'professor', 'Paula Ribeiro')
     await aceita(C, JULIA, 'professor', 'Júlia Martins')
-    const gestao = { userId: RENATA, name: 'Renata', role: 'gestao' as const }
-    const paula = { userId: PAULA, name: 'Paula', role: 'professor' as const }
+    const gestao = { userId: RENATA, name: 'Renata', roles: ['gestao' as const] }
+    const paula = { userId: PAULA, name: 'Paula', roles: ['professor' as const] }
     // O Admin: o contrato com as faixas do dia, ativado, e as cobranças.
     const contrato = await admin.createContract(
       C,
@@ -2671,5 +2676,240 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     }
     expect(visto).toBe(1)
     expect((await lerDeA())[0]?.n).toBe(0)
+  })
+
+  // ── E2 (revisão): as correções da revisão da E2 ─────────────────────────────────────────────
+
+  /** Volta quando algum pedido está esperando uma trava (até 5 s): a corrida com a trava de verdade. */
+  async function esperandoTrava(): Promise<void> {
+    for (let i = 0; i < 100; i++) {
+      const [row] = await connection.sql<{ n: number }[]>`
+        select count(*)::int as n from pg_locks where not granted`
+      if ((row?.n ?? 0) > 0) return
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    }
+    throw new Error('Nenhum pedido esperou a trava')
+  }
+
+  /** Uma escola nova em uso, sem contrato, com a gestão aceita. */
+  async function escolaE2Nova(slug: string, gestora: string): Promise<string> {
+    const c = await staff.createInstitution({
+      kind: 'escola',
+      name: `Escola ${slug}`,
+      slug,
+      contractModes: ['grade'],
+      document: null,
+      createdBy: ACTOR.id,
+    })
+    if (!c) throw new Error('seed')
+    await staff.updateInstitution(c.id, { status: 'em_uso' })
+    await aceita(c.id, gestora, 'gestao', 'Renata Souza')
+    return c.id
+  }
+
+  test('E2 (revisão): ativar espera a mudança do contrato no meio e confere o limite que ela gravou', async () => {
+    const { admin } = escolaE2Services()
+    const C = await escolaE2Nova('escola-corrida-contrato', randomUUID())
+    for (const nome of ['Paula', 'Júlia', 'Marcos'])
+      await aceita(C, randomUUID(), 'professor', nome)
+    const rascunho = await admin.createContract(
+      C,
+      { seats: 40, startsOn: '2027-02-01', maxTeachers: 4 },
+      ACTOR,
+    )
+    // Outra transação baixa o limite para 2 professores e segura a linha sem confirmar.
+    let soltar = () => {}
+    const solto = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    let pronta = () => {}
+    const travada = new Promise<void>((resolve) => {
+      pronta = resolve
+    })
+    const outra = connection.sql.begin(async (tx) => {
+      await tx.unsafe(`set local role ${STAFF_ROLE}`)
+      await tx`update institutions.contracts set max_teachers = 2 where id = ${rascunho.id}`
+      pronta()
+      await solto
+    })
+    await Promise.race([travada, outra])
+    // Ativar lê o limite 4 (o confirmado), trava a linha e espera; a outra confirma o 2. Antes, a
+    // conta usava o 4 da leitura e o contrato entrava em vigor com 3 professores e limite 2.
+    const ativando = erroDe(() => admin.activate(C, rascunho.id, ACTOR))
+    await esperandoTrava()
+    soltar()
+    await outra
+    const erro = await ativando
+    expect(erro).toBeInstanceOf(SchoolConflictError)
+    expect((erro as Error).message).toContain('professores')
+    const [linha] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ status: string; max_teachers: number }>(
+        sql`select status, max_teachers from institutions.contracts where id = ${rascunho.id}`,
+      ),
+    )
+    expect(linha).toEqual({ status: 'rascunho', max_teachers: 2 })
+  })
+
+  test('E2 (revisão): a turma criada enquanto o ano é encerrado espera e é recusada', async () => {
+    const { schools } = escolaE2Services()
+    const RENATA = randomUUID()
+    const C = await escolaE2Nova('escola-corrida-ano', RENATA)
+    const gestao = { userId: RENATA, name: 'Renata', roles: ['gestao' as const] }
+    const ano = await schools.createYear(
+      C,
+      { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15', status: 'ativo' },
+      gestao,
+    )
+    // Outra transação encerra o ano e segura a linha sem confirmar.
+    let soltar = () => {}
+    const solto = new Promise<void>((resolve) => {
+      soltar = resolve
+    })
+    let pronta = () => {}
+    const travada = new Promise<void>((resolve) => {
+      pronta = resolve
+    })
+    const outra = connection.sql.begin(async (tx) => {
+      await tx.unsafe(`set local role ${STAFF_ROLE}`)
+      await tx`update institutions.school_years set status = 'encerrado' where id = ${ano.id}`
+      pronta()
+      await solto
+    })
+    await Promise.race([travada, outra])
+    // Criar a turma trava o ano (`for share`) e espera; depois vê o ano encerrado. Antes, a turma
+    // entrava ativa num ano encerrado (a FK não espera a mudança da situação).
+    const criando = erroDe(() =>
+      schools.createClass(
+        C,
+        { schoolYearId: ano.id, name: '5º A', grade: 'ef5', shift: 'manha' },
+        gestao,
+      ),
+    )
+    await esperandoTrava()
+    soltar()
+    await outra
+    const erro = await criando
+    expect(erro).toBeInstanceOf(SchoolConflictError)
+    expect((erro as Error).message).toContain('encerrado')
+    const turmas = () =>
+      withStaff(connection.db, (tx) =>
+        tx.execute<{ status: string }>(
+          sql`select status from institutions.classes where institution_id = ${C} order by created_at`,
+        ),
+      )
+    expect(await turmas()).toEqual([])
+    // A ordem contrária: a turma criada antes é encerrada junto com o ano (que travou a linha).
+    const ano2 = await schools.createYear(
+      C,
+      { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15', status: 'ativo' },
+      gestao,
+    )
+    await schools.createClass(
+      C,
+      { schoolYearId: ano2.id, name: '6º A', grade: 'ef6', shift: 'tarde' },
+      gestao,
+    )
+    await schools.updateYear(C, ano2.id, { status: 'encerrado' }, gestao)
+    expect(await turmas()).toEqual([{ status: 'encerrada' }])
+  })
+
+  test('E2 (revisão): descartar o rascunho, cobrar o encerrado, o teto da cobrança e os dois vínculos', async () => {
+    const { schools, admin } = escolaE2Services()
+    const RENATA = randomUUID()
+    const C = await escolaE2Nova('escola-revisao-e2', RENATA)
+    const hoje = saoPauloDayKey(new Date())
+    const mes = hoje.slice(0, 7)
+    // O rascunho se descarta: some com a biblioteca e os passos (a FK em cascata, no SQL).
+    const rascunho = await admin.createContract(C, { seats: 20, startsOn: `${mes}-01` }, ACTOR)
+    await admin.setModules(
+      C,
+      rascunho.id,
+      { modules: [{ module: 'biblioteca_escolar', allClasses: true }] },
+      ACTOR,
+    )
+    await admin.createStep(C, rascunho.id, { kind: 'passo', title: 'Conversa inicial' }, ACTOR)
+    expect(await erroDe(() => admin.end(C, rascunho.id, ACTOR))).toBeInstanceOf(SchoolConflictError)
+    await admin.discard(C, rascunho.id, ACTOR)
+    const [restos] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ contratos: number; modulos: number; passos: number }>(sql`
+        select (select count(*)::int from institutions.contracts where institution_id = ${C}) as contratos,
+          (select count(*)::int from institutions.contract_modules where institution_id = ${C}) as modulos,
+          (select count(*)::int from institutions.implantation_steps where institution_id = ${C}) as passos`),
+    )
+    expect(restos).toEqual({ contratos: 0, modulos: 0, passos: 0 })
+    // O encerrado esteve em vigor: o mês da vigência e a implantação ainda se cobram, e o
+    // vencimento padrão nunca fica antes de hoje.
+    const contrato = await admin.createContract(C, { seats: 20, startsOn: `${mes}-01` }, ACTOR)
+    await admin.activate(C, contrato.id, ACTOR)
+    expect(await erroDe(() => admin.discard(C, contrato.id, ACTOR))).toBeInstanceOf(
+      SchoolConflictError,
+    )
+    const fim = await admin.end(C, contrato.id, ACTOR)
+    expect([fim.status, fim.endsOn]).toEqual(['encerrado', hoje])
+    const doMes = await admin.createCharge(C, contrato.id, { kind: 'mensal', month: mes }, ACTOR)
+    const dia10 = `${mes}-10`
+    expect([doMes.amountCents, doMes.dueOn]).toEqual([20 * 14_900, hoje > dia10 ? hoje : dia10])
+    const implantacao = await admin.createCharge(C, contrato.id, { kind: 'implantacao' }, ACTOR)
+    expect(implantacao.dueOn >= hoje).toBe(true)
+    const depois = new Date(Date.parse(`${mes}-28T12:00:00Z`) + 7 * 86_400_000)
+      .toISOString()
+      .slice(0, 7)
+    expect(
+      await erroDe(() =>
+        admin.createCharge(C, contrato.id, { kind: 'mensal', month: depois }, ACTOR),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
+    // Um contrato gravado antes dos tetos (direto no banco) daria mais que o integer da cobrança:
+    // 409 com a frase, e nada é gravado (antes, o INSERT estourava em 500).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.contracts set seats = 2200,
+          price_bands = ${JSON.stringify([{ from: 1, to: null, unitCents: 1_000_000 }])}::jsonb
+        where id = ${contrato.id}`),
+    )
+    await admin.cancelCharge(C, doMes.id, ACTOR)
+    const teto = await erroDe(() =>
+      admin.createCharge(C, contrato.id, { kind: 'mensal', month: mes }, ACTOR),
+    )
+    expect(teto).toBeInstanceOf(SchoolConflictError)
+    expect((teto as Error).message).toContain('máximo que uma cobrança guarda')
+    const [cobrancas] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.charges where contract_id = ${contrato.id}`,
+      ),
+    )
+    expect(cobrancas?.n).toBe(2)
+    // Dois vínculos: Renata também coordena e a gestão dela acabou no banco. Vale a coordenação
+    // (antes, só a gestão ia à conferência e ela recebia o 403 de quem saiu).
+    await aceita(C, RENATA, 'coordenacao', 'Renata Souza')
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.invitations set status = 'ended', ended_at = now()
+        where institution_id = ${C} and accepted_user_id = ${RENATA} and role = 'gestao'`),
+    )
+    const renata = {
+      userId: RENATA,
+      name: 'Renata',
+      roles: ['gestao' as const, 'coordenacao' as const],
+    }
+    expect((await schools.unit(C, renata)).role).toBe('coordenacao')
+    expect(((await erroDe(() => schools.contract(C, renata))) as Error).message).toBe(
+      'Esta parte é da gestão da escola.',
+    )
+    const ano = await schools.createYear(
+      C,
+      { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15' },
+      renata,
+    )
+    expect((await schools.updateYear(C, ano.id, { label: '2027 A' }, renata)).label).toBe('2027 A')
+    // Sem nenhum dos dois convites aceitos: 403 de quem saiu.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.invitations set status = 'ended', ended_at = now()
+        where institution_id = ${C} and accepted_user_id = ${RENATA}`),
+    )
+    expect(((await erroDe(() => schools.unit(C, renata))) as Error).message).toBe(
+      'Você não faz mais parte da equipe desta escola.',
+    )
   })
 })

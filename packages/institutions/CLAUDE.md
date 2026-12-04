@@ -17,9 +17,20 @@ em `@sistemazero/core/institutions` (`school.ts`); o preço, em `@sistemazero/co
   23505 viram `SchoolConflictError` com a frase (`SCHOOL_CONFLICT_MESSAGES`).
 - **Serviços:** `InstitutionSchoolAdminService` (equipe: contrato rascunho → ativo → em aviso →
   encerrado, faixas congeladas, bibliotecas, cobrança do mês pelas faixas do contrato, Pix e chave da
-  nota à mão, passos) e `InstitutionSchoolService` (espaço: `schoolActor` no `auth.ts`, o de maior
-  alcance entre gestão, coordenação e professor; a coordenação não vê contrato nem cobranças; o
-  professor só `my-classes` e a unidade sem vagas; escritas conferem o vínculo no auth).
+  nota à mão, passos) e `InstitutionSchoolService` (espaço: `schoolActor` no `auth.ts` devolve
+  TODOS os papéis de escola do cabeçalho, do maior alcance ao menor; vale o mais alto que ainda tem
+  o convite aceito (`acceptedRole`, na transação) e, nas escritas, em vigor no auth; a coordenação
+  não vê contrato nem cobranças; o professor só `my-classes` e a unidade sem vagas).
+- **Revisão da E2 (04/12/2026, sem migration):** toda mudança do contrato passa por
+  `changeContract(…, expected, plan)`, que trava e relê a linha (`for update`) e deixa o `plan`
+  decidir com os valores de agora (`counts()` pega a trava dos professores depois). O rascunho não
+  se encerra: `DELETE …/contracts/:contractId` (`discard`) apaga o rascunho sem cobrança, com as
+  bibliotecas e os passos (FK em cascata); `encerrado` sempre esteve em vigor e ainda cobra os meses
+  da vigência e a implantação. Os tetos do preço moram no core (`SCHOOL_MAX_UNIT_CENTS`,
+  `SCHOOL_MAX_IMPLANTATION_CENTS`, `SCHOOL_MAX_CHARGE_CENTS`, `schoolMonthlyTotalRefusal`).
+  `findYear`/`findClass` aceitam a trava: criar turma `share` no ano, encerrar o ano `update`, pôr e
+  tirar quem dá aula `share` na turma. Data e hora sempre com fuso. Provas das corridas na bateria
+  (`E2 (revisão)`, com `pg_locks` para esperar a trava de verdade).
 - **Limite de professores:** o convite de professor (`createInvitation` do espaço) e o professor novo
   nas turmas contam com `lockSchoolTeachers` (trava de transação por escola) contra o
   `max_teachers` do contrato em vigor (sem contrato, 4): 409 `TEACHER_LIMIT`.

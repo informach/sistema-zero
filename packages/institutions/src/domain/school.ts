@@ -84,18 +84,28 @@ export const SCHOOL_FORBIDDEN_MESSAGES = {
 
 // ── Quem age ────────────────────────────────────────────────────────────────────────────────
 
-/** Quem trabalha na escola, pelo vínculo do cabeçalho (o de maior alcance). */
+/**
+ * Quem trabalha na escola, pelos vínculos de escola do cabeçalho. `roles` traz TODOS os papéis desta
+ * escola, do maior alcance para o menor (nunca vazio): o que vale é o mais alto que ainda tem o
+ * convite aceito no banco (conferido a cada pedido).
+ */
 export interface SchoolActor {
   userId: string
   name: string | null
-  role: SchoolStaffRole
+  roles: readonly SchoolStaffRole[]
 }
 
-/** O que o espaço confere no banco a cada pedido: o convite aceito com a pessoa e o papel. */
+/**
+ * O que o espaço confere no banco a cada pedido: o convite aceito da pessoa. Vale o primeiro papel
+ * de `roles` (a ordem de preferência) que ainda tem o convite aceito.
+ */
 export interface SchoolMemberRef {
   userId: string
-  role: InstitutionStaffRole
+  roles: readonly SchoolStaffRole[]
 }
+
+/** A trava da linha lida para decidir uma escrita, até o fim da transação. */
+export type SchoolRowLock = 'update' | 'share'
 
 // ── Registros ───────────────────────────────────────────────────────────────────────────────
 
@@ -262,6 +272,16 @@ export interface SchoolCounts {
   seatsUsed: number
 }
 
+/**
+ * O que a mudança do contrato decide com a linha TRAVADA (`select ... for update`) e relida na
+ * mesma transação: a regra é do serviço, os valores são os de agora. `counts` conta os professores
+ * e as vagas usadas com a trava dos professores da escola. Devolve a mudança, ou lança e nada muda.
+ */
+export type ContractPlan = (
+  current: ContractRecord,
+  counts: () => Promise<SchoolCounts>,
+) => ContractChange | Promise<ContractChange>
+
 export interface NewCharge {
   institutionId: string
   contractId: string
@@ -321,17 +341,21 @@ export interface SchoolStaffRepository {
   classIds(institutionId: string): Promise<string[]>
   createContract(input: NewContract): Promise<ContractRecord>
   /**
-   * Muda o contrato só se a situação ainda é uma das esperadas (`null` quando não achou ou mudou).
-   * `guard` roda NA MESMA transação, com a contagem de professores travada, antes de gravar (pode
-   * lançar e nada muda).
+   * Trava e relê a linha do contrato; se a situação ainda é uma das esperadas, `plan` decide a
+   * mudança com os valores de agora e ela é gravada na mesma transação (`null` quando não achou ou a
+   * situação mudou). Duas mudanças do mesmo contrato passam uma de cada vez.
    */
   changeContract(
     institutionId: string,
     contractId: string,
     expected: readonly SchoolContractStatus[],
-    change: ContractChange,
-    guard?: (counts: SchoolCounts) => void,
+    plan: ContractPlan,
   ): Promise<ContractRecord | null>
+  /**
+   * Apaga o contrato em rascunho (as bibliotecas e os passos dele vão junto, pela FK em cascata).
+   * `false` quando não achou, quando já não é rascunho ou quando tem cobrança.
+   */
+  discardContract(institutionId: string, contractId: string): Promise<boolean>
   /** Troca as bibliotecas do contrato pelas pedidas (`null` quando o contrato não existe). */
   setModules(
     institutionId: string,
@@ -374,11 +398,16 @@ export interface SchoolTenantTx {
   charges(): Promise<ChargeRecord[]>
   steps(): Promise<ImplantationStepRecord[]>
   years(): Promise<SchoolYearRecord[]>
-  findYear(yearId: string): Promise<SchoolYearRecord | null>
+  /**
+   * O ano letivo. Com `lock`, a linha fica travada até o fim da transação: quem decide pela situação
+   * do ano (criar turma, encerrar o ano) passa um de cada vez.
+   */
+  findYear(yearId: string, lock?: SchoolRowLock): Promise<SchoolYearRecord | null>
   createYear(input: NewSchoolYear): Promise<SchoolYearRecord>
   updateYear(yearId: string, patch: SchoolYearPatch): Promise<SchoolYearRecord | null>
   classes(filter: { schoolYearId?: string }): Promise<SchoolClassRecord[]>
-  findClass(classId: string): Promise<SchoolClassRecord | null>
+  /** A turma. Com `lock`, a linha fica travada até o fim da transação (como em `findYear`). */
+  findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null>
   createClass(input: NewSchoolClass): Promise<SchoolClassRecord>
   updateClass(classId: string, patch: SchoolClassPatch): Promise<SchoolClassRecord | null>
   /** Encerra a turma ativa (`null` quando não achou ou já estava encerrada). */
@@ -404,12 +433,13 @@ export type SchoolRun<T> = { ok: true; value: T } | { ok: false }
 export interface SchoolTenantRepository {
   readonly institutionId: string
   /**
-   * Confere ANTES, na mesma transação, o convite aceito da pessoa com o papel (`{ ok: false }` quando
-   * não há: tirar da equipe vale na hora) e então roda `work`.
+   * Confere ANTES, na mesma transação, o convite aceito da pessoa (`{ ok: false }` quando nenhum dos
+   * papéis tem: tirar da equipe vale na hora) e então roda `work` com o primeiro papel de
+   * `member.roles` que ainda tem o convite aceito (`null` sem `member`).
    */
   run<T>(
     member: SchoolMemberRef | null,
-    work: (tx: SchoolTenantTx) => Promise<T>,
+    work: (tx: SchoolTenantTx, role: SchoolStaffRole | null) => Promise<T>,
   ): Promise<SchoolRun<T>>
 }
 

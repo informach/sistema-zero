@@ -42,6 +42,16 @@ describe('a escola no core (E2)', () => {
     expect(SCHOOL_CONTRACT_NOTICE_DAYS).toBe(90)
     expect(schoolContractEndAfterNotice('2027-03-01')).toBe('2027-05-30')
     expect(schoolContractEndAfterNotice('2026-12-04')).toBe('2027-03-04')
+    // Com o contrato: o aviso não estica o fim combinado e o fim nunca fica antes do começo.
+    const contrato = { startsOn: '2027-02-01', endsOn: '2027-04-30' }
+    expect(schoolContractEndAfterNotice('2027-03-01', contrato)).toBe('2027-04-30')
+    expect(schoolContractEndAfterNotice('2027-01-10', contrato)).toBe('2027-04-10')
+    expect(schoolContractEndAfterNotice('2027-03-01', { ...contrato, endsOn: null })).toBe(
+      '2027-05-30',
+    )
+    expect(
+      schoolContractEndAfterNotice('2026-09-01', { startsOn: '2027-02-01', endsOn: null }),
+    ).toBe('2027-02-01')
     expect(addSchoolDays('2028-02-28', 1)).toBe('2028-02-29')
     expect(isSchoolDay('2027-02-29')).toBe(false)
     expect(isSchoolDay('2028-02-29')).toBe(true)
@@ -50,11 +60,15 @@ describe('a escola no core (E2)', () => {
     expect(() => addSchoolDays('2027-02-30', 1)).toThrow(RangeError)
   })
 
-  test('o mês da cobrança e o vencimento padrão no dia 10', () => {
+  test('o mês da cobrança e o vencimento padrão no dia 10, nunca antes de hoje', () => {
     expect(isSchoolMonth('2027-03')).toBe(true)
     for (const month of ['2027-13', '2027-00', '2027-3', '27-03', null])
       expect(isSchoolMonth(month)).toBe(false)
-    expect(schoolChargeDefaultDueOn('2027-03')).toBe('2027-03-10')
+    expect(schoolChargeDefaultDueOn('2027-03', '2026-12-04')).toBe('2027-03-10')
+    expect(schoolChargeDefaultDueOn('2026-12', '2026-12-10')).toBe('2026-12-10')
+    // Depois do dia 10, o padrão é hoje: a cobrança nunca nasce vencida.
+    expect(schoolChargeDefaultDueOn('2026-12', '2026-12-11')).toBe('2026-12-11')
+    expect(schoolChargeDefaultDueOn('2026-10', '2026-12-04')).toBe('2026-12-04')
   })
 
   test('o ano letivo só anda para a frente; o contrato em vigor é o ativo ou em aviso', () => {

@@ -857,21 +857,23 @@ do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
   - `implantation_steps`: passo ou encontro, título, explicação (`detail`), data marcada, feito e
     ordem.
 - **O que a equipe faz (Admin, `InstitutionSchoolAdminService`):**
-  - o contrato: rascunho com as faixas do dia (ou as negociadas), ativar, mudar, dar o aviso (o fim
-    fica 90 dias depois, nunca antes do começo) e encerrar. Em vigor, só mudam as vagas, os
-    professores e o fim (em aviso, nem o fim). As vagas nunca ficam abaixo dos alunos com matrícula
-    ativa, e o limite de professores nunca abaixo dos convidados e aceitos, conferido na mesma
-    transação;
+  - o contrato: rascunho com as faixas do dia (ou as negociadas), descartar o rascunho, ativar,
+    mudar, dar o aviso (o fim fica 90 dias depois, sem passar do fim combinado e nunca antes do
+    começo) e encerrar o que está em vigor. Em vigor, só mudam as vagas, os professores e o fim (em
+    aviso, nem o fim). As vagas nunca ficam abaixo dos alunos com matrícula ativa, e o limite de
+    professores nunca abaixo dos convidados e aceitos, conferido com a linha do contrato travada;
   - a Biblioteca Escolar com as turmas cobertas (só turmas da própria escola);
   - a cobrança do mês: o valor sai das faixas congeladas e das vagas do contrato na hora de cobrar,
-    só num mês da vigência. A implantação usa o valor do contrato, uma vez. O texto do Pix e a chave
-    da nota são gravados à mão; pagar e cancelar;
+    só num mês da vigência, também depois de encerrado. A implantação usa o valor do contrato, uma
+    vez. O rascunho nunca é cobrado. O texto do Pix e a chave da nota são gravados à mão; pagar e
+    cancelar;
   - os passos e os encontros: criar, mudar, marcar feito e apagar;
   - o nome da unidade, pelo `PATCH /:id` de sempre (`unitName`).
 - **O que a escola faz (espaço, `InstitutionSchoolService`):**
-  - quem age vem do vínculo de escola do cabeçalho (`schoolActor`, o de maior alcance). A cada
-    pedido, o serviço confere no banco o convite aceito com a pessoa e o papel. Nas escritas, confere
-    ainda o vínculo no auth. Escola pausada ou encerrada lê, mas não muda;
+  - quem age vem dos vínculos de escola do cabeçalho (`schoolActor`, todos os papéis daquela
+    escola). A cada pedido, o serviço confere no banco os convites aceitos da pessoa e vale o papel
+    mais alto que ainda tem convite aceito. Nas escritas, confere ainda no auth os papéis de
+    organizar. Escola pausada ou encerrada lê, mas não muda;
   - a gestão lê a unidade, o contrato em vigor com as contas do G5 (vagas usadas e livres, os
     professores, o preço do mês), as cobranças (o Pix só em aberto; a nota só diz se existe) e a
     implantação;
@@ -888,7 +890,8 @@ do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
   - o limite é o do contrato em vigor; sem contrato em vigor, 4.
 - **Rotas do serviço:**
   - equipe, prefixo `/institutions/admin/institutions/:id`: `GET /school`, `POST /contracts`,
-    `PATCH /contracts/:contractId`, `POST /contracts/:contractId/activate`, `/notice` e `/end`,
+    `PATCH` e `DELETE /contracts/:contractId` (o `DELETE` descarta o rascunho),
+    `POST /contracts/:contractId/activate`, `/notice` e `/end`,
     `PUT /contracts/:contractId/modules`, `POST /contracts/:contractId/charges`,
     `PATCH /charges/:chargeId`, `POST /charges/:chargeId/paid` e `/cancel`,
     `POST /contracts/:contractId/steps`, `PATCH /steps/:stepId` e `DELETE /steps/:stepId`. Leitura
@@ -900,7 +903,7 @@ do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
     `GET /my-classes`;
   - erros novos: 400 `SCHOOL_INVALID`, 404 `SCHOOL_NOT_FOUND`, 409 `SCHOOL_CONFLICT`, 409
     `TEACHER_LIMIT` e 409 `INSTITUTION_UNAVAILABLE` (escola pausada).
-- **Borda:** as 28 rotas entram no `institutions-routes.ts`. As da equipe usam os papéis de
+- **Borda:** as 29 rotas entram no `institutions-routes.ts`. As da equipe usam os papéis de
   `TEAM_ROLES` e `TEAM_ADMIN_ROLES`, com trilha nas escritas. As do espaço pedem conta ativa e
   deixam o vínculo para o serviço. O Kids não alcança nenhuma.
 - **Provas locais** (um arquivo por vez; o resto roda no CI):
@@ -930,14 +933,38 @@ do canvas: G1, G2, G3, G4, G5, G6, G7 e P1. Nenhuma tela entra neste lote.
   - "Quem acompanha" a implantação (G2) e o contrato assinado para baixar (G5) não têm campo;
   - da nota fiscal, o E2 guarda só a chave do arquivo. O envio e o link de baixar são do Admin (G) e
     do app (A);
-  - fora do pedido, entraram `charges.due_on` (vencimento, padrão dia 10, que o G3 e o G5 mostram),
+  - fora do pedido, entraram `charges.due_on` (vencimento, padrão dia 10 ou hoje se o dia 10 já
+    passou, que o G3 e o G5 mostram),
     `implantation_steps.detail` (a linha de explicação do G2) e `classes.ended_at`. O único da
     cobrança do mês vale só para as não canceladas, para dar para refazer uma cobrança cancelada;
-  - o aviso põe o fim em aviso + 90 dias, nunca antes do começo do contrato, mesmo que houvesse um
-    fim combinado antes;
+  - o aviso põe o fim em aviso + 90 dias. Se o fim combinado vem antes, fica o combinado. Nunca
+    antes do começo do contrato;
   - encerrar o ano letivo encerra as turmas ativas dele. A exportação e o apagar em 90 dias são do
     E3;
   - no médio, sem escolha, a regra do Zappy é "quando o professor liga". O uso da regra é do E6;
-  - com mais de um vínculo na escola, vale o de maior alcance, e o convite aceito desse papel precisa
-    existir no banco;
+  - com mais de um vínculo na escola, vale o papel mais alto que ainda tem o convite aceito no banco
+    (nas escritas, também em vigor no auth);
   - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI.
+- **Revisão da E2 (correções):**
+  - ativar, mudar, dar o aviso e encerrar o contrato travam a linha dele (`select ... for update`)
+    e decidem com os valores de agora. A conta das vagas e dos professores usa a linha travada, não
+    a leitura de antes;
+  - os tetos do preço ficam no core (`SCHOOL_MAX_UNIT_CENTS`, R$ 10.000,00 por vaga;
+    `SCHOOL_MAX_IMPLANTATION_CENTS`, R$ 100.000,00; `SCHOOL_MAX_CHARGE_CENTS`, o `integer` do banco).
+    O contrato cujo total do mês passaria disso é recusado com 400. A cobrança acima do teto dá 409
+    e nada é gravado;
+  - o rascunho não se encerra mais: ele se descarta (`DELETE /contracts/:contractId`, só admin),
+    e o contrato some com as bibliotecas e os passos. Assim, encerrado sempre quer dizer que esteve
+    em vigor. O encerrado ainda cobra os meses entre o começo e o fim e a implantação;
+  - criar turma trava o ano letivo (`for share`) e encerrar o ano trava a linha (`for update`). Pôr
+    e tirar quem dá aula travam a turma. A turma criada enquanto o ano é encerrado espera e é
+    recusada;
+  - o aviso não estica mais o fim combinado;
+  - o vencimento padrão (implantação e mensalidade) é o dia 10 ou hoje, o que vier depois. A
+    cobrança nunca nasce vencida;
+  - a data e hora do pagamento e do encontro precisam do fuso (`Z` ou `-03:00`). Sem ele, 400 com
+    a frase;
+  - todos os papéis de escola do cabeçalho vão à conferência do banco. Quem perdeu a coordenação e
+    segue professora entra como professora, sem o 403 de quem saiu;
+  - nenhuma migration. Provas: os testes de serviço, rotas, core e gateway, um arquivo por vez, e a
+    bateria do Postgres com as corridas de verdade (42 de 42).

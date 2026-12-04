@@ -39,6 +39,7 @@ import {
   type SchoolInstitution,
   SchoolInvalidError,
   SchoolNotFoundError,
+  type SchoolRowLock,
   type SchoolStaffPerson,
   type SchoolTenantRepository,
   type SchoolTenantTx,
@@ -104,7 +105,12 @@ export interface SchoolClassInput {
   zappyRule?: string | null
 }
 
-type Work<T> = (tx: SchoolTenantTx, institution: SchoolInstitution) => Promise<T>
+/** O trabalho de uma transação do espaço, com o papel que vale (o mais alto ainda aceito). */
+type Work<T> = (
+  tx: SchoolTenantTx,
+  institution: SchoolInstitution,
+  role: SchoolStaffRole,
+) => Promise<T>
 
 function capacityOf(value: unknown): number {
   if (!Number.isSafeInteger(value)) throw new SchoolInvalidError(MESSAGES.capacity)
@@ -135,73 +141,110 @@ export class InstitutionSchoolService {
     this.clock = deps.clock ?? (() => new Date())
   }
 
-  private allow(actor: SchoolActor, roles: readonly SchoolStaffRole[]): void {
-    if (roles.includes(actor.role)) return
-    throw new ForbiddenError(
+  /** A frase do 403 de quem não tem o papel que esta parte pede. */
+  private forbidden(roles: readonly SchoolStaffRole[]): ForbiddenError {
+    return new ForbiddenError(
       roles === MANAGEMENT
         ? SCHOOL_FORBIDDEN_MESSAGES.management
         : SCHOOL_FORBIDDEN_MESSAGES.organize,
     )
   }
 
-  /** Uma transação do espaço com o convite aceito conferido antes. */
-  private async run<T>(institutionId: string, actor: SchoolActor, work: Work<T>): Promise<T> {
+  /**
+   * Uma transação do espaço. Antes do trabalho, na mesma transação, o banco diz o papel que vale:
+   * o mais alto de `candidates` que ainda tem o convite aceito (nenhum → 403 de quem saiu). Esse
+   * papel precisa estar em `allowed`.
+   */
+  private async run<T>(
+    institutionId: string,
+    actor: SchoolActor,
+    candidates: readonly SchoolStaffRole[],
+    allowed: readonly SchoolStaffRole[],
+    work: Work<T>,
+  ): Promise<T> {
     const result = await this.deps
       .tenant(institutionId)
-      .run({ userId: actor.userId, role: actor.role }, async (tx) => {
+      .run({ userId: actor.userId, roles: candidates }, async (tx, role) => {
+        if (!role) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
+        if (!allowed.includes(role)) throw this.forbidden(allowed)
         const institution = await tx.institution()
         if (!institution) throw new InstitutionNotFoundError()
         if (!isCreatableInstitutionKind(institution.kind))
           throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
-        return work(tx, institution)
+        return work(tx, institution, role)
       })
     if (!result.ok) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
     return result.value
   }
 
+  /**
+   * As leituras: um papel do cabeçalho precisa caber em `roles` (senão, 403 sem ir ao banco). Todos
+   * os papéis do cabeçalho vão à conferência do banco: vale o mais alto ainda aceito, e o vínculo de
+   * um papel encerrado não derruba o outro.
+   */
   private read<T>(
     institutionId: string,
     actor: SchoolActor,
     roles: readonly SchoolStaffRole[],
     work: Work<T>,
   ): Promise<T> {
-    this.allow(actor, roles)
-    return this.run(institutionId, actor, work)
+    if (!actor.roles.some((role) => roles.includes(role))) throw this.forbidden(roles)
+    return this.run(institutionId, actor, actor.roles, roles, work)
   }
 
   /**
-   * As escritas: o papel, o vínculo NA HORA no auth (fora da transação) e, dentro dela, a escola em
-   * uso (pausada ou encerrada só lê).
+   * As escritas (gestão e coordenação): os papéis de organizar do cabeçalho conferidos NA HORA no
+   * auth (fora da transação); dentro dela, vale o mais alto desses que o auth confirmou e que ainda
+   * tem o convite aceito no banco, e a escola em uso (pausada ou encerrada só lê).
    */
   private async write<T>(institutionId: string, actor: SchoolActor, work: Work<T>): Promise<T> {
-    this.allow(actor, ORGANIZERS)
-    await this.assertLinkInForce(institutionId, actor)
-    return this.run(institutionId, actor, async (tx, institution) => {
+    const organizer = actor.roles.filter((role) => ORGANIZERS.includes(role))
+    if (!organizer.length) throw this.forbidden(ORGANIZERS)
+    const confirmed = await this.linksInForce(institutionId, actor, organizer)
+    return this.run(institutionId, actor, confirmed, ORGANIZERS, async (tx, institution, role) => {
       if (!institutionReceivesPeople(institution.status)) throw new SchoolUnavailableError()
-      return work(tx, institution)
+      return work(tx, institution, role)
     })
   }
 
-  private async assertLinkInForce(institutionId: string, actor: SchoolActor): Promise<void> {
-    const result = await this.deps.gateway.checkStaffLink({
-      userId: actor.userId,
-      institutionId,
-      role: actor.role,
-    })
-    const active = (result.body as { active?: unknown } | null)?.active
-    if (result.status === 200 && active === true) return
-    if (result.status === 200 && active === false) {
-      this.deps.logger.info('institutions.school.link_not_in_force', {
+  /**
+   * Os papéis cujo vínculo está em vigor no auth agora, na mesma ordem (uma conferência por papel).
+   * Nenhum → 403; o auth fora → 502.
+   */
+  private async linksInForce(
+    institutionId: string,
+    actor: SchoolActor,
+    roles: readonly SchoolStaffRole[],
+  ): Promise<SchoolStaffRole[]> {
+    const results = await Promise.all(
+      roles.map(async (role) => {
+        const result = await this.deps.gateway.checkStaffLink({
+          userId: actor.userId,
+          institutionId,
+          role,
+        })
+        const active = (result.body as { active?: unknown } | null)?.active
+        return { status: result.status, active: typeof active === 'boolean' ? active : null }
+      }),
+    )
+    // Sem resposta clara do auth (fora do ar ou sem `active`): 502, como antes.
+    const failed = results.find((result) => result.status !== 200 || result.active === null)
+    if (failed) {
+      this.deps.logger.warn('institutions.school.link_check_failed', {
         institutionId,
-        actorId: actor.userId,
+        status: failed.status,
       })
-      throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
+      throw new UpstreamUnavailableError(SCHOOL_FORBIDDEN_MESSAGES.linkUpstream)
     }
-    this.deps.logger.warn('institutions.school.link_check_failed', {
+    const confirmed = roles.filter((_, i) => results[i]?.active === true)
+    if (confirmed.length) return confirmed
+    this.deps.logger.info('institutions.school.link_not_in_force', {
       institutionId,
-      status: result.status,
+      actorId: actor.userId,
     })
-    throw new UpstreamUnavailableError(SCHOOL_FORBIDDEN_MESSAGES.linkUpstream)
+    // Quem ainda tem outro papel na escola (o de professor) só não organiza; quem não tem, saiu.
+    if (actor.roles.some((role) => !ORGANIZERS.includes(role))) throw this.forbidden(ORGANIZERS)
+    throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.leftTeam)
   }
 
   private async classViews(
@@ -224,8 +267,12 @@ export class InstitutionSchoolService {
     return view
   }
 
-  private async findClass(tx: SchoolTenantTx, classId: string): Promise<SchoolClassRecord> {
-    const record = await tx.findClass(classId)
+  private async findClass(
+    tx: SchoolTenantTx,
+    classId: string,
+    lock?: SchoolRowLock,
+  ): Promise<SchoolClassRecord> {
+    const record = await tx.findClass(classId, lock)
     if (!record) throw new SchoolNotFoundError(MESSAGES.class)
     return record
   }
@@ -234,10 +281,10 @@ export class InstitutionSchoolService {
 
   /** A visão da unidade: o nome, o ano em andamento e, para gestão e coordenação, vagas e equipe. */
   unit(institutionId: string, actor: SchoolActor): Promise<SchoolUnitView> {
-    return this.read(institutionId, actor, EVERYONE, async (tx, institution) => {
+    return this.read(institutionId, actor, EVERYONE, async (tx, institution, role) => {
       const years = await tx.years()
       const active = years.find((year) => year.status === 'ativo') ?? null
-      const organizer = ORGANIZERS.includes(actor.role)
+      const organizer = ORGANIZERS.includes(role)
       let seats: SchoolUnitView['seats'] = null
       let teachers: SchoolUnitView['teachers'] = null
       if (organizer) {
@@ -258,7 +305,7 @@ export class InstitutionSchoolService {
           unitName: institution.unitName,
           status: institution.status,
         },
-        role: actor.role,
+        role,
         activeYear: active ? schoolYearView(active) : null,
         seats,
         teachers,
@@ -357,7 +404,9 @@ export class InstitutionSchoolService {
 
   /**
    * Muda o nome, as datas ou a situação (planejado → em andamento → encerrado). Encerrar o ano
-   * encerra as turmas ativas dele, na mesma transação.
+   * encerra as turmas ativas dele, na mesma transação. A linha do ano fica travada desde a leitura:
+   * a turma criada ao mesmo tempo espera e depois vê o ano encerrado, ou entra antes e é encerrada
+   * junto.
    */
   async updateYear(
     institutionId: string,
@@ -384,7 +433,7 @@ export class InstitutionSchoolService {
       patch.status = input.status
     }
     const year = await this.write(institutionId, actor, async (tx) => {
-      const current = await tx.findYear(yearId)
+      const current = await tx.findYear(yearId, 'update')
       if (!current) throw new SchoolNotFoundError(MESSAGES.year)
       if (patch.status && !schoolYearTransitionAllowed(current.status, patch.status))
         throw new SchoolConflictError(MESSAGES.yearBack)
@@ -422,7 +471,8 @@ export class InstitutionSchoolService {
 
   /**
    * Cria a turma num ano letivo não encerrado desta escola. Até 40 alunos (40 sem dizer); a regra
-   * do Zappy só no médio (sem dizer, vale a padrão do médio).
+   * do Zappy só no médio (sem dizer, vale a padrão do médio). O ano fica travado (`for share`) até o
+   * fim: encerrar o ano ao mesmo tempo espera, e duas turmas no mesmo ano não se esperam.
    */
   async createClass(
     institutionId: string,
@@ -442,7 +492,7 @@ export class InstitutionSchoolService {
       throw new SchoolInvalidError(MESSAGES.zappy)
     const schoolYearId = input.schoolYearId?.toLowerCase() ?? ''
     const view = await this.write(institutionId, actor, async (tx) => {
-      const year = await tx.findYear(schoolYearId)
+      const year = await tx.findYear(schoolYearId, 'share')
       if (!year) throw new SchoolNotFoundError(MESSAGES.year)
       if (year.status === 'encerrado') throw new SchoolConflictError(MESSAGES.yearClosed)
       const created = await tx.createClass({
@@ -541,7 +591,8 @@ export class InstitutionSchoolService {
   ): Promise<SchoolClassView> {
     const teacherId = userId.toLowerCase()
     const view = await this.write(institutionId, actor, async (tx) => {
-      const current = await this.findClass(tx, classId)
+      // A turma travada (`for share`): encerrar a turma ou o ano ao mesmo tempo espera.
+      const current = await this.findClass(tx, classId, 'share')
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
       const person = await tx.staffPerson(teacherId)
       if (!person) throw new SchoolNotFoundError(MESSAGES.person)
@@ -576,7 +627,7 @@ export class InstitutionSchoolService {
   ): Promise<SchoolClassView> {
     const teacherId = userId.toLowerCase()
     const view = await this.write(institutionId, actor, async (tx) => {
-      const current = await this.findClass(tx, classId)
+      const current = await this.findClass(tx, classId, 'share')
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
       await tx.removeTeacher(classId, teacherId)
       return this.classView(tx, await this.findClass(tx, classId))

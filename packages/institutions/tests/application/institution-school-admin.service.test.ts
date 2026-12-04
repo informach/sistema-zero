@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'bun:test'
-import { SCHOOL_PRICE_BANDS } from '@sistemazero/core/school-pricing'
-import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
+import {
+  SCHOOL_MAX_IMPLANTATION_CENTS,
+  SCHOOL_MAX_UNIT_CENTS,
+  SCHOOL_PRICE_BANDS,
+} from '@sistemazero/core/school-pricing'
+import {
+  type ContractInput,
+  InstitutionSchoolAdminService,
+} from '../../src/application/institution-school-admin.service'
 import { InstitutionNotFoundError } from '../../src/domain/institution'
 import {
   SchoolConflictError,
@@ -163,6 +170,93 @@ describe('o contrato da escola (equipe do Sistema Zero)', () => {
     )
   })
 
+  test('os tetos do preço: a vaga, a implantação e o total do mês que cabe numa cobrança', async () => {
+    const { service, world, escola } = await montar()
+    const teto = (unitCents: number) => [{ from: 1, to: null, unitCents }]
+    const casos: [ContractInput, string][] = [
+      [{ ...CONTRATO, priceBands: teto(SCHOOL_MAX_UNIT_CENTS + 1) }, 'R$ 10.000,00'],
+      [{ ...CONTRATO, implantationCents: SCHOOL_MAX_IMPLANTATION_CENTS + 1 }, 'R$ 100.000,00'],
+      [{ ...CONTRATO, implantationCents: 2 ** 31 }, 'R$ 100.000,00'],
+      // 5.000 vagas a R$ 10.000,00 dariam R$ 50 milhões no mês: passa do integer da cobrança.
+      [
+        { ...CONTRATO, seats: 5_000, priceBands: teto(SCHOOL_MAX_UNIT_CENTS) },
+        'máximo de uma cobrança',
+      ],
+    ]
+    for (const [input, frase] of casos) {
+      const erro = await falha(() => service.createContract(escola, input, ACTOR))
+      expect({ erro, frase: (erro as Error).message.includes(frase) }).toEqual({
+        erro: expect.any(SchoolInvalidError),
+        frase: true,
+      })
+    }
+    // No teto, cabe: 2.147 vagas a R$ 10.000,00 e a implantação de R$ 100.000,00.
+    const noTeto = await service.createContract(
+      escola,
+      {
+        ...CONTRATO,
+        seats: 2_147,
+        priceBands: teto(SCHOOL_MAX_UNIT_CENTS),
+        implantationCents: SCHOOL_MAX_IMPLANTATION_CENTS,
+      },
+      ACTOR,
+    )
+    expect(noTeto.monthly.totalCents).toBe(2_147 * SCHOOL_MAX_UNIT_CENTS)
+    // Mudar o rascunho também confere o total: uma vaga a mais passa do máximo.
+    expect(
+      await falha(() => service.updateContract(escola, noTeto.id, { seats: 2_148 }, ACTOR)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    expect(
+      await falha(() =>
+        service.updateContract(
+          escola,
+          noTeto.id,
+          { implantationCents: SCHOOL_MAX_IMPLANTATION_CENTS + 1 },
+          ACTOR,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
+    // A cobrança nunca grava mais que o integer do banco: um contrato gravado antes dos tetos
+    // (direto no banco de mentira) recebe 409 com a frase, e nada é gravado.
+    await service.activate(escola, noTeto.id, ACTOR)
+    const antigo = world.state.contracts.find((c) => c.id === noTeto.id)
+    if (!antigo) throw new Error('seed')
+    antigo.seats = 2_200
+    const recusa = await falha(() =>
+      service.createCharge(escola, noTeto.id, { kind: 'mensal', month: '2027-03' }, ACTOR),
+    )
+    expect(recusa).toBeInstanceOf(SchoolConflictError)
+    expect((recusa as Error).message).toContain('máximo que uma cobrança guarda')
+    expect(world.state.charges).toEqual([])
+  })
+
+  test('a corrida: ativar e mudar conferem os valores da linha travada, não os da leitura', async () => {
+    const { service, world, escola } = await montar()
+    world.seatsUsed.set(escola, 40)
+    const a = await service.createContract(escola, CONTRATO, ACTOR)
+    // Entre a leitura do serviço (88 vagas) e a gravação, outra mudança baixou para 30 vagas.
+    world.beforeContractLock = async () => {
+      const gravado = world.state.contracts.find((c) => c.id === a.id)
+      if (gravado) gravado.seats = 30
+      world.beforeContractLock = null
+    }
+    const recusa = await falha(() => service.activate(escola, a.id, ACTOR))
+    expect(recusa).toBeInstanceOf(SchoolConflictError)
+    expect((recusa as Error).message).toContain('matrícula ativa')
+    expect((await service.view(escola)).contracts[0]?.status).toBe('rascunho')
+    // No rascunho, o começo mudou no meio: o fim pedido fica antes dele e é recusado (400), sem
+    // chegar ao CHECK do banco.
+    world.beforeContractLock = async () => {
+      const gravado = world.state.contracts.find((c) => c.id === a.id)
+      if (gravado) gravado.startsOn = '2027-06-01'
+      world.beforeContractLock = null
+    }
+    expect(
+      await falha(() => service.updateContract(escola, a.id, { endsOn: '2027-03-31' }, ACTOR)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    expect((await service.view(escola)).contracts[0]?.endsOn).toBe('2027-12-31')
+  })
+
   test('ativar: um contrato em vigor por escola; vagas e professores nunca abaixo do que existe', async () => {
     const { service, world, store, escola, outra } = await montar()
     const a = await service.createContract(escola, CONTRATO, ACTOR)
@@ -309,10 +403,94 @@ describe('o contrato da escola (equipe do Sistema Zero)', () => {
       { module: 'biblioteca_escolar', allClasses: true, classIds: [] },
     ])
     expect((await service.setModules(escola, a.id, { modules: [] }, ACTOR)).modules).toEqual([])
+    await service.activate(escola, a.id, ACTOR)
     await service.end(escola, a.id, ACTOR)
     expect(
       await falha(() => service.setModules(escola, a.id, { modules: [] }, ACTOR)),
     ).toBeInstanceOf(SchoolConflictError)
+  })
+
+  test('o rascunho se descarta (apaga com bibliotecas e passos); o que entrou em vigor se encerra', async () => {
+    const { service, world, escola, outra } = await montar()
+    const rascunho = await service.createContract(escola, CONTRATO, ACTOR)
+    await service.setModules(
+      escola,
+      rascunho.id,
+      { modules: [{ module: 'biblioteca_escolar', allClasses: true }] },
+      ACTOR,
+    )
+    await service.createStep(escola, rascunho.id, { kind: 'passo', title: 'Conversa' }, ACTOR)
+    // Encerrar o rascunho não existe mais: `encerrado` sempre quer dizer que esteve em vigor.
+    const recusa = await falha(() => service.end(escola, rascunho.id, ACTOR))
+    expect(recusa).toBeInstanceOf(SchoolConflictError)
+    expect((recusa as Error).message).toContain('descarte o rascunho')
+    // A outra escola não alcança o rascunho de A.
+    expect(await falha(() => service.discard(outra, rascunho.id, ACTOR))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    await service.discard(escola, rascunho.id, ACTOR)
+    expect(await service.view(escola)).toMatchObject({ contracts: [], steps: [] })
+    expect(world.state.contracts).toEqual([])
+    expect(await falha(() => service.discard(escola, rascunho.id, ACTOR))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    // O ativo, o em aviso e o encerrado não se descartam.
+    const ativo = await service.createContract(escola, CONTRATO, ACTOR)
+    await service.activate(escola, ativo.id, ACTOR)
+    const naoDescarta = await falha(() => service.discard(escola, ativo.id, ACTOR))
+    expect(naoDescarta).toBeInstanceOf(SchoolConflictError)
+    expect((naoDescarta as Error).message).toContain('Só um rascunho é descartado')
+    await service.notice(escola, ativo.id, { noticeOn: '2027-03-01' }, ACTOR)
+    expect(await falha(() => service.discard(escola, ativo.id, ACTOR))).toBeInstanceOf(
+      SchoolConflictError,
+    )
+    await service.end(escola, ativo.id, ACTOR)
+    expect(await falha(() => service.discard(escola, ativo.id, ACTOR))).toBeInstanceOf(
+      SchoolConflictError,
+    )
+    // Ativado no meio (entre a leitura e o apagar): nada é apagado, 409.
+    const outroRascunho = await service.createContract(escola, CONTRATO, ACTOR)
+    const repo = world.staffRepository()
+    const apagar = repo.discardContract.bind(repo)
+    const corrida = Object.assign(world.staffRepository(), {
+      discardContract: async (institutionId: string, contractId: string) => {
+        const gravado = world.state.contracts.find((c) => c.id === contractId)
+        if (gravado) gravado.status = 'ativo'
+        return apagar(institutionId, contractId)
+      },
+    })
+    const comCorrida = new InstitutionSchoolAdminService({ repo: corrida, logger: silentLogger })
+    expect(await falha(() => comCorrida.discard(escola, outroRascunho.id, ACTOR))).toBeInstanceOf(
+      SchoolConflictError,
+    )
+    expect(world.state.contracts.map((c) => c.id)).toContain(outroRascunho.id)
+  })
+
+  test('o aviso nunca estica o fim combinado e nunca põe o fim antes do começo', async () => {
+    const { service, escola } = await montar()
+    const curto = await service.createContract(
+      escola,
+      { seats: 40, startsOn: '2027-02-01', endsOn: '2027-04-30' },
+      ACTOR,
+    )
+    await service.activate(escola, curto.id, ACTOR)
+    // Aviso em 01/03: 90 dias dariam 30/05, depois do fim combinado (30/04). Fica o 30/04.
+    const aviso = await service.notice(escola, curto.id, { noticeOn: '2027-03-01' }, ACTOR)
+    expect([aviso.status, aviso.noticeOn, aviso.endsOn]).toEqual([
+      'em_aviso',
+      '2027-03-01',
+      '2027-04-30',
+    ])
+    await service.end(escola, curto.id, ACTOR)
+    // Aviso muito antes do começo: o fim fica no começo.
+    const futuro = await service.createContract(
+      escola,
+      { seats: 40, startsOn: '2027-08-01', endsOn: '2028-07-31' },
+      ACTOR,
+    )
+    await service.activate(escola, futuro.id, ACTOR)
+    const cedo = await service.notice(escola, futuro.id, { noticeOn: '2027-01-15' }, ACTOR)
+    expect(cedo.endsOn).toBe('2027-08-01')
   })
 })
 
@@ -470,6 +648,109 @@ describe('as cobranças da escola', () => {
     expect(await falha(() => service.markPaid(escola, MISSING, {}, ACTOR))).toBeInstanceOf(
       SchoolNotFoundError,
     )
+  })
+
+  test('o contrato encerrado ainda cobra os meses da vigência e a implantação; o vencimento padrão nunca nasce vencido', async () => {
+    const { service, escola, clock } = await montar()
+    const contrato = await service.createContract(
+      escola,
+      { seats: 20, startsOn: '2026-09-01', endsOn: '2027-08-31' },
+      ACTOR,
+    )
+    await service.activate(escola, contrato.id, ACTOR)
+    clock.now = new Date('2026-12-15T15:00:00Z')
+    const fim = await service.end(escola, contrato.id, ACTOR)
+    expect([fim.status, fim.endsOn]).toEqual(['encerrado', '2026-12-15'])
+    // O último mês e um mês do meio da vigência, depois do fim: cobrados, vencendo hoje (o dia 10
+    // já passou).
+    const dezembro = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'mensal', month: '2026-12' },
+      ACTOR,
+    )
+    expect([dezembro.amountCents, dezembro.dueOn]).toEqual([20 * 14_900, '2026-12-15'])
+    const outubro = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'mensal', month: '2026-10' },
+      ACTOR,
+    )
+    expect(outubro.dueOn).toBe('2026-12-15')
+    // Fora da vigência (antes do começo ou depois do fim): não.
+    for (const month of ['2026-08', '2027-01'])
+      expect(
+        await falha(() =>
+          service.createCharge(escola, contrato.id, { kind: 'mensal', month }, ACTOR),
+        ),
+      ).toBeInstanceOf(SchoolInvalidError)
+    // A implantação sem vencimento: depois do dia 10, vence hoje (antes, nascia vencida).
+    const implantacao = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'implantacao' },
+      ACTOR,
+    )
+    expect([implantacao.month, implantacao.dueOn]).toEqual(['2026-12', '2026-12-15'])
+    // Antes do dia 10, o padrão segue no dia 10; um mês que ainda vem, no dia 10 dele.
+    const { service: outro, escola: outraEscola, clock: relogio } = await montar()
+    const novo = await outro.createContract(outraEscola, CONTRATO, ACTOR)
+    await outro.activate(outraEscola, novo.id, ACTOR)
+    relogio.now = new Date('2026-12-04T15:00:00Z')
+    const cedo = await outro.createCharge(outraEscola, novo.id, { kind: 'implantacao' }, ACTOR)
+    expect(cedo.dueOn).toBe('2026-12-10')
+    const marco = await outro.createCharge(
+      outraEscola,
+      novo.id,
+      { kind: 'mensal', month: '2027-03' },
+      ACTOR,
+    )
+    expect(marco.dueOn).toBe('2027-03-10')
+  })
+
+  test('data e hora sempre com o fuso: sem ele, 400 com a frase', async () => {
+    const { service, escola } = await montar()
+    const contrato = await service.createContract(escola, CONTRATO, ACTOR)
+    await service.activate(escola, contrato.id, ACTOR)
+    const marco = await service.createCharge(
+      escola,
+      contrato.id,
+      { kind: 'mensal', month: '2027-03' },
+      ACTOR,
+    )
+    for (const paidAt of ['2027-04-09T10:00:00', '2027-04-09T10:00', '2027-04-09', 'ontem']) {
+      const erro = await falha(() => service.markPaid(escola, marco.id, { paidAt }, ACTOR))
+      expect({ paidAt, erro, fuso: (erro as Error).message.includes('com o fuso') }).toEqual({
+        paidAt,
+        erro: expect.any(SchoolInvalidError),
+        fuso: true,
+      })
+    }
+    // Com o fuso de São Paulo, o instante é o de lá.
+    const paga = await service.markPaid(
+      escola,
+      marco.id,
+      { paidAt: '2027-04-09T10:00:00-03:00' },
+      ACTOR,
+    )
+    expect(paga.paidAt).toBe('2027-04-09T13:00:00.000Z')
+    expect(
+      await falha(() =>
+        service.createStep(
+          escola,
+          contrato.id,
+          { kind: 'encontro', title: 'Formação', scheduledAt: '2027-01-27T14:00:00' },
+          ACTOR,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
+    const encontro = await service.createStep(
+      escola,
+      contrato.id,
+      { kind: 'encontro', title: 'Formação', scheduledAt: '2027-01-27T14:00-03:00' },
+      ACTOR,
+    )
+    expect(encontro.scheduledAt).toBe('2027-01-27T17:00:00.000Z')
   })
 })
 

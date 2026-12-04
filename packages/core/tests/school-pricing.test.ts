@@ -2,8 +2,12 @@ import { describe, expect, test } from 'bun:test'
 import {
   formatSchoolCents,
   SCHOOL_IMPLANTATION_CENTS,
+  SCHOOL_MAX_CHARGE_CENTS,
+  SCHOOL_MAX_IMPLANTATION_CENTS,
+  SCHOOL_MAX_UNIT_CENTS,
   SCHOOL_PRICE_BANDS,
   schoolMonthlyPrice,
+  schoolMonthlyTotalRefusal,
   schoolPriceBandsRefusal,
 } from '../src/school-pricing'
 
@@ -44,6 +48,21 @@ describe('preço do plano da escola', () => {
         { from: 30, to: null, unitCents: 50 },
       ]),
     ).toContain('buraco')
+  })
+
+  test('os tetos: o preço da vaga, a implantação e o total do mês que cabe numa cobrança', () => {
+    expect([SCHOOL_MAX_UNIT_CENTS, SCHOOL_MAX_IMPLANTATION_CENTS, SCHOOL_MAX_CHARGE_CENTS]).toEqual(
+      [1_000_000, 10_000_000, 2 ** 31 - 1],
+    )
+    expect(schoolPriceBandsRefusal([{ from: 1, to: null, unitCents: 1_000_000 }])).toBeNull()
+    expect(schoolPriceBandsRefusal([{ from: 1, to: null, unitCents: 1_000_001 }])).toContain(
+      'R$ 10.000,00',
+    )
+    expect(schoolMonthlyTotalRefusal(5_000, SCHOOL_PRICE_BANDS)).toBeNull()
+    // 2.147 vagas a R$ 10.000,00 cabem; 2.148 passam do integer do Postgres.
+    const teto = [{ from: 1, to: null, unitCents: SCHOOL_MAX_UNIT_CENTS }]
+    expect(schoolMonthlyTotalRefusal(2_147, teto)).toBeNull()
+    expect(schoolMonthlyTotalRefusal(2_148, teto)).toContain('máximo de uma cobrança')
   })
 
   test('implantação e formato em reais', () => {

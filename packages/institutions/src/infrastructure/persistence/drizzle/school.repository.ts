@@ -1,8 +1,8 @@
 import {
-  type InstitutionStaffRole,
   SCHOOL_CONTRACT_IN_FORCE_STATUSES,
   type SchoolChargeStatus,
   type SchoolContractStatus,
+  type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
 import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
 import {
@@ -22,6 +22,7 @@ import {
   type ChargeRecord,
   type ContractChange,
   type ContractModuleRecord,
+  type ContractPlan,
   type ContractRecord,
   type ImplantationStepChange,
   type ImplantationStepRecord,
@@ -33,9 +34,9 @@ import {
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
-  type SchoolCounts,
   type SchoolInstitution,
   type SchoolMemberRef,
+  type SchoolRowLock,
   type SchoolRun,
   type SchoolStaffPerson,
   type SchoolStaffRepository,
@@ -450,33 +451,61 @@ export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
     institutionId: string,
     contractId: string,
     expected: readonly SchoolContractStatus[],
-    change: ContractChange,
-    guard?: (counts: SchoolCounts) => void,
+    plan: ContractPlan,
   ): Promise<ContractRecord | null> {
     return withConflicts(() =>
       withStaff(this.db, async (tx) => {
-        if (guard) {
+        // A linha travada e relida: a regra decide com os valores de agora, e outra mudança do mesmo
+        // contrato espera esta terminar. A trava dos professores vem depois (a mesma ordem sempre).
+        const locked = await tx
+          .select()
+          .from(contracts)
+          .where(and(eq(contracts.institutionId, institutionId), eq(contracts.id, contractId)))
+          .limit(1)
+          .for('update')
+        const [current] = await contractsWithModules(tx, locked)
+        if (!current || !expected.includes(current.status)) return null
+        const change = await plan(current, async () => {
           await lockSchoolTeachers(tx, institutionId)
-          guard({
+          return {
             professors: await professorInvitationsTaken(tx, institutionId),
             seatsUsed: await seatsUsedOf(tx, institutionId),
-          })
-        }
+          }
+        })
         const rows = await tx
           .update(contracts)
           .set(contractSet(change))
-          .where(
-            and(
-              eq(contracts.institutionId, institutionId),
-              eq(contracts.id, contractId),
-              inArray(contracts.status, [...expected]),
-            ),
-          )
+          .where(and(eq(contracts.institutionId, institutionId), eq(contracts.id, contractId)))
           .returning()
         const [record] = await contractsWithModules(tx, rows)
         return record ?? null
       }),
     )
+  }
+
+  discardContract(institutionId: string, contractId: string): Promise<boolean> {
+    return withStaff(this.db, async (tx) => {
+      // A linha travada: ativar ao mesmo tempo espera, e depois não acha mais o rascunho.
+      const [row] = await tx
+        .select({ status: contracts.status })
+        .from(contracts)
+        .where(and(eq(contracts.institutionId, institutionId), eq(contracts.id, contractId)))
+        .limit(1)
+        .for('update')
+      if (row?.status !== 'rascunho') return false
+      // O rascunho nunca é cobrado; sem esta guarda, a FK em cascata levaria a cobrança junto.
+      const [charged] = await tx
+        .select({ id: charges.id })
+        .from(charges)
+        .where(and(eq(charges.institutionId, institutionId), eq(charges.contractId, contractId)))
+        .limit(1)
+      if (charged) return false
+      const rows = await tx
+        .delete(contracts)
+        .where(and(eq(contracts.institutionId, institutionId), eq(contracts.id, contractId)))
+        .returning({ id: contracts.id })
+      return rows.length > 0
+    })
   }
 
   setModules(
@@ -645,20 +674,27 @@ class DrizzleSchoolTx implements SchoolTenantTx {
     private readonly institutionId: string,
   ) {}
 
-  /** O convite aceito da pessoa com o papel, nesta escola. */
-  async isMember(userId: string, role: InstitutionStaffRole): Promise<boolean> {
-    const [row] = await this.tx
-      .select({ id: invitations.id })
+  /**
+   * O primeiro papel de `roles` (a ordem de preferência) com o convite aceito da pessoa nesta
+   * escola; `null` quando nenhum tem.
+   */
+  async acceptedRole(
+    userId: string,
+    roles: readonly SchoolStaffRole[],
+  ): Promise<SchoolStaffRole | null> {
+    if (!roles.length) return null
+    const rows = await this.tx
+      .selectDistinct({ role: invitations.role })
       .from(invitations)
       .where(
         and(
           eq(invitations.status, 'accepted'),
           eq(invitations.acceptedUserId, userId),
-          eq(invitations.role, role),
+          inArray(invitations.role, [...roles]),
         ),
       )
-      .limit(1)
-    return Boolean(row)
+    const accepted = new Set<string>(rows.map((row) => row.role))
+    return roles.find((role) => accepted.has(role)) ?? null
   }
 
   institution(): Promise<SchoolInstitution | null> {
@@ -728,12 +764,9 @@ class DrizzleSchoolTx implements SchoolTenantTx {
     return rows.map(yearRecord)
   }
 
-  async findYear(yearId: string): Promise<SchoolYearRecord | null> {
-    const [row] = await this.tx
-      .select()
-      .from(schoolYears)
-      .where(eq(schoolYears.id, yearId))
-      .limit(1)
+  async findYear(yearId: string, lock?: SchoolRowLock): Promise<SchoolYearRecord | null> {
+    const query = this.tx.select().from(schoolYears).where(eq(schoolYears.id, yearId)).limit(1)
+    const [row] = await (lock ? query.for(lock) : query)
     return row ? yearRecord(row) : null
   }
 
@@ -781,9 +814,9 @@ class DrizzleSchoolTx implements SchoolTenantTx {
     return this.withTeachers(rows)
   }
 
-  async findClass(classId: string): Promise<SchoolClassRecord | null> {
-    const rows = await this.tx.select().from(classes).where(eq(classes.id, classId)).limit(1)
-    const [record] = await this.withTeachers(rows)
+  async findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null> {
+    const query = this.tx.select().from(classes).where(eq(classes.id, classId)).limit(1)
+    const [record] = await this.withTeachers(await (lock ? query.for(lock) : query))
     return record ?? null
   }
 
@@ -898,14 +931,17 @@ export class DrizzleSchoolTenantRepository implements SchoolTenantRepository {
 
   run<T>(
     member: SchoolMemberRef | null,
-    work: (tx: SchoolTenantTx) => Promise<T>,
+    work: (tx: SchoolTenantTx, role: SchoolStaffRole | null) => Promise<T>,
   ): Promise<SchoolRun<T>> {
     return withConflicts(() =>
       withInstitution(this.db, this.institutionId, async (tx): Promise<SchoolRun<T>> => {
         const reads = new DrizzleSchoolTx(tx, this.institutionId)
-        // O convite aceito NA MESMA transação: tirar da equipe vale na hora.
-        if (member && !(await reads.isMember(member.userId, member.role))) return { ok: false }
-        return { ok: true, value: await work(reads) }
+        if (!member) return { ok: true, value: await work(reads, null) }
+        // O convite aceito NA MESMA transação: tirar da equipe vale na hora. Vale o papel mais alto
+        // que ainda tem o convite aceito (o vínculo de um papel encerrado não derruba o outro).
+        const role = await reads.acceptedRole(member.userId, member.roles)
+        if (!role) return { ok: false }
+        return { ok: true, value: await work(reads, role) }
       }),
     )
   }

@@ -187,9 +187,19 @@ export function isSchoolContractInForce(status: SchoolContractStatus): boolean {
 /** O aviso para sair: o contrato termina 90 dias depois do aviso. */
 export const SCHOOL_CONTRACT_NOTICE_DAYS = 90
 
-/** O último dia do contrato depois do aviso dado em `noticeOn` (`AAAA-MM-DD`). */
-export function schoolContractEndAfterNotice(noticeOn: string): string {
-  return addSchoolDays(noticeOn, SCHOOL_CONTRACT_NOTICE_DAYS)
+/**
+ * O último dia do contrato depois do aviso dado em `noticeOn` (`AAAA-MM-DD`): 90 dias depois. Com
+ * o contrato, o aviso nunca estica o fim já combinado (fica o que vier antes) e o fim nunca fica
+ * antes do começo.
+ */
+export function schoolContractEndAfterNotice(
+  noticeOn: string,
+  contract?: { startsOn: string; endsOn: string | null },
+): string {
+  let endsOn = addSchoolDays(noticeOn, SCHOOL_CONTRACT_NOTICE_DAYS)
+  if (contract?.endsOn && contract.endsOn < endsOn) endsOn = contract.endsOn
+  if (contract && endsOn < contract.startsOn) endsOn = contract.startsOn
+  return endsOn
 }
 
 /** As bibliotecas que a escola contrata à parte, com as turmas cobertas. */
@@ -241,9 +251,13 @@ export function isSchoolMonth(value: unknown): value is string {
   return typeof value === 'string' && MONTH.test(value)
 }
 
-/** O vencimento padrão da cobrança do mês (`AAAA-MM-10`). */
-export function schoolChargeDefaultDueOn(month: string): string {
-  return `${month}-${String(SCHOOL_CHARGE_DUE_DAY).padStart(2, '0')}`
+/**
+ * O vencimento padrão da cobrança do mês: o dia 10 (`AAAA-MM-10`) ou, se ele já passou, hoje
+ * (`today`, o dia de São Paulo). A cobrança nunca nasce vencida.
+ */
+export function schoolChargeDefaultDueOn(month: string, today: string): string {
+  const dueDay = `${month}-${String(SCHOOL_CHARGE_DUE_DAY).padStart(2, '0')}`
+  return today > dueDay ? today : dueDay
 }
 
 // ── A implantação ───────────────────────────────────────────────────────────────────────────

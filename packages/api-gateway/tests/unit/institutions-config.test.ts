@@ -950,6 +950,13 @@ describe('Instituições no gateway', () => {
         'institutions-admin-contract-update',
         admins,
       ],
+      // Descartar o rascunho (o que já entrou em vigor se encerra).
+      [
+        'DELETE',
+        `${base}/${ID}/contracts/${CONTRATO}`,
+        'institutions-admin-contract-discard',
+        admins,
+      ],
       [
         'POST',
         `${base}/${ID}/contracts/${CONTRATO}/activate`,
@@ -1063,7 +1070,6 @@ describe('Instituições no gateway', () => {
     // contrato nem as cobranças, e a lista de contratos da equipe sai no bloco da escola.
     for (const [metodo, caminho] of [
       ['GET', `${base}/${ID}/contracts`],
-      ['DELETE', `${base}/${ID}/contracts/${CONTRATO}`],
       ['POST', `${base}/${ID}/charges`],
       ['DELETE', `${base}/${ID}/charges/${COBRANCA}`],
       ['GET', `${base}/${ID}/steps`],

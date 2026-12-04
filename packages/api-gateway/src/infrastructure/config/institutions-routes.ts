@@ -482,6 +482,14 @@ export function institutionsGateway(opts: {
         methods: ['PATCH'],
         pathPattern: `${base}/:id/contracts/:contractId`,
       },
+      // Descartar o rascunho (apaga o contrato com as bibliotecas e os passos); o que já entrou em
+      // vigor não se descarta, se encerra.
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-contract-discard',
+        methods: ['DELETE'],
+        pathPattern: `${base}/:id/contracts/:contractId`,
+      },
       {
         ...escritaDaEquipe,
         id: 'institutions-admin-contract-activate',

@@ -30,10 +30,10 @@ const BEATRIZ = pessoa(6) // professora de A
 const SERGIO = pessoa(7) // gestão de B
 const LIVIA = pessoa(8) // professora de B
 
-const gestao: SchoolActor = { userId: RENATA, name: 'Renata', role: 'gestao' }
-const coordenacao: SchoolActor = { userId: CARLA, name: 'Carla', role: 'coordenacao' }
-const professora: SchoolActor = { userId: PAULA, name: 'Paula', role: 'professor' }
-const gestaoB: SchoolActor = { userId: SERGIO, name: 'Sérgio', role: 'gestao' }
+const gestao: SchoolActor = { userId: RENATA, name: 'Renata', roles: ['gestao'] }
+const coordenacao: SchoolActor = { userId: CARLA, name: 'Carla', roles: ['coordenacao'] }
+const professora: SchoolActor = { userId: PAULA, name: 'Paula', roles: ['professor'] }
+const gestaoB: SchoolActor = { userId: SERGIO, name: 'Sérgio', roles: ['gestao'] }
 
 async function falha(fn: () => Promise<unknown>): Promise<unknown> {
   try {
@@ -164,7 +164,7 @@ describe('o espaço da escola: quem pode o quê', () => {
     const ctx = await montar()
     const { service, store, gateway, A } = ctx
     // A pessoa diz ser da gestão de A, mas o convite aceito é de outro papel (ou não existe).
-    const impostor: SchoolActor = { userId: PAULA, name: 'Paula', role: 'gestao' }
+    const impostor: SchoolActor = { userId: PAULA, name: 'Paula', roles: ['gestao'] }
     const erro = await falha(() => service.unit(A, impostor))
     expect((erro as Error).message).toBe('Você não faz mais parte da equipe desta escola.')
     expect(await falha(() => service.unit(A, gestaoB))).toBeInstanceOf(ForbiddenError)
@@ -188,6 +188,69 @@ describe('o espaço da escola: quem pode o quê', () => {
     expect(gateway.linkChecks.at(-1)).toEqual({ userId: RENATA, institutionId: A, role: 'gestao' })
   })
 
+  test('com dois vínculos na escola, vale o papel mais alto que ainda tem o convite aceito', async () => {
+    const ctx = await montar()
+    const { service, store, gateway, A } = ctx
+    // Carla também é professora. Enquanto a coordenação vale, ela age como coordenação.
+    acceptedStaff(store, A, {
+      userId: CARLA,
+      role: 'professor',
+      name: 'Carla Mendes',
+      email: 'carla.professora@escola.edu.br',
+    })
+    const carla: SchoolActor = { userId: CARLA, name: 'Carla', roles: ['coordenacao', 'professor'] }
+    expect((await service.unit(A, carla)).role).toBe('coordenacao')
+    // O convite de coordenação acabou; o de professora segue. Antes, só o papel mais alto do
+    // cabeçalho ia ao banco e ela recebia o 403 de quem saiu da equipe.
+    const coordenacaoDela = store.rows.find(
+      (r) => r.acceptedUserId === CARLA && r.role === 'coordenacao',
+    )
+    if (!coordenacaoDela) throw new Error('seed')
+    coordenacaoDela.status = 'ended'
+    const unidade = await service.unit(A, carla)
+    expect([unidade.role, unidade.seats, unidade.teachers]).toEqual(['professor', null, null])
+    expect((await service.myClasses(A, carla)).classes).toEqual([])
+    // Como professora, ela não organiza: o 403 diz isso, e não que ela saiu da equipe.
+    const organizar = 'Esta parte é da gestão e da coordenação da escola.'
+    expect(((await falha(() => service.years(A, carla))) as Error).message).toBe(organizar)
+    gateway.inactiveLinkRoles.add('coordenacao')
+    const ano = { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15' }
+    expect(((await falha(() => service.createYear(A, ano, carla))) as Error).message).toBe(
+      organizar,
+    )
+    // Renata também coordena. A gestão dela acabou no auth e no banco; a coordenação escreve.
+    acceptedStaff(store, A, {
+      userId: RENATA,
+      role: 'coordenacao',
+      name: 'Renata Souza',
+      email: 'renata.coordenacao@escola.edu.br',
+    })
+    const renata: SchoolActor = {
+      userId: RENATA,
+      name: 'Renata',
+      roles: ['gestao', 'coordenacao'],
+    }
+    const gestaoDela = store.rows.find((r) => r.acceptedUserId === RENATA && r.role === 'gestao')
+    if (!gestaoDela) throw new Error('seed')
+    gestaoDela.status = 'ended'
+    gateway.inactiveLinkRoles.clear()
+    gateway.inactiveLinkRoles.add('gestao')
+    const antes = gateway.linkChecks.length
+    const criado = await service.createYear(A, ano, renata)
+    expect(gateway.linkChecks.slice(antes).map((c) => c.role)).toEqual(['gestao', 'coordenacao'])
+    expect((await service.unit(A, renata)).role).toBe('coordenacao')
+    // O auth ainda diz que a gestão vale, mas o banco não: vale a coordenação (o banco decide).
+    gateway.inactiveLinkRoles.clear()
+    const mudado = await service.updateYear(A, criado.id, { label: '2027 A' }, renata)
+    expect(mudado.label).toBe('2027 A')
+    expect(await falha(() => service.contract(A, renata))).toBeInstanceOf(ForbiddenError)
+    // Nenhum papel de organizar em vigor no auth e nenhum outro papel: saiu da equipe.
+    gateway.linkActive = false
+    expect(((await falha(() => service.createYear(A, ano, renata))) as Error).message).toBe(
+      'Você não faz mais parte da equipe desta escola.',
+    )
+  })
+
   test('a escola pausada lê, mas não muda as turmas', async () => {
     const ctx = await montar()
     const { service, staff, A } = ctx
@@ -201,6 +264,22 @@ describe('o espaço da escola: quem pode o quê', () => {
 })
 
 describe('o ano letivo', () => {
+  test('criar turma, encerrar o ano e mexer em quem dá aula travam a linha que decide', async () => {
+    const ctx = await montar()
+    const { service, world, A } = ctx
+    const { ano, quinto } = await anoComTurmas(ctx)
+    // As duas turmas travam o ano em `for share` (encerrar o ano espera; elas não se esperam).
+    expect(world.locks).toEqual([`year:share:${ano.id}`, `year:share:${ano.id}`])
+    await service.addTeacher(A, quinto.id, PAULA, gestao)
+    await service.removeTeacher(A, quinto.id, PAULA, gestao)
+    await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)
+    expect(world.locks.slice(2)).toEqual([
+      `class:share:${quinto.id}`,
+      `class:share:${quinto.id}`,
+      `year:update:${ano.id}`,
+    ])
+  })
+
   test('um em andamento por escola, encerrado não volta, encerrar fecha as turmas', async () => {
     const ctx = await montar()
     const { service, A, B } = ctx
@@ -523,7 +602,7 @@ describe('quem dá aula na turma', () => {
     await service.closeClass(A, quinto.id, gestao)
     expect((await service.myClasses(A, professora)).classes.map((c) => c.id)).toEqual([sexto.id])
     expect((await service.myClasses(A, gestao)).classes).toEqual([])
-    const liviaB: SchoolActor = { userId: LIVIA, name: 'Lívia', role: 'professor' }
+    const liviaB: SchoolActor = { userId: LIVIA, name: 'Lívia', roles: ['professor'] }
     expect((await service.myClasses(B, liviaB)).classes).toEqual([])
     // O ano encerrado tira as turmas dele.
     await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)

@@ -227,7 +227,7 @@ export function assignmentActor(
   return { userId, name, role }
 }
 
-/** E2: com mais de um vínculo na escola, vale o de maior alcance. */
+/** E2: com mais de um vínculo na escola, o de maior alcance vem primeiro. */
 const SCHOOL_ROLE_RANK: Readonly<Record<SchoolStaffRole, number>> = {
   gestao: 3,
   coordenacao: 2,
@@ -238,8 +238,9 @@ const SCHOOL_ROLE_RANK: Readonly<Record<SchoolStaffRole, number>> = {
  * E2 (Sistema Zero Escola): quem trabalha na escola, pelo vínculo do cabeçalho
  * `x-auth-institutions` (o id da URL só escolhe, nunca autoriza): um vínculo de ESCOLA com papel de
  * gestão, coordenação ou professor. Conta ativa; recusa a sessão de perfil, o Kids, o computador e,
- * nas escritas, o suporte. Com mais de um vínculo, vale o de maior alcance. O serviço confere o
- * convite aceito no banco a cada pedido e, nas escritas, o vínculo de novo no auth.
+ * nas escritas, o suporte. Devolve TODOS os papéis de escola daquela escola, do maior alcance para o
+ * menor: o serviço usa o mais alto que ainda tem o convite aceito no banco (a cada pedido) e, nas
+ * escritas, confere o vínculo de novo no auth.
  */
 export function schoolActor(
   headers: Headers,
@@ -252,14 +253,16 @@ export function schoolActor(
     supportWrite: SCHOOL_FORBIDDEN_MESSAGES.supportWrite,
   })
   const target = institutionId.toLowerCase()
-  const roles = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER])
-    .filter((claim) => claim.i === target && claim.k === 'escola')
-    .map((claim) => claim.r)
-    .filter(isSchoolStaffRole)
-    .sort((a, b) => SCHOOL_ROLE_RANK[b] - SCHOOL_ROLE_RANK[a])
-  const role = roles[0]
-  if (!role) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
-  return { userId, name, role }
+  const roles = [
+    ...new Set(
+      parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER])
+        .filter((claim) => claim.i === target && claim.k === 'escola')
+        .map((claim) => claim.r)
+        .filter(isSchoolStaffRole),
+    ),
+  ].sort((a, b) => SCHOOL_ROLE_RANK[b] - SCHOOL_ROLE_RANK[a])
+  if (!roles.length) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
+  return { userId, name, roles }
 }
 
 /**
