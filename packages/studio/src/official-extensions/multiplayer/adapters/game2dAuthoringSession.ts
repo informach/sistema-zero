@@ -62,13 +62,36 @@ function composeGame2dAuthoringSession(
   const checked = validateRules(options.rules)
   if (!checked.ok) throw new AuthoringStateError('Confira as regras da partida.')
   const context = captureBridgeContext(options.context)
-  const base = createGame2dRuntimeBridge(options.engine)
+  const stageSize = options.native.stageSize.bind(options.native)
+  const present = options.native.present.bind(options.native)
+  let prepareFrame = () => {}
+  let closePresentation = () => {}
+  const engine: Game2dBridgeOptions = {
+    ...options.engine,
+    presentation: {
+      stageSize,
+      render(draw) {
+        return present(
+          () => prepareFrame(),
+          draw,
+          (error) => {
+            try {
+              closePresentation()
+            } finally {
+              reportPreparationFailure(options, error)
+            }
+          },
+        )
+      },
+    },
+  }
+  const base = createGame2dRuntimeBridge(engine)
   const native = (() => {
     try {
       return createGame2dAuthoringPresentation(
         base,
         options.native,
-        { ...options.engine, rules: checked.value },
+        { ...engine, rules: checked.value },
         context.playerSlot,
       )
     } catch (error) {
@@ -76,6 +99,8 @@ function composeGame2dAuthoringSession(
       throw error
     }
   })()
+  prepareFrame = native.prepareFrame
+  closePresentation = native.runtime.dispose
   const adapter = createGame2dAdapter(native.runtime)
   try {
     adapter.prepare({ rules: checked.value, playerSlot: context.playerSlot })
@@ -87,6 +112,14 @@ function composeGame2dAuthoringSession(
         adapter.applyParticipant(snapshot, snapshot.effects)
       },
     })
+    function dispose() {
+      try {
+        session.dispose()
+      } finally {
+        adapter.detach()
+      }
+    }
+    closePresentation = dispose
     return {
       api: session.api,
       ready: session.ready,
@@ -103,13 +136,7 @@ function composeGame2dAuthoringSession(
       stop: native.runtime.stop,
       resume: native.runtime.resume,
       restart: native.runtime.restart,
-      dispose() {
-        try {
-          session.dispose()
-        } finally {
-          adapter.detach()
-        }
-      },
+      dispose,
     }
   } catch (error) {
     try {

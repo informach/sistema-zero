@@ -962,9 +962,32 @@ export function PreviewIframe(): JSX.Element {
   // (sem `storageProjectId`), e o quadro dele mora na página do editor (a origem vem de quem pede,
   // nunca a da casca).
   const previewDocument = usePreviewDocumentSource()
+  const previewFactoryLifetime = useRef<{
+    identity: typeof runIdentity
+    controller: AbortController
+  } | null>(null)
+  useLayoutEffect(() => {
+    const lifetime = { identity: runIdentity, controller: new AbortController() }
+    previewFactoryLifetime.current = lifetime
+    return () => {
+      lifetime.controller.abort()
+      if (previewFactoryLifetime.current === lifetime) previewFactoryLifetime.current = null
+    }
+  }, [runIdentity])
   const testDocumentFactory = useCallback<PreviewDocumentFactory>(
-    async ({ transformScript, trustedScripts, parentOrigin, runtimeInspection }) => {
+    async (request) => {
+      const { transformScript, trustedScripts, parentOrigin, runtimeInspection, multiplayer } =
+        request
+      const lifetime = previewFactoryLifetime.current
       if (execution.editingAccess === 'observer' || !documentResourcesReady)
+        return { unavailable: 'loading' }
+      if (
+        multiplayer &&
+        (!lifetime ||
+          lifetime.identity !== runIdentity ||
+          lifetime.controller.signal.aborted ||
+          multiplayer.signal.aborted)
+      )
         return { unavailable: 'loading' }
       const prepared = await new Promise<{
         project: ReturnType<typeof javaScriptProject>
@@ -995,6 +1018,18 @@ export function PreviewIframe(): JSX.Element {
       })
       const project = prepared.project
       if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
+      if (multiplayer && lifetime) {
+        const { buildSavedGame2dMultiplayerDocument } = await import(
+          '../../runtime/javascript/multiplayerDocument'
+        )
+        return buildSavedGame2dMultiplayerDocument(
+          project,
+          request,
+          lifetime.controller.signal,
+          () => projectStore.getState().project === project,
+          previewSecurity,
+        )
+      }
       return {
         document: buildJavaScriptClassicDocument({
           html: project.files['index.html'] ?? '',
@@ -1022,6 +1057,7 @@ export function PreviewIframe(): JSX.Element {
     },
     [
       execution.editingAccess,
+      runIdentity,
       documentResourcesReady,
       projectStore,
       projectId,
@@ -1040,7 +1076,7 @@ export function PreviewIframe(): JSX.Element {
       transporteDeCenas,
     ],
   )
-  useEffect(
+  useLayoutEffect(
     () => previewDocument?.register(testDocumentFactory),
     [previewDocument, testDocumentFactory],
   )

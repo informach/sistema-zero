@@ -42,7 +42,7 @@ Arquivos: `multiplayer/adapters/game2dRuntimeBridge.ts`, testes e novo módulo d
 
 Arquivos: `preview/bootstrap.ts`, `runtime/javascript/classicDocument.ts`, `components/preview/PreviewIframe.tsx`, simulador e provas de navegador.
 
-- [ ] Empacotar o bootstrap oficial, preparar a API síncrona antes de qualquer script autoral, capturar a porta nativa e manter os scripts clássicos/globais e CSP.
+- [x] Empacotar o bootstrap oficial, preparar a API síncrona antes de qualquer script autoral, capturar a porta nativa e manter os scripts clássicos/globais e CSP.
 - [ ] Usar a própria fábrica do documento salvo e a fonte real do Worker para quatro participações, com cancelamento por execução; não construir uma segunda receita de projeto na bancada.
 - [ ] Qualificar a prévia real em Chromium, Firefox e WebKit: fonte sem alteração, teclado/toque, privado, recomeços, troca de projeto e ataques a protótipos. Corrigir cada defeito com prova que falhe antes.
 - [ ] Revisar a integração e registrar os aceites efetivamente cumpridos. MP-30 à MP-38 só encerram depois também dos módulos Python e das dependências reais de servidor/publicação.
@@ -58,3 +58,7 @@ A seção 1 foi qualificada em 04/12/2026: quinze testes focados, 2.082 casos do
 O [complemento de ciclo de vida e câmera](../../qa/multiplayer/MP-34-ciclo-nativo-20261204.md) foi qualificado em 04/12: 24 provas focadas, 2.091 casos do motor, tipos completos, oito geradores e nove provas de Canvas nos três navegadores. A revisão corrigiu o desenho de referências compartilhadas antigas depois do reinício, com prova negativa contra o candidato anterior. Os bytes do motor individual permanecem idênticos. Esse aceite amplia a porta nativa; não marca as caixas da ligação ao SDK ou da prévia nas seções 2 e 3.
 
 A [composição nativa com o SDK](../../qa/multiplayer/MP-34-fachada-nativa-20261204.md) foi qualificada em 04/12: 80 testes do SDK, 74 de ligação/regressão, tipos completos e geração oficial. A revisão corrigiu a fuga da capacidade privada por protótipos de coleções, com controle negativo contra o candidato anterior e zero capturas na fonte final. O motor conserva seus 2.093 testes e as nove provas de Canvas aprovadas nos três navegadores. A última caixa da seção 2 permanece aberta para executar o programa pela fábrica real do documento; a seção 3 e as MP inteiras não foram encerradas.
+
+## Aceite do empacotamento do documento e da fase de apresentação
+
+O SHA `ea7116af308244827f2fb7df0d10a254cfcc4499`, execução `47414184806`, aprovou o empacotamento antes dos scripts autorais e a fase privada do motor. Relatório: `docs/qa/multiplayer/MP-34-documento-nativo-20261204.md`. A fábrica usa o leitor canônico do formato 3 e conserva metadados dos materiais; uma prova com compilador e Worker reais confere o documento e a revogação. As provas do navegador conferem a receita clássica e os pixels em três motores. A caixa das quatro participações pela prévia montada e as demais permanecem abertas. Nenhuma MP-30 a MP-38 foi encerrada por este aceite.

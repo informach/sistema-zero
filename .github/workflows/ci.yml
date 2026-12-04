@@ -182,6 +182,9 @@ jobs:
       - name: Conferir declarações portáteis da conversão Pro
         run: bun run --cwd packages/studio check:pro-runtime-declarations
 
+      - name: Conferir bootstrap portátil do Multiplayer
+        run: bun run --cwd packages/studio check:multiplayer-bootstrap
+
       - name: Verificar barreira de manutenção
         run: bun test scripts/release scripts/ci scripts/cursos ./scripts/molda-cenarios-arte.test.ts
 
