@@ -230,7 +230,7 @@ describe('Pygame Zero · compilador real e kernel qualificado', () => {
       expect(moved.position).toEqual([-star.at[0], -star.at[1], 0])
       // Cada tela mostra o ponto da família uma vez, e a estrela no lugar novo.
       for (const slot of SLOTS) {
-        expect(hudOf(match, slot)).toContain('Família: 1')
+        expect(hudOf(match, slot)).toContain('Família: 1 · Objetivo: 1/6')
         const actor = shown(match, slot).actors.find(
           (item) => item.label === 'Estrela' && item.x === toScreen(moved.position)[0],
         )
@@ -459,7 +459,7 @@ describe('Pygame Zero · compilador real e kernel qualificado', () => {
       for (const slot of SLOTS) {
         expect(hudOf(match, slot)[0]).toBe('Fim: o Jogador 1 venceu')
         expect(hudOf(match, slot)[1]).toBe(
-          'Jogador 1: 2 · Jogador 2: 0 · Jogador 3: 0 · Jogador 4: 0',
+          'Jogador 1: 2 · Jogador 2: 0 · Jogador 3: 0 · Jogador 4: 0 · Objetivo: 2/6',
         )
       }
       expect(await hashes(match)).toHaveProperty('size', 1)
@@ -507,7 +507,7 @@ describe('Pygame Zero · compilador real e kernel qualificado', () => {
       expect(first.state(1).publicState.objectives[0]!.progress).toBe(0)
       for (const slot of SLOTS) {
         // O placar volta ao começo (o estado da sala nova), sem o ponto da rodada anterior.
-        expect(hudOf(first, slot)).toContain('Família: 0')
+        expect(hudOf(first, slot)).toContain('Família: 0 · Objetivo: 0/6')
         expect(shown(first, slot).actors).toHaveLength(8)
       }
     } finally {
