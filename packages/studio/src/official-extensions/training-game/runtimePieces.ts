@@ -13,7 +13,7 @@ export const trainingPiecesRuntime = `
     '.szp-frame{display:grid;grid-template-columns:repeat(5,minmax(36px,64px));gap:4px;background:#3730a3;padding:4px;border-radius:12px}',
     '.szp-cell{aspect-ratio:1;background:#eef0ff;border-radius:8px;padding:6px}',
     '.szp-number{font-weight:800;font-size:clamp(48px,10vw,110px);line-height:1;background:#ffffffd9;border-radius:24px;padding:10px 28px}',
-    '.szp-line{position:relative;width:min(92%,640px);height:110px}',
+    '.szp-line{position:relative;width:min(92%,640px);height:110px;color:#1b2340;background:#fff;border-radius:14px}',
     '.szp-axis{position:absolute;left:0;right:0;top:64px;height:4px;background:#1b2340;border-radius:2px}',
     '.szp-tick{position:absolute;top:56px;width:3px;height:20px;background:#1b2340;transform:translateX(-50%)}',
     '.szp-num{position:absolute;top:80px;font-weight:800;font-size:15px;transform:translateX(-50%)}',
@@ -139,6 +139,7 @@ export const trainingPiecesRuntime = `
     '.szp-clock{position:relative;width:min(44vw,190px);aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #1b2340}',
     '.szp-hand{position:absolute;left:50%;bottom:50%;width:6px;margin-left:-3px;border-radius:3px;background:#1b2340;transform-origin:50% 100%}'
   );
+  PIECE_CSS.push('.szp-number,.szp-card,.szp-pan{color:#1b2340}.szp-card.on{color:#fff}');
   window.__szTreinoExtraCss[window.__szTreinoExtraCss.length - 1] = PIECE_CSS.join('\\n');
 
   var BEAD_COLORS = ['#e23b3b', '#fff'];
@@ -322,7 +323,8 @@ export const trainingPiecesRuntime = `
     if (!parts.length) parts = ['vermelho', 'azul'];
     var step = 100 / parts.length;
     var stops = parts.map(function (name, i) {
-      return (COLORS[name.toLowerCase()] || '#c7cdea') + ' ' + (i * step) + '% ' + ((i + 1) * step) + '%';
+      var key = name.toLowerCase();
+      return (Object.prototype.hasOwnProperty.call(COLORS, key) ? COLORS[key] : '#c7cdea') + ' ' + (i * step) + '% ' + ((i + 1) * step) + '%';
     });
     var wheel = labelled(el('div', 'szp-wheel'), 'Roleta com ' + parts.join(', '));
     wheel.style.background = 'conic-gradient(' + stops.join(', ') + ')';

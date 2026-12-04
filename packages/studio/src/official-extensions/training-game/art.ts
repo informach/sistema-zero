@@ -1,4 +1,5 @@
 import type { AssetPickerBuiltin } from '../../blockly/fields/assetPickerBuiltins'
+import zappyArt from './art.generated.json'
 
 /**
  * Artes prontas do Jogo de Treino: a criança começa um jogo sem depender do Pinta. Guardadas
@@ -94,7 +95,7 @@ export const READY_ART: readonly ReadyArt[] = [
     label: 'Zappy',
     kind: 'character',
     svg: svg(
-      '<circle cx="20" cy="20" r="20" fill="#4f46e5"/><text x="20" y="27" font-size="20" text-anchor="middle" font-weight="800" font-family="sans-serif" fill="#fff">Z</text>',
+      `<image href="${zappyArt.dataUrl}" width="40" height="40" preserveAspectRatio="xMidYMid meet"/>`,
     ),
   },
   {

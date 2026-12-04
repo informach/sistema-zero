@@ -160,6 +160,7 @@ const trainingEngineSource = `
     '.szt-stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 12px;min-height:0}',
     '.szt-msg{min-height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(15px,2.2vw,19px);padding:0 14px;text-align:center}',
     '.szt-msg.ok{color:#0d5c37}.szt-msg.try{color:#3730a3}',
+    '.szt-msg.ok,.szt-msg.try{background:#ffffffe6;align-self:center;border-radius:12px}',
     '.szt-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;padding:8px 14px 16px}',
     '.szt-ans{min-height:64px;border-radius:18px;background:#fff;border:3px solid #c7cdea;font:inherit;font-weight:800;font-size:clamp(22px,4vw,34px);color:#1b2340;box-shadow:0 4px 0 #b7bedf;cursor:pointer}',
     '.szt-ans.ok{border-color:#1f8f5a;background:#dcf5e8;box-shadow:0 4px 0 #1f8f5a;color:#0d5c37}',
@@ -234,14 +235,14 @@ const trainingEngineSource = `
     q.appendChild(el('span', '', c.question || 'Qual é a resposta?'));
     S.root.appendChild(q);
     var stage = el('div', 'szt-stage');
-    if (c.piece) (PIECE[c.piece.kind] || PIECE.numero)(stage, c.piece, S.look.object, ART);
+    if (c.piece) (Object.prototype.hasOwnProperty.call(PIECE, c.piece.kind) ? PIECE[c.piece.kind] : PIECE.numero)(stage, c.piece, S.look.object, ART);
     S.root.appendChild(stage);
     var msg = el('div', 'szt-msg' + (c.feedback ? ' ' + c.feedback.kind : ''), c.feedback ? c.feedback.text : '');
     msg.setAttribute('role', 'status');
     msg.setAttribute('aria-live', 'polite');
     S.root.appendChild(msg);
     if (c.broken) S.root.appendChild(brokenNotice(c.broken));
-    else (MECH[S.rules.mechanic] || MECH.tocar)(S.root, c, answer, el);
+    else (Object.prototype.hasOwnProperty.call(MECH, S.rules.mechanic) ? MECH[S.rules.mechanic] : MECH.tocar)(S.root, c, answer, el);
     drawCaption();
     if (hadFocus) {
       var controls = Array.prototype.slice.call(S.root.querySelectorAll('button'));

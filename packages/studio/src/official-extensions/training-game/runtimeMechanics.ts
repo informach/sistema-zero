@@ -106,7 +106,7 @@ export const trainingMechanicsRuntime = `
     var words = String(text).toLowerCase().split(/\\s+/);
     var color = null, shape = null;
     words.forEach(function (w) {
-      if (COLORS[w]) color = COLORS[w];
+      if (Object.prototype.hasOwnProperty.call(COLORS, w)) color = COLORS[w];
       if (w.indexOf('círculo') === 0 || w.indexOf('bola') === 0) shape = 'circle';
       else if (w.indexOf('quadrado') === 0) shape = 'square';
       else if (w.indexOf('triângulo') === 0) shape = 'triangle';
@@ -140,6 +140,7 @@ export const trainingMechanicsRuntime = `
     '.szm-story{margin:6px 14px;border-radius:18px;background:#fff;padding:14px;font-weight:800;font-size:clamp(16px,2.4vw,20px)}',
     '.szm-choice{min-height:52px;border-radius:14px;border:3px solid #c7cdea;background:#fff;font:inherit;font-weight:800;font-size:16px;text-align:left;padding:8px 12px;cursor:pointer;box-shadow:0 4px 0 #b7bedf}'
   );
+  MECH_CSS.push('.szm-tile,.szm-story,.szm-choice{color:#1b2340}');
   window.__szTreinoExtraCss[window.__szTreinoExtraCss.length - 1] = MECH_CSS.join('\\n');
 
   function confirmRow(label, onConfirm, onReset) {

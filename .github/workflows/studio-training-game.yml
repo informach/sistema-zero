@@ -28,6 +28,9 @@ jobs:
         with:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
+      - name: Conferir a origem da arte oficial
+        working-directory: packages/studio
+        run: bun scripts/gen-training-art.ts --check
       - name: Preparar navegador remoto
         working-directory: packages/studio
         run: bun node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}

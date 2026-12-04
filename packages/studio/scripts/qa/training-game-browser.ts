@@ -75,6 +75,18 @@ try {
     }
   }
   await page.setViewportSize({ width: 390, height: 844 })
+  await mount(
+    'SZTreino.jogo({ visual: function () { SZTreino.cenario("pronta:espaco"); }, regra: function () { SZTreino.mostrar("numero", 25, ""); SZTreino.certa(25); } });',
+  )
+  await expect(page.locator('.szp-number')).toHaveCSS('color', 'rgb(27, 35, 64)')
+  await page.screenshot({ path: join(output, 'cenario-escuro.png'), fullPage: true })
+  results.push({ scenario: 'Contraste da peça numérica em cenário escuro' })
+  await mount(
+    'SZTreino.jogo({ visual: function () { SZTreino.cenario("pronta:espaco"); }, regra: function () { SZTreino.cena("1", "Uma situação para pensar"); SZTreino.escolha("Pedir ajuda", "fim", "boa"); }, rodadas: function () { SZTreino.responder("historia", 2); } });',
+  )
+  for (const selector of ['.szm-story', '.szm-choice'])
+    await expect(page.locator(selector)).toHaveCSS('color', 'rgb(27, 35, 64)')
+  results.push({ scenario: 'Contraste da história em cenário escuro' })
   await mount(game('SZTreino.certa(2);', 'tocar'))
   const wrong = page.locator('.szt-answers button').filter({ hasNotText: /^2$/ }).first()
   await wrong.focus()

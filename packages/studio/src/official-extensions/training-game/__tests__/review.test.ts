@@ -46,6 +46,18 @@ afterEach(() => {
 })
 
 describe('revisão de continuidade e representação do Jogo de Treino', () => {
+  test('nomes desconhecidos de mecânica e peça usam a representação padrão, sem propriedades herdadas', () => {
+    boot(
+      (api) => {
+        api.mostrar('constructor', 12, '')
+        api.certa(12)
+      },
+      (api) => api.responder('constructor', 4),
+    )
+    expect(document.querySelector('.szp-number')?.textContent).toBe('12')
+    button('12')?.click()
+    expect(status()).toContain('Isso!')
+  })
   test('oito alternativas continuam distintas junto do zero e em números grandes', () => {
     for (const value of [0, 1e20]) {
       win.SZTreino?.disposeAll()
