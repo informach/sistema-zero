@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 2d603ea3ec979488dfe7495f1c4c3b4689e7ed3c
+          ref: 7591e7afa53fff033f9c4040c62f10e04e314211
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
