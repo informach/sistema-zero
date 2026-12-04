@@ -106,6 +106,8 @@ async function open(
     poisonGlobals?: boolean
     spoofEvents?: boolean
     shell?: boolean
+    preparedSdk?: boolean
+    poisonPortMethods?: boolean
   } = {},
 ) {
   return page.evaluate((input) => {
@@ -122,12 +124,15 @@ async function close(page: Page) {
 
 /** Juggler reports empty nested frames with Firefox site isolation enabled. Observe the real
  * composited pixels and the actual port's host counters, including in the other browsers. */
-async function shellPixels(page: Page): Promise<number[][]> {
-  const box = await page.locator('iframe[title="Casca da prévia"]').boundingBox()
+async function executionPixels(page: Page, shell: boolean, columns = 3): Promise<number[][]> {
+  const box = await page
+    .locator(shell ? 'iframe[title="Casca da prévia"]' : 'iframe[title="Jogador 1"]')
+    .boundingBox()
   if (!box) return []
-  const png = await page.screenshot({ clip: { x: box.x, y: box.y + 16, width: 96, height: 1 } })
+  const width = columns * 32
+  const png = await page.screenshot({ clip: { x: box.x, y: box.y + 16, width, height: 1 } })
   return page.evaluate(
-    async (data) => {
+    async ({ data, columns, width }) => {
       const image = new Image()
       image.src = data
       await image.decode()
@@ -137,14 +142,15 @@ async function shellPixels(page: Page): Promise<number[][]> {
       const context = canvas.getContext('2d')
       if (!context) throw new Error('Sem leitor dos pixels')
       context.drawImage(image, 0, 0)
-      const ratio = image.width / 96
-      return [16, 48, 80].map((x) =>
+      const ratio = image.width / width
+      return Array.from({ length: columns }, (_, i) => 16 + i * 32).map((x) =>
         Array.from(context.getImageData(Math.floor(x * ratio), 0, 1, 1).data).slice(0, 3),
       )
     },
-    `data:image/png;base64,${png.toString('base64')}`,
+    { data: `data:image/png;base64,${png.toString('base64')}`, columns, width },
   )
 }
+const shellPixels = (page: Page) => executionPixels(page, true)
 const CONFIRMED_PIXELS = [
   [0, 128, 0],
   [0, 116, 253],
@@ -322,3 +328,36 @@ test('pela casca, o código não captura a porta com objetos globais ou eventos 
   expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
   await close(page)
 })
+
+for (const shell of [false, true]) {
+  test(`SDK preparado antes do próximo script autoral, ${shell ? 'pela casca' : 'no quadro direto'}`, async ({
+    page,
+  }) => {
+    await start(page)
+    expect(await open(page, { shell, preparedSdk: true })).toBe(true)
+    // Native pixels also cover Firefox's isolated cross-site child, which its DOM inspector
+    // cannot read reliably. The three additional pixels are drawn only by actual SDK queries,
+    // a refused early request and the author start callback, never by a parent-provided result.
+    await expect
+      .poll(() => executionPixels(page, shell, 6))
+      .toEqual([...CONFIRMED_PIXELS, [0, 128, 0], [0, 128, 0], [0, 128, 0]])
+    // Only the actual fixture action sent after connection reached the host.
+    await expect.poll(() => proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+    await close(page)
+    expect(await proof(page)).toMatchObject({ frames: 0, closed: 1 })
+  })
+}
+
+for (const shell of [false, true]) {
+  test(`protótipos alterados depois do bootstrap não capturam a capacidade, ${shell ? 'pela casca' : 'no quadro direto'}`, async ({
+    page,
+  }) => {
+    await start(page)
+    expect(await open(page, { shell, preparedSdk: true, poisonPortMethods: true })).toBe(true)
+    await expect
+      .poll(() => executionPixels(page, shell, 6))
+      .toEqual([...CONFIRMED_PIXELS, [0, 128, 0], [0, 128, 0], [0, 128, 0]])
+    await expect.poll(() => proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+    await close(page)
+  })
+}
