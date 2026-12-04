@@ -11,6 +11,7 @@ import {
   entitlements,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { grantProvedIndependentEntitlement } from '../fixtures/proved-independent-course'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const base = Date.parse('2027-04-02T12:00:00.000Z'),
@@ -45,35 +46,30 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
   async function grant(payer: string) {
     const id = randomUUID(),
       productId = randomUUID()
-    await db()
-      .insert(entitlements)
-      .values({
-        id,
-        userId: payer,
+    await grantProvedIndependentEntitlement(db(), {
+      id,
+      userId: payer,
+      productId,
+      productKind: 'content',
+      accessType: 'community',
+      courseRef: 'pinta',
+      sourceId: `fixture:${id}`,
+      idempotencyKey: id,
+      snapshot: {
+        offerId: id,
+        offerSlug: 'fixture-reserva',
         productId,
-        productKind: 'content',
+        sku: 'pinta',
+        name: 'Produto QA',
+        kind: 'content',
         accessType: 'community',
         courseRef: 'pinta',
-        sourceKind: 'manual',
-        sourceId: `fixture:${id}`,
-        idempotencyKey: id,
-        snapshot: {
-          offerId: id,
-          offerSlug: 'fixture-reserva',
-          productId,
-          sku: 'pinta',
-          name: 'Produto QA',
-          kind: 'content',
-          accessType: 'community',
-          courseRef: 'pinta',
-          fulfillment: null,
-          resolvedAt: clock().toISOString(),
-        },
-        grantedAt: clock(),
-        expiresAt: null,
-        createdAt: clock(),
-        updatedAt: clock(),
-      })
+        fulfillment: null,
+        resolvedAt: clock().toISOString(),
+      },
+      grantedAt: clock(),
+      expiresAt: null,
+    })
     return id
   }
   function subject() {

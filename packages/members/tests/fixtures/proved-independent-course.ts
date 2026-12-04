@@ -1,5 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
+import {
+  EntitlementAggregate,
+  type GrantEntitlementInput,
+} from '../../src/domain/entitlement/entitlement.aggregate'
 import type { EntitlementSnapshot } from '../../src/domain/entitlement/entitlement-snapshot'
 import type { AccessType } from '../../src/domain/entitlement/fulfillment'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
@@ -55,15 +58,7 @@ export async function grantProvedIndependentResource(
       ...input.commercial,
     },
   })
-  const result = await new DrizzleIndependentEntitlementGrantWriter(
-    db,
-    () => new Date(input.asOf),
-  ).commit({
-    accountId: input.userId,
-    items: [item],
-    origin: { kind: 'admin', actorId: randomUUID() },
-  })
-  if (result !== 'committed') throw new Error('The original independent fixture did not commit')
+  await commitProvedIndependentEntitlement(db, item, input.asOf)
   return item
 }
 
@@ -75,4 +70,35 @@ export function grantProvedIndependentCourse(
   },
 ) {
   return grantProvedIndependentResource(db, input)
+}
+
+/** Exact original grant for SQL tests with specialized snapshots. The Admin authentication
+ * boundary is an explicit synthetic actor; the production transaction and reconciliation are real. */
+export async function grantProvedIndependentEntitlement(
+  db: Database,
+  input: Omit<GrantEntitlementInput, 'sourceKind' | 'offerId'> & { offerId?: string | null },
+) {
+  const item = EntitlementAggregate.grant({
+    ...input,
+    offerId: input.offerId ?? null,
+    sourceKind: 'manual',
+  })
+  await commitProvedIndependentEntitlement(db, item, input.grantedAt)
+  return item.id
+}
+
+async function commitProvedIndependentEntitlement(
+  db: Database,
+  item: EntitlementAggregate,
+  asOf: Date,
+) {
+  const result = await new DrizzleIndependentEntitlementGrantWriter(
+    db,
+    () => new Date(asOf),
+  ).commit({
+    accountId: item.toSnapshot().userId,
+    items: [item],
+    origin: { kind: 'admin', actorId: randomUUID() },
+  })
+  if (result !== 'committed') throw new Error('The original independent fixture did not commit')
 }

@@ -42,6 +42,7 @@ import {
   modules,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { grantProvedIndependentEntitlement } from '../fixtures/proved-independent-course'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -165,35 +166,30 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     ) {
       const id = randomUUID(),
         productId = randomUUID()
-      await db()
-        .insert(entitlements)
-        .values({
-          id,
-          userId: owner,
+      await grantProvedIndependentEntitlement(db(), {
+        id,
+        userId: owner,
+        productId,
+        productKind: 'content',
+        accessType,
+        courseRef: ref,
+        sourceId: `fixture:${id}`,
+        idempotencyKey: id,
+        grantedAt: clock(),
+        expiresAt: null,
+        snapshot: {
+          offerId: id,
+          offerSlug: 'fixture',
           productId,
-          productKind: 'content',
+          sku: ref,
+          name: 'QA',
+          kind: 'content',
           accessType,
           courseRef: ref,
-          sourceKind: 'manual',
-          sourceId: `fixture:${id}`,
-          idempotencyKey: id,
-          grantedAt: clock(),
-          expiresAt: null,
-          createdAt: clock(),
-          updatedAt: clock(),
-          snapshot: {
-            offerId: id,
-            offerSlug: 'fixture',
-            productId,
-            sku: ref,
-            name: 'QA',
-            kind: 'content',
-            accessType,
-            courseRef: ref,
-            fulfillment: null,
-            resolvedAt: clock().toISOString(),
-          },
-        })
+          fulfillment: null,
+          resolvedAt: clock().toISOString(),
+        },
+      })
       return id
     }
     async function chest() {
