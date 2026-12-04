@@ -1,5 +1,17 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Crédito do curso avulso no Payments (proposta Família, 04/12/2026)
+
+`payments-course-credit-{sources,reserve,start,apply,release}` (`/payments/course-credits*`, só
+POST) em `familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, `upstreamAuth: 'resign'`,
+corpo até 8 KiB, 300/min. Teste: `tests/unit/family-order-config.test.ts`.
+
+## Cursos avulsos para o crédito do curso (proposta Família, 04/12/2026)
+
+`members-commerce-standalone-courses` (`POST /members/internal/commerce/standalone-courses`) entra
+em `familyOrderGatewayRoutes`, com as demais rotas da entrega: só o consumer `funnel` por HMAC e a
+credencial exclusiva da entrega. Teste: `tests/unit/family-order-config.test.ts`.
+
 ## Contatos de quem comprou para os avisos do plano de 12 meses (04/12/2026)
 
 `auth-internal-users-emails` (`POST /auth/internal/users/emails`): só o funil, por HMAC

@@ -108,3 +108,85 @@ describe('P1-05: rotas internas da entrega', () => {
     expect(calls).toHaveLength(1)
   })
 })
+
+describe('proposta Família: cursos avulsos dos adultos para o crédito do curso', () => {
+  const ACCOUNT = randomUUID()
+  function standaloneApp(calls: unknown[], wired = true) {
+    const service = new FulfillPurchasedComponentsService({
+      clock: () => new Date(),
+      authority: {
+        async checkoutScope() {
+          throw new Error('Fora deste cenário.')
+        },
+        async selectionScope() {
+          throw new Error('Fora deste cenário.')
+        },
+      },
+      purchases: {
+        fulfill: async () => {
+          throw new Error('Fora deste cenário.')
+        },
+        endSubscription: async () => {
+          throw new Error('Fora deste cenário.')
+        },
+        selectProfiles: async () => {
+          throw new Error('Fora deste cenário.')
+        },
+      },
+    })
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const { status, body } = buildErrorResponse({ code, error, logger })
+        set.status = status
+        return body
+      })
+      .use(
+        commerceFulfillmentRoutes({
+          service,
+          deliveryToken: TOKEN,
+          ...(wired
+            ? {
+                standaloneCourses: {
+                  list: async (input: unknown) => {
+                    calls.push(input)
+                    return { asOf: new Date().toISOString(), courses: [] }
+                  },
+                },
+              }
+            : {}),
+        }),
+      )
+  }
+  const ask = (
+    target: ReturnType<typeof standaloneApp>,
+    headers: Record<string, string>,
+    body: unknown = { accountIds: [ACCOUNT] },
+  ) =>
+    target.handle(
+      new Request('http://members.test/members/internal/commerce/standalone-courses', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+      }),
+    )
+  const funnel = { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel' }
+
+  test('só o funil pelo Gateway; contrato estrito; sem leitor responde indisponível', async () => {
+    const calls: unknown[] = []
+    const ok = await ask(standaloneApp(calls), funnel)
+    expect(ok.status).toBe(200)
+    expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    expect(calls).toEqual([{ accountIds: [ACCOUNT] }])
+    for (const headers of [
+      { 'x-internal-token': TOKEN, 'x-consumer-id': 'member-shell' },
+      { 'x-internal-token': GENERAL_TOKEN, 'x-consumer-id': 'funnel' },
+      { ...funnel, authorization: 'Bearer forged' },
+      { ...funnel, 'x-auth-user-id': randomUUID() },
+    ])
+      expect((await ask(standaloneApp(calls), headers)).status).toBe(401)
+    for (const body of [{}, { accountIds: [] }, { accountIds: [ACCOUNT], extra: 1 }])
+      expect((await ask(standaloneApp(calls), funnel, body)).status).toBe(400)
+    expect(calls).toHaveLength(1)
+    expect((await ask(standaloneApp(calls, false), funnel)).status).toBe(503)
+  })
+})

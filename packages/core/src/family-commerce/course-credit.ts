@@ -1,3 +1,7 @@
+import { z } from 'zod'
+import { InstantSchema } from '../contracts'
+import { IdentityUuidSchema } from '../identity'
+
 /**
  * Crédito do curso avulso (proposta Família, "Regra proposta do crédito"; tabela oficial
  * `standalone_course_credit`: um curso avulso, teto na primeira base antes das extras, uso único).
@@ -106,3 +110,126 @@ export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourse
     expiresAt: source.accessEndsAt === null ? null : new Date(source.accessEndsAt).toISOString(),
   }
 }
+
+/**
+ * Cursos avulsos comprados pelos adultos da família, lidos no Members (`POST
+ * /members/internal/commerce/standalone-courses`, só o funil): matrícula de curso ATIVA vinda de
+ * PAGAMENTO, sem assinatura, sem instituição. Um item por pagamento (a origem do crédito); o prazo
+ * é o maior fim entre os cursos do pagamento (`null` se algum é vitalício). Não diz se o pagamento
+ * foi estornado nem quanto foi pago: isso é do Payments.
+ */
+export const StandaloneCoursePurchasesRequestSchema = z.strictObject({
+  accountIds: z.array(IdentityUuidSchema).min(1).max(2),
+})
+export type StandaloneCoursePurchasesRequest = z.infer<
+  typeof StandaloneCoursePurchasesRequestSchema
+>
+
+export const StandaloneCoursePurchaseSchema = z.strictObject({
+  paymentId: z.string().trim().min(1).max(200),
+  accountId: IdentityUuidSchema,
+  offerId: IdentityUuidSchema.nullable(),
+  offerSlug: z.string().trim().min(1).max(200),
+  name: z.string().trim().min(1).max(500),
+  accessEndsAt: InstantSchema.nullable(),
+})
+export type StandaloneCoursePurchase = z.infer<typeof StandaloneCoursePurchaseSchema>
+
+export const StandaloneCoursePurchasesResponseSchema = z.strictObject({
+  asOf: InstantSchema,
+  courses: z.array(StandaloneCoursePurchaseSchema).max(500),
+})
+export type StandaloneCoursePurchasesResponse = z.infer<
+  typeof StandaloneCoursePurchasesResponseSchema
+>
+
+/**
+ * Payments ↔ funil: o crédito do curso avulso reservado no PRÓPRIO pagamento do curso (uma
+ * compra, um crédito; uma família, um crédito). Rotas `/payments/course-credits*`, só o funil.
+ */
+const positiveSafeCents = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER)
+
+export const CourseCreditSourcesRequestSchema = z.strictObject({
+  accountIds: z.array(IdentityUuidSchema).min(1).max(2),
+  paymentIds: z
+    .array(IdentityUuidSchema)
+    .min(1)
+    .max(50)
+    .refine((ids) => new Set(ids).size === ids.length, 'Pagamento repetido.'),
+})
+export type CourseCreditSourcesRequest = z.infer<typeof CourseCreditSourcesRequestSchema>
+
+export const COURSE_CREDIT_STATES = ['reserved', 'executing', 'applied', 'released'] as const
+export const COURSE_CREDIT_RELEASE_REASONS = [
+  'BEFORE_TARGET_EXECUTION',
+  'TARGETS_UNPAID',
+  'SOURCE_REFUNDED',
+] as const
+
+export const CourseCreditClaimViewSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    operationId: IdentityUuidSchema,
+    orderId: IdentityUuidSchema,
+    familyId: IdentityUuidSchema,
+    sourcePaymentId: IdentityUuidSchema,
+    ownerAccountId: IdentityUuidSchema,
+    buyerAccountId: IdentityUuidSchema,
+    amountCents: positiveSafeCents,
+    state: z.enum(COURSE_CREDIT_STATES),
+    releaseReason: z.enum(COURSE_CREDIT_RELEASE_REASONS).nullable(),
+    createdAt: InstantSchema,
+    updatedAt: InstantSchema,
+  })
+  .refine(
+    (value) => (value.state === 'released') === (value.releaseReason !== null),
+    'Motivo da devolução incoerente.',
+  )
+  .readonly()
+export type CourseCreditClaimView = z.infer<typeof CourseCreditClaimViewSchema>
+
+export const CourseCreditSourceFactSchema = z.strictObject({
+  paymentId: IdentityUuidSchema,
+  ownerAccountId: IdentityUuidSchema,
+  paidCents: positiveSafeCents,
+  settled: z.boolean(),
+  /** Estornado ou com estorno em andamento: o crédito não usado deixa de valer. */
+  refunded: z.boolean(),
+  /** Reserva viva (não devolvida) deste pagamento, de qualquer pedido. */
+  claim: CourseCreditClaimViewSchema.nullable(),
+})
+export type CourseCreditSourceFact = z.infer<typeof CourseCreditSourceFactSchema>
+export const CourseCreditSourcesResponseSchema = z.strictObject({
+  sources: z.array(CourseCreditSourceFactSchema).max(50),
+})
+
+export const CourseCreditReserveCommandSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  orderId: IdentityUuidSchema,
+  familyId: IdentityUuidSchema,
+  sourcePaymentId: IdentityUuidSchema,
+  buyerAccountId: IdentityUuidSchema,
+  amountCents: positiveSafeCents,
+})
+export type CourseCreditReserveCommand = z.infer<typeof CourseCreditReserveCommandSchema>
+
+export const CourseCreditTargetInputSchema = z.strictObject({
+  idempotencyKey: z.string().trim().min(1).max(200),
+  chargeId: IdentityUuidSchema,
+})
+export type CourseCreditTargetInput = z.infer<typeof CourseCreditTargetInputSchema>
+export const CourseCreditStartCommandSchema = z.strictObject({
+  targets: z
+    .array(CourseCreditTargetInputSchema)
+    .min(1)
+    .max(10)
+    .refine(
+      (items) =>
+        new Set(items.map((item) => item.idempotencyKey)).size === items.length &&
+        new Set(items.map((item) => item.chargeId)).size === items.length,
+      'Cobrança repetida.',
+    ),
+})
+export const CourseCreditApplyCommandSchema = z.strictObject({ zeroCharge: z.boolean() })
+export const CourseCreditReceiptSchema = z.strictObject({ claim: CourseCreditClaimViewSchema })
+export type CourseCreditReceipt = z.infer<typeof CourseCreditReceiptSchema>

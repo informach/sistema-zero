@@ -1,5 +1,13 @@
 import { describe, expect, test } from 'bun:test'
-import { type FamilyCourseCreditInput, familyCourseCredit } from '../src/family-commerce'
+import {
+  CourseCreditClaimViewSchema,
+  CourseCreditReceiptSchema,
+  CourseCreditReserveCommandSchema,
+  CourseCreditSourcesRequestSchema,
+  CourseCreditStartCommandSchema,
+  type FamilyCourseCreditInput,
+  familyCourseCredit,
+} from '../src/family-commerce'
 
 // Proposta Família, "Regra proposta do crédito": um curso avulso, primeira assinatura, pago e não
 // estornado, de um dos dois adultos confirmados, no prazo original do curso, teto na base.
@@ -122,5 +130,68 @@ describe('crédito do curso avulso', () => {
     expect(() => familyCourseCredit(input({ source: source({ accessEndsAt: 'x' }) }))).toThrow(
       RangeError,
     )
+  })
+})
+
+describe('contrato funil ↔ Payments do crédito do curso', () => {
+  const uuid = () => crypto.randomUUID()
+  test('reserva estrita com valor positivo e alvo por chave e cobrança sem repetição', () => {
+    const reserve = {
+      operationId: uuid(),
+      orderId: uuid(),
+      familyId: uuid(),
+      sourcePaymentId: uuid(),
+      buyerAccountId: uuid(),
+      amountCents: 19700,
+    }
+    expect(CourseCreditReserveCommandSchema.parse(reserve)).toEqual(reserve)
+    expect(CourseCreditReserveCommandSchema.safeParse({ ...reserve, amountCents: 0 }).success).toBe(
+      false,
+    )
+    expect(CourseCreditReserveCommandSchema.safeParse({ ...reserve, extra: 1 }).success).toBe(false)
+    const chargeId = uuid()
+    expect(
+      CourseCreditStartCommandSchema.safeParse({
+        targets: [
+          { idempotencyKey: 'a', chargeId },
+          { idempotencyKey: 'b', chargeId },
+        ],
+      }).success,
+    ).toBe(false)
+    expect(CourseCreditStartCommandSchema.safeParse({ targets: [] }).success).toBe(false)
+    expect(
+      CourseCreditSourcesRequestSchema.safeParse({
+        accountIds: [uuid()],
+        paymentIds: [chargeId, chargeId],
+      }).success,
+    ).toBe(false)
+  })
+
+  test('recibo: motivo da devolução só quando devolvido', () => {
+    const claim = {
+      id: uuid(),
+      operationId: uuid(),
+      orderId: uuid(),
+      familyId: uuid(),
+      sourcePaymentId: uuid(),
+      ownerAccountId: uuid(),
+      buyerAccountId: uuid(),
+      amountCents: 19700,
+      state: 'reserved' as const,
+      releaseReason: null,
+      createdAt: '2026-12-04T12:00:00.000Z',
+      updatedAt: '2026-12-04T12:00:00.000Z',
+    }
+    expect(CourseCreditReceiptSchema.parse({ claim })).toEqual({ claim })
+    expect(
+      CourseCreditClaimViewSchema.safeParse({ ...claim, releaseReason: 'TARGETS_UNPAID' }).success,
+    ).toBe(false)
+    expect(
+      CourseCreditClaimViewSchema.safeParse({
+        ...claim,
+        state: 'released',
+        releaseReason: 'SOURCE_REFUNDED',
+      }).success,
+    ).toBe(true)
   })
 })

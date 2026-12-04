@@ -203,6 +203,18 @@ export const payments = paymentsSchema.table(
     // 1 pagamento" em garantia do BANCO (defesa em profundidade contra bug de
     // derivação/colisão), não só da lógica de aplicação.
     uniqueIndex('payments_txid_uq').on(t.txid).where(sql`txid IS NOT NULL`),
+    // Crédito do curso avulso (proposta Família): a reserva mora no pagamento do curso
+    // (`metadata.courseCredit`). O banco garante um id por reserva, uma operação por consumidor
+    // e UMA reserva viva por família; os nomes são lidos em `course-credit-lookup.repository.ts`.
+    uniqueIndex('payments_course_credit_claim_uq')
+      .on(sql`(${t.metadata}->'courseCredit'->>'id')`)
+      .where(sql`(${t.metadata}->'courseCredit') is not null`),
+    uniqueIndex('payments_course_credit_operation_uq')
+      .on(t.consumerId, sql`(${t.metadata}->'courseCredit'->>'operationId')`)
+      .where(sql`(${t.metadata}->'courseCredit') is not null`),
+    uniqueIndex('payments_course_credit_family_uq')
+      .on(sql`(${t.metadata}->'courseCredit'->>'familyId')`)
+      .where(sql`${t.metadata}->'courseCredit'->>'state' <> 'RELEASED'`),
     index('payments_provider_payment_idx').on(t.provider, t.providerPaymentId),
     // Índice parcial para o worker de criação de cobrança (fila de "aguardando charge").
     index('payments_pending_charge_idx')

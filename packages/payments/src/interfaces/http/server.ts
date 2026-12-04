@@ -5,6 +5,7 @@ import type {
   RecordExitReasonService,
 } from '../../application/business-metrics/business-metrics.service'
 import type { CancelSubscriptionService } from '../../application/cancel-subscription/cancel-subscription.service'
+import type { CourseCreditService } from '../../application/course-credit/course-credit.service'
 import type { CreateSubscriptionService } from '../../application/create-subscription/create-subscription.service'
 import type { GetAdminPaymentService } from '../../application/get-admin-payment/get-admin-payment.service'
 import type { GetAdminSubscriptionService } from '../../application/get-admin-subscription/get-admin-subscription.service'
@@ -44,6 +45,7 @@ import { markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
 import { adminCreditsRoutes } from './routes/admin-credits.routes'
 import { businessMetricsRoutes } from './routes/business-metrics.routes'
+import { courseCreditsRoutes } from './routes/course-credits.routes'
 import { creditApplicationsRoutes } from './routes/credit-applications.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
@@ -60,6 +62,8 @@ export interface HttpDeps {
   recordExitReason?: RecordExitReasonService
   /** P1-05: aplicação mínima de crédito (reservar, aplicar, liberar). */
   credits?: DrizzleCreditApplicationRepository
+  /** Proposta Família: crédito do curso avulso reservado no pagamento do curso. */
+  courseCredits?: CourseCreditService
   env: Env
   logger: Logger
   consumers: ConsumerRepository
@@ -255,6 +259,21 @@ export function createServer(deps: HttpDeps) {
             rateLimiter: deps.rateLimiter,
             credits: deps.credits,
             clock: () => new Date(),
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.courseCredits
+        ? courseCreditsRoutes({
+            auth: {
+              consumers: deps.consumers,
+              logger: deps.logger,
+              trustProxy: deps.env.TRUST_PROXY,
+              trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+              hmacToleranceSeconds: deps.env.HMAC_TOLERANCE_SECONDS,
+            },
+            rateLimiter: deps.rateLimiter,
+            courseCredits: deps.courseCredits,
           })
         : new Elysia(),
     )

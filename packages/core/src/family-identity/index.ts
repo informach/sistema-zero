@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { InstantSchema, PolicyVersionSchema, VersionSchema } from '../contracts'
+import { FAMILY_ADULT_CAPACITY } from '../family-membership'
 import { IdentityUuidSchema } from '../identity'
 
 export const LearnerCustodySchema = z.discriminatedUnion('kind', [
@@ -318,6 +319,12 @@ export const FamilyCommerceAuthorityRequestSchema = z
       familyId: IdentityUuidSchema,
       profileIds: commerceIds,
     }),
+    /** Crédito do curso avulso (proposta Família): quem cobra a família e quais adultos ela tem. */
+    z.strictObject({
+      op: z.literal('course_credit_scope'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema,
+    }),
   ])
   .readonly()
 export type FamilyCommerceAuthorityRequest = z.infer<typeof FamilyCommerceAuthorityRequestSchema>
@@ -359,6 +366,31 @@ export const FamilyCommerceAuthorityResultSchema = z.discriminatedUnion('op', [
       profileIds: commerceIds,
       allowed: z.boolean(),
       ...commerceWindow,
+    })
+    .refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
+  z
+    .strictObject({
+      op: z.literal('course_credit_scope'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema,
+      ...commerceWindow,
+      /**
+       * `null` quando a conta não administra a cobrança desta família ativa. Os adultos são os
+       * membros ATUAIS com conta ativa (o comprador entre eles), nunca donos históricos.
+       */
+      family: z
+        .strictObject({
+          familyVersion: VersionSchema,
+          principalAccountId: IdentityUuidSchema,
+          adultAccountIds: z
+            .array(IdentityUuidSchema)
+            .min(1)
+            .max(FAMILY_ADULT_CAPACITY)
+            .refine((ids) => new Set(ids).size === ids.length, 'Identidade repetida.')
+            .readonly(),
+        })
+        .readonly()
+        .nullable(),
     })
     .refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
 ])

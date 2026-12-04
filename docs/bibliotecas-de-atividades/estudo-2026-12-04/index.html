@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Jogos que a criança constrói</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: caderno quadriculado. Coluna única de leitura, cabeçalho em papel milimetrado, tabelas que rolam sozinhas. */
+:root{
+  --paper:#f5f7fb; --sheet:#ffffff; --ink:#18202f; --muted:#56607a; --line:#d9e1ee; --grid:#e3eaf5;
+  --blue:#2350c4; --blue-soft:#e6edff; --mark:#ffe48a; --ok:#1d7a4c; --ok-soft:#e2f4ea; --todo:#9a5300; --todo-soft:#fdf0dc;
+  --risk:#b3261e; --risk-soft:#fbe6e4;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f141d; --sheet:#161d2a; --ink:#e6ebf4; --muted:#9ba7bf; --line:#2a3445; --grid:#1b2331;
+  --blue:#8aa8ff; --blue-soft:#1d2945; --mark:#5c4a12; --ok:#6fd3a0; --ok-soft:#14301f; --todo:#f0b765; --todo-soft:#36270f;
+  --risk:#ff9a90; --risk-soft:#3a1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f141d; --sheet:#161d2a; --ink:#e6ebf4; --muted:#9ba7bf; --line:#2a3445; --grid:#1b2331;
+  --blue:#8aa8ff; --blue-soft:#1d2945; --mark:#5c4a12; --ok:#6fd3a0; --ok-soft:#14301f; --todo:#f0b765; --todo-soft:#36270f;
+  --risk:#ff9a90; --risk-soft:#3a1916; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 48px);padding-bottom:36px;
+  background-color:var(--sheet);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(30px,5vw,46px);line-height:1.1;margin:10px 0 14px;text-wrap:balance}
+h2{font-family:var(--f-head);font-size:clamp(23px,3.2vw,29px);line-height:1.2;margin:56px 0 12px;text-wrap:balance}
+h2 .n{color:var(--blue);margin-right:.35em}
+h3{font-family:var(--f-head);font-size:19px;margin:30px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:19px;color:var(--ink);max-width:62ch}
+.meta{color:var(--muted);font-size:14px}
+mark{background:var(--mark);color:inherit;padding:0 .15em;border-radius:2px}
+a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+ul,ol{padding-left:1.3em;margin:0 0 14px;max-width:68ch}
+li{margin:4px 0}
+nav.toc{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-family:var(--f-head);font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:6px 10px;border-radius:6px}
+nav.toc a:hover{border-color:var(--blue);color:var(--blue)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.verdict > div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.verdict h3{margin:0 0 6px;font-size:17px}
+.verdict p{font-size:15.5px;margin:0}
+.tag{display:inline-block;font-family:var(--f-head);font-size:12px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-forte{background:var(--ok-soft);color:var(--ok)}
+.t-mod{background:var(--blue-soft);color:var(--blue)}
+.t-fraca{background:var(--todo-soft);color:var(--todo)}
+.t-op{background:var(--grid);color:var(--muted)}
+.t-ok{background:var(--ok-soft);color:var(--ok)}
+.t-todo{background:var(--todo-soft);color:var(--todo)}
+.scroll{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-head);font-size:13px;letter-spacing:.03em;color:var(--muted);font-weight:700;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-size:13px;background:var(--grid);padding:1px 5px;border-radius:4px;word-break:break-word}
+.codes{font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0 8px;counter-reset:s}
+.steps > div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;position:relative}
+.steps b{display:block;font-family:var(--f-head);font-size:15px;margin-bottom:4px}
+.steps b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--sheet);font-size:12px;margin-right:6px;vertical-align:1px}
+.steps span{font-size:14px;color:var(--muted);display:block;line-height:1.45}
+.steps .build{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 4px;max-width:520px}
+.split i{display:block}
+.split .a{background:var(--line);width:10%}.split .b{background:var(--blue);width:25%}.split .c{background:var(--ok);width:55%}.split .d{background:var(--todo);width:10%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.layers{display:grid;gap:8px;margin:18px 0}
+.layer{display:grid;grid-template-columns:170px 1fr;gap:14px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.layer h4{font-family:var(--f-head);margin:0;font-size:16px}
+.layer h4 small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.layer p{margin:0;font-size:15.5px}
+.layer.child{border-color:var(--blue);background:var(--blue-soft)}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.grades > div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.grades h4{font-family:var(--f-head);margin:0 0 2px;font-size:16px}
+.grades .who{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:6px;display:block}
+.grades p{font-size:14.5px;margin:0}
+.callout{border-left:4px solid var(--blue);background:var(--sheet);padding:12px 16px;border-radius:0 8px 8px 0;margin:18px 0}
+.callout.risk{border-left-color:var(--risk)}
+.callout p:last-child{margin-bottom:0}
+details{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-family:var(--f-head);font-weight:700}
+details[open] summary{margin-bottom:8px}
+.phases{display:grid;gap:10px;margin:16px 0}
+.phase{display:grid;grid-template-columns:64px 1fr;gap:14px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.phase .k{font-family:var(--f-head);font-weight:700;font-size:22px;color:var(--blue)}
+.phase h4{margin:0 0 4px;font-family:var(--f-head);font-size:17px}
+.phase p,.phase ul{margin:0;font-size:15.5px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .grades{grid-template-columns:repeat(2,1fr)}
+  .layer{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:420px){.grades{grid-template-columns:1fr}.phase{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header class="hero">
+  <div class="wrap" style="padding-bottom:0">
+    <div class="eyebrow">Bibliotecas de atividades · estudo de 04/12/2026</div>
+    <h1>Jogos que a criança constrói e depois joga</h1>
+    <p class="lede">Opinião, pesquisa e um desenho completo para as bibliotecas de Pensamento Computacional e de Matemática, com a extensão nova do Estúdio que monta esses jogos.</p>
+    <p class="meta">Base: proposta Família consolidada (cap. 13 e 15), complemento de Computação da BNCC (Parecer CNE/CEB 2/2022), BNCC de Matemática, as três engenharias reversas (Math Learning Center, Topmarks, PBS Kids), código da <code>origin/staging</code> em <code>b9dc17c63</code> e cerca de 40 estudos.</p>
+    <nav class="toc" aria-label="Seções">
+      <a href="#opiniao">Opinião</a><a href="#pesquisa">Pesquisa</a><a href="#referencias">Os três sites</a><a href="#atividade">A atividade</a><a href="#extensao">A extensão</a><a href="#classificacao">Níveis e áreas</a><a href="#catalogo">Primeiras 12</a><a href="#dentro">Por dentro</a><a href="#medir">Medir</a><a href="#ordem">Ordem</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h2 id="opiniao"><span class="n">1</span>Minha opinião</h2>
+<p>As duas ideias são boas, e a primeira já está na proposta: o capítulo 13 chama as bibliotecas de "criar para depois jogar" e diz que trocar uma cor ou apertar "gerar" não basta. O que este estudo acrescenta é <mark>a condição que decide se funciona</mark> e o desenho para fazer isso em escala.</p>
+
+<div class="verdict">
+  <div>
+    <h3>Criar e depois jogar: sim, com uma condição</h3>
+    <p>O que a criança constrói tem que ser <b>a regra do jogo, e a regra tem que ser o conceito da BNCC</b>: a conta que dá a resposta certa, o padrão que se repete, o caminho que o robô faz. Quando a construção vira decoração, a pesquisa mostra que o tempo vai embora e o conceito não aparece.</p>
+  </div>
+  <div>
+    <h3>Construir pouco, jogar bastante, voltar outras vezes</h3>
+    <p>Uma sessão só não tem efeito mensurável. O jogo que ela fez vira o jogo de treino dela: cada vez que volta, as rodadas são novas. Construir ocupa uns 25% da atividade e jogar, uns 55%.</p>
+  </div>
+  <div>
+    <h3>Extensão nova no Estúdio: sim, é o caminho mais barato</h3>
+    <p>A casca já está pronta ou em andamento: catálogo, licença, tentativa e player (P1-10 e P1-11), paleta restrita por aula, conferência de objetivos e a arte do Pinta. Falta o motor dos jogos de treino, e ele cabe numa extensão.</p>
+  </div>
+  <div>
+    <h3>Mas não uma extensão de blocos soltos</h3>
+    <p>Precisa de um motor de rodada pronto, blocos de alto nível, um montador por cartões para quem ainda não lê e blocos travados. Sem isso, criança de 4 a 7 anos não consegue e a de 8 a 12 gasta a sessão montando o que não é o conceito.</p>
+  </div>
+</div>
+
+<div class="callout">
+  <p><b>O que dá para prometer à família.</b> "Seu filho treina os conceitos da BNCC criando o jogo e jogando o que criou." É o que a evidência sustenta e combina com o capítulo 15 ("prometemos um treino organizado, mostramos o que foi praticado"). Dizer que ele "aprende mais matemática do que com um jogo pronto" ainda não: o maior ensaio sobre programar para aprender matemática nos anos iniciais (ScratchMaths, 110 escolas) deu efeito zero em matemática. A plataforma pode medir isso, e a seção 9 diz como.</p>
+</div>
+
+<h2 id="pesquisa"><span class="n">2</span>O que a pesquisa diz</h2>
+<p>Separei por força da evidência. O relatório completo, com links e números, está no anexo <code>pesquisa-pedagogica.md</code>.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:34%">Achado</th><th>O que significa para as bibliotecas</th><th style="width:96px">Força</th></tr></thead>
+<tbody>
+<tr><td>Jogos educativos contra ensino sem jogo: g = 0,33. <b>Sessão única: g = 0,08. Várias sessões: g = 0,44.</b> Visual simples e enredo curto rendem mais; competição individual zera o efeito (Clark e colegas, 2016).</td><td>O jogo da criança precisa ser jogado de novo em outros dias. Visual limpo, história curta, sem ranking.</td><td><span class="tag t-forte">forte</span></td></tr>
+<tr><td>Jogos de matemática: efeito pequeno, d = 0,13 (Tokac e colegas, 2019).</td><td>Jogo pronto sozinho ajuda pouco. O ganho vem do desenho, não do formato "jogo".</td><td><span class="tag t-forte">forte</span></td></tr>
+<tr><td><b>ScratchMaths</b>: ensaio com 110 escolas, 9 a 11 anos. Matemática: zero. Pensamento computacional: +0,15 DP.</td><td>Programar não leva à matemática sozinho. A regra que a criança programa tem que ser a matemática.</td><td><span class="tag t-forte">forte</span></td></tr>
+<tr><td>Programar transfere para matemática g = 0,57, mas cai para <b>0,16 quando o grupo de comparação faz outra atividade</b> (Scherer e colegas, 2019).</td><td>Os números bonitos do mercado comparam com "não fazer nada". Nossa medição tem que comparar com "jogar o mesmo jogo pronto".</td><td><span class="tag t-forte">forte</span></td></tr>
+<tr><td><b>Bootstrap</b> (álgebra criando videogames): ganho em problemas verbais, porque cada passo de programar é o próprio objeto matemático.</td><td>É o melhor modelo para a nossa regra: o bloco que a criança completa é a função matemática.</td><td><span class="tag t-mod">moderada</span></td></tr>
+<tr><td>Construir um jogo simples contra jogar o pronto: muito mais motivação e estratégias profundas (Vos e colegas, 2011). Kafai e Ke: as crianças gostam, mas o tempo foge para enredo e visual.</td><td>Construir motiva. O risco é a decoração; por isso a aparência tem teto.</td><td><span class="tag t-mod">moderada</span></td></tr>
+<tr><td>Escolha aumenta a motivação, d = 0,30 a 0,36; o efeito é maior em crianças e com <b>2 a 4 escolhas</b> sem peso pedagógico (Patall e colegas, 2008).</td><td>Aparência: 2 a 4 escolhas rápidas, não um editor aberto.</td><td><span class="tag t-forte">forte</span></td></tr>
+<tr><td>Tentar antes de ser ensinado ajuda (g = 0,36), mas <b>do 2º ao 5º ano o contrário rende mais</b>: mostrar primeiro (Sinha e Kapur, 2021). Iniciantes aprendem pior com descoberta pouco guiada.</td><td>A atividade começa jogando um exemplo pronto. Nada de "invente do zero" para os pequenos.</td><td><span class="tag t-forte">forte</span></td></tr>
+<tr><td>Andaime em excesso também falha: o DragonBox era divertido, mas não passou para o papel (Long e Aleven, 2017).</td><td>O montador pode simplificar o gesto, nunca tomar a decisão pela criança.</td><td><span class="tag t-mod">moderada</span></td></tr>
+<tr><td>Usar, modificar, criar (Lee, 2011), PRIMM e problemas de montar blocos dados (Parsons) ensinam o mesmo em menos tempo.</td><td>Os quatro graus de construção da seção 4 seguem essa escada.</td><td><span class="tag t-mod">moderada</span></td></tr>
+<tr><td>Criar problemas (problem posing) melhora desempenho em matemática, g ≈ 0,53 (Ran e colegas, 2025).</td><td>Configurar a regra do jogo é criar um problema. Não há estudo do formato exato "configura a regra e joga": é hipótese plausível, que vamos medir.</td><td><span class="tag t-mod">moderada</span></td></tr>
+<tr><td>4 a 6 anos: funciona programação estruturada com ícones e áudio; programação livre só com mais velhos (Montuori, 2024; ScratchJr; Code.org para não leitores).</td><td>Para os pequenos, o grau "Escolher" por cartões e voz.</td><td><span class="tag t-mod">moderada</span></td></tr>
+<tr><td>Autismo e TDAH: tecnologia ajuda (d = 0,47 no autismo), mas não há estudo sobre criar jogos. Previsibilidade, poucas opções, retorno imediato e sem cronômetro são recomendação de desenho.</td><td>Mesmos seis passos em toda atividade, modo calmo, sem tempo obrigatório.</td><td><span class="tag t-fraca">fraca</span></td></tr>
+</tbody></table></div>
+
+<h2 id="referencias"><span class="n">3</span>O que tirei dos três sites</h2>
+<p>Cada um resolve uma parte diferente do problema, e as três partes se encaixam no mesmo jogo.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:18%">Site</th><th>O que faz bem</th><th>O que vira no nosso jogo</th></tr></thead>
+<tbody>
+<tr><td><b>Math Learning Center</b></td><td>Material concreto virtual: reta numérica, quadro de dez, contas, base dez, geoplano, relógio, dinheiro. Sem pontuação; o aluno representa o raciocínio. Uma atividade abre o app já montado, com partes travadas.</td><td>As <b>peças matemáticas</b> do jogo. A criança não responde só com um número: responde pondo fichas no quadro de dez ou saltando na reta. A atividade abre com o projeto montado e travado onde precisa.</td></tr>
+<tr><td><b>Topmarks</b></td><td>Quase todo jogo é o mesmo motor de rodada com outra arte. Separa quatro coisas: motor, mecânica de resposta, gerador de perguntas por nível e tema. Erro mantém a pergunta; o placar conta tentativas.</td><td>A <b>estrutura do jogo de treino</b>. O motor fica pronto; a criança mexe no gerador (a regra) e no tema (a aparência). Jogo novo vira, na maior parte, configuração.</td></tr>
+<tr><td><b>PBS Kids</b></td><td>Feito para quem não lê: instrução falada com legenda, tutorial com a mãozinha, confirmar antes de conferir, erro sem perder ponto, editor criativo por abas (Neighbor Maker), um "container" igual em todos os jogos.</td><td>A <b>experiência e a acessibilidade</b>: o Zappy fala cada passo, a criança confirma com ✔, o erro só pede outra tentativa, e o montador por cartões imita o editor por abas.</td></tr>
+</tbody></table></div>
+
+<h2 id="atividade"><span class="n">4</span>Como a criança faz uma atividade</h2>
+<p>Toda atividade tem os mesmos seis passos, na mesma ordem e com a mesma barra no topo. Para crianças autistas e com TDAH, saber o que vem depois é metade da tarefa.</p>
+<div class="steps">
+  <div><b>Ver</b><span>Joga um exemplo pronto por um minuto. O Zappy diz o desafio.</span></div>
+  <div><b>Escolher</b><span>Até 3 escolhas de aparência: cenário, personagem, nome do jogo.</span></div>
+  <div class="build"><b>Construir</b><span>Monta ou completa a regra. É onde está o conceito.</span></div>
+  <div class="build"><b>Testar</b><span>Prevê o resultado de 2 exemplos e confere se o jogo concorda.</span></div>
+  <div><b>Jogar</b><span>Joga rodadas novas, geradas pela regra que fez.</span></div>
+  <div><b>Contar</b><span>Fala ou escolhe o que mudou e o que faria diferente.</span></div>
+</div>
+<div class="split" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+<div class="legend"><span><i style="background:var(--line)"></i>Ver e escolher, 10%</span><span><i style="background:var(--blue)"></i>Construir e testar, 25%</span><span><i style="background:var(--ok)"></i>Jogar, 55%</span><span><i style="background:var(--todo)"></i>Contar, 10%</span></div>
+<p class="meta" style="margin-top:8px">Uma atividade dura de 15 a 25 minutos. Na volta, a criança pula direto para "Jogar" o jogo que já fez, ou muda uma regra e joga de novo.</p>
+
+<p>Os seis passos encaixam nos cinco da proposta (compreender, escolher, experimentar, observar, retomar) e nas etapas que o player da P1-11 já tem: construir, conferir, jogar e fechar.</p>
+
+<h3>Quatro graus de construção</h3>
+<p>A mesma atividade pode ter variantes com graus diferentes. O grau diz quanto da regra a criança faz; o nível (seção 6) diz qual conceito. Os graus seguem a escada usar, modificar, criar, e correspondem aos formatos que o modelo de variante já tem (<code>complete</code>, <code>adapt</code>, <code>build</code>).</p>
+<div class="grades">
+  <div><h4>Escolher</h4><span class="who">de 4 a 6 anos · complete</span><p>Escolhe entre 2 ou 3 regras prontas em cartões com figura e voz ("sobe de 1 em 1 ou de 2 em 2?"). Vê a escolha virar bloco.</p></div>
+  <div><h4>Completar</h4><span class="who">de 6 a 9 anos · complete</span><p>A regra vem pronta com uma lacuna. Encaixa o bloco certo entre 2 ou 3 oferecidos, sem distrator para os menores.</p></div>
+  <div><h4>Consertar</h4><span class="who">de 7 a 10 anos · adapt</span><p>O jogo vem com a regra errada ("diz que 3 × 4 é 7"). Joga, percebe o erro e conserta.</p></div>
+  <div><h4>Criar</h4><span class="who">de 9 a 12 anos · build</span><p>A área da regra vem vazia, com uma paleta curta. Cria o desafio e manda para o irmão jogar.</p></div>
+</div>
+<p class="meta">As idades são sugestão, nunca trava. A proposta já diz que idade não é diagnóstico nem bloqueio automático.</p>
+
+<div class="callout risk">
+  <p><b>A regra de ouro, para quem for autorar.</b> Toda variante tem pelo menos uma decisão da criança sobre a regra principal, e a aparência fica em no máximo 3 escolhas. Desenho do Pinta é opcional e fica fora do tempo da atividade: ela pode trazer depois, quando voltar para jogar.</p>
+</div>
+
+<h2 id="extensao"><span class="n">5</span>A extensão "Jogo de Treino"</h2>
+<p>Uma extensão nova do Estúdio, no mesmo catálogo do Jogo 2D e do Mundo 3D, que só aparece dentro das atividades das bibliotecas. Ela separa o jogo em quatro camadas, como o Topmarks, e só uma delas é onde a criança aprende.</p>
+<div class="layers">
+  <div class="layer"><h4>Motor de rodada<small>pronto, a criança não vê</small></h4><p>Rodadas, "tente de novo" sem perder ponto, ✔ para confirmar antes de conferir, contagem de acertos e tentativas, fim por quantidade (cronômetro só se a atividade pedir), fala do Zappy com legenda, pausa, modo calmo, teclado e leitor de tela, alvos grandes para toque. Registra cada rodada para o player contar como "jogou".</p></div>
+  <div class="layer"><h4>Mecânica de resposta<small>vem pronta; no grau Criar, ela escolhe</small></h4><p>Tocar a resposta · completar a sequência · ordenar e conferir · arrastar para a caixa certa · pôr na reta numérica · montar com peças · andar na malha (programar o caminho) · verdadeiro ou falso.</p></div>
+  <div class="layer child"><h4>Regra do desafio<small>onde a criança constrói</small></h4><p>Blocos de alto nível que geram as perguntas e dizem o que é certo: "números de [1] a [10]", "a resposta certa é [grupos] × [itens]", "o padrão repete [🔴🔵]", "a sequência anda de [2] em [2]", "se for [triângulo] vai para a caixa [A]", "o robô começa em [linha 1, coluna 1]". As peças matemáticas (quadro de dez, reta numérica, grupos, base dez, malha, relógio, dinheiro em real, roleta) aparecem aqui como representação.</p></div>
+  <div class="layer"><h4>Aparência<small>2 a 4 escolhas</small></h4><p>Cenário, personagem, nome do jogo e som de acerto, com opções prontas. A arte da criança entra pelo "Trazer do Pinta" de sempre, nas vagas de arte da atividade.</p></div>
+</div>
+
+<h3>Como fica na tela</h3>
+<ul>
+  <li><b>Três áreas fixas no projeto da atividade:</b> "Como o jogo parece", "A regra do desafio" e "Como a rodada termina". São moldes publicados pela equipe, então podem vir prontos. Projeto "Em branco" do Estúdio livre continua em branco.</li>
+  <li><b>Montador por cartões</b> ao lado dos blocos, para os graus Escolher e Completar. Cada cartão tem figura e voz; tocar num cartão muda o valor no bloco travado, e a criança vê a escolha aparecer no bloco. É a ponte do ScratchJr para o Scratch dentro do mesmo projeto.</li>
+  <li><b>Blocos travados e lacunas.</b> O que a equipe montou fica travado (não move, não apaga, não edita). A lacuna é um encaixe vazio ou com um bloco-sombra que a criança troca. A instrução fica no painel do passo, fora do Blockly, porque o Blockly não desenha texto dentro do encaixe.</li>
+  <li><b>Testar com exemplos.</b> Antes de jogar, a criança diz o que espera em dois casos ("3 grupos de 4 dá…") e roda. Se o jogo discordar, ela volta à regra. É o momento em que o conceito aparece.</li>
+  <li><b>Jogar em tela cheia</b>, com o mesmo container em todas as atividades, como o PBS Kids.</li>
+</ul>
+
+<h3>Decisões técnicas</h3>
+<ul>
+  <li><b>Runtime próprio em DOM e SVG</b> (<code>window.SZTreino</code>), não em canvas. Jogo de treino é toque, arrastar e encaixar; em DOM, cada peça tem rótulo para leitor de tela e foco de teclado de graça. Roda na prévia isolada de sempre, que não permite <code>eval</code> nem rede.</li>
+  <li><b>Codec próprio</b>, no padrão do <code>scene-2d/codec.ts</code>. Os arquivos centrais do Estúdio (<code>buildIR.ts</code>, <code>generators/js.ts</code>) estão no teto de linhas e de tipos; a extensão não cresce esses arquivos.</li>
+  <li><b>Regra como dado.</b> Os blocos da regra geram uma descrição declarativa (gerador, resposta certa, mecânica) que o motor lê. Isso deixa o servidor conferir a regra sem executar o jogo inteiro.</li>
+  <li><b>Fora das atividades, a extensão não aparece</b> no início. A licença da biblioteca não abre o editor livre (cap. 13). Mais adiante, um curso da Jornada pode liberar o Jogo de Treino no Estúdio livre, do mesmo jeito que os outros blocos são conquistados nos cursos. Aí a criança cria jogos de treino para quem ela quiser.</li>
+</ul>
+
+<h2 id="classificacao"><span class="n">6</span>Níveis e áreas</h2>
+<p>Uma régua de níveis igual para as duas bibliotecas, presa ao conceito da BNCC e não à idade. Na tela da criança o nível aparece com número e cor. Para responsáveis e professores aparece também "referência BNCC: 2º ano" e os códigos. Nenhum nível trava: o player sugere o próximo quando a criança conclui as atividades do nível, e ela pode voltar quando quiser.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:70px">Nível</th><th style="width:96px">Referência</th><th>Pensamento Computacional</th><th>Matemática</th></tr></thead>
+<tbody>
+<tr><td><b>0</b></td><td>Ed. Infantil</td><td>padrão que se repete, ordenar etapas, seguir e comparar caminhos, sim ou não</td><td>contar, número e quantidade, antes, depois e entre, classificar, comparar</td></tr>
+<tr><td><b>1</b></td><td>1º ano</td><td>sequência de passos (seguir, reordenar, criar), classificar por atributos</td><td>até 100, fatos da adição, sequências, localização</td></tr>
+<tr><td><b>2</b></td><td>2º ano</td><td>repetir N vezes, modelos e atributos essenciais</td><td>até 1000, multiplicação como soma de parcelas iguais, padrões, roteiros</td></tr>
+<tr><td><b>3</b></td><td>3º ano</td><td>repetir enquanto, verdadeiro e falso com NÃO, decompor</td><td>divisão, reta numérica, igualdade, dinheiro e troco, resultados possíveis</td></tr>
+<tr><td><b>4</b></td><td>4º ano</td><td>laço dentro de laço, matriz e coordenada, registro</td><td>combinações, frações unitárias, número desconhecido, malha, simetria</td></tr>
+<tr><td><b>5</b></td><td>5º ano</td><td>se e senão, E e OU, listas, grafos</td><td>decimais, frações, plano cartesiano, proporcionalidade, probabilidade</td></tr>
+<tr><td><b>6 a 9</b></td><td>6º ao 9º</td><td colspan="2">Expansão depois da primeira leva: parâmetros, depuração, recursão, ordenação e busca, eventos; fluxogramas, variável, funções.</td></tr>
+</tbody></table></div>
+
+<h3>Áreas de cada biblioteca</h3>
+<p>As áreas saem dos objetos de conhecimento da própria BNCC. O número ao lado é quantas habilidades caem em cada uma.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pensamento Computacional (EI ao 9º)</th><th style="width:60px">Hab.</th><th>Matemática (1º ao 5º)</th><th style="width:60px">Hab.</th></tr></thead>
+<tbody>
+<tr><td>Padrões e classificação</td><td>4</td><td>Contagem e sistema de numeração</td><td>16</td></tr>
+<tr><td>Algoritmos e sequência</td><td>6</td><td>Operações e cálculo</td><td>21</td></tr>
+<tr><td>Repetição</td><td>3</td><td>Frações, decimais e porcentagem</td><td>7</td></tr>
+<tr><td>Lógica e decisões</td><td>4</td><td>Padrões, sequências e igualdade</td><td>16</td></tr>
+<tr><td>Decomposição, generalização e reúso</td><td>5</td><td>Localização e caminhos</td><td>8</td></tr>
+<tr><td>Dados organizados</td><td>9</td><td>Formas e transformações</td><td>14</td></tr>
+<tr><td>Programação e depuração (a partir do nível 6)</td><td>8</td><td>Medidas</td><td>15</td></tr>
+<tr><td>Códigos e máquinas (do eixo Mundo Digital)</td><td>12</td><td>Tempo e dinheiro</td><td>12</td></tr>
+<tr><td></td><td></td><td>Acaso e chances</td><td>6</td></tr>
+<tr><td></td><td></td><td>Dados, tabelas e gráficos</td><td>11</td></tr>
+</tbody></table></div>
+<p>Na primeira leva (níveis 0 a 5) entram 21 habilidades de Pensamento Computacional e as 126 de Matemática do 1º ao 5º ano, mais os objetivos da Educação Infantil. Cultura Digital fica de fora das bibliotecas: 16 das 32 habilidades não fazem sentido como minijogo, e outras 4 já são cumpridas pelo ato de construir o jogo, o que vale registrar na ficha.</p>
+
+<h3>A ficha de cada atividade</h3>
+<p>O modelo da P1-10 já guarda marco curricular, critérios e variantes. A ficha completa fica assim:</p>
+<ul>
+  <li>biblioteca, <b>área principal</b> e até duas secundárias (pode ser de outra biblioteca: um caminho na malha com laço é Matemática e Computação ao mesmo tempo);</li>
+  <li><b>nível</b> e os <b>códigos BNCC</b> praticados ao jogar, mais os "exercitados ao construir";</li>
+  <li>graus disponíveis (Escolher, Completar, Consertar, Criar), mecânica e peças matemáticas;</li>
+  <li>pré-requisitos, tempo previsto, aparelhos testados e apoios (voz, legenda, modo calmo);</li>
+  <li>critério de conclusão e o guia de mediação para os responsáveis.</li>
+</ul>
+<p class="meta">Dois cuidados do mapa: EF01MA09 é organizar por atributos, não sequência (a sequência do 1º ano é EF01MA10); e não existe fluxograma nos anos iniciais, ele começa em EF06MA04. O mapa completo está no anexo <code>mapa-bncc.md</code>.</p>
+
+<h2 id="catalogo"><span class="n">7</span>As primeiras 12 atividades</h2>
+<p>Seis de cada biblioteca, espalhadas pelos níveis 0 a 4 e escolhidas para que as oito mecânicas e as peças principais sejam usadas pelo menos uma vez. Em todas, o que a criança constrói é o conceito.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:150px">Atividade</th><th style="width:60px">Nível</th><th>O que a criança constrói</th><th>Como joga</th><th style="width:150px">BNCC</th></tr></thead>
+<tbody>
+<tr><td colspan="5" style="background:var(--paper)"><b>Pensamento Computacional</b></td></tr>
+<tr><td><b>Trem dos padrões</b><br><span class="meta">Padrões</span></td><td>0–1</td><td>Escolhe o pedaço que se repete (AB, ABB, ABC) com as figuras que quiser.</td><td>Completa o vagão que falta; o padrão cresce.</td><td class="codes">EI03CO01 · EF01MA10 · EF02MA10</td></tr>
+<tr><td><b>Caminho do robô</b><br><span class="meta">Algoritmos</span></td><td>1</td><td>Desenha o labirinto na malha: parede, ponto de partida e tesouro.</td><td>Monta a sequência de setas que leva o robô até o tesouro.</td><td class="codes">EF01CO02 · EF01CO03 · EF01MA11 · EF01MA12</td></tr>
+<tr><td><b>Pista que se repete</b><br><span class="meta">Repetição</span></td><td>2</td><td>Completa "repetir [N] vezes" para a pista que ela mesma desenhou.</td><td>Chega ao fim usando o menor número de blocos.</td><td class="codes">EF02CO02 · EF02MA12 · EF02MA13</td></tr>
+<tr><td><b>Anda até a parede</b><br><span class="meta">Repetição</span></td><td>3</td><td>Conserta um robô que bate porque repete um número fixo de vezes: troca por "enquanto a frente estiver livre".</td><td>Leva o robô por labirintos de tamanhos diferentes com o mesmo programa.</td><td class="codes">EF03CO02 · EF03CO03</td></tr>
+<tr><td><b>Caixas que decidem</b><br><span class="meta">Lógica</span></td><td>3–5</td><td>Cria a regra de separar: "se NÃO for triângulo, caixa A". No nível 5, com E e OU.</td><td>Arrasta cada peça para a caixa certa; o irmão tenta adivinhar a regra.</td><td class="codes">EF03CO01 · EF05CO03 · EF05CO04 · EF01MA09</td></tr>
+<tr><td><b>Pixel secreto</b><br><span class="meta">Dados organizados</span></td><td>4</td><td>Pinta um desenho numa grade e o jogo vira uma lista de coordenadas.</td><td>Pinta pelas coordenadas que outra pessoa deixou e revela o desenho.</td><td class="codes">EF04CO01 · EF01CO05 · EF04MA16 · EF05MA15</td></tr>
+<tr><td colspan="5" style="background:var(--paper)"><b>Matemática</b></td></tr>
+<tr><td><b>Quantos tem?</b><br><span class="meta">Contagem</span></td><td>0</td><td>Escolhe os objetos e até quanto o jogo conta (5 ou 10).</td><td>Vê o quadro de dez e toca o número; depois, põe as fichas para um número dito.</td><td class="codes">EI03ET07 · EF01MA01 · EF01MA04</td></tr>
+<tr><td><b>Dá dez</b><br><span class="meta">Operações</span></td><td>1</td><td>Escolhe o número-alvo e completa a regra "um mais o outro dá [alvo]".</td><td>Toca os pares que dão o alvo, rodada após rodada.</td><td class="codes">EF01MA06 · EF01MA08 · EF01MA07</td></tr>
+<tr><td><b>Grupos iguais</b><br><span class="meta">Operações</span></td><td>2</td><td>Configura quantos grupos e quantos em cada; completa "resposta = grupos × itens"; testa dois exemplos. É o exemplo do cap. 13.</td><td>Monta os grupos pedidos e diz o total; no fim, disposição retangular.</td><td class="codes">EF02MA07 · EF03MA07</td></tr>
+<tr><td><b>Saltos na reta</b><br><span class="meta">Padrões e sequências</span></td><td>3</td><td>Define o começo e o tamanho do salto do sapo.</td><td>Prevê onde o sapo para depois de N saltos, para frente e para trás.</td><td class="codes">EF03MA04 · EF03MA10</td></tr>
+<tr><td><b>Lojinha do real</b><br><span class="meta">Tempo e dinheiro</span></td><td>3</td><td>Dá preço aos produtos da loja (podem ser desenhos do Pinta) e escolhe quanto o cliente paga.</td><td>Monta o troco com moedas e cédulas de real.</td><td class="codes">EF02MA20 · EF03MA24 · EF04MA25</td></tr>
+<tr><td><b>Balança da igualdade</b><br><span class="meta">Igualdade</span></td><td>4</td><td>Cria desafios do tipo "8 + ? = 12" pela regra do gerador.</td><td>Põe o peso que falta para equilibrar a balança.</td><td class="codes">EF03MA11 · EF04MA14 · EF04MA15</td></tr>
+</tbody></table></div>
+<details><summary>Por que estas doze</summary>
+<p>Cobrem as oito mecânicas: completar a sequência (Trem), andar na malha (Robô, Pista, Parede), arrastar para a caixa (Caixas), montar com peças (Quantos tem, Grupos, Lojinha), tocar a resposta (Dá dez), pôr na reta (Saltos), ordenar e conferir (Lojinha, troco do maior para o menor) e verdadeiro ou falso (Balança). Usam as peças de maior uso nas atividades da Math Learning Center: quadro de dez, reta numérica e malha. E três delas (Caminho do robô, Caixas que decidem e Pixel secreto) já nascem para "desafiar alguém", aproveitando a dupla de irmãos da P1-11.</p>
+</details>
+
+<h2 id="dentro"><span class="n">8</span>O que já existe e o que falta</h2>
+<p>Levantado na <code>origin/staging</code> <code>b9dc17c63</code>. O detalhe com caminho e linha está no anexo <code>levantamento-estudio.md</code>.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:96px">Situação</th><th>Peça</th><th>Onde</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-ok">existe</span></td><td>Biblioteca, atividade, revisão, variante (<code>build/complete/adapt</code>), etapas, critérios, marco BNCC</td><td>P1-10, <code>core/activity-library</code></td></tr>
+<tr><td><span class="tag t-ok">existe</span></td><td>Tentativa, player com construir, conferir, jogar e fechar, sem XP; dupla de irmãos; continuidade 30/90</td><td>P1-11, ainda sem aceite</td></tr>
+<tr><td><span class="tag t-ok">existe</span></td><td>Paleta restrita por aula (<code>level</code>, <code>allowBlocks</code>), projeto inicial, vagas de arte do Pinta</td><td>Estúdio, bloco de aula</td></tr>
+<tr><td><span class="tag t-ok">existe</span></td><td>Objetivos conferidos no servidor (estrutura) e no <code>studio-runtime</code> <code>/v1/check</code> (execução)</td><td>members e studio-runtime</td></tr>
+<tr><td><span class="tag t-ok">existe</span></td><td>Cenas com reta numérica e coordenadas, previsão sem nota, quiz, "jogar o projeto antes de editar"</td><td>aulas interativas: serve ao passo "Ver"</td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td><b>Extensão Jogo de Treino</b>: motor de rodada, oito mecânicas, peças matemáticas, blocos da regra, codec e runtime em DOM</td><td><code>packages/studio/src/official-extensions</code></td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td><b>Blocos travados e lacunas</b> (o Blockly já tem a API: não mover, não apagar, não editar, bloco-sombra; falta o Estúdio guardar e respeitar)</td><td>Estúdio</td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td><b>Montador por cartões</b> com voz, ligado aos campos dos blocos travados</td><td>Estúdio, painel React</td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td><b>Paleta e extensão por variante dentro do player</b> (hoje abre o Estúdio sem nível e sem lista; o <code>WorkshopBinding</code> está só planejado)</td><td>member-shell, contratos da proposta técnica</td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td><b>Convenção do <code>ruleRef</code></b>: hoje sempre responde "indisponível". Proposta: <code>studio-objective:&lt;id&gt;</code>, apontando para um objetivo do formato que o Estúdio já usa, dentro da variante publicada.</td><td>P1-10 e members</td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td><b>Partidas registradas</b>: o motor avisa o player a cada rodada, para "jogar" valer sem a criança declarar</td><td>runtime e player</td></tr>
+<tr><td><span class="tag t-todo">construir</span></td><td>Pinta dentro do player e o painel do passo (instrução, dica e "mostrar exemplo")</td><td>player</td></tr>
+</tbody></table></div>
+
+<h3>Como a equipe autora uma atividade</h3>
+<p>Ninguém programa uma atividade do zero. A equipe abre o Estúdio no modo de autoria do admin, monta o jogo com a extensão, marca o que fica travado e onde ficam as lacunas, escreve os objetivos (por exemplo: "em 30 rodadas sorteadas, toda resposta certa é grupos × itens") e publica a variante de cada grau. O mesmo projeto com outro tema e outros números vira outra atividade. Como o motor e as mecânicas são do Estúdio, atividade nova é configuração e conteúdo, não código. Antes das crianças clientes, a família testa, como já acontece com os jogos.</p>
+
+<h2 id="medir"><span class="n">9</span>Como saber se funciona</h2>
+<p>A medição serve para a equipe decidir o desenho, nunca para dar nota à criança nem para inferir nada clínico. Os dados ficam agregados.</p>
+<ul>
+  <li><b>Três perguntinhas fora do jogo</b>, numa representação diferente da do jogo: antes, logo depois e de 1 a 2 semanas depois. Mostram se o conceito ficou e se passou para outra forma.</li>
+  <li><b>Comparação justa</b>: metade das tentativas de uma atividade com "constrói a regra e joga" e metade com "joga o mesmo jogo pronto", pelo mesmo tempo. É a comparação que a pesquisa diz que importa.</li>
+  <li><b>Onde vai o tempo</b>: aparência, regra, teste e jogo. Se a aparência passar de 15%, o teto está frouxo.</li>
+  <li><b>Erros por rodada, ajuda pedida e "mostrar exemplo"</b>: mostram onde a atividade trava.</li>
+  <li><b>Voltou para jogar?</b> Motivação medida separada de aprendizagem.</li>
+</ul>
+
+<h2 id="ordem"><span class="n">10</span>Ordem de entrega</h2>
+<div class="phases">
+  <div class="phase"><div class="k">0</div><div><h4>Base no que já existe</h4><p>Ficha com níveis, áreas e códigos BNCC no modelo da P1-10; convenção do <code>ruleRef</code>; paleta por variante no player; blocos travados e lacunas no Estúdio. Tudo isso serve a qualquer atividade, inclusive às que usarem o Jogo 2D.</p></div></div>
+  <div class="phase"><div class="k">1</div><div><h4>Motor e quatro atividades-piloto</h4><p>Motor de rodada, montador por cartões, partidas registradas, três mecânicas (completar a sequência, andar na malha, montar com peças) e duas peças (quadro de dez e malha). Atividades: Trem dos padrões, Caminho do robô, Quantos tem? e Grupos iguais, cada uma em dois graus. A família testa no computador e no tablet antes de abrir.</p></div></div>
+  <div class="phase"><div class="k">2</div><div><h4>As doze e os guias</h4><p>As outras cinco mecânicas, reta numérica, dinheiro em real e roleta; as oito atividades restantes; guia de mediação de cada uma e "Experimentar como adulto". Aqui as duas bibliotecas podem ser vendidas, seguindo a lista de prontidão do cap. 13.</p></div></div>
+  <div class="phase"><div class="k">3</div><div><h4>Medir e completar os níveis 0 a 5</h4><p>Perguntas fora do jogo, comparação justa e tempo por passo. Com os resultados, ajustar os graus e encher os níveis até cobrir as áreas da primeira leva.</p></div></div>
+  <div class="phase"><div class="k">4</div><div><h4>Expansão</h4><p>Níveis 6 a 9, a área "Códigos e máquinas", outras bibliotecas sobre o mesmo motor (português, convivência) e o Jogo de Treino liberado por curso no Estúdio livre.</p></div></div>
+</div>
+
+<h3>Riscos e como o desenho responde</h3>
+<div class="scroll"><table>
+<thead><tr><th style="width:34%">Risco</th><th>Resposta</th></tr></thead>
+<tbody>
+<tr><td>A decoração come a sessão</td><td>No máximo 3 escolhas de aparência; Pinta opcional e fora do tempo; medir o tempo por passo.</td></tr>
+<tr><td>Criança pequena não consegue montar regra</td><td>Grau Escolher com cartões, figura e voz; nada de regra aberta antes dos 9 anos.</td></tr>
+<tr><td>Uma vez só não ensina</td><td>"Continuar" e "Jogar de novo" com rodadas novas; responsável sugere a atividade em outro dia pelo "Para fazer".</td></tr>
+<tr><td>Prometer mais do que entrega</td><td>Copy do treino organizado; nenhuma frase de "aprende mais" antes da comparação justa.</td></tr>
+<tr><td>Arquivos centrais do Estúdio no limite</td><td>Codec próprio da extensão, sem crescer <code>buildIR.ts</code> e <code>js.ts</code>.</td></tr>
+<tr><td>Atividade que "aprova" sem a criança decidir</td><td>Conferência pelo <code>ruleRef</code> no servidor sobre a revisão salva; o montador nunca escolhe pela criança.</td></tr>
+</tbody></table></div>
+
+<footer>
+  <p>Anexos, na mesma pasta deste arquivo (<code>docs/bibliotecas-de-atividades/estudo-2026-12-04/</code>): <code>pesquisa-pedagogica.md</code> (estudos, números e links), <code>mapa-bncc.md</code> (todas as habilidades com página e linha) e <code>levantamento-estudio.md</code> (o que existe no código, com caminho e linha).</p>
+  <p>Fontes principais: Clark, Tanner-Smith e Killingsworth (2016), Review of Educational Research · Tokac, Novak e Thompson (2019) · Boylan e colegas (2018), avaliação ScratchMaths da EEF · Scherer, Siddiq e Sánchez Viveros (2019) · Schanzer e colegas (2015, 2018), Bootstrap · Vos, van der Meijden e Denessen (2011) · Kafai (1995) e Kafai e Burke (2015) · Patall, Cooper e Robinson (2008) · Sinha e Kapur (2021) · Long e Aleven (2017) · Lee e colegas (2011) · Montuori e colegas (2024) · Parecer CNE/CEB 2/2022 · BNCC (versão final).</p>
+</footer>
+</main>
+
+</body></html>

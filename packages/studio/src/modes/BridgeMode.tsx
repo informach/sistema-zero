@@ -9,6 +9,7 @@ import { buildCssSourceMapFromText, GENERATED_JS_HEADER } from '#generators'
 import { deepEqualIR, hasBehaviorStatements, irBlockStructureEqual, normalizeSZIR } from '#ir'
 import type { MonacoCursorPosition } from '#monaco'
 import type { ParseProjectDiagnostic } from '#parsers'
+import { hasGuidedBlocklyMetadata } from '../blockly/guidedMetadata'
 import { BlocklyPanel } from '../components/blocks/BlocklyPanel'
 import { ClassicDock } from '../components/layout/ClassicDock'
 import { EditorSkeleton } from '../components/layout/LoadingViews'
@@ -100,6 +101,9 @@ export function BridgeMode(): JSX.Element {
     })),
   )
   const blocksHydration = useProjectStore((s) => s.blocksHydration)
+  // A Ponte mostra o código da atividade, mas não pode apagar marcas que o código não representa.
+  // A edição continua nos blocos/cartões; projetos sem essas marcas mantêm a Ponte editável.
+  const guidedCodeReadOnly = useMemo(() => hasGuidedBlocklyMetadata(blocksState), [blocksState])
   const applyProjectState = useProjectStore((s) => s.applyProjectState)
   const projectStoreApi = useProjectStoreApi()
   const setFiles = useProjectStore((s) => s.setFiles)
@@ -625,45 +629,63 @@ export function BridgeMode(): JSX.Element {
   if (!hasProject) return <div />
 
   const codeEditor = (
-    <Suspense fallback={<EditorSkeleton message="Carregando editor de código…" />}>
-      <BridgeCodeEditor
-        files={filesArray}
-        modelPathPrefix={projectId}
-        hiddenAreas={hiddenCanvas3DAreas}
-        tabsRightSlot={
-          <div className="flex items-center gap-1">
-            {hasCanvas3DInternals && (
-              <button
-                type="button"
-                onClick={() => setShowCanvas3DInternals((visible) => !visible)}
-                aria-pressed={showCanvas3DInternals}
-                title={
-                  showCanvas3DInternals
-                    ? t('bridge.hideGeneratedInternals')
-                    : t('bridge.showGeneratedInternals')
-                }
-                className="rounded px-2 py-1 text-xs font-medium text-sz-fg hover:bg-sz-bg"
-              >
-                {showCanvas3DInternals
-                  ? t('bridge.hideGeneratedInternals')
-                  : t('bridge.showGeneratedInternals')}
-              </button>
-            )}
-          </div>
-        }
-        onChange={(name, value) => {
-          if (files && (name === 'index.html' || name === 'style.css' || name === 'script.js')) {
-            setFiles({ ...files, [name]: value })
-          }
-        }}
-        highlight={monacoHighlight}
-        // Sincronização código→bloco: só em gesto EXPLÍCITO (clique/navegação
-        // — `pos.explicit`), nunca ao digitar. Do outro lado, o BlocklyPanel
-        // apenas seleciona e SÓ recentraliza o canvas se o bloco estiver fora
-        // da viewport, então o acoplamento não sacode a edição.
-        onCursorChange={handleCursorChange}
-      />
-    </Suspense>
+    <div className="flex h-full min-h-0 flex-col">
+      {guidedCodeReadOnly ? (
+        <p
+          className="shrink-0 border-sz-border border-b bg-sz-panel px-3 py-2 text-sm text-sz-fg"
+          role="note"
+        >
+          O código acompanha seus blocos. Nesta atividade, faça as mudanças nos blocos ou nos
+          cartões para preservar os cadeados e as lacunas.
+        </p>
+      ) : null}
+      <div className="min-h-0 flex-1">
+        <Suspense fallback={<EditorSkeleton message="Carregando editor de código…" />}>
+          <BridgeCodeEditor
+            files={filesArray}
+            readOnly={guidedCodeReadOnly}
+            modelPathPrefix={projectId}
+            hiddenAreas={hiddenCanvas3DAreas}
+            tabsRightSlot={
+              <div className="flex items-center gap-1">
+                {hasCanvas3DInternals && (
+                  <button
+                    type="button"
+                    onClick={() => setShowCanvas3DInternals((visible) => !visible)}
+                    aria-pressed={showCanvas3DInternals}
+                    title={
+                      showCanvas3DInternals
+                        ? t('bridge.hideGeneratedInternals')
+                        : t('bridge.showGeneratedInternals')
+                    }
+                    className="rounded px-2 py-1 text-xs font-medium text-sz-fg hover:bg-sz-bg"
+                  >
+                    {showCanvas3DInternals
+                      ? t('bridge.hideGeneratedInternals')
+                      : t('bridge.showGeneratedInternals')}
+                  </button>
+                )}
+              </div>
+            }
+            onChange={(name, value) => {
+              if (
+                files &&
+                (name === 'index.html' || name === 'style.css' || name === 'script.js')
+              ) {
+                if (guidedCodeReadOnly) return { rejectedValue: files[name] }
+                setFiles({ ...files, [name]: value })
+              }
+            }}
+            highlight={monacoHighlight}
+            // Sincronização código→bloco: só em gesto EXPLÍCITO (clique/navegação
+            // — `pos.explicit`), nunca ao digitar. Do outro lado, o BlocklyPanel
+            // apenas seleciona e SÓ recentraliza o canvas se o bloco estiver fora
+            // da viewport, então o acoplamento não sacode a edição.
+            onCursorChange={handleCursorChange}
+          />
+        </Suspense>
+      </div>
+    </div>
   )
 
   const stagePreview = (

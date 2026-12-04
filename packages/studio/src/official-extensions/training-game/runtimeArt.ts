@@ -40,7 +40,7 @@ export const trainingArtRuntime = `
   ART.cssUrl = cssUrl;
   ART.paintScene = function (root, art) {
     var id = readyId(art);
-    if (id && SCENES[id]) {
+    if (id && Object.prototype.hasOwnProperty.call(SCENES, id)) {
       root.style.background = SCENES[id];
       root.style.color = DARK_SCENES[id] ? '#eef2ff' : '#1b2340';
       return;
@@ -53,7 +53,7 @@ export const trainingArtRuntime = `
     var id = readyId(art);
     target.setAttribute('role', 'img');
     target.setAttribute('aria-label', label || (id || String(art)));
-    if (id && SVG[id]) {
+    if (id && Object.prototype.hasOwnProperty.call(SVG, id)) {
       target.innerHTML = SVG[id];
       var drawing = target.firstChild;
       if (drawing && drawing.setAttribute) { drawing.setAttribute('width', '100%'); drawing.setAttribute('height', '100%'); }
