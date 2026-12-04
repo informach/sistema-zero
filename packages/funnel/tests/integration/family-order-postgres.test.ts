@@ -1931,6 +1931,77 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   describe('autorização do titular do curso (proposta Família)', () => {
+    test('FAM-21: revogação espera a mesma trava da aceitação financeira', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const fact = {
+        familyId: randomUUID(),
+        sourcePaymentId: randomUUID(),
+        ownerAccountId: randomUUID(),
+      }
+      await ctx.authorizations.grant({ ...fact, granteeAccountId: randomUUID(), now })
+      const held = Promise.withResolvers<number>(),
+        release = Promise.withResolvers<void>()
+      const gate = client.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`family-order:${fact.familyId}`},0))`
+        const [row] = await tx<{ pid: number }[]>`select pg_backend_pid() as pid`
+        if (!row) throw new Error('Backend de teste ausente')
+        held.resolve(row.pid)
+        await release.promise
+      })
+      const pid = await held.promise
+      const pending = ctx.authorizations.revoke({ ...fact, now })
+      try {
+        const deadline = Date.now() + 5000
+        while (true) {
+          const [row] = await client<
+            { blocked: boolean }[]
+          >`select exists(select 1 from pg_locks where locktype='advisory' and not granted and ${pid}::integer = any(pg_blocking_pids(pid))) as blocked`
+          if (row?.blocked) break
+          if (Date.now() >= deadline) throw new Error('Revogação não esperou a trava da família')
+          await new Promise<void>((resolve) => setImmediate(resolve))
+        }
+        expect(await ctx.authorizations.live(fact.familyId, [fact.sourcePaymentId])).toHaveLength(1)
+      } finally {
+        release.resolve()
+        await gate
+        await pending
+      }
+      expect(await pending).toBe(true)
+      expect(await ctx.authorizations.live(fact.familyId, [fact.sourcePaymentId])).toHaveLength(0)
+    })
+
+    test('FAM-21: relógio capturado antes da fila não impede revogar ou trocar consentimento posterior', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const fact = {
+        familyId: randomUUID(),
+        sourcePaymentId: randomUUID(),
+        ownerAccountId: randomUUID(),
+      }
+      const future = new Date(now.getTime() + 1000)
+      await ctx.authorizations.grant({ ...fact, granteeAccountId: randomUUID(), now: future })
+      expect(await ctx.authorizations.revoke({ ...fact, now })).toBe(true)
+      const latest = await ctx.authorizations.grant({
+        ...fact,
+        granteeAccountId: randomUUID(),
+        now: future,
+      })
+      const replacement = await ctx.authorizations.grant({
+        ...fact,
+        granteeAccountId: randomUUID(),
+        now,
+      })
+      expect(replacement.created).toBe(true)
+      expect(Date.parse(replacement.authorization.grantedAt)).toBeGreaterThanOrEqual(
+        Date.parse(latest.authorization.grantedAt),
+      )
+      const history = await db
+        .select()
+        .from(courseCreditAuthorizations)
+        .where(eq(courseCreditAuthorizations.sourcePaymentId, fact.sourcePaymentId))
+      expect(history.filter((row) => row.revokedAt === null)).toHaveLength(1)
+      expect(history.every((row) => !row.revokedAt || row.revokedAt >= row.grantedAt)).toBe(true)
+    })
+
     test('FAM-21: autorização revogada depois da leitura não aceita pedido nem reserva crédito', async () => {
       const ctx = setup([ANNUAL_PLAN], 19_700)
       const owner = randomUUID()
@@ -2100,10 +2171,19 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         (await call('course-credit-authorization-revoke', { accountId: owner, familyId, extra: 1 }))
           .status,
       ).toBe(422)
-      const order = await ctx.service.create(ctx.input(credit))
+      const command = ctx.input(credit)
+      const order = await ctx.service.create(command)
       expect(order.appliedCreditCents).toBe(19_700)
       expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
       expect(ctx.logs).toContain('family_order.course_credit_authorized')
+      await ctx.service.revokeCourseCreditAuthorization({
+        accountId: owner,
+        familyId,
+        sourcePaymentId: COURSE_PAYMENT_ID,
+      })
+      const calls = ctx.payments.calls.length
+      expect((await ctx.service.create(command)).orderId).toBe(order.orderId)
+      expect(ctx.payments.calls).toHaveLength(calls)
     })
   })
 })

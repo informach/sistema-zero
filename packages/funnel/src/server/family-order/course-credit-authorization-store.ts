@@ -79,10 +79,13 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
           throw new FamilyOrderConflictError('Este curso já tem outra autorização na família.')
         if (current && current.granteeAccountId === input.granteeAccountId)
           return { authorization: view(current), created: false }
+        // O instante do pedido pode anteceder uma concessão que venceu a fila do pool/lock.
+        // A escrita registra o instante efetivo, sem revogação anterior à própria concessão.
+        const effectiveAt = sql`greatest(clock_timestamp(), ${input.now.toISOString()}::timestamptz, ${current?.grantedAt.toISOString() ?? null}::timestamptz)`
         if (current)
           await tx
             .update(courseCreditAuthorizations)
-            .set({ revokedAt: input.now })
+            .set({ revokedAt: effectiveAt })
             .where(eq(courseCreditAuthorizations.id, current.id))
         const [row] = await tx
           .insert(courseCreditAuthorizations)
@@ -92,7 +95,7 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
             sourcePaymentId: input.sourcePaymentId,
             ownerAccountId: input.ownerAccountId,
             granteeAccountId: input.granteeAccountId,
-            grantedAt: input.now,
+            grantedAt: effectiveAt,
           })
           .returning()
         if (!row) throw new Error('A autorização do crédito do curso não foi gravada.')
@@ -107,7 +110,9 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
         )
         const rows = await tx
           .update(courseCreditAuthorizations)
-          .set({ revokedAt: input.now })
+          .set({
+            revokedAt: sql`greatest(clock_timestamp(), ${input.now.toISOString()}::timestamptz, ${courseCreditAuthorizations.grantedAt})`,
+          })
           .where(
             and(
               live,
