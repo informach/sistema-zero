@@ -26,6 +26,14 @@ Conferências locais:
 
 A rodada ampliada [47274078763](https://github.com/informach/sistema-zero/actions/runs/47274078763), na árvore isolada `8774c07a1aaa8b2e85eb751f256114feb1545b57`, passou em **36 casos**, em 2,6 minutos: 12 em cada navegador. Acrescenta recusa de casca antiga, irmão com sequência e nonce conhecidos e alteração de objetos globais/eventos fabricados no caminho com casca. Os seis arquivos de implementação, testes e perfil de validação foram comparados ao conteúdo qualificado: nenhuma diferença. O contrato Core, os tipos do trecho e a geração também passaram nessa execução remota. O workflow temporário permanece exclusivo da branch de QA.
 
+### Isolamento real do Firefox e pixels do WebKit
+
+O CI completo revelou que a configuração isolada acima usava o padrão do Playwright para Firefox, enquanto a plataforma usa `fission.webContentIsolationStrategy = 1`. Essa diferença foi corrigida na configuração da bancada. Com o isolamento real, Juggler devolve o quadro interno vazio para os seletores, mesmo com o jogo funcionando, uma limitação já registrada em `preview-shell.spec.ts`. A [reprodução 47277222327](https://github.com/informach/sistema-zero/actions/runs/47277222327) mostrou `state: ready`, um input e uma ação entregues, sem fechamento; a falha era a inspeção do DOM do quadro.
+
+A observação passou a usar os pixels efetivamente compostos, como os testes existentes da casca, juntamente com os contadores da porta real. Três marcadores distintos comprovam leitura da projeção privada correta, ausência de captura da porta e retorno do encaminhamento. Navegação interna é acionada por uma mensagem até o documento real. Nenhum navegador foi excluído. A leitura considera a razão entre pixels físicos e CSS, necessária no WebKit de alta densidade; usar cores distintas também impede confundir a posição dos marcadores.
+
+A [rodada final 47280375216](https://github.com/informach/sistema-zero/actions/runs/47280375216), sobre `d77819ba898471c55f64e4cbef52a957d40296ff`, passou em **36 casos em 1,7 minuto**, com o isolamento correto do Firefox e a escala correta do WebKit. Os quatro arquivos de bancada foram comparados aos bytes qualificados, sem diferenças. O contrato, os tipos do trecho e a geração também passaram. Essa rodada substitui as anteriores para o aceite da bancada nos três navegadores; as primeiras ficam como histórico.
+
 ## Revisão e limites
 
 A revisão local encontrou um cuidado do gerador: a página escapa todo caractere `<` da string. Uma comparação JavaScript com esse operador tornava o script final inválido. A comparação foi escrita sem esse operador; o teste de sintaxe passou a conferir os bytes reais, sem desfazer o escape antes da análise.

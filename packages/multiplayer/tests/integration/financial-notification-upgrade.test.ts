@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
+import migrationManifest from '../../../../docs/qa/multiplayer/migration-sources-familia-20261203/manifest.json'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleFinancialSourceNotificationQueue } from '../../../members/src/infrastructure/persistence/drizzle/financial-source-notification-queue.repository'
@@ -45,8 +46,13 @@ test('generated family integration adds reviewed tables and custom guards preser
         ),
       ).json(),
     )
-  const prior = await read(234),
-    generated = await read(235)
+  const reviewed = migrationManifest.packages.members
+  const generatedIndex = reviewed.preservedRemoteJournal.entries.length
+  expect(reviewed.generatedDelta).toEndWith(
+    `/${String(generatedIndex).padStart(4, '0')}_multiplayer_familia_integration.sql`,
+  )
+  const prior = await read(generatedIndex - 1),
+    generated = await read(generatedIndex)
   expect(generated.prevId).toBe(prior.id)
   expect(
     Object.keys(generated.tables)
@@ -73,11 +79,18 @@ test('generated family integration adds reviewed tables and custom guards preser
     'members.studio_hosting_source_heads',
     'members.studio_hosting_source_snapshots',
     'members.studio_publication_bindings',
+    'members.studio_publication_subject_bindings',
   ])
   for (const [name, table] of Object.entries(prior.tables))
     expect(generated.tables[name]).toEqual(table)
   let previous = generated
-  for (let index = 236; index <= 251; index++) {
+  expect(REVIEWED_MEMBERS_MIGRATION_COUNT).toBe(
+    generatedIndex +
+      1 +
+      reviewed.sources.filter((entry) => entry.kind === 'custom').length +
+      reviewed.additionalCustomMigrations.length,
+  )
+  for (let index = generatedIndex + 1; index < REVIEWED_MEMBERS_MIGRATION_COUNT; index++) {
     const custom = await read(index)
     expect(custom.prevId).toBe(previous.id)
     const { id: _id, prevId: _prev, ...body } = custom

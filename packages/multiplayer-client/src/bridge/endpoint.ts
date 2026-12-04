@@ -1,7 +1,10 @@
 import {
   type ConfirmedSnapshot,
   MULTIPLAYER_LIMITS_V1 as limits,
+  type RulesArtifact,
+  validateRules,
 } from '@sistemazero/core/multiplayer'
+import { coalesceConfirmedSnapshots } from './confirmed'
 import {
   type BridgeCloseReason,
   type BridgeCodec,
@@ -53,19 +56,6 @@ class Bucket {
     this.tokens--
     return true
   }
-}
-
-/** Coalescing may discard poses, never a confirmed event or a command outcome. */
-function retain<T>(older: readonly T[], newer: readonly T[], identity: (value: T) => string): T[] {
-  const entries = new Map<string, T>()
-  for (const value of [...older, ...newer]) {
-    const key = identity(value)
-    const previous = entries.get(key)
-    if (previous !== undefined && JSON.stringify(previous) !== JSON.stringify(value))
-      throw new BridgeProtocolError()
-    entries.set(key, value)
-  }
-  return Array.from(entries.values())
 }
 
 /** Sequence, listener and port ownership are identical on both ends. */
@@ -197,8 +187,12 @@ export async function createHostBridge(
   options: Options & { readonly sink: BridgeHostSink },
 ): Promise<HostBridge> {
   let codec: BridgeCodec
+  let rules: RulesArtifact
   try {
-    codec = await createBridgeCodec(options.context, options.rules, 'host')
+    const checked = validateRules(options.rules)
+    if (!checked.ok) throw new BridgeProtocolError()
+    rules = checked.value
+    codec = await createBridgeCodec(options.context, rules, 'host')
   } catch (error) {
     options.port.close()
     throw error
@@ -318,16 +312,7 @@ export async function createHostBridge(
       if (inflight !== null) {
         try {
           latest = latest
-            ? codec.captureState({
-                ...snapshot,
-                effects: retain(latest.effects, snapshot.effects, (effect) => effect.effectId),
-                outcomes: retain(
-                  latest.outcomes,
-                  snapshot.outcomes,
-                  (outcome) =>
-                    `${outcome.playerSlot}.${outcome.seatEpoch}:${outcome.seq}:${outcome.cursor}:${outcome.operationId}`,
-                ),
-              })
+            ? codec.captureState(coalesceConfirmedSnapshots(latest, snapshot, rules))
             : snapshot
         } catch {
           // The bounded recipient snapshot cannot hold this backlog. Require resynchronization;

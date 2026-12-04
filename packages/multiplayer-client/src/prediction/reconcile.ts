@@ -16,7 +16,35 @@ export function confirmedProjection(input: unknown, rules: RulesArtifact): Confi
   if (
     own.tick !== pub.tick ||
     own.revision !== pub.revision ||
+    new Set(pub.players).size !== pub.players.length ||
+    !pub.players.includes(own.playerSlot) ||
+    new Set(pub.seatEpochs.map((seat) => seat.playerSlot)).size !== pub.seatEpochs.length ||
+    pub.players.some((slot) => !pub.seatEpochs.some((seat) => seat.playerSlot === slot)) ||
+    (pub.currentPlayer !== null && !pub.players.includes(pub.currentPlayer)) ||
+    (pub.hostSlot !== null && !pub.players.includes(pub.hostSlot)) ||
     !pub.seatEpochs.some((s) => s.playerSlot === own.playerSlot && s.epoch === own.seatEpoch)
+  )
+    throw new PredictionError('PROTOCOL_MISMATCH')
+  if (
+    pub.teams.length !== rules.teams.length ||
+    new Set(pub.teams.map((team) => team.teamId)).size !== pub.teams.length ||
+    pub.teams.some(
+      (team) =>
+        !rules.teams.some((definition) => definition.id === team.teamId) ||
+        new Set(team.players).size !== team.players.length ||
+        team.players.some((slot) => !pub.players.includes(slot)),
+    ) ||
+    pub.objectives.length !== rules.objectives.length ||
+    new Set(pub.objectives.map((goal) => goal.objectiveId)).size !== pub.objectives.length ||
+    pub.objectives.some((goal) => {
+      const definition = rules.objectives.find((item) => item.id === goal.objectiveId)
+      return (
+        !definition ||
+        goal.target !== definition.target ||
+        goal.progress > goal.target ||
+        goal.completed !== goal.progress >= goal.target
+      )
+    })
   )
     throw new PredictionError('PROTOCOL_MISMATCH')
   const validateFields = (
