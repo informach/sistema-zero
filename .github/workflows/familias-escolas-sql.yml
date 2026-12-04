@@ -1,4 +1,4 @@
-name: Multiplayer — integração Família no remoto c29c4eb3c
+name: Multiplayer â€” integraÃ§Ã£o FamÃ­lia no remoto c29c4eb3c
 on:
   workflow_dispatch: {}
 permissions:
@@ -37,6 +37,7 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
+      - run: bun --no-env-file run --cwd packages/studio gen:pro-runtime-declarations
       - run: bun --no-env-file run ci
       - name: Eight canonical generated-source checks
         shell: bash
@@ -46,11 +47,29 @@ jobs:
             bun --no-env-file run --cwd packages/studio "$task"
           done
           bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
-  multiplayer-types:
+      - name: Capture official declaration regeneration
+        run: |
+          mkdir -p .cache/c29-pro-declarations
+          git diff --binary -- packages/studio/src/modes/pro/runtimeDeclarations.generated.json > .cache/c29-pro-declarations/refinement.patch
+          sha256sum .cache/c29-pro-declarations/refinement.patch > .cache/c29-pro-declarations/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c29-official-pro-declarations
+          path: .cache/c29-pro-declarations
+          include-hidden-files: true
+          if-no-files-found: error
+  types:
+    name: global-types-${{ matrix.shard }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
+      TYPECHECK_SHARDS: '4'
+      TYPECHECK_SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -67,12 +86,12 @@ jobs:
             docs/qa
             docs/superpowers
             docs/continuity
-            docs/familias-e-escolas
-            docs/implantacao
             docs/aulas-interativas
             docs/aulas-interativas-legado
             docs/aulas-interativas-tecnico
             docs/desafios-do-jogo
+            docs/familias-e-escolas
+            docs/implantacao
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.11
@@ -80,4 +99,4 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
-      - run: bun --no-env-file run --cwd packages/multiplayer typecheck
+      - run: bun --no-env-file scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
