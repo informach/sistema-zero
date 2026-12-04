@@ -11,7 +11,7 @@ import {
 } from '@sistemazero/core/studio/python-mission-observation'
 import { executionKeyEvent, readExecutionKey } from '../../studentTests/keyEvent'
 import type { StudioRuntimeImage } from '../types'
-import { pythonCanvasExtension } from './canvasExtension'
+import { type PythonCanvasExtension, pythonCanvasExtension } from './canvasExtension'
 import { createFramePause } from './framePause'
 import {
   isPythonChallenge,
@@ -22,6 +22,10 @@ import {
   samePythonExecutionIdentity,
 } from './frameProtocol'
 import { createPgzeroAudioQueue } from './pgzero/audioQueue'
+import {
+  type PgzeroPresentationInput,
+  readPgzeroPresentationBatch,
+} from './pgzero/presentationProtocol'
 import type { PgzeroAudioCommand } from './pgzero/protocol'
 import type { PgzeroRenderer } from './pgzero/renderer'
 import { isPintaTextureRequest } from './pintaRegionProtocol'
@@ -72,6 +76,8 @@ async function initialize(event: MessageEvent<unknown>) {
   let supervisor: ReturnType<typeof createPythonWorkerSupervisor> | undefined
   let bootstrap: ReturnType<typeof createProtectedPythonWorker> | undefined
   let renderer: TurtleRenderer | PgzeroRenderer | RaylibRenderer | undefined
+  /** O motor de canvas desta execução (o canal da partida vale só para o motor dele). */
+  let canvasEngine: PythonCanvasExtension | undefined
   let rendererReady = false
   let workerReady = false
   let prepared = false
@@ -114,6 +120,7 @@ async function initialize(event: MessageEvent<unknown>) {
         }
       | { type: 'pause'; held: boolean; frame: number }
       | { type: 'turtle-presentation-key'; key: string; down: boolean }
+      | { type: 'pgzero-presentation-input'; input: PgzeroPresentationInput }
       | {
           type: 'ack'
           commandId: number
@@ -310,11 +317,23 @@ async function initialize(event: MessageEvent<unknown>) {
       } else if (command.type === 'turtle-presentation') {
         // A partida compartilhada (MP-39): o lote é validado de novo aqui e vai direto à camada
         // do renderizador, no ciclo principal do quadro. O Python não recebe nada dele.
-        if (!renderer || !('presentation' in renderer))
+        // O motor decide, não a forma do renderizador: o Pygame Zero também tem uma camada.
+        if (canvasEngine !== 'python-turtle' || !renderer || !('presentation' in renderer))
           throw new Error('A partida compartilhada exige o Turtle.')
-        renderer.presentation.apply(
-          readTurtlePresentationBatch('batch' in command ? command.batch : undefined),
-        )
+        const layer = renderer.presentation
+        if (!layer || !('subscribeKeys' in layer))
+          throw new Error('A partida compartilhada exige o Turtle.')
+        layer.apply(readTurtlePresentationBatch('batch' in command ? command.batch : undefined))
+      } else if (command.type === 'pgzero-presentation') {
+        // A partida compartilhada no Pygame Zero (MP-40), validada de novo aqui e aplicada na
+        // camada própria do renderizador. O Python não recebe nada dela.
+        const layer =
+          canvasEngine === 'python-pgzero' && renderer && 'presentation' in renderer
+            ? renderer.presentation
+            : undefined
+        if (!layer || !('subscribeInput' in layer))
+          throw new Error('A partida compartilhada exige o Pygame Zero.')
+        layer.apply(readPgzeroPresentationBatch('batch' in command ? command.batch : undefined))
       } else if (command.type === 'key' && 'down' in command && typeof command.down === 'boolean') {
         // A tecla do teste chega como a do teclado: no desenho (o Turtle escuta nele) e, subindo,
         // na janela (Pygame Zero, pygame-ce e Raylib). Sem desenho, na janela.
@@ -437,6 +456,7 @@ async function initialize(event: MessageEvent<unknown>) {
     )
       throw new Error('O snapshot pertence a outra execução.')
     const canvas = pythonCanvasExtension(snapshot.configuration.extensions)
+    canvasEngine = canvas
     const pintaRegional = canvas === 'python-pgzero' || canvas === 'python-raylib-2d'
     pausable = canvas !== undefined
     pauseOnAnyReply = canvas === 'python-turtle'
@@ -480,10 +500,12 @@ async function initialize(event: MessageEvent<unknown>) {
       )
         .then((module: typeof import('./pgzero/renderer')) => {
           if (closed) return
-          renderer = module.createPgzeroRenderer(document.body, {
+          const pgzero = module.createPgzeroRenderer(document.body, {
             focus,
             name: canvas === 'python-pygame' ? 'Pygame-ce' : 'Pygame Zero',
             pintaRegional,
+            // A camada da partida só no Pygame Zero (o pygame-ce usa o mesmo renderizador).
+            ...(canvas === 'python-pgzero' ? { presentation: true as const } : {}),
             ...('mission' in value && value.mission === true ? { mission: true as const } : {}),
             onAudio: pgzeroAudio,
             takeEndedVoices: (limit) => audio.takeEnded(limit),
@@ -491,6 +513,11 @@ async function initialize(event: MessageEvent<unknown>) {
               if (document.title !== title) document.title = title
             },
           })
+          renderer = pgzero
+          // A entrada da partida volta ao anfitrião; a camada só a solta com a camada viva.
+          pgzero.presentation?.subscribeInput((input) =>
+            send({ type: 'pgzero-presentation-input', input }),
+          )
           ready()
         })
         .catch(rendererFailed)

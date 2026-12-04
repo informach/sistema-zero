@@ -32,6 +32,11 @@ import {
   type PythonRuntimePayload,
   samePythonExecutionIdentity,
 } from './frameProtocol'
+import {
+  type PgzeroPresentationBatch,
+  type PgzeroPresentationInput,
+  readPgzeroPresentationBatch,
+} from './pgzero/presentationProtocol'
 import { supportsPythonPintaScenes } from './pintaScenesContract'
 import type { PythonExecutionSnapshot } from './protocol'
 import type { PythonSavedFileChange } from './savedFiles'
@@ -69,6 +74,28 @@ export function pythonTurtlePresentation(
   session: StudioRuntimeSession,
 ): PythonTurtlePresentationPort | null {
   return turtlePresentationPorts.get(session) ?? null
+}
+
+/**
+ * A porta da partida compartilhada de uma execução Pygame Zero (MP-40): o anfitrião manda lotes da
+ * camada e recebe as teclas e o toque da partida. Vale só para esta execução; parar, falhar ou
+ * descartar a fecha, e depois disso nada mais é enviado nem avisado.
+ */
+export interface PythonPgzeroPresentationPort {
+  readonly identity: StudioExecutionIdentity
+  /** Valida e manda um lote; resolve quando o quadro confirma. */
+  apply(batch: PgzeroPresentationBatch): Promise<void>
+  subscribeInput(listener: (input: PgzeroPresentationInput) => void): () => void
+  /** A execução ainda aceita lotes (preparada e não encerrada). */
+  readonly open: boolean
+}
+const pgzeroPresentationPorts = new WeakMap<StudioRuntimeSession, PythonPgzeroPresentationPort>()
+
+/** A porta da partida de uma sessão Python com Pygame Zero; `null` para os outros motores. */
+export function pythonPgzeroPresentation(
+  session: StudioRuntimeSession,
+): PythonPgzeroPresentationPort | null {
+  return pgzeroPresentationPorts.get(session) ?? null
 }
 
 /** One host-owned iframe and one disposable execution generation. */
@@ -172,6 +199,9 @@ export function preparePythonFrameSession(options: {
   const turtle =
     pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-turtle'
   const presentationKeys = new Set<(key: string, down: boolean) => void>()
+  const pgzero =
+    pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-pgzero'
+  const presentationInputs = new Set<(input: PgzeroPresentationInput) => void>()
   let activityControlsApplied = false
   let activityControlsInFlight = false
   let pendingActivity:
@@ -232,6 +262,7 @@ export function preparePythonFrameSession(options: {
       audio?.dispose()
       pendingAudio = undefined
       presentationKeys.clear()
+      presentationInputs.clear()
       clearTimeout(preparationTimer)
       window.removeEventListener('message', initialize)
       signal.removeEventListener('abort', aborted)
@@ -355,6 +386,20 @@ export function preparePythonFrameSession(options: {
         for (const listener of [...presentationKeys]) {
           try {
             listener(message.key, message.down)
+          } catch (error) {
+            reportError(error)
+          }
+        }
+        return
+      }
+      if (message.type === 'pgzero-presentation-input') {
+        if (!pgzero || !prepared) {
+          fail('Entrada da partida fora da execução Pygame Zero.')
+          return
+        }
+        for (const listener of [...presentationInputs]) {
+          try {
+            listener(message.input)
           } catch (error) {
             reportError(error)
           }
@@ -790,6 +835,25 @@ export function preparePythonFrameSession(options: {
           presentationKeys.add(listener)
           return () => {
             presentationKeys.delete(listener)
+          }
+        },
+      })
+    if (pgzero)
+      pgzeroPresentationPorts.set(session, {
+        identity,
+        get open() {
+          return active && prepared && !closed
+        },
+        async apply(batch) {
+          if (!active || !prepared || closed)
+            throw new Error('Esta execução Pygame Zero não recebe mais a partida.')
+          await send({ type: 'pgzero-presentation', batch: readPgzeroPresentationBatch(batch) })
+        },
+        subscribeInput(listener) {
+          if (!active || closed) return () => {}
+          presentationInputs.add(listener)
+          return () => {
+            presentationInputs.delete(listener)
           }
         },
       })
