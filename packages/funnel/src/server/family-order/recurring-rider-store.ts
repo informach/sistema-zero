@@ -1,5 +1,8 @@
 import type { FamilyRecurringRiderView } from '@sistemazero/core/commerce/family-order'
-import type { PurchasedOfferSnapshotV2 } from '@sistemazero/core/family-commerce'
+import {
+  isFamilyBaseDelivery,
+  type PurchasedOfferSnapshotV2,
+} from '@sistemazero/core/family-commerce'
 import { and, asc, eq, inArray, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import type { Database } from '../../db/client'
 import {
@@ -50,6 +53,16 @@ function cotermExtra(component: PurchasedOfferSnapshotV2['components'][number]) 
   )
 }
 
+/** Extra mensal comprada junto à base: já integra a cobrança aceita, sem RPC de entrada. */
+function initialMonthlyExtra(component: PurchasedOfferSnapshotV2['components'][number]) {
+  return (
+    component.delivery.kind === 'family_profile_extension' &&
+    component.delivery.parent.kind === 'purchase_component' &&
+    component.duration.kind === 'billing_cycle' &&
+    component.duration.intervalMonths === 1
+  )
+}
+
 /** Fim do período já entregue de um componente (a maior vigência das gerações concluídas). */
 function coveredUntil(
   operations: readonly Pick<OperationRow, 'componentId' | 'state' | 'period'>[],
@@ -64,10 +77,10 @@ function coveredUntil(
 }
 
 /**
- * Sob a trava do pedido (dentro do `settle`): cria a linha da extra coterminal entregue cuja base
- * é a assinatura MENSAL de outro pedido da família. A base é achada pela entrega concluída da
- * geração 1 com a fonte que a extra cita (`licenseId`); base de 12 meses, mês zerado pelo crédito
- * ou sem assinatura paga não têm mensalidade para acompanhar (a extra termina com o período).
+ * Sob a trava do pedido (`settle`): a extra mensal inicial já entra ativa pela cobrança e ciclo
+ * entregues do mesmo pedido. A coterminal de outro pedido entra pela fila, depois de localizar
+ * a base mensal pela fonte entregue (`licenseId`). Base anual/mês de crédito/sem assinatura
+ * paga não cria linha de renovação: a extra conserva somente seu período pago.
  */
 export async function ensureRecurringRiders(
   tx: Tx,
@@ -80,7 +93,7 @@ export async function ensureRecurringRiders(
 ): Promise<void> {
   const extras = input.snapshot.components.filter(
     (component) =>
-      cotermExtra(component) &&
+      (cotermExtra(component) || initialMonthlyExtra(component)) &&
       input.operations.some(
         (item) =>
           item.componentId === component.id && item.generation === 1 && item.state === 'completed',
@@ -93,6 +106,81 @@ export async function ensureRecurringRiders(
     .where(eq(recurringRiders.orderId, input.order.id))
   for (const extra of extras) {
     if (known.some((row) => row.componentId === extra.id)) continue
+    if (initialMonthlyExtra(extra)) {
+      if (
+        extra.delivery.kind !== 'family_profile_extension' ||
+        extra.delivery.parent.kind !== 'purchase_component'
+      )
+        continue
+      const baseId = extra.delivery.parent.componentId
+      const base = input.snapshot.components.find((item) => item.id === baseId)
+      const delivered = input.operations.find(
+        (item) =>
+          item.componentId === extra.id && item.generation === 1 && item.state === 'completed',
+      )
+      if (
+        !base ||
+        !isFamilyBaseDelivery(base.delivery) ||
+        base.duration.kind !== 'billing_cycle' ||
+        base.duration.intervalMonths !== 1 ||
+        !delivered?.cyclePaymentId ||
+        !input.operations.some(
+          (item) =>
+            item.componentId === baseId &&
+            item.generation === 1 &&
+            item.state === 'completed' &&
+            item.cyclePaymentId === delivered.cyclePaymentId,
+        )
+      )
+        continue
+      const [charge] = await tx
+        .select()
+        .from(orderCharges)
+        .where(
+          and(
+            eq(orderCharges.orderId, input.order.id),
+            eq(orderCharges.kind, 'subscription'),
+            eq(orderCharges.state, 'paid'),
+            isNotNull(orderCharges.subscriptionId),
+            sql`${orderCharges.componentIds} @> ${JSON.stringify([baseId, extra.id])}::jsonb`,
+          ),
+        )
+      if (!charge) continue
+      const [cycle] = await tx
+        .select()
+        .from(orderCycles)
+        .where(
+          and(
+            eq(orderCycles.chargeId, charge.id),
+            eq(orderCycles.paymentId, delivered.cyclePaymentId),
+            eq(orderCycles.state, 'verified'),
+          ),
+        )
+      if (
+        !delivered.period ||
+        !cycle?.period ||
+        cycle.period.startsAt !== delivered.period.startsAt ||
+        cycle.period.endsAt !== delivered.period.endsAt
+      )
+        continue
+      await tx
+        .insert(recurringRiders)
+        .values({
+          orderId: input.order.id,
+          componentId: extra.id,
+          familyId: input.order.familyId,
+          baseOrderId: input.order.id,
+          baseComponentId: baseId,
+          baseChargeId: charge.id,
+          monthlyCents: extra.grossCents,
+          state: 'active',
+          joinedAt: cycle.paidAt,
+          createdAt: input.now,
+          updatedAt: input.now,
+        })
+        .onConflictDoNothing()
+      continue
+    }
     if (
       extra.delivery.kind !== 'family_profile_extension' ||
       extra.delivery.parent.kind !== 'existing_family_license'
@@ -514,8 +602,44 @@ export function createRecurringRiderStore(db: Database): RecurringRiderStore {
           const inside = siblings.filter(
             (item) => item.state === 'active' || item.state === 'leaving',
           )
-          const previousCents =
-            charge.amountCents + inside.reduce((sum, item) => sum + item.monthlyCents, 0)
+          // A cobrança original já contém as extras iniciais. Retire-as antes de somar as
+          // linhas ainda ativas, incluindo as coterminais adicionadas em compras posteriores.
+          const [baseOrder] = await tx
+            .select()
+            .from(familyOrders)
+            .where(eq(familyOrders.id, charge.orderId))
+          const source = baseOrder ? readOrderSnapshot(baseOrder) : null
+          if (!source?.ok)
+            throw new FamilyOrderInventoryUnavailableError(
+              'A cobrança da base e suas extras iniciais precisam de conferência.',
+            )
+          const initial = source.snapshot.components.filter(
+            (item) =>
+              initialMonthlyExtra(item) &&
+              item.delivery.kind === 'family_profile_extension' &&
+              item.delivery.parent.kind === 'purchase_component' &&
+              item.delivery.parent.componentId === rider.baseComponentId &&
+              charge.componentIds.includes(item.id),
+          )
+          const baseCents =
+            charge.amountCents - initial.reduce((sum, item) => sum + item.grossCents, 0)
+          if (
+            baseCents <= 0 ||
+            initial.some(
+              (item) =>
+                item.netCents !== item.grossCents ||
+                !siblings.some(
+                  (row) =>
+                    row.orderId === charge.orderId &&
+                    row.componentId === item.id &&
+                    row.monthlyCents === item.grossCents,
+                ),
+            )
+          )
+            throw new FamilyOrderInventoryUnavailableError(
+              'A cobrança da base e suas extras iniciais precisam de conferência.',
+            )
+          const previousCents = baseCents + inside.reduce((sum, item) => sum + item.monthlyCents, 0)
           const direction = rider.state === 'joining' ? 'join' : 'leave'
           const amountCents =
             direction === 'join'

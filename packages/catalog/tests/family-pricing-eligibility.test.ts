@@ -323,10 +323,12 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     // Mensal: faltam 10 dos 30 dias do ciclo; R$ 49,90 × 10/30 = R$ 16,63.
     const monthly = withBase('subscription', '2026-11-11T03:00:00.000Z', '2026-12-11T03:00:00.000Z')
     expect(quote([['perfil-extra-mensal-v2', 1]], monthly).snapshot.saleTotalCents).toBe(1663)
-    expect(quote([['perfil-extra-mensal-v2', 2]], monthly).snapshot.lines[0]).toMatchObject({
-      grossCents: 9980,
-      netCents: 3327,
-    })
+    const two = quote([['perfil-extra-mensal-v2', 2]], monthly)
+    expect(two.snapshot.lines).toHaveLength(2)
+    for (const line of two.snapshot.lines)
+      expect(line).toMatchObject({ grossCents: 4990, netCents: 1663, billableQuantity: 1 })
+    // Cada criança tem sua própria contratação/arredondamento (não o antigo agregado 3327).
+    expect(two.snapshot.saleTotalCents).toBe(3326)
   })
 
   test('criança extra numa base vigente: forma de pagamento, teto e base encerrada', () => {

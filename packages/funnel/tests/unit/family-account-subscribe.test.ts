@@ -63,6 +63,7 @@ function setup(
         asked.push(['buyerFamily', id])
         return {
           familyId,
+          remainingMs: () => 2000,
           assertCurrent() {
             if (options.stale) throw new FamilyOrderConflictError('A família mudou.')
           },
@@ -135,6 +136,25 @@ function setup(
 }
 
 describe('assinatura pela conta: cotação do pacote', () => {
+  for (const extras of [2, 3]) {
+    test(`FAM51: assinatura apresenta ${extras} extras unitários mantendo uma seleção por oferta`, async () => {
+      const { asked, subscribe } = setup({
+        quote: familyQuote([ANNUAL_PLAN, ...Array.from({ length: extras }, () => ANNUAL_EXTRA)]),
+      })
+      const view = await subscribe.quoteForAccount(accountId, { plano: 'anual', extras })
+      expect(FamilyAccountSubscribeQuoteViewSchema.parse(view).components).toHaveLength(1 + extras)
+      expect(view.components.every((item) => item.quantity === 1)).toBe(true)
+      expect(asked.find((item) => Array.isArray(item) && item[0] === 'quote')).toEqual([
+        'quote',
+        [
+          { offerId: baseOffer, quantity: 1 },
+          { offerId: extraOffer, quantity: extras },
+        ],
+        coverage,
+      ])
+    })
+  }
+
   test('12 meses com uma extra: códigos do pacote, família do Auth e a vista do contrato', async () => {
     const { asked, subscribe } = setup()
     const view = await subscribe.quoteForAccount(accountId, { plano: 'anual', extras: 1 })

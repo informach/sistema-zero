@@ -115,6 +115,13 @@ export function buildFamilyOrder(
       : null
   })()
   const components: PurchasedOfferComponent[] = quote.components.map((item) => {
+    if (
+      item.unit === 'additional_profile' &&
+      (item.quantity !== 1 || item.benefits.additionalProfileCapacity !== 1)
+    )
+      throw new FamilyOrderValidationError(
+        'Cada criança extra exige um componente individual; solicite uma nova cotação.',
+      )
     const line = lines.get(item.componentId)
     const accepted = acceptances.get(item.componentId)
     if (!line) throw new FamilyOrderValidationError('Componente sem linha cotada.')

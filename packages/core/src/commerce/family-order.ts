@@ -540,7 +540,7 @@ export const FamilyAccountSubscribeQuoteViewSchema = z.strictObject({
         componentId: id,
         kind: z.enum(['base', 'extra']),
         description: z.string().min(1).max(500),
-        quantity: z.number().int().min(1).max(FAMILY_EXTRA_PROFILES_MAX),
+        quantity: z.literal(1),
         grossCents: CentsSchema,
         discountCents: CentsSchema,
         netCents: CentsSchema,
@@ -555,7 +555,7 @@ export const FamilyAccountSubscribeQuoteViewSchema = z.strictObject({
       }),
     )
     .min(1)
-    .max(2),
+    .max(1 + FAMILY_EXTRA_PROFILES_MAX),
   totalCents: CentsSchema,
   /** Os meios que servem a TODOS os componentes (a mensal é só cartão). */
   paymentMethods: subscribeMethods,

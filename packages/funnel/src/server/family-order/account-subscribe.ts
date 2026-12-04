@@ -70,7 +70,7 @@ export function createAccountSubscribe(
         const kind =
           component.offerId === baseOffer && component.quantity === 1
             ? 'base'
-            : component.offerId === extraOffer && component.quantity === extras
+            : component.offerId === extraOffer && component.quantity === 1
               ? 'extra'
               : null
         if (!line || !kind)
@@ -79,7 +79,7 @@ export function createAccountSubscribe(
           componentId: component.componentId,
           kind,
           description: component.description,
-          quantity: component.quantity,
+          quantity: 1,
           grossCents: line.grossCents,
           discountCents: line.discountCents,
           netCents: line.netCents,
@@ -94,7 +94,13 @@ export function createAccountSubscribe(
         }
       })
       const base = components.find((component) => component.kind === 'base')
-      if (!base || components.length !== (extraOffer ? 2 : 1))
+      if (
+        !base ||
+        components.length !== 1 + extras ||
+        components.filter((component) => component.kind === 'base').length !== 1 ||
+        components.filter((component) => component.kind === 'extra').length !== extras ||
+        new Set(components.map((component) => component.componentId)).size !== components.length
+      )
         throw new OrderDependencyUnavailableError('catalog', 'Cotação fora do pedido.')
       const paymentMethods = base.paymentMethods.filter((method) =>
         components.every((component) => component.paymentMethods.includes(method)),

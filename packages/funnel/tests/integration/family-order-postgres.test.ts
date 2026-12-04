@@ -1398,7 +1398,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         randomUUID(),
         subscriptionId,
         '2027-01-01T12:05:00.000Z',
-        JANUARY,
+        verifiedPeriod(FIRST_PERIOD.endsAt, '2027-02-01T12:05:00.000Z'),
       )
       now = new Date('2027-01-01T12:06:00.000Z')
       for (let time = 0; time < 3; time++) expect(await ctx.webhook(renewal)).toBe(200)
@@ -1413,8 +1413,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const view = await ctx.status(order.orderId)
       expect(view.state).toBe('fulfilled')
       expect(view.components[0]?.period).toEqual({
-        startsAt: '2027-01-01T12:00:00.000Z',
-        endsAt: '2027-02-01T12:00:00.000Z',
+        startsAt: FIRST_PERIOD.endsAt,
+        endsAt: '2027-02-01T12:05:00.000Z',
       })
       for (const component of view.components)
         expect(ctx.members.versionOf(order.orderId, component.componentId)).toBe(2)
@@ -2913,6 +2913,157 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       },
     }
   }
+
+  for (const extraCount of [2, 3]) {
+    test(`FAM51: ${extraCount} extras mensais iniciais permitem retirar só uma e renovar as demais`, async () => {
+      const ctx = setup([MONTHLY_PLAN, ...Array.from({ length: extraCount }, () => MONTHLY_EXTRA)])
+      const order = await ctx.create()
+      now = new Date('2026-12-01T12:06:00.000Z')
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+      const rows = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.orderId, order.orderId))
+      expect(rows).toHaveLength(extraCount)
+      expect(
+        rows.every(
+          (row) =>
+            row.state === 'active' &&
+            row.monthlyCents === MONTHLY_EXTRA.cents &&
+            row.joinedAt?.toISOString() === PAID_AT,
+        ),
+      ).toBe(true)
+      const [removed] = rows
+      if (!removed) throw new Error('Extra inicial ausente.')
+      const sent: { amountCents: number; key: string }[] = []
+      const total = MONTHLY_PLAN.cents + extraCount * MONTHLY_EXTRA.cents
+      const riders = createRecurringRiders({
+        store: createRecurringRiderStore(db),
+        family: ctx.stages.family,
+        clock: () => now,
+        log: () => {},
+        payments: {
+          async change(subscriptionId, command) {
+            sent.push(command)
+            return {
+              kind: 'receipt',
+              receipt: {
+                subscriptionId,
+                key: command.key,
+                previousCents: total,
+                amountCents: command.amountCents,
+                state: 'confirmed',
+                requestedAt: now.toISOString(),
+                resolvedAt: now.toISOString(),
+                currentCents: command.amountCents,
+              },
+            }
+          },
+        },
+      })
+      const input = { accountId: ctx.accountId, familyId: ctx.stages.familyId }
+      expect((await riders.list(input)).riders).toHaveLength(extraCount)
+      now = new Date('2026-12-02T12:06:00.000Z')
+      expect(
+        await riders.leave({ ...input, orderId: order.orderId, componentId: removed.componentId }),
+      ).toMatchObject({ state: 'leaving', coveredUntil: FIRST_PERIOD.endsAt })
+      expect(await riders.cycle()).toBe(1)
+      expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + (extraCount - 1) * MONTHLY_EXTRA.cents)
+      const after = await db
+        .select()
+        .from(recurringRiders)
+        .where(eq(recurringRiders.orderId, order.orderId))
+      expect(after.find((item) => item.componentId === removed.componentId)?.state).toBe('ended')
+      expect(after.filter((item) => item.state === 'active')).toHaveLength(extraCount - 1)
+      // O pedido pago mantém seu período; o próximo ciclo só renova base e extras ainda dentro.
+      const { subscriptionId } = ctx.payments.subscription()
+      now = new Date('2027-01-01T12:07:00.000Z')
+      const cycle = verifiedPeriod(FIRST_PERIOD.endsAt, '2027-02-01T12:05:00.000Z')
+      const paymentId = randomUUID()
+      expect(
+        await ctx.webhook(
+          paymentEvents.renewalPaid(paymentId, subscriptionId, '2027-01-01T12:06:00.000Z', cycle),
+        ),
+      ).toBe(200)
+      await ctx.cycle()
+      const operations = await operationsOf(order.orderId)
+      expect(operations.filter((item) => item.componentId === removed.componentId)).toHaveLength(1)
+      expect(operations.find((item) => item.componentId === removed.componentId)?.period).toEqual(
+        FIRST_PERIOD,
+      )
+      for (const active of after.filter((item) => item.state === 'active'))
+        expect(
+          operations
+            .filter((item) => item.componentId === active.componentId)
+            .map((item) => item.generation),
+        ).toEqual([1, 2])
+      expect(operations.filter((item) => item.generation === 2)).toHaveLength(extraCount)
+    })
+  }
+
+  test('FAM51: extra coterminal soma ao valor original que já incluía duas extras iniciais', async () => {
+    const ctx = setup([MONTHLY_PLAN, MONTHLY_EXTRA, MONTHLY_EXTRA])
+    const original = await ctx.create()
+    now = new Date('2026-12-01T12:06:00.000Z')
+    expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+    const [baseOperation] = await operationsOf(original.orderId)
+    const base = (await ctx.status(original.orderId)).components.find(
+      (item) => item.description === MONTHLY_PLAN.description,
+    )
+    const delivered = (await operationsOf(original.orderId)).find(
+      (item) => item.componentId === base?.componentId,
+    )
+    if (!baseOperation || delivered?.receipt?.status !== 'completed')
+      throw new Error('Base não entregue.')
+    ctx.requote(
+      [MONTHLY_EXTRA],
+      () =>
+        cotermQuote({
+          licenseId: delivered.receipt.source.id,
+          licenseVersion: delivered.receipt.source.version,
+          periodStart: QUOTED_AT,
+          periodEnd: FIRST_PERIOD.endsAt,
+        }).quote,
+    )
+    const extra = await ctx.create()
+    const payment = ctx.payments.created.find((item) => item.orderId === extra.orderId)
+    if (!payment) throw new Error('Cobrança da extra ausente.')
+    now = new Date('2026-12-01T12:10:00.000Z')
+    expect(await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, now.toISOString()))).toBe(
+      200,
+    )
+    const sent: { amountCents: number }[] = []
+    const riders = createRecurringRiders({
+      store: createRecurringRiderStore(db),
+      family: ctx.stages.family,
+      clock: () => now,
+      log: () => {},
+      payments: {
+        async change(subscriptionId, command) {
+          sent.push(command)
+          return {
+            kind: 'receipt',
+            receipt: {
+              subscriptionId,
+              key: command.key,
+              previousCents: MONTHLY_PLAN.cents + 2 * MONTHLY_EXTRA.cents,
+              amountCents: command.amountCents,
+              state: 'confirmed',
+              requestedAt: now.toISOString(),
+              resolvedAt: now.toISOString(),
+              currentCents: command.amountCents,
+            },
+          }
+        },
+      },
+    })
+    expect(await riders.cycle()).toBe(1)
+    expect(sent[0]?.amountCents).toBe(MONTHLY_PLAN.cents + 3 * MONTHLY_EXTRA.cents)
+    const listed = await riders.list({ accountId: ctx.accountId, familyId: ctx.stages.familyId })
+    expect(listed.riders).toHaveLength(3)
+    expect(listed.riders.every((item) => item.state === 'active')).toBe(true)
+  })
 
   test('FAM44: histórico encerrado não esconde a extra vigente e período pago continua visível', async () => {
     const family = await riderFamily(1)
