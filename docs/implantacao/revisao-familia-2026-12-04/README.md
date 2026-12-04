@@ -1,0 +1,73 @@
+# Revisão completa da implementação da proposta Família
+
+**Em andamento. Não é aceite de publicação, migração ou produção.**
+
+Pedido da direção em 04/12/2026: revisar e corrigir tudo que entrou na staging referente à nova
+proposta. A revisão cobre implementação, integração, autorização, dados, operação e experiência;
+não transforma módulos futuros não iniciados em entregas concluídas.
+
+## Fonte e composição
+
+- Fonte de produto: `C:/Users/tocha/Downloads/Sistema_Zero_Familia_Proposta_Completa.pdf`, 76 páginas.
+- SHA-256 do PDF: `a4255c02316a4c15d14c7f083cc59158a659c87b1a7e82caf166bb94502061bf`.
+- Fonte editável versionada: [proposta consolidada](../../propostas/sistema-zero-familia-2026-12-03/index.html).
+- Complemento: [decisões técnicas preservadas](../../propostas/sistema-zero-familia-2026-12-03/decisoes-tecnicas-preservadas.md).
+- Snapshot remoto inicial: `f8d3b9bbbfcf95ad07797cb9fb294f28a1187986`.
+- Snapshot local adicional da Jornada: `26aaf211f`, oito commits ainda sem publicação no início
+  da revisão. Sua leitura não autoriza publicar os contratos de banco juntos ou antecipar o
+  estágio seguinte. Consultar [recebimento da Jornada](../escola/recebimento-coordenacao-2026-12-04.md).
+- Worktree da revisão: `D:/sz-familia-proposta-review-20261204`, branch
+  `review/familia-proposta-completa-20261204`. Nenhuma edição na worktree das outras frentes.
+
+O inventário considera as alterações da nova proposta e os consumidores que elas atingem,
+inclusive módulos comuns preexistentes. Renomeações, arquivos gerados e melhorias alheias não
+são confundidos com funcionalidades de produto entregues. Novos avanços remotos serão
+registrados e conferidos antes da integração final.
+
+## Critérios e andamento
+
+| ID da proposta | Regra principal | Página | Revisão |
+| --- | --- | --- | --- |
+| D01 | Duas portas, mesmo produto; interesses sem diagnóstico obrigatório | 9–13, 61 | Em revisão |
+| D02 | Cursos diretos e trilhas por referência; progresso pessoal | 23–24, 33–34 | Em revisão |
+| D03 | Dois adultos e duas crianças, até três extras | 14–18, 48 | Em revisão |
+| D04 | Preços canônicos e mesmos direitos nas duas portas | 45–48 | Em revisão |
+| D05 | Catálogo digital completo e novidades na vigência | 16–19, 34–39 | Em revisão |
+| D06 | Oficinas e serviços por vaga separados | 17–18, 46 | Em revisão |
+| D07 | Avulsos preservados e compra redundante bloqueada | 19, 42–45 | Em revisão |
+| D08 | Bibliotecas: construção significativa, níveis, variantes e mediação | 35–39 | Em revisão |
+| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | Em revisão |
+| D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Em revisão |
+| D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | Achados em confirmação |
+| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | Achados em confirmação |
+| D13 | Apps separados; Jornada e motores comuns; direitos individuais | 6–8, 65–66 | Em revisão; Jornada parcial |
+| D14 | Login adulto e aparelho infantil; entrega segura entre os apps | 16, 63, 65 | Em revisão |
+| D15 | Família sucede comunidade adulta e área parental sem perda | 19–21, 62–63 | Em revisão |
+| D16 | Domínio, recuperação, arquivos e redirecionamentos seguros | 62–63 | Qualificação operacional pendente |
+| D17 | Dúvidas privadas sem promessa individual; suporte e proteção próprios | 24, 39–40 | Em revisão |
+| D18 | Capacidade factual, horas, filas, cobertura e reforço | 54–56, 67 | Em revisão |
+| D19 | Autoria, revisão e continuidade da equipe | 54–56 | Técnica em revisão; acordos humanos fora do código |
+| D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Achados em confirmação |
+| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Em revisão |
+| D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | Achados em confirmação |
+| D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola não iniciada |
+| D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Em revisão |
+| D25 | Bolsas próprias preservadas como expansão, sem simular cobrança | 17, 70 | Em revisão da integração |
+| D26 | Abertura depende de evidências, sem eficácia ou receita presumidas | 64–71 | Sem aceite de abertura |
+
+## Método de correção e validação
+
+1. Conferir requisito, código e consumidores; separar defeito reproduzível de módulo não iniciado.
+2. Registrar causa, efeito observável, severidade e escopo do achado. Os R01–R17 e C01–C13 da
+   [revisão do Admin](../admin-melhoria/revisao-2026-12-04.md) só são reabertos se houver regressão.
+3. Reproduzir cada defeito antes de alterar; corrigir no domínio dono e testar a regressão e os
+   consumidores afetados, sem afrouxar autorização ou afirmar integração por um dublê.
+4. Rodar testes focados em série e usar os gates do repositório para tipos, SQL e navegador.
+   Manter a identidade visual de cada espaço e exercitar os fluxos críticos suportados.
+5. Fazer revisão independente das correções, incorporar avanços remotos e qualificar a composição
+   final. Preservar a ordem das migrations e a execução saudável do CI/deploy.
+6. Entregar os achados corrigidos e suas provas, os limites reais e a matriz atualizada. Não declarar
+   pronta a proposta completa, Escola ou Jornada enquanto seus aceites estiverem abertos.
+
+Sem produção, cobrança, envio real de mensagens ou consulta a dados de clientes nesta revisão.
+Dados sintéticos e bancos locais descartáveis não representam aceite de fornecedores externos.
