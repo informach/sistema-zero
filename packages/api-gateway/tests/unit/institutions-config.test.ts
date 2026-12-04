@@ -985,7 +985,13 @@ describe('Instituições no gateway', () => {
     if (!process.env.INSTITUTIONS_URL) {
       for (const caminho of ['/members/internal/lesson-sets', '/members/internal/lesson-evidence'])
         expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
-      expect(realConfig.routes.some((r) => r.pathPattern.includes('/assignments'))).toBe(false)
+      // Só as tarefas do Escola: o "Passar para" da equipe (`/helpdesk/team/assignments`) é outra coisa.
+      expect(
+        realConfig.routes.some(
+          (r) =>
+            r.pathPattern.startsWith('/institutions/') && r.pathPattern.includes('/assignments'),
+        ),
+      ).toBe(false)
     }
     expect(realConfig.routes.map((r) => r.id)).toEqual(
       expect.arrayContaining(['members-admin-lesson-sets-read', 'members-admin-lesson-sets-write']),
