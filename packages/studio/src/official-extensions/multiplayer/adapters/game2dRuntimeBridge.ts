@@ -129,6 +129,8 @@ export function game2dSpriteAngle(
 }
 
 let bridgeInstances = 0
+const applyMethod = Reflect.apply
+const bindMethod = Function.prototype.bind
 
 /** Converte a posição do kernel para o canto superior esquerdo do sprite, em pixels do palco. */
 export function game2dSpritePosition(
@@ -148,7 +150,26 @@ export function game2dSpritePosition(
 }
 
 export function createGame2dRuntimeBridge(options: Game2dBridgeOptions): Game2dRuntimeHost {
-  const { api, events, descriptor, controls } = options
+  const { events, descriptor, controls } = options
+  // The child may replace SZGame2D methods after bootstrap. Keep only the official methods
+  // captured before its scripts, including creation/removal which expose native references.
+  const capture = <K extends keyof Game2dBridgeApi>(key: K): Game2dBridgeApi[K] =>
+    applyMethod(bindMethod, options.api[key], [options.api])
+  const api: Game2dBridgeApi = {
+    createSprite: capture('createSprite'),
+    destroySprite: capture('destroySprite'),
+    setPosition: capture('setPosition'),
+    setOpacity: capture('setOpacity'),
+    drawSprite: capture('drawSprite'),
+    gameLoop: capture('gameLoop'),
+    restart: capture('restart'),
+    stageWidth: capture('stageWidth'),
+    stageHeight: capture('stageHeight'),
+    blink: capture('blink'),
+    createTextSprite: capture('createTextSprite'),
+    setSpriteText: capture('setSpriteText'),
+    setTextStyle: capture('setTextStyle'),
+  }
   if (descriptor.engineId !== 'game-2d' || descriptor.dimension !== '2d')
     throw new PresentationError('ENGINE_MISMATCH', 'A ponte do Jogo 2D só apresenta regras 2D.')
   let generation = 1

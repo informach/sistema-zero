@@ -37,6 +37,30 @@ function runtime(optIn = true) {
 }
 
 describe('private native presentation of game-2d', () => {
+  test('closing a native binding notifies its owner once, after releasing pose and camera', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      const sprite=SZGame2D.createSprite({x:1,y:2});let notices=0;let restored=false;
+      let binding=nativeHost.bind(sprite,()=>{ notices++;sprite.x=91;restored=sprite.x===91;binding.release(); });
+      nativeHost.follow(binding);binding.retire();binding.release();binding.retire();
+      return JSON.stringify([notices,restored]);
+    })()`),
+    ).toBe('[1,true]')
+  })
+
+  test('execution reset refuses every old native sprite even without an authored start handler', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      const bound=SZGame2D.createSprite(), unbound=SZGame2D.createSprite();let notices=0;
+      const binding=nativeHost.bind(bound,()=>{notices++});nativeHost.reset();
+      let denied=0;for(const sprite of [bound,unbound])try{nativeHost.bind(sprite)}catch{denied++}
+      const current=SZGame2D.createSprite();nativeHost.bind(current).release();
+      return JSON.stringify([notices,denied]);
+    })()`),
+    ).toBe('[1,2]')
+  })
   test('is delivered once to the bootstrap, without adding an authored API', () => {
     const { run } = runtime()
     expect(run(`registrations`)).toBe(1)
