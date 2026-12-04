@@ -30,6 +30,7 @@ import { businessAudienceWhere } from './business-audience'
 import type { Database } from './db'
 import { rowToSnapshot } from './payment.repository'
 import { outbox, payments, toDomainPaymentStatus, webhookDeliveries } from './schema'
+import { assertRefundProjectionValid, settledRefundsSql } from './settled-refunds.sql'
 
 /** Fuso do RELATÓRIO: os buckets diários usam o dia civil brasileiro (os
  *  timestamptz são UTC no banco — truncar cru deslocaria vendas da noite). */
@@ -80,7 +81,7 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
     if (range.to) conds.push(lte(payments.createdAt, range.to))
     const where = conds.length ? and(...conds) : undefined
 
-    const [byStatusRows, byMethodRows] = await Promise.all([
+    const [byStatusRows, byMethodRows, refundRows] = await Promise.all([
       this.db
         .select({
           status: payments.status,
@@ -99,7 +100,14 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
         .from(payments)
         .where(where)
         .groupBy(payments.method),
+      // Coorte por created_at; a série diária abaixo mede eventos de caixa na janela.
+      this.db.execute<{ total: string; invalid: boolean }>(sql`
+        select coalesce(sum(refunds.settled),0)::text as total,
+          coalesce(bool_or(not refunds.valid),false) as invalid
+        from ${payments} cross join lateral ${settledRefundsSql(sql`${payments}`)} refunds
+        where ${where ?? sql`true`}`),
     ])
+    assertRefundProjectionValid(refundRows[0]?.invalid)
 
     const byStatus: PaymentStatusBucket[] = byStatusRows.map((r) => ({
       status: toDomainPaymentStatus(r.status),
@@ -112,13 +120,12 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
       amountInCents: r.sum,
     }))
     const paid = byStatus.find((b) => b.status === 'PAID')
-    const refunded = byStatus.find((b) => b.status === 'REFUNDED')
 
     return {
       totalCount: byStatus.reduce((acc, b) => acc + b.count, 0),
       paidCount: paid?.count ?? 0,
       paidAmountInCents: paid?.amountInCents ?? '0',
-      refundedAmountInCents: refunded?.amountInCents ?? '0',
+      refundedAmountInCents: refundRows[0]?.total ?? '0',
       byStatus,
       byMethod,
     }
@@ -128,8 +135,9 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
    * Série diária p/ o painel "Gestão de vendas". Três agregações por dia civil
    * em `REPORT_TZ`: transações (criadas), recebido (confirmados por `paid_at` —
    * inclui linhas hoje REFUNDED, pois o dinheiro ENTROU naquele dia) e estornos
-   * (REFUNDED pelo dia do estorno: `metadata.refundedAt`, fallback `updated_at`,
-   * já que REFUNDED é estado terminal). Líquido = recebido − estornado.
+   * por evento liquidado: parcial em completedAt, integral só o restante não devolvido.
+   * Integral nativo usa refundOperation.completedAt; legado conserva refundedAt/updatedAt.
+   * A janela mede caixa, independente da coorte created_at. Líquido = recebido − devolvido.
    */
   async statsDaily(range: PaymentDailyRange): Promise<PaymentDailyStats> {
     const audience = businessAudienceWhere(payments.reportingAudience, range.audience)
@@ -143,8 +151,6 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
     const tz = sql.raw(`'${REPORT_TZ}'`)
     const createdDay = sql<string>`((${payments.createdAt} AT TIME ZONE ${tz})::date)::text`
     const paidDay = sql<string>`((${payments.paidAt} AT TIME ZONE ${tz})::date)::text`
-    const refundInstant = sql`coalesce((${payments.metadata} ->> 'refundedAt')::timestamptz, ${payments.updatedAt})`
-    const refundDay = sql<string>`((${refundInstant} AT TIME ZONE ${tz})::date)::text`
     const amountSum = sql<string>`coalesce(sum(${payments.amountInCents}), 0)::text`
 
     const [createdRows, paidRows, refundedRows] = await Promise.all([
@@ -173,23 +179,18 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
           ),
         )
         .groupBy(paidDay),
-      this.db
-        .select({ day: refundDay, c: count(), sum: amountSum })
-        .from(payments)
-        .where(
-          and(
-            eq(payments.status, 'REFUNDED'),
-            // ⚠️ Em fragmento `sql` cru o Drizzle NÃO aplica o mapper da coluna:
-            // um Date viraria `toString()` JS (inparseável no PG). Passe ISO.
-            sql`${refundInstant} >= ${range.from.toISOString()}::timestamptz`,
-            sql`${refundInstant} <= ${range.to.toISOString()}::timestamptz`,
-            offerFilter,
-            audience,
-          ),
-        )
-        .groupBy(refundDay),
+      this.db.execute<{ day: string | null; c: number; sum: string; invalid: boolean }>(sql`
+        select ((event.at at time zone ${tz})::date)::text as day,
+          count(distinct ${payments.id})::int as c,coalesce(sum(event.amount),0)::text as sum,
+          coalesce(bool_or(not refunds.valid),false) as invalid
+        from ${payments} cross join lateral ${settledRefundsSql(sql`${payments}`)} refunds
+        left join lateral jsonb_to_recordset(refunds.events) as event(amount bigint,at timestamptz) on true
+        where ${and(offerFilter, audience) ?? sql`true`}
+          and (not refunds.valid or event.at between ${range.from.toISOString()}::timestamptz and ${range.to.toISOString()}::timestamptz)
+        group by day`),
     ])
 
+    for (const row of refundedRows) assertRefundProjectionValid(row.invalid)
     const buckets = new Map<string, PaymentDailyBucket>()
     const bucket = (day: string): PaymentDailyBucket => {
       let b = buckets.get(day)
@@ -209,6 +210,7 @@ export class DrizzlePaymentAdminReadRepository implements PaymentAdminReadReposi
     for (const r of createdRows) bucket(r.day).transactions = r.c
     for (const r of paidRows) bucket(r.day).grossAmountInCents = r.sum
     for (const r of refundedRows) {
+      if (r.day === null) throw new Error('Data da devolução indisponível.')
       const b = bucket(r.day)
       b.cancellations = r.c
       b.refundedAmountInCents = r.sum
