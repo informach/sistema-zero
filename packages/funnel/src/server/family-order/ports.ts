@@ -26,6 +26,7 @@ import type {
   PricingQuoteSnapshot,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 
 /** Dependência de outra etapa ou serviço: o pedido para sem simular autorização nem catálogo. */
 export class OrderDependencyUnavailableError extends Error {
@@ -257,19 +258,24 @@ export interface CourseCreditFacts {
 export type CourseCreditAuthorization = CourseCreditAuthorizationFact &
   Readonly<{ id: string; grantedAt: string }>
 export interface CourseCreditAuthorizations {
+  /** A porta JWT da conta sempre fornece a capacidade nominal; chamadas internas antigas não a fabricam. */
   /** As vivas desta família para estes pagamentos. */
   live(
     familyId: string,
     paymentIds: readonly string[],
   ): Promise<readonly CourseCreditAuthorization[]>
   /** As vivas dadas por este titular (até 50, as mais novas primeiro). */
-  ofOwner(ownerAccountId: string): Promise<readonly CourseCreditAuthorization[]>
+  ofOwner(
+    ownerAccountId: string,
+    authority?: CurrentFamilyAccountAuthority,
+  ): Promise<readonly CourseCreditAuthorization[]>
   /**
    * Dá (ou troca o adulto de) a autorização viva da família para o curso. Repetir com o mesmo
    * adulto devolve a mesma (`created: false`). Viva de outro titular → `FamilyOrderConflictError`.
    */
   grant(
     input: CourseCreditAuthorizationFact & Readonly<{ now: Date }>,
+    authority?: CurrentFamilyAccountAuthority,
   ): Promise<Readonly<{ authorization: CourseCreditAuthorization; created: boolean }>>
   /** Revoga a viva do titular; `false` quando não havia. */
   revoke(
@@ -279,6 +285,7 @@ export interface CourseCreditAuthorizations {
       ownerAccountId: string
       now: Date
     }>,
+    authority?: CurrentFamilyAccountAuthority,
   ): Promise<boolean>
 }
 export interface MembersDelivery {

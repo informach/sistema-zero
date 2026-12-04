@@ -1,4 +1,5 @@
 import { FAMILY_COMMERCE_AUTHORITY_WINDOW_MS } from '@sistemazero/core/family-identity'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 import {
   type FamilyAuthority,
   FamilyOrderNotFoundError,
@@ -14,6 +15,7 @@ export class CurrentRiderFamilyAuthority {
     private readonly startedAt: number,
     private readonly startedMono: number,
     private readonly clock: () => Date,
+    private readonly account?: CurrentFamilyAccountAuthority,
   ) {}
 
   static async capture(
@@ -21,22 +23,27 @@ export class CurrentRiderFamilyAuthority {
     accountId: string,
     clock: () => Date,
     familyId?: string,
+    account?: CurrentFamilyAccountAuthority,
   ): Promise<CurrentRiderFamilyAuthority> {
+    account?.assertAccount(accountId)
     const startedAt = clock().getTime(),
       startedMono = performance.now()
     const proof = await source.buyerFamily(accountId, familyId)
+    account?.assertAccount(accountId)
     const authority = new CurrentRiderFamilyAuthority(
       proof.familyId,
       proof,
       startedAt,
       startedMono,
       clock,
+      account,
     )
     authority.assertFor(familyId ?? proof.familyId)
     return authority
   }
 
   assertFor(familyId: string): void {
+    this.account?.assertCurrent()
     if (familyId !== this.familyId) throw new FamilyOrderNotFoundError('Família não encontrada.')
     const wall = this.clock().getTime() - this.startedAt
     const mono = performance.now() - this.startedMono
@@ -75,6 +82,7 @@ export class CurrentRiderFamilyAuthority {
       1,
       Math.floor(
         Math.min(
+          this.account?.remainingMs() ?? Number.POSITIVE_INFINITY,
           sourceRemaining,
           FAMILY_COMMERCE_AUTHORITY_WINDOW_MS -
             Math.max(this.clock().getTime() - this.startedAt, performance.now() - this.startedMono),

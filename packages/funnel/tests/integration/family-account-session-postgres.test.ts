@@ -1,0 +1,253 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { createApplication } from '../../../api-gateway/src/composition-root'
+import { earlyExitAuthorityGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/early-exit-authority-routes'
+import { loadEnv } from '../../../api-gateway/src/infrastructure/config/env'
+import { familyAccountGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/family-account-routes'
+import { earlyExitAuthServer } from '../../../auth/tests/support/early-exit-authority-fixture'
+import { familyShowcaseAuthFixture } from '../../../auth/tests/support/family-showcase-v2-fixture'
+import { createGatewayClient } from '../../src/lib/gateway-client'
+import { gatewayFamilyAccountAuthority } from '../../src/server/family-order/account-authority.gateway'
+import {
+  familyAccountActions,
+  handleFamilyAccountAction,
+} from '../../src/server/family-order/account-http'
+import { createRecurringRiders } from '../../src/server/family-order/recurring-riders'
+
+const base = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
+const TOKEN = 'synthetic-fam49-private-token'
+const SECRET = 'synthetic-fam49-funnel-hmac-32-characters'
+
+/** Auth SQL/login/JWT/OwnRegular e Gateway/Funnel HTTP reais; família e store rider são dublês declarados. */
+describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobrança', () => {
+  let auth: Awaited<ReturnType<typeof familyShowcaseAuthFixture>>
+  beforeAll(async () => {
+    if (!base) throw new Error('URL local ausente')
+    auth = await familyShowcaseAuthFixture(base)
+  }, 120000)
+  afterAll(async () => auth?.close(), 30000)
+
+  for (const denied of ['revoked_sid', 'suspended_account'] as const) {
+    test(`JWT assinado ainda recente não permite lista/retirada após ${denied}`, async () => {
+      const actor = await auth.session(),
+        familyId = randomUUID(),
+        orderId = randomUUID(),
+        componentId = randomUUID()
+      const counters = { buyerFamily: 0, list: 0, leave: 0, credits: 0, grant: 0, revoke: 0 }
+      const riders = createRecurringRiders({
+        family: {
+          async buyerFamily(accountId) {
+            expect(accountId).toBe(actor.userId)
+            counters.buyerFamily++
+            // Dublê explícito: fato familiar positivo; não pretende qualificar o SID.
+            return { familyId, assertCurrent() {}, remainingMs: () => 2000 }
+          },
+        },
+        store: {
+          claim: async () => [],
+          prepare: async () => null,
+          resolve: async () => {},
+          async list() {
+            counters.list++
+            return []
+          },
+          async requestLeave() {
+            counters.leave++
+            return {
+              orderId,
+              componentId,
+              state: 'leaving',
+              monthlyCents: 1000,
+              coveredUntil: null,
+              joinedAt: null,
+              leftAt: null,
+              leaveRequestedAt: new Date().toISOString(),
+            }
+          },
+        },
+        payments: {
+          async change() {
+            throw new Error('Payments não deve ser chamado')
+          },
+        },
+        clock: () => new Date(),
+        log: () => {},
+      })
+      const authServer = earlyExitAuthServer(auth.connection, () => new Date(), TOKEN)
+      let authStopped = false
+      const creditView = { otherAdult: true, courses: [] }
+      // Dublê de aplicação do benefício, não pagamento ou autorização financeira real.
+      const actions = familyAccountActions({
+        riders,
+        courseCredit: {
+          async listForAccount() {
+            counters.credits++
+            return creditView
+          },
+          async authorizeForAccount() {
+            counters.grant++
+            return creditView
+          },
+          async revokeForAccount() {
+            counters.revoke++
+            return creditView
+          },
+        },
+      })
+      let authority: ReturnType<typeof gatewayFamilyAccountAuthority>
+      const funnelServer = Bun.serve({
+        port: 0,
+        fetch: (request) =>
+          handleFamilyAccountAction(
+            request,
+            new URL(request.url).pathname.split('/').at(-1) ?? '',
+            { internalToken: TOKEN, actions, authority },
+          ),
+      })
+      const gateway = await createApplication(
+        loadEnv({
+          NODE_ENV: 'test',
+          LOG_LEVEL: 'error',
+          TRUST_PROXY: 'true',
+          TRUSTED_PROXY_HOPS: '1',
+          SHUTDOWN_DRAIN_MS: '0',
+          JWT_ISSUER: 'fam05-test',
+          JWT_AUDIENCE: 'fam05-test',
+          JWT_HS256_SECRET: 'segredo-sintetico-fam05-sem-producao',
+        }),
+        {
+          rawConfig: {
+            consumers: [{ id: 'funnel', hmacSecret: SECRET, allowedCidrs: ['203.0.113.0/24'] }],
+            services: {
+              auth: {
+                name: 'auth',
+                upstreamGroups: {
+                  default: [{ id: 'auth', url: `http://127.0.0.1:${authServer.port}` }],
+                },
+                retry: { maxRetries: 0 },
+              },
+              funnel: {
+                name: 'funnel',
+                upstreamGroups: {
+                  default: [{ id: 'funnel', url: `http://127.0.0.1:${funnelServer.port}` }],
+                },
+                retry: { maxRetries: 0 },
+              },
+            },
+            routes: [
+              ...familyAccountGatewayRoutes({ funnelInternalToken: TOKEN }),
+              ...earlyExitAuthorityGatewayRoutes(
+                [{ type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } }],
+                TOKEN,
+              ),
+            ],
+          },
+        },
+      )
+      const server = Bun.serve({ port: 0, fetch: gateway.handle })
+      const gatewayUrl = `http://127.0.0.1:${server.port}`
+      const source = createGatewayClient({
+        baseUrl: gatewayUrl,
+        consumerId: 'funnel',
+        hmacSecret: SECRET,
+        fetchImpl: (input, init) =>
+          fetch(input, {
+            ...init,
+            headers: {
+              ...Object.fromEntries(new Headers(init?.headers)),
+              'x-forwarded-for': '203.0.113.7',
+            },
+          }),
+      })
+      authority = gatewayFamilyAccountAuthority(source)
+      const call = (action: string) =>
+        fetch(`${gatewayUrl}/funnel/internal/family-account/${action}`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${actor.tokens.accessToken}`,
+            'content-type': 'application/json',
+            'x-forwarded-for': '203.0.113.7',
+          },
+          body: JSON.stringify(
+            action === 'recurring-rider-leave'
+              ? { orderId, componentId }
+              : action === 'course-credit-authorize' ||
+                  action === 'course-credit-authorization-revoke'
+                ? { sourcePaymentId: orderId }
+                : {},
+          ),
+        })
+      try {
+        expect((await call('recurring-riders')).status).toBe(200)
+        expect((await call('recurring-rider-leave')).status).toBe(200)
+        for (const action of [
+          'course-credits',
+          'course-credit-authorize',
+          'course-credit-authorization-revoke',
+        ])
+          expect((await call(action)).status).toBe(200)
+        expect(counters).toEqual({
+          buyerFamily: 2,
+          list: 1,
+          leave: 1,
+          credits: 1,
+          grant: 1,
+          revoke: 1,
+        })
+        counters.buyerFamily = counters.list = counters.leave = 0
+        counters.credits = counters.grant = counters.revoke = 0
+        if (denied === 'revoked_sid')
+          await auth.connection
+            .sql`update auth.refresh_token_families set revoked_at=now() where id=${actor.sessionId}`
+        else
+          await auth.connection
+            .sql`update auth.users set status='suspended' where id=${actor.userId}`
+        const witness = await source.postSigned('/auth/internal/own-regular-session', {
+          purpose: 'own_regular_session',
+          actor: { userId: actor.userId, sessionId: actor.sessionId },
+        })
+        expect(witness.status).toBe(200)
+        expect(witness.body).toMatchObject({ state: 'denied' })
+        const statuses = [
+          (await call('recurring-riders')).status,
+          (await call('recurring-rider-leave')).status,
+          (await call('course-credits')).status,
+          (await call('course-credit-authorize')).status,
+          (await call('course-credit-authorization-revoke')).status,
+        ]
+        expect({ statuses, counters }).toEqual({
+          statuses: [401, 401, 401, 401, 401],
+          counters: { buyerFamily: 0, list: 0, leave: 0, credits: 0, grant: 0, revoke: 0 },
+        })
+        authServer.stop(true)
+        authStopped = true
+        for (const action of [
+          'recurring-riders',
+          'recurring-rider-leave',
+          'course-credits',
+          'course-credit-authorize',
+          'course-credit-authorization-revoke',
+        ]) {
+          const unavailable = await call(action)
+          expect(unavailable.status).toBe(503)
+          expect(await unavailable.json()).toMatchObject({
+            error: { code: 'FAMILY_ACCOUNT_AUTHORITY_UNAVAILABLE' },
+          })
+        }
+        expect(counters).toEqual({
+          buyerFamily: 0,
+          list: 0,
+          leave: 0,
+          credits: 0,
+          grant: 0,
+          revoke: 0,
+        })
+      } finally {
+        server.stop(true)
+        funnelServer.stop(true)
+        if (!authStopped) authServer.stop(true)
+        await gateway.stop()
+      }
+    }, 15000)
+  }
+})

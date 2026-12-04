@@ -24,6 +24,7 @@ import {
   riderOutcome,
   riderRetryDelay,
 } from '../../src/server/family-order/recurring-riders'
+import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
 
 const subscriptionId = randomUUID()
 const change: PendingRiderChange = {
@@ -312,7 +313,10 @@ describe('criança extra na mensalidade: listar e retirar', () => {
         log() {},
       })
       const result = await (accountDoor
-        ? riders.listForAccount(accountId)
+        ? riders.listForAccount(
+            accountId,
+            await syntheticFamilyAccountAuthority('recurring-riders', accountId),
+          )
         : riders.list({ accountId, familyId })
       ).then(
         () => null,
@@ -346,10 +350,15 @@ describe('criança extra na mensalidade: listar e retirar', () => {
       clock: () => time,
       log() {},
     })
-    const result = await riders.listForAccount(accountId).then(
-      () => null,
-      (error: unknown) => error,
-    )
+    const result = await riders
+      .listForAccount(
+        accountId,
+        await syntheticFamilyAccountAuthority('recurring-riders', accountId),
+      )
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
     expect(result).toBeInstanceOf(OrderDependencyUnavailableError)
     expect(reads).toBe(0)
   })
@@ -477,11 +486,23 @@ describe('criança extra na mensalidade: a porta da conta (Família)', () => {
       },
     )
     const { riders, asked } = service(store, async () => ok(), { familyId })
-    expect(await riders.listForAccount(accountId)).toEqual({ managesBilling: true, riders: [view] })
-    const left = await riders.leaveForAccount(accountId, {
-      orderId: view.orderId,
-      componentId: view.componentId,
-    })
+    expect(
+      await riders.listForAccount(
+        accountId,
+        await syntheticFamilyAccountAuthority('recurring-riders', accountId),
+      ),
+    ).toEqual({ managesBilling: true, riders: [view] })
+    const left = await riders.leaveForAccount(
+      accountId,
+      {
+        orderId: view.orderId,
+        componentId: view.componentId,
+      },
+      await syntheticFamilyAccountAuthority('recurring-rider-leave', accountId, {
+        orderId: view.orderId,
+        componentId: view.componentId,
+      }),
+    )
     expect(left.state).toBe('leaving')
     expect(requests.map((item) => item.familyId)).toEqual([familyId])
     expect(asked).toEqual([undefined, undefined])
@@ -492,10 +513,12 @@ describe('criança extra na mensalidade: a porta da conta (Família)', () => {
       { orderId: 'x', componentId: view.componentId },
     ])
       expect(
-        await riders.leaveForAccount(accountId, body).then(
-          () => null,
-          (e) => e,
-        ),
+        await syntheticFamilyAccountAuthority('recurring-rider-leave', accountId, body)
+          .then((current) => riders.leaveForAccount(accountId, body, current))
+          .then(
+            () => null,
+            (e) => e,
+          ),
       ).toBeInstanceOf(Error)
     expect(requests).toHaveLength(1)
     expect(asked).toHaveLength(2)
@@ -511,10 +534,22 @@ describe('criança extra na mensalidade: a porta da conta (Família)', () => {
       },
     )
     const { riders } = service(store, async () => ok(), { familyId, none: true })
-    expect(await riders.listForAccount(accountId)).toEqual({ managesBilling: false, riders: [] })
+    expect(
+      await riders.listForAccount(
+        accountId,
+        await syntheticFamilyAccountAuthority('recurring-riders', accountId),
+      ),
+    ).toEqual({ managesBilling: false, riders: [] })
     expect(
       await riders
-        .leaveForAccount(accountId, { orderId: view.orderId, componentId: view.componentId })
+        .leaveForAccount(
+          accountId,
+          { orderId: view.orderId, componentId: view.componentId },
+          await syntheticFamilyAccountAuthority('recurring-rider-leave', accountId, {
+            orderId: view.orderId,
+            componentId: view.componentId,
+          }),
+        )
         .then(
           () => null,
           (e) => e,
@@ -523,10 +558,15 @@ describe('criança extra na mensalidade: a porta da conta (Família)', () => {
     // Autoridade vencida não vira "não cuida": a falha passa.
     const stale = service(store, async () => ok(), { familyId, current: false }).riders
     expect(
-      await stale.listForAccount(accountId).then(
-        () => null,
-        (e) => e,
-      ),
+      await stale
+        .listForAccount(
+          accountId,
+          await syntheticFamilyAccountAuthority('recurring-riders', accountId),
+        )
+        .then(
+          () => null,
+          (e) => e,
+        ),
     ).toBeInstanceOf(OrderDependencyUnavailableError)
   })
 })

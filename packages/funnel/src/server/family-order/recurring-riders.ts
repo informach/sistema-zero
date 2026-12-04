@@ -6,6 +6,7 @@ import {
   type FamilyRecurringRiderView,
   type RecurringAmountReceipt,
 } from '@sistemazero/core/commerce/family-order'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 import {
   type FamilyAuthority,
   FamilyOrderConflictError,
@@ -193,8 +194,11 @@ export function createRecurringRiders(
       })
   }
 
-  const authorize = (accountId: string, familyId?: string) =>
-    CurrentRiderFamilyAuthority.capture(deps.family, accountId, clock, familyId)
+  const authorize = (
+    accountId: string,
+    familyId?: string,
+    account?: CurrentFamilyAccountAuthority,
+  ) => CurrentRiderFamilyAuthority.capture(deps.family, accountId, clock, familyId, account)
 
   async function leaveIn(
     authority: CurrentRiderFamilyAuthority,
@@ -246,11 +250,17 @@ export function createRecurringRiders(
      * Porta da conta: a conta vem da borda, a família do Auth; nunca do corpo. Conta que não cuida
      * da cobrança de uma família ativa (o segundo adulto, a conta sem família) vê a lista vazia.
      */
-    async listForAccount(accountId: string): Promise<FamilyAccountRidersView> {
+    async listForAccount(
+      accountId: string,
+      account: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyAccountRidersView> {
+      account.assertAccount(accountId)
+      account.assertFor('recurring-riders')
       let authority: CurrentRiderFamilyAuthority
       try {
-        authority = await authorize(accountId)
+        authority = await authorize(accountId, undefined, account)
       } catch (error) {
+        account.assertCurrent()
         if (error instanceof FamilyOrderConflictError) return { managesBilling: false, riders: [] }
         throw error
       }
@@ -259,9 +269,15 @@ export function createRecurringRiders(
       return { managesBilling: true, riders: [...riders] }
     },
 
-    async leaveForAccount(accountId: string, raw: unknown): Promise<FamilyRecurringRiderView> {
+    async leaveForAccount(
+      accountId: string,
+      raw: unknown,
+      account: CurrentFamilyAccountAuthority,
+    ): Promise<FamilyRecurringRiderView> {
+      account.assertAccount(accountId)
+      account.assertFor('recurring-rider-leave', raw)
       const ref = FamilyAccountRiderLeaveRequestSchema.parse(raw)
-      return leaveIn(await authorize(accountId), ref)
+      return leaveIn(await authorize(accountId, undefined, account), ref)
     },
   }
 }

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import type { Database } from '../../db/client'
 import { courseCreditAuthorizations } from '../../db/schema'
+import type { CurrentFamilyAccountAuthority } from './account-authority'
 import {
   type CourseCreditAuthorization,
   type CourseCreditAuthorizations,
@@ -28,6 +29,11 @@ const live = isNull(courseCreditAuthorizations.revokedAt)
  * (transação curta), e o índice único parcial garante uma viva por família e curso.
  */
 export function createCourseCreditAuthorizationStore(db: Database): CourseCreditAuthorizations {
+  type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+  const write = <T>(
+    authority: CurrentFamilyAccountAuthority | undefined,
+    work: (tx: Tx, budget: () => Promise<void>) => Promise<T>,
+  ) => (authority ? authority.write(db, work) : db.transaction((tx) => work(tx, async () => {})))
   return {
     async live(familyId, paymentIds) {
       if (!paymentIds.length) return []
@@ -44,26 +50,36 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
       return rows.map(view)
     },
 
-    async ofOwner(ownerAccountId) {
-      const rows = await db
-        .select()
-        .from(courseCreditAuthorizations)
-        .where(and(live, eq(courseCreditAuthorizations.ownerAccountId, ownerAccountId)))
-        .orderBy(desc(courseCreditAuthorizations.grantedAt), desc(courseCreditAuthorizations.id))
-        .limit(50)
-      return rows.map(view)
+    async ofOwner(ownerAccountId, authority) {
+      authority?.assertAccount(ownerAccountId)
+      const read = async (reader: Pick<Database, 'select'>, beforeSql: () => Promise<void>) => {
+        await beforeSql()
+        const rows = await reader
+          .select()
+          .from(courseCreditAuthorizations)
+          .where(and(live, eq(courseCreditAuthorizations.ownerAccountId, ownerAccountId)))
+          .orderBy(desc(courseCreditAuthorizations.grantedAt), desc(courseCreditAuthorizations.id))
+          .limit(50)
+        return rows.map(view)
+      }
+      return authority ? authority.read(db, read) : read(db, async () => {})
     },
 
-    async grant(input) {
-      return db.transaction(async (tx) => {
+    async grant(input, authority) {
+      authority?.assertAccount(input.ownerAccountId)
+      authority?.assertFor('course-credit-authorize', { sourcePaymentId: input.sourcePaymentId })
+      return write(authority, async (tx, beforeSql) => {
         // Mesma ordem de trava da aceitação do pedido: nenhuma leitura velha de consentimento
         // pode atravessar uma revogação/troca já confirmada e virar pedido autorizado.
+        await beforeSql()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`family-order:${input.familyId}`}, 0))`,
         )
+        await beforeSql()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`course-credit-authorization:${input.familyId}:${input.sourcePaymentId}`}, 0))`,
         )
+        await beforeSql()
         const [current] = await tx
           .select()
           .from(courseCreditAuthorizations)
@@ -82,11 +98,14 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
         // O instante do pedido pode anteceder uma concessão que venceu a fila do pool/lock.
         // A escrita registra o instante efetivo, sem revogação anterior à própria concessão.
         const effectiveAt = sql`greatest(clock_timestamp(), ${input.now.toISOString()}::timestamptz, ${current?.grantedAt.toISOString() ?? null}::timestamptz)`
-        if (current)
+        if (current) {
+          await beforeSql()
           await tx
             .update(courseCreditAuthorizations)
             .set({ revokedAt: effectiveAt })
             .where(eq(courseCreditAuthorizations.id, current.id))
+        }
+        await beforeSql()
         const [row] = await tx
           .insert(courseCreditAuthorizations)
           .values({
@@ -103,11 +122,17 @@ export function createCourseCreditAuthorizationStore(db: Database): CourseCredit
       })
     },
 
-    async revoke(input) {
-      return db.transaction(async (tx) => {
+    async revoke(input, authority) {
+      authority?.assertAccount(input.ownerAccountId)
+      authority?.assertFor('course-credit-authorization-revoke', {
+        sourcePaymentId: input.sourcePaymentId,
+      })
+      return write(authority, async (tx, beforeSql) => {
+        await beforeSql()
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`family-order:${input.familyId}`}, 0))`,
         )
+        await beforeSql()
         const rows = await tx
           .update(courseCreditAuthorizations)
           .set({

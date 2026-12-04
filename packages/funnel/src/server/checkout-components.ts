@@ -18,6 +18,7 @@ import {
   riderCycleComponent,
 } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
+import type { CurrentFamilyAccountAuthority } from './family-order/account-authority'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
 import {
@@ -791,14 +792,15 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     /** Cursos avulsos do titular e as autorizações vivas de cada um. */
     async courseCreditAuthorizations(
       raw: unknown,
+      authority?: CurrentFamilyAccountAuthority,
     ): Promise<{ courses: readonly OwnCourseCreditAuthorizations[] }> {
       const input = CourseCreditAuthorizationsInputSchema.parse(raw)
-      return { courses: await ownCourseCreditAuthorizations(creditFacts, input) }
+      return { courses: await ownCourseCreditAuthorizations(creditFacts, input, authority) }
     },
 
-    async authorizeCourseCredit(raw: unknown) {
+    async authorizeCourseCredit(raw: unknown, authority?: CurrentFamilyAccountAuthority) {
       const input = GrantCourseCreditAuthorizationInputSchema.parse(raw)
-      const result = await grantCourseCreditAuthorization(creditFacts, input)
+      const result = await grantCourseCreditAuthorization(creditFacts, input, authority)
       if (result.created)
         deps.log('family_order.course_credit_authorized', {
           authorizationId: result.authorization.id,
@@ -808,9 +810,9 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       return result
     },
 
-    async revokeCourseCreditAuthorization(raw: unknown) {
+    async revokeCourseCreditAuthorization(raw: unknown, authority?: CurrentFamilyAccountAuthority) {
       const input = RevokeCourseCreditAuthorizationInputSchema.parse(raw)
-      const result = await revokeCourseCreditAuthorization(creditFacts, input)
+      const result = await revokeCourseCreditAuthorization(creditFacts, input, authority)
       if (result.revoked)
         deps.log('family_order.course_credit_authorization_revoked', {
           familyId: input.familyId,

@@ -8,6 +8,7 @@ import {
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
+import { syntheticFamilyAccountSessions } from '../fixtures/family-account-authority'
 
 const TOKEN = 'funnel-internal-token-family-account'
 const NOW = new Date('2026-12-04T12:00:00.000Z')
@@ -22,6 +23,7 @@ const regular = (authTime: number | null = nowSeconds - 60): Record<string, stri
   'x-auth-user-id': accountId,
   'x-auth-user-status': 'active',
   'x-auth-regular-session-id': randomUUID(),
+  'x-auth-session-expires-at': new Date(NOW.getTime() + 3600000).toISOString(),
   ...(authTime === null ? {} : { 'x-auth-session-auth-time': String(authTime) }),
 })
 
@@ -42,6 +44,7 @@ function call(
     action,
     {
       internalToken: TOKEN,
+      authority: syntheticFamilyAccountSessions(() => NOW),
       actions: familyAccountActions({
         riders: riders as Riders,
         courseCredit: courseCredit as CourseCredit,
@@ -158,13 +161,18 @@ describe('porta da conta: extras da mensalidade pelo Família', () => {
     expect(
       (await call('recurring-rider-leave', regular(), {}, { pad: 'x'.repeat(3000) })).status,
     ).toBe(413)
-    const conflict = await call('recurring-rider-leave', regular(), {
-      async leaveForAccount() {
-        throw new FamilyOrderConflictError(
-          'A conta não administra a cobrança de uma família ativa.',
-        )
+    const conflict = await call(
+      'recurring-rider-leave',
+      regular(),
+      {
+        async leaveForAccount() {
+          throw new FamilyOrderConflictError(
+            'A conta não administra a cobrança de uma família ativa.',
+          )
+        },
       },
-    })
+      { orderId: randomUUID(), componentId: randomUUID() },
+    )
     expect(conflict.status).toBe(409)
     const down = await call('recurring-riders', regular(), {
       async listForAccount() {
@@ -232,7 +240,36 @@ describe('porta da conta: cotação da assinatura', () => {
     const subscribe: Partial<Subscribe> = {
       async quoteForAccount(id, body) {
         seen.push(`${id}:${JSON.stringify(body)}`)
-        return { quoteId: 'q' } as never
+        return {
+          plano: 'anual',
+          quoteId: randomUUID(),
+          checkoutContextId: randomUUID(),
+          expiresAt: new Date(NOW.getTime() + 60_000).toISOString(),
+          components: [
+            {
+              componentId: randomUUID(),
+              kind: 'base',
+              description: 'Plano anual',
+              quantity: 1,
+              grossCents: 319000,
+              discountCents: 0,
+              netCents: 319000,
+              recurring: false,
+              endsWithBase: false,
+              renewal: null,
+              terms: {
+                version: 'synthetic-family',
+                sha256: 'a'.repeat(64),
+                documentUrl: 'https://terms.example.invalid',
+              },
+              guaranteeDays: 7,
+              paymentMethods: ['pix'],
+            },
+          ],
+          totalCents: 319000,
+          paymentMethods: ['pix'],
+          courseCredits: [],
+        }
       },
     }
     const response = await call(
@@ -247,4 +284,34 @@ describe('porta da conta: cotação da assinatura', () => {
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(seen).toEqual([`${accountId}:${JSON.stringify({ plano: 'anual', extras: 1 })}`])
   })
+})
+
+test('ação nova registrada também recebe a mesma sessão atual e a correlação original', async () => {
+  let reached = 0
+  const body = { quoteId: randomUUID() }
+  const response = await handleFamilyAccountAction(
+    new Request('http://funnel.test/api/internal/family-account/quote', {
+      method: 'POST',
+      headers: { ...regular(), 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+    'quote',
+    {
+      internalToken: TOKEN,
+      authority: syntheticFamilyAccountSessions(() => NOW),
+      clock: () => NOW,
+      actions: {
+        quote: {
+          async run(account, input, current) {
+            current.assertAccount(account)
+            current.assertFor('quote', input)
+            reached++
+            return { prepared: true }
+          },
+        },
+      },
+    },
+  )
+  expect(response.status).toBe(200)
+  expect(reached).toBe(1)
 })
