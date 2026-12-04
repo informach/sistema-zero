@@ -19,6 +19,25 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
     if (!url) throw new Error('Missing test database')
     conn = createDbConnection(url)
     await prepareContentReadinessTables(conn)
+    // O publisher qualifica a Publicação na mesma TX: o harness precisa do schema real dela.
+    await conn.sql.begin(async (transaction) => {
+      await transaction`select pg_advisory_xact_lock(20261204, 235)`
+      const [existing] = await transaction`select
+        to_regclass('members.content_roles') as roles,
+        to_regclass('members.editorial_items') as items,
+        to_regclass('members.editorial_checks') as checks`
+      if (existing?.roles && existing.items && existing.checks) return
+      if (existing?.roles || existing?.items || existing?.checks)
+        throw new Error('Schema editorial parcial no banco de teste.')
+      const migration = await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0235_editorial_pipeline.sql',
+          import.meta.url,
+        ),
+      ).text()
+      for (const statement of migration.split('--> statement-breakpoint'))
+        if (statement.trim()) await transaction.unsafe(statement)
+    })
     repo = new DrizzleContentAdminRepository(conn.db)
   })
   afterAll(async () => {

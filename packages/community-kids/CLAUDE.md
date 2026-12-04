@@ -1,5 +1,54 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A área dos pais foi para o Sistema Zero Família (proposta Família 1.6, 04/12/2026)
+
+A gestão dos filhos (Resumo, crianças, cadastro, página de cada filho, responsáveis, duplas,
+acompanhamento, oficinas e as conversas das crianças com a equipe) saiu daqui por `git mv` e mora
+em `familia/src/app/(app)/minha-familia/**` (seção do CLAUDE.md de lá), com `api/parents/**` →
+`api/familia/**`. O que subiu para os dois apps foi para o member-shell (seção de lá).
+- **Os endereços antigos redirecionam:** `app/pais/page.tsx` e `app/pais/[...movido]/page.tsx`
+  montam `FamiliaHandoff` (`components/kids/familia-handoff.tsx`). A tabela é
+  `lib/familia-handoff.ts` (`familiaPathFor`: `/pais` → `/minha-familia`, `familia` →
+  `criancas`, `crianca/<uuid>` → a página do filho, `recados`, `ajuda/atendimento` → a Ajuda do
+  Família…; `familiaUrlFor` leva só `aba`, `aluno`, `child` e `canal`). A origem é
+  `familiaBaseUrl()` (`COMMUNITY_URL`, opcional): com ela, redireciona; sem ela, a página explica
+  "A área dos pais agora fica no Sistema Zero Família". Caminho fora da tabela = 404. ⚠️ Rota
+  estática vence o catch-all: o que continua aqui tem página própria, o resto cai no handoff.
+- **Fica no Kids** (até as etapas seguintes): cursos para pais (`/pais/cursos`, Etapa 3),
+  certificados, Conta e Planos (`/pais/conta/**`, Etapa 2), a Ajuda dos pais com as dúvidas dos
+  cursos (`/pais/ajuda`, que agora aponta "Ver as conversas no Sistema Zero Família" para
+  `/pais/recados`) e o aceite do convite de responsável (`/pais/responsaveis/convite` e
+  `/convite/responsavel`, com o `guardian-ui.tsx` fino sobre o do member-shell; sai junto com a
+  sessão parental daqui, ver a seção 1.7). As
+  rotas de entrada da criança (`api/study/{device,enter,redeem,prepare,profile,session,leave}`)
+  também ficam.
+- **Casca enxuta:** `pais/_components/parent-shell.tsx` tem só Minha família (um `<a>` para
+  `/pais`, navegação completa até o handoff), Cursos para pais, Conta e Ajuda; no celular, as
+  mesmas quatro abas e "Mais". `pais/parent-routes.ts` perdeu as abas do filho e os links da
+  família (`childHref`, `NEW_CHILD_HREF`, `studentEntryFor`...). O `StudentAreaButton`
+  (`components/kids/student-area-button.tsx`, que sai do estudo antes de `/perfis`) continua.
+- ⚠️ **Pendência:** `COMMUNITY_URL` precisa ser criada no serviço `community-kids` do Railway antes
+  de entrar em `.railway/variables.ts`.
+
+## A criança chega pela entrega do aparelho (proposta Família 1.7, 04/12/2026)
+
+No Família, "Abrir o Kids de <nome>" revoga a sessão adulta e traz o navegador a
+`/login/aluno?perfil=<uuid>&next=<aula>` (CLAUDE.md do Família, seção 1.7). O perfil NÃO é
+credencial: a página só o valida (`z.string().uuid()`) e passa `preferredProfileId` ao
+`StudentEntry`. Com acesso neste aparelho, o cartão dele vem primeiro e com o foco; sem acesso, o
+código abre já com o nome dele; perfil que o aparelho não conhece abre o código com "Este aparelho
+ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`.
+- Na conferência de integração, `studyPrepare` do member-shell passou a encerrar a sessão
+  parental antiga **deste Kids** antes de liberar a entrada; ela é distinta da sessão regular
+  encerrada no Família. Sem confirmação do Auth, os perfis ficam desabilitados. Após resposta
+  confirmada, `StudentEntry` chama `notifySessionChange` para avisar as outras abas do Kids.
+  Sessão infantil e autorização do aparelho são preservadas. Isso não remove o fluxo parental
+  que continua necessário às páginas restantes abaixo.
+- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
+  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
+  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
+  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
+
 ## Marca do Sistema Zero Kids (03/12/2026)
 
 A logo e os favicons são os arquivos oficiais da marca por área. `KidsLogo`

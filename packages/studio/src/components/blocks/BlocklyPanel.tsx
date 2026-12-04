@@ -1370,7 +1370,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         // caminho do despacho, este fallback entra na fila DEPOIS dele e só trabalha quando o
         // evento de fato não veio.
         afterBlocklyEventDispatch(() => {
-          if (!isApplyingStateRef.current) return
+          // A troca de parte/layout pode descartar este canvas antes do despacho. Um canvas
+          // descartado está vazio: ele nunca pode regenerar e sobrescrever o projeto vivo.
+          if (cancelled || !isApplyingStateRef.current) return
           // Fallback caso FINISHED_LOADING não dispare: restaura posições aqui.
           const preserved = preservedPositionsRef.current
           preservedPositionsRef.current = null

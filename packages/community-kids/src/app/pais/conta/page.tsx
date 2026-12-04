@@ -1,7 +1,7 @@
+import { resolveProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
 import { redirect } from 'next/navigation'
 import { canViewParentArea } from '@/lib/parent-view-session'
 import { offerMaxProfiles } from '@/lib/planos'
-import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import { getMeReadonly } from '@/server/auth'
 import {
   readCodePlanOffers,

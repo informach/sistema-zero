@@ -91,7 +91,10 @@ const pages = [
   },
   {
     name: 'jornada',
-    run: async () => (await import('../../src/app/(app)/criar/jornada/page')).default(),
+    run: async () =>
+      (await import('../../src/app/(app)/criar/jornada/page')).default({
+        searchParams: Promise.resolve({}),
+      }),
   },
   {
     name: 'trilha',

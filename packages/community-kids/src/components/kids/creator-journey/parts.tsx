@@ -1,7 +1,7 @@
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import {
+  type CreatorChecklistItem as ChecklistItem,
   type CreatorEntryCardView,
-  type CreatorStageChecklist,
   creatorEntryAction,
 } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { ArrowRight, BookOpen, Check, Lock, Play } from 'lucide-react'
@@ -115,47 +115,6 @@ export function DoneTag() {
 }
 
 /* ─────────────── O que falta para subir ─────────────── */
-
-type ChecklistItem = { id: string; label: string; detail: string | null; done: boolean }
-
-/** Os três requisitos com o detalhe que a criança lê ("1 de 2", "1 de 4 aulas"). */
-export function checklistItems(
-  list: CreatorStageChecklist,
-  missionLessons: CreatorEntryCardView['lessons'],
-): ChecklistItem[] {
-  return [
-    {
-      id: 'cursos',
-      label: 'Cursos da trilha',
-      detail: list.courses.complete
-        ? null
-        : list.courses.preparing
-          ? 'Em preparação'
-          : `${list.courses.done} de 2`,
-      done: list.courses.complete,
-    },
-    {
-      id: 'missao',
-      label: 'Missão',
-      detail: list.mission.complete
-        ? null
-        : missionLessons && missionLessons.done > 0
-          ? `${missionLessons.done} de ${missionLessons.total} aulas`
-          : list.mission.preparing
-            ? 'Em preparação'
-            : list.mission.available
-              ? 'Por fazer'
-              : 'Depois dos cursos',
-      done: list.mission.complete,
-    },
-    {
-      id: 'poderes',
-      label: list.powers.required === 1 ? 'Poder' : 'Poderes',
-      detail: list.powers.complete ? null : `${list.powers.done} de ${list.powers.required}`,
-      done: list.powers.complete,
-    },
-  ]
-}
 
 /**
  * Feito em menta com o ✓; o PRIMEIRO que falta em amarelo (é onde ela está); o resto em creme.

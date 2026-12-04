@@ -48,7 +48,6 @@ const { IfSomethingChanges } = await import(
   '../src/app/pais/conta/_components/if-something-changes'
 )
 const { AccountData } = await import('../src/app/pais/conta/_components/account-data')
-const { ProfileAllowanceNote } = await import('../src/app/pais/profile-allowance-note')
 const { PlanosClient } = await import('../src/app/pais/conta/planos/planos-client')
 
 const text = (value: string) => value.replace(/ /g, ' ')
@@ -407,35 +406,19 @@ describe('lote 15: "Seus dados"', () => {
 })
 
 describe('lote 15: o perfil extra no teto (Família)', () => {
-  test('com o plano ativo e abaixo do limite: "Incluir um perfil extra", com o preço da oferta', () => {
+  // O recado no teto de perfis (`ProfileAllowanceNote`) mudou com a área dos pais para o Família
+  // (`packages/familia/tests/profile-allowance-note.test.tsx`); aqui fica a régua da oferta.
+  test('com o plano ativo e abaixo do limite: o preço da oferta do catálogo', () => {
     const extra = lib.extraProfileOffer(options())
     expect(extra === null ? null : text(extra.priceText)).toBe('R$ 39,90 por mês')
-    render(
-      <ProfileAllowanceNote
-        allowance={{ kind: 'limited', maxProfiles: 2 }}
-        profilesCount={2}
-        extraProfile={extra}
-      />,
-    )
-    expect(page()).toContain(
-      'Você usou todos os 2 perfis do seu plano. Cada criança a mais entra com um perfil extra, por R$ 39,90 por mês.',
-    )
-    expect(screen.getByRole('link', { name: 'Incluir um perfil extra' }).getAttribute('href')).toBe(
-      '/pais/conta/planos',
-    )
   })
-  test('sem plano ou no limite de perfis extras: o recado de antes', () => {
+  test('sem plano ou no limite de perfis extras: nenhuma oferta', () => {
     expect(
       lib.extraProfileOffer(
         options({ extraProfiles: { ...options().extraProfiles, canBuy: false, reason: 'limit' } }),
       ),
     ).toBe(null)
     expect(lib.extraProfileOffer(null)).toBe(null)
-    render(
-      <ProfileAllowanceNote allowance={{ kind: 'limited', maxProfiles: 2 }} profilesCount={2} />,
-    )
-    expect(screen.queryByRole('link', { name: 'Incluir um perfil extra' }) === null).toBe(true)
-    expect(page()).toContain('fale com a gente no Atendimento')
   })
 })
 

@@ -822,8 +822,13 @@ recusa a aplicação, e canais novos não herdam configuração divergente ou mo
 `SEED_PUBLIC` que habilite acesso público é recusado antes de abrir o banco.
 Também inclui o Mural adulto (`mural-dos-criadores-adulto`, chave plena
 `adult-mural-dos-criadores`, canal `parede` staff_only), reutilizando a definição aprovada de
-`ensureAdultMural` do setup local. A chave visitante nunca é persistida no acesso. O Clube adulto
-permanece `pendingDefinitions`: sua estrutura completa ainda não foi aprovada.
+`ensureAdultMural` do setup local. A chave visitante nunca é persistida no acesso.
+**Clube adulto = a Comunidade do Família (proposta Família 1.8, 04/12/2026):** o
+`clube-dos-criadores-adulto` (chave `adult-clube-dos-criadores`) tem os quatro canais da tela
+"Comunidade": `recados-da-equipe` (staff_only, sortOrder 1, sem tópico, igual ao de antes para não
+gerar divergência), `dia-a-dia-em-casa` (2), `telas-e-aparelhos` (3) e `criando-jogos` (4), os três
+`members` e com tópico. O `geral` saiu da definição; como o seed nunca apaga, onde ele já existe
+(staging) fica até a equipe arquivá-lo pelo Admin. O Família embute esse fórum em `/comunidade`.
 **Canal "Recados da equipe" (staff_only, full review do Clube, 07/2026):** `SpaceSeed.channel` virou
 `channels[]` (idempotente por `(spaceId, slug)`, `sortOrder` = índice); o **Clube** ganhou o canal
 `recados-da-equipe` (`postingPolicy: staff_only`) além do `geral`, e o Mural segue com `parede`. SEM

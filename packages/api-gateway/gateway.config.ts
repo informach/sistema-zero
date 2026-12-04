@@ -3372,6 +3372,41 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // "Minha lista" (proposta Família 1.8): marcador privado do sujeito, sem acesso nem progresso.
+    // O literal `saved` (2 segmentos depois de `courses`) vence o `:slug` do detalhe; PUT/DELETE
+    // sem corpo, mesmo perfil da classificação.
+    {
+      id: 'members-courses-saved-list',
+      methods: ['GET'],
+      pathPattern: '/members/courses/saved',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-saved-put',
+      methods: ['PUT'],
+      pathPattern: '/members/courses/:slug/saved',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    {
+      id: 'members-course-saved-delete',
+      methods: ['DELETE'],
+      pathPattern: '/members/courses/:slug/saved',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
     {
       id: 'members-learning-navigation',
       methods: ['PUT'],
