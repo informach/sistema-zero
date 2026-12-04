@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,6 +8,7 @@ import { build, type PreviewServer, preview } from 'vite'
 import { artifactPrefix } from '../../studio-runtime/src/artifacts'
 import { publicationCommand, servePublishedArtifact } from '../../studio-runtime/src/publications'
 import { materializeTestTemplate } from '../../studio-runtime/tests/template-files'
+import { createEmptyProject } from '../src/core/project'
 import { createTestProArtifact } from './helpers/proArtifact'
 
 let directory: string, server: PreviewServer, origin: string
@@ -20,7 +21,7 @@ test.beforeAll(async () => {
     configFile,
     root,
     logLevel: 'warn',
-    build: { outDir: directory, emptyOutDir: true, target: 'esnext' },
+    build: { outDir: directory, emptyOutDir: true, target: 'esnext', sourcemap: true },
   })
   server = await preview({
     configFile,
@@ -37,6 +38,7 @@ test.beforeAll(async () => {
 test('host-built Pro artifact receives real keyboard and audio controls through the public frame ref', async ({
   page,
 }) => {
+  page.on('pageerror', error => console.error('DIAGNOSTIC_PAGEERROR',error.stack))
   await page.route('**/fixture-publication', (route) => route.fulfill({ json: null }))
   const compiled = await createTestProArtifact(
     page,
@@ -82,6 +84,9 @@ window.addEventListener('studio:host-audio', event => { document.querySelector('
   }
 })
 test.afterAll(async () => {
+  const target = fileURLToPath(new URL('../.cache/pro-publication-diagnostic', import.meta.url))
+  await mkdir(target, { recursive: true })
+  if(directory) await cp(directory, target, { recursive: true })
   if (server)
     await new Promise<void>((done, reject) =>
       server.httpServer.close((error) => (error ? reject(error) : done())),
@@ -92,6 +97,26 @@ test.afterAll(async () => {
     resolve(directory).includes('studio-publication-browser-')
   )
     await rm(directory, { recursive: true, force: true })
+})
+
+test('classic public player still starts after the production module boundary is loaded', async ({
+  page,
+}) => {
+  const project = createEmptyProject('classic-publication', 'Jogo clássico')
+  project.mode = 'code'
+  project.ir = null
+  project.files['index.html'] =
+    '<!doctype html><html><head></head><body><output id="classic-proof"></output><script src="script.js"></script></body></html>'
+  project.files['script.js'] =
+    "document.getElementById('classic-proof').textContent = 'clássico pronto'"
+  await page.route('**/fixture-publication', (route) => route.fulfill({ json: { project } }))
+  await page.goto(origin)
+  await expect(page.frameLocator('iframe').locator('#classic-proof')).toHaveText('clássico pronto')
+  await expect(page.getByLabel('Player status')).toHaveText('ready')
+  await expect(page.locator('iframe')).toHaveAttribute(
+    'sandbox',
+    'allow-scripts allow-modals allow-pointer-lock',
+  )
 })
 
 test('permanent Pro player preserves published progress across revisions, isolates editor storage and honors host controls', async ({
