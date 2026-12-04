@@ -12,7 +12,10 @@ import type {
 } from '@sistemazero/member-shell/lib/types'
 import { createEmptyProject } from '@sistemazero/studio'
 import { createRoot } from 'react-dom/client'
-import manifesto from '../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-primeira-nave.manifesto.json'
+// A experiência de coordenadas da Nave de antes da reautoria do Construtor (24/11/2026), congelada
+// como dado de teste: o teste confere o layout da aula, não o conteúdo do curso.
+import manifesto from '../../e2e-scenes/fixtures/nave-experiencias-legado.json'
+import { WorkspaceLifetimeFixture } from './workspace-lifetime'
 
 // Standalone authoring preview: real components and CSS, no learner identity or remote services.
 const studio: StudioBlock = {
@@ -72,50 +75,55 @@ const lesson: LessonDetailView = {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
+const lifetime = new URLSearchParams(location.search).get('workspace-lifetime')
 createRoot(root).render(
-  <main className="kids-aula mx-auto max-w-[1400px] p-4">
-    <LessonPlayerProvider
-      value={{
-        lessonId: '',
-        viewerId: null,
-        courseSlug: lesson.courseSlug,
-        viewerWatermark: null,
-        initialPositionSeconds: null,
-      }}
-    >
-      <LessonSections
-        lesson={lesson}
-        kids
-        renderBlocks={(blocks) =>
-          blocks.map((block) =>
-            block.kind === 'studio' ? (
-              <StudioBlockView
-                key={block.id}
-                blockId={block.id}
-                content={studio}
-                studioState={null}
-              />
-            ) : block.kind === 'interactive' ? (
-              <InteractiveLessonBlock key={block.id} block={block} />
-            ) : (
-              <DialogueBlockView
-                key={block.id}
-                content={dialogue}
-                mascot={
-                  <span role="img" aria-label="Zappy">
-                    ✦
-                  </span>
-                }
-                speech={{
-                  texts: [dialogue.text],
-                  audioUrl: '/voice.mp3',
-                  fallbackToBrowser: false,
-                }}
-              />
-            ),
-          )
-        }
-      />
-    </LessonPlayerProvider>
-  </main>,
+  lifetime === 'mode' || lifetime === 'layout' || lifetime === 'hidden' ? (
+    <WorkspaceLifetimeFixture transition={lifetime} />
+  ) : (
+    <main className="kids-aula mx-auto max-w-[1400px] p-4">
+      <LessonPlayerProvider
+        value={{
+          lessonId: '',
+          viewerId: null,
+          courseSlug: lesson.courseSlug,
+          viewerWatermark: null,
+          initialPositionSeconds: null,
+        }}
+      >
+        <LessonSections
+          lesson={lesson}
+          kids
+          renderBlocks={(blocks) =>
+            blocks.map((block) =>
+              block.kind === 'studio' ? (
+                <StudioBlockView
+                  key={block.id}
+                  blockId={block.id}
+                  content={studio}
+                  studioState={null}
+                />
+              ) : block.kind === 'interactive' ? (
+                <InteractiveLessonBlock key={block.id} block={block} />
+              ) : (
+                <DialogueBlockView
+                  key={block.id}
+                  content={dialogue}
+                  mascot={
+                    <span role="img" aria-label="Zappy">
+                      ✦
+                    </span>
+                  }
+                  speech={{
+                    texts: [dialogue.text],
+                    audioUrl: '/voice.mp3',
+                    fallbackToBrowser: false,
+                  }}
+                />
+              ),
+            )
+          }
+        />
+      </LessonPlayerProvider>
+    </main>
+  ),
 )

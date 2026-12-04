@@ -45,6 +45,34 @@ Regras práticas:
   ⚠️ As suítes passam **sem nenhum `.env`** (fakes; `tests/db` do auth se auto-pulam
   sem banco) — teste novo não pode depender de env local.
 
+## Preservação das funcionalidades existentes em toda promoção
+
+Toda promoção de funcionalidade ou correção deve comprovar que os fluxos existentes continuam
+funcionando. Esta exigência vale para todas as entregas, inclusive hotfixes. CI verde, build pronto
+e healthcheck aprovado são necessários, mas não substituem a verificação dos fluxos do produto.
+
+Antes da implantação, registrar no plano da entrega:
+
+1. O SHA candidato, os serviços que serão implantados, as dependências compartilhadas alteradas
+   e os fluxos existentes que podem ser afetados. Preservar os commits de outras frentes já em
+   produção e integrar o código também em staging.
+2. As evidências de regressão da candidata exata. Para mudanças nos editores, armazenamento,
+   aulas ou publicação de projetos, conferir abrir trabalho anterior, editar, salvar, reabrir,
+   continuar entre aulas e partes, enviar e compartilhar, preservando código, blocos e materiais.
+   Incluir troca de perfil e conflitos entre abas quando a mudança atravessar essas fronteiras.
+3. O resultado dos testes automatizados e da conferência funcional em staging, com dados de teste
+   e versões anteriores representativas. Uma falha não resolvida em fluxo afetado bloqueia a
+   promoção; não remover testes nem enfraquecer validações para liberar a candidata.
+4. A recuperação prevista para código e dados. Preservar o estado anterior antes de reparos e
+   distinguir rollback de aplicativo da recuperação de trabalhos de alunos: um não desfaz o outro.
+5. A conferência após a implantação, no artefato realmente publicado, e o acompanhamento de erros.
+   Só declarar a entrega concluída depois dessa conferência; registrar qualquer limite pendente.
+
+Builds, suítes de testes, processamento de mídia e outras operações pesadas rodam nos workflows
+do GitHub ou nos serviços remotos apropriados. A máquina local fica com edição, consultas
+limitadas e conferências leves. Nenhum conjunto de testes prova ausência absoluta de falhas;
+o registro deve indicar o que foi exercitado e a evidência obtida, sem prometer risco zero.
+
 ## Ambientes no Railway (projeto `sistema-zero`)
 
 Dois environments, **Postgres separado em cada um** (1 schema por serviço em ambos):
