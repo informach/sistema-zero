@@ -1280,9 +1280,11 @@ export interface GameTwoDNativeSpriteBinding {
 }
 export interface GameTwoDNativePresentation {
   /** Só aceita o sprite original criado pelo motor nesta geração, nunca uma cópia ou proxy. */
-  bind(sprite: GameTwoDSprite): GameTwoDNativeSpriteBinding
+  bind(sprite: GameTwoDSprite, onClosed?: () => void): GameTwoDNativeSpriteBinding
   /** Câmera da participação, sem sobrescrever a intenção de câmera do projeto. */
   follow(binding: GameTwoDNativeSpriteBinding): () => void
+  /** The execution owner invalidates every old native reference even without an authored onStart. */
+  reset(): void
   /** Revoga os vínculos desta entrega sem destruir os sprites do projeto. */
   dispose(): void
 }

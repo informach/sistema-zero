@@ -217,7 +217,11 @@ function parseJson(bytes: Uint8Array): unknown {
 
 /** Lê e valida a participação com os parsers gerados de Core. */
 export function decodeParticipantState(bytes: Uint8Array): ParticipantState {
-  const value = parseJson(bytes)
+  return readParticipantState(parseJson(bytes))
+}
+
+/** Same boundary for a validated SDK delivery, without serializing through author prototypes. */
+export function readParticipantState(value: unknown): ParticipantState {
   const record = value && typeof value === 'object' ? (value as Record<string, unknown>) : {}
   const publicState = parsePublicStateShape(record.publicState)
   const privateState = parsePrivateStateShape(record.privateState)

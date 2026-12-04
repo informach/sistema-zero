@@ -1,6 +1,11 @@
 import type { ConfirmedSnapshot, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { validateRules } from '@sistemazero/core/multiplayer'
-import { captureBridgeCodec, captureBridgeContext, type SandboxBridge } from '../bridge'
+import {
+  type BridgeIntent,
+  captureBridgeCodec,
+  captureBridgeContext,
+  type SandboxBridge,
+} from '../bridge'
 import { captureMethod, observeBridgePromise, sealBridgeRecord } from '../bridge/intrinsics'
 import { createAuthoringRules, withAuthoringAliases } from './rules'
 import { AuthoringStateError, prepareConfirmedAuthoringView } from './state'
@@ -23,6 +28,8 @@ interface AuthoringOptions<Handle> {
   readonly presentation: AuthoringPresentation<Handle>
   readonly signal: AbortSignal
   readonly onError: (error: unknown) => void
+  /** Owner-only presentation admission, before author callbacks; never added to api. */
+  readonly onConfirmed?: (state: ConfirmedSnapshot) => void
 }
 export interface AuthoringSessionOptions<Handle> extends AuthoringOptions<Handle> {
   readonly connection: SandboxBridge
@@ -34,12 +41,14 @@ export interface PreparedAuthoringSessionOptions<Handle> extends AuthoringOption
 
 function captureConnection(connection: SandboxBridge) {
   const sendAction = captureMethod(connection.bridge.sendAction, connection.bridge)
+  const sendInput = captureMethod(connection.bridge.sendInput, connection.bridge)
   const subscribe = captureMethod(connection.bridge.subscribeState, connection.bridge)
   const release = captureMethod(connection.dispose, connection)
   const closed = connection.closed
   let released = false
   return sealBridgeRecord({
     sendAction,
+    sendInput,
     subscribe,
     closed,
     dispose() {
@@ -59,7 +68,12 @@ export async function createAuthoringSession<Handle>(options: AuthoringSessionOp
   const session = prepareSession(options, { current: connection })
   await session.ready
   session.ensureReady()
-  return sealBridgeRecord({ api: session.api, start: session.start, dispose: session.dispose })
+  return sealBridgeRecord({
+    api: session.api,
+    start: session.start,
+    dispose: session.dispose,
+    sendInput: session.sendInput,
+  })
 }
 
 /** Owner only. Publish api synchronously, register handlers, await ready, then start(). */
@@ -72,6 +86,7 @@ export function prepareAuthoringSession<Handle>(options: PreparedAuthoringSessio
     ready: session.ready,
     start: session.start,
     dispose: session.dispose,
+    sendInput: session.sendInput,
   })
 }
 
@@ -213,6 +228,7 @@ function prepareSession<Handle>(
       initial: options.initial,
       onError: report,
       signal: controller.signal,
+      onConfirmed: options.onConfirmed,
     })
     const openedView = view
     signal.addEventListener('abort', dispose, { once: true })
@@ -311,6 +327,17 @@ function prepareSession<Handle>(
       api,
       ready,
       ensureReady,
+      sendInput(intent: BridgeIntent) {
+        if (
+          ended ||
+          signal.aborted ||
+          !connected ||
+          !connection ||
+          !codec.matchesIntent('input', intent)
+        )
+          return false
+        return connection.sendInput(intent)
+      },
       start() {
         ensureReady()
         openedView.start()

@@ -1,18 +1,21 @@
 import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
-import { createHostBridge, createSandboxBridge } from '../../src/bridge'
+import { type BridgeIntent, createHostBridge, createSandboxBridge } from '../../src/bridge'
 import { authoringFixture } from './authoring-fixture'
 
 export async function authoringSessionFixture() {
   const data = await authoringFixture()
   const ports = new MessageChannel()
   const presentationCalls: unknown[] = []
+  const inputs: BridgeIntent[] = []
   let queued: ConfirmedSnapshot | null = null
   const host = await createHostBridge({
     port: ports.port1,
     rules: data.rules,
     context: data.context,
     sink: {
-      sendInput() {},
+      sendInput(intent) {
+        inputs.push(intent)
+      },
       async sendAction(intent) {
         queued = data.command(intent.action, intent.values)
       },
@@ -62,6 +65,7 @@ export async function authoringSessionFixture() {
     owner,
     errors,
     presentationCalls,
+    inputs,
     apply,
     async confirm() {
       const snapshot = queued

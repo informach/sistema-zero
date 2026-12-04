@@ -96,6 +96,7 @@ function createFrameWindow(host: HTMLElement, slot: PlayerSlot): FrameWindow {
   return {
     iframe,
     api,
+    native: null,
     events,
     context: context as unknown as Game2dWindow['context'],
     errors,
