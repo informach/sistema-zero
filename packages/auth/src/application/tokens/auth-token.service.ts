@@ -86,7 +86,7 @@ export interface AuthTokenServiceOptions {
    * Vínculos com instituições (claim `inst`, Famílias e Escolas, lote 10). Ausente: o token
    * sai sem a claim (os testes que não tratam de vínculo).
    */
-  institutionLinks?: Pick<InstitutionLinkRepository, 'listInForce'>
+  institutionLinks?: Pick<InstitutionLinkRepository, 'listInForce' | 'hasInForceSchoolStaff'>
   /** Registra a falha da leitura dos vínculos (o token sai sem a claim, o login segue). */
   logger?: Logger
 }
