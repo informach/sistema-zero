@@ -25,8 +25,11 @@ export const gameTwoDMultiplayerHostRuntime = `
     var getBorn = born.get.bind(born), putBorn = born.set.bind(born);
     var active = new Set();
     var add = active.add.bind(active), remove = active.delete.bind(active), each = active.forEach.bind(active);
+    var bindings = new WeakMap();
+    var getBinding = bindings.get.bind(bindings), putBinding = bindings.set.bind(bindings);
     var fields = ['x', 'y', 'w', 'h', 'vx', 'vy', 'angle'];
     var generation = 1, count = 0, disposed = false;
+    var following = null, localCameraX = camera.x, localCameraY = camera.y;
     var warn = typeof console.warn === 'function' ? console.warn.bind(console) : null;
     function unavailable(message) {
       var error = new Error(message || 'Este personagem não tem mais um vínculo válido com a partida.');
@@ -68,7 +71,7 @@ export const gameTwoDMultiplayerHostRuntime = `
         values[name] = property ? property.value : name === 'angle' ? 0 : undefined;
       }
       if (!good(values)) unavailable('A posição ou o tamanho deste personagem não é válido.');
-      var state = { values: values, owner: null, binding: null, warned: false };
+      var state = { values: values, owner: null, binding: null, warned: false, hidden: false };
       var descriptors = create(null);
       function field(name) {
         var attributes = create(null);
@@ -105,10 +108,13 @@ export const gameTwoDMultiplayerHostRuntime = `
       bind: function (sprite) {
         if (disposed || count >= 128) unavailable('A apresentação desta partida não aceita mais personagens.');
         var state = nativeState(sprite), epoch = generation, token = create(null), released = false;
-        function release() {
+        function close(retire) {
           if (released) return;
           released = true;
-          if (state.owner === token) { state.owner = null; state.binding = null; }
+          if (following && following.binding === binding) following = null;
+          if (state.owner === token) {
+            state.owner = null; state.binding = null; state.hidden = retire;
+          }
           remove(binding);
           count--;
         }
@@ -124,23 +130,61 @@ export const gameTwoDMultiplayerHostRuntime = `
             state.values.w = next.w; state.values.h = next.h; state.values.angle = next.angle;
             state.values.vx = 0; state.values.vy = 0;
           },
-          release: release
+          release: function () { close(false); },
+          retire: function () { close(true); }
         });
+        putBinding(binding, { state: state, live: live });
         state.binding = binding;
         state.owner = token;
         state.warned = false;
+        state.hidden = false;
         state.values.vx = 0; state.values.vy = 0;
         add(binding); count++;
         return binding;
       },
+      follow: function (binding) {
+        var target = binding && typeof binding === 'object' ? getBinding(binding) : null;
+        if (disposed || !target) unavailable('Use um personagem ligado a esta partida para acompanhar com a câmera.');
+        target.live();
+        var selection = { binding: binding, state: target.state };
+        following = selection;
+        return function () { if (following === selection) following = null; };
+      },
       dispose: function () {
         if (disposed) return;
         disposed = true;
+        following = null;
         each(function (binding) { binding.release(); });
         _multiplayerSpriteCreated = undefined;
         _multiplayerSpriteDestroyed = undefined;
+        _multiplayerSpriteVisible = undefined;
       }
     });
+    // Camera writes remain the project's own intention. Only reads during the host's follow
+    // use the confirmed pose, so detaching restores the latest intention without a frame patch.
+    var cameraDescriptors = create(null);
+    function cameraField(axis) {
+      var attributes = create(null);
+      attributes.enumerable = true;
+      attributes.get = function () {
+        if (!disposed && following) {
+          var values = following.state.values;
+          return axis === 'x' ? values.x + values.w / 2 - stageWidth() / 2
+            : values.y + values.h / 2 - stageHeight() / 2;
+        }
+        return axis === 'x' ? localCameraX : localCameraY;
+      };
+      attributes.set = function (value) {
+        if (axis === 'x') localCameraX = value; else localCameraY = value;
+      };
+      return attributes;
+    }
+    cameraDescriptors.x = cameraField('x'); cameraDescriptors.y = cameraField('y');
+    defineProperties(camera, cameraDescriptors);
+    _multiplayerSpriteVisible = function (sprite) {
+      var state = getState(sprite);
+      return disposed || !state || !state.hidden;
+    };
     // Only this module knows these accessors. Observation reads their backing data without
     // calling a getter from the child's source or recognizing a lookalike descriptor.
     _multiplayerReadOwnData = function (sprite, key) {
@@ -158,7 +202,7 @@ export const gameTwoDMultiplayerHostRuntime = `
       reset: function () {
         if (disposed) return;
         generation++;
-        each(function (binding) { binding.release(); });
+        each(function (binding) { binding.retire(); });
       }
     });
     register(port);

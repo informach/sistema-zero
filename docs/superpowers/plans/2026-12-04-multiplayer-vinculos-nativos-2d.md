@@ -54,3 +54,5 @@ A primeira prova positiva aprovou os 13 casos nativos, mas a regressão recusou 
 ## Aceite da capacidade nativa
 
 A seção 1 foi qualificada em 04/12/2026: quinze testes focados, 2.082 casos do Jogo 2D, tipos completos e seis casos de navegador nos três motores. A revisão corrigiu a observação dos campos protegidos e os descritores que herdavam getters autorais. O [recibo](../../qa/multiplayer/MP-34-vinculo-nativo-20261204.md) registra os controles negativos, as fontes exatas e os limites da prova. As seções 2 e 3 continuam pendentes.
+
+O [complemento de ciclo de vida e câmera](../../qa/multiplayer/MP-34-ciclo-nativo-20261204.md) foi qualificado em 04/12: 24 provas focadas, 2.091 casos do motor, tipos completos, oito geradores e nove provas de Canvas nos três navegadores. A revisão corrigiu o desenho de referências compartilhadas antigas depois do reinício, com prova negativa contra o candidato anterior. Os bytes do motor individual permanecem idênticos. Esse aceite amplia a porta nativa; não marca as caixas da ligação ao SDK ou da prévia nas seções 2 e 3.

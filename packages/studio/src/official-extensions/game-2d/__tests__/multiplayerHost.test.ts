@@ -246,3 +246,135 @@ describe('private native presentation of game-2d', () => {
     ).toBe('[2,18]')
   })
 })
+
+describe('native presentation lifetime and camera', () => {
+  test('retiring a shared sprite hides its authored draw without destroying it', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      let paints=0;drawing.fillRect=function(){paints++};
+      const sprite=SZGame2D.createSprite({x:4,y:7});const binding=nativeHost.bind(sprite);
+      SZGame2D.drawSprite(drawing,sprite);binding.retire();binding.retire();
+      sprite.opacity=1;sprite.vx=2;SZGame2D.applyVelocity(sprite);
+      SZGame2D.drawSprite(drawing,sprite);
+      return JSON.stringify([paints,sprite.x]);
+    })()`),
+    ).toBe('[1,6]')
+  })
+
+  test('rebinding restores drawing and an old retirement cannot hide the new binding', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      let paints=0;drawing.fillRect=function(){paints++};
+      const sprite=SZGame2D.createSprite();const old=nativeHost.bind(sprite);old.retire();
+      const current=nativeHost.bind(sprite);old.retire();old.release();
+      current.apply({x:8,y:9,w:10,h:11,angle:0});SZGame2D.drawSprite(drawing,sprite);
+      current.release();SZGame2D.drawSprite(drawing,sprite);
+      return JSON.stringify([paints,sprite.x]);
+    })()`),
+    ).toBe('[2,8]')
+  })
+
+  test('following uses the confirmed center and preserves the latest local camera intention', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      const sprite=SZGame2D.createSprite();const binding=nativeHost.bind(sprite);
+      binding.apply({x:100,y:200,w:20,h:20,angle:0});
+      SZGame2D.setCamera(2,3);const release=nativeHost.follow(binding);
+      const active=[SZGame2D.cameraX(),SZGame2D.cameraY()];
+      SZGame2D.setCamera(7,8);const still=[SZGame2D.cameraX(),SZGame2D.cameraY()];
+      release();release();return JSON.stringify([active,still,[SZGame2D.cameraX(),SZGame2D.cameraY()]]);
+    })()`),
+    ).toBe('[[-50,-30],[-50,-30],[7,8]]')
+  })
+
+  test('a previous camera release cannot detach a newer target and retirement restores local view', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      const one=nativeHost.bind(SZGame2D.createSprite()),two=nativeHost.bind(SZGame2D.createSprite());
+      one.apply({x:100,y:200,w:20,h:20,angle:0});two.apply({x:200,y:300,w:20,h:20,angle:0});
+      SZGame2D.setCamera(4,5);const old=nativeHost.follow(one);nativeHost.follow(two);old();
+      const active=[SZGame2D.cameraX(),SZGame2D.cameraY()];two.retire();
+      return JSON.stringify([active,[SZGame2D.cameraX(),SZGame2D.cameraY()]]);
+    })()`),
+    ).toBe('[[50,70],[4,5]]')
+  })
+
+  test('camera refuses forged and retired bindings before reading authored properties', () => {
+    const { run } = runtime()
+    expect(run('typeof nativeHost.follow')).toBe('function')
+    expect(
+      run(`(() => {
+      const binding=nativeHost.bind(SZGame2D.createSprite());binding.retire();
+      let reads=0,refused=0;
+      const forged=new Proxy({},{get(){reads++;throw Error('read')}});
+      for(const candidate of [forged,binding])try{nativeHost.follow(candidate)}catch{refused++}
+      return JSON.stringify([refused,reads]);
+    })()`),
+    ).toBe('[2,0]')
+  })
+
+  test('disposing releases the camera and returns retired sprites to local drawing', () => {
+    const { run } = runtime()
+    expect(
+      run(`(() => {
+      let paints=0;drawing.fillRect=function(){paints++};
+      const sprite=SZGame2D.createSprite(),hidden=nativeHost.bind(sprite);hidden.retire();
+      const target=nativeHost.bind(SZGame2D.createSprite());nativeHost.follow(target);
+      SZGame2D.setCamera(0,0);nativeHost.dispose();SZGame2D.drawSprite(drawing,sprite);
+      return JSON.stringify([paints,SZGame2D.cameraX(),SZGame2D.cameraY()]);
+    })()`),
+    ).toBe('[1,0,0]')
+  })
+})
+
+test('native camera releases on actual destruction and restart without retaining a previous selection', () => {
+  const { run } = runtime()
+  expect(
+    run(`(() => {
+    const sprite=SZGame2D.createSprite(),binding=nativeHost.bind(sprite);
+    binding.apply({x:100,y:200,w:20,h:20,angle:0});SZGame2D.setCamera(7,8);
+    const old=nativeHost.follow(binding);SZGame2D.destroySprite(sprite);
+    const afterDestroy=[SZGame2D.cameraX(),SZGame2D.cameraY()];
+    let next=SZGame2D.createSprite();SZGame2D.onStart(function(){next=SZGame2D.createSprite()});
+    nativeHost.follow(nativeHost.bind(next));SZGame2D.restart();old();
+    const afterRestart=[SZGame2D.cameraX(),SZGame2D.cameraY()];
+    const current=nativeHost.bind(next);current.apply({x:100,y:200,w:20,h:20,angle:0});
+    nativeHost.follow(current);old();
+    return JSON.stringify([afterDestroy,afterRestart,[SZGame2D.cameraX(),SZGame2D.cameraY()]]);
+  })()`),
+  ).toBe('[[7,8],[0,0],[-50,-30]]')
+})
+
+test('retired sprites in groups cannot be painted until explicitly rebound', () => {
+  const { run } = runtime()
+  expect(
+    run(`(() => {
+    let paints=0;drawing.fillRect=function(){paints++};
+    const sprite=SZGame2D.createSprite();const group=SZGame2D.createGroup();
+    SZGame2D.addToGroup(group,sprite);const binding=nativeHost.bind(sprite);binding.retire();
+    SZGame2D.drawGroup(drawing,group);SZGame2D.drawGroupByY(drawing,group);
+    nativeHost.bind(sprite);SZGame2D.drawGroup(drawing,group);
+    return paints;
+  })()`),
+  ).toBe(1)
+})
+
+test('restart retires old shared drawings even when the authored program retains their references', () => {
+  const { run } = runtime()
+  expect(
+    run(`(() => {
+    let paints=0;drawing.fillRect=function(){paints++};
+    const old=SZGame2D.createSprite(),retired=SZGame2D.createSprite();
+    nativeHost.bind(old);nativeHost.bind(retired).retire();
+    let current;SZGame2D.onStart(function(){current=SZGame2D.createSprite()});
+    SZGame2D.restart();SZGame2D.drawSprite(drawing,old);SZGame2D.drawSprite(drawing,retired);
+    nativeHost.bind(current);SZGame2D.drawSprite(drawing,current);
+    const during=paints;nativeHost.dispose();SZGame2D.drawSprite(drawing,old);
+    return JSON.stringify([during,paints]);
+  })()`),
+  ).toBe('[1,2]')
+})
