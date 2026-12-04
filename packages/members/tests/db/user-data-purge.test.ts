@@ -62,12 +62,12 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
       (id, module_id, course_id, slug, title, created_at, updated_at)
       values (${lessonId}, ${moduleId}, ${courseId}, ${lessonId}, 'Aula', now(), now())`
     await conn.sql`insert into members.lesson_section_progress
-      (user_id, account_id, lesson_id, section_id, revision)
-      values (${profileId}, ${accountId}, ${lessonId}, ${randomUUID()}, 'revision')`
+      (user_id, account_id, lesson_id, section_id, revision, subject_kind)
+      values (${profileId}, ${accountId}, ${lessonId}, ${randomUUID()}, 'revision', 'learner_profile')`
     // Saúde do curso (Lote 11 da melhoria do admin): quem baixou o material também sai.
     await conn.sql`insert into members.lesson_material_downloads
-      (lesson_id, course_id, attachment_id, user_id, first_at, last_at)
-      values (${lessonId}, ${courseId}, ${randomUUID()}, ${profileId}, now(), now())`
+      (lesson_id, course_id, attachment_id, user_id, first_at, last_at, subject_kind)
+      values (${lessonId}, ${courseId}, ${randomUUID()}, ${profileId}, now(), now(), 'learner_profile')`
   }
 
   test('remove dados de todas as tabelas pessoais, inclusive as adicionadas recentemente', async () => {

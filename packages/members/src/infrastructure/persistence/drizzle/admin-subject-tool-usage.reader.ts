@@ -282,6 +282,7 @@ export class DrizzleAdminSubjectToolUsageReader implements AdminSubjectToolUsage
                 .leftJoin(lessonBlocks, eq(lessonBlocks.id, studioSubmissions.blockId))
                 .where(
                   and(
+                    eq(studioSubmissions.subjectKind, owner.subjectKind),
                     eq(studioSubmissions.userId, owner.userId),
                     inArray(studioSubmissions.lessonId, lessonIds),
                   ),

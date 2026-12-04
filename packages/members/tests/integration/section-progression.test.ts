@@ -506,7 +506,13 @@ describe('section gates across HTTP and persistence', () => {
   })
   test('completed legacy lessons remain reviewable without manufacturing section records', async () => {
     const ctx = setup()
-    await ctx.progress.markComplete(USER, ctx.lessonId, ctx.course.courseId, new Date())
+    await ctx.progress.markComplete(
+      USER,
+      ctx.lessonId,
+      ctx.course.courseId,
+      new Date(),
+      'adult_account',
+    )
     const view = await json(ctx.read())
     expect(view.sectionProgress.percent).toBe(100)
     expect(view.blocks).toHaveLength(3)

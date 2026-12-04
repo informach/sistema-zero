@@ -1,6 +1,6 @@
 {
-  "id": "5c3fa995-ee09-4315-accc-24ffa1bc5cf7",
-  "prevId": "11e0b1a4-4f0a-4f43-a9cf-ee0936416833",
+  "id": "c44ab499-ab46-447e-96b1-1e1206264c11",
+  "prevId": "34278ab6-6ed9-495c-a8d1-d3bf4edb58c2",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -8520,6 +8520,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "course_id": {
           "name": "course_id",
           "type": "uuid",
@@ -8599,7 +8605,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "course_ratings_subject_kind_check": {
+          "name": "course_ratings_subject_kind_check",
+          "value": "\"members\".\"course_ratings\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.courses": {
@@ -12010,1089 +12021,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.entitlement_access_definitions": {
-      "name": "entitlement_access_definitions",
-      "schema": "members",
-      "columns": {
-        "definition_hash": {
-          "name": "definition_hash",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reason": {
-          "name": "reason",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "interval_count": {
-          "name": "interval_count",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "body": {
-          "name": "body",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sealed": {
-          "name": "sealed",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_access_definition_hash": {
-          "name": "entitlement_access_definition_hash",
-          "value": "\"members\".\"entitlement_access_definitions\".\"definition_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "entitlement_access_definition_bounds": {
-          "name": "entitlement_access_definition_bounds",
-          "value": "\"members\".\"entitlement_access_definitions\".\"interval_count\" between 0 and 4096 and octet_length(\"members\".\"entitlement_access_definitions\".\"body\") between 1 and 524288"
-        },
-        "entitlement_access_definition_status": {
-          "name": "entitlement_access_definition_status",
-          "value": "((\"members\".\"entitlement_access_definitions\".\"status\"='resolved' and \"members\".\"entitlement_access_definitions\".\"reason\" is null) or (\"members\".\"entitlement_access_definitions\".\"status\"='review' and \"members\".\"entitlement_access_definitions\".\"interval_count\"=0 and \"members\".\"entitlement_access_definitions\".\"reason\" ~ '^[a-z][a-z0-9-]{0,199}$')) is true"
-        },
-        "entitlement_access_definition_date": {
-          "name": "entitlement_access_definition_date",
-          "value": "isfinite(\"members\".\"entitlement_access_definitions\".\"created_at\") and \"members\".\"entitlement_access_definitions\".\"created_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_definitions\".\"created_at\"<'10000-01-01'::timestamptz"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.entitlement_access_heads": {
-      "name": "entitlement_access_heads",
-      "schema": "members",
-      "columns": {
-        "entitlement_id": {
-          "name": "entitlement_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "financial_version": {
-          "name": "financial_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "financial_input_hash": {
-          "name": "financial_input_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "original_snapshot_hash": {
-          "name": "original_snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "contract_hash": {
-          "name": "contract_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "binding_hash": {
-          "name": "binding_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "dependency_hash": {
-          "name": "dependency_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_hash": {
-          "name": "content_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "licensed_definition_hash": {
-          "name": "licensed_definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "manual_definition_hash": {
-          "name": "manual_definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "admin_version": {
-          "name": "admin_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "course_policy_version": {
-          "name": "course_policy_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "normalizer_version": {
-          "name": "normalizer_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "normalizer_hash": {
-          "name": "normalizer_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "entitlement_access_head_account_idx": {
-          "name": "entitlement_access_head_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "entitlement_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "entitlement_access_head_source_idx": {
-          "name": "entitlement_access_head_source_idx",
-          "columns": [
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "entitlement_access_heads_licensed_definition_hash_entitlement_access_definitions_definition_hash_fk": {
-          "name": "entitlement_access_heads_licensed_definition_hash_entitlement_access_definitions_definition_hash_fk",
-          "tableFrom": "entitlement_access_heads",
-          "columnsFrom": [
-            "licensed_definition_hash"
-          ],
-          "tableTo": "entitlement_access_definitions",
-          "schemaTo": "members",
-          "columnsTo": [
-            "definition_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        },
-        "entitlement_access_heads_manual_definition_hash_entitlement_access_definitions_definition_hash_fk": {
-          "name": "entitlement_access_heads_manual_definition_hash_entitlement_access_definitions_definition_hash_fk",
-          "tableFrom": "entitlement_access_heads",
-          "columnsFrom": [
-            "manual_definition_hash"
-          ],
-          "tableTo": "entitlement_access_definitions",
-          "schemaTo": "members",
-          "columnsTo": [
-            "definition_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        },
-        "entitlement_access_head_entitlement_fk": {
-          "name": "entitlement_access_head_entitlement_fk",
-          "tableFrom": "entitlement_access_heads",
-          "columnsFrom": [
-            "entitlement_id"
-          ],
-          "tableTo": "entitlements",
-          "schemaTo": "members",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        },
-        "entitlement_access_head_snapshot_fk": {
-          "name": "entitlement_access_head_snapshot_fk",
-          "tableFrom": "entitlement_access_heads",
-          "columnsFrom": [
-            "entitlement_id",
-            "revision",
-            "snapshot_hash"
-          ],
-          "tableTo": "entitlement_access_snapshots",
-          "schemaTo": "members",
-          "columnsTo": [
-            "entitlement_id",
-            "revision",
-            "snapshot_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        },
-        "entitlement_access_head_current_financial_fk": {
-          "name": "entitlement_access_head_current_financial_fk",
-          "tableFrom": "entitlement_access_heads",
-          "columnsFrom": [
-            "source_kind",
-            "source_id",
-            "financial_version",
-            "financial_input_hash"
-          ],
-          "tableTo": "financial_entitlement_source_heads",
-          "schemaTo": "members",
-          "columnsTo": [
-            "source_kind",
-            "source_id",
-            "source_version",
-            "input_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "entitlement_access_heads_entitlement_id_pk": {
-          "name": "entitlement_access_heads_entitlement_id_pk",
-          "columns": [
-            "entitlement_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "entitlement_access_head_proof_uq": {
-          "name": "entitlement_access_head_proof_uq",
-          "columns": [
-            "entitlement_id",
-            "revision",
-            "snapshot_hash"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_access_head_versions": {
-          "name": "entitlement_access_head_versions",
-          "value": "\"members\".\"entitlement_access_heads\".\"revision\" between 1 and 9007199254740991 and \"members\".\"entitlement_access_heads\".\"financial_version\" between 1 and 9007199254740991 and (\"members\".\"entitlement_access_heads\".\"admin_version\" is null or \"members\".\"entitlement_access_heads\".\"admin_version\" between 0 and 9007199254740991) and (\"members\".\"entitlement_access_heads\".\"course_policy_version\" is null or \"members\".\"entitlement_access_heads\".\"course_policy_version\" between 0 and 9007199254740991) and \"members\".\"entitlement_access_heads\".\"normalizer_version\">0"
-        },
-        "entitlement_access_head_identity": {
-          "name": "entitlement_access_head_identity",
-          "value": "\"members\".\"entitlement_access_heads\".\"source_kind\" in ('payment','subscription')"
-        },
-        "entitlement_access_head_hashes": {
-          "name": "entitlement_access_head_hashes",
-          "value": "\"members\".\"entitlement_access_heads\".\"financial_input_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"original_snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"contract_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"binding_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"dependency_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_heads\".\"normalizer_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "entitlement_access_head_dates": {
-          "name": "entitlement_access_head_dates",
-          "value": "isfinite(\"members\".\"entitlement_access_heads\".\"created_at\") and isfinite(\"members\".\"entitlement_access_heads\".\"updated_at\") and \"members\".\"entitlement_access_heads\".\"created_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_heads\".\"updated_at\"<'10000-01-01'::timestamptz and \"members\".\"entitlement_access_heads\".\"updated_at\">=\"members\".\"entitlement_access_heads\".\"created_at\""
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.entitlement_access_intervals": {
-      "name": "entitlement_access_intervals",
-      "schema": "members",
-      "columns": {
-        "definition_hash": {
-          "name": "definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "starts_at": {
-          "name": "starts_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ends_at": {
-          "name": "ends_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "entitlement_access_intervals_definition_hash_entitlement_access_definitions_definition_hash_fk": {
-          "name": "entitlement_access_intervals_definition_hash_entitlement_access_definitions_definition_hash_fk",
-          "tableFrom": "entitlement_access_intervals",
-          "columnsFrom": [
-            "definition_hash"
-          ],
-          "tableTo": "entitlement_access_definitions",
-          "schemaTo": "members",
-          "columnsTo": [
-            "definition_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
-        }
-      },
-      "compositePrimaryKeys": {
-        "entitlement_access_intervals_definition_hash_starts_at_pk": {
-          "name": "entitlement_access_intervals_definition_hash_starts_at_pk",
-          "columns": [
-            "definition_hash",
-            "starts_at"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_access_interval_dates": {
-          "name": "entitlement_access_interval_dates",
-          "value": "isfinite(\"members\".\"entitlement_access_intervals\".\"starts_at\") and \"members\".\"entitlement_access_intervals\".\"starts_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_intervals\".\"starts_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"entitlement_access_intervals\".\"starts_at\")=\"members\".\"entitlement_access_intervals\".\"starts_at\" and (\"members\".\"entitlement_access_intervals\".\"ends_at\" is null or (isfinite(\"members\".\"entitlement_access_intervals\".\"ends_at\") and \"members\".\"entitlement_access_intervals\".\"ends_at\">\"members\".\"entitlement_access_intervals\".\"starts_at\" and \"members\".\"entitlement_access_intervals\".\"ends_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"entitlement_access_intervals\".\"ends_at\")=\"members\".\"entitlement_access_intervals\".\"ends_at\"))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.entitlement_access_reconciliations": {
-      "name": "entitlement_access_reconciliations",
-      "schema": "members",
-      "columns": {
-        "entitlement_id": {
-          "name": "entitlement_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "record_version": {
-          "name": "record_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "entitlement_version": {
-          "name": "entitlement_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "revoked_at": {
-          "name": "revoked_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "original_snapshot_hash": {
-          "name": "original_snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "access_revision": {
-          "name": "access_revision",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "access_snapshot_hash": {
-          "name": "access_snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "state_hash": {
-          "name": "state_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "recorded_at": {
-          "name": "recorded_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "entitlement_access_reconciliation_account_idx": {
-          "name": "entitlement_access_reconciliation_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "entitlement_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "entitlement_access_reconciliation_entitlement_fk": {
-          "name": "entitlement_access_reconciliation_entitlement_fk",
-          "tableFrom": "entitlement_access_reconciliations",
-          "columnsFrom": [
-            "entitlement_id"
-          ],
-          "tableTo": "entitlements",
-          "schemaTo": "members",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        },
-        "entitlement_access_reconciliation_head_fk": {
-          "name": "entitlement_access_reconciliation_head_fk",
-          "tableFrom": "entitlement_access_reconciliations",
-          "columnsFrom": [
-            "entitlement_id",
-            "access_revision",
-            "access_snapshot_hash"
-          ],
-          "tableTo": "entitlement_access_heads",
-          "schemaTo": "members",
-          "columnsTo": [
-            "entitlement_id",
-            "revision",
-            "snapshot_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_access_reconciliation_state": {
-          "name": "entitlement_access_reconciliation_state",
-          "value": "(\"members\".\"entitlement_access_reconciliations\".\"record_version\"=1 and \"members\".\"entitlement_access_reconciliations\".\"source_kind\" in ('payment','subscription') and \"members\".\"entitlement_access_reconciliations\".\"status\" in ('active','revoked','expired','pending') and \"members\".\"entitlement_access_reconciliations\".\"entitlement_version\">=0 and \"members\".\"entitlement_access_reconciliations\".\"access_revision\" between 1 and 9007199254740991) is true"
-        },
-        "entitlement_access_reconciliation_hashes": {
-          "name": "entitlement_access_reconciliation_hashes",
-          "value": "(\"members\".\"entitlement_access_reconciliations\".\"original_snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_reconciliations\".\"access_snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_reconciliations\".\"state_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "entitlement_access_reconciliation_dates": {
-          "name": "entitlement_access_reconciliation_dates",
-          "value": "isfinite(\"members\".\"entitlement_access_reconciliations\".\"recorded_at\") and \"members\".\"entitlement_access_reconciliations\".\"recorded_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_reconciliations\".\"recorded_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"entitlement_access_reconciliations\".\"recorded_at\")=\"members\".\"entitlement_access_reconciliations\".\"recorded_at\"\n    and (\"members\".\"entitlement_access_reconciliations\".\"expires_at\" is null or (isfinite(\"members\".\"entitlement_access_reconciliations\".\"expires_at\") and \"members\".\"entitlement_access_reconciliations\".\"expires_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_reconciliations\".\"expires_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"entitlement_access_reconciliations\".\"expires_at\")=\"members\".\"entitlement_access_reconciliations\".\"expires_at\"))\n    and (\"members\".\"entitlement_access_reconciliations\".\"revoked_at\" is null or (isfinite(\"members\".\"entitlement_access_reconciliations\".\"revoked_at\") and \"members\".\"entitlement_access_reconciliations\".\"revoked_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_reconciliations\".\"revoked_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"entitlement_access_reconciliations\".\"revoked_at\")=\"members\".\"entitlement_access_reconciliations\".\"revoked_at\"))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.entitlement_access_snapshots": {
-      "name": "entitlement_access_snapshots",
-      "schema": "members",
-      "columns": {
-        "entitlement_id": {
-          "name": "entitlement_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "financial_version": {
-          "name": "financial_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "financial_input_hash": {
-          "name": "financial_input_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "original_snapshot_hash": {
-          "name": "original_snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "contract_hash": {
-          "name": "contract_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "binding_hash": {
-          "name": "binding_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "dependency_hash": {
-          "name": "dependency_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_hash": {
-          "name": "content_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "licensed_definition_hash": {
-          "name": "licensed_definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "manual_definition_hash": {
-          "name": "manual_definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "admin_version": {
-          "name": "admin_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "course_policy_version": {
-          "name": "course_policy_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "normalizer_version": {
-          "name": "normalizer_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "normalizer_hash": {
-          "name": "normalizer_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "recorded_at": {
-          "name": "recorded_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "entitlement_access_snapshot_account_idx": {
-          "name": "entitlement_access_snapshot_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "recorded_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "entitlement_access_snapshots_licensed_definition_hash_entitlement_access_definitions_definition_hash_fk": {
-          "name": "entitlement_access_snapshots_licensed_definition_hash_entitlement_access_definitions_definition_hash_fk",
-          "tableFrom": "entitlement_access_snapshots",
-          "columnsFrom": [
-            "licensed_definition_hash"
-          ],
-          "tableTo": "entitlement_access_definitions",
-          "schemaTo": "members",
-          "columnsTo": [
-            "definition_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        },
-        "entitlement_access_snapshots_manual_definition_hash_entitlement_access_definitions_definition_hash_fk": {
-          "name": "entitlement_access_snapshots_manual_definition_hash_entitlement_access_definitions_definition_hash_fk",
-          "tableFrom": "entitlement_access_snapshots",
-          "columnsFrom": [
-            "manual_definition_hash"
-          ],
-          "tableTo": "entitlement_access_definitions",
-          "schemaTo": "members",
-          "columnsTo": [
-            "definition_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "entitlement_access_snapshots_entitlement_id_revision_pk": {
-          "name": "entitlement_access_snapshots_entitlement_id_revision_pk",
-          "columns": [
-            "entitlement_id",
-            "revision"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "entitlement_access_snapshot_event_uq": {
-          "name": "entitlement_access_snapshot_event_uq",
-          "columns": [
-            "event_id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "entitlement_access_snapshot_proof_uq": {
-          "name": "entitlement_access_snapshot_proof_uq",
-          "columns": [
-            "entitlement_id",
-            "revision",
-            "snapshot_hash"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_access_snapshot_versions": {
-          "name": "entitlement_access_snapshot_versions",
-          "value": "\"members\".\"entitlement_access_snapshots\".\"revision\" between 1 and 9007199254740991 and \"members\".\"entitlement_access_snapshots\".\"financial_version\" between 1 and 9007199254740991 and (\"members\".\"entitlement_access_snapshots\".\"admin_version\" is null or \"members\".\"entitlement_access_snapshots\".\"admin_version\" between 0 and 9007199254740991) and (\"members\".\"entitlement_access_snapshots\".\"course_policy_version\" is null or \"members\".\"entitlement_access_snapshots\".\"course_policy_version\" between 0 and 9007199254740991) and \"members\".\"entitlement_access_snapshots\".\"normalizer_version\">0"
-        },
-        "entitlement_access_snapshot_identity": {
-          "name": "entitlement_access_snapshot_identity",
-          "value": "\"members\".\"entitlement_access_snapshots\".\"source_kind\" in ('payment','subscription')"
-        },
-        "entitlement_access_snapshot_hashes": {
-          "name": "entitlement_access_snapshot_hashes",
-          "value": "\"members\".\"entitlement_access_snapshots\".\"financial_input_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"original_snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"contract_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"binding_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"dependency_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_access_snapshots\".\"normalizer_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "entitlement_access_snapshot_body": {
-          "name": "entitlement_access_snapshot_body",
-          "value": "(jsonb_typeof(\"members\".\"entitlement_access_snapshots\".\"snapshot\")='object' and octet_length(\"members\".\"entitlement_access_snapshots\".\"snapshot\"::text)<=16384 and \"members\".\"entitlement_access_snapshots\".\"snapshot\"->'version'='1'::jsonb and \"members\".\"entitlement_access_snapshots\".\"snapshot\"->'revision'=to_jsonb(\"members\".\"entitlement_access_snapshots\".\"revision\") and \"members\".\"entitlement_access_snapshots\".\"snapshot\"->>'eventId'=\"members\".\"entitlement_access_snapshots\".\"event_id\"::text and \"members\".\"entitlement_access_snapshots\".\"snapshot\"->>'snapshotHash'=\"members\".\"entitlement_access_snapshots\".\"snapshot_hash\") is true"
-        },
-        "entitlement_access_snapshot_date": {
-          "name": "entitlement_access_snapshot_date",
-          "value": "isfinite(\"members\".\"entitlement_access_snapshots\".\"recorded_at\") and \"members\".\"entitlement_access_snapshots\".\"recorded_at\">='0100-01-01'::timestamptz and \"members\".\"entitlement_access_snapshots\".\"recorded_at\"<'10000-01-01'::timestamptz"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.entitlement_admin_actions": {
-      "name": "entitlement_admin_actions",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "record_version": {
-          "name": "record_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 1
-        },
-        "entitlement_id": {
-          "name": "entitlement_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "owner_id": {
-          "name": "owner_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "actor_id": {
-          "name": "actor_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "previous_version": {
-          "name": "previous_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "resulting_version": {
-          "name": "resulting_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "action": {
-          "name": "action",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "effective_at": {
-          "name": "effective_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "requested_expires_at": {
-          "name": "requested_expires_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "previous_status": {
-          "name": "previous_status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "previous_expires_at": {
-          "name": "previous_expires_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "previous_revoked_at": {
-          "name": "previous_revoked_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "resulting_status": {
-          "name": "resulting_status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "resulting_expires_at": {
-          "name": "resulting_expires_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "resulting_revoked_at": {
-          "name": "resulting_revoked_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "payload_hash": {
-          "name": "payload_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "entitlement_admin_action_owner_idx": {
-          "name": "entitlement_admin_action_owner_idx",
-          "columns": [
-            {
-              "expression": "owner_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "effective_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "entitlement_admin_action_source_idx": {
-          "name": "entitlement_admin_action_source_idx",
-          "columns": [
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "entitlement_admin_action_version_uq": {
-          "name": "entitlement_admin_action_version_uq",
-          "columns": [
-            "entitlement_id",
-            "resulting_version"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "entitlement_admin_action_record_version": {
-          "name": "entitlement_admin_action_record_version",
-          "value": "\"members\".\"entitlement_admin_actions\".\"record_version\" in (1,2)"
-        },
-        "entitlement_admin_action_identity": {
-          "name": "entitlement_admin_action_identity",
-          "value": "\"members\".\"entitlement_admin_actions\".\"source_kind\" in ('payment','subscription','manual') and length(\"members\".\"entitlement_admin_actions\".\"source_id\") between 1 and 4096 and \"members\".\"entitlement_admin_actions\".\"action\" in ('revoke','expire','extend')"
-        },
-        "entitlement_admin_action_versions": {
-          "name": "entitlement_admin_action_versions",
-          "value": "\"members\".\"entitlement_admin_actions\".\"previous_version\" >= 0 and \"members\".\"entitlement_admin_actions\".\"resulting_version\"::bigint=\"members\".\"entitlement_admin_actions\".\"previous_version\"::bigint+1"
-        },
-        "entitlement_admin_action_status": {
-          "name": "entitlement_admin_action_status",
-          "value": "\"members\".\"entitlement_admin_actions\".\"previous_status\" in ('active','revoked','expired','pending') and \"members\".\"entitlement_admin_actions\".\"resulting_status\" in ('active','revoked','expired','pending')"
-        },
-        "entitlement_admin_action_hashes": {
-          "name": "entitlement_admin_action_hashes",
-          "value": "\"members\".\"entitlement_admin_actions\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"entitlement_admin_actions\".\"payload_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "entitlement_admin_action_dates": {
-          "name": "entitlement_admin_action_dates",
-          "value": "isfinite(\"members\".\"entitlement_admin_actions\".\"effective_at\") and isfinite(\"members\".\"entitlement_admin_actions\".\"created_at\") and (\"members\".\"entitlement_admin_actions\".\"previous_expires_at\" is null or isfinite(\"members\".\"entitlement_admin_actions\".\"previous_expires_at\")) and (\"members\".\"entitlement_admin_actions\".\"previous_revoked_at\" is null or isfinite(\"members\".\"entitlement_admin_actions\".\"previous_revoked_at\")) and (\"members\".\"entitlement_admin_actions\".\"resulting_expires_at\" is null or isfinite(\"members\".\"entitlement_admin_actions\".\"resulting_expires_at\")) and (\"members\".\"entitlement_admin_actions\".\"resulting_revoked_at\" is null or isfinite(\"members\".\"entitlement_admin_actions\".\"resulting_revoked_at\"))"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.entitlement_lifecycle_messages_sent": {
       "name": "entitlement_lifecycle_messages_sent",
       "schema": "members",
@@ -13387,599 +12315,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.financial_entitlement_source_heads": {
-      "name": "financial_entitlement_source_heads",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "consumer_id": {
-          "name": "consumer_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "input_hash": {
-          "name": "input_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "contract_hash": {
-          "name": "contract_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_observed_at": {
-          "name": "source_observed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "deletion_fenced_at": {
-          "name": "deletion_fenced_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "financial_entitlement_source_account_idx": {
-          "name": "financial_entitlement_source_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "financial_entitlement_source_heads_event_id_hosting_inbox_event_id_fk": {
-          "name": "financial_entitlement_source_heads_event_id_hosting_inbox_event_id_fk",
-          "tableFrom": "financial_entitlement_source_heads",
-          "columnsFrom": [
-            "event_id"
-          ],
-          "tableTo": "hosting_inbox",
-          "schemaTo": "members",
-          "columnsTo": [
-            "event_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "financial_entitlement_source_heads_source_kind_source_id_pk": {
-          "name": "financial_entitlement_source_heads_source_kind_source_id_pk",
-          "columns": [
-            "source_kind",
-            "source_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "financial_entitlement_source_current_proof_uq": {
-          "name": "financial_entitlement_source_current_proof_uq",
-          "columns": [
-            "source_kind",
-            "source_id",
-            "source_version",
-            "input_hash"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "financial_entitlement_source_identity": {
-          "name": "financial_entitlement_source_identity",
-          "value": "\"members\".\"financial_entitlement_source_heads\".\"source_kind\" in ('payment','subscription') and length(\"members\".\"financial_entitlement_source_heads\".\"consumer_id\") between 1 and 1024 and \"members\".\"financial_entitlement_source_heads\".\"source_version\" between 1 and 9007199254740991"
-        },
-        "financial_entitlement_source_hashes": {
-          "name": "financial_entitlement_source_hashes",
-          "value": "\"members\".\"financial_entitlement_source_heads\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"financial_entitlement_source_heads\".\"input_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"financial_entitlement_source_heads\".\"contract_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "financial_entitlement_source_snapshot": {
-          "name": "financial_entitlement_source_snapshot",
-          "value": "(jsonb_typeof(\"members\".\"financial_entitlement_source_heads\".\"snapshot\")='object' and \"members\".\"financial_entitlement_source_heads\".\"snapshot\"->'version'='1'::jsonb and octet_length(\"members\".\"financial_entitlement_source_heads\".\"snapshot\"::text)<=3145728) is true"
-        },
-        "financial_entitlement_source_dates": {
-          "name": "financial_entitlement_source_dates",
-          "value": "isfinite(\"members\".\"financial_entitlement_source_heads\".\"source_observed_at\") and isfinite(\"members\".\"financial_entitlement_source_heads\".\"created_at\") and isfinite(\"members\".\"financial_entitlement_source_heads\".\"updated_at\") and (\"members\".\"financial_entitlement_source_heads\".\"deletion_fenced_at\" is null or isfinite(\"members\".\"financial_entitlement_source_heads\".\"deletion_fenced_at\"))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.financial_notification_sources": {
-      "name": "financial_notification_sources",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "consumer_id": {
-          "name": "consumer_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "token": {
-          "name": "token",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "date_trunc('milliseconds',now())"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "date_trunc('milliseconds',now())"
-        }
-      },
-      "indexes": {
-        "financial_notification_lease_event_idx": {
-          "name": "financial_notification_lease_event_idx",
-          "columns": [
-            {
-              "expression": "event_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "where": "\"members\".\"financial_notification_sources\".\"event_id\" is not null",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "financial_notification_sources_event_id_financial_source_notifications_event_id_fk": {
-          "name": "financial_notification_sources_event_id_financial_source_notifications_event_id_fk",
-          "tableFrom": "financial_notification_sources",
-          "columnsFrom": [
-            "event_id"
-          ],
-          "tableTo": "financial_source_notifications",
-          "schemaTo": "members",
-          "columnsTo": [
-            "event_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "financial_notification_sources_source_kind_source_id_pk": {
-          "name": "financial_notification_sources_source_kind_source_id_pk",
-          "columns": [
-            "source_kind",
-            "source_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "financial_notification_source_owner_uq": {
-          "name": "financial_notification_source_owner_uq",
-          "columns": [
-            "source_kind",
-            "source_id",
-            "consumer_id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "financial_notification_source_token_uq": {
-          "name": "financial_notification_source_token_uq",
-          "columns": [
-            "token"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "financial_notification_source_identity": {
-          "name": "financial_notification_source_identity",
-          "value": "\"members\".\"financial_notification_sources\".\"source_kind\" in ('payment','subscription') and length(\"members\".\"financial_notification_sources\".\"consumer_id\") between 1 and 1024 and octet_length(\"members\".\"financial_notification_sources\".\"consumer_id\")=length(\"members\".\"financial_notification_sources\".\"consumer_id\") and \"members\".\"financial_notification_sources\".\"consumer_id\" ~ '^[!-~]+$'"
-        },
-        "financial_notification_source_lease": {
-          "name": "financial_notification_source_lease",
-          "value": "((\"members\".\"financial_notification_sources\".\"token\" is null)=(\"members\".\"financial_notification_sources\".\"event_id\" is null) and (\"members\".\"financial_notification_sources\".\"token\" is null)=(\"members\".\"financial_notification_sources\".\"lease_until\" is null) and (\"members\".\"financial_notification_sources\".\"lease_until\" is null or (isfinite(\"members\".\"financial_notification_sources\".\"lease_until\") and \"members\".\"financial_notification_sources\".\"lease_until\">\"members\".\"financial_notification_sources\".\"updated_at\" and \"members\".\"financial_notification_sources\".\"lease_until\"<=\"members\".\"financial_notification_sources\".\"updated_at\"+interval '75 seconds'))) is true"
-        },
-        "financial_notification_source_dates": {
-          "name": "financial_notification_source_dates",
-          "value": "isfinite(\"members\".\"financial_notification_sources\".\"created_at\") and isfinite(\"members\".\"financial_notification_sources\".\"updated_at\") and \"members\".\"financial_notification_sources\".\"updated_at\">=\"members\".\"financial_notification_sources\".\"created_at\""
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.financial_source_notifications": {
-      "name": "financial_source_notifications",
-      "schema": "members",
-      "columns": {
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "consumer_id": {
-          "name": "consumer_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "state": {
-          "name": "state",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'pending'"
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "next_attempt_at": {
-          "name": "next_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "date_trunc('milliseconds',now())"
-        },
-        "last_attempt_at": {
-          "name": "last_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "last_reason": {
-          "name": "last_reason",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "outcome": {
-          "name": "outcome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "observed_source_version": {
-          "name": "observed_source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "received_at": {
-          "name": "received_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "date_trunc('milliseconds',now())"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "date_trunc('milliseconds',now())"
-        },
-        "completed_at": {
-          "name": "completed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "financial_notification_due_idx": {
-          "name": "financial_notification_due_idx",
-          "columns": [
-            {
-              "expression": "next_attempt_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_version",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "where": "\"members\".\"financial_source_notifications\".\"state\"='pending'",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "financial_notification_source_owner_fk": {
-          "name": "financial_notification_source_owner_fk",
-          "tableFrom": "financial_source_notifications",
-          "columnsFrom": [
-            "source_kind",
-            "source_id",
-            "consumer_id"
-          ],
-          "tableTo": "financial_notification_sources",
-          "schemaTo": "members",
-          "columnsTo": [
-            "source_kind",
-            "source_id",
-            "consumer_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "financial_notification_source_version_uq": {
-          "name": "financial_notification_source_version_uq",
-          "columns": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "financial_notification_identity": {
-          "name": "financial_notification_identity",
-          "value": "\"members\".\"financial_source_notifications\".\"source_kind\" in ('payment','subscription') and length(\"members\".\"financial_source_notifications\".\"consumer_id\") between 1 and 1024 and octet_length(\"members\".\"financial_source_notifications\".\"consumer_id\")=length(\"members\".\"financial_source_notifications\".\"consumer_id\") and \"members\".\"financial_source_notifications\".\"consumer_id\" ~ '^[!-~]+$' and \"members\".\"financial_source_notifications\".\"source_version\" between 1 and 9007199254740991 and \"members\".\"financial_source_notifications\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "financial_notification_attempts": {
-          "name": "financial_notification_attempts",
-          "value": "\"members\".\"financial_source_notifications\".\"attempts\">=0"
-        },
-        "financial_notification_state": {
-          "name": "financial_notification_state",
-          "value": "(\"members\".\"financial_source_notifications\".\"state\" in ('pending','completed','review') and ((\"members\".\"financial_source_notifications\".\"state\"='pending')=(\"members\".\"financial_source_notifications\".\"next_attempt_at\" is not null)) and ((\"members\".\"financial_source_notifications\".\"state\"='completed')=(\"members\".\"financial_source_notifications\".\"completed_at\" is not null)) and ((\"members\".\"financial_source_notifications\".\"state\"='completed')=(\"members\".\"financial_source_notifications\".\"outcome\" is not null)) and ((\"members\".\"financial_source_notifications\".\"state\"='completed')=(\"members\".\"financial_source_notifications\".\"observed_source_version\" is not null))) is true"
-        },
-        "financial_notification_outcome": {
-          "name": "financial_notification_outcome",
-          "value": "\"members\".\"financial_source_notifications\".\"outcome\" is null or \"members\".\"financial_source_notifications\".\"outcome\" in ('applied','refreshed','obsolete','account-deleted')"
-        },
-        "financial_notification_reason": {
-          "name": "financial_notification_reason",
-          "value": "\"members\".\"financial_source_notifications\".\"last_reason\" is null or \"members\".\"financial_source_notifications\".\"last_reason\" in ('ORIGINAL_REQUIRED','SOURCE_BINDING_REQUIRED','BUYER_REQUIRED','FIRST_DELIVERY_REQUIRED','FINANCING_REQUIRED','PEER_UNAVAILABLE','CONTRACT_CONFLICT','ACCOUNT_INACTIVE','ATTEMPT_LIMIT')"
-        },
-        "financial_notification_observed_version": {
-          "name": "financial_notification_observed_version",
-          "value": "\"members\".\"financial_source_notifications\".\"observed_source_version\" is null or \"members\".\"financial_source_notifications\".\"observed_source_version\" between \"members\".\"financial_source_notifications\".\"source_version\" and 9007199254740991"
-        },
-        "financial_notification_dates": {
-          "name": "financial_notification_dates",
-          "value": "(isfinite(\"members\".\"financial_source_notifications\".\"received_at\") and isfinite(\"members\".\"financial_source_notifications\".\"updated_at\") and \"members\".\"financial_source_notifications\".\"updated_at\">=\"members\".\"financial_source_notifications\".\"received_at\" and (\"members\".\"financial_source_notifications\".\"last_attempt_at\" is null or (isfinite(\"members\".\"financial_source_notifications\".\"last_attempt_at\") and \"members\".\"financial_source_notifications\".\"last_attempt_at\">=\"members\".\"financial_source_notifications\".\"received_at\" and \"members\".\"financial_source_notifications\".\"last_attempt_at\"<=\"members\".\"financial_source_notifications\".\"updated_at\")) and (\"members\".\"financial_source_notifications\".\"next_attempt_at\" is null or (isfinite(\"members\".\"financial_source_notifications\".\"next_attempt_at\") and \"members\".\"financial_source_notifications\".\"next_attempt_at\">=\"members\".\"financial_source_notifications\".\"received_at\" and \"members\".\"financial_source_notifications\".\"next_attempt_at\"<=\"members\".\"financial_source_notifications\".\"updated_at\"+interval '15 minutes')) and (\"members\".\"financial_source_notifications\".\"completed_at\" is null or (isfinite(\"members\".\"financial_source_notifications\".\"completed_at\") and \"members\".\"financial_source_notifications\".\"completed_at\">=\"members\".\"financial_source_notifications\".\"received_at\" and \"members\".\"financial_source_notifications\".\"completed_at\"<=\"members\".\"financial_source_notifications\".\"updated_at\"))) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.financial_source_refresh_claims": {
-      "name": "financial_source_refresh_claims",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "token": {
-          "name": "token",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "next_attempt_at": {
-          "name": "next_attempt_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "financial_refresh_source_fk": {
-          "name": "financial_refresh_source_fk",
-          "tableFrom": "financial_source_refresh_claims",
-          "columnsFrom": [
-            "source_kind",
-            "source_id"
-          ],
-          "tableTo": "financial_entitlement_source_heads",
-          "schemaTo": "members",
-          "columnsTo": [
-            "source_kind",
-            "source_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        }
-      },
-      "compositePrimaryKeys": {
-        "financial_source_refresh_claims_source_kind_source_id_pk": {
-          "name": "financial_source_refresh_claims_source_kind_source_id_pk",
-          "columns": [
-            "source_kind",
-            "source_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "financial_refresh_source_kind": {
-          "name": "financial_refresh_source_kind",
-          "value": "\"members\".\"financial_source_refresh_claims\".\"source_kind\" in ('payment','subscription')"
-        },
-        "financial_refresh_lease_pair": {
-          "name": "financial_refresh_lease_pair",
-          "value": "(\"members\".\"financial_source_refresh_claims\".\"token\" is null)=(\"members\".\"financial_source_refresh_claims\".\"lease_until\" is null)"
-        },
-        "financial_refresh_dates": {
-          "name": "financial_refresh_dates",
-          "value": "(\n      isfinite(\"members\".\"financial_source_refresh_claims\".\"updated_at\") and \"members\".\"financial_source_refresh_claims\".\"updated_at\">='0100-01-01'::timestamptz and \"members\".\"financial_source_refresh_claims\".\"updated_at\"<'10000-01-01'::timestamptz\n      and isfinite(\"members\".\"financial_source_refresh_claims\".\"next_attempt_at\") and \"members\".\"financial_source_refresh_claims\".\"next_attempt_at\">=\"members\".\"financial_source_refresh_claims\".\"updated_at\"\n      and \"members\".\"financial_source_refresh_claims\".\"next_attempt_at\"<=\"members\".\"financial_source_refresh_claims\".\"updated_at\"+interval '20 seconds'\n      and (\"members\".\"financial_source_refresh_claims\".\"lease_until\" is null or (isfinite(\"members\".\"financial_source_refresh_claims\".\"lease_until\")\n        and \"members\".\"financial_source_refresh_claims\".\"lease_until\">\"members\".\"financial_source_refresh_claims\".\"updated_at\" and \"members\".\"financial_source_refresh_claims\".\"lease_until\"<=\"members\".\"financial_source_refresh_claims\".\"updated_at\"+interval '20 seconds'))\n    ) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.gallery_copy_attempts": {
       "name": "gallery_copy_attempts",
       "schema": "members",
@@ -14001,6 +12336,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "block_id": {
           "name": "block_id",
@@ -14119,7 +12460,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "gallery_copy_attempts_subject_kind_check": {
+          "name": "gallery_copy_attempts_subject_kind_check",
+          "value": "\"members\".\"gallery_copy_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.gamification_profiles": {
@@ -15140,285 +13486,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.hosting_inbox": {
-      "name": "hosting_inbox",
-      "schema": "members",
-      "columns": {
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "source": {
-          "name": "source",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "aggregate_id": {
-          "name": "aggregate_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "payload_hash": {
-          "name": "payload_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "received_at": {
-          "name": "received_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "processed_at": {
-          "name": "processed_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "outcome": {
-          "name": "outcome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "hosting_inbox_aggregate_idx": {
-          "name": "hosting_inbox_aggregate_idx",
-          "columns": [
-            {
-              "expression": "source",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "aggregate_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_version",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "hosting_inbox_pending_idx": {
-          "name": "hosting_inbox_pending_idx",
-          "columns": [
-            {
-              "expression": "received_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "where": "\"members\".\"hosting_inbox\".\"processed_at\" is null",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "hosting_inbox_source": {
-          "name": "hosting_inbox_source",
-          "value": "(\"members\".\"hosting_inbox\".\"source\" ~ '^[a-z][a-z0-9.-]{0,47}$' and length(\"members\".\"hosting_inbox\".\"aggregate_id\") between 1 and 160 and \"members\".\"hosting_inbox\".\"source_version\" between 1 and 9007199254740991) is true"
-        },
-        "hosting_inbox_hash": {
-          "name": "hosting_inbox_hash",
-          "value": "(\"members\".\"hosting_inbox\".\"payload_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "hosting_inbox_outcome": {
-          "name": "hosting_inbox_outcome",
-          "value": "((\"members\".\"hosting_inbox\".\"processed_at\" is null and \"members\".\"hosting_inbox\".\"outcome\" is null) or (\"members\".\"hosting_inbox\".\"processed_at\" is not null and \"members\".\"hosting_inbox\".\"outcome\" in ('applied','obsolete'))) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.hosting_outbox": {
-      "name": "hosting_outbox",
-      "schema": "members",
-      "columns": {
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "aggregate_id": {
-          "name": "aggregate_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "aggregate_version": {
-          "name": "aggregate_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "payload": {
-          "name": "payload",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "payload_hash": {
-          "name": "payload_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "available_at": {
-          "name": "available_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "lease_owner": {
-          "name": "lease_owner",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "delivered_at": {
-          "name": "delivered_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "hosting_outbox_ready_idx": {
-          "name": "hosting_outbox_ready_idx",
-          "columns": [
-            {
-              "expression": "available_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "where": "\"members\".\"hosting_outbox\".\"delivered_at\" is null",
-          "concurrently": false
-        },
-        "hosting_outbox_lease_idx": {
-          "name": "hosting_outbox_lease_idx",
-          "columns": [
-            {
-              "expression": "lease_until",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "where": "\"members\".\"hosting_outbox\".\"delivered_at\" is null",
-          "concurrently": false
-        },
-        "hosting_outbox_aggregate_idx": {
-          "name": "hosting_outbox_aggregate_idx",
-          "columns": [
-            {
-              "expression": "aggregate_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "aggregate_version",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "hosting_outbox_version": {
-          "name": "hosting_outbox_version",
-          "value": "(\"members\".\"hosting_outbox\".\"aggregate_version\" between 1 and 9007199254740991) is true"
-        },
-        "hosting_outbox_kind": {
-          "name": "hosting_outbox_kind",
-          "value": "(\"members\".\"hosting_outbox\".\"kind\" ~ '^[a-z][a-z0-9.-]{0,95}$') is true"
-        },
-        "hosting_outbox_payload": {
-          "name": "hosting_outbox_payload",
-          "value": "(jsonb_typeof(\"members\".\"hosting_outbox\".\"payload\") = 'object' and octet_length(\"members\".\"hosting_outbox\".\"payload\"::text) <= 65536 and \"members\".\"hosting_outbox\".\"payload_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "hosting_outbox_attempts": {
-          "name": "hosting_outbox_attempts",
-          "value": "(\"members\".\"hosting_outbox\".\"attempts\" between 0 and 2147483647) is true"
-        },
-        "hosting_outbox_lease": {
-          "name": "hosting_outbox_lease",
-          "value": "((\"members\".\"hosting_outbox\".\"lease_owner\" is null) = (\"members\".\"hosting_outbox\".\"lease_until\" is null)) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.hub_moderation_delivery_receipts": {
       "name": "hub_moderation_delivery_receipts",
       "schema": "members",
@@ -15519,259 +13586,6 @@
         "hub_moderation_receipts_hash_ck": {
           "name": "hub_moderation_receipts_hash_ck",
           "value": "\"members\".\"hub_moderation_delivery_receipts\".\"payload_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"hub_moderation_delivery_receipts\".\"source_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"hub_moderation_delivery_receipts\".\"receipt_hash\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.independent_entitlement_access_heads": {
-      "name": "independent_entitlement_access_heads",
-      "schema": "members",
-      "columns": {
-        "entitlement_id": {
-          "name": "entitlement_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "grant_hash": {
-          "name": "grant_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "definition_hash": {
-          "name": "definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "normalizer_version": {
-          "name": "normalizer_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "normalizer_hash": {
-          "name": "normalizer_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "admin_version": {
-          "name": "admin_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "entitlement_version": {
-          "name": "entitlement_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "revoked_at": {
-          "name": "revoked_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "normalized_at": {
-          "name": "normalized_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "independent_access_owner_idx": {
-          "name": "independent_access_owner_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "entitlement_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "independent_access_original_fk": {
-          "name": "independent_access_original_fk",
-          "tableFrom": "independent_entitlement_access_heads",
-          "columnsFrom": [
-            "entitlement_id",
-            "grant_hash"
-          ],
-          "tableTo": "independent_entitlement_grants",
-          "schemaTo": "members",
-          "columnsTo": [
-            "entitlement_id",
-            "record_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        },
-        "independent_access_definition_fk": {
-          "name": "independent_access_definition_fk",
-          "tableFrom": "independent_entitlement_access_heads",
-          "columnsFrom": [
-            "definition_hash"
-          ],
-          "tableTo": "entitlement_access_definitions",
-          "schemaTo": "members",
-          "columnsTo": [
-            "definition_hash"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "independent_access_versions": {
-          "name": "independent_access_versions",
-          "value": "(\"members\".\"independent_entitlement_access_heads\".\"normalizer_version\">=1 and \"members\".\"independent_entitlement_access_heads\".\"admin_version\">=0 and \"members\".\"independent_entitlement_access_heads\".\"entitlement_version\">=\"members\".\"independent_entitlement_access_heads\".\"admin_version\" and \"members\".\"independent_entitlement_access_heads\".\"status\" in ('active','revoked','expired','pending')) is true"
-        },
-        "independent_access_hashes": {
-          "name": "independent_access_hashes",
-          "value": "(\"members\".\"independent_entitlement_access_heads\".\"grant_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"independent_entitlement_access_heads\".\"definition_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"independent_entitlement_access_heads\".\"normalizer_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "independent_access_dates": {
-          "name": "independent_access_dates",
-          "value": "isfinite(\"members\".\"independent_entitlement_access_heads\".\"normalized_at\") and \"members\".\"independent_entitlement_access_heads\".\"normalized_at\">='0100-01-01'::timestamptz and \"members\".\"independent_entitlement_access_heads\".\"normalized_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"independent_entitlement_access_heads\".\"normalized_at\")=\"members\".\"independent_entitlement_access_heads\".\"normalized_at\"\n    and (\"members\".\"independent_entitlement_access_heads\".\"expires_at\" is null or (isfinite(\"members\".\"independent_entitlement_access_heads\".\"expires_at\") and \"members\".\"independent_entitlement_access_heads\".\"expires_at\">='0100-01-01'::timestamptz and \"members\".\"independent_entitlement_access_heads\".\"expires_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"independent_entitlement_access_heads\".\"expires_at\")=\"members\".\"independent_entitlement_access_heads\".\"expires_at\"))\n    and (\"members\".\"independent_entitlement_access_heads\".\"revoked_at\" is null or (isfinite(\"members\".\"independent_entitlement_access_heads\".\"revoked_at\") and \"members\".\"independent_entitlement_access_heads\".\"revoked_at\">='0100-01-01'::timestamptz and \"members\".\"independent_entitlement_access_heads\".\"revoked_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"independent_entitlement_access_heads\".\"revoked_at\")=\"members\".\"independent_entitlement_access_heads\".\"revoked_at\"))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.independent_entitlement_grants": {
-      "name": "independent_entitlement_grants",
-      "schema": "members",
-      "columns": {
-        "entitlement_id": {
-          "name": "entitlement_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record_hash": {
-          "name": "record_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record": {
-          "name": "record",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "recorded_at": {
-          "name": "recorded_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "independent_grant_owner_idx": {
-          "name": "independent_grant_owner_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "entitlement_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "independent_grant_entitlement_fk": {
-          "name": "independent_grant_entitlement_fk",
-          "tableFrom": "independent_entitlement_grants",
-          "columnsFrom": [
-            "entitlement_id"
-          ],
-          "tableTo": "entitlements",
-          "schemaTo": "members",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "independent_grant_identity_uq": {
-          "name": "independent_grant_identity_uq",
-          "columns": [
-            "entitlement_id",
-            "record_hash"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "independent_grant_hash": {
-          "name": "independent_grant_hash",
-          "value": "\"members\".\"independent_entitlement_grants\".\"record_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "independent_grant_body": {
-          "name": "independent_grant_body",
-          "value": "(jsonb_typeof(\"members\".\"independent_entitlement_grants\".\"record\")='object' and \"members\".\"independent_entitlement_grants\".\"record\"->'version'='1'::jsonb and octet_length(\"members\".\"independent_entitlement_grants\".\"record\"::text)<=32768) is true"
-        },
-        "independent_grant_date": {
-          "name": "independent_grant_date",
-          "value": "isfinite(\"members\".\"independent_entitlement_grants\".\"recorded_at\") and \"members\".\"independent_entitlement_grants\".\"recorded_at\">='0100-01-01'::timestamptz and \"members\".\"independent_entitlement_grants\".\"recorded_at\"<'10000-01-01'::timestamptz and date_trunc('milliseconds',\"members\".\"independent_entitlement_grants\".\"recorded_at\")=\"members\".\"independent_entitlement_grants\".\"recorded_at\""
         }
       },
       "isRLSEnabled": false
@@ -16633,6 +14447,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -16721,7 +14541,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "learning_attempts_subject_kind_check": {
+          "name": "learning_attempts_subject_kind_check",
+          "value": "\"members\".\"learning_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.learning_conversation_messages": {
@@ -19594,6 +17419,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -19722,7 +17553,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_block_progress_subject_kind_check": {
+          "name": "lesson_block_progress_subject_kind_check",
+          "value": "\"members\".\"lesson_block_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_blocks": {
@@ -19837,6 +17673,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "lesson_id": {
           "name": "lesson_id",
           "type": "uuid",
@@ -19904,7 +17746,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_completions_subject_kind_check": {
+          "name": "lesson_completions_subject_kind_check",
+          "value": "\"members\".\"lesson_completions\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_creation_intents": {
@@ -20311,6 +18158,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -20393,7 +18246,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_evidence_subject_kind_check": {
+          "name": "lesson_evidence_subject_kind_check",
+          "value": "\"members\".\"lesson_evidence\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_material_downloads": {
@@ -20423,6 +18281,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "first_at": {
           "name": "first_at",
@@ -20496,6 +18360,10 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
+        "lesson_material_downloads_subject_kind_check": {
+          "name": "lesson_material_downloads_subject_kind_check",
+          "value": "\"members\".\"lesson_material_downloads\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        },
         "lesson_material_downloads_count_check": {
           "name": "lesson_material_downloads_count_check",
           "value": "\"members\".\"lesson_material_downloads\".\"downloads\" >= 1"
@@ -20512,6 +18380,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "account_id": {
           "name": "account_id",
@@ -20582,7 +18456,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_navigation_subject_kind_check": {
+          "name": "lesson_navigation_subject_kind_check",
+          "value": "\"members\".\"lesson_navigation\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_progress": {
@@ -20600,6 +18479,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -20710,7 +18595,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_progress_subject_kind_check": {
+          "name": "lesson_progress_subject_kind_check",
+          "value": "\"members\".\"lesson_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_question_group_messages": {
@@ -20996,6 +18886,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -21085,7 +18981,12 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "lesson_section_progress_subject_kind_check": {
+          "name": "lesson_section_progress_subject_kind_check",
+          "value": "\"members\".\"lesson_section_progress\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.lesson_set_items": {
@@ -23853,152 +21754,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.studio_publication_subject_bindings": {
-      "name": "studio_publication_subject_bindings",
-      "schema": "members",
-      "columns": {
-        "publication_id": {
-          "name": "publication_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_generation_created_at": {
-          "name": "subject_generation_created_at",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ownership_version": {
-          "name": "ownership_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt_id": {
-          "name": "receipt_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt_hash": {
-          "name": "receipt_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt": {
-          "name": "receipt",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp (6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_subject_binding_author_idx": {
-          "name": "studio_subject_binding_author_idx",
-          "columns": [
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "publication_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "studio_publication_subject_bindings_publication_id_revision_pk": {
-          "name": "studio_publication_subject_bindings_publication_id_revision_pk",
-          "columns": [
-            "publication_id",
-            "revision"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "studio_subject_binding_receipt_uq": {
-          "name": "studio_subject_binding_receipt_uq",
-          "columns": [
-            "receipt_id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "studio_subject_binding_version_uq": {
-          "name": "studio_subject_binding_version_uq",
-          "columns": [
-            "publication_id",
-            "ownership_version"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "studio_subject_binding_namespace_ck": {
-          "name": "studio_subject_binding_namespace_ck",
-          "value": "\"members\".\"studio_publication_subject_bindings\".\"subject_kind\" in ('adult_account','learner_profile')"
-        },
-        "studio_subject_binding_version_ck": {
-          "name": "studio_subject_binding_version_ck",
-          "value": "\"members\".\"studio_publication_subject_bindings\".\"ownership_version\" between 1 and 9007199254740991"
-        },
-        "studio_subject_binding_hashes_ck": {
-          "name": "studio_subject_binding_hashes_ck",
-          "value": "\"members\".\"studio_publication_subject_bindings\".\"revision\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_publication_subject_bindings\".\"receipt_hash\" ~ '^[a-f0-9]{64}$'"
-        },
-        "studio_subject_binding_generation_ck": {
-          "name": "studio_subject_binding_generation_ck",
-          "value": "\"members\".\"studio_publication_subject_bindings\".\"subject_generation_created_at\" ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z$'"
-        },
-        "studio_subject_binding_receipt_ck": {
-          "name": "studio_subject_binding_receipt_ck",
-          "value": "(jsonb_typeof(\"members\".\"studio_publication_subject_bindings\".\"receipt\")='object' and \"members\".\"studio_publication_subject_bindings\".\"receipt\"->>'version'='2' and octet_length(\"members\".\"studio_publication_subject_bindings\".\"receipt\"::text)<=16384) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.numbered_creation_intents": {
       "name": "numbered_creation_intents",
       "schema": "members",
@@ -26553,135 +24308,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.purchase_fulfillment_contracts": {
-      "name": "purchase_fulfillment_contracts",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "contract_hash": {
-          "name": "contract_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "fulfillment": {
-          "name": "fulfillment",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "access_policy": {
-          "name": "access_policy",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "terms_version": {
-          "name": "terms_version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "billing_interval_months": {
-          "name": "billing_interval_months",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "purchased_at": {
-          "name": "purchased_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "captured_at": {
-          "name": "captured_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "fulfilled_at": {
-          "name": "fulfilled_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "purchase_fulfillment_account_idx": {
-          "name": "purchase_fulfillment_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "purchase_fulfillment_contracts_source_kind_source_id_pk": {
-          "name": "purchase_fulfillment_contracts_source_kind_source_id_pk",
-          "columns": [
-            "source_kind",
-            "source_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "purchase_fulfillment_identity": {
-          "name": "purchase_fulfillment_identity",
-          "value": "(\"members\".\"purchase_fulfillment_contracts\".\"source_kind\" in ('payment','subscription') and \"members\".\"purchase_fulfillment_contracts\".\"contract_hash\" ~ '^[a-f0-9]{64}$' and length(\"members\".\"purchase_fulfillment_contracts\".\"terms_version\") between 1 and 200) is true"
-        },
-        "purchase_fulfillment_payload": {
-          "name": "purchase_fulfillment_payload",
-          "value": "(jsonb_typeof(\"members\".\"purchase_fulfillment_contracts\".\"fulfillment\")='object' and \"members\".\"purchase_fulfillment_contracts\".\"fulfillment\"->'version'='1'::jsonb and octet_length(\"members\".\"purchase_fulfillment_contracts\".\"fulfillment\"::text)<=65536) is true"
-        },
-        "purchase_fulfillment_source_policy": {
-          "name": "purchase_fulfillment_source_policy",
-          "value": "(jsonb_typeof(\"members\".\"purchase_fulfillment_contracts\".\"access_policy\")='object' and\n    ((\"members\".\"purchase_fulfillment_contracts\".\"source_kind\"='subscription' and \"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'mode'='billing_cycle' and \"members\".\"purchase_fulfillment_contracts\".\"billing_interval_months\" between 1 and 1200)\n    or (\"members\".\"purchase_fulfillment_contracts\".\"source_kind\"='payment' and \"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'mode' in ('fixed','lifetime') and \"members\".\"purchase_fulfillment_contracts\".\"billing_interval_months\" is null))) is true"
-        },
-        "purchase_fulfillment_completed": {
-          "name": "purchase_fulfillment_completed",
-          "value": "(\"members\".\"purchase_fulfillment_contracts\".\"fulfilled_at\" is null or \"members\".\"purchase_fulfillment_contracts\".\"fulfilled_at\">=\"members\".\"purchase_fulfillment_contracts\".\"captured_at\") is true"
-        },
-        "purchase_fulfillment_policy_shape": {
-          "name": "purchase_fulfillment_policy_shape",
-          "value": "(\n    \"members\".\"purchase_fulfillment_contracts\".\"access_policy\" ?& array['mode','durationValue','durationUnit']\n    and (\"members\".\"purchase_fulfillment_contracts\".\"access_policy\" - array['mode','durationValue','durationUnit'])='{}'::jsonb\n    and ((\"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'mode' in ('lifetime','billing_cycle') and \"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->'durationValue'='null'::jsonb and \"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->'durationUnit'='null'::jsonb)\n    or (\"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'mode'='fixed' and \"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'durationUnit' in ('days','months')\n      and case when jsonb_typeof(\"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->'durationValue')='number' then\n        (\"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'durationValue')::numeric between 1 and 2000000000\n        and (\"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'durationValue')::numeric=trunc((\"members\".\"purchase_fulfillment_contracts\".\"access_policy\"->>'durationValue')::numeric)\n      else false end))) is true"
-        },
-        "purchase_fulfillment_finite_dates": {
-          "name": "purchase_fulfillment_finite_dates",
-          "value": "(isfinite(\"members\".\"purchase_fulfillment_contracts\".\"purchased_at\") and isfinite(\"members\".\"purchase_fulfillment_contracts\".\"captured_at\") and (\"members\".\"purchase_fulfillment_contracts\".\"fulfilled_at\" is null or isfinite(\"members\".\"purchase_fulfillment_contracts\".\"fulfilled_at\"))) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.quiz_attempts": {
       "name": "quiz_attempts",
       "schema": "members",
@@ -26697,6 +24323,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "lesson_id": {
           "name": "lesson_id",
@@ -26817,7 +24449,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "quiz_attempts_subject_kind_check": {
+          "name": "quiz_attempts_subject_kind_check",
+          "value": "\"members\".\"quiz_attempts\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.renewal_reminders_sent": {
@@ -29461,700 +27098,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.studio_hosting_intervals": {
-      "name": "studio_hosting_intervals",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "capability": {
-          "name": "capability",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "starts_at": {
-          "name": "starts_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ends_at": {
-          "name": "ends_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revoked_at": {
-          "name": "revoked_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "evidence_hash": {
-          "name": "evidence_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_hosting_interval_resolve_idx": {
-          "name": "studio_hosting_interval_resolve_idx",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "capability",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "starts_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "ends_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "studio_hosting_interval_account_idx": {
-          "name": "studio_hosting_interval_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "studio_hosting_interval_source_idx": {
-          "name": "studio_hosting_interval_source_idx",
-          "columns": [
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_version",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "studio_hosting_interval_snapshot_idx": {
-          "name": "studio_hosting_interval_snapshot_idx",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "source_version",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "studio_hosting_interval_source_uq": {
-          "name": "studio_hosting_interval_source_uq",
-          "columns": [
-            "profile_id",
-            "source_kind",
-            "source_id",
-            "source_version",
-            "capability",
-            "starts_at"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "studio_hosting_interval_source": {
-          "name": "studio_hosting_interval_source",
-          "value": "(\"members\".\"studio_hosting_intervals\".\"source_kind\" in ('purchase','subscription','manual','institution') and length(\"members\".\"studio_hosting_intervals\".\"source_id\") between 1 and 160 and \"members\".\"studio_hosting_intervals\".\"source_version\" between 1 and 9007199254740991) is true"
-        },
-        "studio_hosting_interval_capability": {
-          "name": "studio_hosting_interval_capability",
-          "value": "(\"members\".\"studio_hosting_intervals\".\"capability\" in ('single-player','multiplayer')) is true"
-        },
-        "studio_hosting_interval_dates": {
-          "name": "studio_hosting_interval_dates",
-          "value": "(\"members\".\"studio_hosting_intervals\".\"ends_at\" is null or \"members\".\"studio_hosting_intervals\".\"ends_at\" > \"members\".\"studio_hosting_intervals\".\"starts_at\") is true"
-        },
-        "studio_hosting_interval_status": {
-          "name": "studio_hosting_interval_status",
-          "value": "((\"members\".\"studio_hosting_intervals\".\"status\" = 'confirmed' and \"members\".\"studio_hosting_intervals\".\"revoked_at\" is null) or (\"members\".\"studio_hosting_intervals\".\"status\" = 'revoked' and \"members\".\"studio_hosting_intervals\".\"revoked_at\" is not null)) is true"
-        },
-        "studio_hosting_interval_evidence": {
-          "name": "studio_hosting_interval_evidence",
-          "value": "(\"members\".\"studio_hosting_intervals\".\"evidence_hash\" ~ '^[a-f0-9]{64}$') is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.studio_hosting_projection": {
-      "name": "studio_hosting_projection",
-      "schema": "members",
-      "columns": {
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "policy_version": {
-          "name": "policy_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "rights_epoch": {
-          "name": "rights_epoch",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "single_player_allowed": {
-          "name": "single_player_allowed",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "multiplayer_allowed": {
-          "name": "multiplayer_allowed",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "single_player_end": {
-          "name": "single_player_end",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "multiplayer_end": {
-          "name": "multiplayer_end",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "recheck_at": {
-          "name": "recheck_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "interval_ids": {
-          "name": "interval_ids",
-          "type": "uuid[]",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_event_ids": {
-          "name": "source_event_ids",
-          "type": "uuid[]",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'::uuid[]"
-        },
-        "projection_hash": {
-          "name": "projection_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "deletion_fenced_at": {
-          "name": "deletion_fenced_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_hosting_projection_account_idx": {
-          "name": "studio_hosting_projection_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "studio_hosting_projection_recheck_idx": {
-          "name": "studio_hosting_projection_recheck_idx",
-          "columns": [
-            {
-              "expression": "recheck_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "studio_hosting_projection_versions": {
-          "name": "studio_hosting_projection_versions",
-          "value": "(\"members\".\"studio_hosting_projection\".\"policy_version\" between 1 and 9007199254740991 and \"members\".\"studio_hosting_projection\".\"rights_epoch\" between 0 and 9007199254740991) is true"
-        },
-        "studio_hosting_projection_fence": {
-          "name": "studio_hosting_projection_fence",
-          "value": "(\"members\".\"studio_hosting_projection\".\"deletion_fenced_at\" is null or (not \"members\".\"studio_hosting_projection\".\"single_player_allowed\" and not \"members\".\"studio_hosting_projection\".\"multiplayer_allowed\")) is true"
-        },
-        "studio_hosting_projection_hash": {
-          "name": "studio_hosting_projection_hash",
-          "value": "(\"members\".\"studio_hosting_projection\".\"projection_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "studio_hosting_projection_intervals": {
-          "name": "studio_hosting_projection_intervals",
-          "value": "(cardinality(\"members\".\"studio_hosting_projection\".\"interval_ids\") <= 4096 and array_position(\"members\".\"studio_hosting_projection\".\"interval_ids\",null) is null) is true"
-        },
-        "studio_hosting_projection_sources": {
-          "name": "studio_hosting_projection_sources",
-          "value": "(cardinality(\"members\".\"studio_hosting_projection\".\"source_event_ids\") <= 4096 and array_position(\"members\".\"studio_hosting_projection\".\"source_event_ids\",null) is null) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.studio_hosting_source_heads": {
-      "name": "studio_hosting_source_heads",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "beneficiary_profile_id": {
-          "name": "beneficiary_profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "definition_hash": {
-          "name": "definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "dependency_hash": {
-          "name": "dependency_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_hash": {
-          "name": "content_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_hosting_source_head_account_idx": {
-          "name": "studio_hosting_source_head_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "beneficiary_profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "studio_hosting_source_head_snapshot_fk": {
-          "name": "studio_hosting_source_head_snapshot_fk",
-          "tableFrom": "studio_hosting_source_heads",
-          "columnsFrom": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "tableTo": "studio_hosting_source_snapshots",
-          "schemaTo": "members",
-          "columnsTo": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
-        }
-      },
-      "compositePrimaryKeys": {
-        "studio_hosting_source_heads_source_kind_source_id_pk": {
-          "name": "studio_hosting_source_heads_source_kind_source_id_pk",
-          "columns": [
-            "source_kind",
-            "source_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "studio_hosting_source_head_identity": {
-          "name": "studio_hosting_source_head_identity",
-          "value": "(\"members\".\"studio_hosting_source_heads\".\"source_kind\" in ('purchase','subscription','manual','institution-license') and length(\"members\".\"studio_hosting_source_heads\".\"source_id\") between 1 and 160 and \"members\".\"studio_hosting_source_heads\".\"source_version\" between 1 and 9007199254740991 and \"members\".\"studio_hosting_source_heads\".\"status\" in ('resolved','review')) is true"
-        },
-        "studio_hosting_source_head_hashes": {
-          "name": "studio_hosting_source_head_hashes",
-          "value": "(\"members\".\"studio_hosting_source_heads\".\"definition_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_hosting_source_heads\".\"dependency_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_hosting_source_heads\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_hosting_source_heads\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "studio_hosting_source_head_dates": {
-          "name": "studio_hosting_source_head_dates",
-          "value": "(isfinite(\"members\".\"studio_hosting_source_heads\".\"created_at\") and isfinite(\"members\".\"studio_hosting_source_heads\".\"updated_at\") and \"members\".\"studio_hosting_source_heads\".\"updated_at\">=\"members\".\"studio_hosting_source_heads\".\"created_at\" and \"members\".\"studio_hosting_source_heads\".\"created_at\">='0100-01-01'::timestamptz and \"members\".\"studio_hosting_source_heads\".\"updated_at\"<'10000-01-01'::timestamptz) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.studio_hosting_source_snapshots": {
-      "name": "studio_hosting_source_snapshots",
-      "schema": "members",
-      "columns": {
-        "source_kind": {
-          "name": "source_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_version": {
-          "name": "source_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "event_id": {
-          "name": "event_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "definition_hash": {
-          "name": "definition_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "dependency_hash": {
-          "name": "dependency_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_hash": {
-          "name": "content_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_hash": {
-          "name": "snapshot_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_bytes": {
-          "name": "snapshot_bytes",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "generated": {
-            "type": "stored",
-            "as": "octet_length(\"snapshot\"::text)"
-          }
-        },
-        "recorded_at": {
-          "name": "recorded_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_hosting_source_history_account_idx": {
-          "name": "studio_hosting_source_history_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "recorded_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "studio_hosting_source_snapshots_source_kind_source_id_source_version_pk": {
-          "name": "studio_hosting_source_snapshots_source_kind_source_id_source_version_pk",
-          "columns": [
-            "source_kind",
-            "source_id",
-            "source_version"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "studio_hosting_source_event_uq": {
-          "name": "studio_hosting_source_event_uq",
-          "columns": [
-            "event_id"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "studio_hosting_source_snapshot_identity": {
-          "name": "studio_hosting_source_snapshot_identity",
-          "value": "(\"members\".\"studio_hosting_source_snapshots\".\"source_kind\" in ('purchase','subscription','manual','institution-license') and length(\"members\".\"studio_hosting_source_snapshots\".\"source_id\") between 1 and 160 and \"members\".\"studio_hosting_source_snapshots\".\"source_version\" between 1 and 9007199254740991) is true"
-        },
-        "studio_hosting_source_snapshot_hashes": {
-          "name": "studio_hosting_source_snapshot_hashes",
-          "value": "(\"members\".\"studio_hosting_source_snapshots\".\"definition_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_hosting_source_snapshots\".\"dependency_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_hosting_source_snapshots\".\"content_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"studio_hosting_source_snapshots\".\"snapshot_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "studio_hosting_source_snapshot_body": {
-          "name": "studio_hosting_source_snapshot_body",
-          "value": "(\n    jsonb_typeof(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\")='object' and octet_length(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"::text)<=3145728\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->'version'='1'::jsonb\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->>'eventId'=\"members\".\"studio_hosting_source_snapshots\".\"event_id\"::text\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->'sourceVersion'=to_jsonb(\"members\".\"studio_hosting_source_snapshots\".\"source_version\")\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>>'{definition,accountId}'=\"members\".\"studio_hosting_source_snapshots\".\"account_id\"::text\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>>'{definition,source,kind}'=\"members\".\"studio_hosting_source_snapshots\".\"source_kind\"\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>>'{definition,source,id}'=\"members\".\"studio_hosting_source_snapshots\".\"source_id\"\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->>'definitionHash'=\"members\".\"studio_hosting_source_snapshots\".\"definition_hash\"\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->>'dependencyHash'=\"members\".\"studio_hosting_source_snapshots\".\"dependency_hash\"\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->>'contentHash'=\"members\".\"studio_hosting_source_snapshots\".\"content_hash\"\n    and jsonb_typeof(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->'dependencies')='array' and jsonb_array_length(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->'dependencies') between 1 and 512\n    and jsonb_typeof(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->'watermarks')='array' and jsonb_array_length(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"->'watermarks') between 1 and 512\n    and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>>'{resolution,status}'=\"members\".\"studio_hosting_source_snapshots\".\"status\"\n    and ((\"members\".\"studio_hosting_source_snapshots\".\"status\"='resolved' and jsonb_typeof(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>'{resolution,intervals}')='array'\n      and jsonb_array_length(\"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>'{resolution,intervals}')<=4096)\n      or (\"members\".\"studio_hosting_source_snapshots\".\"status\"='review' and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>'{resolution,intervals}' is null\n      and \"members\".\"studio_hosting_source_snapshots\".\"snapshot\"#>'{resolution,effectiveAt}' is null))\n  ) is true"
-        },
-        "studio_hosting_source_snapshot_date": {
-          "name": "studio_hosting_source_snapshot_date",
-          "value": "(isfinite(\"members\".\"studio_hosting_source_snapshots\".\"recorded_at\") and \"members\".\"studio_hosting_source_snapshots\".\"recorded_at\">='0100-01-01'::timestamptz and \"members\".\"studio_hosting_source_snapshots\".\"recorded_at\"<'10000-01-01'::timestamptz) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.studio_lesson_baselines": {
       "name": "studio_lesson_baselines",
       "schema": "members",
@@ -30289,6 +27232,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -30408,172 +27357,10 @@
       },
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.studio_publication_bindings": {
-      "name": "studio_publication_bindings",
-      "schema": "members",
-      "columns": {
-        "publication_id": {
-          "name": "publication_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision": {
-          "name": "revision",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "account_id": {
-          "name": "account_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "audience": {
-          "name": "audience",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ownership_version": {
-          "name": "ownership_version",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt_id": {
-          "name": "receipt_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt_hash": {
-          "name": "receipt_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "space_kind": {
-          "name": "space_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "space_id": {
-          "name": "space_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "studio_publication_binding_account_idx": {
-          "name": "studio_publication_binding_account_idx",
-          "columns": [
-            {
-              "expression": "account_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        },
-        "studio_publication_binding_profile_idx": {
-          "name": "studio_publication_binding_profile_idx",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "studio_publication_bindings_publication_id_revision_pk": {
-          "name": "studio_publication_bindings_publication_id_revision_pk",
-          "columns": [
-            "publication_id",
-            "revision"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "studio_publication_receipt_uq": {
-          "name": "studio_publication_receipt_uq",
-          "columns": [
-            "receipt_id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "studio_publication_owner_version_uq": {
-          "name": "studio_publication_owner_version_uq",
-          "columns": [
-            "publication_id",
-            "ownership_version"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
       "checkConstraints": {
-        "studio_publication_binding_version": {
-          "name": "studio_publication_binding_version",
-          "value": "(\"members\".\"studio_publication_bindings\".\"ownership_version\" between 1 and 9007199254740991) is true"
-        },
-        "studio_publication_binding_revision": {
-          "name": "studio_publication_binding_revision",
-          "value": "(length(\"members\".\"studio_publication_bindings\".\"revision\") between 1 and 160) is true"
-        },
-        "studio_publication_binding_audience": {
-          "name": "studio_publication_binding_audience",
-          "value": "(\"members\".\"studio_publication_bindings\".\"audience\" in ('kids','adult')) is true"
-        },
-        "studio_publication_binding_receipt": {
-          "name": "studio_publication_binding_receipt",
-          "value": "(\"members\".\"studio_publication_bindings\".\"receipt_hash\" ~ '^[a-f0-9]{64}$') is true"
-        },
-        "studio_publication_binding_space": {
-          "name": "studio_publication_binding_space",
-          "value": "((\"members\".\"studio_publication_bindings\".\"space_kind\" = 'public' and \"members\".\"studio_publication_bindings\".\"space_id\" is null) or (\"members\".\"studio_publication_bindings\".\"space_kind\" in ('family','institution') and \"members\".\"studio_publication_bindings\".\"space_id\" is not null)) is true"
+        "studio_lesson_bindings_subject_kind_check": {
+          "name": "studio_lesson_bindings_subject_kind_check",
+          "value": "\"members\".\"studio_lesson_bindings\".\"subject_kind\" in ('learner_profile', 'adult_account')"
         }
       },
       "isRLSEnabled": false
@@ -30798,6 +27585,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "account_id": {
           "name": "account_id",
           "type": "uuid",
@@ -30993,7 +27786,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "studio_submissions_subject_kind_check": {
+          "name": "studio_submissions_subject_kind_check",
+          "value": "\"members\".\"studio_submissions\".\"subject_kind\" in ('learner_profile', 'adult_account')"
+        }
+      },
       "isRLSEnabled": false
     },
     "members.subject_domain_origins": {
@@ -31384,6 +28182,53 @@
           "value": "\"members\".\"subject_domain_review_receipts\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"review_scope_hash\" ~ '^[0-9a-f]{64}$'\n    and \"members\".\"subject_domain_review_receipts\".\"before_snapshot_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"after_snapshot_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"disposition_hash\" ~ '^[0-9a-f]{64}$'\n    and \"members\".\"subject_domain_review_receipts\".\"authority_frame_sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"record_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"subject_domain_review_receipts\".\"receipt_hash\"=encode(sha256(convert_to(concat_ws(chr(10),'subject-domain-review-v1', \"members\".\"subject_domain_review_receipts\".\"receipt_ref\"::text, \"members\".\"subject_domain_review_receipts\".\"subject_kind\", \"members\".\"subject_domain_review_receipts\".\"subject_id\"::text, \"members\".\"subject_domain_review_receipts\".\"creator_account_snapshot_id\"::text, to_char(\"members\".\"subject_domain_review_receipts\".\"auth_created_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"'), \"members\".\"subject_domain_review_receipts\".\"domain\", \"members\".\"subject_domain_review_receipts\".\"operation_id\"::text, \"members\".\"subject_domain_review_receipts\".\"request_hash\", \"members\".\"subject_domain_review_receipts\".\"review_scope_hash\", \"members\".\"subject_domain_review_receipts\".\"before_snapshot_hash\", \"members\".\"subject_domain_review_receipts\".\"after_snapshot_hash\", \"members\".\"subject_domain_review_receipts\".\"disposition_hash\", \"members\".\"subject_domain_review_receipts\".\"disposition\", \"members\".\"subject_domain_review_receipts\".\"operator_account_id\"::text, \"members\".\"subject_domain_review_receipts\".\"authority_frame_sha256\", \"members\".\"subject_domain_review_receipts\".\"record_hash\", to_char(\"members\".\"subject_domain_review_receipts\".\"accepted_at\" at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')),'UTF8')),'hex')"
         }
       },
+      "isRLSEnabled": false
+    },
+    "members.subject_kind_backfill_receipts": {
+      "name": "subject_kind_backfill_receipts",
+      "schema": "members",
+      "columns": {
+        "table_name": {
+          "name": "table_name",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "by_binding": {
+          "name": "by_binding",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "by_course": {
+          "name": "by_course",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "by_orphan_default": {
+          "name": "by_orphan_default",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "members.system_team_broadcast_recipients": {

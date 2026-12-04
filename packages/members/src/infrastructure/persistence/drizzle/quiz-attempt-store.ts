@@ -3,6 +3,7 @@ import type { QuizAttemptSummary } from '../../../domain/course/quiz'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { QuizAttemptRecord } from '../../../domain/ports/quiz-attempt-repository.port'
 import type { Database } from './db'
+import type { LessonFactOwner } from './learning-subject-coordinates'
 import { lessonBlocks, lessonEvidence, quizAttempts } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -16,7 +17,13 @@ export async function saveQuizAttempt(
   const rows = await tx
     .select({ passed: quizAttempts.passed, createdAt: quizAttempts.createdAt })
     .from(quizAttempts)
-    .where(and(eq(quizAttempts.userId, attempt.userId), eq(quizAttempts.blockId, attempt.blockId)))
+    .where(
+      and(
+        eq(quizAttempts.subjectKind, attempt.subjectKind),
+        eq(quizAttempts.userId, attempt.userId),
+        eq(quizAttempts.blockId, attempt.blockId),
+      ),
+    )
     // `id` como desempate determinístico: dois submits no MESMO ms (duplo-clique/
     // retry) não deixam `rows[0]` ambíguo (afeta lastScore/lastPassed/cooldown).
     .orderBy(desc(quizAttempts.createdAt), desc(quizAttempts.id))
@@ -47,6 +54,7 @@ export async function saveQuizAttempt(
       .values({
         id: attempt.id,
         userId: attempt.userId,
+        subjectKind: attempt.subjectKind,
         accountId: attempt.accountId,
         lessonId: attempt.lessonId,
         blockId: attempt.blockId,
@@ -65,7 +73,8 @@ export async function saveQuizAttempt(
 /** Shared aggregation; lesson scope is required for native subject reads. */
 export async function readQuizSummaries(
   store: Pick<Database, 'select'>,
-  userId: string,
+  /** Sem `subjectKind`, lê as do UUID inteiro (caminhos antigos e leituras da equipe). */
+  owner: { userId: string; subjectKind?: LessonFactOwner['subjectKind'] },
   scope: { kind: 'lesson'; lessonId: string } | { kind: 'blocks'; blockIds: string[] },
 ): Promise<Map<string, QuizAttemptSummary>> {
   if (scope.kind === 'blocks' && scope.blockIds.length === 0) return new Map()
@@ -81,7 +90,8 @@ export async function readQuizSummaries(
     .from(quizAttempts)
     .where(
       and(
-        eq(quizAttempts.userId, userId),
+        owner.subjectKind ? eq(quizAttempts.subjectKind, owner.subjectKind) : undefined,
+        eq(quizAttempts.userId, owner.userId),
         scope.kind === 'lesson'
           ? eq(quizAttempts.lessonId, scope.lessonId)
           : inArray(quizAttempts.blockId, scope.blockIds),

@@ -3,6 +3,8 @@ import type { StudioLessonBaseline } from '../studio/lesson-baseline'
 export interface StudioLessonOwner {
   userId: string
   accountId: string
+  /** Dono qualificado (Jornada única): perfil e adulto de UUID igual não se misturam. */
+  subjectKind: 'learner_profile' | 'adult_account'
 }
 export interface StudioLessonBinding {
   baseline: StudioLessonBaseline

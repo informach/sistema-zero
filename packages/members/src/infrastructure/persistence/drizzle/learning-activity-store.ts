@@ -22,9 +22,14 @@ import {
 import { assertLearningBlockRevision } from './section-progress-store'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
-type Coordinates = { userId: string; accountId: string }
+type Coordinates = {
+  userId: string
+  accountId: string
+  subjectKind: 'learner_profile' | 'adult_account'
+}
 const owned = (owner: Coordinates) =>
   and(
+    eq(lessonBlockProgress.subjectKind, owner.subjectKind),
     eq(lessonBlockProgress.userId, owner.userId),
     eq(lessonBlockProgress.accountId, owner.accountId),
   )
@@ -63,6 +68,7 @@ export async function readLearningProgress(
       .from(lessonNavigation)
       .where(
         and(
+          eq(lessonNavigation.subjectKind, owner.subjectKind),
           eq(lessonNavigation.userId, owner.userId),
           eq(lessonNavigation.accountId, owner.accountId),
           eq(lessonNavigation.lessonId, lessonId),
@@ -147,6 +153,7 @@ export async function writeLearningProgress(
       ...input.progress,
       answers,
       userId: owner.userId,
+      subjectKind: owner.subjectKind,
       accountId: owner.accountId,
       lessonId: input.lessonId,
       updatedAt: new Date(p.updatedAt),
@@ -187,6 +194,7 @@ export async function writeLearningMaterialDownload(
     .insert(lessonBlockProgress)
     .values({
       userId: owner.userId,
+      subjectKind: owner.subjectKind,
       accountId: owner.accountId,
       lessonId: input.lessonId,
       blockId: input.blockId,
@@ -232,6 +240,7 @@ export async function writeLearningAttempt(
         and(
           eq(learningAttempts.id, attempt.id),
           eq(learningAttempts.lessonId, lessonId),
+          eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
           eq(learningAttempts.accountId, owner.accountId),
           eq(learningAttempts.blockId, attempt.blockId),
@@ -298,6 +307,7 @@ export async function readLearningAttempts(
       .from(learningAttempts)
       .where(
         and(
+          eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
           eq(learningAttempts.accountId, owner.accountId),
           eq(learningAttempts.lessonId, lessonId),
@@ -319,6 +329,7 @@ export async function readLearningAttempt(
     .where(
       and(
         eq(learningAttempts.id, id),
+        eq(learningAttempts.subjectKind, owner.subjectKind),
         eq(learningAttempts.userId, owner.userId),
         eq(learningAttempts.accountId, owner.accountId),
         eq(learningAttempts.lessonId, lessonId),

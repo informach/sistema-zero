@@ -42,6 +42,7 @@ describe.skipIf(!testDatabaseUrl)('DrizzleToolUsageRepository: joins e predicado
     )`)
     await conn.sql.unsafe(`create table if not exists members.studio_submissions (
       user_id uuid not null,
+      subject_kind text,
       account_id uuid,
       id uuid,
       block_id uuid,
@@ -58,6 +59,8 @@ describe.skipIf(!testDatabaseUrl)('DrizzleToolUsageRepository: joins e predicado
     )`)
     for (const col of [
       'id uuid',
+      // Jornada única (0241): o dono qualificado entra no insert e na chave.
+      'subject_kind text',
       'block_id uuid',
       'lesson_id uuid',
       'course_id uuid',
@@ -130,8 +133,17 @@ describe.skipIf(!testDatabaseUrl)('DrizzleToolUsageRepository: joins e predicado
   // (a ordem dos arquivos muda a cada rodada do CI; 13/11/2026).
   const insertSubmission = async (userId: string, blockId: string, at: string) => {
     await conn.sql.unsafe(
-      'insert into members.studio_submissions (id, user_id, block_id, lesson_id, course_id, submitted_at, project) values ($1, $2, $3, $4, $5, $6, $7)',
-      [randomUUID(), userId, blockId, randomUUID(), randomUUID(), at, JSON.stringify({})],
+      'insert into members.studio_submissions (id, user_id, block_id, lesson_id, course_id, submitted_at, project, subject_kind) values ($1, $2, $3, $4, $5, $6, $7, $8)',
+      [
+        randomUUID(),
+        userId,
+        blockId,
+        randomUUID(),
+        randomUUID(),
+        at,
+        JSON.stringify({}),
+        'learner_profile',
+      ],
     )
   }
 

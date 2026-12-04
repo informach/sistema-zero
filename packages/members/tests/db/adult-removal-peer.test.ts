@@ -247,6 +247,7 @@ async function seed(kidsCreatorId?: string) {
       {
         id: randomUUID(),
         userId: accountId,
+        subjectKind: 'adult_account',
         lessonId: kidsLesson,
         courseId: kidsCourse,
         completedAt: now,
@@ -254,6 +255,7 @@ async function seed(kidsCreatorId?: string) {
       {
         id: randomUUID(),
         userId: accountId,
+        subjectKind: 'adult_account',
         lessonId: adultLesson,
         courseId: adultCourse,
         completedAt: now,
@@ -882,6 +884,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db().insert(lessonCompletions).values({
         id: randomUUID(),
         userId: s.accountId,
+        subjectKind: 'adult_account',
         lessonId: legacyLesson,
         courseId: s.kidsCourse,
         completedAt: now,
@@ -889,6 +892,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db().insert(courseRatings).values({
         id: randomUUID(),
         userId: s.accountId,
+        subjectKind: 'adult_account',
         courseId: s.kidsCourse,
         ratingHalf: 10,
         createdAt: now,
@@ -957,6 +961,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           [s.accountId, foreign, null].map((accountId) => ({
             id: randomUUID(),
             userId: s.accountId,
+            subjectKind: 'adult_account',
             accountId,
             lessonId: s.adultLesson,
             kind: 'platform_action' as const,
@@ -970,6 +975,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .values(
           [s.accountId, foreign].map((accountId) => ({
             userId: s.accountId,
+            subjectKind: 'adult_account',
             accountId,
             lessonId: s.adultLesson,
             sectionId: randomUUID(),
@@ -979,6 +985,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db().insert(lessonEvidence).values({
         id: randomUUID(),
         userId: s.accountId,
+        subjectKind: 'adult_account',
         accountId: foreign,
         lessonId: s.kidsLesson,
         kind: 'platform_action',
@@ -988,6 +995,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       await db().insert(lessonSectionProgress).values({
         userId: s.accountId,
+        subjectKind: 'adult_account',
         accountId: foreign,
         lessonId: s.kidsLesson,
         sectionId: randomUUID(),

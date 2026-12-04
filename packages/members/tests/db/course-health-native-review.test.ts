@@ -98,11 +98,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('native material health projection', (
             createdAt: now,
           })
           if (people.includes(userId))
-            await db
-              .insert(lessonCompletions)
-              .values({ id: randomUUID(), userId, lessonId, courseId, completedAt: now })
+            await db.insert(lessonCompletions).values({
+              id: randomUUID(),
+              userId,
+              subjectKind: 'learner_profile',
+              lessonId,
+              courseId,
+              completedAt: now,
+            })
           await db.insert(lessonBlockProgress).values({
             userId,
+            subjectKind: 'learner_profile',
             accountId: creator,
             lessonId,
             blockId,
@@ -175,6 +181,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('native material health projection', (
         [archivedLesson, moduleLesson].map((lessonId) => ({
           id: randomUUID(),
           userId: randomUUID(),
+          subjectKind: 'learner_profile',
           lessonId,
           courseId,
           completedAt: now,
@@ -213,9 +220,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('native material health projection', (
       const unbound = randomUUID(),
         lessonId = lessonIds[0]
       if (!lessonId) throw new Error('Missing fixture lesson')
-      await db
-        .insert(lessonCompletions)
-        .values({ id: randomUUID(), userId: unbound, lessonId, courseId, completedAt: now })
+      await db.insert(lessonCompletions).values({
+        id: randomUUID(),
+        userId: unbound,
+        subjectKind: 'learner_profile',
+        lessonId,
+        courseId,
+        completedAt: now,
+      })
       expect(
         await new DrizzleCourseHealthRepository(db).read(courseId, now).then(
           () => null,

@@ -22,6 +22,7 @@ import type { Database } from './db'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
 import { assertLearningLessonPublication, withLearningLessonRead } from './learning-lesson-context'
 import { assertStoredLearningStudioBinding } from './learning-studio-binding.repository'
+import type { LearningFactCoordinates } from './learning-subject-coordinates'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { readStudioLessonBinding } from './studio-lesson-binding.repository'
 import { readSubmissionDetail } from './studio-submission-store'
@@ -62,7 +63,7 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
 
   private async facts(
     tx: Parameters<Parameters<Database['transaction']>[0]>[0],
-    owner: { userId: string; accountId: string },
+    owner: LearningFactCoordinates,
     identity: Parameters<typeof readQualifiedLearningCourseProgress>[1],
     query: LearningLessonAssetsQuery,
   ) {
@@ -80,7 +81,7 @@ export class DrizzleLearningLessonAssetsReader implements LearningLessonAssetsRe
         !progress.modules.some((module) => module.lessons.some((row) => row.id === sourceId))
       )
         return null
-      return readSubmissionDetail(tx, owner.userId, blockId, { kind: 'lesson', lessonId: sourceId })
+      return readSubmissionDetail(tx, owner, blockId, { kind: 'lesson', lessonId: sourceId })
     }
     return { tx, catalogue, owner, lesson, block, course: progress.course, submission }
   }

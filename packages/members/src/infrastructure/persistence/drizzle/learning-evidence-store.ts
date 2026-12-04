@@ -3,7 +3,11 @@ import { and, desc, eq, lt, or, sql } from 'drizzle-orm'
 import type { Database } from './db'
 import { lessonEvidence } from './schema'
 
-type Coordinates = { userId: string; accountId: string }
+type Coordinates = {
+  userId: string
+  accountId: string
+  subjectKind: 'learner_profile' | 'adult_account'
+}
 export async function readLearningEvidence(
   db: Pick<Database, 'select'>,
   owner: Coordinates,
@@ -11,6 +15,7 @@ export async function readLearningEvidence(
   beforeId?: string,
 ) {
   const scope = and(
+    eq(lessonEvidence.subjectKind, owner.subjectKind),
     eq(lessonEvidence.userId, owner.userId),
     eq(lessonEvidence.accountId, owner.accountId),
     eq(lessonEvidence.lessonId, lessonId),
@@ -95,6 +100,7 @@ export async function readLearningEvidenceItem(
     .from(lessonEvidence)
     .where(
       and(
+        eq(lessonEvidence.subjectKind, owner.subjectKind),
         eq(lessonEvidence.userId, owner.userId),
         eq(lessonEvidence.accountId, owner.accountId),
         eq(lessonEvidence.lessonId, lessonId),

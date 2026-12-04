@@ -3,6 +3,7 @@ import {
   PintaBlockNotFoundError,
   StudioBlockNotFoundError,
 } from '../../domain/course/course.errors'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { StudioLessonBindingRepository } from '../../domain/ports/studio-lesson-binding-repository.port'
@@ -76,7 +77,10 @@ export class GetStudioCarryoverService {
     // Sem nome de cadeia = aula independente: não há projeto anterior a carregar.
     const binding =
       kind === 'studio'
-        ? await this.bindings?.find({ userId, accountId: accountId ?? userId }, blockId)
+        ? await this.bindings?.find(
+            { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
+            blockId,
+          )
         : null
     const chain = (binding ? binding.baseline.configuration.chain : block.content.chain)?.trim()
     if (!chain) return { project: null }
@@ -86,7 +90,9 @@ export class GetStudioCarryoverService {
       lessonId,
       chain,
       kind,
-      kind === 'studio' ? { userId, accountId: accountId ?? userId } : undefined,
+      kind === 'studio'
+        ? { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) }
+        : undefined,
     )
     // 1ª aula da cadeia (sem antecessora na mesma cadeia) → começa do template.
     if (!prev) return { project: null }
