@@ -109,5 +109,18 @@ export function familyOrderGatewayRoutes(
       maxBodyBytes: 4096,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Proposta Família: a extra entra na mensalidade da base e sai dela (valor das próximas cobranças).
+    {
+      id: 'payments-subscription-recurring-amount',
+      methods: ['POST'],
+      pathPattern: '/payments/subscriptions/:id/recurring-amount',
+      service: 'payments',
+      auth: funnelOnly,
+      upstreamAuth: 'resign',
+      // Lê a assinatura na Efí, troca os itens e lê de novo: folga para a Efí fria.
+      timeoutMs: 35_000,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
   ]
 }

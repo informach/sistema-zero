@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Valor recorrente da base mensal: a extra entra na mensalidade (proposta Família, 04/12/2026)
+
+`POST /payments/subscriptions/:id/recurring-amount` `{key, amountCents, itemName}` (só o funil pela
+borda, `payments-subscription-recurring-amount`): muda o valor das PRÓXIMAS cobranças da base
+mensal ("No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente
+aceito"). Domínio em `domain/subscription/recurring-amount.ts`, serviço em
+`application/subscription/recurring-amount.service.ts`.
+- Cada mudança fica em `metadata.recurringAmountChanges` da assinatura (chave reservada: o
+  reembolso recusa, o ciclo não copia, a visão não mostra). Leitor estrito: 10 campos exatos,
+  chave única por consumidor, no máximo UMA aberta (`REQUESTED` ou `REVIEW`), 60 no histórico.
+- Fluxo: confere operação ativa (cartão/nova tentativa/cancelamento), lê a assinatura na Efí
+  (ativa, mesmo valor do agregado, próxima cobrança depois de amanhã em São Paulo, nenhuma
+  PENDING, última não FAILED), grava `REQUESTED` com as cobranças conhecidas, troca os itens
+  (`updateSubscriptionAmount`, estado absoluto: repetir é seguro) e lê de novo. Só confirma quando
+  a Efí mostra o valor novo; aí `amount` do agregado muda e a conferência do ciclo
+  (`chargeAmount`) passa a esperar o valor novo.
+- Repetir a chave nunca cria outra: devolve o estado ou retoma a conferência. Mesma chave com
+  outro valor/nome é 409 `RECURRING_AMOUNT_CONFLICT`; fora das condições, 409
+  `RECURRING_AMOUNT_UNAVAILABLE` sem gravar nada.
+- `ABANDONED`: a Efí ainda tem o valor anterior e a próxima cobrança chegou perto. `REVIEW`:
+  apareceu cobrança fora das conhecidas ou a Efí mostra um terceiro valor; segura novas mudanças
+  e ainda NÃO tem tela de resolução para a equipe (pendente). Mesmo valor nasce `CONFIRMED`.
+- Rollout: Payments antes do Funil. Testes: `tests/application/recurring-amount.test.ts`,
+  `tests/unit/recurring-amount.test.ts` e o bloco "valor recorrente da base" em
+  `tests/integration/http-server.test.ts`.
+
 ## Revisão Família — crédito e pausa (04/12/2026)
 
 - Payments0040/0041 projetam apenas chaves imutáveis de claim/operação→pagamento, na MESMA TX

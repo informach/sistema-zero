@@ -108,6 +108,8 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           version: snap.version + 1,
           status: values.status,
           card: values.card,
+          // Muda só pela mudança de valor recorrente confirmada na Efí (proposta Família).
+          amountInCents: values.amountInCents,
           providerSubscriptionId: values.providerSubscriptionId,
           cyclesCompleted: values.cyclesCompleted,
           lastChargeId: values.lastChargeId,
