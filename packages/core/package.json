@@ -74,6 +74,7 @@
     "./referrals": "./src/referrals/index.ts",
     "./course/certificate": "./src/course/certificate.ts",
     "./course/learner": "./src/course/learner.ts",
+    "./course/distribution": "./src/course/distribution.ts",
     "./course/modality": "./src/course/modality.ts",
     "./course/module-animation": "./src/course/module-animation.ts",
     "./creations": "./src/creations/index.ts",

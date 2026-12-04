@@ -44,6 +44,7 @@ import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { MoreMenu } from '@/components/professor/more-menu'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { COURSE_DISTRIBUTION_BADGES, courseDistributionOf } from '@/lib/course-distribution'
 import { isLiveCourse } from '@/lib/course-modality'
 import { formatDate } from '@/lib/format'
 import {
@@ -407,6 +408,11 @@ export function CoursesClient({
                           {COURSE_MODALITY_LABELS.live}
                         </span>
                       ) : null}
+                      {courseDistributionOf(c) ? (
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">
+                          {COURSE_DISTRIBUTION_BADGES[courseDistributionOf(c)!]}
+                        </span>
+                      ) : null}
                     </div>
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <span>/{c.slug}</span>
@@ -503,30 +509,32 @@ export function CoursesClient({
                       <MoreMenu
                         label="Mais ações"
                         items={[
-                          ...(c.audience === 'kids' && !isLiveCourse(c)
-                            ? [
-                                {
-                                  label: 'Publicar e atualizar no adulto',
-                                  icon: <Copy className="size-4" aria-hidden />,
-                                  onSelect: () => {
-                                    setPublicationOperation('copy-adult')
-                                    setPublishing(c)
+                          ...(c.origin === 'shared_journey'
+                            ? []
+                            : c.audience === 'kids' && !isLiveCourse(c)
+                              ? [
+                                  {
+                                    label: 'Publicar e atualizar no adulto',
+                                    icon: <Copy className="size-4" aria-hidden />,
+                                    onSelect: () => {
+                                      setPublicationOperation('copy-adult')
+                                      setPublishing(c)
+                                    },
+                                    disabled: !canWrite || c.status !== 'published',
+                                    disabledReason:
+                                      c.status !== 'published'
+                                        ? 'Publique o curso Kids antes de copiar o conteúdo'
+                                        : undefined,
                                   },
-                                  disabled: !canWrite || c.status !== 'published',
-                                  disabledReason:
-                                    c.status !== 'published'
-                                      ? 'Publique o curso Kids antes de copiar o conteúdo'
-                                      : undefined,
-                                },
-                              ]
-                            : [
-                                {
-                                  label: `Criar cópia na ${COMMUNITY_NAMES[c.audience === 'kids' ? 'adult' : 'kids']}`,
-                                  icon: <Copy className="size-4" aria-hidden />,
-                                  onSelect: () => setCloning(c),
-                                  disabled: !canWrite,
-                                },
-                              ]),
+                                ]
+                              : [
+                                  {
+                                    label: `Criar cópia na ${COMMUNITY_NAMES[c.audience === 'kids' ? 'adult' : 'kids']}`,
+                                    icon: <Copy className="size-4" aria-hidden />,
+                                    onSelect: () => setCloning(c),
+                                    disabled: !canWrite,
+                                  },
+                                ]),
                           ...(showCoursePromotion && c.audience === 'kids' && !isLiveCourse(c)
                             ? [
                                 {

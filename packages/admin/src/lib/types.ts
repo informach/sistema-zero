@@ -492,6 +492,12 @@ export interface CourseView {
   /** Slug do curso de ORIGEM quando este é um clone; `null`/ausente senão. */
   clonedFrom?: string | null
   /**
+   * Jornada única (J6): de onde vem o curso (Jornada compartilhada, cópia antiga ou específico de
+   * um app) e para qual app ele vai. Ausentes em Members antigo.
+   */
+  origin?: 'shared_journey' | 'journey_copy' | 'app_specific'
+  destination?: 'kids' | 'familia' | 'escola' | null
+  /**
    * Na listagem, para toda posição obrigatória Kids: existe aula publicada com
    * bloco de Estúdio de vitrine? Ausente = verificação não disponível.
    */

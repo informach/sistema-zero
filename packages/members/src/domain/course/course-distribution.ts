@@ -1,25 +1,31 @@
+import {
+  type CourseDestination,
+  type CourseDistributionChoice,
+  type CourseOrigin,
+  defaultCourseDestination,
+} from '@sistemazero/core/course/distribution'
 import type { SessionApp } from '@sistemazero/core/security'
-/**
- * Jornada única (J4): de onde vem o curso e para qual aplicativo ele vai.
- * - `shared_journey`: curso da Jornada do Criador, com autoria única; serve Kids, Família e Escola
- *   (destino nulo). É o curso canônico.
- * - `journey_copy`: cópia antiga `-adulto` de um curso da Jornada, com equivalência provada. Vale
- *   para o Família até a conversão do histórico (J5) e sai do catálogo com os leitores únicos (J7).
- * - `app_specific`: curso de um aplicativo só (curso para pais no Família, formação de
- *   professores no Escola, conteúdo infantil fora da Jornada no Kids).
- */
-export const COURSE_ORIGINS = ['shared_journey', 'journey_copy', 'app_specific'] as const
-export type CourseOrigin = (typeof COURSE_ORIGINS)[number]
 
-export const COURSE_DESTINATIONS = ['kids', 'familia', 'escola'] as const
-export type CourseDestination = (typeof COURSE_DESTINATIONS)[number]
+/**
+ * Jornada única (J4): de onde vem o curso e para qual aplicativo ele vai. A regra e os nomes vêm
+ * do Core (`@sistemazero/core/course/distribution`), o mesmo que o Admin usa no cadastro.
+ */
+export {
+  COURSE_DESTINATIONS,
+  COURSE_DISTRIBUTION_CHOICES,
+  COURSE_ORIGINS,
+  type CourseDestination,
+  type CourseDistributionChoice,
+  type CourseOrigin,
+  distributionChoiceRefusal,
+} from '@sistemazero/core/course/distribution'
 
 /** Destino de um curso específico pelo público e pelo tipo de aluno (o preenchimento da 0250). */
 export function legacyCourseDestination(course: {
   audience: 'kids' | 'adult'
   learner?: 'child' | 'parents'
 }): CourseDestination {
-  return course.audience === 'kids' && (course.learner ?? 'child') === 'child' ? 'kids' : 'familia'
+  return defaultCourseDestination(course)
 }
 
 /**
@@ -33,13 +39,6 @@ export function appSpecificDistribution(course: {
 }): { origin: 'app_specific'; destination: CourseDestination } {
   return { origin: 'app_specific', destination: legacyCourseDestination(course) }
 }
-
-/**
- * Jornada única (J6): a escolha do cadastro do curso no Admin. "Curso da Jornada compartilhada"
- * ou "curso específico" do Kids, do Família ou do Escola. A cópia antiga da Jornada não é escolha.
- */
-export const COURSE_DISTRIBUTION_CHOICES = ['shared_journey', ...COURSE_DESTINATIONS] as const
-export type CourseDistributionChoice = (typeof COURSE_DISTRIBUTION_CHOICES)[number]
 
 /** A escolha que descreve o curso agora (`null` para a cópia antiga da Jornada). */
 export function distributionChoiceOf(course: {
@@ -61,34 +60,6 @@ export function distributionFromChoice(choice: CourseDistributionChoice): {
   return choice === 'shared_journey'
     ? { origin: 'shared_journey', destination: null }
     : { origin: 'app_specific', destination: choice }
-}
-
-/**
- * A escolha confere com o público, o "Para quem" e a modalidade do curso? Devolve a recusa em
- * português, ou `null` quando confere. A Jornada compartilhada é o curso Kids gravado para a
- * criança (o canônico que o adulto também estuda); o Família recebe curso adulto ou para pais; o
- * Escola recebe a formação do professor (público adulto).
- */
-export function distributionChoiceRefusal(
-  course: {
-    audience: 'kids' | 'adult'
-    learner?: 'child' | 'parents'
-    modality?: 'recorded' | 'live'
-  },
-  choice: CourseDistributionChoice,
-): string | null {
-  const child = course.audience === 'kids' && (course.learner ?? 'child') === 'child'
-  if (choice === 'shared_journey')
-    return child && (course.modality ?? 'recorded') === 'recorded'
-      ? null
-      : 'Curso da Jornada compartilhada é um curso Kids gravado, para a criança.'
-  if (choice === 'kids')
-    return child ? null : 'Curso específico do Kids é um curso Kids para a criança.'
-  if (choice === 'familia')
-    return child ? 'Curso específico do Família é um curso adulto ou um curso para pais.' : null
-  return course.audience === 'adult'
-    ? null
-    : 'Curso específico do Escola é a formação do professor, no público adulto.'
 }
 
 /**

@@ -31,6 +31,13 @@ import { useConfirm } from '@/components/admin/use-confirm'
 import { ImageUploader } from '@/components/media/image-uploader'
 import { StudioCourseBlocksPicker } from '@/components/studio/studio-course-blocks-picker'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import {
+  adjustedDistribution,
+  COURSE_DISTRIBUTION_LABELS,
+  type CourseDistributionChoice,
+  courseDistributionOf,
+  distributionRefusal,
+} from '@/lib/course-distribution'
 import { courseSaveError } from '@/lib/course-errors'
 import { LIVE_MODALITY_HINT, modalityChangeWarning } from '@/lib/course-modality'
 import { loadAllPages } from '@/lib/load-all-pages'
@@ -85,6 +92,11 @@ interface FormState {
   workloadHours: string
   /** Blocos que este curso libera no Estúdio livre (currículo, 08/2026). */
   studioUnlockBlocks: string[]
+  /**
+   * Jornada única (J6): curso da Jornada compartilhada ou específico de um app. A cópia antiga da
+   * Jornada não é escolha (fica como está).
+   */
+  distribution: CourseDistributionChoice | 'journey_copy'
 }
 
 const EMPTY: FormState = {
@@ -114,6 +126,8 @@ const EMPTY: FormState = {
   // Padrão e mínimo de 1 hora (decisão da dona, 30/11/2026).
   workloadHours: String(DEFAULT_WORKLOAD_HOURS),
   studioUnlockBlocks: [],
+  // Curso Kids para a criança nasce específico do Kids; a Jornada é escolhida de propósito.
+  distribution: 'kids',
 }
 
 /**
@@ -154,6 +168,16 @@ function formFromCourse(c: CourseView): FormState {
     videoBeforeActivity: c.videoBeforeActivity ?? false,
     workloadHours: String(c.workloadHours ?? DEFAULT_WORKLOAD_HOURS),
     studioUnlockBlocks: c.studioUnlockBlocks ?? [],
+    distribution:
+      courseDistributionOf(c) ??
+      adjustedDistribution(
+        {
+          audience: c.audience ?? 'adult',
+          learner: courseLearnerOf(c.learner),
+          modality: courseModalityOf(c.modality),
+        },
+        'kids',
+      ),
   }
 }
 
@@ -168,7 +192,21 @@ function formFromPrefill(prefill: CoursePrefill | undefined): FormState {
     track: prefill.track ?? EMPTY.track,
     careerSlot: prefill.careerSlot != null ? String(prefill.careerSlot) : '',
     journeyRole: prefill.careerSlot != null ? 'positioned' : 'reward',
+    distribution: adjustedDistribution(
+      {
+        audience: prefill.audience ?? EMPTY.audience,
+        learner: prefill.learner ?? EMPTY.learner,
+        modality: prefill.modality ?? EMPTY.modality,
+      },
+      EMPTY.distribution === 'journey_copy' ? 'kids' : EMPTY.distribution,
+    ),
   }
+}
+
+/** A escolha que deixou de valer (público, "Para quem" ou modalidade mudou) volta ao padrão. */
+function withDistribution(form: FormState): FormState {
+  if (form.distribution === 'journey_copy') return form
+  return { ...form, distribution: adjustedDistribution(form, form.distribution) }
 }
 
 /**
@@ -252,6 +290,8 @@ export function CourseFormDialog({
   // Curso para pais (14/11/2026): feito pelo responsável, fora da Jornada e do Estúdio da criança.
   const isParents = isKids && form.learner === 'parents'
   const offJourney = isLive || isParents
+  // A origem muda só em rascunho (o Members recusa a troca num curso publicado).
+  const distributionLocked = Boolean(editing && editing.status !== 'draft')
   const studioUnlockRule = isLive
     ? 'A conclusão da oficina concede estes blocos, sem exigir publicação no Mural. O uso no Estúdio Completo depende do acesso ao produto.'
     : !isKids
@@ -422,6 +462,8 @@ export function CourseFormDialog({
         // SEMPRE enviado (como os demais): o members PRESERVA quando ausente, então
         // omitir aqui esconderia uma limpeza intencional do professor.
         studioUnlockBlocks: form.studioUnlockBlocks,
+        // A cópia antiga da Jornada não muda de origem: o campo não vai.
+        ...(form.distribution === 'journey_copy' ? {} : { distribution: form.distribution }),
       }
       let saved: CourseView | undefined
       if (editing) {
@@ -548,15 +590,17 @@ export function CourseFormDialog({
             id="caudience"
             value={form.audience}
             onChange={(e) =>
-              setForm((f) => ({
-                ...f,
-                audience: e.target.value,
-                // Posição na jornada só existe p/ Kids; limpa ao virar adulto.
-                careerSlot: e.target.value === 'kids' ? f.careerSlot : '',
-                journeyRole: e.target.value === 'kids' ? f.journeyRole : 'reward',
-                // Curso para pais só existe no Kids.
-                learner: e.target.value === 'kids' ? f.learner : 'child',
-              }))
+              setForm((f) =>
+                withDistribution({
+                  ...f,
+                  audience: e.target.value,
+                  // Posição na jornada só existe p/ Kids; limpa ao virar adulto.
+                  careerSlot: e.target.value === 'kids' ? f.careerSlot : '',
+                  journeyRole: e.target.value === 'kids' ? f.journeyRole : 'reward',
+                  // Curso para pais só existe no Kids.
+                  learner: e.target.value === 'kids' ? f.learner : 'child',
+                }),
+              )
             }
           >
             {COURSE_AUDIENCES.map((a) => (
@@ -577,15 +621,17 @@ export function CourseFormDialog({
               value={form.learner}
               onChange={(e) => {
                 const learner: CourseLearner = e.target.value === 'parents' ? 'parents' : 'child'
-                setForm((f) => ({
-                  ...f,
-                  learner,
-                  // Curso para pais é gravado, sem posição na Jornada e sem ferramentas do Estúdio.
-                  modality: learner === 'parents' ? 'recorded' : f.modality,
-                  careerSlot: learner === 'parents' ? '' : f.careerSlot,
-                  journeyRole: learner === 'parents' ? 'reward' : f.journeyRole,
-                  studioUnlockBlocks: learner === 'parents' ? [] : f.studioUnlockBlocks,
-                }))
+                setForm((f) =>
+                  withDistribution({
+                    ...f,
+                    learner,
+                    // Curso para pais é gravado, sem posição na Jornada e sem ferramentas do Estúdio.
+                    modality: learner === 'parents' ? 'recorded' : f.modality,
+                    careerSlot: learner === 'parents' ? '' : f.careerSlot,
+                    journeyRole: learner === 'parents' ? 'reward' : f.journeyRole,
+                    studioUnlockBlocks: learner === 'parents' ? [] : f.studioUnlockBlocks,
+                  }),
+                )
               }}
             >
               <option value="child">{COURSE_LEARNER_LABELS.child}</option>
@@ -607,13 +653,15 @@ export function CourseFormDialog({
             value={form.modality}
             onChange={(e) => {
               const modality: CourseModality = e.target.value === 'live' ? 'live' : 'recorded'
-              setForm((f) => ({
-                ...f,
-                modality,
-                // Ao vivo não ocupa posição na Jornada: limpa ao trocar.
-                careerSlot: modality === 'live' ? '' : f.careerSlot,
-                journeyRole: modality === 'live' ? 'reward' : f.journeyRole,
-              }))
+              setForm((f) =>
+                withDistribution({
+                  ...f,
+                  modality,
+                  // Ao vivo não ocupa posição na Jornada: limpa ao trocar.
+                  careerSlot: modality === 'live' ? '' : f.careerSlot,
+                  journeyRole: modality === 'live' ? 'reward' : f.journeyRole,
+                }),
+              )
             }}
           >
             <option value="recorded">{COURSE_MODALITY_LABELS.recorded}</option>
@@ -622,6 +670,48 @@ export function CourseFormDialog({
             </option>
           </Select>
         </Field>
+        {form.distribution === 'journey_copy' ? (
+          <Field label="Origem do curso">
+            <p className="text-sm text-muted-foreground">
+              Cópia antiga de um curso da Jornada, para os adultos. Ela sai do catálogo quando os
+              apps passam a ler o curso da Jornada, e a origem não muda.
+            </p>
+          </Field>
+        ) : (
+          <Field
+            label="Origem do curso"
+            htmlFor="cdistribution"
+            hint={
+              distributionLocked
+                ? 'Para mudar a origem, deixe o curso em rascunho primeiro: quem já começou em um app perderia o acesso.'
+                : 'O curso da Jornada compartilhada é um só para o Kids, o Família e o Escola: a criança estuda no Kids e o adulto no Família ou no Escola, cada um com o seu progresso. O curso específico aparece só no app dele.'
+            }
+          >
+            <Select
+              id="cdistribution"
+              value={form.distribution}
+              disabled={distributionLocked}
+              onChange={(e) =>
+                setForm((f) => ({
+                  ...f,
+                  distribution: e.target.value as CourseDistributionChoice,
+                }))
+              }
+            >
+              {(Object.keys(COURSE_DISTRIBUTION_LABELS) as CourseDistributionChoice[]).map(
+                (choice) => (
+                  <option
+                    key={choice}
+                    value={choice}
+                    disabled={Boolean(distributionRefusal(form, choice))}
+                  >
+                    {COURSE_DISTRIBUTION_LABELS[choice]}
+                  </option>
+                ),
+              )}
+            </Select>
+          </Field>
+        )}
         <Field
           label="Nível do curso"
           htmlFor="clevel"
