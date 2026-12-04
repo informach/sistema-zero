@@ -7,6 +7,9 @@ on:
       - 'packages/studio/scripts/qa/training-game-browser.ts'
       - 'packages/studio/scripts/gen-training-art.ts'
       - 'packages/community-kids/public/zappy/speaking.webp'
+      - 'packages/studio/e2e/guided-metadata.spec.ts'
+      - 'packages/studio/src/modes/BridgeMode.tsx'
+      - 'packages/studio/src/blockly/guidedMetadata.ts'
       - '.github/workflows/studio-training-game.yml'
   pull_request:
     branches: [main]
@@ -15,10 +18,37 @@ on:
       - 'packages/studio/scripts/qa/training-game-browser.ts'
       - 'packages/studio/scripts/gen-training-art.ts'
       - 'packages/community-kids/public/zappy/speaking.webp'
+      - 'packages/studio/e2e/guided-metadata.spec.ts'
+      - 'packages/studio/src/modes/BridgeMode.tsx'
+      - 'packages/studio/src/blockly/guidedMetadata.ts'
       - '.github/workflows/studio-training-game.yml'
 permissions:
   contents: read
 jobs:
+  guided-editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Preparar Chromium remoto
+        working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Preservar trabalho guiado e edição comum no editor real
+        working-directory: packages/studio
+        run: bun node_modules/@playwright/test/cli.js test --project=chromium guided-metadata.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: training-game-guided-editor
+          path: packages/studio/.cache/playwright-results
+          include-hidden-files: true
   training-game:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
