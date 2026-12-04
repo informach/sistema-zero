@@ -133,18 +133,21 @@ async function shellPixels(page: Page): Promise<number[][]> {
       await image.decode()
       const canvas = document.createElement('canvas')
       canvas.width = image.width
-      canvas.height = 1
+      canvas.height = image.height
       const context = canvas.getContext('2d')
       if (!context) throw new Error('Sem leitor dos pixels')
       context.drawImage(image, 0, 0)
-      return [16, 48, 80].map((x) => Array.from(context.getImageData(x, 0, 1, 1).data).slice(0, 3))
+      const ratio = image.width / 96
+      return [16, 48, 80].map((x) =>
+        Array.from(context.getImageData(Math.floor(x * ratio), 0, 1, 1).data).slice(0, 3),
+      )
     },
     `data:image/png;base64,${png.toString('base64')}`,
   )
 }
 const CONFIRMED_PIXELS = [
-  [0, 128, 0],
-  [0, 128, 0],
+  [0, 116, 253],
+  [138, 90, 225],
   [0, 128, 0],
 ]
 
@@ -305,7 +308,7 @@ test('um irmão com nonce e sequência conhecidos não atravessa a casca', async
   await expect.poll(async () => (await proof(page))?.trace).toContain('probe:hello')
   await page.evaluate(() => window.__mp21Probe?.attack())
   expect(await proof(page)).toMatchObject({ state: 'opening', inputs: 0, actions: 0, attacks: 1 })
-  await expect.poll(async () => (await shellPixels(page))[1]).toEqual([0, 128, 0])
+  await expect.poll(async () => (await shellPixels(page))[1]).toEqual([0, 116, 253])
   await close(page)
   expect(await waiting).toBe(false)
 })

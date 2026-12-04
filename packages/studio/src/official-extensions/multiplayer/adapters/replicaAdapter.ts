@@ -1,6 +1,11 @@
 /** Shared reconciliation for engine presentation. Physics and authorization stay in the kernel. */
 import type { EngineId, PlayerInput, PlayerSlot } from '@sistemazero/core/multiplayer'
 import {
+  type EffectWatermarks,
+  PredictionError,
+  planConfirmedEffects,
+} from '@sistemazero/multiplayer-client/effects'
+import {
   type Adapter,
   type AdapterPresentationDescriptor,
   authorizedView,
@@ -34,7 +39,8 @@ export function createReplicaAdapter<E extends EngineId>(
   let slot: PlayerSlot = 1
   let definitions = new Map<string, number>()
   const bound = new Map<number, Bound>()
-  const presented = new Set<string>()
+  let effectCursor: EffectWatermarks = { public: 0, own: 0 }
+  let effectEpoch: number | null = null
   let last: ParticipantState | null = null
   let queued: PlayerInput[] = []
   let movement: MovementLayout | null = null
@@ -136,7 +142,8 @@ export function createReplicaAdapter<E extends EngineId>(
     bound.clear()
     if (event === 'restart' && last) reconcile(last)
     if (event === 'dispose') {
-      presented.clear()
+      effectCursor = { public: 0, own: 0 }
+      effectEpoch = null
       last = null
       release()
     }
@@ -200,17 +207,34 @@ export function createReplicaAdapter<E extends EngineId>(
       if (decoded.privateState.playerSlot !== slot)
         throw new PresentationError('STATE_INVALID', 'Estado de outra participação.')
       runtime.validateState?.(decoded)
+      const cursor =
+        effectEpoch === decoded.privateState.seatEpoch
+          ? effectCursor
+          : { public: effectCursor.public, own: 0 }
+      let planned: ReturnType<typeof planConfirmedEffects>
+      try {
+        planned = planConfirmedEffects(
+          effects,
+          decoded.privateState,
+          cursor,
+          decoded.publicState.tick,
+        )
+      } catch (error) {
+        if (!(error instanceof PredictionError)) throw error
+        const invalid = new PresentationError(
+          'STATE_INVALID',
+          'Os efeitos desta partida são inválidos.',
+        )
+        invalid.cause = error
+        throw invalid
+      }
       last = decoded
       reconcile(decoded)
-      for (const effect of effects) {
-        if (presented.has(effect.effectId)) continue
-        if (effect.recipient !== null && effect.recipient !== slot) continue
+      effectEpoch = decoded.privateState.seatEpoch
+      effectCursor = cursor
+      for (const { effect, channel, serial } of planned.pending) {
         runtime.presentEffect(effect)
-        presented.add(effect.effectId)
-        if (presented.size > 1024) {
-          const oldest = presented.values().next().value
-          if (oldest !== undefined) presented.delete(oldest)
-        }
+        effectCursor = { ...effectCursor, [channel]: serial }
       }
     },
     applyPredicted(render) {
@@ -241,7 +265,8 @@ export function createReplicaAdapter<E extends EngineId>(
         }
       }
       bound.clear()
-      presented.clear()
+      effectCursor = { public: 0, own: 0 }
+      effectEpoch = null
       last = null
       try {
         release()
