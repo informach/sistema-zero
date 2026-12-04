@@ -219,22 +219,27 @@ dariam erro até o container novo subir.
 - Sai o auxiliar `upsertLessonFact` da J2b-1. Depois do contrato, as gravações voltam a ser
   diretas.
 
-**J2b-3, antes da J4c: o vínculo de sujeito da aula por sujeito inteiro.**
+**J2b-3 (em espera): o vínculo de sujeito da aula por sujeito inteiro.**
 
-A primeira tentativa entrou na J2b-2b e saiu dela na revisão. Trocar a PK de
-`learning_lesson_subjects` para `(subject_id, subject_kind, lesson_id)` permite dois vínculos no
-mesmo UUID e na mesma aula, e cerca de dez leitores ligam pelo par (UUID, aula). Eles passariam a
-casar com os dois vínculos:
+A PK de `learning_lesson_subjects` com o tipo `(subject_id, subject_kind, lesson_id)` permite dois
+vínculos no mesmo UUID e na mesma aula. O lote foi feito duas vezes, e a segunda revisão mostrou
+que ele exige antes redesenhar o fluxo de classificação do histórico por (sujeito, tipo, aula).
+Hoje o resumo, a prévia e a conferência depois da aplicação agrupam por (sujeito, aula); com dois
+vínculos, a aula nunca sai da fila de classificação ou a aplicação dá conflito sempre.
 
-- a classificação do histórico e a prévia dela;
-- a saúde do curso (atividade, proveniência, downloads);
-- a esteira editorial;
-- o projeto ao vivo;
-- o inventário e o relatório do sujeito.
+O lote também precisa de:
 
-O lote junta a PK, a leitura do vínculo pelo sujeito inteiro e esses leitores. Também troca as
-provas de "UUID igual é recusado" por "cada sujeito fica com o seu", que já foram escritas uma vez
-(estado da aula, atividade, partes, quiz, entrega).
+- ações da equipe sobre a entrega pelo tipo (marcar revisada, restaurar e ler a versão anterior);
+- contadores antigos de conclusão, quiz e entregas pelo tipo (do contrário o certificado conta a
+  aula do outro sujeito);
+- relatório do sujeito (pular a aula com vínculo do outro tipo, como antes);
+- conflito tipado, e não um 23505 cru, ao aplicar um tipo que já tem vínculo.
+
+O que já foi feito está guardado fora do repositório, em
+`D:/sz-escola-patches/0001-feat-members-v-nculo-de-sujeito-da-aula-pelo-sujeito.patch`. Esse
+material inclui a PK, a leitura do vínculo pelo sujeito inteiro, os leitores que ligam pelo tipo e
+as provas de separação. Até a J2b-3, o vínculo segue a regra do J2: uma aula tem um tipo só por
+UUID, e o outro tipo recebe a recusa clara.
 
 **Ainda para a J4c:** os leitores antigos que leem só pelo UUID (progresso, entregas, quiz,
 opinião, vínculo do projeto, histórico do admin) passam a filtrar pelo tipo quando o tipo deixa
@@ -373,3 +378,44 @@ rodando na produção.
   - `member-shell/tests/login-session-app.test.ts`;
   - `core/src/security/session-app.test.ts`.
 
+**J4c (desenho, a implementar depois do contrato J2b-2a/2b/3 na staging):**
+
+O curso canônico (Kids com criança, `shared_journey`) passa a servir também o adulto. A J4c
+precisa de quatro mudanças, nesta ordem:
+
+1. **Tipo do sujeito pela sessão.** Os 13 pontos que ainda tiram o tipo do curso
+   (`legacyLessonFactKind`) passam a usar o da sessão (`resolveLearnerSubjectKind`, o
+   `x-auth-account-id` só existe na sessão de perfil). Antes da J4c os dois coincidem, porque cada
+   curso servia um público. A exceção é a prévia da equipe numa aula Kids pelo caminho antigo, que
+   passa a gravar como adulto, o tipo real de quem estuda. Os pontos:
+   - aula (`get-lesson`), conclusão, vídeo, quiz, entrega do Estúdio, avaliação do curso,
+     download de material, certificado e rascunho;
+   - o carryover do Estúdio;
+   - o `LearningService`;
+   - o projeto ao vivo;
+   - os fatos do relatório.
+2. **Leitores pelo tipo.** Os leitores antigos que leem só pelo UUID passam a filtrar pelo tipo da
+   sessão: progresso, entregas, quiz, opinião, vínculo do projeto e histórico do admin.
+3. **Autorização pelo destino, mantendo a V1 e a sombra.**
+   - Curso `shared_journey`:
+     - vale para o perfil (Kids) e para o adulto (Família e Escola);
+     - no adulto, vale a chave-mestra do adulto (`all_courses`) ou a compra da cópia `-adulto`,
+       achada pela equivalência (canônico → cópia);
+     - a trava da Jornada adulta é lida pela cópia equivalente até a conversão da J5.
+   - Curso `journey_copy`: só o adulto no Família, como hoje.
+   - Curso `app_specific`:
+     - vale só no app de destino (`x-auth-app`);
+     - curso do Escola exige também o vínculo de equipe na claim `inst`;
+     - curso para pais, de destino Família, continua aberto ao responsável no Kids (Aprender dos
+       pais), até a frente Família assumir essa área.
+   - A sombra (`AccessShadowService.observeRecordedCourse`) recebe o recurso canônico.
+4. **Core.** `courseState` deixa de marcar "indisponível" pelo público. O critério passa a ser "o
+   curso está distribuído para este destino".
+
+Os leitores do Família (lista de cursos, Jornada do adulto) continuam mostrando as cópias até a
+J7, e a conversão do histórico para os IDs canônicos é a J5.
+
+Limite até a J2b-3: numa família antiga, o perfil-padrão tem o mesmo UUID da conta. O adulto e
+esse perfil não estudam a mesma aula da Jornada pelo caminho novo: o segundo recebe a recusa
+clara do vínculo, sem misturar os fatos. Nas outras famílias, adulto e criança têm UUIDs
+diferentes e cada um tem o seu vínculo.
