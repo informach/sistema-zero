@@ -9,6 +9,13 @@ import type {
 } from '@sistemazero/core/family-membership'
 import type { FamilyInvitationRefusal } from '../family/family-membership'
 
+/** Sessão regular própria atestada pelo Gateway; o repositório relê papel e estado atuais. */
+export type FamilyMembershipStaffActor = Readonly<{
+  userId: string
+  sessionId: string
+  sessionExpiresAt: string
+}>
+
 export type AdultPublicIdentityUpdate = Readonly<{
   userId: string
   nickname?: string
@@ -107,10 +114,16 @@ export interface FamilyMembershipRepository {
   ): Promise<FamilyAdultInvitationAcceptResult>
   recordExit(command: FamilyExitCommand): Promise<FamilyExitCommandResult>
   reviewExit(
-    command: ReviewFamilyExit & Readonly<{ exitId: string; familyId: string; staffUserId: string }>,
+    command: ReviewFamilyExit &
+      Readonly<{ exitId: string; familyId: string; staff: FamilyMembershipStaffActor }>,
   ): Promise<FamilyExitReviewResult>
   moderateNickname(
-    command: Readonly<{ userId: string; staffUserId: string; note: string; requestId: string }>,
+    command: Readonly<{
+      userId: string
+      staff: FamilyMembershipStaffActor
+      note: string
+      requestId: string
+    }>,
   ): Promise<Readonly<{ outcome: 'moderated' | 'not_found' }>>
   listPublicIdentities(
     userIds: readonly string[],

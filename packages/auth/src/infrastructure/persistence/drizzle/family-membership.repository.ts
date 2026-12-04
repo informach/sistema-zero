@@ -30,6 +30,7 @@ import type {
 } from '../../../domain/ports/family-membership-repository.port'
 import { activeAccountPredicate, lockActiveAccounts } from './account-deletion-state'
 import type { Database } from './db'
+import { withCurrentFamilyStaffCommand } from './family-membership-staff-command'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
@@ -752,87 +753,103 @@ export class DrizzleFamilyMembershipRepository implements FamilyMembershipReposi
   reviewExit(
     input: Parameters<FamilyMembershipRepository['reviewExit']>[0],
   ): Promise<FamilyExitReviewResult> {
-    return this.db.transaction(async (tx) => {
-      await lockFamily(tx, input.familyId)
-      const now = this.clock()
-      const [exit] = await tx
-        .select()
-        .from(familyMemberExits)
-        .where(
-          and(
-            eq(familyMemberExits.id, input.exitId),
-            eq(familyMemberExits.familyId, input.familyId),
-          ),
-        )
-        .limit(1)
-        .for('update')
-      if (!exit) return { outcome: 'not_found' }
-      if (exit.reviewReason !== null)
-        return exit.reviewReason === input.reason
-          ? { outcome: 'reviewed', version: exit.version }
-          : { outcome: 'conflict' }
-      const version = exit.version + 1
-      await tx
-        .update(familyMemberExits)
-        .set({
-          reviewReason: input.reason,
-          reviewNote: input.note,
-          reviewedBy: input.staffUserId,
-          reviewedAt: now,
-          version,
+    return withCurrentFamilyStaffCommand<FamilyExitReviewResult>(
+      this.db,
+      input.staff,
+      this.clock,
+      async (tx, beforeSql, now) => {
+        await beforeSql()
+        await lockFamily(tx, input.familyId)
+        await beforeSql()
+        const [exit] = await tx
+          .select()
+          .from(familyMemberExits)
+          .where(
+            and(
+              eq(familyMemberExits.id, input.exitId),
+              eq(familyMemberExits.familyId, input.familyId),
+            ),
+          )
+          .limit(1)
+          .for('update')
+        if (!exit) return { outcome: 'not_found' }
+        if (exit.reviewReason !== null)
+          return exit.reviewReason === input.reason
+            ? { outcome: 'reviewed', version: exit.version }
+            : { outcome: 'conflict' }
+        const version = exit.version + 1
+        await beforeSql()
+        await tx
+          .update(familyMemberExits)
+          .set({
+            reviewReason: input.reason,
+            reviewNote: input.note,
+            reviewedBy: input.staff.userId,
+            reviewedAt: now,
+            version,
+          })
+          .where(eq(familyMemberExits.id, exit.id))
+        await beforeSql()
+        await tx.insert(auditLogs).values({
+          id: this.newId(),
+          actorId: input.staff.userId,
+          action: 'auth.family_exit.reviewed',
+          method: 'POST',
+          path: `/auth/admin/families/${input.familyId}/exits/${exit.id}/review`,
+          targetId: exit.id,
+          status: 200,
+          requestId: input.requestId,
+          createdAt: now,
         })
-        .where(eq(familyMemberExits.id, exit.id))
-      await tx.insert(auditLogs).values({
-        id: this.newId(),
-        actorId: input.staffUserId,
-        action: 'auth.family_exit.reviewed',
-        method: 'POST',
-        path: `/auth/admin/families/${input.familyId}/exits/${exit.id}/review`,
-        targetId: exit.id,
-        status: 200,
-        requestId: input.requestId,
-        createdAt: now,
-      })
-      return { outcome: 'reviewed', version }
-    })
+        return { outcome: 'reviewed', version }
+      },
+    )
   }
 
   moderateNickname(
     input: Parameters<FamilyMembershipRepository['moderateNickname']>[0],
   ): Promise<Readonly<{ outcome: 'moderated' | 'not_found' }>> {
-    return this.db.transaction(async (tx) => {
-      const now = this.clock()
-      const [row] = await tx
-        .select()
-        .from(adultPublicIdentities)
-        .where(eq(adultPublicIdentities.userId, input.userId))
-        .limit(1)
-        .for('update')
-      if (!row) return { outcome: 'not_found' as const }
-      if (row.nickname === null && row.nicknameModeratedAt) return { outcome: 'moderated' as const }
-      await tx
-        .update(adultPublicIdentities)
-        .set({
-          nickname: null,
-          nicknameModeratedAt: now,
-          nicknameModeratedBy: input.staffUserId,
-          version: row.version + 1,
-          updatedAt: now,
+    return withCurrentFamilyStaffCommand(
+      this.db,
+      input.staff,
+      this.clock,
+      async (tx, beforeSql, now) => {
+        await beforeSql()
+        const [row] = await tx
+          .select()
+          .from(adultPublicIdentities)
+          .where(eq(adultPublicIdentities.userId, input.userId))
+          .limit(1)
+          .for('update')
+        if (!row) return { outcome: 'not_found' as const }
+        if (row.nickname === null && row.nicknameModeratedAt)
+          return { outcome: 'moderated' as const }
+        await beforeSql()
+        await tx
+          .update(adultPublicIdentities)
+          .set({
+            nickname: null,
+            nicknameModeratedAt: now,
+            nicknameModeratedBy: input.staff.userId,
+            version: row.version + 1,
+            updatedAt: now,
+          })
+          .where(eq(adultPublicIdentities.userId, input.userId))
+        await beforeSql()
+        await tx.insert(auditLogs).values({
+          id: this.newId(),
+          actorId: input.staff.userId,
+          action: 'auth.adult_nickname.moderated',
+          method: 'POST',
+          path: `/auth/admin/adult-public-identities/${input.userId}/nickname-moderation`,
+          targetId: input.userId,
+          status: 200,
+          requestId: input.requestId,
+          createdAt: now,
         })
-        .where(eq(adultPublicIdentities.userId, input.userId))
-      await tx.insert(auditLogs).values({
-        id: this.newId(),
-        actorId: input.staffUserId,
-        action: 'auth.adult_nickname.moderated',
-        method: 'POST',
-        path: `/auth/admin/adult-public-identities/${input.userId}/nickname-moderation`,
-        targetId: input.userId,
-        status: 200,
-        requestId: input.requestId,
-        createdAt: now,
-      })
-      return { outcome: 'moderated' as const }
-    })
+        return { outcome: 'moderated' as const }
+      },
+    )
   }
 
   async listPublicIdentities(userIds: readonly string[]) {

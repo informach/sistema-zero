@@ -1,3 +1,4 @@
+import { InstantSchema } from '@sistemazero/core/contracts'
 import {
   AcceptFamilyAdultInvitationSchema,
   AdultPublicIdentitiesRequestSchema,
@@ -10,7 +11,11 @@ import {
   WithdrawFamilyAdultInvitationSchema,
 } from '@sistemazero/core/family-membership'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
+import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  guardianSessionFromGatewayHeaders,
+  SESSION_EXPIRATION_HEADER,
+} from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type { FamilyMembershipService } from '../../../application/family/family-membership.service'
 import type { GuardianService } from '../../../application/guardians/guardian.service'
@@ -43,7 +48,17 @@ export function familyMembershipRoutes(deps: {
     if (!actor) throw new UnauthorizedError('Identidade do gateway ausente')
     if (!STAFF_WRITE_ROLES.includes(actor.role) || actor.status !== 'active')
       throw new ForbiddenError('Sem permissão para esta operação')
-    return actor
+    const session = guardianSessionFromGatewayHeaders(headers)
+    const userId = IdentityUuidSchema.safeParse(actor.id)
+    const expiresAt = InstantSchema.safeParse(headers[SESSION_EXPIRATION_HEADER])
+    if (
+      headers['x-auth-impersonation-mode'] !== undefined ||
+      session?.carrier !== 'regular' ||
+      !userId.success ||
+      !expiresAt.success
+    )
+      throw new UnauthorizedError('Use a sua sessão regular da equipe.')
+    return { userId: userId.data, sessionId: session.sessionId, sessionExpiresAt: expiresAt.data }
   }
   return new Elysia({ name: 'family-membership' })
     .onRequest(({ set }) => {
@@ -143,7 +158,7 @@ export function familyMembershipRoutes(deps: {
       '/auth/admin/families/:familyId/exits/:exitId/review',
       ({ headers, params, body }) => {
         const actor = staff(headers)
-        return deps.membership.reviewExit(actor.id, params.familyId, params.exitId, body)
+        return deps.membership.reviewExit(actor, params.familyId, params.exitId, body)
       },
       { params: t.Object({ familyId: id, exitId: id }), body: ReviewFamilyExitSchema },
     )
@@ -151,7 +166,7 @@ export function familyMembershipRoutes(deps: {
       '/auth/admin/adult-public-identities/:userId/nickname-moderation',
       ({ headers, params, body }) => {
         const actor = staff(headers)
-        return deps.membership.moderateNickname(actor.id, params.userId, body)
+        return deps.membership.moderateNickname(actor, params.userId, body)
       },
       { params: t.Object({ userId: id }), body: ModerateAdultNicknameSchema },
     )
