@@ -474,6 +474,33 @@ export const FamilyAccountRiderLeaveRequestSchema = FamilyRecurringRiderLeaveReq
 export type FamilyAccountRiderLeaveRequest = z.infer<typeof FamilyAccountRiderLeaveRequestSchema>
 
 /**
+ * Família (pela borda) → funil: os cursos avulsos do TITULAR e se o crédito de cada um está
+ * autorizado para o outro adulto da família (proposta Família, passo 7: "Se quem contrata for o
+ * outro adulto, o titular autoriza o uso do benefício"). A família e o outro adulto vêm do Auth;
+ * `otherAdult: false` = a família ainda não tem o segundo adulto confirmado (ou a conta não está
+ * numa família ativa), e nada pode ser autorizado.
+ */
+export const FamilyAccountCourseCreditsViewSchema = z.strictObject({
+  otherAdult: z.boolean(),
+  courses: z
+    .array(
+      z.strictObject({
+        sourcePaymentId: id,
+        name: z.string().min(1).max(300),
+        accessEndsAt: InstantSchema.nullable(),
+        authorized: z.boolean(),
+      }),
+    )
+    .max(50),
+})
+export type FamilyAccountCourseCreditsView = z.infer<typeof FamilyAccountCourseCreditsViewSchema>
+/** Família (pela borda) → funil: qual curso autorizar ou deixar de autorizar. */
+export const FamilyAccountCourseCreditRequestSchema = z.strictObject({ sourcePaymentId: id })
+export type FamilyAccountCourseCreditRequest = z.infer<
+  typeof FamilyAccountCourseCreditRequestSchema
+>
+
+/**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada
  * do anual, encerrar os componentes vinculados e devolver individualmente a parcela cabível"). A
  * saída vale na hora do pedido; o `operationId` é o pedido (repetir retoma, nunca duplica).

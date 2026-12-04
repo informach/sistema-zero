@@ -112,6 +112,24 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     expect(route?.transforms?.map((item) => (typeof item === 'string' ? item : item.type))).toEqual(
       ['header-inject', 'path-rewrite'],
     )
+  const credits = registry.resolve('POST', '/funnel/internal/family-account/course-credits', 'v1')
+  expect(credits?.route).toMatchObject({
+    id: 'funnel-family-account-course-credits',
+    authorize: { statuses: ['active'] },
+    maxBodyBytes: 2048,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+  })
+  expect(credits?.route.audit).toBeUndefined()
+  for (const action of ['course-credit-authorize', 'course-credit-authorization-revoke'])
+    expect(
+      registry.resolve('POST', `/funnel/internal/family-account/${action}`, 'v1')?.route,
+    ).toMatchObject({
+      id: `funnel-family-account-${action}`,
+      authorize: { statuses: ['active'] },
+      audit: {},
+      maxBodyBytes: 2048,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+    })
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

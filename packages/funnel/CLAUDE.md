@@ -78,8 +78,9 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   `review` → 409. Listar: ação `recurring-riders`. As duas só para quem cuida da cobrança da
   família (`buyerFamily` + `assertCurrent`; outra família = 404).
 - **Porta da conta (a tela da Conta do Família):** `POST /api/internal/family-account/:action`
-  (`family-order/account-http.ts`, página `pages/api/internal/family-account/[action].ts`), ações
-  `recurring-riders` e `recurring-rider-leave`. A conta vem SÓ da borda (`x-auth-user-id`, status
+  (`family-order/account-http.ts`, tabela `familyAccountActions`; página
+  `pages/api/internal/family-account/[action].ts`), ações `recurring-riders` e
+  `recurring-rider-leave` (mais as do crédito do curso, seção "Crédito do curso avulso"). A conta vem SÓ da borda (`x-auth-user-id`, status
   `active`) e a família do Auth (`buyerFamily(accountId)` sem família pedida); o corpo nunca diz a
   família. Exige a sessão regular própria (`guardianSessionFromGatewayHeaders` do Core, portador
   `regular`): perfil, suporte, desktop e Kids recebem 403. Retirar pede login de até 15 min
@@ -182,8 +183,15 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   autoridade de quem vai contratar, porque só quem cuida da cobrança contrata);
   `course-credit-authorization-revoke` `{accountId, familyId, sourcePaymentId}` (pedido com o
   crédito já reservado segue com o aceite dado). Logs `family_order.course_credit_authorized` /
-  `_authorization_revoked`, só ids. ⚠️ A tela e o BFF do Família (com login recente) e a rota no
-  Gateway ainda não existem, como as outras ações do pedido familiar.
+  `_authorization_revoked`, só ids. **Pela conta do Família** (porta da conta, `account-http.ts`):
+  `course-credits`, `course-credit-authorize` e `course-credit-authorization-revoke`
+  (`family-order/account-course-credit.ts`, `createAccountCourseCredit`). O corpo é só
+  `{sourcePaymentId}`; a família vem de `buyerFamily` + `assertCurrent` e o outro adulto de
+  `courseCreditAdults` (exatamente um outro adulto; sem ele, autorizar é 422 com a frase).
+  Autorizar e deixar de autorizar pedem login de até 15 min. A lista marca `authorized` só para a
+  viva desta família e deste outro adulto; sem família ativa, `otherAdult: false` e nada marcado.
+  Testes: `tests/unit/family-account-course-credit.test.ts` e o bloco do passo 7 em
+  `family-account-http.test.ts`.
 - **Primeira mensalidade reduzida:** `order_charges.first_charge_cents` (migration `0033`, CHECK:
   nulo, ou cobrança `subscription` com ≥ 300 e < `amount_cents`) guarda a primeira cobrança
   (preço cheio − crédito da base). O `dispatch` manda ao Payments `createSubscription({...,
