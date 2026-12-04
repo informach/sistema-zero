@@ -26,6 +26,7 @@ jobs:
         working-directory: packages/studio
         run: |
           set -euo pipefail
+          git fetch --no-tags --depth=1 origin 040f343f1d1a13c97c7ae288678dbeb5ac46ed91
           paths=(src/official-extensions/training-game/runtime.ts src/official-extensions/training-game/runtimeMechanics.ts src/blockly/authoring.ts src/blockly/assembler.ts)
           for path in "${paths[@]}"; do git show "040f343f1d1a13c97c7ae288678dbeb5ac46ed91:packages/studio/$path" > "$path"; done
           set +e

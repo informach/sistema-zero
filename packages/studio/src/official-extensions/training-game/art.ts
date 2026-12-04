@@ -1,5 +1,5 @@
 import type { AssetPickerBuiltin } from '../../blockly/fields/assetPickerBuiltins'
-import zappyArt from './art.generated.json'
+import zappyArt from './art.generated.json' with { type: 'json' }
 
 /**
  * Artes prontas do Jogo de Treino: a criança começa um jogo sem depender do Pinta. Guardadas
