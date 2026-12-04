@@ -48,6 +48,7 @@ describe('admin profiles-overview — enriquecimento da listagem de crianças', 
       {
         id: randomUUID(),
         userId: PROFILE_A,
+        subjectKind: 'learner_profile' as const,
         accountId: ACCOUNT,
         blockId: randomUUID(),
         lessonId: lessonIds[0] as string,

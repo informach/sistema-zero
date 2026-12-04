@@ -179,6 +179,7 @@ describe('SendParentReportsService.runCycle', () => {
       {
         accountId: randomUUID(),
         userId: randomUUID(),
+        subjectKind: 'adult_account' as const,
         audience: 'adult',
         updatedAt: new Date('2026-07-02T12:00:00Z'),
         summary: { lessonId: randomUUID(), lessonTitle: 'Outra criança', topics: ['Tema privado'] },

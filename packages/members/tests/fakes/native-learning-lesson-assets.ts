@@ -34,10 +34,15 @@ export class InMemoryLearningLessonAssetsReader implements LearningLessonAssetsR
     if (!course) throw new LessonNotFoundError()
     const owner =
       context.kind === 'adult_account'
-        ? { userId: context.accountId, accountId: context.accountId }
+        ? {
+            userId: context.accountId,
+            accountId: context.accountId,
+            subjectKind: 'adult_account' as const,
+          }
         : {
             userId: context.scope.identity.profileId,
             accountId: context.scope.identity.creatorAccountSnapshotId,
+            subjectKind: 'learner_profile' as const,
           }
     return {
       lesson,
