@@ -311,9 +311,10 @@ export function FamilyProfileWorkspace({
               <ul className="flex flex-col gap-2">
                 {sources.map((item) => (
                   <li key={sourceKey(item.source)}>
+                    {/* O rótulo da fonte é longo: quebra a linha no celular (390 px). */}
                     <button
                       type="button"
-                      className={SECONDARY_ACTION}
+                      className={`${SECONDARY_ACTION} whitespace-normal py-2`}
                       disabled={sourcesLoading}
                       onClick={() => void replaceSource(item)}
                     >

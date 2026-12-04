@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
 import { PageBand, PageBody } from '@/components/community/page'
-import { isKidsBridgePath, safeKidsNext } from '@/lib/kids-bridge'
+import { isKidsBridgePath } from '@/lib/kids-bridge'
 import { kidsBaseUrl } from '@/server/kids-url'
 
 export const dynamic = 'force-dynamic'
@@ -14,28 +14,22 @@ export const dynamic = 'force-dynamic'
  */
 export default async function KidsBridgePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ destino: string[] }>
-  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const { destino } = await params
   const path = destino.map((part) => decodeURIComponent(part)).join('/')
   if (!isKidsBridgePath(path)) notFound()
-  const query = await searchParams
-  const next = path === 'login/aluno' ? safeKidsNext(firstOf(query.next)) : null
   const base = kidsBaseUrl()
   if (base) {
-    const target = new URL(`/${path}`, base)
-    if (next) target.searchParams.set('next', next)
-    redirect(target.toString())
+    redirect(new URL(`/${path}`, base).toString())
   }
   return (
     <>
       <PageBand
         kicker="Sistema Zero Kids"
         title="Isto fica no Sistema Zero Kids"
-        lead="Por enquanto, os planos da família, os cursos para pais e a área da criança abrem no Sistema Zero Kids. Entre lá com esta mesma conta."
+        lead="Por enquanto, os planos da família e os cursos para pais abrem no Sistema Zero Kids. Entre lá com esta mesma conta."
         compact
       />
       <PageBody>
@@ -47,8 +41,4 @@ export default async function KidsBridgePage({
       </PageBody>
     </>
   )
-}
-
-function firstOf(value: string | string[] | undefined): string | null {
-  return Array.isArray(value) ? (value[0] ?? null) : (value ?? null)
 }

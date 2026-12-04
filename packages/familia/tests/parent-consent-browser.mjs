@@ -16,14 +16,14 @@ import {
 // Real parent components and CSS. Transport fixtures do not replace Auth/SQL qualification.
 const here = dirname(fileURLToPath(import.meta.url)),
   root = resolve(here, '../../..'),
-  kidsRoot = resolve(here, '..')
-const kids = createRequire(new URL('../package.json', import.meta.url)),
+  appRoot = resolve(here, '..')
+const app = createRequire(new URL('../package.json', import.meta.url)),
   studio = createRequire(new URL('../../studio/package.json', import.meta.url))
 const { chromium } = studio('playwright-core')
-const postcss = createRequire(kids.resolve('@tailwindcss/postcss'))('postcss')
-const from = resolve(kidsRoot, 'src/app/globals.css')
+const postcss = createRequire(app.resolve('@tailwindcss/postcss'))('postcss')
+const from = resolve(appRoot, 'src/app/globals.css')
 const css = (
-  await postcss([kids('@tailwindcss/postcss')({ base: kidsRoot })]).process(
+  await postcss([app('@tailwindcss/postcss')({ base: appRoot })]).process(
     readFileSync(from, 'utf8'),
     { from },
   )
@@ -138,7 +138,7 @@ try {
       '--outfile',
       join(temp, 'fixture.js'),
     ],
-    { cwd: kidsRoot, stdio: 'pipe' },
+    { cwd: appRoot, stdio: 'pipe' },
   )
   const js = readFileSync(join(temp, 'fixture.js'))
   server = createServer(async (req, res) => {
@@ -149,7 +149,7 @@ try {
         res.end(JSON.stringify(body))
       }
     }
-    const match = /^\/api\/parents\/children\/([^/]+)\/consents$/.exec(url.pathname)
+    const match = /^\/api\/familia\/children\/([^/]+)\/consents$/.exec(url.pathname)
     if (match) {
       let raw = ''
       for await (const chunk of req) raw += chunk
@@ -232,7 +232,7 @@ try {
       return res.end(fonts.assets.get(url.pathname))
     }
     if (url.pathname.startsWith('/fonts/')) {
-      const base = resolve(kidsRoot, 'public'),
+      const base = resolve(appRoot, 'public'),
         file = resolve(base, `.${url.pathname}`)
       if (file.startsWith(base + sep) && existsSync(file)) {
         res.writeHead(200, { 'content-type': 'font/woff2' })
@@ -243,7 +243,7 @@ try {
     }
     res.writeHead(200, { 'content-type': 'text/html' })
     res.end(
-      `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
+      `<!doctype html><html lang="pt-BR" data-sz-system="familia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
     )
   })
   await new Promise((done) => server.listen(0, '127.0.0.1', done))

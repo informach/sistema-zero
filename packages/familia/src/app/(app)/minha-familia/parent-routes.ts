@@ -78,15 +78,6 @@ export function childHref(profileId: string, aba?: ChildTab, aluno?: string): st
 export function familyHref(aluno?: string): string {
   return aluno ? `${BASE}/criancas?aluno=${encodeURIComponent(aluno)}` : `${BASE}/criancas`
 }
-
-/**
- * Para onde vai o "Ir para a área da criança": a entrada do Kids (a aula do link, depois da escolha
- * do perfil). A entrega do aparelho com a sessão adulta encerrada é do 1.7.
- */
-export function studentEntryFor(aluno?: string): string {
-  return aluno ? kidsHref(`login/aluno?next=${encodeURIComponent(aluno)}`) : kidsHref('perfis')
-}
-
 /** Editar o perfil é a aba Perfil da página do filho. */
 export function childEditHref(profileId: string): string {
   return childHref(profileId, 'perfil')

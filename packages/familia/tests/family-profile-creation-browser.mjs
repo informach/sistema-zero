@@ -100,7 +100,7 @@ await runFamiliaComponentBrowser(
         })
       }
       const recovery =
-        /^\/api\/parents\/profile-requests\/(create|change)\/([^/]+)(?:\/(close-if-uncommitted|acknowledgement))?$/.exec(
+        /^\/api\/familia\/profile-requests\/(create|change)\/([^/]+)(?:\/(close-if-uncommitted|acknowledgement))?$/.exec(
           url.pathname,
         )
       if (recovery) {

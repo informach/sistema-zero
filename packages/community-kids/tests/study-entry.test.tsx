@@ -174,4 +174,47 @@ describe('entrada da criança', () => {
       expect(document.activeElement).toBe(screen.getByRole('button', { name: /Débora/ })),
     )
   })
+
+  test('do Família com a criança escolhida e acesso em dia: o cartão dela vem primeiro e com o foco', async () => {
+    install(() => Response.json({ ok: true }))
+    render(
+      <StudentEntry
+        profiles={[
+          { id: siblingId, name: 'Débora', available: true, expiresAt: null, revoked: false },
+          { id: profileId, name: 'André', available: true, expiresAt: null, revoked: false },
+        ]}
+        preferredProfileId={profileId}
+      />,
+    )
+    const cards = await screen.findAllByRole('button', { name: /André|Débora/ })
+    expect(cards[0]?.textContent).toContain('André')
+    await waitFor(() =>
+      expect(document.activeElement === screen.getByRole('button', { name: /André/ })).toBe(true),
+    )
+    expect(Boolean(screen.queryByLabelText('Código de acesso'))).toBe(false)
+  })
+
+  test('do Família com a criança sem acesso neste aparelho: abre o código dela', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(<StudentEntry profiles={profiles} preferredProfileId={siblingId} />)
+    })
+    expect(screen.getByLabelText('Código de acesso')).toBeTruthy()
+    expect(screen.getByText(/Digite o código para entrar como Débora/)).toBeTruthy()
+  })
+
+  test('do Família com uma criança que o aparelho não conhece: o código, sem nome nenhum', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={profiles}
+          preferredProfileId="99999999-9999-4999-8999-999999999999"
+        />,
+      )
+    })
+    expect(screen.getByLabelText('Código de acesso')).toBeTruthy()
+    expect(screen.getByText(/Este aparelho ainda não está liberado para você/)).toBeTruthy()
+    expect(screen.queryByText(/entrar como/)).toBeNull()
+  })
 })

@@ -34,7 +34,7 @@ import {
 } from '../../_components/remove-profile'
 import { statsFor, useChildrenStats } from '../../_components/use-children-stats'
 import { WeeklyReportToggle } from '../../_components/weekly-report-toggle'
-import { type ChildTab, childEditHref, familyHref, studentEntryFor } from '../../parent-routes'
+import { type ChildTab, childEditHref, familyHref } from '../../parent-routes'
 
 export type { ChildTab }
 
@@ -78,7 +78,6 @@ export function ChildClient({
     jogo: null,
     perfil: null,
   })
-  const studentEntry = studentEntryFor(studentDestination)
   const stats = useChildrenStats()
   const child = statsFor(stats, profile.id)
   const level = child ? levelInfo(child.journey.level) : null
@@ -164,7 +163,8 @@ export function ChildClient({
       active="familia"
       activeChildId={profile.id}
       parentName={parentName}
-      studentDestination={studentEntry}
+      studentNext={studentDestination}
+      handoffChild={{ id: profile.id, name: profile.name }}
     >
       <Link
         href={familyHref(studentDestination)}

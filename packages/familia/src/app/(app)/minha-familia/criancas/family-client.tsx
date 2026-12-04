@@ -15,7 +15,6 @@ import { SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { useChildrenStats } from '../_components/use-children-stats'
-import { studentEntryFor } from '../parent-routes'
 import { type ExtraProfileOffer, ProfileAllowanceNote } from '../profile-allowance-note'
 
 /**
@@ -59,7 +58,7 @@ export function FamilyClient({
     <ParentShell
       active="familia"
       parentName={parentName}
-      studentDestination={studentEntryFor(studentDestination)}
+      studentNext={studentDestination}
       semAreaDaCrianca={semAreaDaCrianca}
     >
       <ParentPageTitle

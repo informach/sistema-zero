@@ -5,6 +5,7 @@ import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
 import { redirect } from 'next/navigation'
 import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
+import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
 import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -55,6 +56,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           ) : null
         }
       >
+        {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
+        <FamilyLockListener />
         <PintaAccountSession audience="adult" session={session}>
           {children}
         </PintaAccountSession>

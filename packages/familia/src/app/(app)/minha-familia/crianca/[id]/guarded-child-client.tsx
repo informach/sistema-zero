@@ -12,7 +12,7 @@ import { ChildLimits } from '../../_components/child-limits'
 import { GuardedChildProgress } from '../../_components/guarded-child-progress'
 import { ParentShell } from '../../_components/parent-shell'
 import { ProfileEditor } from '../../_components/profile-editor'
-import { type ChildTab, familyHref, studentEntryFor } from '../../parent-routes'
+import { type ChildTab, familyHref } from '../../parent-routes'
 
 const PERMISSION_LABELS = {
   read_progress: 'Acompanhar a aprendizagem',
@@ -80,7 +80,8 @@ export function GuardedChildClient({
       active="familia"
       activeChildId={profile.profileId}
       parentName={parentName}
-      studentDestination={studentEntryFor(studentDestination)}
+      studentNext={studentDestination}
+      handoffChild={{ id: profile.profileId, name: profile.label }}
     >
       <Link
         href={familyHref(studentDestination)}

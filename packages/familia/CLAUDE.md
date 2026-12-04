@@ -10,6 +10,35 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Entregar o aparelho à criança (proposta Família 1.7, 04/12/2026)
+
+"Abrir o Kids do Theo" bloqueia a área adulta no aparelho compartilhado, também nas abas abertas;
+voltar exige o adulto entrar de novo; nada de segredo na URL.
+- **Botão:** `components/familia/parents/kids-handoff-button.tsx` (`KidsHandoffButton`, na casca
+  `parent-shell.tsx`: "Abrir o Kids de <nome>" na página da criança, "Ir para a área da criança"
+  no resto). Confirma num diálogo antes de qualquer pedido.
+- **Servidor:** `POST /api/familia/entregar-aparelho` (`server/device-handoff.ts`, fábrica testável
+  sem `server-only`; a rota compõe com o shell). Ordem: sessão → suporte 403 → sessão regular do
+  responsável → documento (`x-sz-session`) 409 → corpo estrito → endereço do Kids (sem ele 503
+  `KIDS_UNAVAILABLE` e a sessão adulta NÃO fecha) → guarda da criança no diretório do Auth (fora
+  da guarda 404) → revoga a sessão no Auth e apaga os cookies (sem confirmação 503
+  `SESSION_REVOKE_FAILED`, sem endereço) → `{kidsUrl}` = `/login/aluno?perfil=<uuid>&next=<aula>`
+  do Kids (o `next` passa por `requestedStudyDestination`). O perfil não é credencial: no Kids vale
+  a autorização do aparelho ou o código de Aparelhos.
+- **Abas abertas:** `lib/family-lock.ts` avisa por `BroadcastChannel` (com o id da aba: o canal
+  entrega também ao ouvinte da própria aba, que iria para `/bloqueado` em vez do Kids) e por uma
+  marca no `localStorage` (evento `storage`). `FamilyLockListener`, montado no `(app)/layout.tsx`,
+  leva cada aba a `/bloqueado` (`(auth)/bloqueado`, pública; com sessão de novo, vai ao Início). O
+  aviso não é a trava: a sessão já foi revogada e toda chamada daquelas abas volta 401.
+- **Escopo adiado (regra da proposta "os caminhos substituídos saem depois do aceite"):** a sessão
+  parental do Kids (`kids.parent`), o `isParentArea` do proxy, o `parentOnly`/`parentLearning` do
+  `kids-bff-policy`, a emissão no Auth e o ramo parent do `kids-access-policy` do gateway só saem
+  depois que Conta/Planos (Etapa 2) e cursos para pais, certificados e dúvidas (Aprender, 1.8 e
+  Etapa 3) estiverem no Família.
+- Provas: `tests/device-handoff.test.ts` (matriz da rota), `tests/kids-handoff-button.test.tsx`
+  (diálogo, pedido, aviso, recusa) e `tests/device-handoff-browser.mjs` (Chromium, duas abas: a
+  que entrega abre o Kids só com `perfil` e `next`; a outra cai em `/bloqueado`).
+
 ## Minha família: a área dos pais (proposta Família 1.6, 04/12/2026)
 
 A gestão dos filhos saiu do Kids (`community-kids/src/app/pais/**`, por `git mv`) e mora aqui, na
@@ -22,8 +51,8 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
   `ChildrenHelp` que era da Ajuda dos pais do Kids), `oficinas`, `acompanhamento` (só redireciona
   links de e-mails antigos para o Progresso) e `confirmar`. Endereços em `parent-routes.ts`
   (`PARENT_SECTIONS`, `childHref`, `NEW_CHILD_HREF`...). A casca é `_components/parent-shell.tsx`:
-  navegação interna (Resumo, Crianças, Responsáveis, Recados, Oficinas) e "Área da criança"; o
-  menu do app continua o da moldura.
+  navegação interna (Resumo, Crianças, Responsáveis, Recados, Oficinas) e a entrega do aparelho
+  (`KidsHandoffButton`, seção 1.7); o menu do app continua o da moldura.
 - **BFF:** `app/api/familia/**` (o antigo `api/parents/**`, atalhos de 1 a 3 linhas sobre
   `shell.routes.*`, embrulhados com `requireParentGateAccountOnly` de `server/parent-gate.ts`) e
   `app/api/study/grants/**`. A guarda de cada criança é conferida no Auth; perfil de criança e sessão
@@ -37,8 +66,9 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
 - **Sessão do documento:** o layout de `minha-familia` emite `<meta name="sz-session">` e monta
   `FamilySessionBoundary` (a aba aberta com outra conta para de gravar) e `KidsOriginProvider`.
 - **Ponte para o Kids** (`lib/kids-bridge.ts`, `kidsHref`; página `app/(app)/kids/[...destino]`):
-  o que ainda mora lá (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3,
-  a entrada da criança e o aceite do convite de responsável até o 1.7) abre por `/kids/<caminho>`,
+  o que ainda mora lá (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3 e
+  o aceite do convite de responsável) abre por `/kids/<caminho>`; a entrada da criança NÃO passa
+  pela ponte (é a entrega do aparelho, seção 1.7),
   só destinos da lista (`isKidsBridgePath`). O endereço vem de `server/kids-url.ts`
   (`KIDS_COMMUNITY_URL`, opcional): sem ele a ponte explica onde fica, nunca monta link quebrado.
   `useKidsOrigin`/`kidsPlayUrl` dão o jogo publicado da criança no Kids.
@@ -48,8 +78,7 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
 - ⚠️ **Pendências registradas:** a variável `KIDS_COMMUNITY_URL` precisa ser criada no serviço
   `community` do Railway (e o `COMMUNITY_URL` no `community-kids`) antes de entrar em
   `.railway/variables.ts`; sem visão de suporte na área dos pais do Família (a sessão de suporte é
-  recusada); o aparelho da criança só por código (a entrega do aparelho com a sessão adulta
-  encerrada é do 1.7); o convite de responsável ainda é aceito no Kids; planos e cursos para pais
+  recusada); o aparelho da criança por código (Aparelhos) ou pela entrega do aparelho (1.7); o convite de responsável ainda é aceito no Kids; planos e cursos para pais
   seguem no Kids.
 - Testes: `tests/` do pacote (os da área dos pais vieram do Kids; `test-setup.ts` é o preload do
   happy-dom, ligado no `bunfig.toml`).

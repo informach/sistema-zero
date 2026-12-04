@@ -18,7 +18,8 @@ em `familia/src/app/(app)/minha-familia/**` (seção do CLAUDE.md de lá), com `
   certificados, Conta e Planos (`/pais/conta/**`, Etapa 2), a Ajuda dos pais com as dúvidas dos
   cursos (`/pais/ajuda`, que agora aponta "Ver as conversas no Sistema Zero Família" para
   `/pais/recados`) e o aceite do convite de responsável (`/pais/responsaveis/convite` e
-  `/convite/responsavel`, com o `guardian-ui.tsx` fino sobre o do member-shell; sai no 1.7). As
+  `/convite/responsavel`, com o `guardian-ui.tsx` fino sobre o do member-shell; sai junto com a
+  sessão parental daqui, ver a seção 1.7). As
   rotas de entrada da criança (`api/study/{device,enter,redeem,prepare,profile,session,leave}`)
   também ficam.
 - **Casca enxuta:** `pais/_components/parent-shell.tsx` tem só Minha família (um `<a>` para
@@ -27,8 +28,20 @@ em `familia/src/app/(app)/minha-familia/**` (seção do CLAUDE.md de lá), com `
   família (`childHref`, `NEW_CHILD_HREF`, `studentEntryFor`...). O `StudentAreaButton`
   (`components/kids/student-area-button.tsx`, que sai do estudo antes de `/perfis`) continua.
 - ⚠️ **Pendência:** `COMMUNITY_URL` precisa ser criada no serviço `community-kids` do Railway antes
-  de entrar em `.railway/variables.ts`. A sessão `kids.parent` e o `/login/responsavel` só saem no
-  1.7.
+  de entrar em `.railway/variables.ts`.
+
+## A criança chega pela entrega do aparelho (proposta Família 1.7, 04/12/2026)
+
+No Família, "Abrir o Kids de <nome>" revoga a sessão adulta e traz o navegador a
+`/login/aluno?perfil=<uuid>&next=<aula>` (CLAUDE.md do Família, seção 1.7). O perfil NÃO é
+credencial: a página só o valida (`z.string().uuid()`) e passa `preferredProfileId` ao
+`StudentEntry`. Com acesso neste aparelho, o cartão dele vem primeiro e com o foco; sem acesso, o
+código abre já com o nome dele; perfil que o aparelho não conhece abre o código com "Este aparelho
+ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`.
+- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
+  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
+  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
+  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
 
 ## Marca do Sistema Zero Kids (03/12/2026)
 

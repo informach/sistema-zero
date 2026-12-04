@@ -117,9 +117,11 @@ export async function runFamiliaComponentBrowser(options, verify) {
           response.writeHead(200, { 'content-type': mime })
           return response.end(readFileSync(publicFile))
         }
+        // `data-sz-system="familia"`: como no <html> do `app/layout.tsx`. Sem ele os papéis do
+        // Família (`@sistemazero/ui/system-familia.css`) somem e os botões saem sem contorno.
         response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' })
         response.end(
-          `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${options.sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
+          `<!doctype html><html lang="pt-BR" data-sz-system="familia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${options.sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
         )
       } catch (cause) {
         errors.push(cause)

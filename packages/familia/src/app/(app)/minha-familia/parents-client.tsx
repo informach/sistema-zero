@@ -21,7 +21,7 @@ import {
 } from './_components/parent-ui'
 import { useChildrenStats } from './_components/use-children-stats'
 import { VoiceNewsCard } from './_components/voice-news-card'
-import { NEW_CHILD_HREF, PARENT_COURSES_HREF, studentEntryFor } from './parent-routes'
+import { NEW_CHILD_HREF, PARENT_COURSES_HREF } from './parent-routes'
 import { ProfileAllowanceNote } from './profile-allowance-note'
 
 /**
@@ -87,7 +87,7 @@ export function ParentsClient({
     <ParentShell
       active="inicio"
       parentName={parentName}
-      studentDestination={studentEntryFor(studentDestination)}
+      studentNext={studentDestination}
       semAreaDaCrianca={!hasChildren}
     >
       <ParentPageTitle

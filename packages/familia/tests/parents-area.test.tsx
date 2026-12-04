@@ -143,10 +143,9 @@ describe('o Resumo e as Crianças', () => {
     expect(screen.getByRole('link', { name: /Ver as crianças/ }).getAttribute('href')).toBe(
       '/minha-familia/criancas',
     )
-    // A área da criança é a entrada do Sistema Zero Kids, pela ponte `/kids/...`.
-    expect(
-      screen.getByRole('link', { name: 'Ir para a área da criança' }).getAttribute('href'),
-    ).toBe('/kids/perfis')
+    // A área da criança é a entrega do aparelho (fecha a área adulta), nunca um link para o Kids.
+    expect(screen.queryByRole('link', { name: 'Ir para a área da criança' }) === null).toBe(true)
+    expect(screen.getByRole('button', { name: 'Ir para a área da criança' })).toBeTruthy()
   })
 
   test('o que pede ação vem primeiro: sem aparelho, vencendo e vencido', () => {
