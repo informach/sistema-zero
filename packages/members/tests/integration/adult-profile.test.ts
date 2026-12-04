@@ -3,7 +3,17 @@ import { randomUUID } from 'node:crypto'
 import { buildApp } from '../helpers'
 
 test('perfil adulto começa privado, exige conta própria e a opção pública é revogável imediatamente', async () => {
-  const { app } = buildApp()
+  let nickname: string | null = 'Lua Criadora'
+  let moderated = false
+  const { app } = buildApp({
+    authGateway: {
+      getAccountIdentities: async () => [],
+      getProfileNames: async () => new Map(),
+      getProfileIdentities: async () => new Map(),
+      getAdultPublicIdentities: async (ids: string[]) =>
+        new Map(ids.map((id) => [id, { nickname, moderated }])),
+    },
+  })
   const userId = randomUUID()
   const headers = { 'x-auth-user-id': userId, 'content-type': 'application/json' }
   const getPublic = () =>
@@ -35,7 +45,8 @@ test('perfil adulto começa privado, exige conta própria e a opção pública �
   const publicResponse = await getPublic()
   expect(publicResponse.status).toBe(200)
   const publicView = await publicResponse.json()
-  expect(publicView).toMatchObject({ displayName: preferences.displayName, xp: 0, games: [] })
+  expect(publicView).toMatchObject({ displayName: 'Lua Criadora', xp: 0, games: [] })
+  expect(JSON.stringify(publicView)).not.toContain(preferences.displayName)
   for (const field of ['email', 'phone', 'accountId']) expect(publicView).not.toHaveProperty(field)
   const identities = await app.handle(
     new Request(
@@ -44,8 +55,13 @@ test('perfil adulto começa privado, exige conta própria e a opção pública �
     ),
   )
   expect(await identities.json()).toEqual({
-    identities: [{ userId, displayName: preferences.displayName }],
+    identities: [{ userId, nickname: 'Lua Criadora' }],
   })
+  nickname = null
+  moderated = true
+  const moderatedProfile = await (await getPublic()).json()
+  expect(moderatedProfile.displayName).toBe('Criador(a)')
+  expect(JSON.stringify(moderatedProfile)).not.toContain(preferences.displayName)
   expect((await save({}, { ...preferences, publicEnabled: false })).status).toBe(200)
   expect((await getPublic()).status).toBe(404)
   expect(

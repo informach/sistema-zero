@@ -256,8 +256,16 @@ describe('Ranking geral paginado', () => {
 
 describe('Ranking adulto: foto e etapa só de quem mostra o perfil', () => {
   test('a foto de quem não mostra o perfil não sai do members; a própria pessoa vê a dela', async () => {
+    let nickname: string | null = 'Lua Criadora'
     const { app, courses, entitlements, gamification, avatar, adultJourney } = buildApp({
       now: new Date('2026-09-06T12:01:00.000Z'),
+      authGateway: {
+        getAccountIdentities: async () => [],
+        getProfileNames: async () => new Map(),
+        getProfileIdentities: async () => new Map(),
+        getAdultPublicIdentities: async (ids) =>
+          new Map(ids.map((id) => [id, { nickname, moderated: false }])),
+      },
     })
     const course = seedSampleCourse(courses, 'ranking-adulto', 'published', 'adult')
     await adultJourney.configure(
@@ -319,11 +327,24 @@ describe('Ranking adulto: foto e etapa só de quem mostra o perfil', () => {
     const publicRow = body.items.find((entry) => entry.profileId === TIED_PUBLIC)
     const privateRow = body.items.find((entry) => !entry.isMe && entry.profileId === undefined)
     expect(publicRow).toMatchObject({
+      firstName: 'Lua Criadora',
       photoUrl: `https://cdn.exemplo/${TIED_PUBLIC}.png`,
       journey: stage,
     })
     expect(privateRow?.photoUrl).toBeNull()
     expect(privateRow).not.toHaveProperty('journey')
     expect(body.me).toMatchObject({ photoUrl: `https://cdn.exemplo/${ME}.png`, journey: stage })
+    expect(JSON.stringify(body)).not.toContain('Pessoa')
+    nickname = null
+    const unavailable = await app.handle(
+      new Request('http://localhost/members/gamification/ranking?audience=adult', {
+        headers: { 'x-auth-user-id': ME },
+      }),
+    )
+    expect(
+      (await unavailable.json()).items.find(
+        (entry: { profileId?: string }) => entry.profileId === TIED_PUBLIC,
+      )?.firstName,
+    ).toBe('Criador(a)')
   })
 })

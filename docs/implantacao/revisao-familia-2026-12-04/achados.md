@@ -6,7 +6,7 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | ID | Prioridade | Achado | Estado |
 | --- | --- | --- | --- |
 | FAM-00 | P1 | Hooks internos do Auth interceptam healthcheck público | Correção isolada integrada na branch de revisão; aguarda CI/deploy |
-| FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Reprodução e correção em andamento |
+| FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Corrigido na revisão; provas focais HTTP/BFF verdes; SQL e CI pendentes |
 | FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Em reprodução |
 | FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Em reprodução |
 | FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Em reprodução |
@@ -41,6 +41,27 @@ sem `as never`, testar `/health` e `/readyz` e proteger as duas rotas privadas c
 Resultado local: **2 testes, 11 verificações, zero falhas**, Bun 1.3.11. É composição HTTP real
 com probe de prontidão controlado, não prova do banco ou do login completo. Biome dos três
 arquivos passou. A publicação corrigida precisa de CI e rollout próprios antes de ser aceita.
+
+## FAM-01 — apelido único e proteção do nome privado
+
+Reproduções RED: o Hub sem fonte adulta preservava o retrato antigo do nome; o BFF
+substituía o apelido atual pelo `display_name` legado do Members; o perfil público adulto
+devolvia esse mesmo nome legado. A correção mantém Auth como única fonte de apelido,
+respeita moderação e usa `Criador(a)` quando não existe fonte/apelido atual. A ausência de
+apelido não é licença para usar primeiro nome, nome completo ou e-mail.
+
+O port `AdultProfileRepository.listPublic` agora projeta somente os IDs que aceitaram
+mostrar o perfil. Diretório público, perfil, ranking, liga e equipe do Pensa enriquecem o
+nome pelo mesmo leitor do Auth; o SQL público não seleciona mais `display_name`.
+O BFF recebe `nickname`, jamais usa o campo legado como fallback. Preferências próprias
+mantêm seu contrato privado durante a transição; a interface remete ao cadastro único
+de apelido em vez de oferecer outro nome público.
+
+Provas locais verdes: Hub 12 testes/56 verificações; Members 27/135 (rotas reais sobre
+ports simulados, transporte do Auth, moderação e falha); member-shell 25/58; Família
+5/15 (renderização das preferências e regressão de créditos). Esses resultados não são
+teste entre serviços implantados. O teste SQL foi atualizado para exigir a projeção
+exata `{userId}`; sua execução e os tipos globais ainda precisam ser qualificados.
 
 ## Funcionalidades parciais e gates, separados dos defeitos
 

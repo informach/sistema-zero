@@ -19,6 +19,7 @@ import type {
   ProfileAvatarView,
 } from '../avatar/get-avatars-by-profiles.service'
 import type { LeagueEntryView, LeagueMeView } from '../mappers/views'
+import { readPublicAdultNames } from '../profiles/public-adult-names'
 import {
   assertShownInRanking,
   type FamilyTierReader,
@@ -151,8 +152,16 @@ export class GetLeagueService {
   private async adultIdentities(ids: string[]) {
     const result = new Map<string, ProfileIdentity>()
     try {
-      for (const profile of (await this.adultProfiles?.listPublic(ids)) ?? [])
-        result.set(profile.userId, { firstName: profile.displayName, public: true })
+      const profiles = (await this.adultProfiles?.listPublic(ids)) ?? []
+      const names = await readPublicAdultNames(
+        this.auth,
+        profiles.map((profile) => profile.userId),
+      )
+      for (const profile of profiles)
+        result.set(profile.userId, {
+          firstName: names.get(profile.userId) ?? 'Criador(a)',
+          public: true,
+        })
     } catch {
       return new Map<string, ProfileIdentity>()
     }

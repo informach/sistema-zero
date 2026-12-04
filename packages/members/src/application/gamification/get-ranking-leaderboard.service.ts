@@ -8,6 +8,7 @@ import type { RankingCursorCodec } from '../../domain/ports/ranking-cursor.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import type { RankingEntryView, RankingLeaderboardView } from '../mappers/views'
+import { readPublicAdultNames } from '../profiles/public-adult-names'
 import {
   assertShownInRanking,
   type FamilyTierReader,
@@ -165,9 +166,18 @@ export class GetRankingLeaderboardService {
         for (const batch of chunks(
           rows.map((row) => row.userId),
           AUTH_BATCH_SIZE,
-        ))
-          for (const profile of await this.adultProfiles.listPublic(batch))
-            out.set(profile.userId, { firstName: profile.displayName, public: true })
+        )) {
+          const profiles = await this.adultProfiles.listPublic(batch)
+          const names = await readPublicAdultNames(
+            this.auth,
+            profiles.map((profile) => profile.userId),
+          )
+          for (const profile of profiles)
+            out.set(profile.userId, {
+              firstName: names.get(profile.userId) ?? 'Criador(a)',
+              public: true,
+            })
+        }
       } catch {
         return new Map()
       }

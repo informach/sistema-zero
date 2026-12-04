@@ -5,6 +5,7 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { GetCreationDownloadService } from '../../../application/creations/creations.service'
 import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
+import { readPublicAdultNames } from '../../../application/profiles/public-adult-names'
 import type { GetStudioUnlocksService } from '../../../application/studio-unlocks/get-studio-unlocks.service'
 import { toCreationSummary } from '../../../domain/creations/creation'
 import { pensaError } from '../../../domain/pensa/project.errors'
@@ -56,12 +57,18 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
       state.project.audience === 'adult'
         ? (this.deps.adultProfiles
             ?.listPublic(ids)
-            .then(
-              (rows) =>
-                new Map(
-                  rows.map((row) => [row.userId, { firstName: row.displayName, public: true }]),
-                ),
-            )
+            .then(async (rows) => {
+              const names = await readPublicAdultNames(
+                this.deps.authGateway,
+                rows.map((row) => row.userId),
+              )
+              return new Map(
+                rows.map((row) => [
+                  row.userId,
+                  { firstName: names.get(row.userId) ?? 'Criador(a)', public: true },
+                ]),
+              )
+            })
             .catch(() => new Map()) ?? new Map())
         : (this.deps.authGateway?.getProfileIdentities(ids).catch(() => new Map()) ?? new Map()),
       this.deps.avatars

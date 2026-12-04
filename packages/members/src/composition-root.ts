@@ -1090,6 +1090,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     avatarRepo,
     adultJourney,
+    authGateway,
   )
   const getGamification = new GetGamificationService(
     gamificationRepo,
@@ -1152,6 +1153,7 @@ export async function createApplication(env: Env): Promise<Application> {
     adultProfileRepository,
     adultJourney,
     moradaHouse,
+    authGateway,
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)

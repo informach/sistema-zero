@@ -4,6 +4,7 @@ import { projectMoradaRoom } from '@sistemazero/core/morada'
 import { canonicalizeAvatarConfig } from '../../domain/avatar/avatar-config'
 import type { AdultProfileRepository } from '../../domain/ports/adult-profile-repository.port'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
+import { type AdultPublicNamesSource, readPublicAdultNames } from './public-adult-names'
 
 class AdultPublicProfileNotFoundError extends DomainError {
   readonly code = 'CONTENT_NOT_FOUND'
@@ -51,6 +52,7 @@ export class GetPublicProfileService {
     private readonly adultProfiles?: AdultProfileRepository,
     private readonly adultJourney?: AdultJourneyService,
     private readonly morada?: import('../room/morada-house.service').MoradaHouseService,
+    private readonly adultNames?: AdultPublicNamesSource | null,
   ) {}
 
   async execute(inputProfileId: string, audience: CourseAudience): Promise<PublicProfileView> {
@@ -101,12 +103,13 @@ export class GetPublicProfileService {
             house: projectMoradaRoom(morada.house),
           }
         : room
+    const names = adultProfile ? await readPublicAdultNames(this.adultNames, [profileId]) : null
     return {
       profileId,
       ...(adultProfile
         ? {
             audience: 'adult' as const,
-            displayName: adultProfile.displayName,
+            displayName: names?.get(profileId) ?? 'Criador(a)',
             journey: await this.adultJourney?.get(profileId),
           }
         : {}),

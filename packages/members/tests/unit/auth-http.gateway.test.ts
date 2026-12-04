@@ -1,7 +1,52 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { createAuthHttpGateway } from '../../src/infrastructure/gateways/auth-http.gateway'
 
 describe('AuthHttpGateway — identidade mínima da conta', () => {
+  test('apelidos adultos usam contrato canônico, lotes limitados e nunca retornam contas não pedidas', async () => {
+    const requested = Array.from({ length: 202 }, () => randomUUID())
+    const outside = randomUUID()
+    const calls: string[][] = []
+    const gateway = createAuthHttpGateway({
+      baseUrl: 'http://auth.test/',
+      internalToken: 'secret',
+      fetchImpl: async (url, init) => {
+        expect(String(url)).toBe('http://auth.test/auth/internal/adult-public-identities')
+        expect(new Headers(init?.headers).get('x-internal-token')).toBe('secret')
+        expect(init?.cache).toBe('no-store')
+        expect(init?.redirect).toBe('error')
+        const body = JSON.parse(String(init?.body))
+        expect(Object.keys(body)).toEqual(['userIds'])
+        const ids: string[] = body.userIds
+        calls.push(ids)
+        return Response.json({
+          identities: [
+            ...ids.slice(0, -1).map((userId) => ({ userId, nickname: 'Lua', moderated: false })),
+            { userId: outside, nickname: 'Não pedido', moderated: false },
+          ],
+        })
+      },
+    })
+    expect(await gateway.getAdultPublicIdentities?.([])).toEqual(new Map())
+    const result = await gateway.getAdultPublicIdentities?.([...requested, requested[0]])
+    expect(calls.map((ids) => ids.length)).toEqual([200, 2])
+    expect(result?.has(outside)).toBe(false)
+    expect(result?.get(requested[0])).toEqual({ nickname: 'Lua', moderated: false })
+    expect(result?.has(requested[199])).toBe(false)
+    expect(result?.has(requested[201])).toBe(false)
+  })
+  test('identidade adulta recusa contrato legado e resposta indisponível', async () => {
+    for (const response of [
+      Response.json({ identities: [{ userId: randomUUID(), displayName: 'Nome privado' }] }),
+      new Response(null, { status: 503 }),
+    ]) {
+      const gateway = createAuthHttpGateway({
+        baseUrl: 'http://auth.test',
+        fetchImpl: async () => response,
+      })
+      await expect(gateway.getAdultPublicIdentities?.([randomUUID()])).rejects.toThrow()
+    }
+  })
   test('public account names come only from active staff, with bounded batches', async () => {
     let calls = 0
     const gateway = createAuthHttpGateway({

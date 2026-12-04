@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { AdultAuthorNames } from '../../src/application/adult-author-names'
 import { PublicAuthorIdentities } from '../../src/application/public-author-identities'
 import {
   type HubSubjectSnapshot,
@@ -22,6 +23,23 @@ const child = {
 }
 /** O registro antigo: os mesmos IDs, sem vínculo de sujeito. */
 const { authorSubject: _unbound, ...legacy } = child
+
+test('sem fonte adulta composta, post antigo nunca expõe nome privado da conta', async () => {
+  const row = {
+    ...legacy,
+    authorAccountId: fixture.same,
+    authorSubject: hubSubjectSnapshot(fixture.adult()),
+    authorDisplayName: 'Mariana Costa Nome Privado',
+  }
+  for (const projection of [
+    new PublicAuthorIdentities(),
+    new PublicAuthorIdentities(undefined, new AdultAuthorNames()),
+  ]) {
+    const result = await projection.one(row, 'adult')
+    expect(result.authorDisplayName).toBe('Criador(a)')
+    expect(JSON.stringify(result)).not.toContain(row.authorDisplayName)
+  }
+})
 
 test('old posts and comments resolve the current full nickname in one batch, never the private snapshot', async () => {
   let calls = 0
@@ -66,7 +84,7 @@ test('missing identity, old records and upstream failures are generic, including
       expect(JSON.stringify(projected)).not.toContain('Maria Silva Santos')
     }
   expect(lookups).toBe(1)
-  // O nome escolhido pela conta adulta só permanece com o vínculo adulto do próprio registro.
+  // O vínculo adulto não transforma o retrato antigo em apelido atual.
   const adult = {
     ...legacy,
     authorAccountId: legacy.authorId,
@@ -74,11 +92,11 @@ test('missing identity, old records and upstream failures are generic, including
     authorDisplayName: 'Ana Criadora',
   }
   const projected: Record<string, unknown> = await names.one(adult, 'adult')
-  expect(projected).toEqual({ ...adult, viewerOwns: false })
+  expect(projected).toEqual({ ...adult, authorDisplayName: 'Criador(a)', viewerOwns: false })
   expect(lookups).toBe(1)
 })
 
-test('same-ID legacy profiles use the current alias and visibility; only verified staff retain account names', async () => {
+test('same-ID legacy profiles use the current alias; staff never expose historical account names', async () => {
   const sameId = hubGeneralIdentityFixture(),
     staff = hubGeneralIdentityFixture(),
     archived = hubGeneralIdentityFixture()
@@ -101,7 +119,7 @@ test('same-ID legacy profiles use the current alias and visibility; only verifie
         authorAccountId: sameId.creator,
         authorSubject: hubSubjectSnapshot(sameId.child()),
       },
-      // Equipe: vínculo adulto atestado; conserva o nome da conta e não é hidratada como perfil.
+      // Equipe: vínculo adulto atestado; não é hidratada como criança nem expõe o nome da conta.
       {
         ...child,
         authorId: staff.same,
@@ -122,7 +140,7 @@ test('same-ID legacy profiles use the current alias and visibility; only verifie
   )
   expect(result.map((row) => [row.authorDisplayName, row.authorPublic])).toEqual([
     ['Fada Azul', false],
-    ['Ana', false],
+    ['Criador(a)', false],
     ['Criador(a)', false],
   ])
   // Um lote só, e só com os perfis infantis: a conta da equipe nunca vai à fonte de apelidos.
