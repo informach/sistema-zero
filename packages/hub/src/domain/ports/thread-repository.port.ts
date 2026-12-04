@@ -269,6 +269,26 @@ export interface ThreadRepository {
       createdAt: Date
     }>
   >
+  /**
+   * Mural "Da minha família" (proposta Família): os jogos já publicados (vitrine `visible`, com
+   * link de jogar) dos adultos nos murais ADULTOS e das crianças nos murais KIDS, só dos murais
+   * sem instituição, do mais novo ao mais antigo. Nada novo fica visível: é leitura por referência.
+   */
+  listFamilyShowcase(input: {
+    adults: readonly string[]
+    children: readonly string[]
+    limit: number
+  }): Promise<
+    Array<{
+      threadId: string
+      authorId: string
+      authorKind: 'adult' | 'child'
+      title: string
+      playId: string
+      coverImageUrl: string | null
+      createdAt: Date
+    }>
+  >
   findThreadById(id: string, context?: HubActorIdentityContext): Promise<Thread | null>
   /** O post de vitrine do PRÓPRIO autor com aquele link de jogar (qualquer estado), ou `null`. */
   findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null>

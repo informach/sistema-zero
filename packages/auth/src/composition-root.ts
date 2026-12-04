@@ -18,6 +18,7 @@ import { ConsentPolicyService } from './application/consents/consent-policy.serv
 import { DesktopSessionService } from './application/desktop/desktop-session.service'
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { FamilyMembershipService } from './application/family/family-membership.service'
+import { FamilyShowcaseRosterService } from './application/family/family-showcase-roster.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
 import { GuardianService } from './application/guardians/guardian.service'
@@ -484,6 +485,18 @@ export async function createApplication(env: Env): Promise<Application> {
     () => new Date(),
     logger,
   )
+  const familyGuardians = new GuardianService(
+    new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
+    () => new Date(),
+  )
+  const familyMembership = new FamilyMembershipService(
+    new DrizzleFamilyMembershipRepository(db, () => crypto.randomUUID()),
+    messaging,
+    { familiaUrl: env.COMMUNITY_URL, newId: () => crypto.randomUUID(), logger },
+  )
+  const parentLearnerDirectory = new ParentLearnerDirectoryService(
+    new DrizzleParentLearnerDirectoryRepository(db, () => new Date()),
+  )
   const familyProfileCreation = new FamilyProfileCreationService(
     new DrizzleFamilyProfileCreationRepository(
       db,
@@ -583,20 +596,13 @@ export async function createApplication(env: Env): Promise<Application> {
 
   const server = createServer({
     familyManagement: {
-      guardians: new GuardianService(
-        new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
-        () => new Date(),
-      ),
+      guardians: familyGuardians,
       invitations: new GuardianInvitationService(
         new DrizzleGuardianInvitationRepository(db, () => crypto.randomUUID()),
         () => new Date(),
         () => crypto.randomUUID(),
       ),
-      membership: new FamilyMembershipService(
-        new DrizzleFamilyMembershipRepository(db, () => crypto.randomUUID()),
-        messaging,
-        { familiaUrl: env.COMMUNITY_URL, newId: () => crypto.randomUUID(), logger },
-      ),
+      membership: familyMembership,
     },
     familyProfiles: {
       creation: familyProfileCreation,
@@ -637,8 +643,11 @@ export async function createApplication(env: Env): Promise<Application> {
     parentAgeDeclarations: new ParentAgeDeclarationService(
       new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
     ),
-    parentLearnerDirectory: new ParentLearnerDirectoryService(
-      new DrizzleParentLearnerDirectoryRepository(db, () => new Date()),
+    parentLearnerDirectory,
+    familyShowcaseRoster: new FamilyShowcaseRosterService(
+      familyGuardians,
+      parentLearnerDirectory,
+      familyMembership,
     ),
     consents: new ConsentService(
       new DrizzleConsentRepository(

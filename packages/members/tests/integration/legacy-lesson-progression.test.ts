@@ -172,7 +172,13 @@ describe('legacy lessons with two sections', () => {
       },
     })
     expect((await ctx.read()).sectionProgress?.completed).toBe(0)
-    await ctx.progress.markComplete(ctx.userId, ctx.lessonId, ctx.course.courseId, new Date())
+    await ctx.progress.markComplete(
+      ctx.userId,
+      ctx.lessonId,
+      ctx.course.courseId,
+      new Date(),
+      'adult_account',
+    )
     expect((await ctx.read()).sectionProgress?.percent).toBe(100)
     expect((await ctx.read()).blocks).toHaveLength(2)
   })

@@ -10,6 +10,7 @@ on:
       - 'packages/community-kids/**'
       - 'packages/familia/**'
       - 'packages/member-shell/**'
+      - 'scripts/ci/report-test-reachability*'
       - '.github/workflows/familias-escolas-ui.yml'
   workflow_dispatch:
 permissions:
@@ -35,6 +36,10 @@ jobs:
           bun --no-env-file packages/ui/scripts/lesson-theme.mjs
           packages/familia/src/app/globals.css
           packages/familia/src/app/globals.generated.css --check
+      - name: Conferir alcance dos módulos críticos de Kids e Família
+        run: |
+          bun --no-env-file test scripts/ci/report-test-reachability.test.ts
+          bun --no-env-file scripts/ci/report-test-reachability.ts
       - name: Instalar Chromium do consumidor
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão

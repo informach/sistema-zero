@@ -13,6 +13,7 @@ import { accountDeletionRoutes } from './routes/account-deletion.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adultRemovalPeerRoutes } from './routes/adult-removal-peer.routes'
 import { type AttachmentsRoutesDeps, attachmentsRoutes } from './routes/attachments.routes'
+import { familyShowcaseRoutes } from './routes/family-showcase.routes'
 import { generalModerationDeliveryRoutes } from './routes/general-moderation-delivery.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institution.routes'
@@ -41,6 +42,8 @@ export interface HttpDeps {
   reactions: ReactionsRoutesDeps
   report: ReportRoutesDeps
   showcase: ShowcaseRoutesDeps
+  /** Mural "Da minha família" (proposta Família): `GET /hub/showcase/family`. */
+  familyShowcase: Parameters<typeof familyShowcaseRoutes>[0]
   admin: AdminRoutesDeps
   moderation: ModerationRoutesDeps
   webhooks: WebhooksRoutesDeps
@@ -124,6 +127,7 @@ export function createServer(deps: HttpDeps) {
     .use(reactionsRoutes(deps.reactions))
     .use(reportRoutes(deps.report))
     .use(showcaseRoutes(deps.showcase))
+    .use(familyShowcaseRoutes(deps.familyShowcase))
     .use(
       accountDeletionRoutes({
         purgeUserData: deps.admin.purgeUserData,

@@ -1,4 +1,5 @@
 import { and, count, desc, eq, inArray, isNull, max } from 'drizzle-orm'
+import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import type {
   ProgressRepository,
   RecentLessonActivity,
@@ -16,8 +17,9 @@ export class DrizzleProgressRepository implements ProgressRepository {
     lessonId: string,
     courseId: string,
     now: Date,
+    subjectKind: LessonFactKind,
   ): Promise<boolean> {
-    return recordLessonCompletion(this.db, userId, lessonId, courseId, now)
+    return recordLessonCompletion(this.db, { userId, subjectKind }, lessonId, courseId, now)
   }
 
   async countCompleted(userId: string, courseId: string): Promise<number> {

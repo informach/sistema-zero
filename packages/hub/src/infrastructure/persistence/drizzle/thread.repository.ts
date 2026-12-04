@@ -1,7 +1,21 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
-import { and, asc, desc, eq, gte, inArray, lt, max, or, type SQL, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  max,
+  or,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
 import {
   ConcurrencyConflictError,
   DuplicateSlugError,
@@ -48,9 +62,11 @@ import {
   accountDeletionFences,
   attachments,
   type CommentRow,
+  channels,
   comments,
   reactions,
   showcaseDeliveries,
+  spaces,
   studioPublicationEvents,
   studioPublicationReservations,
   type ThreadRow,
@@ -791,6 +807,72 @@ export class DrizzleThreadRepository implements ThreadRepository {
       .orderBy(desc(threads.createdAt))
       .limit(limit)
     return rows
+  }
+
+  async listFamilyShowcase(input: {
+    adults: readonly string[]
+    children: readonly string[]
+    limit: number
+  }): Promise<
+    Array<{
+      threadId: string
+      authorId: string
+      authorKind: 'adult' | 'child'
+      title: string
+      playId: string
+      coverImageUrl: string | null
+      createdAt: Date
+    }>
+  > {
+    const adults = [...new Set(input.adults)]
+    const children = [...new Set(input.children)]
+    if (input.limit <= 0 || (adults.length === 0 && children.length === 0)) return []
+    // O autor de um público só conta no mural do MESMO público: o perfil-padrão antigo tem o id
+    // da conta, e o público é o que separa a criança do adulto.
+    const inAudience = (ids: string[], audience: 'adult' | 'kids') =>
+      ids.length === 0
+        ? undefined
+        : and(inArray(threads.authorId, ids), eq(spaces.audience, audience))
+    const audienceMatch = or(inAudience(adults, 'adult'), inAudience(children, 'kids'))
+    const rows = await this.db
+      .select({
+        threadId: threads.id,
+        authorId: threads.authorId,
+        audience: spaces.audience,
+        title: threads.title,
+        playId: threads.playId,
+        coverImageUrl: threads.coverImageUrl,
+        createdAt: threads.createdAt,
+      })
+      .from(threads)
+      .innerJoin(channels, eq(channels.id, threads.channelId))
+      .innerJoin(spaces, eq(spaces.id, channels.spaceId))
+      .where(
+        and(
+          eq(threads.isShowcase, true),
+          eq(threads.status, 'visible'),
+          isNotNull(threads.playId),
+          isNull(spaces.institutionId),
+          audienceMatch,
+        ),
+      )
+      .orderBy(desc(threads.createdAt), desc(threads.id))
+      .limit(input.limit)
+    return rows.flatMap((row) =>
+      row.playId
+        ? [
+            {
+              threadId: row.threadId,
+              authorId: row.authorId,
+              authorKind: row.audience === 'kids' ? ('child' as const) : ('adult' as const),
+              title: row.title,
+              playId: row.playId,
+              coverImageUrl: row.coverImageUrl,
+              createdAt: row.createdAt,
+            },
+          ]
+        : [],
+    )
   }
 
   async showcaseStatsByAuthor(authorId: string): Promise<{ published: number; plays: number }> {
