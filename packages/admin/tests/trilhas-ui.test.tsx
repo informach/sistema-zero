@@ -105,10 +105,9 @@ afterEach(() => {
 
 describe('trilhas', () => {
   test('a prévia mostra só os publicados e conta os escondidos', () => {
-    expect(trackPreview(familia.courses as never)).toEqual({
-      visible: [familia.courses[0]],
-      hidden: 1,
-    })
+    const vilao = { courseId: VILAO, title: 'Vilão em aliado', status: 'published' as const }
+    const telas = { courseId: TELAS, title: 'Telas sem briga', status: 'draft' as const }
+    expect(trackPreview([vilao, telas])).toEqual({ visible: [vilao], hidden: 1 })
     expect(
       trackStatsLine({ trackId: familia.id, started: 14, continued: null, courses: [] }, 'adult'),
     ).toBe('Começaram: 14 pessoas · Seguiram para outro curso da trilha: menos de 10')
