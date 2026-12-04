@@ -29,7 +29,13 @@ const Body = t.Unknown()
 const Sha = t.String({ pattern: '^[0-9a-f]{64}$' })
 
 function learnerInput(headers: Headers, subject: LearnerSubjectFactory): ActivityLearnerInput {
-  return { subject: subject(headers), actor: { userId: resolveUserId(headers) } }
+  return {
+    subject: subject(headers),
+    actor: {
+      userId: resolveUserId(headers),
+      sessionExpiresAt: headers['x-auth-session-expires-at'],
+    },
+  }
 }
 
 /** Dois perfis para as opções da dupla: `?profileIds=a,b`. */

@@ -1,0 +1,123 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
+import { CurrentActivityLearner } from '../../src/domain/activity-attempts/activity-operation-context'
+
+/** Synthetic Auth frames, exercising the real capture and monotonic/session guards. */
+function fixture() {
+  let at = Date.parse('2026-12-04T12:00:00.000Z'),
+    reads = 0
+  const profileId = randomUUID(),
+    creator = randomUUID(),
+    authorizer = randomUUID(),
+    sid = randomUUID()
+  const family = randomUUID()
+  const scope = () =>
+    LearningStorageContextSchema.parse({
+      kind: 'learner_profile',
+      scope: {
+        state: 'resolved',
+        actor: { userId: authorizer, profileId, sessionId: sid },
+        verifiedActor: {
+          kind: 'learner',
+          actorId: authorizer,
+          sessionId: sid,
+          familyId: family,
+          effectiveProfileId: profileId,
+          supportCaseId: null,
+          authorizationVersion: 7,
+        },
+        identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: creator },
+        authorizationVersion: 7,
+        checkedAt: new Date(at).toISOString(),
+        validUntil: new Date(at + 2000).toISOString(),
+      },
+    })
+  const provider = {
+    resolve: async () => {
+      reads++
+      return scope()
+    },
+  }
+  return {
+    provider,
+    profileId,
+    creator,
+    authorizer,
+    sid,
+    family,
+    scope,
+    clock: () => new Date(at),
+    advance: (ms: number) => {
+      at += ms
+    },
+    reads: () => reads,
+    capture: (expires = at + 60_000) =>
+      CurrentActivityLearner.capture(
+        provider,
+        profileId,
+        new Date(expires).toISOString(),
+        () => new Date(at),
+      ),
+  }
+}
+
+describe('current activity operation authority', () => {
+  test('keeps creator A and Study authorizer B distinct and captures resolver before await', async () => {
+    const f = fixture(),
+      current = await f.capture()
+    f.provider.resolve = async () => {
+      throw new Error('replacement callback must not run')
+    }
+    f.advance(2100)
+    const next = await current.requalifyAfterEvaluation()
+    expect(next.accountId).toBe(f.creator)
+    expect(next.actor.userId).toBe(f.authorizer)
+    expect(f.reads()).toBe(2)
+  })
+
+  test('read projections cannot mutate captured identity or phase window', async () => {
+    const f = fixture(),
+      current = await f.capture()
+    const projected = current.storage
+    Reflect.set(projected.scope.identity, 'profileId', randomUUID())
+    Reflect.set(projected.scope.actor, 'userId', randomUUID())
+    expect(current.profileId).toBe(f.profileId)
+    expect(current.actor.userId).toBe(f.authorizer)
+  })
+
+  test('SQL deadline is clipped by original JWT even when Auth has two seconds left', async () => {
+    const f = fixture(),
+      current = await f.capture(f.clock().getTime() + 250)
+    expect(Date.parse(current.validUntil)).toBe(f.clock().getTime() + 250)
+    f.advance(250)
+    expect(() => current.assertCurrent()).toThrow()
+    await expect(current.requalifyAfterEvaluation()).rejects.toThrow()
+  })
+
+  test('clock rollback closes all future explicit phases', async () => {
+    const f = fixture(),
+      current = await f.capture()
+    f.advance(20)
+    current.assertCurrent()
+    f.advance(-10)
+    expect(() => current.assertCurrent()).toThrow()
+    f.advance(100)
+    await expect(current.requalifyAfterEvaluation()).rejects.toThrow()
+  })
+
+  test('allowed decision with another authorization version cannot enter the SQL phase', async () => {
+    const f = fixture(),
+      current = await f.capture()
+    expect(() =>
+      current.admit({
+        status: 'allowed',
+        authority: 'license',
+        sourceGrantIds: [randomUUID()],
+        actions: ['execute'],
+        authorizationVersion: 8,
+        validUntil: new Date(f.clock().getTime() + 2000).toISOString(),
+      }),
+    ).toThrow()
+  })
+})

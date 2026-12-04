@@ -38,6 +38,7 @@ import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
   | 'inOperation'
+  | 'inLearnerOperation'
   | 'insertSharedSession'
   | 'findSharedSession'
   | 'sharedSessionsOf'
@@ -274,7 +275,7 @@ export class SharedLearningService {
     const familyId = learner.familyId
     if (me.attemptId) {
       await this.deps.attempts.allowed(learner, session.libraryId, 'read', me.attemptId)
-      return this.deps.attempts.view(await this.mustAttempt(me.attemptId))
+      return this.deps.attempts.view(learner, await this.mustAttempt(me.attemptId))
     }
     // A dupla fixou a revisão na criação: nova publicação não impede a segunda criança de entrar.
     const pinned = await this.deps.attempts.continuable(session.revisionId, session.variantId)
@@ -284,7 +285,10 @@ export class SharedLearningService {
     const policy = this.deps.attempts.policy(pinned, session.variantId)
     const now = this.deps.clock()
     const attemptId = attemptIdFor(learner.profileId, command.operationId)
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: session.revisionId, requireCurrent: false },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -326,7 +330,7 @@ export class SharedLearningService {
       },
     )
     await this.deps.attempts.recordStart(learner, session.libraryId, attemptId)
-    return this.deps.attempts.view(await this.mustAttempt(attemptId))
+    return this.deps.attempts.view(learner, await this.mustAttempt(attemptId))
   }
 
   // ── Apoio ────────────────────────────────────────────────────────────────────────────────

@@ -55,7 +55,7 @@ export function createActivityPlayer(input: {
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
 }): { attempts: ActivityAttemptService; httpDeps: { activityPlayer: ActivityPlayerRoutesDeps } } {
-  const repository = new DrizzleActivityAttemptRepository(input.db)
+  const repository = new DrizzleActivityAttemptRepository(input.db, input.clock)
   // A leitura publicada da P1-10 (sem estado): uma instância própria evita editar a composição dela.
   const library = new DrizzleActivityLibraryRepository(input.db, input.clock)
   const attempts = new ActivityAttemptService({
