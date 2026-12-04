@@ -13,7 +13,7 @@
  *   `teleport`);
  * - `turbo` (botão): liga e desliga um campo público da nave;
  * - cooperação: a família junta estrelas (objetivo e pontos do time `familia`); competição: cada
- *   vaga pontua no próprio time, e quem junta 3 estrelas primeiro vence (uma vez só); por vez com
+ *   vaga pontua no próprio time, e quem junta 2 estrelas primeiro vence (uma vez só); por vez com
  *   `passar`; híbrido: cooperação → vez → ação competitiva.
  */
 import { validateRules } from '@sistemazero/core/multiplayer'

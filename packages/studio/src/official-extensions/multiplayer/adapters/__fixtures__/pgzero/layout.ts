@@ -17,7 +17,7 @@ export const PGZERO_LAYOUT = Object.freeze({
   } as Readonly<Record<1 | 2 | 3 | 4, Point>>,
   stars: [
     { id: 20, at: [-3, 5] as Point },
-    { id: 21, at: [3, -5] as Point },
+    { id: 21, at: [4, -4.5] as Point },
     { id: 22, at: [0, 6] as Point },
   ],
   hazard: { id: 60, at: [0, 0] as Point },
@@ -27,7 +27,7 @@ export const PGZERO_LAYOUT = Object.freeze({
   hazardHalf: [0.75, 0.75] as Point,
   /** Quantas estrelas a família junta no modo cooperativo; quantas vencem no competitivo. */
   familyGoal: 6,
-  winningStars: 3,
+  winningStars: 2,
 })
 
 /** Índices de `kind` (ordem de `rules.entities`). */
