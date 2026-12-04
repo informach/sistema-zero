@@ -80,7 +80,8 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
 - **Porta da conta (a tela da Conta do Família):** `POST /api/internal/family-account/:action`
   (`family-order/account-http.ts`, tabela `familyAccountActions`; página
   `pages/api/internal/family-account/[action].ts`), ações `recurring-riders` e
-  `recurring-rider-leave` (mais as do crédito do curso, seção "Crédito do curso avulso"). A conta vem SÓ da borda (`x-auth-user-id`, status
+  `recurring-rider-leave` (mais as do crédito do curso, seção "Crédito do curso avulso", e a
+  `subscribe-quote` da assinatura, abaixo). A conta vem SÓ da borda (`x-auth-user-id`, status
   `active`) e a família do Auth (`buyerFamily(accountId)` sem família pedida); o corpo nunca diz a
   família. Exige a sessão regular própria (`guardianSessionFromGatewayHeaders` do Core, portador
   `regular`): perfil, suporte, desktop e Kids recebem 403. Retirar pede login de até 15 min
@@ -92,6 +93,27 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   `retry-after: 30`), usado também por `http.ts` e `early-exit-http.ts`. Testes:
   `tests/unit/family-account-http.test.ts` e "a porta da conta (Família)" em
   `tests/unit/family-order-recurring-riders.test.ts`.
+- **Assinatura do pacote pela conta: a cotação (proposta Família, "Um único pacote, vendido por
+  duas portas"):** ação `subscribe-quote` da porta da conta (`family-order/account-subscribe.ts`,
+  composta em `wiring.ts` por `familyAccountSubscribe`). Corpo `{plano: 'mensal'|'anual', extras:
+  0..3}` (`FamilyAccountSubscribeQuoteRequestSchema` do Core); sem login recente (não cobra nada).
+  Ordem: `FAMILY_COMMERCE_ENABLED` desligado → 409 "A assinatura da família ainda não está
+  disponível." (`FAMILY_PACKAGE_UNAVAILABLE`, antes de qualquer chamada); `buyerFamily` +
+  `assertCurrent`; ids das ofertas pelos códigos do Core (`FAMILY_PACKAGE_OFFER_CODES`, slug
+  `familyOfferSlug`) com `gatewayFamilyPackageCatalog.offerId` (rota pública da oferta: rascunho
+  404 ou não ativa = 409 "ainda não disponível"; outro código ou outro modelo que não `family_v2` =
+  dependência); a extra só é procurada com `extras > 0`; cobertura do Members; cotação nova no
+  Catalog (`POST /catalog/internal/family-prices/quotes`, ids novos de cotação e de contexto,
+  conferidos na volta). A recusa `FAMILY_QUOTE_NOT_ELIGIBLE` chega com a frase do Catalog (422
+  `FAMILY_ORDER_INVALID`); `FAMILY_COMMERCE_DISABLED`/`FAMILY_PRICE_UNAVAILABLE` = 409 "ainda não
+  disponível". Vista `FamilyAccountSubscribeQuoteViewSchema`: componentes `base`/`extra` com os
+  valores da linha, termos, garantia, meios, `endsWithBase` (`coTerm`) e `renewal`
+  (`renewsLicense`); `paymentMethods` = os meios comuns a todos (a mensal é só cartão); o crédito do
+  curso é o mesmo `courseCreditOptions` sobre a base cotada, com `owner: 'self'|'other'` no lugar do
+  id do outro adulto. Componente que não foi pedido = dependência do Catalog. Testes:
+  `tests/unit/family-account-subscribe.test.ts` (ação e adaptador) e o bloco "cotação da
+  assinatura" de `family-account-http.test.ts`. As ofertas precisam estar preparadas, publicadas e
+  ATIVAS no Admin (e o `FAMILY_COMMERCE_ENABLED` do Catalog e do funil ligados) para cotar.
 - **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
   Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
   cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela

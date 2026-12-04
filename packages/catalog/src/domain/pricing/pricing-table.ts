@@ -10,6 +10,7 @@ import {
   VersionSchema,
 } from '@sistemazero/core/contracts'
 import {
+  FAMILY_PACKAGE_OFFER_CODES,
   FamilyOfferBenefitsSchema,
   type PriceSchedule,
   PriceScheduleSchema,
@@ -407,14 +408,14 @@ function draftsFromParameters(
     digitalCatalog: true,
   }
   add(
-    'familia-completa-mensal-v2',
+    FAMILY_PACKAGE_OFFER_CODES.mensal.base,
     prices.family_package.monthly_cents,
     1,
     'family_contract',
     familyPackage,
   )
   add(
-    'familia-completa-12-meses-v2',
+    FAMILY_PACKAGE_OFFER_CODES.anual.base,
     prices.family_package.annual_cents,
     12,
     'family_contract',
@@ -423,9 +424,15 @@ function draftsFromParameters(
   // A criança extra acompanha a periodicidade e o término da base; a fração por dias restantes
   // é calculada na entrada em base existente (`prorateByRemainingDays`).
   const extra = { ...empty, additionalProfileCapacity: 1 }
-  add('perfil-extra-mensal-v2', prices.extra_profile.monthly_cents, 1, 'additional_profile', extra)
   add(
-    'perfil-extra-12-meses-v2',
+    FAMILY_PACKAGE_OFFER_CODES.mensal.extra,
+    prices.extra_profile.monthly_cents,
+    1,
+    'additional_profile',
+    extra,
+  )
+  add(
+    FAMILY_PACKAGE_OFFER_CODES.anual.extra,
     prices.extra_profile.annual_cents,
     12,
     'additional_profile',

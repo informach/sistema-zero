@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { CentsSchema, InstantSchema, Sha256Schema, VersionSchema } from '../contracts'
 import {
+  CommercialTermsSchema,
+  FAMILY_COURSE_CREDIT_REFUSALS,
+  FAMILY_EXTRA_PROFILES_MAX,
   type FamilyOfferBenefits,
   type PricingQuoteSnapshot,
   PricingQuoteSnapshotSchema,
@@ -499,6 +502,82 @@ export const FamilyAccountCourseCreditRequestSchema = z.strictObject({ sourcePay
 export type FamilyAccountCourseCreditRequest = z.infer<
   typeof FamilyAccountCourseCreditRequestSchema
 >
+
+/**
+ * Família (pela borda) → funil: a cotação da assinatura pela CONTA da sessão (proposta Família:
+ * "Um único pacote, vendido por duas portas"). O corpo só diz a condição e quantas crianças extras;
+ * as ofertas saem dos códigos do pacote no Catalog e a família, do Auth.
+ */
+export const FamilyAccountSubscribeQuoteRequestSchema = z.strictObject({
+  plano: z.enum(['mensal', 'anual']),
+  extras: z.number().int().min(0).max(FAMILY_EXTRA_PROFILES_MAX),
+})
+export type FamilyAccountSubscribeQuoteRequest = z.infer<
+  typeof FamilyAccountSubscribeQuoteRequestSchema
+>
+
+const subscribeMethods = z
+  .array(z.enum(['pix', 'card']))
+  .min(1)
+  .max(2)
+
+/**
+ * A cotação vista pela conta: cada componente com o valor, os termos que a família aceita e os
+ * meios de pagamento; o total da primeira cobrança; e os cursos avulsos dos adultos com quanto
+ * cada um abateria da base (o pedido confere tudo de novo). `quoteId` e `checkoutContextId` voltam
+ * no pedido. `owner: 'self'` = curso de quem está na sessão; `'other'` = do outro adulto.
+ */
+export const FamilyAccountSubscribeQuoteViewSchema = z.strictObject({
+  plano: z.enum(['mensal', 'anual']),
+  quoteId: id,
+  checkoutContextId: id,
+  expiresAt: InstantSchema,
+  components: z
+    .array(
+      z.strictObject({
+        componentId: id,
+        kind: z.enum(['base', 'extra']),
+        description: z.string().min(1).max(500),
+        quantity: z.number().int().min(1).max(FAMILY_EXTRA_PROFILES_MAX),
+        grossCents: CentsSchema,
+        discountCents: CentsSchema,
+        netCents: CentsSchema,
+        recurring: z.boolean(),
+        /** Criança extra numa base vigente: termina com ela (valor pelos dias que faltam). */
+        endsWithBase: z.boolean(),
+        /** Renovação do plano de 12 meses: o período novo. */
+        renewal: z.strictObject({ startsAt: InstantSchema, endsAt: InstantSchema }).nullable(),
+        terms: CommercialTermsSchema,
+        guaranteeDays: z.number().int().min(0).max(365),
+        paymentMethods: subscribeMethods,
+      }),
+    )
+    .min(1)
+    .max(2),
+  totalCents: CentsSchema,
+  /** Os meios que servem a TODOS os componentes (a mensal é só cartão). */
+  paymentMethods: subscribeMethods,
+  courseCredits: z
+    .array(
+      z.strictObject({
+        sourcePaymentId: id,
+        owner: z.enum(['self', 'other']),
+        name: z.string().min(1).max(300),
+        accessEndsAt: InstantSchema.nullable(),
+        creditCents: CentsSchema.nullable(),
+        unusedCents: CentsSchema.nullable(),
+        coversFirstMonth: z.boolean(),
+        refusal: z
+          .strictObject({
+            reason: z.enum(FAMILY_COURSE_CREDIT_REFUSALS),
+            message: z.string().min(1).max(300),
+          })
+          .nullable(),
+      }),
+    )
+    .max(50),
+})
+export type FamilyAccountSubscribeQuoteView = z.infer<typeof FamilyAccountSubscribeQuoteViewSchema>
 
 /**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada

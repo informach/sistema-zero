@@ -6,6 +6,7 @@ import {
 import { json, jsonError } from '../../lib/http'
 import { safeEqual } from '../../lib/safe-equal'
 import type { AccountCourseCredit } from './account-course-credit'
+import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
 
@@ -35,7 +36,8 @@ export type FamilyAccountAction = Readonly<{
  * `recurring-rider-leave` ("Remover um extra interrompe a renovação daquele componente e mantém o
  * período pago"). Crédito do curso avulso, passo 7: `course-credits`, `course-credit-authorize` e
  * `course-credit-authorization-revoke` ("Se quem contrata for o outro adulto, o titular autoriza
- * o uso do benefício").
+ * o uso do benefício"). Assinatura do pacote pela conta: `subscribe-quote` (a cotação; "Um único
+ * pacote, vendido por duas portas").
  */
 export function familyAccountActions(
   deps: Readonly<{
@@ -44,6 +46,7 @@ export function familyAccountActions(
       AccountCourseCredit,
       'listForAccount' | 'authorizeForAccount' | 'revokeForAccount'
     >
+    subscribe: Pick<AccountSubscribe, 'quoteForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
@@ -61,6 +64,9 @@ export function familyAccountActions(
     'course-credit-authorization-revoke': {
       reauthMessage: benefit,
       run: (accountId, body) => deps.courseCredit.revokeForAccount(accountId, body),
+    },
+    'subscribe-quote': {
+      run: (accountId, body) => deps.subscribe.quoteForAccount(accountId, body),
     },
   }
 }

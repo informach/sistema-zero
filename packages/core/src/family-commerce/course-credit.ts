@@ -59,17 +59,20 @@ export type FamilyCourseCreditInput = Readonly<{
   now: Date | string
 }>
 
-export type FamilyCourseCreditRefusal =
-  | 'not_eligible'
-  | 'coupon_not_stackable'
-  | 'not_first_subscription'
-  | 'not_settled'
-  | 'refunded'
-  | 'already_used'
-  | 'expired'
-  | 'not_family_adult'
-  | 'owner_authorization_required'
-  | 'nothing_to_credit'
+/** Por que um curso avulso não gera crédito (a tela mostra a frase; o código vai no contrato). */
+export const FAMILY_COURSE_CREDIT_REFUSALS = [
+  'not_eligible',
+  'coupon_not_stackable',
+  'not_first_subscription',
+  'not_settled',
+  'refunded',
+  'already_used',
+  'expired',
+  'not_family_adult',
+  'owner_authorization_required',
+  'nothing_to_credit',
+] as const
+export type FamilyCourseCreditRefusal = (typeof FAMILY_COURSE_CREDIT_REFUSALS)[number]
 
 export type FamilyCourseCredit =
   | Readonly<{ ok: true; creditCents: number; expiresAt: string | null }>

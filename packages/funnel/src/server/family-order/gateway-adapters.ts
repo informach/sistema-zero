@@ -13,6 +13,7 @@ import {
   CourseCreditSourcesResponseSchema,
   FamilyPricingQuoteSchema,
   FamilyQuoteLibraryScopeSchema,
+  familyOfferSlug,
   StandaloneCoursePurchasesResponseSchema,
 } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
@@ -28,8 +29,10 @@ import {
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
+  FAMILY_PACKAGE_UNAVAILABLE,
   FamilyOrderConflictError,
   FamilyOrderValidationError,
+  type FamilyPackageCatalog,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
@@ -79,6 +82,57 @@ export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
         await gateway.claimFamilyQuote(quoteId, input),
         z.object({ quote: FamilyPricingQuoteSchema }).transform((value) => value.quote),
       )
+    },
+  }
+}
+
+const CatalogOfferRefSchema = z.object({
+  id: z.uuid(),
+  code: z.string(),
+  status: z.string(),
+  content: z.object({ commerceModel: z.string().optional() }).nullable(),
+})
+const CatalogRefusalSchema = z.object({
+  error: z.object({ code: z.string(), message: z.string().min(1).max(300) }),
+})
+
+/**
+ * O pacote da família no Catalog. A oferta é lida pela rota pública (`GET /catalog/offers/:slug`,
+ * rascunho = 404) e só vale ativa, do modelo `family_v2` e com o código pedido. A recusa da
+ * cotação (`FAMILY_QUOTE_NOT_ELIGIBLE`: plano vigente, renovação fora da janela, teto de extras)
+ * chega à família com a frase do Catalog; venda desligada ou preço fora do ar, como "ainda não
+ * disponível".
+ */
+export function gatewayFamilyPackageCatalog(gateway: GatewayClient): FamilyPackageCatalog {
+  return {
+    async offerId(code) {
+      const result = await gateway.getOffer(familyOfferSlug(code))
+      if (result.status === 404) throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      const offer = read('catalog', result, CatalogOfferRefSchema)
+      if (offer.code !== code || offer.content?.commerceModel !== 'family_v2')
+        throw new OrderDependencyUnavailableError('catalog', 'Oferta do pacote divergente.')
+      if (offer.status !== 'active') throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      return offer.id
+    },
+    async quote(input) {
+      const result = await gateway.postSigned('/catalog/internal/family-prices/quotes', input)
+      const refusal = CatalogRefusalSchema.safeParse(result.body)
+      if (result.status === 422 && refusal.data?.error.code === 'FAMILY_QUOTE_NOT_ELIGIBLE')
+        throw new FamilyOrderValidationError(refusal.data.error.message)
+      if (
+        result.status === 409 &&
+        ['FAMILY_COMMERCE_DISABLED', 'FAMILY_PRICE_UNAVAILABLE'].includes(
+          refusal.data?.error.code ?? '',
+        )
+      )
+        throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      const quote = read('catalog', result, FamilyPricingQuoteSchema)
+      if (
+        quote.checkoutContextId !== input.checkoutContextId ||
+        quote.snapshot.id !== input.quoteId
+      )
+        throw new OrderDependencyUnavailableError('catalog', 'Cotação divergente.')
+      return quote
     },
   }
 }

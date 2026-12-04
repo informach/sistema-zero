@@ -15,7 +15,9 @@ saída antecipada): `funnel-family-account-recurring-riders` (120/min) e
 /funnel/internal/family-account/<ação>` com JWT de usuário `active`, 2 KiB, token interno do funil
 injetado e caminho reescrito para `/api/internal/family-account/<ação>`. Crédito do curso (passo 7):
 `funnel-family-account-course-credits` (120/min), `-course-credit-authorize` e
-`-course-credit-authorization-revoke` (20/min, auditadas), no mesmo molde. O funil confere o
+`-course-credit-authorization-revoke` (20/min, auditadas), no mesmo molde. Assinatura do pacote
+pela conta: `funnel-family-account-subscribe-quote` (30/min, `timeoutMs: 20_000`: Auth, Members e
+Catalog na mesma chamada; sem auditoria, não cobra). O funil confere o
 portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
 alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
 `tests/unit/kids-access-policy.test.ts`.
