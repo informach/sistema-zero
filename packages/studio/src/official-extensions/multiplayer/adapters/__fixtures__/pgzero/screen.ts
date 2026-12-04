@@ -30,6 +30,8 @@ export interface PgzeroScreen {
   readonly container: HTMLElement
   readonly renderer: PgzeroRenderer
   readonly target: PythonPgzeroPresentationTarget
+  /** `false`: o jogo é o Python de verdade (o teste não manda quadros por ele). */
+  readonly scripted: boolean
   /** A tela do jogo da criança (a primeira do contêiner). */
   canvas(): HTMLCanvasElement | null
   /** A superfície da camada da partida. */
@@ -82,7 +84,10 @@ export function childFrame(x: number) {
   return { id: PGZERO_LIST_ATTACHMENT, bytes: new Uint8Array(new Float64Array(ops).buffer) }
 }
 
-export function createPgzeroScreen(frames: () => void): PgzeroScreen {
+export function createPgzeroScreen(
+  frames: () => void,
+  options: { scripted?: boolean } = {},
+): PgzeroScreen {
   const container = document.createElement('div')
   document.body.append(container)
   const renderer = createPgzeroRenderer(container, { presentation: true })
@@ -97,6 +102,7 @@ export function createPgzeroScreen(frames: () => void): PgzeroScreen {
   return {
     container,
     renderer,
+    scripted: options.scripted !== false,
     target: {
       apply(batch) {
         batches++

@@ -90,6 +90,8 @@ export interface PgzeroRoomOptions {
   frames(): void
   /** Quantos quadros o jogo de cada tela pinta por tick do kernel (padrão 2: 60 por segundo). */
   childFrames?(slot: PlayerSlot): number
+  /** Outra tela para uma vaga (por exemplo, a do jogo Python real). */
+  screens?(slot: PlayerSlot): PgzeroScreen | null
 }
 
 export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<PgzeroRoom> {
@@ -137,9 +139,9 @@ export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<Pgzero
   }
 
   async function seatFor(slot: PlayerSlot): Promise<PgzeroSeat> {
-    const screen = createPgzeroScreen(options.frames)
+    const screen = options.screens?.(slot) ?? createPgzeroScreen(options.frames)
     // O jogo da criança abre a tela dele antes da partida chegar.
-    await screen.child(100)
+    if (screen.scripted) await screen.child(100)
     const errors: unknown[] = []
     const bridge = createPythonPgzeroRuntimeBridge({
       target: screen.target,
@@ -259,7 +261,7 @@ export async function openPgzeroRoom(options: PgzeroRoomOptions): Promise<Pgzero
         for (let index = 0; index < count; index++) {
           // O jogo de cada criança no ritmo dela (o FPS local não muda a partida).
           for (const [slot, seat] of seats) {
-            if (away.has(slot)) continue
+            if (away.has(slot) || !seat.screen.scripted) continue
             const frames = options.childFrames?.(slot) ?? 2
             for (let frame = 0; frame < frames; frame++) {
               const x = ((childX.get(slot) ?? 100) + 3) % 600
