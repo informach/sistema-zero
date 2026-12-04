@@ -2098,3 +2098,12 @@ pelo navegador. Os 17 grupos de correções Admin podem ser integrados enquanto 
 é concluído; sua publicação não declara a Jornada compartilhada implementada. Reservas de
 análise, sem edição adicional: aprendizagem (fonte/leitores), identidade (sujeitos/acesso) e
 comércio (autoria/Admin/distribuição). O desenho deve preservar o trabalho da frente Família.
+
+Levantamento concluído, sem editar o runtime da Jornada:
+`docs/implantacao/admin-melhoria/jornada-compartilhada.md`. Confirmados seed duplicado,
+currículos independentes, autorização/leitores acoplados a audience e chaves sem namespace
+completo. A correção exige uma fonte curricular única, distribuição explícita, licença atual
+e persistência por sujeito qualificado. O papel Professor de autoria não concede licença escolar.
+Coordenar esse corte com a frente Família antes de ativar compartilhamento; nenhuma liberação
+por tag, cópia de curso ou inferência do aluno pelo pagador. Progresso da mesma pessoa deve
+ser preservado entre aplicativos autorizados; identidade infantil permanece separada.

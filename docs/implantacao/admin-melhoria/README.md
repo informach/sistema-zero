@@ -20,6 +20,11 @@ autoridade atual por caso; indicadores usam fatos e populações qualificados; c
 parentais existentes entram nas trilhas da Família por referência. Helpdesk usa também as
 migrations oficiais 0027/0028. A aceitação do commit composto depende dos gates remotos.
 
+Diretriz adicional reafirmada pela direção: a Jornada tem autoria única para Kids, Família e
+Escola. O desenho e os bloqueios estruturais estão em
+[jornada-compartilhada.md](./jornada-compartilhada.md). Essa unificação ainda não é uma entrega
+dos Lotes 0–16; as configurações atuais separadas não devem virar três cópias de cursos/vídeos.
+
 ## O que o admin passa a responder
 
 | Pergunta | Onde |

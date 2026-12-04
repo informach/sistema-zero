@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Jornada única: diretriz confirmada, corte ainda pendente (04/12/2026)
+
+Jornada do Criador tem uma autoria e os mesmos IDs de cursos/aulas/vídeos para Kids,
+Família (adulto aprendiz) e Escola (formação dos docentes). Outros cursos são exclusivos
+do seu destino. O editor deverá ser único, com prévias dos aplicativos. Não gerar três
+cópias nem usar `learner=parents` para representar o adulto aprendendo criação.
+Fonte, leitores, persistência e direitos precisam ser cortados em conjunto; a estrutura atual
+ainda tem duas políticas e seed duplicado. Ler
+`docs/implantacao/admin-melhoria/jornada-compartilhada.md` antes de alterar essas fronteiras.
+Escola não ganha licença pela existência do papel Professor de autoria no Admin.
+
 ## Melhoria do admin (03 e 04/12/2026)
 
 Lotes, provas e limites ficam em `docs/implantacao/admin-melhoria/README.md`. Leia esse

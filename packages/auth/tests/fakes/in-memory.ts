@@ -128,7 +128,8 @@ export class InMemoryUserRepository implements UserRepository {
       )
     }
     if (filter.role) all = all.filter((u) => u.role === filter.role)
-    if (filter.email) all = all.filter((u) => u.email === filter.email.trim().toLowerCase())
+    const email = filter.email?.trim().toLowerCase()
+    if (email) all = all.filter((u) => u.email === email)
     if (filter.status) all = all.filter((u) => u.status === filter.status)
     if (filter.source) all = all.filter((u) => u.signupSource === filter.source)
     const { createdFrom, createdTo } = filter

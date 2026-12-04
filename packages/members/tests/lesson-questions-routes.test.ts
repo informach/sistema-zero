@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { CourseHealthView } from '@sistemazero/core/course-health'
 import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { CourseHealthService } from '../src/application/editorial/course-health.service'
@@ -15,7 +16,7 @@ import { InMemoryLessonQuestionRepository } from './fakes/lesson-question-in-mem
 /** Rotas da triagem das dúvidas (melhoria do admin, Lote 10): sessão própria da equipe. */
 const token = 'duvidas-token-interno'
 const KNOWN_COURSE = randomUUID()
-const health = (courseId: string) => ({
+const health = (courseId: string): CourseHealthView => ({
   courseId,
   title: 'Vilão em aliado',
   starters: 12,
