@@ -16,7 +16,8 @@
  *   e o adaptador a junta por tick do kernel;
  * - soltar com modificadores, perder o foco, parar, reiniciar e descartar zeram a direção;
  * - a animação é só desta tela (a pose mostrada desliza; teleporte e respawn pulam);
- * - cada efeito aparece uma vez só, e o campo privado só no placar do dono;
+ * - o placar sai do estado confirmado (times, objetivo, vez e fim), então uma tela que entra,
+ *   volta ou recebe o mesmo estado de novo mostra o mesmo placar; o campo privado só no do dono;
  * - câmera e interface são desta tela e nunca viram comando;
  * - só sai o que mudou, um lote por vez; um lote recusado ou a fila cheia recomeçam a camada com
  *   o estado inteiro na próxima mudança;
@@ -272,11 +273,16 @@ export function createPythonPgzeroRuntimeBridge(
   const buttonsWaiting: string[] = []
   let intents = 0
   let camera: 'quadro' | 'seguir' = 'quadro'
+  /**
+   * O placar sai do estado confirmado (times, objetivo, vez e fim), não da soma de efeitos: uma tela
+   * que entra, volta ou recebe o mesmo estado de novo mostra o mesmo placar, uma vez só.
+   */
   const hud = {
     scores: new Map<string, number>(),
-    objective: null as number | null,
-    turn: null as string | null,
-    result: null as string | null,
+    objective: null as string | null,
+    turn: null as number | null,
+    finished: false,
+    winner: null as number | null,
   }
   const seenEffects = new Set<string>()
   let scheduled = false
@@ -566,7 +572,12 @@ export function createPythonPgzeroRuntimeBridge(
       .map(([id, value]) => `${teamLabel(id)}: ${value}`)
       .join(' · ')
     const lines = [
-      hud.result ?? hud.turn,
+      resultText() ??
+        (hud.turn === null
+          ? null
+          : hud.turn === ownSlot
+            ? 'Sua vez'
+            : `Vez do Jogador ${hud.turn}`),
       scores || null,
       hud.objective === null ? null : `Objetivo: ${hud.objective}`,
       field && typeof secret === 'number' ? `${field.label}: ${secret + 1}` : null,
@@ -586,8 +597,13 @@ export function createPythonPgzeroRuntimeBridge(
     enqueue({ op: 'view', zoom: camera === 'seguir' && own ? 2 : 1, x: center.x, y: center.y })
   }
 
+  function resultText() {
+    if (!hud.finished) return null
+    return hud.winner === null ? 'Fim da partida' : `Fim: o Jogador ${hud.winner} venceu`
+  }
+
   function enqueueNotice() {
-    enqueue({ op: 'notice', text: hud.result })
+    enqueue({ op: 'notice', text: resultText() })
   }
 
   /** Camada nova com tudo o que a ponte mostra agora (depois de uma falha ou da fila cheia). */
@@ -674,7 +690,8 @@ export function createPythonPgzeroRuntimeBridge(
       ownSlot = null
       hud.scores.clear()
       hud.objective = null
-      hud.turn = hud.result = null
+      hud.turn = hud.winner = null
+      hud.finished = false
       seenEffects.clear()
     }
     generation++
@@ -747,28 +764,10 @@ export function createPythonPgzeroRuntimeBridge(
       }
       switch (effect.kind) {
         case 'score':
-          hud.scores.set(
-            effect.subjectId ?? 'placar',
-            typeof effect.value === 'number' ? effect.value : 0,
-          )
-          break
         case 'objective':
-          hud.objective = typeof effect.value === 'number' ? effect.value : 0
-          break
         case 'turn':
-          if (
-            effect.value &&
-            typeof effect.value === 'object' &&
-            effect.value.kind === 'player-ref'
-          )
-            hud.turn =
-              effect.value.slot === ownSlot ? 'Sua vez' : `Vez do Jogador ${effect.value.slot}`
-          break
         case 'result':
-          hud.result =
-            effect.value && typeof effect.value === 'object' && effect.value.kind === 'player-ref'
-              ? `Fim: o Jogador ${effect.value.slot} venceu`
-              : 'Fim da partida'
+          // O placar já veio do estado confirmado deste mesmo pacote; o efeito só repinta.
           break
         case 'teleport': {
           // Respawn ou teleporte: a tela pula para a pose nova, sem deslizar pelo caminho.
@@ -796,6 +795,16 @@ export function createPythonPgzeroRuntimeBridge(
           )
         owners.add(entity.ownerSlot)
       }
+      // O placar desta tela sai do estado que acabou de ser conferido.
+      const { publicState, privateState } = state
+      ownSlot = privateState.playerSlot
+      hud.scores = new Map(publicState.teams.map((team) => [team.teamId, team.score]))
+      const objective = publicState.objectives[0]
+      hud.objective = objective ? `${objective.progress}/${objective.target}` : null
+      hud.turn = publicState.mode === 'turn-based' ? publicState.currentPlayer : null
+      hud.finished = publicState.finished
+      hud.winner = publicState.winner
+      schedule()
     },
     subscribeInput(listener) {
       alive()

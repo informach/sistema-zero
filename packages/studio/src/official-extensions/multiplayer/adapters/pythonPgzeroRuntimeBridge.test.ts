@@ -168,6 +168,40 @@ const hudOf = (batches: readonly PgzeroPresentationBatch[]) =>
     .filter((operation) => operation.op === 'hud')
     .at(-1)
 
+/** Um estado confirmado mínimo para a ponte (só o que ela lê). */
+function participant(
+  change: {
+    slot?: number
+    owners?: (number | null)[]
+    teams?: [string, number][]
+    progress?: number
+    mode?: string
+    currentPlayer?: number | null
+    finished?: boolean
+    winner?: number | null
+  } = {},
+) {
+  return {
+    publicState: {
+      mode: change.mode ?? 'cooperative',
+      currentPlayer: change.currentPlayer ?? null,
+      finished: change.finished ?? false,
+      winner: change.winner ?? null,
+      teams: (change.teams ?? []).map(([teamId, score]) => ({ teamId, score, players: [] })),
+      objectives:
+        change.progress === undefined
+          ? []
+          : [{ objectiveId: 'estrelas', progress: change.progress, target: 6, completed: false }],
+      entities: (change.owners ?? [1, 2]).map((ownerSlot, index) => ({
+        entityId: index + 1,
+        definitionId: 'nave',
+        ownerSlot,
+      })),
+    },
+    privateState: { playerSlot: change.slot ?? 1, entities: [] },
+  } as unknown as ParticipantState
+}
+
 const effect = (
   effectId: string,
   kind: KernelEffect['kind'],
@@ -409,24 +443,41 @@ describe('ponte do Pygame Zero', () => {
     }
   })
 
-  test('placar pelos efeitos, uma vez cada; o privado só no do dono', async () => {
+  test('placar pelo estado confirmado: o mesmo estado de novo não soma; o privado só no do dono', async () => {
     const port = fakeTarget()
     const bridge = bridgeOn(port)
     try {
       bridge.createReplica(shipView(1, 1, [0, 0], true))
       bridge.createReplica(shipView(2, 2, [1, 0], false))
-      bridge.presentEffect(effect('s1', 'score', 1, { subjectId: 'familia' }))
-      bridge.presentEffect(effect('s1', 'score', 99, { subjectId: 'familia' }))
-      bridge.presentEffect(effect('o1', 'objective', 1, { subjectId: 'estrelas' }))
+      // O mesmo estado e o mesmo efeito três vezes (reconexão, pacote repetido): uma vez só.
+      for (let index = 0; index < 3; index++) {
+        bridge.validateState(participant({ teams: [['familia', 1]], progress: 1 }))
+        bridge.presentEffect(effect('s1', 'score', 1, { subjectId: 'familia' }))
+      }
       await bridge.flush()
       expect(hudOf(port.batches)).toEqual({
         op: 'hud',
-        lines: ['Família: 1', 'Objetivo: 1', 'Sua ficha: 3', 'Câmera: quadro'],
+        lines: ['Família: 1', 'Objetivo: 1/6', 'Sua ficha: 3', 'Câmera: quadro'],
       })
-      bridge.presentEffect(effect('r1', 'result', { kind: 'player-ref', slot: 2 }))
+      bridge.validateState(
+        participant({ teams: [['familia', 1]], progress: 1, finished: true, winner: 2 }),
+      )
       await bridge.flush()
       expect(hudOf(port.batches)?.op === 'hud' && hudOf(port.batches)?.lines[0]).toBe(
         'Fim: o Jogador 2 venceu',
+      )
+      const notices = port.batches
+        .flatMap((batch) => batch.operations)
+        .filter((op) => op.op === 'notice')
+      expect(notices.at(-1)).toEqual({ op: 'notice', text: 'Fim: o Jogador 2 venceu' })
+      // A vez: a própria tela diz "Sua vez"; as outras, de quem é.
+      bridge.validateState(participant({ mode: 'turn-based', currentPlayer: 1 }))
+      await bridge.flush()
+      expect(hudOf(port.batches)?.op === 'hud' && hudOf(port.batches)?.lines[0]).toBe('Sua vez')
+      bridge.validateState(participant({ mode: 'turn-based', currentPlayer: 2 }))
+      await bridge.flush()
+      expect(hudOf(port.batches)?.op === 'hud' && hudOf(port.batches)?.lines[0]).toBe(
+        'Vez do Jogador 2',
       )
       // A tela de outra pessoa nunca recebe a ficha de ninguém.
       const other = fakeTarget()
@@ -525,7 +576,7 @@ describe('ponte do Pygame Zero', () => {
       await broken.flush()
       expect(errors).toHaveLength(1)
       const firstLayer = failing.batches[0]!.layer
-      broken.presentEffect(effect('s', 'score', 1, { subjectId: 'familia' }))
+      broken.validateState(participant({ teams: [['familia', 1]] }))
       await broken.flush()
       const resent = failing.batches.at(-1)!
       expect(resent.layer).toBeGreaterThan(firstLayer)
@@ -537,16 +588,7 @@ describe('ponte do Pygame Zero', () => {
 
   test('valida o estado: uma nave por dono, com dono', () => {
     const bridge = bridgeOn(fakeTarget())
-    const state = (owners: (number | null)[]) =>
-      ({
-        publicState: {
-          entities: owners.map((ownerSlot, index) => ({
-            entityId: index + 1,
-            definitionId: 'nave',
-            ownerSlot,
-          })),
-        },
-      }) as unknown as ParticipantState
+    const state = (owners: (number | null)[]) => participant({ owners })
     expect(() => bridge.validateState(state([1, 2]))).not.toThrow()
     expect(() => bridge.validateState(state([1, 1]))).toThrow(
       expect.objectContaining({ code: 'STATE_INVALID' }),
@@ -562,17 +604,16 @@ describe('ponte do Pygame Zero', () => {
     const bridge = bridgeOn(port)
     try {
       bridge.createReplica(shipView(1, 1, [0, 0], true))
-      bridge.presentEffect(effect('s1', 'score', 2, { subjectId: 'familia' }))
+      bridge.validateState(participant({ teams: [['familia', 2]] }))
       bridge.restart()
       await bridge.flush()
       expect(JSON.stringify(hudOf(port.batches))).toContain('Família: 2')
       bridge.clear()
       await bridge.flush()
       expect(JSON.stringify(hudOf(port.batches))).not.toContain('Família')
-      // O mesmo efeito numa sala nova aparece de novo (o registro de efeitos também recomeçou).
-      bridge.presentEffect(effect('s1', 'score', 1, { subjectId: 'familia' }))
+      bridge.validateState(participant({ teams: [['familia', 0]] }))
       await bridge.flush()
-      expect(JSON.stringify(hudOf(port.batches))).toContain('Família: 1')
+      expect(JSON.stringify(hudOf(port.batches))).toContain('Família: 0')
     } finally {
       bridge.dispose()
     }
