@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { type PartialRefund, readPartialRefunds } from '../../src/domain/payment/partial-refund'
@@ -46,6 +46,21 @@ describe.skipIf(!url)('FAM41: caixa de devoluções liquidadas no PostgreSQL', (
     await connection.db.delete(payments)
     await connection.db.delete(metricsExclusions)
   })
+
+  /** Existing corrupt legacy facts can predate0042. Only this owned GUID: seed them with the
+   * new writer trigger off, restore it BEFORE exercising every real read projection. */
+  async function seedLegacyCorruption(write: () => Promise<unknown>) {
+    await connection.db.execute(
+      sql`alter table payments.payments disable trigger family_refund_attribution_guard_v1`,
+    )
+    try {
+      await write()
+    } finally {
+      await connection.db.execute(
+        sql`alter table payments.payments enable trigger family_refund_attribution_guard_v1`,
+      )
+    }
+  }
 
   function partial(
     id: string,
@@ -165,7 +180,7 @@ describe.skipIf(!url)('FAM41: caixa de devoluções liquidadas no PostgreSQL', (
 
   test('presença inválida não vira zero e soma liquidada maior que pago falha', async () => {
     const id = randomUUID()
-    await payment({ id, metadata: { partialRefunds: null } })
+    await seedLegacyCorruption(() => payment({ id, metadata: { partialRefunds: null } }))
     for (const read of [
       () => admin.stats({ from, to }),
       () => admin.statsDaily({ from, to }),
@@ -177,18 +192,20 @@ describe.skipIf(!url)('FAM41: caixa de devoluções liquidadas no PostgreSQL', (
       )
       expect(error instanceof Error).toBe(true)
     }
-    await connection.db
-      .update(payments)
-      .set({
-        metadata: {
-          offerId: 'annual',
-          partialRefunds: [
-            partial(id, 700, 'SUCCEEDED', '2026-05-22T12:00:00.000Z'),
-            partial(id, 700, 'SUCCEEDED', '2026-05-23T12:00:00.000Z'),
-          ],
-        },
-      })
-      .where(eq(payments.id, id))
+    await seedLegacyCorruption(() =>
+      connection.db
+        .update(payments)
+        .set({
+          metadata: {
+            offerId: 'annual',
+            partialRefunds: [
+              partial(id, 700, 'SUCCEEDED', '2026-05-22T12:00:00.000Z'),
+              partial(id, 700, 'SUCCEEDED', '2026-05-23T12:00:00.000Z'),
+            ],
+          },
+        })
+        .where(eq(payments.id, id)),
+    )
     const error = await admin.statsDaily({ from, to }).then(
       () => null,
       (error: unknown) => error,
@@ -349,10 +366,12 @@ describe.skipIf(!url)('FAM41: caixa de devoluções liquidadas no PostgreSQL', (
       },
       { refundOperation: null },
     ]) {
-      await connection.db
-        .update(payments)
-        .set({ metadata: { offerId: 'annual', ...corrupt } })
-        .where(eq(payments.id, id))
+      await seedLegacyCorruption(() =>
+        connection.db
+          .update(payments)
+          .set({ metadata: { offerId: 'annual', ...corrupt } })
+          .where(eq(payments.id, id)),
+      )
       for (const read of [
         () => admin.stats({ from, to }),
         () => admin.statsDaily({ from, to }),
