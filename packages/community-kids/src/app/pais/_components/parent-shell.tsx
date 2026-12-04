@@ -1,38 +1,21 @@
 'use client'
 
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import { collectParentLearnerDirectory } from '@sistemazero/member-shell/lib/parent-learner-directory'
-import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import {
-  BookOpen,
-  CalendarDays,
-  House,
-  KeyRound,
-  LifeBuoy,
-  LogOut,
-  Menu,
-  Receipt,
-  Users,
-  X,
-} from 'lucide-react'
+import { BookOpen, KeyRound, LifeBuoy, LogOut, Menu, Receipt, Users, X } from 'lucide-react'
 import Link from 'next/link'
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import { toast } from 'sonner'
-import { z } from 'zod'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
 import { KidsLogo } from '@/components/kids/kids-logo'
-import { ParentPasswordChange } from '@/components/kids/profile-management'
+import { ParentPasswordChange } from '@/components/kids/parent-password-change'
 import { logoutAccount } from '@/components/kids/profiles-unavailable'
 import { StudentAreaButton } from '@/components/kids/student-area-button'
 import { cn } from '@/lib/cn'
-import { parentDirectoryMenuEntry } from '../parent-directory-presentation'
-import { childHref, PARENT_SECTIONS, type ParentSectionId } from '../parent-routes'
+import { PARENT_SECTIONS, type ParentSectionId } from '../parent-routes'
 
 const ICONS: Record<ParentSectionId, typeof Users> = {
-  inicio: House,
   familia: Users,
   cursos: BookOpen,
-  oficinas: CalendarDays,
   conta: Receipt,
   ajuda: LifeBuoy,
 }
@@ -40,70 +23,6 @@ const ICONS: Record<ParentSectionId, typeof Users> = {
 /** Medidas do menu da criança (`AppSidebar`): item de 46px, canto de 12px. */
 const ITEM =
   'flex h-[2.875rem] shrink-0 items-center gap-3.5 rounded-[0.75rem] px-3.5 font-semibold text-base transition-colors'
-
-type MenuChild = ReturnType<typeof parentDirectoryMenuEntry>
-const LegacyPhotosSchema = z.object({ avatars: z.record(z.string(), z.string().nullable()) })
-
-/** Per-document read, all pages or failure. No names survive unmount/session change/source failure. */
-function useFamily(): { profiles: MenuChild[]; photos: Record<string, string | null> } {
-  const [profiles, setProfiles] = useState<MenuChild[]>([])
-  const [photos, setPhotos] = useState<Record<string, string | null>>({})
-  useEffect(() => {
-    const controller = new AbortController()
-    function clear() {
-      controller.abort()
-      setProfiles([])
-      setPhotos({})
-    }
-    function storage(event: StorageEvent) {
-      if (event.key === 'sz:kids:session-change') clear()
-    }
-    window.addEventListener('sz:session-changed', clear)
-    window.addEventListener('storage', storage)
-    void collectParentLearnerDirectory(
-      async (page) => {
-        const query = new URLSearchParams({ limit: String(page.limit) })
-        if (page.after !== null) query.set('after', page.after)
-        const response = await sessionFetch(`/api/parents/learners?${query}`, {
-          cache: 'no-store',
-          signal: controller.signal,
-        })
-        if (!response.ok) throw new Error('Directory unavailable')
-        return response.json()
-      },
-      { signal: controller.signal },
-    )
-      .then(async (entries) => {
-        if (controller.signal.aborted) return
-        setProfiles(entries.map(parentDirectoryMenuEntry))
-        const legacyIds = entries.flatMap((entry) =>
-          entry.kind === 'legacy_profile' ? [entry.profile.id] : [],
-        )
-        if (!legacyIds.length) return
-        // The old photograph source is used only for entries positively classified as legacy.
-        const response = await sessionFetch('/api/parents/avatares', {
-          cache: 'no-store',
-          signal: controller.signal,
-        })
-        if (!response.ok) return
-        const parsed = LegacyPhotosSchema.safeParse(await response.json())
-        if (!controller.signal.aborted && parsed.success)
-          setPhotos(
-            Object.fromEntries(legacyIds.map((id) => [id, parsed.data.avatars[id] ?? null])),
-          )
-      })
-      .catch(() => {
-        // A photograph failure preserves this fresh directory; a directory failure never restores an old one.
-        if (!controller.signal.aborted) setPhotos({})
-      })
-    return () => {
-      controller.abort()
-      window.removeEventListener('sz:session-changed', clear)
-      window.removeEventListener('storage', storage)
-    }
-  }, [])
-  return { profiles, photos }
-}
 
 function SectionLink({
   id,
@@ -119,98 +38,79 @@ function SectionLink({
   onNavigate?: () => void
 }) {
   const Icon = ICONS[id]
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      onClick={onNavigate}
-      aria-current={active ? 'page' : undefined}
-      className={cn(ITEM, active ? 'kids-marca' : 'hover:bg-(--menu-vidro) hover:text-white')}
-    >
+  const className = cn(ITEM, active ? 'kids-marca' : 'hover:bg-(--menu-vidro) hover:text-white')
+  const content = (
+    <>
       <Icon
         className={cn('size-5 shrink-0', !active && 'text-(--menu-icone)')}
         strokeWidth={1.75}
         aria-hidden
       />
       {label}
+    </>
+  )
+  // "Minha família" mora no Sistema Zero Família: navegação completa, nunca a do roteador.
+  if (id === 'familia')
+    return (
+      <a
+        href={href}
+        onClick={onNavigate}
+        aria-current={active ? 'page' : undefined}
+        className={className}
+      >
+        {content}
+      </a>
+    )
+  return (
+    <Link
+      href={href}
+      prefetch={false}
+      onClick={onNavigate}
+      aria-current={active ? 'page' : undefined}
+      className={className}
+    >
+      {content}
     </Link>
   )
 }
 
 function MenuSections({
   active,
-  activeChildId,
-  family,
-  photos,
   onNavigate,
 }: {
   active: ParentSectionId | null
-  activeChildId?: string
-  family: MenuChild[]
-  photos: Record<string, string | null>
   onNavigate?: () => void
 }) {
   return PARENT_SECTIONS.map((section) => (
-    <div key={section.id} className="flex flex-col gap-1">
-      <SectionLink
-        id={section.id}
-        label={section.label}
-        href={section.href}
-        active={section.id === active && !activeChildId}
-        onNavigate={onNavigate}
-      />
-      {section.id === 'familia' && family.length ? (
-        <ul className="flex flex-col gap-0.5 pl-6">
-          {family.map((child) => (
-            <li key={child.id}>
-              <Link
-                href={childHref(child.id)}
-                prefetch={false}
-                onClick={onNavigate}
-                aria-current={child.id === activeChildId ? 'page' : undefined}
-                className={cn(
-                  'flex min-h-10 items-center gap-2.5 rounded-[0.625rem] px-3 font-semibold text-sm transition-colors',
-                  child.id === activeChildId
-                    ? 'bg-(--menu-vidro) text-white'
-                    : 'hover:bg-(--menu-vidro) hover:text-white',
-                )}
-              >
-                {/* O nome já vem escrito ao lado: a foto não repete no leitor de tela. */}
-                <span aria-hidden="true" className="shrink-0">
-                  <UserAvatar
-                    tone="menu"
-                    firstName={child.name}
-                    avatarUrl={child.photoUrl ?? photos[child.id] ?? null}
-                    size="sm"
-                  />
-                </span>
-                <span className="truncate">{child.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+    <SectionLink
+      key={section.id}
+      id={section.id}
+      label={section.label}
+      href={section.href}
+      active={section.id === active}
+      onNavigate={onNavigate}
+    />
   ))
 }
 
-/** As quatro seções da barra de baixo do celular; o resto mora em "Mais". */
-const MOBILE_TABS: readonly ParentSectionId[] = ['inicio', 'familia', 'cursos', 'oficinas']
+/** As seções da barra de baixo do celular; a senha e o sair moram em "Mais". */
+const MOBILE_TABS: readonly ParentSectionId[] = ['familia', 'cursos', 'conta', 'ajuda']
 const MOBILE_LABELS: Partial<Record<ParentSectionId, string>> = {
+  familia: 'Família',
   cursos: 'Cursos',
-  oficinas: 'Oficinas',
 }
 
 /**
- * A moldura de TODAS as páginas da área dos pais. Redesenho de 14/11/2026: menu lateral escuro,
- * como o da área da criança, com Início, Família (e os filhos), Cursos para pais, Oficinas ao
- * vivo, Conta e Ajuda; no pé, a troca segura para a criança, a senha e o sair. No celular, uma
- * barra no alto (logo e "Área da criança") e uma embaixo (Início, Família, Cursos, Oficinas e
- * Mais). `variant="lesson"` deixa a aula dos cursos para pais no regime da aula da criança.
+ * A moldura das páginas da área dos pais que ainda moram no Kids (cursos para pais, certificados,
+ * Conta, Ajuda e o aceite do convite de responsável). Desde a proposta Família (1.6, 04/12/2026)
+ * os filhos, os acessos nos aparelhos e os responsáveis ficam no Sistema Zero Família: "Minha
+ * família" leva para lá. Menu lateral escuro, como o da área da criança; no pé, a troca segura
+ * para a criança, a senha e o sair. No celular, uma barra no alto (logo e "Área da criança") e uma
+ * embaixo (Família, Cursos, Conta, Ajuda e Mais). `variant="lesson"` deixa a aula dos cursos para
+ * pais no regime da aula da criança.
  */
 export function ParentShell({
   active,
-  activeChildId,
   parentName,
   studentDestination,
   variant = 'page',
@@ -219,23 +119,17 @@ export function ParentShell({
 }: {
   /** A parte acesa no menu; `null` nas páginas que não são de uma parte só. */
   active: ParentSectionId | null
-  /** Na página de um filho, o nome dele acende debaixo de Família. */
-  activeChildId?: string
   parentName?: string
   /** A entrada da criança com o `next` de uma aula, quando o responsável chegou por um link dela. */
   studentDestination?: string
   variant?: 'page' | 'lesson'
-  /**
-   * Quem comprou só um curso para pais (`parentPurpose === 'curso'`, decidido no servidor pelo
-   * Início e pela Família): sem filho cadastrado, não há área da criança para abrir.
-   */
+  /** Sem filho cadastrado (quem comprou só um curso para pais), não há área da criança. */
   semAreaDaCrianca?: boolean
   children: ReactNode
 }) {
   const [password, setPassword] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
-  const { profiles: family, photos } = useFamily()
   async function leave() {
     setLeaving(true)
     try {
@@ -277,9 +171,9 @@ export function ParentShell({
         className="kids-menu sticky top-0 hidden h-screen min-h-0 w-(--kids-menu-width) shrink-0 flex-col border-(--menu-2) border-r bg-(--menu) px-5 text-(--menu-texto) md:flex"
       >
         <Link
-          href="/pais"
+          href="/pais/cursos"
           prefetch={false}
-          aria-label="Área dos pais, início"
+          aria-label="Área dos pais, cursos para pais"
           className="mt-6 flex h-10 shrink-0 items-center px-2"
         >
           <KidsLogo fundo="escuro" />
@@ -291,12 +185,7 @@ export function ParentShell({
           aria-label="Área dos pais"
           className="mt-5 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain"
         >
-          <MenuSections
-            active={active}
-            activeChildId={activeChildId}
-            family={family}
-            photos={photos}
-          />
+          <MenuSections active={active} />
         </nav>
         <div className="flex shrink-0 flex-col gap-3 pt-4 pb-7">
           {semAreaDaCrianca ? null : (
@@ -325,7 +214,7 @@ export function ParentShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Celular: a logo e a troca para a criança no alto; as seções na barra de baixo. */}
         <header className="sticky top-0 z-30 flex items-center gap-2 border-(--linha-carta) border-b bg-card px-3 py-2.5 md:hidden">
-          <Link href="/pais" prefetch={false} aria-label="Área dos pais, início">
+          <Link href="/pais/cursos" prefetch={false} aria-label="Área dos pais, cursos para pais">
             <KidsLogo className="w-24" />
           </Link>
           {semAreaDaCrianca ? null : (
@@ -367,19 +256,34 @@ export function ParentShell({
               if (!section) return null
               const Icon = ICONS[id]
               const isActive = id === active
-              return (
+              const className = cn(
+                'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 font-extrabold text-[0.6875rem]',
+                isActive ? 'text-primary' : 'text-muted-foreground',
+              )
+              const content = (
+                <>
+                  <Icon className="size-[1.375rem]" strokeWidth={1.9} aria-hidden />
+                  {MOBILE_LABELS[id] ?? section.label}
+                </>
+              )
+              return id === 'familia' ? (
+                <a
+                  key={id}
+                  href={section.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={className}
+                >
+                  {content}
+                </a>
+              ) : (
                 <Link
                   key={id}
                   href={section.href}
                   prefetch={false}
                   aria-current={isActive ? 'page' : undefined}
-                  className={cn(
-                    'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 font-extrabold text-[0.6875rem]',
-                    isActive ? 'text-primary' : 'text-muted-foreground',
-                  )}
+                  className={className}
                 >
-                  <Icon className="size-[1.375rem]" strokeWidth={1.9} aria-hidden />
-                  {MOBILE_LABELS[id] ?? section.label}
+                  {content}
                 </Link>
               )
             })}
@@ -389,7 +293,7 @@ export function ParentShell({
               aria-expanded={moreOpen}
               className={cn(
                 'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 font-extrabold text-[0.6875rem]',
-                active === 'conta' || active === 'ajuda' ? 'text-primary' : 'text-muted-foreground',
+                'text-muted-foreground',
               )}
             >
               <Menu className="size-[1.375rem]" strokeWidth={1.9} aria-hidden />
@@ -422,13 +326,7 @@ export function ParentShell({
             <strong className="text-white">{name}</strong>
           </div>
           <nav aria-label="Mais" className="flex flex-col gap-1">
-            <MenuSections
-              active={active}
-              activeChildId={activeChildId}
-              family={family}
-              photos={photos}
-              onNavigate={() => setMoreOpen(false)}
-            />
+            <MenuSections active={active} onNavigate={() => setMoreOpen(false)} />
           </nav>
           {accountActions}
         </div>

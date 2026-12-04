@@ -3,13 +3,13 @@ import { pythonRemixCapabilities } from '@sistemazero/member-shell/lib/studio-py
 import { Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
+import { SpaceViewClient } from '@/components/familia/community/space-view-client'
 import { CriarTabs } from '@/components/familia/criar-tabs'
 import { cn } from '@/lib/cn'
 import { muralVisitor } from '@/lib/mural-visitor'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
-import { SpaceViewClient } from '../../comunidade/[slug]/space-view-client'
 
 export const dynamic = 'force-dynamic'
 

@@ -1,0 +1,90 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-8",
+  "title": "O plano de ação da família",
+  "blocks": [
+    {
+      "key": "video-a8-plano",
+      "plannedVideo": "Título: O plano de ação da família\n\nRetomar o mapa digital da família e transformá-lo no plano de aprender e ensinar, com o exemplo da família do curso, a dica de metas pequenas e a autoavaliação. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-8.roteiro.md, Parte 1."
+    },
+    {
+      "key": "plano-a8",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## O plano de ação da família\n\nPara cada pessoa da casa, anote: **vou aprender**, **vou ensinar**, **quem me ajuda** e **prazo** (até três meses). Use as estrelas e os corações do mapa digital da Aula 1.\n\n### Exemplo da família do curso\n\n- **Ana, 9 anos.** Vou aprender: fazer um desenho animado simples. Vou ensinar: o pai a desenhar no Pinta. Quem me ajuda: o pai. Prazo: fim do mês.\n- **João, 42 anos.** Vou aprender: usar inteligência artificial para organizar o trabalho. Vou ensinar: conferir se uma notícia é verdadeira. Quem me ajuda: o Lucas. Prazo: 2 meses.\n- **Dona Maria, 71 anos.** Vou aprender: marcar consulta pelo celular. Vou ensinar: as histórias da família, num áudio gravado pelo Lucas. Quem me ajuda: a Ana. Prazo: 3 meses.\n- **Lucas, 14 anos.** Vou aprender: terminar a versão dois do jogo do bolo. Vou ensinar: o truque de verificar de onde veio uma imagem. Quem me ajuda: a Dona Maria, que testa cada versão. Prazo: 2 meses.\n\n### Modelo para copiar\n\nPara cada pessoa da casa:\n\n- **Nome:**\n- **Vou aprender:**\n- **Vou ensinar:**\n- **Quem me ajuda:**\n- **Prazo:**\n\n**Dica:** pequeno e possível vence grande e esquecido. Comemorem cada meta cumprida."
+      }
+    },
+    {
+      "key": "autoavaliacao-a8",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Autoavaliação da família\n\nMarque o que a sua família já faz:\n\n- Todos em casa, de todas as idades, estão aprendendo algo sobre tecnologia.\n- Usamos a tecnologia mais para criar e nos aproximar do que só para consumir.\n- Conferimos informações antes de compartilhar.\n- Conversamos sobre inteligência artificial, algoritmos e privacidade.\n- Os mais velhos da família sabem se proteger de golpes.\n- Temos um acordo digital feito por todos e revisado com frequência.\n- Reservamos tempo sem tela, inclusive ao ar livre.\n\nRefaça daqui a três meses, quando o prazo do plano chegar."
+      }
+    },
+    {
+      "key": "video-a8-fechamento",
+      "plannedVideo": "Título: Um contrato que também se escreve em casa\n\nRetomar o almoço de domingo transformado, recapitular o curso, encerrar com a mensagem do novo contrato social para a educação e emitir o certificado. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-8.roteiro.md, Parte 2."
+    },
+    {
+      "key": "resumo-a8",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para levar\n\n- **Aprender tecnologia é para a vida toda:** usar, entender, proteger, criar e decidir quando não usar.\n- **Infância:** a tecnologia que apoia, e não a que substitui o brincar e a presença.\n- **Adolescência:** conferir antes de compartilhar e entender o algoritmo, com conversa e confiança.\n- **Inteligência artificial:** usar junto, conferir e ser honesto.\n- **Criar** muda o lugar de quem está na tela.\n- **Adultos e avós** continuam aprendendo, e protegidos.\n- **A casa que aprende junto:** dados cuidados, respeito, tempo sem tela e um acordo feito por todos.\n\n> Cada vez que um neto ensina a avó, que um pai diz \"vamos descobrir juntos\" ou que uma criança cria algo em vez de só assistir, a família está construindo esse futuro."
+      }
+    },
+    {
+      "key": "certificado",
+      "content": {
+        "kind": "certificate",
+        "title": "Certificado de conclusão",
+        "introLine": "Certificamos que",
+        "coursePhrase": "concluiu o curso Tecnologia para aprender a vida toda",
+        "bodyText": "Conheceu como apoiar a aprendizagem de tecnologia em todas as idades e montou um plano de ação para a família.",
+        "signatures": [
+          {
+            "name": "Helena Oliveira",
+            "role": "company",
+            "imageUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/blocks/bc2e3cce-edc3-4f29-9e04-dcfb3992eacd.webp"
+          },
+          {
+            "name": "Júlio Felipe",
+            "role": "instructor",
+            "credentials": "Pedagogo",
+            "imageUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/blocks/7ee8a78c-3b38-4417-9d64-83b9a4ddcd1b.webp"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "plano",
+      "title": "O plano de ação da família",
+      "objective": "Retomar o mapa digital da família e transformá-lo no plano de aprender e ensinar, com o exemplo da família do curso, a dica de metas pequenas e a autoavaliação.",
+      "intent": "explanation",
+      "blockKeys": ["video-a8-plano", "plano-a8", "autoavaliacao-a8"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a8-plano"]
+      }
+    },
+    {
+      "key": "fechamento",
+      "title": "Um contrato que também se escreve em casa",
+      "objective": "Retomar o almoço de domingo transformado, recapitular o curso, encerrar com a mensagem do novo contrato social para a educação e emitir o certificado.",
+      "intent": "delivery",
+      "blockKeys": ["video-a8-fechamento", "resumo-a8", "certificado"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a8-fechamento", "certificado"]
+      }
+    }
+  ]
+}

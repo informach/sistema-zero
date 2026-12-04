@@ -44,6 +44,7 @@ import {
   learningCourseRatings,
   learningLessonSubjects,
   learningPreferences,
+  learningSavedCourses,
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
@@ -203,6 +204,17 @@ const DELETE_STEPS: Step[] = [
         eq(learningCourseRatings.subjectKind, 'adult_account'),
         eq(learningCourseRatings.subjectId, a),
         eq(learningCourseRatings.creatorAccountSnapshotId, a),
+      ),
+  },
+  // "Minha lista" do adulto: marcador privado, só o namespace adulto exato.
+  {
+    key: 'learning_saved_courses',
+    table: learningSavedCourses,
+    where: (a) =>
+      and(
+        eq(learningSavedCourses.subjectKind, 'adult_account'),
+        eq(learningSavedCourses.subjectId, a),
+        eq(learningSavedCourses.creatorAccountSnapshotId, a),
       ),
   },
   {

@@ -10,6 +10,190 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Aprender em prateleiras e "Minha lista" (proposta Família 1.8, 04/12/2026)
+
+Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/aprender.jpg`. A página
+(`app/(app)/aprender/page.tsx`) lê Meus cursos, o catálogo e a lista (`listSavedCoursesReadonly`,
+`GET /members/courses/saved`) e entrega tudo ao `LearnCatalog` (`components/familia/learn/`).
+- **Abas** (`?aba=`, `readLearnTab` em `lib/learn-shelves.ts`): todas as trilhas, uma por trilha
+  com curso publicado (hoje Jogos 2D e 3D, `summarizeTrack`) e Minha lista. Aba desconhecida = todas.
+- **Busca no alto**, no MESMO `useCatalogFilters` dos filtros de "Todos os cursos" (`?q=` com
+  espera, `?acesso=&ordem=` na hora): com busca, as abas e as prateleiras saem e ficam os resultados.
+  O `CatalogFilterBar` perdeu o campo de busca. O hook e o `applyCatalogSort` ficaram genéricos
+  (`T extends CatalogCourseView`) para o `progress` atravessar o filtro.
+- **Aba de todas**: "Continue assistindo" (`continueWatching`: começado, não concluído, com acesso e
+  sem a trava da Jornada), "Minha lista" (`savedShelf`, na ordem da lista, casada por `courseId`;
+  salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
+  `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
+  uma prateleira por nível. ⚠️ Nada de duração, professor ou trilha temática: o catálogo ainda não
+  tem (as trilhas editoriais chegam na Etapa 3). Não inventar.
+- **`ShelfCourseCard`**: capa com o título por cima e o estado embaixo (`shelfCourseState`). O botão
+  `SaveCourseButton` fica SOBRE a capa mas é irmão do link (botão dentro de link não vale). Curso
+  fora do acesso abre a oferta (`lockedCourseLink`) em outra aba, com o aviso; travado pela Jornada
+  leva ao que falta (`creatorCourseLockPresentation`).
+- **`SaveCourseButton`**: `PUT`/`DELETE /api/members/courses/:slug/saved` (atalhos para
+  `shell.routes.savedCourse`; a lista é `shell.routes.savedCourses`). Muda na hora e volta atrás na
+  recusa, com a frase no `role="status"`. Guardar é PRIVADO: não matricula nem libera nada.
+- A lista que não pôde ser lida vira `saved: null`: só a lista some (aviso na aba), o resto segue.
+- Saíram `CourseCatalogClient` e `TrackCard` (sem uso depois das prateleiras).
+- Testes: `tests/learn-shelves.test.tsx` (réguas e o botão) e `tests/learn-browser.mjs` (fixture
+  `tests/fixtures/learn-browser.tsx` com roteador de prova; abas, guardar, busca, 1280 e 390 px).
+
+## Início com "A semana de <filho>" (proposta Família 1.8, 04/12/2026)
+
+Telas: `telas/inicio-*.jpg`. `app/(app)/page.tsx` lê, além do de sempre, a lista (`listSavedCoursesReadonly`),
+as crianças da família (`readFamilyChildren`: só com `canViewParentArea`; diretório do responsável +
+fotos) e a identidade pública própria (a resposta "para quem é").
+- **`ChildWeekSection`** (`components/familia/home/child-week.tsx`): um cartão por criança com a
+  linha da semana (`childWeekLine`: aulas concluídas e tempo em dias ativos), o botão "Abrir o Kids
+  de X" e três blocos: "Praticou esta semana" (cada habilidade é um `<details>` que mostra o que
+  CONTA COMO REGISTRO dela, de `SKILLS[id].records`, e leva ao progresso; nota "Mostra o que X fez, e
+  não mede o quanto sabe."), "Em andamento" e "Tempo hoje" (uso de hoje contra o limite diário).
+  Leituras: `/api/familia/children-stats`, `/children/:id/usage` e `/controls`. Uma leitura que falha
+  some sozinha ("Sem leitura agora."). Sem "sessões" nem "último acesso": não há esse dado.
+- **`ChildLaterNotice`**: quem respondeu "por enquanto só eu" e não tem criança vê um aviso que se
+  fecha (`localStorage` `sz:familia:aviso-crianca-depois`) com "Cadastrar uma criança".
+- **`SavedShelf`**: a "Minha lista" no Início; tirar da lista tira o cartão; "Ver tudo" →
+  `/aprender?aba=minha-lista`. A busca do Início é um `GET /aprender?q=`.
+- Testes: `tests/child-week.test.ts` e `tests/home-family-browser.mjs`.
+
+## Criar jogos: "Minha Jornada | Acompanhar X" (proposta Família 1.8, 04/12/2026)
+
+Tela: `telas/criar-jornada.jpg`. Com criança na família (`readFamilyChildren`, agora em
+`server/family-children.ts`, o mesmo do Início), a faixa de `/criar/jornada` ganha o
+`JourneySwitch` (`components/familia/criar/journey-switch.tsx`: links, `?acompanhar=<perfil>`,
+`aria-current`). Com um perfil da família, o corpo vira o `ChildJourney` (mesmo acompanhamento da
+área dos pais, `/api/familia/children-stats`, guarda conferida no servidor): o mapa da criança
+(`ChildCreatorStepper`: os mesmos postos, SEM nenhum link, "Theo está aqui"), o que falta para a
+próxima conquista (`CurriculumProgress`) e "Ver o progresso de X". Perfil fora da família cai na
+Jornada do próprio adulto. Na prévia de conteúdo (equipe) as crianças nem são lidas.
+- `JourneyStepper`: `href` virou opcional (sem ele o posto só mostra) e os rótulos `here` e
+  `reachedLabel` mudam o "Você está aqui"/"Você chegou".
+- O rótulo é "Acompanhar Theo", sem artigo (o nome não diz o gênero).
+- Teste: `tests/child-journey-browser.mjs` (a projeção do currículo roda no Bun: no navegador o
+  core usa o hash do Node).
+
+## Comunidade = o fórum dos adultos (proposta Família 1.8, 04/12/2026)
+
+Tela: `telas/comunidade.jpg`. `/comunidade` É o fórum `clube-dos-criadores-adulto` do Hub
+(`CREATOR_CLUB_SLUGS.adult`, core `creations`), pelo `SpaceViewClient` com `embedded` (título
+"Comunidade" e a frase da proposta, sem "voltar"). `/comunidade/clube-dos-criadores-adulto` redireciona
+para lá (mantém `?canal=`); outros espaços seguem em `/comunidade/[slug]`.
+- **Canais**: os quatro do seed do Hub (`packages/hub/scripts/community-seed-plan.ts`): Recados da
+  equipe (só a equipe publica), Dia a dia em casa, Telas e aparelhos e Criando jogos. A cara de cada um
+  (ícone e cor) e a linha de baixo (tópico; nos Recados, "Só a equipe publica") estão em
+  `components/familia/community/channel-look.tsx`; canal novo sem cara usa `#`/cadeado.
+- **Combinados** (`CommunityAgreements`) embaixo dos canais (no celular, depois dos tópicos) e
+  "Problema com acesso ou pagamento? Fale com a gente em Ajuda." no pé.
+- Duas colunas (canais + tópicos; a conversa ocupa o lugar da lista) até `2xl`, três a partir dele.
+- **Fechado** (`space.locked`): os canais nem são pedidos; a tela diz que a Comunidade faz parte da
+  assinatura e que o curso avulso não a inclui (regra da proposta), com "Ver a minha conta".
+- O `SpaceViewClient` saiu de `app/(app)/comunidade/[slug]/` para `components/familia/community/`
+  (serve à Comunidade, aos outros espaços e ao Mural). Saiu o `CommunityHomeClient` e o cartão
+  "Como você aparece" (o nome público agora é o apelido do Auth, em Minha família). Desafio do mês e
+  Ranking seguem pelos atalhos de Criar jogos e de Seu progresso.
+- ⚠️ **Pendente no Hub:** a proposta pede "busca e seguir" no canal; o Hub ainda não tem busca de
+  tópicos nem seguir. Não simular no navegador.
+- Testes: `tests/community-browser.mjs` (fixture `tests/fixtures/community-browser.tsx`; canais,
+  combinados, conversa aberta, 390 px e fechado). O harness `familia-component-browser.mjs` agora
+  empacota em pasta e serve o CSS próprio dos componentes (o editor de texto).
+
+## Boas-vindas do adulto (proposta Família 1.8a, 04/12/2026)
+
+"Cada adulto usa sua conta, completa o nome do certificado e escolhe seu apelido público. A
+pergunta de boas-vindas organiza o Início sem obrigar a cadastrar criança."
+- **Tela:** `app/boas-vindas/` (fora do grupo `(app)`, protegida no `proxy.ts`): nome e sobrenome
+  (privados, certificado), apelido público (a régua `adultNicknameIssue` do core, a mesma do Auth,
+  confere antes do envio) e "Com quem você vai usar o Sistema Zero?" (opcional; "Pular esta
+  pergunta" só antes da primeira resposta, porque o Auth não apaga a que valeu).
+- **Quem chega lá:** o `(app)/layout.tsx` lê `GET /auth/me/public-identity`
+  (`server/public-identity.ts`, somente leitura, 2,5 s) na conta adulta própria e manda para
+  `/boas-vindas` quem está sem apelido (inclusive o moderado). Auth fora: segue sem mandar.
+- **Gravação:** `POST /api/familia/boas-vindas` (`server/welcome.ts`, fábrica testável): sessão
+  própria (suporte, perfil e Kids 403) → conta da página em `x-sz-viewer` (ausente/diferente: 409
+  `SESSION_CHANGED`, antes de qualquer gravação) → corpo estrito → `PATCH /auth/me` só se o nome mudou (antes:
+  o Auth confere o apelido contra o nome ATUAL) → `PUT /auth/me/public-identity` → `next`
+  (`me_and_child_now` → `/minha-familia/criancas`, o resto → Início). Erro do upstream volta só
+  com código e frase.
+- **Mudar depois:** cartão "Você no Sistema Zero" no Resumo de Minha família
+  (`components/familia/parents/public-identity-card.tsx`).
+- Provas: `tests/welcome.test.ts` e `tests/welcome-browser.mjs` (1280 e 390 px).
+  `WelcomeClient.viewerId` vem da sessão que abriu o formulário. Trocar o cookie em outra aba
+  não autoriza salvar nome ou apelido do formulário anterior na nova conta.
+
+## Entregar o aparelho à criança (proposta Família 1.7, 04/12/2026)
+
+"Abrir o Kids do Theo" bloqueia a área adulta no aparelho compartilhado, também nas abas abertas;
+voltar exige o adulto entrar de novo; nada de segredo na URL.
+- **Botão:** `components/familia/parents/kids-handoff-button.tsx` (`KidsHandoffButton`, na casca
+  `parent-shell.tsx`: "Abrir o Kids de <nome>" na página da criança, "Ir para a área da criança"
+  no resto). Confirma num diálogo antes de qualquer pedido.
+- **Servidor:** `POST /api/familia/entregar-aparelho` (`server/device-handoff.ts`, fábrica testável
+  sem `server-only`; a rota compõe com o shell). Ordem: sessão → suporte 403 → sessão regular do
+  responsável → documento (`x-sz-session`) 409 → corpo estrito → endereço do Kids (sem ele 503
+  `KIDS_UNAVAILABLE` e a sessão adulta NÃO fecha) → guarda da criança no diretório do Auth (fora
+  da guarda 404) → revoga a sessão no Auth e apaga os cookies (sem confirmação 503
+  `SESSION_REVOKE_FAILED`, sem endereço) → `{kidsUrl}` = `/login/aluno?perfil=<uuid>&next=<aula>`
+  do Kids (o `next` passa por `requestedStudyDestination`). O perfil não é credencial: no Kids vale
+  a autorização do aparelho ou o código de Aparelhos.
+- **Abas abertas:** `lib/family-lock.ts` avisa por `BroadcastChannel` (com o id da aba: o canal
+  entrega também ao ouvinte da própria aba, que iria para `/bloqueado` em vez do Kids) e por uma
+  marca no `localStorage` (evento `storage`). `FamilyLockListener`, montado no `(app)/layout.tsx`,
+  leva cada aba a `/bloqueado` (`(auth)/bloqueado`, pública; com sessão de novo, vai ao Início). O
+  aviso não é a trava: a sessão já foi revogada e toda chamada daquelas abas volta 401.
+- **Escopo adiado (regra da proposta "os caminhos substituídos saem depois do aceite"):** a sessão
+  parental do Kids (`kids.parent`), o `isParentArea` do proxy, o `parentOnly`/`parentLearning` do
+  `kids-bff-policy`, a emissão no Auth e o ramo parent do `kids-access-policy` do gateway só saem
+  depois que Conta/Planos (Etapa 2) e cursos para pais, certificados e dúvidas (Aprender, 1.8 e
+  Etapa 3) estiverem no Família.
+- Provas: `tests/device-handoff.test.ts` (matriz da rota), `tests/kids-handoff-button.test.tsx`
+  (diálogo, pedido, aviso, recusa) e `tests/device-handoff-browser.mjs` (Chromium, duas abas: a
+  que entrega abre o Kids só com `perfil` e `next`; a outra cai em `/bloqueado`).
+
+## Minha família: a área dos pais (proposta Família 1.6, 04/12/2026)
+
+A gestão dos filhos saiu do Kids (`community-kids/src/app/pais/**`, por `git mv`) e mora aqui, na
+sessão REGULAR do Família (o `sid` da conta adulta, sem o `kids.parent` de 12 h). A régua de quem
+porta o responsável é a do member-shell (`readParentSession`, seção de lá).
+- **Páginas** (`app/(app)/minha-familia/`): Resumo (`page.tsx` + `parents-client.tsx`), `criancas`
+  (os cartões), `criancas/nova` e `nova-crianca` (cadastro), `crianca/[id]` (abas Progresso,
+  Aparelhos, Limites, Jogo e Perfil; `childTabOf` aceita o antigo `acesso`), `responsaveis`,
+  `duplas`, `recados` (as conversas de cada filho com a equipe e os pedidos de ajuda, o
+  `ChildrenHelp` que era da Ajuda dos pais do Kids), `oficinas`, `acompanhamento` (só redireciona
+  links de e-mails antigos para o Progresso) e `confirmar`. Endereços em `parent-routes.ts`
+  (`PARENT_SECTIONS`, `childHref`, `NEW_CHILD_HREF`...). A casca é `_components/parent-shell.tsx`:
+  navegação interna (Resumo, Crianças, Responsáveis, Recados, Oficinas) e a entrega do aparelho
+  (`KidsHandoffButton`, seção 1.7); o menu do app continua o da moldura.
+- **BFF:** `app/api/familia/**` (o antigo `api/parents/**`, atalhos de 1 a 3 linhas sobre
+  `shell.routes.*`, embrulhados com `requireParentGateAccountOnly` de `server/parent-gate.ts`) e
+  `app/api/study/grants/**`. A guarda de cada criança é conferida no Auth; perfil de criança e sessão
+  de suporte não passam no portão. As rotas de entrada da criança
+  (`api/study/{device,enter,redeem,prepare,profile,session,leave}`) ficaram no Kids.
+- **Confirmar a identidade (step-up):** ação sensível que recebe `PARENT_REAUTH_REQUIRED` leva a
+  `/minha-familia/confirmar?next=` (senha ou código por e-mail; `safeConfirmNext` só aceita caminho de
+  `/minha-familia`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
+  `createSessionStepUpRoutes` do member-shell → `POST /auth/session/step-up[/request]`), que
+  regravam os tokens da MESMA sessão.
+- **Sessão do documento:** o layout de `minha-familia` emite `<meta name="sz-session">` e monta
+  `FamilySessionBoundary` (a aba aberta com outra conta para de gravar) e `KidsOriginProvider`.
+- **Ponte para o Kids** (`lib/kids-bridge.ts`, `kidsHref`; página `app/(app)/kids/[...destino]`):
+  o que ainda mora lá (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3 e
+  o aceite do convite de responsável) abre por `/kids/<caminho>`; a entrada da criança NÃO passa
+  pela ponte (é a entrega do aparelho, seção 1.7),
+  só destinos da lista (`isKidsBridgePath`). O endereço vem de `server/kids-url.ts`
+  (`KIDS_COMMUNITY_URL`, opcional): sem ele a ponte explica onde fica, nunca monta link quebrado.
+  `useKidsOrigin`/`kidsPlayUrl` dão o jogo publicado da criança no Kids.
+- **Cartão do jogo:** o `GameCardDialog` (member-shell, `brand` = a logo do Família, link absoluto do jogo no Kids)
+  imprime só o cartão
+  (`@media print` com `body[data-print="game-card"]` no `globals.css`).
+- ⚠️ **Pendências registradas:** a variável `KIDS_COMMUNITY_URL` precisa ser criada no serviço
+  `community` do Railway (e o `COMMUNITY_URL` no `community-kids`) antes de entrar em
+  `.railway/variables.ts`; sem visão de suporte na área dos pais do Família (a sessão de suporte é
+  recusada); o aparelho da criança por código (Aparelhos) ou pela entrega do aparelho (1.7); o convite de responsável ainda é aceito no Kids; planos e cursos para pais
+  seguem no Kids.
+- Testes: `tests/` do pacote (os da área dos pais vieram do Kids; `test-setup.ts` é o preload do
+  happy-dom, ligado no `bunfig.toml`).
+
 ## Cinco destinos e endereços novos (proposta Família, 03/12/2026)
 
 "Cinco destinos no sistema Família, no computador e no celular. Conta e Ajuda ficam sempre à mão."
@@ -34,8 +218,8 @@ sentido de hoje: este app.
   (`criar/jornada/page.tsx`, o mapa, o próximo passo, "Antes de começar" e as Maestrias abertas, que
   saíram do Aprender), Ferramentas e Mural. A alternância "Acompanhar o filho" entra com a área da
   família (etapa 1.6).
-- **Minha família** (`/minha-familia`): página de transição honesta, sem ler dado de criança; a
-  gestão dos filhos chega com a sessão única do responsável (etapas 1.4 a 1.6).
+- **Minha família** (`/minha-familia`): a área dos pais, que veio do Kids no 1.6 (seção própria
+  abaixo).
 - **member-shell:** `creatorPostHref`/`creatorMasteryHref` dão os endereços novos na pele adulta; o
   "gerenciar" do mini checkout adulto vai a `/conta/compras`. O que o member-shell ainda manda para
   `/perfil` (retorno do avatar) e o Mural adulto pelo slug passam pelo 308.

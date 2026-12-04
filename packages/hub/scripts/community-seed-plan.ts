@@ -41,11 +41,12 @@ function channel(
   name: string,
   postingPolicy: SeedChannel['postingPolicy'],
   sortOrder: number,
+  topic: string | null = null,
 ): SeedChannel {
   return {
     slug,
     name,
-    topic: null,
+    topic,
     accessConfig: null,
     postingPolicy,
     requiresApproval: null,
@@ -126,9 +127,32 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       status: 'active',
       wallKind: null,
     },
+    // Os quatro canais da Comunidade do Família (proposta 03/12/2026, tela "Comunidade"): os
+    // Recados (só a equipe publica) e três de conversa entre as famílias. O "Geral" de antes saiu
+    // da definição: o seed nunca apaga, então onde ele já existe fica até a equipe arquivá-lo.
     channels: [
-      channel('geral', 'Geral', 'members', 0),
       channel('recados-da-equipe', 'Recados da equipe', 'staff_only', 1),
+      channel(
+        'dia-a-dia-em-casa',
+        'Dia a dia em casa',
+        'members',
+        2,
+        'Rotina, combinados e o dia a dia com as crianças',
+      ),
+      channel(
+        'telas-e-aparelhos',
+        'Telas e aparelhos',
+        'members',
+        3,
+        'Configurações, jogos e usos digitais da família',
+      ),
+      channel(
+        'criando-jogos',
+        'Criando jogos',
+        'members',
+        4,
+        'Dúvidas, ideias e projetos de quem está criando jogos',
+      ),
     ],
   },
 ]

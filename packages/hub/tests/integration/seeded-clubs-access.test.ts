@@ -14,7 +14,7 @@ test('seeded clubs isolate entitlement, conversations and team-only announcement
       definition.channels.map((channel) => ctx.repo.createChannel(space.id, channel)),
     )
     ids.set(space.audience, {
-      general: channels.find((c) => c.slug === 'geral')!.id,
+      general: channels.find((c) => c.postingPolicy === 'members')!.id,
       announcements: channels.find((c) => c.slug === 'recados-da-equipe')!.id,
     })
   }
