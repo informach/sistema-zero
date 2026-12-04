@@ -40,6 +40,9 @@ export const FAMILY_ORDER_STATES = [
   'canceled',
 ] as const
 export type FamilyOrderState = (typeof FAMILY_ORDER_STATES)[number]
+/** Estados de uma cobrança do pedido (`order_charges.state` do funil). */
+export const FAMILY_ORDER_CHARGE_STATES = ['pending', 'dispatched', 'paid', 'failed'] as const
+export type FamilyOrderChargeState = (typeof FAMILY_ORDER_CHARGE_STATES)[number]
 
 /**
  * Estados da operação de entrega. `completed` corresponde a `succeeded` da proposta;
@@ -504,6 +507,39 @@ export type FamilyAccountCourseCreditRequest = z.infer<
 >
 
 /**
+ * Pagador do pedido familiar: os mesmos limites do `POST /payments` e `POST /subscriptions` do
+ * Payments (o endereço completo é obrigatório na assinatura de cartão). O funil recusa aqui o que o
+ * Payments recusaria, antes de reservar crédito ou gravar o pedido.
+ */
+export const FamilyOrderPayerSchema = z.strictObject({
+  name: z.string().min(1).max(200),
+  email: z
+    .string()
+    .min(3)
+    .max(320)
+    .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/),
+  document: z.string().min(11).max(18),
+  phone: z.string().min(8).max(20),
+  birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  address: z.strictObject({
+    street: z.string().min(1).max(200),
+    number: z.string().min(1).max(20),
+    neighborhood: z.string().min(1).max(120),
+    zipcode: z.string().min(1).max(16),
+    city: z.string().min(1).max(120),
+    state: z.string().length(2),
+    complement: z.string().max(120).optional(),
+  }),
+})
+export type FamilyOrderPayer = z.infer<typeof FamilyOrderPayerSchema>
+/** Cartão já tokenizado no navegador (Efí): o token é de uso único e nunca é gravado. */
+export const FamilyOrderCardSchema = z.strictObject({
+  token: z.string().min(1).max(255),
+  brand: z.string().min(1).max(40),
+  last4: z.string().regex(/^\d{4}$/),
+})
+
+/**
  * Família (pela borda) → funil: a cotação da assinatura pela CONTA da sessão (proposta Família:
  * "Um único pacote, vendido por duas portas"). O corpo só diz a condição e quantas crianças extras;
  * as ofertas saem dos códigos do pacote no Catalog e a família, do Auth.
@@ -578,6 +614,96 @@ export const FamilyAccountSubscribeQuoteViewSchema = z.strictObject({
     .max(50),
 })
 export type FamilyAccountSubscribeQuoteView = z.infer<typeof FamilyAccountSubscribeQuoteViewSchema>
+
+/**
+ * Família (pela borda) → funil: o pedido da assinatura pela CONTA. A cotação vem da
+ * `subscribe-quote`; o aceite é por componente, com a versão e o hash dos termos mostrados (o
+ * funil confere contra a cotação e carimba a hora do servidor). `payment`: Pix só no plano de 12
+ * meses; o cartão vale para a mensal e para o de 12 meses. O token do cartão nunca é gravado.
+ * A chave de idempotência é da tela: repetir com o mesmo corpo retoma o mesmo pedido.
+ */
+export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
+  idempotencyKey: id,
+  quoteId: id,
+  checkoutContextId: id,
+  acceptances: z
+    .array(
+      z.strictObject({
+        componentId: id,
+        termsVersion: z.string().min(1).max(100),
+        termsSha256: Sha256Schema,
+      }),
+    )
+    .min(1)
+    .max(2),
+  courseCredit: z
+    .strictObject({
+      sourcePaymentId: id,
+      expectedCreditCents: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+    })
+    .nullable(),
+  /** O e-mail do pagador é o da conta (vem da borda): a compra aparece em Minhas compras. */
+  payer: FamilyOrderPayerSchema.omit({ email: true }),
+  payment: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type FamilyAccountSubscribeOrderRequest = z.infer<
+  typeof FamilyAccountSubscribeOrderRequestSchema
+>
+/** Família (pela borda) → funil: qual pedido acompanhar (só os da própria conta). */
+export const FamilyAccountSubscribeStatusRequestSchema = z.strictObject({ orderId: id })
+
+/** Instantes vindos do Members e do Payments: ISO com `Z` ou com deslocamento. */
+const OffsetInstant = z.iso.datetime({ offset: true })
+
+/**
+ * O pedido da assinatura visto pela conta: estado, valores e, por componente, se está pago, entregue
+ * e o período; as cobranças com o Pix para pagar quando houver. `inReview`: a equipe está
+ * conferindo (nunca pede outro pagamento); o motivo interno não sai daqui.
+ */
+export const FamilyAccountSubscribeOrderViewSchema = z.strictObject({
+  orderId: id,
+  state: z.enum(FAMILY_ORDER_STATES),
+  inReview: z.boolean(),
+  saleTotalCents: CentsSchema,
+  appliedCreditCents: CentsSchema,
+  newMoneyCents: CentsSchema,
+  components: z
+    .array(
+      z.strictObject({
+        componentId: id,
+        description: z.string().max(500),
+        recurring: z.boolean(),
+        paid: z.boolean(),
+        delivered: z.boolean(),
+        inReview: z.boolean(),
+        period: z
+          .strictObject({ startsAt: OffsetInstant, endsAt: OffsetInstant.nullable() })
+          .nullable(),
+      }),
+    )
+    .min(1)
+    .max(100),
+  charges: z
+    .array(
+      z.strictObject({
+        kind: z.enum(['subscription', 'one_time']),
+        state: z.enum(FAMILY_ORDER_CHARGE_STATES),
+        amountCents: CentsSchema,
+        pix: z
+          .strictObject({
+            copiaECola: z.string().min(1).max(1000),
+            qrCodeBase64: z.string().max(200_000).nullable(),
+            expiresAt: OffsetInstant.nullable(),
+          })
+          .nullable(),
+      }),
+    )
+    .max(10),
+})
+export type FamilyAccountSubscribeOrderView = z.infer<typeof FamilyAccountSubscribeOrderViewSchema>
 
 /**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada

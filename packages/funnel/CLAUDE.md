@@ -114,6 +114,28 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   `tests/unit/family-account-subscribe.test.ts` (ação e adaptador) e o bloco "cotação da
   assinatura" de `family-account-http.test.ts`. As ofertas precisam estar preparadas, publicadas e
   ATIVAS no Admin (e o `FAMILY_COMMERCE_ENABLED` do Catalog e do funil ligados) para cotar.
+- **Assinatura do pacote pela conta: o pedido e o estado:** ações `subscribe-order` e
+  `subscribe-status` (`orderForAccount`/`statusForAccount` em `account-subscribe.ts`). O pedido
+  (`FamilyAccountSubscribeOrderRequestSchema`, corpo até 8 KiB pelo `maxBodyBytes` da ação; as
+  outras seguem com 2 KiB) é o MESMO `FamilyOrderService.create` do pedido familiar, com a conta
+  da sessão, o e-mail da conta no pagador (`x-auth-user-email`, `session.email` de
+  `FamilyAccountAction.run`: a compra aparece em Minhas compras do Payments e a pausa acha a
+  assinatura; sem e-mail = 409) e o aceite carimbado pelo relógio do servidor. ⚠️ O hash do pedido
+  inclui o aceite: `orders.acceptedAt(conta, chave)` devolve o instante já gravado para a chave e a
+  repetição o reaproveita (mesmo pedido, nunca outro); duas abas ao mesmo tempo: a que perde recebe
+  o conflito da chave, relê o instante da vencedora e repete uma vez. Cartão = `recurringCard` e
+  `oneTimeMethod` cartão; Pix = só `oneTimeMethod` (a mensal recusa com "A assinatura mensal exige
+  cartão e dados do pagador."). Sem login recente (é a própria conta pagando). Fechado pelo
+  `FAMILY_COMMERCE_ENABLED` antes de qualquer chamada. O estado (`{orderId}`, só da própria conta;
+  outra = 404) vira `FamilyAccountSubscribeOrderViewSchema`: `paid`/`delivered`/`inReview` por
+  componente, `inReview` do pedido sem o motivo interno, e o Pix só da cobrança única `dispatched`
+  com `paymentId` (`gatewayPixCharges`, `GET /payments/:id`: só `PENDING` mostra o QR; outro id ou
+  Payments fora = 503, nunca "sem Pix"). Nenhum id de pagamento sai. Pedido de Pix aberto segura
+  outro pedido da família até expirar ou ser pago ("A família já tem um pedido aguardando
+  pagamento"): a tela guarda a chave e o `orderId`. Testes: o bloco "o pedido e o estado" e o
+  adaptador do Pix em `tests/unit/family-account-subscribe.test.ts`, o bloco "pedido e estado da
+  assinatura" de `family-account-http.test.ts` e "assinatura pela conta: o aceite gravado…" em
+  `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
 - **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
   Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
   cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela

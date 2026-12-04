@@ -40,6 +40,7 @@ import {
   type PartialRefunds,
   type PayerData,
   type PaymentsPort,
+  type PixCharges,
   type RecurringAmounts,
 } from './ports'
 
@@ -425,6 +426,18 @@ const PaymentWithOrigin = z.object({
   subscriptionId: z.uuid().nullish(),
   metadata: z.object({ familyOrderId: z.uuid(), chargeId: z.uuid() }),
 })
+/** O Pix aberto de um pagamento (`GET /payments/:id`, view do consumidor `funnel`). */
+const PaymentPix = z.object({
+  id: z.uuid(),
+  status: z.string().min(1),
+  pix: z
+    .object({
+      copiaECola: z.string().min(1).max(1000),
+      imagemQrcodeBase64: z.string().max(200_000).nullish(),
+      expiresAt: z.iso.datetime({ offset: true }).nullish(),
+    })
+    .nullish(),
+})
 const CanonicalPaymentLookup = PaymentWithOrigin.extend({
   consumerId: z.literal('funnel'),
   currency: z.literal('BRL'),
@@ -527,6 +540,32 @@ export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
         chargeId: payment.data.metadata.chargeId,
         amountCents: Number(payment.data.amountInCents),
         subscriptionId: payment.data.subscriptionId ?? null,
+      }
+    },
+  }
+}
+
+/**
+ * O Pix da cobrança única para a conta pagar (proposta Família, assinatura pela conta). Só o
+ * pagamento PENDENTE mostra o QR; pago, encerrado ou sem Pix = `null`. Outro id na resposta ou
+ * Payments fora do ar = indisponibilidade (a tela tenta de novo), nunca "sem Pix".
+ */
+export function gatewayPixCharges(gateway: Pick<GatewayClient, 'getPayment'>): PixCharges {
+  return {
+    async pix(paymentId) {
+      const result = await gateway.getPayment(paymentId)
+      if (result.status === 404) return null
+      if (result.status !== 200)
+        throw new OrderDependencyUnavailableError('payments', 'Pagamento não pôde ser lido.')
+      const payment = PaymentPix.safeParse(result.body)
+      if (!payment.success || payment.data.id !== paymentId)
+        throw new OrderDependencyUnavailableError('payments', 'Pagamento fora do contrato.')
+      const pix = payment.data.pix
+      if (payment.data.status !== 'PENDING' || !pix) return null
+      return {
+        copiaECola: pix.copiaECola,
+        qrCodeBase64: pix.imagemQrcodeBase64 ?? null,
+        expiresAt: pix.expiresAt ?? null,
       }
     },
   }

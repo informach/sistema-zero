@@ -10,7 +10,7 @@ import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
 
-const BODY_LIMIT_BYTES = 2 * 1024
+const DEFAULT_BODY_LIMIT_BYTES = 2 * 1024
 const PRIVATE = { 'cache-control': 'private, no-store' } as const
 
 function headerRecord(headers: Headers): Record<string, string> {
@@ -28,16 +28,21 @@ export type FamilyAccountAction = Readonly<{
    * mesmo código das outras ações sensíveis do responsável, e o Família abre o "confirmar").
    */
   reauthMessage?: string
-  run(accountId: string, body: unknown): Promise<unknown>
+  /** Teto do corpo (padrão 2 KiB; o pedido com pagador e cartão pede mais). */
+  maxBodyBytes?: number
+  /** `session.email`: o e-mail da conta, como a borda o injeta (`null` se não veio). */
+  run(accountId: string, body: unknown, session: AccountSession): Promise<unknown>
 }>
+export type AccountSession = Readonly<{ email: string | null }>
 
 /**
  * As ações da porta da conta (proposta Família). Extras da mensalidade: `recurring-riders` e
  * `recurring-rider-leave` ("Remover um extra interrompe a renovação daquele componente e mantém o
  * período pago"). Crédito do curso avulso, passo 7: `course-credits`, `course-credit-authorize` e
  * `course-credit-authorization-revoke` ("Se quem contrata for o outro adulto, o titular autoriza
- * o uso do benefício"). Assinatura do pacote pela conta: `subscribe-quote` (a cotação; "Um único
- * pacote, vendido por duas portas").
+ * o uso do benefício"). Assinatura do pacote pela conta ("Um único pacote, vendido por duas
+ * portas"): `subscribe-quote` (a cotação), `subscribe-order` (o pedido, Pix ou cartão, com o
+ * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix).
  */
 export function familyAccountActions(
   deps: Readonly<{
@@ -46,7 +51,7 @@ export function familyAccountActions(
       AccountCourseCredit,
       'listForAccount' | 'authorizeForAccount' | 'revokeForAccount'
     >
-    subscribe: Pick<AccountSubscribe, 'quoteForAccount'>
+    subscribe: Pick<AccountSubscribe, 'quoteForAccount' | 'orderForAccount' | 'statusForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
@@ -67,6 +72,16 @@ export function familyAccountActions(
     },
     'subscribe-quote': {
       run: (accountId, body) => deps.subscribe.quoteForAccount(accountId, body),
+    },
+    // Sem login recente: é a própria conta pagando com o cartão ou o Pix dela, nada de outra
+    // pessoa muda. O pagador e o cartão tokenizado passam de 2 KiB.
+    'subscribe-order': {
+      maxBodyBytes: 8 * 1024,
+      run: (accountId, body, session) =>
+        deps.subscribe.orderForAccount(accountId, body, session.email),
+    },
+    'subscribe-status': {
+      run: (accountId, body) => deps.subscribe.statusForAccount(accountId, body),
     },
   }
 }
@@ -115,14 +130,17 @@ export async function handleFamilyAccountAction(
   let body: unknown = {}
   try {
     const raw = await request.text()
-    if (new TextEncoder().encode(raw).byteLength > BODY_LIMIT_BYTES)
+    if (
+      new TextEncoder().encode(raw).byteLength > (handler.maxBodyBytes ?? DEFAULT_BODY_LIMIT_BYTES)
+    )
       return jsonError('Pedido grande demais.', 413, 'PAYLOAD_TOO_LARGE')
     body = raw ? JSON.parse(raw) : {}
   } catch {
     return jsonError('JSON inválido.', 400, 'BAD_REQUEST')
   }
   try {
-    return json(await handler.run(accountId, body), 200, PRIVATE)
+    const email = request.headers.get('x-auth-user-email')?.trim() || null
+    return json(await handler.run(accountId, body, { email }), 200, PRIVATE)
   } catch (error) {
     const response = familyOrderErrorResponse(error)
     if (response) return response

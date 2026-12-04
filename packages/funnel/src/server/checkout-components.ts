@@ -3,6 +3,9 @@ import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
   FAMILY_ORDER_BILLING_SOURCE,
+  FamilyOrderCardSchema,
+  type FamilyOrderChargeState,
+  FamilyOrderPayerSchema,
   type FamilyOrderState,
   type FulfillmentOperationState,
   fundingGroups,
@@ -54,11 +57,6 @@ import { readOrderSnapshot } from './family-order/snapshot'
 import type { ChargeRow, FamilyOrderStore, OperationRow, OrderDetail } from './family-order/store'
 
 const uuid = z.uuid()
-const card = z.strictObject({
-  token: z.string().min(1).max(255),
-  brand: z.string().min(1).max(40),
-  last4: z.string().regex(/^\d{4}$/),
-})
 export const CreateFamilyOrderInputSchema = z.strictObject({
   accountId: uuid,
   idempotencyKey: uuid,
@@ -87,39 +85,17 @@ export const CreateFamilyOrderInputSchema = z.strictObject({
     })
     .nullable()
     .default(null),
-  // Os mesmos limites do `POST /payments` e `POST /subscriptions` (dtos.ts do Payments): dado que
-  // o Payments recusaria para aqui, antes de reservar crédito ou gravar o pedido.
-  payer: z
-    .strictObject({
-      name: z.string().min(1).max(200),
-      email: z
-        .string()
-        .min(3)
-        .max(320)
-        .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/),
-      document: z.string().min(11).max(18),
-      phone: z.string().min(8).max(20),
-      birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      address: z.strictObject({
-        street: z.string().min(1).max(200),
-        number: z.string().min(1).max(20),
-        neighborhood: z.string().min(1).max(120),
-        zipcode: z.string().min(1).max(16),
-        city: z.string().min(1).max(120),
-        state: z.string().length(2),
-        complement: z.string().max(120).optional(),
-      }),
-    })
-    .nullable()
-    .default(null),
+  // Os mesmos limites do `POST /payments` e `POST /subscriptions` (Core, `FamilyOrderPayerSchema`):
+  // dado que o Payments recusaria para aqui, antes de reservar crédito ou gravar o pedido.
+  payer: FamilyOrderPayerSchema.nullable().default(null),
   oneTimeMethod: z
     .discriminatedUnion('kind', [
       z.strictObject({ kind: z.literal('pix') }),
-      card.extend({ kind: z.literal('card') }),
+      FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
     ])
     .nullable()
     .default(null),
-  recurringCard: card.nullable().default(null),
+  recurringCard: FamilyOrderCardSchema.nullable().default(null),
 })
 export type CreateFamilyOrderInput = z.input<typeof CreateFamilyOrderInputSchema>
 type ParsedOrderInput = z.output<typeof CreateFamilyOrderInputSchema>
@@ -175,7 +151,7 @@ export type FamilyOrderView = Readonly<{
   }>[]
   charges: readonly Readonly<{
     kind: 'subscription' | 'one_time'
-    state: string
+    state: FamilyOrderChargeState
     amountCents: number
     /** Para o BFF buscar o PIX da cobrança no Payments. */
     paymentId: string | null
@@ -1146,6 +1122,21 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         },
         input.accountId,
       )
+    },
+
+    /**
+     * O instante do aceite já gravado para esta chave (`null` = pedido ainda não existe). A porta
+     * da conta carimba o relógio do servidor no aceite; repetir a mesma chave precisa do MESMO
+     * instante, senão o pedido repetido pareceria outro (o hash do pedido inclui o aceite).
+     */
+    async acceptedAt(accountId: string, idempotencyKey: string): Promise<string | null> {
+      const known = await deps.store.findByIdempotency(accountId, idempotencyKey)
+      if (!known) return null
+      const read = readOrderSnapshot(known)
+      const acceptedAt = read.ok ? read.snapshot.components[0]?.sourceOffer.acceptedAt : undefined
+      if (!acceptedAt)
+        throw new FamilyOrderConflictError('Este pedido está com a equipe para conferência.')
+      return acceptedAt
     },
 
     async status(accountId: string, orderId: string): Promise<FamilyOrderView> {
