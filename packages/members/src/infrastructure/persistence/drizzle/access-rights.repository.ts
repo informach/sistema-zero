@@ -1,4 +1,8 @@
-import { AccessDecisionSchema, AccessGrantSchema } from '@sistemazero/core/access-rights'
+import {
+  AccessDecisionSchema,
+  AccessGrantSchema,
+  resourcesCovering,
+} from '@sistemazero/core/access-rights'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
@@ -122,7 +126,11 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
       )
       .where(
         and(
-          sql`${accessGrants.resource} = ${JSON.stringify(selection.resource)}::jsonb`,
+          or(
+            ...resourcesCovering(selection.resource).map(
+              (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
+            ),
+          ),
           or(
             and(
               eq(accessGrants.beneficiaryKind, 'profile'),

@@ -38,6 +38,7 @@ import {
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { familyPricingRoutes } from '../../src/interfaces/http/routes/family-pricing.routes'
 import {
+  autonomyLibrary,
   draftsWithExampleLibraries,
   fixtureLibraryDirectory,
   libraryCode,
@@ -148,7 +149,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       .sql`truncate catalog.family_catalog_preparations, catalog.products, catalog.offers, catalog.family_price_revisions, catalog.family_price_heads, catalog.family_price_publications, catalog.family_pricing_quotes, catalog.family_price_approvals cascade`
   })
 
-  async function draftOffer(code = 'familia-completa-12-meses-v1') {
+  async function draftOffer(code = 'familia-completa-12-meses-v2') {
     const draft = draftsWithExampleLibraries({
       scheduleIdForCode: () => randomUUID(),
       version: 1,
@@ -262,7 +263,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(await repository.createDraft(item.command, new Date(now.getTime() + 1_000))).toEqual(
       item.revision,
     )
-    expect(item.revision.draft.schedule.bands[0]?.unitPriceCents).toBe(97000)
+    expect(item.revision.draft.schedule.bands[0]?.unitPriceCents).toBe(319000)
     expect(
       (await current().db.select().from(offers).where(eq(offers.id, item.offerId)))[0]?.priceCents,
     ).toBe(1)
@@ -278,7 +279,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
 
   test('publicação exige aceites reais de preço e entrega, ativos, da oferta e da mesma fonte', async () => {
     const item = await draftOffer()
-    const other = await draftOffer('familia-completa-mensal-v1')
+    const other = await draftOffer('familia-completa-mensal-v2')
     const valid = await approvals(item.revision.id)
     const attempt = (refs: Partial<typeof valid>) =>
       failureMessage(() =>
@@ -339,7 +340,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('aceite dado para uma revisão não autoriza revisão posterior da mesma oferta', async () => {
-    const item = await active('familia-completa-mensal-v1')
+    const item = await active('familia-completa-mensal-v2')
     const oldRefs = await approvals(item.revision.id)
     const next = await repository.createDraft(
       {
@@ -419,7 +420,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const row = (await current().db.select().from(offers).where(eq(offers.id, item.offerId)))[0]
     expect(row).toMatchObject({
       status: 'draft',
-      priceCents: 97000,
+      priceCents: 319000,
       pricingMode: 'one_time',
       billingIntervalMonths: null,
       accessMode: 'fixed',
@@ -436,7 +437,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const item = await active()
     const command = selection(item.offerId)
     const quote = await repository.quote(command, now)
-    expect(quote.snapshot.saleTotalCents).toBe(97000)
+    expect(quote.snapshot.saleTotalCents).toBe(319000)
     expect(item.revision.draft.benefits.familyProfileCapacity).toBe(2)
     expect(item.revision.draft.benefits.game).toBe(true)
     expect(quote.components[0]).toMatchObject({
@@ -471,8 +472,8 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('fontes mensal, extra e biblioteca conservam centavos e unidades distintas', async () => {
-    const base = await active('familia-completa-mensal-v1')
-    const extra = await active('perfil-extra-1-meses-v1')
+    const base = await active('familia-completa-mensal-v2')
+    const extra = await active('perfil-extra-mensal-v2')
     const library = await active(libraryCode(schoolLibrary, '12-meses'))
     const command = {
       quoteId: randomUUID(),
@@ -480,12 +481,22 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       items: [
         { offerId: base.offerId, quantity: 1 },
         { offerId: extra.offerId, quantity: 2 },
-        { offerId: library.offerId, quantity: 2 },
       ],
       coverage: noCoverage,
     }
     const quote = await repository.quote(command, now)
-    expect(quote.snapshot.saleTotalCents).toBe(9700 + 2 * 3990 + 2 * 19900)
+    expect(quote.snapshot.saleTotalCents).toBe(29700 + 2 * 4990)
+    // Biblioteca avulsa é para quem não assina: a assinatura já inclui todas.
+    const standalone = await repository.quote(
+      {
+        quoteId: randomUUID(),
+        checkoutContextId: randomUUID(),
+        items: [{ offerId: library.offerId, quantity: 2 }],
+        coverage: { ...noCoverage, admittedProfiles: 4 },
+      },
+      now,
+    )
+    expect(standalone.snapshot.saleTotalCents).toBe(2 * 19900)
     expect(quote.snapshot.lines.reduce((sum, line) => sum + line.newMoneyCents, 0)).toBe(
       quote.snapshot.newMoneyChargedCents,
     )
@@ -497,7 +508,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       libraryProfileCapacity: 0,
     })
     expect(
-      quote.components.find((component) => component.offerId === library.offerId)?.benefits,
+      standalone.components.find((component) => component.offerId === library.offerId)?.benefits,
     ).toMatchObject({
       familyProfileCapacity: 0,
       additionalProfileCapacity: 0,
@@ -530,7 +541,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('borda de validade é exclusiva e retry não aumenta a vigência', async () => {
-    const item = await active('familia-completa-mensal-v1')
+    const item = await active('familia-completa-mensal-v2')
     const command = selection(item.offerId)
     const quote = await repository.quote(command, now)
     const end = new Date(quote.snapshot.expiresAt)
@@ -557,7 +568,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('escopo de checkout errado não lê/consome cotação nem troca seus componentes', async () => {
-    const item = await active('familia-completa-mensal-v1')
+    const item = await active('familia-completa-mensal-v2')
     const command = selection(item.offerId)
     await repository.quote(command, now)
     expect(
@@ -576,7 +587,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('nova revisão não altera cotação anterior nem os termos aceitos pelo pedido', async () => {
-    const item = await active('familia-completa-mensal-v1')
+    const item = await active('familia-completa-mensal-v2')
     const original = await repository.quote(selection(item.offerId), now)
     const oldRevision = original.components[0]
     if (!oldRevision) throw new Error('Componente ausente.')
@@ -621,12 +632,12 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('oferta com preço divergente ou sem qualificação publicada não é cobrada', async () => {
-    const item = await active('arquipelago-mensal-v1')
+    const item = await active(libraryCode(schoolLibrary, 'mensal'))
     await current().db.update(offers).set({ priceCents: 2 }).where(eq(offers.id, item.offerId))
     expect(await failureMessage(() => repository.quote(selection(item.offerId), now))).toContain(
       'diverge',
     )
-    const draft = await draftOffer('arquipelago-12-meses-v1')
+    const draft = await draftOffer(libraryCode(autonomyLibrary, '12-meses'))
     await current().db.update(offers).set({ status: 'active' }).where(eq(offers.id, draft.offerId))
     expect(await failureMessage(() => repository.quote(selection(draft.offerId), now))).toContain(
       'sem preço publicado',
@@ -634,7 +645,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('retirar revisão impede novos claims, mas preserva o pedido já reservado e seu retry', async () => {
-    const item = await active('ferramentas-livres-mensal-v1')
+    const item = await active(libraryCode(autonomyLibrary, 'mensal'))
     const quote = await repository.quote(selection(item.offerId), now)
     const second = await repository.quote(selection(item.offerId), now)
     const claim = {
@@ -699,7 +710,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
         slug: `legacy-offer-${legacyId}`,
         name: 'Comunidade anual (assinatura antiga)',
         status: 'active',
-        priceCents: 97000,
+        priceCents: 319000,
         pricingMode: 'subscription',
         billingIntervalMonths: 12,
         accessMode: 'billing_cycle',
@@ -724,7 +735,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
             revisionId: randomUUID(),
             offerId: legacyId,
             expectedPreviousRevision: 0,
-            sourceCode: 'familia-completa-12-meses-v1',
+            sourceCode: 'familia-completa-12-meses-v2',
             actorUserId: randomUUID(),
             terms,
             guaranteeDays: 7,
@@ -739,7 +750,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       billingIntervalMonths: 12,
       content: null,
     })
-    const annual = await active('familia-completa-12-meses-v1')
+    const annual = await active('familia-completa-12-meses-v2')
     const [component] = (await repository.quote(selection(annual.offerId), now)).components
     expect(component).toMatchObject({
       pricingMode: 'one_time',
@@ -751,15 +762,19 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('reserva reconfere a cobertura medida agora: plano já entregue recusa outro plano', async () => {
-    const monthly = await active('familia-completa-mensal-v1')
-    const annual = await active('familia-completa-12-meses-v1')
+    const monthly = await active('familia-completa-mensal-v2')
+    const annual = await active('familia-completa-12-meses-v2')
     const first = selection(monthly.offerId)
     const second = selection(annual.offerId)
     await repository.quote(first, now)
     await repository.quote(second, now)
     const paidPlan = {
       ...noCoverage,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: true,
+      },
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
@@ -794,7 +809,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('repetir a cotação com cobertura medida de novo devolve a original', async () => {
-    const item = await active('familia-completa-mensal-v1')
+    const item = await active('familia-completa-mensal-v2')
     const command = selection(item.offerId)
     const original = await repository.quote(command, now)
     const later = new Date(now.getTime() + 5_000)
@@ -811,26 +826,32 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     ).toContain('outra seleção')
   })
 
-  test('cenário 3 no banco: plano direto vigente não recompra jogo nem criação livre', async () => {
-    const game = await active('arquipelago-mensal-v1')
-    const tools = await active('ferramentas-livres-12-meses-v1')
+  test('cenário 3 no banco: assinatura vigente não recompra biblioteca avulsa', async () => {
+    const school = await active(libraryCode(schoolLibrary, 'mensal'))
+    const autonomy = await active(libraryCode(autonomyLibrary, '12-meses'))
     const withDirect = {
       ...noCoverage,
-      activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: true,
+      },
       admittedProfiles: 2,
       gameCoveredProfiles: 2,
       freeToolsCoveredProfiles: 2,
     }
-    for (const offerId of [game.offerId, tools.offerId]) {
+    for (const offerId of [school.offerId, autonomy.offerId]) {
       const command = { ...selection(offerId), coverage: withDirect }
-      expect(await failureMessage(() => repository.quote(command, now))).toContain('incluíd')
+      expect(await failureMessage(() => repository.quote(command, now))).toBe(
+        'Incluído na sua assinatura.',
+      )
       const [row] = await current()
         .db.select({ id: familyPricingQuotes.id })
         .from(familyPricingQuotes)
         .where(eq(familyPricingQuotes.id, command.quoteId))
       expect(row).toBeUndefined()
     }
-    const base = await active('familia-completa-mensal-v1')
+    const base = await active('familia-completa-mensal-v2')
     expect(
       await failureMessage(() =>
         repository.quote(
@@ -838,13 +859,13 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
             ...selection(base.offerId),
             items: [
               { offerId: base.offerId, quantity: 1 },
-              { offerId: game.offerId, quantity: 1 },
+              { offerId: school.offerId, quantity: 1 },
             ],
           },
           now,
         ),
       ),
-    ).toContain('incluído no plano')
+    ).toBe('Incluído na sua assinatura.')
   })
 
   test('checkout e manifesto legados recusam o modelo novo, evitando entrega/cobrança errada', async () => {
@@ -875,7 +896,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('um pedido não aceita duas cotações com preços e periodicidades diferentes', async () => {
-    const monthly = await active('familia-completa-mensal-v1')
+    const monthly = await active('familia-completa-mensal-v2')
     const annual = await active()
     const checkoutContextId = randomUUID(),
       orderId = randomUUID()
@@ -1034,7 +1055,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   })
 
   test('leitura administrativa mostra head, histórico, aceites e cotações sem dados de pedido', async () => {
-    const item = await active('familia-completa-mensal-v1')
+    const item = await active('familia-completa-mensal-v2')
     await repository.quote(selection(item.offerId), now)
     const claimed = selection(item.offerId)
     await repository.quote(claimed, now)
@@ -1056,13 +1077,13 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const state = await repository.state(new Date(now.getTime() + 60_000))
     const offer = state.offers.find((entry) => entry.offerId === item.offerId)
     expect(offer).toMatchObject({
-      code: 'familia-completa-mensal-v1',
+      code: 'familia-completa-mensal-v2',
       offerStatus: 'active',
-      offerPriceCents: 9700,
+      offerPriceCents: 29700,
       latestRevision: 1,
       head: { revisionId: item.revision.id, revision: 1, state: 'withdrawn' },
     })
-    expect(offer?.revisions[0]).toMatchObject({ priceCents: 9700, termsVersion: terms.version })
+    expect(offer?.revisions[0]).toMatchObject({ priceCents: 29700, termsVersion: terms.version })
     expect(offer?.publications.map((entry) => entry.kind)).toEqual(['withdraw', 'publish'])
     expect(offer?.publications[0]?.reason).toBe('Revisão de termos.')
     expect(
@@ -1155,7 +1176,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     ).toBe(403)
     const response = await app.handle(request(path, command, headers))
     expect(response.status).toBe(200)
-    expect(await response.json()).toMatchObject({ snapshot: { saleTotalCents: 97000 } })
+    expect(await response.json()).toMatchObject({ snapshot: { saleTotalCents: 319000 } })
     const accepted = await app.handle(
       request(
         `${path}/${command.quoteId}/claim`,
@@ -1169,7 +1190,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     )
     expect(accepted.status).toBe(200)
     expect(await accepted.json()).toMatchObject({
-      quote: { snapshot: { id: command.quoteId, saleTotalCents: 97000 } },
+      quote: { snapshot: { id: command.quoteId, saleTotalCents: 319000 } },
     })
   })
 
@@ -1197,7 +1218,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           code: 'invalid-active-family',
           slug: 'invalid-active-family',
           name: 'Inválida',
-          priceCents: 9700,
+          priceCents: 29700,
           status: 'active',
           content: { commerceModel: 'family_v2' },
         }),
@@ -1278,15 +1299,15 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     }
   }
 
-  test('preparação concorrente cria quatro produtos e nove ofertas gerais em rascunho, sem preço publicado', async () => {
+  test('preparação concorrente cria dois produtos e quatro ofertas gerais em rascunho, sem preço publicado', async () => {
     const command = preparationCommand()
     const [left, right] = await Promise.all([
       repository.prepareCatalog(command, now),
       repository.prepareCatalog(command, now),
     ])
     expect(right).toEqual(left)
-    expect(left.products).toHaveLength(4)
-    expect(left.offers).toHaveLength(9)
+    expect(left.products).toHaveLength(2)
+    expect(left.offers).toHaveLength(4)
     expect(left.products.every((item) => item.created)).toBe(true)
     expect(left.offers.every((item) => item.created)).toBe(true)
     const productRows = await current().db.select().from(products)
@@ -1303,9 +1324,9 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     ).toBe(true)
     expect(await current().db.select().from(familyPriceHeads)).toHaveLength(0)
     expect(await current().db.select().from(familyPriceRevisions)).toHaveLength(0)
-    const annual = offerRows.find((row) => row.code === 'familia-completa-12-meses-v1')
+    const annual = offerRows.find((row) => row.code === 'familia-completa-12-meses-v2')
     expect(annual).toMatchObject({
-      priceCents: 97000,
+      priceCents: 319000,
       pricingMode: 'one_time',
       billingIntervalMonths: null,
       accessMode: 'fixed',
@@ -1333,7 +1354,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(
       (await current().db.select().from(offers).where(eq(offers.id, offerId)))[0],
     ).toMatchObject({ priceCents: 12345, status: 'paused' })
-    expect(await current().db.select().from(offers)).toHaveLength(9)
+    expect(await current().db.select().from(offers)).toHaveLength(4)
   })
 
   test('colisão tardia desfaz todos os cadastros novos e conserva a oferta alheia', async () => {
@@ -1392,7 +1413,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     const source = FamilyCatalogSourceViewSchema.parse(await response.json())
-    expect(source.offers).toHaveLength(9)
+    expect(source.offers).toHaveLength(4)
     expect(source.approvalState).toBe('hypothesis')
     const body = { operationId: randomUUID(), expectedSourceSha256: source.sourceSha256 }
     const prepared = await app.handle(
@@ -1422,9 +1443,9 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
         await current()
           .db.select()
           .from(offers)
-          .where(eq(offers.code, 'familia-completa-12-meses-v1'))
+          .where(eq(offers.code, 'familia-completa-12-meses-v2'))
       )[0]?.priceCents,
-    ).toBe(97000)
+    ).toBe(319000)
   })
   test('escopo da cotação lê só as bibliotecas persistidas no contexto, sem claim ou expiração artificial do replay', async () => {
     const library = await active(libraryCode(schoolLibrary, '12-meses')),

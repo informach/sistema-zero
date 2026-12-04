@@ -335,6 +335,7 @@ describe('P1-05: pedido com componentes independentes', () => {
       game: false,
       library: null,
       includesNewLibraryPublications: false,
+      digitalCatalog: false,
     } as const
     const plan = { ...none, familyProfileCapacity: 2, journey: true, freeTools: true, game: true }
     expect(
@@ -388,5 +389,17 @@ describe('P1-05: pedido com componentes independentes', () => {
     expect(() =>
       benefitDelivery({ benefits: none, quantity: 1, libraryId: null, parentComponentId: null }),
     ).toThrow(BenefitDeliveryError)
+    const familyPackage = { ...plan, globalCommunity: true, digitalCatalog: true }
+    expect(
+      benefitDelivery({
+        benefits: familyPackage,
+        quantity: 1,
+        libraryId: null,
+        parentComponentId: null,
+      }),
+    ).toMatchObject({
+      resources: expect.arrayContaining([{ kind: 'digital_catalog', audience: 'family' }]),
+      profileCapacity: 2,
+    })
   })
 })

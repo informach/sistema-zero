@@ -31,6 +31,7 @@ const NONE = {
   game: false,
   library: null,
   includesNewLibraryPublications: false,
+  digitalCatalog: false,
 } as const
 
 /** O que a bolsa cobre, no mesmo vocabulário das ofertas. Perfil extra e oficina ficam de fora. */

@@ -2,7 +2,17 @@ import {
   FAMILY_COVERAGE_CLOCK_SKEW_SECONDS,
   type FamilyQuoteCoverage,
 } from '@sistemazero/core/family-commerce'
-import type { FamilyDraftOffer } from './pricing-table'
+import { type FamilyDraftOffer, familyPricingSource } from './pricing-table'
+
+/** Recusa de compra redundante, igual em catálogo, funil e Conta (proposta Família). */
+export const FAMILY_INCLUDED_IN_SUBSCRIPTION = 'Incluído na sua assinatura.'
+
+let maxExtraProfiles: number | undefined
+/** Teto de crianças extras por família, da fonte comercial (proposta: até 3). */
+function extraProfileLimit() {
+  maxExtraProfiles ??= familyPricingSource().prices.extra_profile.max_per_family
+  return maxExtraProfiles
+}
 
 export type EligibilityItem = Readonly<{ draft: FamilyDraftOffer; quantity: number }>
 type Term = FamilyDraftOffer['accessPolicy']
@@ -66,6 +76,8 @@ export function familyQuoteIneligibility(
     (sum, item) => sum + item.draft.benefits.additionalProfileCapacity * item.quantity,
     0,
   )
+  if (cartExtras > extraProfileLimit())
+    return `A assinatura aceita até ${extraProfileLimit()} crianças extras.`
   const profiles =
     Math.max(coverage.admittedProfiles, base?.benefits.familyProfileCapacity ?? 0) + cartExtras
   const requested = new Map<
@@ -79,6 +91,9 @@ export function familyQuoteIneligibility(
       return 'O Arquipélago Vagalume já está incluído no plano da família.'
     if (resource.key === 'free_tools' && (base?.benefits.freeTools || plan?.includesFreeTools))
       return 'A criação livre já está incluída no plano da família.'
+    // O pacote familiar já inclui todas as bibliotecas: assinante não compra de novo.
+    if (draft.benefits.library && (base?.benefits.digitalCatalog || plan?.includesDigitalCatalog))
+      return FAMILY_INCLUDED_IN_SUBSCRIPTION
     if (
       draft.benefits.library &&
       !coverage.libraries.some((entry) => entry.library === draft.benefits.library)

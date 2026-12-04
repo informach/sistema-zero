@@ -421,6 +421,7 @@ export function benefitDelivery(
   if (benefits.journey) resources.push({ kind: 'journey', audience: 'kids' })
   if (benefits.freeTools) for (const tool of FREE_TOOLS) resources.push({ kind: 'free_tool', tool })
   if (benefits.game) resources.push({ kind: 'arquipelago', worldRef: 'vagalume' })
+  if (benefits.digitalCatalog) resources.push({ kind: 'digital_catalog', audience: 'family' })
   if (resources.length === 0)
     throw new BenefitDeliveryError('Componente sem recurso de acesso para entregar.')
   return {

@@ -140,7 +140,7 @@ describe.skipIf(!configured)('gestão de bibliotecas e preços sem truncamento S
         },
         now,
       )
-    const offer = receipt.offers.find((row) => row.code === 'familia-completa-mensal-v1')
+    const offer = receipt.offers.find((row) => row.code === 'familia-completa-mensal-v2')
     if (!offer) throw new Error('Oferta base ausente.')
     const command = {
       revisionId: randomUUID(),

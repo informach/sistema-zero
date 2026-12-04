@@ -104,7 +104,7 @@ test('cobertura mantém plano sem perfil alocado e não transforma erro ou outro
     familyId = randomUUID()
   const coverage = {
     asOf: at,
-    activeFamilyPlan: { includesGame: true, includesFreeTools: true },
+    activeFamilyPlan: { includesGame: true, includesFreeTools: true, includesDigitalCatalog: true },
     admittedProfiles: 0,
     gameCoveredProfiles: 0,
     freeToolsCoveredProfiles: 0,

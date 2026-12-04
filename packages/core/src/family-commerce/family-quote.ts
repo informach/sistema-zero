@@ -57,7 +57,12 @@ export const FamilyQuoteCoverageSchema = z
     asOf: InstantSchema,
     /** Plano familiar vigente (direto, parceria ou legado) e o que ele já inclui. */
     activeFamilyPlan: z
-      .strictObject({ includesGame: z.boolean(), includesFreeTools: z.boolean() })
+      .strictObject({
+        includesGame: z.boolean(),
+        includesFreeTools: z.boolean(),
+        /** O plano vigente já cobre todos os cursos e bibliotecas da família. */
+        includesDigitalCatalog: z.boolean(),
+      })
       .readonly()
       .nullable(),
     admittedProfiles: profileCount,

@@ -151,6 +151,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-09: probe das bolsas próprias', (
                 game: false,
                 library: null,
                 includesNewLibraryPublications: false,
+                digitalCatalog: false,
               },
               libraryId: null,
               periodMonths: 6,

@@ -101,6 +101,7 @@ describe.skipIf(!configuredUrl)('P1-09/P1-03: bolsas e acesso com Auth e Members
               game: true,
               library: null,
               includesNewLibraryPublications: false,
+              digitalCatalog: false,
             },
             libraryId: null,
             periodMonths: 1,

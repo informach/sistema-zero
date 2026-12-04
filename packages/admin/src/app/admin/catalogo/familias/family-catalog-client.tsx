@@ -35,14 +35,16 @@ import { FamilyLibraryPrices } from './family-library-prices'
 import { FamilyPriceRevisions } from './family-price-revisions'
 
 function coverage(benefits: FamilyOfferBenefits): string {
+  if (benefits.familyProfileCapacity && benefits.digitalCatalog)
+    return `Dois adultos e até ${benefits.familyProfileCapacity} crianças. Todo o catálogo digital publicado durante a vigência: cursos, bibliotecas, Jornada, ferramentas, Arquipélago, comunidade, Clube e Mural. Oficinas à parte.`
   if (benefits.familyProfileCapacity)
     return `Até ${benefits.familyProfileCapacity} perfis. Jornada, criação livre, Clube/Mural e Arquipélago incluídos. Bibliotecas e oficinas à parte.`
   if (benefits.additionalProfileCapacity)
-    return 'Um perfil a mais no plano familiar, com o mesmo calendário. Não amplia bibliotecas.'
+    return 'Uma criança a mais na assinatura, com a mesma periodicidade e o mesmo término.'
   if (benefits.libraryProfileCapacity)
-    return `Até ${benefits.libraryProfileCapacity} perfis por licença. Acervo completo e novas atividades durante a vigência, com ferramentas nas atividades.`
-  if (benefits.game) return 'Acesso ao Arquipélago por perfil. Já incluído na Família completa.'
-  return 'Ferramentas fora das aulas, por perfil. Já incluídas na Família completa.'
+    return `Avulsa, para quem não assina. Até ${benefits.libraryProfileCapacity} perfis por licença. Acervo completo e novas atividades durante a vigência.`
+  if (benefits.game) return 'Acesso ao Arquipélago por perfil.'
+  return 'Ferramentas fora das aulas, por perfil.'
 }
 
 function FamilyCatalog({ audience }: { audience: Platform }) {

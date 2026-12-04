@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Pacote familiar da proposta Família (04/12/2026)
+
+Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS`, versão
+`proposta-2026-12-03-v8`), exportada por `scripts/export-family-pricing.py write|check` para
+`family-pricing.source.json`. A fonte antiga (`docs/plans/...fase-1...`) não é mais lida.
+- **Ofertas gerais (4):** `familia-completa-{mensal,12-meses}-v2` (R$ 297/mês no cartão, R$ 3.190
+  por 12 meses em compra única; 2 crianças, jornada, comunidade, criação livre, jogo e
+  `digitalCatalog: true`) e `perfil-extra-{mensal,12-meses}-v2` (R$ 49,90 / R$ 539, "Criança
+  extra"). Nomes neutros enquanto a marca é decidida: "Assinatura familiar" e "Criança extra".
+  Bibliotecas selecionadas geram `biblioteca-<uuid>-{mensal,12-meses}-v2` (avulsas para quem não
+  assina). Os avulsos de jogo e criação livre não são mais gerados; os códigos `-v1` e
+  documentos antigos continuam legíveis (`FamilyDraftOfferSchema` aceita 6 meses).
+- **Schema da fonte:** `family_package`, `extra_profile` (`max_per_family` 3, termo
+  `co_termed_prorata_by_days`), `standalone_course_credit`, `pause_reminder_days` [30, 60],
+  `grace` (7 dias, tentativas D0/D3/D7), `referral_bonus`, `withdrawal_days` 7. Os blocos
+  institucionais e de oficinas continuam (tabelas preparadas). Sem `cost_assumptions`.
+- **Elegibilidade:** biblioteca avulsa com a assinatura no carrinho ou vigente
+  (`includesDigitalCatalog`) é recusada com `FAMILY_INCLUDED_IN_SUBSCRIPTION`
+  ("Incluído na sua assinatura.", a mesma frase do funil e da Conta). Mais de 3 crianças extras
+  no carrinho: "A assinatura aceita até 3 crianças extras." (teto lido da fonte). As regras de
+  jogo/criação livre avulsos ficam para documento antigo ou avulso futuro "se ofertado".
+  `coverage.activeFamilyPlan` (DTO da rota e Core) exige `includesDigitalCatalog`.
+- **Pro-rata e devolução** são funções puras do Core (`prorateByRemainingDays`,
+  `refundUnusedDays`); a entrada da criança extra numa base vigente ainda é recusada aqui
+  ("mudança de plano") até o fluxo da P1-06 usar essas funções.
+- Provas: os testes de banco desta seção rodaram num Postgres 16 local descartável em 04/12/2026
+  (`FAMILY_PRICING_TEST_DATABASE_URL`, 57 casos). "cotação que expira enquanto aguarda trava" é
+  sensível a carga quando roda junto das outras suítes; isolado passa.
+
 ## Fonte comercial selecionada de bibliotecas (02/12/2026)
 
 `MembersLibraryDirectoryHttpClient` consulta somente o endpoint privado
@@ -11,7 +40,7 @@ Os 2s começam antes do RPC e não renascem na resposta; o getter privado `deadl
 prazo para orçamento de SQL. O repositório recebe o diretório obrigatoriamente na composição.
 Não criar variáveis remotas nem dar fallback para token do Catalog ou assunto fixo.
 
-O catálogo base gera 9 ofertas gerais. `POST /catalog/admin/family-prices/source/library`
+O catálogo base gera 4 ofertas gerais (pacote familiar e criança extra). `POST /catalog/admin/family-prices/source/library`
 seleciona um UUID publicado e projeta 2 condições familiares (mensal/12 meses), com identidade
 própria do Members; não é inventário global nem concessão. `prepare` recebe opcionalmente
 `librarySelection:{libraryId,expectedFingerprint}` e cria 1 produto/2 ofertas draft, SKU/códigos
@@ -61,7 +90,7 @@ Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas 
   origem; o runtime lê `family-pricing.source.json` validado por `FamilyPricingSourceSchema`, que
   agora valida TODA a configuração comercial (família, parceria, instituições, oficinas). Custos
   (`cost_assumptions`) ficam fora do read-model. Sem Python nem import de `docs` em produção.
-- **Ofertas familiares (9 gerais + 2 por biblioteca selecionada):** `pricing-table.ts`. Anual direto = compra única por 12
+- **Ofertas familiares (4 gerais + 2 por biblioteca selecionada, ver o pacote familiar acima):** `pricing-table.ts`. Anual direto = compra única por 12
   meses (pix/cartão, sem renovação automática); mensal = assinatura no cartão. Avatar e quarto
   não têm SKU. Simulação (`simulateFamilyPriceDrafts`) nunca vira revisão publicável.
 - **Tabelas preparadas** (`prepared-schedules.ts`, rota `GET .../family-prices/prepared`):
@@ -108,7 +137,7 @@ Contratos em `@sistemazero/core/family-commerce` (cotação, cobertura, tabelas 
   aceites, contagem de cotações, sem dados de pedido) e a seção "Revisões de preço" em
   `/admin/catalogo/familias`: criar, descartar rascunho, registrar aceites e publicar, retirar,
   revogar aceite. Rascunho de outra versão da fonte não pode ser publicado.
-- **Seed:** `db:seed plan|status|apply` inclui `family` (inspeção das9ofertas gerais contra a fonte:
+- **Seed:** `db:seed plan|status|apply` inclui `family` (inspeção das4ofertas gerais contra a fonte:
   ausente/preparada/bloqueada, preço e head). O seed NUNCA cria nem altera ofertas familiares; a
   preparação é `POST .../family-prices/prepare` (Admin), com recibo.
 - **Entrega:** ofertas `family_v2` não usam `FulfillmentSpec`; o manifesto e a cotação legados

@@ -49,6 +49,39 @@ export const FamilyPricingSourceSchema = z.strictObject({
     status: z.string().min(1),
     currency: z.literal('BRL'),
     native_profile_resources: z.array(z.enum(['avatar', 'personal_room'])).min(1),
+    family_package: z.strictObject({
+      monthly_cents: CentsSchema,
+      annual_cents: CentsSchema,
+      adults: positive,
+      profiles: positive,
+      digital_catalog: z.literal('all_published_during_term'),
+      libraries_included: z.literal(true),
+      free_tools_included: z.literal(true),
+      arquipelago_included: z.literal(true),
+      workshops_included: z.literal(false),
+      annual_renewal: z.literal('new_acceptance'),
+      annual_notice_days: z.array(positive).min(1),
+    }),
+    extra_profile: z.strictObject({
+      monthly_cents: CentsSchema,
+      annual_cents: CentsSchema,
+      max_per_family: positive,
+      term: z.literal('co_termed_prorata_by_days'),
+    }),
+    standalone_course_credit: z.strictObject({
+      eligible: z.literal('one_standalone_course'),
+      cap: z.literal('first_base_before_extras'),
+      single_use: z.literal(true),
+    }),
+    pause_reminder_days: z.array(positive).min(1),
+    grace: z.strictObject({ days: positive, retry_days: z.array(nonNegative).min(1) }),
+    referral_bonus: z.strictObject({
+      monthly_cents: CentsSchema,
+      annual_cents: CentsSchema,
+      scaling: z.literal('eligible_paid_over_list_price_capped'),
+    }),
+    withdrawal_days: positive,
+    // Blocos institucionais e de oficinas preservados para a etapa Escola; não vendem à família.
     educational_base: z.strictObject({
       journey: z.literal('all_published_kids'),
       tools: z.literal('within_lesson'),
@@ -57,14 +90,6 @@ export const FamilyPricingSourceSchema = z.strictObject({
       free_tools_included: z.literal(false),
       game_included: z.literal(false),
       workshops_included: z.literal(false),
-    }),
-    family_complete: z.strictObject({
-      monthly_cents: CentsSchema,
-      annual_cents: CentsSchema,
-      profiles: positive,
-      arquipelago_included: z.literal(true),
-      free_tools_included: z.literal(true),
-      libraries_included: z.literal(false),
     }),
     partner_family_tiers: z
       .array(
@@ -89,11 +114,6 @@ export const FamilyPricingSourceSchema = z.strictObject({
       calculation: z.literal('graduated'),
       marginal_blocks: z.array(seatBlock).min(1),
     }),
-    extra_profile: z.strictObject({
-      monthly_cents: CentsSchema,
-      six_month_cents: CentsSchema,
-      annual_cents: CentsSchema,
-    }),
     library: z.strictObject({
       family_monthly_cents: CentsSchema,
       family_annual_cents: CentsSchema,
@@ -104,16 +124,8 @@ export const FamilyPricingSourceSchema = z.strictObject({
       scope: z.literal('all_current_and_new_published_during_term'),
       institution_blocks: z.array(profileBlock).min(1),
     }),
-    free_tools: z.strictObject({
-      monthly_cents_per_profile: CentsSchema,
-      annual_cents_per_profile: CentsSchema,
-      institution_blocks: z.array(profileBlock).min(1),
-    }),
-    arquipelago: z.strictObject({
-      monthly_cents_per_profile: CentsSchema,
-      annual_cents_per_profile: CentsSchema,
-      sponsor_blocks: z.array(profileBlock).min(1),
-    }),
+    free_tools: z.strictObject({ institution_blocks: z.array(profileBlock).min(1) }),
+    arquipelago: z.strictObject({ sponsor_blocks: z.array(profileBlock).min(1) }),
     institution_addon_annual_rule: z.strictObject({
       term_months: z.literal(12),
       monthly_total_multiplier: positive,
@@ -316,12 +328,13 @@ function draftsFromParameters(
     game: false,
     library: null,
     includesNewLibraryPublications: false,
+    digitalCatalog: false,
   }
   const drafts: FamilyDraftOffer[] = []
   function add(
     code: string,
     cents: number,
-    months: 1 | 6 | 12,
+    months: 1 | 12,
     unit: PriceSchedule['unit'],
     benefits: FamilyDraftBenefits,
   ) {
@@ -366,14 +379,14 @@ function draftsFromParameters(
       includesNewLibraryPublications: true,
     }
     add(
-      `biblioteca-${library.libraryId}-mensal-v1`,
+      `biblioteca-${library.libraryId}-mensal-v2`,
       prices.library.family_monthly_cents,
       1,
       'library_family_license',
       benefits,
     )
     add(
-      `biblioteca-${library.libraryId}-12-meses-v1`,
+      `biblioteca-${library.libraryId}-12-meses-v2`,
       prices.library.family_annual_cents,
       12,
       'library_family_license',
@@ -383,56 +396,41 @@ function draftsFromParameters(
       throw new Error('Cada tabela comercial exige uma identidade distinta.')
     return Object.freeze(drafts)
   }
-  const complete = {
+  // Pacote familiar (proposta Família): um só produto nas duas portas, com o catálogo digital inteiro.
+  const familyPackage = {
     ...empty,
-    familyProfileCapacity: prices.family_complete.profiles,
+    familyProfileCapacity: prices.family_package.profiles,
     journey: true,
     globalCommunity: true,
     freeTools: true,
     game: true,
+    digitalCatalog: true,
   }
   add(
-    'familia-completa-mensal-v1',
-    prices.family_complete.monthly_cents,
+    'familia-completa-mensal-v2',
+    prices.family_package.monthly_cents,
     1,
     'family_contract',
-    complete,
+    familyPackage,
   )
   add(
-    'familia-completa-12-meses-v1',
-    prices.family_complete.annual_cents,
+    'familia-completa-12-meses-v2',
+    prices.family_package.annual_cents,
     12,
     'family_contract',
-    complete,
+    familyPackage,
   )
-  for (const [months, cents] of [
-    [1, prices.extra_profile.monthly_cents],
-    [6, prices.extra_profile.six_month_cents],
-    [12, prices.extra_profile.annual_cents],
-  ] as const)
-    add(`perfil-extra-${months}-meses-v1`, cents, months, 'additional_profile', {
-      ...empty,
-      additionalProfileCapacity: 1,
-    })
-  for (const [kind, monthly, annual, unit, benefits] of [
-    [
-      'arquipelago',
-      prices.arquipelago.monthly_cents_per_profile,
-      prices.arquipelago.annual_cents_per_profile,
-      'game_profile',
-      { ...empty, game: true },
-    ],
-    [
-      'ferramentas-livres',
-      prices.free_tools.monthly_cents_per_profile,
-      prices.free_tools.annual_cents_per_profile,
-      'free_tool_profile',
-      { ...empty, freeTools: true },
-    ],
-  ] as const) {
-    add(`${kind}-mensal-v1`, monthly, 1, unit, benefits)
-    add(`${kind}-12-meses-v1`, annual, 12, unit, benefits)
-  }
+  // A criança extra acompanha a periodicidade e o término da base; a fração por dias restantes
+  // é calculada na entrada em base existente (`prorateByRemainingDays`).
+  const extra = { ...empty, additionalProfileCapacity: 1 }
+  add('perfil-extra-mensal-v2', prices.extra_profile.monthly_cents, 1, 'additional_profile', extra)
+  add(
+    'perfil-extra-12-meses-v2',
+    prices.extra_profile.annual_cents,
+    12,
+    'additional_profile',
+    extra,
+  )
   if (new Set(drafts.map((draft) => draft.schedule.id)).size !== drafts.length)
     throw new Error('Cada tabela comercial exige uma identidade distinta.')
   return Object.freeze(drafts)

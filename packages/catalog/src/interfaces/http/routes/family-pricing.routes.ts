@@ -30,7 +30,11 @@ export function familyPricingRoutes(deps: {
       asOf: t.String({ minLength: 20, maxLength: 40 }),
       activeFamilyPlan: t.Union([
         t.Object(
-          { includesGame: t.Boolean(), includesFreeTools: t.Boolean() },
+          {
+            includesGame: t.Boolean(),
+            includesFreeTools: t.Boolean(),
+            includesDigitalCatalog: t.Boolean(),
+          },
           { additionalProperties: false },
         ),
         t.Null(),

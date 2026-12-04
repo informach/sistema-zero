@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/core
 
+## Catálogo digital da família e proporcionalidade (proposta Família, 04/12/2026)
+
+- `ResourceRef` ganhou `{kind:'digital_catalog', audience:'family'}`: o grant do pacote familiar
+  cobre todo `course` e toda `activity_library` de `catalogAudience: 'family'`, inclusive as
+  publicadas depois da compra. NÃO cobre oficina, biblioteca institucional nem Arquipélago (jogo,
+  jornada e criação livre continuam com grants próprios). A regra é única:
+  `grantResourceCovers(concedido, pedido)`; o SQL usa `resourcesCovering(pedido)` (o próprio
+  recurso e o catálogo). Não comparar grants por JSON em código novo.
+- `FamilyOfferBenefits.digitalCatalog` (padrão false: documento antigo continua válido) só vale no
+  pacote completo (capacidade familiar, comunidade, criação livre e jogo). `benefitDelivery` emite
+  o grant; `FamilyQuoteCoverage.activeFamilyPlan.includesDigitalCatalog` é obrigatório.
+- `family-commerce/proration.ts`: `contractDaysBetween` (dias civis de São Paulo, fim exclusivo),
+  `prorateByRemainingDays` (extra no meio da base: preço de referência × dias restantes ÷ dias do
+  período) e `refundUnusedDays` (pago × dias não usados ÷ dias do período DAQUELE componente,
+  limitado ao saldo não devolvido). Meio para cima, uma vez por componente, em BigInt; devolvem a
+  memória de cálculo. Exemplo da proposta em `tests/family-proration.test.ts`: 53900 com 180/365
+  = 26581; 90/180 desses = 13291.
+
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 `family-membership/family-showcase.ts` (exportado por `@sistemazero/core/family-membership`):

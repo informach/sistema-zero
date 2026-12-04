@@ -23,6 +23,7 @@ const PLAN = {
   game: false,
   library: null,
   includesNewLibraryPublications: false,
+  digitalCatalog: false,
 } as const
 const LIBRARY = {
   ...PLAN,

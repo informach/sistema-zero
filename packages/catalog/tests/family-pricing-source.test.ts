@@ -53,10 +53,10 @@ describe('fonte comercial familiar do catálogo', () => {
     ).toBe(false)
   })
 
-  test('anual direto é avulso, cobre dois perfis e inclui jogo/criação; mensal é assinatura', () => {
+  test('12 meses é avulso, cobre dois perfis e todo o catálogo digital; mensal é assinatura', () => {
     const all = drafts()
-    const annual = all.find((offer) => offer.code === 'familia-completa-12-meses-v1')
-    const monthly = all.find((offer) => offer.code === 'familia-completa-mensal-v1')
+    const annual = all.find((offer) => offer.code === 'familia-completa-12-meses-v2')
+    const monthly = all.find((offer) => offer.code === 'familia-completa-mensal-v2')
     if (!annual || !monthly) throw new Error('Ofertas familiares ausentes.')
     expect(annual.pricingMode).toBe('one_time')
     expect(annual.billingIntervalMonths).toBeNull()
@@ -67,6 +67,8 @@ describe('fonte comercial familiar do catálogo', () => {
       game: true,
       globalCommunity: true,
       freeTools: true,
+      journey: true,
+      digitalCatalog: true,
       library: null,
     })
     expect(
@@ -75,10 +77,11 @@ describe('fonte comercial familiar do catálogo', () => {
         billableQuantity: 1,
         asOf: now,
       }).grossCents,
-    ).toBe(97000)
+    ).toBe(319000)
     expect(monthly.pricingMode).toBe('subscription')
     expect(monthly.billingIntervalMonths).toBe(1)
-    expect(monthly.schedule.bands[0]?.unitPriceCents).toBe(9700)
+    expect(monthly.schedule.bands[0]?.unitPriceCents).toBe(29700)
+    expect(monthly.benefits.digitalCatalog).toBe(true)
   })
 
   test('biblioteca cobre seu acervo dinâmico sem ampliar a capacidade do plano familiar', () => {
@@ -100,19 +103,20 @@ describe('fonte comercial familiar do catálogo', () => {
       expect(library.benefits.game).toBe(false)
       expect(library.benefits.globalCommunity).toBe(false)
       expect(library.benefits.freeTools).toBe(false)
+      expect(library.benefits.digitalCatalog).toBe(false)
     }
   })
 
   test('alterar parâmetro move rascunho e cálculo da mesma tabela sem converter preço antigo', () => {
     const original = drafts()
     const changed = familyPricingSource()
-    changed.prices.family_complete.annual_cents = 123456
+    changed.prices.family_package.annual_cents = 123456
     const updated = simulateFamilyPriceDrafts(changed, {
       scheduleIdForCode: () => randomUUID(),
       version: 2,
       validFrom: now,
     })
-    const annual = updated.find((offer) => offer.code === 'familia-completa-12-meses-v1')
+    const annual = updated.find((offer) => offer.code === 'familia-completa-12-meses-v2')
     if (!annual) throw new Error('Anual ausente.')
     expect(annual.schedule.version).toBe(2)
     expect(annual.approvalState).toBe('simulation')
@@ -127,12 +131,35 @@ describe('fonte comercial familiar do catálogo', () => {
     ).toBe(123456)
     expect(
       original.find((offer) => offer.code === annual.code)?.schedule.bands[0]?.unitPriceCents,
-    ).toBe(97000)
+    ).toBe(319000)
+  })
+
+  test('fonte guarda as regras financeiras da proposta Família', () => {
+    const { prices } = familyPricingSource()
+    expect(prices.family_package).toMatchObject({
+      adults: 2,
+      profiles: 2,
+      annual_renewal: 'new_acceptance',
+      annual_notice_days: [30, 7],
+      workshops_included: false,
+    })
+    expect(prices.extra_profile).toMatchObject({
+      max_per_family: 3,
+      term: 'co_termed_prorata_by_days',
+    })
+    expect(prices.pause_reminder_days).toEqual([30, 60])
+    expect(prices.grace).toEqual({ days: 7, retry_days: [0, 3, 7] })
+    expect(prices.withdrawal_days).toBe(7)
   })
 
   test('rascunhos não publicam hipóteses, preservam extra e recusam identidades repetidas', () => {
     const all = drafts()
-    expect(all).toHaveLength(9)
+    expect(all.map((offer) => offer.code)).toEqual([
+      'familia-completa-mensal-v2',
+      'familia-completa-12-meses-v2',
+      'perfil-extra-mensal-v2',
+      'perfil-extra-12-meses-v2',
+    ])
     expect(
       all.every(
         (offer) => offer.approvalState === 'hypothesis' && offer.publicationState === 'draft',
@@ -142,8 +169,8 @@ describe('fonte comercial familiar do catálogo', () => {
       all
         .filter((offer) => offer.benefits.additionalProfileCapacity === 1)
         .map((offer) => offer.schedule.bands[0]?.unitPriceCents),
-    ).toEqual([3990, 23940, 47880])
-    const annual = all.find((offer) => offer.code === 'familia-completa-12-meses-v1')
+    ).toEqual([4990, 53900])
+    const annual = all.find((offer) => offer.code === 'familia-completa-12-meses-v2')
     if (!annual) throw new Error('Anual ausente.')
     expect(Reflect.set(annual.schedule, 'version', 99)).toBe(false)
     expect(Reflect.set(annual.benefits, 'game', false)).toBe(false)

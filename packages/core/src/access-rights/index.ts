@@ -100,8 +100,45 @@ export const ResourceRefSchema = z.discriminatedUnion('kind', [
     offeringId: IdentityUuidSchema,
   }),
   z.strictObject({ kind: z.literal('arquipelago'), worldRef: z.literal('vagalume') }),
+  /**
+   * Catálogo digital da família (proposta Família, 03/12/2026): todos os cursos e todas as
+   * bibliotecas familiares publicados durante a vigência, inclusive os que entrarem depois da compra.
+   * Oficinas, avulsos de outra família e recursos institucionais ficam de fora.
+   */
+  z.strictObject({ kind: z.literal('digital_catalog'), audience: z.literal('family') }),
 ])
 export type ResourceRef = Readonly<z.infer<typeof ResourceRefSchema>>
+
+/**
+ * Régua única de "esta concessão cobre este recurso": o mesmo recurso, ou o catálogo digital da
+ * família cobrindo um curso ou uma biblioteca familiar. Não decide vigência, ação nem alocação.
+ */
+export function grantResourceCovers(granted: ResourceRef, requested: ResourceRef): boolean {
+  if (granted.kind === 'digital_catalog')
+    return (
+      requested.kind === 'digital_catalog' ||
+      requested.kind === 'course' ||
+      (requested.kind === 'activity_library' && requested.catalogAudience === 'family')
+    )
+  return JSON.stringify(canonicalResource(granted)) === JSON.stringify(canonicalResource(requested))
+}
+
+const FAMILY_DIGITAL_CATALOG: ResourceRef = Object.freeze({
+  kind: 'digital_catalog',
+  audience: 'family',
+})
+
+/** Recursos cujas concessões podem cobrir o pedido (para filtrar a leitura antes da régua). */
+export function resourcesCovering(requested: ResourceRef): readonly ResourceRef[] {
+  return grantResourceCovers(FAMILY_DIGITAL_CATALOG, requested) &&
+    requested.kind !== 'digital_catalog'
+    ? [requested, FAMILY_DIGITAL_CATALOG]
+    : [requested]
+}
+
+function canonicalResource(resource: ResourceRef): readonly [string, unknown][] {
+  return Object.entries(resource).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+}
 
 export const GrantBeneficiarySchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('profile'), profileId: IdentityUuidSchema }),

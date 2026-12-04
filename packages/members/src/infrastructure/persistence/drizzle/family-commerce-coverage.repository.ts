@@ -1,4 +1,4 @@
-import { AccessGrantSchema } from '@sistemazero/core/access-rights'
+import { AccessGrantSchema, grantResourceCovers } from '@sistemazero/core/access-rights'
 import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import {
   FamilyQuoteCoverageSchema,
@@ -234,8 +234,8 @@ export class DrizzleFamilyCommerceCoverageRepository {
         ) => {
           const result = licenseCoverage(
             { profileId, resource, action: 'start' },
-            (evidence.get(profileId) ?? []).filter(
-              (item) => JSON.stringify(item.grant.resource) === JSON.stringify(resource),
+            (evidence.get(profileId) ?? []).filter((item) =>
+              grantResourceCovers(item.grant.resource, resource),
             ),
             now,
           )
@@ -262,6 +262,12 @@ export class DrizzleFamilyCommerceCoverageRepository {
                       grant.resource.kind === 'arquipelago' &&
                       grant.resource.worldRef === 'vagalume' &&
                       grant.actions.includes('start'),
+                  ),
+                ),
+                includesDigitalCatalog: plans.some((group) =>
+                  group.some(
+                    (grant) =>
+                      grant.resource.kind === 'digital_catalog' && grant.actions.includes('start'),
                   ),
                 ),
                 includesFreeTools: plans.some((group) =>

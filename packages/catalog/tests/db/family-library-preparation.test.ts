@@ -249,7 +249,7 @@ describe.skipIf(!configured)('biblioteca aberta: preparação Catalog com fonte 
   test('revisão congela identidade real e exige novo documento após mudança; acervo novo não invalida preço', async () => {
     const f = await fixture(),
       receipt = await f.service.prepareCatalog(f.command),
-      offer = receipt.offers.find((row) => row.code.endsWith('-mensal-v1'))
+      offer = receipt.offers.find((row) => row.code.endsWith('-mensal-v2'))
     if (!offer) throw new Error('Oferta mensal ausente.')
     const command = {
         revisionId: randomUUID(),

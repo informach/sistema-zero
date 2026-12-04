@@ -143,6 +143,7 @@ const benefitsBase = {
   game: false,
   library: null,
   includesNewLibraryPublications: false,
+  digitalCatalog: false,
 } as const
 
 type Item = Readonly<{

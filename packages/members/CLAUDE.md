@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Catálogo digital da assinatura familiar (04/12/2026)
+
+O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
+(`family-benefit-grants.ts`, ações de aprendizagem) em vez de um grant por curso ou biblioteca.
+- `licenseCoverage` (decisão), a continuidade 30/90 (`work-continuity.ts`, que aceita o kind) e a
+  cobertura comercial (`family-commerce-coverage.repository.ts`) casam pela regra do Core
+  `grantResourceCovers`; os filtros SQL (`access-rights.repository.ts` e
+  `native-own-course-reward-license.ts`) buscam `resourcesCovering(recurso)`. ⚠️ Leitor novo de
+  `access_grants.resource` precisa do mesmo `or`, senão a assinatura não abre o curso.
+- `activeFamilyPlan.includesDigitalCatalog` = algum grupo de plano com o grant do catálogo; o plano
+  antigo (só jornada, jogo e ferramentas) responde false.
+- Provado em Postgres 16 local descartável em 04/12/2026 (`ACCESS_RIGHTS_TEST_DATABASE_URL`):
+  biblioteca publicada depois da compra conta como coberta, sem grant próprio.
+
 ## Minha lista (proposta Família 1.8) (04/12/2026)
 
 Marcador PRIVADO de curso do aluno. Guardar NÃO matricula, não concede acesso, não toca progresso e

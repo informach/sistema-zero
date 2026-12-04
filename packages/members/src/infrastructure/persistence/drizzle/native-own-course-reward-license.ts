@@ -1,3 +1,4 @@
+import { resourcesCovering } from '@sistemazero/core/access-rights'
 import { sql } from 'drizzle-orm'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
@@ -19,7 +20,11 @@ export async function assertNativeLiveCourseRewardOn(
   if (context.identity.kind !== 'learner_profile') throw new AccessDeniedError()
   const profileId = context.identity.profileId,
     resource = { kind: 'course' as const, courseId },
-    eligible = sql`g.resource=${JSON.stringify(resource)}::jsonb and
+    covering = sql.join(
+      resourcesCovering(resource).map((item) => sql`${JSON.stringify(item)}::jsonb`),
+      sql`,`,
+    ),
+    eligible = sql`g.resource in (${covering}) and
       ((g.beneficiary_kind='profile' and g.beneficiary_id=${profileId}::uuid) or exists(
         select 1 from members.profile_allocations a where a.source_kind=g.source_kind and a.source_id=g.source_id
           and a.profile_id=${profileId}::uuid and a.state='active'))`

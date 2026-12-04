@@ -78,7 +78,7 @@ staging, como base do Escola. Não recrie telas de instituição aqui.
 
 ## Preços familiares e bibliotecas livres (03/12/2026)
 
-`/admin/catalogo/familias` conserva9ofertas gerais e prepara2condições por biblioteca escolhida.
+`/admin/catalogo/familias` conserva4ofertas gerais ("Assinatura familiar" e "Criança extra", proposta Família) e prepara2condições por biblioteca escolhida.
 `family-library-prices.tsx` pesquisa nomes/slugs publicados pelo Catalog (`libraries/search`),
 percorre páginas e pede `source/library` pelo UUID antes da confirmação. Nome/versão/fingerprint
 vêm do Members; o navegador não classifica assunto, capacidade ou preço. Preparar envia somente
