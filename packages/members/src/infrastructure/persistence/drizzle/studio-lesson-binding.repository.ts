@@ -33,6 +33,7 @@ export async function readStudioLessonBinding(
     .innerJoin(studioLessonBaselines, eq(studioLessonBaselines.id, studioLessonBindings.baselineId))
     .where(
       and(
+        eq(studioLessonBindings.subjectKind, owner.subjectKind),
         eq(studioLessonBindings.userId, owner.userId),
         eq(studioLessonBindings.accountId, owner.accountId),
         eq(studioLessonBindings.blockId, blockId),

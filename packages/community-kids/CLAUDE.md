@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Alcance estático dos módulos críticos (04/12/2026)
+
+`bun run test:reachability` usa `scripts/ci/report-test-reachability.ts` da raiz com o escopo
+Kids. O CI também confere o Família: os quatro críticos parentais transferidos continuam no
+registro do destino, junto de seus testes. Ao mover arquivos, atualizar esse registro sem perder
+o requisito. O relatório mede imports estáticos, não cobertura de linhas ou integração real.
+
 ## A área dos pais foi para o Sistema Zero Família (proposta Família 1.6, 04/12/2026)
 
 A gestão dos filhos (Resumo, crianças, cadastro, página de cada filho, responsáveis, duplas,

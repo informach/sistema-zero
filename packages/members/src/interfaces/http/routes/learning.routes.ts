@@ -22,6 +22,7 @@ import {
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
 import { IdParams } from '../dtos'
@@ -80,6 +81,7 @@ export interface LearningRoutesDeps {
 const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
   accountId: resolveAccountId(headers),
+  subjectKind: resolveLearnerSubjectKind(headers),
   privileged: isPrivilegedActor(headers),
   regularSessionId: headers['x-auth-regular-session-id'],
 })

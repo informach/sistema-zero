@@ -905,8 +905,24 @@ export function buildApp(
   // Dublês de transporte do protocolo de arquivos. Autoridade/origem nativas são provadas no SQL e no probe Auth.
   const protocolOwner = (actor: LearningDeliveryActor) =>
     actor.kind === 'learner_profile'
-      ? { userId: actor.actor.profileId, accountId: actor.actor.userId, privileged: false }
-      : { userId: actor.accountId, accountId: actor.accountId, privileged: false }
+      ? {
+          userId: actor.actor.profileId,
+          accountId: actor.actor.userId,
+          subjectKind: 'learner_profile' as const,
+          privileged: false,
+        }
+      : {
+          userId: actor.accountId,
+          accountId: actor.accountId,
+          subjectKind: 'adult_account' as const,
+          privileged: false,
+        }
+  // Atalho do harness em memória (sem o Auth): o par de ids decide o tipo, como no fake.
+  const legacyOwner = (actor: { userId: string; accountId: string; privileged: boolean }) => ({
+    ...actor,
+    subjectKind:
+      actor.userId === actor.accountId ? ('adult_account' as const) : ('learner_profile' as const),
+  })
   const pintaProtocolFixture = new PintaLessonDeliveryService(
     courses,
     checkAccess,
@@ -1087,11 +1103,12 @@ export function buildApp(
     learning: {
       execution: learningExecution,
       gallery: {
-        prepare: (request, ...args) => gallery.prepare(request.actor, ...args),
+        prepare: (request, ...args) => gallery.prepare(legacyOwner(request.actor), ...args),
         commit: (actor, ...args) => gallery.commit(protocolOwner(actor), ...args),
       },
       pintaDelivery: {
-        prepare: (request, ...args) => pintaProtocolFixture.prepare(request.actor, ...args),
+        prepare: (request, ...args) =>
+          pintaProtocolFixture.prepare(legacyOwner(request.actor), ...args),
         commit: (actor, ...args) => pintaProtocolFixture.commit(protocolOwner(actor), ...args),
       },
       preferences: new LearningPreferencesService(preferencesRepository),

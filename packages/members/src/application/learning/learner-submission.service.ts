@@ -117,10 +117,15 @@ export class LearnerSubmissionService {
       originalCourseId = scope.course.id,
       owner =
         scope.context.kind === 'adult_account'
-          ? { userId: scope.context.accountId, accountId: scope.context.accountId }
+          ? {
+              userId: scope.context.accountId,
+              accountId: scope.context.accountId,
+              subjectKind: 'adult_account' as const,
+            }
           : {
               userId: scope.context.scope.identity.profileId,
               accountId: scope.context.scope.identity.creatorAccountSnapshotId,
+              subjectKind: 'learner_profile' as const,
             },
       document =
         options.pintaDocument &&

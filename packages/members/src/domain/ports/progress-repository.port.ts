@@ -1,3 +1,4 @@
+import type { LessonFactKind } from '../learning/legacy-lesson-fact-kind'
 /**
  * Progresso por aluno: conclusão de aulas (fato leve) + agregações derivadas.
  *
@@ -23,7 +24,14 @@ export interface ProgressRepository {
    * Marca a aula como concluída. Idempotente (ON CONFLICT DO NOTHING);
    * devolve `true` quando a conclusão é NOVA (re-complete → `false`).
    */
-  markComplete(userId: string, lessonId: string, courseId: string, now: Date): Promise<boolean>
+  markComplete(
+    userId: string,
+    lessonId: string,
+    courseId: string,
+    now: Date,
+    /** Dono qualificado (Jornada única). */
+    subjectKind: LessonFactKind,
+  ): Promise<boolean>
   /** Quantas aulas da grade ativa o aluno concluiu (visão admin). */
   countCompleted(userId: string, courseId: string): Promise<number>
   /** Concluídas da grade ativa por curso, em lote (visão admin). */

@@ -9,7 +9,7 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 /** Account → owner → block/lesson, in the same order as purge and broadcast delivery. */
 export async function lockLearningOwner(
   tx: Transaction,
-  owner: LearningOwner,
+  owner: Pick<LearningOwner, 'userId' | 'accountId'>,
   options: { allowDeleted?: boolean } = {},
 ): Promise<void> {
   // Covers a profile created after the deletion job enumerated the account's children.

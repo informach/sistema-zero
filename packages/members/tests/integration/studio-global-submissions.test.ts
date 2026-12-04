@@ -27,6 +27,7 @@ function seedSubmission(
   fakes.studioSubmissions.submissions.push({
     id: randomUUID(),
     userId,
+    subjectKind: 'learner_profile' as const,
     accountId: null,
     blockId,
     lessonId,
@@ -119,6 +120,7 @@ describe('GET /members/admin/studio-submissions (fila global)', () => {
     fakes.studioSubmissions.submissions.push({
       id: randomUUID(),
       userId: '55555555-5555-5555-5555-555555555555',
+      subjectKind: 'learner_profile' as const,
       accountId: PARENT,
       blockId: randomUUID(),
       lessonId: lessonIds[0],

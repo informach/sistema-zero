@@ -1,5 +1,6 @@
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import { isSubmissionBlockKind } from '../../domain/course/lesson-block'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import {
   assertLessonRequirements,
   learningLessonRequirements,
@@ -69,7 +70,10 @@ export class MarkLessonCompleteService {
       )
 
       const [learning, quizStates, studioStates, certificateIssued] = await Promise.all([
-        this.learning.read({ userId, accountId: accountId ?? userId }, lesson),
+        this.learning.read(
+          { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
+          lesson,
+        ),
         this.quizAttempts.summarizeByBlockIds(
           userId,
           lesson.blocks.filter((b) => b.kind === 'quiz').map((b) => b.id),
@@ -103,7 +107,13 @@ export class MarkLessonCompleteService {
       assertLessonRequirements(requirements)
     }
 
-    await this.progress.markComplete(userId, lessonId, lesson.courseId, this.clock())
+    await this.progress.markComplete(
+      userId,
+      lessonId,
+      lesson.courseId,
+      this.clock(),
+      legacyLessonFactKind(course),
+    )
 
     // Numerador e denominador sobre o MESMO conjunto (aulas publicadas).
     const [total, completed, last, moduleLessonIds] = await Promise.all([

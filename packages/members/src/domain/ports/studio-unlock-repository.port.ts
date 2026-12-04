@@ -32,7 +32,7 @@ export interface StudioUnlockRepository {
    * leitura elegível começou antes do purge.
    */
   freezeGrants(
-    owner: LearningOwner,
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBlockGrant[],
   ): Promise<void>

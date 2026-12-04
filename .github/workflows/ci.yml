@@ -97,6 +97,12 @@ jobs:
           node-version: '24'
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+      - name: Conferir artefatos 3D e perfil antes da compilação de tipos
+        if: ${{ matrix.shard == 0 }}
+        run: |
+          bun --no-env-file packages/molda-cenarios/scripts/gerar-runtime.ts --check
+          bun --no-env-file packages/studio/scripts/generate-scene3d-runtime.ts --check
+          (cd packages/studio-runtime && bun --no-env-file scripts/validation-profile.ts --check)
       - name: Typecheck (todos os pacotes, um grupo por runner)
         run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
 
@@ -397,12 +403,12 @@ jobs:
           bun run verify:canvas-export
           bun run verify:grid-export
 
-      # ⚠️ Este portão nunca rodou no CI: ele só era encadeado pelo `test:coverage` do
-      # pacote, e o passo global chama `test`. Ele reprova quando um módulo declarado
-      # crítico sai do grafo de import dos testes — o `bun test` verde não percebe isso.
-      - name: Alcance dos testes do Community Kids
-        working-directory: packages/community-kids
-        run: bun run test:reachability
+      # Portão estático adicional ao bun test. Inclui os módulos parentais transferidos
+      # para o Família: nenhum crítico declarado pode sair do grafo de imports dos testes.
+      - name: Alcance dos módulos críticos de Kids e Família
+        run: |
+          bun --no-env-file test scripts/ci/report-test-reachability.test.ts
+          bun --no-env-file scripts/ci/report-test-reachability.ts
 
       # Valida os 42 manifestos comuns, versionados junto dos roteiros em
       # docs/aulas-interativas/<posto>/<curso>.

@@ -44,7 +44,11 @@ function setup(action: PlatformAction) {
       },
     }),
     course = seedSampleCourse(env.courses, 'tour', 'published', 'kids')
-  const owner = { userId: randomUUID(), accountId: randomUUID() },
+  const owner = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+    },
     sibling = randomUUID()
   const sessionId = randomUUID()
   let authorizer: string = owner.accountId
@@ -220,7 +224,11 @@ describe('platform actions as section criteria', () => {
     )
     // A evidência nativa fica nas coordenadas do sujeito: perfil + criador histórico, nunca o
     // autorizador da sessão (a rota antiga gravava pelo login).
-    const native = { userId: ctx.owner.userId, accountId: ctx.creator }
+    const native = {
+      userId: ctx.owner.userId,
+      accountId: ctx.creator,
+      subjectKind: 'learner_profile' as const,
+    }
     const evidence = await ctx.learningRepository.listEvidence(native, ctx.lessonId)
     expect(evidence.some((item) => item.kind === 'platform_action')).toBe(true)
     expect(
@@ -303,7 +311,11 @@ describe('platform actions as section criteria', () => {
     expect(
       await (await ctx.verify(ctx.sectionId, ctx.revision, ctx.owner.userId, operationId)).json(),
     ).toMatchObject({ passed: false })
-    const native = { userId: ctx.owner.userId, accountId: ctx.creator }
+    const native = {
+      userId: ctx.owner.userId,
+      accountId: ctx.creator,
+      subjectKind: 'learner_profile' as const,
+    }
     const actions = async () =>
       (await ctx.learningRepository.listEvidence(native, ctx.lessonId)).filter(
         (item) => item.kind === 'platform_action',
@@ -359,7 +371,11 @@ describe('platform actions as section criteria', () => {
     expect(JSON.stringify(await response.json())).toContain(
       'Esta sessão de suporte não abre aulas da criança.',
     )
-    const native = { userId: ctx.owner.userId, accountId: ctx.creator }
+    const native = {
+      userId: ctx.owner.userId,
+      accountId: ctx.creator,
+      subjectKind: 'learner_profile' as const,
+    }
     expect(await ctx.learningRepository.listEvidence(native, ctx.lessonId)).toEqual([])
     expect(await ctx.learningRepository.listEvidence(ctx.owner, ctx.lessonId)).toEqual([])
   })

@@ -269,13 +269,12 @@ export class LiveWorkspaceService {
     if (!courseId || !lessonId) throw new LiveNotFoundError()
     const block = await this.live.studioBlock(lessonId, blockId)
     if (!block || block.courseId !== courseId) throw new LiveNotFoundError()
-    const owner = {
-      userId: learnerId,
-      accountId:
-        context.role === 'teacher'
-          ? (aggregate.enrollments.find((item) => item.learnerId === learnerId)?.accountId ?? '')
-          : actor.accountId,
-    }
+    const accountId =
+      context.role === 'teacher'
+        ? (aggregate.enrollments.find((item) => item.learnerId === learnerId)?.accountId ?? '')
+        : actor.accountId
+    // O tipo do dono do vínculo sai do curso do bloco, no repositório (público e aluno).
+    const owner = { userId: learnerId, accountId }
     const binding = await this.repository.findBinding(owner, blockId)
     if (
       binding &&

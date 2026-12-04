@@ -154,6 +154,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       await ctx.studioSubmissions.upsert({
         id: randomUUID(),
         userId: profileA,
+        subjectKind: 'learner_profile' as const,
         accountId: account,
         blockId,
         lessonId: randomUUID(),
@@ -293,6 +294,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
     await ctx.studioSubmissions.upsert({
       id: randomUUID(),
       userId: profile,
+      subjectKind: 'learner_profile' as const,
       accountId: account,
       blockId: randomUUID(),
       lessonId: randomUUID(),
@@ -303,6 +305,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
     await ctx.studioSubmissions.upsert({
       id: randomUUID(),
       userId: profile,
+      subjectKind: 'learner_profile' as const,
       accountId: account,
       blockId: randomUUID(),
       lessonId: randomUUID(),

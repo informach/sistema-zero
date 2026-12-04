@@ -1,4 +1,5 @@
 import { and, desc, eq, inArray, max } from 'drizzle-orm'
+import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import type { RecentLessonActivity } from '../../../domain/ports/progress-repository.port'
 import type { VideoPositionRepository } from '../../../domain/ports/video-position-repository.port'
 import type { Database } from './db'
@@ -69,12 +70,24 @@ export class DrizzleVideoPositionRepository implements VideoPositionRepository {
     courseId: string,
     positionSeconds: number,
     now: Date,
+    subjectKind: LessonFactKind,
   ): Promise<void> {
-    return saveLessonVideoPosition(this.db, userId, lessonId, courseId, positionSeconds, now)
+    return saveLessonVideoPosition(
+      this.db,
+      { userId, subjectKind },
+      lessonId,
+      courseId,
+      positionSeconds,
+      now,
+    )
   }
 
-  async findPosition(userId: string, lessonId: string): Promise<number | null> {
-    return readLessonVideoPosition(this.db, userId, lessonId)
+  async findPosition(
+    userId: string,
+    lessonId: string,
+    subjectKind: LessonFactKind,
+  ): Promise<number | null> {
+    return readLessonVideoPosition(this.db, { userId, subjectKind }, lessonId)
   }
 
   async lastAccessedLessonId(userId: string, courseId: string): Promise<string | null> {
