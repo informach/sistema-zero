@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Das portas à conta: login com retorno e "Criar a conta" (proposta Família, 04/12/2026)
+
+As portas do funil levam a `/conta/assinar?plano=&porta=`. Família: "e-mail e senha, ou e-mail e
+código de uso único".
+- **Retorno:** o `proxy.ts` declara `loginReturnPaths: ['/conta/assinar']` (opção nova do
+  `createMemberProxy`): sem sessão, vai a `/login?next=<caminho e consulta>`. Quem lê o `next` é
+  `safeLoginNext` (`lib/login-next.ts`): só `/conta/assinar`, remontado com `plano`
+  (mensal|anual) e `porta` (pais|kids) conhecidos; outra origem, `//`, `\`, outro caminho ou
+  texto longo = `null` (sem redirecionamento aberto). O resto do login continua indo ao Início.
+- **Depois de entrar** (senha, código ou conta nova): `afterLoginHref(next)` =
+  `/boas-vindas?next=…`. As boas-vindas mandam direto ao retorno quem já tem apelido (ou com o
+  Auth fora, como o layout); quem não tem escolhe e o `returnTo` vence o destino da resposta.
+- **Criar a conta** (`(auth)/criar-conta`, pública, `noindex`; o login mostra "Ainda não tem
+  conta? Criar a conta" só quando há retorno): nome, sobrenome, e-mail e senha (a régua dos 10
+  caracteres do Entrar). `POST /api/auth/criar-conta` (`server/account-signup.ts`, fábrica
+  testável; composta em `account-signup-routes.ts`): suporte 403, sessão já aberta 409, corpo
+  estrito (≤ 4 KiB) → `POST /auth/register` (o cadastro público do Auth, `source: 'familia'`) →
+  encerra a sessão do cadastro (ela não é a do Família: o cadastro não recebe `app`) → entra pelo
+  login do Família (`loginRequest`, com `app: 'familia'`, a sessão regular) → grava os cookies
+  (`replaceSessionLogin`, agora exportado em `@sistemazero/member-shell/routes/session-login`).
+  E-mail em uso 409 (manda entrar, inclusive pelo código), senha fora da política 400 (a frase do
+  Auth só quando é a régua conhecida), 429, Auth fora 503; conta criada sem conseguir entrar = 503
+  `ACCOUNT_CREATED` com o botão Entrar. Criar a conta não assina, não aceita convite e não vincula
+  criança.
+- Testes: `tests/account-signup.test.ts` (retorno e cadastro) e, no member-shell,
+  `tests/proxy-login-return.test.ts`.
+- ⚠️ A atribuição da porta (`porta=`) ainda não é gravada no pedido.
+
 ## Assinar o pacote pela conta: `/conta/assinar` (proposta Família, 04/12/2026)
 
 "Um único pacote, vendido por duas portas": as portas do funil (`/familia` e `/kids/familia`)

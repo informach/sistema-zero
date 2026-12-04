@@ -19,6 +19,7 @@
     "./routes/family-profile-creation": "./src/routes/family-profile-creation.ts",
     "./routes/guardian-management": "./src/routes/guardian-management.ts",
     "./routes/guardian-signup": "./src/routes/guardian-signup.ts",
+    "./routes/session-login": "./src/routes/session-login.ts",
     "./routes/parent-consents": "./src/routes/parent-consents.ts",
     "./routes/parent-profile-details": "./src/routes/parent-profile-details.ts",
     "./routes/parent-age-declaration": "./src/routes/parent-age-declaration.ts",
