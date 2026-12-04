@@ -78,6 +78,7 @@ import { CourseMovedError } from '../../../domain/course/course.errors'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
+import { LEGACY_ADULT_SUFFIX } from '../../../domain/journey-unification/course-equivalence'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { RoomState } from '../../../domain/room/room-catalog'
@@ -276,6 +277,9 @@ export interface MembersRoutesDeps {
  * depois da conversão do histórico (a aula pelo mapa da prova; sem par, o curso).
  */
 async function assertCopyNotMoved(deps: MembersRoutesDeps, slug: string, lessonId?: string) {
+  // As cópias da Jornada têm o sufixo `-adulto` (seed e cópia para o adulto): os outros cursos não
+  // pagam a consulta.
+  if (!slug.endsWith(LEGACY_ADULT_SUFFIX)) return
   const moved = await deps.journeyCopies?.movedJourneyCopy(slug)
   if (!moved) return
   const lesson = lessonId

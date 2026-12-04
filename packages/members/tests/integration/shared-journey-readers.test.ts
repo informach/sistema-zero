@@ -4,7 +4,7 @@ import type { Course } from '../../src/domain/course/course'
 import { courseMatchesAudience } from '../../src/domain/course/course-distribution'
 import { courseInLearningSpace } from '../../src/domain/learning/learning-space'
 import { isSavedCourseVisible } from '../../src/domain/learning/saved-course'
-import { buildApp } from '../helpers'
+import { buildApp, grantLifetime } from '../helpers'
 
 /**
  * Jornada única (J7): Kids e Família nos mesmos leitores. O adulto estuda o curso canônico da
@@ -68,6 +68,13 @@ describe('vitrine e endereço do adulto depois da conversão (J7)', () => {
     ctx.courses.courses.push(course)
     return course
   }
+  const catalogCourses = async (ctx: ReturnType<typeof buildApp>) => {
+    const response = await ctx.app.handle(
+      new Request('http://localhost/members/catalog?audience=adult', { headers }),
+    )
+    return ((await response.json()) as { courses: { courseSlug: string; hasAccess: boolean }[] })
+      .courses
+  }
   const catalog = async (ctx: ReturnType<typeof buildApp>) => {
     const response = await ctx.app.handle(
       new Request('http://localhost/members/catalog?audience=adult', { headers }),
@@ -124,5 +131,36 @@ describe('vitrine e endereço do adulto depois da conversão (J7)', () => {
       courseSlug: 'jornada-poderes',
       lessonId: lessonCanonical,
     })
+  })
+
+  test('a compra Kids do canônico não vale para o adulto; a compra da cópia vale', async () => {
+    const ctx = buildApp()
+    const canonical = seed(ctx, {
+      slug: 'jornada-cenarios',
+      audience: 'kids',
+      origin: 'shared_journey',
+    })
+    seed(ctx, { slug: 'jornada-cenarios-adulto', audience: 'adult', origin: 'journey_copy' })
+    ctx.courses.adultJourneyCopyAliases.set('jornada-cenarios-adulto', canonical.slug)
+    ctx.courses.adultJourneyConverted = true
+    // A família comprou o curso Kids (pelo slug do canônico): o adulto não ganha o curso.
+    grantLifetime(ctx.entitlements, {
+      userId: headers['x-auth-user-id'],
+      courseRef: canonical.slug,
+    })
+    const kidsOnly = (await catalogCourses(ctx)).find(
+      (course) => course.courseSlug === canonical.slug,
+    )
+    expect(kidsOnly?.hasAccess).toBe(false)
+    // A compra antiga da cópia vale no canônico.
+    grantLifetime(ctx.entitlements, {
+      userId: headers['x-auth-user-id'],
+      courseRef: 'jornada-cenarios-adulto',
+      key: 'copia',
+    })
+    const viaCopy = (await catalogCourses(ctx)).find(
+      (course) => course.courseSlug === canonical.slug,
+    )
+    expect(viaCopy?.hasAccess).toBe(true)
   })
 })

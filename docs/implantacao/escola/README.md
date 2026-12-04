@@ -686,10 +686,50 @@ A conversão do histórico (J5) é a chave única. Antes dela, o Família contin
     citado;
   - o caso "J7" de `tests/db/course-distribution.test.ts` (Postgres real);
   - as provas de banco da Maestria e dos cursos ao vivo.
+- **Revisão da J7 (correções)**:
+  - o curso da Jornada só vale para o adulto depois da conversão, pela compra da cópia ou pela
+    chave-mestra dele (`adultSharedJourneyEntitlement`); a compra do Kids pelo slug do canônico
+    não conta, em "meus cursos", na vitrine, nas missões e na lista do Zappy;
+  - missões e a lista antiga (`ListMyCoursesService`, que o Zappy usa) seguem a troca;
+  - o rascunho de Estúdio e Molda e a leitura do modelo do Pinta levam a sessão e o tipo do
+    sujeito;
+  - os apelidos só ligam cópia (`journey_copy`) a canônico (`shared_journey`);
+  - o endereço movido só é consultado para slugs com o sufixo `-adulto`.
 - **Limites (vão para a J8)**:
+  - antes da conversão, o adulto consegue guardar em "Minha lista" o curso da Jornada, mas abrir
+    o curso continua pedindo a compra da cópia;
+  - o `409 COURSE_MOVED` mostra o endereço novo (curso e aula) mesmo a quem não tem matrícula. São
+    endereços públicos da vitrine;
   - a sessão ainda não chega a alguns caminhos vivos: busca do Zappy, execução das atividades,
     upload de criação, baú da unidade, downloads de material e origem da ajuda. Neles vale a régua
     do público e do acesso, sem o recorte por app;
   - relatórios, missões e cobertura de habilidades ainda juntam pelo público do curso;
   - a prévia do histórico do Admin (`readLessonHistoryCourseFits`) segue o público do curso, como
     a reclassificação pendente da J2b-3.
+
+### J8. Entrega da Jornada para a coordenação
+
+- Guia de operação: [`docs/operations/jornada-compartilhada.md`](../../operations/jornada-compartilhada.md)
+  (deploys e migrations na ordem, inventário e equivalências, publicação, prévia, aplicação e
+  reversão da conversão, pendências, como desfazer uma publicação, Escola).
+- SHAs na `staging` local:
+  - J1–J5 até `711960450`;
+  - J6 até `d678a23b1`;
+  - J7 e J8 no commit desta entrega.
+- Migrations: Members 0239, 0241–0247, 0249–0259 e Auth 0054. A ordem de deploy obrigatória está
+  no guia e na seção "Integração e deploy".
+- Provas com banco real (Postgres local nesta frente, no CI pelos passos de `tests/db`):
+  - conversão (J5);
+  - distribuição e origem (J4, J6, J7);
+  - Jornada adulta, publicação (J3), Maestria e cursos ao vivo.
+- **Pendente para a coordenação:**
+  - a prova do caminho completo Auth → Gateway → Members → Família com serviços reais. A sessão
+    regular do adulto passa pela autoridade de sessão do Auth, e a estrutura P1-02
+    (`auth/tests/proposta/support/p102-stack.ts`) ainda não monta essa sessão nem o Gateway com
+    JWT de usuário. As provas desta frente cobrem o Members com Postgres real e as rotas HTTP
+    com dublês;
+  - a J2b-3 (em espera) e os limites da J7.
+- **Fica com a frente Família** (transição da comunidade adulta): a entrada sem filho, as telas, os
+  endereços e o DNS, a comunicação e a retirada do app antigo.
+- A Jornada fica **entregue para revisão**, sem aceite; o aceite é da coordenação. O Escola segue
+  em cima dela.

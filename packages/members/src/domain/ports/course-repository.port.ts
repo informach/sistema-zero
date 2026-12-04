@@ -10,6 +10,7 @@ import type {
   ModuleWithLessons,
 } from '../course/course'
 import type { CertificateBlock } from '../course/lesson-block'
+import type { AdultJourneyReading } from '../learning/course-enrollment'
 
 /** Leitura da árvore de conteúdo (Fatia 1 = só leitura; autoria é fatia seguinte). */
 export interface CourseRepository {
@@ -47,11 +48,11 @@ export interface CourseRepository {
   listPublishedCourses(audience: CourseAudience, learner?: CourseLearner): Promise<Course[]>
   /**
    * Jornada única (J7): depois da conversão do histórico (uma execução aplicada), a cópia antiga
-   * `-adulto` dá lugar ao curso canônico nas leituras do adulto. Devolve slug da cópia → slug do
-   * canônico; vazio antes da conversão. A vitrine adulta (`listPublishedCourses('adult')`) segue a
-   * mesma troca no banco.
+   * `-adulto` dá lugar ao curso canônico nas leituras do adulto. `aliases`: slug da cópia → slug
+   * do canônico (vazio antes da conversão). A vitrine adulta (`listPublishedCourses('adult')`)
+   * segue a mesma troca no banco.
    */
-  listAdultJourneyCopyAliases(): Promise<Map<string, string>>
+  adultJourneyReading(): Promise<AdultJourneyReading>
   /**
    * Existe um curso-base (`careerSlot=1`) PUBLICADO nesta etapa (audiência+nível+
    * eixo)? A trava `foundation-first` só vale quando há base alcançável — senão a

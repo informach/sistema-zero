@@ -15,6 +15,7 @@ import type {
 } from '../../../domain/course/course'
 import { ACCESSIBLE_COURSE_STATUSES } from '../../../domain/course/course'
 import type { CertificateBlock } from '../../../domain/course/lesson-block'
+import type { AdultJourneyReading } from '../../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../../domain/ports/course-repository.port'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
@@ -243,15 +244,19 @@ export class DrizzleCourseRepository implements CourseRepository {
     return rows.map(toCourse)
   }
 
-  async listAdultJourneyCopyAliases(): Promise<Map<string, string>> {
+  async adultJourneyReading(): Promise<AdultJourneyReading> {
     await this.beforeSql()
+    const [state] = await this.db.execute<{ converted: boolean }>(
+      sql`select ${adultJourneyConverted} as converted`,
+    )
+    if (!state?.converted) return { converted: false, aliases: new Map() }
     const rows = await this.db.execute<{ copy: string; canonical: string }>(sql`
       select legacy.slug as copy, canonical.slug as canonical
       from members.course_equivalences e
       join members.courses legacy on legacy.id = e.legacy_course_id
       join members.courses canonical on canonical.id = e.canonical_course_id
-      where ${adultJourneyConverted}`)
-    return new Map(rows.map((row) => [row.copy, row.canonical]))
+      where legacy.origin = 'journey_copy' and canonical.origin = 'shared_journey'`)
+    return { converted: true, aliases: new Map(rows.map((row) => [row.copy, row.canonical])) }
   }
 
   async listPublishedCourses(

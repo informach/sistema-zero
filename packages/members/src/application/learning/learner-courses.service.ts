@@ -3,13 +3,17 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import type { JourneyCourseLock } from '@sistemazero/core/journey'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../../domain/course/course'
-import { courseMatchesAudience } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
-import { courseEnrollments } from '../../domain/learning/course-enrollment'
+import {
+  adultJourneyCopySlugs,
+  adultSharedJourneyEntitlement,
+  courseEnrollments,
+  NO_ADULT_JOURNEY_READING,
+} from '../../domain/learning/course-enrollment'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
@@ -62,7 +66,7 @@ export class LearnerCoursesService {
         | 'listPublishedCourses'
         | 'findAccessibleCoursesBySlugs'
         | 'findCoursesByIds'
-        | 'listAdultJourneyCopyAliases'
+        | 'adultJourneyReading'
       >
       facts: LearningCourseCollectionReader
       journey: Pick<KidsJourneyQueryService, 'courseState'>
@@ -121,18 +125,19 @@ export class LearnerCoursesService {
       active = recorded ? recorded.active : await readOwnActive(new Date(own.assertCurrent())),
       expected = new Map(active.map((item) => [item.id, item.toSnapshot()])),
       // Jornada única (J7): depois da conversão, a matrícula da cópia `-adulto` vale no canônico.
-      aliases =
-        !child &&
-        !parents &&
-        audience === 'adult' &&
-        active.some((item) => item.accessType === 'course' && item.courseRef)
-          ? await this.deps.courses.listAdultJourneyCopyAliases()
-          : undefined,
-      selection = courseEnrollments(active, audience, aliases),
-      copySlugs = (slug: string) =>
-        [...(aliases ?? new Map<string, string>())]
-          .filter(([, canonical]) => canonical === slug)
-          .map(([copy]) => copy)
+      adultReader = !child && !parents && audience === 'adult',
+      reading = adultReader
+        ? await this.deps.courses.adultJourneyReading()
+        : NO_ADULT_JOURNEY_READING,
+      selection = courseEnrollments(active, audience, reading.aliases),
+      sharedForAdult = (course: { origin?: string | null }) =>
+        adultReader && course.origin === 'shared_journey',
+      // O curso da Jornada vale para o adulto pela compra da cópia ou pela chave-mestra dele; a
+      // compra do Kids pelo slug do canônico não conta.
+      entitlementFor = (course: { slug: string; origin?: string | null }) =>
+        sharedForAdult(course)
+          ? adultSharedJourneyEntitlement(course.slug, active, reading)
+          : selection.forCourse(course.slug)
     let deadline = window.deadline,
       last = window.started.getTime(),
       closed = false
@@ -163,11 +168,15 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     const courses = candidates.filter(
-        (course) => courseMatchesAudience(course, audience) && course.modality === 'recorded',
+        (course) =>
+          course.modality === 'recorded' &&
+          !(reading.converted && course.origin === 'journey_copy') &&
+          (course.audience === audience ||
+            (sharedForAdult(course) && entitlementFor(course) !== null)),
       ),
       courseIds = courses.map((course) => course.id),
       selected = courses.flatMap((course) => {
-        const item = selection.forCourse(course.slug)
+        const item = entitlementFor(course)
         return item ? [item] : []
       })
     for (const item of selected) {
@@ -204,13 +213,16 @@ export class LearnerCoursesService {
     const result: MyCourseView[] = []
     for (const course of courses) {
       const state = facts.courses.get(course.id),
-        entitlement = selection.forCourse(course.slug)
+        entitlement = entitlementFor(course)
       if (!state || state.course.version !== course.version || !entitlement)
         throw new LearningConflictError()
       const direct = parents
           ? parentsCourseAccessReason(course.slug, active, new Date(assertCurrent()))
           : // A compra avulsa da cópia `-adulto` vale no canônico depois da conversão (J7).
-            ([course.slug, ...copySlugs(course.slug)]
+            ([
+              ...(sharedForAdult(course) ? [] : [course.slug]),
+              ...adultJourneyCopySlugs(course.slug, reading),
+            ]
               .map((slug) => independentCourseAccessReason(slug, active, new Date(assertCurrent())))
               .find(Boolean) ?? null),
         careerLock = parents || direct ? { locked: false } : locks.get(course.id),

@@ -32,7 +32,6 @@ const JOURNEY_LOCK_MESSAGES = {
   'future-tier': 'Continue sua jornada para liberar este curso',
 } as const
 
-/** Curso futuro na jornada, aguardando o curso-base, ou bônus-recompensa da etapa. → 423. */
 /**
  * Jornada única (J7): depois da conversão do histórico, a cópia antiga `-adulto` mudou para o curso
  * canônico da Jornada. O app leva a pessoa ao endereço novo (a aula pelo mapa da equivalência).
@@ -47,6 +46,7 @@ export class CourseMovedError extends DomainError {
   }
 }
 
+/** Curso futuro na jornada, aguardando o curso-base, ou bônus-recompensa da etapa. → 423. */
 export class CourseJourneyLockedError extends DomainError {
   readonly code = 'COURSE_CAREER_LOCKED'
   constructor(

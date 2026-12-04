@@ -17,6 +17,8 @@ import {
   isPrivilegedActor,
   resolveAccountId,
   resolveAdultLearnerId,
+  resolveCourseSession,
+  resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
 import {
@@ -122,6 +124,9 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
             userId: resolveUserId(headers),
             accountId: resolveAccountId(headers),
             privileged: isPrivilegedActor(headers),
+            // Jornada única (J7): o rascunho de fase do adulto no curso da Jornada.
+            subjectKind: resolveLearnerSubjectKind(headers),
+            session: resolveCourseSession(headers),
             tool: params.tool,
             itemId: params.itemId,
             name: body.name,

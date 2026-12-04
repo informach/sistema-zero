@@ -5,6 +5,10 @@ import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
+import {
+  adultSharedJourneyEntitlement,
+  NO_ADULT_JOURNEY_READING,
+} from '../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
@@ -74,15 +78,27 @@ export class ListMyCoursesService {
       if (!current || isStronger(e, current)) byCourseRef.set(e.courseRef, e)
     }
     if (byCourseRef.size === 0 && !master) return []
+    // Jornada única (J7): depois da conversão, o adulto tem o curso da Jornada no lugar da cópia.
+    const reading =
+      audience === 'adult' && !parents && !privileged
+        ? await this.courses.adultJourneyReading()
+        : NO_ADULT_JOURNEY_READING
+    const sharedForAdult = (course: { origin?: string | null }) =>
+      audience === 'adult' && !parents && course.origin === 'shared_journey'
 
     // Chave-mestra → todos os PUBLICADOS da audiência; matrículas específicas
     // ainda incluem cursos `archived` (quem matriculou mantém acesso). Dedupe por id.
     const courses = master
       ? await this.courses.listPublishedCourses(audience, learner)
-      : await this.courses.findAccessibleCoursesBySlugs([...byCourseRef.keys()], learner)
+      : await this.courses.findAccessibleCoursesBySlugs(
+          [...byCourseRef.keys()].map((ref) => reading.aliases.get(ref) ?? ref),
+          learner,
+        )
     if (master && byCourseRef.size > 0) {
       const have = new Set(courses.map((c) => c.slug))
-      const missing = [...byCourseRef.keys()].filter((slug) => !have.has(slug))
+      const missing = [...byCourseRef.keys()]
+        .map((ref) => reading.aliases.get(ref) ?? ref)
+        .filter((slug) => !have.has(slug))
       if (missing.length > 0) {
         courses.push(...(await this.courses.findAccessibleCoursesBySlugs(missing, learner)))
       }
@@ -126,7 +142,11 @@ export class ListMyCoursesService {
     // então carregar o outline deles seria trabalho jogado fora.
     const lockCourseIds = courses
       .filter(
-        (c) => c.audience === audience && c.sequentialLock && !privileged && lastAccessed.get(c.id),
+        (c) =>
+          (c.audience === audience || sharedForAdult(c)) &&
+          c.sequentialLock &&
+          !privileged &&
+          lastAccessed.get(c.id),
       )
       .map((c) => c.id)
     const lockData =
@@ -143,9 +163,14 @@ export class ListMyCoursesService {
     for (const course of courses) {
       // Vitrine por audiência: matrícula específica de curso da OUTRA plataforma
       // não aparece aqui (o acesso segue válido — só não é desta vitrine).
-      if (course.audience !== audience) continue
-      const specific = byCourseRef.get(course.slug)
-      const entitlement = pickStronger(specific ?? null, master)
+      if (reading.converted && course.origin === 'journey_copy') continue
+      const shared = sharedForAdult(course)
+      if (course.audience !== audience && !shared) continue
+      const entitlement = shared
+        ? privileged
+          ? master
+          : adultSharedJourneyEntitlement(course.slug, active, reading)
+        : pickStronger(byCourseRef.get(course.slug) ?? null, master)
       if (!entitlement) continue
       const progress = computeProgress(completed.get(course.id) ?? 0, totals.get(course.id) ?? 0)
       let continueLessonId = lastAccessed.get(course.id) ?? null

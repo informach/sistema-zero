@@ -1,5 +1,6 @@
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { LessonDraftAccessService } from '../creations/lesson-draft-access.service'
 
@@ -9,7 +10,14 @@ export class PintaLessonModelReadService {
     private readonly access: LessonDraftAccessService,
   ) {}
   async read(
-    actor: { userId: string; accountId: string; privileged: boolean },
+    actor: {
+      userId: string
+      accountId: string
+      privileged: boolean
+      /** Jornada única (J7): o tipo do sujeito e a sessão atestada. */
+      subjectKind?: 'learner_profile' | 'adult_account'
+      session?: CourseSession
+    },
     lessonId: string,
     blockId: string,
     signal: AbortSignal,
@@ -20,7 +28,11 @@ export class PintaLessonModelReadService {
     if (!course) throw new LessonNotFoundError()
     await this.access.assert({
       ...actor,
-      audience: course.audience,
+      // O adulto no curso canônico da Jornada estuda no público dele (J7).
+      audience:
+        actor.subjectKind === 'adult_account' && course.origin === 'shared_journey'
+          ? 'adult'
+          : course.audience,
       tool: 'lesson-pinta',
       blockId,
       fresh: true,

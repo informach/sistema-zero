@@ -4,6 +4,11 @@ import {
   independentCourseAccessReason,
   parentsCourseAccessReason,
 } from '../../domain/entitlement/independent-course-access'
+import {
+  adultJourneyCopySlugs,
+  adultSharedJourneyEntitlement,
+  NO_ADULT_JOURNEY_READING,
+} from '../../domain/learning/course-enrollment'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
@@ -40,7 +45,7 @@ export class ListCatalogService {
     const parents = learner === 'parents'
     // `hasAccess` resolve a matrícula pela CONTA (sessão de perfil → accountId).
     // Normal Kids locks/badges use one policy/ledger snapshot; team bypass keeps only actual badges.
-    const [published, active, staffMilestones, aliases] = await Promise.all([
+    const [published, active, staffMilestones, reading] = await Promise.all([
       this.courses.listPublishedCourses(audience, learner),
       this.entitlements.listActiveByUser(accountId ?? userId, this.clock()),
       audience === 'kids' && privileged && !parents
@@ -48,12 +53,13 @@ export class ListCatalogService {
         : Promise.resolve(null),
       // Jornada única (J7): depois da conversão, a compra da cópia `-adulto` vale no canônico.
       audience === 'adult' && !parents
-        ? this.courses.listAdultJourneyCopyAliases()
-        : Promise.resolve(new Map<string, string>()),
+        ? this.courses.adultJourneyReading()
+        : Promise.resolve(NO_ADULT_JOURNEY_READING),
     ])
-    const copiesOf = new Map<string, string[]>()
-    for (const [copy, canonical] of aliases)
-      copiesOf.set(canonical, [...(copiesOf.get(canonical) ?? []), copy])
+    // O curso da Jornada vale para o adulto pela compra da cópia ou pela chave-mestra dele; a
+    // compra do Kids pelo slug do canônico não conta (J7).
+    const sharedForAdult = (course: { origin?: string | null }) =>
+      audience === 'adult' && !parents && course.origin === 'shared_journey'
     const journeyState =
       audience === 'kids' && !privileged && !parents
         ? await this.kidsJourney.courseState(
@@ -75,8 +81,7 @@ export class ListCatalogService {
     const hasMaster = privileged || active.some((e) => e.accessType === masterType)
     const owned = new Set<string>()
     for (const e of active) {
-      if (e.accessType === 'course' && e.courseRef)
-        owned.add(aliases.get(e.courseRef) ?? e.courseRef)
+      if (e.accessType === 'course' && e.courseRef) owned.add(e.courseRef)
     }
 
     const journeyLocks = journeyLockViews(published, journeyState?.locks ?? null)
@@ -94,17 +99,16 @@ export class ListCatalogService {
             : parentsCourseAccessReason(course.slug, active, this.clock()),
         }
       }
-      const directAccess = [course.slug, ...(copiesOf.get(course.slug) ?? [])]
+      const shared = sharedForAdult(course)
+      const directAccess = (shared ? adultJourneyCopySlugs(course.slug, reading) : [course.slug])
         .map((slug) => independentCourseAccessReason(slug, active, this.clock()))
         .find(Boolean)
+      const hasAccess = shared
+        ? privileged || adultSharedJourneyEntitlement(course.slug, active, reading) !== null
+        : hasMaster || owned.has(course.slug)
       const lock = directAccess ? { locked: false } : journeyLocks.get(course.id)
       return {
-        ...toCatalogCourseView(
-          course,
-          hasMaster || owned.has(course.slug),
-          lock,
-          milestones.get(course.id),
-        ),
+        ...toCatalogCourseView(course, hasAccess, lock, milestones.get(course.id)),
         curriculum: journeyState?.courseContexts.get(course.id),
         accessReason: privileged ? ('staff' as const) : (directAccess ?? ('journey' as const)),
       }

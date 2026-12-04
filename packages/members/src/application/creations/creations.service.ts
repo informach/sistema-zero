@@ -11,6 +11,7 @@ import type {
   StudioSealedCommitProof,
   StudioSealedHead,
 } from '@sistemazero/core/creations/studio-sealed-writer'
+import type { CourseSession } from '../../domain/course/course-distribution'
 /**
  * "Guardado na sua conta" — os casos de uso do ÍNDICE das criações (Estúdio
  * Completo e Pinta). O blob nunca passa por aqui: o BFF assina PUT/GET no R2 UGC
@@ -189,6 +190,9 @@ export class ReserveCreationUploadService {
     parts?: CreationUploadInput['parts']
     /** Impressão digital do conteúdo (`v1:<sha256>`), opaca aqui. */
     fingerprint?: string | null
+    /** Jornada única (J7): o tipo do sujeito e a sessão atestada (rascunho de fase). */
+    subjectKind?: 'learner_profile' | 'adult_account'
+    session?: CourseSession
   }): Promise<CreationUploadTicket> {
     if (isLessonCreationTool(input.tool)) {
       if (!this.lessonDraftAccess) throw new AccessDeniedError('Rascunho de fase indisponível')
@@ -199,6 +203,9 @@ export class ReserveCreationUploadService {
         privileged: input.privileged,
         tool: input.tool,
         blockId: input.itemId,
+        // Jornada única (J7): o adulto no curso da Jornada é decidido pela sessão dele.
+        subjectKind: input.subjectKind,
+        session: input.session,
       })
     } else {
       await this.assertPersonalWrite(input.tool, input.userId, input.accountId, input.privileged)

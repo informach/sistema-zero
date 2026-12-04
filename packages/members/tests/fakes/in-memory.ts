@@ -580,8 +580,11 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   /** Jornada única (J7): a conversão do histórico aplicada e as cópias com o canônico delas. */
   adultJourneyConverted = false
   adultJourneyCopyAliases = new Map<string, string>()
-  async listAdultJourneyCopyAliases(): Promise<Map<string, string>> {
-    return this.adultJourneyConverted ? new Map(this.adultJourneyCopyAliases) : new Map()
+  async adultJourneyReading() {
+    return {
+      converted: this.adultJourneyConverted,
+      aliases: this.adultJourneyConverted ? new Map(this.adultJourneyCopyAliases) : new Map(),
+    }
   }
 
   async listPublishedCourses(

@@ -199,7 +199,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
     // Antes da conversão: a cópia na vitrine adulta, nenhum apelido, nenhum endereço novo.
     expect(await adultSlugs()).toContain(copy)
     expect(await adultSlugs()).not.toContain(canonical)
-    expect((await courses.listAdultJourneyCopyAliases()).size).toBe(0)
+    expect(await courses.adultJourneyReading()).toEqual({ converted: false, aliases: new Map() })
     expect(await equivalences.movedJourneyCopy(copySlug!.slug)).toBeNull()
     expect(await equivalences.adultJourneyConverted()).toBe(false)
     // Uma conversão aplicada vira a chave.
@@ -208,7 +208,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
       values (${randomUUID()}, 'applied', '[]'::jsonb, '{}'::jsonb, '[]'::jsonb, 'prova J7', now())`
     expect(await adultSlugs()).toContain(canonical)
     expect(await adultSlugs()).not.toContain(copy)
-    expect((await courses.listAdultJourneyCopyAliases()).get(copySlug!.slug)).toBe(
+    expect((await courses.adultJourneyReading()).aliases.get(copySlug!.slug)).toBe(
       canonicalSlug!.slug,
     )
     expect(await equivalences.movedJourneyCopy(copySlug!.slug)).toEqual({
