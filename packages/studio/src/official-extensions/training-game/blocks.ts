@@ -1,5 +1,6 @@
 import { PROJECT_AREA_SAFE_DELETE_EXTENSION } from '../../blockly/blockExtensionNames'
 import type { BlockDefinition } from '../../blockly/blocks/types'
+import { registerAssetPickerBuiltins } from '../../blockly/fields/assetPickerBuiltins'
 import type { ToolboxBlockInputs } from '../../extensions/toolboxTypes'
 import { buildExtensionPalette } from '../extensionPalette'
 import {
@@ -10,6 +11,7 @@ import {
   TRAINING_AREA_LABELS,
   TRAINING_AREA_TOOLTIPS,
 } from './areas'
+import { readyArtBuiltins } from './art'
 import {
   TRAINING_AREAS,
   TRAINING_METHODS,
@@ -19,6 +21,11 @@ import {
 } from './catalog'
 import { trainingLiteralShadow } from './codec'
 import { TRAINING_GAME_PALETTE } from './palette'
+
+// As artes prontas no seletor de imagem dos blocos de Aparência (antes dos desenhos do Pinta).
+registerAssetPickerBuiltins('jt-scene', readyArtBuiltins('scene'))
+registerAssetPickerBuiltins('jt-character', readyArtBuiltins('character'))
+registerAssetPickerBuiltins('jt-object', readyArtBuiltins('object'))
 
 /**
  * Jogo de Treino = UMA cor: AZUL-PETRÓLEO. As famílias são tons dela (`categoryShades`).
@@ -43,7 +50,13 @@ function field(arg: TrainingArgument): Record<string, unknown> {
     case 'select':
       return { type: 'field_dropdown', name: arg.name, options: arg.options }
     case 'art':
-      return { type: 'field_asset_picker', name: arg.name, text: arg.value, kind: 'image' }
+      return {
+        type: 'field_asset_picker',
+        name: arg.name,
+        text: arg.value,
+        kind: 'image',
+        builtins: `jt-${arg.art ?? 'object'}`,
+      }
     case 'picks':
       return { type: 'field_name_picker', name: arg.name, text: arg.value, kind: 'jt-round' }
     default:

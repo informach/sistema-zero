@@ -1,6 +1,12 @@
 import * as Blockly from 'blockly/core'
 import type { ProjectAsset } from '#core'
 import { miniaturasDosModelos } from '../../three/modelThumbnails'
+import {
+  type AssetPickerBuiltin,
+  assetPickerBuiltinLabel,
+  assetPickerBuiltins,
+  builtinDataUrl,
+} from './assetPickerBuiltins'
 
 /**
  * Campo Blockly de IMAGEM: mostra o NOME do asset (string) e, ao clicar, abre um
@@ -13,6 +19,8 @@ import { miniaturasDosModelos } from '../../three/modelThumbnails'
  */
 interface AssetAccessor {
   __szAssets?: () => ProjectAsset[]
+  /** Acrescenta uma imagem ao projeto (a cópia de uma arte pronta); devolve o erro ou null. */
+  __szAddAsset?: (name: string, dataUrl: string) => string | null
 }
 
 /**
@@ -261,19 +269,30 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
    * estrutural, não serializa. O VALOR do campo continua sendo só o nome (string).
    */
   private assetKind: 'image' | '3d' | 'audio' | 'scene3d'
+  /**
+   * Chave das ARTES PRONTAS de uma extensão (`builtins` no JSON): a grade abre com elas e, abaixo,
+   * os desenhos do projeto (vindos do Pinta). O valor de uma pronta é o dela (ex.: `pronta:feira`).
+   */
+  private builtinsKey?: string
 
   constructor(
     text: string,
     filter?: 'tilemap' | 'model3d' | 'environment3d',
     kind: 'image' | '3d' | 'audio' | 'scene3d' = 'image',
+    builtinsKey?: string,
   ) {
     super(text)
     this.assetFilter = filter
     this.assetKind = kind
+    this.builtinsKey = builtinsKey
   }
 
   static override fromJson(
-    options: Blockly.FieldTextInputFromJsonConfig & { filter?: string; kind?: string },
+    options: Blockly.FieldTextInputFromJsonConfig & {
+      filter?: string
+      kind?: string
+      builtins?: string
+    },
   ): FieldAssetPicker {
     // `new this(...)` NÃO é garantido na fromJson herdada (algumas hardcodam a
     // classe base) — sobrescrevemos para garantir a instância correta.
@@ -289,10 +308,15 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
         ? options.filter
         : undefined,
       kind,
+      typeof options.builtins === 'string' ? options.builtins : undefined,
     )
   }
 
   protected override getText_(): string | null {
+    if (this.assetKind === 'image' && this.builtinsKey) {
+      const label = assetPickerBuiltinLabel(`${this.getValue() ?? ''}`)
+      if (label) return label
+    }
     if (this.assetKind !== 'scene3d') return super.getText_()
     const ws = this.getSourceBlock()?.workspace as unknown as AssetAccessor | undefined
     return (
@@ -327,7 +351,17 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
     wrap.style.cssText =
       'padding:8px;width:260px;background:var(--color-sz-panel);font-family:Inter,system-ui,sans-serif;'
 
-    if (assets.length === 0) {
+    const builtins = kind === 'image' ? assetPickerBuiltins(this.builtinsKey) : []
+    if (builtins.length > 0) this.appendBuiltins(wrap, builtins, ws)
+
+    if (assets.length === 0 && builtins.length > 0) {
+      const empty = document.createElement('div')
+      empty.textContent =
+        'Seus desenhos aparecem aqui. Traga um do Pinta em "Imagens", no menu ⋯ da barra de cima.'
+      empty.style.cssText =
+        'font-size:12px;color:var(--color-sz-fg-soft);padding:2px 2px 8px;line-height:1.4;'
+      wrap.appendChild(empty)
+    } else if (assets.length === 0) {
       const empty = document.createElement('div')
       empty.textContent =
         kind === 'scene3d'
@@ -457,6 +491,74 @@ export class FieldAssetPicker extends Blockly.FieldTextInput {
     content.appendChild(wrap)
     Blockly.DropDownDiv.showPositionedByField(this, () => {})
   }
+
+  /** "Artes prontas" no alto da grade e o título de "Meus desenhos" logo abaixo. */
+  private appendBuiltins(
+    wrap: HTMLElement,
+    builtins: readonly AssetPickerBuiltin[],
+    ws: AssetAccessor | undefined,
+  ): void {
+    const title = (text: string) => {
+      const h = document.createElement('div')
+      h.textContent = text
+      h.style.cssText =
+        'font-size:12px;font-weight:700;color:var(--color-sz-fg);padding:2px 2px 6px;'
+      return h
+    }
+    wrap.appendChild(title('Artes prontas'))
+    const grid = document.createElement('div')
+    grid.style.cssText =
+      'display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:150px;overflow:auto;margin-bottom:8px;'
+    for (const art of builtins) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'sz-asset-picker__option'
+      btn.title = art.label
+      btn.setAttribute('aria-label', art.label)
+      btn.setAttribute('aria-pressed', `${this.getValue() === art.value}`)
+      btn.style.cssText = `display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border:${this.getValue() === art.value ? '2px solid var(--color-sz-accent)' : '1px solid var(--color-sz-border)'};border-radius:6px;background:var(--color-sz-bg);cursor:pointer;`
+      const label = document.createElement('span')
+      label.textContent = art.label
+      label.style.cssText =
+        'font-size:9px;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-sz-fg);'
+      btn.append(miniaturaEmImagem(builtinDataUrl(art.svg), false), label)
+      btn.addEventListener('click', () => {
+        this.setValue(art.value)
+        Blockly.DropDownDiv.hideIfOwner(this)
+      })
+      grid.appendChild(btn)
+    }
+    wrap.appendChild(grid)
+    // Mudar uma arte pronta no Pinta: a cópia vai para o projeto e o bloco passa a usá-la.
+    const current = builtins.find((art) => art.value === this.getValue())
+    if (current && ws?.__szAddAsset) {
+      const copy = document.createElement('button')
+      copy.type = 'button'
+      copy.className = 'sz-field-picker__button'
+      copy.textContent = `Fazer uma cópia de "${current.label}" para mudar no Pinta`
+      copy.style.cssText =
+        'width:100%;margin-bottom:8px;padding:5px 8px;border:1px solid var(--color-sz-border);border-radius:6px;background:var(--color-sz-bg);color:var(--color-sz-fg);cursor:pointer;font-size:12px;font-weight:600;'
+      copy.addEventListener('click', () => {
+        const base = current.label
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+        const existing = new Set((ws.__szAssets?.() ?? []).map((a) => a.name))
+        let name = base
+        for (let n = 2; existing.has(name); n++) name = `${base}-${n}`
+        const error = ws.__szAddAsset?.(name, builtinDataUrl(current.svg))
+        if (!error) this.setValue(name)
+        Blockly.DropDownDiv.hideIfOwner(this)
+      })
+      wrap.appendChild(copy)
+    }
+    wrap.appendChild(title('Meus desenhos'))
+  }
+}
+
+export interface BuiltinPickerAccessor {
+  __szAddAsset?: (name: string, dataUrl: string) => string | null
 }
 
 let registered = false

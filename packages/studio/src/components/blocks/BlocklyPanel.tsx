@@ -1491,6 +1491,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // é estável (store desta instância), então o efeito segue rodando uma vez.
     ;(injected as unknown as { __szAssets?: () => unknown }).__szAssets = () =>
       javaScriptProject(projectStoreApi.getState().project)?.assets ?? []
+    // Cópia de uma arte pronta de extensão (Jogo de Treino) para a criança mudar no Pinta.
+    ;(
+      injected as unknown as { __szAddAsset?: (name: string, dataUrl: string) => string | null }
+    ).__szAddAsset = (name, dataUrl) => projectStoreApi.getState().addAsset({ name, dataUrl })
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto
     // mudam (renomear/trocar imagem na aba "Imagens" não gera evento Blockly —

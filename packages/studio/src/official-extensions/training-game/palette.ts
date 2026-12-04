@@ -22,6 +22,12 @@ const SECTION_NAMES: Readonly<
   rule: [
     ['Sortear a rodada', (m) => m === 'sortear' || m === 'escolher'],
     ['Pergunta e resposta', (m) => m === 'perguntar' || m === 'certa' || m === 'erradas'],
+    ['Padrões e sequências', (m) => ['padrao', 'sequencia', 'ordenarNumeros'].includes(m)],
+    [
+      'Separar em caixas',
+      (m) => ['separar', 'caixa', 'resto', 'itemTem', 'itemNumero'].includes(m),
+    ],
+    ['Lógica', (m) => m === 'e' || m === 'ou' || m === 'nao'],
     ['Valores da rodada', () => true],
   ],
   pieces: [['Mostrar a pergunta', () => true]],

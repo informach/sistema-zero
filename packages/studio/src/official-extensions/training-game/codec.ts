@@ -20,8 +20,12 @@ import {
   validTrainingArgs,
 } from './ir'
 
-const literal = (value: string | number): JSExpr =>
-  typeof value === 'number' ? { type: 'num', value } : { type: 'str', value }
+const literal = (value: string | number | boolean): JSExpr =>
+  typeof value === 'number'
+    ? { type: 'num', value }
+    : typeof value === 'boolean'
+      ? { type: 'bool', value }
+      : { type: 'str', value }
 
 /** O literal com que um soquete de valor nasce (na paleta e de volta da Ponte). */
 export function trainingLiteralShadow(arg: TrainingArgument): {
@@ -30,7 +34,9 @@ export function trainingLiteralShadow(arg: TrainingArgument): {
 } {
   return typeof arg.value === 'number'
     ? { type: 'sz_val_number', fields: { NUM: arg.value } }
-    : { type: 'sz_val_text', fields: { TEXT: arg.value } }
+    : typeof arg.value === 'boolean'
+      ? { type: 'sz_val_bool', fields: { VALUE: arg.value ? 'true' : 'false' } }
+      : { type: 'sz_val_text', fields: { TEXT: arg.value } }
 }
 
 // ---------------------------------------------------------------- bloco → IR

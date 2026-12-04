@@ -219,13 +219,33 @@ const trainingEngineSource = `
     S.current = { vars: {}, question: '', answer: undefined, piece: null, wrong: 'vizinhas', feedback: null, choices: [] };
     if (S.game && typeof S.game.regra === 'function') lifecycleRun(S.game.regra);
     var c = S.current;
+    if (c.sortItems && S.game && typeof S.game.regra === 'function') classify(c);
     if (c.answer !== undefined && typeof c.answer !== 'boolean') {
-      var wrong = distractors(c.answer, c.wrong, Math.max(1, S.rules.options - 1));
-      c.choices = shuffle([c.answer].concat(wrong));
+      var wrong = c.textOptions
+        ? c.textOptions.filter(function (o) { return !same(o, c.answer); })
+        : distractors(c.answer, c.wrong, Math.max(1, S.rules.options - 1));
+      c.choices = shuffle([c.answer].concat(wrong.slice(0, Math.max(1, S.rules.options - 1))));
     }
     render();
     speak(c.question);
   }
+  /** Caixas: roda a regra de novo para cada item e anota a caixa que a regra escolhe. */
+  function classify(c) {
+    var expected = [];
+    c.boxes = c.boxes || [];
+    c.sortItems.forEach(function (item) {
+      c.classifying = { item: item, box: null };
+      lifecycleRun(S.game.regra);
+      var box = c.classifying.box || c.restBox || (c.boxes[c.boxes.length - 1] || 'B');
+      if (c.boxes.indexOf(box) === -1) c.boxes.push(box);
+      expected.push(box);
+      c.classifying = null;
+    });
+    c.boxes.sort();
+    c.expectedBoxes = expected;
+    c.answer = expected.join('|');
+  }
+
   function answer(value) {
     var c = S.current;
     if (!c || S.paused || c.done) return;
@@ -235,7 +255,7 @@ const trainingEngineSource = `
       if (S.tries === 0) { S.firstTry += 1; S.streak += 1; } else { S.retries += 1; S.streak = 0; }
       if (S.rules.harder > 0 && S.streak > 0 && S.streak % S.rules.harder === 0) S.level += 1;
       c.picked = value;
-      c.feedback = { kind: 'ok', text: 'Isso! A resposta é ' + c.answer + '.' };
+      c.feedback = { kind: 'ok', text: c.successText || 'Isso! A resposta é ' + c.answer + '.' };
       beep(true);
       render();
       speak(c.feedback.text);
@@ -245,7 +265,7 @@ const trainingEngineSource = `
     } else {
       S.tries += 1;
       c.missed = (c.missed || []).concat([value]);
-      var hint = S.rules.onMiss === 'dica'
+      var hint = c.missText ? c.missText : S.rules.onMiss === 'dica'
         ? 'Quase. Olhe de novo para a pergunta: ' + c.question
         : S.rules.onMiss === 'pecas'
           ? 'Quase. Conte com as peças e tente outra vez.'
@@ -354,21 +374,21 @@ const trainingEngineSource = `
 
     // 🧩 A regra do desafio (chamada a cada rodada)
     sortear: function (name, a, b) {
-      if (!S.current) return;
+      if (!S.current || S.current.classifying) return;
       var lo = Math.round(num(a, 0)), hi = Math.round(num(b, lo));
       if (hi < lo) { var t = lo; lo = hi; hi = t; }
       hi += S.level;
       S.current.vars[String(name)] = lo + Math.floor(Math.random() * (hi - lo + 1));
     },
     escolher: function (name, list) {
-      if (!S.current) return;
+      if (!S.current || S.current.classifying) return;
       var items = String(list).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
       S.current.vars[String(name)] = items.length ? items[Math.floor(Math.random() * items.length)] : '';
     },
-    perguntar: function (text) { if (S.current) S.current.question = String(text); },
-    certa: function (value) { if (S.current) S.current.answer = value; },
-    erradas: function (kind) { if (S.current) S.current.wrong = String(kind); },
-    mostrar: function (piece, a, b) { if (S.current) S.current.piece = { kind: String(piece), a: a, b: b }; },
+    perguntar: function (text) { if (S.current && !S.current.classifying) S.current.question = String(text); },
+    certa: function (value) { if (S.current && !S.current.classifying) S.current.answer = value; },
+    erradas: function (kind) { if (S.current && !S.current.classifying) S.current.wrong = String(kind); },
+    mostrar: function (piece, a, b) { if (S.current && !S.current.classifying) S.current.piece = { kind: String(piece), a: a, b: b }; },
     valor: function (name) {
       var v = S.current && S.current.vars[String(name)];
       return v === undefined ? 0 : v;
@@ -395,6 +415,125 @@ const trainingEngineSource = `
     quandoErrar: function (fn) { if (typeof fn === 'function') S.events.miss.push(fn); },
     quandoTerminar: function (fn) { if (typeof fn === 'function') S.events.end.push(fn); },
     dizer: function (text) { speak(text); }
+  };
+
+  // Padrões, sequências, ordenar e caixas.
+  function setDefaultQuestion(c, text) { if (!c.question) c.question = text; }
+  api.padrao = function (list) {
+    var c = S.current;
+    if (!c || c.classifying) return;
+    var unit = String(list).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!unit.length) return;
+    var shown = [];
+    var size = unit.length * 2 + Math.floor(Math.random() * unit.length) + 1;
+    for (var i = 0; i < size; i++) shown.push(unit[i % unit.length]);
+    c.sequenceItems = shown;
+    c.answer = unit[size % unit.length];
+    c.textOptions = unit.slice();
+    setDefaultQuestion(c, 'Qual vem agora?');
+  };
+  api.sequencia = function (start, step) {
+    var c = S.current;
+    if (!c || c.classifying) return;
+    var a = num(start, 0), d = num(step, 1);
+    var items = [];
+    for (var i = 0; i < 5; i++) items.push(a + i * d);
+    c.sequenceItems = items;
+    c.answer = a + 5 * d;
+    setDefaultQuestion(c, 'Qual é o próximo número?');
+  };
+  api.ordenarNumeros = function (count, a, b) {
+    var c = S.current;
+    if (!c || c.classifying) return;
+    var n = Math.max(2, Math.min(8, Math.round(num(count, 5))));
+    var lo = Math.round(num(a, 1)), hi = Math.round(num(b, 50));
+    if (hi < lo) { var t = lo; lo = hi; hi = t; }
+    var pool = [];
+    while (pool.length < n && pool.length <= hi - lo) {
+      var v = lo + Math.floor(Math.random() * (hi - lo + 1));
+      if (pool.indexOf(v) === -1) pool.push(v);
+    }
+    c.orderItems = pool;
+    c.answer = pool.slice().sort(function (x, y) { return x - y; }).join(',');
+    c.successText = 'Isso! Na ordem certa.';
+    setDefaultQuestion(c, 'Toque do menor para o maior.');
+  };
+  api.separar = function (count, list) {
+    var c = S.current;
+    if (!c || c.classifying) return;
+    var items = shuffle(String(list).split(',').map(function (x) { return x.trim(); }).filter(Boolean));
+    c.sortItems = items.slice(0, Math.max(1, Math.min(8, Math.round(num(count, 4)))));
+    c.successText = 'Isso! Tudo na caixa certa.';
+    c.missText = 'Alguns itens voltaram. Olhe a regra de novo e tente outra vez.';
+    setDefaultQuestion(c, 'Ponha cada item na caixa certa.');
+  };
+  api.caixa = function (box, when) {
+    var c = S.current;
+    if (!c) return;
+    c.boxes = c.boxes || [];
+    if (c.boxes.indexOf(String(box)) === -1) c.boxes.push(String(box));
+    if (c.classifying && !c.classifying.box && when) c.classifying.box = String(box);
+  };
+  api.resto = function (box) {
+    var c = S.current;
+    if (!c) return;
+    c.boxes = c.boxes || [];
+    if (c.boxes.indexOf(String(box)) === -1) c.boxes.push(String(box));
+    c.restBox = String(box);
+  };
+  api.itemTem = function (text) {
+    var c = S.current;
+    return !!(c && c.classifying && String(c.classifying.item).toLowerCase().indexOf(String(text).toLowerCase()) !== -1);
+  };
+  api.itemNumero = function () {
+    var c = S.current;
+    return c && c.classifying ? num(c.classifying.item, NaN) : NaN;
+  };
+  api.e = function (a, b) { return !!a && !!b; };
+  api.ou = function (a, b) { return !!a || !!b; };
+  api.nao = function (a) { return !a; };
+  api.pecasParaMontar = function (list) {
+    var c = S.current;
+    if (!c || c.classifying) return;
+    c.buildPieces = String(list).split(',').map(function (x) { return num(x.trim(), NaN); }).filter(function (x) { return isFinite(x) && x > 0; });
+  };
+
+  // Robô: a malha, onde começa, o tesouro e as paredes. A rodada é chegar ao tesouro.
+  function robot() {
+    var c = S.current;
+    if (!c.robot) c.robot = { rows: 5, cols: 6, start: [1, 1], goal: [5, 6], walls: [], set: 'setas' };
+    c.answer = 'chegou';
+    c.successText = 'Isso! O robô chegou ao tesouro.';
+    c.missText = 'O robô não chegou. Mude os comandos e tente de novo.';
+    if (!c.question) c.question = 'Monte os comandos para o robô chegar ao tesouro.';
+    return c.robot;
+  }
+  api.malha = function (rows, cols) {
+    if (!S.current || S.current.classifying) return;
+    var r = robot();
+    r.rows = Math.max(2, Math.min(10, Math.round(num(rows, 5))));
+    r.cols = Math.max(2, Math.min(10, Math.round(num(cols, 6))));
+  };
+  api.roboInicio = function (row, col) { if (S.current && !S.current.classifying) robot().start = [Math.round(num(row, 1)), Math.round(num(col, 1))]; };
+  api.tesouro = function (row, col) { if (S.current && !S.current.classifying) robot().goal = [Math.round(num(row, 1)), Math.round(num(col, 1))]; };
+  api.parede = function (row, col) { if (S.current && !S.current.classifying) robot().walls.push([Math.round(num(row, 1)), Math.round(num(col, 1))]); };
+  api.comandosRobo = function (set) { if (S.current && !S.current.classifying) robot().set = String(set); };
+
+  // Situações: a história é declarada a cada rodada; a rodada mostra a cena da vez.
+  api.cena = function (id, text) {
+    if (!S.current || S.current.classifying) return;
+    var st = S.current.story || (S.current.story = { order: [], scenes: {}, choices: {} });
+    st.order.push(String(id));
+    st.scenes[String(id)] = String(text);
+    st.last = String(id);
+    S.current.answer = 'boa';
+    S.current.successText = 'Boa escolha!';
+    S.current.missText = 'Pense de novo: o que pode acontecer depois?';
+  };
+  api.escolha = function (text, to, kind) {
+    var st = S.current && S.current.story;
+    if (!st || !st.last) return;
+    (st.choices[st.last] = st.choices[st.last] || []).push({ text: String(text), to: String(to), kind: String(kind) });
   };
 
   window.__szTreinoInternals = { MECH: MECH, PIECE: PIECE, ART: ART, el: el, num: num };

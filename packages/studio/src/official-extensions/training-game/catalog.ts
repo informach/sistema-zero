@@ -34,7 +34,7 @@ export type TrainingArgKind = 'value' | 'text' | 'number' | 'select' | 'art' | '
 export interface TrainingArgument {
   name: string
   kind: TrainingArgKind
-  value: string | number
+  value: string | number | boolean
   options?: readonly TrainingOption[]
   /** Para `art`: que tipo de arte o seletor lista primeiro. */
   art?: 'scene' | 'character' | 'object'
@@ -88,6 +88,12 @@ export const TRAINING_PIECES: readonly TrainingOption[] = [
   ['só o número', 'numero'],
 ]
 
+export const BOXES: readonly TrainingOption[] = [
+  ['A', 'A'],
+  ['B', 'B'],
+  ['C', 'C'],
+]
+
 export const TRAINING_OPERATIONS: readonly TrainingOption[] = [
   ['×', '*'],
   ['+', '+'],
@@ -95,7 +101,7 @@ export const TRAINING_OPERATIONS: readonly TrainingOption[] = [
   ['÷', '/'],
 ]
 
-const value = (name: string, fallback: string | number): TrainingArgument => ({
+const value = (name: string, fallback: string | number | boolean): TrainingArgument => ({
   name,
   kind: 'value',
   value: fallback,
@@ -238,6 +244,217 @@ export const TRAINING_METHODS: readonly TrainingMethod[] = [
     family: 'rule',
     value: true,
     tooltip: 'Uma conta com dois valores da rodada.',
+  },
+  {
+    method: 'padrao',
+    block: 'pattern',
+    message: 'O padrão repete %1',
+    args: [{ name: 'LIST', kind: 'text', value: 'vermelho, azul' }],
+    family: 'rule',
+    area: 'rule',
+    tooltip:
+      'O pedaço que se repete (separe por vírgula). A rodada mostra o padrão e pergunta o que vem depois.',
+  },
+  {
+    method: 'sequencia',
+    block: 'sequence',
+    message: 'A sequência começa em %1 e anda de %2',
+    args: [value('START', 2), value('STEP', 2)],
+    family: 'rule',
+    area: 'rule',
+    tooltip: 'Uma sequência de números. A rodada pergunta o próximo número.',
+  },
+  {
+    method: 'ordenarNumeros',
+    block: 'to_sort',
+    message: 'Mostrar %1 números de %2 a %3 para pôr em ordem',
+    args: [{ name: 'COUNT', kind: 'number', value: 5 }, value('A', 1), value('B', 50)],
+    family: 'rule',
+    area: 'rule',
+    tooltip: 'A criança põe os números do menor para o maior.',
+  },
+  {
+    method: 'separar',
+    block: 'to_sort_boxes',
+    message: 'Separar %1 itens de %2',
+    args: [
+      { name: 'COUNT', kind: 'number', value: 4 },
+      {
+        name: 'LIST',
+        kind: 'text',
+        value: 'círculo vermelho, triângulo azul, círculo azul, quadrado vermelho',
+      },
+    ],
+    family: 'rule',
+    area: 'rule',
+    tooltip: 'Os itens que a rodada mostra para separar nas caixas.',
+  },
+  {
+    method: 'caixa',
+    block: 'box_when',
+    message: 'Vai para a caixa %1 quando %2',
+    args: [select('BOX', BOXES), value('WHEN', true)],
+    family: 'rule',
+    area: 'rule',
+    tooltip: 'A regra de uma caixa: o item vai para ela quando a condição é verdadeira.',
+  },
+  {
+    method: 'resto',
+    block: 'box_rest',
+    message: 'O resto vai para a caixa %1',
+    args: [select('BOX', [BOXES[1]!, BOXES[0]!, BOXES[2]!])],
+    family: 'rule',
+    area: 'rule',
+    tooltip: 'Para onde vai o item que nenhuma regra pegou.',
+  },
+  {
+    method: 'itemTem',
+    block: 'item_has',
+    message: 'o item tem %1',
+    args: [{ name: 'TEXT', kind: 'text', value: 'vermelho' }],
+    family: 'rule',
+    value: true,
+    tooltip: 'Verdadeiro quando o nome do item tem esta palavra.',
+  },
+  {
+    method: 'itemNumero',
+    block: 'item_number',
+    message: 'o número do item',
+    args: [],
+    family: 'rule',
+    value: true,
+    tooltip: 'O número que o item mostra (quando o item é um número).',
+  },
+  {
+    method: 'e',
+    block: 'and',
+    message: '%1 e %2',
+    args: [value('A', true), value('B', true)],
+    family: 'rule',
+    value: true,
+    tooltip: 'Verdadeiro quando as duas coisas são verdadeiras.',
+  },
+  {
+    method: 'ou',
+    block: 'or',
+    message: '%1 ou %2',
+    args: [value('A', true), value('B', true)],
+    family: 'rule',
+    value: true,
+    tooltip: 'Verdadeiro quando pelo menos uma das duas é verdadeira.',
+  },
+  {
+    method: 'nao',
+    block: 'not',
+    message: 'não %1',
+    args: [value('A', true)],
+    family: 'rule',
+    value: true,
+    tooltip: 'O contrário: verdadeiro vira falso e falso vira verdadeiro.',
+  },
+  {
+    method: 'pecasParaMontar',
+    block: 'build_pieces',
+    message: 'Peças para montar: %1',
+    args: [{ name: 'LIST', kind: 'text', value: '1, 2, 5, 10' }],
+    family: 'pieces',
+    area: 'rule',
+    tooltip: 'Os valores das peças que a criança junta até chegar na resposta (moedas, blocos).',
+  },
+
+  // 🤖 Robô (algoritmos, repetição, decisões e caminhos)
+  {
+    method: 'malha',
+    block: 'grid',
+    message: 'Malha de %1 linhas e %2 colunas',
+    args: [
+      { name: 'ROWS', kind: 'number', value: 5 },
+      { name: 'COLS', kind: 'number', value: 6 },
+    ],
+    family: 'robot',
+    area: 'rule',
+    tooltip: 'O tamanho do labirinto do robô.',
+  },
+  {
+    method: 'roboInicio',
+    block: 'robot_start',
+    message: 'O robô começa na linha %1 coluna %2',
+    args: [
+      { name: 'ROW', kind: 'number', value: 1 },
+      { name: 'COL', kind: 'number', value: 1 },
+    ],
+    family: 'robot',
+    area: 'rule',
+    tooltip: 'Onde o robô começa.',
+  },
+  {
+    method: 'tesouro',
+    block: 'treasure',
+    message: 'Tesouro na linha %1 coluna %2',
+    args: [
+      { name: 'ROW', kind: 'number', value: 5 },
+      { name: 'COL', kind: 'number', value: 6 },
+    ],
+    family: 'robot',
+    area: 'rule',
+    tooltip: 'Aonde o robô precisa chegar.',
+  },
+  {
+    method: 'parede',
+    block: 'wall',
+    message: 'Parede na linha %1 coluna %2',
+    args: [
+      { name: 'ROW', kind: 'number', value: 2 },
+      { name: 'COL', kind: 'number', value: 2 },
+    ],
+    family: 'robot',
+    area: 'rule',
+    tooltip: 'Uma casa onde o robô não pode passar.',
+  },
+  {
+    method: 'comandosRobo',
+    block: 'robot_commands',
+    message: 'Comandos do robô: %1',
+    args: [
+      select('SET', [
+        ['andar nas quatro direções', 'setas'],
+        ['setas e repetir', 'repetir'],
+        ['setas, repetir e se tiver parede', 'se'],
+      ]),
+    ],
+    family: 'robot',
+    area: 'rule',
+    tooltip: 'Que comandos a criança usa para levar o robô.',
+  },
+
+  // 🎭 Situações (escolhas no mundo digital)
+  {
+    method: 'cena',
+    block: 'scene_step',
+    message: 'Cena %1 : %2',
+    args: [
+      { name: 'ID', kind: 'text', value: '1' },
+      { name: 'TEXT', kind: 'text', value: 'Um site pede o endereço da sua casa.' },
+    ],
+    family: 'story',
+    area: 'rule',
+    tooltip: 'Um momento da história.',
+  },
+  {
+    method: 'escolha',
+    block: 'choice',
+    message: 'Escolha %1 leva para a cena %2 e é %3',
+    args: [
+      { name: 'TEXT', kind: 'text', value: 'Pergunto a um adulto antes' },
+      { name: 'TO', kind: 'text', value: '2' },
+      select('KIND', [
+        ['uma boa escolha', 'boa'],
+        ['para pensar de novo', 'repensar'],
+      ]),
+    ],
+    family: 'story',
+    area: 'rule',
+    tooltip: 'Uma escolha da cena anterior e para onde ela leva.',
   },
 
   // 🔷 Peças (mostram a pergunta)

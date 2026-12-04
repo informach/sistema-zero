@@ -14,7 +14,10 @@ validateManifest(trainingGameManifest)
  */
 export const trainingGameExtension: ExtensionDefinition = {
   manifest: trainingGameManifest,
-  examples: defineExtensionExamples(0, async () => []),
+  examples: defineExtensionExamples(
+    6,
+    async () => (await import('./examples')).trainingGameExamples,
+  ),
   conflictsWith: fullscreenConflictsFor('jogo-de-treino'),
   // Quem decide quem usa é o curso que libera os blocos; o nível só não esconde a extensão de
   // quem está começando.

@@ -10,6 +10,7 @@ const EXTENSION_BY_TARGET: Partial<Record<ProjectLifecycleTarget, string>> = {
   'game-3d': 'game-3d',
   'game-3d-advanced': 'game-3d-advanced',
   'world-3d': 'world-3d',
+  'jogo-de-treino': 'jogo-de-treino',
 }
 
 const EXPECTED: Record<ProjectLifecycleTarget, readonly string[]> = {
@@ -22,6 +23,7 @@ const EXPECTED: Record<ProjectLifecycleTarget, readonly string[]> = {
     'SZGameKit3D.start();',
   ],
   'world-3d': ['SZWorld3D.runProject(function __szProjectRun() {', 'SZWorld3D.start();'],
+  'jogo-de-treino': ['SZTreino.runProject(function __szProjectRun() {'],
 }
 
 describe('fábrica e boot do ciclo de vida', () => {
