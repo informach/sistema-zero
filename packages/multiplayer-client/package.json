@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./authoring": "./src/authoring/state.ts",
+    "./authoring": "./src/authoring/index.ts",
     "./bridge": "./src/bridge/index.ts",
     "./effects": "./src/prediction/effects.ts",
     "./transport": "./src/transport.ts",
