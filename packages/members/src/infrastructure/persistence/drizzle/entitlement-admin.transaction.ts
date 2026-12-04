@@ -14,7 +14,7 @@ import type {
 } from '../../../domain/ports/entitlement-admin-transaction.port'
 import type { EntitlementRepository } from '../../../domain/ports/entitlement-repository.port'
 import { lockBillingAccount } from './billing-owner-lock'
-import type { Database } from './db'
+import type { MembersDatabaseExecutor } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
 import { entitlementAdminActions } from './entitlement-admin-schema'
 import { reactToFinancialEntitlementAdmin } from './financial-entitlement-admin-reaction'
@@ -26,7 +26,7 @@ import { entitlements } from './schema'
 /** Explicit admin intent and its exact local mutation. No network or fabricated financial source. */
 export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOfWork {
   constructor(
-    private readonly db: Database,
+    private readonly db: Pick<MembersDatabaseExecutor, 'transaction'>,
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
