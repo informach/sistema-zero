@@ -1,10 +1,70 @@
+import { execFileSync } from 'node:child_process'
+import { createServer, type Server } from 'node:http'
+import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { z } from 'zod'
+
+// Own the fixture under both its dedicated config and the canonical playground suite.
+// Relative page URLs would silently address the playground when normal CI discovers this spec.
+const FixtureSchema = z.strictObject({
+  document: z.string().min(1),
+  parentHTML: z.string().min(1),
+  publicHeroes: z.array(z.tuple([z.number(), z.number(), z.number()])).length(4),
+})
+let server: Server
+let origin: string
+
+test.beforeAll(async () => {
+  let fixture: z.infer<typeof FixtureSchema> | undefined
+  server = createServer((request, response) => {
+    if (!fixture) {
+      response.writeHead(503).end()
+      return
+    }
+    const path = new URL(request.url ?? '/', origin).pathname
+    if (path === '/public-heroes') {
+      response
+        .writeHead(200, { 'Content-Type': 'application/json' })
+        .end(JSON.stringify(fixture.publicHeroes))
+    } else if (path === '/' || path === '/game') {
+      response
+        .writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+        .end(path === '/game' ? fixture.document : fixture.parentHTML)
+    } else response.writeHead(404).end()
+  })
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(0, '127.0.0.1', () => resolve())
+  })
+  const address = server.address()
+  if (!address || typeof address === 'string')
+    throw new Error('A bancada não abriu uma porta local.')
+  origin = `http://127.0.0.1:${address.port}`
+  const source = execFileSync(
+    'bun',
+    ['--no-env-file', 'e2e/fixtures/multiplayer-classic-prelude/serve.ts', '--document', origin],
+    {
+      cwd: fileURLToPath(new URL('../', import.meta.url)),
+      encoding: 'utf8',
+      windowsHide: true,
+      maxBuffer: 16 * 1024 * 1024,
+    },
+  )
+  fixture = FixtureSchema.parse(JSON.parse(source))
+})
+
+test.afterAll(async () => {
+  if (server)
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    )
+})
 
 /** Packaging gate only. No editor, room admission or online publication claim. */
 test('the SDK exists before authored head scripts and keeps the real body canvas connected', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto(origin)
   const frame = page.frameLocator('iframe')
   await expect(frame.getByRole('button', { name: 'Meu botão' })).toBeVisible()
   const facts = await frame
@@ -41,11 +101,11 @@ test('the SDK exists before authored head scripts and keeps the real body canvas
 test('confirmed heroes survive authored clear and reproject against the resized logical stage', async ({
   page,
 }) => {
-  const response = await page.request.get('/public-heroes')
+  const response = await page.request.get(`${origin}/public-heroes`)
   expect(response.ok()).toBe(true)
   const positions: [number, number, number][] = await response.json()
   expect(positions).toHaveLength(4)
-  await page.goto('/')
+  await page.goto(origin)
   const frame = page.frameLocator('iframe')
   await expect(frame.getByRole('button', { name: 'Mudar palco' })).toBeVisible()
   const colors = (width: number, height: number) =>

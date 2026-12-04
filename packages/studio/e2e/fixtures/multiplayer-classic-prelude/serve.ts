@@ -10,7 +10,10 @@ import {
 } from '../../../src/runtime/javascript/classicDocument'
 
 const port = Number(process.env.MULTIPLAYER_PRELUDE_PORT ?? 5238)
-const origin = `http://127.0.0.1:${port}`
+const documentMode = process.argv[2] === '--document'
+const origin = documentMode ? process.argv[3] : `http://127.0.0.1:${port}`
+if (!origin || new URL(origin).origin !== origin)
+  throw new Error('A origem da bancada deve ser absoluta.')
 const data = await authoringFixture()
 const controls = simulatorControls(data.rules)
 const ids = ['game-2d', 'multiplayer']
@@ -44,16 +47,18 @@ const publicHeroes = data.initial.publicState.entities
   .map((entity) => [...entity.position])
 if (publicHeroes.length !== 4) throw new Error('The kernel fixture needs four real player entities')
 data.dispose()
-Bun.serve({
-  hostname: '127.0.0.1',
-  port,
-  fetch(request) {
-    if (new URL(request.url).pathname === '/public-heroes') return Response.json(publicHeroes)
-    return new Response(
-      new URL(request.url).pathname === '/game'
-        ? document
-        : '<!doctype html><iframe title="Jogo da criança" sandbox="allow-scripts" src="/game"></iframe>',
-      { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
-    )
-  },
-})
+const parentHTML =
+  '<!doctype html><iframe title="Jogo da criança" sandbox="allow-scripts" src="/game"></iframe>'
+if (documentMode) {
+  process.stdout.write(JSON.stringify({ document, publicHeroes, parentHTML }))
+} else
+  Bun.serve({
+    hostname: '127.0.0.1',
+    port,
+    fetch(request) {
+      if (new URL(request.url).pathname === '/public-heroes') return Response.json(publicHeroes)
+      return new Response(new URL(request.url).pathname === '/game' ? document : parentHTML, {
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      })
+    },
+  })
