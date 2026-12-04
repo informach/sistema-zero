@@ -19,10 +19,13 @@ export function editorialBoard(
   items: readonly EditorialItemView[],
   filters: EditorialFilters,
 ): Record<EditorialStage, EditorialItemView[]> {
-  const board = Object.fromEntries(EDITORIAL_STAGES.map((stage) => [stage, []])) as Record<
-    EditorialStage,
-    EditorialItemView[]
-  >
+  const board: Record<EditorialStage, EditorialItemView[]> = {
+    pauta: [],
+    autoria_revisao: [],
+    producao: [],
+    qualificacao: [],
+    publicado: [],
+  }
   for (const item of items) {
     if (filters.kind !== 'todos' && item.kind !== filters.kind) continue
     if (filters.audience !== 'todos' && item.audience !== filters.audience) continue

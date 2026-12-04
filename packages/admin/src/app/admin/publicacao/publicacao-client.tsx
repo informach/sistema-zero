@@ -630,7 +630,7 @@ function ItemDialog({
             {publish.kind === 'pelo_conteudo'
               ? 'Publicar no editor do conteúdo já entra na assinatura: quem tem o plano vê na hora. O editor só deixa publicar com a lista abaixo completa, e o item fecha sozinho. Se o conteúdo já está no ar (uma correção numa aula publicada, por exemplo), feche o item aqui quando a lista estiver completa.'
               : 'Sem conteúdo ligado, Publicar só fecha o item no quadro: nada vai ao ar por aqui.'}
-            {publish.kind === 'pronto' ? null : ` ${missingSentence(publish.missing)}`}
+            {'missing' in publish ? ` ${missingSentence(publish.missing)}` : null}
           </p>
         )}
         <section className="grid gap-4 sm:grid-cols-2">
