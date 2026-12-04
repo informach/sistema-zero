@@ -63,6 +63,22 @@ o JWT humano. Custo informado é o custo observado do Estúdio; Pensa/Mural sem 
 não são tratados como gratuitos. Trilhas da Família incluem também cursos parentais existentes,
 sempre por referência. Detalhes em `docs/implantacao/admin-melhoria/revisao-2026-12-04.md`.
 
+## Estorno de curso cujo crédito já foi usado (proposta Família, 04/12/2026)
+
+"Se já houve uso, vincular os pedidos para conciliação e tratamento dos direitos aplicáveis, sem
+criar cobrança automática de surpresa." Em Vendas (`pagamentos/transacoes/transactions-client.tsx`)
+a venda de um curso avulso mostra "Crédito do curso" (`PaymentRow.courseCredit`, opcional: Payments
+antigo não manda). Com o crédito APLICADO, a confirmação do estorno mostra o pedido da família que
+usou o crédito e a caixa "Conferi o pedido ligado e quero estornar o curso."; "Sim, estornar" fica
+apagado até marcar, e o POST leva `{courseCreditAcknowledgment: {claimId, orderId}}` da tela. O
+Payments confere a reserva e o pedido de novo (tela velha → 409 `COURSE_CREDIT_CONFLICT`) e grava
+quem conferiu (`x-auth-user-id` da sessão; nada de ator no corpo). Recusas comprovadas antes de
+efeito (`REFUSED_BEFORE_EFFECT`: crédito da troca ou do curso em uso, conferência exigida, tela
+velha) fecham a confirmação sem deixar "pedido pendente". O BFF
+(`api/payments/transactions/[id]/refund`) aceita o corpo vazio (estorno de sempre) ou só essa
+conferência (`lib/refund-request.ts`, estrito; o resto 400 antes do gateway). Testes:
+`tests/refund-confirmation.test.tsx` e `tests/refund-request.test.ts`.
+
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
 A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola

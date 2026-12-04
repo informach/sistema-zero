@@ -245,3 +245,139 @@ test('review011: crédito em uso é recusa comprovada, mostra destino e não man
     globalThis.fetch = originalFetch
   }
 }, 5000)
+
+test('proposta Família: curso com crédito já usado mostra o pedido ligado e só estorna com a conferência', async () => {
+  const originalFetch = globalThis.fetch
+  const bodies: unknown[] = []
+  const claimId = '30000000-0000-4000-8000-000000000003'
+  const orderId = '40000000-0000-4000-8000-000000000004'
+  let refunded = false
+  const base: PaymentRow = {
+    id: '10000000-0000-4000-8000-000000000021',
+    consumerId: 'funnel',
+    version: 3,
+    status: 'PAID',
+    method: 'PIX',
+    amountInCents: '19700',
+    currency: 'BRL',
+    description: 'Curso avulso',
+    metadata: {},
+    provider: 'EFI',
+    providerPaymentId: 'curso',
+    txid: 'txid-curso',
+    failureReason: null,
+    subscriptionId: null,
+    expiresAt: null,
+    createdAt: '2026-12-01T12:00:00.000Z',
+    paidAt: '2026-12-01T12:00:00.000Z',
+    updatedAt: '2026-12-01T12:00:00.000Z',
+    customer: { name: 'Ana', email: 'ana@example.test', document: '52998224725', phone: null },
+    refundedAt: null,
+    providerRefundId: null,
+    guarantee: null,
+    refundOperation: null,
+    courseCredit: {
+      id: claimId,
+      orderId,
+      familyId: '50000000-0000-4000-8000-000000000005',
+      buyerAccountId: '60000000-0000-4000-8000-000000000006',
+      amountInCents: '19700',
+      state: 'APPLIED',
+      refundAcknowledgment: null,
+    },
+  }
+  const current = (): PaymentRow =>
+    refunded
+      ? {
+          ...base,
+          status: 'REFUNDED',
+          version: 4,
+          refundOperation: {
+            id: '70000000-0000-4000-8000-000000000007',
+            state: 'SUCCEEDED',
+            requestedAt: base.createdAt,
+            observedAt: base.createdAt,
+            completedAt: base.createdAt,
+          },
+          courseCredit: base.courseCredit
+            ? {
+                ...base.courseCredit,
+                refundAcknowledgment: {
+                  claimId,
+                  orderId,
+                  familyId: base.courseCredit.familyId,
+                  amountInCents: '19700',
+                  actorId: 'qa-admin',
+                  acknowledgedAt: '2026-12-04T12:00:00.000Z',
+                },
+              }
+            : null,
+        }
+      : base
+  globalThis.fetch = Object.assign(
+    async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+      const url = new URL(String(input), 'http://admin.test')
+      if (init?.method === 'POST' && url.pathname.endsWith('/refund')) {
+        bodies.push(init.body === undefined ? undefined : JSON.parse(String(init.body)))
+        refunded = true
+        return Response.json(current())
+      }
+      if (url.pathname === `/api/payments/transactions/${base.id}`) return Response.json(current())
+      if (url.pathname === '/api/payments/transactions')
+        return Response.json({ items: [current()], total: 1, limit: 50, offset: 0 })
+      if (url.pathname.startsWith('/api/nfse/')) return Response.json({ items: [], total: 0 })
+      return Response.json({ error: { message: 'Resumo indisponível.' } }, { status: 503 })
+    },
+    { preconnect: () => {} },
+  )
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const button = (label: string) =>
+    [...document.querySelectorAll<HTMLButtonElement>('button')].find(
+      (item) => item.textContent?.trim() === label,
+    )
+  const click = async (label: string) => {
+    const found = button(label)
+    if (!found) throw new Error(`Botão ausente: ${label}`)
+    await act(async () => found.click())
+  }
+  try {
+    setPlatform('kids')
+    await act(async () =>
+      root.render(
+        <PlatformProvider initialPlatform="kids">
+          <TransactionsClient currentRole="admin" />
+        </PlatformProvider>,
+      ),
+    )
+    await act(async () => {
+      await Bun.sleep(350)
+    })
+    const row = container.querySelector('tbody tr')
+    if (!row) throw new Error('Venda deve aparecer.')
+    await act(async () => {
+      row.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    })
+    expect(document.body.textContent).toContain('O estorno pede a conferência desse pedido.')
+    await click('Estornar')
+    expect(document.body.textContent).toContain(orderId)
+    expect(document.body.textContent).toContain('não cria cobrança nova para a família')
+    expect(button('Sim, estornar')?.disabled).toBe(true)
+    await click('Sim, estornar')
+    expect(bodies.length).toBe(0)
+    const check = [...document.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].find(
+      (input) => input.closest('label')?.textContent?.includes('Conferi o pedido ligado'),
+    )
+    if (!check) throw new Error('Caixa da conferência ausente.')
+    await act(async () => check.click())
+    expect(button('Sim, estornar')?.disabled).toBe(false)
+    await click('Sim, estornar')
+    expect(bodies).toEqual([{ courseCreditAcknowledgment: { claimId, orderId } }])
+    expect(document.body.textContent).toContain('Estorno conferido pela equipe')
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+    globalThis.fetch = originalFetch
+  }
+}, 5000)

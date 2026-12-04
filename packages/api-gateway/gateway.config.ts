@@ -737,6 +737,8 @@ const config: GatewayConfigInput = {
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
       transforms: paymentsInternalTransforms,
+      // Corpo opcional: só a conferência do curso já usado (`courseCreditAcknowledgment`).
+      maxBodyBytes: 1024,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },

@@ -20,10 +20,13 @@ import {
   CourseCreditInUseError,
   CourseCreditNotEligibleError,
   CourseCreditNotFoundError,
+  type CourseCreditRefundAcknowledgment,
+  CourseCreditRefundAcknowledgmentRequiredError,
   CourseCreditSourceBusyError,
   type CourseCreditTarget,
   readCourseCreditClaim,
   readCourseCreditHistory,
+  readCourseCreditRefundAcknowledgment,
   readCourseCreditTargets,
 } from './course-credit-claim'
 import {
@@ -525,8 +528,15 @@ export class PaymentAggregate extends AggregateRoot<string> {
     return readRefundOperation(this.state.metadata.refundOperation)
   }
 
-  /** Reserva integral exclusiva. Nova tentativa só após recusa comprovada, nunca UNKNOWN. */
-  requestRefund(now: Date): RefundOperation | null {
+  /**
+   * Reserva integral exclusiva. Nova tentativa só após recusa comprovada, nunca UNKNOWN. Curso
+   * cujo crédito já foi aplicado só é estornado com a conferência da equipe sobre o pedido ligado
+   * (`courseCreditAcknowledgment`), gravada no mesmo CAS.
+   */
+  requestRefund(
+    now: Date,
+    courseCreditAcknowledgment?: Readonly<{ claimId: string; orderId: string; actorId: string }>,
+  ): RefundOperation | null {
     const prior = this.refundOperation
     if (prior && prior.state !== 'REJECTED') return null
     const credit = this.planChangeCredit
@@ -536,8 +546,32 @@ export class PaymentAggregate extends AggregateRoot<string> {
       this.releaseUnstartedPlanChangeCredit(credit.changeId, credit.targetSubscriptionId, now)
     }
     const course = this.courseCredit
-    if (course && course.state !== 'RELEASED') {
-      // Estorno do curso invalida o crédito NÃO usado; em uso, espera a conferência do pedido.
+    if (
+      courseCreditAcknowledgment &&
+      (course?.state !== 'APPLIED' ||
+        course.id !== courseCreditAcknowledgment.claimId ||
+        course.orderId !== courseCreditAcknowledgment.orderId)
+    )
+      throw new CourseCreditConflictError(
+        'O crédito do curso mudou desde a conferência. Abra a venda de novo antes de estornar.',
+      )
+    if (course?.state === 'APPLIED') {
+      if (!courseCreditAcknowledgment) throw new CourseCreditRefundAcknowledgmentRequiredError()
+      // Conferido com o mesmo leitor estrito ANTES de gravar: o que entra sempre volta a ler.
+      const acknowledgment = readCourseCreditRefundAcknowledgment({
+        claimId: course.id,
+        orderId: course.orderId,
+        familyId: course.familyId,
+        amountInCents: course.amountInCents,
+        actorId: courseCreditAcknowledgment.actorId,
+        acknowledgedAt: now.toISOString(),
+      })
+      this.state.metadata = {
+        ...this.state.metadata,
+        courseCreditRefundAcknowledgment: acknowledgment,
+      }
+    } else if (course && course.state !== 'RELEASED') {
+      // Estorno do curso invalida o crédito NÃO usado; com o pedido em andamento, espera.
       if (course.state !== 'RESERVED') throw new CourseCreditInUseError()
       this.state.metadata = {
         ...this.state.metadata,
@@ -817,6 +851,12 @@ export class PaymentAggregate extends AggregateRoot<string> {
     }
     this.state.updatedAt = new Date(now)
     return true
+  }
+
+  get courseCreditRefundAcknowledgment(): CourseCreditRefundAcknowledgment | null {
+    return readCourseCreditRefundAcknowledgment(
+      this.state.metadata.courseCreditRefundAcknowledgment,
+    )
   }
 
   get courseCredit(): CourseCreditClaim | null {
