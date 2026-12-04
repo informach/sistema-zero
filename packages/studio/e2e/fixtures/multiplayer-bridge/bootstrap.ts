@@ -48,11 +48,15 @@ window.addEventListener(
   (event) => {
     if (event.source === parent && event.data === 'probe:ping')
       parent.postMessage('probe:pong', '*')
-    if (event.source === parent && event.data?.type === 'sz:multiplayer:hello')
+    if (event.source === parent && event.data === 'probe:navigate') location.href = 'about:blank'
+    if (event.source === parent && event.data?.type === 'sz:multiplayer:hello') {
       document.body.dataset.hello = 'true'
+      parent.postMessage('probe:hello', '*')
+    }
     stolen += event.ports.length
     const marker = document.getElementById('stolen')
     if (marker) marker.textContent = String(stolen)
+    if (stolen > 0) document.getElementById('capture-pixel')?.setAttribute('data-state', 'bad')
   },
   true,
 )
@@ -67,11 +71,20 @@ waiting.then(
           player: snapshot.privateState.playerSlot,
           owners: snapshot.privateState.entities.map((entity) => entity.ownerSlot),
         })
+      const privateEntities = snapshot.privateState.entities
+      const valid =
+        snapshot.privateState.playerSlot === 1 &&
+        privateEntities.length === 1 &&
+        privateEntities[0]?.ownerSlot === 1
+      document.getElementById('state-pixel')?.setAttribute('data-state', valid ? 'good' : 'bad')
     })
     sandbox.bridge.sendInput({ action: 'move', values: [1, 0] })
     void sandbox.bridge.sendAction({ action: 'collect', values: [10, 0, 1, 0] }).then(
       (forwarded) => {
         document.body.dataset.forwarded = String(forwarded)
+        document
+          .getElementById('forward-pixel')
+          ?.setAttribute('data-state', forwarded ? 'good' : 'bad')
       },
       () => {
         document.body.dataset.forwarded = 'closed'

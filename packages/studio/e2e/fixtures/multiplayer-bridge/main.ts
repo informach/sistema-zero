@@ -47,6 +47,7 @@ interface Probe {
   attack(): Promise<void>
   proof(): Proof
   tryOldState(): boolean
+  navigateChild(): void
 }
 declare global {
   interface Window {
@@ -110,6 +111,9 @@ window.__mp21Probe = {
     }
     const frame = document.createElement('iframe')
     frame.title = options.shell ? 'Casca da prévia' : 'Jogador 1'
+    frame.style.border = '0'
+    frame.style.width = '320px'
+    frame.style.height = '180px'
     if (!options.shell) frame.sandbox.add('allow-scripts')
     const run: Run = {
       frame,
@@ -124,6 +128,21 @@ window.__mp21Probe = {
     runs.push(run)
     current = run
     frame.addEventListener('load', () => run.trace.push('native-frame-load'))
+    const observe = (event: MessageEvent) => {
+      if (
+        event.isTrusted &&
+        event.source === frame.contentWindow &&
+        event.origin === (options.shell ? new URL(shellUrl).origin : 'null') &&
+        event.data === 'probe:hello'
+      )
+        run.trace.push('probe:hello')
+    }
+    window.addEventListener('message', observe)
+    run.controller.signal.addEventListener(
+      'abort',
+      () => window.removeEventListener('message', observe),
+      { once: true },
+    )
     const loaded = new Promise<void>((resolve, reject) => {
       const abort = () => {
         frame.removeEventListener('load', load)
@@ -136,7 +155,7 @@ window.__mp21Probe = {
       run.controller.signal.addEventListener('abort', abort, { once: true })
       frame.addEventListener('load', load, { once: true })
     })
-    const gameDocument = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title></head><body><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
+    const gameDocument = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; style-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title><style nonce="approved">body{margin:0;padding:40px 0 0}.probe{position:fixed;top:0;width:32px;height:32px;background:rgb(250,204,21)}#state-pixel{left:0}#capture-pixel{left:32px}#forward-pixel{left:64px}.probe[data-state=good]{background:rgb(0,128,0)}.probe[data-state=bad]{background:rgb(255,0,0)}</style></head><body><span class="probe" id="state-pixel" role="img" aria-label="Estado privado"></span><span class="probe" id="capture-pixel" data-state="good" role="img" aria-label="Porta protegida"></span><span class="probe" id="forward-pixel" role="img" aria-label="Pedido encaminhado"></span><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
     function waitShell(type: string): Promise<MessageEvent<unknown>> {
       return new Promise((resolve, reject) => {
         const detach = () => {
@@ -284,6 +303,9 @@ window.__mp21Probe = {
   },
   tryOldState() {
     return runs[0]?.host?.pushState(payload.snapshot) ?? false
+  },
+  navigateChild() {
+    current?.frame.contentWindow?.postMessage('probe:navigate', new URL(shellUrl).origin)
   },
 }
 document.body.dataset.ready = 'true'

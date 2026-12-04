@@ -120,6 +120,34 @@ async function close(page: Page) {
   await page.evaluate(() => window.__mp21Probe?.close())
 }
 
+/** Juggler reports empty nested frames with Firefox site isolation enabled. Observe the real
+ * composited pixels and the actual port's host counters, including in the other browsers. */
+async function shellPixels(page: Page): Promise<number[][]> {
+  const box = await page.locator('iframe[title="Casca da prévia"]').boundingBox()
+  if (!box) return []
+  const png = await page.screenshot({ clip: { x: box.x, y: box.y + 16, width: 96, height: 1 } })
+  return page.evaluate(
+    async (data) => {
+      const image = new Image()
+      image.src = data
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.width
+      canvas.height = 1
+      const context = canvas.getContext('2d')
+      if (!context) throw new Error('Sem leitor dos pixels')
+      context.drawImage(image, 0, 0)
+      return [16, 48, 80].map((x) => Array.from(context.getImageData(x, 0, 1, 1).data).slice(0, 3))
+    },
+    `data:image/png;base64,${png.toString('base64')}`,
+  )
+}
+const CONFIRMED_PIXELS = [
+  [0, 128, 0],
+  [0, 128, 0],
+  [0, 128, 0],
+]
+
 test.afterEach(async ({ page }, info) => {
   if (info.status !== info.expectedStatus && !page.isClosed())
     console.info('Multiplayer bridge diagnostic:', JSON.stringify(await proof(page)))
@@ -220,12 +248,7 @@ test('a casca canônica de outro site entrega a porta só ao quadro opaco intern
 }) => {
   await start(page)
   expect(await open(page, { shell: true })).toBe(true)
-  const child = page
-    .frameLocator('iframe[title="Casca da prévia"]')
-    .frameLocator('iframe[title="Jogo"]')
-  await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
-  await expect(child.locator('#state')).toContainText('"owners":[1]')
-  await expect(child.locator('#stolen')).toHaveText('0')
+  await expect.poll(() => shellPixels(page)).toEqual(CONFIRMED_PIXELS)
   await expect.poll(() => proof(page)).toMatchObject({ state: 'ready', inputs: 1, actions: 1 })
   await close(page)
   await expect
@@ -238,11 +261,8 @@ test('cem trocas pela casca revogam cada porta antiga sem manter quadros', async
   await start(page)
   for (let cycle = 0; cycle < 100; cycle++) {
     expect(await open(page, { shell: true })).toBe(true)
-    const child = page
-      .frameLocator('iframe[title="Casca da prévia"]')
-      .frameLocator('iframe[title="Jogo"]')
-    await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
-    await expect(child.locator('#stolen')).toHaveText('0')
+    await expect.poll(() => proof(page)).toMatchObject({ inputs: cycle + 1, actions: cycle + 1 })
+    await expect.poll(() => shellPixels(page)).toEqual(CONFIRMED_PIXELS)
   }
   await close(page)
   expect(await page.evaluate(() => window.__mp21Probe?.tryOldState())).toBe(false)
@@ -259,13 +279,7 @@ test('cem trocas pela casca revogam cada porta antiga sem manter quadros', async
 test('navegar o quadro interno encerra a capacidade antes de outro jogo', async ({ page }) => {
   await start(page)
   expect(await open(page, { shell: true })).toBe(true)
-  const child = page
-    .frames()
-    .find((frame) => frame.parentFrame()?.url().includes(CLASSIC_SHELL_PATH))
-  if (!child) throw new Error('Quadro opaco não encontrado')
-  await child.evaluate(() => {
-    location.href = 'about:blank'
-  })
+  await page.evaluate(() => window.__mp21Probe?.navigateChild())
   await expect.poll(() => proof(page)).toMatchObject({ state: 'failed', leaves: 1, closed: 1 })
   await close(page)
 })
@@ -288,13 +302,10 @@ test('casca antiga sem a versão do canal é recusada sem fallback', async ({ pa
 test('um irmão com nonce e sequência conhecidos não atravessa a casca', async ({ page }) => {
   await start(page)
   const waiting = open(page, { shell: true, wrongParent: true })
-  const child = page
-    .frameLocator('iframe[title="Casca da prévia"]')
-    .frameLocator('iframe[title="Jogo"]')
-  await expect(child.locator('body')).toHaveAttribute('data-hello', 'true')
+  await expect.poll(async () => (await proof(page))?.trace).toContain('probe:hello')
   await page.evaluate(() => window.__mp21Probe?.attack())
   expect(await proof(page)).toMatchObject({ state: 'opening', inputs: 0, actions: 0, attacks: 1 })
-  await expect(child.locator('#stolen')).toHaveText('0')
+  await expect.poll(async () => (await shellPixels(page))[1]).toEqual([0, 128, 0])
   await close(page)
   expect(await waiting).toBe(false)
 })
@@ -304,11 +315,7 @@ test('pela casca, o código não captura a porta com objetos globais ou eventos 
 }) => {
   await start(page)
   expect(await open(page, { shell: true, poisonGlobals: true, spoofEvents: true })).toBe(true)
-  const child = page
-    .frameLocator('iframe[title="Casca da prévia"]')
-    .frameLocator('iframe[title="Jogo"]')
-  await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
-  await expect(child.locator('#stolen')).toHaveText('0')
+  await expect.poll(() => shellPixels(page)).toEqual(CONFIRMED_PIXELS)
   expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
   await close(page)
 })
