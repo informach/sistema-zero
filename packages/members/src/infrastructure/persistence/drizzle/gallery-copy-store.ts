@@ -23,6 +23,7 @@ export async function reserveGalleryCopy(
 ): Promise<void> {
   let pendingCount: number
   if (subjectKind === null) {
+    // Caminho antigo: conta as do UUID inteiro, como antes.
     const [pending] = await tx
       .select({ total: count() })
       .from(galleryCopyAttempts)
@@ -35,14 +36,19 @@ export async function reserveGalleryCopy(
       )
     pendingCount = pending?.total ?? 0
   } else {
+    // Jornada única (0244): só as do próprio sujeito. Cópia pendente numa aula ainda sem vínculo
+    // do mesmo tipo não é escondida do limite: pede classificação, como os outros fatos.
     const [counts] = await tx.execute<{ unclassified: number; total: number }>(sql`
-      select count(*) filter (where ${learningLessonSubjects.subjectKind} is null)::int as unclassified,
-        count(*) filter (where ${learningLessonSubjects.subjectKind}=${subjectKind})::int as total
+      select count(*) filter (where ${learningLessonSubjects.subjectId} is null)::int as unclassified,
+        count(*)::int as total
       from ${galleryCopyAttempts}
       left join ${lessonBlocks} on ${lessonBlocks.id}=${galleryCopyAttempts.blockId}
-      left join ${learningLessonSubjects} on ${learningLessonSubjects.subjectId}=${galleryCopyAttempts.userId}
+      left join ${learningLessonSubjects}
+        on ${learningLessonSubjects.subjectKind}=${galleryCopyAttempts.subjectKind}
+        and ${learningLessonSubjects.subjectId}=${galleryCopyAttempts.userId}
         and ${learningLessonSubjects.lessonId}=${lessonBlocks.lessonId}
       where ${galleryCopyAttempts.userId}=${attempt.userId}::uuid
+        and ${galleryCopyAttempts.subjectKind}=${subjectKind}
         and ${galleryCopyAttempts.retainedAt} is null and ${galleryCopyAttempts.completedAt} is null`)
     if (counts?.unclassified) throw new LearningSubjectClassificationRequiredError()
     pendingCount = counts?.total ?? 0

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { and, desc, eq } from 'drizzle-orm'
+import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import type {
   CourseRatingRepository,
   CourseRatingUpsert,
@@ -26,11 +27,20 @@ export class DrizzleCourseRatingRepository implements CourseRatingRepository {
     courseId: string,
     fields: CourseRatingUpsert,
     now: Date,
+    subjectKind: LessonFactKind,
   ): Promise<CourseRating> {
     // Overwrite puro (ver port): `createdAt` fica FORA do `set` (preserva o 1º registro).
     const [row] = await this.db
       .insert(courseRatings)
-      .values({ id: randomUUID(), userId, courseId, ...fields, createdAt: now, updatedAt: now })
+      .values({
+        id: randomUUID(),
+        userId,
+        subjectKind,
+        courseId,
+        ...fields,
+        createdAt: now,
+        updatedAt: now,
+      })
       .onConflictDoUpdate({
         target: [courseRatings.userId, courseRatings.courseId],
         set: { ...fields, updatedAt: now },

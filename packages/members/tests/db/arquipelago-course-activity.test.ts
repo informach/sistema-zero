@@ -27,8 +27,8 @@ describe.skipIf(!testDatabaseUrl)('aulas concluídas para o Arquipélago (SQL re
 
   async function concluir(userId: string, quando: string) {
     await conn.sql`
-      insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-      values (${randomUUID()}, ${userId}, ${randomUUID()}, ${curso}, ${quando}::timestamptz)`
+      insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+      values (${randomUUID()}, ${userId}, ${randomUUID()}, ${curso}, ${quando}::timestamptz, 'learner_profile')`
   }
 
   beforeAll(async () => {
@@ -37,7 +37,7 @@ describe.skipIf(!testDatabaseUrl)('aulas concluídas para o Arquipélago (SQL re
     // O banco é compartilhado entre os arquivos de tests/db: preparação ADITIVA.
     await conn.sql.unsafe(`create table if not exists members.lesson_completions (
       id uuid primary key, user_id uuid not null, lesson_id uuid not null,
-      course_id uuid not null, completed_at timestamptz not null)`)
+      course_id uuid not null, completed_at timestamptz not null, subject_kind text)`)
     // Outro arquivo (content-readiness-fixture) pode ter criado a tabela antes, sem id e sem
     // completed_at: as colunas que esta prova usa entram aqui também.
     await conn.sql.unsafe(`alter table members.lesson_completions
@@ -45,6 +45,7 @@ describe.skipIf(!testDatabaseUrl)('aulas concluídas para o Arquipélago (SQL re
       add column if not exists user_id uuid,
       add column if not exists lesson_id uuid,
       add column if not exists course_id uuid,
+      add column if not exists subject_kind text,
       add column if not exists completed_at timestamptz not null default now()`)
     await concluir(lia, '2026-10-26T15:00:00Z')
     await concluir(lia, '2026-10-24T09:00:00Z')

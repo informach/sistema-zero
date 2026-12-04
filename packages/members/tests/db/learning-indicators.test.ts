@@ -115,6 +115,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       parents.slice(0, 10).map((userId) => ({
         id: randomUUID(),
         userId,
+        subjectKind: 'learner_profile',
         lessonId: first,
         courseId,
         positionSeconds: 30,
@@ -126,6 +127,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       ...parents.map((userId) => ({
         id: randomUUID(),
         userId,
+        subjectKind: 'learner_profile',
         lessonId: first,
         courseId,
         completedAt: new Date(now.getTime() - DAY),
@@ -134,6 +136,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         [second, third].map((lessonId) => ({
           id: randomUUID(),
           userId,
+          subjectKind: 'learner_profile',
           lessonId,
           courseId,
           completedAt: new Date(now.getTime() - DAY),
@@ -145,6 +148,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     const testAccount = randomUUID()
     const kids = Array.from({ length: 10 }, () => ({
       userId: randomUUID(),
+      subjectKind: 'learner_profile',
       accountId: randomUUID(),
     }))
     await db.insert(usageTimeDays).values([

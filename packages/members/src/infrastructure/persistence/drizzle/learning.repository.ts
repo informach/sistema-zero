@@ -173,6 +173,7 @@ export class DrizzleLearningRepository implements LearningRepository {
       .where(
         and(
           eq(learningAttempts.id, id),
+          eq(learningAttempts.subjectKind, owner.subjectKind),
           eq(learningAttempts.userId, owner.userId),
           eq(learningAttempts.accountId, owner.accountId),
         ),

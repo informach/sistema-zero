@@ -55,16 +55,16 @@ describe.skipIf(!url)('lembretes do curso e dias de surpresa: Postgres real', ()
     await sql`insert into members.gamification_profiles (id, user_id, account_id, created_at, updated_at)
       values (${randomUUID()}, ${profile}, ${acc[2]!}, now(), now()),
              (${randomUUID()}, ${shared}, ${acc[3]!}, now(), now())`
-    await sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at)
-      values (${randomUUID()}, ${acc[0]!}, ${lesson1}, ${randomUUID()}, ${new Date(NOW.getTime() - 9 * DAY).toISOString()}),
-             (${shared}, ${acc[4]!}, ${lesson1}, ${randomUUID()}, now())`
+    await sql`insert into members.lesson_navigation (user_id, account_id, lesson_id, section_id, updated_at, subject_kind)
+      values (${randomUUID()}, ${acc[0]!}, ${lesson1}, ${randomUUID()}, ${new Date(NOW.getTime() - 9 * DAY).toISOString()}, 'learner_profile'),
+             (${shared}, ${acc[4]!}, ${lesson1}, ${randomUUID()}, now(), 'learner_profile')`
     await sql`insert into members.gamification_profiles (id, user_id, account_id, created_at, updated_at)
       select ${randomUUID()}, user_id, account_id, now(), now()
         from members.lesson_navigation where account_id = ${acc[0]!}`
-    await sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at)
-      values (${randomUUID()}, ${profile}, ${lesson1}, ${course.id}, ${new Date(NOW.getTime() - 3 * DAY).toISOString()}),
-             (${randomUUID()}, ${profile}, ${lesson2}, ${course.id}, ${new Date(NOW.getTime() - 2 * DAY).toISOString()}),
-             (${randomUUID()}, ${acc[5]!}, ${parentsLesson}, ${parents.id}, ${new Date(NOW.getTime() - DAY).toISOString()})`
+    await sql`insert into members.lesson_completions (id, user_id, lesson_id, course_id, completed_at, subject_kind)
+      values (${randomUUID()}, ${profile}, ${lesson1}, ${course.id}, ${new Date(NOW.getTime() - 3 * DAY).toISOString()}, 'learner_profile'),
+             (${randomUUID()}, ${profile}, ${lesson2}, ${course.id}, ${new Date(NOW.getTime() - 2 * DAY).toISOString()}, 'learner_profile'),
+             (${randomUUID()}, ${acc[5]!}, ${parentsLesson}, ${parents.id}, ${new Date(NOW.getTime() - DAY).toISOString()}, 'adult_account')`
   })
 
   afterAll(async () => {

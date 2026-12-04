@@ -68,6 +68,10 @@ publicar antes no mesmo número, esta frente gera o seguinte.
 | Hub | 0032 | 0033 (se precisar) |
 | Catalog | 0019 | 0020 (se precisar) |
 
+Uso até agora no Members: 0239 e 0245 (J1) e 0241–0244 (J2). A 0240 (`learning_saved_courses`) é da
+frente Família, publicada em `f16b825fb` enquanto o J2 estava aberto. As migrations do J2 foram
+geradas de novo depois dela, com `when` posterior.
+
 ## Lotes
 
 ### Lote 0. Preparação
@@ -76,3 +80,87 @@ publicar antes no mesmo número, esta frente gera o seguinte.
 - Reserva e inventário dos arquivos comuns registrados em
   [`../fase-1/coordenacao-frentes.md`](../fase-1/coordenacao-frentes.md).
 - Ponteiros em `packages/members/CLAUDE.md` e `packages/institutions/CLAUDE.md`.
+
+### J1. Inventário e equivalências (`799e920ad`)
+
+- Tabela `course_equivalences` (migration 0239): cópia `-adulto` → curso canônico, só com a prova
+  do `metadata.contentMirror`. A prova descarta entradas que já não existem e deixa de fora,
+  listados, os itens ambíguos. Nada é inferido por título, slug ou vídeo.
+- Script `packages/members/scripts/jornada-unica.ts`: `inventory [--holders]` (só leitura) e
+  `apply-equivalences --expect-database --actor`. Na produção quem roda é a coordenação.
+- Curso com equivalência gravada não pode ser apagado (409 `COURSE_EQUIVALENCE_IN_USE`). A tabela
+  não aceita UPDATE, DELETE nem TRUNCATE, também em sessão de réplica (0245, no padrão da 0231).
+
+### J2. Tipo do sujeito nos fatos de aula (expansão)
+
+A J2 da proposta ("chaves completas por sujeito") foi dividida em duas entregas, porque a migration
+do preDeploy tem de valer para a versão que ainda está rodando (`docs/ambientes-e-fluxo.md`,
+"Mudanças que precisam de sequência própria"). Trocar as chaves no mesmo deploy derrubaria as
+gravações de aula da versão anterior até o container novo subir.
+
+**Esta entrega (expansão), compatível com a versão em execução:**
+
+- `subject_kind` (`learner_profile` ou `adult_account`) entra, opcional, nas 13 tabelas de fatos
+  de aula: navegação, partes, blocos, tentativas, conclusões, quiz, posição do vídeo, entregas,
+  vínculo do projeto, evidências, downloads de material, opinião antiga e cópias da galeria.
+- Migrations:
+  1. 0241: coluna opcional. Começa com `lock_timeout` de 5 s e pega as 13 travas de uma vez.
+     O drizzle roda as pendentes numa transação só, e as travas valem até o commit. Se houver uma
+     consulta longa na frente, o preDeploy falha, a versão anterior segue servindo e o deploy é
+     refeito.
+  2. 0242: tabela de recibos `subject_kind_backfill_receipts`.
+  3. 0243 (custom): preenche o histórico e cria o gatilho de compatibilidade. A versão anterior
+     continua gravando sem o tipo durante o deploy; o gatilho dá o tipo pela mesma regra do
+     preenchimento.
+  4. 0244: CHECK dos dois valores.
+- O `ON CONFLICT` continua mirando as chaves antigas, que ainda valem. Mirar uma chave nova com a
+  antiga em vigor faria a segunda de duas gravações simultâneas dar erro em vez de conflito
+  resolvido.
+- Duração no deploy: o preenchimento reescreve as 13 tabelas com as travas pegas. O volume da
+  produção é pequeno hoje. Mesmo assim, a promoção deve ser fora do horário de aula, com a
+  contagem das tabelas conferida antes.
+- O preenchimento e o gatilho classificam cada fato, nesta ordem:
+  1. pelo vínculo já classificado da aula (`learning_lesson_subjects`);
+  2. pelo público do curso: Kids com criança dá perfil, o resto dá conta adulta;
+  3. no fato sem aula, pela conta registrada.
+  O preenchimento deixa recibo por tabela.
+- As chaves antigas, sem o tipo, continuam valendo. A recusa por UUID igual também continua: o
+  vínculo de uma aula é de um tipo só, e a recompensa mantém a recusa
+  `reward_namespace_conflict`.
+- Quem grava e lê:
+  - O caminho nativo grava e lê pelo sujeito da sessão (`learningSubjectCoordinates`).
+  - Os caminhos antigos gravam pelo curso (`legacyLessonFactKind`: público e tipo de aluno), a
+    mesma regra do preenchimento, inclusive o `LearningService`. O tipo vindo do cabeçalho da
+    sessão não decide nada nesses caminhos. A aula ao vivo segue a mesma regra, tirada do curso
+    do bloco.
+  - Os relatórios usam o público do recorte (`lessonFactKindOfAudience`), nunca o par (usuário,
+    conta): um perfil pode ter o mesmo UUID da conta que o criou.
+- Quando a equipe classifica o histórico de uma aula cujo curso já não existe, os fatos passam a
+  ter o tipo decidido, junto com o vínculo (`relabelLessonFactsSubjectKind`). Nas outras aulas o
+  tipo decidido é o do curso, igual ao gravado.
+- Prova: `members/tests/db/lesson-fact-subject-kind.test.ts`. Cobre a gravação e a leitura pelo
+  tipo, o gatilho da versão anterior, o preenchimento com recibo e o CHECK.
+
+**J2b (contrato), entrega seguinte:**
+
+Só pode ir para a produção depois que a produção estiver rodando o código desta expansão. A
+coordenação decide quando promover.
+
+- `subject_kind` obrigatório. Saem as chaves antigas e o gatilho. As PKs e UNIQUEs passam a ter o
+  tipo, e o `ON CONFLICT` passa a mirá-las na mesma entrega. `learning_lesson_subjects` fica com
+  PK `(subject_kind, subject_id, lesson_id)`.
+- `xp_events` e `teacher_threads` passam a incluir o público no UNIQUE. A busca e o lock de
+  recados passam a usar o público. Sai a recusa `reward_namespace_conflict`.
+- A prova obrigatória do documento da Jornada: adulto e perfil com o mesmo UUID na mesma aula e
+  no mesmo bloco, cada um com os próprios fatos. Os testes que hoje esperam conflito por UUID
+  igual passam a provar que um não adota o histórico do outro.
+- Achados da revisão do J2 que só existem quando os dois tipos convivem no mesmo UUID:
+  - restaurar e marcar como revisada a entrega pelo tipo;
+  - o portão das partes e os contadores de progresso pelo tipo;
+  - a remoção da conta adulta apagando só fatos `adult_account`;
+  - os leitores de vínculo (relatório, projeto ao vivo, inventário) juntando pelo tipo.
+- Leitores antigos que ainda leem só pelo UUID passam a receber o sujeito da sessão. São os
+  repositórios legados de progresso, vídeo, entrega, quiz e opinião, a limpeza de dados, os
+  lembretes, os indicadores, a saúde do curso e o ciclo dos desafios. Hoje isso não mistura
+  sujeitos: cada curso é estudado por um público só e a chave antiga impede dois tipos na mesma
+  aula. Na J4 o curso canônico passa a servir os dois públicos.

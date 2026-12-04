@@ -123,7 +123,8 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       'kids',
     )
     grantLifetime(ctx.entitlements, { userId: USER, courseRef: slug })
-    for (const id of lessonIds) await ctx.progress.markComplete(USER, id, courseId, new Date())
+    for (const id of lessonIds)
+      await ctx.progress.markComplete(USER, id, courseId, new Date(), 'adult_account')
     const { lessonId, blockId } = seedCertificateLesson(ctx.courses, courseId, moduleId)
     const headers = {
       ...authHeaders,
@@ -172,7 +173,8 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     )
     grantLifetime(ctx.entitlements, { userId: parent, courseRef: slug })
     const { lessonId, blockId } = seedCertificateLesson(ctx.courses, courseId, moduleId)
-    for (const id of lessonIds) await ctx.progress.markComplete(USER, id, courseId, new Date())
+    for (const id of lessonIds)
+      await ctx.progress.markComplete(USER, id, courseId, new Date(), 'adult_account')
     const headers = {
       ...authHeaders,
       'x-auth-account-id': parent,

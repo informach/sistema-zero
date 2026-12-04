@@ -55,9 +55,12 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     await conn.sql.unsafe(`create table if not exists members.courses (
       id uuid primary key,
       slug text,
-      title text
+      title text,
+      audience text,
+      learner text
     )`)
-    for (const col of ['slug text', 'title text']) {
+    // Jornada única: a restauração tira o dono do público do curso (Kids com criança = perfil).
+    for (const col of ['slug text', 'title text', 'audience text', 'learner text']) {
       await conn.sql.unsafe(`alter table members.courses add column if not exists ${col}`)
     }
     await conn.sql.unsafe(`create table if not exists members.modules (
@@ -109,6 +112,7 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     )
     await conn.sql.unsafe(`create table if not exists members.studio_submissions (
       user_id uuid not null,
+      subject_kind text,
       account_id uuid,
       id uuid,
       block_id uuid,
@@ -127,6 +131,7 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     )`)
     for (const col of [
       'id uuid',
+      'subject_kind text',
       'account_id uuid',
       'block_id uuid',
       'lesson_id uuid',
@@ -163,7 +168,8 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     await conn.sql.unsafe('truncate table members.lessons cascade')
     await conn.sql.unsafe('truncate table members.modules cascade')
     await conn.sql.unsafe('truncate table members.courses cascade')
-    await conn.sql`insert into members.courses (id, slug, title) values (${courseId}, ${`curso-${courseId.slice(0, 8)}`}, 'Curso')`
+    await conn.sql`insert into members.courses (id, slug, title, audience, learner)
+      values (${courseId}, ${`curso-${courseId.slice(0, 8)}`}, 'Curso', 'kids', 'child')`
     await conn.sql`insert into members.modules (id, course_id, title, sort_order) values (${moduleId}, ${courseId}, 'M1', 0)`
     await conn.sql`insert into members.lessons (id, module_id, course_id, slug, title, sort_order)
       values (${lessonId}, ${moduleId}, ${courseId}, ${`aula-${lessonId.slice(0, 8)}`}, 'Dia 1', 0)`
@@ -256,8 +262,8 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
 
   test('🚨 NUNCA sobrescreve uma entrega viva (a criança que reenviou vence)', async () => {
     const vivo = { name: 'reenvio da criança', files: { 'index.html': '<p>novo</p>' } }
-    await conn.sql`insert into members.studio_submissions (id, user_id, account_id, block_id, lesson_id, course_id, project, submitted_at)
-      values (${randomUUID()}, ${crianca}, ${responsavel}, ${studioBlockId}, ${lessonId}, ${courseId}, ${JSON.stringify(vivo)}::jsonb, now())`
+    await conn.sql`insert into members.studio_submissions (id, user_id, subject_kind, account_id, block_id, lesson_id, course_id, project, submitted_at)
+      values (${randomUUID()}, ${crianca}, 'learner_profile', ${responsavel}, ${studioBlockId}, ${lessonId}, ${courseId}, ${JSON.stringify(vivo)}::jsonb, now())`
 
     const result = await restoreStudioSubmissions(conn.sql, [item()], {
       dryRun: false,
@@ -287,8 +293,8 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     const outroBloco = randomUUID()
     await conn.sql`insert into members.lesson_blocks (id, lesson_id, kind, sort_order, content)
       values (${outroBloco}, ${lessonId}, 'studio', 5, '{"kind":"studio"}'::jsonb)`
-    await conn.sql`insert into members.studio_submissions (id, user_id, account_id, block_id, lesson_id, course_id, project, submitted_at)
-      values (${randomUUID()}, ${crianca}, ${responsavel}, ${outroBloco}, ${lessonId}, ${courseId}, '{"files":{}}'::jsonb, now())`
+    await conn.sql`insert into members.studio_submissions (id, user_id, subject_kind, account_id, block_id, lesson_id, course_id, project, submitted_at)
+      values (${randomUUID()}, ${crianca}, 'learner_profile', ${responsavel}, ${outroBloco}, ${lessonId}, ${courseId}, '{"files":{}}'::jsonb, now())`
 
     const result = await restoreStudioSubmissions(conn.sql, [item({ accountId: undefined })], {
       dryRun: false,

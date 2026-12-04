@@ -23,6 +23,7 @@ import {
   withLearningLessonRead,
   withLearningLessonWrite,
 } from './learning-lesson-context'
+import type { LearningFactCoordinates } from './learning-subject-coordinates'
 import { activeLessonBlocks, studioLessonBindings } from './schema'
 import {
   insertStudioLessonBinding,
@@ -89,7 +90,7 @@ export class DrizzleLearningStudioBindingRepository implements LearningStudioBin
 
   private async resolve(
     tx: StudioBindingTransaction,
-    owner: { userId: string; accountId: string },
+    owner: LearningFactCoordinates,
     block: LearningStudioBlock,
     publication: LearningLessonPublication,
     confirmation?: LearningStudioConfirmation,
@@ -113,6 +114,7 @@ export class DrizzleLearningStudioBindingRepository implements LearningStudioBin
       .from(studioLessonBindings)
       .where(
         and(
+          eq(studioLessonBindings.subjectKind, owner.subjectKind),
           eq(studioLessonBindings.userId, owner.userId),
           eq(studioLessonBindings.blockId, block.blockId),
         ),
