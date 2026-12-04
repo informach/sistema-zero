@@ -824,6 +824,19 @@ const config: GatewayConfigInput = {
       audit: {},
     },
     {
+      // Proposta Família: pausa mensal (cancela a renovação e agenda o lembrete de 30 ou 60 dias).
+      id: 'payments-my-subscription-pause',
+      methods: ['POST'],
+      pathPattern: '/payments/my/subscriptions/:id/pause',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    {
       id: 'payments-my-card-config',
       methods: ['GET'],
       pathPattern: '/payments/my/card-config',

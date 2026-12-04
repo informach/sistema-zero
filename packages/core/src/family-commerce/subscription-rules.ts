@@ -39,3 +39,28 @@ export function familyGraceAccessEnd(paidEndsAt: string): string {
   if (!Number.isFinite(paid)) throw new Error('Fim pago inválido.')
   return new Date(paid + FAMILY_SUBSCRIPTION_RULES.graceDays * DAY_MS).toISOString()
 }
+
+/** Dias do lembrete da pausa que a família pode escolher (30 ou 60). */
+export type FamilyPauseReminderDays = 30 | 60
+
+export function isFamilyPauseReminderDays(value: unknown): value is FamilyPauseReminderDays {
+  return typeof value === 'number' && FAMILY_SUBSCRIPTION_RULES.pauseReminderDays.includes(value)
+}
+
+/**
+ * Quando a pausa lembra a família: os dias escolhidos contados a partir do fim pago (a pausa
+ * começa quando o período já pago termina, e o acesso vai até ele). Se o fim pago já passou (a
+ * família pausou durante a carência) ou não é conhecido, conta a partir do pedido.
+ */
+export function familyPauseReminderAt(input: {
+  paidEndsAt: string | null
+  requestedAt: string
+  days: FamilyPauseReminderDays
+}): string {
+  const requested = Date.parse(input.requestedAt)
+  if (!Number.isFinite(requested)) throw new Error('Data do pedido inválida.')
+  if (!isFamilyPauseReminderDays(input.days)) throw new Error('Dias do lembrete inválidos.')
+  const paid = input.paidEndsAt === null ? Number.NaN : Date.parse(input.paidEndsAt)
+  const from = Number.isFinite(paid) ? Math.max(paid, requested) : requested
+  return new Date(from + input.days * DAY_MS).toISOString()
+}

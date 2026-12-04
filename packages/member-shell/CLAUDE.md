@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`payments.pauseMySubscription(id, reminderDays)` → `POST /payments/my/subscriptions/:id/pause`;
+rota `paymentsMySubscriptionPause.POST` (UUID, corpo estrito `{reminderDays: 30|60}` até 1 KB). A
+guarda é `requireOwnBillingSession` (a da troca de cartão): suporte em qualquer modo e sessão da
+criança não pausam. `MySubscriptionView.pause?` (`SubscriptionPauseView`, opcional: payments
+antigo). Teste: `tests/subscription-pause-routes.test.ts`.
+
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /hub/showcase/family`

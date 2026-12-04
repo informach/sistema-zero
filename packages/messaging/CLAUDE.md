@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Lembrete da pausa mensal (proposta Família, 04/12/2026)
+
+`scripts/family-pause-templates.ts` → `family-pause-reminder` (só e-mail, consumer `payments`,
+variáveis `nome`, `dias`, `link`), composto no `seed-templates.ts`. A copy diz que a assinatura não
+foi renovada, que nenhuma cobrança acontece sem nova contratação e que o histórico fica preservado;
+nunca promete reativação. Rodar o seed antes de ligar a assinatura familiar. Teste:
+`tests/unit/family-pause-templates.test.ts`. O seed restrito da regularização
+(`scripts/recovery-template-seed.ts`) passou a esperar os DOZE modelos (Kids, adulto e família).
+
 ## Avisos da regularização da assinatura familiar (proposta Família, 04/12/2026)
 
 `scripts/subscription-recovery-templates.ts` ganhou `recovery-family-{initial,reminder,recovered,
@@ -100,7 +109,7 @@ Porta **3006**. Schema Postgres próprio **`messaging`**.
    renewal-reminder:<entitlementId>:<expiresOn>`). ⚠️ **É e-mail só** (o members NÃO carrega
    telefone — `AccountIdentity` = `{id,email,firstName}` por decisão de privacidade); NÃO existe
    template/braço whatsapp deste. Para mandar por WhatsApp um dia, precisaria expor o telefone no auth→members;
-   `recovery-{kids|adult}-{initial|reminder|recovered|canceled}` (e-mail): oito
+   `recovery-{kids|adult|family}-{initial|reminder|recovered|canceled}` (e-mail): doze
    modelos de regularização solicitados pelo Payments. O envio antigo
    `subscription-charge-failed` foi retirado do Funil; suas linhas históricas
    podem ser desativadas pelo seed restrito, sem apagar mensagens anteriores.

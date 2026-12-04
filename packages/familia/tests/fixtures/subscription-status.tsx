@@ -75,3 +75,132 @@ test('adulto distingue leitura indisponível, lista com pagamento incerto e atua
   expect(host.textContent).not.toContain('Alterar cartão')
   expect(calls).toEqual(['GET', 'GET', 'GET'])
 })
+
+// Proposta Família, "Pausa mensal": cancelar a próxima renovação e lembrete em 30 ou 60 dias.
+test('a família pausa o mensal com o lembrete escolhido e vê a data do lembrete', async () => {
+  const calls: { url: string; method: string; body: unknown }[] = []
+  let paused = false
+  const base = {
+    id: 'qa-family-monthly',
+    status: 'ACTIVE',
+    amountInCents: '29700',
+    currency: 'BRL',
+    card: { brand: 'visa', last4: '4242' },
+    intervalMonths: 1,
+    repeats: null,
+    cyclesCompleted: 1,
+    lastChargeAt: null,
+    description: 'Sistema Zero Família',
+    createdAt: '2026-11-20T12:00:00.000Z',
+    canceledAt: null,
+    pendingOperation: null,
+    billing: { nextExecution: null, scheduleObservedAt: null, paidPeriod: null },
+  }
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const method = init?.method ?? 'GET'
+      calls.push({
+        url: String(input),
+        method,
+        body: init?.body ? JSON.parse(String(init.body)) : null,
+      })
+      if (method === 'POST') {
+        paused = true
+        return Response.json({
+          subscription: base,
+          reminder: { days: 60, remindAt: '2027-02-18T03:00:00.000Z' },
+        })
+      }
+      return Response.json({
+        items: [
+          paused
+            ? {
+                ...base,
+                status: 'CANCELED',
+                canceledAt: '2026-12-04T15:00:00.000Z',
+                cancelRequestedAt: '2026-12-04T15:00:00.000Z',
+                pause: {
+                  available: false,
+                  reminder: { days: 60, remindAt: '2027-02-18T03:00:00.000Z' },
+                },
+              }
+            : { ...base, cancelRequestedAt: null, pause: { available: true, reminder: null } },
+        ],
+      })
+    },
+    { preconnect: nativeFetch.preconnect },
+  )
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  dispose = async () => {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+  await act(async () => root.render(<SubscriptionsSection />))
+  const buttons = () => [...document.querySelectorAll('button')]
+  const open = buttons().find((b) => b.textContent === 'Pausar')
+  if (!open) throw new Error('Missing pause action')
+  await act(async () => open.click())
+  expect(document.body.textContent).toContain(
+    'acesso da família continua até o fim do período já pago',
+  )
+  expect(document.body.textContent).toContain('Nada volta a cobrar sozinho')
+  const sixty = [...document.querySelectorAll<HTMLInputElement>('input[name=pause-days]')].find(
+    (input) => input.value === '60',
+  )
+  if (!sixty) throw new Error('Missing 60 days option')
+  await act(async () => sixty.click())
+  const confirm = buttons()
+    .filter((b) => b.textContent === 'Pausar')
+    .at(-1)
+  if (!confirm) throw new Error('Missing confirm action')
+  await act(async () => confirm.click())
+  expect(calls.filter((call) => call.method === 'POST')).toEqual([
+    {
+      url: '/api/payments/my/subscriptions/qa-family-monthly/pause',
+      method: 'POST',
+      body: { reminderDays: 60 },
+    },
+  ])
+  expect(host.textContent).toContain('Lembrete por e-mail em 18/02/2027')
+  expect(buttons().some((b) => b.textContent === 'Pausar')).toBe(false)
+})
+
+test('sem a pausa disponível (anual ou payments antigo), o botão não aparece', async () => {
+  globalThis.fetch = Object.assign(
+    async () =>
+      Response.json({
+        items: [
+          {
+            id: 'qa-annual',
+            status: 'ACTIVE',
+            amountInCents: '319000',
+            currency: 'BRL',
+            card: { brand: 'visa', last4: '4242' },
+            intervalMonths: 12,
+            repeats: null,
+            cyclesCompleted: 1,
+            lastChargeAt: null,
+            description: 'Sistema Zero Família anual',
+            createdAt: '2026-11-20T12:00:00.000Z',
+            canceledAt: null,
+            cancelRequestedAt: null,
+            pendingOperation: null,
+            billing: { nextExecution: null, scheduleObservedAt: null, paidPeriod: null },
+          },
+        ],
+      }),
+    { preconnect: nativeFetch.preconnect },
+  )
+  const host = document.createElement('div')
+  document.body.append(host)
+  const root = createRoot(host)
+  dispose = async () => {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+  await act(async () => root.render(<SubscriptionsSection />))
+  expect(host.textContent).toContain('Cancelar assinatura')
+  expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Pausar')).toBe(false)
+})

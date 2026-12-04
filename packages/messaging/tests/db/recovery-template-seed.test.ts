@@ -52,7 +52,7 @@ describe.skipIf(!url)('Seed restrito de regularização — PostgreSQL real', ()
     extras = []
   })
   afterAll(async () => connection?.close())
-  test('preview não escreve; apply cria só oito, repete sem mudar versões e preserva template alheio', async () => {
+  test('preview não escreve; apply cria só os doze (Kids, adulto e família), repete sem mudar versões e preserva template alheio', async () => {
     const protectedTemplate = Template.create({
       id: crypto.randomUUID(),
       key: 'qa-protected-template',

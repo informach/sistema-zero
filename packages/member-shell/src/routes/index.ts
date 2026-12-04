@@ -281,6 +281,10 @@ const TeacherReplyBody = z.strictObject({
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
 /** O cancelamento pela conta aceita o motivo da saída, se a família quiser contar. */
 const CancelReasonBody = z.object({ reason: z.enum(EXIT_REASONS).optional() }).strict()
+/** Pausa mensal da família (proposta Família): lembrete em 30 ou 60 dias, nada mais. */
+const PauseSubscriptionBody = z
+  .object({ reminderDays: z.union([z.literal(30), z.literal(60)]) })
+  .strict()
 
 /** Valida ids de path (perfil etc.) ANTES de tocar gateway/R2 — fail-fast e não
  * deixa um id forjado virar prefixo de chave no R2 (ex.: avatarSnapshot). */
@@ -1889,6 +1893,30 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * Pausa mensal da família (proposta Família): cancela a próxima renovação (acesso até o fim pago)
+   * e agenda o lembrete em 30 ou 60 dias, sem reativação automática. Decisão da própria família:
+   * suporte (qualquer modo) e sessão da criança não pausam (a régua da troca de cartão).
+   */
+  const paymentsMySubscriptionPause = {
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 1024, req.signal)
+      } catch {
+        return invalidInput()
+      }
+      const parsed = PauseSubscriptionBody.safeParse(input)
+      if (!parsed.success) return invalidInput()
+      const { status, body } = await payments.pauseMySubscription(id, parsed.data.reminderDays)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
   // ── Perfis (estilo Netflix) ──────────────────────────────────────────────
 
   /**
@@ -2156,6 +2184,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     paymentsMyRetryIntents,
     paymentsMyRetryIntent,
     paymentsMySubscriptionCancel,
+    paymentsMySubscriptionPause,
     profilesList,
     profileCreate,
     profileUpdate,

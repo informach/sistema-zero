@@ -27,6 +27,8 @@ import { ProcessPaymentService } from './application/process-payment/process-pay
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from './application/subscription-card/update-subscription-card.service'
+import { PauseSubscriptionService } from './application/subscription-pause/pause-subscription.service'
+import { SendPauseReminderService } from './application/subscription-pause/send-pause-reminder.service'
 import { ConfirmSubscriptionPeriodService } from './application/subscription-recovery/confirm-subscription-period.service'
 import { ConfirmSubscriptionRetryService } from './application/subscription-recovery/confirm-subscription-retry.service'
 import { ListRecoveryReviewService } from './application/subscription-recovery/list-recovery-review.service'
@@ -56,6 +58,7 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleIdempotencyStore } from './infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzleMetricsRepository } from './infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzleOutboxRepository } from './infrastructure/persistence/drizzle/outbox.repository'
+import { DrizzlePauseReminderRepository } from './infrastructure/persistence/drizzle/pause-reminder.repository'
 import { DrizzlePaymentRepository } from './infrastructure/persistence/drizzle/payment.repository'
 import { DrizzlePaymentAdminReadRepository } from './infrastructure/persistence/drizzle/payment-admin-read.repository'
 import { DrizzlePaymentMyReadRepository } from './infrastructure/persistence/drizzle/payment-my-read.repository'
@@ -81,6 +84,7 @@ import { InMemoryRateLimiter } from './infrastructure/security/rate-limiter'
 import { WebhookRateLimiter } from './infrastructure/security/webhook-rate-limiter'
 import { ChargeCreationWorker } from './infrastructure/workers/charge-creation-worker'
 import { FirstChargeSetupWorker } from './infrastructure/workers/first-charge-setup-worker'
+import { PauseReminderWorker } from './infrastructure/workers/pause-reminder-worker'
 import { ReconciliationWorker } from './infrastructure/workers/reconciliation-worker'
 import { RecoveryAdmissionWorker } from './infrastructure/workers/recovery-admission-worker'
 import { RecoveryCaseWorker } from './infrastructure/workers/recovery-case-worker'
@@ -474,11 +478,43 @@ export function createApplication(env: Env): Application {
   const paymentsMyRead = new DrizzlePaymentMyReadRepository(db)
   const listMyPayments = new ListMyPaymentsService(paymentsMyRead)
   const getMyPayment = new GetMyPaymentService(paymentsMyRead)
+  // Pausa mensal da família (proposta Família): o cancelamento pela conta + o lembrete.
+  const pauseReminders = new DrizzlePauseReminderRepository(db)
   const listMySubscriptions = new ListMySubscriptionsService(
     subscriptionsMyRead,
     subscriptionOperations,
     subscriptionBilling,
+    () => new Date(),
+    pauseReminders,
   )
+  const pauseSubscription = new PauseSubscriptionService(
+    subscriptionsMyRead,
+    cancelSubscription,
+    pauseReminders,
+    subscriptionBilling,
+    logger,
+  )
+  // Sem o Messaging ou a página da conta, os lembretes esperam gravados (nada se perde).
+  const pauseReminderWorker =
+    recoveryMessaging && env.RECOVERY_ADULT_BILLING_URL
+      ? new PauseReminderWorker(
+          pauseReminders,
+          new SendPauseReminderService(
+            pauseReminders,
+            subscriptions,
+            subscriptionsMyRead,
+            recoveryMessaging,
+            env.RECOVERY_ADULT_BILLING_URL,
+            logger,
+          ),
+          logger,
+          { intervalMs: 300_000, batchSize: 10, leaseMs: 120_000 },
+        )
+      : null
+  if (!pauseReminderWorker)
+    logger.warn('subscription.pause.reminders_disabled', {
+      reason: 'messaging_or_billing_url_missing',
+    })
 
   // Readiness (`/readyz`, healthcheck do Railway): a réplica só é promovida
   // quando o banco responde E o warm-up da Efí TERMINOU (sucesso OU falha — o
@@ -521,6 +557,7 @@ export function createApplication(env: Env): Application {
     createSubscription,
     getSubscription,
     cancelSubscription,
+    pauseSubscription,
     recoveryReview: new ListRecoveryReviewService(new DrizzleRecoveryReviewRepository(db)),
     confirmSubscriptionRetry: new ConfirmSubscriptionRetryService(
       subscriptionOperations,
@@ -587,6 +624,7 @@ export function createApplication(env: Env): Application {
       subscriptionCancellationWorker.start()
       recoveryAdmissionWorker.start()
       recoveryCaseWorker?.start()
+      pauseReminderWorker?.start()
       webhookWorker.start()
       if (env.ASYNC_CHARGE_CREATION) chargeWorker.start()
       // Assina os canais para acordar os workers na hora (fail-safe: cai no poll).
@@ -692,6 +730,7 @@ export function createApplication(env: Env): Application {
         subscriptionCancellationWorker.stop(),
         recoveryAdmissionWorker.stop(),
         recoveryCaseWorker?.stop(),
+        pauseReminderWorker?.stop(),
         webhookWorker.stop(),
         outboxPoller.stop(),
       ])

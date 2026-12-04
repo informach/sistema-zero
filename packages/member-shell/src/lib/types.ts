@@ -1876,6 +1876,8 @@ export type {
   SubscriptionCardConfigView,
   SubscriptionCardContextView,
   SubscriptionCardIntentView,
+  SubscriptionPauseReminderDays,
+  SubscriptionPauseView,
   SubscriptionRetryContextView,
   SubscriptionRetryIntentView,
 } from './subscription-card'

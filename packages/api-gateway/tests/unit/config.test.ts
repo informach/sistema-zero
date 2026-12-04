@@ -148,6 +148,8 @@ describe('loadGatewayConfig', () => {
         'payments-my-card-intent-status',
       ],
       ['POST', '/payments/my/subscriptions/sub/card-intents/intent', 'payments-my-card-update'],
+      // Proposta Família: pausa mensal (cancela a renovação e agenda o lembrete).
+      ['POST', '/payments/my/subscriptions/sub/pause', 'payments-my-subscription-pause'],
     ]) {
       const route = registry.resolve(method!, path!, 'v1')?.route
       expect(route).toMatchObject({

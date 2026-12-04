@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`payments-my-subscription-pause` (`POST /payments/my/subscriptions/:id/pause`): JWT, conta
+`active`, `paymentsInternalTransforms`, 30/min por principal, `maxBodyBytes: 1024`, auditada. O
+responsável alcança pelo prefixo `/payments/my` da política Kids; o aluno não. Teste em
+`tests/unit/config.test.ts` (bloco das rotas POST do cartão).
+
 ## Fim da assinatura a pedido (proposta Família, 04/12/2026)
 
 `members-commerce-subscription-ends` (`POST /members/internal/commerce/subscription-ends`) entra

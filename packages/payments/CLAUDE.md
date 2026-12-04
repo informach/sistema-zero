@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+"Pausa mensal: cancelar a próxima renovação e oferecer lembrete em 30 ou 60 dias, sem reativação
+automática." Não existe estado PAUSED: a pausa é o MESMO `CancelSubscriptionService.executeForEmail`
+(origem `CUSTOMER`, o acesso segue até o fim pago) mais um lembrete guardado.
+- **Rota** `POST /payments/my/subscriptions/:id/pause` `{reminderDays: 30|60}` (estrito; borda
+  `payments-my-subscription-pause`, 1 KB). Exige `x-auth-user-id` (o ator do lembrete). Resposta
+  `{subscription, reminder: {days, remindAt}}`. 409 `SUBSCRIPTION_PAUSE_UNAVAILABLE` fora do mensal
+  familiar ativo (`isPausableSubscription`: `intervalMonths === 1` e `isFamilyOrderSubscription`);
+  409 `SUBSCRIPTION_CANCELLATION_PENDING` quando a operadora ainda não confirmou (o lembrete JÁ
+  ficou guardado). Pausa sem lembrete é o cancelamento comum.
+- **`PauseSubscriptionService`** (`application/subscription-pause`): escopa pelo e-mail, cancela,
+  lê o fim pago (`billing.readForSubscriptions(...).paidPeriod.endsAt`) e grava o lembrete por
+  `familyPauseReminderAt` (core). Só grava depois de o cancelamento ser aceito (concluído ou
+  pendente na operadora). `MySubscriptionView.pause = {available, reminder}` (a lista lê os
+  lembretes PENDING em lote: `ListMySubscriptionsService`, 5º argumento opcional).
+- **Tabela** `subscription_pause_reminders` (migration gerada `0038_overrated_newton_destine`: só a
+  tabela, a FK em cascata e o índice parcial `next_attempt_at` where PENDING). Uma linha por
+  assinatura; pedir de novo só troca os dias enquanto PENDING, sem tentativas e sem posse viva.
+  CHECKs de dias, estado, motivo, datas, tentativas e resolução.
+- **Envio** (`SendPauseReminderService` + `PauseReminderWorker`, 300 s, lote 10, posse 120 s,
+  `FOR UPDATE SKIP LOCKED`): só manda com a assinatura CANCELED/EXPIRED e sem outra assinatura
+  familiar ACTIVE do mesmo e-mail (`RETURNED`); cancelamento ainda pendente espera 1 h sem contar
+  tentativa; falhas 15 min / 1 h / 6 h / 24 h e então FAILED. Messaging `family-pause-reminder`
+  (`nome`, `dias`, `link`), idempotência `pause-reminder:<assinatura>`. O link reusa
+  `RECOVERY_ADULT_BILLING_URL` (validado no construtor); sem Messaging ou sem essa URL o worker
+  não sobe (aviso no boot) e os lembretes esperam. Resultado gravado só com a posse
+  (`ConcurrencyConflictError` `pause-reminder:<id>`).
+- Testes: `tests/unit/subscription-pause.test.ts` e o opt-in `tests/db/subscription-pause-reminders.test.ts`
+  (`DATABASE_URL` local; rodado num Postgres 16 descartável em 04/12/2026).
+
 ## `subscription.canceled` diz quem pediu (proposta Família, 04/12/2026)
 
 `SubscriptionCanceledEvent` leva `cancellationOrigin` (a origem do registro confirmado: `CUSTOMER`,

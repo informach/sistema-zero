@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## Pausa mensal da família (proposta Família, 04/12/2026)
+
+`family-commerce/subscription-rules.ts`: `FamilyPauseReminderDays` (30 | 60),
+`isFamilyPauseReminderDays` e `familyPauseReminderAt({paidEndsAt, requestedAt, days})`: o lembrete
+conta de `max(fim pago, pedido)` (só do pedido quando o fim pago é desconhecido); entrada inválida
+lança. É a régua única do Payments (agendar) e da tela (explicar). Pausa = cancelar a próxima
+renovação + lembrete, nunca reativação automática. Teste: `tests/family-pause-reminder.test.ts`.
+
 ## Fim da assinatura a pedido (proposta Família, 04/12/2026)
 
 `commerce/family-order.ts`: `SUBSCRIPTION_END_BY_REQUEST_ORIGINS` (`CUSTOMER`, `ADMIN`,

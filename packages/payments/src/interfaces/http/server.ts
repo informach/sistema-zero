@@ -25,6 +25,7 @@ import type { ProcessPaymentService } from '../../application/process-payment/pr
 import type { RefundPaymentService } from '../../application/refund-payment/refund-payment.service'
 import type { RetrySubscriptionChargeService } from '../../application/subscription-card/retry-subscription-charge.service'
 import type { UpdateSubscriptionCardService } from '../../application/subscription-card/update-subscription-card.service'
+import type { PauseSubscriptionService } from '../../application/subscription-pause/pause-subscription.service'
 import type { ConfirmSubscriptionPeriodService } from '../../application/subscription-recovery/confirm-subscription-period.service'
 import type { ConfirmSubscriptionRetryService } from '../../application/subscription-recovery/confirm-subscription-retry.service'
 import type { ListRecoveryReviewService } from '../../application/subscription-recovery/list-recovery-review.service'
@@ -72,6 +73,8 @@ export interface HttpDeps {
   createSubscription: CreateSubscriptionService
   getSubscription: GetSubscriptionService
   cancelSubscription: CancelSubscriptionService
+  /** Proposta Família: pausa mensal pela conta. */
+  pauseSubscription?: PauseSubscriptionService
   recoveryPolicy: RecoveryPolicyService
   recoveryReview: ListRecoveryReviewService
   confirmSubscriptionPeriod: ConfirmSubscriptionPeriodService
@@ -276,6 +279,7 @@ export function createServer(deps: HttpDeps) {
         getMyPayment: deps.getMyPayment,
         listMySubscriptions: deps.listMySubscriptions,
         cancelSubscription: deps.cancelSubscription,
+        ...(deps.pauseSubscription ? { pauseSubscription: deps.pauseSubscription } : {}),
         ...(deps.recordExitReason ? { recordExitReason: deps.recordExitReason } : {}),
         updateSubscriptionCard: deps.updateSubscriptionCard,
         retrySubscriptionCharge: deps.retrySubscriptionCharge,

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
+import { familyGraceAccessEnd, familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
 import { eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -492,7 +492,8 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     ])
     for (const grant of initial) {
       expect(grant.starts_at.toISOString()).toBe('2026-12-01T12:05:00.000Z')
-      expect(grant.ends_at?.toISOString()).toBe('2027-01-01T12:05:00.000Z')
+      // Proposta Família: o acesso segue até o fim pago + a carência de 7 dias.
+      expect(grant.ends_at?.toISOString()).toBe(familyGraceAccessEnd('2027-01-01T12:05:00.000Z'))
     }
     const renewal = paymentEvents.renewalPaid(
       randomUUID(),
@@ -505,7 +506,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       { id: source.id, version: 2, state: 'confirmed' },
     ])
     const renewed = (await activeGrants(source.id)).filter(
-      (grant) => grant.ends_at?.toISOString() === '2027-02-01T12:00:00.000Z',
+      (grant) => grant.ends_at?.toISOString() === familyGraceAccessEnd('2027-02-01T12:00:00.000Z'),
     )
     expect(renewed).toHaveLength(initial.length)
     expect((await service.status(accountId, order.orderId)).state).toBe('fulfilled')
@@ -580,7 +581,8 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     expect(initial).toHaveLength(6)
     for (const grant of initial) {
       expect(grant.starts_at.toISOString()).toBe('2026-11-30T03:00:00.000Z')
-      expect(grant.ends_at?.toISOString()).toBe('2026-12-31T03:00:00.000Z')
+      // Proposta Família: o acesso segue até o fim pago + a carência de 7 dias.
+      expect(grant.ends_at?.toISOString()).toBe(familyGraceAccessEnd('2026-12-31T03:00:00.000Z'))
     }
     await json('/renewal', { method: 'POST' })
     emitted = await events()
@@ -592,7 +594,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       { id: source.id, version: 2, state: 'confirmed' },
     ])
     const renewed = (await activeGrants(source.id)).filter(
-      (grant) => grant.ends_at?.toISOString() === '2027-01-31T03:00:00.000Z',
+      (grant) => grant.ends_at?.toISOString() === familyGraceAccessEnd('2027-01-31T03:00:00.000Z'),
     )
     expect(renewed).toHaveLength(6)
     expect((await service.status(accountId, order.orderId)).state).toBe('fulfilled')

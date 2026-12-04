@@ -12,6 +12,8 @@ import type { ListMyPaymentsService } from '../../../application/list-my-payment
 import type { ListMySubscriptionsService } from '../../../application/list-my-subscriptions/list-my-subscriptions.service'
 import type { RetrySubscriptionChargeService } from '../../../application/subscription-card/retry-subscription-charge.service'
 import type { UpdateSubscriptionCardService } from '../../../application/subscription-card/update-subscription-card.service'
+import type { PauseSubscriptionService } from '../../../application/subscription-pause/pause-subscription.service'
+import { SubscriptionNotFoundError } from '../../../domain/subscription/subscription.errors'
 import { AdminIdParam, MyPaymentsQuery } from '../dtos'
 import { requireBuyer } from '../my-auth'
 
@@ -29,12 +31,16 @@ const RetryIntentBody = z.strictObject({ paymentId: z.uuid() })
 /** O cancelamento pela conta aceita, se a família quiser, o motivo da saída. */
 const CancelBody = z.strictObject({ reason: z.enum(EXIT_REASONS).optional() }).optional()
 const RetryExecutionBody = CardExecutionBody.extend({ consent: z.literal(true) })
+/** Pausa mensal da família: o lembrete em 30 ou 60 dias (proposta Família). */
+const PauseBody = z.strictObject({ reminderDays: z.union([z.literal(30), z.literal(60)]) })
 
 export interface MyRoutesDeps {
   listMyPayments: ListMyPaymentsService
   getMyPayment: GetMyPaymentService
   listMySubscriptions: ListMySubscriptionsService
   cancelSubscription: CancelSubscriptionService
+  /** Proposta Família: pausa mensal (cancela a renovação e agenda o lembrete). */
+  pauseSubscription?: PauseSubscriptionService
   /** Lote 12 da melhoria do admin: o motivo escolhido pela família (opcional). */
   recordExitReason?: RecordExitReasonService
   updateSubscriptionCard: UpdateSubscriptionCardService
@@ -211,6 +217,22 @@ export function myRoutes(deps: MyRoutesDeps) {
           }
         },
         { params: AdminIdParam, body: CancelBody },
+      )
+      .post(
+        '/subscriptions/:id/pause',
+        async ({ params, headers, body }) => {
+          const { email } = subscriptionBuyer(headers)
+          const actorId = headers['x-auth-user-id']?.trim()
+          if (!actorId) throw new UnauthorizedError('Autenticação necessária')
+          if (!deps.pauseSubscription) throw new SubscriptionNotFoundError(params.id)
+          return deps.pauseSubscription.executeForEmail(
+            email,
+            params.id,
+            actorId,
+            body.reminderDays,
+          )
+        },
+        { params: AdminIdParam, body: PauseBody },
       )
       .get(
         '/:id',

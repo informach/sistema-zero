@@ -99,6 +99,7 @@ import type {
   StudioUnlocksView,
   SubscriptionCardConfigView,
   SubscriptionCardIntentView,
+  SubscriptionPauseReminderDays,
   SubscriptionRetryContextView,
   SubscriptionRetryIntentView,
   TeacherThreadSummaryView,
@@ -2423,6 +2424,25 @@ export function createPaymentsClient(gw: GatewayModule) {
       return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}`, {
         method: 'DELETE',
         ...(reason ? { body: { reason } } : {}),
+      })
+    },
+
+    /**
+     * Pausa mensal da família (proposta Família): cancela a próxima renovação (o acesso segue até
+     * o fim pago) e agenda o lembrete em 30 ou 60 dias. Nada volta a cobrar sozinho.
+     */
+    pauseMySubscription(
+      id: string,
+      reminderDays: SubscriptionPauseReminderDays,
+    ): Promise<
+      GatewayResponse<{
+        subscription: MySubscriptionView
+        reminder: { days: SubscriptionPauseReminderDays; remindAt: string }
+      }>
+    > {
+      return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}/pause`, {
+        method: 'POST',
+        body: { reminderDays },
       })
     },
   }
