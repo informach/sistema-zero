@@ -726,3 +726,16 @@ cotação exige família ativa com manage_billing. Sem o passo explícito, a nov
 no409. Correção em andamento: ausência comprovada permite preparar a família pelo writer Auth
 já existente; GET/SSR não cria família e indisponibilidade/ambiguidade não significam ausência.
 Nenhuma flexibilização da autoridade de compra foi aprovada.
+
+
+## FAM-57 — cadeado distingue cancelamento mensal e término anual
+
+Remotofe6d4771c preservado no mergef4d54bb87. A tela nova do pacote dizia, para todos os planos,
+que cancelar pela Conta conservaria o período pago. Esse controle é da renovação mensal; a
+saída antecipada anual tem outro cálculo/fluxo e ainda não tem aceite de autosserviço. O texto
+agora distingue interrupção mensal, término anual sem débito automático e ajuda para saída
+antecipada, sem prometer botão inexistente nem suprimir a política de devolução. A lacuna de
+autosserviço anual permanece gate de abertura, não foi mascarada com implementação fictícia.
+Pacote/ferramentas/continuidade36/137 verdes; Mural5/23 isolado verde. A primeira execução conjunta
+teve timeout de import do Mural após5s; não se aumentou timeout ou suprimiu teste para aprovar.
+A repetição isolada concluiu em897ms. Nenhum estado de compra ou acesso foi alterado pela copy.

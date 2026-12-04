@@ -2698,3 +2698,10 @@ requestId estável e nenhum efeito em GET. Família existente/pendente/ambígua 
 CI remoto eb66/47446892860 teve typecheck-1, typecheck-3 e ci obrigatório já reprovados. Só então
 foi cancelado o restante, para liberar a fila; defeitos de tipos são os dois já corrigidos pela
 coordenação. O CI saudável/pending429a não foi cancelado. Ainda falta requalificar o SHA composto.
+
+
+Remotofe6d4771c preservado no mergef4d54bb87; revisão do cadeado corrigiu distinção mensal/anual
+(FAM57),36/137 mais5/23 isolado verdes. Para adiantar verificações sem deploy, a coordenação
+pode publicar a branch de revisão e disparar workflows nela. Isso não atualiza staging, não
+aceita38/49/56 ainda abertos e não substitui CI do SHA composto final. A condição do deploy do
+CI exige refs/heads/staging; nenhuma execução da branch de revisão deve alterar o Railway.

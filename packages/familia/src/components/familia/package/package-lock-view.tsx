@@ -84,8 +84,9 @@ export function PackageLockView({
             </p>
           ) : null}
           <p className="m-0 text-[0.9rem] text-muted-foreground">
-            Dá para cancelar pela própria conta, sem telefonema: o acesso continua até o fim do
-            período já pago. {board.arrependimento}
+            Na assinatura mensal, você interrompe a renovação pela Conta e mantém o período já pago.
+            O plano de 12 meses termina sem cobrança automática; para continuar, você aceita de
+            novo. Para uma saída antes do fim, consulte a Ajuda. {board.arrependimento}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/conta/assinar" prefetch={false} className="sz-btn">
