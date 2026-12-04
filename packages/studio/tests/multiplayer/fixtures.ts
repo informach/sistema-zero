@@ -180,10 +180,13 @@ export async function compileFamilyRules(
   variant: RulesVariant,
   kernelHash: string,
   engine: FamilyEngine = 'game-2d',
+  additionalSource = '',
 ): Promise<Extract<CompileResult, { ok: true }>> {
+  const project = familyProject(variant, engine)
+  if (additionalSource) project.files['script.js'] += `\n${additionalSource}`
   const result = await compileMultiplayerProject(
     {
-      project: familyProject(variant, engine),
+      project,
       // Descritor de teste: o inventário aprovado é do host confiável (MP-21/22), não daqui.
       descriptor: {
         engineId: engine,

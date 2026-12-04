@@ -33,9 +33,9 @@ Arquivos: `game-2d/runtimeContract.ts`, `game-2d/runtime/sprites.ts`, novo `game
 
 Arquivos: `multiplayer/adapters/game2dRuntimeBridge.ts`, testes e novo módulo de ligação da apresentação autoral.
 
-- [ ] A ponte associa o handle nativo à entidade/geração confirmada exata, substituindo apenas a réplica correspondente. O host não recebe identidade por nome de variável, título ou posição da lista.
-- [ ] O vínculo de jogador usa `playerBinding` e a definição comprovados no estado. Ausência ou ambiguidade produz diagnóstico explícito; não escolher uma entidade arbitrária nem alterar o kernel.
-- [ ] Controles e câmera só aceitam vínculo vivo da própria participação. Troca de dono, despawn, restart, revogação e descarte invalidam o vínculo e liberam recursos uma vez.
+- [x] A ponte associa o handle nativo à entidade/geração confirmada exata, substituindo apenas a réplica correspondente. O host não recebe identidade por nome de variável, título ou posição da lista.
+- [x] O vínculo de jogador usa `playerBinding` e a definição comprovados no estado. Ausência ou ambiguidade produz diagnóstico explícito; não escolher uma entidade arbitrária nem alterar o kernel.
+- [x] Controles e câmera só aceitam vínculo vivo da própria participação. Troca de dono, despawn, restart, revogação e descarte invalidam o vínculo e liberam recursos uma vez.
 - [ ] Qualificar com kernel, SDK e motor reais: o programa registra os 31 nomes existentes, o movimento é confirmado pelo kernel e alterações locais não criam autoridade.
 
 ## 3. Prévia do produto
@@ -56,3 +56,5 @@ A primeira prova positiva aprovou os 13 casos nativos, mas a regressão recusou 
 A seção 1 foi qualificada em 04/12/2026: quinze testes focados, 2.082 casos do Jogo 2D, tipos completos e seis casos de navegador nos três motores. A revisão corrigiu a observação dos campos protegidos e os descritores que herdavam getters autorais. O [recibo](../../qa/multiplayer/MP-34-vinculo-nativo-20261204.md) registra os controles negativos, as fontes exatas e os limites da prova. As seções 2 e 3 continuam pendentes.
 
 O [complemento de ciclo de vida e câmera](../../qa/multiplayer/MP-34-ciclo-nativo-20261204.md) foi qualificado em 04/12: 24 provas focadas, 2.091 casos do motor, tipos completos, oito geradores e nove provas de Canvas nos três navegadores. A revisão corrigiu o desenho de referências compartilhadas antigas depois do reinício, com prova negativa contra o candidato anterior. Os bytes do motor individual permanecem idênticos. Esse aceite amplia a porta nativa; não marca as caixas da ligação ao SDK ou da prévia nas seções 2 e 3.
+
+A [composição nativa com o SDK](../../qa/multiplayer/MP-34-fachada-nativa-20261204.md) foi qualificada em 04/12: 80 testes do SDK, 74 de ligação/regressão, tipos completos e geração oficial. A revisão corrigiu a fuga da capacidade privada por protótipos de coleções, com controle negativo contra o candidato anterior e zero capturas na fonte final. O motor conserva seus 2.093 testes e as nove provas de Canvas aprovadas nos três navegadores. A última caixa da seção 2 permanece aberta para executar o programa pela fábrica real do documento; a seção 3 e as MP inteiras não foram encerradas.

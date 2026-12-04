@@ -9,12 +9,15 @@ import {
   type Adapter,
   type AdapterPresentationDescriptor,
   authorizedView,
+  type ConfirmedEffect,
   decodeParticipantState,
   decodePredictionRender,
   type EngineRuntimeBridge,
+  type LocalAdapterContext,
   type LocalEntityHandle,
   type ParticipantState,
   PresentationError,
+  readParticipantState,
   type Unsubscribe,
 } from '../adapter-runtime-contract'
 
@@ -29,12 +32,19 @@ interface Bound {
   readonly handle: LocalEntityHandle
 }
 
+export interface PreparedReplicaAdapter extends Adapter {
+  /** Execution owner only: installed synchronously before classic author scripts. */
+  prepare(context: LocalAdapterContext): void
+  /** Same parser and reconciliation as the byte boundary, without a JSON author hook. */
+  applyParticipant(state: ParticipantState, effects: readonly ConfirmedEffect[]): void
+}
+
 /** The caller supplies the real engine bridge, units and compiled input layout. */
 export function createReplicaAdapter<E extends EngineId>(
   runtime: EngineRuntimeBridge<E>,
   descriptor: AdapterPresentationDescriptor,
   controls: (rules: unknown) => MovementLayout | null,
-): Adapter {
+): PreparedReplicaAdapter {
   let attached = false
   let slot: PlayerSlot = 1
   let definitions = new Map<string, number>()
@@ -149,35 +159,77 @@ export function createReplicaAdapter<E extends EngineId>(
     }
   }
 
+  function prepare(context: LocalAdapterContext) {
+    if (attached) throw new PresentationError('DETACHED', 'O adaptador já está ligado.')
+    if (runtime.engineId !== descriptor.engineId)
+      throw new PresentationError('ENGINE_MISMATCH', 'Descritor de outro motor.')
+    const rules = context.rules as { dimension?: unknown; entities?: { id?: unknown }[] }
+    if (rules?.dimension !== descriptor.dimension || !Array.isArray(rules.entities))
+      throw new PresentationError('ENGINE_MISMATCH', 'Regras de outra dimensão.')
+    definitions = new Map(
+      rules.entities.flatMap((entity, index) =>
+        typeof entity.id === 'string' ? [[entity.id, index] as const] : [],
+      ),
+    )
+    slot = context.playerSlot
+    movement = controls(context.rules)
+    attached = true
+    try {
+      subscriptions.push(runtime.subscribeInput(onInput))
+      subscriptions.push(runtime.subscribeLifecycle(onLifecycle))
+    } catch (error) {
+      try {
+        release()
+      } catch (cleanupError) {
+        throw new AggregateError([error, cleanupError], 'Falha ao ligar e limpar o adaptador.')
+      }
+      throw error
+    }
+  }
+
+  function applyParticipant(state: ParticipantState, effects: readonly ConfirmedEffect[]) {
+    ensureAttached()
+    const decoded = readParticipantState(state)
+    if (decoded.privateState.playerSlot !== slot)
+      throw new PresentationError('STATE_INVALID', 'Estado de outra participação.')
+    runtime.validateState?.(decoded)
+    const cursor =
+      effectEpoch === decoded.privateState.seatEpoch
+        ? effectCursor
+        : { public: effectCursor.public, own: 0 }
+    let planned: ReturnType<typeof planConfirmedEffects>
+    try {
+      planned = planConfirmedEffects(
+        effects,
+        decoded.privateState,
+        cursor,
+        decoded.publicState.tick,
+      )
+    } catch (error) {
+      if (!(error instanceof PredictionError)) throw error
+      const invalid = new PresentationError(
+        'STATE_INVALID',
+        'Os efeitos desta partida são inválidos.',
+      )
+      invalid.cause = error
+      throw invalid
+    }
+    last = decoded
+    reconcile(decoded)
+    effectEpoch = decoded.privateState.seatEpoch
+    effectCursor = cursor
+    for (const { effect, channel, serial } of planned.pending) {
+      runtime.presentEffect(effect)
+      effectCursor = { ...effectCursor, [channel]: serial }
+    }
+  }
+
   return {
     engineId: runtime.engineId,
     descriptor,
+    prepare,
     async attach(context) {
-      if (attached) throw new PresentationError('DETACHED', 'O adaptador já está ligado.')
-      if (runtime.engineId !== descriptor.engineId)
-        throw new PresentationError('ENGINE_MISMATCH', 'Descritor de outro motor.')
-      const rules = context.rules as { dimension?: unknown; entities?: { id?: unknown }[] }
-      if (rules?.dimension !== descriptor.dimension || !Array.isArray(rules.entities))
-        throw new PresentationError('ENGINE_MISMATCH', 'Regras de outra dimensão.')
-      definitions = new Map(
-        rules.entities.flatMap((entity, index) =>
-          typeof entity.id === 'string' ? [[entity.id, index] as const] : [],
-        ),
-      )
-      slot = context.playerSlot
-      movement = controls(context.rules)
-      attached = true
-      try {
-        subscriptions.push(runtime.subscribeInput(onInput))
-        subscriptions.push(runtime.subscribeLifecycle(onLifecycle))
-      } catch (error) {
-        try {
-          release()
-        } catch (cleanupError) {
-          throw new AggregateError([error, cleanupError], 'Falha ao ligar e limpar o adaptador.')
-        }
-        throw error
-      }
+      prepare(context)
     },
     collectInput(tick) {
       ensureAttached()
@@ -201,41 +253,9 @@ export function createReplicaAdapter<E extends EngineId>(
       pulse = null
       return pending.map((input) => ({ ...input, seq: ++seq, tick }))
     },
+    applyParticipant,
     applyConfirmed(state, effects) {
-      ensureAttached()
-      const decoded = decodeParticipantState(state)
-      if (decoded.privateState.playerSlot !== slot)
-        throw new PresentationError('STATE_INVALID', 'Estado de outra participação.')
-      runtime.validateState?.(decoded)
-      const cursor =
-        effectEpoch === decoded.privateState.seatEpoch
-          ? effectCursor
-          : { public: effectCursor.public, own: 0 }
-      let planned: ReturnType<typeof planConfirmedEffects>
-      try {
-        planned = planConfirmedEffects(
-          effects,
-          decoded.privateState,
-          cursor,
-          decoded.publicState.tick,
-        )
-      } catch (error) {
-        if (!(error instanceof PredictionError)) throw error
-        const invalid = new PresentationError(
-          'STATE_INVALID',
-          'Os efeitos desta partida são inválidos.',
-        )
-        invalid.cause = error
-        throw invalid
-      }
-      last = decoded
-      reconcile(decoded)
-      effectEpoch = decoded.privateState.seatEpoch
-      effectCursor = cursor
-      for (const { effect, channel, serial } of planned.pending) {
-        runtime.presentEffect(effect)
-        effectCursor = { ...effectCursor, [channel]: serial }
-      }
+      applyParticipant(decodeParticipantState(state), effects)
     },
     applyPredicted(render) {
       ensureAttached()
