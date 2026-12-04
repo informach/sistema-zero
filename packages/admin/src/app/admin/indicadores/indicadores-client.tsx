@@ -660,7 +660,7 @@ function LearningTab({ query }: { query: string }) {
       </IndicatorCard>
       <IndicatorCard
         question="Sobre o que são as dúvidas?"
-        answer="Os assuntos da triagem das dúvidas com mais perguntas no período."
+        answer={`${data.questionsAsked.toLocaleString('pt-BR')} ${data.questionsAsked === 1 ? 'pergunta' : 'perguntas'} nas aulas no período. Abaixo, os assuntos da triagem com mais perguntas.`}
         howToRead="O assunto é o que a equipe escreveu ao agrupar as perguntas em Dúvidas das aulas. Pergunta ainda sem grupo não entra."
       >
         {data.questionTopics.length === 0 ? (

@@ -379,3 +379,153 @@ export type TeamSettingsUpdate = z.infer<typeof teamSettingsUpdateSchema>
 export function microUsdToBrl(microUsd: number, rateCents: number): number {
   return (microUsd / 1_000_000) * (rateCents / 100)
 }
+
+// ── Revisão da semana (melhoria do admin, Lote 14) ────────────────────────────
+
+/** A segunda-feira (São Paulo) da semana do instante, `AAAA-MM-DD`. */
+export function weekStartOf(date: Date): string {
+  const day = new Date(`${saoPauloDayKey(date)}T12:00:00.000Z`)
+  return new Date(day.getTime() - ((day.getUTCDay() + 6) % 7) * 86_400_000)
+    .toISOString()
+    .slice(0, 10)
+}
+
+/** Uma segunda-feira de verdade no formato `AAAA-MM-DD`. */
+export function isWeekStart(value: string): boolean {
+  return isRealDayKey(value) && new Date(`${value}T12:00:00.000Z`).getUTCDay() === 1
+}
+
+/** A segunda-feira `weeks` semanas depois (negativo = antes). */
+export function shiftWeek(weekStart: string, weeks: number): string {
+  return new Date(new Date(`${weekStart}T12:00:00.000Z`).getTime() + weeks * 7 * 86_400_000)
+    .toISOString()
+    .slice(0, 10)
+}
+
+export const weekStartSchema = z.string().refine(isWeekStart, 'A semana começa numa segunda-feira.')
+
+export const WEEKLY_AGREEMENT_STATES = ['aberto', 'feito', 'cancelado'] as const
+export type WeeklyAgreementState = (typeof WEEKLY_AGREEMENT_STATES)[number]
+export const WEEKLY_AGREEMENT_STATE_LABELS: Record<WeeklyAgreementState, string> = {
+  aberto: 'Em aberto',
+  feito: 'Feito',
+  cancelado: 'Cancelado',
+}
+
+const signalCount = z.number().int().min(0).nullable()
+
+/**
+ * Os sinais da semana, guardados como estavam no momento em que a semana foi fechada. `null` é o
+ * sinal que não deu para ler (a leitura não respondeu, ou o grupo tinha menos de 10 pessoas).
+ */
+export const weeklySignalsSchema = z
+  .object({
+    activeFamilies: signalCount,
+    monthlyRevenueCents: signalCount,
+    exits: signalCount,
+    openRecoveryCases: signalCount,
+    parentActivationRate: z.number().min(0).max(1).nullable(),
+    childMinutes: signalCount,
+    questions: signalCount,
+    waitingItems: signalCount,
+    overdueItems: signalCount,
+    familyCostCents: signalCount,
+    /** As horas da equipe na semana (Lote 15). */
+    teamHours: signalCount,
+    topics: z
+      .array(
+        z
+          .object({
+            groupId: uuid,
+            subject: z.string().max(200),
+            lessonTitle: z.string().max(300),
+            questions: z.number().int().min(0),
+          })
+          .strict(),
+      )
+      .max(10),
+    /** As leituras que não responderam quando os sinais foram lidos. */
+    missing: z.array(z.string().max(60)).max(20),
+  })
+  .strict()
+export type WeeklySignals = z.infer<typeof weeklySignalsSchema>
+
+export const weeklyAgreementViewSchema = z
+  .object({
+    id: uuid,
+    weekStart: weekStartSchema,
+    text: z.string(),
+    owner: teamPersonSchema,
+    dueOn: dayKey.nullable(),
+    state: z.enum(WEEKLY_AGREEMENT_STATES),
+    createdBy: teamPersonSchema,
+    createdAt: z.string().datetime(),
+    updatedBy: teamPersonSchema,
+    updatedAt: z.string().datetime(),
+  })
+  .strict()
+export type WeeklyAgreementView = z.infer<typeof weeklyAgreementViewSchema>
+
+export const weeklyAgreementInputSchema = z
+  .object({
+    text: z
+      .string()
+      .trim()
+      .min(3, 'Escreva o combinado em poucas palavras.')
+      .max(300, 'O combinado vai até 300 caracteres.'),
+    owner: teamPersonSchema,
+    dueOn: dayKey.nullable().default(null),
+  })
+  .strict()
+export type WeeklyAgreementInput = z.infer<typeof weeklyAgreementInputSchema>
+
+export const weeklyAgreementStateSchema = z
+  .object({ state: z.enum(WEEKLY_AGREEMENT_STATES) })
+  .strict()
+
+export const weeklyLearningViewSchema = z
+  .object({
+    id: uuid,
+    weekStart: weekStartSchema,
+    text: z.string(),
+    createdBy: teamPersonSchema,
+    createdAt: z.string().datetime(),
+  })
+  .strict()
+export type WeeklyLearningView = z.infer<typeof weeklyLearningViewSchema>
+
+export const weeklyLearningInputSchema = z
+  .object({
+    text: z
+      .string()
+      .trim()
+      .min(3, 'Escreva o aprendizado em poucas palavras.')
+      .max(500, 'O aprendizado vai até 500 caracteres.'),
+  })
+  .strict()
+
+export const weeklyCloseInputSchema = z.object({ signals: weeklySignalsSchema }).strict()
+
+/** O máximo de combinados de semanas anteriores que seguem em aberto na tela. */
+export const MAX_CARRIED_AGREEMENTS = 100
+/** O máximo de combinados e de aprendizados registrados numa semana (a lista nunca corta). */
+export const MAX_WEEKLY_ITEMS = 200
+
+export const weeklyReviewViewSchema = z
+  .object({
+    weekStart: weekStartSchema,
+    state: z.enum(['aberta', 'fechada']),
+    /** Os sinais congelados ao fechar (`null` enquanto a semana está aberta). */
+    signals: weeklySignalsSchema.nullable(),
+    closedBy: teamPersonSchema.nullable(),
+    closedAt: z.string().datetime().nullable(),
+    /** Os combinados feitos nesta semana. */
+    agreements: z.array(weeklyAgreementViewSchema),
+    /** Os combinados de semanas anteriores que seguem em aberto (os mais antigos primeiro). */
+    carried: z.array(weeklyAgreementViewSchema),
+    /** Há mais combinados em aberto do que a lista mostra. */
+    carriedTruncated: z.boolean(),
+    learnings: z.array(weeklyLearningViewSchema),
+  })
+  .strict()
+export type WeeklyReviewView = z.infer<typeof weeklyReviewViewSchema>

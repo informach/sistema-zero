@@ -7,6 +7,7 @@ import { OAuthService } from '../src/application/connection/oauth.service'
 import { KbService } from '../src/application/kb/kb.service'
 import { SettingsService } from '../src/application/settings/settings.service'
 import { TeamService } from '../src/application/team/team.service'
+import { WeeklyReviewService } from '../src/application/team/weekly-review.service'
 import { CustomerTicketService } from '../src/application/tickets/customer-ticket.service'
 import { ReplyService } from '../src/application/tickets/reply.service'
 import { TicketService } from '../src/application/tickets/ticket.service'
@@ -33,6 +34,7 @@ import {
 } from './fakes/in-memory'
 import { FakeMessagingGateway } from './fakes/messaging'
 import { InMemoryTeamRepository } from './fakes/team'
+import { InMemoryWeeklyReviewRepository } from './fakes/weekly-review'
 
 export const INTERNAL_TOKEN = 'test-internal-token-1234'
 
@@ -59,6 +61,7 @@ export interface TestApp {
     oauthStates: InMemoryOAuthStateRepository
     notificationOutbox: InMemoryPortalNotificationOutboxRepository
     team: InMemoryTeamRepository
+    weekly: InMemoryWeeklyReviewRepository
   }
   provider: FakeGmailOAuthProvider
   gmailClient: FakeGmailClient
@@ -176,6 +179,7 @@ export function buildTestApp(
     : null
 
   const team = new InMemoryTeamRepository()
+  const weekly = new InMemoryWeeklyReviewRepository()
   const app = createServer({
     env,
     logger: silentLogger,
@@ -217,6 +221,7 @@ export function buildTestApp(
     },
     team: {
       team: new TeamService(team, now, idGen),
+      weekly: new WeeklyReviewService(weekly, team, now, idGen),
       internalToken: INTERNAL_TOKEN,
       requireStaffEnabled: true,
     },
@@ -224,7 +229,17 @@ export function buildTestApp(
 
   return {
     app,
-    repos: { tickets, messages, kb, settings, connections, oauthStates, notificationOutbox, team },
+    repos: {
+      tickets,
+      messages,
+      kb,
+      settings,
+      connections,
+      oauthStates,
+      notificationOutbox,
+      team,
+      weekly,
+    },
     provider,
     gmailClient,
     secretBox,

@@ -275,6 +275,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
         atLeast: false,
       },
     ])
+    expect(indicators.questionsAsked).toBe(2)
     expect(indicators.questionTopics).toEqual([
       {
         groupId,

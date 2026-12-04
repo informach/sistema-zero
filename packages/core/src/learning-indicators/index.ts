@@ -67,6 +67,8 @@ export const learningIndicatorsSchema = z
         })
         .strict(),
     ),
+    /** Quantas perguntas as pessoas fizeram nas aulas no período (agrupadas ou não). */
+    questionsAsked: z.number().int().min(0),
     /** Os assuntos das dúvidas, pelos grupos da triagem com perguntas no período. */
     questionTopics: z.array(
       z

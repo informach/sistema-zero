@@ -9,6 +9,7 @@ const base = {
   activitySteps: [],
   courseRatings: [],
   biggestDrops: [],
+  questionsAsked: 0,
   questionTopics: [],
 }
 

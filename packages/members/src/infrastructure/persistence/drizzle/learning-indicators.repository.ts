@@ -14,6 +14,7 @@ import {
   gamificationProfiles,
   kidsJourneyEarned,
   learningConversationMessages,
+  learningConversations,
   lessonCompletions,
   lessonProgress,
   lessonQuestionGroupMessages,
@@ -142,7 +143,7 @@ export class DrizzleLearningIndicatorsRepository {
     const ids = input.excludeAccountIds
     const now = sql`${input.now.toISOString()}::timestamptz`
 
-    const [activation, usage, levels, steps, ratings, lessonRows, starters, topics] =
+    const [activation, usage, levels, steps, ratings, lessonRows, starters, topics, asked] =
       await Promise.all([
         // Adultos cujo PRIMEIRO acesso a curso da Família começou no período (quem já tinha e
         // ganhou de novo não é novo); ativou quem abriu ou concluiu uma aula de curso da Família em
@@ -243,6 +244,16 @@ export class DrizzleLearningIndicatorsRepository {
             ${withoutTestPeople(sql`m.author_id`, ids)}
           group by g.id, g.subject, l.title, c.title
           order by questions desc limit 10`),
+        // Todas as perguntas abertas nas aulas no período, com a mesma régua da triagem (Lote 10).
+        this.db.execute<{ questions: number }>(sql`
+          select count(*)::int as questions
+          from ${learningConversationMessages} m
+          join ${learningConversations} c on c.id = m.conversation_id
+          where c.context_type = 'lesson_section' and c.lesson_id is not null
+            and c.last_message_at >= ${from}
+            and m.author_role = 'student' and m.help_context is not null
+            and m.created_at between ${from} and ${to}
+            ${withoutTestPeople(sql`m.author_id`, ids)}`),
       ])
 
     const activationRow = [...activation][0]
@@ -297,6 +308,7 @@ export class DrizzleLearningIndicatorsRepository {
         })),
         starterMap,
       ),
+      questionsAsked: Number([...asked][0]?.questions ?? 0),
       questionTopics: [...topics].map((row) => ({
         groupId: String(row.groupId),
         subject: String(row.subject),

@@ -4,6 +4,8 @@ import {
   MIN_USD_BRL_RATE_CENTS,
   TEAM_QUEUE_KEYS,
   type TeamQueueKey,
+  type WeeklyAgreementState,
+  type WeeklySignals,
 } from '@sistemazero/core/team-operations'
 import {
   type AiFeedbackKind,
@@ -847,9 +849,74 @@ export const teamSettings = helpdesk.table(
   ],
 )
 
+// ── Revisão da semana (melhoria do admin, Lote 14) ───────────────────────────
+// A semana é a segunda-feira de São Paulo. A linha da semana só nasce quando ela é fechada, com
+// os sinais congelados; combinados e aprendizados são gravados enquanto ela está aberta.
+
+export const weeklyReviews = helpdesk.table(
+  'weekly_reviews',
+  {
+    weekStart: date('week_start', { mode: 'string' }).primaryKey(),
+    signals: jsonb('signals').$type<WeeklySignals>().notNull(),
+    closedBy: uuid('closed_by').notNull(),
+    closedByName: text('closed_by_name').notNull(),
+    closedAt: timestamp('closed_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_reviews_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_reviews_signals_ck', sql`jsonb_typeof(${t.signals}) = 'object'`),
+  ],
+)
+
+export const weeklyAgreements = helpdesk.table(
+  'weekly_agreements',
+  {
+    id: uuid('id').primaryKey(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    text: text('text').notNull(),
+    ownerUserId: uuid('owner_user_id').notNull(),
+    ownerName: text('owner_name').notNull(),
+    dueOn: date('due_on', { mode: 'string' }),
+    state: text('state').$type<WeeklyAgreementState>().notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_agreements_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_agreements_text_ck', sql`char_length(${t.text}) between 3 and 300`),
+    check('weekly_agreements_state_ck', sql`${t.state} in ('aberto', 'feito', 'cancelado')`),
+    index('weekly_agreements_week_idx').on(t.weekStart),
+    index('weekly_agreements_open_idx').on(t.state, t.weekStart),
+  ],
+)
+
+export const weeklyLearnings = helpdesk.table(
+  'weekly_learnings',
+  {
+    id: uuid('id').primaryKey(),
+    weekStart: date('week_start', { mode: 'string' }).notNull(),
+    text: text('text').notNull(),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('weekly_learnings_monday_ck', sql`extract(isodow from ${t.weekStart}) = 1`),
+    check('weekly_learnings_text_ck', sql`char_length(${t.text}) between 3 and 500`),
+    index('weekly_learnings_week_idx').on(t.weekStart),
+  ],
+)
+
 export const schema = {
   teamMembers,
   teamSettings,
+  weeklyReviews,
+  weeklyAgreements,
+  weeklyLearnings,
   teamQueues,
   teamAbsences,
   teamItemAssignments,

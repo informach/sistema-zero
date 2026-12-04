@@ -2,7 +2,7 @@ import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
-type Method = 'GET' | 'POST' | 'PUT' | 'DELETE'
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
 /**
  * Operação da equipe no Helpdesk (proposta de melhoria do admin, 03/12/2026): filas da Caixa
@@ -29,6 +29,13 @@ export function teamOperationsGatewayRoutes(transforms: Route['transforms']): Ro
     // A cotação do dólar dos custos (Lote 13): a equipe lê, a administração muda.
     ['settings-read', 'GET', 'settings', team, 120, 0],
     ['settings-update', 'PUT', 'settings', admin, 30, 1_024],
+    // Revisão da semana (Lote 14): a equipe lê, registra combinados e aprendizados e fecha.
+    // Os sinais congelados ao fechar cabem com folga em 16 KB.
+    ['weekly-review-read', 'GET', 'weekly-reviews/:week', team, 120, 0],
+    ['weekly-agreement-create', 'POST', 'weekly-reviews/:week/agreements', team, 30, 4_096],
+    ['weekly-learning-create', 'POST', 'weekly-reviews/:week/learnings', team, 30, 4_096],
+    ['weekly-review-close', 'POST', 'weekly-reviews/:week/close', team, 10, 16_384],
+    ['weekly-agreement-update', 'PATCH', 'weekly-agreements/:id', team, 60, 1_024],
   ]
   return routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => {
     const write = method !== 'GET' && id !== 'assignments-lookup'

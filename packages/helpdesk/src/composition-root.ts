@@ -9,6 +9,7 @@ import { OAuthService } from './application/connection/oauth.service'
 import { KbService } from './application/kb/kb.service'
 import { SettingsService } from './application/settings/settings.service'
 import { TeamService } from './application/team/team.service'
+import { WeeklyReviewService } from './application/team/weekly-review.service'
 import { CustomerTicketService } from './application/tickets/customer-ticket.service'
 import { IngestService } from './application/tickets/ingest.service'
 import { ProtectedHubReportService } from './application/tickets/protected-hub-report.service'
@@ -43,6 +44,7 @@ import { DrizzleSettingsRepository } from './infrastructure/persistence/drizzle/
 import { DrizzleTeamRepository } from './infrastructure/persistence/drizzle/team.repository'
 import { DrizzleTicketRepository } from './infrastructure/persistence/drizzle/ticket.repository'
 import { DrizzleTicketIngestionRepository } from './infrastructure/persistence/drizzle/ticket-ingestion.repository'
+import { DrizzleWeeklyReviewRepository } from './infrastructure/persistence/drizzle/weekly-review.repository'
 import { createSecretBox } from './infrastructure/security/secret-box'
 import { AiWorker } from './infrastructure/workers/ai-worker'
 import { AutomationWorker } from './infrastructure/workers/automation-worker'
@@ -303,6 +305,12 @@ export function createApplication(env: Env): Application {
 
   const teamRepo = new DrizzleTeamRepository(db)
   const teamService = new TeamService(teamRepo, now, idGen)
+  const weeklyReviewService = new WeeklyReviewService(
+    new DrizzleWeeklyReviewRepository(db),
+    teamRepo,
+    now,
+    idGen,
+  )
 
   const server = createServer({
     protectedHubReports: {
@@ -348,6 +356,7 @@ export function createApplication(env: Env): Application {
     },
     team: {
       team: teamService,
+      weekly: weeklyReviewService,
       internalToken: env.INTERNAL_API_TOKEN,
       requireStaffEnabled: env.REQUIRE_STAFF,
     },

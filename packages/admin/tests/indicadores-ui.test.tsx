@@ -77,6 +77,7 @@ const learning = {
       atLeast: true,
     },
   ],
+  questionsAsked: 7,
   questionTopics: [
     {
       groupId: '66666666-6666-4666-8666-666666666666',
@@ -203,6 +204,7 @@ describe('Indicadores', () => {
     expect(content).toContain('20 pontos')
     expect(content).toContain('pelo menos 60 pontos')
     expect(content).toContain('Por que repete')
+    expect(content).toContain('7 perguntas nas aulas no período')
     const link = container.querySelector(`a[href="/admin/membros/cursos/${COURSE}?aba=saude"]`)
     expect(link !== null).toBe(true)
     await act(async () => root.unmount())

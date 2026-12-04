@@ -266,3 +266,20 @@ describe('cotação do dólar da equipe', () => {
     expect(microUsdToBrl(2_000_000, 540)).toBeCloseTo(10.8)
   })
 })
+
+describe('semanas da Revisão', () => {
+  test('a segunda-feira de São Paulo, só segunda é semana, e o passo de 7 dias', async () => {
+    const { isWeekStart, shiftWeek, weekStartOf, weeklySignalsSchema } = await import(
+      '../src/team-operations'
+    )
+    // Domingo 23h em São Paulo ainda é a semana que começou na segunda anterior.
+    expect(weekStartOf(new Date('2026-12-07T02:30:00.000Z'))).toBe('2026-11-30')
+    expect(weekStartOf(new Date('2026-12-07T03:30:00.000Z'))).toBe('2026-12-07')
+    expect(isWeekStart('2026-11-30')).toBe(true)
+    expect(isWeekStart('2026-12-01')).toBe(false)
+    expect(isWeekStart('2026-02-30')).toBe(false)
+    expect(shiftWeek('2026-12-28', 1)).toBe('2027-01-04')
+    expect(shiftWeek('2026-11-30', -1)).toBe('2026-11-23')
+    expect(weeklySignalsSchema.safeParse({ porPessoa: [] }).success).toBe(false)
+  })
+})

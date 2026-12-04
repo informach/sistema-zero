@@ -29,7 +29,7 @@ async function accountByEmail(email: string): Promise<string | null | undefined>
  * As contas de teste como ids de conta: as marcadas pela conta e as marcadas só pelo e-mail
  * (procuradas no Auth). Sem conseguir conferir todas, devolve o motivo.
  */
-async function testAccountIds(): Promise<{ ids: string[] } | { error: string }> {
+export async function testAccountIds(): Promise<{ ids: string[] } | { error: string }> {
   const exclusions = await listMetricsExclusions()
   if (exclusions.status >= 400)
     return { error: 'Não conseguimos conferir as contas de teste agora. Tente de novo.' }
@@ -59,11 +59,12 @@ async function testAccountIds(): Promise<{ ids: string[] } | { error: string }> 
  * conferir a lista inteira, a leitura não sai (o uso das contas de teste contaria como de
  * famílias).
  */
-export async function getLearningIndicators(input: {
-  from: Date
-  to: Date
-}): Promise<GatewayResponse<LearningIndicators | unknown>> {
-  const accounts = await testAccountIds()
+export async function getLearningIndicators(
+  input: { from: Date; to: Date },
+  /** A lista já conferida (quem lê duas janelas confere uma vez só). */
+  resolved?: { ids: string[] } | { error: string },
+): Promise<GatewayResponse<LearningIndicators | unknown>> {
+  const accounts = resolved ?? (await testAccountIds())
   if ('error' in accounts) return unavailable(accounts.error)
   const result = await gatewayFetch('/members/admin/indicators/learning', {
     query: {

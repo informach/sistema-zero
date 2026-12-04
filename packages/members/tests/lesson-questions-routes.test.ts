@@ -44,6 +44,7 @@ function indicators(from: Date, to: Date) {
     activitySteps: [],
     courseRatings: [],
     biggestDrops: [],
+    questionsAsked: 0,
     questionTopics: [],
   }
 }

@@ -35,7 +35,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 11 | Aba Saúde do curso | members, admin | publicado |
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | publicado |
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | publicado |
-| 14 | Revisão da semana | helpdesk, admin | pendente |
+| 14 | Revisão da semana | helpdesk, admin | publicado |
 | 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | pendente |
 | 16 | Papel Professor | core, auth, gateway, members, admin | pendente |
 | final | Revisão completa, CI, documentação e entrega | todos | pendente |
@@ -54,7 +54,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
-| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13); próximos livres nos Lotes 14 e 15 |
+| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13), 0025_weekly_review (Lote 14); próximo livre no Lote 15 |
 | Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0036_sleepy_shiva | 0037_business_metrics (Lote 12) |
@@ -762,3 +762,94 @@ Provas na máquina:
 Ficam com o CI: SQL real (`members/tests/db/learning-indicators.test.ts`,
 `helpdesk/tests/integration/drizzle-team.repository.test.ts`) e os tipos do Members, do Helpdesk,
 do Gateway e do admin.
+
+### Lote 14: Revisão da semana
+
+O que entrou:
+- Core, em `team-operations`:
+  - a semana é a segunda-feira de São Paulo (`weekStartOf`, `isWeekStart`, `shiftWeek`);
+  - os contratos dos sinais congelados, dos combinados (em aberto, feito, cancelado) e dos
+    aprendizados, e a visão da semana.
+- Em `learning-indicators`, o total de perguntas feitas nas aulas no período (`questionsAsked`),
+  na mesma régua da triagem do Lote 10, sem as contas de teste. O cartão de assuntos dos
+  Indicadores mostra o total.
+- Helpdesk, migration `0025_weekly_review` com três tabelas:
+  - `weekly_reviews`: nasce só quando a semana fecha, com os sinais congelados, quem fechou e
+    quando;
+  - `weekly_agreements`;
+  - `weekly_learnings`.
+  - O banco recusa semana que não começa na segunda.
+- Rotas `/helpdesk/team/weekly-reviews/:week` (ler, combinados, aprendizados, fechar) e
+  `/helpdesk/team/weekly-agreements/:id` (mudar a situação), todas para a equipe. O Gateway ganhou
+  as cinco em `team-operations-routes.ts`, com auditoria nas escritas.
+- Regras da semana:
+  - semana que não começou não abre;
+  - a semana só fecha depois que termina (a partir da segunda seguinte), uma vez só;
+  - fechada, não recebe combinados nem aprendizados. Fechar e registrar um item da mesma semana
+    passam pela mesma trava no banco, então um não atravessa o outro;
+  - quem cuida do combinado precisa estar no cadastro da equipe, ativo (o nome gravado é o do
+    cadastro);
+  - os combinados em aberto de semanas anteriores seguem nas semanas seguintes até serem feitos
+    ou cancelados (até 100, com aviso quando há mais);
+  - até 200 combinados e 200 aprendizados por semana.
+- Admin, BFF:
+  - `/api/admin/weekly-review/[week]` (a semana) e `/signals` (os sinais);
+  - combinados, aprendizados, fechar e mudar a situação.
+  - Os sinais são lidos pelo próprio BFF das leituras que já existem, e a tela nunca manda
+    números. Ficam congelados ao fechar.
+- Os sinais da semana:
+  - famílias ativas, receita mensal equivalente, saídas e casos de regularização;
+  - pais que começaram em 7 dias (30 dias), minutos das crianças e perguntas nas aulas;
+  - itens esperando e vencidos na Caixa (sempre sem os casos protegidos, para o número não mudar
+    com quem fecha);
+  - custo de IA por família e os assuntos das dúvidas da semana.
+  - Leitura que falha ou vem pela metade (Caixa com fonte fora, catálogo sem resposta) deixa o
+    sinal sem número e entra na frase "Não deu para ler".
+- Tela `/admin/revisao` e o item "Revisão da semana" no menu:
+  - semana à escolha, a partir da semana atual do servidor;
+  - sinais com a semana anterior fechada e "o que mudou" escrito ("Subiu 2, pior"). Com a semana
+    em andamento, o que soma ao longo dela fica "Semana em andamento";
+  - assuntos das dúvidas, combinados com formulário e "Feito", "Cancelar", "Reabrir", e os
+    aprendizados;
+  - "Fechar a semana" com confirmação, só nas semanas que já terminaram;
+  - aviso, na semana atual, quando a semana passada ainda não foi fechada.
+  - Registrar um combinado recarrega só a semana, sem ler os sinais de novo.
+
+Limites:
+- As horas da equipe entram nos sinais no Lote 15.
+- Os itens da Caixa e o custo de IA congelados são os do momento em que a semana foi fechada.
+
+Revisão (`code-review` high): 6 achados importantes e 4 menores, todos corrigidos.
+- Caixa com fonte fora do ar ou catálogo sem resposta não congelam número baixo: o sinal fica sem
+  número e a leitura entra em "Não deu para ler".
+- As filas são lidas sempre sem os casos protegidos, seja quem for que fecha.
+- "Perguntas na semana" é o total da semana, não a soma dos 10 assuntos maiores.
+- A semana só fecha depois que termina, e a tela só mostra "Fechar a semana" nelas.
+- Com a semana em andamento, saídas, minutos, perguntas e horas não se comparam com a semana
+  inteira anterior.
+- Fechar e registrar um item passam pela mesma trava no banco.
+- A taxa compara em pontos inteiros (60% e 60% são "Igual").
+- A lista de semanas parte da semana atual do servidor.
+- Os sinais carregam à parte e as contas de teste são conferidas uma vez por leitura.
+- Lista de combinados que seguem com aviso quando corta; teto de itens por semana.
+
+Junto, o SQL real das leituras de negócio do Payments (Lote 12) passou a usar um banco só dele
+(`openIsolatedPeriodDatabase`): no CI o banco é compartilhado com as outras baterias, e as contas
+pegavam as assinaturas delas.
+
+Provas na máquina:
+- Helpdesk:
+  - `integration/weekly-review.test.ts` 3/3;
+  - `integration/team.test.ts` 16/16.
+- Gateway: `team-operations-routes-config` 2/2.
+- Members: `lesson-questions-routes` 4/4.
+- Admin:
+  - `weekly-review-logic` 5/5, `weekly-review-bff` 6/6, `revisao-ui` 3/3;
+  - `indicators-bff` 6/6, `indicadores-ui` 6/6, `nav` 18/18.
+- Core:
+  - `team-operations` 19/19, `learning-indicators` 2/2;
+  - typecheck limpo.
+- Payments: typecheck limpo.
+
+Ficam com o CI: SQL real (Helpdesk `drizzle-team.repository`, Members `learning-indicators`,
+Payments `business-metrics`) e os tipos do Helpdesk, do Gateway, do Members e do admin.

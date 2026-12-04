@@ -23,6 +23,11 @@ test('filas da Caixa: a equipe lê, registra ausência e passa itens; configurar
     ['POST', 'assignments/clear', TEAM, true],
     ['GET', 'settings', TEAM, false],
     ['PUT', 'settings', ADMIN, true],
+    ['GET', 'weekly-reviews/2026-11-30', TEAM, false],
+    ['POST', 'weekly-reviews/2026-11-30/agreements', TEAM, true],
+    ['POST', 'weekly-reviews/2026-11-30/learnings', TEAM, true],
+    ['POST', 'weekly-reviews/2026-11-30/close', TEAM, true],
+    ['PATCH', `weekly-agreements/${ID}`, TEAM, true],
   ] as const) {
     const route = registry.resolve(method, `/helpdesk/team/${path}`, 'v1')?.route
     expect([path, route?.id.startsWith('helpdesk-team-')]).toEqual([path, true])

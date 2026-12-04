@@ -37,6 +37,7 @@ const indicators = {
   activitySteps: [],
   courseRatings: [],
   biggestDrops: [],
+  questionsAsked: 0,
   questionTopics: [],
 }
 const exclusion = (accountUserId: string | null, email: string | null) => ({

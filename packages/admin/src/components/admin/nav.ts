@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  CalendarCheck,
   CalendarDays,
   ChartColumn,
   ClipboardCheck,
@@ -99,6 +100,12 @@ export const NAV_GROUPS: NavGroup[] = [
           '/admin/duvidas',
         ],
         badgeKey: 'caixa',
+      },
+      {
+        // Os sinais da semana, o que mudou, os combinados e os aprendizados.
+        label: 'Revisão da semana',
+        href: '/admin/revisao',
+        icon: CalendarCheck,
       },
       {
         // Estamos indo bem? Negócio, Aprendizagem e Operação, cada cartão uma pergunta.

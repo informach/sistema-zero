@@ -1,9 +1,12 @@
 import { Elysia, t } from 'elysia'
 import type { TeamService } from '../../../application/team/team.service'
+import type { WeeklyReviewService } from '../../../application/team/weekly-review.service'
 import { assertInternalCaller, requireStaff, resolveActor } from '../auth'
 
 export interface TeamRoutesDeps {
   team: TeamService
+  /** Revisão da semana (Lote 14). */
+  weekly: WeeklyReviewService
   internalToken?: string
   requireStaffEnabled: boolean
 }
@@ -62,6 +65,36 @@ export function teamRoutes(deps: TeamRoutesDeps) {
     .put(
       '/helpdesk/team/settings',
       ({ headers, body }) => deps.team.updateSettings(resolveActor(headers), body),
+      { body: t.Unknown() },
+    )
+    .get('/helpdesk/team/weekly-reviews/:week', ({ headers, params }) =>
+      deps.weekly.get(resolveActor(headers), params.week),
+    )
+    .post(
+      '/helpdesk/team/weekly-reviews/:week/agreements',
+      ({ headers, params, body, set }) => {
+        set.status = 201
+        return deps.weekly.addAgreement(resolveActor(headers), params.week, body)
+      },
+      { body: t.Unknown() },
+    )
+    .post(
+      '/helpdesk/team/weekly-reviews/:week/learnings',
+      ({ headers, params, body, set }) => {
+        set.status = 201
+        return deps.weekly.addLearning(resolveActor(headers), params.week, body)
+      },
+      { body: t.Unknown() },
+    )
+    .post(
+      '/helpdesk/team/weekly-reviews/:week/close',
+      ({ headers, params, body }) => deps.weekly.close(resolveActor(headers), params.week, body),
+      { body: t.Unknown() },
+    )
+    .patch(
+      '/helpdesk/team/weekly-agreements/:id',
+      ({ headers, params, body }) =>
+        deps.weekly.setAgreementState(resolveActor(headers), params.id, body),
       { body: t.Unknown() },
     )
 }

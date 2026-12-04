@@ -5,6 +5,7 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleTeamRepository } from '../../src/infrastructure/persistence/drizzle/team.repository'
+import { DrizzleWeeklyReviewRepository } from '../../src/infrastructure/persistence/drizzle/weekly-review.repository'
 
 const databaseUrl = process.env.HELPDESK_TEST_DATABASE_URL
 const integration = databaseUrl ? describe : describe.skip
@@ -28,7 +29,7 @@ integration('DrizzleTeamRepository', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments, helpdesk.team_settings`
+    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments, helpdesk.team_settings, helpdesk.weekly_reviews, helpdesk.weekly_agreements, helpdesk.weekly_learnings`
   })
 
   afterAll(async () => {
@@ -165,6 +166,72 @@ integration('DrizzleTeamRepository', () => {
     ).rejects.toThrow()
     await expect(
       connection.sql`update helpdesk.team_settings set usd_brl_rate_cents = 99`,
+    ).rejects.toThrow()
+  })
+
+  it('Revisão da semana: fecha uma vez, combinados em aberto seguem e o banco recusa dia que não é segunda', async () => {
+    const weekly = new DrizzleWeeklyReviewRepository(connection.db)
+    const signals = {
+      activeFamilies: 20,
+      monthlyRevenueCents: 594_000,
+      exits: null,
+      openRecoveryCases: 0,
+      parentActivationRate: 0.6,
+      childMinutes: null,
+      questions: 4,
+      waitingItems: 3,
+      overdueItems: 0,
+      familyCostCents: null,
+      teamHours: null,
+      topics: [],
+      missing: ['custo'],
+    }
+    expect(await weekly.closedWeek('2026-03-02')).toBeNull()
+    const week = { weekStart: '2026-03-02', signals, closedBy: HELENA, closedAt: AT }
+    expect(await weekly.closeWeek(week)).toBe(true)
+    expect(await weekly.closeWeek({ ...week, closedBy: JULIO })).toBe(false)
+    expect(await weekly.closedWeek('2026-03-02')).toEqual(week)
+    const agreement = {
+      id: randomUUID(),
+      weekStart: '2026-02-23',
+      text: 'Gravar a explicação do laço',
+      owner: JULIO,
+      dueOn: '2026-03-06',
+      state: 'aberto' as const,
+      createdBy: HELENA,
+      createdAt: AT,
+      updatedBy: HELENA,
+      updatedAt: AT,
+    }
+    expect(await weekly.addAgreement(agreement, 200)).toBe('ok')
+    // Semana fechada não recebe; semana cheia também não.
+    expect(
+      await weekly.addAgreement({ ...agreement, id: randomUUID(), weekStart: '2026-03-02' }, 200),
+    ).toBe('fechada')
+    expect(await weekly.addAgreement({ ...agreement, id: randomUUID() }, 1)).toBe('cheia')
+    expect(await weekly.openAgreementsBefore('2026-03-02', 10)).toEqual([agreement])
+    expect(await weekly.agreementsOfWeek('2026-02-23')).toEqual([agreement])
+    const done = await weekly.setAgreementState(agreement.id, 'feito', JULIO, AT)
+    expect(done).toMatchObject({ state: 'feito', updatedBy: JULIO })
+    expect(await weekly.openAgreementsBefore('2026-03-02', 10)).toEqual([])
+    expect(await weekly.setAgreementState(randomUUID(), 'feito', JULIO, AT)).toBeNull()
+    const learning = {
+      id: randomUUID(),
+      weekStart: '2026-02-23',
+      text: 'O vídeo novo reduziu as dúvidas',
+      createdBy: HELENA,
+      createdAt: AT,
+    }
+    expect(await weekly.addLearning(learning, 200)).toBe('ok')
+    expect(
+      await weekly.addLearning({ ...learning, id: randomUUID(), weekStart: '2026-03-02' }, 200),
+    ).toBe('fechada')
+    expect((await weekly.learningsOfWeek('2026-02-23')).map((item) => item.text)).toEqual([
+      'O vídeo novo reduziu as dúvidas',
+    ])
+    await expect(
+      connection.sql`insert into helpdesk.weekly_learnings (id, week_start, text, created_by, created_by_name, created_at)
+        values (${randomUUID()}, '2026-03-03', 'Terça não é semana', ${HELENA.userId}, 'Helena', now())`,
     ).rejects.toThrow()
   })
 })
