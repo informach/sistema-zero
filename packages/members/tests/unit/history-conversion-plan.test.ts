@@ -74,8 +74,40 @@ describe('plano da conversão do histórico (J5)', () => {
 
   test('toda tabela tem a coluna do sujeito fora dos ids convertidos e a chave entre as colunas', () => {
     for (const entry of HISTORY_CONVERSION_TABLES) {
-      expect(Object.keys(entry.columns)).not.toContain(entry.subject)
-      for (const column of entry.key) expect(Object.keys(entry.columns)).toContain(column)
+      const converted = [
+        ...Object.keys(entry.columns),
+        ...(entry.byType ? [entry.byType.column] : []),
+      ]
+      expect(converted).not.toContain(entry.subject)
+      for (const column of entry.key) expect(converted).toContain(column)
     }
+  })
+
+  test('a origem do XP segue o tipo do evento; a derivada fica pendente', () => {
+    const xp = spec('xp_events')
+    expect(
+      planHistoryRow({ source_type: 'lesson_complete', source_id: 'a-legado' }, xp, course),
+    ).toEqual({
+      kind: 'convert',
+      changes: { source_id: 'a-canonico' },
+    })
+    expect(
+      planHistoryRow({ source_type: 'course_complete', source_id: 'c-legado' }, xp, course),
+    ).toEqual({
+      kind: 'convert',
+      changes: { source_id: 'c-canonico' },
+    })
+    expect(
+      planHistoryRow({ source_type: 'mission_reward', source_id: 'qualquer' }, xp, course),
+    ).toEqual({
+      kind: 'unchanged',
+    })
+    expect(
+      planHistoryRow({ source_type: 'objective_extra', source_id: 'derivado' }, xp, course),
+    ).toEqual({
+      kind: 'pending',
+      reason: 'derived',
+      column: 'source_id',
+    })
   })
 })

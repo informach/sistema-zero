@@ -5,6 +5,8 @@ import {
   HISTORY_CONVERSION_TABLES,
   type HistoryConversionCourse,
   type HistoryConversionTable,
+  ownerColumn,
+  ownerValue,
   planHistoryRow,
 } from '../../../domain/journey-unification/history-conversion'
 import type { Database } from './db'
@@ -40,19 +42,20 @@ export class HistoryConversionConflictError extends Error {
   }
 }
 
-const ADULT = 'adult_account'
 const table = (spec: HistoryConversionTable) => sql.raw(`members.${spec.table}`)
 const column = (name: string) => sql.raw(name)
 
 /** A identidade da linha: o id (tabela sem chave natural) ou o sujeito, o tipo e a chave. */
 function identity(spec: HistoryConversionTable, row: Readonly<Record<string, unknown>>) {
-  const names = spec.key.length ? [spec.subject, 'subject_kind', ...spec.key] : ['id']
+  const names = spec.key.length
+    ? [spec.subject, ownerColumn(spec), ...(spec.keyStable ?? []), ...spec.key]
+    : ['id']
   return Object.fromEntries(names.map((name) => [name, String(row[name])]))
 }
 /** A chave da colisão: a identidade, sem o tipo quando a chave única da tabela não o tem. */
 function collisionKey(spec: HistoryConversionTable, key: Readonly<Record<string, string>>) {
   if (!spec.keyWithoutKind) return key
-  const { subject_kind: _kind, ...rest } = key
+  const { [ownerColumn(spec)]: _owner, ...rest } = key
   return rest
 }
 function whereIdentity(key: Readonly<Record<string, string>>): SQL {
@@ -128,8 +131,13 @@ export class DrizzleJourneyHistoryConversionRepository {
           bump(spec.table, 'kept_canonical')
           continue
         }
+        // As colunas convertidas: as fixas e a que segue o tipo da linha (a origem do XP).
+        const convertedColumns = [
+          ...Object.keys(spec.columns),
+          ...(spec.byType ? [spec.byType.column] : []),
+        ]
         const restore = Object.fromEntries(
-          Object.keys(spec.columns).map((name) => [name, row.original[name] ?? null]),
+          convertedColumns.map((name) => [name, row.original[name] ?? null]),
         )
         const changed = await tx.execute<{ one: number }>(sql`
           update ${table(spec)} set ${sql.join(
@@ -219,6 +227,11 @@ export class DrizzleJourneyHistoryConversionRepository {
           sql`select id from members.lessons where course_id = ${course.legacyCourseId}`,
         )
       ).map((row) => row.id)
+      const moduleIds = (
+        await tx.execute<{ id: string }>(
+          sql`select id from members.modules where course_id = ${course.legacyCourseId}`,
+        )
+      ).map((row) => row.id)
       const blocks = (
         await tx.execute<{ id: string }>(
           sql`select b.id from members.lesson_blocks b join members.lessons l on l.id = b.lesson_id
@@ -248,10 +261,19 @@ export class DrizzleJourneyHistoryConversionRepository {
               sql`, `,
             )})`,
           )
+        if (spec.byType) {
+          const ids = [course.legacyCourseId, ...lessons, ...blocks, ...moduleIds]
+          reach.push(
+            sql`${column(spec.byType.column)} in (${sql.join(
+              ids.map((id) => sql`${id}`),
+              sql`, `,
+            )})`,
+          )
+        }
         if (!reach.length) continue
         const rows = await tx.execute<{ row: Record<string, unknown> }>(sql`
           select to_jsonb(t) as row from ${table(spec)} t
-          where t.subject_kind = ${ADULT} and (${sql.join(reach, sql` or `)})`)
+          where t.${column(ownerColumn(spec))} = ${ownerValue(spec)} and (${sql.join(reach, sql` or `)})`)
         for (const { row } of rows) {
           const plan = planHistoryRow(row, spec, course)
           const subjectId = String(row[spec.subject])

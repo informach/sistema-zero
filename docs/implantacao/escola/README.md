@@ -529,11 +529,19 @@ diferentes e cada um tem o seu vínculo.
   datas e posição do vídeo preservadas, a criança intocada, as pendências, a repetição sem
   duplicar e a reversão.
 
-**J5b, a seguir:**
+**J5b (feito, commit local): recompensas e artefatos da Jornada adulta.**
 
-- recompensas e artefatos da Jornada adulta pelos ids canônicos: XP, certificados, liberações
-  da Jornada, maestrias e alcance de nível;
+- XP: a origem segue o tipo do evento. Aula, módulo e curso vão pelos mapas; quiz, Estúdio e
+  entrega vão pelo bloco. Isso evita recompensa dupla quando o adulto repetir a aula no canônico.
+  O XP de "objetivo extra" tem origem derivada (aula, parte e objetivo), não é alcançado pela
+  busca e fica como está; no pior caso, o adulto ganha de novo um XP de objetivo extra.
+- Certificados pelo curso (série e datas ficam), liberações da Jornada pelo curso no público
+  adulto e a evidência da maestria pela aula.
+- A reversão restaura também a coluna que segue o tipo da linha.
+- Prova: os testes da J5a, mais a ida e a volta do XP no Postgres real.
+
+**J5c, a seguir:**
+
 - o vínculo do projeto do Estúdio (com a base da aula);
 - a troca do currículo da Jornada adulta para os ids canônicos, que deixa de ser traduzido pelas
-  cópias.
-
+  cópias, aplicada junto com a conversão.

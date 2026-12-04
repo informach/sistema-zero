@@ -115,6 +115,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     await sql`insert into members.lesson_progress (id, user_id, subject_kind, lesson_id, course_id, position_seconds, updated_at)
       values (${randomUUID()}, ${buyer}, 'adult_account', ${copy.lessonId}, ${copy.courseId}, 73, ${studied.toISOString()}::timestamptz)`
 
+    // XP já ganho na cópia: a origem vai para o canônico (sem recompensa dupla depois).
+    const xp = async (type: string, source: string) =>
+      sql`insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
+        values (${randomUUID()}, ${buyer}, 'adult', ${type}, ${source}, 10, ${studied.toISOString()}::timestamptz)`
+    await xp('lesson_complete', copy.lessonId)
+    await xp('objective_extra', randomUUID())
+
     const repository = new DrizzleJourneyHistoryConversionRepository(database.connection.db)
     const preview = await repository.preview([canonical.courseId])
     expect(preview.runId).toBeNull()
@@ -142,6 +149,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('Conversão do histórico da Jornada (
     const [position] = await sql<{ lesson_id: string; position_seconds: number }[]>`
       select lesson_id, position_seconds from members.lesson_progress where user_id = ${buyer}`
     expect(position).toEqual({ lesson_id: canonical.lessonId, position_seconds: 73 })
+    const xpSources = await sql<{ source_type: string; source_id: string }[]>`
+      select source_type, source_id from members.xp_events where user_id = ${buyer}
+      order by source_type`
+    expect(xpSources.find((row) => row.source_type === 'lesson_complete')?.source_id).toBe(
+      canonical.lessonId,
+    )
+    // O objetivo extra tem origem derivada (aula, parte e objetivo): não é alcançado e fica como está.
+    expect(applied.counts.xp_events).toMatchObject({ converted: 1 })
     const [childRow] = await sql<{ lesson_id: string }[]>`
       select lesson_id from members.lesson_completions where user_id = ${child}`
     expect(childRow?.lesson_id).toBe(copy.lessonId)

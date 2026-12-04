@@ -26,6 +26,27 @@ export interface HistoryConversionTable {
    * a colisão é conferida sem o tipo.
    */
   keyWithoutKind?: true
+  /** Colunas da chave que não mudam na conversão (o tipo do evento do XP). */
+  keyStable?: readonly string[]
+  /**
+   * A coluna cujo alvo depende do tipo da linha: a origem do XP aponta para aula, módulo, bloco ou
+   * curso conforme o tipo do evento. Tipo fora da lista não muda; tipo com origem derivada (sem
+   * mapa possível) fica pendente.
+   */
+  byType?: {
+    column: string
+    typeColumn: string
+    targets: Readonly<Record<string, ConversionTarget>>
+    derived?: readonly string[]
+  }
+}
+
+/** Como a linha diz que é do adulto: o tipo do sujeito ou o público. */
+export function ownerColumn(spec: HistoryConversionTable): 'subject_kind' | 'audience' {
+  return spec.owner === 'audience' ? 'audience' : 'subject_kind'
+}
+export function ownerValue(spec: HistoryConversionTable): 'adult_account' | 'adult' {
+  return spec.owner === 'audience' ? 'adult' : 'adult_account'
 }
 
 export const HISTORY_CONVERSION_TABLES: readonly HistoryConversionTable[] = [
@@ -121,9 +142,57 @@ export const HISTORY_CONVERSION_TABLES: readonly HistoryConversionTable[] = [
     subject: 'subject_id',
     keyWithoutKind: true,
   },
+  // Recompensas e artefatos da Jornada adulta (J5b): o XP pela origem, sem recompensa dupla quando
+  // o adulto repetir a aula no canônico; o certificado pelo curso (série e datas ficam); as
+  // liberações da Jornada pelo curso; a evidência da maestria pela aula.
+  {
+    table: 'xp_events',
+    columns: {},
+    key: ['source_id'],
+    keyStable: ['source_type'],
+    owner: 'audience',
+    subject: 'user_id',
+    byType: {
+      column: 'source_id',
+      typeColumn: 'source_type',
+      targets: {
+        lesson_complete: 'lessons',
+        unit_complete: 'modules',
+        course_complete: 'course',
+        course_rated: 'course',
+        course_showcased: 'course',
+        quiz_passed: 'blocks',
+        quiz_perfect: 'blocks',
+        studio_passed: 'blocks',
+        studio_submitted: 'blocks',
+      },
+      derived: ['objective_extra'],
+    },
+  },
+  {
+    table: 'certificates_issued',
+    columns: { course_id: 'course' },
+    key: ['course_id'],
+    owner: 'subject_kind',
+    subject: 'user_id',
+  },
+  {
+    table: 'creator_journey_course_grants',
+    columns: { course_id: 'course' },
+    key: ['course_id'],
+    owner: 'audience',
+    subject: 'user_id',
+  },
+  {
+    table: 'mastery_submissions',
+    columns: { evidence_lesson_id: 'lessons' },
+    key: [],
+    owner: 'audience',
+    subject: 'user_id',
+  },
 ]
 
-export type HistoryPendingReason = 'unmapped' | 'ambiguous' | 'target_exists'
+export type HistoryPendingReason = 'unmapped' | 'ambiguous' | 'target_exists' | 'derived'
 
 export type HistoryRowPlan =
   | { kind: 'unchanged' }
@@ -147,7 +216,15 @@ export function planHistoryRow(
   course: HistoryConversionCourse,
 ): HistoryRowPlan {
   const changes: Record<string, string> = {}
-  for (const [column, target] of Object.entries(spec.columns)) {
+  const targets: [string, ConversionTarget][] = Object.entries(spec.columns)
+  if (spec.byType) {
+    const type = String(row[spec.byType.typeColumn] ?? '')
+    if (spec.byType.derived?.includes(type))
+      return { kind: 'pending', reason: 'derived', column: spec.byType.column }
+    const target = spec.byType.targets[type]
+    if (target) targets.push([spec.byType.column, target])
+  }
+  for (const [column, target] of targets) {
     const value = row[column]
     if (value === null || value === undefined) continue
     const id = String(value).toLowerCase()
