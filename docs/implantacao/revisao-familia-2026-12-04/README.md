@@ -86,11 +86,19 @@ gates próprios. Os achados corrigidos e os ainda abertos estão no relatório a
 
 Recebimentos adicionais desta rodada:683d308ab(mensalidade de extras),b01a21f5f(Conta/retirada) e
 1a2fbc8ee(duas páginas de oferta) preservados na composição. As páginas novas estão404 por padrão
-via FAMILY_COMMERCE_ENABLED. O destino /conta/assinar ainda não existe no app Família: a abertura
-das portas permanece BLOQUEADA até a entrega/aceite do checkout e das condições financeiras;
+via FAMILY_COMMERCE_ENABLED. O destino /conta/assinar entrou depois, emeb66c896d, com BFF e acompanhamento. A abertura
+das portas permanece BLOQUEADA até o aceite integrado do checkout e das condições financeiras;
 prova visual das páginas sem navegar o destino não é aceite de compra. Não desativar essa cerca
 para demonstrar uma venda. A variável só pode ser habilitada no roteiro de abertura qualificado.
 
 FAM40 integrada43fcbd730(execução financeira única), FAM41 integrada29268beb0(indicadores de caixa),
 FAM43/44/45 integradas7ff1a5ab8+d2b76deea(autoridade/lista/estado na Conta). Não foi feito PUT Efí,
 cobrança ou estorno real. Detalhes e limitações ficam em achados.md.
+
+
+Recebimento adicional eb66c896d/6f07c92ee integrado emb737c6321: checkout na Conta (Pix/cartão),
+crédito e acompanhamento. Revisão inclui novos riscos de sessão/aceite, sem considerar uma tela
+nova como autorização de venda. Extensão49 à criação durável e composição51 estão reservadas
+à frente de identidade. FAM52 já corrigida com prova BFF/UI18/131. Referrals38 permanece em
+conferência do segundo bloco. O relatório marca separadamente código corrigido, prova simulada,
+integração local com banco/serviços reais e aceite operacional ainda ausente.

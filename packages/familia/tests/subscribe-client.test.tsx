@@ -225,6 +225,51 @@ describe('a tela de assinar o pacote', () => {
     expect(posts('/cotacao')[1]?.body).toEqual({ plano: 'mensal', extras: 2 })
   })
 
+  for (const change of ['extras', 'expired'] as const) {
+    test(`FAM52: aceite anterior não autoriza outra cotação (${change})`, async () => {
+      let quotes = 0
+      install({
+        '/assinatura/cotacao': () => {
+          quotes++
+          return Response.json(
+            quoteView({
+              quoteId: quotes === 1 ? quoteView().quoteId : 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+              expiresAt:
+                change === 'expired' && quotes === 1
+                  ? '2020-01-01T00:00:00.000Z'
+                  : quoteView().expiresAt,
+            }),
+          )
+        },
+        '/assinatura/pedido': () => Response.json(orderView()),
+      })
+      renderClient()
+      await screen.findByText('Pacote da família por 12 meses')
+      fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
+      fillPayer()
+      fireEvent.click(screen.getByRole('checkbox'))
+      if (change === 'extras') {
+        fireEvent.change(screen.getByLabelText('Crianças além das duas do pacote'), {
+          target: { value: '1' },
+        })
+      } else {
+        fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+      }
+      await waitFor(() => expect(quotes).toBe(2))
+      await screen.findByText('Pacote da família por 12 meses')
+      expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(false)
+      fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+      expect(await screen.findByText(/marque que leu e aceita os termos/)).toBeTruthy()
+      expect(posts('/pedido')).toHaveLength(0)
+      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
+      await screen.findByText('Falta pagar o Pix')
+      expect((posts('/pedido')[0]?.body as { quoteId: string }).quoteId).toBe(
+        'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      )
+    })
+  }
+
   test('com o pedido na URL, acompanha e mostra a assinatura liberada', async () => {
     install({
       '/assinatura/estado': () =>

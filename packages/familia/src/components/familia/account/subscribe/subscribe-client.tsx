@@ -134,7 +134,7 @@ export function SubscribeClient({
   const [method, setMethod] = useState<'pix' | 'card'>('card')
   const [card, setCard] = useState({ number: '', name: '', expiry: '', cvv: '' })
   const [cardConfig, setCardConfig] = useState<SubscriptionCardConfigView | null>(null)
-  const [accepted, setAccepted] = useState(false)
+  const [acceptedQuoteId, setAcceptedQuoteId] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [message, setMessage] = useState('')
   const [pending, setPending] = useState<Pending | null>(null)
@@ -146,6 +146,7 @@ export function SubscribeClient({
   const submitting = useRef(false)
 
   const quote = quoteState.kind === 'ready' ? quoteState.quote : null
+  const accepted = quote !== null && acceptedQuoteId === quote.quoteId
   const credit = quote?.courseCredits.find((item) => item.sourcePaymentId === creditId) ?? null
   const methods = quote?.paymentMethods ?? []
   const chosenMethod: 'pix' | 'card' = methods.includes(method) ? method : (methods[0] ?? 'card')
@@ -154,6 +155,7 @@ export function SubscribeClient({
   const loadQuote = useCallback(
     async (nextPlan: FamilyPackagePlan, nextExtras: number) => {
       const seq = ++quoteSeq.current
+      setAcceptedQuoteId(null)
       setQuoteState({ kind: 'loading' })
       try {
         const view = await apiSend<FamilyAccountSubscribeQuoteView>(
@@ -240,7 +242,7 @@ export function SubscribeClient({
     setOrderId(null)
     setOrderError('')
     setPending(null)
-    setAccepted(false)
+    setAcceptedQuoteId(null)
     setMessage('')
     const url = new URL(window.location.href)
     url.searchParams.delete('pedido')
@@ -705,7 +707,9 @@ export function SubscribeClient({
               className="mt-1 size-5 shrink-0"
               checked={accepted}
               disabled={locked}
-              onChange={(event) => setAccepted(event.target.checked)}
+              onChange={(event) =>
+                setAcceptedQuoteId(event.target.checked && quote ? quote.quoteId : null)
+              }
             />
             <span>
               Li e aceito os termos da assinatura

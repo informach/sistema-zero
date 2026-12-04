@@ -2656,12 +2656,31 @@ uma execução saudável; as provas parciais dela não viram aceite do SHA compo
 
 ## 04/12 — composição das correções da saída anual
 
-Rootintegrou33–35/36B(bc4cecd17), preservando0037 remota e0038oficial; conciliou http-errors B01,
-atribuição38 e remainingMs43. Actual3DB1/48 repetido, Funnel9/77, Members5/26(before+deferred) e
-contratos23/97 verdes. Clock47 em71f8ae5c6 é monotônico/fechado; Membersforçaconstraintsdiferidas
-antesdaúltimaguarda. Novoprobereal foi incluído explicitamente nosdoisgatesSQL comvariávelAuth.
-FAM48corrigeooutboxantigopaid/refundedquesilenciavafalhadeinscritos;4/11unitgreen. FAM38bloco1
-local2e6de0973+fixture41compatível0042(bcc091feb);ledger/UI38aindareservadosàfrentefinanceira.
-Frenteidentidadefinaliza46(candidatosantesdolimite);frenteaprendizageminvestiga49(SIDnaConta).
-CI fd284: SQL eInterfacesverdes; tiposapontaramfetch.preconnect40 eimportEarlyExitCandidateFacts.
-Amboscorrigidosnacomposição; tiposaindanãorequalificados. NãodeclararCIglobalverdeoudeploy.
+A coordenação integrou FAM33–35/36B (bc4cecd17), preservando0037 remota e0038 oficial;
+conciliou http-errors B01, atribuição38 e remainingMs43. A integração real de três bancos1/48
+foi repetida, junto a Funnel9/77, Members5/26 (before+deferred) e contratos23/97. FAM47 em71f8ae5c6
+usa relógio monotônico e não reabre a janela; constraints diferidas executam antes da guarda final.
+O probe real entrou explicitamente nos dois gates SQL com a variável do Auth.
+
+FAM48 corrige o outbox paid/refunded que silenciava falha na busca de inscritos; prova4/11.
+FAM38 bloco1 está local em2e6de0973, com fixture41 compatível com0042 (bcc091feb). Ledger/UI e
+0017/0018 continuam reservados à frente financeira até congelar a entrega; não aceitar38 parcial.
+FAM46 integradaf42997c13, com5/9 PostgreSQL repetidos. FAM49 integrada para extras/crédito
+emd3eb2c795; prova real Auth+crédito6/61 e contratos36/153. Consumidor Referrals da fonte Auth
+exercitado separadamente via HMAC Gateway real2/54. Não confundir essa prova com integração
+composta do ledger inteiro.
+
+O CI fd284 teve SQL e Interfaces verdes; tipos apontaram fetch.preconnect40 e import ausente de
+EarlyExitCandidateFacts, ambos corrigidos na composição. Tipos ainda não requalificados: não
+há CI global verde nem deploy aprovado por essa rodada.
+
+## 04/12 — assinatura na Conta e componentes individuais
+
+Remotos6f07c92ee/eb66c896d integrados emb737c6321. FAM51 entrou em52b3f1d99: extras individuais
+na cotação e riders iniciais, sem DDL; revisão independente em andamento. FAM52 liga o aceite
+visual dos termos à cotação, com18/131 BFF/UI verdes. A frente de identidade reserva a extensão49
+nos arquivos account-subscribe.ts, checkout-components.ts e store.ts (hunks de aceite/leitura),
+mais testes. A coordenação detém account-http.ts, a interface e integração final. A capacidade
+atual precisa alcançar o commit do aceite durável; execução posterior é do pedido exato aceito.
+Não publicar novos lotes de checkout nesses arquivos enquanto essa reserva estiver ativa.
+Nenhum pagamento, estorno, e-mail real, produção ou variável foi alterado nesta revisão.

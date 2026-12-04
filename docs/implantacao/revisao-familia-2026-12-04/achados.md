@@ -23,15 +23,15 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
 | FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | Corrigido; replay histórico, CAS/outbox e rollout com writer antigo qualificados |
 | FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Corrigido; recibo atômico e fonte digital_catalog real qualificados |
-| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | RED real confirmado; paginação de todos os consumidores em qualificação |
+| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Corrigido; paginação infantil, parental e administrativa qualificada |
 | FAM-19 | P2 | Evento de retorno entregue primeiro gera bônus indevido | Corrigido; histórico factual do Payments independe da chegada dos eventos |
 | FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | Corrigido; fila/leases/ACK e restart qualificados em PostgreSQL |
 | FAM-21 | P1 | Consentimento revogado atravessa aceite financeiro | Corrigido; witness, fila e relógio efetivo qualificados em SQL |
 | FAM-22 | P1 | Guard da primeira mensalidade não reconfere situação financeira da fonte | Corrigido; PAID e ausência de estorno exigidos em cada rechecagem |
 | FAM-23 | P2 | Retry da pausa move a âncora e adia o lembrete | Corrigido; âncora persistida preservada, inclusive ao trocar 30/60 |
-| FAM-24 | P2 | Recorrência avulsa pode ser confundida com retorno da base familiar | RED confirmado; consulta factual do retorno em correção |
+| FAM-24 | P2 | Recorrência avulsa pode ser confundida com retorno da base familiar | Corrigido; retorno factual separado de recorrência avulsa e rechecado |
 | FAM-25 | P1 | Financiamento misto desalinha o calendário da base e das extras | Corrigido; grupo comum, conciliação e operação já aceita qualificados |
-| FAM-26 | P2 | Primeira participação na comunidade não registra aceite das regras | Em conferência de fonte e desenho; abertura continua bloqueada |
+| FAM-26 | P2 | Primeira participação na comunidade não registra aceite das regras | Corrigido; aceite versionado no Hub e UI; abertura comercial tem gates próprios |
 
 ## FAM-00 — readiness do Auth
 
@@ -653,8 +653,15 @@ O remoto31ca71cb4 (merge4e8f3f2da) acrescentou autorização do crédito à mesm
 RED atual Auth PG+Login JWT+Gateway+Funnel confirmou: SID revogado ou usuário suspenso, com token
 ainda válido/recente, alcançava list/leave. A fonte OwnRegular já recusava; a nova porta não a
 consultava e validava só o carrier. Família/billing e store dessa prova são dublês positivos,
-nenhum Payments. Correção das cinco ações em andamento; a capacidade atual deverá chegar até
-as transações, sem rearmar prazo nem substituir conta/SID por boolean. Ainda não encerrado49.
+nenhum Payments. Correção das ações de extras/crédito integrada emd3eb2c795: capacidade nominal atual
+obrigatória, ligada à conta/SID/comando e propagada por SQL, locks e constraints diferidas, sem
+rearmar prazo nem substituir a fonte por boolean. Root repetiu6/61 Auth+crédito SQL e36/153
+contratos. A extensão do atestado OwnRegular ao consumidor Referrals foi exercitada com HMAC
+pelo Gateway e Auth reais:2/54, incluindo fonte recusada e consumidor não autorizado403.
+O remoto6f07/eb66 acrescentou depois a criação/acompanhamento de assinatura. A extensão49 a
+essas ações está em correção: antes do aceite durável, a sessão atual precisa valer até o
+commit. Execução do pedido já aceito conserva hash e idempotência próprios. Não encerrar49
+integralmente antes dessa composição.
 
 ## FAM-50 — revogar autorização de crédito não desautoriza pedido já aceito
 
@@ -663,3 +670,24 @@ consentimento da aquisição. O texto agora distingue autorização para novos p
 anteriores, no estado, na confirmação e no retorno da ação. Nenhuma reserva ou crédito foi
 apagado. BFF/estado/UI9 testes/100 checks verdes. É correção da explicação do contrato existente,
 sem mudança de regra financeira ou nova cobrança.
+
+
+## FAM-51 — extras da compra inicial precisam ser individuais e renovar pelo inventário
+
+RED confirmou duas falhas: uma quantidade2/3 virava um único componente não removível por
+criança, e extras mensais da contratação inicial não criavam riders, continuando na renovação
+original mesmo após a retirada. Integração52b3f1d99 divide os componentes na cotação canônica,
+qualifica cada tupla oferta/revisão/produto no claim e cria as linhas iniciais pelo ciclo factual.
+O valor recorrente retira as extras originais antes de somar as linhas ativas, sem duplicar as
+incluídas depois. Uma retirada conserva o período pago e só interrompe sua própria renovação.
+Prorrata nova por criança arredonda cada linha e soma; não reescreve quote antiga aceita. Sem DDL.
+Provas da frente: Catalog37/188, Funnel10/124 e unidades70/350; Auth/Payments/Members dublês
+explicitados. Revisão independente e composição com a autoridade49 ainda em conferência.
+
+## FAM-52 — aceite de termos não pode sobreviver à troca de cotação
+
+A tela nova de assinatura mantinha o checkbox marcado ao trocar extras ou recotar por vencimento.
+RED2/2 reproduziu a associação indevida do aceite anterior aos novos termos/preços. A marcação
+agora se liga ao quoteId mostrado e é retirada ao começar nova cotação. Sem nova confirmação,
+nenhum pedido é enviado. BFF/UI18 testes/131 verificações verdes; transporte de teste simulado,
+sem cartão, Pix ou cobrança reais.
