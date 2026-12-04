@@ -1,5 +1,9 @@
 /** Opt-in host diagnostics, shared by authoring/debugging and server observation. No game writes. */
-export const gameTwoDInspectionRuntime = `
+export const gameTwoDInspectionRuntime = composeGameTwoDInspectionRuntime(false)
+
+export function composeGameTwoDInspectionRuntime(nativeHost: boolean): string {
+  return (
+    `
   var _inspectors = window.__SZSTUDIO_RUNTIME_INSPECTORS;
   if (_inspectors && typeof _inspectors === 'object' && _inspectors['game-2d:observation'] !== null) {
     // Capture intrinsics before the student's HTML/source can replace them.
@@ -32,7 +36,13 @@ export const gameTwoDInspectionRuntime = `
     /** @param {unknown} object @param {string} key */
     function _inspectOwnData(object, key) {
       if (!object || (typeof object !== 'object' && typeof object !== 'function')) return { found: false };
-      var descriptor = _inspectOwnDescriptor(object, key);
+` +
+    (nativeHost
+      ? `      var native = _multiplayerReadOwnData && _multiplayerReadOwnData(object, key);
+      if (native) return native;
+`
+      : '') +
+    `      var descriptor = _inspectOwnDescriptor(object, key);
       return descriptor && _inspectHasOwn(descriptor, 'value') ? { found: true, value: descriptor.value } : { found: false, inaccessible: !!descriptor };
     }
     /** @param {import('./runtimeContract').GameTwoDGroup | null | undefined} group @param {number} limit */
@@ -141,3 +151,5 @@ export const gameTwoDInspectionRuntime = `
     });
   }
 `
+  )
+}
