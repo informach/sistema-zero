@@ -1744,6 +1744,27 @@
       "when": 1796394499265,
       "tag": "0248_uneven_revanche",
       "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1796395546797,
+      "tag": "0249_course_distribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 250,
+      "version": "7",
+      "when": 1796395553518,
+      "tag": "0250_course_distribution_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 251,
+      "version": "7",
+      "when": 1796395753893,
+      "tag": "0251_course_distribution_check",
+      "breakpoints": true
     }
   ]
 }

@@ -162,6 +162,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import type { AvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
+import type { CourseDestination, CourseOrigin } from '../../../domain/course/course-distribution'
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import type { QuizAnswers } from '../../../domain/course/quiz'
 import type {
@@ -428,6 +429,11 @@ export const courses = members.table(
     // responsável na área dos pais, fora da Jornada e da gamificação). Texto + CHECK, como a
     // modalidade; o UPDATE sem o campo PRESERVA o valor atual.
     learner: text('learner').$type<CourseLearner>().notNull().default('child'),
+    // Jornada única (J4): distribuição explícita (ver `domain/course/course-distribution.ts`).
+    // Curso criado sem destino (versão anterior durante o deploy) recebe o destino do gatilho da
+    // 0250, pelo público e pelo tipo de aluno.
+    origin: text('origin').$type<CourseOrigin>().notNull().default('app_specific'),
+    destination: text('destination').$type<CourseDestination>(),
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -459,6 +465,12 @@ export const courses = members.table(
       sql`${t.modality} = 'recorded' or ${t.careerSlot} is null`,
     ),
     check('courses_learner_check', sql`${t.learner} in ('child', 'parents')`),
+    check(
+      'courses_distribution_check',
+      // Sem `is not null` o destino nulo tornaria a expressão NULL, e CHECK com NULL passa. O curso
+      // da Jornada é o canônico (Kids com criança); a cópia `-adulto` é sempre do público adulto.
+      sql`(${t.origin} = 'shared_journey' and ${t.destination} is null and ${t.audience} = 'kids' and ${t.learner} = 'child') or (${t.origin} = 'journey_copy' and ${t.destination} is not null and ${t.destination} = 'familia' and ${t.audience} = 'adult') or (${t.origin} = 'app_specific' and ${t.destination} is not null and ${t.destination} in ('kids', 'familia', 'escola'))`,
+    ),
     // Curso para pais: só Kids, só gravado e nunca na Jornada (espelha `assertParentsOffJourney`).
     check(
       'courses_parents_off_journey_check',
