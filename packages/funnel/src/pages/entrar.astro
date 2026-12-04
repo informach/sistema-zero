@@ -11,7 +11,7 @@ export const prerender = false
 Astro.response.headers.set('cache-control', 'no-store')
 Astro.response.headers.set('x-robots-tag', 'noindex')
 const { env } = getDeps()
-const links = entrarLinks({ kidsUrl: env.KIDS_COMMUNITY_URL })
+const links = entrarLinks({ familiaUrl: env.COMMUNITY_URL, kidsUrl: env.KIDS_COMMUNITY_URL })
 const t = ENTRAR_TEXTOS
 const cartoes = [
   { ...t.familia, href: links.familia, id: 'entrar-familia' },

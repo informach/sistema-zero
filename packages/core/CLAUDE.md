@@ -13,6 +13,13 @@ todos estritos: BFF → funil. Para a porta da conta (família vinda do Auth, nu
 entrega leva `fundedAt` = início do período: `ComponentFulfillmentCommandSchema` confere a vigência
 coterminal como `[fundedAt, endsAt]`.
 
+## Quadro do pacote das duas portas (proposta Família, 04/12/2026)
+
+`family-commerce/package-board.ts`: `FAMILY_PACKAGE_BOARD` (R$ 297 / R$ 3.190, 2 adultos, 2
+crianças, até 3 extras a R$ 49,90 / R$ 539, o que inclui e oficinas à parte) e
+`isFamilyPackagePlan`. É o que as páginas de venda MOSTRAM; a cobrança é a cotação do Catalog. O
+teste do Catalog (`family-pricing-eligibility.test.ts`) prova que bate com a tabela oficial.
+
 ## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)
 
 Em `commerce/family-order.ts`: `LicenseEarlyEnd*` (funil → Members: encerrar na data e devolver o

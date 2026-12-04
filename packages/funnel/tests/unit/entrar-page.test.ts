@@ -55,9 +55,12 @@ describe('os textos de /entrar', () => {
 
 describe('os links de /entrar', () => {
   test('pelas URLs do ambiente, sem barra dupla', () => {
-    const links = entrarLinks({ kidsUrl: 'https://kids.example//' })
+    const links = entrarLinks({
+      familiaUrl: 'https://familia.example//',
+      kidsUrl: 'https://kids.example//',
+    })
     expect(links).toEqual({
-      familia: 'https://kids.example/login/responsavel',
+      familia: 'https://familia.example/login',
       kids: 'https://kids.example/login/aluno',
       ajuda: 'https://kids.example/ajuda/entrar',
     })
@@ -66,8 +69,10 @@ describe('os links de /entrar', () => {
   })
 
   test('sem a barra final, o mesmo resultado', () => {
-    expect(entrarLinks({ kidsUrl: 'http://localhost:3008' })).toEqual({
-      familia: 'http://localhost:3008/login/responsavel',
+    expect(
+      entrarLinks({ familiaUrl: 'http://localhost:3007', kidsUrl: 'http://localhost:3008' }),
+    ).toEqual({
+      familia: 'http://localhost:3007/login',
       kids: 'http://localhost:3008/login/aluno',
       ajuda: 'http://localhost:3008/ajuda/entrar',
     })
@@ -88,7 +93,9 @@ describe('a página e o rodapé', () => {
   })
 
   test('os links saem de entrarLinks com as URLs que o funil já tem', () => {
-    expect(pagina).toContain('entrarLinks({ kidsUrl: env.KIDS_COMMUNITY_URL })')
+    expect(pagina).toContain(
+      'entrarLinks({ familiaUrl: env.COMMUNITY_URL, kidsUrl: env.KIDS_COMMUNITY_URL })',
+    )
   })
 
   test('"Preciso de ajuda para entrar" leva à seção #ajuda, com o link da ajuda', () => {

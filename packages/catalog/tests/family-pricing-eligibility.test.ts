@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import {
   CommercialTermsSchema,
   FAMILY_EXTRA_PROFILES_MAX,
+  FAMILY_PACKAGE_BOARD,
   FAMILY_SUBSCRIPTION_RULES,
   FamilyPricingQuoteSchema,
   type FamilyQuoteCoverage,
@@ -584,6 +585,30 @@ test('biblioteca sem cobertura medida explicitamente não é tratada como zero p
 
 test('proposta Família: o teto de crianças extras da tabela oficial é o mesmo que o Members confere', () => {
   expect(familyPricingSource().prices.extra_profile.max_per_family).toBe(FAMILY_EXTRA_PROFILES_MAX)
+})
+
+test('proposta Família: o quadro do pacote das duas portas mostra os números da tabela oficial', () => {
+  const prices = familyPricingSource().prices
+  const pkg = prices.family_package
+  const extra = prices.extra_profile
+  expect({
+    monthlyCents: pkg.monthly_cents,
+    annualCents: pkg.annual_cents,
+    adults: pkg.adults,
+    children: pkg.profiles,
+    extraChildren: {
+      max: extra.max_per_family,
+      monthlyCents: extra.monthly_cents,
+      annualCents: extra.annual_cents,
+    },
+    includes: {
+      digitalCatalog: pkg.digital_catalog === 'all_published_during_term',
+      libraries: pkg.libraries_included,
+      freeTools: pkg.free_tools_included,
+      arquipelago: pkg.arquipelago_included,
+    },
+    workshopsIncluded: pkg.workshops_included,
+  }).toEqual(FAMILY_PACKAGE_BOARD)
 })
 
 test('proposta Família: o bônus de embaixador da tabela oficial é o mesmo do serviço de indicações', () => {
