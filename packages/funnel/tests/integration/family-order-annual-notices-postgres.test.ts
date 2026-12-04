@@ -211,6 +211,24 @@ describe.skipIf(!url)('avisos do plano de 12 meses no PostgreSQL real', () => {
     expect(rows.map((item) => item.componentId)).toEqual([next.componentId])
   }, 60_000)
 
+  test('FAM-14: Jornada sem capacidade familiar não ocupa o limite antes da base devida', async () => {
+    await db.delete(fulfillmentOperations)
+    await order(
+      randomUUID(),
+      annualBase({ delivery: { ...baseDelivery, profileCapacity: null } }),
+      {
+        period: { startsAt: '2026-01-14T15:00:00.000Z', endsAt: '2027-01-14T15:00:00.000Z' },
+      },
+    )
+    const valid = await order(randomUUID(), annualBase())
+    const store = createAnnualNoticeStore(db)
+    expect(
+      (await store.candidates({ now: NOW, until: UNTIL, limit: 1 })).map(
+        (item) => item.componentId,
+      ),
+    ).toEqual([valid.componentId])
+  })
+
   test('FAM-14: seleção SQL respeita o Core nos limites civis de São Paulo', async () => {
     await db.delete(fulfillmentOperations)
     const store = createAnnualNoticeStore(db)
