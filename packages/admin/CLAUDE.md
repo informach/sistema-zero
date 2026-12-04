@@ -616,14 +616,23 @@ copy das funções que já existiam. Rotas, BFF e permissões não mudaram.
   `AlunosTabs`). As duas jornadas são UM item que segue a lente (`platformHref` +
   `alsoMatch`, `hrefForPlatform`); cada página da jornada faz `router.replace` para a outra quando
   a lente muda.
-- **Todo mundo entra por Hoje** (`/admin/professor`): o `/`, o login, o proxy e o logo levam
-  para lá. Hoje junta os encontros do dia (o mesmo fetch da agenda, `use-live-agenda.ts`) e uma
-  fila única de projetos, recados, aprovações e denúncias; cada item abre o próprio item
-  (`?abrir=` em Projetos e Recados, `?aba=` em Moderação).
-- **A lente das comunidades** (`platform-switcher.tsx`): Kids no amarelo do Zappy, Adultos no
-  verde-água; apagada nas telas globais ("Esta área mostra as duas comunidades."). O cabeçalho
-  (`AdminHeader`) mostra o selo da comunidade (`CommunityChip`: Comunidade dos Criadores, Comunidade
-  Sistema Zero ou "Kids e Adultos juntos"). Como fazer segue a lente.
+- **Todo mundo entra por Hoje** (`/admin/hoje`, melhoria do admin): o `/`, o `/admin`, o
+  `/admin/professor`, o login, o proxy e o logo levam para lá. Hoje (`hoje-client.tsx`) junta:
+  - o aviso de quem está fora e quem cobre;
+  - o que vence hoje ou amanhã com a pessoa, lido da Caixa (`/api/admin/caixa`);
+  - as filas da equipe com dono, já com ausência e cobertura;
+  - os encontros do dia (`components/admin/today-meetings.tsx`);
+  - como foi ontem, com Família e Kids juntos.
+
+  A fila de cada item mora na Caixa (`/admin/caixa`, `lib/caixa.ts`, `server/caixa.ts`). Cada item
+  abre onde se responde: `?abrir=` em Projetos e Recados, `?aba=` em Moderação, e o app do
+  Atendimento em outra aba.
+- **O filtro de público** (`community-chip.tsx`): fica ao lado do título.
+  - Cores: Kids no amarelo do Zappy, Família no verde-água.
+  - Aparece nas telas que seguem o filtro (`pathIsPlatformScoped`).
+  - Nas telas que mostram as duas comunidades, um selo neutro diz "Família e Kids juntos".
+  - A chave do topo da coluna saiu.
+  - Como fazer segue o filtro.
 - **Visual**: o chassi console continua a fonte dos três painéis; só o `globals.css` do admin
   veste a sala por cima (chão `#eef2fb`, menu `#121a30`, tokens `menu*`, `lens-*`, `sun`,
   `warning`), as letras da comunidade adulta (Atkinson Hyperlegible Next, Bricolage Grotesque nos

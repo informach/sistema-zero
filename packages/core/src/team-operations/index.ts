@@ -270,30 +270,30 @@ export function resolveTeamOwner(input: {
     input.assignment && assignmentApplies(input.assignment, input.openedAt)
       ? input.assignment
       : null
-  const available = (person: TeamPerson | null | undefined): person is TeamPerson =>
-    Boolean(person && !absenceOf(person.userId, absences, day))
-  let absent: TeamPerson | null = null
+  // Não é type guard de propósito: "não disponível" não quer dizer "não é pessoa".
+  const isAway = (person: TeamPerson) => absenceOf(person.userId, absences, day) !== null
+  const away: { first: TeamPerson | null } = { first: null }
   const candidates: Array<{ person: TeamPerson; reason: TeamOwnerReason }> = []
   const consider = (person: TeamPerson | null | undefined, reason: TeamOwnerReason) => {
     if (!person) return
-    if (available(person)) {
+    if (!isAway(person)) {
       candidates.push({ person, reason })
       return
     }
-    absent ??= person
+    away.first ??= person
     const cover = absenceOf(person.userId, absences, day)?.coveredBy
-    if (available(cover)) candidates.push({ person: cover, reason: 'cobertura' })
+    if (cover && !isAway(cover)) candidates.push({ person: cover, reason: 'cobertura' })
   }
   if (assignment) consider(assignment.assignee, 'passado')
   consider(queue.owner, 'dono')
-  if (available(queue.substitute))
+  if (queue.substitute && !isAway(queue.substitute))
     candidates.push({ person: queue.substitute, reason: 'substituto' })
   const chosen = candidates[0]
-  if (!chosen) return { person: null, reason: 'sem_dono', absent }
+  if (!chosen) return { person: null, reason: 'sem_dono', absent: away.first }
   return {
     person: chosen.person,
     reason: chosen.reason,
-    absent: chosen.reason === 'passado' ? null : absent,
+    absent: chosen.reason === 'passado' ? null : away.first,
   }
 }
 

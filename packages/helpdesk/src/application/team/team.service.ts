@@ -45,7 +45,19 @@ function itemIsAdminOnly(itemKey: string, queue?: TeamQueueKey | null): boolean 
   return adminOnly(queueOfItemKey(itemKey)) || adminOnly(queue ?? null)
 }
 
-function parse<T>(schema: z.ZodType<T>, input: unknown): T {
+/**
+ * Os contratos vêm do core, que usa outra versão do zod: o tipo aqui é estrutural (só o
+ * `safeParse`), para não amarrar um zod ao outro.
+ */
+interface SafeParser<T> {
+  safeParse(
+    input: unknown,
+  ):
+    | { success: true; data: T }
+    | { success: false; error: { issues: readonly { message: string }[] } }
+}
+
+function parse<T>(schema: SafeParser<T>, input: unknown): T {
   const result = schema.safeParse(input)
   if (result.success) return result.data
   const issue = result.error.issues[0]

@@ -69,11 +69,12 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/hoje', '/admin/hoje'],
       ['/admin/professor/ao-vivo', '/admin/hoje'],
       ['/admin/professor/ao-vivo/s-1', '/admin/hoje'],
-      ['/admin/professor/entregas', '/admin/professor/entregas'],
-      ['/admin/professor/maestrias', '/admin/professor/entregas'],
-      ['/admin/professor/lenda', '/admin/professor/entregas'],
-      ['/admin/professor/recados', '/admin/professor/entregas'],
-      ['/admin/atendimento', '/admin/professor/entregas'],
+      ['/admin/caixa', '/admin/caixa'],
+      ['/admin/professor/entregas', '/admin/caixa'],
+      ['/admin/professor/maestrias', '/admin/caixa'],
+      ['/admin/professor/lenda', '/admin/caixa'],
+      ['/admin/professor/recados', '/admin/caixa'],
+      ['/admin/atendimento', '/admin/caixa'],
       ['/admin/membros', '/admin/membros'],
       ['/admin/membros/u-123', '/admin/membros'],
       ['/admin/membros/pais', '/admin/membros'],
@@ -231,7 +232,8 @@ describe('nav — abas', () => {
 
 describe('nav — filtro de público (Família × Kids)', () => {
   test('ensino e negócio seguem o filtro; infraestrutura e auditoria são das duas comunidades', () => {
-    expect(pathIsPlatformScoped('/admin/hoje')).toBe(true)
+    // O Hoje mostra as duas comunidades (Caixa, encontros e o dia de ontem).
+    expect(pathIsPlatformScoped('/admin/hoje')).toBe(false)
     expect(pathIsPlatformScoped('/admin/professor/entregas')).toBe(true)
     expect(pathIsPlatformScoped('/admin/professor/recados')).toBe(true)
     // Encontros lê a agenda sem comunidade: mostra as duas (e as salas também).

@@ -25,8 +25,8 @@ feito na worktree `D:/sz-admin-20261203`.
 | 1 | Menu de 21 itens, público como filtro, abas que juntam telas | admin | publicado |
 | 2 | Filas da equipe: dono, substituto, prazo, ausências, "Passar para" | helpdesk, core, gateway | publicado |
 | 3 | Configuração › Equipe e filas | admin | publicado |
-| 4 | Caixa única | admin, members (leitura) | pendente |
-| 5 | Hoje | admin | pendente |
+| 4 | Caixa única | admin, gateway | publicado |
+| 5 | Hoje | admin | publicado |
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | pendente |
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | pendente |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | pendente |
@@ -180,3 +180,87 @@ Provas na máquina:
 - `team-bff` 8/8, `equipe-client` 9/9, `nav` 18/18;
 - core 17/17;
 - Helpdesk `team` 15/15.
+
+### Lote 4: Caixa única
+
+O que entrou:
+- `/admin/caixa`, com:
+  - abas por fila e contagem, com "+" quando a fila pode ter mais;
+  - filtros Dono (Todos, Comigo, Sem dono), Público e Prazo;
+  - lista pelo prazo, os vencidos primeiro;
+  - painel do item: "Abrir para responder" ou "Responder no Atendimento", "Abrir a família",
+    "Passar para" e "Devolver ao dono da fila".
+- `lib/caixa.ts` monta a Caixa: prazo da fonte ou da fila, dono pelo `resolveTeamOwner`,
+  contagens e filtros.
+- `server/caixa.ts` busca as fontes em paralelo:
+  - projetos do Estúdio, Maestrias, Lenda;
+  - recados que esperam a equipe, menos os de entrega;
+  - chamados do Atendimento só em atendimento humano;
+  - aprovações e pedidos de revisão;
+  - casos protegidos só para a administração, sem o assunto.
+- Fonte que falha vira "não carregou", nunca lista vazia.
+- O chip do menu lê a contagem da Caixa em modo leve (sem nomes nem passagens), guardada 30
+  segundos por pessoa. Ele se atualiza na hora depois de cada ação (`refreshProfessorCounts`
+  chama `refreshCaixaCount`).
+- Gateway: as rotas da revisão humana da Lenda (`/arquipelago/admin/revisoes*`) não existiam, e a
+  tela Projetos da Lenda não chegava ao serviço. Agora a equipe lê, abre e responde.
+
+Pedidos de ajuda (P1-14): a fila de ajuda só expõe contagem e idade, e os pedidos já são
+conversas na fila de Recados. A Caixa diz quantos são ajuda em vez de criar uma lista com o
+texto, o que a regra de privacidade da P1-14 não permite.
+
+Revisão (`code-review` high): 5 achados importantes e 5 menores, todos corrigidos.
+- O chip se atualiza depois de cada ação.
+- Abrir um item de outra comunidade troca o filtro antes.
+- As passagens são consultadas em lotes de 300.
+- Chamados com a assistente ficam fora.
+- Fila cheia sem total mostra "+".
+- O painel troca de estado com o item.
+- O aviso de ajuda não conta duas vezes.
+- A contagem do menu é leve.
+- O comentário do gateway voltou ao lugar certo.
+- O tipo da resposta mora em `lib/caixa.ts`.
+
+Correção de tipos do Lote 2: o CI de tipos acusou o core (type guard que zerava o tipo) e o
+Helpdesk (zod 4.5 do Helpdesk e 4.3 do core). A função de validação do Helpdesk passou a ter tipo
+estrutural. `typecheck` do core e do Helpdesk sem erro na máquina.
+
+Provas na máquina:
+- `caixa-logic` 6/6, `caixa-server` 7/7, `caixa-client` 4/4;
+- `atendimento-panel`, `turma-community-scope`, `mastery-review` e `nav`;
+- gateway `arquipelago-revisoes-config`.
+
+### Lote 5: Hoje
+
+O que entrou:
+- `/admin/hoje` (`hoje-client.tsx`, regras em `lib/hoje.ts`) mostra:
+  - o aviso de quem está fora hoje e quem cobre;
+  - o que vence hoje ou amanhã com a pessoa, inclusive o que já venceu, lido da Caixa;
+  - as filas da equipe com itens, vencidos e quem responde hoje (com ausência e cobertura);
+  - os encontros do dia;
+  - "Ontem", com Família e Kids juntos: assinaturas novas, saídas, recebido pelo dia do
+    pagamento (como o Resumo de Vendas) e cobranças criadas que falharam.
+- O Hoje saiu do filtro de público: ele mostra as duas comunidades.
+- O código do Hoje antigo saiu (`professor-home-client.tsx`). Os encontros do dia moram em
+  `components/admin/today-meetings.tsx`.
+- `admin/CLAUDE.md` descreve o Hoje novo e o filtro de público.
+
+Revisão (`code-review` high): 2 achados importantes e 7 menores, todos corrigidos.
+- Falha da Caixa, da configuração ou das ausências vira aviso, nunca "nada vence".
+- O recebido de ontem conta pelo dia do pagamento.
+- O fim da janela de ontem é 1 ms antes da meia-noite.
+- Vencidos de fila cheia ganham "+".
+- O dia vira sozinho com a aba aberta.
+- A coluna de dono mostra quem cobre.
+- O aviso diz "hoje" quando a ausência termina hoje.
+- O cartão de ontem diz que soma as duas comunidades.
+- O código morto saiu.
+
+O teste de privacidade do link do recado (só o id, nunca o nome) foi da fixture do Hoje antigo
+para o teste da Caixa.
+
+Correção do Lote 3: o CI de tipos do admin acusou o tipo de um `fetch` falso no teste da tela
+Equipe e filas. Corrigido.
+
+Provas na máquina: `hoje` 6/6, `caixa-server` 7/7, `equipe-client` 9/9,
+`turma-community-scope`, `nav`.
