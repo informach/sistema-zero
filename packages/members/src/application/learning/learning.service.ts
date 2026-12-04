@@ -39,8 +39,13 @@ import type { SectionProgressionService } from './section-progression.service'
 export interface LearningActor extends LearningOwner {
   privileged: boolean
 }
-/** Quem chama este serviço: o tipo do sujeito sai do curso da aula (ver `requireLesson`). */
-export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'>
+/**
+ * Quem chama este serviço. Jornada única (J4c): o tipo do sujeito vem da sessão (`subjectKind`,
+ * que as rotas tiram de `resolveLearnerSubjectKind`); o curso canônico serve adulto e criança.
+ * Sem ele (chamada direta, sem sessão), vale a regra antiga do curso.
+ */
+export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'> &
+  Partial<Pick<LearningActor, 'subjectKind'>>
 export class LearningService {
   constructor(
     private readonly repository: LearningRepository,
@@ -55,9 +60,9 @@ export class LearningService {
   ) {}
 
   /**
-   * A aula autorizada e o dono dos fatos dela. Caminho antigo: o tipo do sujeito sai do curso
-   * (`legacyLessonFactKind`), como nos outros serviços antigos e no preenchimento da 0243; o
-   * cabeçalho da sessão não decide (a prévia da equipe numa aula Kids grava como antes).
+   * A aula autorizada e o dono dos fatos dela. Jornada única (J4c): o tipo do sujeito é o da
+   * sessão; a prévia da equipe numa aula Kids grava como adulto, o tipo real de quem estuda. Sem
+   * o tipo da sessão, vale o do curso (`legacyLessonFactKind`), a regra do preenchimento da 0243.
    */
   private async requireLesson(actor: LearningServiceActor, lessonId: string, signal?: AbortSignal) {
     const owned = <Value>(operation: () => Promise<Value>) =>
@@ -89,7 +94,7 @@ export class LearningService {
       userId: actor.userId,
       accountId: actor.accountId,
       privileged: actor.privileged,
-      subjectKind: legacyLessonFactKind(course),
+      subjectKind: actor.subjectKind ?? legacyLessonFactKind(course),
     }
     return { lesson, owner }
   }

@@ -17,7 +17,6 @@ import {
   ProfileIdentityUnavailableError,
 } from '../../domain/course/course.errors'
 import { type CertificateBlock, hasComingSoonBlock } from '../../domain/course/lesson-block'
-import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { CertificateRepository } from '../../domain/ports/certificate-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -150,7 +149,8 @@ export class IssueCertificateService {
       {
         userId: input.userId,
         accountId: input.accountId,
-        subjectKind: legacyLessonFactKind(course),
+        // Jornada única (J4c): o tipo do sujeito é o da sessão (classificação confiável).
+        subjectKind: certificateSubjectKind(input),
       },
       lesson,
       input.blockId,
@@ -216,7 +216,7 @@ export class IssueCertificateService {
       input.lessonId,
       course.id,
       now,
-      legacyLessonFactKind(course),
+      certificateSubjectKind(input),
     )
 
     // Replay (re-baixar o PDF de um certificado JÁ emitido) com a aula já concluída: não há
@@ -253,4 +253,14 @@ export class IssueCertificateService {
       learner: course.learner,
     })
   }
+}
+
+/**
+ * Jornada única (J4c): o dono dos fatos do certificado é o da sessão, pela classificação confiável
+ * (o perfil antigo pode ter o mesmo UUID da conta). O curso canônico serve adulto e criança.
+ */
+function certificateSubjectKind(
+  input: Pick<IssueCertificateInput, 'profileSession'>,
+): 'learner_profile' | 'adult_account' {
+  return input.profileSession ? 'learner_profile' : 'adult_account'
 }

@@ -394,8 +394,10 @@ precisa de quatro mudanças, nesta ordem:
    - o `LearningService`;
    - o projeto ao vivo;
    - os fatos do relatório.
-2. **Leitores pelo tipo.** Os leitores antigos que leem só pelo UUID passam a filtrar pelo tipo da
-   sessão: progresso, entregas, quiz, opinião, vínculo do projeto e histórico do admin.
+2. **Leitores pelo tipo (vai com a J7).** Os leitores antigos que leem só pelo UUID passam a
+   filtrar pelo tipo da sessão: progresso, entregas, quiz, opinião, vínculo do projeto e histórico
+   do admin. Até a J7, o Família lista as cópias, e o adulto não chega aos cursos canônicos pelos
+   leitores; por isso esse passo anda junto da troca dos leitores.
 3. **Autorização pelo destino, mantendo a V1 e a sombra.**
    - Curso `shared_journey`:
      - vale para o perfil (Kids) e para o adulto (Família e Escola);
@@ -411,6 +413,17 @@ precisa de quatro mudanças, nesta ordem:
    - A sombra (`AccessShadowService.observeRecordedCourse`) recebe o recurso canônico.
 4. **Core.** `courseState` deixa de marcar "indisponível" pelo público. O critério passa a ser "o
    curso está distribuído para este destino".
+
+**J4c-1 (feito, commit local): o tipo do sujeito pela sessão nos caminhos vivos.**
+
+- O `LearningService` e o rascunho da aula (Pinta, Estúdio e criações) usam o tipo que as rotas
+  tiram da sessão. Sem ele, numa chamada direta, vale a regra do curso.
+- O certificado usa a classificação confiável da sessão (`profileSession`).
+- Ficam como estão:
+  - os serviços antigos que nenhuma rota chama mais: aula, conclusão, vídeo, quiz, entrega,
+    download de material, avaliação e carryover;
+  - o projeto ao vivo, porque curso ao vivo é de um app só;
+  - os fatos do relatório, que leem por público e são assunto da J7.
 
 Os leitores do Família (lista de cursos, Jornada do adulto) continuam mostrando as cópias até a
 J7, e a conversão do histórico para os IDs canônicos é a J5.

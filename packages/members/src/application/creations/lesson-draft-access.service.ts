@@ -65,6 +65,11 @@ export class LessonDraftAccessService {
     blockId: string
     /** Context/grant decisions must re-read current lesson and section access. */
     fresh?: boolean
+    /**
+     * Jornada única (J4c): o tipo do sujeito da sessão (o curso canônico serve adulto e criança).
+     * Sem ele, vale a regra antiga do curso.
+     */
+    subjectKind?: 'learner_profile' | 'adult_account'
   }): Promise<void> {
     if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(input.blockId))
       throw new ValidationError('Identificador de bloco inválido')
@@ -103,7 +108,7 @@ export class LessonDraftAccessService {
       {
         userId: input.userId,
         accountId: input.accountId,
-        subjectKind: legacyLessonFactKind(course),
+        subjectKind: input.subjectKind ?? legacyLessonFactKind(course),
       },
       lesson,
       input.blockId,
