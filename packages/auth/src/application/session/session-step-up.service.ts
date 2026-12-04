@@ -74,6 +74,8 @@ export class SessionStepUpService {
     const access = await this.tokens.issueAccessForUser(user, {
       regularSessionId: actor.sessionId,
       authenticatedAt: confirmed.authenticatedAt,
+      // O app da sessão regular continua o do token conferido (J4b).
+      app: claims.app === 'escola' ? 'escola' : undefined,
     })
     this.logger.info('auth.session.step_up.confirmed', {
       userId: user.id,

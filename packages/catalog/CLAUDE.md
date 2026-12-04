@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Regras da assinatura conferidas contra a tabela (proposta Família, 04/12/2026)
+
+`tests/family-pricing-eligibility.test.ts` compara `grace`, `pause_reminder_days`,
+`family_package.annual_notice_days` e `withdrawal_days` da fonte com `FAMILY_SUBSCRIPTION_RULES` do
+Core. Mudou a tabela, mude o Core junto (o teste reprova a divergência).
+
 ## Pacote familiar da proposta Família (04/12/2026)
 
 Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS`, versão
@@ -22,9 +28,20 @@ Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS
   no carrinho: "A assinatura aceita até 3 crianças extras." (teto lido da fonte). As regras de
   jogo/criação livre avulsos ficam para documento antigo ou avulso futuro "se ofertado".
   `coverage.activeFamilyPlan` (DTO da rota e Core) exige `includesDigitalCatalog`.
-- **Pro-rata e devolução** são funções puras do Core (`prorateByRemainingDays`,
-  `refundUnusedDays`); a entrada da criança extra numa base vigente ainda é recusada aqui
-  ("mudança de plano") até o fluxo da P1-06 usar essas funções.
+- **Criança extra numa base vigente (P1-06, 04/12/2026):** a cobertura traz
+  `activeFamilyPlan.base` (`licenseId`, `licenseVersion`, `pricingMode`, período vigente e
+  `extraProfiles`, lido pelo Members de `purchase_source_periods`). `familyQuoteIneligibility`
+  recusa: plano sem base ("não recebe criança extra por aqui; fale com a equipe": parceria e
+  legado), forma de pagamento diferente da base, período que termina hoje em São Paulo
+  (`contractDaysBetween` = 0) e extras da base + carrinho acima do teto. `buildFamilyQuote` aplica
+  `prorateByRemainingDays` (referência = preço cheio da linha, período = o da base, entrada =
+  `quotedAt`): bruto = cheio, desconto = cheio − cobrado, líquido = cobrado; o componente leva
+  `coTerm` com a memória de cálculo e a validade da cotação não passa do fim da base. O Core
+  recusa a cotação cujo valor não sai da memória (`coTermProblem`) e o extra sem `coTerm` com
+  plano vigente. O funil transforma o `coTerm` em pedido `co_termed` + `existing_family_license`
+  e o Members entrega contra a base vigente (CLAUDE.md de lá). Testes: o fim de
+  `tests/family-pricing-eligibility.test.ts` (exemplo da proposta 53900 → 26581, mensal 4990 ×
+  10/30 = 1663; e o `max_per_family` igual ao `FAMILY_EXTRA_PROFILES_MAX` do Core).
 - Provas: os testes de banco desta seção rodaram num Postgres 16 local descartável em 04/12/2026
   (`FAMILY_PRICING_TEST_DATABASE_URL`, 57 casos). "cotação que expira enquanto aguarda trava" é
   sensível a carga quando roda junto das outras suítes; isolado passa.

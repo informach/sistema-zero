@@ -227,6 +227,23 @@ export class DrizzleInstitutionLinkRepository implements InstitutionLinkReposito
     return rows.map(toRecord)
   }
 
+  async hasInForceSchoolStaff(accountId: string, at: Date): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: institutionLinks.id })
+      .from(institutionLinks)
+      .where(
+        and(
+          eq(institutionLinks.subjectId, accountId),
+          eq(institutionLinks.subjectKind, 'account'),
+          eq(institutionLinks.institutionKind, 'escola'),
+          ne(institutionLinks.role, 'aluno'),
+          institutionLinkInForce(at),
+        ),
+      )
+      .limit(1)
+    return Boolean(row)
+  }
+
   async findInForce(input: FindInForceInput): Promise<InstitutionLinkRecord[]> {
     const rows = await this.db
       .select()

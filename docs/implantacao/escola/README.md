@@ -68,9 +68,10 @@ publicar antes no mesmo número, esta frente gera o seguinte.
 | Hub | 0032 | 0033 (se precisar) |
 | Catalog | 0019 | 0020 (se precisar) |
 
-Uso até agora no Members: 0239 e 0245 (J1) e 0241–0244 (J2). A 0240 (`learning_saved_courses`) é da
-frente Família, publicada em `f16b825fb` enquanto o J2 estava aberto. As migrations do J2 foram
-geradas de novo depois dela, com `when` posterior.
+Uso até agora no Members: 0239 e 0245 (J1), 0241–0244 (J2), 0246–0247 (J3) e 0249–0251 (J4a).
+A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na base) são da frente
+Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
+foram geradas de novo depois delas, com `when` posterior.
 
 ## Lotes
 
@@ -141,13 +142,38 @@ gravações de aula da versão anterior até o container novo subir.
 - Prova: `members/tests/db/lesson-fact-subject-kind.test.ts`. Cobre a gravação e a leitura pelo
   tipo, o gatilho da versão anterior, o preenchimento com recibo e o CHECK.
 
-**J2b (contrato), entrega seguinte:**
+**J2b-1 (feito): as chaves novas ao lado das antigas.**
+
+Uma troca de chave só é compatível com a versão em execução em dois passos. A versão do J2 mira
+as chaves antigas no `ON CONFLICT`; se o contrato as tirasse no mesmo deploy, as gravações dela
+dariam erro até o container novo subir.
+
+- Migrations:
+  - 0252 (custom): `lock_timeout` de 5 s. Com fila na frente, o preDeploy desiste e a versão
+    anterior segue servindo;
+  - 0253: índices únicos `(subject_kind, user_id, ...)` em navegação, partes, blocos, conclusões,
+    posição do vídeo, entregas, downloads de material, opinião antiga e vínculo do projeto. As
+    chaves antigas continuam valendo, então os dados de hoje já cabem nas novas.
+- Cada índice trava a escrita da tabela até o commit do deploy. A promoção deve ser fora do
+  horário de aula, com a contagem das tabelas conferida antes, como na expansão.
+- Os `ON CONFLICT DO UPDATE` dessas tabelas passam a mirar as chaves novas, dentro de
+  `upsertLessonFact`. Cada gravação roda num ponto de salvamento. Se esbarrar na chave antiga,
+  ela grava de novo uma vez: na corrida de duas primeiras gravações, a linha já existe nas duas
+  chaves. Se esbarrar de novo, a linha do mesmo UUID e da mesma aula tem o outro tipo de sujeito;
+  a versão do J2 juntava as duas, e agora a gravação é recusada como conflito (409), sem misturar
+  os sujeitos. O auxiliar sai no J2b-2.
+- Os `ON CONFLICT DO NOTHING` (conclusão da aula e restauração de entregas) ficam sem alvo e
+  cobrem as duas chaves. Isso continua valendo no J2b-2.
+- Prova: os testes de fatos por tipo, entregas, opinião, restauração e migrations, com as tabelas
+  montadas pelos arquivos das migrations (`studio-migration-tables.ts` inclui a 0253).
+
+**J2b-2, depois de a J2b-1 estar rodando na staging (e, na produção, num deploy próprio):**
 
 Só pode ir para a produção depois que a produção estiver rodando o código desta expansão. A
 coordenação decide quando promover.
 
 - `subject_kind` obrigatório. Saem as chaves antigas e o gatilho. As PKs e UNIQUEs passam a ter o
-  tipo, e o `ON CONFLICT` passa a mirá-las na mesma entrega. `learning_lesson_subjects` fica com
+  tipo (o `ON CONFLICT` já mira as chaves novas desde a J2b-1). `learning_lesson_subjects` fica com
   PK `(subject_kind, subject_id, lesson_id)`.
 - `xp_events` e `teacher_threads` passam a incluir o público no UNIQUE. A busca e o lock de
   recados passam a usar o público. Sai a recusa `reward_namespace_conflict`.
@@ -210,3 +236,91 @@ Desenho, na ordem da "Sequência segura" do documento da Jornada (passo 3 antes 
   publicações: sem equivalências, o recibo fica pendente; com elas, sai uma revisão nova e a
   Jornada adulta recebe o currículo traduzido. Confere também a recusa de alterar uma revisão.
   Teste da tradução: `members/tests/unit/curriculum-translation.test.ts`.
+
+### J4. Distribuição e autorização (em partes)
+
+A J4 é dividida em três partes. Cada uma pode subir sozinha para a staging:
+
+1. **J4a, distribuição no curso.** Colunas `origin` e `destination` em `courses`, sem nenhum leitor
+   novo.
+2. **J4b, app atestado pelo Auth.** A sessão passa a dizer de qual app ela veio (`app`: kids,
+   familia ou escola), e o gateway repassa isso no cabeçalho `x-auth-app`. Nada vem do navegador.
+3. **J4c, autorização pelo sujeito e pelo destino.** A V1 e a comparação em sombra continuam
+   valendo. Curso específico só vale no app de destino. Compra pelo slug `-adulto` passa a valer no
+   curso canônico pela equivalência.
+
+Ordem para a produção: a J4c faz o curso canônico servir aos dois públicos. Por isso ela só pode
+chegar à produção depois do contrato do J2 (J2b), e o J2b só depois de a expansão do J2 estar
+rodando na produção.
+
+**J4a (feito):**
+- Migrations:
+  - 0249: as colunas. `origin` tem padrão `app_specific`, então a tabela não é reescrita.
+  - 0250: o preenchimento, a regra única e o gatilho.
+  - 0251: o CHECK que amarra origem, destino, público e tipo de aluno, com `is not null`
+    explícito, porque CHECK que dá NULL passa. Curso da Jornada é sempre Kids com criança e a
+    cópia `-adulto` é sempre do público adulto.
+- Preenchimento:
+  - cursos de app viram específicos: Kids com criança vai para o Kids, o resto (adulto, curso
+    para pais) para o Família;
+  - depois roda a regra única (abaixo).
+- Regra única, a função `members.sync_course_distribution()` da 0250. Roda no preenchimento,
+  em cada publicação da Jornada (na mesma transação, pedindo a trava sem esperar) e em cada
+  equivalência gravada. Ela só promove:
+  - vira **curso da Jornada** o curso Kids com criança que está citado na revisão atual do
+    currículo, que é canônico de uma equivalência provada ou que foi gerado pelo seed (o clone
+    de um curso do seed fica de fora);
+  - vira **cópia da Jornada** o curso adulto com equivalência provada (destino Família).
+- Curso que nasce fora da Jornada recebe a distribuição explícita no próprio insert: cadastro,
+  clone, cópia entre públicos e promoção entre ambientes. O seed segue a mesma regra do banco.
+- Gatilho `course_destination_default`, com `ENABLE ALWAYS`:
+  - dá o destino ao curso criado sem ele (a versão anterior, durante o deploy);
+  - troca o destino quando um curso específico do Kids ou do Família muda de público ou de
+    tipo de aluno. Curso do Escola só muda pela edição explícita.
+- A sincronização entre públicos e ambientes não leva a distribuição. Cada banco decide a sua, e
+  a conferência final compara só o conteúdo.
+- Limites:
+  - curso que sai do currículo continua da Jornada até a decisão editorial no cadastro (J6);
+  - o curso promovido da staging chega específico na produção e vira da Jornada na primeira
+    publicação da Jornada lá, ou pelo seed.
+- Prova: `members/tests/db/course-distribution.test.ts`.
+
+**J4b (feito): o app atestado pelo Auth.**
+- Core: `@sistemazero/core/security`, arquivo `session-app.ts`. Os apps são `kids`, `familia` e
+  `escola`, e o cabeçalho é `x-auth-app`. O `resolveSessionApp` aplica a regra única:
+  - sessão Kids e sessão de perfil são do Kids;
+  - só a sessão regular é do Família ou do Escola;
+  - token antigo sem a claim vale como Família;
+  - o desktop de marketing não tem app.
+- Auth:
+  - migration `0054_refresh_family_app` (coluna `app` na família de sessão, com CHECK);
+  - claim `app` no token;
+  - o app é gravado quando a família nasce e se mantém na renovação e no login reforçado;
+  - o login por senha e por código aceita `app`, que o BFF manda e o navegador não;
+  - o Escola exige vínculo de equipe ativo com uma escola, por consulta direta (sem o teto de 10
+    vínculos da claim `inst`). Sem ele, o login devolve 403 `SCHOOL_STAFF_REQUIRED` com "Esta
+    conta não faz parte da equipe de uma escola. Peça o convite para a gestão da sua escola.", e
+    o member-shell repassa o código (não vira "conta inativa");
+  - no login por código, o vínculo é conferido antes de gastar o código;
+  - a renovação de uma sessão do Escola confere o vínculo de novo antes de consumir o token. Sem
+    o vínculo, a sessão acaba;
+  - a sessão do Escola não entra no perfil de uma criança (403 `SCHOOL_SESSION_PROFILE`), então
+    sair do perfil nunca troca a sessão do Escola por uma do Família. O cadastro abre sessão do
+    Família;
+  - a sessão de suporte é sempre do Família, e a do navegador de marketing também;
+  - o CHECK da coluna entra `NOT VALID`: a coluna nasce vazia e a tabela, que toda renovação
+    usa, não é varrida no deploy.
+- Gateway: tira o `x-auth-app` que vier do navegador e injeta o do token.
+- member-shell: `ShellConfig.app` (o Escola vai passar `escola` na A1). O Família não manda nada
+  e o Kids continua pelo `platform`.
+- Limites:
+  - o BFF do Escola ainda vai conferir que a sessão é do Escola (A1);
+  - o Members passa a ler o cabeçalho na J4c;
+  - curso específico do Escola vai exigir o app `escola` e o vínculo de equipe na claim `inst`,
+    que o Auth relê em cada emissão.
+- Provas:
+  - `auth/tests/unit/session-app.test.ts` e `auth/tests/db/repositories.test.ts`;
+  - `api-gateway/tests/unit/session-app-header.test.ts`;
+  - `member-shell/tests/login-session-app.test.ts`;
+  - `core/src/security/session-app.test.ts`.
+

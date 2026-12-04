@@ -1,3 +1,5 @@
+import { z } from 'zod'
+import { CentsSchema, InstantSchema } from '../contracts'
 import { saoPauloDayKey } from '../time/sao-paulo'
 
 /**
@@ -47,6 +49,38 @@ function halfUpFraction(amount: number, numerator: number, denominator: number):
   return Number(scaled / (BigInt(denominator) * 2n))
 }
 
+const dayCount = z.number().int().min(1).max(100_000)
+
+/**
+ * Memória de cálculo congelada na cotação e no recibo. A conta é refeita na validação: um valor
+ * que não sai das próprias datas e do preço de referência é recusado.
+ */
+export const ProrationMemorySchema = z
+  .strictObject({
+    kind: z.literal('remaining_days'),
+    timeZone: z.literal(FAMILY_CONTRACT_TIME_ZONE),
+    referenceCents: CentsSchema,
+    referenceStart: InstantSchema,
+    referenceEnd: InstantSchema,
+    componentStart: InstantSchema,
+    referenceDays: dayCount,
+    remainingDays: dayCount,
+    chargedCents: CentsSchema,
+  })
+  .superRefine((memory, ctx) => {
+    let expected: ProrationMemory | null = null
+    try {
+      expected = prorateByRemainingDays(memory)
+    } catch {}
+    if (
+      !expected ||
+      expected.referenceDays !== memory.referenceDays ||
+      expected.remainingDays !== memory.remainingDays ||
+      expected.chargedCents !== memory.chargedCents
+    )
+      ctx.addIssue({ code: 'custom', message: 'Memória de cálculo divergente das datas.' })
+  })
+  .readonly()
 export type ProrationMemory = Readonly<{
   kind: 'remaining_days'
   timeZone: typeof FAMILY_CONTRACT_TIME_ZONE

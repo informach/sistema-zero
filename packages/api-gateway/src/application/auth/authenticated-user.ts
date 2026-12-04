@@ -1,4 +1,5 @@
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
+import type { SessionApp } from '@sistemazero/core/security'
 import type { Principal } from './auth-strategy.port'
 
 /**
@@ -67,6 +68,12 @@ export interface AuthenticatedUser {
    * Ausente = nenhum.
    */
   readonly institutions?: readonly InstitutionLinkClaim[]
+  /**
+   * Jornada única (J4b): o app da sessão (claim `app` do Auth; sem ela, deduzido do contexto).
+   * Vira `x-auth-app`. Ausente só na sessão do desktop de marketing; a do navegador de
+   * marketing vale como Família. O app só restringe onde vale um curso específico.
+   */
+  readonly app?: SessionApp
 }
 
 /**

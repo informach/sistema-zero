@@ -4,7 +4,7 @@ import {
   FamilyQuoteCoverageSchema,
   FamilyQuoteLibrarySelectionSchema,
 } from '@sistemazero/core/family-commerce'
-import { and, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import { type GrantEvidence, GrantEvidenceSchema } from '../../../domain/access-rights/access-facts'
 import { classifyLegacyRight } from '../../../domain/access-rights/legacy-coverage'
@@ -17,10 +17,72 @@ import {
   activityLibraries,
   entitlements,
   profileAllocations,
+  purchaseSourcePeriods,
 } from './schema'
 
 /** Ligação factual para a migração P1-03: uma fonte explícita por matrícula original. */
 export const legacyCommerceSourceId = (entitlementId: string) => entitlementId
+
+type CoverageTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/**
+ * Base de compra direta com o período que vale agora e as crianças extras já ligadas a ela
+ * (proposta Família). Plano de parceria ou legado não tem período de compra: `null`. Mais de uma
+ * base vigente na mesma família também responde `null` (a cotação recusa o extra em vez de
+ * escolher uma). Mesma transação e snapshot das concessões.
+ */
+async function currentPlanBase(
+  tx: CoverageTransaction,
+  plans: readonly (readonly ReturnType<typeof AccessGrantSchema.parse>[])[],
+  now: Date,
+) {
+  const versions = new Map<string, number>()
+  for (const group of plans)
+    for (const grant of group)
+      if (grant.source.kind === 'purchase') versions.set(grant.source.id, grant.source.version)
+  if (!versions.size) return null
+  const current = and(
+    eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+    lte(purchaseSourcePeriods.periodStartsAt, now),
+    gt(purchaseSourcePeriods.periodEndsAt, now),
+  )
+  const bases = await tx
+    .select()
+    .from(purchaseSourcePeriods)
+    .where(
+      and(
+        current,
+        inArray(purchaseSourcePeriods.sourceId, [...versions.keys()]),
+        isNull(purchaseSourcePeriods.baseSourceId),
+      ),
+    )
+    .limit(2)
+  const [row] = bases
+  const licenseVersion = row ? versions.get(row.sourceId) : undefined
+  if (bases.length !== 1 || !row || licenseVersion === undefined) return null
+  const [extras] = await tx
+    .select({
+      total: sql<number>`coalesce(sum(${purchaseSourcePeriods.additionalProfiles}), 0)::int`,
+    })
+    .from(purchaseSourcePeriods)
+    .innerJoin(
+      accessGrantSources,
+      and(
+        eq(accessGrantSources.kind, purchaseSourcePeriods.sourceKind),
+        eq(accessGrantSources.id, purchaseSourcePeriods.sourceId),
+        eq(accessGrantSources.state, 'confirmed'),
+      ),
+    )
+    .where(and(current, eq(purchaseSourcePeriods.baseSourceId, row.sourceId)))
+  return {
+    licenseId: row.sourceId,
+    licenseVersion,
+    pricingMode: row.pricingMode,
+    periodStart: row.periodStartsAt.toISOString(),
+    periodEnd: row.periodEndsAt.toISOString(),
+    extraProfiles: Number(extras?.total ?? 0),
+  }
+}
 
 /** Todos os recursos/alocações vêm do mesmo snapshot; nenhum HTTP ocorre nesta transação. */
 export class DrizzleFamilyCommerceCoverageRepository {
@@ -251,11 +313,13 @@ export class DrizzleFamilyCommerceCoverageRepository {
               grant.actions.includes('start'),
           ),
         )
+        const base = plans.length ? await currentPlanBase(tx, plans, now) : null
         const coverage = FamilyQuoteCoverageSchema.parse({
           asOf: now.toISOString(),
           admittedProfiles: scope.profileIds.length,
           activeFamilyPlan: plans.length
             ? {
+                base,
                 includesGame: plans.some((group) =>
                   group.some(
                     (grant) =>

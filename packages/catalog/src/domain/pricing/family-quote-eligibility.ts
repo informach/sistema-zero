@@ -1,4 +1,5 @@
 import {
+  contractDaysBetween,
   FAMILY_COVERAGE_CLOCK_SKEW_SECONDS,
   type FamilyQuoteCoverage,
 } from '@sistemazero/core/family-commerce'
@@ -42,7 +43,8 @@ function resourceOf(draft: FamilyDraftOffer) {
 /**
  * Regras de cotação familiar (política `family-quote-eligibility-v1`). Devolve o motivo
  * da recusa, em linguagem de responsável, ou `null` quando a seleção pode ser cotada.
- * Continuidade/renovação explícita de licença e escolha tardia de perfis são da P1-05.
+ * Continuidade/renovação explícita de licença e escolha tardia de perfis são da P1-05. As crianças
+ * extras já ligadas à base contam no teto junto com as do carrinho.
  *
  * Perfis considerados: os admitidos (ou a capacidade do plano escolhido, se maior) mais os
  * perfis extras do mesmo carrinho. Família ainda sem perfis e sem plano no carrinho não tem
@@ -65,9 +67,17 @@ export function familyQuoteIneligibility(
   if (base && plan) return 'A família já tem um plano; a troca de plano tem fluxo próprio.'
   for (const { draft } of items) {
     if (draft.schedule.unit !== 'additional_profile') continue
-    // Perfil extra num plano vigente entra no mesmo contrato, com valor proporcional (P1-06).
-    if (plan)
-      return 'Para incluir um perfil no plano atual, use a mudança de plano, que calcula o valor proporcional.'
+    // Criança extra num plano vigente entra no contrato da base, com o mesmo término e o valor
+    // proporcional aos dias que faltam (proposta Família). Só a compra direta tem base.
+    if (plan) {
+      if (!plan.base)
+        return 'O plano atual da família não recebe criança extra por aqui; fale com a equipe.'
+      if (draft.pricingMode !== plan.base.pricingMode)
+        return 'A criança extra acompanha a forma de pagamento do plano atual.'
+      if (contractDaysBetween(options.now.toISOString(), plan.base.periodEnd) === 0)
+        return 'O período do plano atual já terminou; renove o plano antes de incluir uma criança.'
+      continue
+    }
     if (!base) return 'O perfil extra amplia um plano familiar; escolha o plano junto com ele.'
     if (!sameTerm(base.accessPolicy, draft.accessPolicy))
       return 'O perfil extra acompanha a forma de pagamento e o prazo do plano escolhido.'
@@ -76,7 +86,7 @@ export function familyQuoteIneligibility(
     (sum, item) => sum + item.draft.benefits.additionalProfileCapacity * item.quantity,
     0,
   )
-  if (cartExtras > extraProfileLimit())
+  if ((plan?.base?.extraProfiles ?? 0) + cartExtras > extraProfileLimit())
     return `A assinatura aceita até ${extraProfileLimit()} crianças extras.`
   const profiles =
     Math.max(coverage.admittedProfiles, base?.benefits.familyProfileCapacity ?? 0) + cartExtras

@@ -6,6 +6,7 @@ import {
   PAYMENT_ORIGIN_CODE_KEY,
   PAYMENT_ORIGIN_PLACE_KEY,
   PAYMENT_ORIGIN_SOURCE_KEY,
+  readFamilyBonusBasis,
   sanitizeOriginPlace,
   sanitizeOriginSource,
   sanitizeReferralCode,
@@ -18,6 +19,7 @@ import {
   originFromCode,
 } from '../../domain/acquisition'
 import { normalizeEmail } from '../../domain/codes'
+import { familyBaseBonusCents } from '../../domain/family-bonus'
 import { offerGiftAudience } from '../../domain/gift-policy'
 import type { AcquisitionRepository } from '../../domain/ports/acquisition-repository.port'
 import type { CampaignRepository } from '../../domain/ports/campaign-repository.port'
@@ -132,10 +134,14 @@ export class RecordConversionService {
     const email = normalizeEmail(snapshot.customer?.email ?? '')
     // A oferta vai para uma coluna uuid da aquisição: um id que não é uuid (pagamento de outro
     // produtor no fan-out) quebraria o INSERT e a entrega voltaria para sempre.
+    // A base do pacote familiar (proposta Família) vem do pedido, com a oferta em chave própria e
+    // a base do bônus proporcional; sem ela, a régua de sempre pelo `offerId`.
+    const familyBasis = readFamilyBonusBasis(snapshot.metadata)
     const offerId =
-      typeof snapshot.metadata.offerId === 'string' && UUID.test(snapshot.metadata.offerId)
+      familyBasis?.offerId ??
+      (typeof snapshot.metadata.offerId === 'string' && UUID.test(snapshot.metadata.offerId)
         ? snapshot.metadata.offerId
-        : null
+        : null)
     // Sem e-mail ou sem oferta não há pessoa nem o que classificar — consumir.
     if (!email || !offerId) return { kind: 'ok' }
 
@@ -182,7 +188,9 @@ export class RecordConversionService {
       // O anual à vista não tem `subscriptionId`, mas é assinatura (a régua do `setOfferSlug`):
       // com a oferta já resolvida aqui, o slug decide; sem ela, o sweep corrige depois.
       kind:
-        snapshot.subscriptionId || (offer && this.config.conversionOfferSlugs.includes(offer.slug))
+        snapshot.subscriptionId ||
+        familyBasis ||
+        (offer && this.config.conversionOfferSlugs.includes(offer.slug))
           ? 'subscription'
           : 'one_time',
       offerId,
@@ -229,14 +237,12 @@ export class RecordConversionService {
       if (resolved.kind === 'retryable') return resolved
       offer = resolved.offer
     }
+    // A base do pacote familiar conta como assinatura pela base gravada no pedido, sem depender
+    // da lista de ofertas da Comunidade.
+    const converts = familyBasis !== null || this.config.conversionOfferSlugs.includes(offer.slug)
     if (!acquisition.offerSlug)
-      await this.acquisitions.setOfferSlug(
-        acquisition.id,
-        offer.slug,
-        this.config.conversionOfferSlugs.includes(offer.slug),
-      )
-    if (!this.config.conversionOfferSlugs.includes(offer.slug))
-      return this.cancelIfNoLongerPaid(paymentId)
+      await this.acquisitions.setOfferSlug(acquisition.id, offer.slug, converts)
+    if (!converts) return this.cancelIfNoLongerPaid(paymentId)
 
     // O bônus é só da PRIMEIRA assinatura da pessoa no público (revisão final, 25/11/2026):
     // quem já assinou antes (cancelou e voltou, ou renova o anual à vista com outra compra) não
@@ -263,6 +269,7 @@ export class RecordConversionService {
     const unrewarded = !terms.enabled
     const perPlan = terms.monthlyCents !== null && terms.annualCents !== null
     if (
+      !familyBasis &&
       !selfBlocked &&
       !unrewarded &&
       perPlan &&
@@ -273,11 +280,13 @@ export class RecordConversionService {
         kind: 'retryable',
         reason: 'Ciclo da oferta não comprovado para a comissão por plano.',
       }
-    const agreedBonus = perPlan
-      ? offer.billingIntervalMonths === 12
-        ? (terms.annualCents ?? 0)
-        : (terms.monthlyCents ?? 0)
-      : (terms.fixedCents ?? 0)
+    const agreedBonus = familyBasis
+      ? familyBaseBonusCents(terms, winner.campaignId !== null, familyBasis)
+      : perPlan
+        ? offer.billingIntervalMonths === 12
+          ? (terms.annualCents ?? 0)
+          : (terms.monthlyCents ?? 0)
+        : (terms.fixedCents ?? 0)
     if (!winner.codeId) return this.cancelIfNoLongerPaid(paymentId)
 
     const { created } = await this.repo.insertConversion({

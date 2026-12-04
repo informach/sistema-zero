@@ -121,6 +121,8 @@ export class DrizzleCourseEquivalenceRepository {
         proofHash,
         recordedBy: actor,
       })
+      // Jornada única (J4): o canônico vira curso da Jornada e a cópia, cópia da Jornada.
+      await tx.execute(sql`select members.sync_course_distribution()`)
       return 'recorded'
     })
   }

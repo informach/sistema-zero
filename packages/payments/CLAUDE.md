@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/payments
 
+## `subscription.canceled` diz quem pediu (proposta Família, 04/12/2026)
+
+`SubscriptionCanceledEvent` leva `cancellationOrigin` (a origem do registro confirmado: `CUSTOMER`,
+`ADMIN`, `CONSUMER`, `PLAN_CHANGE`, `NONPAYMENT`, `EXTERNAL`). O funil tira a carência da família
+só nas origens de pedido (`subscriptionEndedByRequest`, Core): "Cancelar o mensal: acesso até o fim
+do período pago". Teste: "o cancelamento diz de onde veio o pedido" em
+`tests/unit/subscription-aggregate.test.ts`; o contrato com o funil é conferido em
+`funnel/tests/integration/family-order-payments-contract.test.ts`.
+
+## Carência da assinatura familiar na regularização (proposta Família, 04/12/2026)
+
+- A assinatura com `metadata.billingAudienceSource = FAMILY_ORDER_BILLING_SOURCE` e um
+  `familyOrderId` uuid (`isFamilyOrderSubscription`, `billing-audience.ts`) é do adulto
+  responsável (`verifiedBillingAudience` = `adult`; o SQL da fila de revisão faz o mesmo).
+- `recoveryPolicyForSubscription` (`recovery-policy.ts`) é a régua única das duas entradas
+  (admissão automática e revisão histórica): na assinatura familiar o caso congela
+  `familyRecoveryPolicy` (janela = carência 7, lembrete no dia 3, `program: 'family'`, versão da
+  política vigente). D0 = aviso inicial, D3 = lembrete, D7 = releitura da operadora antes de
+  cancelar. A revisão (`reviewed-admission.repository.ts`) compara o retrato com a mesma derivação.
+- ⚠️ Não existe tentativa automática no cartão: a Efí pede `payment_token` novo e o token nunca é
+  guardado. Cada tentativa é a regularização que a família confirma; resultado desconhecido é
+  conciliado antes (regras da regularização, abaixo).
+- Avisos: `recoveryNoticeTemplateKey` dá `recovery-family-*` quando o caso tem `program: 'family'`
+  (o link continua o do público adulto). Os modelos estão no seed do Messaging.
+- Teste: `tests/unit/family-recovery-policy.test.ts`.
+
 ## Leituras financeiras do Admin (revisão, 04/12/2026)
 
 `ListPaymentsQuery.customerEmail` é igualdade normalizada antes de COUNT/LIMIT; `q` permanece

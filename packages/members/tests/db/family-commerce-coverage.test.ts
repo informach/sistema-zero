@@ -147,6 +147,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('cobertura comercial familiar — fato
         includesGame: true,
         includesFreeTools: true,
         includesDigitalCatalog: false,
+        // Fonte aplicada sem período de compra registrado: sem base para criança extra.
+        base: null,
       },
       admittedProfiles: 0,
       gameCoveredProfiles: 0,

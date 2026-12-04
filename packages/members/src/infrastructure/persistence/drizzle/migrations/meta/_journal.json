@@ -1737,6 +1737,48 @@
       "when": 1796393573149,
       "tag": "0247_creator_journey_curriculum_backfill",
       "breakpoints": true
+    },
+    {
+      "idx": 248,
+      "version": "7",
+      "when": 1796394499265,
+      "tag": "0248_uneven_revanche",
+      "breakpoints": true
+    },
+    {
+      "idx": 249,
+      "version": "7",
+      "when": 1796395546797,
+      "tag": "0249_course_distribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 250,
+      "version": "7",
+      "when": 1796395553518,
+      "tag": "0250_course_distribution_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 251,
+      "version": "7",
+      "when": 1796395753893,
+      "tag": "0251_course_distribution_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1796397992400,
+      "tag": "0252_lesson_fact_subject_keys_timeouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1796397996647,
+      "tag": "0253_lesson_fact_subject_keys",
+      "breakpoints": true
     }
   ]
 }

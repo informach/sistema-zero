@@ -4,10 +4,11 @@ import type {
   RecoveryMessageReceipt,
   RecoveryMessagingGateway,
 } from '../../domain/subscription-recovery/recovery-messaging.port'
-import type {
-  RecoveryNoticePurpose,
-  RecoveryNoticeRepository,
-  RecoveryNoticeSnapshot,
+import {
+  type RecoveryNoticePurpose,
+  type RecoveryNoticeRepository,
+  type RecoveryNoticeSnapshot,
+  recoveryNoticeTemplateKey,
 } from '../../domain/subscription-recovery/recovery-notice.port'
 import type { RecoveryLease } from '../../domain/subscription-recovery/recovery-repository.port'
 
@@ -183,7 +184,7 @@ export class RecoveryNoticeService {
       : ''
     return {
       channel: 'email',
-      templateKey: `recovery-${item.audience}-${purpose.toLowerCase()}`,
+      templateKey: recoveryNoticeTemplateKey(item.policy, item.audience, purpose),
       recipient: { name: subscription.customer.name, email: subscription.customer.email },
       variables: {
         nome: subscription.customer.name,

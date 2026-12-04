@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import { appSpecificDistribution } from '../../../domain/course/course-distribution'
 import { curriculumParkingPositions } from '../../../domain/course/curriculum-order'
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import {
@@ -36,6 +37,23 @@ export interface SyncRequest {
   media?: MediaProof
 }
 
+/**
+ * Jornada única (J4): a sincronização entre públicos e ambientes não leva a distribuição do curso
+ * (origem e destino). Cada banco decide a sua: a cópia nasce específica (`appSpecificDistribution`)
+ * e só vira da Jornada pela regra única do banco; a conferência final compara só o conteúdo.
+ */
+function withoutDistribution<T extends object>(row: T): T {
+  const {
+    origin: _origin,
+    destination: _destination,
+    ...content
+  } = row as T & {
+    origin?: unknown
+    destination?: unknown
+  }
+  return content as T
+}
+
 /** Current published tree, with archived identities retained only for matching/history. */
 export async function readCourseSnapshot(
   tx: Transaction,
@@ -66,7 +84,7 @@ export async function readCourseSnapshot(
     })
   }
   return {
-    course,
+    course: withoutDistribution(course),
     modules: moduleRows.filter((m) => !m.archivedAt),
     lessons: snapshots,
     archivedModules: moduleRows.filter((m) => m.archivedAt),
@@ -201,6 +219,7 @@ export async function executeCourseSync(
     if (snapshot.target.missing) {
       await tx.insert(courses).values({
         ...plan.course,
+        ...appSpecificDistribution(plan.course),
         status: 'draft',
         createdAt: now,
         updatedAt: now,

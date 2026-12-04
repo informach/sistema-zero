@@ -627,6 +627,26 @@ O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem po
   e `tests/db/institution-links.test.ts` (Postgres real no CI: único parcial com pedidos
   simultâneos, CHECKs, leitura por id e tipo, exclusão da conta).
 
+## App da sessão, claim `app` (04/12/2026, Jornada única J4b)
+
+- **Claim `app`** (`kids`, `familia`, `escola`; `@sistemazero/core/security`, `session-app.ts`):
+  sessão Kids e de perfil são `kids`, a de suporte é `familia` e a regular é a do app que abriu a
+  sessão. O emissor recusa app incoerente com o contexto; o verificador ignora valor fora da lista.
+- **`refresh_token_families.app`** (migration `0054_refresh_family_app`, CHECK `familia`/`escola`
+  ou NULL): gravado só quando a família REGULAR nasce, como o `authenticated_at`. A renovação e o
+  login reforçado mantêm o app. NULL = família de outro tipo ou anterior à J4b (vale Família).
+- **Login do Escola**: `POST /auth/login` e `/auth/otp/verify` aceitam `app` (`familia` ou
+  `escola`), mandado pelo BFF a partir da config do app (`ShellConfig.app` no member-shell), nunca
+  pelo navegador. `escola` exige vínculo de equipe ATIVO com uma escola
+  (`AuthTokenService.assertSchoolStaff`, consulta direta `hasInForceSchoolStaff`, 403
+  `SCHOOL_STAFF_REQUIRED`, que o member-shell repassa); falha na leitura propaga. No código de uso
+  único, o vínculo é conferido antes de gastar o código. A RENOVAÇÃO de uma família do Escola
+  confere o vínculo de novo antes de consumir o token: sem ele, a família acaba. O cadastro abre
+  sessão do Família, e a sessão do Escola não entra em perfil (`SCHOOL_SESSION_PROFILE`), então
+  sair do perfil nunca troca uma sessão do Escola por outra. O vínculo também segue na claim
+  `inst`, relida em toda emissão.
+- Provas: `tests/unit/session-app.test.ts` e `tests/db/repositories.test.ts`.
+
 ## Irmãos da sessão de perfil (Arquipélago, fase3-12, 29/10/2026)
 
 `GET /auth/profile-session/siblings` (`ListSiblingsService`): só na sessão de PERFIL

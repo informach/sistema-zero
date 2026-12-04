@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Avisos da regularização da assinatura familiar (proposta Família, 04/12/2026)
+
+`scripts/subscription-recovery-templates.ts` ganhou `recovery-family-{initial,reminder,recovered,
+canceled}` (mesmas variáveis dos outros: `nome`, `produto`, `valor`, `dias`, `prazo`, `link`). A
+copy diz que o acesso da família continua na carência e que nenhuma tentativa de pagamento acontece
+sem confirmação; não diz "não amplia o período de acesso já pago" (a família tem a carência). O
+Payments escolhe a chave pela política do caso. Rodar o seed dos modelos no ambiente antes de ligar
+a assinatura familiar. Teste: `tests/unit/subscription-recovery-templates.test.ts`.
+
+O seed restrito `scripts/recovery-template-seed.ts` exige exatamente os doze modelos
+Kids/adult/family × initial/reminder/recovered/canceled. O catálogo inteiro é validado antes
+de escrever: faltas, duplicatas, canal diferente de email e chaves recovery desconhecidas são
+recusados. Campos de modelos alheios e desativações intencionais são preservados. A prova
+PostgreSQL em `tests/db/recovery-template-seed.test.ts` cobre também preview/replay/aposentadoria
+explícita do legado; não substituir a lista fechada por uma contagem derivada do catálogo recebido.
+
 ## Conta e Planos (29/11/2026, Famílias e Escolas, lote 15)
 
 Dois e-mails (só e-mail), pelo `templates:seed` do deploy; copy da seção 9.5 de
@@ -91,7 +107,7 @@ Porta **3006**. Schema Postgres próprio **`messaging`**.
    renewal-reminder:<entitlementId>:<expiresOn>`). ⚠️ **É e-mail só** (o members NÃO carrega
    telefone — `AccountIdentity` = `{id,email,firstName}` por decisão de privacidade); NÃO existe
    template/braço whatsapp deste. Para mandar por WhatsApp um dia, precisaria expor o telefone no auth→members;
-   `recovery-{kids|adult}-{initial|reminder|recovered|canceled}` (e-mail): oito
+   `recovery-{kids|adult|family}-{initial|reminder|recovered|canceled}` (e-mail): doze
    modelos de regularização solicitados pelo Payments. O envio antigo
    `subscription-charge-failed` foi retirado do Funil; suas linhas históricas
    podem ser desativadas pelo seed restrito, sem apagar mensagens anteriores.
@@ -189,7 +205,7 @@ tests/    unit/ (render, pacing, message, send-worker, sendgrid-webhook) · inte
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun test` | testes (**sandbox off** — gotcha do monorepo) |
 | `bun run db:generate` / `db:migrate` | migrations (Drizzle; cria o schema `messaging`) |
-| `bun run templates:seed` | **UPSERT** dos templates padrão: `welcome` (e-mail + whatsapp), `new-access` (e-mail + whatsapp — comprador recorrente; `{{nome}}/{{link}}` p/ `/cursos`, sem token), `challenge-*` (confirmação, ativação, progresso e vencimento do Desafio; contratos na Decisão 3), `password-reset` (e-mail), `otp` (e-mail + whatsapp — `{{codigo}}`), `nfse-emitida` (e-mail — `{{nome}}/{{produto}}/{{valor}}/{{chave}}`, NFS-e anexada em PDF via anexos por URL), `weekly-report` (e-mail — report semanal dos pais, `{{nome}}/{{criancas}}/{{semana}}/{{resumo}}/{{link}}`), `marketing-reminder` (whatsapp — lembrete de publicação manual, `{{titulo}}/{{formato}}/{{horario}}/{{link}}`), `renewal-reminder` (**e-mail SÓ** — plano anual à vista vencendo, `{{nome}}/{{produto}}/{{data}}/{{link}}`; o members não tem telefone, ver Decisões §3) `recovery-{kids|adult}-{initial|reminder|recovered|canceled}` (oito e-mails coordenados pelo Payments), os três `referrals-*` (e-mail) e `helpdesk-reply` (e-mail — aviso de que a equipe respondeu um chamado aberto no PORTAL da Ajuda, enviado pelo helpdesk como consumer HMAC `helpdesk`; `{{saudacao}}/{{assunto}}/{{link}}`, SÓ o link, nunca o texto da resposta). É a fonte da verdade versionada do conteúdo — key existente tem subject/body/variables/name ATUALIZADOS (`active` preservado). E-mails têm layout HTML da marca (tabelas + CSS inline) com **logos EMBUTIDAS** (attachment inline + `cid:`, padrão do comunidade-sistema-zero — a imagem viaja DENTRO do e-mail; sem hospedagem externa/proxy/R2; PNGs PURAS em `assets/logo-sistema-zero-{light,dark}.png`, injetadas no gateway pelo composition-root, anexadas só quando o HTML referencia o `cid:`) e **dark mode** via `@media (prefers-color-scheme: dark)` com o tema dark do community + swap da logo (Apple Mail/Samsung/Outlook iOS; o Gmail que inverte à força mantém a logo de tinta escura — limitação aceita). ⚠️ NUNCA apague asset remoto referenciado por e-mail JÁ ENVIADO (aprendido na marra) |
+| `bun run templates:seed` | **UPSERT** dos templates padrão: `welcome` (e-mail + whatsapp), `new-access` (e-mail + whatsapp — comprador recorrente; `{{nome}}/{{link}}` p/ `/cursos`, sem token), `challenge-*` (confirmação, ativação, progresso e vencimento do Desafio; contratos na Decisão 3), `password-reset` (e-mail), `otp` (e-mail + whatsapp — `{{codigo}}`), `nfse-emitida` (e-mail — `{{nome}}/{{produto}}/{{valor}}/{{chave}}`, NFS-e anexada em PDF via anexos por URL), `weekly-report` (e-mail — report semanal dos pais, `{{nome}}/{{criancas}}/{{semana}}/{{resumo}}/{{link}}`), `marketing-reminder` (whatsapp — lembrete de publicação manual, `{{titulo}}/{{formato}}/{{horario}}/{{link}}`), `renewal-reminder` (**e-mail SÓ** — plano anual à vista vencendo, `{{nome}}/{{produto}}/{{data}}/{{link}}`; o members não tem telefone, ver Decisões §3) `recovery-{kids|adult|family}-{initial|reminder|recovered|canceled}` (doze e-mails coordenados pelo Payments), os três `referrals-*` (e-mail) e `helpdesk-reply` (e-mail — aviso de que a equipe respondeu um chamado aberto no PORTAL da Ajuda, enviado pelo helpdesk como consumer HMAC `helpdesk`; `{{saudacao}}/{{assunto}}/{{link}}`, SÓ o link, nunca o texto da resposta). É a fonte da verdade versionada do conteúdo — key existente tem subject/body/variables/name ATUALIZADOS (`active` preservado). E-mails têm layout HTML da marca (tabelas + CSS inline) com **logos EMBUTIDAS** (attachment inline + `cid:`, padrão do comunidade-sistema-zero — a imagem viaja DENTRO do e-mail; sem hospedagem externa/proxy/R2; PNGs PURAS em `assets/logo-sistema-zero-{light,dark}.png`, injetadas no gateway pelo composition-root, anexadas só quando o HTML referencia o `cid:`) e **dark mode** via `@media (prefers-color-scheme: dark)` com o tema dark do community + swap da logo (Apple Mail/Samsung/Outlook iOS; o Gmail que inverte à força mantém a logo de tinta escura — limitação aceita). ⚠️ NUNCA apague asset remoto referenciado por e-mail JÁ ENVIADO (aprendido na marra) |
 | `bun run evolution:create-instance <name> <phone>` | cria instância na Evolution (QR) + registra no banco |
 | `bun run webhooks:register <name> <url>` | aponta o webhook da instância p/ o nosso endpoint |
 | `bun run send:test <email\|whatsapp> <templateKey> <contato>` | dispara um envio de teste |

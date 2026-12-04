@@ -347,7 +347,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { status, body } = await gateway.loginRequest(parsed.data.email, parsed.data.password)
 
       if (status === 403) {
-        return NextResponse.json({ error: { code: 'INACTIVE' } }, { status: 403 })
+        return NextResponse.json({ error: { code: forbiddenLoginCode(body) } }, { status: 403 })
       }
       // NÃO mascarar erro de upstream como credencial inválida (já atrapalhou
       // diagnóstico): 429 = rate-limit do gateway (20/min/IP); 5xx = indisponível.
@@ -519,12 +519,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
         // O auth distingue dois 403: conta INATIVA × conta da EQUIPE sem senha (a senha é
         // opcional para o cliente desde 15/11/2026, mas a equipe precisa dela para operar).
         // Repassar o code real deixa a UI orientar "crie sua senha em Esqueci minha senha".
-        const upstreamCode =
-          body?.error && typeof body.error === 'object' && 'code' in body.error
-            ? (body.error as { code?: unknown }).code
-            : undefined
-        const code = upstreamCode === 'PASSWORD_NOT_SET' ? 'PASSWORD_NOT_SET' : 'INACTIVE'
-        return NextResponse.json({ error: { code } }, { status: 403 })
+        return NextResponse.json({ error: { code: forbiddenLoginCode(body) } }, { status: 403 })
       }
       // NÃO mascarar rate limit/indisponibilidade como "código inválido".
       if (status === 429) {
@@ -2170,4 +2165,23 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     impersonate,
     healthz,
   }
+}
+
+/**
+ * O 403 do login. O Auth distingue: conta INATIVA, conta da EQUIPE sem senha (a UI orienta "crie
+ * sua senha em Esqueci minha senha") e, no app Escola (J4b), conta sem vínculo de equipe com uma
+ * escola (a UI orienta pedir o convite). Fora desses, vale INACTIVE.
+ */
+function forbiddenLoginCode(
+  body: unknown,
+): 'INACTIVE' | 'PASSWORD_NOT_SET' | 'SCHOOL_STAFF_REQUIRED' {
+  const error =
+    body && typeof body === 'object' && 'error' in body
+      ? (body as { error?: unknown }).error
+      : undefined
+  const code =
+    error && typeof error === 'object' && 'code' in error
+      ? (error as { code?: unknown }).code
+      : undefined
+  return code === 'PASSWORD_NOT_SET' || code === 'SCHOOL_STAFF_REQUIRED' ? code : 'INACTIVE'
 }

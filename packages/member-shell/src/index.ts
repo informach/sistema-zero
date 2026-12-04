@@ -2,6 +2,7 @@ import { createAdultProfileRoutes } from './routes/adult-profile'
 import { createCommerceRoutes } from './routes/commerce'
 import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
 import 'server-only'
+import type { RegularSessionApp } from '@sistemazero/core/security'
 import { sessionCookieNames } from './lib/cookies'
 import { paletteCookieName } from './lib/palette-cookie'
 import { createShellRoutes } from './routes'
@@ -57,6 +58,11 @@ export interface ShellConfig {
   audience: MembersAudience
   /** Nome do app p/ logs/erros (ex.: `@sistemazero/familia`). */
   serviceName: string
+  /**
+   * Jornada única (J4b): o app da sessão regular que o login pede ao Auth (`escola` no app
+   * Escola). Ausente = Família. O Kids não usa (a sessão dele é do Kids pelo contexto).
+   */
+  app?: RegularSessionApp
 }
 
 export type Shell = ReturnType<typeof createShell>
@@ -79,7 +85,7 @@ export function createShell(cfg: ShellConfig) {
   const cookies = sessionCookieNames(cfg.cookieBase, prod)
   const paletteCookie = paletteCookieName(cfg.cookieBase, prod)
   const session = createSessionModule(cookies, paletteCookie, cfg.audience)
-  const gateway = createGatewayModule(session)
+  const gateway = createGatewayModule(session, { app: cfg.app })
   const study = createStudyAccessClient(cfg.cookieBase, gateway)
   const auth = createAuthClient(gateway)
   const members = createMembersClient(gateway, { audience: cfg.audience })

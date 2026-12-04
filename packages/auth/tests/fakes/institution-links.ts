@@ -105,6 +105,18 @@ export class InMemoryInstitutionLinkRepository implements InstitutionLinkReposit
       .map((link) => ({ ...link }))
   }
 
+  async hasInForceSchoolStaff(accountId: string, at: Date): Promise<boolean> {
+    if (this.failReads) throw new Error('banco fora do ar')
+    return [...this.rows.values()].some(
+      (link) =>
+        link.subjectId === accountId &&
+        link.subjectKind === 'account' &&
+        link.institutionKind === 'escola' &&
+        link.role !== 'aluno' &&
+        isLinkInForce(link, at),
+    )
+  }
+
   async findInForce(input: FindInForceInput): Promise<InstitutionLinkRecord[]> {
     return this.sorted()
       .filter(

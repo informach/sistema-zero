@@ -1,7 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
-import { PurchasedOfferComponentSchema } from '@sistemazero/core/family-commerce'
+import {
+  familyGraceAccessEnd,
+  PurchasedOfferComponentSchema,
+} from '@sistemazero/core/family-commerce'
 import { and, eq, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import { FulfillPurchasedComponentsService } from '../../src/application/commerce/fulfill-purchased-components.service'
@@ -10,11 +13,14 @@ import type { AccessSelection } from '../../src/domain/access-rights/access-fact
 import { purchaseSourceId } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyCommerceCoverageRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-coverage.repository'
 import { DrizzlePurchaseFulfillmentRepository } from '../../src/infrastructure/persistence/drizzle/purchase-fulfillment.repository'
 import { DrizzlePurchaseSourceReader } from '../../src/infrastructure/persistence/drizzle/purchase-source.reader'
 import {
+  accessGrantSources,
   accessGrants,
   profileAllocations,
+  purchaseSourcePeriods,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -140,8 +146,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         profileId = randomUUID()
       if (first.beneficiary.kind !== 'family') throw new Error('Família ausente.')
       const familyId = first.beneficiary.familyId
-      let at = clock()
-      const endsAt = new Date(at.getTime() + 500).toISOString()
+      const endsAt = new Date(clock().getTime() + 500).toISOString()
+      // O acesso por ciclo vai até o fim pago + carência: o relógio da seleção parte de 500 ms
+      // antes do fim do acesso, e o avanço sob a trava passa dele.
+      let at = new Date(Date.parse(familyGraceAccessEnd(endsAt)) - 500)
       await service.fulfill({ ...first, period: { startsAt: fundedAt, endsAt } })
       const purchases = new DrizzlePurchaseFulfillmentRepository(database.connection.db)
       const authorized = new FulfillPurchasedComponentsService({
@@ -224,9 +232,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const grants = await grantsOf(first.orderId, plan.id)
       expect(grants).toHaveLength(2)
       expect(grants.every((grant) => grant.status === 'active')).toBe(true)
+      // Ciclo pago até 01/01; o acesso segue a carência de 7 dias da proposta Família.
       expect(grants.map((grant) => grant.endsAt?.toISOString())).toEqual([
-        '2027-01-01T12:05:00.000Z',
-        '2027-01-01T12:05:00.000Z',
+        '2027-01-08T12:05:00.000Z',
+        '2027-01-08T12:05:00.000Z',
       ])
       // O mesmo operationId com outro período não vira segunda licença: conflita.
       expect(
@@ -449,9 +458,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         '2027-01-01T12:04:59.999Z',
         '2027-01-01T12:05:00.000Z',
         '2027-02-01T12:04:59.999Z',
+        // Carência da proposta Família: 7 dias depois do fim pago.
+        '2027-02-08T12:04:59.999Z',
       ])
         expect(await covered(at)).toBe(true)
-      expect(await covered('2027-02-01T12:05:00.000Z')).toBe(false)
+      expect(await covered('2027-02-08T12:05:00.000Z')).toBe(false)
       await service.fulfill({
         ...first,
         operationId: randomUUID(),
@@ -649,8 +660,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         (grant) => grant.status === 'active',
       )
       expect(active.map((grant) => grant.endsAt?.toISOString())).toEqual([
-        '2027-03-01T12:05:00.000Z',
-        '2027-03-01T12:05:00.000Z',
+        '2027-03-08T12:05:00.000Z',
+        '2027-03-08T12:05:00.000Z',
       ])
     }, 30_000)
 
@@ -737,6 +748,328 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         { kind: 'journey', audience: 'kids' },
         { kind: 'arquipelago', worldRef: 'vagalume' },
       ])
+    }, 30_000)
+
+    test('proposta Família: o período da base e das extras fica guardado para a próxima cotação', async () => {
+      const plan = component({})
+      const extra = component({
+        description: 'Criança extra',
+        grossCents: 4990,
+        netCents: 4990,
+        delivery: {
+          kind: 'family_profile_extension',
+          parent: { kind: 'purchase_component', componentId: plan.id },
+          additionalProfiles: 2,
+          allocation: { kind: 'pending_selection' },
+        },
+      })
+      const base = command(plan)
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      const familyId = base.beneficiary.familyId
+      const extraCommand = command(extra, {
+        orderId: base.orderId,
+        parentComponent: plan,
+        beneficiary: base.beneficiary,
+      })
+      // A extra pode ser entregue antes da base: a ligação é pela fonte, sem depender da ordem.
+      await service.fulfill(extraCommand)
+      await service.fulfill(base)
+      // Repetir a entrega devolve o recibo e não grava outro período.
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const rows = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.operationId, base.operationId))
+      expect(rows).toHaveLength(1)
+      expect(rows[0]).toMatchObject({
+        sourceId: baseId,
+        pricingMode: 'subscription',
+        baseSourceId: null,
+        additionalProfiles: null,
+      })
+      const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const scope = { familyId, familyVersion: 1, legacyAccountIds: [], profileIds: [] }
+      const during = await coverage.read(scope, new Date('2026-12-15T12:00:00.000Z'), () => {})
+      expect(during.activeFamilyPlan?.base).toEqual({
+        licenseId: baseId,
+        licenseVersion: 1,
+        pricingMode: 'subscription',
+        periodStart: fundedAt,
+        periodEnd: '2027-01-01T12:05:00.000Z',
+        extraProfiles: 2,
+      })
+      // Na carência o plano continua (não abre uma segunda base), mas o período pago acabou: não
+      // há base para cotar a criança extra.
+      const grace = await coverage.read(scope, new Date('2027-01-02T12:00:00.000Z'), () => {})
+      expect(grace.activeFamilyPlan).not.toBeNull()
+      expect(grace.activeFamilyPlan?.base ?? null).toBeNull()
+      // Depois da carência não há plano vigente.
+      const after = await coverage.read(scope, new Date('2027-01-08T12:05:00.000Z'), () => {})
+      expect(after.activeFamilyPlan).toBeNull()
+    }, 30_000)
+
+    test('proposta Família: criança extra numa base vigente entra no contrato e termina com ela', async () => {
+      const plan = component({})
+      const base = command(plan)
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const baseEnd = '2027-01-01T12:05:00.000Z'
+      const extraStart = '2026-12-15T12:00:00.000Z'
+      function coTermed(
+        additionalProfiles: number,
+        patch: { version?: number; endsAt?: string } = {},
+      ) {
+        const version = patch.version ?? 1
+        return component({
+          description: 'Criança extra mensal',
+          grossCents: 4990,
+          discountCents: 2738,
+          netCents: 2252,
+          delivery: {
+            kind: 'family_profile_extension',
+            parent: {
+              kind: 'existing_family_license',
+              licenseId: baseId,
+              expectedLicenseVersion: version,
+            },
+            additionalProfiles,
+            allocation: { kind: 'pending_selection' },
+          },
+          duration: {
+            kind: 'co_termed',
+            parentComponentId: baseId,
+            parentContractVersion: version,
+            endsAt: patch.endsAt ?? baseEnd,
+          },
+          billingAgreementRef: null,
+          autoRenew: false,
+        })
+      }
+      const later = (
+        item: ReturnType<typeof component>,
+        patch: Partial<ComponentFulfillmentCommand> = {},
+      ) =>
+        command(item, {
+          beneficiary: base.beneficiary,
+          fundedAt: extraStart,
+          period: { startsAt: extraStart, endsAt: baseEnd },
+          ...patch,
+        })
+      const extra = coTermed(1)
+      const delivered = later(extra)
+      const receipt = await service.fulfill(delivered)
+      expect(receipt).toMatchObject({ status: 'completed' })
+      // Os recursos são os da base, do início da extra até onde o acesso da base vai (o fim
+      // pago mais a carência).
+      const accessEnd = familyGraceAccessEnd(baseEnd)
+      const grants = await grantsOf(delivered.orderId, extra.id)
+      expect(
+        grants.map((grant) => ({
+          resource: grant.resource,
+          startsAt: grant.startsAt.toISOString(),
+          endsAt: grant.endsAt?.toISOString(),
+        })),
+      ).toEqual([
+        {
+          resource: { kind: 'journey', audience: 'kids' },
+          startsAt: extraStart,
+          endsAt: accessEnd,
+        },
+        {
+          resource: { kind: 'arquipelago', worldRef: 'vagalume' },
+          startsAt: extraStart,
+          endsAt: accessEnd,
+        },
+      ])
+      const [source] = await database.connection.db
+        .select()
+        .from(accessGrantSources)
+        .where(eq(accessGrantSources.id, purchaseSourceId(delivered.orderId, extra.id)))
+      expect(source).toMatchObject({ beneficiaryKind: 'family', profileCapacity: 1 })
+      const [row] = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.operationId, delivered.operationId))
+      expect(row).toMatchObject({
+        baseSourceId: baseId,
+        additionalProfiles: 1,
+        pricingMode: 'one_time',
+      })
+      const coverage = new DrizzleFamilyCommerceCoverageRepository(database.connection.db)
+      const scope = {
+        familyId: base.beneficiary.familyId,
+        familyVersion: 1,
+        legacyAccountIds: [],
+        profileIds: [],
+      }
+      const during = await coverage.read(scope, new Date('2026-12-20T12:00:00.000Z'), () => {})
+      expect(during.activeFamilyPlan?.base).toMatchObject({ licenseId: baseId, extraProfiles: 1 })
+      // Repetir a mesma entrega devolve o recibo, sem outra extra.
+      expect(await service.fulfill(delivered)).toEqual(receipt)
+      // Teto da proposta (até 3 extras): 1 já ligada + 3 passa do limite.
+      expect(await service.fulfill(later(coTermed(3)))).toMatchObject({
+        status: 'needs_review',
+        reason: 'A família já tem o máximo de crianças extras neste período.',
+      })
+      // Outra família, outra versão da base ou outro término: nada é entregue.
+      expect(
+        await service.fulfill(
+          later(coTermed(1), { beneficiary: { kind: 'family', familyId: randomUUID() } }),
+        ),
+      ).toMatchObject({
+        status: 'needs_review',
+        reason: 'A base desta criança extra é de outra família.',
+      })
+      expect(await service.fulfill(later(coTermed(1, { version: 2 })))).toMatchObject({
+        status: 'needs_review',
+        reason: 'O plano da família mudou desde a cotação; a entrega precisa de revisão.',
+      })
+      const longer = '2027-02-01T12:05:00.000Z'
+      expect(
+        await service.fulfill(
+          later(coTermed(1, { endsAt: longer }), {
+            period: { startsAt: extraStart, endsAt: longer },
+          }),
+        ),
+      ).toMatchObject({
+        status: 'needs_review',
+        reason: 'A criança extra não termina junto com o período atual da base.',
+      })
+      // Sem linha de período (fonte anterior à tabela), a extra espera a renovação.
+      await database.connection.db
+        .delete(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.sourceId, baseId))
+      expect(await service.fulfill(later(coTermed(1)))).toMatchObject({
+        status: 'needs_review',
+        reason: 'A criança extra não termina junto com o período atual da base.',
+      })
+    }, 30_000)
+
+    test('proposta Família: cancelar o mensal a pedido devolve o acesso ao fim pago, base e extras', async () => {
+      const plan = component({})
+      const base = command(plan)
+      if (base.beneficiary.kind !== 'family') throw new Error('Família ausente.')
+      await service.fulfill(base)
+      const baseId = purchaseSourceId(base.orderId, plan.id)
+      const baseEnd = '2027-01-01T12:05:00.000Z'
+      const extraStart = '2026-12-15T12:00:00.000Z'
+      const extra = component({
+        description: 'Criança extra mensal',
+        grossCents: 4990,
+        discountCents: 2738,
+        netCents: 2252,
+        delivery: {
+          kind: 'family_profile_extension',
+          parent: { kind: 'existing_family_license', licenseId: baseId, expectedLicenseVersion: 1 },
+          additionalProfiles: 1,
+          allocation: { kind: 'pending_selection' },
+        },
+        duration: {
+          kind: 'co_termed',
+          parentComponentId: baseId,
+          parentContractVersion: 1,
+          endsAt: baseEnd,
+        },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const extraCommand = command(extra, {
+        beneficiary: base.beneficiary,
+        fundedAt: extraStart,
+        period: { startsAt: extraStart, endsAt: baseEnd },
+      })
+      expect(await service.fulfill(extraCommand)).toMatchObject({ status: 'completed' })
+      const extraId = purchaseSourceId(extraCommand.orderId, extra.id)
+      const ends = async (orderId: string, componentId: string) =>
+        (await grantsOf(orderId, componentId))
+          .filter((grant) => grant.status === 'active')
+          .map((grant) => grant.endsAt?.toISOString())
+      // Antes: o acesso vai até a carência.
+      expect(await ends(base.orderId, plan.id)).toEqual([
+        familyGraceAccessEnd(baseEnd),
+        familyGraceAccessEnd(baseEnd),
+      ])
+      const end = {
+        operationId: randomUUID(),
+        orderId: base.orderId,
+        componentId: plan.id,
+      }
+      const receipt = await service.endSubscription(end)
+      expect(receipt).toEqual({
+        status: 'completed',
+        operationId: end.operationId,
+        sources: [
+          { kind: 'purchase', id: baseId, version: 2 },
+          { kind: 'purchase', id: extraId, version: 2 },
+        ],
+      })
+      // Depois: base e criança extra terminam no fim PAGO; as concessões antigas são terminais.
+      expect(await ends(base.orderId, plan.id)).toEqual([baseEnd, baseEnd])
+      expect(await ends(extraCommand.orderId, extra.id)).toEqual([baseEnd, baseEnd])
+      const revoked = (await grantsOf(base.orderId, plan.id)).filter(
+        (grant) => grant.status === 'revoked',
+      )
+      expect(revoked).toHaveLength(2)
+      // A mesma operação repete o recibo; outra operação não encurta de novo.
+      expect(await service.endSubscription(end)).toEqual(receipt)
+      expect(await service.endSubscription({ ...end, operationId: randomUUID() })).toMatchObject({
+        status: 'completed',
+        sources: [],
+      })
+      // A mesma operação com outro comando é recusada.
+      expect(await failure(service.endSubscription({ ...end, componentId: randomUUID() }))).toBe(
+        'Esta operação já foi usada com outro comando.',
+      )
+      // Pedido nunca entregue: nada a encurtar.
+      expect(
+        await service.endSubscription({
+          operationId: randomUUID(),
+          orderId: randomUUID(),
+          componentId: randomUUID(),
+        }),
+      ).toMatchObject({ status: 'not_delivered' })
+    }, 30_000)
+
+    test('proposta Família: compra avulsa de 12 meses grava a base como compra única', async () => {
+      const plan = component({
+        duration: { kind: 'calendar_months', months: 12 },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const delivered = command(plan, {
+        period: { startsAt: fundedAt, endsAt: '2027-12-01T12:05:00.000Z' },
+      })
+      await service.fulfill(delivered)
+      const [row] = await database.connection.db
+        .select()
+        .from(purchaseSourcePeriods)
+        .where(eq(purchaseSourcePeriods.operationId, delivered.operationId))
+      expect(row).toMatchObject({ pricingMode: 'one_time', baseSourceId: null })
+      // Biblioteca avulsa não é base familiar: nada é guardado.
+      const library = component({
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'journey', audience: 'kids' }],
+          actions: ['start'],
+          profileCapacity: null,
+        },
+        duration: { kind: 'calendar_months', months: 12 },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      const single = command(library, {
+        beneficiary: { kind: 'profile', profileId: randomUUID() },
+        period: { startsAt: fundedAt, endsAt: '2027-12-01T12:05:00.000Z' },
+      })
+      await service.fulfill(single)
+      expect(
+        await database.connection.db
+          .select()
+          .from(purchaseSourcePeriods)
+          .where(eq(purchaseSourcePeriods.operationId, single.operationId)),
+      ).toHaveLength(0)
     }, 30_000)
   },
 )

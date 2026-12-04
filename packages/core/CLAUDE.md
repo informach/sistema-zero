@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/core
 
+## Fim da assinatura a pedido (proposta Família, 04/12/2026)
+
+`commerce/family-order.ts`: `SUBSCRIPTION_END_BY_REQUEST_ORIGINS` (`CUSTOMER`, `ADMIN`,
+`CONSUMER`, `PLAN_CHANGE`) e `subscriptionEndedByRequest(origem)`: encerramento a pedido de uma
+pessoa tira a carência ("Cancelar o mensal: acesso até o fim do período pago"); `NONPAYMENT` e
+`EXTERNAL` mantêm. `SubscriptionEndCommandSchema` (`{operationId, orderId, componentId}`) e
+`SubscriptionEndReceiptSchema` (`completed` com até `SUBSCRIPTION_END_MAX_SOURCES` fontes, ou
+`not_delivered`): funil → Members.
+
+## Regras da assinatura familiar (proposta Família, 04/12/2026)
+
+`family-commerce/subscription-rules.ts` (`@sistemazero/core/family-commerce`):
+`FAMILY_SUBSCRIPTION_RULES` (carência 7 dias, tentativas D0/D3/D7, lembretes da pausa 30/60,
+avisos do plano de 12 meses D-30/D-7, arrependimento 7 dias) e `familyGraceAccessEnd(fimPago)`
+(fim do acesso = fim pago + carência; o período pago não muda). O Catalog prova que os números são
+os da tabela oficial; Members (acesso) e Payments (regularização) leem daqui.
+`commerce/family-order.ts` ganhou `FAMILY_ORDER_BILLING_SOURCE` (`family-order-v1`), a origem que o
+funil grava na assinatura da base e o Payments reconhece.
+
 ## Catálogo digital da família e proporcionalidade (proposta Família, 04/12/2026)
 
 - `ResourceRef` ganhou `{kind:'digital_catalog', audience:'family'}`: o grant do pacote familiar
@@ -17,6 +36,31 @@
   limitado ao saldo não devolvido). Meio para cima, uma vez por componente, em BigInt; devolvem a
   memória de cálculo. Exemplo da proposta em `tests/family-proration.test.ts`: 53900 com 180/365
   = 26581; 90/180 desses = 13291.
+- `ProrationMemorySchema` refaz a conta na validação (memória que não sai das próprias datas e
+  do preço é recusada). `FamilyPlanBaseSchema` / `activeFamilyPlan.base` (opcional e anulável:
+  documentos antigos continuam válidos) e o componente `coTerm` da cotação (`{licenseId,
+  licenseVersion, proration}`): só em `additional_profile` com base congelada na mesma cotação,
+  mesmo período e modalidade, entrada = `quotedAt`, bruto = referência, líquido = cobrado.
+- Criança extra numa base vigente no PEDIDO (`commerce/family-order.ts`): `benefitDelivery` recebe
+  `existingLicense` (exclusivo com `parentComponentId`) e emite o pai
+  `{kind:'existing_family_license', licenseId, expectedLicenseVersion}`. O
+  `PurchasedOfferComponentSchema` exige então duração `co_termed` com `parentComponentId =
+  licenseId` e `parentContractVersion = expectedLicenseVersion` ("Perfil extra na base vigente
+  termina junto com ela."). `fundingGroups` a põe em `oneTime` (cobrança única, sem acordo). O
+  teto `FAMILY_EXTRA_PROFILES_MAX` (3, `family-quote.ts`) é o que o Members confere na entrega; o
+  Catalog prova que é igual ao `max_per_family` da tabela. Teste: `tests/family-order.test.ts`.
+- `isFamilyBaseDelivery(delivery)` (`purchased-offer.ts`): a entrega é o plano principal da
+  família (`resource_access` com capacidade de perfis, jornada Kids e sem biblioteca). Régua única
+  do período da base no Members (`purchaseSourceTerm`) e da recusa de segunda base no funil.
+
+## Bônus do embaixador no pacote familiar (proposta Família, 04/12/2026)
+
+`referrals/family-bonus.ts` (`@sistemazero/core/referrals`): `FAMILY_REFERRAL_BONUS` (9000/26000,
+igual à `referral_bonus` da tabela; o Catalog confere), `FAMILY_BONUS_BASIS_KEYS` e
+`familyBonusBasisMetadata`/`readFamilyBonusBasis` (oferta, lista, pago elegível, ciclo 1 ou 12;
+parcial, pago acima da lista ou malformado = `null`) e `proportionalReferralBonusCents` (`floor(bônus
+× pago ÷ lista)`, teto 1). O funil grava; o serviço de indicações lê. Teste:
+`tests/referrals-family-bonus.test.ts`.
 
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 

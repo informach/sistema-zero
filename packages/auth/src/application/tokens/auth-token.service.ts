@@ -7,6 +7,7 @@ import { type Logger, serializeError } from '@sistemazero/core/logging'
 import {
   type DesktopSessionClaim,
   type KidsSessionClaim,
+  type RegularSessionApp,
   sha256Hex,
 } from '@sistemazero/core/security'
 import {
@@ -16,6 +17,7 @@ import {
 import type { InstitutionLinkRepository } from '../../domain/ports/institution-link-repository.port'
 import type { RefreshTokenRepository } from '../../domain/ports/refresh-token-repository.port'
 import type { ActClaim, ProfileClaim, TokenIssuer } from '../../domain/ports/token-issuer.port'
+import { SchoolStaffRequiredError } from '../../domain/session/session-app.errors'
 import type { UserAggregate } from '../../domain/user/user.aggregate'
 import { InvalidRefreshTokenError } from '../../domain/user/user.errors'
 
@@ -65,6 +67,11 @@ export interface IssueContext {
   } | null
   /** Estado coeso: id e claim do perfil sempre viajam juntos. */
   profile?: { profileId: string; claim: ProfileClaim } | null
+  /**
+   * Jornada única (J4b): o app da sessão REGULAR (Família ou Escola). Ausente = Família. Ignorado
+   * nas sessões Kids, de perfil (sempre `kids`) e de suporte (sempre Família).
+   */
+  app?: RegularSessionApp
 }
 
 export interface AuthTokenServiceOptions {
@@ -79,7 +86,7 @@ export interface AuthTokenServiceOptions {
    * Vínculos com instituições (claim `inst`, Famílias e Escolas, lote 10). Ausente: o token
    * sai sem a claim (os testes que não tratam de vínculo).
    */
-  institutionLinks?: Pick<InstitutionLinkRepository, 'listInForce'>
+  institutionLinks?: Pick<InstitutionLinkRepository, 'listInForce' | 'hasInForceSchoolStaff'>
   /** Registra a falha da leitura dos vínculos (o token sai sem a claim, o login segue). */
   logger?: Logger
 }
@@ -96,7 +103,8 @@ export class AuthTokenService {
   ) {}
 
   /** Login/registro: emite tokens iniciando uma NOVA família de refresh. */
-  issueForUser(user: UserAggregate, ctx: IssueContext = {}): Promise<AuthTokens> {
+  async issueForUser(user: UserAggregate, ctx: IssueContext = {}): Promise<AuthTokens> {
+    if (sessionAppOf(ctx) === 'escola') await this.assertSchoolStaff(user)
     return this.issue(user, ctx.kids?.sessionId ?? randomUUID(), ctx)
   }
 
@@ -140,6 +148,7 @@ export class AuthTokenService {
       kids: ctx.kids,
       act,
       institutions,
+      app: sessionAppOf(ctx),
       profile: profile
         ? {
             profileId: profile.profileId,
@@ -155,6 +164,21 @@ export class AuthTokenService {
       tokenType: 'Bearer',
       expiresIn: issued.expiresInSeconds,
     }
+  }
+
+  /**
+   * Jornada única (J4b): o app Escola só abre e renova sessão para quem tem vínculo de equipe
+   * ATIVO e no prazo com uma escola. Diferente da claim `inst`, aqui a falha da leitura propaga:
+   * sem conferir o vínculo, a sessão do Escola não nasce nem renova. Sem leitor de vínculos
+   * (testes que não tratam disso), ninguém é da equipe.
+   */
+  async hasSchoolStaffLink(user: UserAggregate): Promise<boolean> {
+    const reader = this.opts.institutionLinks
+    return reader ? reader.hasInForceSchoolStaff(user.id, new Date()) : false
+  }
+
+  async assertSchoolStaff(user: UserAggregate): Promise<void> {
+    if (!(await this.hasSchoolStaffLink(user))) throw new SchoolStaffRequiredError()
   }
 
   /**
@@ -219,6 +243,7 @@ export class AuthTokenService {
       impersonationWritable: ctx.impersonation?.act.mode === 'write',
       activeProfileId: ctx.profile?.profileId ?? null,
       authenticatedAt,
+      app: regular ? (ctx.app ?? 'familia') : null,
     })
     if (!created) throw new InvalidRefreshTokenError()
 
@@ -228,4 +253,15 @@ export class AuthTokenService {
       refreshExpiresIn,
     }
   }
+}
+
+/**
+ * Jornada única (J4b): o app que vai na claim. Sessão Kids e de perfil são do Kids; a de suporte
+ * é do Família (o suporte não age como a equipe de uma escola, como na claim `inst`); a regular é
+ * a do app que abriu a sessão.
+ */
+function sessionAppOf(ctx: IssueContext): 'kids' | RegularSessionApp {
+  if (ctx.kids || ctx.profile) return 'kids'
+  if (ctx.impersonation) return 'familia'
+  return ctx.app ?? 'familia'
 }

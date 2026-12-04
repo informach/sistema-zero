@@ -4,6 +4,8 @@ import {
   parseKidsSessionClaim,
   parseRegularSessionAuthTime,
   parseRegularSessionId,
+  parseSessionApp,
+  resolveSessionApp,
 } from '@sistemazero/core/security'
 import { type JWTPayload, jwtVerify, SignJWT } from 'jose'
 import type {
@@ -99,6 +101,18 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
       // de 10 do core. Vale também para o aluno (o lote 17 usa o vínculo da criança).
       const inst = parseInstitutionLinkClaims(opts?.institutions ?? [])
       if (inst.length > 0) claims.inst = inst
+      // Jornada única (J4b): o app tem de bater com o contexto (Kids e perfil são `kids`; só a
+      // sessão regular é do Família ou do Escola; o desktop não tem app).
+      if (opts?.app !== undefined) {
+        const expected = resolveSessionApp({
+          claim: opts.app,
+          kids: Boolean(opts.kids),
+          profile: Boolean(opts.profile),
+          desktop: Boolean(opts.desktop),
+        })
+        if (expected !== opts.app) throw new Error('App da sessão incompatível com o contexto')
+        claims.app = opts.app
+      }
       const subject = opts?.profile?.profileId ?? user.id
 
       const header: { alg: string; kid?: string } = { alg: signing.alg }
@@ -177,6 +191,8 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
   const pfl = toProfileClaim(payload.pfl)
   // Entrada fora do formato sai; a claim nunca derruba o token (o Auth não autoriza por ela).
   const inst = parseInstitutionLinkClaims(payload.inst)
+  // Fora do formato some (o gateway deduz o app pelo contexto); nunca derruba o token.
+  const app = parseSessionApp(payload.app)
   if (kids && ((kids.kind === 'student') !== Boolean(pfl) || payload.act)) return null
   // O aluno não traz a identidade do responsável (ver `issueAccessToken`): os campos ficam
   // vazios aqui e ninguém no Auth os lê numa sessão de aluno.
@@ -199,6 +215,7 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
     ...(inst.length > 0 ? { inst } : {}),
     ...(kids ? { kids } : {}),
     ...(desktop ? { desktop } : {}),
+    ...(app ? { app } : {}),
   }
 }
 

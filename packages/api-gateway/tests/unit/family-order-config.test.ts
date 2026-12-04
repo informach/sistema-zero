@@ -10,6 +10,7 @@ test('P1-05: entrega e crédito só para o consumer funnel por HMAC', () => {
   for (const [method, path, service] of [
     ['POST', '/members/internal/commerce/fulfillments', 'members'],
     ['POST', '/members/internal/commerce/profile-selections', 'members'],
+    ['POST', '/members/internal/commerce/subscription-ends', 'members'],
     ['GET', '/payments/credit-applications/balance', 'payments'],
     ['POST', '/payments/credit-applications', 'payments'],
     ['POST', `/payments/credit-applications/${ID}/apply`, 'payments'],

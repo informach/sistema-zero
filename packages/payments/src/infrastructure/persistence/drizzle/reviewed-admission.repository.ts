@@ -1,6 +1,7 @@
 import { and, desc, eq, lte } from 'drizzle-orm'
 import { ValidationError } from '../../../domain/shared/errors'
 import type { SubscriptionRecoveryCase } from '../../../domain/subscription-recovery/recovery-case'
+import { familyRecoveryPolicy } from '../../../domain/subscription-recovery/recovery-policy'
 import {
   type ReviewedAdmissionAudit,
   type ReviewedAdmissionRepository,
@@ -79,13 +80,22 @@ export class DrizzleReviewedAdmissionRepository implements ReviewedAdmissionRepo
       }
       const priorId = await replay()
       if (priorId) return priorId
+      // A carência familiar é derivada da política operacional: compara com a mesma derivação.
+      const expected =
+        configuration && snapshot.policy.program === 'family'
+          ? familyRecoveryPolicy({
+              version: configuration.version,
+              windowDays: configuration.windowDays,
+              reminderDays: configuration.reminderDays,
+            })
+          : configuration
       if (
         !configuration?.enabled ||
         !configuration.activatedAt ||
         configuration.activatedAt > now ||
         configuration.version !== audit.policyVersion ||
-        configuration.windowDays !== snapshot.policy.windowDays ||
-        JSON.stringify(configuration.reminderDays) !== JSON.stringify(snapshot.policy.reminderDays)
+        expected?.windowDays !== snapshot.policy.windowDays ||
+        JSON.stringify(expected?.reminderDays) !== JSON.stringify(snapshot.policy.reminderDays)
       )
         throw new ValidationError(
           'A política mudou ou ainda não está ativa. Atualize a configuração.',

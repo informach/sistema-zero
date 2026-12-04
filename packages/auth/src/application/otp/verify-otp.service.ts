@@ -1,3 +1,4 @@
+import type { RegularSessionApp } from '@sistemazero/core/security'
 import { InvalidOtpError } from '../../domain/otp/otp.errors'
 import type { OtpCodeRepository } from '../../domain/ports/otp-code-repository.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
@@ -14,6 +15,11 @@ export interface VerifyOtpOptions {
 
 export interface VerifyOtpCommand {
   platform?: 'main' | 'kids'
+  /**
+   * Jornada única (J4b): o app da sessão regular, informado pelo BFF do app (nunca pelo
+   * navegador). `escola` exige vínculo de equipe ativo. Ignorado quando `platform` é `kids`.
+   */
+  app?: RegularSessionApp
   email: string
   code: string
   userAgent?: string | null
@@ -56,12 +62,17 @@ export class VerifyOtpService {
     // precisa dela para operar: sem senha, o código não abre uma sessão inútil.
     if (user.role !== 'customer' && !user.isPasswordSet()) throw new PasswordNotSetError()
 
+    // Jornada única (J4b): o login pelo Escola confere o vínculo antes de gastar o código.
+    if (command.platform !== 'kids' && command.app === 'escola')
+      await this.tokens.assertSchoolStaff(user)
     const consumed = await this.otpCodes.consume(record.id, now)
     if (!consumed) throw new InvalidOtpError()
     const tokens = await this.tokens.issueForUser(user, {
       // Kids: sessão ADULTA com prazo absoluto de 12 h (sem deslizar no refresh). Nos outros
       // produtos o código conferido agora é a autenticação da sessão regular (`auth_time`).
-      ...(command.platform === 'kids' ? newParentKidsSession() : { authenticatedAt: now }),
+      ...(command.platform === 'kids'
+        ? newParentKidsSession()
+        : { authenticatedAt: now, app: command.app }),
       userAgent: command.userAgent,
       ip: command.ip,
     })

@@ -379,6 +379,13 @@
       "when": 1796371647132,
       "tag": "0053_special_scrambler",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796396297744,
+      "tag": "0054_refresh_family_app",
+      "breakpoints": true
     }
   ]
 }

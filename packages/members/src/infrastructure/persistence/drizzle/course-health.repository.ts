@@ -19,6 +19,7 @@ import type {
 } from '../../../domain/ports/course-health.port'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
+import { upsertLessonFact } from './lesson-fact-key-transition'
 import { publishedLessonPredicate } from './published-lesson-predicate'
 import {
   learningConversations as conversations,
@@ -53,28 +54,31 @@ export class DrizzleCourseHealthRepository implements CourseHealthReader, Materi
     subjectKind: LessonFactKind
     at: Date
   }): Promise<void> {
-    await this.db
-      .insert(lessonMaterialDownloads)
-      .values({
-        lessonId: input.lessonId,
-        courseId: input.courseId,
-        attachmentId: input.attachmentId,
-        userId: input.userId,
-        subjectKind: input.subjectKind,
-        firstAt: input.at,
-        lastAt: input.at,
-      })
-      .onConflictDoUpdate({
-        target: [
-          lessonMaterialDownloads.lessonId,
-          lessonMaterialDownloads.attachmentId,
-          lessonMaterialDownloads.userId,
-        ],
-        set: {
+    await upsertLessonFact(this.db, (fact) =>
+      fact
+        .insert(lessonMaterialDownloads)
+        .values({
+          lessonId: input.lessonId,
+          courseId: input.courseId,
+          attachmentId: input.attachmentId,
+          userId: input.userId,
+          subjectKind: input.subjectKind,
+          firstAt: input.at,
           lastAt: input.at,
-          downloads: sql`${lessonMaterialDownloads.downloads} + 1`,
-        },
-      })
+        })
+        .onConflictDoUpdate({
+          target: [
+            lessonMaterialDownloads.subjectKind,
+            lessonMaterialDownloads.lessonId,
+            lessonMaterialDownloads.attachmentId,
+            lessonMaterialDownloads.userId,
+          ],
+          set: {
+            lastAt: input.at,
+            downloads: sql`${lessonMaterialDownloads.downloads} + 1`,
+          },
+        }),
+    )
   }
 
   async read(courseId: string, now: Date): Promise<CourseHealthView | null> {

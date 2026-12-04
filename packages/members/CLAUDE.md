@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/members
 
+## Cancelar o mensal a pedido: acesso até o fim pago (proposta Família, 04/12/2026)
+
+`POST /members/internal/commerce/subscription-ends` (mesma guarda da entrega: funil pelo Gateway,
+credencial exclusiva) recebe `SubscriptionEndCommand` (`{operationId, orderId, componentId}`, Core)
+e devolve `SubscriptionEndReceipt` (`completed` com as fontes encurtadas, ou `not_delivered`).
+`DrizzlePurchaseFulfillmentRepository.endSubscription`, numa transação: ledger da operação (o
+mesmo comando repete o recibo; outro comando com a mesma operação = 409), trava a BASE e depois
+cada criança extra ligada a ela (`purchase_source_periods.base_source_id`, por id) e, em cada uma,
+`paidEndRevisionGrants` (domínio puro): nova versão da fonte com as mesmas concessões terminando
+no fim PAGO (o maior `period_ends_at` da fonte), ids novos (`purchase-grant-paid-end`), concessão
+que só começaria depois sai. Fonte sem período gravado, não confirmada ou já no fim pago fica
+como está. ⚠️ Isso avança a versão da fonte: uma renovação ainda em voo depois do cancelamento
+cai em conflito de versão (revisão no funil), e é o certo (a assinatura acabou).
+- Testes: o bloco "cancelar o mensal a pedido" em `tests/unit/purchase-delivery-existing-base.test.ts`
+  e o caso "proposta Família: cancelar o mensal a pedido…" em `tests/db/commerce-fulfillment.test.ts`
+  (rodado no Postgres 16 local em 04/12/2026). Os casos do mesmo arquivo que conferiam o fim do
+  acesso por ciclo passaram a esperar fim pago + 7 dias (a carência); na carência o plano segue
+  ativo, sem base para cotar criança extra.
+
+## Carência de 7 dias no acesso da família (proposta Família, 04/12/2026)
+
+`purchaseDeliveryPlan` (`domain/commerce/purchase-delivery.ts`): o grant de componente
+`billing_cycle` termina em `familyGraceAccessEnd(fim pago)` (fim pago + 7 dias, Core), para a família
+não perder nada enquanto a renovação recusada se regulariza. `purchase_source_periods` continua com
+o fim PAGO (pró-rata, extras e renovação leem dele; `purchaseSourceTerm` não mudou). A criança
+extra numa base vigente termina junto do acesso da base (`existingBaseTemplates`: nunca depois do
+fim pago + carência). Teste: o bloco "proposta Família: carência de 7 dias após o fim pago" em
+`tests/unit/purchase-delivery-existing-base.test.ts`.
+
 ## Catálogo digital da assinatura familiar (04/12/2026)
 
 O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
@@ -13,6 +42,36 @@ O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
   antigo (só jornada, jogo e ferramentas) responde false.
 - Provado em Postgres 16 local descartável em 04/12/2026 (`ACCESS_RIGHTS_TEST_DATABASE_URL`):
   biblioteca publicada depois da compra conta como coberta, sem grant próprio.
+
+## Período da base familiar e das crianças extras (proposta Família, 04/12/2026)
+
+Migration gerada `0248_uneven_revanche` (só CREATE TABLE, FK e índice): `purchase_source_periods`,
+PK `(source_kind='purchase', source_id, period_starts_at)`, FK para `access_grant_sources`,
+`pricing_mode` (`one_time`|`subscription`), `base_source_id` + `additional_profiles` só na linha da
+criança extra (CHECK), índice `(base_source_id, period_ends_at)`.
+- **Escrita:** `DrizzlePurchaseFulfillmentRepository.fulfill`, na mesma transação da fonte, grava o
+  período de `purchaseSourceTerm` (`domain/commerce/purchase-delivery.ts`): base = família como
+  beneficiária, capacidade, jornada Kids e sem biblioteca; extra = `family_profile_extension` com
+  pai no mesmo pedido (`base_source_id = purchaseSourceId(pedido, pai)`). `billing_cycle` →
+  subscription; o resto → one_time. Mesmo início repetido com o mesmo conteúdo é idempotente;
+  conteúdo diferente = `EntitlementConflictError`. A extra do mesmo pedido pode ser entregue antes
+  da base (sem FK na base). Fontes anteriores à tabela não têm linha: a cotação recusa o extra até
+  a renovação.
+- **Leitura:** `family-commerce-coverage.repository.ts` (`currentPlanBase`, mesmo snapshot)
+  devolve `activeFamilyPlan.base` com a única base de compra vigente (`start <= agora < fim`) e a
+  soma das extras confirmadas ligadas a ela no período; nenhuma ou mais de uma base = `null`.
+- **Criança extra numa base vigente** (pai `existing_family_license`, duração `co_termed`): o
+  `fulfill` trava a fonte da BASE antes da própria (`readExistingFamilyBase`, sempre nessa ordem;
+  duas extras da mesma base entram uma de cada vez) e lê no mesmo snapshot a versão, as concessões
+  ativas, a linha de período que contém o início da extra e as extras já ligadas.
+  `purchaseDeliveryPlan(command, base)` exige base confirmada na versão cotada, da mesma família,
+  término igual ao fim do período da base e `extras + novas <= FAMILY_EXTRA_PROFILES_MAX` (3, do
+  Core); senão `needs_review` com o motivo. Copia os recursos/ações da base válidos no início da
+  extra até o fim pago, com `capacity = additionalProfiles`. O período grava `base_source_id` =
+  `licenseId`. Base renovada entre a cotação e a entrega (outra versão) vai para revisão.
+- Testes: os casos "proposta Família" no fim de `tests/db/commerce-fulfillment.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodados num Postgres 16 local descartável em 04/12/2026) e
+  `tests/unit/purchase-delivery-existing-base.test.ts` (roda no CI).
 
 ## Minha lista (proposta Família 1.8) (04/12/2026)
 
@@ -3203,8 +3262,8 @@ materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
    descomprimir pglz e decodificar o jsonb binário num Postgres LOCAL via `create cast (bytea as jsonb)
    without function` — recuperou 5 dos 11 projetos deletados que ainda tinham storage (o toast dos
    outros já tinha sido reciclado pelo autovacuum de 29/07); (4) **`bun run submissions:restore
-   --manifest <json> [--confirm]`** (`studio-submission-restore.ts`): `INSERT … ON CONFLICT (user_id,
-   block_id) DO NOTHING` — nunca sobrescreve linha viva, lê `lesson_id/course_id` do BLOCO, herda
+   --manifest <json> [--confirm]`** (`studio-submission-restore.ts`): `INSERT … ON CONFLICT DO NOTHING`
+   (sem alvo desde a J2b-1: cobre a chave antiga e a com o tipo do sujeito) — nunca sobrescreve linha viva, lê `lesson_id/course_id` do BLOCO, herda
    `account_id`, dry-run por padrão; provado em `tests/db/studio-submission-restore.test.ts`. Decisão
    da usuária para aula intermediária sem cópia exata: restaurar com a versão MAIS RECENTE do jogo
    (Mural/aula seguinte). Depois: `reset (autovacuum_enabled, toast.autovacuum_enabled)` + `drop

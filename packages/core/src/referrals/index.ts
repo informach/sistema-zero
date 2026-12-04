@@ -5,6 +5,14 @@ import type { CampaignSchedule } from './campaign-schedule'
 
 export { type CampaignSchedule, campaignScheduleWindows } from './campaign-schedule'
 export { campaignCouponPromotion } from './coupon-promotion'
+export {
+  FAMILY_BONUS_BASIS_KEYS,
+  FAMILY_REFERRAL_BONUS,
+  type FamilyBonusBasis,
+  familyBonusBasisMetadata,
+  proportionalReferralBonusCents,
+  readFamilyBonusBasis,
+} from './family-bonus'
 export type CampaignStatus = 'draft' | 'active' | 'paused' | 'ended'
 export type CampaignState = CampaignStatus | 'scheduled'
 export type CampaignContext = 'ad' | 'event' | 'other'

@@ -407,6 +407,13 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     membersSql<{ starts_at: Date; ends_at: Date | null; resource: { kind: string } }[]>`
       select starts_at, ends_at, resource from members.access_grants
       where source_kind = 'purchase' and source_id = ${sourceId}::uuid and status = 'active'`
+  const paidEndsOf = async (sourceId: string) =>
+    (
+      await membersSql<{ period_ends_at: Date }[]>`
+        select period_ends_at from members.purchase_source_periods
+        where source_kind = 'purchase' and source_id = ${sourceId}::uuid
+        order by period_starts_at`
+    ).map((row) => row.period_ends_at.toISOString())
 
   const sut: ProbeP105 = {
     async deliverPaidOrderTwice() {
@@ -492,8 +499,10 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     ])
     for (const grant of initial) {
       expect(grant.starts_at.toISOString()).toBe('2026-12-01T12:05:00.000Z')
-      expect(grant.ends_at?.toISOString()).toBe('2027-01-01T12:05:00.000Z')
+      expect(grant.ends_at?.toISOString()).toBe('2027-01-08T12:05:00.000Z')
     }
+    // A carência estende o acesso, nunca o calendário financeiro confirmado pelo Payments.
+    expect(await paidEndsOf(source.id)).toEqual(['2027-01-01T12:05:00.000Z'])
     const renewal = paymentEvents.renewalPaid(
       randomUUID(),
       subscriptionId,
@@ -505,9 +514,13 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       { id: source.id, version: 2, state: 'confirmed' },
     ])
     const renewed = (await activeGrants(source.id)).filter(
-      (grant) => grant.ends_at?.toISOString() === '2027-02-01T12:00:00.000Z',
+      (grant) => grant.ends_at?.toISOString() === '2027-02-08T12:00:00.000Z',
     )
     expect(renewed).toHaveLength(initial.length)
+    expect(await paidEndsOf(source.id)).toEqual([
+      '2027-01-01T12:05:00.000Z',
+      '2027-02-01T12:00:00.000Z',
+    ])
     expect((await service.status(accountId, order.orderId)).state).toBe('fulfilled')
   }, 120_000)
 
@@ -580,8 +593,9 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
     expect(initial).toHaveLength(6)
     for (const grant of initial) {
       expect(grant.starts_at.toISOString()).toBe('2026-11-30T03:00:00.000Z')
-      expect(grant.ends_at?.toISOString()).toBe('2026-12-31T03:00:00.000Z')
+      expect(grant.ends_at?.toISOString()).toBe('2027-01-07T03:00:00.000Z')
     }
+    expect(await paidEndsOf(source.id)).toEqual(['2026-12-31T03:00:00.000Z'])
     await json('/renewal', { method: 'POST' })
     emitted = await events()
     for (const event of emitted) {
@@ -592,9 +606,13 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       { id: source.id, version: 2, state: 'confirmed' },
     ])
     const renewed = (await activeGrants(source.id)).filter(
-      (grant) => grant.ends_at?.toISOString() === '2027-01-31T03:00:00.000Z',
+      (grant) => grant.ends_at?.toISOString() === '2027-02-07T03:00:00.000Z',
     )
     expect(renewed).toHaveLength(6)
+    expect(await paidEndsOf(source.id)).toEqual([
+      '2026-12-31T03:00:00.000Z',
+      '2027-01-31T03:00:00.000Z',
+    ])
     expect((await service.status(accountId, order.orderId)).state).toBe('fulfilled')
     expect(z.object({ creations: z.number() }).parse(await json('/stats')).creations).toBe(1)
   }, 120_000)

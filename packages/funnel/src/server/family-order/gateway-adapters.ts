@@ -3,6 +3,7 @@ import {
   ComponentFulfillmentReceiptSchema,
   CreditApplicationReceiptSchema,
   ProfileSelectionReceiptSchema,
+  SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
   FamilyPricingQuoteSchema,
@@ -109,6 +110,13 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
           `Entrega não aceita pelo Members (${result.status}).`,
         )
       return read('members', result, ComponentFulfillmentReceiptSchema)
+    },
+    async endSubscription(command) {
+      return read(
+        'members',
+        await gateway.postSigned('/members/internal/commerce/subscription-ends', command),
+        SubscriptionEndReceiptSchema,
+      )
     },
     async selectProfiles(command, accountId) {
       return read(

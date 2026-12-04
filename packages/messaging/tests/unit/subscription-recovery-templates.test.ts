@@ -10,12 +10,16 @@ const seeds = subscriptionRecoveryTemplates({
   fallbackLink: (href) => `<span>${href}</span>`,
 })
 
-test('contrato contém quatro avisos próprios de cada público, sem depender do lead do funil', () => {
+test('contrato contém quatro avisos próprios de cada público e da assinatura familiar, sem depender do lead do funil', () => {
   expect(seeds.map((seed) => seed.key).sort()).toEqual([
     'recovery-adult-canceled',
     'recovery-adult-initial',
     'recovery-adult-recovered',
     'recovery-adult-reminder',
+    'recovery-family-canceled',
+    'recovery-family-initial',
+    'recovery-family-recovered',
+    'recovery-family-reminder',
     'recovery-kids-canceled',
     'recovery-kids-initial',
     'recovery-kids-recovered',
@@ -41,9 +45,16 @@ test('contrato contém quatro avisos próprios de cada público, sem depender do
     expect(result.value.body).toContain('https://example.invalid/conta')
     if (seed.key.includes('-kids-')) expect(result.value.body).toContain('responsável')
     if (seed.key.includes('-adult-')) expect(result.value.body).not.toContain('criança')
-    if (seed.key.endsWith('-initial')) {
+    if (seed.key.endsWith('-initial'))
       expect(result.value.body).toContain('7 dias a partir deste aviso')
+    if (seed.key.endsWith('-initial') && !seed.key.includes('-family-'))
       expect(result.value.body).toContain('não amplia o período de acesso já pago')
+    if (seed.key.includes('-family-')) {
+      // Proposta Família: a família não perde o acesso enquanto a carência corre.
+      expect(result.value.body).toContain('responsável pela assinatura familiar')
+      expect(result.value.body).not.toContain('não amplia o período de acesso já pago')
+      if (seed.key.endsWith('-initial') || seed.key.endsWith('-reminder'))
+        expect(result.value.body.toLowerCase()).toContain('o acesso da família continua liberado')
     }
     if (seed.key.endsWith('-reminder'))
       expect(result.value.body).toContain('31 de outubro de 2026 às 09:00')

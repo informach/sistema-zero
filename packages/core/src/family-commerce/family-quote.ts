@@ -4,6 +4,7 @@ import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from 
 import { IdentityUuidSchema } from '../identity'
 import { type FamilyOfferBenefits, FamilyOfferBenefitsSchema } from './benefits'
 import { type PriceUnit, PriceUnitSchema, PricingQuoteSnapshotSchema } from './pricing'
+import { ProrationMemorySchema } from './proration'
 
 export const CommercialTermsSchema = z
   .strictObject({
@@ -23,6 +24,34 @@ export const FAMILY_PRICE_INCREASE_NOTICE_DAYS = 30
 export const FAMILY_COVERAGE_CLOCK_SKEW_SECONDS = 30
 
 const profileCount = z.number().int().min(0).max(100_000)
+
+/**
+ * Plano base comprado pela família, com o período que está valendo agora (proposta Família:
+ * a criança extra acompanha a periodicidade e o término da base). Vem das fontes de compra do
+ * Members; plano de parceria ou legado não tem base e não recebe criança extra por aqui.
+ */
+export const FamilyPlanBaseSchema = z
+  .strictObject({
+    licenseId: IdentityUuidSchema,
+    licenseVersion: VersionSchema,
+    pricingMode: z.enum(['one_time', 'subscription']),
+    periodStart: InstantSchema,
+    periodEnd: InstantSchema,
+    /** Crianças extras já ligadas a esta base no período atual. */
+    extraProfiles: profileCount,
+  })
+  .refine(
+    (base) => Date.parse(base.periodEnd) > Date.parse(base.periodStart),
+    'Período da base inválido.',
+  )
+  .readonly()
+export type FamilyPlanBase = z.infer<typeof FamilyPlanBaseSchema>
+/**
+ * Crianças extras por base familiar (proposta Família: "até 3 extras"). O Catalog cobra pelo
+ * `max_per_family` da tabela oficial e o Members confere este teto na entrega; um teste do
+ * Catalog prova que os dois são iguais.
+ */
+export const FAMILY_EXTRA_PROFILES_MAX = 3
 /** Bibliotecas são livres (P1-10); o teto só limita a cotação, sem lista fixa de tipos. */
 export const FAMILY_QUOTE_MAX_LIBRARIES = 20
 
@@ -62,6 +91,8 @@ export const FamilyQuoteCoverageSchema = z
         includesFreeTools: z.boolean(),
         /** O plano vigente já cobre todos os cursos e bibliotecas da família. */
         includesDigitalCatalog: z.boolean(),
+        /** Ausente nos documentos anteriores; `null` quando o plano não é uma compra direta. */
+        base: FamilyPlanBaseSchema.nullable().optional(),
       })
       .readonly()
       .nullable(),
@@ -164,6 +195,18 @@ export const FamilyPricingQuoteSchema = z
               .readonly()
               .optional(),
             quantity: z.number().int().min(1).max(100_000),
+            /**
+             * Criança extra numa base em andamento: entra no contrato da base, termina junto com
+             * ela e paga a fração dos dias restantes sobre o período cheio de referência.
+             */
+            coTerm: z
+              .strictObject({
+                licenseId: IdentityUuidSchema,
+                licenseVersion: VersionSchema,
+                proration: ProrationMemorySchema,
+              })
+              .readonly()
+              .optional(),
             pricingMode: z.enum(['one_time', 'subscription']),
             billingIntervalMonths: z.literal(1).nullable(),
             accessPolicy: z
@@ -258,10 +301,69 @@ export const FamilyPricingQuoteSchema = z
           code: 'custom',
           message: 'Unidade cobrada incompatível com os benefícios do componente.',
         })
+      const coTermIssue = coTermProblem(
+        component,
+        lines.get(component.componentId),
+        quote.eligibility.coverage,
+        quote.snapshot.quotedAt,
+      )
+      if (coTermIssue) ctx.addIssue({ code: 'custom', path: ['components'], message: coTermIssue })
     }
   })
   .readonly()
 export type FamilyPricingQuote = z.infer<typeof FamilyPricingQuoteSchema>
+
+type QuoteLine = z.infer<typeof PricingQuoteSnapshotSchema>['lines'][number]
+type CoTermCandidate = Readonly<{
+  unit: PriceUnit
+  pricingMode: 'one_time' | 'subscription'
+  coTerm?:
+    | Readonly<{
+        licenseId: string
+        licenseVersion: number
+        proration: z.infer<typeof ProrationMemorySchema>
+      }>
+    | undefined
+}>
+
+/**
+ * Criança extra com base vigente só existe coterminal, com a memória de cálculo batendo com a
+ * linha cotada (bruto = referência, líquido = cobrado, desconto = a diferença) e com a base
+ * congelada na mesma cotação. Sem base vigente, o extra acompanha o plano do carrinho.
+ */
+function coTermProblem(
+  component: CoTermCandidate,
+  line: QuoteLine | undefined,
+  coverage: FamilyQuoteCoverage,
+  quotedAt: string,
+): string | null {
+  const plan = coverage.activeFamilyPlan
+  const coTerm = component.coTerm
+  if (!coTerm)
+    return component.unit === 'additional_profile' && plan
+      ? 'Criança extra em plano vigente precisa terminar junto com a base.'
+      : null
+  const base = plan?.base
+  const memory = coTerm.proration
+  if (component.unit !== 'additional_profile' || !base || !line)
+    return 'Só a criança extra de uma base vigente é coterminal.'
+  if (
+    base.licenseId !== coTerm.licenseId ||
+    base.licenseVersion !== coTerm.licenseVersion ||
+    base.pricingMode !== component.pricingMode ||
+    Date.parse(base.periodStart) !== Date.parse(memory.referenceStart) ||
+    Date.parse(base.periodEnd) !== Date.parse(memory.referenceEnd) ||
+    Date.parse(memory.componentStart) !== Date.parse(quotedAt)
+  )
+    return 'Criança extra fora do período da base cotada.'
+  if (
+    line.grossCents !== memory.referenceCents ||
+    line.netCents !== memory.chargedCents ||
+    line.discountCents !== line.grossCents - line.netCents
+  )
+    return 'Valor proporcional divergente da memória de cálculo.'
+  return null
+}
 
 export const FamilyQuoteClaimSchema = z
   .strictObject({

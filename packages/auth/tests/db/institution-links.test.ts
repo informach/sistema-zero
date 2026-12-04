@@ -217,6 +217,20 @@ describe.skipIf(!testDatabaseUrl)('Vínculos com instituições no Postgres real
     expect(limited).toHaveLength(10)
     expect(limited[0]?.institutionId).toBe('00000000-0000-4000-8000-000000000000')
 
+    // Jornada única (J4b): a equipe da escola é achada direto, sem o teto de 10 da claim.
+    expect(await links.hasInForceSchoolStaff(many, new Date())).toBe(false)
+    await links.save(
+      input({
+        subjectId: many,
+        institutionId: ESCOLA,
+        institutionKind: 'escola',
+        role: 'professor',
+        startsAt: new Date(Date.now() - 1000),
+      }),
+    )
+    expect(await links.hasInForceSchoolStaff(many, new Date())).toBe(true)
+    expect(await links.hasInForceSchoolStaff(shared, now)).toBe(true)
+
     const found = await links.findInForce({ subjectId: shared, institutionId: ESCOLA, at: now })
     expect(found.map((l) => l.role).sort()).toEqual(['aluno', 'gestao'])
     expect(

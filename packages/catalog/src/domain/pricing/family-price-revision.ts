@@ -8,6 +8,7 @@ import {
   type FamilyPricingQuote,
   FamilyPricingQuoteSchema,
   FamilyQuoteCoverageSchema,
+  prorateByRemainingDays,
 } from '@sistemazero/core/family-commerce'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
@@ -182,6 +183,31 @@ export function buildFamilyQuote(
       throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Oferta sem preço cobrável.')
     if (draft.schedule.validThrough !== null)
       expiresAt = Math.min(expiresAt, Date.parse(draft.schedule.validThrough))
+    // Criança extra numa base vigente: termina com a base e paga só os dias que faltam do
+    // período cheio de referência. O preço cheio fica como bruto; a diferença, como desconto.
+    const planBase = parsed.coverage.activeFamilyPlan?.base ?? null
+    const coTerm =
+      draft.schedule.unit === 'additional_profile' && planBase
+        ? {
+            licenseId: planBase.licenseId,
+            licenseVersion: planBase.licenseVersion,
+            proration: prorateByRemainingDays({
+              referenceCents: calculated.grossCents,
+              referenceStart: planBase.periodStart,
+              referenceEnd: planBase.periodEnd,
+              componentStart: quotedAt,
+            }),
+          }
+        : null
+    if (planBase && coTerm) {
+      if (coTerm.proration.chargedCents <= 0)
+        throw new FamilyPricingError(
+          'FAMILY_QUOTE_NOT_ELIGIBLE',
+          'O período do plano atual já terminou; renove o plano antes de incluir uma criança.',
+        )
+      expiresAt = Math.min(expiresAt, Date.parse(planBase.periodEnd))
+    }
+    const netCents = coTerm?.proration.chargedCents ?? calculated.grossCents
     const componentId = options.newId()
     components.push({
       componentId,
@@ -193,6 +219,7 @@ export function buildFamilyQuote(
       description: revision.description,
       unit: draft.schedule.unit,
       quantity: item.quantity,
+      ...(coTerm ? { coTerm } : {}),
       pricingMode: draft.pricingMode,
       billingIntervalMonths: draft.billingIntervalMonths,
       accessPolicy: draft.accessPolicy,
@@ -224,10 +251,10 @@ export function buildFamilyQuote(
       quantityBasis: { kind: 'purchase_selection', operationId: parsed.quoteId },
       blocks: calculated.blocks,
       grossCents: calculated.grossCents,
-      discountCents: 0,
-      netCents: calculated.grossCents,
+      discountCents: calculated.grossCents - netCents,
+      netCents,
       creditAppliedCents: 0,
-      newMoneyCents: calculated.grossCents,
+      newMoneyCents: netCents,
     })
   }
   const total = lines.reduce((sum, line) => sum + BigInt(line.netCents), 0n)

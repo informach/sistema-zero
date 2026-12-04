@@ -162,6 +162,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import type { AvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
+import type { CourseDestination, CourseOrigin } from '../../../domain/course/course-distribution'
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import type { QuizAnswers } from '../../../domain/course/quiz'
 import type {
@@ -428,6 +429,11 @@ export const courses = members.table(
     // responsável na área dos pais, fora da Jornada e da gamificação). Texto + CHECK, como a
     // modalidade; o UPDATE sem o campo PRESERVA o valor atual.
     learner: text('learner').$type<CourseLearner>().notNull().default('child'),
+    // Jornada única (J4): distribuição explícita (ver `domain/course/course-distribution.ts`).
+    // Curso criado sem destino (versão anterior durante o deploy) recebe o destino do gatilho da
+    // 0250, pelo público e pelo tipo de aluno.
+    origin: text('origin').$type<CourseOrigin>().notNull().default('app_specific'),
+    destination: text('destination').$type<CourseDestination>(),
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -459,6 +465,12 @@ export const courses = members.table(
       sql`${t.modality} = 'recorded' or ${t.careerSlot} is null`,
     ),
     check('courses_learner_check', sql`${t.learner} in ('child', 'parents')`),
+    check(
+      'courses_distribution_check',
+      // Sem `is not null` o destino nulo tornaria a expressão NULL, e CHECK com NULL passa. O curso
+      // da Jornada é o canônico (Kids com criança); a cópia `-adulto` é sempre do público adulto.
+      sql`(${t.origin} = 'shared_journey' and ${t.destination} is null and ${t.audience} = 'kids' and ${t.learner} = 'child') or (${t.origin} = 'journey_copy' and ${t.destination} is not null and ${t.destination} = 'familia' and ${t.audience} = 'adult') or (${t.origin} = 'app_specific' and ${t.destination} is not null and ${t.destination} in ('kids', 'familia', 'escola'))`,
+    ),
     // Curso para pais: só Kids, só gravado e nunca na Jornada (espelha `assertParentsOffJourney`).
     check(
       'courses_parents_off_journey_check',
@@ -686,6 +698,9 @@ export const lessonNavigation = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_navigation_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_navigation_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -812,6 +827,14 @@ export const lessonSectionProgress = members.table(
     objectiveResults: jsonb('objective_results').$type<ProjectObjectiveResult[]>(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_section_progress_subject_key_uq').on(
+      t.subjectKind,
+      t.userId,
+      t.lessonId,
+      t.sectionId,
+    ),
     check(
       'lesson_section_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -844,6 +867,9 @@ export const lessonBlockProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_block_progress_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'lesson_block_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -949,6 +975,9 @@ export const lessonCompletions = members.table(
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_completions_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_completions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1015,6 +1044,9 @@ export const lessonProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_progress_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1097,6 +1129,9 @@ export const studioSubmissions = members.table(
     reviewedBy: uuid('reviewed_by'),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('studio_submissions_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'studio_submissions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1168,6 +1203,9 @@ export const studioLessonBindings = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('studio_lesson_bindings_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'studio_lesson_bindings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1199,6 +1237,9 @@ export const courseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('course_ratings_subject_key_uq').on(t.subjectKind, t.userId, t.courseId),
     uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId),
     check(
       'course_ratings_subject_kind_check',
@@ -5369,6 +5410,49 @@ export const accessSourceEndings = members.table(
 )
 
 /**
+ * Proposta Família (04/12/2026): cada período pago da base familiar e das crianças extras, gravado
+ * na entrega do componente. A criança extra que entra depois acompanha a periodicidade e o término
+ * da base e paga a fração dos dias restantes: a cotação lê daqui o período vigente da base e
+ * quantas extras já estão ligadas a ela. `base_source_id` só existe na linha do extra.
+ */
+export const purchaseSourcePeriods = members.table(
+  'purchase_source_periods',
+  {
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    periodStartsAt: timestamp('period_starts_at', { withTimezone: true }).notNull(),
+    periodEndsAt: timestamp('period_ends_at', { withTimezone: true }).notNull(),
+    pricingMode: text('pricing_mode').notNull(),
+    baseSourceId: uuid('base_source_id'),
+    additionalProfiles: integer('additional_profiles'),
+    operationId: uuid('operation_id').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.sourceKind, t.sourceId, t.periodStartsAt],
+      name: 'purchase_source_periods_pk',
+    }),
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId],
+      foreignColumns: [accessGrantSources.kind, accessGrantSources.id],
+      name: 'purchase_source_periods_source_fk',
+    }),
+    check('purchase_source_periods_kind_check', sql`${t.sourceKind} = 'purchase'`),
+    check('purchase_source_periods_interval_check', sql`${t.periodEndsAt} > ${t.periodStartsAt}`),
+    check(
+      'purchase_source_periods_mode_check',
+      sql`${t.pricingMode} in ('one_time', 'subscription')`,
+    ),
+    check(
+      'purchase_source_periods_extra_check',
+      sql`(${t.baseSourceId} is null and ${t.additionalProfiles} is null) or (${t.baseSourceId} is not null and ${t.baseSourceId} <> ${t.sourceId} and ${t.additionalProfiles} between 1 and 100)`,
+    ),
+    index('purchase_source_periods_base_idx').on(t.baseSourceId, t.periodEndsAt),
+  ],
+)
+
+/**
  * P1-03: início de um trabalho próprio coberto por uma fonte, conferido no servidor contra as
  * concessões atuais. É a prova de cobertura que a continuidade 30/90 usa depois do fim.
  */
@@ -7074,6 +7158,14 @@ export const lessonMaterialDownloads = members.table(
     downloads: integer('downloads').notNull().default(1),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_material_downloads_subject_key_uq').on(
+      t.subjectKind,
+      t.userId,
+      t.lessonId,
+      t.attachmentId,
+    ),
     check(
       'lesson_material_downloads_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
