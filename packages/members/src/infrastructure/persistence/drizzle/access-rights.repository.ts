@@ -87,111 +87,7 @@ export class DrizzleAccessRightsRepository implements AccessRightsRepository {
   }
 
   async evidence(input: AccessSelection) {
-    const selection = AccessSelectionSchema.parse(input)
-    const rows = await this.db
-      .select({
-        grant: accessGrants,
-        source: accessGrantSources,
-        allocation: profileAllocations,
-        legacy: entitlements,
-        continuityLegacyCurrent: sql<boolean>`not exists (
-          select 1 from ${accessWorkContinuity} continuity_receipt
-          join ${accessWorkStarts} continuity_work on continuity_work.id = continuity_receipt.work_start_id
-          join ${accessGrantSources} original_source on original_source.kind = continuity_work.source_kind and original_source.id = continuity_work.source_id
-          where ${accessGrantSources.kind} = 'work_continuity'
-            and continuity_receipt.receipt_id = ${accessGrantSources.id}
-            and not ${legacySourceCurrentPredicate({ kind: sql`original_source.kind`, id: sql`original_source.id`, legacyVersion: sql`original_source.legacy_entitlement_version` })}
-        )`,
-      })
-      .from(accessGrants)
-      .innerJoin(
-        accessGrantSources,
-        and(
-          eq(accessGrantSources.kind, accessGrants.sourceKind),
-          eq(accessGrantSources.id, accessGrants.sourceId),
-        ),
-      )
-      .leftJoin(
-        entitlements,
-        and(eq(accessGrantSources.kind, 'legacy'), eq(entitlements.id, accessGrantSources.id)),
-      )
-      .leftJoin(
-        profileAllocations,
-        and(
-          eq(profileAllocations.sourceKind, accessGrants.sourceKind),
-          eq(profileAllocations.sourceId, accessGrants.sourceId),
-          eq(profileAllocations.profileId, selection.profileId),
-          eq(profileAllocations.state, 'active'),
-        ),
-      )
-      .where(
-        and(
-          or(
-            ...resourcesCovering(selection.resource).map(
-              (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
-            ),
-          ),
-          or(
-            and(
-              eq(accessGrants.beneficiaryKind, 'profile'),
-              eq(accessGrants.beneficiaryId, selection.profileId),
-            ),
-            isNotNull(profileAllocations.id),
-          ),
-          or(
-            eq(accessGrants.sourceVersion, accessGrantSources.version),
-            eq(accessGrantSources.state, 'revoked'),
-          ),
-        ),
-      )
-      .limit(1_001)
-    return rows.map(({ grant, source, allocation, legacy, continuityLegacyCurrent }) => {
-      const legacyCurrent =
-        source.kind !== 'legacy' ||
-        (legacy !== null &&
-          source.legacyEntitlementVersion !== null &&
-          legacy.version === source.legacyEntitlementVersion &&
-          (legacy.status !== 'revoked' || source.state === 'revoked'))
-      const beneficiary =
-        grant.beneficiaryKind === 'profile'
-          ? { kind: 'profile', profileId: grant.beneficiaryId }
-          : grant.beneficiaryKind === 'family'
-            ? { kind: 'family', familyId: grant.beneficiaryId }
-            : { kind: 'institution', institutionId: grant.beneficiaryId }
-      return GrantEvidenceSchema.parse({
-        grant: AccessGrantSchema.parse({
-          id: grant.id,
-          beneficiary,
-          source: { kind: grant.sourceKind, id: grant.sourceId, version: grant.sourceVersion },
-          resource: grant.resource,
-          actions: grant.actions,
-          startsAt: grant.startsAt.toISOString(),
-          endsAt: grant.endsAt?.toISOString() ?? null,
-          policyVersion: grant.policyVersion,
-          status: grant.status,
-        }),
-        source: {
-          kind: source.kind,
-          id: source.id,
-          version: source.version,
-          state: legacyCurrent && continuityLegacyCurrent ? source.state : 'unavailable',
-        },
-        allocation: allocation
-          ? {
-              grantId: grant.id,
-              profileId: allocation.profileId,
-              owner:
-                allocation.beneficiaryKind === 'family'
-                  ? { kind: 'family', familyId: allocation.beneficiaryId }
-                  : { kind: 'institution', institutionId: allocation.beneficiaryId },
-              version: allocation.version,
-              state: allocation.state,
-              startsAt: allocation.startsAt.toISOString(),
-              endsAt: allocation.endsAt?.toISOString() ?? null,
-            }
-          : null,
-      })
-    })
+    return readAccessGrantEvidence(this.db, input)
   }
 
   async recordDecision(input: Parameters<AccessRightsRepository['recordDecision']>[0]) {
@@ -362,4 +258,118 @@ export async function applyAccessSourceInTransaction(
   if (command.state === 'revoked' && command.endCause === 'security_revoked')
     await revokeDerivedContinuity(tx, command.source, now)
   return finish(tx, command.operationId, hash, command.source.version, now)
+}
+
+/** Literal evidence projection for callers already owning their transaction and original budget. */
+export async function readAccessGrantEvidence(
+  executor: Database | AccessSourceTransaction,
+  input: AccessSelection,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
+  const selection = AccessSelectionSchema.parse(input)
+  const rows = await executor
+    .select({
+      grant: accessGrants,
+      source: accessGrantSources,
+      allocation: profileAllocations,
+      legacy: entitlements,
+      continuityLegacyCurrent: sql<boolean>`not exists (
+          select 1 from ${accessWorkContinuity} continuity_receipt
+          join ${accessWorkStarts} continuity_work on continuity_work.id = continuity_receipt.work_start_id
+          join ${accessGrantSources} original_source on original_source.kind = continuity_work.source_kind and original_source.id = continuity_work.source_id
+          where ${accessGrantSources.kind} = 'work_continuity'
+            and continuity_receipt.receipt_id = ${accessGrantSources.id}
+            and not ${legacySourceCurrentPredicate({ kind: sql`original_source.kind`, id: sql`original_source.id`, legacyVersion: sql`original_source.legacy_entitlement_version` })}
+        )`,
+    })
+    .from(accessGrants)
+    .innerJoin(
+      accessGrantSources,
+      and(
+        eq(accessGrantSources.kind, accessGrants.sourceKind),
+        eq(accessGrantSources.id, accessGrants.sourceId),
+      ),
+    )
+    .leftJoin(
+      entitlements,
+      and(eq(accessGrantSources.kind, 'legacy'), eq(entitlements.id, accessGrantSources.id)),
+    )
+    .leftJoin(
+      profileAllocations,
+      and(
+        eq(profileAllocations.sourceKind, accessGrants.sourceKind),
+        eq(profileAllocations.sourceId, accessGrants.sourceId),
+        eq(profileAllocations.profileId, selection.profileId),
+        eq(profileAllocations.state, 'active'),
+      ),
+    )
+    .where(
+      and(
+        or(
+          ...resourcesCovering(selection.resource).map(
+            (resource) => sql`${accessGrants.resource} = ${JSON.stringify(resource)}::jsonb`,
+          ),
+        ),
+        or(
+          and(
+            eq(accessGrants.beneficiaryKind, 'profile'),
+            eq(accessGrants.beneficiaryId, selection.profileId),
+          ),
+          isNotNull(profileAllocations.id),
+        ),
+        or(
+          eq(accessGrants.sourceVersion, accessGrantSources.version),
+          eq(accessGrantSources.state, 'revoked'),
+        ),
+      ),
+    )
+    .limit(1_001)
+  return rows.map(({ grant, source, allocation, legacy, continuityLegacyCurrent }) => {
+    const legacyCurrent =
+      source.kind !== 'legacy' ||
+      (legacy !== null &&
+        source.legacyEntitlementVersion !== null &&
+        legacy.version === source.legacyEntitlementVersion &&
+        (legacy.status !== 'revoked' || source.state === 'revoked'))
+    const beneficiary =
+      grant.beneficiaryKind === 'profile'
+        ? { kind: 'profile', profileId: grant.beneficiaryId }
+        : grant.beneficiaryKind === 'family'
+          ? { kind: 'family', familyId: grant.beneficiaryId }
+          : { kind: 'institution', institutionId: grant.beneficiaryId }
+    return GrantEvidenceSchema.parse({
+      grant: AccessGrantSchema.parse({
+        id: grant.id,
+        beneficiary,
+        source: { kind: grant.sourceKind, id: grant.sourceId, version: grant.sourceVersion },
+        resource: grant.resource,
+        actions: grant.actions,
+        startsAt: grant.startsAt.toISOString(),
+        endsAt: grant.endsAt?.toISOString() ?? null,
+        policyVersion: grant.policyVersion,
+        status: grant.status,
+      }),
+      source: {
+        kind: source.kind,
+        id: source.id,
+        version: source.version,
+        state: legacyCurrent && continuityLegacyCurrent ? source.state : 'unavailable',
+      },
+      allocation: allocation
+        ? {
+            grantId: grant.id,
+            profileId: allocation.profileId,
+            owner:
+              allocation.beneficiaryKind === 'family'
+                ? { kind: 'family', familyId: allocation.beneficiaryId }
+                : { kind: 'institution', institutionId: allocation.beneficiaryId },
+            version: allocation.version,
+            state: allocation.state,
+            startsAt: allocation.startsAt.toISOString(),
+            endsAt: allocation.endsAt?.toISOString() ?? null,
+          }
+        : null,
+    })
+  })
 }

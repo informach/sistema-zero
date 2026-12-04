@@ -38,23 +38,7 @@ export async function readGuardedProfileDirectoryRows(
       guardianAuthorities,
       eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
     )
-    .where(
-      and(
-        eq(profileGuardians.userId, userId),
-        activeAccountPredicate(),
-        eq(profileGuardians.state, 'active'),
-        eq(profiles.status, 'active'),
-        inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
-        page.after ? gt(profiles.id, page.after) : undefined,
-        profileId ? eq(profiles.id, profileId) : undefined,
-        lte(profileGuardians.startsAt, now),
-        or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-        guardianAuthorityMatchesActivation(),
-        eq(guardianAuthorities.state, 'confirmed'),
-        lte(guardianAuthorities.assessedAt, now),
-        or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
-      ),
-    )
+    .where(guardedProfileDirectoryPredicate(userId, now, page, profileId))
     .orderBy(asc(profiles.id))
     .limit(page.limit + 1)
   return rows.map(({ guardianEndsAt, authorityExpiresAt, ...summary }) => ({
@@ -64,4 +48,28 @@ export async function readGuardedProfileDirectoryRows(
       authorityExpiresAt?.getTime() ?? Infinity,
     ),
   }))
+}
+
+/** Mesmo predicado factual; o chamador mantém a RR e o prazo original. */
+export function guardedProfileDirectoryPredicate(
+  userId: string,
+  now: Date,
+  page: FamilyPageRequest,
+  profileId?: string,
+) {
+  return and(
+    eq(profileGuardians.userId, userId),
+    activeAccountPredicate(),
+    eq(profileGuardians.state, 'active'),
+    eq(profiles.status, 'active'),
+    inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
+    page.after ? gt(profiles.id, page.after) : undefined,
+    profileId ? eq(profiles.id, profileId) : undefined,
+    lte(profileGuardians.startsAt, now),
+    or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+    guardianAuthorityMatchesActivation(),
+    eq(guardianAuthorities.state, 'confirmed'),
+    lte(guardianAuthorities.assessedAt, now),
+    or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+  )
 }

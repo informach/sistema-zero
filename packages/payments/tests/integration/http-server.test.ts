@@ -198,6 +198,9 @@ function buildApp(opts: BuildOpts = {}) {
   // Ofertas já pagas por um e-mail (rota interna do referrals): grava a consulta recebida.
   const paidOfferQueries: PaidOffersQuery[] = []
   const paidOffers: PaidOffersReader = {
+    async hasPaidFamilyBase() {
+      return false
+    },
     async listPaidOfferIds(query) {
       paidOfferQueries.push(query)
       return ['11111111-1111-4111-8111-111111111111']
@@ -2286,7 +2289,10 @@ describe('Rota interna S2S (/payments/internal/payments/:id — leitura p/ o fis
       new Request(url, { headers: { 'x-internal-token': 'tok-interno-de-teste-16' } }),
     )
     expect(ok.status).toBe(200)
-    expect(await ok.json()).toEqual({ offerIds: ['11111111-1111-4111-8111-111111111111'] })
+    expect(await ok.json()).toEqual({
+      offerIds: ['11111111-1111-4111-8111-111111111111'],
+      hasFamilyBase: false,
+    })
     expect(paidOfferQueries).toEqual([
       {
         email: 'ana@example.com',

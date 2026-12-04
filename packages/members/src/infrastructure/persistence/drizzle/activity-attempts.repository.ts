@@ -5,8 +5,23 @@ import type {
 } from '@sistemazero/core/activity-attempts'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { AccessSelection } from '../../../domain/access-rights/access-facts'
+import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
+import type { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
+import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
+import {
+  ActivityAccessDeniedError,
+  ActivityRevisionWithdrawnError,
+} from '../../../domain/activity-library/errors'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import { readAccessGrantEvidence } from './access-rights.repository'
+import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
+import { lockActivityExecution } from './activity-revision-execution-lock'
+import { insertActivityWorkStart } from './activity-work-start'
 import type { Database } from './db'
+import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
   activityAttempts,
@@ -16,6 +31,7 @@ import {
   sharedLearningParticipants,
   sharedLearningSessions,
 } from './schema'
+import { transientSqlFailure } from './transient-sql-failure'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type AttemptRow = typeof activityAttempts.$inferSelect
@@ -178,7 +194,193 @@ const toEvidence = (row: EvidenceRow): EvidenceRecord => ({
  * de estado conferem a versão esperada. Nenhuma chamada externa acontece com a transação aberta.
  */
 export class DrizzleActivityAttemptRepository {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  private readonly budgets = new WeakMap<Tx | Database, () => Promise<void>>()
+  private async beforeSql(tx: Tx | Database) {
+    await this.budgets.get(tx)?.()
+  }
+
+  async inLearnerOperation<T extends Record<string, unknown>>(
+    learner: CurrentActivityLearner,
+    library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
+    target: Readonly<{ revisionId: string; requireCurrent: boolean; attemptId?: string }>,
+    operation: Readonly<{
+      actorId: string
+      operationId: string
+      kind: string
+      requestHash: string
+    }>,
+    now: Date,
+    work: (tx: Tx) => Promise<T>,
+  ) {
+    if (operation.actorId !== learner.profileId) throw attemptErrors.notFound()
+    return this.inLearnerTransaction(learner, async (tx, beforeSql) => {
+      const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
+      if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
+      if (target.requireCurrent && (!pinned.revision.current || pinned.revision.withdrawal))
+        throw new ActivityAccessDeniedError()
+      if (target.attemptId) {
+        const attempt = await this.findAttempt(target.attemptId, tx)
+        if (
+          !attempt ||
+          attempt.profileId !== learner.profileId ||
+          attempt.revisionId !== target.revisionId
+        )
+          throw attemptErrors.notFound()
+        if (attempt.sharedSessionId) await this.lockSession(tx, attempt.sharedSessionId)
+        await this.lockAttempt(tx, attempt.id)
+      }
+      return this.operationInTransaction(tx, operation, now, work)
+    })
+  }
+
+  private inLearnerTransaction<T>(
+    learner: CurrentActivityLearner,
+    work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,
+  ) {
+    learner.assertCurrent()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageWrite(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, _at, budget) => {
+          const beforeSql = async () => {
+            learner.assertCurrent()
+            await budget(learner.validUntil)
+            learner.assertCurrent()
+          }
+          this.budgets.set(tx, beforeSql)
+          try {
+            const result = await work(tx, beforeSql)
+            await beforeSql()
+            return result
+          } finally {
+            this.budgets.delete(tx)
+          }
+        },
+      ),
+    )
+  }
+
+  /** System protection is still scoped to the real Study owner and original deadline. */
+  blockWithdrawnAttempt(
+    learner: CurrentActivityLearner,
+    library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
+    attempt: AttemptRecord,
+    now: Date,
+  ) {
+    return this.inLearnerTransaction(learner, async (tx, beforeSql) => {
+      const pinned = await lockActivityExecution(tx, library, attempt.revisionId, beforeSql)
+      if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
+      if (pinned.revision.withdrawal?.blocksExecution) {
+        await beforeSql()
+        await tx
+          .update(activityAttempts)
+          .set({
+            state: 'blocked_by_policy',
+            closedReason: 'revision_withdrawn',
+            version: sql`${activityAttempts.version} + 1`,
+            updatedAt: now,
+          })
+          .where(
+            and(
+              eq(activityAttempts.id, attempt.id),
+              eq(activityAttempts.profileId, learner.profileId),
+              inArray(activityAttempts.state, [...OPEN_STATES]),
+            ),
+          )
+      }
+    })
+  }
+
+  async workStartEvidence(learner: CurrentActivityLearner, selection: AccessSelection) {
+    learner.assertCurrent()
+    if (
+      selection.profileId !== learner.profileId ||
+      selection.resource.kind !== 'activity_library' ||
+      selection.action !== 'start'
+    )
+      throw attemptErrors.operation()
+    return withPrivateLearningStorage(() =>
+      withLearningStorageRead(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, budget) => {
+          const beforeSql = async () => {
+            learner.assertCurrent()
+            await budget(learner.validUntil)
+            learner.assertCurrent()
+          }
+          const facts = await readAccessGrantEvidence(tx, selection, beforeSql)
+          learner.assertCurrent()
+          return facts
+        },
+      ),
+    )
+  }
+
+  async insertOriginalWorkStart(tx: Tx, original: OriginalWorkStart, profileId: string) {
+    const budget = this.budgets.get(tx)
+    if (!budget) throw attemptErrors.operation()
+    await insertActivityWorkStart(tx, original, profileId, budget)
+  }
+
+  /** Guardian purpose and coverage remain adult capabilities; no synthetic learner context. */
+  async inGuardianOperation<T extends Record<string, unknown>>(
+    guardian: CurrentActivityGuardian,
+    library: Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>,
+    target: Readonly<{ revisionId: string; profileIds: readonly string[] }>,
+    operation: Readonly<{
+      actorId: string
+      operationId: string
+      kind: 'shared.create' | 'shared.withdraw'
+      requestHash: string
+    }>,
+    now: Date,
+    work: (tx: Tx) => Promise<T>,
+  ) {
+    guardian.assertProfiles(target.profileIds)
+    if (operation.actorId !== guardian.actor.userId) throw attemptErrors.sharedNotFound()
+    return withPrivateLearningStorage(() =>
+      this.db
+        .transaction(async (tx) => {
+          const beforeSql = async () => {
+            const remaining = Math.max(
+              1,
+              Math.ceil(Date.parse(guardian.validUntil) - guardian.assertCurrent()),
+            )
+            await tx.execute(sql`select set_config('statement_timeout', ${`${remaining}ms`}, true),
+          set_config('lock_timeout', ${`${remaining}ms`}, true)`)
+            guardian.assertCurrent()
+          }
+          this.budgets.set(tx, beforeSql)
+          try {
+            const pinned = await lockActivityExecution(tx, library, target.revisionId, beforeSql)
+            if (operation.kind === 'shared.create') {
+              if (pinned.revision.withdrawal?.blocksExecution)
+                throw new ActivityRevisionWithdrawnError()
+              if (!pinned.revision.current || pinned.revision.withdrawal)
+                throw new ActivityAccessDeniedError()
+            }
+            const result = await this.operationInTransaction(tx, operation, now, work)
+            await beforeSql()
+            return result
+          } finally {
+            this.budgets.delete(tx)
+          }
+        })
+        .catch((cause: unknown) => {
+          if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+          throw cause
+        }),
+    )
+  }
 
   async inOperation<T extends Record<string, unknown>>(
     operation: Readonly<{
@@ -190,46 +392,62 @@ export class DrizzleActivityAttemptRepository {
     now: Date,
     work: (tx: Tx) => Promise<T>,
   ): Promise<Readonly<{ response: Record<string, unknown>; replayed: boolean }>> {
-    return this.db.transaction(async (tx) => {
-      const [claimed] = await tx
-        .insert(activityAttemptOperations)
-        .values({ ...operation, response: {}, createdAt: now })
-        .onConflictDoNothing()
-        .returning({ operationId: activityAttemptOperations.operationId })
-      if (!claimed) {
-        const [existing] = await tx
-          .select()
-          .from(activityAttemptOperations)
-          .where(
-            and(
-              eq(activityAttemptOperations.actorId, operation.actorId),
-              eq(activityAttemptOperations.operationId, operation.operationId),
-            ),
-          )
-          .limit(1)
-        if (
-          !existing ||
-          existing.kind !== operation.kind ||
-          existing.requestHash !== operation.requestHash
-        )
-          throw attemptErrors.operation()
-        return { response: existing.response, replayed: true }
-      }
-      const response = await work(tx)
-      await tx
-        .update(activityAttemptOperations)
-        .set({ response })
+    return this.db.transaction((tx) => this.operationInTransaction(tx, operation, now, work))
+  }
+
+  private async operationInTransaction<T extends Record<string, unknown>>(
+    tx: Tx,
+    operation: Readonly<{
+      actorId: string
+      operationId: string
+      kind: string
+      requestHash: string
+    }>,
+    now: Date,
+    work: (tx: Tx) => Promise<T>,
+  ): Promise<Readonly<{ response: Record<string, unknown>; replayed: boolean }>> {
+    await this.beforeSql(tx)
+    const [claimed] = await tx
+      .insert(activityAttemptOperations)
+      .values({ ...operation, response: {}, createdAt: now })
+      .onConflictDoNothing()
+      .returning({ operationId: activityAttemptOperations.operationId })
+    if (!claimed) {
+      await this.beforeSql(tx)
+      const [existing] = await tx
+        .select()
+        .from(activityAttemptOperations)
         .where(
           and(
             eq(activityAttemptOperations.actorId, operation.actorId),
             eq(activityAttemptOperations.operationId, operation.operationId),
           ),
         )
-      return { response, replayed: false }
-    })
+        .limit(1)
+      if (
+        !existing ||
+        existing.kind !== operation.kind ||
+        existing.requestHash !== operation.requestHash
+      )
+        throw attemptErrors.operation()
+      return { response: existing.response, replayed: true }
+    }
+    const response = await work(tx)
+    await this.beforeSql(tx)
+    await tx
+      .update(activityAttemptOperations)
+      .set({ response })
+      .where(
+        and(
+          eq(activityAttemptOperations.actorId, operation.actorId),
+          eq(activityAttemptOperations.operationId, operation.operationId),
+        ),
+      )
+    return { response, replayed: false }
   }
 
   async findAttempt(id: string, tx: Tx | Database = this.db): Promise<AttemptRecord | null> {
+    await this.beforeSql(tx)
     const [row] = await tx
       .select()
       .from(activityAttempts)
@@ -243,6 +461,7 @@ export class DrizzleActivityAttemptRepository {
     activityId: string,
     tx: Tx | Database = this.db,
   ): Promise<AttemptRecord | null> {
+    await this.beforeSql(tx)
     const [row] = await tx
       .select()
       .from(activityAttempts)
@@ -270,6 +489,7 @@ export class DrizzleActivityAttemptRepository {
 
   /** Insere a tentativa; corrida com outra aberta (índice único) devolve `null`, nunca 500. */
   async insertAttempt(tx: Tx, attempt: NewAttempt): Promise<AttemptRecord | null> {
+    await this.beforeSql(tx)
     const [row] = await tx
       .insert(activityAttempts)
       .values({
@@ -297,6 +517,7 @@ export class DrizzleActivityAttemptRepository {
     set: Partial<Pick<AttemptRow, 'state' | 'completedAt' | 'completionMode' | 'closedReason'>>,
     now: Date,
   ): Promise<AttemptRecord> {
+    await this.beforeSql(tx)
     const [row] = await tx
       .update(activityAttempts)
       .set({ ...set, version: sql`${activityAttempts.version} + 1`, updatedAt: now })
@@ -317,6 +538,7 @@ export class DrizzleActivityAttemptRepository {
 
   /** A tentativa já tem sucessora? (recomeçar só a partir da mais recente da linhagem) */
   async hasSuccessor(tx: Tx, id: string) {
+    await this.beforeSql(tx)
     const [row] = await tx
       .select({ id: activityAttempts.id })
       .from(activityAttempts)
@@ -340,6 +562,7 @@ export class DrizzleActivityAttemptRepository {
 
   /** Criança retirada da dupla pelo responsável: a tentativa dela para, preservada. */
   async abandonForWithdrawal(tx: Tx, id: string, now: Date) {
+    await this.beforeSql(tx)
     await tx
       .update(activityAttempts)
       .set({
@@ -353,6 +576,7 @@ export class DrizzleActivityAttemptRepository {
 
   /** Marca trabalho sem mexer na versão (salvar e declarar não disputam com as abas). */
   async touchWorking(tx: Tx, id: string, now: Date) {
+    await this.beforeSql(tx)
     const [row] = await tx
       .update(activityAttempts)
       .set({
@@ -376,6 +600,7 @@ export class DrizzleActivityAttemptRepository {
         ? attemptProjectRevisions.attemptId
         : attemptProjectRevisions.sharedSessionId
     const ownerId = ownerIdOf(owner)
+    await this.beforeSql(tx)
     const latest = await tx
       .selectDistinctOn([attemptProjectRevisions.stepId])
       .from(attemptProjectRevisions)
@@ -383,6 +608,7 @@ export class DrizzleActivityAttemptRepository {
       .orderBy(asc(attemptProjectRevisions.stepId), desc(attemptProjectRevisions.revision))
     const ownerFilter =
       owner.kind === 'attempt' ? sql`attempt_id = ${ownerId}` : sql`shared_session_id = ${ownerId}`
+    await this.beforeSql(tx)
     const authored = await tx.execute<{
       step_id: string
       writer_profile_id: string
@@ -435,6 +661,7 @@ export class DrizzleActivityAttemptRepository {
       owner.kind === 'attempt'
         ? attemptProjectRevisions.attemptId
         : attemptProjectRevisions.sharedSessionId
+    await this.beforeSql(tx)
     const [latest] = await tx
       .select()
       .from(attemptProjectRevisions)
@@ -444,6 +671,7 @@ export class DrizzleActivityAttemptRepository {
     if ((latest?.revision ?? 0) !== input.expectedRevision) throw attemptErrors.projectConflict()
     // Mesmo conteúdo da revisão mais recente: nada muda e ninguém ganha uma contribuição.
     if (latest && latest.sha256 === input.sha256) return toRevision(latest)
+    await this.beforeSql(tx)
     const [row] = await tx
       .insert(attemptProjectRevisions)
       .values({
@@ -467,6 +695,7 @@ export class DrizzleActivityAttemptRepository {
 
   async evidence(attemptIds: readonly string[], tx: Tx | Database = this.db) {
     if (!attemptIds.length) return []
+    await this.beforeSql(tx)
     const rows = await tx
       .select()
       .from(participationEvidence)
@@ -478,6 +707,7 @@ export class DrizzleActivityAttemptRepository {
 
   async insertEvidence(tx: Tx, rows: readonly NewEvidence[], now: Date) {
     if (!rows.length) return
+    await this.beforeSql(tx)
     await tx
       .insert(participationEvidence)
       .values(rows.map((row) => ({ ...row, recordedAt: now })))
@@ -492,6 +722,7 @@ export class DrizzleActivityAttemptRepository {
       Readonly<{ operationId: string; requestHash: string }>,
     participants: readonly Readonly<{ profileId: string; authorizationVersion: number }>[],
   ) {
+    await this.beforeSql(tx)
     await tx.insert(sharedLearningSessions).values({
       ...session,
       state: 'open',
@@ -499,6 +730,7 @@ export class DrizzleActivityAttemptRepository {
       version: 1,
       updatedAt: session.createdAt,
     })
+    await this.beforeSql(tx)
     await tx.insert(sharedLearningParticipants).values(
       participants.map((participant, position) => ({
         sessionId: session.id,
@@ -515,12 +747,14 @@ export class DrizzleActivityAttemptRepository {
     id: string,
     tx: Tx | Database = this.db,
   ): Promise<SharedSessionRecord | null> {
+    await this.beforeSql(tx)
     const [session] = await tx
       .select()
       .from(sharedLearningSessions)
       .where(eq(sharedLearningSessions.id, id))
       .limit(1)
     if (!session) return null
+    await this.beforeSql(tx)
     const participants = await tx
       .select()
       .from(sharedLearningParticipants)
@@ -577,6 +811,7 @@ export class DrizzleActivityAttemptRepository {
     attemptId: string,
     now: Date,
   ) {
+    await this.beforeSql(tx)
     const [row] = await tx
       .update(sharedLearningParticipants)
       .set({ status: 'active', attemptId, joinedAt: now })
@@ -592,6 +827,7 @@ export class DrizzleActivityAttemptRepository {
   }
 
   async setOperator(tx: Tx, sessionId: string, profileId: string, now: Date) {
+    await this.beforeSql(tx)
     await tx
       .update(sharedLearningSessions)
       .set({ operatorProfileId: profileId, updatedAt: now })
@@ -607,6 +843,7 @@ export class DrizzleActivityAttemptRepository {
     expectedVersion: number,
     now: Date,
   ) {
+    await this.beforeSql(tx)
     const [session] = await tx
       .update(sharedLearningSessions)
       .set({ version: sql`${sharedLearningSessions.version} + 1`, updatedAt: now })
@@ -624,6 +861,7 @@ export class DrizzleActivityAttemptRepository {
       if (current.state !== 'open') throw attemptErrors.sharedClosed()
       throw attemptErrors.version()
     }
+    await this.beforeSql(tx)
     const [participant] = await tx
       .update(sharedLearningParticipants)
       .set({ status: 'withdrawn', withdrawnAt: now })
@@ -657,6 +895,7 @@ export class DrizzleActivityAttemptRepository {
 
   /** A primeira criança fixa a família; a segunda precisa ser da mesma. */
   async fixSessionFamily(tx: Tx, sessionId: string, familyId: string) {
+    await this.beforeSql(tx)
     await tx
       .update(sharedLearningSessions)
       .set({ familyId })
@@ -666,6 +905,7 @@ export class DrizzleActivityAttemptRepository {
           sql`${sharedLearningSessions.familyId} is null`,
         ),
       )
+    await this.beforeSql(tx)
     const [row] = await tx
       .select({ familyId: sharedLearningSessions.familyId })
       .from(sharedLearningSessions)
@@ -676,9 +916,11 @@ export class DrizzleActivityAttemptRepository {
 
   /** Serializa salvar e concluir da mesma tentativa (ou da mesma dupla) numa transação curta. */
   async lockAttempt(tx: Tx, id: string) {
+    await this.beforeSql(tx)
     await tx.execute(sql`select 1 from members.activity_attempts where id = ${id} for update`)
   }
   async lockSession(tx: Tx, id: string) {
+    await this.beforeSql(tx)
     await tx.execute(
       sql`select 1 from members.shared_learning_sessions where id = ${id} for update`,
     )

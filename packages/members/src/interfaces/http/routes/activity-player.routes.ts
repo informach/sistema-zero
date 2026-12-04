@@ -1,5 +1,6 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
 import type {
   ActivityAttemptService,
@@ -29,7 +30,13 @@ const Body = t.Unknown()
 const Sha = t.String({ pattern: '^[0-9a-f]{64}$' })
 
 function learnerInput(headers: Headers, subject: LearnerSubjectFactory): ActivityLearnerInput {
-  return { subject: subject(headers), actor: { userId: resolveUserId(headers) } }
+  return {
+    subject: subject(headers),
+    actor: {
+      userId: resolveUserId(headers),
+      sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
+    },
+  }
 }
 
 /** Dois perfis para as opções da dupla: `?profileIds=a,b`. */
@@ -78,6 +85,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
           )
           if (revision.activityId !== params.activityId)
             throw new ValidationError('Atividade e versão não combinam.')
+          who.assertCurrent()
           return revision
         },
         {
@@ -199,7 +207,12 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       )
       .post(
         '/members/parents/shared-learning-sessions',
-        ({ headers, body }) => deps.shared.create(resolveParentActor(headers), body),
+        ({ headers, body }) =>
+          deps.shared.create(
+            resolveParentActor(headers),
+            body,
+            headers['x-auth-session-expires-at'],
+          ),
         { body: Body },
       )
       .post(
@@ -210,6 +223,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             params.sessionId,
             params.profileId,
             body,
+            headers['x-auth-session-expires-at'],
           ),
         { params: t.Object({ sessionId: Uuid, profileId: Uuid }), body: Body },
       )

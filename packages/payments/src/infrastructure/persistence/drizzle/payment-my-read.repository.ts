@@ -1,3 +1,4 @@
+import { FAMILY_BONUS_BASIS_KEYS, readFamilyBonusBasis } from '@sistemazero/core/referrals'
 import { and, count, desc, eq, lt, ne, sql } from 'drizzle-orm'
 import { PaymentAggregate } from '../../../domain/payment/payment.aggregate'
 import {
@@ -36,8 +37,30 @@ export class DrizzlePaymentMyReadRepository implements PaymentMyReadRepository, 
           query.excludePaymentId ? ne(payments.id, query.excludePaymentId) : undefined,
         ),
       )
-      .limit(PAID_OFFERS_LIMIT)
+      .limit(PAID_OFFERS_LIMIT + 1)
+    if (rows.length > PAID_OFFERS_LIMIT) throw new Error('Paid offer history exceeds read budget')
     return rows.flatMap((row) => (row.offerId ? [row.offerId] : []))
+  }
+
+  async hasPaidFamilyBase(query: PaidOffersQuery): Promise<boolean> {
+    const rows = await this.db
+      .select({ metadata: payments.metadata })
+      .from(payments)
+      .where(
+        and(
+          emailMatches(query.email),
+          eq(payments.status, 'PAID'),
+          lt(payments.paidAt, query.before),
+          sql`${payments.metadata} ? ${FAMILY_BONUS_BASIS_KEYS.offerId}`,
+          query.excludePaymentId ? ne(payments.id, query.excludePaymentId) : undefined,
+        ),
+      )
+      .limit(1)
+    const row = rows[0]
+    if (!row) return false
+    // Uma origem familiar malformada não prova que nunca houve base: a entrega deve voltar.
+    if (!readFamilyBonusBasis(row.metadata ?? {})) throw new Error('Invalid family payment history')
+    return true
   }
 
   async listByEmail(

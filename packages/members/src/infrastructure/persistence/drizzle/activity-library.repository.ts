@@ -1164,8 +1164,13 @@ export class DrizzleActivityLibraryRepository {
     return rows.map((row) => ({ ...row, publishedAt: iso(row.publishedAt) }))
   }
 
-  async pinnedRevision(revisionId: string): Promise<PinnedActivityRevision | null> {
-    const [row] = await this.db
+  async pinnedRevision(
+    revisionId: string,
+    executor: Database | Transaction = this.db,
+    beforeSql: () => Promise<void> = async () => {},
+  ): Promise<PinnedActivityRevision | null> {
+    await beforeSql()
+    const [row] = await executor
       .select({
         revision: activityRevisions,
         withdrawal: activityRevisionWithdrawals,

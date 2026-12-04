@@ -296,3 +296,22 @@ export function readCourseCreditRefundAcknowledgment(
     acknowledgedAt: value.acknowledgedAt,
   }
 }
+
+/** Uma operação e um id de reserva continuam únicos quando o recibo vira histórico. */
+export function readCourseCreditClaims(
+  metadata: Readonly<Record<string, unknown>>,
+): CourseCreditClaim[] {
+  const current = readCourseCreditClaim(metadata.courseCredit)
+  const claims = [
+    ...readCourseCreditHistory(metadata.courseCreditHistory),
+    ...(current ? [current] : []),
+  ]
+  if (
+    new Set(claims.map((claim) => claim.id.toLowerCase())).size !== claims.length ||
+    new Set(
+      claims.map((claim) => JSON.stringify([claim.consumerId, claim.operationId.toLowerCase()])),
+    ).size !== claims.length
+  )
+    throw new ValidationError('Chaves históricas do crédito do curso são ambíguas')
+  return claims
+}

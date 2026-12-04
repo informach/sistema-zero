@@ -373,11 +373,13 @@ export class RecordConversionService {
     }
     let offerIds: string[]
     try {
-      offerIds = await this.payments.listPaidOfferIds({
+      const history = await this.payments.readPaidHistory({
         email: input.email,
         before: input.paidAt,
         excludePaymentId: input.paymentId,
       })
+      if (history.hasFamilyBase) return { kind: 'ok', found: true }
+      offerIds = history.offerIds
     } catch (error) {
       return { kind: 'retryable', reason: `histórico de compras indisponível: ${msg(error)}` }
     }

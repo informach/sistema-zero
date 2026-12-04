@@ -2,6 +2,7 @@ import type {
   GuardianCoverageRequest,
   GuardianCoverageResponse,
 } from '@sistemazero/core/access-rights'
+import { GuardianCoverageResponseSchema } from '@sistemazero/core/access-rights'
 import {
   AttemptVersionCommandSchema,
   CreateSharedSessionCommandSchema,
@@ -12,6 +13,7 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
 import type { Logger } from '@sistemazero/core/logging'
+import { CurrentActivityGuardian } from '../../domain/activity-attempts/activity-guardian-context'
 import {
   attemptErrors,
   attemptIdFor,
@@ -37,13 +39,15 @@ import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 
 type Repository = Pick<
   DrizzleActivityAttemptRepository,
-  | 'inOperation'
+  | 'inGuardianOperation'
+  | 'inLearnerOperation'
   | 'insertSharedSession'
   | 'findSharedSession'
   | 'sharedSessionsOf'
   | 'sharedSessionsForProfile'
   | 'fixSessionFamily'
   | 'insertAttempt'
+  | 'insertOriginalWorkStart'
   | 'activateParticipant'
   | 'withdrawParticipant'
   | 'abandonForWithdrawal'
@@ -55,7 +59,7 @@ type Library = Pick<
 >
 type Attempts = Pick<
   ActivityAttemptService,
-  'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'recordStart' | 'view'
+  'learner' | 'allowed' | 'startable' | 'continuable' | 'policy' | 'prepareStart' | 'view'
 >
 
 const MAX_OPTION_LIBRARIES = 24
@@ -92,7 +96,11 @@ export class SharedLearningService {
 
   // ── Responsável ──────────────────────────────────────────────────────────────────────────
 
-  private async organize(actor: ParentProfileActor, profileIds: readonly string[]) {
+  private async organize(
+    actor: ParentProfileActor,
+    profileIds: readonly string[],
+    current?: CurrentActivityGuardian,
+  ) {
     const versions = new Map<string, number>()
     for (const profileId of profileIds) {
       const authorized = await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
@@ -100,6 +108,7 @@ export class SharedLearningService {
         profileId,
         permission: 'organize_activities',
       })
+      current?.admit(authorized)
       versions.set(profileId, authorized.authorizationVersion)
     }
     return versions
@@ -110,13 +119,28 @@ export class SharedLearningService {
     actor: ParentProfileActor,
     profileIds: readonly string[],
     libraryId: string,
+    current?: CurrentActivityGuardian,
   ) {
-    const response = await this.deps.coverage.coverage({
-      actor,
-      profileIds: [...profileIds],
-      resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
-      action: 'start',
-    })
+    const parsed = GuardianCoverageResponseSchema.safeParse(
+      await this.deps.coverage.coverage({
+        actor,
+        profileIds: [...profileIds],
+        resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+        action: 'start',
+      }),
+    )
+    if (!parsed.success) throw new ParentAuthorityUnavailableError()
+    const response = parsed.data
+    current?.assertCurrent()
+    if (
+      response.profiles.length !== profileIds.length ||
+      new Set(response.profiles.map((item) => item.profileId)).size !== profileIds.length ||
+      response.profiles.some((item) => !profileIds.includes(item.profileId))
+    )
+      throw new ParentAuthorityUnavailableError()
+    for (const profile of response.profiles)
+      if (profile.state === 'covered' && profile.validUntil !== null)
+        current?.shorten(profile.validUntil)
     if (response.profiles.some((profile) => profile.state === 'unavailable'))
       throw new ParentAuthorityUnavailableError()
     return (
@@ -161,19 +185,28 @@ export class SharedLearningService {
     return options
   }
 
-  async create(actor: ParentProfileActor, raw: unknown): Promise<SharedLearningSessionView> {
+  async create(
+    actor: ParentProfileActor,
+    raw: unknown,
+    sessionExpiresAt?: string,
+  ): Promise<SharedLearningSessionView> {
     const parsed = CreateSharedSessionCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Escolha a atividade e duas crianças.')
     const command = parsed.data
-    const versions = await this.organize(actor, command.profileIds)
+    const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
+    actor = current.actor
+    const versions = await this.organize(actor, command.profileIds, current)
     const pinned = await this.deps.attempts.startable(command.revisionId, command.variantId)
-    if (!(await this.coveredForBoth(actor, command.profileIds, pinned.revision.libraryId)))
+    if (!(await this.coveredForBoth(actor, command.profileIds, pinned.revision.libraryId, current)))
       throw new ActivityAccessDeniedError(
         'A biblioteca desta atividade não está liberada para as duas crianças.',
       )
     const now = this.deps.clock()
     const id = sharedSessionIdFor(actor.userId, command.operationId)
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inGuardianOperation(
+      current,
+      this.deps.library,
+      { revisionId: pinned.revision.id, profileIds: command.profileIds },
       {
         actorId: actor.userId,
         operationId: command.operationId,
@@ -204,7 +237,9 @@ export class SharedLearningService {
         return { sessionId: id }
       },
     )
-    return this.toView(await this.mustFind(id))
+    const view = await this.toView(await this.mustFind(id))
+    current.assertCurrent()
+    return view
   }
 
   async listForGuardian(actor: ParentProfileActor, profileId: string) {
@@ -218,16 +253,27 @@ export class SharedLearningService {
   }
 
   /** Retira uma criança da dupla; a tentativa dela fica preservada como encerrada. */
-  async withdraw(actor: ParentProfileActor, sessionId: string, profileId: string, raw: unknown) {
+  async withdraw(
+    actor: ParentProfileActor,
+    sessionId: string,
+    profileId: string,
+    raw: unknown,
+    sessionExpiresAt?: string,
+  ) {
     const parsed = AttemptVersionCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Informe a versão da dupla.')
     const command = parsed.data
-    await this.organize(actor, [profileId])
+    const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
+    actor = current.actor
+    await this.organize(actor, [profileId], current)
     const session = await this.mustFind(sessionId)
     if (!session.participants.some((participant) => participant.profileId === profileId))
       throw attemptErrors.sharedNotFound()
     const now = this.deps.clock()
-    await this.deps.repository.inOperation(
+    await this.deps.repository.inGuardianOperation(
+      current,
+      this.deps.library,
+      { revisionId: session.revisionId, profileIds: [profileId] },
       {
         actorId: actor.userId,
         operationId: command.operationId,
@@ -248,7 +294,9 @@ export class SharedLearningService {
         return { sessionId }
       },
     )
-    return this.toView(await this.mustFind(sessionId))
+    const view = await this.toView(await this.mustFind(sessionId))
+    current.assertCurrent()
+    return view
   }
 
   // ── Criança ──────────────────────────────────────────────────────────────────────────────
@@ -256,7 +304,9 @@ export class SharedLearningService {
   async mine(input: ActivityLearnerInput) {
     const learner = await this.deps.attempts.learner(input)
     const sessions = await this.deps.repository.sharedSessionsOf(learner.profileId)
-    return Promise.all(sessions.map((session) => this.toView(session)))
+    const views = await Promise.all(sessions.map((session) => this.toView(session)))
+    learner.assertCurrent()
+    return views
   }
 
   /** A criança entra com a própria sessão de estudo e a própria licença; ganha a tentativa dela. */
@@ -274,7 +324,7 @@ export class SharedLearningService {
     const familyId = learner.familyId
     if (me.attemptId) {
       await this.deps.attempts.allowed(learner, session.libraryId, 'read', me.attemptId)
-      return this.deps.attempts.view(await this.mustAttempt(me.attemptId))
+      return this.deps.attempts.view(learner, await this.mustAttempt(me.attemptId))
     }
     // A dupla fixou a revisão na criação: nova publicação não impede a segunda criança de entrar.
     const pinned = await this.deps.attempts.continuable(session.revisionId, session.variantId)
@@ -282,9 +332,18 @@ export class SharedLearningService {
     if (!decision.sourceGrantIds.includes(command.libraryLicenseId))
       throw new ActivityAccessDeniedError()
     const policy = this.deps.attempts.policy(pinned, session.variantId)
-    const now = this.deps.clock()
     const attemptId = attemptIdFor(learner.profileId, command.operationId)
-    await this.deps.repository.inOperation(
+    const originalStart = await this.deps.attempts.prepareStart(
+      learner,
+      session.libraryId,
+      attemptId,
+      decision,
+    )
+    const now = originalStart.startedAt
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: session.revisionId, requireCurrent: false },
       {
         actorId: learner.profileId,
         operationId: command.operationId,
@@ -315,6 +374,7 @@ export class SharedLearningService {
           startedAt: now,
         })
         if (!inserted) throw attemptErrors.version()
+        await this.deps.repository.insertOriginalWorkStart(tx, originalStart, learner.profileId)
         await this.deps.repository.activateParticipant(
           tx,
           sessionId,
@@ -325,8 +385,7 @@ export class SharedLearningService {
         return { attemptId }
       },
     )
-    await this.deps.attempts.recordStart(learner, session.libraryId, attemptId)
-    return this.deps.attempts.view(await this.mustAttempt(attemptId))
+    return this.deps.attempts.view(learner, await this.mustAttempt(attemptId))
   }
 
   // ── Apoio ────────────────────────────────────────────────────────────────────────────────

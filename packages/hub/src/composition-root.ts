@@ -39,7 +39,7 @@ import {
 } from './infrastructure/config/env'
 import { createAdultPublicIdentityHttpGateway } from './infrastructure/gateways/adult-public-identity-http.gateway'
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
-import { createFamilyShowcaseRosterHttpGateway } from './infrastructure/gateways/family-showcase-roster-http.gateway'
+import { createFamilyShowcaseRosterV2HttpGateway } from './infrastructure/gateways/family-showcase-roster-v2-http.gateway'
 import { createHubAccessHttpGateway } from './infrastructure/gateways/hub-access-http.gateway'
 import { createHubActorIdentityHttpGateway } from './infrastructure/gateways/hub-actor-identity-http.gateway'
 import { createHubModerationTargetHttpGateway } from './infrastructure/gateways/hub-moderation-target-http.gateway'
@@ -192,7 +192,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const familyShowcase = new FamilyShowcaseService({
     roster:
       env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
-        ? createFamilyShowcaseRosterHttpGateway({
+        ? createFamilyShowcaseRosterV2HttpGateway({
             baseUrl: env.AUTH_BASE_URL,
             internalToken: env.AUTH_INTERNAL_TOKEN,
             timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,

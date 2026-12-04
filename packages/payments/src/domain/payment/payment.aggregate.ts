@@ -25,6 +25,7 @@ import {
   CourseCreditSourceBusyError,
   type CourseCreditTarget,
   readCourseCreditClaim,
+  readCourseCreditClaims,
   readCourseCreditHistory,
   readCourseCreditRefundAcknowledgment,
   readCourseCreditTargets,
@@ -267,11 +268,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
         claim.sourcePeriod.endsAt !== snapshot.cycleAccess.period.endsAt
       )
         throw new ValidationError('Fonte financeira da reserva de crédito foi alterada')
-    const courseCredit = readCourseCreditClaim(snapshot.metadata.courseCredit)
-    for (const claim of [
-      ...readCourseCreditHistory(snapshot.metadata.courseCreditHistory),
-      ...(courseCredit ? [courseCredit] : []),
-    ])
+    for (const claim of readCourseCreditClaims(snapshot.metadata))
       if (
         claim.sourcePaymentId !== snapshot.id ||
         claim.consumerId !== snapshot.consumerId ||
@@ -863,6 +860,27 @@ export class PaymentAggregate extends AggregateRoot<string> {
     return readCourseCreditClaim(this.state.metadata.courseCredit)
   }
 
+  get courseCreditClaims(): readonly CourseCreditClaim[] {
+    return readCourseCreditClaims(this.state.metadata)
+  }
+
+  courseCreditById(claimId: string): CourseCreditClaim | null {
+    return (
+      this.courseCreditClaims.find((claim) => claim.id.toLowerCase() === claimId.toLowerCase()) ??
+      null
+    )
+  }
+
+  courseCreditByOperation(consumerId: string, operationId: string): CourseCreditClaim | null {
+    return (
+      this.courseCreditClaims.find(
+        (claim) =>
+          claim.consumerId === consumerId &&
+          claim.operationId.toLowerCase() === operationId.toLowerCase(),
+      ) ?? null
+    )
+  }
+
   /**
    * Reserva o crédito do curso para um pedido da família. O pagamento confere o que é dele
    * (liquidado, sem estorno, avulso, titular identificado, valor até o pago); prazo do curso,
@@ -879,17 +897,19 @@ export class PaymentAggregate extends AggregateRoot<string> {
     },
     now: Date,
   ): { claim: CourseCreditClaim; created: boolean } {
+    const replay = this.courseCreditByOperation(input.consumerId, input.operationId)
+    if (replay) {
+      if (
+        replay.orderId !== input.orderId ||
+        replay.familyId !== input.familyId ||
+        replay.buyerAccountId !== input.buyerAccountId ||
+        replay.amountInCents !== String(input.amountCents)
+      )
+        throw new CourseCreditConflictError('Esta operação já foi usada com outro pedido.')
+      return { claim: replay, created: false }
+    }
     const prior = this.courseCredit
     if (prior && prior.state !== 'RELEASED') {
-      if (
-        prior.operationId === input.operationId &&
-        prior.consumerId === input.consumerId &&
-        prior.orderId === input.orderId &&
-        prior.familyId === input.familyId &&
-        prior.buyerAccountId === input.buyerAccountId &&
-        prior.amountInCents === String(input.amountCents)
-      )
-        return { claim: prior, created: false }
       throw new CourseCreditSourceBusyError()
     }
     const plan = this.planChangeCredit
@@ -959,7 +979,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     targets: readonly CourseCreditTarget[],
     now: Date,
   ): { claim: CourseCreditClaim; changed: boolean } {
-    const claim = this.courseCredit
+    const claim = this.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     const fixed = readCourseCreditTargets(targets)
     if (fixed.length === 0)
@@ -999,7 +1019,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     proof: { zeroCharge: true } | { targetPaymentIds: readonly string[] },
     now: Date,
   ): { claim: CourseCreditClaim; changed: boolean } {
-    const claim = this.courseCredit
+    const claim = this.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     if (claim.state === 'APPLIED') return { claim, changed: false }
     const zero = 'zeroCharge' in proof
@@ -1030,7 +1050,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     reason: 'BEFORE_TARGET_EXECUTION' | 'TARGETS_UNPAID',
     now: Date,
   ): { claim: CourseCreditClaim; changed: boolean } {
-    const claim = this.courseCredit
+    const claim = this.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     if (claim.state === 'RELEASED') return { claim, changed: false }
     if (

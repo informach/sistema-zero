@@ -364,7 +364,8 @@ test('a etapa nas listas: posição em lote e identidades públicas com a foto e
     identities: [
       {
         userId: other,
-        displayName: 'Rita',
+        // Sem fonte Auth de apelidos, o nome legado privado nunca vira identidade pública.
+        nickname: null,
         photoUrl: 'https://cdn.exemplo/rita.png',
         journey: { position: 2, total: 3, title: 'Construtor(a)' },
       },

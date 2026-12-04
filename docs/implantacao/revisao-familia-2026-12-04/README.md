@@ -71,3 +71,9 @@ registrados e conferidos antes da integração final.
 
 Sem produção, cobrança, envio real de mensagens ou consulta a dados de clientes nesta revisão.
 Dados sintéticos e bancos locais descartáveis não representam aceite de fornecedores externos.
+
+Composição adicional recebida: remoto `f442cc3a4`, com primeira mensalidade reduzida pelo crédito
+e autorização do titular do outro adulto; merge `ab0288852`. Migrations Funnel0033/0034 preservadas.
+CI do snapshot096: nove jobs SQL e cinco de tipos verdes; CI global encontrou um teste antigo
+de identidade pública que ainda esperava o nome privado. Ajustado para o contrato de apelido
+(sem fonte Auth, `nickname: null`), com regressão própria verde. Deploy não foi aprovado por esse run.

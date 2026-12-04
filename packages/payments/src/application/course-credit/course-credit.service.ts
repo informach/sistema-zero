@@ -48,7 +48,7 @@ export function toCourseCreditView(claim: CourseCreditClaim): CourseCreditClaimV
 /**
  * Crédito do curso avulso (proposta Família). Reservar, iniciar, aplicar e devolver são
  * idempotentes; todas as mudanças vão pelo CAS do pagamento do curso. A unicidade por operação e
- * por família é do banco (índices parciais sobre `metadata.courseCredit`).
+ * por família é do banco. As chaves históricas são projetadas na mesma TX, sem copiar o estado.
  */
 export class CourseCreditService {
   constructor(
@@ -168,10 +168,10 @@ export class CourseCreditService {
     consumerId: string,
     command: CourseCreditReserveCommand,
   ) {
-    const claim = existing.courseCredit
+    const claim = existing.courseCreditByOperation(consumerId, command.operationId)
     if (
       !claim ||
-      claim.operationId !== command.operationId ||
+      claim.operationId.toLowerCase() !== command.operationId.toLowerCase() ||
       claim.consumerId !== consumerId ||
       claim.sourcePaymentId !== command.sourcePaymentId ||
       claim.orderId !== command.orderId ||
@@ -189,7 +189,7 @@ export class CourseCreditService {
   }
 
   private current(source: PaymentAggregate, claimId: string): CourseCreditClaim {
-    const claim = source.courseCredit
+    const claim = source.courseCreditById(claimId)
     if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
     return claim
   }

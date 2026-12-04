@@ -44,14 +44,25 @@ const DAY = 86_400_000
 export const P111_RULES: ActivityRuleSource = {
   resolve: async ({ ruleRef }) =>
     ruleRef === 'p110-rule'
-      ? [{ id: 'inicio', rule: { type: 'usesBlock', blockType: 'sz_frame_start' } }]
+      ? [
+          {
+            id: 'inicio',
+            rule: { type: 'usesBlock', blockType: 'sz_frame_start' },
+          },
+        ]
       : null,
 }
 /** Projeto que cumpre a regra e o que não cumpre (avaliador real de estrutura do Estúdio). */
-export const PASSING_PROJECT = { blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }] } } }
+export const PASSING_PROJECT = {
+  blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }] } },
+}
 export const FAILING_PROJECT = { blocksState: { blocks: { blocks: [] } } }
 
-export type Child = Readonly<{ profileId: string; userId: string; sessionId: string }>
+export type Child = Readonly<{
+  profileId: string
+  userId: string
+  sessionId: string
+}>
 export type Parent = Readonly<{ userId: string; sessionId: string }>
 
 /**
@@ -60,7 +71,14 @@ export type Parent = Readonly<{ userId: string; sessionId: string }>
  * de estrutura do Estúdio. Dublês rotulados: o Auth (sessão de estudo, identidade de acesso e
  * guarda, validados pelos schemas do Core), a regra do `ruleRef` (F3) e a queda do executor.
  */
-export async function openActivityPlayerHarness(options: { logger?: Logger } = {}) {
+export async function openActivityPlayerHarness(
+  options: {
+    logger?: Logger
+    evaluator?: ActivityObjectiveEvaluator
+    beforeCoverageReturn?: () => Promise<void>
+    afterStartPrepared?: () => Promise<void>
+  } = {},
+) {
   const database = await openAccessRightsDatabase()
   const db = database.connection.db
   let now = new Date()
@@ -68,6 +86,8 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
   const state = {
     authDown: false,
     evaluatorDown: false,
+    authorizationVersion: 1,
+    storageReads: 0,
     families: new Map<string, string>(),
     guardians: new Map<string, Set<string>>(),
   }
@@ -80,6 +100,7 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
       const url = new URL(request.url)
       const at = clock().getTime()
       if (url.pathname === '/auth/internal/learner-storage') {
+        state.storageReads++
         const actor = LearnerProfileActorSchema.parse(await request.json())
         return Response.json(
           LearnerStorageScopeSchema.parse({
@@ -92,14 +113,14 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
               kind: 'learner',
               effectiveProfileId: actor.profileId,
               supportCaseId: null,
-              authorizationVersion: 1,
+              authorizationVersion: state.authorizationVersion,
             },
             identity: {
               kind: 'learner_profile',
               profileId: actor.profileId,
               creatorAccountSnapshotId: actor.userId,
             },
-            authorizationVersion: 1,
+            authorizationVersion: state.authorizationVersion,
             checkedAt: new Date(at).toISOString(),
             validUntil: new Date(at + 2_000).toISOString(),
           }),
@@ -112,7 +133,7 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
             profileId: body.profileId,
             admission: 'ready',
             actorAllowed: true,
-            authorizationVersion: 1,
+            authorizationVersion: state.authorizationVersion,
             validUntil: new Date(at + 2_000).toISOString(),
           }),
         )
@@ -159,7 +180,11 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
   const learnerSubject = createLearnerSubjectFactory({
     internalToken: P111_INTERNAL_TOKEN,
     learner: new ResolveLearnerExecutionService(
-      createLearnerStorageHttpGateway({ baseUrl: authUrl, internalToken: AUTH_TOKEN, clock }),
+      createLearnerStorageHttpGateway({
+        baseUrl: authUrl,
+        internalToken: AUTH_TOKEN,
+        clock,
+      }),
     ),
     clock,
   })
@@ -168,7 +193,10 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
       if (state.evaluatorDown) throw new Error('Executor fora do ar')
       const evaluation = evaluateStudioSectionObjectives(input.checks, input.project)
       return {
-        results: evaluation.results.map((item) => ({ id: item.checkId, passed: item.passed })),
+        results: evaluation.results.map((item) => ({
+          id: item.checkId,
+          passed: item.passed,
+        })),
         passed: evaluation.passed,
       }
     },
@@ -180,10 +208,25 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     clock,
     logger,
     access: accessRights.learner,
-    continuity: accessRights.continuity,
-    coverage: accessRights.guardianCoverage,
-    reader: new ActivityLearnerService({ access: accessRights.learner, repository: libraryRepo }),
-    evaluator,
+    continuity: {
+      async prepareStart(...args: Parameters<typeof accessRights.continuity.prepareStart>) {
+        const proof = await accessRights.continuity.prepareStart(...args)
+        await options.afterStartPrepared?.()
+        return proof
+      },
+    },
+    coverage: {
+      async coverage(input) {
+        const response = await accessRights.guardianCoverage.coverage(input)
+        await options.beforeCoverageReturn?.()
+        return response
+      },
+    },
+    reader: new ActivityLearnerService({
+      access: accessRights.learner,
+      repository: libraryRepo,
+    }),
+    evaluator: options.evaluator ?? evaluator,
     rules: P111_RULES,
     // Jornada: o acesso de curso é o das aulas (coberto pelas provas delas); aqui um dublê rotulado.
     courses: {
@@ -193,7 +236,9 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
         } as never,
       ],
     },
-    structures: { getStructure: async () => ({ revision: 'estrutura-1', sections: [] }) },
+    structures: {
+      getStructure: async () => ({ revision: 'estrutura-1', sections: [] }),
+    },
     courseAccess: {
       requireById: async (_account, courseId) => {
         if (!journeyCourses.has(courseId)) throw new Error('Curso sem acesso')
@@ -230,7 +275,11 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
           id: randomUUID(),
           beneficiary,
           source: ref,
-          resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+          resource: {
+            kind: 'activity_library',
+            libraryId,
+            catalogAudience: 'family',
+          },
           actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
           startsAt: new Date(clock().getTime() - 60_000).toISOString(),
           endsAt: new Date(clock().getTime() + endsInDays * DAY).toISOString(),
@@ -242,7 +291,10 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     const response = await rights.handle(
       new Request('http://members.test/members/internal/access/sources', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-access-rights-token': RIGHTS_TOKEN },
+        headers: {
+          'content-type': 'application/json',
+          'x-access-rights-token': RIGHTS_TOKEN,
+        },
         body: JSON.stringify(command),
       }),
     )
@@ -252,7 +304,11 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
 
   /** Criança de uma família (a sessão de estudo atesta a família). */
   function child(familyId: string = randomUUID()): Child {
-    const kid = { profileId: randomUUID(), userId: randomUUID(), sessionId: randomUUID() }
+    const kid = {
+      profileId: randomUUID(),
+      userId: randomUUID(),
+      sessionId: randomUUID(),
+    }
     state.families.set(kid.profileId, familyId)
     return kid
   }
@@ -271,6 +327,7 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     'x-auth-kids-session-id': kid.sessionId,
     'x-auth-user-id': kid.profileId,
     'x-auth-account-id': kid.userId,
+    'x-auth-session-expires-at': new Date(clock().getTime() + 60_000).toISOString(),
     'content-type': 'application/json',
   })
   const parentHeaders = (parent: Parent): Record<string, string> => ({
@@ -278,6 +335,7 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     'x-auth-user-status': 'active',
     'x-auth-kids-context': 'parent',
     'x-auth-user-id': parent.userId,
+    'x-auth-session-expires-at': new Date(clock().getTime() + 60_000).toISOString(),
     'x-auth-kids-session-id': parent.sessionId,
     'content-type': 'application/json',
   })
@@ -289,7 +347,9 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     body?: unknown,
   ): Promise<{
     status: number
-    body: Record<string, unknown> & { error?: { code: string; message: string } }
+    body: Record<string, unknown> & {
+      error?: { code: string; message: string }
+    }
   }> {
     const response = await app.handle(
       new Request(`http://members.test${path}`, {
@@ -305,7 +365,10 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
   /** Subject do serviço (mesmo caminho das rotas) para chamadas diretas. */
   const input = (kid: Child) => ({
     subject: learnerSubject(studentHeaders(kid)),
-    actor: { userId: kid.profileId },
+    actor: {
+      userId: kid.profileId,
+      sessionExpiresAt: new Date(clock().getTime() + 60_000).toISOString(),
+    },
   })
 
   return {
@@ -319,6 +382,7 @@ export async function openActivityPlayerHarness(options: { logger?: Logger } = {
     reviewer,
     libraryRepo,
     journeyCourses,
+    continuity: accessRights.continuity,
     setNow: (value: Date) => {
       now = value
     },

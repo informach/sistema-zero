@@ -49,6 +49,8 @@ export type CycleRow = typeof orderCycles.$inferSelect
 export type OperationRow = typeof fulfillmentOperations.$inferSelect
 
 export type NewFamilyOrder = Readonly<{
+  /** Estado local observado ANTES da leitura de cobertura; não é prova de licença. */
+  expectedFamilyState: string
   order: Readonly<{
     id: string
     accountId: string
@@ -103,6 +105,31 @@ function baseComponentRow(row: Readonly<{ snapshot: unknown; componentId: string
 
 async function lockKey(tx: Tx, key: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key}, 0))`)
+}
+
+/**
+ * Cerca otimista sem relógio: uma consulta lê todas as versões locais da família.
+ * O resultado é só um hash, sem limitar a população nem transportar dados de cobrança.
+ * Mudanças de lease podem invalidar conservadoramente uma cotação; nunca liberam compra.
+ */
+async function familyState(reader: Pick<Database, 'execute'>, familyId: string): Promise<string> {
+  const [row] = await reader.execute<{ fingerprint: string }>(sql`
+    select encode(sha256(convert_to(coalesce(jsonb_agg(jsonb_build_array(
+      o.id, o.xmin::text,
+      (select jsonb_agg(jsonb_build_array(p.component_id, p.xmin::text) order by p.component_id)
+        from ${purchasedComponents} p where p.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(c.id, c.xmin::text) order by c.id)
+        from ${orderCharges} c where c.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(f.id, f.xmin::text) order by f.id)
+        from ${orderFundings} f where f.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(c.payment_id, c.xmin::text) order by c.payment_id)
+        from ${orderCycles} c where c.order_id = o.id),
+      (select jsonb_agg(jsonb_build_array(f.id, f.xmin::text) order by f.id)
+        from ${fulfillmentOperations} f where f.order_id = o.id)
+    ) order by o.id), '[]'::jsonb)::text, 'UTF8')), 'hex') as fingerprint
+    from ${familyOrders} o where o.family_id = ${familyId}::uuid`)
+  if (!row) throw new FamilyOrderConflictError('Estado da família indisponível; confira de novo.')
+  return row.fingerprint
 }
 
 async function load(
@@ -253,6 +280,12 @@ export function createFamilyOrderStore(db: Database) {
     authorization?: Readonly<{ assertCurrent(): void }>,
   ): Promise<T> {
     return db.transaction(async (tx) => {
+      const [owner] = await tx
+        .select({ familyId: familyOrders.familyId })
+        .from(familyOrders)
+        .where(eq(familyOrders.id, orderId))
+      // Mesma ordem em toda mutação: família, depois pedido. Nenhum RPC nesta transação.
+      if (owner) await lockKey(tx, `family-order:${owner.familyId}`)
       await lockKey(tx, `family-order-state:${orderId}`)
       authorization?.assertCurrent()
       const result = await effect(tx)
@@ -287,6 +320,7 @@ export function createFamilyOrderStore(db: Database) {
   }
 
   return {
+    captureFamilyState: (familyId: string) => familyState(db, familyId),
     async findByIdempotency(accountId: string, idempotencyKey: string) {
       const [row] = await db
         .select()
@@ -372,6 +406,10 @@ export function createFamilyOrderStore(db: Database) {
               'O plano da família já foi pago e está sendo liberado; aguarde antes de comprar outro.',
             )
         }
+        if ((await familyState(tx, input.order.familyId)) !== input.expectedFamilyState)
+          throw new FamilyOrderConflictError(
+            'A família mudou durante a conferência; solicite uma nova cotação.',
+          )
         const snapshot = input.order.snapshot
         const [row] = await tx
           .insert(familyOrders)

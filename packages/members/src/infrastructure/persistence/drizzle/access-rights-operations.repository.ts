@@ -2,6 +2,7 @@ import {
   type AccessAction,
   AccessGrantSchema,
   type ResourceRef,
+  ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
 import { ValidationError } from '@sistemazero/core/errors'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -18,6 +19,7 @@ import type {
   ProfileAccessState,
   WorkStartRow,
 } from '../../../domain/ports/access-rights-operations.port'
+import { accessResourceCoverageSql } from './access-resource-coverage'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
 import { withAccessRightsAdminContext } from './access-rights-admin-context'
 import { finish, lockAccessOperations, lockSource, replay } from './access-source-ledger'
@@ -471,27 +473,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
 
   /** Idempotente pela chave (perfil, trabalho, fonte): o primeiro início coberto vale. */
   async insertWorkStarts(rows: readonly WorkStartRow[], now: Date) {
-    if (!rows.length) return []
-    await this.db
-      .insert(accessWorkStarts)
-      .values(
-        rows.map((row) => ({ ...row, allowedActions: [...row.allowedActions], createdAt: now })),
-      )
-      .onConflictDoNothing()
-    const stored = await this.db
-      .select({
-        id: accessWorkStarts.id,
-        sourceKind: accessWorkStarts.sourceKind,
-        sourceId: accessWorkStarts.sourceId,
-      })
-      .from(accessWorkStarts)
-      .where(
-        and(
-          eq(accessWorkStarts.profileId, rows[0]?.profileId ?? ''),
-          sql`${accessWorkStarts.work} = ${JSON.stringify(rows[0]?.work)}::jsonb`,
-        ),
-      )
-    return stored
+    return insertWorkStartsInTransaction(this.db, rows, now)
   }
 
   /**
@@ -506,7 +488,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       with base as (
         select ws.id as ws_id, ws.profile_id, ws.work, ws.licensed_resource, ws.started_at,
           ws.allowed_actions, ws.source_kind, ws.source_id, s.state as s_state,
-          g.id as g_id, g.source_version, g.beneficiary_kind, g.beneficiary_id, g.actions as g_actions,
+          g.id as g_id, g.resource as g_resource, g.source_version, g.beneficiary_kind, g.beneficiary_id, g.actions as g_actions,
           g.starts_at as g_starts, g.ends_at as g_ends, g.policy_version, g.status as g_status,
           coalesce(g.revoked_at, case when g.status = 'revoked' then coalesce(e.ended_at, s.updated_at) end) as g_revoked,
           a.id as a_id, a.version as a_version, a.state as a_state, a.beneficiary_kind as a_kind,
@@ -515,7 +497,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         from ${accessWorkStarts} ws
         join ${accessGrantSources} s on s.kind = ws.source_kind and s.id = ws.source_id
         join ${accessGrants} g on g.source_kind = ws.source_kind and g.source_id = ws.source_id
-          and g.resource = ws.licensed_resource
+          and ${accessResourceCoverageSql(sql`g.resource`, sql`ws.licensed_resource`)}
           and (g.beneficiary_kind <> 'profile' or g.beneficiary_id = ws.profile_id)
         left join ${profileAllocations} a on g.beneficiary_kind <> 'profile'
           and a.source_kind = ws.source_kind and a.source_id = ws.source_id and a.profile_id = ws.profile_id
@@ -536,7 +518,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
         x.licensed_resource as "licensedResource", ${ms(sql`x.started_at`)} as "startedAtMs",
         x.allowed_actions as "allowedActions", x.source_kind as "sourceKind", x.source_id as "sourceId",
         x.s_state as "sourceState",
-        x.g_id as "grantId", x.source_version as "grantSourceVersion",
+        x.g_id as "grantId", x.g_resource as "grantResource", x.source_version as "grantSourceVersion",
         x.beneficiary_kind as "grantBeneficiaryKind", x.beneficiary_id as "grantBeneficiaryId",
         x.g_actions as "grantActions", ${ms(sql`x.g_starts`)} as "grantStartsAtMs",
         case when x.g_ends is null then null else ${ms(sql`x.g_ends`)} end as "grantEndsAtMs",
@@ -577,6 +559,7 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       sourceState: String(row.sourceState),
       grant: {
         id: String(row.grantId),
+        resource: ResourceRefSchema.parse(row.grantResource),
         sourceVersion: Number(row.grantSourceVersion),
         beneficiaryKind: String(row.grantBeneficiaryKind),
         beneficiaryId: String(row.grantBeneficiaryId),
@@ -800,4 +783,36 @@ export class DrizzleAccessRightsOperationsRepository implements AccessRightsOper
       accounts: Number(row.accounts),
     }))
   }
+}
+
+/** Same insert/replay projection, optionally in the content writer's original transaction. */
+export async function insertWorkStartsInTransaction(
+  executor: Database | Parameters<Parameters<Database['transaction']>[0]>[0],
+  rows: readonly WorkStartRow[],
+  now: Date,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  if (!rows.length) return []
+  await beforeSql()
+  await executor
+    .insert(accessWorkStarts)
+    .values(
+      rows.map((row) => ({ ...row, allowedActions: [...row.allowedActions], createdAt: now })),
+    )
+    .onConflictDoNothing()
+  await beforeSql()
+  const stored = await executor
+    .select({
+      id: accessWorkStarts.id,
+      sourceKind: accessWorkStarts.sourceKind,
+      sourceId: accessWorkStarts.sourceId,
+    })
+    .from(accessWorkStarts)
+    .where(
+      and(
+        eq(accessWorkStarts.profileId, rows[0]?.profileId ?? ''),
+        sql`${accessWorkStarts.work} = ${JSON.stringify(rows[0]?.work)}::jsonb`,
+      ),
+    )
+  return stored
 }
