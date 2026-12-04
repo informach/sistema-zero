@@ -11,6 +11,7 @@ import { activityLibraryGatewayRoutes } from './src/infrastructure/config/activi
 import { activityPlayerGatewayRoutes } from './src/infrastructure/config/activity-player-routes'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
+import { businessMetricsGatewayRoutes } from './src/infrastructure/config/business-metrics-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
@@ -1789,6 +1790,10 @@ const config: GatewayConfigInput = {
     ...scholarshipGatewayRoutes(membersInternalTransforms),
     ...supportRoutingGatewayRoutes(membersInternalTransforms),
     ...editorialGatewayRoutes(membersInternalTransforms),
+    ...businessMetricsGatewayRoutes({
+      payments: paymentsInternalTransforms,
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+    }),
     ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),

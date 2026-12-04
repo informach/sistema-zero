@@ -1271,6 +1271,8 @@ export interface SubscriptionView {
   providerSubscriptionId: string | null
   canceledAt: string | null
   createdAt: string
+  /** E-mail de quem paga (só na visão da equipe; conta de teste, Lote 12). */
+  customerEmail?: string | null
 }
 
 /** Recorrência do painel (`GET /payments/admin/stats/subscriptions`). */

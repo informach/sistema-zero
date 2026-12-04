@@ -21,6 +21,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { GrantAccessDialog } from '@/components/admin/grant-access-dialog'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { TestAccountToggle } from '@/components/admin/test-account-toggle'
 import { apiGet } from '@/lib/api'
 import { familyTimeline, paymentsOfEmails, whatHappened } from '@/lib/family-facts'
 import {
@@ -192,6 +193,12 @@ export function FamiliaClient({
                       {guardian.principal ? <Badge variant="muted">Titular</Badge> : null}
                     </p>
                     <p className="break-words text-sm text-muted-foreground">{guardian.email}</p>
+                    {/* Conta de teste (Lote 12): cada responsável é uma conta; a marcação é de cada um. */}
+                    <TestAccountToggle
+                      accountUserId={guardian.userId}
+                      email={guardian.email}
+                      canWrite={canWrite}
+                    />
                     <p className="text-sm">
                       {guardian.permissions
                         .map((p) => FAMILY_PERMISSION_LABELS[p] ?? p)

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { EXIT_REASONS, type ExitReason } from '@sistemazero/core/business-metrics'
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
@@ -277,6 +278,8 @@ const TeacherReplyBody = z.strictObject({
 })
 
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
+/** O cancelamento pela conta aceita o motivo da saída, se a família quiser contar. */
+const CancelReasonBody = z.object({ reason: z.enum(EXIT_REASONS).optional() }).strict()
 
 /** Valida ids de path (perfil etc.) ANTES de tocar gateway/R2 — fail-fast e não
  * deixa um id forjado virar prefixo de chave no R2 (ex.: avatarSnapshot). */
@@ -1841,12 +1844,25 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * carência). Escrita → sessão real (impersonação read-only).
    */
   const paymentsMySubscriptionCancel = {
-    DELETE: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+    DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
       const readonly = await requireWritableSession()
       if (readonly) return readonly
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
-      const { status, body } = await payments.cancelMySubscription(id)
+      // O motivo da saída é opcional (melhoria do admin, Lote 12): sem corpo, cancela como sempre.
+      let reason: ExitReason | undefined
+      if (req.body && req.headers.get('content-length') !== '0') {
+        let input: unknown
+        try {
+          input = await readJsonBodyWithLimit(req, 1024, req.signal)
+        } catch {
+          return invalidInput()
+        }
+        const parsed = CancelReasonBody.safeParse(input)
+        if (!parsed.success) return invalidInput()
+        reason = parsed.data.reason
+      }
+      const { status, body } = await payments.cancelMySubscription(id, reason)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }

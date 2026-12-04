@@ -33,7 +33,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
 | 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
 | 11 | Aba Saúde do curso | members, admin | publicado |
-| 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | pendente |
+| 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | publicado |
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | pendente |
 | 14 | Revisão da semana | helpdesk, admin | pendente |
 | 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | pendente |
@@ -57,7 +57,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
 | Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
-| Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
+| Payments | 0036_sleepy_shiva | 0037_business_metrics (Lote 12) |
 
 Regras:
 - antes de cada `db:generate`, fazer `git fetch` e conferir o journal remoto;
@@ -595,3 +595,78 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (`tests/db/course-health.test.ts` e `tests/db/user-data-purge.test.ts`) e
 os tipos do Members, do member-shell, do gateway e do admin.
+
+### Lote 12: Leituras de negócio
+
+O que entrou:
+- Core `@sistemazero/core/business-metrics`:
+  - motivos de saída e rótulos da origem do cancelamento;
+  - contratos das contas de teste, da leitura de negócio e da conversão por origem.
+- Payments, migration `0037_business_metrics` com duas tabelas:
+  - `metrics_exclusions`: as contas de teste, pela conta ou pelo e-mail, com o motivo, quem
+    marcou e quem desmarcou;
+  - `subscription_exit_reasons`: o motivo escolhido pela família ao cancelar. Fica fora do
+    registro do cancelamento, que tem regras próprias.
+- Leitura `GET /payments/admin/stats/business`. Toda conta exclui as contas de teste, e ela traz:
+  - famílias ativas por oferta e periodicidade, com o equivalente mensal (valor ÷ meses);
+  - os planos da família pagos à vista nos últimos 12 meses (valor ÷ 12 por mês);
+  - coorte por mês de entrada, contando só quem pagou o primeiro ciclo (12 meses);
+  - saídas no período por origem (a auditoria que o Payments já grava, sem os registros
+    desfeitos ou substituídos) e por motivo;
+  - cobranças recusadas, expiradas e devolvidas, e os casos de regularização abertos;
+  - compra avulsa (por oferta) que virou assinatura em até 180 dias, e quantas usaram crédito.
+- Contas de teste: `/payments/admin/metrics-exclusions`. A equipe lê; a administração marca e
+  desmarca com a própria sessão.
+- O cancelamento pela conta (`DELETE /payments/my/subscriptions/:id`) aceita, se a família
+  quiser, o motivo:
+  - o motivo vem num corpo opcional, de uma lista fechada;
+  - ele é gravado antes do cancelamento, só para a assinatura da própria pessoa;
+  - o cancelamento segue o mesmo caminho.
+- Funil: `POST /api/internal/campaign-conversion`. São as visitas e as compras por origem (fonte
+  e campanha), na régua do painel do funil:
+  - conta as sessões de produção que começaram no período;
+  - conta a compra feita em até 7 dias;
+  - as compras dos e-mails de teste não contam;
+  - o total cobre o período inteiro;
+  - sem visita registrada, `available` volta falso.
+- Gateway: `business-metrics-routes.ts`.
+  - Payments com JWT: a equipe lê, a administração marca.
+  - A conversão do funil aceita só a assinatura do BFF do admin (`admin-bff`).
+- Admin:
+  - `server/business-metrics.ts`: a leitura de negócio com os nomes das ofertas, e as ofertas
+    pagas à vista do plano da família vindas do catálogo;
+  - a conversão pela chamada assinada, que leva os e-mails de teste;
+  - BFF em `/api/admin/business/*`, com período na URL. A rota da conversão confere a sessão
+    da equipe, porque a chamada assinada não leva o login.
+  - A marcação "Conta de teste" fica no detalhe da assinatura (pela conta e pelo e-mail de quem
+    paga) e na ficha da família (cada responsável, pela conta e pelo e-mail).
+- Família: o diálogo de cancelamento da Conta (Compras) ganhou "Quer contar por que está saindo?
+  (opcional)". O member-shell repassa `{ reason }` ao Payments.
+
+Limites:
+- A parceria familiar não está publicada, então não aparece.
+- As origens do Referrals (Origem das vendas) seguem com o relatório próprio, sem excluir contas
+  de teste.
+
+Revisão (`code-review` high): 4 achados importantes e 5 menores, todos corrigidos.
+- A rota das visitas por origem revalida a sessão da equipe (token não vencido, uma renovação, mesma origem), em vez da leitura da sessão que tolera token vencido.
+- O motivo da saída agora é enviado: o Família ganhou a escolha opcional no diálogo de cancelamento, e o member-shell repassa o motivo.
+- O motivo é gravado só depois que o pedido de cancelamento foi aceito (concluído ou aguardando a operadora), e só conta quando quem cancelou foi a família.
+- A conta de teste marcada no detalhe da assinatura vai pela conta e pelo e-mail: a visão da equipe no Payments passou a trazer o e-mail de quem paga (a do consumidor continua sem).
+- Sem a lista das contas de teste, a conversão por origem não sai; sem o catálogo, a leitura de negócio sai marcada como parcial.
+- Na ficha da família, cada responsável tem a própria marcação.
+- "Famílias" por plano conta contas distintas, e o equivalente mensal arredonda no fim.
+- O serviço do Payments depende da porta (`domain/ports/business-metrics.port.ts`), não do adaptador.
+
+Provas na máquina:
+- Payments:
+  - `tests/unit/business-metrics.test.ts` 5/5;
+  - `tests/integration/http-server.test.ts` 94/94;
+  - typecheck limpo.
+- Funil: `tests/integration/campaign-conversion.test.ts` 2/2.
+- Gateway: `business-metrics-routes-config` 2/2, `role-lists` 2/2.
+- Admin: `business-bff` 6/6, `test-account-toggle` 3/3, `familias-ui` 3/3.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`payments/tests/db/business-metrics.test.ts`) e os tipos do funil, do
+gateway, do member-shell, do Família e do admin.

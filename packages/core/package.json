@@ -90,6 +90,7 @@
     "./creations/studio-sealed-writer": "./src/creations/studio-sealed-writer.ts",
     "./security": "./src/security/index.ts",
     "./logging": "./src/logging/index.ts",
+    "./business-metrics": "./src/business-metrics/index.ts",
     "./course-health": "./src/course-health/index.ts",
     "./editorial": "./src/editorial/index.ts",
     "./lesson-questions": "./src/lesson-questions/index.ts",

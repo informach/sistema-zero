@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import type { ExitReason } from '@sistemazero/core/business-metrics'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
@@ -2370,8 +2371,15 @@ export function createPaymentsClient(gw: GatewayModule) {
      * Cancela a PRÓPRIA assinatura (anti-IDOR no payments). O acesso segue até
      * o fim do ciclo pago + carência — o members expira sozinho.
      */
-    cancelMySubscription(id: string): Promise<GatewayResponse<MySubscriptionView>> {
-      return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}`, { method: 'DELETE' })
+    cancelMySubscription(
+      id: string,
+      /** O motivo que a família escolheu (opcional; melhoria do admin, Lote 12). */
+      reason?: ExitReason,
+    ): Promise<GatewayResponse<MySubscriptionView>> {
+      return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}`, {
+        method: 'DELETE',
+        ...(reason ? { body: { reason } } : {}),
+      })
     },
   }
 }

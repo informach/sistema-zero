@@ -1,7 +1,12 @@
+import { EXIT_REASONS } from '@sistemazero/core/business-metrics'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import { z } from 'zod'
-import type { CancelSubscriptionService } from '../../../application/cancel-subscription/cancel-subscription.service'
+import type { RecordExitReasonService } from '../../../application/business-metrics/business-metrics.service'
+import {
+  type CancelSubscriptionService,
+  SubscriptionCancellationPendingError,
+} from '../../../application/cancel-subscription/cancel-subscription.service'
 import type { GetMyPaymentService } from '../../../application/get-my-payment/get-my-payment.service'
 import type { ListMyPaymentsService } from '../../../application/list-my-payments/list-my-payments.service'
 import type { ListMySubscriptionsService } from '../../../application/list-my-subscriptions/list-my-subscriptions.service'
@@ -21,6 +26,8 @@ const CardExecutionBody = z.strictObject({
   }),
 })
 const RetryIntentBody = z.strictObject({ paymentId: z.uuid() })
+/** O cancelamento pela conta aceita, se a família quiser, o motivo da saída. */
+const CancelBody = z.strictObject({ reason: z.enum(EXIT_REASONS).optional() }).optional()
 const RetryExecutionBody = CardExecutionBody.extend({ consent: z.literal(true) })
 
 export interface MyRoutesDeps {
@@ -28,6 +35,8 @@ export interface MyRoutesDeps {
   getMyPayment: GetMyPaymentService
   listMySubscriptions: ListMySubscriptionsService
   cancelSubscription: CancelSubscriptionService
+  /** Lote 12 da melhoria do admin: o motivo escolhido pela família (opcional). */
+  recordExitReason?: RecordExitReasonService
   updateSubscriptionCard: UpdateSubscriptionCardService
   retrySubscriptionCharge: RetrySubscriptionChargeService
   cardConfig: { accountIdentifier?: string; environment: 'sandbox' | 'production' }
@@ -176,13 +185,32 @@ export function myRoutes(deps: MyRoutesDeps) {
       )
       .delete(
         '/subscriptions/:id',
-        async ({ params, headers }) => {
+        async ({ params, headers, body }) => {
           const { email } = subscriptionBuyer(headers)
           const actorId = headers['x-auth-user-id']?.trim()
           if (!actorId) throw new UnauthorizedError('Autenticação necessária')
-          return deps.cancelSubscription.executeForEmail(email, params.id, actorId)
+          // O motivo entra só depois que o pedido de cancelamento foi aceito (concluído ou
+          // aguardando a operadora). Um número de painel nunca muda a resposta do cancelamento.
+          const remember = async () => {
+            if (!body?.reason || !deps.recordExitReason) return
+            await deps.recordExitReason
+              .execute({ email, subscriptionId: params.id, reason: body.reason, actorId })
+              .catch(() => undefined)
+          }
+          try {
+            const canceled = await deps.cancelSubscription.executeForEmail(
+              email,
+              params.id,
+              actorId,
+            )
+            await remember()
+            return canceled
+          } catch (error) {
+            if (error instanceof SubscriptionCancellationPendingError) await remember()
+            throw error
+          }
         },
-        { params: AdminIdParam },
+        { params: AdminIdParam, body: CancelBody },
       )
       .get(
         '/:id',
