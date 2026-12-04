@@ -31,6 +31,8 @@ import {
 } from '@sistemazero/multiplayer-sim/session'
 import { createVirtualNetwork, type UplinkCommand, type VirtualNetwork } from './transport'
 import {
+  CONFIRMATION_SUBSCRIBER_LIMIT,
+  type ConfirmationCloseReason,
   JOURNAL_LIMIT,
   type LocalActionRequest,
   type LocalActionStatus,
@@ -120,9 +122,15 @@ interface ActionRecord {
   lastSentAt: number
 }
 
+interface ConfirmationObserver {
+  listener: (snapshot: ConfirmedSnapshot) => void
+  onClose: (reason: ConfirmationCloseReason) => void
+}
+
 interface Seat {
   slot: PlayerSlot
   seatEpoch: number
+  retired: boolean
   prediction: PredictionSession | null
   latest: ConfirmedSnapshot | null
   clientTick: number
@@ -131,6 +139,7 @@ interface Seat {
   outcomes: KernelOutcome[]
   actions: Map<string, ActionRecord>
   listeners: Set<(state: PlayerViewState) => void>
+  confirmationListeners: Set<ConfirmationObserver>
   needsResync: boolean
   /** A previsão está sendo criada fora do passo (compilar o kernel leva mais que um tick). */
   connecting: boolean
@@ -217,6 +226,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           ? error.message
           : String(error)
     status = 'failed'
+    for (const seat of seats.values()) closeConfirmations(seat, 'failed')
     disposeInstances()
     notifyAll()
   }
@@ -225,6 +235,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     return {
       slot,
       seatEpoch,
+      retired: false,
       prediction: null,
       latest: null,
       clientTick: 0,
@@ -233,6 +244,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       outcomes: [],
       actions: new Map(),
       listeners: new Set(),
+      confirmationListeners: new Set(),
       needsResync: false,
       connecting: false,
     }
@@ -272,6 +284,38 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     for (const seat of seats.values()) notify(seat)
   }
 
+  function closeConfirmation(observer: ConfirmationObserver, reason: ConfirmationCloseReason) {
+    try {
+      observer.onClose(reason)
+    } catch {
+      console.warn('[multiplayer-simulator] o encerramento de uma assinatura parou')
+    }
+  }
+
+  function closeConfirmations(seat: Seat, reason: ConfirmationCloseReason) {
+    const observers = [...seat.confirmationListeners]
+    seat.confirmationListeners.clear()
+    for (const observer of observers) closeConfirmation(observer, reason)
+  }
+
+  function notifyConfirmation(seat: Seat, snapshot: ConfirmedSnapshot) {
+    for (const observer of [...seat.confirmationListeners]) {
+      if (
+        status === 'disposed' ||
+        status === 'failed' ||
+        seat.retired ||
+        seats.get(seat.slot) !== seat
+      )
+        return
+      if (!seat.confirmationListeners.has(observer)) continue
+      try {
+        observer.listener(structuredClone(snapshot))
+      } catch {
+        if (seat.confirmationListeners.delete(observer)) closeConfirmation(observer, 'observer')
+      }
+    }
+  }
+
   function recipient(result: SimulationStepResult, seat: Seat): ConfirmedSnapshot {
     return createRecipientSnapshot(result, {
       simulationId,
@@ -301,6 +345,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     seat.prediction = prediction
     seat.latest = first
     seat.clientTick = first.publicState.tick
+    notifyConfirmation(seat, first)
   }
 
   /**
@@ -405,6 +450,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       seat.prediction?.dispose()
       seat.prediction = null
       seat.needsResync = true
+      closeConfirmations(seat, 'failed')
     }
   }
 
@@ -525,6 +571,8 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           seat.prediction?.dispose()
           seat.prediction = null
           network.dropSlot(seat.slot)
+          seat.retired = true
+          closeConfirmations(seat, 'left')
           notify(seat)
           seat.listeners.clear()
           seats.delete(seat.slot)
@@ -573,6 +621,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
           record.status.state = outcome.accepted ? 'accepted' : 'refused'
           record.status.code = outcome.code
         }
+        notifyConfirmation(seat, snapshot)
       }
       if (seat.actions.size > VIEW_ACTION_LIMIT) {
         for (const [id, record] of seat.actions) {
@@ -596,7 +645,10 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
     for (const seat of seats.values()) {
       if (seat.connecting || !result.privateStates.has(seat.slot)) continue
       if (!seat.prediction && !seat.needsResync) continue
-      if (!network.sendSnapshot(seat.slot, recipient(result, seat))) seat.needsResync = true
+      if (!network.sendSnapshot(seat.slot, recipient(result, seat))) {
+        seat.needsResync = true
+        closeConfirmations(seat, 'runtime-budget')
+      }
     }
     clientsReceive()
   }
@@ -611,7 +663,7 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
   function seatFor(slot: PlayerSlot, gen: number, binding: Seat): Seat {
     alive()
     const seat = seats.get(slot)
-    if (gen !== generation || seat !== binding)
+    if (gen !== generation || seat !== binding || seat.retired)
       throw new LocalRoomError('STALE_VIEW', 'Esta visão é de uma participação anterior.')
     return seat
   }
@@ -644,6 +696,33 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       current: () => viewState(seatFor(slot, gen, binding)),
       subscribe,
       subscribeState: subscribe,
+      subscribeConfirmations(listener, onClose) {
+        const seat = seatFor(slot, gen, binding)
+        if (!seat.prediction || seat.needsResync || seat.connecting)
+          throw new LocalRoomError('WRONG_STATUS', 'Aguarde a confirmação atual da partida antes de abrir esta execução.')
+        if (
+          typeof listener !== 'function' ||
+          typeof onClose !== 'function' ||
+          seat.confirmationListeners.size >= CONFIRMATION_SUBSCRIBER_LIMIT ||
+          status === 'failed'
+        )
+          throw new LocalRoomError(
+            'INVALID_INPUT',
+            'Não foi possível acompanhar as confirmações desta execução.',
+          )
+        const observer = { listener, onClose }
+        seat.confirmationListeners.add(observer)
+        if (seat.latest) {
+          try {
+            listener(structuredClone(seat.latest))
+          } catch {
+            if (seat.confirmationListeners.delete(observer)) closeConfirmation(observer, 'observer')
+          }
+        }
+        return () => {
+          seat.confirmationListeners.delete(observer)
+        }
+      },
       sendInput(input) {
         const seat = seatFor(slot, gen, binding)
         if (status !== 'running' || !seat.prediction)
@@ -763,7 +842,10 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
 
   function clearRound() {
     disposeInstances()
-    for (const seat of seats.values()) seat.listeners.clear()
+    for (const seat of seats.values()) {
+      seat.listeners.clear()
+      closeConfirmations(seat, status === 'disposed' ? 'disposed' : 'replaced')
+    }
     seats.clear()
     network = createVirtualNetwork({ seed: networkSeed, profile: baseProfile })
     for (const [slot, profile] of profiles) network.setProfile(profile, slot)
@@ -905,6 +987,8 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       alive()
       // A geração sobe na hora: o que ainda estiver a caminho é da rodada anterior.
       generation++
+      for (const seat of seats.values()) seat.retired = true
+      for (const seat of seats.values()) closeConfirmations(seat, 'replaced')
       return serialized(async () => {
         alive()
         for (const slot of [...seats.keys()]) roster.add(slot)
@@ -919,6 +1003,8 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       if (status === 'disposed') return chain.then(() => undefined)
       generation++
       status = 'disposed'
+      for (const seat of seats.values()) seat.retired = true
+      for (const seat of seats.values()) closeConfirmations(seat, 'disposed')
       return serialized(async () => {
         clearRound()
         roster.clear()
@@ -930,6 +1016,8 @@ export async function createLocalRoom(config: LocalRoomConfig): Promise<LocalRoo
       alive()
       // A visão existe da partida em diante; no lobby, a sala só tem a lista de jogadores.
       if (!seats.has(slot)) throw new LocalRoomError('NOT_JOINED', 'Este jogador não está jogando.')
+      if (seats.get(slot)!.retired)
+        throw new LocalRoomError('STALE_VIEW', 'Esta participação está sendo encerrada.')
       return makeView(slot, generation)
     },
     stats,
