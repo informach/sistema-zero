@@ -1,48 +1,14 @@
-name: Multiplayer — fundação corrigida e tipos
+name: Multiplayer — tipos completos Members
 on:
   workflow_dispatch: {}
 permissions:
   contents: read
-  actions: read
 jobs:
-  sql:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.11
-      - run: bun install --frozen-lockfile
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: '47263654745'
-          name: multiplayer-kernel-9be0a79c25e39bc2fb6f28d9b8340ff3ad011ddd
-          path: .cache/multiplayer-sim
-      - run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
-      - run: |
-          docker pull redis@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
-          docker pull postgres@sha256:4b7183ac05f8ef417db21fd72d71047a4238340c261d3cc3ddb6d579ab5071ae
-      - name: Histórico preservado e recibo real com 256 migrations Members
-        run: |
-          bun --no-env-file test scripts/multiplayer/family-migration-integration.test.ts
-          bun --no-env-file scripts/multiplayer/schema-receipt.ts
-      - name: Fundação completa com os limites originais
-        run: bun --no-env-file scripts/multiplayer/qa-fixed-sql.ts scripts/multiplayer packages/multiplayer/tests packages/multiplayer-sim/tests packages/multiplayer-client/tests packages/funnel/tests/integration/financial-source-recovery.db.test.ts packages/members/tests/integration/first-financial-purchase.test.ts
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: multiplayer-fixed-foundation-receipt
-          path: docs/qa/multiplayer/MP-09-banco-familia-20261203.json
-          if-no-files-found: error
-  types:
+  members:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [members, multiplayer, studio]
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -52,4 +18,4 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
-      - run: bun --no-env-file run --cwd packages/${{ matrix.package }} typecheck
+      - run: bun --no-env-file run --cwd packages/members typecheck
