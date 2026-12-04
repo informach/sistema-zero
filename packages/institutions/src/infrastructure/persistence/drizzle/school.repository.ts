@@ -1,0 +1,918 @@
+import {
+  type InstitutionStaffRole,
+  SCHOOL_CONTRACT_IN_FORCE_STATUSES,
+  type SchoolChargeStatus,
+  type SchoolContractStatus,
+} from '@sistemazero/core/institutions'
+import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
+import {
+  type AnyColumn,
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  ne,
+  notInArray,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
+import {
+  type ChargeChange,
+  type ChargeRecord,
+  type ContractChange,
+  type ContractModuleRecord,
+  type ContractRecord,
+  type ImplantationStepChange,
+  type ImplantationStepRecord,
+  type NewCharge,
+  type NewContract,
+  type NewImplantationStep,
+  type NewSchoolClass,
+  type NewSchoolYear,
+  type SchoolClassPatch,
+  type SchoolClassRecord,
+  SchoolConflictError,
+  type SchoolCounts,
+  type SchoolInstitution,
+  type SchoolMemberRef,
+  type SchoolRun,
+  type SchoolStaffPerson,
+  type SchoolStaffRepository,
+  type SchoolTeacherCounts,
+  type SchoolTenantRepository,
+  type SchoolTenantTx,
+  type SchoolYearPatch,
+  type SchoolYearRecord,
+} from '../../../domain/school'
+import type { Database } from './db'
+import { isUniqueViolation, uniqueConstraintName } from './pg-errors'
+import {
+  charges,
+  classes,
+  classTeachers,
+  contractModules,
+  contracts,
+  enrollments,
+  implantationSteps,
+  institutions,
+  invitations,
+  schoolYears,
+} from './schema'
+import { type Transaction, withInstitution, withStaff } from './tenant'
+
+// Sistema Zero Escola, lote E2 (04/12/2026): o ano letivo, as turmas, quem dá aula, o contrato, as
+// bibliotecas, as cobranças e a implantação. Duas portas: o espaço da escola (`withInstitution`, a
+// política filtra) e a equipe do Sistema Zero (`withStaff`, toda consulta filtra pela escola pedida).
+
+type ContractRow = typeof contracts.$inferSelect
+type ChargeRow = typeof charges.$inferSelect
+type StepRow = typeof implantationSteps.$inferSelect
+type YearRow = typeof schoolYears.$inferSelect
+type ClassRow = typeof classes.$inferSelect
+
+/** A frase de cada único das tabelas da escola (o 23505 vira 409 `SCHOOL_CONFLICT`). */
+export const SCHOOL_CONFLICT_MESSAGES: Readonly<Record<string, string>> = {
+  school_years_label_uq: 'Já existe um ano letivo com este nome.',
+  school_years_active_uq:
+    'Já existe um ano letivo em andamento. Encerre o atual antes de começar outro.',
+  classes_name_uq: 'Já existe uma turma com este nome neste ano letivo.',
+  contracts_in_force_uq:
+    'Esta escola já tem um contrato em vigor. Encerre o atual antes de ativar outro.',
+  charges_month_uq: 'Já existe uma cobrança deste tipo para este mês.',
+  charges_implantation_uq: 'A implantação deste contrato já foi cobrada.',
+}
+
+/** Roda e troca a violação de único pela frase da regra (a transação já caiu inteira). */
+async function withConflicts<T>(work: () => Promise<T>): Promise<T> {
+  try {
+    return await work()
+  } catch (error) {
+    if (!isUniqueViolation(error)) throw error
+    const name = uniqueConstraintName(error)
+    throw new SchoolConflictError(
+      (name ? SCHOOL_CONFLICT_MESSAGES[name] : undefined) ??
+        'Já existe um item igual nesta escola.',
+    )
+  }
+}
+
+function iso(value: Date | null): string | null {
+  return value ? value.toISOString() : null
+}
+
+function contractRecord(row: ContractRow, modules: ContractModuleRecord[]): ContractRecord {
+  return {
+    id: row.id,
+    institutionId: row.institutionId,
+    status: row.status,
+    seats: row.seats,
+    maxTeachers: row.maxTeachers,
+    priceBands: row.priceBands.map((band) => ({ ...band })),
+    implantationCents: row.implantationCents,
+    startsOn: row.startsOn,
+    endsOn: row.endsOn,
+    noticeOn: row.noticeOn,
+    createdBy: row.createdBy,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+    modules,
+  }
+}
+
+function chargeRecord(row: ChargeRow): ChargeRecord {
+  return {
+    id: row.id,
+    institutionId: row.institutionId,
+    contractId: row.contractId,
+    kind: row.kind,
+    month: row.month,
+    seats: row.seats,
+    amountCents: row.amountCents,
+    dueOn: row.dueOn,
+    status: row.status,
+    pixText: row.pixText,
+    invoiceStorageKey: row.invoiceStorageKey,
+    paidAt: iso(row.paidAt),
+    createdBy: row.createdBy,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
+function stepRecord(row: StepRow): ImplantationStepRecord {
+  return {
+    id: row.id,
+    institutionId: row.institutionId,
+    contractId: row.contractId,
+    kind: row.kind,
+    title: row.title,
+    detail: row.detail,
+    scheduledAt: iso(row.scheduledAt),
+    doneAt: iso(row.doneAt),
+    sort: row.sort,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
+function yearRecord(row: YearRow): SchoolYearRecord {
+  return {
+    id: row.id,
+    label: row.label,
+    startsOn: row.startsOn,
+    endsOn: row.endsOn,
+    status: row.status,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
+function classRecord(row: ClassRow, teacherIds: string[]): SchoolClassRecord {
+  return {
+    id: row.id,
+    schoolYearId: row.schoolYearId,
+    name: row.name,
+    grade: row.grade,
+    shift: row.shift,
+    capacity: row.capacity,
+    zappyRule: row.zappyRule,
+    status: row.status,
+    endedAt: iso(row.endedAt),
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+    teacherIds,
+  }
+}
+
+/** `eq(coluna, id)` quando a escola é dita (papel da equipe); nada no papel do espaço (a política). */
+function scoped(column: AnyColumn, institutionId: string | null): SQL | undefined {
+  return institutionId === null ? undefined : eq(column, institutionId)
+}
+
+// ── A contagem dos professores (convites e turmas) ──────────────────────────────────────────
+
+/**
+ * Trava a contagem de professores da escola até o fim da transação: convidar professor, pôr
+ * professor numa turma e baixar o limite do contrato passam por aqui, um de cada vez por escola.
+ */
+export async function lockSchoolTeachers(tx: Transaction, institutionId: string): Promise<void> {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`institutions:teachers:${institutionId}`}, 0))`,
+  )
+}
+
+/**
+ * Até quantos professores cabem: o do contrato em vigor; sem contrato em vigor, o teto do plano
+ * (4). `institutionId` nulo = papel do espaço (a política filtra).
+ */
+export async function schoolTeacherLimit(
+  tx: Transaction,
+  institutionId: string | null,
+): Promise<number> {
+  const [row] = await tx
+    .select({ maxTeachers: contracts.maxTeachers })
+    .from(contracts)
+    .where(
+      and(
+        scoped(contracts.institutionId, institutionId),
+        inArray(contracts.status, [...SCHOOL_CONTRACT_IN_FORCE_STATUSES]),
+      ),
+    )
+    .limit(1)
+  return row?.maxTeachers ?? SCHOOL_MAX_TEACHERS
+}
+
+/** Convites de professor que ocupam lugar no plano: enviados (também os vencidos) ou aceitos. */
+export async function professorInvitationsTaken(
+  tx: Transaction,
+  institutionId: string | null,
+): Promise<number> {
+  const [row] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(invitations)
+    .where(
+      and(
+        scoped(invitations.institutionId, institutionId),
+        eq(invitations.role, 'professor'),
+        inArray(invitations.status, ['pending', 'accepted']),
+      ),
+    )
+  return Number(row?.n ?? 0)
+}
+
+async function teacherCountsOf(
+  tx: Transaction,
+  institutionId: string | null,
+): Promise<SchoolTeacherCounts> {
+  const [row] = await tx
+    .select({
+      active: sql<number>`count(distinct ${invitations.acceptedUserId}) filter (where ${invitations.status} = 'accepted')::int`,
+      invited: sql<number>`count(*) filter (where ${invitations.status} = 'pending')::int`,
+    })
+    .from(invitations)
+    .where(and(scoped(invitations.institutionId, institutionId), eq(invitations.role, 'professor')))
+  return { active: Number(row?.active ?? 0), invited: Number(row?.invited ?? 0) }
+}
+
+/** Alunos com matrícula ativa. ⚠️ Costura do E3: hoje, as inscrições confirmadas. */
+async function seatsUsedOf(tx: Transaction, institutionId: string | null): Promise<number> {
+  const [row] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(enrollments)
+    .where(
+      and(scoped(enrollments.institutionId, institutionId), eq(enrollments.status, 'confirmada')),
+    )
+  return Number(row?.n ?? 0)
+}
+
+async function modulesOf(
+  tx: Transaction,
+  contractIds: readonly string[],
+): Promise<Map<string, ContractModuleRecord[]>> {
+  const out = new Map<string, ContractModuleRecord[]>()
+  if (!contractIds.length) return out
+  const rows = await tx
+    .select()
+    .from(contractModules)
+    .where(inArray(contractModules.contractId, [...contractIds]))
+    .orderBy(asc(contractModules.module))
+  for (const row of rows) {
+    const list = out.get(row.contractId) ?? []
+    list.push({ module: row.module, allClasses: row.allClasses, classIds: [...row.classIds] })
+    out.set(row.contractId, list)
+  }
+  return out
+}
+
+async function contractsWithModules(
+  tx: Transaction,
+  rows: ContractRow[],
+): Promise<ContractRecord[]> {
+  const modules = await modulesOf(
+    tx,
+    rows.map((row) => row.id),
+  )
+  return rows.map((row) => contractRecord(row, modules.get(row.id) ?? []))
+}
+
+async function institutionOf(
+  tx: Transaction,
+  institutionId: string | null,
+): Promise<SchoolInstitution | null> {
+  const [row] = await tx
+    .select({
+      id: institutions.id,
+      kind: institutions.kind,
+      name: institutions.name,
+      unitName: institutions.unitName,
+      status: institutions.status,
+    })
+    .from(institutions)
+    .where(scoped(institutions.id, institutionId))
+    .limit(1)
+  return row ?? null
+}
+
+async function chargesOf(tx: Transaction, institutionId: string | null): Promise<ChargeRecord[]> {
+  const rows = await tx
+    .select()
+    .from(charges)
+    .where(scoped(charges.institutionId, institutionId))
+    .orderBy(desc(charges.month), desc(charges.createdAt), desc(charges.id))
+  return rows.map(chargeRecord)
+}
+
+async function stepsOf(
+  tx: Transaction,
+  institutionId: string | null,
+): Promise<ImplantationStepRecord[]> {
+  const rows = await tx
+    .select()
+    .from(implantationSteps)
+    .where(scoped(implantationSteps.institutionId, institutionId))
+    .orderBy(
+      asc(implantationSteps.sort),
+      asc(implantationSteps.createdAt),
+      asc(implantationSteps.id),
+    )
+  return rows.map(stepRecord)
+}
+
+function contractSet(change: ContractChange) {
+  return {
+    ...(change.status !== undefined ? { status: change.status } : {}),
+    ...(change.seats !== undefined ? { seats: change.seats } : {}),
+    ...(change.maxTeachers !== undefined ? { maxTeachers: change.maxTeachers } : {}),
+    ...(change.priceBands !== undefined ? { priceBands: change.priceBands } : {}),
+    ...(change.implantationCents !== undefined
+      ? { implantationCents: change.implantationCents }
+      : {}),
+    ...(change.startsOn !== undefined ? { startsOn: change.startsOn } : {}),
+    ...(change.endsOn !== undefined ? { endsOn: change.endsOn } : {}),
+    ...(change.noticeOn !== undefined ? { noticeOn: change.noticeOn } : {}),
+    updatedAt: sql`now()`,
+  }
+}
+
+/**
+ * A porta da equipe do Sistema Zero (Admin, papel `institutions_staff`). ⚠️ Toda consulta filtra
+ * pela escola pedida: é filtro de AUTORIZAÇÃO (o papel da equipe vê todas).
+ */
+export class DrizzleSchoolStaffRepository implements SchoolStaffRepository {
+  constructor(private readonly db: Database) {}
+
+  institution(institutionId: string): Promise<SchoolInstitution | null> {
+    return withStaff(this.db, (tx) => institutionOf(tx, institutionId))
+  }
+
+  contracts(institutionId: string): Promise<ContractRecord[]> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await tx
+        .select()
+        .from(contracts)
+        .where(eq(contracts.institutionId, institutionId))
+        .orderBy(desc(contracts.createdAt), desc(contracts.id))
+      return contractsWithModules(tx, rows)
+    })
+  }
+
+  contract(institutionId: string, contractId: string): Promise<ContractRecord | null> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await tx
+        .select()
+        .from(contracts)
+        .where(and(eq(contracts.institutionId, institutionId), eq(contracts.id, contractId)))
+        .limit(1)
+      const [record] = await contractsWithModules(tx, rows)
+      return record ?? null
+    })
+  }
+
+  charges(institutionId: string): Promise<ChargeRecord[]> {
+    return withStaff(this.db, (tx) => chargesOf(tx, institutionId))
+  }
+
+  charge(institutionId: string, chargeId: string): Promise<ChargeRecord | null> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(charges)
+        .where(and(eq(charges.institutionId, institutionId), eq(charges.id, chargeId)))
+        .limit(1)
+      return row ? chargeRecord(row) : null
+    })
+  }
+
+  steps(institutionId: string): Promise<ImplantationStepRecord[]> {
+    return withStaff(this.db, (tx) => stepsOf(tx, institutionId))
+  }
+
+  teacherCounts(institutionId: string): Promise<SchoolTeacherCounts> {
+    return withStaff(this.db, (tx) => teacherCountsOf(tx, institutionId))
+  }
+
+  seatsUsed(institutionId: string): Promise<number> {
+    return withStaff(this.db, (tx) => seatsUsedOf(tx, institutionId))
+  }
+
+  classIds(institutionId: string): Promise<string[]> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await tx
+        .select({ id: classes.id })
+        .from(classes)
+        .where(eq(classes.institutionId, institutionId))
+      return rows.map((row) => row.id)
+    })
+  }
+
+  createContract(input: NewContract): Promise<ContractRecord> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .insert(contracts)
+        .values({
+          institutionId: input.institutionId,
+          seats: input.seats,
+          maxTeachers: input.maxTeachers,
+          priceBands: input.priceBands,
+          implantationCents: input.implantationCents,
+          startsOn: input.startsOn,
+          endsOn: input.endsOn,
+          createdBy: input.createdBy,
+        })
+        .returning()
+      if (!row) throw new Error('Contrato não gravado')
+      return contractRecord(row, [])
+    })
+  }
+
+  changeContract(
+    institutionId: string,
+    contractId: string,
+    expected: readonly SchoolContractStatus[],
+    change: ContractChange,
+    guard?: (counts: SchoolCounts) => void,
+  ): Promise<ContractRecord | null> {
+    return withConflicts(() =>
+      withStaff(this.db, async (tx) => {
+        if (guard) {
+          await lockSchoolTeachers(tx, institutionId)
+          guard({
+            professors: await professorInvitationsTaken(tx, institutionId),
+            seatsUsed: await seatsUsedOf(tx, institutionId),
+          })
+        }
+        const rows = await tx
+          .update(contracts)
+          .set(contractSet(change))
+          .where(
+            and(
+              eq(contracts.institutionId, institutionId),
+              eq(contracts.id, contractId),
+              inArray(contracts.status, [...expected]),
+            ),
+          )
+          .returning()
+        const [record] = await contractsWithModules(tx, rows)
+        return record ?? null
+      }),
+    )
+  }
+
+  setModules(
+    institutionId: string,
+    contractId: string,
+    modules: readonly ContractModuleRecord[],
+  ): Promise<ContractModuleRecord[] | null> {
+    return withStaff(this.db, async (tx) => {
+      const [found] = await tx
+        .select({ id: contracts.id })
+        .from(contracts)
+        .where(and(eq(contracts.institutionId, institutionId), eq(contracts.id, contractId)))
+        .limit(1)
+      if (!found) return null
+      const keep = modules.map((m) => m.module)
+      await tx
+        .delete(contractModules)
+        .where(
+          and(
+            eq(contractModules.contractId, contractId),
+            keep.length ? notInArray(contractModules.module, keep) : undefined,
+          ),
+        )
+      for (const module of modules) {
+        await tx
+          .insert(contractModules)
+          .values({
+            contractId,
+            institutionId,
+            module: module.module,
+            allClasses: module.allClasses,
+            classIds: [...module.classIds],
+          })
+          .onConflictDoUpdate({
+            target: [contractModules.contractId, contractModules.module],
+            set: {
+              allClasses: module.allClasses,
+              classIds: [...module.classIds],
+              updatedAt: sql`now()`,
+            },
+          })
+      }
+      return (await modulesOf(tx, [contractId])).get(contractId) ?? []
+    })
+  }
+
+  createCharge(input: NewCharge): Promise<ChargeRecord> {
+    return withConflicts(() =>
+      withStaff(this.db, async (tx) => {
+        const [row] = await tx
+          .insert(charges)
+          .values({
+            institutionId: input.institutionId,
+            contractId: input.contractId,
+            kind: input.kind,
+            month: input.month,
+            seats: input.seats,
+            amountCents: input.amountCents,
+            dueOn: input.dueOn,
+            pixText: input.pixText,
+            createdBy: input.createdBy,
+          })
+          .returning()
+        if (!row) throw new Error('Cobrança não gravada')
+        return chargeRecord(row)
+      }),
+    )
+  }
+
+  changeCharge(
+    institutionId: string,
+    chargeId: string,
+    expected: readonly SchoolChargeStatus[],
+    change: ChargeChange,
+  ): Promise<ChargeRecord | null> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .update(charges)
+        .set({
+          ...(change.status !== undefined ? { status: change.status } : {}),
+          ...(change.pixText !== undefined ? { pixText: change.pixText } : {}),
+          ...(change.invoiceStorageKey !== undefined
+            ? { invoiceStorageKey: change.invoiceStorageKey }
+            : {}),
+          ...(change.dueOn !== undefined ? { dueOn: change.dueOn } : {}),
+          ...(change.paidAt !== undefined ? { paidAt: change.paidAt } : {}),
+          updatedAt: sql`now()`,
+        })
+        .where(
+          and(
+            eq(charges.institutionId, institutionId),
+            eq(charges.id, chargeId),
+            inArray(charges.status, [...expected]),
+          ),
+        )
+        .returning()
+      return row ? chargeRecord(row) : null
+    })
+  }
+
+  createStep(input: NewImplantationStep): Promise<ImplantationStepRecord> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .insert(implantationSteps)
+        .values({
+          institutionId: input.institutionId,
+          contractId: input.contractId,
+          kind: input.kind,
+          title: input.title,
+          detail: input.detail,
+          scheduledAt: input.scheduledAt,
+          sort: input.sort,
+        })
+        .returning()
+      if (!row) throw new Error('Passo não gravado')
+      return stepRecord(row)
+    })
+  }
+
+  changeStep(
+    institutionId: string,
+    stepId: string,
+    change: ImplantationStepChange,
+  ): Promise<ImplantationStepRecord | null> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .update(implantationSteps)
+        .set({
+          ...(change.kind !== undefined ? { kind: change.kind } : {}),
+          ...(change.title !== undefined ? { title: change.title } : {}),
+          ...(change.detail !== undefined ? { detail: change.detail } : {}),
+          ...(change.scheduledAt !== undefined ? { scheduledAt: change.scheduledAt } : {}),
+          ...(change.doneAt !== undefined ? { doneAt: change.doneAt } : {}),
+          ...(change.sort !== undefined ? { sort: change.sort } : {}),
+          updatedAt: sql`now()`,
+        })
+        .where(
+          and(eq(implantationSteps.institutionId, institutionId), eq(implantationSteps.id, stepId)),
+        )
+        .returning()
+      return row ? stepRecord(row) : null
+    })
+  }
+
+  deleteStep(institutionId: string, stepId: string): Promise<boolean> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await tx
+        .delete(implantationSteps)
+        .where(
+          and(eq(implantationSteps.institutionId, institutionId), eq(implantationSteps.id, stepId)),
+        )
+        .returning({ id: implantationSteps.id })
+      return rows.length > 0
+    })
+  }
+}
+
+/**
+ * O que o espaço da escola lê e grava numa transação de `withInstitution`. ⚠️ Sem filtro por
+ * `institution_id`: quem filtra é a política de linha (um filtro aqui esconderia uma política
+ * furada). A pessoa e o papel são filtros de AUTORIZAÇÃO.
+ */
+class DrizzleSchoolTx implements SchoolTenantTx {
+  constructor(
+    private readonly tx: Transaction,
+    private readonly institutionId: string,
+  ) {}
+
+  /** O convite aceito da pessoa com o papel, nesta escola. */
+  async isMember(userId: string, role: InstitutionStaffRole): Promise<boolean> {
+    const [row] = await this.tx
+      .select({ id: invitations.id })
+      .from(invitations)
+      .where(
+        and(
+          eq(invitations.status, 'accepted'),
+          eq(invitations.acceptedUserId, userId),
+          eq(invitations.role, role),
+        ),
+      )
+      .limit(1)
+    return Boolean(row)
+  }
+
+  institution(): Promise<SchoolInstitution | null> {
+    return institutionOf(this.tx, null)
+  }
+
+  async staffPerson(userId: string): Promise<SchoolStaffPerson | null> {
+    const [person] = await this.staffPeople([userId])
+    return person ?? null
+  }
+
+  async staffPeople(userIds: readonly string[]): Promise<SchoolStaffPerson[]> {
+    if (!userIds.length) return []
+    const rows = await this.tx
+      .select({
+        userId: invitations.acceptedUserId,
+        name: invitations.acceptedName,
+        role: invitations.role,
+      })
+      .from(invitations)
+      .where(
+        and(eq(invitations.status, 'accepted'), inArray(invitations.acceptedUserId, [...userIds])),
+      )
+      .orderBy(desc(invitations.acceptedAt), desc(invitations.id))
+    const people = new Map<string, SchoolStaffPerson>()
+    for (const row of rows) {
+      if (!row.userId) continue
+      const person = people.get(row.userId) ?? { userId: row.userId, name: null, roles: [] }
+      person.name ??= row.name
+      if (!person.roles.includes(row.role)) person.roles.push(row.role)
+      people.set(row.userId, person)
+    }
+    return [...people.values()]
+  }
+
+  async contractInForce(): Promise<ContractRecord | null> {
+    const rows = await this.tx
+      .select()
+      .from(contracts)
+      .where(inArray(contracts.status, [...SCHOOL_CONTRACT_IN_FORCE_STATUSES]))
+      .limit(1)
+    const [record] = await contractsWithModules(this.tx, rows)
+    return record ?? null
+  }
+
+  teacherCounts(): Promise<SchoolTeacherCounts> {
+    return teacherCountsOf(this.tx, null)
+  }
+
+  seatsUsed(): Promise<number> {
+    return seatsUsedOf(this.tx, null)
+  }
+
+  charges(): Promise<ChargeRecord[]> {
+    return chargesOf(this.tx, null)
+  }
+
+  steps(): Promise<ImplantationStepRecord[]> {
+    return stepsOf(this.tx, null)
+  }
+
+  async years(): Promise<SchoolYearRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(schoolYears)
+      .orderBy(desc(schoolYears.startsOn), desc(schoolYears.id))
+    return rows.map(yearRecord)
+  }
+
+  async findYear(yearId: string): Promise<SchoolYearRecord | null> {
+    const [row] = await this.tx
+      .select()
+      .from(schoolYears)
+      .where(eq(schoolYears.id, yearId))
+      .limit(1)
+    return row ? yearRecord(row) : null
+  }
+
+  async createYear(input: NewSchoolYear): Promise<SchoolYearRecord> {
+    const [row] = await this.tx
+      .insert(schoolYears)
+      .values({ institutionId: this.institutionId, ...input })
+      .returning()
+    if (!row) throw new Error('Ano letivo não gravado')
+    return yearRecord(row)
+  }
+
+  async updateYear(yearId: string, patch: SchoolYearPatch): Promise<SchoolYearRecord | null> {
+    const [row] = await this.tx
+      .update(schoolYears)
+      .set({ ...patch, updatedAt: sql`now()` })
+      .where(eq(schoolYears.id, yearId))
+      .returning()
+    return row ? yearRecord(row) : null
+  }
+
+  private async withTeachers(rows: ClassRow[]): Promise<SchoolClassRecord[]> {
+    if (!rows.length) return []
+    const teachers = await this.tx
+      .select({ classId: classTeachers.classId, userId: classTeachers.userId })
+      .from(classTeachers)
+      .where(
+        inArray(
+          classTeachers.classId,
+          rows.map((row) => row.id),
+        ),
+      )
+      .orderBy(asc(classTeachers.createdAt), asc(classTeachers.userId))
+    const byClass = new Map<string, string[]>()
+    for (const t of teachers) byClass.set(t.classId, [...(byClass.get(t.classId) ?? []), t.userId])
+    return rows.map((row) => classRecord(row, byClass.get(row.id) ?? []))
+  }
+
+  async classes(filter: { schoolYearId?: string }): Promise<SchoolClassRecord[]> {
+    const rows = await this.tx
+      .select()
+      .from(classes)
+      .where(filter.schoolYearId ? eq(classes.schoolYearId, filter.schoolYearId) : undefined)
+      .orderBy(asc(classes.name), asc(classes.id))
+    return this.withTeachers(rows)
+  }
+
+  async findClass(classId: string): Promise<SchoolClassRecord | null> {
+    const rows = await this.tx.select().from(classes).where(eq(classes.id, classId)).limit(1)
+    const [record] = await this.withTeachers(rows)
+    return record ?? null
+  }
+
+  async createClass(input: NewSchoolClass): Promise<SchoolClassRecord> {
+    const [row] = await this.tx
+      .insert(classes)
+      .values({ institutionId: this.institutionId, ...input })
+      .returning()
+    if (!row) throw new Error('Turma não gravada')
+    return classRecord(row, [])
+  }
+
+  async updateClass(classId: string, patch: SchoolClassPatch): Promise<SchoolClassRecord | null> {
+    const rows = await this.tx
+      .update(classes)
+      .set({ ...patch, updatedAt: sql`now()` })
+      .where(and(eq(classes.id, classId), eq(classes.status, 'ativa')))
+      .returning()
+    const [record] = await this.withTeachers(rows)
+    return record ?? null
+  }
+
+  async closeClass(classId: string, at: Date): Promise<SchoolClassRecord | null> {
+    const rows = await this.tx
+      .update(classes)
+      .set({ status: 'encerrada', endedAt: at, updatedAt: sql`now()` })
+      .where(and(eq(classes.id, classId), eq(classes.status, 'ativa')))
+      .returning()
+    const [record] = await this.withTeachers(rows)
+    return record ?? null
+  }
+
+  async closeClassesOfYear(yearId: string, at: Date): Promise<number> {
+    const rows = await this.tx
+      .update(classes)
+      .set({ status: 'encerrada', endedAt: at, updatedAt: sql`now()` })
+      .where(and(eq(classes.schoolYearId, yearId), eq(classes.status, 'ativa')))
+      .returning({ id: classes.id })
+    return rows.length
+  }
+
+  lockTeachers(): Promise<void> {
+    return lockSchoolTeachers(this.tx, this.institutionId)
+  }
+
+  async teachingProfessors(): Promise<string[]> {
+    const rows = await this.tx
+      .selectDistinct({ userId: classTeachers.userId })
+      .from(classTeachers)
+      .innerJoin(
+        invitations,
+        and(
+          eq(invitations.acceptedUserId, classTeachers.userId),
+          eq(invitations.status, 'accepted'),
+          eq(invitations.role, 'professor'),
+        ),
+      )
+    return rows.map((row) => row.userId)
+  }
+
+  async addTeacher(classId: string, userId: string): Promise<void> {
+    await this.tx
+      .insert(classTeachers)
+      .values({ classId, institutionId: this.institutionId, userId })
+      .onConflictDoNothing()
+  }
+
+  async removeTeacher(classId: string, userId: string): Promise<boolean> {
+    const rows = await this.tx
+      .delete(classTeachers)
+      .where(and(eq(classTeachers.classId, classId), eq(classTeachers.userId, userId)))
+      .returning({ userId: classTeachers.userId })
+    return rows.length > 0
+  }
+
+  async classesTaughtBy(
+    userId: string,
+  ): Promise<(SchoolClassRecord & { schoolYearLabel: string })[]> {
+    const rows = await this.tx
+      .select({ row: classes, schoolYearLabel: schoolYears.label })
+      .from(classes)
+      .innerJoin(classTeachers, eq(classTeachers.classId, classes.id))
+      .innerJoin(schoolYears, eq(schoolYears.id, classes.schoolYearId))
+      .where(
+        and(
+          eq(classTeachers.userId, userId),
+          eq(classes.status, 'ativa'),
+          ne(schoolYears.status, 'encerrado'),
+        ),
+      )
+      .orderBy(desc(schoolYears.startsOn), asc(classes.name), asc(classes.id))
+    const records = await this.withTeachers(rows.map((r) => r.row))
+    return records.map((record, i) => ({
+      ...record,
+      schoolYearLabel: rows[i]?.schoolYearLabel ?? '',
+    }))
+  }
+
+  async studentsByClass(_classIds: readonly string[]): Promise<Map<string, number>> {
+    // ⚠️ Costura do E3: a matrícula na turma (`enrollments.class_id`) chega lá. Até então, nenhum
+    // aluno está numa turma.
+    return new Map()
+  }
+}
+
+/** A porta do espaço de UMA escola: cada `run` é uma transação de `withInstitution`. */
+export class DrizzleSchoolTenantRepository implements SchoolTenantRepository {
+  constructor(
+    private readonly db: Database,
+    readonly institutionId: string,
+  ) {}
+
+  run<T>(
+    member: SchoolMemberRef | null,
+    work: (tx: SchoolTenantTx) => Promise<T>,
+  ): Promise<SchoolRun<T>> {
+    return withConflicts(() =>
+      withInstitution(this.db, this.institutionId, async (tx): Promise<SchoolRun<T>> => {
+        const reads = new DrizzleSchoolTx(tx, this.institutionId)
+        // O convite aceito NA MESMA transação: tirar da equipe vale na hora.
+        if (member && !(await reads.isMember(member.userId, member.role))) return { ok: false }
+        return { ok: true, value: await work(reads) }
+      }),
+    )
+  }
+}
+
+/** Fábrica do espaço de cada escola (uma instância por pedido, presa ao id). */
+export function schoolTenantFactory(db: Database) {
+  return (institutionId: string): SchoolTenantRepository =>
+    new DrizzleSchoolTenantRepository(db, institutionId)
+}

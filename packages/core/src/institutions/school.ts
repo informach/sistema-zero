@@ -1,0 +1,465 @@
+/**
+ * Sistema Zero Escola, lote E2 (04/12/2026): a unidade, o ano letivo, as turmas e quem dá aula
+ * nelas, o contrato com as vagas e as faixas congeladas, a Biblioteca Escolar, as cobranças do mês e
+ * os passos e encontros da implantação. Os ids são gravados no banco do `institutions` (CHECKs):
+ * valor novo é acréscimo, com CHECK novo lá. As vistas servem o Admin (a equipe do Sistema Zero) e
+ * o app Escola (gestão, coordenação e professor). O preço sai de `../school-pricing`.
+ *
+ * Sem zod e sem nada de servidor: roda no navegador.
+ */
+
+import type { SchoolMonthlyPrice, SchoolPriceBand } from '../school-pricing'
+import type { InstitutionGrade, InstitutionStaffRole, InstitutionStatus } from './index'
+
+function includes<T extends string>(list: readonly T[], value: unknown): value is T {
+  return typeof value === 'string' && (list as readonly string[]).includes(value)
+}
+
+/** Texto curto aparado, com os espaços juntados, entre `min` e `max` caracteres; senão `null`. */
+function shortText(raw: string, min: number, max: number): string | null {
+  const text = raw.replace(/\s+/g, ' ').trim()
+  return text.length >= min && text.length <= max ? text : null
+}
+
+const DAY_MS = 86_400_000
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/
+
+/** O dia `AAAA-MM-DD` existe no calendário? (31/02 não existe.) */
+export function isSchoolDay(value: unknown): value is string {
+  if (typeof value !== 'string' || !DAY_KEY.test(value)) return false
+  const time = Date.parse(`${value}T00:00:00.000Z`)
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value
+}
+
+/** O dia `AAAA-MM-DD` somado de `days` dias de calendário. */
+export function addSchoolDays(day: string, days: number): string {
+  if (!isSchoolDay(day)) throw new RangeError(`Dia inválido: ${day}`)
+  return new Date(Date.parse(`${day}T00:00:00.000Z`) + days * DAY_MS).toISOString().slice(0, 10)
+}
+
+// ── A unidade ───────────────────────────────────────────────────────────────────────────────
+
+/** O nome da unidade que as pessoas veem ("Unidade Centro"): aparado, de 2 a 120 caracteres. */
+export function normalizeSchoolUnitName(raw: string): string | null {
+  return shortText(raw, 2, 120)
+}
+
+// ── O ano letivo ────────────────────────────────────────────────────────────────────────────
+
+export const SCHOOL_YEAR_STATUSES = ['planejado', 'ativo', 'encerrado'] as const
+export type SchoolYearStatus = (typeof SCHOOL_YEAR_STATUSES)[number]
+
+export const SCHOOL_YEAR_STATUS_LABELS: Readonly<Record<SchoolYearStatus, string>> = {
+  planejado: 'Planejado',
+  ativo: 'Em andamento',
+  encerrado: 'Encerrado',
+}
+
+export function isSchoolYearStatus(value: unknown): value is SchoolYearStatus {
+  return includes(SCHOOL_YEAR_STATUSES, value)
+}
+
+/** O nome do ano letivo ("2027"): aparado, de 1 a 40 caracteres. */
+export function normalizeSchoolYearLabel(raw: string): string | null {
+  return shortText(raw, 1, 40)
+}
+
+/**
+ * As mudanças de situação do ano letivo: planejado vira em andamento ou encerrado; em andamento
+ * vira encerrado. Encerrado não volta. A mesma situação vale (nada muda).
+ */
+export function schoolYearTransitionAllowed(from: SchoolYearStatus, to: SchoolYearStatus): boolean {
+  if (from === to) return true
+  if (from === 'planejado') return true
+  return from === 'ativo' && to === 'encerrado'
+}
+
+// ── A turma ─────────────────────────────────────────────────────────────────────────────────
+
+export const SCHOOL_CLASS_SHIFTS = ['manha', 'tarde', 'integral', 'noite'] as const
+export type SchoolClassShift = (typeof SCHOOL_CLASS_SHIFTS)[number]
+
+export const SCHOOL_CLASS_SHIFT_LABELS: Readonly<Record<SchoolClassShift, string>> = {
+  manha: 'Manhã',
+  tarde: 'Tarde',
+  integral: 'Integral',
+  noite: 'Noite',
+}
+
+export function isSchoolClassShift(value: unknown): value is SchoolClassShift {
+  return includes(SCHOOL_CLASS_SHIFTS, value)
+}
+
+export const SCHOOL_CLASS_STATUSES = ['ativa', 'encerrada'] as const
+export type SchoolClassStatus = (typeof SCHOOL_CLASS_STATUSES)[number]
+
+export const SCHOOL_CLASS_STATUS_LABELS: Readonly<Record<SchoolClassStatus, string>> = {
+  ativa: 'Ativa',
+  encerrada: 'Encerrada',
+}
+
+/** Cabem até 40 alunos por turma (G7). */
+export const SCHOOL_CLASS_MAX_STUDENTS = 40
+
+/** O nome da turma ("6º A"): aparado, de 1 a 40 caracteres. */
+export function normalizeSchoolClassName(raw: string): string | null {
+  return shortText(raw, 1, 40)
+}
+
+/** Quem pode dar aula numa turma: professor e coordenação, com o convite aceito na escola. */
+export const SCHOOL_CLASS_TEACHER_ROLES = [
+  'professor',
+  'coordenacao',
+] as const satisfies readonly InstitutionStaffRole[]
+
+export function isSchoolClassTeacherRole(value: unknown): boolean {
+  return includes(SCHOOL_CLASS_TEACHER_ROLES, value)
+}
+
+/**
+ * A conversa com o Zappy na turma: desligada, só quando o professor liga durante a aula, ou livre.
+ * Até o 9º ano, o ano escolar decide (E6); no ensino médio, a escola escolhe por turma.
+ */
+export const SCHOOL_ZAPPY_RULES = ['desligado', 'em_aula', 'livre'] as const
+export type SchoolZappyRule = (typeof SCHOOL_ZAPPY_RULES)[number]
+
+export const SCHOOL_ZAPPY_RULE_LABELS: Readonly<Record<SchoolZappyRule, string>> = {
+  desligado: 'Desligada',
+  em_aula: 'Quando o professor liga',
+  livre: 'Livre',
+}
+
+export function isSchoolZappyRule(value: unknown): value is SchoolZappyRule {
+  return includes(SCHOOL_ZAPPY_RULES, value)
+}
+
+/** As séries do ensino médio: só nelas a turma escolhe a regra do Zappy. */
+export const SCHOOL_HIGH_SCHOOL_GRADES = [
+  'em1',
+  'em2',
+  'em3',
+] as const satisfies readonly InstitutionGrade[]
+
+export function isHighSchoolGrade(grade: InstitutionGrade): boolean {
+  return includes(SCHOOL_HIGH_SCHOOL_GRADES, grade)
+}
+
+/** A regra do médio enquanto a escola não escolhe outra. */
+export const SCHOOL_HIGH_SCHOOL_DEFAULT_ZAPPY_RULE: SchoolZappyRule = 'em_aula'
+
+const EARLY_YEARS: readonly InstitutionGrade[] = ['ef1', 'ef2', 'ef3', 'ef4', 'ef5']
+
+/**
+ * A regra do Zappy que vale na turma: até o 5º ano, desligada; do 6º ao 9º, só quando o professor
+ * liga durante a aula; no médio, a escolhida pela turma (sem escolha, a padrão).
+ */
+export function schoolClassZappyRule(
+  grade: InstitutionGrade,
+  chosen: SchoolZappyRule | null,
+): SchoolZappyRule {
+  if (EARLY_YEARS.includes(grade)) return 'desligado'
+  if (!isHighSchoolGrade(grade)) return 'em_aula'
+  return chosen ?? SCHOOL_HIGH_SCHOOL_DEFAULT_ZAPPY_RULE
+}
+
+// ── O contrato ──────────────────────────────────────────────────────────────────────────────
+
+export const SCHOOL_CONTRACT_STATUSES = ['rascunho', 'ativo', 'em_aviso', 'encerrado'] as const
+export type SchoolContractStatus = (typeof SCHOOL_CONTRACT_STATUSES)[number]
+
+export const SCHOOL_CONTRACT_STATUS_LABELS: Readonly<Record<SchoolContractStatus, string>> = {
+  rascunho: 'Rascunho',
+  ativo: 'Em vigor',
+  em_aviso: 'Em aviso para sair',
+  encerrado: 'Encerrado',
+}
+
+/** O contrato em vigor (no máximo um por escola: único parcial no banco). */
+export const SCHOOL_CONTRACT_IN_FORCE_STATUSES = [
+  'ativo',
+  'em_aviso',
+] as const satisfies readonly SchoolContractStatus[]
+
+export function isSchoolContractInForce(status: SchoolContractStatus): boolean {
+  return includes(SCHOOL_CONTRACT_IN_FORCE_STATUSES, status)
+}
+
+/** O aviso para sair: o contrato termina 90 dias depois do aviso. */
+export const SCHOOL_CONTRACT_NOTICE_DAYS = 90
+
+/** O último dia do contrato depois do aviso dado em `noticeOn` (`AAAA-MM-DD`). */
+export function schoolContractEndAfterNotice(noticeOn: string): string {
+  return addSchoolDays(noticeOn, SCHOOL_CONTRACT_NOTICE_DAYS)
+}
+
+/** As bibliotecas que a escola contrata à parte, com as turmas cobertas. */
+export const SCHOOL_MODULES = ['biblioteca_escolar'] as const
+export type SchoolModule = (typeof SCHOOL_MODULES)[number]
+
+export const SCHOOL_MODULE_LABELS: Readonly<Record<SchoolModule, string>> = {
+  biblioteca_escolar: 'Biblioteca Escolar',
+}
+
+export function isSchoolModule(value: unknown): value is SchoolModule {
+  return includes(SCHOOL_MODULES, value)
+}
+
+// ── As cobranças ────────────────────────────────────────────────────────────────────────────
+
+export const SCHOOL_CHARGE_KINDS = ['mensal', 'implantacao'] as const
+export type SchoolChargeKind = (typeof SCHOOL_CHARGE_KINDS)[number]
+
+export const SCHOOL_CHARGE_KIND_LABELS: Readonly<Record<SchoolChargeKind, string>> = {
+  mensal: 'Mensalidade',
+  implantacao: 'Implantação',
+}
+
+export function isSchoolChargeKind(value: unknown): value is SchoolChargeKind {
+  return includes(SCHOOL_CHARGE_KINDS, value)
+}
+
+export const SCHOOL_CHARGE_STATUSES = ['aberta', 'paga', 'cancelada'] as const
+export type SchoolChargeStatus = (typeof SCHOOL_CHARGE_STATUSES)[number]
+
+export const SCHOOL_CHARGE_STATUS_LABELS: Readonly<Record<SchoolChargeStatus, string>> = {
+  aberta: 'Em aberto',
+  paga: 'Paga',
+  cancelada: 'Cancelada',
+}
+
+/** O dia de vencimento quando a equipe não diz outro ("Próxima cobrança em 10 de março"). */
+export const SCHOOL_CHARGE_DUE_DAY = 10
+/** O texto do Pix copia e cola (o código EMV tem bem menos que isso). */
+export const SCHOOL_PIX_TEXT_MAX = 1000
+/** A chave do arquivo da nota fiscal no armazenamento (o envio do arquivo é do Admin). */
+export const SCHOOL_INVOICE_KEY_MAX = 300
+
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/
+
+/** O mês da cobrança, `AAAA-MM`. */
+export function isSchoolMonth(value: unknown): value is string {
+  return typeof value === 'string' && MONTH.test(value)
+}
+
+/** O vencimento padrão da cobrança do mês (`AAAA-MM-10`). */
+export function schoolChargeDefaultDueOn(month: string): string {
+  return `${month}-${String(SCHOOL_CHARGE_DUE_DAY).padStart(2, '0')}`
+}
+
+// ── A implantação ───────────────────────────────────────────────────────────────────────────
+
+export const SCHOOL_IMPLANTATION_STEP_KINDS = ['passo', 'encontro'] as const
+export type SchoolImplantationStepKind = (typeof SCHOOL_IMPLANTATION_STEP_KINDS)[number]
+
+export const SCHOOL_IMPLANTATION_STEP_KIND_LABELS: Readonly<
+  Record<SchoolImplantationStepKind, string>
+> = {
+  passo: 'Passo',
+  encontro: 'Encontro',
+}
+
+export function isSchoolImplantationStepKind(value: unknown): value is SchoolImplantationStepKind {
+  return includes(SCHOOL_IMPLANTATION_STEP_KINDS, value)
+}
+
+/** O título do passo ("Criar as turmas"): aparado, de 2 a 120 caracteres. */
+export function normalizeSchoolStepTitle(raw: string): string | null {
+  return shortText(raw, 2, 120)
+}
+
+/** A linha de explicação do passo tem até 300 caracteres. */
+export const SCHOOL_STEP_DETAIL_MAX = 300
+
+/** A linha de explicação do passo, aparada e com os espaços juntados (vazia vira `null`). */
+export function normalizeSchoolStepDetail(raw: string): string | null {
+  return raw.replace(/\s+/g, ' ').trim() || null
+}
+
+// ── As vistas ───────────────────────────────────────────────────────────────────────────────
+
+export interface SchoolYearView {
+  id: string
+  label: string
+  startsOn: string
+  endsOn: string
+  status: SchoolYearStatus
+  createdAt: string
+  updatedAt: string
+}
+
+/** Quem dá aula na turma. `active: false` quando a pessoa saiu da equipe (a linha fica). */
+export interface SchoolClassTeacherView {
+  userId: string
+  /** O nome do aceite do convite (retrato daquele momento), ou `null`. */
+  name: string | null
+  /** O papel do convite aceito; `null` quando a pessoa não está mais na equipe. */
+  role: InstitutionStaffRole | null
+  active: boolean
+}
+
+export interface SchoolClassView {
+  id: string
+  schoolYearId: string
+  name: string
+  grade: InstitutionGrade
+  shift: SchoolClassShift
+  /** Até quantos alunos cabem (de 1 a 40). */
+  capacity: number
+  status: SchoolClassStatus
+  /** A regra escolhida pela turma (só no médio; até o 9º, `null`). */
+  zappyRule: SchoolZappyRule | null
+  /** A regra que vale (`schoolClassZappyRule`). */
+  zappy: SchoolZappyRule
+  teachers: SchoolClassTeacherView[]
+  /** Alunos com matrícula ativa na turma. A matrícula na turma chega no E3: até lá, 0. */
+  students: number
+  /** A turma está coberta pela Biblioteca Escolar do contrato em vigor. */
+  libraryCovered: boolean
+  endedAt: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface SchoolContractModuleView {
+  module: SchoolModule
+  allClasses: boolean
+  /** As turmas cobertas, quando não são todas. */
+  classIds: string[]
+}
+
+/** O contrato como a equipe do Sistema Zero o lê (Admin). */
+export interface SchoolContractView {
+  id: string
+  status: SchoolContractStatus
+  seats: number
+  maxTeachers: number
+  /** As faixas congeladas no contrato (o preço não muda quando as faixas do dia mudam). */
+  priceBands: SchoolPriceBand[]
+  /** O preço do mês com as vagas e as faixas do contrato. */
+  monthly: SchoolMonthlyPrice
+  implantationCents: number
+  startsOn: string
+  endsOn: string | null
+  noticeOn: string | null
+  modules: SchoolContractModuleView[]
+  createdBy: string
+  createdAt: string
+  updatedAt: string
+}
+
+/** O contrato como a gestão da escola o lê (G5): com as vagas usadas e os professores. */
+export interface SchoolContractSummaryView {
+  id: string
+  status: SchoolContractStatus
+  seats: number
+  /** Alunos com matrícula ativa (E3 passa a contar a matrícula na turma). */
+  seatsUsed: number
+  seatsFree: number
+  maxTeachers: number
+  /** Professores com o convite aceito. */
+  teachersActive: number
+  /** Convites de professor enviados e ainda não aceitos (também os vencidos não cancelados). */
+  teachersInvited: number
+  /** Quantos professores ainda cabem no plano. */
+  teachersFree: number
+  priceBands: SchoolPriceBand[]
+  monthly: SchoolMonthlyPrice
+  implantationCents: number
+  startsOn: string
+  endsOn: string | null
+  noticeOn: string | null
+  noticeDays: number
+  modules: SchoolContractModuleView[]
+}
+
+/** A cobrança como a equipe a lê (Admin): com a chave do arquivo da nota. */
+export interface SchoolChargeView {
+  id: string
+  contractId: string
+  kind: SchoolChargeKind
+  month: string
+  /** As vagas cobradas (só na mensalidade). */
+  seats: number | null
+  amountCents: number
+  dueOn: string
+  status: SchoolChargeStatus
+  pixText: string | null
+  invoiceStorageKey: string | null
+  paidAt: string | null
+  createdBy: string
+  createdAt: string
+  updatedAt: string
+}
+
+/**
+ * A cobrança como a gestão da escola a lê (G5). O texto do Pix só enquanto está em aberto; a nota
+ * só diz se existe (o arquivo sai por um link do app, nunca pela chave).
+ */
+export interface SchoolChargeSpaceView {
+  id: string
+  kind: SchoolChargeKind
+  month: string
+  seats: number | null
+  amountCents: number
+  dueOn: string
+  status: SchoolChargeStatus
+  pixText: string | null
+  invoiceAvailable: boolean
+  paidAt: string | null
+}
+
+export interface SchoolImplantationStepView {
+  id: string
+  contractId: string
+  kind: SchoolImplantationStepKind
+  title: string
+  detail: string | null
+  scheduledAt: string | null
+  doneAt: string | null
+  sort: number
+}
+
+export interface SchoolImplantationView {
+  steps: SchoolImplantationStepView[]
+  done: number
+  total: number
+}
+
+/** A visão da unidade para quem trabalha nela (G3, cabeçalho do app). */
+export interface SchoolUnitView {
+  institution: {
+    id: string
+    name: string
+    unitName: string | null
+    status: InstitutionStatus
+  }
+  /** O papel de quem lê (o de maior alcance do vínculo). */
+  role: InstitutionStaffRole
+  activeYear: SchoolYearView | null
+  /** Vagas do contrato em vigor (gestão e coordenação; o professor recebe `null`). */
+  seats: { contracted: number; used: number; free: number } | null
+  /** Professores no plano (gestão e coordenação; o professor recebe `null`). */
+  teachers: { active: number; invited: number; max: number } | null
+}
+
+/** A turma do professor (P1 Minhas turmas). */
+export interface SchoolTeacherClassView {
+  id: string
+  schoolYearId: string
+  schoolYearLabel: string
+  name: string
+  grade: InstitutionGrade
+  shift: SchoolClassShift
+  /** A matrícula na turma chega no E3: até lá, 0. */
+  students: number
+}
+
+/** O bloco da escola na página da instituição no Admin. */
+export interface SchoolAdminView {
+  unitName: string | null
+  contracts: SchoolContractView[]
+  charges: SchoolChargeView[]
+  steps: SchoolImplantationStepView[]
+  seatsUsed: number
+  teachers: { active: number; invited: number }
+}

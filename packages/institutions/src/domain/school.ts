@@ -1,0 +1,541 @@
+import {
+  type InstitutionGrade,
+  type InstitutionKind,
+  type InstitutionStaffRole,
+  type InstitutionStatus,
+  type SchoolChargeKind,
+  type SchoolChargeSpaceView,
+  type SchoolChargeStatus,
+  type SchoolChargeView,
+  type SchoolClassShift,
+  type SchoolClassStatus,
+  type SchoolClassTeacherView,
+  type SchoolClassView,
+  type SchoolContractModuleView,
+  type SchoolContractStatus,
+  type SchoolContractView,
+  type SchoolImplantationStepKind,
+  type SchoolImplantationStepView,
+  type SchoolModule,
+  type SchoolStaffRole,
+  type SchoolYearStatus,
+  type SchoolYearView,
+  type SchoolZappyRule,
+  schoolClassZappyRule,
+} from '@sistemazero/core/institutions'
+import { type SchoolPriceBand, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
+
+// Sistema Zero Escola, lote E2 (04/12/2026): a unidade, o ano letivo, as turmas e quem dá aula
+// nelas, o contrato com as vagas e as faixas congeladas, as bibliotecas, as cobranças e a
+// implantação. O vocabulário e as vistas moram em `@sistemazero/core/institutions` (`school.ts`).
+
+// ── Erros ───────────────────────────────────────────────────────────────────────────────────
+
+/** 400 `SCHOOL_INVALID`: o pedido não cabe na regra (a frase vai na resposta). */
+export class SchoolInvalidError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'SchoolInvalidError'
+  }
+}
+
+/** 404 `SCHOOL_NOT_FOUND`: o item não existe nesta escola (o de outra escola é invisível). */
+export class SchoolNotFoundError extends Error {
+  constructor(message = 'Não encontramos este item nesta escola.') {
+    super(message)
+    this.name = 'SchoolNotFoundError'
+  }
+}
+
+/** 409 `SCHOOL_CONFLICT`: a mudança não cabe na situação de agora, ou já existe igual. */
+export class SchoolConflictError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'SchoolConflictError'
+  }
+}
+
+/** 409 `TEACHER_LIMIT`: o plano da escola já tem todos os professores que cabem. */
+export class TeacherLimitError extends Error {
+  constructor(readonly max: number) {
+    super(
+      `O plano desta escola tem até ${max} ${max === 1 ? 'professor' : 'professores'}. Para chamar outro, cancele um convite ou tire alguém da equipe.`,
+    )
+    this.name = 'TeacherLimitError'
+  }
+}
+
+/** 409 `INSTITUTION_UNAVAILABLE`: escola pausada ou encerrada lê, mas não muda as turmas. */
+export class SchoolUnavailableError extends Error {
+  constructor() {
+    super('Esta escola não está em uso agora. Dá para ver, mas não mudar as turmas.')
+    this.name = 'SchoolUnavailableError'
+  }
+}
+
+export const SCHOOL_FORBIDDEN_MESSAGES = {
+  notAllowed: 'Esta parte é da equipe da escola.',
+  supportWrite: 'A sessão de suporte não muda as turmas da escola.',
+  management: 'Esta parte é da gestão da escola.',
+  organize: 'Esta parte é da gestão e da coordenação da escola.',
+  leftTeam: 'Você não faz mais parte da equipe desta escola.',
+  linkUpstream: 'Não foi possível conferir o seu acesso agora. Tente de novo em instantes.',
+} as const
+
+// ── Quem age ────────────────────────────────────────────────────────────────────────────────
+
+/** Quem trabalha na escola, pelo vínculo do cabeçalho (o de maior alcance). */
+export interface SchoolActor {
+  userId: string
+  name: string | null
+  role: SchoolStaffRole
+}
+
+/** O que o espaço confere no banco a cada pedido: o convite aceito com a pessoa e o papel. */
+export interface SchoolMemberRef {
+  userId: string
+  role: InstitutionStaffRole
+}
+
+// ── Registros ───────────────────────────────────────────────────────────────────────────────
+
+export interface SchoolInstitution {
+  id: string
+  kind: InstitutionKind
+  name: string
+  unitName: string | null
+  status: InstitutionStatus
+}
+
+/** Uma pessoa da equipe com o convite aceito: o nome do aceite e os papéis. */
+export interface SchoolStaffPerson {
+  userId: string
+  name: string | null
+  roles: InstitutionStaffRole[]
+}
+
+export interface SchoolYearRecord {
+  id: string
+  label: string
+  startsOn: string
+  endsOn: string
+  status: SchoolYearStatus
+  createdAt: string
+  updatedAt: string
+}
+
+export interface SchoolClassRecord {
+  id: string
+  schoolYearId: string
+  name: string
+  grade: InstitutionGrade
+  shift: SchoolClassShift
+  capacity: number
+  zappyRule: SchoolZappyRule | null
+  status: SchoolClassStatus
+  endedAt: string | null
+  createdAt: string
+  updatedAt: string
+  /** Quem dá aula (as linhas de `class_teachers`, também de quem saiu da equipe). */
+  teacherIds: string[]
+}
+
+export interface ContractModuleRecord {
+  module: SchoolModule
+  allClasses: boolean
+  classIds: string[]
+}
+
+export interface ContractRecord {
+  id: string
+  institutionId: string
+  status: SchoolContractStatus
+  seats: number
+  maxTeachers: number
+  priceBands: SchoolPriceBand[]
+  implantationCents: number
+  startsOn: string
+  endsOn: string | null
+  noticeOn: string | null
+  createdBy: string
+  createdAt: string
+  updatedAt: string
+  modules: ContractModuleRecord[]
+}
+
+export interface ChargeRecord {
+  id: string
+  institutionId: string
+  contractId: string
+  kind: SchoolChargeKind
+  month: string
+  seats: number | null
+  amountCents: number
+  dueOn: string
+  status: SchoolChargeStatus
+  pixText: string | null
+  invoiceStorageKey: string | null
+  paidAt: string | null
+  createdBy: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ImplantationStepRecord {
+  id: string
+  institutionId: string
+  contractId: string
+  kind: SchoolImplantationStepKind
+  title: string
+  detail: string | null
+  scheduledAt: string | null
+  doneAt: string | null
+  sort: number
+  createdAt: string
+  updatedAt: string
+}
+
+/** Professores no plano: convites aceitos e convites enviados ainda não aceitos. */
+export interface SchoolTeacherCounts {
+  active: number
+  invited: number
+}
+
+// ── Entradas ────────────────────────────────────────────────────────────────────────────────
+
+export interface NewSchoolYear {
+  label: string
+  startsOn: string
+  endsOn: string
+  status: SchoolYearStatus
+}
+
+export interface SchoolYearPatch {
+  label?: string
+  startsOn?: string
+  endsOn?: string
+  status?: SchoolYearStatus
+}
+
+export interface NewSchoolClass {
+  schoolYearId: string
+  name: string
+  grade: InstitutionGrade
+  shift: SchoolClassShift
+  capacity: number
+  zappyRule: SchoolZappyRule | null
+}
+
+export interface SchoolClassPatch {
+  name?: string
+  shift?: SchoolClassShift
+  capacity?: number
+  zappyRule?: SchoolZappyRule | null
+}
+
+export interface NewContract {
+  institutionId: string
+  seats: number
+  maxTeachers: number
+  priceBands: SchoolPriceBand[]
+  implantationCents: number
+  startsOn: string
+  endsOn: string | null
+  createdBy: string
+}
+
+export interface ContractChange {
+  status?: SchoolContractStatus
+  seats?: number
+  maxTeachers?: number
+  priceBands?: SchoolPriceBand[]
+  implantationCents?: number
+  startsOn?: string
+  endsOn?: string | null
+  noticeOn?: string | null
+}
+
+/** O que a mudança do contrato confere dentro da transação (a regra é do serviço). */
+export interface SchoolCounts {
+  /** Convites de professor enviados ou aceitos (não cancelados nem retirados). */
+  professors: number
+  seatsUsed: number
+}
+
+export interface NewCharge {
+  institutionId: string
+  contractId: string
+  kind: SchoolChargeKind
+  month: string
+  seats: number | null
+  amountCents: number
+  dueOn: string
+  pixText: string | null
+  createdBy: string
+}
+
+export interface ChargeChange {
+  status?: SchoolChargeStatus
+  pixText?: string | null
+  invoiceStorageKey?: string | null
+  dueOn?: string
+  paidAt?: Date | null
+}
+
+export interface NewImplantationStep {
+  institutionId: string
+  contractId: string
+  kind: SchoolImplantationStepKind
+  title: string
+  detail: string | null
+  scheduledAt: Date | null
+  sort: number
+}
+
+export interface ImplantationStepChange {
+  kind?: SchoolImplantationStepKind
+  title?: string
+  detail?: string | null
+  scheduledAt?: Date | null
+  doneAt?: Date | null
+  sort?: number
+}
+
+// ── Portas ──────────────────────────────────────────────────────────────────────────────────
+
+/**
+ * A porta da equipe do Sistema Zero (Admin, papel `institutions_staff`). ⚠️ Toda consulta filtra
+ * pela instituição pedida (o papel da equipe vê todas). As violações de único viram
+ * `SchoolConflictError` com a frase.
+ */
+export interface SchoolStaffRepository {
+  institution(institutionId: string): Promise<SchoolInstitution | null>
+  contracts(institutionId: string): Promise<ContractRecord[]>
+  contract(institutionId: string, contractId: string): Promise<ContractRecord | null>
+  charges(institutionId: string): Promise<ChargeRecord[]>
+  charge(institutionId: string, chargeId: string): Promise<ChargeRecord | null>
+  steps(institutionId: string): Promise<ImplantationStepRecord[]>
+  teacherCounts(institutionId: string): Promise<SchoolTeacherCounts>
+  seatsUsed(institutionId: string): Promise<number>
+  /** Os ids das turmas da escola (as bibliotecas só cobrem turmas dela). */
+  classIds(institutionId: string): Promise<string[]>
+  createContract(input: NewContract): Promise<ContractRecord>
+  /**
+   * Muda o contrato só se a situação ainda é uma das esperadas (`null` quando não achou ou mudou).
+   * `guard` roda NA MESMA transação, com a contagem de professores travada, antes de gravar (pode
+   * lançar e nada muda).
+   */
+  changeContract(
+    institutionId: string,
+    contractId: string,
+    expected: readonly SchoolContractStatus[],
+    change: ContractChange,
+    guard?: (counts: SchoolCounts) => void,
+  ): Promise<ContractRecord | null>
+  /** Troca as bibliotecas do contrato pelas pedidas (`null` quando o contrato não existe). */
+  setModules(
+    institutionId: string,
+    contractId: string,
+    modules: readonly ContractModuleRecord[],
+  ): Promise<ContractModuleRecord[] | null>
+  createCharge(input: NewCharge): Promise<ChargeRecord>
+  changeCharge(
+    institutionId: string,
+    chargeId: string,
+    expected: readonly SchoolChargeStatus[],
+    change: ChargeChange,
+  ): Promise<ChargeRecord | null>
+  createStep(input: NewImplantationStep): Promise<ImplantationStepRecord>
+  changeStep(
+    institutionId: string,
+    stepId: string,
+    change: ImplantationStepChange,
+  ): Promise<ImplantationStepRecord | null>
+  deleteStep(institutionId: string, stepId: string): Promise<boolean>
+}
+
+/**
+ * O que o espaço da escola lê e grava dentro de UMA transação (`withInstitution`). ⚠️ Sem filtro
+ * por `institution_id`: quem filtra é a política de linha. Os filtros por pessoa e papel são de
+ * AUTORIZAÇÃO.
+ */
+export interface SchoolTenantTx {
+  institution(): Promise<SchoolInstitution | null>
+  /** A pessoa com convite aceito nesta escola (`null` quando não está na equipe). */
+  staffPerson(userId: string): Promise<SchoolStaffPerson | null>
+  staffPeople(userIds: readonly string[]): Promise<SchoolStaffPerson[]>
+  contractInForce(): Promise<ContractRecord | null>
+  teacherCounts(): Promise<SchoolTeacherCounts>
+  /**
+   * Alunos com matrícula ativa (as inscrições confirmadas). ⚠️ Costura do E3: a matrícula na turma
+   * passa a contar aqui.
+   */
+  seatsUsed(): Promise<number>
+  charges(): Promise<ChargeRecord[]>
+  steps(): Promise<ImplantationStepRecord[]>
+  years(): Promise<SchoolYearRecord[]>
+  findYear(yearId: string): Promise<SchoolYearRecord | null>
+  createYear(input: NewSchoolYear): Promise<SchoolYearRecord>
+  updateYear(yearId: string, patch: SchoolYearPatch): Promise<SchoolYearRecord | null>
+  classes(filter: { schoolYearId?: string }): Promise<SchoolClassRecord[]>
+  findClass(classId: string): Promise<SchoolClassRecord | null>
+  createClass(input: NewSchoolClass): Promise<SchoolClassRecord>
+  updateClass(classId: string, patch: SchoolClassPatch): Promise<SchoolClassRecord | null>
+  /** Encerra a turma ativa (`null` quando não achou ou já estava encerrada). */
+  closeClass(classId: string, at: Date): Promise<SchoolClassRecord | null>
+  /** Encerra as turmas ativas do ano letivo (o ano foi encerrado). */
+  closeClassesOfYear(yearId: string, at: Date): Promise<number>
+  /** Trava a contagem de professores da escola até o fim da transação (convites e turmas). */
+  lockTeachers(): Promise<void>
+  /** Quem dá aula em alguma turma e tem o convite de PROFESSOR aceito (pessoas distintas). */
+  teachingProfessors(): Promise<string[]>
+  /** Põe quem dá aula (repetir não faz nada). */
+  addTeacher(classId: string, userId: string): Promise<void>
+  removeTeacher(classId: string, userId: string): Promise<boolean>
+  /** As turmas ativas em que a pessoa dá aula, com o nome do ano letivo (anos não encerrados). */
+  classesTaughtBy(userId: string): Promise<(SchoolClassRecord & { schoolYearLabel: string })[]>
+  /** Alunos por turma. ⚠️ Costura do E3: a matrícula na turma chega lá; até então, nenhum. */
+  studentsByClass(classIds: readonly string[]): Promise<Map<string, number>>
+}
+
+export type SchoolRun<T> = { ok: true; value: T } | { ok: false }
+
+/** A porta do espaço de UMA escola: cada `run` é uma transação de `withInstitution`. */
+export interface SchoolTenantRepository {
+  readonly institutionId: string
+  /**
+   * Confere ANTES, na mesma transação, o convite aceito da pessoa com o papel (`{ ok: false }` quando
+   * não há: tirar da equipe vale na hora) e então roda `work`.
+   */
+  run<T>(
+    member: SchoolMemberRef | null,
+    work: (tx: SchoolTenantTx) => Promise<T>,
+  ): Promise<SchoolRun<T>>
+}
+
+// ── Vistas ──────────────────────────────────────────────────────────────────────────────────
+
+export function schoolYearView(record: SchoolYearRecord): SchoolYearView {
+  return {
+    id: record.id,
+    label: record.label,
+    startsOn: record.startsOn,
+    endsOn: record.endsOn,
+    status: record.status,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  }
+}
+
+export function moduleView(module: ContractModuleRecord): SchoolContractModuleView {
+  return { module: module.module, allClasses: module.allClasses, classIds: [...module.classIds] }
+}
+
+/** A turma está coberta pela Biblioteca Escolar do contrato em vigor? */
+export function libraryCovers(contract: ContractRecord | null, classId: string): boolean {
+  const library = contract?.modules.find((m) => m.module === 'biblioteca_escolar')
+  return Boolean(library && (library.allClasses || library.classIds.includes(classId)))
+}
+
+export function schoolClassView(
+  record: SchoolClassRecord,
+  ctx: {
+    people: ReadonlyMap<string, SchoolStaffPerson>
+    contract: ContractRecord | null
+    students: ReadonlyMap<string, number>
+  },
+): SchoolClassView {
+  const teachers: SchoolClassTeacherView[] = record.teacherIds.map((userId) => {
+    const person = ctx.people.get(userId)
+    const role =
+      person?.roles.find((r) => r === 'professor') ??
+      person?.roles.find((r) => r === 'coordenacao') ??
+      person?.roles[0] ??
+      null
+    return { userId, name: person?.name ?? null, role, active: Boolean(person) }
+  })
+  return {
+    id: record.id,
+    schoolYearId: record.schoolYearId,
+    name: record.name,
+    grade: record.grade,
+    shift: record.shift,
+    capacity: record.capacity,
+    status: record.status,
+    zappyRule: record.zappyRule,
+    zappy: schoolClassZappyRule(record.grade, record.zappyRule),
+    teachers,
+    students: ctx.students.get(record.id) ?? 0,
+    libraryCovered: libraryCovers(ctx.contract, record.id),
+    endedAt: record.endedAt,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  }
+}
+
+export function contractView(record: ContractRecord): SchoolContractView {
+  return {
+    id: record.id,
+    status: record.status,
+    seats: record.seats,
+    maxTeachers: record.maxTeachers,
+    priceBands: record.priceBands.map((band) => ({ ...band })),
+    monthly: schoolMonthlyPrice(record.seats, record.priceBands),
+    implantationCents: record.implantationCents,
+    startsOn: record.startsOn,
+    endsOn: record.endsOn,
+    noticeOn: record.noticeOn,
+    modules: record.modules.map(moduleView),
+    createdBy: record.createdBy,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  }
+}
+
+export function chargeView(record: ChargeRecord): SchoolChargeView {
+  return {
+    id: record.id,
+    contractId: record.contractId,
+    kind: record.kind,
+    month: record.month,
+    seats: record.seats,
+    amountCents: record.amountCents,
+    dueOn: record.dueOn,
+    status: record.status,
+    pixText: record.pixText,
+    invoiceStorageKey: record.invoiceStorageKey,
+    paidAt: record.paidAt,
+    createdBy: record.createdBy,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  }
+}
+
+/** A cobrança para a gestão: o Pix só em aberto; a nota só diz se existe; nada da equipe. */
+export function chargeSpaceView(record: ChargeRecord): SchoolChargeSpaceView {
+  return {
+    id: record.id,
+    kind: record.kind,
+    month: record.month,
+    seats: record.seats,
+    amountCents: record.amountCents,
+    dueOn: record.dueOn,
+    status: record.status,
+    pixText: record.status === 'aberta' ? record.pixText : null,
+    invoiceAvailable: record.invoiceStorageKey !== null,
+    paidAt: record.paidAt,
+  }
+}
+
+export function stepView(record: ImplantationStepRecord): SchoolImplantationStepView {
+  return {
+    id: record.id,
+    contractId: record.contractId,
+    kind: record.kind,
+    title: record.title,
+    detail: record.detail,
+    scheduledAt: record.scheduledAt,
+    doneAt: record.doneAt,
+    sort: record.sort,
+  }
+}

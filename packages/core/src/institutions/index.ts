@@ -182,6 +182,8 @@ export interface InstitutionView {
   status: InstitutionStatus
   /** CNPJ sem pontuação (pode ser alfanumérico), ou `null`. */
   document: string | null
+  /** E2 (Sistema Zero Escola): o nome da unidade que as pessoas veem ("Unidade Centro"). */
+  unitName: string | null
   createdAt: string
   updatedAt: string
 }
@@ -443,6 +445,11 @@ export interface InvitationPublicView {
   /** E-mail mascarado: `pa***@exemplo.com.br`. */
   emailHint: string
   state: InvitationPublicState
+  /**
+   * E2 (Sistema Zero Escola, G1): o nome da unidade ("Unidade Centro"), ou `null`. Opcional: o
+   * serviço de antes não manda.
+   */
+  unitName?: string | null
 }
 
 /** O que o aceite devolve. */
@@ -785,4 +792,5 @@ export function ageOnDay(birthDate: string, dayKey: string): number | null {
 // funções, e em `assignments.ts`, que importa daqui só TIPOS: o ciclo de import é seguro. O Biome
 // põe as linhas em ordem alfabética: nenhum deles lê valor de outro no nível do módulo.
 export * from './assignments'
+export * from './school'
 export * from './walls'

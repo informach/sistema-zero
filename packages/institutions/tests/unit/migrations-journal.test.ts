@@ -55,4 +55,13 @@ describe('journal de migrations', () => {
       at('0015_e1_sem_tabela_de_codigos') + 1,
     )
   })
+  it('E2: a 0017 (gerada) cria as tabelas da escola e a 0018 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0017_e2_escola_unidade_turma_contrato')).toBe(
+      at('0016_e1_cancelar_inscricoes_pendentes') + 1,
+    )
+    // Tabela nova sem as políticas reprova a bateria: as duas sobem juntas, nesta ordem.
+    expect(at('0018_e2_escola_rls')).toBe(at('0017_e2_escola_unidade_turma_contrato') + 1)
+  })
 })

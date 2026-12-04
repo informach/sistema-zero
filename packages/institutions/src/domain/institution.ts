@@ -46,6 +46,8 @@ export interface InstitutionPatch {
   name?: string
   status?: InstitutionStatus
   contractModes?: InstitutionContractMode[]
+  /** E2: o nome da unidade (`null` apaga). */
+  unitName?: string | null
 }
 
 export interface NewInvitation {
@@ -87,7 +89,14 @@ export interface InvitationAcceptance {
 /** O convite achado pelo token, com a instituição dele (consulta pública e aceite). */
 export interface InvitationWithInstitution {
   invitation: InvitationRecord
-  institution: { id: string; name: string; kind: InstitutionKind; status: InstitutionStatus }
+  institution: {
+    id: string
+    name: string
+    kind: InstitutionKind
+    status: InstitutionStatus
+    /** E2: o nome da unidade (G1). */
+    unitName: string | null
+  }
 }
 
 /** Um convite ABERTO (pendente ou aceito) para o mesmo e-mail já existe na instituição. */
@@ -128,7 +137,12 @@ export interface TenantInstitutionRepository {
   findInvitation(invitationId: string): Promise<InvitationRecord | null>
   /** O convite aberto (pendente, mesmo vencido, ou aceito) deste e-mail, se houver. */
   openInvitationFor(email: string): Promise<InvitationRecord | null>
-  /** Lança `InvitationConflictError` quando já há um convite aberto para o e-mail. */
+  /**
+   * Lança `InvitationConflictError` quando já há um convite aberto para o e-mail. E2: o convite de
+   * PROFESSOR lança `TeacherLimitError` quando a escola já tem os professores que cabem no plano
+   * (convites enviados ou aceitos; o limite do contrato em vigor, ou 4), conferido na mesma
+   * transação, com a contagem travada.
+   */
   createInvitation(input: NewInvitation): Promise<InvitationRecord>
   /** Token e prazo novos, só no pendente (o token antigo para de valer). */
   renewInvitation(

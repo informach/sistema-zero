@@ -10,6 +10,7 @@ import {
   institutionMuralDefaultOn,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
+import { SCHOOL_MAX_TEACHERS } from '@sistemazero/core/school-pricing'
 import { InstitutionEnrollmentService } from '../../src/application/institution-enrollment.service'
 import type {
   EnrollmentInstitution,
@@ -37,6 +38,7 @@ import type {
   LessonEvidenceCall,
   SendEmailInput,
 } from '../../src/domain/invitation'
+import { TeacherLimitError } from '../../src/domain/school'
 import { type InMemoryIdentityIntentRepository, inMemoryIdentity } from './in-memory-identity'
 
 export const silentLogger: Logger = {
@@ -118,6 +120,7 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
       contractModes: [...input.contractModes],
       status: 'preparando',
       document: input.document,
+      unitName: null,
       createdAt: now,
       updatedAt: now,
     }
@@ -199,6 +202,11 @@ function strip(row: StoredInvitation): InvitationRecord {
 export class InMemoryInvitationStore implements InvitationLookupRepository {
   identity?: InMemoryIdentityIntentRepository
   readonly rows: StoredInvitation[] = []
+  /**
+   * E2: até quantos professores cabem na escola (o contrato em vigor; sem ele, 4). O falso da
+   * escola (`in-memory-school.ts`) liga aqui o contrato dele.
+   */
+  teacherLimit: (institutionId: string) => number = () => SCHOOL_MAX_TEACHERS
   private seq = 0
 
   constructor(readonly staff: InMemoryStaffRepository) {}
@@ -227,6 +235,7 @@ export class InMemoryInvitationStore implements InvitationLookupRepository {
         name: institution.name,
         kind: institution.kind,
         status: institution.status,
+        unitName: institution.unitName,
       },
     }
   }
@@ -274,6 +283,14 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
   async createInvitation(input: NewInvitation): Promise<InvitationRecord> {
     if (this.store.byToken(input.tokenHash)) throw new Error('token repetido')
     if (await this.openInvitationFor(input.email)) throw new InvitationConflictError()
+    // E2: o limite de professores do plano (convites enviados, também vencidos, ou aceitos).
+    if (input.role === 'professor') {
+      const max = this.store.teacherLimit(this.institutionId)
+      const taken = this.own().filter(
+        (r) => r.role === 'professor' && (r.status === 'pending' || r.status === 'accepted'),
+      ).length
+      if (taken >= max) throw new TeacherLimitError(max)
+    }
     const row: StoredInvitation = {
       id: this.store.id(),
       institutionId: this.institutionId,

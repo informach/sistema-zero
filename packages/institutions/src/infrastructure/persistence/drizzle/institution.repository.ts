@@ -27,10 +27,16 @@ import type {
   MuralTenantRepository,
   MuralToggleResult,
 } from '../../../domain/mural'
+import { TeacherLimitError } from '../../../domain/school'
 import type { Database } from './db'
 import { endIdentityIntents } from './identity-intent-transitions'
 import { isUniqueViolation } from './pg-errors'
 import { enrollments, institutions, invitations, staffEntries } from './schema'
+import {
+  lockSchoolTeachers,
+  professorInvitationsTaken,
+  schoolTeacherLimit,
+} from './school.repository'
 import { type Transaction, withInstitution, withStaff } from './tenant'
 
 type InstitutionRow = typeof institutions.$inferSelect
@@ -50,6 +56,7 @@ function institutionView(row: InstitutionRow): InstitutionView {
     contractModes: [...row.contractModes],
     status: row.status,
     document: row.document,
+    unitName: row.unitName,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   }
@@ -367,6 +374,7 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
           ...(patch.name !== undefined ? { name: patch.name } : {}),
           ...(patch.status !== undefined ? { status: patch.status } : {}),
           ...(patch.contractModes !== undefined ? { contractModes: patch.contractModes } : {}),
+          ...(patch.unitName !== undefined ? { unitName: patch.unitName } : {}),
           // Lote 17: o nome e a situação vão ao mural do hub (pedido de sincronização junto).
           ...(patch.name !== undefined || patch.status !== undefined
             ? { muralSyncRequestedAt: NEXT_MURAL_SYNC_REQUEST }
@@ -484,6 +492,13 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
   async createInvitation(input: NewInvitation): Promise<InvitationRecord> {
     try {
       return await this.run(async (tx) => {
+        // E2: o limite de professores do plano, na mesma transação e com a contagem travada (dois
+        // convites ao mesmo tempo não passam do limite).
+        if (input.role === 'professor') {
+          await lockSchoolTeachers(tx, this.institutionId)
+          const max = await schoolTeacherLimit(tx, null)
+          if ((await professorInvitationsTaken(tx, null)) >= max) throw new TeacherLimitError(max)
+        }
         const [row] = await tx
           .insert(invitations)
           .values({
@@ -608,6 +623,7 @@ export class DrizzleInvitationLookupRepository implements InvitationLookupReposi
             name: institutions.name,
             kind: institutions.kind,
             status: institutions.status,
+            unitName: institutions.unitName,
           },
         })
         .from(invitations)

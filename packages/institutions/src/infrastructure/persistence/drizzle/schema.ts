@@ -24,12 +24,43 @@ import {
   type InstitutionKind,
   type InstitutionStaffRole,
   type InstitutionStatus,
+  SCHOOL_CHARGE_KINDS,
+  SCHOOL_CHARGE_STATUSES,
+  SCHOOL_CLASS_MAX_STUDENTS,
+  SCHOOL_CLASS_SHIFTS,
+  SCHOOL_CLASS_STATUSES,
+  SCHOOL_CONTRACT_IN_FORCE_STATUSES,
+  SCHOOL_CONTRACT_STATUSES,
+  SCHOOL_HIGH_SCHOOL_GRADES,
+  SCHOOL_IMPLANTATION_STEP_KINDS,
+  SCHOOL_INVOICE_KEY_MAX,
+  SCHOOL_MODULES,
+  SCHOOL_PIX_TEXT_MAX,
+  SCHOOL_STEP_DETAIL_MAX,
+  SCHOOL_YEAR_STATUSES,
+  SCHOOL_ZAPPY_RULES,
+  type SchoolChargeKind,
+  type SchoolChargeStatus,
+  type SchoolClassShift,
+  type SchoolClassStatus,
+  type SchoolContractStatus,
+  type SchoolImplantationStepKind,
+  type SchoolModule,
+  type SchoolYearStatus,
+  type SchoolZappyRule,
 } from '@sistemazero/core/institutions'
 import { LESSON_SET_MAX_LESSONS } from '@sistemazero/core/lesson-sets'
+import {
+  SCHOOL_MAX_SEATS,
+  SCHOOL_MAX_TEACHERS,
+  SCHOOL_MIN_SEATS,
+  type SchoolPriceBand,
+} from '@sistemazero/core/school-pricing'
 import { SKILL_IDS, type SkillId } from '@sistemazero/core/skills'
 import { sql } from 'drizzle-orm'
 import {
   boolean,
+  char,
   check,
   date,
   foreignKey,
@@ -93,6 +124,8 @@ export const institutions = institutionsSchema.table(
     muralSyncRequestedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     /** O pedido mais novo que o hub já recebeu (`greatest`: nunca volta para trás). */
     muralSyncedAt: timestamp({ withTimezone: true }),
+    /** E2 (Sistema Zero Escola): o nome da unidade que as pessoas veem ("Unidade Centro"). */
+    unitName: varchar({ length: 120 }),
   },
   (t) => [
     uniqueIndex('institutions_slug_uq').on(t.slug),
@@ -113,6 +146,10 @@ export const institutions = institutionsSchema.table(
     check(
       'institutions_document_check',
       sql`${t.document} is null or ${t.document} ~ '^[0-9A-Z]{12}[0-9]{2}$'`,
+    ),
+    check(
+      'institutions_unit_name_check',
+      sql`${t.unitName} is null or (char_length(${t.unitName}) between 2 and 120 and ${t.unitName} = btrim(${t.unitName}))`,
     ),
   ],
 )
@@ -609,6 +646,297 @@ export const enrollmentAuthorizationDecisions = institutionsSchema.table(
   ],
 )
 
+// ── A escola: unidade, ano letivo, turmas, contrato, cobranças e implantação (E2) ──────────────
+// Sistema Zero Escola, lote E2 (04/12/2026). O vocabulário mora em `@sistemazero/core/institutions`
+// (`school.ts`) e o preço em `@sistemazero/core/school-pricing`. Tabelas na `0017` (gerada) e as
+// políticas de linha e as permissões do espaço na `0018_e2_escola_rls` (escrita à mão): a escola lê
+// tudo o que é dela e grava só o ano letivo, as turmas e quem dá aula nelas; contrato, bibliotecas,
+// cobranças e implantação são gravados só pela equipe do Sistema Zero (Admin).
+
+/** O ano letivo da escola ("2027"). No máximo um em andamento por escola (único parcial). */
+export const schoolYears = institutionsSchema.table(
+  'school_years',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    label: varchar({ length: 40 }).notNull(),
+    startsOn: date({ mode: 'string' }).notNull(),
+    endsOn: date({ mode: 'string' }).notNull(),
+    status: text().$type<SchoolYearStatus>().notNull().default('planejado'),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta das turmas (a turma de A nunca aponta para o ano de B).
+    unique('school_years_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('school_years_label_uq').on(t.institutionId, t.label),
+    uniqueIndex('school_years_active_uq').on(t.institutionId).where(sql`${t.status} = 'ativo'`),
+    check('school_years_status_check', sql`${t.status} in (${sqlList(SCHOOL_YEAR_STATUSES)})`),
+    check(
+      'school_years_label_check',
+      sql`char_length(${t.label}) between 1 and 40 and ${t.label} = btrim(${t.label})`,
+    ),
+    check('school_years_dates_check', sql`${t.endsOn} > ${t.startsOn}`),
+  ],
+)
+
+/**
+ * A turma ("6º A"), sempre num ano letivo DA MESMA escola (FK composta). Até 40 alunos. A regra do
+ * Zappy só é escolhida no ensino médio; até o 9º ano, o ano escolar decide (E6).
+ */
+export const classes = institutionsSchema.table(
+  'classes',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    schoolYearId: uuid().notNull(),
+    name: varchar({ length: 40 }).notNull(),
+    grade: text().$type<InstitutionGrade>().notNull(),
+    shift: text().$type<SchoolClassShift>().notNull(),
+    capacity: smallint().notNull().default(SCHOOL_CLASS_MAX_STUDENTS),
+    zappyRule: text().$type<SchoolZappyRule>(),
+    status: text().$type<SchoolClassStatus>().notNull().default('ativa'),
+    endedAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo da FK composta de quem dá aula (e, no E3, da matrícula na turma).
+    unique('classes_id_institution_uq').on(t.id, t.institutionId),
+    foreignKey({
+      name: 'classes_school_year_fk',
+      columns: [t.schoolYearId, t.institutionId],
+      foreignColumns: [schoolYears.id, schoolYears.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('classes_name_uq').on(t.schoolYearId, t.name),
+    index('classes_institution_idx').on(t.institutionId, t.schoolYearId),
+    check(
+      'classes_name_check',
+      sql`char_length(${t.name}) between 1 and 40 and ${t.name} = btrim(${t.name})`,
+    ),
+    check('classes_grade_check', sql`${t.grade} in (${sqlList(INSTITUTION_GRADES)})`),
+    check('classes_shift_check', sql`${t.shift} in (${sqlList(SCHOOL_CLASS_SHIFTS)})`),
+    check(
+      'classes_capacity_check',
+      sql`${t.capacity} between 1 and ${sql.raw(String(SCHOOL_CLASS_MAX_STUDENTS))}`,
+    ),
+    // A regra do Zappy só no médio (no fundamental, o ano escolar decide).
+    check(
+      'classes_zappy_rule_check',
+      sql`${t.zappyRule} is null or (${t.zappyRule} in (${sqlList(SCHOOL_ZAPPY_RULES)}) and ${t.grade} in (${sqlList(SCHOOL_HIGH_SCHOOL_GRADES)}))`,
+    ),
+    check('classes_status_check', sql`${t.status} in (${sqlList(SCHOOL_CLASS_STATUSES)})`),
+    check('classes_ended_check', sql`(${t.status} = 'encerrada') = (${t.endedAt} is not null)`),
+  ],
+)
+
+/**
+ * Quem dá aula na turma: uma pessoa da equipe da escola (convite aceito de professor ou coordenação;
+ * o serviço confere). A FK composta garante que a linha de A nunca aponta para a turma de B. Quem
+ * sai da equipe continua aqui como histórico; só conta e aparece como ativo quem tem o convite
+ * aceito.
+ */
+export const classTeachers = institutionsSchema.table(
+  'class_teachers',
+  {
+    classId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    userId: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'class_teachers_pk', columns: [t.classId, t.userId] }),
+    foreignKey({
+      name: 'class_teachers_class_fk',
+      columns: [t.classId, t.institutionId],
+      foreignColumns: [classes.id, classes.institutionId],
+    }).onDelete('cascade'),
+    index('class_teachers_user_idx').on(t.institutionId, t.userId),
+  ],
+)
+
+/**
+ * O contrato da escola: um plano só, com os alunos incluídos; muda a quantidade de vagas (mínimo 20)
+ * e de professores (até 4). As faixas de preço são CONGELADAS no contrato (cópia das do dia). O aviso
+ * para sair dá 90 dias (`ends_on = notice_on + 90`). No máximo um contrato em vigor (ativo ou em
+ * aviso) por escola (único parcial).
+ */
+export const contracts = institutionsSchema.table(
+  'contracts',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    status: text().$type<SchoolContractStatus>().notNull().default('rascunho'),
+    seats: integer().notNull(),
+    maxTeachers: smallint().notNull().default(SCHOOL_MAX_TEACHERS),
+    priceBands: jsonb().$type<SchoolPriceBand[]>().notNull(),
+    implantationCents: integer().notNull(),
+    startsOn: date({ mode: 'string' }).notNull(),
+    endsOn: date({ mode: 'string' }),
+    noticeOn: date({ mode: 'string' }),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo das FKs compostas das bibliotecas, das cobranças e da implantação.
+    unique('contracts_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('contracts_in_force_uq')
+      .on(t.institutionId)
+      .where(sql`${t.status} in (${sqlList(SCHOOL_CONTRACT_IN_FORCE_STATUSES)})`),
+    index('contracts_institution_idx').on(t.institutionId, t.createdAt),
+    check('contracts_status_check', sql`${t.status} in (${sqlList(SCHOOL_CONTRACT_STATUSES)})`),
+    check(
+      'contracts_seats_check',
+      sql`${t.seats} between ${sql.raw(String(SCHOOL_MIN_SEATS))} and ${sql.raw(String(SCHOOL_MAX_SEATS))}`,
+    ),
+    check(
+      'contracts_max_teachers_check',
+      sql`${t.maxTeachers} between 1 and ${sql.raw(String(SCHOOL_MAX_TEACHERS))}`,
+    ),
+    check(
+      'contracts_price_bands_check',
+      sql`jsonb_typeof(${t.priceBands}) = 'array' and jsonb_array_length(${t.priceBands}) between 1 and 20`,
+    ),
+    check('contracts_implantation_check', sql`${t.implantationCents} >= 0`),
+    check('contracts_dates_check', sql`${t.endsOn} is null or ${t.endsOn} >= ${t.startsOn}`),
+    // O aviso só existe no contrato em aviso ou encerrado; em aviso, sempre com o aviso e o fim.
+    check(
+      'contracts_notice_check',
+      sql`(${t.noticeOn} is null or ${t.status} in ('em_aviso','encerrado')) and (${t.status} <> 'em_aviso' or (${t.noticeOn} is not null and ${t.endsOn} is not null))`,
+    ),
+  ],
+)
+
+/** As bibliotecas contratadas à parte (Biblioteca Escolar), com as turmas cobertas. */
+export const contractModules = institutionsSchema.table(
+  'contract_modules',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    contractId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    module: text().$type<SchoolModule>().notNull(),
+    allClasses: boolean().notNull().default(false),
+    /** Os ids das turmas cobertas, quando não são todas (o serviço confere que são da escola). */
+    classIds: jsonb().$type<string[]>().notNull().default(sql`'[]'::jsonb`),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('contract_modules_module_uq').on(t.contractId, t.module),
+    foreignKey({
+      name: 'contract_modules_contract_fk',
+      columns: [t.contractId, t.institutionId],
+      foreignColumns: [contracts.id, contracts.institutionId],
+    }).onDelete('cascade'),
+    check('contract_modules_module_check', sql`${t.module} in (${sqlList(SCHOOL_MODULES)})`),
+    check(
+      'contract_modules_class_ids_check',
+      sql`jsonb_typeof(${t.classIds}) = 'array' and (${t.allClasses} = false or jsonb_array_length(${t.classIds}) = 0)`,
+    ),
+  ],
+)
+
+/**
+ * As cobranças: a mensalidade de cada mês (o valor sai das faixas congeladas e das vagas do contrato
+ * na hora de cobrar) e a implantação, cobrada uma vez. Pix com nota fiscal: o texto do Pix e a chave
+ * do arquivo da nota são gravados à mão pela equipe. Uma cobrança não cancelada por tipo e mês; uma
+ * implantação não cancelada por contrato.
+ */
+export const charges = institutionsSchema.table(
+  'charges',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    contractId: uuid().notNull(),
+    kind: text().$type<SchoolChargeKind>().notNull(),
+    month: char({ length: 7 }).notNull(),
+    seats: integer(),
+    amountCents: integer().notNull(),
+    dueOn: date({ mode: 'string' }).notNull(),
+    status: text().$type<SchoolChargeStatus>().notNull().default('aberta'),
+    pixText: text(),
+    invoiceStorageKey: varchar({ length: SCHOOL_INVOICE_KEY_MAX }),
+    paidAt: timestamp({ withTimezone: true }),
+    createdBy: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'charges_contract_fk',
+      columns: [t.contractId, t.institutionId],
+      foreignColumns: [contracts.id, contracts.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('charges_month_uq')
+      .on(t.contractId, t.kind, t.month)
+      .where(sql`${t.status} <> 'cancelada'`),
+    uniqueIndex('charges_implantation_uq')
+      .on(t.contractId)
+      .where(sql`${t.kind} = 'implantacao' and ${t.status} <> 'cancelada'`),
+    index('charges_institution_idx').on(t.institutionId, t.month),
+    check('charges_kind_check', sql`${t.kind} in (${sqlList(SCHOOL_CHARGE_KINDS)})`),
+    check('charges_status_check', sql`${t.status} in (${sqlList(SCHOOL_CHARGE_STATUSES)})`),
+    check('charges_month_check', sql`${t.month} ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'`),
+    // A mensalidade sempre diz as vagas cobradas; a implantação não tem vagas.
+    check(
+      'charges_seats_check',
+      sql`(${t.kind} = 'mensal') = (${t.seats} is not null) and (${t.seats} is null or ${t.seats} > 0)`,
+    ),
+    check('charges_amount_check', sql`${t.amountCents} > 0`),
+    check('charges_paid_check', sql`(${t.status} = 'paga') = (${t.paidAt} is not null)`),
+    check(
+      'charges_pix_text_check',
+      sql`${t.pixText} is null or char_length(${t.pixText}) between 1 and ${sql.raw(String(SCHOOL_PIX_TEXT_MAX))}`,
+    ),
+    check(
+      'charges_invoice_key_check',
+      sql`${t.invoiceStorageKey} is null or char_length(${t.invoiceStorageKey}) >= 1`,
+    ),
+  ],
+)
+
+/** Os passos e os encontros da implantação da unidade (G2), em ordem. */
+export const implantationSteps = institutionsSchema.table(
+  'implantation_steps',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    contractId: uuid().notNull(),
+    kind: text().$type<SchoolImplantationStepKind>().notNull(),
+    title: varchar({ length: 120 }).notNull(),
+    detail: varchar({ length: SCHOOL_STEP_DETAIL_MAX }),
+    scheduledAt: timestamp({ withTimezone: true }),
+    doneAt: timestamp({ withTimezone: true }),
+    sort: smallint().notNull().default(0),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'implantation_steps_contract_fk',
+      columns: [t.contractId, t.institutionId],
+      foreignColumns: [contracts.id, contracts.institutionId],
+    }).onDelete('cascade'),
+    index('implantation_steps_institution_idx').on(t.institutionId, t.sort),
+    check(
+      'implantation_steps_kind_check',
+      sql`${t.kind} in (${sqlList(SCHOOL_IMPLANTATION_STEP_KINDS)})`,
+    ),
+    check(
+      'implantation_steps_title_check',
+      sql`char_length(${t.title}) between 2 and 120 and ${t.title} = btrim(${t.title})`,
+    ),
+    check('implantation_steps_sort_check', sql`${t.sort} between 0 and 999`),
+  ],
+)
+
 export const schema = {
   institutions,
   invitations,
@@ -619,4 +947,11 @@ export const schema = {
   assignmentResults,
   identityIntents,
   enrollmentAuthorizationDecisions,
+  schoolYears,
+  classes,
+  classTeachers,
+  contracts,
+  contractModules,
+  charges,
+  implantationSteps,
 }

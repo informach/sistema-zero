@@ -120,6 +120,20 @@
       "when": 1796420211318,
       "tag": "0016_e1_cancelar_inscricoes_pendentes",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796421128805,
+      "tag": "0017_e2_escola_unidade_turma_contrato",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796421143434,
+      "tag": "0018_e2_escola_rls",
+      "breakpoints": true
     }
   ]
 }
