@@ -1,5 +1,12 @@
 import { validateRules } from '@sistemazero/core/multiplayer'
 import {
+  CLASSIC_SHELL_MULTIPLAYER,
+  CLASSIC_SHELL_PATH,
+  classicShellLoadedSeq,
+  classicShellMultiplayer,
+  isClassicShellLoaded,
+} from '@sistemazero/core/studio/classic-shell'
+import {
   BRIDGE_DEADLINE_MS,
   type BridgeCloseReason,
   type BridgeHostSink,
@@ -51,7 +58,7 @@ const currentBindings = new WeakMap<HTMLIFrameElement, () => void>()
  * owner changes src/srcdoc or replaces the document; load is an additional revocation fence.
  * This function does not load projects, approve artifacts or open remote connections.
  */
-export async function bindLoadedMultiplayerFrame(options: {
+interface FrameBindingOptions {
   readonly frame: HTMLIFrameElement
   readonly owner: Window
   readonly context: unknown
@@ -59,7 +66,66 @@ export async function bindLoadedMultiplayerFrame(options: {
   readonly sink: BridgeHostSink
   readonly signal: AbortSignal
   readonly clockMs?: () => number
-}): Promise<HostBridge> {
+}
+type Route = { kind: 'opaque' } | { kind: 'shell'; origin: string; seq: number }
+
+export function bindLoadedMultiplayerFrame(options: FrameBindingOptions): Promise<HostBridge> {
+  if (
+    !options.frame.sandbox.contains('allow-scripts') ||
+    options.frame.sandbox.contains('allow-same-origin')
+  )
+    return Promise.reject(new BridgeProtocolError())
+  return bindLoadedFrame(options, { kind: 'opaque' })
+}
+
+/** Call from the native LOADED listener. Abort the run BEFORE sending the next shell LOAD.
+ * The canonical shell must advertise support and echo this execution's attachment; an old
+ * shell is refused. This handshake does not attest publication, grant rights or start a room.
+ */
+export function bindLoadedClassicShellMultiplayerFrame(
+  options: FrameBindingOptions & {
+    readonly shellUrl: string
+    readonly seq: number
+    readonly loaded: MessageEvent<unknown>
+  },
+): Promise<HostBridge> {
+  try {
+    const url = new URL(options.shellUrl, options.owner.location.href)
+    const context = captureBridgeContext(options.context)
+    const data = options.loaded.data
+    const capability =
+      data && typeof data === 'object' && 'multiplayer' in data
+        ? classicShellMultiplayer(data.multiplayer)
+        : null
+    if (
+      url.pathname !== CLASSIC_SHELL_PATH ||
+      url.search ||
+      url.hash ||
+      url.username ||
+      url.password ||
+      !(
+        url.protocol === 'https:' ||
+        (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))
+      ) ||
+      options.frame.src !== url.href ||
+      options.frame.hasAttribute('sandbox') ||
+      !options.loaded.isTrusted ||
+      options.loaded.source !== options.frame.contentWindow ||
+      options.loaded.origin !== url.origin ||
+      options.loaded.ports.length !== 0 ||
+      !Number.isSafeInteger(options.seq) ||
+      options.seq < 1 ||
+      classicShellLoadedSeq(data) !== options.seq ||
+      capability?.nonce !== context.nonce
+    )
+      throw new BridgeProtocolError()
+    return bindLoadedFrame(options, { kind: 'shell', origin: url.origin, seq: options.seq })
+  } catch {
+    return Promise.reject(new BridgeProtocolError())
+  }
+}
+
+async function bindLoadedFrame(options: FrameBindingOptions, route: Route): Promise<HostBridge> {
   const { frame, owner, signal } = options
   const context = captureBridgeContext(options.context)
   const rules = capturedRules(options.rules)
@@ -68,14 +134,17 @@ export async function bindLoadedMultiplayerFrame(options: {
     frame.ownerDocument.defaultView !== owner ||
     !frame.isConnected ||
     !frame.contentWindow ||
-    !frame.sandbox.contains('allow-scripts') ||
-    frame.sandbox.contains('allow-same-origin') ||
     signal.aborted
   )
     throw new BridgeProtocolError()
   currentBindings.get(frame)?.()
   const target = frame.contentWindow
-  const sendWindow = target.postMessage.bind(target)
+  const postWindow = target.postMessage.bind(target)
+  const sendWindow = (message: ReturnType<typeof envelope>, ports: Transferable[] = []) => {
+    if (route.kind === 'shell')
+      postWindow({ type: CLASSIC_SHELL_MULTIPLAYER, seq: route.seq, message }, route.origin, ports)
+    else postWindow(message, '*', ports)
+  }
   const ports = new MessageChannel()
   const controller = new AbortController()
   let host: HostBridge | undefined
@@ -118,35 +187,51 @@ export async function bindLoadedMultiplayerFrame(options: {
     if (
       !event.isTrusted ||
       event.source !== target ||
-      event.origin !== 'null' ||
+      event.origin !== (route.kind === 'shell' ? route.origin : 'null') ||
       frame.contentWindow !== target ||
       controller.signal.aborted
     )
       return
-    if (!offered && matches(event.data, 'ready', context.nonce) && event.ports.length === 0) {
+    let data = event.data
+    if (route.kind === 'shell') {
+      if (isClassicShellLoaded(data)) {
+        fail('replaced')
+        return
+      }
+      if (
+        !data ||
+        typeof data !== 'object' ||
+        Array.isArray(data) ||
+        Object.keys(data).length !== 3 ||
+        !('type' in data) ||
+        data.type !== CLASSIC_SHELL_MULTIPLAYER ||
+        !('seq' in data) ||
+        data.seq !== route.seq ||
+        !('message' in data)
+      )
+        return
+      data = data.message
+    }
+    if (!offered && matches(data, 'ready', context.nonce) && event.ports.length === 0) {
       offered = true
       try {
         // An opaque origin requires '*'. Exact source + fresh run nonce remain mandatory.
-        sendWindow(envelope('offer', context.nonce), '*', [ports.port2])
+        sendWindow(envelope('offer', context.nonce), [ports.port2])
         transferred = true
       } catch {
         fail('transport')
       }
       return
     }
-    if (
-      offered &&
-      !settled &&
-      matches(event.data, 'bound', context.nonce) &&
-      event.ports.length === 0
-    ) {
+    if (offered && !settled && matches(data, 'bound', context.nonce) && event.ports.length === 0) {
       if (!host) {
         fail('protocol')
         return
       }
       settled = true
       if (deadline !== undefined) clearTimeout(deadline)
-      owner.removeEventListener('message', receive)
+      // The shell listener remains as a revocation fence for inner document navigation.
+      if (route.kind === 'opaque') owner.removeEventListener('message', receive)
       readyResolve?.(host)
     }
   }
@@ -180,7 +265,7 @@ export async function bindLoadedMultiplayerFrame(options: {
     })
     owner.addEventListener('message', receive)
     deadline = setTimeout(() => fail('transport'), BRIDGE_DEADLINE_MS)
-    sendWindow(envelope('hello', context.nonce), '*')
+    sendWindow(envelope('hello', context.nonce))
     return await readiness
   } catch (error) {
     fail('transport')

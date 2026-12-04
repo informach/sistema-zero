@@ -1,14 +1,21 @@
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, type Page, test } from '@playwright/test'
+import {
+  buildClassicShellPage,
+  CLASSIC_SHELL_PATH,
+  classicShellHeaders,
+} from '@sistemazero/core/studio/classic-shell'
 import { build, type PreviewServer, preview } from 'vite'
 
 const repository = fileURLToPath(new URL('../../../', import.meta.url))
 const fixture = fileURLToPath(new URL('./fixtures/multiplayer-bridge', import.meta.url))
 let root: string, server: PreviewServer, url: string
+let shellServer: Server
 test.beforeAll(async () => {
   test.setTimeout(180_000)
   const data = execFileSync('bun', ['--no-env-file', resolve(fixture, 'prepare.ts')], {
@@ -50,9 +57,30 @@ test.beforeAll(async () => {
   const address = server.httpServer.address()
   if (!address || typeof address === 'string') throw new Error('Servidor da prova não abriu')
   url = `http://127.0.0.1:${address.port}`
+  shellServer = createServer((request, response) => {
+    if (request.url !== CLASSIC_SHELL_PATH) {
+      response.writeHead(404).end()
+      return
+    }
+    response.writeHead(200, classicShellHeaders([url])).end(buildClassicShellPage([url]))
+  })
+  await new Promise<void>((resolve, reject) => {
+    shellServer.once('error', reject)
+    shellServer.listen(0, 'localhost', () => resolve())
+  })
+  const shellAddress = shellServer.address()
+  if (!shellAddress || typeof shellAddress === 'string') throw new Error('Casca não abriu')
+  await writeFile(
+    join(root, 'shell.json'),
+    JSON.stringify({ url: `http://localhost:${shellAddress.port}${CLASSIC_SHELL_PATH}` }),
+  )
 })
 test.afterAll(async () => {
   try {
+    if (shellServer)
+      await new Promise<void>((resolve, reject) =>
+        shellServer.close((error) => (error ? reject(error) : resolve())),
+      )
     if (server)
       await new Promise<void>((resolve, reject) =>
         server.httpServer.close((error) => (error ? reject(error) : resolve())),
@@ -77,6 +105,7 @@ async function open(
     wrongParent?: boolean
     poisonGlobals?: boolean
     spoofEvents?: boolean
+    shell?: boolean
   } = {},
 ) {
   return page.evaluate((input) => {
@@ -177,6 +206,104 @@ test('eventos sintéticos com source e origem fabricados não entregam uma porta
   const frame = page.frameLocator('iframe[title="Jogador 1"]')
   await expect(frame.locator('body')).toHaveAttribute('data-forwarded', 'true')
   await expect(frame.locator('#stolen')).toHaveText('0')
+  expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+  await close(page)
+})
+
+test('a casca canônica de outro site entrega a porta só ao quadro opaco interno', async ({
+  page,
+}) => {
+  await start(page)
+  expect(await open(page, { shell: true })).toBe(true)
+  const child = page
+    .frameLocator('iframe[title="Casca da prévia"]')
+    .frameLocator('iframe[title="Jogo"]')
+  await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
+  await expect(child.locator('#state')).toContainText('"owners":[1]')
+  await expect(child.locator('#stolen')).toHaveText('0')
+  await expect.poll(() => proof(page)).toMatchObject({ state: 'ready', inputs: 1, actions: 1 })
+  await close(page)
+  await expect
+    .poll(() => proof(page))
+    .toMatchObject({ state: 'closed', leaves: 1, closed: 1, frames: 0 })
+})
+
+test('cem trocas pela casca revogam cada porta antiga sem manter quadros', async ({ page }) => {
+  test.setTimeout(180_000)
+  await start(page)
+  for (let cycle = 0; cycle < 100; cycle++) {
+    expect(await open(page, { shell: true })).toBe(true)
+    const child = page
+      .frameLocator('iframe[title="Casca da prévia"]')
+      .frameLocator('iframe[title="Jogo"]')
+    await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
+    await expect(child.locator('#stolen')).toHaveText('0')
+  }
+  await close(page)
+  expect(await page.evaluate(() => window.__mp21Probe?.tryOldState())).toBe(false)
+  expect(await proof(page)).toMatchObject({
+    state: 'closed',
+    inputs: 100,
+    actions: 100,
+    leaves: 100,
+    closed: 100,
+    frames: 0,
+  })
+})
+
+test('navegar o quadro interno encerra a capacidade antes de outro jogo', async ({ page }) => {
+  await start(page)
+  expect(await open(page, { shell: true })).toBe(true)
+  const child = page
+    .frames()
+    .find((frame) => frame.parentFrame()?.url().includes(CLASSIC_SHELL_PATH))
+  if (!child) throw new Error('Quadro opaco não encontrado')
+  await child.evaluate(() => {
+    location.href = 'about:blank'
+  })
+  await expect.poll(() => proof(page)).toMatchObject({ state: 'failed', leaves: 1, closed: 1 })
+  await close(page)
+})
+
+test('casca antiga sem a versão do canal é recusada sem fallback', async ({ page }) => {
+  await page.route(`**${CLASSIC_SHELL_PATH}`, async (route) => {
+    const response = await route.fetch()
+    const original = await response.text()
+    const body = original.replace('multiplayer: { version: 1 }', 'legacy: true')
+    expect(body).not.toBe(original)
+    await route.fulfill({ response, body })
+  })
+  await start(page)
+  expect(await open(page, { shell: true })).toBe(false)
+  expect(await proof(page)).toMatchObject({ state: 'failed', inputs: 0, actions: 0, leaves: 0 })
+  await close(page)
+  expect(await proof(page)).toMatchObject({ state: 'closed', frames: 0 })
+})
+
+test('um irmão com nonce e sequência conhecidos não atravessa a casca', async ({ page }) => {
+  await start(page)
+  const waiting = open(page, { shell: true, wrongParent: true })
+  const child = page
+    .frameLocator('iframe[title="Casca da prévia"]')
+    .frameLocator('iframe[title="Jogo"]')
+  await expect(child.locator('body')).toHaveAttribute('data-hello', 'true')
+  await page.evaluate(() => window.__mp21Probe?.attack())
+  expect(await proof(page)).toMatchObject({ state: 'opening', inputs: 0, actions: 0, attacks: 1 })
+  await expect(child.locator('#stolen')).toHaveText('0')
+  await close(page)
+  expect(await waiting).toBe(false)
+})
+
+test('pela casca, o código não captura a porta com objetos globais ou eventos fabricados', async ({
+  page,
+}) => {
+  await start(page)
+  expect(await open(page, { shell: true, poisonGlobals: true, spoofEvents: true })).toBe(true)
+  const child = page
+    .frameLocator('iframe[title="Casca da prévia"]')
+    .frameLocator('iframe[title="Jogo"]')
+  await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
+  await expect(child.locator('#stolen')).toHaveText('0')
   expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
   await close(page)
 })

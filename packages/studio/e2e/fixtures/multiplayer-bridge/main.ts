@@ -1,6 +1,14 @@
 import { parseConfirmedSnapshotShape, validateRules } from '@sistemazero/core/multiplayer'
+import {
+  CLASSIC_SHELL_LOAD,
+  CLASSIC_SHELL_LOADED,
+  CLASSIC_SHELL_READY,
+} from '@sistemazero/core/studio/classic-shell'
 import { captureBridgeContext, type HostBridge } from '@sistemazero/multiplayer-client/bridge'
-import { bindLoadedMultiplayerFrame } from '../../../src/official-extensions/multiplayer/bridge/window'
+import {
+  bindLoadedClassicShellMultiplayerFrame,
+  bindLoadedMultiplayerFrame,
+} from '../../../src/official-extensions/multiplayer/bridge/window'
 
 interface Run {
   frame: HTMLIFrameElement
@@ -11,6 +19,7 @@ interface Run {
   actions: number
   leaves: number
   closed: boolean
+  nonce: string
 }
 let current: Run | undefined
 const runs: Run[] = []
@@ -30,6 +39,7 @@ interface Probe {
     wrongParent?: boolean
     poisonGlobals?: boolean
     spoofEvents?: boolean
+    shell?: boolean
   }): Promise<boolean>
   close(): Promise<void>
   attack(): Promise<void>
@@ -59,6 +69,8 @@ const payload = {
   snapshot: checkedSnapshot.value,
 }
 const bootstrap = await fetch('/bootstrap.js').then((response) => response.text())
+const shellUrl: string = (await fetch('/shell.json').then((response) => response.json())).url
+let shellSequence = 0
 function json(value: unknown) {
   return JSON.stringify(value).replace(/</g, '\\u003c')
 }
@@ -86,13 +98,17 @@ window.__mp21Probe = {
     const config = {
       context: childContext,
       rules: payload.rules,
-      parentOrigin: options.wrongParent ? 'https://wrong.invalid' : location.origin,
+      parentOrigin: options.wrongParent
+        ? 'https://wrong.invalid'
+        : options.shell
+          ? new URL(shellUrl).origin
+          : location.origin,
       poisonGlobals: options.poisonGlobals === true,
       spoofEvents: options.spoofEvents === true,
     }
     const frame = document.createElement('iframe')
-    frame.title = 'Jogador 1'
-    frame.sandbox.add('allow-scripts')
+    frame.title = options.shell ? 'Casca da prévia' : 'Jogador 1'
+    if (!options.shell) frame.sandbox.add('allow-scripts')
     const run: Run = {
       frame,
       controller: new AbortController(),
@@ -100,6 +116,7 @@ window.__mp21Probe = {
       actions: 0,
       leaves: 0,
       closed: false,
+      nonce,
     }
     runs.push(run)
     current = run
@@ -115,12 +132,68 @@ window.__mp21Probe = {
       run.controller.signal.addEventListener('abort', abort, { once: true })
       frame.addEventListener('load', load, { once: true })
     })
-    frame.srcdoc = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title></head><body><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
+    const gameDocument = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-approved'; connect-src 'none'"><title>Jogador 1</title></head><body><p id="state">Esperando estado</p><p id="stolen">0</p><script id="configuration" type="application/json">${json(config)}</script><script nonce="approved">${bootstrap.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
+    function waitShell(type: string): Promise<MessageEvent<unknown>> {
+      return new Promise((resolve, reject) => {
+        const detach = () => {
+          window.removeEventListener('message', receive)
+          run.controller.signal.removeEventListener('abort', abort)
+        }
+        const abort = () => {
+          detach()
+          reject(new Error('Execução encerrada'))
+        }
+        const receive = (event: MessageEvent) => {
+          if (
+            !event.isTrusted ||
+            event.source !== frame.contentWindow ||
+            event.origin !== new URL(shellUrl).origin ||
+            event.data?.type !== type
+          )
+            return
+          detach()
+          resolve(event)
+        }
+        window.addEventListener('message', receive)
+        run.controller.signal.addEventListener('abort', abort, { once: true })
+      })
+    }
+    const shellReady = options.shell ? waitShell(CLASSIC_SHELL_READY) : undefined
+    void shellReady?.catch(() => {})
+    if (options.shell) frame.src = shellUrl
+    else frame.srcdoc = gameDocument
     container.append(frame)
     run.ready = (async () => {
       try {
         await loaded
-        const host = await bindLoadedMultiplayerFrame({
+        let shellLoaded: MessageEvent<unknown> | undefined
+        const seq = ++shellSequence
+        if (options.shell) {
+          const ready = await shellReady
+          const data = ready?.data
+          if (
+            !data ||
+            typeof data !== 'object' ||
+            !('multiplayer' in data) ||
+            !data.multiplayer ||
+            typeof data.multiplayer !== 'object' ||
+            !('version' in data.multiplayer) ||
+            data.multiplayer.version !== 1
+          )
+            throw new Error('Casca sem suporte')
+          const pendingLoad = waitShell(CLASSIC_SHELL_LOADED)
+          frame.contentWindow?.postMessage(
+            {
+              type: CLASSIC_SHELL_LOAD,
+              document: gameDocument,
+              seq,
+              multiplayer: { version: 1, nonce },
+            },
+            new URL(shellUrl).origin,
+          )
+          shellLoaded = await pendingLoad
+        }
+        const binding = {
           frame,
           owner: window,
           context,
@@ -137,7 +210,15 @@ window.__mp21Probe = {
               run.leaves++
             },
           },
-        })
+        }
+        const host = shellLoaded
+          ? await bindLoadedClassicShellMultiplayerFrame({
+              ...binding,
+              shellUrl,
+              seq,
+              loaded: shellLoaded,
+            })
+          : await bindLoadedMultiplayerFrame(binding)
         run.host = host
         void host.closed.then(() => {
           run.closed = true
@@ -156,8 +237,7 @@ window.__mp21Probe = {
     const attacker = document.createElement('iframe')
     attacker.title = 'Quadro hostil de teste'
     attacker.sandbox.add('allow-scripts')
-    const source = targetRun.frame.srcdoc.match(/"nonce":"([a-f0-9]{32})"/)?.[1]
-    if (!source) throw new Error('Nonce ausente da fixture')
+    const source = targetRun.nonce
     const completed = new Promise<void>((resolve) => {
       const receive = (event: MessageEvent) => {
         if (event.source !== attacker.contentWindow || event.data !== 'probe:attacked') return
@@ -167,7 +247,7 @@ window.__mp21Probe = {
       }
       window.addEventListener('message', receive)
     })
-    attacker.srcdoc = `<script>parent.postMessage(${json({ type: 'sz:multiplayer:ready', version: 1, nonce: source })},'*');parent.postMessage('probe:attacked','*')</script>`
+    attacker.srcdoc = `<script>parent.postMessage(${json({ type: 'sz:multiplayer:ready', version: 1, nonce: source })},'*');parent.postMessage(${json({ type: 'sz-shell:multiplayer', seq: shellSequence, message: { type: 'sz:multiplayer:ready', version: 1, nonce: source } })},'*');parent.postMessage('probe:attacked','*')</script>`
     container.append(attacker)
     await completed
     attacker.remove()
