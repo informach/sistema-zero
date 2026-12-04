@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import type {
   ChannelFields,
@@ -73,6 +74,40 @@ async function registerAttachment(
 }
 
 describe('anexos', () => {
+  test('comunidade Família aceita texto e recusa anexos em tópicos e respostas, inclusive da equipe', async () => {
+    const ctx = buildApp()
+    const { channelId } = await seedChannel(ctx, { space: { slug: CREATOR_CLUB_SLUGS.adult } })
+    const headers = studentHeaders(randomUUID())
+    const created = await ctx.app.handle(
+      jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+        headers,
+        body: { title: 'Troca entre famílias', body: 'Uma experiência em casa.' },
+      }),
+    )
+    expect(created.status).toBe(201)
+    const { id: threadId } = (await created.json()) as { id: string }
+    for (const actor of [headers, adminHeaders()]) {
+      const registered = await registerAttachment(ctx, actor)
+      expect(registered.status).toBe(201)
+      const { id: attachmentId } = (await registered.json()) as { id: string }
+      const topic = await ctx.app.handle(
+        jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
+          headers: actor,
+          body: { title: 'Com arquivo', body: 'Veja', attachmentIds: [attachmentId] },
+        }),
+      )
+      expect(topic.status).toBe(403)
+      const reply = await ctx.app.handle(
+        jsonRequest('POST', `/hub/threads/${threadId}/comments`, {
+          headers: actor,
+          body: { body: 'Com arquivo', attachmentIds: [attachmentId] },
+        }),
+      )
+      expect(reply.status).toBe(403)
+    }
+    expect(ctx.threadRepo.threads).toHaveLength(1)
+    expect(ctx.threadRepo.comments).toHaveLength(0)
+  })
   test('registra anexo, vincula ao tópico e aparece na view', async () => {
     const ctx = buildApp()
     const { channelId } = await seedChannel(ctx)

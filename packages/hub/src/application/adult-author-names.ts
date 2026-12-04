@@ -38,13 +38,11 @@ export class AdultAuthorNames {
   }
 
   /**
-   * Os apelidos atuais de um lote de contas para a leitura. `null` = a fonte não está composta
-   * (o chamador mantém o snapshot); falha da fonte = mapa vazio (todos ficam neutros).
+   * Os apelidos atuais de um lote de contas. Fonte ausente ou indisponível = mapa vazio;
+   * nenhum snapshot de nome da conta pode substituir a autoridade de apelidos.
    */
-  async current(
-    userIds: readonly string[],
-  ): Promise<ReadonlyMap<string, AdultPublicIdentity> | null> {
-    if (!this.source) return null
+  async current(userIds: readonly string[]): Promise<ReadonlyMap<string, AdultPublicIdentity>> {
+    if (!this.source) return new Map()
     if (userIds.length === 0) return new Map()
     try {
       return await this.source.read(userIds)

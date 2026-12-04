@@ -116,6 +116,49 @@ async function charge(
 }
 
 describe('crédito do curso avulso no pagamento do curso (proposta Família)', () => {
+  test('cobrança ausente depois de iniciar nunca prova não execução só pelo tempo', async () => {
+    const { repo, service, command, source, advance } = await setup()
+    const { claim } = await service.reserve(consumer, command)
+    const chargeId = randomUUID()
+    await service.start(consumer, claim.id, [{ idempotencyKey: 'late-charge', chargeId }])
+    advance(24 * 60 * 60 * 1000)
+    expect(await failure(service.release(consumer, claim.id))).toBeInstanceOf(
+      CourseCreditReleasePendingError,
+    )
+    expect((await repo.findById(source.id))?.courseCredit?.state).toBe('EXECUTING')
+    expect(
+      await failure(
+        service.reserve(consumer, { ...command, operationId: randomUUID(), orderId: randomUUID() }),
+      ),
+    ).toBeInstanceOf(CourseCreditSourceBusyError)
+    await charge(repo, command.orderId, chargeId, 'late-charge', 'PAID')
+    expect((await service.apply(consumer, claim.id, false)).state).toBe('APPLIED')
+  })
+
+  test('cartão recusado de assinatura recuperável mantém o crédito reservado', async () => {
+    const { repo, service, command, source } = await setup()
+    const { claim } = await service.reserve(consumer, command)
+    const chargeId = randomUUID()
+    await service.start(consumer, claim.id, [{ idempotencyKey: 'recoverable', chargeId }])
+    await repo.save(
+      PaymentAggregate.restore(
+        snapshot({
+          idempotencyKey: 'recoverable',
+          status: 'FAILED',
+          paidAt: null,
+          subscriptionId: randomUUID(),
+          methodType: 'CREDIT_CARD',
+          card: { brand: 'visa', last4: '4242', installments: 1 },
+          providerPaymentId: 'cycle-1',
+          metadata: { familyOrderId: command.orderId, chargeId },
+        }),
+      ),
+    )
+    expect(await failure(service.release(consumer, claim.id))).toBeInstanceOf(
+      CourseCreditReleasePendingError,
+    )
+    expect((await repo.findById(source.id))?.courseCredit?.state).toBe('EXECUTING')
+  })
   test('reserva uma vez, repetição devolve a mesma reserva e outro pedido não leva o mesmo curso', async () => {
     const { service, command } = await setup()
     const first = await service.reserve(consumer, command)
@@ -211,7 +254,7 @@ describe('crédito do curso avulso no pagamento do curso (proposta Família)', (
     )
   })
 
-  test('devolver depois de iniciar exige a prova: cobrança recusada ou ausente depois da janela', async () => {
+  test('devolver depois de iniciar exige todas as cobranças encerradas sem pagamento', async () => {
     const { repo, service, command, advance } = await setup()
     const { claim } = await service.reserve(consumer, command)
     const [a, b] = [randomUUID(), randomUUID()]
@@ -224,6 +267,10 @@ describe('crédito do curso avulso no pagamento do curso (proposta Família)', (
       CourseCreditReleasePendingError,
     )
     advance(120_000)
+    expect(await failure(service.release(consumer, claim.id))).toBeInstanceOf(
+      CourseCreditReleasePendingError,
+    )
+    await charge(repo, command.orderId, b, 'b', 'CANCELED')
     expect(await service.release(consumer, claim.id)).toMatchObject({
       state: 'RELEASED',
       releaseReason: 'TARGETS_UNPAID',

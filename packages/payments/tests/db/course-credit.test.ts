@@ -5,6 +5,7 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { CourseCreditService } from '../../src/application/course-credit/course-credit.service'
 import {
   CourseCreditFamilyTakenError,
+  CourseCreditReleasePendingError,
   CourseCreditSourceBusyError,
 } from '../../src/domain/payment/course-credit-claim'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
@@ -86,6 +87,41 @@ describe.skipIf(!databaseUrl)('crédito do curso avulso no PostgreSQL real', () 
       amountCents: 19700,
     }
   }
+
+  test('ausência local não libera crédito e pagamento tardio usa a reserva original', async () => {
+    const owner = randomUUID()
+    const source = await paidCourse(owner)
+    const input = command(source, randomUUID(), owner)
+    let now = new Date('2026-12-04T12:00:00.000Z')
+    const scoped = new CourseCreditService(
+      payments,
+      new DrizzleCourseCreditLookup(connection.db),
+      () => now,
+    )
+    const { claim } = await scoped.reserve(consumer, input)
+    const chargeId = randomUUID()
+    const key = `late-${randomUUID()}`
+    await scoped.start(consumer, claim.id, [{ chargeId, idempotencyKey: key }])
+    now = new Date(now.getTime() + 86_400_000)
+    expect(await failure(scoped.release(consumer, claim.id))).toBeInstanceOf(
+      CourseCreditReleasePendingError,
+    )
+    expect((await payments.findById(source))?.courseCredit?.state).toBe('EXECUTING')
+    const target = PaymentAggregate.create({
+      consumerId: consumer,
+      amount: Money.fromCents(10000),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(key),
+      metadata: { familyOrderId: input.orderId, chargeId },
+    })
+    await payments.save(target)
+    const stored = await payments.findById(target.id)
+    if (!stored) throw new Error('Cobrança tardia não gravada.')
+    stored.markPaid(now)
+    await payments.save(stored)
+    expect((await scoped.apply(consumer, claim.id, false)).state).toBe('APPLIED')
+    expect((await payments.findById(source))?.courseCredit?.targetPaymentIds).toEqual([target.id])
+  })
 
   test('duas abas no mesmo curso: uma reserva vence, a outra recebe ocupado', async () => {
     const owner = randomUUID()

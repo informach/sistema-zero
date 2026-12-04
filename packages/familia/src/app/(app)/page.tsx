@@ -83,7 +83,12 @@ export default async function HomePage() {
   const savedCourses = savedShelf(
     saved?.status === 200 ? (saved.body?.courses ?? []) : [],
     catalogCourses.map(
-      (item): LearnCourse => ({ ...item, progress: progressBySlug.get(item.courseSlug) ?? null }),
+      (item): LearnCourse => ({
+        ...item,
+        progress: progressBySlug.get(item.courseSlug) ?? null,
+        continueLessonId:
+          myCourses.find((mine) => mine.courseId === item.courseId)?.continueLessonId ?? null,
+      }),
     ),
   )
   const childLater = identity?.welcomeAudience === 'child_later' && children.length === 0

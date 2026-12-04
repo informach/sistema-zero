@@ -937,7 +937,7 @@ export function createMembersClient(
       GatewayResponse<{
         identities: {
           userId: string
-          displayName: string
+          nickname: string | null
           photoUrl?: string
           journey?: AdultJourneyBadgeView
         }[]

@@ -6,7 +6,11 @@ import type { CatalogCourseView, CourseProgress } from '@/lib/types'
  * As prateleiras do Aprender (proposta Família 1.8, 04/12/2026), puras: quem decide acesso,
  * progresso e o que está salvo é o servidor (Members); aqui só se escolhe o que vai em cada uma.
  */
-export type LearnCourse = CatalogCourseView & { progress: CourseProgress | null }
+export type LearnCourse = CatalogCourseView & {
+  progress: CourseProgress | null
+  /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
+  continueLessonId?: string | null
+}
 
 /** Um curso salvo em "Minha lista" (`GET /members/courses/saved`, contrato do core). */
 export type SavedCourseRef = Pick<SavedCourseView, 'courseId'>
@@ -27,7 +31,7 @@ export function continueWatching(courses: readonly LearnCourse[]): LearnCourse[]
     (course) =>
       course.hasAccess &&
       course.careerLock?.locked !== true &&
-      (course.progress?.completedLessons ?? 0) > 0 &&
+      ((course.progress?.completedLessons ?? 0) > 0 || !!course.continueLessonId) &&
       !isCourseDone(course),
   )
 }
@@ -54,6 +58,6 @@ export function shelfCourseState(course: LearnCourse): ShelfCourseState {
   if (!course.hasAccess) return 'locked'
   if (course.careerLock?.locked === true) return 'journey-locked'
   if (isCourseDone(course)) return 'done'
-  if ((course.progress?.completedLessons ?? 0) > 0) return 'progress'
+  if ((course.progress?.completedLessons ?? 0) > 0 || course.continueLessonId) return 'progress'
   return 'start'
 }

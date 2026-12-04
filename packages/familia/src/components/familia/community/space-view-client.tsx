@@ -1,5 +1,6 @@
 'use client'
 
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import {
   AttachmentUploader,
@@ -116,6 +117,7 @@ export function SpaceViewClient({
    */
   embedded?: { title: string; lead: string } | null
 }) {
+  const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
   const [channel, setChannel] = useState<HubChannelView | null>(null)
@@ -331,7 +333,7 @@ export function SpaceViewClient({
         {
           title: newTitle.trim(),
           body: newBody.trim(),
-          attachmentIds: newAttachments.map((a) => a.id),
+          attachmentIds: attachmentsAllowed ? newAttachments.map((a) => a.id) : [],
         },
       )
       toast.success(
@@ -366,7 +368,10 @@ export function SpaceViewClient({
       const created = await apiSend<HubCommentView>(
         `/api/hub/threads/${thread.id}/comments`,
         'POST',
-        { body: commentBody.trim(), attachmentIds: commentAttachments.map((a) => a.id) },
+        {
+          body: commentBody.trim(),
+          attachmentIds: attachmentsAllowed ? commentAttachments.map((a) => a.id) : [],
+        },
       )
       setCommentBody('')
       setCommentAttachments([])
@@ -494,6 +499,7 @@ export function SpaceViewClient({
       onReport={report}
       authorLabel={authorLabel}
       canInteract={space.canInteract}
+      attachmentsAllowed={attachmentsAllowed}
     />
   ) : null
 
@@ -749,11 +755,17 @@ export function SpaceViewClient({
                 onChange={(e) => setNewTitle(e.target.value)}
               />
               <RichEditor value={newBody} onChange={setNewBody} ariaLabel="Mensagem da conversa" />
-              <AttachmentUploader
-                value={newAttachments}
-                onChange={setNewAttachments}
-                disabled={busy}
-              />
+              {attachmentsAllowed ? (
+                <AttachmentUploader
+                  value={newAttachments}
+                  onChange={setNewAttachments}
+                  disabled={busy}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Compartilhe texto e links internos, sem anexos.
+                </p>
+              )}
               <div className="flex flex-wrap justify-end gap-3">
                 <button
                   type="button"
@@ -1090,6 +1102,7 @@ export function ThreadDetail({
   onReport,
   authorLabel,
   canInteract = true,
+  attachmentsAllowed = true,
 }: {
   thread: HubThreadView
   comments: HubCommentView[]
@@ -1112,6 +1125,7 @@ export function ThreadDetail({
   authorLabel: (authorId: string | null) => string
   /** `false` (visitante do Mural): sem comentar nem reagir, com o recado da continuidade. */
   canInteract?: boolean
+  attachmentsAllowed?: boolean
 }) {
   const total = comments.length + newComments.length
   const reactHandler = canInteract ? onReact : null
@@ -1235,11 +1249,17 @@ export function ThreadDetail({
           />
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 basis-[11rem]">
-              <AttachmentUploader
-                value={commentAttachments}
-                onChange={setCommentAttachments}
-                disabled={busy}
-              />
+              {attachmentsAllowed ? (
+                <AttachmentUploader
+                  value={commentAttachments}
+                  onChange={setCommentAttachments}
+                  disabled={busy}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Compartilhe texto e links internos, sem anexos.
+                </p>
+              )}
             </div>
             <button
               type="button"

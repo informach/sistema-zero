@@ -344,7 +344,13 @@ export function buildApp(
   const adultProfileRepository = new InMemoryAdultProfileRepository()
   const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
   const adultJourney = new AdultJourneyService(adultJourneyRepository, courses, clock)
-  const adultProfile = new AdultProfileService(adultProfileRepository, clock, avatar, adultJourney)
+  const adultProfile = new AdultProfileService(
+    adultProfileRepository,
+    clock,
+    avatar,
+    adultJourney,
+    opts.authGateway,
+  )
   const processed = new InMemoryProcessedWebhookRepository()
   const catalog = new FakeCatalogGateway()
   const creations = new InMemoryCreationsRepository()
@@ -465,6 +471,7 @@ export function buildApp(
   // via `authProfiles`. Ausente do mapa → perfil sem nome (a liga cai em "Colega").
   const authProfiles = new Map<string, { firstName: string; public: boolean }>()
   const authGateway: AuthGateway = {
+    getAdultPublicIdentities: opts.authGateway?.getAdultPublicIdentities,
     async getAccountIdentities() {
       return []
     },
@@ -1238,6 +1245,7 @@ export function buildApp(
         adultProfileRepository,
         adultJourney,
         opts.moradaHouse,
+        opts.authGateway,
       ),
       moradaHouse: opts.moradaHouse,
       getRoom: new GetRoomService(room, gamification, opts.moradaHouse),

@@ -344,6 +344,33 @@ export class RecordConversionService {
       a.acquiredAt.getTime() < input.paidAt.getTime()
     if (input.history.some((a) => before(a) && a.offerSlug !== null && slugs.includes(a.offerSlug)))
       return { kind: 'ok', found: true }
+    // Família v2 é classificada pela base factual do pagamento, fora da allowlist da
+    // Comunidade. Só `kind: subscription` não basta: bibliotecas também podem ser recorrentes.
+    for (const acquisition of input.history.filter(
+      (a) => before(a) && a.kind === 'subscription' && a.paymentId !== null,
+    )) {
+      const paymentId = acquisition.paymentId
+      if (paymentId === null) continue
+      let payment: PaymentSnapshot | null
+      try {
+        payment = await this.payments.getPayment(paymentId)
+      } catch {
+        return { kind: 'retryable', reason: 'Histórico da assinatura familiar indisponível.' }
+      }
+      if (!payment || payment.id !== paymentId)
+        return { kind: 'retryable', reason: 'Pagamento histórico da assinatura não confirmado.' }
+      if (payment.status === 'REFUNDED') continue
+      if (payment.status !== 'PAID' || !payment.paidAt)
+        return { kind: 'retryable', reason: 'Liquidação histórica da assinatura não confirmada.' }
+      const basis = readFamilyBonusBasis(payment.metadata)
+      if (!basis) continue
+      if (
+        basis.offerId !== acquisition.offerId ||
+        normalizeEmail(payment.customer?.email ?? '') !== acquisition.email
+      )
+        return { kind: 'retryable', reason: 'Origem histórica da assinatura familiar divergente.' }
+      if (payment.paidAt.getTime() < input.paidAt.getTime()) return { kind: 'ok', found: true }
+    }
     let offerIds: string[]
     try {
       offerIds = await this.payments.listPaidOfferIds({

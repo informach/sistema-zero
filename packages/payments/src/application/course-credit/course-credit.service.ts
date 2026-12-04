@@ -6,7 +6,6 @@ import type {
   CourseCreditTargetInput,
 } from '@sistemazero/core/family-commerce'
 import {
-  COURSE_CREDIT_EXECUTION_WINDOW_MS,
   type CourseCreditClaim,
   CourseCreditConflictError,
   CourseCreditFamilyTakenError,
@@ -147,17 +146,14 @@ export class CourseCreditService {
         return source.releaseCourseCredit(claimId, 'BEFORE_TARGET_EXECUTION', this.clock())
       if (claim.state !== 'EXECUTING')
         throw new CourseCreditConflictError('O crédito do curso já foi usado.')
-      const startedAt = Date.parse(claim.startedAt ?? '')
-      const now = this.clock().getTime()
       for (const target of claim.targets) {
         const payment = await this.targetPayment(claim, target)
-        if (!payment) {
-          // Cobrança ausente só prova "não enviada" depois da janela de execução.
-          if (!Number.isFinite(startedAt) || now - startedAt < COURSE_CREDIT_EXECUTION_WINDOW_MS)
-            throw new CourseCreditReleasePendingError()
-          continue
-        }
-        if (payment.status === 'PENDING') throw new CourseCreditReleasePendingError()
+        // Ausência local não prova não execução: a chamada ao provedor pode ter sido aceita
+        // antes de gravar o pagamento. O tempo não libera crédito que pode financiar o pedido.
+        if (!payment || payment.status === 'PENDING') throw new CourseCreditReleasePendingError()
+        // Recusa de ciclo de cartão pode ser recuperada no MESMO pagamento/assinatura.
+        if (payment.status === 'FAILED' && payment.subscriptionId !== null)
+          throw new CourseCreditReleasePendingError()
         if (!UNPAID.has(payment.status))
           throw new CourseCreditConflictError(
             'Uma cobrança do pedido foi paga: confira o pedido antes de devolver o crédito.',

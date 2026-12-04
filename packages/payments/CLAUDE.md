@@ -21,8 +21,9 @@ estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggr
 - **Aplicar**: sem cobrança, `zeroCharge: true` direto da reserva; com cobrança, só EXECUTING e
   cada chave com pagamento PAID deste pedido (`metadata.familyOrderId` e `chargeId` conferidos).
 - **Devolver**: da reserva, `BEFORE_TARGET_EXECUTION`; depois de iniciar, só com prova
-  (`TARGETS_UNPAID`): cada cobrança FAILED/EXPIRED/CANCELED, ou ausente depois de 120 s do
-  início. PENDING ou ainda na janela → 503 `COURSE_CREDIT_RELEASE_PENDING` (repetir); paga → 409.
+  (`TARGETS_UNPAID`): cada cobrança terminal sem pagamento (FAILED avulsa, EXPIRED ou CANCELED).
+  Ausente, PENDING ou FAILED de assinatura recuperável → 503 `COURSE_CREDIT_RELEASE_PENDING`;
+  paga → 409. Tempo decorrido não é prova de não execução: nunca liberar pela idade da tentativa.
   Aplicado nunca volta por aqui.
 - **Primeira mensalidade com o crédito** (passo 6): `POST /subscriptions` aceita `courseCreditId`
   (uuid). `CourseCreditFirstChargeGuard` (`application/create-subscription/course-credit-first-charge.ts`)

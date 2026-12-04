@@ -56,7 +56,7 @@ test('namespace qualificado separa adulto/perfil UUIDigual e não hidrata o adul
     viewerOwns: true,
   })
   expect(projected[1]).toMatchObject({
-    authorDisplayName: 'Adulto',
+    authorDisplayName: 'Criador(a)',
     authorPublic: false,
     viewerOwns: false,
   })

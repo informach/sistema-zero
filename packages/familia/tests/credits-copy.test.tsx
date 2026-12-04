@@ -26,6 +26,21 @@ const view = (over: Partial<AiCreditsView> = {}): AiCreditsView => ({
 const RENEW = 'só sem o Zappy e o Pensa até renovar'
 const count = (html: string, part: string) => html.split(part).length - 1
 
+test('preferências públicas remetem ao apelido único e não oferecem nome público paralelo', () => {
+  const html = renderToStaticMarkup(
+    <PublicProfileSettings
+      initial={{ displayName: 'Nome Legado Privado', publicEnabled: true, voiceEnabled: false }}
+      viewerId="adult"
+      readOnly={false}
+      ai={null}
+    />,
+  )
+  expect(html).toContain('href="/boas-vindas"')
+  expect(html).toContain('Conferir ou alterar meu apelido')
+  expect(html).not.toContain('Nome Legado Privado')
+  expect(html).not.toContain('id="displayName"')
+})
+
 describe('painel de créditos', () => {
   test('diz o que gasta crédito, inclusive o Mural e o Pro, e traz o aviso de transparência', () => {
     const html = renderToStaticMarkup(<AiCreditsPanel credits={view()} />)

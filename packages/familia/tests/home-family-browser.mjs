@@ -87,7 +87,7 @@ await runFamiliaComponentBrowser(
     )
 
     const lia = page.getByRole('region', { name: 'A semana de Lia' })
-    await lia.getByText('Lia ainda não praticou nesta semana.').waitFor()
+    await lia.getByText('Semana indisponível agora.').waitFor()
     await lia.getByText('Sem leitura agora.').waitFor()
     await page.screenshot({ path: join(artifacts, 'inicio-semana-1280.png'), fullPage: true })
 

@@ -25,7 +25,10 @@ import {
   FamilyMembershipNotFoundError,
   FamilyPrincipalExitError,
 } from '../../domain/family/family-membership'
-import type { FamilyMembershipRepository } from '../../domain/ports/family-membership-repository.port'
+import type {
+  FamilyMembershipRepository,
+  FamilyMembershipStaffActor,
+} from '../../domain/ports/family-membership-repository.port'
 import type { MessagingClient } from '../../domain/ports/messaging-client.port'
 import { ParentReauthenticationRequiredError } from '../../domain/study-access/errors'
 
@@ -189,11 +192,16 @@ export class FamilyMembershipService {
     )
   }
 
-  async reviewExit(staffUserId: string, familyId: string, exitId: string, input: unknown) {
+  async reviewExit(
+    staff: FamilyMembershipStaffActor,
+    familyId: string,
+    exitId: string,
+    input: unknown,
+  ) {
     const command = ReviewFamilyExitSchema.parse(input)
     const result = await this.repository.reviewExit({
       ...command,
-      staffUserId: IdentityUuidSchema.parse(staffUserId),
+      staff,
       familyId: IdentityUuidSchema.parse(familyId),
       exitId: IdentityUuidSchema.parse(exitId),
     })
@@ -204,11 +212,11 @@ export class FamilyMembershipService {
     return { version: result.version }
   }
 
-  async moderateNickname(staffUserId: string, userId: string, input: unknown) {
+  async moderateNickname(staff: FamilyMembershipStaffActor, userId: string, input: unknown) {
     const command = ModerateAdultNicknameSchema.parse(input)
     const result = await this.repository.moderateNickname({
       ...command,
-      staffUserId: IdentityUuidSchema.parse(staffUserId),
+      staff,
       userId: IdentityUuidSchema.parse(userId),
     })
     if (result.outcome === 'not_found') throw new FamilyMembershipNotFoundError()
