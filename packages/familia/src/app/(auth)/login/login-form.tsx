@@ -22,6 +22,7 @@ import {
 } from '@/components/community/auth/auth-fields'
 import { AuthHeading, AuthHelpLink } from '@/components/community/auth-split-shell'
 import { cn } from '@/lib/cn'
+import { afterLoginHref, signupHref } from '@/lib/login-next'
 
 /** As recusas do servidor, ditas para quem está entrando (sem jargão, com o próximo passo). */
 const SERVER_MESSAGES: Record<string, ReactNode> = {
@@ -60,7 +61,14 @@ type Errors = { email?: string; password?: string; code?: string }
  * Entrar (direção de arte de 18/10/2026): por SENHA (padrão) ou por CÓDIGO no e-mail. Os erros
  * ficam escritos embaixo do campo e a recusa do servidor vira um aviso fixo acima do botão.
  */
-export function LoginForm({ notice }: { notice?: ReactNode }) {
+export function LoginForm({
+  notice,
+  next = null,
+}: {
+  notice?: ReactNode
+  /** O retorno já conferido pela página (`safeLoginNext`): a entrada das portas do funil. */
+  next?: string | null
+}) {
   const [mode, setMode] = useState<Mode>('password')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -88,7 +96,7 @@ export function LoginForm({ notice }: { notice?: ReactNode }) {
     // Navegação de DOCUMENTO de propósito: o login muda cookies HttpOnly e o par
     // `router.replace + router.refresh` corre um contra o outro (vercel/next.js#54766). O full
     // load garante que o servidor veja a sessão nova; `replace` tira o /login do histórico.
-    window.location.replace('/')
+    window.location.replace(afterLoginHref(next))
   }
 
   async function run(fn: () => Promise<void>) {
@@ -311,6 +319,15 @@ export function LoginForm({ notice }: { notice?: ReactNode }) {
           ) : null}
         </form>
       )}
+
+      {next ? (
+        <p className="text-center">
+          Ainda não tem conta?{' '}
+          <Link href={signupHref(next)} className="sz-link font-bold">
+            Criar a conta
+          </Link>
+        </p>
+      ) : null}
 
       <AuthAlert tone="info" live={false}>
         <strong>Primeiro acesso.</strong> Entre com o código no e-mail da compra. A senha é

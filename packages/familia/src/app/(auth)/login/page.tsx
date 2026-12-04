@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { AuthAlert } from '@/components/community/auth/auth-fields'
 import { AuthAside, AuthSplitShell } from '@/components/community/auth-split-shell'
+import { safeLoginNext } from '@/lib/login-next'
 import { getSession } from '@/server/session'
 import { LoginForm } from './login-form'
 
@@ -9,11 +10,13 @@ export const dynamic = 'force-dynamic'
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string }>
+  searchParams: Promise<{ erro?: string; next?: string | string[] }>
 }) {
-  const { erro } = await searchParams
+  const { erro, next: rawNext } = await searchParams
+  // Só a entrada das portas do funil volta depois de entrar (lista fechada em `login-next`).
+  const next = safeLoginNext(rawNext)
   const user = await getSession()
-  if (user) redirect('/')
+  if (user) redirect(next ?? '/')
   return (
     <AuthSplitShell
       aside={
@@ -40,6 +43,7 @@ export default async function LoginPage({
       }
     >
       <LoginForm
+        next={next}
         notice={
           // O link de acesso de suporte (gerado no painel) já foi usado ou venceu.
           erro === 'impersonacao' ? (

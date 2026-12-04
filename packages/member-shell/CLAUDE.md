@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Login com retorno para caminhos declarados (proposta Família, 04/12/2026)
+
+- `createMemberProxy({ loginReturnPaths })`: fora do Kids, sem sessão, um caminho listado vai a
+  `/login?next=<caminho e consulta>` (`loginRedirect`); os demais continuam em `/login` sem
+  retorno. Quem lê o `next` é o app, com validação própria (no Família, `safeLoginNext`, que só
+  aceita `/conta/assinar`). Teste: `tests/proxy-login-return.test.ts`.
+- `replaceSessionLogin` (gravar os cookies a partir de tokens já emitidos) agora é exportado em
+  `@sistemazero/member-shell/routes/session-login`; o "Criar a conta" do Família usa.
+
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
 `payments.pauseMySubscription(id, reminderDays)` → `POST /payments/my/subscriptions/:id/pause`;

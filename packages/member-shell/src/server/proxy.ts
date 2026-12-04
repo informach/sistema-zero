@@ -29,6 +29,13 @@ export interface MemberProxyConfig {
    */
   publicPaths?: string[]
   /**
+   * Caminhos da área logada que voltam depois do login: sem sessão, o proxy leva a
+   * `/login?next=<caminho e consulta>` em vez do `/login` puro (ex.: `/conta/assinar`, a entrada
+   * das portas do funil no Família). Quem lê o `next` confere de novo (lista fechada no app).
+   * Vale o caminho exato e as subrotas; só fora do Kids.
+   */
+  loginReturnPaths?: string[]
+  /**
    * Gate de PERFIL (estilo Netflix — só o kids usa). Quando setado (ex.: `/perfis`),
    * uma sessão da CONTA (sem a claim `pfl`) acessando a área de aprender é
    * redirecionada para ESTA rota (escolher um perfil); a própria rota e suas
@@ -248,8 +255,13 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
    * estudo para a do aluno, as duas com o `next` interno preservado.
    */
   async function redirectWithoutSession(req: NextRequest): Promise<NextResponse> {
-    if (!cfg.kidsAccess) return redirectToLogin(req)
     const { pathname } = req.nextUrl
+    if (!cfg.kidsAccess)
+      return cfg.loginReturnPaths?.some(
+        (path) => pathname === path || pathname.startsWith(`${path}/`),
+      )
+        ? loginRedirect(req, '/login')
+        : redirectToLogin(req)
     if (pathname === '/') {
       const device = req.cookies.get(studyDeviceCookieOf(accessCookie))?.value
       const student = await hasLiveStudyDevice(device, forwardHeadersFrom(req))

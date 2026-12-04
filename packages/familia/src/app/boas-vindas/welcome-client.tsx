@@ -54,9 +54,12 @@ export function WelcomeClient({
   firstName: initialFirst,
   lastName: initialLast,
   identity,
+  returnTo = null,
 }: {
   /** Conta que abriu este formulário; o cookie de outra aba não muda o dono do envio. */
   viewerId: string
+  /** O retorno já conferido pela página (a entrada das portas): vence o destino da resposta. */
+  returnTo?: string | null
   firstName: string
   lastName: string
   /** `null`: o Auth não respondeu; a pessoa ainda pode tentar, e o Auth decide no envio. */
@@ -120,7 +123,7 @@ export function WelcomeClient({
       } | null
       if (response.ok && typeof body?.next === 'string') {
         // Navegação completa: o layout do app relê o apelido e o nome novos.
-        window.location.assign(body.next)
+        window.location.assign(returnTo ?? body.next)
         return
       }
       const code = body?.error?.code ?? ''

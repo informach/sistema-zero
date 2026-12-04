@@ -41,6 +41,8 @@ export const proxy = createMemberProxy({
   isRootProtected: true,
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.
   publicPaths: ['/ajuda/entrar'],
+  // A entrada das portas do funil volta depois do login (o `next` é conferido em `lib/login-next`).
+  loginReturnPaths: ['/conta/assinar'],
 })
 
 export const config = {
