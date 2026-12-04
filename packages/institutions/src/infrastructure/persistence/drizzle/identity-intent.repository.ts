@@ -10,7 +10,6 @@ import type {
   IdentityIntentRepository,
 } from '../../../domain/identity-sync'
 import type { Database } from './db'
-import { writePlan } from './enrollment.repository'
 import { markMuralSync } from './institution.repository'
 import {
   enrollmentAuthorizationDecisions,
@@ -301,7 +300,6 @@ export class DrizzleIdentityIntentRepository implements IdentityIntentRepository
               text: authorization.text,
               decidedAt: new Date(authorization.at),
             })
-          if (payload.plan) await writePlan(tx, enrollment, payload.plan)
         }
       }
       await tx

@@ -99,6 +99,20 @@
       "when": 1795979124781,
       "tag": "0013_identity_intents_rls_backfill",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796415807759,
+      "tag": "0014_e1_sem_codigo_cortesia_e_plano",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796415817601,
+      "tag": "0015_e1_sem_tabela_de_codigos",
+      "breakpoints": true
     }
   ]
 }

@@ -27,9 +27,8 @@ const optionalBool = (def: boolean) =>
  * staging, que também roda com NODE_ENV=production) o token interno e o APP_ENV são obrigatórios,
  * e, desde o lote 11, a borda (GATEWAY_URL e INSTITUTIONS_HMAC_SECRET) e a COMMUNITY_URL do link do
  * e-mail, sem loopback. Fora de produção, sem elas o cliente da borda é nulo: o aceite e o retirar
- * respondem 502 e o convite sai com `emailSent: false`. Lote 16: a `KIDS_COMMUNITY_URL` (os links
- * dos e-mails do plano de cortesia), obrigatória e sem loopback em produção e na staging; fora de
- * produção, sem ela a indicação sai com `emailSent: false` e o e-mail de fim espera a próxima volta.
+ * respondem 502 e o convite sai com `emailSent: false`. E1 (04/12/2026): a `KIDS_COMMUNITY_URL` e o
+ * `COURTESY_CYCLE_INTERVAL_MS` (o plano de cortesia) saíram; a variável que ficar no painel é ignorada.
  */
 const EnvSchema = z
   .object({
@@ -66,15 +65,6 @@ const EnvSchema = z
     S2S_TIMEOUT_MS: z.coerce.number().int().positive().default(5_000),
     /** Base da comunidade adulta: o link do e-mail é `<COMMUNITY_URL>/convite/instituicao?token=`. */
     COMMUNITY_URL: z.string().url().optional(),
-
-    // ── O plano de cortesia (lote 16) ─────────────────────────────────────────────────────────
-    /**
-     * Base do app Kids: o link da indicação é `<KIDS_COMMUNITY_URL>/codigo/<CÓDIGO>` e o do aviso de
-     * fim, `<KIDS_COMMUNITY_URL>/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`.
-     */
-    KIDS_COMMUNITY_URL: z.string().url().optional(),
-    /** O intervalo do ciclo da cortesia (contagem, aceites, liberações, renovação). `0` desliga. */
-    COURTESY_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(900_000),
 
     // ── O mural de cada instituição (lote 17) ────────────────────────────────────────────────
     /**
@@ -122,19 +112,6 @@ const EnvSchema = z
       env.NODE_ENV !== 'production' || !env.COMMUNITY_URL || !isLoopbackUrl(env.COMMUNITY_URL),
     {
       message: 'COMMUNITY_URL não pode apontar para localhost em produção/staging (vai em e-mail)',
-    },
-  )
-  .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.KIDS_COMMUNITY_URL), {
-    message: 'Em produção é obrigatório: KIDS_COMMUNITY_URL',
-  })
-  .refine(
-    (env) =>
-      env.NODE_ENV !== 'production' ||
-      !env.KIDS_COMMUNITY_URL ||
-      !isLoopbackUrl(env.KIDS_COMMUNITY_URL),
-    {
-      message:
-        'KIDS_COMMUNITY_URL não pode apontar para localhost em produção/staging (vai em e-mail)',
     },
   )
 

@@ -1,5 +1,6 @@
 import {
-  INSTITUTION_CONTRACT_MODES,
+  INSTITUTION_CREATABLE_CONTRACT_MODES,
+  INSTITUTION_CREATABLE_KINDS,
   INSTITUTION_KINDS,
   INSTITUTION_STATUSES,
 } from '@sistemazero/core/institutions'
@@ -9,12 +10,15 @@ import type { InstitutionAssignmentService } from '../../application/institution
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import { assertInternalCaller, requireTeam, staffActor } from './auth'
 
-const kind = t.Union(INSTITUTION_KINDS.map((k) => t.Literal(k)))
+/** O filtro da lista lê o histórico inteiro (clínica e parceira antigas aparecem no filtro). */
+const listedKind = t.Union(INSTITUTION_KINDS.map((k) => t.Literal(k)))
+/** E1: só a escola é criada, só com a grade (a clínica, a parceira e o código saíram). */
+const kind = t.Union(INSTITUTION_CREATABLE_KINDS.map((k) => t.Literal(k)))
 const status = t.Union(INSTITUTION_STATUSES.map((s) => t.Literal(s)))
-const contractModes = t.Array(t.Union(INSTITUTION_CONTRACT_MODES.map((m) => t.Literal(m))), {
-  minItems: 1,
-  maxItems: INSTITUTION_CONTRACT_MODES.length,
-})
+const contractModes = t.Array(
+  t.Union(INSTITUTION_CREATABLE_CONTRACT_MODES.map((m) => t.Literal(m))),
+  { minItems: 1, maxItems: INSTITUTION_CREATABLE_CONTRACT_MODES.length },
+)
 const idParams = t.Object({ id: t.String({ format: 'uuid' }) })
 const invitationParams = t.Object({
   id: t.String({ format: 'uuid' }),
@@ -34,6 +38,7 @@ function needsAdmin(request: Request): boolean {
  * Rotas da equipe do Sistema Zero (Admin, grupo Instituições). Chegam pelo gateway: JWT e papéis
  * lá; aqui a prova de origem (`x-internal-token`) e a defesa em profundidade dos cabeçalhos.
  * Pessoas e convites (lote 11): contrato em docs/familias-e-escolas/contratos/lote-11-api.md.
+ * E1 (04/12/2026): só escola com a grade é criada ou mudada; o código da instituição saiu.
  */
 export function adminRoutes(deps: {
   service: InstitutionAdminService
@@ -47,7 +52,7 @@ export function adminRoutes(deps: {
       requireTeam(headers, deps.requireAdminEnabled, { admin: needsAdmin(request) })
     })
     .get('', async ({ query }) => ({ items: await deps.service.list({ kind: query.kind }) }), {
-      query: t.Object({ kind: t.Optional(kind) }),
+      query: t.Object({ kind: t.Optional(listedKind) }),
     })
     .post(
       '',
@@ -81,22 +86,6 @@ export function adminRoutes(deps: {
           status: t.Optional(status),
           contractModes: t.Optional(contractModes),
         }),
-      },
-    )
-    .post(
-      '/:id/codes',
-      async ({ params, body, headers, set }) => {
-        const code = await deps.service.createCode(
-          params.id,
-          body.code ?? undefined,
-          staffActor(headers, deps.requireAdminEnabled),
-        )
-        set.status = 201
-        return { code }
-      },
-      {
-        params: idParams,
-        body: t.Object({ code: t.Optional(t.Nullable(t.String({ maxLength: 64 }))) }),
       },
     )
     .post(
@@ -158,9 +147,9 @@ export function adminRoutes(deps: {
 }
 
 /**
- * Lote 18: o bloco "Tarefas e planos" da página da instituição no Admin (`GET /:id/assignments`,
- * leitura da equipe, a mesma defesa das rotas de cima, com `private, no-store`): a contagem por fase
- * e as 50 mais novas, sem nomes de crianças, sem o objetivo do plano e sem fatos (regra adotada 86).
+ * Lote 18: o bloco "Tarefas" da página da instituição no Admin (`GET /:id/assignments`, leitura da
+ * equipe, a mesma defesa das rotas de cima, com `private, no-store`): a contagem por fase e as 50
+ * mais novas, sem nomes de crianças e sem fatos (regra adotada 86).
  * Montada só com o serviço da tarefa (os testes de antes não a têm).
  */
 export function adminAssignmentRoutes(deps: {

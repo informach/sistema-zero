@@ -1,43 +1,24 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
-import { randomBytes, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
-import { InstitutionAreaService } from '../../src/application/institution-area.service'
 import { InstitutionAssignmentService } from '../../src/application/institution-assignment.service'
-import {
-  familyCourtesyOffer,
-  InstitutionCourtesyService,
-} from '../../src/application/institution-courtesy.service'
-import {
-  childRefForNewChild,
-  InstitutionEnrollmentService,
-} from '../../src/application/institution-enrollment.service'
+import { InstitutionEnrollmentService } from '../../src/application/institution-enrollment.service'
 import { InstitutionIdentityService } from '../../src/application/institution-identity.service'
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
-import { type AreaActor, ProfessionalInvalidError } from '../../src/domain/area'
 import type { AssignmentActor } from '../../src/domain/assignment'
-import { EnrollmentConflictError, type PendingEnrollmentPatch } from '../../src/domain/enrollment'
-import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
-import {
-  areaTenantFactory,
-  DrizzleAreaSystemRepository,
-  DrizzleAreaTenantRepository,
-} from '../../src/infrastructure/persistence/drizzle/area.repository'
+import { EnrollmentInvalidError } from '../../src/domain/enrollment'
+import { InvitationConflictError } from '../../src/domain/institution'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
   DrizzleAssignmentTenantRepository,
 } from '../../src/infrastructure/persistence/drizzle/assignment.repository'
-import {
-  courtesyTenantFactory,
-  DrizzleCourtesyRepository,
-  DrizzleCourtesyTenantRepository,
-} from '../../src/infrastructure/persistence/drizzle/courtesy.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -61,7 +42,6 @@ import {
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
-  COURTESY_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
 } from '../../src/infrastructure/persistence/drizzle/session-advisory-lock'
@@ -96,17 +76,16 @@ if (process.env.INSTITUTIONS_TEST_DATABASE_REQUIRED === '1' && !url) {
   throw new Error('INSTITUTIONS_TEST_DATABASE_REQUIRED=1 sem INSTITUTIONS_TEST_DATABASE_URL')
 }
 
-/** Todas as tabelas do schema; tabela nova sem política faz o primeiro teste reprovar. */
+/**
+ * Todas as tabelas do schema; tabela nova sem política faz o primeiro teste reprovar. E1
+ * (04/12/2026, migrations 0014 e 0015): saíram `institution_codes`, `enrollment_plans`,
+ * `courtesy_counts`, `courtesies` e `courtesy_grants` (as políticas e as permissões foram junto).
+ */
 const TABLES = [
   'institutions',
-  'institution_codes',
   'invitations',
   'staff_entries',
   'enrollments',
-  'enrollment_plans',
-  'courtesy_counts',
-  'courtesies',
-  'courtesy_grants',
   'assignments',
   'assignment_recipients',
   'assignment_results',
@@ -114,17 +93,18 @@ const TABLES = [
   'enrollment_authorization_decisions',
 ] as const
 /**
- * Tabelas que o espaço da instituição NÃO lê (lote 14): sem permissão, ler dá 42501 também na
- * própria instituição. A política existe por defesa em profundidade.
+ * Tabelas que o espaço da instituição NÃO lê: sem permissão, ler dá 42501 também na própria
+ * instituição. E1: as duas que havia (`enrollment_plans` e `courtesy_grants`) saíram; a lista fica
+ * para a próxima.
  */
-const STAFF_ONLY_TABLES: readonly string[] = ['enrollment_plans', 'courtesy_grants']
+const STAFF_ONLY_TABLES: readonly string[] = []
 const TENANT_TABLES = TABLES.filter((t) => !STAFF_ONLY_TABLES.includes(t))
 const ACTOR = { id: '11111111-1111-4111-8111-111111111111', name: 'Equipe' }
 /** As contas das famílias de A e de B (lote 14). */
 const FAMILIA_A = '0a0a0a0a-0a0a-4a0a-8a0a-0a0a0a0a0a0a'
 const FAMILIA_B = '0b0b0b0b-0b0b-4b0b-8b0b-0b0b0b0b0b0b'
 const LEAD = '0c0c0c0c-0c0c-4c0c-8c0c-0c0c0c0c0c0c'
-/** Lote 18: o conjunto, a aula e os perfis das sementes da tarefa (A) e do plano (B). */
+/** Lote 18: o conjunto, a aula e os perfis das sementes das tarefas de A e de B. */
 const CONJUNTO = '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0d'
 const CURSO = '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e'
 const AULA = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f'
@@ -133,6 +113,12 @@ const PERFIL_SEMENTE_B = '1d1d1d1d-1d1d-4d1d-8d1d-1d1d1d1d1d1d'
 
 function hash(): string {
   return randomBytes(32).toString('hex')
+}
+
+/** `novo:<sha256 hex de lower(NFC(nome))|nascimento>`: a criança nova, ainda sem perfil. */
+function novoRef(name: string, birthDate: string): string {
+  const key = `${name.normalize('NFC').toLowerCase()}|${birthDate}`
+  return `novo:${createHash('sha256').update(key).digest('hex')}`
 }
 
 async function sqlState(fn: () => Promise<unknown>): Promise<string | null> {
@@ -152,12 +138,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   /** As inscrições semeadas de A e de B (lote 14). */
   let inscricaoA: string
   let inscricaoB: string
-  /** As cortesias semeadas de A e de B (lote 16). */
-  let cortesiaA: string
-  let cortesiaB: string
-  /** A tarefa semeada de A e o plano semeado de B (lote 18). */
+  /** As tarefas semeadas de A e de B (lote 18). */
   let tarefaA: string
-  let planoB: string
+  let tarefaB: string
 
   beforeAll(async () => {
     const dbName = new URL(url!).pathname.replace(/^\//, '')
@@ -180,31 +163,29 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.courtesy_grants, institutions.courtesies, institutions.courtesy_counts, institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
+    await connection.sql`truncate institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
       kind: 'escola',
       name: 'Escola A',
       slug: 'escola-a',
-      contractModes: ['grade', 'codigo'],
+      contractModes: ['grade'],
       document: null,
       createdBy: ACTOR.id,
     })
     const b = await staff.createInstitution({
-      kind: 'clinica',
-      name: 'Clínica B',
-      slug: 'clinica-b',
-      contractModes: ['codigo'],
+      kind: 'escola',
+      name: 'Escola B',
+      slug: 'escola-b',
+      contractModes: ['grade'],
       document: null,
       createdBy: ACTOR.id,
     })
     if (!a || !b) throw new Error('seed')
     A = a.id
     B = b.id
-    const codeA = await staff.createCode(A, 'ESCOLA-AAAA', ACTOR.id)
-    const codeB = await staff.createCode(B, 'CLINICA-BBBB', ACTOR.id)
-    if (!codeA || !codeB) throw new Error('seed')
     await staff.recordStaffEntry(A, ACTOR, 'Entrada da equipe na escola A')
-    await staff.recordStaffEntry(B, ACTOR, 'Entrada da equipe na clínica B')
+    await staff.recordStaffEntry(B, ACTOR, 'Entrada da equipe na escola B')
     const expiresAt = new Date(Date.now() + 14 * 86_400_000)
     await new DrizzleTenantInstitutionRepository(connection.db, A).createInvitation({
       email: 'prof@escola-a.com',
@@ -215,68 +196,42 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     })
     await new DrizzleTenantInstitutionRepository(connection.db, B).createInvitation({
       email: 'pro@clinica-b.com',
-      role: 'profissional',
+      role: 'professor',
       tokenHash: hash(),
       invitedBy: ACTOR.id,
       expiresAt,
     })
-    // Lote 14: uma inscrição esperando o pagamento em cada uma, gravada pelo espaço dela, e uma
-    // linha de plano em cada (a equipe grava; o espaço nem lê).
-    const semear = (
-      institutionId: string,
-      codeId: string,
-      accountId: string,
-      grade: 'ef4' | null,
-    ) =>
-      new DrizzleEnrollmentTenantRepository(connection.db, institutionId).createEnrollment({
-        codeId,
-        accountId,
-        profileId: null,
-        childName: 'Criança Semente',
-        childBirthDate: '2017-04-10',
-        childRef: childRefForNewChild('Criança Semente', '2017-04-10'),
-        grade,
-        professionalUserId: null,
-        professionalName: null,
-        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-        authorizationText: 'Texto da autorização.',
-        authorizedAt: new Date(),
+    // Lote 14: uma inscrição esperando o pagamento em cada uma, gravada pelo espaço dela, com a
+    // decisão da família (E1: sem o código; `code_id` fica nulo, como histórico).
+    const semear = async (institutionId: string, accountId: string, grade: 'ef4' | null) => {
+      const rows = await withInstitution(connection.db, institutionId, async (tx) => {
+        const inserted = await tx.execute<{ id: string }>(sql`
+          insert into institutions.enrollments (institution_id, account_id, child_name, child_birth_date,
+            child_ref, grade, authorization_version, authorization_text, authorized_at)
+          values (${institutionId}, ${accountId}, 'Criança Semente', '2017-04-10',
+            ${novoRef('Criança Semente', '2017-04-10')}, ${grade}, ${ENROLLMENT_AUTHORIZATION_VERSION},
+            'Texto da autorização.', now())
+          returning id`)
+        const id = inserted[0]?.id ?? ''
+        await tx.execute(sql`
+          insert into institutions.enrollment_authorization_decisions (institution_id, enrollment_id,
+            profile_id, actor_id, version, text, decided_at)
+          values (${institutionId}, ${id}, null, ${accountId}, ${ENROLLMENT_AUTHORIZATION_VERSION},
+            'Texto da autorização.', now())`)
+        return id
       })
-    inscricaoA = (await semear(A, codeA.id, FAMILIA_A, 'ef4')).id
-    inscricaoB = (await semear(B, codeB.id, FAMILIA_B, null)).id
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        insert into institutions.enrollment_plans (enrollment_id, institution_id, account_id, plan_source, plan_sku)
-        values (${inscricaoA}, ${A}, ${FAMILIA_A}, 'plano-existente', 'comunidade-dos-criadores'),
-               (${inscricaoB}, ${B}, ${FAMILIA_B}, 'plano-existente', 'comunidade-dos-criadores')`),
-    )
+      return rows
+    }
+    inscricaoA = await semear(A, FAMILIA_A, 'ef4')
+    inscricaoB = await semear(B, FAMILIA_B, 'ef4')
     await withStaff(connection.db, (tx) =>
       tx.execute(sql`
       insert into institutions.identity_intents (source_ref,institution_id,entity_kind,entity_id,subject_id,subject_kind,institution_kind,role,grade,version,state,payload)
       values (${`enrollment:${inscricaoA}:${PERFIL_SEMENTE_A}`}, ${A}, 'enrollment', ${inscricaoA}, ${PERFIL_SEMENTE_A}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb),
-             (${`enrollment:${inscricaoB}:${PERFIL_SEMENTE_B}`}, ${B}, 'enrollment', ${inscricaoB}, ${PERFIL_SEMENTE_B}, 'profile', 'clinica', 'aluno', null, 1, 'ended', '{}'::jsonb)`),
+             (${`enrollment:${inscricaoB}:${PERFIL_SEMENTE_B}`}, ${B}, 'enrollment', ${inscricaoB}, ${PERFIL_SEMENTE_B}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb)`),
     )
-    // Lote 16: a contagem (de um dia antigo), uma indicação aberta e um mês liberado em cada uma.
-    const seeded = await withStaff(connection.db, async (tx) => {
-      await tx.execute(sql`
-        insert into institutions.courtesy_counts (institution_id, paying_families, counted_on)
-        values (${A}, 0, '2000-01-01'), (${B}, 0, '2000-01-01')`)
-      return tx.execute<{ id: string; institution_id: string }>(sql`
-        insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at)
-        values (${A}, 1, 'semente@a.com', 'Semente A', 'equipe', ${ACTOR.id}, now() + interval '30 days'),
-               (${B}, 1, 'semente@b.com', 'Semente B', 'equipe', ${ACTOR.id}, now() + interval '30 days')
-        returning id, institution_id`)
-    })
-    cortesiaA = seeded.find((r) => r.institution_id === A)?.id ?? ''
-    cortesiaB = seeded.find((r) => r.institution_id === B)?.id ?? ''
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        insert into institutions.courtesy_grants (courtesy_id, institution_id, month, source_id, delivery_id, expires_at)
-        values (${cortesiaA}, ${A}, '2026-11', 'semente-a', 'semente-a', now()),
-               (${cortesiaB}, ${B}, '2026-11', 'semente-b', 'semente-b', now())`),
-    )
-    // Lote 18: uma tarefa passada em A e um plano em andamento em B, cada um com um destinatário
-    // (a inscrição semeada da própria instituição) e um resultado, gravados pela equipe.
+    // Lote 18: uma tarefa passada em cada uma, com um destinatário (a inscrição semeada da própria
+    // instituição) e um resultado, gravados pela equipe.
     const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
     const tarefas = await withStaff(connection.db, (tx) =>
       tx.execute<{ id: string; institution_id: string }>(sql`
@@ -285,23 +240,23 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           plan_profile_id, starts_at, passed_at, accept_late, objective)
         values (${A}, 'tarefa', 'ativa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Semente A', ${CURSO}, 'Curso',
                 array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null),
-               (${B}, 'plano', 'ativa', ${ACTOR.id}, 'profissional', ${CONJUNTO}, 'Semente B', ${CURSO}, 'Curso',
-                array[${AULA}]::uuid[], ${lessons}::jsonb, ${PERFIL_SEMENTE_B}, now() - interval '1 day', now() - interval '1 day', false, 'Treinar passos')
+               (${B}, 'tarefa', 'ativa', ${ACTOR.id}, 'professor', ${CONJUNTO}, 'Semente B', ${CURSO}, 'Curso',
+                array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null)
         returning id, institution_id`),
     )
     tarefaA = tarefas.find((r) => r.institution_id === A)?.id ?? ''
-    planoB = tarefas.find((r) => r.institution_id === B)?.id ?? ''
+    tarefaB = tarefas.find((r) => r.institution_id === B)?.id ?? ''
     await withStaff(connection.db, async (tx) => {
       await tx.execute(sql`
         insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
         values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, ${inscricaoA}),
-               (${planoB}, ${B}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`)
+               (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`)
       await tx.execute(sql`
         insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
           lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
           verifications, lessons_done_at, did_lessons, done_before_start)
         values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
-               (${planoB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false)`)
+               (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false)`)
     })
   })
 
@@ -351,10 +306,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   test('o repositório do espaço de B só devolve o que é de B', async () => {
     const repo = new DrizzleTenantInstitutionRepository(connection.db, B)
     expect((await repo.institution())?.id).toBe(B)
-    expect((await repo.codes()).map((c) => c.code)).toEqual(['CLINICA-BBBB'])
     expect((await repo.invitations()).map((i) => i.institutionId)).toEqual([B])
     expect((await repo.staffEntries()).map((e) => e.reason)).toEqual([
-      'Entrada da equipe na clínica B',
+      'Entrada da equipe na escola B',
     ])
   })
 
@@ -396,7 +350,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         withInstitution(connection.db, B, (tx) =>
           tx.execute(sql`
             insert into institutions.invitations (institution_id, email, role, token_hash, invited_by, expires_at)
-            values (${A}, 'intruso@b.com', 'profissional', ${hash()}, ${ACTOR.id}, now() + interval '1 day')`),
+            values (${A}, 'intruso@b.com', 'professor', ${hash()}, ${ACTOR.id}, now() + interval '1 day')`),
         ),
       ),
     ).toBe('42501')
@@ -418,11 +372,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     expect(updated.length).toBe(0)
 
-    // O espaço não apaga convites, não mexe na instituição e não cria código (sem permissão).
+    // O espaço não apaga convites, não mexe na instituição nem grava entrada (sem permissão).
     for (const statement of [
       sql`delete from institutions.invitations where institution_id = ${A}`,
       sql`update institutions.institutions set name = 'Invadida' where id = ${A}`,
-      sql`insert into institutions.institution_codes (institution_id, code, created_by) values (${B}, 'NOVO-CODIGO', ${ACTOR.id})`,
       sql`insert into institutions.staff_entries (institution_id, actor_id, reason) values (${B}, ${ACTOR.id}, 'Motivo inventado aqui')`,
     ]) {
       expect(
@@ -434,7 +387,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const detail = await staff.findInstitution(A)
     expect(detail?.name).toBe('Escola A')
     expect(detail?.pendingInvitations).toBe(1)
-    expect(detail?.codes.map((c) => c.code)).toEqual(['ESCOLA-AAAA'])
+    expect(detail && 'codes' in detail).toBe(false)
   })
 
   test('revogar pelo repositório de B não alcança o convite de A', async () => {
@@ -466,12 +419,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       })
       expect(counts).toEqual({
         institutions: 0,
-        institution_codes: 0,
         invitations: 0,
         staff_entries: 0,
         enrollments: 0,
-        courtesy_counts: 0,
-        courtesies: 0,
         assignments: 0,
         assignment_recipients: 0,
         assignment_results: 0,
@@ -509,7 +459,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
 
   test('a equipe vê as duas instituições', async () => {
     const all = await staff.listInstitutions({})
-    expect(all.map((i) => i.name)).toEqual(['Clínica B', 'Escola A'])
+    expect(all.map((i) => i.name)).toEqual(['Escola A', 'Escola B'])
     const counted = await withStaff(connection.db, (tx) =>
       tx.execute<{ n: number }>(sql`select count(*)::int as n from institutions.invitations`),
     )
@@ -522,7 +472,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     ).toBe(new InvalidInstitutionIdError().name)
   })
 
-  test('as regras do banco: slug e código únicos, grade só na escola', async () => {
+  test('as regras do banco: slug único, grade só na escola (o CHECK continua largo, de histórico)', async () => {
     expect(
       await staff.createInstitution({
         kind: 'parceira',
@@ -545,14 +495,6 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     })
     expect(alfanumerico?.document).toBe('12ABC34501DE35')
 
-    let taken: unknown = null
-    try {
-      await staff.createCode(B, 'ESCOLA-AAAA', ACTOR.id)
-    } catch (error) {
-      taken = error
-    }
-    expect(taken).toBeInstanceOf(InstitutionCodeTakenError)
-
     expect(
       await sqlState(() =>
         withStaff(connection.db, (tx) =>
@@ -562,10 +504,6 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         ),
       ),
     ).toBe('23514')
-
-    expect(
-      await staff.createCode('00000000-0000-4000-8000-999999999999', 'NAO-EXISTE', ACTOR.id),
-    ).toBeNull()
   })
 
   // ── Lote 11: pessoas, convites e aceite ───────────────────────────────────────────────────
@@ -689,8 +627,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         'token',
       ) ?? ''
     expect(await people.publicView(token)).toEqual({
-      institutionName: 'Clínica B',
-      institutionKind: 'clinica',
+      institutionName: 'Escola B',
+      institutionKind: 'escola',
       role: 'coordenacao',
       emailHint: 'pr***@clinica-b.com',
       state: 'valid',
@@ -700,8 +638,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       await people.accept(token, { userId: USER, email: 'pro2@clinica-b.com', name: 'Pro' }),
     ).toEqual({
       institutionId: B,
-      institutionName: 'Clínica B',
-      institutionKind: 'clinica',
+      institutionName: 'Escola B',
+      institutionKind: 'escola',
       role: 'coordenacao',
     })
     // A lista de B mostra a pessoa ativa; a de A, nada dela.
@@ -758,7 +696,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(gateway.saves).toHaveLength(0)
   })
 
-  // ── Lote 14: inscrições pelo código ───────────────────────────────────────────────────────
+  // ── Lote 14: inscrições (E1: sem o código) ────────────────────────────────────────────────
 
   test('B não lê, não grava e não muda a inscrição de A; o repositório de B não a alcança', async () => {
     const repoB = new DrizzleEnrollmentTenantRepository(connection.db, B)
@@ -796,31 +734,17 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ),
     ).toBe('42501')
     // Pelo repositório do espaço de B, nenhuma escrita da família alcança a inscrição de A.
-    const original = await new DrizzleEnrollmentRepository(connection.db).findWithContext(
-      inscricaoA,
-    )
-    if (!original) throw new Error('seed')
-    const patch: PendingEnrollmentPatch = {
-      codeId: original.enrollment.codeId,
-      childName: 'Outro nome',
-      grade: null,
-      professionalUserId: null,
-      professionalName: null,
-      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-      authorizationText: 'Outro texto.',
-      authorizedAt: new Date(),
-    }
-    expect(await repoB.updatePending(inscricaoA, FAMILIA_A, patch)).toBeNull()
     expect(await repoB.cancel(inscricaoA, FAMILIA_A, new Date())).toBeNull()
     expect(await repoB.end(inscricaoA, FAMILIA_A, new Date())).toBeNull()
-    // A conta também é conferida: no espaço de A, a família de B não muda a inscrição de A.
+    expect(await repoB.findInSpace(inscricaoA)).toBeNull()
+    // A conta também é conferida: no espaço de A, a família de B não cancela a inscrição de A.
     const repoA = new DrizzleEnrollmentTenantRepository(connection.db, A)
-    expect(await repoA.updatePending(inscricaoA, FAMILIA_B, patch)).toBeNull()
-    // Os profissionais de A não aparecem no espaço de B.
-    const [conviteA] = await new DrizzleTenantInstitutionRepository(connection.db, A).invitations()
-    expect(await repoB.findProfessional(conviteA?.id ?? '')).toBeNull()
+    expect(await repoA.cancel(inscricaoA, FAMILIA_B, new Date())).toBeNull()
     // Na visão da equipe, a inscrição de A continua igual.
-    const intacta = await new DrizzleEnrollmentRepository(connection.db).findWithContext(inscricaoA)
+    const intacta = await new DrizzleEnrollmentRepository(connection.db).findForAccount(
+      inscricaoA,
+      FAMILIA_A,
+    )
     expect(intacta?.enrollment).toMatchObject({
       childName: 'Criança Semente',
       status: 'aguardando_pagamento',
@@ -828,29 +752,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     })
   })
 
-  test('o espaço de A não lê nem grava as linhas do plano, nem as dele; a equipe vê as duas tabelas', async () => {
-    for (const statement of [
-      sql`select * from institutions.enrollment_plans where institution_id = ${A}`,
-      sql`insert into institutions.enrollment_plans (enrollment_id, institution_id, account_id, plan_source, plan_sku) values (${inscricaoA}, ${A}, ${FAMILIA_A}, 'plano-existente', 'comunidade-dos-criadores')`,
-      sql`update institutions.enrollment_plans set plan_source = 'pagamento' where institution_id = ${A}`,
-    ]) {
-      expect(
-        await sqlState(() => withInstitution(connection.db, A, (tx) => tx.execute(statement))),
-      ).toBe('42501')
-    }
-    const counts = await withStaff(connection.db, async (tx) => {
-      const [e] = await tx.execute<{ n: number }>(
-        sql`select count(*)::int as n from institutions.enrollments`,
-      )
-      const [p] = await tx.execute<{ n: number }>(
-        sql`select count(*)::int as n from institutions.enrollment_plans`,
-      )
-      return [e?.n, p?.n]
-    })
-    expect(counts).toEqual([2, 2])
-  })
-
-  test('as regras do banco da inscrição: os CHECKs e os dois únicos parciais', async () => {
+  test('as regras do banco da inscrição: os CHECKs e o único parcial', async () => {
     for (const statement of [
       // Confirmada sem perfil, vínculo ou data.
       sql`update institutions.enrollments set status = 'confirmada', child_birth_date = null, confirmed_at = now() where id = ${inscricaoA}`,
@@ -866,835 +768,34 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       sql`update institutions.enrollments set grade = 'ef10' where id = ${inscricaoA}`,
       sql`update institutions.enrollments set child_ref = 'qualquer' where id = ${inscricaoA}`,
       sql`update institutions.enrollments set authorization_text = repeat('a', 2001) where id = ${inscricaoA}`,
-      sql`update institutions.enrollment_plans set plan_sku = 'perfil-extra' where enrollment_id = ${inscricaoA}`,
-      sql`update institutions.enrollment_plans set plan_source = 'pagamento' where enrollment_id = ${inscricaoA}`,
     ]) {
       expect(await sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement)))).toBe(
         '23514',
       )
     }
-    // A mesma criança outra vez, aberta, na mesma instituição e conta: o único parcial recusa.
-    const codigoB = await new DrizzleEnrollmentRepository(connection.db).findCode('CLINICA-BBBB')
-    if (!codigoB) throw new Error('seed')
-    let conflito: unknown = null
-    try {
-      await new DrizzleEnrollmentTenantRepository(connection.db, B).createEnrollment({
-        codeId: codigoB.code.id,
-        accountId: FAMILIA_B,
-        profileId: null,
-        childName: 'Criança Semente',
-        childBirthDate: '2017-04-10',
-        childRef: childRefForNewChild('Criança Semente', '2017-04-10'),
-        grade: null,
-        professionalUserId: null,
-        professionalName: null,
-        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-        authorizationText: 'Texto.',
-        authorizedAt: new Date(),
-      })
-    } catch (error) {
-      conflito = error
-    }
-    expect(conflito).toBeInstanceOf(EnrollmentConflictError)
-    // Um pagamento conta para uma inscrição só.
-    expect(
-      await sqlState(() =>
-        withStaff(connection.db, (tx) =>
-          tx.execute(sql`
-            update institutions.enrollment_plans set plan_source = 'pagamento', lead_id = ${LEAD}
-            where enrollment_id in (${inscricaoA}, ${inscricaoB})`),
-        ),
-      ),
-    ).toBe('23505')
-  })
-
-  test('o fluxo inteiro no banco: criar no espaço de A, confirmar e o espaço lê a inscrição sem o plano', async () => {
-    await staff.updateInstitution(A, { status: 'em_uso' })
-    const gateway = new FakeInstitutionsGateway()
-    const service = new InstitutionEnrollmentService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway: gateway,
-        logger: silentLogger,
-      }),
-      repo: new DrizzleEnrollmentRepository(connection.db),
-      tenant: enrollmentTenantFactory(connection.db),
-      gateway,
-      logger: silentLogger,
-    })
-    const familia = { userId: '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0d' }
-    const pedido = {
-      code: 'ESCOLA-AAAA',
-      child: { name: 'Theo Lima', birthDate: '2017-04-10' },
-      grade: 'ef4',
-      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-      responsible: true,
-    }
-    const criada = await service.create(pedido, familia)
-    expect(criada.created).toBe(true)
-    // A mesma criança outra vez atualiza a pendente.
-    expect((await service.create(pedido, familia)).created).toBe(false)
-    const segunda = await service.create(
-      { ...pedido, child: { name: 'Lia Lima', birthDate: '2015-02-02' }, grade: 'ef6' },
-      familia,
-    )
-    const pago = {
-      accountId: familia.userId,
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-mensal',
-      leadId: LEAD,
-    }
-    // As duas pelo mesmo pagamento: a primeira conta como pagamento, a outra como plano existente.
-    const primeira = await service.confirm({ ...pago, enrollmentId: criada.enrollment.id })
-    expect(primeira.outcome).toBe('confirmada')
-    expect((await service.confirm({ ...pago, enrollmentId: segunda.enrollment.id })).outcome).toBe(
-      'confirmada',
-    )
-    expect((await service.confirm({ ...pago, enrollmentId: criada.enrollment.id })).outcome).toBe(
-      'ja_confirmada',
-    )
-    const planos = await withStaff(connection.db, (tx) =>
-      tx.execute<{ enrollment_id: string; plan_source: string }>(
-        sql`select enrollment_id, plan_source from institutions.enrollment_plans where institution_id = ${A} and enrollment_id <> ${inscricaoA} order by plan_source`,
-      ),
-    )
-    expect(planos.map((p) => [p.enrollment_id, p.plan_source])).toEqual([
-      [criada.enrollment.id, 'pagamento'],
-      [segunda.enrollment.id, 'plano-existente'],
-    ])
-    expect(gateway.studentSaves.map((s) => s.grade)).toEqual(['ef4', 'ef6'])
-    // O espaço de A lê as inscrições confirmadas (sem nascimento, com o perfil) e não lê o plano.
-    const vistas = await withInstitution(connection.db, A, (tx) =>
-      tx.execute<{ status: string; child_birth_date: string | null; profile_id: string | null }>(
-        sql`select status, child_birth_date, profile_id from institutions.enrollments where id = ${criada.enrollment.id}`,
-      ),
-    )
-    expect(vistas[0]).toMatchObject({ status: 'confirmada', child_birth_date: null })
-    expect(vistas[0]?.profile_id).toBe(primeira.enrollment?.child.profileId ?? '')
-    expect(
-      await sqlState(() =>
-        withInstitution(connection.db, A, (tx) =>
-          tx.execute(sql`select * from institutions.enrollment_plans`),
-        ),
-      ),
-    ).toBe('42501')
-    // A família lê pela conta; outra conta não acha.
-    expect((await service.get(criada.enrollment.id, familia)).status).toBe('confirmada')
-    let perdida: unknown = null
-    try {
-      await service.get(criada.enrollment.id, { userId: FAMILIA_B })
-    } catch (error) {
-      perdida = error
-    }
-    expect((perdida as Error | null)?.name).toBe('EnrollmentNotFoundError')
-    // Encerrar: o vínculo sai antes e a inscrição vira encerrada; o plano fica.
-    expect((await service.end(criada.enrollment.id, familia)).status).toBe('encerrada')
-    expect(gateway.ends).toHaveLength(1)
-  })
-
-  test('reenviar a pendente por outro código da mesma instituição grava o código novo', async () => {
-    await staff.updateInstitution(B, { status: 'em_uso' })
-    const codigoNovo = await staff.createCode(B, 'CLINICA-NOVO', ACTOR.id)
-    if (!codigoNovo) throw new Error('seed')
-    const gateway = new FakeInstitutionsGateway()
-    const service = new InstitutionEnrollmentService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway,
-        logger: silentLogger,
-      }),
-      repo: new DrizzleEnrollmentRepository(connection.db),
-      tenant: enrollmentTenantFactory(connection.db),
-      gateway,
-      logger: silentLogger,
-    })
-    const familia = { userId: '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e01' }
-    const pedido = (code: string) => ({
-      code,
-      child: { name: 'Davi Souza', birthDate: '2016-06-06' },
-      professionalRef: null,
-      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-      responsible: true,
-    })
-    const primeira = await service.create(pedido('CLINICA-BBBB'), familia)
-    // O código antigo é desativado com a inscrição esperando o pagamento.
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.institution_codes set status = 'disabled', disabled_at = now() where code = 'CLINICA-BBBB'`,
-      ),
-    )
-    const check = { enrollmentId: primeira.enrollment.id, accountId: familia.userId }
-    expect((await service.check(check)).reason).toBe('codigo-desativado')
-    const reenvio = await service.create(pedido('CLINICA-NOVO'), familia)
-    expect(reenvio).toMatchObject({
-      created: false,
-      enrollment: { id: primeira.enrollment.id, code: 'CLINICA-NOVO', payable: true },
-    })
-    const [linha] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ code_id: string }>(
-        sql`select code_id from institutions.enrollments where id = ${primeira.enrollment.id}`,
-      ),
-    )
-    expect(linha?.code_id).toBe(codigoNovo.id)
-    expect(await service.check(check)).toMatchObject({ payable: true, reason: null })
-  })
-
-  test('o pagamento vence o plano existente; teto do plano espera a criança; cancelar apaga o nascimento', async () => {
-    await staff.updateInstitution(B, { status: 'em_uso' })
-    const gateway = new FakeInstitutionsGateway()
-    const service = new InstitutionEnrollmentService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway: gateway,
-        logger: silentLogger,
-      }),
-      repo: new DrizzleEnrollmentRepository(connection.db),
-      tenant: enrollmentTenantFactory(connection.db),
-      gateway,
-      logger: silentLogger,
-    })
-    const familia = { userId: '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e' }
-    const pedido = (name: string) => ({
-      code: 'CLINICA-BBBB',
-      child: { name, birthDate: '2016-06-06' },
-      professionalRef: null,
-      authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-      responsible: true,
-    })
-    const a = await service.create(pedido('Ana Souza'), familia)
-    await service.confirm({
-      enrollmentId: a.enrollment.id,
-      accountId: familia.userId,
-      planSource: 'plano-existente',
-      planSku: 'plano-familia-codigo',
-      offerSlug: null,
-      leadId: null,
-    })
-    const pago = await service.confirm({
-      enrollmentId: a.enrollment.id,
-      accountId: familia.userId,
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-6-meses',
-      leadId: '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f',
-    })
-    expect(pago.outcome).toBe('ja_confirmada')
-    const [linha] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ plan_source: string; lead_id: string | null }>(
-        sql`select plan_source, lead_id from institutions.enrollment_plans where enrollment_id = ${a.enrollment.id}`,
-      ),
-    )
-    expect(linha).toEqual({
-      plan_source: 'pagamento',
-      lead_id: '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f',
-    })
-    // Teto do plano: a confirmação deixa esperando a criança, sem nascimento.
-    gateway.profileLimit = 1
-    const b = await service.create(pedido('Bia Souza'), familia)
-    const espera = await service.confirm({
-      enrollmentId: b.enrollment.id,
-      accountId: familia.userId,
-      planSource: 'plano-existente',
-      planSku: 'plano-familia-codigo',
-      offerSlug: null,
-      leadId: null,
-    })
-    expect(espera.outcome).toBe('aguardando_crianca')
-    const [esperando] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ status: string; child_birth_date: string | null }>(
-        sql`select status, child_birth_date from institutions.enrollments where id = ${b.enrollment.id}`,
-      ),
-    )
-    expect(esperando).toEqual({ status: 'aguardando_crianca', child_birth_date: null })
-    // Pendente cancelada: o nascimento sai (CHECK), e o "plano existente" com a instituição pausada
-    // é recusado.
-    const c = await service.create(pedido('Caio Souza'), familia)
-    await staff.updateInstitution(B, { status: 'pausada' })
-    let recusa: unknown = null
-    try {
-      await service.confirm({
-        enrollmentId: c.enrollment.id,
-        accountId: familia.userId,
-        planSource: 'plano-existente',
-        planSku: 'comunidade-dos-criadores',
-        offerSlug: null,
-        leadId: null,
-      })
-    } catch (error) {
-      recusa = error
-    }
-    expect((recusa as Error | null)?.name).toBe('InstitutionCodeUnavailableError')
-    expect((await service.end(c.enrollment.id, familia)).status).toBe('cancelada')
-    const [cancelada] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ child_birth_date: string | null; ended_by: string }>(
-        sql`select child_birth_date, ended_by from institutions.enrollments where id = ${c.enrollment.id}`,
-      ),
-    )
-    expect(cancelada).toEqual({ child_birth_date: null, ended_by: 'familia' })
-  })
-
-  // ── Lote 15: o preço do código na tela Planos ─────────────────────────────────────────────
-
-  test('a elegibilidade ao código da família de A nunca traz a inscrição de B', async () => {
-    await staff.updateInstitution(A, { status: 'em_uso' })
-    await staff.updateInstitution(B, { status: 'em_uso' })
-    const repo = new DrizzleEnrollmentRepository(connection.db)
-    const gateway = new FakeInstitutionsGateway()
-    const service = new InstitutionEnrollmentService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway,
-        logger: silentLogger,
-      }),
-      repo,
-      tenant: enrollmentTenantFactory(connection.db),
-      gateway,
-      logger: silentLogger,
-    })
-    // Antes de confirmar, a pendente do pagamento não dá o preço a ninguém.
-    expect((await service.codePlanEligibility({ accountId: FAMILIA_A })).eligible).toBe(false)
-    const pagar = (enrollmentId: string, accountId: string, leadId: string) =>
-      service.confirm({
-        enrollmentId,
-        accountId,
-        planSource: 'pagamento',
-        planSku: 'plano-familia-codigo',
-        offerSlug: 'plano-familia-codigo-mensal',
-        leadId,
-      })
-    expect((await pagar(inscricaoA, FAMILIA_A, LEAD)).outcome).toBe('confirmada')
-    expect(
-      (await pagar(inscricaoB, FAMILIA_B, '0c0c0c0c-0c0c-4c0c-8c0c-0c0c0c0c0c0d')).outcome,
-    ).toBe('confirmada')
-    const deA = await service.codePlanEligibility({ accountId: FAMILIA_A })
-    expect(deA).toMatchObject({
-      eligible: true,
-      institutions: [{ id: A, name: 'Escola A', kind: 'escola' }],
-      enrollments: [{ id: inscricaoA, institutionId: A, status: 'confirmada' }],
-    })
-    expect(deA.enrollments).toHaveLength(1)
-    const deB = await service.codePlanEligibility({ accountId: FAMILIA_B })
-    expect(deB.institutions.map((i) => i.id)).toEqual([B])
-    expect(deB.enrollments.map((e) => e.id)).toEqual([inscricaoB])
-    // A leitura do repositório filtra pela conta no SQL (a equipe vê tudo; sem o filtro, vazaria).
-    const linhas = await repo.listCodePlanCandidates(FAMILIA_A, 50)
-    expect(linhas.map((l) => l.enrollment.accountId)).toEqual([FAMILIA_A])
-    const ninguem = await service.codePlanEligibility({
-      accountId: '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0e',
-    })
-    expect(ninguem).toEqual({ eligible: false, institutions: [], enrollments: [] })
-    // A instituição pausada deixa de dar o preço; o código desativado, não.
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.institution_codes set status = 'disabled', disabled_at = now() where code = 'CLINICA-BBBB'`,
-      ),
-    )
-    expect((await service.codePlanEligibility({ accountId: FAMILIA_B })).eligible).toBe(true)
-    await staff.updateInstitution(B, { status: 'pausada' })
-    expect((await service.codePlanEligibility({ accountId: FAMILIA_B })).eligible).toBe(false)
-  })
-
-  // ── Lote 16: o plano de cortesia ──────────────────────────────────────────────────────────
-
-  test('no papel de B, a cortesia de A não é lida, gravada, cancelada nem parada', async () => {
-    // Inserir com o institution_id de A: a política (WITH CHECK) recusa.
+    // A mesma criança outra vez, aberta, na mesma instituição e conta: o único parcial recusa. E1:
+    // o `code_id` é opcional e sem chave estrangeira (fica como histórico).
     expect(
       await sqlState(() =>
         withInstitution(connection.db, B, (tx) =>
           tx.execute(sql`
-            insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at)
-            values (${A}, 2, 'intrusa@b.com', 'Intrusa', 'instituicao', ${ACTOR.id}, now() + interval '1 day')`),
+            insert into institutions.enrollments (institution_id, account_id, child_name, child_birth_date,
+              child_ref, authorization_version, authorization_text, authorized_at)
+            values (${B}, ${FAMILIA_B}, 'Criança Semente', '2017-04-10',
+              ${novoRef('Criança Semente', '2017-04-10')}, ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto.', now())`),
         ),
       ),
-    ).toBe('42501')
-    // Mudar a de B para A também é recusado; atualizar a de A não alcança nada.
-    expect(
-      await sqlState(() =>
-        withInstitution(connection.db, B, (tx) =>
-          tx.execute(sql`update institutions.courtesies set institution_id = ${A}`),
-        ),
-      ),
-    ).toBe('42501')
-    const updated = await withInstitution(connection.db, B, (tx) =>
-      tx.execute(
-        sql`update institutions.courtesies set child_name = 'Invadida' where id = ${cortesiaA} returning id`,
-      ),
-    )
-    expect(updated.length).toBe(0)
-    // O espaço não apaga cortesias e não grava a contagem (só lê).
-    for (const statement of [
-      sql`delete from institutions.courtesies where id = ${cortesiaB}`,
-      sql`update institutions.courtesy_counts set paying_families = 99`,
-      sql`insert into institutions.courtesy_counts (institution_id, paying_families, counted_on) values (${B}, 1, '2026-12-01') on conflict do nothing`,
-    ]) {
-      expect(
-        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
-      ).toBe('42501')
-    }
-    // Pelo repositório do espaço de B, nada alcança a cortesia de A.
-    const repoB = new DrizzleCourtesyTenantRepository(connection.db, B)
-    expect(await repoB.find(cortesiaA)).toBeNull()
-    expect(await repoB.cancel(cortesiaA, new Date())).toBeNull()
-    expect(await repoB.stopRenewal(cortesiaA, ACTOR.id, new Date())).toBeNull()
-    const quadroB = await repoB.board()
-    expect(quadroB?.items.map((i) => i.courtesy.id)).toEqual([cortesiaB])
-    expect(quadroB?.count?.institutionId).toBe(B)
-    // Na visão da equipe, a de A continua igual.
-    const [intacta] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ child_name: string; status: string }>(
-        sql`select child_name, status from institutions.courtesies where id = ${cortesiaA}`,
-      ),
-    )
-    expect(intacta).toEqual({ child_name: 'Semente A', status: 'indicada' })
-  })
-
-  test('a FK composta recusa a cortesia de A apontando para a inscrição de B, também na equipe', async () => {
+    ).toBe('23505')
+    // O `code_id` antigo (de uma tabela que já não existe) não é conferido por chave estrangeira.
     expect(
       await sqlState(() =>
         withStaff(connection.db, (tx) =>
           tx.execute(
-            sql`update institutions.courtesies set enrollment_id = ${inscricaoB} where id = ${cortesiaA}`,
-          ),
-        ),
-      ),
-    ).toBe('23503')
-    expect(
-      await sqlState(() =>
-        new DrizzleCourtesyRepository(connection.db).bind(cortesiaA, FAMILIA_B, inscricaoB),
-      ),
-    ).toBe('23503')
-    // A inscrição da MESMA instituição passa.
-    const presa = await new DrizzleCourtesyRepository(connection.db).bind(
-      cortesiaA,
-      FAMILIA_A,
-      inscricaoA,
-    )
-    expect(presa).toMatchObject({ accountId: FAMILIA_A, enrollmentId: inscricaoA })
-  })
-
-  test('as regras do banco da cortesia: os únicos parciais, os CHECKs e a PK do mês', async () => {
-    const inserir = (values: ReturnType<typeof sql>) =>
-      sqlState(() =>
-        withStaff(connection.db, (tx) =>
-          tx.execute(sql`
-            insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at, account_id, enrollment_id)
-            values ${values}`),
-        ),
-      )
-    const OUTRA_CONTA = '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0d'
-    // A vaga e o e-mail das abertas.
-    expect(
-      await inserir(
-        sql`(${A}, 1, 'outra@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), null, null)`,
-      ),
-    ).toBe('23505')
-    expect(
-      await inserir(
-        sql`(${A}, 2, 'semente@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), null, null)`,
-      ),
-    ).toBe('23505')
-    // A conta e a inscrição das abertas.
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.courtesies set account_id = ${FAMILIA_A}, enrollment_id = ${inscricaoA} where id = ${cortesiaA}`,
-      ),
-    )
-    expect(
-      await inserir(
-        sql`(${A}, 3, 'conta@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${FAMILIA_A}, null)`,
-      ),
-    ).toBe('23505')
-    expect(
-      await inserir(
-        sql`(${A}, 4, 'inscricao@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${OUTRA_CONTA}, ${inscricaoA})`,
-      ),
-    ).toBe('23505')
-    // A mesma conta numa instituição diferente (cada uma gasta a vaga dela) passa.
-    expect(
-      await inserir(
-        sql`(${B}, 2, 'semente@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${FAMILIA_A}, null)`,
-      ),
-    ).toBeNull()
-    // A fechada libera a vaga, o e-mail, a conta e a inscrição.
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.courtesies set status = 'cancelada', ended_at = now(), ended_reason = 'cancelada' where id = ${cortesiaA}`,
-      ),
-    )
-    expect(
-      await inserir(
-        sql`(${A}, 1, 'semente@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${FAMILIA_A}, ${inscricaoA})`,
-      ),
-    ).toBeNull()
-    // Os CHECKs de regra e de vocabulário.
-    const checks = [
-      sql`update institutions.courtesies set status = 'ativa' where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set ended_at = now() where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set ended_reason = 'prazo' where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set status = 'cancelada', ended_at = now() where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set granted_month = '2026-13', access_until = now() where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set granted_month = '2026-12' where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set slot = 0 where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set slot = 51 where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set email = 'Maiuscula@b.com' where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set status = 'sumida' where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set indicated_via = 'outro' where id = ${cortesiaB}`,
-      sql`update institutions.courtesies set child_name = '  a ' where id = ${cortesiaB}`,
-      sql`update institutions.courtesy_counts set paying_families = -1 where institution_id = ${B}`,
-      sql`update institutions.courtesy_grants set status = 'liberada' where courtesy_id = ${cortesiaB}`,
-      sql`update institutions.courtesy_grants set month = '2026-1' where courtesy_id = ${cortesiaB}`,
-      sql`update institutions.courtesy_grants set status = 'sumida' where courtesy_id = ${cortesiaB}`,
-      sql`update institutions.enrollment_plans set plan_source = 'outra' where enrollment_id = ${inscricaoA}`,
-    ]
-    const estados: (string | null)[] = []
-    for (const statement of checks) {
-      estados.push(await sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement))))
-    }
-    expect(estados).toEqual(checks.map(() => '23514'))
-    // O CHECK novo da linha do plano aceita a cortesia (e as linhas de antes continuam valendo).
-    expect(
-      await sqlState(() =>
-        withStaff(connection.db, (tx) =>
-          tx.execute(
-            sql`update institutions.enrollment_plans set plan_source = 'cortesia' where enrollment_id = ${inscricaoA}`,
+            sql`update institutions.enrollments set code_id = ${randomUUID()} where id = ${inscricaoA}`,
           ),
         ),
       ),
     ).toBeNull()
-    // Um mês é liberado uma vez só (a PK).
-    expect(
-      await sqlState(() =>
-        withStaff(connection.db, (tx) =>
-          tx.execute(sql`
-            insert into institutions.courtesy_grants (courtesy_id, institution_id, month, source_id, delivery_id, expires_at)
-            values (${cortesiaB}, ${B}, '2026-11', 'de-novo', 'de-novo', now())`),
-        ),
-      ),
-    ).toBe('23505')
-    // O repositório: a linha existente volta igual (on conflict do nothing).
-    const repo = new DrizzleCourtesyRepository(connection.db)
-    const linha = await repo.ensureGrantRow({
-      courtesyId: cortesiaB,
-      institutionId: B,
-      month: '2026-11',
-      sourceId: 'outro',
-      deliveryId: 'outro',
-      expiresAt: new Date(),
-    })
-    expect(linha).toMatchObject({ sourceId: 'semente-b', status: 'pendente', attempts: 0 })
-  })
-
-  test('o fluxo inteiro no banco: contar, indicar no espaço de A, aceitar, renovar e encerrar', async () => {
-    await staff.updateInstitution(A, { status: 'em_uso' })
-    const gateway = new FakeInstitutionsGateway()
-    const now = { value: new Date('2026-12-10T15:00:00Z') }
-    const clock = () => now.value
-    const courtesyRepo = new DrizzleCourtesyRepository(connection.db)
-    const enrollmentRepo = new DrizzleEnrollmentRepository(connection.db)
-    const enrollments = new InstitutionEnrollmentService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway: gateway,
-        logger: silentLogger,
-      }),
-      repo: enrollmentRepo,
-      tenant: enrollmentTenantFactory(connection.db),
-      gateway,
-      logger: silentLogger,
-      clock,
-      courtesyOffer: (institutionId, account) =>
-        familyCourtesyOffer(courtesyRepo, institutionId, account),
-    })
-    const service = new InstitutionCourtesyService({
-      repo: courtesyRepo,
-      tenant: courtesyTenantFactory(connection.db),
-      staff,
-      enrollmentRepo,
-      enrollments,
-      gateway,
-      kidsCommunityUrl: 'https://kids.exemplo.com.br',
-      lock: (work) => withSessionAdvisoryLock(connection.sql, COURTESY_CYCLE_LOCK_KEY, work),
-      logger: silentLogger,
-      clock,
-    })
-    // 20 famílias pagantes pelo código em A (cada uma pagou numa inscrição confirmada de lá).
-    const [codigoA] = await new DrizzleTenantInstitutionRepository(connection.db, A).codes()
-    const pagantes = await withStaff(connection.db, async (tx) => {
-      const rows = await tx.execute<{ id: string; account_id: string }>(sql`
-        with s as (
-          select g, gen_random_uuid() as account, gen_random_uuid() as profile, gen_random_uuid() as link
-          from generate_series(1, 20) g
-        )
-        insert into institutions.enrollments (institution_id, code_id, account_id, profile_id, child_name, child_ref, grade, status, authorization_version, authorization_text, authorized_at, auth_link_id, confirmed_at)
-        select ${A}, ${codigoA?.id ?? ''}, account, profile, 'Pagante', 'profile:' || profile, 'ef4', 'confirmada', 'v', 't', now(), link, now() - (g || ' minutes')::interval
-        from s
-        returning id, account_id`)
-      await tx.execute(sql`
-        insert into institutions.enrollment_plans (enrollment_id, institution_id, account_id, plan_source, plan_sku, lead_id)
-        select id, institution_id, account_id, 'pagamento', 'plano-familia-codigo', gen_random_uuid()
-        from institutions.enrollments where child_name = 'Pagante'`)
-      return rows
-    })
-    for (const row of pagantes) gateway.payingAccounts.add(row.account_id)
-    // A semente de A sai do caminho (cancelada pelo espaço de A).
-    expect(
-      (await courtesyTenantFactory(connection.db)(A).cancel(cortesiaA, now.value))?.status,
-    ).toBe('cancelada')
-    // A contagem do dia: a equipe grava; o espaço de A lê só o número; B fica com zero.
-    expect(await service.runCycle()).toBe('ran')
-    expect(gateway.payerQueries.flat().sort()).toEqual(pagantes.map((p) => p.account_id).sort())
-    const vistaA = await service.spaceView(A)
-    expect(vistaA).toMatchObject({
-      payingFamilies: 20,
-      countedOn: '2026-12-10',
-      slots: 1,
-      open: 0,
-      canIndicate: true,
-    })
-    expect((await service.spaceView(B)).payingFamilies).toBe(0)
-    expect(await courtesyRepo.latestCountedOn()).toBe('2026-12-10')
-    // Indicar no espaço de A (a gestão da escola).
-    const gestora = {
-      userId: '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e',
-      name: 'Gestora',
-      role: 'gestao' as const,
-    }
-    const { courtesy, emailSent } = await service.indicate(
-      A,
-      { email: 'mae@escola-a.com', childName: 'Theo Lima' },
-      gestora,
-    )
-    expect(emailSent).toBe(true)
-    expect(gateway.emails.at(-1)?.input.variables.link).toBe(
-      'https://kids.exemplo.com.br/codigo/ESCOLA-AAAA',
-    )
-    // A família vê a indicação nas opções, se inscreve e aceita.
-    const familia = { userId: '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f', email: 'mae@escola-a.com' }
-    expect((await enrollments.options('ESCOLA-AAAA', familia)).courtesy).toEqual({
-      id: courtesy.id,
-      childName: 'Theo Lima',
-    })
-    const { enrollment } = await enrollments.create(
-      {
-        code: 'ESCOLA-AAAA',
-        child: { name: 'Theo Lima', birthDate: '2017-04-10' },
-        grade: 'ef4',
-        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
-        responsible: true,
-      },
-      familia,
-    )
-    const aceito = await service.accept(enrollment.id, familia)
-    expect(aceito.enrollment.status).toBe('confirmada')
-    expect(gateway.calls).toEqual(['grant', 'profile', 'studentLink'])
-    const [linhaDoPlano] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ plan_source: string; offer_slug: string }>(
-        sql`select plan_source, offer_slug from institutions.enrollment_plans where enrollment_id = ${enrollment.id}`,
-      ),
-    )
-    expect(linhaDoPlano).toEqual({
-      plan_source: 'cortesia',
-      offer_slug: 'plano-familia-codigo-mensal',
-    })
-    // O espaço de A vê a ativa (sem conta nem plano); o de B não vê nada dela.
-    const ativaA = (await service.spaceView(A)).courtesies.find((c) => c.id === courtesy.id)
-    expect(ativaA).toMatchObject({
-      status: 'ativa',
-      childName: 'Theo L.',
-      rank: 1,
-      renews: true,
-      lastDay: '2026-12-31',
-    })
-    expect((await service.spaceView(B)).courtesies.some((c) => c.id === courtesy.id)).toBe(false)
-    const admin = await service.adminView(A)
-    expect(admin.courtesies.find((c) => c.id === courtesy.id)?.grants).toEqual([
-      { month: '2026-12', status: 'liberada', grantedAt: expect.any(String), attempts: 1 },
-    ])
-    // A renovação nos últimos 5 dias: o mês seguinte, uma vez só.
-    now.value = new Date('2026-12-28T15:00:00Z')
-    await service.runCycle()
-    await service.runCycle()
-    expect(gateway.grants.map((g) => g.sourceId.slice(-7))).toEqual(['2026-12', '2027-01'])
-    const [renovada] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ granted_month: string; access_until: Date | string }>(
-        sql`select granted_month, access_until from institutions.courtesies where id = ${courtesy.id}`,
-      ),
-    )
-    expect(renovada?.granted_month).toBe('2027-01')
-    // A contagem cai abaixo de 20: o aviso sai no último dia, uma vez; depois da validade, encerra.
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.courtesy_counts set paying_families = 19, counted_on = '2099-12-31' where institution_id = ${A}`,
-      ),
-    )
-    now.value = new Date('2027-01-31T15:00:00Z')
-    await service.runCycle()
-    await service.runCycle()
-    const avisos = gateway.emails.filter(
-      (e) => e.input.templateKey === 'institutions-courtesy-ending',
-    )
-    expect(avisos.map((a) => a.idempotencyKey)).toEqual([
-      `institutions-courtesy-ending:${courtesy.id}:2027-01`,
-    ])
-    now.value = new Date('2027-02-03T03:00:01Z')
-    await service.runCycle()
-    const encerrada = (await service.spaceView(A)).courtesies.find((c) => c.id === courtesy.id)
-    expect(encerrada).toMatchObject({ status: 'encerrada', endedReason: 'contagem', rank: null })
-    expect(gateway.grants).toHaveLength(2)
-  })
-
-  test('no banco: a indicação vencida vira cancelada, e a contagem só olha as elegíveis', async () => {
-    const repo = new DrizzleCourtesyRepository(connection.db)
-    // As sementes ainda não venceram.
-    expect(await repo.expireInvites(new Date())).toBe(0)
-    // A de B fica presa a uma conta COM um mês liberado: não vence pelo prazo (o ciclo termina o
-    // aceite). A presa sem nenhum mês vence (o caso dos consertos da revisão, mais abaixo).
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.courtesies set account_id = ${FAMILIA_B}, granted_month = '2026-11', access_until = now() + interval '3 days' where id = ${cortesiaB}`,
-      ),
-    )
-    expect(await repo.expireInvites(new Date(Date.now() + 31 * 86_400_000))).toBe(1)
-    const [vencida] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ status: string; ended_reason: string }>(
-        sql`select status, ended_reason from institutions.courtesies where id = ${cortesiaA}`,
-      ),
-    )
-    expect(vencida).toEqual({ status: 'cancelada', ended_reason: 'prazo' })
-    // As inscrições semeadas esperam o pagamento: nenhuma é candidata à contagem.
-    expect(await repo.listPayerCandidates(null, 500)).toEqual([])
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        update institutions.enrollments
-        set status = 'aguardando_crianca', child_birth_date = null, confirmed_at = now()
-        where id = ${inscricaoA}`),
-    )
-    expect(await repo.listPayerCandidates(null, 500)).toEqual([
-      {
-        accountId: FAMILIA_A,
-        institutionId: A,
-        enrollmentId: inscricaoA,
-        confirmedAt: expect.any(String),
-        paidHere: false,
-      },
-    ])
-    // O cursor por conta passa da última.
-    expect(await repo.listPayerCandidates(FAMILIA_A, 500)).toEqual([])
-  })
-
-  test('consertos da revisão no banco: o prazo da presa, a contagem de todas, descartar, parar e o 429', async () => {
-    const repo = new DrizzleCourtesyRepository(connection.db)
-    // A presa a uma conta sem nenhum mês liberado vence pelo prazo; a com um mês liberado, não.
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        update institutions.courtesies
-        set account_id = ${FAMILIA_A}, enrollment_id = ${inscricaoA}, invite_expires_at = now() - interval '1 day'
-        where id = ${cortesiaA}`),
-    )
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        update institutions.courtesies
-        set account_id = ${FAMILIA_B}, invite_expires_at = now() - interval '1 day',
-            granted_month = '2026-11', access_until = now() + interval '3 days'
-        where id = ${cortesiaB}`),
-    )
-    expect(await repo.expireInvites(new Date())).toBe(1)
-    expect((await repo.findById(cortesiaA))?.endedReason).toBe('prazo')
-    expect((await repo.findById(cortesiaB))?.status).toBe('indicada')
-    // Uma linha `liberada` também segura (o mês saiu e a cortesia ainda não gravou o mês).
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        update institutions.courtesies set granted_month = null, access_until = null where id = ${cortesiaB}`),
-    )
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        update institutions.courtesy_grants set status = 'liberada', granted_at = now() where courtesy_id = ${cortesiaB}`),
-    )
-    expect(await repo.expireInvites(new Date())).toBe(0)
-
-    // A contagem grava todas as instituições: sem o modo codigo, zero.
-    await staff.updateInstitution(B, { contractModes: ['vagas'] })
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.courtesy_counts set paying_families = 25 where institution_id = ${B}`,
-      ),
-    )
-    expect(
-      await repo.writeCounts(
-        new Map([
-          [A, 3],
-          [B, 9],
-        ]),
-        '2026-12-10',
-      ),
-    ).toBe(2)
-    const contagens = await withStaff(connection.db, (tx) =>
-      tx.execute<{ institution_id: string; paying_families: number; counted_on: string }>(
-        sql`select institution_id, paying_families, counted_on::text as counted_on from institutions.courtesy_counts order by paying_families desc`,
-      ),
-    )
-    expect(contagens.map((c) => [c.institution_id, c.paying_families, c.counted_on])).toEqual([
-      [A, 3, '2026-12-10'],
-      [B, 0, '2026-12-10'],
-    ])
-    // Sem nenhuma instituição com codigo, o dia avança do mesmo jeito.
-    await staff.updateInstitution(A, { contractModes: ['grade'] })
-    await repo.writeCounts(new Map(), '2026-12-11')
-    expect(await repo.latestCountedOn()).toBe('2026-12-11')
-
-    // O 429 não conta tentativa; a falha comum conta.
-    const semente = await withStaff(connection.db, async (tx) => {
-      const [row] = await tx.execute<{ courtesy_id: string }>(
-        sql`insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at)
-            values (${A}, 2, 'nova@a.com', 'Nova Criança', 'equipe', ${ACTOR.id}, now() + interval '30 days')
-            returning id as courtesy_id`,
-      )
-      return row?.courtesy_id ?? ''
-    })
-    await repo.ensureGrantRow({
-      courtesyId: semente,
-      institutionId: A,
-      month: '2027-01',
-      sourceId: 'x',
-      deliveryId: 'x',
-      expiresAt: new Date(),
-    })
-    expect(
-      await repo.markGrant(semente, '2027-01', {
-        outcome: 'pendente',
-        httpStatus: 429,
-        countAttempt: false,
-      }),
-    ).toMatchObject({ attempts: 0, lastStatus: 429 })
-    expect(
-      await repo.markGrant(semente, '2027-01', { outcome: 'pendente', httpStatus: 502 }),
-    ).toMatchObject({ attempts: 1, lastStatus: 502 })
-    // Descartar a pendente apaga a linha (uma vez).
-    expect(await repo.discardPendingGrant(semente, '2027-01')).toBe(true)
-    expect(await repo.discardPendingGrant(semente, '2027-01')).toBe(false)
-    // A liberada não é descartada.
-    expect(await repo.discardPendingGrant(cortesiaB, '2026-11')).toBe(false)
-
-    // A renovação parada pelo sistema (a recusa do members): só na ativa, sem quem parou.
-    expect(await repo.stopRenewalBySystem(semente, new Date())).toBeNull()
-    const [inscricaoNova] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ id: string }>(sql`
-        update institutions.enrollments
-        set status = 'aguardando_crianca', child_birth_date = null, confirmed_at = now()
-        where id = ${inscricaoA} returning id`),
-    )
-    await withStaff(connection.db, (tx) =>
-      tx.execute(sql`
-        update institutions.courtesies
-        set status = 'ativa', account_id = ${FAMILIA_A}, enrollment_id = ${inscricaoNova?.id ?? ''},
-            accepted_at = now(), granted_month = '2026-12', access_until = now() + interval '20 days'
-        where id = ${semente}`),
-    )
-    const parada = await repo.stopRenewalBySystem(semente, new Date())
-    expect(parada?.renewalStoppedAt).not.toBeNull()
-    expect(parada?.renewalStoppedBy).toBeNull()
-    expect(await repo.stopRenewalBySystem(semente, new Date())).toBeNull()
   })
 
   // ── Lote 17: o interruptor do mural e a autorização da família ─────────────────────────────
@@ -1727,8 +828,23 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
   }
 
+  /**
+   * E1: as sementes são duas escolas. O mural da clínica (o interruptor e a autorização da família)
+   * continua para a clínica antiga, de histórico: este passo põe B como a clínica de antes (o tipo,
+   * o modo e o mural desligado), pelo papel da equipe, como as linhas antigas da staging.
+   */
+  async function clinicaHistorica(institutionId: string): Promise<void> {
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.institutions
+        set kind = 'clinica', name = 'Clínica B', contract_modes = array['codigo']::text[], mural_on = false
+        where id = ${institutionId}`),
+    )
+  }
+
   test('lote 17: o espaço B não muda o mural de A; o espaço A muda o próprio e não muda nome, situação nem tipo', async () => {
-    // As sementes: a escola A nasce ligada e a clínica B desligada (o padrão por tipo).
+    // As sementes: a escola A nasce ligada e a clínica B (de histórico) desligada.
+    await clinicaHistorica(B)
     const staffMural = new DrizzleMuralRepository(connection.db)
     expect((await staffMural.muralState(A))?.muralOn).toBe(true)
     expect((await staffMural.muralState(B))?.muralOn).toBe(false)
@@ -1830,7 +946,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(await repoB.setMuralConsent(inscricaoA, FAMILIA_A, false)).toBeNull()
     // No espaço de A, a família de B não mexe na autorização de A (a conta é conferida).
     expect(await repoA.setMuralConsent(inscricaoA, FAMILIA_B, false)).toBeNull()
-    const intacta = await new DrizzleEnrollmentRepository(connection.db).findWithContext(inscricaoA)
+    const intacta = await new DrizzleEnrollmentRepository(connection.db).findForAccount(
+      inscricaoA,
+      FAMILIA_A,
+    )
     expect(intacta?.enrollment.muralConsentAt).toBe(autorizou?.record.muralConsentAt ?? 'x')
     // O CHECK: a autorização só na confirmada. A pendente de B recusa.
     expect(
@@ -1859,6 +978,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   test('lote 17: a migration 0008 liga escola e parceira e deixa a clínica desligada', async () => {
+    await clinicaHistorica(B)
     const parceira = await staff.createInstitution({
       kind: 'parceira',
       name: 'Projeto C',
@@ -1897,6 +1017,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
 
   test('lote 17: o fluxo do mural no banco: autorizar, o retrato, a versão que só sobe, o greatest e o ciclo', async () => {
     const perfilB = '1b1b1b1b-1b1b-4b1b-8b1b-1b1b1b1b1b1b'
+    await clinicaHistorica(B)
     await confirmarSemente(inscricaoB, perfilB)
     await staff.updateInstitution(B, { status: 'em_uso' })
     const repo = new DrizzleMuralRepository(connection.db)
@@ -1978,7 +1099,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(gateway.wallSyncs.some((s) => s.institutionId === A)).toBe(false)
   })
 
-  // ── Lote 18: a tarefa e o plano combinado ──────────────────────────────────────────────────
+  // ── Lote 18: a tarefa (E1: o plano combinado saiu; o banco ainda aceita, de histórico) ──────
 
   /** Uma inscrição confirmada gravada pela equipe (a criança que a instituição atende). */
   async function confirmada(
@@ -1989,11 +1110,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   ): Promise<string> {
     const rows = await withStaff(connection.db, (tx) =>
       tx.execute<{ id: string }>(sql`
-        insert into institutions.enrollments (institution_id, code_id, account_id, profile_id, child_name,
+        insert into institutions.enrollments (institution_id, account_id, profile_id, child_name,
           child_ref, status, authorization_version, authorization_text, authorized_at, auth_link_id, confirmed_at)
-        select ${institutionId}, c.id, ${accountId}, ${profileId}, ${childName}, ${`profile:${profileId}`},
-          'confirmada', ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto da autorização.', now(), ${profileId}, now()
-        from institutions.institution_codes c where c.institution_id = ${institutionId} limit 1
+        values (${institutionId}, ${accountId}, ${profileId}, ${childName}, ${`profile:${profileId}`},
+          'confirmada', ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto da autorização.', now(), ${profileId}, now())
         returning id`),
     )
     return rows[0]?.id ?? ''
@@ -2003,7 +1123,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const repoB = new DrizzleAssignmentTenantRepository(connection.db, B)
     expect(await repoB.find(tarefaA)).toBeNull()
     const list = await repoB.list({ scope: 'todas' }, 'abertas', 100)
-    expect(list.map((x) => x.assignment.id)).toEqual([planoB])
+    expect(list.map((x) => x.assignment.id)).toEqual([tarefaB])
     // B não grava tarefa com o institution_id de A (WITH CHECK).
     expect(
       await sqlState(() =>
@@ -2054,7 +1174,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       sql`insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
             lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
             verifications, did_lessons, done_before_start)
-          values (${planoB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 0, 0, 0, 0, 0, 0, 0, false, false)`,
+          values (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 0, 0, 0, 0, 0, 0, 0, false, false)`,
       sql`update institutions.assignment_results set lessons_done = 0 where institution_id = ${B}`,
       sql`update institutions.assignment_recipients set profile_id = ${PERFIL_SEMENTE_A} where institution_id = ${B}`,
       sql`delete from institutions.assignment_results where institution_id = ${B}`,
@@ -2097,12 +1217,18 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           insert into institutions.assignments (institution_id, kind, request_id, created_by, created_by_role,
             lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons, plan_profile_id,
             due_at, objective, accept_late)
-          values (${B}, ${input.kind}, ${input.requestId ?? null}, ${ACTOR.id}, 'profissional', ${CONJUNTO},
+          values (${B}, ${input.kind}, ${input.requestId ?? null}, ${ACTOR.id}, 'professor', ${CONJUNTO},
             'Nova', ${CURSO}, 'Curso', array[${AULA}]::uuid[], '[]'::jsonb, ${input.planProfile ?? null},
             ${input.due ? sql`now() + interval '2 days'` : null}, ${input.objective ?? null},
             ${input.kind === 'tarefa'})`),
       )
-    // Um plano aberto por criança (o semeado de B está em andamento para a mesma criança).
+    // Um plano aberto por criança (E1: o serviço não grava mais plano; o banco ainda segura, de
+    // histórico).
+    expect(
+      await sqlState(() =>
+        novo({ kind: 'plano', planProfile: PERFIL_SEMENTE_B, objective: 'Treinar passos' }),
+      ),
+    ).toBeNull()
     expect(
       await sqlState(() =>
         novo({ kind: 'plano', planProfile: PERFIL_SEMENTE_B, objective: 'Treinar passos' }),
@@ -2291,10 +1417,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const novoPerfil = '2e2e2e2e-2e2e-4e2e-8e2e-2e2e2e2e2e2e'
     const gravarProprio = async (tx: { unsafe: (q: string) => Promise<unknown> }) => {
       await tx.unsafe(
-        `insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id) values ('${planoB}', '${B}', '${novoPerfil}', '${inscricaoB}')`,
+        `insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id) values ('${tarefaB}', '${B}', '${novoPerfil}', '${inscricaoB}')`,
       )
       await tx.unsafe(
-        `insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at, lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed, verifications, did_lessons, done_before_start) values ('${planoB}', '${B}', '${novoPerfil}', now(), 1, 1, 0, 0, 0, 0, 0, true, false)`,
+        `insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at, lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed, verifications, did_lessons, done_before_start) values ('${tarefaB}', '${B}', '${novoPerfil}', now(), 1, 1, 0, 0, 0, 0, 0, true, false)`,
       )
     }
     let gravou = false
@@ -2438,11 +1564,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     await withStaff(connection.db, (tx) =>
       tx.execute(sql`
-        insert into institutions.enrollments (institution_id, code_id, account_id, profile_id, child_name,
+        insert into institutions.enrollments (institution_id, account_id, profile_id, child_name,
           child_ref, grade, status, authorization_version, authorization_text, authorized_at)
-        select ${A}, c.id, ${LEAD}, ${dora}, 'Nome Pendente', ${`profile:${dora}`}, 'ef9',
-          'aguardando_pagamento', ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto da autorização.', now()
-        from institutions.institution_codes c where c.institution_id = ${A} limit 1`),
+        values (${A}, ${LEAD}, ${dora}, 'Nome Pendente', ${`profile:${dora}`}, 'ef9',
+          'aguardando_pagamento', ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto da autorização.', now())`),
     )
     const rascunho = await novaTarefa('rascunho', { draft: [dora] })
     const doRascunho = await tenantA.find(rascunho)
@@ -2466,170 +1591,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(view?.items.map((i) => i.phase)).toEqual(['agendada', 'rascunho'])
   })
 
-  // ── Lote 19: a área das instituições (contrato `lote-19-area.md`, seções 8 e 15.4) ──────────
+  // ── Lote 19: tirar do espaço (E1: a área de clínica e parceira saiu) ─────────────────────────
 
-  /** Uma pessoa com o convite aceito (gravado pela equipe; o vínculo do auth é de mentira). */
-  async function membroAceito(
-    institutionId: string,
-    role: 'coordenacao' | 'profissional',
-    name: string,
-  ): Promise<{ userId: string; invitationId: string }> {
-    const userId = randomUUID()
-    const rows = await withStaff(connection.db, (tx) =>
-      tx.execute<{ id: string }>(sql`
-        insert into institutions.invitations (institution_id, email, role, token_hash, status,
-          invited_by, expires_at, accepted_at, accepted_user_id, accepted_name, auth_link_id)
-        values (${institutionId}, ${`${userId.slice(0, 8)}@exemplo.com`}, ${role}, ${hash()},
-          'accepted', ${ACTOR.id}, now() + interval '14 days', now(), ${userId}, ${name}, ${userId})
-        returning id`),
-    )
-    return { userId, invitationId: rows[0]?.id ?? '' }
-  }
-
-  /** A criança confirmada atendida por alguém (a inscrição confirmada do lote 14). */
-  async function atendida(
-    institutionId: string,
-    accountId: string,
-    childName: string,
-    professional: { userId: string; name: string } | null,
-  ): Promise<{ enrollmentId: string; profileId: string }> {
-    const profileId = randomUUID()
-    const enrollmentId = await confirmada(institutionId, accountId, profileId, childName)
-    if (professional)
-      await withStaff(connection.db, (tx) =>
-        tx.execute(sql`
-          update institutions.enrollments
-             set professional_user_id = ${professional.userId}, professional_name = ${professional.name}
-           where id = ${enrollmentId}`),
-      )
-    return { enrollmentId, profileId }
-  }
-
-  /** Um plano combinado em andamento da criança (gravado pela equipe). */
-  async function planoAtivo(institutionId: string, profileId: string): Promise<string> {
-    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
-    const rows = await withStaff(connection.db, (tx) =>
-      tx.execute<{ id: string }>(sql`
-        insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
-          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
-          plan_profile_id, starts_at, passed_at, accept_late, objective)
-        values (${institutionId}, 'plano', 'ativa', ${ACTOR.id}, 'profissional', ${CONJUNTO}, 'Conjunto',
-          ${CURSO}, 'Curso', array[${AULA}]::uuid[], ${lessons}::jsonb, ${profileId},
-          now() - interval '1 day', now() - interval '1 day', false, 'Terminar o que começa')
-        returning id`),
-    )
-    return rows[0]?.id ?? ''
-  }
-
-  /** O serviço da área sobre os repositórios de verdade e a borda de mentira. */
-  function areaDeVerdade() {
-    const world = new FakeEvidenceWorld()
-    world.lesson(AULA)
-    const gateway = new FakeAssignmentsGateway(world)
-    const people = new InstitutionPeopleService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway: gateway,
-        logger: silentLogger,
-      }),
-      tenant: tenantRepositoryFactory(connection.db),
-      lookup: new DrizzleInvitationLookupRepository(connection.db),
-      gateway,
-      communityUrl: 'https://comunidade.exemplo',
-      logger: silentLogger,
-    })
-    const enrollments = new InstitutionEnrollmentService({
-      identity: new InstitutionIdentityService({
-        repo: new DrizzleIdentityIntentRepository(connection.db),
-        gateway: gateway,
-        logger: silentLogger,
-      }),
-      repo: new DrizzleEnrollmentRepository(connection.db),
-      tenant: enrollmentTenantFactory(connection.db),
-      gateway,
-      logger: silentLogger,
-      syncMural: async () => {},
-    })
-    const area = new InstitutionAreaService({
-      tenant: areaTenantFactory(connection.db),
-      system: new DrizzleAreaSystemRepository(connection.db),
-      people,
-      enrollments,
-      gateway,
-      logger: silentLogger,
-    })
-    return { world, gateway, people, enrollments, area }
-  }
-
-  test('lote 19: as leituras da área no papel de B nunca trazem nada de A', async () => {
-    const profA = await membroAceito(A, 'profissional', 'Ana Prado')
-    const kidA = await atendida(A, FAMILIA_A, 'Ana Semente', {
-      userId: profA.userId,
-      name: 'Ana P.',
-    })
-    await planoAtivo(A, kidA.profileId)
-    const profB = await membroAceito(B, 'profissional', 'Camila Souza Lima')
-    const kidB = await atendida(B, FAMILIA_B, 'Theo Martins', {
-      userId: profB.userId,
-      name: 'Camila L.',
-    })
-    const planB = await planoAtivo(B, kidB.profileId)
-    const repoB = new DrizzleAreaTenantRepository(connection.db, B)
-    const result = await repoB.run(null, async (reads) => ({
-      institution: await reads.institution(),
-      counts: await reads.counts(new Date()),
-      children: await reads.children({ professionalUserId: null }, 200),
-      childA: await reads.child(kidA.profileId, profA.userId),
-      enrollmentA: await reads.enrollment(kidA.enrollmentId),
-      professionals: await reads.professionals(),
-      plansA: await reads.openPlansFor([kidA.profileId]),
-      plansB: await reads.openPlansFor([kidB.profileId]),
-      code: await reads.oldestActiveCode(),
-      latest: await reads.latestCount(),
-      acceptedA: await reads.acceptedProfessional(profA.invitationId),
-      invitationA: await reads.invitation(profA.invitationId),
-      childPlanA: await reads.childPlan(kidA.profileId),
-      memberA: await reads.activeMember(profA.userId, 'profissional'),
-    }))
-    if (!result.ok) throw new Error('sem membro, a leitura roda')
-    const v = result.value
-    expect(v.institution?.id).toBe(B)
-    expect(v.children.map((c) => c.enrollmentId)).toEqual([kidB.enrollmentId])
-    expect(v.children[0]?.professional?.invitationId).toBe(profB.invitationId)
-    expect(v.counts).toMatchObject({ children: 1, plansActive: 1, professionals: 1 })
-    expect(v.childA).toBeNull()
-    expect(v.enrollmentA).toBeNull()
-    expect(v.professionals.map((p) => p.invitationId)).not.toContain(profA.invitationId)
-    expect(v.professionals.find((p) => p.invitationId === profB.invitationId)).toMatchObject({
-      children: 1,
-      plansActive: 1,
-    })
-    expect(v.plansA).toEqual([])
-    expect(v.plansB.map((p) => p.id)).toEqual([planB])
-    expect(v.code).toBe('CLINICA-BBBB')
-    expect(v.latest?.countedOn).toBe('2000-01-01')
-    expect(v.acceptedA).toBeNull()
-    expect(v.invitationA).toBeNull()
-    expect(v.childPlanA).toBeNull()
-    expect(v.memberA).toBe(false)
-    // O membro de A pedindo pelo espaço de B: o convite aceito não está lá.
-    expect(await repoB.run({ userId: profA.userId, role: 'profissional' }, async () => 1)).toEqual({
-      ok: false,
-    })
-    // O filtro do profissional (AUTORIZAÇÃO) no papel de B: só as crianças dele.
-    const mine = await repoB.run({ userId: profB.userId, role: 'profissional' }, (reads) =>
-      reads.children({ professionalUserId: profB.userId }, 200),
-    )
-    expect(mine.ok && mine.value.map((c) => c.profileId)).toEqual([kidB.profileId])
-  })
-
-  test('lote 19: setProfessional e endByInstitution no papel de B não alcançam a inscrição de A', async () => {
-    const kidA = await atendida(A, FAMILIA_A, 'Ana Semente', null)
-    const profB = await membroAceito(B, 'profissional', 'Camila Souza Lima')
-    const changed = await new DrizzleAreaTenantRepository(connection.db, B).run(null, (reads) =>
-      reads.setProfessional(kidA.enrollmentId, { userId: profB.userId, name: 'Camila L.' }),
-    )
-    expect(changed).toEqual({ ok: true, value: null })
+  test('lote 19: endByInstitution no papel de B não alcança a inscrição de A', async () => {
+    const kidA = { enrollmentId: await confirmada(A, FAMILIA_A, randomUUID(), 'Ana Semente') }
+    const profB = { userId: randomUUID() }
     const ended = await new DrizzleEnrollmentTenantRepository(connection.db, B).endByInstitution(
       kidA.enrollmentId,
       new Date(),
@@ -2656,155 +1622,6 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(row).toEqual({ status: 'confirmada', professional_user_id: null, ended_by: null })
   })
 
-  test('lote 19: o convite aceito de A não serve como professionalRef numa inscrição de B', async () => {
-    const { area } = areaDeVerdade()
-    const coordB = await membroAceito(B, 'coordenacao', 'Sílvia Ramos')
-    const profA = await membroAceito(A, 'profissional', 'Ana Prado')
-    const kidB = await atendida(B, FAMILIA_B, 'Theo Martins', null)
-    const actor: AreaActor = { userId: coordB.userId, name: 'Sílvia Ramos', role: 'coordenacao' }
-    let refused: unknown = null
-    try {
-      await area.assignProfessional(
-        B,
-        kidB.enrollmentId,
-        { professionalRef: profA.invitationId },
-        actor,
-      )
-    } catch (error) {
-      refused = error
-    }
-    expect(refused).toBeInstanceOf(ProfessionalInvalidError)
-    // Direto no papel de B, o convite de A nem aparece.
-    const seen = await new DrizzleAreaTenantRepository(connection.db, B).run(null, (reads) =>
-      reads.acceptedProfessional(profA.invitationId),
-    )
-    expect(seen).toEqual({ ok: true, value: null })
-  })
-
-  test('lote 19: a entrada da equipe só pelo papel da equipe; no espaço, segue a permissão de hoje', async () => {
-    const system = new DrizzleAreaSystemRepository(connection.db)
-    const hourAgo = new Date(Date.now() - 60 * 60_000)
-    expect(await system.recentStaffEntry(A, ACTOR.id, hourAgo)).not.toBeNull()
-    // Outra pessoa, ou a janela que começa depois da entrada: nada.
-    expect(await system.recentStaffEntry(A, randomUUID(), hourAgo)).toBeNull()
-    expect(await system.recentStaffEntry(A, ACTOR.id, new Date(Date.now() + 60_000))).toBeNull()
-    // O espaço de B lê `staff_entries` (o SELECT de hoje), mas só as linhas dele.
-    const rows = await withInstitution(connection.db, B, (tx) =>
-      tx.execute<{ institution_id: string }>(
-        sql`select institution_id from institutions.staff_entries`,
-      ),
-    )
-    expect(rows.map((r) => r.institution_id)).toEqual([B])
-  })
-
-  test('lote 19: o fluxo inteiro no SQL: convidar, aceitar, quem atende, a ficha, tirar do espaço', async () => {
-    const { area, people, gateway } = areaDeVerdade()
-    const coordB = await membroAceito(B, 'coordenacao', 'Sílvia Ramos')
-    const coord: AreaActor = { userId: coordB.userId, name: 'Sílvia Ramos', role: 'coordenacao' }
-    // Convidar pelo espaço (o papel é sempre `profissional`) e aceitar pelo link do e-mail.
-    const invited = await area.invite(B, { email: 'camila@exemplo.com' }, coord)
-    expect(invited.person).toMatchObject({ role: 'profissional', status: 'pending' })
-    const link = gateway.emails.at(-1)?.input.variables.link ?? ''
-    const token = new URL(link).searchParams.get('token') ?? ''
-    const camilaId = randomUUID()
-    await people.accept(token, {
-      userId: camilaId,
-      email: 'camila@exemplo.com',
-      name: 'Camila Souza Lima',
-    })
-    const camila: AreaActor = { userId: camilaId, name: 'Camila Souza Lima', role: 'profissional' }
-    // Uma criança confirmada, com o mural autorizado, e o plano em andamento.
-    const kid = await atendida(B, FAMILIA_B, 'Theo Martins', null)
-    await withStaff(connection.db, (tx) =>
-      tx.execute(
-        sql`update institutions.enrollments set mural_consent_at = now() where id = ${kid.enrollmentId}`,
-      ),
-    )
-    await planoAtivo(B, kid.profileId)
-    // Escolher quem atende.
-    const { child } = await area.assignProfessional(
-      B,
-      kid.enrollmentId,
-      { professionalRef: invited.person.invitationId },
-      coord,
-    )
-    expect(child.professional).toEqual({
-      ref: invited.person.invitationId,
-      shortName: 'Camila L.',
-      active: true,
-    })
-    expect(child.planPhase).toBe('em_andamento')
-    // Camila vê só esta criança e abre a ficha (a parte do banco: a inscrição e o plano).
-    const mine = await area.children(B, { kind: 'member', actor: camila })
-    expect(mine.role === 'profissional' && mine.children.map((c) => c.profileId)).toEqual([
-      kid.profileId,
-    ])
-    const file = await area.childFile(B, kid.profileId, { kind: 'member', actor: camila })
-    expect(file.child).toMatchObject({ enrollmentId: kid.enrollmentId, name: 'Theo M.' })
-    expect(file.plan?.assignment.objective).toBe('Terminar o que começa')
-    // Tirar do espaço: `ended_by`, a autorização do mural zerada e o pedido de sincronização.
-    const [before] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ requested: string }>(sql`
-        select to_char(mural_sync_requested_at, 'YYYY-MM-DD"T"HH24:MI:SS.US') as requested
-        from institutions.institutions where id = ${B}`),
-    )
-    const ended = await area.endEnrollment(B, kid.enrollmentId, coord)
-    const [row] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ status: string; ended_by: string; mural_consent_at: string | null }>(sql`
-        select status, ended_by, mural_consent_at from institutions.enrollments where id = ${kid.enrollmentId}`),
-    )
-    expect(row).toEqual({ status: 'encerrada', ended_by: 'instituicao', mural_consent_at: null })
-    const [after] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ requested: string }>(sql`
-        select to_char(mural_sync_requested_at, 'YYYY-MM-DD"T"HH24:MI:SS.US') as requested
-        from institutions.institutions where id = ${B}`),
-    )
-    expect((after?.requested ?? '') > (before?.requested ?? '')).toBe(true)
-    // Repetir devolve igual; Camila deixa de ver a criança.
-    expect(await area.endEnrollment(B, kid.enrollmentId, coord)).toEqual(ended)
-    const after2 = await area.children(B, { kind: 'member', actor: camila })
-    expect(after2.role === 'profissional' && after2.children).toEqual([])
-  })
-
-  test('lote 19: prova por mutação: o `or true` no filtro do profissional e a política aberta', async () => {
-    const profB = await membroAceito(B, 'profissional', 'Camila Souza Lima')
-    const outraB = await membroAceito(B, 'profissional', 'Tânia Moura')
-    await atendida(B, FAMILIA_B, 'Theo Martins', { userId: profB.userId, name: 'Camila L.' })
-    await atendida(B, LEAD, 'Davi Pereira', { userId: outraB.userId, name: 'Tânia M.' })
-    const kidA = await atendida(A, FAMILIA_A, 'Ana Semente', null)
-    // Uma CÓPIA da consulta das crianças do profissional, com e sem o `or true` no filtro.
-    const contar = (filtro: ReturnType<typeof sql>) =>
-      withInstitution(connection.db, B, (tx) =>
-        tx.execute<{ n: number }>(sql`
-          select count(*)::int as n from institutions.enrollments
-          where status = 'confirmada' and profile_id is not null and (${filtro})`),
-      )
-    expect((await contar(sql`professional_user_id = ${profB.userId}`))[0]?.n).toBe(1)
-    expect((await contar(sql`professional_user_id = ${profB.userId} or true`))[0]?.n).toBe(2)
-    // Abrir a política das inscrições (numa transação que volta atrás): B passa a ver a de A.
-    let visto: string[] = []
-    try {
-      await connection.sql.begin(async (tx) => {
-        await tx.unsafe(
-          'alter policy enrollments_tenant_isolation on institutions.enrollments using (true)',
-        )
-        await tx`select set_config('app.institution_id', ${B}, true)`
-        await tx.unsafe('set local role institutions_tenant')
-        const rows =
-          await tx`select id from institutions.enrollments where status = 'confirmada' and id = ${kidA.enrollmentId}`
-        visto = rows.map((r) => String(r.id))
-        throw new Error('desfaz')
-      })
-    } catch (error) {
-      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
-    }
-    expect(visto).toEqual([kidA.enrollmentId])
-    // A política voltou: o repositório de B não vê a inscrição de A.
-    const back = await new DrizzleAreaTenantRepository(connection.db, B).run(null, (reads) =>
-      reads.enrollment(kidA.enrollmentId),
-    )
-    expect(back).toEqual({ ok: true, value: null })
-  })
   test('review-001: preparo sem recibo e retirada persistem tombstone retomável após reinício', async () => {
     await staff.updateInstitution(B, { status: 'em_uso' })
     const gateway = new FakeInstitutionsGateway()
@@ -2917,13 +1734,13 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       logger: silentLogger,
     })
     const bia = gateway.addProfile(FAMILIA_B, 'Bia Lima')
-    gateway.profileLimit = 1
-    await new DrizzleEnrollmentRepository(connection.db).waitForChild(inscricaoB, {
-      source: 'plano-existente',
-      sku: 'comunidade-dos-criadores',
-      offerSlug: null,
-      leadId: null,
-    })
+    // A inscrição esperando a criança (E1: a confirmação pelo funil saiu; o estado vem do banco).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments
+        set status = 'aguardando_crianca', child_birth_date = null, confirmed_at = now()
+        where id = ${inscricaoB}`),
+    )
     const account = { userId: FAMILIA_B }
     const preview = await service.childAuthorization(inscricaoB, bia, account)
     expect(preview.authorization.text).toContain('Bia Lima')
@@ -2981,6 +1798,14 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       identity,
       logger: silentLogger,
     })
+    // A inscrição esperando a criança (E1: a confirmação pelo funil saiu; o estado vem do banco).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments
+        set status = 'aguardando_crianca', child_birth_date = null, confirmed_at = now()
+        where id = ${inscricaoA}`),
+    )
+    const account = { userId: FAMILIA_A }
     let archived = 0
     gateway.beforeIdentityApply = async (command) => {
       if (command.state === 'active' && archived === 0) {
@@ -2988,17 +1813,23 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         gateway.profiles.get(command.scope.subjectId)!.archived = true
       }
     }
-    const result = await service.confirm({
-      enrollmentId: inscricaoA,
-      accountId: FAMILIA_A,
-      planSource: 'pagamento',
-      planSku: 'plano-familia-codigo',
-      offerSlug: 'plano-familia-codigo-mensal',
-      leadId: LEAD,
-    })
+    // A escolha confirma no banco, mas o perfil é arquivado antes da ativação: volta a esperar.
+    const ana = gateway.addProfile(FAMILIA_A, 'Ana Lima')
+    const primeira = await service.childAuthorization(inscricaoA, ana, account)
+    const recusa = await sqlState(() =>
+      service.chooseChild(
+        inscricaoA,
+        {
+          profileId: ana,
+          responsible: true,
+          authorizationVersion: primeira.authorization.version,
+          authorizationContext: primeira.authorization.context,
+        },
+        account,
+      ),
+    )
     expect(archived).toBe(1)
-    expect(result.outcome).toBe('aguardando_crianca')
-    expect(result.enrollment?.child.profileId).toBeNull()
+    expect(recusa).toBe(new EnrollmentInvalidError('').name)
     const queue = await withStaff(connection.db, (tx) =>
       tx.execute<{ state: string; version: number; acknowledged_version: number }>(sql`
       select state,version,acknowledged_version from institutions.identity_intents where entity_id=${inscricaoA} and role='aluno' and state='ended'`),
@@ -3007,7 +1838,6 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       true,
     )
     expect(gateway.identityCommands.some((command) => command.state === 'ended')).toBe(true)
-    const account = { userId: FAMILIA_A }
     expect((await service.get(inscricaoA, account)).status).toBe('aguardando_crianca')
     const bia = gateway.addProfile(FAMILIA_A, 'Bia Lima')
     const preview = await service.childAuthorization(inscricaoA, bia, account)
@@ -3023,11 +1853,6 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     expect(chosen.status).toBe('confirmada')
     expect(chosen.authorization.text).toContain('Bia Lima')
-    const [plans] = await withStaff(connection.db, (tx) =>
-      tx.execute<{ n: number }>(sql`
-      select count(*)::int n from institutions.enrollment_plans where enrollment_id=${inscricaoA}`),
-    )
-    expect(plans?.n).toBe(1)
   })
 
   test('review-008: cutover não atribui autorização de Ana a Bia e mantém matrícula válida', async () => {
@@ -3055,8 +1880,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       professionalName: null,
     }).text
     const validText = enrollmentAuthorization({
-      institutionKind: 'clinica',
-      institutionName: 'Clínica B',
+      institutionKind: 'escola',
+      institutionName: 'Escola B',
       childName: validName,
       professionalName: null,
     }).text

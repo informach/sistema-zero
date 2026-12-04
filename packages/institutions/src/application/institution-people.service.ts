@@ -8,9 +8,9 @@ import {
   type InvitationPublicView,
   institutionIdentitySourceRef,
   institutionReceivesPeople,
-  isInstitutionStaffRole,
+  isCreatableInstitutionKind,
+  isSchoolStaffRole,
   normalizeInvitationEmail,
-  staffRolesFor,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { serializeError } from '@sistemazero/core/logging'
@@ -47,6 +47,8 @@ const DAY_MS = 86_400_000
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/
 /** Quantas vezes o retirar relê o convite quando outro pedido o mudou no meio. */
 const REVOKE_ATTEMPTS = 3
+/** E1: o convite antigo de clínica, parceira ou profissional (reenviar e aceitar). */
+const OLD_INVITATION = 'Este convite não vale mais. Peça um convite novo à escola.'
 
 export function newInvitationToken(): string {
   return randomBytes(32).toString('base64url')
@@ -115,6 +117,19 @@ export class InstitutionPeopleService {
   /** Pausada ou encerrada não recebe pessoas (convidar, reenviar, aceitar); quem é ativo continua. */
   private assertReceiving(institution: Pick<InstitutionView, 'status'>): void {
     if (!institutionReceivesPeople(institution.status)) throw new InstitutionUnavailableError()
+  }
+
+  /**
+   * E1: só a escola recebe pessoas, e só com os papéis da escola (gestão, coordenação e professor).
+   * O convite antigo de clínica, de parceira ou de profissional não é reenviado nem aceito: o
+   * vínculo de profissional não é mais criado. Quem já está ativo continua.
+   */
+  private assertSchoolInvitation(
+    institution: Pick<InstitutionView, 'kind'>,
+    invitation: Pick<InvitationRecord, 'role'>,
+  ): void {
+    if (!isCreatableInstitutionKind(institution.kind) || !isSchoolStaffRole(invitation.role))
+      throw new InvitationUnavailableError(OLD_INVITATION)
   }
 
   /** O convite aberto do e-mail decide o 409: pendente (no prazo ou vencido) ou já ativa. */
@@ -192,8 +207,10 @@ export class InstitutionPeopleService {
     const repo = this.deps.tenant(institutionId)
     const institution = await this.institution(repo)
     this.assertReceiving(institution)
+    if (!isCreatableInstitutionKind(institution.kind))
+      throw new InstitutionValidationError('O Sistema Zero atende só escolas.')
     const role = input.role
-    if (!isInstitutionStaffRole(role) || !staffRolesFor(institution.kind).includes(role)) {
+    if (!isSchoolStaffRole(role)) {
       throw new InstitutionValidationError('Este papel não existe neste tipo de instituição.')
     }
     await this.assertNoOpenInvitation(repo, email)
@@ -237,6 +254,7 @@ export class InstitutionPeopleService {
     const current = await this.invitation(repo, invitationId)
     const notPending = 'Só dá para reenviar um convite que ainda não foi aceito nem cancelado.'
     if (current.status !== 'pending') throw new InvitationUnavailableError(notPending)
+    this.assertSchoolInvitation(institution, current)
 
     const token = this.newToken()
     const tokenHash = hashInvitationToken(token)
@@ -294,12 +312,16 @@ export class InstitutionPeopleService {
       ? await this.deps.lookup.findByTokenHash(hashInvitationToken(token))
       : null
     if (!found) throw new InvitationNotFoundError()
+    const state = publicState(found.invitation, found.institution.status, this.clock())
+    // E1: o convite pendente de clínica, parceira ou profissional não vale mais.
+    const school =
+      isCreatableInstitutionKind(found.institution.kind) && isSchoolStaffRole(found.invitation.role)
     return {
       institutionName: found.institution.name,
       institutionKind: found.institution.kind,
       role: found.invitation.role,
       emailHint: emailHint(found.invitation),
-      state: publicState(found.invitation, found.institution.status, this.clock()),
+      state: !school && (state === 'valid' || state === 'expired') ? 'unavailable' : state,
     }
   }
 
@@ -325,6 +347,7 @@ export class InstitutionPeopleService {
     }
     if (invitation.status !== 'pending') throw new InvitationUnavailableError()
     this.assertReceiving(institution)
+    this.assertSchoolInvitation(institution, invitation)
     if (isInvitationExpired(invitation, this.clock())) throw new InvitationExpiredError()
     // O mesmo aparo, minúsculas e NFC do e-mail guardado no convite.
     if (normalizeInvitationEmail(account.email) !== invitation.email) {

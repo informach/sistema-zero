@@ -688,12 +688,9 @@ describe('o selo "Novo" (7 dias)', () => {
 describe('a vista da inscrição com o mural da clínica', () => {
   const enrollment: InstitutionEnrollmentView = {
     id: '00000000-0000-4000-8000-0000000000e1',
-    code: 'GIRASSOL-CRIAR',
     institutionName: 'Clínica Girassol',
     institutionKind: 'clinica',
     status: 'confirmada',
-    payable: false,
-    institutionSellsCodePlan: true,
     child: { profileId: PERFIL_1, name: 'Theo' },
     grade: null,
     professionalName: null,

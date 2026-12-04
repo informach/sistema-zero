@@ -13,7 +13,7 @@ function prodEnv(overrides: Record<string, string | undefined> = {}) {
     GATEWAY_URL: 'http://api-gateway.railway.internal:8080',
     INSTITUTIONS_HMAC_SECRET: SECRET,
     COMMUNITY_URL: 'https://comunidade.sistemazero.com.br',
-    KIDS_COMMUNITY_URL: 'https://kids.sistemazero.com.br',
+    KIDS_COMMUNITY_URL: undefined,
     COURTESY_CYCLE_INTERVAL_MS: undefined,
     REQUIRE_ADMIN: undefined,
     METRICS_TOKEN: undefined,
@@ -75,26 +75,17 @@ describe('env', () => {
     expect(env.COMMUNITY_URL).toBe('http://localhost:3005')
   })
 
-  test('produção exige a KIDS_COMMUNITY_URL, sem localhost; o ciclo tem padrão (lote 16)', () => {
-    expect(() => loadEnv(prodEnv({ KIDS_COMMUNITY_URL: undefined }))).toThrow(/KIDS_COMMUNITY_URL/)
-    expect(() => loadEnv(prodEnv({ KIDS_COMMUNITY_URL: 'http://localhost:3011' }))).toThrow(
-      /KIDS_COMMUNITY_URL não pode/,
-    )
+  test('E1: a KIDS_COMMUNITY_URL e o ciclo da cortesia saíram; a variável que sobrar é ignorada', () => {
+    // Produção sobe sem ela (a cortesia, que mandava os e-mails com o link do Kids, saiu).
     const env = loadEnv(prodEnv())
-    expect(env.KIDS_COMMUNITY_URL).toBe('https://kids.sistemazero.com.br')
-    expect(env.COURTESY_CYCLE_INTERVAL_MS).toBe(900_000)
-    expect(loadEnv(prodEnv({ COURTESY_CYCLE_INTERVAL_MS: '0' })).COURTESY_CYCLE_INTERVAL_MS).toBe(0)
-    expect(() => loadEnv(prodEnv({ COURTESY_CYCLE_INTERVAL_MS: '-1' }))).toThrow(
-      /COURTESY_CYCLE_INTERVAL_MS/,
+    expect('KIDS_COMMUNITY_URL' in env).toBe(false)
+    expect('COURTESY_CYCLE_INTERVAL_MS' in env).toBe(false)
+    // A que ficou no painel (mesmo com localhost ou um número torto) não derruba o boot.
+    const sobra = loadEnv(
+      prodEnv({ KIDS_COMMUNITY_URL: 'http://localhost:3011', COURTESY_CYCLE_INTERVAL_MS: '-1' }),
     )
-    // Fora de produção, sem ela o serviço sobe (a indicação sai sem e-mail).
-    const dev = loadEnv({
-      NODE_ENV: 'development',
-      APP_ENV: undefined,
-      DATABASE_URL: 'postgres://localhost/x',
-      KIDS_COMMUNITY_URL: undefined,
-    })
-    expect(dev.KIDS_COMMUNITY_URL).toBeUndefined()
+    expect('KIDS_COMMUNITY_URL' in sobra).toBe(false)
+    expect('COURTESY_CYCLE_INTERVAL_MS' in sobra).toBe(false)
   })
 
   test('o ciclo do mural tem padrão de 5 min; 0 desliga; negativo não sobe (lote 17)', () => {

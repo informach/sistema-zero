@@ -1,5 +1,4 @@
 import type {
-  InstitutionCodeView,
   InstitutionContractMode,
   InstitutionDetailView,
   InstitutionKind,
@@ -20,13 +19,6 @@ export class InstitutionNotFoundError extends Error {
   constructor() {
     super('Instituição não encontrada')
     this.name = 'InstitutionNotFoundError'
-  }
-}
-
-export class InstitutionCodeTakenError extends Error {
-  constructor() {
-    super('Este código já está em uso. Escolha outro.')
-    this.name = 'InstitutionCodeTakenError'
   }
 }
 
@@ -113,12 +105,6 @@ export interface StaffInstitutionRepository {
   listInstitutions(filter: { kind?: InstitutionKind }): Promise<InstitutionView[]>
   findInstitution(id: string): Promise<InstitutionDetailView | null>
   updateInstitution(id: string, patch: InstitutionPatch): Promise<InstitutionView | null>
-  /** `null` quando a instituição não existe; lança `InstitutionCodeTakenError` no código repetido. */
-  createCode(
-    institutionId: string,
-    code: string,
-    createdBy: string,
-  ): Promise<InstitutionCodeView | null>
   /** `null` quando a instituição não existe. */
   recordStaffEntry(
     institutionId: string,
@@ -135,7 +121,6 @@ export interface StaffInstitutionRepository {
 export interface TenantInstitutionRepository {
   readonly institutionId: string
   institution(): Promise<InstitutionView | null>
-  codes(): Promise<InstitutionCodeView[]>
   /** Os convites da instituição, mais novos primeiro. */
   invitations(): Promise<InvitationRecord[]>
   staffEntries(): Promise<InstitutionStaffEntryView[]>

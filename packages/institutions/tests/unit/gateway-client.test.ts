@@ -125,19 +125,12 @@ describe('protocolo de identidade versionado pela borda', () => {
     expect(assinaturaValida(pedidos[0]!)).toBe(true)
   })
 
-  test('perfil e propriedade seguem assinados como institutions', async () => {
+  test('a propriedade do perfil segue assinada como institutions (E1: criar o perfil saiu)', async () => {
     const { client, pedidos } = cliente()
     await client.profileOwnership({ accountId: USER, profileId: INSTITUTION })
-    await client.createChildProfile({
-      requestId: INSTITUTION,
-      accountId: USER,
-      name: 'Theo Lima',
-      birthDate: '2017-04-10',
-    })
     expect(new URL(pedidos[0]!.url).pathname).toBe('/auth/internal/profiles/ownership')
-    expect(new URL(pedidos[1]!.url).pathname).toBe('/auth/internal/profiles')
     expect(assinaturaValida(pedidos[0]!)).toBe(true)
-    expect(assinaturaValida(pedidos[1]!)).toBe(true)
+    expect('createChildProfile' in client).toBe(false)
   })
 
   test('e-mail mantém chave de idempotência dentro da assinatura', async () => {
@@ -156,58 +149,11 @@ describe('protocolo de identidade versionado pela borda', () => {
   })
 })
 
-describe('lote 16: a cortesia no members e a checagem do vínculo', () => {
-  const COURTESY = '66666666-6666-4666-8666-666666666666'
-  const SOURCE = `institution:${INSTITUTION}:cortesia:${COURTESY}:2026-12`
-  const DELIVERY = `institution-courtesy:${COURTESY}:2026-12`
-
-  test('libera o mês no grant-manual com o x-delivery-id dentro da assinatura', async () => {
-    const { client, pedidos } = cliente(async () => Response.json({ ok: true, granted: 9 }))
-    const res = await client.grantCourtesy({
-      accountId: USER,
-      sourceId: SOURCE,
-      expiresAt: '2027-01-03T03:00:00.000Z',
-      deliveryId: DELIVERY,
-    })
-    expect(res.status).toBe(200)
-    const [pedido] = pedidos
-    expect(new URL(pedido?.url ?? '').pathname).toBe('/members/webhooks/grant-manual')
-    expect(pedido?.headers['x-delivery-id']).toBe(DELIVERY)
-    expect(pedido?.headers['x-consumer-id']).toBe('institutions')
-    expect(JSON.parse(pedido?.body ?? '{}')).toEqual({
-      mode: 'offer',
-      userId: USER,
-      offerRef: 'plano-familia-codigo-mensal',
-      expiresAt: '2027-01-03T03:00:00.000Z',
-      sourceId: SOURCE,
-    })
-    const confere = (deliveryId?: string) =>
-      verifyHmacSignature({
-        secret: SECRET,
-        body: canonicalHmacMessage({
-          method: 'POST',
-          path: '/members/webhooks/grant-manual',
-          deliveryId,
-          body: pedido?.body ?? '',
-        }),
-        signatureHeader: pedido?.headers['x-signature'],
-        nowSeconds: Math.floor(Date.now() / 1000),
-        toleranceSeconds: 300,
-      }).valid
-    expect(confere(DELIVERY)).toBe(true)
-    // Trocar o x-delivery-id quebraria a assinatura (o dedupe do members é coberto por ela).
-    expect(confere()).toBe(false)
-    expect(confere('outro')).toBe(false)
-  })
-
-  test('pergunta os pagantes pelo código ao members', async () => {
-    const { client, pedidos } = cliente(async () => Response.json({ payers: [USER] }))
-    const res = await client.codePlanPayers([USER, COURTESY])
-    expect(res.body).toEqual({ payers: [USER] })
-    const [pedido] = pedidos
-    expect(new URL(pedido?.url ?? '').pathname).toBe('/members/internal/families/code-plan-payers')
-    expect(JSON.parse(pedido?.body ?? '{}')).toEqual({ accountIds: [USER, COURTESY] })
-    expect(pedido && assinaturaValida(pedido)).toBe(true)
+describe('lote 16: a checagem do vínculo (E1: a cortesia e os pagantes saíram)', () => {
+  test('o cliente não fala mais com o grant-manual nem com os pagantes', () => {
+    const { client } = cliente()
+    for (const name of ['grantCourtesy', 'codePlanPayers', 'profileAges', 'journeyLevels'])
+      expect(name in client).toBe(false)
   })
 
   test('a checagem do vínculo é um GET assinado sem a query no caminho', async () => {
@@ -239,16 +185,8 @@ describe('lote 16: a cortesia no members e a checagem do vínculo', () => {
     expect(assinatura(`${url.pathname}${url.search}`)).toBe(false)
   })
 
-  test('o cliente nulo responde 502 nos três', async () => {
+  test('o cliente nulo responde 502 na checagem', async () => {
     const nulo = createNullInstitutionsGateway()
-    const grant = await nulo.grantCourtesy({
-      accountId: USER,
-      sourceId: SOURCE,
-      expiresAt: '2027-01-03T03:00:00.000Z',
-      deliveryId: DELIVERY,
-    })
-    expect(grant.status).toBe(502)
-    expect((await nulo.codePlanPayers([USER])).status).toBe(502)
     const check = await nulo.checkStaffLink({
       userId: USER,
       institutionId: INSTITUTION,
@@ -379,64 +317,5 @@ describe('lote 18: os conjuntos e as evidências no members', () => {
       until: '2026-09-03T03:00:00.000Z',
     })
     expect(evidence.status).toBe(502)
-  })
-})
-
-describe('lote 19: as idades, os postos e os campos novos das evidências', () => {
-  const LESSON = '55555555-5555-4555-8555-555555555555'
-  const PROFILE = '66666666-6666-4666-8666-666666666666'
-
-  test('as idades no auth e os postos no members: POST assinados como institutions', async () => {
-    const { client, pedidos } = cliente(async () => Response.json({ ok: true }))
-    expect((await client.profileAges([PROFILE])).status).toBe(200)
-    expect((await client.journeyLevels([PROFILE])).status).toBe(200)
-    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
-      '/auth/internal/profiles/ages',
-      '/members/internal/journey-levels',
-    ])
-    for (const pedido of pedidos) {
-      expect(JSON.parse(pedido.body)).toEqual({ profileIds: [PROFILE] })
-      expect(pedido.headers['x-consumer-id']).toBe('institutions')
-      expect(assinaturaValida(pedido)).toBe(true)
-    }
-  })
-
-  test('as evidências levam `timelineSince` e `skillsSince` só quando vêm', async () => {
-    const { client, pedidos } = cliente(async () => Response.json({}))
-    const base = {
-      institutionId: INSTITUTION,
-      lessonIds: [LESSON],
-      profileIds: [PROFILE],
-      until: '2026-11-25T15:00:00.000Z',
-    }
-    await client.lessonEvidence(base)
-    await client.lessonEvidence({
-      ...base,
-      timelineSince: '2026-11-23T03:00:00.000Z',
-      skillsSince: '2026-11-01T03:00:00.000Z',
-    })
-    // Sem os campos, o corpo é o do lote 18, chave por chave.
-    expect(Object.keys(JSON.parse(pedidos[0]?.body ?? '{}')).sort()).toEqual([
-      'institutionId',
-      'lessonIds',
-      'profileIds',
-      'until',
-    ])
-    expect(JSON.parse(pedidos[1]?.body ?? '{}')).toEqual({
-      ...base,
-      timelineSince: '2026-11-23T03:00:00.000Z',
-      skillsSince: '2026-11-01T03:00:00.000Z',
-    })
-    for (const pedido of pedidos) expect(assinaturaValida(pedido)).toBe(true)
-  })
-
-  test('a rede fora vira 502 e o cliente nulo responde 502 nas duas', async () => {
-    const { client } = cliente(async () => {
-      throw new TypeError('rede fora')
-    })
-    expect((await client.profileAges([PROFILE])).status).toBe(502)
-    const nulo = createNullInstitutionsGateway()
-    expect((await nulo.profileAges([PROFILE])).status).toBe(502)
-    expect((await nulo.journeyLevels([PROFILE])).status).toBe(502)
   })
 })

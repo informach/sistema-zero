@@ -1,12 +1,42 @@
 # CLAUDE.md — @sistemazero/institutions
 
-## Vira o serviço das escolas (04/12/2026)
+## O serviço das escolas (04/12/2026, Sistema Zero Escola, lote E1)
 
-Não existirão clínica nem instituição parceira. Este serviço passa a ser a base do Sistema Zero
-Escola (frente `docs/implantacao/escola/README.md`): saem área de clínica e parceira, cortesia,
-código de inscrição e plano combinado; entram unidade, ano letivo, turma, contrato com vagas,
-cobranças, importação, recados e aula em sala. O nome técnico (`institutions`, schema e serviço
-Railway) continua. As seções abaixo sobre clínica, parceira, código e cortesia são histórico.
+Não existem mais clínica nem instituição parceira. Este serviço é a base do Sistema Zero Escola
+(frente `docs/implantacao/escola/README.md`). Vão entrar unidade, ano letivo, turma, contrato com
+vagas, cobranças, importação, recados e aula em sala. O nome técnico (`institutions`, schema,
+journal e serviço Railway) continua. **As seções abaixo sobre clínica, parceira, código, cortesia,
+plano combinado e área são histórico:** o código delas saiu no E1.
+
+**O que o E1 tirou:**
+- a área de clínica e parceira: `area.routes.ts`, `institution-area.service.ts`,
+  `area.repository.ts`, `domain/area.ts` e, no core, `institutions/area.ts`;
+- a cortesia: `courtesy.routes.ts`, `institution-courtesy.service.ts`, `courtesy-cycle.ts`,
+  `courtesy.repository.ts`, `domain/courtesy.ts`, o lock de sessão do ciclo e as envs
+  `KIDS_COMMUNITY_URL` e `COURTESY_CYCLE_INTERVAL_MS` (a que sobrar no painel é ignorada);
+- o código de inscrição: a consulta (família e funil), criar a inscrição pelo código, as opções e
+  as rotas internas do funil (`enrollments/check`, `enrollments/confirm`,
+  `families/code-plan-eligibility`), mais o acompanhamento da área (`follow-up`);
+- o plano da inscrição (`enrollment_plans`) e o plano combinado (a tarefa do tipo `plano`);
+- o papel `profissional` nos convites novos (só `gestao`, `coordenacao` e `professor`);
+- criar clínica ou parceira e os modos `codigo`, `vagas` e `programa`: a escola nova contrata pela
+  grade (`INSTITUTION_CREATABLE_KINDS` e `INSTITUTION_CREATABLE_CONTRACT_MODES` no core).
+
+**O que ficou:** cadastro e edição pela equipe (a instituição antiga muda de situação, não de
+modo), entrada com motivo, pessoas e convites, o mural, as tarefas (só o tipo `tarefa`), a
+reconciliação de vínculos e, na inscrição, ler, listar, escolher a criança e encerrar.
+
+**Migrations (geradas pelo `drizzle-kit generate`, em dois passos):** a `0014` apaga
+`courtesies`, `courtesy_counts`, `courtesy_grants` e `enrollment_plans`, tira a chave estrangeira
+de `enrollments.code_id` e deixa a coluna aceitar nulo; a `0015` apaga `institution_codes`. Os dois
+passos existem porque, num passo só, o `DROP TABLE ... CASCADE` levava a chave junto e o
+`DROP CONSTRAINT` gerado depois falhava. Nunca editar as duas à mão.
+
+**Histórico preservado de propósito:** as listas completas do core (`INSTITUTION_KINDS`,
+`CONTRACT_MODES`, `ASSIGNMENT_KINDS`, os papéis), a coluna `enrollments.code_id` (sem chave), os
+CHECKs de `plan`/`plan_profile_id` em `assignments`, o `invitations_role_check` com `profissional`,
+a lógica do mural para clínica e as frases da autorização com o texto da clínica. As linhas antigas
+continuam legíveis.
 
 ## Setup da prova SQL (01/12/2026)
 
@@ -15,6 +45,8 @@ novo. O limite implícito5s falhou no runner antes de executar testes (a07 SQL);
 não é prazo de operação ou relaxamento de assertivas. Prova em banco novo owned:
 49testes/454asserts, review independente limpo. Não amplia funcionalidades de
 instituições nem antecipa fase2; testcases e deadlines de produto preservados.
+Depois do E1 (04/12/2026), a bateria tem 33 testes: os da cortesia, do código e do plano saíram
+com as tabelas.
 
 
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7** para Elysia,

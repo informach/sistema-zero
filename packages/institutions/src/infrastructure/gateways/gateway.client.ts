@@ -1,4 +1,3 @@
-import { CODE_PLAN_DEFAULT_OFFER_SLUG } from '@sistemazero/core/family-tier'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
 
@@ -135,33 +134,6 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
       })
     },
 
-    createChildProfile(input) {
-      return post('/auth/internal/profiles', {
-        requestId: input.requestId,
-        accountId: input.accountId,
-        name: input.name,
-        birthDate: input.birthDate,
-      })
-    },
-
-    grantCourtesy(input) {
-      return post(
-        '/members/webhooks/grant-manual',
-        {
-          mode: 'offer',
-          userId: input.accountId,
-          offerRef: CODE_PLAN_DEFAULT_OFFER_SLUG,
-          expiresAt: input.expiresAt,
-          sourceId: input.sourceId,
-        },
-        { deliveryId: input.deliveryId },
-      )
-    },
-
-    codePlanPayers(accountIds) {
-      return post('/members/internal/families/code-plan-payers', { accountIds: [...accountIds] })
-    },
-
     checkStaffLink(input) {
       return get('/auth/internal/institution-links/check', {
         subjectId: input.userId,
@@ -197,20 +169,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         lessonIds: [...input.lessonIds],
         profileIds: [...input.profileIds],
         until: input.until,
-        // Lote 19: os começos da linha do tempo e das habilidades, só quando vierem (sem eles, o
-        // corpo é o do lote 18 byte a byte).
-        ...(input.timelineSince ? { timelineSince: input.timelineSince } : {}),
-        ...(input.skillsSince ? { skillsSince: input.skillsSince } : {}),
       })
-    },
-
-    // ── Lote 19: a idade (auth) e o posto (members) para a área da instituição ──────────────
-    profileAges(profileIds) {
-      return post('/auth/internal/profiles/ages', { profileIds: [...profileIds] })
-    },
-
-    journeyLevels(profileIds) {
-      return post('/members/internal/journey-levels', { profileIds: [...profileIds] })
     },
   }
 }
@@ -218,8 +177,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
 /**
  * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
  * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
- * `progressUnavailable` e o ciclo deixa o resultado pendente. Lote 19: a idade e o posto saem
- * `null` na área da instituição.
+ * `progressUnavailable` e o ciclo deixa o resultado pendente.
  */
 export function createNullInstitutionsGateway(): InstitutionsGateway {
   const unavailable: GatewayResult = {
@@ -230,15 +188,10 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     applyIdentitySource: async () => unavailable,
     sendEmail: async () => unavailable,
     profileOwnership: async () => unavailable,
-    createChildProfile: async () => unavailable,
-    grantCourtesy: async () => unavailable,
-    codePlanPayers: async () => unavailable,
     checkStaffLink: async () => unavailable,
     syncInstitutionWall: async () => unavailable,
     lessonSets: async () => unavailable,
     lessonSet: async () => unavailable,
     lessonEvidence: async () => unavailable,
-    profileAges: async () => unavailable,
-    journeyLevels: async () => unavailable,
   }
 }

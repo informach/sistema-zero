@@ -26,7 +26,6 @@ import {
   type AssignmentSnapshot,
   type AssignmentSystemRepository,
   type AssignmentTenantRepository,
-  type ChildReach,
   type CreateAssignmentOutcome,
   type DraftChanges,
   emptyPhaseCounts,
@@ -199,8 +198,8 @@ export class InMemoryAssignmentDb {
   /** Os CHECKs de `assignments` (seção 7.2). */
   check(a: AssignmentRecord): void {
     const rules: [string, boolean][] = [
-      ['plan_profile', (a.kind === 'plano') === (a.planProfileId !== null)],
-      ['plan', a.kind !== 'plano' || (a.dueAt === null && !a.grading && !a.acceptLate)],
+      // E1: o serviço só grava tarefa; o CHECK do plano no banco fica como histórico.
+      ['kind', a.kind === 'tarefa'],
       [
         'task',
         a.kind !== 'tarefa' ||
@@ -224,16 +223,12 @@ export class InMemoryAssignmentDb {
     for (const [rule, ok] of rules) if (!ok) throw new CheckViolation(`assignments_${rule}_check`)
   }
 
-  /** Os únicos parciais: o `requestId` e o plano aberto por criança. */
+  /** O único parcial do `requestId`. */
   uniques(a: AssignmentRecord): void {
     for (const other of this.assignments) {
       if (other.id === a.id || other.institutionId !== a.institutionId) continue
       if (a.requestId && other.requestId === a.requestId)
         throw new UniqueViolation('assignments_request_uq')
-      const open = (x: AssignmentRecord) =>
-        x.kind === 'plano' && (x.status === 'rascunho' || x.status === 'ativa')
-      if (open(a) && open(other) && other.planProfileId === a.planProfileId)
-        throw new UniqueViolation('assignments_open_plan_uq')
     }
   }
 
@@ -261,12 +256,11 @@ export class InMemoryAssignmentDb {
     this.recipients.push(row)
   }
 
-  confirmed(institutionId: string, profileIds: readonly string[], reach: ChildReach) {
+  confirmed(institutionId: string, profileIds: readonly string[]) {
     const out = new Map<string, string>()
     for (const e of this.enrollments) {
       if (e.institutionId !== institutionId || e.status !== 'confirmada') continue
       if (!profileIds.includes(e.profileId)) continue
-      if (reach.professionalUserId && e.professionalUserId !== reach.professionalUserId) continue
       out.set(e.profileId, e.id)
     }
     return out
@@ -283,7 +277,6 @@ export class InMemoryAssignmentDb {
           childName: e.childName,
           grade: e.grade,
           active: e.status === 'confirmada',
-          professionalUserId: e.professionalUserId,
         },
       ]
     }
@@ -343,17 +336,7 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
 
   async reaches(assignment: AssignmentRecord, filter: AssignmentScopeFilter): Promise<boolean> {
     if (filter.scope === 'todas') return true
-    if (filter.scope === 'proprias') return assignment.createdBy === filter.userId
-    return (
-      assignment.kind === 'plano' &&
-      this.db.enrollments.some(
-        (e) =>
-          e.institutionId === this.institutionId &&
-          e.profileId === assignment.planProfileId &&
-          e.status === 'confirmada' &&
-          e.professionalUserId === filter.userId,
-      )
-    )
+    return assignment.createdBy === filter.userId
   }
 
   async list(
@@ -373,36 +356,20 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
     return out.slice(0, limit)
   }
 
-  async assignableChildren(reach: ChildReach, limit: number): Promise<AssignableChildView[]> {
+  async assignableChildren(limit: number): Promise<AssignableChildView[]> {
     return this.db.enrollments
-      .filter(
-        (e) =>
-          e.institutionId === this.institutionId &&
-          e.status === 'confirmada' &&
-          (!reach.professionalUserId || e.professionalUserId === reach.professionalUserId),
-      )
+      .filter((e) => e.institutionId === this.institutionId && e.status === 'confirmada')
       .sort((a, b) => COLLATOR.compare(a.childName, b.childName))
       .slice(0, limit)
-      .map((e) => ({
-        profileId: e.profileId,
-        name: e.childName,
-        grade: e.grade,
-        openPlanId:
-          this.own().find(
-            (a) =>
-              a.kind === 'plano' &&
-              a.planProfileId === e.profileId &&
-              (a.status === 'rascunho' || a.status === 'ativa'),
-          )?.id ?? null,
-      }))
+      .map((e) => ({ profileId: e.profileId, name: e.childName, grade: e.grade, openPlanId: null }))
   }
 
-  async create(input: NewAssignment, reach: ChildReach): Promise<CreateAssignmentOutcome> {
+  async create(input: NewAssignment): Promise<CreateAssignmentOutcome> {
     if (input.requestId) {
       const existing = this.own().find((a) => a.requestId === input.requestId)
       if (existing) return { outcome: 'request-exists', assignment: { ...existing } }
     }
-    const byProfile = this.db.confirmed(this.institutionId, input.profileIds, reach)
+    const byProfile = this.db.confirmed(this.institutionId, input.profileIds)
     if (input.profileIds.some((p) => !byProfile.has(p))) return { outcome: 'child-out-of-reach' }
     const nowIso = input.now.toISOString()
     const record: AssignmentRecord = {
@@ -417,7 +384,6 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
       createdByRole: input.createdByRole,
       ...snapshotFields(input.snapshot),
       draftProfileIds: input.pass ? [] : [...input.profileIds],
-      planProfileId: input.kind === 'plano' ? (input.profileIds[0] ?? null) : null,
       startsAt: input.startsAt?.toISOString() ?? null,
       dueAt: input.dueAt?.toISOString() ?? null,
       passedAt: input.pass ? nowIso : null,
@@ -436,13 +402,7 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
       createdAt: nowIso,
       updatedAt: nowIso,
     }
-    try {
-      this.db.save(record)
-    } catch (error) {
-      if (error instanceof UniqueViolation && error.constraint === 'assignments_open_plan_uq')
-        return { outcome: 'plan-open' }
-      throw error
-    }
+    this.db.save(record)
     if (input.pass)
       for (const profileId of input.profileIds)
         this.db.addRecipient({
@@ -454,20 +414,15 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
     return { outcome: 'created', assignment: { ...record } }
   }
 
-  async updateDraft(
-    assignmentId: string,
-    changes: DraftChanges,
-    reach: ChildReach,
-  ): Promise<UpdateDraftOutcome> {
+  async updateDraft(assignmentId: string, changes: DraftChanges): Promise<UpdateDraftOutcome> {
     const found = this.own().find((a) => a.id === assignmentId)
     if (found?.status !== 'rascunho') return { outcome: 'not-draft' }
     const next: AssignmentRecord = { ...found, updatedAt: this.db.clock.now().toISOString() }
     if (changes.profileIds !== undefined) {
-      const byProfile = this.db.confirmed(this.institutionId, changes.profileIds, reach)
+      const byProfile = this.db.confirmed(this.institutionId, changes.profileIds)
       if (changes.profileIds.some((p) => !byProfile.has(p)))
         return { outcome: 'child-out-of-reach' }
       next.draftProfileIds = [...changes.profileIds]
-      if (next.kind === 'plano') next.planProfileId = changes.profileIds[0] ?? next.planProfileId
     }
     if (changes.snapshot) Object.assign(next, snapshotFields(changes.snapshot))
     if (changes.startsAt !== undefined) next.startsAt = changes.startsAt?.toISOString() ?? null
@@ -478,13 +433,7 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
     if (changes.weeklyLessons !== undefined) next.weeklyLessons = changes.weeklyLessons
     if (changes.reviewOn !== undefined) next.reviewOn = changes.reviewOn
     if (changes.focusSkills !== undefined) next.focusSkills = [...changes.focusSkills]
-    try {
-      return { outcome: 'updated', assignment: this.db.save(next) }
-    } catch (error) {
-      if (error instanceof UniqueViolation && error.constraint === 'assignments_open_plan_uq')
-        return { outcome: 'plan-open' }
-      throw error
-    }
+    return { outcome: 'updated', assignment: this.db.save(next) }
   }
 
   async updateActive(
@@ -507,12 +456,11 @@ export class InMemoryAssignmentTenant implements AssignmentTenantRepository {
   async pass(
     assignmentId: string,
     input: { snapshot: AssignmentSnapshot; startsAt: Date; now: Date },
-    reach: ChildReach,
   ): Promise<PassOutcome> {
     const found = this.own().find((a) => a.id === assignmentId)
     if (found?.status !== 'rascunho') return { outcome: 'not-draft' }
     const profileIds = [...found.draftProfileIds]
-    const byProfile = this.db.confirmed(this.institutionId, profileIds, reach)
+    const byProfile = this.db.confirmed(this.institutionId, profileIds)
     if (profileIds.length === 0 || profileIds.some((p) => !byProfile.has(p)))
       return { outcome: 'child-out-of-reach' }
     const saved = this.db.save({
@@ -998,6 +946,8 @@ export class FakeAssignmentsGateway extends FakeInstitutionsGateway {
   /** Força a resposta de UMA chamada (ex.: um 400 só para as aulas de uma tarefa). */
   evidenceStatusFor: ((input: LessonEvidenceCall) => number | null) | null = null
   evidenceBody: unknown = undefined
+  /** Derruba o members (os conjuntos e as evidências). Morava no falso de base até o E1. */
+  membersDown = false
   /** Roda antes de responder as evidências (para segurar uma volta do ciclo no meio). */
   beforeEvidence: (() => Promise<void>) | null = null
 

@@ -33,6 +33,9 @@ const PAULA = {
 }
 const COMMUNITY = 'https://comunidade.exemplo.com.br/'
 const DAY = 86_400_000
+/** E1: tokens de convites antigos gravados direto na loja (43 caracteres base64url). */
+const TOKEN_ANTIGO = 'A'.repeat(43)
+const TOKEN_ANTIGO_ESCOLA = 'B'.repeat(43)
 
 async function montar(
   opts: { communityUrl?: string | null; gateway?: FakeInstitutionsGateway } = {},
@@ -58,6 +61,7 @@ async function montar(
     document: null,
     createdBy: ACTOR.id,
   })
+  // E1: a clínica antiga (histórico) e uma segunda escola.
   const clinica = await staff.createInstitution({
     kind: 'clinica',
     name: 'Clínica Girassol',
@@ -66,7 +70,15 @@ async function montar(
     document: null,
     createdBy: ACTOR.id,
   })
-  if (!escola || !clinica) throw new Error('seed')
+  const outraEscola = await staff.createInstitution({
+    kind: 'escola',
+    name: 'Escola Ipê',
+    slug: 'escola-ipe',
+    contractModes: ['grade'],
+    document: null,
+    createdBy: ACTOR.id,
+  })
+  if (!escola || !clinica || !outraEscola) throw new Error('seed')
   return {
     service,
     store,
@@ -75,6 +87,7 @@ async function montar(
     identity: inMemoryIdentity(store, gateway, () => clock.now),
     escola: escola.id,
     clinica: clinica.id,
+    outraEscola: outraEscola.id,
   }
 }
 
@@ -252,9 +265,12 @@ describe('convidar', () => {
 
   test('o papel precisa existir no tipo da instituição; e-mail e instituição são conferidos', async () => {
     const { service, escola, clinica } = await montar()
-    expect(
-      await falha(() => service.invite(clinica, { email: 'a@b.com', role: 'professor' }, ACTOR)),
-    ).toBeInstanceOf(InstitutionValidationError)
+    // E1: a clínica antiga não recebe convite novo (nem de profissional).
+    for (const role of ['professor', 'profissional', 'coordenacao']) {
+      const refused = await falha(() => service.invite(clinica, { email: 'a@b.com', role }, ACTOR))
+      expect(refused).toBeInstanceOf(InstitutionValidationError)
+      expect((refused as Error).message).toBe('O Sistema Zero atende só escolas.')
+    }
     expect(
       await falha(() => service.invite(escola, { email: 'a@b.com', role: 'profissional' }, ACTOR)),
     ).toBeInstanceOf(InstitutionValidationError)
@@ -273,19 +289,50 @@ describe('convidar', () => {
         ),
       ),
     ).toBeInstanceOf(InstitutionNotFoundError)
-    const ok = await service.invite(clinica, { email: 'a@b.com', role: 'profissional' }, ACTOR)
-    expect(ok.person.role).toBe('profissional')
+    const ok = await service.invite(escola, { email: 'a@b.com', role: 'professor' }, ACTOR)
+    expect(ok.person.role).toBe('professor')
+  })
+
+  test('E1: o convite antigo de profissional não é reenviado nem aceito; a página diz unavailable', async () => {
+    const { service, store, gateway, clinica, escola } = await montar()
+    const antigo = await store.tenant(clinica).createInvitation({
+      email: PAULA.email,
+      role: 'profissional',
+      tokenHash: hashInvitationToken(TOKEN_ANTIGO),
+      invitedBy: ACTOR.id,
+      expiresAt: new Date('2026-12-10T12:00:00Z'),
+    })
+    expect((await service.publicView(TOKEN_ANTIGO)).state).toBe('unavailable')
+    const reenvio = await falha(() => service.resend(clinica, antigo.id, ACTOR))
+    expect(reenvio).toBeInstanceOf(InvitationUnavailableError)
+    expect(await falha(() => service.accept(TOKEN_ANTIGO, PAULA))).toBeInstanceOf(
+      InvitationUnavailableError,
+    )
+    expect(gateway.identityCommands).toEqual([])
+    expect(gateway.emails).toEqual([])
+    // O convite de profissional antigo numa escola também não vale mais.
+    const naEscola = await store.tenant(escola).createInvitation({
+      email: 'outra@exemplo.com.br',
+      role: 'profissional',
+      tokenHash: hashInvitationToken(TOKEN_ANTIGO_ESCOLA),
+      invitedBy: ACTOR.id,
+      expiresAt: new Date('2026-12-10T12:00:00Z'),
+    })
+    expect((await service.publicView(TOKEN_ANTIGO_ESCOLA)).state).toBe('unavailable')
+    expect(await falha(() => service.resend(escola, naEscola.id, ACTOR))).toBeInstanceOf(
+      InvitationUnavailableError,
+    )
   })
 
   test('convite pendente (no prazo ou vencido) repetido dá 409; pessoa ativa também', async () => {
-    const { service, gateway, clock, escola, clinica } = await montar()
+    const { service, gateway, clock, escola, outraEscola } = await montar()
     await service.invite(escola, { email: 'paula@exemplo.com.br', role: 'professor' }, ACTOR)
     const repetido = await falha(() =>
       service.invite(escola, { email: 'PAULA@exemplo.com.br', role: 'gestao' }, ACTOR),
     )
     expect(repetido).toBeInstanceOf(InvitationExistsError)
     // Na outra instituição o mesmo e-mail pode ser convidado.
-    await service.invite(clinica, { email: 'paula@exemplo.com.br', role: 'coordenacao' }, ACTOR)
+    await service.invite(outraEscola, { email: 'paula@exemplo.com.br', role: 'coordenacao' }, ACTOR)
 
     clock.now = new Date(clock.now.getTime() + 15 * DAY)
     const vencido = await falha(() =>

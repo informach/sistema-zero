@@ -40,4 +40,15 @@ describe('journal de migrations', () => {
     // Revisão do lote 18: a espera entre as tentativas de gravar o resultado (só a coluna).
     expect(at('0011_assignment_retry')).toBe(at('0010_assignments_rls') + 1)
   })
+  it('E1: a 0014 tira cortesia, plano e a chave do código; a 0015 tira a tabela dos códigos', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0013_identity_intents_rls_backfill')).toBeGreaterThan(-1)
+    expect(at('0014_e1_sem_codigo_cortesia_e_plano')).toBe(
+      at('0013_identity_intents_rls_backfill') + 1,
+    )
+    // A chave estrangeira de `enrollments.code_id` sai na 0014, antes de a 0015 apagar a tabela
+    // (o `DROP TABLE ... CASCADE` levaria a chave junto e o `DROP CONSTRAINT` gerado falharia).
+    expect(at('0015_e1_sem_tabela_de_codigos')).toBe(at('0014_e1_sem_codigo_cortesia_e_plano') + 1)
+  })
 })

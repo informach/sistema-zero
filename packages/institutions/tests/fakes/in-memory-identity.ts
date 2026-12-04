@@ -140,7 +140,6 @@ export class InMemoryIdentityIntentRepository implements IdentityIntentRepositor
             text: payload.authorization.text,
             at: payload.authorization.at,
           })
-        if (payload.plan) this.source.writePlan(source, payload.plan)
       }
     }
     row.state = valid ? 'active' : 'ended'

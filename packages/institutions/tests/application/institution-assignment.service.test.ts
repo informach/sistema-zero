@@ -12,11 +12,9 @@ import {
   type AssignmentActor,
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
-  AssignmentInvalidError,
   AssignmentNotFoundError,
   AssignmentStateError,
   LessonSetUnavailableError,
-  PlanAlreadyOpenError,
 } from '../../src/domain/assignment'
 import { UpstreamUnavailableError } from '../../src/domain/invitation'
 import { assignmentHarness, lessonSetOption } from '../fakes/in-memory-assignments'
@@ -36,8 +34,8 @@ const actor = (
   name,
   role,
 })
+/** E1: o profissional da clínica antiga (o papel fica no vocabulário como histórico). */
 const CAMILA = actor(1, 'profissional', 'Camila Souza')
-const OUTRA = actor(2, 'profissional', 'Renata Lima')
 const COORDENACAO = actor(3, 'coordenacao', 'Marta Dias')
 const GESTAO = actor(4, 'gestao')
 const PROFESSOR = actor(5, 'professor')
@@ -49,7 +47,10 @@ const obj = (sectionId: string, checkId: string): LessonEvidenceObjective => ({
   optional: false,
 })
 
-/** A clínica e a escola em uso, o conjunto de 3 aulas (a 2 com dois objetivos) e um de 1 aula. */
+/**
+ * A escola em uso e uma clínica antiga (histórico do E1), o conjunto de 3 aulas (a 2 com dois
+ * objetivos) e um de 1 aula.
+ */
 function setup() {
   const h = assignmentHarness('2026-09-02T15:00:00.000Z') // quarta, 12:00 em São Paulo
   h.world.lesson(L1)
@@ -79,25 +80,19 @@ async function rejects(promise: Promise<unknown>): Promise<Error> {
   throw new Error('esperava uma recusa')
 }
 
-describe('o plano combinado mostra o andamento lido das evidências (pronto quando)', () => {
-  test('0 de 3, depois 1 de 3 com os objetivos, a aula da vez e a semana; sem nada gravado; members fora', async () => {
+describe('a tarefa mostra o andamento lido das evidências (pronto quando)', () => {
+  test('0 de 3, depois 1 de 3 com os objetivos e a aula da vez; sem nada gravado; members fora', async () => {
     const h = setup()
-    const child = h.db.enroll(h.clinic, { childName: 'Theo', professionalUserId: CAMILA.userId })
+    const child = h.db.enroll(h.school, { childName: 'Theo' })
     const { assignment } = await h.service.create(
-      h.clinic,
-      {
-        lessonSetId: SET,
-        profileIds: [child.profileId],
-        pass: true,
-        objective: 'Terminar o jogo da nave sem pressa',
-        weeklyLessons: 2,
-      },
-      CAMILA,
+      h.school,
+      { lessonSetId: SET, profileIds: [child.profileId], pass: true },
+      PROFESSOR,
     )
-    expect(assignment.kind).toBe('plano')
+    expect(assignment.kind).toBe('tarefa')
     expect(assignment.phase).toBe('em_andamento')
 
-    const first = await h.service.get(h.clinic, assignment.id, CAMILA)
+    const first = await h.service.get(h.school, assignment.id, PROFESSOR)
     const before = first.recipients[0]?.facts
     expect(first.progressUnavailable).toBe(false)
     expect(before?.lessonsDone).toBe(0)
@@ -106,7 +101,7 @@ describe('o plano combinado mostra o andamento lido das evidências (pronto quan
     // A aula 1 concluída e 1 dos 2 objetivos da aula 2 cumprido.
     h.world.complete(child.profileId, L1, '2026-09-02T13:00:00.000Z')
     h.world.verify(child.profileId, L2, '2026-09-02T14:00:00.000Z', ['s1:c1'])
-    const second = await h.service.get(h.clinic, assignment.id, CAMILA)
+    const second = await h.service.get(h.school, assignment.id, PROFESSOR)
     const facts = second.recipients[0]?.facts
     if (!facts) throw new Error('sem fatos')
     expect(facts.lessonsDone).toBe(1)
@@ -114,8 +109,8 @@ describe('o plano combinado mostra o andamento lido das evidências (pronto quan
     expect(facts.objectivesPassed).toBe(1)
     expect(facts.objectivesTotal).toBe(3)
     expect(facts.currentLessonId).toBe(L2)
-    expect(assignmentProgressSentence(facts, { kind: 'plano', weeklyLessons: 2 })).toBe(
-      '1 de 2 aulas feitas nesta semana.',
+    expect(assignmentProgressSentence(facts, { kind: 'tarefa', weeklyLessons: null })).toBe(
+      '1 de 3 aulas feitas.',
     )
     // Uma criança só: as aulas vêm objetivo por objetivo.
     const lesson2 = second.recipients[0]?.lessons?.[1]
@@ -129,40 +124,34 @@ describe('o plano combinado mostra o andamento lido das evidências (pronto quan
     expect(h.gateway.evidenceCalls.at(-1)?.profileIds).toEqual([child.profileId])
 
     h.gateway.membersDown = true
-    const third = await h.service.get(h.clinic, assignment.id, CAMILA)
+    const third = await h.service.get(h.school, assignment.id, PROFESSOR)
     expect(third.progressUnavailable).toBe(true)
     expect(third.recipients[0]?.facts).toBeNull()
   })
 })
 
 describe('quem pode (regra 79)', () => {
-  test('outra profissional: 404; a coordenação: a lista restrita e 403 no detalhe', async () => {
+  test('E1: fora da escola ninguém alcança (a clínica antiga: o profissional e a coordenação)', async () => {
     const h = setup()
     const child = h.db.enroll(h.clinic, { childName: 'Theo', professionalUserId: CAMILA.userId })
-    const { assignment } = await h.service.create(
-      h.clinic,
-      { lessonSetId: SET, profileIds: [child.profileId], pass: true, objective: 'Treinar passos' },
-      CAMILA,
-    )
-    expect(await rejects(h.service.get(h.clinic, assignment.id, OUTRA))).toBeInstanceOf(
-      AssignmentNotFoundError,
-    )
-    expect((await h.service.list(h.clinic, OUTRA)).items).toEqual([])
-
-    const listed = (await h.service.list(h.clinic, COORDENACAO)).items[0]
-    expect(listed?.restricted).toBe(true)
-    expect(listed?.lessonSet).toEqual({ id: '', title: '' })
-    expect(listed?.objective).toBeNull()
-    expect(listed?.lessons).toEqual([])
-    expect(listed?.done).toBeNull()
-    expect(listed?.recipients).toEqual([
-      { profileId: child.profileId, childName: 'Theo', active: true },
-    ])
-    expect(listed?.createdBy).toEqual({ name: 'Camila Souza', role: 'profissional' })
-    const refused = await rejects(h.service.get(h.clinic, assignment.id, COORDENACAO))
-    expect(refused).toBeInstanceOf(ForbiddenError)
-    expect(refused.message).toBe(ASSIGNMENT_FORBIDDEN_MESSAGES.facts)
-    expect(await rejects(h.service.options(h.clinic, COORDENACAO))).toBeInstanceOf(ForbiddenError)
+    for (const who of [CAMILA, COORDENACAO]) {
+      const listed = await rejects(h.service.list(h.clinic, who))
+      expect(listed).toBeInstanceOf(ForbiddenError)
+      expect(listed.message).toBe(ASSIGNMENT_FORBIDDEN_MESSAGES.notAllowed)
+      expect(await rejects(h.service.options(h.clinic, who))).toBeInstanceOf(ForbiddenError)
+      expect(
+        await rejects(
+          h.service.create(
+            h.clinic,
+            { lessonSetId: SET, profileIds: [child.profileId], pass: true },
+            who,
+          ),
+        ),
+      ).toBeInstanceOf(ForbiddenError)
+    }
+    expect(h.db.assignments).toEqual([])
+    // Na escola, o profissional (papel que não é da escola) também não alcança.
+    expect(await rejects(h.service.list(h.school, CAMILA))).toBeInstanceOf(ForbiddenError)
   })
 
   test('na escola, o professor vê só as que passou e a gestão vê todas', async () => {
@@ -223,46 +212,6 @@ describe('quem pode (regra 79)', () => {
     expect((await h.service.end(h.school, assignment.id, GESTAO)).assignment.status).toBe(
       'encerrada',
     )
-  })
-})
-
-describe('o plano combinado', () => {
-  test('dois planos abertos para a mesma criança: PLAN_ALREADY_OPEN; com prazo ou nota: recusado', async () => {
-    const h = setup()
-    const child = h.db.enroll(h.clinic, { childName: 'Theo', professionalUserId: CAMILA.userId })
-    const body = { lessonSetId: SET, profileIds: [child.profileId], objective: 'Treinar passos' }
-    await h.service.create(h.clinic, { ...body, pass: false }, CAMILA)
-    expect(
-      await rejects(h.service.create(h.clinic, { ...body, pass: true }, CAMILA)),
-    ).toBeInstanceOf(PlanAlreadyOpenError)
-    const due = await rejects(
-      h.service.create(h.clinic, { ...body, pass: true, dueOn: '2026-09-10' }, CAMILA),
-    )
-    expect(due).toBeInstanceOf(AssignmentInvalidError)
-    expect(due.message).toBe(ASSIGNMENT_INPUT_ISSUES.planNoDueNoGrade)
-    expect(
-      (await rejects(h.service.create(h.clinic, { ...body, pass: true, grading: true }, CAMILA)))
-        .message,
-    ).toBe(ASSIGNMENT_INPUT_ISSUES.planNoDueNoGrade)
-    // As opções mostram o plano aberto da criança.
-    const options = await h.service.options(h.clinic, CAMILA)
-    expect(options.kind).toBe('plano')
-    expect(options.children[0]?.openPlanId).toBe(h.db.assignments[0]?.id ?? 'x')
-    expect(options.lessonSets.map((s) => s.id).sort()).toEqual([SET, SET_ONE].sort())
-  })
-
-  test('a profissional só combina com a criança que atende', async () => {
-    const h = setup()
-    const other = h.db.enroll(h.clinic, { childName: 'Bia', professionalUserId: OUTRA.userId })
-    const refused = await rejects(
-      h.service.create(
-        h.clinic,
-        { lessonSetId: SET, profileIds: [other.profileId], pass: true, objective: 'Treinar' },
-        CAMILA,
-      ),
-    )
-    expect(refused.message).toBe(ASSIGNMENT_INPUT_ISSUES.childOutOfReach)
-    expect((await h.service.options(h.clinic, CAMILA)).children).toEqual([])
   })
 })
 
@@ -444,31 +393,6 @@ describe('mudar e encerrar (a tabela da 4.6)', () => {
     expect(
       (await rejects(h.service.patch(h.school, id, { acceptLate: true }, GESTAO))).message,
     ).toBe(ASSIGNMENT_STATE_ISSUES.ended)
-  })
-
-  test('o plano em andamento muda o objetivo e o ritmo, não o prazo', async () => {
-    const h = setup()
-    const child = h.db.enroll(h.clinic, { childName: 'Theo', professionalUserId: CAMILA.userId })
-    const { assignment } = await h.service.create(
-      h.clinic,
-      { lessonSetId: SET, profileIds: [child.profileId], pass: true, objective: 'Treinar passos' },
-      CAMILA,
-    )
-    const changed = await h.service.patch(
-      h.clinic,
-      assignment.id,
-      {
-        objective: 'Persistir quando o jogo der erro',
-        weeklyLessons: 3,
-        focusSkills: ['persistir'],
-      },
-      CAMILA,
-    )
-    expect(changed.assignment.objective).toBe('Persistir quando o jogo der erro')
-    expect(changed.assignment.focusSkills).toEqual(['persistir'])
-    expect(
-      await rejects(h.service.patch(h.clinic, assignment.id, { dueOn: '2026-09-10' }, CAMILA)),
-    ).toBeInstanceOf(AssignmentStateError)
   })
 
   test('descartar o rascunho some da lista; encerrar grava o resultado do instante (sem prazo)', async () => {
@@ -698,7 +622,7 @@ describe('o ciclo, com o relógio falso (5.3 e 5.4)', () => {
     )
   })
 
-  test('quem saiu antes do prazo não ganha resultado; na escola o resultado fica, na clínica some', async () => {
+  test('quem saiu antes do prazo não ganha resultado; na escola o resultado fica', async () => {
     const h = setup()
     const { ana, bia, id } = await taskDueToday(h, false)
     h.db.leave(bia.id, Date.parse('2026-09-02T18:00:00.000Z'))
@@ -712,18 +636,6 @@ describe('o ciclo, com o relógio falso (5.3 e 5.4)', () => {
     expect(detail.recipients.map((r) => [r.childName, r.active, r.result !== null])).toEqual([
       ['Ana', false, true],
     ])
-
-    const child = h.db.enroll(h.clinic, { childName: 'Theo', professionalUserId: CAMILA.userId })
-    const plan = await h.service.create(
-      h.clinic,
-      { lessonSetId: SET_ONE, profileIds: [child.profileId], pass: true, objective: 'Treinar' },
-      CAMILA,
-    )
-    await h.service.end(h.clinic, plan.assignment.id, CAMILA)
-    expect(h.db.results.some((r) => r.profileId === child.profileId)).toBe(true)
-    h.db.leave(h.db.enrollments.find((e) => e.profileId === child.profileId)?.id ?? '')
-    const coordination = (await h.service.list(h.clinic, COORDENACAO, 'encerradas')).items[0]
-    expect(coordination?.recipients).toEqual([])
   })
 })
 
