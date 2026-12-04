@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 import path from 'node:path'
+import { FINANCIAL_SOURCE_CHANGED_EVENT } from '@sistemazero/core/commerce'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { resolveBillingCycle } from '../../src/domain/subscription/billing-origin'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
@@ -88,9 +89,13 @@ describe.skipIf(!url)('Origem do calendário — PostgreSQL real', () => {
     const reloaded = await load(subscription.id)
     expect(reloaded.billingOrigin).toEqual(result.origin)
     expect(reloaded.firstChargePricing).toBeNull()
-    const [row] =
-      await connection.sql`select count(*)::int as n from payments.outbox where aggregate_id=${subscription.id}`
-    expect(row?.n).toBe(1) // The existing creation event; no payment or new financial event.
+    const rows =
+      await connection.sql`select event_name from payments.outbox where aggregate_id=${subscription.id}`
+    // Creating the source also publishes its one durable observation. Calendar metadata alone
+    // must not create a paid receipt or another source revision.
+    expect(rows.map((row) => row.event_name).sort()).toEqual(
+      [FINANCIAL_SOURCE_CHANGED_EVENT, 'subscription.created'].sort(),
+    )
   })
   for (const sameIdentity of [true, false])
     test(`CAS impede writers simultâneos de trocar primeira identidade (${sameIdentity ? 'igual' : 'divergente'})`, async () => {
