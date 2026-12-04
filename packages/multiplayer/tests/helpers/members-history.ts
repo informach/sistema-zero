@@ -4,7 +4,7 @@ import type { Sql } from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 
 /** Explicitly reviewed owner history; unexpected additions still fail before replay. */
-export const REVIEWED_MEMBERS_MIGRATION_COUNT = 255
+export const REVIEWED_MEMBERS_MIGRATION_COUNT = 256
 export const REVIEWED_MEMBERS_HISTORY_STAGES = Object.freeze({
   'before-hosting': 238,
   'before-access-point': 253,

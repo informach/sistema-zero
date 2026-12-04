@@ -85,7 +85,10 @@ test('generated family integration adds reviewed tables and custom guards preser
     expect(generated.tables[name]).toEqual(table)
   let previous = generated
   expect(REVIEWED_MEMBERS_MIGRATION_COUNT).toBe(
-    generatedIndex + 1 + reviewed.sources.filter((entry) => entry.kind === 'custom').length,
+    generatedIndex +
+      1 +
+      reviewed.sources.filter((entry) => entry.kind === 'custom').length +
+      reviewed.additionalCustomMigrations.length,
   )
   for (let index = generatedIndex + 1; index < REVIEWED_MEMBERS_MIGRATION_COUNT; index++) {
     const custom = await read(index)

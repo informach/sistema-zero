@@ -50,5 +50,15 @@ for (const [pkg, evidence] of Object.entries(sourceManifest.packages)) {
         previous = position
       }
     }
+    if ('additionalCustomMigrations' in evidence) {
+      for (const entry of evidence.additionalCustomMigrations) {
+        const sql = await Bun.file(resolve(root, entry.path)).bytes()
+        expect(sha256(sql)).toBe(entry.sha256)
+        const position = tags.indexOf(entry.path.split('/').at(-1)!.slice(0, -4))
+        expect(position).toBe(previous + 1)
+        previous = position
+      }
+    }
+    expect(previous).toBe(tags.length - 1)
   })
 }

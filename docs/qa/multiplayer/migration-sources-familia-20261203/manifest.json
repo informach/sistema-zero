@@ -2186,6 +2186,13 @@
           "archive": "docs/qa/multiplayer/migration-sources-familia-20261204/members/0252_multiplayer_native_publication_binding.sql",
           "sha256": "59442e43a455b8dd6c7e2f930dbe1500512f381f6d8030a457a5320ee811c2e4"
         }
+      ],
+      "additionalCustomMigrations": [
+        {
+          "path": "packages/members/src/infrastructure/persistence/drizzle/migrations/0255_mp_entitlement_access_parameter_plans.sql",
+          "sha256": "ec36be6de1466c21c9d7f453aee64573ca0abaf156db14b53d9811cc59d58485",
+          "purpose": "Parameter-specific plans inside the bounded immutable-access cursor; no data or rights change."
+        }
       ]
     },
     "payments": {
