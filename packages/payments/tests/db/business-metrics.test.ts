@@ -3,16 +3,14 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { DrizzleBusinessMetricsRepository } from '../../src/infrastructure/persistence/drizzle/business-metrics.repository'
-import {
-  createDbConnection,
-  type DbConnection,
-} from '../../src/infrastructure/persistence/drizzle/db'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import {
   payments,
   subscriptionCancellationAudit,
   subscriptionPaidCycles,
   subscriptions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { openIsolatedPeriodDatabase } from './isolated-period-database'
 import { prepareTestDatabase } from './test-database'
 
 const databaseUrl = await prepareTestDatabase('sistemazero_business_metrics_test')
@@ -27,10 +25,15 @@ const DAY = 86_400_000
 describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
   let connection: DbConnection
   let repository: DrizzleBusinessMetricsRepository
+  let closeDatabase: (() => Promise<void>) | undefined
 
+  // As contas são do banco inteiro: a bateria usa um banco só dela (o do CI é compartilhado com
+  // as outras baterias do Payments, que gravam assinaturas e cobranças próprias).
   beforeAll(async () => {
     if (!databaseUrl) throw new Error('Banco não configurado.')
-    connection = createDbConnection(databaseUrl, { max: 4 })
+    const isolated = await openIsolatedPeriodDatabase(databaseUrl)
+    connection = isolated.connection
+    closeDatabase = isolated.close
     await migrate(connection.db, {
       migrationsFolder: path.join(
         import.meta.dir,
@@ -43,7 +46,7 @@ describe.skipIf(!databaseUrl)('leituras de negócio do Payments (SQL)', () => {
   }, 60_000)
 
   afterAll(async () => {
-    await connection?.close()
+    await closeDatabase?.()
   }, 30_000)
 
   async function subscription(input: {
