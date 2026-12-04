@@ -1607,6 +1607,7 @@ export async function createApplication(env: Env): Promise<Application> {
     ...supportRouting.httpDeps,
     editorial: {
       editorial,
+      tracks: new EditorialTrackService(new DrizzleEditorialTrackRepository(db), clock),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -2202,6 +2203,7 @@ import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
 import { EditorialService } from './application/editorial/editorial.service'
+import { EditorialTrackService } from './application/editorial/editorial-track.service'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
@@ -2224,6 +2226,7 @@ import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,
 } from './infrastructure/persistence/drizzle/editorial.repository'
+import { DrizzleEditorialTrackRepository } from './infrastructure/persistence/drizzle/editorial-track.repository'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'

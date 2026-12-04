@@ -6809,3 +6809,51 @@ export {
 } from './lesson-creation-intent.schema'
 export { numberedCreationIntents } from './numbered-creation-intent.schema'
 export { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
+
+/**
+ * Trilhas editoriais (melhoria do admin, Lote 9): uma lista ordenada de cursos por referência.
+ * O curso continua sendo um só; apagar o curso tira ele da trilha. Ficam aqui (e não em
+ * `editorial.schema.ts`) por causa da chave para `courses`, sem ciclo de importação.
+ */
+export const editorialTracks = members.table(
+  'editorial_tracks',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    name: text('name').notNull(),
+    objective: text('objective').notNull(),
+    audience: text('audience').$type<'kids' | 'adult'>().notNull(),
+    featured: boolean('featured').notNull().default(false),
+    sortOrder: integer('sort_order').notNull().default(0),
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
+    version: integer('version').notNull().default(1),
+    createdByUserId: uuid('created_by_user_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
+    check('editorial_tracks_name_check', sql`char_length(${t.name}) between 3 and 120`),
+    check('editorial_tracks_objective_check', sql`char_length(${t.objective}) between 10 and 500`),
+    check('editorial_tracks_order_check', sql`${t.sortOrder} >= 0 and ${t.version} >= 1`),
+    index('editorial_tracks_audience_order_idx').on(t.audience, t.sortOrder),
+  ],
+)
+
+export const editorialTrackCourses = members.table(
+  'editorial_track_courses',
+  {
+    trackId: uuid('track_id')
+      .notNull()
+      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    position: integer('position').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.trackId, t.courseId] }),
+    uniqueIndex('editorial_track_courses_position_uq').on(t.trackId, t.position),
+    index('editorial_track_courses_course_idx').on(t.courseId),
+    check('editorial_track_courses_position_check', sql`${t.position} >= 0`),
+  ],
+)

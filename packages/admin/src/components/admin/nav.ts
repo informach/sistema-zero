@@ -125,7 +125,12 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/admin/membros/cursos',
         icon: BookOpen,
         // Conjuntos ficam guardados para o Escola: fora do menu, a tela ainda acende aqui.
-        alsoMatch: ['/admin/membros/analises', '/admin/mapa-de-habilidades', '/admin/conjuntos'],
+        alsoMatch: [
+          '/admin/membros/trilhas',
+          '/admin/membros/analises',
+          '/admin/mapa-de-habilidades',
+          '/admin/conjuntos',
+        ],
       },
       // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
       { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
@@ -269,6 +274,8 @@ export const FAMILIAS_TABS: readonly SectionTab[] = [
 
 export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Cursos', href: '/admin/membros/cursos' },
+  // Lote 9: trilhas editoriais (cursos por referência, com a prévia de como a família vê).
+  { label: 'Trilhas', href: '/admin/membros/trilhas' },
   { label: 'Análises', href: '/admin/membros/analises' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },

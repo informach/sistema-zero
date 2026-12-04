@@ -55,7 +55,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
-| Members | 0234 | 0235_editorial_pipeline (Lote 8); próximos livres a partir de 0236 (Lotes 9, 10, 11) |
+| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9); próximos livres a partir de 0237 (Lotes 10, 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
 
@@ -415,3 +415,54 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (`tests/db/editorial.repository.test.ts`, inclusive a trava no rascunho
 da aula) e os tipos do Members, do gateway e do admin.
+
+### Lote 9: Trilhas editoriais
+
+O que entrou:
+- Core (`@sistemazero/core/editorial`): contratos estritos da trilha, da mudança com versão, dos
+  números com piso de privacidade (10) e da leitura publicada da vitrine.
+- Members, migration `0236_editorial_tracks` com duas tabelas:
+  - `editorial_tracks`: nome, objetivo, público, destaque, ordem e arquivada;
+  - `editorial_track_courses`: trilha, curso pela referência (chave para `courses`, que tira o
+    curso apagado da trilha) e posição.
+- Rotas da equipe em `/members/admin/editorial/tracks*` e `track-order`: lista, criar, mudar
+  (nome, objetivo, destaque, arquivar e a lista de cursos, com versão), a ordem inteira e os
+  números.
+  - Só a administração monta.
+  - A trilha só leva cursos do mesmo público dela.
+- Os números contam cada aluno (uma conta adulta ou uma criança), não a família agrupada:
+  - quem começou algum curso da trilha (aula aberta ou concluída);
+  - quem seguiu para outro curso dela;
+  - quem começou cada curso.
+  Abaixo de 10, o número não aparece.
+- A vitrine: `GET /members/tracks?audience=` para qualquer conta ativa. Mostra só trilhas ativas,
+  só cursos publicados do público, e esconde a trilha sem curso publicado.
+- Gateway: as rotas novas no `editorial-routes.ts`. A equipe lê e a administração monta; a
+  vitrine aceita qualquer conta ativa.
+- Admin: aba Trilhas em Cursos e trilhas (`/admin/membros/trilhas`), seguindo o filtro de
+  público:
+  - lista na ordem da vitrine, com cursos e números;
+  - subir e descer, arquivar e trazer de volta;
+  - editor com a lista de cursos em ordem e a prévia "Como a família vê", que esconde os cursos
+    em rascunho e diz quantos ficaram de fora.
+
+Fica com a frente Família: a vitrine de trilhas no app da família consome `GET /members/tracks`.
+
+Revisão (`code-review` high): 2 achados importantes e 4 menores, todos corrigidos.
+- Oficina ao vivo e curso para pais ficam fora da trilha em todas as pontas: na vitrine, ao salvar e no seletor do admin.
+- A ordem das trilhas muda numa operação só (`PUT /members/admin/editorial/track-order`, com a lista inteira, conferida e gravada numa transação), em vez de duas trocas que podiam ficar pela metade.
+- Quem só lê abre a trilha sem poder salvar nem mexer.
+- O admin ordena como a vitrine, com as trilhas em destaque primeiro, e Subir e Descer trocam dentro de cada grupo.
+- Quando o número de algum curso fica abaixo de 10, o total e "seguiram" somem junto, para ninguém deduzir o grupo pequeno pela diferença.
+- A sessão da criança lê só as trilhas do Kids.
+
+Provas na máquina:
+- Members:
+  - `tests/unit/editorial-track-service.test.ts` 6/6;
+  - `tests/editorial-routes.test.ts` 5/5.
+- Gateway: `editorial-routes-config` 4/4.
+- Admin: `trilhas-ui` 7/7, `editorial-bff` 3/3, `nav` 18/18, `publicacao-ui` 6/6.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`tests/db/editorial-tracks.test.ts`) e os tipos do Members, do gateway e
+do admin.

@@ -3,9 +3,11 @@ import { randomUUID } from 'node:crypto'
 import { createLogger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { EditorialService } from '../src/application/editorial/editorial.service'
+import { EditorialTrackService } from '../src/application/editorial/editorial-track.service'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
 import { editorialRoutes } from '../src/interfaces/http/routes/editorial.routes'
 import { InMemoryEditorialRepository } from './fakes/editorial-in-memory'
+import { InMemoryEditorialTrackRepository } from './fakes/editorial-track-in-memory'
 
 /** Rotas da Publicação (melhoria do admin, Lote 8): sessão própria da equipe e nome de quem age. */
 const token = 'publicacao-token-interno'
@@ -22,6 +24,7 @@ const team = (role: string, extra: Record<string, string> = {}): Record<string, 
 
 function app() {
   const repository = new InMemoryEditorialRepository()
+  const trackRepository = new InMemoryEditorialTrackRepository()
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
@@ -31,6 +34,7 @@ function app() {
     .use(
       editorialRoutes({
         editorial: new EditorialService(repository),
+        tracks: new EditorialTrackService(trackRepository),
         internalToken: token,
         requireAdminEnabled: true,
       }),
@@ -43,7 +47,7 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { call, repository }
+  return { call, repository, trackRepository }
 }
 
 describe('rotas da Publicação', () => {
@@ -121,5 +125,44 @@ describe('rotas da Publicação', () => {
       team('staff'),
     )
     expect(((await read.json()) as { roles: unknown[] }).roles).toHaveLength(1)
+  })
+
+  test('trilhas: a equipe lê, a administração cria, e a vitrine pede uma conta', async () => {
+    const { call, trackRepository } = app()
+    const courseId = randomUUID()
+    trackRepository.courseList.push({
+      id: courseId,
+      title: 'Vilão em aliado',
+      slug: 'vilao',
+      audience: 'adult',
+      status: 'published',
+    })
+    const body = {
+      name: 'Primeiros passos',
+      objective: 'Ajudar a família a começar com calma.',
+      audience: 'adult',
+      courseIds: [courseId],
+    }
+    expect(
+      (await call('POST', '/members/admin/editorial/tracks', team('staff'), body)).status,
+    ).toBe(403)
+    const created = await call('POST', '/members/admin/editorial/tracks', team('admin'), body)
+    expect(created.status).toBe(201)
+    const track = (await created.json()) as { id: string }
+    const stats = await call(
+      'GET',
+      `/members/admin/editorial/tracks/${track.id}/stats`,
+      team('staff'),
+    )
+    expect(((await stats.json()) as { started: number | null }).started).toBeNull()
+    const { 'x-auth-user-id': _id, ...anonymous } = team('user')
+    expect((await call('GET', '/members/tracks?audience=adult', anonymous)).status).toBe(401)
+    const vitrine = await call('GET', '/members/tracks?audience=adult', team('user'))
+    expect(((await vitrine.json()) as { tracks: unknown[] }).tracks).toHaveLength(1)
+    expect((await call('GET', '/members/tracks?audience=todos', team('user'))).status).toBe(400)
+    // A sessão da criança lê só as trilhas do Kids.
+    const crianca = team('user', { 'x-auth-kids-context': 'student' })
+    expect((await call('GET', '/members/tracks?audience=adult', crianca)).status).toBe(403)
+    expect((await call('GET', '/members/tracks?audience=kids', crianca)).status).toBe(200)
   })
 })

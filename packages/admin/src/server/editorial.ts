@@ -3,6 +3,9 @@ import {
   contentRolesViewSchema,
   editorialItemListSchema,
   editorialItemViewSchema,
+  editorialTrackListSchema,
+  editorialTrackStatsSchema,
+  editorialTrackViewSchema,
 } from '@sistemazero/core/editorial'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import type { z } from 'zod'
@@ -80,5 +83,41 @@ export function saveContentRoles(body: unknown) {
   return project(
     gatewayFetch('/members/admin/content-roles', { method: 'PUT', body }),
     contentRolesViewSchema,
+  )
+}
+
+// ── Trilhas editoriais (Lote 9) ──────────────────────────────────────────────────────────────
+
+export function listEditorialTracks() {
+  return project(gatewayFetch('/members/admin/editorial/tracks'), editorialTrackListSchema)
+}
+
+export function createEditorialTrack(body: unknown) {
+  return project(
+    gatewayFetch('/members/admin/editorial/tracks', { method: 'POST', body }),
+    editorialTrackViewSchema,
+  )
+}
+
+export function updateEditorialTrack(id: string, body: unknown) {
+  if (!UUID.test(id)) return Promise.resolve(NOT_FOUND)
+  return project(
+    gatewayFetch(`/members/admin/editorial/tracks/${id}`, { method: 'PATCH', body }),
+    editorialTrackViewSchema,
+  )
+}
+
+export function reorderEditorialTracks(body: unknown) {
+  return project(
+    gatewayFetch('/members/admin/editorial/track-order', { method: 'PUT', body }),
+    editorialTrackListSchema,
+  )
+}
+
+export function editorialTrackStats(id: string) {
+  if (!UUID.test(id)) return Promise.resolve(NOT_FOUND)
+  return project(
+    gatewayFetch(`/members/admin/editorial/tracks/${id}/stats`),
+    editorialTrackStatsSchema,
   )
 }
