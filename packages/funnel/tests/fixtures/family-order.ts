@@ -21,11 +21,14 @@ import {
 } from '@sistemazero/core/family-commerce'
 import {
   type ChargeResult,
+  type CourseCreditAuthorization,
+  type CourseCreditAuthorizations,
   type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
   type FamilyAuthority,
+  FamilyOrderConflictError,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
@@ -753,6 +756,57 @@ export function membersDouble() {
     },
     refuse: (reason: string | null) => {
       refusal = reason
+    },
+  }
+}
+
+/** Autorizações do titular em memória, com a mesma regra da tabela (uma viva por família e curso). */
+export function memoryCourseCreditAuthorizations(): CourseCreditAuthorizations & {
+  rows: (CourseCreditAuthorization & { revokedAt: string | null })[]
+} {
+  const rows: (CourseCreditAuthorization & { revokedAt: string | null })[] = []
+  const live = () => rows.filter((row) => row.revokedAt === null)
+  return {
+    rows,
+    async live(familyId, paymentIds) {
+      return live().filter(
+        (row) => row.familyId === familyId && paymentIds.includes(row.sourcePaymentId),
+      )
+    },
+    async ofOwner(ownerAccountId) {
+      return live().filter((row) => row.ownerAccountId === ownerAccountId)
+    },
+    async grant(input) {
+      const current = live().find(
+        (row) => row.familyId === input.familyId && row.sourcePaymentId === input.sourcePaymentId,
+      )
+      if (current && current.ownerAccountId !== input.ownerAccountId)
+        throw new FamilyOrderConflictError('Este curso já tem outra autorização na família.')
+      if (current?.granteeAccountId === input.granteeAccountId)
+        return { authorization: current, created: false }
+      if (current) current.revokedAt = input.now.toISOString()
+      const row = {
+        id: randomUUID(),
+        familyId: input.familyId,
+        sourcePaymentId: input.sourcePaymentId,
+        ownerAccountId: input.ownerAccountId,
+        granteeAccountId: input.granteeAccountId,
+        grantedAt: input.now.toISOString(),
+        revokedAt: null,
+      }
+      rows.push(row)
+      return { authorization: row, created: true }
+    },
+    async revoke(input) {
+      const current = live().find(
+        (row) =>
+          row.familyId === input.familyId &&
+          row.sourcePaymentId === input.sourcePaymentId &&
+          row.ownerAccountId === input.ownerAccountId,
+      )
+      if (!current) return false
+      current.revokedAt = input.now.toISOString()
+      return true
     },
   }
 }

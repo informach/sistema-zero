@@ -26,8 +26,24 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   `courseCredit {baseComponentId, creditCents}`, aloca com `applyCourseCreditToBase` e, na base
   recorrente, recusa crédito acima do teto ("O crédito do curso passa do que a primeira
   mensalidade comporta."). Mensal com primeira cobrança de R$ 0 é o passo 9. Ainda NÃO entram:
-  cupom (`couponCents: 0`), a autorização do outro adulto (`ownerAuthorized: false` →
-  `owner_authorization_required`) e o estorno de curso já usado.
+  cupom (`couponCents: 0`) e o estorno de curso já usado.
+- **Autorização do titular** (passo 7, "Se quem contrata for o outro adulto, o titular autoriza o
+  uso do benefício"): tabela `course_credit_authorizations` (migration `0034`, tabela nova; uma
+  viva por família e curso pelo único parcial `revoked_at is null`; CHECK titular ≠ adulto;
+  revogar só marca `revoked_at`), porta `CourseCreditAuthorizations` e
+  `createCourseCreditAuthorizationStore` (dar/trocar sob a trava da família + curso). O
+  `ownerAuthorized` da regra é `courseCreditOwnerAuthorized` (Core): o próprio titular, ou a viva
+  exata (família, pagamento, titular e quem compra). Os dois seguem tendo de estar entre os adultos
+  atuais do Auth no pedido, então titular que saiu da família não leva crédito. Ações internas
+  (`/api/internal/family-orders/:action`, token do funil, conta do BFF):
+  `course-credit-authorizations` `{accountId}` → cursos do titular e as vivas;
+  `course-credit-authorize` `{accountId, familyId, sourcePaymentId, granteeAccountId}` (curso
+  avulso do próprio titular, não estornado, sem reserva; os dois adultos atuais lidos pela
+  autoridade de quem vai contratar, porque só quem cuida da cobrança contrata);
+  `course-credit-authorization-revoke` `{accountId, familyId, sourcePaymentId}` (pedido com o
+  crédito já reservado segue com o aceite dado). Logs `family_order.course_credit_authorized` /
+  `_authorization_revoked`, só ids. ⚠️ A tela e o BFF do Família (com login recente) e a rota no
+  Gateway ainda não existem, como as outras ações do pedido familiar.
 - **Primeira mensalidade reduzida:** `order_charges.first_charge_cents` (migration `0033`, CHECK:
   nulo, ou cobrança `subscription` com ≥ 300 e < `amount_cents`) guarda a primeira cobrança
   (preço cheio − crédito da base). O `dispatch` manda ao Payments `createSubscription({...,

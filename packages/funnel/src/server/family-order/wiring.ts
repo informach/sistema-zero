@@ -7,6 +7,7 @@ import {
   gatewayAnnualNoticeRecipients,
   gatewayAnnualNoticeSender,
 } from './annual-notices'
+import { createCourseCreditAuthorizationStore } from './course-credit-authorization-store'
 import { familyOrderCycleTick } from './cycle-runner'
 import {
   gatewayCatalogQuotes,
@@ -43,6 +44,7 @@ export function familyOrderService(
     payments: gatewayPayments(gateway),
     credits: gatewayCredits(gateway),
     courseCredits: gatewayCourseCreditFacts(gateway),
+    courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
     members: gatewayMembersDelivery(gateway),
     clock: () => new Date(),
     log,

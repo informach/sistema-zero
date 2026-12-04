@@ -19,13 +19,18 @@ import { buildFamilyOrder, stableUuid } from './family-order/build-order'
 import {
   type CourseCreditOption,
   courseCreditOptions,
+  grantCourseCreditAuthorization,
+  type OwnCourseCreditAuthorizations,
+  ownCourseCreditAuthorizations,
   resolveOrderCourseCredit,
+  revokeCourseCreditAuthorization,
 } from './family-order/course-credit'
 import { type UnplannedPaidCycle, unplannedPaidCycles } from './family-order/cycle-attention'
 import { familyOrderDiagnostic as errorText } from './family-order/diagnostics'
 import { creditDecision, creditRequiresReview } from './family-order/plan'
 import {
   type CatalogQuotes,
+  type CourseCreditAuthorizations,
   type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
@@ -123,6 +128,20 @@ export const CourseCreditOptionsInputSchema = z.strictObject({
   baseRecurring: z.boolean(),
 })
 
+export const CourseCreditAuthorizationsInputSchema = z.strictObject({ accountId: uuid })
+/** O titular (`accountId`, do BFF autenticado) autoriza o outro adulto nesta família. */
+export const GrantCourseCreditAuthorizationInputSchema = z.strictObject({
+  accountId: uuid,
+  familyId: uuid,
+  sourcePaymentId: uuid,
+  granteeAccountId: uuid,
+})
+export const RevokeCourseCreditAuthorizationInputSchema = z.strictObject({
+  accountId: uuid,
+  familyId: uuid,
+  sourcePaymentId: uuid,
+})
+
 export const SelectOrderProfilesInputSchema = z.strictObject({
   accountId: uuid,
   orderId: uuid,
@@ -182,6 +201,8 @@ export type FamilyOrderDeps = Readonly<{
   payments: PaymentsPort
   credits: CreditsPort
   courseCredits: CourseCreditFacts
+  /** Autorizações do titular de um curso para o outro adulto usar o crédito (proposta Família). */
+  courseCreditAuthorizations: CourseCreditAuthorizations
   members: MembersDelivery
   clock: () => Date
   log: (msg: string, meta?: Record<string, unknown>) => void
@@ -283,6 +304,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
   const creditFacts = {
     family: deps.family,
     courseCredits: deps.courseCredits,
+    authorizations: deps.courseCreditAuthorizations,
     familyHadBase: (familyId: string, exceptOrderId: string | null) =>
       deps.store.familyHadBase(familyId, exceptOrderId),
     clock: deps.clock,
@@ -735,6 +757,37 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
           base: { netCents: input.baseNetCents, recurring: input.baseRecurring },
         }),
       }
+    },
+
+    /** Cursos avulsos do titular e as autorizações vivas de cada um. */
+    async courseCreditAuthorizations(
+      raw: unknown,
+    ): Promise<{ courses: readonly OwnCourseCreditAuthorizations[] }> {
+      const input = CourseCreditAuthorizationsInputSchema.parse(raw)
+      return { courses: await ownCourseCreditAuthorizations(creditFacts, input) }
+    },
+
+    async authorizeCourseCredit(raw: unknown) {
+      const input = GrantCourseCreditAuthorizationInputSchema.parse(raw)
+      const result = await grantCourseCreditAuthorization(creditFacts, input)
+      if (result.created)
+        deps.log('family_order.course_credit_authorized', {
+          authorizationId: result.authorization.id,
+          familyId: input.familyId,
+          sourcePaymentId: input.sourcePaymentId,
+        })
+      return result
+    },
+
+    async revokeCourseCreditAuthorization(raw: unknown) {
+      const input = RevokeCourseCreditAuthorizationInputSchema.parse(raw)
+      const result = await revokeCourseCreditAuthorization(creditFacts, input)
+      if (result.revoked)
+        deps.log('family_order.course_credit_authorization_revoked', {
+          familyId: input.familyId,
+          sourcePaymentId: input.sourcePaymentId,
+        })
+      return result
     },
 
     async create(rawInput: CreateFamilyOrderInput): Promise<FamilyOrderView> {

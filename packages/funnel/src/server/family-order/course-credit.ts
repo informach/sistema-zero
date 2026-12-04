@@ -1,5 +1,6 @@
 import {
   type CourseCreditSourceFact,
+  courseCreditOwnerAuthorized,
   type FamilyCourseCreditRefusal,
   type FamilyPricingQuote,
   type FamilyQuoteCoverage,
@@ -7,6 +8,8 @@ import {
   familyCourseCreditCeilingCents,
 } from '@sistemazero/core/family-commerce'
 import {
+  type CourseCreditAuthorization,
+  type CourseCreditAuthorizations,
   type CourseCreditFacts,
   type CourseCreditPurchase,
   type FamilyAuthority,
@@ -32,6 +35,8 @@ export const COURSE_CREDIT_REFUSALS: Readonly<Record<FamilyCourseCreditRefusal, 
 export type CourseCreditFactsDeps = Readonly<{
   family: Pick<FamilyAuthority, 'courseCreditAdults'>
   courseCredits: CourseCreditFacts
+  /** Autorizações vivas do titular para o outro adulto. */
+  authorizations: Pick<CourseCreditAuthorizations, 'live'>
   /** A família já teve uma base financiada em outro pedido. */
   familyHadBase(familyId: string, exceptOrderId: string | null): Promise<boolean>
   clock: () => Date
@@ -73,6 +78,13 @@ async function evaluate(
   const firstSubscription =
     input.coverage.activeFamilyPlan === null &&
     !(await deps.familyHadBase(input.familyId, input.orderId))
+  // Só os cursos do outro adulto pedem a autorização do titular.
+  const others = purchases
+    .filter((item) => item.accountId !== input.accountId && paymentIds.includes(item.paymentId))
+    .map((item) => item.paymentId)
+  const authorizations = others.length
+    ? await deps.authorizations.live(input.familyId, [...new Set(others)])
+    : []
   const now = deps.clock()
   return purchases
     .filter((purchase) => paymentIds.includes(purchase.paymentId))
@@ -97,8 +109,13 @@ async function evaluate(
             },
             confirmedAdultIds: adults,
             buyerAccountId: input.accountId,
-            // A autorização do titular para o outro adulto é o passo seguinte (ainda não existe).
-            ownerAuthorized: false,
+            ownerAuthorized: courseCreditOwnerAuthorized({
+              familyId: input.familyId,
+              sourcePaymentId: purchase.paymentId,
+              ownerAccountId: purchase.accountId,
+              buyerAccountId: input.accountId,
+              authorizations,
+            }),
             firstSubscription,
             baseNetCents: input.baseNetCents,
             // A cotação familiar ainda não tem cupom: o desconto da linha é preço, não cupom.
@@ -218,4 +235,110 @@ export async function courseCreditOptions(
       ? null
       : { reason: result.reason, message: COURSE_CREDIT_REFUSALS[result.reason] },
   }))
+}
+
+export type CourseCreditAuthorizationDeps = Readonly<{
+  family: Pick<FamilyAuthority, 'courseCreditAdults'>
+  courseCredits: CourseCreditFacts
+  authorizations: CourseCreditAuthorizations
+  clock: () => Date
+}>
+
+/**
+ * O titular autoriza o outro adulto a usar o crédito do curso dele nesta família. Confere que o
+ * curso é avulso, do titular, não estornado e sem crédito em uso, e que os dois são adultos atuais
+ * da família, lidos pela autoridade de quem vai contratar (só quem cuida da cobrança contrata).
+ * Na hora do pedido tudo é conferido de novo.
+ */
+export async function grantCourseCreditAuthorization(
+  deps: CourseCreditAuthorizationDeps,
+  input: Readonly<{
+    accountId: string
+    familyId: string
+    sourcePaymentId: string
+    granteeAccountId: string
+  }>,
+): Promise<Readonly<{ authorization: CourseCreditAuthorization; created: boolean }>> {
+  if (input.granteeAccountId === input.accountId)
+    throw new FamilyOrderValidationError(
+      'Quem é titular do curso já usa o crédito sem autorização.',
+    )
+  const purchase = (await deps.courseCredits.purchases([input.accountId])).find(
+    (item) => item.paymentId === input.sourcePaymentId && item.accountId === input.accountId,
+  )
+  if (!purchase) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_eligible)
+  const [source] = (
+    await deps.courseCredits.sources([input.accountId], [input.sourcePaymentId])
+  ).filter((item) => item.paymentId === input.sourcePaymentId)
+  if (!source) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_eligible)
+  if (source.ownerAccountId !== input.accountId)
+    throw new OrderDependencyUnavailableError(
+      'payments',
+      'Titular do curso divergente entre Members e Payments.',
+    )
+  if (source.refunded) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.refunded)
+  if (source.claim) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.already_used)
+  const adults = await deps.family.courseCreditAdults(input.granteeAccountId, input.familyId)
+  if (!adults?.includes(input.granteeAccountId) || !adults.includes(input.accountId))
+    throw new FamilyOrderValidationError(
+      'A autorização vale para o outro adulto da família que contrata a assinatura.',
+    )
+  return deps.authorizations.grant({
+    familyId: input.familyId,
+    sourcePaymentId: input.sourcePaymentId,
+    ownerAccountId: input.accountId,
+    granteeAccountId: input.granteeAccountId,
+    now: deps.clock(),
+  })
+}
+
+/** O titular retira a autorização. Pedido já com o crédito reservado segue com o aceite dado. */
+export async function revokeCourseCreditAuthorization(
+  deps: Pick<CourseCreditAuthorizationDeps, 'authorizations' | 'clock'>,
+  input: Readonly<{ accountId: string; familyId: string; sourcePaymentId: string }>,
+): Promise<Readonly<{ revoked: boolean }>> {
+  return {
+    revoked: await deps.authorizations.revoke({
+      familyId: input.familyId,
+      sourcePaymentId: input.sourcePaymentId,
+      ownerAccountId: input.accountId,
+      now: deps.clock(),
+    }),
+  }
+}
+
+export type OwnCourseCreditAuthorizations = Readonly<{
+  paymentId: string
+  name: string
+  accessEndsAt: string | null
+  authorizations: readonly Readonly<{
+    familyId: string
+    granteeAccountId: string
+    grantedAt: string
+  }>[]
+}>
+
+/** Cursos avulsos do titular e as autorizações vivas de cada um (a tela de Minha família). */
+export async function ownCourseCreditAuthorizations(
+  deps: Pick<CourseCreditAuthorizationDeps, 'courseCredits' | 'authorizations'>,
+  input: Readonly<{ accountId: string }>,
+): Promise<readonly OwnCourseCreditAuthorizations[]> {
+  const [purchases, granted] = await Promise.all([
+    deps.courseCredits.purchases([input.accountId]),
+    deps.authorizations.ofOwner(input.accountId),
+  ])
+  return purchases
+    .filter((item) => item.accountId === input.accountId)
+    .map((item) => ({
+      paymentId: item.paymentId,
+      name: item.name,
+      accessEndsAt: item.accessEndsAt,
+      authorizations: granted
+        .filter((entry) => entry.sourcePaymentId === item.paymentId)
+        .map((entry) => ({
+          familyId: entry.familyId,
+          granteeAccountId: entry.granteeAccountId,
+          grantedAt: entry.grantedAt,
+        })),
+    }))
 }

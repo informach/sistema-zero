@@ -15,6 +15,10 @@ incrementos. Teste: `tests/family-course-credit.test.ts`.
 inteira; no mensal, a base menos `PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS` (R$ 3, mínimo de cartão da
 Efí), porque o desconto fica limitado à primeira cobrança e a primeira mensalidade de R$ 0 ainda
 não existe. O que passa do teto aparece como não usado antes do aceite.
+`courseCreditOwnerAuthorized` é o `ownerAuthorized` da regra: o próprio titular contrata, ou existe
+a autorização viva exata (`CourseCreditAuthorizationFact`: família, pagamento, titular e o adulto
+que contrata). Nunca transfere o crédito para outra família: os adultos confirmados continuam
+conferidos pela regra.
 
 Fatos de família do crédito: `FamilyCommerceAuthorityRequestSchema` ganhou
 `{op:'course_credit_scope', accountId, familyId}` (`family-identity/index.ts`). O resultado traz a

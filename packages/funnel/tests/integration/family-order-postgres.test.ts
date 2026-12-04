@@ -14,6 +14,7 @@ import { z } from 'zod'
 import { createFunnelRepo } from '../../src/db/repo'
 import {
   componentAcceptances,
+  courseCreditAuthorizations,
   familyOrders,
   fulfillmentOperations,
   orderCharges,
@@ -27,11 +28,13 @@ import {
   type CreateFamilyOrderInput,
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
+import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
 import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
   FamilyOrderConflictError,
+  FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
@@ -114,6 +117,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const facts = courseCreditFacts()
     const members = membersDouble()
     const store = createFamilyOrderStore(db)
+    const authorizations = createCourseCreditAuthorizationStore(db)
     const logs: string[] = []
     let quote = familyQuote(items)
     const service = createFamilyOrderService({
@@ -125,6 +129,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       payments: payments.port,
       credits: creditPort ?? credits.port,
       courseCredits: facts.port,
+      courseCreditAuthorizations: authorizations,
       members: members.port,
       clock: () => now,
       log: (message) => {
@@ -154,6 +159,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       input,
       logs,
       facts,
+      authorizations,
       /** Crédito de um curso do comprador que abate exatamente `cents` da base de 12 meses. */
       credit: (cents: number): Partial<CreateFamilyOrderInput> => {
         facts.state.paidCents = cents
@@ -1722,6 +1728,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         payments: ctx.payments.port,
         credits: ctx.credits.port,
         courseCredits: ctx.facts.port,
+        courseCreditAuthorizations: ctx.authorizations,
         members: ctx.members.port,
         clock: () => now,
         log: () => {},
@@ -1739,5 +1746,144 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         .where(eq(familyOrders.accountId, ctx.accountId))
       expect(stored).toHaveLength(0)
     }, 60_000)
+  })
+
+  describe('autorização do titular do curso (proposta Família)', () => {
+    test('uma viva por família e curso: repetir devolve a mesma, trocar o adulto revoga a anterior', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const family = randomUUID()
+      const course = randomUUID()
+      const owner = randomUUID()
+      const first = randomUUID()
+      const second = randomUUID()
+      const fact = { familyId: family, sourcePaymentId: course, ownerAccountId: owner }
+      const granted = await ctx.authorizations.grant({ ...fact, granteeAccountId: first, now })
+      expect(granted.created).toBe(true)
+      const again = await ctx.authorizations.grant({ ...fact, granteeAccountId: first, now })
+      expect(again).toEqual({ authorization: granted.authorization, created: false })
+      const swapped = await ctx.authorizations.grant({ ...fact, granteeAccountId: second, now })
+      expect(swapped.created).toBe(true)
+      expect(
+        (await ctx.authorizations.live(family, [course])).map((row) => row.granteeAccountId),
+      ).toEqual([second])
+      // Outro titular não sobrescreve a autorização viva do curso.
+      expect(
+        await failure(
+          ctx.authorizations.grant({
+            ...fact,
+            ownerAccountId: first,
+            granteeAccountId: owner,
+            now,
+          }),
+        ),
+      ).toBeInstanceOf(FamilyOrderConflictError)
+      expect(await ctx.authorizations.revoke({ ...fact, now })).toBe(true)
+      expect(await ctx.authorizations.revoke({ ...fact, now })).toBe(false)
+      expect(await ctx.authorizations.live(family, [course])).toEqual([])
+      expect(await ctx.authorizations.ofOwner(owner)).toEqual([])
+      const history = await db
+        .select()
+        .from(courseCreditAuthorizations)
+        .where(eq(courseCreditAuthorizations.sourcePaymentId, course))
+      expect(history).toHaveLength(2)
+      expect(history.every((row) => row.revokedAt !== null)).toBe(true)
+    })
+
+    test('duas abas do titular ao mesmo tempo gravam uma só, e o banco recusa a segunda viva', async () => {
+      const ctx = setup([ANNUAL_PLAN])
+      const fact = {
+        familyId: randomUUID(),
+        sourcePaymentId: randomUUID(),
+        ownerAccountId: randomUUID(),
+        granteeAccountId: randomUUID(),
+        now,
+      }
+      const both = await Promise.all([
+        ctx.authorizations.grant(fact),
+        ctx.authorizations.grant(fact),
+      ])
+      expect(both.filter((item) => item.created)).toHaveLength(1)
+      expect(both[0]?.authorization.id).toBe(both[1]?.authorization.id)
+      const error = await db
+        .insert(courseCreditAuthorizations)
+        .values({
+          id: randomUUID(),
+          familyId: fact.familyId,
+          sourcePaymentId: fact.sourcePaymentId,
+          ownerAccountId: fact.ownerAccountId,
+          granteeAccountId: randomUUID(),
+          grantedAt: now,
+        })
+        .then(
+          () => null,
+          (e) => e,
+        )
+      expect(error).not.toBeNull()
+      const self = await db
+        .insert(courseCreditAuthorizations)
+        .values({
+          ...fact,
+          id: randomUUID(),
+          granteeAccountId: fact.ownerAccountId,
+          grantedAt: now,
+        })
+        .then(
+          () => null,
+          (e) => e,
+        )
+      expect(self).not.toBeNull()
+    })
+
+    test('o outro adulto contrata com o crédito do curso do titular só com a autorização viva', async () => {
+      const ctx = setup([ANNUAL_PLAN], 19_700)
+      const owner = randomUUID()
+      // Os adultos atuais da família de quem compra: ele e o titular do curso.
+      ctx.stages.family.courseCreditAdults = async (accountId) => [accountId, owner]
+      const purchases = ctx.facts.port.purchases
+      const sources = ctx.facts.port.sources
+      ctx.facts.port.purchases = async () => purchases([owner])
+      ctx.facts.port.sources = async (_ids, paymentIds) => sources([owner], paymentIds)
+      const credit = ctx.credit(19_700)
+      const { familyId } = await ctx.stages.family.buyerFamily(ctx.accountId)
+      expect(await failure(ctx.service.create(ctx.input(credit)))).toBeInstanceOf(
+        FamilyOrderValidationError,
+      )
+      await ctx.service.authorizeCourseCredit({
+        accountId: owner,
+        familyId,
+        sourcePaymentId: COURSE_PAYMENT_ID,
+        granteeAccountId: ctx.accountId,
+      })
+      // Pela ação interna: a lista do titular mostra a autorização; campo a mais é 422.
+      const call = (action: string, body: unknown) =>
+        handleFamilyOrderAction(
+          new Request(`http://funnel.test/api/internal/family-orders/${action}`, {
+            method: 'POST',
+            headers: { 'x-internal-token': TOKEN },
+            body: JSON.stringify(body),
+          }),
+          action,
+          { internalToken: TOKEN, orders: ctx.service },
+        )
+      const listed = await call('course-credit-authorizations', { accountId: owner })
+      expect(listed.status).toBe(200)
+      expect(listed.headers.get('cache-control')).toBe('private, no-store')
+      expect(await listed.json()).toMatchObject({
+        courses: [
+          {
+            paymentId: COURSE_PAYMENT_ID,
+            authorizations: [{ familyId, granteeAccountId: ctx.accountId }],
+          },
+        ],
+      })
+      expect(
+        (await call('course-credit-authorization-revoke', { accountId: owner, familyId, extra: 1 }))
+          .status,
+      ).toBe(422)
+      const order = await ctx.service.create(ctx.input(credit))
+      expect(order.appliedCreditCents).toBe(19_700)
+      expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
+      expect(ctx.logs).toContain('family_order.course_credit_authorized')
+    })
   })
 })

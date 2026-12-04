@@ -94,6 +94,40 @@ export function familyCourseCreditCeilingCents(
   return base.recurring ? Math.max(0, net - PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS) : net
 }
 
+/**
+ * Autorização do titular ("Se quem contrata for o outro adulto, o titular autoriza o uso do
+ * benefício"): o titular de UM curso permite que o outro adulto de UMA família use o crédito dele.
+ * Vale só para aquela família, aquele pagamento e aquele adulto; revogada deixa de existir. Os
+ * dois continuam precisando estar entre os adultos confirmados na hora do pedido (regra acima):
+ * a autorização nunca transfere o crédito para outra família nem muda a propriedade do curso.
+ */
+export type CourseCreditAuthorizationFact = Readonly<{
+  familyId: string
+  sourcePaymentId: string
+  ownerAccountId: string
+  granteeAccountId: string
+}>
+
+/** `ownerAuthorized` da regra: o próprio titular contrata, ou há a autorização viva exata. */
+export function courseCreditOwnerAuthorized(
+  input: Readonly<{
+    familyId: string
+    sourcePaymentId: string
+    ownerAccountId: string
+    buyerAccountId: string
+    authorizations: readonly CourseCreditAuthorizationFact[]
+  }>,
+): boolean {
+  if (input.buyerAccountId === input.ownerAccountId) return true
+  return input.authorizations.some(
+    (item) =>
+      item.familyId === input.familyId &&
+      item.sourcePaymentId === input.sourcePaymentId &&
+      item.ownerAccountId === input.ownerAccountId &&
+      item.granteeAccountId === input.buyerAccountId,
+  )
+}
+
 export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourseCredit {
   const paid = cents(input.source.paidCents, 'Valor pago')
   const base = cents(input.baseNetCents, 'Valor da base')

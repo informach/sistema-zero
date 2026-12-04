@@ -471,6 +471,39 @@ export const planChanges = funil.table(
  * P1-05: pedido familiar com componentes independentes. O snapshot V2 é gravado uma vez
  * (append-only, sem caminho de atualização no repositório) e é a única fonte do que foi vendido.
  */
+/**
+ * Autorização do titular de um curso avulso para o outro adulto da família usar o crédito dele
+ * (proposta Família: "Se quem contrata for o outro adulto, o titular autoriza o uso do
+ * benefício"). Uma viva por família e curso; revogar marca `revoked_at` (o histórico fica). Só
+ * vale enquanto os dois forem adultos atuais da família no pedido (conferido no Auth ali).
+ */
+export const courseCreditAuthorizations = funil.table(
+  'course_credit_authorizations',
+  {
+    id: uuid('id').primaryKey(),
+    familyId: uuid('family_id').notNull(),
+    sourcePaymentId: uuid('source_payment_id').notNull(),
+    ownerAccountId: uuid('owner_account_id').notNull(),
+    granteeAccountId: uuid('grantee_account_id').notNull(),
+    grantedAt: timestamp('granted_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('course_credit_authorizations_live_uq')
+      .on(t.familyId, t.sourcePaymentId)
+      .where(sql`${t.revokedAt} is null`),
+    index('course_credit_authorizations_owner_idx').on(t.ownerAccountId),
+    check(
+      'course_credit_authorizations_accounts_check',
+      sql`${t.ownerAccountId} <> ${t.granteeAccountId}`,
+    ),
+    check(
+      'course_credit_authorizations_revoked_check',
+      sql`${t.revokedAt} is null or ${t.revokedAt} >= ${t.grantedAt}`,
+    ),
+  ],
+)
+
 export const familyOrders = funil.table(
   'family_orders',
   {

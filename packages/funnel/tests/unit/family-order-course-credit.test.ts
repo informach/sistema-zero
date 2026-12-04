@@ -5,14 +5,24 @@ import {
   COURSE_CREDIT_REFUSALS,
   type CourseCreditFactsDeps,
   courseCreditOptions,
+  grantCourseCreditAuthorization,
+  ownCourseCreditAuthorizations,
   resolveOrderCourseCredit,
+  revokeCourseCreditAuthorization,
 } from '../../src/server/family-order/course-credit'
 import {
+  type CourseCreditAuthorizations,
   type CourseCreditPurchase,
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
-import { ANNUAL_LIBRARY, ANNUAL_PLAN, familyQuote, MONTHLY_PLAN } from '../fixtures/family-order'
+import {
+  ANNUAL_LIBRARY,
+  ANNUAL_PLAN,
+  familyQuote,
+  MONTHLY_PLAN,
+  memoryCourseCreditAuthorizations,
+} from '../fixtures/family-order'
 
 const NOW = new Date('2026-12-04T12:00:00.000Z')
 const BUYER = randomUUID()
@@ -41,7 +51,15 @@ type Course = {
 }
 
 /** Fatos de cada dono, montados por cenário, com o que foi pedido a cada um. */
-function facts(courses: Course[], options: { adults?: string[] | null; hadBase?: boolean } = {}) {
+function facts(
+  courses: Course[],
+  options: {
+    adults?: string[] | null
+    hadBase?: boolean
+    authorizations?: CourseCreditAuthorizations
+  } = {},
+) {
+  const authorizations = options.authorizations ?? memoryCourseCreditAuthorizations()
   const asked = { purchases: [] as string[][], sources: [] as string[][], hadBase: 0 }
   const claim = (course: Course): CourseCreditClaimView | null =>
     course.claimOrderId
@@ -93,13 +111,14 @@ function facts(courses: Course[], options: { adults?: string[] | null; hadBase?:
           }))
       },
     },
+    authorizations,
     familyHadBase: async () => {
       asked.hadBase++
       return options.hadBase ?? false
     },
     clock: () => NOW,
   }
-  return { deps, asked }
+  return { deps, asked, authorizations }
 }
 
 const annual = familyQuote([ANNUAL_PLAN])
@@ -350,5 +369,134 @@ describe('crédito do curso: as opções da tela', () => {
     ).toEqual([])
     expect(asked.sources).toEqual([])
     expect(asked.hadBase).toBe(0)
+  })
+})
+
+describe('autorização do titular do curso (proposta Família)', () => {
+  test('com a autorização viva o curso do outro adulto dá crédito; de outra família ou revogada, não', async () => {
+    const paymentId = randomUUID()
+    const { deps, authorizations } = facts([{ paymentId, owner: PARTNER, paidCents: 19_700 }])
+    const grant = (familyId: string) =>
+      authorizations.grant({
+        familyId,
+        sourcePaymentId: paymentId,
+        ownerAccountId: PARTNER,
+        granteeAccountId: BUYER,
+        now: NOW,
+      })
+    await grant(randomUUID())
+    expect(await message(resolve(deps, { sourcePaymentId: paymentId }))).toBe(
+      COURSE_CREDIT_REFUSALS.owner_authorization_required,
+    )
+    await grant(FAMILY)
+    expect(await resolve(deps, { sourcePaymentId: paymentId })).toMatchObject({
+      creditCents: 19_700,
+    })
+    await authorizations.revoke({
+      familyId: FAMILY,
+      sourcePaymentId: paymentId,
+      ownerAccountId: PARTNER,
+      now: NOW,
+    })
+    expect(await message(resolve(deps, { sourcePaymentId: paymentId }))).toBe(
+      COURSE_CREDIT_REFUSALS.owner_authorization_required,
+    )
+  })
+
+  test('autorização viva não vale se o titular já não é adulto da família', async () => {
+    const paymentId = randomUUID()
+    const { deps, authorizations } = facts([{ paymentId, owner: PARTNER, paidCents: 19_700 }], {
+      adults: [BUYER],
+    })
+    await authorizations.grant({
+      familyId: FAMILY,
+      sourcePaymentId: paymentId,
+      ownerAccountId: PARTNER,
+      granteeAccountId: BUYER,
+      now: NOW,
+    })
+    // Fora da família, o curso nem aparece entre os dos adultos.
+    expect(await message(resolve(deps, { sourcePaymentId: paymentId }))).toBe(
+      COURSE_CREDIT_REFUSALS.not_eligible,
+    )
+  })
+
+  test('o titular autoriza o outro adulto que contrata; repetir não grava outra', async () => {
+    const paymentId = randomUUID()
+    const { deps, authorizations } = facts([{ paymentId, owner: PARTNER, paidCents: 19_700 }])
+    const input = {
+      accountId: PARTNER,
+      familyId: FAMILY,
+      sourcePaymentId: paymentId,
+      granteeAccountId: BUYER,
+    }
+    const first = await grantCourseCreditAuthorization({ ...deps, authorizations }, input)
+    expect(first).toMatchObject({ created: true, authorization: { granteeAccountId: BUYER } })
+    expect(await grantCourseCreditAuthorization({ ...deps, authorizations }, input)).toMatchObject({
+      created: false,
+    })
+    expect(
+      await ownCourseCreditAuthorizations({ ...deps, authorizations }, { accountId: PARTNER }),
+    ).toEqual([
+      {
+        paymentId,
+        name: `Curso ${paymentId.slice(0, 4)}`,
+        accessEndsAt: null,
+        authorizations: [
+          { familyId: FAMILY, granteeAccountId: BUYER, grantedAt: NOW.toISOString() },
+        ],
+      },
+    ])
+    expect(
+      await revokeCourseCreditAuthorization({ authorizations, clock: () => NOW }, input),
+    ).toEqual({ revoked: true })
+    expect(
+      await revokeCourseCreditAuthorization({ authorizations, clock: () => NOW }, input),
+    ).toEqual({ revoked: false })
+  })
+
+  test('recusa: a si mesmo, curso de outra conta, estornado, já em uso, ou quem não contrata', async () => {
+    const own = randomUUID()
+    const stranger = randomUUID()
+    const refunded = randomUUID()
+    const used = randomUUID()
+    const courses: Course[] = [
+      { paymentId: own, owner: PARTNER, paidCents: 19_700 },
+      { paymentId: stranger, owner: randomUUID(), paidCents: 19_700 },
+      { paymentId: refunded, owner: PARTNER, paidCents: 19_700, refunded: true },
+      { paymentId: used, owner: PARTNER, paidCents: 19_700, claimOrderId: randomUUID() },
+    ]
+    const { deps, authorizations } = facts(courses)
+    const grant = (input: Partial<Parameters<typeof grantCourseCreditAuthorization>[1]>) =>
+      message(
+        grantCourseCreditAuthorization(
+          { ...deps, authorizations },
+          {
+            accountId: PARTNER,
+            familyId: FAMILY,
+            sourcePaymentId: own,
+            granteeAccountId: BUYER,
+            ...input,
+          },
+        ),
+      )
+    expect(await grant({ granteeAccountId: PARTNER })).toBe(
+      'Quem é titular do curso já usa o crédito sem autorização.',
+    )
+    expect(await grant({ sourcePaymentId: stranger })).toBe(COURSE_CREDIT_REFUSALS.not_eligible)
+    expect(await grant({ sourcePaymentId: refunded })).toBe(COURSE_CREDIT_REFUSALS.refunded)
+    expect(await grant({ sourcePaymentId: used })).toBe(COURSE_CREDIT_REFUSALS.already_used)
+    for (const adults of [null, [BUYER]]) {
+      const other = facts(courses, { adults })
+      expect(
+        await message(
+          grantCourseCreditAuthorization(
+            { ...other.deps, authorizations: other.authorizations },
+            { accountId: PARTNER, familyId: FAMILY, sourcePaymentId: own, granteeAccountId: BUYER },
+          ),
+        ),
+      ).toBe('A autorização vale para o outro adulto da família que contrata a assinatura.')
+    }
+    expect(await authorizations.ofOwner(PARTNER)).toEqual([])
   })
 })

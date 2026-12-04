@@ -14,8 +14,9 @@ const StatusBody = z.strictObject({ accountId: z.uuid(), orderId: z.uuid() })
 /**
  * POST /api/internal/family-orders/:action (P1-05), só com o token interno do funil. A conta vem
  * do BFF autenticado; a tela da família é da P1-18 e a venda ativada, da P1-21.
- * Ações: `create`, `status`, `select-profiles`, `attention` e `course-credit-options` (cursos
- * avulsos dos adultos e quanto cada um abate da base mostrada).
+ * Ações: `create`, `status`, `select-profiles`, `attention`, `course-credit-options` (cursos
+ * avulsos dos adultos e quanto cada um abate da base mostrada) e as do titular do curso:
+ * `course-credit-authorizations`, `course-credit-authorize` e `course-credit-authorization-revoke`.
  */
 export async function handleFamilyOrderAction(
   request: Request,
@@ -24,7 +25,14 @@ export async function handleFamilyOrderAction(
     internalToken: string
     orders: Pick<
       FamilyOrderService,
-      'create' | 'status' | 'selectProfiles' | 'attention' | 'courseCreditOptions'
+      | 'create'
+      | 'status'
+      | 'selectProfiles'
+      | 'attention'
+      | 'courseCreditOptions'
+      | 'courseCreditAuthorizations'
+      | 'authorizeCourseCredit'
+      | 'revokeCourseCreditAuthorization'
     >
   }>,
 ): Promise<Response> {
@@ -55,7 +63,13 @@ export async function handleFamilyOrderAction(
               ? await deps.orders.attention(body)
               : action === 'course-credit-options'
                 ? await deps.orders.courseCreditOptions(body)
-                : null
+                : action === 'course-credit-authorizations'
+                  ? await deps.orders.courseCreditAuthorizations(body)
+                  : action === 'course-credit-authorize'
+                    ? await deps.orders.authorizeCourseCredit(body)
+                    : action === 'course-credit-authorization-revoke'
+                      ? await deps.orders.revokeCourseCreditAuthorization(body)
+                      : null
     if (result === null) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
     return json(result, 200, { 'cache-control': 'private, no-store' })
   } catch (error) {
