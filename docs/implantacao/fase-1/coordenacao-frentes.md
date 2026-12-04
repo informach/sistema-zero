@@ -2586,3 +2586,18 @@ FAM-11/12/13/14 aceitação comercial e bônus/avisos Funnel/Referrals. A coorde
 revisa e incorpora os commits. Não publicar os contratos locais J2b/J4c/J5 em conjunto
 nem antecipar a ordem de deployment da Jornada para concluir esta revisão.
 
+## 04/12 — Revisão Família: integração seguinte da coordenação
+
+FAM-02/03/04/05/11/12/13/14/15/16/17/19 integradas e com provas dirigidas verdes na worktree
+exclusiva. Relatório e limites em `revisao-familia-2026-12-04/achados.md`. Preservados remoto
+`f442cc3a4` e `386ae0b38` (mensalidade com crédito, autorização do titular e estorno acompanhado).
+A revisão independente desses ajustes não substitui o CI do SHA integrado.
+
+Reservations: Payments0040/0041 da FAM-16 integradas; Funnel0033/0034 já vieram do remoto;
+Funnel0035 reservada pela frente FAM-20 (tentativas duráveis de aviso anual), sem push autônomo.
+Frente de atividades prossegue somente FAM-18 (catálogo paginado, commit separado). Coordenação
+assume a revisão final dos novos caminhos de consentimento e estorno e a composição geral.
+
+CI096: SQL dedicado9/9 e tipos5/5 verdes; global falhou apenas na expectativa antiga de nome
+público no teste adulto. Corrigida e qualificada em454af8170. Não foi aprovação de deploy.
+Nenhuma produção, cobrança real, email real ou integração em massa dos contratos locais da Jornada.

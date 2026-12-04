@@ -21,8 +21,8 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Corrigido; histórico familiar factual conferido sem confundir outros produtos |
 | FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Corrigido; seleção devida antes do LIMIT e paridade civil com Core |
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
-| FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | RED confirmado; correção em preparação |
-| FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | RED real confirmado; atomicidade e cobertura digital em correção |
+| FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | Corrigido; replay histórico, CAS/outbox e rollout com writer antigo qualificados |
+| FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Corrigido; recibo atômico e fonte digital_catalog real qualificados |
 | FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Confirmado na fonte; reprodução e paginação em desenho |
 | FAM-19 | P2 | Evento de retorno entregue primeiro gera bônus indevido | Corrigido; histórico factual do Payments independe da chegada dos eventos |
 | FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | RED confirmado; adiamento e seleção justos duráveis em correção |
@@ -272,3 +272,23 @@ três ciclos de execução não tentam o 201º. A correção anterior tratava os
 as falhas. A frente está implementando tentativa/lease/adiamento duráveis e seleção justa por
 prazo (30 e 7 dias separados), sem registrar envio quando a fonte ou o envio falham. Migration
 Funnel0035 reservada após integração das novas0033/0034, ainda sem aceite.
+
+
+## Fechamento técnico integrado FAM-16/FAM-17
+
+FAM-16 incorporada de `fe9eac573` como `736ba12e3`, preservando os novos caminhos de mensalidade e
+estorno recebidos em `386ae0b38`. As chaves imutáveis apontam ao pagamento original; estado/valor
+continuam no agregado, sem segundo livro financeiro. Migration oficial Payments0040 cria a
+projeção;0041 faz backfill e guard de commit. Colisão histórica aborta a migration, sem escolher
+um vencedor. Writer antigo já enfileirado na implantação também é recusado no COMMIT, sem efeito.
+A coordenação repetiu 17 testes/86 verificações em PostgreSQL descartável (inclui histórico
+FAM-19) e119/485 de serviço/HTTP, sem falhas. A inspeção de base remota continua gate do rollout.
+
+FAM-17 incorporada de `9ff129ae8` como `1f8da2612`, conservando o ajuste de timeout parental.
+Start/recomeço/entrada em dupla gravam tentativa e recibo de continuidade na mesma transação;
+falha em qualquer parte desfaz tudo. A prova prende as fontes originais, versões e alocação, sem
+substituí-las por fonte nova nem mover a data de início. A seleção do worker agora transporta o
+recurso factual do grant e reconhece `digital_catalog` cobrindo a biblioteca pela regra canônica;
+a continuidade criada cobre só a tentativa original. A tradução SQL tem teste de paridade Core.
+Repetição da coordenação:15 testes/67 verificações em três arquivos, com banco real e sem skips,
+incluindo rollback,30/90, fonte explícita e catálogo digital, revogação e propósito parental.
