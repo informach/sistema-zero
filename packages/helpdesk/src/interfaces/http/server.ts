@@ -15,6 +15,7 @@ import { learnerReportsRoutes } from './routes/learner-reports.routes'
 import { type OAuthRoutesDeps, oauthRoutes } from './routes/oauth.routes'
 import { protectedHubReportsRoutes } from './routes/protected-hub-reports.routes'
 import { type SettingsRoutesDeps, settingsRoutes } from './routes/settings.routes'
+import { type TeamRoutesDeps, teamRoutes } from './routes/team.routes'
 import { type TicketsRoutesDeps, ticketsRoutes } from './routes/tickets.routes'
 
 export interface HttpDeps {
@@ -27,6 +28,8 @@ export interface HttpDeps {
   protectedHubReports?: Parameters<typeof protectedHubReportsRoutes>[0]
   kb: KbRoutesDeps
   settings: SettingsRoutesDeps
+  /** Operação da equipe: filas da Caixa, ausências e "Passar para". */
+  team?: TeamRoutesDeps
   connection: ConnectionRoutesDeps
   oauth: OAuthRoutesDeps
 }
@@ -96,6 +99,7 @@ export function createServer(deps: HttpDeps) {
     )
     .use(kbRoutes(deps.kb))
     .use(settingsRoutes(deps.settings))
+    .use(deps.team ? teamRoutes(deps.team) : new Elysia())
     .use(connectionRoutes(deps.connection))
     .use(oauthRoutes(deps.oauth))
 }

@@ -1,5 +1,9 @@
 import { swagger } from '@elysiajs/swagger'
 import { Elysia } from 'elysia'
+import type {
+  BusinessMetricsService,
+  RecordExitReasonService,
+} from '../../application/business-metrics/business-metrics.service'
 import type { CancelSubscriptionService } from '../../application/cancel-subscription/cancel-subscription.service'
 import type { CreateSubscriptionService } from '../../application/create-subscription/create-subscription.service'
 import type { GetAdminPaymentService } from '../../application/get-admin-payment/get-admin-payment.service'
@@ -37,6 +41,8 @@ import { buildErrorResponse } from './error-handler'
 import { TooManyRequestsError } from './errors'
 import { markOversizeBody, storeRawBody } from './raw-body'
 import { adminRoutes } from './routes/admin.routes'
+import { adminCreditsRoutes } from './routes/admin-credits.routes'
+import { businessMetricsRoutes } from './routes/business-metrics.routes'
 import { creditApplicationsRoutes } from './routes/credit-applications.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { internalRoutes } from './routes/internal.routes'
@@ -47,6 +53,10 @@ import { subscriptionsRoutes } from './routes/subscriptions.routes'
 import { webhooksRoutes } from './routes/webhooks.routes'
 
 export interface HttpDeps {
+  /** Melhoria do admin, Lote 12: leituras de negócio e contas de teste. */
+  businessMetrics?: BusinessMetricsService
+  /** Lote 12: o motivo que a família escolhe ao cancelar pela conta. */
+  recordExitReason?: RecordExitReasonService
   /** P1-05: aplicação mínima de crédito (reservar, aplicar, liberar). */
   credits?: DrizzleCreditApplicationRepository
   env: Env
@@ -198,6 +208,15 @@ export function createServer(deps: HttpDeps) {
     .use(healthRoutes(deps.readiness))
     .use(metricsRoutes(deps.getMetrics, deps.env.METRICS_TOKEN))
     .use(
+      deps.credits
+        ? adminCreditsRoutes({
+            credits: deps.credits,
+            requireAdminEnabled: deps.requireAdminEnabled,
+            internalToken: deps.internalToken,
+          })
+        : new Elysia(),
+    )
+    .use(
       webhooksRoutes({
         handleWebhook: deps.handleWebhook,
         handleBoletoNotification: deps.handleBoletoNotification,
@@ -257,6 +276,7 @@ export function createServer(deps: HttpDeps) {
         getMyPayment: deps.getMyPayment,
         listMySubscriptions: deps.listMySubscriptions,
         cancelSubscription: deps.cancelSubscription,
+        ...(deps.recordExitReason ? { recordExitReason: deps.recordExitReason } : {}),
         updateSubscriptionCard: deps.updateSubscriptionCard,
         retrySubscriptionCharge: deps.retrySubscriptionCharge,
         cardConfig: {
@@ -296,5 +316,14 @@ export function createServer(deps: HttpDeps) {
         refundPayment: deps.refundPayment,
         cancelSubscription: deps.cancelSubscription,
       }),
+    )
+    .use(
+      deps.businessMetrics
+        ? businessMetricsRoutes({
+            businessMetrics: deps.businessMetrics,
+            requireAdminEnabled: deps.requireAdminEnabled,
+            internalToken: deps.internalToken,
+          })
+        : new Elysia(),
     )
 }

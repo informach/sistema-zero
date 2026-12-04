@@ -1,5 +1,48 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Melhoria do admin (03 e 04/12/2026)
+
+Lotes, provas e limites ficam em `docs/implantacao/admin-melhoria/README.md`. Leia esse
+documento antes de mexer no menu, nas abas, no filtro de público, na Caixa ou nos papéis.
+
+**Menu** (`components/admin/nav.ts`, fonte única). São cinco partes:
+- dia a dia, sem título: Hoje, Caixa, Revisão da semana, Indicadores;
+- Pessoas: Famílias;
+- Conteúdo: Publicação, Cursos e trilhas, Bibliotecas, Jornada, Oficinas, Comunidade, Como fazer,
+  Jogo;
+- Negócio: Vendas, Ofertas e preços, Origem das vendas, Custos de uso;
+- Configuração: Equipe e filas, Políticas, Auditoria, Transição.
+
+As telas que saíram do menu viraram abas (`*_TABS`) e continuam no mesmo endereço. O `alsoMatch`
+liga cada uma ao item dono. O público (Família, Kids) é um filtro no `AdminHeader`, no mesmo
+`platform-store`.
+
+**Caixa** (`server/caixa.ts` + `lib/caixa.ts`). Junta as filas que já existem numa lista só:
+- projetos, recados, dúvidas das aulas, Atendimento e comunidade;
+- casos protegidos, só para superadmin e admin (`canReadProtected`);
+- o dono, o substituto e o prazo de cada fila vêm de Equipe e filas, no Helpdesk.
+
+Cada fonte falha sozinha e aparece como "Não carregou", nunca como lista vazia. O chip do menu lê
+`?resumo=1`, com cache de 30 segundos por pessoa.
+
+**Leituras novas:**
+- Indicadores (`/admin/indicadores`), em três abas, com contas de teste fora;
+- Revisão da semana (`/admin/revisao`), com sinais lidos pelo BFF e congelados ao fechar;
+- horas da equipe ("Semana em horas" no Hoje);
+- Publicação, trilhas, Dúvidas das aulas e a aba Saúde do curso.
+
+**Papéis:**
+- `ADMIN_ROLES` (quem entra) inclui o `professor`;
+- `isTeamRole` (superadmin, admin, staff) é a régua das rotas e telas da equipe;
+- `canWriteRole` (superadmin, admin) continua para quem muda configuração.
+
+**Professor** (Lote 16). Entra com o menu reduzido: Hoje (o Hoje da professora), Caixa (só as
+dúvidas das aulas dele), Indicadores (só Aprendizagem), Publicação e Meus cursos.
+- O resto do painel fica fechado por lista de permitidos (`teachingMayOpen`, no `proxy.ts`).
+- Toda rota nova do BFF que não seja do professor confere `isTeamRole`, ou deixa a borda
+  recusar.
+- Nunca use `isAdminRole` como régua de rota da equipe.
+
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
 A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola
@@ -603,14 +646,23 @@ copy das funções que já existiam. Rotas, BFF e permissões não mudaram.
   `AlunosTabs`). As duas jornadas são UM item que segue a lente (`platformHref` +
   `alsoMatch`, `hrefForPlatform`); cada página da jornada faz `router.replace` para a outra quando
   a lente muda.
-- **Todo mundo entra por Hoje** (`/admin/professor`): o `/`, o login, o proxy e o logo levam
-  para lá. Hoje junta os encontros do dia (o mesmo fetch da agenda, `use-live-agenda.ts`) e uma
-  fila única de projetos, recados, aprovações e denúncias; cada item abre o próprio item
-  (`?abrir=` em Projetos e Recados, `?aba=` em Moderação).
-- **A lente das comunidades** (`platform-switcher.tsx`): Kids no amarelo do Zappy, Adultos no
-  verde-água; apagada nas telas globais ("Esta área mostra as duas comunidades."). O cabeçalho
-  (`AdminHeader`) mostra o selo da comunidade (`CommunityChip`: Comunidade dos Criadores, Comunidade
-  Sistema Zero ou "Kids e Adultos juntos"). Como fazer segue a lente.
+- **Todo mundo entra por Hoje** (`/admin/hoje`, melhoria do admin): o `/`, o `/admin`, o
+  `/admin/professor`, o login, o proxy e o logo levam para lá. Hoje (`hoje-client.tsx`) junta:
+  - o aviso de quem está fora e quem cobre;
+  - o que vence hoje ou amanhã com a pessoa, lido da Caixa (`/api/admin/caixa`);
+  - as filas da equipe com dono, já com ausência e cobertura;
+  - os encontros do dia (`components/admin/today-meetings.tsx`);
+  - como foi ontem, com Família e Kids juntos.
+
+  A fila de cada item mora na Caixa (`/admin/caixa`, `lib/caixa.ts`, `server/caixa.ts`). Cada item
+  abre onde se responde: `?abrir=` em Projetos e Recados, `?aba=` em Moderação, e o app do
+  Atendimento em outra aba.
+- **O filtro de público** (`community-chip.tsx`): fica ao lado do título.
+  - Cores: Kids no amarelo do Zappy, Família no verde-água.
+  - Aparece nas telas que seguem o filtro (`pathIsPlatformScoped`).
+  - Nas telas que mostram as duas comunidades, um selo neutro diz "Família e Kids juntos".
+  - A chave do topo da coluna saiu.
+  - Como fazer segue o filtro.
 - **Visual**: o chassi console continua a fonte dos três painéis; só o `globals.css` do admin
   veste a sala por cima (chão `#eef2fb`, menu `#121a30`, tokens `menu*`, `lens-*`, `sun`,
   `warning`), as letras da comunidade adulta (Atkinson Hyperlegible Next, Bricolage Grotesque nos

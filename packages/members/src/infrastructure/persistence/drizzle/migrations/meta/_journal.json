@@ -1646,6 +1646,34 @@
       "when": 1796322763949,
       "tag": "0234_activity_player",
       "breakpoints": true
+    },
+    {
+      "idx": 235,
+      "version": "7",
+      "when": 1796351989462,
+      "tag": "0235_editorial_pipeline",
+      "breakpoints": true
+    },
+    {
+      "idx": 236,
+      "version": "7",
+      "when": 1796353810474,
+      "tag": "0236_editorial_tracks",
+      "breakpoints": true
+    },
+    {
+      "idx": 237,
+      "version": "7",
+      "when": 1796355009403,
+      "tag": "0237_lesson_questions",
+      "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1796356122148,
+      "tag": "0238_lesson_material_downloads",
+      "breakpoints": true
     }
   ]
 }

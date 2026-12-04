@@ -6,6 +6,9 @@ import { GmailAccountService } from '../src/application/connection/gmail-account
 import { OAuthService } from '../src/application/connection/oauth.service'
 import { KbService } from '../src/application/kb/kb.service'
 import { SettingsService } from '../src/application/settings/settings.service'
+import { TeamService } from '../src/application/team/team.service'
+import { TeamHoursService } from '../src/application/team/team-hours.service'
+import { WeeklyReviewService } from '../src/application/team/weekly-review.service'
 import { CustomerTicketService } from '../src/application/tickets/customer-ticket.service'
 import { ReplyService } from '../src/application/tickets/reply.service'
 import { TicketService } from '../src/application/tickets/ticket.service'
@@ -31,6 +34,9 @@ import {
   InMemoryTicketRepository,
 } from './fakes/in-memory'
 import { FakeMessagingGateway } from './fakes/messaging'
+import { InMemoryTeamRepository } from './fakes/team'
+import { InMemoryTeamHoursRepository } from './fakes/team-hours'
+import { InMemoryWeeklyReviewRepository } from './fakes/weekly-review'
 
 export const INTERNAL_TOKEN = 'test-internal-token-1234'
 
@@ -56,6 +62,9 @@ export interface TestApp {
     connections: InMemoryConnectionRepository
     oauthStates: InMemoryOAuthStateRepository
     notificationOutbox: InMemoryPortalNotificationOutboxRepository
+    team: InMemoryTeamRepository
+    weekly: InMemoryWeeklyReviewRepository
+    hours: InMemoryTeamHoursRepository
   }
   provider: FakeGmailOAuthProvider
   gmailClient: FakeGmailClient
@@ -172,6 +181,9 @@ export function buildTestApp(
       })
     : null
 
+  const team = new InMemoryTeamRepository()
+  const weekly = new InMemoryWeeklyReviewRepository()
+  const hours = new InMemoryTeamHoursRepository()
   const app = createServer({
     env,
     logger: silentLogger,
@@ -211,11 +223,29 @@ export function buildTestApp(
       internalToken: INTERNAL_TOKEN,
       requireStaffEnabled: true,
     },
+    team: {
+      team: new TeamService(team, now, idGen),
+      weekly: new WeeklyReviewService(weekly, team, now, idGen),
+      hours: new TeamHoursService(hours, team, now),
+      internalToken: INTERNAL_TOKEN,
+      requireStaffEnabled: true,
+    },
   })
 
   return {
     app,
-    repos: { tickets, messages, kb, settings, connections, oauthStates, notificationOutbox },
+    repos: {
+      tickets,
+      messages,
+      kb,
+      settings,
+      connections,
+      oauthStates,
+      notificationOutbox,
+      team,
+      weekly,
+      hours,
+    },
     provider,
     gmailClient,
     secretBox,

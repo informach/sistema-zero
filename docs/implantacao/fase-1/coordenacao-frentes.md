@@ -1,3 +1,21 @@
+## 03/12 — Frente nova: melhoria do admin (direção)
+
+A direção abriu a frente de melhoria do admin, com plano aprovado em 03/12/2026. Documento da frente: [admin-melhoria](../admin-melhoria/README.md). Trabalho na worktree própria `D:/sz-admin-20261203`, destacada da `origin/staging` `22e046e19`. Publicação por lote na staging depois de fetch e rebase, sem force-push e sem tocar worktree de outra frente.
+
+Arquivos comuns que esta frente toca:
+- Core: subpaths novos e aditivos `team-operations` e `editorial`. No último lote, `professor` entra em `USER_ROLES` e nasce a lista `TEACHING_ROLES`; `TEAM_ROLES` não muda.
+- Gateway: só arquivos de rota novos em `src/infrastructure/config/`, importados numa linha.
+- Members: tabelas novas e composição das rotas novas.
+- Auth: rotas novas de leitura da família para a equipe (aditivas, sem alterar os contratos da P1-02).
+
+Ordinais assumidos a partir do journal remoto vigente, sempre conferidos de novo antes de gerar:
+- Helpdesk 0023 em diante;
+- Members 0235 em diante;
+- Auth 0052;
+- Payments 0036.
+
+Se outra frente publicar antes no mesmo número, esta frente gera o seguinte pelo gerador oficial. Nenhuma migration publicada é editada. Esta frente não altera o aceite de nenhuma etapa P1.
+
 ## 03/12 — Repasse para outra máquina e mudança da base comercial
 
 A direção autorizou integrar o WIP desta frente na staging e enviar ao remoto para continuidade em outra máquina, sem promoção a produção. Proposta vigente:docs/propostas/sistema-zero-familia-2026-12-03/index.html. Ler repasse-2026-12-03/LEIA-PRIMEIRO.md antes de retomar. Etapas continuam abertas; testes parciais não aprovam o conjunto. Preservados manifestos antes locais em .tmp. Fonte comercial nova substitui preços/composição/retirada do adulto do plano antigo; arquitetura e regras técnicas compatíveis permanecem, conforme decisões técnicas preservadas.

@@ -369,8 +369,15 @@
     {
       "idx": 52,
       "version": "7",
-      "when": 1796345252594,
-      "tag": "0052_zippy_invisible_woman",
+      "when": 1796362675701,
+      "tag": "0052_professor_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796371647132,
+      "tag": "0053_special_scrambler",
       "breakpoints": true
     }
   ]

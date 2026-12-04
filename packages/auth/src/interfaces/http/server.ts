@@ -73,6 +73,7 @@ import type { RegisterService } from '../../application/register/register.servic
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
+import type { FamilyDirectoryReader } from '../../domain/ports/family-directory.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { TokenIssuer } from '../../domain/ports/token-issuer.port'
 import type { UserRepository } from '../../domain/ports/user-repository.port'
@@ -82,6 +83,7 @@ import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
+import { adminFamiliesRoutes } from './routes/admin-families.routes'
 import { adultRemovalAdminRoutes } from './routes/adult-removal-admin.routes'
 import { adultRemovalCaseRoutes } from './routes/adult-removal-case.routes'
 import { adultRemovalOperationRoutes } from './routes/adult-removal-operation.routes'
@@ -162,6 +164,8 @@ export interface HttpDeps {
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
   staffRecipientDirectory?: ReadStaffRecipientDirectoryService
+  /** Leitura da família para a equipe (busca e ficha no admin). */
+  familyDirectory?: FamilyDirectoryReader
   conversationDeliveryLifecycle?: ReadConversationDeliveryLifecycleService
   learningEventDeliveryLifecycle?: ReadLearningEventDeliveryLifecycleService
   pensaParticipantFacts?: ReadPensaParticipantFactsService
@@ -520,6 +524,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       conversationDeliveryLifecycleRoutes({
         service: deps.conversationDeliveryLifecycle,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.familyDirectory)
+    app.use(
+      adminFamiliesRoutes({
+        reader: deps.familyDirectory,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

@@ -60,7 +60,14 @@ import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../../domain/institution-link
 // schema `auth` (isolamento por `pgSchema`). Todo o DDL gerado fica em `auth.*`.
 export const auth = pgSchema('auth')
 
-export const userRoleEnum = auth.enum('user_role', ['superadmin', 'admin', 'staff', 'customer'])
+// O valor `professor` entrou na melhoria do admin (Lote 16); a lista segue a de `USER_ROLES`.
+export const userRoleEnum = auth.enum('user_role', [
+  'superadmin',
+  'admin',
+  'staff',
+  'professor',
+  'customer',
+])
 export const userStatusEnum = auth.enum('user_status', [
   'active',
   'pending',

@@ -20,6 +20,7 @@ import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
 import { refreshProfessorCounts } from '@/components/admin/professor-counts-store'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
+import { ComunidadeTabs } from '@/components/admin/section-tabs'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { formatDate } from '@/lib/format'
@@ -688,6 +689,7 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
         title="Moderação"
         description="As publicações que esperam aprovação e as denúncias da comunidade. Cada ação pede confirmação antes de valer."
       />
+      <ComunidadeTabs />
       {!canWrite ? <ReadOnlyNotice /> : null}
 
       <Field label="Espaço" htmlFor="mod-space">

@@ -1121,7 +1121,7 @@ por conveniência, mas prefira o subpath. Os subpaths são declarados no campo `
 
 | Subpath | O que mora | Arquivos |
 |---|---|---|
-| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor…) NÃO entra: mora no vínculo | `index` |
+| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `TEACHING_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`, `isTeachingRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor de escola…) NÃO entra: mora no vínculo. O `professor` de `USER_ROLES` é outro: quem faz o conteúdo do Sistema Zero (melhoria do admin, Lote 16), fora de `TEAM_ROLES`; `TEACHING_ROLES` = equipe + professor, usado só nas rotas de conteúdo que a borda libera, e o Members o restringe aos cursos em que é autor ou revisor | `index` |
 | `/security` | HMAC de borda, hash, comparação constante, IP do request, rate limiter | `hmac` · `hash` · `safe-equal` · `ip` · `rate-limiter` |
 | `/logging` | logger estruturado + serialização segura de erro (redige segredos) | `logger` · `serialize-error` |
 | `/errors` | hierarquia de erros de domínio compartilhada (base do `shared/errors` dos serviços) | `domain-errors` |

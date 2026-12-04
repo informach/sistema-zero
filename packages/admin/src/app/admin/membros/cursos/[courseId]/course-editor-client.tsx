@@ -40,6 +40,7 @@ import { ModuleAnimationUploader } from '@/components/media/module-animation-upl
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { isLiveCourse } from '@/lib/course-modality'
+import type { CourseTab } from '@/lib/course-tabs'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { slugify } from '@/lib/slug'
 import {
@@ -50,9 +51,9 @@ import {
 import type { CourseTreeView, LessonView, ModuleView } from '@/lib/types'
 import { CourseFormDialog } from '../course-form-dialog'
 import { CourseBenefitsPanel } from './course-benefits-panel'
+import { CourseHealthPanel } from './course-health-panel'
+import { CourseSkillsPanel } from './course-skills-panel'
 import { CourseSubmissionsPanel } from './course-submissions-client'
-
-type CourseTab = 'estrutura' | 'projetos' | 'beneficios'
 
 type Tree = CourseTreeView
 type TreeModule = Tree['modules'][number]
@@ -60,16 +61,21 @@ type TreeModule = Tree['modules'][number]
 export function CourseEditorClient({
   courseId,
   currentRole,
+  initialTab = 'estrutura',
 }: {
   courseId: string
   currentRole: string
+  /** A aba aberta ao chegar (`?aba=saude` abre direto a Saúde do curso). */
+  initialTab?: CourseTab
 }) {
   const canWrite = currentRole === 'superadmin' || currentRole === 'admin'
 
   // Aba do curso: "Estrutura" (árvore de módulos/aulas) × "Entregas" (entregas do
   // Estúdio de todas as aulas, centralizadas). Estado local — a sub-rota de aula
   // vive fora deste componente, então não dá p/ usar layout com abas por rota.
-  const [tab, setTab] = useState<CourseTab>('estrutura')
+  const [tab, setTab] = useState<CourseTab>(
+    initialTab === 'beneficios' && !canWrite ? 'estrutura' : initialTab,
+  )
 
   const [tree, setTree] = useState<Tree | null>(null)
   const [loading, setLoading] = useState(true)
@@ -370,6 +376,9 @@ export function CourseEditorClient({
             [
               ['estrutura', 'Estrutura'],
               ['projetos', 'Projetos'],
+              // Lote 11 da melhoria do admin: as habilidades e a saúde do curso, sem sair dele.
+              ['habilidades', 'Habilidades'],
+              ['saude', 'Saúde'],
               ...(canWrite ? [['beneficios', 'Benefícios'] as const] : []),
             ] as const
           ).map(([key, label]) => (
@@ -391,7 +400,21 @@ export function CourseEditorClient({
         </div>
       )}
 
-      {notFound ? null : tab === 'beneficios' ? (
+      {notFound ? null : tab === 'saude' ? (
+        <CourseHealthPanel courseId={courseId} />
+      ) : tab === 'habilidades' ? (
+        loading ? (
+          <Card className="py-10 text-center text-muted-foreground">
+            <Spinner className="mx-auto" />
+          </Card>
+        ) : tree ? (
+          <CourseSkillsPanel courseId={courseId} audience={tree.audience} />
+        ) : (
+          <Card>
+            <LoadError what="o curso" onRetry={() => void load()} />
+          </Card>
+        )
+      ) : tab === 'beneficios' ? (
         tree ? (
           <CourseBenefitsPanel courseSlug={tree.slug} audience={tree.audience} />
         ) : null

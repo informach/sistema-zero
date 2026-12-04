@@ -15,6 +15,7 @@ import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
+import { JornadaTabs } from '@/components/admin/section-tabs'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -116,6 +117,7 @@ function DesafioForPlatform({ platform }: { platform: 'kids' | 'adult' }) {
         title="Desafio do mês"
         description="Todo mês tem um tema. Se ninguém escolher, o sorteio escolhe sozinho. Escolha quando quiser dirigir a game jam."
       />
+      <JornadaTabs />
 
       {!months || !themes ? (
         loadFailed ? (

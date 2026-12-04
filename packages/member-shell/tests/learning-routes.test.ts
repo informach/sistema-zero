@@ -353,4 +353,20 @@ describe('learning BFF boundary', () => {
         .status,
     ).toBe(400)
   })
+
+  test('a pergunta leva o minuto do vídeo (Lote 10), inteiro e dentro de um dia', async () => {
+    const { routes, calls } = setup()
+    const ask = (videoSecond: unknown) =>
+      routes.learningHelp.POST(
+        request({ sectionId: lessonId, body: 'No minuto 3 some.', videoSecond }),
+        context,
+      )
+    expect((await ask(185)).status).toBe(200)
+    expect(calls.at(-1)?.opts.body).toEqual({
+      sectionId: lessonId,
+      body: 'No minuto 3 some.',
+      videoSecond: 185,
+    })
+    for (const bad of [-1, 3.5, 86_401, '185']) expect((await ask(bad)).status).toBe(400)
+  })
 })

@@ -1071,12 +1071,16 @@ export async function createApplication(env: Env): Promise<Application> {
   )
 
   const resolveAttachment = new GetAttachmentDownloadService(checkAccess, courses, progress)
+  // Saúde do curso (melhoria do admin, Lote 11): quem baixou cada material e a leitura por aula.
+  const courseHealth = new DrizzleCourseHealthRepository(db)
   const recordMaterialDownload = new RecordMaterialDownloadService(
     resolveAttachment,
     courses,
     learningRepository,
     sectionProgression,
     clock,
+    courseHealth,
+    logger,
   )
   const resolveEbook = new GetEbookDownloadService(checkAccess, courses, progress, sectionGate)
   liveRewardsImpl = new LiveRewardsService(awardGamification)
@@ -1286,12 +1290,21 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   const revoke = new RevokeEntitlementService({ entitlements, clock, logger })
 
+  // Publicação (melhoria do admin, Lote 8): a esteira também é a trava que os editores consultam.
+  const editorial = new EditorialService(new DrizzleEditorialRepository(db), {
+    clock,
+    logger,
+    targets: new DrizzleEditorialTargetStatus(db),
+  })
   // Autoria de conteúdo (painel)
-  const courseAdmin = new CourseAdminService(content, courses, async () =>
-    Boolean((await kidsJourneyConfiguration.policy()).policy.curriculum),
+  const courseAdmin = new CourseAdminService(
+    content,
+    courses,
+    async () => Boolean((await kidsJourneyConfiguration.policy()).policy.curriculum),
+    editorial,
   )
   const moduleAdmin = new ModuleAdminService(content, courses)
-  const lessonAdmin = new LessonAdminService(content, courses, learning)
+  const lessonAdmin = new LessonAdminService(content, courses, learning, editorial)
 
   // Gestão admin (painel)
   const listMembers = new ListMembersService(entitlements, clock)
@@ -1345,6 +1358,7 @@ export async function createApplication(env: Env): Promise<Application> {
     db,
     parsePublishedLessonBlock,
     studioAuthoringPolicy,
+    editorial,
   )
   const authorizeAuthoringRuntime = new AuthorizeAuthoringRuntimeService(
     studioDrafts,
@@ -1512,7 +1526,13 @@ export async function createApplication(env: Env): Promise<Application> {
     journey: kidsJourneyQuery,
   })
   // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
-  const activityLibrary = createActivityLibrary({ db, env, clock, access: accessRights.learner })
+  const activityLibrary = createActivityLibrary({
+    db,
+    env,
+    clock,
+    access: accessRights.learner,
+    editorial,
+  })
   // P1-14: ajuda, recados e roteamento (módulo próprio; ver support-routing.composition.ts).
   const supportRouting = createSupportRouting({
     db,
@@ -1589,6 +1609,25 @@ export async function createApplication(env: Env): Promise<Application> {
     ...commerceFulfillmentHttpDeps({ db, clock, env }),
     ...scholarships.httpDeps,
     ...supportRouting.httpDeps,
+    editorial: {
+      editorial,
+      tracks: new EditorialTrackService(new DrizzleEditorialTrackRepository(db), clock),
+      scope: new TeachingScope(new DrizzleTeachingCourses(db)),
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
+    lessonQuestions: {
+      health: new CourseHealthService(courseHealth, clock),
+      indicators: new LearningIndicatorsService(new DrizzleLearningIndicatorsRepository(db), clock),
+      questions: new LessonQuestionService(
+        new DrizzleLessonQuestionRepository(db, clock),
+        editorial,
+        { clock, logger },
+      ),
+      scope: new TeachingScope(new DrizzleTeachingCourses(db)),
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
     ...learningHistory.httpDeps,
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
@@ -2180,6 +2219,12 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { CourseHealthService } from './application/editorial/course-health.service'
+import { EditorialService } from './application/editorial/editorial.service'
+import { EditorialTrackService } from './application/editorial/editorial-track.service'
+import { LearningIndicatorsService } from './application/editorial/learning-indicators.service'
+import { LessonQuestionService } from './application/editorial/lesson-question.service'
+import { TeachingScope } from './application/editorial/teaching-scope'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
@@ -2198,12 +2243,21 @@ import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructur
 import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
+import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'
+import {
+  DrizzleEditorialRepository,
+  DrizzleEditorialTargetStatus,
+} from './infrastructure/persistence/drizzle/editorial.repository'
+import { DrizzleEditorialTrackRepository } from './infrastructure/persistence/drizzle/editorial-track.repository'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
+import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'
 import { DrizzleLearningPreferencesRepository } from './infrastructure/persistence/drizzle/learning-preferences.repository'
 import { DrizzleLearningSectionFactsReader } from './infrastructure/persistence/drizzle/learning-section-facts.reader'
 import { DrizzleLearningSectionProgressRepository } from './infrastructure/persistence/drizzle/learning-section-progress.repository'
+import { DrizzleLessonQuestionRepository } from './infrastructure/persistence/drizzle/lesson-question.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
+import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
 import { createLearningCourseExecution } from './learning-course-execution.composition'

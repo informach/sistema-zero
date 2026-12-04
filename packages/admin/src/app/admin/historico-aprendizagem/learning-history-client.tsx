@@ -24,6 +24,7 @@ import { Textarea } from '@sistemazero/ui/textarea'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { LoadError } from '@/components/admin/empty-state'
+import { TransicaoTabs } from '@/components/admin/section-tabs'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import {
   decisionCommands,
@@ -210,6 +211,7 @@ export function LearningHistoryClient() {
         description="Quem é dono de cada aula antiga: um adulto ou uma criança."
         community={false}
       />
+      <TransicaoTabs />
 
       <Card className="space-y-3 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
