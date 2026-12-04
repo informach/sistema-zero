@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+Rota `hub-showcase-family` (`GET /hub/showcase/family`, JWT de conta ativa, `hubInternalTransforms`,
+60/min por principal). O Hub só aceita o portador regular. Defesa em profundidade no
+`kids-access-policy.ts`: token Kids (aluno OU responsável Kids) nunca alcança esse caminho (em
+qualquer caixa e método). Testes: `kids-access-policy.test.ts` e `arquipelago-config.test.ts`.
+
 ## Minha lista (proposta Família 1.8, 04/12/2026)
 
 Ao lado da classificação: `members-courses-saved-list` (`GET /members/courses/saved`, 300/min) e

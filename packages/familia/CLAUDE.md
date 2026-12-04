@@ -7,6 +7,24 @@ raiz, no escopo Família. Os críticos parentais que vieram do Kids continuam ex
 atuais. O CI confere os dois apps; atualizar o registro ao mover módulos e preservar seus testes.
 O grafo não é cobertura de linhas nem prova de integração com Auth.
 
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+Tela: `telas/mural.jpg`. `/criar/mural?aba=familia` (`readMuralAudience`): a página troca os filtros
+e o `SpaceViewClient` pela leitura `shell.hub.familyShowcaseReadonly()` (Hub → roster do Auth a cada
+leitura; ver os CLAUDE.md de hub e auth). O `MuralAudienceSwitch` ("De adultos | Da minha família",
+links com `aria-current`, pílula `--menu-ativo`) aparece nas duas abas.
+- **Regras puras** em `lib/family-showcase.ts`: `readFamilyShowcase` (200 no contrato = lista; 403 =
+  "Esta aba é só dos adultos da família."; o resto = "Não consegui carregar agora."), legenda
+  ("Mariana · seu projeto" ou "Theo · publicado em 3 de dez.", dia civil de São Paulo, ano só fora do
+  corrente), destino (adulto → `/jogar/<id>` do Família; criança → `/jogar/<id>` do Kids em outra
+  aba; sem `KIDS_COMMUNITY_URL` o cartão da criança fica sem link) e o recado do cadeado com os
+  apelidos das crianças listadas ("Criador(a)" fica de fora).
+- **Componente** `components/familia/criar/family-showcase.tsx` (sem hooks): cartões com capa ou
+  degradê estável por jogo, selo Adulto/Criança e o recado amarelo (`--aviso-tint`).
+- A aba não amplia nada: os jogos já estão publicados nos Murais; ela só os reúne para os adultos.
+- Testes: `tests/family-showcase.test.ts` e `tests/family-showcase-browser.mjs` (fixture
+  `tests/fixtures/family-showcase-browser.tsx`; estados, links, 1280 e 390 px).
+
 ## O pacote mudou de nome (03/12/2026)
 
 Este é o antigo `packages/community` (`@sistemazero/community`), agora o app do **Sistema Zero

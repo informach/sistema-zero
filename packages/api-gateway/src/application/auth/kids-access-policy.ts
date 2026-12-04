@@ -108,6 +108,9 @@ export function kidsMayAccess(
   // Lote 17: a moderação do mural da instituição (`/hub/institution/:id/...`) é de quem trabalha
   // nela, nunca da criança; o prefixo `/hub/` logo abaixo a liberaria.
   if (/^\/hub\/institution(\/|$)/i.test(pathname)) return false
+  // Mural "Da minha família" (proposta Família): só os adultos da família, pela sessão regular
+  // do app Família. A criança nunca lê os jogos dos irmãos por ele (o Hub também recusa).
+  if (pathname.toLowerCase() === '/hub/showcase/family') return false
   return (
     pathname.startsWith('/members/') ||
     pathname.startsWith('/hub/') ||
