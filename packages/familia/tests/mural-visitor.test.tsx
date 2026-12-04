@@ -27,7 +27,7 @@ const thread = {
   createdAt: '2026-10-20T12:00:00.000Z',
 } as unknown as HubThreadView
 
-const render = (canInteract: boolean) =>
+const render = (canInteract: boolean, attachmentsAllowed = true) =>
   renderToStaticMarkup(
     <ThreadDetail
       thread={thread}
@@ -49,10 +49,18 @@ const render = (canInteract: boolean) =>
       onReport={() => {}}
       authorLabel={() => 'Ana'}
       canInteract={canInteract}
+      attachmentsAllowed={attachmentsAllowed}
     />,
   )
 
 describe('conversa do Mural para o visitante', () => {
+  test('comunidade parental preserva a conversa e retira o envio de arquivos', () => {
+    const html = render(true, false)
+    expect(html).toContain('Escreva um comentário')
+    expect(html).toContain('Compartilhe texto e links internos, sem anexos.')
+    expect(html).not.toContain('Anexar arquivo')
+    expect(render(true)).toContain('Anexar arquivo')
+  })
   test('sem interação: nada de comentar ou reagir, e o recado leva à continuidade', () => {
     const html = render(false)
     expect(html).not.toContain('Escreva um comentário')

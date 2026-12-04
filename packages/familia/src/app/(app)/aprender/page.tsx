@@ -25,15 +25,24 @@ export default async function CatalogPage() {
   if (collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const myCourses = requireStudyCourses(collection.body)
-  const [catalog, savedRead] = await Promise.all([listCatalog(), listSavedCoursesReadonly()])
+  const [catalog, savedRead] = await Promise.all([
+    listCatalog().catch(() => null),
+    listSavedCoursesReadonly().catch(() => null),
+  ])
   const progressBySlug: Record<string, CourseProgress> = Object.fromEntries(
     myCourses.map((course) => [course.courseSlug, course.progress]),
   )
-  const courses: LearnCourse[] = (catalog.status === 200 ? (catalog.body?.courses ?? []) : []).map(
-    (course) => ({ ...course, progress: progressBySlug[course.courseSlug] ?? null }),
+  const catalogAvailable = catalog?.status === 200 && catalog.body !== null
+  const courses: LearnCourse[] = (catalogAvailable ? (catalog.body?.courses ?? []) : []).map(
+    (course) => ({
+      ...course,
+      progress: progressBySlug[course.courseSlug] ?? null,
+      continueLessonId:
+        myCourses.find((mine) => mine.courseId === course.courseId)?.continueLessonId ?? null,
+    }),
   )
   const saved: SavedCourseRef[] | null =
-    savedRead.status === 200 && savedRead.body ? [...savedRead.body.courses] : null
+    savedRead?.status === 200 && savedRead.body ? [...savedRead.body.courses] : null
 
   return (
     <>
@@ -47,7 +56,17 @@ export default async function CatalogPage() {
         }
       />
       <PageBody>
-        {courses.length === 0 ? (
+        {!catalogAvailable ? (
+          <section
+            role="status"
+            className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center"
+          >
+            <p className="text-muted-foreground">Catálogo indisponível agora.</p>
+            <a href="/aprender" className="sz-btn-outline">
+              Tentar novamente
+            </a>
+          </section>
+        ) : courses.length === 0 ? (
           <section className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
             <BookOpen className="size-9 text-muted-foreground" aria-hidden />
             <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>

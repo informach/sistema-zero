@@ -71,6 +71,20 @@ describe('as prateleiras', () => {
     ).toEqual([b, a])
   })
 
+  test('primeira aula acessada sem conclusão já permite continuar, sem inventar acesso ou conclusão', () => {
+    const firstLesson = course({ progress: progress(0), continueLessonId: 'first-lesson' })
+    const locked = course({
+      progress: progress(0),
+      continueLessonId: 'first-lesson',
+      hasAccess: false,
+    })
+    expect(continueWatching([course({ progress: progress(0) }), firstLesson, locked])).toEqual([
+      firstLesson,
+    ])
+    expect(shelfCourseState(firstLesson)).toBe('progress')
+    expect(firstLesson.progress?.completedLessons).toBe(0)
+  })
+
   test('estado do cartão: cadeado, trava da Jornada, concluído, em andamento, começar', () => {
     expect(shelfCourseState(course({ hasAccess: false }))).toBe('locked')
     expect(

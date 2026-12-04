@@ -6,16 +6,16 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | ID | Prioridade | Achado | Estado |
 | --- | --- | --- | --- |
 | FAM-00 | P1 | Hooks internos do Auth interceptam healthcheck público | Correção isolada integrada na branch de revisão; aguarda CI/deploy |
-| FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Corrigido na revisão; provas focais HTTP/BFF verdes; SQL e CI pendentes |
+| FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Corrigido; provas HTTP/BFF e SQL verdes; CI pendente |
 | FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Em reprodução |
 | FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Em reprodução |
 | FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Em reprodução |
 | FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Em reprodução |
-| FAM-06 | P2 | Comunidade parental permite anexos livres | Em reprodução |
-| FAM-07 | P2 | Cursos parentais Kids/parents não são projetados no Família | Em confirmação da entrega e consumidores |
-| FAM-08 | P2 | Falha do catálogo é exibida como ausência de cursos publicados | Em reprodução |
-| FAM-09 | P2 | Retomada ignora primeira aula iniciada sem conclusão | Em reprodução |
-| FAM-10 | P2 | Cartão semanal converte falha de leitura em zero ou ausência de limite | Em reprodução |
+| FAM-06 | P2 | Comunidade parental permite anexos livres | Corrigido; servidor e apresentação qualificados localmente |
+| FAM-07 | Gate | Cursos parentais Kids/parents ainda não aparecem no Aprender | Etapa 3 explicitamente pendente; ponte anterior preservada, sem regressão confirmada |
+| FAM-08 | P2 | Falha do catálogo é exibida como ausência de cursos publicados | Corrigido; página SSR real distingue falha, exceção e vazio |
+| FAM-09 | P2 | Retomada ignora primeira aula iniciada sem conclusão | Corrigido; fatos da retomada conservados no catálogo e Início |
+| FAM-10 | P2 | Cartão semanal converte falha de leitura em zero ou ausência de limite | Corrigido; falhas e ausência explícita de limite diferenciadas |
 | FAM-11 | P1 | Aceitação de duas bases pode atravessar a entrega concorrente | Em reprodução |
 | FAM-12 | P2 | Anual familiar perde a origem factual do bônus | Em reprodução |
 | FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Em reprodução |
@@ -61,7 +61,43 @@ Provas locais verdes: Hub 12 testes/56 verificações; Members 27/135 (rotas rea
 ports simulados, transporte do Auth, moderação e falha); member-shell 25/58; Família
 5/15 (renderização das preferências e regressão de créditos). Esses resultados não são
 teste entre serviços implantados. O teste SQL foi atualizado para exigir a projeção
-exata `{userId}`; sua execução e os tipos globais ainda precisam ser qualificados.
+exata `{userId}`; passou em PostgreSQL real descartável (2 testes/9 verificações,
+migrations oficiais e limpeza do banco próprio). Os tipos globais seguem pendentes do CI.
+
+## FAM-06 — anexos livres na comunidade parental
+
+A reprodução HTTP enviou arquivo ao `clube-dos-criadores-adulto` e recebeu 201. O servidor
+agora recusa anexos em novos tópicos e respostas nesse espaço canônico, inclusive de equipe;
+texto continua funcionando. Não altera anexos de outros espaços nem os arquivos dos jogos
+do Mural. A tela esconde os dois uploaders e informa a regra. Hub: 8 testes/32 verificações,
+incluindo posse, acesso, moderação e anexos dos demais espaços. A renderização da conversa
+confirma que o comentário permanece e o uploader só desaparece na comunidade parental.
+
+## FAM-07 — migração de cursos parentais ainda não entregue
+
+Triagem adicional encontrou a delimitação explícita nos consumidores e no plano: trazer os
+cursos físicos `Kids/parents` ao Aprender é da Etapa 3. `ParentCoursesCard` conserva o acesso
+pelo endereço canônico `/kids/pais/cursos`; a ponte, os detalhes e as aulas Kids continuam
+presentes. O teste da página real de Minha família confirma o link, inclusive sem filhos.
+Portanto, não converter cursos nem alterar audiências nesta revisão como se fosse regressão
+comprovada. **A proposta completa continua sem aceite nesse requisito** até a entrega da
+Etapa 3 e sua prova de catálogo, detalhe, aula, materiais, retomada, lista e certificado.
+
+## FAM-08, FAM-09 e FAM-10 — informação fiel nas páginas da família
+
+REDs confirmaram: catálogo 503 aparecia vazio; erro de transporte escapava sem estado de
+recuperação; primeira aula acessada com zero conclusões ficava fora de Continue assistindo;
+falha de estatísticas virava ausência de prática e falha/ausência de controles virava ausência
+de limite. A tela distingue falha de zero confirmado e só afirma ausência de limite quando o
+contrato traz `dailyLimitMinutes: null`. O uso disponível continua visível quando o limite falha.
+Trocar o filho reinicia os estados de leitura, sem reutilizar seu limite anterior.
+
+O catálogo conserva `continueLessonId` factual de Meus cursos (o produtor usa `lastAccess`,
+não a primeira aula por suposição), sem alterar conclusão, licença ou trava pedagógica.
+Indisponibilidade do catálogo tem aviso e nova tentativa; vazio confirmado mantém seu estado.
+Provas locais: Família 22 testes/81 verificações em seis arquivos; o cenário isolado executa
+mais quatro casos internos da página SSR real sobre transporte simulado. O navegador de
+Início foi atualizado para a leitura parcial; sua execução completa permanece para o CI.
 
 ## Funcionalidades parciais e gates, separados dos defeitos
 
