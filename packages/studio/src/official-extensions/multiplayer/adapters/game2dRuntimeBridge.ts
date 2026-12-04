@@ -83,7 +83,7 @@ export interface Game2dBridgeOptions {
   /** Indexada pela chave `kind` do catálogo (ordem de `rules.entities`). */
   readonly appearance: readonly Game2dReplicaAppearance[]
   readonly descriptor: AdapterPresentationDescriptor
-  readonly controls: SimulatorControls
+  readonly controls: Pick<SimulatorControls, 'movement' | 'buttons'>
 }
 
 /** O lado do anfitrião: a prévia/harness para, limpa ou descarta a execução. */
