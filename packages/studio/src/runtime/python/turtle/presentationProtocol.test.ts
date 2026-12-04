@@ -19,6 +19,12 @@ const sprite = {
   ring: null,
   label: 'Jogador 1',
 }
+/** Uma lista com buracos (o `postMessage` preserva listas esparsas). */
+const holed = (length: number, last: unknown) => {
+  const list: unknown[] = new Array(length)
+  list[length - 1] = last
+  return list
+}
 const batch = (operations: unknown[], extra: Record<string, unknown> = {}) => ({
   version: 1,
   layer: 3,
@@ -72,6 +78,12 @@ describe('lote da camada da partida no Turtle', () => {
       batch(Array.from({ length: TURTLE_PRESENTATION_LIMITS.operations + 1 }, () => sprite)),
     ],
     ['JSON ilegível', '{"version":'],
+    ['lista de operações com buraco', batch(holed(2, sprite))],
+    [
+      'linha com buraco',
+      batch([{ op: 'stroke', id: 2, color: '#000000', width: 1, points: holed(2, [0, 0]) }]),
+    ],
+    ['placar com buraco', batch([{ op: 'hud', lines: holed(2, 'a') }])],
   ]
   for (const [name, raw] of invalid)
     test(`recusa ${name}`, () => {

@@ -50,8 +50,11 @@ export interface TurtleHostPresentation {
   draw(ctx: CanvasRenderingContext2D): void
   /** Desenha o placar e o aviso no espaço da tela. */
   drawOverlay(ctx: CanvasRenderingContext2D, width: number, height: number): void
-  /** Uma tecla do canvas; só sai para o anfitrião com uma camada viva e sem repetição. */
-  key(key: string, down: boolean, repeat: boolean): void
+  /**
+   * Uma tecla do canvas; só sai para o anfitrião com uma camada viva e sem repetição. `code` é a
+   * tecla física: a soltura sai com o mesmo nome da pressão, mesmo que o Shift mude o `key`.
+   */
+  key(code: string, key: string, down: boolean, repeat: boolean): void
   /** Solta as teclas presas (perda de foco). */
   release(): void
   subscribeKeys(listener: TurtleHostKeyListener): () => void
@@ -82,7 +85,8 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
   let notice: string | null = null
   let view: View = { zoom: 1, x: 0, y: 0 }
   const listeners = new Set<TurtleHostKeyListener>()
-  const held = new Set<string>()
+  /** Tecla física → o nome com que a pressão saiu. */
+  const held = new Map<string, string>()
 
   function emit(key: string, down: boolean) {
     for (const listener of [...listeners]) {
@@ -268,17 +272,22 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
         ctx.restore()
       }
     },
-    key(key, down, repeat) {
-      if (disposed || !layer || repeat) return
+    key(code, key, down, repeat) {
+      if (disposed || repeat) return
       if (down) {
-        if (held.has(key) || held.size >= HELD_KEYS) return
-        held.add(key)
-      } else if (!held.delete(key)) return
-      emit(key, down)
+        if (!layer || held.has(code) || held.size >= HELD_KEYS) return
+        held.set(code, key)
+        emit(key, true)
+        return
+      }
+      const pressed = held.get(code)
+      if (pressed === undefined) return
+      held.delete(code)
+      emit(pressed, false)
     },
     release() {
       if (disposed) return
-      const pressed = [...held]
+      const pressed = [...held.values()]
       held.clear()
       for (const key of pressed) emit(key, false)
     },

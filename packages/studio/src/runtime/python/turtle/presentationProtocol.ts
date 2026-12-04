@@ -95,6 +95,13 @@ function fail(message: string): never {
   throw new TurtlePresentationError(message)
 }
 
+/** Lê cada posição pelo índice: um buraco de lista esparsa chega como `undefined` e é recusado. */
+function each<T>(list: readonly unknown[], read: (value: unknown) => T): T[] {
+  const result: T[] = []
+  for (let index = 0; index < list.length; index++) result.push(read(list[index]))
+  return result
+}
+
 function keys(value: Record<string, unknown>, allowed: readonly string[]) {
   for (const key of Object.keys(value))
     if (!allowed.includes(key)) fail(`Campo desconhecido na apresentação: ${key.slice(0, 40)}.`)
@@ -188,7 +195,7 @@ function operation(raw: unknown): TurtlePresentationOperation {
         raw.points.length > TURTLE_PRESENTATION_LIMITS.strokePoints
       )
         fail('Linha de apresentação inválida.')
-      const points = raw.points.map((point): TurtlePresentationPoint => {
+      const points = each(raw.points, (point): TurtlePresentationPoint => {
         if (!Array.isArray(point) || point.length !== 2) fail('Ponto de apresentação inválido.')
         return [coordinate(point[0]), coordinate(point[1])]
       })
@@ -206,7 +213,7 @@ function operation(raw: unknown): TurtlePresentationOperation {
         fail('Placar de apresentação inválido.')
       return {
         op: 'hud',
-        lines: raw.lines.map((line) => text(line, TURTLE_PRESENTATION_LIMITS.hudChars)),
+        lines: each(raw.lines, (line) => text(line, TURTLE_PRESENTATION_LIMITS.hudChars)),
       }
     }
     case 'notice':
@@ -256,7 +263,7 @@ export function readTurtlePresentationBatch(raw: unknown): TurtlePresentationBat
   return {
     version: TURTLE_PRESENTATION_VERSION,
     layer: id(value.layer),
-    operations: value.operations.map(operation),
+    operations: each(value.operations, operation),
   }
 }
 
