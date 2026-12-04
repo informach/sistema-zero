@@ -32,3 +32,5 @@ Revisão local do contrato, dos consumidores e do diff: sem supressões de tipos
 O rig legado de Hub avisa que não contém a composição de consentimentos parentais. Seus seis casos provam compatibilidade, não o aceite de guarda e admissão no novo Família. A persistência nativa, os recibos duráveis, as cotas por sujeito, as fontes atuais e o corte dos consumidores continuam necessários antes de habilitar o escritor v2.
 
 O CI global `47230019373` executa o SHA anterior `bf03b101f`; seus quatro grupos de tipos passaram e o restante seguia em andamento durante este lote. Esse resultado não é apresentado como aprovação global dos bytes novos.
+
+Conferência posterior do próprio commit `68b2017df`: os quatro grupos do workflow `47233884723` passaram, incluindo os tipos globais de Members, Core e interfaces. O CI integral da composição continua sendo uma barreira separada.
