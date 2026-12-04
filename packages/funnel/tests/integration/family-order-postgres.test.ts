@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import {
   type CourseCreditReceipt,
   CourseCreditReserveCommandSchema,
+  FamilyPricingQuoteSchema,
   familyQuoteLibraryScope,
 } from '@sistemazero/core/family-commerce'
 import { eq, inArray, sql } from 'drizzle-orm'
@@ -116,9 +117,19 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const store = createFamilyOrderStore(db)
     const logs: string[] = []
     let quote = familyQuote(items)
+    const quotes = new Map([[quote.snapshot.id, quote]])
+    const storedQuote = (id: string) => {
+      const found = quotes.get(id)
+      if (!found) throw new Error('Cotação de teste ausente.')
+      return found
+    }
+    const catalog = {
+      scope: async (id: string) => familyQuoteLibraryScope(storedQuote(id)),
+      claim: async (id: string) => storedQuote(id),
+    }
     const service = createFamilyOrderService({
       store,
-      catalog: { scope: async () => familyQuoteLibraryScope(quote), claim: async () => quote },
+      catalog,
       family: stages.family,
       libraries: stages.libraries,
       workshops: stages.workshops,
@@ -146,6 +157,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     return {
       service,
       store,
+      catalog,
       stages,
       payments,
       credits,
@@ -169,8 +181,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       create: (extra: Partial<CreateFamilyOrderInput> = {}) => service.create(input(extra)),
       status: (orderId: string) => service.status(accountId, orderId),
       /** Cotação nova, para uma segunda compra da mesma família. */
-      requote: (next: Parameters<typeof familyQuote>[0]) => {
-        quote = familyQuote(next)
+      requote: (
+        next: Parameters<typeof familyQuote>[0],
+        revise?: (value: ReturnType<typeof familyQuote>) => ReturnType<typeof familyQuote>,
+      ) => {
+        const nextQuote = familyQuote(next)
+        quote = revise ? revise(nextQuote) : nextQuote
+        quotes.set(quote.snapshot.id, quote)
+        return quote
       },
       attention: async () => (await service.attention()).orders.map((item) => item.orderId),
       /** Entrega pelo webhook real; sem `deliveryId`, cada chamada é uma reentrega diferente. */
@@ -225,6 +243,170 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await tx.delete(familyOrders).where(inArray(familyOrders.id, ids))
     })
   }
+
+  test('FAM-11: base entregue depois do claim impede segunda cobrança com cobertura antiga', async () => {
+    const ctx = setup([MONTHLY_PLAN])
+    const originalClaim = ctx.catalog.claim
+    let release = () => {}
+    let claimed = () => {}
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const arrived = new Promise<void>((resolve) => {
+      claimed = resolve
+    })
+    let first = true
+    ctx.catalog.claim = async (id) => {
+      const quote = await originalClaim(id)
+      if (first) {
+        first = false
+        claimed()
+        await held
+      }
+      return quote
+    }
+    const secondInput = ctx.input()
+    const second = failure(ctx.service.create(secondInput))
+    try {
+      await arrived
+      ctx.requote([MONTHLY_PLAN])
+      const winnerInput = ctx.input()
+      const winner = await ctx.service.create(winnerInput)
+      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
+      expect((await ctx.status(winner.orderId)).state).toBe('fulfilled')
+      release()
+      expect(await second).toBeInstanceOf(FamilyOrderConflictError)
+      expect(ctx.payments.calls).toHaveLength(1)
+      // O Catalog pode reentregar o mesmo claim antigo: a cobertura atual não o promove.
+      ctx.stages.family.coverage = async () => ({
+        asOf: now.toISOString(),
+        activeFamilyPlan: {
+          includesGame: true,
+          includesFreeTools: true,
+          includesDigitalCatalog: true,
+        },
+        admittedProfiles: 0,
+        gameCoveredProfiles: 0,
+        freeToolsCoveredProfiles: 0,
+        libraries: [],
+      })
+      expect(await failure(ctx.service.create(secondInput))).toBeInstanceOf(
+        FamilyOrderConflictError,
+      )
+      expect(
+        await ctx.store.findByIdempotency(ctx.accountId, secondInput.idempotencyKey),
+      ).toBeNull()
+      expect(ctx.payments.calls).toHaveLength(1)
+      // O replay do vencedor atravessa a cerca sem novo efeito nem nova cotação.
+      expect((await ctx.service.create(winnerInput)).orderId).toBe(winner.orderId)
+      expect(ctx.payments.calls).toHaveLength(1)
+    } finally {
+      release()
+      await second
+    }
+  }, 60_000)
+
+  test('FAM-11: captura nova permite renovação anual explícita e contratação após o fim', async () => {
+    const ctx = setup([ANNUAL_PLAN])
+    const first = await ctx.create()
+    await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))
+    expect((await ctx.status(first.orderId)).state).toBe('fulfilled')
+    const receipt = [...ctx.members.receipts.values()][0]
+    const operation = (await operationsOf(first.orderId))[0]
+    if (receipt?.status !== 'completed' || !operation?.period?.endsAt)
+      throw new Error('Entrega ausente.')
+    const base = {
+      licenseId: receipt.source.id,
+      licenseVersion: receipt.source.version,
+      pricingMode: 'one_time' as const,
+      periodStart: PAID_AT,
+      periodEnd: operation.period.endsAt,
+      extraProfiles: 0,
+      renewed: false,
+    }
+    const startsAt = base.periodEnd
+    const endsAt = '2028-12-01T12:05:00.000Z'
+    now = new Date('2027-11-15T12:00:00.000Z')
+    ctx.stages.family.coverage = async () => ({
+      asOf: now.toISOString(),
+      activeFamilyPlan: {
+        includesGame: true,
+        includesFreeTools: true,
+        includesDigitalCatalog: true,
+        base,
+      },
+      admittedProfiles: 0,
+      gameCoveredProfiles: 0,
+      freeToolsCoveredProfiles: 0,
+      libraries: [],
+    })
+    const renewalQuote = ctx.requote([ANNUAL_PLAN], (quote) =>
+      FamilyPricingQuoteSchema.parse({
+        ...quote,
+        snapshot: {
+          ...quote.snapshot,
+          quotedAt: now.toISOString(),
+          expiresAt: new Date(now.getTime() + 3600000).toISOString(),
+        },
+        eligibility: {
+          ...quote.eligibility,
+          coverage: {
+            ...quote.eligibility.coverage,
+            asOf: now.toISOString(),
+            activeFamilyPlan: {
+              includesGame: true,
+              includesFreeTools: true,
+              includesDigitalCatalog: true,
+              base,
+            },
+          },
+        },
+        components: quote.components.map((item) => ({
+          ...item,
+          renewsLicense: {
+            licenseId: base.licenseId,
+            licenseVersion: base.licenseVersion,
+            startsAt,
+            endsAt,
+          },
+        })),
+      }),
+    )
+    const renewalInput = ctx.input({ acceptances: acceptancesFor(renewalQuote, now.toISOString()) })
+    const renewal = await ctx.service.create(renewalInput)
+    expect(ctx.payments.calls).toHaveLength(2)
+    expect((await ctx.service.create(renewalInput)).orderId).toBe(renewal.orderId)
+    expect(ctx.payments.calls).toHaveLength(2)
+    const renewalPayment = ctx.payments.created.find((item) => item.orderId === renewal.orderId)
+    if (!renewalPayment) throw new Error('Cobrança da renovação ausente.')
+    await ctx.webhook(paymentEvents.oneTimePaid(renewalPayment.paymentId, now.toISOString()))
+    expect((await ctx.status(renewal.orderId)).state).toBe('fulfilled')
+    now = new Date('2029-01-01T12:00:00.000Z')
+    ctx.stages.family.coverage = async () => ({
+      asOf: now.toISOString(),
+      activeFamilyPlan: null,
+      admittedProfiles: 0,
+      gameCoveredProfiles: 0,
+      freeToolsCoveredProfiles: 0,
+      libraries: [],
+    })
+    const freshQuote = ctx.requote([MONTHLY_PLAN], (quote) =>
+      FamilyPricingQuoteSchema.parse({
+        ...quote,
+        snapshot: {
+          ...quote.snapshot,
+          quotedAt: now.toISOString(),
+          expiresAt: new Date(now.getTime() + 3600000).toISOString(),
+        },
+        eligibility: {
+          ...quote.eligibility,
+          coverage: { ...quote.eligibility.coverage, asOf: now.toISOString() },
+        },
+      }),
+    )
+    await ctx.create({ acceptances: acceptancesFor(freshQuote, now.toISOString()) })
+    expect(ctx.payments.calls).toHaveLength(3)
+  }, 60_000)
 
   test('autoridade revogada não retoma cobrança de pedido conhecido antes sem efeito financeiro', async () => {
     const source = inMemoryCredits(10000)

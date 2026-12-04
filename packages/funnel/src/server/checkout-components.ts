@@ -12,7 +12,7 @@ import type {
   CourseCreditReceipt,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
-import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
+import { familyAnnualRenewal, familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { AttentionInputSchema, type AttentionPage } from './family-order/attention'
 import { buildFamilyOrder, stableUuid } from './family-order/build-order'
@@ -742,6 +742,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         quoteScope.checkoutContextId !== input.checkoutContextId
       )
         throw new OrderDependencyUnavailableError('catalog', 'Escopo de cotação divergente.')
+      const expectedFamilyState = await deps.store.captureFamilyState(familyId)
       const coverage = await deps.family.coverage({
         accountId: input.accountId,
         familyId,
@@ -752,6 +753,29 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         orderId,
         coverage,
       })
+      // Claim antigo não é um pedido financeiro já aceito. Num retry sem pedido persistido,
+      // a cobertura atual ainda impede criar outra base; o replay conhecido saiu acima.
+      const base = quote.components.find((item) => item.benefits.familyProfileCapacity > 0)
+      if (base) {
+        const renews = base.renewsLicense
+        const current = coverage.activeFamilyPlan
+        if (current || renews) {
+          const term = current?.base
+          const window = term ? familyAnnualRenewal(term, deps.clock()) : null
+          if (
+            !renews ||
+            !term ||
+            term.licenseId !== renews.licenseId ||
+            term.licenseVersion !== renews.licenseVersion ||
+            window?.state !== 'open' ||
+            window.startsAt !== renews.startsAt ||
+            window.endsAt !== renews.endsAt
+          )
+            throw new FamilyOrderConflictError(
+              'O plano atual da família mudou; solicite uma nova cotação.',
+            )
+        }
+      }
       const claimedScope = familyQuoteLibraryScope(quote)
       if (
         claimedScope.quoteId !== quoteScope.quoteId ||
@@ -870,6 +894,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       authority.assertCurrent()
       const order = await deps.store.create(
         {
+          expectedFamilyState,
           order: {
             id: orderId,
             accountId: input.accountId,
