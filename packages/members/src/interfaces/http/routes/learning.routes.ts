@@ -22,6 +22,7 @@ import {
   isPrivilegedActor,
   requireAdmin,
   resolveAccountId,
+  resolveCourseSession,
   resolveLearnerSubjectKind,
   resolveUserId,
 } from '../auth'
@@ -82,6 +83,8 @@ const actor = (headers: Record<string, string | undefined>) => ({
   userId: resolveUserId(headers),
   accountId: resolveAccountId(headers),
   subjectKind: resolveLearnerSubjectKind(headers),
+  // Jornada única (J4c): o app e o vínculo de equipe decidem onde o curso vale.
+  session: resolveCourseSession(headers),
   privileged: isPrivilegedActor(headers),
   regularSessionId: headers['x-auth-regular-session-id'],
 })

@@ -2,6 +2,12 @@ import { timingSafeEqual } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { TEACHING_ROLES } from '@sistemazero/core/identity'
+import {
+  INSTITUTION_LINKS_HEADER,
+  parseInstitutionLinksHeader,
+} from '@sistemazero/core/institutions'
+import { parseSessionApp, SESSION_APP_HEADER } from '@sistemazero/core/security'
+import type { CourseSession } from '../../domain/course/course-distribution'
 
 // Os ids de identidade vão a colunas `uuid` (gamification_profiles.user_id/account_id,
 // lesson_progress, course_ratings, …). Validar o FORMATO na borda (como os params em
@@ -201,6 +207,21 @@ export function resolveLearnerSubjectKind(
   headers: Record<string, string | undefined>,
 ): 'learner_profile' | 'adult_account' {
   return headers['x-auth-account-id']?.trim() ? 'learner_profile' : 'adult_account'
+}
+
+/**
+ * Jornada única (J4c): a sessão do curso, pelos cabeçalhos que só o gateway injeta: o app
+ * (`x-auth-app`, J4b), o tipo do sujeito e o vínculo de equipe com uma escola (`x-auth-institutions`,
+ * relido pelo Auth a cada emissão).
+ */
+export function resolveCourseSession(headers: Record<string, string | undefined>): CourseSession {
+  return {
+    app: parseSessionApp(headers[SESSION_APP_HEADER]),
+    subjectKind: resolveLearnerSubjectKind(headers),
+    schoolStaff: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).some(
+      (link) => link.k === 'escola' && link.r !== 'aluno',
+    ),
+  }
 }
 
 /** Adult learners are authenticated accounts, never Kids student or parental sessions. */

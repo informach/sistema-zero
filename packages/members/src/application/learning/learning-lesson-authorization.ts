@@ -9,6 +9,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible, type LessonWithContent } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
+import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
@@ -29,6 +30,8 @@ export interface LearningExecutionActor {
   regularSessionId?: string
   parentSessionId?: string
   sessionExpiresAt?: string
+  /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
+  session?: CourseSession
 }
 
 export interface AuthorizedLearningLesson {
@@ -89,19 +92,29 @@ export class LearningLessonAuthorization {
     if (subjectId !== actor.userId) throw new LearningIdentityUnavailableError()
     let commerceAccessSource: AuthorizedLearningLesson['commerceAccessSource'] = null
     let grantDeadline = Infinity
+    // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
+    if (!actor.privileged && actor.session && !courseServesSession(course, actor.session))
+      throw new AccessDeniedError()
     if (context.kind === 'adult_account') {
       if (actor.accountId !== context.accountId) throw new AccessDeniedError()
       // Staff sees content only. Preview creates no fictional enrollment or learner license.
       if (!actor.privileged) {
         if (course.modality === 'live') throw new AccessDeniedError()
         if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
-        if (course.audience === 'kids' && !isParentsCourse(course)) throw new AccessDeniedError()
+        // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
+        if (
+          course.audience === 'kids' &&
+          !isParentsCourse(course) &&
+          course.origin !== 'shared_journey'
+        )
+          throw new AccessDeniedError()
         const { entitlement, course: currentCourse } = await this.deps.legacy.requireById(
           context.accountId,
           course.id,
           actor.privileged,
           subjectId,
           { lessonId },
+          actor.session,
         )
         if (currentCourse.id !== course.id || currentCourse.version !== course.version)
           throw new LearningIdentityUnavailableError()

@@ -1,3 +1,4 @@
+import type { SessionApp } from '@sistemazero/core/security'
 /**
  * Jornada única (J4): de onde vem o curso e para qual aplicativo ele vai.
  * - `shared_journey`: curso da Jornada do Criador, com autoria única; serve Kids, Família e Escola
@@ -31,4 +32,52 @@ export function appSpecificDistribution(course: {
   learner?: 'child' | 'parents'
 }): { origin: 'app_specific'; destination: CourseDestination } {
   return { origin: 'app_specific', destination: legacyCourseDestination(course) }
+}
+
+/**
+ * Jornada única (J4c): quem está estudando, pela sessão atestada pelo Auth e pelo gateway.
+ * - `app`: o app da sessão (`x-auth-app`); `null` em token anterior à J4b.
+ * - `subjectKind`: perfil (criança) ou conta adulta (`resolveLearnerSubjectKind`).
+ * - `schoolStaff`: vínculo de equipe ativo com uma escola (claim `inst`, relida a cada emissão).
+ */
+export interface CourseSession {
+  app: SessionApp | null
+  subjectKind: 'learner_profile' | 'adult_account'
+  schoolStaff: boolean
+}
+
+/**
+ * O curso serve esta sessão? Só restringe: a matrícula, a chave-mestra e a Jornada continuam
+ * decidindo depois. Curso sem distribuição conhecida (objeto antigo) não muda nada.
+ * - Jornada compartilhada: o canônico (Kids com criança) serve a criança no Kids e o adulto no
+ *   Família e no Escola.
+ * - Cópia da Jornada: só o adulto, no Família (até a conversão da J5 e os leitores da J7).
+ * - Específico: só no app de destino. O curso para pais (destino Família) segue aberto ao
+ *   responsável no Kids (Aprender dos pais) até a frente Família assumir essa área. O curso do
+ *   Escola exige também o vínculo de equipe.
+ * Sem o app (token anterior à J4b), vale o público do curso, como antes.
+ */
+export function courseServesSession(
+  course: {
+    origin?: CourseOrigin
+    destination?: CourseDestination | null
+    audience: 'kids' | 'adult'
+    learner?: 'child' | 'parents'
+  },
+  session: CourseSession,
+): boolean {
+  if (!course.origin) return true
+  const adult = session.subjectKind === 'adult_account'
+  if (course.origin === 'shared_journey')
+    return session.app === null || (adult ? session.app !== 'kids' : session.app === 'kids')
+  if (course.origin === 'journey_copy') return adult && (session.app ?? 'familia') === 'familia'
+  const destination = course.destination ?? legacyCourseDestination(course)
+  if (session.app === null) return true
+  if (destination === 'escola') return adult && session.app === 'escola' && session.schoolStaff
+  if (destination === 'familia')
+    return (
+      adult &&
+      (session.app === 'familia' || (session.app === 'kids' && course.learner === 'parents'))
+    )
+  return !adult && session.app === 'kids'
 }

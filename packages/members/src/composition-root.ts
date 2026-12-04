@@ -205,6 +205,7 @@ import { DrizzleChallengeConfigRepository } from './infrastructure/persistence/d
 import { DrizzleChallengeLifecycleRepository } from './infrastructure/persistence/drizzle/challenge-lifecycle.repository'
 import { DrizzleContentAdminRepository } from './infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from './infrastructure/persistence/drizzle/course.repository'
+import { DrizzleCourseEquivalenceRepository } from './infrastructure/persistence/drizzle/course-equivalence.repository'
 import { DrizzleCoursePublicationRepository } from './infrastructure/persistence/drizzle/course-publication.repository'
 import { DrizzleCourseRatingRepository } from './infrastructure/persistence/drizzle/course-rating.repository'
 import {
@@ -488,6 +489,8 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     liveLessonAccess,
     adultJourney,
+    // Jornada única (J4c): a compra da cópia `-adulto` vale no curso canônico.
+    new DrizzleCourseEquivalenceRepository(db),
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce

@@ -12,6 +12,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
+import { courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   type LearningCoursePeriod,
@@ -157,6 +158,8 @@ export class LearningCourseAuthorization {
         assertCurrent,
       }
     }
+    // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
+    if (actor.session && !courseServesSession(course, actor.session)) throw new AccessDeniedError()
     const own = await new LearningOwnIdentityService({
         parent: this.deps.parent,
         regular: this.deps.regular,
@@ -182,13 +185,20 @@ export class LearningCourseAuthorization {
       if (own.role && isTeamRole(own.role))
         throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
       if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
-      if (course.audience === 'kids' && !isParentsCourse(course)) throw new AccessDeniedError()
+      // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
+      if (
+        course.audience === 'kids' &&
+        !isParentsCourse(course) &&
+        course.origin !== 'shared_journey'
+      )
+        throw new AccessDeniedError()
       const legacy = await this.deps.legacy.requireById(
           actor.accountId,
           course.id,
           false,
           actor.userId,
           'course',
+          actor.session,
         ),
         state = legacy.entitlement.toSnapshot()
       if (legacy.course.id !== course.id || legacy.course.version !== course.version)

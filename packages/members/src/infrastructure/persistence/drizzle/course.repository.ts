@@ -48,6 +48,9 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     workloadHours: row.workloadHours,
     modality: row.modality,
     learner: row.learner,
+    // Jornada única (J4c): a distribuição decide onde o curso vale.
+    origin: row.origin,
+    destination: row.destination ?? null,
     level: row.level,
     track: row.track,
     careerSlot: row.careerSlot,

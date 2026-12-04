@@ -425,6 +425,30 @@ precisa de quatro mudanças, nesta ordem:
   - o projeto ao vivo, porque curso ao vivo é de um app só;
   - os fatos do relatório, que leem por público e são assunto da J7.
 
+**J4c-3 (feito, commit local): autorização pelo destino e o adulto no curso canônico.**
+
+- A regra fica no domínio, em `courseServesSession` (`domain/course/course-distribution.ts`), e
+  só restringe:
+  - o canônico serve a criança no Kids e o adulto no Família e no Escola;
+  - a cópia serve só o adulto no Família;
+  - o curso específico vale só no app de destino. O do Escola exige o vínculo de equipe, e o
+    curso para pais segue aberto ao responsável no Kids;
+  - token sem app ou curso sem distribuição não muda nada.
+- A sessão (`resolveCourseSession`: app, tipo do sujeito, vínculo de equipe) chega à verificação
+  de acesso pelos dois caminhos, o do `LearningService` e o novo, de curso e de aula. A equipe em
+  prévia não passa pela regra.
+- Adulto no canônico (`assertSharedJourneyAdult`):
+  - vale a chave-mestra do adulto, a compra do próprio curso ou a compra antiga da cópia
+    `-adulto`, achada pela equivalência (`adultCopiesOf`);
+  - a trava é a da Jornada adulta, lida pela cópia até a J5.
+- Provas: `tests/unit/course-serves-session.test.ts`,
+  `tests/unit/shared-journey-adult-access.test.ts` e a consulta das cópias em
+  `tests/db/course-distribution.test.ts`. Acesso, Jornada e pais seguem verdes nas provas
+  integradas.
+- Falta na J4c:
+  - o `courseState` do Core (passo 4);
+  - a sombra com o recurso canônico.
+
 Os leitores do Família (lista de cursos, Jornada do adulto) continuam mostrando as cópias até a
 J7, e a conversão do histórico para os IDs canônicos é a J5.
 

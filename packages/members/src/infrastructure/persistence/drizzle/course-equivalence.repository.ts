@@ -90,6 +90,20 @@ export class DrizzleCourseEquivalenceRepository {
     return result
   }
 
+  /**
+   * Jornada única (J4c): as cópias `-adulto` de um curso canônico, pela equivalência provada. A
+   * compra antiga pelo slug da cópia vale no canônico, e a trava da Jornada adulta é lida pela
+   * cópia até a conversão da J5.
+   */
+  async adultCopiesOf(canonicalCourseId: string): Promise<{ id: string; slug: string }[]> {
+    return this.db
+      .select({ id: courses.id, slug: courses.slug })
+      .from(courseEquivalences)
+      .innerJoin(courses, eq(courses.id, courseEquivalences.legacyCourseId))
+      .where(eq(courseEquivalences.canonicalCourseId, canonicalCourseId))
+      .orderBy(asc(courses.slug))
+  }
+
   async listEquivalences() {
     return this.db.select().from(courseEquivalences).orderBy(asc(courseEquivalences.recordedAt))
   }

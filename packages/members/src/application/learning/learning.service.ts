@@ -16,6 +16,7 @@ import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { studioSectionCompletionIssues } from '@sistemazero/studio/server-project-checks'
 import type { LessonWithContent } from '../../domain/course/course'
 import { LessonComingSoonError, LessonNotFoundError } from '../../domain/course/course.errors'
+import type { CourseSession } from '../../domain/course/course-distribution'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import { deterministicSourceId } from '../../domain/gamification/source-id'
 import {
@@ -45,7 +46,10 @@ export interface LearningActor extends LearningOwner {
  * Sem ele (chamada direta, sem sessão), vale a regra antiga do curso.
  */
 export type LearningServiceActor = Pick<LearningActor, 'userId' | 'accountId' | 'privileged'> &
-  Partial<Pick<LearningActor, 'subjectKind'>>
+  Partial<Pick<LearningActor, 'subjectKind'>> & {
+    /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
+    session?: CourseSession
+  }
 export class LearningService {
   constructor(
     private readonly repository: LearningRepository,
@@ -70,9 +74,14 @@ export class LearningService {
     const lesson = await owned(() => this.courses.findLessonWithContent(lessonId))
     if (!lesson?.isPublished) throw new LessonNotFoundError()
     const { course } = await owned(() =>
-      this.access.requireById(actor.accountId, lesson.courseId, actor.privileged, actor.userId, {
-        lessonId,
-      }),
+      this.access.requireById(
+        actor.accountId,
+        lesson.courseId,
+        actor.privileged,
+        actor.userId,
+        { lessonId },
+        actor.session,
+      ),
     )
     if (hasComingSoonBlock(lesson.blocks)) throw new LessonComingSoonError()
     const [completedLessonIds, outline] = await owned(() =>

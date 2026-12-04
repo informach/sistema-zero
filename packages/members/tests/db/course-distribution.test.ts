@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { DrizzleCourseEquivalenceRepository } from '../../src/infrastructure/persistence/drizzle/course-equivalence.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -123,6 +124,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
     expect(await distribution(cited)).toEqual({ origin: 'shared_journey', destination: null })
     expect(await distribution(canonical)).toEqual({ origin: 'shared_journey', destination: null })
     expect(await distribution(copy)).toEqual({ origin: 'journey_copy', destination: 'familia' })
+    // A compra da cópia vale no canônico (J4c): a consulta das cópias pela equivalência.
+    expect(
+      await new DrizzleCourseEquivalenceRepository(database.connection.db).adultCopiesOf(canonical),
+    ).toEqual([{ id: copy, slug: `distribuicao-${copy}` }])
     // Sem prova, a cópia continua específica do Família; curso para pais nunca é da Jornada.
     expect(await distribution(unproven)).toEqual({ origin: 'app_specific', destination: 'familia' })
     expect(await distribution(parents)).toEqual({ origin: 'app_specific', destination: 'familia' })

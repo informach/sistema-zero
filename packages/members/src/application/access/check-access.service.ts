@@ -5,6 +5,7 @@ import {
   CourseNotFoundError,
   LiveLessonClosedError,
 } from '../../domain/course/course.errors'
+import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
@@ -39,6 +40,11 @@ export interface CourseAccess {
  */
 export type AccessScope = { lessonId: string } | 'course'
 
+/** Jornada única (J4c): as cópias adultas de um curso canônico, pela equivalência provada. */
+export interface AdultJourneyCopies {
+  adultCopiesOf(canonicalCourseId: string): Promise<{ id: string; slug: string }[]>
+}
+
 /**
  * Centraliza a trinca repetida nos endpoints de conteúdo: resolve o curso →
  * exige publicado (senão 404) → exige matrícula ATIVA do aluno (senão 403).
@@ -65,6 +71,7 @@ export class CheckAccessService {
     private readonly clock: () => Date,
     private readonly live: LiveLessonAccessPort,
     private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
+    private readonly adultCopies?: AdultJourneyCopies,
   ) {}
 
   async requireBySlug(
@@ -73,9 +80,11 @@ export class CheckAccessService {
     privileged: boolean,
     learnerId: string | undefined,
     scope: AccessScope,
+    /** Jornada única (J4c): a sessão atestada. Sem ela, vale a régua de antes (público do curso). */
+    session?: CourseSession,
   ): Promise<CourseAccess> {
     const course = await this.courses.findCourseBySlug(courseSlug)
-    return this.assert(userId, course, privileged, learnerId, scope)
+    return this.assert(userId, course, privileged, learnerId, scope, session)
   }
 
   async requireById(
@@ -84,9 +93,10 @@ export class CheckAccessService {
     privileged: boolean,
     learnerId: string | undefined,
     scope: AccessScope,
+    session?: CourseSession,
   ): Promise<CourseAccess> {
     const course = await this.courses.findCourseById(courseId)
-    return this.assert(userId, course, privileged, learnerId, scope)
+    return this.assert(userId, course, privileged, learnerId, scope, session)
   }
 
   private async assert(
@@ -95,6 +105,7 @@ export class CheckAccessService {
     privileged: boolean,
     learnerId: string | undefined,
     scope: AccessScope,
+    session?: CourseSession,
   ): Promise<CourseAccess> {
     // Adult courses belong to the account itself, including live courses and staff previews.
     // A Kids profile must never inherit its parent's adult enrollment as a learner.
@@ -113,6 +124,11 @@ export class CheckAccessService {
         accessReason: 'staff',
       }
     }
+    // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe). O
+    // canônico da Jornada, pedido pelo adulto, segue a régua do adulto.
+    if (session && !courseServesSession(course, session)) throw new AccessDeniedError()
+    if (session?.subjectKind === 'adult_account' && course.origin === 'shared_journey')
+      return this.assertSharedJourneyAdult(userId, course)
     // Curso para pais (14/11/2026) é da CONTA do responsável (sessão sem perfil): o perfil de
     // uma criança não o abre. (O curso da criança pedido pela conta segue a régua de sempre:
     // a Jornada não acha o perfil e recusa.)
@@ -167,6 +183,39 @@ export class CheckAccessService {
     }
   }
 
+  /**
+   * Jornada única (J4c): o adulto no curso canônico da Jornada. Vale a chave-mestra do adulto
+   * (`all_courses`), a compra do próprio curso ou a compra antiga da cópia `-adulto` (pela
+   * equivalência provada). A trava é a da Jornada adulta, lida pela cópia: o currículo adulto cita
+   * as cópias até a conversão da J5.
+   */
+  private async assertSharedJourneyAdult(userId: string, course: Course): Promise<CourseAccess> {
+    const now = this.clock()
+    const copies = (await this.adultCopies?.adultCopiesOf(course.id)) ?? []
+    let entitlement = await this.entitlements.findActiveForCourse(userId, course.slug, now, {
+      masterType: 'all_courses',
+    })
+    for (const copy of copies) {
+      if (entitlement) break
+      entitlement = await this.entitlements.findActiveForCourse(userId, copy.slug, now, {
+        masterType: 'all_courses',
+      })
+    }
+    if (!entitlement) throw new AccessDeniedError()
+    const active = await this.entitlements.listActiveByUser(userId, now)
+    const directAccess =
+      independentCourseAccessReason(course.slug, active, now) ??
+      copies
+        .map((copy) => independentCourseAccessReason(copy.slug, active, now))
+        .find((reason) => reason !== undefined)
+    const copyId = copies[0]?.id
+    const state = copyId ? await this.adultJourney?.courseState(userId, [copyId]) : undefined
+    const lock = copyId ? state?.locks.get(copyId) : undefined
+    const curriculum = copyId ? state?.courseContexts.get(copyId) : undefined
+    if (!directAccess && lock?.locked && lock.reason)
+      throw new CourseJourneyLockedError(lock.reason, lock.requiredLevel, curriculum)
+    return { course, entitlement, curriculum, accessReason: directAccess ?? 'journey' }
+  }
   /**
    * Curso AO VIVO. A equipe passa (o rascunho incluído: é ela que prepara a turma); quem não é
    * equipe precisa de vaga com grant ativo. No alcance de AULA, a aula precisa estar entre as
