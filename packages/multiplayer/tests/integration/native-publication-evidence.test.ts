@@ -1,13 +1,20 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import { NativePublicationBindingService } from '../../../members/src/application/studio/native-publication-binding.service'
 import { NativePublicationEvidenceService } from '../../../members/src/application/studio/native-publication-evidence.service'
 import { PublicationOwnershipUnresolvedError } from '../../../members/src/domain/studio/publication-binding.errors'
 import { createLearningEventDeliveryLifecycleHttpGateway } from '../../../members/src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
 import { NativeStudioPublicationProofGateway } from '../../../members/src/infrastructure/gateways/native-studio-publication-proof.gateway'
+import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
+import { DrizzleNativePublicationBindingRepository } from '../../../members/src/infrastructure/persistence/drizzle/native-publication-binding.repository'
 import { createPublicationBindingRig, publicationOwnerHash } from '../helpers/publication-binding'
 
 test('autoria nativa cruza Hub, Auth e revisão real sem depender do criador ativo', async () => {
   const rig = await createPublicationBindingRig()
+  const connection = createDbConnection(assertDisposableEnvironment(process.env).databaseUrl, {
+    max: 2,
+  })
   try {
     const child = await rig.auth.seedIdentity()
     const nextGuardian = await rig.auth.seedIdentity()
@@ -64,6 +71,17 @@ test('autoria nativa cruza Hub, Auth e revisão real sem depender do criador ati
     expect(afterCreatorSuspended.receiptHash).toBe(first.receiptHash)
     expect(afterCreatorSuspended.identity).toEqual(first.identity)
     expect(afterCreatorSuspended.identity).not.toHaveProperty('currentGuardianAccountId')
+    const repository = new DrizzleNativePublicationBindingRepository(connection.db)
+    const native = new NativePublicationBindingService({ verifier: service, bindings: repository })
+    const stored = await native.resolveWithReceipt(
+      publication.publicationId,
+      runtime.activeRevision,
+    )
+    expect(stored.receiptHash).toBe(first.receiptHash)
+    expect(stored.binding.author).toEqual(first.binding.author)
+    expect(
+      await native.resolveWithReceipt(publication.publicationId, runtime.activeRevision),
+    ).toEqual(stored)
 
     await rig.auth.sql`update auth.profiles set status='archived' where id=${child.profileId}`
     const archived = await service.verify(publication.publicationId, runtime.activeRevision).then(
@@ -73,6 +91,7 @@ test('autoria nativa cruza Hub, Auth e revisão real sem depender do criador ati
     if (!(archived instanceof PublicationOwnershipUnresolvedError))
       throw new Error('O perfil arquivado precisa ser recusado pela política de autoria.')
     expect(archived.reason).toBe('subject-unverified')
+    expect(await repository.read(publication.publicationId, runtime.activeRevision)).toEqual(stored)
     await rig.auth
       .sql`update auth.profiles set status='active',created_at=created_at+interval '1 microsecond' where id=${child.profileId}`
     const otherGeneration = await service
@@ -90,6 +109,7 @@ test('autoria nativa cruza Hub, Auth e revisão real sem depender do criador ati
     >`select count(*)::int as n from members.entitlements where user_id in (${child.profileId},${child.accountId},${nextGuardian.accountId})`
     expect(counts[0]?.n).toBe(0)
   } finally {
+    await connection.close()
     await rig.dispose()
   }
 }, 90_000)

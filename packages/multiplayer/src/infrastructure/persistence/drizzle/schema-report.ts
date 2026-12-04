@@ -2,6 +2,7 @@ import type { Sql } from 'postgres'
 
 const hostingTables = [
   'studio_publication_bindings',
+  'studio_publication_subject_bindings',
   'studio_hosting_intervals',
   'studio_hosting_projection',
   'hosting_inbox',

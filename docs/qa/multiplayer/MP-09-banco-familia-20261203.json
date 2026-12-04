@@ -27,6 +27,11 @@
       "columns": 11
     },
     {
+      "schema": "members",
+      "name": "studio_publication_subject_bindings",
+      "columns": 10
+    },
+    {
       "schema": "multiplayer",
       "name": "admission_requests",
       "columns": 11
@@ -238,6 +243,30 @@
       "table": "studio_publication_bindings",
       "name": "studio_publication_receipt_uq",
       "definition": "CREATE UNIQUE INDEX studio_publication_receipt_uq ON members.studio_publication_bindings USING btree (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_publication_subject_bindings_publication_id_revision_pk",
+      "definition": "CREATE UNIQUE INDEX studio_publication_subject_bindings_publication_id_revision_pk ON members.studio_publication_subject_bindings USING btree (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_author_idx",
+      "definition": "CREATE INDEX studio_subject_binding_author_idx ON members.studio_publication_subject_bindings USING btree (subject_kind, subject_id, publication_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_receipt_uq",
+      "definition": "CREATE UNIQUE INDEX studio_subject_binding_receipt_uq ON members.studio_publication_subject_bindings USING btree (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_version_uq",
+      "definition": "CREATE UNIQUE INDEX studio_subject_binding_version_uq ON members.studio_publication_subject_bindings USING btree (publication_id, ownership_version)"
     },
     {
       "schema": "multiplayer",
@@ -865,6 +894,62 @@
       "name": "studio_publication_receipt_uq",
       "type": "u",
       "definition": "UNIQUE (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_publication_subject_bindings_publication_id_revision_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_generation_ck",
+      "type": "c",
+      "definition": "CHECK ((subject_generation_created_at ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}Z$'::text))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_hashes_ck",
+      "type": "c",
+      "definition": "CHECK (((revision ~ '^[a-f0-9]{64}$'::text) AND (receipt_hash ~ '^[a-f0-9]{64}$'::text)))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_namespace_ck",
+      "type": "c",
+      "definition": "CHECK ((subject_kind = ANY (ARRAY['adult_account'::text, 'learner_profile'::text])))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_receipt_ck",
+      "type": "c",
+      "definition": "CHECK ((((jsonb_typeof(receipt) = 'object'::text) AND ((receipt ->> 'version'::text) = '2'::text) AND (octet_length((receipt)::text) <= 16384)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_receipt_uq",
+      "type": "u",
+      "definition": "UNIQUE (receipt_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_version_ck",
+      "type": "c",
+      "definition": "CHECK (((ownership_version >= 1) AND (ownership_version <= '9007199254740991'::bigint)))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_subject_bindings",
+      "name": "studio_subject_binding_version_uq",
+      "type": "u",
+      "definition": "UNIQUE (publication_id, ownership_version)"
     },
     {
       "schema": "multiplayer",
@@ -2735,6 +2820,10 @@
       {
         "hash": "c7edc0be2ca6a714479f687fa5a81cc91d2bf3c32558f7490dde9612baf4a3e8",
         "created_at": "1796333262205"
+      },
+      {
+        "hash": "59442e43a455b8dd6c7e2f930dbe1500512f381f6d8030a457a5320ee811c2e4",
+        "created_at": "1796347437807"
       }
     ]
   }

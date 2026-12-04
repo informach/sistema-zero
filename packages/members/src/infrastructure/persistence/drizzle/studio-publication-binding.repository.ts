@@ -14,6 +14,7 @@ import { PublicationOwnershipUnresolvedError } from '../../../domain/studio/publ
 import type { Database } from './db'
 import { hostingOutbox, studioPublicationBindings } from './hosting-schema'
 import { lockLearningOwner } from './learning-owner-lock'
+import { nativeStudioPublicationBindings } from './native-publication-binding.schema'
 
 export class DrizzleStudioPublicationBindingRepository
   implements StudioPublicationBindingRepository
@@ -36,6 +37,13 @@ export class DrizzleStudioPublicationBindingRepository
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`members-publication-binding:${binding.publicationId}`},0))`,
       )
+      // A native subject must never be reinterpreted by the historical account/profile writer.
+      const [native] = await tx
+        .select({ publicationId: nativeStudioPublicationBindings.publicationId })
+        .from(nativeStudioPublicationBindings)
+        .where(eq(nativeStudioPublicationBindings.publicationId, binding.publicationId))
+        .limit(1)
+      if (native) throw new PublicationOwnershipUnresolvedError('binding-conflict')
       const ownerRows = await tx
         .select()
         .from(studioPublicationBindings)

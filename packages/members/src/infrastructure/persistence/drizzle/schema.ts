@@ -182,6 +182,10 @@ import type {
   MetadadosDeTerreno,
 } from '@sistemazero/molda-cenarios-core/v2'
 import { isNotNull, isNull, sql } from 'drizzle-orm'
+import { nativeStudioPublicationBindings } from './native-publication-binding.schema'
+
+export { nativeStudioPublicationBindings } from './native-publication-binding.schema'
+
 import {
   hostingInbox,
   hostingOutbox,
@@ -6521,6 +6525,7 @@ export const journeyExecutions = members.table(
 )
 
 export const schema = {
+  nativeStudioPublicationBindings,
   independentEntitlementGrants,
   independentEntitlementAccessHeads,
   entitlementAccessReconciliations,

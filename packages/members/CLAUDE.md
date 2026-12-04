@@ -1,5 +1,9 @@
 # CLAUDE.md — @sistemazero/members
 
+## Multiplayer: ledger nativo preparado (04/12/2026)
+
+`NativePublicationBindingService` confere origem Hub, geração Auth e revisão exata do runtime; o writer preparado grava recibo e evento v2 atomicamente em `studio_publication_subject_bindings` (migration 0252, aditiva). Sem DI/rota operacional até adaptar política, cotas e demais consumidores. O writer histórico recusa publicação já nativa, e o novo recusa histórico, sob a mesma trava da publicação. Adulto não recebe perfil fictício; criança não é fechada pela cerca adulta do criador. Reader confere corpo/digest/colunas por revisão; ler não concede execução. Não editar o SQL gerado, converter histórico ou apagar recibos no rollback. Provas e limites: `docs/qa/multiplayer/MP-09-10-ledger-nativo-20261204.md`.
+
 ## MP-13: capacidade financeira explícita (01/12/2026, lote privado)
 
 `facts.unavailable` significa conjunto de capturas desconhecido, não dinheiro zero. A cobertura fica em revisão e não produz hospedagem ou cauda individual financeira. Normalizador V3 e política V7 recusam produtores anteriores; o leitor recusa diretamente usar uma cabeça financeira indisponível como prova positiva, inclusive com normalizador V3. Admin e outra compra independentes preservam sua autoridade e prazo. Hashes históricos sem o campo continuam iguais. Rede/kernel V1. SQL/Redis completo: 170 passaram; tipos completos passaram. Ver `docs/qa/multiplayer/MP-13-capacidade-na-execucao.md`. Consumidor e primeira concessão ainda pendentes; não habilitar/publicar este lote isoladamente.

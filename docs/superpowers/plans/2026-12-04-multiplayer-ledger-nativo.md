@@ -24,3 +24,5 @@ A autoria nativa é gravada em tabela aditiva própria. O registro histórico n�
 ## Limite de saída
 
 O lote implementa persistência e evento preparados. Não liga hospedagem, catálogo, cotas, sala, licença ou publicação operacional v2 antes dos respectivos consumidores. Não faz deploy nem usa banco compartilhado. O aceite integral de MP-09/10 e MP-30–38 continua exigindo os demais critérios do plano normativo.
+
+Estado local: serviço e repositório preparados, migration aditiva gerada e conferida, seis provas SQL e integração com fontes reais aprovadas. [Recibo da revisão](../../qa/multiplayer/MP-09-10-ledger-nativo-20261204.md). Tipos globais e suíte completa aguardam a próxima rodada remota; nenhum writer operacional v2 foi ativado.

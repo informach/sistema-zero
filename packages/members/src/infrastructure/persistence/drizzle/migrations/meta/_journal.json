@@ -1765,6 +1765,13 @@
       "when": 1796333262205,
       "tag": "0251_mp_familia_financial_notification_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1796347437807,
+      "tag": "0252_multiplayer_native_publication_binding",
+      "breakpoints": true
     }
   ]
 }
