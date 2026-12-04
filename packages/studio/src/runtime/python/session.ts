@@ -25,6 +25,7 @@ import {
 import { createPythonAudioService } from './audio/service'
 import { createPythonBootResourceBroker } from './bootResourceBroker'
 import { preparePythonBootResourceHost } from './bootResourceHost'
+import { pythonCanvasExtension } from './canvasExtension'
 import { readPythonFrameMessage } from './frameMessages'
 import {
   type PythonFrameCommand,
@@ -34,6 +35,10 @@ import {
 import { supportsPythonPintaScenes } from './pintaScenesContract'
 import type { PythonExecutionSnapshot } from './protocol'
 import type { PythonSavedFileChange } from './savedFiles'
+import {
+  readTurtlePresentationBatch,
+  type TurtlePresentationBatch,
+} from './turtle/presentationProtocol'
 import { isPythonRequestId } from './workerEvents'
 
 type Command = PythonFrameCommand extends infer Value
@@ -43,6 +48,28 @@ type Command = PythonFrameCommand extends infer Value
   : never
 
 const frameOwners = new WeakMap<HTMLIFrameElement, symbol>()
+
+/**
+ * A porta da partida compartilhada de uma execução Turtle (MP-39): o anfitrião manda lotes da
+ * camada e recebe as teclas da partida. Vale só para esta execução; parar, falhar ou descartar a
+ * fecha, e depois disso nada mais é enviado nem avisado.
+ */
+export interface PythonTurtlePresentationPort {
+  readonly identity: StudioExecutionIdentity
+  /** Valida e manda um lote; resolve quando o quadro confirma. */
+  apply(batch: TurtlePresentationBatch): Promise<void>
+  subscribeKeys(listener: (key: string, down: boolean) => void): () => void
+  /** A execução ainda aceita lotes (preparada e não encerrada). */
+  readonly open: boolean
+}
+const turtlePresentationPorts = new WeakMap<StudioRuntimeSession, PythonTurtlePresentationPort>()
+
+/** A porta da partida de uma sessão Python com Turtle; `null` para os outros motores. */
+export function pythonTurtlePresentation(
+  session: StudioRuntimeSession,
+): PythonTurtlePresentationPort | null {
+  return turtlePresentationPorts.get(session) ?? null
+}
 
 /** One host-owned iframe and one disposable execution generation. */
 export function preparePythonFrameSession(options: {
@@ -142,6 +169,9 @@ export function preparePythonFrameSession(options: {
         timer: ReturnType<typeof setTimeout>
       }
     | undefined
+  const turtle =
+    pythonCanvasExtension(options.snapshot.configuration.extensions) === 'python-turtle'
+  const presentationKeys = new Set<(key: string, down: boolean) => void>()
   let activityControlsApplied = false
   let activityControlsInFlight = false
   let pendingActivity:
@@ -201,6 +231,7 @@ export function preparePythonFrameSession(options: {
       bootBroker?.dispose()
       audio?.dispose()
       pendingAudio = undefined
+      presentationKeys.clear()
       clearTimeout(preparationTimer)
       window.removeEventListener('message', initialize)
       signal.removeEventListener('abort', aborted)
@@ -314,6 +345,20 @@ export function preparePythonFrameSession(options: {
       }
       if (message.type === 'pause') {
         if (message.held) settlePause(message.frame)
+        return
+      }
+      if (message.type === 'turtle-presentation-key') {
+        if (!turtle || !prepared) {
+          fail('Tecla da partida fora da execução Turtle.')
+          return
+        }
+        for (const listener of [...presentationKeys]) {
+          try {
+            listener(message.key, message.down)
+          } catch (error) {
+            reportError(error)
+          }
+        }
         return
       }
       if (message.type === 'mission-result') {
@@ -729,6 +774,25 @@ export function preparePythonFrameSession(options: {
         if (inputId === requestId) inputId = undefined
       },
     }
+    if (turtle)
+      turtlePresentationPorts.set(session, {
+        identity,
+        get open() {
+          return active && prepared && !closed
+        },
+        async apply(batch) {
+          if (!active || !prepared || closed)
+            throw new Error('Esta execução Turtle não recebe mais a partida.')
+          await send({ type: 'turtle-presentation', batch: readTurtlePresentationBatch(batch) })
+        },
+        subscribeKeys(listener) {
+          if (!active || closed) return () => {}
+          presentationKeys.add(listener)
+          return () => {
+            presentationKeys.delete(listener)
+          }
+        },
+      })
     window.addEventListener('message', initialize)
     signal.addEventListener('abort', aborted, { once: true })
     // Public pinned metadata is independent of document loading. Observe failure

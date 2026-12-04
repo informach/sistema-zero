@@ -14,6 +14,7 @@ import type {
   StudioRuntimeInput,
 } from '../types'
 import type { PythonExecutionSnapshot } from './protocol'
+import type { TurtlePresentationBatch } from './turtle/presentationProtocol'
 
 export type PythonRuntimePayload = StudioRuntimeEvent extends infer Event
   ? Event extends StudioRuntimeEvent
@@ -100,6 +101,11 @@ export type PythonFrameCommand = {
    */
   | { type: 'pause'; on: boolean }
   | { type: 'step' }
+  /**
+   * A camada da partida compartilhada no Turtle (MP-39): um lote validado nas duas pontas
+   * (`turtle/presentationProtocol.ts`). Só o renderizador Turtle aceita; o Python não o vê.
+   */
+  | { type: 'turtle-presentation'; batch: TurtlePresentationBatch }
 )
 export type PythonFrameMessage = {
   protocol: 1
@@ -119,6 +125,8 @@ export type PythonFrameMessage = {
     }
   /** O programa parou no quadro `frame` (os quadros pintados desde o começo). */
   | { type: 'pause'; held: boolean; frame: number }
+  /** Uma tecla do canvas para a partida Turtle (só com a camada viva, sem repetição). */
+  | { type: 'turtle-presentation-key'; key: string; down: boolean }
   | {
       type: 'ack'
       commandId: number

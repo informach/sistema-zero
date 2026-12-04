@@ -6,6 +6,7 @@ import {
   type PythonRuntimePayload,
   readPythonExecutionIdentity,
 } from './frameProtocol'
+import { readTurtlePresentationKey } from './turtle/presentationProtocol'
 import { isPythonRequestId, readPythonWorkerEvent } from './workerEvents'
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -119,6 +120,11 @@ export function readPythonFrameMessage(raw: unknown): PythonFrameMessage | undef
     )
       return
     return { ...common, type: 'pause', held: raw.held, frame: raw.frame }
+  }
+  if (raw.type === 'turtle-presentation-key') {
+    if (Object.keys(raw).length !== 7) return
+    const key = readTurtlePresentationKey(raw)
+    return key ? { ...common, type: 'turtle-presentation-key', ...key } : undefined
   }
   if (raw.type === 'mission-result') {
     if (!isPythonRequestId(raw.requestId)) return

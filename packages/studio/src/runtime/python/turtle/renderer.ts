@@ -13,7 +13,14 @@ import {
   type TurtlePatch,
   type TurtlePoint,
 } from './graphicsProtocol'
+import {
+  createTurtleHostPresentation,
+  type TurtleHostKeyListener,
+  type TurtleHostPresentationContents,
+  type TurtleHostPresentationCounts,
+} from './hostPresentation'
 import { decodeTurtleImage, readTurtleImage, TurtleImageError } from './images'
+import type { TurtlePresentationBatch } from './presentationProtocol'
 import { canvasTurtleFont, layoutTurtleText } from './text'
 
 // Below one 60 Hz frame, so a steady 60 Hz program never waits a whole frame for its paint.
@@ -91,7 +98,18 @@ interface SceneItem extends TurtlePatch {
   /** Paints completed before this item last changed its look or its place in the order. */
   changedAt: number
 }
+/** A camada da partida compartilhada (MP-39): só o anfitrião a alimenta; o Python não a vê. */
+export interface TurtleRendererPresentation {
+  /** Aplica um lote validado (`readTurtlePresentationBatch`); `stale` para uma camada antiga. */
+  apply(batch: TurtlePresentationBatch): 'applied' | 'stale'
+  /** Teclas do canvas para a partida, sem repetição automática, só com uma camada viva. */
+  subscribeKeys(listener: TurtleHostKeyListener): () => void
+  counts(): TurtleHostPresentationCounts
+  /** O conteúdo atual da camada (para o anfitrião conferir; o Python não o vê). */
+  inspect(): TurtleHostPresentationContents
+}
 export interface TurtleRenderer {
+  readonly presentation: TurtleRendererPresentation
   readonly readyForActivityControls: boolean
   prepareActivityControls(): Promise<void>
   dispatchActivityControls(recipe: Pick<StudioPythonPlaytestRecipe, 'keys' | 'clicks'>): void
@@ -150,6 +168,24 @@ export function createTurtleRenderer(
   let checkpointPending = false
   let activityEventLoopReady = false
   const activityReadiness = new Set<{ resolve(): void; reject(error: Error): void }>()
+  // A camada da partida pinta sozinha quando muda, mesmo com o Python parado (programa
+  // terminado, mainloop ou pausa do Investigar); a pintura do Python não espera por ela.
+  // Essa pintura não é um quadro do programa: não conta em `paintedFrames`, não avança a pose da
+  // missão e repete o último quadro que o Python apresentou (`childFrame`), nunca as operações
+  // dele ainda sem `update()`.
+  let hostRaf: number | undefined
+  let childFrame: HTMLCanvasElement | undefined
+  /** O canvas visível já tem a partida por cima (não é mais só o quadro da criança). */
+  let canvasHasHost = false
+  function scheduleHostPaint() {
+    if (disposed) return
+    if (hostRaf !== undefined) return
+    hostRaf = requestAnimationFrame(() => {
+      hostRaf = undefined
+      if (!disposed) paintHost()
+    })
+  }
+  const host = createTurtleHostPresentation(scheduleHostPaint)
 
   function settleActivityReadiness(error?: Error) {
     for (const waiting of activityReadiness) {
@@ -318,6 +354,8 @@ export function createTurtleRenderer(
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('Canvas 2D não está disponível neste navegador.')
     context = ctx
+    // A tela fechada pelo Python (bye) ainda mostra a partida: o canvas volta com ouvintes novos.
+    if (closed && listeners.signal.aborted && !inputError) listeners = new AbortController()
     const settings = { signal: listeners.signal }
     for (const [dom, type] of [
       ['keydown', 'keypress'],
@@ -326,9 +364,18 @@ export function createTurtleRenderer(
       canvas.addEventListener(
         dom,
         (event) => {
-          if (event.key.length > 80 || closed || disposed) return
+          if (event.key.length > 80 || disposed) return
+          const modified = event.ctrlKey || event.metaKey || event.altKey
+          // A partida compartilhada recebe a tecla também; o programa da criança continua igual.
+          // A soltura chega sempre (mesmo com Ctrl ou Shift já apertado), pela tecla física.
+          if (dom === 'keyup' || !modified)
+            host.key(event.code || event.key, event.key, dom === 'keydown', event.repeat)
           // Browser navigation shortcuts remain available; game keys stay in the canvas.
-          if (event.ctrlKey || event.metaKey || event.altKey) return
+          if (modified) return
+          if (closed) {
+            if (host.live() && event.key !== 'Tab') event.preventDefault()
+            return
+          }
           const key = CODE_NAMES[event.code] ?? KEY_NAMES[event.key] ?? event.key
           // Auto-repeat of a key whose press is still waiting adds nothing for Python.
           if (
@@ -355,6 +402,7 @@ export function createTurtleRenderer(
       settings,
     )
     canvas.addEventListener('contextmenu', (event) => event.preventDefault(), settings)
+    canvas.addEventListener('blur', () => host.release(), settings)
     container.append(canvas)
     return ctx
   }
@@ -447,9 +495,16 @@ export function createTurtleRenderer(
   function dropLayer(id?: number) {
     if (id === undefined || layer?.items.has(id)) layer = undefined
   }
-  function paint() {
-    if (!dirty || closed) return
-    const ctx = ensureCanvas()
+  /** A partida por cima do desenho da criança; o placar e o aviso no espaço da tela. */
+  function drawHost(ctx: CanvasRenderingContext2D) {
+    sceneSpace(ctx)
+    host.draw(ctx)
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    host.drawOverlay(ctx, width, height)
+    canvasHasHost = true
+  }
+  /** O desenho da criança como o Python o deixou (fundo, camada retida e itens). */
+  function renderChild(ctx: CanvasRenderingContext2D) {
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, width, height)
     const retained = retain()
@@ -461,12 +516,95 @@ export function createTurtleRenderer(
     sceneSpace(ctx)
     let index = 0
     for (const item of scene.values()) if (index++ >= retained) draw(ctx, item)
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+  }
+  /** O último quadro apresentado pela criança, guardado sem a partida (se ainda vale). */
+  function presentedChildFrame() {
+    return childFrame &&
+      childFrame.width === width &&
+      childFrame.height === height &&
+      presentedWidth === width &&
+      presentedHeight === height
+      ? childFrame
+      : undefined
+  }
+  /**
+   * Guarda o canvas visível (só o quadro da criança) sem a partida, para a pintura da camada repetir
+   * enquanto o Python tem operações ainda sem `update()` (laço com tracer(0), pausa do Investigar).
+   */
+  function keepChildFrame() {
+    if (!canvas) return
+    childFrame ??= document.createElement('canvas')
+    if (childFrame.width !== width || childFrame.height !== height) {
+      childFrame.width = width
+      childFrame.height = height
+    }
+    const frame = childFrame.getContext('2d')
+    if (!frame) return
+    frame.setTransform(1, 0, 0, 1, 0, 0)
+    frame.clearRect(0, 0, width, height)
+    frame.drawImage(canvas, 0, 0)
+  }
+  /** Um quadro do programa da criança (o `update()` do Python). */
+  function paint() {
+    if (!dirty || closed) return
+    const ctx = ensureCanvas()
+    renderChild(ctx)
+    canvasHasHost = false
+    if (host.live()) {
+      keepChildFrame()
+      drawHost(ctx)
+    } else childFrame = undefined
     dirty = false
     frameSequence++
     mission.present()
     presentedWidth = width
     presentedHeight = height
     lastPaintAt = performance.now()
+  }
+  /**
+   * Só a camada da partida mudou. Não é um quadro do programa: o desenho da criança é o último que
+   * ela apresentou (a cena, se nada mudou desde então; senão o quadro guardado).
+   */
+  function paintHost() {
+    if (!host.live()) return
+    const ctx = ensureCanvas()
+    // A partida acabou de chegar e o canvas ainda é o último quadro da criança: guarda-o antes.
+    if (
+      !closed &&
+      dirty &&
+      !canvasHasHost &&
+      !presentedChildFrame() &&
+      presentedWidth === width &&
+      presentedHeight === height
+    )
+      keepChildFrame()
+    const frame = presentedChildFrame()
+    if (!closed && !dirty) {
+      renderChild(ctx)
+      keepChildFrame()
+    } else {
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, width, height)
+      if (!closed && frame) ctx.drawImage(frame, 0, 0)
+      else {
+        // Tela fechada pelo `bye()` ou o Python ainda sem o primeiro quadro: só o fundo.
+        ctx.fillStyle = background
+        ctx.fillRect(0, 0, width, height)
+      }
+    }
+    drawHost(ctx)
+  }
+  /** A imagem da criança sem a partida, para a captura (capa e miniatura do projeto). */
+  function childOnly(): HTMLCanvasElement | undefined {
+    if (dirty) return presentedChildFrame()
+    const image = document.createElement('canvas')
+    image.width = width
+    image.height = height
+    const ctx = image.getContext('2d')
+    if (!ctx) return
+    renderChild(ctx)
+    return image
   }
   function present() {
     active()
@@ -642,10 +780,16 @@ export function createTurtleRenderer(
         mission.clearStage()
         settleActivityReadiness(new Error('A tela Turtle foi fechada.'))
         releaseScreen()
+        // A partida continua visível sem a tela da criança.
+        if (host.live()) scheduleHostPaint()
         break
     }
   }
   function releaseScreen() {
+    // O canvas com o foco sai da página: nenhuma tecla da partida fica presa.
+    host.release()
+    childFrame = undefined
+    canvasHasHost = false
     listeners.abort()
     wake()
     for (const image of images.values()) image.close()
@@ -661,6 +805,15 @@ export function createTurtleRenderer(
     context = undefined
   }
   return {
+    presentation: {
+      apply(batch) {
+        active()
+        return host.apply(batch)
+      },
+      subscribeKeys: (listener) => host.subscribeKeys(listener),
+      counts: () => host.counts(),
+      inspect: () => host.inspect(),
+    },
     missionPose(objectId) {
       if (disposed || closed || !actorItems.get(objectId)?.every((id) => scene.has(id))) return null
       return mission.read(objectId)
@@ -733,12 +886,16 @@ export function createTurtleRenderer(
         STUDIO_SNAPSHOT_LIMITS.width / canvas.width,
         STUDIO_SNAPSHOT_LIMITS.height / canvas.height,
       )
+      // Com a partida na tela, a captura é só o desenho da criança: a camada da partida mostra a
+      // pista privada e as tartarugas dos outros, e a captura vira capa e miniatura do projeto.
+      const source = host.live() ? childOnly() : canvas
+      if (!source || source.width !== canvas.width || source.height !== canvas.height) return null
       const image = document.createElement('canvas')
       image.width = Math.max(1, Math.round(canvas.width * scale))
       image.height = Math.max(1, Math.round(canvas.height * scale))
       const ctx = image.getContext('2d')
       if (!ctx) return null
-      ctx.drawImage(canvas, 0, 0, image.width, image.height)
+      ctx.drawImage(source, 0, 0, image.width, image.height)
       // Copy the presented frame now; encoding may finish after another frame paints.
       const capturedSequence = frameSequence
       const capturedCanvas = canvas
@@ -865,11 +1022,14 @@ export function createTurtleRenderer(
       actorItems.clear()
       if (disposed) return
       disposed = true
+      host.dispose()
       settleActivityReadiness(new Error('A execução Turtle foi encerrada.'))
       wake(new Error('A execução Turtle foi encerrada.'))
       listeners.abort()
       if (raf !== undefined) cancelAnimationFrame(raf)
       raf = undefined
+      if (hostRaf !== undefined) cancelAnimationFrame(hostRaf)
+      hostRaf = undefined
       if (presentationTimer !== undefined) clearTimeout(presentationTimer)
       presentationTimer = undefined
       pendingPresent?.reject(new Error('A execução Turtle foi encerrada.'))
@@ -877,7 +1037,7 @@ export function createTurtleRenderer(
       for (const image of images.values()) image.close()
       images.clear()
       scene.clear()
-      layer = layerSurface = lastId = undefined
+      layer = layerSurface = childFrame = lastId = undefined
       inputs.length = 0
       canvas?.remove()
       canvas = undefined
