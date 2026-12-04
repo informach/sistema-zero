@@ -2323,3 +2323,26 @@ As baterias completas de assistência e publicação Python passaram, respectiva
 dependentes do CI da composição. O workflow de imagem C06 `47342112433` terminou verde,
 com recibo final, contratos, cenas regionais e Python/Three reais sem rede. Não foi feita
 implantação manual do Worker nem alteração em produção.
+
+### Qualificação da coordenação — quatro fixtures restantes de aprendizagem (04/12/2026)
+
+A tipagem dedicada `47344454711` de `f6804f3dc`, job `145080401033`, encontrou quatro
+pontos de teste. A coordenação assumiu `members/tests/fakes/{live-workspace-in-memory,
+native-learning-lesson-assets}.ts`, `tests/integration/profiles-overview.test.ts` e
+`tests/unit/parent-report.test.ts`, sem mudar o runtime reservado da Jornada ou seus ports.
+O helper de workspace passa apenas os campos aceitos. O leitor nativo recebe o tipo do
+contexto de armazenamento, com contrato `StudioLessonOwner` explícito; os dois fatos de
+teste declaram os tipos correspondentes.
+
+Cinco arquivos completos passaram, seriais: relatório parental 9/33, perfis 3/12, ao vivo
+8/66, continuidade Pinta 4/26 e entregas Estúdio 9/47; total 33 testes/184 verificações.
+Biome limpo. São provas com o harness simulado, não integração SQL/Auth real. O SQL
+`47343850756` de `7993937af` passou 9/9; o delta posterior até `f6804f3dc` foi limitado
+a fixtures member-shell e documentação. Interfaces `47344454706` de `f6804f3dc` verdes.
+O aceite final exige os tipos e CI da composição corrigida.
+
+Antes de publicar estes ajustes, novo fast-forward incorporou `c3c994fca`, incluindo o
+pacote familiar v2 e suas regras de catálogo/proporcionalidade. Não houve interseção com os
+quatro fixtures corrigidos. Os 33 testes/184 verificações foram repetidos depois do avanço,
+e os checks oficiais de SDK 3D e perfil continuaram verdes, com os mesmos hashes qualificados.
+A incorporação preserva a entrega externa; não é aceite integral do novo pacote comercial.

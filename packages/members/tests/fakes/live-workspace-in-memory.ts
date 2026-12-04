@@ -36,7 +36,6 @@ export class InMemoryLiveWorkspaceRepository implements LiveWorkspaceRepository 
       ? await this.findBinding(
           {
             userId: workspace.learnerId,
-            subjectKind: 'learner_profile' as const,
             accountId: workspace.accountId,
           },
           blockId,

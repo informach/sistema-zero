@@ -11,7 +11,10 @@ import type {
   LearningLessonAssetsQuery,
   LearningLessonAssetsReader,
 } from '../../src/domain/ports/learning-lesson-assets-reader.port'
-import type { StudioLessonBindingRepository } from '../../src/domain/ports/studio-lesson-binding-repository.port'
+import type {
+  StudioLessonBindingRepository,
+  StudioLessonOwner,
+} from '../../src/domain/ports/studio-lesson-binding-repository.port'
 import type { StudioSubmissionRepository } from '../../src/domain/ports/studio-submission-repository.port'
 import {
   assertLessonDrawingOwner,
@@ -32,12 +35,17 @@ export class InMemoryLearningLessonAssetsReader implements LearningLessonAssetsR
       throw new LessonNotFoundError()
     const course = await this.courses.findCourseById(lesson.courseId)
     if (!course) throw new LessonNotFoundError()
-    const owner =
+    const owner: StudioLessonOwner =
       context.kind === 'adult_account'
-        ? { userId: context.accountId, accountId: context.accountId }
+        ? {
+            userId: context.accountId,
+            accountId: context.accountId,
+            subjectKind: context.kind,
+          }
         : {
             userId: context.scope.identity.profileId,
             accountId: context.scope.identity.creatorAccountSnapshotId,
+            subjectKind: context.kind,
           }
     return {
       lesson,
