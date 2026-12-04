@@ -428,9 +428,8 @@ export function homeForRole(role: string): string {
  * explícita de visão compartilhada. Mesma régua de prefixo por segmento do `prefixMatches`.
  */
 const PLATFORM_SCOPED_PREFIXES = [
-  '/admin/hoje',
-  // As telas de cada fila seguem o filtro; a Caixa tem o próprio filtro de público (Família e
-  // Kids juntos por padrão) e não entra nesta lista.
+  // Fora desta lista de propósito: o Hoje e a Caixa mostram as duas comunidades (a Caixa tem o
+  // próprio filtro de público). As telas de cada fila seguem o filtro (`/admin/professor`).
   // A cobertura das seis habilidades é lida por comunidade (`audience=`).
   '/admin/mapa-de-habilidades',
   '/admin/verificacao-de-idade',

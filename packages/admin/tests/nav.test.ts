@@ -232,7 +232,8 @@ describe('nav — abas', () => {
 
 describe('nav — filtro de público (Família × Kids)', () => {
   test('ensino e negócio seguem o filtro; infraestrutura e auditoria são das duas comunidades', () => {
-    expect(pathIsPlatformScoped('/admin/hoje')).toBe(true)
+    // O Hoje mostra as duas comunidades (Caixa, encontros e o dia de ontem).
+    expect(pathIsPlatformScoped('/admin/hoje')).toBe(false)
     expect(pathIsPlatformScoped('/admin/professor/entregas')).toBe(true)
     expect(pathIsPlatformScoped('/admin/professor/recados')).toBe(true)
     // Encontros lê a agenda sem comunidade: mostra as duas (e as salas também).

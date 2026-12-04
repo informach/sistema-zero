@@ -38,7 +38,6 @@ const { PlatformProvider } = await import('../../src/components/admin/platform-p
 const { setPlatform } = await import('../../src/components/admin/platform-store')
 const { RecadosClient } = await import('../../src/app/admin/professor/recados/recados-client')
 const { EntregasClient } = await import('../../src/app/admin/professor/entregas/entregas-client')
-const { waitingItems } = await import('../../src/app/admin/professor/professor-home-client')
 
 const calls: Array<{ path: string; params: URLSearchParams; method: string; body: unknown }> = []
 const originalFetch = globalThis.fetch
@@ -234,21 +233,4 @@ test('Recados aberto pela Home: o nome vem dos recados de quem mandou, nunca do 
   expect(bySubject?.params.get('audience')).toBe('kids')
   expect(bySubject?.params.has('userId')).toBe(false)
   expect(replaced.at(-1)).toBe('/admin/professor/recados')
-})
-
-test('Hoje: o link de um recado leva só o id, sem o nome da criança', () => {
-  const items = waitingItems(
-    {
-      counts: { pendingSubmissions: 0, unreadThreads: 1, moderationPending: 0, openReports: 0 },
-      recent: {
-        submissions: [],
-        threads: [threadRow('t1', 'kids', 'Davi')] as never,
-      },
-    },
-    'kids',
-  )
-  const recado = items.find((item) => item.kind === 'recados')
-  expect(recado?.href).toBe('/admin/professor/recados?abrir=t1')
-  expect(recado?.href.includes('Davi')).toBe(false)
-  expect(recado?.name).toBe('Davi')
 })

@@ -154,7 +154,7 @@ describe('Equipe e filas', () => {
   })
 
   test('falha ao carregar vira aviso com "tentar de novo", nunca tabela vazia', async () => {
-    globalThis.fetch = (() =>
+    globalThis.fetch = ((_input: string | URL | Request) =>
       Promise.resolve(
         new Response(JSON.stringify({ error: { code: 'X', message: 'fora' } }), { status: 502 }),
       )) as typeof fetch

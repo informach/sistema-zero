@@ -149,6 +149,10 @@ describe('loadCaixa', () => {
     expect(keys).toContain('projetos:estudio:bloco-1:33333333-3333-4333-8333-333333333333')
     expect(keys).toContain('recados:conversa:t-geral')
     expect(keys).not.toContain('recados:conversa:t-entrega')
+    // O link do recado leva só o id, nunca o nome da criança.
+    const recado = caixa.items.find((item) => item.key === 'recados:conversa:t-geral')
+    expect(recado?.href).toBe('/admin/professor/recados?abrir=t-geral')
+    expect(recado?.who).toBe('Raio Azul')
     expect(caixa.queues.find((q) => q.key === 'projetos')?.count).toBe(3)
     expect(caixa.help).toEqual({ awaitingTeam: 2, oldestAt: AT })
     const chamado = caixa.items.find((item) => item.key === 'ajuda:chamado:tk-1')

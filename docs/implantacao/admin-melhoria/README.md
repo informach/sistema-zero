@@ -26,7 +26,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 2 | Filas da equipe: dono, substituto, prazo, ausências, "Passar para" | helpdesk, core, gateway | publicado |
 | 3 | Configuração › Equipe e filas | admin | publicado |
 | 4 | Caixa única | admin, gateway | publicado |
-| 5 | Hoje | admin | pendente |
+| 5 | Hoje | admin | publicado |
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | pendente |
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | pendente |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | pendente |
@@ -229,3 +229,38 @@ Provas na máquina:
 - `caixa-logic` 6/6, `caixa-server` 7/7, `caixa-client` 4/4;
 - `atendimento-panel`, `turma-community-scope`, `mastery-review` e `nav`;
 - gateway `arquipelago-revisoes-config`.
+
+### Lote 5: Hoje
+
+O que entrou:
+- `/admin/hoje` (`hoje-client.tsx`, regras em `lib/hoje.ts`) mostra:
+  - o aviso de quem está fora hoje e quem cobre;
+  - o que vence hoje ou amanhã com a pessoa, inclusive o que já venceu, lido da Caixa;
+  - as filas da equipe com itens, vencidos e quem responde hoje (com ausência e cobertura);
+  - os encontros do dia;
+  - "Ontem", com Família e Kids juntos: assinaturas novas, saídas, recebido pelo dia do
+    pagamento (como o Resumo de Vendas) e cobranças criadas que falharam.
+- O Hoje saiu do filtro de público: ele mostra as duas comunidades.
+- O código do Hoje antigo saiu (`professor-home-client.tsx`). Os encontros do dia moram em
+  `components/admin/today-meetings.tsx`.
+- `admin/CLAUDE.md` descreve o Hoje novo e o filtro de público.
+
+Revisão (`code-review` high): 2 achados importantes e 7 menores, todos corrigidos.
+- Falha da Caixa, da configuração ou das ausências vira aviso, nunca "nada vence".
+- O recebido de ontem conta pelo dia do pagamento.
+- O fim da janela de ontem é 1 ms antes da meia-noite.
+- Vencidos de fila cheia ganham "+".
+- O dia vira sozinho com a aba aberta.
+- A coluna de dono mostra quem cobre.
+- O aviso diz "hoje" quando a ausência termina hoje.
+- O cartão de ontem diz que soma as duas comunidades.
+- O código morto saiu.
+
+O teste de privacidade do link do recado (só o id, nunca o nome) foi da fixture do Hoje antigo
+para o teste da Caixa.
+
+Correção do Lote 3: o CI de tipos do admin acusou o tipo de um `fetch` falso no teste da tela
+Equipe e filas. Corrigido.
+
+Provas na máquina: `hoje` 6/6, `caixa-server` 7/7, `equipe-client` 9/9,
+`turma-community-scope`, `nav`.
