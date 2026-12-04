@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Escopo do crédito do curso avulso (proposta Família, Etapa 2, 04/12/2026)
+
+`POST /auth/internal/family-commerce-authority` aceita `op: 'course_credit_scope'`
+(`{accountId, familyId}`, contrato no core). Mesmo leitor do checkout
+(`family-commerce-scope.reader.ts`, RR readonly, janela ≤ 2 s que começa antes da conexão):
+exige `manage_billing` da conta NESTA família `active` (o segundo adulto, que só tem
+`manage_family`, e família `closed`/`recovery_pending` recebem `family: null`). Devolve
+`familyVersion`, o principal e os adultos ATUAIS (pertença vigente + conta ativa, ordem por id,
+até `FAMILY_ADULT_CAPACITY`; mais que isso é 503, nunca corte). A janela não passa do `ends_at` de
+nenhum adulto listado. Família sem principal → `null`. Sem migration. Prova:
+`tests/db/family-commerce-authority.test.ts` (`FAMILY_IDENTITY_TEST_DATABASE_URL`).
+
 ## Roster do Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 `POST /auth/internal/family-showcase-roster` (`routes/family-showcase-roster.routes.ts`,

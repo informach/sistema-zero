@@ -1,0 +1,61 @@
+# Achados e correções
+
+**Revisão em andamento.** Candidatos estáticos ainda exigem reprodução e triagem antes de serem
+declarados defeitos corrigidos. Não contar testes propostos como executados.
+
+| ID | Prioridade | Achado | Estado |
+| --- | --- | --- | --- |
+| FAM-00 | P1 | Hooks internos do Auth interceptam healthcheck público | Correção isolada integrada na branch de revisão; aguarda CI/deploy |
+| FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Reprodução e correção em andamento |
+| FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Em reprodução |
+| FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Em reprodução |
+| FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Em reprodução |
+| FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Em reprodução |
+| FAM-06 | P2 | Comunidade parental permite anexos livres | Em reprodução |
+| FAM-07 | P2 | Cursos parentais Kids/parents não são projetados no Família | Em confirmação da entrega e consumidores |
+| FAM-08 | P2 | Falha do catálogo é exibida como ausência de cursos publicados | Em reprodução |
+| FAM-09 | P2 | Retomada ignora primeira aula iniciada sem conclusão | Em reprodução |
+| FAM-10 | P2 | Cartão semanal converte falha de leitura em zero ou ausência de limite | Em reprodução |
+| FAM-11 | P1 | Aceitação de duas bases pode atravessar a entrega concorrente | Em reprodução |
+| FAM-12 | P2 | Anual familiar perde a origem factual do bônus | Em reprodução |
+| FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Em reprodução |
+| FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Em reprodução |
+
+## FAM-00 — readiness do Auth
+
+Deployment `25544076-0695-4908-b357-5118226ee211`, composição `ca04242aa` no staging:
+migrations terminaram com código zero, processo escutou em `3002`/`::`, mas as 14 tentativas do
+healthcheck `/readyz` receberam HTTP 401. O CI de testes havia passado; o rollout parou no Auth.
+
+Os `onRequest` de `guardian-subject-context.routes.ts` e `team-operation-authority.routes.ts`
+exigiam as respectivas credenciais antes do roteamento, inclusive para health. A reprodução
+independente com os módulos f8 reais mostrou que cada hook isoladamente causa 401 sem alcançar
+o probe de readiness. Isso não foi tratado como falha de porta, banco ou variável desconhecida.
+
+A correção é da outra frente, commit local `438127a19`. Foi conferida e incorporada isoladamente
+em `ee6e0ac79`, sem trazer J2b/J4c/J5 ou suas migrations. Restringe os hooks ao caminho privado
+canônico e sua barra final; mantém autenticação/no-store antes de parse nas folhas privadas.
+
+O teste de regressão foi fortalecido para construir os serviços reais sobre ports explícitos,
+sem `as never`, testar `/health` e `/readyz` e proteger as duas rotas privadas com e sem barra.
+Resultado local: **2 testes, 11 verificações, zero falhas**, Bun 1.3.11. É composição HTTP real
+com probe de prontidão controlado, não prova do banco ou do login completo. Biome dos três
+arquivos passou. A publicação corrigida precisa de CI e rollout próprios antes de ser aceita.
+
+## Funcionalidades parciais e gates, separados dos defeitos
+
+- Gestão do pacote pelo segundo adulto: convite/guarda já existem, mas falta o contrato familiar
+  de cobrança/cancelamento com confirmação e aviso aos dois, preservando compras pessoais,
+  cartão e dados fiscais do titular. Não resolver concedendo acesso irrestrito ao pagamento alheio.
+- Crédito de curso: regra pura e alocação estão no Core; produtor factual entrou depois do
+  snapshot inicial (`a77775e6a`) e será incluído na revisão. Reserva, uso único, consentimento
+  do outro titular, reversões e entrada pública precisam de composição demonstrada.
+- Devolução anual por componente e entrada das extras no acordo recorrente ainda têm partes
+  explicitamente pendentes. Não declarar completas apenas pelo cálculo puro ou cobrança inicial.
+- Trilhas editoriais e bibliotecas no Família, guias, sugestão e demonstração adulta não estão
+  fechadas. Conferência automática ainda tem regras não compostas; bloquear qualificação dos
+  percursos que dependem delas.
+- A Jornada compartilhada continua parcial; J2b-3 e os demais aceites não são substituídos por
+  estes ajustes. Escola E/G/A/K/F não iniciada permanece fora de uma declaração de entrega.
+- Domínio, migração produtiva dos compradores, aparelhos físicos, acordos de equipe e revisões
+  jurídica/contábil exigem suas próprias provas e responsáveis. Nada disso foi presumido pelo CI.

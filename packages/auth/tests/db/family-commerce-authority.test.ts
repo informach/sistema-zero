@@ -129,6 +129,60 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
     ).toMatchObject({ family: null })
   })
 
+  test('crédito do curso: só quem cobra vê os adultos atuais da família, nunca os que saíram', async () => {
+    const own = await family(),
+      partner = await family(),
+      former = await family(),
+      repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
+    const soon = new Date(now.getTime() + 1_000)
+    await connection.db.insert(familyMembers).values([
+      {
+        familyId: own.familyId,
+        userId: partner.accountId,
+        permissions: ['manage_family'],
+        startsAt: now,
+        endsAt: soon,
+      },
+      {
+        familyId: own.familyId,
+        userId: former.accountId,
+        permissions: ['manage_family'],
+        startsAt: new Date(now.getTime() - 60_000),
+        endsAt: now,
+      },
+    ])
+    const request = {
+      op: 'course_credit_scope' as const,
+      accountId: own.accountId,
+      familyId: own.familyId,
+    }
+    expect(await repo.answer(request, now)).toEqual({
+      op: 'course_credit_scope',
+      accountId: own.accountId,
+      familyId: own.familyId,
+      checkedAt: now.toISOString(),
+      // A janela não passa do fim da pertença de um adulto listado.
+      validUntil: soon.toISOString(),
+      family: {
+        familyVersion: expect.any(Number),
+        principalAccountId: own.accountId,
+        adultAccountIds: [own.accountId, partner.accountId].sort(),
+      },
+    })
+    // Sem manage_billing nesta família, ou em família alheia: nenhum adulto é revelado.
+    expect(await repo.answer({ ...request, accountId: partner.accountId }, now)).toMatchObject({
+      family: null,
+    })
+    expect(
+      await repo.answer({ ...request, accountId: own.accountId, familyId: former.familyId }, now),
+    ).toMatchObject({ family: null })
+    await connection.db
+      .update(familyAccounts)
+      .set({ state: 'closed' })
+      .where(eq(familyAccounts.id, own.familyId))
+    expect(await repo.answer(request, now)).toMatchObject({ family: null })
+  })
+
   test('B conserva seleção na recuperação após saída de A sem promoção automática à cobrança', async () => {
     const a = await family(),
       b = await family(),
