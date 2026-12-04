@@ -70,11 +70,12 @@ jobs:
           package: packages/hub
           port: '55432'
           databases: hub_review_ci
-          command: bun test tests/db tests/integration/community-agreements-actual.test.ts
+          command: bun test tests/db tests/integration/community-agreements-actual.test.ts tests/integration/family-showcase-v2-actual.test.ts
           database_env:
             TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
             HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
             HUB_GENERAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+            FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
         - service: Messaging
           package: packages/messaging
           port: '55432'

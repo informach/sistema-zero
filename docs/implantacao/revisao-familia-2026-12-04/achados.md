@@ -474,3 +474,18 @@ preservado. O witness familiar inclui também as versões das saídas. Prova ini
 saída existente antes da leitura e surgindo durante o claim da cotação, sem cobrança extra.
 O sentido inverso (begin da saída sob a mesma trava e witness antes da leitura) será integrado
 com a frente33–35; não declarar a corrida inteira resolvida apenas por esta primeira cerca.
+
+## Regressões encontradas pelo CI — composição do acervo e do aceite
+
+O CI d6b622c21 terminou reprovado só na contagem antiga de exemplos do Estúdio:191 exemplos,
+incluindo os seis novos Jogo de Treino, eram comparados com185. A expectativa foi atualizada;
+a passagem de TODOS os exemplos e a lista exata dos dois acima do limiar continuam obrigatórias.
+Prova focal17/235 verde. Não mudou a implementação do editor nem seu limiar.
+
+O SQL Hub26972f413 apontou a expectativa do recibo de exclusão sem a nova categoria de aceites;
+os tipos apontaram dez acessos a JSON unknown em fixtures. Agora os contratos são parseados e
+a exclusão declara a categoria nova, sem remover testes. Regressão20/104 em seis arquivos,
+sem skips, com bancos GUID próprios; wrappers anteriores com variável ausente foram apenas
+diagnóstico de harness, não aceite SQL. Biome45 arquivos verde. As fontes reais do Mural V2
+entraram explicitamente no CI e receberam a variável de teste que antes as deixava ignoradas.
+O deploy continua sem aceite enquanto o SHA integrado não passar e estiver de fato implantado.

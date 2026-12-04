@@ -1,8 +1,12 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
+import {
+  COMMUNITY_AGREEMENT,
+  CommunityAgreementStateSchema,
+} from '@sistemazero/core/community-agreements'
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import { REGULAR_SESSION_HEADER } from '@sistemazero/core/security'
+import { z } from 'zod'
 import { adminHeaders, buildApp, jsonRequest, studentHeaders } from '../helpers'
 
 async function seedChannel(ctx: ReturnType<typeof buildApp>, _options: unknown) {
@@ -48,17 +52,17 @@ test('tópico/comentário/reação exigem aceite; leitura, remoção e denúncia
   expect((await post()).status).toBe(409)
   const current = await ctx.app.handle(jsonRequest('GET', '/hub/community-agreements', { headers }))
   expect(current.headers.get('cache-control')).toBe('private, no-store')
-  expect((await current.json()).receipt).toBeNull()
+  expect(CommunityAgreementStateSchema.parse(await current.json()).receipt).toBeNull()
   const cmd = command(),
     accept = () =>
       ctx.app.handle(jsonRequest('POST', '/hub/community-agreements', { headers, body: cmd }))
   const first = await accept()
   expect(first.status).toBe(200)
-  const state = await first.json()
+  const state = CommunityAgreementStateSchema.parse(await first.json())
   expect(await (await accept()).json()).toEqual(state)
   const created = await post()
   expect(created.status).toBe(201)
-  const topic = await created.json(),
+  const topic = z.object({ id: z.uuid() }).parse(await created.json()),
     other = studentHeaders(randomUUID())
   const reply = () =>
     ctx.app.handle(
@@ -96,7 +100,9 @@ test('tópico/comentário/reação exigem aceite; leitura, remoção e denúncia
     }),
   )
   expect(report.status).toBe(503)
-  expect((await report.json()).error.code).toBe('PROTECTED_REPORT_UNAVAILABLE')
+  expect(
+    z.object({ error: z.object({ code: z.string() }) }).parse(await report.json()).error.code,
+  ).toBe('PROTECTED_REPORT_UNAVAILABLE')
   expect(
     (
       await ctx.app.handle(
