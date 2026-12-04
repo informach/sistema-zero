@@ -48,6 +48,9 @@ Os dois adultos com aprendizagem coberta possuem contas, progresso, perguntas pr
 
 No remoto, a fonte de controles está em `packages/core/src/guardian-subject-context/index.ts`, `packages/auth/src/application/internal/read-guardian-subject-context.service.ts` e no adaptador de Members. Consumir a finalidade e a permissão que essa fonte realmente comprova; ela não concede automaticamente outras ações do Multiplayer. Propagar a janela original e versões sem renová-las no consumidor. Vínculo escolar e matrícula não substituem guarda nem dão acesso ao histórico doméstico.
 
+
+**Atualização remota lida em 04/12/2026:** `origin/staging` está em `634ee7ea7`. O `24ea4e912` implementa no Auth a pertença do segundo adulto, convites e saídas, além do apelido público; não tratar mais essa pertença como um contrato inexistente. O `634ee7ea7` centraliza `readParentSession` no member-shell, aceitando os portadores `kids_parent` e `regular` pela regra do Core, sem tornar sessão uma prova de guarda ou de benefício pago. Integrar essas implementações, em vez de criar versões locais ou escolher os dois primeiros adultos. Elas foram lidas, mas ainda não incorporadas à branch desta adequação. A projeção financeira da cobertura e a autorização de cada finalidade continuam exigindo suas provas próprias; a pertença sozinha não as substitui.
+
 ## 4. Prazos independentes, confirmados pela dona
 
 Após o esclarecimento nesta conversa, a dona manteve a decisão anterior sobre o Mural. Para cada publicação/projeto, resolver o fim efetivo da última fonte aplicável ao seu escopo, chamado **T**. Fontes independentes permanecem independentes; não usar o fim de qualquer assinatura da conta como T universal.

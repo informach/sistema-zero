@@ -106,14 +106,14 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-29 | Blocos e JS | 02,03,08 | [x] [Aceite local e revisão](../../../qa/multiplayer/MP-29.md), `9aa81f884` |
 | MP-30 | Catálogo/codecs Python | 08,22,29 | [ ] [Integração parcial e achados](../../../qa/multiplayer/MP-30.md) |
 | MP-31 | Formato e publicação | 02,08,27,29,30 | [ ] [Persistência local e revisão da integração](../../../qa/multiplayer/integracao-editor-20261202.md) |
-| MP-32 | Simulador quatro pessoas | 07,21,22,31 | [ ] [Núcleo local e revisão da integração](../../../qa/multiplayer/MP-32-integracao-20261202.md); faltam ponte, motores e servidor reais |
+| MP-32 | Simulador quatro pessoas | 07,21,22,31 | [ ] [Núcleo local e revisão da integração](../../../qa/multiplayer/MP-32-integracao-20261202.md); confirmações completas do controlador à página [qualificadas](../../../qa/multiplayer/MP-32-confirmacoes-da-pagina-20261204.md); faltam ligação da prévia, módulos fornecidos e servidor reais |
 | MP-33 | Harness de adapters | 05-08,18,21,22,32 | [ ] [Revisão local e paridade em quatro ambientes](../../../qa/multiplayer/MP-33-integracao-20261202.md); dependências online pendentes |
 | MP-34 | game-2d | 08,18,21,31,33 | [ ] [Ponte e adaptador locais](../../../qa/multiplayer/MP-33-integracao-20261202.md); aceite completo pendente |
 | MP-35 | game-2d-advanced | 08,18,21,31,33 | [ ] [Revisão e integração locais](../../../qa/multiplayer/MP-35-integracao-20261202.md); compilação de campanha e dependências online pendentes |
 | MP-36 | game-3d | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-36-integracao-20261202.md) |
 | MP-37 | game-3d-advanced | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-37-integracao-20261203.md), `1c1877194`; online pendente |
 | MP-38 | world-3d | 08,18,21,31,33 | [ ] [Revisão e integração local](../../../qa/multiplayer/MP-38-integracao-20261203.md), `25e049cca`; online pendente |
-| MP-39 | python-turtle | 08,22,30,31,33 | [ ] |
+| MP-39 | python-turtle | 08,22,30,31,33 | [ ] [Componente local incorporado após revisão](../../../qa/multiplayer/MP-39-revisao-integracao-20261204.md); módulo fornecido, runner e aceite integrado pendentes |
 | MP-40 | python-pgzero | 08,22,30,31,33 | [ ] |
 | MP-41 | python-pygame | 08,22,30,31,33 | [ ] |
 | MP-42 | python-raylib-2d | 08,22,30,31,33 | [ ] |
