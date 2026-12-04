@@ -2258,3 +2258,18 @@ Saúde anterior 1/4, Saúde nativa 1/15, ativação de fonte 6/20 e exclusão de
 provas de expiração/concorrência mantidos. Atualização externa `8523145fa` incorporada por FF,
 sem interseção com o ajuste; J1 e as novas capas dos cursos continuam sendo entregas externas.
 Esse resultado não é aceite da Jornada/Escola nem substitui o CI global do commit composto.
+
+### Qualificação da coordenação — tema gerado do Família (04/12/2026)
+
+O CI `47319427270` de `2aa2c25fd` teve 16 jobs auxiliares verdes e falhou no principal
+(`144999303474`): `ui/tests/lesson-theme.test.ts:85` encontrou CSS gerado desatualizado.
+Aliases de nível e regras de impressão do cartão estavam na fonte desde a área dos pais,
+mas faltavam na saída compilada. RED local reproduzido; a coordenação regenerou somente
+`familia/src/app/globals.generated.css` pelo script oficial, sem editar a fonte, o gerador ou
+o teste. O arquivo de regressão passou com 8 testes/30 verificações.
+
+Melhoria de retorno antecipado em `.github/workflows/familias-escolas-ui.yml`: o mesmo
+`lesson-theme.mjs ... --check` roda após instalar dependências, antes das provas Chromium.
+Mantidos os gates globais e de igualdade. `78605edd1` teve SQL 9/9 e tipos 5/5 verdes;
+o CI completo da composição ainda precisa passar. Novos avanços de conteúdo foram
+incorporados até `ad94615a6`, sem interseção com esse ajuste.

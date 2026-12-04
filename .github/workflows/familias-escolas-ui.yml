@@ -30,6 +30,11 @@ jobs:
         run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - name: Instalar dependências
         run: bun install --frozen-lockfile
+      - name: Conferir tema gerado do Família antes das provas de navegador
+        run: >-
+          bun --no-env-file packages/ui/scripts/lesson-theme.mjs
+          packages/familia/src/app/globals.css
+          packages/familia/src/app/globals.generated.css --check
       - name: Instalar Chromium do consumidor
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Recuperação de análise e remoção adulta, confirmação e isolamento da sessão
