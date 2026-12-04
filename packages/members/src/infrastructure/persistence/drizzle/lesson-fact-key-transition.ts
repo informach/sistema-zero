@@ -14,7 +14,8 @@ export type LessonFactExecutor = Pick<Database, 'transaction'>
  * - uma linha do mesmo UUID e da mesma aula com o OUTRO tipo de sujeito: a versão do J2 juntava as
  *   duas; agora a gravação é recusada como conflito (409), sem misturar os sujeitos.
  * Cada tentativa roda num ponto de salvamento, para o erro não abortar a transação de quem chama.
- * Sai no J2b-2, junto com a chave antiga.
+ * Depois do contrato (J2b-2) as chaves antigas não existem e ele só repassa a gravação; sai na
+ * J2b-2b, quando a versão da J2b-1 já não está em execução em nenhum ambiente.
  */
 export async function upsertLessonFact<T>(
   executor: LessonFactExecutor,
@@ -33,15 +34,31 @@ export async function upsertLessonFact<T>(
   }
 }
 
-/** 23505 numa chave única que não é a nova (`*_subject_key_uq`): a chave antiga. */
+/**
+ * As chaves sem o tipo do sujeito que a J2b-1 ainda via ao lado das novas. Depois do contrato
+ * (J2b-2, 0255) elas não existem, e nenhum 23505 cai aqui: o erro segue como veio.
+ */
+const LEGACY_LESSON_FACT_KEYS = new Set([
+  'lesson_navigation_user_id_lesson_id_pk',
+  'lesson_block_progress_user_id_block_id_pk',
+  'lesson_section_progress_user_id_lesson_id_section_id_pk',
+  'lesson_material_downloads_lesson_id_attachment_id_user_id_pk',
+  'studio_lesson_bindings_user_id_block_id_pk',
+  'lesson_completions_user_lesson_uq',
+  'lesson_progress_user_lesson_uq',
+  'studio_submissions_user_block_uq',
+  'course_ratings_user_course_uq',
+])
+
+/** 23505 numa das chaves antigas, sem o tipo do sujeito. */
 function legacyLessonFactKeyViolation(error: unknown): boolean {
   let current = error
   for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
     const candidate = current as { code?: unknown; constraint_name?: unknown; cause?: unknown }
     if (candidate.code === '23505')
-      return !(
+      return (
         typeof candidate.constraint_name === 'string' &&
-        candidate.constraint_name.endsWith('_subject_key_uq')
+        LEGACY_LESSON_FACT_KEYS.has(candidate.constraint_name)
       )
     current = candidate.cause
   }

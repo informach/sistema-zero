@@ -37,7 +37,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /**
  * As leituras da rota das evidências (lote 18, seção 3.3), SÓ `select`, sempre pelo PERFIL e com os
- * índices que já existem: `lesson_completions_user_lesson_uq`, `lesson_evidence_owner_idx (user_id,
+ * índices que já existem: `lesson_completions_user_subject_lesson_uq`, `lesson_evidence_owner_idx (user_id,
  * lesson_id, created_at)`, `quiz_attempts_user_block_idx` e a PK de `lesson_navigation`.
  * - Das verificações do projeto só sai `payload -> 'results'`, e agregado no banco (a primeira vez
  *   que cada objetivo passou e as tentativas até ela): o projeto (`payload.project`) e as regras
@@ -53,7 +53,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
   /**
    * Lote 19 (`timelineSince`): três leituras de UM perfil, cada uma com os `limit + 1` mais novos
    * entre `since` e `until`, pelos índices de sempre (`lesson_evidence_owner_idx`,
-   * `lesson_completions_user_lesson_uq`, `quiz_attempts_user_block_idx`). Da verificação só sai o
+   * `lesson_completions_user_subject_lesson_uq`, `quiz_attempts_user_block_idx`). Da verificação só sai o
    * `bool_and` dos resultados (`payload -> 'results'`, com o `case jsonb_typeof` do `skillFacts`;
    * sem resultado ou com item que não é objeto, `false`): o projeto, as regras e a dica ficam no
    * banco. Do quiz, só a data e se passou (as respostas ficam).

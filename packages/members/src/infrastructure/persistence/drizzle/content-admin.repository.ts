@@ -826,6 +826,17 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     }
   }
 
+  async courseHasLearnerFacts(courseId: string): Promise<boolean> {
+    const [row] = await this.db.execute<{ found: boolean }>(sql`select (
+      exists (select 1 from members.lesson_completions where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.lesson_progress where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.studio_submissions where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.course_ratings where course_id = ${courseId}::uuid)
+      or exists (select 1 from members.lesson_material_downloads where course_id = ${courseId}::uuid)
+    ) as found`)
+    return row?.found === true
+  }
+
   async countPublishedLessons(
     courseId: string,
     opts?: { excludeLessonId?: string; excludeModuleId?: string },

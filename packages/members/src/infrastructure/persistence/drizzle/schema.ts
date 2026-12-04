@@ -687,9 +687,9 @@ export const lessonNavigation = members.table(
   'lesson_navigation',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id').notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
@@ -698,14 +698,16 @@ export const lessonNavigation = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('lesson_navigation_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_navigation_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.lessonId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'lesson_navigation_subject_pk',
+      columns: [t.userId, t.subjectKind, t.lessonId],
+    }),
     index('lesson_navigation_account_idx').on(t.accountId),
   ],
 )
@@ -808,9 +810,9 @@ export const lessonSectionProgress = members.table(
   'lesson_section_progress',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id').notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
@@ -827,19 +829,16 @@ export const lessonSectionProgress = members.table(
     objectiveResults: jsonb('objective_results').$type<ProjectObjectiveResult[]>(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('lesson_section_progress_subject_key_uq').on(
-      t.subjectKind,
-      t.userId,
-      t.lessonId,
-      t.sectionId,
-    ),
     check(
       'lesson_section_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.lessonId, t.sectionId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'lesson_section_progress_subject_pk',
+      columns: [t.userId, t.subjectKind, t.lessonId, t.sectionId],
+    }),
     index('lesson_section_progress_account_idx').on(t.accountId),
   ],
 )
@@ -848,9 +847,9 @@ export const lessonBlockProgress = members.table(
   'lesson_block_progress',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id').notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
@@ -867,14 +866,16 @@ export const lessonBlockProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('lesson_block_progress_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'lesson_block_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.blockId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'lesson_block_progress_subject_pk',
+      columns: [t.userId, t.subjectKind, t.blockId],
+    }),
     index('lesson_block_progress_account_lesson_idx').on(t.accountId, t.lessonId),
   ],
 )
@@ -885,9 +886,9 @@ export const learningAttempts = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id').notNull(),
     lessonId: uuid('lesson_id').notNull(),
     blockId: uuid('block_id').notNull(),
@@ -967,22 +968,24 @@ export const lessonCompletions = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     lessonId: uuid('lesson_id').notNull(),
     courseId: uuid('course_id').notNull(),
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('lesson_completions_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_completions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    uniqueIndex('lesson_completions_user_lesson_uq').on(t.userId, t.lessonId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('lesson_completions_user_subject_lesson_uq').on(
+      t.userId,
+      t.subjectKind,
+      t.lessonId,
+    ),
     index('lesson_completions_user_course_idx').on(t.userId, t.courseId),
   ],
 )
@@ -995,9 +998,9 @@ export const quizAttempts = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -1031,9 +1034,9 @@ export const lessonProgress = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     lessonId: uuid('lesson_id')
       .notNull()
       .references(() => lessons.id, { onDelete: 'cascade' }),
@@ -1044,14 +1047,12 @@ export const lessonProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('lesson_progress_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    uniqueIndex('lesson_progress_user_lesson_uq').on(t.userId, t.lessonId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('lesson_progress_user_subject_lesson_uq').on(t.userId, t.subjectKind, t.lessonId),
     index('lesson_progress_user_course_updated_idx').on(t.userId, t.courseId, t.updatedAt),
   ],
 )
@@ -1066,9 +1067,9 @@ export const studioSubmissions = members.table(
     id: uuid('id').primaryKey(),
     /** Quem ENTREGOU: o perfil da criança no kids; a própria conta no adulto. */
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     /** Conta RESPONSÁVEL (kids: o pai/responsável; adulto: = user_id). Null em linhas legadas. */
     accountId: uuid('account_id'),
     blockId: uuid('block_id')
@@ -1129,14 +1130,12 @@ export const studioSubmissions = members.table(
     reviewedBy: uuid('reviewed_by'),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('studio_submissions_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'studio_submissions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    uniqueIndex('studio_submissions_user_block_uq').on(t.userId, t.blockId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('studio_submissions_user_subject_block_uq').on(t.userId, t.subjectKind, t.blockId),
     index('studio_submissions_block_idx').on(t.blockId, t.submittedAt),
   ],
 )
@@ -1189,9 +1188,9 @@ export const studioLessonBindings = members.table(
   'studio_lesson_bindings',
   {
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id').notNull(),
     blockId: uuid('block_id')
       .notNull()
@@ -1203,14 +1202,16 @@ export const studioLessonBindings = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('studio_lesson_bindings_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'studio_lesson_bindings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.userId, t.blockId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); o usuário vem na frente para as leituras por usuário.
+    primaryKey({
+      name: 'studio_lesson_bindings_subject_pk',
+      columns: [t.userId, t.subjectKind, t.blockId],
+    }),
     index('studio_lesson_bindings_account_idx').on(t.accountId),
     index('studio_lesson_bindings_workspace_idx').on(t.workspaceId),
   ],
@@ -1224,9 +1225,9 @@ export const courseRatings = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     courseId: uuid('course_id')
       .notNull()
       .references(() => courses.id, { onDelete: 'cascade' }),
@@ -1237,10 +1238,8 @@ export const courseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('course_ratings_subject_key_uq').on(t.subjectKind, t.userId, t.courseId),
-    uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito; o usuário vem na frente.
+    uniqueIndex('course_ratings_user_subject_course_uq').on(t.userId, t.subjectKind, t.courseId),
     check(
       'course_ratings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -2095,9 +2094,9 @@ export const lessonEvidence = members.table(
   {
     id: uuid('id').primaryKey(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     accountId: uuid('account_id'),
     lessonId: uuid('lesson_id').notNull(),
     blockId: uuid('block_id'),
@@ -3725,9 +3724,9 @@ export const galleryCopyAttempts = members.table(
     generation: uuid('generation').primaryKey(),
     accountId: uuid('account_id').notNull(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     blockId: uuid('block_id').notNull(),
     snapshot: jsonb('snapshot')
       .$type<import('@sistemazero/core/learning').LessonCopySnapshot>()
@@ -7150,27 +7149,24 @@ export const lessonMaterialDownloads = members.table(
     courseId: uuid('course_id').notNull(),
     attachmentId: uuid('attachment_id').notNull(),
     userId: uuid('user_id').notNull(),
-    // Jornada única (J2): dono do fato. Opcional até o contrato (J2b); o gatilho da 0243 dá o
+    // Jornada única (J2): dono do fato. Obrigatório desde o contrato (J2b-2); o gatilho da 0243 ainda dá o
     // tipo às gravações que chegam sem ele (versão anterior durante o deploy).
-    subjectKind: text('subject_kind').$type<LearningSubject['kind']>(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     firstAt: timestamp('first_at', { withTimezone: true }).notNull(),
     lastAt: timestamp('last_at', { withTimezone: true }).notNull(),
     downloads: integer('downloads').notNull().default(1),
   },
   (t) => [
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
-    // `ON CONFLICT` já mira nesta.
-    uniqueIndex('lesson_material_downloads_subject_key_uq').on(
-      t.subjectKind,
-      t.userId,
-      t.lessonId,
-      t.attachmentId,
-    ),
     check(
       'lesson_material_downloads_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
     ),
-    primaryKey({ columns: [t.lessonId, t.attachmentId, t.userId] }),
+    // Jornada única (J2b-2): a chave tem o tipo do sujeito (adulto e perfil com o mesmo UUID
+    // convivem na mesma aula); a aula continua na frente, para as contagens por aula.
+    primaryKey({
+      name: 'lesson_material_downloads_subject_pk',
+      columns: [t.lessonId, t.attachmentId, t.userId, t.subjectKind],
+    }),
     index('lesson_material_downloads_course_idx').on(t.courseId, t.lessonId),
     check('lesson_material_downloads_count_check', sql`${t.downloads} >= 1`),
   ],

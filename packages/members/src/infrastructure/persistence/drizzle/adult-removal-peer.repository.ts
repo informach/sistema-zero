@@ -88,8 +88,11 @@ function adultLessons(accountId: string) {
     and ${learningLessonSubjects.subjectKind}='adult_account')`
 }
 const byLesson =
-  (user: AnyPgColumn, lesson: AnyPgColumn, origin: AnyPgColumn | null) => (accountId: string) =>
+  (kind: AnyPgColumn, user: AnyPgColumn, lesson: AnyPgColumn, origin: AnyPgColumn | null) =>
+  (accountId: string) =>
     and(
+      // Jornada única (J2b-2): o perfil de UUID igual na mesma aula guarda os próprios fatos.
+      eq(kind, 'adult_account'),
       eq(user, accountId),
       inArray(lesson, adultLessons(accountId)),
       origin ? eq(origin, accountId) : undefined,
@@ -100,6 +103,8 @@ const adultAudience = (user: AnyPgColumn, audience: AnyPgColumn) => (accountId: 
 const LESSON_FACTS: {
   key: string
   table: PgTable
+  /** Jornada única (J2b-2): só os fatos do tipo adulto saem com a conta. */
+  kind: AnyPgColumn
   user: AnyPgColumn
   lesson: AnyPgColumn
   origin: AnyPgColumn | null
@@ -107,6 +112,7 @@ const LESSON_FACTS: {
   {
     key: 'lesson_navigation',
     table: lessonNavigation,
+    kind: lessonNavigation.subjectKind,
     user: lessonNavigation.userId,
     lesson: lessonNavigation.lessonId,
     origin: lessonNavigation.accountId,
@@ -114,6 +120,7 @@ const LESSON_FACTS: {
   {
     key: 'lesson_section_progress',
     table: lessonSectionProgress,
+    kind: lessonSectionProgress.subjectKind,
     user: lessonSectionProgress.userId,
     lesson: lessonSectionProgress.lessonId,
     origin: lessonSectionProgress.accountId,
@@ -121,6 +128,7 @@ const LESSON_FACTS: {
   {
     key: 'lesson_block_progress',
     table: lessonBlockProgress,
+    kind: lessonBlockProgress.subjectKind,
     user: lessonBlockProgress.userId,
     lesson: lessonBlockProgress.lessonId,
     origin: lessonBlockProgress.accountId,
@@ -128,6 +136,7 @@ const LESSON_FACTS: {
   {
     key: 'learning_attempts',
     table: learningAttempts,
+    kind: learningAttempts.subjectKind,
     user: learningAttempts.userId,
     lesson: learningAttempts.lessonId,
     origin: learningAttempts.accountId,
@@ -135,6 +144,7 @@ const LESSON_FACTS: {
   {
     key: 'lesson_evidence',
     table: lessonEvidence,
+    kind: lessonEvidence.subjectKind,
     user: lessonEvidence.userId,
     lesson: lessonEvidence.lessonId,
     origin: lessonEvidence.accountId,
@@ -142,6 +152,7 @@ const LESSON_FACTS: {
   {
     key: 'lesson_completions',
     table: lessonCompletions,
+    kind: lessonCompletions.subjectKind,
     user: lessonCompletions.userId,
     lesson: lessonCompletions.lessonId,
     origin: null,
@@ -149,6 +160,7 @@ const LESSON_FACTS: {
   {
     key: 'lesson_progress',
     table: lessonProgress,
+    kind: lessonProgress.subjectKind,
     user: lessonProgress.userId,
     lesson: lessonProgress.lessonId,
     origin: null,
@@ -156,6 +168,7 @@ const LESSON_FACTS: {
   {
     key: 'quiz_attempts',
     table: quizAttempts,
+    kind: quizAttempts.subjectKind,
     user: quizAttempts.userId,
     lesson: quizAttempts.lessonId,
     origin: null,
@@ -163,6 +176,7 @@ const LESSON_FACTS: {
   {
     key: 'studio_submissions',
     table: studioSubmissions,
+    kind: studioSubmissions.subjectKind,
     user: studioSubmissions.userId,
     lesson: studioSubmissions.lessonId,
     origin: studioSubmissions.accountId,
@@ -301,7 +315,7 @@ const DELETE_STEPS: Step[] = [
   ...LESSON_FACTS.map((step) => ({
     key: step.key,
     table: step.table,
-    where: byLesson(step.user, step.lesson, step.origin),
+    where: byLesson(step.kind, step.user, step.lesson, step.origin),
   })),
 ]
 
@@ -316,8 +330,11 @@ const RETAINED_STEPS: Step[] = [
     where: (a: string) =>
       and(
         eq(step.user, a),
+        // Jornada única (J2b-2): ambíguo é o fato sem vínculo DO PRÓPRIO TIPO na aula. Conta o
+        // fato sem vínculo de qualquer tipo (o tipo dele veio da heurística da 0243) e o fato
+        // adulto numa aula com vínculo só de perfil; o fato do perfil com vínculo de perfil é dele.
         notExists(sql`(select 1 from ${learningLessonSubjects}
-          where ${and(eq(learningLessonSubjects.subjectId, a), eq(learningLessonSubjects.lessonId, step.lesson), step.origin ? eq(learningLessonSubjects.creatorAccountSnapshotId, step.origin) : undefined)})`),
+          where ${and(eq(learningLessonSubjects.subjectId, a), eq(learningLessonSubjects.lessonId, step.lesson), sql`${learningLessonSubjects.subjectKind} = ${step.kind}`, step.origin ? eq(learningLessonSubjects.creatorAccountSnapshotId, step.origin) : undefined)})`),
       ),
   })),
   {

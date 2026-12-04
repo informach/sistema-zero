@@ -663,6 +663,12 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return this.lessons.filter((l) => l.courseId === courseId).length
   }
 
+  /** Cursos com fatos de aula gravados (Jornada única, J2b-2). */
+  readonly coursesWithLearnerFacts = new Set<string>()
+  async courseHasLearnerFacts(courseId: string): Promise<boolean> {
+    return this.coursesWithLearnerFacts.has(courseId)
+  }
+
   async countPublishedLessons(
     courseId: string,
     opts?: { excludeLessonId?: string; excludeModuleId?: string },

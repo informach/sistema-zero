@@ -167,29 +167,49 @@ dariam erro até o container novo subir.
 - Prova: os testes de fatos por tipo, entregas, opinião, restauração e migrations, com as tabelas
   montadas pelos arquivos das migrations (`studio-migration-tables.ts` inclui a 0253).
 
-**J2b-2, depois de a J2b-1 estar rodando na staging (e, na produção, num deploy próprio):**
+**J2b-2a (feito, enviado só depois de a J2b-1 estar rodando na staging): o contrato das chaves.**
 
-Só pode ir para a produção depois que a produção estiver rodando o código desta expansão. A
-coordenação decide quando promover.
+- Migrations:
+  - 0254 (custom): `lock_timeout` de 5 s;
+  - 0255: `subject_kind` obrigatório nas 13 tabelas. Saem as chaves sem o tipo e os índices
+    provisórios da J2b-1. As chaves novas começam pelo usuário, para as leituras por usuário
+    seguirem no índice: PK `(user_id, subject_kind, ...)` em navegação, blocos, partes e vínculo
+    do projeto, `(lesson_id, attachment_id, user_id, subject_kind)` nos downloads, e UNIQUE
+    `(user_id, subject_kind, ...)` em conclusões, posição do vídeo, entregas e opinião antiga.
+    As PKs têm nome curto e explícito (`<tabela>_subject_pk`), porque o nome gerado passava de 63
+    caracteres.
+- A versão em execução durante o deploy (J2b-1) já mira as chaves com o tipo, e o Postgres
+  aceita a mesma lista de colunas em outra ordem.
+- O gatilho que dá o tipo ao fato gravado sem ele (0243) continua, como rede.
+- A remoção da conta adulta:
+  - só apaga os fatos de aula do tipo adulto, numa aula com vínculo adulto: o perfil de UUID
+    igual na mesma aula fica com os seus;
+  - conta como ambíguo, para revisão, o fato sem vínculo DO PRÓPRIO TIPO na aula. Entram o fato
+    sem vínculo de nenhum tipo (o tipo dele veio da heurística da 0243) e o fato adulto numa aula
+    com vínculo só de perfil, que antes não era apagado nem contado.
+  - Limite: o recibo continua `members-adult-namespace-v4`. Subir a versão e incluir os downloads
+    de material, o vínculo do projeto e as cópias da galeria mexe no contrato de recibos do Core
+    (`account-removal/peer-destination.ts`). Fica com a frente da remoção adulta, hoje desligada.
+- A classificação do histórico pela equipe é recusada (conflito) quando o tipo decidido já tem
+  fatos numa aula onde o outro tipo também tem: ela juntaria dois sujeitos.
+- O público e o "Para quem" de um curso com progresso de alunos não mudam mais. O cadastro
+  orienta duplicar o curso. Sem essa trava, os gravadores antigos, que tiram o tipo do curso,
+  passariam a gravar o mesmo aluno com o outro tipo, e o histórico ficaria em duas partes.
+- Prova obrigatória do documento da Jornada:
+  `members/tests/db/lesson-fact-subject-kind.test.ts`. Adulto e perfil com o mesmo UUID na mesma
+  aula e no mesmo bloco ficam cada um com a sua conclusão, posição do vídeo, entrega, navegação,
+  bloco e download. O teste do preenchimento (0243) simula o banco antigo numa transação desfeita
+  no fim.
 
-- `subject_kind` obrigatório. Saem as chaves antigas e o gatilho. As PKs e UNIQUEs passam a ter o
-  tipo (o `ON CONFLICT` já mira as chaves novas desde a J2b-1). `learning_lesson_subjects` fica com
-  PK `(subject_kind, subject_id, lesson_id)`.
-- `xp_events` e `teacher_threads` passam a incluir o público no UNIQUE. A busca e o lock de
-  recados passam a usar o público. Sai a recusa `reward_namespace_conflict`.
-- A prova obrigatória do documento da Jornada: adulto e perfil com o mesmo UUID na mesma aula e
-  no mesmo bloco, cada um com os próprios fatos. Os testes que hoje esperam conflito por UUID
-  igual passam a provar que um não adota o histórico do outro.
-- Achados da revisão do J2 que só existem quando os dois tipos convivem no mesmo UUID:
-  - restaurar e marcar como revisada a entrega pelo tipo;
-  - o portão das partes e os contadores de progresso pelo tipo;
-  - a remoção da conta adulta apagando só fatos `adult_account`;
-  - os leitores de vínculo (relatório, projeto ao vivo, inventário) juntando pelo tipo.
-- Leitores antigos que ainda leem só pelo UUID passam a receber o sujeito da sessão. São os
-  repositórios legados de progresso, vídeo, entrega, quiz e opinião, a limpeza de dados, os
-  lembretes, os indicadores, a saúde do curso e o ciclo dos desafios. Hoje isso não mistura
-  sujeitos: cada curso é estudado por um público só e a chave antiga impede dois tipos na mesma
-  aula. Na J4 o curso canônico passa a servir os dois públicos.
+**J2b-2b, a seguir:**
+
+- `learning_lesson_subjects` com PK `(subject_kind, subject_id, lesson_id)`.
+- `xp_events` e `teacher_threads` com o público no UNIQUE. A busca e o lock de recados passam a
+  usar o público, e sai a recusa `reward_namespace_conflict`.
+- Sai o auxiliar `upsertLessonFact` da J2b-1.
+- Os leitores antigos que leem só pelo UUID (progresso, entregas, quiz, opinião, vínculo do
+  projeto, histórico do admin) passam a filtrar pelo tipo na J4c, quando o tipo deixa de sair do
+  curso. Antes disso, um curso serve um público só, e os dois tipos não se encontram na mesma aula.
 
 ### J3. Uma fonte curricular (desenho, 04/12)
 

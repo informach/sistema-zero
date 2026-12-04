@@ -90,14 +90,12 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
         `alter table members.studio_submissions add column if not exists ${col}`,
       )
     }
-    // As duas chaves únicas reais: a antiga (user_id, block_id) e, desde a J2b-1, a com o tipo do
-    // sujeito, que o ON CONFLICT do upsert mira.
+    // A chave única real desde o contrato (J2b-2, 0255): o tipo do sujeito com o usuário e o bloco.
+    // Num banco compartilhado montado antes, as chaves antigas saem.
+    await conn.sql.unsafe('drop index if exists members.studio_submissions_user_block_uq')
+    await conn.sql.unsafe('drop index if exists members.studio_submissions_subject_key_uq')
     await conn.sql.unsafe(
-      'create unique index if not exists studio_submissions_user_block_uq on members.studio_submissions (user_id, block_id)',
-    )
-    // Jornada única (J2b-1): a chave com o tipo do sujeito, que o `ON CONFLICT` usa.
-    await conn.sql.unsafe(
-      'create unique index if not exists studio_submissions_subject_key_uq on members.studio_submissions (subject_kind, user_id, block_id)',
+      'create unique index if not exists studio_submissions_user_subject_block_uq on members.studio_submissions (user_id, subject_kind, block_id)',
     )
     await conn.sql.unsafe(
       'create table if not exists members.courses (id uuid primary key, slug text, title text, audience text)',

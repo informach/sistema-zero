@@ -281,6 +281,16 @@ export class CourseAdminService {
     } = fields
     const nextModality = modality ?? existing.modality
     const nextLearner = learner ?? existing.learner
+    // Jornada única (J2b-2): o tipo do sujeito dos fatos antigos sai do público e do "Para quem"
+    // do curso. Trocá-los com progresso gravado faria o mesmo aluno gravar com o outro tipo e
+    // ficar com o histórico em duas partes. Para outro público, o caminho é duplicar o curso.
+    if (
+      ((audience ?? existing.audience) !== existing.audience || nextLearner !== existing.learner) &&
+      (await this.content.courseHasLearnerFacts(id))
+    )
+      throw new InvalidContentCommandError(
+        'Este curso já tem progresso de alunos, então o público e o "Para quem" não mudam mais. Para outro público, duplique o curso.',
+      )
     // Trocar "Para quem" só com o curso em rascunho: num curso publicado, quem já começou (as
     // crianças, ou o responsável) perderia o acesso na hora, e o curso sairia da Jornada.
     if (nextLearner !== existing.learner && existing.status !== 'draft')

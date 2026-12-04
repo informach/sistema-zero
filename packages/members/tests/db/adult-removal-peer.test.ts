@@ -247,7 +247,7 @@ async function seed(kidsCreatorId?: string) {
       {
         id: randomUUID(),
         userId: accountId,
-        subjectKind: 'adult_account' as const,
+        subjectKind: 'learner_profile' as const,
         lessonId: kidsLesson,
         courseId: kidsCourse,
         completedAt: now,
@@ -1001,7 +1001,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .values({
           id: randomUUID(),
           userId: s.accountId,
-          subjectKind: 'adult_account' as const,
+          subjectKind: 'learner_profile' as const,
           accountId: foreign,
           lessonId: s.kidsLesson,
           kind: 'platform_action',
@@ -1013,7 +1013,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .insert(lessonSectionProgress)
         .values({
           userId: s.accountId,
-          subjectKind: 'adult_account' as const,
+          subjectKind: 'learner_profile' as const,
           accountId: foreign,
           lessonId: s.kidsLesson,
           sectionId: randomUUID(),

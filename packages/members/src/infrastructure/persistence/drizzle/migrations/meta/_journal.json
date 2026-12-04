@@ -1779,6 +1779,20 @@
       "when": 1796397996647,
       "tag": "0253_lesson_fact_subject_keys",
       "breakpoints": true
+    },
+    {
+      "idx": 254,
+      "version": "7",
+      "when": 1796398790503,
+      "tag": "0254_lesson_fact_subject_contract_timeouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 255,
+      "version": "7",
+      "when": 1796398794945,
+      "tag": "0255_lesson_fact_subject_contract",
+      "breakpoints": true
     }
   ]
 }

@@ -163,6 +163,11 @@ export interface ContentAdminRepository {
    * `courseId` no documento) → `CourseModalityLockedError`, conferido sob a trava do curso.
    */
   updateCourse(course: Course): Promise<boolean>
+  /**
+   * Jornada única (J2b-2): o curso já tem fatos de aula gravados (conclusão, posição do vídeo,
+   * entrega, opinião antiga ou download de material)? Com eles, o público não muda.
+   */
+  courseHasLearnerFacts(courseId: string): Promise<boolean>
   deleteCourse(id: string): Promise<boolean>
   /**
    * Aulas publicadas do curso (guard: curso `published` exige ≥1 aula publicada).

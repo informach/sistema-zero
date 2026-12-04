@@ -23,7 +23,7 @@ import {
 /**
  * Agregações de USO por aprendiz (ficha admin), sempre em LOTE (GROUP BY
  * user_id). Índices que cobrem: `pensa_projects_user_idx`,
- * `creations_user_tool_idx` e `studio_submissions_user_block_uq`.
+ * `creations_user_tool_idx` e `studio_submissions_user_subject_block_uq`.
  */
 export class DrizzleToolUsageRepository implements ToolUsageRepository {
   constructor(private readonly db: Database) {}
