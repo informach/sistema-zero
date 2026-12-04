@@ -186,6 +186,8 @@ Fixtures alimentam entradas fixas, não uma implementação alternativa das regr
 
 **Depende de:** MP-05 a MP-08, MP-18, MP-21, MP-22, MP-32. **Produz:** `verifyAdapter(engineId,mode,target):Promise<AdapterEvidence>` e runner `test:multiplayer-adapters` do Studio.
 
+**Revisão de 04/12:** a base comum passou a usar cursores monotônicos, evitando reapresentar efeitos antigos em partidas com mais de 1.024 efeitos. Os cinco motores passaram novamente nos três modos: 15 combinações, 1.462 checagens e os mesmos hashes de estado/apresentação do recibo anterior. Tipos completos de cliente e Estúdio aprovados; [prova e limites](../../../qa/multiplayer/MP-33-efeitos-partida-longa-20261204.md). Homologação online e aceite global continuam pendentes.
+
 **Arquivos:** criar `packages/studio/tests/multiplayer/{adapter-harness,fixtures,contract}.ts`, `adapter-harness.test.ts`, `scripts/test-multiplayer-adapters.ts`, `src/official-extensions/multiplayer/adapter-runtime-contract.ts`; modificar scripts do Studio. `target='browser'|'native-python'|'web-export'|'pro'` e `AdapterEvidence={engineId,mode,target,passed,stateHashes,checks,artifactHashes}`.
 
 - [x] Criar adapter propositalmente defeituoso só em fixture para provar a capacidade da suíte de detectar erro:
