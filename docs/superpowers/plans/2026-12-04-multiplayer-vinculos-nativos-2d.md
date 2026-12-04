@@ -36,7 +36,7 @@ Arquivos: `multiplayer/adapters/game2dRuntimeBridge.ts`, testes e novo módulo d
 - [x] A ponte associa o handle nativo à entidade/geração confirmada exata, substituindo apenas a réplica correspondente. O host não recebe identidade por nome de variável, título ou posição da lista.
 - [x] O vínculo de jogador usa `playerBinding` e a definição comprovados no estado. Ausência ou ambiguidade produz diagnóstico explícito; não escolher uma entidade arbitrária nem alterar o kernel.
 - [x] Controles e câmera só aceitam vínculo vivo da própria participação. Troca de dono, despawn, restart, revogação e descarte invalidam o vínculo e liberam recursos uma vez.
-- [ ] Qualificar com kernel, SDK e motor reais: o programa registra os 31 nomes existentes, o movimento é confirmado pelo kernel e alterações locais não criam autoridade.
+- [x] Qualificar com kernel, SDK e motor reais: o programa registra os 31 nomes existentes, o movimento é confirmado pelo kernel e alterações locais não criam autoridade.
 
 ## 3. Prévia do produto
 
@@ -66,3 +66,7 @@ O SHA `ea7116af308244827f2fb7df0d10a254cfcc4499`, execução `47414184806`, apro
 ## Aceite de quatro participações pela fábrica montada
 
 A [composição de quatro participações](../../qa/multiplayer/MP-34-previa-quatro-participacoes-20261204.md) foi qualificada em 04/12: três cenários nos três navegadores, nove repetições adicionais no WebKit, tipos completos e Biome. A prova final também passou pela configuração normal do CI, com isolamento de sites do Firefox. A drenagem da edição e o recibo de salvamento precedem a preparação, as poses nativas seguem o kernel e uma saída individual preserva as outras três participações. Somente a caixa da fábrica com quatro participações foi encerrada. A qualificação das 31 operações, o restante da prévia e as MP-30 a MP-38 continuam abertos.
+
+## Aceite das 31 operações no programa salvo
+
+A [qualificação autoral](../../qa/multiplayer/MP-34-operacoes-autorais-20261204.md) encerrou o último critério da seção 2: 15 casos na configuração canônica dos três navegadores, tipos completos, Biome e 1.025 testes de regressão. Os programas de cooperação e turnos conservam as regras em Ponte e Blocos; os efeitos e resultados dependem do kernel. A revisão corrigiu a perda da classificação de pedidos usados como valor, com quatro casos negativos contra a fonte anterior. A seção 3 permanece aberta pelos demais critérios da prévia; as MP-30 a MP-38 continuam abertas.

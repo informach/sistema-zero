@@ -107,6 +107,7 @@ function App() {
       active: runs.current.filter((run) => !run.signal.aborted).length,
       saved: writes.current,
       sourceSaved: saved.current !== null,
+      publicState: state?.views[2]?.confirmed?.publicState ?? null,
       heroes: slots.map(
         (slot) =>
           state?.views[slot]?.confirmed?.publicState.entities
@@ -282,6 +283,11 @@ function App() {
     host.current?.querySelector('iframe[data-player="1"]')?.remove()
     publish()
   }
+  async function rejoinFirst() {
+    if (!room.current) throw new Error('Sala ausente.')
+    await room.current.join(1)
+    publish()
+  }
   async function inspect() {
     clock.current?.stop()
     await room.current?.step()
@@ -341,6 +347,14 @@ function App() {
                 onClick={() => void leaveFirst().catch(fail)}
               >
                 Encerrar Jogador 1
+              </button>
+              <button
+                type="button"
+                className="rounded-xl border-2 border-sz-border px-4 py-3 font-bold disabled:opacity-50"
+                disabled={phase !== 'jogando'}
+                onClick={() => void rejoinFirst().catch(fail)}
+              >
+                Reabrir vaga 1
               </button>
             </div>
             <div ref={host} className="grid grid-cols-1 gap-4 md:grid-cols-2">
