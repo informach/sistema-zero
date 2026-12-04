@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
+import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { basename, dirname, extname, join, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+// As mesmas letras do Kids (Baloo 2 e Nunito, `src/lib/lesson-fonts.ts`): a prova das fontes é a dele.
+import {
+  assertKidsBrowserFonts,
+  loadKidsBrowserFonts,
+} from '../../../community-kids/tests/fixtures/kids-browser-fonts.mjs'
+
+/**
+ * Real components, fonts and CSS of the Família app (the parents' area moved from Kids in 12/2026,
+ * modelled on `community-kids/tests/fixtures/kids-component-browser.mjs`). Transport fixtures do
+ * not qualify Auth or SQL behavior.
+ */
+export async function runFamiliaComponentBrowser(options, verify) {
+  const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..'),
+    root = resolve(appRoot, '../..'),
+    requireApp = createRequire(join(appRoot, 'package.json')),
+    requireStudio = createRequire(join(root, 'packages/studio/package.json')),
+    { chromium } = requireStudio('playwright-core'),
+    postcss = createRequire(requireApp.resolve('@tailwindcss/postcss'))('postcss'),
+    cssPath = join(appRoot, 'src/app/globals.css'),
+    css = (
+      await postcss([requireApp('@tailwindcss/postcss')({ base: appRoot })]).process(
+        readFileSync(cssPath, 'utf8'),
+        { from: cssPath },
+      )
+    ).css,
+    fonts = await loadKidsBrowserFonts(),
+    temp = mkdtempSync(join(tmpdir(), 'sz-familia-component-')),
+    artifacts = resolve(root, '.cache/fase1-familias', options.artifacts),
+    errors = [],
+    requests = []
+  assert.equal(dirname(artifacts), resolve(root, '.cache/fase1-familias'))
+  mkdirSync(artifacts, { recursive: true })
+  writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
+  let server, browser, page
+  try {
+    execFileSync(
+      'bun',
+      [
+        'build',
+        options.entry,
+        '--target',
+        'browser',
+        '--define',
+        'process.env={"NODE_ENV":"production"}',
+        '--outfile',
+        join(temp, 'fixture.js'),
+      ],
+      { cwd: appRoot, stdio: 'pipe' },
+    )
+    const js = readFileSync(join(temp, 'fixture.js'))
+    server = createServer(async (request, response) => {
+      const url = new URL(request.url, 'http://local')
+      requests.push(request.url)
+      const send = (body, status = 200) => {
+        if (response.destroyed) return
+        response.writeHead(status, {
+          'content-type': 'application/json',
+          'cache-control': 'private, no-store',
+        })
+        response.end(JSON.stringify(body))
+      }
+      try {
+        if (url.pathname.startsWith('/api/')) return await options.api(request, url, send)
+        if (url.pathname === '/fixture.js') {
+          response.writeHead(200, { 'content-type': 'text/javascript' })
+          return response.end(js)
+        }
+        if (url.pathname === '/style.css') {
+          response.writeHead(200, { 'content-type': 'text/css' })
+          return response.end(fonts.css + css)
+        }
+        if (fonts.assets.has(url.pathname)) {
+          response.writeHead(200, { 'content-type': 'font/woff2' })
+          return response.end(fonts.assets.get(url.pathname))
+        }
+        if (url.pathname.startsWith('/fonts/')) {
+          const base = resolve(appRoot, 'public'),
+            file = resolve(base, `.${url.pathname}`)
+          if (file.startsWith(base + sep) && existsSync(file)) {
+            response.writeHead(200, { 'content-type': 'font/woff2' })
+            return response.end(readFileSync(file))
+          }
+          response.writeHead(404)
+          return response.end()
+        }
+        const publicRoot = resolve(appRoot, 'public'),
+          publicFile = resolve(publicRoot, `.${url.pathname}`),
+          mime = {
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.webp': 'image/webp',
+            '.svg': 'image/svg+xml',
+            '.ico': 'image/x-icon',
+          }[extname(publicFile)]
+        if (
+          mime &&
+          publicFile.startsWith(publicRoot + sep) &&
+          existsSync(publicFile) &&
+          statSync(publicFile).isFile()
+        ) {
+          response.writeHead(200, { 'content-type': mime })
+          return response.end(readFileSync(publicFile))
+        }
+        response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' })
+        response.end(
+          `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${options.sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
+        )
+      } catch (cause) {
+        errors.push(cause)
+        send({ error: { code: 'FIXTURE_ERROR' } }, 500)
+      }
+    })
+    await new Promise((done) => server.listen(0, '127.0.0.1', done))
+    const origin = `http://127.0.0.1:${server.address().port}`
+    browser = await chromium.launch({ headless: true })
+    const context = await browser.newContext({
+      viewport: { width: 1024, height: 1000 },
+      permissions: ['clipboard-read', 'clipboard-write'],
+      reducedMotion: 'reduce',
+    })
+    page = await context.newPage()
+    page.setDefaultTimeout(15000)
+    page.on('pageerror', (cause) => errors.push(cause))
+    await verify({
+      page,
+      origin,
+      artifacts,
+      requests,
+      assertFonts: () => assertKidsBrowserFonts(page),
+    })
+    assert.deepEqual(errors, [])
+  } catch (cause) {
+    if (page) {
+      await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
+      writeFileSync(join(artifacts, 'falha.html'), await page.content())
+    }
+    throw cause
+  } finally {
+    await browser?.close()
+    server?.closeAllConnections()
+    server?.close()
+    assert.equal(dirname(temp), tmpdir())
+    assert.equal(basename(temp).startsWith('sz-familia-component-'), true)
+    rmSync(temp, { recursive: true, force: true })
+  }
+}

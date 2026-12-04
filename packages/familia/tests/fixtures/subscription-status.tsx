@@ -2,7 +2,12 @@ import { afterEach, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { act } from 'react'
 
-GlobalRegistrator.register({ url: 'https://community.test/' })
+// O `test-setup.ts` do pacote já registra o DOM (preload): aqui só se fixa a origem do adulto.
+if (GlobalRegistrator.isRegistered)
+  (window as unknown as { happyDOM?: { setURL(url: string): void } }).happyDOM?.setURL(
+    'https://community.test/',
+  )
+else GlobalRegistrator.register({ url: 'https://community.test/' })
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { createRoot } = await import('react-dom/client')
 const { SubscriptionsSection } = await import('../../src/app/(app)/conta/compras/purchases-client')

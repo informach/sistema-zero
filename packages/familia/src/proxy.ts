@@ -18,6 +18,7 @@ export const proxy = createMemberProxy({
     '/aprender',
     '/cursos',
     '/minha-familia',
+    '/kids',
     '/oficinas',
     '/arquipelago',
     '/conta',

@@ -1,9 +1,8 @@
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
-import { PairsClient } from '../../src/app/pais/duplas/pairs-client'
 import { playerView } from './activity-player-view'
 
 const router = {
@@ -41,34 +40,16 @@ function FakePlay({ title }: { title: string }) {
 }
 
 function Fixture() {
-  const [area, setArea] = useState<'crianca' | 'pais'>('crianca')
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
   return (
     <AppRouterContext.Provider value={router as never}>
       <main className="mx-auto max-w-5xl space-y-6 p-4 sm:p-8">
-        <div className="flex flex-wrap gap-3">
-          <button type="button" className="underline" onClick={() => setArea('crianca')}>
-            Área da criança
-          </button>
-          <button type="button" className="underline" onClick={() => setArea('pais')}>
-            Área dos pais
-          </button>
-        </div>
-        {area === 'crianca' ? (
-          <ActivityPlayer
-            initial={playerView()}
-            api={api}
-            workspace={FakeWorkspace as never}
-            playStage={FakePlay}
-          />
-        ) : (
-          <PairsClient
-            kids={[
-              { id: '11111111-1111-4111-8111-111111111111', name: 'Lua' },
-              { id: '22222222-2222-4222-8222-222222222222', name: 'Teo' },
-            ]}
-          />
-        )}
+        <ActivityPlayer
+          initial={playerView()}
+          api={api}
+          workspace={FakeWorkspace as never}
+          playStage={FakePlay}
+        />
       </main>
     </AppRouterContext.Provider>
   )

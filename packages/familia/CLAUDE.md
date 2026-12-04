@@ -10,6 +10,50 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Minha família: a área dos pais (proposta Família 1.6, 04/12/2026)
+
+A gestão dos filhos saiu do Kids (`community-kids/src/app/pais/**`, por `git mv`) e mora aqui, na
+sessão REGULAR do Família (o `sid` da conta adulta, sem o `kids.parent` de 12 h). A régua de quem
+porta o responsável é a do member-shell (`readParentSession`, seção de lá).
+- **Páginas** (`app/(app)/minha-familia/`): Resumo (`page.tsx` + `parents-client.tsx`), `criancas`
+  (os cartões), `criancas/nova` e `nova-crianca` (cadastro), `crianca/[id]` (abas Progresso,
+  Aparelhos, Limites, Jogo e Perfil; `childTabOf` aceita o antigo `acesso`), `responsaveis`,
+  `duplas`, `recados` (as conversas de cada filho com a equipe e os pedidos de ajuda, o
+  `ChildrenHelp` que era da Ajuda dos pais do Kids), `oficinas`, `acompanhamento` (só redireciona
+  links de e-mails antigos para o Progresso) e `confirmar`. Endereços em `parent-routes.ts`
+  (`PARENT_SECTIONS`, `childHref`, `NEW_CHILD_HREF`...). A casca é `_components/parent-shell.tsx`:
+  navegação interna (Resumo, Crianças, Responsáveis, Recados, Oficinas) e "Área da criança"; o
+  menu do app continua o da moldura.
+- **BFF:** `app/api/familia/**` (o antigo `api/parents/**`, atalhos de 1 a 3 linhas sobre
+  `shell.routes.*`, embrulhados com `requireParentGateAccountOnly` de `server/parent-gate.ts`) e
+  `app/api/study/grants/**`. A guarda de cada criança é conferida no Auth; perfil de criança e sessão
+  de suporte não passam no portão. As rotas de entrada da criança
+  (`api/study/{device,enter,redeem,prepare,profile,session,leave}`) ficaram no Kids.
+- **Confirmar a identidade (step-up):** ação sensível que recebe `PARENT_REAUTH_REQUIRED` leva a
+  `/minha-familia/confirmar?next=` (senha ou código por e-mail; `safeConfirmNext` só aceita caminho de
+  `/minha-familia`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
+  `createSessionStepUpRoutes` do member-shell → `POST /auth/session/step-up[/request]`), que
+  regravam os tokens da MESMA sessão.
+- **Sessão do documento:** o layout de `minha-familia` emite `<meta name="sz-session">` e monta
+  `FamilySessionBoundary` (a aba aberta com outra conta para de gravar) e `KidsOriginProvider`.
+- **Ponte para o Kids** (`lib/kids-bridge.ts`, `kidsHref`; página `app/(app)/kids/[...destino]`):
+  o que ainda mora lá (planos e compras da família até a Etapa 2, cursos para pais até a Etapa 3,
+  a entrada da criança e o aceite do convite de responsável até o 1.7) abre por `/kids/<caminho>`,
+  só destinos da lista (`isKidsBridgePath`). O endereço vem de `server/kids-url.ts`
+  (`KIDS_COMMUNITY_URL`, opcional): sem ele a ponte explica onde fica, nunca monta link quebrado.
+  `useKidsOrigin`/`kidsPlayUrl` dão o jogo publicado da criança no Kids.
+- **Cartão do jogo:** o `GameCardDialog` (member-shell, `brand` = a logo do Família, link absoluto do jogo no Kids)
+  imprime só o cartão
+  (`@media print` com `body[data-print="game-card"]` no `globals.css`).
+- ⚠️ **Pendências registradas:** a variável `KIDS_COMMUNITY_URL` precisa ser criada no serviço
+  `community` do Railway (e o `COMMUNITY_URL` no `community-kids`) antes de entrar em
+  `.railway/variables.ts`; sem visão de suporte na área dos pais do Família (a sessão de suporte é
+  recusada); o aparelho da criança só por código (a entrega do aparelho com a sessão adulta
+  encerrada é do 1.7); o convite de responsável ainda é aceito no Kids; planos e cursos para pais
+  seguem no Kids.
+- Testes: `tests/` do pacote (os da área dos pais vieram do Kids; `test-setup.ts` é o preload do
+  happy-dom, ligado no `bunfig.toml`).
+
 ## Cinco destinos e endereços novos (proposta Família, 03/12/2026)
 
 "Cinco destinos no sistema Família, no computador e no celular. Conta e Ajuda ficam sempre à mão."
@@ -34,8 +78,8 @@ sentido de hoje: este app.
   (`criar/jornada/page.tsx`, o mapa, o próximo passo, "Antes de começar" e as Maestrias abertas, que
   saíram do Aprender), Ferramentas e Mural. A alternância "Acompanhar o filho" entra com a área da
   família (etapa 1.6).
-- **Minha família** (`/minha-familia`): página de transição honesta, sem ler dado de criança; a
-  gestão dos filhos chega com a sessão única do responsável (etapas 1.4 a 1.6).
+- **Minha família** (`/minha-familia`): a área dos pais, que veio do Kids no 1.6 (seção própria
+  abaixo).
 - **member-shell:** `creatorPostHref`/`creatorMasteryHref` dão os endereços novos na pele adulta; o
   "gerenciar" do mini checkout adulto vai a `/conta/compras`. O que o member-shell ainda manda para
   `/perfil` (retorno do avatar) e o Mural adulto pelo slug passam pelo 308.

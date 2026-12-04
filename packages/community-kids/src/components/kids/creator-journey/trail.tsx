@@ -2,6 +2,7 @@ import type { CreatorJourneyView, KidsCreatorCapability } from '@sistemazero/cor
 import {
   type CreatorEntryCardView,
   type CreatorStageView,
+  creatorChecklistItems,
   creatorEntryCard,
   creatorEntryNote,
   creatorStageChecklist,
@@ -19,7 +20,6 @@ import { KidsBand } from '../kids-band'
 import { KidsSectionHeader } from '../kids-section-header'
 import {
   ChecklistStrip,
-  checklistItems,
   KidsTag,
   MissionCard,
   PowerCard,
@@ -124,7 +124,7 @@ export function KidsCreatorTrail({
         ) : (
           <ChecklistStrip
             title={relation === 'past' ? 'O que você fez aqui' : `Para virar ${nextTitle}`}
-            items={checklistItems(list, mission.lessons)}
+            items={creatorChecklistItems(list, mission.lessons)}
             className="mt-6"
           />
         )}

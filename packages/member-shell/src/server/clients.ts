@@ -37,7 +37,6 @@ import type {
   CertificateStateView,
   CertificateValidationView,
   ChallengeMeView,
-  ChildStatsView,
   CourseFeedbackAnswers,
   CourseProgressView,
   CourseRatingStateView,
@@ -966,6 +965,17 @@ export function createMembersClient(
       })
     },
 
+    /**
+     * A foto do avatar de cada CRIANÇA da família, sempre na vitrine Kids: a área dos pais do
+     * Família (vitrine adulta) mostra os perfis dos filhos, e na vitrine adulta o members só
+     * devolve a foto da própria conta.
+     */
+    listChildAvatarsReadonly(ids: string[]): Promise<GatewayResponse<AvatarsBatchView>> {
+      return gw.gatewayFetchReadonly('/members/avatars', {
+        query: { ids: ids.join(','), audience: 'kids' },
+      })
+    },
+
     // ── Quarto virtual ──────────────────────────────────────────────────────
     /** Estado do quarto (montado + catálogo + saldo) — editor/lojinha client-side. */
     getRoom(): Promise<GatewayResponse<RoomEditorView>> {
@@ -1611,7 +1621,7 @@ export function createMembersClient(
       signal?: AbortSignal,
     ): Promise<GatewayResponse<{ model: unknown }>> {
       return gw.gatewayFetch(
-        '/members/lessons/' + enc(lessonId) + '/blocks/' + enc(blockId) + '/pinta-model',
+        `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/pinta-model`,
         { method: 'GET', signal },
       )
     },

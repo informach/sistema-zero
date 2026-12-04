@@ -32,7 +32,7 @@ import {
 } from '../lib/download-mime'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
-import { type ChildDashboardView, IMPERSONATION_MODES } from '../lib/types'
+import { IMPERSONATION_MODES } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
 import type { AuthClient, MembersClient, PaymentsClient, ProfilesClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'

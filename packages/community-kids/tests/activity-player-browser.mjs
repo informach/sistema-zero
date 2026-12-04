@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
-// P1-11: player real da atividade e dupla real na área dos pais, CSS e fontes reais.
+// P1-11: player real da atividade, CSS e fontes reais. A dupla da área dos pais mudou para o
+// Família (`packages/familia/tests/pairs-browser.mjs`).
 // Transporte controlado e editor do Estúdio por dublê rotulado: NÃO é aceite do SQL, da licença
 // ou do Auth (provas próprias no Members). Mesmos ids da fixture `activity-player-view.ts`.
 const sessionId = '44444444-aaaa-4444-8444-444444444444'
@@ -21,9 +22,6 @@ const id = {
   license: '0d6b0b8e-1f0a-4c2e-9a10-5b6f7e8d9c0c',
   objective: '0d6b0b8e-1f0a-4c2e-9a10-5b6f7e8d9c0d',
 }
-const lua = '11111111-1111-4111-8111-111111111111'
-const teo = '22222222-2222-4222-8222-222222222222'
-const pairId = '55555555-5555-4555-8555-555555555555'
 const PROJECT = JSON.stringify({
   blocksState: { blocks: { blocks: [{ type: 'sz_frame_start' }] } },
 })
@@ -39,7 +37,6 @@ const baseline = {
 let played = false
 let closed = false
 let completed = false
-let pairWithdrawn = false
 const posts = []
 
 function view() {
@@ -129,22 +126,6 @@ function view() {
     },
   }
 }
-const pair = () => ({
-  id: pairId,
-  libraryId: id.library,
-  activityId: id.activity,
-  activityTitle: 'Regra que muda o jogo',
-  revisionId: id.revision,
-  variantId: id.variant,
-  owner: { kind: 'family', familyId: null },
-  operatorProfileId: null,
-  version: pairWithdrawn ? 2 : 1,
-  participants: [
-    { profileId: lua, attemptId: null, status: 'invited' },
-    { profileId: teo, attemptId: null, status: pairWithdrawn ? 'withdrawn' : 'invited' },
-  ],
-  createdAt: '2027-02-01T13:00:00.000Z',
-})
 async function bodyOf(request) {
   let raw = ''
   for await (const chunk of request) raw += chunk
@@ -172,28 +153,6 @@ await runKidsComponentBrowser(
         return send(view())
       }
       if (url.pathname === `${attempt}/pause`) return send(view())
-      if (url.pathname === '/api/parents/duplas/opcoes')
-        return send([
-          {
-            libraryId: id.library,
-            libraryTitle: 'Biblioteca de jogos',
-            activities: [
-              {
-                activityId: id.activity,
-                revisionId: id.revision,
-                title: 'Regra que muda o jogo',
-                variants: [{ id: id.variant, title: 'Construção em casa' }],
-              },
-            ],
-          },
-        ])
-      if (url.pathname === '/api/parents/duplas') return send(pair())
-      if (url.pathname.endsWith('/duplas') && url.pathname.startsWith('/api/parents/children/'))
-        return send(posts.some((post) => post.path === '/api/parents/duplas') ? [pair()] : [])
-      if (url.pathname.endsWith('/retirar')) {
-        pairWithdrawn = true
-        return send(pair())
-      }
       return send({ error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } }, 503)
     },
   },
@@ -244,21 +203,8 @@ await runKidsComponentBrowser(
     assert.equal(await page.getByText(/\bXP\b|ranking/i).count(), 0)
     await capture('player-concluida')
 
-    await page.getByRole('button', { name: 'Área dos pais', exact: true }).click()
-    await page.getByRole('button', { name: 'Ver atividades das duas', exact: true }).click()
-    await page.getByRole('radio', { name: /Regra que muda o jogo/ }).check()
-    await capture('pais-nova-dupla')
-    await page.getByRole('button', { name: 'Criar a dupla', exact: true }).click()
-    await page.getByText(/Dupla criada/).waitFor()
-    const created = posts.find((post) => post.path === '/api/parents/duplas')
-    assert.deepEqual(created.body.profileIds, [lua, teo])
-    assert.equal(created.body.revisionId, id.revision)
-    await page.getByText(/Teo: Ainda não entrou/).waitFor()
-    await page.getByRole('button', { name: 'Tirar da dupla', exact: true }).nth(1).click()
-    await page.getByText(/Teo: Saiu da dupla/).waitFor()
-    await capture('pais-duplas')
     console.log(
-      'OK: player (jogar pendente bloqueia, partida com revisão, fechar e concluir sem XP) e dupla dos pais (criar e tirar), em cinco larguras sem rolagem lateral.',
+      'OK: player (jogar pendente bloqueia, partida com revisão, fechar e concluir sem XP), em cinco larguras sem rolagem lateral.',
     )
   },
 )
