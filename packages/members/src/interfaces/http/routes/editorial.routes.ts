@@ -16,7 +16,7 @@ export interface EditorialRoutesDeps {
   requireAdminEnabled: boolean
 }
 
-type Headers = Record<string, string | undefined>
+export type Headers = Record<string, string | undefined>
 const Uuid = t.String({ format: 'uuid' })
 /** Corpo validado no serviço pelo schema estrito do Core (campo estranho = 400). */
 const Body = t.Unknown()
@@ -34,7 +34,7 @@ function decoded(value: string | undefined): string {
  * A sessão própria da equipe. Atendimento em nome de outra pessoa nem sessão de criança mexem na
  * esteira: o nome de quem marcou cada conferência precisa ser de quem estava ali.
  */
-function editorialActor(headers: Headers, requireAdminEnabled: boolean): EditorialActor {
+export function editorialActor(headers: Headers, requireAdminEnabled: boolean): EditorialActor {
   requireAdmin(headers, requireAdminEnabled)
   if (
     [

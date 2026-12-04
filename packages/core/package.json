@@ -91,6 +91,7 @@
     "./security": "./src/security/index.ts",
     "./logging": "./src/logging/index.ts",
     "./editorial": "./src/editorial/index.ts",
+    "./lesson-questions": "./src/lesson-questions/index.ts",
     "./errors": "./src/errors/index.ts",
     "./result": "./src/result/index.ts",
     "./http": "./src/http/index.ts",

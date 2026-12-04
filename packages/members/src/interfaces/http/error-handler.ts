@@ -13,6 +13,7 @@ import {
   TooManyRequestsError,
   UnauthorizedError,
 } from '@sistemazero/core/http'
+import { LESSON_QUESTION_ERROR_STATUS } from '@sistemazero/core/lesson-questions'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
 import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
 import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
@@ -56,6 +57,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ...ACTIVITY_ATTEMPT_ERROR_STATUS,
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   ...EDITORIAL_ERROR_STATUS,
+  ...LESSON_QUESTION_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,
   CENARIOS_INDISPONIVEIS: 424,

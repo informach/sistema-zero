@@ -31,7 +31,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 7 | Famílias, ficha, conceder acesso só na ficha, "O que aconteceu" | admin | publicado |
 | 8 | Esteira de publicação, qualificação e autoria | members, core, gateway, admin | publicado |
 | 9 | Trilhas editoriais por referência | members, admin | pendente |
-| 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | pendente |
+| 10 | Dúvidas das aulas por minuto e triagem | members, member-shell, admin | publicado |
 | 11 | Aba Saúde do curso | members, admin | pendente |
 | 12 | Leituras de negócio, contas de teste fora da conta | payments, referrals, funnel, gateway | pendente |
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | pendente |
@@ -55,7 +55,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
-| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9); próximos livres a partir de 0237 (Lotes 10, 11) |
+| Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10); próximos livres a partir de 0238 (Lote 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0035 | 0036_sleepy_shiva (Lote 6, índices de crédito por conta); próximo livre no Lote 12 |
 
@@ -466,3 +466,76 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (`tests/db/editorial-tracks.test.ts`) e os tipos do Members, do gateway e
 do admin.
+
+### Lote 10: Dúvidas das aulas
+
+O que entrou:
+- O minuto da pergunta:
+  - o player guarda onde cada vídeo da parte está;
+  - a pergunta do adulto na aula (Família) leva o segundo do vídeo da parte que a pessoa viu por
+    último (`videoSecond`), pelo member-shell e pelo Members;
+  - o segundo fica numa coluna nova da mensagem (`learning_conversation_messages.video_second`),
+    fora do `helpContext`, então o contrato da conversa que os apps leem não muda;
+  - a coluna nova não tem CHECK no banco de propósito: validar um CHECK novo varreria a tabela
+    inteira com trava, e o comando da conversa já confere de 0 a 86400.
+- Core `@sistemazero/core/lesson-questions`: contratos da aula com perguntas, da pergunta (sem o
+  nome de quem perguntou), do grupo com a janela de minutos e a contagem semanal, das decisões e
+  das entradas.
+- Members, migration `0237_lesson_questions`:
+  - `lesson_question_groups`: aula, assunto escrito pela equipe, janela de minutos, decisão única
+    e o item da Publicação;
+  - `lesson_question_group_messages`: cada pergunta (a mensagem, não a conversa, porque a
+    conversa de uma parte guarda todas as perguntas da pessoa) entra em um grupo só.
+- Rotas da equipe:
+  - aulas com perguntas (180 dias, as que têm mais perguntas sem grupo primeiro);
+  - a aula com as perguntas pela ordem do vídeo e os grupos;
+  - criar e mudar grupo;
+  - decidir;
+  - criar o item de novo.
+- A decisão:
+  - "Explicação coletiva" e "Corrigir a aula" criam o item na Publicação (tipo explicação ou
+    correção, ligado à aula, com a origem "Dúvidas da aula ..., de 3:05 a 3:21 (N perguntas)");
+  - "Sem mudança" só registra;
+  - se o item não sair na hora, a decisão fica e a tela oferece criar de novo.
+- A contagem semanal (12 semanas) das perguntas na mesma aula e janela de minutos, com a média
+  antes e depois da publicação.
+- Caixa: a fila Dúvidas, com uma linha por aula que tem perguntas sem grupo, levando à triagem. A
+  resposta a cada pessoa continua em Recados.
+- Admin: `/admin/duvidas`, aba "Dúvidas das aulas" da Caixa:
+  - filtro de público;
+  - lista de aulas;
+  - perguntas com minuto, parte, data e se já foi respondida, com o link "Responder em Recados";
+  - agrupar ou pôr num grupo aberto;
+  - grupos com as três decisões, o link para a Publicação e a tabela semanal.
+
+O app da família já manda o minuto pelo componente compartilhado da aula. O caminho do Kids
+("Preciso de ajuda", P1-14) continua sem o minuto: as perguntas da criança aparecem como "sem
+minuto" e a contagem dos grupos do Kids vale para a aula inteira.
+
+Correção de fora do lote: os testes do Lote 9 tinham dois erros de tipo que o CI apontou (o
+fixture da prévia das trilhas e a leitura de `auth.required` no teste do gateway).
+
+Revisão (`code-review` high): 5 achados importantes e 4 menores, todos corrigidos.
+- O minuto entra no pedido junto com o id: tentar de novo manda o mesmo minuto, e o servidor só grava o campo quando ele vem (um pedido de antes da mudança continua igual na repetição).
+- No Kids, a pergunta da criança segue pelo caminho próprio (P1-14), sem o minuto. A tela diz isso nas aulas do Kids, e o documento também.
+- Conta como pergunta só a mensagem que abriu uma pergunta na aula (veio com o contexto da aula). A resposta da pessoa numa conversa ("valeu!") não conta.
+- Grupo com decisão fica como estava, e nenhum grupo fica sem perguntas.
+- O item da Publicação de um grupo tem o id derivado do grupo (criação idempotente na esteira): duas tentativas ao mesmo tempo, ou uma nova tentativa depois de falha no meio, chegam ao mesmo item.
+- A contagem semanal começa na primeira segunda-feira mostrada e sai numa consulta só, com teto de 100 grupos por aula.
+- A leitura filtra antes pelas conversas do período (índice que já existe) e só depois olha as mensagens.
+- O aviso de sucesso diz se o item saiu ou não.
+- O comentário do campo `request` voltou para o lugar certo.
+
+Provas na máquina:
+- Members:
+  - `tests/unit/lesson-question-service.test.ts` 7/7;
+  - `tests/lesson-questions-routes.test.ts` 2/2;
+  - `tests/integration/learning.test.ts` ("repeating a help request", com o minuto) 1/1.
+- member-shell: `learning-routes` 14/14.
+- Gateway: `editorial-routes-config` 5/5.
+- Admin: `duvidas-ui` 4/4, `caixa-server` 8/8, `caixa-logic` 6/6, `caixa-client` 4/4,
+  `nav` 18/18.
+- Core: typecheck limpo.
+
+Ficam com o CI: SQL real (`tests/db/lesson-questions.test.ts`) e os tipos do Members, do
+member-shell, do gateway e do admin.

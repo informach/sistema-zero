@@ -22,10 +22,15 @@ export interface EditorialRepository {
   /** Itens ainda na esteira e os publicados desde `publishedSince`. */
   list(input: { publishedSince: Date; limit: number }): Promise<EditorialListResult>
   get(id: string): Promise<EditorialItemView | null>
+  /**
+   * Cria o item. Com `id`, a criação é idempotente: o mesmo id devolve o item que já existe (quem
+   * cria a partir de outro registro, como um grupo de dúvidas, nunca duplica).
+   */
   create(
     input: EditorialItemInput,
     createdBy: EditorialPerson,
     now: Date,
+    id?: string,
   ): Promise<EditorialItemView>
   /**
    * Aplica a mudança se `version` ainda for a atual; `null` quando outra pessoa mudou antes ou o

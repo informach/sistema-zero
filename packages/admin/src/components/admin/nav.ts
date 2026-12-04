@@ -95,6 +95,7 @@ export const NAV_GROUPS: NavGroup[] = [
           '/admin/professor/lenda',
           '/admin/professor/recados',
           '/admin/atendimento',
+          '/admin/duvidas',
         ],
         badgeKey: 'caixa',
       },
@@ -259,6 +260,8 @@ export const CAIXA_TABS: readonly SectionTab[] = [
   { label: 'Maestrias', href: '/admin/professor/maestrias' },
   { label: 'Projetos da Lenda', href: '/admin/professor/lenda' },
   { label: 'Recados', href: '/admin/professor/recados' },
+  // Lote 10: a triagem das dúvidas das aulas (grupos por minuto e assunto).
+  { label: 'Dúvidas das aulas', href: '/admin/duvidas' },
   { label: 'Atendimento', href: '/admin/atendimento' },
 ]
 

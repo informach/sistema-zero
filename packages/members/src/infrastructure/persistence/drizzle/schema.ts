@@ -1,4 +1,5 @@
 import { creationToolEnum } from './creation-tool.schema'
+import { editorialItems } from './editorial.schema'
 
 export { creationToolEnum } from './creation-tool.schema'
 
@@ -2251,6 +2252,13 @@ export const learningConversationMessages = members.table(
       jsonb('help_context').$type<
         import('../../../domain/ports/teacher-thread-repository.port').TeacherHelpContext
       >(),
+    /**
+     * O segundo do vídeo da parte quando a pessoa perguntou (Lote 10 da melhoria do admin). Só a
+     * triagem da equipe lê; o contrato da conversa que os apps leem não muda. Sem CHECK no banco
+     * de propósito: validar um CHECK novo varreria a tabela inteira com trava; o comando da
+     * conversa já confere 0 a 86400.
+     */
+    videoSecond: integer('video_second'),
     /** Purpose-specific receipt; imports have NULL. Each writer checks role and the full command. */
     request: jsonb('request').$type<
       | import('../../../domain/conversations/learning-conversation').LearningConversationPost
@@ -6855,5 +6863,71 @@ export const editorialTrackCourses = members.table(
     uniqueIndex('editorial_track_courses_position_uq').on(t.trackId, t.position),
     index('editorial_track_courses_course_idx').on(t.courseId),
     check('editorial_track_courses_position_check', sql`${t.position} >= 0`),
+  ],
+)
+
+/**
+ * Dúvidas das aulas (melhoria do admin, Lote 10): a equipe junta perguntas parecidas de uma aula
+ * num grupo, com o assunto escrito por ela e a janela de minutos do vídeo, e decide o que fazer.
+ * Explicação e correção viram item na Publicação (`editorial_item_id`).
+ */
+export const lessonQuestionGroups = members.table(
+  'lesson_question_groups',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    subject: text('subject').notNull(),
+    startSecond: integer('start_second'),
+    endSecond: integer('end_second'),
+    decision: text('decision').$type<'explicacao' | 'correcao' | 'sem_mudanca'>(),
+    decidedByUserId: uuid('decided_by_user_id'),
+    decidedByName: text('decided_by_name'),
+    decidedAt: timestamp('decided_at', { withTimezone: true }),
+    editorialItemId: uuid('editorial_item_id').references(() => editorialItems.id, {
+      onDelete: 'set null',
+    }),
+    createdByUserId: uuid('created_by_user_id').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('lesson_question_groups_subject_check', sql`char_length(${t.subject}) between 3 and 200`),
+    check(
+      'lesson_question_groups_window_check',
+      sql`(${t.startSecond} is null) = (${t.endSecond} is null) and (${t.startSecond} is null or (${t.startSecond} between 0 and 86400 and ${t.endSecond} between ${t.startSecond} and 86400))`,
+    ),
+    check(
+      'lesson_question_groups_decision_check',
+      sql`(${t.decision} is null and ${t.decidedAt} is null and ${t.decidedByUserId} is null and ${t.decidedByName} is null) or (${t.decision} in ('explicacao','correcao','sem_mudanca') and ${t.decidedAt} is not null and ${t.decidedByUserId} is not null and ${t.decidedByName} is not null)`,
+    ),
+    check('lesson_question_groups_version_check', sql`${t.version} >= 1`),
+    index('lesson_question_groups_lesson_idx').on(t.lessonId, t.createdAt),
+  ],
+)
+
+/**
+ * Cada pergunta entra em um grupo só. A pergunta é a mensagem (não a conversa): a conversa de uma
+ * parte guarda todas as perguntas que a pessoa fez nela, cada uma no seu minuto.
+ */
+export const lessonQuestionGroupMessages = members.table(
+  'lesson_question_group_messages',
+  {
+    groupId: uuid('group_id')
+      .notNull()
+      .references(() => lessonQuestionGroups.id, { onDelete: 'cascade' }),
+    messageId: uuid('message_id')
+      .notNull()
+      .references(() => learningConversationMessages.id, { onDelete: 'cascade' }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.groupId, t.messageId] }),
+    uniqueIndex('lesson_question_group_messages_message_uq').on(t.messageId),
   ],
 )

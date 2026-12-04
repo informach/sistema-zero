@@ -112,11 +112,21 @@ export class EditorialService implements EditorialPublicationGate {
     return item
   }
 
-  async create(actor: EditorialActor, body: unknown): Promise<EditorialItemView> {
+  /** `options.id` torna a criação idempotente (o mesmo id devolve o item que já existe). */
+  async create(
+    actor: EditorialActor,
+    body: unknown,
+    options: { id?: string } = {},
+  ): Promise<EditorialItemView> {
     const input = parse(editorialItemInputSchema, body)
     assertTargetFits(input.kind, input.target)
     assertDifferentPeople(input.author, input.reviewer)
-    return this.repository.create(input, { userId: actor.userId, name: actor.name }, this.clock())
+    return this.repository.create(
+      input,
+      { userId: actor.userId, name: actor.name },
+      this.clock(),
+      options.id,
+    )
   }
 
   async update(_actor: EditorialActor, id: string, body: unknown): Promise<EditorialItemView> {

@@ -1,0 +1,76 @@
+import { UnauthorizedError } from '@sistemazero/core/http'
+import { Elysia, t } from 'elysia'
+import type { LessonQuestionService } from '../../../application/editorial/lesson-question.service'
+import { assertInternalCaller } from '../auth'
+import { editorialActor, type Headers } from './editorial.routes'
+
+export interface LessonQuestionRoutesDeps {
+  questions: LessonQuestionService
+  internalToken: string | undefined
+  requireAdminEnabled: boolean
+}
+
+const Uuid = t.String({ format: 'uuid' })
+/** Corpo validado no serviço pelo schema estrito do Core (campo estranho = 400). */
+const Body = t.Unknown()
+
+/**
+ * Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe, com a mesma sessão própria
+ * da Publicação. O mesmo nome de parâmetro (`:id`) em todas as rotas: o roteador recusa outro.
+ */
+export function lessonQuestionRoutes(deps: LessonQuestionRoutesDeps) {
+  const actor = (headers: Headers) => editorialActor(headers, deps.requireAdminEnabled)
+  return new Elysia({ name: 'lesson-questions' })
+    .onRequest(({ set }) => {
+      set.headers['cache-control'] = 'private, no-store'
+    })
+    .onTransform(({ headers }) => {
+      if (!deps.internalToken?.trim())
+        throw new UnauthorizedError('Origem interna não configurada.')
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+    })
+    .get(
+      '/members/admin/lesson-questions/lessons',
+      ({ headers, query }) => {
+        actor(headers)
+        return deps.questions.lessons(query.audience ?? null)
+      },
+      {
+        query: t.Object(
+          { audience: t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')])) },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .get(
+      '/members/admin/lesson-questions/lessons/:id',
+      ({ headers, params }) => {
+        actor(headers)
+        return deps.questions.detail(params.id)
+      },
+      { params: t.Object({ id: Uuid }) },
+    )
+    .post(
+      '/members/admin/lesson-question-groups',
+      ({ headers, body, set }) => {
+        set.status = 201
+        return deps.questions.create(actor(headers), body)
+      },
+      { body: Body },
+    )
+    .patch(
+      '/members/admin/lesson-question-groups/:id',
+      ({ headers, params, body }) => deps.questions.update(actor(headers), params.id, body),
+      { params: t.Object({ id: Uuid }), body: Body },
+    )
+    .post(
+      '/members/admin/lesson-question-groups/:id/decision',
+      ({ headers, params, body }) => deps.questions.decide(actor(headers), params.id, body),
+      { params: t.Object({ id: Uuid }), body: Body },
+    )
+    .post(
+      '/members/admin/lesson-question-groups/:id/item',
+      ({ headers, params }) => deps.questions.ensureItem(actor(headers), params.id),
+      { params: t.Object({ id: Uuid }) },
+    )
+}

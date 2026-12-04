@@ -49,9 +49,11 @@ export class InMemoryEditorialRepository implements EditorialRepository {
     return item ? this.clone(item) : null
   }
 
-  async create(input: EditorialItemInput, createdBy: EditorialPerson, now: Date) {
+  async create(input: EditorialItemInput, createdBy: EditorialPerson, now: Date, id?: string) {
+    const existing = id ? this.items.find((candidate) => candidate.id === id) : undefined
+    if (existing) return this.clone(existing)
     const item: EditorialItemView = {
-      id: randomUUID(),
+      id: id ?? randomUUID(),
       kind: input.kind,
       title: input.title,
       stage: 'pauta',

@@ -27,6 +27,7 @@ export type CaixaOrigin =
   | 'maestria'
   | 'lenda'
   | 'recado'
+  | 'duvida'
   | 'atendimento'
   | 'aprovacao'
   | 'recurso'
@@ -37,6 +38,7 @@ export const CAIXA_ORIGIN_LABELS: Record<CaixaOrigin, string> = {
   maestria: 'Maestria',
   lenda: 'Projeto da Lenda',
   recado: 'Recado',
+  duvida: 'Dúvidas da aula',
   atendimento: 'Atendimento',
   aprovacao: 'Para aprovar',
   recurso: 'Pedido de revisão',

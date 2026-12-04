@@ -141,7 +141,26 @@ export class DrizzleEditorialRepository implements EditorialRepository {
     input: EditorialItemInput,
     createdBy: EditorialPerson,
     now: Date,
+    id?: string,
   ): Promise<EditorialItemView> {
+    if (id) {
+      await this.db
+        .insert(editorialItems)
+        .values({
+          id,
+          kind: input.kind,
+          title: input.title,
+          ...columnsOf(input),
+          createdByUserId: createdBy.userId,
+          createdByName: createdBy.name,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .onConflictDoNothing({ target: editorialItems.id })
+      const existing = await this.one(this.db, id)
+      if (!existing) throw new Error('editorial item idempotent insert lost')
+      return existing
+    }
     const [row] = await this.db
       .insert(editorialItems)
       .values({

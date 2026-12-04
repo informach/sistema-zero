@@ -1096,6 +1096,8 @@ export const LearningHelpBody = t.Object({
   body: t.String({ minLength: 1, maxLength: 8000 }),
   /** Pedido FALADO e transcrito pelo servidor (voz para texto). Ausente = digitado. */
   spoken: t.Optional(t.Boolean()),
+  /** O segundo do vídeo da parte quando a pessoa perguntou (Lote 10 da melhoria do admin). */
+  videoSecond: t.Optional(t.Integer({ minimum: 0, maximum: 86_400 })),
 })
 const Answers = t.Record(
   t.String({ pattern: '^[a-zA-Z][\\w-]{0,79}$' }),

@@ -28,6 +28,20 @@ export function editorialGatewayRoutes(transforms: Route['transforms']): Route[]
     ['track-update', 'PATCH', 'editorial/tracks/:id', admin, 60, 8_192],
     ['track-order', 'PUT', 'editorial/track-order', admin, 30, 16_384],
     ['track-stats', 'GET', 'editorial/tracks/:id/stats', team, 120, 0],
+    // Dúvidas das aulas (Lote 10): a triagem é da equipe (agrupar, decidir e criar o item).
+    ['lesson-question-lessons', 'GET', 'lesson-questions/lessons', team, 120, 0],
+    ['lesson-question-lesson', 'GET', 'lesson-questions/lessons/:id', team, 240, 0],
+    ['lesson-question-group-create', 'POST', 'lesson-question-groups', team, 60, 16_384],
+    ['lesson-question-group-update', 'PATCH', 'lesson-question-groups/:id', team, 60, 16_384],
+    [
+      'lesson-question-group-decision',
+      'POST',
+      'lesson-question-groups/:id/decision',
+      team,
+      60,
+      1_024,
+    ],
+    ['lesson-question-group-item', 'POST', 'lesson-question-groups/:id/item', team, 30, 1_024],
   ]
   const teamRoutes = routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => ({
     id: `members-editorial-${id}`,

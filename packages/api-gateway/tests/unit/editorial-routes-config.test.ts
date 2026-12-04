@@ -53,7 +53,7 @@ test('trilhas: a equipe lê, a administração monta e qualquer conta ativa lê 
   const vitrine = registry.resolve('GET', '/members/tracks', 'v1')?.route
   expect(vitrine?.id).toBe('members-editorial-tracks-published')
   expect(vitrine?.authorize).toEqual({ statuses: ['active'] })
-  expect(vitrine?.auth?.required).toBe(true)
+  expect(vitrine?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
   expect(registry.resolve('POST', '/members/tracks', 'v1')).toBeUndefined()
 })
 
@@ -75,5 +75,25 @@ test('a criança e a sessão dos pais não alcançam a Publicação', () => {
     expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
       false,
     )
+  }
+})
+
+test('dúvidas das aulas: a triagem inteira é da equipe, com auditoria nas escritas', () => {
+  for (const [method, path] of [
+    ['GET', '/members/admin/lesson-questions/lessons'],
+    ['GET', `/members/admin/lesson-questions/lessons/${ID}`],
+    ['POST', '/members/admin/lesson-question-groups'],
+    ['PATCH', `/members/admin/lesson-question-groups/${ID}`],
+    ['POST', `/members/admin/lesson-question-groups/${ID}/decision`],
+    ['POST', `/members/admin/lesson-question-groups/${ID}/item`],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id.startsWith('members-editorial-lesson-question')]).toEqual([
+      method,
+      path,
+      true,
+    ])
+    expect(route?.authorize?.roles).toEqual(TEAM)
+    expect(route?.audit !== undefined).toBe(method !== 'GET')
   }
 })
