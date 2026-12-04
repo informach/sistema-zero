@@ -161,18 +161,6 @@ export function formatIssuePath(path: readonly (string | number)[]): string {
   return parts.join(' › ')
 }
 
-/** O resumo de cada atividade da biblioteca, como o Members devolve. */
-export type LibraryActivitySummary = Readonly<{
-  activityId: string
-  libraryId: string
-  draftId: string
-  draftVersion: number
-  title: string
-  currentRevisionId: string | null
-  currentRevisionNumber: number | null
-  updatedAt: string
-}>
-
 export const LIBRARY_STATE_LABELS = {
   draft: 'Rascunho',
   published: 'Publicada',

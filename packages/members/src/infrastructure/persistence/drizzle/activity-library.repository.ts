@@ -1,8 +1,14 @@
 import { randomUUID } from 'node:crypto'
 import {
+  ACTIVITY_AUTHORING_PAGE_LIMIT,
+  ActivityAuthoringActivitiesPageSchema,
+  ActivityAuthoringLibrariesPageSchema,
+  ActivityAuthoringMaterialsPageSchema,
+  type ActivityAuthoringQuery,
   type ActivityDraftContent,
   ActivityDraftContentSchema,
   type ActivityDraftView,
+  ActivityLibraryActivitySummarySchema,
   type ActivityLibraryCommercialQuery,
   type ActivityLibraryCommercialSearch,
   type ActivityLibraryView,
@@ -13,6 +19,7 @@ import {
   ActivityPublicationContentSchema,
   type ActivityPublicationIssue,
   type ActivityRevisionView,
+  activityAuthoringCursor,
   activityMaterialBindings,
   type ChangeActivityLibraryStateCommand,
   type CreateActivityDraftCommand,
@@ -23,6 +30,7 @@ import {
   emptyActivityDraftContent,
   type PreviewActivityDraftCommand,
   type PublishActivityDraftCommand,
+  parseActivityAuthoringQuery,
   qualifyEditorialReview,
   type RecordEditorialReviewCommand,
   type ReserveActivityMaterialCommand,
@@ -118,17 +126,6 @@ const versionConflict = () =>
 export type ActivityMaterialSnapshot = ActivityMaterialBinding &
   Readonly<{ title: string; mime: string; bytes: number; licenseRef: string; licenseNote: string }>
 
-export type ActivityLibraryActivitySummary = Readonly<{
-  activityId: string
-  libraryId: string
-  draftId: string
-  draftVersion: number
-  title: string
-  currentRevisionId: string | null
-  currentRevisionNumber: number | null
-  updatedAt: string
-}>
-
 /** Revisão vigente de uma atividade, como a lista infantil precisa (sem conteúdo). */
 export type PublishedActivitySummary = Readonly<{
   activityId: string
@@ -219,6 +216,13 @@ export class DrizzleActivityLibraryRepository {
       })
       .from(activities)
       .where(eq(activities.libraryId, row.id))
+    return this.projectLibrary(row, counts)
+  }
+
+  private projectLibrary(
+    row: LibraryRow,
+    counts: { activityCount: number; publishedActivityCount: number } | undefined,
+  ): ActivityLibraryView {
     return {
       id: row.id,
       slug: row.slug,
@@ -244,13 +248,51 @@ export class DrizzleActivityLibraryRepository {
     return row
   }
 
-  async listLibraries(): Promise<readonly ActivityLibraryView[]> {
-    const rows = await this.db
-      .select()
-      .from(activityLibraries)
-      .orderBy(asc(activityLibraries.title), asc(activityLibraries.id))
-      .limit(LIST_LIMIT)
-    return Promise.all(rows.map((row) => this.libraryView(this.db, row)))
+  async listLibraries(input: ActivityAuthoringQuery = { limit: ACTIVITY_AUTHORING_PAGE_LIMIT }) {
+    const query = parseActivityAuthoringQuery(input),
+      cursor = activityAuthoringCursor(query, 'libraries')
+    return this.db.transaction(
+      async (tx) => {
+        const rows = await tx
+          .select({
+            row: activityLibraries,
+            at: sql<string>`to_char(${activityLibraries.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          })
+          .from(activityLibraries)
+          .where(
+            cursor
+              ? sql`(${activityLibraries.createdAt},${activityLibraries.id})>(${cursor.createdAt}::timestamptz,${cursor.id}::uuid)`
+              : undefined,
+          )
+          .orderBy(asc(activityLibraries.createdAt), asc(activityLibraries.id))
+          .limit(query.limit + 1)
+        const page = rows.slice(0, query.limit),
+          ids = page.map((item) => item.row.id)
+        const counts = ids.length
+          ? await tx
+              .select({
+                libraryId: activities.libraryId,
+                activityCount: sql<number>`count(*)::int`,
+                publishedActivityCount: sql<number>`count(${activities.currentRevisionId})::int`,
+              })
+              .from(activities)
+              .where(inArray(activities.libraryId, ids))
+              .groupBy(activities.libraryId)
+          : []
+        const byId = new Map(counts.map((item) => [item.libraryId, item]))
+        const last = page.at(-1),
+          hasMore = rows.length > query.limit
+        return ActivityAuthoringLibrariesPageSchema.parse({
+          items: page.map((item) => this.projectLibrary(item.row, byId.get(item.row.id))),
+          hasMore,
+          nextCursor:
+            hasMore && last
+              ? { kind: 'libraries', libraryId: null, id: last.row.id, createdAt: last.at }
+              : null,
+        })
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
   }
 
   async getLibrary(libraryId: string): Promise<ActivityLibraryView> {
@@ -406,13 +448,33 @@ export class DrizzleActivityLibraryRepository {
     }
   }
 
-  async listMaterials(): Promise<readonly ActivityMaterialRecord[]> {
+  async listMaterials(input: ActivityAuthoringQuery = { limit: ACTIVITY_AUTHORING_PAGE_LIMIT }) {
+    const query = parseActivityAuthoringQuery(input),
+      cursor = activityAuthoringCursor(query, 'materials')
     const rows = await this.db
-      .select()
+      .select({
+        row: activityMaterials,
+        at: sql<string>`to_char(${activityMaterials.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+      })
       .from(activityMaterials)
+      .where(
+        cursor
+          ? sql`(${activityMaterials.createdAt}<${cursor.createdAt}::timestamptz or (${activityMaterials.createdAt}=${cursor.createdAt}::timestamptz and ${activityMaterials.id}>${cursor.id}::uuid))`
+          : undefined,
+      )
       .orderBy(desc(activityMaterials.createdAt), asc(activityMaterials.id))
-      .limit(LIST_LIMIT)
-    return rows.map((row) => this.materialView(row))
+      .limit(query.limit + 1)
+    const page = rows.slice(0, query.limit),
+      last = page.at(-1),
+      hasMore = rows.length > query.limit
+    return ActivityAuthoringMaterialsPageSchema.parse({
+      items: page.map((item) => this.materialView(item.row)),
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? { kind: 'materials', libraryId: null, id: last.row.id, createdAt: last.at }
+          : null,
+    })
   }
 
   /** Nenhum material existe sem licença; o mesmo arquivo (hash) é um registro só. */
@@ -534,34 +596,63 @@ export class DrizzleActivityLibraryRepository {
     }
   }
 
-  async listActivities(libraryId: string): Promise<readonly ActivityLibraryActivitySummary[]> {
-    const rows = await this.db
+  private activitySummaryQuery(db: Executor) {
+    return db
       .select({
         activityId: activities.id,
         libraryId: activities.libraryId,
         draftId: activityDrafts.id,
         draftVersion: activityDrafts.version,
-        content: activityDrafts.content,
+        title: sql<string>`${activityDrafts.content}->>'title'`,
         currentRevisionId: activities.currentRevisionId,
         currentRevisionNumber: activityRevisions.number,
         updatedAt: activities.updatedAt,
+        at: sql<string>`to_char(${activities.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(activities)
       .innerJoin(activityDrafts, eq(activityDrafts.activityId, activities.id))
       .leftJoin(activityRevisions, eq(activityRevisions.id, activities.currentRevisionId))
-      .where(eq(activities.libraryId, libraryId))
-      .orderBy(desc(activities.updatedAt), asc(activities.id))
-      .limit(LIST_LIMIT)
-    return rows.map((row) => ({
-      activityId: row.activityId,
-      libraryId: row.libraryId,
-      draftId: row.draftId,
-      draftVersion: row.draftVersion,
-      title: ActivityDraftContentSchema.parse(row.content).title,
-      currentRevisionId: row.currentRevisionId,
-      currentRevisionNumber: row.currentRevisionNumber ?? null,
-      updatedAt: iso(row.updatedAt),
-    }))
+  }
+  async listActivities(
+    libraryId: string,
+    input: ActivityAuthoringQuery = { limit: ACTIVITY_AUTHORING_PAGE_LIMIT },
+  ) {
+    const query = parseActivityAuthoringQuery(input),
+      cursor = activityAuthoringCursor(query, 'activities', libraryId)
+    const rows = await this.activitySummaryQuery(this.db)
+      .where(
+        and(
+          eq(activities.libraryId, libraryId),
+          cursor
+            ? sql`(${activities.createdAt},${activities.id})>(${cursor.createdAt}::timestamptz,${cursor.id}::uuid)`
+            : undefined,
+        ),
+      )
+      .orderBy(asc(activities.createdAt), asc(activities.id))
+      .limit(query.limit + 1)
+    const page = rows.slice(0, query.limit),
+      last = page.at(-1),
+      hasMore = rows.length > query.limit
+    return ActivityAuthoringActivitiesPageSchema.parse({
+      items: page.map(({ at: _at, ...row }) => ({ ...row, updatedAt: iso(row.updatedAt) })),
+      hasMore,
+      nextCursor:
+        hasMore && last
+          ? { kind: 'activities', libraryId, id: last.activityId, createdAt: last.at }
+          : null,
+    })
+  }
+  async getActivitySummary(libraryId: string, activityId: string) {
+    const [row] = await this.activitySummaryQuery(this.db)
+      .where(and(eq(activities.libraryId, libraryId), eq(activities.id, activityId)))
+      .limit(1)
+    if (!row)
+      throw new ActivityLibraryNotFoundError('Não encontramos esta atividade nesta biblioteca.')
+    const { at: _at, ...summary } = row
+    return ActivityLibraryActivitySummarySchema.parse({
+      ...summary,
+      updatedAt: iso(summary.updatedAt),
+    })
   }
 
   async getDraft(draftId: string): Promise<ActivityDraftView> {

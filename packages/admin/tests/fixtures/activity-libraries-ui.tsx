@@ -95,8 +95,9 @@ function serve(server: Server, sent: Sent[]) {
       }
       return new Response(null, { status: 200 })
     }
-    const path = url.replace('/api/activity-library', '')
-    if (path === '/libraries' && method === 'GET') return reply(server.libraries)
+    const path = new URL(url, 'http://admin.test').pathname.replace('/api/activity-library', '')
+    if (path === '/libraries' && method === 'GET')
+      return reply({ items: server.libraries, nextCursor: null, hasMore: false })
     if (path === '/libraries' && method === 'POST') {
       const created = libraryView({
         slug: String(body?.slug),
@@ -106,24 +107,25 @@ function serve(server: Server, sent: Sent[]) {
       server.libraries = [created]
       return reply(created, 201)
     }
+    const summary = server.draft
+      ? {
+          activityId,
+          libraryId,
+          draftId,
+          draftVersion: server.draft.version,
+          title: server.draft.content.title,
+          currentRevisionId: server.revisions.find((r) => r.current)?.id ?? null,
+          currentRevisionNumber: server.revisions.find((r) => r.current)?.number ?? null,
+          updatedAt: at,
+        }
+      : null
+    if (path === `/libraries/${libraryId}/activities/${activityId}`) return reply(summary)
+    if (path === `/libraries/${libraryId}` && method === 'GET')
+      return reply(server.libraries.find((item) => item.id === libraryId))
     if (path === `/libraries/${libraryId}/activities`)
-      return reply(
-        server.draft
-          ? [
-              {
-                activityId,
-                libraryId,
-                draftId,
-                draftVersion: server.draft.version,
-                title: server.draft.content.title,
-                currentRevisionId: server.revisions.find((r) => r.current)?.id ?? null,
-                currentRevisionNumber: server.revisions.find((r) => r.current)?.number ?? null,
-                updatedAt: at,
-              },
-            ]
-          : [],
-      )
-    if (path === '/materials') return reply(server.materials)
+      return reply({ items: summary ? [summary] : [], nextCursor: null, hasMore: false })
+    if (path === '/materials')
+      return reply({ items: server.materials, nextCursor: null, hasMore: false })
     if (path === '/materials/reserve') {
       const material: ActivityMaterialRecord = {
         id: materialId,

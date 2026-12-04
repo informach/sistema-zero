@@ -139,20 +139,21 @@ try {
       const body = raw ? JSON.parse(raw) : null
       const path = url.pathname.replace('/api/activity-library', '')
       const method = req.method
-      if (path === '/libraries') return send([library])
+      if (path === '/libraries') return send({ items: [library], hasMore: false, nextCursor: null })
+      if (path === `/libraries/${library.id}`) return send(library)
+      const summary = {
+        activityId: draft.activityId,
+        libraryId: library.id,
+        draftId: draft.id,
+        draftVersion: draft.version,
+        title: draft.content.title,
+        currentRevisionId: revisions.find((r) => r.current)?.id ?? null,
+        currentRevisionNumber: revisions.find((r) => r.current)?.number ?? null,
+        updatedAt: at,
+      }
+      if (path === `/libraries/${library.id}/activities/${draft.activityId}`) return send(summary)
       if (path === `/libraries/${library.id}/activities`)
-        return send([
-          {
-            activityId: draft.activityId,
-            libraryId: library.id,
-            draftId: draft.id,
-            draftVersion: draft.version,
-            title: draft.content.title,
-            currentRevisionId: revisions.find((r) => r.current)?.id ?? null,
-            currentRevisionNumber: revisions.find((r) => r.current)?.number ?? null,
-            updatedAt: at,
-          },
-        ])
+        return send({ items: [summary], hasMore: false, nextCursor: null })
       if (path === `/libraries/${library.id}/state`) {
         assert.equal(body.expectedVersion, library.version)
         assert.equal(body.action, 'publish')
@@ -171,7 +172,7 @@ try {
         })
         return send(library)
       }
-      if (path === '/materials') return send(materials)
+      if (path === '/materials') return send({ items: materials, hasMore: false, nextCursor: null })
       if (path === '/materials/reserve') {
         reserves.push(body)
         if (loseReserveReply) {
