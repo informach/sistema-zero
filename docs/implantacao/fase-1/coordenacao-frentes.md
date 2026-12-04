@@ -2442,6 +2442,13 @@ expansão J2b-1 de chaves tipadas (Members 0252/0253) e sua correção de teste.
 interseção com os scripts de preparação. Os 13 testes/44 verificações do reconciliador
 foram repetidos depois do avanço. Nenhuma aceitação dessas migrations pelo CI anterior.
 
+Após C12 publicado, leitura direta do serviço Community no ambiente staging confirmou
+Dockerfile `packages/community/Dockerfile`, watch patterns Community e nenhuma alteração
+pendente. O CI ativo de `37be316c9` ainda usa o helper antigo que já recusou esse plano real.
+A coordenação prioriza a composição com C12 e interrompe essa execução sem aceitar seus
+resultados parciais como CI completo. Não há alteração manual de configuração, bypass de
+validação ou mutação em produção; a nova rodada deverá refazer a validação integrada.
+
 ### Jornada única — lotes entregues na staging até a J4b (04/12/2026, sessão externa)
 
 Entregues para revisão, sem aceite, cada um com Biome, testes focados e a revisão de código do
