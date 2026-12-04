@@ -7,7 +7,8 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
  * Pedido familiar (P1-05): só o consumer `funnel` (HMAC) chega à entrega de componentes no Members
  * (credencial exclusiva injetada) e à aplicação de crédito no Payments (HMAC re-assinado, escopo do
  * próprio consumidor). Nada disso é exposto ao navegador. `subscription-ends`: assinatura da base
- * encerrada a pedido, o acesso volta a terminar no fim pago (proposta Família).
+ * encerrada a pedido, o acesso volta a terminar no fim pago (proposta Família). `standalone-courses`:
+ * cursos avulsos dos adultos da família, origem do crédito do curso.
  */
 export function familyOrderGatewayRoutes(
   input: { deliveryToken?: string; membersInternalToken?: string } = {},
@@ -33,7 +34,13 @@ export function familyOrderGatewayRoutes(
   }
   return [
     ...(
-      ['fulfillments', 'profile-selections', 'coverage', 'subscription-ends'] as const
+      [
+        'fulfillments',
+        'profile-selections',
+        'coverage',
+        'subscription-ends',
+        'standalone-courses',
+      ] as const
     ).map<Route>((path) => ({
       id: `members-commerce-${path}`,
       methods: ['POST'],

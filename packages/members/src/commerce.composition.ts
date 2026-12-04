@@ -1,10 +1,12 @@
 import { FulfillPurchasedComponentsService } from './application/commerce/fulfill-purchased-components.service'
+import { StandaloneCoursePurchasesService } from './application/commerce/standalone-course-purchases.service'
 import {
   familyCommerceAuthority,
   familyCommerceCoverageHttpDeps,
 } from './family-commerce-coverage.composition'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzlePurchaseFulfillmentRepository } from './infrastructure/persistence/drizzle/purchase-fulfillment.repository'
+import { DrizzleStandaloneCoursePurchaseReader } from './infrastructure/persistence/drizzle/standalone-course-purchases.repository'
 
 /**
  * Módulo de entrega de compras (P1-05), separado do `composition-root`. Usa os direitos da P1-03
@@ -28,6 +30,10 @@ export function commerceFulfillmentHttpDeps(input: {
       }),
       deliveryToken: input.env.MEMBERS_COMMERCE_DELIVERY_TOKEN,
       coverage: familyCommerceCoverageHttpDeps(input),
+      standaloneCourses: new StandaloneCoursePurchasesService({
+        reader: new DrizzleStandaloneCoursePurchaseReader(input.db),
+        clock: input.clock,
+      }),
     },
   }
 }
