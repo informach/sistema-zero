@@ -11,6 +11,7 @@ Este lote implementa o canal de capacidades do plano 03. Não cria servidor alte
 - Sequências monotônicas por direção, sem reutilização no limite inteiro. Mensagens antigas, de outra execução, malformadas ou com campos extras encerram a capacidade.
 - Filas e assinaturas têm limites fixos. Ações assíncronas recebem cancelamento; respostas tardias não podem sair depois do fechamento. Encerramento é terminal e libera portas, ouvintes, timers e pedidos pendentes.
 - O handshake da janela exige o `contentWindow` exato, nonce e origem esperada; origem opaca `null` nunca basta. Troca/reload aborta a execução anterior.
+- A prévia clássica real tem duas fronteiras: app → casca canônica de outro site → iframe opaco. O vínculo direto não substitui o relay restrito e versionado da casca. Vincular a porta à sequência do documento e ao nonce; recusar casca antiga sem suporte, sem fallback que autorize execução. Credenciais continuam no app.
 
 ## Ordem e provas
 
@@ -22,4 +23,4 @@ Este lote implementa o canal de capacidades do plano 03. Não cria servidor alte
 
 Cada item requer revisão e evidência antes do seguinte. Os testes de pacotes não substituem as provas no navegador ou com o servidor.
 
-Estado: itens 1 e 2 implementados e revisados localmente. Provas em `docs/qa/multiplayer/MP-21-codec-execucao-20261204.md` e `MP-21-portas-execucao-20261204.md`. O controle de fluxo retém efeitos e resultados confirmados ao coalescer poses. Handshake, SDK, navegador, tipos globais e integrações seguintes continuam pendentes; a etapa MP-21 não está concluída.
+Estado: itens 1 e 2 implementados e revisados; vínculo de iframe direto do item 3 conferido nos três navegadores, com 18 casos e cem trocas por navegador. Provas em `docs/qa/multiplayer/MP-21-codec-execucao-20261204.md`, `MP-21-portas-execucao-20261204.md` e `MP-21-janela-execucao-20261204.md`. O controle de fluxo retém efeitos e resultados confirmados ao coalescer poses. Relay da casca, integração nas prévias reais, SDK, tipos globais desta alteração e integrações seguintes continuam pendentes; MP-21 não está concluída.

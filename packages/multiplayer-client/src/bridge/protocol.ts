@@ -85,7 +85,8 @@ const uint = (value: unknown): value is number =>
 const slot = (value: unknown): value is PlayerSlot =>
   value === 1 || value === 2 || value === 3 || value === 4
 
-function contextOf(raw: unknown): BridgeContext {
+/** Capture identity only. This is never admission or an execution licence. */
+export function captureBridgeContext(raw: unknown): BridgeContext {
   if (
     !object(raw) ||
     !exact(raw, [
@@ -154,7 +155,7 @@ export async function createBridgeCodec(
   side: BridgeSide,
 ): Promise<BridgeCodec> {
   if (side !== 'host' && side !== 'sandbox') throw new BridgeProtocolError()
-  const context = contextOf(rawContext)
+  const context = captureBridgeContext(rawContext)
   const checked = validateRules(rawRules)
   if (!checked.ok) throw new BridgeProtocolError()
   const rules = checked.value
