@@ -24,7 +24,11 @@ describe('mídias da publicação de curso', () => {
     expect(inventory).toHaveLength(1)
     expect(inventory[0]!.source).toBe(image)
     expect(inventory[0]!.references[0]!.endsWith('/fields/IMAGE')).toBe(true)
-    const target = remapCourseMedia(source, origin, new Map([[image, 'https://cdn.example/new.png']]))
+    const target = remapCourseMedia(
+      source,
+      origin,
+      new Map([[image, 'https://cdn.example/new.png']]),
+    )
     let current = target.lessons[0]!.project.blocksState.blocks[0]!
     for (let index = 0; index < 10_000; index++) {
       const next = current.next as { block: Record<string, unknown> }
@@ -39,7 +43,11 @@ describe('mídias da publicação de curso', () => {
     circular.self = circular
     expect(() => inventoryCourseMedia(circular, origin)).toThrow('circular')
     const shared = { image }
-    const result = remapCourseMedia({ a: shared, b: shared }, origin, new Map([[image, 'https://cdn.example/new.png']]))
+    const result = remapCourseMedia(
+      { a: shared, b: shared },
+      origin,
+      new Map([[image, 'https://cdn.example/new.png']]),
+    )
     expect(result.a).toEqual(result.b)
     expect(result.a).not.toBe(result.b)
     expect(shared.image).toBe(image)
