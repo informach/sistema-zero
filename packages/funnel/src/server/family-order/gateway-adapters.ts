@@ -4,6 +4,7 @@ import {
   LicenseEarlyEndReceiptSchema,
   PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
+  RecurringAmountReceiptSchema,
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
@@ -36,6 +37,7 @@ import {
   type PartialRefunds,
   type PayerData,
   type PaymentsPort,
+  type RecurringAmounts,
 } from './ports'
 
 type Dependency = OrderDependencyUnavailableError['dependency']
@@ -178,6 +180,40 @@ export function gatewayPartialRefunds(gateway: GatewayClient): PartialRefunds {
       )
         throw new OrderDependencyUnavailableError('payments', 'Recibo de devolução divergente.')
       return parsed.data
+    },
+  }
+}
+
+/**
+ * Valor recorrente da assinatura da base (`/payments/subscriptions/:id/recurring-amount`, só o
+ * funil, 35 s na borda). O recibo é conferido pela chave e pela assinatura; só código canônico do
+ * Payments é recusa.
+ */
+export function gatewayRecurringAmounts(gateway: GatewayClient): RecurringAmounts {
+  return {
+    async change(subscriptionId, command) {
+      const result = await gateway.postSigned(
+        `/payments/subscriptions/${encodeURIComponent(subscriptionId)}/recurring-amount`,
+        command,
+      )
+      const { code, message } = readPaymentError(result.status, result.body)
+      if (result.status === 409 && code === 'RECURRING_AMOUNT_CONFLICT')
+        return { kind: 'conflict', message: message ?? 'Mudança de valor em conflito.' }
+      if (result.status === 409 && code === 'RECURRING_AMOUNT_UNAVAILABLE')
+        return { kind: 'unavailable', message: message ?? 'Mudança de valor indisponível agora.' }
+      if (result.status === 404 && code === 'SUBSCRIPTION_NOT_FOUND') return { kind: 'not_found' }
+      const parsed = RecurringAmountReceiptSchema.safeParse(result.body)
+      if (
+        result.status !== 200 ||
+        !parsed.success ||
+        parsed.data.key !== command.key ||
+        parsed.data.subscriptionId !== subscriptionId
+      )
+        throw new OrderDependencyUnavailableError(
+          'payments',
+          'Mudança da mensalidade ainda sem resposta.',
+        )
+      return { kind: 'receipt', receipt: parsed.data }
     },
   }
 }

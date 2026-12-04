@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## Criança extra na mensalidade: contratos (proposta Família, 04/12/2026)
+
+`commerce/family-order.ts`: `RECURRING_RIDER_STATES` (`joining`, `active`, `leaving`, `ended`,
+`review`), `FamilyRecurringRiderViewSchema` (`{orderId, componentId, state, monthlyCents,
+coveredUntil, joinedAt, leftAt, leaveRequestedAt}`), `FamilyRecurringRidersRequestSchema`
+(`{accountId, familyId}`) e `FamilyRecurringRiderLeaveRequestSchema` (`+ orderId, componentId`),
+todos estritos: BFF → funil. Ao lado dos `RecurringAmount*` (funil → Payments) e de
+`riderCycleComponent` (`family-commerce/rider-cycle.ts`). ⚠️ Na geração do ciclo o comando de
+entrega leva `fundedAt` = início do período: `ComponentFulfillmentCommandSchema` confere a vigência
+coterminal como `[fundedAt, endsAt]`.
+
 ## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)
 
 Em `commerce/family-order.ts`: `LicenseEarlyEnd*` (funil → Members: encerrar na data e devolver o

@@ -8,6 +8,8 @@ import type {
   PartialRefundReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
+  RecurringAmountCommand,
+  RecurringAmountReceipt,
   SubscriptionEndCommand,
   SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
@@ -50,6 +52,19 @@ export class PartialRefundRefusedError extends Error {
 /** Devolução parcial de um pagamento do pedido (Payments, só o funil). Repetir a chave consulta. */
 export interface PartialRefunds {
   request(command: PartialRefundCommand): Promise<PartialRefundReceipt>
+}
+/**
+ * Valor das próximas cobranças da assinatura da base (Payments, só o funil). Repetir a chave
+ * consulta. Só código canônico do Payments vira `conflict`, `unavailable` ou `not_found`; o resto
+ * (rede, 5xx, resposta torta) lança `OrderDependencyUnavailableError` e a fila repete a chave.
+ */
+export type RecurringAmountResult =
+  | Readonly<{ kind: 'receipt'; receipt: RecurringAmountReceipt }>
+  | Readonly<{ kind: 'conflict'; message: string }>
+  | Readonly<{ kind: 'unavailable'; message: string }>
+  | Readonly<{ kind: 'not_found' }>
+export interface RecurringAmounts {
+  change(subscriptionId: string, command: RecurringAmountCommand): Promise<RecurringAmountResult>
 }
 export class DeliveryRefusedError extends Error {
   readonly code = 'DELIVERY_REFUSED'

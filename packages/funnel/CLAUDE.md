@@ -13,6 +13,59 @@
   O consumidor confere histórico factual do Payments, independente da ordem dos webhooks.
 
 
+## Criança extra acompanhando a mensalidade da base (proposta Família, 04/12/2026)
+
+"No mensal, o próximo período cobra R$ 297 e os extras ativos pelo preço previamente aceito";
+"Remover um extra interrompe a renovação daquele componente e mantém o período pago". A extra
+coterminal numa base MENSAL é cobrada uma vez pelos dias até o fim do mês; depois disso ela entra
+na assinatura da base e renova junto. Arquivos: `family-order/recurring-riders.ts` (regras, fila e
+ações), `recurring-rider-store.ts` (Postgres, tabela `funil.recurring_riders`, migration 0037) e o
+adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring-amount`).
+
+- **Linha da extra:** criada no `settle` do pedido da extra quando a geração 1 dela é entregue. A
+  base é a entrega concluída da geração 1 de OUTRO pedido da família cuja fonte
+  (`receipt.source.id`) é o `licenseId` da extra; precisa ser `billing_cycle` de 1 mês com cobrança
+  `subscription` paga. Base de 12 meses, mês zerado pelo crédito ou sem assinatura: sem linha (a
+  extra termina com o período). Estados `joining → active → leaving → ended`, mais `review`.
+- **Fila** (`family_order.recurring_rider_cycle`, `SKIP LOCKED` + lease de 2 min): `prepare` roda
+  sob a trava `family-order:<familyId>`. Uma mudança por assinatura de cada vez (outra extra com
+  mudança pendente ou em `review` adia 5 min). O valor pedido é ABSOLUTO: `amountCents` da cobrança
+  da base + o mensal de cada extra `active`/`leaving` ± esta. A chave
+  `rider:<pedido>:<componente>:<join|leave>:<seq>` é gravada ANTES da chamada e reaproveitada até o
+  desfecho; nenhum HTTP dentro de transação. Desfechos: `confirmed` (recibo da mesma chave,
+  assinatura, valor e mensalidade anterior) → `active`/`leaving` com `joined_at`, ou `ended` com
+  `left_at`, `seq+1`; `requested` ou sem resposta → mesma chave, 1 min dobrando até 30 min;
+  `abandoned` → chave nova em 6 h; `RECURRING_AMOUNT_UNAVAILABLE` → limpa a mudança, 1 h;
+  conflito, assinatura ausente, recibo divergente ou revisão do Payments → `review`.
+- **Renovação perdida:** se a base já tem um ciclo conferido começando no fim do período da extra
+  ou depois, enquanto ela ainda está `joining`, a extra termina com nota (o período pago fica).
+- **Gerações novas** (`planOperations` com `riders`, `planRider` em `plan.ts`): um ciclo conferido
+  da cobrança da base gera a próxima geração da extra quando foi pago DEPOIS do `joined_at` e
+  antes do `left_at`, e a entrega da base daquele ciclo já foi concluída (senão espera). O ciclo
+  precisa começar exatamente no fim do período já entregue da extra; senão o componente vai para a
+  equipe. `change(base)` re-deriva os pedidos das extras (trava família → base → extra).
+- **Entrega:** geração > 1 de extra `existing_family_license` usa `riderCycleComponent` (Core) com a
+  versão da base no MESMO ciclo (`riderBaseVersion`) e o fim do período do ciclo; o `fundedAt`
+  enviado é o início do período (coterminal começa no `fundedAt`, contrato do Core; o Members foi
+  provado assim). Sem a entrega da base conferida → revisão.
+- **Fim:** assinatura da base encerrada (`handleClosed`, evento de assinatura numa cobrança de
+  assinatura) → `endRecurringRiders` termina as extras da cobrança. Retirar (ação
+  `recurring-rider-leave`): `active` → `leaving`; `joining` com mudança pendente continua `joining`
+  com `leave_requested_at` (entra e sai em seguida); `joining` sem mudança → `ended` na hora;
+  `review` → 409. Listar: ação `recurring-riders`. As duas só para quem cuida da cobrança da
+  família (`buyerFamily` + `assertCurrent`; outra família = 404). Ainda sem rota no Gateway nem
+  tela, como as outras ações do pedido familiar.
+- **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
+  Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
+  cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela
+  mesma chave. Ordem de deploy: Payments → Gateway → Funil para o valor recorrente; Members antes do
+  Funil para a entrega da extra renovada.
+- Testes: `tests/unit/family-order-recurring-riders.test.ts` (regras, fila, ações, adaptador),
+  os casos de `planRider` em `family-order-plan.test.ts`, as ações em `family-order-http.test.ts`
+  e os dois cenários "proposta Família" da mensalidade em
+  `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`, rodados num
+  Postgres local em 04/12/2026).
+
 ## Saída antecipada do anual com devolução por componente (proposta Família, 04/12/2026)
 
 `src/server/family-order/early-exit.ts` (regras e orquestração), `early-exit-store.ts`
@@ -179,8 +232,8 @@ Quando a cotação traz `coTerm` (criança extra com a base da família em andam
 `existing_family_license` (a licença e a versão cotadas), duração `co_termed` até o fim da base,
 `billingAgreementRef: null` e `autoRenew: false`, mesmo que a oferta da extra seja mensal: ela é
 cobrança ÚNICA proporcional (`fundingGroups` → `oneTime`; nada de assinatura nova nem exigência de
-cartão por recorrência; o crédito pode financiar). Na renovação a extra passa a acompanhar o
-acordo da base: isso é do Payments e ainda não existe. A entrega manda `parentComponent: null`
+cartão por recorrência; o crédito pode financiar). Na base MENSAL a extra passa depois a
+acompanhar a mensalidade (seção "Criança extra acompanhando a mensalidade da base"). A entrega manda `parentComponent: null`
 (o Members lê a base no banco). Teste: o caso "proposta Família" em
 `tests/unit/family-order-plan.test.ts`.
 

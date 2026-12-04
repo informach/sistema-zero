@@ -421,6 +421,42 @@ export const RecurringAmountReceiptSchema = z.strictObject({
 export type RecurringAmountReceipt = z.infer<typeof RecurringAmountReceiptSchema>
 
 /**
+ * Criança extra comprada numa base MENSAL vigente, acompanhando a mensalidade (funil). `joining`:
+ * o valor da mensalidade ainda vai subir; `active`: as próximas cobranças da base já levam a extra;
+ * `leaving`: a família retirou a extra e o valor ainda vai baixar; `ended`: a extra não renova mais
+ * (o período pago continua); `review`: a equipe confere a mensalidade antes de qualquer mudança.
+ */
+export const RECURRING_RIDER_STATES = ['joining', 'active', 'leaving', 'ended', 'review'] as const
+export type RecurringRiderState = (typeof RECURRING_RIDER_STATES)[number]
+
+export const FamilyRecurringRiderViewSchema = z.strictObject({
+  orderId: id,
+  componentId: id,
+  state: z.enum(RECURRING_RIDER_STATES),
+  /** Preço mensal aceito na compra da extra. */
+  monthlyCents: positiveCents,
+  /** Fim do período já pago e entregue da extra. */
+  coveredUntil: InstantSchema.nullable(),
+  joinedAt: InstantSchema.nullable(),
+  leftAt: InstantSchema.nullable(),
+  leaveRequestedAt: InstantSchema.nullable(),
+})
+export type FamilyRecurringRiderView = z.infer<typeof FamilyRecurringRiderViewSchema>
+
+/** BFF → funil: as extras da família na mensalidade, para quem cuida da cobrança. */
+export const FamilyRecurringRidersRequestSchema = z.strictObject({
+  accountId: id,
+  familyId: id,
+})
+/** BFF → funil: retirar a criança extra da mensalidade (o período pago continua). */
+export const FamilyRecurringRiderLeaveRequestSchema = z.strictObject({
+  accountId: id,
+  familyId: id,
+  orderId: id,
+  componentId: id,
+})
+
+/**
  * Admin → funil: saída antecipada de um componente anual (proposta Família, "Na saída antecipada
  * do anual, encerrar os componentes vinculados e devolver individualmente a parcela cabível"). A
  * saída vale na hora do pedido; o `operationId` é o pedido (repetir retoma, nunca duplica).
