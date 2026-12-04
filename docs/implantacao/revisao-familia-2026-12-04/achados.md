@@ -516,9 +516,12 @@ vez da reserva: foi corrigido para a versão inicial factual antes de qualificar
 
 RED confirmou que uma repetição podia enviar outro PUT e confirmar a alteração enquanto a
 chamada do primeiro executor ainda estava pendente. Uma alteração seguinte podia então disputar
-o valor com essa chamada antiga. Correção em desenho: execução durável única por intenção,
-sem repetir PUT incerto, SDK sem retry automático nesse caminho, confirmação só após retorno
-positivo e leitura do valor, mantendo revisão quando não há prova. Não declarar40 concluída.
+o valor com essa chamada antiga. Correção integrada43fcbd730: execução durável única por CAS por intenção,
+sem repetir PUT incerto, SDK singleAttempt sem retry5xx/rede/401 nesse caminho, confirmação
+só após ACK persistido e leitura do valor, mantendo revisão quando não há prova. A coordenação
+repetiu48 testes/128 checks de serviço/domínio/SDK e13/53 PG(compostos com funding), sem falhas.
+EXECUTING abandonado por crash e ACK que não commitou continuam bloqueados para conciliação
+operacional explícita: preço e tempo não provam ausência de efeito. Nenhum PUT financeiro real.
 
 ## FAM-37 — aviso anual precisa respeitar encerramento efetivo
 

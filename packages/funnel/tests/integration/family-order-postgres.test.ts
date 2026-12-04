@@ -625,7 +625,6 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       })
       expect(await failure(ctx.service.create(secondInput))).toBeInstanceOf(
         FamilyOrderConflictError,
-        FamilyOrderInventoryUnavailableError,
       )
       expect(
         await ctx.store.findByIdempotency(ctx.accountId, secondInput.idempotencyKey),
@@ -2435,7 +2434,6 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       }
       expect(await failure(ctx.service.create(ctx.input(credit)))).toBeInstanceOf(
         FamilyOrderConflictError,
-        FamilyOrderInventoryUnavailableError,
       )
       expect(revoked).toBe(true)
       expect(ctx.payments.calls).toHaveLength(0)

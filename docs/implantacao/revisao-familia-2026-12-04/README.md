@@ -82,3 +82,15 @@ A matriz descreve o trecho efetivamente recebido e seus limites; não é aceite 
 Aceite das regras na primeira participação implementado e qualificado (FAM-26); navegador no CI. Conteúdo
 vendável, integrações de fornecedores, dispositivos físicos, domínio e revisões humanas mantêm
 gates próprios. Os achados corrigidos e os ainda abertos estão no relatório adjacente.
+
+
+Recebimentos adicionais desta rodada:683d308ab(mensalidade de extras),b01a21f5f(Conta/retirada) e
+1a2fbc8ee(duas páginas de oferta) preservados na composição. As páginas novas estão404 por padrão
+via FAMILY_COMMERCE_ENABLED. O destino /conta/assinar ainda não existe no app Família: a abertura
+das portas permanece BLOQUEADA até a entrega/aceite do checkout e das condições financeiras;
+prova visual das páginas sem navegar o destino não é aceite de compra. Não desativar essa cerca
+para demonstrar uma venda. A variável só pode ser habilitada no roteiro de abertura qualificado.
+
+FAM40 integrada43fcbd730(execução financeira única), FAM41 integrada29268beb0(indicadores de caixa),
+FAM43/44/45 integradas7ff1a5ab8+d2b76deea(autoridade/lista/estado na Conta). Não foi feito PUT Efí,
+cobrança ou estorno real. Detalhes e limitações ficam em achados.md.
