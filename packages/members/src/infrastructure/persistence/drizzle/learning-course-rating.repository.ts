@@ -18,7 +18,6 @@ import type {
 import type { CourseRating } from '../../../domain/rating/course-rating'
 import type { Database } from './db'
 import { awardLearningEvents } from './learning-award'
-import { hasForeignRewardAudience } from './learning-reward-namespace'
 import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { courseRatings, courses, learningCourseRatings as ratings } from './schema'
@@ -84,12 +83,8 @@ export async function readQualifiedLearningCourseRating(
       .limit(1)
   const classificationReasons: LearningCourseRatingState['classificationReasons'] = []
   if (legacy) classificationReasons.push('legacy_rating_unclassified')
-  if (
-    await hasForeignRewardAudience(tx, owner.userId, learningAudience(identity.kind), [
-      { sourceType: 'course_rated', sourceId: courseId },
-    ])
-  )
-    classificationReasons.push('reward_namespace_conflict')
+  // Jornada única (J2b-2b): o XP do outro público, no mesmo UUID, é de outro sujeito (a chave do
+  // XP tem o público). Não pede classificação.
   return {
     rating: native ? project(native, identity) : null,
     legacy: legacy ? 'requires_classification' : 'absent',

@@ -10,7 +10,6 @@ import type {
 } from '../../../domain/ports/studio-submission-repository.port'
 import type { Database } from './db'
 import type { LessonFactOwner } from './learning-subject-coordinates'
-import { upsertLessonFact } from './lesson-fact-key-transition'
 import { galleryCopyAttempts, lessonBlocks, lessonEvidence, studioSubmissions } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -137,26 +136,20 @@ export async function writeStudioSubmission(
     if (!insertedEvidence.length) throw new LearningConflictError()
   }
 
-  await upsertLessonFact(tx, (fact) =>
-    fact
-      .insert(studioSubmissions)
-      .values(values)
-      .onConflictDoUpdate({
-        target: [
-          studioSubmissions.subjectKind,
-          studioSubmissions.userId,
-          studioSubmissions.blockId,
-        ],
-        set: {
-          ...previousBackupSet,
-          project: values.project,
-          submittedAt: values.submittedAt,
-          message: values.message,
-          messageSpoken: values.messageSpoken,
-          contentFingerprint: values.contentFingerprint,
-        },
-      }),
-  )
+  await tx
+    .insert(studioSubmissions)
+    .values(values)
+    .onConflictDoUpdate({
+      target: [studioSubmissions.subjectKind, studioSubmissions.userId, studioSubmissions.blockId],
+      set: {
+        ...previousBackupSet,
+        project: values.project,
+        submittedAt: values.submittedAt,
+        message: values.message,
+        messageSpoken: values.messageSpoken,
+        contentFingerprint: values.contentFingerprint,
+      },
+    })
 }
 
 /** No payload or historical owner IDs are needed by the section gate. */

@@ -367,8 +367,10 @@ async function ensureTables(conn: DbConnection) {
   ]) {
     await conn.sql.unsafe(`alter table members.xp_events add column if not exists ${column}`)
   }
+  // Jornada única (J2b-2b): a chave do XP tem o público.
+  await conn.sql.unsafe('drop index if exists members.xp_events_user_source_uq')
   await conn.sql.unsafe(
-    'create unique index if not exists xp_events_user_source_uq on members.xp_events (user_id, source_type, source_id)',
+    'create unique index if not exists xp_events_user_audience_source_uq on members.xp_events (user_id, audience, source_type, source_id)',
   )
   await conn.sql.unsafe(
     'create index if not exists xp_events_ranking_snapshot_idx on members.xp_events (audience, transaction_id, user_id)',

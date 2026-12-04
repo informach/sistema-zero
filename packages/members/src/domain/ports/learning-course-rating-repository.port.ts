@@ -6,7 +6,7 @@ export interface LearningCourseRatingState {
   rating: CourseRating | null
   /** Uma candidata V1 por UUID não é uma opinião atribuída a este sujeito. */
   legacy: 'absent' | 'requires_classification'
-  classificationReasons: ('legacy_rating_unclassified' | 'reward_namespace_conflict')[]
+  classificationReasons: 'legacy_rating_unclassified'[]
 }
 
 export interface LearningCourseRatingRepository {

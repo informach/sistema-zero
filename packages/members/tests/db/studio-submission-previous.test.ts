@@ -100,7 +100,12 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     await conn.sql.unsafe(
       'create table if not exists members.courses (id uuid primary key, slug text, title text, audience text)',
     )
-    for (const col of ['slug text', 'title text', "audience text not null default 'kids'"]) {
+    for (const col of [
+      'slug text',
+      'title text',
+      "audience text not null default 'kids'",
+      "learner text not null default 'child'",
+    ]) {
       await conn.sql.unsafe(`alter table members.courses add column if not exists ${col}`)
     }
     // O `answeredSql` junta teacher_threads/messages — no banco COMPARTILHADO do
@@ -110,7 +115,8 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     await conn.sql.unsafe(
       'create table if not exists members.teacher_threads (id uuid primary key, user_id uuid not null, context_type text, context_ref text)',
     )
-    for (const col of ['user_id uuid', 'context_type text', 'context_ref text']) {
+    // Jornada única (J2b-2b): a conversa do mesmo sujeito é achada também pelo público.
+    for (const col of ['user_id uuid', 'context_type text', 'context_ref text', 'audience text']) {
       await conn.sql.unsafe(`alter table members.teacher_threads add column if not exists ${col}`)
     }
     await conn.sql.unsafe(

@@ -2,7 +2,6 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { and, eq } from 'drizzle-orm'
-import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { DrizzleLearningCourseRatingRepository } from '../../src/infrastructure/persistence/drizzle/learning-course-rating.repository'
 import {
   courseRatings,
@@ -66,35 +65,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: opinião do curso por sujeito'
       })
     await db.update(courses).set({ audience: 'kids' }).where(eq(courses.id, courseId))
     expect((await repo.find(learner, courseId)).rating).toBeNull()
-    const conflict = await repo
-      .upsert(learner, courseId, {
-        ratingHalf: 6,
-        comment: 'Opinião infantil',
-        feedbackAnswers: null,
-      })
-      .then(
-        () => null,
-        (error: unknown) => error,
-      )
-    expect(conflict).toBeInstanceOf(LearningSubjectClassificationRequiredError)
-    expect(conflict).toMatchObject({ reason: 'reward_namespace_conflict' })
-    expect(await db.select().from(learningCourseRatings)).toHaveLength(1)
-    // Prova do armazenamento de dois registros explicitamente tipados: a escrita de negócio acima permanece retida.
-    const childId = randomUUID()
-    await db.insert(learningCourseRatings).values({
-      id: childId,
-      subjectKind: 'learner_profile',
-      subjectId: sharedId,
-      creatorAccountSnapshotId: creator,
-      courseId,
+    // Jornada única (J2b-2b): a recompensa da opinião é do sujeito inteiro (UUID e público). O
+    // perfil de UUID igual grava a própria opinião, sem herdar nem trocar a do adulto.
+    const childRating = await repo.upsert(learner, courseId, {
       ratingHalf: 6,
       comment: 'Opinião infantil',
-      feedbackAnswers: { enoughPractice: 'yes' },
-      createdAt: clock(),
-      updatedAt: clock(),
+      feedbackAnswers: null,
     })
-    const childRating = (await repo.find(learner, courseId)).rating
-    if (!childRating) throw new Error('Registro tipado de ensaio ausente.')
     expect(childRating.id === adultRating.id).toBe(false)
     expect((await repo.find(adult, courseId)).rating?.comment).toBe('Opinião adulta')
     expect((await repo.find(learner, courseId)).rating?.comment).toBe('Opinião infantil')

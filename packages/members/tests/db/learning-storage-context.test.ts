@@ -258,6 +258,32 @@ const historyDatabase = new AsyncLocalStorage<DbConnection>()
 let connection: DbConnection | null = null,
   admin: ReturnType<typeof postgres> | null = null,
   created = false
+/**
+ * Jornada única (J2b-2b, migration 0257): o journal completo troca a chave única dos recados de
+ * contexto para incluir o público (adulto e perfil de UUID igual têm conversas separadas). É a
+ * única mudança esperada nas tabelas de recados depois das migrations de conversa.
+ */
+function withAudienceThreadKey<T extends { indexes: Iterable<unknown> }>(before: T): T {
+  type IndexRow = { tablename: string; indexname: string; indexdef: string }
+  const indexes = [...(before.indexes as Iterable<IndexRow>)]
+    .map((row) =>
+      row.indexname === 'teacher_threads_context_uq'
+        ? {
+            ...row,
+            indexname: 'teacher_threads_audience_context_uq',
+            indexdef:
+              "CREATE UNIQUE INDEX teacher_threads_audience_context_uq ON members.teacher_threads USING btree (user_id, audience, context_type, context_ref) WHERE (context_type <> 'general'::members.teacher_thread_context)",
+          }
+        : row,
+    )
+    .sort((a, b) =>
+      a.tablename === b.tablename
+        ? a.indexname.localeCompare(b.indexname)
+        : a.tablename.localeCompare(b.tablename),
+    )
+  return { ...before, indexes }
+}
+
 function current() {
   const historical = historyDatabase.getStore()
   if (historical) return historical
@@ -5680,7 +5706,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       upgrade = null
       await waitForKidsJourneyTestDatabaseDisconnect(url.toString())
       upgrade = await openKidsJourneyTestDatabase(url.toString())
-      expect(await snapshot(upgrade)).toEqual(before)
+      expect(await snapshot(upgrade)).toEqual(withAudienceThreadKey(before))
       await new DrizzleTeacherThreadRepository(upgrade.db).setWorkflowStatus(threadId, 'resolved')
       expect(
         await upgrade.sql`select workflow_status from members.teacher_threads where id=${threadId}`,
@@ -5790,7 +5816,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           ),
         ),
       ).toBeInstanceOf(ConversationSourceUnavailableError)
-      expect(await snapshot(upgrade)).toEqual(before)
+      expect(await snapshot(upgrade)).toEqual(withAudienceThreadKey(before))
       expect(await upgrade.db.select().from(learningConversations)).toHaveLength(0)
       expect(await upgrade.db.select().from(learningConversationMessages)).toHaveLength(0)
       expect(await upgrade.db.select().from(canonicalLearnerProfiles)).toHaveLength(0)

@@ -2267,6 +2267,7 @@ export class InMemoryTeacherThreadRepository implements TeacherThreadRepository 
       const existing = this.threads.find(
         (t) =>
           t.userId === input.userId &&
+          t.audience === input.audience &&
           t.contextType === input.contextType &&
           t.contextRef === input.contextRef,
       )
@@ -2341,12 +2342,19 @@ export class InMemoryTeacherThreadRepository implements TeacherThreadRepository 
     userId: string,
     contextType: TeacherThreadRecord['contextType'],
     contextRef: string,
+    audience?: TeacherThreadRecord['audience'],
   ): Promise<TeacherThreadRecord | null> {
-    return this.withCourseTitle(
-      this.threads.find(
-        (t) => t.userId === userId && t.contextType === contextType && t.contextRef === contextRef,
-      ),
-    )
+    // Como o repositório: pelo público quando ele vem; senão, a conversa mais recente.
+    const matches = this.threads
+      .filter(
+        (t) =>
+          t.userId === userId &&
+          (!audience || t.audience === audience) &&
+          t.contextType === contextType &&
+          t.contextRef === contextRef,
+      )
+      .sort((a, b) => b.lastMessageAt.getTime() - a.lastMessageAt.getTime())
+    return this.withCourseTitle(matches[0])
   }
 
   async listMessages(

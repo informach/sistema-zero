@@ -1793,6 +1793,20 @@
       "when": 1796398794945,
       "tag": "0255_lesson_fact_subject_contract",
       "breakpoints": true
+    },
+    {
+      "idx": 256,
+      "version": "7",
+      "when": 1796399896989,
+      "tag": "0256_subject_keys_rewards_threads_timeouts",
+      "breakpoints": true
+    },
+    {
+      "idx": 257,
+      "version": "7",
+      "when": 1796401123621,
+      "tag": "0257_rewards_threads_audience_keys",
+      "breakpoints": true
     }
   ]
 }

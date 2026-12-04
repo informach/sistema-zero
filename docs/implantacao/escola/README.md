@@ -201,15 +201,44 @@ dariam erro até o container novo subir.
   bloco e download. O teste do preenchimento (0243) simula o banco antigo numa transação desfeita
   no fim.
 
-**J2b-2b, a seguir:**
+**J2b-2b (feito, enviado depois da J2b-2a estar rodando): XP e recados pelo público.**
 
-- `learning_lesson_subjects` com PK `(subject_kind, subject_id, lesson_id)`.
-- `xp_events` e `teacher_threads` com o público no UNIQUE. A busca e o lock de recados passam a
-  usar o público, e sai a recusa `reward_namespace_conflict`.
-- Sai o auxiliar `upsertLessonFact` da J2b-1.
-- Os leitores antigos que leem só pelo UUID (progresso, entregas, quiz, opinião, vínculo do
-  projeto, histórico do admin) passam a filtrar pelo tipo na J4c, quando o tipo deixa de sair do
-  curso. Antes disso, um curso serve um público só, e os dois tipos não se encontram na mesma aula.
+- Migrations:
+  - 0256 (custom): `lock_timeout` de 5 s;
+  - 0257: `xp_events` com UNIQUE `(user_id, audience, source_type, source_id)` e recados de
+    contexto com UNIQUE parcial `(user_id, audience, context_type, context_ref)`.
+  - Compatível com a versão da J2b-2a em execução: o XP grava sem alvo, e a conversa é criada sob
+    a trava antiga, que a versão nova também pega (as duas se serializam no deploy).
+- Sai a recusa `reward_namespace_conflict` na premiação e no aviso da opinião. O mesmo curso
+  rende XP ao adulto e ao perfil de UUID igual, cada um no seu público. O auxiliar
+  `learning-reward-namespace` foi removido.
+- Recados: a busca, a trava e a chave da conversa de contexto usam o público. A fila de entregas
+  só conta como respondida a conversa do mesmo sujeito: perfil e curso para pais vêm do Kids e o
+  resto do adulto vem do Família. A abertura pela equipe aceita o público; sem ele, pega a
+  conversa mais recente.
+- Sai o auxiliar `upsertLessonFact` da J2b-1. Depois do contrato, as gravações voltam a ser
+  diretas.
+
+**J2b-3, antes da J4c: o vínculo de sujeito da aula por sujeito inteiro.**
+
+A primeira tentativa entrou na J2b-2b e saiu dela na revisão. Trocar a PK de
+`learning_lesson_subjects` para `(subject_id, subject_kind, lesson_id)` permite dois vínculos no
+mesmo UUID e na mesma aula, e cerca de dez leitores ligam pelo par (UUID, aula). Eles passariam a
+casar com os dois vínculos:
+
+- a classificação do histórico e a prévia dela;
+- a saúde do curso (atividade, proveniência, downloads);
+- a esteira editorial;
+- o projeto ao vivo;
+- o inventário e o relatório do sujeito.
+
+O lote junta a PK, a leitura do vínculo pelo sujeito inteiro e esses leitores. Também troca as
+provas de "UUID igual é recusado" por "cada sujeito fica com o seu", que já foram escritas uma vez
+(estado da aula, atividade, partes, quiz, entrega).
+
+**Ainda para a J4c:** os leitores antigos que leem só pelo UUID (progresso, entregas, quiz,
+opinião, vínculo do projeto, histórico do admin) passam a filtrar pelo tipo quando o tipo deixa
+de sair do curso. Até lá, o curso com progresso não muda de público (trava da J2b-2a).
 
 ### J3. Uma fonte curricular (desenho, 04/12)
 

@@ -1493,7 +1493,14 @@ export const xpEvents = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('xp_events_user_source_uq').on(t.userId, t.sourceType, t.sourceId),
+    // Jornada única (J2b-2b): a recompensa é do sujeito inteiro (UUID e público). O mesmo curso
+    // da Jornada rende XP ao adulto e ao perfil de UUID igual, cada um no seu público.
+    uniqueIndex('xp_events_user_audience_source_uq').on(
+      t.userId,
+      t.audience,
+      t.sourceType,
+      t.sourceId,
+    ),
     index('xp_events_user_created_idx').on(t.userId, t.createdAt),
     // Replay do ranking: audiência + XIDs que não eram visíveis no snapshot original.
     index('xp_events_ranking_snapshot_idx').on(t.audience, t.transactionId, t.userId),
@@ -2271,8 +2278,9 @@ export const teacherThreads = members.table(
     // Entrega/Mural = 1 conversa por (aluno, contexto, ref). O `general` fica FORA do
     // UNIQUE (NULL é distinto no índice único do Postgres → cada recado geral é sua
     // própria conversa). Índice PARCIAL `WHERE context_type <> 'general'`.
-    uniqueIndex('teacher_threads_context_uq')
-      .on(t.userId, t.contextType, t.contextRef)
+    // Jornada única (J2b-2b): o público entra na chave (adulto e perfil de UUID igual).
+    uniqueIndex('teacher_threads_audience_context_uq')
+      .on(t.userId, t.audience, t.contextType, t.contextRef)
       .where(sql`${t.contextType} <> 'general'`),
     // Caixa de entrada do ALUNO (por vitrine, mais recente primeiro).
     index('teacher_threads_user_lastmsg_idx').on(t.userId, t.audience, t.lastMessageAt),

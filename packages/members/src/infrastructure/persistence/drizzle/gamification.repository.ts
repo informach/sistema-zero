@@ -58,7 +58,6 @@ import {
 import { type MissionGoalType, weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
-import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import {
   type AwardInput,
   type AwardResult,
@@ -91,7 +90,6 @@ import {
 } from './general-gamification-access.sql'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import { lockLearningOwner } from './learning-owner-lock'
-import { hasForeignRewardAudience } from './learning-reward-namespace'
 import { withLearningStorageWrite } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { contentMissionOpportunities } from './mission-opportunities'
@@ -182,9 +180,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     await tx.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${owner.userId}`}, 0))`,
     )
-    await beforeSql()
-    if (await hasForeignRewardAudience(tx, owner.userId, captured.audience, captured.events))
-      throw new LearningSubjectClassificationRequiredError('reward_namespace_conflict')
     await beforeSql()
     const before = await readGamificationProfile(tx, owner.userId, captured.audience)
     if (before && before.accountId !== owner.accountId) throw new LearnerProfileConflictError()
@@ -337,8 +332,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
                   createdAt: input.now,
                 })),
               )
-              // Sem alvo (Jornada única, J2b-1): vale com a chave antiga e com a que inclui o
-              // público no J2b-2. A recusa de outro público continua antes do insert.
+              // Sem alvo (Jornada única): a chave inclui o público desde a J2b-2b, e o mesmo
+              // curso rende XP ao adulto e ao perfil de UUID igual, cada um no seu público.
               .onConflictDoNothing()
               .returning({
                 sourceType: xpEvents.sourceType,
