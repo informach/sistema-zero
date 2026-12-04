@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## Vira o serviço das escolas (04/12/2026)
+
+Não existirão clínica nem instituição parceira. Este serviço passa a ser a base do Sistema Zero
+Escola (frente `docs/implantacao/escola/README.md`): saem área de clínica e parceira, cortesia,
+código de inscrição e plano combinado; entram unidade, ano letivo, turma, contrato com vagas,
+cobranças, importação, recados e aula em sala. O nome técnico (`institutions`, schema e serviço
+Railway) continua. As seções abaixo sobre clínica, parceira, código e cortesia são histórico.
+
 ## Setup da prova SQL (01/12/2026)
 
 isolation.test.ts declara30s somente no beforeAll de migrações oficiais do banco

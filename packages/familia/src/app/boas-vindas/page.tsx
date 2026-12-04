@@ -26,6 +26,7 @@ export default async function BoasVindasPage() {
         <SystemLogo system="familia" surface="claro" priority className="w-[10rem] sm:w-[12rem]" />
       </header>
       <WelcomeClient
+        viewerId={session.id}
         firstName={session.firstName}
         lastName={session.lastName}
         identity={identity}

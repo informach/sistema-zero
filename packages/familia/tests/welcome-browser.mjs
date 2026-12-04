@@ -14,6 +14,7 @@ await runFamiliaComponentBrowser(
     sessionId: '66666666-aaaa-4666-8666-666666666666',
     async api(request, url, send) {
       if (request.method === 'POST' && url.pathname === '/api/familia/boas-vindas') {
+        assert.equal(request.headers['x-sz-viewer'], '22222222-aaaa-4222-8222-222222222222')
         let raw = ''
         for await (const chunk of request) raw += chunk
         const body = JSON.parse(raw)

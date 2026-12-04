@@ -39,10 +39,10 @@ function setup(
   return { route, updateName, saveIdentity }
 }
 
-function request(body: Record<string, unknown>) {
+function request(body: Record<string, unknown>, viewer: string | null = userId) {
   return new Request('https://familia.test/api/familia/boas-vindas', {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...(viewer ? { 'x-sz-viewer': viewer } : {}) },
     body: JSON.stringify({
       firstName: 'Mariana',
       lastName: 'Costa',
@@ -56,6 +56,25 @@ function request(body: Record<string, unknown>) {
 }
 
 describe('boas-vindas do adulto', () => {
+  test('aba aberta pela conta anterior não muda nome nem apelido de quem entrou depois', async () => {
+    const { route, updateName, saveIdentity } = setup({
+      session: { ...adult, id: '33333333-aaaa-4333-8333-333333333333', firstName: 'João' },
+    })
+    const response = await route.POST(request({}))
+    expect(updateName).not.toHaveBeenCalled()
+    expect(saveIdentity).not.toHaveBeenCalled()
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual({ error: { code: 'SESSION_CHANGED' } })
+  })
+
+  test('sem identidade da página o envio é recusado antes de qualquer alteração', async () => {
+    const { route, updateName, saveIdentity } = setup()
+    const response = await route.POST(request({ firstName: 'Mari' }, null))
+    expect(updateName).not.toHaveBeenCalled()
+    expect(saveIdentity).not.toHaveBeenCalled()
+    expect(response.status).toBe(409)
+  })
+
   test('nome igual ao da sessão: só o apelido vai ao Auth; quem pulou a pergunta vai ao Início', async () => {
     const { route, updateName, saveIdentity } = setup()
     const response = await route.POST(request({}))

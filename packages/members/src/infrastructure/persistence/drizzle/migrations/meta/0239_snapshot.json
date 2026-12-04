@@ -1,5 +1,5 @@
 {
-  "id": "f0a908a7-29cb-48e7-8386-f0cda6450e37",
+  "id": "82b97c94-9180-43ac-9ab9-3e904c7149fd",
   "prevId": "b8a3e35f-c8db-45b8-b796-6ac59ae5eab9",
   "version": "7",
   "dialect": "postgresql",
@@ -8027,6 +8027,124 @@
         "conversation_source_operations_actor_check": {
           "name": "conversation_source_operations_actor_check",
           "value": "\"members\".\"conversation_source_operations\".\"actor_version\">=0 and \"members\".\"conversation_source_operations\".\"actor_role\" in ('admin','superadmin') and \"members\".\"conversation_source_operations\".\"created_at\">=\"members\".\"conversation_source_operations\".\"authority_checked_at\" and \"members\".\"conversation_source_operations\".\"created_at\"<\"members\".\"conversation_source_operations\".\"authority_valid_until\" and \"members\".\"conversation_source_operations\".\"authority_valid_until\"<=\"members\".\"conversation_source_operations\".\"authority_checked_at\"+interval '2 seconds'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.course_equivalences": {
+      "name": "course_equivalences",
+      "schema": "members",
+      "columns": {
+        "legacy_course_id": {
+          "name": "legacy_course_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "canonical_course_id": {
+          "name": "canonical_course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proof": {
+          "name": "proof",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proof_hash": {
+          "name": "proof_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_by": {
+          "name": "recorded_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "course_equivalences_canonical_idx": {
+          "name": "course_equivalences_canonical_idx",
+          "columns": [
+            {
+              "expression": "canonical_course_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "course_equivalences_legacy_course_id_courses_id_fk": {
+          "name": "course_equivalences_legacy_course_id_courses_id_fk",
+          "tableFrom": "course_equivalences",
+          "tableTo": "courses",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "legacy_course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "course_equivalences_canonical_course_id_courses_id_fk": {
+          "name": "course_equivalences_canonical_course_id_courses_id_fk",
+          "tableFrom": "course_equivalences",
+          "tableTo": "courses",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "canonical_course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "course_equivalences_source_check": {
+          "name": "course_equivalences_source_check",
+          "value": "\"members\".\"course_equivalences\".\"source\" = 'content_mirror'"
+        },
+        "course_equivalences_distinct_check": {
+          "name": "course_equivalences_distinct_check",
+          "value": "\"members\".\"course_equivalences\".\"legacy_course_id\" <> \"members\".\"course_equivalences\".\"canonical_course_id\""
+        },
+        "course_equivalences_hash_check": {
+          "name": "course_equivalences_hash_check",
+          "value": "\"members\".\"course_equivalences\".\"proof_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "course_equivalences_actor_check": {
+          "name": "course_equivalences_actor_check",
+          "value": "char_length(\"members\".\"course_equivalences\".\"recorded_by\") between 1 and 200"
         }
       },
       "isRLSEnabled": false
@@ -16804,112 +16922,6 @@
         "learning_preferences_palette_ck": {
           "name": "learning_preferences_palette_ck",
           "value": "\"members\".\"learning_preferences\".\"palette\" is null or \"members\".\"learning_preferences\".\"palette\" ~ '^[a-z0-9-]{1,32}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_saved_courses": {
-      "name": "learning_saved_courses",
-      "schema": "members",
-      "columns": {
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "course_id": {
-          "name": "course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "saved_at": {
-          "name": "saved_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "learning_saved_courses_subject_saved_idx": {
-          "name": "learning_saved_courses_subject_saved_idx",
-          "columns": [
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "saved_at",
-              "isExpression": false,
-              "asc": false,
-              "nulls": "last"
-            },
-            {
-              "expression": "course_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "learning_saved_courses_course_id_courses_id_fk": {
-          "name": "learning_saved_courses_course_id_courses_id_fk",
-          "tableFrom": "learning_saved_courses",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "learning_saved_courses_subject_kind_subject_id_course_id_pk": {
-          "name": "learning_saved_courses_subject_kind_subject_id_course_id_pk",
-          "columns": [
-            "subject_kind",
-            "subject_id",
-            "course_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_saved_courses_subject_ck": {
-          "name": "learning_saved_courses_subject_ck",
-          "value": "\"members\".\"learning_saved_courses\".\"subject_kind\" in ('adult_account','learner_profile') and (\"members\".\"learning_saved_courses\".\"subject_kind\"<>'adult_account' or \"members\".\"learning_saved_courses\".\"subject_id\"=\"members\".\"learning_saved_courses\".\"creator_account_snapshot_id\")"
         }
       },
       "isRLSEnabled": false

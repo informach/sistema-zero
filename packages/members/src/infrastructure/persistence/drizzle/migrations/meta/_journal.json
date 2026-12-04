@@ -1678,8 +1678,15 @@
     {
       "idx": 239,
       "version": "7",
-      "when": 1796381363554,
-      "tag": "0239_aromatic_lockjaw",
+      "when": 1796380937787,
+      "tag": "0239_course_equivalences",
+      "breakpoints": true
+    },
+    {
+      "idx": 240,
+      "version": "7",
+      "when": 1796383934363,
+      "tag": "0240_material_legion",
       "breakpoints": true
     }
   ]

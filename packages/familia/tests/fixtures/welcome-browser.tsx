@@ -5,6 +5,7 @@ import { WelcomeClient } from '../../src/app/boas-vindas/welcome-client'
 function Fixture() {
   return (
     <WelcomeClient
+      viewerId="22222222-aaaa-4222-8222-222222222222"
       firstName="Mariana"
       lastName="Costa"
       identity={{ nickname: null, welcomeAudience: null, nicknameModerated: false, version: 0 }}

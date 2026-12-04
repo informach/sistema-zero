@@ -6985,3 +6985,33 @@ export const lessonMaterialDownloads = members.table(
     check('lesson_material_downloads_count_check', sql`${t.downloads} >= 1`),
   ],
 )
+
+/**
+ * Jornada única (J1): cópia antiga `-adulto` → curso canônico, só com prova. A prova é o mapa
+ * `metadata.contentMirror` que a cópia gravou (ver `domain/journey-unification/course-equivalence`).
+ * Cópia sem mapa não entra aqui: fica pendente no inventário, sem inferência por título ou slug.
+ * A linha é imutável; gravar a mesma prova de novo não muda nada, e prova diferente é recusada.
+ */
+export const courseEquivalences = members.table(
+  'course_equivalences',
+  {
+    legacyCourseId: uuid('legacy_course_id')
+      .primaryKey()
+      .references(() => courses.id, { onDelete: 'restrict' }),
+    canonicalCourseId: uuid('canonical_course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'restrict' }),
+    source: text('source').$type<'content_mirror'>().notNull(),
+    proof: jsonb('proof').$type<Record<string, unknown>>().notNull(),
+    proofHash: text('proof_hash').notNull(),
+    recordedBy: text('recorded_by').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('course_equivalences_canonical_idx').on(t.canonicalCourseId),
+    check('course_equivalences_source_check', sql`${t.source} = 'content_mirror'`),
+    check('course_equivalences_distinct_check', sql`${t.legacyCourseId} <> ${t.canonicalCourseId}`),
+    check('course_equivalences_hash_check', sql`${t.proofHash} ~ '^[0-9a-f]{64}$'`),
+    check('course_equivalences_actor_check', sql`char_length(${t.recordedBy}) between 1 and 200`),
+  ],
+)

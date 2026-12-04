@@ -1,0 +1,86 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-1",
+  "title": "Aprender tecnologia é para a vida toda",
+  "blocks": [
+    {
+      "key": "video-a1-abertura",
+      "plannedVideo": "Título: Boas-vindas: o almoço de domingo\n\nAcolher a família, apresentar o Júlio, partir da cena do almoço de domingo em que todas as idades têm algo a aprender e a ensinar, apresentar o relatório da UNESCO e o caminho das oito aulas. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-1.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-a1-vida-toda",
+      "plannedVideo": "Título: As ruas que mudam toda semana\n\nExplicar com a analogia da cidade que muda por que a tecnologia precisa ser aprendida a vida toda, com os dados de uso por idade e o direito à educação e à conectividade defendido pela UNESCO. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-1.roteiro.md, Parte 2."
+    },
+    {
+      "key": "video-a1-mais-que-botao",
+      "plannedVideo": "Título: Saber usar não é só apertar botão\n\nApresentar os cinco verbos de aprender tecnologia (usar, entender, proteger, criar e decidir quando não usar), a ideia de agir sobre a tecnologia e a atividade do mapa digital da família. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-1.roteiro.md, Parte 3."
+    },
+    {
+      "key": "apostila",
+      "content": {
+        "kind": "materials",
+        "title": "Materiais da aula",
+        "items": []
+      }
+    },
+    {
+      "key": "atividade-a1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa: o mapa digital da família\n\n1. Em uma folha, desenhe um círculo para cada pessoa da casa, de todas as idades.\n2. Em volta de cada círculo, anote o que essa pessoa faz com tecnologia: estudar, trabalhar, conversar, jogar, pagar contas.\n3. Marque com uma **estrela** o que cada um gostaria de aprender e com um **coração** o que cada um poderia ensinar.\n4. Guarde o mapa: ele volta na Aula 8, no plano de ação da família.\n\n### Para conversar\n\n- Quem na nossa família sente mais dificuldade com tecnologia? O que poderíamos fazer para ajudar?\n- O que cada um aprendeu sobre tecnologia fora da escola no último ano?"
+      }
+    },
+    {
+      "key": "resumo-a1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- **Aprender tecnologia é para a vida toda:** ela muda rápido demais para ser aprendida uma vez só, na escola. Não existe idade em que a pessoa \"passou da hora\".\n- **Quem fica de fora perde serviços e oportunidades:** consulta, boletim, contas, conversa com a família e emprego passam pela tela.\n- **O relatório da UNESCO** defende o direito de aprender ao longo de toda a vida, que inclui o direito à informação, à cultura e à conectividade.\n- **Aprender de verdade junta cinco coisas:** usar, entender, proteger, criar e decidir quando não usar.\n- **Agir sobre a tecnologia** é participar das decisões sobre como e para que ela é usada."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "abertura",
+      "title": "Boas-vindas: o almoço de domingo",
+      "objective": "Acolher a família, apresentar o Júlio, partir da cena do almoço de domingo em que todas as idades têm algo a aprender e a ensinar, apresentar o relatório da UNESCO e o caminho das oito aulas.",
+      "intent": "explanation",
+      "blockKeys": ["video-a1-abertura"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a1-abertura"]
+      }
+    },
+    {
+      "key": "vida-toda",
+      "title": "As ruas que mudam toda semana",
+      "objective": "Explicar com a analogia da cidade que muda por que a tecnologia precisa ser aprendida a vida toda, com os dados de uso por idade e o direito à educação e à conectividade defendido pela UNESCO.",
+      "intent": "explanation",
+      "blockKeys": ["video-a1-vida-toda"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a1-vida-toda"]
+      }
+    },
+    {
+      "key": "mais-que-botao",
+      "title": "Saber usar não é só apertar botão",
+      "objective": "Apresentar os cinco verbos de aprender tecnologia (usar, entender, proteger, criar e decidir quando não usar), a ideia de agir sobre a tecnologia e a atividade do mapa digital da família.",
+      "intent": "explanation",
+      "blockKeys": ["video-a1-mais-que-botao", "apostila", "atividade-a1", "resumo-a1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a1-mais-que-botao"]
+      }
+    }
+  ]
+}

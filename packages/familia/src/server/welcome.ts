@@ -70,6 +70,9 @@ export function createWelcomeRoute(deps: WelcomeDeps) {
       if (!session) return refuse('UNAUTHENTICATED', 401)
       if (session.act) return refuse('IMPERSONATION_FORBIDDEN', 403)
       if (session.kids || session.activeProfile) return refuse('OWN_ACCOUNT_REQUIRED', 403)
+      // O cookie pode ter mudado em outra aba; o formulário pertence à conta que o abriu.
+      // Conferir antes das duas gravações, inclusive antes de atualizar o nome privado.
+      if (req.headers.get('x-sz-viewer') !== session.id) return refuse('SESSION_CHANGED', 409)
       const body = WelcomeBodySchema.safeParse(await req.json().catch(() => null))
       if (!body.success) return refuse('INVALID_INPUT', 400)
       const { firstName, lastName, nickname, welcomeAudience, expectedVersion, requestId } =

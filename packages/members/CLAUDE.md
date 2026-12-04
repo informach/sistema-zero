@@ -6,7 +6,7 @@ Marcador PRIVADO de curso do aluno. Guardar NÃO matricula, não concede acesso,
 ninguém mais vê. Modelado na classificação nativa (`learning_course_ratings`), sem
 `LearningCourseAuthorization` (essa exige direito de acesso): usa a identidade própria
 (`LearningOwnIdentityService`) e a visibilidade do curso.
-- **Tabela** `learning_saved_courses` (migration gerada `0239_aromatic_lockjaw`, só CREATE TABLE,
+- **Tabela** `learning_saved_courses` (migration gerada `0240_material_legion`, só CREATE TABLE,
   FK e índice): PK `(subject_kind, subject_id, course_id)`, `creator_account_snapshot_id`, `saved_at`,
   FK do curso em cascata, CHECK de sujeito igual ao da classificação, índice
   `(subject_kind, subject_id, saved_at desc, course_id)`. Namespace por sujeito: adulto e perfil com
@@ -35,6 +35,14 @@ ninguém mais vê. Modelado na classificação nativa (`learning_course_ratings`
 - Testes: `tests/unit/learner-saved-courses.service.test.ts`, `tests/integration/saved-courses.test.ts`
   (fake `tests/fakes/learning-saved-courses-in-memory.ts`) e o opt-in
   `tests/db/learning-saved-courses.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
+## Jornada única em implantação (04/12/2026)
+
+A frente "Jornada única + Sistema Zero Escola" (`docs/implantacao/escola/README.md`) está
+mudando a Jornada de duas cópias (Kids e `-adulto`) para uma autoria só, com fatos de aula
+chaveados por sujeito (`subject_kind`), distribuição explícita por app e V1 + sombra
+preservadas. Antes de mexer em autorização, leitores de aula, Jornada, gamificação ou cópia de
+curso, ler o documento da frente e `docs/implantacao/admin-melhoria/jornada-compartilhada.md`.
 
 ## Publicação e leituras do Admin (revisão, 04/12/2026)
 
