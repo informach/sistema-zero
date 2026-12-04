@@ -82,7 +82,7 @@ test('Hub creates the exact approved structure once and repeats without mutation
   const f = fixture()
   const first = await runCommunitySeed('apply', f.ports)
   expect(first.outcome).toBe('defined-scope-complete')
-  expect(first.created).toHaveLength(10)
+  expect(first.created).toHaveLength(12)
   const adultClub = f.spaces.get('clube-dos-criadores-adulto')!
   expect(adultClub).toMatchObject({
     name: 'Clube dos Criadores',
@@ -91,7 +91,9 @@ test('Hub creates the exact approved structure once and repeats without mutation
     accessConfig: { visibility: 'community_gated', communities: ['adult-clube-dos-criadores'] },
   })
   expect(adultClub.id).not.toBe(f.spaces.get('clube-dos-criadores')!.id)
-  expect(f.channels.get(`${adultClub.id}/geral`)).toMatchObject({ postingPolicy: 'members' })
+  expect(f.channels.get(`${adultClub.id}/geral`)).toBeUndefined()
+  for (const slug of ['dia-a-dia-em-casa', 'telas-e-aparelhos', 'criando-jogos'])
+    expect(f.channels.get(`${adultClub.id}/${slug}`)).toMatchObject({ postingPolicy: 'members' })
   expect(f.channels.get(`${adultClub.id}/recados-da-equipe`)).toMatchObject({
     postingPolicy: 'staff_only',
   })

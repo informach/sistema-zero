@@ -1,3 +1,5 @@
 [test]
 # Unit contracts run with Bun; authenticated browser scenarios run with Playwright.
 root = "tests"
+# DOM do happy-dom para os testes de componente da área dos pais (vieram do Kids em 12/2026).
+preload = ["./test-setup.ts"]

@@ -75,3 +75,12 @@ export function safeStudyDestination(value: string | null): string {
   if (!STUDY_DESTINATION.test(url.pathname)) return '/'
   return `${url.pathname}${url.search}${url.hash}`
 }
+
+/**
+ * Destino de estudo pedido num link (uma aula, o Estúdio...), ou `null` quando o link não pede um
+ * destino próprio. As áreas dos pais dos dois apps leem daqui o `?aluno=` que orienta a troca segura.
+ */
+export function requestedStudyDestination(value: string | null | undefined): string | null {
+  const destination = safeStudyDestination(value ?? null)
+  return destination === '/' ? null : destination
+}

@@ -466,3 +466,11 @@ test('Famílias e Escolas, lote 18: a tarefa, o plano e os conjuntos ficam fora 
   // A criança segue nas aulas.
   expect(kidsMayAccess(student, '/members/courses', 'GET', 'crianca')).toBe(true)
 })
+
+test('Minha lista (Família 1.8): criança e responsável do Kids alcançam como a classificação', () => {
+  for (const claim of [parent, student]) {
+    expect(kidsMayAccess(claim, '/members/courses/saved', 'GET', 'perfil')).toBe(true)
+    for (const method of ['PUT', 'DELETE'])
+      expect(kidsMayAccess(claim, '/members/courses/meu-curso/saved', method, 'perfil')).toBe(true)
+  }
+})

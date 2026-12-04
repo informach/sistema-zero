@@ -2107,3 +2107,169 @@ e persistência por sujeito qualificado. O papel Professor de autoria não conce
 Coordenar esse corte com a frente Família antes de ativar compartilhamento; nenhuma liberação
 por tag, cópia de curso ou inferência do aluno pelo pagador. Progresso da mesma pessoa deve
 ser preservado entre aplicativos autorizados; identidade infantil permanece separada.
+
+### Qualificação remota da revisão Admin
+
+O primeiro envio da coordenação é `cf19cb6e0`, seguido de correções tipadas de fixtures em
+`fa2ff6644` e `7575b8c80`. Os quatro grupos antecipados de tipos e o browser passaram em 7575;
+o CI geral encontrou ainda a fronteira ORM no probe Auth/Helpdesk, tratada por um helper
+pertencente ao Auth, sem alteração de dependência/produção. Helpdesk passa a integrar também
+o retorno antecipado de tipos.
+
+SQL completo exigiu alinhar dois harnesses Members: observação histórica 190 com projeção
+compatível e setup de readiness com bytes oficiais da 0235. REDs reais foram reproduzidos e
+os focais passaram. A geração do caderno foi alinhada ao SVG canônico compartilhado, corrigindo
+o caminho removido encontrado pelo CI predecessor. O teste Phaser touch que falhou no primeiro
+CI foi preservado. Não declarar aceite global até a nova composição passar integralmente.
+
+### Repasse autorizado — Jornada única (04/12/2026)
+
+A direção decidiu passar a implementação da Jornada compartilhada para outra sessão externa.
+O nome e a worktree dessa sessão ainda não foram informados. A execução fica reservada a ela;
+a coordenação não iniciou essa implementação e continua na revisão e qualificação do Admin.
+
+- Fonte do repasse: `docs/implantacao/admin-melhoria/jornada-compartilhada.md`, disponível na
+  staging remota desde `fa2ff6644`, com o ajuste de autorização vigente em `d981911ff`.
+- Partir da `origin/staging` atualizada, preservando os deltas das frentes Família e Admin.
+  Inventariar os arquivos e registrar a reserva e os próximos ordinais de migrations antes de
+  alterar as fronteiras compartilhadas. Não reutilizar nem editar migrations publicadas.
+- Implementar autoria e fonte curricular únicas, distribuição por aplicativo, persistência
+  qualificada por sujeito e os leitores/gravadores/efeitos associados. Não limitar a entrega
+  ao seletor do Admin, à cópia de cursos ou à sincronização de uploads.
+- Integrar Kids e Família e preparar o contrato do futuro Escola sem inventar licença escolar
+  nem declarar o aplicativo Escola entregue. Cursos exclusivos continuam fora dos outros apps.
+  Preservar a autorização vigente, inclusive V1+sombra até seu corte comercial qualificado.
+- Entregar SHAs, migrations, conversão histórica, provas com serviços reais, limites e guia de
+  operação. Os critérios de aceite do documento são obrigatórios; dublês não provam integração.
+- A coordenação revisará a entrega, fará os ajustes necessários e cuidará da integração final
+  na staging. Nenhum aceite da Jornada decorre da publicação da revisão Admin.
+
+### Complemento do repasse — compradores adultos de avulsos (04/12/2026)
+
+A direção reafirmou a substituição da comunidade adulta pelo app Família e esclareceu que
+**não há assinantes da comunidade adulta em produção: somente cursos avulsos**. A coorte real,
+as ofertas e seus prazos devem ser inventariados; não fixar a estimativa antiga de quatro
+pessoas ou trinta dias. Nenhuma conta, assinatura ou cobrança é criada pela transição.
+
+Requisitos, divisão e aceite estão em
+`docs/implantacao/admin-melhoria/transicao-comunidade-adulta.md`, vinculados também à Jornada
+única e às decisões preservadas da proposta. A sessão da Jornada deve conservar equivalências,
+direitos e fatos individuais; a frente Família cuida da entrada, navegação e endereços.
+A coordenação revisa e integra o conjunto. O corte exige continuidade dos avulsos no Família,
+sem filho nem assinatura obrigatórios, preservando prazos reais e arquivos. Não confundir a
+retirada do aplicativo antigo com os fluxos de exclusão de conta chamados `remocao-adulta`.
+
+Nenhum inventário de cliente, envio de mensagem, alteração de DNS ou migração em produção foi
+feito neste registro. A estrutura antiga só pode ser retirada depois do aceite do novo percurso.
+
+Na atualização desta nota, a staging local incorporou por fast-forward `b32ab9432`, com a
+entrega externa Família 1.7 de passagem do aparelho à criança. O novo fetch solicitado pela
+direção confirmou o mesmo SHA remoto; a qualificação de `57639e785` não cobre esse novo delta.
+
+## 04/12 — Reserva: Jornada única + Sistema Zero Escola (sessão externa)
+
+A direção passou a esta sessão a implementação da Jornada única (repasse acima, `3b747c3fc`,
+`d981911ff`, `107d810c0`) e, em seguida, o Sistema Zero Escola do canvas de 04/12/2026 (gestão,
+professores, Kids e Família com escola). Documento da frente:
+[escola](../escola/README.md). Worktree `D:/sz-escola-20261204`, destacada da `origin/staging`
+`107d810c0`. A Jornada vem antes; a coordenação revisa e faz a integração final dela.
+
+Arquivos comuns que esta frente toca (inventário antes de alterar fronteiras):
+
+- **Members:**
+  - aprendizagem: autorização de curso e aula, contexto de aula, leitores de progresso, seção,
+    certificado e avaliação, fatos de aula e entregas;
+  - acesso: `CheckAccessService`, guarda V1, sombra;
+  - gamificação e namespace de recompensa;
+  - Jornada: seed, políticas Kids e adulto, preparação e revisões;
+  - cópia de curso (`course-sync`), equivalências, distribuição de cursos;
+  - rotas internas novas para vagas escolares;
+  - `lesson_curriculum_refs` (BNCC).
+- **Core:** `journey` (currículo único, `courseState` por destino), `course`, `access-rights`,
+  `security/kids-session` (variante `school`), `institutions` (só escola), subpath novo
+  `school-pricing`.
+- **Auth:** claim `app` (kids, familia, escola), perfil com guarda `institutional_provisional`,
+  bilhete, tablet e crachá da escola.
+- **Gateway:** arquivos de rota novos importados numa linha; cabeçalho `x-auth-app` vindo do
+  claim; ramo da sessão `school` na política do Kids; rotas do aluno da escola.
+- **Institutions:** retirada de clínica, parceira, código, cortesia e plano combinado; turma,
+  ano letivo, contrato, cobranças, importação, recados e aula em sala.
+- **Apps:** member-shell (login com app, Zappy pela regra da escola), Kids (Jornada canônica,
+  tablet da escola, Para fazer), Família (Jornada do adulto canônica, bilhete, aba Escola),
+  Admin (um editor da Jornada, origem do curso, Escolas) e o app novo `packages/escola`.
+
+Ordinais assumidos, conferidos de novo antes de cada geração: **Members 0239+, Auth 0054+,
+Institutions 0014+**; Hub 0033+ e Catalog 0020+ só se precisar. Nenhuma migration publicada é
+editada. Se outra frente publicar antes no mesmo número, esta frente gera o seguinte pelo CLI.
+
+Divisão com a frente Família na transição da comunidade adulta: esta sessão entrega a
+correspondência curricular, as equivalências e a conversão qualificada dos fatos e direitos;
+entrada sem filho, telas, endereços e DNS, comunicação e retirada do app antigo continuam com a
+frente Família. Arquivos de Minha família e da Conta são combinados aqui antes de cada lote que
+os toca. Sem produção, cobrança, mensagem real ou consulta a dado de cliente.
+
+### Conferência da coordenação — passagem ao Kids (04/12/2026)
+
+A coordenação verifica a entrega Família 1.7 incorporada em `b32ab9432`. Reserva limitada:
+`member-shell/src/routes/study-access.ts`, sua prova `tests/kids-study-bff.test.ts`,
+`community-kids/src/components/kids/student-entry.tsx` e `community-kids/tests/study-entry.test.tsx`.
+A sessão parental antiga do próprio Kids permanecia aberta na tela da criança depois de o
+Família encerrar sua sessão regular; a revogação do Kids só ocorria em `studyEnter`.
+
+Três REDs reproduziram cookie parental preservado e resposta 200 inclusive quando o Auth
+recusava logout ou ficava indisponível. `studyPrepare` passou a conferir a sessão e encerrar
+somente a parental local, com confirmação antes de preparar a entrada. Preserva aparelho,
+sessão infantil e outros dispositivos; a UI avisa as outras abas do Kids após confirmação.
+A regressão de `studyEnter` conserva o caso de um novo login parental entre preparar e entrar.
+A prova BFF dirigida passou com 23 testes/119 verificações. Fonte Auth foi dublê controlado;
+isso não é aceite publicado nem comprovação da integração real entre os dois aplicativos.
+A UI passou em 13/45; rota Família em 9/34 e botão em 4/15. Duas regressões existentes do
+logout Auth passaram no PostgreSQL real (2/5), em banco por GUID já removido. Qualificam a
+primitiva de revogação; não são uma prova composta de login humano ou BFF ligado ao SQL.
+
+Nova atualização incorporada por fast-forward `5839b972d`: boas-vindas Família 1.8a, curso para
+pais e reserva da frente Jornada/Escola. Foi preservada; somente o arquivo de coordenação
+coincidia com a nota local, reaplicada depois do avanço. Esta correção não implementa a Jornada
+única nem altera login, currículo, licenças, ordinais ou os módulos reservados à frente Escola.
+
+### Conferência da coordenação — boas-vindas e troca de conta (04/12/2026)
+
+A coordenação assumiu o ajuste da entrega Família 1.8a: `familia/src/server/welcome.ts`,
+`app/boas-vindas/{page,welcome-client}.tsx` e suas provas `tests/welcome*`/fixture. Dois REDs
+demonstraram que uma aba antiga podia escrever seu nome na conta de quem entrou depois.
+O formulário passa a conta original em `x-sz-viewer`, e o BFF recusa 409 antes das duas escritas
+se a conta atual for outra ou a prova faltar. Regra alinhada à edição de perfil adulto existente.
+
+O arquivo BFF passou completo (8 testes/39 verificações). A prova de navegador verifica o
+cabeçalho da tela real no GitHub, com transporte controlado; não declarar integração Auth real
+por esses testes. Não altera Auth, identidade escolar, currículo nem as reservas da Jornada.
+
+### Qualificação da coordenação — relógio das fixtures de conversa (04/12/2026)
+
+O SQL Members de `5839b972d` (job `144988259420`) reprovou em Saúde por uma janela de autoridade
+de 2001 ms. A fixture chamava o relógio duas vezes. A coordenação reproduziu o RED no PostgreSQL
+com avanço de 1 ms por leitura; passou a derivar ambas as datas de um instante, preservando o
+limite de dois segundos e a validação de expiração. Ajuste limitado a
+`members/tests/support/conversation-{cutover,erasure}-fixture.ts` e ao setup de
+`members/tests/db/course-health.test.ts`. Não altera código de produção nem migrations.
+
+Saúde anterior 1/4, Saúde nativa 1/15, ativação de fonte 6/20 e exclusão de conversas 6/83:
+14 testes SQL/122 verificações, seriais, com bancos por GUID removidos. Guard de produção e
+provas de expiração/concorrência mantidos. Atualização externa `8523145fa` incorporada por FF,
+sem interseção com o ajuste; J1 e as novas capas dos cursos continuam sendo entregas externas.
+Esse resultado não é aceite da Jornada/Escola nem substitui o CI global do commit composto.
+
+### Qualificação da coordenação — tema gerado do Família (04/12/2026)
+
+O CI `47319427270` de `2aa2c25fd` teve 16 jobs auxiliares verdes e falhou no principal
+(`144999303474`): `ui/tests/lesson-theme.test.ts:85` encontrou CSS gerado desatualizado.
+Aliases de nível e regras de impressão do cartão estavam na fonte desde a área dos pais,
+mas faltavam na saída compilada. RED local reproduzido; a coordenação regenerou somente
+`familia/src/app/globals.generated.css` pelo script oficial, sem editar a fonte, o gerador ou
+o teste. O arquivo de regressão passou com 8 testes/30 verificações.
+
+Melhoria de retorno antecipado em `.github/workflows/familias-escolas-ui.yml`: o mesmo
+`lesson-theme.mjs ... --check` roda após instalar dependências, antes das provas Chromium.
+Mantidos os gates globais e de igualdade. `78605edd1` teve SQL 9/9 e tipos 5/5 verdes;
+o CI completo da composição ainda precisa passar. Novos avanços de conteúdo foram
+incorporados até `ad94615a6`, sem interseção com esse ajuste.

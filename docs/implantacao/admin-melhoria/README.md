@@ -25,6 +25,11 @@ Escola. O desenho e os bloqueios estruturais estão em
 [jornada-compartilhada.md](./jornada-compartilhada.md). Essa unificação ainda não é uma entrega
 dos Lotes 0–16; as configurações atuais separadas não devem virar três cópias de cursos/vídeos.
 
+A retirada da comunidade adulta depende da [migração dos compradores de avulsos para o
+Família](./transicao-comunidade-adulta.md). A direção confirmou que não há assinantes adultos
+em produção. Preservar compras, vigências, identidade, progresso e projetos é requisito de
+corte; nenhuma assinatura ou cobrança nova é criada pela migração.
+
 ## O que o admin passa a responder
 
 | Pergunta | Onde |
