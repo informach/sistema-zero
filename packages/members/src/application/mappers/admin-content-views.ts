@@ -10,6 +10,7 @@ import type {
   Module,
   ModuleWithLessons,
 } from '../../domain/course/course'
+import type { CourseDestination, CourseOrigin } from '../../domain/course/course-distribution'
 import { CreatorSeedMetadataSchema } from '../../domain/course/creator-seed-metadata'
 import { resolveSalesOfferRef, resolveSalesPageUrl, resolveStudioUnlockBlocks } from './views'
 
@@ -62,6 +63,9 @@ export interface CourseView {
    */
   hasShowcaseBlock?: boolean
   creatorPlanning?: { requiredLessonCount: number | null }
+  /** Jornada única (J6): de onde vem o curso e para qual app ele vai. */
+  origin?: CourseOrigin
+  destination?: CourseDestination | null
   createdAt: string
   updatedAt: string
 }
@@ -97,6 +101,7 @@ export function toCourseView(c: Course, hasShowcaseBlock?: boolean): CourseView 
     learner: c.learner,
     studioUnlockBlocks: resolveStudioUnlockBlocks(c),
     clonedFrom: resolveClonedFrom(c),
+    ...(c.origin ? { origin: c.origin, destination: c.destination ?? null } : {}),
     ...(hasShowcaseBlock === undefined ? {} : { hasShowcaseBlock }),
     ...(planning === undefined
       ? {}

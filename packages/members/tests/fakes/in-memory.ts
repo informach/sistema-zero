@@ -30,6 +30,10 @@ import {
   JourneySlotConflictError,
   NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
+import {
+  type CourseDistributionChoice,
+  distributionFromChoice,
+} from '../../src/domain/course/course-distribution'
 import type {
   CertificateBlock,
   LessonBlockContent,
@@ -912,6 +916,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       journeyRole,
       modality,
       learner,
+      distribution,
       ...rest
     } = fields
     // Mirror do `buildCourseMetadata` do repo Drizzle: as DUAS chaves geridas pelo form
@@ -941,6 +946,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       modality: modality ?? 'recorded',
       learner: learner ?? 'child',
       metadata: Object.keys(metadata).length > 0 ? metadata : null,
+      ...(distribution ? distributionFromChoice(distribution) : {}),
       createdAt: now,
       updatedAt: now,
     }
@@ -948,7 +954,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return course
   }
 
-  async updateCourse(course: Course): Promise<boolean> {
+  async updateCourse(course: Course, distribution?: CourseDistributionChoice): Promise<boolean> {
     const idx = this.courses.findIndex((c) => c.id === course.id)
     if (idx === -1) return false
     if (this.courses[idx]?.version !== course.version) return false
@@ -971,7 +977,12 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     ) {
       throw new JourneySlotConflictError()
     }
-    this.courses[idx] = { ...course, version: course.version + 1, updatedAt: new Date() }
+    this.courses[idx] = {
+      ...course,
+      ...(distribution ? distributionFromChoice(distribution) : {}),
+      version: course.version + 1,
+      updatedAt: new Date(),
+    }
     return true
   }
 

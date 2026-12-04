@@ -963,6 +963,16 @@ const CourseBodyProperties = {
   // Para quem (14/11/2026): criança ou pais. AUSENTE: create → `child`; update → PRESERVA.
   // ⚠️ Declarado aqui pelo mesmo motivo da modalidade (o `normalize` do Elysia).
   learner: t.Optional(t.Union([COURSE_LEARNER, t.Null()])),
+  // Jornada única (J6): curso da Jornada compartilhada ou específico de um app. AUSENTE: create →
+  // regra do público; update → PRESERVA. ⚠️ Declarado pelo mesmo motivo da modalidade.
+  distribution: t.Optional(
+    t.Union([
+      t.Literal('shared_journey'),
+      t.Literal('kids'),
+      t.Literal('familia'),
+      t.Literal('escola'),
+    ]),
+  ),
   // Blocos que este curso LIBERA no Estúdio livre ao satisfazer o critério atual:
   // bônus Kids e Adult exigem conclusão; curso Kids com posição exige também Mural.
   // Mesmo formato do `allowBlocks` da aula, só que no CURSO. Vira

@@ -35,6 +35,63 @@ export function appSpecificDistribution(course: {
 }
 
 /**
+ * Jornada única (J6): a escolha do cadastro do curso no Admin. "Curso da Jornada compartilhada"
+ * ou "curso específico" do Kids, do Família ou do Escola. A cópia antiga da Jornada não é escolha.
+ */
+export const COURSE_DISTRIBUTION_CHOICES = ['shared_journey', ...COURSE_DESTINATIONS] as const
+export type CourseDistributionChoice = (typeof COURSE_DISTRIBUTION_CHOICES)[number]
+
+/** A escolha que descreve o curso agora (`null` para a cópia antiga da Jornada). */
+export function distributionChoiceOf(course: {
+  origin?: CourseOrigin
+  destination?: CourseDestination | null
+  audience: 'kids' | 'adult'
+  learner?: 'child' | 'parents'
+}): CourseDistributionChoice | null {
+  if (course.origin === 'shared_journey') return 'shared_journey'
+  if (course.origin === 'journey_copy') return null
+  return course.destination ?? legacyCourseDestination(course)
+}
+
+/** As colunas que a escolha grava. */
+export function distributionFromChoice(choice: CourseDistributionChoice): {
+  origin: 'shared_journey' | 'app_specific'
+  destination: CourseDestination | null
+} {
+  return choice === 'shared_journey'
+    ? { origin: 'shared_journey', destination: null }
+    : { origin: 'app_specific', destination: choice }
+}
+
+/**
+ * A escolha confere com o público, o "Para quem" e a modalidade do curso? Devolve a recusa em
+ * português, ou `null` quando confere. A Jornada compartilhada é o curso Kids gravado para a
+ * criança (o canônico que o adulto também estuda); o Família recebe curso adulto ou para pais; o
+ * Escola recebe a formação do professor (público adulto).
+ */
+export function distributionChoiceRefusal(
+  course: {
+    audience: 'kids' | 'adult'
+    learner?: 'child' | 'parents'
+    modality?: 'recorded' | 'live'
+  },
+  choice: CourseDistributionChoice,
+): string | null {
+  const child = course.audience === 'kids' && (course.learner ?? 'child') === 'child'
+  if (choice === 'shared_journey')
+    return child && (course.modality ?? 'recorded') === 'recorded'
+      ? null
+      : 'Curso da Jornada compartilhada é um curso Kids gravado, para a criança.'
+  if (choice === 'kids')
+    return child ? null : 'Curso específico do Kids é um curso Kids para a criança.'
+  if (choice === 'familia')
+    return child ? 'Curso específico do Família é um curso adulto ou um curso para pais.' : null
+  return course.audience === 'adult'
+    ? null
+    : 'Curso específico do Escola é a formação do professor, no público adulto.'
+}
+
+/**
  * Jornada única (J4c): quem está estudando, pela sessão atestada pelo Auth e pelo gateway.
  * - `app`: o app da sessão (`x-auth-app`); `null` em token anterior à J4b.
  * - `subjectKind`: perfil (criança) ou conta adulta (`resolveLearnerSubjectKind`).

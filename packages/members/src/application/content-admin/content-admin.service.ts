@@ -47,6 +47,10 @@ import {
   PintaChainTypeMismatchError,
 } from '../../domain/course/course.errors'
 import {
+  distributionChoiceOf,
+  distributionChoiceRefusal,
+} from '../../domain/course/course-distribution'
+import {
   assertCreatorPlannedLessonsKept,
   creatorSeedRequiredLessonIds,
 } from '../../domain/course/creator-seed-metadata'
@@ -216,6 +220,10 @@ export class CourseAdminService {
     assertParentsOffJourney(normalized)
     assertJourneySlot(normalized)
     assertWorkloadHours(normalized.workloadHours)
+    const refusal = normalized.distribution
+      ? distributionChoiceRefusal(normalized, normalized.distribution)
+      : null
+    if (refusal) throw new InvalidContentCommandError(refusal)
     return toCourseView(await this.content.createCourse(normalized))
   }
 
@@ -276,9 +284,25 @@ export class CourseAdminService {
       journeyRole,
       modality,
       learner,
+      distribution,
       version: _version,
       ...rest
     } = fields
+    // Jornada única (J6): a origem muda só com o curso em rascunho (num curso publicado, quem já
+    // começou num app perderia o acesso). A cópia antiga da Jornada não muda de origem.
+    const currentChoice = distributionChoiceOf(existing)
+    const distributionChange =
+      distribution !== undefined && distribution !== currentChoice ? distribution : undefined
+    if (distributionChange) {
+      if (existing.origin === 'journey_copy')
+        throw new InvalidContentCommandError(
+          'Esta é uma cópia antiga da Jornada e não muda de origem: ela sai do catálogo quando os apps passam a ler o curso da Jornada.',
+        )
+      if (existing.status !== 'draft')
+        throw new InvalidContentCommandError(
+          'Para mudar a origem do curso, deixe-o em rascunho primeiro: quem já começou em um app perderia o acesso.',
+        )
+    }
     const nextModality = modality ?? existing.modality
     const nextLearner = learner ?? existing.learner
     // Jornada única (J2b-2): o tipo do sujeito dos fatos antigos sai do público e do "Para quem"
@@ -349,6 +373,16 @@ export class CourseAdminService {
     assertParentsOffJourney(merged)
     assertJourneySlot(merged)
     assertWorkloadHours(merged.workloadHours)
+    // A escolha nova, a Jornada compartilhada e o Escola continuam conferidos depois de trocar o
+    // público ou o "Para quem". O específico do Kids e do Família acompanha o público sozinho (a
+    // regra do banco da J4).
+    const finalChoice = distributionChange ?? currentChoice
+    const refusal =
+      finalChoice &&
+      (distributionChange || finalChoice === 'shared_journey' || finalChoice === 'escola')
+        ? distributionChoiceRefusal(merged, finalChoice)
+        : null
+    if (refusal) throw new InvalidContentCommandError(refusal)
     // Curso-base kids (slot 1) publicado exige uma aula PUBLICADA com bloco de Estúdio
     // de vitrine — sem ela o aluno nunca qualifica o slot e a etapa trava (armadilha do
     // fail-open). Guard SÓ NA TRANSIÇÃO para o estado-armadilha: um curso que JÁ está
@@ -368,7 +402,7 @@ export class CourseAdminService {
     // Sem item na esteira, nada muda (cursos gravados seguem publicando como sempre).
     const publishing = merged.status === 'published' && existing.status !== 'published'
     if (publishing) await this.editorial.assertReady('course', id, { goingLive: true })
-    const ok = await this.content.updateCourse(merged)
+    const ok = await this.content.updateCourse(merged, distributionChange)
     if (!ok) throw new CourseConflictError()
     const fresh = await this.courses.findCourseById(id)
     return toCourseView(fresh ?? merged)

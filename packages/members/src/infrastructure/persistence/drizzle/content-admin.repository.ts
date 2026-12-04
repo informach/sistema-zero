@@ -26,7 +26,11 @@ import {
   JourneySlotConflictError,
   NoShowcaseBlockError,
 } from '../../../domain/course/course.errors'
-import { appSpecificDistribution } from '../../../domain/course/course-distribution'
+import {
+  appSpecificDistribution,
+  type CourseDistributionChoice,
+  distributionFromChoice,
+} from '../../../domain/course/course-distribution'
 import {
   assertCreatorPlannedLessonsKept,
   CreatorSeedMetadataSchema,
@@ -258,6 +262,32 @@ async function hasCreatorCurriculum(tx: DatabaseExecutor): Promise<boolean> {
   return policy.success && Boolean(policy.data.curriculum)
 }
 
+/**
+ * Jornada única (J6): o curso está preso à Jornada pelo mesmo critério da regra única do banco
+ * (`members.sync_course_distribution()`, 0250), que o devolveria à Jornada na publicação seguinte:
+ * citado na última revisão do currículo, canônico de uma equivalência provada ou gerado pelo seed
+ * (sem ser um clone).
+ */
+async function sharedJourneyAnchor(
+  tx: Pick<Database, 'execute'>,
+  courseId: string,
+  metadata: unknown,
+): Promise<boolean> {
+  const meta = metadata && typeof metadata === 'object' ? (metadata as Record<string, unknown>) : {}
+  if ('creatorSeed' in meta && !('clonedFrom' in meta)) return true
+  const [row] = await tx.execute<{ anchored: boolean }>(sql`
+    select exists (
+      select 1 from members.course_equivalences where canonical_course_id = ${courseId}
+    ) or exists (
+      select 1 from (
+        select curriculum from members.creator_journey_curriculum_revisions
+        order by version desc limit 1
+      ) latest, jsonb_path_query(latest.curriculum, '$.** ? (@.type() == "string")') v
+      where lower(v #>> '{}') = lower(${courseId})
+    ) as anchored`)
+  return row?.anchored === true
+}
+
 export class DrizzleContentAdminRepository implements ContentAdminRepository {
   constructor(
     private readonly db: DatabaseExecutor,
@@ -435,7 +465,12 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       updatedAt: now,
     }
     try {
-      await this.db.insert(courses).values({ ...row, ...appSpecificDistribution(row) })
+      await this.db.insert(courses).values({
+        ...row,
+        ...(fields.distribution
+          ? distributionFromChoice(fields.distribution)
+          : appSpecificDistribution(row)),
+      })
     } catch (error) {
       if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
@@ -711,12 +746,18 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     })
   }
 
-  async updateCourse(course: Course): Promise<boolean> {
+  async updateCourse(course: Course, distribution?: CourseDistributionChoice): Promise<boolean> {
     // O caso de uso recebe a versão que o editor leu e a propaga até aqui. Não
     // reler a versão: isso aceitaria um payload velho e perderia a edição alheia.
     const expectedVersion = course.version
     try {
       return await this.db.transaction(async (tx) => {
+        // A troca de origem segue a ordem da publicação da Jornada: a fonte curricular antes do
+        // curso (a publicação pode citar este curso ao mesmo tempo).
+        if (distribution)
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended('creator-journey-curriculum', 0))`,
+          )
         const [previous] = await tx
           .select({
             status: courses.status,
@@ -724,10 +765,21 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             slot: courses.careerSlot,
             modality: courses.modality,
             slug: courses.slug,
+            origin: courses.origin,
+            metadata: courses.metadata,
           })
           .from(courses)
           .where(eq(courses.id, course.id))
           .for('update')
+        if (
+          distribution &&
+          distribution !== 'shared_journey' &&
+          previous?.origin === 'shared_journey' &&
+          (await sharedJourneyAnchor(tx, course.id, previous.metadata))
+        )
+          throw new InvalidContentCommandError(
+            'Este curso faz parte da Jornada (está no currículo publicado, foi gerado por ela ou recebeu o histórico de uma cópia antiga). Tire-o do currículo e publique a Jornada antes de mudar a origem.',
+          )
         // Trocar a modalidade só sem turma: a turma das oficinas é feita das aulas do curso ao
         // vivo. Conferido sob a trava do curso (a turma guarda o `courseId` no documento).
         if (previous && previous.modality !== course.modality) {
@@ -782,6 +834,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 modality: course.modality,
                 learner: course.learner,
                 metadata: course.metadata,
+                ...(distribution ? distributionFromChoice(distribution) : {}),
                 updatedAt: new Date(),
                 version: expectedVersion + 1,
               })
