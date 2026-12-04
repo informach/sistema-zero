@@ -104,8 +104,8 @@ gravações de aula da versão anterior até o container novo subir.
   de aula: navegação, partes, blocos, tentativas, conclusões, quiz, posição do vídeo, entregas,
   vínculo do projeto, evidências, downloads de material, opinião antiga e cópias da galeria.
 - Migrations:
-  1. 0241: coluna opcional. Começa com `lock_timeout` de 5 s e pega as 13 travas de uma vez.
-     O drizzle roda as pendentes numa transação só, e as travas valem até o commit. Se houver uma
+  1. 0241: coluna opcional. Começa com `lock_timeout` de 5 s. O drizzle roda as pendentes
+     numa transação só, e as travas valem até o commit. Se houver uma
      consulta longa na frente, o preDeploy falha, a versão anterior segue servindo e o deploy é
      refeito.
   2. 0242: tabela de recibos `subject_kind_backfill_receipts`.
