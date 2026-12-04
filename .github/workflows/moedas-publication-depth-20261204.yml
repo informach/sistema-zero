@@ -1,0 +1,19 @@
+name: Moedas — regressão remota da promoção
+on:
+  push:
+    branches: [ops/moedas-videos-20261204]
+permissions:
+  contents: read
+jobs:
+  publication-depth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 447c6670deba5cbfe3536d70b7653bceb03cf4ef
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Conferir promoção sem executar testes na máquina local
+        run: bun test packages/core/src/course/publication-media.test.ts
