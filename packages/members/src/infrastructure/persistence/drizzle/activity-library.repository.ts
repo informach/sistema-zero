@@ -319,7 +319,15 @@ export class DrizzleActivityLibraryRepository {
    * Publicar exige pelo menos uma atividade com revisão vigente: só então a venda recebe o id.
    * Arquivar tira da venda nova; quem já tem direito continua lendo as revisões vigentes.
    */
-  changeLibraryState(actorId: string, command: ChangeActivityLibraryStateCommand) {
+  /**
+   * `beforePublish` (a trava da Publicação) roda só numa operação nova de publicar, depois das
+   * conferências do estado e antes de gravar.
+   */
+  changeLibraryState(
+    actorId: string,
+    command: ChangeActivityLibraryStateCommand,
+    beforePublish?: () => Promise<void>,
+  ) {
     return this.operation(
       { requestId: command.requestId, kind: 'library.state', actorId, command },
       async (tx, now) => {
@@ -344,6 +352,7 @@ export class DrizzleActivityLibraryRepository {
               'LIBRARY_NOT_PUBLISHABLE',
               'Publique pelo menos uma atividade antes de publicar a biblioteca.',
             )
+          await beforePublish?.()
         }
         const [row] = await tx
           .update(activityLibraries)
@@ -949,7 +958,12 @@ export class DrizzleActivityLibraryRepository {
    * Publica a prévia aprovada como nova revisão imutável. CAS na versão do rascunho e no ponteiro
    * vigente: de duas publicações concorrentes, uma grava e a outra recebe `VERSION_CONFLICT`.
    */
-  publish(actorId: string, command: PublishActivityDraftCommand) {
+  /** `beforePublish` (a trava da Publicação) roda só numa operação nova, antes de gravar. */
+  publish(
+    actorId: string,
+    command: PublishActivityDraftCommand,
+    beforePublish?: (input: { activityId: string; goingLive: boolean }) => Promise<void>,
+  ) {
     return this.operation(
       { requestId: command.requestId, kind: 'draft.publish', actorId, command },
       async (tx, now) => {
@@ -1003,6 +1017,10 @@ export class DrizzleActivityLibraryRepository {
             'Falta a aprovação editorial desta prévia por outra pessoa da equipe.',
           )
         await this.assertNotAuthor(tx, draft.id, review.reviewerId)
+        await beforePublish?.({
+          activityId: activity.id,
+          goingLive: activity.currentRevisionId === null,
+        })
         const [last] = await tx
           .select({ number: sql<number>`coalesce(max(${activityRevisions.number}), 0)::int` })
           .from(activityRevisions)

@@ -28,6 +28,7 @@ import {
   ownerLabel,
 } from '@/lib/caixa'
 import { cn } from '@/lib/cn'
+import type { FamilyFact } from '@/lib/family-facts'
 import { formatDate } from '@/lib/format'
 
 interface CurrentUser {
@@ -349,6 +350,35 @@ function ItemRow({
   )
 }
 
+type ItemFacts =
+  | { state: 'idle' | 'loading' | 'error'; familyId: null; facts: FamilyFact[] }
+  | { state: 'ready'; familyId: string | null; facts: FamilyFact[] }
+
+/** Os fatos da família do item (só quando o item diz de quem é: conta ou e-mail). */
+function useItemFacts(item: CaixaItem): ItemFacts {
+  const [state, setState] = useState<ItemFacts>({ state: 'idle', familyId: null, facts: [] })
+  useEffect(() => {
+    const params = new URLSearchParams()
+    if (item.accountId) params.set('conta', item.accountId)
+    else if (item.email) params.set('email', item.email)
+    else {
+      setState({ state: 'idle', familyId: null, facts: [] })
+      return
+    }
+    const controller = new AbortController()
+    setState({ state: 'loading', familyId: null, facts: [] })
+    apiGet<{ familyId: string | null; facts: FamilyFact[] }>(`/api/admin/caixa/fatos?${params}`, {
+      signal: controller.signal,
+    })
+      .then((data) => setState({ state: 'ready', familyId: data.familyId, facts: data.facts }))
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ state: 'error', familyId: null, facts: [] })
+      })
+    return () => controller.abort()
+  }, [item.accountId, item.email])
+  return state
+}
+
 function ItemPanel({
   item,
   members,
@@ -363,6 +393,7 @@ function ItemPanel({
   const [assignee, setAssignee] = useState('')
   const [busy, setBusy] = useState(false)
   const canPass = item.queue !== 'protegidos' || admin
+  const facts = useItemFacts(item)
   // A tela de cada fila segue o filtro de público: abrir um item da outra comunidade troca o
   // filtro antes, senão a tela abre na comunidade errada e não acha o item.
   const followAudience = () => {
@@ -410,6 +441,21 @@ function ItemPanel({
         <h2 className="break-words font-display text-xl font-bold">{item.title}</h2>
         {item.who ? <p className="text-[15px]">{item.who}</p> : null}
       </div>
+      {facts.state === 'ready' && facts.facts.length > 0 ? (
+        <section
+          className="space-y-1.5 rounded-xl bg-warning-tint p-3"
+          aria-label="O que aconteceu"
+        >
+          <p className="text-sm font-bold text-warning">O que aconteceu</p>
+          <ul className="space-y-1 text-sm">
+            {facts.facts.map((fact) => (
+              <li key={`${fact.at}-${fact.text}`}>{fact.text}</li>
+            ))}
+          </ul>
+        </section>
+      ) : facts.state === 'loading' ? (
+        <p className="text-sm text-muted-foreground">Conferindo o que aconteceu com a família…</p>
+      ) : null}
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[15px]">
         <dt className="text-muted-foreground">Chegou</dt>
         <dd>{formatDate(item.openedAt)}</dd>
@@ -436,9 +482,13 @@ function ItemPanel({
             Abrir para responder
           </Link>
         )}
-        {item.accountId ? (
+        {facts.familyId || item.accountId ? (
           <Link
-            href={`/admin/membros/${encodeURIComponent(item.accountId)}`}
+            href={
+              facts.familyId
+                ? `/admin/familias/${facts.familyId}`
+                : `/admin/familias/conta/${encodeURIComponent(item.accountId ?? '')}`
+            }
             className={buttonVariants({ variant: 'outline' })}
             onClick={followAudience}
           >

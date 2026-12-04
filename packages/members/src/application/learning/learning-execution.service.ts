@@ -470,7 +470,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     lessonId: string,
     sectionId: string,
     bodyInput: string,
-    options: { requestId?: string; spoken?: boolean } = {},
+    options: { requestId?: string; spoken?: boolean; videoSecond?: number } = {},
   ) {
     const captured = { body: bodyInput, ...options },
       id = captured.requestId
@@ -512,6 +512,9 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
           revision: sectionProgress?.revision ?? null,
           pending: sectionProgress?.sections.find((item) => item.id === sectionKey)?.pending ?? [],
         },
+        // O minuto do vídeo em que a pessoa ficou com dúvida (a triagem agrupa por ele). Só entra
+        // quando veio: um pedido gravado antes do minuto existir continua igual na repetição.
+        ...(captured.videoSecond !== undefined ? { videoSecond: captured.videoSecond } : {}),
       },
       {
         courseId: scope.course.id,

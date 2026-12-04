@@ -366,6 +366,32 @@ describe('learning activities and sections', () => {
     ).toBe(409)
     expect(ConversationViewSchema.parse(await (await read()).json()).messages).toHaveLength(1)
     expect(ctx.teacherThreadsRepo.messages).toHaveLength(0)
+    // Lote 10: o minuto do vídeo viaja com a pergunta; fora de 0 a 86400 é recusado na borda.
+    const withMinute = await ctx.request(`/lessons/${ctx.lessonId}/section-help`, 'POST', {
+      requestId: randomUUID(),
+      sectionId: section.id,
+      body: 'No minuto 3 o personagem some.',
+      videoSecond: 185,
+    })
+    expect(withMinute.status).toBe(200)
+    const minuteThread = z
+      .strictObject({ threadId: IdentityUuidSchema })
+      .parse(await withMinute.json())
+    // O contrato da conversa que os apps leem não muda: o minuto não aparece no helpContext.
+    const minuteView = ConversationViewSchema.parse(
+      await (await ctx.request(`/teacher-threads/${minuteThread.threadId}?audience=adult`)).json(),
+    )
+    expect(minuteView.messages.at(-1)?.helpContext).not.toHaveProperty('videoSecond')
+    expect(
+      (
+        await ctx.request(`/lessons/${ctx.lessonId}/section-help`, 'POST', {
+          requestId: randomUUID(),
+          sectionId: section.id,
+          body: 'Minuto inválido.',
+          videoSecond: -1,
+        })
+      ).status,
+    ).toBe(400)
   })
   test('P1-14: a criança não usa o caminho antigo da ajuda da aula (o servidor decide o destino)', async () => {
     const token = 'native-help-integration',

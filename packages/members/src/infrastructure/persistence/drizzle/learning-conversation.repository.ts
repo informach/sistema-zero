@@ -295,6 +295,7 @@ export async function postLearningConversationInTransaction(
       body: command.body,
       spoken: command.spoken,
       helpContext: command.helpContext,
+      videoSecond: command.videoSecond ?? null,
       request: command,
       createdAt: at,
     })

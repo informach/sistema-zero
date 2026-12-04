@@ -37,7 +37,6 @@ import { toast } from 'sonner'
 import { copyToClipboard } from '@/app/admin/notas-fiscais/copy-to-clipboard'
 import { AgeAssessmentEntry } from '@/app/admin/verificacao-de-idade/age-assessment-entry'
 import { AdminHeader } from '@/components/admin/admin-header'
-import { GrantAccessDialog } from '@/components/admin/grant-access-dialog'
 import { usePlatform } from '@/components/admin/platform-provider'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { SpokenChip } from '@/components/admin/spoken-chip'
@@ -156,7 +155,6 @@ export function MemberDetailClient({
   const [impersonateOpen, setImpersonateOpen] = useState(false)
   const [impersonatePlatform, setImpersonatePlatform] = useState('main')
 
-  const [grantOpen, setGrantOpen] = useState(false)
   const [recadoOpen, setRecadoOpen] = useState(false)
   const [recadoTargetId, setRecadoTargetId] = useState(`adult_account:${userId}`)
   const [recadoTitle, setRecadoTitle] = useState('')
@@ -345,11 +343,10 @@ export function MemberDetailClient({
         ]
       : []),
     {
-      label: 'Conceder acesso',
+      // Conceder e revogar acesso moram só na ficha da família (melhoria do admin).
+      label: 'Abrir a família',
       icon: <Plus className="size-4" aria-hidden />,
-      onSelect: () => setGrantOpen(true),
-      disabled: !canWrite,
-      disabledReason: 'Só Admin concede acesso.',
+      href: `/admin/familias/conta/${encodeURIComponent(userId)}`,
     },
     {
       label: 'Editar conta',
@@ -523,13 +520,6 @@ export function MemberDetailClient({
           ) : null}
         </>
       )}
-
-      <GrantAccessDialog
-        open={grantOpen}
-        userId={userId}
-        onClose={() => setGrantOpen(false)}
-        onGranted={load}
-      />
 
       <Dialog
         open={recadoOpen}

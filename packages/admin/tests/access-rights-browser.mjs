@@ -190,7 +190,17 @@ try {
   await page.getByRole('button', { name: 'Conferir', exact: true }).click()
   await page.getByText('Sem cobertura atual.', { exact: true }).waitFor()
 
-  // Concessão manual: motivo obrigatório; resposta perdida; retry com a mesma operação.
+  // A tela de Direitos é só consulta: conceder e revogar ficam na ficha da família.
+  assert.equal(
+    await page.getByRole('button', { name: 'Conceder acesso manual', exact: true }).count(),
+    0,
+  )
+  await page.goto(
+    `http://127.0.0.1:${server.address().port}/admin/membros/direitos?perfil=${profileId}`,
+  )
+  await page.getByText('Nenhuma fonte de acesso para este perfil.', { exact: false }).waitFor()
+
+  // Concessão manual na ficha: motivo obrigatório; resposta perdida; retry com a mesma operação.
   await page.getByRole('button', { name: 'Conceder acesso manual', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: 'Conceder', exact: true }).click()

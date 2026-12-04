@@ -75,6 +75,8 @@ export function createLearningRoutes({
         requestId: z.uuid().optional(),
         // O texto veio da fala transcrita (botão "Falar" do Kids): a equipe vê o chip "falado".
         spoken: z.boolean().optional(),
+        // O segundo do vídeo da parte quando a pessoa perguntou (a triagem agrupa por minuto).
+        videoSecond: z.number().int().min(0).max(86400).optional(),
       })
       .strict(),
     'learning-progress': z

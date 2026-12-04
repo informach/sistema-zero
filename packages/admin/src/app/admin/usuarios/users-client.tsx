@@ -33,7 +33,6 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
-import { GrantAccessDialog } from '@/components/admin/grant-access-dialog'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { StatusBadge, statusLabel } from '@/components/admin/status-badge'
@@ -128,7 +127,6 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
 
   // Seleção em lote (ids da página atual). Limpa ao recarregar/trocar filtro.
   const [selected, setSelected] = useState<Set<string>>(new Set())
-  const [bulkGrantOpen, setBulkGrantOpen] = useState(false)
   const [bulkBusy, setBulkBusy] = useState(false)
   const { confirm, confirmDialog } = useConfirm()
 
@@ -147,7 +145,6 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
   const [createForm, setCreateForm] = useState<CreateFormState>(EMPTY_CREATE)
   const [creating, setCreating] = useState(false)
 
-  const [grantUserId, setGrantUserId] = useState<string | null>(null)
   const [impersonatingId, setImpersonatingId] = useState<string | null>(null)
   // Diálogo "Entrar como": escolher a plataforma (comunidade adulta ou Kids) antes do handoff.
   const [impersonateUser, setImpersonateUser] = useState<UserView | null>(null)
@@ -492,14 +489,13 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
         href: `/admin/membros/${u.id}`,
       },
     ]
-    if (canWrite) {
-      actions.push({
-        key: 'conceder',
-        label: 'Conceder acesso',
-        icon: <KeyRound className="size-4" aria-hidden />,
-        onSelect: () => setGrantUserId(u.id),
-      })
-    }
+    // Conceder acesso agora mora só na ficha da família (melhoria do admin).
+    actions.push({
+      key: 'familia',
+      label: 'Abrir a família',
+      icon: <KeyRound className="size-4" aria-hidden />,
+      href: `/admin/familias/conta/${u.id}`,
+    })
     if (canEdit(u) && u.id !== currentUser.id) {
       actions.push({
         key: 'acesso',
@@ -688,9 +684,6 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
             {selected.size === 1 ? 'conta selecionada' : 'contas selecionadas'}
           </span>
           <div className="ml-auto flex flex-wrap gap-2">
-            <Button size="sm" disabled={bulkBusy} onClick={() => setBulkGrantOpen(true)}>
-              <KeyRound className="size-4" aria-hidden /> Conceder acesso
-            </Button>
             <Button
               variant="outline"
               size="sm"
@@ -1092,22 +1085,6 @@ export function UsersClient({ currentUser }: { currentUser: { id: string; role: 
           </div>
         </div>
       </Dialog>
-
-      <GrantAccessDialog
-        open={grantUserId !== null}
-        userId={grantUserId ?? ''}
-        onClose={() => setGrantUserId(null)}
-      />
-
-      <GrantAccessDialog
-        open={bulkGrantOpen}
-        userIds={[...selected]}
-        onClose={() => setBulkGrantOpen(false)}
-        onGranted={() => {
-          setBulkGrantOpen(false)
-          setSelected(new Set())
-        }}
-      />
     </div>
   )
 }

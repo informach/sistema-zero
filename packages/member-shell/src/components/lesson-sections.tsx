@@ -87,6 +87,8 @@ type LessonVideoBus = {
   setControls: (blockId: string, controls: LessonVideoControls | null) => void
   /** O quanto o player mediu (a tranca e a pílula de progresso, antes de o servidor confirmar). */
   setWatched: (blockId: string, revision: string, fraction: number) => void
+  /** Onde o vídeo está agora: a pergunta da parte leva o minuto em que a dúvida apareceu. */
+  setTime: (blockId: string, seconds: number) => void
   slotFor: (blockId: string) => VideoFloatSlot
 }
 const LessonVideoBusContext = createContext<LessonVideoBus | null>(null)
@@ -261,10 +263,12 @@ function BlockScope({
           : undefined,
         onVideoProgress: (position) => {
           seconds.current = position
+          videoBus?.setTime(block.id, position)
           if (Date.now() - savedAt.current >= 10000) save(position)
         },
         onVideoFlush: (position) => {
           seconds.current = position
+          videoBus?.setTime(block.id, position)
           save(position)
         },
         onVideoCoverage: (value) => {
@@ -510,7 +514,13 @@ function LessonSectionsContent({
   const [helpSpoken, setHelpSpoken] = useState(false)
   // A fala ainda vira texto: o "Enviar" espera (senão a limpeza do envio apagava o que chegasse).
   const [helpVoiceBusy, setHelpVoiceBusy] = useState(false)
-  const helpRequest = useRef<{ body: string; sectionId: string; id: string } | null>(null)
+  const helpRequest = useRef<{
+    body: string
+    sectionId: string
+    id: string
+    /** O minuto do vídeo da parte quando a pessoa enviou pela primeira vez (Lote 10). */
+    videoSecond: number | null
+  } | null>(null)
   const [sending, setSending] = useState(false)
   const requirements = lessonCompletionRequirements({
     ...lesson,
@@ -690,19 +700,34 @@ function LessonSectionsContent({
       return { ...all, [blockId]: { revision, fraction } }
     })
   }, [])
+  // Onde cada vídeo está (sem re-renderizar a aula): a pergunta da parte lê o mais recente.
+  const videoTimes = useRef(new Map<string, { seconds: number; at: number }>())
+  const setVideoTime = useCallback((blockId: string, seconds: number) => {
+    if (Number.isFinite(seconds) && seconds >= 0)
+      videoTimes.current.set(blockId, { seconds, at: Date.now() })
+  }, [])
   const viewerId = player?.viewerId ?? null
   const videoBus = useMemo<LessonVideoBus>(
     () => ({
       setPlaying: setVideoPlaying,
       setControls: setVideoControls,
       setWatched: setVideoWatched,
+      setTime: setVideoTime,
       slotFor: (blockId) => ({
         mode: blockId === floatVideoId ? floatMode : null,
         viewerId,
         onMinimize: () => setFloatChoice('hidden'),
       }),
     }),
-    [setVideoPlaying, setVideoControls, setVideoWatched, floatVideoId, floatMode, viewerId],
+    [
+      setVideoPlaying,
+      setVideoControls,
+      setVideoWatched,
+      setVideoTime,
+      floatVideoId,
+      floatMode,
+      viewerId,
+    ],
   )
   // O interruptor da barra da atividade ampliada. Ligar abre o vídeo e dá play (o que a pílula
   // fazia); desligar o esconde, e ele segue tocando embaixo, como o Minimizar.
@@ -884,7 +909,18 @@ function LessonSectionsContent({
       helpRequest.current?.body !== help.trim() ||
       helpRequest.current?.sectionId !== section.id
     ) {
-      helpRequest.current = { body: help.trim(), sectionId: section.id, id: crypto.randomUUID() }
+      // O minuto entra junto com o id do pedido: tentar de novo manda o MESMO minuto (o servidor
+      // compara o pedido inteiro na repetição).
+      const times = section.blockIds
+        .map((id) => videoTimes.current.get(id))
+        .filter((time): time is { seconds: number; at: number } => time !== undefined)
+        .sort((a, b) => b.at - a.at)
+      helpRequest.current = {
+        body: help.trim(),
+        sectionId: section.id,
+        id: crypto.randomUUID(),
+        videoSecond: times[0] ? Math.min(86400, Math.floor(times[0].seconds)) : null,
+      }
     }
     setSending(true)
     try {
@@ -915,6 +951,8 @@ function LessonSectionsContent({
             'Sua pergunta ficou guardada e ainda não foi enviada para ninguém. Um adulto da sua família consegue ver. Ela aparece nos seus recados.',
           )
       } else {
+        // O minuto do vídeo desta parte que a pessoa viu por último (a triagem agrupa por ele).
+        const videoSecond = helpRequest.current.videoSecond
         const result = await apiSend<{ threadId: string }>(
           `/api/members/lessons/${encodeURIComponent(lesson.id)}/section-help`,
           'POST',
@@ -923,6 +961,7 @@ function LessonSectionsContent({
             body: help.trim(),
             requestId: helpRequest.current.id,
             ...(helpSpoken ? { spoken: true } : {}),
+            ...(videoSecond !== null ? { videoSecond } : {}),
           },
           { 'x-sz-viewer': player?.viewerId ?? '' },
         )

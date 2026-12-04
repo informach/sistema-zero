@@ -1,0 +1,262 @@
+import type {
+  EditorialTrackInput,
+  EditorialTrackPatch,
+  EditorialTrackView,
+  PublishedTrack,
+} from '@sistemazero/core/editorial'
+import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import type {
+  EditorialTrackCourseRef,
+  EditorialTrackRepository,
+  EditorialTrackStartCounts,
+} from '../../../domain/ports/editorial-track-repository.port'
+import type { Database } from './db'
+import {
+  courses,
+  editorialTrackCourses,
+  editorialTracks,
+  lessonCompletions,
+  lessonProgress,
+} from './schema'
+
+type TrackRow = typeof editorialTracks.$inferSelect
+type Executor = Pick<Database, 'select' | 'update' | 'insert' | 'delete'>
+
+export class DrizzleEditorialTrackRepository implements EditorialTrackRepository {
+  constructor(private readonly db: Database) {}
+
+  private async views(
+    executor: Executor,
+    rows: readonly TrackRow[],
+  ): Promise<EditorialTrackView[]> {
+    if (rows.length === 0) return []
+    const links = await executor
+      .select({
+        trackId: editorialTrackCourses.trackId,
+        courseId: editorialTrackCourses.courseId,
+        position: editorialTrackCourses.position,
+        title: courses.title,
+        status: courses.status,
+      })
+      .from(editorialTrackCourses)
+      .innerJoin(courses, eq(courses.id, editorialTrackCourses.courseId))
+      .where(
+        inArray(
+          editorialTrackCourses.trackId,
+          rows.map((row) => row.id),
+        ),
+      )
+      .orderBy(asc(editorialTrackCourses.position))
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      objective: row.objective,
+      audience: row.audience,
+      featured: row.featured,
+      sortOrder: row.sortOrder,
+      archived: row.archivedAt !== null,
+      courses: links
+        .filter((link) => link.trackId === row.id)
+        .map(({ courseId, title, status, position }) => ({ courseId, title, status, position })),
+      version: row.version,
+      updatedAt: row.updatedAt.toISOString(),
+    }))
+  }
+
+  private async replaceCourses(executor: Executor, trackId: string, courseIds: readonly string[]) {
+    await executor.delete(editorialTrackCourses).where(eq(editorialTrackCourses.trackId, trackId))
+    if (courseIds.length > 0)
+      await executor
+        .insert(editorialTrackCourses)
+        .values(courseIds.map((courseId, position) => ({ trackId, courseId, position })))
+  }
+
+  async list(): Promise<EditorialTrackView[]> {
+    const rows = await this.db
+      .select()
+      .from(editorialTracks)
+      // A mesma ordem da vitrine: destaque primeiro, depois a posição, nome e id (desempate).
+      .orderBy(
+        asc(editorialTracks.audience),
+        desc(editorialTracks.featured),
+        asc(editorialTracks.sortOrder),
+        asc(editorialTracks.name),
+        asc(editorialTracks.id),
+      )
+    return this.views(this.db, rows)
+  }
+
+  async get(id: string): Promise<EditorialTrackView | null> {
+    const rows = await this.db.select().from(editorialTracks).where(eq(editorialTracks.id, id))
+    return (await this.views(this.db, rows))[0] ?? null
+  }
+
+  async courses(ids: readonly string[]): Promise<EditorialTrackCourseRef[]> {
+    if (ids.length === 0) return []
+    return this.db
+      .select({
+        id: courses.id,
+        audience: courses.audience,
+        modality: courses.modality,
+        learner: courses.learner,
+      })
+      .from(courses)
+      .where(inArray(courses.id, [...ids]))
+  }
+
+  create(input: EditorialTrackInput, createdBy: string, now: Date): Promise<EditorialTrackView> {
+    return this.db.transaction(async (tx) => {
+      // Trilha nova entra no fim da lista do público.
+      const [last] = await tx
+        .select({ max: sql<number>`coalesce(max(${editorialTracks.sortOrder}), -1)::int` })
+        .from(editorialTracks)
+        .where(eq(editorialTracks.audience, input.audience))
+      const [row] = await tx
+        .insert(editorialTracks)
+        .values({
+          name: input.name,
+          objective: input.objective,
+          audience: input.audience,
+          featured: input.featured,
+          sortOrder: (last?.max ?? -1) + 1,
+          createdByUserId: createdBy,
+          createdAt: now,
+          updatedAt: now,
+        })
+        .returning()
+      if (!row) throw new Error('editorial track insert returned no row')
+      await this.replaceCourses(tx, row.id, input.courseIds)
+      const [view] = await this.views(tx, [row])
+      if (!view) throw new Error('editorial track view missing')
+      return view
+    })
+  }
+
+  update(id: string, patch: EditorialTrackPatch, now: Date): Promise<EditorialTrackView | null> {
+    const { version, courseIds, archived, ...fields } = patch
+    return this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .update(editorialTracks)
+        .set({
+          ...(fields.name !== undefined ? { name: fields.name } : {}),
+          ...(fields.objective !== undefined ? { objective: fields.objective } : {}),
+          ...(fields.featured !== undefined ? { featured: fields.featured } : {}),
+          ...(archived !== undefined ? { archivedAt: archived ? now : null } : {}),
+          version: sql`${editorialTracks.version} + 1`,
+          updatedAt: now,
+        })
+        .where(and(eq(editorialTracks.id, id), eq(editorialTracks.version, version)))
+        .returning()
+      if (!row) return null
+      if (courseIds) await this.replaceCourses(tx, id, courseIds)
+      return (await this.views(tx, [row]))[0] ?? null
+    })
+  }
+
+  reorder(audience: 'kids' | 'adult', trackIds: readonly string[], now: Date): Promise<boolean> {
+    return this.db.transaction(async (tx) => {
+      const current = await tx
+        .select({ id: editorialTracks.id })
+        .from(editorialTracks)
+        .where(eq(editorialTracks.audience, audience))
+        .orderBy(asc(editorialTracks.id))
+        .for('update')
+      const wanted = new Set(trackIds)
+      if (current.length !== wanted.size || current.some((row) => !wanted.has(row.id))) return false
+      for (const [position, id] of trackIds.entries())
+        await tx
+          .update(editorialTracks)
+          .set({
+            sortOrder: position,
+            version: sql`${editorialTracks.version} + 1`,
+            updatedAt: now,
+          })
+          .where(eq(editorialTracks.id, id))
+      return true
+    })
+  }
+
+  async startCounts(courseIds: readonly string[]): Promise<EditorialTrackStartCounts> {
+    if (courseIds.length === 0) return { started: 0, continued: 0, courses: [] }
+    const ids = [...courseIds]
+    // Começar um curso = ter aberto (posição guardada) ou concluído alguma aula dele.
+    const starts = sql`(
+      select ${lessonProgress.userId} as user_id, ${lessonProgress.courseId} as course_id
+        from ${lessonProgress} where ${inArray(lessonProgress.courseId, ids)}
+      union
+      select ${lessonCompletions.userId} as user_id, ${lessonCompletions.courseId} as course_id
+        from ${lessonCompletions} where ${inArray(lessonCompletions.courseId, ids)}
+    )`
+    const perCourse = [
+      ...(await this.db.execute<{ courseId: string; started: number }>(
+        sql`select course_id as "courseId", count(*)::int as started
+            from ${starts} as starts group by course_id`,
+      )),
+    ]
+    const [totals] = [
+      ...(await this.db.execute<{ started: number; continued: number }>(
+        sql`select count(*)::int as started, count(*) filter (where courses >= 2)::int as continued
+            from (select user_id, count(*) as courses from ${starts} as starts group by user_id) as people`,
+      )),
+    ]
+    return {
+      started: Number(totals?.started ?? 0),
+      continued: Number(totals?.continued ?? 0),
+      courses: ids.map((courseId) => ({
+        courseId,
+        started: Number(perCourse.find((row) => String(row.courseId) === courseId)?.started ?? 0),
+      })),
+    }
+  }
+
+  async published(audience: 'kids' | 'adult'): Promise<PublishedTrack[]> {
+    const rows = await this.db
+      .select()
+      .from(editorialTracks)
+      .where(and(eq(editorialTracks.audience, audience), isNull(editorialTracks.archivedAt)))
+      .orderBy(
+        desc(editorialTracks.featured),
+        asc(editorialTracks.sortOrder),
+        asc(editorialTracks.name),
+        asc(editorialTracks.id),
+      )
+    if (rows.length === 0) return []
+    const links = await this.db
+      .select({
+        trackId: editorialTrackCourses.trackId,
+        courseId: courses.id,
+        slug: courses.slug,
+        title: courses.title,
+        subtitle: courses.subtitle,
+        coverImageUrl: courses.coverImageUrl,
+      })
+      .from(editorialTrackCourses)
+      .innerJoin(courses, eq(courses.id, editorialTrackCourses.courseId))
+      .where(
+        and(
+          inArray(
+            editorialTrackCourses.trackId,
+            rows.map((row) => row.id),
+          ),
+          eq(courses.status, 'published'),
+          eq(courses.audience, audience),
+          // As mesmas regras do catálogo: curso ao vivo só existe em Oficinas, e curso para pais
+          // só em "Cursos para pais".
+          eq(courses.modality, 'recorded'),
+          eq(courses.learner, 'child'),
+        ),
+      )
+      .orderBy(asc(editorialTrackCourses.position))
+    return rows
+      .map((row) => ({
+        id: row.id,
+        name: row.name,
+        objective: row.objective,
+        featured: row.featured,
+        courses: links
+          .filter((link) => link.trackId === row.id)
+          .map(({ trackId: _trackId, ...course }) => course),
+      }))
+      .filter((track) => track.courses.length > 0)
+  }
+}
