@@ -43,6 +43,15 @@ async function seal(definitions: readonly unknown[]) {
 }
 const resolved = (intervals: Interval[]) => ({ version: 1, status: 'resolved', intervals })
 async function component(hashes: readonly (string | null)[], at: string) {
+  if (hashes.length >= 128 || hashes.length === 2) {
+    console.info('ACCESS_PROFILE', JSON.stringify({ keys: hashes.length, at, stats: await connection.sql`select relname,n_live_tup,n_dead_tup,last_analyze,last_autoanalyze from pg_stat_user_tables where relname in ('entitlement_access_intervals','entitlement_access_definitions')` }))
+    await connection.sql.begin(async tx => {
+      await tx`set local plan_cache_mode='force_generic_plan'`
+      await tx.unsafe('prepare access_profile(text,timestamptz) as select i.starts_at,i.ends_at from members.entitlement_access_intervals i where i.definition_hash=$1 and i.starts_at<=$2 order by i.starts_at desc limit 1')
+      console.info('ACCESS_PLAN',JSON.stringify(await tx.unsafe("explain (analyze,buffers) execute access_profile('"+hashes[0]+"','"+at+"')")))
+      await tx.unsafe('deallocate access_profile')
+    })
+  }
   const [row] = await connection.sql`select * from members.entitlement_access_definition_component(
     array(select jsonb_array_elements_text(${JSON.stringify(hashes)}::jsonb)),${at}::timestamptz)`
   if (!row) throw new Error('The component function must return exactly one bounded result')

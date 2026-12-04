@@ -48,6 +48,11 @@ export function createDbConnection(
     connect_timeout: opts.connectTimeoutSeconds ?? 10,
     ssl: opts.ssl ? 'require' : false,
     connection: {
+      session_preload_libraries: 'auto_explain',
+      'auto_explain.log_min_duration': '100ms',
+      'auto_explain.log_nested_statements': 'on',
+      'auto_explain.log_analyze': 'on',
+      'auto_explain.log_buffers': 'on',
       statement_timeout: statementTimeoutMs,
       idle_in_transaction_session_timeout: idleInTransactionTimeoutMs,
     },
