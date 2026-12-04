@@ -8,6 +8,7 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import { type SQL, sql } from 'drizzle-orm'
 import { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
+import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type {
   ActivityCatalogueAuthority,
   ActivityCatalogueReader,
@@ -15,6 +16,7 @@ import type {
 import type { Database } from './db'
 import { withLearningStorageRead } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
+import { transientSqlFailure } from './transient-sql-failure'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type LibraryRow = { libraryId: string; title: string; description: string; createdAt: string }
@@ -85,21 +87,33 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
         ),
       )
     return withPrivateLearningStorage(() =>
-      this.db.transaction(
-        async (tx) => {
-          const beforeSql = async () => {
-            const remaining = Math.max(1, Date.parse(current.validUntil) - current.assertCurrent())
-            await tx.execute(
-              sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
-            )
+      this.db
+        .transaction(
+          async (tx) => {
+            const beforeSql = async () => {
+              const remaining = Math.max(
+                1,
+                Date.parse(current.validUntil) - current.assertCurrent(),
+              )
+              await tx.execute(
+                sql`select set_config('statement_timeout',${`${remaining}ms`},true),set_config('lock_timeout',${`${remaining}ms`},true)`,
+              )
+              current.assertCurrent()
+            }
+            const result = await work(tx, beforeSql)
             current.assertCurrent()
-          }
-          const result = await work(tx, beforeSql)
+            return result
+          },
+          { isolationLevel: 'repeatable read', accessMode: 'read only' },
+        )
+        .then((result) => {
           current.assertCurrent()
           return result
-        },
-        { isolationLevel: 'repeatable read', accessMode: 'read only' },
-      ),
+        })
+        .catch((cause: unknown) => {
+          if (transientSqlFailure(cause)) throw new ParentAuthorityUnavailableError()
+          throw cause
+        }),
     )
   }
   async libraries(current: ActivityCatalogueAuthority, query: ActivityCatalogueQuery) {

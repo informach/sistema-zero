@@ -7,7 +7,7 @@ import {
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 
 type Sheet = {
@@ -39,19 +39,58 @@ export function ActivitySheet(props: {
 }) {
   const router = useRouter()
   const sequence = useRef(0)
-  const currentSubject = useRef(props.subjectKey)
-  currentSubject.current = props.subjectKey
-  const [sheet, setSheet] = useState<Sheet | null>(null)
-  const [home, setHome] = useState<HomeData | null>(null)
-  const [variantId, setVariantId] = useState<string | null>(null)
-  const [failure, setFailure] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
+  const scope = `${props.subjectKey}:${props.activityId}:${props.revisionId}:${props.libraryId}`
+  const current = useRef<{
+    scope: string
+    epoch: number
+    mounted: boolean
+    request: AbortController | null
+  }>({ scope, epoch: 0, mounted: false, request: null })
+  if (current.current.scope !== scope) {
+    current.current.scope = scope
+    current.current.epoch++
+  }
+  const [read, setRead] = useState<{
+    scope: string
+    sheet: Sheet | null
+    home: HomeData | null
+    failure: string | null
+  }>({ scope, sheet: null, home: null, failure: null })
+  const [variant, setVariant] = useState<{ scope: string; id: string | null }>({ scope, id: null })
+  const variantId = variant.scope === scope ? variant.id : null
+  const [mutation, setMutation] = useState<{
+    scope: string
+    busy: boolean
+    message: string | null
+  }>({ scope, busy: false, message: null })
+  const sheet = read.scope === scope ? read.sheet : null,
+    home = read.scope === scope ? read.home : null,
+    failure = read.scope === scope ? read.failure : null
+  const busy = mutation.scope === scope && mutation.busy,
+    message = mutation.scope === scope ? mutation.message : null
+  useLayoutEffect(() => {
+    current.current.mounted = true
+    return () => {
+      current.current.mounted = false
+      current.current.epoch++
+      current.current.request?.abort()
+    }
+  }, [])
+  useLayoutEffect(() => {
+    current.current.request?.abort()
+    current.current.request = null
+    setMutation({ scope, busy: false, message: null })
+    setVariant({ scope, id: null })
+    setRead({ scope, sheet: null, home: null, failure: null })
+  }, [scope])
 
   const load = useCallback(async () => {
-    const requestedSubject = props.subjectKey
     const ticket = ++sequence.current
-    setFailure(null)
+    setRead((old) =>
+      old.scope === scope
+        ? { ...old, failure: null }
+        : { scope, sheet: null, home: null, failure: null },
+    )
     try {
       const query = variantId ? `?variantId=${variantId}` : ''
       const [sheetResponse, attemptsResponse] = await Promise.all([
@@ -67,14 +106,28 @@ export function ActivitySheet(props: {
         throw new Error(sheetBody?.error?.message ?? 'Não deu para abrir a atividade agora.')
       if (!attemptsResponse.ok) throw new Error('Não deu para conferir a atividade iniciada agora.')
       const attempts = ActivityAttemptCardSchema.array().parse(await attemptsResponse.json())
-      if (ticket !== sequence.current || currentSubject.current !== requestedSubject) return
-      setSheet(sheetBody)
-      setHome({ attempts })
+      if (
+        !current.current.mounted ||
+        ticket !== sequence.current ||
+        current.current.scope !== scope
+      )
+        return
+      setRead({ scope, sheet: sheetBody, home: { attempts }, failure: null })
     } catch (error) {
-      if (ticket !== sequence.current || currentSubject.current !== requestedSubject) return
-      setFailure(error instanceof Error ? error.message : 'Não deu para abrir a atividade agora.')
+      if (
+        !current.current.mounted ||
+        ticket !== sequence.current ||
+        current.current.scope !== scope
+      )
+        return
+      setRead({
+        scope,
+        sheet: null,
+        home: null,
+        failure: error instanceof Error ? error.message : 'Não deu para abrir a atividade agora.',
+      })
     }
-  }, [props.subjectKey, props.activityId, props.revisionId, variantId])
+  }, [scope, props.activityId, props.revisionId, variantId])
   useEffect(() => {
     void load()
     return () => {
@@ -99,12 +152,21 @@ export function ActivitySheet(props: {
   const content = sheet.content
 
   async function start() {
-    if (!license) return
-    setBusy(true)
-    setMessage(null)
+    if (!license || !current.current.mounted || current.current.scope !== scope) return
+    const epoch = ++current.current.epoch,
+      request = new AbortController()
+    current.current.request?.abort()
+    current.current.request = request
+    const isCurrent = () =>
+      current.current.mounted &&
+      current.current.scope === scope &&
+      current.current.epoch === epoch &&
+      !request.signal.aborted
+    setMutation({ scope, busy: true, message: null })
     try {
       const response = await fetch('/api/bibliotecas/tentativas', {
         method: 'POST',
+        signal: request.signal,
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           operationId: crypto.randomUUID(),
@@ -117,12 +179,17 @@ export function ActivitySheet(props: {
         attempt?: { id: string }
         error?: { message?: string }
       } | null
+      if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
       router.push(`/bibliotecas/tentativa/${body.attempt.id}`)
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Não deu para começar agora.')
-      setBusy(false)
+      if (isCurrent())
+        setMutation({
+          scope,
+          busy: false,
+          message: error instanceof Error ? error.message : 'Não deu para começar agora.',
+        })
     }
   }
 
@@ -156,7 +223,8 @@ export function ActivitySheet(props: {
                 type="radio"
                 name="variante"
                 checked={content.variantId === variant.id}
-                onChange={() => setVariantId(variant.id)}
+                disabled={busy}
+                onChange={() => setVariant({ scope, id: variant.id })}
               />
               {variant.title}
             </label>

@@ -2,7 +2,7 @@ import { afterEach, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useLayoutEffect } from 'react'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 // HTTP doubles exercise the production navigation and state; no Auth/rights claims.
@@ -224,3 +224,244 @@ test('guardian navigates library then activity pages and changing the pair clear
   expect(screen.queryByRole('radio')).toBeNull()
   expect(screen.queryByRole('button', { name: 'Criar a dupla' })).toBeNull()
 })
+
+const invitation = () => ({
+  id: randomUUID(),
+  libraryId: library.libraryId,
+  activityId: PLAYER_IDS.activity,
+  activityTitle: 'Dupla',
+  revisionId: PLAYER_IDS.revision,
+  variantId: PLAYER_IDS.variant,
+  owner: { kind: 'family', familyId: randomUUID() },
+  operatorProfileId: null,
+  version: 1,
+  participants: [
+    { profileId: randomUUID(), attemptId: null, status: 'invited' },
+    { profileId: randomUUID(), attemptId: null, status: 'invited' },
+  ],
+  createdAt: '2026-12-04T00:00:00.000Z',
+})
+function MutationScreen({
+  kind,
+  subject,
+  committed,
+}: {
+  kind: 'join' | 'start'
+  subject: string
+  committed?: () => void
+}) {
+  useLayoutEffect(() => {
+    committed?.()
+  }, [committed])
+  return kind === 'join' ? (
+    <LibrariesHome subjectKey={subject} />
+  ) : (
+    <ActivitySheet
+      subjectKey={subject}
+      activityId={PLAYER_IDS.activity}
+      revisionId={PLAYER_IDS.revision}
+      libraryId={PLAYER_IDS.library}
+    />
+  )
+}
+for (const kind of ['join', 'start'] as const) {
+  for (const outcome of ['accepted', 'refused'] as const) {
+    for (const transition of ['subject', 'unmount'] as const) {
+      test(`${kind}: late ${outcome} cannot affect UI after ${transition}, including before passive effects`, async () => {
+        const pending = Promise.withResolvers<Response>()
+        const entered = Promise.withResolvers<void>()
+        const pair = invitation()
+        let reads = 0,
+          releasedBeforeNextRead = false,
+          mutationSignal: AbortSignal | null | undefined
+        replaceFetch(async (input, init) => {
+          const url = String(input)
+          if (init?.method === 'POST') {
+            mutationSignal = init.signal
+            entered.resolve()
+            return pending.promise
+          }
+          if (url.includes('/acesso/')) return Response.json(library)
+          if (url.includes('/tentativas?')) return Response.json([])
+          reads++
+          return Response.json(
+            kind === 'join'
+              ? { ...home([], true), pairs: [pair] }
+              : {
+                  activityId: PLAYER_IDS.activity,
+                  revisionId: PLAYER_IDS.revision,
+                  libraryId: library.libraryId,
+                  libraryAccess: library,
+                  withdrawn: false,
+                  variants: [],
+                  content: playerView().content,
+                },
+          )
+        })
+        const view = render(<MutationScreen kind={kind} subject="A" />)
+        fireEvent.click(
+          await screen.findByRole('button', {
+            name: kind === 'join' ? 'Fazer em dupla' : /Começar/,
+          }),
+        )
+        await entered.promise
+        const settle = () =>
+          pending.resolve(
+            outcome === 'accepted'
+              ? Response.json({ attempt: { id: 'A-private-attempt' } })
+              : Response.json({ error: { message: 'Private refusal A' } }, { status: 403 }),
+          )
+        if (transition === 'unmount') {
+          view.unmount()
+          settle()
+        } else
+          view.rerender(
+            <MutationScreen
+              kind={kind}
+              subject="B"
+              committed={() => {
+                releasedBeforeNextRead = reads === 1
+                settle()
+              }}
+            />,
+          )
+        await act(async () => {
+          await pending.promise
+        })
+        expect(mutationSignal?.aborted).toBe(true)
+        if (transition === 'subject') {
+          await screen.findByRole('button', {
+            name: kind === 'join' ? 'Fazer em dupla' : /Começar/,
+          })
+          expect(releasedBeforeNextRead).toBe(true)
+          expect(screen.queryByText('Private refusal A') === null).toBe(true)
+          expect(
+            screen
+              .getByRole('button', { name: kind === 'join' ? 'Fazer em dupla' : /Começar/ })
+              .hasAttribute('disabled'),
+          ).toBe(false)
+        }
+        expect(pushes).toEqual([])
+      })
+    }
+  }
+}
+
+test('join does not POST after its point admission belongs to a previous subject', async () => {
+  const pending = Promise.withResolvers<Response>(),
+    entered = Promise.withResolvers<void>()
+  const pair = invitation(),
+    writes: string[] = []
+  replaceFetch(async (input, init) => {
+    const url = String(input)
+    if (url.includes('/acesso/')) {
+      entered.resolve()
+      return pending.promise
+    }
+    if (init?.method === 'POST') {
+      writes.push(url)
+      return Response.json({ attempt: { id: 'wrong' } })
+    }
+    return Response.json({ ...home([], true), pairs: [pair] })
+  })
+  const view = render(<LibrariesHome subjectKey="A" />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Fazer em dupla' }))
+  await entered.promise
+  view.rerender(<LibrariesHome subjectKey="B" />)
+  await act(async () => {
+    pending.resolve(Response.json(library))
+    await pending.promise
+  })
+  expect(writes).toEqual([])
+  expect(pushes).toEqual([])
+})
+
+test('start from B stays busy when an older A refusal finishes', async () => {
+  const old = Promise.withResolvers<Response>(),
+    current = Promise.withResolvers<Response>()
+  let writes = 0
+  replaceFetch(async (input, init) => {
+    if (init?.method === 'POST') return ++writes === 1 ? old.promise : current.promise
+    if (String(input).includes('/tentativas?')) return Response.json([])
+    return Response.json({
+      activityId: PLAYER_IDS.activity,
+      revisionId: PLAYER_IDS.revision,
+      libraryId: library.libraryId,
+      libraryAccess: library,
+      withdrawn: false,
+      variants: [],
+      content: playerView().content,
+    })
+  })
+  const view = render(<MutationScreen kind="start" subject="A" />)
+  fireEvent.click(await screen.findByRole('button', { name: /Começar/ }))
+  await waitFor(() => expect(writes).toBe(1))
+  view.rerender(<MutationScreen kind="start" subject="B" />)
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: /Começar/ }).hasAttribute('disabled')).toBe(false),
+  )
+  fireEvent.click(screen.getByRole('button', { name: /Começar/ }))
+  await waitFor(() => expect(writes).toBe(2))
+  await act(async () => {
+    old.resolve(Response.json({ error: { message: 'Private refusal A' } }, { status: 403 }))
+    await old.promise
+  })
+  expect(screen.queryByText('Private refusal A') === null).toBe(true)
+  expect(screen.getByRole('button', { name: /Começar/ }).hasAttribute('disabled')).toBe(true)
+  await act(async () => {
+    current.resolve(Response.json({ attempt: { id: 'B-current-attempt' } }))
+    await current.promise
+  })
+  expect(pushes).toEqual(['/bibliotecas/tentativa/B-current-attempt'])
+})
+
+for (const kind of ['join', 'start'] as const) {
+  test(`${kind}: A→B→A does not adopt the first A operation or clear the new pending mutation`, async () => {
+    const old = Promise.withResolvers<Response>(),
+      latest = Promise.withResolvers<Response>(),
+      pair = invitation()
+    let writes = 0
+    replaceFetch(async (input, init) => {
+      const url = String(input)
+      if (init?.method === 'POST') return ++writes === 1 ? old.promise : latest.promise
+      if (url.includes('/acesso/')) return Response.json(library)
+      if (url.includes('/tentativas?')) return Response.json([])
+      return Response.json(
+        kind === 'join'
+          ? { ...home([], true), pairs: [pair] }
+          : {
+              activityId: PLAYER_IDS.activity,
+              revisionId: PLAYER_IDS.revision,
+              libraryId: library.libraryId,
+              libraryAccess: library,
+              withdrawn: false,
+              variants: [],
+              content: playerView().content,
+            },
+      )
+    })
+    const button = () =>
+      screen.getByRole('button', { name: kind === 'join' ? 'Fazer em dupla' : /Começar/ })
+    const view = render(<MutationScreen kind={kind} subject="A" />)
+    await screen.findByRole('button', { name: kind === 'join' ? 'Fazer em dupla' : /Começar/ })
+    fireEvent.click(button())
+    await waitFor(() => expect(writes).toBe(1))
+    view.rerender(<MutationScreen kind={kind} subject="B" />)
+    await screen.findByRole('button', { name: kind === 'join' ? 'Fazer em dupla' : /Começar/ })
+    view.rerender(<MutationScreen kind={kind} subject="A" />)
+    await screen.findByRole('button', { name: kind === 'join' ? 'Fazer em dupla' : /Começar/ })
+    fireEvent.click(button())
+    await waitFor(() => expect(writes).toBe(2))
+    await act(async () => {
+      old.resolve(Response.json({ attempt: { id: 'old-A' } }))
+      await old.promise
+    })
+    expect(pushes).toEqual([])
+    expect(button().hasAttribute('disabled')).toBe(true)
+    await act(async () => {
+      latest.resolve(Response.json({ attempt: { id: 'latest-A' } }))
+      await latest.promise
+    })
+    expect(pushes).toEqual(['/bibliotecas/tentativa/latest-A'])
+  })
+}
