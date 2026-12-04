@@ -5,12 +5,16 @@ on:
     paths:
       - 'packages/studio/src/official-extensions/training-game/**'
       - 'packages/studio/scripts/qa/training-game-browser.ts'
+      - 'packages/studio/scripts/gen-training-art.ts'
+      - 'packages/community-kids/public/zappy/speaking.webp'
       - '.github/workflows/studio-training-game.yml'
   pull_request:
     branches: [main]
     paths:
       - 'packages/studio/src/official-extensions/training-game/**'
       - 'packages/studio/scripts/qa/training-game-browser.ts'
+      - 'packages/studio/scripts/gen-training-art.ts'
+      - 'packages/community-kids/public/zappy/speaking.webp'
       - '.github/workflows/studio-training-game.yml'
 permissions:
   contents: read

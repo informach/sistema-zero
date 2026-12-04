@@ -57,7 +57,9 @@ function readData(block: Blockly.Block): DataRecord | null {
 /** Os campos que a professora marcou para o montador. */
 export function assemblerMarkedFields(block: Blockly.Block): string[] {
   const list = readData(block)?.[ASSEMBLER_DATA_KEY]
-  return Array.isArray(list) ? list.filter((name): name is string => typeof name === 'string') : []
+  return Array.isArray(list)
+    ? [...new Set(list.filter((name): name is string => typeof name === 'string'))]
+    : []
 }
 
 /** O `data` deste bloco aceita a marca (vazio ou JSON de objeto). */
@@ -190,7 +192,11 @@ export function setAssemblerValue(
   fieldName: string,
   value: string | number,
 ): boolean {
-  const field = workspace.getBlockById(blockId)?.getField(fieldName)
+  if (workspace.isReadOnly()) return false
+  const block = workspace.getBlockById(blockId)
+  if (!block || !assemblerMarkedFields(block).includes(fieldName)) return false
+  if (!assemblerEligibleFields(block).includes(fieldName)) return false
+  const field = block.getField(fieldName)
   if (!field) return false
   const existingGroup = Blockly.Events.getGroup()
   if (!existingGroup) Blockly.Events.setGroup(true)
