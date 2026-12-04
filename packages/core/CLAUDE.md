@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+`family-membership/family-showcase.ts` (exportado por `@sistemazero/core/family-membership`):
+`FamilyShowcaseRosterRequestSchema` (Hub → Auth), `FamilyShowcaseRosterSchema`
+(`{viewerId, adults, children}`, tetos `FAMILY_SHOWCASE_ROSTER_*`), `FamilyShowcaseItemSchema` e
+`FamilyShowcaseViewSchema` (até `FAMILY_SHOWCASE_LIMIT` 48; `authorKind` adult|child,
+`displayName` público, `isViewer`). Todos estritos: campo a mais é recusado.
+
 ## Pertença adulta à família (04/12/2026)
 
 `family-membership/index.ts` (`@sistemazero/core/family-membership`): capacidade de 2 adultos,

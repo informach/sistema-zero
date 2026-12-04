@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+`GET /hub/showcase/family` (`routes/family-showcase.routes.ts`, `FamilyShowcaseService` em
+`application/showcase/`): leitura POR REFERÊNCIA dos jogos já publicados por quem é da família
+AGORA. Não copia post, não muda visibilidade e não grava nada.
+- **Quem lê:** só a sessão REGULAR própria do adulto (`guardianSessionFromGatewayHeaders` do core,
+  `carrier === 'regular'`); perfil, Kids, suporte e desktop recebem 403. `private, no-store`.
+- **Quem é da família:** porta `FamilyShowcaseRosterSource` +
+  `createFamilyShowcaseRosterHttpGateway` (`POST ${AUTH_BASE_URL}/auth/internal/family-showcase-roster`,
+  `x-internal-token`, corpo `{actor:{userId,sessionId}}`, resposta validada pelo
+  `FamilyShowcaseRosterSchema` do core). Sem `AUTH_BASE_URL`/`AUTH_INTERNAL_TOKEN`, aviso no boot e
+  a rota responde indisponível; falha do Auth também é indisponível (nunca lista vazia).
+- **O que lista:** `ThreadRepository.listFamilyShowcase` = posts de vitrine (`is_showcase`) com
+  jogo, dos adultos do roster no Mural ADULTO e das crianças do roster no Mural KIDS (o público
+  separa o perfil-padrão antigo, que tem o id da conta), mais novos primeiro. Lê o dobro do limite
+  e fica com o post mais novo de cada jogo, até `FAMILY_SHOWCASE_LIMIT` (48).
+- **Nome:** adulto = apelido atual do Auth (`adultDisplayName`); criança = apelido público do
+  Members (`getPublicProfileIdentities`; quem pede é o responsável, então vale com o perfil público
+  desligado). Sem nome, "Criador(a)". Capa só http(s). `isViewer` = o próprio adulto.
+- ⚠️ O SQL de `listFamilyShowcase` está provado só pelo falso em memória
+  (`tests/fakes/in-memory.ts`); falta um caso em Postgres real.
+- Testes: `tests/integration/family-showcase.test.ts` e `tests/unit/family-showcase-roster-gateway.test.ts`.
+
 ## Nome público adulto = apelido do Auth (04/12/2026, proposta Família)
 
 - Porta `AdultPublicIdentitySource` + `createAdultPublicIdentityHttpGateway`

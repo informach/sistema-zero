@@ -3,6 +3,7 @@ import type { ExitReason } from '@sistemazero/core/business-metrics'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
+import type { FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
 import type {
   LearningCourseDeliveryActor,
@@ -2005,6 +2006,14 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     },
     /** O mesmo para Server Component (sem refresh nem cookie), uma ida por requisição. */
     myWallsReadonly,
+    /**
+     * Mural "Da minha família" (proposta Família): só a sessão REGULAR do adulto. Leitura para
+     * Server Component (sem refresh nem escrita de cookie); o Hub pede ao Auth quem é da família
+     * agora e devolve só jogos já publicados.
+     */
+    familyShowcaseReadonly(): Promise<GatewayResponse<FamilyShowcaseView>> {
+      return gw.gatewayFetchReadonly('/hub/showcase/family')
+    },
     createThread(
       channelId: string,
       body: {

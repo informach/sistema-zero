@@ -4,10 +4,17 @@ import { Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { SpaceViewClient } from '@/components/familia/community/space-view-client'
+import {
+  FamilyShowcase,
+  MuralAudienceSwitch,
+  readMuralAudience,
+} from '@/components/familia/criar/family-showcase'
 import { CriarTabs } from '@/components/familia/criar-tabs'
 import { cn } from '@/lib/cn'
+import { readFamilyShowcase } from '@/lib/family-showcase'
 import { muralVisitor } from '@/lib/mural-visitor'
 import { getCreativeToolsState } from '@/server/creative-tools'
+import { kidsBaseUrl } from '@/server/kids-url'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 
@@ -24,8 +31,10 @@ const filterClass = (active: boolean) =>
 export default async function AdultShowcasePage({
   searchParams,
 }: {
-  searchParams: Promise<{ desafio?: string; ordem?: string }>
+  searchParams: Promise<{ desafio?: string; ordem?: string; aba?: string }>
 }) {
+  const audience = readMuralAudience((await searchParams).aba)
+  if (audience === 'familia') return <FamilyMuralPage />
   const [session, state, query, challengeResult, python, space] = await Promise.all([
     getSession(),
     getCreativeToolsState(),
@@ -75,6 +84,7 @@ export default async function AdultShowcasePage({
         }
       >
         <CriarTabs current="mural" />
+        <MuralAudienceSwitch current="adultos" />
         <nav aria-label="Filtros do Mural" className="mt-2 flex flex-wrap items-center gap-2">
           <Link
             href="/criar/mural"
@@ -130,6 +140,31 @@ export default async function AdultShowcasePage({
               : null
           }
         />
+      </PageBody>
+    </>
+  )
+}
+
+/**
+ * "Da minha família" (proposta Família, tela "Criar jogos: Mural"): só leitura, pelo Hub, que pede
+ * ao Auth quem é da família agora. Os jogos já publicados não mudam de visibilidade: a aba só
+ * junta os da família num lugar que os outros pais não veem.
+ */
+async function FamilyMuralPage() {
+  const response = await shell.hub.familyShowcaseReadonly().catch(() => null)
+  const state = readFamilyShowcase(response)
+  return (
+    <>
+      <PageBand
+        kicker="Mural dos Criadores"
+        title="Criar jogos"
+        lead="As criações da sua família reunidas num só lugar."
+      >
+        <CriarTabs current="mural" />
+        <MuralAudienceSwitch current="familia" />
+      </PageBand>
+      <PageBody className="gap-8 pt-9">
+        <FamilyShowcase state={state} kidsBase={kidsBaseUrl()?.toString() ?? null} />
       </PageBody>
     </>
   )

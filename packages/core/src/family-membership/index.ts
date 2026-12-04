@@ -8,6 +8,7 @@ import {
   normalizeAdultNickname,
 } from './nickname'
 
+export * from './family-showcase'
 export * from './nickname'
 
 /**
