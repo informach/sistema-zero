@@ -12,6 +12,7 @@ import {
   courseCreditAuthorizesCharge,
 } from '../../src/domain/payment/course-credit-claim'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import type { RefundOperationState } from '../../src/domain/payment/refund-operation'
 import { ValidationError } from '../../src/domain/shared/errors'
 import type { Currency } from '../../src/domain/value-objects/money'
 import {
@@ -156,7 +157,117 @@ async function failure(promise: Promise<unknown>) {
   )
 }
 
+/** Fato persistido na fronteira de leitura; não simula um bypass do endpoint de estorno. */
+async function persistSourceRefund(
+  f: Awaited<ReturnType<typeof fixture>>,
+  state: 'REFUNDED' | Exclude<RefundOperationState, 'SUCCEEDED'>,
+) {
+  const source = await f.payments.findById(f.claim.sourcePaymentId)
+  if (!source) throw new Error('Fonte do crédito ausente.')
+  if (state === 'REFUNDED') {
+    source.refund()
+    await f.payments.save(source)
+  } else {
+    const snapshot = source.toSnapshot()
+    const { courseCredit, ...metadata } = snapshot.metadata
+    const refundSource = PaymentAggregate.restore({ ...snapshot, metadata })
+    const operation = refundSource.requestRefund(snapshot.updatedAt)
+    if (!operation) throw new Error('Operação de estorno ausente.')
+    if (state !== 'EXECUTING')
+      refundSource.observeRefund(operation.executionId, state, state, snapshot.updatedAt)
+    await f.payments.save(
+      PaymentAggregate.restore({
+        ...snapshot,
+        metadata: { ...refundSource.metadata, courseCredit },
+      }),
+    )
+  }
+}
+
 describe('crédito do curso na primeira cobrança do plano mensal (proposta Família)', () => {
+  test('fonte estornada não autoriza nova primeira cobrança reduzida', async () => {
+    const f = await fixture()
+    await f.start()
+    const source = await f.payments.findById(f.claim.sourcePaymentId)
+    if (!source) throw new Error('Fonte do crédito ausente.')
+    // O fluxo normal já recusa estornar EXECUTING. Este teste qualifica a leitura do fato.
+    expect(() => source.requestRefund(new Date())).toThrow()
+    await persistSourceRefund(f, 'REFUNDED')
+    expect((await f.payments.findById(source.id))?.status).toBe('REFUNDED')
+    expect(await failure(f.create.execute(f.command))).toBeInstanceOf(CourseCreditConflictError)
+    expect(f.gateway.planCreatedCount).toBe(0)
+    expect(f.gateway.preparationCount).toBe(0)
+    expect(f.gateway.activationCount).toBe(0)
+    expect(await f.subscriptions.findByIdempotencyKey(consumer, f.key)).toBeNull()
+  })
+
+  test('estorno em execução, pendente ou incerto impede novo efeito; recusa comprovada permite', async () => {
+    for (const state of ['EXECUTING', 'PENDING', 'UNKNOWN'] as const) {
+      const f = await fixture()
+      await f.start()
+      await persistSourceRefund(f, state)
+      expect((await f.payments.findById(f.claim.sourcePaymentId))?.status).toBe('PAID')
+      expect((await f.payments.findById(f.claim.sourcePaymentId))?.refundOperation?.state).toBe(
+        state,
+      )
+      expect(await failure(f.create.execute(f.command))).toBeInstanceOf(CourseCreditConflictError)
+      expect(f.gateway.preparationCount).toBe(0)
+      expect(f.gateway.activationCount).toBe(0)
+      expect((await f.payments.findById(f.claim.sourcePaymentId))?.courseCredit?.state).toBe(
+        'EXECUTING',
+      )
+    }
+    const rejected = await fixture()
+    await rejected.start()
+    await persistSourceRefund(rejected, 'REJECTED')
+    expect((await rejected.create.execute(rejected.command)).firstPayment?.status).toBe('PAID')
+    expect(rejected.gateway.preparationCount).toBe(1)
+    expect(rejected.gateway.activationCount).toBe(1)
+  })
+
+  test.each([
+    'prepare',
+    'activate',
+  ] as const)('reconfere a fonte antes de %s sem devolver a reserva incerta', async (phase) => {
+    for (const state of ['REFUNDED', 'EXECUTING', 'PENDING', 'UNKNOWN'] as const) {
+      const f = await fixture()
+      await f.start()
+      if (phase === 'prepare') {
+        const createPlan = f.gateway.createPlan.bind(f.gateway)
+        f.gateway.createPlan = async (input) => {
+          const result = await createPlan(input)
+          await persistSourceRefund(f, state)
+          return result
+        }
+      } else {
+        const prepare = f.gateway.prepareCardSubscription.bind(f.gateway)
+        f.gateway.prepareCardSubscription = async (input) => {
+          const result = await prepare(input)
+          await persistSourceRefund(f, state)
+          return result
+        }
+      }
+      await failure(f.create.execute(f.command))
+      expect(f.gateway.preparationCount).toBe(phase === 'prepare' ? 0 : 1)
+      expect(f.gateway.activationCount).toBe(0)
+      const source = await f.payments.findById(f.claim.sourcePaymentId)
+      expect(source?.courseCredit?.state).toBe('EXECUTING')
+      expect(source?.status).toBe(state === 'REFUNDED' ? 'REFUNDED' : 'PAID')
+      if (state !== 'REFUNDED') expect(source?.refundOperation?.state).toBe(state)
+    }
+  })
+
+  test('assinatura já criada conserva replay após estorno da fonte sem novo efeito', async () => {
+    const f = await fixture()
+    await f.start()
+    const view = await f.create.execute(f.command)
+    await persistSourceRefund(f, 'REFUNDED')
+    f.advance(COURSE_CREDIT_CHARGE_AUTHORITY_MS)
+    expect(await f.create.execute(f.command)).toEqual(view)
+    expect(f.gateway.preparationCount).toBe(1)
+    expect(f.gateway.activationCount).toBe(1)
+  })
+
   test('primeira cobrança R$ 100, recorrência R$ 297 e o crédito aplicado pela cobrança paga', async () => {
     const f = await fixture()
     await f.start()

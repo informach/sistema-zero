@@ -54,9 +54,12 @@ export class CourseCreditFirstChargeGuard {
       const paymentId = await lookup.paymentIdByClaim(command.consumerId, claimId)
       const source = paymentId ? await this.payments.findById(paymentId) : null
       const claim = source?.courseCredit
+      const refund = source?.refundOperation
       if (
         !source ||
         source.consumerId !== command.consumerId ||
+        source.status !== 'PAID' ||
+        (refund && refund.state !== 'REJECTED') ||
         claim?.id !== claimId ||
         !courseCreditAuthorizesCharge(claim, charge, this.clock())
       )
