@@ -389,7 +389,11 @@ O PDF (página40) exige aceite antes da primeira participação. O fluxo entregu
 sem recibo. Correção isolada em andamento no Hub e no Família: versão/hash únicos no Core,
 recibo do adulto atual e guarda transacional também em comentários, reações e edição própria.
 Leitura, denúncia, remoção da própria reação e moderação não exigem aceite. Sem aceite fictício
-para contas antigas. Migration Hub0033 reservada; backend e interface serão publicados juntos.
+para contas antigas. Migration Hub0033 integrada junto com o backend e a interface. Provas repetidas pela coordenação:
+SQL12/61, contratos/BFF/Gateway/UI9/50, sem falhas; o wrapper UI roda quatro cenários DOM.
+Auth e Hub reais; Gateway dessa prova usa headers declarados. A prova TCP entrou também nas
+listas do CI, evitando que o banco fique silenciosamente fora da execução. Formatação corrigida
+no arquivo de integração; a prova de navegador ampliada aguarda o CI, sem alegar execução local.
 
 ## FAM-27 — acervo administrativo completo
 
