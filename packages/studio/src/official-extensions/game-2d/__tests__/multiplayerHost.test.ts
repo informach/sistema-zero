@@ -1,0 +1,170 @@
+import { describe, expect, test } from 'bun:test'
+import vm from 'node:vm'
+import { gameTwoDRuntime } from '../runtime'
+
+/** Executes the actual engine. No simulated engine or server is provided. */
+function runtime(optIn = true) {
+  const context = vm.createContext({})
+  vm.runInContext(`
+    window=globalThis;
+    addEventListener=function(){};
+    requestAnimationFrame=function(){return 0};
+    cancelAnimationFrame=function(){};
+    document={addEventListener(){},hidden:false,querySelector(){return null}};
+    const warnings=[];
+    console={warn:(message)=>warnings.push(message),error(){},log(){}};
+    let nativeHost=null, registrations=0;
+    ${optIn ? `Object.defineProperty(window,'__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP',{
+      value:Object.freeze({registerGame2d(value){nativeHost=value;registrations++}}),
+      configurable:true
+    });` : ''}
+  `, context)
+  vm.runInContext(gameTwoDRuntime, context)
+  return { run: (code: string) => vm.runInContext(code, context), context }
+}
+
+describe('private native presentation of game-2d', () => {
+  test('is delivered once to the bootstrap, without adding an authored API', () => {
+    const { run } = runtime()
+    expect(run(`registrations`)).toBe(1)
+    expect(run(`typeof nativeHost.bind`)).toBe('function')
+    expect(run(`Object.isFrozen(nativeHost) && Object.getPrototypeOf(nativeHost)===null`)).toBe(true)
+    expect(run(`'bindMultiplayer' in SZGame2D || 'nativePresentation' in SZGame2D`)).toBe(false)
+  })
+
+  test('ordinary sprites keep their movement without the trusted opt-in', () => {
+    const { run } = runtime(false)
+    expect(run(`const sprite=SZGame2D.createSprite({x:4,y:8,vx:2,vy:3});
+      SZGame2D.applyVelocity(sprite); JSON.stringify([sprite.x,sprite.y,nativeHost])`)).toBe('[6,11,null]')
+  })
+
+  test('rejects forged objects and proxies without evaluating a property', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      let touched=0;
+      const real=SZGame2D.createSprite();
+      const fake=Object.defineProperty({},'x',{get(){touched++;throw Error('read')}});
+      const proxy=new Proxy(real,{get(){touched++;throw Error('read')},getOwnPropertyDescriptor(){touched++;throw Error('read')}});
+      let refused=0;
+      for(const value of [fake,proxy,null])try{nativeHost.bind(value)}catch{refused++}
+      return JSON.stringify([refused,touched]);
+    })()`)).toBe('[3,0]')
+  })
+
+  test('refuses authored accessors and sealed fields before changing the sprite', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      let touched=0, refused=0;
+      const a=SZGame2D.createSprite({x:7});
+      Object.defineProperty(a,'y',{get(){touched++;return 8},configurable:true});
+      const b=SZGame2D.createSprite({x:9});Object.freeze(b);
+      for(const value of [a,b])try{nativeHost.bind(value)}catch{refused++}
+      return JSON.stringify([refused,touched,Object.getOwnPropertyDescriptor(a,'x').value]);
+    })()`)).toBe('[2,0,7]')
+  })
+
+  test('the confirmed pose is the sprite pose and local physics cannot move it', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite({x:0,y:0,vx:9,vy:3});const b=nativeHost.bind(s);
+      b.apply({x:12,y:24,w:30,h:40,angle:0.5});
+      s.x=90;s.y=99;s.w=80;s.angle=5;s.vx=12;s.vy=30;
+      SZGame2D.applyVelocity(s);SZGame2D.applyGravity(s);
+      return JSON.stringify([s.x,s.y,s.w,s.h,s.angle,s.vx,s.vy,warnings.length]);
+    })()`)).toBe('[12,24,30,40,0.5,0,0,1]')
+  })
+
+  test('a malicious pose is refused atomically without invoking getters', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite({x:4,y:7});const b=nativeHost.bind(s);let reads=0,refused=0;
+      for(const p of [{x:9,y:Infinity,w:10,h:10,angle:0},
+        {x:9,y:8,w:-1,h:10,angle:0},
+        {get x(){reads++;return 9},y:8,w:10,h:10,angle:0}])try{b.apply(p)}catch{refused++}
+      return JSON.stringify([refused,reads,s.x,s.y]);
+    })()`)).toBe('[3,0,4,7]')
+  })
+
+  test('local code cannot replace the position guard, even if it freezes the sprite', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite();const b=nativeHost.bind(s);let refused=false;
+      try{Object.defineProperty(s,'x',{value:999})}catch{refused=true}
+      Object.freeze(s);b.apply({x:2,y:3,w:4,h:5,angle:0});
+      return JSON.stringify([refused,s.x,s.y]);
+    })()`)).toBe('[true,2,3]')
+  })
+
+  test('release is idempotent and restores local movement at the last confirmed pose', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite();const b=nativeHost.bind(s);
+      b.apply({x:10,y:20,w:4,h:5,angle:0});b.release();b.release();
+      s.vx=2;s.vy=3;SZGame2D.applyVelocity(s);let refused=false;
+      try{b.apply({x:9,y:8,w:4,h:5,angle:0})}catch{refused=true}
+      return JSON.stringify([s.x,s.y,refused]);
+    })()`)).toBe('[12,23,true]')
+  })
+
+  test('another binding cannot take a live sprite, and releasing the old one cannot affect the new one', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite();const a=nativeHost.bind(s);let refused=false;
+      try{nativeHost.bind(s)}catch{refused=true}
+      a.release();const b=nativeHost.bind(s);a.release();
+      b.apply({x:7,y:8,w:9,h:10,angle:0});s.x=999;
+      return JSON.stringify([refused,s.x,s.y]);
+    })()`)).toBe('[true,7,8]')
+  })
+
+  test('destroyed sprites and their binding are permanently refused, without retaining capacity', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      let refused=0;
+      for(let i=0;i<200;i++){
+        const s=SZGame2D.createSprite();const b=nativeHost.bind(s);SZGame2D.destroySprite(s);
+        try{b.apply({x:0,y:0,w:1,h:1,angle:0})}catch{refused++}
+        try{nativeHost.bind(s)}catch{refused++}
+      }
+      return refused;
+    })()`)).toBe(400)
+  })
+
+  test('restart invalidates old native references while new sprites receive the new generation', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      let sprite; SZGame2D.onStart(()=>{sprite=SZGame2D.createSprite({x:4,y:7})});
+      const old=sprite, a=nativeHost.bind(old);SZGame2D.restart();let refused=0;
+      try{nativeHost.bind(old)}catch{refused++}
+      try{a.apply({x:1,y:2,w:3,h:4,angle:0})}catch{refused++}
+      const b=nativeHost.bind(sprite);b.apply({x:12,y:24,w:30,h:40,angle:0});
+      return JSON.stringify([refused,sprite.x,sprite.y]);
+    })()`)).toBe('[2,12,24]')
+  })
+
+  test('native bindings retain their intrinsics after author code alters prototypes', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite();const a=nativeHost.bind(s);
+      const trap=()=>{throw Error('Authored intrinsic was called')};
+      WeakMap.prototype.get=trap;WeakMap.prototype.set=trap;
+      WeakSet.prototype.has=trap;Set.prototype.add=trap;Set.prototype.delete=trap;Set.prototype.forEach=trap;
+      Object.defineProperties=trap;Object.getOwnPropertyDescriptor=trap;Object.hasOwn=trap;
+      Object.create=trap;Object.freeze=trap;Number.isFinite=trap;Function.prototype.bind=trap;
+      a.apply({x:1,y:2,w:3,h:4,angle:0});a.release();const b=nativeHost.bind(s);
+      b.apply({x:12,y:24,w:30,h:40,angle:0});nativeHost.dispose();
+      return JSON.stringify([s.x,s.y]);
+    })()`)).toBe('[12,24]')
+  })
+
+  test('dispose releases only its native bindings and rejects further use', () => {
+    const { run } = runtime()
+    expect(run(`(() => {
+      const s=SZGame2D.createSprite({x:4,y:7});const b=nativeHost.bind(s);
+      nativeHost.dispose();nativeHost.dispose();s.x=18;let refused=0;
+      try{nativeHost.bind(s)}catch{refused++}
+      try{b.apply({x:1,y:2,w:3,h:4,angle:0})}catch{refused++}
+      return JSON.stringify([refused,s.x]);
+    })()`)).toBe('[2,18]')
+  })
+})
