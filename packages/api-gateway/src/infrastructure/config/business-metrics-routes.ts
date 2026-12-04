@@ -1,5 +1,5 @@
 import { ACTIVITY_MATERIAL_CONFIRM_CONSUMER } from '@sistemazero/core/activity-library'
-import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import { TEACHING_ROLES, TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
@@ -16,7 +16,8 @@ export function businessMetricsGatewayRoutes(input: {
   funnelInternalToken: string
 }): Route[] {
   const team = [...TEAM_ROLES],
-    admin = [...TEAM_ADMIN_ROLES]
+    admin = [...TEAM_ADMIN_ROLES],
+    teaching = [...TEACHING_ROLES]
   const payments = (
     id: string,
     method: 'GET' | 'POST' | 'DELETE',
@@ -37,6 +38,8 @@ export function businessMetricsGatewayRoutes(input: {
   })
   return [
     payments('exclusions-read', 'GET', 'metrics-exclusions', team, 120),
+    // Só os ids (Lote 16): a leitura de aprendizagem do professor deixa as contas de teste fora.
+    payments('exclusion-accounts', 'GET', 'metrics-exclusions/account-ids', teaching, 60),
     payments('exclusion-mark', 'POST', 'metrics-exclusions', admin, 30),
     payments('exclusion-unmark', 'DELETE', 'metrics-exclusions/:id', admin, 30),
     payments('stats', 'GET', 'stats/business', team, 60),

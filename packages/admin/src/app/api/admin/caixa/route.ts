@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getEnv } from '@/lib/env'
-import { canWriteRole, isAdminRole } from '@/lib/types'
+import { canWriteRole, isAdminRole, isProfessorRole } from '@/lib/types'
 import { type CaixaResponse, loadCaixa } from '@/server/caixa'
 import { getSession } from '@/server/session'
 
@@ -46,6 +46,7 @@ export async function GET(request: Request) {
     helpdeskAppUrl: getEnv().HELPDESK_APP_URL ?? null,
     now: new Date(),
     countOnly: summaryOnly,
+    teachingOnly: isProfessorRole(session.role),
   })
   if (summaryOnly) {
     const body = {

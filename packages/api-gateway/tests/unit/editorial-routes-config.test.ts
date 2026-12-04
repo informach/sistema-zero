@@ -7,20 +7,22 @@ import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
 const ID = '11111111-1111-4111-8111-111111111111'
 const TEAM = ['superadmin', 'admin', 'staff']
+/** A equipe e o professor (Lote 16): o Members restringe o professor aos cursos dele. */
+const TEACHING = ['superadmin', 'admin', 'staff', 'professor']
 
-test('Publicação: a equipe lê e trabalha a esteira, no Members, com auditoria nas escritas', () => {
-  for (const [method, path] of [
-    ['GET', '/members/admin/editorial/items'],
-    ['POST', '/members/admin/editorial/items'],
-    ['GET', `/members/admin/editorial/items/${ID}`],
-    ['PATCH', `/members/admin/editorial/items/${ID}`],
-    ['PUT', `/members/admin/editorial/items/${ID}/checks/revisao_final`],
-    ['GET', '/members/admin/content-roles'],
+test('Publicação: equipe e professor trabalham a esteira; criar item é da equipe', () => {
+  for (const [method, path, roles] of [
+    ['GET', '/members/admin/editorial/items', TEACHING],
+    ['POST', '/members/admin/editorial/items', TEAM],
+    ['GET', `/members/admin/editorial/items/${ID}`, TEACHING],
+    ['PATCH', `/members/admin/editorial/items/${ID}`, TEACHING],
+    ['PUT', `/members/admin/editorial/items/${ID}/checks/revisao_final`, TEACHING],
+    ['GET', '/members/admin/content-roles', TEACHING],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect([method, path, route?.id.startsWith('members-editorial-')]).toEqual([method, path, true])
     expect(route?.service).toBe('members')
-    expect(route?.authorize?.roles).toEqual(TEAM)
+    expect(route?.authorize?.roles).toEqual([...roles])
     expect(route?.authorize?.statuses).toEqual(['active'])
     expect(route?.audit !== undefined).toBe(method !== 'GET')
   }
@@ -78,7 +80,7 @@ test('a criança e a sessão dos pais não alcançam a Publicação', () => {
   }
 })
 
-test('dúvidas das aulas: a triagem inteira é da equipe, com auditoria nas escritas', () => {
+test('dúvidas das aulas: equipe e professor fazem a triagem, com auditoria nas escritas', () => {
   for (const [method, path] of [
     ['GET', '/members/admin/lesson-questions/lessons'],
     ['GET', `/members/admin/lesson-questions/lessons/${ID}`],
@@ -93,21 +95,50 @@ test('dúvidas das aulas: a triagem inteira é da equipe, com auditoria nas escr
       path,
       true,
     ])
-    expect(route?.authorize?.roles).toEqual(TEAM)
+    expect(route?.authorize?.roles).toEqual(TEACHING)
     expect(route?.audit !== undefined).toBe(method !== 'GET')
   }
 })
 
-test('Saúde do curso: só leitura, da equipe', () => {
+test('Saúde do curso: só leitura, da equipe e do professor', () => {
   const route = registry.resolve('GET', `/members/admin/course-health/${ID}`, 'v1')?.route
   expect(route?.id).toBe('members-editorial-course-health')
-  expect(route?.authorize?.roles).toEqual(TEAM)
+  expect(route?.authorize?.roles).toEqual(TEACHING)
   expect(registry.resolve('POST', `/members/admin/course-health/${ID}`, 'v1')).toBeUndefined()
 })
 
-test('Indicadores de aprendizagem: só leitura, da equipe', () => {
+test('Indicadores de aprendizagem: só leitura, da equipe e do professor', () => {
   const route = registry.resolve('GET', '/members/admin/indicators/learning', 'v1')?.route
   expect(route?.id).toBe('members-editorial-learning-indicators')
-  expect(route?.authorize?.roles).toEqual(TEAM)
+  expect(route?.authorize?.roles).toEqual(TEACHING)
   expect(registry.resolve('POST', '/members/admin/indicators/learning', 'v1')).toBeUndefined()
+})
+
+test('papel Professor: só as rotas de conteúdo liberadas; cobrança, contas e famílias seguem fechadas', () => {
+  const mine = registry.resolve('GET', '/members/admin/teaching/courses', 'v1')?.route
+  expect(mine?.id).toBe('members-editorial-teaching-courses')
+  expect(mine?.authorize?.roles).toEqual(TEACHING)
+  // Trilhas, autoria e a escolha de autor e revisor seguem com a equipe.
+  for (const [method, path] of [
+    ['GET', '/members/admin/editorial/tracks'],
+    ['PUT', '/members/admin/content-roles'],
+    ['POST', '/members/admin/editorial/items'],
+    ['GET', '/members/admin/courses'],
+    ['GET', `/members/admin/courses/${ID}/studio-submissions`],
+    ['PATCH', `/members/admin/lessons/${ID}/draft`],
+    ['GET', '/auth/admin/users'],
+    ['GET', '/auth/admin/teaching-people'],
+    ['GET', '/payments/admin/stats/business'],
+    ['GET', '/helpdesk/team/queues'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.authorize?.roles?.includes('professor') ?? false]).toEqual([
+      method,
+      path,
+      false,
+    ])
+  }
+  const names = registry.resolve('GET', '/auth/admin/teaching-people', 'v1')?.route
+  expect(names?.id).toBe('auth-admin-teaching-people')
+  expect(names?.authorize?.roles).toEqual(TEAM)
 })

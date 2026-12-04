@@ -98,11 +98,15 @@ export class EditorialService implements EditorialPublicationGate {
     this.targets = options.targets ?? { isLive: async () => false }
   }
 
-  async list(): Promise<{ items: EditorialItemView[]; capped: boolean }> {
+  /** `courseIds`: só os itens destes cursos (o professor, Lote 16); `null` = todos. */
+  async list(
+    courseIds: readonly string[] | null = null,
+  ): Promise<{ items: EditorialItemView[]; capped: boolean }> {
     const now = this.clock()
     return this.repository.list({
       publishedSince: new Date(now.getTime() - EDITORIAL_PUBLISHED_VISIBLE_DAYS * 86_400_000),
       limit: EDITORIAL_LIST_MAX,
+      courseIds,
     })
   }
 

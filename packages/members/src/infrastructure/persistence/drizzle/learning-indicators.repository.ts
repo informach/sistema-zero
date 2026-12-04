@@ -131,7 +131,30 @@ export class DrizzleLearningIndicatorsRepository {
     now: Date
     /** As contas marcadas como de teste (o BFF manda a lista do Payments). */
     excludeAccountIds: readonly string[]
+    /** `null` = todos os cursos; uma lista = só estes (o professor, Lote 16). */
+    courseIds?: readonly string[] | null
   }): Promise<LearningIndicators> {
+    const courseIds = input.courseIds ?? null
+    const window = { from: input.from.toISOString(), to: input.to.toISOString() }
+    // Professor sem curso: nada a ler.
+    if (courseIds !== null && courseIds.length === 0)
+      return {
+        window,
+        scope: 'meus_cursos',
+        parentActivation: { newParents: null, activated: null, rate: null },
+        weeklyUsage: [],
+        journeyLevels: [],
+        activitySteps: [],
+        courseRatings: [],
+        biggestDrops: [],
+        questionsAsked: 0,
+        questionTopics: [],
+      }
+    // Só os cursos pedidos (as leituras por curso); as da plataforma inteira não rodam.
+    const onlyCourses = (column: SQL) =>
+      courseIds === null ? sql`` : sql` and ${column} in (${uuidList(courseIds)})`
+    const platformWide = courseIds === null
+    const none = Promise.resolve([] as never[])
     const from = sql`${input.from.toISOString()}::timestamptz`
     const to = sql`${input.to.toISOString()}::timestamptz`
     const weeks = weekStarts(input.now, LEARNING_INDICATORS_WEEKS)
@@ -149,7 +172,9 @@ export class DrizzleLearningIndicatorsRepository {
         // ganhou de novo não é novo); ativou quem abriu ou concluiu uma aula de curso da Família em
         // até 7 dias (a posição guarda só a última abertura, então quem abriu cedo e voltou depois
         // conta pela conclusão).
-        this.db.execute<{ newParents: number; activated: number }>(sql`
+        !platformWide
+          ? none
+          : this.db.execute<{ newParents: number; activated: number }>(sql`
           with grants as (
             select * from (
               select e.user_id, min(e.granted_at) as granted_at
@@ -175,7 +200,9 @@ export class DrizzleLearningIndicatorsRepository {
                   and lc.completed_at between g.granted_at and g.granted_at + interval '7 days')
             )::int as activated
           from grants g`),
-        this.db.execute<{ week: string; active: number; minutes: number }>(sql`
+        !platformWide
+          ? none
+          : this.db.execute<{ week: string; active: number; minutes: number }>(sql`
           select to_char(date_trunc('week', d.day::timestamp), 'YYYY-MM-DD') as week,
             count(distinct d.user_id) filter (where d.seconds > 0)::int as active,
             (coalesce(sum(d.seconds), 0) / 60)::int as minutes
@@ -183,11 +210,15 @@ export class DrizzleLearningIndicatorsRepository {
           where d.day between ${weeks[0]}::date and ${lastDay}::date
             ${withoutTestAccounts(sql`d.account_id`, ids)}
           group by 1`),
-        this.db.execute<{ level: string; children: number }>(sql`
+        !platformWide
+          ? none
+          : this.db.execute<{ level: string; children: number }>(sql`
           select level, count(*)::int as children from ${kidsJourneyEarned} k
           where true ${withoutTestAccounts(sql`k.account_id`, ids)}
           group by level`),
-        this.db.execute<{ state: string; attempts: number }>(sql`
+        !platformWide
+          ? none
+          : this.db.execute<{ state: string; attempts: number }>(sql`
           select a.state, count(*)::int as attempts from ${activityAttempts} a
           where a.started_at between ${from} and ${to}
             ${withoutTestAccounts(sql`a.creator_account_id`, ids)}
@@ -196,7 +227,7 @@ export class DrizzleLearningIndicatorsRepository {
           select r.course_id as "courseId", c.title, (avg(r.rating_half) / 2.0)::numeric(4, 2) as average,
             count(*)::int as ratings
           from ${courseRatings} r join ${courses} c on c.id = r.course_id
-          where true ${withoutTestPeople(sql`r.user_id`, ids)}
+          where true ${withoutTestPeople(sql`r.user_id`, ids)} ${onlyCourses(sql`r.course_id`)}
           group by r.course_id, c.title having count(*) >= 10
           order by average asc limit 50`),
         this.db.execute<{
@@ -216,7 +247,7 @@ export class DrizzleLearningIndicatorsRepository {
             where true ${withoutTestPeople(sql`lc.user_id`, ids)}
             group by lesson_id
           ) as done on done.lesson_id = l.id
-          where l.is_published and c.status = 'published'
+          where l.is_published and c.status = 'published' ${onlyCourses(sql`l.course_id`)}
           order by l.course_id, m.sort_order, l.sort_order`),
         this.db.execute<{ courseId: string; people: number }>(sql`
           select course_id as "courseId", count(distinct user_id)::int as people from (
@@ -241,7 +272,7 @@ export class DrizzleLearningIndicatorsRepository {
           join ${lessons} l on l.id = g.lesson_id
           join ${courses} c on c.id = g.course_id
           where m.created_at between ${from} and ${to}
-            ${withoutTestPeople(sql`m.author_id`, ids)}
+            ${withoutTestPeople(sql`m.author_id`, ids)} ${onlyCourses(sql`g.course_id`)}
           group by g.id, g.subject, l.title, c.title
           order by questions desc limit 10`),
         // Todas as perguntas abertas nas aulas no período, com a mesma régua da triagem (Lote 10).
@@ -253,7 +284,7 @@ export class DrizzleLearningIndicatorsRepository {
             and c.last_message_at >= ${from}
             and m.author_role = 'student' and m.help_context is not null
             and m.created_at between ${from} and ${to}
-            ${withoutTestPeople(sql`m.author_id`, ids)}`),
+            ${withoutTestPeople(sql`m.author_id`, ids)} ${onlyCourses(sql`c.course_id`)}`),
       ])
 
     const activationRow = [...activation][0]
@@ -267,7 +298,8 @@ export class DrizzleLearningIndicatorsRepository {
     )
 
     return {
-      window: { from: input.from.toISOString(), to: input.to.toISOString() },
+      window,
+      scope: platformWide ? 'tudo' : 'meus_cursos',
       parentActivation: {
         newParents,
         activated,

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { isAdminRole } from '@/lib/types'
+import { isTeamRole } from '@/lib/types'
 import { forwardUpstream } from '@/server/forward'
 import { getSession } from '@/server/session'
 import { getWeeklySignalsPage } from '@/server/weekly-review'
@@ -10,7 +10,7 @@ const HEADERS = { 'cache-control': 'private, no-store' }
 
 async function teamSession() {
   const session = await getSession()
-  return session && isAdminRole(session.role) && session.status === 'active' ? session : null
+  return session && isTeamRole(session.role) && session.status === 'active' ? session : null
 }
 
 const forbidden = () =>

@@ -37,7 +37,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 13 | Indicadores (Negócio, Aprendizagem, Operação) | members, helpdesk, admin | publicado |
 | 14 | Revisão da semana | helpdesk, admin | publicado |
 | 15 | Horas da equipe e gatilho de reforço | helpdesk, admin | publicado |
-| 16 | Papel Professor | core, auth, gateway, members, admin | pendente |
+| 16 | Papel Professor | core, auth, gateway, members, payments, admin | publicado |
 | final | Revisão completa, CI, documentação e entrega | todos | pendente |
 
 ## Arquivos comuns e migrations
@@ -56,7 +56,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 |---|---|---|
 | Helpdesk | 0022 | 0023_clean_killmonger (Lote 2), 0024_team_settings (Lote 13), 0025_weekly_review (Lote 14), 0026_team_hours (Lote 15) |
 | Members | 0234 | 0235_editorial_pipeline (Lote 8), 0236_editorial_tracks (Lote 9), 0237_lesson_questions (Lote 10), 0238_lesson_material_downloads (Lote 11) |
-| Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
+| Auth | 0051 | 0052_professor_role (Lote 16) |
 | Payments | 0036_sleepy_shiva | 0037_business_metrics (Lote 12) |
 
 Regras:
@@ -916,3 +916,95 @@ Provas na máquina:
 
 Ficam com o CI: SQL real (Helpdesk `drizzle-team.repository`) e os tipos do Helpdesk, do Gateway e
 do admin.
+
+### Lote 16: Papel Professor
+
+O professor é quem faz o conteúdo do Sistema Zero (não o professor de uma escola, que continua no
+vínculo com a instituição). Ele entra no admin com o menu reduzido e trabalha só nos cursos em que
+é autor ou revisor.
+
+O que entrou:
+- Core:
+  - `professor` em `USER_ROLES`, fora de `TEAM_ROLES`;
+  - a lista nova `TEACHING_ROLES` (equipe e professor) e `isTeachingRole`;
+  - os contratos da lista só de nomes e de "Meus cursos";
+  - o campo `scope` na leitura de aprendizagem (`tudo` ou `meus_cursos`, com padrão `tudo` para
+    o deploy fora de ordem não quebrar);
+  - os ids das contas de teste.
+- Auth:
+  - migration `0052_professor_role` (`ALTER TYPE auth.user_role ADD VALUE 'professor'`). A
+    administração já cria e edita a conta de professor pelas regras de hoje;
+  - `GET /auth/admin/teaching-people`: só nome e papel da equipe e dos professores ativos, sem
+    e-mail nem outro dado da conta, para a equipe escolher autor e revisor;
+  - o token do aluno do Kids continua só com os papéis da equipe (o professor vira cliente lá).
+- Gateway: o professor alcança só a esteira da Publicação (ler, mudar e conferir), quem faz e
+  quem revisa (ler), a triagem das dúvidas, a Saúde do curso, os indicadores de aprendizagem,
+  "Meus cursos" e os ids das contas de teste. Criar item, escolher autoria, trilhas, cursos,
+  rascunhos, contas, cobrança, famílias, filas e a Revisão da semana seguem com a equipe (teste
+  de configuração confere a lista).
+- Members, o alcance do professor (`TeachingScope`, pelos papéis de `content_roles`):
+  - só a equipe vê todos os cursos; qualquer outro papel fica nos cursos em que trabalha;
+  - a esteira e as aulas com dúvidas são filtradas pelos cursos dele na consulta, antes do teto
+    da lista;
+  - item, aula, grupo e Saúde de outro curso são recusados (o item, como se não existisse);
+  - no item, o professor muda a etapa (menos publicar), o prazo e a nota. Quem faz, quem revisa,
+    o conteúdo ligado, o título e o público seguem com a equipe, e a revisão por outra pessoa não
+    muda de mãos;
+  - nos indicadores, ele lê só as notas, as quedas e as dúvidas dos cursos dele; os números da
+    plataforma inteira vêm vazios;
+  - `GET /members/admin/teaching/courses`: os cursos em que a pessoa é autora ou revisora.
+- Payments: `GET /payments/admin/metrics-exclusions/account-ids` devolve só os ids das contas de
+  teste, para a leitura do professor deixá-las de fora sem ver a lista inteira (e-mails e
+  motivos).
+- Admin:
+  - o professor entra no painel (`ADMIN_ROLES`), com o rótulo "Professor";
+  - as rotas da equipe no BFF passam a exigir `isTeamRole`: contas em lote, fatos da Caixa,
+    Revisão da semana e as do ao vivo. As que já exigiam a sessão da administração continuam;
+  - o menu do professor: Hoje, Caixa (as dúvidas das aulas dele), Indicadores (só Aprendizagem),
+    Publicação e Cursos e trilhas (Meus cursos). O resto do painel é fechado por lista de
+    permitidos no proxy (`teachingMayOpen`);
+  - o Hoje da professora: as dúvidas abertas das aulas dela (com o atalho para a triagem), o que
+    espera por ela na Publicação (o que ela faz e o que ela revisa, pelo prazo) e os cursos;
+  - Meus cursos: os cursos com o papel em cada um e a Saúde ao abrir;
+  - a Caixa do professor lê só as dúvidas, sem as outras filas nem a configuração da equipe;
+  - na Publicação ele não cria item, não carrega a lista de pessoas, não publica, não abre o
+    editor de cursos e salva só etapa, prazo e nota. Nas Dúvidas, sem as abas da Caixa e sem
+    Recados;
+  - a Publicação da equipe escolhe autor e revisor entre a equipe e os professores (a lista só de
+    nomes do Auth).
+- `core/CLAUDE.md` e `auth/CLAUDE.md` explicam o professor de conteúdo.
+
+Limites:
+- Bibliotecas, Jornada e Como fazer ainda não abrem para o professor: as leituras deles são da
+  equipe e não têm o recorte por curso.
+- Editar o rascunho da aula e subir mídia continuam com a administração, como hoje para a equipe.
+- Na leitura de aprendizagem do professor, as contas de teste marcadas só pelo e-mail podem
+  entrar (procurar o e-mail no Auth é da equipe). A tela avisa.
+
+Revisão (`code-review` high): 3 achados importantes e 6 menores, todos corrigidos.
+- O professor não muda quem faz, quem revisa, o conteúdo ligado, o título nem publica pelo item.
+- A leitura de aprendizagem do professor deixa as contas de teste de fora pelos ids.
+- As listas da esteira e das dúvidas filtram pelos cursos dele antes do teto.
+- `lessonId` fora do padrão de UUID não vai ao banco.
+- O alcance é fechado por padrão: só a equipe vê todos os cursos.
+- Abas e links para telas da equipe somem para o professor.
+- O item não é lido duas vezes, e a equipe nem paga a leitura do alcance.
+- `scope` com padrão para o deploy fora de ordem.
+- Os CLAUDE.md do Core e do Auth atualizados.
+
+Provas na máquina:
+- Core:
+  - `identity` 2/2, `learning-indicators` 2/2;
+  - typecheck limpo.
+- Auth: `http-server` (teaching-people) 1/1, `user-role-core` 1/1, `token-issuer` 8/8.
+- Gateway: `editorial-routes-config` 8/8, `business-metrics-routes-config`, `role-lists` 2/2.
+- Members: `editorial-routes` 7/7, `lesson-questions-routes` 5/5.
+- Payments:
+  - `business-metrics` 5/5;
+  - typecheck limpo.
+- Admin:
+  - `nav` 20/20, `teaching` 2/2, `professor-ui` 3/3;
+  - `caixa-server` 9/9, `publicacao-ui` 7/7, `indicadores-ui` 7/7, `indicators-bff` 7/7, `hoje` 6/6.
+
+Ficam com o CI: SQL real (Members `editorial.repository` e `learning-indicators`, com "Meus
+cursos" e o filtro por curso) e os tipos do Auth, Members, Gateway e admin.

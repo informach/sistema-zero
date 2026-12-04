@@ -18,6 +18,8 @@ export interface LessonQuestionRepository {
   lessons(input: {
     since: Date
     audience: 'kids' | 'adult' | null
+    /** Só as aulas destes cursos (o professor, Lote 16), filtradas antes do teto. */
+    courseIds?: readonly string[] | null
   }): Promise<LessonQuestionLesson[]>
   lesson(lessonId: string, since: Date): Promise<LessonQuestionLessonFacts | null>
   questions(lessonId: string, since: Date): Promise<LessonQuestionView[]>

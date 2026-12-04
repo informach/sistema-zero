@@ -6,6 +6,7 @@ import { CourseHealthService } from '../src/application/editorial/course-health.
 import { EditorialService } from '../src/application/editorial/editorial.service'
 import { LearningIndicatorsService } from '../src/application/editorial/learning-indicators.service'
 import { LessonQuestionService } from '../src/application/editorial/lesson-question.service'
+import { TeachingScope } from '../src/application/editorial/teaching-scope'
 import { buildErrorResponse } from '../src/interfaces/http/error-handler'
 import { lessonQuestionRoutes } from '../src/interfaces/http/routes/lesson-questions.routes'
 import { InMemoryEditorialRepository } from './fakes/editorial-in-memory'
@@ -35,9 +36,12 @@ const team = (role: string, extra: Record<string, string> = {}): Record<string, 
   ...extra,
 })
 
+const PROFESSOR = randomUUID()
+
 function indicators(from: Date, to: Date) {
   return {
     window: { from: from.toISOString(), to: to.toISOString() },
+    scope: 'tudo' as const,
     parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
     weeklyUsage: [],
     journeyLevels: [],
@@ -52,6 +56,7 @@ function indicators(from: Date, to: Date) {
 function app() {
   const repository = new InMemoryLessonQuestionRepository()
   const windows: { from: string; to: string; excludeAccountIds: readonly string[] }[] = []
+  const scopes: (readonly string[] | null)[] = []
   const server = new Elysia()
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
@@ -69,13 +74,28 @@ function app() {
         ),
         indicators: new LearningIndicatorsService(
           {
-            read: async ({ from, to, excludeAccountIds }) => {
+            read: async ({ from, to, excludeAccountIds, courseIds }) => {
               windows.push({ from: from.toISOString(), to: to.toISOString(), excludeAccountIds })
+              scopes.push(courseIds)
               return indicators(from, to)
             },
           },
           () => new Date('2026-12-04T12:00:00.000Z'),
         ),
+        scope: new TeachingScope({
+          coursesOf: async (id) =>
+            id === PROFESSOR
+              ? [
+                  {
+                    courseId: KNOWN_COURSE,
+                    title: 'Vilão',
+                    audience: 'adult',
+                    status: 'published',
+                    roles: ['revisor'],
+                  },
+                ]
+              : [],
+        }),
         internalToken: token,
         requireAdminEnabled: true,
       }),
@@ -88,7 +108,7 @@ function app() {
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
-  return { call, repository, windows }
+  return { call, repository, windows, scopes }
 }
 
 describe('rotas da triagem das dúvidas', () => {
@@ -213,5 +233,76 @@ describe('rotas da triagem das dúvidas', () => {
       ).status,
     ).toBe(400)
     expect((await call('GET', '/members/admin/indicators/learning', team('user'))).status).toBe(403)
+  })
+
+  test('o professor: só as aulas, a Saúde e os indicadores dos cursos dele, e "Meus cursos"', async () => {
+    const { call, repository, scopes } = app()
+    const professor = team('professor', { 'x-auth-user-id': PROFESSOR })
+    const mineLesson = randomUUID()
+    const otherLesson = randomUUID()
+    repository.lessonList.push(
+      {
+        lessonId: mineLesson,
+        lessonTitle: 'Minha',
+        courseId: KNOWN_COURSE,
+        courseTitle: 'Vilão',
+        audience: 'adult',
+      },
+      {
+        lessonId: otherLesson,
+        lessonTitle: 'Outra',
+        courseId: randomUUID(),
+        courseTitle: 'Chave',
+        audience: 'adult',
+      },
+    )
+    for (const lessonId of [mineLesson, otherLesson])
+      repository.questionList.push({
+        lessonId,
+        messageId: randomUUID(),
+        conversationId: randomUUID(),
+        sectionTitle: 'Parte',
+        body: 'Por quê?',
+        videoSecond: 30,
+        createdAt: new Date().toISOString(),
+        answered: false,
+        groupId: null,
+      })
+    const lessons = await call('GET', '/members/admin/lesson-questions/lessons', professor)
+    expect(
+      ((await lessons.json()) as { lessons: { lessonId: string }[] }).lessons.map(
+        (l) => l.lessonId,
+      ),
+    ).toEqual([mineLesson])
+    expect(
+      (await call('GET', `/members/admin/lesson-questions/lessons/${otherLesson}`, professor))
+        .status,
+    ).toBe(403)
+    expect(
+      (
+        await call('POST', '/members/admin/lesson-question-groups', professor, {
+          lessonId: otherLesson,
+          subject: 'Fora do meu curso',
+          messageIds: [randomUUID()],
+        })
+      ).status,
+    ).toBe(403)
+    expect(
+      (await call('GET', `/members/admin/course-health/${KNOWN_COURSE}`, professor)).status,
+    ).toBe(200)
+    expect(
+      (await call('GET', `/members/admin/course-health/${randomUUID()}`, professor)).status,
+    ).toBe(403)
+    expect((await call('GET', '/members/admin/indicators/learning', professor)).status).toBe(200)
+    expect(scopes.at(-1)).toEqual([KNOWN_COURSE])
+    await call('GET', '/members/admin/indicators/learning', team('staff'))
+    expect(scopes.at(-1)).toBeNull()
+    const mine = await call('GET', '/members/admin/teaching/courses', professor)
+    expect(
+      ((await mine.json()) as { courses: { courseId: string }[] }).courses.map((c) => c.courseId),
+    ).toEqual([KNOWN_COURSE])
+    expect((await call('GET', '/members/admin/teaching/courses', team('customer'))).status).toBe(
+      403,
+    )
   })
 })

@@ -1719,6 +1719,43 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     expect(res.status).toBe(404)
   })
 
+  test('GET /auth/admin/teaching-people: só nome e papel da equipe e dos professores ativos', async () => {
+    const { app, users } = buildApp()
+    seedUser(users, {
+      firstName: 'Bia',
+      lastName: 'Prof',
+      role: 'professor',
+      email: 'bia@example.com',
+    })
+    seedUser(users, { firstName: 'Júlio', lastName: 'Prado', role: 'staff' })
+    seedUser(users, {
+      firstName: 'Fora',
+      lastName: 'Inativo',
+      role: 'professor',
+      status: 'suspended',
+    })
+    seedUser(users, { firstName: 'Cliente', lastName: 'Final', role: 'customer' })
+    const res = await app.handle(
+      new Request('http://auth.test/auth/admin/teaching-people', {
+        headers: actorHeaders('staff'),
+      }),
+    )
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as { people: { userId: string; name: string; role: string }[] }
+    expect(body.people.map((person) => [person.name, person.role])).toEqual([
+      ['Bia Prof', 'professor'],
+      ['Júlio Prado', 'staff'],
+    ])
+    // Sem e-mail nem outro dado da conta.
+    expect(JSON.stringify(body)).not.toContain('bia@example.com')
+    const professor = await app.handle(
+      new Request('http://auth.test/auth/admin/teaching-people', {
+        headers: actorHeaders('professor'),
+      }),
+    )
+    expect(professor.status).toBe(403)
+  })
+
   test('POST /auth/admin/users/batch hidrata por ids (ignora inexistentes); sem id → 401', async () => {
     const { app, users } = buildApp()
     const id1 = seedUser(users, { email: 'a@example.com' })

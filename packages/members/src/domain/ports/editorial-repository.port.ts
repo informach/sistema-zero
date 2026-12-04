@@ -20,7 +20,12 @@ export interface EditorialListResult {
 
 export interface EditorialRepository {
   /** Itens ainda na esteira e os publicados desde `publishedSince`. */
-  list(input: { publishedSince: Date; limit: number }): Promise<EditorialListResult>
+  /** `courseIds`: só os itens destes cursos (o curso ou a aula dele), filtrados antes do teto. */
+  list(input: {
+    publishedSince: Date
+    limit: number
+    courseIds?: readonly string[] | null
+  }): Promise<EditorialListResult>
   get(id: string): Promise<EditorialItemView | null>
   /**
    * Cria o item. Com `id`, a criação é idempotente: o mesmo id devolve o item que já existe (quem

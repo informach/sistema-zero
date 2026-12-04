@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { contentRoles } from '../../src/infrastructure/persistence/drizzle/editorial.schema'
 import { DrizzleLearningIndicatorsRepository } from '../../src/infrastructure/persistence/drizzle/learning-indicators.repository'
 import {
   courseRatings,
@@ -16,6 +17,7 @@ import {
   modules,
   usageTimeDays,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleTeachingCourses } from '../../src/infrastructure/persistence/drizzle/teaching-courses.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const DAY = 86_400_000
@@ -252,6 +254,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
       now,
       excludeAccountIds: [testAccount],
     })
+    expect(indicators.scope).toBe('tudo')
     expect(indicators.parentActivation).toEqual({
       newParents: 12,
       activated: 10,
@@ -295,5 +298,61 @@ describe.skipIf(!accessRightsDatabaseUrl)('Indicadores de aprendizagem no Postgr
     })
     expect(withTest.weeklyUsage.at(-1)).toMatchObject({ activeChildren: 12, minutes: 151 })
     expect(withTest.courseRatings[0]?.ratings).toBe(11)
+
+    // O professor (Lote 16): só os cursos dele, e os números da plataforma vêm vazios.
+    const mine = await repository.read({
+      from: new Date(now.getTime() - 30 * DAY),
+      to: now,
+      now,
+      excludeAccountIds: [testAccount],
+      courseIds: [courseId],
+    })
+    expect(mine.scope).toBe('meus_cursos')
+    expect(mine.courseRatings).toHaveLength(1)
+    expect(mine.biggestDrops).toHaveLength(1)
+    expect(mine.questionsAsked).toBe(2)
+    expect(mine.parentActivation).toEqual({ newParents: null, activated: null, rate: null })
+    expect(mine.weeklyUsage).toEqual([])
+    expect(mine.journeyLevels).toEqual([])
+    const elsewhere = await repository.read({
+      from: new Date(now.getTime() - 30 * DAY),
+      to: now,
+      now,
+      excludeAccountIds: [],
+      courseIds: [randomUUID()],
+    })
+    expect(elsewhere.courseRatings).toEqual([])
+    expect(elsewhere.questionTopics).toEqual([])
+    expect(elsewhere.questionsAsked).toBe(0)
+
+    // "Meus cursos": os cursos em que a pessoa é autora ou revisora.
+    await db.insert(contentRoles).values([
+      {
+        targetKind: 'course',
+        targetId: courseId,
+        userId: parents[0]!,
+        userName: 'Júlio',
+        role: 'autor',
+        assignedByUserId: randomUUID(),
+      },
+      {
+        targetKind: 'course',
+        targetId: courseId,
+        userId: parents[0]!,
+        userName: 'Júlio',
+        role: 'revisor',
+        assignedByUserId: randomUUID(),
+      },
+    ])
+    expect(await new DrizzleTeachingCourses(db).coursesOf(parents[0]!)).toEqual([
+      {
+        courseId,
+        title: 'Vilão em aliado',
+        audience: 'adult',
+        status: 'published',
+        roles: ['autor', 'revisor'],
+      },
+    ])
+    expect(await new DrizzleTeachingCourses(db).coursesOf(randomUUID())).toEqual([])
   })
 })

@@ -117,14 +117,34 @@ export class DrizzleEditorialRepository implements EditorialRepository {
     return (await this.withChecks(executor, rows))[0] ?? null
   }
 
-  async list(input: { publishedSince: Date; limit: number }): Promise<EditorialListResult> {
+  async list(input: {
+    publishedSince: Date
+    limit: number
+    courseIds?: readonly string[] | null
+  }): Promise<EditorialListResult> {
+    const courseIds = input.courseIds ?? null
+    if (courseIds !== null && courseIds.length === 0) return { items: [], capped: false }
     const rows = await this.db
       .select()
       .from(editorialItems)
       .where(
-        or(
-          ne(editorialItems.stage, 'publicado'),
-          gte(editorialItems.publishedAt, input.publishedSince),
+        and(
+          or(
+            ne(editorialItems.stage, 'publicado'),
+            gte(editorialItems.publishedAt, input.publishedSince),
+          ),
+          courseIds === null
+            ? undefined
+            : or(
+                and(
+                  eq(editorialItems.targetKind, 'course'),
+                  inArray(editorialItems.targetId, [...courseIds]),
+                ),
+                and(
+                  eq(editorialItems.targetKind, 'lesson'),
+                  inArray(editorialItems.targetParentId, [...courseIds]),
+                ),
+              ),
         ),
       )
       .orderBy(desc(editorialItems.updatedAt), asc(editorialItems.id))

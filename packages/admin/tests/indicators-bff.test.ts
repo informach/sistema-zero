@@ -31,6 +31,7 @@ const window = {
 }
 const indicators = {
   window: { from: '2026-11-04T03:00:00.000Z', to: '2026-12-04T03:00:00.000Z' },
+  scope: 'tudo',
   parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
   weeklyUsage: [{ weekStart: '2026-11-30', activeChildren: 10, minutes: 100 }],
   journeyLevels: [],
@@ -138,5 +139,19 @@ describe('indicadores de aprendizagem no BFF', () => {
       body: { ...indicators, porPessoa: [] },
     })
     expect((await getLearningIndicators(window)).status).toBe(502)
+  })
+
+  test('professor: só os ids das contas de teste, pela rota estreita', async () => {
+    const { teachingTestAccountIds } = await import('../src/server/learning-indicators')
+    routes['/payments/admin/metrics-exclusions/account-ids'] = () => ({
+      status: 200,
+      body: { accountUserIds: [TEST_ACCOUNT] },
+    })
+    expect(await teachingTestAccountIds()).toEqual({ ids: [TEST_ACCOUNT] })
+    routes['/payments/admin/metrics-exclusions/account-ids'] = () => ({
+      status: 403,
+      body: { error: {} },
+    })
+    expect('error' in (await teachingTestAccountIds())).toBe(true)
   })
 })

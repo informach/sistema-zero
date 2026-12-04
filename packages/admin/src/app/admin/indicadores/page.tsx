@@ -16,5 +16,8 @@ export default async function IndicadoresPage({
   if (!session) redirect('/login')
   if (!canAccessSection(session.role, '/admin/indicadores')) redirect('/login')
   const { aba } = await searchParams
+  // O professor (Lote 16) vê só a Aprendizagem dos cursos dele.
+  if (session.role === 'professor')
+    return <IndicadoresClient initialTab="aprendizagem" tabs={['aprendizagem']} />
   return <IndicadoresClient initialTab={indicatorTab(aba)} />
 }

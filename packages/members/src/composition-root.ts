@@ -1612,6 +1612,7 @@ export async function createApplication(env: Env): Promise<Application> {
     editorial: {
       editorial,
       tracks: new EditorialTrackService(new DrizzleEditorialTrackRepository(db), clock),
+      scope: new TeachingScope(new DrizzleTeachingCourses(db)),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -1623,6 +1624,7 @@ export async function createApplication(env: Env): Promise<Application> {
         editorial,
         { clock, logger },
       ),
+      scope: new TeachingScope(new DrizzleTeachingCourses(db)),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -2222,6 +2224,7 @@ import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
 import { LearningIndicatorsService } from './application/editorial/learning-indicators.service'
 import { LessonQuestionService } from './application/editorial/lesson-question.service'
+import { TeachingScope } from './application/editorial/teaching-scope'
 import { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { ResolveLearnerExecutionService } from './application/learning/resolve-learner-execution.service'
 import { ResolveLearningDeliveryActorService } from './application/learning/resolve-learning-delivery-actor.service'
@@ -2254,6 +2257,7 @@ import { DrizzleLearningSectionFactsReader } from './infrastructure/persistence/
 import { DrizzleLearningSectionProgressRepository } from './infrastructure/persistence/drizzle/learning-section-progress.repository'
 import { DrizzleLessonQuestionRepository } from './infrastructure/persistence/drizzle/lesson-question.repository'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
+import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
 import { createLearningCourseExecution } from './learning-course-execution.composition'

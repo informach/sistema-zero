@@ -51,6 +51,7 @@ const report = {
 
 const learning = {
   window: { from: '2026-11-04T03:00:00.000Z', to: '2026-12-04T03:00:00.000Z' },
+  scope: 'tudo',
   parentActivation: { newParents: 20, activated: 10, rate: 0.5 },
   weeklyUsage: [
     { weekStart: '2026-11-23', activeChildren: null, minutes: null },
@@ -169,11 +170,14 @@ function stubFetch(overrides: Record<string, { status: number; body: unknown }> 
   return calls
 }
 
-async function montar(initialTab: 'negocio' | 'aprendizagem' | 'operacao') {
+async function montar(
+  initialTab: 'negocio' | 'aprendizagem' | 'operacao',
+  tabs?: ('negocio' | 'aprendizagem' | 'operacao')[],
+) {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
-  await act(async () => root.render(<IndicadoresClient initialTab={initialTab} />))
+  await act(async () => root.render(<IndicadoresClient initialTab={initialTab} tabs={tabs} />))
   for (let i = 0; i < 4; i += 1)
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 0))
@@ -271,6 +275,33 @@ describe('Indicadores', () => {
     const content = text(container)
     expect(content).toContain('os indicadores de aprendizagem')
     expect(content).not.toContain('Os pais começam')
+    await act(async () => root.unmount())
+  })
+
+  test('o professor: só a aba Aprendizagem, com os números dos cursos dele', async () => {
+    stubFetch({
+      '/api/admin/indicators/learning': {
+        status: 200,
+        body: {
+          ...learning,
+          scope: 'meus_cursos',
+          parentActivation: { newParents: null, activated: null, rate: null },
+          weeklyUsage: [],
+          journeyLevels: [],
+          activitySteps: [],
+        },
+      },
+    })
+    const { container, root } = await montar('aprendizagem', ['aprendizagem'])
+    const content = text(container)
+    expect([...container.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent)).toEqual([
+      'Aprendizagem',
+    ])
+    expect(content).toContain('Só os cursos em que você é autor ou revisor.')
+    expect(content).not.toContain('Os pais começam em até 7 dias?')
+    expect(content).not.toContain('As crianças estão usando a plataforma?')
+    expect(content).toContain('Em que aula os alunos param?')
+    expect(content).toContain('Por que repete')
     await act(async () => root.unmount())
   })
 })

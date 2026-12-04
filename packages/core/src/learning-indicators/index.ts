@@ -15,6 +15,12 @@ export const learningIndicatorsSchema = z
   .object({
     window: z.object({ from: z.string().datetime(), to: z.string().datetime() }).strict(),
     /**
+     * `tudo` para a equipe; `meus_cursos` para o professor (Lote 16): só notas, quedas e dúvidas
+     * dos cursos dele, e os números da plataforma inteira vêm vazios.
+     */
+    // Com padrão: resposta de um Members anterior ao Lote 16 (sem o campo) segue no contrato.
+    scope: z.enum(['tudo', 'meus_cursos']).default('tudo'),
+    /**
      * Adultos cujo primeiro acesso a um curso da Família começou no período (e já teve os 7 dias
      * para começar) e que abriram ou concluíram uma aula de curso da Família em até 7 dias. O uso
      * só da criança não conta. A taxa aparece com 10 pais novos ou mais, mesmo que menos de 10

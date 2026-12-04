@@ -1373,6 +1373,18 @@ const config: GatewayConfigInput = {
       transforms: authInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Só os nomes de quem trabalha no conteúdo (equipe e professores), sem dados da conta: o
+    // admin escolhe autor e revisor por aqui (melhoria do admin, Lote 16).
+    {
+      id: 'auth-admin-teaching-people',
+      methods: ['GET'],
+      pathPattern: '/auth/admin/teaching-people',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
     // Criação pelo painel (fluxo CONVITE: senha aleatória + e-mail de definição).
     // Mesmo path literal do list — o matcher distingue pelo MÉTODO. Escrita →
     // superadmin/admin (o auth ainda barra admin criando admin/superadmin).

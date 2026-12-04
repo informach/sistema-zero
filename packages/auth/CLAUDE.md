@@ -831,8 +831,10 @@ src/
    (+ `phone`/`signupSource` opcionais). `JWT_ALG` = HS256 (segredo, default) ou
    RS256 (chave privada + JWKS público). O `verifyAccessToken` PINA o `alg` e valida
    `iss`/`aud`. JWKS só tem chaves em RS256.
-5. **Papéis/Status:** `user_role` = superadmin/admin/staff/customer (default no
-   cadastro: `customer`); `user_status` = active/pending/suspended/blocked (default:
+5. **Papéis/Status:** `user_role` = superadmin/admin/staff/professor/customer (default no
+   cadastro: `customer`; `professor` entrou na migration 0052, melhoria do admin Lote 16: quem faz o
+   conteúdo, fora de `TEAM_ROLES`, sem acesso às rotas de contas; `GET /auth/admin/teaching-people`
+   devolve só nome e papel da equipe e dos professores ativos); `user_status` = active/pending/suspended/blocked (default:
    `active`; só `active` autentica/renova). `pending` reservado p/ verificação de
    e-mail (futuro).
 6. **HTTP:** corpo validado por **TypeBox** (`t`, como o payments); erros de domínio

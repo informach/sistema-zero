@@ -250,4 +250,30 @@ describe('loadCaixa', () => {
     })
     expect(caixa.sources.find((source) => source.id === 'duvidas')?.state).toBe('ok')
   })
+
+  test('o professor: só as dúvidas das aulas, sem as outras filas nem a configuração da equipe', async () => {
+    routes['/members/admin/lesson-questions/lessons'] = () => ({
+      status: 200,
+      body: {
+        lessons: [
+          {
+            lessonId: '55555555-5555-4555-8555-555555555555',
+            lessonTitle: 'O laço de repetição',
+            courseId: '66666666-6666-4666-8666-666666666666',
+            courseTitle: 'Vilão em aliado',
+            audience: 'adult',
+            total: 5,
+            open: 3,
+            oldestOpenAt: AT,
+          },
+        ],
+      },
+    })
+    const caixa = await loadCaixa({ ...request(false), teachingOnly: true })
+    expect(calls.map((call) => call.path)).toEqual(['/members/admin/lesson-questions/lessons'])
+    expect(caixa.queues.map((queue) => queue.key)).toEqual(['duvidas'])
+    expect(caixa.items).toHaveLength(1)
+    expect(caixa.teamConfigPartial).toBe(false)
+    expect(caixa.help).toBeNull()
+  })
 })

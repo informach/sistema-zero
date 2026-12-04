@@ -102,9 +102,22 @@ export class DrizzleLessonQuestionRepository implements LessonQuestionRepository
     }))
   }
 
-  lessons(input: { since: Date; audience: 'kids' | 'adult' | null }) {
+  async lessons(input: {
+    since: Date
+    audience: 'kids' | 'adult' | null
+    courseIds?: readonly string[] | null
+  }) {
+    const courseIds = input.courseIds ?? null
+    if (courseIds !== null && courseIds.length === 0) return []
+    const onlyCourses =
+      courseIds === null
+        ? sql``
+        : sql`and c.course_id in (${sql.join(
+            courseIds.map((id) => sql`${id}::uuid`),
+            sql`, `,
+          )})`
     return this.aggregate(
-      sql`${questionWhere(null, input.since)} ${input.audience ? sql`and c.audience = ${input.audience}` : sql``}`,
+      sql`${questionWhere(null, input.since)} ${input.audience ? sql`and c.audience = ${input.audience}` : sql``} ${onlyCourses}`,
     )
   }
 

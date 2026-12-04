@@ -30,13 +30,29 @@ export class InMemoryEditorialRepository implements EditorialRepository {
     return structuredClone(item)
   }
 
-  async list(input: { publishedSince: Date; limit: number }): Promise<EditorialListResult> {
+  async list(input: {
+    publishedSince: Date
+    limit: number
+    courseIds?: readonly string[] | null
+  }): Promise<EditorialListResult> {
+    const courseIds = input.courseIds ?? null
+    const courseOf = (item: (typeof this.items)[number]) =>
+      item.target?.kind === 'course'
+        ? item.target.id
+        : item.target?.kind === 'lesson'
+          ? item.target.parentId
+          : null
     const visible = this.items
       .filter(
         (item) =>
           item.stage !== 'publicado' ||
           (item.publishedAt !== null && new Date(item.publishedAt) >= input.publishedSince),
       )
+      .filter((item) => {
+        if (courseIds === null) return true
+        const course = courseOf(item)
+        return course !== null && courseIds.includes(course)
+      })
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     return {
       items: visible.slice(0, input.limit).map((item) => this.clone(item)),

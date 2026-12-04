@@ -162,7 +162,14 @@ function Loading({
  * lê o Payments e o funil; Aprendizagem lê o Members com o piso de 10 pessoas; Operação junta as
  * filas da Caixa e o custo de IA por família. Contas de teste ficam fora de tudo.
  */
-export function IndicadoresClient({ initialTab }: { initialTab: IndicatorTab }) {
+export function IndicadoresClient({
+  initialTab,
+  tabs = INDICATOR_TABS.map((tab) => tab.key),
+}: {
+  initialTab: IndicatorTab
+  /** As abas que a pessoa abre (o professor, Lote 16, só a Aprendizagem). */
+  tabs?: readonly IndicatorTab[]
+}) {
   const [tab, setTab] = useState<IndicatorTab>(initialTab)
   const [days, setDays] = useState<number>(30)
   const query = periodQuery(days)
@@ -183,7 +190,7 @@ export function IndicadoresClient({ initialTab }: { initialTab: IndicatorTab }) 
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="Partes dos indicadores" className="flex flex-wrap gap-2">
-          {INDICATOR_TABS.map((item) => (
+          {INDICATOR_TABS.filter((item) => tabs.includes(item.key)).map((item) => (
             <Button
               key={item.key}
               role="tab"
@@ -489,11 +496,34 @@ function LearningTab({ query }: { query: string }) {
   const data = learning.data
   const activation = activationState(data.parentActivation)
   const levels = orderedJourneyLevels(data.journeyLevels)
+  // O professor (Lote 16) lê só o que é dos cursos dele: os números da plataforma não aparecem.
+  const platformWide = data.scope === 'tudo'
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa.
+        {platformWide
+          ? 'Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa.'
+          : 'Só os cursos em que você é autor ou revisor. Grupos com menos de 10 pessoas não aparecem, e nada aqui é listado por pessoa. Contas de teste marcadas só pelo e-mail podem entrar nestes números.'}
       </p>
+      {platformWide ? (
+        <PlatformLearning data={data} activation={activation} levels={levels} />
+      ) : null}
+      <CourseLearning data={data} />
+    </div>
+  )
+}
+
+function PlatformLearning({
+  data,
+  activation,
+  levels,
+}: {
+  data: LearningIndicators
+  activation: ReturnType<typeof activationState>
+  levels: ReturnType<typeof orderedJourneyLevels>
+}) {
+  return (
+    <>
       <IndicatorCard
         question="Os pais começam em até 7 dias?"
         answer={
@@ -600,6 +630,13 @@ function LearningTab({ query }: { query: string }) {
           </Table>
         )}
       </IndicatorCard>
+    </>
+  )
+}
+
+function CourseLearning({ data }: { data: LearningIndicators }) {
+  return (
+    <>
       <IndicatorCard
         question="Que nota as famílias dão aos cursos?"
         answer="A nota média de cada curso com pelo menos 10 avaliações, das menores para as maiores."
@@ -697,7 +734,7 @@ function LearningTab({ query }: { query: string }) {
           </Table>
         )}
       </IndicatorCard>
-    </div>
+    </>
   )
 }
 

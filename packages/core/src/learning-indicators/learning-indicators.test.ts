@@ -3,6 +3,7 @@ import { indicatorCount, LEARNING_INDICATORS_FLOOR, learningIndicatorsSchema } f
 
 const base = {
   window: { from: '2026-11-04T03:00:00.000Z', to: '2026-12-04T03:00:00.000Z' },
+  scope: 'tudo',
   parentActivation: { newParents: null, activated: null, rate: null },
   weeklyUsage: [{ weekStart: '2026-11-30', activeChildren: null, minutes: null }],
   journeyLevels: [],

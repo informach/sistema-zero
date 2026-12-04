@@ -235,4 +235,68 @@ describe.skipIf(!accessRightsDatabaseUrl)('Publicação no PostgreSQL real', () 
     })
     await drafts.publish(lessonId, helena.userId, draft.revision, operationId, [])
   })
+
+  test('a lista só dos cursos do professor filtra na consulta, antes do teto (Lote 16)', async () => {
+    const mine = randomUUID()
+    const other = randomUUID()
+    const base = {
+      audience: 'adult' as const,
+      author: helena,
+      reviewer: julio,
+      dueOn: null,
+      origin: null,
+      notes: null,
+    }
+    const course = await repository.create(
+      {
+        ...base,
+        kind: 'curso',
+        title: 'Do meu curso',
+        target: { kind: 'course', id: mine, parentId: null },
+      },
+      helena,
+      now,
+    )
+    const lesson = await repository.create(
+      {
+        ...base,
+        kind: 'aula',
+        title: 'Aula do meu curso',
+        target: { kind: 'lesson', id: randomUUID(), parentId: mine },
+      },
+      helena,
+      now,
+    )
+    await repository.create(
+      {
+        ...base,
+        kind: 'curso',
+        title: 'De outro curso',
+        target: { kind: 'course', id: other, parentId: null },
+      },
+      helena,
+      now,
+    )
+    const scoped = await repository.list({
+      publishedSince: new Date(now.getTime() - 30 * 86_400_000),
+      limit: 1,
+      courseIds: [mine],
+    })
+    // Com teto 1, o item que aparece é do curso dele (o de outro curso não ocupa a vaga).
+    expect(scoped.items.map((item) => item.id)).toHaveLength(1)
+    expect([course.id, lesson.id]).toContain(scoped.items[0]?.id)
+    expect(scoped.capped).toBe(true)
+    const all = await repository.list({
+      publishedSince: new Date(now.getTime() - 30 * 86_400_000),
+      limit: 500,
+      courseIds: [mine],
+    })
+    expect(all.items.map((item) => item.title).sort()).toEqual([
+      'Aula do meu curso',
+      'Do meu curso',
+    ])
+    expect(
+      (await repository.list({ publishedSince: now, limit: 500, courseIds: [] })).items,
+    ).toEqual([])
+  })
 })

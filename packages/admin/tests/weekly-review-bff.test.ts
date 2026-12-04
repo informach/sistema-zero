@@ -132,6 +132,7 @@ const stats = {
 }
 const learning = {
   window: { from: '2026-11-30T03:00:00.000Z', to: '2026-12-04T12:00:00.000Z' },
+  scope: 'tudo',
   parentActivation: { newParents: 20, activated: 12, rate: 0.6 },
   weeklyUsage: [{ weekStart: WEEK, activeChildren: 12, minutes: 340 }],
   journeyLevels: [],

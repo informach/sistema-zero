@@ -51,9 +51,15 @@ export class InMemoryLessonQuestionRepository implements LessonQuestionRepositor
     }
   }
 
-  async lessons(input: { since: Date; audience: 'kids' | 'adult' | null }) {
+  async lessons(input: {
+    since: Date
+    audience: 'kids' | 'adult' | null
+    courseIds?: readonly string[] | null
+  }) {
+    const courseIds = input.courseIds ?? null
     return this.lessonList
       .filter((lesson) => !input.audience || lesson.audience === input.audience)
+      .filter((lesson) => courseIds === null || courseIds.includes(lesson.courseId))
       .map((lesson) => this.counted(lesson))
       .filter((lesson) => lesson.total > 0)
   }

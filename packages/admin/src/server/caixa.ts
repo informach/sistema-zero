@@ -43,6 +43,11 @@ export interface CaixaRequest {
    * os números.
    */
   countOnly?: boolean
+  /**
+   * O professor (melhoria do admin, Lote 16): só as dúvidas das aulas (o Members devolve as dos
+   * cursos dele), sem as outras filas e sem a configuração da equipe, que ele não lê.
+   */
+  teachingOnly?: boolean
 }
 
 export type { CaixaResponse }
@@ -391,6 +396,25 @@ async function helpSummary(): Promise<CaixaResponse['help']> {
  * é lida para a administração (o gateway e o Helpdesk conferem de novo).
  */
 export async function loadCaixa(request: CaixaRequest): Promise<CaixaResponse> {
+  if (request.teachingOnly) {
+    const sources = [
+      await source('duvidas', 'Dúvidas das aulas', 'duvidas', () => lessonQuestions(request)),
+    ]
+    // Prazo padrão de cada fila (a configuração da equipe não é lida pelo professor).
+    const view = buildCaixa({
+      sources,
+      queues: withDefaultQueues([]),
+      absences: [],
+      assignments: [],
+      now: request.now,
+    })
+    return {
+      ...view,
+      queues: view.queues.filter((queue) => queue.key === 'duvidas'),
+      help: null,
+      teamConfigPartial: false,
+    }
+  }
   const sourceWork: Promise<CaixaSourceResult>[] = [
     source('estudio', 'Projetos do Estúdio', 'projetos', () => studioSubmissions(request)),
     source('maestrias', 'Maestrias', 'projetos', () => masteries(request)),

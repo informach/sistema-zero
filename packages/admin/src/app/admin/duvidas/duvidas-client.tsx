@@ -42,7 +42,14 @@ function day(iso: string): string {
  * explicação coletiva, corrigir a aula ou sem mudança. A resposta a cada pessoa continua em
  * Recados; aqui não há resposta individual.
  */
-export function DuvidasClient({ initialLessonId }: { initialLessonId: string | null }) {
+export function DuvidasClient({
+  initialLessonId,
+  teaching = false,
+}: {
+  initialLessonId: string | null
+  /** O professor (Lote 16): sem as abas da Caixa e sem Recados, que são da equipe. */
+  teaching?: boolean
+}) {
   const [publico, setPublico] = useState<Publico>('tudo')
   const [lessons, setLessons] = useState<Load<LessonQuestionLesson[]>>({ state: 'loading' })
   const [lessonsTick, setLessonsTick] = useState(0)
@@ -69,7 +76,7 @@ export function DuvidasClient({ initialLessonId }: { initialLessonId: string | n
         title="Dúvidas das aulas"
         description="Junte as perguntas parecidas de cada aula pelo minuto do vídeo e pelo assunto, e decida: explicação coletiva, corrigir a aula ou sem mudança. A resposta a cada pessoa continua em Recados."
       />
-      <CaixaTabs />
+      {teaching ? null : <CaixaTabs />}
       <Field label="Público" htmlFor="duvidas-publico">
         <Select
           id="duvidas-publico"
@@ -121,6 +128,7 @@ export function DuvidasClient({ initialLessonId }: { initialLessonId: string | n
         </section>
         {lessonId ? (
           <LessonPanel
+            teaching={teaching}
             key={lessonId}
             lessonId={lessonId}
             onChanged={() => setLessonsTick((v) => v + 1)}
@@ -136,7 +144,15 @@ export function DuvidasClient({ initialLessonId }: { initialLessonId: string | n
   )
 }
 
-function LessonPanel({ lessonId, onChanged }: { lessonId: string; onChanged: () => void }) {
+function LessonPanel({
+  lessonId,
+  onChanged,
+  teaching = false,
+}: {
+  lessonId: string
+  onChanged: () => void
+  teaching?: boolean
+}) {
   const [load, setLoad] = useState<Load<LessonQuestionDetail>>({ state: 'loading' })
   const [tick, setTick] = useState(0)
   const [selected, setSelected] = useState<string[]>([])
@@ -250,12 +266,14 @@ function LessonPanel({ lessonId, onChanged }: { lessonId: string; onChanged: () 
                       ) : null}
                     </p>
                     <p className="whitespace-pre-wrap">{question.body}</p>
-                    <Link
-                      href={`/admin/professor/recados?abrir=${encodeURIComponent(question.conversationId)}`}
-                      className="text-xs text-primary underline"
-                    >
-                      Responder em Recados
-                    </Link>
+                    {teaching ? null : (
+                      <Link
+                        href={`/admin/professor/recados?abrir=${encodeURIComponent(question.conversationId)}`}
+                        className="text-xs text-primary underline"
+                      >
+                        Responder em Recados
+                      </Link>
+                    )}
                   </div>
                 </li>
               )

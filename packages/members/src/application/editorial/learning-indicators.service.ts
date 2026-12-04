@@ -12,6 +12,8 @@ export interface LearningIndicatorsReader {
     to: Date
     now: Date
     excludeAccountIds: readonly string[]
+    /** `null` = todos os cursos; uma lista = só estes (o professor, Lote 16). */
+    courseIds: readonly string[] | null
   }): Promise<LearningIndicators>
 }
 
@@ -25,11 +27,14 @@ export class LearningIndicatorsService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  read(input: {
-    from?: string
-    to?: string
-    excludeAccountIds?: string
-  }): Promise<LearningIndicators> {
+  read(
+    input: {
+      from?: string
+      to?: string
+      excludeAccountIds?: string
+    },
+    courseIds: readonly string[] | null = null,
+  ): Promise<LearningIndicators> {
     const now = this.clock()
     const to = input.to ? new Date(input.to) : now
     const from = input.from ? new Date(input.from) : new Date(to.getTime() - 30 * 86_400_000)
@@ -49,6 +54,6 @@ export class LearningIndicatorsService {
       throw new ValidationError('Contas de teste demais na leitura.')
     if (excludeAccountIds.some((id) => !UUID.test(id)))
       throw new ValidationError('A lista de contas de teste não está certa.')
-    return this.reader.read({ from, to, now, excludeAccountIds })
+    return this.reader.read({ from, to, now, excludeAccountIds, courseIds })
   }
 }

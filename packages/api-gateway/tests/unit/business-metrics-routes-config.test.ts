@@ -15,6 +15,8 @@ test('contas de teste: a equipe lê, a administração marca e desmarca, com aud
     ['POST', '/payments/admin/metrics-exclusions', ADMIN],
     ['DELETE', `/payments/admin/metrics-exclusions/${ID}`, ADMIN],
     ['GET', '/payments/admin/stats/business', TEAM],
+    // Só os ids (Lote 16): a leitura de aprendizagem do professor.
+    ['GET', '/payments/admin/metrics-exclusions/account-ids', [...TEAM, 'professor']],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect([method, path, route?.id.startsWith('payments-business-')]).toEqual([method, path, true])
