@@ -27,25 +27,28 @@ describe('materiais na sessão do responsável', () => {
       session: { audience: 'kids' },
       media,
       members: {
-        resolveAttachment: async () => ({
-          status: 200,
-          body: {
-            label: 'Material',
-            sizeBytes: null,
-            readReceipt: {
-              authority: {
-                actor: { userId: user.id, sessionId: user.kids.sessionId },
-                subject: { kind: 'adult_account', accountId: user.id },
-                sessionKind: 'parent',
-                jwtExpiresAt: user.sessionExpiresAt,
+        resolveAttachment: async () => {
+          const checkedAt = Date.now()
+          return {
+            status: 200,
+            body: {
+              label: 'Material',
+              sizeBytes: null,
+              readReceipt: {
+                authority: {
+                  actor: { userId: user.id, sessionId: user.kids.sessionId },
+                  subject: { kind: 'adult_account', accountId: user.id },
+                  sessionKind: 'parent',
+                  jwtExpiresAt: user.sessionExpiresAt,
+                },
+                checkedAt: new Date(checkedAt).toISOString(),
+                validUntil: new Date(checkedAt + 2000).toISOString(),
               },
-              checkedAt: new Date().toISOString(),
-              validUntil: new Date(Date.now() + 2000).toISOString(),
+              storageRef: 'https://files.example/material.zip',
+              fileType: 'application/zip',
             },
-            storageRef: 'https://files.example/material.zip',
-            fileType: 'application/zip',
-          },
-        }),
+          }
+        },
       },
     } as never)
     const response = await routes.attachmentDownload.GET(
