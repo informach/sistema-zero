@@ -24,7 +24,7 @@ import {
 } from './pause-return-window'
 import { planOperations } from './plan'
 import { readOrderSnapshot } from './snapshot'
-import { familyOrderStateFingerprint, type OrderDetail, readFamilyOrderDetails } from './store'
+import { captureFamilyOrderState, type OrderDetail, readFamilyOrderDetails } from './store'
 
 export interface PauseFundingSource {
   read(
@@ -83,7 +83,7 @@ export function createPaidFamilyBasePresence(
               window.assertCurrent()
             }
             await beforeSql()
-            const fingerprint = await familyOrderStateFingerprint(tx, request.familyId)
+            const fingerprint = await captureFamilyOrderState(tx, request.familyId)
             const details: OrderDetail[] = []
             let after: string | null = null
             for (;;) {
@@ -173,6 +173,10 @@ export function createPaidFamilyBasePresence(
             for (const exit of captured.exits) {
               const parsed = FamilyEarlyExitLineSchema.array().safeParse(exit.lines)
               if (!parsed.success) throw new FamilyPauseReturnUnavailableError()
+              if (exit.state === 'not_active') {
+                if (parsed.data.length) throw new FamilyPauseReturnUnavailableError()
+                continue // Nada foi encerrado: a data do pedido não é prova de corte da base.
+              }
               const direct = exit.orderId === detail.order.id && exit.componentId === component.id
               const line = parsed.data.find(
                 (item) =>
@@ -191,11 +195,7 @@ export function createPaidFamilyBasePresence(
                     operation.receipt?.status === 'completed' &&
                     operation.receipt.source.id === line.sourceId,
                 )
-              if (
-                !Number.isFinite(end) ||
-                exit.state === 'requested' ||
-                (exit.state !== 'not_active' && !proven)
-              ) {
+              if (!Number.isFinite(end) || exit.state === 'requested' || !proven) {
                 exitUncertain = true
                 continue
               }
@@ -507,7 +507,7 @@ export function createPaidFamilyBasePresence(
               window.assertCurrent()
             }
             await beforeSql()
-            if ((await familyOrderStateFingerprint(tx, request.familyId)) !== captured.fingerprint)
+            if ((await captureFamilyOrderState(tx, request.familyId)) !== captured.fingerprint)
               throw new FamilyPauseReturnUnavailableError()
             if (
               JSON.stringify(await readExits(tx, request.familyId, beforeSql)) !==

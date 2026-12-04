@@ -350,6 +350,14 @@ integral, sem transformar bolsa em compra ou criar PAID fictício. Lista truncad
 prova ausência; versão antiga, estorno incerto ou fonte indisponível devem adiar o lembrete.
 
 
+FAM24 integrada de156f13f3c comoab590661a, sem DDL. A coordenação unificou o export do witness
+com a cerca36, preservando uma única fonte de versões. Novo RED SQL da revisão: saída retornada
+`not_active` era lida como encerramento só pela data. Agora essa resposta sem linhas é ignorada
+como prova de corte, e contradição vai para indisponibilidade. Provas repetidas pela coordenação:
+PG12/33, contratos/HTTP/worker29/163, sem falhas; incluem Gateway/Funnel/Payments TCP e bancos
+reais, dono financeiro distinto do cliente da borda. Auth/Members/Messaging/Efí são limites
+explícitos dessa prova. A nova prova SQL entrou nas duas listas canônicas de CI.
+
 ## FAM-25 — um calendário para base e extras do mesmo pedido
 
 A entrega remota cf6ebea4c (primeiro mês por crédito integral) foi preservada no merge dd91a44f4.

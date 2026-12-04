@@ -433,6 +433,35 @@ describe.skipIf(!url)('FAM24 presença: Funnel e Payments em PG real, sem Efí/A
     expect(response.hasFundedBase).toBe(false)
     expect(response.validUntil).toBe(startsAt)
   })
+
+  test('resposta not_active da saída não prova encerramento de outra base financiada', async () => {
+    const f = await paused(),
+      annual = await order([ANNUAL_PLAN], f.request.familyId)
+    await finance(annual)
+    const detail = await store.detail(annual.orderId),
+      operation = detail?.operations[0]
+    if (!operation) throw new Error('Operação ausente.')
+    expect((await reader().read(f.request)).hasFundedBase).toBe(true)
+    const exits = createEarlyExitStore(db),
+      operationId = randomUUID()
+    await exits.begin({
+      operationId,
+      familyId: f.request.familyId,
+      orderId: annual.orderId,
+      componentId: operation.componentId,
+      actorId: 'disposable-admin',
+      reason: 'Fixture de nada vigente antes da entrega.',
+      endsAt: paidAt,
+      now: paidAt,
+    })
+    await exits.settle(
+      operationId,
+      { state: 'not_active', note: 'Fonte ainda não entregue.', lines: [] },
+      paidAt,
+    )
+    expect((await reader().read(f.request)).hasFundedBase).toBe(true)
+  })
+
   test('saída antecipada confirmada encerra base ainda PAID; período original financiado não é retorno', async () => {
     const f = await paused(),
       annual = await order([ANNUAL_PLAN], f.request.familyId)

@@ -202,11 +202,7 @@ async function load(
 }
 
 /** Mesmas projeções literais, também disponíveis à leitura privada qualificada. */
-export {
-  familyState as familyOrderStateFingerprint,
-  load as readFamilyOrderDetail,
-  loadMany as readFamilyOrderDetails,
-}
+export { load as readFamilyOrderDetail, loadMany as readFamilyOrderDetails }
 
 /**
  * Persistência do pedido familiar (P1-05). O snapshot é gravado uma vez e nada o atualiza. Toda
