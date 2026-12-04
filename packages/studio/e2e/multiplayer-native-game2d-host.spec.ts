@@ -138,3 +138,76 @@ test('one hundred native restarts revoke old references and keep the renderer us
   }, engine)
   expect(result).toEqual({ revoked: 200, pixel: [0, 255, 0, 255], canvases: 1 })
 })
+
+test('native camera preserves local intent and a retired sprite stops painting immediately', async ({
+  page,
+}) => {
+  await page.setContent('<canvas width="320" height="240" aria-label="Jogo de teste"></canvas>')
+  const result = await page.evaluate((source) => {
+    const target = window as unknown as {
+      SZGame2D: GameTwoDRuntimeApi
+      __SZ_MULTIPLAYER_ENGINE_BOOTSTRAP?: { registerGame2d(port: GameTwoDNativePresentation): void }
+    }
+    let port: GameTwoDNativePresentation | undefined
+    Object.defineProperty(target, '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP', {
+      configurable: true,
+      value: {
+        registerGame2d(value: GameTwoDNativePresentation) {
+          port = value
+        },
+      },
+    })
+    const script = document.createElement('script')
+    script.textContent = source
+    document.head.append(script)
+    script.remove()
+    delete target.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP
+    if (!port) throw new Error('Native presentation was not registered')
+    const api = target.SZGame2D
+    const canvas = document.querySelector('canvas')
+    const context = canvas?.getContext('2d')
+    if (!canvas || !context) throw new Error('Native canvas is missing')
+    const sprite = api.createSprite({ color: '#ff0000' })
+    const binding = port.bind(sprite)
+    binding.apply({ x: 200, y: 100, w: 20, h: 20, angle: 0 })
+    api.setCamera(2, 3)
+    const stop = port.follow(binding)
+    api.setCamera(7, 8)
+    api.drawSprite(context, sprite)
+    const center = [...context.getImageData(160, 120, 1, 1).data]
+    const oldPosition = [...context.getImageData(210, 110, 1, 1).data]
+    const following = [api.cameraX(), api.cameraY()]
+    stop()
+    const restored = [api.cameraX(), api.cameraY()]
+    port.follow(binding)
+    binding.retire()
+    sprite.opacity = 1
+    context.clearRect(0, 0, canvas.width, canvas.height)
+    api.drawSprite(context, sprite)
+    const afterRetirement = [...context.getImageData(203, 102, 1, 1).data]
+    const replacement = port.bind(sprite)
+    replacement.apply({ x: 220, y: 130, w: 20, h: 20, angle: 0 })
+    binding.retire()
+    api.drawSprite(context, sprite)
+    const rebound = [...context.getImageData(223, 132, 1, 1).data]
+    port.dispose()
+    return {
+      center,
+      oldPosition,
+      following,
+      restored,
+      afterRetirement,
+      rebound,
+      canvases: document.querySelectorAll('canvas').length,
+    }
+  }, engine)
+  expect(result).toEqual({
+    center: [255, 0, 0, 255],
+    oldPosition: [0, 0, 0, 0],
+    following: [50, -10],
+    restored: [7, 8],
+    afterRetirement: [0, 0, 0, 0],
+    rebound: [255, 0, 0, 255],
+    canvases: 1,
+  })
+})
