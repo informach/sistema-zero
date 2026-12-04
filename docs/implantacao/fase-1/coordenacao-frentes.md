@@ -2207,3 +2207,27 @@ correspondência curricular, as equivalências e a conversão qualificada dos fa
 entrada sem filho, telas, endereços e DNS, comunicação e retirada do app antigo continuam com a
 frente Família. Arquivos de Minha família e da Conta são combinados aqui antes de cada lote que
 os toca. Sem produção, cobrança, mensagem real ou consulta a dado de cliente.
+
+### Conferência da coordenação — passagem ao Kids (04/12/2026)
+
+A coordenação verifica a entrega Família 1.7 incorporada em `b32ab9432`. Reserva limitada:
+`member-shell/src/routes/study-access.ts`, sua prova `tests/kids-study-bff.test.ts`,
+`community-kids/src/components/kids/student-entry.tsx` e `community-kids/tests/study-entry.test.tsx`.
+A sessão parental antiga do próprio Kids permanecia aberta na tela da criança depois de o
+Família encerrar sua sessão regular; a revogação do Kids só ocorria em `studyEnter`.
+
+Três REDs reproduziram cookie parental preservado e resposta 200 inclusive quando o Auth
+recusava logout ou ficava indisponível. `studyPrepare` passou a conferir a sessão e encerrar
+somente a parental local, com confirmação antes de preparar a entrada. Preserva aparelho,
+sessão infantil e outros dispositivos; a UI avisa as outras abas do Kids após confirmação.
+A regressão de `studyEnter` conserva o caso de um novo login parental entre preparar e entrar.
+A prova BFF dirigida passou com 23 testes/119 verificações. Fonte Auth foi dublê controlado;
+isso não é aceite publicado nem comprovação da integração real entre os dois aplicativos.
+A UI passou em 13/45; rota Família em 9/34 e botão em 4/15. Duas regressões existentes do
+logout Auth passaram no PostgreSQL real (2/5), em banco por GUID já removido. Qualificam a
+primitiva de revogação; não são uma prova composta de login humano ou BFF ligado ao SQL.
+
+Nova atualização incorporada por fast-forward `5839b972d`: boas-vindas Família 1.8a, curso para
+pais e reserva da frente Jornada/Escola. Foi preservada; somente o arquivo de coordenação
+coincidia com a nota local, reaplicada depois do avanço. Esta correção não implementa a Jornada
+única nem altera login, currículo, licenças, ordinais ou os módulos reservados à frente Escola.

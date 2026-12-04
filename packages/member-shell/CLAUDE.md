@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Entrada infantil fecha a sessão parental local (04/12/2026, conferência Família 1.7)
+
+`studyPrepare.POST` confere a sessão atual e, se for `kids.parent`, exige confirmação do logout
+antes de preparar o aparelho. A sessão regular do Família é outra família de refresh: fechá-la
+não encerra a parental antiga do Kids. Auth indisponível ou logout inconclusivo recusa a entrada;
+sessão infantil e autorização do aparelho são preservadas. O resultado `sessionEnded` permite ao
+Kids avisar as outras abas pela notificação existente. `studyEnter` ainda encerra uma sessão
+parental criada entre preparar e escolher o perfil. Prova BFF: `tests/kids-study-bff.test.ts`.
+
 ## O que subiu do Kids com a área dos pais (04/12/2026, proposta Família 1.6)
 
 A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps usam subiu para cá.

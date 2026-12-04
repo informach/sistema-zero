@@ -38,6 +38,12 @@ credencial: a página só o valida (`z.string().uuid()`) e passa `preferredProfi
 `StudentEntry`. Com acesso neste aparelho, o cartão dele vem primeiro e com o foco; sem acesso, o
 código abre já com o nome dele; perfil que o aparelho não conhece abre o código com "Este aparelho
 ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`.
+- Na conferência de integração, `studyPrepare` do member-shell passou a encerrar a sessão
+  parental antiga **deste Kids** antes de liberar a entrada; ela é distinta da sessão regular
+  encerrada no Família. Sem confirmação do Auth, os perfis ficam desabilitados. Após resposta
+  confirmada, `StudentEntry` chama `notifySessionChange` para avisar as outras abas do Kids.
+  Sessão infantil e autorização do aparelho são preservadas. Isso não remove o fluxo parental
+  que continua necessário às páginas restantes abaixo.
 - ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
   `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
   do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
