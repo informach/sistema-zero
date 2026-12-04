@@ -53,7 +53,7 @@ ambientes de implantação, com promoção controlada; isso não cria uma autori
 | Motor | Reaproveitar `CreatorJourneyCurriculumSchema`, `projectCreatorJourney` e a projeção comum já existentes no Core. |
 | Distribuição | Política explícita separa conteúdo compartilhado e cursos exclusivos; catálogo, consulta direta e materiais usam a mesma regra no servidor. |
 | Identidade | Auth e os contratos nativos atestam pessoa, tipo de sujeito, geração e sessão atuais. Curso ou aplicativo não escolhem o dono do progresso. |
-| Licença | Direitos de acesso continuam exigindo fonte positiva, finalidade e janela próprias. Conteúdo compartilhado não cria matrícula, vaga ou uso livre de ferramenta. |
+| Licença | Usar a autorização vigente de cada recurso, preservando V1 com comparação em sombra para cursos até o corte comercial qualificado. Onde a decisão positiva já está ativa, exigir sua fonte, finalidade e vigência. Conteúdo compartilhado não cria matrícula, vaga ou uso livre de ferramenta. |
 | Aprendizagem | Fatos, projetos, conclusões, conversas, avaliações, certificados e efeitos pertencem ao sujeito qualificado. Trocar pagador ou aplicativo não muda esse dono. |
 | Escola | Preparar o contrato de consumo da fonte comum. A abertura depende da fonte real de autorização escolar, na fase Escola. |
 

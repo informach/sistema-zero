@@ -11,14 +11,10 @@ import { loadEnv as gatewayEnv } from '../../../api-gateway/src/infrastructure/c
 import { teamAuthorityGatewayRoutes } from '../../../api-gateway/src/infrastructure/config/team-authority-routes'
 import { ReadTeamOperationAuthorityService } from '../../../auth/src/application/internal/read-team-operation-authority.service'
 import { createDbConnection as authConnection } from '../../../auth/src/infrastructure/persistence/drizzle/db'
-import {
-  refreshTokenFamilies,
-  refreshTokens,
-  users,
-} from '../../../auth/src/infrastructure/persistence/drizzle/schema'
 import { DrizzleTeamOperationAuthorityRepository } from '../../../auth/src/infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { buildErrorResponse } from '../../../auth/src/interfaces/http/error-handler'
 import { teamOperationAuthorityRoutes } from '../../../auth/src/interfaces/http/routes/team-operation-authority.routes'
+import { teamOperationAuthorityAuthFixture } from '../../../auth/tests/support/team-operation-authority-fixture'
 import type { Actor } from '../../src/application/actor'
 import { TeamService } from '../../src/application/team/team.service'
 import { TeamOperationContext } from '../../src/domain/team/team-operation-context'
@@ -77,14 +73,7 @@ describe.skipIf(!configured)('autoridade de equipe atual — Auth/Gateway/Helpde
     url.pathname = `/${name}`
     auth = authConnection(url.toString(), { max: 4 })
     helpdesk = createDbConnection(url.toString(), { max: 6 })
-    await migrate(auth.db, {
-      migrationsFolder: path.join(
-        import.meta.dir,
-        '../../../auth/src/infrastructure/persistence/drizzle/migrations',
-      ),
-      migrationsSchema: 'drizzle',
-      migrationsTable: 'auth_migrations',
-    })
+    await teamOperationAuthorityAuthFixture(auth).migrate()
     await migrate(helpdesk.db, {
       migrationsFolder: path.join(
         import.meta.dir,
@@ -170,39 +159,16 @@ describe.skipIf(!configured)('autoridade de equipe atual — Auth/Gateway/Helpde
       }
   })
   async function account(role: 'admin' | 'staff' | 'professor' = 'admin') {
-    const userId = randomUUID(),
-      sessionId = randomUUID(),
-      at = new Date(),
-      end = new Date(at.getTime() + 3600000)
-    await adb()
-      .db.insert(users)
-      .values({
-        id: userId,
-        email: `${userId}@example.invalid`,
-        passwordHash: 'synthetic-test-only',
-        passwordSetAt: at,
-        firstName: 'Pessoa',
-        lastName: 'Sintética',
-        role,
-        status: 'active',
-        createdAt: at,
-        updatedAt: at,
-      })
-    await adb().db.insert(refreshTokenFamilies).values({ id: sessionId, userId, expiresAt: end })
-    await adb().db.insert(refreshTokens).values({
-      id: randomUUID(),
-      userId,
-      familyId: sessionId,
-      tokenHash: randomUUID(),
-      expiresAt: end,
-    })
+    const { userId, sessionId, createdAt, expiresAt } = await teamOperationAuthorityAuthFixture(
+      adb(),
+    ).account(role)
     const actor: Actor = {
       userId,
       displayName: 'Pessoa',
       role: 'admin',
       status: 'active',
       regularSessionId: sessionId,
-      sessionExpiresAt: end.toISOString(),
+      sessionExpiresAt: expiresAt,
     }
     await new DrizzleTeamRepository(db().db).saveMember({
       userId,
@@ -211,7 +177,7 @@ describe.skipIf(!configured)('autoridade de equipe atual — Auth/Gateway/Helpde
       plannedHours: 20,
       reserveHours: 0,
       updatedBy: { userId, name: 'Pessoa' },
-      updatedAt: at.toISOString(),
+      updatedAt: createdAt,
     })
     return actor
   }
@@ -242,7 +208,7 @@ describe.skipIf(!configured)('autoridade de equipe atual — Auth/Gateway/Helpde
         assignee: person(recipient),
       }),
     ).toMatchObject({ assignee: person(recipient) })
-    await adb().db.update(users).set({ role: 'staff' }).where(eq(users.id, recipient.userId))
+    await teamOperationAuthorityAuthFixture(adb()).setRole(recipient.userId, 'staff')
     const refusal = await service()
       .assign(operator, {
         itemKey: t.key,
@@ -254,17 +220,15 @@ describe.skipIf(!configured)('autoridade de equipe atual — Auth/Gateway/Helpde
         (error: unknown) => error,
       )
     expect(refusal).toBeInstanceOf(ForbiddenError)
-    await adb().db.update(users).set({ role: 'professor' }).where(eq(users.id, operator.userId))
+    await teamOperationAuthorityAuthFixture(adb()).setRole(operator.userId, 'professor')
     expect(
       await failure(
         service().resolveOwners(operator, { items: [{ itemKey: t.key, openedAt: null }] }),
       ),
     ).toBeInstanceOf(ForbiddenError)
-    await adb().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator.userId))
-    await adb()
-      .db.update(refreshTokenFamilies)
-      .set({ revokedAt: new Date() })
-      .where(eq(refreshTokenFamilies.id, operator.regularSessionId ?? ''))
+    await teamOperationAuthorityAuthFixture(adb()).setRole(operator.userId, 'admin')
+    if (!operator.regularSessionId) throw new Error('SID da fixture ausente.')
+    await teamOperationAuthorityAuthFixture(adb()).revokeSession(operator.regularSessionId)
     expect(
       await failure(
         service().assign(operator, {
@@ -408,13 +372,13 @@ describe.skipIf(!configured)('autoridade de equipe atual — Auth/Gateway/Helpde
   test('desligamento atual só altera cadastro já existente, mesmo com alvo rebaixado ou removido', async () => {
     const operator = await account(),
       recipient = await account()
-    await adb().db.update(users).set({ role: 'customer' }).where(eq(users.id, recipient.userId))
+    await teamOperationAuthorityAuthFixture(adb()).setRole(recipient.userId, 'customer')
     const command = { name: 'Pessoa', active: false, plannedHours: 0, reserveHours: 0 }
     expect(await service().upsertMember(operator, recipient.userId, command)).toMatchObject({
       userId: recipient.userId,
       active: false,
     })
-    await adb().db.delete(users).where(eq(users.id, recipient.userId))
+    await teamOperationAuthorityAuthFixture(adb()).removeAccount(recipient.userId)
     expect(await service().upsertMember(operator, recipient.userId, command)).toMatchObject({
       userId: recipient.userId,
       active: false,

@@ -5759,8 +5759,15 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         await upgrade.sql`select account_id,extract(microseconds from created_at)::int as micros from members.teacher_threads where id=${threadId}`
       expect(row?.account_id).toBeNull()
       expect(row?.micros).toBe(56_123_456)
-      expect(await upgrade.db.select().from(learningConversations)).toHaveLength(0)
-      expect(await upgrade.db.select().from(learningConversationMessages)).toHaveLength(0)
+      // Observe only columns present in 190; current schema fields arrive in later migrations.
+      expect(
+        await upgrade.db.select({ id: learningConversations.id }).from(learningConversations),
+      ).toHaveLength(0)
+      expect(
+        await upgrade.db
+          .select({ id: learningConversationMessages.id })
+          .from(learningConversationMessages),
+      ).toHaveLength(0)
       // Keep the boundary190 preservation proof above; runtime needs all its current dependencies.
       expect(
         Array.from(
