@@ -1,3 +1,14 @@
+## 04/12 — Frente nova: extensão Jogo de Treino do Estúdio (direção)
+
+A direção aprovou em 04/12/2026 a extensão **Jogo de Treino** do Estúdio (jogos educativos de matemática e computação que a criança monta e joga), com plano em `~/.claude/plans/eu-quero-que-voc-frolicking-matsumoto.md` e canvas da proposta. Worktree própria `D:/sz-jogo-treino-20261204`, destacada da `origin/staging` `d53658e92`, branch temporária `feat/jogo-de-treino-20261204` (apagada depois da integração).
+
+Arquivos comuns que esta frente toca:
+- Studio: pasta nova `official-extensions/training-game/`, registro `blockly/extensionAreas.ts` (áreas de extensão, aditivo) e ganchos de poucas linhas nas fachadas (`ir/schema.ts`, `generators`, `parsers/js.ts`, `blockly/buildIR.ts`, `blockly/workspaceState.ts`), catálogos de blocos, paleta e `preview/inputBridge.ts` (aviso `sz:round-played`).
+- Core: uma condição aditiva em `learning/project-structure.ts` para o objetivo "usou o bloco" contar blocos dentro das áreas de extensão (`sz_frame_<extensão>_<área>`); as áreas do núcleo não mudam.
+- Sem migration, sem Gateway, sem Members.
+
+O player de atividades (P1-11), o `ruleRef` (F3) e o `WorkshopBinding` NÃO são tocados por esta frente: o que a biblioteca precisa sai como repasse para a coordenação no fim da frente.
+
 ## 03/12 — Frente nova: melhoria do admin (direção)
 
 A direção abriu a frente de melhoria do admin, com plano aprovado em 03/12/2026. Documento da frente: [admin-melhoria](../admin-melhoria/README.md). Trabalho na worktree própria `D:/sz-admin-20261203`, destacada da `origin/staging` `22e046e19`. Publicação por lote na staging depois de fetch e rebase, sem force-push e sem tocar worktree de outra frente.

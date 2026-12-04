@@ -63,6 +63,10 @@ const STATEMENT_BODY_KEYS: ReadonlySet<string> = new Set([
   'bodyB',
   'errorBody',
   'methods',
+  // As três áreas do Jogo de Treino (`jt:game`).
+  'jtLook',
+  'jtRule',
+  'jtRounds',
 ])
 
 /**
@@ -105,6 +109,9 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     'g3d:onStage',
     // Regras de jogo 3D: os "Quando…" e o "Depois de N s" registram; o corpo roda depois.
     ...GAME_RULES_DEFERRED_TYPES,
+    // Jogo de Treino: o motor chama as áreas (a regra, a cada rodada) e os "Quando…" depois.
+    'jt:game',
+    'jt:event',
 
     // Jogo 2D: eventos e raízes contínuas registram; varreduras chamam agora.
     'g2d:onStart',

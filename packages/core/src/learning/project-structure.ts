@@ -165,7 +165,11 @@ function matchesBlock(
   for (const root of state.blocks.blocks) {
     if (!record(root) || !enabled(root)) continue
     const area = String(root.type).replace(/^sz_frame_/, '')
-    if (!(area in PROJECT_CHECK_AREAS) && root.type !== 'sz_frame_behavior') continue
+    // Áreas próprias de uma extensão (`sz_frame_<extensão>_<área>`, ex.: as três do Jogo de
+    // Treino) contam para o objetivo sem área declarada; as do núcleo continuam as mesmas.
+    const extensionArea = /^sz_frame_[a-z0-9]+_[a-z0-9]+$/.test(String(root.type))
+    if (!(area in PROJECT_CHECK_AREAS) && root.type !== 'sz_frame_behavior' && !extensionArea)
+      continue
     stack.push({ node: root, area: area === 'behavior' ? 'start' : area, ancestors: [] })
   }
   while (stack.length && spend()) {

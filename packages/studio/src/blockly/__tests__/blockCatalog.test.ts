@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { OFFICIAL_CATALOG } from '#official-extensions'
 import { SERVER_MECHANIC_DOCUMENTS } from '../../official-extensions/serverKnowledge'
 import { BLOCK_CATALOG, SERVER_BLOCK_CATALOG } from '../blockCatalog'
+import { isExtensionAreaFrame } from '../extensionAreas'
 
 describe('BLOCK_CATALOG (picker da lista de blocos da aula)', () => {
   it('tem muitos blocos, todos com id/rótulo/categoria limpos', () => {
@@ -81,7 +82,10 @@ describe('BLOCK_CATALOG (picker da lista de blocos da aula)', () => {
 
   it('inclui exatamente uma vez cada bloco visível de toda extensão oficial', () => {
     for (const extension of OFFICIAL_CATALOG) {
-      for (const block of extension.blockly.blocks.filter((definition) => !definition.hidden)) {
+      // As molduras de área de uma extensão entram sozinhas na paleta (não são escolhidas no picker).
+      for (const block of extension.blockly.blocks.filter(
+        (definition) => !definition.hidden && !isExtensionAreaFrame(definition.type),
+      )) {
         expect(
           BLOCK_CATALOG.filter((entry) => entry.type === block.type),
           `${extension.manifest.id}: ${block.type}`,

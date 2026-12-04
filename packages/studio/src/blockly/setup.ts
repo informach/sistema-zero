@@ -1,4 +1,5 @@
 import { registerFieldColour } from '@blockly/field-colour'
+import { registerAuthoringContextMenu } from './authoring'
 import { installDrawerOriginShortcut } from './openingRender'
 // Plugin oficial que adiciona uma categoria "Buscar" à toolbox com filtro ao
 // vivo dos blocos pelo texto (auto-registra a categoria `kind: 'search'`).
@@ -21,6 +22,7 @@ import { registerSafeDomAttributeExtension } from './blocks/safeDomAttributeExte
 import { registerSafeDomElementExtensions } from './blocks/safeDomElementExtension'
 import { patchContextMenuWords } from './contextMenuWords'
 import { patchDeleteContextMenus } from './deleteContextMenu'
+import { EXTENSION_AREA_FRAME_TYPES } from './extensionAreas'
 import { registerFieldAddonPicker } from './fields/FieldAddonPicker'
 import { registerFieldAnimationPicker } from './fields/FieldAnimationPicker'
 import { registerFieldAssetPicker } from './fields/FieldAssetPicker'
@@ -227,7 +229,7 @@ function registerScreenshotContextMenu(): void {
 }
 
 /** As áreas do projeto, inclusive a moldura legada, não são copiáveis. */
-const FRAME_TYPES = new Set<string>(PROJECT_AREA_FRAME_TYPES)
+const FRAME_TYPES = new Set<string>([...PROJECT_AREA_FRAME_TYPES, ...EXTENSION_AREA_FRAME_TYPES])
 
 /**
  * "Copiar blocos" no menu de contexto de um BLOCO: guarda o bloco + tudo dentro
@@ -352,6 +354,9 @@ export function ensureBlocklyInitialized(): void {
   // Depois do copiar/colar do Estúdio: as palavras novas valem também para eles.
   patchContextMenuWords()
   registerMoreBlocksItem()
+  // Travar, virar lacuna, oferecer na paleta, objetivo e montador: só onde o Estúdio ligou a
+  // autoria (por workspace, ver authoring.ts).
+  registerAuthoringContextMenu()
   initialized = true
 }
 

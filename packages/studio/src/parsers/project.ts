@@ -210,6 +210,7 @@ const GENERATED_LIFECYCLE_OPENERS = new Set([
   'SZGame3D.runProject(function __szProjectRun() {',
   'SZGameKit3D.runProject(function __szProjectRun() {',
   'SZWorld3D.runProject(function __szProjectRun() {',
+  'SZTreino.runProject(function __szProjectRun() {',
 ])
 
 const GENERATED_ENGINE_BOOTS = new Set([
@@ -219,7 +220,7 @@ const GENERATED_ENGINE_BOOTS = new Set([
 ])
 
 const GENERATED_PROJECT_RUN_CONTEXT =
-  /^const __szProjectRunContext(?:_\d+)? = window\.__SZProjectLifecycle\.begin\((?:\(\) => (?:SZGame2D\.restart|SZGameKit\.restartGame|SZGame3D\.restart)\(\))?\);$/
+  /^const __szProjectRunContext(?:_\d+)? = window\.__SZProjectLifecycle\.begin\((?:\(\) => (?:SZGame2D\.restart|SZGameKit\.restartGame|SZGame3D\.restart|SZTreino\.restart)\(\))?\);$/
 
 /** Remove somente a casca exata emitida pelo gerador; código do aluno fica intacto. */
 function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {

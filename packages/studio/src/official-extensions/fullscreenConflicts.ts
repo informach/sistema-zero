@@ -8,6 +8,7 @@ export const FULLSCREEN_RUNTIME_EXTENSION_IDS = [
   'game-3d',
   'game-3d-advanced',
   'world-3d',
+  'jogo-de-treino',
 ] as const
 
 export type FullscreenRuntimeExtensionId = (typeof FULLSCREEN_RUNTIME_EXTENSION_IDS)[number]
