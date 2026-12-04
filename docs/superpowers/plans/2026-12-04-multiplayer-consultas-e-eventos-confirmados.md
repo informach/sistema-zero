@@ -27,11 +27,11 @@
 
 **Criar:** `packages/multiplayer-client/src/authoring/state.ts` e `packages/multiplayer-client/tests/authoring-state.test.ts`.
 
-- [ ] Escrever testes com os estados do kernel real, incluindo identidade errada, privado alheio, mutação da entrada, replay, evento repetido, troca de processo, encerramento e descarte.
-- [ ] Implementar `createConfirmedAuthoringView({rules,context,initial,onError})`. Consumir o mesmo schema e o mesmo planejador de efeitos; nunca criar outra simulação ou deduplicação por cache curto.
-- [ ] Expor consultas de jogador, conexão, vez, campo global público, placar e resultado. Enumeração retorna uma cópia de no máximo quatro jogadores.
-- [ ] Expor assinatura tipada e ativação explícita. Processar os eventos em ordem, com estado novo já instalado antes dos callbacks e captura isolada de erros dos observadores. Nenhum listener pode editar o estado interno.
-- [ ] Rodar o arquivo de teste sozinho, o cliente completo e seus tipos. Revisar os casos de reentrância e não alterar os cursores antes da validação do pacote inteiro.
+- [x] Escrever testes com os estados do kernel real, incluindo identidade errada, privado alheio, mutação da entrada, replay, evento repetido, troca de processo, encerramento e descarte.
+- [x] Implementar `createConfirmedAuthoringView({rules,context,initial,onError})`. Consumir o mesmo schema e o mesmo planejador de efeitos; nunca criar outra simulação ou deduplicação por cache curto.
+- [x] Expor consultas de jogador, conexão, vez, campo global público, placar e resultado. Enumeração retorna uma cópia de no máximo quatro jogadores.
+- [x] Expor assinatura tipada e ativação explícita. Processar os eventos em ordem, com estado novo já instalado antes dos callbacks e captura isolada de erros dos observadores. Nenhum listener pode editar o estado interno.
+- [x] Rodar o arquivo de teste sozinho, o cliente completo e seus tipos. Revisar os casos de reentrância e não alterar os cursores antes da validação do pacote inteiro.
 
 ## 2. Fachada e prévia
 
