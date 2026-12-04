@@ -80,7 +80,9 @@ test('capabilities govern Kids modes independently of rank, without granting cur
 test('Jogo de Treino segue a regra dos cursos: aparece com bloco ganho, some sem ele, equipe vê', () => {
   const learner = child('noob', ['studio'])
   expect(
-    kidsStudioTier(learner, ['sz_jt_answer', 'sz_g2d_create_ship']).allowedExtensions?.sort(),
+    [
+      ...(kidsStudioTier(learner, ['sz_jt_answer', 'sz_g2d_create_ship']).allowedExtensions ?? []),
+    ].sort(),
   ).toEqual(['game-2d', 'jogo-de-treino'])
   expect(kidsStudioTier(learner, ['sz_g2d_create_ship']).allowedExtensions).not.toContain(
     'jogo-de-treino',

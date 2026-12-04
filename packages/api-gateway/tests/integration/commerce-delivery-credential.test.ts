@@ -11,7 +11,7 @@ const funnelSecret = 'test-only-funnel-hmac-secret'
 const otherSecret = 'test-only-unrelated-hmac-secret'
 
 test('configuração comercial recusa segredo curto, vazio e reutilizado, sem fallback', () => {
-  expect(familyOrderGatewayRoutes().filter((route) => route.service === 'members')).toHaveLength(4)
+  expect(familyOrderGatewayRoutes().filter((route) => route.service === 'members')).toHaveLength(5)
   for (const deliveryToken of ['', 'short', ' '.repeat(40), general]) {
     expect(() =>
       familyOrderGatewayRoutes({ deliveryToken, membersInternalToken: general }),

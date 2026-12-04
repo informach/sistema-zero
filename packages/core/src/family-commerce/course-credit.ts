@@ -1,3 +1,7 @@
+import { z } from 'zod'
+import { InstantSchema } from '../contracts'
+import { IdentityUuidSchema } from '../identity'
+
 /**
  * Crédito do curso avulso (proposta Família, "Regra proposta do crédito"; tabela oficial
  * `standalone_course_credit`: um curso avulso, teto na primeira base antes das extras, uso único).
@@ -106,3 +110,35 @@ export function familyCourseCredit(input: FamilyCourseCreditInput): FamilyCourse
     expiresAt: source.accessEndsAt === null ? null : new Date(source.accessEndsAt).toISOString(),
   }
 }
+
+/**
+ * Cursos avulsos comprados pelos adultos da família, lidos no Members (`POST
+ * /members/internal/commerce/standalone-courses`, só o funil): matrícula de curso ATIVA vinda de
+ * PAGAMENTO, sem assinatura, sem instituição. Um item por pagamento (a origem do crédito); o prazo
+ * é o maior fim entre os cursos do pagamento (`null` se algum é vitalício). Não diz se o pagamento
+ * foi estornado nem quanto foi pago: isso é do Payments.
+ */
+export const StandaloneCoursePurchasesRequestSchema = z.strictObject({
+  accountIds: z.array(IdentityUuidSchema).min(1).max(2),
+})
+export type StandaloneCoursePurchasesRequest = z.infer<
+  typeof StandaloneCoursePurchasesRequestSchema
+>
+
+export const StandaloneCoursePurchaseSchema = z.strictObject({
+  paymentId: z.string().trim().min(1).max(200),
+  accountId: IdentityUuidSchema,
+  offerId: IdentityUuidSchema.nullable(),
+  offerSlug: z.string().trim().min(1).max(200),
+  name: z.string().trim().min(1).max(500),
+  accessEndsAt: InstantSchema.nullable(),
+})
+export type StandaloneCoursePurchase = z.infer<typeof StandaloneCoursePurchaseSchema>
+
+export const StandaloneCoursePurchasesResponseSchema = z.strictObject({
+  asOf: InstantSchema,
+  courses: z.array(StandaloneCoursePurchaseSchema).max(500),
+})
+export type StandaloneCoursePurchasesResponse = z.infer<
+  typeof StandaloneCoursePurchasesResponseSchema
+>
