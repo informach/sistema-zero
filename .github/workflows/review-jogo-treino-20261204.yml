@@ -17,3 +17,7 @@ jobs:
       - name: Reproduzir codec e motor reais
         working-directory: packages/studio
         run: bun test ./src/official-extensions/training-game/__tests__/codec.test.ts ./src/official-extensions/training-game/__tests__/review.test.ts
+      - name: Reproduzir histórico de autoria
+        if: always()
+        working-directory: packages/studio
+        run: bun test ./src/blockly/__tests__/authoringMenu.test.ts

@@ -16,7 +16,13 @@ type Api = Record<
   | 'valor'
   | 'quandoErrar'
   | 'cena'
-  | 'escolha',
+  | 'escolha'
+  | 'ordenarNumeros'
+  | 'comandosRobo'
+  | 'malha'
+  | 'roboInicio'
+  | 'tesouro'
+  | 'parede',
   (...args: unknown[]) => unknown
 >
 const win = window as unknown as Window & { SZTreino?: Api }
@@ -40,6 +46,88 @@ afterEach(() => {
 })
 
 describe('revisão de continuidade e representação do Jogo de Treino', () => {
+  test('ordenar termina mesmo quando o sorteio repete sempre o mesmo número', () => {
+    const original = Math.random
+    let calls = 0
+    Math.random = () => {
+      if (++calls > 100) throw Error('Sorteio sem limite')
+      return 0
+    }
+    try {
+      boot(
+        (api) => api.ordenarNumeros(3, 1, 3),
+        (api) => api.responder('ordenar', 4),
+      )
+      expect(document.querySelectorAll('.szt-answers button').length).toBe(3)
+      expect(calls).toBeLessThan(25)
+    } finally {
+      Math.random = original
+    }
+  })
+
+  test('verdadeiro ou falso respeita uma regra cuja resposta é falsa', () => {
+    boot(
+      (api) => api.certa(false),
+      (api) => api.responder('vf', 2),
+    )
+    button('Falso')?.click()
+    expect(status()).toContain('Isso!')
+  })
+
+  test('o foco do teclado continua no jogo depois de tentar uma resposta', () => {
+    boot((api) => api.certa(2))
+    const wrong = [...document.querySelectorAll<HTMLButtonElement>('.szt-answers button')].find(
+      (b) => b.textContent !== '2',
+    )
+    wrong?.focus()
+    wrong?.click()
+    expect(document.querySelector('.szt')?.contains(document.activeElement)).toBe(true)
+  })
+
+  test('o robô oferece e executa a condição de parede anunciada pela paleta', async () => {
+    boot(
+      (api) => {
+        api.malha(2, 2)
+        api.roboInicio(1, 1)
+        api.tesouro(2, 1)
+        api.parede(1, 2)
+        api.comandosRobo('se')
+      },
+      (api) => api.responder('caminho', 4),
+    )
+    const conditional = document.querySelector<HTMLButtonElement>(
+      '[aria-label="Se houver parede à direita, andar para baixo"]',
+    )
+    expect(conditional === null).toBe(false)
+    conditional?.click()
+    button('Rodar o robô')?.click()
+    await new Promise((resolve) => setTimeout(resolve, 750))
+    expect(status()).toContain('O robô chegou')
+  })
+
+  test('recomeçar o robô cancela a execução anterior sem registrar uma tentativa errada', async () => {
+    let misses = 0
+    boot(
+      (api) => {
+        api.malha(2, 2)
+        api.roboInicio(1, 1)
+        api.tesouro(2, 2)
+      },
+      (api) => {
+        api.responder('caminho', 4)
+        api.quandoErrar(() => {
+          misses++
+        })
+      },
+    )
+    document.querySelector<HTMLButtonElement>('[aria-label="Andar para a direita"]')?.click()
+    button('Rodar o robô')?.click()
+    button('Recomeçar')?.click()
+    await new Promise((resolve) => setTimeout(resolve, 750))
+    expect(misses).toBe(0)
+    expect(status()).not.toContain('Quase')
+  })
+
   for (const value of [-2, 0.25, -2.5, 1234567]) {
     test(`o teclado permite concluir com a resposta ${value}`, () => {
       boot(
