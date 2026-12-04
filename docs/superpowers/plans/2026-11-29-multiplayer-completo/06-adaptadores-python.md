@@ -41,6 +41,8 @@ test('Turtle reconecta sem desenhar o mesmo segmento duas vezes', async () => {
 
 ## MP-40 · Pygame Zero
 
+**Estado em 04/12/2026:** parte local recebida em `58e9ee246`, revisada e integrada pela frente principal. A revisão corrigiu o valor privado, os tipos de duas fixtures e a amostra de pixels. CI congelado aprovado: 172 testes Bun, tipos completos do Estúdio, seis conferências oficiais e quatro casos Chromium/Pyodide com cem ciclos. Não concluída: faltam módulo fornecido e prévia reais (MP-22), runner permanente, runtime publicado, Firefox/WebKit e aceite online. Ver [revisão da integração](../../../qa/multiplayer/MP-40-integracao-20261204.md).
+
 **Arquivos:** criar `multiplayer/adapters/pythonPgzero.ts`, `pythonPgzero.test.ts`; modificar módulos em `runtime/python/pgzero/py/`, `protocol.ts`, `pacing.ts`, `inputQueue.ts`, `moduleSources.ts` e bridge do módulo multiplayer.
 
 **Interface:** `createPythonPgzeroAdapter(bridge:PythonPgzeroBridge):Adapter`; Actor vinculado tem handle estável e collider explícito, independente do tamanho da imagem carregada.
