@@ -73,6 +73,24 @@ A 0240 (`learning_saved_courses`) e a 0248 (`uneven_revanche`, criança extra na
 Família. Elas foram publicadas enquanto o J2 e a J4a estavam abertos, e as migrations desta frente
 foram geradas de novo depois delas, com `when` posterior.
 
+## Integração e deploy (a partir de 04/12/2026)
+
+Esta frente integra na `staging` local, sem push. Os deploys ficam com a frente que coordena essa
+parte. O recebimento da coordenação está em
+[recebimento-coordenacao-2026-12-04.md](recebimento-coordenacao-2026-12-04.md).
+
+Ordem obrigatória de deploy, na staging e na produção. Cada passo é um deploy próprio, porque as
+migrations rodam no preDeploy enquanto a versão anterior ainda serve:
+
+1. J2b-1 (Members 0252 e 0253) rodando.
+2. J2b-2a (0254 e 0255): sai a chave antiga dos fatos de aula. Sobre uma versão anterior à J2b-1,
+   as gravações de aula dessa versão falham até o container novo subir.
+3. J2b-2b (0256 e 0257) e o que vem depois. A J2b-2b também é compatível com a J2b-1 rodando.
+
+Os commits da J2b-2a em diante só entram na `staging` local depois de a J2b-1 estar confirmada
+no ar. Outras sessões dão push da `staging` local a qualquer hora, e o push levaria o contrato
+junto.
+
 ## Lotes
 
 ### Lote 0. Preparação
@@ -463,12 +481,11 @@ precisa de quatro mudanças, nesta ordem:
 - A sombra (`AccessShadowService.observeRecordedCourse`) só existe no caminho gravado da criança,
   que já usa o curso canônico. O caminho do adulto nunca teve comparação em sombra, e a V1 dele
   segue decidindo.
-- Falta na J4c:
-  - a sessão nos caminhos que ainda usam a régua antiga: entrega da galeria e do Pinta, Jornada
-    em execução, recados em massa e a abertura do certificado. Neles o adulto não abre o
-    canônico, e o curso do Escola fecha;
-  - o rascunho do Pinta e do Estúdio do adulto no canônico, que depende do público das criações
-    (J7).
+- Vão com a J7, quando o adulto chegar ao canônico pelos leitores:
+  - a sessão nos outros caminhos que verificam acesso (27 serviços, entre eles entrega da
+    galeria e do Pinta, Jornada em execução, recados em massa e certificado). Até lá, neles o
+    adulto não abre o canônico, e o curso do Escola fecha sem sessão;
+  - o rascunho do Pinta e do Estúdio do adulto no canônico, que depende do público das criações.
 
 Os leitores do Família (lista de cursos, Jornada do adulto) continuam mostrando as cópias até a
 J7, e a conversão do histórico para os IDs canônicos é a J5.
