@@ -44,10 +44,13 @@
         "signatures": [
           {
             "name": "Helena Oliveira",
+            "role": "company",
             "imageUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/blocks/bc2e3cce-edc3-4f29-9e04-dcfb3992eacd.webp"
           },
           {
             "name": "Júlio Felipe",
+            "role": "instructor",
+            "credentials": "Pedagogo",
             "imageUrl": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev/admin/blocks/7ee8a78c-3b38-4417-9d64-83b9a4ddcd1b.webp"
           }
         ]
