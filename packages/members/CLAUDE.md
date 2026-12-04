@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## Cursos avulsos dos adultos: a origem do crédito do curso (proposta Família, 04/12/2026)
+
+`POST /members/internal/commerce/standalone-courses` (`commerce-fulfillment.routes.ts`, a mesma
+guarda das rotas da entrega: só o funil pelo Gateway, credencial da entrega, sem identidade do
+navegador). Corpo `StandaloneCoursePurchasesRequestSchema` do Core (`{accountIds}`, 1 ou 2 contas:
+os adultos confirmados da família, que o funil já conferiu no Auth). `StandaloneCoursePurchasesService`
+devolve um item por conta e pagamento (`paymentId` = `source_id` da matrícula): o fim é o maior
+entre as matrículas do pagamento e `null` se alguma é vitalícia. O leitor SQL
+(`DrizzleStandaloneCoursePurchaseReader`) só considera matrícula ATIVA em `now` (status e
+`expires_at`), `source_kind = payment`, sem `subscription_id`, produto e acesso `course` e origem
+que não começa com `institution:` (`left()`, nunca LIKE). Quem decide se o pagamento vira crédito
+(quitado, não devolvido, não usado, dentro do acesso) é o Payments com a regra do Core
+(`familyCourseCredit`); esta rota só lista candidatos. Sem o leitor composto, 503. Testes:
+`tests/unit/standalone-course-purchases.service.test.ts`, o bloco do crédito em
+`tests/commerce-fulfillment-routes.test.ts` e o SQL em `tests/db/standalone-course-purchases.test.ts`.
+
 ## Renovação do plano de 12 meses: entrega e cobertura (proposta Família, 04/12/2026)
 
 - Cobertura (`family-commerce-coverage.repository.ts`, `currentPlanBase`): `base.renewed` = existe
