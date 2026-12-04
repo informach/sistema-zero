@@ -1,10 +1,19 @@
 import { PendingPurchases } from '@sistemazero/member-shell/components/commerce/pending-purchases'
 import { PageBand, PageBody } from '@/components/community/page'
+import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
+import { getSession } from '@/server/session'
 import { PurchasesClient, SubscriptionsSection } from './purchases-client'
 
 export const dynamic = 'force-dynamic'
 
-export default function PurchasesPage() {
+export default async function PurchasesPage() {
+  // As extras da mensalidade são da conta adulta própria com a sessão regular do Família; o
+  // servidor confere de novo e recusa suporte, perfil e Kids.
+  const session = await getSession()
+  const extrasViewer =
+    session && !session.act && !session.kids && !session.activeProfile && session.regularSessionId
+      ? session.id
+      : null
   return (
     <>
       <PageBand
@@ -18,6 +27,7 @@ export default function PurchasesPage() {
         </div>
       </PageBand>
       <PageBody className="gap-10">
+        {extrasViewer ? <FamilyExtrasSection viewerId={extrasViewer} /> : null}
         <PendingPurchases />
         <PurchasesClient />
       </PageBody>

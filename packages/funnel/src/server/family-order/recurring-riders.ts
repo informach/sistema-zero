@@ -1,4 +1,6 @@
 import {
+  FamilyAccountRiderLeaveRequestSchema,
+  type FamilyAccountRidersView,
   FamilyRecurringRiderLeaveRequestSchema,
   FamilyRecurringRidersRequestSchema,
   type FamilyRecurringRiderView,
@@ -6,6 +8,7 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import {
   type FamilyAuthority,
+  FamilyOrderConflictError,
   FamilyOrderNotFoundError,
   OrderDependencyUnavailableError,
   type RecurringAmountResult,
@@ -193,6 +196,23 @@ export function createRecurringRiders(
       throw new FamilyOrderNotFoundError('Família não encontrada.')
   }
 
+  /** A família em que a conta cuida da cobrança, segundo o Auth (porta da conta). */
+  async function accountFamily(accountId: string): Promise<string> {
+    const authority = await deps.family.buyerFamily(accountId)
+    authority.assertCurrent()
+    return authority.familyId
+  }
+
+  async function leaveIn(
+    familyId: string,
+    ref: Readonly<{ orderId: string; componentId: string }>,
+  ): Promise<FamilyRecurringRiderView> {
+    const view = await store.requestLeave({ familyId, ...ref, now: clock() })
+    if (!view) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
+    log('family_order.recurring_rider_leave_requested', { ...ref, state: view.state })
+    return view
+  }
+
   return {
     /** Fila do relógio do pedido familiar. Uma extra com problema não segura as outras. */
     async cycle(): Promise<number> {
@@ -220,19 +240,27 @@ export function createRecurringRiders(
     async leave(raw: unknown): Promise<FamilyRecurringRiderView> {
       const input = FamilyRecurringRiderLeaveRequestSchema.parse(raw)
       await authorize(input.accountId, input.familyId)
-      const view = await store.requestLeave({
-        familyId: input.familyId,
-        orderId: input.orderId,
-        componentId: input.componentId,
-        now: clock(),
-      })
-      if (!view) throw new FamilyOrderNotFoundError('Criança extra não encontrada.')
-      log('family_order.recurring_rider_leave_requested', {
-        orderId: input.orderId,
-        componentId: input.componentId,
-        state: view.state,
-      })
-      return view
+      return leaveIn(input.familyId, { orderId: input.orderId, componentId: input.componentId })
+    },
+
+    /**
+     * Porta da conta: a conta vem da borda, a família do Auth; nunca do corpo. Conta que não cuida
+     * da cobrança de uma família ativa (o segundo adulto, a conta sem família) vê a lista vazia.
+     */
+    async listForAccount(accountId: string): Promise<FamilyAccountRidersView> {
+      let familyId: string
+      try {
+        familyId = await accountFamily(accountId)
+      } catch (error) {
+        if (error instanceof FamilyOrderConflictError) return { managesBilling: false, riders: [] }
+        throw error
+      }
+      return { managesBilling: true, riders: [...(await store.list(familyId))] }
+    },
+
+    async leaveForAccount(accountId: string, raw: unknown): Promise<FamilyRecurringRiderView> {
+      const ref = FamilyAccountRiderLeaveRequestSchema.parse(raw)
+      return leaveIn(await accountFamily(accountId), ref)
     },
   }
 }

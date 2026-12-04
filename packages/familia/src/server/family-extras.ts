@@ -1,0 +1,111 @@
+import {
+  FamilyAccountRiderLeaveRequestSchema,
+  FamilyAccountRidersViewSchema,
+  FamilyRecurringRiderViewSchema,
+} from '@sistemazero/core/commerce/family-order'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import { NextResponse } from 'next/server'
+
+/**
+ * As crianças extras que acompanham a mensalidade da família (proposta Família: "No mensal, o
+ * próximo período cobra R$ 297 e os extras ativos pelo preço previamente aceito"; "Remover um
+ * extra interrompe a renovação daquele componente e mantém o período pago"). Lista e retirada na
+ * Conta › Compras, pela porta da conta do funil (`/funnel/internal/family-account/*`): a família
+ * sai do Auth pela conta da sessão, nunca do navegador. Só a conta adulta própria com a sessão
+ * regular do Família: suporte, perfil e sessão do Kids, nunca.
+ *
+ * Sem `'server-only'` de propósito: a fábrica é testada com dependências falsas; quem compõe com o
+ * shell é a rota (`app/api/familia/conta/extras/**`).
+ */
+type Upstream = { status: number; body: unknown }
+
+export type FamilyExtrasDeps = {
+  getSession: () => Promise<SessionUser | null>
+  list: () => Promise<Upstream>
+  leave: (ref: { orderId: string; componentId: string }) => Promise<Upstream>
+}
+
+const PRIVATE = { 'cache-control': 'private, no-store' }
+
+function refuse(code: string, status: number, message?: string) {
+  return NextResponse.json(
+    { error: message ? { code, message } : { code } },
+    { status, headers: PRIVATE },
+  )
+}
+
+const UNAVAILABLE = 'Não conseguimos conferir a mensalidade agora. Tente de novo em alguns minutos.'
+
+function upstreamCode(result: Upstream): string | null {
+  const error = (result.body as { error?: { code?: unknown } } | null)?.error
+  return typeof error?.code === 'string' ? error.code : null
+}
+
+/** A recusa do funil dita à família, sem repassar a frase técnica do serviço. */
+function leaveError(result: Upstream) {
+  if (result.status === 401) return refuse('UNAUTHENTICATED', 401)
+  if (result.status === 403 && upstreamCode(result) === 'PARENT_REAUTH_REQUIRED')
+    return refuse(
+      'PARENT_REAUTH_REQUIRED',
+      403,
+      'Por segurança, confirme que é você para mudar a mensalidade.',
+    )
+  if (result.status === 409)
+    return refuse(
+      'FAMILY_ORDER_CONFLICT',
+      409,
+      'Só quem cuida da cobrança da família pode mudar a mensalidade.',
+    )
+  if (result.status === 404)
+    return refuse('RIDER_NOT_FOUND', 404, 'Esta criança extra não está mais na mensalidade.')
+  if (result.status === 400 || result.status === 422) return refuse('INVALID_INPUT', 400)
+  return refuse('SERVICE_UNAVAILABLE', 503, UNAVAILABLE)
+}
+
+async function ownRegularSession(deps: FamilyExtrasDeps) {
+  const session = await deps.getSession()
+  if (!session) return refuse('UNAUTHENTICATED', 401)
+  if (session.act) return refuse('IMPERSONATION_FORBIDDEN', 403)
+  if (session.kids || session.activeProfile || !session.regularSessionId)
+    return refuse('OWN_ACCOUNT_REQUIRED', 403)
+  return session
+}
+
+export function createFamilyExtrasRoutes(deps: FamilyExtrasDeps) {
+  return {
+    list: {
+      GET: async () => {
+        const session = await ownRegularSession(deps)
+        if (session instanceof Response) return session
+        const result = await deps.list()
+        if (result.status === 401) return refuse('UNAUTHENTICATED', 401)
+        const view =
+          result.status === 200 ? FamilyAccountRidersViewSchema.safeParse(result.body) : null
+        if (!view?.success) return refuse('SERVICE_UNAVAILABLE', 503, UNAVAILABLE)
+        return NextResponse.json(view.data, { headers: PRIVATE })
+      },
+    },
+    leave: {
+      POST: async (req: Request) => {
+        const session = await ownRegularSession(deps)
+        if (session instanceof Response) return session
+        // O cookie pode ter mudado em outra aba; o botão pertence à conta que abriu a página.
+        if (req.headers.get('x-sz-viewer') !== session.id) return refuse('SESSION_CHANGED', 409)
+        const body = FamilyAccountRiderLeaveRequestSchema.safeParse(
+          await req.json().catch(() => null),
+        )
+        if (!body.success) return refuse('INVALID_INPUT', 400)
+        const result = await deps.leave(body.data)
+        if (result.status !== 200) return leaveError(result)
+        const view = FamilyRecurringRiderViewSchema.safeParse(result.body)
+        if (
+          !view.success ||
+          view.data.orderId !== body.data.orderId ||
+          view.data.componentId !== body.data.componentId
+        )
+          return refuse('SERVICE_UNAVAILABLE', 503, UNAVAILABLE)
+        return NextResponse.json(view.data, { headers: PRIVATE })
+      },
+    },
+  }
+}

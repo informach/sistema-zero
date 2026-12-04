@@ -1,14 +1,8 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
-import { z } from 'zod'
 import { json, jsonError } from '../../lib/http'
 import { safeEqual } from '../../lib/safe-equal'
 import type { EarlyExits } from './early-exit'
-import {
-  FamilyOrderConflictError,
-  FamilyOrderNotFoundError,
-  FamilyOrderValidationError,
-  OrderDependencyUnavailableError,
-} from './ports'
+import { familyOrderErrorResponse } from './http-errors'
 
 const READ_ROLES: ReadonlySet<string> = new Set(TEAM_ROLES)
 const WRITE_ROLES: ReadonlySet<string> = new Set(TEAM_ADMIN_ROLES)
@@ -64,29 +58,8 @@ export async function handleEarlyExitAction(
     if (result === null) return jsonError('Ação desconhecida.', 404, 'NOT_FOUND')
     return json(result, 200, { 'cache-control': 'private, no-store' })
   } catch (error) {
-    if (error instanceof z.ZodError || error instanceof FamilyOrderValidationError)
-      return jsonError(
-        error instanceof z.ZodError ? 'Pedido inválido.' : error.message,
-        422,
-        'FAMILY_ORDER_INVALID',
-      )
-    if (error instanceof FamilyOrderConflictError)
-      return jsonError(error.message, 409, 'FAMILY_ORDER_CONFLICT')
-    if (error instanceof FamilyOrderNotFoundError)
-      return jsonError(error.message, 404, 'FAMILY_ORDER_NOT_FOUND')
-    if (error instanceof OrderDependencyUnavailableError)
-      return json(
-        {
-          error: {
-            code: 'FAMILY_ORDER_DEPENDENCY',
-            message: error.message,
-            dependency: error.dependency,
-            retryable: true,
-          },
-        },
-        503,
-        { 'retry-after': '30' },
-      )
+    const response = familyOrderErrorResponse(error)
+    if (response) return response
     throw error
   }
 }

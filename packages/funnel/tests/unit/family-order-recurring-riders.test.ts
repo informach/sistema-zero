@@ -7,6 +7,7 @@ import type {
 import { createGatewayClient } from '../../src/lib/gateway-client'
 import { gatewayRecurringAmounts } from '../../src/server/family-order/gateway-adapters'
 import {
+  FamilyOrderConflictError,
   FamilyOrderNotFoundError,
   OrderDependencyUnavailableError,
   type RecurringAmountResult,
@@ -131,8 +132,9 @@ function fakeStore(
 function service(
   store: RecurringRiderStore,
   payments: (id: string) => Promise<RecurringAmountResult>,
-  family: { familyId: string; current?: boolean } = { familyId: randomUUID() },
+  family: { familyId: string; current?: boolean; none?: boolean } = { familyId: randomUUID() },
 ) {
+  const asked: (string | undefined)[] = []
   const logs: { message: string; meta?: Record<string, unknown> }[] = []
   const sent: { subscriptionId: string; key: string }[] = []
   const riders = createRecurringRiders({
@@ -144,7 +146,12 @@ function service(
       },
     },
     family: {
-      async buyerFamily() {
+      async buyerFamily(_accountId, familyId) {
+        asked.push(familyId)
+        if (family.none)
+          throw new FamilyOrderConflictError(
+            'A conta não administra a cobrança de uma família ativa.',
+          )
         return {
           familyId: family.familyId,
           assertCurrent() {
@@ -156,7 +163,7 @@ function service(
     clock: () => new Date('2026-12-04T12:00:00.000Z'),
     log: (message, meta) => logs.push({ message, meta }),
   })
-  return { riders, logs, sent }
+  return { riders, logs, sent, asked }
 }
 
 const prepared = (orderId: string): PreparedRiderChange => ({
@@ -366,5 +373,88 @@ describe('criança extra na mensalidade: o adaptador do Payments', () => {
       expect(await errorOf(adapter(200, body).change(subscriptionId, command))).toBeInstanceOf(
         OrderDependencyUnavailableError,
       )
+  })
+})
+
+describe('criança extra na mensalidade: a porta da conta (Família)', () => {
+  const familyId = randomUUID()
+  const accountId = randomUUID()
+  const view: FamilyRecurringRiderView = {
+    orderId: randomUUID(),
+    componentId: randomUUID(),
+    state: 'active',
+    monthlyCents: 4990,
+    coveredUntil: '2026-12-31T15:00:00.000Z',
+    joinedAt: '2026-12-02T10:00:00.000Z',
+    leftAt: null,
+    leaveRequestedAt: null,
+  }
+
+  test('a família vem do Auth pela conta, nunca do corpo', async () => {
+    const requests: { familyId: string }[] = []
+    const { store } = fakeStore(
+      {},
+      {
+        async list(id) {
+          return id === familyId ? [view] : []
+        },
+        async requestLeave(input) {
+          requests.push(input)
+          return { ...view, state: 'leaving', leaveRequestedAt: input.now.toISOString() }
+        },
+      },
+    )
+    const { riders, asked } = service(store, async () => ok(), { familyId })
+    expect(await riders.listForAccount(accountId)).toEqual({ managesBilling: true, riders: [view] })
+    const left = await riders.leaveForAccount(accountId, {
+      orderId: view.orderId,
+      componentId: view.componentId,
+    })
+    expect(left.state).toBe('leaving')
+    expect(requests.map((item) => item.familyId)).toEqual([familyId])
+    expect(asked).toEqual([undefined, undefined])
+    // Corpo com família, conta ou campo a mais é recusado antes de qualquer leitura.
+    for (const body of [
+      { orderId: view.orderId, componentId: view.componentId, familyId: randomUUID() },
+      { orderId: view.orderId, componentId: view.componentId, accountId },
+      { orderId: 'x', componentId: view.componentId },
+    ])
+      expect(
+        await riders.leaveForAccount(accountId, body).then(
+          () => null,
+          (e) => e,
+        ),
+      ).toBeInstanceOf(Error)
+    expect(requests).toHaveLength(1)
+    expect(asked).toHaveLength(2)
+  })
+
+  test('quem não cuida da cobrança vê a lista vazia e não retira nada', async () => {
+    const { store } = fakeStore(
+      {},
+      {
+        async list() {
+          throw new Error('não deveria ler')
+        },
+      },
+    )
+    const { riders } = service(store, async () => ok(), { familyId, none: true })
+    expect(await riders.listForAccount(accountId)).toEqual({ managesBilling: false, riders: [] })
+    expect(
+      await riders
+        .leaveForAccount(accountId, { orderId: view.orderId, componentId: view.componentId })
+        .then(
+          () => null,
+          (e) => e,
+        ),
+    ).toBeInstanceOf(FamilyOrderConflictError)
+    // Autoridade vencida não vira "não cuida": a falha passa.
+    const stale = service(store, async () => ok(), { familyId, current: false }).riders
+    expect(
+      await stale.listForAccount(accountId).then(
+        () => null,
+        (e) => e,
+      ),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
   })
 })
