@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Minha lista (proposta Família 1.8, 04/12/2026)
+
+Ao lado da classificação: `members-courses-saved-list` (`GET /members/courses/saved`, 300/min) e
+`members-course-saved-put`/`-delete` (`PUT|DELETE /members/courses/:slug/saved`, 120/min, corpo até
+1 KB). JWT + `statuses: ['active']`, sem papéis, `membersInternalTransforms`. O literal `saved` vence
+o `:slug` no matcher (curso com slug `saved` fica sombreado no GET). O `kidsMayAccess` já cobre
+`/members/courses/*` para aluno e responsável. Testes: `route-registry.test.ts` e
+`kids-access-policy.test.ts` (blocos "Minha lista").
+
 ## Revisão do Admin (04/12/2026)
 
 `team-authority-routes.ts` expõe a fonte Auth de operação da equipe somente ao HMAC Helpdesk;

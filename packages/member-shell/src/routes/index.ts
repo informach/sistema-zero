@@ -1078,6 +1078,34 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * Minha lista (proposta Família 1.8): marcador privado, sem corpo. Guardar não
+   * matricula; o members decide visibilidade (404) e recusa suporte (403).
+   */
+  const savedCourses = {
+    GET: async () => {
+      const { status, body } = await members.listSavedCourses()
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
+  const savedCourse = {
+    PUT: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const { status, body } = await members.saveCourse(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+    DELETE: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const { status, body } = await members.unsaveCourse(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+
   /** Única mutação do player: marca a aula como concluída (idempotente no members). */
   const lessonComplete = {
     POST: async (_req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
@@ -2062,6 +2090,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     attachmentDownload,
     ebookDownload,
     courseRating,
+    savedCourses,
+    savedCourse,
     masteries: createMasteryRoutes(session, gateway),
     lessonComplete,
     gamificationMe,

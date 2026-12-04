@@ -13,6 +13,7 @@ import type { StudioRemixCapability } from '@sistemazero/member-shell/lib/studio
 import { Input } from '@sistemazero/ui/input'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ArrowLeft, Flag, Lock, MessageCircle, MessagesSquare, Plus, Send } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { StageDot, StageFace, StageLine } from '@/components/community/journey/stage'
@@ -29,6 +30,7 @@ import type {
   HubSpaceView,
   HubThreadView,
 } from '@/lib/types'
+import { ChannelTile, CommunityAgreements, channelSubtitle, hasChannelLook } from './channel-look'
 
 const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
 
@@ -99,6 +101,7 @@ export function SpaceViewClient({
   remixCapability = null,
   showcaseFilter,
   initialChannel = null,
+  embedded = null,
 }: {
   slug: string
   viewerId: string
@@ -107,6 +110,11 @@ export function SpaceViewClient({
   showcaseFilter?: { sort: 'recent' | 'plays'; challengeKey: string | null }
   /** Slug do canal que abre primeiro (`?canal=`, das linhas de canal da Comunidade). */
   initialChannel?: string | null
+  /**
+   * O fórum como a própria página (a Comunidade do Família, `/comunidade`): o título e a frase são
+   * da página, sem o "voltar".
+   */
+  embedded?: { title: string; lead: string } | null
 }) {
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
@@ -143,11 +151,17 @@ export function SpaceViewClient({
   // ── Carga inicial: servidor + canais ──
   useEffect(() => {
     let alive = true
-    Promise.all([
-      apiGet<HubSpaceView>(`/api/hub/spaces/${slug}`),
-      apiGet<{ items: HubChannelView[] }>(`/api/hub/spaces/${slug}/channels`),
-    ])
-      .then(([sp, ch]) => {
+    apiGet<HubSpaceView>(`/api/hub/spaces/${slug}`)
+      .then(async (sp) => {
+        // Bloqueado: o Hub devolve só a vitrine e recusa os canais; a tela diz que está fechado.
+        const none: { items: HubChannelView[] } = { items: [] }
+        if (sp.locked && !showcase) return { sp, ch: none }
+        return {
+          sp,
+          ch: await apiGet<{ items: HubChannelView[] }>(`/api/hub/spaces/${slug}/channels`),
+        }
+      })
+      .then(({ sp, ch }) => {
         if (!alive) return
         setSpace(sp)
         setChannels(ch.items)
@@ -212,7 +226,13 @@ export function SpaceViewClient({
     const nav = channelNav.current
     if (loading || !nav || !activeChannelId || nav.scrollWidth <= nav.clientWidth) return
     const active = nav.querySelector<HTMLElement>('[aria-current="true"]')
-    if (active) nav.scrollLeft = Math.max(0, active.offsetLeft - 8)
+    if (!active) return
+    // Só rola quando o canal ativo está fora da vista, e o deixa no meio: os vizinhos continuam à
+    // mostra dos dois lados (é o que diz que a fileira rola).
+    const left = active.offsetLeft
+    const right = left + active.offsetWidth
+    if (left >= nav.scrollLeft && right <= nav.scrollLeft + nav.clientWidth) return
+    nav.scrollLeft = Math.max(0, left - (nav.clientWidth - active.offsetWidth) / 2)
   }, [loading, activeChannelId])
 
   async function loadMoreThreads() {
@@ -430,6 +450,17 @@ export function SpaceViewClient({
   if (!space) {
     if (showcase)
       return <p className="sz-card p-6 text-muted-foreground">Comunidade não encontrada.</p>
+    if (embedded)
+      return (
+        <>
+          <PageBand title={embedded.title} lead={embedded.lead} />
+          <PageBody className="pt-7">
+            <p role="status" className="sz-card p-6 text-muted-foreground">
+              Não foi possível abrir a Comunidade agora. Tente de novo em instantes.
+            </p>
+          </PageBody>
+        </>
+      )
     return (
       <PageBody className="gap-6">
         <BackLink href="/comunidade" label="Comunidade" />
@@ -517,69 +548,136 @@ export function SpaceViewClient({
 
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
+  const band = embedded ? (
+    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />} />
+  ) : (
+    <PageBand
+      compact
+      back={{ href: '/comunidade', label: 'Comunidade' }}
+      title={space.name}
+      lead={space.description ?? undefined}
+      actions={<ModerationNotices />}
+    />
+  )
+  const helpLine = (
+    <p className="m-0 text-[0.9rem] text-muted-foreground">
+      Problema com acesso ou pagamento? Fale com a gente em{' '}
+      <Link href="/ajuda" prefetch={false} className="sz-link">
+        Ajuda
+      </Link>
+      .
+    </p>
+  )
+  if (space.locked)
+    return (
+      <>
+        {band}
+        <PageBody className="gap-6 pt-7">
+          <section
+            aria-labelledby="comunidade-fechada"
+            className="sz-card flex flex-col items-start gap-3 p-6 md:p-8"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground"
+            >
+              <Lock className="size-6" />
+            </span>
+            <h2 id="comunidade-fechada" className="sz-h3">
+              A Comunidade ainda não está aberta para a sua conta
+            </h2>
+            <p className="m-0 max-w-[40rem] text-muted-foreground">
+              A conversa entre as famílias faz parte da assinatura do Sistema Zero Família. A compra
+              de um curso avulso não inclui a Comunidade.
+            </p>
+            <Link href="/conta" prefetch={false} className="sz-btn-outline mt-1">
+              Ver a minha conta
+            </Link>
+          </section>
+          {helpLine}
+        </PageBody>
+      </>
+    )
   return (
     <>
-      <PageBand
-        compact
-        back={{ href: '/comunidade', label: 'Comunidade' }}
-        title={space.name}
-        lead={space.description ?? undefined}
-        actions={<ModerationNotices />}
-      />
-      <PageBody className="pt-7">
-        <div className="grid items-start gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_20rem_minmax(0,1fr)]">
-          <nav
-            ref={channelNav}
-            aria-label="Canais"
-            className="sz-card-sm scrollbar-subtle relative flex gap-1 overflow-x-auto p-2 lg:flex-col lg:overflow-visible"
-          >
-            <span className="hidden px-3 py-2 font-mono text-[0.85rem] text-muted-foreground lg:block">
-              Canais
-            </span>
-            {channels.map((c) => {
-              const active = channel?.id === c.id
-              return (
-                <button
-                  type="button"
-                  key={c.id}
-                  onClick={() => setChannel(c)}
-                  aria-current={active ? 'true' : undefined}
-                  className={cn(
-                    'flex min-h-[2.6rem] flex-none items-center gap-2.5 whitespace-nowrap rounded-[0.6rem] px-3 text-left transition-colors lg:w-full lg:whitespace-normal',
-                    active
-                      ? 'bg-(--acao-tint) font-bold text-(--acao-texto)'
-                      : 'text-foreground hover:bg-muted',
-                  )}
-                >
-                  {c.postingPolicy === 'staff_only' ? (
-                    <Lock aria-hidden className="size-[1.1rem] flex-none text-muted-foreground" />
-                  ) : (
-                    <span aria-hidden className="w-[1.1rem] flex-none text-center font-bold">
-                      #
+      {band}
+      <PageBody className="gap-6 pt-7">
+        <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] 2xl:grid-cols-[17rem_24rem_minmax(0,1fr)]">
+          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+            <nav
+              ref={channelNav}
+              aria-label="Canais"
+              className="sz-card-sm scrollbar-subtle relative flex gap-1 overflow-x-auto p-2 max-lg:-mx-1 max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:px-1 max-lg:py-1 max-lg:shadow-none lg:flex-col lg:overflow-visible"
+            >
+              <span className="hidden px-3 py-2 font-mono text-[0.85rem] text-muted-foreground lg:block">
+                Canais
+              </span>
+              {channels.map((c) => {
+                const active = channel?.id === c.id
+                return (
+                  <button
+                    type="button"
+                    key={c.id}
+                    onClick={() => setChannel(c)}
+                    aria-current={active ? 'true' : undefined}
+                    className={cn(
+                      'flex min-h-11 flex-none items-center gap-2.5 whitespace-nowrap rounded-full px-4 text-left transition-colors lg:w-full lg:gap-3 lg:whitespace-normal lg:rounded-xl lg:px-3 lg:py-2',
+                      active
+                        ? 'bg-(--acao-tint) font-bold text-(--acao-texto)'
+                        : 'text-foreground hover:bg-muted',
+                    )}
+                  >
+                    {hasChannelLook(c.slug) ? (
+                      <ChannelTile slug={c.slug} className="max-lg:hidden" />
+                    ) : c.postingPolicy === 'staff_only' ? (
+                      <Lock aria-hidden className="size-[1.1rem] flex-none text-muted-foreground" />
+                    ) : (
+                      <span aria-hidden className="w-[1.1rem] flex-none text-center font-bold">
+                        #
+                      </span>
+                    )}
+                    <span className="flex min-w-0 flex-col lg:flex-1">
+                      <span>{c.name}</span>
+                      {channelSubtitle(c) ? (
+                        <span className="hidden font-normal text-[0.85rem] text-muted-foreground lg:block">
+                          {channelSubtitle(c)}
+                        </span>
+                      ) : null}
                     </span>
-                  )}
-                  <span className="min-w-0 lg:flex-1">{c.name}</span>
-                  {c.hasUnread ? (
-                    <span className="size-2.5 flex-none rounded-full bg-primary">
-                      <span className="sr-only">com novidades</span>
-                    </span>
-                  ) : null}
-                </button>
-              )
-            })}
-            {channels.length === 0 ? (
-              <p className="px-3 py-2 text-muted-foreground">Sem canais ainda.</p>
-            ) : null}
-          </nav>
+                    {c.hasUnread ? (
+                      <span className="size-2.5 flex-none rounded-full bg-primary">
+                        <span className="sr-only">com novidades</span>
+                      </span>
+                    ) : null}
+                  </button>
+                )
+              })}
+              {channels.length === 0 ? (
+                <p className="px-3 py-2 text-muted-foreground">Sem canais ainda.</p>
+              ) : null}
+            </nav>
+            <CommunityAgreements className="max-lg:order-last" />
+          </div>
 
           <section
             aria-label="Tópicos do canal"
-            className={cn('flex min-w-0 flex-col gap-3', paneOpen && 'hidden xl:flex')}
+            className={cn('flex min-w-0 flex-col gap-3', paneOpen && 'hidden 2xl:flex')}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="min-w-0 flex-1 text-[0.85rem] text-muted-foreground">
-                {channel ? channel.topic || `#${channel.slug}` : 'Selecione um canal'}
-              </p>
+              {channel ? (
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <h2 className="sz-h3">{channel.name}</h2>
+                  {channelSubtitle(channel) ? (
+                    <p className="m-0 text-[0.9rem] text-muted-foreground">
+                      {channelSubtitle(channel)}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="min-w-0 flex-1 text-[0.85rem] text-muted-foreground">
+                  Selecione um canal
+                </p>
+              )}
               {channel && space.canInteract ? (
                 <button
                   type="button"
@@ -674,13 +772,14 @@ export function SpaceViewClient({
             </section>
           ) : (
             (detail ?? (
-              <div className="sz-card hidden min-w-0 flex-col items-center gap-3 p-10 text-center text-muted-foreground xl:flex">
+              <div className="sz-card hidden min-w-0 flex-col items-center gap-3 p-10 text-center text-muted-foreground 2xl:flex">
                 <MessagesSquare aria-hidden className="size-[2.2rem]" />
                 <p>Escolha um tópico para ler a conversa e comentar.</p>
               </div>
             ))
           )}
         </div>
+        {helpLine}
       </PageBody>
     </>
   )
@@ -795,7 +894,7 @@ function SpaceViewSkeleton() {
           <Skeleton className="h-[2.2rem] w-72 max-w-full" />
         </div>
       </section>
-      <div className="sz-page grid items-start gap-5 pt-7 pb-16 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_20rem_minmax(0,1fr)]">
+      <div className="sz-page grid items-start gap-5 pt-7 pb-16 lg:grid-cols-[17rem_minmax(0,1fr)] 2xl:grid-cols-[17rem_24rem_minmax(0,1fr)]">
         <div className="flex gap-1 overflow-hidden lg:flex-col">
           {SK_CHANNEL_KEYS.map((k) => (
             <Skeleton key={k} className="h-[2.6rem] w-32 rounded-[0.6rem] lg:w-full" />
@@ -809,7 +908,7 @@ function SpaceViewSkeleton() {
             </div>
           ))}
         </div>
-        <Skeleton className="hidden h-[20rem] rounded-[1.2rem] xl:block" />
+        <Skeleton className="hidden h-[20rem] rounded-[1.2rem] 2xl:block" />
       </div>
     </div>
   )
@@ -1036,7 +1135,7 @@ export function ThreadDetail({
       className={cn(
         'sz-card flex min-w-0 scroll-mt-[8rem] flex-col gap-5 p-5 md:p-7',
         paned &&
-          'xl:sticky xl:top-6 xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto xl:overscroll-contain',
+          '2xl:sticky 2xl:top-6 2xl:max-h-[calc(100dvh-3rem)] 2xl:overflow-y-auto 2xl:overscroll-contain',
       )}
     >
       <button
@@ -1044,7 +1143,7 @@ export function ThreadDetail({
         onClick={onBack}
         className={cn(
           'inline-flex min-h-[2.4rem] items-center gap-2 self-start font-bold text-foreground hover:text-(--link)',
-          paned && 'xl:hidden',
+          paned && '2xl:hidden',
         )}
       >
         <ArrowLeft aria-hidden className="size-5" /> {backLabel}

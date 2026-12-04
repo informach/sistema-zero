@@ -34,6 +34,7 @@ import {
   learningAttempts,
   learningLessonSubjects,
   learningPreferences,
+  learningSavedCourses,
   lessonBlockProgress,
   lessonCompletions,
   lessonEvidence,
@@ -421,6 +422,15 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           and(
             eq(learningPreferences.subjectKind, 'adult_account'),
             eq(learningPreferences.subjectId, accountId),
+          ),
+        )
+      // "Minha lista" (Família 1.8): só o namespace adulto explícito, como as preferências.
+      await tx
+        .delete(learningSavedCourses)
+        .where(
+          and(
+            eq(learningSavedCourses.subjectKind, 'adult_account'),
+            eq(learningSavedCourses.subjectId, accountId),
           ),
         )
       await tx

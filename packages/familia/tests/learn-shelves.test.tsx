@@ -1,0 +1,158 @@
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useState } from 'react'
+import { SaveCourseButton } from '../src/components/familia/learn/save-course-button'
+import {
+  continueWatching,
+  type LearnCourse,
+  readLearnTab,
+  savedShelf,
+  shelfCourseState,
+} from '../src/lib/learn-shelves'
+
+/**
+ * O Aprender em prateleiras (proposta Família 1.8): o que entra em "Continue assistindo" e em
+ * "Minha lista", o estado de cada cartão e o botão que guarda o curso (privado; nada de acesso).
+ */
+let seq = 0
+function course(overrides: Partial<LearnCourse> = {}): LearnCourse {
+  seq += 1
+  return {
+    courseId: `00000000-0000-4000-8000-${String(seq).padStart(12, '0')}`,
+    courseSlug: `curso-${seq}`,
+    title: `Curso ${seq}`,
+    subtitle: null,
+    coverImageUrl: null,
+    hasAccess: true,
+    salesPageUrl: null,
+    progress: null,
+    ...overrides,
+  }
+}
+const progress = (completedLessons: number, totalLessons = 4) => ({
+  completedLessons,
+  totalLessons,
+  percent: Math.round((completedLessons / totalLessons) * 100),
+})
+
+describe('as prateleiras', () => {
+  test('aba desconhecida ou ausente é a de todas as trilhas', () => {
+    expect(readLearnTab(null)).toBe('todas')
+    expect(readLearnTab('qualquer')).toBe('todas')
+    expect(readLearnTab('minha-lista')).toBe('minha-lista')
+    expect(readLearnTab('trilha-3d')).toBe('trilha-3d')
+  })
+
+  test('Continue assistindo: só o começado, não concluído, com acesso e sem a trava da Jornada', () => {
+    const started = course({ progress: progress(1) })
+    const list = [
+      course(),
+      started,
+      course({ progress: progress(4) }),
+      course({
+        progress: progress(2),
+        milestones: { completed: true } as LearnCourse['milestones'],
+      }),
+      course({ progress: progress(2), hasAccess: false }),
+      course({
+        progress: progress(2),
+        careerLock: { locked: true } as LearnCourse['careerLock'],
+      }),
+    ]
+    expect(continueWatching(list)).toEqual([started])
+  })
+
+  test('Minha lista segue a ordem da lista e omite o que o catálogo não mostra mais', () => {
+    const a = course()
+    const b = course()
+    const gone = '99999999-0000-4000-8000-000000000000'
+    expect(
+      savedShelf([{ courseId: b.courseId }, { courseId: gone }, { courseId: a.courseId }], [a, b]),
+    ).toEqual([b, a])
+  })
+
+  test('estado do cartão: cadeado, trava da Jornada, concluído, em andamento, começar', () => {
+    expect(shelfCourseState(course({ hasAccess: false }))).toBe('locked')
+    expect(
+      shelfCourseState(course({ careerLock: { locked: true } as LearnCourse['careerLock'] })),
+    ).toBe('journey-locked')
+    expect(shelfCourseState(course({ progress: progress(4) }))).toBe('done')
+    expect(shelfCourseState(course({ progress: progress(1) }))).toBe('progress')
+    expect(shelfCourseState(course())).toBe('start')
+  })
+})
+
+describe('o botão Minha lista', () => {
+  const originalFetch = globalThis.fetch
+  let calls: { path: string; method: string }[] = []
+  let status = 200
+
+  beforeEach(() => {
+    calls = []
+    status = 200
+    globalThis.fetch = Object.assign(
+      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+        calls.push({ path: String(input), method: init?.method ?? 'GET' })
+        return status === 200
+          ? Response.json({ saved: init?.method === 'PUT' })
+          : Response.json(
+              { error: { code: 'COURSE_NOT_FOUND', message: 'Curso não encontrado.' } },
+              { status },
+            )
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+  })
+  afterEach(() => {
+    globalThis.fetch = originalFetch
+  })
+
+  function Harness({ initial = false }: { initial?: boolean }) {
+    const [saved, setSaved] = useState(initial)
+    return (
+      <SaveCourseButton
+        courseSlug="farol e cia"
+        courseTitle="Farol"
+        saved={saved}
+        onChange={setSaved}
+      />
+    )
+  }
+
+  test('guarda com PUT e tira com DELETE, no caminho do curso', async () => {
+    render(<Harness />)
+    const button = screen.getByRole('button', { name: 'Guardar Farol na Minha lista' })
+    expect(button.getAttribute('aria-pressed')).toBe('false')
+    await act(async () => fireEvent.click(button))
+    await waitFor(() =>
+      expect(
+        screen
+          .getByRole('button', { name: 'Tirar Farol da Minha lista' })
+          .getAttribute('aria-pressed'),
+      ).toBe('true'),
+    )
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Tirar Farol da Minha lista' })),
+    )
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Guardar Farol na Minha lista' })).toBeTruthy(),
+    )
+    expect(calls).toEqual([
+      { path: '/api/members/courses/farol%20e%20cia/saved', method: 'PUT' },
+      { path: '/api/members/courses/farol%20e%20cia/saved', method: 'DELETE' },
+    ])
+  })
+
+  test('recusa do servidor: volta atrás e a frase fica para o leitor de tela', async () => {
+    status = 404
+    render(<Harness />)
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Guardar Farol na Minha lista' })),
+    )
+    await waitFor(() =>
+      expect(screen.getByRole('status').textContent).toBe('Curso não encontrado.'),
+    )
+    const button = screen.getByRole('button', { name: 'Guardar Farol na Minha lista' })
+    expect(button.getAttribute('aria-pressed')).toBe('false')
+  })
+})

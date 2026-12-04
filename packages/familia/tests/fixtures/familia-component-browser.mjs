@@ -58,12 +58,21 @@ export async function runFamiliaComponentBrowser(options, verify) {
         'browser',
         '--define',
         'process.env={"NODE_ENV":"production"}',
-        '--outfile',
-        join(temp, 'fixture.js'),
+        // Pasta, não arquivo: um componente que importa o próprio CSS (o editor de texto do
+        // fórum) gera `fixture.css` ao lado, servido depois do CSS do app.
+        '--outdir',
+        temp,
+        '--entry-naming',
+        'fixture.[ext]',
+        '--asset-naming',
+        'fixture-asset.[ext]',
       ],
       { cwd: appRoot, stdio: 'pipe' },
     )
     const js = readFileSync(join(temp, 'fixture.js'))
+    const ownCss = existsSync(join(temp, 'fixture.css'))
+      ? readFileSync(join(temp, 'fixture.css'), 'utf8')
+      : ''
     server = createServer(async (request, response) => {
       const url = new URL(request.url, 'http://local')
       requests.push(request.url)
@@ -83,7 +92,7 @@ export async function runFamiliaComponentBrowser(options, verify) {
         }
         if (url.pathname === '/style.css') {
           response.writeHead(200, { 'content-type': 'text/css' })
-          return response.end(fonts.css + css)
+          return response.end(fonts.css + css + ownCss)
         }
         if (fonts.assets.has(url.pathname)) {
           response.writeHead(200, { 'content-type': 'font/woff2' })

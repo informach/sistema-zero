@@ -178,6 +178,8 @@ export interface MembersRoutesDeps {
       'state' | 'issue' | 'list' | 'exported'
     >
     downloads: Pick<LearningCourseExecution['downloads'], 'attachment' | 'ebook' | 'material'>
+    /** "Minha lista" (Família 1.8): marcador privado, sem acesso nem progresso. */
+    saved: Pick<LearningCourseExecution['saved'], 'list' | 'save' | 'remove'>
     materialActors: Pick<LearningCourseExecution['materialActors'], 'resolve'>
   }
   /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
@@ -1131,6 +1133,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { body: ParentReportPrefsBody },
       )
+      // "Minha lista" (proposta Família 1.8): o literal `saved` vence o `:slug` no roteador.
+      .get('/courses/saved', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.courseExecution.saved.list(courseRequest(headers))
+      })
       .get(
         '/courses/:slug',
         ({ headers, params, query }) =>
@@ -1161,6 +1168,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           })
         },
         { body: CourseRatingBody, params: SlugParams },
+      )
+      // Guardar/tirar da "Minha lista": sem corpo, idempotentes, mesma identidade da classificação.
+      .put(
+        '/courses/:slug/saved',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.courseExecution.saved.save(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      .delete(
+        '/courses/:slug/saved',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.courseExecution.saved.remove(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
       )
       .get(
         '/courses/:slug/lessons/:lessonId',

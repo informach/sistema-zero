@@ -10,6 +10,94 @@ compatibilidade: a chave de serviço `community` no Railway/CI (`.railway/servic
 internas `src/components/community/`. As seções abaixo com data anterior falam "community" no
 sentido de hoje: este app.
 
+## Aprender em prateleiras e "Minha lista" (proposta Família 1.8, 04/12/2026)
+
+Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/aprender.jpg`. A página
+(`app/(app)/aprender/page.tsx`) lê Meus cursos, o catálogo e a lista (`listSavedCoursesReadonly`,
+`GET /members/courses/saved`) e entrega tudo ao `LearnCatalog` (`components/familia/learn/`).
+- **Abas** (`?aba=`, `readLearnTab` em `lib/learn-shelves.ts`): todas as trilhas, uma por trilha
+  com curso publicado (hoje Jogos 2D e 3D, `summarizeTrack`) e Minha lista. Aba desconhecida = todas.
+- **Busca no alto**, no MESMO `useCatalogFilters` dos filtros de "Todos os cursos" (`?q=` com
+  espera, `?acesso=&ordem=` na hora): com busca, as abas e as prateleiras saem e ficam os resultados.
+  O `CatalogFilterBar` perdeu o campo de busca. O hook e o `applyCatalogSort` ficaram genéricos
+  (`T extends CatalogCourseView`) para o `progress` atravessar o filtro.
+- **Aba de todas**: "Continue assistindo" (`continueWatching`: começado, não concluído, com acesso e
+  sem a trava da Jornada), "Minha lista" (`savedShelf`, na ordem da lista, casada por `courseId`;
+  salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
+  `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
+  uma prateleira por nível. ⚠️ Nada de duração, professor ou trilha temática: o catálogo ainda não
+  tem (as trilhas editoriais chegam na Etapa 3). Não inventar.
+- **`ShelfCourseCard`**: capa com o título por cima e o estado embaixo (`shelfCourseState`). O botão
+  `SaveCourseButton` fica SOBRE a capa mas é irmão do link (botão dentro de link não vale). Curso
+  fora do acesso abre a oferta (`lockedCourseLink`) em outra aba, com o aviso; travado pela Jornada
+  leva ao que falta (`creatorCourseLockPresentation`).
+- **`SaveCourseButton`**: `PUT`/`DELETE /api/members/courses/:slug/saved` (atalhos para
+  `shell.routes.savedCourse`; a lista é `shell.routes.savedCourses`). Muda na hora e volta atrás na
+  recusa, com a frase no `role="status"`. Guardar é PRIVADO: não matricula nem libera nada.
+- A lista que não pôde ser lida vira `saved: null`: só a lista some (aviso na aba), o resto segue.
+- Saíram `CourseCatalogClient` e `TrackCard` (sem uso depois das prateleiras).
+- Testes: `tests/learn-shelves.test.tsx` (réguas e o botão) e `tests/learn-browser.mjs` (fixture
+  `tests/fixtures/learn-browser.tsx` com roteador de prova; abas, guardar, busca, 1280 e 390 px).
+
+## Início com "A semana de <filho>" (proposta Família 1.8, 04/12/2026)
+
+Telas: `telas/inicio-*.jpg`. `app/(app)/page.tsx` lê, além do de sempre, a lista (`listSavedCoursesReadonly`),
+as crianças da família (`readFamilyChildren`: só com `canViewParentArea`; diretório do responsável +
+fotos) e a identidade pública própria (a resposta "para quem é").
+- **`ChildWeekSection`** (`components/familia/home/child-week.tsx`): um cartão por criança com a
+  linha da semana (`childWeekLine`: aulas concluídas e tempo em dias ativos), o botão "Abrir o Kids
+  de X" e três blocos: "Praticou esta semana" (cada habilidade é um `<details>` que mostra o que
+  CONTA COMO REGISTRO dela, de `SKILLS[id].records`, e leva ao progresso; nota "Mostra o que X fez, e
+  não mede o quanto sabe."), "Em andamento" e "Tempo hoje" (uso de hoje contra o limite diário).
+  Leituras: `/api/familia/children-stats`, `/children/:id/usage` e `/controls`. Uma leitura que falha
+  some sozinha ("Sem leitura agora."). Sem "sessões" nem "último acesso": não há esse dado.
+- **`ChildLaterNotice`**: quem respondeu "por enquanto só eu" e não tem criança vê um aviso que se
+  fecha (`localStorage` `sz:familia:aviso-crianca-depois`) com "Cadastrar uma criança".
+- **`SavedShelf`**: a "Minha lista" no Início; tirar da lista tira o cartão; "Ver tudo" →
+  `/aprender?aba=minha-lista`. A busca do Início é um `GET /aprender?q=`.
+- Testes: `tests/child-week.test.ts` e `tests/home-family-browser.mjs`.
+
+## Criar jogos: "Minha Jornada | Acompanhar X" (proposta Família 1.8, 04/12/2026)
+
+Tela: `telas/criar-jornada.jpg`. Com criança na família (`readFamilyChildren`, agora em
+`server/family-children.ts`, o mesmo do Início), a faixa de `/criar/jornada` ganha o
+`JourneySwitch` (`components/familia/criar/journey-switch.tsx`: links, `?acompanhar=<perfil>`,
+`aria-current`). Com um perfil da família, o corpo vira o `ChildJourney` (mesmo acompanhamento da
+área dos pais, `/api/familia/children-stats`, guarda conferida no servidor): o mapa da criança
+(`ChildCreatorStepper`: os mesmos postos, SEM nenhum link, "Theo está aqui"), o que falta para a
+próxima conquista (`CurriculumProgress`) e "Ver o progresso de X". Perfil fora da família cai na
+Jornada do próprio adulto. Na prévia de conteúdo (equipe) as crianças nem são lidas.
+- `JourneyStepper`: `href` virou opcional (sem ele o posto só mostra) e os rótulos `here` e
+  `reachedLabel` mudam o "Você está aqui"/"Você chegou".
+- O rótulo é "Acompanhar Theo", sem artigo (o nome não diz o gênero).
+- Teste: `tests/child-journey-browser.mjs` (a projeção do currículo roda no Bun: no navegador o
+  core usa o hash do Node).
+
+## Comunidade = o fórum dos adultos (proposta Família 1.8, 04/12/2026)
+
+Tela: `telas/comunidade.jpg`. `/comunidade` É o fórum `clube-dos-criadores-adulto` do Hub
+(`CREATOR_CLUB_SLUGS.adult`, core `creations`), pelo `SpaceViewClient` com `embedded` (título
+"Comunidade" e a frase da proposta, sem "voltar"). `/comunidade/clube-dos-criadores-adulto` redireciona
+para lá (mantém `?canal=`); outros espaços seguem em `/comunidade/[slug]`.
+- **Canais**: os quatro do seed do Hub (`packages/hub/scripts/community-seed-plan.ts`): Recados da
+  equipe (só a equipe publica), Dia a dia em casa, Telas e aparelhos e Criando jogos. A cara de cada um
+  (ícone e cor) e a linha de baixo (tópico; nos Recados, "Só a equipe publica") estão em
+  `components/familia/community/channel-look.tsx`; canal novo sem cara usa `#`/cadeado.
+- **Combinados** (`CommunityAgreements`) embaixo dos canais (no celular, depois dos tópicos) e
+  "Problema com acesso ou pagamento? Fale com a gente em Ajuda." no pé.
+- Duas colunas (canais + tópicos; a conversa ocupa o lugar da lista) até `2xl`, três a partir dele.
+- **Fechado** (`space.locked`): os canais nem são pedidos; a tela diz que a Comunidade faz parte da
+  assinatura e que o curso avulso não a inclui (regra da proposta), com "Ver a minha conta".
+- O `SpaceViewClient` saiu de `app/(app)/comunidade/[slug]/` para `components/familia/community/`
+  (serve à Comunidade, aos outros espaços e ao Mural). Saiu o `CommunityHomeClient` e o cartão
+  "Como você aparece" (o nome público agora é o apelido do Auth, em Minha família). Desafio do mês e
+  Ranking seguem pelos atalhos de Criar jogos e de Seu progresso.
+- ⚠️ **Pendente no Hub:** a proposta pede "busca e seguir" no canal; o Hub ainda não tem busca de
+  tópicos nem seguir. Não simular no navegador.
+- Testes: `tests/community-browser.mjs` (fixture `tests/fixtures/community-browser.tsx`; canais,
+  combinados, conversa aberta, 390 px e fechado). O harness `familia-component-browser.mjs` agora
+  empacota em pasta e serve o CSS próprio dos componentes (o editor de texto).
+
 ## Boas-vindas do adulto (proposta Família 1.8a, 04/12/2026)
 
 "Cada adulto usa sua conta, completa o nome do certificado e escolhe seu apelido público. A

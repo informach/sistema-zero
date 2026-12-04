@@ -21,4 +21,5 @@ export const {
   getTeacherThreadsUnreadReadonly,
   getProfileAllowanceReadonly,
   listChildAvatarsReadonly,
+  listSavedCoursesReadonly,
 } = shell.members

@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Minha lista (proposta Família 1.8, 04/12/2026)
+
+Cliente do members (`src/server/clients.ts`): `listSavedCoursesReadonly()` (Server Components, sem
+refresh), `listSavedCourses()`, `saveCourse(slug)` (PUT sem corpo) e `unsaveCourse(slug)` (DELETE),
+tipados com `SavedCourseView`/`SaveCourseResponse`/`UnsaveCourseResponse` do core. Rotas da fábrica:
+`savedCourses: { GET }` e `savedCourse: { PUT, DELETE }` (ctx `{ params: Promise<{ slug }> }`), as
+escritas com `requireWritableSession` como a classificação. Guardar não matricula. Os `route.ts`
+dos apps (`/api/members/courses/saved`, `/api/members/courses/[slug]/saved`) são de cada app
+(o Família já tem os dois). Teste:
+`tests/saved-courses-routes.test.ts`.
+
 ## O que subiu do Kids com a área dos pais (04/12/2026, proposta Família 1.6)
 
 A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps usam subiu para cá.

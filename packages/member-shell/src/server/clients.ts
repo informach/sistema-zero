@@ -4,7 +4,12 @@ import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemaz
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
-import type { LearningCourseDeliveryActor } from '@sistemazero/core/learning-identity'
+import type {
+  LearningCourseDeliveryActor,
+  SaveCourseResponse,
+  SavedCourseView,
+  UnsaveCourseResponse,
+} from '@sistemazero/core/learning-identity'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import type { CreatorMasteriesResponse, CreatorMasteryEvidenceResponse } from '../lib/mastery'
 import 'server-only'
@@ -1416,6 +1421,26 @@ export function createMembersClient(
       },
     ): Promise<GatewayResponse<CourseRatingView>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/rating`, { method: 'PUT', body })
+    },
+
+    /**
+     * Minha lista (proposta Família 1.8): marcador privado do aluno. Guardar não
+     * matricula nem libera conteúdo; o members recusa suporte e prévia da equipe.
+     * `...Readonly` é para Server Components (sem refresh de cookie).
+     */
+    listSavedCoursesReadonly(): Promise<GatewayResponse<{ courses: SavedCourseView[] }>> {
+      return gw.gatewayFetchReadonly('/members/courses/saved')
+    },
+    listSavedCourses(): Promise<GatewayResponse<{ courses: SavedCourseView[] }>> {
+      return gw.gatewayFetch('/members/courses/saved')
+    },
+    /** Idempotente: repetir devolve o primeiro `savedAt`. */
+    saveCourse(slug: string): Promise<GatewayResponse<SaveCourseResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/saved`, { method: 'PUT' })
+    },
+    /** Idempotente: tirar o que não estava guardado também responde `{saved:false}`. */
+    unsaveCourse(slug: string): Promise<GatewayResponse<UnsaveCourseResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/saved`, { method: 'DELETE' })
     },
 
     /** Submete o quiz (score no servidor; correções/gabarito só na resposta). */

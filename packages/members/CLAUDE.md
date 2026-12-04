@@ -1,5 +1,41 @@
 # CLAUDE.md — @sistemazero/members
 
+## Minha lista (proposta Família 1.8) (04/12/2026)
+
+Marcador PRIVADO de curso do aluno. Guardar NÃO matricula, não concede acesso, não toca progresso e
+ninguém mais vê. Modelado na classificação nativa (`learning_course_ratings`), sem
+`LearningCourseAuthorization` (essa exige direito de acesso): usa a identidade própria
+(`LearningOwnIdentityService`) e a visibilidade do curso.
+- **Tabela** `learning_saved_courses` (migration gerada `0239_aromatic_lockjaw`, só CREATE TABLE,
+  FK e índice): PK `(subject_kind, subject_id, course_id)`, `creator_account_snapshot_id`, `saved_at`,
+  FK do curso em cascata, CHECK de sujeito igual ao da classificação, índice
+  `(subject_kind, subject_id, saved_at desc, course_id)`. Namespace por sujeito: adulto e perfil com
+  UUID igual ficam separados.
+- **Camadas:** porta `domain/ports/learning-saved-course-repository.port.ts`, regra pura
+  `domain/learning/saved-course.ts` (`isSavedCourseVisible`: curso acessível e gravado; perfil de
+  estudo só curso Kids para crianças; adulto nunca esse; sessão de responsável só `learner: parents`),
+  `DrizzleLearningSavedCourseRepository` (`withLearningStorageRead/Write`; `save` trava o curso FOR
+  SHARE e reconfere a visibilidade pelo espaço; `onConflictDoNothing` mantém o PRIMEIRO `saved_at`),
+  `LearnerSavedCoursesService` (`application/learning`), composto em
+  `learning-course-execution.composition.ts` como `courseExecution.saved`.
+- **Rotas** (`members.routes.ts`, `private, no-store`): `GET /members/courses/saved` →
+  `{courses:[{courseId,courseSlug,savedAt}]}` (mais novo primeiro, até `SAVED_COURSES_LIMIT` 200;
+  lê até 1000 linhas e OMITE o curso que ficou invisível, sem apagar a linha);
+  `PUT /members/courses/:slug/saved` (sem corpo) → `{saved:true,savedAt}`, idempotente;
+  `DELETE` → `{saved:false}`, idempotente. Curso invisível ou inexistente = 404 (como a
+  classificação). Suporte (`x-auth-impersonator-id`/modo readonly) e equipe (prévia ou papel de equipe
+  em sessão regular) = 403; sem identidade = 401. Schemas em `@sistemazero/core/learning-identity`
+  (`saved-course.ts`). ⚠️ A rota literal `/courses/saved` vem antes de `/courses/:slug`: um curso com
+  slug literal `saved` ficaria sombreado no GET.
+- **Ciclo de vida:** `adult-removal-peer.repository.ts` (passo `learning_saved_courses`, só
+  `adult_account` exato) e `user-data-purge.repository.ts` (adulto) apagam as linhas. ⚠️ Linhas de
+  `learner_profile` ainda não têm apagador, como os demais fatos nativos (classificação incluída): entra
+  na remoção V2 do perfil. Não entra em histórico do Admin nem em indicadores (é marcador, não
+  aprendizagem).
+- Testes: `tests/unit/learner-saved-courses.service.test.ts`, `tests/integration/saved-courses.test.ts`
+  (fake `tests/fakes/learning-saved-courses-in-memory.ts`) e o opt-in
+  `tests/db/learning-saved-courses.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Publicação e leituras do Admin (revisão, 04/12/2026)
 
 - `withEditorialPublicationInTransaction` mantém qualificação, efeito de conteúdo e fechamento

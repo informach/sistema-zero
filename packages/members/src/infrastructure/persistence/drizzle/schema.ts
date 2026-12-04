@@ -1165,6 +1165,35 @@ export const learningCourseRatings = members.table(
   ],
 )
 
+// "Minha lista" (proposta Família 1.8, 04/12/2026): marcador privado do sujeito de estudo, no
+// mesmo namespace nativo da classificação. Não concede acesso nem matrícula; curso apagado leva a
+// linha junto, curso que ficou invisível só sai da leitura.
+export const learningSavedCourses = members.table(
+  'learning_saved_courses',
+  {
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    savedAt: timestamp('saved_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subjectKind, t.subjectId, t.courseId] }),
+    index('learning_saved_courses_subject_saved_idx').on(
+      t.subjectKind,
+      t.subjectId,
+      t.savedAt.desc(),
+      t.courseId,
+    ),
+    check(
+      'learning_saved_courses_subject_ck',
+      sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.subjectId}=${t.creatorAccountSnapshotId})`,
+    ),
+  ],
+)
+
 // ── Gamificação (XP/streak/badges — fatia 06/2026, vitrine v1 = kids) ───────
 export const xpSourceTypeEnum = members.enum('xp_source_type', [
   'lesson_complete',
