@@ -81,29 +81,61 @@ async function createFrameWindow(host: HTMLElement, slot: PlayerSlot): Promise<F
     GAME_3D_MODEL_NAMES.map((name) => [name, { kind: 'model3d', dataUrl: makeAnimatedGlb(name) }]),
   )
   // O runtime como a prévia o carrega: um módulo com o texto composto, sem nada a mais.
-  const executeModule = (source: string) =>
-    new Promise<void>((resolve, reject) => {
-      const script = doc.createElement('script')
-      script.type = 'module'
-      script.textContent = source
-      script.onload = () => {
-        script.remove()
-        resolve()
-      }
-      script.onerror = () => {
-        script.remove()
-        reject(new Error('O módulo do Jogo 3D não carregou.'))
-      }
-      doc.body.appendChild(script)
-    })
-  await executeModule(gameThreeDRuntime)
-  const api = raw.SZGame3D as Game3dTestApi | undefined
-  if (!api) throw new Error('O runtime do Jogo 3D não iniciou no iframe.')
-  /** O projeto da criança, como ela o escreve: outro módulo, que roda depois do runtime. */
-  const run = async () => {
-    await executeModule(GAME_3D_SOLO_SCRIPT)
-    if (!api.currentScene()) throw new Error('O módulo do projeto terminou sem uma cena viva.')
+  const runtime = doc.createElement('script')
+  runtime.type = 'module'
+  runtime.textContent = gameThreeDRuntime
+  let runtimeError = false
+  runtime.onerror = () => {
+    runtimeError = true
   }
+  doc.body.appendChild(runtime)
+  // Inline module scripts execute without a load event in Chromium. Observe the actual API;
+  // this is bounded condition polling, not an assumed delay before starting the project.
+  const runtimeDeadline = performance.now() + 10_000
+  while (!raw.SZGame3D && !runtimeError && performance.now() < runtimeDeadline)
+    await new Promise((done) => setTimeout(done, 25))
+  const api = raw.SZGame3D as Game3dTestApi | undefined
+  runtime.remove()
+  if (!api || runtimeError) {
+    iframe.remove()
+    throw new Error('O runtime do Jogo 3D não iniciou no iframe.')
+  }
+  /** O projeto da criança, como ela o escreve: outro módulo, que roda depois do runtime. */
+  const run = () =>
+    new Promise<void>((resolve, reject) => {
+      const project = doc.createElement('script')
+      project.type = 'module'
+      project.textContent = GAME_3D_SOLO_SCRIPT
+      const previous = api.currentScene()
+      let settled = false
+      const finish = (error?: Error) => {
+        if (settled) return
+        settled = true
+        clearTimeout(deadline)
+        unsubscribe()
+        win.removeEventListener('error', onError)
+        project.remove()
+        if (error) reject(error)
+        else resolve()
+      }
+      const onError = (event: ErrorEvent) =>
+        finish(new Error(`O módulo do projeto falhou: ${event.message}`))
+      const deadline = setTimeout(
+        () => finish(new Error('O projeto não criou sua cena no prazo.')),
+        10_000,
+      )
+      const unsubscribe = api.onLifecycle((event) => {
+        if (event.type === 'dispose')
+          finish(new Error('O projeto foi descartado durante a abertura.'))
+        else if (event.scene && event.scene !== previous && event.scene === api.currentScene())
+          finish()
+        else if (event.type === 'restart' && !event.scene)
+          finish(new Error('O projeto terminou sem cena.'))
+      })
+      win.addEventListener('error', onError)
+      project.onerror = () => finish(new Error('O módulo do projeto não carregou.'))
+      doc.body.appendChild(project)
+    })
 
   // Só observa: quem treme a câmera continua sendo o runtime.
   let shakes = 0
