@@ -58,6 +58,7 @@
     "./access-rights": "./src/access-rights/index.ts",
     "./scholarships": "./src/scholarships/index.ts",
     "./support-routing": "./src/support-routing/index.ts",
+    "./team-operations": "./src/team-operations/index.ts",
     "./learning-context": "./src/learning-context/index.ts",
     "./activity-attempts": "./src/activity-attempts/index.ts",
     "./pensa": "./src/pensa/index.ts",

@@ -38,6 +38,7 @@ import {
   supportChannelsHelpdeskRoutes,
   supportRoutingGatewayRoutes,
 } from './src/infrastructure/config/support-routing-routes'
+import { teamOperationsGatewayRoutes } from './src/infrastructure/config/team-operations-routes'
 
 /**
  * Config declarativa do gateway. Adicionar/expor um serviço = editar este arquivo
@@ -5523,6 +5524,7 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     ...supportChannelsHelpdeskRoutes(helpdeskInternalTransforms),
+    ...teamOperationsGatewayRoutes(helpdeskInternalTransforms),
     {
       id: 'helpdesk-portal-write',
       methods: ['POST'],

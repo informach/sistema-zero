@@ -102,3 +102,17 @@ export class AiNotConfiguredError extends DomainError {
     super(message)
   }
 }
+
+// ── Operação da equipe (filas, ausências, "Passar para") ─────────────────────
+export class TeamInputInvalidError extends DomainError {
+  readonly code = 'TEAM_INPUT_INVALID'
+  constructor(message = 'Dados da equipe inválidos') {
+    super(message)
+  }
+}
+export class TeamAbsenceNotFoundError extends DomainError {
+  readonly code = 'TEAM_ABSENCE_NOT_FOUND'
+  constructor(message = 'Ausência não encontrada') {
+    super(message)
+  }
+}

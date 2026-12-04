@@ -1,0 +1,335 @@
+import { z } from 'zod'
+import { saoPauloDayKey } from '../time'
+
+/**
+ * Operação da equipe do Sistema Zero (proposta de melhoria do admin, 03/12/2026): cada fila da
+ * Caixa tem dono, substituto e prazo; ausências dizem quem cobre; "Passar para" muda o dono de
+ * um item só. Contratos puros, sem I/O: o Helpdesk guarda, o admin mostra e decide a ordem.
+ */
+
+/** As filas da Caixa, na ordem em que aparecem. */
+export const TEAM_QUEUE_KEYS = [
+  'duvidas',
+  'ajuda',
+  'projetos',
+  'recados',
+  'comunidade',
+  'protegidos',
+] as const
+export type TeamQueueKey = (typeof TEAM_QUEUE_KEYS)[number]
+
+export const TEAM_QUEUE_LABELS: Record<TeamQueueKey, string> = {
+  duvidas: 'Dúvidas das aulas',
+  ajuda: 'Ajuda',
+  projetos: 'Projetos e revisões',
+  recados: 'Recados',
+  comunidade: 'Comunidade',
+  protegidos: 'Casos protegidos',
+}
+
+/**
+ * Prazo inicial de cada fila, em horas corridas, até a administração ajustar em Equipe e filas.
+ * Dúvidas são triadas toda sexta (uma semana); casos protegidos pedem resposta no mesmo dia.
+ */
+export const DEFAULT_TEAM_QUEUE_DEADLINE_HOURS: Record<TeamQueueKey, number> = {
+  duvidas: 168,
+  ajuda: 24,
+  projetos: 72,
+  recados: 48,
+  comunidade: 24,
+  protegidos: 12,
+}
+
+/** Só a administração vê e configura esta fila (denúncia e privacidade, P1-14). */
+export const ADMIN_ONLY_TEAM_QUEUES: readonly TeamQueueKey[] = ['protegidos']
+
+export const MAX_TEAM_QUEUE_DEADLINE_HOURS = 24 * 30
+
+const uuid = z.string().uuid()
+const personName = z.string().trim().min(1).max(120)
+
+/** `AAAA-MM-DD` que existe no calendário (31/02 e 13º mês são recusados na borda, não no banco). */
+export function isRealDayKey(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01') return false
+  const parsed = new Date(`${value}T12:00:00.000Z`)
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
+}
+
+const dayKey = z.string().refine(isRealDayKey, 'Use uma data que existe, no formato AAAA-MM-DD')
+
+export const teamQueueKeySchema = z.enum(TEAM_QUEUE_KEYS)
+
+/** Uma pessoa da equipe guardada com o nome da época (snapshot, sem FK entre serviços). */
+export const teamPersonSchema = z.object({ userId: uuid, name: personName }).strict()
+export type TeamPerson = z.infer<typeof teamPersonSchema>
+
+/**
+ * O cadastro da equipe que trabalha nas filas: só quem está aqui, ativo, pode ser dono,
+ * substituto, cobertura ou receber um item. As horas planejadas e de reserva por semana são as
+ * da proposta Família (Helena 24 + 6, Júlio 24 + 6, Vivianne 8 + 2) e alimentam a capacidade.
+ */
+export const teamMemberViewSchema = z
+  .object({
+    userId: uuid,
+    name: personName,
+    active: z.boolean(),
+    plannedHours: z.number().int().min(0).max(60),
+    reserveHours: z.number().int().min(0).max(60),
+    updatedBy: teamPersonSchema,
+    updatedAt: z.string().datetime(),
+  })
+  .strict()
+export type TeamMemberView = z.infer<typeof teamMemberViewSchema>
+
+export const teamMemberUpsertSchema = z
+  .object({
+    name: personName,
+    active: z.boolean(),
+    plannedHours: z.number().int().min(0).max(60),
+    reserveHours: z.number().int().min(0).max(60),
+  })
+  .strict()
+export type TeamMemberUpsert = z.infer<typeof teamMemberUpsertSchema>
+
+export const teamQueueViewSchema = z
+  .object({
+    key: teamQueueKeySchema,
+    label: z.string(),
+    owner: teamPersonSchema.nullable(),
+    substitute: teamPersonSchema.nullable(),
+    deadlineHours: z.number().int().min(1).max(MAX_TEAM_QUEUE_DEADLINE_HOURS),
+    updatedBy: teamPersonSchema.nullable(),
+    updatedAt: z.string().datetime().nullable(),
+  })
+  .strict()
+export type TeamQueueView = z.infer<typeof teamQueueViewSchema>
+
+export const teamQueueUpdateSchema = z
+  .object({
+    owner: teamPersonSchema.nullable(),
+    substitute: teamPersonSchema.nullable(),
+    deadlineHours: z.number().int().min(1).max(MAX_TEAM_QUEUE_DEADLINE_HOURS),
+  })
+  .strict()
+  .refine((value) => !value.owner || value.owner.userId !== value.substitute?.userId, {
+    message: 'Dono e substituto precisam ser pessoas diferentes.',
+    path: ['substitute'],
+  })
+export type TeamQueueUpdate = z.infer<typeof teamQueueUpdateSchema>
+
+export const teamAbsenceInputSchema = z
+  .object({
+    person: teamPersonSchema,
+    startsOn: dayKey,
+    endsOn: dayKey,
+    coveredBy: teamPersonSchema.nullable(),
+    note: z.string().trim().max(280).nullable().default(null),
+  })
+  .strict()
+  .refine((value) => value.startsOn <= value.endsOn, {
+    message: 'A volta não pode ser antes da saída.',
+    path: ['endsOn'],
+  })
+  .refine((value) => value.coveredBy?.userId !== value.person.userId, {
+    message: 'Quem cobre precisa ser outra pessoa.',
+    path: ['coveredBy'],
+  })
+export type TeamAbsenceInput = z.infer<typeof teamAbsenceInputSchema>
+
+export const teamAbsenceViewSchema = z
+  .object({
+    id: uuid,
+    person: teamPersonSchema,
+    startsOn: dayKey,
+    endsOn: dayKey,
+    coveredBy: teamPersonSchema.nullable(),
+    note: z.string().nullable(),
+    createdBy: teamPersonSchema,
+    createdAt: z.string().datetime(),
+  })
+  .strict()
+export type TeamAbsenceView = z.infer<typeof teamAbsenceViewSchema>
+
+/**
+ * Chave estável de um item da Caixa: `<fila>:<origem>:<id da origem>` (ex.
+ * `projetos:studio:bloco:aluno`). Só letras, números e `:_-.`, para caber em índice e em URL.
+ */
+export const teamItemKeySchema = z
+  .string()
+  .min(3)
+  .max(300)
+  .regex(/^[a-z]+:[A-Za-z0-9:_.-]+$/, 'Chave de item inválida')
+
+/** A fila que a chave do item declara (o prefixo antes do primeiro `:`), se for uma fila. */
+export function queueOfItemKey(itemKey: string): TeamQueueKey | null {
+  const prefix = itemKey.slice(0, Math.max(0, itemKey.indexOf(':')))
+  return (TEAM_QUEUE_KEYS as readonly string[]).includes(prefix) ? (prefix as TeamQueueKey) : null
+}
+
+/**
+ * "Passar para": a fila vem da própria chave do item e precisa bater com a fila declarada, para
+ * que um item da fila de casos protegidos nunca seja gravado como se fosse de outra fila.
+ */
+export const teamAssignmentInputSchema = z
+  .object({ itemKey: teamItemKeySchema, queue: teamQueueKeySchema, assignee: teamPersonSchema })
+  .strict()
+  .refine((value) => queueOfItemKey(value.itemKey) === value.queue, {
+    message: 'A chave do item é de outra fila.',
+    path: ['itemKey'],
+  })
+export type TeamAssignmentInput = z.infer<typeof teamAssignmentInputSchema>
+
+export const teamAssignmentViewSchema = z
+  .object({
+    itemKey: teamItemKeySchema,
+    queue: teamQueueKeySchema,
+    assignee: teamPersonSchema,
+    assignedBy: teamPersonSchema,
+    assignedAt: z.string().datetime(),
+  })
+  .strict()
+export type TeamAssignmentView = z.infer<typeof teamAssignmentViewSchema>
+
+export const MAX_TEAM_ASSIGNMENT_LOOKUP = 300
+
+export const teamAssignmentLookupSchema = z
+  .object({ itemKeys: z.array(teamItemKeySchema).max(MAX_TEAM_ASSIGNMENT_LOOKUP) })
+  .strict()
+
+export const teamItemKeyBodySchema = z.object({ itemKey: teamItemKeySchema }).strict()
+
+/** A ausência vale no dia `day` (os dois extremos contam: sai na segunda, volta na terça). */
+export function absenceCovers(
+  absence: Pick<TeamAbsenceView, 'startsOn' | 'endsOn'>,
+  day: string,
+): boolean {
+  return absence.startsOn <= day && day <= absence.endsOn
+}
+
+/** A ausência da pessoa naquele dia, se houver (a mais recente vence quando há duas). */
+export function absenceOf(
+  userId: string,
+  absences: readonly TeamAbsenceView[],
+  day: string,
+): TeamAbsenceView | null {
+  const found = absences
+    .filter((absence) => absence.person.userId === userId && absenceCovers(absence, day))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return found[0] ?? null
+}
+
+export type TeamOwnerReason = 'passado' | 'dono' | 'cobertura' | 'substituto' | 'sem_dono'
+
+export interface ResolvedTeamOwner {
+  person: TeamPerson | null
+  reason: TeamOwnerReason
+  /** Quem estaria com o item se estivesse aqui (quando o dono efetivo é cobertura ou substituto). */
+  absent: TeamPerson | null
+}
+
+/**
+ * O "Passar para" vale enquanto o item não reabriu: uma mensagem nova depois de passar (o item
+ * aberto de novo, com `openedAt` mais recente que a passagem) devolve o item ao dono da fila.
+ */
+export function assignmentApplies(
+  assignment: Pick<TeamAssignmentView, 'assignedAt'>,
+  openedAt: Date | null | undefined,
+): boolean {
+  return !openedAt || Date.parse(assignment.assignedAt) >= openedAt.getTime()
+}
+
+/**
+ * Quem cuida do item hoje. Ordem: quem recebeu o item ("Passar para", se ainda vale) ou, se essa
+ * pessoa está ausente, quem cobre a ausência dela; depois o dono da fila ou quem cobre o dono;
+ * por fim o substituto da fila. Sem ninguém disponível, o item fica sem dono, e a tela mostra
+ * isso em vez de inventar alguém.
+ */
+export function resolveTeamOwner(input: {
+  queue: Pick<TeamQueueView, 'owner' | 'substitute'>
+  absences: readonly TeamAbsenceView[]
+  day: string
+  assignment?: Pick<TeamAssignmentView, 'assignee' | 'assignedAt'> | null
+  openedAt?: Date | null
+}): ResolvedTeamOwner {
+  const { queue, absences, day } = input
+  const assignment =
+    input.assignment && assignmentApplies(input.assignment, input.openedAt)
+      ? input.assignment
+      : null
+  const available = (person: TeamPerson | null | undefined): person is TeamPerson =>
+    Boolean(person && !absenceOf(person.userId, absences, day))
+  let absent: TeamPerson | null = null
+  const candidates: Array<{ person: TeamPerson; reason: TeamOwnerReason }> = []
+  const consider = (person: TeamPerson | null | undefined, reason: TeamOwnerReason) => {
+    if (!person) return
+    if (available(person)) {
+      candidates.push({ person, reason })
+      return
+    }
+    absent ??= person
+    const cover = absenceOf(person.userId, absences, day)?.coveredBy
+    if (available(cover)) candidates.push({ person: cover, reason: 'cobertura' })
+  }
+  if (assignment) consider(assignment.assignee, 'passado')
+  consider(queue.owner, 'dono')
+  if (available(queue.substitute))
+    candidates.push({ person: queue.substitute, reason: 'substituto' })
+  const chosen = candidates[0]
+  if (!chosen) return { person: null, reason: 'sem_dono', absent }
+  return {
+    person: chosen.person,
+    reason: chosen.reason,
+    absent: chosen.reason === 'passado' ? null : absent,
+  }
+}
+
+/** Prazo do item: aberto em + horas da fila. */
+export function teamItemDeadline(openedAt: Date, deadlineHours: number): Date {
+  return new Date(openedAt.getTime() + deadlineHours * 3_600_000)
+}
+
+export type TeamDeadlineState = 'vencido' | 'hoje' | 'amanha' | 'semana' | 'depois'
+
+export const TEAM_DEADLINE_LABELS: Record<TeamDeadlineState, string> = {
+  vencido: 'Vencido',
+  hoje: 'Vence hoje',
+  amanha: 'Vence amanhã',
+  semana: 'Nesta semana',
+  depois: 'Mais adiante',
+}
+
+function addDays(day: string, days: number): string {
+  const date = new Date(`${day}T12:00:00.000Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+/**
+ * Situação do prazo pelo calendário de São Paulo: passou do instante → vencido; cai hoje ou
+ * amanhã → hoje/amanhã; até 7 dias → nesta semana; depois disso → mais adiante.
+ */
+export function teamDeadlineState(deadline: Date, now: Date): TeamDeadlineState {
+  if (deadline.getTime() <= now.getTime()) return 'vencido'
+  const today = saoPauloDayKey(now)
+  const due = saoPauloDayKey(deadline)
+  if (due === today) return 'hoje'
+  if (due === addDays(today, 1)) return 'amanha'
+  if (due <= addDays(today, 7)) return 'semana'
+  return 'depois'
+}
+
+/** As filas com o padrão aplicado onde a administração ainda não configurou. */
+export function withDefaultQueues(saved: readonly TeamQueueView[]): TeamQueueView[] {
+  return TEAM_QUEUE_KEYS.map(
+    (key) =>
+      saved.find((queue) => queue.key === key) ?? {
+        key,
+        label: TEAM_QUEUE_LABELS[key],
+        owner: null,
+        substitute: null,
+        deadlineHours: DEFAULT_TEAM_QUEUE_DEADLINE_HOURS[key],
+        updatedBy: null,
+        updatedAt: null,
+      },
+  )
+}

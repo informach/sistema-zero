@@ -1,0 +1,54 @@
+import { expect, test } from 'bun:test'
+import config from '../../gateway.config'
+import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
+import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+
+const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+const ID = '11111111-1111-4111-8111-111111111111'
+const TEAM = ['superadmin', 'admin', 'staff']
+const ADMIN = ['superadmin', 'admin']
+
+test('filas da Caixa: a equipe lê, registra ausência e passa itens; configurar fila é da administração', () => {
+  for (const [method, path, roles, audited] of [
+    ['GET', 'members', TEAM, false],
+    ['PUT', `members/${ID}`, ADMIN, true],
+    ['GET', 'queues', TEAM, false],
+    ['PUT', 'queues/recados', ADMIN, true],
+    ['GET', 'absences', TEAM, false],
+    ['POST', 'absences', TEAM, true],
+    ['DELETE', `absences/${ID}`, TEAM, true],
+    ['POST', 'assignments/lookup', TEAM, false],
+    ['PUT', 'assignments', TEAM, true],
+    ['POST', 'assignments/clear', TEAM, true],
+  ] as const) {
+    const route = registry.resolve(method, `/helpdesk/team/${path}`, 'v1')?.route
+    expect([path, route?.id.startsWith('helpdesk-team-')]).toEqual([path, true])
+    expect(route?.service).toBe('helpdesk')
+    expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+    expect(route?.authorize?.roles).toEqual([...roles])
+    expect(route?.authorize?.statuses).toEqual(['active'])
+    if (audited) expect(route?.audit).toBeDefined()
+    else expect(route?.audit).toBeUndefined()
+  }
+  // A consulta aceita as 300 chaves de 300 caracteres que o contrato do core permite.
+  const lookup = registry.resolve('POST', '/helpdesk/team/assignments/lookup', 'v1')?.route
+  expect(lookup?.maxBodyBytes ?? 0).toBeGreaterThanOrEqual(300 * 303 + 32)
+})
+
+test('a criança nunca alcança a operação da equipe', () => {
+  const sessionId = crypto.randomUUID()
+  for (const path of ['/helpdesk/team/queues', '/helpdesk/team/absences']) {
+    expect(
+      kidsMayAccess(
+        { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },
+        path,
+        'GET',
+        ID,
+      ),
+    ).toBe(false)
+    expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
+      false,
+    )
+  }
+})

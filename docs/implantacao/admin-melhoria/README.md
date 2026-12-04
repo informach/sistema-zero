@@ -23,7 +23,7 @@ feito na worktree `D:/sz-admin-20261203`.
 |---|---|---|---|
 | 0 | Preparação, registro na coordenação | docs | publicado (c815541df) |
 | 1 | Menu de 21 itens, público como filtro, abas que juntam telas | admin | publicado |
-| 2 | Filas da equipe: dono, substituto, prazo, ausências, "Passar para" | helpdesk, core, gateway | pendente |
+| 2 | Filas da equipe: dono, substituto, prazo, ausências, "Passar para" | helpdesk, core, gateway | publicado |
 | 3 | Configuração › Equipe e filas | admin | pendente |
 | 4 | Caixa única | admin, members (leitura) | pendente |
 | 5 | Hoje | admin | pendente |
@@ -54,7 +54,7 @@ Ordinais na abertura (journals da `origin/staging` em `22e046e19`):
 
 | Serviço | Último publicado | Esta frente usa |
 |---|---|---|
-| Helpdesk | 0022 | próximos livres a partir de 0023 (Lotes 2, 14, 15) |
+| Helpdesk | 0022 | 0023_clean_killmonger (Lote 2); próximos livres nos Lotes 14 e 15 |
 | Members | 0234 | próximos livres a partir de 0235 (Lotes 8, 9, 10, 11) |
 | Auth | 0051 | próximo livre a partir de 0052 (Lote 16) |
 | Payments | 0035 | próximo livre a partir de 0036 (Lote 12) |
@@ -110,3 +110,44 @@ Provas na máquina:
 - Biome nos 44 arquivos.
 
 Suítes, tipos e navegador ficam com o CI.
+
+### Lote 2: filas da equipe no Helpdesk
+
+O que entrou:
+- `@sistemazero/core/team-operations`:
+  - filas da Caixa;
+  - contratos do cadastro da equipe, filas, ausências e "Passar para";
+  - `resolveTeamOwner`, que decide quem cuida do item;
+  - prazo pelo calendário de São Paulo;
+  - chave do item com a fila.
+- Helpdesk:
+  - migration 0023 com as tabelas `team_members`, `team_queues`, `team_absences` e
+    `team_item_assignments`;
+  - `TeamService` e rotas `/helpdesk/team/*`;
+  - retenção de 90 dias para as passagens.
+- Gateway: `team-operations-routes.ts`. A equipe lê, registra a própria ausência e passa itens.
+  O cadastro e as filas são da administração.
+
+Regras:
+- toda pessoa citada precisa estar no cadastro, ativa, e o nome gravado é o do cadastro;
+- a fila do item vem da chave;
+- a fila de casos protegidos é invisível para a equipe comum;
+- a nota da ausência aparece só para a administração e para a própria pessoa;
+- a passagem perde efeito quando o item reabre.
+
+Revisão (`code-review` high): 5 achados importantes e 3 menores, todos corrigidos.
+- A brecha de declarar outra fila para um caso protegido foi fechada.
+- Datas que não existem são recusadas com 400.
+- O teto da consulta subiu para caber as 300 chaves.
+- Item passado a quem saiu sem cobertura volta ao dono.
+- As pessoas vêm do cadastro da equipe.
+- A lista do CHECK vem do core.
+- A nota é privada.
+- As passagens antigas são apagadas pela retenção.
+
+Provas na máquina:
+- core `team-operations` 17/17;
+- Helpdesk `team` 15/15, `team-schema` 2/2, `auth` 7/7;
+- gateway `team-operations-routes-config`, `role-lists` e `route-registry`.
+
+O teste do banco real (`drizzle-team.repository.test.ts`) fica com o CI.
