@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
+import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import type { CourseRatingUpsert } from '../../../domain/ports/course-rating-repository.port'
 import type {
   LearningCourseRatingRepository,
@@ -110,10 +111,7 @@ export class DrizzleLearningCourseRatingRepository implements LearningCourseRati
     return withLearningStorageWrite(this.db, context, this.clock, async (tx, identity) => {
       const [course] = await tx.select().from(courses).where(eq(courses.id, courseId)).for('share')
       if (!course || !isCourseAccessible(course.status)) throw new CourseNotFoundError()
-      if (
-        (identity.kind === 'learner_profile') !==
-        (course.audience === 'kids' && course.learner === 'child')
-      )
+      if (!courseInLearningSpace(course, identity.kind))
         throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
       const [previous] = await tx.select().from(ratings).where(owned(identity, courseId)).limit(1)
       if (previous) project(previous, identity)

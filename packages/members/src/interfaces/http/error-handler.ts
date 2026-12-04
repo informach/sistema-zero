@@ -29,7 +29,11 @@ import {
   CenarioInvalidoError,
   CenarioRegioesDesligadasError,
 } from '../../domain/cenarios/cenarios.errors'
-import { CourseJourneyLockedError, QuizCooldownError } from '../../domain/course/course.errors'
+import {
+  CourseJourneyLockedError,
+  CourseMovedError,
+  QuizCooldownError,
+} from '../../domain/course/course.errors'
 import {
   CreationClientOutdatedError,
   CreationPartMissingError,
@@ -263,6 +267,19 @@ export function buildErrorResponse(input: {
   }
 } {
   const { error, code } = input
+
+  if (error instanceof CourseMovedError) {
+    return {
+      status: 409,
+      body: {
+        ...envelope(error.code, error.message),
+        moved: {
+          courseSlug: error.courseSlug,
+          ...(error.lessonId ? { lessonId: error.lessonId } : {}),
+        },
+      },
+    }
+  }
 
   if (error instanceof CourseJourneyLockedError) {
     return {

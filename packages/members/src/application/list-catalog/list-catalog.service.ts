@@ -40,13 +40,20 @@ export class ListCatalogService {
     const parents = learner === 'parents'
     // `hasAccess` resolve a matrícula pela CONTA (sessão de perfil → accountId).
     // Normal Kids locks/badges use one policy/ledger snapshot; team bypass keeps only actual badges.
-    const [published, active, staffMilestones] = await Promise.all([
+    const [published, active, staffMilestones, aliases] = await Promise.all([
       this.courses.listPublishedCourses(audience, learner),
       this.entitlements.listActiveByUser(accountId ?? userId, this.clock()),
       audience === 'kids' && privileged && !parents
         ? this.gamification.listCourseMilestones(userId, audience)
         : Promise.resolve(null),
+      // Jornada única (J7): depois da conversão, a compra da cópia `-adulto` vale no canônico.
+      audience === 'adult' && !parents
+        ? this.courses.listAdultJourneyCopyAliases()
+        : Promise.resolve(new Map<string, string>()),
     ])
+    const copiesOf = new Map<string, string[]>()
+    for (const [copy, canonical] of aliases)
+      copiesOf.set(canonical, [...(copiesOf.get(canonical) ?? []), copy])
     const journeyState =
       audience === 'kids' && !privileged && !parents
         ? await this.kidsJourney.courseState(
@@ -68,7 +75,8 @@ export class ListCatalogService {
     const hasMaster = privileged || active.some((e) => e.accessType === masterType)
     const owned = new Set<string>()
     for (const e of active) {
-      if (e.accessType === 'course' && e.courseRef) owned.add(e.courseRef)
+      if (e.accessType === 'course' && e.courseRef)
+        owned.add(aliases.get(e.courseRef) ?? e.courseRef)
     }
 
     const journeyLocks = journeyLockViews(published, journeyState?.locks ?? null)
@@ -86,7 +94,9 @@ export class ListCatalogService {
             : parentsCourseAccessReason(course.slug, active, this.clock()),
         }
       }
-      const directAccess = independentCourseAccessReason(course.slug, active, this.clock())
+      const directAccess = [course.slug, ...(copiesOf.get(course.slug) ?? [])]
+        .map((slug) => independentCourseAccessReason(slug, active, this.clock()))
+        .find(Boolean)
       const lock = directAccess ? { locked: false } : journeyLocks.get(course.id)
       return {
         ...toCatalogCourseView(

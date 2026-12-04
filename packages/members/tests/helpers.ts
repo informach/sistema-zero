@@ -254,6 +254,8 @@ export function buildApp(
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
     coursePromotionSource?: Parameters<typeof createServer>[0]['coursePromotionSource']
+    /** Jornada única (J7): a cópia `-adulto` que mudou para o canônico depois da conversão. */
+    journeyCopies?: Parameters<typeof createServer>[0]['members']['journeyCopies']
     profileCapacity?: Parameters<typeof createServer>[0]['profileCapacity']
     kidsProfileAdmission?: Parameters<typeof createServer>[0]['kidsProfileAdmission']
     guardianProgress?: Parameters<typeof createServer>[0]['guardianProgress']
@@ -1112,6 +1114,7 @@ export function buildApp(
     coursePromotion: opts.coursePromotion,
     coursePromotionSource: opts.coursePromotionSource,
     members: {
+      journeyCopies: opts.journeyCopies,
       learnerSubject,
       execution: learningExecution,
       adultJourney,

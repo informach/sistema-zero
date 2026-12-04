@@ -1730,6 +1730,8 @@ export async function createApplication(env: Env): Promise<Application> {
     accountDeletionFence: userDataPurgeRepository,
     readiness,
     members: {
+      // Jornada única (J7): a cópia `-adulto` leva ao canônico depois da conversão do histórico.
+      journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       learnerSubject,
       // Prepared joint cut: ranking callers remain a release gate until the factual cohort is wired.
       ownGamification: createNativeOwnGamification({

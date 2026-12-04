@@ -46,6 +46,13 @@ export interface CourseRepository {
   /** `learner` padrão `child`: o curso para pais só sai quando pedido explicitamente. */
   listPublishedCourses(audience: CourseAudience, learner?: CourseLearner): Promise<Course[]>
   /**
+   * Jornada única (J7): depois da conversão do histórico (uma execução aplicada), a cópia antiga
+   * `-adulto` dá lugar ao curso canônico nas leituras do adulto. Devolve slug da cópia → slug do
+   * canônico; vazio antes da conversão. A vitrine adulta (`listPublishedCourses('adult')`) segue a
+   * mesma troca no banco.
+   */
+  listAdultJourneyCopyAliases(): Promise<Map<string, string>>
+  /**
    * Existe um curso-base (`careerSlot=1`) PUBLICADO nesta etapa (audiência+nível+
    * eixo)? A trava `foundation-first` só vale quando há base alcançável — senão a
    * etapa inteira (e a jornada) ficaria presa. Usado pelo gate em profundidade.

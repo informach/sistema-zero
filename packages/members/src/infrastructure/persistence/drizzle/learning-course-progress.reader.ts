@@ -7,6 +7,7 @@ import type {
 import { and, eq, inArray } from 'drizzle-orm'
 import { isCourseAccessible } from '../../../domain/course/course'
 import { CourseNotFoundError } from '../../../domain/course/course.errors'
+import { courseInLearningSpace } from '../../../domain/learning/learning-space'
 import type {
   LearningCourseProgress,
   LearningCourseProgressReader,
@@ -38,8 +39,7 @@ export async function readQualifiedLearningCourseProgressCollection(
   )
     throw new CourseNotFoundError()
   for (const course of courses) {
-    const child = course.audience === 'kids' && course.learner === 'child'
-    if ((identity.kind === 'learner_profile') !== child)
+    if (!courseInLearningSpace(course, identity.kind))
       throw new ForbiddenError('Este curso não pertence a este espaço de aprendizagem.')
   }
   const outlines = await catalogue.findOutlinesByCourseIds(courseIds, { publishedOnly: true }),

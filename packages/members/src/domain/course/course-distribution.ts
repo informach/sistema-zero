@@ -63,6 +63,19 @@ export function distributionFromChoice(choice: CourseDistributionChoice): {
 }
 
 /**
+ * Jornada única (J7): o curso atende o público pedido pelo app (`?audience=` do Família e do
+ * Kids)? O curso da Jornada compartilhada também atende o adulto.
+ */
+export function courseMatchesAudience(
+  course: { audience: 'kids' | 'adult'; origin?: CourseOrigin | null },
+  audience: 'kids' | 'adult',
+): boolean {
+  return (
+    course.audience === audience || (audience === 'adult' && course.origin === 'shared_journey')
+  )
+}
+
+/**
  * Jornada única (J4c): quem está estudando, pela sessão atestada pelo Auth e pelo gateway.
  * - `app`: o app da sessão (`x-auth-app`); `null` em token anterior à J4b.
  * - `subjectKind`: perfil (criança) ou conta adulta (`resolveLearnerSubjectKind`).

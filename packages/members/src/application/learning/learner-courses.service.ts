@@ -3,6 +3,7 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import type { JourneyCourseLock } from '@sistemazero/core/journey'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../../domain/course/course'
+import { courseMatchesAudience } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   independentCourseAccessReason,
@@ -58,7 +59,10 @@ export class LearnerCoursesService {
       entitlements: Pick<EntitlementRepository, 'listActiveByUser'>
       courses: Pick<
         CourseRepository,
-        'listPublishedCourses' | 'findAccessibleCoursesBySlugs' | 'findCoursesByIds'
+        | 'listPublishedCourses'
+        | 'findAccessibleCoursesBySlugs'
+        | 'findCoursesByIds'
+        | 'listAdultJourneyCopyAliases'
       >
       facts: LearningCourseCollectionReader
       journey: Pick<KidsJourneyQueryService, 'courseState'>
@@ -116,7 +120,19 @@ export class LearnerCoursesService {
       window = captureLearningStorageWindow(context, this.deps.clock),
       active = recorded ? recorded.active : await readOwnActive(new Date(own.assertCurrent())),
       expected = new Map(active.map((item) => [item.id, item.toSnapshot()])),
-      selection = courseEnrollments(active, audience)
+      // Jornada única (J7): depois da conversão, a matrícula da cópia `-adulto` vale no canônico.
+      aliases =
+        !child &&
+        !parents &&
+        audience === 'adult' &&
+        active.some((item) => item.accessType === 'course' && item.courseRef)
+          ? await this.deps.courses.listAdultJourneyCopyAliases()
+          : undefined,
+      selection = courseEnrollments(active, audience, aliases),
+      copySlugs = (slug: string) =>
+        [...(aliases ?? new Map<string, string>())]
+          .filter(([, canonical]) => canonical === slug)
+          .map(([copy]) => copy)
     let deadline = window.deadline,
       last = window.started.getTime(),
       closed = false
@@ -147,7 +163,7 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     const courses = candidates.filter(
-        (course) => course.audience === audience && course.modality === 'recorded',
+        (course) => courseMatchesAudience(course, audience) && course.modality === 'recorded',
       ),
       courseIds = courses.map((course) => course.id),
       selected = courses.flatMap((course) => {
@@ -193,7 +209,10 @@ export class LearnerCoursesService {
         throw new LearningConflictError()
       const direct = parents
           ? parentsCourseAccessReason(course.slug, active, new Date(assertCurrent()))
-          : independentCourseAccessReason(course.slug, active, new Date(assertCurrent())),
+          : // A compra avulsa da cópia `-adulto` vale no canônico depois da conversão (J7).
+            ([course.slug, ...copySlugs(course.slug)]
+              .map((slug) => independentCourseAccessReason(slug, active, new Date(assertCurrent())))
+              .find(Boolean) ?? null),
         careerLock = parents || direct ? { locked: false } : locks.get(course.id),
         complete = new Set(state.completedLessonIds),
         ordered = state.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id)),

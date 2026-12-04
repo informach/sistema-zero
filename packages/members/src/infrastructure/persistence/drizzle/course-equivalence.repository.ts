@@ -104,6 +104,35 @@ export class DrizzleCourseEquivalenceRepository {
       .orderBy(asc(courses.slug))
   }
 
+  /**
+   * Jornada única (J7): a cópia antiga `-adulto` mudou para o canônico? Só depois da conversão do
+   * histórico; devolve o slug do canônico e o mapa das aulas (cópia → canônico) da prova.
+   */
+  async movedJourneyCopy(
+    slug: string,
+  ): Promise<{ courseSlug: string; lessons: Record<string, string> } | null> {
+    const [row] = await this.db.execute<{
+      slug: string
+      lessons: Record<string, string> | null
+    }>(sql`
+      select canonical.slug, e.proof -> 'maps' -> 'lessons' as lessons
+      from members.courses legacy
+      join members.course_equivalences e on e.legacy_course_id = legacy.id
+      join members.courses canonical on canonical.id = e.canonical_course_id
+      where legacy.slug = ${slug} and legacy.origin = 'journey_copy'
+        and exists (select 1 from members.journey_history_conversion_runs where state = 'applied')
+      limit 1`)
+    return row ? { courseSlug: row.slug, lessons: row.lessons ?? {} } : null
+  }
+
+  async adultJourneyConverted(): Promise<boolean> {
+    const [row] = await this.db.execute<{ converted: boolean }>(sql`
+      select exists (
+        select 1 from members.journey_history_conversion_runs where state = 'applied'
+      ) as converted`)
+    return row?.converted === true
+  }
+
   async listEquivalences() {
     return this.db.select().from(courseEquivalences).orderBy(asc(courseEquivalences.recordedAt))
   }

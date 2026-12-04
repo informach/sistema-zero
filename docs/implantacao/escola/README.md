@@ -647,3 +647,49 @@ diferentes e cada um tem o seu vínculo.
   curso ao vivo promovido pela regra do banco ainda edita o título.
 - O cadastro devolve a origem gravada; a prévia segue a regra do servidor e lista o projeto da
   Maestria.
+
+### J7. Kids e Família nos mesmos leitores (commit local)
+
+A conversão do histórico (J5) é a chave única. Antes dela, o Família continua com as cópias
+`-adulto`; depois dela, passa a ler os cursos canônicos da Jornada, os mesmos do Kids.
+
+- **Espaço de aprendizagem** (`domain/learning/learning-space.ts`): a conta adulta fica nos cursos
+  dela e nos da Jornada compartilhada; o perfil continua só nos cursos Kids para a criança. Os
+  guardas de progresso, avaliação, certificado, partes, contexto da aula e "Minha lista" usam a
+  regra. O app da sessão e o acesso continuam decidindo à parte.
+- **Público pedido pelo app** (`courseMatchesAudience`): o `?audience=adult` do Família aceita o
+  curso da Jornada no detalhe, na aula, no Estúdio da aula e no rascunho da fase.
+- **Vitrine e "meus cursos"**:
+  - depois da conversão, a vitrine adulta troca a cópia pelo canônico, no banco;
+  - a compra da cópia vale no canônico, inclusive a compra avulsa
+    (`listAdultJourneyCopyAliases`);
+  - o cartão da Jornada no Família liga pelo id, que passa a ser o canônico.
+- **Acesso**:
+  - a trava da Jornada adulta é lida pelo curso que o currículo cita (a cópia antes da conversão,
+    o canônico depois);
+  - depois da conversão, a chave-mestra do adulto abre o curso da Jornada mesmo sem cópia (o
+    curso novo da Jornada nasce sem cópia).
+- **Endereço antigo**: depois da conversão, `/cursos/<cópia>` e a aula dela respondem
+  `409 COURSE_MOVED` no Members, e o Família redireciona para o canônico. A aula vai pelo mapa da
+  prova; sem par, vai para o curso (`movedJourneyCopy`, `movedCourseFromBody`).
+- **Recompensas**: o adulto que conclui o curso canônico recebe os blocos do Estúdio, e as
+  evidências da Maestria adulta contam as aulas canônicas (`courseInAudience`).
+- **Sessão**: o rascunho da fase do Pinta passa a levar a sessão atestada.
+- **Contrato do Escola**:
+  - o professor estuda com a própria conta, pelos mesmos leitores (`courseServesSession`: o
+    curso da Jornada serve o adulto no Escola, e o curso do Escola exige o vínculo de equipe);
+  - a licença escolar continua fechada até a Etapa E.
+- **Provas**:
+  - `tests/integration/shared-journey-readers.test.ts`: regras, vitrine antes e depois e endereço
+    novo;
+  - `tests/unit/shared-journey-adult-access.test.ts`: chave-mestra sem cópia e trava pelo curso
+    citado;
+  - o caso "J7" de `tests/db/course-distribution.test.ts` (Postgres real);
+  - as provas de banco da Maestria e dos cursos ao vivo.
+- **Limites (vão para a J8)**:
+  - a sessão ainda não chega a alguns caminhos vivos: busca do Zappy, execução das atividades,
+    upload de criação, baú da unidade, downloads de material e origem da ajuda. Neles vale a régua
+    do público e do acesso, sem o recorte por app;
+  - relatórios, missões e cobertura de habilidades ainda juntam pelo público do curso;
+  - a prévia do histórico do Admin (`readLessonHistoryCourseFits`) segue o público do curso, como
+    a reclassificação pendente da J2b-3.

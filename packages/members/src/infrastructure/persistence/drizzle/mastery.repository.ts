@@ -26,6 +26,7 @@ import type {
   MasterySubmissionProgressRecord,
   MasterySubmissionRecord,
 } from '../../../domain/ports/mastery-repository.port'
+import { courseInAudience } from './course-audience.sql'
 import type { Database } from './db'
 import { beginLockedKidsJourneyMilestone } from './kids-journey.repository'
 import {
@@ -127,7 +128,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
           ),
           eq(lessonEvidence.userId, owner.userId),
           eq(lessonEvidence.accountId, owner.accountId),
-          eq(courses.audience, owner.audience),
+          courseInAudience(owner.audience),
           inArray(lessonEvidence.kind, ['studio', 'section_project']),
           evidenceId ? eq(lessonEvidence.id, evidenceId) : undefined,
         ),
@@ -156,7 +157,7 @@ export class DrizzleMasteryRepository implements MasteryRepository {
           ),
           eq(lessonEvidence.userId, owner.userId),
           eq(lessonEvidence.accountId, owner.accountId),
-          eq(courses.audience, owner.audience),
+          courseInAudience(owner.audience),
           inArray(lessonEvidence.kind, ['studio', 'section_project']),
         ),
       )

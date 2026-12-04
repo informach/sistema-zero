@@ -577,16 +577,29 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return this.courses.filter((c) => set.has(c.id))
   }
 
+  /** Jornada única (J7): a conversão do histórico aplicada e as cópias com o canônico delas. */
+  adultJourneyConverted = false
+  adultJourneyCopyAliases = new Map<string, string>()
+  async listAdultJourneyCopyAliases(): Promise<Map<string, string>> {
+    return this.adultJourneyConverted ? new Map(this.adultJourneyCopyAliases) : new Map()
+  }
+
   async listPublishedCourses(
     audience: CourseAudience,
     learner: CourseLearner = 'child',
   ): Promise<Course[]> {
+    const converted = this.adultJourneyConverted
+    const inAudience = (c: Course) =>
+      audience === 'adult'
+        ? (c.audience === 'adult' && !(c.origin === 'journey_copy' && converted)) ||
+          (c.origin === 'shared_journey' && converted)
+        : c.audience === audience
     // Espelha o Drizzle: ordem PADRÃO das vitrines = criação (mais antigos primeiro).
     return this.courses
       .filter(
         (c) =>
           c.status === 'published' &&
-          c.audience === audience &&
+          inAudience(c) &&
           c.modality === 'recorded' &&
           courseLearnerOf(c.learner) === learner,
       )

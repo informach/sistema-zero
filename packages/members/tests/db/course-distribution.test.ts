@@ -171,4 +171,55 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
     expect(await content.updateCourse(await current(loose), 'shared_journey')).toBe(true)
     expect(await distribution(loose)).toEqual({ origin: 'shared_journey', destination: null })
   })
+
+  test('J7: depois da conversão, a vitrine adulta lê o canônico e a cópia leva a ele', async () => {
+    const { db, sql } = database.connection
+    const canonical = await legacyCourse('kids')
+    const copy = await legacyCourse('adult')
+    const lessonCopy = randomUUID()
+    const lessonCanonical = randomUUID()
+    await sql`update members.courses set status = 'published', origin = 'shared_journey', destination = null
+      where id = ${canonical}`
+    await sql`update members.courses set status = 'published', origin = 'journey_copy', destination = 'familia'
+      where id = ${copy}`
+    const proof = JSON.stringify({ maps: { lessons: { [lessonCopy]: lessonCanonical } } })
+    await sql`insert into members.course_equivalences
+      (legacy_course_id, canonical_course_id, source, proof, proof_hash, recorded_by)
+      values (${copy}, ${canonical}, 'content_mirror', ${proof}::jsonb, ${'d'.repeat(64)}, 'prova J7')`
+    const courses = new DrizzleCourseRepository(db)
+    const equivalences = new DrizzleCourseEquivalenceRepository(db)
+    const adultSlugs = async () =>
+      (await courses.listPublishedCourses('adult')).map((course) => course.id)
+    const [canonicalSlug] = await sql<
+      { slug: string }[]
+    >`select slug from members.courses where id = ${canonical}`
+    const [copySlug] = await sql<
+      { slug: string }[]
+    >`select slug from members.courses where id = ${copy}`
+    // Antes da conversão: a cópia na vitrine adulta, nenhum apelido, nenhum endereço novo.
+    expect(await adultSlugs()).toContain(copy)
+    expect(await adultSlugs()).not.toContain(canonical)
+    expect((await courses.listAdultJourneyCopyAliases()).size).toBe(0)
+    expect(await equivalences.movedJourneyCopy(copySlug!.slug)).toBeNull()
+    expect(await equivalences.adultJourneyConverted()).toBe(false)
+    // Uma conversão aplicada vira a chave.
+    await sql`insert into members.journey_history_conversion_runs
+      (id, state, equivalences, counts, pending, actor, applied_at)
+      values (${randomUUID()}, 'applied', '[]'::jsonb, '{}'::jsonb, '[]'::jsonb, 'prova J7', now())`
+    expect(await adultSlugs()).toContain(canonical)
+    expect(await adultSlugs()).not.toContain(copy)
+    expect((await courses.listAdultJourneyCopyAliases()).get(copySlug!.slug)).toBe(
+      canonicalSlug!.slug,
+    )
+    expect(await equivalences.movedJourneyCopy(copySlug!.slug)).toEqual({
+      courseSlug: canonicalSlug!.slug,
+      lessons: { [lessonCopy]: lessonCanonical },
+    })
+    expect(await equivalences.adultJourneyConverted()).toBe(true)
+    // A vitrine Kids não muda.
+    expect((await courses.listPublishedCourses('kids')).map((course) => course.id)).toContain(
+      canonical,
+    )
+    await sql`delete from members.journey_history_conversion_runs where actor = 'prova J7'`
+  })
 })

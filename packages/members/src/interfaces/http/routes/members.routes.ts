@@ -74,6 +74,7 @@ import type { TeacherThreadsService } from '../../../application/teacher-threads
 import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
+import { CourseMovedError } from '../../../domain/course/course.errors'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
@@ -150,6 +151,15 @@ import { ownPersonaActor } from '../own-persona-actor'
 import { resolveParentActor as parentActor } from '../parent-actor'
 
 export interface MembersRoutesDeps {
+  /**
+   * Jornada única (J7): a cópia antiga `-adulto` que mudou para o canônico depois da conversão do
+   * histórico. Ausente (testes antigos), nada muda.
+   */
+  journeyCopies?: {
+    movedJourneyCopy(
+      slug: string,
+    ): Promise<{ courseSlug: string; lessons: Record<string, string> } | null>
+  }
   ownGamification?: NativeOwnGamificationService
   persona?: NativeOwnPersonaService
   /** Sujeito de cada requisição de aula, atestado pelo Auth (etapa 2 da A1+A2). */
@@ -261,6 +271,21 @@ export interface MembersRoutesDeps {
  * O `onTransform` confirma (em prod) que a chamada veio do gateway (token interno)
  * ANTES da validação do corpo/params — 401 antes de 422, espelhando o HMAC dos webhooks.
  */
+/**
+ * Jornada única (J7): no Família, o endereço da cópia antiga `-adulto` leva ao curso canônico
+ * depois da conversão do histórico (a aula pelo mapa da prova; sem par, o curso).
+ */
+async function assertCopyNotMoved(deps: MembersRoutesDeps, slug: string, lessonId?: string) {
+  const moved = await deps.journeyCopies?.movedJourneyCopy(slug)
+  if (!moved) return
+  const lesson = lessonId
+    ? Object.entries(moved.lessons).find(
+        ([legacy]) => legacy.toLowerCase() === lessonId.toLowerCase(),
+      )?.[1]
+    : undefined
+  throw new CourseMovedError(moved.courseSlug, lesson)
+}
+
 export function membersRoutes(deps: MembersRoutesDeps) {
   const ownPersona = () => {
     if (!deps.persona) throw new LearningIdentityUnavailableError()
@@ -1143,8 +1168,14 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       })
       .get(
         '/courses/:slug',
-        ({ headers, params, query }) =>
-          deps.courseExecution.courses.detail(courseRequest(headers), params.slug, query.audience),
+        async ({ headers, params, query }) => {
+          if (query.audience === 'adult') await assertCopyNotMoved(deps, params.slug)
+          return deps.courseExecution.courses.detail(
+            courseRequest(headers),
+            params.slug,
+            query.audience,
+          )
+        },
         { params: SlugParams, query: AudienceQuery },
       )
       .get(
@@ -1192,6 +1223,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .get(
         '/courses/:slug/lessons/:lessonId',
         async ({ headers, params, query }) => {
+          if (query.audience === 'adult')
+            await assertCopyNotMoved(deps, params.slug, params.lessonId)
           return deps.execution.open(
             learningRequest(headers),
             params.slug,

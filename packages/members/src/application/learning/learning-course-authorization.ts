@@ -12,7 +12,7 @@ import {
 } from '@sistemazero/core/learning-identity'
 import { type Course, type CourseAudience, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError } from '../../domain/course/course.errors'
-import { courseServesSession } from '../../domain/course/course-distribution'
+import { courseMatchesAudience, courseServesSession } from '../../domain/course/course-distribution'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import {
   type LearningCoursePeriod,
@@ -107,7 +107,11 @@ export class LearningCourseAuthorization {
       reference.kind === 'slug'
         ? await this.deps.courses.findCourseBySlug(reference.slug)
         : await this.deps.courses.findCourseById(IdentityUuidSchema.parse(reference.courseId))
-    if (!course || !isCourseAccessible(course.status) || (audience && audience !== course.audience))
+    if (
+      !course ||
+      !isCourseAccessible(course.status) ||
+      (audience && !courseMatchesAudience(course, audience))
+    )
       throw new CourseNotFoundError()
     assertCurrent()
     if (actor.privileged) {

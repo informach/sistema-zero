@@ -5,6 +5,11 @@ import type { EntitlementAggregate } from '../entitlement/entitlement.aggregate'
 export function courseEnrollments(
   active: readonly EntitlementAggregate[],
   audience: CourseAudience,
+  /**
+   * Jornada única (J7): slug da cópia antiga `-adulto` → slug do canônico, depois da conversão do
+   * histórico. A matrícula da cópia vale no canônico (a compra continua a mesma).
+   */
+  aliases?: ReadonlyMap<string, string>,
 ) {
   let master: EntitlementAggregate | null = null
   const bySlug = new Map<string, EntitlementAggregate>(),
@@ -14,8 +19,10 @@ export function courseEnrollments(
       master = stronger(item, master)
       continue
     }
-    if (item.accessType === 'course' && item.courseRef)
-      bySlug.set(item.courseRef, stronger(item, bySlug.get(item.courseRef) ?? null))
+    if (item.accessType === 'course' && item.courseRef) {
+      const ref = aliases?.get(item.courseRef) ?? item.courseRef
+      bySlug.set(ref, stronger(item, bySlug.get(ref) ?? null))
+    }
   }
   return {
     master,

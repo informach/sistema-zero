@@ -2,6 +2,7 @@ import { isGalleryBlock } from '@sistemazero/core/learning'
 import type { CourseAudience } from '../../domain/course/course'
 import { LessonNotFoundError } from '../../domain/course/course.errors'
 import type { CourseSession } from '../../domain/course/course-distribution'
+import { courseMatchesAudience } from '../../domain/course/course-distribution'
 import { hasComingSoonBlock } from '../../domain/course/lesson-block'
 import {
   LESSON_CREATION_BLOCK_KIND,
@@ -99,7 +100,7 @@ export class LessonDraftAccessService {
       { lessonId: lesson.id },
       input.session,
     )
-    if (course.audience !== (input.audience ?? 'kids')) throw new LessonNotFoundError()
+    if (!courseMatchesAudience(course, input.audience ?? 'kids')) throw new LessonNotFoundError()
     await assertLessonUnlocked(
       this.courses,
       this.progress,

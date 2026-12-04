@@ -145,6 +145,8 @@ function setup() {
         slugs: string[],
         learner: 'child' | 'parents' = 'child',
       ) => courses.filter((item) => slugs.includes(item.slug) && item.learner === learner),
+      // Jornada única (J7): sem conversão do histórico, nenhuma cópia muda de endereço.
+      listAdultJourneyCopyAliases: async () => new Map<string, string>(),
     },
     journey: Pick<KidsJourneyQueryService, 'courseState'> = {
       courseState: async (_input, ids) => {

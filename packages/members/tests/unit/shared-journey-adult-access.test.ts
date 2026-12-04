@@ -29,7 +29,16 @@ const familyAdult: CourseSession = {
   schoolStaff: false,
 }
 
-function service(ownedSlugs: string[]) {
+function service(
+  ownedSlugs: string[],
+  options: {
+    converted?: boolean
+    copies?: { id: string; slug: string }[]
+    master?: boolean
+    lockedIds?: string[]
+    citedIds?: string[]
+  } = {},
+) {
   const owned = (slug: string) =>
     ownedSlugs.includes(slug) ? EntitlementAggregate.virtualAllCourses(accountId, now) : null
   const calls: string[] = []
@@ -42,7 +51,15 @@ function service(ownedSlugs: string[]) {
           calls.push(slug)
           return owned(slug)
         },
-        listActiveByUser: async () => [],
+        listActiveByUser: async () =>
+          options.master
+            ? [
+                {
+                  accessType: 'all_courses',
+                  ...EntitlementAggregate.virtualAllCourses(accountId, now),
+                },
+              ]
+            : [],
       } as never,
       {
         courseState: async () => {
@@ -51,8 +68,18 @@ function service(ownedSlugs: string[]) {
       },
       () => now,
       {} as never,
-      { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
-      { adultCopiesOf: async () => [copy] },
+      {
+        courseState: async () => ({
+          locks: new Map(
+            (options.lockedIds ?? []).map((id) => [id, { locked: true, reason: 'stage' }]),
+          ),
+          courseContexts: new Map((options.citedIds ?? []).map((id) => [id, {}])),
+        }),
+      } as never,
+      {
+        adultCopiesOf: async () => options.copies ?? [copy],
+        adultJourneyConverted: async () => options.converted ?? false,
+      },
     ),
   }
 }
@@ -101,5 +128,39 @@ describe('adulto no curso canônico da Jornada (J4c)', () => {
         (reason: unknown) => reason,
       )
     expect(kidsPurchase).toBeInstanceOf(AccessDeniedError)
+  })
+
+  test('J7: depois da conversão, a chave-mestra abre o curso da Jornada sem cópia', async () => {
+    const before = await service([], { copies: [], master: true })
+      .access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+      .then(
+        () => null,
+        (reason: unknown) => reason,
+      )
+    expect(before).toBeInstanceOf(AccessDeniedError)
+    const after = await service([], {
+      copies: [],
+      master: true,
+      converted: true,
+    }).access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+    expect(after.course.id).toBe(canonical.id)
+  })
+
+  test('J7: a trava da Jornada adulta é lida pelo curso que o currículo cita', async () => {
+    // Antes da conversão o currículo cita a cópia: a trava dela vale.
+    const lockedCopy = await service([copy.slug], { lockedIds: [copy.id], citedIds: [copy.id] })
+      .access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+      .then(
+        () => null,
+        (reason: unknown) => reason,
+      )
+    expect(lockedCopy).not.toBeNull()
+    // Depois, o currículo cita o canônico: a trava antiga da cópia não vale mais.
+    const canonicalOpen = await service([copy.slug], {
+      lockedIds: [copy.id],
+      citedIds: [canonical.id],
+      converted: true,
+    }).access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+    expect(canonicalOpen.course.id).toBe(canonical.id)
   })
 })

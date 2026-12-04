@@ -109,6 +109,11 @@ function toAttachment(row: typeof lessonAttachments.$inferSelect): LessonAttachm
   }
 }
 
+/** Jornada única (J5/J7): há uma conversão do histórico aplicada (os adultos estão no canônico). */
+const adultJourneyConverted = sql`exists (
+  select 1 from members.journey_history_conversion_runs r where r.state = 'applied'
+)`
+
 export class DrizzleCourseRepository implements CourseRepository {
   constructor(
     private readonly db: Database | Parameters<Parameters<Database['transaction']>[0]>[0],
@@ -238,6 +243,17 @@ export class DrizzleCourseRepository implements CourseRepository {
     return rows.map(toCourse)
   }
 
+  async listAdultJourneyCopyAliases(): Promise<Map<string, string>> {
+    await this.beforeSql()
+    const rows = await this.db.execute<{ copy: string; canonical: string }>(sql`
+      select legacy.slug as copy, canonical.slug as canonical
+      from members.course_equivalences e
+      join members.courses legacy on legacy.id = e.legacy_course_id
+      join members.courses canonical on canonical.id = e.canonical_course_id
+      where ${adultJourneyConverted}`)
+    return new Map(rows.map((row) => [row.copy, row.canonical]))
+  }
+
   async listPublishedCourses(
     audience: CourseAudience,
     learner: CourseLearner = 'child',
@@ -249,7 +265,12 @@ export class DrizzleCourseRepository implements CourseRepository {
       .where(
         and(
           eq(courses.status, 'published'),
-          eq(courses.audience, audience),
+          // Jornada única (J7): depois da conversão do histórico, a vitrine adulta lê o curso
+          // canônico da Jornada no lugar da cópia antiga `-adulto`.
+          audience === 'adult'
+            ? sql`((${courses.audience} = 'adult' and not (${courses.origin} = 'journey_copy' and ${adultJourneyConverted}))
+                or (${courses.origin} = 'shared_journey' and ${adultJourneyConverted}))`
+            : eq(courses.audience, audience),
           // Curso ao vivo só existe em Oficinas: fora do catálogo e da chave-mestra.
           eq(courses.modality, 'recorded'),
           // Curso para pais só existe em "Cursos para pais": fora das vitrines da criança.

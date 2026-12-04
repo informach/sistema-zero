@@ -43,6 +43,8 @@ export type AccessScope = { lessonId: string } | 'course'
 /** Jornada única (J4c): as cópias adultas de um curso canônico, pela equivalência provada. */
 export interface AdultJourneyCopies {
   adultCopiesOf(canonicalCourseId: string): Promise<{ id: string; slug: string }[]>
+  /** Jornada única (J7): há uma conversão do histórico aplicada (o adulto já está no canônico). */
+  adultJourneyConverted(): Promise<boolean>
 }
 
 /**
@@ -189,9 +191,11 @@ export class CheckAccessService {
    * Jornada única (J4c): o adulto no curso canônico da Jornada. Vale a chave-mestra do adulto
    * (`all_courses`) ou a compra antiga da cópia `-adulto` (pela equivalência provada). A compra
    * pelo slug do canônico é a do Kids (para a criança) e não abre o curso para o adulto: os
-   * produtos são vendidos à parte. A trava é a da Jornada adulta, lida pela cópia que deu o
-   * acesso: o currículo adulto cita as cópias até a conversão da J5. Sem cópia provada, o curso
-   * ainda não está na Jornada adulta, e o adulto não o abre.
+   * produtos são vendidos à parte. A trava é a da Jornada adulta, lida pelo curso que o currículo
+   * adulto cita: a cópia que deu o acesso até a conversão da J5, o canônico depois dela. Antes da
+   * conversão, sem cópia provada o curso ainda não está na Jornada adulta e o adulto não o abre;
+   * depois dela (J7), a chave-mestra do adulto abre o curso da Jornada mesmo sem cópia (o curso
+   * novo da Jornada já nasce sem cópia).
    */
   private async assertSharedJourneyAdult(userId: string, course: Course): Promise<CourseAccess> {
     const now = this.clock()
@@ -207,12 +211,18 @@ export class CheckAccessService {
         break
       }
     }
-    if (!entitlement || !via) throw new AccessDeniedError()
     const active = await this.entitlements.listActiveByUser(userId, now)
-    const directAccess = independentCourseAccessReason(via.slug, active, now)
-    const state = await this.adultJourney?.courseState(userId, [via.id])
-    const lock = state?.locks.get(via.id)
-    const curriculum = state?.courseContexts.get(via.id)
+    if (!entitlement && (await this.adultCopies?.adultJourneyConverted())) {
+      entitlement = active.find((item) => item.accessType === 'all_courses') ?? null
+    }
+    if (!entitlement) throw new AccessDeniedError()
+    const directAccess = via ? independentCourseAccessReason(via.slug, active, now) : null
+    const ids = via ? [via.id, course.id] : [course.id]
+    const state = await this.adultJourney?.courseState(userId, ids)
+    // O curso que o currículo adulto cita: a cópia antes da conversão, o canônico depois.
+    const key = via && !state?.courseContexts.has(course.id) ? via.id : course.id
+    const lock = state?.locks.get(key)
+    const curriculum = state?.courseContexts.get(key)
     if (!directAccess && lock?.locked && lock.reason)
       throw new CourseJourneyLockedError(lock.reason, lock.requiredLevel, curriculum)
     return { course, entitlement, curriculum, accessReason: directAccess ?? 'journey' }
