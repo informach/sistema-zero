@@ -44,6 +44,10 @@ import {
 } from '../official-extensions/game3dRules/codec'
 import { sceneToBlock } from '../official-extensions/scene-2d/codec'
 import { isSceneExpression, isSceneStatement } from '../official-extensions/scene-2d/ir'
+import {
+  trainingExpressionToBlock,
+  trainingStatementToBlock,
+} from '../official-extensions/training-game/codec'
 import { world3DNewStatementToBlock } from '../official-extensions/world-3d/worldCodec'
 import type { Canvas3DSymbolKind } from '../three/canvas3dContract'
 import {
@@ -56,6 +60,7 @@ import {
   getBlockContract,
 } from './blockContracts'
 import { isGuidedDomAttributeName, isGuidedDomProperty } from './domSafety'
+import { extensionAreaChildren } from './extensionAreas'
 import { paletteShadowType } from './paletteEntries'
 
 const ELEMENT_EVENT_BLOCK_TYPES: Partial<Record<EventKind, string>> = {
@@ -200,13 +205,29 @@ export function buildWorkspaceStateFromIR(
   ]
   const previousContextIndex = canvas3dContextIndex
   canvas3dContextIndex = createCanvas3DStatementContextIndex(allStatements)
+  // O jogo de uma extensão com áreas próprias (Jogo de Treino) volta para as molduras dela,
+  // não para o ⚙️ Ao iniciar. Projeto sem a extensão não tem esse statement: nada muda.
+  const startStatements: JSStatement[] = []
+  const extensionAreaStatements: Array<[string, JSStatement[]]> = []
+  for (const statement of normalized.behavior.start) {
+    const split = extensionAreaChildren(statement)
+    if (!split) startStatements.push(statement)
+    else
+      for (const [index, frame] of split.set.frames.entries())
+        extensionAreaStatements.push([frame, split.children[index] ?? []])
+  }
   let moldChildren: SerializedBlocklyBlock[]
   let startChildren: SerializedBlocklyBlock[]
   let eventChildren: SerializedBlocklyBlock[]
   let loopChildren: SerializedBlocklyBlock[]
+  let extensionAreaChildrenBlocks: Array<[string, SerializedBlocklyBlock[]]>
   try {
     moldChildren = statementsToBlocks(moldStatements, true)
-    startChildren = statementsToBlocks(normalized.behavior.start, true)
+    startChildren = statementsToBlocks(startStatements, true)
+    extensionAreaChildrenBlocks = extensionAreaStatements.map(([frame, statements]) => [
+      frame,
+      statementsToBlocks(statements, true),
+    ])
     eventChildren = statementsToBlocks(normalized.behavior.events, true)
     loopChildren = statementsToBlocks(normalized.behavior.loops, true)
   } finally {
@@ -230,10 +251,16 @@ export function buildWorkspaceStateFromIR(
     [FRAME_EVENTS, eventChildren, lifecycleCol + 1, 1],
     [FRAME_LOOPS, loopChildren, lifecycleCol + 2, 1],
   ]
+  // As áreas de extensão vêm por inteiro (mesmo vazias: são a forma do jogo), numa linha própria
+  // abaixo do lifecycle, ou no lugar dele quando o projeto só tem o jogo da extensão.
+  const lifecycleUsed = [startChildren, eventChildren, loopChildren].some((c) => c.length > 0)
+  for (const [index, [frame, children]] of extensionAreaChildrenBlocks.entries())
+    frameSpecs.push([frame, children, index, lifecycleUsed ? 2 : 1])
+  const extensionFrames = new Set(extensionAreaChildrenBlocks.map(([frame]) => frame))
   const blocks: SerializedBlocklyBlock[] = []
   const rowGap = 360
   for (const [frameType, children, col, row] of frameSpecs) {
-    if (children.length === 0) continue
+    if (children.length === 0 && !extensionFrames.has(frameType)) continue
     blocks.push(
       position(
         block(frameType, {}, { CHILDREN: children }),
@@ -725,6 +752,11 @@ function statementToBlockInner(stmt: JSStatement): SerializedBlocklyBlock | null
     varExpr,
   })
   if (programmingBlock !== PROGRAMMING_IR_TO_BLOCK_UNHANDLED) return programmingBlock
+  const trainingBlock = trainingStatementToBlock(stmt, {
+    expression: exprToValueBlock,
+    statements: statementsToBlocks,
+  })
+  if (trainingBlock) return trainingBlock
   const rulesBlock = gameRulesStatementToBlock(stmt, {
     block,
     expression: exprToValueBlock,
@@ -7181,6 +7213,11 @@ function exprToValueBlockInner(expr: JSExpr): SerializedBlocklyBlock | null {
   if (isSceneExpression(expr)) return sceneToBlock(expr, exprToValueBlock) ?? null
   const textBlock = textSpriteExpressionToBlock(expr, block, exprToValueBlock)
   if (textBlock) return textBlock
+  const trainingBlock = trainingExpressionToBlock(expr, {
+    expression: exprToValueBlock,
+    statements: statementsToBlocks,
+  })
+  if (trainingBlock) return trainingBlock
   const rulesBlock = gameRulesExpressionToBlock(expr, block, exprToValueBlock)
   if (rulesBlock !== undefined) return rulesBlock
   const gameplayBlock = gameKit3DGameplayExpressionToBlock(expr, block, exprToValueBlock)

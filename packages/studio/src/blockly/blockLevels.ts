@@ -297,6 +297,9 @@ export function resolveBlockLevel(type: string): BlockLevel {
   // Mundo 3D: TODOS intermediário-3d (decisão de produto — blocos "mágicos" de
   // alto nível, 1 bloco = 1 resultado; um degrau acima da entrada do 3D).
   if (type.startsWith('sz_w3d_')) return W3D_LEVEL
+  // Jogo de Treino: quem decide é o curso que libera os blocos (`studioUnlockBlocks`); o degrau
+  // não esconde a extensão de quem está começando.
+  if (type.startsWith('sz_jt_')) return 'iniciante-2d'
   return 'iniciante-2d'
 }
 

@@ -58,6 +58,7 @@ import {
 } from '../official-extensions/game3dRules/codec'
 import { isSceneExpression } from '../official-extensions/scene-2d/ir'
 import { isThreeKeyCode } from '../official-extensions/threeKeys'
+import * as Jt from '../official-extensions/training-game/codec'
 import {
   world3DDropdownIsValid,
   world3DNewCallToIR,
@@ -1966,7 +1967,9 @@ function mapExpressionStatement(
   // (setBackground, setCameraPosition, setPosition, setRotation). Idem: ANTES do
   // método genérico — senão viram memberCall.
   // Regras de jogo 3D (placar, vida, telas…) nos globais das extensões 3D ligadas.
-  const rulesCall = gameRulesCallToIR(expr, platformTools(source, ctx))
+  const rulesCall =
+    Jt.trainingCallToIR(expr, platformTools(source, ctx)) ??
+    gameRulesCallToIR(expr, platformTools(source, ctx))
   if (rulesCall) return rulesCall
   const g3dCall = tryMatchGame3DCall(expr, source, ctx)
   if (g3dCall) return g3dCall
@@ -12686,7 +12689,9 @@ function toExpr(node: Node | null | undefined, ctx?: ParseCtx): JSExpr | null {
       const g2dExpr = matchGame2DExpr(node, ctx)
       if (g2dExpr) return g2dExpr
       // SZGame3D.keyDown / collides / hitAny → perguntas 3D (booleanos).
-      const rulesExpr = gameRulesExpressionCallToIR(node, platformTools('', ctx))
+      const rulesExpr =
+        Jt.trainingExpressionCallToIR(node, platformTools('', ctx)) ??
+        gameRulesExpressionCallToIR(node, platformTools('', ctx))
       if (rulesExpr) return rulesExpr
       const g3dExpr = matchGame3DExpr(node, ctx)
       if (g3dExpr) return g3dExpr
@@ -12903,7 +12908,7 @@ function tryMatchHslTemplate(node: Babel.TemplateLiteral, ctx?: ParseCtx): JSExp
  */
 function isSimpleValue(expr: JSExpr | null): expr is JSExpr {
   if (!expr) return false
-  if (isSceneExpression(expr)) return expr.args.every(isSimpleValue)
+  if (isSceneExpression(expr) || expr.type === 'jt:value') return expr.args.every(isSimpleValue)
   // Os reporters do lote de plataforma do Jogo 3D vivem no codec da extensão.
   if (PLATFORM_SIMPLE_VALUE_TYPES.has(expr.type)) return true
   const rulesSimple = gameRulesSimpleValue(expr, isSimpleValue)

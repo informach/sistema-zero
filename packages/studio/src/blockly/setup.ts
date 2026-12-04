@@ -21,6 +21,7 @@ import { registerSafeDomAttributeExtension } from './blocks/safeDomAttributeExte
 import { registerSafeDomElementExtensions } from './blocks/safeDomElementExtension'
 import { patchContextMenuWords } from './contextMenuWords'
 import { patchDeleteContextMenus } from './deleteContextMenu'
+import { EXTENSION_AREA_FRAME_TYPES } from './extensionAreas'
 import { registerFieldAddonPicker } from './fields/FieldAddonPicker'
 import { registerFieldAnimationPicker } from './fields/FieldAnimationPicker'
 import { registerFieldAssetPicker } from './fields/FieldAssetPicker'
@@ -227,7 +228,7 @@ function registerScreenshotContextMenu(): void {
 }
 
 /** As áreas do projeto, inclusive a moldura legada, não são copiáveis. */
-const FRAME_TYPES = new Set<string>(PROJECT_AREA_FRAME_TYPES)
+const FRAME_TYPES = new Set<string>([...PROJECT_AREA_FRAME_TYPES, ...EXTENSION_AREA_FRAME_TYPES])
 
 /**
  * "Copiar blocos" no menu de contexto de um BLOCO: guarda o bloco + tudo dentro

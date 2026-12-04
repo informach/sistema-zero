@@ -144,7 +144,10 @@ interface BlockDefinitionBase {
   eventObject?: EventObjectCapability
 }
 
-export type ProjectAreaBlockType = ProjectAreaFrame
+/** Moldura de área trazida por uma extensão (`sz_frame_<prefixo>_<área>`). */
+export type ExtensionAreaFrameType = `sz_frame_${string}_${string}`
+
+export type ProjectAreaBlockType = ProjectAreaFrame | ExtensionAreaFrameType
 
 type ContentStatementCheck = 'HTMLNode' | 'CSSEntry' | 'CSSDecl' | 'KeyframeStep'
 

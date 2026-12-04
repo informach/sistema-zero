@@ -10,6 +10,10 @@ import {
   gameKit3DBlocks,
   gameKit3DToolboxCategory,
 } from '../official-extensions/game-3d-advanced/blocks'
+import {
+  trainingGameBlocks,
+  trainingGameToolboxCategory,
+} from '../official-extensions/training-game/blocks'
 import { world3DBlocks, world3DToolboxCategory } from '../official-extensions/world-3d/blocks'
 import { inferBlockContract, materializeBlockDefinition } from './blockContracts'
 import { resolveBlockLevel } from './blockLevels'
@@ -22,6 +26,7 @@ import { HTML_BLOCKS } from './blocks/html'
 import { SOM_BLOCKS } from './blocks/som'
 import { SVG_BLOCKS } from './blocks/svg'
 import type { BlockDefinition, BlockPlacement } from './blocks/types'
+import { isExtensionAreaFrame } from './extensionAreas'
 import { palettePathOf } from './paletteMap'
 import { PROGRAMMING_CATALOG_GROUPS } from './programmingContract'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
@@ -101,6 +106,9 @@ const LABEL_OVERRIDES: Record<string, string> = {
   sz_js_try_catch: 'Tentar, tratar erro e finalizar',
   sz_js_object_assign: 'Copiar propriedades entre objetos',
   sz_val_number: 'Número',
+  // Jogo de Treino: blocos de valor formados só por campos.
+  sz_jt_get: 'Valor sorteado na rodada',
+  sz_jt_calc: 'Conta com valores da rodada',
   sz_val_bool: 'Verdadeiro ou falso',
   sz_val_compare: 'Comparar dois valores',
   sz_val_logic: 'Combinar condições',
@@ -194,6 +202,9 @@ const GROUPS: readonly (readonly [string, readonly BlockLike[]])[] = [
   ['Jogo 3D', gameThreeDBlocks],
   ['Jogo 3D Avançado', gameKit3DBlocks],
   ['Mundo 3D', world3DBlocks],
+  // As molduras de área do jogo entram sozinhas na paleta quando ela oferece os blocos da
+  // extensão (`offeredExtensionAreaFrames`): o picker lista só os blocos.
+  ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionAreaFrame(b.type))],
 ]
 
 /**
@@ -217,6 +228,7 @@ function extensionFor(type: string): string | null {
   if (type.startsWith('sz_g3d_')) return 'game-3d'
   if (type.startsWith('sz_g3k_')) return 'game-3d-advanced'
   if (type.startsWith('sz_w3d_')) return 'world-3d'
+  if (type.startsWith('sz_jt_')) return 'jogo-de-treino'
   return null
 }
 
@@ -237,6 +249,7 @@ for (const category of [
   gameThreeDToolboxCategory,
   gameKit3DToolboxCategory,
   world3DToolboxCategory,
+  trainingGameToolboxCategory,
 ]) {
   collectToolboxSubcategories(category, TOOLBOX_SUBCATEGORY_BY_TYPE)
 }

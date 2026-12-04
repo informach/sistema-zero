@@ -49,6 +49,7 @@ import {
   gameRulesBlockExpression,
   gameRulesBlockToIR,
 } from '../official-extensions/game3dRules/codec'
+import * as Jt from '../official-extensions/training-game/codec'
 import { world3DNewBlockToIR } from '../official-extensions/world-3d/worldCodec'
 import { resolveCanvas3DAddonImports } from '../three/canvas3dAddons'
 import { isFullscreenGame3DKit } from '../three/fullscreenKits'
@@ -62,6 +63,7 @@ import {
 } from './blockContracts'
 import { getSuperName } from './blocks/extendsMutator'
 import { getParamNames } from './blocks/paramsMutator'
+import { EXTENSION_AREA_SETS } from './extensionAreas'
 
 export { SHADOW_PRESETS } from '../codecs/web/cssBlockToIR'
 /** Tipos das seis Áreas do projeto. */
@@ -122,6 +124,14 @@ export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
   if (events) ir.behavior.events.push(...getStatementChildren(events, 'CHILDREN', seen))
   const loops = firstOf(FRAME_LOOPS)
   if (loops) ir.behavior.loops.push(...getStatementChildren(loops, 'CHILDREN', seen))
+  // Áreas de extensão (Jogo de Treino): as molduras viram UM statement da seção "start".
+  for (const set of EXTENSION_AREA_SETS) {
+    const frames = set.frames.map(firstOf)
+    if (frames.some(Boolean))
+      ir.behavior.start.push(
+        set.toStatement(frames.map((f) => (f ? getStatementChildren(f, 'CHILDREN', seen) : []))),
+      )
+  }
 
   // ⚠️ A chave só entra quando há molde: sem ela, um projeto que nunca usou a
   // área tem a IR com a forma EXATA de antes de a área existir.
@@ -340,7 +350,9 @@ function blockToExprInner(block: Blockly.Block): JSExpr | null {
   if (classicExpression) return classicExpression
   const platformExpression = platformGameThreeDBlockExpression(block, f)
   if (platformExpression) return platformExpression
-  const rulesExpression = gameRulesBlockExpression(block, f, exprInput)
+  const rulesExpression =
+    Jt.trainingBlockExpression(block, { field: f, expression: exprInput }) ??
+    gameRulesBlockExpression(block, f, exprInput)
   if (rulesExpression) return rulesExpression
   const gameplayExpression = gameKit3DGameplayBlockExpression(block, f, exprInput)
   if (gameplayExpression) return gameplayExpression
@@ -1119,11 +1131,15 @@ function blockToIR(block: Blockly.Block, seen: Set<string>): RoutedNode | null {
     })
     if (programmingStatement !== PROGRAMMING_CODEC_UNHANDLED) return programmingStatement
   }
-  const rules = gameRulesBlockToIR(block, {
+  const tools = {
     field: f,
     expression: exprInput,
-    statements: (candidate, name) => getStatementChildren(candidate, name, seen),
-  })
+    statements: (candidate: Blockly.Block, name: string) =>
+      getStatementChildren(candidate, name, seen),
+  }
+  const training = Jt.trainingBlockToIR(block, tools)
+  if (training) return { kind: 'js', value: training }
+  const rules = gameRulesBlockToIR(block, tools)
   if (rules) {
     seen.add(rules.extensionId)
     return { kind: 'js', value: rules.statement }
