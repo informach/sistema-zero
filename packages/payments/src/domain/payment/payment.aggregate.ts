@@ -15,6 +15,18 @@ import {
   type PaymentMethodType,
 } from '../value-objects/payment-method'
 import {
+  type CourseCreditClaim,
+  CourseCreditConflictError,
+  CourseCreditInUseError,
+  CourseCreditNotEligibleError,
+  CourseCreditNotFoundError,
+  CourseCreditSourceBusyError,
+  type CourseCreditTarget,
+  readCourseCreditClaim,
+  readCourseCreditHistory,
+  readCourseCreditTargets,
+} from './course-credit-claim'
+import {
   PaymentCreatedEvent,
   PaymentExpiredEvent,
   PaymentFailedEvent,
@@ -252,6 +264,17 @@ export class PaymentAggregate extends AggregateRoot<string> {
         claim.sourcePeriod.endsAt !== snapshot.cycleAccess.period.endsAt
       )
         throw new ValidationError('Fonte financeira da reserva de crédito foi alterada')
+    const courseCredit = readCourseCreditClaim(snapshot.metadata.courseCredit)
+    for (const claim of [
+      ...readCourseCreditHistory(snapshot.metadata.courseCreditHistory),
+      ...(courseCredit ? [courseCredit] : []),
+    ])
+      if (
+        claim.sourcePaymentId !== snapshot.id ||
+        claim.consumerId !== snapshot.consumerId ||
+        claim.sourcePaidInCents !== snapshot.amountInCents.toString()
+      )
+        throw new ValidationError('Fonte financeira do crédito do curso foi alterada')
     const refund = readRefundOperation(snapshot.metadata.refundOperation)
     if (refund && (refund.state === 'SUCCEEDED') !== (snapshot.status === 'REFUNDED'))
       throw new ValidationError('Liquidação e estado da operação de estorno são incoerentes')
@@ -512,6 +535,20 @@ export class PaymentAggregate extends AggregateRoot<string> {
       // Nenhum efeito foi autorizado: o mesmo CAS preempta a reserva e inicia refund.
       this.releaseUnstartedPlanChangeCredit(credit.changeId, credit.targetSubscriptionId, now)
     }
+    const course = this.courseCredit
+    if (course && course.state !== 'RELEASED') {
+      // Estorno do curso invalida o crédito NÃO usado; em uso, espera a conferência do pedido.
+      if (course.state !== 'RESERVED') throw new CourseCreditInUseError()
+      this.state.metadata = {
+        ...this.state.metadata,
+        courseCredit: {
+          ...course,
+          state: 'RELEASED',
+          releaseReason: 'SOURCE_REFUNDED',
+          observedAt: now.toISOString(),
+        },
+      }
+    }
     const method = this.state.method.type
     if (
       this.state.status !== 'PAID' ||
@@ -610,9 +647,11 @@ export class PaymentAggregate extends AggregateRoot<string> {
       return { claim: prior, created: false }
     }
     const refund = this.refundOperation
+    const course = this.courseCredit
     if (
       this.state.status !== 'PAID' ||
       (refund && refund.state !== 'REJECTED') ||
+      (course && course.state !== 'RELEASED') ||
       input.sourcePaymentId !== this.id ||
       input.consumerId !== this.consumerId
     )
@@ -778,6 +817,197 @@ export class PaymentAggregate extends AggregateRoot<string> {
     }
     this.state.updatedAt = new Date(now)
     return true
+  }
+
+  get courseCredit(): CourseCreditClaim | null {
+    return readCourseCreditClaim(this.state.metadata.courseCredit)
+  }
+
+  /**
+   * Reserva o crédito do curso para um pedido da família. O pagamento confere o que é dele
+   * (liquidado, sem estorno, avulso, titular identificado, valor até o pago); prazo do curso,
+   * adultos, primeira assinatura e a base cotada são do funil (Members, Auth e cotação).
+   */
+  reserveCourseCredit(
+    input: {
+      operationId: string
+      consumerId: string
+      orderId: string
+      familyId: string
+      buyerAccountId: string
+      amountCents: number
+    },
+    now: Date,
+  ): { claim: CourseCreditClaim; created: boolean } {
+    const prior = this.courseCredit
+    if (prior && prior.state !== 'RELEASED') {
+      if (
+        prior.operationId === input.operationId &&
+        prior.consumerId === input.consumerId &&
+        prior.orderId === input.orderId &&
+        prior.familyId === input.familyId &&
+        prior.buyerAccountId === input.buyerAccountId &&
+        prior.amountInCents === String(input.amountCents)
+      )
+        return { claim: prior, created: false }
+      throw new CourseCreditSourceBusyError()
+    }
+    const plan = this.planChangeCredit
+    if (plan && plan.state !== 'RELEASED') throw new CourseCreditSourceBusyError()
+    const refund = this.refundOperation
+    if (
+      input.consumerId !== this.consumerId ||
+      this.state.status !== 'PAID' ||
+      (refund && refund.state !== 'REJECTED')
+    )
+      throw new CourseCreditNotEligibleError(
+        'O pagamento do curso não está liquidado, está em estorno ou é de outra origem.',
+      )
+    if (this.state.subscriptionId !== null)
+      throw new CourseCreditNotEligibleError('Pagamento de assinatura não gera crédito de curso.')
+    const owner = this.state.metadata.accountUserId
+    if (
+      typeof owner !== 'string' ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(owner)
+    )
+      throw new CourseCreditNotEligibleError('O pagamento do curso não tem titular identificado.')
+    if (
+      !Number.isSafeInteger(input.amountCents) ||
+      input.amountCents < 1 ||
+      BigInt(input.amountCents) > this.amount.amountInCents
+    )
+      throw new CourseCreditNotEligibleError('O crédito passa do valor pago pelo curso.')
+    const claim: CourseCreditClaim = {
+      id: crypto.randomUUID(),
+      operationId: input.operationId,
+      consumerId: input.consumerId,
+      sourcePaymentId: this.id,
+      orderId: input.orderId,
+      familyId: input.familyId,
+      ownerAccountId: owner,
+      buyerAccountId: input.buyerAccountId,
+      amountInCents: String(input.amountCents),
+      sourcePaidInCents: this.amount.amountInCents.toString(),
+      targets: [],
+      targetPaymentIds: [],
+      state: 'RESERVED',
+      createdAt: now.toISOString(),
+      startedAt: null,
+      observedAt: null,
+      releaseReason: null,
+    }
+    readCourseCreditClaim(claim)
+    this.state.metadata = {
+      ...this.state.metadata,
+      ...(prior
+        ? {
+            courseCreditHistory: [
+              ...readCourseCreditHistory(this.state.metadata.courseCreditHistory),
+              prior,
+            ],
+          }
+        : {}),
+      courseCredit: claim,
+    }
+    this.state.updatedAt = new Date(now)
+    return { claim, created: true }
+  }
+
+  /** Antes de mandar as cobranças do pedido: fixa as chaves que provam pagamento ou recusa. */
+  startCourseCredit(
+    claimId: string,
+    targets: readonly CourseCreditTarget[],
+    now: Date,
+  ): { claim: CourseCreditClaim; changed: boolean } {
+    const claim = this.courseCredit
+    if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
+    const fixed = readCourseCreditTargets(targets)
+    if (fixed.length === 0)
+      throw new CourseCreditConflictError('Um pedido sem cobrança aplica o crédito sem iniciar.')
+    const same =
+      claim.targets.length === fixed.length &&
+      claim.targets.every(
+        (item, index) =>
+          item.idempotencyKey === fixed[index]?.idempotencyKey &&
+          item.chargeId === fixed[index]?.chargeId,
+      )
+    if (claim.state !== 'RESERVED') {
+      if ((claim.state === 'EXECUTING' || claim.state === 'APPLIED') && same)
+        return { claim, changed: false }
+      throw new CourseCreditConflictError('O crédito do curso não pode mais ser iniciado.')
+    }
+    const refund = this.refundOperation
+    if (refund && refund.state !== 'REJECTED')
+      throw new CourseCreditConflictError('O pagamento do curso está em estorno.')
+    const started: CourseCreditClaim = {
+      ...claim,
+      state: 'EXECUTING',
+      targets: fixed,
+      startedAt: now.toISOString(),
+    }
+    this.state.metadata = { ...this.state.metadata, courseCredit: started }
+    this.state.updatedAt = new Date(now)
+    return { claim: started, changed: true }
+  }
+
+  /**
+   * Uso único. Sem cobrança (o crédito cobre a base inteira), aplica direto da reserva; com
+   * cobrança, só depois de iniciar e com os pagamentos de cada chave já conferidos pelo serviço.
+   */
+  applyCourseCredit(
+    claimId: string,
+    proof: { zeroCharge: true } | { targetPaymentIds: readonly string[] },
+    now: Date,
+  ): { claim: CourseCreditClaim; changed: boolean } {
+    const claim = this.courseCredit
+    if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
+    if (claim.state === 'APPLIED') return { claim, changed: false }
+    const zero = 'zeroCharge' in proof
+    if (
+      !(zero && claim.state === 'RESERVED') &&
+      !(
+        !zero &&
+        claim.state === 'EXECUTING' &&
+        proof.targetPaymentIds.length === claim.targets.length
+      )
+    )
+      throw new CourseCreditConflictError('O crédito do curso não pode ser aplicado neste estado.')
+    const applied: CourseCreditClaim = {
+      ...claim,
+      state: 'APPLIED',
+      targetPaymentIds: zero ? [] : [...proof.targetPaymentIds],
+      observedAt: now.toISOString(),
+    }
+    readCourseCreditClaim(applied)
+    this.state.metadata = { ...this.state.metadata, courseCredit: applied }
+    this.state.updatedAt = new Date(now)
+    return { claim: applied, changed: true }
+  }
+
+  /** Devolve a reserva com a prova que o serviço conferiu; aplicado nunca volta por aqui. */
+  releaseCourseCredit(
+    claimId: string,
+    reason: 'BEFORE_TARGET_EXECUTION' | 'TARGETS_UNPAID',
+    now: Date,
+  ): { claim: CourseCreditClaim; changed: boolean } {
+    const claim = this.courseCredit
+    if (!claim || claim.id !== claimId) throw new CourseCreditNotFoundError()
+    if (claim.state === 'RELEASED') return { claim, changed: false }
+    if (
+      (claim.state === 'RESERVED' && reason !== 'BEFORE_TARGET_EXECUTION') ||
+      (claim.state === 'EXECUTING' && reason !== 'TARGETS_UNPAID') ||
+      claim.state === 'APPLIED'
+    )
+      throw new CourseCreditConflictError('O crédito do curso não pode ser devolvido neste estado.')
+    const released: CourseCreditClaim = {
+      ...claim,
+      state: 'RELEASED',
+      releaseReason: reason,
+      observedAt: now.toISOString(),
+    }
+    this.state.metadata = { ...this.state.metadata, courseCredit: released }
+    this.state.updatedAt = new Date(now)
+    return { claim: released, changed: true }
   }
 
   /**

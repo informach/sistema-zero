@@ -1,3 +1,19 @@
+## 04/12 — Revisão de integração do Jogo de Treino (direção)
+
+Revisão solicitada pela direção sobre extensão e recursos gerais, isolada em
+`D:/sz-jogo-treino-review-20261204`, branch `review/jogo-treino-20261204`. Base inicial
+`46c0f613e`; composição posterior `395d1d480`. Sem produção, novas licenças ou conteúdo publicado.
+
+Corrigidos codecs/ordem, domínio numérico e visual, ciclo de vida, robô, foco/pausa/contraste,
+autoria com undo nativo, cartões autorizados e arte oficial. A Ponte guiada fica de leitura
+para não perder travas/lacunas/cartões. Evidências e estado da integração em
+`docs/qa/2026-12-04-jogo-de-treino.md`. CI completo remoto em acompanhamento.
+
+Player, `ruleRef`, `WorkshopBinding`, conferência server-side e autoria no Admin continuam nas
+frentes responsáveis. O repasse foi atualizado com os requisitos de validação/deduplicação dos
+avisos de rodada. Não declarar bibliotecas concluídas nem cobertura curricular integral com base
+nas 16 peças atuais. Checkout principal e alterações de outras frentes preservados.
+
 ## 04/12 — Frente nova: extensão Jogo de Treino do Estúdio (direção)
 
 A direção aprovou em 04/12/2026 a extensão **Jogo de Treino** do Estúdio (jogos educativos de matemática e computação que a criança monta e joga), com plano em `~/.claude/plans/eu-quero-que-voc-frolicking-matsumoto.md` e canvas da proposta. Worktree própria `D:/sz-jogo-treino-20261204`, destacada da `origin/staging` `d53658e92`, branch temporária `feat/jogo-de-treino-20261204` (apagada depois da integração).

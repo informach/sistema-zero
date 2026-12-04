@@ -1,5 +1,41 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
+
+A reserva mora no PRÓPRIO pagamento do curso, em `metadata.courseCredit` (+ `courseCreditHistory`
+com as devolvidas), como a da troca de plano: reservar, iniciar, aplicar, devolver e estornar
+disputam o mesmo CAS da linha. Domínio `domain/payment/course-credit-claim.ts` (leitor estrito,
+estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggregate`, serviço
+`application/course-credit/course-credit.service.ts`, porta `course-credit-lookup.port.ts` e
+`DrizzleCourseCreditLookup`. Contrato no core (`CourseCredit*Schema`, `family-commerce`).
+- **Rotas** (só o consumidor autenticado, pela borda só o `funnel`; `private, no-store`; corpo
+  fora do contrato → 400): `POST /payments/course-credits/sources` (fatos de até 50 pagamentos
+  do próprio consumidor e das contas pedidas: titular, valor pago, liquidado, estornado e a
+  reserva viva), `POST /payments/course-credits` (reservar; 201 criou, 200 repetição da mesma
+  operação), `POST …/:id/start` (`targets` = chave de idempotência + `chargeId` das cobranças do
+  pedido), `POST …/:id/apply` (`zeroCharge`), `POST …/:id/release`.
+- **O que o Payments confere**: pagamento PAID, sem estorno ativo, não é de assinatura, titular em
+  `metadata.accountUserId` (sem ele: recusa, pendência das compras antigas), valor até o pago e
+  sem reserva de troca de plano viva (e vice-versa). Prazo do curso, adultos, primeira assinatura
+  e base cotada são do funil (Members, Auth, cotação).
+- **Aplicar**: sem cobrança, `zeroCharge: true` direto da reserva; com cobrança, só EXECUTING e
+  cada chave com pagamento PAID deste pedido (`metadata.familyOrderId` e `chargeId` conferidos).
+- **Devolver**: da reserva, `BEFORE_TARGET_EXECUTION`; depois de iniciar, só com prova
+  (`TARGETS_UNPAID`): cada cobrança FAILED/EXPIRED/CANCELED, ou ausente depois de 120 s do
+  início. PENDING ou ainda na janela → 503 `COURSE_CREDIT_RELEASE_PENDING` (repetir); paga → 409.
+  Aplicado nunca volta por aqui.
+- **Estorno do curso**: reserva não usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada
+  ou aplicada → `COURSE_CREDIT_IN_USE` (409). A conferência da equipe para estornar curso já usado
+  é o incremento seguinte.
+- **Banco** (migration `0039_bizarre_abomination`, só três índices únicos parciais em `payments`):
+  id da reserva, (consumidor, operação) e **uma reserva viva por família** (`state <> 'RELEASED'`).
+  A recusa do índice da família vira `COURSE_CREDIT_FAMILY_TAKEN` (409).
+- `courseCredit*` é reservado ao sistema (`assertRefundMetadataNotSupplied`) e sai das leituras
+  públicas (`payment-view.ts`).
+- Provas: `tests/application/course-credit.test.ts`, `tests/db/course-credit.test.ts` (duas abas
+  no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do curso
+  avulso" de `tests/integration/http-server.test.ts`.
+
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 
 "Pausa mensal: cancelar a próxima renovação e oferecer lembrete em 30 ou 60 dias, sem reativação

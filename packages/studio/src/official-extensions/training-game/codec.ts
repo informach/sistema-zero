@@ -3,9 +3,7 @@ import type { SerializedBlocklyBlock } from '../../codecs/types'
 import type { JSExpr, JSStatement } from '../../ir/schema'
 import { currentTrainingArea } from './areas'
 import {
-  TRAINING_BLOCK_PREFIX,
   TRAINING_GLOBAL,
-  TRAINING_NAME_BLOCK,
   type TrainingArgument,
   type TrainingMethod,
   trainingBlockType,
@@ -86,15 +84,12 @@ export function trainingBlockExpression(
   block: Blockly.Block,
   tools: TrainingBlockTools,
 ): JSExpr | undefined {
-  if (block.type === TRAINING_NAME_BLOCK) return literal(tools.field(block, 'NAME'))
   const entry = trainingMethodOfBlock(block.type)
   if (!entry?.value) return undefined
   const args = readArgs(block, entry, tools)
   if (!validTrainingArgs(entry.method, args, 'value')) return undefined
   return { type: 'jt:value', method: entry.method, args }
 }
-
-export const isTrainingBlockType = (type: string): boolean => type.startsWith(TRAINING_BLOCK_PREFIX)
 
 // ---------------------------------------------------------------- IR → código
 

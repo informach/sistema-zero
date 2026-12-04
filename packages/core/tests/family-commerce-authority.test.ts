@@ -61,3 +61,43 @@ test('família comercial contém os fatos completos e uma janela curta, nunca es
     }).success,
   ).toBe(false)
 })
+
+test('crédito do curso atesta a família ativa e os adultos atuais, sem repetição nem excesso', () => {
+  const accountId = randomUUID(),
+    familyId = randomUUID(),
+    partnerId = randomUUID()
+  const request: FamilyCommerceAuthorityRequest = { op: 'course_credit_scope', accountId, familyId }
+  expect(FamilyCommerceAuthorityRequestSchema.parse(request)).toEqual(request)
+  expect(
+    FamilyCommerceAuthorityRequestSchema.safeParse({ ...request, profileIds: [] }).success,
+  ).toBe(false)
+  const value: FamilyCommerceAuthorityResult = {
+    op: 'course_credit_scope',
+    accountId,
+    familyId,
+    checkedAt: '2026-12-02T12:00:00.000Z',
+    validUntil: '2026-12-02T12:00:02.000Z',
+    family: {
+      familyVersion: 3,
+      principalAccountId: accountId,
+      adultAccountIds: [accountId, partnerId],
+    },
+  }
+  expect(FamilyCommerceAuthorityResultSchema.parse(value)).toEqual(value)
+  expect(FamilyCommerceAuthorityResultSchema.parse({ ...value, family: null })).toMatchObject({
+    family: null,
+  })
+  for (const adultAccountIds of [[], [accountId, accountId], [accountId, partnerId, randomUUID()]])
+    expect(
+      FamilyCommerceAuthorityResultSchema.safeParse({
+        ...value,
+        family: { ...value.family, adultAccountIds },
+      }).success,
+    ).toBe(false)
+  expect(
+    FamilyCommerceAuthorityResultSchema.safeParse({
+      ...value,
+      validUntil: '2026-12-02T12:00:02.001Z',
+    }).success,
+  ).toBe(false)
+})

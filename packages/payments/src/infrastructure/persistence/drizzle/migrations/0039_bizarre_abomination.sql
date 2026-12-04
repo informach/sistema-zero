@@ -1,0 +1,3 @@
+CREATE UNIQUE INDEX "payments_course_credit_claim_uq" ON "payments"."payments" USING btree (("metadata"->'courseCredit'->>'id')) WHERE ("payments"."payments"."metadata"->'courseCredit') is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX "payments_course_credit_operation_uq" ON "payments"."payments" USING btree ("consumer_id",("metadata"->'courseCredit'->>'operationId')) WHERE ("payments"."payments"."metadata"->'courseCredit') is not null;--> statement-breakpoint
+CREATE UNIQUE INDEX "payments_course_credit_family_uq" ON "payments"."payments" USING btree (("metadata"->'courseCredit'->>'familyId')) WHERE "payments"."payments"."metadata"->'courseCredit'->>'state' <> 'RELEASED';

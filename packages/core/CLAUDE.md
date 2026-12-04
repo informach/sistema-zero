@@ -12,6 +12,20 @@ base; extras ficam de fora); só curso avulso (`standaloneCourse`) e cupom só a
 linha da base; na mensal vale para o primeiro ciclo. Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
 incrementos. Teste: `tests/family-course-credit.test.ts`.
 
+Fatos de família do crédito: `FamilyCommerceAuthorityRequestSchema` ganhou
+`{op:'course_credit_scope', accountId, familyId}` (`family-identity/index.ts`). O resultado traz a
+janela curta de sempre (≤ 2 s, `validCommerceWindow`) e `family: {familyVersion,
+principalAccountId, adultAccountIds}` ou `null`; `adultAccountIds` são os adultos ATUAIS (1 a
+`FAMILY_ADULT_CAPACITY`, sem repetição, importado de `../family-membership`). É de onde sai o
+"titular e quem contrata entre os adultos confirmados". Os leitores antigos (`checkout_scope`,
+`selection_scope`) conferem o `op` e recusam o novo. Teste: `tests/family-commerce-authority.test.ts`.
+
+Contrato funil ↔ Payments (mesmo arquivo): `CourseCreditSourcesRequestSchema` (contas e até 50
+pagamentos), `CourseCreditSourceFactSchema`, `CourseCreditReserveCommandSchema`,
+`CourseCreditStartCommandSchema` (1 a 10 cobranças, chave e `chargeId` sem repetir),
+`CourseCreditApplyCommandSchema` (`zeroCharge`) e `CourseCreditReceiptSchema` (estado em minúsculas;
+motivo da devolução só quando devolvido). Teste: `tests/family-course-credit.test.ts`.
+
 ## Avisos de 30 e 7 dias do plano de 12 meses (proposta Família, 04/12/2026)
 
 `family-commerce/family-quote.ts`: `familyAnnualNoticeDue({periodEnd, now, sent})` devolve o

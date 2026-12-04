@@ -9,6 +9,8 @@ import {
   onBlockMetadataChange,
   type StudioAuthoringHandlers,
   setWorkspaceAuthoring,
+  toggleAssembler,
+  toggleBlockLock,
 } from '../authoring'
 import { registerExtensionBlocks } from '../blocks'
 import { GAP_BLOCK_TYPE } from '../blocks/gap'
@@ -69,6 +71,33 @@ function workspaceWithRule(data?: string) {
 }
 
 describe('menu de autoria', () => {
+  it('desfazer e refazer restauram travas e campos do montador sem apagar outros metadados', async () => {
+    const workspace = workspaceWithRule(JSON.stringify({ periodicKey: 'k1' }))
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      workspace.clearUndo()
+      const parent = workspace.getBlockById('certa')
+      const child = workspace.getBlockById('conta')
+      if (!parent || !child) throw Error('Blocos ausentes')
+      toggleBlockLock(parent)
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      workspace.undo(false)
+      expect(isBlockLocked(parent)).toBe(false)
+      expect(isBlockLocked(child)).toBe(false)
+      workspace.undo(true)
+      expect(isBlockLocked(parent)).toBe(true)
+      expect(isBlockLocked(child)).toBe(true)
+      toggleAssembler(child)
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      workspace.undo(false)
+      expect(assemblerMarkedFields(child)).toEqual([])
+      expect(JSON.parse(child.data ?? '{}')).toEqual({ periodicKey: 'k1' })
+      workspace.undo(true)
+      expect(assemblerMarkedFields(child)).toEqual(['OP'])
+    } finally {
+      workspace.dispose()
+    }
+  })
   it('os tipos usados no teste existem no catálogo do Jogo de Treino', () => {
     expect(Blockly.Blocks.sz_jt_answer).toBeDefined()
     expect(Blockly.Blocks.sz_jt_calc).toBeDefined()

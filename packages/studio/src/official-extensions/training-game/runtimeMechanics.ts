@@ -37,16 +37,20 @@ export const trainingMechanicsRuntime = `
     if (round.done || S.paused) return;
     var typed = round.typed || '';
     if (k === 'apagar') round.typed = typed.slice(0, -1);
-    else if (typed.length < 6) round.typed = typed + k;
+    else if (k === '-') round.typed = typed.charAt(0) === '-' ? typed.slice(1) : '-' + typed;
+    else if (k === '.' || k === ',') {
+      if (typed.indexOf('.') === -1) round.typed = (typed === '' || typed === '-' ? typed + '0' : typed) + '.';
+    } else if (/^[0-9]$/.test(k) && typed.length < 32) round.typed = typed + k;
     var box = S.root && S.root.querySelector('.szm-typed');
     if (box) {
-      box.textContent = round.typed || ' ';
+      box.textContent = (round.typed || ' ').replace('.', ',');
       box.setAttribute('aria-label', 'Sua resposta: ' + (round.typed || 'vazia'));
     }
   }
   function submitTyped(round, respond) {
     if (!round.typed || round.done || S.paused) return;
     var value = Number(round.typed);
+    if (!isFinite(value)) return;
     if (!same(value, round.answer)) round.typed = '';
     respond(value);
   }
@@ -55,7 +59,7 @@ export const trainingMechanicsRuntime = `
     var round = S.current;
     if (!round || S.paused || round.done || round.broken || S.rules.mechanic !== 'digitar') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); typeKey(round, e.key); }
+    if (/^[0-9.,-]$/.test(e.key)) { e.preventDefault(); typeKey(round, e.key); }
     else if (e.key === 'Backspace') { e.preventDefault(); typeKey(round, 'apagar'); }
     else if (e.key === 'Enter') {
       // Com o foco num botão (Conferir, uma tecla), o Enter já vira clique nele: não responde duas vezes.
@@ -66,13 +70,15 @@ export const trainingMechanicsRuntime = `
   }
   MECH.digitar = function (root, round, respond) {
     var typed = round.typed || '';
-    var box = el('div', 'szm-typed', typed || ' ');
+    var box = el('div', 'szm-typed', (typed || ' ').replace('.', ','));
     box.setAttribute('aria-label', 'Sua resposta: ' + (typed || 'vazia'));
     root.appendChild(box);
     var keys = el('div', 'szm-keys');
-    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].forEach(function (k) {
-      var b = el('button', 'szt-ans', k);
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', ','].forEach(function (k) {
+      var b = el('button', 'szt-ans', k === '-' ? '−' : k);
       b.type = 'button';
+      if (k === '-') b.setAttribute('aria-label', 'Trocar o sinal');
+      if (k === ',') b.setAttribute('aria-label', 'Vírgula decimal');
       b.onclick = function () { typeKey(round, k); };
       keys.appendChild(b);
     });
@@ -100,7 +106,7 @@ export const trainingMechanicsRuntime = `
     var words = String(text).toLowerCase().split(/\\s+/);
     var color = null, shape = null;
     words.forEach(function (w) {
-      if (COLORS[w]) color = COLORS[w];
+      if (Object.prototype.hasOwnProperty.call(COLORS, w)) color = COLORS[w];
       if (w.indexOf('círculo') === 0 || w.indexOf('bola') === 0) shape = 'circle';
       else if (w.indexOf('quadrado') === 0) shape = 'square';
       else if (w.indexOf('triângulo') === 0) shape = 'triangle';
@@ -127,13 +133,14 @@ export const trainingMechanicsRuntime = `
     '.szm-box div{display:flex;gap:6px;flex-wrap:wrap}',
     '.szm-pick{outline:4px solid #f4b400;outline-offset:2px}',
     '.szm-grid{display:grid;gap:3px;background:#3730a3;padding:3px;border-radius:12px;margin:4px auto}',
-    '.szm-cell{width:clamp(28px,6vw,46px);aspect-ratio:1;background:#eef0ff;border-radius:6px;display:grid;place-items:center;font-size:20px}',
+    '.szm-cell{width:clamp(20px,6vw,46px);aspect-ratio:1;background:#eef0ff;border-radius:6px;display:grid;place-items:center;font-size:20px}',
     '.szm-cell.w{background:#55607f}.szm-cell.g{background:#ffe8a3}.szm-cell.r{background:#c9f2dc}',
     '.szm-prog{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:44px;padding:4px 14px}',
     '.szm-cmd{min-width:48px;height:48px;border-radius:14px;border:0;background:#4f46e5;color:#fff;font:inherit;font-weight:800;font-size:22px;box-shadow:0 4px 0 #2e2a8f;cursor:pointer}',
     '.szm-story{margin:6px 14px;border-radius:18px;background:#fff;padding:14px;font-weight:800;font-size:clamp(16px,2.4vw,20px)}',
     '.szm-choice{min-height:52px;border-radius:14px;border:3px solid #c7cdea;background:#fff;font:inherit;font-weight:800;font-size:16px;text-align:left;padding:8px 12px;cursor:pointer;box-shadow:0 4px 0 #b7bedf}'
   );
+  MECH_CSS.push('.szm-tile,.szm-story,.szm-choice{color:#1b2340}');
   window.__szTreinoExtraCss[window.__szTreinoExtraCss.length - 1] = MECH_CSS.join('\\n');
 
   function confirmRow(label, onConfirm, onReset) {
@@ -302,7 +309,7 @@ export const trainingMechanicsRuntime = `
     root.appendChild(grid);
     var prog = el('div', 'szm-prog');
     prog.setAttribute('aria-label', 'Comandos: ' + round.program.join(' '));
-    round.program.forEach(function (c) { prog.appendChild(el('span', 'szm-tile', c)); });
+    round.program.forEach(function (c) { prog.appendChild(el('span', 'szm-tile', c === 'se-parede-direita' ? 'Se → bloqueado: ↓' : c)); });
     root.appendChild(prog);
     var cmds = el('div', 'szm-row');
     var names = { '↑': 'para cima', '↓': 'para baixo', '←': 'para a esquerda', '→': 'para a direita' };
@@ -320,14 +327,26 @@ export const trainingMechanicsRuntime = `
       rep.onclick = function () { var last = round.program[round.program.length - 1]; if (last && !round.running) { round.program.push(last); render(); } };
       cmds.appendChild(rep);
     }
+    if (r.set === 'se') {
+      var conditional = el('button', 'szm-cmd', 'Se → bloqueado: ↓');
+      conditional.type = 'button';
+      conditional.style.cssText = 'height:auto;min-height:48px;padding:8px;font-size:16px';
+      conditional.setAttribute('aria-label', 'Se houver parede à direita, andar para baixo');
+      conditional.onclick = function () {
+        if (!round.running && !round.done) { round.program.push('se-parede-direita'); render(); }
+      };
+      cmds.appendChild(conditional);
+    }
     root.appendChild(cmds);
     if (!round.done)
       root.appendChild(confirmRow('Rodar o robô', function () {
         if (round.running || !round.program.length) return;
         round.running = true;
+        var runId = round.robotRunId = (round.robotRunId || 0) + 1;
         var at = r.start.slice(), i = 0;
         var moves = { '↑': [-1, 0], '↓': [1, 0], '←': [0, -1], '→': [0, 1] };
         var step = function () {
+          if (round.robotRunId !== runId || round.done) return;
           if (i >= round.program.length) {
             round.running = false;
             var ok = at[0] === r.goal[0] && at[1] === r.goal[1];
@@ -335,7 +354,12 @@ export const trainingMechanicsRuntime = `
             respond(ok ? 'chegou' : 'nao-chegou');
             return;
           }
-          var m = moves[round.program[i++]];
+          var command = round.program[i++];
+          if (command === 'se-parede-direita' && at[1] < r.cols && !isWall(at[0], at[1] + 1)) {
+            later(step, S.calm ? 120 : 320);
+            return;
+          }
+          var m = command === 'se-parede-direita' ? moves['↓'] : moves[command];
           var next = [at[0] + m[0], at[1] + m[1]];
           if (next[0] < 1 || next[1] < 1 || next[0] > r.rows || next[1] > r.cols || isWall(next[0], next[1])) {
             round.running = false; round.robotAt = null; round.program = [];
@@ -346,7 +370,11 @@ export const trainingMechanicsRuntime = `
           later(step, S.calm ? 120 : 320);
         };
         step();
-      }, function () { round.program = []; round.robotAt = null; render(); }));
+      }, function () {
+        round.robotRunId = (round.robotRunId || 0) + 1;
+        round.running = false;
+        round.program = []; round.robotAt = null; render();
+      }));
   };
 
   /** Escolher na história: a cena da vez e as escolhas dela. */
@@ -373,12 +401,13 @@ export const trainingMechanicsRuntime = `
 
   /** Verdadeiro ou falso: o jogo mostra um valor e a criança diz se é a resposta certa. */
   MECH.vf = function (root, round, respond) {
+    var booleanAnswer = typeof round.answer === 'boolean';
     if (round.shown === undefined) {
       var options = round.choices.length ? round.choices : [round.answer];
       round.shown = Math.random() < 0.5 ? round.answer : options[Math.floor(Math.random() * options.length)];
     }
-    var truth = String(round.shown) === String(round.answer);
-    root.appendChild(el('div', 'szt-msg', 'A resposta é ' + round.shown + '?'));
+    var truth = booleanAnswer ? round.answer : String(round.shown) === String(round.answer);
+    if (!booleanAnswer) root.appendChild(el('div', 'szt-msg', 'A resposta é ' + round.shown + '?'));
     var row = el('div', 'szt-answers');
     var yes = answerButton('Verdadeiro', truth ? round.answer : '__vf_errado', round, respond);
     var no = answerButton('Falso', truth ? '__vf_errado' : round.answer, round, respond);

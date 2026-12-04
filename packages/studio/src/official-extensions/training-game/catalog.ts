@@ -576,6 +576,3 @@ export function trainingBlockType(entry: Pick<TrainingMethod, 'block'>): string 
 export const trainingMethod = (method: string): TrainingMethod | undefined => BY_METHOD.get(method)
 export const trainingMethodOfBlock = (type: string): TrainingMethod | undefined =>
   BY_BLOCK.get(type)
-
-/** O bloco escondido que vive num soquete de nome e lista os nomes da rodada. */
-export const TRAINING_NAME_BLOCK = `${TRAINING_BLOCK_PREFIX}name`

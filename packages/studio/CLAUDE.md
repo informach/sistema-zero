@@ -12,8 +12,9 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   `ExtensionAreaSet` (`training-game/areas.ts`): "🎨 Aparência do jogo" (`sz_frame_jt_look`),
   "🧩 A regra do desafio" (`sz_frame_jt_rule`) e "🏁 Rodadas" (`sz_frame_jt_rounds`). É aditivo: as
   áreas do núcleo (`core/behaviorAreas.ts`) não mudaram, nenhum projeto salvo migra. O `buildIR`
-  junta as três num único `jt:game` na seção `start`; o `workspaceState` devolve o `jt:game` para as
-  três áreas lado a lado. Os tipos seguem `sz_frame_<ext>_<área>` (`ExtensionAreaFrameType`) para a
+  junta as três num único `jt:game` na seção `start`; o `workspaceState` devolve apenas um `jt:game`
+  final para as três áreas lado a lado, preservando jogos anteriores e a ordem dos demais comandos.
+  Os tipos seguem `sz_frame_<ext>_<área>` (`ExtensionAreaFrameType`) para a
   conferência de estrutura do core contar os blocos sem mexer no core. Outra extensão que precise de
   áreas próprias entra em `EXTENSION_AREA_SETS`.
 - **IR em poucos nós** (padrão catálogo + codec do `scene-2d`): `jt:command`, `jt:event`, `jt:value`
@@ -38,6 +39,15 @@ liga a extensão; a equipe vê tudo). Repasse do que falta nas bibliotecas:
   áreas `#164e63`.
 - Testes: `training-game/__tests__/` (codec, motor com `new Function(trainingGameRuntimeSource)`,
   exemplos abrindo nas três áreas e voltando iguais) e `generators/__tests__/lifecycle.test.ts`.
+- **Metadados guiados:** `blockly/blockMetadataEvents.ts` usa o histórico nativo para flags e
+  marcas de cartões. Não criar segunda pilha de undo. `guidedMetadata.ts` faz a Ponte ficar de
+  leitura quando há travas, lacunas ou cartões; editar código não pode apagar essas marcas.
+  O montador só escreve em campos marcados/elegíveis de um workspace editável.
+- **Arte oficial e prova remota:** `scripts/gen-training-art.ts --check` confere o Zappy empacotado
+  em `art.generated.json` contra a origem canônica. Workflow `studio-training-game.yml` executa
+  `scripts/qa/training-game-browser.ts` nos três motores. Nenhuma suíte/build pesado local.
+  Relatório: `docs/qa/2026-12-04-jogo-de-treino.md`; não confundir as 16 peças atuais com todas as
+  representações da proposta, nem o motor com a conclusão das integrações P1-10/P1-11.
 
 ## O canvas descartado não escreve no projeto (04/12/2026)
 

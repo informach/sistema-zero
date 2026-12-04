@@ -3,6 +3,7 @@ import {
   RecordExitReasonService,
 } from './application/business-metrics/business-metrics.service'
 import { CancelSubscriptionService } from './application/cancel-subscription/cancel-subscription.service'
+import { CourseCreditService } from './application/course-credit/course-credit.service'
 import { CreateSubscriptionService } from './application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from './application/create-subscription/plan-change-credit.service'
@@ -545,6 +546,7 @@ export function createApplication(env: Env): Application {
     businessMetrics: new BusinessMetricsService(businessMetricsRepository),
     recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
     credits: new DrizzleCreditApplicationRepository(db),
+    courseCredits: new CourseCreditService(payments, new DrizzleCourseCreditLookup(db)),
     recoveryPolicy,
     env,
     logger,
@@ -741,4 +743,5 @@ export function createApplication(env: Env): Application {
   }
 }
 
+import { DrizzleCourseCreditLookup } from './infrastructure/persistence/drizzle/course-credit-lookup.repository'
 import { DrizzleCreditApplicationRepository } from './infrastructure/persistence/drizzle/credit-application.repository'

@@ -56,6 +56,8 @@ export function toPaymentView(payment: PaymentAggregate): PaymentView {
             'planChangeCredit',
             'planChangeCreditHistory',
             'planChangeCreditSource',
+            'courseCredit',
+            'courseCreditHistory',
           ].includes(key),
       ),
     ),
