@@ -101,6 +101,17 @@ describe('anexos', () => {
     )
     expect(created.status).toBe(201)
     const { id: threadId } = (await created.json()) as { id: string }
+    const attempt = await registerAttachment(ctx, headers)
+    const { id: extraAttachmentId } = await attempt.json()
+    const edited = await ctx.app.handle(
+      jsonRequest('PATCH', `/hub/threads/${threadId}`, {
+        headers,
+        body: { version: 0, body: 'Texto editado', attachmentIds: [extraAttachmentId] },
+      }),
+    )
+    expect(edited.status).toBe(200)
+    expect((await edited.json()).attachments).toHaveLength(0)
+    expect(ctx.attachmentRepo.rows.find((a) => a.id === extraAttachmentId)?.threadId).toBeNull()
     for (const actor of [headers, adminHeaders()]) {
       const registered = await registerAttachment(ctx, actor)
       expect(registered.status).toBe(201)

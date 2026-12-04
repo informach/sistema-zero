@@ -10,6 +10,7 @@ import {
   assertHubSubjectUser,
   HubLegacyOperationRetiredError,
   HubSubjectClassificationRequiredError,
+  sameHubSubject,
 } from '../../../domain/identity/hub-general-context'
 import type {
   CreateCommentInput,
@@ -256,6 +257,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
     })
   }
   override async updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean> {
+    const current = assertHubSubjectUser(context).context
     return withGeneralContentEdit(
       this.generalDb,
       context,
@@ -263,6 +265,8 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       async (scope, binding) => {
         const row = await lockContentThread(scope.tx, thread.id)
         if (!row || row.channelId !== thread.channelId) return false
+        if (sameHubSubject(scope.subject, binding))
+          await assertCommunityAgreementOn(scope, current, row.channelId)
         if (
           row.authorId !== binding.subjectId ||
           row.authorAccountId !== binding.creatorAccountSnapshotId
@@ -289,6 +293,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
     expectedChannelId: string,
     context?: HubActorIdentityContext,
   ): Promise<boolean> {
+    const current = assertHubSubjectUser(context).context
     return withGeneralContentEdit(
       this.generalDb,
       context,
@@ -296,6 +301,8 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       async (scope, binding) => {
         const thread = await lockContentThread(scope.tx, comment.threadId)
         if (!thread || thread.channelId !== expectedChannelId) return false
+        if (sameHubSubject(scope.subject, binding))
+          await assertCommunityAgreementOn(scope, current, thread.channelId)
         const [stored] = await scope.tx
           .select()
           .from(comments)

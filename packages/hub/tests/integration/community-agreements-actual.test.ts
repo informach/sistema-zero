@@ -18,7 +18,7 @@ import { DrizzleCommunityAgreementsRepository } from '../../src/infrastructure/p
 import { communityAgreementsRoutes } from '../../src/interfaces/http/routes/community-agreements.routes'
 import { familyShowcaseHubFixture } from '../support/family-showcase-v2-fixture'
 
-const base = process.env.COMMUNITY_AGREEMENTS_TEST_DATABASE_URL
+const base = process.env.COMMUNITY_AGREEMENTS_TEST_DATABASE_URL ?? process.env.HUB_GENERAL_TEST_DATABASE_URL ?? process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 /** Auth (sessão emitida+SQL), TCP e Hub/PG reais. Headers da borda são explícitos; não testa Gateway. */
 describe.skipIf(!base)('aceite: Auth atual → TCP → Hub SQL', () => {
   test('JWT vivo não contorna SID/conta revogados nem fonte indisponível; papel atual sem bypass', async () => {

@@ -1074,7 +1074,13 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return map
   }
 
-  async updateThread(thread: Thread): Promise<boolean> {
+  async updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean> {
+    if (
+      context &&
+      thread.authorSubject &&
+      sameHubSubject(hubSubjectSnapshot(context), thread.authorSubject)
+    )
+      await this.beforeParticipation?.(context, thread.channelId)
     const idx = this.threads.findIndex(
       (t) => t.id === thread.id && t.version === thread.version && t.channelId === thread.channelId,
     )
@@ -1215,7 +1221,17 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return { items: slice.slice(0, opts.limit), hasMore }
   }
 
-  async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {
+  async updateComment(
+    comment: Comment,
+    expectedChannelId: string,
+    context?: HubActorIdentityContext,
+  ): Promise<boolean> {
+    if (
+      context &&
+      comment.authorSubject &&
+      sameHubSubject(hubSubjectSnapshot(context), comment.authorSubject)
+    )
+      await this.beforeParticipation?.(context, expectedChannelId)
     const thread = this.threads.find((t) => t.id === comment.threadId)
     if (!thread || thread.channelId !== expectedChannelId) return false
     const idx = this.comments.findIndex((c) => c.id === comment.id && c.version === comment.version)

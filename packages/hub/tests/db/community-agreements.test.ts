@@ -20,7 +20,10 @@ import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persist
 import { familyShowcaseHubFixture } from '../support/family-showcase-v2-fixture'
 import { hubGeneralIdentityFixture } from '../support/hub-general-identity-fixture'
 
-const base = process.env.COMMUNITY_AGREEMENTS_TEST_DATABASE_URL
+const base =
+  process.env.COMMUNITY_AGREEMENTS_TEST_DATABASE_URL ??
+  process.env.HUB_GENERAL_TEST_DATABASE_URL ??
+  process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 /** SQL real; a identidade deste arquivo é um frame sintético explicitamente capturado. */
 describe.skipIf(!base)('aceite da comunidade: efeito SQL atômico', () => {
   let fixture: Awaited<ReturnType<typeof familyShowcaseHubFixture>>
@@ -254,7 +257,7 @@ describe.skipIf(!base)('aceite da comunidade: efeito SQL atômico', () => {
       now = new Date()
     await fixture.connection.db.insert(spaces).values({
       id: spaceId,
-      slug: 'mural-' + spaceId,
+      slug: `mural-${spaceId}`,
       name: 'Mural',
       audience: 'adult',
       accessConfig: { visibility: 'public', courses: [], roles: [] },
@@ -370,6 +373,55 @@ describe.skipIf(!base)('aceite da comunidade: efeito SQL atômico', () => {
     ).toHaveLength(1)
     const result = await Promise.all([repo.accept(ids.adult(), command()), post(ids)])
     expect(result[1].authorId).toBe(ids.same)
+  })
+  test('editar autoria anterior exige versão atual; moderação alheia não vira autoria nova', async () => {
+    const ids = current(),
+      cmd = command(),
+      repo = store(),
+      content = new DrizzleGeneralThreadRepository(fixture.connection.db)
+    await repo.accept(ids.adult(), cmd)
+    const topic = await post(ids),
+      comment = await content.createComment({
+        context: ids.adult(),
+        id: randomUUID(),
+        threadId: topic.id,
+        expectedChannelId: channelId,
+        allowLocked: false,
+        authorId: ids.same,
+        authorAccountId: ids.same,
+        authorDisplayName: 'Apelido',
+        authorPublic: true,
+        body: 'Resposta',
+        status: 'visible',
+        replyToId: null,
+        attachmentIds: [],
+        now: new Date(),
+      })
+    // Simula recibo histórico de outra versão; não fabrica aceite atual.
+    await fixture.connection.db
+      .update(communityAgreementReceipts)
+      .set({ version: 'historical-v0' })
+      .where(eq(communityAgreementReceipts.operationId, cmd.operationId))
+    expect(
+      await rejected(content.updateThread({ ...topic, body: 'Texto novo' }, ids.adult())),
+    ).toMatchObject({ code: 'COMMUNITY_AGREEMENT_REQUIRED' })
+    expect(
+      await rejected(
+        content.updateComment({ ...comment, body: 'Resposta nova' }, channelId, ids.adult()),
+      ),
+    ).toMatchObject({ code: 'COMMUNITY_AGREEMENT_REQUIRED' })
+    expect((await content.findThreadById(topic.id, ids.adult()))?.body).toBe('Texto')
+    const moderator = current()
+    expect(
+      await content.updateThread(
+        { ...topic, body: 'Intervenção administrativa' },
+        moderator.adult('admin'),
+      ),
+    ).toBe(true)
+    await repo.accept(ids.adult(), command())
+    expect(
+      await content.updateComment({ ...comment, body: 'Resposta aceita' }, channelId, ids.adult()),
+    ).toBe(true)
   })
   test('schema recusa namespace infantil/NULL/hash inválido e data não finita', async () => {
     const ids = current(),
