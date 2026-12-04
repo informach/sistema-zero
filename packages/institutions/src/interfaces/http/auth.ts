@@ -6,12 +6,15 @@ import {
   type InstitutionLinkClaim,
   isInstitutionStaffRole,
   isMuralToggleRole,
+  isSchoolStaffRole,
   parseInstitutionLinksHeader,
+  type SchoolStaffRole,
 } from '@sistemazero/core/institutions'
 import { safeEqual } from '@sistemazero/core/security'
 import { ASSIGNMENT_FORBIDDEN_MESSAGES, type AssignmentActor } from '../../domain/assignment'
 import type { StaffActor } from '../../domain/institution'
 import type { MuralManager } from '../../domain/mural'
+import { SCHOOL_FORBIDDEN_MESSAGES, type SchoolActor } from '../../domain/school'
 
 const TEAM = new Set<string>(TEAM_ROLES)
 const TEAM_ADMIN = new Set<string>(TEAM_ADMIN_ROLES)
@@ -221,6 +224,41 @@ export function assignmentActor(
   const role = (best ?? link).r
   if (!isInstitutionStaffRole(role))
     throw new ForbiddenError(ASSIGNMENT_FORBIDDEN_MESSAGES.notAllowed)
+  return { userId, name, role }
+}
+
+/** E2: com mais de um vínculo na escola, vale o de maior alcance. */
+const SCHOOL_ROLE_RANK: Readonly<Record<SchoolStaffRole, number>> = {
+  gestao: 3,
+  coordenacao: 2,
+  professor: 1,
+}
+
+/**
+ * E2 (Sistema Zero Escola): quem trabalha na escola, pelo vínculo do cabeçalho
+ * `x-auth-institutions` (o id da URL só escolhe, nunca autoriza): um vínculo de ESCOLA com papel de
+ * gestão, coordenação ou professor. Conta ativa; recusa a sessão de perfil, o Kids, o computador e,
+ * nas escritas, o suporte. Com mais de um vínculo, vale o de maior alcance. O serviço confere o
+ * convite aceito no banco a cada pedido e, nas escritas, o vínculo de novo no auth.
+ */
+export function schoolActor(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): SchoolActor {
+  const { userId, name } = staffLinkFor(headers, institutionId, opts, {
+    accepts: (claim) => claim.k === 'escola' && isSchoolStaffRole(claim.r),
+    notAllowed: SCHOOL_FORBIDDEN_MESSAGES.notAllowed,
+    supportWrite: SCHOOL_FORBIDDEN_MESSAGES.supportWrite,
+  })
+  const target = institutionId.toLowerCase()
+  const roles = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER])
+    .filter((claim) => claim.i === target && claim.k === 'escola')
+    .map((claim) => claim.r)
+    .filter(isSchoolStaffRole)
+    .sort((a, b) => SCHOOL_ROLE_RANK[b] - SCHOOL_ROLE_RANK[a])
+  const role = roles[0]
+  if (!role) throw new ForbiddenError(SCHOOL_FORBIDDEN_MESSAGES.notAllowed)
   return { userId, name, role }
 }
 

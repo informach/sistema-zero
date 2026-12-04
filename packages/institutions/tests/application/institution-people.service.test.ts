@@ -17,6 +17,7 @@ import {
   PersonAlreadyActiveError,
   UpstreamUnavailableError,
 } from '../../src/domain/invitation'
+import { TeacherLimitError } from '../../src/domain/school'
 import {
   FakeInstitutionsGateway,
   InMemoryInvitationStore,
@@ -474,6 +475,8 @@ describe('consulta pública e aceite', () => {
       role: 'gestao',
       emailHint: 'pa***@exemplo.com.br',
       state: 'valid',
+      // E2: o nome da unidade (G1), ainda sem nome.
+      unitName: null,
     })
     expect(await falha(() => service.publicView('x'.repeat(43)))).toBeInstanceOf(
       InvitationNotFoundError,
@@ -720,5 +723,37 @@ describe('acertos da revisão (28/11/2026)', () => {
       email: 'JOÃO@escola.com.br',
     })
     expect(aceito.role).toBe('professor')
+  })
+})
+
+describe('E2: o limite de professores do plano', () => {
+  test('o quinto convite de professor é recusado; gestão e coordenação não contam; cancelar libera', async () => {
+    const { service, store, escola, outraEscola } = await montar()
+    for (const n of [1, 2, 3, 4])
+      await service.invite(escola, { email: `prof${n}@exemplo.com.br`, role: 'professor' }, ACTOR)
+    const recusa = await falha(() =>
+      service.invite(escola, { email: 'prof5@exemplo.com.br', role: 'professor' }, ACTOR),
+    )
+    expect(recusa).toBeInstanceOf(TeacherLimitError)
+    expect((recusa as TeacherLimitError).max).toBe(4)
+    expect((recusa as Error).message).toContain('até 4 professores')
+    // A gestão e a coordenação não ocupam lugar de professor; a outra escola tem os dela.
+    await service.invite(escola, { email: 'coord@exemplo.com.br', role: 'coordenacao' }, ACTOR)
+    await service.invite(escola, { email: 'gestao@exemplo.com.br', role: 'gestao' }, ACTOR)
+    await service.invite(outraEscola, { email: 'prof1@exemplo.com.br', role: 'professor' }, ACTOR)
+    // O convite vencido continua ocupando o lugar até ser cancelado; cancelar libera.
+    const professores = (await service.people(escola)).filter((p) => p.role === 'professor')
+    expect(professores).toHaveLength(4)
+    const primeiro = professores.at(-1)
+    if (!primeiro) throw new Error('seed')
+    await service.revoke(escola, primeiro.invitationId, ACTOR)
+    await service.invite(escola, { email: 'prof5@exemplo.com.br', role: 'professor' }, ACTOR)
+    // O contrato em vigor com 2 professores: nada de convite novo de professor.
+    store.teacherLimit = () => 2
+    expect(
+      await falha(() =>
+        service.invite(escola, { email: 'prof6@exemplo.com.br', role: 'professor' }, ACTOR),
+      ),
+    ).toBeInstanceOf(TeacherLimitError)
   })
 })

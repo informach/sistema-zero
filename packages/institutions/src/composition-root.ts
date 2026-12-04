@@ -10,6 +10,8 @@ import { InstitutionEnrollmentService } from './application/institution-enrollme
 import { InstitutionIdentityService } from './application/institution-identity.service'
 import { InstitutionMuralService } from './application/institution-mural.service'
 import { InstitutionPeopleService } from './application/institution-people.service'
+import { InstitutionSchoolService } from './application/institution-school.service'
+import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import type { Env } from './infrastructure/config/env'
 import {
@@ -34,6 +36,10 @@ import {
   muralTenantFactory,
   tenantRepositoryFactory,
 } from './infrastructure/persistence/drizzle/institution.repository'
+import {
+  DrizzleSchoolStaffRepository,
+  schoolTenantFactory,
+} from './infrastructure/persistence/drizzle/school.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   IDENTITY_SYNC_LOCK_KEY,
@@ -125,6 +131,18 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
+  // E2 (Sistema Zero Escola): o espaço da escola (unidade, ano letivo, turmas e quem dá aula; o
+  // contrato, as cobranças e a implantação só para ler) e o que a equipe faz pelo Admin.
+  const schools = new InstitutionSchoolService({
+    tenant: schoolTenantFactory(connection.db),
+    gateway,
+    logger,
+  })
+  const schoolAdmin = new InstitutionSchoolAdminService({
+    repo: new DrizzleSchoolStaffRepository(connection.db),
+    logger,
+  })
+
   const app = createServer({
     logger,
     service,
@@ -132,6 +150,8 @@ export function createApplication(env: Env): Application {
     enrollments,
     murals,
     assignments,
+    schools,
+    schoolAdmin,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

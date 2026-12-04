@@ -3,6 +3,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions'
+import { SCHOOL_PRICE_BANDS } from '@sistemazero/core/school-pricing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -11,9 +12,12 @@ import { InstitutionEnrollmentService } from '../../src/application/institution-
 import { InstitutionIdentityService } from '../../src/application/institution-identity.service'
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
+import { InstitutionSchoolService } from '../../src/application/institution-school.service'
+import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
 import { InvitationConflictError } from '../../src/domain/institution'
+import { SchoolNotFoundError, TeacherLimitError } from '../../src/domain/school'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
@@ -40,6 +44,11 @@ import {
   tenantRepositoryFactory,
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
+import {
+  DrizzleSchoolStaffRepository,
+  DrizzleSchoolTenantRepository,
+  schoolTenantFactory,
+} from '../../src/infrastructure/persistence/drizzle/school.repository'
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
@@ -80,6 +89,7 @@ if (process.env.INSTITUTIONS_TEST_DATABASE_REQUIRED === '1' && !url) {
  * Todas as tabelas do schema; tabela nova sem política faz o primeiro teste reprovar. E1
  * (04/12/2026, migrations 0014 e 0015): saíram `institution_codes`, `enrollment_plans`,
  * `courtesy_counts`, `courtesies` e `courtesy_grants` (as políticas e as permissões foram junto).
+ * E2 (migrations 0017 e 0018): entraram as sete tabelas da escola.
  */
 const TABLES = [
   'institutions',
@@ -91,6 +101,13 @@ const TABLES = [
   'assignment_results',
   'identity_intents',
   'enrollment_authorization_decisions',
+  'school_years',
+  'classes',
+  'class_teachers',
+  'contracts',
+  'contract_modules',
+  'charges',
+  'implantation_steps',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê: sem permissão, ler dá 42501 também na própria
@@ -110,6 +127,9 @@ const CURSO = '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e'
 const AULA = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f'
 const PERFIL_SEMENTE_A = '1c1c1c1c-1c1c-4c1c-8c1c-1c1c1c1c1c1c'
 const PERFIL_SEMENTE_B = '1d1d1d1d-1d1d-4d1d-8d1d-1d1d1d1d1d1d'
+/** E2: quem dá aula na turma semeada de A e de B. */
+const PROF_SEMENTE_A = '1e1e1e1e-1e1e-4e1e-8e1e-1e1e1e1e1e1e'
+const PROF_SEMENTE_B = '1f1f1f1f-1f1f-4f1f-8f1f-1f1f1f1f1f1f'
 
 function hash(): string {
   return randomBytes(32).toString('hex')
@@ -119,6 +139,16 @@ function hash(): string {
 function novoRef(name: string, birthDate: string): string {
   const key = `${name.normalize('NFC').toLowerCase()}|${birthDate}`
   return `novo:${createHash('sha256').update(key).digest('hex')}`
+}
+
+/** O erro que a chamada lança (ou `null`). */
+async function erroDe(fn: () => Promise<unknown>): Promise<unknown> {
+  try {
+    await fn()
+    return null
+  } catch (error) {
+    return error
+  }
 }
 
 async function sqlState(fn: () => Promise<unknown>): Promise<string | null> {
@@ -141,6 +171,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   /** As tarefas semeadas de A e de B (lote 18). */
   let tarefaA: string
   let tarefaB: string
+  /** E2: o ano, a turma, o contrato, a cobrança e o passo semeados de A e de B. */
+  let semente: { A: Record<string, string>; B: Record<string, string> }
 
   beforeAll(async () => {
     const dbName = new URL(url!).pathname.replace(/^\//, '')
@@ -163,7 +195,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    await connection.sql`truncate institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
     // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
       kind: 'escola',
@@ -258,6 +290,50 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
                (${tarefaB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false)`)
     })
+    // E2: em cada escola, um ano letivo, uma turma, quem dá aula, um contrato em vigor, a Biblioteca
+    // Escolar, uma cobrança e um passo da implantação, gravados pela equipe.
+    const escolaE2 = await withStaff(connection.db, async (tx) => {
+      const ids: Record<string, Record<string, string>> = {}
+      for (const [institutionId, user] of [
+        [A, PROF_SEMENTE_A],
+        [B, PROF_SEMENTE_B],
+      ] as const) {
+        const [ano] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.school_years (institution_id, label, starts_on, ends_on, status)
+          values (${institutionId}, '2027', '2027-02-01', '2027-12-15', 'ativo') returning id`)
+        const [turma] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
+          values (${institutionId}, ${ano?.id}, '5º A', 'ef5', 'manha') returning id`)
+        await tx.execute(sql`
+          insert into institutions.class_teachers (class_id, institution_id, user_id)
+          values (${turma?.id}, ${institutionId}, ${user})`)
+        const [contrato] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.contracts (institution_id, status, seats, max_teachers, price_bands,
+            implantation_cents, starts_on, created_by)
+          values (${institutionId}, 'ativo', 20, 4, ${JSON.stringify(SCHOOL_PRICE_BANDS)}::jsonb, 149000,
+            '2027-02-01', ${ACTOR.id}) returning id`)
+        await tx.execute(sql`
+          insert into institutions.contract_modules (contract_id, institution_id, module, all_classes)
+          values (${contrato?.id}, ${institutionId}, 'biblioteca_escolar', true)`)
+        const [cobranca] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents,
+            due_on, pix_text, created_by)
+          values (${institutionId}, ${contrato?.id}, 'mensal', '2027-03', 20, 298000, '2027-03-10',
+            'PIX-SEMENTE', ${ACTOR.id}) returning id`)
+        const [passo] = await tx.execute<{ id: string }>(sql`
+          insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
+          values (${institutionId}, ${contrato?.id}, 'passo', 'Criar as turmas') returning id`)
+        ids[institutionId] = {
+          ano: ano?.id ?? '',
+          turma: turma?.id ?? '',
+          contrato: contrato?.id ?? '',
+          cobranca: cobranca?.id ?? '',
+          passo: passo?.id ?? '',
+        }
+      }
+      return ids
+    })
+    semente = { A: escolaE2[A] ?? {}, B: escolaE2[B] ?? {} }
   })
 
   test('toda tabela do schema tem FORCE ROW LEVEL SECURITY e as duas políticas', async () => {
@@ -427,6 +503,13 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         assignment_results: 0,
         identity_intents: 0,
         enrollment_authorization_decisions: 0,
+        school_years: 0,
+        classes: 0,
+        class_teachers: 0,
+        contracts: 0,
+        contract_modules: 0,
+        charges: 0,
+        implantation_steps: 0,
       })
     } finally {
       await single.close()
@@ -632,6 +715,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       role: 'coordenacao',
       emailHint: 'pr***@clinica-b.com',
       state: 'valid',
+      unitName: null,
     })
     const USER = '66666666-6666-4666-8666-666666666666'
     expect(
@@ -1946,5 +2030,646 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       if (!(error instanceof Error) || error.message !== 'ROLLBACK_REVIEW_008') throw error
     }
     expect(checked).toBe(true)
+  })
+
+  // ── E2: unidade, ano letivo, turmas, contrato, cobranças e implantação ────────────────────────
+
+  /** Uma pessoa da equipe com o convite aceito, gravada pela equipe (o aceite pede o auth). */
+  async function aceita(
+    institutionId: string,
+    userId: string,
+    role: 'gestao' | 'coordenacao' | 'professor',
+    name: string,
+  ): Promise<void> {
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.invitations (institution_id, email, role, token_hash, status,
+          invited_by, expires_at, accepted_at, accepted_user_id, accepted_name, auth_link_id)
+        values (${institutionId}, ${`${userId.slice(0, 8)}-${role}@escola.edu.br`}, ${role}, ${hash()},
+          'accepted', ${ACTOR.id}, now() + interval '14 days', now(), ${userId}, ${name}, ${randomUUID()})`),
+    )
+  }
+
+  function escolaE2Services() {
+    const gateway = new FakeInstitutionsGateway()
+    const schools = new InstitutionSchoolService({
+      tenant: schoolTenantFactory(connection.db),
+      gateway,
+      logger: silentLogger,
+    })
+    const admin = new InstitutionSchoolAdminService({
+      repo: new DrizzleSchoolStaffRepository(connection.db),
+      logger: silentLogger,
+    })
+    return { gateway, schools, admin }
+  }
+
+  test('E2: no papel de B, ano, turma, quem dá aula, contrato e cobranças de A não são lidos, gravados nem mudados', async () => {
+    const repoB = new DrizzleSchoolTenantRepository(connection.db, B)
+    const lido = await repoB.run(null, async (tx) => ({
+      years: (await tx.years()).map((y) => y.id),
+      classes: (await tx.classes({})).map((c) => c.id),
+      contract: (await tx.contractInForce())?.id,
+      charges: (await tx.charges()).map((c) => c.id),
+      steps: (await tx.steps()).map((s) => s.id),
+      yearA: await tx.findYear(semente.A.ano ?? ''),
+      classA: await tx.findClass(semente.A.turma ?? ''),
+      classesOfA: await tx.classes({ schoolYearId: semente.A.ano }),
+      taughtByA: await tx.classesTaughtBy(PROF_SEMENTE_A),
+    }))
+    expect(lido).toEqual({
+      ok: true,
+      value: {
+        years: [semente.B.ano],
+        classes: [semente.B.turma],
+        contract: semente.B.contrato,
+        charges: [semente.B.cobranca],
+        steps: [semente.B.passo],
+        yearA: null,
+        classA: null,
+        classesOfA: [],
+        taughtByA: [],
+      },
+    })
+    // Gravar com o institution_id de A: a política (WITH CHECK) recusa.
+    for (const statement of [
+      sql`insert into institutions.school_years (institution_id, label, starts_on, ends_on)
+          values (${A}, 'Intruso', '2028-02-01', '2028-12-15')`,
+      sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
+          values (${A}, ${semente.A.ano}, 'Intrusa', 'ef5', 'manha')`,
+      sql`insert into institutions.class_teachers (class_id, institution_id, user_id)
+          values (${semente.A.turma}, ${A}, ${PROF_SEMENTE_B})`,
+      sql`update institutions.classes set institution_id = ${A} where id = ${semente.B.turma}`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    // Com o institution_id de B, o ano e a turma de A não existem para a FK composta.
+    for (const statement of [
+      sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
+          values (${B}, ${semente.A.ano}, 'Intrusa', 'ef5', 'manha')`,
+      sql`insert into institutions.class_teachers (class_id, institution_id, user_id)
+          values (${semente.A.turma}, ${B}, ${PROF_SEMENTE_B})`,
+    ])
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('23503')
+    // Mudar ou tirar as linhas de A no papel de B não alcança nenhuma.
+    for (const statement of [
+      sql`update institutions.school_years set label = 'Invadido' where id = ${semente.A.ano} returning id`,
+      sql`update institutions.classes set name = 'Invadida' where id = ${semente.A.turma} returning id`,
+      sql`delete from institutions.class_teachers where class_id = ${semente.A.turma} returning class_id`,
+    ]) {
+      const rows = await withInstitution(connection.db, B, (tx) => tx.execute(statement))
+      expect(rows.length).toBe(0)
+    }
+    // O repositório de B também não alcança a turma de A.
+    const mudou = await repoB.run(null, async (tx) => ({
+      update: await tx.updateClass(semente.A.turma ?? '', { name: 'Invadida' }),
+      close: await tx.closeClass(semente.A.turma ?? '', new Date()),
+      remove: await tx.removeTeacher(semente.A.turma ?? '', PROF_SEMENTE_A),
+      closeYear: await tx.closeClassesOfYear(semente.A.ano ?? '', new Date()),
+    }))
+    expect(mudou).toEqual({
+      ok: true,
+      value: { update: null, close: null, remove: false, closeYear: 0 },
+    })
+    const [turmaA] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ name: string; status: string; teachers: number }>(sql`
+        select c.name, c.status, (select count(*)::int from institutions.class_teachers t where t.class_id = c.id) as teachers
+        from institutions.classes c where c.id = ${semente.A.turma}`),
+    )
+    expect(turmaA).toEqual({ name: '5º A', status: 'ativa', teachers: 1 })
+  })
+
+  test('E2: o espaço só lê contrato, bibliotecas, cobranças e implantação (também os próprios) e não apaga ano nem turma', async () => {
+    for (const statement of [
+      sql`insert into institutions.contracts (institution_id, seats, price_bands, implantation_cents, starts_on, created_by)
+          values (${B}, 20, ${JSON.stringify(SCHOOL_PRICE_BANDS)}::jsonb, 0, '2027-02-01', ${ACTOR.id})`,
+      sql`update institutions.contracts set seats = 5000 where institution_id = ${B}`,
+      sql`delete from institutions.contracts where institution_id = ${B}`,
+      sql`insert into institutions.contract_modules (contract_id, institution_id, module)
+          values (${semente.B.contrato}, ${B}, 'biblioteca_escolar')`,
+      sql`update institutions.contract_modules set all_classes = false where institution_id = ${B}`,
+      sql`delete from institutions.contract_modules where institution_id = ${B}`,
+      sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+          values (${B}, ${semente.B.contrato}, 'mensal', '2027-04', 20, 1, '2027-04-10', ${ACTOR.id})`,
+      sql`update institutions.charges set status = 'paga', paid_at = now() where institution_id = ${B}`,
+      sql`update institutions.charges set amount_cents = 1 where institution_id = ${B}`,
+      sql`delete from institutions.charges where institution_id = ${B}`,
+      sql`insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
+          values (${B}, ${semente.B.contrato}, 'passo', 'Passo inventado')`,
+      sql`update institutions.implantation_steps set done_at = now() where institution_id = ${B}`,
+      sql`delete from institutions.implantation_steps where institution_id = ${B}`,
+      sql`delete from institutions.school_years where institution_id = ${B}`,
+      sql`delete from institutions.classes where institution_id = ${B}`,
+      sql`update institutions.class_teachers set user_id = ${PROF_SEMENTE_A} where institution_id = ${B}`,
+      sql`update institutions.institutions set unit_name = 'Unidade Inventada'`,
+    ]) {
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    }
+    // O próprio contrato e a própria cobrança continuam lidos pelo espaço.
+    const [lidos] = await withInstitution(connection.db, B, (tx) =>
+      tx.execute<{ contratos: number; cobrancas: number; pix: string }>(sql`
+        select (select count(*)::int from institutions.contracts) as contratos,
+               (select count(*)::int from institutions.charges) as cobrancas,
+               (select pix_text from institutions.charges limit 1) as pix`),
+    )
+    expect(lidos).toEqual({ contratos: 1, cobrancas: 1, pix: 'PIX-SEMENTE' })
+  })
+
+  test('E2: as regras do banco: um ano em andamento, turma até 40, Zappy só no médio, um contrato em vigor e a cobrança do mês', async () => {
+    const bands = JSON.stringify(SCHOOL_PRICE_BANDS)
+    const naEquipe = (statement: ReturnType<typeof sql>) =>
+      sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement)))
+    // Um rascunho de B sem biblioteca (o único da biblioteca por contrato viria antes da FK).
+    const [rascunho] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        insert into institutions.contracts (institution_id, seats, price_bands, implantation_cents, starts_on, created_by)
+        values (${B}, 20, ${bands}::jsonb, 0, '2027-02-01', ${ACTOR.id}) returning id`),
+    )
+    const rascunhoB = rascunho?.id ?? ''
+    const casos: [string, ReturnType<typeof sql>, string][] = [
+      [
+        'dois anos em andamento',
+        sql`insert into institutions.school_years (institution_id, label, starts_on, ends_on, status)
+            values (${A}, '2028', '2028-02-01', '2028-12-15', 'ativo')`,
+        '23505',
+      ],
+      [
+        'o mesmo nome de ano',
+        sql`insert into institutions.school_years (institution_id, label, starts_on, ends_on)
+            values (${A}, '2027', '2027-03-01', '2027-12-15')`,
+        '23505',
+      ],
+      [
+        'o fim antes do começo',
+        sql`insert into institutions.school_years (institution_id, label, starts_on, ends_on)
+            values (${A}, '2029', '2029-12-15', '2029-02-01')`,
+        '23514',
+      ],
+      [
+        '41 alunos',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, capacity)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 41)`,
+        '23514',
+      ],
+      [
+        'o Zappy escolhido no 6º ano',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, zappy_rule)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'livre')`,
+        '23514',
+      ],
+      [
+        'turno fora da lista',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'madrugada')`,
+        '23514',
+      ],
+      [
+        'encerrada sem a data',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, status)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'encerrada')`,
+        '23514',
+      ],
+      [
+        'o mesmo nome de turma no ano',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
+            values (${A}, ${semente.A.ano}, '5º A', 'ef5', 'tarde')`,
+        '23505',
+      ],
+      [
+        'a turma no ano de B (também na equipe)',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
+            values (${A}, ${semente.B.ano}, '7º A', 'ef7', 'manha')`,
+        '23503',
+      ],
+      [
+        'quem dá aula na turma de B pela escola A (também na equipe)',
+        sql`insert into institutions.class_teachers (class_id, institution_id, user_id)
+            values (${semente.B.turma}, ${A}, ${PROF_SEMENTE_A})`,
+        '23503',
+      ],
+      [
+        '19 vagas',
+        sql`insert into institutions.contracts (institution_id, seats, price_bands, implantation_cents, starts_on, created_by)
+            values (${A}, 19, ${bands}::jsonb, 0, '2027-02-01', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        '5 professores',
+        sql`insert into institutions.contracts (institution_id, seats, max_teachers, price_bands, implantation_cents, starts_on, created_by)
+            values (${A}, 20, 5, ${bands}::jsonb, 0, '2027-02-01', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'em aviso sem o aviso nem o fim',
+        sql`insert into institutions.contracts (institution_id, status, seats, price_bands, implantation_cents, starts_on, created_by)
+            values (${A}, 'em_aviso', 20, ${bands}::jsonb, 0, '2027-02-01', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'o aviso no rascunho',
+        sql`insert into institutions.contracts (institution_id, status, seats, price_bands, implantation_cents, starts_on, notice_on, created_by)
+            values (${A}, 'rascunho', 20, ${bands}::jsonb, 0, '2027-02-01', '2027-03-01', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'faixas que não são lista',
+        sql`insert into institutions.contracts (institution_id, seats, price_bands, implantation_cents, starts_on, created_by)
+            values (${A}, 20, '{}'::jsonb, 0, '2027-02-01', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'o fim do contrato antes do começo',
+        sql`insert into institutions.contracts (institution_id, seats, price_bands, implantation_cents, starts_on, ends_on, created_by)
+            values (${A}, 20, ${bands}::jsonb, 0, '2027-02-01', '2027-01-31', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'o mês 13',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+            values (${A}, ${semente.A.contrato}, 'mensal', '2027-13', 20, 1, '2027-03-10', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'a mensalidade sem vagas',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, amount_cents, due_on, created_by)
+            values (${A}, ${semente.A.contrato}, 'mensal', '2027-04', 1, '2027-04-10', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'a implantação com vagas',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+            values (${A}, ${semente.A.contrato}, 'implantacao', '2026-12', 20, 1, '2026-12-10', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'paga sem a data',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, status, created_by)
+            values (${A}, ${semente.A.contrato}, 'mensal', '2027-04', 20, 1, '2027-04-10', 'paga', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'valor zero',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+            values (${A}, ${semente.A.contrato}, 'mensal', '2027-04', 20, 0, '2027-04-10', ${ACTOR.id})`,
+        '23514',
+      ],
+      [
+        'a cobrança do mesmo mês',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+            values (${A}, ${semente.A.contrato}, 'mensal', '2027-03', 20, 1, '2027-03-10', ${ACTOR.id})`,
+        '23505',
+      ],
+      [
+        'a cobrança de A apontando o contrato de B (também na equipe)',
+        sql`insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+            values (${A}, ${semente.B.contrato}, 'mensal', '2027-05', 20, 1, '2027-05-10', ${ACTOR.id})`,
+        '23503',
+      ],
+      [
+        'todas as turmas com a lista',
+        sql`update institutions.contract_modules set class_ids = ${JSON.stringify([semente.A.turma])}::jsonb
+            where institution_id = ${A}`,
+        '23514',
+      ],
+      [
+        'outra biblioteca',
+        sql`insert into institutions.contract_modules (contract_id, institution_id, module)
+            values (${semente.A.contrato}, ${A}, 'outra')`,
+        '23514',
+      ],
+      [
+        'a mesma biblioteca duas vezes',
+        sql`insert into institutions.contract_modules (contract_id, institution_id, module)
+            values (${semente.A.contrato}, ${A}, 'biblioteca_escolar')`,
+        '23505',
+      ],
+      [
+        'a biblioteca de A no contrato de B',
+        sql`insert into institutions.contract_modules (contract_id, institution_id, module)
+            values (${rascunhoB}, ${A}, 'biblioteca_escolar')`,
+        '23503',
+      ],
+      [
+        'o passo de outro tipo',
+        sql`insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
+            values (${A}, ${semente.A.contrato}, 'tarefa', 'Outro passo')`,
+        '23514',
+      ],
+      [
+        'o passo de A no contrato de B',
+        sql`insert into institutions.implantation_steps (institution_id, contract_id, kind, title)
+            values (${A}, ${semente.B.contrato}, 'passo', 'Outro passo')`,
+        '23503',
+      ],
+      [
+        'o nome da unidade com espaço sobrando',
+        sql`update institutions.institutions set unit_name = ' Unidade Centro' where id = ${A}`,
+        '23514',
+      ],
+    ]
+    for (const [caso, statement, esperado] of casos)
+      expect({ caso, estado: await naEquipe(statement) }).toEqual({ caso, estado: esperado })
+    // O em aviso sem o fim é o CHECK; com o fim e o aviso, é o único dos em vigor.
+    expect(
+      await naEquipe(sql`
+        insert into institutions.contracts (institution_id, status, seats, price_bands, implantation_cents, starts_on, ends_on, notice_on, created_by)
+        values (${A}, 'em_aviso', 20, ${bands}::jsonb, 0, '2027-02-01', '2027-05-30', '2027-03-01', ${ACTOR.id})`),
+    ).toBe('23505')
+    // O médio escolhe a regra; a cobrança cancelada libera o mês; a implantação é uma só.
+    expect(
+      await naEquipe(sql`
+        insert into institutions.classes (institution_id, school_year_id, name, grade, shift, zappy_rule)
+        values (${A}, ${semente.A.ano}, '1ª série A', 'em1', 'noite', 'livre')`),
+    ).toBeNull()
+    expect(
+      await naEquipe(
+        sql`update institutions.charges set status = 'cancelada' where id = ${semente.A.cobranca}`,
+      ),
+    ).toBeNull()
+    expect(
+      await naEquipe(sql`
+        insert into institutions.charges (institution_id, contract_id, kind, month, seats, amount_cents, due_on, created_by)
+        values (${A}, ${semente.A.contrato}, 'mensal', '2027-03', 20, 298000, '2027-03-10', ${ACTOR.id})`),
+    ).toBeNull()
+    const implantacao = sql`
+      insert into institutions.charges (institution_id, contract_id, kind, month, amount_cents, due_on, created_by)
+      values (${A}, ${semente.A.contrato}, 'implantacao', '2026-12', 149000, '2026-12-10', ${ACTOR.id})`
+    expect(await naEquipe(implantacao)).toBeNull()
+    expect(await naEquipe(implantacao)).toBe('23505')
+  })
+
+  test('E2: o limite de professores no Postgres: dois convites ao mesmo tempo não passam do contrato', async () => {
+    const repoA = new DrizzleTenantInstitutionRepository(connection.db, A)
+    const repoB = new DrizzleTenantInstitutionRepository(connection.db, B)
+    const convite = (email: string) => ({
+      email,
+      role: 'professor' as const,
+      tokenHash: hash(),
+      invitedBy: ACTOR.id,
+      expiresAt: new Date(Date.now() + 14 * 86_400_000),
+    })
+    // A tem 1 convite de professor e o contrato com 4: mais 3 cabem, o quinto não.
+    for (const n of [2, 3, 4]) await repoA.createInvitation(convite(`prof${n}@escola-a.com`))
+    const recusa = await sqlState(() => repoA.createInvitation(convite('prof5@escola-a.com')))
+    expect(recusa).toBe('TeacherLimitError')
+    // A coordenação não conta; o cancelado libera o lugar.
+    await repoA.createInvitation({ ...convite('coord@escola-a.com'), role: 'coordenacao' })
+    const [primeiro] = (await repoA.invitations()).filter((i) => i.email === 'prof4@escola-a.com')
+    if (!primeiro) throw new Error('seed')
+    await repoA.revokeInvitation(primeiro.id)
+    expect((await repoA.createInvitation(convite('prof5@escola-a.com'))).role).toBe('professor')
+    // B com 2 professores no contrato e 1 convite: dois convites AO MESMO TEMPO, só um passa.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.contracts set max_teachers = 2 where institution_id = ${B}`,
+      ),
+    )
+    const corrida = await Promise.allSettled([
+      repoB.createInvitation(convite('x@escola-b.com')),
+      repoB.createInvitation(convite('y@escola-b.com')),
+    ])
+    expect(corrida.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    const negado = corrida.find((r) => r.status === 'rejected') as PromiseRejectedResult
+    expect((negado.reason as Error).name).toBe('TeacherLimitError')
+    // Sem contrato em vigor, o teto do plano (4).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.contracts set status = 'encerrado', ends_on = '2027-02-01' where institution_id = ${B}`,
+      ),
+    )
+    await repoB.createInvitation(convite('z@escola-b.com'))
+    await repoB.createInvitation(convite('w@escola-b.com'))
+    expect(await sqlState(() => repoB.createInvitation(convite('v@escola-b.com')))).toBe(
+      'TeacherLimitError',
+    )
+  })
+
+  test('E2: o fluxo no SQL de verdade: o Admin contrata e cobra, a escola monta o ano, a turma e quem dá aula', async () => {
+    const { gateway, schools, admin } = escolaE2Services()
+    const c = await staff.createInstitution({
+      kind: 'escola',
+      name: 'Escola Ipê Amarelo',
+      slug: 'escola-ipe-amarelo',
+      contractModes: ['grade'],
+      document: null,
+      createdBy: ACTOR.id,
+    })
+    if (!c) throw new Error('seed')
+    const C = c.id
+    await staff.updateInstitution(C, { status: 'em_uso', unitName: 'Unidade Centro' })
+    const RENATA = randomUUID()
+    const PAULA = randomUUID()
+    const JULIA = randomUUID()
+    await aceita(C, RENATA, 'gestao', 'Renata Souza')
+    await aceita(C, PAULA, 'professor', 'Paula Ribeiro')
+    await aceita(C, JULIA, 'professor', 'Júlia Martins')
+    const gestao = { userId: RENATA, name: 'Renata', role: 'gestao' as const }
+    const paula = { userId: PAULA, name: 'Paula', role: 'professor' as const }
+    // O Admin: o contrato com as faixas do dia, ativado, e as cobranças.
+    const contrato = await admin.createContract(
+      C,
+      { seats: 88, startsOn: '2027-02-01', endsOn: '2027-12-31', maxTeachers: 2 },
+      ACTOR,
+    )
+    expect((await admin.activate(C, contrato.id, ACTOR)).status).toBe('ativo')
+    const outro = await admin.createContract(C, { seats: 20, startsOn: '2027-02-01' }, ACTOR)
+    expect(((await erroDe(() => admin.activate(C, outro.id, ACTOR))) as Error).message).toContain(
+      'contrato em vigor',
+    )
+    const marco = await admin.createCharge(
+      C,
+      contrato.id,
+      { kind: 'mensal', month: '2027-03', pixText: 'PIX-MARCO' },
+      ACTOR,
+    )
+    expect([marco.amountCents, marco.seats, marco.dueOn]).toEqual([
+      20 * 14_900 + 30 * 12_900 + 38 * 10_900,
+      88,
+      '2027-03-10',
+    ])
+    expect(
+      (
+        (await erroDe(() =>
+          admin.createCharge(C, contrato.id, { kind: 'mensal', month: '2027-03' }, ACTOR),
+        )) as Error
+      ).message,
+    ).toContain('para este mês')
+    const implantacao = await admin.createCharge(C, contrato.id, { kind: 'implantacao' }, ACTOR)
+    await admin.updateCharge(C, implantacao.id, { invoiceStorageKey: 'notas/ipe/impl.pdf' }, ACTOR)
+    expect((await admin.markPaid(C, implantacao.id, {}, ACTOR)).status).toBe('paga')
+    const passo = await admin.createStep(
+      C,
+      contrato.id,
+      { kind: 'passo', title: 'Contrato aceito' },
+      ACTOR,
+    )
+    await admin.updateStep(C, passo.id, { done: true }, ACTOR)
+    // A escola: o ano, a turma e quem dá aula.
+    const ano = await schools.createYear(
+      C,
+      { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15', status: 'ativo' },
+      gestao,
+    )
+    expect(
+      (
+        (await erroDe(() =>
+          schools.createYear(
+            C,
+            { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15', status: 'ativo' },
+            gestao,
+          ),
+        )) as Error
+      ).message,
+    ).toContain('em andamento')
+    const quinto = await schools.createClass(
+      C,
+      { schoolYearId: ano.id, name: '5º A', grade: 'ef5', shift: 'manha' },
+      gestao,
+    )
+    const medio = await schools.createClass(
+      C,
+      {
+        schoolYearId: ano.id,
+        name: '1ª série A',
+        grade: 'em1',
+        shift: 'noite',
+        zappyRule: 'livre',
+      },
+      gestao,
+    )
+    expect([quinto.zappy, medio.zappy]).toEqual(['desligado', 'livre'])
+    expect(
+      (
+        (await erroDe(() =>
+          schools.createClass(
+            C,
+            { schoolYearId: ano.id, name: '5º A', grade: 'ef5', shift: 'tarde' },
+            gestao,
+          ),
+        )) as Error
+      ).message,
+    ).toContain('Já existe uma turma')
+    expect(
+      await erroDe(() =>
+        schools.createClass(
+          C,
+          { schoolYearId: semente.A.ano, name: '9º A', grade: 'ef9', shift: 'manha' },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    await schools.addTeacher(C, quinto.id, PAULA, gestao)
+    await schools.addTeacher(C, medio.id, JULIA, gestao)
+    // O contrato com 2 professores: o terceiro não entra.
+    const MARCOS = randomUUID()
+    await aceita(C, MARCOS, 'professor', 'Marcos Lima')
+    expect(await erroDe(() => schools.addTeacher(C, quinto.id, MARCOS, gestao))).toBeInstanceOf(
+      TeacherLimitError,
+    )
+    await admin.setModules(
+      C,
+      contrato.id,
+      { modules: [{ module: 'biblioteca_escolar', allClasses: false, classIds: [quinto.id] }] },
+      ACTOR,
+    )
+    const turmas = (await schools.classes(C, gestao)).classes
+    expect(turmas.map((t) => [t.name, t.libraryCovered, t.teachers.map((p) => p.name)])).toEqual([
+      ['1ª série A', false, ['Júlia Martins']],
+      ['5º A', true, ['Paula Ribeiro']],
+    ])
+    expect((await schools.myClasses(C, paula)).classes).toEqual([
+      {
+        id: quinto.id,
+        schoolYearId: ano.id,
+        schoolYearLabel: '2027',
+        name: '5º A',
+        grade: 'ef5',
+        shift: 'manha',
+        students: 0,
+      },
+    ])
+    // A gestão lê as contas do G5, as cobranças (o Pix só em aberto, a nota sem a chave) e a
+    // implantação; a unidade com o nome.
+    const { contract } = await schools.contract(C, gestao)
+    expect(contract).toMatchObject({
+      seats: 88,
+      seatsUsed: 0,
+      seatsFree: 88,
+      maxTeachers: 2,
+      teachersActive: 3,
+      teachersInvited: 0,
+      teachersFree: 0,
+      monthly: { totalCents: marco.amountCents },
+      modules: [{ module: 'biblioteca_escolar', allClasses: false, classIds: [quinto.id] }],
+    })
+    const { charges } = await schools.charges(C, gestao)
+    // A implantação é do mês de hoje (relógio de verdade): a ordem por mês muda com a data.
+    expect(
+      charges
+        .map((x) => [x.kind, x.status, x.pixText, x.invoiceAvailable])
+        .sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
+    ).toEqual([
+      ['implantacao', 'paga', null, true],
+      ['mensal', 'aberta', 'PIX-MARCO', false],
+    ])
+    expect(JSON.stringify(charges)).not.toContain('notas/ipe')
+    expect(await schools.implantation(C, gestao)).toMatchObject({ done: 1, total: 1 })
+    expect((await schools.unit(C, gestao)).institution.unitName).toBe('Unidade Centro')
+    expect(gateway.linkChecks.every((check) => check.institutionId === C)).toBe(true)
+    // O nome da unidade também chega à página pública do convite (G1).
+    const tokenHash = hash()
+    await new DrizzleTenantInstitutionRepository(connection.db, C).createInvitation({
+      email: 'nova@ipe.edu.br',
+      role: 'gestao',
+      tokenHash,
+      invitedBy: ACTOR.id,
+      expiresAt: new Date(Date.now() + 86_400_000),
+    })
+    const achado = await new DrizzleInvitationLookupRepository(connection.db).findByTokenHash(
+      tokenHash,
+    )
+    expect(achado?.institution.unitName).toBe('Unidade Centro')
+    // Tirar da equipe vale na hora: sem o convite aceito, a leitura é recusada.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.invitations set status = 'ended', ended_at = now()
+        where institution_id = ${C} and accepted_user_id = ${PAULA}`),
+    )
+    expect(await erroDe(() => schools.myClasses(C, paula))).toBeInstanceOf(Error)
+    const depois = (await schools.classes(C, gestao)).classes.find((t) => t.id === quinto.id)
+    expect(depois?.teachers).toEqual([{ userId: PAULA, name: null, role: null, active: false }])
+  })
+
+  test('E2: prova por mutação: abrir a política das cobranças deixa B ler a cobrança de A', async () => {
+    const lerDeA = () =>
+      withInstitution(connection.db, B, (tx) =>
+        tx.execute<{ n: number }>(
+          sql`select count(*)::int as n from institutions.charges where institution_id = ${A}`,
+        ),
+      )
+    expect((await lerDeA())[0]?.n).toBe(0)
+    let visto = -1
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe(
+          'alter policy charges_tenant_isolation on institutions.charges using (true)',
+        )
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        const rows =
+          await tx`select count(*)::int as n from institutions.charges where institution_id = ${A}`
+        visto = Number(rows[0]?.n ?? -1)
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(visto).toBe(1)
+    expect((await lerDeA())[0]?.n).toBe(0)
   })
 })

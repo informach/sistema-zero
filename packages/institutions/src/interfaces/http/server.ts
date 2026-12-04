@@ -8,6 +8,8 @@ import type { InstitutionAssignmentService } from '../../application/institution
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
+import type { InstitutionSchoolService } from '../../application/institution-school.service'
+import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -35,12 +37,21 @@ import {
   UpstreamUnavailableError,
 } from '../../domain/invitation'
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
+import {
+  SchoolConflictError,
+  SchoolInvalidError,
+  SchoolNotFoundError,
+  SchoolUnavailableError,
+  TeacherLimitError,
+} from '../../domain/school'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
 import { assignmentRoutes } from './assignment.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
+import { schoolRoutes } from './school.routes'
+import { schoolAdminRoutes } from './school-admin.routes'
 
 export interface HttpDeps {
   logger: Logger
@@ -59,6 +70,13 @@ export interface HttpDeps {
    * essas rotas não existem.
    */
   assignments?: InstitutionAssignmentService
+  /**
+   * E2 (Sistema Zero Escola): o espaço da escola (a unidade, o contrato, as cobranças, a
+   * implantação, o ano letivo, as turmas e quem dá aula) e o que a equipe faz pelo Admin. Sem eles
+   * (testes de antes), essas rotas não existem.
+   */
+  schools?: InstitutionSchoolService
+  schoolAdmin?: InstitutionSchoolAdminService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -115,6 +133,20 @@ function assignmentEnvelope(error: unknown): { status: number; code: string } | 
   return null
 }
 
+/**
+ * O status e o código de cada erro da escola (E2), ou `null`. O limite de professores vale também
+ * no convite da equipe (`POST …/invitations`).
+ */
+function schoolEnvelope(error: unknown): { status: number; code: string } | null {
+  if (error instanceof SchoolInvalidError) return { status: 400, code: 'SCHOOL_INVALID' }
+  if (error instanceof SchoolNotFoundError) return { status: 404, code: 'SCHOOL_NOT_FOUND' }
+  if (error instanceof SchoolConflictError) return { status: 409, code: 'SCHOOL_CONFLICT' }
+  if (error instanceof TeacherLimitError) return { status: 409, code: 'TEACHER_LIMIT' }
+  if (error instanceof SchoolUnavailableError)
+    return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
+  return null
+}
+
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
   const app = new Elysia({
@@ -159,6 +191,12 @@ export function createServer(deps: HttpDeps) {
       if (assignmentError) {
         set.status = assignmentError.status
         return envelope(assignmentError.code, (error as Error).message)
+      }
+      // A escola (E2): unidade, ano letivo, turmas, contrato, cobranças e implantação.
+      const schoolError = schoolEnvelope(error)
+      if (schoolError) {
+        set.status = schoolError.status
+        return envelope(schoolError.code, (error as Error).message)
       }
       if (error instanceof InvalidInstitutionIdError) {
         set.status = 400
@@ -227,6 +265,19 @@ export function createServer(deps: HttpDeps) {
     app.use(
       adminAssignmentRoutes({
         assignments: deps.assignments,
+        requireAdminEnabled: deps.requireAdminEnabled ?? true,
+        internalToken: deps.internalToken,
+      }),
+    )
+  }
+
+  if (deps.schools) {
+    app.use(schoolRoutes({ schools: deps.schools, internalToken: deps.internalToken }))
+  }
+  if (deps.schoolAdmin) {
+    app.use(
+      schoolAdminRoutes({
+        schoolAdmin: deps.schoolAdmin,
         requireAdminEnabled: deps.requireAdminEnabled ?? true,
         internalToken: deps.internalToken,
       }),

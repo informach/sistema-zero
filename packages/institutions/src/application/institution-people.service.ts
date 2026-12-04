@@ -323,6 +323,8 @@ export class InstitutionPeopleService {
       emailHint: emailHint(found.invitation),
       // `unavailable` diz que a instituição está pausada; aqui o convite simplesmente não vale mais.
       state: !school && (state === 'valid' || state === 'expired') ? 'ended' : state,
+      // E2 (G1): "Escola Ipê Amarelo · Unidade Centro".
+      unitName: found.institution.unitName,
     }
   }
 

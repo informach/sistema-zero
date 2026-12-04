@@ -250,6 +250,7 @@ describe('convite pelo link', () => {
         role: 'professor',
         emailHint: 'pa***@exemplo.com.br',
         state: 'valid',
+        unitName: null,
       },
     })
     expect(texto).not.toContain('paula@')

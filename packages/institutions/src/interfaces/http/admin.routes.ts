@@ -85,6 +85,8 @@ export function adminRoutes(deps: {
           name: t.Optional(t.String({ minLength: 2, maxLength: 200 })),
           status: t.Optional(status),
           contractModes: t.Optional(contractModes),
+          // E2: o nome da unidade (a régua é do serviço; `null` ou vazio apaga).
+          unitName: t.Optional(t.Nullable(t.String({ maxLength: 200 }))),
         }),
       },
     )

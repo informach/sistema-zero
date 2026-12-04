@@ -13,6 +13,7 @@ import {
   isInstitutionStatus,
   normalizeCnpj,
   normalizeInstitutionName,
+  normalizeSchoolUnitName,
   normalizeStaffEntryReason,
 } from '@sistemazero/core/institutions'
 import {
@@ -34,6 +35,8 @@ export interface UpdateInstitutionInput {
   name?: string
   status?: string
   contractModes?: string[]
+  /** E2: o nome da unidade ("Unidade Centro"); `null` ou vazio apaga. */
+  unitName?: string | null
 }
 
 /** Sem letras e números que se confundem lidos em voz alta (0/O, 1/I/L). */
@@ -78,6 +81,16 @@ function contractModes(kind: InstitutionKind, raw: string[]): InstitutionContrac
     out.push(mode)
   }
   return out
+}
+
+/** E2: o nome da unidade, só na escola. Vazio ou `null` apaga. */
+function unitName(kind: InstitutionKind, raw: string | null): string | null {
+  if (!isCreatableInstitutionKind(kind)) throw new InstitutionValidationError(ONLY_SCHOOLS)
+  if (raw === null || !raw.trim()) return null
+  const name = normalizeSchoolUnitName(raw)
+  if (!name)
+    throw new InstitutionValidationError('O nome da unidade precisa ter de 2 a 120 caracteres.')
+  return name
 }
 
 export interface InstitutionAdminOptions {
@@ -149,10 +162,12 @@ export class InstitutionAdminService {
         throw new InstitutionValidationError('Situação inválida.')
       patch.status = input.status as InstitutionStatus
     }
-    if (input.contractModes !== undefined) {
+    if (input.contractModes !== undefined || input.unitName !== undefined) {
       const current = await this.repo.findInstitution(id)
       if (!current) throw new InstitutionNotFoundError()
-      patch.contractModes = contractModes(current.kind, input.contractModes)
+      if (input.contractModes !== undefined)
+        patch.contractModes = contractModes(current.kind, input.contractModes)
+      if (input.unitName !== undefined) patch.unitName = unitName(current.kind, input.unitName)
     }
     const updated = await this.repo.updateInstitution(id, patch)
     if (!updated) throw new InstitutionNotFoundError()

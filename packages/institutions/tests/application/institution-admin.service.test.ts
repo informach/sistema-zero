@@ -131,3 +131,35 @@ describe('slug proposto', () => {
     expect(slugFromName('!!!')).toBe('instituicao')
   })
 })
+
+describe('E2: o nome da unidade', () => {
+  test('a escola ganha o nome da unidade, aparado; vazio ou nulo apaga; a clínica antiga não', async () => {
+    const { service, repo } = setup()
+    const escola = await service.create(
+      { kind: 'escola', name: 'Escola Ipê Amarelo', contractModes: ['grade'] },
+      actor,
+    )
+    expect(escola.unitName).toBeNull()
+    expect((await service.update(escola.id, { unitName: '  Unidade   Centro ' })).unitName).toBe(
+      'Unidade Centro',
+    )
+    expect((await service.update(escola.id, { unitName: '   ' })).unitName).toBeNull()
+    await service.update(escola.id, { unitName: 'Unidade Norte' })
+    expect((await service.update(escola.id, { unitName: null })).unitName).toBeNull()
+    await expect(service.update(escola.id, { unitName: 'X' })).rejects.toThrow(
+      InstitutionValidationError,
+    )
+    const clinica = await repo.createInstitution({
+      kind: 'clinica',
+      name: 'Clínica Antiga',
+      slug: 'clinica-antiga',
+      contractModes: ['codigo'],
+      document: null,
+      createdBy: actor.id,
+    })
+    if (!clinica) throw new Error('seed')
+    await expect(service.update(clinica.id, { unitName: 'Unidade Sul' })).rejects.toThrow(
+      'O Sistema Zero atende só escolas.',
+    )
+  })
+})

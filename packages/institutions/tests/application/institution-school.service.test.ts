@@ -1,0 +1,657 @@
+import { describe, expect, test } from 'bun:test'
+import { ForbiddenError } from '@sistemazero/core/http'
+import { InstitutionSchoolService } from '../../src/application/institution-school.service'
+import { InstitutionSchoolAdminService } from '../../src/application/institution-school-admin.service'
+import { UpstreamUnavailableError } from '../../src/domain/invitation'
+import {
+  type SchoolActor,
+  SchoolConflictError,
+  SchoolInvalidError,
+  SchoolNotFoundError,
+  SchoolUnavailableError,
+  TeacherLimitError,
+} from '../../src/domain/school'
+import {
+  FakeInstitutionsGateway,
+  InMemoryInvitationStore,
+  InMemoryStaffRepository,
+  silentLogger,
+} from '../fakes/in-memory'
+import { acceptedStaff, InMemorySchoolWorld } from '../fakes/in-memory-school'
+
+const EQUIPE = { id: '11111111-1111-4111-8111-111111111111', name: 'Júlio da Equipe' }
+const pessoa = (n: number) => `22222222-2222-4222-8222-${String(n).padStart(12, '0')}`
+const RENATA = pessoa(1) // gestão de A
+const CARLA = pessoa(2) // coordenação de A
+const PAULA = pessoa(3) // professora de A
+const JULIA = pessoa(4) // professora de A
+const MARCOS = pessoa(5) // professor de A
+const BEATRIZ = pessoa(6) // professora de A
+const SERGIO = pessoa(7) // gestão de B
+const LIVIA = pessoa(8) // professora de B
+
+const gestao: SchoolActor = { userId: RENATA, name: 'Renata', role: 'gestao' }
+const coordenacao: SchoolActor = { userId: CARLA, name: 'Carla', role: 'coordenacao' }
+const professora: SchoolActor = { userId: PAULA, name: 'Paula', role: 'professor' }
+const gestaoB: SchoolActor = { userId: SERGIO, name: 'Sérgio', role: 'gestao' }
+
+async function falha(fn: () => Promise<unknown>): Promise<unknown> {
+  try {
+    await fn()
+  } catch (error) {
+    return error
+  }
+  throw new Error('deveria ter falhado')
+}
+
+async function montar() {
+  const staff = new InMemoryStaffRepository()
+  const store = new InMemoryInvitationStore(staff)
+  const world = new InMemorySchoolWorld(staff, store)
+  const gateway = new FakeInstitutionsGateway()
+  const clock = { now: new Date('2026-12-04T15:00:00Z') }
+  const service = new InstitutionSchoolService({
+    tenant: (id) => world.tenant(id),
+    gateway,
+    logger: silentLogger,
+    clock: () => clock.now,
+  })
+  const admin = new InstitutionSchoolAdminService({
+    repo: world.staffRepository(),
+    logger: silentLogger,
+    clock: () => clock.now,
+  })
+  const criar = async (name: string, slug: string) => {
+    const created = await staff.createInstitution({
+      kind: 'escola',
+      name,
+      slug,
+      contractModes: ['grade'],
+      document: null,
+      createdBy: EQUIPE.id,
+    })
+    if (!created) throw new Error('seed')
+    return created.id
+  }
+  const A = await criar('Escola Ipê Amarelo', 'escola-ipe-amarelo')
+  const B = await criar('Colégio Jacarandá', 'colegio-jacaranda')
+  await staff.updateInstitution(A, { status: 'em_uso', unitName: 'Unidade Centro' })
+  const equipe: [string, string, 'gestao' | 'coordenacao' | 'professor', string][] = [
+    [A, RENATA, 'gestao', 'Renata Souza'],
+    [A, CARLA, 'coordenacao', 'Carla Mendes'],
+    [A, PAULA, 'professor', 'Paula Ribeiro'],
+    [A, JULIA, 'professor', 'Júlia Martins'],
+    [A, MARCOS, 'professor', 'Marcos Lima'],
+    [A, BEATRIZ, 'professor', 'Beatriz Alves'],
+    [B, SERGIO, 'gestao', 'Sérgio'],
+    [B, LIVIA, 'professor', 'Lívia Campos'],
+  ]
+  for (const [institutionId, userId, role, name] of equipe)
+    acceptedStaff(store, institutionId, {
+      userId,
+      role,
+      name,
+      email: `${name.split(' ')[0]?.toLowerCase()}@escola.edu.br`,
+    })
+  return { staff, store, world, gateway, clock, service, admin, A, B }
+}
+
+/** O ano de 2027 em andamento e duas turmas (5º A de manhã e 6º A à tarde). */
+async function anoComTurmas(ctx: Awaited<ReturnType<typeof montar>>) {
+  const ano = await ctx.service.createYear(
+    ctx.A,
+    { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15', status: 'ativo' },
+    gestao,
+  )
+  const quinto = await ctx.service.createClass(
+    ctx.A,
+    { schoolYearId: ano.id, name: '5º A', grade: 'ef5', shift: 'manha' },
+    gestao,
+  )
+  const sexto = await ctx.service.createClass(
+    ctx.A,
+    { schoolYearId: ano.id, name: '6º A', grade: 'ef6', shift: 'tarde', capacity: 30 },
+    coordenacao,
+  )
+  return { ano, quinto, sexto }
+}
+
+describe('o espaço da escola: quem pode o quê', () => {
+  test('a gestão vê tudo; a coordenação organiza sem ver dinheiro; o professor só as turmas dele', async () => {
+    const ctx = await montar()
+    const { service, A } = ctx
+    await anoComTurmas(ctx)
+    expect((await service.classes(A, coordenacao)).classes.map((c) => c.name)).toEqual([
+      '5º A',
+      '6º A',
+    ])
+    for (const leitura of [
+      () => service.classes(A, professora),
+      () => service.years(A, professora),
+      () => service.implantation(A, professora),
+      () =>
+        service.createYear(
+          A,
+          { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15' },
+          professora,
+        ),
+    ])
+      expect(await falha(leitura)).toBeInstanceOf(ForbiddenError)
+    for (const dinheiro of [
+      () => service.contract(A, coordenacao),
+      () => service.charges(A, coordenacao),
+      () => service.contract(A, professora),
+    ]) {
+      const erro = await falha(dinheiro)
+      expect(erro).toBeInstanceOf(ForbiddenError)
+      expect((erro as Error).message).toBe('Esta parte é da gestão da escola.')
+    }
+    // A unidade: o nome para todos; vagas e equipe só para gestão e coordenação.
+    const doProfessor = await service.unit(A, professora)
+    expect(doProfessor).toMatchObject({
+      institution: { name: 'Escola Ipê Amarelo', unitName: 'Unidade Centro', status: 'em_uso' },
+      role: 'professor',
+      seats: null,
+      teachers: null,
+    })
+    expect(doProfessor.activeYear?.label).toBe('2027')
+    const daGestao = await service.unit(A, gestao)
+    expect(daGestao.seats).toBeNull()
+    expect(daGestao.teachers).toEqual({ active: 4, invited: 0, max: 4 })
+  })
+
+  test('sem o convite aceito, 403 na hora; as escritas conferem o vínculo no auth', async () => {
+    const ctx = await montar()
+    const { service, store, gateway, A } = ctx
+    // A pessoa diz ser da gestão de A, mas o convite aceito é de outro papel (ou não existe).
+    const impostor: SchoolActor = { userId: PAULA, name: 'Paula', role: 'gestao' }
+    const erro = await falha(() => service.unit(A, impostor))
+    expect((erro as Error).message).toBe('Você não faz mais parte da equipe desta escola.')
+    expect(await falha(() => service.unit(A, gestaoB))).toBeInstanceOf(ForbiddenError)
+    // Retirada da equipe: vale na hora, também para ler.
+    const convite = store.rows.find((r) => r.acceptedUserId === CARLA)
+    if (!convite) throw new Error('seed')
+    convite.status = 'ended'
+    expect(await falha(() => service.years(A, coordenacao))).toBeInstanceOf(ForbiddenError)
+    convite.status = 'accepted'
+    // O auth diz que o vínculo acabou: a escrita é recusada antes de tocar no banco.
+    gateway.linkActive = false
+    const ano = { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15' }
+    expect(await falha(() => service.createYear(A, ano, gestao))).toBeInstanceOf(ForbiddenError)
+    gateway.linkActive = true
+    gateway.down = true
+    expect(await falha(() => service.createYear(A, ano, gestao))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+    gateway.down = false
+    expect((await service.years(A, gestao)).years).toEqual([])
+    expect(gateway.linkChecks.at(-1)).toEqual({ userId: RENATA, institutionId: A, role: 'gestao' })
+  })
+
+  test('a escola pausada lê, mas não muda as turmas', async () => {
+    const ctx = await montar()
+    const { service, staff, A } = ctx
+    const { quinto } = await anoComTurmas(ctx)
+    await staff.updateInstitution(A, { status: 'pausada' })
+    expect(await falha(() => service.closeClass(A, quinto.id, gestao))).toBeInstanceOf(
+      SchoolUnavailableError,
+    )
+    expect((await service.classes(A, gestao)).classes).toHaveLength(2)
+  })
+})
+
+describe('o ano letivo', () => {
+  test('um em andamento por escola, encerrado não volta, encerrar fecha as turmas', async () => {
+    const ctx = await montar()
+    const { service, A, B } = ctx
+    const { ano, quinto } = await anoComTurmas(ctx)
+    const recusa = await falha(() =>
+      service.createYear(
+        A,
+        { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15', status: 'ativo' },
+        gestao,
+      ),
+    )
+    expect(recusa).toBeInstanceOf(SchoolConflictError)
+    expect((recusa as Error).message).toContain('em andamento')
+    expect(
+      await falha(() =>
+        service.createYear(
+          A,
+          { label: '2027', startsOn: '2027-03-01', endsOn: '2027-12-01' },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolConflictError)
+    // A outra escola tem os anos dela (o mesmo nome e o próprio em andamento).
+    expect(
+      (
+        await service.createYear(
+          B,
+          { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15', status: 'ativo' },
+          gestaoB,
+        )
+      ).status,
+    ).toBe('ativo')
+    for (const input of [
+      { label: '', startsOn: '2028-02-01', endsOn: '2028-12-15' },
+      { label: '2028', startsOn: '2028-02-30', endsOn: '2028-12-15' },
+      { label: '2028', startsOn: '2028-12-15', endsOn: '2028-02-01' },
+      { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15', status: 'encerrado' },
+    ])
+      expect(await falha(() => service.createYear(A, input, gestao))).toBeInstanceOf(
+        SchoolInvalidError,
+      )
+    const planejado = await service.createYear(
+      A,
+      { label: '2028', startsOn: '2028-02-01', endsOn: '2028-12-15' },
+      coordenacao,
+    )
+    expect(planejado.status).toBe('planejado')
+    expect(
+      await falha(() => service.updateYear(A, ano.id, { status: 'planejado' }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect(
+      await falha(() => service.updateYear(A, ano.id, { endsOn: '2027-01-01' }, gestao)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    expect((await service.updateYear(A, ano.id, { label: 'Ano de 2027' }, gestao)).label).toBe(
+      'Ano de 2027',
+    )
+    // Encerrar o ano encerra as turmas dele; o ano encerrado não volta nem muda.
+    expect((await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)).status).toBe(
+      'encerrado',
+    )
+    const turmas = (await service.classes(A, gestao, { schoolYearId: ano.id })).classes
+    expect(turmas.map((c) => [c.name, c.status])).toEqual([
+      ['5º A', 'encerrada'],
+      ['6º A', 'encerrada'],
+    ])
+    expect(turmas[0]?.endedAt).toBe(ctx.clock.now.toISOString())
+    expect(
+      await falha(() => service.updateYear(A, ano.id, { status: 'ativo' }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect(
+      await falha(() => service.updateYear(A, ano.id, { label: 'Outro' }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect(
+      await falha(() =>
+        service.createClass(
+          A,
+          { schoolYearId: ano.id, name: '7º A', grade: 'ef7', shift: 'manha' },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect((await service.closeClass(A, quinto.id, gestao)).status).toBe('encerrada')
+    // Com o anterior encerrado, o de 2028 começa.
+    expect((await service.updateYear(A, planejado.id, { status: 'ativo' }, gestao)).status).toBe(
+      'ativo',
+    )
+    // O ano de B não é alcançado por A.
+    const anoB = (await service.years(B, gestaoB)).years[0]
+    if (!anoB) throw new Error('seed')
+    expect(
+      await falha(() => service.updateYear(A, anoB.id, { label: 'Invadido' }, gestao)),
+    ).toBeInstanceOf(SchoolNotFoundError)
+  })
+})
+
+describe('as turmas', () => {
+  test('até 40 alunos, ano escolar, turno e a regra do Zappy só no médio', async () => {
+    const ctx = await montar()
+    const { service, world, A, B } = ctx
+    const { ano, quinto, sexto } = await anoComTurmas(ctx)
+    expect(quinto).toMatchObject({
+      name: '5º A',
+      grade: 'ef5',
+      shift: 'manha',
+      capacity: 40,
+      status: 'ativa',
+      zappyRule: null,
+      zappy: 'desligado',
+      teachers: [],
+      students: 0,
+      libraryCovered: false,
+    })
+    expect([sexto.capacity, sexto.zappy]).toEqual([30, 'em_aula'])
+    const medio = await service.createClass(
+      A,
+      {
+        schoolYearId: ano.id,
+        name: '1ª série A',
+        grade: 'em1',
+        shift: 'noite',
+        zappyRule: 'livre',
+      },
+      gestao,
+    )
+    expect([medio.zappyRule, medio.zappy]).toEqual(['livre', 'livre'])
+    const medioPadrao = await service.createClass(
+      A,
+      { schoolYearId: ano.id, name: '2ª série A', grade: 'em2', shift: 'integral' },
+      gestao,
+    )
+    expect([medioPadrao.zappyRule, medioPadrao.zappy]).toEqual([null, 'em_aula'])
+    for (const input of [
+      { schoolYearId: ano.id, name: '7º A', grade: 'ef7', shift: 'manha', capacity: 41 },
+      { schoolYearId: ano.id, name: '7º A', grade: 'ef7', shift: 'manha', capacity: 0 },
+      { schoolYearId: ano.id, name: '7º A', grade: 'ef7', shift: 'manha', zappyRule: 'livre' },
+      { schoolYearId: ano.id, name: '7º A', grade: 'em1', shift: 'manha', zappyRule: 'sempre' },
+      { schoolYearId: ano.id, name: '7º A', grade: 'ef10', shift: 'manha' },
+      { schoolYearId: ano.id, name: '7º A', grade: 'ef7', shift: 'madrugada' },
+      { schoolYearId: ano.id, name: '   ', grade: 'ef7', shift: 'manha' },
+    ])
+      expect(await falha(() => service.createClass(A, input, gestao))).toBeInstanceOf(
+        SchoolInvalidError,
+      )
+    expect(
+      await falha(() =>
+        service.createClass(
+          A,
+          { schoolYearId: ano.id, name: '5º A', grade: 'ef5', shift: 'tarde' },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolConflictError)
+    // O ano de B não serve para a turma de A.
+    const anoB = await service.createYear(
+      B,
+      { label: '2027', startsOn: '2027-02-01', endsOn: '2027-12-15' },
+      gestaoB,
+    )
+    expect(
+      await falha(() =>
+        service.createClass(
+          A,
+          { schoolYearId: anoB.id, name: '8º A', grade: 'ef8', shift: 'manha' },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    // Mudar: nome, turno, até quantos alunos (nunca abaixo dos que já estão) e a regra do médio.
+    const renomeada = await service.updateClass(
+      A,
+      quinto.id,
+      { name: '5º ano A', shift: 'tarde', capacity: 35 },
+      coordenacao,
+    )
+    expect([renomeada.name, renomeada.shift, renomeada.capacity]).toEqual(['5º ano A', 'tarde', 35])
+    world.students.set(quinto.id, 30)
+    expect(
+      await falha(() => service.updateClass(A, quinto.id, { capacity: 20 }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect(
+      await falha(() => service.updateClass(A, quinto.id, { zappyRule: 'livre' }, gestao)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    expect((await service.updateClass(A, medio.id, { zappyRule: null }, gestao)).zappy).toBe(
+      'em_aula',
+    )
+    // Encerrar: repetir devolve igual; a encerrada não muda.
+    const encerrada = await service.closeClass(A, sexto.id, gestao)
+    expect([encerrada.status, encerrada.endedAt]).toEqual([
+      'encerrada',
+      ctx.clock.now.toISOString(),
+    ])
+    expect((await service.closeClass(A, sexto.id, gestao)).status).toBe('encerrada')
+    expect(
+      await falha(() => service.updateClass(A, sexto.id, { name: '6º B' }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    // A turma de A não é alcançada por B.
+    expect(
+      await falha(() => service.updateClass(B, quinto.id, { name: 'Invadida' }, gestaoB)),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    expect((await service.classes(B, gestaoB)).classes).toEqual([])
+  })
+
+  test('a Biblioteca Escolar do contrato em vigor marca as turmas cobertas', async () => {
+    const ctx = await montar()
+    const { service, admin, A } = ctx
+    const { quinto, sexto } = await anoComTurmas(ctx)
+    const contrato = await admin.createContract(A, { seats: 88, startsOn: '2027-02-01' }, EQUIPE)
+    await admin.setModules(
+      A,
+      contrato.id,
+      { modules: [{ module: 'biblioteca_escolar', allClasses: false, classIds: [quinto.id] }] },
+      EQUIPE,
+    )
+    // Rascunho ainda não cobre nada.
+    expect((await service.classes(A, gestao)).classes.some((c) => c.libraryCovered)).toBe(false)
+    await admin.activate(A, contrato.id, EQUIPE)
+    const turmas = (await service.classes(A, gestao)).classes
+    expect(turmas.map((c) => [c.id, c.libraryCovered])).toEqual([
+      [quinto.id, true],
+      [sexto.id, false],
+    ])
+  })
+})
+
+describe('quem dá aula na turma', () => {
+  test('só professor e coordenação desta escola; o limite do contrato conta os professores distintos', async () => {
+    const ctx = await montar()
+    const { service, admin, store, A } = ctx
+    const { ano, quinto, sexto } = await anoComTurmas(ctx)
+    expect(await falha(() => service.addTeacher(A, quinto.id, RENATA, gestao))).toBeInstanceOf(
+      SchoolInvalidError,
+    )
+    expect(await falha(() => service.addTeacher(A, quinto.id, LIVIA, gestao))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    expect(await falha(() => service.addTeacher(A, quinto.id, pessoa(99), gestao))).toBeInstanceOf(
+      SchoolNotFoundError,
+    )
+    const comPaula = await service.addTeacher(A, quinto.id, PAULA, coordenacao)
+    expect(comPaula.teachers).toEqual([
+      { userId: PAULA, name: 'Paula Ribeiro', role: 'professor', active: true },
+    ])
+    // Repetir não muda nada.
+    expect((await service.addTeacher(A, quinto.id, PAULA, gestao)).teachers).toHaveLength(1)
+    await service.addTeacher(A, sexto.id, PAULA, gestao)
+    // O contrato em vigor com 2 professores: a segunda pessoa entra, a terceira não.
+    const contrato = await admin.createContract(
+      A,
+      { seats: 40, startsOn: '2027-02-01', maxTeachers: 4 },
+      EQUIPE,
+    )
+    await admin.activate(A, contrato.id, EQUIPE)
+    // O limite baixado direto no banco de mentira (pelo Admin, o guarda recusaria: 4 convites).
+    ctx.world.state.contracts[0] = { ...ctx.world.state.contracts[0]!, maxTeachers: 2 }
+    await service.addTeacher(A, sexto.id, JULIA, gestao)
+    const recusa = await falha(() => service.addTeacher(A, quinto.id, MARCOS, gestao))
+    expect(recusa).toBeInstanceOf(TeacherLimitError)
+    expect((recusa as TeacherLimitError).max).toBe(2)
+    // Quem já conta entra em outra turma; a coordenação não ocupa lugar de professor.
+    await service.addTeacher(A, quinto.id, JULIA, gestao)
+    const comCarla = await service.addTeacher(A, quinto.id, CARLA, gestao)
+    expect(comCarla.teachers.map((t) => [t.userId, t.role])).toEqual([
+      [PAULA, 'professor'],
+      [JULIA, 'professor'],
+      [CARLA, 'coordenacao'],
+    ])
+    // Tirar libera o lugar.
+    await service.removeTeacher(A, quinto.id, PAULA, gestao)
+    await service.removeTeacher(A, sexto.id, PAULA, gestao)
+    expect((await service.addTeacher(A, quinto.id, MARCOS, gestao)).teachers.length).toBe(3)
+    // Quem sai da equipe fica na turma como inativo e deixa de contar.
+    const convite = store.rows.find((r) => r.acceptedUserId === MARCOS)
+    if (!convite) throw new Error('seed')
+    convite.status = 'ended'
+    const turma = (await service.classes(A, gestao)).classes.find((c) => c.id === quinto.id)
+    expect(turma?.teachers.find((t) => t.userId === MARCOS)).toEqual({
+      userId: MARCOS,
+      name: null,
+      role: null,
+      active: false,
+    })
+    await service.addTeacher(A, sexto.id, BEATRIZ, gestao)
+    // A turma encerrada não recebe ninguém.
+    await service.closeClass(A, sexto.id, gestao)
+    expect(await falha(() => service.addTeacher(A, sexto.id, JULIA, gestao))).toBeInstanceOf(
+      SchoolConflictError,
+    )
+    expect(ano.status).toBe('ativo')
+  })
+
+  test('P1: as turmas do professor, com o ano escolar, o turno e os alunos (zero até o E3)', async () => {
+    const ctx = await montar()
+    const { service, world, A, B } = ctx
+    const { ano, quinto, sexto } = await anoComTurmas(ctx)
+    await service.addTeacher(A, quinto.id, PAULA, gestao)
+    await service.addTeacher(A, sexto.id, PAULA, gestao)
+    await service.addTeacher(A, sexto.id, JULIA, gestao)
+    world.students.set(sexto.id, 20)
+    expect((await service.myClasses(A, professora)).classes).toEqual([
+      {
+        id: quinto.id,
+        schoolYearId: ano.id,
+        schoolYearLabel: '2027',
+        name: '5º A',
+        grade: 'ef5',
+        shift: 'manha',
+        students: 0,
+      },
+      {
+        id: sexto.id,
+        schoolYearId: ano.id,
+        schoolYearLabel: '2027',
+        name: '6º A',
+        grade: 'ef6',
+        shift: 'tarde',
+        students: 20,
+      },
+    ])
+    // A turma encerrada sai; a gestão sem turma vê a lista vazia; B não vê nada de A.
+    await service.closeClass(A, quinto.id, gestao)
+    expect((await service.myClasses(A, professora)).classes.map((c) => c.id)).toEqual([sexto.id])
+    expect((await service.myClasses(A, gestao)).classes).toEqual([])
+    const liviaB: SchoolActor = { userId: LIVIA, name: 'Lívia', role: 'professor' }
+    expect((await service.myClasses(B, liviaB)).classes).toEqual([])
+    // O ano encerrado tira as turmas dele.
+    await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)
+    expect((await service.myClasses(A, professora)).classes).toEqual([])
+  })
+})
+
+describe('o contrato, as cobranças e a implantação para a gestão', () => {
+  test('as contas do G5, o Pix só em aberto e a nota sem a chave', async () => {
+    const ctx = await montar()
+    const { service, admin, world, store, A, B } = ctx
+    expect((await service.contract(A, gestao)).contract).toBeNull()
+    const contrato = await admin.createContract(
+      A,
+      { seats: 88, startsOn: '2027-02-01', endsOn: '2027-12-31' },
+      EQUIPE,
+    )
+    await admin.activate(A, contrato.id, EQUIPE)
+    await admin.setModules(
+      A,
+      contrato.id,
+      { modules: [{ module: 'biblioteca_escolar', allClasses: true }] },
+      EQUIPE,
+    )
+    world.seatsUsed.set(A, 30)
+    store.rows.push({
+      ...structuredClone(store.rows.find((r) => r.acceptedUserId === BEATRIZ)!),
+      id: store.id(),
+      email: 'nova@escola.edu.br',
+      status: 'pending',
+      tokenHash: 'f'.repeat(64),
+      acceptedUserId: null,
+      acceptedName: null,
+      acceptedAt: null,
+      authLinkId: null,
+    })
+    store.rows.find((r) => r.acceptedUserId === BEATRIZ)!.status = 'ended'
+    const { contract } = await service.contract(A, gestao)
+    expect(contract).toMatchObject({
+      id: contrato.id,
+      status: 'ativo',
+      seats: 88,
+      seatsUsed: 30,
+      seatsFree: 58,
+      maxTeachers: 4,
+      teachersActive: 3,
+      teachersInvited: 1,
+      teachersFree: 0,
+      implantationCents: 149_000,
+      startsOn: '2027-02-01',
+      endsOn: '2027-12-31',
+      noticeOn: null,
+      noticeDays: 90,
+      modules: [{ module: 'biblioteca_escolar', allClasses: true, classIds: [] }],
+    })
+    expect(contract?.monthly.totalCents).toBe(20 * 14_900 + 30 * 12_900 + 38 * 10_900)
+    expect((await service.unit(A, gestao)).seats).toEqual({ contracted: 88, used: 30, free: 58 })
+    const marco = await admin.createCharge(
+      A,
+      contrato.id,
+      { kind: 'mensal', month: '2027-03', pixText: 'PIX-MARCO' },
+      EQUIPE,
+    )
+    const implantacao = await admin.createCharge(
+      A,
+      contrato.id,
+      { kind: 'implantacao', pixText: 'PIX-IMPLANTACAO' },
+      EQUIPE,
+    )
+    await admin.updateCharge(A, implantacao.id, { invoiceStorageKey: 'notas/ipe/impl.pdf' }, EQUIPE)
+    await admin.markPaid(A, implantacao.id, {}, EQUIPE)
+    const { charges } = await service.charges(A, gestao)
+    expect(charges).toEqual([
+      {
+        id: marco.id,
+        kind: 'mensal',
+        month: '2027-03',
+        seats: 88,
+        amountCents: marco.amountCents,
+        dueOn: '2027-03-10',
+        status: 'aberta',
+        pixText: 'PIX-MARCO',
+        invoiceAvailable: false,
+        paidAt: null,
+      },
+      {
+        id: implantacao.id,
+        kind: 'implantacao',
+        month: '2026-12',
+        seats: null,
+        amountCents: 149_000,
+        dueOn: '2026-12-10',
+        status: 'paga',
+        pixText: null,
+        invoiceAvailable: true,
+        paidAt: ctx.clock.now.toISOString(),
+      },
+    ])
+    expect(JSON.stringify(charges)).not.toContain('notas/ipe')
+    expect(JSON.stringify(charges)).not.toContain(EQUIPE.id)
+    // B não vê o contrato nem as cobranças de A.
+    expect((await service.contract(B, gestaoB)).contract).toBeNull()
+    expect((await service.charges(B, gestaoB)).charges).toEqual([])
+  })
+
+  test('a implantação: os passos em ordem e quantos estão feitos', async () => {
+    const ctx = await montar()
+    const { service, admin, A, B } = ctx
+    const contrato = await admin.createContract(A, { seats: 88, startsOn: '2027-02-01' }, EQUIPE)
+    const aceito = await admin.createStep(
+      A,
+      contrato.id,
+      { kind: 'passo', title: 'Contrato aceito' },
+      EQUIPE,
+    )
+    await admin.createStep(
+      A,
+      contrato.id,
+      { kind: 'encontro', title: 'Formação da equipe', scheduledAt: '2027-01-27T17:00:00.000Z' },
+      EQUIPE,
+    )
+    await admin.updateStep(A, aceito.id, { done: true }, EQUIPE)
+    const view = await service.implantation(A, coordenacao)
+    expect([view.done, view.total]).toEqual([1, 2])
+    expect(view.steps.map((s) => [s.kind, s.title, s.doneAt !== null])).toEqual([
+      ['passo', 'Contrato aceito', true],
+      ['encontro', 'Formação da equipe', false],
+    ])
+    expect(await service.implantation(B, gestaoB)).toEqual({ steps: [], done: 0, total: 0 })
+  })
+})
