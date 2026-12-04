@@ -20,6 +20,8 @@ Todos produzem Adapter do contrato comum mais um bridge tipado com seu módulo f
 
 ## MP-39 · Turtle
 
+**Estado:** parte local entregue em 03/12/2026 na branch `feat/multiplayer-turtle-mp39` (base `21e93a098` com `25e049cca` da frente principal), sem push nem merge; [relatório](../../../qa/multiplayer/MP-39.md). Camada da partida no renderizador Turtle, canal próprio entre a página e o quadro isolado, ponte `PythonTurtleBridge` e adaptador fino `createPythonTurtleAdapter` sobre `createReplicaAdapter`; desenho da sessão de até 32 pontos confirmados, reconstruível e sem duplicar. Provado com o compilador real, o kernel qualificado (quatro modos, privacidade, gerações, reinícios e orçamento), o CPython real no Bun e o Pyodide real no Chromium nos dois temas Kids, com cem ciclos em cada. Sete achados da revisão corrigidos com prova. **A MP-39 continua aberta:** dependem da frente principal a MP-22 (módulo `sz` e liberação no interpretador), o registro no runner, SDK e servidor, Firefox/WebKit, o spec no CI, uma nova versão do runtime Python e o aceite integrado; a execução nativa é da MP-49.
+
 **Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/adapters/pythonTurtle.ts`, `pythonTurtle.test.ts`; modificar `runtime/python/turtle/{_sz_turtle_backend.py,graphicsProtocol.ts,moduleSources.ts,contract.ts}` e módulo multiplayer fornecido.
 
 **Interface:** `createPythonTurtleAdapter(bridge:PythonTurtleBridge):Adapter`; tartaruga registrada recebe entityId, dono e geração; comandos de desenho são eventos limitados derivados de estado confirmado, não stream irrestrito de pixels.
