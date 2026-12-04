@@ -8,10 +8,10 @@ import { gameTwoDAudioRuntime } from './runtime/audio'
 import { gameTwoDCasualKitsRuntime } from './runtime/casualKits'
 import { gameTwoDClassicPlatformerRuntime } from './runtime/classicPlatformer'
 import { gameTwoDInputAndMotionRuntime } from './runtime/inputAndMotion'
-import { gameTwoDInspectionRuntime } from './runtime/inspection'
+import { composeGameTwoDInspectionRuntime, gameTwoDInspectionRuntime } from './runtime/inspection'
 import { gameTwoDLifecycleRuntime } from './runtime/lifecycle'
 import { gameTwoDPhysicsRuntime } from './runtime/physics'
-import { gameTwoDSpritesRuntime } from './runtime/sprites'
+import { composeGameTwoDSpritesRuntime, gameTwoDSpritesRuntime } from './runtime/sprites'
 import { gameTwoDStageRuntime } from './runtime/stage'
 import { gameTwoDTextSpritesRuntime } from './runtime/textSprites'
 import { gameTwoDUtilitiesRuntime } from './runtime/utilities'
@@ -26,9 +26,14 @@ import { buildGameTwoDRuntimeApiSource } from './runtimeContract'
  * `SZGame2D.createSprite(...)` no script.js e seguir o link mental até esta
  * função.
  */
-const gameTwoDEngineSource =
-  `(function () {
-  var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
+export function composeGameTwoDEngineSource(nativeHost: string): string {
+  return (
+    `(function () {
+` +
+    (nativeHost
+      ? '  var _multiplayerSpriteCreated;\n  var _multiplayerSpriteDestroyed;\n  var _multiplayerReadOwnData;\n'
+      : '') +
+    `  var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
   // ⚠️ Defensivo de propósito: a família deixou de vir embutida no runtime e passou
   // a ser publicada por quem MONTA o documento. Se algum caminho de montagem
   // esquecer, o texto sai numa fonte do sistema — nunca com o jogo quebrado numa
@@ -66,8 +71,8 @@ const gameTwoDEngineSource =
     return _isFiniteNumber(value) && value > 0 ? value : fallback;
   }
 ` +
-  gameRuntimeDomains +
-  `
+    gameRuntimeDomains +
+    `
   // O restart e a pausa apenas orquestram os domínios registrados; adicionar
   // um domínio novo não exige editar um reset central distante.
   function _resetRuntimeDomains() { _runRuntimeDomainHook('reset'); }
@@ -103,24 +108,29 @@ const gameTwoDEngineSource =
   }
 
 ` +
-  gameTwoDSpritesRuntime +
-  gameTwoDTextSpritesRuntime +
-  gameTwoDLifecycleRuntime +
-  gameTwoDPhysicsRuntime +
-  gameTwoDAudioRuntime +
-  gameTwoDInputAndMotionRuntime +
-  gameTwoDWorldRuntime +
-  gameTwoDArcadeKitsRuntime +
-  gameTwoDStageRuntime +
-  gameTwoDCasualKitsRuntime +
-  gameTwoDUtilitiesRuntime +
-  gameTwoDClassicPlatformerRuntime +
-  basicSceneAdapter +
-  basicSpriteSceneAdapter +
-  buildGameTwoDRuntimeApiSource() +
-  gameTwoDInspectionRuntime +
-  `
+    (nativeHost ? composeGameTwoDSpritesRuntime(true) : gameTwoDSpritesRuntime) +
+    gameTwoDTextSpritesRuntime +
+    gameTwoDLifecycleRuntime +
+    gameTwoDPhysicsRuntime +
+    gameTwoDAudioRuntime +
+    gameTwoDInputAndMotionRuntime +
+    gameTwoDWorldRuntime +
+    gameTwoDArcadeKitsRuntime +
+    gameTwoDStageRuntime +
+    gameTwoDCasualKitsRuntime +
+    gameTwoDUtilitiesRuntime +
+    gameTwoDClassicPlatformerRuntime +
+    basicSceneAdapter +
+    basicSpriteSceneAdapter +
+    buildGameTwoDRuntimeApiSource() +
+    (nativeHost ? composeGameTwoDInspectionRuntime(true) : gameTwoDInspectionRuntime) +
+    nativeHost +
+    `
 })();`
+  )
+}
+
+const gameTwoDEngineSource = composeGameTwoDEngineSource('')
 
 // biome-ignore lint/style/useTemplate: o templateGuard.test.ts varre o TEXTO deste arquivo a partir da declaração do motor e conta crases e interpolações; aqui a concatenação é de propósito (sem crase nenhuma, nem neste comentário).
 export const gameTwoDRuntimeSource = buildProjectRunContextRuntime() + '\n' + gameTwoDEngineSource
