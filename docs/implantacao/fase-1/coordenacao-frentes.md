@@ -2231,3 +2231,15 @@ Nova atualização incorporada por fast-forward `5839b972d`: boas-vindas Famíli
 pais e reserva da frente Jornada/Escola. Foi preservada; somente o arquivo de coordenação
 coincidia com a nota local, reaplicada depois do avanço. Esta correção não implementa a Jornada
 única nem altera login, currículo, licenças, ordinais ou os módulos reservados à frente Escola.
+
+### Conferência da coordenação — boas-vindas e troca de conta (04/12/2026)
+
+A coordenação assumiu o ajuste da entrega Família 1.8a: `familia/src/server/welcome.ts`,
+`app/boas-vindas/{page,welcome-client}.tsx` e suas provas `tests/welcome*`/fixture. Dois REDs
+demonstraram que uma aba antiga podia escrever seu nome na conta de quem entrou depois.
+O formulário passa a conta original em `x-sz-viewer`, e o BFF recusa 409 antes das duas escritas
+se a conta atual for outra ou a prova faltar. Regra alinhada à edição de perfil adulto existente.
+
+O arquivo BFF passou completo (8 testes/39 verificações). A prova de navegador verifica o
+cabeçalho da tela real no GitHub, com transporte controlado; não declarar integração Auth real
+por esses testes. Não altera Auth, identidade escolar, currículo nem as reservas da Jornada.
