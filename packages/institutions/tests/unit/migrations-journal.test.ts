@@ -50,5 +50,9 @@ describe('journal de migrations', () => {
     // A chave estrangeira de `enrollments.code_id` sai na 0014, antes de a 0015 apagar a tabela
     // (o `DROP TABLE ... CASCADE` levaria a chave junto e o `DROP CONSTRAINT` gerado falharia).
     expect(at('0015_e1_sem_tabela_de_codigos')).toBe(at('0014_e1_sem_codigo_cortesia_e_plano') + 1)
+    // A 0016 cancela as inscrições que esperavam o pagamento ou a criança (não há mais confirmação).
+    expect(at('0016_e1_cancelar_inscricoes_pendentes')).toBe(
+      at('0015_e1_sem_tabela_de_codigos') + 1,
+    )
   })
 })

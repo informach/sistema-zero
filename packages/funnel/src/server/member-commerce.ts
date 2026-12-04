@@ -61,6 +61,10 @@ export function codePlanOriginGuard(input: {
       403,
       'INSTITUTION_ENROLLMENT_CLOSED',
     )
+  // E1 (Sistema Zero Escola): fora da tela Planos o plano pelo código não é vendido. Na tela Planos,
+  // quem já tem o plano renova e a troca já guardada conclui; compra nova é recusada pela
+  // elegibilidade, que sem a inscrição pelo código é sempre "não" (`familyPlanGuards`). Por isso o
+  // `codePlanEligibility` não pode ser ligado em produção.
   if (isCodePlanOffer(input.offer) && input.origin.kind !== 'family-plan')
     return jsonError(
       CODE_PLAN_COMMERCE_MESSAGES.CODE_PLAN_REQUIRES_INSTITUTION,

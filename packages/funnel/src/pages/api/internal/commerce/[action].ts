@@ -1,4 +1,9 @@
+import { CODE_PLAN_PRODUCT_SKU } from '@sistemazero/core/family-tier'
 import type { APIRoute } from 'astro'
+import {
+  CODE_PLAN_TERMS_PATH,
+  CODE_PLAN_TERMS_VERSION,
+} from '../../../../content/termos-plano-codigo'
 import { getDb } from '../../../../db/client'
 import { FUNNEL_KEYS, getFunnelByKey } from '../../../../funnels/registry'
 import { getDeps } from '../../../../server/deps'
@@ -29,10 +34,16 @@ export const POST: APIRoute = ({ request, params }) => {
       return f ? ((await primaryOfferSlug(gateway, f.productSku, { log })) ?? undefined) : undefined
     },
     // O Termo é o da página do PRODUTO da oferta. O do perfil extra (lote 15) mora em
-    // `/termos/perfil-extra`. (E1: o termo do plano pelo código saiu com a inscrição pelo código.)
+    // `/termos/perfil-extra`. O do plano pelo código continua publicado (E1): quem tem o plano e a
+    // troca já agendada para ele seguem com o termo que aceitaram.
     termsForOffer: (offer, audience) => {
       const extraProfile = extraProfileTermsFor(offer, audience, publicUrl)
       if (extraProfile) return extraProfile
+      if (audience === 'kids' && offer.product.sku === CODE_PLAN_PRODUCT_SKU)
+        return {
+          url: new URL(CODE_PLAN_TERMS_PATH, publicUrl).href,
+          version: CODE_PLAN_TERMS_VERSION,
+        }
       const key = FUNNEL_KEYS.find((k) => getFunnelByKey(k)?.productSku === offer.product.sku)
       const funnel = key ? getFunnelByKey(key) : null
       if (!funnel || (funnel.audience === 'kids' ? 'kids' : 'adult') !== audience) return null

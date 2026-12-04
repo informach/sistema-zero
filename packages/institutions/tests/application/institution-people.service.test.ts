@@ -293,7 +293,7 @@ describe('convidar', () => {
     expect(ok.person.role).toBe('professor')
   })
 
-  test('E1: o convite antigo de profissional não é reenviado nem aceito; a página diz unavailable', async () => {
+  test('E1: o convite antigo de profissional não é reenviado nem aceito; a página diz que não vale mais', async () => {
     const { service, store, gateway, clinica, escola } = await montar()
     const antigo = await store.tenant(clinica).createInvitation({
       email: PAULA.email,
@@ -302,7 +302,7 @@ describe('convidar', () => {
       invitedBy: ACTOR.id,
       expiresAt: new Date('2026-12-10T12:00:00Z'),
     })
-    expect((await service.publicView(TOKEN_ANTIGO)).state).toBe('unavailable')
+    expect((await service.publicView(TOKEN_ANTIGO)).state).toBe('ended')
     const reenvio = await falha(() => service.resend(clinica, antigo.id, ACTOR))
     expect(reenvio).toBeInstanceOf(InvitationUnavailableError)
     expect(await falha(() => service.accept(TOKEN_ANTIGO, PAULA))).toBeInstanceOf(
@@ -318,7 +318,7 @@ describe('convidar', () => {
       invitedBy: ACTOR.id,
       expiresAt: new Date('2026-12-10T12:00:00Z'),
     })
-    expect((await service.publicView(TOKEN_ANTIGO_ESCOLA)).state).toBe('unavailable')
+    expect((await service.publicView(TOKEN_ANTIGO_ESCOLA)).state).toBe('ended')
     expect(await falha(() => service.resend(escola, naEscola.id, ACTOR))).toBeInstanceOf(
       InvitationUnavailableError,
     )

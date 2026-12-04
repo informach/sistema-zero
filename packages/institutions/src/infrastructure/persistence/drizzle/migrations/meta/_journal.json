@@ -113,6 +113,13 @@
       "when": 1796415817601,
       "tag": "0015_e1_sem_tabela_de_codigos",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796420211318,
+      "tag": "0016_e1_cancelar_inscricoes_pendentes",
+      "breakpoints": true
     }
   ]
 }

@@ -791,3 +791,26 @@ O `packages/institutions` passa a ser só das escolas. O nome técnico continua 
     ficam como estão até a etapa F;
   - o `typecheck` dos pacotes e as suítes inteiras não rodaram aqui. Ficam com o CI;
   - o `packages/core/CLAUDE.md` ainda descreve o `area.ts` como histórico do lote 19.
+
+**Revisão da E1 (correções e decisões):**
+
+- Migration 0016 (custom): as inscrições que esperavam o pagamento ou a criança viram canceladas
+  pela equipe. Sem a inscrição pelo código, elas não tinham mais como ser confirmadas e ficariam
+  abertas para sempre. Quem pagou continua com o plano.
+- A troca para o plano pelo código já guardada na tela Planos antes da E1 conclui sem conferir de
+  novo a elegibilidade: a família agendou com a de então, e a renovação antiga já foi cancelada.
+  Compra nova do plano pelo código continua recusada pela elegibilidade, que sem a inscrição pelo
+  código é sempre "não". Por isso o `codePlanEligibility` não pode ser ligado em produção.
+- O termo do plano pelo código (`/termos/plano-pelo-codigo`) volta a ser publicado. Quem tem o plano
+  e a troca guardada seguem com o termo que aceitaram.
+- O convite antigo de clínica, parceira ou profissional aparece como "não vale mais" (`ended`), e
+  não como instituição pausada.
+- **Deploy da E1 na staging (decisão consciente):** a 0014 e a 0015 apagam as tabelas de código,
+  cortesia e plano no mesmo deploy que tira o código que as lia. Durante o preDeploy, a versão
+  anterior ainda no ar erra nas rotas de inscrição e no ciclo da cortesia, e a volta para uma
+  imagem anterior à E1 não sobe mais. Aceito porque o serviço só existe na staging, com dados de
+  teste, e o plano manda remover essas tabelas. Na produção, o serviço sobe já com todas as
+  migrations.
+- Ficam sem chamador, até a E3: `endByInstitution` (a escola vai encerrar a matrícula pela turma). O
+  `listCodePlanPayerAccounts` do Members fica porque o teste de bolsas (outra frente) o usa.
+

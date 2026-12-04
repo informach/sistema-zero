@@ -937,13 +937,9 @@ async function scheduledPurchaseGuard(
         { reason: 'not-yet', availableOn: row.availableOn },
       ),
     }
-  if (row.toSku === CODE_PLAN_PRODUCT_SKU && facts.eligibility.codePlan !== 'yes')
-    return {
-      refused:
-        facts.eligibility.codePlan === 'no'
-          ? planError('CODE_PLAN_NOT_ELIGIBLE', 409, PLAN_CHANGE_MESSAGES.CODE_PLAN_NOT_ELIGIBLE)
-          : unavailable('INSTITUTIONS_UNAVAILABLE'),
-    }
+  // E1: a troca para o plano pelo código guardada antes da E1 conclui sem conferir de novo a
+  // elegibilidade (a inscrição pelo código não existe mais; a família agendou com a de então e a
+  // renovação antiga já foi cancelada). Troca nova para ele é recusada na origem.
   const current = facts.current
   if (current.state === 'unknown')
     return { refused: unavailable(facts.unavailable ?? 'CATALOG_UNAVAILABLE') }

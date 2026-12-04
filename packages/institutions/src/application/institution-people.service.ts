@@ -321,7 +321,8 @@ export class InstitutionPeopleService {
       institutionKind: found.institution.kind,
       role: found.invitation.role,
       emailHint: emailHint(found.invitation),
-      state: !school && (state === 'valid' || state === 'expired') ? 'unavailable' : state,
+      // `unavailable` diz que a instituição está pausada; aqui o convite simplesmente não vale mais.
+      state: !school && (state === 'valid' || state === 'expired') ? 'ended' : state,
     }
   }
 
