@@ -201,3 +201,68 @@ test('reset fecha a geração anterior, recusa nova observação antiga e preser
     rpc.close()
   }
 })
+
+test('saída e intenções antigas são recusadas dentro do Worker após trocar a participação', async () => {
+  const rpc = workerRpc()
+  try {
+    await rpc.ok({ method: 'open', config: await roomConfig(SCENARIOS.cooperation2d.rules) })
+    await rpc.ok({ method: 'join', slot: 1 })
+    await rpc.ok({ method: 'join', slot: 2 })
+    const original = await rpc.ok({ method: 'start' })
+    const retired = {
+      generation: original.snapshot!.stats.generation,
+      seatEpoch: original.snapshot!.views[1]!.seatEpoch,
+    }
+    await rpc.ok({ method: 'reset' })
+    const started = await rpc.ok({ method: 'start' })
+    const current = {
+      generation: started.snapshot!.stats.generation,
+      seatEpoch: started.snapshot!.views[1]!.seatEpoch,
+    }
+    const extra = { ...current, extra: true }
+    for (const participation of [
+      retired,
+      { ...current, seatEpoch: current.seatEpoch + 1 },
+      extra,
+    ]) {
+      for (const body of [
+        { method: 'leave' as const, slot: 1, participation },
+        {
+          method: 'input' as const,
+          slot: 1,
+          participation,
+          input: { action: 'move', values: [1, 0] },
+        },
+        {
+          method: 'action' as const,
+          slot: 1,
+          participation,
+          request: { action: 'collect', values: [20, 0, 1, 0] },
+        },
+      ]) {
+        const refused = await rpc.send(body)
+        expect(refused.ok).toBe(false)
+        if (refused.ok) throw new Error('A participação antiga ainda envia comandos')
+        expect(refused.error.code).toBe('STALE_VIEW')
+        expect(refused.snapshot!.stats.players).toContain(1)
+      }
+    }
+    await rpc.ok({
+      method: 'input',
+      slot: 1,
+      participation: current,
+      input: { action: 'move', values: [0, 0] },
+    })
+    await rpc.ok({
+      method: 'action',
+      slot: 1,
+      participation: current,
+      request: { action: 'collect', values: [20, 0, 1, 0] },
+    })
+    const left = await rpc.ok({ method: 'leave', slot: 1, participation: current })
+    expect(left.snapshot!.stats.players).not.toContain(1)
+    expect(left.snapshot!.stats.players).toContain(2)
+  } finally {
+    rpc.close()
+  }
+}, 30000)
