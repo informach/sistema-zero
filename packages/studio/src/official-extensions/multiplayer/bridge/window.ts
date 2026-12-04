@@ -12,9 +12,11 @@ import {
   type BridgeHostSink,
   BridgeProtocolError,
   captureBridgeContext,
+  captureNativeBridgePortFactory,
   createHostBridge,
   createSandboxBridge,
   type HostBridge,
+  observeBridgePromise,
   type SandboxBridge,
 } from '@sistemazero/multiplayer-client/bridge'
 
@@ -292,9 +294,16 @@ export async function receiveMultiplayerFrame(options: {
   const parent = scope.parent
   if (scope !== window || parent === scope || signal.aborted) throw new BridgeProtocolError()
   const sendWindow = parent.postMessage.bind(parent)
-  const NativeMessagePort = MessagePort
+  const nativePortPrototype = MessagePort.prototype
+  const capturePort = captureNativeBridgePortFactory(nativePortPrototype)
   const stopPropagation = Event.prototype.stopImmediatePropagation
   const apply = Reflect.apply
+  const getPrototypeOf = Object.getPrototypeOf
+  const readSource = Object.getOwnPropertyDescriptor(MessageEvent.prototype, 'source')?.get
+  const readOrigin = Object.getOwnPropertyDescriptor(MessageEvent.prototype, 'origin')?.get
+  const readData = Object.getOwnPropertyDescriptor(MessageEvent.prototype, 'data')?.get
+  const readPorts = Object.getOwnPropertyDescriptor(MessageEvent.prototype, 'ports')?.get
+  if (!readSource || !readOrigin || !readData || !readPorts) throw new BridgeProtocolError()
   const controller = new AbortController()
   let sandbox: SandboxBridge | undefined
   let offered = false
@@ -325,14 +334,13 @@ export async function receiveMultiplayerFrame(options: {
     fail()
   }
   function receive(event: MessageEvent<unknown>) {
-    if (
-      !event.isTrusted ||
-      event.source !== parent ||
-      event.origin !== origin ||
-      controller.signal.aborted
-    )
-      return
-    if (!offered && matches(event.data, 'hello', context.nonce) && event.ports.length === 0) {
+    if (!event.isTrusted || controller.signal.aborted) return
+    // Native getters are captured before author code. Reading event.source/data/ports through
+    // an author-modified MessageEvent prototype would hand it the real transfer event.
+    if (apply(readSource, event, []) !== parent || apply(readOrigin, event, []) !== origin) return
+    const data: unknown = apply(readData, event, [])
+    const ports: readonly MessagePort[] = apply(readPorts, event, [])
+    if (!offered && matches(data, 'hello', context.nonce) && ports.length === 0) {
       apply(stopPropagation, event, [])
       try {
         sendWindow(envelope('ready', context.nonce), origin)
@@ -341,15 +349,22 @@ export async function receiveMultiplayerFrame(options: {
       }
       return
     }
-    if (!offered && matches(event.data, 'offer', context.nonce) && event.ports.length === 1) {
+    if (!offered && matches(data, 'offer', context.nonce) && ports.length === 1) {
       apply(stopPropagation, event, [])
-      const port = event.ports[0]
-      if (!(port instanceof NativeMessagePort)) {
+      const port = ports[0]
+      // Do not invoke a mutable constructor's Symbol.hasInstance with the physical port.
+      if (!port || getPrototypeOf(port) !== nativePortPrototype) {
         fail()
         return
       }
       offered = true
-      void createSandboxBridge({ port, context, rules, signal: controller.signal }).then(
+      void observeBridgePromise(
+        createSandboxBridge({
+          port: capturePort(port),
+          context,
+          rules,
+          signal: controller.signal,
+        }),
         (bridge) => {
           if (controller.signal.aborted) {
             bridge.dispose()
@@ -361,7 +376,7 @@ export async function receiveMultiplayerFrame(options: {
             settled = true
             if (deadline !== undefined) clearTimeout(deadline)
             scope.removeEventListener('message', receive, true)
-            void bridge.closed.then(detach)
+            void observeBridgePromise(bridge.closed, detach)
             resolveReady(bridge)
           } catch {
             fail()
