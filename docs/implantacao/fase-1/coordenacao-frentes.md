@@ -2616,3 +2616,21 @@ FAM27 paginação de autoria (Core/Members/Admin/Gateway, sem DDL prevista). Roo
 da saída anual recebida no remoto0a00874a5, Funnel0036, sem editar os arquivos reservados dessas
 frentes. Payments0040/0041 e Funnel0035 da revisão já estão integradas. CI saudável d6b622c21
 permanece executando; não cancelar para adiantar pushes. Não publicar contratos locais da Jornada.
+
+## 04/12 — revisão: acervo, retorno e saídas anuais
+
+Integrações da coordenação: FAM24(ab590661a+7278229), FAM27(cf82a358e+fe0a06c32),
+FAM37(d3bf6c580). Contratos/BFF/UI e PG repetidos; detalhes no relatório. Remotosf084282a2 e
+b057e4c61 (valor recorrente/extra por ciclo) preservados no merge5e18e8368. FAM39 corrige sua
+corrida de payload; FAM40 é da coordenação (execução única do PUT, sem retry financeiro incerto).
+
+Reservas das frentes na revisão: identidade33–35/36B com Funnel0037(aceite e primeira tentativa),
+bônus/refund38 com Payments0042 e Referrals0017/0018, indicadores41 em repositórios de leitura
+Payments sem DDL. Contratos de fontes/GUI privadas sem novas variáveis. A divisão permanece por
+arquivos e manifests; não misturar migrações nem branch local da Jornada. A lista de achados
+não representa aceite da oferta inteira ou de produção. Fiscal, domínio e aceites humanos mantêm
+gates próprios explícitos. Não houve alteração em produção, cobrança/estorno ou mensagem real.
+
+CI d6b622c21 falhou no antigo contador de exemplos do Studio; Hub26972f413 apontou recibo e
+JSON unknown de fixtures. Corrigidos em1dc8e8643 com provas17/235 e20/104, respectivamente;
+Mural V2 e fonte de retorno entraram explicitamente nas listas CI, sem declarar verde por skip.

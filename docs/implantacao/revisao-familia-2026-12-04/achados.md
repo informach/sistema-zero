@@ -410,6 +410,11 @@ sem informar continuação. Correção em andamento: páginas limitadas, cursor 
 pontual, preservando os gates de autoria, materiais privados e publicação. Aumentar o limite ou
 carregar tudo não resolve a causa. Design e reserva de arquivos registrados pela coordenação.
 
+FAM27 integrada79340e18c→cf82a358e e browser600e60176→fe0a06c32. Repetição da coordenação:
+PG6/176, UI/BFF14/108 e contratos5/139 verdes. Navegação até201 nas três listas e salvamento
+com versão/SHA estão no roteiro de navegador preparado; execução real depende do CI e não foi
+alegada localmente. Não houve DDL, fetch-all, novo direito, alteração de arquivo privado ou curso.
+
 ## FAM-28 — consumidor financeiro não é o nome do cliente da borda
 
 RED de serviço e da composição Gateway real→Payments por TCP: a reserva e o início do crédito
@@ -514,3 +519,16 @@ chamada do primeiro executor ainda estava pendente. Uma alteração seguinte pod
 o valor com essa chamada antiga. Correção em desenho: execução durável única por intenção,
 sem repetir PUT incerto, SDK sem retry automático nesse caminho, confirmação só após retorno
 positivo e leitura do valor, mantendo revisão quando não há prova. Não declarar40 concluída.
+
+## FAM-37 — aviso anual precisa respeitar encerramento efetivo
+
+A entrega de saída anual não atualiza o período histórico de fulfillment. A fila de avisos
+continuava tratando esse período como vigente;200 encerradas ainda podiam esconder a vigente201.
+Também faltava rechecagem depois de obter contatos. RED PG0/3 confirmado pela frente. Integração
+612d70e79→d3bf6c580 filtra antes do LIMIT e consulta o claim original antes de enviar, sem renovar
+lease. Extra encerrada isoladamente e `not_active` não cortam o aviso da base; fonte/corte
+precisam corresponder. Erro SQL não confirma envio. A coordenação repetiu27 testes/129 checks
+nos dois arquivos, sem falhas; contatos/Messaging são dublês, não houve SMTP ou provedor real.
+
+Prova adicional da integração financeira: PostgreSQL Payments8/28 verde para funding e novo
+valor recorrente recebido. Esse resultado não aprova a concorrência40 ainda em correção.

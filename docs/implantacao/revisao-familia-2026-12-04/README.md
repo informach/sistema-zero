@@ -36,7 +36,7 @@ registrados e conferidos antes da integração final.
 | D06 | Oficinas e serviços por vaga separados | 17–18, 46 | Separação comercial preservada; oficinas completas não recebem aceite nesta revisão |
 | D07 | Avulsos preservados e compra redundante bloqueada | 19, 42–45 | Avulso preservado; duplicidade e crédito corrigidos, migração produtiva ainda pendente |
 | D08 | Bibliotecas: construção significativa, níveis, variantes e mediação | 35–39 | Player/editorial parciais; fontes e segurança corrigidas, variantes não suportadas sem aceite |
-| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | FAM-18 em qualificação; experiência parental de guias/demonstração ainda incompleta |
+| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | FAM-18 qualificada e FAM-27 Admin paginado; experiência parental de guias/demonstração ainda incompleta |
 | D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Autoridade atual e guardas qualificadas; gestão financeira pelo segundo adulto ainda parcial |
 | D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | FAM-01/02 corrigidas; nomes privados e moderação qualificados |
 | D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | FAM-05 corrigida; fonte Auth/Hub reais e recusa de prazo qualificados |
@@ -48,7 +48,7 @@ registrados e conferidos antes da integração final.
 | D18 | Capacidade factual, horas, filas, cobertura e reforço | 54–56, 67 | Revisão Admin referenciada; capacidade observada não equivale a aceite da equipe |
 | D19 | Autoria, revisão e continuidade da equipe | 54–56 | Autoria e revisão conferidas no Admin; acordos de equipe/conteúdo fora do aceite de código |
 | D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Correções FAM-11/12/13/15/16/19/21/22/25 qualificadas; recorrência zero parcial |
-| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/âncora corrigidos; retorno FAM-24 aberto e devolução por componente parcial |
+| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/âncora/retorno FAM-24 corrigidos; saída anual sob revisão33–40/41 |
 | D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | FAM-03/04/17 corrigidas; início atômico e30/90 por fonte qualificados |
 | D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola não iniciada |
 | D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Avulsos e filtros conferidos na revisão Admin; migração real ainda não executada |
@@ -79,6 +79,6 @@ de identidade pública que ainda esperava o nome privado. Ajustado para o contra
 (sem fonte Auth, `nickname: null`), com regressão própria verde. Deploy não foi aprovado por esse run.
 
 A matriz descreve o trecho efetivamente recebido e seus limites; não é aceite integral da oferta.
-Abertura da comunidade exige aceite das regras na primeira participação (FAM-26). Conteúdo
+Aceite das regras na primeira participação implementado e qualificado (FAM-26); navegador no CI. Conteúdo
 vendável, integrações de fornecedores, dispositivos físicos, domínio e revisões humanas mantêm
 gates próprios. Os achados corrigidos e os ainda abertos estão no relatório adjacente.
