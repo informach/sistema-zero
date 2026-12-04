@@ -3262,8 +3262,8 @@ materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
    descomprimir pglz e decodificar o jsonb binário num Postgres LOCAL via `create cast (bytea as jsonb)
    without function` — recuperou 5 dos 11 projetos deletados que ainda tinham storage (o toast dos
    outros já tinha sido reciclado pelo autovacuum de 29/07); (4) **`bun run submissions:restore
-   --manifest <json> [--confirm]`** (`studio-submission-restore.ts`): `INSERT … ON CONFLICT (user_id,
-   block_id) DO NOTHING` — nunca sobrescreve linha viva, lê `lesson_id/course_id` do BLOCO, herda
+   --manifest <json> [--confirm]`** (`studio-submission-restore.ts`): `INSERT … ON CONFLICT DO NOTHING`
+   (sem alvo desde a J2b-1: cobre a chave antiga e a com o tipo do sujeito) — nunca sobrescreve linha viva, lê `lesson_id/course_id` do BLOCO, herda
    `account_id`, dry-run por padrão; provado em `tests/db/studio-submission-restore.test.ts`. Decisão
    da usuária para aula intermediária sem cópia exata: restaurar com a versão MAIS RECENTE do jogo
    (Mural/aula seguinte). Depois: `reset (autovacuum_enabled, toast.autovacuum_enabled)` + `drop

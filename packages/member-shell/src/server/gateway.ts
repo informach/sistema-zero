@@ -1,5 +1,5 @@
 import 'server-only'
-import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import { canonicalHmacMessage, type RegularSessionApp, signHmac } from '@sistemazero/core/security'
 import { headers } from 'next/headers'
 import { getEnv } from '../lib/env'
 import type { ImpersonationMode } from '../lib/types'
@@ -155,7 +155,20 @@ export async function publicAuthPost<T>(path: string, body: unknown): Promise<Ga
  * Módulo de chamadas ao gateway parametrizado pelo módulo de SESSÃO do app (os
  * cookies de onde sai o Bearer e onde a rotação regrava os tokens).
  */
-export function createGatewayModule(session: SessionModule) {
+/**
+ * Jornada única (J4b): o app que o BFF declara no login da sessão REGULAR. Ausente = Família (o
+ * padrão do Auth). O Escola manda `escola`, e o Auth só abre a sessão com vínculo de equipe ativo.
+ * Vem da config estática do app, nunca do navegador.
+ */
+export interface GatewayModuleOptions {
+  app?: RegularSessionApp
+}
+
+export function createGatewayModule(session: SessionModule, options: GatewayModuleOptions = {}) {
+  // O Kids abre a sessão do responsável pelo `platform`; o app da sessão regular só vale fora dele.
+  const loginContext = (): Record<string, string> =>
+    session.audience === 'kids' ? { platform: 'kids' } : options.app ? { app: options.app } : {}
+
   async function authenticatedFetch(
     path: string,
     opts: CallOpts,
@@ -406,11 +419,7 @@ export function createGatewayModule(session: SessionModule) {
     email: string,
     password: string,
   ): Promise<GatewayResponse<{ user?: { role: string }; tokens?: AuthTokens; error?: unknown }>> {
-    return publicAuthPost('/auth/login', {
-      email,
-      password,
-      ...(session.audience === 'kids' ? { platform: 'kids' } : {}),
-    })
+    return publicAuthPost('/auth/login', { email, password, ...loginContext() })
   }
 
   /** Login por OTP (rota pública do gateway → auth). Verifica o código e devolve tokens. */
@@ -418,11 +427,7 @@ export function createGatewayModule(session: SessionModule) {
     email: string,
     code: string,
   ): Promise<GatewayResponse<{ user?: { role: string }; tokens?: AuthTokens; error?: unknown }>> {
-    return publicAuthPost('/auth/otp/verify', {
-      email,
-      code,
-      ...(session.audience === 'kids' ? { platform: 'kids' } : {}),
-    })
+    return publicAuthPost('/auth/otp/verify', { email, code, ...loginContext() })
   }
 
   /**

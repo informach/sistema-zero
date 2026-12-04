@@ -7,7 +7,9 @@ import {
   KIDS_IDENTITY_HEADERS,
   REGULAR_SESSION_AUTH_TIME_HEADER,
   REGULAR_SESSION_HEADER,
+  SESSION_APP_HEADER,
   SESSION_EXPIRATION_HEADER,
+  type SessionApp,
 } from '@sistemazero/core/security'
 
 /**
@@ -109,6 +111,9 @@ export const IDENTITY_HEADERS = {
   // (`id:tipo:papel[:ano]` separados por vírgula). Presente só quando há algum, também no
   // aluno do Kids. De IDENTIDADE: o que o navegador mandar é removido antes da injeção.
   institutions: INSTITUTION_LINKS_HEADER,
+  // App da sessão (claim `app`, Jornada única J4b): kids, familia ou escola. O Members decide
+  // por ele onde vale um curso específico. De IDENTIDADE: o que o navegador mandar é removido.
+  app: SESSION_APP_HEADER,
 } as const
 
 const IDENTITY_HEADER_NAMES = Object.values(IDENTITY_HEADERS)
@@ -135,6 +140,7 @@ export interface IdentityHeaderInput {
   kidsAuthTime?: number
   kidsSessionId?: string
   institutions?: readonly InstitutionLinkClaim[]
+  app?: SessionApp
 }
 
 /** Remove quaisquer headers de identidade da entrada (anti-spoof do cliente). */
@@ -224,6 +230,7 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).
   const institutions = formatInstitutionLinksHeader(user.institutions ?? [])
   if (institutions) headers.set(IDENTITY_HEADERS.institutions, institutions)
+  if (user.app) headers.set(IDENTITY_HEADERS.app, user.app)
 }
 
 /**

@@ -82,6 +82,7 @@ export function authRoutes(deps: AuthRoutesDeps) {
       async ({ body, request, server, headers }) => {
         return deps.login.execute({
           platform: body.platform,
+          app: body.app,
           email: body.email,
           password: body.password,
           userAgent: headers['user-agent'] ?? null,
@@ -149,6 +150,7 @@ export function authRoutes(deps: AuthRoutesDeps) {
         // Login por código → mesmo retorno do `/auth/login` (`{ user, tokens }`).
         return deps.verifyOtp.execute({
           platform: body.platform,
+          app: body.app,
           email: body.email,
           code: body.code,
           userAgent: headers['user-agent'] ?? null,

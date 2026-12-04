@@ -698,6 +698,9 @@ export const lessonNavigation = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_navigation_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_navigation_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -824,6 +827,14 @@ export const lessonSectionProgress = members.table(
     objectiveResults: jsonb('objective_results').$type<ProjectObjectiveResult[]>(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_section_progress_subject_key_uq').on(
+      t.subjectKind,
+      t.userId,
+      t.lessonId,
+      t.sectionId,
+    ),
     check(
       'lesson_section_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -856,6 +867,9 @@ export const lessonBlockProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_block_progress_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'lesson_block_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -961,6 +975,9 @@ export const lessonCompletions = members.table(
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_completions_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_completions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1027,6 +1044,9 @@ export const lessonProgress = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_progress_subject_key_uq').on(t.subjectKind, t.userId, t.lessonId),
     check(
       'lesson_progress_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1109,6 +1129,9 @@ export const studioSubmissions = members.table(
     reviewedBy: uuid('reviewed_by'),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('studio_submissions_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'studio_submissions_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1180,6 +1203,9 @@ export const studioLessonBindings = members.table(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('studio_lesson_bindings_subject_key_uq').on(t.subjectKind, t.userId, t.blockId),
     check(
       'studio_lesson_bindings_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,
@@ -1211,6 +1237,9 @@ export const courseRatings = members.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('course_ratings_subject_key_uq').on(t.subjectKind, t.userId, t.courseId),
     uniqueIndex('course_ratings_user_course_uq').on(t.userId, t.courseId),
     check(
       'course_ratings_subject_kind_check',
@@ -7129,6 +7158,14 @@ export const lessonMaterialDownloads = members.table(
     downloads: integer('downloads').notNull().default(1),
   },
   (t) => [
+    // Jornada única (J2b-1): a chave com o tipo do sujeito, ao lado da antiga até o J2b-2. O
+    // `ON CONFLICT` já mira nesta.
+    uniqueIndex('lesson_material_downloads_subject_key_uq').on(
+      t.subjectKind,
+      t.userId,
+      t.lessonId,
+      t.attachmentId,
+    ),
     check(
       'lesson_material_downloads_subject_kind_check',
       sql`${t.subjectKind} in ('learner_profile', 'adult_account')`,

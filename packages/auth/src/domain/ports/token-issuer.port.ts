@@ -1,5 +1,5 @@
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
-import type { DesktopSessionClaim, KidsSessionClaim } from '@sistemazero/core/security'
+import type { DesktopSessionClaim, KidsSessionClaim, SessionApp } from '@sistemazero/core/security'
 import type { ImpersonationMode } from '../impersonation/impersonation-mode'
 import type { UserAggregate } from '../user/user.aggregate'
 
@@ -62,6 +62,11 @@ export interface AccessTokenClaims {
    * sessão: o perfil na sessão de perfil (aluno), senão a conta. Ausente = nenhum. No máximo 10.
    */
   inst?: InstitutionLinkClaim[]
+  /**
+   * Jornada única (J4b): o app em que a sessão foi aberta (`@sistemazero/core/security`,
+   * `session-app.ts`). Ausente em token antigo: o gateway deduz pelo contexto.
+   */
+  app?: SessionApp
 }
 
 /** Contexto opcional do access token: impersonação (`act`) e/ou sessão de perfil. */
@@ -82,6 +87,8 @@ export interface IssueAccessTokenOptions {
   }
   /** Vínculos com instituições: viram a claim `inst` só quando há algum (no máximo 10). */
   institutions?: readonly InstitutionLinkClaim[]
+  /** App da sessão (J4b): `kids` só com o contexto Kids ou de perfil; nunca no desktop. */
+  app?: SessionApp
 }
 
 /** Conjunto de chaves públicas (JWKS) para verificação externa (RS256). Vazio em HS256. */

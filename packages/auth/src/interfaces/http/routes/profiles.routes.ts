@@ -10,6 +10,7 @@ import type { ListSiblingsService } from '../../../application/profiles/list-sib
 import type { SelectProfileService } from '../../../application/profiles/select-profile.service'
 import type { UpdateProfileDetailsService } from '../../../application/profiles/update-profile.service'
 import { VOICE_INPUT_PARENT_ONLY_MESSAGE } from '../../../application/profiles/voice-input.policy'
+import { SchoolSessionProfileError } from '../../../domain/session/session-app.errors'
 import {
   type AuthContext,
   isPrivilegedRole,
@@ -220,6 +221,9 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
         '/profiles/:id/select',
         async ({ headers, params, body, request, server }) => {
           const accountUserId = accountContext(headers)
+          // Jornada única (J4b): a sessão do Escola não entra no perfil de uma criança (sair do
+          // perfil abriria uma sessão do Família no lugar). O app vem do gateway (`x-auth-app`).
+          if (headers['x-auth-app'] === 'escola') throw new SchoolSessionProfileError()
           return deps.selectProfile.execute({
             accountUserId,
             profileId: params.id,

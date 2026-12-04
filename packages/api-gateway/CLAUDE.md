@@ -348,6 +348,19 @@ As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) entr
 no módulo opcional das instituições, com o consumidor `institutions` (seção acima). Teste:
 `tests/unit/institution-links-header.test.ts`.
 
+## App da sessão no cabeçalho (04/12/2026, Jornada única J4b)
+
+Cabeçalho de identidade `x-auth-app` (`IDENTITY_HEADERS.app`, nome `SESSION_APP_HEADER` do core):
+`kids`, `familia` ou `escola`. O que o navegador mandar é removido (também em `passthrough`) e
+redigido no log. O `claims-user-resolver` usa o `resolveSessionApp` do core: o contexto verificado
+manda sobre a claim `app` (sessão Kids e de perfil são `kids`; só a regular é `familia` ou
+`escola`), token antigo sem a claim vale `familia` e o desktop de marketing não leva o cabeçalho
+(a sessão do navegador de marketing vale `familia`). O app nunca concede nada sozinho: só restringe
+onde vale um curso específico, e o do Escola ainda exige o vínculo de equipe do
+`x-auth-institutions`.
+O Members usa o app para decidir onde vale um curso específico (J4c). Prova:
+`tests/unit/session-app-header.test.ts`.
+
 ## Instituições (28/11/2026, Famílias e Escolas)
 
 `src/infrastructure/config/institutions-routes.ts` (`institutionsGatewayFromEnv`) só entra na config

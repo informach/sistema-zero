@@ -142,13 +142,38 @@ gravações de aula da versão anterior até o container novo subir.
 - Prova: `members/tests/db/lesson-fact-subject-kind.test.ts`. Cobre a gravação e a leitura pelo
   tipo, o gatilho da versão anterior, o preenchimento com recibo e o CHECK.
 
-**J2b (contrato), entrega seguinte:**
+**J2b-1 (feito): as chaves novas ao lado das antigas.**
+
+Uma troca de chave só é compatível com a versão em execução em dois passos. A versão do J2 mira
+as chaves antigas no `ON CONFLICT`; se o contrato as tirasse no mesmo deploy, as gravações dela
+dariam erro até o container novo subir.
+
+- Migrations:
+  - 0252 (custom): `lock_timeout` de 5 s. Com fila na frente, o preDeploy desiste e a versão
+    anterior segue servindo;
+  - 0253: índices únicos `(subject_kind, user_id, ...)` em navegação, partes, blocos, conclusões,
+    posição do vídeo, entregas, downloads de material, opinião antiga e vínculo do projeto. As
+    chaves antigas continuam valendo, então os dados de hoje já cabem nas novas.
+- Cada índice trava a escrita da tabela até o commit do deploy. A promoção deve ser fora do
+  horário de aula, com a contagem das tabelas conferida antes, como na expansão.
+- Os `ON CONFLICT DO UPDATE` dessas tabelas passam a mirar as chaves novas, dentro de
+  `upsertLessonFact`. Cada gravação roda num ponto de salvamento. Se esbarrar na chave antiga,
+  ela grava de novo uma vez: na corrida de duas primeiras gravações, a linha já existe nas duas
+  chaves. Se esbarrar de novo, a linha do mesmo UUID e da mesma aula tem o outro tipo de sujeito;
+  a versão do J2 juntava as duas, e agora a gravação é recusada como conflito (409), sem misturar
+  os sujeitos. O auxiliar sai no J2b-2.
+- Os `ON CONFLICT DO NOTHING` (conclusão da aula e restauração de entregas) ficam sem alvo e
+  cobrem as duas chaves. Isso continua valendo no J2b-2.
+- Prova: os testes de fatos por tipo, entregas, opinião, restauração e migrations, com as tabelas
+  montadas pelos arquivos das migrations (`studio-migration-tables.ts` inclui a 0253).
+
+**J2b-2, depois de a J2b-1 estar rodando na staging (e, na produção, num deploy próprio):**
 
 Só pode ir para a produção depois que a produção estiver rodando o código desta expansão. A
 coordenação decide quando promover.
 
 - `subject_kind` obrigatório. Saem as chaves antigas e o gatilho. As PKs e UNIQUEs passam a ter o
-  tipo, e o `ON CONFLICT` passa a mirá-las na mesma entrega. `learning_lesson_subjects` fica com
+  tipo (o `ON CONFLICT` já mira as chaves novas desde a J2b-1). `learning_lesson_subjects` fica com
   PK `(subject_kind, subject_id, lesson_id)`.
 - `xp_events` e `teacher_threads` passam a incluir o público no UNIQUE. A busca e o lock de
   recados passam a usar o público. Sai a recusa `reward_namespace_conflict`.
@@ -259,3 +284,43 @@ rodando na produção.
   - o curso promovido da staging chega específico na produção e vira da Jornada na primeira
     publicação da Jornada lá, ou pelo seed.
 - Prova: `members/tests/db/course-distribution.test.ts`.
+
+**J4b (feito): o app atestado pelo Auth.**
+- Core: `@sistemazero/core/security`, arquivo `session-app.ts`. Os apps são `kids`, `familia` e
+  `escola`, e o cabeçalho é `x-auth-app`. O `resolveSessionApp` aplica a regra única:
+  - sessão Kids e sessão de perfil são do Kids;
+  - só a sessão regular é do Família ou do Escola;
+  - token antigo sem a claim vale como Família;
+  - o desktop de marketing não tem app.
+- Auth:
+  - migration `0054_refresh_family_app` (coluna `app` na família de sessão, com CHECK);
+  - claim `app` no token;
+  - o app é gravado quando a família nasce e se mantém na renovação e no login reforçado;
+  - o login por senha e por código aceita `app`, que o BFF manda e o navegador não;
+  - o Escola exige vínculo de equipe ativo com uma escola, por consulta direta (sem o teto de 10
+    vínculos da claim `inst`). Sem ele, o login devolve 403 `SCHOOL_STAFF_REQUIRED` com "Esta
+    conta não faz parte da equipe de uma escola. Peça o convite para a gestão da sua escola.", e
+    o member-shell repassa o código (não vira "conta inativa");
+  - no login por código, o vínculo é conferido antes de gastar o código;
+  - a renovação de uma sessão do Escola confere o vínculo de novo antes de consumir o token. Sem
+    o vínculo, a sessão acaba;
+  - a sessão do Escola não entra no perfil de uma criança (403 `SCHOOL_SESSION_PROFILE`), então
+    sair do perfil nunca troca a sessão do Escola por uma do Família. O cadastro abre sessão do
+    Família;
+  - a sessão de suporte é sempre do Família, e a do navegador de marketing também;
+  - o CHECK da coluna entra `NOT VALID`: a coluna nasce vazia e a tabela, que toda renovação
+    usa, não é varrida no deploy.
+- Gateway: tira o `x-auth-app` que vier do navegador e injeta o do token.
+- member-shell: `ShellConfig.app` (o Escola vai passar `escola` na A1). O Família não manda nada
+  e o Kids continua pelo `platform`.
+- Limites:
+  - o BFF do Escola ainda vai conferir que a sessão é do Escola (A1);
+  - o Members passa a ler o cabeçalho na J4c;
+  - curso específico do Escola vai exigir o app `escola` e o vínculo de equipe na claim `inst`,
+    que o Auth relê em cada emissão.
+- Provas:
+  - `auth/tests/unit/session-app.test.ts` e `auth/tests/db/repositories.test.ts`;
+  - `api-gateway/tests/unit/session-app-header.test.ts`;
+  - `member-shell/tests/login-session-app.test.ts`;
+  - `core/src/security/session-app.test.ts`.
+
