@@ -66,6 +66,9 @@ jobs:
           bun --no-env-file packages/molda-cenarios/scripts/gerar-runtime.ts --check
           bun --no-env-file packages/studio/scripts/generate-scene3d-runtime.ts --check
           (cd packages/studio-runtime && bun --no-env-file scripts/validation-profile.ts --check)
+      - name: Conferir reconciliação dos caminhos de build antes da compilação de tipos
+        if: ${{ matrix.shard == 0 }}
+        run: bun --no-env-file test scripts/ci/staging-build-paths.test.ts
       - name: Typecheck (todos os pacotes, um grupo por runner)
         run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
 
@@ -1183,7 +1186,7 @@ jobs:
           RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
           node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/railway-staging-plan.json"
-          node scripts/ci/staging-watch-paths.mjs "$RUNNER_TEMP/railway-staging-plan.json"
+          node scripts/ci/staging-build-paths.mjs "$RUNNER_TEMP/railway-staging-plan.json"
           # O patch acima não deploya e altera o estado remoto: o apply exige plano fresco.
           node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/railway-staging-plan.json"
           node scripts/ci/kids-journey-rollout.mjs check-plan "$RUNNER_TEMP/railway-staging-plan.json"
