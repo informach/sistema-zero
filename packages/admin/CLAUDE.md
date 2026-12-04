@@ -5,6 +5,14 @@
 Vendas > Operações acrescenta `ProviderOperationsReview`: criações EXECUTING/UNKNOWN e avisos recebidos ainda não concluídos, com paginação independente, erros distintos de vazio e linhas empilhadas no celular. Reutiliza UI/tokens/fontes reais do Admin. Equipe lê; só admin/superadmin pede releitura. BFF `api/payments/creation-review` e `.../notifications/[id]/recheck` passa sempre pelo Gateway, revalida sessão/CSRF, limita corpo a 1 KiB e confere os contratos estritos do Core antes de devolver sucesso. Nunca expor token/contato/hash nem repetir POST automaticamente após timeout. Geração é bigint decimal em string; autor vem da sessão, não do corpo. Auditoria/concorrência são de Payments (migration 0039). Sem deploy isolado; MP-13 continua aberto. Recibo: `docs/qa/multiplayer/MP-13-diagnostico-da-criacao-financeira.md`.
 
 
+## Melhoria do admin em andamento (03/12/2026)
+
+A frente de melhoria do admin reorganiza o menu em 21 itens: Hoje, Caixa, Revisão da semana,
+Indicadores; Pessoas; Conteúdo; Negócio; Configuração. Ela traz Caixa única com dono, substituto
+e prazo, ficha da família, Publicação, Indicadores e papel Professor. Lotes, provas e limites
+ficam em `docs/implantacao/admin-melhoria/README.md`. Antes de mexer no menu, nas abas ou no
+filtro de público, leia esse documento.
+
 ## Sem console de instituições (proposta Família, 03/12/2026)
 
 A proposta `docs/propostas/sistema-zero-familia-2026-12-03` não tem produto de instituições; Escola

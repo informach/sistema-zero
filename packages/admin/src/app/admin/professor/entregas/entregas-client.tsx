@@ -36,6 +36,7 @@ const StudioSubmissionViewer = dynamic(
 )
 
 import { refreshProfessorCounts } from '@/components/admin/professor-counts-store'
+import { CaixaTabs } from '@/components/admin/section-tabs'
 import { SpokenChip } from '@/components/admin/spoken-chip'
 import { type ApiError, apiGet } from '@/lib/api'
 import { formatDate } from '@/lib/format'
@@ -305,6 +306,7 @@ export function EntregasClient() {
         description={audience ? DESCRIPTION[platform] : DESCRIPTION_BOTH}
         community={audience ? true : BOTH_COMMUNITIES_LABEL}
       />
+      <CaixaTabs />
 
       {studentFilter ? (
         <div className="flex items-center gap-2">

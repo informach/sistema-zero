@@ -15,6 +15,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { communityPage, useCommunityRequests } from '@/components/admin/community-page'
 import { EmptyState } from '@/components/admin/empty-state'
 import { setPlatform } from '@/components/admin/platform-store'
+import { PoliticasTabs } from '@/components/admin/section-tabs'
 import {
   ASSURANCE_PURPOSE_LABELS,
   ASSURANCE_STATE_LABELS,
@@ -110,6 +111,7 @@ function AssurancePolicies({ audience, operatorId }: { audience: Platform; opera
           title="Verificação de idade"
           description="Regras de avaliação por finalidade."
         />
+        <PoliticasTabs />
         <EmptyState
           title="Verificação na Comunidade dos Criadores"
           description="Abra o espaço das crianças para revisar suas regras de verificação."
@@ -132,6 +134,7 @@ function AssurancePolicies({ audience, operatorId }: { audience: Platform; opera
           </Button>
         }
       />
+      <PoliticasTabs />
       <Card className="space-y-2 p-5 text-sm">
         <div className="flex items-center gap-2 font-semibold">
           <ClipboardCheck className="size-4 text-primary" />

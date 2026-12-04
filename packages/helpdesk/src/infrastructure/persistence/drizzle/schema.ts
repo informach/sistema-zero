@@ -1,4 +1,9 @@
 import {
+  MAX_TEAM_QUEUE_DEADLINE_HOURS,
+  TEAM_QUEUE_KEYS,
+  type TeamQueueKey,
+} from '@sistemazero/core/team-operations'
+import {
   type AiFeedbackKind,
   type AiRunView,
   type AutomationEvaluation,
@@ -20,6 +25,7 @@ import {
   bigserial,
   boolean,
   check,
+  date,
   index,
   integer,
   jsonb,
@@ -714,7 +720,117 @@ export const resolutionEvents = helpdesk.table(
   (t) => [index('resolution_events_created_idx').on(t.createdAt)],
 )
 
+// ── Operação da equipe (proposta de melhoria do admin, 03/12/2026) ───────────
+// Dono, substituto e prazo de cada fila da Caixa; ausências com quem cobre; o "Passar para" de
+// um item. Pessoas são snapshots do auth (id + nome), como `assigned_to` dos tickets.
+// A lista do CHECK sai da mesma constante do core (as chaves são palavras fixas, sem aspas).
+export const TEAM_QUEUE_SQL_VALUES = `(${TEAM_QUEUE_KEYS.map((key) => `'${key}'`).join(', ')})`
+const TEAM_QUEUE_SQL_LIST = sql.raw(TEAM_QUEUE_SQL_VALUES)
+
+export const teamMembers = helpdesk.table(
+  'team_members',
+  {
+    userId: uuid('user_id').primaryKey(),
+    name: text('name').notNull(),
+    active: boolean('active').notNull(),
+    plannedHours: integer('planned_hours').notNull(),
+    reserveHours: integer('reserve_hours').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'team_members_hours_ck',
+      sql`${t.plannedHours} between 0 and 60 and ${t.reserveHours} between 0 and 60`,
+    ),
+    check('team_members_name_ck', sql`char_length(${t.name}) between 1 and 120`),
+  ],
+)
+
+export const teamQueues = helpdesk.table(
+  'team_queues',
+  {
+    key: text('key').$type<TeamQueueKey>().primaryKey(),
+    ownerUserId: uuid('owner_user_id'),
+    ownerName: text('owner_name'),
+    substituteUserId: uuid('substitute_user_id'),
+    substituteName: text('substitute_name'),
+    deadlineHours: integer('deadline_hours').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedByName: text('updated_by_name').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_queues_key_ck', sql`${t.key} in ${TEAM_QUEUE_SQL_LIST}`),
+    check(
+      'team_queues_deadline_ck',
+      sql`${t.deadlineHours} between 1 and ${sql.raw(String(MAX_TEAM_QUEUE_DEADLINE_HOURS))}`,
+    ),
+    check('team_queues_owner_ck', sql`(${t.ownerUserId} is null) = (${t.ownerName} is null)`),
+    check(
+      'team_queues_substitute_ck',
+      sql`(${t.substituteUserId} is null) = (${t.substituteName} is null)`,
+    ),
+    check(
+      'team_queues_distinct_ck',
+      sql`${t.ownerUserId} is null or ${t.substituteUserId} is null or ${t.ownerUserId} <> ${t.substituteUserId}`,
+    ),
+  ],
+)
+
+export const teamAbsences = helpdesk.table(
+  'team_absences',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id').notNull(),
+    userName: text('user_name').notNull(),
+    startsOn: date('starts_on', { mode: 'string' }).notNull(),
+    endsOn: date('ends_on', { mode: 'string' }).notNull(),
+    coveredByUserId: uuid('covered_by_user_id'),
+    coveredByName: text('covered_by_name'),
+    note: text('note'),
+    createdBy: uuid('created_by').notNull(),
+    createdByName: text('created_by_name').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_absences_range_ck', sql`${t.startsOn} <= ${t.endsOn}`),
+    check(
+      'team_absences_cover_ck',
+      sql`(${t.coveredByUserId} is null) = (${t.coveredByName} is null)`,
+    ),
+    check(
+      'team_absences_cover_other_ck',
+      sql`${t.coveredByUserId} is null or ${t.coveredByUserId} <> ${t.userId}`,
+    ),
+    index('team_absences_ends_idx').on(t.endsOn),
+  ],
+)
+
+export const teamItemAssignments = helpdesk.table(
+  'team_item_assignments',
+  {
+    itemKey: text('item_key').primaryKey(),
+    queue: text('queue').$type<TeamQueueKey>().notNull(),
+    assigneeUserId: uuid('assignee_user_id').notNull(),
+    assigneeName: text('assignee_name').notNull(),
+    assignedBy: uuid('assigned_by').notNull(),
+    assignedByName: text('assigned_by_name').notNull(),
+    assignedAt: timestamp('assigned_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('team_item_assignments_queue_ck', sql`${t.queue} in ${TEAM_QUEUE_SQL_LIST}`),
+    check('team_item_assignments_key_ck', sql`char_length(${t.itemKey}) between 3 and 300`),
+    index('team_item_assignments_assigned_idx').on(t.assignedAt),
+  ],
+)
+
 export const schema = {
+  teamMembers,
+  teamQueues,
+  teamAbsences,
+  teamItemAssignments,
   automationHandoffs,
   resolutionEvents,
   messageEvidence,

@@ -8,14 +8,17 @@ com a **sessão regular** dele; a sessão adulta do Kids continua valendo até s
 `guardian_authorities` e custódia. O tipo de sessão e quem pagou nunca concedem nada; o portador
 só prova QUEM age e QUANDO se autenticou.
 
-- **Dois portadores, uma definição.** `resolveGuardianSessionCarrier`
-  (`domain/guardian-session/guardian-session-carrier.ts`) é a única regra: perfil, suporte e
-  desktop nunca portam; o contexto Kids só porta quando é do responsável e nunca convive com o
-  SID regular. Três leitores usam essa regra e nenhum caminho guarda cópia dela:
+- **Dois portadores, uma definição.** `resolveGuardianSessionCarrier` mora no **core**
+  (`@sistemazero/core/security`, `guardian-session-carrier.ts`, desde 04/12/2026) e é a única
+  regra: perfil, suporte e desktop nunca portam; o contexto Kids só porta quando é do responsável
+  e nunca convive com o SID regular. O `domain/guardian-session/guardian-session-carrier.ts` do
+  Auth só reexporta a regra e guarda o leitor das claims. Members (`resolveParentActor`) e
+  arquipelago-api (`lerResponsavel`) leem os headers do Gateway pela mesma função. Três leitores
+  no Auth usam essa regra e nenhum caminho guarda cópia dela:
   - claims do JWT: `guardianSessionFromClaims` (estudo/aparelhos e a confirmação de identidade);
-  - headers do Gateway: `resolveGatewayGuardianSession` em `interfaces/http/auth.ts`
-    (`parent-session.ts`, `parent-consents.routes.ts`) e `resolveGatewayGuardianAuthRecent`
-    (`profiles.routes.ts`);
+  - headers do Gateway: `resolveGatewayGuardianSession` em `interfaces/http/auth.ts` (apelido do
+    `guardianSessionFromGatewayHeaders` do core; `parent-session.ts`, `parent-consents.routes.ts`)
+    e `resolveGatewayGuardianAuthRecent` (`profiles.routes.ts`);
   - família no banco: `guardianSessionState` + `verifyGuardianSessionRow` em
     `parent-session-state.ts`, compostos em `readGuardianSession`/`readCurrentParentSession`
     (comandos parentais, consentimentos, contexto do sujeito, identidade parental própria) e no
@@ -71,14 +74,17 @@ só prova QUEM age e QUANDO se autenticou.
     rota pública `/auth/otp/request` só aceita `PUBLIC_OTP_PURPOSES` e nunca emite `step_up`;
     o código de login não confirma identidade e vice-versa. Resposta `{ ok, sent }`.
   - As duas rotas respondem `private, no-store` e verificam o Bearer no próprio Auth (como
-    `/auth/me/password`), sem depender de headers `x-auth-*`. ⚠️ Ainda **sem entrada no
-    Gateway**: `gateway.config.ts` precisa das duas rotas (JWT + `passthrough`, limite por
-    principal) antes de qualquer app chamá-las; o limite de tentativas de senha é o do Gateway.
+    `/auth/me/password`), sem depender de headers `x-auth-*`. Na borda:
+    `auth-session-step-up` (5/min) e `auth-session-step-up-request` (3/min) no
+    `gateway.config.ts`, JWT de conta ativa + `passthrough`, limite por principal (o limite de
+    tentativas de senha é o do Gateway) e fora do modo escrita do suporte.
 - **Não mudou:** emissão e prazo da sessão Kids, `/auth/kids/session/validate` (só Kids), o
   suporte nos consentimentos (`readCurrentSupportSession`), a seleção/saída de perfil e a
   equipe (`readCurrentStaffSession`). `VerifiedParentSession` conserva a forma.
 - **Provas:** `tests/db/guardian-session-carriers.test.ts` (PostgreSQL real, banco próprio,
-  mesma variável `FAMILY_IDENTITY_TEST_DATABASE_URL`), `tests/unit/guardian-session-carrier.test.ts`,
+  mesma variável `FAMILY_IDENTITY_TEST_DATABASE_URL`), a matriz da regra e dos headers em
+  `packages/core/src/security/guardian-session-carrier.test.ts`,
+  `tests/unit/guardian-session-carrier.test.ts` (claims, recência e linha do banco),
   `tests/unit/session-step-up.test.ts` e o bloco "Sessão regular como portadora" de
   `tests/integration/http-server.test.ts`. Mudar a regra do portador, a recência ou a emissão de
   `authenticated_at` exige rodar as quatro e `tests/proposta/p1-02.test.ts`.

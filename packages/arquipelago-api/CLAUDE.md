@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## O responsável pela sessão regular (app Família, 04/12/2026)
+
+`lerResponsavel` (`interfaces/http/identidade.ts`) aceita também a sessão REGULAR própria do
+adulto (`x-auth-regular-session-id`), lida pela regra única do core
+(`guardianSessionFromGatewayHeaders`): nunca junto do contexto Kids, de perfil, de suporte ou de
+desktop. `sessaoId` = id da família de refresh, e a cobertura por perfil segue no Members → Auth.
+A sessão adulta do Kids (contexto `parent`) continua como antes, inclusive o suporte só leitura.
+Testes: `tests/unit/identidade.test.ts` e o bloco das permissões em
+`tests/integration/familia.test.ts`.
+
 ## Direito positivo ao jogo (P1-03, 01/12/2026; substitui o degrau da família do lote 12)
 
 A criança do Kids só joga com uma FONTE atual (plano direto, jogo avulso, bolsa ou concessão manual

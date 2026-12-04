@@ -19,6 +19,7 @@ import {
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
 import { refreshProfessorCounts } from '@/components/admin/professor-counts-store'
+import { CaixaTabs } from '@/components/admin/section-tabs'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { MoreMenu } from '@/components/professor/more-menu'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
@@ -302,6 +303,7 @@ export function RecadosClient() {
           </div>
         }
       />
+      <CaixaTabs />
 
       <HelpQueueSummary />
 

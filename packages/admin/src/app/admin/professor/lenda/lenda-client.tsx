@@ -20,6 +20,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
+import { CaixaTabs } from '@/components/admin/section-tabs'
 import { formatDate } from '@/lib/format'
 
 // Lazy: o Estúdio só carrega quando um projeto abre (o mesmo cuidado da fila de Projetos).
@@ -107,6 +108,7 @@ export function LendaClient() {
           </Select>
         }
       />
+      <CaixaTabs />
       {aberta ? (
         <Revisar
           aberta={aberta}

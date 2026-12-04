@@ -2,7 +2,16 @@
 
 ## Multiplayer: contrato de autoria v2 preparado (03/12/2026)
 
-`multiplayer/publication-binding-v2.ts` usa o `LearningSubjectSchema` canônico e preserva o vínculo histórico sem conversão. Recibo integral correlaciona autor, prova Hub e revisão/owner/hashes do artefato; `readStoredPublicationBindingV2` confere SHA-256 do corpo canônico capturado antes do await. Integridade não comprova autoridade atual. Eventos v1/v2 explícitos; nenhuma emissão operacional v2, licença ou ativação escolar. Persistência e consumidores nativos ainda pendentes. Provas em `docs/qa/multiplayer/MP-09-10-autoria-v2-contratos.md`.
+`multiplayer/publication-binding-v2.ts` usa o `LearningSubjectSchema` canônico e preserva o vínculo histórico sem conversão. Recibo integral correlaciona autor, prova Hub e revisão/owner/hashes do artefato; `readStoredPublicationBindingV2` confere SHA-256 do corpo canônico capturado antes do await. Integridade não comprova autoridade atual. Eventos v1/v2 explícitos; nenhuma emissão operacional v2, licença ou ativação escolar. A origem e a persistência nativas foram preparadas em 04/12; consumidores e corte operacional continuam pendentes. Provas em `docs/qa/multiplayer/MP-09-10-autoria-v2-contratos.md` e `MP-09-10-ledger-nativo-20261204.md`.
+
+## Portador da sessão do responsável (04/12/2026)
+
+`security/guardian-session-carrier.ts` (exportado por `@sistemazero/core/security`):
+`resolveGuardianSessionCarrier` é a ÚNICA regra de "esta sessão porta o responsável" (Kids
+`parent` ou SID regular, nunca os dois; perfil, suporte e desktop nunca), com os leitores dos
+headers do Gateway `gatewayKidsContextFromHeaders` e `guardianSessionFromGatewayHeaders`. Auth,
+Members e arquipelago-api usam a mesma função. Só lê identidade: guarda e autorização são do
+Auth. Teste: `src/security/guardian-session-carrier.test.ts`.
 
 ## Biblioteca de atividades: autoria (P1-10, 02/12/2026)
 

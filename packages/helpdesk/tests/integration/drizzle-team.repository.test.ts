@@ -1,0 +1,152 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleTeamRepository } from '../../src/infrastructure/persistence/drizzle/team.repository'
+
+const databaseUrl = process.env.HELPDESK_TEST_DATABASE_URL
+const integration = databaseUrl ? describe : describe.skip
+
+if (databaseUrl && !/helpdesk_test/i.test(databaseUrl)) {
+  throw new Error('HELPDESK_TEST_DATABASE_URL deve apontar para um banco descartável helpdesk_test')
+}
+
+const HELENA = { userId: '11111111-1111-4111-8111-111111111111', name: 'Helena' }
+const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
+const AT = '2026-03-03T13:00:00.000Z'
+
+integration('DrizzleTeamRepository', () => {
+  let connection: DbConnection
+  let repository: DrizzleTeamRepository
+
+  beforeAll(() => {
+    if (!databaseUrl) return
+    connection = createDbConnection(databaseUrl)
+    repository = new DrizzleTeamRepository(connection.db)
+  })
+
+  beforeEach(async () => {
+    await connection.sql`truncate table helpdesk.team_members, helpdesk.team_queues, helpdesk.team_absences, helpdesk.team_item_assignments`
+  })
+
+  afterAll(async () => {
+    await connection.close()
+  })
+
+  it('cadastro da equipe: grava, troca e lista por nome', async () => {
+    const base = {
+      active: true,
+      plannedHours: 24,
+      reserveHours: 6,
+      updatedBy: HELENA,
+      updatedAt: AT,
+    }
+    await repository.saveMember({ userId: JULIO.userId, name: 'Júlio', ...base })
+    await repository.saveMember({ userId: HELENA.userId, name: 'Helena', ...base })
+    await repository.saveMember({ userId: JULIO.userId, name: 'Júlio', ...base, active: false })
+    const members = await repository.listMembers()
+    expect(members.map((m) => [m.name, m.active])).toEqual([
+      ['Helena', true],
+      ['Júlio', false],
+    ])
+    await expect(
+      connection.sql`insert into helpdesk.team_members (user_id, name, active, planned_hours, reserve_hours, updated_by, updated_by_name, updated_at)
+        values (${randomUUID()}, 'X', true, 99, 0, ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+  })
+
+  it('grava e troca a configuração de uma fila', async () => {
+    await repository.saveQueue({
+      key: 'recados',
+      label: 'Recados',
+      owner: JULIO,
+      substitute: HELENA,
+      deadlineHours: 48,
+      updatedBy: HELENA,
+      updatedAt: AT,
+    })
+    await repository.saveQueue({
+      key: 'recados',
+      label: 'Recados',
+      owner: HELENA,
+      substitute: null,
+      deadlineHours: 24,
+      updatedBy: HELENA,
+      updatedAt: AT,
+    })
+    const queues = await repository.listQueues()
+    expect(queues).toEqual([
+      {
+        key: 'recados',
+        label: 'Recados',
+        owner: HELENA,
+        substitute: null,
+        deadlineHours: 24,
+        updatedBy: HELENA,
+        updatedAt: AT,
+      },
+    ])
+  })
+
+  it('o banco recusa dono igual ao substituto, prazo fora da faixa e fila desconhecida', async () => {
+    await expect(
+      connection.sql`insert into helpdesk.team_queues (key, owner_user_id, owner_name, substitute_user_id, substitute_name, deadline_hours, updated_by, updated_by_name, updated_at)
+        values ('ajuda', ${JULIO.userId}, 'Júlio', ${JULIO.userId}, 'Júlio', 24, ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+    await expect(
+      connection.sql`insert into helpdesk.team_queues (key, deadline_hours, updated_by, updated_by_name, updated_at)
+        values ('ajuda', 0, ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+    await expect(
+      connection.sql`insert into helpdesk.team_queues (key, deadline_hours, updated_by, updated_by_name, updated_at)
+        values ('outra', 24, ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+  })
+
+  it('ausências: lista só as que ainda valem e remove pelo id', async () => {
+    const id = randomUUID()
+    await repository.addAbsence({
+      id,
+      person: JULIO,
+      startsOn: '2026-03-03',
+      endsOn: '2026-03-04',
+      coveredBy: HELENA,
+      note: 'Folga',
+      createdBy: HELENA,
+      createdAt: AT,
+    })
+    expect((await repository.listAbsences('2026-03-04')).map((a) => a.id)).toEqual([id])
+    expect(await repository.listAbsences('2026-03-05')).toEqual([])
+    expect((await repository.getAbsence(id))?.coveredBy).toEqual(HELENA)
+    expect(await repository.removeAbsence(id)).toBe(true)
+    expect(await repository.removeAbsence(id)).toBe(false)
+    await expect(
+      connection.sql`insert into helpdesk.team_absences (id, user_id, user_name, starts_on, ends_on, created_by, created_by_name, created_at)
+        values (${randomUUID()}, ${JULIO.userId}, 'Júlio', '2026-03-05', '2026-03-04', ${HELENA.userId}, 'Helena', now())`,
+    ).rejects.toThrow()
+  })
+
+  it('"Passar para": uma pessoa por item, consulta por chave e desfaz', async () => {
+    const itemKey = 'projetos:studio:b1:a2'
+    await repository.saveAssignment({
+      itemKey,
+      queue: 'projetos',
+      assignee: JULIO,
+      assignedBy: HELENA,
+      assignedAt: AT,
+    })
+    await repository.saveAssignment({
+      itemKey,
+      queue: 'projetos',
+      assignee: HELENA,
+      assignedBy: HELENA,
+      assignedAt: AT,
+    })
+    const found = await repository.lookupAssignments([itemKey, 'ajuda:ticket:x'])
+    expect(found.map((a) => a.assignee)).toEqual([HELENA])
+    expect(await repository.clearAssignment(itemKey)).toBe(true)
+    expect(await repository.getAssignment(itemKey)).toBeNull()
+  })
+})

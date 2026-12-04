@@ -15,6 +15,7 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import { CreatorCurriculumEditor } from '@/components/admin/creator-curriculum-editor'
 import { LoadError } from '@/components/admin/empty-state'
 import { usePlatform } from '@/components/admin/platform-provider'
+import { JornadaTabs } from '@/components/admin/section-tabs'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { journeyLensHref } from '@/lib/platform-transition'
 import { type CourseView, courseTierLabel, type Paginated } from '@/lib/types'
@@ -161,6 +162,7 @@ export function AdultJourneyEditor() {
               : 'As etapas da Comunidade Sistema Zero: os cursos que cada etapa pede e o que ela libera. Você muda aqui e salva quando estiver tudo conferido.'
         }
       />
+      <JornadaTabs />
       {platform !== 'adult' ? (
         <p role="status" className="text-sm text-muted-foreground">
           Abrindo a Jornada do Criador…

@@ -3,29 +3,43 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/cn'
-import { ALUNOS_TABS, CATALOG_TABS, PAYMENTS_TABS } from './nav'
-import { usePlatform } from './platform-provider'
-
-interface Tab {
-  label: string
-  href: string
-}
+import { DEFAULT_PLATFORM } from '@/lib/platform'
+import {
+  CAIXA_TABS,
+  COMUNIDADE_TABS,
+  CURSOS_TABS,
+  FAMILIAS_TABS,
+  JORNADA_TABS,
+  OFERTAS_TABS,
+  ORIGEM_TABS,
+  POLITICAS_TABS,
+  type SectionTab,
+  TRANSICAO_TABS,
+  VENDAS_TABS,
+  visibleTabs,
+} from './nav'
+import { usePlatformOptional } from './platform-provider'
+import { useSessionRole } from './session-role'
 
 /**
- * As abas de uma área (Catálogo, Vendas, Alunos): links de verdade, com a aba da rota atual
- * marcada. A aba casa a rota exata ou um caminho abaixo dela; a primeira aba de Alunos
- * (`/admin/membros`) perde para a aba mais longa que também casa (Ranking, Análises).
+ * As abas de um item do menu (Vendas, Ofertas e preços, Famílias…): links de verdade, com a
+ * aba da rota atual marcada. A aba casa a rota exata ou um caminho abaixo dela; a aba mais
+ * longa que também casa vence (/admin/membros/ranking acende "Nível e XP", não "Alunos").
+ * Abas restritas a um papel ou a uma comunidade só aparecem para quem pode e no filtro certo.
  */
-export function SectionTabs({ tabs, label }: { tabs: readonly Tab[]; label: string }) {
+export function SectionTabs({ tabs, label }: { tabs: readonly SectionTab[]; label: string }) {
   const pathname = usePathname() ?? ''
+  const role = useSessionRole() ?? ''
+  const platform = usePlatformOptional() ?? DEFAULT_PLATFORM
+  const shown = visibleTabs(tabs, role, platform)
   const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
-  // A aba mais longa que casa vence: /admin/membros/ranking acende Ranking, não Lista.
-  const current = tabs
+  const current = shown
     .filter((tab) => matches(tab.href))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href
+  if (shown.length < 2) return null
   return (
     <nav aria-label={label} className="flex flex-wrap items-center gap-1 border-b border-border">
-      {tabs.map((tab) => {
+      {shown.map((tab) => {
         const active = tab.href === current
         return (
           <Link
@@ -47,29 +61,42 @@ export function SectionTabs({ tabs, label }: { tabs: readonly Tab[]; label: stri
   )
 }
 
-export function AlunosTabs() {
-  const platform = usePlatform()
-  const tabs =
-    platform === 'kids'
-      ? [
-          ...ALUNOS_TABS.slice(0, 1),
-          { label: 'Pais', href: '/admin/membros/pais' },
-          ...ALUNOS_TABS.slice(1),
-          { label: 'Direitos', href: '/admin/membros/direitos' },
-        ]
-      : ALUNOS_TABS
-  return <SectionTabs tabs={tabs} label="Alunos" />
+export function CaixaTabs() {
+  return <SectionTabs tabs={CAIXA_TABS} label="Caixa" />
 }
 
-export function CatalogTabs() {
-  const platform = usePlatform()
-  const tabs =
-    platform === 'kids'
-      ? [...CATALOG_TABS, { label: 'Famílias', href: '/admin/catalogo/familias' }]
-      : CATALOG_TABS
-  return <SectionTabs tabs={tabs} label="Catálogo" />
+export function FamiliasTabs() {
+  return <SectionTabs tabs={FAMILIAS_TABS} label="Famílias" />
+}
+
+export function CursosTabs() {
+  return <SectionTabs tabs={CURSOS_TABS} label="Cursos e trilhas" />
+}
+
+export function JornadaTabs() {
+  return <SectionTabs tabs={JORNADA_TABS} label="Jornada" />
+}
+
+export function ComunidadeTabs() {
+  return <SectionTabs tabs={COMUNIDADE_TABS} label="Comunidade" />
 }
 
 export function PaymentsTabs() {
-  return <SectionTabs tabs={PAYMENTS_TABS} label="Vendas" />
+  return <SectionTabs tabs={VENDAS_TABS} label="Vendas" />
+}
+
+export function CatalogTabs() {
+  return <SectionTabs tabs={OFERTAS_TABS} label="Ofertas e preços" />
+}
+
+export function OrigemTabs() {
+  return <SectionTabs tabs={ORIGEM_TABS} label="Origem das vendas" />
+}
+
+export function PoliticasTabs() {
+  return <SectionTabs tabs={POLITICAS_TABS} label="Políticas" />
+}
+
+export function TransicaoTabs() {
+  return <SectionTabs tabs={TRANSICAO_TABS} label="Transição" />
 }

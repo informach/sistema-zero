@@ -18,7 +18,7 @@ import { toast } from 'sonner'
 import type { RankingListResponse, RankingListRow } from '@/app/api/admin/ranking/route'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { EmptyState, LoadError } from '@/components/admin/empty-state'
-import { AlunosTabs } from '@/components/admin/section-tabs'
+import { FamiliasTabs } from '@/components/admin/section-tabs'
 import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { type ApiError, apiGet } from '@/lib/api'
 import { relativeCivilDayLabel } from '@/lib/format'
@@ -83,7 +83,7 @@ export function RankingContent({ platform }: { platform: Platform }) {
         title="Alunos"
         description={`Quem mais juntou XP na ${COMMUNITY_NAMES[platform]}, do primeiro lugar para baixo.`}
       />
-      <AlunosTabs />
+      <FamiliasTabs />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">

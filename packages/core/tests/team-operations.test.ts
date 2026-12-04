@@ -1,0 +1,257 @@
+import { describe, expect, test } from 'bun:test'
+import {
+  absenceOf,
+  assignmentApplies,
+  isRealDayKey,
+  queueOfItemKey,
+  resolveTeamOwner,
+  TEAM_QUEUE_KEYS,
+  type TeamAbsenceView,
+  teamAbsenceInputSchema,
+  teamAssignmentInputSchema,
+  teamDeadlineState,
+  teamItemDeadline,
+  teamQueueUpdateSchema,
+  withDefaultQueues,
+} from '../src/team-operations'
+
+const HELENA = { userId: '11111111-1111-4111-8111-111111111111', name: 'Helena' }
+const JULIO = { userId: '22222222-2222-4222-8222-222222222222', name: 'Júlio' }
+const VIVIANNE = { userId: '33333333-3333-4333-8333-333333333333', name: 'Vivianne' }
+
+function absence(
+  person: typeof HELENA,
+  startsOn: string,
+  endsOn: string,
+  coveredBy: typeof HELENA | null = null,
+  createdAt = '2026-03-01T12:00:00.000Z',
+): TeamAbsenceView {
+  return {
+    id: '44444444-4444-4444-8444-444444444444',
+    person,
+    startsOn,
+    endsOn,
+    coveredBy,
+    note: null,
+    createdBy: HELENA,
+    createdAt,
+  }
+}
+
+describe('quem cuida do item hoje', () => {
+  const queue = { owner: JULIO, substitute: HELENA }
+
+  test('sem ausência nem "Passar para", é o dono da fila', () => {
+    expect(resolveTeamOwner({ queue, absences: [], day: '2026-03-03' })).toEqual({
+      person: JULIO,
+      reason: 'dono',
+      absent: null,
+    })
+  })
+
+  test('dono de folga com cobertura: quem cobre; sem cobertura: o substituto', () => {
+    const coberta = [absence(JULIO, '2026-03-03', '2026-03-04', VIVIANNE)]
+    expect(resolveTeamOwner({ queue, absences: coberta, day: '2026-03-03' })).toEqual({
+      person: VIVIANNE,
+      reason: 'cobertura',
+      absent: JULIO,
+    })
+    const semCobertura = [absence(JULIO, '2026-03-03', '2026-03-03')]
+    expect(resolveTeamOwner({ queue, absences: semCobertura, day: '2026-03-03' })).toEqual({
+      person: HELENA,
+      reason: 'substituto',
+      absent: JULIO,
+    })
+    // No dia seguinte à volta, o dono volta a cuidar.
+    expect(resolveTeamOwner({ queue, absences: semCobertura, day: '2026-03-04' }).person).toEqual(
+      JULIO,
+    )
+  })
+
+  test('os dois extremos da ausência contam', () => {
+    const ausencia = absence(JULIO, '2026-03-02', '2026-03-04')
+    expect(absenceOf(JULIO.userId, [ausencia], '2026-03-01')).toBeNull()
+    expect(absenceOf(JULIO.userId, [ausencia], '2026-03-02')).not.toBeNull()
+    expect(absenceOf(JULIO.userId, [ausencia], '2026-03-04')).not.toBeNull()
+    expect(absenceOf(JULIO.userId, [ausencia], '2026-03-05')).toBeNull()
+  })
+
+  test('"Passar para" vence o dono da fila; se quem recebeu está fora, cobre a cobertura dele e depois o dono', () => {
+    const assignment = { assignee: VIVIANNE, assignedAt: '2026-03-03T12:00:00.000Z' }
+    expect(resolveTeamOwner({ queue, absences: [], day: '2026-03-03', assignment })).toEqual({
+      person: VIVIANNE,
+      reason: 'passado',
+      absent: null,
+    })
+    const folga = [absence(VIVIANNE, '2026-03-03', '2026-03-03')]
+    expect(resolveTeamOwner({ queue, absences: folga, day: '2026-03-03', assignment })).toEqual({
+      person: JULIO,
+      reason: 'dono',
+      absent: VIVIANNE,
+    })
+    const coberta = [absence(VIVIANNE, '2026-03-03', '2026-03-03', HELENA)]
+    expect(resolveTeamOwner({ queue, absences: coberta, day: '2026-03-03', assignment })).toEqual({
+      person: HELENA,
+      reason: 'cobertura',
+      absent: VIVIANNE,
+    })
+  })
+
+  test('item reaberto depois do "Passar para" volta ao dono da fila', () => {
+    const assignment = { assignee: VIVIANNE, assignedAt: '2026-03-03T12:00:00.000Z' }
+    expect(assignmentApplies(assignment, new Date('2026-03-03T11:00:00.000Z'))).toBe(true)
+    expect(assignmentApplies(assignment, new Date('2026-03-03T13:00:00.000Z'))).toBe(false)
+    expect(assignmentApplies(assignment, null)).toBe(true)
+    expect(
+      resolveTeamOwner({
+        queue,
+        absences: [],
+        day: '2026-03-03',
+        assignment,
+        openedAt: new Date('2026-03-03T13:00:00.000Z'),
+      }).person,
+    ).toEqual(JULIO)
+  })
+
+  test('fila com dono e sem substituto: item passado a quem saiu sem cobertura volta ao dono', () => {
+    const ana = { owner: HELENA, substitute: null }
+    const assignment = { assignee: JULIO, assignedAt: '2026-03-03T12:00:00.000Z' }
+    const folga = [absence(JULIO, '2026-03-03', '2026-03-03')]
+    expect(
+      resolveTeamOwner({ queue: ana, absences: folga, day: '2026-03-03', assignment }).person,
+    ).toEqual(HELENA)
+  })
+
+  test('ninguém disponível: o item fica sem dono, sem inventar alguém', () => {
+    const todos = [
+      absence(JULIO, '2026-03-03', '2026-03-03'),
+      absence(HELENA, '2026-03-03', '2026-03-03'),
+    ]
+    expect(resolveTeamOwner({ queue, absences: todos, day: '2026-03-03' })).toEqual({
+      person: null,
+      reason: 'sem_dono',
+      absent: JULIO,
+    })
+    expect(
+      resolveTeamOwner({
+        queue: { owner: null, substitute: null },
+        absences: [],
+        day: '2026-03-03',
+      }),
+    ).toEqual({ person: null, reason: 'sem_dono', absent: null })
+  })
+
+  test('fila sem dono mas com substituto: o substituto cuida', () => {
+    expect(
+      resolveTeamOwner({
+        queue: { owner: null, substitute: HELENA },
+        absences: [],
+        day: '2026-03-03',
+      }),
+    ).toEqual({ person: HELENA, reason: 'substituto', absent: null })
+  })
+
+  test('quem cobre também de folga: cai no substituto', () => {
+    const ausencias = [
+      absence(JULIO, '2026-03-03', '2026-03-03', VIVIANNE),
+      absence(VIVIANNE, '2026-03-03', '2026-03-03'),
+    ]
+    expect(resolveTeamOwner({ queue, absences: ausencias, day: '2026-03-03' }).person).toEqual(
+      HELENA,
+    )
+  })
+})
+
+describe('prazo do item pelo calendário de São Paulo', () => {
+  // Quarta, 3 de março de 2026, 10h em São Paulo (13h UTC).
+  const now = new Date('2026-03-03T13:00:00.000Z')
+
+  test('aberto em + horas da fila', () => {
+    expect(teamItemDeadline(new Date('2026-03-02T13:00:00.000Z'), 24).toISOString()).toBe(
+      '2026-03-03T13:00:00.000Z',
+    )
+  })
+
+  test('vencido, hoje, amanhã, nesta semana e mais adiante', () => {
+    expect(teamDeadlineState(new Date('2026-03-03T12:59:00.000Z'), now)).toBe('vencido')
+    expect(teamDeadlineState(now, now)).toBe('vencido')
+    // 23h de São Paulo ainda é hoje, embora já seja dia 4 em UTC.
+    expect(teamDeadlineState(new Date('2026-03-04T02:00:00.000Z'), now)).toBe('hoje')
+    expect(teamDeadlineState(new Date('2026-03-04T15:00:00.000Z'), now)).toBe('amanha')
+    expect(teamDeadlineState(new Date('2026-03-09T15:00:00.000Z'), now)).toBe('semana')
+    expect(teamDeadlineState(new Date('2026-03-11T15:00:00.000Z'), now)).toBe('depois')
+  })
+})
+
+describe('contratos', () => {
+  test('as seis filas nascem com prazo padrão e sem dono até a administração configurar', () => {
+    const queues = withDefaultQueues([])
+    expect(queues.map((queue) => queue.key)).toEqual([...TEAM_QUEUE_KEYS])
+    expect(queues.every((queue) => queue.owner === null && queue.deadlineHours > 0)).toBe(true)
+    expect(queues.find((queue) => queue.key === 'duvidas')?.label).toBe('Dúvidas das aulas')
+  })
+
+  test('dono e substituto precisam ser pessoas diferentes', () => {
+    expect(
+      teamQueueUpdateSchema.safeParse({ owner: JULIO, substitute: JULIO, deadlineHours: 24 })
+        .success,
+    ).toBe(false)
+    expect(
+      teamQueueUpdateSchema.safeParse({ owner: JULIO, substitute: HELENA, deadlineHours: 24 })
+        .success,
+    ).toBe(true)
+    expect(
+      teamQueueUpdateSchema.safeParse({ owner: null, substitute: null, deadlineHours: 0 }).success,
+    ).toBe(false)
+  })
+
+  test('ausência: a volta não vem antes da saída e quem cobre é outra pessoa', () => {
+    const base = { person: JULIO, startsOn: '2026-03-03', endsOn: '2026-03-04', coveredBy: HELENA }
+    expect(teamAbsenceInputSchema.safeParse(base).success).toBe(true)
+    expect(teamAbsenceInputSchema.safeParse({ ...base, endsOn: '2026-03-02' }).success).toBe(false)
+    expect(teamAbsenceInputSchema.safeParse({ ...base, coveredBy: JULIO }).success).toBe(false)
+    expect(teamAbsenceInputSchema.safeParse({ ...base, startsOn: '03/03/2026' }).success).toBe(
+      false,
+    )
+  })
+
+  test('a fila do item vem da chave e precisa bater com a fila declarada', () => {
+    expect(queueOfItemKey('protegidos:ticket:t-1')).toBe('protegidos')
+    expect(queueOfItemKey('outra:x')).toBeNull()
+    expect(queueOfItemKey('semdoispontos')).toBeNull()
+    expect(
+      teamAssignmentInputSchema.safeParse({
+        itemKey: 'protegidos:report:abc',
+        queue: 'ajuda',
+        assignee: JULIO,
+      }).success,
+    ).toBe(false)
+  })
+
+  test('datas que não existem são recusadas na borda', () => {
+    expect(isRealDayKey('2026-03-03')).toBe(true)
+    expect(isRealDayKey('2028-02-29')).toBe(true)
+    for (const day of ['2026-02-30', '2026-13-01', '0000-01-01', '2026-3-3', 'ontem'])
+      expect([day, isRealDayKey(day)]).toEqual([day, false])
+    expect(
+      teamAbsenceInputSchema.safeParse({
+        person: JULIO,
+        startsOn: '2026-02-30',
+        endsOn: '2026-03-02',
+        coveredBy: null,
+      }).success,
+    ).toBe(false)
+  })
+
+  test('a chave do item é estável e curta, sem espaço nem barra', () => {
+    const ok = { itemKey: 'projetos:studio:bloco-1:aluno-2', queue: 'projetos', assignee: JULIO }
+    expect(teamAssignmentInputSchema.safeParse(ok).success).toBe(true)
+    expect(
+      teamAssignmentInputSchema.safeParse({ ...ok, itemKey: 'projetos:com espaço' }).success,
+    ).toBe(false)
+    expect(teamAssignmentInputSchema.safeParse({ ...ok, itemKey: 'projetos/../x' }).success).toBe(
+      false,
+    )
+    expect(teamAssignmentInputSchema.safeParse({ ...ok, queue: 'outra' }).success).toBe(false)
+  })
+})

@@ -8,6 +8,7 @@ import { GmailAccountService } from './application/connection/gmail-account.serv
 import { OAuthService } from './application/connection/oauth.service'
 import { KbService } from './application/kb/kb.service'
 import { SettingsService } from './application/settings/settings.service'
+import { TeamService } from './application/team/team.service'
 import { CustomerTicketService } from './application/tickets/customer-ticket.service'
 import { IngestService } from './application/tickets/ingest.service'
 import { ProtectedHubReportService } from './application/tickets/protected-hub-report.service'
@@ -39,6 +40,7 @@ import { DrizzlePortalNotificationOutboxRepository } from './infrastructure/pers
 import { DrizzleProtectedHubReportRepository } from './infrastructure/persistence/drizzle/protected-hub-report.repository'
 import { DrizzleReplyDeliveryRepository } from './infrastructure/persistence/drizzle/reply-delivery.repository'
 import { DrizzleSettingsRepository } from './infrastructure/persistence/drizzle/settings.repository'
+import { DrizzleTeamRepository } from './infrastructure/persistence/drizzle/team.repository'
 import { DrizzleTicketRepository } from './infrastructure/persistence/drizzle/ticket.repository'
 import { DrizzleTicketIngestionRepository } from './infrastructure/persistence/drizzle/ticket-ingestion.repository'
 import { createSecretBox } from './infrastructure/security/secret-box'
@@ -62,6 +64,8 @@ export interface Application {
  * hub=51020304050607081, marketing=61120324050607091/92).
  */
 const RETENTION_ADVISORY_LOCK_KEY = '71130324050607093'
+/** "Passar para" mais antigo que isto sai na retenção (a Caixa já o ignora quando o item reabre). */
+const TEAM_ASSIGNMENT_RETENTION_DAYS = 90
 
 /**
  * Raiz de composição (injeção de dependências). ÚNICO lugar que instancia
@@ -297,6 +301,9 @@ export function createApplication(env: Env): Application {
     return { ready: checks.db === 'ok', checks }
   }
 
+  const teamRepo = new DrizzleTeamRepository(db)
+  const teamService = new TeamService(teamRepo, now, idGen)
+
   const server = createServer({
     protectedHubReports: {
       internalToken: env.INTERNAL_API_TOKEN,
@@ -339,6 +346,11 @@ export function createApplication(env: Env): Application {
       internalToken: env.INTERNAL_API_TOKEN,
       requireStaffEnabled: env.REQUIRE_STAFF,
     },
+    team: {
+      team: teamService,
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireStaffEnabled: env.REQUIRE_STAFF,
+    },
     connection: {
       connection: connectionService,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -375,6 +387,12 @@ export function createApplication(env: Env): Application {
         where status = 'sent' and sent_at < ${sentOutboxBefore}
       `
       await pruneAiData(gate, retentionNow, env.AI_RUN_RETENTION_DAYS)
+      // "Passar para" de itens antigos: a Caixa já ignora a passagem quando o item reabre; o que
+      // passou de 90 dias sai, para a tabela não crescer sem fim.
+      const assignmentsBefore = new Date(
+        retentionNow.getTime() - TEAM_ASSIGNMENT_RETENTION_DAYS * 24 * 60 * 60_000,
+      ).toISOString()
+      await gate`delete from helpdesk.team_item_assignments where assigned_at < ${assignmentsBefore}`
       if (staleStates.count > 0 || sentNotifications.count > 0) {
         logger.info('retention.pruned', {
           oauthStates: staleStates.count,

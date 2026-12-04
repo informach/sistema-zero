@@ -19,8 +19,9 @@ import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from 
 import { AdminHeader } from '@/components/admin/admin-header'
 import { useCommunityRequests } from '@/components/admin/community-page'
 import { LoadError } from '@/components/admin/empty-state'
-import { AlunosTabs } from '@/components/admin/section-tabs'
+import { TransicaoTabs } from '@/components/admin/section-tabs'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
+import { COMMUNITY_NAMES } from '@/lib/platform'
 
 type Resource = Record<string, unknown> & { kind: string }
 type ProfileState = {
@@ -219,8 +220,9 @@ export function AccessRightsClient({ canWrite }: { canWrite: boolean }) {
       <AdminHeader
         title="Direitos de acesso"
         description="O que cada perfil pode usar, por fonte: compra, bolsa, concessão da equipe ou continuidade."
+        community={COMMUNITY_NAMES.kids}
       />
-      <AlunosTabs />
+      <TransicaoTabs />
       <Card className="space-y-4 p-5 md:p-6">
         <form id={formId} onSubmit={submit} className="flex flex-wrap items-end gap-3">
           <label

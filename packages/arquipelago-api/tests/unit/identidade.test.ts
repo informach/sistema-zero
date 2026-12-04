@@ -55,6 +55,33 @@ describe('quem está chamando', () => {
     ).toThrow(ForbiddenError)
   })
 
+  test('responsável também pela sessão regular própria (app Família), pela regra do core', () => {
+    const regular = {
+      ...ativo,
+      'x-auth-user-id': CONTA,
+      'x-auth-regular-session-id': SESSAO,
+      'x-auth-session-auth-time': '1796300000',
+    }
+    expect(lerResponsavel(regular)).toEqual({
+      contaId: CONTA,
+      equipe: false,
+      somenteLeitura: false,
+      sessaoId: SESSAO,
+    })
+    expect(() => lerJogador({ ...regular, 'x-auth-kids-context': 'parent' })).toThrow(
+      ForbiddenError,
+    )
+    for (const recusado of [
+      { ...regular, 'x-auth-kids-context': 'parent', 'x-auth-kids-session-id': SESSAO },
+      { ...regular, 'x-auth-kids-context': 'student' },
+      { ...regular, 'x-auth-account-id': CONTA },
+      { ...regular, 'x-auth-impersonator-id': PERFIL },
+      { ...regular, 'x-auth-desktop-device-id': PERFIL },
+      { ...regular, 'x-auth-regular-session-id': 'nao-e-uuid' },
+    ])
+      expect(() => lerResponsavel(recusado)).toThrow(ForbiddenError)
+  })
+
   test('headers faltando, conta inativa e sessão inconsistente', () => {
     expect(() => lerJogador({})).toThrow(UnauthorizedError)
     expect(() => lerJogador({ ...ativo, 'x-auth-user-id': 'lixo' })).toThrow(UnauthorizedError)
