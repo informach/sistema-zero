@@ -1279,6 +1279,11 @@ export interface GameTwoDNativeSpriteBinding {
   retire(): void
 }
 export interface GameTwoDNativePresentation {
+  /** Logical metrics already configured by the engine; never creates a stage in the head. */
+  stageSize(): Readonly<{ width: number; height: number }> | null
+  /** One owner-only phase around the authored simulation, once per physical frame. */
+  present(prepare: () => void, paint: () => void, onError: (error: unknown) => void): () => void
+
   /** Só aceita o sprite original criado pelo motor nesta geração, nunca uma cópia ou proxy. */
   bind(sprite: GameTwoDSprite, onClosed?: () => void): GameTwoDNativeSpriteBinding
   /** Câmera da participação, sem sobrescrever a intenção de câmera do projeto. */

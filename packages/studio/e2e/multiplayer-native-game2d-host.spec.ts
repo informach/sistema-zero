@@ -219,3 +219,92 @@ test('native camera preserves local intent and a retired sprite stops painting i
     canvases: 1,
   })
 })
+
+test('private presentation paints after authored clear and keeps rendering during the child pause', async ({
+  page,
+}) => {
+  await page.setContent('<canvas width="320" height="240" aria-label="Palco do jogo"></canvas>')
+  const result = await page.evaluate(async (source) => {
+    const target = window as unknown as {
+      SZGame2D: GameTwoDRuntimeApi
+      __SZ_MULTIPLAYER_ENGINE_BOOTSTRAP?: { registerGame2d(port: GameTwoDNativePresentation): void }
+    }
+    let port: GameTwoDNativePresentation | undefined
+    Object.defineProperty(target, '__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP', {
+      configurable: true,
+      value: {
+        registerGame2d(value: GameTwoDNativePresentation) {
+          port = value
+        },
+      },
+    })
+    const script = document.createElement('script')
+    script.textContent = source
+    document.head.append(script)
+    script.remove()
+    delete target.__SZ_MULTIPLAYER_ENGINE_BOOTSTRAP
+    if (!port || typeof port.present !== 'function')
+      throw new Error('The native presentation phase is missing')
+    const before = port.stageSize()
+    const api = target.SZGame2D
+    api.setupStage(320, 240)
+    const context = document.querySelector('canvas')?.getContext('2d')
+    if (!context) throw new Error('The stage is missing')
+    const sprite = api.createSprite({ w: 20, h: 20, color: '#0000ff' })
+    const binding = port.bind(sprite)
+    let childFrames = 0,
+      painted = 0,
+      errors = 0
+    const stop = port.present(
+      () => binding.apply({ x: 40, y: 60, w: 20, h: 20, angle: 0 }),
+      () => {
+        painted++
+        api.drawSprite(context, sprite)
+      },
+      () => {
+        errors++
+      },
+    )
+    api.gameLoop(() => {
+      childFrames++
+      context.fillStyle = '#ff0000'
+      context.fillRect(0, 0, 320, 240)
+    }, 'authored-clear')
+    const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+    await frame()
+    await frame()
+    await frame()
+    const blue = [...context.getImageData(50, 70, 1, 1).data]
+    api.pauseGame()
+    const childAtPause = childFrames,
+      paintedAtPause = painted
+    await frame()
+    await frame()
+    const paused = {
+      childUnchanged: childFrames === childAtPause,
+      presentationContinued: painted > paintedAtPause,
+    }
+    stop()
+    api.resumeGame()
+    await frame()
+    await frame()
+    const red = [...context.getImageData(50, 70, 1, 1).data]
+    port.dispose()
+    return {
+      before,
+      blue,
+      red,
+      paused,
+      errors,
+      canvases: document.querySelectorAll('canvas').length,
+    }
+  }, engine)
+  expect(result).toEqual({
+    before: null,
+    blue: [0, 0, 255, 255],
+    red: [255, 0, 0, 255],
+    paused: { childUnchanged: true, presentationContinued: true },
+    errors: 0,
+    canvases: 1,
+  })
+})

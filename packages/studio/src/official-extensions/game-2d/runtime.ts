@@ -9,7 +9,7 @@ import { gameTwoDCasualKitsRuntime } from './runtime/casualKits'
 import { gameTwoDClassicPlatformerRuntime } from './runtime/classicPlatformer'
 import { gameTwoDInputAndMotionRuntime } from './runtime/inputAndMotion'
 import { composeGameTwoDInspectionRuntime, gameTwoDInspectionRuntime } from './runtime/inspection'
-import { gameTwoDLifecycleRuntime } from './runtime/lifecycle'
+import { composeGameTwoDLifecycleRuntime, gameTwoDLifecycleRuntime } from './runtime/lifecycle'
 import { gameTwoDPhysicsRuntime } from './runtime/physics'
 import { composeGameTwoDSpritesRuntime, gameTwoDSpritesRuntime } from './runtime/sprites'
 import { gameTwoDStageRuntime } from './runtime/stage'
@@ -31,7 +31,7 @@ export function composeGameTwoDEngineSource(nativeHost: string): string {
     `(function () {
 ` +
     (nativeHost
-      ? '  var _multiplayerSpriteCreated;\n  var _multiplayerSpriteDestroyed;\n  var _multiplayerReadOwnData;\n  var _multiplayerSpriteVisible;\n'
+      ? '  var _multiplayerSpriteCreated;\n  var _multiplayerSpriteDestroyed;\n  var _multiplayerReadOwnData;\n  var _multiplayerSpriteVisible;\n  var _multiplayerPresentationFrame;\n'
       : '') +
     `  var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
   // ⚠️ Defensivo de propósito: a família deixou de vir embutida no runtime e passou
@@ -110,7 +110,7 @@ export function composeGameTwoDEngineSource(nativeHost: string): string {
 ` +
     (nativeHost ? composeGameTwoDSpritesRuntime(true) : gameTwoDSpritesRuntime) +
     gameTwoDTextSpritesRuntime +
-    gameTwoDLifecycleRuntime +
+    (nativeHost ? composeGameTwoDLifecycleRuntime(true) : gameTwoDLifecycleRuntime) +
     gameTwoDPhysicsRuntime +
     gameTwoDAudioRuntime +
     gameTwoDInputAndMotionRuntime +
