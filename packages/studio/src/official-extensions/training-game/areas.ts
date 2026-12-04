@@ -55,6 +55,19 @@ export interface ExtensionAreaSet {
   toStatement(children: readonly JSStatement[][]): JSStatement
   /** Reconhece o statement e devolve o conteúdo de cada moldura (ou null). */
   fromStatement(statement: JSStatement): JSStatement[][] | null
+  /** Monta os blocos de uma moldura sabendo qual é (IR → blocos). */
+  inFrame<T>(frame: string, run: () => T): T
+}
+
+/**
+ * A área do jogo cujos blocos estão sendo montados agora (IR → blocos). Um comando só vira bloco
+ * dentro da área dele; fora (na Ponte, `SZTreino.dizer` solto ou dentro da regra), o codec o deixa
+ * como código avançado, em vez de um bloco que não encaixa em lugar nenhum e se perde.
+ */
+let activeArea: TrainingArea | null = null
+
+export function currentTrainingArea(): TrainingArea | null {
+  return activeArea
 }
 
 const ORDER: readonly TrainingArea[] = ['look', 'rule', 'rounds']
@@ -77,5 +90,14 @@ export const TRAINING_AREA_SET: ExtensionAreaSet = {
     if (statement.type !== 'jt:game') return null
     const game = statement as TrainingGame
     return [game.jtLook, game.jtRule, game.jtRounds]
+  },
+  inFrame(frame, run) {
+    const previous = activeArea
+    activeArea = ORDER.find((area) => TRAINING_AREA_FRAMES[area] === frame) ?? null
+    try {
+      return run()
+    } finally {
+      activeArea = previous
+    }
   },
 }

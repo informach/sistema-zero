@@ -73,7 +73,13 @@ function methodBlock(entry: TrainingMethod): BlockDefinition {
     tooltip: entry.tooltip,
   }
   if (entry.value) return { ...base, output: 'JSValue' }
-  const check = TRAINING_AREA_CHECKS[entry.area ?? 'rule']
+  // Na regra, os blocos do jogo e os comandos comuns (variável, se, repetir) se encaixam uns nos
+  // outros: o corpo da regra é uma função. Fora das áreas do jogo, a checagem de posição
+  // (`placement` sem raiz nem contexto) continua recusando estes blocos.
+  const check =
+    (entry.area ?? 'rule') === 'rule'
+      ? RULE_CHILD_CHECKS
+      : TRAINING_AREA_CHECKS[entry.area ?? 'rule']
   if (entry.event)
     return {
       ...base,

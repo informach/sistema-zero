@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
 import { buildIRFromWorkspace } from '../../../blockly/buildIR'
+import { HTMLConnectionChecker } from '../../../blockly/htmlConnectionChecker'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
 import { buildWorkspaceStateFromIR } from '../../../blockly/workspaceState'
 import { compileStatements } from '../../../generators/js'
@@ -44,7 +45,10 @@ function roundTrip(code: string) {
   const ir = SZIRV2Schema.parse(
     normalizeSZIR({ html: [], css: [], js, extensions: [{ extensionId: 'jogo-de-treino' }] }),
   )
-  const workspace = new Blockly.Workspace()
+  // O mesmo verificador de encaixe do editor de verdade (BlocklyPanel).
+  const workspace = new Blockly.Workspace(
+    new Blockly.Options({ plugins: { connectionChecker: HTMLConnectionChecker } }),
+  )
   try {
     Blockly.serialization.workspaces.load(buildWorkspaceStateFromIR(ir), workspace)
     const saved = Blockly.serialization.workspaces.save(workspace)
@@ -112,5 +116,47 @@ describe('Jogo de Treino: código, IR e blocos', () => {
   test('chamada inválida fica como código, sem virar bloco errado', () => {
     const js = parseJS('SZTreino.responder("voar", 4);')
     expect(JSON.stringify(js)).not.toContain('jt:command')
+  })
+
+  const code = (ir: Parameters<typeof behaviorStatements>[0]) =>
+    compileStatements(behaviorStatements(ir), 0)
+
+  test('na regra, os comandos comuns e os do jogo se encaixam e voltam iguais', () => {
+    for (const source of [
+      'SZTreino.jogo({ regra: function () { let x = 3; SZTreino.certa(x); } });',
+      'SZTreino.jogo({ regra: function () { SZTreino.sortear("a", 1, 5); if (SZTreino.valor("a") > 2) { SZTreino.certa(1); } else { SZTreino.certa(2); } } });',
+    ]) {
+      const { ir, rebuilt, tops } = roundTrip(source)
+      expect(code(rebuilt)).toBe(code(ir))
+      expect(tops.every((type) => type.startsWith('sz_frame_'))).toBe(true)
+    }
+  })
+
+  test('comando do jogo fora da área dele vira código avançado, sem sumir', () => {
+    for (const [source, kept] of [
+      ['SZTreino.dizer("oi");', 'SZTreino.dizer("oi")'],
+      [
+        'SZTreino.jogo({ regra: function () { SZTreino.cenario("pronta:mar"); SZTreino.certa(1); } });',
+        'SZTreino.cenario("pronta:mar")',
+      ],
+      [
+        'document.addEventListener("click", function () { SZTreino.jogo({ regra: function () { SZTreino.certa(1); } }); });',
+        'SZTreino.jogo(',
+      ],
+    ] as const) {
+      const { rebuilt, tops } = roundTrip(source)
+      expect(code(rebuilt)).toContain(kept)
+      expect(tops.every((type) => type.startsWith('sz_frame_'))).toBe(true)
+    }
+  })
+
+  test('um segundo jogo fica como código, e as três áreas só aparecem uma vez', () => {
+    const { rebuilt, tops } = roundTrip(
+      'SZTreino.jogo({ regra: function () { SZTreino.certa(1); } }); SZTreino.jogo({ regra: function () { SZTreino.certa(2); } });',
+    )
+    expect(tops.filter((type) => type.startsWith('sz_frame_jt_'))).toHaveLength(3)
+    const text = code(rebuilt)
+    expect(text).toContain('SZTreino.certa(1)')
+    expect(text).toContain('SZTreino.certa(2)')
   })
 })

@@ -60,7 +60,7 @@ import {
   getBlockContract,
 } from './blockContracts'
 import { isGuidedDomAttributeName, isGuidedDomProperty } from './domSafety'
-import { extensionAreaChildren } from './extensionAreas'
+import { type ExtensionAreaSet, extensionAreaChildren, inExtensionArea } from './extensionAreas'
 import { paletteShadowType } from './paletteEntries'
 
 const ELEMENT_EVENT_BLOCK_TYPES: Partial<Record<EventKind, string>> = {
@@ -209,12 +209,16 @@ export function buildWorkspaceStateFromIR(
   // não para o ⚙️ Ao iniciar. Projeto sem a extensão não tem esse statement: nada muda.
   const startStatements: JSStatement[] = []
   const extensionAreaStatements: Array<[string, JSStatement[]]> = []
+  // As áreas existem uma vez: só o PRIMEIRO jogo vira áreas; outro fica no Ao iniciar, como código.
+  const splitSets = new Set<ExtensionAreaSet>()
   for (const statement of normalized.behavior.start) {
     const split = extensionAreaChildren(statement)
-    if (!split) startStatements.push(statement)
-    else
+    if (!split || splitSets.has(split.set)) startStatements.push(statement)
+    else {
+      splitSets.add(split.set)
       for (const [index, frame] of split.set.frames.entries())
         extensionAreaStatements.push([frame, split.children[index] ?? []])
+    }
   }
   let moldChildren: SerializedBlocklyBlock[]
   let startChildren: SerializedBlocklyBlock[]
@@ -226,7 +230,7 @@ export function buildWorkspaceStateFromIR(
     startChildren = statementsToBlocks(startStatements, true)
     extensionAreaChildrenBlocks = extensionAreaStatements.map(([frame, statements]) => [
       frame,
-      statementsToBlocks(statements, true),
+      inExtensionArea(frame, () => statementsToBlocks(statements, true)),
     ])
     eventChildren = statementsToBlocks(normalized.behavior.events, true)
     loopChildren = statementsToBlocks(normalized.behavior.loops, true)
@@ -755,6 +759,7 @@ function statementToBlockInner(stmt: JSStatement): SerializedBlocklyBlock | null
   const trainingBlock = trainingStatementToBlock(stmt, {
     expression: exprToValueBlock,
     statements: statementsToBlocks,
+    raw: rawJSBlock,
   })
   if (trainingBlock) return trainingBlock
   const rulesBlock = gameRulesStatementToBlock(stmt, {

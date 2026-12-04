@@ -1,6 +1,7 @@
 import type * as Blockly from 'blockly/core'
 import type { SerializedBlocklyBlock } from '../../codecs/types'
 import type { JSExpr, JSStatement } from '../../ir/schema'
+import { currentTrainingArea } from './areas'
 import {
   TRAINING_BLOCK_PREFIX,
   TRAINING_GLOBAL,
@@ -140,6 +141,8 @@ export function trainingExpressionToCode(
 export interface TrainingWorkspaceTools {
   expression(value: JSExpr): SerializedBlocklyBlock | null
   statements(values: JSStatement[]): SerializedBlocklyBlock[]
+  /** O bloco de código avançado com o código do statement (nada se perde). */
+  raw(statement: JSStatement): SerializedBlocklyBlock
 }
 
 function chain(children: SerializedBlocklyBlock[]): SerializedBlocklyBlock | undefined {
@@ -150,7 +153,7 @@ function chain(children: SerializedBlocklyBlock[]): SerializedBlocklyBlock | und
 function callToBlock(
   node: { method: string; args: JSExpr[]; __id?: string },
   entry: TrainingMethod,
-  tools: TrainingWorkspaceTools,
+  tools: Pick<TrainingWorkspaceTools, 'expression' | 'statements'>,
 ): SerializedBlocklyBlock | undefined {
   const fields: Record<string, string | number> = {}
   const inputs: NonNullable<SerializedBlocklyBlock['inputs']> = {}
@@ -178,13 +181,19 @@ export function trainingStatementToBlock(
   node: JSStatement,
   tools: TrainingWorkspaceTools,
 ): SerializedBlocklyBlock | undefined {
-  if (!isTrainingStatement(node) || node.type === 'jt:game') return undefined
+  if (!isTrainingStatement(node)) return undefined
+  // Um jogo que não está na raiz do Ao iniciar (dentro de outro código, ou um segundo jogo):
+  // as áreas só existem uma vez, então ele fica como código avançado.
+  if (node.type === 'jt:game') return tools.raw(node)
   const entry = trainingMethod(node.method)
   if (
     !entry ||
     !validTrainingArgs(node.method, node.args, node.type === 'jt:event' ? 'event' : 'command')
   )
     return undefined
+  // Um comando só vira bloco dentro da área dele (ver `currentTrainingArea`).
+  const area = currentTrainingArea()
+  if (area === null || (entry.area ?? 'rule') !== area) return tools.raw(node)
   const block = callToBlock(node, entry, tools)
   if (!block) return undefined
   if (node.type === 'jt:event') {
@@ -196,7 +205,7 @@ export function trainingStatementToBlock(
 
 export function trainingExpressionToBlock(
   node: JSExpr,
-  tools: TrainingWorkspaceTools,
+  tools: Pick<TrainingWorkspaceTools, 'expression' | 'statements'>,
 ): SerializedBlocklyBlock | undefined {
   if (!isTrainingExpression(node)) return undefined
   const entry = trainingMethod(node.method)

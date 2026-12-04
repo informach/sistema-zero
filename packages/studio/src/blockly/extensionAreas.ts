@@ -25,6 +25,12 @@ export function isExtensionAreaFrame(type: string): boolean {
   return EXTENSION_AREA_FRAME_TYPES.has(type)
 }
 
+/** Monta os blocos de uma moldura de extensão sabendo qual é (IR → blocos). */
+export function inExtensionArea<T>(frame: string, run: () => T): T {
+  const set = extensionAreaSetOfFrame(frame)
+  return set ? set.inFrame(frame, run) : run()
+}
+
 /** O conjunto de áreas dono de uma moldura. */
 export function extensionAreaSetOfFrame(type: string): ExtensionAreaSet | undefined {
   return EXTENSION_AREA_SETS.find((set) => set.frames.includes(type))
