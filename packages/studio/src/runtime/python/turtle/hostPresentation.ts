@@ -196,7 +196,10 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
     inspect: () => ({
       layer,
       sprites: [...sprites.values()].map((sprite) => ({ ...sprite })),
-      strokes: [...strokes.values()].map((stroke) => ({ ...stroke, points: [...stroke.points] })),
+      strokes: [...strokes.values()].map((stroke) => ({
+        ...stroke,
+        points: stroke.points.map(([x, y]): TurtlePresentationPoint => [x, y]),
+      })),
       hud: [...hud],
       notice,
       view: { ...view },
@@ -230,13 +233,32 @@ export function createTurtleHostPresentation(onChange: () => void): TurtleHostPr
           ctx.lineWidth = 1.5
           ctx.stroke()
           ctx.restore()
-          if (sprite.label) {
-            ctx.fillStyle = '#1f2937'
-            ctx.font = '600 12px system-ui, sans-serif'
-            ctx.textAlign = 'center'
-            ctx.textBaseline = 'top'
-            ctx.fillText(sprite.label, sprite.x, sprite.y + sprite.size + 8)
+        }
+        // Posições próximas não podem esconder a identidade da pessoa atrás de outro nome.
+        // A ordem por id mantém a mesma disposição ao reaplicar o estado confirmado.
+        ctx.font = '600 12px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'top'
+        const labels: { left: number; right: number; top: number; bottom: number }[] = []
+        for (const sprite of [...sprites.values()].sort((a, b) => a.id - b.id)) {
+          if (!sprite.visible || !sprite.label) continue
+          const half = ctx.measureText(sprite.label).width / 2 + 3
+          const left = sprite.x - half,
+            right = sprite.x + half
+          let top = sprite.y + sprite.size + 8
+          for (let row = 0; row < labels.length; row++) {
+            const collisions = labels.filter(
+              (box) =>
+                left < box.right && right > box.left && top < box.bottom && top + 14 > box.top,
+            )
+            if (!collisions.length) break
+            top = Math.max(...collisions.map((box) => box.bottom)) + 2
           }
+          labels.push({ left, right, top, bottom: top + 14 })
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'
+          ctx.fillRect(left, top, right - left, 14)
+          ctx.fillStyle = '#1f2937'
+          ctx.fillText(sprite.label, sprite.x, top)
         }
       } finally {
         ctx.restore()
