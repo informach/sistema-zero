@@ -1,0 +1,119 @@
+import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import type { GatewayModule } from '../server/gateway'
+import type { AuthTokens, SessionModule } from '../server/session'
+
+const NO_STORE = { 'cache-control': 'private, no-store' }
+
+/** Exatamente uma prova: a senha da conta ou o código que o Auth mandou ao e-mail do dono. */
+const StepUpBody = z.union([
+  z.object({ password: z.string().min(1).max(200) }).strict(),
+  z
+    .object({
+      code: z
+        .string()
+        .trim()
+        .regex(/^[0-9A-Za-z]{4,12}$/),
+    })
+    .strict(),
+])
+
+function isTokens(value: unknown): value is AuthTokens {
+  if (!value || typeof value !== 'object') return false
+  const tokens = value as Record<string, unknown>
+  return (
+    typeof tokens.accessToken === 'string' &&
+    typeof tokens.refreshToken === 'string' &&
+    typeof tokens.refreshExpiresIn === 'number'
+  )
+}
+
+function json(body: unknown, status: number) {
+  return NextResponse.json(body, { status, headers: NO_STORE })
+}
+
+/**
+ * Confirmar a identidade na sessão regular do Família (proposta Família 1.6). As ações sensíveis da
+ * área dos pais (remover perfil, consentir, gerar código de aparelho...) recebem do Auth
+ * `PARENT_REAUTH_REQUIRED` quando o login não é recente; esta rota renova o `auth_time` da MESMA
+ * família de sessão (`POST /auth/session/step-up`) e grava os tokens novos. Só a própria conta
+ * adulta: perfil, Kids e sessão de suporte são recusados aqui e de novo no Auth.
+ */
+export function createSessionStepUpRoutes(deps: {
+  session: Pick<SessionModule, 'getSession' | 'setSessionCookies'>
+  gateway: Pick<GatewayModule, 'gatewayFetch'>
+}) {
+  async function guard(): Promise<NextResponse | null> {
+    const user = await deps.session.getSession()
+    if (!user) return json({ error: { code: 'UNAUTHENTICATED' } }, 401)
+    if (user.act)
+      return json(
+        {
+          error: {
+            code: 'IMPERSONATION_FORBIDDEN',
+            message: 'A confirmação é da própria conta do responsável, sem sessão de suporte.',
+          },
+        },
+        403,
+      )
+    if (!user.regularSessionId || user.activeProfile || user.kids)
+      return json({ error: { code: 'OWN_ACCOUNT_REQUIRED' } }, 403)
+    return null
+  }
+
+  function upstreamFailure(status: number, body: unknown) {
+    if (status === 401 || status === 403 || status === 422 || status === 400 || status === 429)
+      return json(body ?? { error: { code: 'STEP_UP_FAILED' } }, status)
+    return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+  }
+
+  const confirm = {
+    POST: async (req: Request) => {
+      const refused = await guard()
+      if (refused) return refused
+      const parsed = StepUpBody.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return json(
+          {
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Informe a senha ou o código, nunca os dois.',
+            },
+          },
+          400,
+        )
+      let res: Awaited<ReturnType<typeof deps.gateway.gatewayFetch>>
+      try {
+        res = await deps.gateway.gatewayFetch('/auth/session/step-up', {
+          method: 'POST',
+          body: parsed.data,
+        })
+      } catch {
+        return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      }
+      if (res.status !== 200 && res.status !== 201) return upstreamFailure(res.status, res.body)
+      const tokens = (res.body as { tokens?: unknown } | null)?.tokens
+      if (!isTokens(tokens)) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      await deps.session.setSessionCookies(tokens)
+      return json({ ok: true }, 200)
+    },
+  }
+
+  const requestCode = {
+    POST: async () => {
+      const refused = await guard()
+      if (refused) return refused
+      let res: Awaited<ReturnType<typeof deps.gateway.gatewayFetch>>
+      try {
+        res = await deps.gateway.gatewayFetch('/auth/session/step-up/request', { method: 'POST' })
+      } catch {
+        return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      }
+      if (res.status !== 200 && res.status !== 201) return upstreamFailure(res.status, res.body)
+      const sent = (res.body as { sent?: unknown } | null)?.sent === true
+      return json({ ok: true, sent }, 200)
+    },
+  }
+
+  return { sessionStepUp: confirm, sessionStepUpRequest: requestCode }
+}

@@ -1,7 +1,7 @@
 import { nextJourneyCourse } from '@sistemazero/core/journey'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses, studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
-import { BookOpen, Play } from 'lucide-react'
+import { BookOpen, Play, Search } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { CourseCard } from '@/components/community/course-card'
@@ -11,24 +11,34 @@ import { RhythmCard } from '@/components/community/home/rhythm-card'
 import { ShowcaseNews } from '@/components/community/home/showcase-news'
 import { AdultCreatorNextStep } from '@/components/community/journey/creator'
 import { PageBody, SectionHeader } from '@/components/community/page'
+import { ChildLaterNotice } from '@/components/familia/home/child-later-notice'
+import { ChildWeekSection } from '@/components/familia/home/child-week'
+import { SavedShelf } from '@/components/familia/home/saved-shelf'
 import { greetingFor } from '@/lib/course-levels'
 import { nextLessonOf } from '@/lib/course-outline'
+import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
+import { readFamilyChildren } from '@/server/family-children'
 import {
   getMyCourse,
   getTeacherThreadsUnreadReadonly,
   listCatalog,
   listMyCourses,
+  listSavedCoursesReadonly,
   listTeacherThreadsReadonly,
 } from '@/server/members'
+import { isOwnAdultAccountSession } from '@/server/own-account'
+import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 
 /**
- * O Início adulto (o "Estúdio à noite", 25/10/2026): no palco, a saudação, o cartão "Continuar"
- * com a capa do jogo e o ritmo; na bancada, o módulo atual, os recados, os cursos da pessoa e, num
- * palco no pé, as novidades do Mural. Cada parte some sozinha quando o dado não existe.
+ * O Início do Família (proposta 1.8, telas "Início" com e sem filho): no alto, a saudação, a busca
+ * (leva ao Aprender), o cartão "Continuar" e o ritmo; embaixo, "A semana do filho" por criança, o
+ * aviso de quem deixou a criança para depois, o próximo passo da Jornada, o módulo atual, os
+ * recados, "Minha lista", os cursos da pessoa e as novidades do Mural. Cada parte some sozinha
+ * quando o dado não existe.
  */
 export default async function HomePage() {
   const collection = await listMyCourses()
@@ -37,15 +47,19 @@ export default async function HomePage() {
   if (collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const nativeCourses = requireStudyCourses(collection.body)
-  const [user, courses, threads, unread, gamification, catalog] = await Promise.all([
-    getSession(),
-    Promise.resolve(collection),
-    listTeacherThreadsReadonly().catch(() => null),
-    getTeacherThreadsUnreadReadonly().catch(() => null),
-    shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
-    // O catálogo dá ao próximo passo da jornada o curso que ainda não está em Meus cursos.
-    listCatalog().catch(() => null),
-  ])
+  const user = await getSession()
+  const [courses, threads, unread, gamification, catalog, saved, children, identity] =
+    await Promise.all([
+      Promise.resolve(collection),
+      listTeacherThreadsReadonly().catch(() => null),
+      getTeacherThreadsUnreadReadonly().catch(() => null),
+      shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
+      // O catálogo dá ao próximo passo da jornada o curso que ainda não está em Meus cursos.
+      listCatalog().catch(() => null),
+      listSavedCoursesReadonly().catch(() => null),
+      readFamilyChildren(user),
+      user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
+    ])
   if (courses.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   const myCourses = nativeCourses
@@ -64,6 +78,17 @@ export default async function HomePage() {
       ? (unread.body?.count ?? 0)
       : recentThreads.filter((thread) => thread.unread).length
 
+  const catalogCourses = catalog?.status === 200 ? (catalog.body?.courses ?? []) : []
+  const progressBySlug = new Map(myCourses.map((item) => [item.courseSlug, item.progress]))
+  const savedCourses = savedShelf(
+    saved?.status === 200 ? (saved.body?.courses ?? []) : [],
+    catalogCourses.map(
+      (item): LearnCourse => ({ ...item, progress: progressBySlug.get(item.courseSlug) ?? null }),
+    ),
+  )
+  const childLater = identity?.welcomeAudience === 'child_later' && children.length === 0
+  const onlyChild = children.length === 1 ? children[0] : null
+
   const firstName = user?.firstName?.trim()
   const greeting = `${greetingFor(new Date())}${firstName ? `, ${firstName}` : ''}`
 
@@ -81,6 +106,7 @@ export default async function HomePage() {
             ) : null}
             <h1 className="sz-h1">{greeting}</h1>
             <p className="sz-lead">
+              {onlyChild ? `Que bom te ver. Veja como foi a semana de ${onlyChild.name}. ` : ''}
               {next
                 ? `Sua próxima aula é a ${next.number}: ${next.lesson.title}. Está tudo salvo do jeito que você deixou.`
                 : nextCourse && !course
@@ -100,6 +126,19 @@ export default async function HomePage() {
                 Continuar
               </Link>
             ) : null}
+            {/* A busca do Início leva ao Aprender com o termo (`?q=`, o mesmo filtro de lá). */}
+            <form action="/aprender" method="get" role="search" className="mt-3 w-full max-w-xl">
+              <label className="flex min-h-[3.2rem] items-center gap-3 rounded-full border-2 border-input bg-card px-5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-(--ring)">
+                <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+                <span className="sr-only">Buscar curso</span>
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Buscar curso pelo nome"
+                  className="min-w-0 flex-1 bg-transparent py-2 text-foreground outline-none placeholder:text-muted-foreground"
+                />
+              </label>
+            </form>
           </div>
           {next && course ? (
             <div className="flex flex-col items-stretch gap-6 lg:flex-row">
@@ -120,12 +159,10 @@ export default async function HomePage() {
 
       {/* A BANCADA: o módulo da próxima aula, os recados e os cursos. */}
       <PageBody>
+        <ChildWeekSection profiles={children} />
+        {childLater ? <ChildLaterNotice /> : null}
         {curriculum ? (
-          <AdultCreatorNextStep
-            view={curriculum}
-            catalog={catalog?.status === 200 ? (catalog.body?.courses ?? []) : []}
-            mine={myCourses}
-          />
+          <AdultCreatorNextStep view={curriculum} catalog={catalogCourses} mine={myCourses} />
         ) : null}
         {next && course ? (
           <div className="flex flex-col items-start gap-7 lg:flex-row">
@@ -139,6 +176,8 @@ export default async function HomePage() {
         ) : (
           <RecadosCard threads={recentThreads} unread={unreadCount} />
         )}
+
+        <SavedShelf courses={savedCourses} />
 
         <section aria-labelledby="seus-cursos" className="flex flex-col gap-5">
           <SectionHeader

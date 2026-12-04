@@ -19,6 +19,7 @@ import type {
 import {
   CloneSameAudienceError,
   CourseConflictError,
+  CourseEquivalenceInUseError,
   CourseModalityLockedError,
   DuplicateSlugError,
   InvalidContentCommandError,
@@ -59,6 +60,7 @@ import { withEditorialPublicationInTransaction } from './editorial-publication-t
 import { lessonContentAvailable } from './lesson-availability'
 import { lockLessonStructure, syncLessonStructure } from './lesson-structure'
 import {
+  courseEquivalences,
   courses,
   kidsJourneyPolicy,
   lessonAttachments,
@@ -838,6 +840,18 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
 
   async deleteCourse(id: string): Promise<boolean> {
     return this.db.transaction(async (tx) => {
+      // Jornada única: a equivalência prende a cópia antiga e o curso canônico (FK restrict).
+      const [equivalence] = await tx
+        .select({ id: courseEquivalences.legacyCourseId })
+        .from(courseEquivalences)
+        .where(
+          or(
+            eq(courseEquivalences.legacyCourseId, id),
+            eq(courseEquivalences.canonicalCourseId, id),
+          ),
+        )
+        .limit(1)
+      if (equivalence) throw new CourseEquivalenceInUseError()
       await tx.delete(lessonCompletions).where(eq(lessonCompletions.courseId, id))
       const deleted = await tx
         .delete(courses)

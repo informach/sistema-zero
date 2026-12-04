@@ -1,5 +1,10 @@
 import type { KidsSessionClaim } from '@sistemazero/core/security'
-import { safeStudyDestination } from '@sistemazero/member-shell/lib/study-access'
+import {
+  requestedStudyDestination,
+  safeStudyDestination,
+} from '@sistemazero/member-shell/lib/study-access'
+
+export { requestedStudyDestination }
 
 /**
  * Para onde cada entrada leva. Puro e testável: as páginas de login e o formulário do
@@ -13,12 +18,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export function safeParentDestination(value: string | null | undefined): string | null {
   if (!value || /[\\\r\n]/.test(value)) return null
   return /^\/(?:pais|responsavel)(?:\/|\?|$)/.test(value) ? value : null
-}
-
-/** Destino de estudo pedido no link (uma aula, o Estúdio…), ou `null` sem destino próprio. */
-export function requestedStudyDestination(value: string | null | undefined): string | null {
-  const destination = safeStudyDestination(value ?? null)
-  return destination === '/' ? null : destination
 }
 
 /**

@@ -19,4 +19,7 @@ export const {
   submitQuizAttempt,
   listTeacherThreadsReadonly,
   getTeacherThreadsUnreadReadonly,
+  getProfileAllowanceReadonly,
+  listChildAvatarsReadonly,
+  listSavedCoursesReadonly,
 } = shell.members

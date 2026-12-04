@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 938190281607b6c60b40595de33b14f2cd855bca48520efc02117e3eb06f0d42
+ * Fontes SHA-256: ed09b3b8c49d547f9a4d4bd1e2bec977ddc9e6442f694c97c3d2748c9079d58d
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -188,6 +188,16 @@
   --etapa-7: oklch(0.45 0.19 265); /* anil */
   --etapa-lenda: oklch(0.66 0.16 75); /* dourado */
   --etapa-lenda-tinta: var(--foreground);
+  /* O posto das CRIANÇAS na área da família (`levelInfo` do member-shell lê `--level-<slug>`): os
+     mesmos tons, pela mesma posição. Na aula o tema Kids redeclara com os mesmos valores. */
+  --level-noob: var(--etapa-1);
+  --level-coder: var(--etapa-2);
+  --level-hacker: var(--etapa-3);
+  --level-explorer: var(--etapa-4);
+  --level-elite: var(--etapa-5);
+  --level-architect: var(--etapa-6);
+  --level-champion: var(--etapa-7);
+  --level-god: var(--etapa-lenda);
 
   /* O ZERO da logo oficial (`@sistemazero/ui/brand-logo`): o degradê da marca, um por fundo.
      Os painéis internos e o funil leem os MESMOS nomes (o componente virou compartilhado em
@@ -1749,6 +1759,32 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h2 {
       font-size: calc(1.45 * var(--sz-community-rem, 1rem));
     }
+  }
+}
+
+/*
+ * Cartão do jogo (`GameCardDialog` do member-shell, na página da criança): ao imprimir, SÓ o
+ * cartão aparece. O tema da aula traz a mesma regra, mas só vale dentro da aula; aqui ela vale na
+ * área da família. O botão "Imprimir" marca `body[data-print="game-card"]` e o afterprint limpa.
+ */
+@media print {
+  body:where(:not(:has(.sz-lesson-ui)))[data-print="game-card"] *,
+body[data-print="game-card"] * :where(.sz-community-chrome) {
+    visibility: hidden;
+  }
+  body:where(:not(:has(.sz-lesson-ui)))[data-print="game-card"] .game-card-print,
+body[data-print="game-card"] .game-card-print :where(.sz-community-chrome),
+body:where(:not(:has(.sz-lesson-ui)))[data-print="game-card"] .game-card-print *,
+body[data-print="game-card"] .game-card-print * :where(.sz-community-chrome) {
+    visibility: visible;
+  }
+  body:where(:not(:has(.sz-lesson-ui)))[data-print="game-card"] .game-card-print,
+body[data-print="game-card"] .game-card-print :where(.sz-community-chrome) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-width: calc(26 * var(--sz-community-rem, 1rem));
   }
 }
 /* Tema canônico da experiência de aula, compartilhado pelos dois públicos. */

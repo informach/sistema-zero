@@ -5,7 +5,8 @@ import { isLegend, type StageBadge, stageColor, stageInk } from '@/lib/journey-s
 
 export interface JourneyStepperItem {
   key: string
-  href: string
+  /** Sem endereço: o mapa só mostra (a Jornada de outra pessoa, acompanhada pelo responsável). */
+  href?: string
   title: string
   /** `bloqueada` (só no currículo): ainda não alcançada, cinza e sem link, como no Kids. */
   state: 'feita' | 'aqui' | 'fechada' | 'bloqueada'
@@ -24,6 +25,8 @@ export function JourneyStepper({
   legendReached,
   legendHref,
   legendLocked = false,
+  here = 'Você está aqui',
+  reachedLabel = 'Você chegou',
 }: {
   items: readonly JourneyStepperItem[]
   /** Posições da jornada, com a Lenda (`items.length + 1`). */
@@ -33,6 +36,9 @@ export function JourneyStepper({
   legendHref?: string
   /** A Lenda ainda não alcançada: cinza, com cadeado e sem link. */
   legendLocked?: boolean
+  /** Os rótulos de "onde a pessoa está" (outro nome quando o mapa é o do filho). */
+  here?: string
+  reachedLabel?: string
 }) {
   const legend = (
     <>
@@ -51,7 +57,7 @@ export function JourneyStepper({
         Lenda
       </span>
       <span className="text-[0.85rem] text-muted-foreground leading-tight">
-        {legendReached ? 'Você chegou' : legendHref ? 'As Maestrias' : 'Fim da jornada'}
+        {legendReached ? reachedLabel : legendHref ? 'As Maestrias' : 'Fim da jornada'}
       </span>
       {legendLocked ? <span className="sr-only">Ainda bloqueada</span> : null}
     </>
@@ -79,30 +85,44 @@ export function JourneyStepper({
               </span>
             </li>
           )
+        const body = (
+          <>
+            <StageMedal badge={badge} done={item.state === 'feita'} big={item.state === 'aqui'} />
+            <span
+              className={cn(
+                'text-[0.85rem] leading-tight',
+                item.state === 'aqui' ? 'font-bold' : 'text-muted-foreground',
+              )}
+            >
+              <span className="sr-only">Etapa {index + 1}: </span>
+              {item.title}
+            </span>
+            {item.state === 'aqui' ? (
+              <span className="sz-chip sz-chip-novo">{here}</span>
+            ) : item.state === 'feita' ? (
+              <span className="sz-chip sz-chip-ok">Concluída</span>
+            ) : null}
+          </>
+        )
         return (
           <li key={item.key} className="flex min-w-[5.4rem] flex-1 flex-col items-center">
-            <Link
-              href={item.href}
-              prefetch={false}
-              aria-current={item.state === 'aqui' ? 'step' : undefined}
-              className="flex flex-col items-center gap-2 rounded-[0.8rem] px-1.5 py-1 text-center text-foreground no-underline focus-visible:outline-3 focus-visible:outline-(--ring) focus-visible:outline-offset-2"
-            >
-              <StageMedal badge={badge} done={item.state === 'feita'} big={item.state === 'aqui'} />
-              <span
-                className={cn(
-                  'text-[0.85rem] leading-tight',
-                  item.state === 'aqui' ? 'font-bold' : 'text-muted-foreground',
-                )}
+            {item.href ? (
+              <Link
+                href={item.href}
+                prefetch={false}
+                aria-current={item.state === 'aqui' ? 'step' : undefined}
+                className="flex flex-col items-center gap-2 rounded-[0.8rem] px-1.5 py-1 text-center text-foreground no-underline focus-visible:outline-3 focus-visible:outline-(--ring) focus-visible:outline-offset-2"
               >
-                <span className="sr-only">Etapa {index + 1}: </span>
-                {item.title}
+                {body}
+              </Link>
+            ) : (
+              <span
+                aria-current={item.state === 'aqui' ? 'step' : undefined}
+                className="flex flex-col items-center gap-2 px-1.5 py-1 text-center"
+              >
+                {body}
               </span>
-              {item.state === 'aqui' ? (
-                <span className="sz-chip sz-chip-novo">Você está aqui</span>
-              ) : item.state === 'feita' ? (
-                <span className="sz-chip sz-chip-ok">Concluída</span>
-              ) : null}
-            </Link>
+            )}
           </li>
         )
       })}

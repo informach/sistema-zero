@@ -1,11 +1,10 @@
 import { ChevronDown, ChevronRight, LifeBuoy, MessagesSquare, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 import type { TeacherThreadSummaryView } from '@/lib/types'
-import { PRIMARY_ACTION } from '../_components/parent-actions'
+import { PRIMARY_ACTION, SECONDARY_ACTION } from '../_components/parent-actions'
 import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { PARENT_DOUBTS_TITLE } from '../parent-routes'
-import { ChildrenHelp, type HelpChild } from './children-help'
 
 /**
  * Canais próprios do atendimento (P1-14): valem antes de criar perfil e para famílias com
@@ -191,11 +190,8 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
 export function HelpContent({
   parentName,
   doubts = [],
-  kids = [],
 }: {
   parentName?: string
-  /** P1-14: as crianças da família; `null` = a lista não carregou agora. */
-  kids?: HelpChild[] | null
   /** As dúvidas dos cursos para pais; a parte só aparece depois da primeira. */
   doubts?: TeacherThreadSummaryView[]
 }) {
@@ -220,13 +216,9 @@ export function HelpContent({
               As dúvidas e os recados da criança com quem atende ficam visíveis para você. Não
               existe conversa privada entre a equipe e a criança.
             </p>
-            {kids === null ? (
-              <p role="alert" className="text-destructive text-sm">
-                Não conseguimos carregar as crianças da família agora. Recarregue a página.
-              </p>
-            ) : (
-              <ChildrenHelp items={kids} />
-            )}
+            <Link href="/pais/recados" className={`${SECONDARY_ACTION} self-start`}>
+              Ver as conversas no Sistema Zero Família
+            </Link>
           </section>
           <section aria-labelledby="help-steps" className="kids-carta flex flex-col gap-5 p-6">
             <h2 id="help-steps" className="sz-display text-xl">

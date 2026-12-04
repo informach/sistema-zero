@@ -69,8 +69,26 @@ export function createStudyAccessRoutes({
     },
     studyPrepare: {
       POST: async () => {
+        // A sessão regular do Família e a parental do Kids têm famílias de refresh distintas.
+        // Entrar na tela da criança também encerra a parental deste Kids, antes da escolha do
+        // perfil ou do código. O aparelho e uma sessão infantil já existente são preservados.
+        let sessionEnded = false
+        try {
+          const current = await session.getSession()
+          if (current?.kids?.kind === 'parent' && !current.act) {
+            if (!(await endSession())) return error('SESSION_REVOKE_FAILED', 503)
+            sessionEnded = true
+          }
+        } catch (unavailable) {
+          if (unavailable instanceof SessionUnavailableError)
+            return error('SERVICE_UNAVAILABLE', 503)
+          throw unavailable
+        }
         await study.prepareDevice()
-        return NextResponse.json({ ok: true })
+        return NextResponse.json(
+          { ok: true, sessionEnded },
+          { headers: { 'cache-control': 'no-store' } },
+        )
       },
     },
     studyDevice: { GET: async () => result(await study.recognize()) },

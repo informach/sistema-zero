@@ -1,0 +1,71 @@
+import { requestedStudyDestination } from '@sistemazero/member-shell/lib/study-access'
+import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
+import { redirect } from 'next/navigation'
+import { ProfilesUnavailable } from '@/components/familia/parents/profiles-unavailable'
+import { canViewParentArea } from '@/lib/parent-view-session'
+import { listChildAvatarsReadonly } from '@/server/members'
+import { readParentDashboard } from '@/server/parent-dashboard'
+import { readParentLearner } from '@/server/parent-learner-directory'
+import { listReadonly } from '@/server/profiles'
+import { getSession } from '@/server/session'
+import { childTabOf, familyHref } from '../../parent-routes'
+import { ChildClient } from './child-client'
+import { GuardedChildClient } from './guarded-child-client'
+
+export const dynamic = 'force-dynamic'
+
+export default async function ChildPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>
+  searchParams: Promise<{ aba?: string; aluno?: string }>
+}) {
+  const session = await getSession()
+  if (!session || !canViewParentArea(session)) redirect('/login')
+  const { id } = await params
+  const query = await searchParams
+  const studentDestination = requestedStudyDestination(query.aluno) ?? undefined
+  const entry = await readParentLearner(id)
+  if (entry.kind === 'unauthorized') redirect('/login')
+  if (entry.kind === 'not_found' || entry.kind === 'forbidden')
+    redirect(familyHref(studentDestination))
+  if (entry.kind !== 'ok') return <ProfilesUnavailable />
+  if (entry.value.kind === 'guarded_profile') {
+    const profile = entry.value.profile
+    const dashboard = profile.guardian.permissions.includes('read_progress')
+      ? await readParentDashboard(profile.profileId)
+      : null
+    return (
+      <GuardedChildClient
+        key={profile.profileId}
+        accountId={session.id}
+        parentName={session.firstName}
+        profile={profile}
+        dashboard={dashboard}
+        initialTab={childTabOf(query.aba)}
+        studentDestination={studentDestination}
+      />
+    )
+  }
+  const profilesRes = await listReadonly()
+  if (profilesRes.status !== 200) return <ProfilesUnavailable />
+  const profiles = profilesRes.body?.profiles ?? []
+  const profile = profiles.find((item) => item.id === id)
+  // Criança de outra família (ou removida): de volta à Família, sem dizer se o perfil existe.
+  if (!profile) redirect(familyHref(studentDestination))
+  const avatars = await listChildAvatarsReadonly([profile.id]).catch(() => null)
+  const photoUrl =
+    avatars?.status === 200 ? (avatars.body?.avatars?.[profile.id]?.photoUrl ?? null) : null
+  return (
+    <ChildClient
+      accountId={session.id}
+      parentName={session.firstName}
+      profile={profile}
+      photoUrl={photoUrl}
+      initialTab={childTabOf(query.aba)}
+      voiceAvailable={isVoiceInputConfigured()}
+      studentDestination={studentDestination}
+    />
+  )
+}

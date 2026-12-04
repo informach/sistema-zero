@@ -8,6 +8,7 @@ import { LearnerContentDownloadService } from './application/learning/learner-co
 import { LearnerCourseService } from './application/learning/learner-course.service'
 import { LearnerCoursesService } from './application/learning/learner-courses.service'
 import type { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
+import { LearnerSavedCoursesService } from './application/learning/learner-saved-courses.service'
 import type { LearnerSectionProgressionService } from './application/learning/learner-section-progression.service'
 import { LearningCourseAuthorization } from './application/learning/learning-course-authorization'
 import { LearningOwnIdentityService } from './application/learning/learning-own-identity.service'
@@ -29,6 +30,7 @@ import { DrizzleLearningCourseProgressReader } from './infrastructure/persistenc
 import { DrizzleLearningCourseRatingRepository } from './infrastructure/persistence/drizzle/learning-course-rating.repository'
 import { DrizzleLearningCourseStateReader } from './infrastructure/persistence/drizzle/learning-course-state.reader'
 import { DrizzleLearningLiveLessonReader } from './infrastructure/persistence/drizzle/learning-live-lesson.reader'
+import { DrizzleLearningSavedCourseRepository } from './infrastructure/persistence/drizzle/learning-saved-course.repository'
 
 export function createLearningCourseExecution(input: {
   db: Database
@@ -85,6 +87,12 @@ export function createLearningCourseExecution(input: {
       catalogue: input.courses,
       state: new DrizzleLearningCourseStateReader(db, clock),
       ratings: new DrizzleLearningCourseRatingRepository(db, clock),
+    }),
+    // "Minha lista" (Família 1.8): identidade própria da classificação, sem autorização de curso.
+    saved: new LearnerSavedCoursesService({
+      own,
+      courses: input.courses,
+      saved: new DrizzleLearningSavedCourseRepository(db, clock),
     }),
     certificates: new LearnerCertificateService({
       own,

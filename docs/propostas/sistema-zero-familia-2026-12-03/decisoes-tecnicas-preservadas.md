@@ -24,5 +24,6 @@ As diretrizes abaixo complementam a proposta comercial consolidada. As fontes de
 20. Ajuda segue origem:oficina ao educador;escola ao professor;uso familiar ao Sistema Zero conforme tipo. Cobrança/privacidade/denúncia protegida têm canais próprios.
 21. Operações financeiras, direitos e inscrições duráveis/idempotentes;resultado desconhecido exige conciliação. Fim de uma fonte conserva outras e continuidade30/90 com fim real e escopo.
 22. Identidade visual por sistema, módulos comuns, testes reais de fluxo/carga/arquivos/revogação, migração sem perder autoria/pagamentos e retirada do legado após aceite. Recursos nunca usados não exigem compatibilidade artificial.
+23. A comunidade adulta será substituída pelo Família. A direção confirmou apenas compradores de cursos avulsos adultos em produção, sem assinantes da comunidade. Preservar conta, beneficiário, compra, vigência, conteúdo, progresso e projetos; entrada sem filho ou assinatura obrigatórios. A migração não reinicia prazo nem cria cobrança. Ver [diretriz de transição e aceite](../../implantacao/admin-melhoria/transicao-comunidade-adulta.md).
 
 Prevalecem as novas regras:todo catálogo digital incluído,oficinas separadas,sem produto clínico,Família preserva aprendizagem adulta,70h/semana. SLA/preço/quota e quantidade de oficinas antigos não se tornam compromisso automático.
