@@ -981,23 +981,25 @@ function localCallToIR(
 export function multiplayerExpressionToIR(
   node: unknown,
   tools: Pick<MultiplayerParserTools, 'toExpr' | 'isSimpleValue' | 'isNamespaceAvailable'>,
-): JSExpr | undefined {
+): JSExpr | null | undefined {
   const call = asNode(node)
   if (call?.type !== 'CallExpression' || call.optional) return undefined
   const op = catalogOperation(localMethodName(call.callee))
-  if (!op || !(EXPR_OP_SET as ReadonlySet<string>).has(op) || !tools.isNamespaceAvailable(node))
-    return undefined
+  if (!op || !tools.isNamespaceAvailable(node)) return undefined
+  // A recognized API call that has no value block belongs to advanced code. Returning
+  // undefined would let the generic object codec invent an ordinary variable named mp.
+  if (!(EXPR_OP_SET as ReadonlySet<string>).has(op)) return null
   const exprOp = op as MultiplayerExprOp
   const args = Array.isArray(call.arguments) ? (call.arguments as unknown[]) : []
   const withId = MULTIPLAYER_EXPR_ID_OPS.has(exprOp)
-  if (args.length !== MULTIPLAYER_EXPR_ARITY[exprOp] + (withId ? 1 : 0)) return undefined
+  if (args.length !== MULTIPLAYER_EXPR_ARITY[exprOp] + (withId ? 1 : 0)) return null
   const id = withId ? stringLiteral(args[0]) : undefined
-  if (withId && (id === null || id === undefined || !isAuthorName(id))) return undefined
+  if (withId && (id === null || id === undefined || !isAuthorName(id))) return null
   const values = (withId ? [] : args).map((arg) => {
     const converted = tools.toExpr(arg)
     return tools.isSimpleValue(converted) ? converted : null
   })
-  if (values.some((value) => value === null)) return undefined
+  if (values.some((value) => value === null)) return null
   const result: MultiplayerExprNode = {
     type: 'mp:expr',
     op: exprOp,
