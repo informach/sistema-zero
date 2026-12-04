@@ -7,7 +7,7 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | --- | --- | --- | --- |
 | FAM-00 | P1 | Hooks internos do Auth interceptam healthcheck público | Correção isolada integrada na branch de revisão; aguarda CI/deploy |
 | FAM-01 | P1 | Fontes antigas de nome adulto reaparecem na projeção pública | Corrigido; provas HTTP/BFF e SQL verdes; CI pendente |
-| FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Em reprodução |
+| FAM-02 | P1 | Revisão de saída/moderação de apelido confiam só no papel do JWT | Corrigido; autoridade atual, corrida e rollback qualificados em SQL/HTTP |
 | FAM-03 | P1 | Tentativa de biblioteca perde contexto e prazo até os efeitos | Em reprodução |
 | FAM-04 | P1 | Retirada de segurança não serializa com writers da tentativa | Em reprodução |
 | FAM-05 | P1 | Roster do Mural familiar perde prazo e autorização até a resposta | Em reprodução |
@@ -17,10 +17,11 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-09 | P2 | Retomada ignora primeira aula iniciada sem conclusão | Corrigido; fatos da retomada conservados no catálogo e Início |
 | FAM-10 | P2 | Cartão semanal converte falha de leitura em zero ou ausência de limite | Corrigido; falhas e ausência explícita de limite diferenciadas |
 | FAM-11 | P1 | Aceitação de duas bases pode atravessar a entrega concorrente | Em reprodução |
-| FAM-12 | P2 | Anual familiar perde a origem factual do bônus | Em reprodução |
-| FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Em reprodução |
+| FAM-12 | P2 | Anual familiar perde a origem factual do bônus | Corrigido; integrado ao contrato atualizado do crédito do curso |
+| FAM-13 | P2 | Histórico v2 não impede bônus de primeira assinatura no retorno | Corrigido; histórico familiar factual conferido sem confundir outros produtos |
 | FAM-14 | P2 | Prefixo de 200 bases impede aviso anual devido das seguintes | Em reprodução |
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
+| FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | RED confirmado; correção em preparação |
 
 ## FAM-00 — readiness do Auth
 
@@ -65,6 +66,20 @@ teste entre serviços implantados. O teste SQL foi atualizado para exigir a proj
 exata `{userId}`; passou em PostgreSQL real descartável (2 testes/9 verificações,
 migrations oficiais e limpeza do banco próprio). Os tipos globais seguem pendentes do CI.
 
+## FAM-02 — administração revogada não continua autorizada pelo JWT
+
+RED real: JWT ainda válido com papel admin permitia revisar saída ou moderar apelido após
+rebaixamento, suspensão da conta ou revogação do SID. O comando agora exige sessão regular
+própria, carrega o vencimento original e relê papel/estado/sessão sob as travas, na mesma
+transação do efeito e da auditoria. Não usa guarda infantil ou impersonação para administração.
+Orçamento SQL e janela original limitam também espera por locks e conclusão do callback.
+
+Entrega isolada `974a659fe`, revisada e integrada como `9230ff752`. Repetição da coordenação
+na composição atual: **14 testes/155 verificações** (Auth HTTP/JWT e PostgreSQL reais,
+regressão de família e readiness). Inclui revogação concorrente esperando o commit e prazo
+vencido depois do UPDATE revertendo efeito e auditoria. Gateway é transporte controlado nessa
+prova; não foi declarado um login completo implantado. Nenhuma migration necessária.
+
 ## FAM-06 — anexos livres na comunidade parental
 
 A reprodução HTTP enviou arquivo ao `clube-dos-criadores-adulto` e recebeu 201. O servidor
@@ -100,6 +115,22 @@ Provas locais: Família 22 testes/81 verificações em seis arquivos; o cenário
 mais quatro casos internos da página SSR real sobre transporte simulado. O navegador de
 Início foi atualizado para a leitura parcial; sua execução completa permanece para o CI.
 
+## FAM-12 e FAM-13 — bônus da primeira base familiar
+
+O produtor passa a reconhecer o anual à vista pelos 12 meses do componente e a excluir
+renovação explícita. Bônus continua restrito ao dinheiro novo da base, sem extras/bibliotecas.
+A prova foi ajustada ao contrato factual `courseCredit` recebido no remoto (sem reintroduzir
+o argumento antigo de valor solto): base integral, abatida e integralmente financiada por
+crédito conservam o valor elegível correto. Funnel: 30 testes/116 verificações, incluindo a
+nova seleção de crédito e as regras de entrega.
+
+O consumidor de indicação agora confere o pagamento da aquisição v2 anterior, o `familyBasis`,
+o produto e o titular. Uma assinatura de biblioteca não ocupa a primeira base familiar;
+histórico indisponível não autoriza novo bônus. Referrals: 8 testes/19 verificações na
+composição integrada; regressão adicional da frente registrada no repasse. Não houve bônus
+ou pagamento real. Os dois ajustes foram incorporados de commits locais isolados, sem push
+das subtarefas e sem alterar suas worktrees.
+
 ## FAM-15 — crédito não é liberado enquanto uma cobrança ainda pode aparecer
 
 O avanço remoto `b489e19f1` incluiu a reserva do crédito no Payments. A revisão adicional
@@ -117,6 +148,14 @@ GREEN: serviço 13 testes/43 verificações; PostgreSQL real 4/13 (migrations of
 GUID próprio criado e apagado), incluindo cobrança tardia após 24 horas, exclusividade por
 curso/família e repetição. A operadora não foi acionada. Reversão de crédito já aplicado e
 orquestração pública continuam incrementos próprios e não recebem aceite por essas provas.
+
+## FAM-16 — recibo histórico do crédito
+
+Novo RED no código de crédito recebido: reservar A, liberar A, reservar/liberar B no mesmo
+curso e repetir A cria uma reserva nova (`created: true`) em vez do recibo RELEASED original.
+O índice/leitor só considera `metadata.courseCredit`; A mudou para `courseCreditHistory`.
+A consulta por claim antigo também deixa de encontrá-lo. A prova RED está preservada fora do
+CI enquanto se define a correção durável; não declarar esse contrato idempotente aceito.
 
 ## Funcionalidades parciais e gates, separados dos defeitos
 

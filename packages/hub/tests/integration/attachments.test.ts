@@ -85,11 +85,11 @@ describe('anexos', () => {
       }),
     )
     expect(created.status).toBe(201)
-    const threadId = (await created.json()).id
+    const { id: threadId } = (await created.json()) as { id: string }
     for (const actor of [headers, adminHeaders()]) {
       const registered = await registerAttachment(ctx, actor)
       expect(registered.status).toBe(201)
-      const attachmentId = (await registered.json()).id
+      const { id: attachmentId } = (await registered.json()) as { id: string }
       const topic = await ctx.app.handle(
         jsonRequest('POST', `/hub/channels/${channelId}/threads`, {
           headers: actor,

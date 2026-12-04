@@ -5,6 +5,11 @@ import { createAuthHttpGateway } from '../../src/infrastructure/gateways/auth-ht
 describe('AuthHttpGateway — identidade mínima da conta', () => {
   test('apelidos adultos usam contrato canônico, lotes limitados e nunca retornam contas não pedidas', async () => {
     const requested = Array.from({ length: 202 }, () => randomUUID())
+    const first = requested[0],
+      missingFirstBatch = requested[199],
+      missingLastBatch = requested[201]
+    if (!first || !missingFirstBatch || !missingLastBatch)
+      throw new Error('Lote de prova incompleto.')
     const outside = randomUUID()
     const calls: string[][] = []
     const gateway = createAuthHttpGateway({
@@ -28,12 +33,12 @@ describe('AuthHttpGateway — identidade mínima da conta', () => {
       },
     })
     expect(await gateway.getAdultPublicIdentities?.([])).toEqual(new Map())
-    const result = await gateway.getAdultPublicIdentities?.([...requested, requested[0]])
+    const result = await gateway.getAdultPublicIdentities?.([...requested, first])
     expect(calls.map((ids) => ids.length)).toEqual([200, 2])
     expect(result?.has(outside)).toBe(false)
-    expect(result?.get(requested[0])).toEqual({ nickname: 'Lua', moderated: false })
-    expect(result?.has(requested[199])).toBe(false)
-    expect(result?.has(requested[201])).toBe(false)
+    expect(result?.get(first)).toEqual({ nickname: 'Lua', moderated: false })
+    expect(result?.has(missingFirstBatch)).toBe(false)
+    expect(result?.has(missingLastBatch)).toBe(false)
   })
   test('identidade adulta recusa contrato legado e resposta indisponível', async () => {
     for (const response of [

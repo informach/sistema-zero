@@ -12,8 +12,10 @@ import {
   MONTHLY_PLAN,
 } from '../fixtures/family-order'
 
-function build(items: Parameters<typeof familyQuote>[0]) {
+function build(items: Parameters<typeof familyQuote>[0], credit = 0) {
   const quote = familyQuote(items)
+  const base = quote.components.find((item) => item.benefits.familyProfileCapacity > 0)
+  if (credit > 0 && !base) throw new Error('Crédito sem base na prova.')
   return buildFamilyOrder({
     orderId: randomUUID(),
     accountId: randomUUID(),
@@ -21,7 +23,8 @@ function build(items: Parameters<typeof familyQuote>[0]) {
     acceptances: acceptancesFor(quote),
     libraryIds: { school: randomUUID() },
     workshops: [],
-    courseCredit: null,
+    courseCredit:
+      credit > 0 && base ? { baseComponentId: base.componentId, creditCents: credit } : null,
     acceptedAt: '2026-12-01T12:02:00.000Z',
   }).snapshot
 }
