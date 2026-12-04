@@ -17,6 +17,7 @@ import type { ListRecoveryReviewService } from '../../../application/subscriptio
 import type { RecoveryPolicyService } from '../../../application/subscription-recovery/recovery-policy.service'
 import type { ResolveSupersededRecoveryService } from '../../../application/subscription-recovery/resolve-superseded-recovery.service'
 import type { ReviewHistoricalAdmissionService } from '../../../application/subscription-recovery/review-historical-admission.service'
+import { ValidationError } from '../../../domain/shared/errors'
 import { requireAdmin, requireAdminWrite } from '../admin-auth'
 import {
   AdminIdParam,
@@ -284,9 +285,19 @@ export function adminRoutes(deps: AdminRoutesDeps) {
       // ── Escrita admin (POST/DELETE não-idempotentes → o gateway não faz retry) ──
       .post(
         '/payments/:id/refund',
-        async ({ params, headers }) => {
+        async ({ params, headers, body }) => {
           requireAdminWrite(headers, deps.requireAdminEnabled, deps.internalToken)
-          return deps.refundPayment.execute(params.id)
+          const acknowledgment = readRefundBody(body)
+          if (!acknowledgment) return deps.refundPayment.execute(params.id)
+          // A conferência do pedido ligado fica no nome de quem é da equipe, nunca de um acesso
+          // assistido.
+          if (headers['x-auth-impersonator-id'])
+            throw new ForbiddenError('Entre com a própria conta da equipe para conferir o estorno.')
+          const actorId = headers['x-auth-user-id']?.trim()
+          if (!actorId) throw new UnauthorizedError('Autenticação necessária')
+          return deps.refundPayment.execute(params.id, {
+            courseCreditAcknowledgment: { ...acknowledgment, actorId },
+          })
         },
         { params: AdminIdParam },
       )
@@ -305,6 +316,18 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         { params: AdminIdParam },
       )
   )
+}
+
+const RefundBody = z.strictObject({
+  courseCreditAcknowledgment: z.strictObject({ claimId: z.uuid(), orderId: z.uuid() }),
+})
+
+/** Corpo opcional: sem corpo é o estorno de sempre; com corpo, só a conferência do crédito. */
+function readRefundBody(body: unknown): { claimId: string; orderId: string } | null {
+  if (body === undefined || body === null || body === '') return null
+  const parsed = RefundBody.safeParse(body)
+  if (!parsed.success) throw new ValidationError('Conferência do estorno inválida.')
+  return parsed.data.courseCreditAcknowledgment
 }
 
 function clampLimit(limit: number | undefined): number {

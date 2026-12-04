@@ -43,17 +43,33 @@ estados RESERVED → EXECUTING → APPLIED | RELEASED), métodos no `PaymentAggr
   `sub:<id>:charge:<chargeId da origem confirmada>`. Teste: `tests/application/course-credit-first-charge.test.ts`.
 - Rollout: **Payments antes de Funnel**. O corpo de `POST /subscriptions` não é estrito: um Payments
   antigo descartaria o `courseCreditId` e cobraria a primeira mensalidade reduzida sem conferir a reserva.
-- **Estorno do curso**: reserva não usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada
-  ou aplicada → `COURSE_CREDIT_IN_USE` (409). A conferência da equipe para estornar curso já usado
-  é o incremento seguinte.
+- **Estorno do curso** ("Estorno do avulso invalida crédito ainda não usado. Se já houve uso,
+  vincular os pedidos para conciliação… sem criar cobrança automática de surpresa"): reserva não
+  usada é devolvida no mesmo CAS (`SOURCE_REFUNDED`); iniciada (pedido em andamento) →
+  `COURSE_CREDIT_IN_USE` (409, espera). **Aplicada** (passo 8) só com a conferência da equipe:
+  `POST /payments/admin/payments/:id/refund` aceita o corpo OPCIONAL e estrito
+  `{courseCreditAcknowledgment: {claimId, orderId}}` (sem corpo = o estorno de sempre; corpo fora
+  do contrato → 400). Sem ela → 409 `COURSE_CREDIT_REFUND_ACK_REQUIRED`; reserva ou pedido
+  diferentes do que a tela mostrou (ou conferência sem crédito aplicado) → 409
+  `COURSE_CREDIT_CONFLICT`. O ator vem do `x-auth-user-id` e acesso assistido
+  (`x-auth-impersonator-id`) é recusado (403). `PaymentAggregate.requestRefund(now, ack)` grava
+  `metadata.courseCreditRefundAcknowledgment` `{claimId, orderId, familyId, amountInCents,
+  actorId, acknowledgedAt}` NO MESMO CAS da operação de estorno, conferido pelo leitor estrito
+  ANTES de gravar (ator fora do registro → 400, nada gravado). A reserva continua APPLIED (o
+  desconto aconteceu) e nenhuma cobrança nasce daqui: o pedido ligado fica para a conciliação.
+  `AdminPaymentView.courseCredit` (`id`, `orderId`, `familyId`, `buyerAccountId`,
+  `amountInCents`, `state`, `refundAcknowledgment`) leva isso ao Admin. Borda:
+  `payments-admin-refund` ganhou `maxBodyBytes: 1024`.
 - **Banco** (migration `0039_bizarre_abomination`, só três índices únicos parciais em `payments`):
   id da reserva, (consumidor, operação) e **uma reserva viva por família** (`state <> 'RELEASED'`).
   A recusa do índice da família vira `COURSE_CREDIT_FAMILY_TAKEN` (409).
-- `courseCredit*` é reservado ao sistema (`assertRefundMetadataNotSupplied`) e sai das leituras
-  públicas (`payment-view.ts`).
-- Provas: `tests/application/course-credit.test.ts`, `tests/db/course-credit.test.ts` (duas abas
-  no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do curso
-  avulso" de `tests/integration/http-server.test.ts`.
+- `courseCredit*` (incl. `courseCreditRefundAcknowledgment`) é reservado ao sistema
+  (`assertRefundMetadataNotSupplied`) e sai das leituras públicas (`payment-view.ts`).
+- Provas: `tests/application/course-credit.test.ts` (inclui o estorno do curso já usado: sem
+  conferência, tela velha, ator inválido e a conferência gravada), `tests/db/course-credit.test.ts`
+  (duas abas no mesmo curso, uma família um crédito, repetição pelo índice) e o bloco "crédito do
+  curso avulso" de `tests/integration/http-server.test.ts` (rota do estorno com e sem corpo,
+  corpo extra, acesso assistido, sem ator, tela velha).
 
 ## Pausa mensal da família (proposta Família, 04/12/2026)
 

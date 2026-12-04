@@ -1,3 +1,7 @@
+import type {
+  CourseCreditClaim,
+  CourseCreditRefundAcknowledgment,
+} from '../../domain/payment/course-credit-claim'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { PeriodConfirmationAudit } from '../../domain/payment/period-confirmation'
 import type { RefundOperation } from '../../domain/payment/refund-operation'
@@ -32,6 +36,19 @@ export interface AdminPaymentView extends PaymentView {
     targetSubscriptionId: string
     amountInCents: string
     state: 'RESERVED' | 'EXECUTING' | 'UNKNOWN' | 'APPLIED' | 'RELEASED'
+  } | null
+  /**
+   * Crédito deste curso avulso num pedido da família (proposta Família). APPLIED = já abateu a
+   * assinatura: o estorno pede a conferência do pedido ligado (`refundAcknowledgment` depois).
+   */
+  courseCredit: {
+    id: string
+    orderId: string
+    familyId: string
+    buyerAccountId: string
+    amountInCents: string
+    state: CourseCreditClaim['state']
+    refundAcknowledgment: CourseCreditRefundAcknowledgment | null
   } | null
 }
 
@@ -70,5 +87,21 @@ export function toAdminPaymentView(payment: PaymentAggregate): AdminPaymentView 
           state: payment.planChangeCredit.state,
         }
       : null,
+    courseCredit: courseCreditView(payment),
+  }
+}
+
+function courseCreditView(payment: PaymentAggregate): AdminPaymentView['courseCredit'] {
+  const claim = payment.courseCredit
+  if (!claim) return null
+  const acknowledgment = payment.courseCreditRefundAcknowledgment
+  return {
+    id: claim.id,
+    orderId: claim.orderId,
+    familyId: claim.familyId,
+    buyerAccountId: claim.buyerAccountId,
+    amountInCents: claim.amountInCents,
+    state: claim.state,
+    refundAcknowledgment: acknowledgment?.claimId === claim.id ? acknowledgment : null,
   }
 }

@@ -23,7 +23,16 @@ export class RefundPaymentService {
     private readonly credits?: PlanChangeCreditService,
   ) {}
 
-  async execute(id: string): Promise<AdminPaymentView> {
+  /**
+   * `courseCreditAcknowledgment`: a equipe conferiu o pedido da família que já usou o crédito
+   * deste curso (`claimId`/`orderId` da tela) e quem conferiu (`actorId`, conta da equipe).
+   */
+  async execute(
+    id: string,
+    options: Readonly<{
+      courseCreditAcknowledgment?: Readonly<{ claimId: string; orderId: string; actorId: string }>
+    }> = {},
+  ): Promise<AdminPaymentView> {
     const payment = await this.load(id)
     if (payment.status === 'REFUNDED') return toAdminPaymentView(payment)
     if (payment.status !== 'PAID') throw new PaymentNotRefundableError(payment.status)
@@ -34,7 +43,7 @@ export class RefundPaymentService {
     )
       await this.credits?.releaseIfReverted(payment)
     // Reserva e identidade de execução são uma única gravação. Não existe READY durável.
-    const operation = payment.requestRefund(this.clock())
+    const operation = payment.requestRefund(this.clock(), options.courseCreditAcknowledgment)
     if (!operation) {
       const existing = payment.refundOperation
       // Um executor vivo mantém autoridade. UNKNOWN/PENDING só podem ser consultados.

@@ -2399,7 +2399,7 @@ describe('Rota interna S2S (/payments/internal/payments/:id — leitura p/ o fis
 describe('crédito do curso avulso: rotas do consumidor (proposta Família)', () => {
   const owner = '22222222-2222-4222-8222-222222222222'
 
-  async function paidCourse(repo: InMemoryPaymentRepository) {
+  async function paidCourse(repo: InMemoryPaymentRepository, withPixCharge = false) {
     const created = PaymentAggregate.create({
       consumerId: 'sys-a',
       amount: Money.fromCents(19700),
@@ -2407,6 +2407,11 @@ describe('crédito do curso avulso: rotas do consumidor (proposta Família)', ()
       idempotencyKey: IdempotencyKey.create(`curso-${crypto.randomUUID()}`),
       metadata: { accountUserId: owner },
     })
+    if (withPixCharge)
+      created.registerProviderCharge({
+        providerPaymentId: 'prov-curso',
+        txid: `curso${crypto.randomUUID().replaceAll('-', '')}`.slice(0, 35),
+      })
     created.markPaid(new Date())
     await repo.save(created)
     return created.id
@@ -2482,6 +2487,68 @@ describe('crédito do curso avulso: rotas do consumidor (proposta Família)', ()
     )
     expect(await sources.json()).toMatchObject({
       sources: [{ paymentId: sourcePaymentId, paidCents: 19700, claim: { state: 'applied' } }],
+    })
+  })
+
+  test('estorno do curso já usado pede a conferência do pedido ligado, no nome da equipe', async () => {
+    const { app, repo } = buildApp()
+    const sourcePaymentId = await paidCourse(repo, true)
+    const orderId = crypto.randomUUID()
+    const created = await app.handle(
+      post('/payments/course-credits', {
+        operationId: crypto.randomUUID(),
+        orderId,
+        familyId: crypto.randomUUID(),
+        sourcePaymentId,
+        buyerAccountId: owner,
+        amountCents: 19700,
+      }),
+    )
+    const { claim } = (await created.json()) as { claim: { id: string } }
+    await app.handle(post(`/payments/course-credits/${claim.id}/apply`, { zeroCharge: true }))
+    const url = `http://localhost/payments/admin/payments/${sourcePaymentId}/refund`
+    const refund = (body?: unknown, headers: Record<string, string> = adminHeaders()) =>
+      app.handle(
+        new Request(url, {
+          method: 'POST',
+          headers:
+            body === undefined ? headers : { ...headers, 'content-type': 'application/json' },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        }),
+      )
+    const acknowledgment = { courseCreditAcknowledgment: { claimId: claim.id, orderId } }
+
+    const bare = await refund()
+    expect(bare.status).toBe(409)
+    expect(await bare.json()).toMatchObject({
+      error: { code: 'COURSE_CREDIT_REFUND_ACK_REQUIRED' },
+    })
+    const extra = await refund({ ...acknowledgment, amountInCents: 1 })
+    expect(extra.status).toBe(400)
+    const assisted = await refund(acknowledgment, {
+      ...adminHeaders(),
+      'x-auth-impersonator-id': 'outra-pessoa',
+    })
+    expect(assisted.status).toBe(403)
+    const { 'x-auth-user-id': _actor, ...anonymous } = adminHeaders()
+    expect((await refund(acknowledgment, anonymous)).status).toBe(401)
+    const stale = await refund({
+      courseCreditAcknowledgment: { claimId: claim.id, orderId: crypto.randomUUID() },
+    })
+    expect(stale.status).toBe(409)
+    expect(await stale.json()).toMatchObject({ error: { code: 'COURSE_CREDIT_CONFLICT' } })
+    expect((await repo.findById(sourcePaymentId))?.status).toBe('PAID')
+
+    const done = await refund(acknowledgment)
+    expect(done.status).toBe(200)
+    expect(await done.json()).toMatchObject({
+      status: 'REFUNDED',
+      courseCredit: {
+        id: claim.id,
+        orderId,
+        state: 'APPLIED',
+        refundAcknowledgment: { claimId: claim.id, orderId, actorId: 'qa-admin' },
+      },
     })
   })
 })

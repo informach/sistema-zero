@@ -94,6 +94,31 @@ export class CourseCreditInUseError extends DomainError {
   }
 }
 
+export class CourseCreditRefundAcknowledgmentRequiredError extends DomainError {
+  readonly code = 'COURSE_CREDIT_REFUND_ACK_REQUIRED'
+  constructor() {
+    super(
+      'O crédito deste curso já abateu a assinatura de uma família. Confira o pedido ligado e confirme que viu antes de estornar o curso.',
+    )
+  }
+}
+
+/**
+ * Estorno de um curso cujo crédito JÁ foi aplicado (proposta Família: "Se já houve uso, vincular
+ * os pedidos para conciliação e tratamento dos direitos aplicáveis, sem criar cobrança automática
+ * de surpresa"). A equipe confere o pedido que usou o crédito; o registro liga o estorno ao pedido
+ * e diz quem conferiu. A reserva continua APPLIED: o desconto aconteceu, e nenhuma cobrança nova
+ * nasce daqui.
+ */
+export interface CourseCreditRefundAcknowledgment {
+  claimId: string
+  orderId: string
+  familyId: string
+  amountInCents: string
+  actorId: string
+  acknowledgedAt: string
+}
+
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const STATES = ['RESERVED', 'EXECUTING', 'APPLIED', 'RELEASED'] as const
 const REASONS = ['BEFORE_TARGET_EXECUTION', 'TARGETS_UNPAID', 'SOURCE_REFUNDED'] as const
@@ -245,4 +270,29 @@ export function courseCreditAuthorizesCharge(
     return false
   const elapsed = now.getTime() - Date.parse(claim.startedAt ?? '')
   return Number.isFinite(elapsed) && elapsed >= 0 && elapsed < COURSE_CREDIT_CHARGE_AUTHORITY_MS
+}
+
+export function readCourseCreditRefundAcknowledgment(
+  value: unknown,
+): CourseCreditRefundAcknowledgment | null {
+  if (value === undefined) return null
+  if (
+    !record(value) ||
+    Object.keys(value).length !== 6 ||
+    !id(value.claimId) ||
+    !id(value.orderId) ||
+    !id(value.familyId) ||
+    !cents(value.amountInCents) ||
+    !text(value.actorId) ||
+    !instant(value.acknowledgedAt)
+  )
+    throw new ValidationError('Conferência do estorno do curso persistida inválida')
+  return {
+    claimId: value.claimId,
+    orderId: value.orderId,
+    familyId: value.familyId,
+    amountInCents: value.amountInCents,
+    actorId: value.actorId,
+    acknowledgedAt: value.acknowledgedAt,
+  }
 }

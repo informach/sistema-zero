@@ -25,8 +25,10 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   renovação → "O crédito do curso vale na assinatura familiar.". `buildFamilyOrder` recebe
   `courseCredit {baseComponentId, creditCents}`, aloca com `applyCourseCreditToBase` e, na base
   recorrente, recusa crédito acima do teto ("O crédito do curso passa do que a primeira
-  mensalidade comporta."). Mensal com primeira cobrança de R$ 0 é o passo 9. Ainda NÃO entram:
-  cupom (`couponCents: 0`) e o estorno de curso já usado.
+  mensalidade comporta."). Mensal com primeira cobrança de R$ 0 é o passo 9. Ainda NÃO entra o
+  cupom (`couponCents: 0`). O estorno do curso já usado é do Payments + Admin (conferência do
+  pedido ligado, a reserva fica APPLIED e o pedido NÃO é cobrado de novo; ver o CLAUDE.md do
+  Payments).
 - **Autorização do titular** (passo 7, "Se quem contrata for o outro adulto, o titular autoriza o
   uso do benefício"): tabela `course_credit_authorizations` (migration `0034`, tabela nova; uma
   viva por família e curso pelo único parcial `revoked_at is null`; CHECK titular ≠ adulto;

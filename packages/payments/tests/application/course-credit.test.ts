@@ -6,11 +6,13 @@ import {
   CourseCreditConflictError,
   CourseCreditInUseError,
   CourseCreditNotEligibleError,
+  CourseCreditRefundAcknowledgmentRequiredError,
   CourseCreditReleasePendingError,
   CourseCreditSourceBusyError,
 } from '../../src/domain/payment/course-credit-claim'
 import { PaymentAggregate, type PaymentSnapshot } from '../../src/domain/payment/payment.aggregate'
 import { assertRefundMetadataNotSupplied } from '../../src/domain/payment/refund-operation'
+import { ValidationError } from '../../src/domain/shared/errors'
 import type { Currency } from '../../src/domain/value-objects/money'
 import {
   FakePixGateway,
@@ -214,7 +216,100 @@ describe('crédito do curso avulso no pagamento do curso (proposta Família)', (
       CourseCreditConflictError,
     )
     const refund = new RefundPaymentService(repo, new FakePixGateway(), silentLogger)
-    expect(await failure(refund.execute(source.id))).toBeInstanceOf(CourseCreditInUseError)
+    expect(await failure(refund.execute(source.id))).toBeInstanceOf(
+      CourseCreditRefundAcknowledgmentRequiredError,
+    )
+    expect((await repo.findById(source.id))?.status).toBe('PAID')
+  })
+
+  test('curso já usado: estorno só com a conferência do pedido ligado, sem cobrança nova', async () => {
+    const { repo, service, command, source } = await setup()
+    const { claim } = await service.reserve(consumer, command)
+    await service.apply(consumer, claim.id, true)
+    const refund = new RefundPaymentService(
+      repo,
+      new FakePixGateway(),
+      silentLogger,
+      () => new Date('2026-12-05T10:00:00.000Z'),
+    )
+    const actorId = randomUUID()
+    // Ator fora do registro legível é recusado antes de gravar (a linha nunca fica ilegível).
+    expect(
+      await failure(
+        refund.execute(source.id, {
+          courseCreditAcknowledgment: {
+            claimId: claim.id,
+            orderId: command.orderId,
+            actorId: 'x'.repeat(201),
+          },
+        }),
+      ),
+    ).toBeInstanceOf(ValidationError)
+    expect((await repo.findById(source.id))?.courseCreditRefundAcknowledgment).toBeNull()
+    // Tela velha (outra reserva ou outro pedido) não estorna nada.
+    for (const stale of [
+      { claimId: randomUUID(), orderId: command.orderId },
+      { claimId: claim.id, orderId: randomUUID() },
+    ]) {
+      expect(
+        await failure(
+          refund.execute(source.id, { courseCreditAcknowledgment: { ...stale, actorId } }),
+        ),
+      ).toBeInstanceOf(CourseCreditConflictError)
+      expect((await repo.findById(source.id))?.status).toBe('PAID')
+    }
+    const view = await refund.execute(source.id, {
+      courseCreditAcknowledgment: { claimId: claim.id, orderId: command.orderId, actorId },
+    })
+    expect(view.status).toBe('REFUNDED')
+    const acknowledgment = {
+      claimId: claim.id,
+      orderId: command.orderId,
+      familyId: command.familyId,
+      amountInCents: '19700',
+      actorId,
+      acknowledgedAt: '2026-12-05T10:00:00.000Z',
+    }
+    expect(view.courseCredit).toEqual({
+      id: claim.id,
+      orderId: command.orderId,
+      familyId: command.familyId,
+      buyerAccountId: owner,
+      amountInCents: '19700',
+      state: 'APPLIED',
+      refundAcknowledgment: acknowledgment,
+    })
+    // O desconto aconteceu: a reserva segue aplicada e o pedido ligado fica para conciliação.
+    const after = await repo.findById(source.id)
+    expect(after?.courseCredit?.state).toBe('APPLIED')
+    expect(after?.courseCreditRefundAcknowledgment).toEqual(acknowledgment)
+    expect(after?.refundOperation).toBeTruthy()
+    // Repetir depois de estornado não muda nada.
+    expect((await refund.execute(source.id)).status).toBe('REFUNDED')
+  })
+
+  test('conferência sem crédito aplicado é tela velha', async () => {
+    const free = await setup()
+    const refund = new RefundPaymentService(free.repo, new FakePixGateway(), silentLogger)
+    const ack = { claimId: randomUUID(), orderId: randomUUID(), actorId: randomUUID() }
+    expect(
+      await failure(refund.execute(free.source.id, { courseCreditAcknowledgment: ack })),
+    ).toBeInstanceOf(CourseCreditConflictError)
+    const reserved = await setup()
+    const { claim } = await reserved.service.reserve(consumer, reserved.command)
+    const refund2 = new RefundPaymentService(reserved.repo, new FakePixGateway(), silentLogger)
+    expect(
+      await failure(
+        refund2.execute(reserved.source.id, {
+          courseCreditAcknowledgment: {
+            ...ack,
+            claimId: claim.id,
+            orderId: reserved.command.orderId,
+          },
+        }),
+      ),
+    ).toBeInstanceOf(CourseCreditConflictError)
+    expect((await reserved.repo.findById(reserved.source.id))?.courseCredit?.state).toBe('RESERVED')
   })
 
   test('com cobrança: inicia com as chaves e aplica só com o pagamento do pedido pago', async () => {
@@ -351,7 +446,7 @@ describe('crédito do curso avulso no pagamento do curso (proposta Família)', (
   })
 
   test('metadados do crédito do curso são reservados ao sistema na criação', () => {
-    for (const key of ['courseCredit', 'courseCreditHistory'])
+    for (const key of ['courseCredit', 'courseCreditHistory', 'courseCreditRefundAcknowledgment'])
       expect(() => assertRefundMetadataNotSupplied({ [key]: {} })).toThrow()
   })
 })

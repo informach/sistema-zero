@@ -1245,6 +1245,26 @@ export interface PaymentView {
     amountInCents: string
     state: 'RESERVED' | 'EXECUTING' | 'UNKNOWN' | 'APPLIED' | 'RELEASED'
   } | null
+  /**
+   * Crédito deste curso avulso num pedido da família (proposta Família). Ausente no serviço
+   * anterior. APPLIED = já abateu a assinatura: o estorno pede a conferência do pedido ligado.
+   */
+  courseCredit?: {
+    id: string
+    orderId: string
+    familyId: string
+    buyerAccountId: string
+    amountInCents: string
+    state: 'RESERVED' | 'EXECUTING' | 'APPLIED' | 'RELEASED'
+    refundAcknowledgment: {
+      claimId: string
+      orderId: string
+      familyId: string
+      amountInCents: string
+      actorId: string
+      acknowledgedAt: string
+    } | null
+  } | null
   refundOperation?: {
     id: string
     state: 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED'
