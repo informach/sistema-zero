@@ -2527,3 +2527,22 @@ os registros de período pago do Members, que permanecem iguais ao calendário c
 Payments no início e na renovação. Probe completo com Auth, Members, Payments e PostgreSQL
 reais: 5/83 verdes, sem débito real, com operadora simulada. Tipos e SQL final ficam no CI;
 isso não aceita integralmente o novo bloco de recuperação nem ativa venda.
+
+### Recebimento da frente Jornada/Escola — 04/12/2026
+
+Repasse conferido em Git e no worktree externo `D:/sz-escola-20261204` (HEAD `32fcc262f`).
+Nenhum lote da frente recebeu aceite. Escola E/G/A/K/F não começou. J2b-2a (`a66023ddd`),
+J2b-2b (`47d8b0adf`) e os passos locais da J4c permanecem fora da staging e não foram
+liberados neste recebimento. A ordem exige a versão anterior implantada e conferida.
+J2b-3 está bloqueado pelo redesenho da classificação do histórico; patch preservado em
+`D:/sz-escola-patches/`. O limite adulto/criança de UUID igual continua aberto e impede
+aceite integral da Jornada. Numeração vigente: J5 histórico, J6 Admin, J7 leitores, J8 entrega.
+
+Registro detalhado, pendências, commits e sequência:
+[recebimento da coordenação](../escola/recebimento-coordenacao-2026-12-04.md).
+
+A staging local foi atualizada por fast-forward até `46c0f613e`. A composição qualificada
+`ca04242aa` aprovou 17 jobs do CI `47377565174` e SQL dedicado 9/9. Seu deploy
+`145236338331` passou inclusive a aplicação da configuração e chegou ao rollout; ainda não
+é confirmação de SHA em execução. Preservar esta rodada até a conclusão. Nenhuma integração
+dos contratos seguintes nem operação em produção foi feita por este recebimento.
