@@ -8,9 +8,10 @@ import { generateProjectFiles } from '../src/generators'
 import type { StudioHandle } from '../src/studio/types'
 import { LessonSections } from '../../member-shell/src/components/lesson-sections'
 import { StudioBlockView } from '../../member-shell/src/components/studio/studio-block'
+import official from '../../../docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-do-farol.szproject.json'
 
 const ir = { version: 2 as const, html: [], css: [], behavior: { start: [{ type: 'var' as const, name: 'pontos', value: { type: 'num' as const, value: 17 } }], events: [], loops: [] }, extensions: [] }
-const seed = { ...createEmptyProject('incident-synthetic', 'Projeto preservado'), ir, blocksState: buildWorkspaceStateFromIR(ir), files: generateProjectFiles({ ir, projectName: 'Projeto preservado' }) }
+const seed = new URLSearchParams(location.search).has('course') ? { ...official, id:'incident-course-reference' } : { ...createEmptyProject('incident-synthetic', 'Projeto preservado'), ir, blocksState: buildWorkspaceStateFromIR(ir), files: generateProjectFiles({ ir, projectName: 'Projeto preservado' }) }
 const handle = createRef<StudioHandle>()
 const events: unknown[] = []
 const disposed = new WeakSet<Blockly.Workspace>()

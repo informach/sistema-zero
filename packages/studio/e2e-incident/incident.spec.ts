@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test'
 import { writeFile } from 'node:fs/promises'
+test('preserva o projeto 3D oficial ao salvar entre revisão e compartilhamento',async({page},info)=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('/?course=1')
+  await page.waitForFunction(()=>(window as any).incident?.handle.current)
+  await expect(page.locator('.blocklyWorkspace .sz_g3d_create_fullscreen_scene').first()).toBeVisible({timeout:60000})
+  await page.evaluate(()=>(window as any).incident.setWidth(600))
+  await page.waitForTimeout(600)
+  const before=await page.evaluate(()=>(window as any).incident.project())
+  for(const delay of[2000,0,32,120]){
+    await page.evaluate(()=>(window as any).incident.hide(true))
+    if(delay)await page.waitForTimeout(delay)
+    await page.evaluate(()=>(window as any).incident.save())
+    await page.evaluate(()=>(window as any).incident.hide(false))
+    await page.waitForTimeout(1800)
+    const result=await page.evaluate(()=>({project:(window as any).incident.project(),events:(window as any).incident.events}))
+    await writeFile(info.outputPath('course-hidden-save-'+delay+'.json'),JSON.stringify({before,result,errors}))
+    expect(result.project.ir.behavior.start.length).toBe(before.ir.behavior.start.length)
+    expect(result.project.files).toEqual(before.files)
+    expect(result.project.blocksState).not.toBeNull()
+  }
+})
 for(const delay of[0,32,120,2000])test(`salvar o editor oculto antes de voltar à etapa final; atraso=${delay}`,async({page},info)=>{
   await page.goto('/')
   await page.waitForFunction(()=>(window as any).incident?.handle.current)
