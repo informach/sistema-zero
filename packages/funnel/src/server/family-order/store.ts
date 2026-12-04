@@ -58,6 +58,7 @@ export type NewFamilyOrder = Readonly<{
     snapshot: PurchasedOfferSnapshotV2
     snapshotSha256: string
     quoteId: string
+    creditSourcePaymentId: string | null
   }>
   components: readonly Omit<
     ComponentRow,
@@ -92,8 +93,8 @@ export type OrderDetail = Readonly<{
 export const LATE_PAYMENT_REASON =
   'Pagamento confirmado depois que o pedido foi encerrado; conferir antes de entregar ou devolver.'
 
-/** Snapshot ilegível conta como base: na dúvida, não abre uma segunda cobrança de plano. */
-function paidBaseAwaitingDelivery(row: Readonly<{ snapshot: unknown; componentId: string }>) {
+/** Snapshot ilegível conta como base: na dúvida, não abre segunda base nem crédito de primeira. */
+function baseComponentRow(row: Readonly<{ snapshot: unknown; componentId: string }>) {
   const parsed = PurchasedOfferSnapshotV2Schema.safeParse(row.snapshot)
   if (!parsed.success) return true
   const component = parsed.data.components.find((item) => item.id === row.componentId)
@@ -366,7 +367,7 @@ export function createFamilyOrderStore(db: Database) {
               ),
             )
             .limit(200)
-          if (undelivered.length >= 200 || undelivered.some(paidBaseAwaitingDelivery))
+          if (undelivered.length >= 200 || undelivered.some(baseComponentRow))
             throw new FamilyOrderConflictError(
               'O plano da família já foi pago e está sendo liberado; aguarde antes de comprar outro.',
             )
@@ -412,6 +413,26 @@ export function createFamilyOrderStore(db: Database) {
     },
 
     detail: (orderId: string): Promise<OrderDetail | null> => load(db, orderId),
+
+    /**
+     * A família já teve uma base financiada (paga ou coberta por crédito) em outro pedido: o crédito
+     * do curso avulso é só da primeira assinatura. Mais de 200 componentes financiados também conta.
+     */
+    async familyHadBase(familyId: string, exceptOrderId: string | null): Promise<boolean> {
+      const rows = await db
+        .select({ snapshot: familyOrders.snapshot, componentId: purchasedComponents.componentId })
+        .from(purchasedComponents)
+        .innerJoin(familyOrders, eq(familyOrders.id, purchasedComponents.orderId))
+        .where(
+          and(
+            eq(familyOrders.familyId, familyId),
+            exceptOrderId ? ne(familyOrders.id, exceptOrderId) : undefined,
+            eq(purchasedComponents.fundingState, 'funded'),
+          ),
+        )
+        .limit(200)
+      return rows.length >= 200 || rows.some(baseComponentRow)
+    },
 
     /** Reserva feita no Payments: o pedido e os financiamentos passam a apontar para ela. */
     async attachCredit(orderId: string, creditApplicationId: string, now: Date) {

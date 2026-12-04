@@ -2,14 +2,16 @@ import type { ActivityLibrarySlug } from '@sistemazero/core/activity-library'
 import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
-  CreditApplicationReceipt,
   ProfileSelectionCommand,
   ProfileSelectionReceipt,
-  ReserveCreditCommand,
   SubscriptionEndCommand,
   SubscriptionEndReceipt,
 } from '@sistemazero/core/commerce/family-order'
 import type {
+  CourseCreditReceipt,
+  CourseCreditReserveCommand,
+  CourseCreditSourceFact,
+  CourseCreditTargetInput,
   FamilyPricingQuote,
   FamilyQuoteCoverage,
   FamilyQuoteLibraryScope,
@@ -72,6 +74,11 @@ export interface FamilyAuthority {
       libraries: readonly ActivityLibrarySlug[]
     }>,
   ): Promise<FamilyQuoteCoverage>
+  /**
+   * Adultos atuais da família, só para quem cobra (`course_credit_scope` do Auth). `null` = a conta
+   * não administra a cobrança desta família.
+   */
+  courseCreditAdults(accountId: string, familyId: string): Promise<readonly string[] | null>
 }
 /** P1-10 (L1): id da biblioteca publicada com esse slug; nunca inventado pelo checkout. */
 export interface LibraryDirectory {
@@ -164,10 +171,31 @@ export interface PaymentsPort {
   /** Pagamento que o pedido não conhece: `null` = não é de um pedido familiar. */
   origin(paymentId: string): Promise<PaymentOrigin | null>
 }
+/**
+ * Crédito do curso avulso (proposta Família), reservado no próprio pagamento do curso pelo Payments
+ * (`/payments/course-credits*`). `start` registra as cobranças do pedido antes de criá-las; com
+ * cobrança, aplicar exige todas pagas, e devolver depois de iniciar exige a prova de que nenhuma foi.
+ */
 export interface CreditsPort {
-  reserve(command: ReserveCreditCommand): Promise<CreditApplicationReceipt>
-  apply(applicationId: string): Promise<CreditApplicationReceipt>
-  release(applicationId: string): Promise<CreditApplicationReceipt>
+  reserve(command: CourseCreditReserveCommand): Promise<CourseCreditReceipt>
+  start(claimId: string, targets: readonly CourseCreditTargetInput[]): Promise<CourseCreditReceipt>
+  apply(claimId: string, zeroCharge: boolean): Promise<CourseCreditReceipt>
+  release(claimId: string): Promise<CourseCreditReceipt>
+}
+/** Curso avulso comprado por um adulto da família, como o Members o conhece. */
+export type CourseCreditPurchase = Readonly<{
+  paymentId: string
+  accountId: string
+  name: string
+  accessEndsAt: string | null
+}>
+/** Fatos de quem é dono de cada um: Members (curso e prazo) e Payments (dinheiro e reserva). */
+export interface CourseCreditFacts {
+  purchases(accountIds: readonly string[]): Promise<readonly CourseCreditPurchase[]>
+  sources(
+    accountIds: readonly string[],
+    paymentIds: readonly string[],
+  ): Promise<readonly CourseCreditSourceFact[]>
 }
 export interface MembersDelivery {
   fulfill(command: ComponentFulfillmentCommand): Promise<ComponentFulfillmentReceipt>
@@ -197,6 +225,12 @@ export const pendingFamilyAuthority: FamilyAuthority = {
     throw new OrderDependencyUnavailableError(
       'P1-02',
       'Os perfis admitidos da família ainda não são lidos do Auth (P1-02).',
+    )
+  },
+  async courseCreditAdults() {
+    throw new OrderDependencyUnavailableError(
+      'P1-02',
+      'Os adultos da família ainda não são lidos do Auth (P1-02).',
     )
   },
 }

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { z } from 'zod'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   FamilyOrderConflictError,
@@ -71,6 +72,42 @@ describe('P1-05: rota interna do pedido familiar', () => {
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(seen).toEqual(input)
     expect(await response.json()).toEqual({ orders: [], nextCursor: cursor })
+  })
+
+  test('opções do crédito do curso: encaminha o corpo e recusa inválido com 422', async () => {
+    const input = { accountId: randomUUID(), baseNetCents: 319000 }
+    let seen: unknown
+    const option = {
+      paymentId: randomUUID(),
+      ownerAccountId: input.accountId,
+      name: 'Curso',
+      accessEndsAt: null,
+      paidCents: 19700,
+      creditCents: 19700,
+      unusedCents: 0,
+      refusal: null,
+    }
+    const response = await call('course-credit-options', input, {
+      courseCreditOptions: async (body) => {
+        seen = body
+        return { options: [option] }
+      },
+    })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual(input)
+    expect(await response.json()).toEqual({ options: [option] })
+    const invalid = await call(
+      'course-credit-options',
+      {},
+      {
+        courseCreditOptions: async (body) => {
+          z.strictObject({ accountId: z.uuid() }).parse(body)
+          return { options: [] }
+        },
+      },
+    )
+    expect(invalid.status).toBe(422)
   })
 
   test('ação desconhecida, corpo inválido, conflito e consulta sem cache', async () => {

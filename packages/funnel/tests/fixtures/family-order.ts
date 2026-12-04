@@ -4,13 +4,13 @@ import {
   type ComponentFulfillmentCommand,
   ComponentFulfillmentCommandSchema,
   type ComponentFulfillmentReceipt,
-  type CreditApplicationReceipt,
   type ProfileSelectionCommand,
-  type ReserveCreditCommand,
   type SubscriptionEndCommand,
   SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
+  type CourseCreditReceipt,
+  type CourseCreditReserveCommand,
   FAMILY_PRICE_INCREASE_NOTICE_DAYS,
   FAMILY_QUOTE_ELIGIBILITY_POLICY,
   type FamilyPricingQuote,
@@ -21,11 +21,11 @@ import {
 } from '@sistemazero/core/family-commerce'
 import {
   type ChargeResult,
+  type CourseCreditFacts,
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
   type FamilyAuthority,
-  FamilyOrderValidationError,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
@@ -378,6 +378,8 @@ export function pendingStageDoubles(
       freeToolsCoveredProfiles: 0,
       libraries: libraries.map((library) => ({ library, coveredProfiles: 0 })),
     }),
+    // Família de um adulto só: quem compra.
+    courseCreditAdults: async (accountId) => [accountId],
   }
   const libraries: LibraryDirectory = { publishedLibraryId: async () => libraryId }
   const tickets = new Map<string, ReturnType<typeof workshopTicket>>()
@@ -496,28 +498,31 @@ export function recordingPayments() {
 
 /** `down` = a chamada não chegou; `lost` = executou, mas a resposta se perdeu. */
 type CreditFailure = Readonly<{
-  call: 'reserve' | 'apply' | 'release'
+  call: 'reserve' | 'start' | 'apply' | 'release'
   mode: 'down' | 'lost'
 }>
+type Claim = CourseCreditReceipt['claim']
 
 /**
- * Dublê do contrato do Payments para crédito (a prova SQL real está em
- * packages/payments/tests/db/credit-applications.test.ts): mesmo comportamento observável,
- * inclusive devolver o recibo da mesma operação e recusar a transição depois do fim.
+ * Dublê do contrato do Payments para o crédito do curso (a prova SQL real está em
+ * packages/payments/tests/db/course-credit.test.ts): mesma operação devolve a mesma reserva,
+ * iniciar registra as cobranças, transição depois do fim é recusada. `balance` = quanto o curso
+ * ainda pode abater; acima disso a reserva é recusada como o Payments recusa a origem.
  */
 export function inMemoryCredits(balance: number) {
   const calls: CreditFailure['call'][] = []
-  const applications = new Map<string, CreditApplicationReceipt['application']>()
+  const applications = new Map<string, Claim>()
+  const targets = new Map<string, string>()
   const byOperation = new Map<string, string>()
-  const refused = new Map<string, ReserveCreditCommand>()
+  const refused = new Map<string, CourseCreditReserveCommand>()
   let available = balance
   let failure: CreditFailure | null = null
-  const receipt = (id: string): CreditApplicationReceipt => {
-    const application = applications.get(id)
-    if (!application) throw new FamilyOrderValidationError('Aplicação de crédito não encontrada.')
-    return { application, availableCents: available }
+  const receipt = (id: string): CourseCreditReceipt => {
+    const claim = applications.get(id)
+    if (!claim) throw new CreditRefusedError('conflict', 'Reserva do crédito não encontrada.')
+    return { claim }
   }
-  async function guarded(call: CreditFailure['call'], run: () => CreditApplicationReceipt) {
+  async function guarded(call: CreditFailure['call'], run: () => CourseCreditReceipt) {
     calls.push(call)
     const unavailable = new OrderDependencyUnavailableError('payments', 'Payments fora do ar.')
     if (failure?.call === call && failure.mode === 'down') throw unavailable
@@ -525,53 +530,82 @@ export function inMemoryCredits(balance: number) {
     if (failure?.call === call) throw unavailable
     return result
   }
-  function finish(id: string, state: 'applied' | 'released') {
-    const current = receipt(id).application
-    if (current.state !== 'reserved' && current.state !== state)
-      throw new CreditRefusedError('conflict', 'A aplicação de crédito já terminou de outro jeito.')
-    if (current.state === 'reserved') {
-      if (state === 'released') available += current.amountCents
-      applications.set(id, { ...current, state, updatedAt: new Date().toISOString() })
-    }
+  function move(id: string, state: Claim['state'], from: readonly Claim['state'][]) {
+    const current = receipt(id).claim
+    if (current.state === state) return receipt(id)
+    if (!from.includes(current.state))
+      throw new CreditRefusedError('conflict', 'A reserva do crédito já terminou de outro jeito.')
+    if (state === 'released') available += current.amountCents
+    applications.set(id, {
+      ...current,
+      state,
+      releaseReason: state === 'released' ? 'BEFORE_TARGET_EXECUTION' : null,
+      updatedAt: new Date().toISOString(),
+    })
     return receipt(id)
   }
   const port: CreditsPort = {
-    reserve: (command: ReserveCreditCommand) =>
+    reserve: (command) =>
       guarded('reserve', () => {
         const negative = refused.get(command.operationId)
-        if (
-          negative &&
-          (negative.accountId !== command.accountId ||
-            negative.orderId !== command.orderId ||
-            negative.amountCents !== command.amountCents)
-        )
+        if (negative && JSON.stringify(negative) !== JSON.stringify(command))
           throw new CreditRefusedError('conflict', 'Esta operação já foi usada com outro pedido.')
         if (negative)
-          throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
+          throw new CreditRefusedError(
+            'not_available',
+            'O pagamento do curso não pode mais gerar crédito.',
+          )
         const known = byOperation.get(command.operationId)
         if (known) return receipt(known)
         if (available < command.amountCents) {
           refused.set(command.operationId, command)
-          throw new CreditRefusedError('not_available', 'Crédito insuficiente para este pedido.')
+          throw new CreditRefusedError(
+            'not_available',
+            'O pagamento do curso não pode mais gerar crédito.',
+          )
         }
         available -= command.amountCents
         const id = randomUUID()
         const at = new Date().toISOString()
         applications.set(id, {
           id,
-          accountId: command.accountId,
+          operationId: command.operationId,
           orderId: command.orderId,
+          familyId: command.familyId,
+          sourcePaymentId: command.sourcePaymentId,
+          ownerAccountId: command.buyerAccountId,
+          buyerAccountId: command.buyerAccountId,
           amountCents: command.amountCents,
           state: 'reserved',
-          operationId: command.operationId,
+          releaseReason: null,
           createdAt: at,
           updatedAt: at,
         })
         byOperation.set(command.operationId, id)
         return receipt(id)
       }),
-    apply: (id) => guarded('apply', () => finish(id, 'applied')),
-    release: (id) => guarded('release', () => finish(id, 'released')),
+    start: (id, list) =>
+      guarded('start', () => {
+        const key = JSON.stringify(list)
+        const known = targets.get(id)
+        if (known !== undefined && known !== key)
+          throw new CreditRefusedError('conflict', 'Cobranças diferentes das já iniciadas.')
+        if (known === undefined && receipt(id).claim.state !== 'reserved')
+          throw new CreditRefusedError(
+            'conflict',
+            'A reserva do crédito já terminou de outro jeito.',
+          )
+        targets.set(id, key)
+        return move(id, 'executing', ['reserved'])
+      }),
+    apply: (id, zeroCharge) =>
+      guarded('apply', () => {
+        const state = receipt(id).claim.state
+        if (state !== 'applied' && zeroCharge !== (state === 'reserved'))
+          throw new CreditRefusedError('conflict', 'Aplicação incoerente com as cobranças.')
+        return move(id, 'applied', ['reserved', 'executing'])
+      }),
+    release: (id) => guarded('release', () => move(id, 'released', ['reserved', 'executing'])),
   }
   return {
     port,
@@ -580,11 +614,54 @@ export function inMemoryCredits(balance: number) {
     available: () => available,
     states: () => [...applications.values()].map((item) => item.state),
     /** Encerra por fora (simula uma divergência que só uma pessoa resolve). */
-    forceRelease: (id: string) => finish(id, 'released'),
+    forceRelease: (id: string) => move(id, 'released', ['reserved', 'executing']),
     fail: (value: CreditFailure | null) => {
       failure = value
     },
   }
+}
+
+/** Pagamento do curso avulso usado nos cenários de crédito. */
+export const COURSE_PAYMENT_ID = '7c0f8a0e-5b8e-4c43-9a71-3f6d0b1e2a44'
+
+/**
+ * Fatos do crédito do curso (Members e Payments) para os cenários: um curso do comprador, pago e
+ * dentro do prazo. `paid` muda quanto ele vale; `refunded`/`expired` mudam a elegibilidade.
+ */
+export function courseCreditFacts() {
+  const state = {
+    paidCents: 0,
+    refunded: false,
+    accessEndsAt: null as string | null,
+    claim: null as Claim | null,
+  }
+  const port: CourseCreditFacts = {
+    purchases: async (accountIds) =>
+      state.paidCents > 0 && accountIds[0]
+        ? [
+            {
+              paymentId: COURSE_PAYMENT_ID,
+              accountId: accountIds[0],
+              name: 'Curso avulso',
+              accessEndsAt: state.accessEndsAt,
+            },
+          ]
+        : [],
+    sources: async (accountIds, paymentIds) =>
+      state.paidCents > 0 && accountIds[0] && paymentIds.includes(COURSE_PAYMENT_ID)
+        ? [
+            {
+              paymentId: COURSE_PAYMENT_ID,
+              ownerAccountId: accountIds[0],
+              paidCents: state.paidCents,
+              settled: true,
+              refunded: state.refunded,
+              claim: state.claim,
+            },
+          ]
+        : [],
+  }
+  return { port, state }
 }
 
 type MembersMode = 'up' | 'down' | 'lost'

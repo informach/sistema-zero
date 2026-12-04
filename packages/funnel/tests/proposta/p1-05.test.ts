@@ -33,6 +33,7 @@ import {
   ANNUAL_LIBRARY,
   acceptancesFor,
   CARD,
+  courseCreditFacts,
   familyQuote,
   inMemoryCredits,
   MONTHLY_PLAN,
@@ -350,6 +351,7 @@ describe.skipIf(!funnelUrl || !membersUrl)('P1-05: probe com Funnel e Members re
       workshops: stages.workshops,
       payments: paymentsPort ?? payments.port,
       credits: inMemoryCredits(0).port,
+      courseCredits: courseCreditFacts().port,
       members: gatewayMembersDelivery(
         createGatewayClient({
           baseUrl: gatewayBase,

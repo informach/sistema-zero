@@ -2,10 +2,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
-  type CreditApplicationReceipt,
-  ReserveCreditCommandSchema,
-} from '@sistemazero/core/commerce/family-order'
-import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
+  type CourseCreditReceipt,
+  CourseCreditReserveCommandSchema,
+  familyQuoteLibraryScope,
+} from '@sistemazero/core/family-commerce'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -38,8 +38,11 @@ import { createFamilyOrderStore } from '../../src/server/family-order/store'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import {
   ANNUAL_LIBRARY,
+  ANNUAL_PLAN,
   acceptancesFor,
   CARD,
+  COURSE_PAYMENT_ID,
+  courseCreditFacts,
   familyQuote,
   inMemoryCredits,
   MONTHLY_EXTRA,
@@ -108,6 +111,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const stages = pendingStageDoubles()
     const payments = recordingPayments()
     const credits = inMemoryCredits(balance)
+    const facts = courseCreditFacts()
     const members = membersDouble()
     const store = createFamilyOrderStore(db)
     const logs: string[] = []
@@ -120,6 +124,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       workshops: stages.workshops,
       payments: payments.port,
       credits: creditPort ?? credits.port,
+      courseCredits: facts.port,
       members: members.port,
       clock: () => now,
       log: (message) => {
@@ -148,6 +153,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       accountId,
       input,
       logs,
+      facts,
+      /** Crédito de um curso do comprador que abate exatamente `cents` da base de 12 meses. */
+      credit: (cents: number): Partial<CreateFamilyOrderInput> => {
+        facts.state.paidCents = cents
+        return cents > 0
+          ? { courseCredit: { sourcePaymentId: COURSE_PAYMENT_ID, expectedCreditCents: cents } }
+          : {}
+      },
       cycle: async () => {
         await service.runPaymentRecoveryCycle()
         await service.runFinancialCycle()
@@ -216,7 +229,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   test('autoridade revogada não retoma cobrança de pedido conhecido antes sem efeito financeiro', async () => {
     const source = inMemoryCredits(10000)
     let unavailable = true
-    const ctx = setup([ANNUAL_LIBRARY], 10000, {
+    const ctx = setup([ANNUAL_PLAN], 10000, {
       ...source.port,
       async reserve(command) {
         if (unavailable)
@@ -227,7 +240,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         return source.port.reserve(command)
       },
     })
-    const input = ctx.input({ creditCents: 5000 })
+    const input = ctx.input(ctx.credit(5000))
     try {
       expect(await failure(ctx.service.create(input))).toBeInstanceOf(
         OrderDependencyUnavailableError,
@@ -269,7 +282,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   })
 
   test('janela original vencida aguardando a trava familiar desfaz a criação antes de crédito/cobrança', async () => {
-    const ctx = setup([ANNUAL_LIBRARY], 5000),
+    const ctx = setup([ANNUAL_PLAN], 5000),
       held = Promise.withResolvers<number>(),
       release = Promise.withResolvers<void>()
     ctx.stages.family.buyerFamily = async () => {
@@ -292,7 +305,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       await release.promise
     })
     const pid = await held.promise
-    const attempt = failure(ctx.create({ creditCents: 5000 }))
+    const attempt = failure(ctx.create(ctx.credit(5000)))
     try {
       const deadline = performance.now() + 3000
       let blocked = false
@@ -354,14 +367,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     const ids: string[] = []
     try {
       for (let count = 0; count < 6; count++) {
-        const ctx = setup([ANNUAL_LIBRARY], 10000, {
+        const ctx = setup([ANNUAL_PLAN], 10000, {
           ...source.port,
           reserve: async (command) => {
             attempts.push(command.orderId)
             throw new OrderDependencyUnavailableError('payments', 'Payments indisponível.')
           },
         })
-        const input = ctx.input({ creditCents: 5000 })
+        const input = ctx.input(ctx.credit(5000))
         expect(await failure(ctx.service.create(input))).toBeInstanceOf(
           OrderDependencyUnavailableError,
         )
@@ -408,9 +421,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   ] as const)(
     'avulso pago sem webhook, criação %s e crédito %d, é recuperado uma vez',
     async (creation, creditCents) => {
-      const ctx = setup([ANNUAL_LIBRARY], creditCents)
+      const ctx = setup([ANNUAL_PLAN], creditCents)
       ctx.payments.behavior.one_time = creation
-      const order = await ctx.create({ creditCents })
+      const order = await ctx.create(ctx.credit(creditCents))
       const payment = ctx.payments.created.find((item) => item.kind === 'one_time')
       const call = ctx.payments.calls.find((item) => item.kind === 'one_time')
       if (!payment || !call) throw new Error('Cobrança original ausente.')
@@ -618,9 +631,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('5: 100% crédito entrega sem cobrança externa nem payment.paid', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 30_000)
+      const ctx = setup([ANNUAL_PLAN], 330_000)
       const order = await ctx.create({
-        creditCents: 19_900,
+        ...ctx.credit(319_000),
         payer: null,
         oneTimeMethod: null,
         recurringCard: null,
@@ -628,12 +641,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.payments.calls).toHaveLength(0)
       expect(order).toMatchObject({
         state: 'fulfilled',
-        appliedCreditCents: 19_900,
+        appliedCreditCents: 319_000,
         newMoneyCents: 0,
         charges: [],
       })
       expect(ctx.credits.states()).toEqual(['applied'])
-      expect(ctx.credits.available()).toBe(10_100)
+      expect(ctx.credits.available()).toBe(11_000)
     }, 60_000)
   })
 
@@ -844,9 +857,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           { call: 'apply', mode: 'down' },
           { call: 'apply', mode: 'lost' },
         ] as const) {
-          const ctx = setup([ANNUAL_LIBRARY], 30_000)
+          const ctx = setup([ANNUAL_PLAN], 330_000)
           const input = ctx.input({
-            creditCents: 19_900,
+            ...ctx.credit(319_000),
             payer: null,
             oneTimeMethod: null,
             recurringCard: null,
@@ -861,7 +874,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           }
           expect((await ctx.service.create(input)).state).toBe('fulfilled')
           expect(ctx.credits.states()).toEqual(['applied'])
-          expect(ctx.credits.available()).toBe(10_100)
+          expect(ctx.credits.available()).toBe(11_000)
           expect(ctx.members.receipts.size).toBe(1)
         }
       }
@@ -1086,11 +1099,38 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
   }, 120000)
 
   describe('recusa, vencimento e compras paralelas', () => {
+    test('proposta Família: crédito do curso só na primeira base; a base cancelada não conta, a financiada sim', async () => {
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      ctx.facts.state.paidCents = 5_000
+      const options = async () =>
+        (await ctx.service.courseCreditOptions({ accountId: ctx.accountId, baseNetCents: 319_000 }))
+          .options
+      expect((await options()).map((item) => [item.creditCents, item.unusedCents])).toEqual([
+        [5_000, 0],
+      ])
+      const canceled = await ctx.create()
+      expect(await ctx.webhook(paymentEvents.expired(ctx.payments.oneTime()))).toBe(200)
+      expect((await ctx.status(canceled.orderId)).state).toBe('canceled')
+      expect((await options())[0]?.creditCents).toBe(5_000)
+      ctx.requote([ANNUAL_PLAN])
+      const paid = await ctx.create()
+      const latest = ctx.payments.created.filter((item) => item.kind === 'one_time').at(-1)
+      if (!latest) throw new Error('Cobrança da segunda base ausente.')
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(latest.paymentId, PAID_AT))).toBe(200)
+      expect((await ctx.status(paid.orderId)).state).toBe('fulfilled')
+      expect((await options())[0]?.refusal?.reason).toBe('not_first_subscription')
+      ctx.requote([ANNUAL_PLAN])
+      expect(await failureMessage(ctx.create(ctx.credit(5_000)))).toBe(
+        'O crédito do curso vale só na primeira assinatura da família.',
+      )
+      expect(ctx.credits.calls).toEqual([])
+    }, 60_000)
+
     test('recusa durável sem cobrança encerra crédito e pedido sem bloquear nova compra', async () => {
-      const ctx = setup([ANNUAL_LIBRARY])
-      const input = ctx.input({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN])
+      const input = ctx.input(ctx.credit(5000))
       expect(await failureMessage(ctx.service.create(input))).toBe(
-        'Crédito insuficiente para este pedido.',
+        'O pagamento do curso não pode mais gerar crédito.',
       )
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
       if (!order) throw new Error('Pedido não encontrado.')
@@ -1110,7 +1150,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     test('recusa durável após expiração conclui a liberação local sem revisão falsa', async () => {
       const source = inMemoryCredits(0)
       let expire = async (_orderId: string) => {}
-      const ctx = setup([ANNUAL_LIBRARY], 0, {
+      const ctx = setup([ANNUAL_PLAN], 0, {
         ...source.port,
         reserve: async (command) => {
           await expire(command.orderId)
@@ -1120,9 +1160,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expire = async (orderId) => {
         await ctx.store.closeUncharged(orderId, 'expired', now)
       }
-      const input = ctx.input({ creditCents: 5000 })
+      const input = ctx.input(ctx.credit(5000))
       expect(await failureMessage(ctx.service.create(input))).toBe(
-        'Crédito insuficiente para este pedido.',
+        'O pagamento do curso não pode mais gerar crédito.',
       )
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
       expect(order).toMatchObject({ state: 'expired', creditState: 'released' })
@@ -1130,14 +1170,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(await ctx.attention()).not.toContain(order?.id)
     }, 60000)
 
-    test('assinatura que nem chega a ser criada encerra tudo: avulso não é cobrado e o crédito volta', async () => {
-      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10_000)
+    test('assinatura que nem chega a ser criada encerra tudo: o avulso não é cobrado', async () => {
+      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY])
       ctx.payments.behavior.subscription = 'rejected'
-      const order = await ctx.create({ creditCents: 5_000 })
+      const order = await ctx.create()
       expect(order.state).toBe('canceled')
       expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['subscription'])
-      expect(ctx.credits.states()).toEqual(['released'])
-      expect(ctx.credits.available()).toBe(10_000)
       ctx.payments.behavior.subscription = 'open'
       ctx.requote([MONTHLY_PLAN])
       expect((await ctx.create()).state).toBe('awaiting_payment')
@@ -1145,11 +1183,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
 
     test('cartão avulso recusado ou PIX vencido devolve o crédito e libera a família', async () => {
       for (const how of ['cartão recusado', 'PIX vencido'] as const) {
-        const ctx = setup([ANNUAL_LIBRARY], 10_000)
+        const ctx = setup([ANNUAL_PLAN], 10_000)
         if (how === 'cartão recusado') ctx.payments.behavior.one_time = 'closed'
-        const order = await ctx.create({ creditCents: 5_000 })
+        const order = await ctx.create(ctx.credit(5_000))
         if (how === 'PIX vencido') {
-          expect(ctx.credits.states()).toEqual(['reserved'])
+          // A cobrança já foi criada: a reserva está em execução até o PIX vencer.
+          expect(ctx.credits.states()).toEqual(['executing'])
           const expired = paymentEvents.expired(ctx.payments.oneTime())
           for (let time = 0; time < 2; time++) expect(await ctx.webhook(expired)).toBe(200)
         }
@@ -1164,10 +1203,10 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('crédito recusado por falta de saldo encerra o pedido sem cobrar nada', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 1_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 1_000)
+      const input = ctx.input(ctx.credit(5_000))
       expect(await failureMessage(ctx.service.create(input))).toBe(
-        'Crédito insuficiente para este pedido.',
+        'O pagamento do curso não pode mais gerar crédito.',
       )
       expect(ctx.payments.calls).toHaveLength(0)
       expect((await ctx.service.create(input)).state).toBe('canceled')
@@ -1177,8 +1216,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('devolução do crédito interrompida é concluída pelo ciclo', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      await ctx.create({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      await ctx.create(ctx.credit(5_000))
       ctx.credits.fail({ call: 'release', mode: 'down' })
       expect(await ctx.webhook(paymentEvents.expired(ctx.payments.oneTime()))).toBe(502)
       ctx.credits.fail(null)
@@ -1291,9 +1330,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('tentativa com resposta perdida mantém pedido e crédito além de24h e concilia pagamento tardio', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
+      const ctx = setup([ANNUAL_PLAN], 10_000)
       ctx.payments.behavior.one_time = 'lost'
-      const order = await ctx.create({ creditCents: 5_000 })
+      const order = await ctx.create(ctx.credit(5_000))
       now = new Date('2026-12-02T12:00:00.000Z')
       await ctx.cycle()
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
@@ -1302,7 +1341,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
       now = new Date('2026-12-02T12:15:00.000Z')
       await ctx.cycle()
-      expect(ctx.credits.states()).toEqual(['reserved'])
+      expect(ctx.credits.states()).toEqual(['executing'])
       ctx.requote([ANNUAL_LIBRARY])
       expect(await failure(ctx.create())).not.toBeNull()
       ctx.payments.behavior.one_time = 'open'
@@ -1316,8 +1355,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('intenção nunca tentada pode expirar e devolver crédito sem liberar uma cobrança incerta', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      const input = ctx.input(ctx.credit(5_000))
       ctx.credits.fail({ call: 'reserve', mode: 'lost' })
       expect(await failure(ctx.service.create(input))).not.toBeNull()
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
@@ -1334,8 +1373,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }, 60_000)
 
     test('crédito que o Payments recusa depois do pagamento para em revisão, sem repetir para sempre', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      const input = ctx.input(ctx.credit(5_000))
       const order = await ctx.service.create(input)
       const [application] = [...ctx.credits.applications.keys()]
       if (!application) throw new Error('Reserva de ensaio ausente.')
@@ -1361,13 +1400,22 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       const credits = inMemoryCredits(10000)
       let outage = true
       const fetchImpl: typeof fetch = Object.assign(
-        async (_target: string | URL | Request, init?: RequestInit) => {
+        async (target: string | URL | Request, init?: RequestInit) => {
           if (outage)
             return Response.json(
               { error: { code: 'NOT_FOUND', message: 'Rota temporariamente ausente.' } },
               { status: 404 },
             )
-          const command = ReserveCreditCommandSchema.parse(JSON.parse(String(init?.body)))
+          const body = JSON.parse(String(init?.body))
+          const [, claimId, action] =
+            new URL(String(target)).pathname.match(/course-credits\/([^/]+)\/(\w+)$/) ?? []
+          if (claimId && action === 'start')
+            return Response.json(await credits.port.start(claimId, body.targets))
+          if (claimId && action === 'apply')
+            return Response.json(await credits.port.apply(claimId, body.zeroCharge))
+          if (claimId && action === 'release')
+            return Response.json(await credits.port.release(claimId))
+          const command = CourseCreditReserveCommandSchema.parse(body)
           return Response.json(await credits.port.reserve(command), { status: 201 })
         },
         { preconnect() {} },
@@ -1380,8 +1428,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
           fetchImpl,
         }),
       )
-      const ctx = setup([ANNUAL_LIBRARY], 10000, port)
-      const input = ctx.input({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN], 10000, port)
+      const input = ctx.input(ctx.credit(5000))
       expect(await failure(ctx.service.create(input))).toBeInstanceOf(
         OrderDependencyUnavailableError,
       )
@@ -1393,12 +1441,12 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       outage = false
       await ctx.service.create(input)
       expect(ctx.payments.calls).toHaveLength(1)
-      expect(credits.states()).toEqual(['reserved'])
+      expect(credits.states()).toEqual(['executing'])
     })
 
     test('dinheiro confirmado com crédito temporariamente indisponível aparece após cinco minutos', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10000)
-      const order = await ctx.create({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN], 10000)
+      const order = await ctx.create(ctx.credit(5000))
       ctx.credits.fail({ call: 'apply', mode: 'down' })
       expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
         502,
@@ -1417,18 +1465,30 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(attention?.credit).toEqual({ state: 'reserved', requiresReview: false })
     })
 
-    test('outro componente que aguarda pagamento não vira alerta de crédito por um plano já entregue', async () => {
-      const ctx = setup([MONTHLY_PLAN, ANNUAL_LIBRARY], 10000)
-      const order = await ctx.create({ creditCents: 5000 })
-      expect(await ctx.webhook(ctx.firstCycle())).toBe(200)
-      now = new Date(Date.parse(PAID_AT) + 6 * 60000)
-      expect(await ctx.attention()).not.toContain(order.orderId)
-      expect(ctx.members.commands).toHaveLength(1)
+    test('crédito do curso com plano mensal é recusado antes de reservar, gravar ou cobrar', async () => {
+      for (const items of [[MONTHLY_PLAN], [MONTHLY_PLAN, ANNUAL_LIBRARY]]) {
+        const ctx = setup(items, 10000)
+        const input = ctx.input(ctx.credit(5000))
+        expect(await failureMessage(ctx.service.create(input))).toBe(
+          'Por enquanto, o crédito do curso vale no plano de 12 meses.',
+        )
+        expect(await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)).toBeNull()
+        expect(ctx.credits.calls).toEqual([])
+        expect(ctx.payments.calls).toHaveLength(0)
+      }
+    })
+
+    test('crédito do curso fora da base de 12 meses é recusado (biblioteca avulsa)', async () => {
+      const ctx = setup([ANNUAL_LIBRARY], 10000)
+      expect(await failureMessage(ctx.create(ctx.credit(5000)))).toBe(
+        'O crédito do curso vale na assinatura familiar.',
+      )
+      expect(ctx.credits.calls).toEqual([])
     })
 
     test('erro tardio não põe em revisão o crédito cuja aplicação já foi confirmada', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10000)
-      const order = await ctx.create({ creditCents: 5000 })
+      const ctx = setup([ANNUAL_PLAN], 10000)
+      const order = await ctx.create(ctx.credit(5000))
       expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
         200,
       )
@@ -1439,30 +1499,14 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(detail?.components[0]?.reviewReason).toBeNull()
     })
 
-    const changedReceipts: Record<
-      string,
-      (receipt: CreditApplicationReceipt) => CreditApplicationReceipt
-    > = {
-      operation: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, operationId: randomUUID() },
-      }),
-      account: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, accountId: randomUUID() },
-      }),
-      order: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, orderId: randomUUID() },
-      }),
-      amount: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, amountCents: 1 },
-      }),
-      application: (receipt) => ({
-        ...receipt,
-        application: { ...receipt.application, id: randomUUID() },
-      }),
+    const changedReceipts: Record<string, (receipt: CourseCreditReceipt) => CourseCreditReceipt> = {
+      operation: (receipt) => ({ claim: { ...receipt.claim, operationId: randomUUID() } }),
+      buyer: (receipt) => ({ claim: { ...receipt.claim, buyerAccountId: randomUUID() } }),
+      order: (receipt) => ({ claim: { ...receipt.claim, orderId: randomUUID() } }),
+      family: (receipt) => ({ claim: { ...receipt.claim, familyId: randomUUID() } }),
+      source: (receipt) => ({ claim: { ...receipt.claim, sourcePaymentId: randomUUID() } }),
+      amount: (receipt) => ({ claim: { ...receipt.claim, amountCents: 1 } }),
+      claim: (receipt) => ({ claim: { ...receipt.claim, id: randomUUID() } }),
     }
     for (const [field, change] of Object.entries(changedReceipts))
       test(`serviço recusa recibo de apply com ${field} divergente e recupera sem cobrar de novo`, async () => {
@@ -1470,13 +1514,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         let divergent = true
         const port: CreditsPort = {
           ...source.port,
-          async apply(id) {
-            const receipt = await source.port.apply(id)
+          async apply(id, zeroCharge) {
+            const receipt = await source.port.apply(id, zeroCharge)
             return divergent ? change(receipt) : receipt
           },
         }
-        const ctx = setup([ANNUAL_LIBRARY], 10000, port)
-        const order = await ctx.create({ creditCents: 5000 })
+        const ctx = setup([ANNUAL_PLAN], 10000, port)
+        const order = await ctx.create(ctx.credit(5000))
         const event = paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT)
         expect(await ctx.webhook(event)).toBe(502)
         expect((await ctx.store.detail(order.orderId))?.order.creditState).toBe('reserved')
@@ -1492,8 +1536,8 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
 
   describe('integridade da entrega', () => {
     test('snapshot adulterado antes do dispatch não reserva mais crédito nem cria cobrança', async () => {
-      const ctx = setup([ANNUAL_LIBRARY], 10_000)
-      const input = ctx.input({ creditCents: 5_000 })
+      const ctx = setup([ANNUAL_PLAN], 10_000)
+      const input = ctx.input(ctx.credit(5_000))
       ctx.credits.fail({ call: 'reserve', mode: 'down' })
       expect(await failure(ctx.service.create(input))).not.toBeNull()
       const order = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
@@ -1626,6 +1670,7 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         workshops: ctx.stages.workshops,
         payments: ctx.payments.port,
         credits: ctx.credits.port,
+        courseCredits: ctx.facts.port,
         members: ctx.members.port,
         clock: () => now,
         log: () => {},

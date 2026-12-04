@@ -10,6 +10,7 @@ import {
 import { familyOrderCycleTick } from './cycle-runner'
 import {
   gatewayCatalogQuotes,
+  gatewayCourseCreditFacts,
   gatewayCredits,
   gatewayFamilyAuthority,
   gatewayLibraryDirectory,
@@ -41,6 +42,7 @@ export function familyOrderService(
     workshops: pendingWorkshopQuotes,
     payments: gatewayPayments(gateway),
     credits: gatewayCredits(gateway),
+    courseCredits: gatewayCourseCreditFacts(gateway),
     members: gatewayMembersDelivery(gateway),
     clock: () => new Date(),
     log,

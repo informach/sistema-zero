@@ -5,7 +5,7 @@ import { buildFamilyOrder } from '../../src/server/family-order/build-order'
 import { familyReferralBasisMetadata } from '../../src/server/family-order/referral-basis'
 import { ANNUAL_LIBRARY, acceptancesFor, familyQuote, MONTHLY_PLAN } from '../fixtures/family-order'
 
-function build(items: Parameters<typeof familyQuote>[0], creditCents = 0) {
+function build(items: Parameters<typeof familyQuote>[0]) {
   const quote = familyQuote(items)
   return buildFamilyOrder({
     orderId: randomUUID(),
@@ -14,7 +14,7 @@ function build(items: Parameters<typeof familyQuote>[0], creditCents = 0) {
     acceptances: acceptancesFor(quote),
     libraryIds: { school: randomUUID() },
     workshops: [],
-    creditCents,
+    courseCredit: null,
     acceptedAt: '2026-12-01T12:02:00.000Z',
   }).snapshot
 }
