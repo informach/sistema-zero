@@ -1,7 +1,8 @@
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
-/** Fatos privados: nenhuma fonte de autoridade ou intenção fica exposta por JWT. */
+/** Current own-session facts for financial owners; durable exit intents remain Members-only.
+ * Neither source is available to a browser JWT or another HMAC consumer. */
 export function earlyExitAuthorityGatewayRoutes(
   authTransforms: Route['transforms'],
   funnelInternalToken: string,
@@ -12,7 +13,12 @@ export function earlyExitAuthorityGatewayRoutes(
       methods: ['POST'],
       pathPattern: '/auth/internal/own-regular-session',
       service: 'auth',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'referrals'],
+      },
       transforms: authTransforms,
       maxBodyBytes: 2048,
       rateLimit: { max: 1200, windowMs: 60000, by: 'principal' },

@@ -117,7 +117,11 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         }),
         {
           rawConfig: {
-            consumers: [{ id: 'funnel', hmacSecret: SECRET, allowedCidrs: ['203.0.113.0/24'] }],
+            consumers: ['funnel', 'referrals', 'other'].map((id) => ({
+              id,
+              hmacSecret: SECRET,
+              allowedCidrs: ['203.0.113.0/24'],
+            })),
             services: {
               auth: {
                 name: 'auth',
@@ -146,11 +150,8 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
       )
       const server = Bun.serve({ port: 0, fetch: gateway.handle })
       const gatewayUrl = `http://127.0.0.1:${server.port}`
-      const source = createGatewayClient({
-        baseUrl: gatewayUrl,
-        consumerId: 'funnel',
-        hmacSecret: SECRET,
-        fetchImpl: (input, init) =>
+      const proxyFetch: typeof fetch = Object.assign(
+        (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) =>
           fetch(input, {
             ...init,
             headers: {
@@ -158,7 +159,16 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
               'x-forwarded-for': '203.0.113.7',
             },
           }),
-      })
+        { preconnect: fetch.preconnect },
+      )
+      const clientFor = (consumerId: string) =>
+        createGatewayClient({
+          baseUrl: gatewayUrl,
+          consumerId,
+          hmacSecret: SECRET,
+          fetchImpl: proxyFetch,
+        })
+      const source = clientFor('funnel')
       authority = gatewayFamilyAccountAuthority(source)
       const call = (action: string) =>
         fetch(`${gatewayUrl}/funnel/internal/family-account/${action}`, {
@@ -178,6 +188,20 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
           ),
         })
       try {
+        const ownRequest = {
+          purpose: 'own_regular_session',
+          actor: { userId: actor.userId, sessionId: actor.sessionId },
+        }
+        const referralWitness = await clientFor('referrals').postSigned(
+          '/auth/internal/own-regular-session',
+          ownRequest,
+        )
+        expect(referralWitness.status).toBe(200)
+        expect(referralWitness.body).toMatchObject({ state: 'resolved', accountId: actor.userId })
+        expect(
+          (await clientFor('other').postSigned('/auth/internal/own-regular-session', ownRequest))
+            .status,
+        ).toBe(403)
         expect((await call('recurring-riders')).status).toBe(200)
         expect((await call('recurring-rider-leave')).status).toBe(200)
         for (const action of [
@@ -208,6 +232,13 @@ describe.skipIf(!base)('FAM49: conta regular atual antes das ações de cobranç
         })
         expect(witness.status).toBe(200)
         expect(witness.body).toMatchObject({ state: 'denied' })
+        const referralDenied = await clientFor('referrals').postSigned(
+          '/auth/internal/own-regular-session',
+          ownRequest,
+        )
+        expect(referralDenied.status).toBe(200)
+        expect(referralDenied.body).toMatchObject({ state: 'denied' })
+
         const statuses = [
           (await call('recurring-riders')).status,
           (await call('recurring-rider-leave')).status,
