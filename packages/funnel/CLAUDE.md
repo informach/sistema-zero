@@ -1,5 +1,28 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## As duas portas do pacote da família (proposta Família, 04/12/2026)
+
+"Um único pacote, vendido por duas portas"; "Conteúdo e ordem diferentes; o quadro do pacote e o
+preço são idênticos nas duas." `/familia` (porta dos pais: cursos em trilhas, dúvidas na aula,
+comunidade, criação de jogos incluída) e `/kids/familia` (porta do Kids: Jornada de 8 postos,
+ferramentas, aparelho autorizado e "E tem mais: o pacote também é para você").
+- **Fonte única:** `content/familia-portas.ts`. `QUADRO_DO_PACOTE` é montado de
+  `FAMILY_PACKAGE_BOARD` (Core, conferido contra `family-pricing.source.json` num teste do Catalog);
+  `PORTAS.pais|kids` só têm o alto e as seções. Componentes `components/familia/PortaDaFamilia.astro`
+  e `QuadroDoPacote.astro` (recebe só os `links`, nenhum texto ou preço da porta).
+- **Botões:** "Assinar por mês"/"Assinar por 12 meses" → `COMMUNITY_URL/conta/assinar?plano=&porta=`
+  (`assinarHref`; a porta é só atribuição, o preço cobrado é a cotação do Catalog). ⚠️ Essa tela de
+  assinatura no Família é a compra da P1-18 e ainda não existe.
+- **Fechadas:** `FAMILY_COMMERCE_ENABLED` (env do funil, `'true'|'false'`, padrão `false`) → 404.
+  Ligar só depois dos cenários de aceite, com a tela de assinatura pronta e a variável criada no
+  serviço do funil no Railway (e então em `.railway/variables.ts`). Hoje `noindex` e fora do sitemap;
+  a página não chama a borda.
+- ⚠️ Fica para o trabalho editorial: "quem ensina" (a proposta põe na porta dos pais; depende do
+  acordo de imagem e autoria) e as imagens.
+- Testes: `tests/unit/familia-portas.test.ts` e `tests/browser/familia-portas.ts` (depois de
+  `bun run build`; o quadro com o mesmo HTML nas duas, links, âncora, 320 a 1440 px; capturas em
+  `tmp/familia-portas`).
+
 ## Revisão Família — fronteiras comerciais (04/12/2026)
 
 - `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
@@ -338,9 +361,8 @@ Kids) tem dois cartões: **Sistema Zero Família** (adultos responsáveis: e-mai
 enviado ao e-mail) e **Sistema Zero Kids** (a criança, no aparelho autorizado pelo código de acesso).
 O Escola é etapa posterior e não aparece (nada de "em breve"). O cartão da instituição saiu.
 - Textos e links em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks({ kidsUrl })`).
-- ⚠️ **Transição:** enquanto as funções dos pais moram no Kids (até a etapa 1.7 do plano), o cartão
-  do Família leva a `KIDS_COMMUNITY_URL/login/responsavel`, e a ajuda é uma só
-  (`/ajuda/entrar` do Kids). Na 1.7 o cartão passa ao login do app Família (`COMMUNITY_URL`).
+- O cartão do Família leva ao login do app Família (`COMMUNITY_URL/login`, desde a etapa 1.7). A
+  ajuda é uma só, a `/ajuda/entrar` do Kids, que cobre também o código do aparelho.
 - O rodapé do site (`Footer.astro`) leva a `/entrar`; a página não chama a borda (fora do teto de
   GET por IP).
 - Teste: `tests/unit/entrar-page.test.ts` (textos, links, guardas de cópia, a página e o rodapé).

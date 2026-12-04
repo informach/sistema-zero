@@ -1,0 +1,12 @@
+---
+// Porta dos pais do pacote da família. Fechada (404) até `FAMILY_COMMERCE_ENABLED`.
+import PortaDaFamilia from '../../components/familia/PortaDaFamilia.astro'
+import { getDeps } from '../../server/deps'
+
+export const prerender = false
+const { env } = getDeps()
+if (!env.FAMILY_COMMERCE_ENABLED) return new Response(null, { status: 404 })
+Astro.response.headers.set('cache-control', 'no-store')
+---
+
+<PortaDaFamilia porta="pais" communityUrl={env.COMMUNITY_URL} />
