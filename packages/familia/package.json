@@ -9,6 +9,7 @@
     "start": "next start -p 3007",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "test:reachability": "bun ../../scripts/ci/report-test-reachability.ts familia",
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "e2e": "playwright test"

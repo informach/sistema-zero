@@ -290,7 +290,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
         () => this.deps.clock().getTime(),
       ),
       result = await runtime.execute(
-        { ...request.actor, audience, readOnly: false },
+        { ...request.actor, subjectKind: scope.context.kind, audience, readOnly: false },
         { lessonId: scope.lesson.id, blockId },
         command,
       )
@@ -401,10 +401,15 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       await this.deps.sections.assertSection(scope.context, scope.lesson, sectionId, { signal })
     const owner =
         scope.context.kind === 'adult_account'
-          ? { userId: scope.context.accountId, accountId: scope.context.accountId }
+          ? {
+              userId: scope.context.accountId,
+              accountId: scope.context.accountId,
+              subjectKind: 'adult_account' as const,
+            }
           : {
               userId: scope.context.scope.identity.profileId,
               accountId: scope.context.scope.identity.creatorAccountSnapshotId,
+              subjectKind: 'learner_profile' as const,
             },
       result = await this.deps.projectWarmup.warmProjectCheck(
         owner,

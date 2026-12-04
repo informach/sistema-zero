@@ -35,7 +35,7 @@ export class DrizzleQuizAttemptRepository implements QuizAttemptRepository {
     blockIds: string[],
   ): Promise<Map<string, QuizAttemptSummary>> {
     if (blockIds.length === 0) return new Map()
-    return readQuizSummaries(this.db, userId, { kind: 'blocks', blockIds })
+    return readQuizSummaries(this.db, { userId }, { kind: 'blocks', blockIds })
   }
 
   async listRecentByUser(userId: string, limit: number): Promise<RecentQuizAttempt[]> {

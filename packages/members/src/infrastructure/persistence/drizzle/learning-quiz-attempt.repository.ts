@@ -33,7 +33,7 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
 
   async summarize(context: LearningStorageContext, lessonId: string) {
     return withLearningLessonRead(this.db, context, lessonId, this.clock, (tx, owner) =>
-      readQuizSummaries(tx, owner.userId, { kind: 'lesson', lessonId }),
+      readQuizSummaries(tx, owner, { kind: 'lesson', lessonId }),
     )
   }
 
@@ -90,12 +90,14 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
               !existing ||
               !evidence ||
               existing.userId !== owner.userId ||
+              existing.subjectKind !== owner.subjectKind ||
               existing.lessonId !== command.lessonId ||
               existing.blockId !== command.blockId ||
               existing.score !== command.score ||
               existing.passed !== command.passed ||
               stableJson(existing.answers) !== stableJson(command.answers) ||
               evidence.userId !== owner.userId ||
+              evidence.subjectKind !== owner.subjectKind ||
               evidence.accountId !== owner.accountId ||
               evidence.lessonId !== command.lessonId ||
               evidence.blockId !== command.blockId ||
@@ -110,6 +112,7 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
               {
                 id: command.id,
                 userId: owner.userId,
+                subjectKind: owner.subjectKind,
                 accountId: owner.accountId,
                 lessonId: command.lessonId,
                 courseId: course.id,
@@ -124,7 +127,7 @@ export class DrizzleLearningQuizAttemptRepository implements LearningQuizAttempt
             state = recorded ? 'recorded' : 'cooldown'
           }
           const summary = (
-            await readQuizSummaries(tx, owner.userId, {
+            await readQuizSummaries(tx, owner, {
               kind: 'lesson',
               lessonId: command.lessonId,
             })

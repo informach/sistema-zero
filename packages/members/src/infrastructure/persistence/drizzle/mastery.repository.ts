@@ -121,6 +121,10 @@ export class DrizzleMasteryRepository implements MasteryRepository {
       .innerJoin(courses, eq(courses.id, lessons.courseId))
       .where(
         and(
+          eq(
+            lessonEvidence.subjectKind,
+            owner.audience === 'kids' ? 'learner_profile' : 'adult_account',
+          ),
           eq(lessonEvidence.userId, owner.userId),
           eq(lessonEvidence.accountId, owner.accountId),
           eq(courses.audience, owner.audience),
@@ -146,6 +150,10 @@ export class DrizzleMasteryRepository implements MasteryRepository {
       .innerJoin(courses, eq(courses.id, lessons.courseId))
       .where(
         and(
+          eq(
+            lessonEvidence.subjectKind,
+            owner.audience === 'kids' ? 'learner_profile' : 'adult_account',
+          ),
           eq(lessonEvidence.userId, owner.userId),
           eq(lessonEvidence.accountId, owner.accountId),
           eq(courses.audience, owner.audience),

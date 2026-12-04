@@ -888,6 +888,46 @@ export class InMemoryThreadRepository implements ThreadRepository {
       }))
   }
 
+  async listFamilyShowcase(input: {
+    adults: readonly string[]
+    children: readonly string[]
+    limit: number
+  }) {
+    const adults = new Set(input.adults)
+    const children = new Set(input.children)
+    const audienceOf = (channelId: string) =>
+      this.audienceForChannel ? this.audienceForChannel(channelId) : 'kids'
+    return this.threads
+      .flatMap((t) => {
+        if (!t.isShowcase || t.status !== 'visible' || !t.playId) return []
+        if (this.institutionForChannel?.(t.channelId)) return []
+        const audience = audienceOf(t.channelId)
+        const kind =
+          audience === 'adult' && adults.has(t.authorId)
+            ? ('adult' as const)
+            : audience === 'kids' && children.has(t.authorId)
+              ? ('child' as const)
+              : null
+        if (!kind) return []
+        return [
+          {
+            threadId: t.id,
+            authorId: t.authorId,
+            authorKind: kind,
+            title: t.title,
+            playId: t.playId,
+            coverImageUrl: t.coverImageUrl,
+            createdAt: t.createdAt,
+          },
+        ]
+      })
+      .sort(
+        (a, b) =>
+          b.createdAt.getTime() - a.createdAt.getTime() || b.threadId.localeCompare(a.threadId),
+      )
+      .slice(0, Math.max(0, input.limit))
+  }
+
   async listShowcaseByAuthor(
     authorId: string,
     limit: number,

@@ -26,6 +26,7 @@ import {
   withLearningLessonRead,
   withLearningLessonWrite,
 } from './learning-lesson-context'
+import type { LearningFactCoordinates } from './learning-subject-coordinates'
 import { lessonBlocks, lessonEvidence } from './schema'
 import {
   readSubmissionDetail,
@@ -37,7 +38,7 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 async function readAcceptedReceipt(
   tx: Transaction,
-  owner: { userId: string; accountId: string },
+  owner: LearningFactCoordinates,
   command: SaveLearningSubmission,
 ): Promise<LearningSubmissionReceipt | null> {
   const [evidence] = await tx.select().from(lessonEvidence).where(eq(lessonEvidence.id, command.id))
@@ -45,6 +46,7 @@ async function readAcceptedReceipt(
   const payload = evidence.payload
   if (
     evidence.userId !== owner.userId ||
+    evidence.subjectKind !== owner.subjectKind ||
     evidence.accountId !== owner.accountId ||
     evidence.lessonId !== command.lessonId ||
     evidence.blockId !== command.blockId ||
@@ -80,7 +82,7 @@ function captureSubmission(input: SaveLearningSubmission) {
 /** Native caller holds the subject, course, structure and lesson locks, and checks the full window. */
 export async function saveLearningSubmissionInTransaction(
   tx: Transaction,
-  owner: { userId: string; accountId: string },
+  owner: LearningFactCoordinates,
   at: Date,
   course: Parameters<Parameters<typeof withLearningLessonWrite>[4]>[3],
   captured: ReturnType<typeof captureSubmission>,
@@ -127,6 +129,7 @@ export async function saveLearningSubmissionInTransaction(
     {
       id: command.id,
       userId: owner.userId,
+      subjectKind: owner.subjectKind,
       accountId: owner.accountId,
       lessonId: command.lessonId,
       courseId: course.id,
@@ -155,13 +158,13 @@ export class DrizzleLearningSubmissionRepository implements LearningSubmissionRe
 
   async summarize(context: LearningStorageContext, lessonId: string) {
     return withLearningLessonRead(this.db, context, lessonId, this.clock, (tx, owner) =>
-      readSubmissionStates(tx, owner.userId, { kind: 'lesson', lessonId }),
+      readSubmissionStates(tx, owner, { kind: 'lesson', lessonId }),
     )
   }
 
   async find(context: LearningStorageContext, lessonId: string, blockId: string) {
     return withLearningLessonRead(this.db, context, lessonId, this.clock, (tx, owner) =>
-      readSubmissionDetail(tx, owner.userId, blockId, { kind: 'lesson', lessonId }),
+      readSubmissionDetail(tx, owner, blockId, { kind: 'lesson', lessonId }),
     )
   }
 

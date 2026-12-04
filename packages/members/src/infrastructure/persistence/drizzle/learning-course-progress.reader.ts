@@ -74,6 +74,7 @@ export async function readQualifiedLearningCourseProgressCollection(
     .from(lessonCompletions)
     .where(
       and(
+        eq(lessonCompletions.subjectKind, owner.subjectKind),
         eq(lessonCompletions.userId, owner.userId),
         inArray(lessonCompletions.lessonId, lessonIds),
       ),
@@ -83,7 +84,11 @@ export async function readQualifiedLearningCourseProgressCollection(
     .select({ lessonId: lessonProgress.lessonId, at: lessonProgress.updatedAt })
     .from(lessonProgress)
     .where(
-      and(eq(lessonProgress.userId, owner.userId), inArray(lessonProgress.lessonId, lessonIds)),
+      and(
+        eq(lessonProgress.subjectKind, owner.subjectKind),
+        eq(lessonProgress.userId, owner.userId),
+        inArray(lessonProgress.lessonId, lessonIds),
+      ),
     )
   await beforeSql()
   const blocks = await tx
@@ -91,6 +96,7 @@ export async function readQualifiedLearningCourseProgressCollection(
     .from(lessonBlockProgress)
     .where(
       and(
+        eq(lessonBlockProgress.subjectKind, owner.subjectKind),
         eq(lessonBlockProgress.userId, owner.userId),
         eq(lessonBlockProgress.accountId, owner.accountId),
         inArray(lessonBlockProgress.lessonId, lessonIds),
@@ -102,6 +108,7 @@ export async function readQualifiedLearningCourseProgressCollection(
     .from(lessonNavigation)
     .where(
       and(
+        eq(lessonNavigation.subjectKind, owner.subjectKind),
         eq(lessonNavigation.userId, owner.userId),
         eq(lessonNavigation.accountId, owner.accountId),
         inArray(lessonNavigation.lessonId, lessonIds),

@@ -96,6 +96,7 @@ export async function readLearnerDashboardFacts(
           .innerJoin(modules, eq(modules.id, lessons.moduleId))
           .where(
             and(
+              eq(lessonCompletions.subjectKind, owner.subjectKind),
               eq(lessonCompletions.userId, owner.userId),
               inArray(lessons.id, qualified),
               inArray(lessons.courseId, courseIds),

@@ -25,6 +25,7 @@ import {
   withLearningLessonRead,
   withLearningLessonWrite,
 } from './learning-lesson-context'
+import type { LearningFactCoordinates } from './learning-subject-coordinates'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { galleryCopyAttempts, lessonBlocks } from './schema'
 
@@ -72,7 +73,7 @@ async function assertBlock(
 function sameCopy(
   row: typeof galleryCopyAttempts.$inferSelect,
   command: ReserveLearningGalleryCopy,
-  owner: { userId: string; accountId: string },
+  owner: LearningFactCoordinates,
 ) {
   return (
     row.userId === owner.userId &&

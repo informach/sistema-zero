@@ -17,6 +17,7 @@ import {
   ProfileIdentityUnavailableError,
 } from '../../domain/course/course.errors'
 import { type CertificateBlock, hasComingSoonBlock } from '../../domain/course/lesson-block'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
 import type { CertificateRepository } from '../../domain/ports/certificate-repository.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
@@ -146,7 +147,11 @@ export class IssueCertificateService {
     // A primeira emissão respeita a revisão anterior da própria aula. Downloads de
     // certificados já emitidos seguem no caminho idempotente acima, sem novo requisito.
     await this.sections.assertBlock(
-      { userId: input.userId, accountId: input.accountId },
+      {
+        userId: input.userId,
+        accountId: input.accountId,
+        subjectKind: legacyLessonFactKind(course),
+      },
       lesson,
       input.blockId,
       input.privileged,
@@ -211,6 +216,7 @@ export class IssueCertificateService {
       input.lessonId,
       course.id,
       now,
+      legacyLessonFactKind(course),
     )
 
     // Replay (re-baixar o PDF de um certificado JÁ emitido) com a aula já concluída: não há

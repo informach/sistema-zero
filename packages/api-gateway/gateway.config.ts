@@ -5262,6 +5262,18 @@ const config: GatewayConfigInput = {
       transforms: hubInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Mural "Da minha família" (proposta Família): só a sessão regular do adulto; o Hub pede ao
+    // Auth quem é da família agora e lê os jogos já publicados por referência.
+    {
+      id: 'hub-showcase-family',
+      methods: ['GET'],
+      pathPattern: '/hub/showcase/family',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'hub-my-showcase-stats',
       methods: ['GET'],

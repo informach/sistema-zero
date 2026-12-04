@@ -44,6 +44,7 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     // mínimos das outras suítes (regra da pasta).
     await conn.sql.unsafe(`create table if not exists members.studio_submissions (
       user_id uuid not null,
+      subject_kind text,
       account_id uuid,
       id uuid,
       block_id uuid,
@@ -65,6 +66,8 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     )`)
     for (const col of [
       'id uuid',
+      // Jornada única (0241): o dono qualificado entra no insert e na chave.
+      'subject_kind text',
       'block_id uuid',
       'lesson_id uuid',
       'course_id uuid',
@@ -116,11 +119,12 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     // Lacuna "o envio da aula" (22/11/2026): cada envio grava uma evidência imutável. Regra da
     // pasta: create da forma real + alter de cada coluna usada (outra suíte pode ter criado antes).
     await conn.sql.unsafe(`create table if not exists members.lesson_evidence (
-      id uuid primary key, user_id uuid not null, account_id uuid, lesson_id uuid not null,
+      id uuid primary key, user_id uuid not null, subject_kind text, account_id uuid, lesson_id uuid not null,
       block_id uuid, section_id uuid, kind text not null, revision text not null,
       payload jsonb not null, created_at timestamptz not null
     )`)
     for (const col of [
+      'subject_kind text',
       'account_id uuid',
       'block_id uuid',
       'section_id uuid',
@@ -149,6 +153,7 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
   const entrega = (blockId: string, project: unknown, submittedAt: Date, extra = {}) => ({
     id: randomUUID(),
     userId: aluno,
+    subjectKind: 'learner_profile' as const,
     accountId: aluno,
     blockId,
     lessonId: randomUUID(),
@@ -314,6 +319,7 @@ describe.skipIf(!testDatabaseUrl)('versão anterior da entrega (Postgres real)',
     const linha = (userId: string, blockId: string, lessonId: string, cid = courseId) => ({
       id: randomUUID(),
       userId,
+      subjectKind: 'learner_profile' as const,
       accountId: userId,
       blockId,
       lessonId,

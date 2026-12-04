@@ -56,7 +56,7 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
     userId: string,
     blockIds: string[],
   ): Promise<Map<string, StudioSubmissionState>> {
-    return readSubmissionStates(this.db, userId, { kind: 'blocks', blockIds })
+    return readSubmissionStates(this.db, { userId }, { kind: 'blocks', blockIds })
   }
 
   async listByBlock(blockId: string): Promise<StudioSubmissionSummary[]> {
@@ -255,7 +255,7 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
   }
 
   async getOne(userId: string, blockId: string): Promise<StudioSubmissionDetail | null> {
-    return readSubmissionDetail(this.db, userId, blockId, { kind: 'legacy' })
+    return readSubmissionDetail(this.db, { userId }, blockId, { kind: 'legacy' })
   }
 
   async getPrevious(

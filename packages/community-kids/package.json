@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test tests",
     "test:coverage": "bun test tests --coverage && bun run test:reachability",
-    "test:reachability": "bun scripts/report-test-reachability.ts",
+    "test:reachability": "bun ../../scripts/ci/report-test-reachability.ts kids",
     "e2e": "playwright test",
     "e2e:smoke": "playwright test --project=chromium",
     "e2e:scenes": "playwright test --config playwright.scenes.config.ts",
