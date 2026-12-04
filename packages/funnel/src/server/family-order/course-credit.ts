@@ -1,11 +1,12 @@
 import {
   type CourseCreditSourceFact,
   courseCreditOwnerAuthorized,
+  type FamilyCourseCreditBase,
   type FamilyCourseCreditRefusal,
   type FamilyPricingQuote,
   type FamilyQuoteCoverage,
   familyCourseCredit,
-  familyCourseCreditCeilingCents,
+  familyCourseCreditCoversFirstMonth,
 } from '@sistemazero/core/family-commerce'
 import {
   type CourseCreditAuthorization,
@@ -59,8 +60,8 @@ async function evaluate(
     familyId: string
     orderId: string | null
     coverage: FamilyQuoteCoverage
-    /** O teto da regra: a base cotada, no mensal menos o mínimo da primeira cobrança no cartão. */
-    baseNetCents: number
+    /** A base cotada que recebe o crédito (a régua do mensal é outra). */
+    base: FamilyCourseCreditBase
     paymentId?: string
   }>,
 ): Promise<readonly Evaluated[]> {
@@ -117,7 +118,7 @@ async function evaluate(
               authorizations,
             }),
             firstSubscription,
-            baseNetCents: input.baseNetCents,
+            base: input.base,
             // A cotação familiar ainda não tem cupom: o desconto da linha é preço, não cupom.
             couponCents: 0,
             couponStackingAllowed: false,
@@ -130,8 +131,8 @@ async function evaluate(
 
 /**
  * A base da cotação que recebe o crédito, ou a frase que diz por que não há. No mensal o crédito
- * reduz só a primeira cobrança da base; nos 12 meses, a base paga de uma vez. Bibliotecas e extras
- * ficam fora nos dois casos.
+ * zera o primeiro mês ou reduz só a primeira cobrança da base; nos 12 meses, abate a base paga de
+ * uma vez. Bibliotecas e extras ficam fora nos dois casos.
  */
 function creditableBase(quote: FamilyPricingQuote) {
   const base = quote.components.find(
@@ -144,10 +145,7 @@ function creditableBase(quote: FamilyPricingQuote) {
   if (!line) throw new FamilyOrderValidationError('A base da assinatura não está na cotação.')
   return {
     componentId: base.componentId,
-    ceilingCents: familyCourseCreditCeilingCents({
-      netCents: line.netCents,
-      recurring: base.pricingMode === 'subscription',
-    }),
+    base: { netCents: line.netCents, recurring: base.pricingMode === 'subscription' },
   }
 }
 
@@ -173,7 +171,7 @@ export async function resolveOrderCourseCredit(
     familyId: input.familyId,
     orderId: input.orderId,
     coverage: input.coverage,
-    baseNetCents: base.ceilingCents,
+    base: base.base,
     paymentId: input.sourcePaymentId,
   })
   if (!found) throw new FamilyOrderValidationError(COURSE_CREDIT_REFUSALS.not_eligible)
@@ -200,6 +198,8 @@ export type CourseCreditOption = Readonly<{
   creditCents: number | null
   /** O que sobra do valor pago e não vira saldo (`null` sem crédito). */
   unusedCents: number | null
+  /** O crédito paga a primeira mensalidade inteira: o primeiro mês sai sem cobrança. */
+  coversFirstMonth: boolean
   refusal: Readonly<{ reason: FamilyCourseCreditRefusal; message: string }> | null
 }>
 
@@ -213,7 +213,7 @@ export async function courseCreditOptions(
     accountId: string
     familyId: string
     coverage: FamilyQuoteCoverage
-    base: Readonly<{ netCents: number; recurring: boolean }>
+    base: FamilyCourseCreditBase
   }>,
 ): Promise<readonly CourseCreditOption[]> {
   const evaluated = await evaluate(deps, {
@@ -221,7 +221,7 @@ export async function courseCreditOptions(
     familyId: input.familyId,
     coverage: input.coverage,
     orderId: null,
-    baseNetCents: familyCourseCreditCeilingCents(input.base),
+    base: input.base,
   })
   return evaluated.map(({ purchase, source, result }) => ({
     paymentId: purchase.paymentId,
@@ -231,6 +231,8 @@ export async function courseCreditOptions(
     paidCents: source?.paidCents ?? null,
     creditCents: result.ok ? result.creditCents : null,
     unusedCents: result.ok && source ? source.paidCents - result.creditCents : null,
+    coversFirstMonth:
+      result.ok && familyCourseCreditCoversFirstMonth(result.creditCents, input.base),
     refusal: result.ok
       ? null
       : { reason: result.reason, message: COURSE_CREDIT_REFUSALS[result.reason] },

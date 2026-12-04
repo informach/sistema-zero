@@ -444,6 +444,28 @@ describe('elegibilidade: não recomprar o que a família já tem', () => {
     )
   })
 
+  // Proposta Família, "base R$ 0": o primeiro mês do mensal pago inteiro pelo crédito do curso é
+  // uma base avulsa de um mês, sem cobrança recorrente. Não é o plano de 12 meses.
+  test('mês sem cobrança do crédito do curso: não renova como 12 meses e recebe a extra mensal', () => {
+    // 20/11 a 20/12 em São Paulo; em 01/12 faltam 19 dos 30 dias.
+    const zeroMonth = withBase('one_time', '2026-11-20T15:00:00.000Z', '2026-12-20T15:00:00.000Z')
+    for (const code of ['familia-completa-12-meses-v2', 'familia-completa-mensal-v2'])
+      expect(refusal(() => quote([[code, 1]], zeroMonth)).message).toBe(
+        'O primeiro mês, pago com o crédito do curso, vai até 20/12/2026. A mensalidade pode ser contratada a partir desse dia.',
+      )
+    const [component] = quote([['perfil-extra-mensal-v2', 1]], zeroMonth).components
+    expect(component?.coTerm?.proration).toMatchObject({
+      referenceCents: 4990,
+      referenceEnd: '2026-12-20T15:00:00.000Z',
+      referenceDays: 30,
+      remainingDays: 19,
+      chargedCents: 3160,
+    })
+    expect(refusal(() => quote([['perfil-extra-12-meses-v2', 1]], zeroMonth)).message).toBe(
+      'A criança extra acompanha a forma de pagamento do plano atual.',
+    )
+  })
+
   test('biblioteca avulsa: cada licença atende dois perfis da família sem assinatura', () => {
     const family = { ...newFamily, admittedProfiles: 3 }
     const result = quote([[libraryCode(schoolLibrary, '12-meses'), 2]], family)

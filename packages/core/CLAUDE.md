@@ -11,10 +11,18 @@ base; extras ficam de fora); só curso avulso (`standaloneCourse`) e cupom só a
 `couponStackingAllowed`. A alocação é `applyCourseCreditToBase` (`commerce/family-order.ts`): só a
 linha da base; na mensal vale para o primeiro ciclo. Função pura; quem fornece os fatos e reserva o crédito vem nos próximos
 incrementos. Teste: `tests/family-course-credit.test.ts`.
-`familyCourseCreditCeilingCents({netCents, recurring})` é o teto pela base: no anual, a base
-inteira; no mensal, a base menos `PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS` (R$ 3, mínimo de cartão da
-Efí), porque o desconto fica limitado à primeira cobrança e a primeira mensalidade de R$ 0 ainda
-não existe. O que passa do teto aparece como não usado antes do aceite.
+`familyCourseCreditCents(paid, {netCents, recurring})` é quanto do pago abate a base (o
+`FamilyCourseCredit.base` da regra): no anual, até a base inteira; no mensal, ou a mensalidade
+inteira (o primeiro mês sai sem cobrança, proposta "base R$ 0"), ou no máximo a base menos
+`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS` (R$ 3, mínimo de cartão da Efí), porque a primeira cobrança vai
+ao cartão. Valor pago entre os dois abate só até o mínimo; o que sobra aparece como não usado antes
+do aceite. `familyCourseCreditFitsBase` confere o valor do pedido pela mesma régua e
+`familyCourseCreditCoversFirstMonth` diz quando o primeiro mês é zerado (o funil monta esse mês como
+licença de um mês financiada só pelo crédito).
+`familyBaseIsAnnual(base)` (`family-quote.ts`): base `one_time` cujo período cobre 12 meses civis de
+São Paulo. A outra base avulsa é o mês zerado do mensal: `familyAnnualRenewal` devolve `not_annual`
+para ela e `familyBaseOfferMode` diz que a criança extra coterminal dela é a mensal (cobrada pelos
+dias que faltam do mês). `coTermProblem` usa a mesma régua.
 `courseCreditOwnerAuthorized` é o `ownerAuthorized` da regra: o próprio titular contrata, ou existe
 a autorização viva exata (`CourseCreditAuthorizationFact`: família, pagamento, titular e o adulto
 que contrata). Nunca transfere o crédito para outra família: os adultos confirmados continuam

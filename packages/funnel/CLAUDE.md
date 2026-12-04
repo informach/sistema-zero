@@ -16,16 +16,26 @@ regra é a do Core (`familyCourseCredit`); o funil junta os fatos de cada dono e
   E nenhuma base FINANCIADA da família em outro pedido (`store.familyHadBase`, mesma régua
   `baseComponentRow`; 200 ou mais componentes contam como base). A reserva do PRÓPRIO pedido não
   conta como uso (retomada pela mesma chave).
-- **Plano de 12 meses e mensal (passo 6):** `creditableBase` exige base sem `coTerm` e sem
-  `renewsLicense`, e devolve `{componentId, ceilingCents}` com o teto do Core
-  (`familyCourseCreditCeilingCents`): no anual, a base inteira; no mensal (`pricingMode:
-  'subscription'`), a base menos R$ 3 (`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`, o mínimo de cartão
-  da Efí). Ex.: curso de R$ 197 → primeira mensalidade de R$ 100; curso de R$ 297 → crédito de
-  R$ 294 e os R$ 3 que sobram aparecem como não usados antes do aceite. Biblioteca sozinha ou
-  renovação → "O crédito do curso vale na assinatura familiar.". `buildFamilyOrder` recebe
-  `courseCredit {baseComponentId, creditCents}`, aloca com `applyCourseCreditToBase` e, na base
-  recorrente, recusa crédito acima do teto ("O crédito do curso passa do que a primeira
-  mensalidade comporta."). Mensal com primeira cobrança de R$ 0 é o passo 9. Ainda NÃO entra o
+- **Plano de 12 meses e mensal (passos 6 e 9):** `creditableBase` exige base sem `coTerm` e sem
+  `renewsLicense`, e devolve `{componentId, base: {netCents, recurring}}`; o valor é o do Core
+  (`familyCourseCreditCents`): no anual, até a base inteira; no mensal (`pricingMode:
+  'subscription'`), a mensalidade inteira OU no máximo a base menos R$ 3
+  (`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS`, o mínimo de cartão da Efí). Ex.: curso de R$ 197 →
+  primeira mensalidade de R$ 100; curso de R$ 297 ou mais → primeiro mês sem cobrança; curso de
+  R$ 295 → crédito de R$ 294 e o R$ 1 que sobra aparece como não usado antes do aceite (a opção
+  traz `coversFirstMonth`). Biblioteca sozinha ou renovação → "O crédito do curso vale na
+  assinatura familiar.". `buildFamilyOrder` recebe `courseCredit {baseComponentId, creditCents}`,
+  confere com `familyCourseCreditFitsBase` ("O crédito do curso passa do que a primeira
+  mensalidade comporta.") e aloca com `applyCourseCreditToBase`.
+  **Mês zerado (passo 9, "base R$ 0 ativa por benefício sem pagamento fictício"):** quando o
+  crédito cobre a mensalidade, a base e as extras do MESMO carrinho saem com `duration
+  calendar_months` (o intervalo da oferta, 1), `billingAgreementRef: null` e `autoRenew: false`.
+  Sem assinatura, não há cartão nem cobrança recorrente: sem extras o pedido aplica o crédito com
+  `zeroCharge` e entrega na hora (mesmo caminho do anual zerado); com extras, elas vão numa
+  cobrança única à parte. A vigência conta da confirmação e dura um mês (`componentPeriod`). Não
+  leva base de bônus (a cobrança não tem a base). Continuar é uma nova contratação da mensalidade
+  a partir do fim do mês (o Catalog recusa com a data enquanto ele vale; a Efí não tem como cobrar
+  depois sem um cartão guardado, e nenhum token é guardado). Ainda NÃO entra o
   cupom (`couponCents: 0`). O estorno do curso já usado é do Payments + Admin (conferência do
   pedido ligado, a reserva fica APPLIED e o pedido NÃO é cobrado de novo; ver o CLAUDE.md do
   Payments).

@@ -1,11 +1,13 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import { addCalendarMonths } from '@sistemazero/core/commerce/family-order'
 import {
   type CourseCreditReceipt,
   CourseCreditReserveCommandSchema,
   familyQuoteLibraryScope,
 } from '@sistemazero/core/family-commerce'
+import { FAMILY_BONUS_BASIS_KEYS } from '@sistemazero/core/referrals'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -1524,9 +1526,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(detail?.order.creditState).toBe('applied')
     }, 60_000)
 
-    test('mensal: crédito acima do que a primeira mensalidade comporta é recusado antes de reservar', async () => {
-      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 29_700)
-      const input = ctx.input(ctx.credit(29_700))
+    test('mensal: crédito que deixaria a primeira cobrança abaixo de R$ 3 é recusado antes de reservar', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 29_500)
+      const input = ctx.input(ctx.credit(29_500))
       expect(await failureMessage(ctx.service.create(input))).toBe(
         'O valor do crédito do curso mudou. Confira o novo valor antes de continuar.',
       )
@@ -1534,6 +1536,71 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.credits.calls).toEqual([])
       expect(ctx.payments.calls).toHaveLength(0)
     })
+
+    // Proposta Família, "base R$ 0 ativa por benefício sem pagamento fictício".
+    test('proposta Família, mensal: crédito que cobre a mensalidade zera o primeiro mês sem cartão nem cobrança', async () => {
+      const ctx = setup([{ ...MONTHLY_PLAN, cents: 29_700 }], 29_700)
+      const order = await ctx.create({
+        ...ctx.credit(29_700),
+        payer: null,
+        oneTimeMethod: null,
+        recurringCard: null,
+      })
+      expect(ctx.payments.calls).toHaveLength(0)
+      expect(order).toMatchObject({
+        state: 'fulfilled',
+        appliedCreditCents: 29_700,
+        newMoneyCents: 0,
+        charges: [],
+      })
+      expect(ctx.credits.states()).toEqual(['applied'])
+      const detail = await ctx.store.detail(order.orderId)
+      const snapshot = detail?.order.snapshot
+      // Um mês registrado, sem acordo recorrente: continuar é uma nova contratação.
+      expect(snapshot?.pricingMode).toBe('one_time')
+      expect(snapshot?.components[0]).toMatchObject({
+        duration: { kind: 'calendar_months', months: 1 },
+        billingAgreementRef: null,
+        autoRenew: false,
+      })
+      expect(ctx.members.commands).toHaveLength(1)
+      // O período conta da confirmação do crédito e dura um mês civil.
+      const period = ctx.members.commands[0]?.period
+      expect(period?.endsAt).toBe(addCalendarMonths(period?.startsAt ?? '', 1))
+    }, 60_000)
+
+    test('proposta Família, mensal: no primeiro mês zerado as extras continuam cobradas à parte', async () => {
+      const ctx = setup(
+        [
+          { ...MONTHLY_PLAN, cents: 29_700 },
+          { ...MONTHLY_EXTRA, cents: 4_990 },
+        ],
+        29_700,
+      )
+      const order = await ctx.create({ ...ctx.credit(29_700), recurringCard: null })
+      // Nenhuma assinatura: só a extra do mês, numa cobrança única, com a reserva iniciada.
+      expect(ctx.payments.calls.map((call) => call.kind)).toEqual(['one_time'])
+      expect(ctx.payments.calls[0]?.amountCents).toBe(4_990)
+      // A base R$ 0 não leva base de bônus: o bônus da aquisição é R$ 0.
+      expect(
+        Object.keys(ctx.payments.calls[0]?.metadata ?? {}).filter((key) =>
+          Object.values(FAMILY_BONUS_BASIS_KEYS).includes(key as never),
+        ),
+      ).toEqual([])
+      expect(ctx.credits.calls.slice(0, 2)).toEqual(['reserve', 'start'])
+      const detail = await ctx.store.detail(order.orderId)
+      for (const component of detail?.order.snapshot.components ?? [])
+        expect(component).toMatchObject({
+          duration: { kind: 'calendar_months', months: 1 },
+          billingAgreementRef: null,
+        })
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT))).toBe(
+        200,
+      )
+      const after = await ctx.store.detail(order.orderId)
+      expect(after?.order.creditState).toBe('applied')
+      expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+    }, 60_000)
 
     test('crédito do curso fora da base de 12 meses é recusado (biblioteca avulsa)', async () => {
       const ctx = setup([ANNUAL_LIBRARY], 10000)

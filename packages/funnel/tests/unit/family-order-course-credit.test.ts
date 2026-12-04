@@ -249,15 +249,17 @@ describe('crédito do curso: o servidor confere o valor antes do pedido', () => 
     expect(history.asked.hadBase).toBe(1)
   })
 
-  test('mensal: o crédito reduz a primeira mensalidade e deixa ao menos o mínimo do cartão', async () => {
+  test('mensal: o crédito zera a primeira mensalidade ou deixa ao menos o mínimo do cartão', async () => {
     const monthly = { ...MONTHLY_PLAN, cents: 29_700 }
     for (const [items, paid, credit] of [
       // O exemplo da proposta: curso de R$ 197, primeira mensalidade de R$ 100.
       [[monthly], 19_700, 19_700],
-      // Curso que cobriria a base inteira: a primeira cobrança fica em R$ 3 (a sobra aparece).
-      [[monthly], 29_700, 29_400],
+      // Curso que cobre a mensalidade inteira: o primeiro mês sai sem cobrança (teto de R$ 297).
+      [[monthly], 29_700, 29_700],
+      // Quase a mensalidade: a primeira cobrança fica em R$ 3 (a sobra aparece).
+      [[monthly], 29_500, 29_400],
       // A biblioteca de 12 meses ao lado não recebe crédito.
-      [[monthly, ANNUAL_LIBRARY], 50_000, 29_400],
+      [[monthly, ANNUAL_LIBRARY], 50_000, 29_700],
     ] as const) {
       const paymentId = randomUUID()
       const quote = familyQuote(items)
@@ -345,16 +347,37 @@ describe('crédito do curso: as opções da tela', () => {
     expect(options[1]?.refusal?.message).toBe(COURSE_CREDIT_REFUSALS.owner_authorization_required)
   })
 
-  test('na base mensal a opção mostra o teto da primeira mensalidade e o que sobra', async () => {
+  test('na base mensal a opção diz se o primeiro mês sai sem cobrança e o que sobra', async () => {
+    for (const [paid, credit, unused, covers] of [
+      [50_000, 29_700, 20_300, true],
+      [29_500, 29_400, 100, false],
+      [19_700, 19_700, 0, false],
+    ] as const) {
+      const paymentId = randomUUID()
+      const { deps } = facts([{ paymentId, owner: BUYER, paidCents: paid }])
+      const [option] = await courseCreditOptions(deps, {
+        accountId: BUYER,
+        familyId: FAMILY,
+        coverage: NO_PLAN,
+        base: { netCents: 29_700, recurring: true },
+      })
+      expect(option).toMatchObject({
+        creditCents: credit,
+        unusedCents: unused,
+        coversFirstMonth: covers,
+        refusal: null,
+      })
+    }
+    // Nos 12 meses o crédito pode zerar a base, mas não há "primeiro mês".
     const paymentId = randomUUID()
-    const { deps } = facts([{ paymentId, owner: BUYER, paidCents: 29_700 }])
-    const [option] = await courseCreditOptions(deps, {
+    const { deps } = facts([{ paymentId, owner: BUYER, paidCents: 400_000 }])
+    const [annual] = await courseCreditOptions(deps, {
       accountId: BUYER,
       familyId: FAMILY,
       coverage: NO_PLAN,
-      base: { netCents: 29_700, recurring: true },
+      base: { netCents: 319_000, recurring: false },
     })
-    expect(option).toMatchObject({ creditCents: 29_400, unusedCents: 300, refusal: null })
+    expect(annual).toMatchObject({ creditCents: 319_000, coversFirstMonth: false })
   })
 
   test('sem curso, a lista vem vazia sem perguntar ao Payments', async () => {

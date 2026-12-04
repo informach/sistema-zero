@@ -124,7 +124,7 @@ export const CourseCreditOptionsInputSchema = z.strictObject({
   accountId: uuid,
   /** A base mostrada na tela (só para exibir quanto abate; o pedido confere de novo). */
   baseNetCents: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
-  /** A base mostrada é a mensal (o crédito reduz só a primeira cobrança). */
+  /** A base mostrada é a mensal (o crédito zera o primeiro mês ou reduz só a primeira cobrança). */
   baseRecurring: z.boolean(),
 })
 

@@ -4,7 +4,10 @@ import {
   FAMILY_COVERAGE_CLOCK_SKEW_SECONDS,
   type FamilyQuoteCoverage,
   familyAnnualRenewal,
+  familyBaseIsAnnual,
+  familyBaseOfferMode,
 } from '@sistemazero/core/family-commerce'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { type FamilyDraftOffer, familyPricingSource } from './pricing-table'
 
 /** Recusa de compra redundante, igual em catálogo, funil e Conta (proposta Família). */
@@ -53,6 +56,12 @@ function renewalIneligibility(
 ): string | null {
   if (!planBase || planBase.pricingMode !== 'one_time')
     return 'A família já tem um plano; a troca de plano tem fluxo próprio.'
+  // O primeiro mês do mensal pago inteiro pelo crédito do curso não tem cobrança recorrente: a
+  // mensalidade é contratada de novo quando ele termina (proposta Família, regularização).
+  if (!familyBaseIsAnnual(planBase)) {
+    const [year, month, day] = saoPauloDayKey(new Date(planBase.periodEnd)).split('-')
+    return `O primeiro mês, pago com o crédito do curso, vai até ${day}/${month}/${year}. A mensalidade pode ser contratada a partir desse dia.`
+  }
   if (
     draft.pricingMode !== 'one_time' ||
     draft.accessPolicy.mode !== 'fixed' ||
@@ -113,7 +122,7 @@ export function familyQuoteIneligibility(
     if (plan && !renewing) {
       if (!plan.base)
         return 'O plano atual da família não recebe criança extra por aqui; fale com a equipe.'
-      if (draft.pricingMode !== plan.base.pricingMode)
+      if (draft.pricingMode !== familyBaseOfferMode(plan.base))
         return 'A criança extra acompanha a forma de pagamento do plano atual.'
       if (contractDaysBetween(options.now.toISOString(), plan.base.periodEnd) === 0)
         return 'O período do plano atual já terminou; renove o plano antes de incluir uma criança.'
