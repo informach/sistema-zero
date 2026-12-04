@@ -151,6 +151,17 @@ export interface FamilyPackageCatalog {
     }>,
   ): Promise<FamilyPricingQuote>
 }
+/**
+ * O Pix de uma cobrança única do pedido, lido do Payments para a família pagar pela conta
+ * (`null` = o Payments não tem Pix aberto para ela: pago, encerrado ou ainda sem QR).
+ */
+export interface PixCharges {
+  pix(paymentId: string): Promise<Readonly<{
+    copiaECola: string
+    qrCodeBase64: string | null
+    expiresAt: string | null
+  }> | null>
+}
 /** Pagador como o Payments exige (endereço completo: é obrigatório na assinatura de cartão). */
 export type PayerData = Readonly<{
   name: string

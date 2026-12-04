@@ -315,3 +315,80 @@ test('ação nova registrada também recebe a mesma sessão atual e a correlaç�
   expect(response.status).toBe(200)
   expect(reached).toBe(1)
 })
+
+describe('porta da conta: pedido e estado da assinatura', () => {
+  test('o pedido vai com a conta e o e-mail da sessão, sem login recente, até 8 KiB', async () => {
+    const seen: unknown[] = []
+    const subscribe: Partial<Subscribe> = {
+      async orderForAccount(id, body, email) {
+        seen.push([id, email, (body as { note: string }).note.length])
+        return { orderId: 'o' } as never
+      },
+    }
+    const note = 'x'.repeat(4 * 1024)
+    const response = await call(
+      'subscribe-order',
+      { ...regular(1), 'x-auth-user-email': 'mae@example.com' },
+      {},
+      { note },
+      {},
+      subscribe,
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(seen).toEqual([[accountId, 'mae@example.com', note.length]])
+    const tooLarge = await call(
+      'subscribe-order',
+      regular(),
+      {},
+      { note: 'x'.repeat(9 * 1024) },
+      {},
+      subscribe,
+    )
+    expect(tooLarge.status).toBe(413)
+    expect(seen).toHaveLength(1)
+  })
+
+  test('sem e-mail da borda o pedido recebe null; o estado continua no teto de 2 KiB', async () => {
+    const emails: unknown[] = []
+    const subscribe: Partial<Subscribe> = {
+      async orderForAccount(_id, _body, email) {
+        emails.push(email)
+        return {} as never
+      },
+      async statusForAccount(id, body) {
+        emails.push(`${id}:${JSON.stringify(body)}`)
+        return { orderId: 'o' } as never
+      },
+    }
+    expect((await call('subscribe-order', regular(), {}, {}, {}, subscribe)).status).toBe(200)
+    const orderId = randomUUID()
+    expect(
+      (await call('subscribe-status', regular(1), {}, { orderId }, {}, subscribe)).status,
+    ).toBe(200)
+    expect(emails).toEqual([null, `${accountId}:${JSON.stringify({ orderId })}`])
+    const large = await call(
+      'subscribe-status',
+      regular(),
+      {},
+      { orderId: 'x'.repeat(3 * 1024) },
+      {},
+      subscribe,
+    )
+    expect(large.status).toBe(413)
+  })
+
+  test('perfil, Kids ou suporte nunca pedem nem acompanham', async () => {
+    const subscribe: Partial<Subscribe> = {
+      async orderForAccount() {
+        throw new Error('não devia chegar')
+      },
+      async statusForAccount() {
+        throw new Error('não devia chegar')
+      },
+    }
+    const { 'x-auth-regular-session-id': _regular, ...withoutRegular } = regular()
+    for (const action of ['subscribe-order', 'subscribe-status'])
+      expect((await call(action, withoutRegular, {}, {}, {}, subscribe)).status).toBe(403)
+  })
+})

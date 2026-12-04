@@ -956,6 +956,34 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     }
   })
 
+  test('assinatura pela conta: o aceite gravado é o que a mesma chave repete', async () => {
+    const ctx = setup([ANNUAL_PLAN])
+    const input = ctx.input()
+    try {
+      expect(await ctx.service.acceptedAt(ctx.accountId, input.idempotencyKey)).toBeNull()
+      const order = await ctx.service.create(input)
+      const stored = await ctx.service.acceptedAt(ctx.accountId, input.idempotencyKey)
+      expect(stored).toBe(input.acceptances[0]?.acceptedAt ?? null)
+      // Outra conta com a mesma chave não enxerga o aceite.
+      expect(await ctx.service.acceptedAt(randomUUID(), input.idempotencyKey)).toBeNull()
+      // Com o instante gravado, a repetição é o mesmo pedido; com outro, outra compra recusada.
+      expect((await ctx.service.create(input)).orderId).toBe(order.orderId)
+      const later = new Date(Date.parse(stored ?? '') + 1000).toISOString()
+      expect(
+        await failure(
+          ctx.service.create({
+            ...input,
+            acceptances: input.acceptances.map((item) => ({ ...item, acceptedAt: later })),
+          }),
+        ),
+      ).toBeInstanceOf(FamilyOrderConflictError)
+      expect(ctx.payments.calls).toHaveLength(1)
+    } finally {
+      const stored = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
+      if (stored) await removeOrders([stored.id])
+    }
+  })
+
   test('gestor familiar atual seleciona licença paga por outro adulto sem assumir a compra', async () => {
     const ctx = setup([ANNUAL_LIBRARY]),
       profileId = randomUUID(),

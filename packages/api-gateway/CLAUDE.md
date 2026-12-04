@@ -17,7 +17,9 @@ injetado e caminho reescrito para `/api/internal/family-account/<ação>`. Créd
 `funnel-family-account-course-credits` (120/min), `-course-credit-authorize` e
 `-course-credit-authorization-revoke` (20/min, auditadas), no mesmo molde. Assinatura do pacote
 pela conta: `funnel-family-account-subscribe-quote` (30/min, `timeoutMs: 20_000`: Auth, Members e
-Catalog na mesma chamada; sem auditoria, não cobra). O funil confere o
+Catalog na mesma chamada; sem auditoria, não cobra), `-subscribe-order` (10/min, auditada,
+`maxBodyBytes: 8192` para pagador e cartão tokenizado, `timeoutMs: 45_000`: Catalog, Members,
+Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). O funil confere o
 portador regular e o login recente pelos headers de identidade. Token Kids (pai ou aluno) não
 alcança (segmento `internal`). Testes: `tests/unit/family-order-config.test.ts` e
 `tests/unit/kids-access-policy.test.ts`.

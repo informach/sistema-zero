@@ -1,5 +1,47 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Assinar o pacote pela conta: `/conta/assinar` (proposta Família, 04/12/2026)
+
+"Um único pacote, vendido por duas portas": as portas do funil (`/familia` e `/kids/familia`)
+levam a `/conta/assinar?plano=mensal|anual&porta=pais|kids`. A porta não muda a tela nem o preço
+(o preço é sempre o da cotação do Catalog); `?pedido=<id>` retoma o acompanhamento.
+- **Página** (`app/(app)/conta/assinar/page.tsx`): só a sessão regular própria (suporte, perfil e
+  Kids veem o recado "A assinatura é feita na conta do próprio adulto"); o nome e o telefone da
+  conta (`getMeReadonly`) preenchem quem paga.
+- **Tela** (`components/familia/account/subscribe/`): `SubscribeClient` (condição, crianças
+  extras até o máximo do `FAMILY_PACKAGE_BOARD`, resumo da cotação com a garantia da cotação,
+  crédito do curso avulso, quem paga, Pix ou cartão, aceite dos termos) e `OrderStatus` (fase do
+  pedido, Pix com QR Code e copia e cola, valores com o crédito, cada parte com o período). Cotação
+  nova a cada mudança de condição ou de extras; cotação vencida é refeita antes do envio e a tela
+  pede para conferir de novo. O cartão é tokenizado na Efí no navegador (`tokenizeEfiCard`, `reuse`
+  quando há parte recorrente; configuração em `/api/payments/my/card-config`) e os campos são
+  limpos logo depois; número e CVV nunca vão ao BFF. O pedido feito vai para a URL
+  (`history.replaceState`) e a tela consulta o estado a cada 5 s enquanto a fase anda sozinha
+  (Pix, em andamento, liberando).
+- **Sem resposta do pedido** (rede, 5xx, 429): o corpo fica SÓ na memória da página e "Conferir o
+  pedido" reenvia o MESMO corpo com a MESMA chave (o funil retoma o pedido, nunca cobra duas
+  vezes). "Mudar o pedido" descarta esse corpo; um pedido já feito recusa o novo pelo pedido aberto.
+  Recarregar a página perde o corpo (o token do cartão nunca é guardado).
+- **Regras puras** em `lib/family-subscribe.ts`: `readSubscribePlan`, `readOrderId`,
+  `payerIssues`/`toPayer` (CPF, telefone com DDD, nascimento no passado, CEP de 8 números, UF),
+  `firstChargeCents` (crédito só sem recusa), `acceptancesOf` (aceite por componente com versão e
+  hash), `termsDocuments`, `orderPhase` (conferência > fim > recusa > Pix > andamento),
+  `keepsPolling`, `subscribeErrorMessage`, `isUncertainFailure`.
+- **BFF** (`server/family-subscribe.ts`, composto em `family-subscribe-routes.ts`):
+  `POST /api/familia/conta/assinatura/{cotacao,pedido,estado}` → Gateway
+  `/funnel/internal/family-account/subscribe-quote|subscribe-order|subscribe-status` (o pedido com
+  prazo de 50 s; o Gateway espera 45 s). Recusas: 401 sem sessão, 403 suporte/perfil/Kids/sem SID,
+  409 `SESSION_CHANGED` sem `x-sz-viewer` da sessão (também na cotação e no estado), corpo estrito
+  pelos contratos do Core (e-mail do pagador e número do cartão não passam), resposta conferida
+  pelo Core (divergente = 503). As recusas do funil chegam com a frase dele quando é curta e sem cara
+  de erro técnico; o 503 do pedido diz para conferir de novo.
+- ⚠️ **Pendente (tarefa própria):** quem chega das portas sem sessão vai a `/login` e volta ao
+  Início (o login do Família não tem retorno), e o Família não tem cadastro de conta nova. A
+  atribuição da porta (`porta=`) ainda não é gravada.
+- Testes: `tests/family-subscribe.test.ts` (BFF e regras) e `tests/subscribe-client.test.tsx`
+  (Pix com crédito, dados faltando, repetição com a mesma chave, recusa, mensal só no cartão,
+  pedido na URL). A tokenização da Efí não roda no happy-dom.
+
 ## Crianças extras na mensalidade, em Conta › Compras (proposta Família, 04/12/2026)
 
 "Remover um extra interrompe a renovação daquele componente e mantém o período pago."

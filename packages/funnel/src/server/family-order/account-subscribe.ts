@@ -1,16 +1,24 @@
 import { randomUUID } from 'node:crypto'
 import {
+  FamilyAccountSubscribeOrderRequestSchema,
+  type FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteRequestSchema,
   type FamilyAccountSubscribeQuoteView,
+  FamilyAccountSubscribeStatusRequestSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { FAMILY_PACKAGE_OFFER_CODES } from '@sistemazero/core/family-commerce'
-import type { FamilyOrderService } from '../checkout-components'
+import type {
+  CreateFamilyOrderInput,
+  FamilyOrderService,
+  FamilyOrderView,
+} from '../checkout-components'
 import {
   FAMILY_PACKAGE_UNAVAILABLE,
   type FamilyAuthority,
   FamilyOrderConflictError,
   type FamilyPackageCatalog,
   OrderDependencyUnavailableError,
+  type PixCharges,
 } from './ports'
 
 type Component = FamilyAccountSubscribeQuoteView['components'][number]
@@ -22,18 +30,60 @@ type Component = FamilyAccountSubscribeQuoteView['components'][number]
  * Catalog; o corpo só diz a condição e quantas crianças extras. O Catalog decide o que pode ser
  * cotado (plano vigente só renova o de 12 meses na janela; a extra numa base vigente vai pelo outro
  * caminho, a Conta). O crédito do curso avulso é o mesmo cálculo do pedido, sobre a base cotada.
+ *
+ * Pedir: o mesmo `FamilyOrderService.create` do pedido familiar, com a conta da sessão, o aceite
+ * carimbado pelo relógio do servidor e o e-mail da conta no pagador. Acompanhar: o pedido da
+ * própria conta, com o Pix da cobrança única aberta lido do Payments.
  */
 export function createAccountSubscribe(
   deps: Readonly<{
     family: Pick<FamilyAuthority, 'buyerFamily' | 'coverage'>
     catalog: FamilyPackageCatalog
-    orders: Pick<FamilyOrderService, 'courseCreditOptions'>
+    orders: Pick<FamilyOrderService, 'courseCreditOptions' | 'create' | 'status' | 'acceptedAt'>
+    pix: PixCharges
     /** `FAMILY_COMMERCE_ENABLED`: fechado até os cenários de aceite, como as duas portas. */
     enabled: boolean
     newId?: () => string
+    clock?: () => Date
   }>,
 ) {
   const newId = deps.newId ?? randomUUID
+  const clock = deps.clock ?? (() => new Date())
+
+  async function present(order: FamilyOrderView): Promise<FamilyAccountSubscribeOrderView> {
+    const charges = await Promise.all(
+      order.charges.map(async (charge) => ({
+        kind: charge.kind,
+        state: charge.state,
+        amountCents: charge.amountCents,
+        // Só a cobrança única já criada no Payments e ainda não paga tem Pix para mostrar.
+        pix:
+          charge.kind === 'one_time' && charge.state === 'dispatched' && charge.paymentId
+            ? await deps.pix.pix(charge.paymentId)
+            : null,
+      })),
+    )
+    const components = order.components.map((component) => ({
+      componentId: component.componentId,
+      description: component.description,
+      recurring: component.fundingKind === 'recurring',
+      paid: component.fundingState === 'funded',
+      delivered: component.deliveryState === 'completed',
+      inReview: component.reviewReason !== null || component.deliveryState === 'needs_review',
+      period: component.period,
+    }))
+    return {
+      orderId: order.orderId,
+      state: order.state,
+      inReview: order.state === 'needs_review' || components.some((item) => item.inReview),
+      saleTotalCents: order.saleTotalCents,
+      appliedCreditCents: order.appliedCreditCents,
+      newMoneyCents: order.newMoneyCents,
+      components,
+      charges,
+    }
+  }
+
   return {
     async quoteForAccount(
       accountId: string,
@@ -131,6 +181,56 @@ export function createAccountSubscribe(
           refusal: option.refusal,
         })),
       }
+    },
+
+    async orderForAccount(
+      accountId: string,
+      raw: unknown,
+      email: string | null,
+    ): Promise<FamilyAccountSubscribeOrderView> {
+      const body = FamilyAccountSubscribeOrderRequestSchema.parse(raw)
+      if (!deps.enabled) throw new FamilyOrderConflictError(FAMILY_PACKAGE_UNAVAILABLE)
+      if (!email) throw new FamilyOrderConflictError('Entre de novo na sua conta para assinar.')
+      const { payment } = body
+      const card =
+        payment.kind === 'card'
+          ? { token: payment.token, brand: payment.brand, last4: payment.last4 }
+          : null
+      const input = (acceptedAt: string): CreateFamilyOrderInput => ({
+        accountId,
+        idempotencyKey: body.idempotencyKey,
+        quoteId: body.quoteId,
+        checkoutContextId: body.checkoutContextId,
+        acceptances: body.acceptances.map((item) => ({ ...item, acceptedAt })),
+        workshopRefs: [],
+        courseCredit: body.courseCredit,
+        payer: { ...body.payer, email },
+        // O cartão paga a mensalidade e o que for cobrado uma vez; o Pix, só o de 12 meses (a
+        // mensal recusa com "A assinatura mensal exige cartão e dados do pagador.").
+        oneTimeMethod: card ? { kind: 'card', ...card } : { kind: 'pix' },
+        recurringCard: card,
+      })
+      const stored = await deps.orders.acceptedAt(accountId, body.idempotencyKey)
+      const acceptedAt = stored ?? clock().toISOString()
+      try {
+        return await present(await deps.orders.create(input(acceptedAt)))
+      } catch (error) {
+        // Duas abas com a mesma chave ao mesmo tempo: a outra gravou primeiro com o próprio
+        // instante. Repetir com o instante gravado retoma o MESMO pedido (corpo diferente
+        // continua recusado pelo hash do pedido).
+        if (stored || !(error instanceof FamilyOrderConflictError)) throw error
+        const winner = await deps.orders.acceptedAt(accountId, body.idempotencyKey)
+        if (!winner || winner === acceptedAt) throw error
+        return present(await deps.orders.create(input(winner)))
+      }
+    },
+
+    async statusForAccount(
+      accountId: string,
+      raw: unknown,
+    ): Promise<FamilyAccountSubscribeOrderView> {
+      const { orderId } = FamilyAccountSubscribeStatusRequestSchema.parse(raw)
+      return present(await deps.orders.status(accountId, orderId))
     },
   }
 }

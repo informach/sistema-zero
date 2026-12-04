@@ -1,0 +1,184 @@
+'use client'
+
+import type { FamilyAccountSubscribeOrderView } from '@sistemazero/core/commerce/family-order'
+import { Button } from '@sistemazero/ui/button'
+import { Check, LoaderCircle } from 'lucide-react'
+import Link from 'next/link'
+import { useState } from 'react'
+import {
+  dayText,
+  momentText,
+  money,
+  type OrderPhase,
+  openPix,
+  PHASE_COPY,
+} from '@/lib/family-subscribe'
+
+/**
+ * O andamento do pedido da assinatura: a fase (Pix a pagar, em andamento, liberando, liberada,
+ * em conferência, recusado, encerrado), o Pix com QR Code e copia e cola enquanto estiver aberto,
+ * os valores (com o crédito do curso) e cada parte do pacote com o período, quando já liberada.
+ */
+export function OrderStatus({
+  order,
+  phase,
+  checking,
+  onCheck,
+  onRestart,
+}: {
+  order: FamilyAccountSubscribeOrderView
+  phase: OrderPhase
+  checking: boolean
+  onCheck: () => void
+  onRestart: () => void
+}) {
+  const copy = PHASE_COPY[phase]
+  const pix = phase === 'pix' ? openPix(order) : null
+  const waiting = phase === 'pix' || phase === 'processing' || phase === 'activating'
+  return (
+    <section aria-labelledby="pedido-titulo" className="sz-card flex flex-col gap-5 p-6 md:p-8">
+      <div className="flex flex-col gap-1.5" role="status" aria-live="polite">
+        <h2 id="pedido-titulo" className="sz-h3 flex items-center gap-2">
+          {phase === 'done' ? (
+            <Check className="size-6 shrink-0 text-success" strokeWidth={2.8} aria-hidden="true" />
+          ) : waiting ? (
+            <LoaderCircle
+              className="size-6 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"
+              aria-hidden="true"
+            />
+          ) : null}
+          {copy.title}
+        </h2>
+        <p className="text-muted-foreground">{copy.text}</p>
+      </div>
+
+      {pix ? (
+        <div className="flex flex-col items-center gap-3.5 text-center">
+          {pix.qrCodeBase64 ? (
+            <img
+              src={`data:image/png;base64,${pix.qrCodeBase64}`}
+              alt="QR Code do Pix"
+              className="size-52 rounded-2xl bg-card p-3 ring-2 ring-border"
+            />
+          ) : null}
+          <PixCopy value={pix.copiaECola} />
+          {pix.expiresAt ? (
+            <p className="text-muted-foreground text-sm">
+              O Pix vale até {momentText(pix.expiresAt)}.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      <dl className="flex flex-col gap-2 border-border border-t pt-4">
+        <div className="flex justify-between gap-3">
+          <dt className="text-muted-foreground">Valor do pedido</dt>
+          <dd>{money(order.saleTotalCents)}</dd>
+        </div>
+        {order.appliedCreditCents > 0 ? (
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted-foreground">Crédito do curso avulso</dt>
+            <dd>− {money(order.appliedCreditCents)}</dd>
+          </div>
+        ) : null}
+        <div className="flex justify-between gap-3 font-extrabold">
+          <dt>A pagar</dt>
+          <dd>{money(order.newMoneyCents)}</dd>
+        </div>
+      </dl>
+
+      <ul className="flex flex-col divide-y divide-border">
+        {order.components.map((component) => (
+          <li
+            key={component.componentId}
+            className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
+          >
+            <span className="flex min-w-0 flex-col">
+              <span className="font-bold">{component.description}</span>
+              {component.delivered && component.period ? (
+                <span className="text-muted-foreground text-sm">
+                  {component.period.endsAt
+                    ? `De ${dayText(component.period.startsAt)} a ${dayText(component.period.endsAt)}`
+                    : `Desde ${dayText(component.period.startsAt)}`}
+                </span>
+              ) : null}
+            </span>
+            <span className={component.delivered ? 'sz-chip sz-chip-ok' : 'sz-chip'}>
+              {component.inReview
+                ? 'Em conferência'
+                : component.delivered
+                  ? 'Liberado'
+                  : component.paid
+                    ? 'Pago'
+                    : 'Aguardando pagamento'}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap gap-3">
+        {waiting ? (
+          <Button variant="outline" disabled={checking} onClick={onCheck}>
+            {checking ? 'Conferindo…' : phase === 'pix' ? 'Já paguei, conferir' : 'Conferir agora'}
+          </Button>
+        ) : null}
+        {phase === 'done' ? (
+          <>
+            <Link className="sz-btn" href="/minha-familia">
+              Ir para Minha família
+            </Link>
+            <Link className="sz-btn sz-btn-outline" href="/conta/compras">
+              Ver em Compras
+            </Link>
+          </>
+        ) : null}
+        {phase === 'failed' || phase === 'closed' ? (
+          <>
+            <Button onClick={onRestart}>Fazer um pedido novo</Button>
+            <Link className="sz-btn sz-btn-outline" href="/conta/compras">
+              Ver em Compras
+            </Link>
+          </>
+        ) : null}
+        {phase === 'review' ? (
+          <Link className="sz-btn sz-btn-outline" href="/ajuda">
+            Falar com a gente
+          </Link>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+function PixCopy({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <div className="flex w-full max-w-md flex-col gap-1.5 text-left">
+      <label htmlFor="assinar-pix-codigo" className="font-bold text-sm">
+        Pix copia e cola
+      </label>
+      <div className="flex gap-2">
+        <input
+          id="assinar-pix-codigo"
+          className="h-12 min-w-0 flex-1 rounded-[14px] border border-input bg-background px-3.5 text-sm"
+          value={value}
+          readOnly
+          onFocus={(event) => event.currentTarget.select()}
+        />
+        <Button
+          className="h-12 shrink-0"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(value)
+              setCopied(true)
+            } catch {
+              setCopied(false)
+            }
+          }}
+        >
+          {copied ? 'Copiado' : 'Copiar'}
+        </Button>
+      </div>
+    </div>
+  )
+}

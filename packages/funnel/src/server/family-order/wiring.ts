@@ -23,6 +23,7 @@ import {
   gatewayMembersDelivery,
   gatewayPartialRefunds,
   gatewayPayments,
+  gatewayPixCharges,
   gatewayRecurringAmounts,
 } from './gateway-adapters'
 import { pendingWorkshopQuotes } from './ports'
@@ -124,6 +125,7 @@ export function familyAccountSubscribe(
     family: gatewayFamilyAuthority(gateway),
     catalog: gatewayFamilyPackageCatalog(gateway),
     orders: familyOrderService(db, gateway, log),
+    pix: gatewayPixCharges(gateway),
     enabled: options.enabled,
   })
   return accountSubscribe

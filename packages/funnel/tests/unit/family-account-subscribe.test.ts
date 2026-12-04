@@ -1,17 +1,25 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { FamilyAccountSubscribeQuoteViewSchema } from '@sistemazero/core/commerce/family-order'
+import {
+  FamilyAccountSubscribeOrderViewSchema,
+  FamilyAccountSubscribeQuoteViewSchema,
+} from '@sistemazero/core/commerce/family-order'
 import {
   FAMILY_PACKAGE_OFFER_CODES,
   type FamilyPricingQuote,
 } from '@sistemazero/core/family-commerce'
 import { z } from 'zod'
 import { createGatewayClient } from '../../src/lib/gateway-client'
+import type { CreateFamilyOrderInput, FamilyOrderView } from '../../src/server/checkout-components'
 import { createAccountSubscribe } from '../../src/server/family-order/account-subscribe'
-import { gatewayFamilyPackageCatalog } from '../../src/server/family-order/gateway-adapters'
+import {
+  gatewayFamilyPackageCatalog,
+  gatewayPixCharges,
+} from '../../src/server/family-order/gateway-adapters'
 import {
   FAMILY_PACKAGE_UNAVAILABLE,
   FamilyOrderConflictError,
+  FamilyOrderNotFoundError,
   FamilyOrderValidationError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
@@ -37,6 +45,45 @@ const coverage = {
 } as const
 
 type Deps = Parameters<typeof createAccountSubscribe>[0]
+const NOW = new Date('2026-12-04T15:30:00.000Z')
+const orderId = randomUUID()
+const pixPayment = randomUUID()
+const baseComponent = randomUUID()
+const extraComponent = randomUUID()
+const PIX = {
+  copiaECola: '00020126580014br.gov.bcb.pix',
+  qrCodeBase64: 'iVBORw0KGgo=',
+  expiresAt: '2026-12-04T16:30:00.000Z',
+} as const
+
+function orderView(patch: Partial<FamilyOrderView> = {}): FamilyOrderView {
+  const component = (componentId: string, description: string) => ({
+    componentId,
+    description,
+    fundingKind: 'one_time' as const,
+    fundingState: 'pending' as const,
+    deliveryState: 'pending' as const,
+    period: null,
+    reviewReason: null,
+    dependency: null,
+  })
+  return {
+    orderId,
+    state: 'awaiting_payment',
+    reviewReason: null,
+    saleTotalCents: 372900,
+    appliedCreditCents: 19700,
+    newMoneyCents: 353200,
+    components: [
+      component(baseComponent, 'Família Completa — 12 meses'),
+      component(extraComponent, 'Criança extra — 12 meses'),
+    ],
+    charges: [
+      { kind: 'one_time', state: 'dispatched', amountCents: 353200, paymentId: pixPayment },
+    ],
+    ...patch,
+  }
+}
 
 async function failure(promise: Promise<unknown>): Promise<unknown> {
   try {
@@ -53,11 +100,24 @@ function setup(
     enabled?: boolean
     stale?: boolean
     offerOf?: (code: string, index: number) => string
+    /** Instantes de aceite gravados, um por consulta (o último se repete). */
+    stored?: (string | null)[]
+    create?: (input: CreateFamilyOrderInput, attempt: number) => FamilyOrderView
+    view?: FamilyOrderView
   } = {},
 ) {
   const asked: unknown[] = []
+  const stored = [...(options.stored ?? [null])]
+  let attempts = 0
   const deps: Deps = {
     enabled: options.enabled ?? true,
+    clock: () => NOW,
+    pix: {
+      async pix(paymentId) {
+        asked.push(['pix', paymentId])
+        return PIX
+      },
+    },
     family: {
       async buyerFamily(id) {
         asked.push(['buyerFamily', id])
@@ -98,6 +158,20 @@ function setup(
       },
     },
     orders: {
+      async acceptedAt(id, key) {
+        asked.push(['acceptedAt', id, key])
+        return stored.length > 1 ? (stored.shift() ?? null) : (stored[0] ?? null)
+      },
+      async create(input) {
+        asked.push(['create', input])
+        attempts += 1
+        return options.create ? options.create(input, attempts) : (options.view ?? orderView())
+      },
+      async status(id, order) {
+        asked.push(['status', id, order])
+        if (id !== accountId) throw new FamilyOrderNotFoundError('Pedido não encontrado.')
+        return options.view ?? orderView()
+      },
       async courseCreditOptions(input) {
         asked.push(['credits', input])
         return {
@@ -239,6 +313,268 @@ describe('assinatura pela conta: cotação do pacote', () => {
     const error = await failure(subscribe.quoteForAccount(accountId, { plano: 'anual', extras: 1 }))
     expect(error).toBeInstanceOf(OrderDependencyUnavailableError)
     expect((error as OrderDependencyUnavailableError).dependency).toBe('catalog')
+  })
+})
+
+const payer = {
+  name: 'Ana Souza',
+  document: '52998224725',
+  phone: '11999990000',
+  birth: '1988-03-14',
+  address: {
+    street: 'Rua das Flores',
+    number: '10',
+    neighborhood: 'Centro',
+    zipcode: '01001000',
+    city: 'São Paulo',
+    state: 'SP',
+  },
+}
+const quoteId = randomUUID()
+const checkoutContextId = randomUUID()
+const idempotencyKey = randomUUID()
+const termsSha256 = 'a'.repeat(64)
+function orderBody(patch: Record<string, unknown> = {}) {
+  return {
+    idempotencyKey,
+    quoteId,
+    checkoutContextId,
+    acceptances: [
+      { componentId: baseComponent, termsVersion: 'familia-2026-12-04', termsSha256 },
+      { componentId: extraComponent, termsVersion: 'familia-2026-12-04', termsSha256 },
+    ],
+    courseCredit: { sourcePaymentId: ownCourse, expectedCreditCents: 19700 },
+    payer,
+    payment: { kind: 'pix' },
+    ...patch,
+  }
+}
+const created = (asked: unknown[]) =>
+  asked
+    .filter((entry) => (entry as unknown[])[0] === 'create')
+    .map((entry) => (entry as [string, CreateFamilyOrderInput])[1])
+
+describe('assinatura pela conta: o pedido e o estado', () => {
+  test('Pix no 12 meses: conta e e-mail da sessão, aceite pelo relógio, Pix aberto na vista', async () => {
+    const { asked, subscribe } = setup()
+    const view = await subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')
+    expect(FamilyAccountSubscribeOrderViewSchema.parse(view)).toEqual(view)
+    const [input] = created(asked)
+    expect(input).toEqual({
+      accountId,
+      idempotencyKey,
+      quoteId,
+      checkoutContextId,
+      acceptances: orderBody().acceptances.map((item) => ({
+        ...item,
+        acceptedAt: NOW.toISOString(),
+      })),
+      workshopRefs: [],
+      courseCredit: { sourcePaymentId: ownCourse, expectedCreditCents: 19700 },
+      payer: { ...payer, email: 'ana@example.com' },
+      oneTimeMethod: { kind: 'pix' },
+      recurringCard: null,
+    })
+    expect(asked).toContainEqual(['pix', pixPayment])
+    expect(view.charges).toEqual([
+      { kind: 'one_time', state: 'dispatched', amountCents: 353200, pix: PIX },
+    ])
+    expect(view.components.map((item) => [item.paid, item.delivered, item.inReview])).toEqual([
+      [false, false, false],
+      [false, false, false],
+    ])
+    expect(JSON.stringify(view)).not.toContain(pixPayment)
+  })
+
+  test('cartão paga a mensalidade e o que for cobrado uma vez; o token não volta na vista', async () => {
+    const card = { token: 'tok_unico_efi', brand: 'visa', last4: '0087' }
+    const { asked, subscribe } = setup({
+      view: orderView({
+        components: [
+          {
+            componentId: baseComponent,
+            description: 'Família Completa — mensal',
+            fundingKind: 'recurring',
+            fundingState: 'funded',
+            deliveryState: 'completed',
+            period: { startsAt: '2026-12-04T15:30:00.000Z', endsAt: '2027-01-04T15:30:00.000Z' },
+            reviewReason: null,
+            dependency: null,
+          },
+        ],
+        charges: [
+          { kind: 'subscription', state: 'paid', amountCents: 29700, paymentId: pixPayment },
+        ],
+      }),
+    })
+    const view = await subscribe.orderForAccount(
+      accountId,
+      orderBody({ payment: { kind: 'card', ...card }, courseCredit: null }),
+      'ana@example.com',
+    )
+    const [input] = created(asked)
+    expect(input?.recurringCard).toEqual(card)
+    expect(input?.oneTimeMethod).toEqual({ kind: 'card', ...card })
+    expect(asked.some((entry) => (entry as unknown[])[0] === 'pix')).toBe(false)
+    expect(view.components[0]).toMatchObject({ recurring: true, paid: true, delivered: true })
+    expect(view.charges[0]?.pix).toBeNull()
+    expect(JSON.stringify(view)).not.toContain(card.token)
+  })
+
+  test('repetir a chave usa o instante já gravado: o mesmo pedido, nunca outro', async () => {
+    const earlier = '2026-12-04T15:00:00.000Z'
+    const { asked, subscribe } = setup({ stored: [earlier] })
+    await subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')
+    expect(created(asked).map((input) => input.acceptances[0]?.acceptedAt)).toEqual([earlier])
+  })
+
+  test('duas abas ao mesmo tempo: a perdedora retoma com o instante da vencedora', async () => {
+    const winner = '2026-12-04T15:29:59.000Z'
+    const { asked, subscribe } = setup({
+      stored: [null, winner],
+      create(_input, attempt) {
+        if (attempt === 1)
+          throw new FamilyOrderConflictError('Esta chave já foi usada com outro pedido.')
+        return orderView()
+      },
+    })
+    const view = await subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')
+    expect(view.orderId).toBe(orderId)
+    expect(created(asked).map((input) => input.acceptances[0]?.acceptedAt)).toEqual([
+      NOW.toISOString(),
+      winner,
+    ])
+    // Sem pedido gravado depois do conflito (outra recusa da família), a recusa segue.
+    const refused = setup({
+      create() {
+        throw new FamilyOrderConflictError('A família já tem um pedido aguardando pagamento.')
+      },
+    })
+    expect(
+      await failure(refused.subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com')),
+    ).toBeInstanceOf(FamilyOrderConflictError)
+    expect(created(refused.asked)).toHaveLength(1)
+  })
+
+  test('venda fechada, conta sem e-mail ou corpo fora do contrato param antes do pedido', async () => {
+    const closed = setup({ enabled: false })
+    const error = await failure(
+      closed.subscribe.orderForAccount(accountId, orderBody(), 'ana@example.com'),
+    )
+    expect((error as Error).message).toBe(FAMILY_PACKAGE_UNAVAILABLE)
+    expect(closed.asked).toEqual([])
+    const noEmail = setup()
+    expect(
+      await failure(noEmail.subscribe.orderForAccount(accountId, orderBody(), null)),
+    ).toBeInstanceOf(FamilyOrderConflictError)
+    expect(noEmail.asked).toEqual([])
+    for (const body of [
+      orderBody({ payer: { ...payer, email: 'outra@example.com' } }),
+      orderBody({ familyId }),
+      orderBody({ accountId: otherAdult }),
+      orderBody({ payment: { kind: 'boleto' } }),
+      orderBody({ payment: { kind: 'card', token: 't', brand: 'visa', last4: '87' } }),
+      orderBody({ acceptances: [] }),
+      orderBody({ courseCredit: { sourcePaymentId: ownCourse, expectedCreditCents: 0 } }),
+    ]) {
+      const invalid = setup()
+      expect(
+        await failure(invalid.subscribe.orderForAccount(accountId, body, 'ana@example.com')),
+      ).toBeInstanceOf(z.ZodError)
+      expect(invalid.asked).toEqual([])
+    }
+  })
+
+  test('estado: só a cobrança única aberta mostra Pix; revisão sem o motivo interno', async () => {
+    const reason = 'Snapshot V2 diferente do aceito na compra; entrega parada.'
+    const { asked, subscribe } = setup({
+      view: orderView({
+        state: 'needs_review',
+        reviewReason: reason,
+        components: orderView().components.map((item, index) =>
+          index === 0 ? { ...item, fundingState: 'funded', reviewReason: reason } : item,
+        ),
+        charges: [
+          { kind: 'one_time', state: 'paid', amountCents: 353200, paymentId: pixPayment },
+          { kind: 'one_time', state: 'pending', amountCents: 1, paymentId: null },
+        ],
+      }),
+    })
+    const view = await subscribe.statusForAccount(accountId, { orderId })
+    expect(FamilyAccountSubscribeOrderViewSchema.parse(view)).toEqual(view)
+    expect(asked).toContainEqual(['status', accountId, orderId])
+    expect(asked.some((entry) => (entry as unknown[])[0] === 'pix')).toBe(false)
+    expect(view.inReview).toBe(true)
+    expect(view.components.map((item) => item.inReview)).toEqual([true, false])
+    expect(JSON.stringify(view)).not.toContain(reason)
+    expect(await failure(subscribe.statusForAccount(otherAdult, { orderId }))).toBeInstanceOf(
+      FamilyOrderNotFoundError,
+    )
+    expect(
+      await failure(subscribe.statusForAccount(accountId, { orderId, accountId })),
+    ).toBeInstanceOf(z.ZodError)
+  })
+})
+
+describe('assinatura pela conta: o Pix da cobrança no Payments pelo Gateway', () => {
+  function payments(status: number, body: unknown) {
+    const calls: string[] = []
+    const adapter = gatewayPixCharges(
+      createGatewayClient({
+        baseUrl: 'http://gateway.test',
+        consumerId: 'funnel',
+        hmacSecret: 'test-family-pix-secret',
+        fetchImpl: Object.assign(
+          async (input: RequestInfo | URL) => {
+            calls.push(String(input))
+            return Response.json(body, { status })
+          },
+          { preconnect() {} },
+        ),
+      }),
+    )
+    return { adapter, calls }
+  }
+  const payment = (patch: Record<string, unknown> = {}) => ({
+    id: pixPayment,
+    status: 'PENDING',
+    pix: {
+      txid: 'txid1',
+      copiaECola: PIX.copiaECola,
+      imagemQrcodeBase64: PIX.qrCodeBase64,
+      expiresAt: PIX.expiresAt,
+    },
+    ...patch,
+  })
+
+  test('pagamento pendente mostra o Pix; pago, sem Pix ou ausente não', async () => {
+    const { adapter, calls } = payments(200, payment())
+    expect(await adapter.pix(pixPayment)).toEqual(PIX)
+    expect(calls).toEqual([`http://gateway.test/payments/${pixPayment}`])
+    expect(
+      await payments(
+        200,
+        payment({ pix: { ...payment().pix, imagemQrcodeBase64: undefined } }),
+      ).adapter.pix(pixPayment),
+    ).toEqual({ ...PIX, qrCodeBase64: null })
+    for (const [status, body] of [
+      [200, payment({ status: 'PAID' })],
+      [200, payment({ pix: null })],
+      [404, { error: { code: 'NOT_FOUND', message: 'x' } }],
+    ] as const)
+      expect(await payments(status, body).adapter.pix(pixPayment)).toBeNull()
+  })
+
+  test('outro pagamento, corpo torto ou Payments fora é indisponibilidade', async () => {
+    for (const [status, body] of [
+      [200, payment({ id: randomUUID() })],
+      [200, { id: pixPayment }],
+      [200, payment({ pix: { copiaECola: '' } })],
+      [503, {}],
+    ] as const)
+      expect(await failure(payments(status, body).adapter.pix(pixPayment))).toBeInstanceOf(
+        OrderDependencyUnavailableError,
+      )
   })
 })
 

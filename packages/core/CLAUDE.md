@@ -27,7 +27,14 @@ a preparação grava o slug e o funil procura a oferta por ele (`family-pricing-
 Catalog confere). Assinatura pela conta (`commerce/family-order.ts`):
 `FamilyAccountSubscribeQuoteRequestSchema` (`{plano, extras: 0..FAMILY_EXTRA_PROFILES_MAX}`) e
 `FamilyAccountSubscribeQuoteViewSchema` (cotação, componentes `base`/`extra` com termos e meios,
-total, meios comuns e crédito do curso com `owner: 'self'|'other'`), estritos.
+total, meios comuns e crédito do curso com `owner: 'self'|'other'`), estritos. O pedido:
+`FamilyAccountSubscribeOrderRequestSchema` (chave, cotação, aceite por componente com versão e hash
+dos termos, `courseCredit` com o valor aceito, pagador SEM e-mail, que vem da conta, e `payment`
+Pix ou cartão tokenizado), `FamilyAccountSubscribeStatusRequestSchema` (`{orderId}`) e
+`FamilyAccountSubscribeOrderViewSchema` (estado, valores, por componente `paid`/`delivered`/
+`inReview`/`period`, cobranças com o Pix aberto; nenhum id de pagamento nem motivo interno). O
+pagador e o cartão do pedido familiar são `FamilyOrderPayerSchema` e `FamilyOrderCardSchema` (os
+limites do Payments; o funil usa os mesmos), e `FAMILY_ORDER_CHARGE_STATES` os estados da cobrança.
 `FAMILY_COURSE_CREDIT_REFUSALS` é a lista dos motivos (o tipo `FamilyCourseCreditRefusal` sai dela).
 
 ## Saída antecipada e devolução por componente: contratos (proposta Família, 04/12/2026)

@@ -1,0 +1,344 @@
+import { describe, expect, mock, test } from 'bun:test'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import {
+  acceptancesOf,
+  EMPTY_PAYER,
+  firstChargeCents,
+  isUncertainFailure,
+  keepsPolling,
+  momentText,
+  orderPhase,
+  payerIssues,
+  quoteExpired,
+  readOrderId,
+  readSubscribePlan,
+  subscribeErrorMessage,
+  termsDocuments,
+  toPayer,
+} from '../src/lib/family-subscribe'
+import { createFamilySubscribeRoutes } from '../src/server/family-subscribe'
+import {
+  orderId,
+  orderView,
+  payer,
+  quoteView,
+  sourcePaymentId,
+  viewerId,
+} from './fixtures/family-subscribe'
+
+/**
+ * A assinatura do pacote pela conta (`/conta/assinar`): o BFF cota, pede e acompanha pela porta
+ * da conta do funil, só na sessão regular própria; as respostas são conferidas pelo Core. As
+ * regras puras da tela dizem o que falta antes do envio e qual fase do pedido mostrar.
+ */
+const adult: SessionUser = {
+  id: viewerId,
+  email: 'adulto@example.invalid',
+  firstName: 'Mariana',
+  lastName: 'Costa',
+  role: 'customer',
+  status: 'active',
+  regularSessionId: '44444444-aaaa-4444-8444-444444444444',
+}
+type Result = { status: number; body: unknown }
+
+const orderBody = {
+  idempotencyKey: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+  quoteId: quoteView().quoteId,
+  checkoutContextId: quoteView().checkoutContextId,
+  acceptances: acceptancesOf(quoteView()),
+  courseCredit: { sourcePaymentId, expectedCreditCents: 19_700 },
+  payer,
+  payment: { kind: 'card', token: 'tok_efi_exemplo', brand: 'visa', last4: '4242' },
+}
+
+function setup(over: Partial<{ session: SessionUser | null; result: Result }> = {}) {
+  const quote = mock(async (_body: unknown) => over.result ?? { status: 200, body: quoteView() })
+  const order = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
+  const status = mock(async (_body: unknown) => over.result ?? { status: 200, body: orderView() })
+  const routes = createFamilySubscribeRoutes({
+    getSession: async () => (over.session === undefined ? adult : over.session),
+    quote,
+    order,
+    status,
+  })
+  return { routes, quote, order, status }
+}
+
+function post(body: unknown, viewer: string | null = viewerId) {
+  return new Request('https://familia.test/api/familia/conta/assinatura/pedido', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...(viewer ? { 'x-sz-viewer': viewer } : {}) },
+    body: JSON.stringify(body),
+  })
+}
+
+const error = async (response: Response) =>
+  ((await response.json()) as { error: { code: string; message?: string } }).error
+
+describe('assinatura pela conta: o BFF', () => {
+  test('cota, pede e acompanha na sessão regular própria, privado e conferido pelo Core', async () => {
+    const { routes, quote, order, status } = setup()
+    const quoted = await routes.quote.POST(post({ plano: 'anual', extras: 1 }))
+    expect(quoted.status).toBe(200)
+    expect(quoted.headers.get('cache-control')).toBe('private, no-store')
+    expect(await quoted.json()).toEqual(quoteView())
+    expect(quote.mock.calls[0]?.[0]).toEqual({ plano: 'anual', extras: 1 })
+
+    const ordered = await routes.order.POST(post(orderBody))
+    expect(ordered.status).toBe(200)
+    expect(await ordered.json()).toEqual(orderView())
+    // O corpo vai inteiro e só ele: o e-mail do pagador entra na borda, nunca do navegador.
+    expect(order.mock.calls[0]?.[0]).toEqual(orderBody)
+
+    const followed = await routes.status.POST(post({ orderId }))
+    expect(followed.status).toBe(200)
+    expect(status.mock.calls[0]?.[0]).toEqual({ orderId })
+  })
+
+  test('recusa sem sessão, suporte, perfil, Kids, sem SID e outra conta, antes do funil', async () => {
+    const cases: [Partial<SessionUser> | null, number, string | null][] = [
+      [null, 401, 'UNAUTHENTICATED'],
+      [
+        {
+          act: { sub: 'x', email: 'equipe@example.invalid', name: 'Equipe' },
+        } as Partial<SessionUser>,
+        403,
+        'IMPERSONATION_FORBIDDEN',
+      ],
+      [{ activeProfile: 'p' } as unknown as Partial<SessionUser>, 403, 'OWN_ACCOUNT_REQUIRED'],
+      [
+        { kids: { kind: 'parent' } } as unknown as Partial<SessionUser>,
+        403,
+        'OWN_ACCOUNT_REQUIRED',
+      ],
+      [{ regularSessionId: undefined }, 403, 'OWN_ACCOUNT_REQUIRED'],
+    ]
+    for (const [over, code, name] of cases) {
+      const { routes, quote } = setup({ session: over === null ? null : { ...adult, ...over } })
+      const response = await routes.quote.POST(post({ plano: 'mensal', extras: 0 }))
+      expect(response.status).toBe(code)
+      expect((await error(response)).code).toBe(name as string)
+      expect(quote).not.toHaveBeenCalled()
+    }
+    const { routes, order } = setup()
+    for (const viewer of [null, '99999999-0000-4000-8000-000000000000']) {
+      const response = await routes.order.POST(post(orderBody, viewer))
+      expect(response.status).toBe(409)
+      expect((await error(response)).code).toBe('SESSION_CHANGED')
+    }
+    expect(order).not.toHaveBeenCalled()
+  })
+
+  test('corpo estrito: campo a mais, número do cartão ou e-mail do pagador não passam', async () => {
+    const { routes, order, quote } = setup()
+    for (const body of [
+      { ...orderBody, accountId: viewerId },
+      { ...orderBody, payer: { ...payer, email: 'outro@example.invalid' } },
+      { ...orderBody, payment: { ...orderBody.payment, number: '4242424242424242' } },
+      { ...orderBody, payment: { kind: 'boleto' } },
+      { ...orderBody, acceptances: [] },
+    ])
+      expect((await routes.order.POST(post(body))).status).toBe(400)
+    expect(order).not.toHaveBeenCalled()
+    for (const body of [{ plano: 'semestral', extras: 0 }, { plano: 'mensal', extras: 9 }, null])
+      expect((await routes.quote.POST(post(body))).status).toBe(400)
+    expect(quote).not.toHaveBeenCalled()
+  })
+
+  test('a recusa do funil chega com a frase curta; resposta fora do contrato vira 503', async () => {
+    const conflict = await setup({
+      result: {
+        status: 409,
+        body: { error: { code: 'X', message: 'A família já tem uma assinatura vigente.' } },
+      },
+    }).routes.order.POST(post(orderBody))
+    expect(conflict.status).toBe(409)
+    expect(await error(conflict)).toEqual({
+      code: 'FAMILY_ORDER_CONFLICT',
+      message: 'A família já tem uma assinatura vigente.',
+    })
+    const technical = await setup({
+      result: {
+        status: 422,
+        body: { error: { code: 'FAMILY_ORDER_INVALID', message: '{"issues":[]}' } },
+      },
+    }).routes.order.POST(post(orderBody))
+    expect(await error(technical)).toEqual({
+      code: 'NOT_ALLOWED',
+      message: 'Confira os dados e tente de novo.',
+    })
+    expect(
+      (await setup({ result: { status: 404, body: null } }).routes.status.POST(post({ orderId })))
+        .status,
+    ).toBe(404)
+    expect(
+      (
+        await setup({ result: { status: 401, body: null } }).routes.quote.POST(
+          post({ plano: 'mensal', extras: 0 }),
+        )
+      ).status,
+    ).toBe(401)
+    expect(
+      (await setup({ result: { status: 429, body: null } }).routes.status.POST(post({ orderId })))
+        .status,
+    ).toBe(429)
+    // Sem resposta do pedido: 503 que manda conferir (a tela repete a mesma chave).
+    const unknown = await setup({ result: { status: 503, body: null } }).routes.order.POST(
+      post(orderBody),
+    )
+    expect(unknown.status).toBe(503)
+    expect((await error(unknown)).message).toContain('Confira de novo')
+    for (const body of [
+      { ...orderView(), accountId: viewerId },
+      { ...quoteView(), quoteId: 'x' },
+      null,
+    ])
+      expect(
+        (await setup({ result: { status: 200, body } }).routes.order.POST(post(orderBody))).status,
+      ).toBe(503)
+  })
+})
+
+describe('assinatura pela conta: as regras da tela', () => {
+  test('a condição e o pedido vindos da URL', () => {
+    expect(readSubscribePlan('anual')).toBe('anual')
+    expect(readSubscribePlan(['anual', 'mensal'])).toBe('anual')
+    expect(readSubscribePlan('semestral')).toBe('mensal')
+    expect(readSubscribePlan(undefined)).toBe('mensal')
+    expect(readOrderId(orderId.toUpperCase())).toBe(orderId)
+    expect(readOrderId('../conta')).toBeNull()
+  })
+
+  test('o pagador: o que falta e o formato do pedido', () => {
+    const now = new Date('2026-12-04T12:00:00-03:00')
+    expect(Object.keys(payerIssues(EMPTY_PAYER, now)).sort()).toEqual(
+      [
+        'birth',
+        'city',
+        'cpf',
+        'name',
+        'neighborhood',
+        'number',
+        'phone',
+        'state',
+        'street',
+        'zipcode',
+      ].sort(),
+    )
+    const form = {
+      name: '  Mariana   Costa ',
+      cpf: '529.982.247-25',
+      phone: '(11) 99999-8888',
+      birth: '1988-05-20',
+      zipcode: '01001-000',
+      street: 'Rua das Flores',
+      number: '10',
+      complement: ' ',
+      neighborhood: 'Centro',
+      city: 'São Paulo',
+      state: 'SP',
+    }
+    expect(payerIssues(form, now)).toEqual({})
+    expect(toPayer(form)).toEqual(payer)
+    expect(toPayer({ ...form, complement: 'Apto 3' }).address.complement).toBe('Apto 3')
+    expect(payerIssues({ ...form, birth: '2026-12-04' }, now).birth).toBeDefined()
+    expect(payerIssues({ ...form, birth: '2026-02-30' }, now).birth).toBeDefined()
+    expect(payerIssues({ ...form, cpf: '111.111.111-11' }, now).cpf).toBeDefined()
+    expect(payerIssues({ ...form, state: 'XX' }, now).state).toBeDefined()
+  })
+
+  test('o crédito do curso abate a primeira cobrança só quando pode ser usado', () => {
+    const quote = quoteView()
+    const [credit] = quote.courseCredits
+    expect(firstChargeCents(quote, null)).toBe(319_000)
+    expect(firstChargeCents(quote, credit ?? null)).toBe(299_300)
+    const refused = {
+      ...credit!,
+      refusal: { reason: 'already_used' as const, message: 'Já usado.' },
+    }
+    expect(firstChargeCents(quote, refused)).toBe(319_000)
+    expect(firstChargeCents(quote, { ...credit!, creditCents: 500_000 })).toBe(0)
+  })
+
+  test('aceite por componente e documentos sem repetição', () => {
+    const quote = quoteView()
+    const base = quote.components[0]!
+    const extra = {
+      ...base,
+      componentId: 'bbbbbbbb-aaaa-4bbb-8bbb-bbbbbbbbbbbb',
+      kind: 'extra' as const,
+    }
+    const both = { ...quote, components: [base, extra] }
+    expect(acceptancesOf(both)).toEqual([
+      {
+        componentId: base.componentId,
+        termsVersion: base.terms.version,
+        termsSha256: base.terms.sha256,
+      },
+      {
+        componentId: extra.componentId,
+        termsVersion: base.terms.version,
+        termsSha256: base.terms.sha256,
+      },
+    ])
+    expect(termsDocuments(both)).toHaveLength(1)
+    expect(quoteExpired(quote, new Date('2026-12-04T12:00:00Z'))).toBe(false)
+    expect(
+      quoteExpired(
+        { ...quote, expiresAt: '2026-12-04T12:00:10Z' },
+        new Date('2026-12-04T12:00:00Z'),
+      ),
+    ).toBe(true)
+  })
+
+  test('a fase do pedido: conferência vence, depois o fim, a recusa, o Pix e o andamento', () => {
+    expect(orderPhase(orderView())).toBe('pix')
+    expect(orderPhase(orderView({ inReview: true }))).toBe('review')
+    expect(orderPhase(orderView({ state: 'needs_review' }))).toBe('review')
+    expect(orderPhase(orderView({ state: 'fulfilled', charges: [] }))).toBe('done')
+    expect(orderPhase(orderView({ state: 'expired' }))).toBe('closed')
+    expect(orderPhase(orderView({ state: 'paid_pending_fulfillment', charges: [] }))).toBe(
+      'activating',
+    )
+    expect(
+      orderPhase(
+        orderView({
+          charges: [{ kind: 'subscription', state: 'failed', amountCents: 29_700, pix: null }],
+        }),
+      ),
+    ).toBe('failed')
+    expect(
+      orderPhase(
+        orderView({
+          charges: [{ kind: 'subscription', state: 'dispatched', amountCents: 29_700, pix: null }],
+        }),
+      ),
+    ).toBe('processing')
+    expect(['pix', 'processing', 'activating'].every((phase) => keepsPolling(phase as never))).toBe(
+      true,
+    )
+    expect(
+      ['done', 'review', 'failed', 'closed'].some((phase) => keepsPolling(phase as never)),
+    ).toBe(false)
+    expect(momentText('2026-12-04T18:30:00.000Z')).toBe('4 de dezembro às 15:30')
+  })
+
+  test('as recusas: frase do servidor quando é para a família; sem resposta, repetir', () => {
+    expect(
+      subscribeErrorMessage({
+        status: 409,
+        code: 'FAMILY_ORDER_CONFLICT',
+        message: 'Já existe um pedido aberto.',
+      }),
+    ).toBe('Já existe um pedido aberto.')
+    expect(subscribeErrorMessage({ status: 409, code: 'SESSION_CHANGED' })).toContain('outra aba')
+    expect(subscribeErrorMessage({ status: 500, code: 'ERROR', message: 'Algo deu errado.' })).toBe(
+      'Não foi possível seguir agora. Tente de novo em alguns minutos.',
+    )
+    expect(isUncertainFailure(new TypeError('Failed to fetch'))).toBe(true)
+    expect(isUncertainFailure({ status: 503 })).toBe(true)
+    expect(isUncertainFailure({ status: 409 })).toBe(false)
+    expect(isUncertainFailure({ status: 422 })).toBe(false)
+  })
+})

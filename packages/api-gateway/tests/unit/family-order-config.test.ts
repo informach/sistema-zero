@@ -142,6 +142,26 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
   expect(
     registry.resolve('POST', '/funnel/internal/family-account/subscribe-quote', 'v1')?.route.audit,
   ).toBeUndefined()
+  // O pedido da assinatura: pagador e cartão tokenizado, auditado, e a cadeia toda numa chamada.
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/subscribe-order', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-subscribe-order',
+    service: 'funnel',
+    authorize: { statuses: ['active'] },
+    audit: {},
+    maxBodyBytes: 8192,
+    rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 45_000,
+  })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/subscribe-status', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-subscribe-status',
+    authorize: { statuses: ['active'] },
+    maxBodyBytes: 2048,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+  })
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

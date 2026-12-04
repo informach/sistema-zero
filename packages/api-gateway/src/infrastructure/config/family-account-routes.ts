@@ -6,7 +6,7 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
  * A conta do Família cuidando das crianças extras da mensalidade (proposta Família: "Remover um
  * extra interrompe a renovação daquele componente e mantém o período pago") e da autorização do
  * crédito do curso avulso para o outro adulto (passo 7), e da assinatura do pacote pela conta
- * ("Um único pacote, vendido por duas portas": a cotação). JWT de conta ativa,
+ * ("Um único pacote, vendido por duas portas": a cotação, o pedido e o estado). JWT de conta ativa,
  * sem papel: o funil exige a sessão regular própria do adulto (recusa perfil, Kids, suporte e
  * desktop), lê a família pelo Auth e pede login recente para retirar a extra e para mudar a autorização. Token Kids nunca chega
  * (o segmento `internal` é negado pela política Kids). Token interno do funil injetado e caminho
@@ -42,5 +42,10 @@ export function familyAccountGatewayRoutes(input: { funnelInternalToken: string 
     route('course-credit-authorization-revoke', 20, { audit: {} }),
     // Assinatura do pacote pela conta: a cotação (Auth, Members e Catalog na mesma chamada).
     route('subscribe-quote', 30, { timeoutMs: 20_000 }),
+    // O pedido: Catalog (reservar a cotação), Members, Auth e Payments (crédito e cobrança) na
+    // mesma chamada; pagador e cartão tokenizado passam de 2 KiB. A mesma chave retoma o pedido.
+    route('subscribe-order', 10, { maxBodyBytes: 8192, timeoutMs: 45_000, audit: {} }),
+    // Acompanhar o pedido e mostrar o Pix enquanto a família paga (a tela consulta seguido).
+    route('subscribe-status', 120),
   ]
 }
