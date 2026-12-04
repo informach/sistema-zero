@@ -1,6 +1,7 @@
 import {
   AuthorizedProfileSelectionSchema,
   ComponentFulfillmentCommandSchema,
+  SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { FamilyCommerceCoverageRequestSchema } from '@sistemazero/core/family-commerce'
 import { UnauthorizedError } from '@sistemazero/core/http'
@@ -37,6 +38,9 @@ export function commerceFulfillmentRoutes(deps: {
     })
     .post('/profile-selections', ({ body }) => deps.service.selectProfilesAuthorized(body), {
       body: AuthorizedProfileSelectionSchema,
+    })
+    .post('/subscription-ends', ({ body }) => deps.service.endSubscription(body), {
+      body: SubscriptionEndCommandSchema,
     })
     .post(
       '/coverage',

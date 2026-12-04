@@ -1,5 +1,11 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Fim da assinatura a pedido (proposta Família, 04/12/2026)
+
+`members-commerce-subscription-ends` (`POST /members/internal/commerce/subscription-ends`) entra
+na lista de `familyOrderGatewayRoutes`: só o consumer `funnel` por HMAC, com a credencial exclusiva
+da entrega injetada. Teste: `tests/unit/family-order-config.test.ts`.
+
 ## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
 
 Rota `hub-showcase-family` (`GET /hub/showcase/family`, JWT de conta ativa, `hubInternalTransforms`,

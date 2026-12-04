@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Avisos da regularização da assinatura familiar (proposta Família, 04/12/2026)
+
+`scripts/subscription-recovery-templates.ts` ganhou `recovery-family-{initial,reminder,recovered,
+canceled}` (mesmas variáveis dos outros: `nome`, `produto`, `valor`, `dias`, `prazo`, `link`). A
+copy diz que o acesso da família continua na carência e que nenhuma tentativa de pagamento acontece
+sem confirmação; não diz "não amplia o período de acesso já pago" (a família tem a carência). O
+Payments escolhe a chave pela política do caso. Rodar o seed dos modelos no ambiente antes de ligar
+a assinatura familiar. Teste: `tests/unit/subscription-recovery-templates.test.ts`.
+
 ## Conta e Planos (29/11/2026, Famílias e Escolas, lote 15)
 
 Dois e-mails (só e-mail), pelo `templates:seed` do deploy; copy da seção 9.5 de

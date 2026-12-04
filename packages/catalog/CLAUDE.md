@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Regras da assinatura conferidas contra a tabela (proposta Família, 04/12/2026)
+
+`tests/family-pricing-eligibility.test.ts` compara `grace`, `pause_reminder_days`,
+`family_package.annual_notice_days` e `withdrawal_days` da fonte com `FAMILY_SUBSCRIPTION_RULES` do
+Core. Mudou a tabela, mude o Core junto (o teste reprova a divergência).
+
 ## Pacote familiar da proposta Família (04/12/2026)
 
 Fonte: `docs/propostas/sistema-zero-familia-2026-12-03/precificacao.py` (`PRECOS`, versão

@@ -1214,6 +1214,30 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         state: 'fulfilled',
         charges: [{ state: 'paid' }],
       })
+      // Encerramento sem pedido de uma pessoa (operadora, falta de pagamento): a carência fica.
+      expect(ctx.members.subscriptionEnds).toHaveLength(0)
+    }, 60_000)
+
+    test('proposta Família: cancelar o mensal a pedido tira a carência; acesso até o fim pago', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      await ctx.webhook(ctx.firstCycle())
+      const { subscriptionId } = ctx.payments.subscription()
+      const canceled = paymentEvents.subscriptionCanceled(subscriptionId, 'CUSTOMER')
+      expect(await ctx.webhook(canceled)).toBe(200)
+      const [component] = (await ctx.status(order.orderId)).components
+      expect(ctx.members.subscriptionEnds).toEqual([
+        expect.objectContaining({ orderId: order.orderId, componentId: component?.componentId }),
+      ])
+      // Reentrega do mesmo evento: a mesma operação (o Members repete o recibo).
+      expect(await ctx.webhook({ ...canceled })).toBe(200)
+      const ids = new Set(ctx.members.subscriptionEnds.map((item) => item.operationId))
+      expect(ids.size).toBe(1)
+      // Members fora do ar: o evento volta para ser reentregue.
+      ctx.members.setMode('down')
+      expect(await ctx.webhook(paymentEvents.subscriptionCanceled(subscriptionId, 'ADMIN'))).toBe(
+        502,
+      )
     }, 60_000)
 
     test('pagamento parcial segura outra compra da família e não vira alerta de entrega', async () => {
@@ -1246,6 +1270,9 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       expect(ctx.payments.calls).toHaveLength(1)
       // A cobrança da base leva a base do bônus do embaixador (dinheiro elegível da base).
       expect(ctx.payments.calls[0]?.metadata.familiaBaseCicloMeses).toBe('1')
+      // E a origem que dá à base a carência da família na regularização do Payments.
+      expect(ctx.payments.calls[0]?.kind).toBe('subscription')
+      expect(ctx.payments.calls[0]?.metadata.billingAudienceSource).toBe('family-order-v1')
       // Compra que não é base segue normal.
       ctx.requote([ANNUAL_LIBRARY])
       const library = await ctx.create()

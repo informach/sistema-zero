@@ -6,6 +6,10 @@ import {
   type ProfileSelectionCommand,
   ProfileSelectionCommandSchema,
   ProfileSelectionReceiptSchema,
+  SUBSCRIPTION_END_MAX_SOURCES,
+  type SubscriptionEndCommand,
+  SubscriptionEndCommandSchema,
+  SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
@@ -15,6 +19,7 @@ import {
   type ExistingFamilyBase,
   fundedPurchaseGrants,
   type PurchaseSourceTerm,
+  paidEndRevisionGrants,
   purchaseDeliveryPlan,
   purchaseSourceId,
   purchaseSourceTerm,
@@ -180,6 +185,90 @@ async function readExistingFamilyBase(
   }
 }
 
+/**
+ * Uma fonte de compra volta a terminar no fim PAGO (o mais tardio dos períodos gravados), sem a
+ * carência. Fonte ausente, não confirmada ou sem período gravado (anterior à tabela) fica como
+ * está. Devolve a nova versão, ou `null` quando nada mudou.
+ */
+async function capSourceAtPaidEnd(
+  tx: AccessSourceTransaction,
+  sourceId: string,
+  operationId: string,
+  now: Date,
+) {
+  const key = { kind: 'purchase' as const, id: sourceId }
+  await lockSource(tx, key)
+  const [source] = await tx.select().from(accessGrantSources).where(sourceKey(key))
+  if (source?.state !== 'confirmed') return null
+  const [period] = await tx
+    .select({
+      paidEndsAt: sql<Date | null>`max(${purchaseSourcePeriods.periodEndsAt})`.mapWith(
+        purchaseSourcePeriods.periodEndsAt,
+      ),
+    })
+    .from(purchaseSourcePeriods)
+    .where(
+      and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        eq(purchaseSourcePeriods.sourceId, sourceId),
+      ),
+    )
+  if (!period?.paidEndsAt) return null
+  const beneficiary =
+    source.beneficiaryKind === 'family'
+      ? { kind: 'family' as const, familyId: source.beneficiaryId }
+      : source.beneficiaryKind === 'profile'
+        ? { kind: 'profile' as const, profileId: source.beneficiaryId }
+        : { kind: 'institution' as const, institutionId: source.beneficiaryId }
+  const rows = await tx
+    .select()
+    .from(accessGrants)
+    .where(
+      and(
+        eq(accessGrants.sourceKind, 'purchase'),
+        eq(accessGrants.sourceId, sourceId),
+        eq(accessGrants.sourceVersion, source.version),
+        eq(accessGrants.status, 'active'),
+      ),
+    )
+    .limit(1_001)
+  if (rows.length > 1_000)
+    throw new EntitlementConflictError('Cobertura adquirida excede o limite; revisão necessária.')
+  const grants = paidEndRevisionGrants(
+    { id: sourceId, version: source.version },
+    rows.map((row) =>
+      AccessGrantSchema.parse({
+        id: row.id,
+        source: { kind: row.sourceKind, id: row.sourceId, version: row.sourceVersion },
+        beneficiary,
+        resource: row.resource,
+        actions: row.actions,
+        startsAt: row.startsAt.toISOString(),
+        endsAt: row.endsAt?.toISOString() ?? null,
+        policyVersion: row.policyVersion,
+        status: row.status,
+      }),
+    ),
+    period.paidEndsAt.toISOString(),
+  )
+  if (!grants) return null
+  const version = source.version + 1
+  await applyAccessSourceInTransaction(
+    tx,
+    {
+      operationId: stableAccessId('purchase-paid-end-source', operationId, sourceId),
+      expectedVersion: source.version,
+      source: { ...key, version },
+      beneficiary,
+      profileCapacity: source.profileCapacity,
+      state: 'confirmed',
+      grants,
+    },
+    now,
+  )
+  return version
+}
+
 function validClock(now: Date) {
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio comercial inválido.')
 }
@@ -329,6 +418,60 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         allocationIds,
       })
       await recordReceipt(tx, command.operationId, hash, plan.source.version, receipt, now)
+      return receipt
+    })
+  }
+
+  /**
+   * Assinatura da base encerrada a pedido (proposta Família): a base e as crianças extras ligadas
+   * a ela voltam a terminar no fim pago. Trava a base antes das extras (a mesma ordem da entrega
+   * da extra) e as extras por id; o recibo repete a mesma operação.
+   */
+  async endSubscription(input: SubscriptionEndCommand, now: Date) {
+    const command = SubscriptionEndCommandSchema.parse(input)
+    validClock(now)
+    const hash = sha256Hex(JSON.stringify({ kind: 'purchase-subscription-end-v1', command }))
+    return this.db.transaction(async (tx) => {
+      await lockAccessOperations(tx, [command.operationId])
+      const prior = await commercialReplay(
+        tx,
+        command.operationId,
+        hash,
+        SubscriptionEndReceiptSchema,
+      )
+      if (prior) return prior
+      const baseId = purchaseSourceId(command.orderId, command.componentId)
+      await lockSource(tx, { kind: 'purchase', id: baseId })
+      const [base] = await tx
+        .select({ version: accessGrantSources.version })
+        .from(accessGrantSources)
+        .where(sourceKey({ kind: 'purchase', id: baseId }))
+      const extras = base
+        ? await tx
+            .selectDistinct({ sourceId: purchaseSourcePeriods.sourceId })
+            .from(purchaseSourcePeriods)
+            .where(
+              and(
+                eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+                eq(purchaseSourcePeriods.baseSourceId, baseId),
+              ),
+            )
+            .orderBy(purchaseSourcePeriods.sourceId)
+            .limit(SUBSCRIPTION_END_MAX_SOURCES)
+        : []
+      const sources: { kind: 'purchase'; id: string; version: number }[] = []
+      for (const id of [baseId, ...extras.map((row) => row.sourceId)]) {
+        const version = await capSourceAtPaidEnd(tx, id, command.operationId, now)
+        if (version !== null) sources.push({ kind: 'purchase', id, version })
+      }
+      const receipt = SubscriptionEndReceiptSchema.parse(
+        base
+          ? { status: 'completed', operationId: command.operationId, sources }
+          : { status: 'not_delivered', operationId: command.operationId },
+      )
+      const resultVersion =
+        sources.find((item) => item.id === baseId)?.version ?? base?.version ?? 0
+      await recordReceipt(tx, command.operationId, hash, resultVersion, receipt, now)
       return receipt
     })
   }

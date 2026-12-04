@@ -84,6 +84,7 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       subscriptionId?: string | null
       paidAt?: string
       cycleAccess?: unknown
+      cancellationOrigin?: unknown
     }
   }
   try {
@@ -117,7 +118,15 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
         ? ({ kind: 'payment', paymentId } as const)
         : subscriptionId &&
             (eventName === 'subscription.canceled' || eventName === 'subscription.expired')
-          ? ({ kind: 'subscription', subscriptionId } as const)
+          ? ({
+              kind: 'subscription',
+              subscriptionId,
+              cancellationOrigin:
+                eventName === 'subscription.canceled' &&
+                typeof payload.data?.cancellationOrigin === 'string'
+                  ? payload.data.cancellationOrigin
+                  : null,
+            } as const)
           : null
     if (closed) {
       const outcome = await familyOrderStep(deps, paymentId, () =>

@@ -3,9 +3,11 @@ import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
   type CreditApplicationReceipt,
+  FAMILY_ORDER_BILLING_SOURCE,
   type FamilyOrderState,
   type FulfillmentOperationState,
   fundingGroups,
+  subscriptionEndedByRequest,
 } from '@sistemazero/core/commerce/family-order'
 import type { PurchasedOfferComponent } from '@sistemazero/core/family-commerce'
 import { familyQuoteLibraryScope } from '@sistemazero/core/family-commerce'
@@ -447,6 +449,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         send = () =>
           deps.payments.createSubscription({
             ...common,
+            // A regularização da base usa a carência da família no Payments.
+            metadata: { ...metadata, billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE },
             intervalMonths,
             description: 'Sistema Zero — plano da família',
             card: recurringCard,
@@ -843,12 +847,18 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     /**
      * Cobrança encerrada no Payments (recusa ou vencimento). Recusa do 1º ciclo da assinatura não
      * entra aqui: a operadora ainda pode recuperar; o encerramento vem no evento da assinatura.
-     * Assinatura já paga também não: cancelamento é da P1-06.
+     * Assinatura já paga encerrada A PEDIDO (cancelar o mensal, troca de plano): a proposta Família
+     * dá acesso até o fim do período pago, então o Members tira a carência de cada componente
+     * dela. Encerramento por falta de pagamento mantém a carência (é para isso que ela existe).
      */
     async handleClosed(
       event:
         | Readonly<{ kind: 'payment'; paymentId: string }>
-        | Readonly<{ kind: 'subscription'; subscriptionId: string }>,
+        | Readonly<{
+            kind: 'subscription'
+            subscriptionId: string
+            cancellationOrigin?: string | null
+          }>,
     ): Promise<'handled' | 'not_order'> {
       const charge =
         event.kind === 'payment'
@@ -860,6 +870,18 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         await deps.store.closeCharge(charge, deps.clock())
         await settleCredit(charge.orderId)
       }
+      if (
+        event.kind === 'subscription' &&
+        charge.kind === 'subscription' &&
+        charge.state === 'paid' &&
+        subscriptionEndedByRequest(event.cancellationOrigin)
+      )
+        for (const componentId of charge.componentIds)
+          await deps.members.endSubscription({
+            operationId: stableUuid(event.subscriptionId, componentId, 'subscription-end'),
+            orderId: charge.orderId,
+            componentId,
+          })
       return 'handled'
     },
 

@@ -5,6 +5,8 @@ import {
   ComponentFulfillmentCommandSchema,
   type ProfileSelectionCommand,
   ProfileSelectionCommandSchema,
+  type SubscriptionEndCommand,
+  SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -32,6 +34,13 @@ export class FulfillPurchasedComponentsService {
   async selectProfiles(input: ProfileSelectionCommand) {
     return this.deps.purchases.selectProfiles(
       ProfileSelectionCommandSchema.parse(input),
+      this.deps.clock(),
+    )
+  }
+
+  async endSubscription(input: SubscriptionEndCommand) {
+    return this.deps.purchases.endSubscription(
+      SubscriptionEndCommandSchema.parse(input),
       this.deps.clock(),
     )
   }

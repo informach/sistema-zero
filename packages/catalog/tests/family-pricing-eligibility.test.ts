@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import {
   CommercialTermsSchema,
   FAMILY_EXTRA_PROFILES_MAX,
+  FAMILY_SUBSCRIPTION_RULES,
   FamilyPricingQuoteSchema,
   type FamilyQuoteCoverage,
 } from '@sistemazero/core/family-commerce'
@@ -505,4 +506,21 @@ test('proposta Família: o bônus de embaixador da tabela oficial é o mesmo do 
   expect({ monthly: bonus.monthly_cents, annual: bonus.annual_cents }).toEqual(
     FAMILY_REFERRAL_BONUS,
   )
+})
+
+test('proposta Família: carência, pausa, avisos do anual e arrependimento da tabela são as regras do Core', () => {
+  const prices = familyPricingSource().prices
+  expect({
+    graceDays: prices.grace.days,
+    attemptDays: prices.grace.retry_days,
+    pauseReminderDays: prices.pause_reminder_days,
+    annualNoticeDays: prices.family_package.annual_notice_days,
+    withdrawalDays: prices.withdrawal_days,
+  }).toEqual({
+    graceDays: FAMILY_SUBSCRIPTION_RULES.graceDays,
+    attemptDays: [...FAMILY_SUBSCRIPTION_RULES.attemptDays],
+    pauseReminderDays: [...FAMILY_SUBSCRIPTION_RULES.pauseReminderDays],
+    annualNoticeDays: [...FAMILY_SUBSCRIPTION_RULES.annualNoticeDays],
+    withdrawalDays: FAMILY_SUBSCRIPTION_RULES.withdrawalDays,
+  })
 })

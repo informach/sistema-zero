@@ -3,7 +3,11 @@ import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
 } from '@sistemazero/core/commerce/family-order'
-import { FAMILY_EXTRA_PROFILES_MAX, isFamilyBaseDelivery } from '@sistemazero/core/family-commerce'
+import {
+  FAMILY_EXTRA_PROFILES_MAX,
+  familyGraceAccessEnd,
+  isFamilyBaseDelivery,
+} from '@sistemazero/core/family-commerce'
 import { stableAccessId } from '../access-rights/stable-id'
 import { EntitlementConflictError } from '../entitlement/entitlement.errors'
 
@@ -63,8 +67,9 @@ const needsReview = (
 })
 
 /**
- * Recursos da base que a criança extra recebe: os que valem no início dela, até o fim pago da
- * base. A base precisa ser a cotada (mesma versão, confirmada, da mesma família) e o período,
+ * Recursos da base que a criança extra recebe: os que valem no início dela, até onde o acesso da
+ * própria base vai (o fim pago, mais a carência quando a base é cobrada por ciclo; nunca além
+ * disso). A base precisa ser a cotada (mesma versão, confirmada, da mesma família) e o período,
  * o mesmo; o teto de extras é conferido aqui, sob a trava da base.
  */
 function existingBaseTemplates(
@@ -105,6 +110,7 @@ function existingBaseTemplates(
   if (base.extraProfiles + delivery.additionalProfiles > FAMILY_EXTRA_PROFILES_MAX)
     return needsReview(command, 'A família já tem o máximo de crianças extras neste período.')
   const start = Date.parse(startsAt)
+  const accessCap = familyGraceAccessEnd(endsAt)
   const seen = new Set<string>()
   const templates: GrantTemplate[] = []
   for (const grant of base.grants) {
@@ -118,7 +124,7 @@ function existingBaseTemplates(
       resource: grant.resource,
       actions,
       startsAt,
-      endsAt: grantEnd < Date.parse(endsAt) ? (grant.endsAt as string) : endsAt,
+      endsAt: grantEnd < Date.parse(accessCap) ? (grant.endsAt as string) : accessCap,
     })
   }
   if (!templates.length)
@@ -147,7 +153,15 @@ export function purchaseDeliveryPlan(
   let templates: readonly GrantTemplate[]
   let capacity: number | null
   let preselected: readonly string[] = []
-  const period = { startsAt: command.period.startsAt, endsAt: command.period.endsAt }
+  // Cobrado por ciclo: o acesso vai até o fim pago mais a carência da proposta (a cobrança
+  // recusada se regulariza sem a família perder nada); o período pago guardado não muda.
+  const period = {
+    startsAt: command.period.startsAt,
+    endsAt:
+      component.duration.kind === 'billing_cycle' && command.period.endsAt !== null
+        ? familyGraceAccessEnd(command.period.endsAt)
+        : command.period.endsAt,
+  }
   if (delivery.kind === 'resource_access') {
     capacity = delivery.profileCapacity
     templates = delivery.resources.map((resource) => ({
@@ -298,4 +312,34 @@ export function fundedPurchaseGrants(
       String(index),
     ),
   }))
+}
+
+/**
+ * Assinatura encerrada a pedido (proposta Família: "Cancelar o mensal: acesso até o fim do
+ * período pago"): a nova revisão da fonte leva as mesmas concessões, cada uma terminando no fim
+ * PAGO, sem a carência. Concessão que só começaria depois do fim pago sai. `null` quando nada
+ * muda (já terminavam no fim pago) ou quando nada sobraria (uma fonte confirmada precisa de
+ * concessões; fica como está e o motivo vai para o recibo de quem chamou).
+ */
+export function paidEndRevisionGrants(
+  source: Readonly<{ id: string; version: number }>,
+  grants: readonly AccessGrant[],
+  paidEndsAt: string,
+): AccessGrant[] | null {
+  const paidEnd = Date.parse(paidEndsAt)
+  if (!grants.some((grant) => grant.endsAt === null || Date.parse(grant.endsAt) > paidEnd))
+    return null
+  const version = source.version + 1
+  const revised = grants
+    .filter((grant) => Date.parse(grant.startsAt) < paidEnd)
+    .map((grant, index) => ({
+      ...grant,
+      id: stableAccessId('purchase-grant-paid-end', source.id, String(version), String(index)),
+      source: { kind: 'purchase' as const, id: source.id, version },
+      actions: [...grant.actions],
+      status: 'active' as const,
+      endsAt:
+        grant.endsAt !== null && Date.parse(grant.endsAt) <= paidEnd ? grant.endsAt : paidEndsAt,
+    }))
+  return revised.length ? revised : null
 }

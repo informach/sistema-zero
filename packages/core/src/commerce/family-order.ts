@@ -20,6 +20,14 @@ import { addSaoPauloCalendarMonths } from '../time'
 const id = IdentityUuidSchema
 const positiveCents = CentsSchema.refine((value) => value > 0, 'Valor deve ser positivo.')
 
+/**
+ * Origem gravada pelo funil no `metadata` da assinatura que leva a base do pedido familiar
+ * (`billingAudienceSource`, com `familyOrderId`). O Payments abre a regularização com a carência
+ * da família por ela (proposta Família); qualquer outro valor segue a regra das assinaturas
+ * antigas.
+ */
+export const FAMILY_ORDER_BILLING_SOURCE = 'family-order-v1'
+
 export const FAMILY_ORDER_STATES = [
   'awaiting_payment',
   'paid_pending_fulfillment',
@@ -260,6 +268,45 @@ export const ProfileSelectionReceiptSchema = z
   })
   .readonly()
 export type ProfileSelectionReceipt = z.infer<typeof ProfileSelectionReceiptSchema>
+
+/**
+ * Origens de encerramento da assinatura que vêm do pedido de uma pessoa (a família, a equipe, o
+ * consumidor ou a troca de plano). Proposta Família: "Cancelar o mensal: acesso até o fim do
+ * período pago", sem a carência. O encerramento por falta de pagamento (`NONPAYMENT`) e o sinal
+ * externo da operadora não estão aqui: a carência existe justamente para a cobrança recusada.
+ */
+export const SUBSCRIPTION_END_BY_REQUEST_ORIGINS = [
+  'CUSTOMER',
+  'ADMIN',
+  'CONSUMER',
+  'PLAN_CHANGE',
+] as const
+export function subscriptionEndedByRequest(origin: unknown): boolean {
+  return (SUBSCRIPTION_END_BY_REQUEST_ORIGINS as readonly unknown[]).includes(origin)
+}
+
+/**
+ * Assinatura da base encerrada a pedido: o Members tira a carência da fonte do componente e das
+ * crianças extras ligadas a ela (o acesso volta a terminar no fim pago de cada uma). Idempotente
+ * pela operação.
+ */
+export const SUBSCRIPTION_END_MAX_SOURCES = 100
+export const SubscriptionEndCommandSchema = z
+  .strictObject({ operationId: id, orderId: id, componentId: id })
+  .readonly()
+export type SubscriptionEndCommand = z.infer<typeof SubscriptionEndCommandSchema>
+export const SubscriptionEndReceiptSchema = z.discriminatedUnion('status', [
+  z.strictObject({
+    status: z.literal('completed'),
+    operationId: id,
+    /** Fontes cujo acesso foi encurtado; vazio quando já terminavam no fim pago. */
+    sources: z
+      .array(z.strictObject({ kind: z.literal('purchase'), id, version: VersionSchema }))
+      .max(SUBSCRIPTION_END_MAX_SOURCES),
+  }),
+  z.strictObject({ status: z.literal('not_delivered'), operationId: id }),
+])
+export type SubscriptionEndReceipt = z.infer<typeof SubscriptionEndReceiptSchema>
 
 /**
  * Período da licença de um componente. Avulso conta da confirmação do financiamento;

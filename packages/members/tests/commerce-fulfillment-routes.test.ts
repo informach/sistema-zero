@@ -36,6 +36,10 @@ function app(calls: unknown[], token: string | null = TOKEN) {
         calls.push(body)
         return { status: 'needs_review', operationId: randomUUID(), reason: 'teste' }
       },
+      endSubscription: async (body) => {
+        calls.push(body)
+        return { status: 'not_delivered' as const, operationId: body.operationId }
+      },
       selectProfiles: async (body) => {
         calls.push(body)
         return { operationId: randomUUID(), allocationIds: [], capacity: 2, allocated: 0 }
@@ -85,7 +89,7 @@ describe('P1-05: rotas internas da entrega', () => {
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', authorization: 'Bearer forged' },
       { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel', 'x-auth-user-id': randomUUID() },
     ]
-    for (const path of ['fulfillments', 'profile-selections']) {
+    for (const path of ['fulfillments', 'profile-selections', 'subscription-ends']) {
       for (const headers of rejectedHeaders)
         expect((await post(app(calls), headers, path)).status).toBe(401)
       for (const provided of [TOKEN, GENERAL_TOKEN]) {

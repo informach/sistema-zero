@@ -7,6 +7,8 @@ import {
   type CreditApplicationReceipt,
   type ProfileSelectionCommand,
   type ReserveCreditCommand,
+  type SubscriptionEndCommand,
+  SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
   FAMILY_PRICE_INCREASE_NOTICE_DAYS,
@@ -115,9 +117,9 @@ export const paymentEvents = {
     event: 'payment.failed',
     data: { paymentId, consumerId: 'funnel', reason: 'recusada', subscriptionId },
   }),
-  subscriptionCanceled: (subscriptionId: string) => ({
+  subscriptionCanceled: (subscriptionId: string, cancellationOrigin = 'EXTERNAL') => ({
     event: 'subscription.canceled',
-    data: { subscriptionId, consumerId: 'funnel' },
+    data: { subscriptionId, consumerId: 'funnel', cancellationOrigin },
   }),
 }
 export const verifiedPeriod = (
@@ -583,6 +585,7 @@ export function membersDouble() {
   const versions = new Map<string, number>()
   const commands: ComponentFulfillmentCommand[] = []
   const selections: ProfileSelectionCommand[] = []
+  const subscriptionEnds: SubscriptionEndCommand[] = []
   let mode: MembersMode = 'up'
   let refusal: string | null = null
   const unavailable = () => new OrderDependencyUnavailableError('members', 'Members indisponível.')
@@ -625,6 +628,12 @@ export function membersDouble() {
       if (mode === 'lost') throw unavailable()
       return receipt
     },
+    async endSubscription(raw) {
+      if (mode === 'down') throw unavailable()
+      const command = SubscriptionEndCommandSchema.parse(raw)
+      subscriptionEnds.push(command)
+      return { status: 'completed', operationId: command.operationId, sources: [] }
+    },
     async selectProfiles(command) {
       selections.push(command)
       return {
@@ -640,6 +649,7 @@ export function membersDouble() {
     receipts,
     commands,
     selections,
+    subscriptionEnds,
     versionOf: (orderId: string, componentId: string) =>
       versions.get(`${orderId}:${componentId}`) ?? 0,
     setMode: (value: MembersMode) => {

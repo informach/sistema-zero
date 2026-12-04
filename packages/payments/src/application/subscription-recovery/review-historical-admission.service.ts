@@ -3,6 +3,7 @@ import type { SubscriptionRepository } from '../../domain/ports/subscription-rep
 import { ValidationError } from '../../domain/shared/errors'
 import { verifiedBillingAudience } from '../../domain/subscription-recovery/billing-audience'
 import { SubscriptionRecoveryCase } from '../../domain/subscription-recovery/recovery-case'
+import { recoveryPolicyForSubscription } from '../../domain/subscription-recovery/recovery-policy'
 import type { RecoveryPolicyRepository } from '../../domain/subscription-recovery/recovery-policy-repository.port'
 import type { SubscriptionRecoveryRepository } from '../../domain/subscription-recovery/recovery-repository.port'
 import {
@@ -94,7 +95,7 @@ export class ReviewHistoricalAdmissionService {
       providerPaymentId: payment.providerPaymentId,
       amountInCents: payment.amount.amountInCents,
       audience: input.audience,
-      policy: configuration.policy,
+      policy: recoveryPolicyForSubscription(configuration.policy, subscription.metadata),
       firstFailureAt: payment.toSnapshot().updatedAt,
       now: openedAt,
     })

@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/core
 
+## Fim da assinatura a pedido (proposta Família, 04/12/2026)
+
+`commerce/family-order.ts`: `SUBSCRIPTION_END_BY_REQUEST_ORIGINS` (`CUSTOMER`, `ADMIN`,
+`CONSUMER`, `PLAN_CHANGE`) e `subscriptionEndedByRequest(origem)`: encerramento a pedido de uma
+pessoa tira a carência ("Cancelar o mensal: acesso até o fim do período pago"); `NONPAYMENT` e
+`EXTERNAL` mantêm. `SubscriptionEndCommandSchema` (`{operationId, orderId, componentId}`) e
+`SubscriptionEndReceiptSchema` (`completed` com até `SUBSCRIPTION_END_MAX_SOURCES` fontes, ou
+`not_delivered`): funil → Members.
+
+## Regras da assinatura familiar (proposta Família, 04/12/2026)
+
+`family-commerce/subscription-rules.ts` (`@sistemazero/core/family-commerce`):
+`FAMILY_SUBSCRIPTION_RULES` (carência 7 dias, tentativas D0/D3/D7, lembretes da pausa 30/60,
+avisos do plano de 12 meses D-30/D-7, arrependimento 7 dias) e `familyGraceAccessEnd(fimPago)`
+(fim do acesso = fim pago + carência; o período pago não muda). O Catalog prova que os números são
+os da tabela oficial; Members (acesso) e Payments (regularização) leem daqui.
+`commerce/family-order.ts` ganhou `FAMILY_ORDER_BILLING_SOURCE` (`family-order-v1`), a origem que o
+funil grava na assinatura da base e o Payments reconhece.
+
 ## Catálogo digital da família e proporcionalidade (proposta Família, 04/12/2026)
 
 - `ResourceRef` ganhou `{kind:'digital_catalog', audience:'family'}`: o grant do pacote familiar

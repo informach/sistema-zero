@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { AccessGrant } from '@sistemazero/core/access-rights'
 import type { ComponentFulfillmentCommand } from '@sistemazero/core/commerce/family-order'
-import { PurchasedOfferComponentSchema } from '@sistemazero/core/family-commerce'
+import {
+  familyGraceAccessEnd,
+  PurchasedOfferComponentSchema,
+} from '@sistemazero/core/family-commerce'
 import {
   type ExistingFamilyBase,
+  paidEndRevisionGrants,
   purchaseDeliveryPlan,
   purchaseSourceId,
   purchaseSourceTerm,
@@ -178,5 +183,94 @@ describe('proposta Família: criança extra numa base vigente', () => {
       status: 'needs_review',
       reason,
     })
+  })
+})
+
+describe('proposta Família: carência de 7 dias após o fim pago', () => {
+  const grace = '2027-01-08T12:05:00.000Z'
+
+  test('a criança extra acompanha a carência da base cobrada por ciclo, nunca além dela', () => {
+    const inGrace = {
+      ...base,
+      grants: [{ ...base.grants[0], endsAt: '2027-03-01T12:05:00.000Z' }],
+    } as ExistingFamilyBase
+    const plan = purchaseDeliveryPlan(command(), inGrace)
+    if (plan.status !== 'ready') throw new Error(`Plano não pronto: ${JSON.stringify(plan)}`)
+    expect(plan.grants.map((grant) => grant.endsAt)).toEqual([grace])
+  })
+
+  test('a base cobrada por ciclo dá acesso até o fim pago mais 7 dias; o período pago não muda', () => {
+    const item = PurchasedOfferComponentSchema.parse({
+      ...extra(),
+      description: 'Assinatura familiar mensal',
+      grossCents: 29700,
+      discountCents: 0,
+      netCents: 29700,
+      delivery: {
+        kind: 'resource_access',
+        resources: [
+          { kind: 'digital_catalog', audience: 'family' },
+          { kind: 'journey', audience: 'kids' },
+        ],
+        actions: ['read', 'start'],
+        profileCapacity: 2,
+      },
+      duration: { kind: 'billing_cycle', intervalMonths: 1 },
+      billingAgreementRef: randomUUID(),
+      autoRenew: true,
+    })
+    const delivered = { ...command(item), period: { startsAt: start, endsAt: end } }
+    const plan = purchaseDeliveryPlan(delivered)
+    if (plan.status !== 'ready') throw new Error(`Plano não pronto: ${JSON.stringify(plan)}`)
+    expect(plan.grants.map((grant) => grant.endsAt)).toEqual([grace, grace])
+    expect(purchaseSourceTerm(delivered, plan.source.id)).toMatchObject({
+      periodEndsAt: end,
+      pricingMode: 'subscription',
+    })
+  })
+})
+
+describe('proposta Família: cancelar o mensal a pedido, acesso até o fim pago', () => {
+  const sourceId = randomUUID()
+  const familyId = randomUUID()
+  const paidEnd = '2027-01-01T12:05:00.000Z'
+  const grant = (patch: Partial<AccessGrant>): AccessGrant => ({
+    id: randomUUID(),
+    beneficiary: { kind: 'family', familyId },
+    source: { kind: 'purchase', id: sourceId, version: 3 },
+    resource: { kind: 'journey', audience: 'kids' },
+    actions: ['read', 'start'],
+    startsAt: '2026-11-01T12:05:00.000Z',
+    endsAt: familyGraceAccessEnd(paidEnd),
+    policyVersion: 'family-purchase-fulfillment-v1',
+    status: 'active',
+    ...patch,
+  })
+
+  test('a carência sai: cada concessão termina no fim pago, na versão seguinte e com id novo', () => {
+    const before = [grant({}), grant({ endsAt: '2026-12-20T12:00:00.000Z' })]
+    const revised = paidEndRevisionGrants({ id: sourceId, version: 3 }, before, paidEnd)
+    expect(revised?.map((item) => item.endsAt)).toEqual([paidEnd, '2026-12-20T12:00:00.000Z'])
+    expect(revised?.every((item) => item.source.version === 4)).toBe(true)
+    expect(revised?.some((item) => before.some((old) => old.id === item.id))).toBe(false)
+  })
+
+  test('nada muda quando já terminava no fim pago; concessão que começaria depois sai', () => {
+    expect(
+      paidEndRevisionGrants({ id: sourceId, version: 3 }, [grant({ endsAt: paidEnd })], paidEnd),
+    ).toBeNull()
+    const revised = paidEndRevisionGrants(
+      { id: sourceId, version: 3 },
+      [grant({}), grant({ startsAt: '2027-01-02T12:00:00.000Z' })],
+      paidEnd,
+    )
+    expect(revised).toHaveLength(1)
+    expect(
+      paidEndRevisionGrants(
+        { id: sourceId, version: 3 },
+        [grant({ startsAt: '2027-01-02T12:00:00.000Z' })],
+        paidEnd,
+      ),
+    ).toBeNull()
   })
 })

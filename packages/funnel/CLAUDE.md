@@ -1,5 +1,25 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Pedido familiar: assinatura paga cancelada a pedido (proposta Família, 04/12/2026)
+
+`handleClosed` (`checkout-components.ts`) recebe do webhook o `cancellationOrigin` do
+`subscription.canceled`. Cobrança de assinatura já PAGA e origem de pedido
+(`subscriptionEndedByRequest`, Core) → `members.endSubscription` para cada componente da cobrança
+(`operationId = stableUuid(assinatura, componente, 'subscription-end')`, reentrega repete a mesma
+operação; Members fora do ar → 502 e o Gateway reentrega). Falta de pagamento e sinal externo da
+operadora mantêm a carência. Porta `MembersDelivery.endSubscription`, adaptador
+`/members/internal/commerce/subscription-ends`. Testes: "cancelar o mensal a pedido" em
+`tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`) e o
+contrato do evento em `family-order-payments-contract.test.ts`.
+
+## Pedido familiar: origem da assinatura da base (proposta Família, 04/12/2026)
+
+`dispatch` (`checkout-components.ts`) grava `billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE` no
+`metadata` da ASSINATURA da base (junto de `familyOrderId` e `chargeId`). É o que faz o Payments
+abrir a regularização com a carência da família (7 dias, D0/D3/D7) e os avisos próprios. As
+cobranças únicas não levam a origem. Teste: a conferência da cobrança no caso "base paga e ainda não
+entregue" de `tests/integration/family-order-postgres.test.ts`.
+
 ## Pedido familiar: criança extra numa base vigente (proposta Família, 04/12/2026)
 
 Quando a cotação traz `coTerm` (criança extra com a base da família em andamento),

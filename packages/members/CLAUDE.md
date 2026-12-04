@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/members
 
+## Cancelar o mensal a pedido: acesso até o fim pago (proposta Família, 04/12/2026)
+
+`POST /members/internal/commerce/subscription-ends` (mesma guarda da entrega: funil pelo Gateway,
+credencial exclusiva) recebe `SubscriptionEndCommand` (`{operationId, orderId, componentId}`, Core)
+e devolve `SubscriptionEndReceipt` (`completed` com as fontes encurtadas, ou `not_delivered`).
+`DrizzlePurchaseFulfillmentRepository.endSubscription`, numa transação: ledger da operação (o
+mesmo comando repete o recibo; outro comando com a mesma operação = 409), trava a BASE e depois
+cada criança extra ligada a ela (`purchase_source_periods.base_source_id`, por id) e, em cada uma,
+`paidEndRevisionGrants` (domínio puro): nova versão da fonte com as mesmas concessões terminando
+no fim PAGO (o maior `period_ends_at` da fonte), ids novos (`purchase-grant-paid-end`), concessão
+que só começaria depois sai. Fonte sem período gravado, não confirmada ou já no fim pago fica
+como está. ⚠️ Isso avança a versão da fonte: uma renovação ainda em voo depois do cancelamento
+cai em conflito de versão (revisão no funil), e é o certo (a assinatura acabou).
+- Testes: o bloco "cancelar o mensal a pedido" em `tests/unit/purchase-delivery-existing-base.test.ts`
+  e o caso "proposta Família: cancelar o mensal a pedido…" em `tests/db/commerce-fulfillment.test.ts`
+  (rodado no Postgres 16 local em 04/12/2026). Os casos do mesmo arquivo que conferiam o fim do
+  acesso por ciclo passaram a esperar fim pago + 7 dias (a carência); na carência o plano segue
+  ativo, sem base para cotar criança extra.
+
+## Carência de 7 dias no acesso da família (proposta Família, 04/12/2026)
+
+`purchaseDeliveryPlan` (`domain/commerce/purchase-delivery.ts`): o grant de componente
+`billing_cycle` termina em `familyGraceAccessEnd(fim pago)` (fim pago + 7 dias, Core), para a família
+não perder nada enquanto a renovação recusada se regulariza. `purchase_source_periods` continua com
+o fim PAGO (pró-rata, extras e renovação leem dele; `purchaseSourceTerm` não mudou). A criança
+extra numa base vigente termina junto do acesso da base (`existingBaseTemplates`: nunca depois do
+fim pago + carência). Teste: o bloco "proposta Família: carência de 7 dias após o fim pago" em
+`tests/unit/purchase-delivery-existing-base.test.ts`.
+
 ## Catálogo digital da assinatura familiar (04/12/2026)
 
 O pacote familiar emite um grant `{kind:'digital_catalog', audience:'family'}`
