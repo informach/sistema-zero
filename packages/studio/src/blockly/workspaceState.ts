@@ -209,10 +209,13 @@ export function buildWorkspaceStateFromIR(
   // não para o ⚙️ Ao iniciar. Projeto sem a extensão não tem esse statement: nada muda.
   const startStatements: JSStatement[] = []
   const extensionAreaStatements: Array<[string, JSStatement[]]> = []
-  // As áreas existem uma vez: só o PRIMEIRO jogo vira áreas; outro fica no Ao iniciar, como código.
+  // O buildIR emite as áreas depois do Ao iniciar. Só podemos separar o statement final:
+  // mover um jogo anterior para o fim inverteria a ordem e até qual jogo fica ativo.
+  // Os demais ficam como código avançado no lugar original, sem perder comportamento.
   const splitSets = new Set<ExtensionAreaSet>()
-  for (const statement of normalized.behavior.start) {
-    const split = extensionAreaChildren(statement)
+  for (const [index, statement] of normalized.behavior.start.entries()) {
+    const split =
+      index === normalized.behavior.start.length - 1 ? extensionAreaChildren(statement) : null
     if (!split || splitSets.has(split.set)) startStatements.push(statement)
     else {
       splitSets.add(split.set)

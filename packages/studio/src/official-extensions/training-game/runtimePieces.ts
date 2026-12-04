@@ -27,6 +27,12 @@ export const trainingPiecesRuntime = `
     node.setAttribute('aria-label', text);
     return node;
   }
+  function whole(n, max) { return isFinite(n) && n >= 0 && Math.floor(n) === n && n <= max; }
+  function summary(stage, text) {
+    var node = labelled(el('div', 'szp-summary', text), text);
+    node.style.cssText = 'max-width:100%;padding:14px;border-radius:16px;background:#fff;color:#1b2340;font-weight:800;text-align:center;overflow-wrap:anywhere';
+    stage.appendChild(node);
+  }
   function item(objectArt, ART) {
     var it = el('i', 'szp-item');
     ART.paint(it, objectArt, '');
@@ -37,8 +43,9 @@ export const trainingPiecesRuntime = `
 
   /** a grupos com b itens em cada. */
   PIECE.grupos = function (stage, piece, objectArt, ART) {
-    var groups = Math.max(0, Math.min(12, Math.round(num(piece.a, 0))));
-    var each = Math.max(0, Math.min(12, Math.round(num(piece.b, 0))));
+    var groups = num(piece.a, NaN), each = num(piece.b, NaN);
+    if (!whole(groups, 12) || !whole(each, 12))
+      return summary(stage, String(piece.a) + ' grupos com ' + String(piece.b) + ' em cada · representação numérica');
     var wrap = labelled(el('div'), groups + ' grupos com ' + each + ' em cada');
     wrap.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%';
     for (var g = 0; g < groups; g++) {
@@ -52,7 +59,8 @@ export const trainingPiecesRuntime = `
 
   /** Quadro de dez com a fichas (b quadros, se precisar de mais de um). */
   PIECE.quadroDez = function (stage, piece, objectArt, ART) {
-    var count = Math.max(0, Math.min(40, Math.round(num(piece.a, 0))));
+    var count = num(piece.a, NaN);
+    if (!whole(count, 40)) return summary(stage, String(piece.a) + ' fichas · representação numérica');
     var frames = Math.max(1, Math.ceil(count / 10));
     var wrap = labelled(el('div'), count + ' fichas no quadro de dez');
     wrap.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center';
@@ -136,7 +144,8 @@ export const trainingPiecesRuntime = `
   var BEAD_COLORS = ['#e23b3b', '#fff'];
   /** Contas (rekenrek): a contas em fileiras de dez, cinco vermelhas e cinco brancas. */
   PIECE.contas = function (stage, piece) {
-    var count = Math.max(0, Math.min(100, Math.round(num(piece.a, 0))));
+    var count = num(piece.a, NaN);
+    if (!whole(count, 100)) return summary(stage, String(piece.a) + ' contas · representação numérica');
     var rack = labelled(el('div', 'szp-rack'), count + ' contas');
     for (var r = 0; r < Math.max(1, Math.ceil(count / 10)); r++) {
       var row = el('div', 'szp-row');
@@ -154,7 +163,8 @@ export const trainingPiecesRuntime = `
 
   /** Base dez: placas de cem, barras de dez e cubinhos. */
   PIECE.baseDez = function (stage, piece) {
-    var n = Math.max(0, Math.min(999, Math.round(num(piece.a, 0))));
+    var n = num(piece.a, NaN);
+    if (!whole(n, 999)) return summary(stage, String(piece.a) + ' em base dez · representação numérica');
     var wrap = labelled(el('div'), n + ' em base dez');
     wrap.style.cssText = 'display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center';
     var add = function (count, cls) { for (var i = 0; i < count; i++) wrap.appendChild(el('i', cls)); };
@@ -169,7 +179,7 @@ export const trainingPiecesRuntime = `
    * cada tipo com a quantidade ("R$ 20 × 50000"), em vez de desenhar milhares de cédulas.
    */
   var MONEY = [[2000, 'R$ 20', 'szp-note'], [1000, 'R$ 10', 'szp-note'], [500, 'R$ 5', 'szp-note'], [200, 'R$ 2', 'szp-note'],
-    [100, 'R$1', 'szp-coin'], [50, '50¢', 'szp-coin'], [25, '25¢', 'szp-coin'], [10, '10¢', 'szp-coin'], [5, '5¢', 'szp-coin']];
+    [100, 'R$1', 'szp-coin'], [50, '50¢', 'szp-coin'], [25, '25¢', 'szp-coin'], [10, '10¢', 'szp-coin'], [5, '5¢', 'szp-coin'], [1, '1¢', 'szp-coin']];
   PIECE.dinheiro = function (stage, piece) {
     var cents = Math.max(0, Math.round(num(piece.a, 0) * 100));
     var wrap = labelled(el('div'), 'R$ ' + (cents / 100).toFixed(2).replace('.', ','));
@@ -213,8 +223,9 @@ export const trainingPiecesRuntime = `
 
   /** Barra de fração: b partes, a pintadas. */
   PIECE.fracao = function (stage, piece) {
-    var parts = Math.max(1, Math.min(24, Math.round(num(piece.b, 1))));
-    var on = Math.max(0, Math.min(parts, Math.round(num(piece.a, 0))));
+    var parts = num(piece.b, NaN), on = num(piece.a, NaN);
+    if (!whole(parts, 24) || parts < 1 || !whole(on, parts))
+      return summary(stage, 'Fração: ' + String(piece.a) + '/' + String(piece.b) + ' · representação numérica');
     var bar = labelled(el('div', 'szp-bar'), on + ' de ' + parts + ' partes pintadas');
     for (var i = 0; i < parts; i++) bar.appendChild(el('i', i < on ? 'on' : ''));
     stage.appendChild(bar);
@@ -234,8 +245,9 @@ export const trainingPiecesRuntime = `
 
   /** Malha: a linhas por b colunas, para contar a área. */
   PIECE.malha = function (stage, piece) {
-    var rows = Math.max(1, Math.min(12, Math.round(num(piece.a, 1))));
-    var cols = Math.max(1, Math.min(12, Math.round(num(piece.b, 1))));
+    var rows = num(piece.a, NaN), cols = num(piece.b, NaN);
+    if (!whole(rows, 12) || !whole(cols, 12) || rows < 1 || cols < 1)
+      return summary(stage, String(piece.a) + ' linhas e ' + String(piece.b) + ' colunas · representação numérica');
     var grid = labelled(el('div', 'szp-frame'), rows + ' linhas e ' + cols + ' colunas');
     grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(18px, 40px))';
     for (var i = 0; i < rows * cols; i++) grid.appendChild(el('i', 'szp-cell'));
@@ -244,7 +256,9 @@ export const trainingPiecesRuntime = `
 
   /** Plano cartesiano (primeiro quadrante): o ponto (a, b). */
   PIECE.plano = function (stage, piece) {
-    var x = Math.max(0, Math.min(10, num(piece.a, 0))), y = Math.max(0, Math.min(10, num(piece.b, 0)));
+    var x = num(piece.a, NaN), y = num(piece.b, NaN);
+    if (!isFinite(x) || !isFinite(y) || x < 0 || x > 10 || y < 0 || y > 10)
+      return summary(stage, 'Ponto no plano: x ' + String(piece.a) + ', y ' + String(piece.b) + ' · representação numérica');
     var plane = labelled(el('div', 'szp-plane'), 'Ponto no plano: x ' + x + ', y ' + y);
     plane.style.backgroundImage = 'linear-gradient(#dfe4f5 1px, transparent 1px), linear-gradient(90deg, #dfe4f5 1px, transparent 1px)';
     plane.style.backgroundSize = '10% 10%';
@@ -259,7 +273,9 @@ export const trainingPiecesRuntime = `
   PIECE.formas = function (stage, piece) {
     var wrap = labelled(el('div'), 'Formas: ' + piece.a);
     wrap.style.cssText = 'display:flex;gap:14px;flex-wrap:wrap;justify-content:center';
-    var sides = Math.min(24, Math.round(num(piece.a, NaN)));
+    var sides = num(piece.a, NaN);
+    if (isFinite(sides) && (!whole(sides, 24) || sides < 3))
+      return summary(stage, 'Forma com ' + String(piece.a) + ' lados · representação numérica');
     if (isFinite(sides) && sides >= 3) {
       var pts = [];
       for (var i = 0; i < sides; i++) {
@@ -315,8 +331,10 @@ export const trainingPiecesRuntime = `
 
   /** Cartões binários: o número a em b cartões (8, 4, 2, 1…). */
   PIECE.binario = function (stage, piece) {
-    var n = Math.max(0, Math.round(num(piece.a, 0)));
+    var n = num(piece.a, NaN);
     var bits = Math.max(1, Math.min(8, Math.round(num(piece.b, 4))));
+    if (!whole(n, Math.pow(2, bits) - 1))
+      return summary(stage, 'Número ' + String(piece.a) + ': não cabe em ' + bits + ' cartões binários.');
     var wrap = labelled(el('div', 'szp-cards'), 'Cartões binários do número ' + n);
     for (var i = bits - 1; i >= 0; i--) {
       var on = (n >> i) & 1;

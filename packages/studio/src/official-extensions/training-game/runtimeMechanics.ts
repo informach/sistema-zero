@@ -37,16 +37,20 @@ export const trainingMechanicsRuntime = `
     if (round.done || S.paused) return;
     var typed = round.typed || '';
     if (k === 'apagar') round.typed = typed.slice(0, -1);
-    else if (typed.length < 6) round.typed = typed + k;
+    else if (k === '-') round.typed = typed.charAt(0) === '-' ? typed.slice(1) : '-' + typed;
+    else if (k === '.' || k === ',') {
+      if (typed.indexOf('.') === -1) round.typed = (typed === '' || typed === '-' ? typed + '0' : typed) + '.';
+    } else if (/^[0-9]$/.test(k) && typed.length < 32) round.typed = typed + k;
     var box = S.root && S.root.querySelector('.szm-typed');
     if (box) {
-      box.textContent = round.typed || ' ';
+      box.textContent = (round.typed || ' ').replace('.', ',');
       box.setAttribute('aria-label', 'Sua resposta: ' + (round.typed || 'vazia'));
     }
   }
   function submitTyped(round, respond) {
     if (!round.typed || round.done || S.paused) return;
     var value = Number(round.typed);
+    if (!isFinite(value)) return;
     if (!same(value, round.answer)) round.typed = '';
     respond(value);
   }
@@ -55,7 +59,7 @@ export const trainingMechanicsRuntime = `
     var round = S.current;
     if (!round || S.paused || round.done || round.broken || S.rules.mechanic !== 'digitar') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); typeKey(round, e.key); }
+    if (/^[0-9.,-]$/.test(e.key)) { e.preventDefault(); typeKey(round, e.key); }
     else if (e.key === 'Backspace') { e.preventDefault(); typeKey(round, 'apagar'); }
     else if (e.key === 'Enter') {
       // Com o foco num botão (Conferir, uma tecla), o Enter já vira clique nele: não responde duas vezes.
@@ -66,13 +70,15 @@ export const trainingMechanicsRuntime = `
   }
   MECH.digitar = function (root, round, respond) {
     var typed = round.typed || '';
-    var box = el('div', 'szm-typed', typed || ' ');
+    var box = el('div', 'szm-typed', (typed || ' ').replace('.', ','));
     box.setAttribute('aria-label', 'Sua resposta: ' + (typed || 'vazia'));
     root.appendChild(box);
     var keys = el('div', 'szm-keys');
-    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].forEach(function (k) {
-      var b = el('button', 'szt-ans', k);
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', ','].forEach(function (k) {
+      var b = el('button', 'szt-ans', k === '-' ? '−' : k);
       b.type = 'button';
+      if (k === '-') b.setAttribute('aria-label', 'Trocar o sinal');
+      if (k === ',') b.setAttribute('aria-label', 'Vírgula decimal');
       b.onclick = function () { typeKey(round, k); };
       keys.appendChild(b);
     });

@@ -91,7 +91,14 @@ const trainingEngineSource = `
     return isFinite(n) ? n : fallback;
   }
   function same(a, b) {
-    if (typeof a === 'number' || typeof b === 'number') return num(a, NaN) === num(b, NaN);
+    if (typeof a === 'boolean' || typeof b === 'boolean') return a === b;
+    if (typeof a === 'number' || typeof b === 'number') {
+      var x = num(a, NaN), y = num(b, NaN);
+      if (!isFinite(x) || !isFinite(y)) return false;
+      // Só a margem de arredondamento binário, relativa à grandeza dos números.
+      // Não aproxima um número pequeno de zero nem transforma resposta errada em acerto.
+      return x === y || Math.abs(x - y) <= 4 * Number.EPSILON * Math.max(Math.abs(x), Math.abs(y));
+    }
     return String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
   }
   /** Legenda da fala: uma faixa com o texto falado, quando a chave Legendas está ligada. */
@@ -293,7 +300,7 @@ const trainingEngineSource = `
     var steps = kind === 'sorteadas' ? [3, -4, 7, -2, 9, 5] : kind === 'comuns' ? [1, -1, 10, -10, 2, -2] : [1, -1, 2, -2, 3, 5];
     for (var i = 0; i < steps.length && out.length < count; i++) {
       var v = a + steps[i];
-      if (v >= 0 && v !== a && out.indexOf(v) === -1) out.push(v);
+      if ((a < 0 || v >= 0) && v !== a && out.indexOf(v) === -1) out.push(v);
     }
     return out;
   }
@@ -309,7 +316,7 @@ const trainingEngineSource = `
     if (S.round >= S.rules.total) return finish();
     S.round += 1;
     S.tries = 0;
-    S.current = { vars: {}, question: '', answer: undefined, piece: null, wrong: 'vizinhas', feedback: null, choices: [] };
+    S.current = { vars: Object.create(null), question: '', answer: undefined, piece: null, wrong: 'vizinhas', feedback: null, choices: [] };
     if (S.game && typeof S.game.regra === 'function') lifecycleRun(S.game.regra);
     var c = S.current;
     if (c.sortItems && S.game && typeof S.game.regra === 'function') classify(c);
@@ -452,8 +459,10 @@ const trainingEngineSource = `
     },
     restart: function () {
       var project = S.project;
+      var settings = { voice: S.voice, sound: S.sound, captions: S.captions, calm: S.calm };
       api.disposeAll();
       S = fresh();
+      Object.keys(settings).forEach(function (key) { S[key] = settings[key]; });
       if (project) api.runProject(project);
     },
     pause: function () {
@@ -640,7 +649,7 @@ const trainingEngineSource = `
   // Situações: a história é declarada a cada rodada; a rodada mostra a cena da vez.
   api.cena = function (id, text) {
     if (!S.current || S.current.classifying) return;
-    var st = S.current.story || (S.current.story = { order: [], scenes: {}, choices: {} });
+    var st = S.current.story || (S.current.story = { order: [], scenes: Object.create(null), choices: Object.create(null) });
     st.order.push(String(id));
     st.scenes[String(id)] = String(text);
     st.last = String(id);
