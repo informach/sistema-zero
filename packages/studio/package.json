@@ -86,6 +86,8 @@
     "#ui": "./src/ui-internal/index.ts"
   },
   "scripts": {
+    "gen:multiplayer-bootstrap": "bun scripts/gen-multiplayer-bootstrap.ts",
+    "check:multiplayer-bootstrap": "bun scripts/gen-multiplayer-bootstrap.ts --check",
     "gen:scene3d-runtime": "bun scripts/generate-scene3d-runtime.ts",
     "check:scene3d-runtime": "bun scripts/generate-scene3d-runtime.ts --check",
     "gen:pinta-region-runtime": "bun scripts/gen-pinta-region-runtime.ts",

@@ -141,7 +141,7 @@ export function familyProjectScript(
   ].join('\n')
 }
 
-function familyProject(variant: RulesVariant, engine: FamilyEngine) {
+export function familyProject(variant: RulesVariant, engine: FamilyEngine) {
   return {
     formatVersion: 3,
     id: `multiplayer-adapter-${variant}`,

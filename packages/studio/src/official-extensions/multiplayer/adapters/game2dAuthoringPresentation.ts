@@ -27,6 +27,7 @@ interface Association {
   readonly entity: EntityStateView
   readonly handle: LocalEntityHandle
   readonly binding: GameTwoDNativeSpriteBinding
+  view: AuthorizedEntityView
   claimed: boolean
   stopCamera: (() => void) | null
 }
@@ -34,12 +35,15 @@ interface Association {
 export function createGame2dAuthoringPresentation(
   base: Game2dRuntimeHost,
   native: GameTwoDNativePresentation,
-  options: Pick<Game2dBridgeOptions, 'api' | 'appearance'> & { readonly rules: RulesArtifact },
+  options: Pick<Game2dBridgeOptions, 'api' | 'appearance' | 'presentation'> & {
+    readonly rules: RulesArtifact
+  },
   ownSlot: PlayerSlot,
 ): {
   runtime: Game2dRuntimeHost
   presentation: AuthoringPresentation<GameTwoDSprite>
   start(): void
+  prepareFrame(): void
 } {
   const bind = native.bind.bind(native)
   const follow = native.follow.bind(native)
@@ -47,6 +51,7 @@ export function createGame2dAuthoringPresentation(
   const resetNative = native.reset.bind(native)
   const stageWidth = options.api.stageWidth.bind(options.api)
   const stageHeight = options.api.stageHeight.bind(options.api)
+  const readStage = options.presentation?.stageSize.bind(options.presentation)
   const appearance = options.appearance.map((entry) => ({ ...entry }))
   const definitions = new Map(options.rules.entities.map((entity, index) => [entity.id, index]))
   Object.defineProperty(definitions, 'get', { value: definitions.get.bind(definitions) })
@@ -121,12 +126,10 @@ export function createGame2dAuthoringPresentation(
     const kind = view.presentation.kind
     const size = typeof kind === 'number' ? appearance[kind] : undefined
     if (!size) unavailable('O personagem não tem uma aparência aprovada.')
-    const position = game2dSpritePosition(
-      GAME_2D_PRESENTATION,
-      { width: stageWidth(), height: stageHeight() },
-      size,
-      view.position,
-    )
+    association.view = view
+    const stage = readStage ? readStage() : { width: stageWidth(), height: stageHeight() }
+    if (!stage) return
+    const position = game2dSpritePosition(GAME_2D_PRESENTATION, stage, size, view.position)
     association.binding.apply({
       ...position,
       w: size.w,
@@ -291,7 +294,15 @@ export function createGame2dAuthoringPresentation(
           localId: nextId--,
           generation: entity.generation,
         })
-        association = { sprite, entity, handle, binding, claimed: false, stopCamera: null }
+        association = {
+          sprite,
+          entity,
+          handle,
+          binding,
+          view: authorizedView(entity, confirmed, definitions),
+          claimed: false,
+          stopCamera: null,
+        }
         // A refused native pose must preserve the working synthetic replica.
         place(association, authorizedView(entity, confirmed, definitions))
         // Establish the native identity before releasing the corresponding synthetic replica.
@@ -322,6 +333,9 @@ export function createGame2dAuthoringPresentation(
   return {
     runtime,
     presentation,
+    prepareFrame() {
+      if (!disposed) eachEntity((association) => place(association, association.view))
+    },
     start() {
       live()
       started = true
