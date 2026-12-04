@@ -18,6 +18,7 @@ jobs:
           docker pull redis@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
           docker pull postgres@sha256:4b7183ac05f8ef417db21fd72d71047a4238340c261d3cc3ddb6d579ab5071ae
       - name: Conferir históricos e gerar recibo de SQL real
+        id: owner_schema
         run: |
           bun --no-env-file test scripts/multiplayer/family-migration-integration.test.ts
           bun --no-env-file scripts/multiplayer/schema-receipt.ts
@@ -26,6 +27,7 @@ jobs:
           git fetch --depth=1 origin ab72f9ddfdbc8b33b8cf559dbe3318dc1bb788ce
           bun --no-env-file scripts/multiplayer/qa-members-prefix-red.ts
       - name: Conferir atualização, repetição e fatos financeiros nativos
+        if: ${{ !cancelled() && steps.owner_schema.outcome == 'success' }}
         run: |
           bun --no-env-file scripts/multiplayer/qa-sql-clock.ts packages/multiplayer/tests/integration/members-remote-upgrade.test.ts packages/multiplayer/tests/integration/payments-remote-upgrade.test.ts packages/multiplayer/tests/integration/members-history.test.ts packages/multiplayer/tests/db/schema-receipt.test.ts packages/members/tests/integration/first-financial-purchase.test.ts
       - uses: actions/upload-artifact@v4
