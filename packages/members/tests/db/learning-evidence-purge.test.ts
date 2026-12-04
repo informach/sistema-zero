@@ -72,7 +72,11 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
       blockId = randomUUID(),
       sectionId = randomUUID(),
       revision = randomUUID()
-    const owner = { userId: randomUUID(), accountId: randomUUID() }
+    const owner = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+    }
     await db.insert(courses).values({
       id: courseId,
       slug: courseId,
@@ -391,7 +395,11 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
       'pintaDocument',
     )
     expect(
-      await repo.getEvidence({ userId: randomUUID(), accountId: randomUUID() }, f.lessonId, id),
+      await repo.getEvidence(
+        { userId: randomUUID(), accountId: randomUUID(), subjectKind: 'learner_profile' as const },
+        f.lessonId,
+        id,
+      ),
     ).toBeNull()
   })
 
@@ -429,7 +437,7 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
     })
     expect(
       await repo.listEvidence(
-        { userId: randomUUID(), accountId: randomUUID() },
+        { userId: randomUUID(), accountId: randomUUID(), subjectKind: 'learner_profile' as const },
         f.lessonId,
         first.at(-1)?.id,
       ),

@@ -96,6 +96,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: visualizador e revisão pela c
     await db.insert(studioSubmissions).values({
       id: submissionId,
       userId: profileId,
+      subjectKind: 'learner_profile',
       accountId: creator,
       courseId,
       lessonId,

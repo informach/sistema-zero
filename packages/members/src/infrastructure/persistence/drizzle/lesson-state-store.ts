@@ -1,38 +1,57 @@
 import { randomUUID } from 'node:crypto'
 import { and, eq } from 'drizzle-orm'
 import type { Database } from './db'
+import type { LessonFactOwner } from './learning-subject-coordinates'
 import { lessonCompletions, lessonProgress } from './schema'
 
 type Store = Pick<Database, 'select' | 'insert'>
 
-/** SQL primitives; the caller qualifies the subject, lesson and authorization window. */
+/**
+ * SQL primitives; the caller qualifies the subject, lesson and authorization window. The owner is
+ * the qualified subject (Jornada única): adult and profile with the same UUID never share a row.
+ */
 export async function recordLessonCompletion(
   store: Store,
-  userId: string,
+  owner: LessonFactOwner,
   lessonId: string,
   courseId: string,
   at: Date,
 ): Promise<boolean> {
   const inserted = await store
     .insert(lessonCompletions)
-    .values({ id: randomUUID(), userId, lessonId, courseId, completedAt: at })
-    .onConflictDoNothing({ target: [lessonCompletions.userId, lessonCompletions.lessonId] })
+    .values({
+      id: randomUUID(),
+      userId: owner.userId,
+      subjectKind: owner.subjectKind,
+      lessonId,
+      courseId,
+      completedAt: at,
+    })
+    .onConflictDoNothing({
+      target: [lessonCompletions.userId, lessonCompletions.lessonId],
+    })
     .returning({ id: lessonCompletions.id })
   return inserted.length > 0
 }
 
-export async function readLessonCompletion(store: Store, userId: string, lessonId: string) {
+export async function readLessonCompletion(store: Store, owner: LessonFactOwner, lessonId: string) {
   const [row] = await store
     .select({ completedAt: lessonCompletions.completedAt })
     .from(lessonCompletions)
-    .where(and(eq(lessonCompletions.userId, userId), eq(lessonCompletions.lessonId, lessonId)))
+    .where(
+      and(
+        eq(lessonCompletions.subjectKind, owner.subjectKind),
+        eq(lessonCompletions.userId, owner.userId),
+        eq(lessonCompletions.lessonId, lessonId),
+      ),
+    )
     .limit(1)
   return row?.completedAt ?? null
 }
 
 export async function saveLessonVideoPosition(
   store: Store,
-  userId: string,
+  owner: LessonFactOwner,
   lessonId: string,
   courseId: string,
   positionSeconds: number,
@@ -40,18 +59,36 @@ export async function saveLessonVideoPosition(
 ): Promise<void> {
   await store
     .insert(lessonProgress)
-    .values({ id: randomUUID(), userId, lessonId, courseId, positionSeconds, updatedAt: at })
+    .values({
+      id: randomUUID(),
+      userId: owner.userId,
+      subjectKind: owner.subjectKind,
+      lessonId,
+      courseId,
+      positionSeconds,
+      updatedAt: at,
+    })
     .onConflictDoUpdate({
       target: [lessonProgress.userId, lessonProgress.lessonId],
       set: { positionSeconds, updatedAt: at },
     })
 }
 
-export async function readLessonVideoPosition(store: Store, userId: string, lessonId: string) {
+export async function readLessonVideoPosition(
+  store: Store,
+  owner: LessonFactOwner,
+  lessonId: string,
+) {
   const [row] = await store
     .select({ positionSeconds: lessonProgress.positionSeconds })
     .from(lessonProgress)
-    .where(and(eq(lessonProgress.userId, userId), eq(lessonProgress.lessonId, lessonId)))
+    .where(
+      and(
+        eq(lessonProgress.subjectKind, owner.subjectKind),
+        eq(lessonProgress.userId, owner.userId),
+        eq(lessonProgress.lessonId, lessonId),
+      ),
+    )
     .limit(1)
   return row?.positionSeconds ?? null
 }

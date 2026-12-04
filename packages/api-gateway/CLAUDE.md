@@ -9,6 +9,14 @@
 - `verify-webhook` aceita `consumerIdEnvVar`; a rota de pagamentos usa o `GATEWAY_CONSUMER_ID` existente, o mesmo da re-assinatura. Após assinatura válida, injeta `x-payments-source-consumer-id`. Esse header é removido de toda entrada pelo conjunto `INTERNAL_TRUST_HEADERS`, inclusive em passthrough. Não confundir com o consumidor de borda `funnel`.
 - `ensureRawBody` usa o reader de texto limitado do Core, com teto efetivo global/rota e sinal da requisição, nos caminhos HMAC/resign. Conta bytes reais, não caracteres ou só Content-Length. Excesso retorna 413 e conserva finalizers. O proxy sem buffer continua com seu teto global.
 - O consumidor financeiro de Members ainda está em implementação. Funil responde 503 ao evento novo sem confirmar entrega; o produtor conserva retry. Este lote não deve ser promovido sozinho. Evidência e limites: `docs/qa/multiplayer/MP-13-fontes-financeiras.md`.
+
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+Rota `hub-showcase-family` (`GET /hub/showcase/family`, JWT de conta ativa, `hubInternalTransforms`,
+60/min por principal). O Hub só aceita o portador regular. Defesa em profundidade no
+`kids-access-policy.ts`: token Kids (aluno OU responsável Kids) nunca alcança esse caminho (em
+qualquer caixa e método). Testes: `kids-access-policy.test.ts` e `arquipelago-config.test.ts`.
+
 ## Minha lista (proposta Família 1.8, 04/12/2026)
 
 Ao lado da classificação: `members-courses-saved-list` (`GET /members/courses/saved`, 300/min) e

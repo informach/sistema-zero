@@ -11,6 +11,7 @@ import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { ConversationSourceUnavailableError } from '../../../domain/conversations/conversation-source-control'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
+import type { LessonFactKind } from '../../../domain/learning/legacy-lesson-fact-kind'
 import { isRequiredMaterialItem } from '../../../domain/learning/required-material-item'
 import type {
   CourseHealthReader,
@@ -49,6 +50,7 @@ export class DrizzleCourseHealthRepository implements CourseHealthReader, Materi
     courseId: string
     attachmentId: string
     userId: string
+    subjectKind: LessonFactKind
     at: Date
   }): Promise<void> {
     await this.db
@@ -58,6 +60,7 @@ export class DrizzleCourseHealthRepository implements CourseHealthReader, Materi
         courseId: input.courseId,
         attachmentId: input.attachmentId,
         userId: input.userId,
+        subjectKind: input.subjectKind,
         firstAt: input.at,
         lastAt: input.at,
       })

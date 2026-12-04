@@ -25,6 +25,7 @@ import { DeliverShowcaseService } from './application/showcase/deliver-showcase.
 import { DeliverStudioCleanupsService } from './application/showcase/deliver-studio-cleanups.service'
 import { DeliverStudioEventsService } from './application/showcase/deliver-studio-events.service'
 import { DeliverStudioReservationCleanupsService } from './application/showcase/deliver-studio-reservation-cleanups.service'
+import { FamilyShowcaseService } from './application/showcase/family-showcase.service'
 import { GetShowcaseDeliveryService } from './application/showcase/get-showcase-delivery.service'
 import { ShowcaseService } from './application/showcase/showcase.service'
 import { ThreadService } from './application/threads/thread.service'
@@ -38,6 +39,7 @@ import {
 } from './infrastructure/config/env'
 import { createAdultPublicIdentityHttpGateway } from './infrastructure/gateways/adult-public-identity-http.gateway'
 import { createAdultRemovalPurposeHttpGateway } from './infrastructure/gateways/adult-removal-purpose-http.gateway'
+import { createFamilyShowcaseRosterHttpGateway } from './infrastructure/gateways/family-showcase-roster-http.gateway'
 import { createHubAccessHttpGateway } from './infrastructure/gateways/hub-access-http.gateway'
 import { createHubActorIdentityHttpGateway } from './infrastructure/gateways/hub-actor-identity-http.gateway'
 import { createHubModerationTargetHttpGateway } from './infrastructure/gateways/hub-moderation-target-http.gateway'
@@ -186,6 +188,24 @@ export async function createApplication(env: Env): Promise<Application> {
   if (!env.AUTH_BASE_URL || !env.AUTH_INTERNAL_TOKEN)
     logger.warn('hub.adult_nicknames_disabled', {
       hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: adultos não publicam (sem apelido do Auth)',
+    })
+  // Mural "Da minha família": o roster atual vem do Auth; sem ele a aba responde indisponível.
+  const familyShowcase = new FamilyShowcaseService({
+    roster:
+      env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+        ? createFamilyShowcaseRosterHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+            timeoutMs: env.MEMBERS_REQUEST_TIMEOUT_MS,
+          })
+        : undefined,
+    threads: threadRepo,
+    adultNames,
+    members,
+  })
+  if (!familyShowcase.configured)
+    logger.warn('hub.family_showcase_disabled', {
+      hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: o Mural da família responde indisponível',
     })
   const readCommunity = new ReadCommunityService(
     communityRead,
@@ -371,6 +391,7 @@ export async function createApplication(env: Env): Promise<Application> {
       showcase: showcaseService,
       internalToken: env.INTERNAL_API_TOKEN,
     },
+    familyShowcase: { service: familyShowcase, internalToken: env.INTERNAL_API_TOKEN },
     admin: {
       requireAdminEnabled: env.REQUIRE_ADMIN,
       internalToken: env.INTERNAL_API_TOKEN,

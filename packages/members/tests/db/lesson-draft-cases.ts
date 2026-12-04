@@ -269,6 +269,7 @@ export function lessonDraftCases(getDb: () => Database) {
         .values({
           id: randomUUID(),
           userId: randomUUID(),
+          subjectKind: 'learner_profile',
           accountId: randomUUID(),
           lessonId: f.lessonId,
           courseId: f.courseId,
@@ -697,7 +698,11 @@ export function lessonDraftCases(getDb: () => Database) {
     })
     test('reorganizing and repeating the same workspace preserves content revisions, passes, submissions and completion', async () => {
       const f = await fixture(),
-        owner = { userId: randomUUID(), accountId: randomUUID() }
+        owner = {
+          userId: randomUUID(),
+          accountId: randomUUID(),
+          subjectKind: 'learner_profile' as const,
+        }
       const studio = await f.content.createBlock(f.lessonId, 'studio', {
         kind: 'studio',
         initialProject: { formatVersion: 2, name: 'Jogo', files: { 'index.html': '' } },
@@ -726,6 +731,7 @@ export function lessonDraftCases(getDb: () => Database) {
       await f.db.insert(lessonCompletions).values({
         id: randomUUID(),
         userId: owner.userId,
+        subjectKind: 'learner_profile',
         lessonId: f.lessonId,
         courseId: f.courseId,
         completedAt: f.now,
@@ -772,6 +778,7 @@ export function lessonDraftCases(getDb: () => Database) {
       await f.db.insert(studioSubmissions).values({
         id: randomUUID(),
         userId: actor,
+        subjectKind: 'learner_profile',
         lessonId: f.lessonId,
         courseId: f.courseId,
         blockId: block.id,

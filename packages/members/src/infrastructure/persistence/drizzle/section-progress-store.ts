@@ -4,6 +4,7 @@ import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { SaveLearningSectionProgress } from '../../../domain/ports/learning-section-progress-repository.port'
 import type { Database } from './db'
+import type { LessonFactOwner } from './learning-subject-coordinates'
 import {
   activeLessonBlocks as lessonBlocks,
   lessonEvidence,
@@ -12,7 +13,11 @@ import {
 } from './schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
-type Coordinates = { userId: string; accountId: string }
+type Coordinates = {
+  userId: string
+  accountId: string
+  subjectKind: LessonFactOwner['subjectKind']
+}
 
 /** SQL primitives only: callers supply lifecycle and subject transaction; writes also hold the lesson advisory. */
 export async function readSectionProgress(
@@ -25,6 +30,7 @@ export async function readSectionProgress(
     .from(lessonSectionProgress)
     .where(
       and(
+        eq(lessonSectionProgress.subjectKind, owner.subjectKind),
         eq(lessonSectionProgress.userId, owner.userId),
         eq(lessonSectionProgress.accountId, owner.accountId),
         eq(lessonSectionProgress.lessonId, lessonId),
@@ -104,6 +110,7 @@ export async function writeSectionProgress(
         .set({ objectiveResults: r.objectiveResults })
         .where(
           and(
+            eq(lessonSectionProgress.subjectKind, owner.subjectKind),
             eq(lessonSectionProgress.userId, owner.userId),
             eq(lessonSectionProgress.accountId, owner.accountId),
             eq(lessonSectionProgress.lessonId, lessonId),

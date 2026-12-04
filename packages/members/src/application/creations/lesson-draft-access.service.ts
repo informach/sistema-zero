@@ -6,6 +6,7 @@ import {
   LESSON_CREATION_BLOCK_KIND,
   type LessonCreationTool,
 } from '../../domain/creations/creation'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
@@ -99,7 +100,11 @@ export class LessonDraftAccessService {
       input.privileged,
     )
     await this.sections.assertBlock(
-      { userId: input.userId, accountId: input.accountId },
+      {
+        userId: input.userId,
+        accountId: input.accountId,
+        subjectKind: legacyLessonFactKind(course),
+      },
       lesson,
       input.blockId,
       input.privileged,

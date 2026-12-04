@@ -141,6 +141,7 @@ export class DrizzleLearningLiveProjectReader implements LearningLiveProjectRead
             )
             .where(
               and(
+                eq(studioLessonBindings.subjectKind, owner.subjectKind),
                 eq(studioLessonBindings.userId, owner.userId),
                 eq(studioLessonBindings.blockId, selected.blockId),
               ),
