@@ -8359,6 +8359,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           {
             id: command.id,
             userId,
+            subjectKind: 'learner_profile',
             accountId,
             lessonId: fixture.lessonId,
             courseId: fixture.courseId,
@@ -8387,6 +8388,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       return {
         id: command.id,
         userId,
+        subjectKind: 'learner_profile' as const,
         accountId,
         lessonId: fixture.lessonId,
         courseId: fixture.courseId,
@@ -12944,7 +12946,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     expect(await repo.read(c.scope, fixture.lessonId)).toEqual([])
     if (kind === 'navigation')
       await new DrizzleLearningRepository(current().db).saveNavigation(
-        { userId: c.profileId, accountId: c.creator },
+        { userId: c.profileId, accountId: c.creator, subjectKind: 'learner_profile' },
         fixture.lessonId,
         fixture.sectionId,
       )

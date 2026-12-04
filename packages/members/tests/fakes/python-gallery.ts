@@ -135,7 +135,12 @@ export async function pythonGalleryFixture(
       })
     ).ok,
   ).toBe(true)
-  const actor = { userId: GALLERY_TEST_USER, accountId: GALLERY_TEST_USER, privileged: false }
+  const actor = {
+    userId: GALLERY_TEST_USER,
+    accountId: GALLERY_TEST_USER,
+    subjectKind: 'adult_account' as const,
+    privileged: false,
+  }
   // The private commit receives the authenticated BFF claims of the same owner, never a bare
   // {userId, accountId}. Auth revalidation of this session is qualified by the SQL/Auth probes.
   const deliveryActor = {

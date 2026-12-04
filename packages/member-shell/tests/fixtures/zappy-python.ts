@@ -171,6 +171,7 @@ export async function pythonZappyFixture(
               {
                 userId: user.id,
                 accountId: user.activeProfile?.accountId ?? user.id,
+                subjectKind: user.activeProfile ? 'learner_profile' : 'adult_account',
                 privileged: false,
                 readOnly: false,
               },

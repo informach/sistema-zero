@@ -826,6 +826,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
       userId = randomUUID()
     await f.db.insert(lessonProgress).values({
       userId,
+      subjectKind: 'learner_profile',
       lessonId: f.tl,
       courseId: f.target,
       id: randomUUID(),
@@ -914,14 +915,15 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     await f.db.insert(lessonProgress).values({
       id: progressId,
       userId: learner,
+      subjectKind: 'learner_profile',
       lessonId: oldLesson,
       courseId: f.target,
       positionSeconds: 21,
       updatedAt: now,
     })
     const progress = new DrizzleProgressRepository(f.db)
-    await progress.markComplete(learner, oldLesson, f.target, now)
-    await progress.markComplete(learner, f.tl, f.target, now)
+    await progress.markComplete(learner, oldLesson, f.target, now, 'learner_profile')
+    await progress.markComplete(learner, f.tl, f.target, now, 'learner_profile')
     const request = await prepared(f.request)
     await executeCourseSync(f.db, request)
     const reader = new DrizzleCourseRepository(f.db)

@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Roster do Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+`POST /auth/internal/family-showcase-roster` (`routes/family-showcase-roster.routes.ts`,
+`FamilyShowcaseRosterService`): só S2S (o Hub chama direto, fora do Gateway), `x-internal-token`
+configurado obrigatório, qualquer header `x-auth-*` recusado, corpo estrito do core
+(`FamilyShowcaseRosterRequestSchema`, `{actor:{userId,sessionId}}`), `private, no-store`.
+- Revalida a sessão com `resolveParentSession` (os dois portadores, mesma régua do responsável).
+- **Adultos** = o próprio viewer + os adultos atuais (`readMembership`) das famílias dele que não
+  estão `closed`; família em que ele já não é adulto atual some calada (`FamilyMembershipNotFoundError`),
+  outro erro sobe (nunca vira família vazia).
+- **Crianças** = o diretório de responsável DELE (`ParentLearnerDirectoryService.list`, paginado):
+  guarda vigente ou perfil antigo próprio. Nunca as crianças que só o outro adulto acompanha.
+- Tetos do core (`FAMILY_SHOWCASE_ROSTER_*`). Sem migration. Teste:
+  `tests/unit/family-showcase-roster.test.ts`.
+
 ## Autoridade das operações da equipe (revisão Admin, 04/12/2026)
 
 `POST /auth/internal/team-operation-authority` usa o propósito privado

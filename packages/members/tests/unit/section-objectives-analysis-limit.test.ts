@@ -87,7 +87,7 @@ test.each([
   )
   const error = await service
     .checkProject(
-      { userId: 'student', accountId: 'account' },
+      { userId: 'student', subjectKind: 'learner_profile' as const, accountId: 'account' },
       lesson,
       'section',
       'revision',

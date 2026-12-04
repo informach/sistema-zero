@@ -38,14 +38,14 @@ import {
   helpRequestId,
   type StoredHelpRoute,
 } from '../../domain/support-routing/support-route'
-import type { LearningActor } from '../learning/learning.service'
+import type { LearningServiceActor } from '../learning/learning.service'
 import type { LearningExecutionService } from '../learning/learning-execution.service'
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 
 /** Pedido vindo da borda; vínculos atuais são consultados no Auth, fora do token. */
 export type HelpLearnerInput = Readonly<{
   subject: LearnerGateSubject
-  actor: LearningActor
+  actor: LearningServiceActor
 }>
 
 type ActivityReader = {
@@ -64,7 +64,7 @@ type VerifiedOrigin = Readonly<{
 }>
 export type HelpLessonOriginReader = {
   helpOrigin(
-    actor: LearningActor,
+    actor: LearningServiceActor,
     subject: LearnerGateSubject,
     lessonId: string,
     sectionId: string,

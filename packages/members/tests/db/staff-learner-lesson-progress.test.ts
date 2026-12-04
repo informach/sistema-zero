@@ -87,18 +87,23 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: progresso privado pela convers
       updatedAt: at,
     })
     await db.insert(learningLessonSubjects).values({
-      subjectKind: 'learner_profile',
+      subjectKind: 'learner_profile' as const,
       subjectId: profileId,
       creatorAccountSnapshotId: creator,
       lessonId,
       createdAt: at,
     })
-    await db
-      .insert(lessonNavigation)
-      .values({ userId: profileId, accountId: creator, lessonId, sectionId, updatedAt: at })
+    await db.insert(lessonNavigation).values({
+      userId: profileId,
+      subjectKind: 'learner_profile' as const,
+      accountId: creator,
+      lessonId,
+      sectionId,
+      updatedAt: at,
+    })
     await db.insert(learningConversations).values({
       id: conversationId,
-      subjectKind: 'learner_profile',
+      subjectKind: 'learner_profile' as const,
       subjectId: profileId,
       creatorAccountSnapshotId: creator,
       audience: 'kids',
@@ -144,7 +149,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: progresso privado pela convers
     const general = randomUUID()
     await db.insert(learningConversations).values({
       id: general,
-      subjectKind: 'learner_profile',
+      subjectKind: 'learner_profile' as const,
       subjectId: profileId,
       creatorAccountSnapshotId: creator,
       audience: 'kids',
@@ -182,6 +187,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: progresso privado pela convers
       .values({ lessonId, revision, sections: [defaultLessonSection(sectionId, 'Parte real', [])] })
     await db.insert(lessonSectionProgress).values({
       userId: profileId,
+      subjectKind: 'learner_profile' as const,
       accountId: creator,
       lessonId,
       sectionId,
@@ -192,6 +198,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: progresso privado pela convers
     const records = Array.from({ length: 101 }, (_, index) => ({
       id: randomUUID(),
       userId: profileId,
+      subjectKind: 'learner_profile' as const,
       accountId: creator,
       lessonId,
       kind: 'platform_action' as const,
@@ -264,6 +271,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: progresso privado pela convers
     await db.insert(lessonEvidence).values({
       id: evidenceId,
       userId: profileId,
+      subjectKind: 'learner_profile' as const,
       accountId: creator,
       lessonId,
       kind: 'studio',

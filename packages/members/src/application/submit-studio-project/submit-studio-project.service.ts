@@ -23,6 +23,7 @@ import {
 import { hasComingSoonBlock, type SubmissionBlockKind } from '../../domain/course/lesson-block'
 import { deterministicSourceId } from '../../domain/gamification/source-id'
 import { LearningConflictError } from '../../domain/learning/learning.errors'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import {
   assertSubmissionDocumentSize,
   prepareInlineSubmissionDocument,
@@ -182,7 +183,7 @@ export class SubmitStudioProjectService {
       throw limits.notFound()
     await owned(() =>
       this.sections.assertBlock(
-        { userId, accountId: accountId ?? userId },
+        { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
         lesson,
         blockId,
         privileged,
@@ -222,7 +223,10 @@ export class SubmitStudioProjectService {
       if (this.bindings && block.content.kind === 'studio') {
         const bindings = this.bindings
         const binding = await owned(() =>
-          bindings.find({ userId, accountId: accountId ?? userId }, blockId),
+          bindings.find(
+            { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
+            blockId,
+          ),
         )
         if (
           binding?.workspaceId ||
@@ -303,7 +307,11 @@ export class SubmitStudioProjectService {
       await owned(
         () =>
           this.sections.assertBlock(
-            { userId, accountId: accountId ?? userId },
+            {
+              userId,
+              accountId: accountId ?? userId,
+              subjectKind: legacyLessonFactKind(currentCourse),
+            },
             fresh,
             blockId,
             privileged,
@@ -320,7 +328,11 @@ export class SubmitStudioProjectService {
         const bindings = this.bindings
         if (!bindings) throw new StudioPythonProjectCheckUnavailableError()
         const binding = await owned(
-          () => bindings.find({ userId, accountId: accountId ?? userId }, blockId),
+          () =>
+            bindings.find(
+              { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
+              blockId,
+            ),
           signal,
         )
         if (
@@ -366,6 +378,7 @@ export class SubmitStudioProjectService {
         {
           id: this.newId(),
           userId,
+          subjectKind: legacyLessonFactKind(course),
           accountId: accountId ?? userId,
           blockId,
           lessonId,

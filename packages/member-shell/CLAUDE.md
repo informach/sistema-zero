@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /hub/showcase/family`
+(`gatewayFetchReadonly`, Server Components; o corpo é conferido pela tela com o
+`FamilyShowcaseViewSchema`). Só o Família usa.
+
 ## Minha lista (proposta Família 1.8, 04/12/2026)
 
 Cliente do members (`src/server/clients.ts`): `listSavedCoursesReadonly()` (Server Components, sem

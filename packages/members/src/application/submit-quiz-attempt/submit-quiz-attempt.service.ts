@@ -13,6 +13,7 @@ import {
   type QuizQuestionResult,
 } from '../../domain/course/quiz'
 import { gradeQuizPrediction } from '../../domain/course/quiz-prediction'
+import { legacyLessonFactKind } from '../../domain/learning/legacy-lesson-fact-kind'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { ProgressRepository } from '../../domain/ports/progress-repository.port'
 import type { QuizAttemptRepository } from '../../domain/ports/quiz-attempt-repository.port'
@@ -75,7 +76,7 @@ export class SubmitQuizAttemptService {
     )
     await assertLessonUnlocked(this.courses, this.progress, course, lessonId, userId, privileged)
     await this.sections.assertBlock(
-      { userId, accountId: accountId ?? userId },
+      { userId, accountId: accountId ?? userId, subjectKind: legacyLessonFactKind(course) },
       lesson,
       blockId,
       privileged,
@@ -113,6 +114,7 @@ export class SubmitQuizAttemptService {
       {
         id: this.newId(),
         userId,
+        subjectKind: legacyLessonFactKind(course),
         accountId: accountId ?? userId,
         lessonId,
         blockId,

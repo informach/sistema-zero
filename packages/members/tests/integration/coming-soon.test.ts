@@ -301,6 +301,7 @@ describe('Bloco "em breve" (aula em produção)', () => {
     studioSubmissions.submissions.push({
       id: randomUUID(),
       userId: USER,
+      subjectKind: 'learner_profile' as const,
       blockId: studioId,
       lessonId,
       courseId,

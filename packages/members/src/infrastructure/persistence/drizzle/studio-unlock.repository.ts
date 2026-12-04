@@ -14,7 +14,7 @@ export class DrizzleStudioUnlockRepository implements StudioUnlockRepository {
   constructor(private readonly db: Pick<Database, 'select' | 'insert' | 'transaction'>) {}
 
   async freezeGrants(
-    owner: LearningOwner,
+    owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBlockGrant[],
   ): Promise<void> {

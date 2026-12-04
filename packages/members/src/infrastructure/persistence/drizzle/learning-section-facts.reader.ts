@@ -98,12 +98,12 @@ export async function readQualifiedLearningSectionFacts(
   const structure = playbackLessonStructure(lesson, storedStructure)
   const [completedAt, records, learning, quizzes, submissions, positionSeconds] = await Promise.all(
     [
-      readLessonCompletion(tx, owner.userId, lesson.id),
+      readLessonCompletion(tx, owner, lesson.id),
       readSectionProgress(tx, owner, lesson.id),
       readLearningProgress(tx, owner, lesson.id),
-      readQuizSummaries(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
-      readSubmissionStates(tx, owner.userId, { kind: 'lesson', lessonId: lesson.id }),
-      readLessonVideoPosition(tx, owner.userId, lesson.id),
+      readQuizSummaries(tx, owner, { kind: 'lesson', lessonId: lesson.id }),
+      readSubmissionStates(tx, owner, { kind: 'lesson', lessonId: lesson.id }),
+      readLessonVideoPosition(tx, owner, lesson.id),
     ],
   )
   const certificate = lesson.blocks.some((block) => block.kind === 'certificate')

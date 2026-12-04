@@ -104,6 +104,7 @@ import {
 } from './routes/family-authority.routes'
 import { familyMembershipRoutes } from './routes/family-membership.routes'
 import { familyProfilesRoutes } from './routes/family-profiles.routes'
+import { familyShowcaseRosterRoutes } from './routes/family-showcase-roster.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { guardianManagementRoutes } from './routes/guardian-management.routes'
 import { guardianSubjectContextRoutes } from './routes/guardian-subject-context.routes'
@@ -194,6 +195,8 @@ export interface HttpDeps {
   /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
   parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
   readGuardianAuthorization?: ReadGuardianAuthorizationService
+  /** Mural "Da minha família": quem é da família agora, só para o Hub (S2S). */
+  familyShowcaseRoster?: Parameters<typeof familyShowcaseRosterRoutes>[0]['service']
   /** D2 (P1-02): autoridade familiar atual para consumidores internos. */
   familyAuthority?: Parameters<typeof familyAuthorityRoutes>[0]['authority']
   /** Autoridade familiar por conta para o comércio (P1-05), S2S. */
@@ -639,6 +642,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       consentStateRoutes({
         service: deps.consents,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.familyShowcaseRoster)
+    app.use(
+      familyShowcaseRosterRoutes({
+        service: deps.familyShowcaseRoster,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

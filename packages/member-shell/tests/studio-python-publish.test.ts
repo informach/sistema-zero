@@ -82,9 +82,10 @@ async function fixture(
     audience,
     userId,
     accountId: identity?.accountId ?? (audience === 'adult' ? userId : crypto.randomUUID()),
+    subjectKind: audience === 'kids' ? 'learner_profile' : 'adult_account',
     privileged: false,
     readOnly: false,
-  }
+  } satisfies Parameters<AuthorizeLessonRuntimeService['execute']>[0]
   const lessonId = crypto.randomUUID(),
     blockId = crypto.randomUUID(),
     workspaceId = crypto.randomUUID()
@@ -400,7 +401,9 @@ async function fixture(
       requireUploadSession: async () => ({
         id: actor.userId,
         role: 'student',
-        activeProfile: { accountId: actor.accountId },
+        ...(actor.subjectKind === 'learner_profile'
+          ? { activeProfile: { accountId: actor.accountId } }
+          : {}),
       }),
     },
     members: {

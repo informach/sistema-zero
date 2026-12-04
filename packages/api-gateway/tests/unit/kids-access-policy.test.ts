@@ -117,6 +117,15 @@ describe('áreas separadas no servidor', () => {
     ] as const)
       expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
   })
+  test('Mural "Da minha família": nem a criança nem o token de responsável Kids', () => {
+    for (const path of ['/hub/showcase/family', '/HUB/SHOWCASE/FAMILY'])
+      for (const method of ['GET', 'POST']) {
+        expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+        expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+      }
+    // O Mural dos Criadores da criança continua aberto.
+    expect(kidsMayAccess(student, '/hub/my-walls', 'GET', 'crianca')).toBe(true)
+  })
   test('preserva perfil público e publicação no Mural, sem abrir outras rotas internas', () => {
     const publicProfile = `/auth/internal/profiles/${crypto.randomUUID()}/public`
     expect(kidsMayAccess(student, publicProfile, 'GET', 'andre')).toBe(true)

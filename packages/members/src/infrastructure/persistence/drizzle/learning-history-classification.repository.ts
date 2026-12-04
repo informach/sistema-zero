@@ -38,6 +38,7 @@ import {
   readLessonHistorySubject,
   readLessonHistoryTransformation,
 } from './learning-history-source'
+import { relabelLessonFactsSubjectKind } from './lesson-fact-subject-kind-store'
 import {
   courses,
   learningHistoryDecisions as decisions,
@@ -372,11 +373,21 @@ export class DrizzleLessonHistoryClassificationRepository
                 createdAt: at,
               })),
             )
+            // Jornada única: o tipo decidido só pode divergir do preenchimento (0243) quando o curso
+            // já não existe (o preenchimento usou a conta do fato órfão). Nas outras aulas o tipo
+            // decidido é o do curso, igual ao gravado, e nada é reescrito.
+            await relabelLessonFactsSubjectKind(
+              tx,
+              command.subjectId,
+              lessonIds.filter((lessonId) => (fits.get(lessonId)?.fit ?? 'missing') === 'missing'),
+              kind,
+            )
             const filledEvidence = await tx
                 .update(lessonEvidence)
                 .set({ accountId: owner })
                 .where(
                   and(
+                    eq(lessonEvidence.subjectKind, kind),
                     eq(lessonEvidence.userId, command.subjectId),
                     inArray(lessonEvidence.lessonId, [...lessonIds]),
                     isNull(lessonEvidence.accountId),
@@ -388,6 +399,7 @@ export class DrizzleLessonHistoryClassificationRepository
                 .set({ accountId: owner })
                 .where(
                   and(
+                    eq(studioSubmissions.subjectKind, kind),
                     eq(studioSubmissions.userId, command.subjectId),
                     inArray(studioSubmissions.lessonId, [...lessonIds]),
                     isNull(studioSubmissions.accountId),

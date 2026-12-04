@@ -170,13 +170,7 @@ export class DrizzleLearningCertificateIssuance implements LearningCertificateIs
           if (certificate.id !== command.id) return { certificate, config: value.config }
           const newlyCompleted =
               !hasSectionProgression(value.facts.structure.sections) &&
-              (await recordLessonCompletion(
-                tx,
-                owner.userId,
-                command.lessonId,
-                command.courseId,
-                at,
-              )),
+              (await recordLessonCompletion(tx, owner, command.lessonId, command.courseId, at)),
             completed = new Set([
               ...value.state.completedLessonIds,
               ...(newlyCompleted ? [command.lessonId] : []),
