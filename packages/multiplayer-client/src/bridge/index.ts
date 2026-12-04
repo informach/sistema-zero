@@ -14,6 +14,7 @@ export {
   type BridgeContext,
   type BridgeIntent,
   BridgeProtocolError,
+  captureBridgeCodec,
   captureBridgeContext,
   createBridgeCodec,
 } from './protocol'
