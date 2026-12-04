@@ -1,0 +1,147 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-3",
+  "title": "Adolescência: de quem usa a quem pensa",
+  "blocks": [
+    {
+      "key": "video-a3-instrutor",
+      "plannedVideo": "Título: O motorista e o instrutor\n\nMostrar o papel da família com a analogia do motorista e do instrutor, explicar por que só proibir afasta o adolescente e apresentar as três conversas e a garantia de poder contar sem medo de castigo. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-3.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-a3-detetives",
+      "plannedVideo": "Título: Detetives da notícia\n\nDesenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, quatro perguntas, leitura lateral e a atividade semanal com os papéis invertidos. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-3.roteiro.md, Parte 2."
+    },
+    {
+      "key": "atividade-a3",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa: detetives da notícia\n\n1. Uma vez por semana, cada pessoa da casa traz uma notícia ou postagem que viu nas redes.\n2. Juntos, investiguem com as quatro perguntas: **quem publicou? Tem fonte e data? Outros veículos confiáveis dizem o mesmo? Quer me informar ou me deixar com raiva?**\n3. Classifiquem: confiável, duvidosa ou falsa. Expliquem o porquê.\n4. Invertam os papéis: deixem o adolescente ensinar aos adultos um truque de verificação que ele conhece.\n\n**Dica:** faça leitura lateral. Em vez de ler a página até o fim, abra outras abas e pesquise quem está por trás da informação.\n\n### Para conversar\n\n- Qual foi a última informação falsa que quase enganou alguém da família?\n- Que problema da nossa comunidade poderia ser resolvido com tecnologia?"
+      }
+    },
+    {
+      "key": "video-a3-algoritmo",
+      "plannedVideo": "Título: O vendedor invisível\n\nExplicar o algoritmo com a analogia do vendedor, a lógica da atenção, a experiência da mesma pesquisa em dois celulares, a pergunta para o dia a dia e o ECA Digital. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-3.roteiro.md, Parte 3."
+    },
+    {
+      "key": "quiz-a3",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Chega no grupo da família: \"URGENTE! Compartilhe antes que apaguem!\", sem autor e sem data. Qual é o primeiro passo?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Compartilhar logo, para avisar todo mundo."
+              },
+              {
+                "id": "b",
+                "label": "Parar e procurar quem publicou e quando."
+              },
+              {
+                "id": "c",
+                "label": "Responder no grupo que é mentira, sem conferir."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Pressa e emoção forte são sinais de alerta. Antes de compartilhar ou desmentir, investigue a origem e a data."
+          },
+          {
+            "id": "q2",
+            "prompt": "O que é leitura lateral?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ler a página inteira, com muita atenção, de cima a baixo."
+              },
+              {
+                "id": "b",
+                "label": "Abrir outras abas para pesquisar quem está por trás da informação."
+              },
+              {
+                "id": "c",
+                "label": "Ler só o título e a primeira linha."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "É o que checadores profissionais fazem: saem da página para conferir a página."
+          },
+          {
+            "id": "q3",
+            "prompt": "Por que o aplicativo de vídeos mostra cada vez mais do mesmo assunto que a pessoa já assistiu?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Porque o algoritmo escolhe o que tende a prender a atenção dela."
+              },
+              {
+                "id": "b",
+                "label": "Porque só existem vídeos desse assunto."
+              },
+              {
+                "id": "c",
+                "label": "Porque alguém da família escolheu esses vídeos."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "O algoritmo é um conjunto de regras que aprende com o que a pessoa olha e traz mais do mesmo para ela ficar mais tempo."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a3",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- **O adolescente sabe usar; a família ajuda a pensar.** Como o instrutor ao lado do motorista: você não precisa dirigir melhor, precisa ajudar a ler a estrada.\n- **Só proibir costuma afastar:** o uso continua escondido e o pedido de ajuda não vem. Limite com conversa vira aprendizado.\n- **A frase que abre a porta:** \"Se acontecer alguma coisa ruim na internet, você pode me contar sem medo de castigo.\"\n- **Antes de compartilhar:** quem publicou? Tem fonte e data? Outros veículos confiáveis dizem o mesmo? Quer me informar ou me deixar com raiva?\n- **Algoritmo** é uma sequência de regras que escolhe o que aparece na tela, muitas vezes pelo que prende a atenção. Pergunte: \"Por que você acha que esse vídeo apareceu para você?\"\n- **ECA Digital (Lei 15.211/2025),** em vigor desde março de 2026: as plataformas precisam proteger crianças e adolescentes e oferecer ferramentas de supervisão. Confira a data de nascimento do seu filho nos aplicativos."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "instrutor",
+      "title": "O motorista e o instrutor",
+      "objective": "Mostrar o papel da família com a analogia do motorista e do instrutor, explicar por que só proibir afasta o adolescente e apresentar as três conversas e a garantia de poder contar sem medo de castigo.",
+      "intent": "explanation",
+      "blockKeys": ["video-a3-instrutor"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a3-instrutor"]
+      }
+    },
+    {
+      "key": "detetives",
+      "title": "Detetives da notícia",
+      "objective": "Desenvolver a checagem de informação com o caso da falta de água: emoção como sinal de alerta, quatro perguntas, leitura lateral e a atividade semanal com os papéis invertidos.",
+      "intent": "explanation",
+      "blockKeys": ["video-a3-detetives", "atividade-a3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a3-detetives"]
+      }
+    },
+    {
+      "key": "algoritmo",
+      "title": "O vendedor invisível",
+      "objective": "Explicar o algoritmo com a analogia do vendedor, a lógica da atenção, a experiência da mesma pesquisa em dois celulares, a pergunta para o dia a dia e o ECA Digital.",
+      "intent": "explanation",
+      "blockKeys": ["video-a3-algoritmo", "quiz-a3", "resumo-a3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a3-algoritmo"]
+      }
+    }
+  ]
+}

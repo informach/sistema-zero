@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "tecnologia-para-aprender-a-vida-toda",
+  "lessonSlug": "tecnologia-para-aprender-a-vida-toda-aula-2",
+  "title": "Infância: a tecnologia que apoia e a que substitui",
+  "blocks": [
+    {
+      "key": "video-a2-corpo",
+      "plannedVideo": "Título: Criança pequena aprende com o corpo\n\nExplicar como a criança pequena aprende com o corpo, as mãos e as pessoas, apresentar as referências de tempo de tela da SBP com a orientação do pediatra e a ideia de usar junto. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-2.roteiro.md, Parte 1."
+    },
+    {
+      "key": "video-a2-teste",
+      "plannedVideo": "Título: Apoia ou substitui? O teste das quatro perguntas\n\nComparar duas tardes da Ana com o mesmo tablet e apresentar as quatro perguntas que separam o uso que apoia do uso que substitui. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-2.roteiro.md, Parte 2."
+    },
+    {
+      "key": "tabela-a2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Apoia ou substitui?\n\n### Uso que apoia\n\n- Criar: desenhar, gravar uma história, montar uma música.\n- Usar junto com um adulto e conversar sobre o que viu.\n- Ver a avó por vídeo, mandar um áudio para um amigo.\n- Pesquisar sobre um bicho visto no parque.\n\n### Uso que substitui\n\n- Só assistir a vídeos em sequência automática.\n- Usar sozinho para \"ficar quieto\".\n- Trocar a conversa à mesa pela tela.\n- Ficar dentro de casa em vez de brincar fora.\n\n### As quatro perguntas\n\n1. Está criando ou só recebendo?\n2. Está junto de alguém ou sozinho?\n3. Aproxima ou afasta das pessoas?\n4. Tomou o lugar de quê? (sono, brincadeira, refeição, natureza)"
+      }
+    },
+    {
+      "key": "video-a2-robo",
+      "plannedVideo": "Título: O robô da cozinha: abrindo a caixa preta\n\nMostrar com a brincadeira do robô da cozinha como a tecnologia segue instruções exatas, ligar a ideia aos blocos de programação e propor três combinados de segurança para a faixa de 6 a 11 anos. Fala completa em tecnologia-para-aprender-a-vida-toda-aula-2.roteiro.md, Parte 3."
+    },
+    {
+      "key": "atividade-a2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa: o robô da cozinha\n\n1. Um adulto faz o papel de robô, que só obedece a ordens exatas.\n2. A criança fala ou escreve, passo a passo, as instruções para o robô preparar um sanduíche.\n3. O robô segue tudo ao pé da letra: se a ordem for \"passe a manteiga\", ele encosta o pote inteiro no pão.\n4. Juntos, corrijam as instruções até dar certo. Conversem: é assim que computadores e aplicativos funcionam.\n\n### Três combinados para começar (6 a 11 anos)\n\n- Não conversar com estranhos na internet, como na rua.\n- Se algo assustar ou parecer estranho, pedir ajuda a um adulto.\n- Não compartilhar endereço, escola ou fotos sem um adulto junto.\n\n### Para conversar\n\n- Em que momentos do dia a tela ajuda a nossa família a criar ou a se aproximar? E em quais ela afasta?\n- O que a criança gostaria de criar com tecnologia, se pudesse?"
+      }
+    },
+    {
+      "key": "quiz-a2",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A Ana assiste, a tarde inteira, a vídeos que começam sozinhos, um atrás do outro. Esse uso apoia ou substitui?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Apoia"
+              },
+              {
+                "id": "b",
+                "label": "Substitui"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Ela só recebe conteúdo, sozinha, e o vídeo seguinte começa sem ela decidir. Esse tempo provavelmente tomou o lugar de outra coisa."
+          },
+          {
+            "id": "q2",
+            "prompt": "Depois do parque, a criança pesquisa com o pai sobre o bicho que viu e desenha esse bicho no tablet. Apoia ou substitui?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Apoia"
+              },
+              {
+                "id": "b",
+                "label": "Substitui"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Tem curiosidade, criação e um adulto junto. A tela ligou a experiência do parque a uma descoberta."
+          },
+          {
+            "id": "q3",
+            "prompt": "Todo jantar, cada pessoa da família come olhando para o próprio celular. Apoia ou substitui?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Apoia"
+              },
+              {
+                "id": "b",
+                "label": "Substitui"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "A tela tomou o lugar da conversa à mesa e afastou as pessoas que estavam juntas."
+          },
+          {
+            "id": "q4",
+            "prompt": "A criança grava um áudio para contar ao avô como foi o primeiro dia de aula. Apoia ou substitui?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Apoia"
+              },
+              {
+                "id": "b",
+                "label": "Substitui"
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Ela cria uma mensagem e se aproxima de alguém que ama. A tecnologia está a serviço da convivência."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- **Criança pequena aprende com o corpo, com as mãos e com as pessoas.** A tela pode entrar como ferramenta, não como babá.\n- **Referências da SBP (Menos Telas, Mais Saúde, 2024):** menos de 2 anos, evitar telas; de 2 a 5 anos, até 1 hora por dia com supervisão; de 6 a 10 anos, de 1 a 2 horas por dia, acompanhadas. Ajuste com o pediatra do seu filho.\n- **Usar junto** transforma a tela em lugar de encontro: assistir do lado, perguntar, comentar.\n- **As quatro perguntas:** criando ou só recebendo? Junto ou sozinho? Aproxima ou afasta? Tomou o lugar de quê?\n- **De 6 a 11 anos,** dá para mostrar como a tecnologia funciona por dentro (instruções exatas, na ordem) e combinar regras simples de segurança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "corpo",
+      "title": "Criança pequena aprende com o corpo",
+      "objective": "Explicar como a criança pequena aprende com o corpo, as mãos e as pessoas, apresentar as referências de tempo de tela da SBP com a orientação do pediatra e a ideia de usar junto.",
+      "intent": "explanation",
+      "blockKeys": ["video-a2-corpo"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a2-corpo"]
+      }
+    },
+    {
+      "key": "teste",
+      "title": "Apoia ou substitui? O teste das quatro perguntas",
+      "objective": "Comparar duas tardes da Ana com o mesmo tablet e apresentar as quatro perguntas que separam o uso que apoia do uso que substitui.",
+      "intent": "explanation",
+      "blockKeys": ["video-a2-teste", "tabela-a2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a2-teste"]
+      }
+    },
+    {
+      "key": "robo",
+      "title": "O robô da cozinha: abrindo a caixa preta",
+      "objective": "Mostrar com a brincadeira do robô da cozinha como a tecnologia segue instruções exatas, ligar a ideia aos blocos de programação e propor três combinados de segurança para a faixa de 6 a 11 anos.",
+      "intent": "explanation",
+      "blockKeys": ["video-a2-robo", "atividade-a2", "quiz-a2", "resumo-a2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a2-robo"]
+      }
+    }
+  ]
+}

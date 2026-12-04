@@ -1,0 +1,522 @@
+[
+  {
+    "id": "abertura",
+    "theme": "azul",
+    "kicker": "Apostila de consulta",
+    "title": "Tecnologia para aprender a vida toda",
+    "subtitle": "Oito aulas com o Júlio para a família inteira aprender tecnologia junto, da criança pequena aos avós.",
+    "items": [
+      {
+        "kind": "map",
+        "title": "O caminho do curso",
+        "cards": [
+          {
+            "pageId": "a1",
+            "title": "Aula 1. Aprender tecnologia é para a vida toda",
+            "text": "As cinco coisas de quem sabe usar de verdade. Página {{pagina:a1}}."
+          },
+          {
+            "pageId": "a2",
+            "title": "Aula 2. Infância: a tecnologia que apoia e a que substitui",
+            "text": "As quatro perguntas e o robô da cozinha. Páginas {{pagina:a2}} e {{pagina:a2-robo}}."
+          },
+          {
+            "pageId": "a3",
+            "title": "Aula 3. Adolescência: de quem usa a quem pensa",
+            "text": "Conversa, algoritmo e detetives da notícia. Páginas {{pagina:a3}} e {{pagina:a3-detetives}}."
+          },
+          {
+            "pageId": "a4",
+            "title": "Aula 4. Inteligência artificial sem mistério",
+            "text": "Como funciona e três atitudes. Página {{pagina:a4}}."
+          },
+          {
+            "pageId": "a5",
+            "title": "Aula 5. De quem assiste a quem cria",
+            "text": "Um projeto de família em cinco passos. Página {{pagina:a5}}."
+          },
+          {
+            "pageId": "a6",
+            "title": "Aula 6. Adultos e avós: aprender além da escola",
+            "text": "A troca de saberes e os sinais de golpe. Páginas {{pagina:a6}} e {{pagina:a6-golpes}}."
+          },
+          {
+            "pageId": "a7",
+            "title": "Aula 7. A casa que aprende junto",
+            "text": "Privacidade, respeito e o acordo digital. Páginas {{pagina:a7}} e {{pagina:a7-acordo}}."
+          },
+          {
+            "pageId": "a8",
+            "title": "Aula 8. O plano de ação da família",
+            "text": "Quem vai aprender o quê, com quem e até quando. Página {{pagina:a8}}."
+          }
+        ]
+      },
+      {
+        "kind": "note",
+        "text": "Esta apostila acompanha os vídeos do Júlio, pedagogo. Consulte quando quiser retomar uma ideia. A folha dos sinais de golpe foi feita para ficar perto do telefone, e a do acordo, num lugar visível da casa."
+      }
+    ]
+  },
+  {
+    "id": "a1",
+    "theme": "azul",
+    "kicker": "Aula 1",
+    "title": "Aprender tecnologia é para a vida toda",
+    "subtitle": "A tecnologia muda rápido demais para ser aprendida uma vez só. Não existe idade em que alguém passou da hora.",
+    "items": [
+      {
+        "kind": "box",
+        "title": "As ruas que mudam toda semana",
+        "text": "Imagine uma cidade em que as ruas mudam de lugar toda semana. Quem decorou o caminho uma vez se perde. Com a tecnologia é assim: o aplicativo do banco, a escola e o trabalho mudam o tempo todo, e quem fica de fora perde consulta, boletim, contas, conversa com a família e emprego.",
+        "tone": "amarelo",
+        "icon": "mapa"
+      },
+      {
+        "kind": "steps",
+        "title": "Saber usar não é só apertar botão",
+        "steps": [
+          "<b>Usar:</b> fazer o que se precisa, com autonomia.",
+          "<b>Entender:</b> saber, por alto, como aquilo funciona por dentro.",
+          "<b>Proteger:</b> cuidar dos dados, da segurança e das pessoas.",
+          "<b>Criar:</b> fazer algo novo, e não só receber.",
+          "<b>Decidir quando não usar:</b> guardar a tela na hora certa."
+        ]
+      },
+      {
+        "kind": "box",
+        "title": "O que diz a UNESCO",
+        "text": "O relatório <i>Reimaginando nossos futuros juntos</i> (2021) defende o direito de aprender ao longo de toda a vida, com acesso à informação, à cultura e à conectividade, e de participar das decisões sobre como e para que a tecnologia é usada.",
+        "tone": "azul",
+        "icon": "mundo"
+      },
+      {
+        "kind": "delivery",
+        "title": "Para fazer em casa: o mapa digital da família",
+        "text": "Desenhe um círculo para cada pessoa da casa e anote o que ela faz com tecnologia. Marque com uma <b>estrela</b> o que cada um quer aprender e com um <b>coração</b> o que cada um pode ensinar. Guarde o mapa: ele volta na Aula 8."
+      }
+    ]
+  },
+  {
+    "id": "a2",
+    "theme": "verde",
+    "kicker": "Aula 2",
+    "title": "Infância: a tecnologia que apoia e a que substitui",
+    "subtitle": "Criança pequena aprende com o corpo, com as mãos e com as pessoas. A tela pode entrar como ferramenta, não como babá.",
+    "items": [
+      {
+        "kind": "compare",
+        "left": {
+          "title": "Uso que substitui",
+          "text": "Vídeos em sequência automática.<br/>Tela sozinha para a criança ficar quieta.<br/>Tela no lugar da conversa à mesa.<br/>Dentro de casa em vez de brincar fora."
+        },
+        "right": {
+          "title": "Uso que apoia",
+          "text": "Criar: desenhar, gravar uma história, montar uma música.<br/>Usar junto com um adulto e conversar sobre o que viu.<br/>Ver a avó por vídeo, mandar um áudio para um amigo.<br/>Pesquisar sobre o bicho visto no parque."
+        }
+      },
+      {
+        "kind": "steps",
+        "title": "O teste das quatro perguntas",
+        "steps": [
+          "Está <b>criando</b> ou só recebendo?",
+          "Está <b>junto</b> de alguém ou sozinho?",
+          "<b>Aproxima</b> ou afasta das pessoas?",
+          "Tomou o <b>lugar de quê</b>? Sono, brincadeira, refeição, natureza."
+        ]
+      },
+      {
+        "kind": "box",
+        "title": "O gato do parque",
+        "text": "A Ana viu um gato diferente no parque. Em casa, pesquisou com a mãe que raça era, desenhou o gato no Pinta e mostrou o desenho para a avó numa videochamada. A tela entrou depois da experiência, para criar e aproximar.",
+        "tone": "verde",
+        "icon": "brilho"
+      }
+    ]
+  },
+  {
+    "id": "a2-robo",
+    "theme": "verde",
+    "kicker": "Aula 2",
+    "title": "O robô da cozinha",
+    "subtitle": "De 6 a 11 anos, dá para mostrar como a tecnologia funciona por dentro e combinar regras simples de segurança.",
+    "items": [
+      {
+        "kind": "box",
+        "title": "Referências de tempo de tela",
+        "text": "Pela Sociedade Brasileira de Pediatria (Menos Telas, Mais Saúde, 2024): <b>menos de 2 anos</b>, evitar telas; <b>de 2 a 5 anos</b>, até 1 hora por dia com supervisão; <b>de 6 a 10 anos</b>, de 1 a 2 horas por dia, acompanhadas. Ajuste com o pediatra do seu filho.",
+        "tone": "azul",
+        "icon": "info"
+      },
+      {
+        "kind": "delivery",
+        "title": "Para fazer em casa: o robô da cozinha",
+        "text": "Um adulto faz o papel de robô, que só obedece a ordens exatas. A criança dá as instruções para preparar um sanduíche. Se a ordem for \"passe a manteiga\", o robô encosta o pote inteiro no pão. Corrijam juntos até dar certo: é assim que computadores e aplicativos funcionam."
+      },
+      {
+        "kind": "box",
+        "title": "Da cozinha para a tela",
+        "text": "Quando a criança faz um personagem andar até a porta montando blocos, como no Estúdio, ela faz o mesmo que fez com o robô: dá instruções na ordem certa e testa para ver se deu certo.",
+        "tone": "lilas",
+        "icon": "engrenagem"
+      },
+      {
+        "kind": "steps",
+        "title": "Três combinados para começar",
+        "steps": [
+          "Não conversar com estranhos na internet, como na rua.",
+          "Se algo assustar ou parecer estranho, pedir ajuda a um adulto.",
+          "Não compartilhar endereço, escola ou fotos sem um adulto junto."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a3",
+    "theme": "roxo",
+    "kicker": "Aula 3",
+    "title": "Adolescência: de quem usa a quem pensa",
+    "subtitle": "O adolescente sabe usar. A família ajuda a pensar sobre o que ele vê, compartilha e recebe.",
+    "items": [
+      {
+        "kind": "compare",
+        "left": {
+          "title": "Só proibir",
+          "text": "O uso continua, só que escondido.<br/>Quando algo dá errado, o pedido de ajuda não vem."
+        },
+        "right": {
+          "title": "O instrutor ao lado",
+          "text": "Você não precisa dirigir melhor que ele.<br/>Precisa ajudar a ler a estrada: limite com conversa vira aprendizado."
+        }
+      },
+      {
+        "kind": "quote",
+        "text": "Se acontecer alguma coisa ruim na internet, você pode me contar sem medo de castigo.",
+        "author": "A frase que abre a porta."
+      },
+      {
+        "kind": "box",
+        "title": "O vendedor invisível",
+        "text": "Algoritmo é uma sequência de regras que escolhe o que aparece na tela. Como um vendedor que observa tudo o que você olha, ele mostra mais do que prende a atenção. Pergunte ao seu filho: \"Por que você acha que esse vídeo apareceu para você?\"",
+        "tone": "lilas",
+        "icon": "olho"
+      },
+      {
+        "kind": "note",
+        "text": "ECA Digital (Lei 15.211/2025), em vigor desde março de 2026: as plataformas precisam proteger crianças e adolescentes e oferecer ferramentas de supervisão. Confira se a data de nascimento do seu filho está certa nos aplicativos."
+      }
+    ]
+  },
+  {
+    "id": "a3-detetives",
+    "theme": "roxo",
+    "kicker": "Aula 3",
+    "title": "Detetives da notícia",
+    "subtitle": "Antes de compartilhar, investigue. Quatro perguntas separam a informação da armadilha.",
+    "items": [
+      {
+        "kind": "steps",
+        "title": "As quatro perguntas do detetive",
+        "steps": [
+          "<b>Quem publicou?</b> Uma pessoa, um site conhecido, um perfil sem nome?",
+          "<b>Tem fonte e data?</b> Notícia velha também engana.",
+          "<b>Outros veículos confiáveis dizem o mesmo?</b>",
+          "<b>Quer me informar ou me deixar com raiva?</b> Emoção forte é sinal para parar."
+        ]
+      },
+      {
+        "kind": "box",
+        "title": "Leitura lateral",
+        "text": "Em vez de ler a página até o fim, abra outras abas e pesquise quem está por trás da informação. É assim que os checadores profissionais trabalham.",
+        "tone": "azul",
+        "icon": "link"
+      },
+      {
+        "kind": "delivery",
+        "title": "Para fazer em casa: detetives da notícia",
+        "text": "Uma vez por semana, cada pessoa traz uma notícia ou postagem que viu nas redes. Investiguem com as quatro perguntas e classifiquem: <b>confiável, duvidosa ou falsa</b>. Depois, invertam os papéis: o adolescente ensina aos adultos um truque de verificação que ele conhece."
+      }
+    ]
+  },
+  {
+    "id": "a4",
+    "theme": "ambar",
+    "kicker": "Aula 4",
+    "title": "Inteligência artificial sem mistério",
+    "subtitle": "Quase dois em cada três usuários de internet de 9 a 17 anos já usaram inteligência artificial generativa (TIC Kids Online Brasil 2025).",
+    "items": [
+      {
+        "kind": "box",
+        "title": "Um corretor que leu uma biblioteca gigante",
+        "text": "O corretor do celular sugere \"dia\" depois de \"bom\". A inteligência artificial que conversa com a gente faz algo parecido em grande escala: calcula a resposta mais provável a partir de milhões de textos.",
+        "tone": "amarelo",
+        "icon": "mensagem"
+      },
+      {
+        "kind": "pairs",
+        "pairs": [
+          [
+            "Ela erra com confiança.",
+            "Como um estagiário rápido que, às vezes, inventa uma data, um nome ou um livro. O que é importante precisa ser conferido."
+          ],
+          [
+            "Ela pode repetir preconceitos.",
+            "Aprendeu com textos e imagens feitos por pessoas. Converse sobre o que ela mostra."
+          ],
+          [
+            "Quem faz a lição treina.",
+            "Se o personal levanta o peso, quem fica forte é ele. Se a ferramenta ajuda a entender e revisar, quem treina é o seu filho."
+          ]
+        ]
+      },
+      {
+        "kind": "steps",
+        "title": "Três atitudes",
+        "steps": [
+          "<b>Usar junto</b>, numa ferramenta adequada à idade.",
+          "<b>Conferir</b> as respostas em outras fontes.",
+          "<b>Ser honesto</b> no trabalho escolar, seguindo o que a escola combinou."
+        ]
+      },
+      {
+        "kind": "note",
+        "text": "Boas perguntas: \"me explica de outro jeito\", \"me dá um exemplo do dia a dia\", \"onde eu posso conferir isso?\". Nunca digite dados pessoais. Se o seu filho conversa com a inteligência artificial sobre o que sente, aproxime-se: ela não substitui as pessoas."
+      }
+    ]
+  },
+  {
+    "id": "a5",
+    "theme": "verde",
+    "kicker": "Aula 5",
+    "title": "De quem assiste a quem cria",
+    "subtitle": "Criar exige ler, medir, errar, provar e ajustar, e muda o jeito de olhar para a tecnologia.",
+    "items": [
+      {
+        "kind": "compare",
+        "left": {
+          "title": "Quem só come",
+          "text": "Recebe o prato pronto.<br/>Na tela, só assiste e consome."
+        },
+        "right": {
+          "title": "Quem aprende a cozinhar",
+          "text": "Escolhe, mede, erra e ajusta.<br/>Na tela, desenha, programa um jogo, edita um vídeo."
+        }
+      },
+      {
+        "kind": "steps",
+        "title": "Um projeto de família em cinco passos",
+        "steps": [
+          "<b>Ideia:</b> algo que a família ama ou um problema para resolver.",
+          "<b>Plano:</b> dividir funções e quebrar em partes pequenas.",
+          "<b>Criar:</b> começar no papel e depois levar para a tela.",
+          "<b>Testar:</b> rir dos erros e consertar uma coisa de cada vez.",
+          "<b>Mostrar:</b> apresentar e anotar ideias para a próxima versão."
+        ]
+      },
+      {
+        "kind": "box",
+        "title": "O Caminho do Bolo da Vó",
+        "text": "A família planejou o jogo em missões no Pensa. A Ana desenhou os ingredientes no papel e levou o desenho para o Pinta com o Trazer foto. O Lucas montou os blocos no Estúdio para a personagem pegar cada ingrediente.",
+        "tone": "verde",
+        "icon": "controle"
+      },
+      {
+        "kind": "box",
+        "title": "O papel do adulto",
+        "text": "Pergunte em vez de fazer: \"O que dá para tentar?\". Elogie o esforço e a ideia, aguente o erro e não pegue o mouse da mão da criança.",
+        "tone": "amarelo",
+        "icon": "pessoa"
+      }
+    ]
+  },
+  {
+    "id": "a6",
+    "theme": "roxo",
+    "kicker": "Aula 6",
+    "title": "Adultos e avós: aprender além da escola",
+    "subtitle": "A escola termina, mas a aprendizagem não. O cérebro continua aprendendo em qualquer idade.",
+    "items": [
+      {
+        "kind": "quote",
+        "text": "Não sei, vamos descobrir juntos.",
+        "author": "Não saber não é vergonha. Mostra ao filho como se procura uma resposta."
+      },
+      {
+        "kind": "steps",
+        "title": "Ensinar sem tomar o celular da mão",
+        "steps": [
+          "Deixe a pessoa tocar na tela. Não faça por ela.",
+          "Um passo de cada vez, com paciência para repetir.",
+          "Anote os passos num papel, com letras grandes.",
+          "Comece pelo que ela quer fazer, não pelo que você acha importante.",
+          "Combine o sinal de alerta: \"se pedirem senha ou dinheiro por mensagem, me liga antes\"."
+        ]
+      },
+      {
+        "kind": "delivery",
+        "title": "Para fazer em casa: a troca de saberes",
+        "text": "Formem duplas de gerações diferentes. Uma pessoa ensina algo com tecnologia, a outra, algo sem tecnologia, com 20 minutos para cada uma. Registrem a troca com uma foto, um áudio ou um vídeo curto e mostrem para a família."
+      }
+    ]
+  },
+  {
+    "id": "a6-golpes",
+    "theme": "vermelho",
+    "kicker": "Aula 6 · Para colar perto do telefone",
+    "title": "Avós conectados e protegidos",
+    "subtitle": "A tecnologia é ponte e porta: dá autonomia e também abre caminho para golpes.",
+    "items": [
+      {
+        "kind": "box",
+        "title": "Se pedirem senha ou dinheiro por mensagem, me liga antes.",
+        "text": "Combine com quem você ama. É uma frase curta, fácil de lembrar e que desarma a maioria dos golpes.",
+        "tone": "vermelho",
+        "icon": "boia"
+      },
+      {
+        "kind": "steps",
+        "title": "Três sinais de golpe",
+        "steps": [
+          "<b>Pressa:</b> \"tem que ser agora!\"",
+          "<b>Segredo:</b> \"não conta para ninguém\".",
+          "<b>Pedido de dinheiro ou de senha.</b>"
+        ]
+      },
+      {
+        "kind": "pairs",
+        "pairs": [
+          [
+            "\"Oi, mãe, troquei de número. Me manda um Pix?\"",
+            "Ligue para o número antigo da pessoa antes de qualquer coisa."
+          ],
+          [
+            "\"Aqui é da central do banco, me passa o código.\"",
+            "O banco não liga pedindo senha, código ou transferência. Desligue e ligue para o número oficial."
+          ],
+          [
+            "Um pedido de emergência de um parente.",
+            "Pergunte a palavra secreta da família, que não aparece em nenhuma rede social."
+          ]
+        ]
+      },
+      {
+        "kind": "note",
+        "text": "Se o golpe acontecer, ninguém é culpado. Ligue para o banco pelo número oficial e registre a ocorrência."
+      }
+    ]
+  },
+  {
+    "id": "a7",
+    "theme": "azul",
+    "kicker": "Aula 7",
+    "title": "A casa que aprende junto",
+    "subtitle": "A internet é uma praça pública com memória: o que se pendura no mural pode ser visto, fotografado e guardado.",
+    "items": [
+      {
+        "kind": "steps",
+        "title": "Quatro cuidados com os dados",
+        "steps": [
+          "Não publicar endereço, escola ou rotina da família.",
+          "Usar frase-senha e verificação em duas etapas.",
+          "Pedir permissão antes de postar alguém, inclusive os filhos.",
+          "Preferir plataformas que respeitam os dados das crianças."
+        ]
+      },
+      {
+        "kind": "quote",
+        "text": "Eu diria isso olhando nos olhos da pessoa?",
+        "author": "O teste antes de escrever. Do outro lado da tela tem gente."
+      },
+      {
+        "kind": "steps",
+        "title": "Se acontecer alguma coisa ruim na internet",
+        "steps": [
+          "Não responder com raiva.",
+          "Guardar a prova: tirar um print da tela.",
+          "Bloquear e denunciar na própria plataforma.",
+          "Contar para um adulto, sem medo de castigo."
+        ]
+      },
+      {
+        "kind": "note",
+        "text": "A SaferNet Brasil tem um canal de ajuda para crianças, adolescentes e famílias. Em situações graves, procure a escola, o conselho tutelar ou a polícia."
+      }
+    ]
+  },
+  {
+    "id": "a7-acordo",
+    "theme": "azul",
+    "kicker": "Aula 7 · Para deixar num lugar visível",
+    "title": "O acordo digital da família",
+    "subtitle": "Feito por todos, vale também para os adultos e é revisado todo mês.",
+    "items": [
+      {
+        "kind": "pairs",
+        "pairs": [
+          ["Horários sem tela", "Refeições e a última hora antes de dormir. Vale para todos."],
+          ["Onde os aparelhos dormem", "Fora dos quartos, carregando na sala. Vale para todos."],
+          ["Fotos e postagens", "Pedir permissão antes de postar alguém. Vale para todos."],
+          [
+            "Problemas online",
+            "Contar para um adulto, sem medo de castigo. Vale para crianças e jovens."
+          ],
+          ["Tempo de criar", "Pelo menos um projeto criativo por semana. Vale para todos."],
+          [
+            "Revisão do acordo",
+            "Conversa mensal para ajustar o que não funcionou. Vale para todos."
+          ]
+        ]
+      },
+      {
+        "kind": "steps",
+        "title": "Escrevendo o nosso acordo",
+        "steps": [
+          "Reúnam a família e usem o modelo acima como rascunho.",
+          "Cada pessoa sugere um combinado e explica por quê.",
+          "Votem e escrevam a versão final com as palavras de vocês.",
+          "Todos assinam, e o acordo fica num lugar visível da casa."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a8",
+    "theme": "ambar",
+    "kicker": "Aula 8",
+    "title": "O plano de ação da família",
+    "subtitle": "As estrelas e os corações do mapa da Aula 1 viram metas: vou aprender, vou ensinar, quem me ajuda e até quando.",
+    "items": [
+      {
+        "kind": "pairs",
+        "pairs": [
+          [
+            "Ana, 9 anos",
+            "Aprende a fazer um desenho animado simples. Ensina a avó a desenhar no Pinta. Com o pai, até o fim do mês."
+          ],
+          [
+            "João, 42 anos",
+            "Aprende a usar inteligência artificial no trabalho. Ensina a conferir notícias. Com o Lucas, em 2 meses."
+          ],
+          [
+            "Dona Maria, 71 anos",
+            "Aprende a marcar consulta pelo celular. Ensina a receita de família, gravada em vídeo. Com a Ana, em 3 meses."
+          ],
+          [
+            "Lucas, 14 anos",
+            "Termina a versão dois do jogo do bolo. Ensina a verificar de onde veio uma imagem. Com a mãe, em 2 meses."
+          ]
+        ]
+      },
+      {
+        "kind": "delivery",
+        "title": "O plano da nossa família",
+        "text": "Para cada pessoa da casa, anotem: <b>vou aprender</b>, <b>vou ensinar</b>, <b>quem me ajuda</b> e <b>prazo</b>, de até três meses. Pequeno e possível vence grande e esquecido. Comemorem cada meta cumprida."
+      },
+      {
+        "kind": "quote",
+        "text": "Cada vez que um neto ensina a avó, que um pai diz \"vamos descobrir juntos\" ou que uma criança cria algo em vez de só assistir, a família está construindo o futuro.",
+        "author": "Júlio, pedagogo."
+      }
+    ]
+  }
+]
