@@ -264,3 +264,46 @@ test('navegar o quadro interno encerra a capacidade antes de outro jogo', async 
   await expect.poll(() => proof(page)).toMatchObject({ state: 'failed', leaves: 1, closed: 1 })
   await close(page)
 })
+
+test('casca antiga sem a versão do canal é recusada sem fallback', async ({ page }) => {
+  await page.route(`**${CLASSIC_SHELL_PATH}`, async (route) => {
+    const response = await route.fetch()
+    const original = await response.text()
+    const body = original.replace('multiplayer: { version: 1 }', 'legacy: true')
+    expect(body).not.toBe(original)
+    await route.fulfill({ response, body })
+  })
+  await start(page)
+  expect(await open(page, { shell: true })).toBe(false)
+  expect(await proof(page)).toMatchObject({ state: 'failed', inputs: 0, actions: 0, leaves: 0 })
+  await close(page)
+  expect(await proof(page)).toMatchObject({ state: 'closed', frames: 0 })
+})
+
+test('um irmão com nonce e sequência conhecidos não atravessa a casca', async ({ page }) => {
+  await start(page)
+  const waiting = open(page, { shell: true, wrongParent: true })
+  const child = page
+    .frameLocator('iframe[title="Casca da prévia"]')
+    .frameLocator('iframe[title="Jogo"]')
+  await expect(child.locator('body')).toHaveAttribute('data-hello', 'true')
+  await page.evaluate(() => window.__mp21Probe?.attack())
+  expect(await proof(page)).toMatchObject({ state: 'opening', inputs: 0, actions: 0, attacks: 1 })
+  await expect(child.locator('#stolen')).toHaveText('0')
+  await close(page)
+  expect(await waiting).toBe(false)
+})
+
+test('pela casca, o código não captura a porta com objetos globais ou eventos fabricados', async ({
+  page,
+}) => {
+  await start(page)
+  expect(await open(page, { shell: true, poisonGlobals: true, spoofEvents: true })).toBe(true)
+  const child = page
+    .frameLocator('iframe[title="Casca da prévia"]')
+    .frameLocator('iframe[title="Jogo"]')
+  await expect(child.locator('body')).toHaveAttribute('data-forwarded', 'true')
+  await expect(child.locator('#stolen')).toHaveText('0')
+  expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+  await close(page)
+})

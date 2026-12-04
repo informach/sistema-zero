@@ -155,10 +155,11 @@ function shellScript(parentOrigins: readonly string[]): string {
   };
   addEventListener('message', (event) => {
     if (event.source === parent) {
-      if (!allowed.has(event.origin) || (host !== null && event.origin !== host)) return;
+      if (!allowed.has(event.origin) || (host !== null && event.origin !== host)) { closePorts(event); return; }
       host = event.origin;
       const data = event.data;
       if (data && data.type === ${JSON.stringify(CLASSIC_SHELL_LOAD)} && typeof data.document === 'string') {
+        if ((event.ports || []).length) { closePorts(event); return; }
         const seq = typeof data.seq === 'number' && Number.isSafeInteger(data.seq) ? data.seq : null;
         const capability = attachment(data.multiplayer);
         if (data.multiplayer !== undefined && (!event.isTrusted || !capability || seq === null || !(seq >= 1) || (event.ports || []).length !== 0)) {
@@ -187,7 +188,7 @@ function shellScript(parentOrigins: readonly string[]): string {
       if (frame && frame.contentWindow) frame.contentWindow.postMessage(data, '*');
       return;
     }
-    if (!frame || host === null || event.source !== frame.contentWindow) return;
+    if (!frame || host === null || event.source !== frame.contentWindow) { closePorts(event); return; }
     const relayed = event.data;
     if (relayed && typeof relayed.type === 'string' && relayed.type.indexOf(prefix) === 0) {
       if (!event.isTrusted || event.origin !== 'null' || !multiplayer || event.ports.length) { closePorts(event); return; }

@@ -247,7 +247,7 @@ window.__mp21Probe = {
       }
       window.addEventListener('message', receive)
     })
-    attacker.srcdoc = `<script>parent.postMessage(${json({ type: 'sz:multiplayer:ready', version: 1, nonce: source })},'*');parent.postMessage('probe:attacked','*')</script>`
+    attacker.srcdoc = `<script>parent.postMessage(${json({ type: 'sz:multiplayer:ready', version: 1, nonce: source })},'*');parent.postMessage(${json({ type: 'sz-shell:multiplayer', seq: shellSequence, message: { type: 'sz:multiplayer:ready', version: 1, nonce: source } })},'*');parent.postMessage('probe:attacked','*')</script>`
     container.append(attacker)
     await completed
     attacker.remove()
