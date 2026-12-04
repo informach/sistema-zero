@@ -28,31 +28,31 @@ registrados e conferidos antes da integração final.
 
 | ID da proposta | Regra principal | Página | Revisão |
 | --- | --- | --- | --- |
-| D01 | Duas portas, mesmo produto; interesses sem diagnóstico obrigatório | 9–13, 61 | Em revisão |
-| D02 | Cursos diretos e trilhas por referência; progresso pessoal | 23–24, 33–34 | Em revisão |
-| D03 | Dois adultos e duas crianças, até três extras | 14–18, 48 | Em revisão |
-| D04 | Preços canônicos e mesmos direitos nas duas portas | 45–48 | Em revisão |
-| D05 | Catálogo digital completo e novidades na vigência | 16–19, 34–39 | Em revisão |
-| D06 | Oficinas e serviços por vaga separados | 17–18, 46 | Em revisão |
-| D07 | Avulsos preservados e compra redundante bloqueada | 19, 42–45 | Em revisão |
-| D08 | Bibliotecas: construção significativa, níveis, variantes e mediação | 35–39 | Em revisão |
-| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | Em revisão |
-| D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Em revisão |
-| D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | Achados em confirmação |
-| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | Achados em confirmação |
-| D13 | Apps separados; Jornada e motores comuns; direitos individuais | 6–8, 65–66 | Em revisão; Jornada parcial |
-| D14 | Login adulto e aparelho infantil; entrega segura entre os apps | 16, 63, 65 | Em revisão |
-| D15 | Família sucede comunidade adulta e área parental sem perda | 19–21, 62–63 | Em revisão |
+| D01 | Duas portas, mesmo produto; interesses sem diagnóstico obrigatório | 9–13, 61 | Portas e contrato comercial conferidos; abertura pública ainda exige aceite final |
+| D02 | Cursos diretos e trilhas por referência; progresso pessoal | 23–24, 33–34 | Retomada/estados corrigidos; migração dos cursos parentais/Jornada ainda parcial |
+| D03 | Dois adultos e duas crianças, até três extras | 14–18, 48 | Contratos e entregas conferidos; calendário de extras corrigido na FAM-25 |
+| D04 | Preços canônicos e mesmos direitos nas duas portas | 45–48 | Preços canônicos/cotação/proporcionalidade qualificados; sem preço duplicado nas portas |
+| D05 | Catálogo digital completo e novidades na vigência | 16–19, 34–39 | Catálogo digital coberto pelo contrato; percursos/conteúdo vendável ainda exigem qualificação |
+| D06 | Oficinas e serviços por vaga separados | 17–18, 46 | Separação comercial preservada; oficinas completas não recebem aceite nesta revisão |
+| D07 | Avulsos preservados e compra redundante bloqueada | 19, 42–45 | Avulso preservado; duplicidade e crédito corrigidos, migração produtiva ainda pendente |
+| D08 | Bibliotecas: construção significativa, níveis, variantes e mediação | 35–39 | Player/editorial parciais; fontes e segurança corrigidas, variantes não suportadas sem aceite |
+| D09 | Descoberta Kids/Atividades e Família/Aprender/Bibliotecas | 36–39 | FAM-18 em qualificação; experiência parental de guias/demonstração ainda incompleta |
+| D10 | Dois responsáveis confirmados, mesma gestão e restrições por criança | 14–16, 60–61 | Autoridade atual e guardas qualificadas; gestão financeira pelo segundo adulto ainda parcial |
+| D11 | Nome privado e apelido público, incluindo moderação | 15–16, 31–32, 61 | FAM-01/02 corrigidas; nomes privados e moderação qualificados |
+| D12 | Mural adulto e familiar por referência, sem rascunhos expostos | 31–32 | FAM-05 corrigida; fonte Auth/Hub reais e recusa de prazo qualificados |
+| D13 | Apps separados; Jornada e motores comuns; direitos individuais | 6–8, 65–66 | Separação preservada; Jornada compartilhada parcial e Escola sem aceite |
+| D14 | Login adulto e aparelho infantil; entrega segura entre os apps | 16, 63, 65 | Entrega de aparelho servidor/UI13/49; Auth/Study continuam autoridade |
+| D15 | Família sucede comunidade adulta e área parental sem perda | 19–21, 62–63 | Renomeação/ponte preservadas; migração/corte produtivos dos avulsos ainda sem aceite |
 | D16 | Domínio, recuperação, arquivos e redirecionamentos seguros | 62–63 | Qualificação operacional pendente |
-| D17 | Dúvidas privadas sem promessa individual; suporte e proteção próprios | 24, 39–40 | Em revisão |
-| D18 | Capacidade factual, horas, filas, cobertura e reforço | 54–56, 67 | Em revisão |
-| D19 | Autoria, revisão e continuidade da equipe | 54–56 | Técnica em revisão; acordos humanos fora do código |
-| D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Achados em confirmação |
-| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Em revisão |
-| D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | Achados em confirmação |
+| D17 | Dúvidas privadas sem promessa individual; suporte e proteção próprios | 24, 39–40 | Revisão Admin e caminhos atuais preservados; responsáveis nominais e operação pendentes |
+| D18 | Capacidade factual, horas, filas, cobertura e reforço | 54–56, 67 | Revisão Admin referenciada; capacidade observada não equivale a aceite da equipe |
+| D19 | Autoria, revisão e continuidade da equipe | 54–56 | Autoria e revisão conferidas no Admin; acordos de equipe/conteúdo fora do aceite de código |
+| D20 | Crédito único, primeira base, titular, bônus e reversões | 43–46, 60 | Correções FAM-11/12/13/15/16/19/21/22/25 qualificadas; recorrência zero parcial |
+| D21 | Anual com novo aceite; carência, pausa e devolução por componente | 20, 44, 47–48 | Anual/avisos/âncora corrigidos; retorno FAM-24 aberto e devolução por componente parcial |
+| D22 | Continuidade 30/90 por fonte; segurança e retenção próprias | 38, 47, 61–63 | FAM-03/04/17 corrigidas; início atômico e30/90 por fonte qualificados |
 | D23 | Sem produto clínico/instituições; Escola em etapa própria | 6, 58–60, 65 | Escola não iniciada |
-| D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Em revisão |
-| D25 | Bolsas próprias preservadas como expansão, sem simular cobrança | 17, 70 | Em revisão da integração |
+| D24 | Avulsos reais preservados; testes fora de receita/retencão/bônus | 19–20, 63 | Avulsos e filtros conferidos na revisão Admin; migração real ainda não executada |
+| D25 | Bolsas próprias preservadas como expansão, sem simular cobrança | 17, 70 | Bolsa independente preservada; não convertida em compra, débito ou bônus |
 | D26 | Abertura depende de evidências, sem eficácia ou receita presumidas | 64–71 | Sem aceite de abertura |
 
 ## Método de correção e validação
@@ -77,3 +77,8 @@ e autorização do titular do outro adulto; merge `ab0288852`. Migrations Funnel
 CI do snapshot096: nove jobs SQL e cinco de tipos verdes; CI global encontrou um teste antigo
 de identidade pública que ainda esperava o nome privado. Ajustado para o contrato de apelido
 (sem fonte Auth, `nickname: null`), com regressão própria verde. Deploy não foi aprovado por esse run.
+
+A matriz descreve o trecho efetivamente recebido e seus limites; não é aceite integral da oferta.
+Abertura da comunidade exige aceite das regras na primeira participação (FAM-26). Conteúdo
+vendável, integrações de fornecedores, dispositivos físicos, domínio e revisões humanas mantêm
+gates próprios. Os achados corrigidos e os ainda abertos estão no relatório adjacente.

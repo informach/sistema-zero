@@ -23,14 +23,15 @@ declarados defeitos corrigidos. Não contar testes propostos como executados.
 | FAM-15 | P1 | Crédito de curso volta a ser utilizável por tempo ou recusa recuperável | Corrigido; provas de serviço e PostgreSQL real verdes |
 | FAM-16 | P2 | Arquivamento de reserva de crédito perde recibo de operação/claim antigo | Corrigido; replay histórico, CAS/outbox e rollout com writer antigo qualificados |
 | FAM-17 | P1 | Recibo de início para continuidade é best-effort após a tentativa | Corrigido; recibo atômico e fonte digital_catalog real qualificados |
-| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | Confirmado na fonte; reprodução e paginação em desenho |
+| FAM-18 | P2 | Lista infantil corta bibliotecas em 24 antes de conferir cobertura | RED real confirmado; paginação de todos os consumidores em qualificação |
 | FAM-19 | P2 | Evento de retorno entregue primeiro gera bônus indevido | Corrigido; histórico factual do Payments independe da chegada dos eventos |
 | FAM-20 | P2 | Falhas no prefixo de avisos anuais bloqueiam os demais | Corrigido; fila/leases/ACK e restart qualificados em PostgreSQL |
-
 | FAM-21 | P1 | Consentimento revogado atravessa aceite financeiro | Corrigido; witness, fila e relógio efetivo qualificados em SQL |
 | FAM-22 | P1 | Guard da primeira mensalidade não reconfere situação financeira da fonte | Corrigido; PAID e ausência de estorno exigidos em cada rechecagem |
 | FAM-23 | P2 | Retry da pausa move a âncora e adia o lembrete | Corrigido; âncora persistida preservada, inclusive ao trocar 30/60 |
-| FAM-24 | P2 | Extra ativa pode ser confundida com retorno da assinatura principal | RED confirmado; consulta factual do retorno em correção |
+| FAM-24 | P2 | Recorrência avulsa pode ser confundida com retorno da base familiar | RED confirmado; consulta factual do retorno em correção |
+| FAM-25 | P1 | Financiamento misto desalinha o calendário da base e das extras | Corrigido; grupo comum, conciliação e operação já aceita qualificados |
+| FAM-26 | P2 | Primeira participação na comunidade não registra aceite das regras | Em conferência de fonte e desenho; abertura continua bloqueada |
 
 ## FAM-00 — readiness do Auth
 
@@ -339,10 +340,45 @@ RED real→GREEN SQL5/26; unitários da pausa e HTTP do roster19/76. As duas ass
 `.rejects` da prova PG foram trocadas por await/resultado explícito: Bun1.3.11 travava nelas,
 escondendo a prova de posse/token. Não foi relaxado timeout, CHECK ou regra da plataforma.
 
-## FAM-24 — retorno familiar factual, sem confundir extra
+## FAM-24 — retorno familiar factual, sem confundir recorrências avulsas
 
-RED dirigido confirmou que a origem genérica do pedido fazia extra parecer base e outra
-assinatura ativa parecer retorno. A correção em preparação distingue a base, usa familyId
+RED de produtor confirmou uma biblioteca recorrente, sem base familiar, oferecida como
+pausável. O RED dirigido do domínio também confirmou assinatura não-base suprimindo o lembrete.
+Extra coterminal isolada hoje é cobrança única: não atribuir a ela o trigger do produtor. A correção em preparação distingue a base, usa familyId
 factual e consulta pedidos/financiamentos/períodos atuais, inclusive anual à vista e crédito
 integral, sem transformar bolsa em compra ou criar PAID fictício. Lista truncada por email não
 prova ausência; versão antiga, estorno incerto ou fonte indisponível devem adiar o lembrete.
+
+
+## FAM-25 — um calendário para base e extras do mesmo pedido
+
+A entrega remota cf6ebea4c (primeiro mês por crédito integral) foi preservada no merge dd91a44f4.
+Novo RED SQL: a base usava a data do crédito aplicado, a extra usava a do pagamento e os términos
+não coincidiam. O planejador passa a usar o financiamento completo do grupo base+extras da mesma
+compra/duração. Bibliotecas e oficinas não entram; ciclos, renovação agendada e coterminalidade
+existente mantêm seus caminhos. Valores, paidAt, fundings e snapshot permanecem factuais.
+
+Se já houver qualquer operação — inclusive pendente, pois um ACK pode ter se perdido —, seu
+período não é movido. Divergência retém somente a entrega ainda faltante para revisão. Não
+recria direito já entregue. Correção578f01bec, revisão independente sem bloqueador;82 testes/
+603 verificações PG e13/70 de regras, sem falhas. Members é dublê nessa composição; o caso
+purchase_component dele pode aceitar vigência desalinhada, por isso não foi alegada uma
+recusa inexistente na fronteira real. A correção nasce no dono do planejamento.
+
+Limite da entrega do mês zero: o período de um mês sem cartão/recorrência não é uma assinatura
+automática. O PDF exige regularização se não houver meio válido e aceite; o caminho com mandato
+válido e renovação automática após o mês zero continua pendente. Não anunciar esse caminho
+como entregue apenas pela ativação sem cobrança. Não houve pagamento fictício ou bônus.
+
+## Evidências adicionais e CI
+
+Contratos comerciais dirigidos (preço, proporcionalidade, benefícios, cotação, anual e pausa):
+73 testes/360 verificações; complemento do mês zero81/305. Entrega de aparelho:13/49, com
+servidor/UI sobre dependências declaradas, sem novo achado confirmado; revogação real continua
+obrigatória antes do redirecionamento. CI dd91: SQL9/9 verde, quatro grupos de tipos verdes;
+Financeiro apontou só email opcional numa fixture de aviso, corrigida emd6b622c21 e PGfocal1/6.
+
+CI1c77 já tinha ci/typecheck-0/typecheck-3 reprovados por fixtures antigas corrigidas. Foi
+cancelada apenas essa execução comprovadamente reprovada para liberar o SHA corrigido; nenhuma
+onda saudável de deploy foi interrompida. d6b622c21 está na staging remota com CI próprio em curso.
+Auth em execução ainda é o deployment anterior: não confundir push com rollout aprovado.

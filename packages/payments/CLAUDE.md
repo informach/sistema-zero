@@ -1,3 +1,5 @@
+# CLAUDE.md — @sistemazero/payments
+
 ## Revisão Família — crédito e pausa (04/12/2026)
 
 - Payments0040/0041 projetam apenas chaves imutáveis de claim/operação→pagamento, na MESMA TX
@@ -11,8 +13,6 @@
   Campo ausente/legado ou histórico truncado não é prova de primeira assinatura.
 - Retry da pausa mantém `pausedFrom` original; trocar30/60 usa a mesma âncora. A revisão do
   retorno factual (FAM-24) ainda está em integração; não assumir que email+assinatura extra é base.
-
-# CLAUDE.md — @sistemazero/payments
 
 ## Crédito do curso avulso: reserva no pagamento do curso (proposta Família, 04/12/2026)
 

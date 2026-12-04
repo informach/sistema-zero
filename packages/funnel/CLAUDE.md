@@ -1,3 +1,5 @@
+# CLAUDE.md — `@sistemazero/funnel`
+
 ## Revisão Família — fronteiras comerciais (04/12/2026)
 
 - `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
@@ -9,8 +11,6 @@
   Messaging idempotente pela chave existente. Não marcar envio em falta de contato/erro.
 - O anual à vista leva `familyBasis` pelos12 meses; renovação explícita não recebe bônus.
   O consumidor confere histórico factual do Payments, independente da ordem dos webhooks.
-
-# CLAUDE.md — `@sistemazero/funnel`
 
 ## Crédito do curso avulso no pedido familiar (proposta Família, 04/12/2026)
 
