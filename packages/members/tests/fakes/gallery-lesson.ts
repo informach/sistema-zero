@@ -20,7 +20,12 @@ export function galleryLesson(
 ) {
   const env = buildApp(options),
     course = seedSampleCourse(env.courses, 'galeria', 'published', 'kids')
-  const owner = { userId: randomUUID(), accountId: randomUUID(), privileged: false },
+  const owner = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+      privileged: false,
+    },
     sibling = randomUUID()
   const deliveryActor = {
     kind: 'learner_profile' as const,

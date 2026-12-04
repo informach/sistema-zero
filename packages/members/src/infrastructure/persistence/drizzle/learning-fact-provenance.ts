@@ -35,10 +35,10 @@ export async function assertLearningFactProvenance(
   ] as const
   const checks = candidates.map(
     (table) =>
-      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${inArray(table.lessonId, [...lessonIds])} and ${table.accountId} is distinct from ${owner.accountId}::uuid`,
+      sql`select 1 from ${table} where ${eq(table.userId, owner.userId)} and ${eq(table.subjectKind, owner.subjectKind)} and ${inArray(table.lessonId, [...lessonIds])} and ${table.accountId} is distinct from ${owner.accountId}::uuid`,
   )
   checks.push(
-    sql`select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${inArray(studioLessonBaselines.lessonId, [...lessonIds])} and ${studioLessonBindings.accountId} is distinct from ${owner.accountId}::uuid`,
+    sql`select 1 from ${studioLessonBindings} inner join ${studioLessonBaselines} on ${studioLessonBaselines.id}=${studioLessonBindings.baselineId} where ${eq(studioLessonBindings.userId, owner.userId)} and ${eq(studioLessonBindings.subjectKind, owner.subjectKind)} and ${inArray(studioLessonBaselines.lessonId, [...lessonIds])} and ${studioLessonBindings.accountId} is distinct from ${owner.accountId}::uuid`,
   )
   await beforeSql()
   const [row] = await tx.execute<{ invalid: boolean }>(

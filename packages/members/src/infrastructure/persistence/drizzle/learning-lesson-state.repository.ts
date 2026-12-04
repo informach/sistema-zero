@@ -36,8 +36,8 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
 
   async read(context: LearningStorageContext, lessonId: string): Promise<LearningLessonState> {
     return withLearningLessonRead(this.db, context, lessonId, this.clock, async (tx, owner) => ({
-      completedAt: await readLessonCompletion(tx, owner.userId, lessonId),
-      positionSeconds: await readLessonVideoPosition(tx, owner.userId, lessonId),
+      completedAt: await readLessonCompletion(tx, owner, lessonId),
+      positionSeconds: await readLessonVideoPosition(tx, owner, lessonId),
     }))
   }
 
@@ -55,13 +55,7 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
         this.clock,
         async (tx, owner, at, course, identity) => {
           await assertLearningLessonPublication(tx, lessonId, course, expected)
-          const firstCompletion = await recordLessonCompletion(
-              tx,
-              owner.userId,
-              lessonId,
-              course.id,
-              at,
-            ),
+          const firstCompletion = await recordLessonCompletion(tx, owner, lessonId, course.id, at),
             progress = await readQualifiedLearningCourseProgress(tx, identity, course.id),
             [lesson] = await tx
               .select({ moduleId: lessons.moduleId })
@@ -116,7 +110,7 @@ export class DrizzleLearningLessonStateRepository implements LearningLessonState
         this.clock,
         async (tx, owner, at, course) => {
           await assertLearningLessonPublication(tx, lessonId, course, expected)
-          await saveLessonVideoPosition(tx, owner.userId, lessonId, course.id, positionSeconds, at)
+          await saveLessonVideoPosition(tx, owner, lessonId, course.id, positionSeconds, at)
           return at
         },
       ),

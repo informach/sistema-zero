@@ -38,8 +38,8 @@ describe.skipIf(!target)('Maestria: real persistence and concurrent review', () 
       values(${courseId},${`mastery-${courseId}`},'Jogo','published','adult','iniciante','2d',now(),now())`
     await connection.sql`insert into members.modules(id,course_id,title,created_at,updated_at) values(${moduleId},${courseId},'Módulo',now(),now())`
     await connection.sql`insert into members.lessons(id,module_id,course_id,slug,title,created_at,updated_at) values(${lessonId},${moduleId},${courseId},'projeto','Meu projeto',now(),now())`
-    await connection.sql`insert into members.lesson_evidence(id,user_id,account_id,lesson_id,kind,revision,payload,created_at)
-      values(${evidenceId},${userId},${userId},${lessonId},'studio','v1','{"project":{"name":"Original"}}',now())`
+    await connection.sql`insert into members.lesson_evidence(id,user_id,account_id,lesson_id,kind,revision,payload,created_at, subject_kind)
+      values(${evidenceId},${userId},${userId},${lessonId},'studio','v1','{"project":{"name":"Original"}}',now(), 'adult_account')`
   }, 60000)
   afterAll(async () => {
     if (!connection) return

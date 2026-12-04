@@ -29,6 +29,7 @@ export class DrizzleGalleryCopyRepository implements GalleryCopyRepository {
         and(
           eq(galleryCopyAttempts.generation, attempt.generation),
           eq(galleryCopyAttempts.accountId, attempt.accountId),
+          eq(galleryCopyAttempts.subjectKind, attempt.subjectKind),
           eq(galleryCopyAttempts.userId, attempt.userId),
           eq(galleryCopyAttempts.blockId, attempt.blockId),
           isNull(galleryCopyAttempts.retiredAt),

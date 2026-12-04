@@ -76,11 +76,13 @@ export class LearnerGalleryDeliveryService {
           ? {
               userId: scope.context.accountId,
               accountId: scope.context.accountId,
+              subjectKind: 'adult_account' as const,
               privileged: false,
             }
           : {
               userId: scope.context.scope.identity.profileId,
               accountId: scope.context.scope.identity.creatorAccountSnapshotId,
+              subjectKind: 'learner_profile' as const,
               privileged: false,
             },
       currentKind = pinta

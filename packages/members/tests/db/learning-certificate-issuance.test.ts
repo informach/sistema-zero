@@ -128,6 +128,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: emissão qualificada e atômic
     await f.db.insert(lessonCompletions).values({
       id: randomUUID(),
       userId: f.accountId,
+      subjectKind: 'adult_account',
       courseId: f.courseId,
       lessonId: f.firstId,
       completedAt: clock(),
@@ -207,6 +208,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: emissão qualificada e atômic
     await f.db.insert(lessonCompletions).values({
       id: randomUUID(),
       userId: f.accountId,
+      subjectKind: 'adult_account',
       courseId: f.courseId,
       lessonId: f.firstId,
       completedAt: clock(),
@@ -237,6 +239,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: emissão qualificada e atômic
     await f.db.insert(lessonCompletions).values({
       id: randomUUID(),
       userId: f.accountId,
+      subjectKind: 'adult_account',
       courseId: f.courseId,
       lessonId: f.firstId,
       completedAt: clock(),
@@ -309,6 +312,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: emissão qualificada e atômic
     await f.db.insert(lessonCompletions).values({
       id: randomUUID(),
       userId: f.accountId,
+      subjectKind: 'adult_account',
       courseId: f.courseId,
       lessonId: f.firstId,
       completedAt: clock(),
@@ -413,6 +417,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02: emissão qualificada e atômic
     await f.db.insert(lessonCompletions).values({
       id: randomUUID(),
       userId: f.accountId,
+      subjectKind: 'learner_profile',
       courseId: f.courseId,
       lessonId: f.firstId,
       completedAt: clock(),

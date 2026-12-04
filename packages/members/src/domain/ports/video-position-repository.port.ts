@@ -1,3 +1,4 @@
+import type { LessonFactKind } from '../learning/legacy-lesson-fact-kind'
 import type { RecentLessonActivity } from './progress-repository.port'
 
 /**
@@ -12,9 +13,15 @@ export interface VideoPositionRepository {
     courseId: string,
     positionSeconds: number,
     now: Date,
+    /** Dono qualificado (Jornada única). */
+    subjectKind: LessonFactKind,
   ): Promise<void>
   /** Posição salva da aula (ou `null` se o aluno nunca tocou o vídeo). */
-  findPosition(userId: string, lessonId: string): Promise<number | null>
+  findPosition(
+    userId: string,
+    lessonId: string,
+    subjectKind: LessonFactKind,
+  ): Promise<number | null>
   /** Última aula acessada no curso (maior `updatedAt`) — ou `null`. */
   lastAccessedLessonId(userId: string, courseId: string): Promise<string | null>
   /** Última aula acessada por curso, em lote (evita N+1 em listagens). courseId → lessonId. */

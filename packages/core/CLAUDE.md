@@ -4,6 +4,14 @@
 
 `multiplayer/publication-binding-v2.ts` usa o `LearningSubjectSchema` canônico e preserva o vínculo histórico sem conversão. Recibo integral correlaciona autor, prova Hub e revisão/owner/hashes do artefato; `readStoredPublicationBindingV2` confere SHA-256 do corpo canônico capturado antes do await. Integridade não comprova autoridade atual. Eventos v1/v2 explícitos; nenhuma emissão operacional v2, licença ou ativação escolar. A origem e a persistência nativas foram preparadas em 04/12; consumidores e corte operacional continuam pendentes. Provas em `docs/qa/multiplayer/MP-09-10-autoria-v2-contratos.md` e `MP-09-10-ledger-nativo-20261204.md`.
 
+## Mural "Da minha família" (proposta Família 1.8, 04/12/2026)
+
+`family-membership/family-showcase.ts` (exportado por `@sistemazero/core/family-membership`):
+`FamilyShowcaseRosterRequestSchema` (Hub → Auth), `FamilyShowcaseRosterSchema`
+(`{viewerId, adults, children}`, tetos `FAMILY_SHOWCASE_ROSTER_*`), `FamilyShowcaseItemSchema` e
+`FamilyShowcaseViewSchema` (até `FAMILY_SHOWCASE_LIMIT` 48; `authorKind` adult|child,
+`displayName` público, `isViewer`). Todos estritos: campo a mais é recusado.
+
 ## Pertença adulta à família (04/12/2026)
 
 `family-membership/index.ts` (`@sistemazero/core/family-membership`): capacidade de 2 adultos,

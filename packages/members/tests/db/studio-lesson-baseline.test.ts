@@ -248,7 +248,11 @@ describe.skipIf(!target)('Studio lesson bindings — real migrations and Postgre
     await connection.db
       .insert(lessonBlocks)
       .values({ id: blockId, lessonId, kind: 'studio', content })
-    const owner = { userId: randomUUID(), accountId: randomUUID() }
+    const owner = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+    }
     const original = studioLessonBaseline({ blockId, lessonId, courseId, configuration: content })
     const next = studioLessonBaseline({
       blockId,
@@ -542,7 +546,11 @@ describe.skipIf(!target)('Studio lesson bindings — real migrations and Postgre
     const { owner, original, blockId } = await fixture()
     const bindings = new DrizzleStudioLessonBindingRepository(connection.db)
     const sibling = { ...owner, userId: randomUUID() }
-    const other = { userId: randomUUID(), accountId: randomUUID() }
+    const other = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+    }
     for (const learner of [owner, sibling, other]) await bindings.bindRecorded(learner, original)
     const purge = new DrizzleUserDataPurgeRepository(connection.db)
     const request = {
@@ -618,7 +626,11 @@ describe.skipIf(!target)('Studio lesson bindings — real migrations and Postgre
       configuration: { ...content, chain: 'game' },
     })
     await bindings.bindRecorded(owner, originalChain)
-    const independentOwner = { userId: randomUUID(), accountId: randomUUID() }
+    const independentOwner = {
+      userId: randomUUID(),
+      accountId: randomUUID(),
+      subjectKind: 'learner_profile' as const,
+    }
     await bindings.bindRecorded(independentOwner, original)
     const nextLesson = randomUUID()
     await connection.db.insert(lessons).values({

@@ -13,7 +13,7 @@ import type { PgClient } from './db'
  *
  * Cada item é uma entrega que a equipe RECUPEROU de outra fonte (linha morta do Postgres, snapshot
  * do Mural, entrega sobrevivente da mesma cadeia). A operação é deliberadamente conservadora:
- * - **nunca sobrescreve** uma linha viva (`ON CONFLICT (user_id, block_id) DO NOTHING`): se a
+ * - **nunca sobrescreve** uma linha viva (`ON CONFLICT (subject_kind, user_id, block_id) DO NOTHING`): se a
  *   criança reenviou entretanto, a versão dela vence;
  * - só grava em bloco `studio`/`pinta`/`molda` existente e valida o payload conforme o bloco
  *   (`files` no Estúdio; asset completo no Pinta; no Molda, o leitor estrito, o `maxTriangles`
@@ -181,9 +181,13 @@ export async function restoreStudioSubmissions(
 
       const [row] = (await tx`
         insert into members.studio_submissions
-          (id, user_id, account_id, block_id, lesson_id, course_id, project, submitted_at, passed_at, message)
+          (id, user_id, subject_kind, account_id, block_id, lesson_id, course_id, project, submitted_at, passed_at, message)
         values
-          (${opts.newId()}, ${item.userId}, ${accountId}, ${item.blockId}, ${block.lesson_id}, ${block.course_id},
+          (${opts.newId()}, ${item.userId},
+           -- Jornada única: restauração é caminho antigo; o dono é o do público do curso.
+           (select case when c.audience = 'kids' and c.learner = 'child' then 'learner_profile'
+              else 'adult_account' end from members.courses c where c.id = ${block.course_id}),
+           ${accountId}, ${item.blockId}, ${block.lesson_id}, ${block.course_id},
            ${JSON.stringify(projectToInsert)}::jsonb, ${submittedAt.toISOString()}::timestamptz,
            ${passedAt ? passedAt.toISOString() : null}::timestamptz, ${message})
         on conflict (user_id, block_id) do nothing
