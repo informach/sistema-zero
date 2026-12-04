@@ -24,7 +24,7 @@ feito na worktree `D:/sz-admin-20261203`.
 | 0 | Preparação, registro na coordenação | docs | publicado (c815541df) |
 | 1 | Menu de 21 itens, público como filtro, abas que juntam telas | admin | publicado |
 | 2 | Filas da equipe: dono, substituto, prazo, ausências, "Passar para" | helpdesk, core, gateway | publicado |
-| 3 | Configuração › Equipe e filas | admin | pendente |
+| 3 | Configuração › Equipe e filas | admin | publicado |
 | 4 | Caixa única | admin, members (leitura) | pendente |
 | 5 | Hoje | admin | pendente |
 | 6 | Leituras da família para a equipe | auth, members, payments, gateway | pendente |
@@ -151,3 +151,32 @@ Provas na máquina:
 - gateway `team-operations-routes-config`, `role-lists` e `route-registry`.
 
 O teste do banco real (`drizzle-team.repository.test.ts`) fica com o CI.
+
+### Lote 3: Configuração › Equipe e filas
+
+O que entrou:
+- tela `/admin/equipe` com três blocos:
+  - filas da Caixa: dono, substituto e prazo;
+  - ausências, com quem cobre;
+  - cadastro da equipe, com as horas planejadas e de reserva e a capacidade somada;
+- BFF `/api/team/*`, que remonta cada resposta pelo contrato do core;
+- `/api/team/candidates`, que lê as contas ativas da equipe no Auth página por página, sem lista
+  pela metade;
+- item "Equipe e filas" no menu, aberto à equipe em só leitura. Os botões ficam apagados, e cada
+  pessoa registra a própria ausência.
+
+Revisão (`code-review` high): 3 achados importantes e 5 menores, todos corrigidos.
+- Mudar só o prazo não apaga mais o dono e o substituto. As opções mantêm quem já está na fila,
+  e "Mudar" espera o cadastro carregar.
+- Dono e substituto, ou quem sai e quem cobre, não ficam com a mesma pessoa escondida.
+- "Adicionar pessoa" só abre com o cadastro carregado.
+- A lista de contas é lida página por página.
+- Os botões de quem só lê ficam apagados.
+- Os números são conferidos em português, na tela e no core.
+- O nome sugerido não vira e-mail.
+- A ausência não pode começar nem terminar no passado.
+
+Provas na máquina:
+- `team-bff` 8/8, `equipe-client` 9/9, `nav` 18/18;
+- core 17/17;
+- Helpdesk `team` 15/15.

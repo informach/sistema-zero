@@ -60,7 +60,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
         'Jogo',
       ],
       ['Vendas', 'Ofertas e preços', 'Origem das vendas', 'Custos de uso'],
-      ['Políticas', 'Auditoria', 'Transição'],
+      ['Equipe e filas', 'Políticas', 'Auditoria', 'Transição'],
     ])
   })
 
@@ -101,6 +101,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/verificacao-de-idade', '/admin/autorizacoes'],
       ['/admin/responsabilidade-inicial', '/admin/autorizacoes'],
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
+      ['/admin/equipe', '/admin/equipe'],
     ]
     for (const [path, owner] of casos) expect([path, activeHref(path)]).toEqual([path, owner])
     // Prefixo por SEGMENTO: /admin/membrosxyz não casa /admin/membros.
@@ -149,6 +150,8 @@ describe('nav — papéis', () => {
     expect(staff).not.toContain('Auditoria')
     expect(staff).toContain('Origem das vendas')
     expect(staff).toContain('Transição')
+    // A equipe vê Equipe e filas (e registra a própria ausência); o resto é da administração.
+    expect(staff).toContain('Equipe e filas')
     const admin = visibleGroups('admin').flatMap((g) => g.items.map((i) => i.label))
     expect(admin).toContain('Políticas')
     expect(admin).toContain('Auditoria')

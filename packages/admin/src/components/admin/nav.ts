@@ -17,6 +17,7 @@ import {
   Sparkles,
   Sun,
   Users,
+  UsersRound,
 } from 'lucide-react'
 import type { Platform } from '@/lib/platform'
 
@@ -177,6 +178,9 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'configuracao',
     label: 'Configuração',
     items: [
+      // Dono, substituto e prazo de cada fila, ausências e horas planejadas. A equipe vê e
+      // registra a própria ausência; o resto é da administração (o Helpdesk confere).
+      { label: 'Equipe e filas', href: '/admin/equipe', icon: UsersRound },
       {
         label: 'Políticas',
         href: '/admin/autorizacoes',

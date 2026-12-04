@@ -45,6 +45,13 @@ export const ADMIN_ONLY_TEAM_QUEUES: readonly TeamQueueKey[] = ['protegidos']
 
 export const MAX_TEAM_QUEUE_DEADLINE_HOURS = 24 * 30
 
+/** Prazo da fila: inteiro de 1 hora a 30 dias, com o aviso em português. */
+const deadlineHours = z
+  .number({ message: 'O prazo precisa ser um número inteiro de horas.' })
+  .int('O prazo precisa ser um número inteiro de horas.')
+  .min(1, 'O prazo vai de 1 hora a 30 dias (720 horas).')
+  .max(MAX_TEAM_QUEUE_DEADLINE_HOURS, 'O prazo vai de 1 hora a 30 dias (720 horas).')
+
 const uuid = z.string().uuid()
 const personName = z.string().trim().min(1).max(120)
 
@@ -56,6 +63,13 @@ export function isRealDayKey(value: string): boolean {
 }
 
 const dayKey = z.string().refine(isRealDayKey, 'Use uma data que existe, no formato AAAA-MM-DD')
+
+/** Horas por semana de uma pessoa: inteiro de 0 a 60, com o aviso em português. */
+const weeklyHours = z
+  .number({ message: 'As horas precisam ser um número inteiro de 0 a 60.' })
+  .int('As horas precisam ser um número inteiro de 0 a 60.')
+  .min(0, 'As horas vão de 0 a 60.')
+  .max(60, 'As horas vão de 0 a 60.')
 
 export const teamQueueKeySchema = z.enum(TEAM_QUEUE_KEYS)
 
@@ -73,8 +87,8 @@ export const teamMemberViewSchema = z
     userId: uuid,
     name: personName,
     active: z.boolean(),
-    plannedHours: z.number().int().min(0).max(60),
-    reserveHours: z.number().int().min(0).max(60),
+    plannedHours: weeklyHours,
+    reserveHours: weeklyHours,
     updatedBy: teamPersonSchema,
     updatedAt: z.string().datetime(),
   })
@@ -85,8 +99,8 @@ export const teamMemberUpsertSchema = z
   .object({
     name: personName,
     active: z.boolean(),
-    plannedHours: z.number().int().min(0).max(60),
-    reserveHours: z.number().int().min(0).max(60),
+    plannedHours: weeklyHours,
+    reserveHours: weeklyHours,
   })
   .strict()
 export type TeamMemberUpsert = z.infer<typeof teamMemberUpsertSchema>
@@ -108,7 +122,7 @@ export const teamQueueUpdateSchema = z
   .object({
     owner: teamPersonSchema.nullable(),
     substitute: teamPersonSchema.nullable(),
-    deadlineHours: z.number().int().min(1).max(MAX_TEAM_QUEUE_DEADLINE_HOURS),
+    deadlineHours: deadlineHours,
   })
   .strict()
   .refine((value) => !value.owner || value.owner.userId !== value.substitute?.userId, {
