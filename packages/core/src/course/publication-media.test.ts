@@ -57,6 +57,11 @@ describe('mídias da publicação de curso', () => {
     for (let index = 0; index < 41_000; index++) source = { child: source }
     expect(() => inventoryCourseMedia(source, origin)).toThrow('profundidade')
   })
+  test('limita a memória dos caminhos quando muitas mídias compartilham uma cadeia profunda', () => {
+    let source: unknown = null
+    for (let index = 0; index < 4_000; index++) source = { image, next: { block: source } }
+    expect(() => inventoryCourseMedia(source, origin)).toThrow('teto de caminhos')
+  })
   test('URLs com query diferente usam uma única transferência e conservam as opções do vídeo', () => {
     const first = `${video}&loop=1`,
       second = `${video}&autoplay=1`
