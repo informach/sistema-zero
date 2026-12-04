@@ -161,9 +161,7 @@ export interface MembersGateway {
   getPublicProfileIdentities?(
     ids: string[],
   ): Promise<Map<string, { publicNickname: string; publicProfileEnabled: boolean }>>
-  getAdultCreatorState?(
-    userId: string,
-  ): Promise<{ capabilities: string[]; displayName: string; publicEnabled: boolean }>
+  getAdultCreatorState?(userId: string): Promise<{ capabilities: string[]; publicEnabled: boolean }>
   getLiveMuralAccess(userId: string, accountId: string): Promise<boolean>
   getLiveShowcaseEligibility(args: {
     audience?: 'adult' | 'kids'

@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/members
 
+## `adult_profiles.display_name` deixou de ser nome público (04/12/2026)
+
+O nome público do adulto é o apelido do Auth (`adult_public_identities`, proposta Família). O Hub
+não lê mais o `displayName` da jornada adulta (`/members/internal/adult-creator-state`: só
+`publicEnabled` e as capacidades valem). A coluna e o `PUT /members/adult/profile` continuam por
+compatibilidade até as telas do Família (1.8) passarem a gravar só no Auth; não acrescente novo
+leitor de `display_name` como nome público.
+
 ## Responsável pelos dois portadores de sessão (04/12/2026)
 
 A área dos responsáveis está saindo do Kids para o app Família, onde o adulto age com a sessão

@@ -18,6 +18,7 @@ import {
   adultRemovalAdminGatewayRoutes,
   familyIdentityGatewayRoutes,
 } from './src/infrastructure/config/family-identity-routes'
+import { familyMembershipGatewayRoutes } from './src/infrastructure/config/family-membership-routes'
 import { familyOrderGatewayRoutes } from './src/infrastructure/config/family-order-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
@@ -1564,6 +1565,7 @@ const config: GatewayConfigInput = {
     // e aplica o ownership. Path literal `/auth/profiles` (2 segmentos) não colide
     // com `/auth/admin/*`. PR2 fará o auth recusar a gestão em sessão DE PERFIL.
     ...familyIdentityGatewayRoutes(authInternalTransforms),
+    ...familyMembershipGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',

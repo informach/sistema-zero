@@ -96,6 +96,13 @@ const DOMAIN_STATUS: Record<string, number> = {
   KIDS_SESSION_INVALID: 401,
   // Vínculos com instituições (rotas internas, lote 10).
   INSTITUTION_LINK_NOT_FOUND: 404,
+  // Pertença adulta à família, apelido e saídas (proposta Família, 1.5).
+  FAMILY_INVITATION_REFUSED: 409,
+  FAMILY_INVITATION_UNAVAILABLE: 403,
+  FAMILY_MEMBERSHIP_NOT_FOUND: 404,
+  FAMILY_PRINCIPAL_EXIT: 409,
+  ADULT_NICKNAME_REFUSED: 400,
+  ADULT_PUBLIC_IDENTITY_CONFLICT: 409,
 }
 
 /**

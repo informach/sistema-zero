@@ -1,5 +1,16 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Pertença adulta à família (04/12/2026)
+
+`src/infrastructure/config/family-membership-routes.ts` (1 linha no `gateway.config.ts`, depois de
+`familyIdentityGatewayRoutes`): apelido (`auth-public-identity-read|save`), pertença
+(`auth-family-membership-read`), convite do segundo adulto (`auth-family-adult-invitation-
+issue|withdraw|preview|accept`), saída e retirada (`auth-family-membership-leave`,
+`auth-family-adult-remove`): JWT de conta ativa, sem papel, corpo ≤4 KB. Equipe
+(`TEAM_ADMIN_ROLES` + `audit`): `auth-admin-family-exit-review` e
+`auth-admin-adult-nickname-moderation`. A fonte `/auth/internal/adult-public-identities` NÃO entra
+na borda (o Hub chama o Auth direto). Teste: `tests/unit/family-identity-config.test.ts`.
+
 ## Player de atividades (P1-11, 03/12/2026)
 
 - `src/infrastructure/config/activity-player-routes.ts` (1 linha no `gateway.config.ts`): rotas

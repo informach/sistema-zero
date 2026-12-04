@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Pertença adulta à família, apelido público e saídas (04/12/2026, proposta Família)
+
+Contrato em `@sistemazero/core/family-membership` (+ `/nickname`, sem zod, lido no navegador).
+Migration `0052_zippy_invisible_woman` (gerada; só três tabelas novas, sem índice em tabela ativa):
+- **`adult_public_identities`** (PK `user_id`, cascata com `users`): `nickname` (3–24, nunca derivado
+  de e-mail ou nome completo, régua única `adultNicknameIssue`, que também recusa apelido que imite
+  a equipe), `welcome_audience` (resposta "para quem é" das boas-vindas), moderação
+  (`nickname_moderated_at/_by`), `last_request_id`, `version` (0 = ainda sem linha). Gravar o
+  apelido limpa a moderação. É a **fonte única do nome público adulto**: o Hub não usa mais o nome
+  da conta nem o `adult_profiles.display_name` do Members.
+- **`family_adult_invitations`**: convite NOMINAL do segundo adulto, segredo só como sha256 (o
+  token vai no fragmento do link `${COMMUNITY_URL}/convite/familia#<token>`, e-mail
+  `family-adult-invitation` best-effort), validade de 7 dias, um pendente por família (único
+  parcial), idempotente por `(issued_by, request_id)` com hash do comando. Só o principal convida,
+  com login recente; capacidade de 2 adultos; recusa durante 30 dias depois de uma saída comum.
+- **`family_member_exits`**: saída (`left`) ou retirada pelo principal (`removed`); o principal não
+  sai. A saída encerra `family_members`, as guardas de acompanhante dele nas crianças da família
+  (`revokeGuardianStudyAccess`) e os convites que ele emitiu, na mesma transação. A equipe analisa
+  (`review_reason` death|security|responsibility_change) e só então o prazo de 30 dias deixa de valer.
+- **Aceite**: só a sessão do e-mail convidado, com login recente e os Termos
+  (`FAMILY_PARTICIPATION_TERMS_VERSION`); entra em `family_members` com `['manage_family']` (a
+  cobrança fica com o principal) e **não cria guarda**: a guarda segue por criança
+  (`guardian_invitations`). Antes disso, nenhum dado infantil.
+- Camadas: `domain/family/family-membership.ts` (regras puras e erros), porta
+  `family-membership-repository.port.ts`, `DrizzleFamilyMembershipRepository` (locks: família por
+  `pg_advisory_xact_lock('family:<id>')`, contas por `profile:<id>` em ordem), serviço
+  `application/family/family-membership.service.ts` (sessão adulta, nunca perfil ou suporte) e
+  `routes/family-membership.routes.ts`: `GET/PUT /auth/me/public-identity`,
+  `GET /auth/families/:id/membership`, `POST …/adult-invitations[/:id/withdraw]`,
+  `POST /auth/family-adult-invitations/{preview,accept}`, `POST …/membership/leave`,
+  `DELETE …/adults/:userId`; equipe (`superadmin|admin`): `POST /auth/admin/families/:id/exits/:exitId/review`
+  e `POST /auth/admin/adult-public-identities/:userId/nickname-moderation`; S2S:
+  `POST /auth/internal/adult-public-identities` (≤200 ids → `{userId, nickname|null, moderated}`
+  só de contas ativas; o Hub chama direto, fora do Gateway).
+- Provas: `tests/unit/family-membership.test.ts`, `tests/db/family-membership.test.ts`
+  (`FAMILY_IDENTITY_TEST_DATABASE_URL`) e o contrato do template em
+  `tests/unit/message-templates-contract.test.ts`.
+
 ## Sessão do responsável: dois portadores e confirmação de identidade (03/12/2026)
 
 A área dos responsáveis está saindo do Kids para o app adulto "Família". O adulto passa a agir

@@ -99,20 +99,19 @@ function decodeIdentity(value: string | undefined): string | undefined {
 }
 
 /**
- * Primeiro nome do AUTOR para a vitrine (Mural). Em sessão de PERFIL o gateway injeta
- * `x-auth-profile-name` (claim `pfl.name` — o nome da CRIANÇA); fora dela cai no nome
- * da conta (`x-auth-user-name`). NUNCA vem do corpo — é a fonte confiável do nome.
+ * Nome do AUTOR na sessão de PERFIL: o gateway injeta `x-auth-profile-name` (claim `pfl.name`, o
+ * apelido/nome da CRIANÇA, projetado depois pelo Members). Fora dela o adulto não tem nome no
+ * cabeçalho que sirva para publicar: o nome público dele é o apelido do Auth
+ * (`AdultAuthorNames`), nunca o nome da conta. NUNCA vem do corpo.
  */
 export function resolveDisplayName(headers: Record<string, string | undefined>): string {
-  const nickname = decodeIdentity(headers['x-auth-profile-name'])?.trim()
-  if (nickname) return nickname
-  const full = (
-    decodeIdentity(headers['x-auth-profile-name']) ??
-    decodeIdentity(headers['x-auth-user-name']) ??
-    ''
-  ).trim()
-  const first = full.split(/\s+/)[0] ?? ''
-  return first || 'Criador'
+  return decodeIdentity(headers['x-auth-profile-name'])?.trim() || 'Criador(a)'
+}
+
+/** Primeiro nome de quem MODERA (recado da equipe ao aluno), da conta da equipe. */
+export function resolveStaffFirstName(headers: Record<string, string | undefined>): string {
+  const full = (decodeIdentity(headers['x-auth-user-name']) ?? '').trim()
+  return full.split(/\s+/)[0] || 'Equipe'
 }
 
 /**

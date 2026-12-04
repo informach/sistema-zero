@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## Pertença adulta à família (04/12/2026)
+
+`family-membership/index.ts` (`@sistemazero/core/family-membership`): capacidade de 2 adultos,
+convite de 7 dias, 30 dias de espera depois de uma saída comum (`familyReplacementAvailableAt`),
+versão dos Termos de participação e os schemas dos comandos/respostas do Auth e da fonte interna
+de apelidos (`AdultPublicIdentitiesResponseSchema`, ≤200). `family-membership/nickname.ts`
+(`/family-membership/nickname`) é a régua do apelido adulto SEM imports (o Família a usa no
+navegador): tamanho, contato, caracteres, nome completo, e-mail e `reserved` (imitar a equipe:
+"equipe…", "admin…", "sistema zero", "suporte", "moderador"). O Hub grava "Equipe Sistema Zero"
+para a equipe sem apelido; mudou a lista, confira `hub/src/domain/identity/adult-author-name.ts`.
+
 ## Portador da sessão do responsável (04/12/2026)
 
 `security/guardian-session-carrier.ts` (exportado por `@sistemazero/core/security`):

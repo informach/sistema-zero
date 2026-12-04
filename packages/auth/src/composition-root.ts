@@ -17,6 +17,7 @@ import { ConsentService } from './application/consents/consent.service'
 import { ConsentPolicyService } from './application/consents/consent-policy.service'
 import { DesktopSessionService } from './application/desktop/desktop-session.service'
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
+import { FamilyMembershipService } from './application/family/family-membership.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
 import { GuardianService } from './application/guardians/guardian.service'
@@ -129,6 +130,7 @@ import { DrizzleFamilyRepository } from './infrastructure/persistence/drizzle/fa
 import { DrizzleFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/family-admission.repository'
 import { DrizzleFamilyAuthorityRepository } from './infrastructure/persistence/drizzle/family-authority.repository'
 import { DrizzleFamilyCommerceAuthorityRepository } from './infrastructure/persistence/drizzle/family-commerce-authority.repository'
+import { DrizzleFamilyMembershipRepository } from './infrastructure/persistence/drizzle/family-membership.repository'
 import { DrizzleFamilyProfileCreationRepository } from './infrastructure/persistence/drizzle/family-profile-creation.repository'
 import { DrizzleFamilyProfileDirectory } from './infrastructure/persistence/drizzle/family-profile-directory.repository'
 import { DrizzleFamilyProfileRequestRepository } from './infrastructure/persistence/drizzle/family-profile-request.repository'
@@ -586,6 +588,11 @@ export async function createApplication(env: Env): Promise<Application> {
         new DrizzleGuardianInvitationRepository(db, () => crypto.randomUUID()),
         () => new Date(),
         () => crypto.randomUUID(),
+      ),
+      membership: new FamilyMembershipService(
+        new DrizzleFamilyMembershipRepository(db, () => crypto.randomUUID()),
+        messaging,
+        { familiaUrl: env.COMMUNITY_URL, newId: () => crypto.randomUUID(), logger },
       ),
     },
     familyProfiles: {
