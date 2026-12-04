@@ -58,6 +58,8 @@ test('falha assíncrona ao abrir o módulo descarta as cenas já criadas', async
   expect(windows).toHaveLength(2)
   for (const window of windows) {
     expect(window.api.currentScene()).toBeNull()
-    expect(window.listenerCount()).toBe(originalListeners.get(window))
+    const baseline = originalListeners.get(window)
+    if (baseline === undefined) throw new Error('A medição original da janela está ausente.')
+    expect(window.listenerCount()).toBe(baseline)
   }
 })
