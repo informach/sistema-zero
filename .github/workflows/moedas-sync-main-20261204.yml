@@ -1,0 +1,40 @@
+name: Moedas — integrar histórico sem alterar staging
+on:
+  push:
+    branches: [ops/moedas-videos-20261204]
+    paths: [.github/workflows/moedas-sync-main-20261204.yml]
+permissions:
+  contents: write
+jobs:
+  sync-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: staging
+          fetch-depth: 0
+      - name: Integrar somente o histórico já presente no código
+        env:
+          EXPECTED_MAIN_SHA: 20900540dc26aa6c18c65a747c376b2c98b98eb1
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main staging
+          actual_main=$(git rev-parse origin/main)
+          test "$actual_main" = "$EXPECTED_MAIN_SHA"
+          before=$(git rev-parse origin/staging)
+          if git merge-base --is-ancestor "$actual_main" "$before"; then
+            echo "Histórico de main já integrado: $before"
+            exit 0
+          fi
+          for path in packages/core/src/course/publication-media.ts packages/core/src/course/publication-media.test.ts; do
+            test "$(git rev-parse "$actual_main:$path")" = "$(git rev-parse "$before:$path")"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B integrar-historico "$before"
+          git merge --no-ff "$actual_main" -m 'Merge main into staging mantendo a árvore validada'
+          test "$(git rev-parse "$before^{tree}")" = "$(git rev-parse 'HEAD^{tree}')"
+          after=$(git rev-parse HEAD)
+          git push origin HEAD:refs/heads/staging
+          echo "Histórico integrado sem mudança de conteúdo: $before -> $after"
