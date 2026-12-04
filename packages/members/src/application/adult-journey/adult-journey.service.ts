@@ -50,12 +50,18 @@ export class AdultJourneyService {
    * têm algo na Jornada e se o currículo adulto já cita os cursos canônicos.
    */
   async adminPolicy() {
-    const [record, adultsWithJourney, canonical] = await Promise.all([
+    // A contagem é auxiliar: falhar nela não impede o editor de abrir a política.
+    const [record, audience] = await Promise.all([
       this.policy(),
-      this.repository.countJourneyAdults(),
-      this.repository.isCurriculumCanonical(),
+      Promise.all([
+        this.repository.countJourneyAdults(),
+        this.repository.isCurriculumCanonical(),
+      ]).then(
+        ([adultsWithJourney, canonical]) => ({ adultsWithJourney, canonical }),
+        () => undefined,
+      ),
     ])
-    return { ...record, audience: { adultsWithJourney, canonical } }
+    return audience ? { ...record, audience } : record
   }
 
   /**

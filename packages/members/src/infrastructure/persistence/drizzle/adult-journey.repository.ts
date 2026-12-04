@@ -120,9 +120,9 @@ export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
     await this.beforeSql()
     const [row] = await this.db.execute<{ total: number }>(sql`
       select count(*)::int as total from (
-        select user_id from members.xp_events where audience = 'adult'
-        union select user_id from members.adult_journey_grants
+        select user_id from members.adult_journey_grants
         union select user_id from members.adult_journey_reached
+        union select user_id from members.creator_journey_course_grants where audience = 'adult'
       ) adults`)
     return row?.total ?? 0
   }

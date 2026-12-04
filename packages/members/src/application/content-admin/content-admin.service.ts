@@ -4,6 +4,7 @@ import {
   MAX_WORKLOAD_HOURS,
   signatureCredentialsIssue,
 } from '@sistemazero/core/course/certificate'
+import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { journeySlotsForTier } from '@sistemazero/core/journey'
@@ -291,8 +292,21 @@ export class CourseAdminService {
     // Jornada única (J6): a origem muda só com o curso em rascunho (num curso publicado, quem já
     // começou num app perderia o acesso). A cópia antiga da Jornada não muda de origem.
     const currentChoice = distributionChoiceOf(existing)
+    // O destino do curso específico do Kids ou do Família acompanha o público pela regra do banco:
+    // o pedido que só repete essa troca (o Admin manda a escolha em todo salvamento) não é troca.
+    const followsAudience =
+      (distribution === 'kids' || distribution === 'familia') &&
+      (currentChoice === 'kids' || currentChoice === 'familia') &&
+      currentChoice === defaultCourseDestination(existing) &&
+      distribution ===
+        defaultCourseDestination({
+          audience: audience ?? existing.audience,
+          learner: learner ?? existing.learner,
+        })
     const distributionChange =
-      distribution !== undefined && distribution !== currentChoice ? distribution : undefined
+      distribution !== undefined && distribution !== currentChoice && !followsAudience
+        ? distribution
+        : undefined
     if (distributionChange) {
       if (existing.origin === 'journey_copy')
         throw new InvalidContentCommandError(
@@ -377,9 +391,14 @@ export class CourseAdminService {
     // público ou o "Para quem". O específico do Kids e do Família acompanha o público sozinho (a
     // regra do banco da J4).
     const finalChoice = distributionChange ?? currentChoice
+    const shapeChanged =
+      merged.audience !== existing.audience ||
+      merged.learner !== existing.learner ||
+      merged.modality !== existing.modality
     const refusal =
       finalChoice &&
-      (distributionChange || finalChoice === 'shared_journey' || finalChoice === 'escola')
+      (distributionChange ||
+        (shapeChanged && (finalChoice === 'shared_journey' || finalChoice === 'escola')))
         ? distributionChoiceRefusal(merged, finalChoice)
         : null
     if (refusal) throw new InvalidContentCommandError(refusal)

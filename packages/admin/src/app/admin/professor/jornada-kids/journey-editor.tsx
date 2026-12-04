@@ -118,7 +118,9 @@ function PublicationDestinations() {
     let alive = true
     apiGet<AdultJourneyPolicyRecord>('/api/members/journey/adult').then(
       (record) => {
-        if (alive) setAdults(record.audience ?? null)
+        if (!alive) return
+        if (record.audience) setAdults(record.audience)
+        else setFailed(true)
       },
       () => {
         if (alive) setFailed(true)
@@ -143,8 +145,8 @@ function PublicationDestinations() {
           {failed
             ? 'não foi possível contar os adultos agora.'
             : adults
-              ? `${adults.adultsWithJourney} ${adults.adultsWithJourney === 1 ? 'adulto tem' : 'adultos têm'} progresso na Jornada. O que eles já conquistaram fica guardado quando a Jornada muda.`
-              : 'contando os adultos com progresso na Jornada…'}
+              ? `${adults.adultsWithJourney} ${adults.adultsWithJourney === 1 ? 'adulto tem' : 'adultos têm'} conquistas na Jornada. O que eles já conquistaram fica guardado quando a Jornada muda.`
+              : 'contando os adultos com conquistas na Jornada…'}
           {adults && !adults.canonical
             ? ' Até a conversão do histórico, o Família recebe o currículo com os cursos adultos de cada curso.'
             : ''}

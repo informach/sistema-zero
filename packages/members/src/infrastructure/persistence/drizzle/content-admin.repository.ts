@@ -464,20 +464,18 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       createdAt: now,
       updatedAt: now,
     }
+    const distribution = fields.distribution
+      ? distributionFromChoice(fields.distribution)
+      : appSpecificDistribution(row)
     try {
-      await this.db.insert(courses).values({
-        ...row,
-        ...(fields.distribution
-          ? distributionFromChoice(fields.distribution)
-          : appSpecificDistribution(row)),
-      })
+      await this.db.insert(courses).values({ ...row, ...distribution })
     } catch (error) {
       if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
         throw new DuplicateSlugError('Já existe um curso com esse slug')
       throw error
     }
-    return toCourse(row as CourseRow)
+    return toCourse({ ...row, ...distribution } as CourseRow)
   }
 
   async cloneCourseTree(

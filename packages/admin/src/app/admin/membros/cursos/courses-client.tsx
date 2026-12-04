@@ -102,6 +102,21 @@ export function CoursesClient({
   const journeyWanted = platform === 'kids' || Boolean(curriculumState.curriculum)
 
   const [open, setOpen] = useState(false)
+  // Jornada única (J6): até a conversão do histórico, o Família ainda lê as cópias adultas e o
+  // curso da Jornada continua com "Publicar e atualizar no adulto".
+  const [journeyCanonical, setJourneyCanonical] = useState(false)
+  useEffect(() => {
+    let alive = true
+    apiGet<{ audience?: { canonical?: boolean } }>('/api/members/journey/adult').then(
+      (record) => {
+        if (alive) setJourneyCanonical(record.audience?.canonical === true)
+      },
+      () => undefined,
+    )
+    return () => {
+      alive = false
+    }
+  }, [])
   const [editing, setEditing] = useState<CourseView | null>(null)
   const [cloning, setCloning] = useState<CourseView | null>(null)
   const [publishing, setPublishing] = useState<CourseView | null>(null)
@@ -509,7 +524,7 @@ export function CoursesClient({
                       <MoreMenu
                         label="Mais ações"
                         items={[
-                          ...(c.origin === 'shared_journey'
+                          ...(c.origin === 'shared_journey' && journeyCanonical
                             ? []
                             : c.audience === 'kids' && !isLiveCourse(c)
                               ? [

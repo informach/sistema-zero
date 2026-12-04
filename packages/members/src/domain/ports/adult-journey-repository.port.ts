@@ -16,8 +16,8 @@ export interface AdultJourneyRepository {
    */
   isCurriculumCanonical(): Promise<boolean>
   /**
-   * Jornada única (J6): quantos adultos têm algo na Jornada (XP adulto, ferramentas congeladas ou
-   * piso alcançado). O impacto da publicação no Admin.
+   * Jornada única (J6): quantos adultos têm conquistas na Jornada (ferramentas congeladas, piso
+   * alcançado ou curso liberado). O impacto da publicação no Admin.
    */
   countJourneyAdults(): Promise<number>
   savePolicy(

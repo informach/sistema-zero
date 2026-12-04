@@ -628,5 +628,22 @@ diferentes e cada um tem o seu vínculo.
   menu, as abas e os links apontam para o editor único.
 - Prova: `admin/tests/creator-journey-workspace.test.tsx`, os testes de menu, e o caso "J6" de
   `members/tests/db/adult-journey.repository.test.ts`.
-- Limite: o impacto nos adultos é a contagem de quem tem progresso, não a simulação por pessoa
-  que o Kids faz. A captura preserva o que eles já conquistaram.
+- Limite: o impacto nos adultos é a contagem de quem tem conquistas na Jornada (ferramentas,
+  piso ou curso liberado), não a simulação por pessoa que o Kids faz. A captura preserva o que
+  eles já conquistaram. A contagem é auxiliar: se falhar, a política abre sem ela.
+
+**Revisão da J6 (correções, commit local):**
+
+- Trocar a comunidade de um curso específico publicado volta a funcionar. O servidor não trata
+  como troca de origem o destino que só acompanha o público; o formulário não muda a origem com o
+  campo travado.
+- O formulário guarda a escolha da pessoa e calcula a origem efetiva. Uma ida e volta (ao vivo e
+  gravado, por exemplo) não tira mais o curso da Jornada.
+- As abas do editor único ficam montadas, e trocar de aba não perde o rascunho, o motivo nem a
+  comparação.
+- "Publicar e atualizar no adulto" continua no curso da Jornada até a conversão do histórico:
+  antes dela, o Família ainda lê as cópias.
+- A regra da Jornada compartilhada só é conferida quando a origem ou o formato do curso muda. O
+  curso ao vivo promovido pela regra do banco ainda edita o título.
+- O cadastro devolve a origem gravada; a prévia segue a regra do servidor e lista o projeto da
+  Maestria.

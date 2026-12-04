@@ -102,4 +102,63 @@ describe('Origem do curso no cadastro (J6)', () => {
     })
     expect(same.status).toBe(200)
   })
+
+  test('curso específico publicado troca de comunidade: o destino acompanha o público', async () => {
+    const { app, courses } = buildApp()
+    const created = await readJson(
+      await send(app, '/members/admin/courses', 'POST', {
+        ...COURSE,
+        slug: 'curso-que-muda-de-comunidade',
+        audience: 'kids',
+        distribution: 'kids',
+      }),
+    )
+    // Publicado (direto no fake: publicar pede aula).
+    const row = courses.courses.find((course: { id: string }) => course.id === created.id)
+    if (!row) throw new Error('Curso ausente')
+    row.status = 'published'
+    courses.lessons.push({
+      id: crypto.randomUUID(),
+      moduleId: crypto.randomUUID(),
+      courseId: created.id,
+      isPublished: true,
+    } as never)
+    const moved = await patchCourse(app, created.id, {
+      slug: 'curso-que-muda-de-comunidade',
+      status: 'published',
+      audience: 'adult',
+      distribution: 'familia',
+    })
+    expect(moved.status).toBe(200)
+    // A troca de verdade continua só em rascunho.
+    const refused = await patchCourse(app, created.id, {
+      slug: 'curso-que-muda-de-comunidade',
+      status: 'published',
+      audience: 'adult',
+      distribution: 'escola',
+    })
+    expect(refused.status).toBe(400)
+  })
+
+  test('curso da Jornada ao vivo (promovido pela regra do banco) ainda edita o título', async () => {
+    const { app, courses } = buildApp()
+    const created = await readJson(
+      await send(app, '/members/admin/courses', 'POST', {
+        ...COURSE,
+        slug: 'jornada-ao-vivo',
+        audience: 'kids',
+        modality: 'live',
+      }),
+    )
+    const row = courses.courses.find((course: { id: string }) => course.id === created.id)
+    if (!row) throw new Error('Curso ausente')
+    row.origin = 'shared_journey'
+    row.destination = null
+    const renamed = await patchCourse(app, created.id, {
+      slug: 'jornada-ao-vivo',
+      title: 'Outro nome',
+      modality: 'live',
+    })
+    expect(renamed.status).toBe(200)
+  })
 })

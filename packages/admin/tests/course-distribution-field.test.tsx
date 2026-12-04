@@ -66,8 +66,9 @@ describe('origem do curso no cadastro', () => {
       // Ao vivo não é Jornada: a escolha volta ao específico do Kids.
       await choose('cmodality', 'live')
       expect(select('cdistribution').value).toBe('kids')
+      // De volta a gravado, a escolha guardada volta a valer (sem escolher de novo).
       await choose('cmodality', 'recorded')
-      await choose('cdistribution', 'shared_journey')
+      expect(select('cdistribution').value).toBe('shared_journey')
       const title = document.querySelector('#title') as HTMLInputElement | null
       if (title)
         await act(async () => {
@@ -135,6 +136,61 @@ describe('origem do curso no cadastro', () => {
       await act(async () => save?.click())
       expect(sent.length).toBe(1)
       expect('distribution' in (sent[0] ?? {})).toBe(false)
+    } finally {
+      await act(async () => root.unmount())
+      container.remove()
+    }
+  })
+
+  test('publicado, trocar a comunidade não muda a origem (o destino acompanha no banco)', async () => {
+    globalThis.fetch = (async (url: string) =>
+      Response.json(
+        String(url).includes('/journey/') ? { policy: {} } : {},
+      )) as unknown as typeof fetch
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    const select = (id: string) => document.querySelector(`#${id}`) as HTMLSelectElement
+    const published = {
+      id: '22222222-2222-4222-8222-222222222222',
+      version: 1,
+      slug: 'curso-kids',
+      title: 'Curso Kids',
+      subtitle: null,
+      description: 'Descrição',
+      coverImageUrl: 'https://exemplo.com/capa.png',
+      salesPageUrl: null,
+      status: 'published',
+      audience: 'kids',
+      level: 'iniciante',
+      track: '2d',
+      careerSlot: null,
+      journeyRole: 'reward',
+      sequentialLock: true,
+      studioUnlockBlocks: [],
+      origin: 'app_specific',
+      destination: 'kids',
+    } as unknown as Parameters<typeof CourseFormDialog>[0]['editing']
+    try {
+      await act(async () =>
+        root.render(
+          <CourseFormDialog
+            open
+            editing={published}
+            journeyCourses={[]}
+            onClose={() => {}}
+            onSaved={() => {}}
+          />,
+        ),
+      )
+      expect(select('cdistribution').disabled).toBe(true)
+      await act(async () => {
+        select('caudience').value = 'adult'
+        select('caudience').dispatchEvent(new Event('change', { bubbles: true }))
+      })
+      // Travado, a origem não muda sozinha (o Members aceita a troca de comunidade e o destino
+      // do curso específico acompanha o público no banco).
+      expect(select('cdistribution').value).toBe('kids')
     } finally {
       await act(async () => root.unmount())
       container.remove()

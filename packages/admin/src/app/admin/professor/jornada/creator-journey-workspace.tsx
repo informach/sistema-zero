@@ -1,5 +1,6 @@
 'use client'
 
+import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
 import {
   type CreatorJourneyCurriculum,
   CreatorJourneyCurriculumSchema,
@@ -50,8 +51,15 @@ export function CreatorJourneyWorkspace({
 }) {
   const router = useRouter()
   const [tab, setTab] = useState<CreatorJourneyTab>(initialTab)
+  // As prévias carregam na primeira visita e depois ficam montadas.
+  const [visited, setVisited] = useState<Record<CreatorJourneyTab, boolean>>({
+    editar: true,
+    familia: true,
+    previas: initialTab === 'previas',
+  })
   const choose = (next: CreatorJourneyTab) => {
     setTab(next)
+    setVisited((current) => ({ ...current, [next]: true }))
     // A preparação aberta segue no endereço; a aba entra nele para voltar ao mesmo lugar.
     const params = new URLSearchParams(window.location.search)
     router.replace(
@@ -106,14 +114,30 @@ export function CreatorJourneyWorkspace({
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`jornada-painel-${tab}`} aria-labelledby={`jornada-aba-${tab}`}>
-        {tab === 'editar' ? (
-          <KidsJourneyEditor embedded initialPreparation={initialPreparation} />
-        ) : tab === 'familia' ? (
-          <AdultJourneyEditor embedded />
-        ) : (
-          <CreatorJourneyPreviews />
-        )}
+      {/* As abas ficam montadas: trocar de aba não perde o rascunho, o motivo nem a comparação. */}
+      <div
+        role="tabpanel"
+        id="jornada-painel-editar"
+        aria-labelledby="jornada-aba-editar"
+        hidden={tab !== 'editar'}
+      >
+        <KidsJourneyEditor embedded initialPreparation={initialPreparation} />
+      </div>
+      <div
+        role="tabpanel"
+        id="jornada-painel-familia"
+        aria-labelledby="jornada-aba-familia"
+        hidden={tab !== 'familia'}
+      >
+        <AdultJourneyEditor embedded />
+      </div>
+      <div
+        role="tabpanel"
+        id="jornada-painel-previas"
+        aria-labelledby="jornada-aba-previas"
+        hidden={tab !== 'previas'}
+      >
+        {visited.previas ? <CreatorJourneyPreviews /> : null}
       </div>
     </div>
   )
@@ -123,6 +147,8 @@ interface PreviewCourse {
   id: string
   title: string
   status: string
+  audience?: CourseView['audience']
+  learner?: CourseView['learner']
   origin?: CourseView['origin']
   destination?: CourseView['destination']
 }
@@ -130,9 +156,16 @@ interface PreviewCourse {
 /** O curso aparece neste app? A regra do servidor (`courseServesSession`) para quem estuda nele. */
 function servedIn(course: PreviewCourse | undefined, destination: Destination): boolean {
   if (!course) return false
-  if (course.origin === 'shared_journey') return true
-  if (!course.origin) return destination === 'kids'
-  return course.origin === 'app_specific' && course.destination === destination
+  // Curso sem distribuição conhecida (Members antigo): o servidor não restringe.
+  if (!course.origin || course.origin === 'shared_journey') return true
+  if (course.origin === 'journey_copy') return destination === 'familia'
+  const target =
+    course.destination ??
+    defaultCourseDestination({
+      audience: course.audience === 'kids' ? 'kids' : 'adult',
+      learner: course.learner,
+    })
+  return target === destination
 }
 
 function CreatorJourneyPreviews() {
@@ -305,6 +338,9 @@ function CurriculumPreview({
           <ul className="divide-y">
             {mastery.levels.flatMap((level) => [
               ...level.nucleusCourseIds.map((courseId) => item(`${level.title}, núcleo`, courseId)),
+              ...(level.projectCourseId
+                ? [item(`${level.title}, projeto`, level.projectCourseId)]
+                : []),
               ...level.workshops.flatMap((workshop) =>
                 workshop.courseIds.map((courseId) =>
                   item(`${level.title}, ${workshop.title}`, courseId),

@@ -105,6 +105,10 @@ describe('editor único da Jornada (J6)', () => {
       // Trocar de aba guarda a aba no endereço.
       await act(async () => button('Regras do Família')?.click())
       expect(replaced.at(-1)).toBe('/admin/professor/jornada?aba=familia')
+      // As abas ficam montadas: o editor da Jornada continua lá, só escondido.
+      const editar = container.querySelector('#jornada-painel-editar') as HTMLElement
+      expect(editar.hidden).toBe(true)
+      expect(editar.childElementCount).toBeGreaterThan(0)
     } finally {
       await act(async () => root.unmount())
       container.remove()
