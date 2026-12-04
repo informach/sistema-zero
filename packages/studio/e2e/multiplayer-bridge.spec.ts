@@ -106,6 +106,7 @@ async function open(
     poisonGlobals?: boolean
     spoofEvents?: boolean
     shell?: boolean
+    preparedSdk?: boolean
   } = {},
 ) {
   return page.evaluate((input) => {
@@ -322,3 +323,25 @@ test('pela casca, o código não captura a porta com objetos globais ou eventos 
   expect(await proof(page)).toMatchObject({ inputs: 1, actions: 1 })
   await close(page)
 })
+
+for (const shell of [false, true]) {
+  test(`SDK preparado antes do próximo script autoral, ${shell ? 'pela casca' : 'no quadro direto'}`, async ({
+    page,
+  }) => {
+    await start(page)
+    expect(await open(page, { shell, preparedSdk: true })).toBe(true)
+    const author = shell
+      ? page.frameLocator('iframe').frameLocator('iframe').locator('body')
+      : page.frameLocator('iframe').locator('body')
+    await expect(author).toHaveAttribute('data-early-player', '1')
+    await expect(author).toHaveAttribute('data-early-players', '4')
+    await expect(author).toHaveAttribute('data-early-forwarded', 'false')
+    await expect(author).toHaveAttribute('data-sdk-ready', 'true')
+    await expect(author).toHaveAttribute('data-author-starts', '1')
+    await expect(author).not.toHaveAttribute('data-sdk-failed', 'true')
+    // Only the actual fixture action sent after connection reached the host.
+    await expect.poll(() => proof(page)).toMatchObject({ inputs: 1, actions: 1 })
+    await close(page)
+    expect(await proof(page)).toMatchObject({ frames: 0, closed: 1 })
+  })
+}

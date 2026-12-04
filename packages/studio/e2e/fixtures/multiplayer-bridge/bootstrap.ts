@@ -1,3 +1,4 @@
+import { prepareAuthoringSession } from '@sistemazero/multiplayer-client/authoring'
 import { captureBridgeContext } from '@sistemazero/multiplayer-client/bridge'
 import { receiveMultiplayerFrame } from '../../../src/official-extensions/multiplayer/bridge/window'
 
@@ -19,6 +20,42 @@ const waiting = receiveMultiplayerFrame({
   rules: raw.rules,
   signal: controller.signal,
 })
+if ('preparedSdk' in raw && raw.preparedSdk === true) {
+  if (!('initial' in raw)) throw new Error('Fixture sem confirmação inicial própria')
+  const noEngineInThisFixture = () => {
+    throw new Error('A fixture de canal não fornece vínculos de motor')
+  }
+  const session = prepareAuthoringSession({
+    connection: waiting,
+    rules: raw.rules,
+    declarationRules: raw.rules,
+    context: raw.context,
+    initial: raw.initial,
+    signal: controller.signal,
+    // This test qualifies preparation/transport, never a native engine binding.
+    presentation: {
+      bindPlayer: noEngineInThisFixture,
+      usePlayerControls: noEngineInThisFixture,
+      followPlayer: noEngineInThisFixture,
+      dispose() {
+        document.body.dataset.sdkDisposed = 'true'
+      },
+    },
+    onError() {
+      document.body.dataset.sdkFailed = 'true'
+    },
+  })
+  Object.defineProperty(window, 'mp', { value: session.api, writable: false, configurable: false })
+  void session.ready.then(
+    () => {
+      session.start()
+      document.body.dataset.sdkReady = 'true'
+    },
+    () => {
+      document.body.dataset.sdkFailed = 'true'
+    },
+  )
+}
 if ('poisonGlobals' in raw && raw.poisonGlobals === true) {
   Object.defineProperty(window, 'MessagePort', { value: class StudentMessagePort {} })
   Event.prototype.stopImmediatePropagation = () => {}
