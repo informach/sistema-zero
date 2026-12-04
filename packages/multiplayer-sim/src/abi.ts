@@ -2,11 +2,38 @@ import { KERNEL_ABI } from './bindings'
 export const MULTIPLAYER_ABI_VERSION = KERNEL_ABI.version
 export const MULTIPLAYER_MEMORY_BYTES = KERNEL_ABI.memoryBytes
 
-export async function instantiateKernelArtifact(bytes: Uint8Array): Promise<WebAssembly.Instance> {
-  const module = await WebAssembly.compile(bytes)
-  if (WebAssembly.Module.imports(module).length !== 0) {
-    throw new Error('O kernel não pode importar capacidades do host.')
+/** Code only: never retain an Instance, Memory, player state or private snapshot here. */
+let prepared: { hash: string; module: Promise<WebAssembly.Module> } | null = null
+
+/**
+ * Reuse the most recently prepared artifact in this realm. Starting another prediction for
+ * that artifact must not recompile beside a live tick's external 100 ms watchdog. The single
+ * cache entry is content addressed, shares concurrent preparation, and retains no game state.
+ */
+export async function prepareKernelArtifact(bytes: Uint8Array): Promise<WebAssembly.Module> {
+  const captured = Uint8Array.from(bytes)
+  const digest = await crypto.subtle.digest('SHA-256', captured)
+  const hash = Array.from(new Uint8Array(digest), (value) =>
+    value.toString(16).padStart(2, '0'),
+  ).join('')
+  if (prepared?.hash === hash) return prepared.module
+  const module = WebAssembly.compile(captured).then((compiled) => {
+    if (WebAssembly.Module.imports(compiled).length !== 0)
+      throw new Error('O kernel não pode importar capacidades do host.')
+    return compiled
+  })
+  const entry = { hash, module }
+  prepared = entry
+  try {
+    return await module
+  } catch (error) {
+    if (prepared === entry) prepared = null
+    throw error
   }
+}
+
+export async function instantiateKernelArtifact(bytes: Uint8Array): Promise<WebAssembly.Instance> {
+  const module = await prepareKernelArtifact(bytes)
   const instance = await WebAssembly.instantiate(module)
   for (const [name, parameters] of KERNEL_ABI.exports) {
     const exported = instance.exports[name]
